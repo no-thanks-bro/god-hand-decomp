@@ -38,7 +38,7 @@ All tools run as `tools/dk.sh python3 tools/X.py`; each explains itself at the t
 4. Data: `try.py src/x.cpp --all --data`. Places, sizes and leftovers only show in the build: `tools/verify.sh`. Causes: `process/idioms/data.md`.
 5. The borders of the files of the main program are guesses at first (`config/units.csv`, `sections.csv`). Signs of a border: literals of headers begin again, a run of inline functions ends,
    `_GLOBAL_$I$...`, alignment of `.rodata`, a class's functions end. Code, `.rodata`, `.data` and `.bss` must follow the same order of files.
-6. A function without a name: give it one and add `main,0xADDRESS,name` (mangled as the compiler writes it) to `config/symbols/<unit>.csv` (head line `image,addr,name`; a module: `config/symbols/modules/<unit>.csv`); use the same name in `INCLUDE_ASM` lines and calls.
+6. A function without a name: `tools/rename_func.py main:0xADDRESS NAME` gives it one (mangled as the compiler writes it) everywhere. It stands in `config/symbols/<unit>.csv` (head line `image,addr,name,from`; `from` is `ours`, or `static` for a static function; a module: `config/symbols/modules/<unit>.csv`); use the same name in `INCLUDE_ASM` lines and calls.
    In a module a static function needs no line: its place counts. Still assembly but called from C++: declare it without `static` until it is written.
 7. Land: `tools/land.sh "<what was done>"` from the lane.
 

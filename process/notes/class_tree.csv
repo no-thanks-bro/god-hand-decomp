@@ -1,0 +1,327 @@
+class,base,table,slots,constructor,constructor_args
+10bad_typeid,9exception,0x451008,2,0x31f360,1 int 0 float
+10cCockAlert,9cCockBase,0x41dc80,5,,
+10cCockEmBar,9cCockBase,0x41de90,5,,
+10cCockPlBar,9cCockBase,0x41e620,5,,
+10cCockRader,9cCockBase,0x41e6c8,5,,
+10cMotCamera,7cCamera,0x41d8f8,3,,
+10cObjSimple,8cObjBase,0x44b528,12,,
+10cSubScrMap,11cSubScrBase,0x41f5e0,6,,
+10espEmitter,5cNode,0x44fd58,10,0x302790,1 int 0 float
+11_ios_fields,,,,,
+11cCockScroll,9cCockBase,0x41e8c0,5,,
+11cDamageGive,11cDamageUnit,0x42c4b8,2,0x1fce20,1 int 0 float
+11cDamageTake,11cDamageUnit,0x42c498,2,0x1fd3b8,1 int 0 float
+11cDamageUnit,,0x42c4d8,2,,
+11cObjTestSet,8cObjBase,0x44b840,12,,
+11cSubScrBase,,0x41f190,6,,
+11cSubScrMenu,11cSubScrBase,0x41f6c8,6,,
+11cSubScrWaza,11cSubScrBase,0x41ff30,6,,
+12cCockBossBar,9cCockBase,0x41de48,5,,
+12cCockLoading,9cCockBase,0x41e0f0,5,,
+12cPartsCamera,7cCamera,0x41d930,2,0x1398d0,1 int 0 float
+12cSubScrBonus,11cSubScrBase,0x41f200,6,,
+12cTaskManager,,0x44d1c8,2,0x2d50c0,1 int 0 float
+12espEmitter01,10espEmitter,0x44fcf8,10,0x304d70,1 int 0 float
+12espEmitter02,10espEmitter,0x44fc98,10,0x304db0,1 int 0 float
+12espEmitter03,10espEmitter,0x44fc38,10,0x304df0,1 int 0 float
+12istdiostream,,,,,
+12ostdiostream,,,,,
+13bad_exception,9exception,0x451270,2,0x321848,1 int 0 float
+13cCockGameOver,9cCockBase,0x41df60,5,0x141678,1 int 0 float
+13cCockGetPoint,9cCockBase,0x41dfb0,5,,
+13cCockRoulette,9cCockBase,0x41e7f8,5,,
+13cCockSkipIcon,9cCockBase,0x41e910,5,,
+13cCockTutorial,9cCockBase,0x41e9b8,5,,
+13cSubScrOption,11cSubScrBase,0x41fb20,6,,
+14__si_type_info,16__user_type_info,0x450fd8,2,0x31f218,3 int 0 float
+14cCockActButton,9cCockBase,0x41dc20,5,,
+14cCockEventEdge,9cCockBase,0x41ded8,5,,
+14cCockPrintData,9cCockBase,0x41e668,5,,
+14cCollisionUnit,5cUnit,0x44baf8,3,0x2b8990,1 int 0 float
+14cSubScrGodReel,11cSubScrBase,0x41f388,6,,
+14cSubScrOptionT,11cSubScrBase,0x41fbe8,6,,
+15cCockMiddleBoss,9cCockBase,0x41e548,5,,
+15cCollisionShape,,0x44bed0 0x44bf80,10,0x2bb160,4 int 0 float
+15cCollisionSolid,,0x41d808,3,0x133988,1 int 0 float
+15cSceTaskManager,12cTaskManager,0x44d1a8,2,,
+15cSubScrShopMain,11cSubScrBase,0x41fdf8,6,,
+16__attr_type_info,9type_info,0x4511a8,1,,
+16__func_type_info,9type_info,0x451188,1,,
+16__ptmd_type_info,9type_info,0x451168,1,,
+16__ptmf_type_info,9type_info,0x451178,1,,
+16__user_type_info,9type_info,0x450ff0,2,0x31f2a8,2 int 0 float
+16cCockLastBossBar,9cCockBase,0x41e0a0,5,,
+16cCollisionScroll,,0x41d540,1,0x12e5c8,1 int 0 float
+17__array_type_info,9type_info,0x451158,1,,
+17__class_type_info,16__user_type_info,0x450fc0,2,0x31f188,4 int 0 float
+17cActionButtonUnit,6cOtTag,0x42c2b0,3,,
+17cCollisionManager,t8cManager1Z14cCollisionUnit,0x44ba68,7,0x2b8ae0,1 int 0 float
+18cCollisionShapeBox,15cCollisionShape,0x44bb80,10,,
+18cCollisionSolidBox,15cCollisionSolid,0x41d790,3,,
+19__builtin_type_info,9type_info,0x451198,1,,
+19__pointer_type_info,9type_info,0x4511b8,1,,
+19cCollisionScrollBox,21cCollisionScrollSolid,0x41d558,3,0x12d970,8 int 0 float
+19cCollisionShapeLine,15cCollisionShape,0x44bc40,10,,
+19cSubScrShopEntrance,11cSubScrBase,0x41fc60,6,,
+20cCollisionShapePoint,15cCollisionShape,0x44bbe0,10,,
+21cCollisionScrollBoard,21cCollisionScrollSolid,0x41d580,3,0x12cf70,6 int 2 float
+21cCollisionScrollSolid,,0x41d5a8,3,,
+21cCollisionShapeSphere,15cCollisionShape,0x44bd60,10,,
+21cCollisionSolidSphere,15cCollisionSolid,0x41d7e0,3,0x1339f0,3 int 1 float
+22_IO_istream_withassign,,,,,
+22_IO_ostream_withassign,,,,,
+22cCollisionShapeCapsule,15cCollisionShape,0x44bd00,10,,
+22cCollisionShapeRectbox,15cCollisionShape,0x44bb20,10,,
+22cCollisionSolidCapsule,15cCollisionSolid,0x41d7b8,3,,
+23cCollisionShapeCylinder,15cCollisionShape,0x44bca0,10,,
+3ios,11_ios_fields,0x45d340,1,0x38b748,3 int 0 float
+4cAdx,,,,,
+4cBgm,4cAdx,0x44cee8,1,0x2cc500,1 int 0 float
+4cObj,6cModel,0x41eaf0,12,0x14e598,1 int 0 float
+4pl00,7cPlBase,0x41d220,18,0x107e40,1 int 0 float
+4pl01,8cObjBase,0x41b6a0,12,,
+4pl03,7cPlBase,0x41b730,18,,
+5cEm00,7cEmBase,0x4479c8,28,0x201fa0,1 int 0 float
+5cEm12,8cGameObj,0x447ad0,18,,
+5cEm30,7cEmBase,0x447ba0,28,0x2772a8,1 int 0 float
+5cEm32,7cEmBase,0x447d48,28,0x278068,1 int 0 float
+5cEm3f,7cEmBase,0x447e68,28,0x279ce8,1 int 0 float
+5cEm53,8cGameObj,0x447f70,18,,
+5cEm57,8cGameObj,0x448028,18,,
+5cEm63,7cEmBase,0x4481a8,28,0x27b768,1 int 0 float
+5cEm66,7cEmBase,0x4483a8,28,0x27dd88,1 int 0 float
+5cEm6b,7cEmBase,0x448598,28,0x27ee68,1 int 0 float
+5cEm6c,7cEmBase,0x448788,28,0x281638,1 int 0 float
+5cEm7a,8cGameObj,0x448890,18,,
+5cEm7f,8cGameObj,0x448948,18,,
+5cEma2,7cEmBase,0x448ca0,28,0x284a28,1 int 0 float
+5cEma5,7cEmBase,0x448e20,28,0x289728,1 int 0 float
+5cEma6,7cEmBase,0x44a408,28,0x28b0f0,1 int 0 float
+5cEmad,7cEmBase,0x44a528,28,0x28e018,1 int 0 float
+5cNode,,0x44b310,2,0x2b5c20,3 int 0 float
+5cOl00,9cOmScrfix,0x420070,24,0x16f3b0,1 int 0 float
+5cOl01,9cOmScrfix,0x420158,24,0x16f698,1 int 0 float
+5cOl02,9cOmScrfix,0x420240,24,0x16f988,1 int 0 float
+5cOl03,9cOmScrfix,0x420328,24,0x16fc80,1 int 0 float
+5cOl04,9cOmScrfix,0x420410,24,0x16ff68,1 int 0 float
+5cOl05,9cOmScrfix,0x4204f8,24,0x170250,1 int 0 float
+5cOl06,8cOmGlass,0x4205e0,21,0x170538,1 int 0 float
+5cOl07,8cOmGlass,0x4206b0,21,0x1707c8,1 int 0 float
+5cOl08,8cOmGlass,0x420780,21,0x170a58,1 int 0 float
+5cOl09,8cOmGlass,0x420850,21,0x170ce8,1 int 0 float
+5cOl0a,8cOmDoor2,0x420920,20,0x170f00,1 int 0 float
+5cOl0c,7cOmBase,0x420ca0,20,0x171070,1 int 0 float
+5cOl0d,8cOmDoor2,0x420d68,20,0x171b10,1 int 0 float
+5cOl0e,7cOmBase,0x420ef0,20,0x171c90,1 int 0 float
+5cOl10,8cOmThrow,0x420fe0,21,0x1739f0,1 int 0 float
+5cOl11,8cOmThrow,0x4210d0,21,0x1747a8,1 int 0 float
+5cOl12,7cOmBase,0x4211d8,20,0x1755a8,1 int 0 float
+5cOl13,7cOmBase,0x4212e8,20,0x176c30,1 int 0 float
+5cOl14,9cOmScrfix,0x4213c0,24,0x1782b8,1 int 0 float
+5cOl15,9cOmScrfix,0x4214a8,24,0x178568,1 int 0 float
+5cOl16,7cOmBase,0x421590,20,0x178810,1 int 0 float
+5cOl17,9cOmScrfix,0x421658,24,0x178a70,1 int 0 float
+5cOl18,9cOmScrfix,0x421740,24,0x178d30,1 int 0 float
+5cOl19,8cOmThrow,0x421848,21,0x178fc8,1 int 0 float
+5cOl1a,8cOmThrow,0x421938,21,0x179d58,1 int 0 float
+5cOl1b,7cOmBase,0x421a08,20,0x17aad8,1 int 0 float
+5cOl1c,7cOmBase,0x421bb8,20,0x17b870,1 int 0 float
+5cOl1d,8cOmDoor2,0x421c80,20,0x17c4a8,1 int 0 float
+5cOl1f,8cOmThrow,0x421d68,21,0x17c620,1 int 0 float
+5cOl20,7cOmDoor,0x421e38,20,0x17d3d8,1 int 0 float
+5cOl21,7cOmBase,0x421f20,20,0x17d5d0,1 int 0 float
+5cOl22,7cOmBase,0x421fe8,20,0x17e0f8,1 int 0 float
+5cOl23,7cOmDoor,0x4220b0,20,0x17e828,1 int 0 float
+5cOl24,8cOmDoor2,0x422178,20,0x17ea98,1 int 0 float
+5cOl25,7cOmBase,0x422240,20,0x17ec08,1 int 0 float
+5cOl26,7cOmBase,0x422308,20,0x17ee40,1 int 0 float
+5cOl28,7cOmDoor,0x4223d0,20,0x17f270,1 int 0 float
+5cOl29,7cOmBase,0x422498,20,0x17f4e0,1 int 0 float
+5cOl2b,7cOmBase,0x422560,20,0x17fb48,1 int 0 float
+5cOl2c,7cOmBase,0x4226a8,20,0x1808e8,1 int 0 float
+5cOl2d,7cOmDoor,0x422770,20,0x181638,1 int 0 float
+5cOl2e,8cOmThrow,0x422858,21,0x181838,1 int 0 float
+5cOl2f,9cOmScrfix,0x422928,24,0x1825e0,1 int 0 float
+5cOl30,7cOmBase,0x422a80,20,0x182888,1 int 0 float
+5cOl31,8cOmGlass,0x422b48,21,0x183348,1 int 0 float
+5cOl32,9cOmScrfix,0x422c18,24,0x1835a0,1 int 0 float
+5cOl40,7cOmBase,0x422eb8,20,0x183848,1 int 0 float
+5cOm00,7cOmDoor,0x422f90,20,0x186738,1 int 0 float
+5cOm01,8cOmThrow,0x423078,21,0x186998,1 int 0 float
+5cOm02,9cOmScrfix,0x423148,24,0x187750,1 int 0 float
+5cOm03,9cOmScrfix,0x423230,24,0x1879c8,1 int 0 float
+5cOm04,7cOmBase,0x423338,20,0x187c88,1 int 0 float
+5cOm05,9cOmScrfix,0x423400,24,0x188a68,1 int 0 float
+5cOm06,9cOmScrfix,0x4234e8,24,0x188cf8,1 int 0 float
+5cOm07,7cOmBase,0x423608,20,0x188f80,1 int 0 float
+5cOm08,7cOmBase,0x423700,20,0x18a598,1 int 0 float
+5cOm09,8cOmThrow,0x4237e8,21,0x18b290,1 int 0 float
+5cOm0a,8cOmThrow,0x4238d8,21,0x18c098,1 int 0 float
+5cOm0b,8cOmThrow,0x4239c8,21,0x18cea0,1 int 0 float
+5cOm0c,8cOmThrow,0x423ab8,21,0x18dc58,1 int 0 float
+5cOm0d,9cOmScrfix,0x423b88,24,0x18ea10,1 int 0 float
+5cOm0e,8cOmGlass,0x423c70,21,0x18ec98,1 int 0 float
+5cOm0f,7cOmDoor,0x423d40,20,0x18eea8,1 int 0 float
+5cOm10,8cOmThrow,0x423e48,21,0x18f110,1 int 0 float
+5cOm11,7cOmBase,0x423f58,20,0x1901c8,1 int 0 float
+5cOm12,9cOmScrfix,0x424040,24,0x191ab0,1 int 0 float
+5cOm13,7cOmDoor,0x424128,20,0x191d38,1 int 0 float
+5cOm14,7cOmDoor,0x4241f0,20,0x191fa0,1 int 0 float
+5cOm15,7cOmBase,0x424328,20,,
+5cOm17,9cOmScrfix,0x4243f0,24,0x1929b0,1 int 0 float
+5cOm18,9cOmScrfix,0x4244d8,24,0x192c38,1 int 0 float
+5cOm19,9cOmScrfix,0x4245c0,24,0x192f68,1 int 0 float
+5cOm1a,9cOmScrfix,0x4246a8,24,0x1931f0,1 int 0 float
+5cOm1b,9cOmScrfix,0x424790,24,0x193468,1 int 0 float
+5cOm1c,9cOmScrfix,0x424878,24,0x193718,1 int 0 float
+5cOm1d,9cOmScrfix,0x424960,24,0x193998,1 int 0 float
+5cOm1e,9cOmScrfix,0x424a48,24,0x193c20,1 int 0 float
+5cOm1f,7cOmBase,0x424b68,20,0x193ea8,1 int 0 float
+5cOm20,9cOmScrfix,0x424c30,24,0x195c20,1 int 0 float
+5cOm21,7cOmBase,0x424d18,20,,
+5cOm22,7cOmBase,0x424e18,20,0x196058,1 int 0 float
+5cOm23,7cOmBase,0x424f28,20,0x197680,1 int 0 float
+5cOm24,8cOmGlass,0x425000,21,0x198ca8,1 int 0 float
+5cOm25,8cOmThrow,0x4250f0,21,0x198fb8,1 int 0 float
+5cOm26,8cOmGlass,0x4251c0,21,0x199dc0,1 int 0 float
+5cOm27,9cOmScrfix,0x425290,24,0x199fd0,1 int 0 float
+5cOm28,9cOmScrfix,0x425378,24,0x19a240,1 int 0 float
+5cOm29,9cOmScrfix,0x425460,24,0x19a4a8,1 int 0 float
+5cOm2a,9cOmScrfix,0x425548,24,0x19a720,1 int 0 float
+5cOm2b,9cOmScrfix,0x425630,24,0x19a998,1 int 0 float
+5cOm2c,9cOmScrfix,0x425718,24,0x19ac18,1 int 0 float
+5cOm2d,7cOmBase,0x425820,20,0x19ae98,1 int 0 float
+5cOm2e,9cOmScrfix,0x4258f0,24,0x19bbb8,1 int 0 float
+5cOm2f,9cOmScrfix,0x4259d8,24,0x19be28,1 int 0 float
+5cOm30,8cOmGlass,0x425ac0,21,0x19c118,1 int 0 float
+5cOm31,7cOmDoor,0x425b90,20,0x19c320,1 int 0 float
+5cOm32,8cOmThrow,0x425c78,21,0x19c588,1 int 0 float
+5cOm33,7cOmDoor,0x425d48,20,0x19d340,1 int 0 float
+5cOm34,8cOmGlass,0x425e10,21,0x19d5a8,1 int 0 float
+5cOm35,8cOmGlass,0x425ee0,21,0x19d7b0,1 int 0 float
+5cOm36,9cOmScrfix,0x425fb0,24,0x19d9c0,1 int 0 float
+5cOm37,9cOmScrfix,0x426098,24,0x19dc48,1 int 0 float
+5cOm38,9cOmScrfix,0x426180,24,0x19ded0,1 int 0 float
+5cOm39,9cOmScrfix,0x426268,24,0x19e1c0,1 int 0 float
+5cOm3a,9cOmScrfix,0x426350,24,0x19e448,1 int 0 float
+5cOm3b,9cOmScrfix,0x426438,24,0x19e6c0,1 int 0 float
+5cOm3c,9cOmScrfix,0x426520,24,0x19e938,1 int 0 float
+5cOm3d,9cOmScrfix,0x426608,24,0x19ebb8,1 int 0 float
+5cOm3e,9cOmScrfix,0x4266f0,24,0x19ee30,1 int 0 float
+5cOm3f,8cOmThrow,0x4267f8,21,0x19f0a8,1 int 0 float
+5cOm40,9cOmScrfix,0x4268c8,24,0x19fea8,1 int 0 float
+5cOm41,9cOmScrfix,0x4269b0,24,0x1a0120,1 int 0 float
+5cOm42,9cOmScrfix,0x426a98,24,0x1a0390,1 int 0 float
+5cOm43,9cOmScrfix,0x426b80,24,0x1a0608,1 int 0 float
+5cOm44,9cOmScrfix,0x426c68,24,0x1a0880,1 int 0 float
+5cOm45,9cOmScrfix,0x426d50,24,0x1a0af0,1 int 0 float
+5cOm46,7cOmBase,0x426e78,20,0x1a0d68,1 int 0 float
+5cOm47,7cOmBase,0x426f88,20,0x1a25a0,1 int 0 float
+5cOm48,9cOmScrfix,0x427060,24,0x1a3a98,1 int 0 float
+5cOm49,9cOmScrfix,0x427148,24,0x1a3d10,1 int 0 float
+5cOm4f,7cOmBase,0x427230,20,0x1a42e8,1 int 0 float
+5cOm50,7cOmBase,0x4272f8,20,0x1a5100,1 int 0 float
+5cOm51,7cOmBase,0x427400,20,0x1a5fd8,1 int 0 float
+5cOm52,7cOmBase,0x4274d0,20,0x1a6d68,1 int 0 float
+5cOm53,7cOmBase,0x4275c8,20,0x1a7788,1 int 0 float
+5cOm54,7cOmDoor,0x427690,20,0x1a8150,1 int 0 float
+5cOm55,7cOmBase,0x4277b8,20,0x1a8348,1 int 0 float
+5cOm56,7cOmBase,0x427880,20,0x1a86f8,1 int 0 float
+5cOm57,7cOmBase,0x427a58,20,0x1a88b0,1 int 0 float
+5cOm58,7cOmBase,0x427b20,20,0x1a9688,1 int 0 float
+5cOm59,7cOmBase,0x427cf0,20,0x1a9858,1 int 0 float
+5cOm5a,7cOmBase,0x427e60,20,0x1abd40,1 int 0 float
+5cOm5c,7cOmBase,0x427f48,20,0x1adb88,1 int 0 float
+5cOm5d,7cOmBase,0x428090,20,0x1ae798,1 int 0 float
+5cOm5e,7cOmBase,0x428160,20,0x1b0290,1 int 0 float
+5cOm5f,8cOmDoor2,0x428228,20,0x1b0b70,1 int 0 float
+5cOm60,7cOmBase,0x4282f0,20,0x1b0ce8,1 int 0 float
+5cOm71,7cOmBase,0x4283d8,20,0x1b1b38,1 int 0 float
+5cOm81,9cOmScrfix,0x4284a0,24,0x1b2220,1 int 0 float
+5cOmb0,7cOmBase,0x428588,20,0x1b24e8,1 int 0 float
+5cOmb2,7cOmBase,0x428650,20,0x1b36e0,1 int 0 float
+5cOmb3,7cOmBase,0x428778,20,0x1b39d0,1 int 0 float
+5cOmb5,7cOmBase,0x428840,20,0x1b56d8,1 int 0 float
+5cOmb6,7cOmBase,0x428928,20,0x1b6710,1 int 0 float
+5cOmbb,7cOmBase,0x428b58,20,0x1b8108,1 int 0 float
+5cOmbd,7cOmBase,0x428c20,20,0x1b87a8,1 int 0 float
+5cOmbe,7cOmBase,0x4290c8,20,0x1b8ff8,1 int 0 float
+5cOmbf,7cOmBase,0x429190,20,0x1bbac8,1 int 0 float
+5cOme9,7cOmBase,0x4294f0,20,0x1bde50,1 int 0 float
+5cOmea,7cOmBase,0x429620,20,0x1be8b0,1 int 0 float
+5cOmeb,7cOmBase,0x4296f0,20,0x1bf478,1 int 0 float
+5cUnit,,0x42c320 0x44bf30,3,,
+5dbObj,8cObjBase,0x450b28,12,,
+5esp01,7espBase,0x44e090,16,0x2ffa90,1 int 0 float
+5esp02,7espBase,0x44e238,16,0x2ffad0,1 int 0 float
+5esp03,8espStrip,0x44e300,17,0x2e3480,1 int 0 float
+5esp04,7espBase,0x44e538,16,0x2ffb38,1 int 0 float
+5esp05,7espBase,0x44e640,16,0x2ffb80,1 int 0 float
+5esp06,7espBase,0x44e6d8,16,0x2e81d8,1 int 0 float
+5esp07,7espBase,0x44e770,16,0x2e9b68,1 int 0 float
+5esp08,7espBase,0x44e820,16,0x2ffc20,1 int 0 float
+5esp09,8espStrip,0x44e8c8,17,0x2ebf08,1 int 0 float
+5esp15,7espBase,0x44ea10,16,0x2ffc88,1 int 0 float
+5esp16,7espBase,0x44eab8,16,0x2ffcc8,1 int 0 float
+5esp18,7espBase,0x44eb70,16,0x2ffd08,1 int 0 float
+5esp19,7espBase,0x44ec68,16,0x2ffd48,1 int 0 float
+5esp20,7espBase,0x44ee38,16,0x2ffd88,1 int 0 float
+5esp21,7espBase,0x44ef08,16,0x2ffdc8,1 int 0 float
+5esp22,7espBase,0x44efa0,16,0x2ffe10,1 int 0 float
+5esp24,7espBase,0x44f078,16,0x2ffe50,1 int 0 float
+5esp25,7espBase,0x44f1c8,16,0x2ffe90,1 int 0 float
+5esp26,7espBase,0x44f270,16,0x2ffed0,1 int 0 float
+5esp29,7espBase,0x44f308,16,0x2fff10,1 int 0 float
+5esp30,7espBase,0x44f3a0,16,0x2fff50,1 int 0 float
+5esp31,8espStrip,0x44f448,17,0x2f56c0,1 int 0 float
+5esp32,8espStrip,0x44f4f8,17,0x2f61c8,1 int 0 float
+5esp33,7espBase,0x44f598,16,0x2fffe0,1 int 0 float
+5esp35,7espBase,0x44f630,16,0x300020,1 int 0 float
+5esp36,8espStrip,0x44f6d8,17,0x2f7110,1 int 0 float
+5esp37,8espStrip,0x44f7d0,17,0x2f7cd8,1 int 0 float
+5esp38,7espBase,0x44f880,16,0x3000b0,1 int 0 float
+5espFF,7espBase,0x44fdf8,16,,
+6cModel,6cParts,0x41ea90,7,0x1495a0,1 int 0 float
+6cOtTag,5cUnit,0x42c2d8,3,,
+6cParts,,0x41eca0,1,0x14ff80,1 int 0 float
+6espSys,,0x450080,1,0x305a18,1 int 0 float
+7cCamera,,0x41d8b8,2,0x1380a8,1 int 0 float
+7cEmBase,8cGameObj,0x44a660,28,0x28eb00,1 int 0 float
+7cOmBase,8cGameObj,0x428a20,20,0x1b6e90,1 int 0 float
+7cOmDoor,7cOmBase,0x4292f0,20,0x1bbeb8,1 int 0 float
+7cOmItem,7cOmBase,0x429b88,20,0x1c0068,1 int 0 float
+7cPlBase,8cGameObj,0x41b598,18,0x100280,1 int 0 float
+7dbClass,,0x44d388,1,0x2d9e18,1 int 0 float
+7espBase,7espWork,0x44fad0,16,0x2fbcc8,1 int 0 float
+7espWork,5cNode,0x44fb60,7,0x2fbd98,1 int 0 float
+7filebuf,9streambuf,0x45d220,17,,
+7istream,,,,,
+7objCock,8cObjBase,0x450c38,12,0x3184e0,1 int 0 float
+7ostream,,,,,
+8_IO_FILE,,,,,
+8bad_cast,9exception,0x451020,2,0x31f3f8,1 int 0 float
+8cGameObj,8cObjBase,0x44ae28,18,0x2a7338,1 int 0 float
+8cHeatSys,,0x44aef8,1,0x2a98a8,1 int 0 float
+8cObjBase,4cObj,0x41ebe8,12,0x14e990,1 int 0 float
+8cOmDoor2,7cOmBase,0x429420,20,0x1bd580,1 int 0 float
+8cOmGlass,7cOmBase,0x4297d8,21,0x1bfac8,1 int 0 float
+8cOmThrow,7cOmBase,0x429dd8,21,0x1c7d98,1 int 0 float
+8cOmTrump,7cOmBase,0x429ec8,20,0x1c8f80,1 int 0 float
+8dbEffErr,,0x44d3c0,1,,
+8espStrip,7espBase,0x44e960,17,,
+8iostream,,,,,
+8objDummy,8cObjBase,0x450b98,12,,
+8stdiobuf,7filebuf,0x45dae8,17,,
+9cCockBase,,0x41dcc8,5,,
+9cCockItem,9cCockBase,0x41e038,5,,
+9cCockMess,9cCockBase,0x41e138,5,,
+9cOmScrfix,7cOmBase,0x429c80,24,0x1c27e8,1 int 0 float
+9cOmWeapon,7cOmBase,0x42aa98,20,0x1c9140,1 int 0 float
+9cPlCamera,10cMotCamera,0x41dbb0,3,0x139bc8,1 int 0 float
+9cTaskWork,,0x44d1e8,1,,
+9exception,,0x451288,2,0x3218e0,1 int 0 float
+9objScroll,4cObj,0x450ce8,12,,
+9streambuf,8_IO_FILE,0x45d2b0,17,0x38b3a8,2 int 0 float
+9type_info,,0x451038,1,0x31f488,2 int 0 float
+t8cManager1Z14cCollisionUnit,,0x44bab0,7,0x2ba178,3 int 0 float

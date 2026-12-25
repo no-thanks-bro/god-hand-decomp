@@ -48,6 +48,7 @@ build of its own, and all share one store of finished results.
 | `permute.py` | searches for a form that matches better (`cppforms.py` has the steps) |
 | `lreg.py`, `gcse.py`, `loops.py` | why a variable got its register or its place on the stack, and what the compiler takes out of a loop |
 | `members.py` | uses of a class member, and a safe way to rename it everywhere |
+| `given.py`, `rename_func.py OLD NEW` | the names that the game's symbol tables lack: checks their tables, shows one; renames a function everywhere (`test_rename_func.py` tests both) |
 | `bakeoff.py` | compares compilers and flags on a folder of sample functions |
 
 ## First versions from the assembly
