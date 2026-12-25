@@ -28,6 +28,7 @@ int ADXF_StopNw(ADXF adxf);
 int ADXF_Seek(ADXF adxf, int pos, int type);
 int ADXF_GetFsizeSct(ADXF adxf);
 int ADXF_GetStat(ADXF adxf);
+int func_00329298(void); /* GUESS: 1 when the disc cannot be read */
 }
 
 #endif

@@ -68,7 +68,7 @@ void cHeap::link(HEADER *p, HEADER *pPrev) {
     pPrev->pNext = p;
 }
 
-void *cHeap::shrink(void *p, unsigned int size) {
+void *cHeap::shrink(void *p, unsigned int size, unsigned int) {
     HEADER *pHeader = header(p);
     size += sizeof(HEADER);
     if (pHeader->size >= size) {

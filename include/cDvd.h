@@ -44,17 +44,47 @@ public:
         ADXF adxf;           /* 0x84 */
     };
 
+    cDvd();
+    void Init();
+    void Move();
+    eDvdId Read(const char *path, void *buf, eDvdId id, unsigned int size, unsigned int offset, unsigned int priority);
     /* size 0: the whole file */
     eDvdId ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int size, unsigned int offset, unsigned int priority);
+    /* the whole file; *pSize: the size of its memory */
+    eDvdId ReadAllocSize(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int *pSize, unsigned int offset, unsigned int priority);
+    int Cancel(eDvdId id);
+    void CancelAll();
     int Check(eDvdId id); /* eCheck */
     void CheckSleep(eDvdId id); /* like CheckWait(), but other tasks run meanwhile */
     void CheckWait(eDvdId id);
+    void WaitReading();
     bool FileExist(const char *path);
+    u8 CheckDisc(); /* every frame */
+    u8 IsDiscError();
+
+private:
+    void Clear(REQUEST *p);
+    void Idle();
+    void Start(); /* the request with the highest priority */
+    void Reading();
+    eDvdId NewId();
+    REQUEST *GetFree();
+    void Open(REQUEST *p);
+    int GetStat();
+    void End();
+    int IsWrongDisc();
+    int IsDriveReady();
+
+    /* GUESS: that this is a function of its own */
+    static int IsUsed(REQUEST *pReq, int no) {
+        REQUEST *p = &pReq[no];
+        return p->used;
+    }
 
     REQUEST *m_pReading;            /* 0x0000 */
     REQUEST m_Request[REQUEST_NUM]; /* 0x0004 */
     int m_LastId;                   /* 0x1104 */
-    int m_Step;                     /* 0x1108 eStep */
+    u32 m_Step;                     /* 0x1108 eStep */
     u8 m_DiscError;                 /* 0x110C the disc cannot be read */
     int m_ErrorTime;                /* 0x1110 frames until the error ends, once the disc is there again */
 };

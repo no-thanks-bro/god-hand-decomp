@@ -4,7 +4,7 @@ main,0x2a9498,init__5cHeapPvUii,ours
 main,0x2a9528,release__5cHeap,ours
 main,0x2a9538,alloc__5cHeapUiUi,ours
 main,0x2a9620,link__5cHeapPQ25cHeap6HEADERT1,ours
-main,0x2a9648,shrink__5cHeapPvUi,ours
+main,0x2a9648,shrink__5cHeapPvUiUi,ours
 main,0x2a96c0,getSize__5cPoolUiUiUi,ours
 main,0x2a96d8,init__5cPoolPvUiUiUi,ours
 main,0x2a9708,clear__5cPool,ours

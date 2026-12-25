@@ -20,7 +20,7 @@ public:
     void release();
     void clear(); /* one free block again */
     void *alloc(unsigned int size, unsigned int align);
-    void *shrink(void *p, unsigned int size); /* 0 when the block is smaller than that */
+    void *shrink(void *p, unsigned int size, unsigned int align = 16); /* 0 when the block is smaller than that */
     void free(void *p);
 
     static HEADER *header(void *p) { return (HEADER *)p - 1; }
