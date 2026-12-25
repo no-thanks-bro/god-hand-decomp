@@ -1,10 +1,10 @@
 #include <new>
 #include "cOl2c.h"
+#include "cCollisionScroll.h"
 #include "cDamageUnit.h"
 #include "cSnd.h"
 #include "espSys.h"
 #include "rnd.h"
-#include "include_asm.h"
 
 static void (cOl2c::*Rno0_func[])() = {
     &cOl2c::R0_wait,
@@ -27,7 +27,44 @@ cOl2c::~cOl2c() {
     }
 }
 
-INCLUDE_ASM(Initialize__5cOl2c);
+int cOl2c::Initialize() {
+    cOmBase::Initialize();
+
+    cVec size(2.0f, 3.5f, 1.6f);
+    {
+        cVec ofs(0.0f, 1.5f, 0.5f);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        if (m_pDamageTake) {
+            m_pDamageTake->AddDamageCollSphere(getParts(0)->m_Mtx, ofs, 0.7f);
+            m_pDamageTake->m_Flag |= 1;
+            m_pDamageTake->SetDamageCollActive(true);
+        }
+    }
+    initHp(297);
+
+    cVec box(size.x, size.y, size.z);
+    box += 0.1f;
+    cVec ofs(0.0f, size.y * 0.5f, 0.0f);
+    cVec rot(0.0f, 0.0f, 0.0f);
+    SCROLL_ATTR attr[6] = {
+        { 0x20000 },
+        { 0x40000 },
+        { 0x10000 },
+        { 0x10000 },
+        { 0x10000 },
+        { 0x10000 }
+    };
+    const cMatrix *mtx = &m_Mtx;
+    g_CollScr.createBox(this, mtx, ofs, rot, box, attr[0], attr[1], attr[2], attr[3], attr[4], attr[5]);
+    m_ShakeTimer = 0;
+    m_IsFireStart = false;
+    m_IsFire = false;
+    bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
+    bitOn(m_OmFlag, 7);
+    bitOn(m_OmFlag, OM_FLAG_TARGET);
+    bitOn(m_GameObjFlag, 4);
+    return 1;
+}
 
 /* The layers 2 to 4 show the damage, 5 the open object; the colour goes from blue over green to red. */
 void cOl2c::updateMesh() {
