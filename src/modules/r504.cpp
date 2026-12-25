@@ -1,0 +1,96 @@
+#include <new>
+
+#include "bit.h"
+#include "cCockpit.h"
+#include "cEmBase.h"
+#include "cEmManage.h"
+#include "cEmSetParam.h"
+#include "cEmWrap.h"
+#include "cEvent.h"
+#include "cRoomSave.h"
+#include "cSaveManager.h"
+#include "cScenario.h"
+#include "cSceAtManager.h"
+#include "cSnd.h"
+#include "Sys.h"
+#include "vec.h"
+
+/* a battle with a boss, a scene before it and a scene after it */
+class cR504 {
+public:
+    cR504();
+    void Move();
+    static void BossControlTask();
+    int NumberEm();
+};
+
+enum {
+    ROOM_FLAG_OPENING = 0x80000000 /* the opening scene was shown */
+};
+
+static cR504 *pRoom;
+inline cR504 *&Room() { return pRoom; }
+
+void R504Init() {
+    Room() = new cR504;
+    getCockpit()->m_BossBar.roomInit();
+}
+
+void R504Move() {
+    if (Room()) {
+        Room()->Move();
+    }
+}
+
+cR504::cR504() {
+    Sce()->taskExec(BossControlTask, -1);
+}
+
+void cR504::Move() {
+}
+
+void cR504::BossControlTask() {
+    cR504 *room = Room();
+    if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
+        while (g_SceAt.isHit(0, SCE_HIT_0) != 1) {
+            Sce()->sleep(1);
+        }
+        Sce()->waitEventStartOk();
+        if (!bitCk(Sys.m_Flag58c, 0x35)) {
+            Event.playStartWait(0x21);
+        }
+        g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
+    }
+    cVec pos(0.02f, 1.59f, -9.03f);
+    cVec ang(0.0f, 2.9496064f, 0.0f);
+    SaveManager()->setCheckPoint(false, &pos, &ang);
+    Snd.SetBgmState(BGM_STATE_1);
+    {
+        cEmWrap em(1);
+        em.release();
+        cEmWrap boss(0);
+        g_EmSet.setEm(boss.m_No);
+        int num;
+        while ((num = room->NumberEm()) > 0) {
+            Sce()->debugPrint("EmCtrl:wait em(%d)", num);
+            Sce()->sleep(1);
+        }
+    }
+    Sce()->waitEventStartOk();
+    Sce()->sleep(30);
+    Event.playStartWait(0x22);
+    Sce()->beginRoomJump(0x21, cVec(*(const cVec *)V0001), 0.0f, 0, 0, 1);
+    Sce()->exit();
+}
+
+int cR504::NumberEm() {
+    int num = 0;
+
+    for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
+        cEmBase *em = p->m_pEm;
+        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+            num++;
+        }
+    }
+    return num;
+}

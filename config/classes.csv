@@ -442,7 +442,7 @@ PetitDevilId,,0xed8,no,23,at least
 pl00,cPlBase,0x1690,yes,185,operator new
 pl01,cObjBase,0x20e0,yes,11,operator new
 pl03,cPlBase,0x14c0,yes,4,operator new
-Poker,,0x48a0,yes,10,operator new
+Poker,,0x3060,yes,10,hand
 PokerId,,0x68c,no,4,at least
 Quaternion,,0x10,no,24,at least
 r301CannonGameId,,0x68c,no,18,at least

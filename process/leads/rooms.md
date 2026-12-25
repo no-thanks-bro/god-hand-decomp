@@ -102,3 +102,9 @@ r04e, r400, r023, r202, r401, r704 match complete with stand-ins; r801 lacks one
 - A wait whose test is not copied in front of the loop: `do { if (done) break; Sce()->sleep(1); } while (1);` (r302). Two `cEmWrap` that share a place on the stack stand in blocks of their own.
 - r007 is whole: a task sets its bits of `m_StopFlag2` first, `m_StopFlag[0]` last, and takes the pointer to its game after that; at the end `m_FrameRate` comes before the bits. `Poker.h` and `BlackJack.h` hold only what the room uses; their files own them.
 - r408 is whole: a block-local `cEmWrap` for each enemy; `cEma2.h` and `cCockGetPoint.h` hold only what is known.
+- r005, r504, r509, r602, r603, r605 are whole; r508 lacks `checkBridge` (`process/parked/r508/`). r005: the room's class is derived from `Slot2` without a constructor of its own, its pointer is `Slot2 *`; the rows of the reels are locals with initial values.
+  New, only with what the rooms use: `cOl1b.h`, `cOm5a.h`, `Slot2.h`, `cCockItem.h` (`cCockpit` + 0x1910).
+- Sizes of the rooms that are left (bytes of code): r003 1020, r606 3040, r702 3728, r507 3904, r103 4128, r205 4148, r405 4260, r006 4416, r305 4620, r505 4664, r206 4700, r608 4748, r105 4764, r200 5500, r701 5524, r604 5552, r304 5628, r404 5764, r101 5884,
+  r802 6252, r300 6264, r607 6432, r001 6452, r204 6668, r022 7052, r601 7284, r600 8748, r000 9760, r021 10004, r201 10192, r102 10536, r409 10640, r700 11404, r100 11876, r040 12292, r020 14020, r301 17040, r501 22068. r604, r606, r607, r608 follow the pattern of r603 and r605.
+- r003 (draft of the whole file in `process/parked/r003/`, lacks `R003Init`, `MoveFlag`): `taskEvent` is that of r002 and matches. `MoveFlag` is like r203: six flags `om030` to `om035` (`cOl1c`, its `Cloth` at 0xD80), the names in a `.data` table; their number is a constant that stands in `.rodata`.
+  The object holds time, width (0.5) and speed (0.01) of the gust.

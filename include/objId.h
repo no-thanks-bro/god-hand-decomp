@@ -144,11 +144,13 @@ enum eObjId {
     OBJ_ID_ITEM_GOLD_200 = 0x3C4,
     OBJ_ID_ITEM_LIFE_3C8 = 0x3C8, /* gives life, or 200 gold when the player has all of it */
     OBJ_ID_ITEM_LIFE_3D0 = 0x3D0, /* gives all life, or 1000 gold when the player has it */
+    OBJ_ID_ITEM_GOLD_3D2 = 0x3D2,
     OBJ_ID_ITEM_GOLD_1000_3D7 = 0x3D7,
     OBJ_ID_ITEM_GOLD_2000 = 0x3D8,
     OBJ_ID_ITEM_KEY = 0x3D9,      /* cCoreSave::getKeyNum */
     OBJ_ID_ITEM_3DA = 0x3DA,      /* 0x3DA to 0x3DD: a thing that is counted, up to 9 */
     OBJ_ID_ITEM_KEY_CARD = 0x3E3, /* cCoreSave::getKeyCardNum */
+    OBJ_ID_ITEM_NONE = 0x9C1,     /* GUESS: cEmWrap::setDropItem: the enemy leaves nothing */
 
     /* objects */
     OBJ_ID_OL00 = 0x400,
