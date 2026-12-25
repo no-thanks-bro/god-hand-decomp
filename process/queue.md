@@ -9,12 +9,6 @@ an object that holds the pointer gives this; a plain pointer does not. (a) Which
 initialisers of these globals, their size and place in `.bss`, neighbours, a constructor, how they are assigned and passed on, functions where two forms differ. (b) Test the best on at least 15 functions of five rooms and of main, also on functions that do NOT read again: a form that is right for one group must not break the other.
 (c) Rule 2 (one constant of two widths): `Light_curent_set2`, `Del_LightData`. (d) Unit `classFADE` (0x307208 to 0x3078dc) of its own with `opt` 0 in `config/units.csv`; look for its neighbours at the same level. Output: the rule in `docs/compiler.md` and two lines for every agent in `process/guide.md`.
 
-**Part F3b: (lane 3) C++ in the build of main, the rest.** F3 landed the linker step (`tools/deadstrip.py`) with `src/cRelSys.cpp`. Open: (a) blocker: `comparison()` in `tools/progress.py` refuses
-a main file with a removed function ("C, but not compared"), because an empty answer of `not_compared` falls back to the old list. Accept exactly the names that `deadstrip.strip()` put into `unit['gone']` in this build, nothing else.
-Tests that must stay red: a function of the game that is in the source but differs, one that is missing, one that is misnamed, a removed name that the game does have. (b) `tools/verify.sh` prints the wrong leftovers after the build
-(`deadstrip.py --notes`), at every landing; they do not make it fail yet. (c) Prove a leftover, "WRONG after" and one complete file on real files of the game, not only in `test_deadstrip.py`: a small file with leftovers, all its functions in C++, landed.
-(d) `newunit.py` opens a file of main in one step. You may change `progress.py` and `verify.sh` (`ALLOW_PROTECTED=1`), never so that a check becomes weaker.
-
 **Part F4b: (lane 7) names of the virtual slots.** Open points in `process/leads/names.md`. A slot without a name in the game gets one of ours, once for all its classes, beginning with the most used: `cObj` 9 (187 functions), `cNode` 1,
 `espWork` 2 and 4, `cOmBase` 19, `cCockBase` 1, 3, 4, `cOmThrow` 20, `cSubScrBase` 1 to 5, then the others. Read at least three implementations and one caller before naming; not understood: it stays open. Then the 6 constructors with arguments and the
 return and argument types of all named slots (they decide the callers' code), written where the headers can take them.
@@ -32,10 +26,11 @@ The four operators of `operator_new` stand in main too (0x30f550 to 0x30f5f0, no
 **Part F6b: (lane 10) `Event`, `McPort` and `r6xx`.** `process/leads/rooms.md`. Split `Event` and `McPort` into their files (blocks found by `tools/modunits.py`, 7 each; names from the paths there), rows proven or marked as guesses, everything identical. Then `r6xx` (one source for r600 to r608: `waitEmAllDead`, `waitDevil`, ...), complete;
 the headers it needs come from F6c and H1. Then the smallest file of `Event`.
 
-**Part F7: work without agents** (after F3b). (a) `tools/sisters.py` maps names by address, not by demangling, and adds missing members; (b) `tools/propagate.py`: after a landing, every exact near-copy of the
-new functions in all files is written, compiled, checked and landed as one commit, started by `land.sh` in the background; (c) `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared
-header changed, lands nothing, prints what improved. Tests in `selftest.py`. (d) `tools/units.py` lost its test that a type function stands in the file of its type name; put it back from
-`process/tools/type_borders.py` (it holds for all 289 that can be checked).
+**Part F7a: (lane 3) one library header; work without agents.** (a) `include/new` (written for the modules) and `include/new.h` (for main) declare the same types: make one of them, the form that both main and the modules prove (`#include <new>`, namespace, `#pragma interface`, the names in the type information), used by `cSubScrBase`, `operator_new` and all later files. Land at once.
+(b) `tools/units.py` lost its test that a type function stands in the file of its type name; put it back from `process/tools/type_borders.py` (it holds for all 289 that can be checked), remove that file. (c) `tools/sisters.py` maps names by address, not by demangling, and adds missing members;
+(d) `tools/propagate.py`: after a landing, every exact near-copy of the new functions in all files is written, compiled, checked and landed as one commit, started by `land.sh` in the background (lane 6 owns `land.sh`: agree on the call through `process/leads/propagate.md`). Tests in `selftest.py`.
+
+**Part F7b: parked functions** (after F7a). `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared header changed, lands nothing, prints what improved.
 
 **Part F8: (lane 6) landing.** `check_rules.py` refuses constructors of nested classes (`__Q27cRelSys4cRel`): allow them. In `land.sh`: before the join, a check of a few seconds for a type, `enum`, macro or global that two headers declare; a second automatic try when only the join failed. `check_rules.py`: catches words about the process in comments.
 Measure: landing under 90 s with 10 lanes, refused under one in five.

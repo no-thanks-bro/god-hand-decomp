@@ -1,10 +1,10 @@
 # State
 
-**Where we are: 0.013% (25 December 2026): foundation; 9 functions in C++.** 6,356 distinct game functions, 2,540,648 bytes
+**Where we are: 0.025% (25 December 2026): foundation; 14 functions in C++, the first complete file of main (`cSubScrBase`).** 6,356 distinct game functions, 2,540,648 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F4 and the tools of F5 have landed. P1, F9, F3b, F6c, H1, F8, F4b, P2, H2, F6b run in lanes 1 to 10. Next: F7 after F3b, more rooms after F6c, the other pilots after H1 and H2.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P1, F9, F7a, F6c, H1, F8, F4b, P2, H2, F6b run in lanes 1 to 10. Next: F7b after F7a, more rooms after F6c, the other pilots after H1 and H2.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
