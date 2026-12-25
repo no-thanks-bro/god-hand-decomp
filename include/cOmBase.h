@@ -41,6 +41,7 @@ public:
     enum eOmFlag {
         OM_FLAG_CALC_ALWAYS = 3, /* the matrices are made anew in each frame */
         OM_FLAG_MOVED = 4,       /* setPos or setRot was called; moveEnd makes the matrices anew */
+        OM_FLAG_6 = 6,           /* room 0x400 takes it off its two drums while a scene runs */
         OM_FLAG_TARGET = 8,      /* can be a target */
         OM_FLAG_NO_TARGET = 13
     };

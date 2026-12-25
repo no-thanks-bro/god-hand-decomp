@@ -1,26 +1,18 @@
-/* r401, whole file: all 3 functions match. Waits for headers: what stands between the two marks are stand-ins, put the #includes of the
-   owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/. */
 #include <new>
 
 #include "cCockpit.h"
-#include "cCollisionUnit.h"
+#include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
 #include "cGameObj.h"
 #include "cPlBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
+#include "cSceAtManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
+#include "objId.h"
 #include "types.h"
-
-/* stand-ins: begin */
-class cEmSetParam { public: int setEm(u8 no); void stopEmSet1Time(); u8 f[0x3C]; };
-extern cEmSetParam g_EmSet;
-enum eScehitType { SCE_HIT_0 };
-class cSceAtManager { public: int isHit(u32 no, eScehitType type); u8 f[0x40]; };
-extern cSceAtManager g_SceAt;
-/* stand-ins: end */
 
 class cR401 {
 public:

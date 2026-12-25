@@ -1,26 +1,17 @@
-/* r202, whole file: all 6 functions match. Waits for headers: what stands between the two marks are stand-ins, put the #includes of the
-   owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/. */
 #include <new>
 
 #include "bit.h"
 #include "cCockpit.h"
-#include "cCollisionUnit.h"
+#include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
+#include "objId.h"
 #include "Sys.h"
 #include "types.h"
-
-/* stand-ins: begin */
-class cEmSetParam { public: int setEm(u8 no); void stopEmSet1Time(); u8 f[0x3C]; };
-extern cEmSetParam g_EmSet;
-void KeyStop();
-void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
-void displayScrollLayer(u32 layer, bool on);
-/* stand-ins: end */
 
 class cR202 {
 };
