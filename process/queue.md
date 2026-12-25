@@ -8,7 +8,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part S9b: (lane 2)** the rest of `src/file_2b2438.cpp` (39 of 81 functions are done), then the mathematics of phase 3: `cArea`, `mtx_scale`, `mtx`, `motion_math` (`fpuSqrt()` is there now).
 
-**Part F9h: `getEmNum`, `chekcEmNum`** (open, `decomp-wall`): the count of the living enemies of a place, unsolved in seven rooms (r043, r04f, r402, r803, r804, r805, r6xx) and probably in more; `process/leads/rooms.md`, drafts in `process/parked/`. Fresh eyes: all places of the game with this loop side by side first, main too.
+**Part F9h: (lane 10) `getEmNum`, `chekcEmNum`**: the count of the living enemies of a place, unsolved in seven rooms (r043, r04f, r402, r803, r804, r805, r6xx) and probably in more; `process/leads/rooms.md`, drafts in `process/parked/`. Fresh eyes: all places of the game with this loop side by side first, main too.
 
 **Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler. (d) A natural source for the copy of a matrix (`cMatrix::operator=`, 5 places in 4 functions) or proof that there is none.
 
@@ -40,7 +40,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Part S3b:** `cOtTag` (0x1f6ed8, 3,644; `process/leads/cOtTag.md`), then `cE3` (`process/parked/cE3/`, all 9 match with stand-ins), `cDataManager::load`, `move` (parked, 96% and 89%).
 **Part S3c:** `scroll_set`, `PathFinding`, `cOtManager::getNo` (one register); `process/leads/system.md`.
 **Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
-**Part S5b: (lane 10)** `cBgm` (0x2cc500, 4,296 bytes), then the movie player (0x2d36e8 on, now in `cSpline`, probably a file of its own; `cMoviePlayer.h`, `process/leads/cMovie.md`), `cMovie::Move` (parked, 95%).
+**Part S5c:** the movie player (0x2d36e8 on, now in `cSpline`, probably a file of its own; `process/leads/cMovie.md`), `cBgm::UpdateLevel` (parked, 90%), `cMovie::Move` (parked, 95%).
 **Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
 **Part S7c:** `tim2` (4 parked functions, `process/leads/tim2.md`), `dbClass` (0x2d9bc0, 804), 0x30e660 of `bg_mode` (1,688; `process/leads/bg_mode.md`), `classFADE::move` (`process/leads/classFADE.md`).
 **Part S8:** the sub screens `cSubScrBonus`, `cSubScrShopEntrance`, `cSubScrOption`, `cSubScrOptionT`, `cSubScrGodReel` (12,268 together, model `src/cSubScrBase.cpp`).
