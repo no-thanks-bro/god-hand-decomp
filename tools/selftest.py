@@ -1696,9 +1696,9 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         for name, (rel, stmt) in sorted(R.ORDINARY.items()):
             made = "#define %s(x) %s\n" if name == "MAKE_ABS" else "inline void %s(int p)\n{\n    %s;\n}\n"
             text = made % (name, stmt)
-            other = "include/vu0y.h"
+            other = "include/y.h"                             # not vu0*.h: there every vector helper is allowed
             cases = [("the text of the list", rel, text, ""),
-                     ("one changed operand", rel, re.sub(r'(%\d|\$f?\d+), ', "$2, ", text, count=1), "another text"),
+                     ("one changed operand", rel, re.sub(r'(%\d|\$v?f?\d+), ', "$2, ", text, count=1), "another text"),
                      ("one more instruction", rel, text.replace('" :', '\\naddu $2, $3, $4" :', 1), "another text"),
                      ("other constraints", rel, text.replace(' : "', ' : "m"(q), "', 1), "another text"),
                      ("another name", rel, text.replace(name, "Another"), ""),
@@ -1713,8 +1713,10 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
             if name in real:
                 with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
                     t = f.read()
-                i = t.index("#define %s(" % name if name == "MAKE_ABS" else " %s(" % name)
-                cases.append(("the header's text", rel, t[t.rindex("\n", 0, i) + 1:t.index("\n" if name == "MAKE_ABS" else "\n}\n", i) + 3], ""))
+                k = t.index("#define %s(" % name if name == "MAKE_ABS" else " %s(" % name)
+                cases += [("the header itself", rel, t, ""),
+                          ("a second one behind it in the header", rel, t.replace("\n#endif", "\ninline void f() {\n    asm(\"nop\");\n}\n\n#endif", 1), "")]
+                check("check_rules.py: %s stands in %s" % (name, rel), k > 0)
             for what, r, t, want in cases:
                 got = list(R.check_asm(r, t, listed))
                 ok = not got if what.startswith("the ") else len(got) >= 1 and any(want in g for g in got)

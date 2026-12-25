@@ -38,7 +38,7 @@ product of two matrices (9 places: 0x133bc8, ...). The functions `capVu0...` fro
 - x, y, z copied with `lwc1` / `swc1` and w = 1.0f: `cVec b(a.x, a.y, a.z)`. Tested on `cOl00` and `cOl01` against a copy constructor of that form: the same code.
 - A constructor with `sqc2 $vf0` at offsets of the object: members of type `cVec`.
 
-## The form of `a - b` (proposal, not live: `asm_vec/sub/vec.patch`)
+## The form of `a - b` (decided on 25 December 2026, live in `include/vec.h`)
 
 **The vector instructions stand in the body of `operator-` itself, not in a function that it calls**: `cVec r; asm("lqc2 a; lqc2 b; vsub.xyz; sqc2" : "=m"(r.v) : "r"(v), "r"(o.v)); return r;`. The block, its operands and `volatile` stay as decided.
 Why: a called helper gets its own copies of the two addresses, made after the constructor of `r`; in the operator itself they are its parameters, which exist before.
@@ -56,5 +56,4 @@ Why: a called helper gets its own copies of the two addresses, made after the co
 - `operator*`: only `return cVec(*this) *= s` gives `GetDistCalcPointSegment`, 0x2f6bb8 and `R0_break__5cOm01`; a named local, with the helper or with the instructions in the operator, does not.
 - `operator+`: `return cVec(*this) += o` and a named local gave the same score everywhere. The patch takes the first because `*` has it: by analogy, not proven.
 - The other blocks written directly in their members instead of helpers: also the same code everywhere. So helpers or not is open for them; the patch leaves them.
-- `tools/check_rules.py` refuses the patch: it knows assembly only in named functions of `include/vu0*.h`, and does not read `operator-` as a function name. The main session has to allow it for `include/vec.h`.
 - Not matched yet, with the same score in both forms: `calcParabolaVector__7cOmBase...` 96%, 0x1c20d8 62%, 0x2bb488 and 0x2bcd58 57%, `AddWind__5Cloth...` 54%.

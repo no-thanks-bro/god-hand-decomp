@@ -75,13 +75,17 @@ public:
     }
     cVec &operator*=(const cMatrix &m); /* mtx.h */
     cVec operator+(const cVec &o) const {
-        cVec r = *this;
-        r += o;
-        return r;
+        return cVec(*this) += o;
     }
     cVec operator-(const cVec &o) const {
         cVec r;
-        vu0SubVectorXYZ(r.v, v, o.v);
+        __asm__ __volatile__(
+            "lqc2 $vf4, 0(%1)\n"
+            "lqc2 $vf5, 0(%2)\n"
+            "vsub.xyz $vf4, $vf4, $vf5\n"
+            "sqc2 $vf4, %0"
+            : "=m"(r.v)
+            : "r"(v), "r"(o.v));
         return r;
     }
     cVec operator*(f32 s) const {

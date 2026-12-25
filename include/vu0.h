@@ -30,17 +30,6 @@ inline void vu0AddVectorXYZ(f32 (&d)[4], const f32 *s) {
         : "r"(s));
 }
 
-/* d = a - b; w is that of a */
-inline void vu0SubVectorXYZ(f32 (&d)[4], const f32 *a, const f32 *b) {
-    __asm__ __volatile__(
-        "lqc2 $vf4, 0(%1)\n"
-        "lqc2 $vf5, 0(%2)\n"
-        "vsub.xyz $vf4, $vf4, $vf5\n"
-        "sqc2 $vf4, %0"
-        : "=m"(d)
-        : "r"(a), "r"(b));
-}
-
 /* d -= s; w stays */
 inline void vu0SubVectorXYZ(f32 (&d)[4], const f32 *s) {
     __asm__ __volatile__(

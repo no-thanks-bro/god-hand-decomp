@@ -11,8 +11,8 @@ FAIL (nothing lands):
       listed there. It is for system control instructions, which the compiler cannot produce (sync, sync.p, ei,
       bc0t / bc0f, the state of the vector unit 1). The list is empty so far;
       in the helpers of ORDINARY below, which hold ordinary instructions because the game's programmers
-      wrote them that way (the compiler never makes this code): each by its name, in its file, with exactly
-      the statement listed there, operands included. No others;
+      wrote them that way (the compiler never makes this code), and in operator- of cVec: each by its name, in its
+      file, with exactly the statement listed there, operands included. No others;
       in a function of config/vector_functions.csv: a function that is as a whole one block of vector
       code. It has one asm statement and no control flow, and in the game at least 85% of its
       instructions are vector or 128-bit ones. tools/progress.py reports these functions apart;
@@ -78,6 +78,9 @@ CONTROL = {}
 # name: (file, the whole statement; every string is one line)
 ORDINARY = {
     "fpuSqrt": ("include/fpu.h", '__asm__ __volatile__("sqrt.s %0, %1" : "=f"(r) : "f"(x))'),
+    # vector instructions, but in the member itself: a helper that it calls gives other code
+    "operator-": ("include/vec.h", '__asm__ __volatile__("lqc2 $vf4, 0(%1)\\n"\n "lqc2 $vf5, 0(%2)\\n"\n "vsub.xyz $vf4, $vf4, $vf5\\n"\n "sqc2 $vf4, %0" '
+                  ': "=m"(r.v) : "r"(v), "r"(o.v))'),
 }
 # name: (file, SHA-1 of the whole statement without white space and comments: statement_hash())
 WHOLE = {}
@@ -146,7 +149,7 @@ def definitions(code):
         if x.group(0) == "{":
             h = code[head:i]
             cls = re.search(r"\b(?:class|struct|union|enum|namespace)\s+\w+\s*$", h)
-            m = re.search(r"([~\w]+)\s*\([^{}]*\)\s*(?:const\s*)?(?::[^{};]*)?$", h, re.S)
+            m = re.search(r"(operator\s*[^\w\s()]+|[~\w]+)\s*\([^{}]*\)\s*(?:const\s*)?(?::[^{};]*)?$", h, re.S)
             if m and not cls:
                 e = closing(code, i, "{", "}")
                 out.append((m.group(1), head, i, e, any(around)))
@@ -387,6 +390,7 @@ def check_asm(rel, text, listed):
     if not found:
         return
     funcs = functions(code)
+    members = {d[1] for d in definitions(code) if d[4]}           # defined inside a class: inline without the word
     unit = os.path.splitext(rel.split("/", 1)[1])[0]
     seen = {}
     for m in found:
@@ -396,7 +400,7 @@ def check_asm(rel, text, listed):
         if name in ORDINARY and ORDINARY[name][0] == rel and (name == "MAKE_ABS") == (f is None):
             seen[name] = seen.get(name, 0) + 1
             w = "a second asm statement in %s" % name if seen[name] > 1 else ordinary_bad(text, code, m, name)
-            if f and not re.search(r"\binline\b", code[f[1]:f[2]]):
+            if f and f[1] not in members and not re.search(r"\binline\b", code[f[1]:f[2]]):
                 w = "asm in %s, which is not an inline function" % name
             if w:
                 yield at + w
