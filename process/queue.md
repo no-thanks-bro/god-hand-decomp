@@ -37,6 +37,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 **Part S1c:** `cRoomSave`: `initEm` (84.7%), `loadWait` (95.5%), parked, not tried with `-g`. `cEmWrap` (0x295978, 2,268; `process/leads/cEmWrap.md`; its headers are there but `cEma2`).
 **Part S3b:** `cOtTag` (0x1f6ed8, 3,644; `process/leads/cOtTag.md`), then `cE3` (`process/parked/cE3/`, all 9 match with stand-ins), `cDataManager::load`, `move` (parked, 96% and 89%).
+**Part P3c: (lane 1)** `cOtManager` and `pad` (19 functions match, unlanded in the lane; `classPAD_WORK` is part of `pad`), then pad `move`, `scroll_set`.
 **Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
 **Part S5:** (lane 10) `cMovie` (0x2b48a0, 4,904), `cBgm` (0x2cc500, 4,296).
 **Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
