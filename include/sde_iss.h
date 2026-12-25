@@ -6,6 +6,12 @@
 
 /* GUESS: the names of the types and of their members */
 struct SDE_ISS_TBL {
+    enum {
+        ATTR_NO_SRD = 0x2,     /* m_Attr: a long sound is not put into the room with stereo output */
+        ATTR_NO_SRD_DPL = 0x4, /* the same with surround output */
+        ATTR_CHANGE = 0x20     /* takes the channel of a sound with the same priority */
+    };
+
     short m_BlkNo;                /* 0x00 */
     short m_ReqNo;                /* 0x02 */
     unsigned short field_0x04;    /* 0x04 */
@@ -16,10 +22,10 @@ struct SDE_ISS_TBL {
     unsigned short m_SetFlag;     /* 0x0A: what a request changes: 1 volume, 2 surround volume, 4 pan, 8 pitch */
     unsigned short m_Flag;        /* 0x0C */
     unsigned short m_Attr;        /* 0x0E */
-    unsigned short m_SteVol;      /* 0x10 */
-    unsigned short m_SrdVol;      /* 0x12 */
-    unsigned short m_StePan;      /* 0x14 */
-    unsigned short m_SrdDir;      /* 0x16 */
+    short m_SteVol;               /* 0x10 */
+    short m_SrdVol;               /* 0x12 */
+    short m_StePan;               /* 0x14 */
+    short m_SrdDir;               /* 0x16 */
     short m_PitchMin;             /* 0x18 */
     short m_PitchMax;             /* 0x1A */
     unsigned short m_PitchAdd;    /* 0x1C */
@@ -42,14 +48,14 @@ struct SDE_ISS_REQ {
     short m_Time;                 /* 0x10: of the fade before the end */
     unsigned short field_0x12;    /* 0x12 */
     unsigned short field_0x14;    /* 0x14 */
-    unsigned short field_0x16;    /* 0x16 */
+    unsigned short m_SsqFlag;     /* 0x16 */
     unsigned short m_SteVol;      /* 0x18 */
     unsigned short m_SrdVol;      /* 0x1A */
     unsigned short m_Pan;         /* 0x1C */
     unsigned short m_Pitch;       /* 0x1E */
     SDE_ISS_TBL m_Tbl;            /* 0x20 */
     unsigned char field_0x40[8];  /* 0x40 */
-    unsigned short field_0x48;    /* 0x48 */
+    unsigned short m_LongNo;      /* 0x48: a long sound: its number in the block */
     unsigned short field_0x4a[3]; /* 0x4A */
 };
 
@@ -61,7 +67,7 @@ struct SDE_CHANNEL {
     short m_No;                   /* 0x02 */
     unsigned char m_Type;         /* 0x04 */
     unsigned char m_Kind;         /* 0x05 */
-    unsigned short field_0x06;    /* 0x06 */
+    unsigned short m_LongNo;      /* 0x06 */
     SDE_VOICE *m_pVoice;          /* 0x08 */
     unsigned int m_FrameCnt;      /* 0x0C */
     int m_SndId;                  /* 0x10 */
@@ -90,6 +96,10 @@ struct SDE_VOICE {
         SET_PITCH = 0x4,
         SET_OUT = 0x8
     };
+    /* bits of m_SsqFlag */
+    enum {
+        SSQ_OWN_PAN = 0x2 /* the pan of the sound itself, not the one of the sequence */
+    };
 
     unsigned short m_BeFlag;      /* 0x00 */
     short m_No;                   /* 0x02 */
@@ -106,20 +116,20 @@ struct SDE_VOICE {
     unsigned short m_ReqNo;       /* 0x1E */
     unsigned short field_0x20;    /* 0x20 */
     unsigned short m_Flag;        /* 0x22 */
-    unsigned short field_0x24;    /* 0x24 */
-    unsigned short m_ReqSteVol;   /* 0x26 */
-    unsigned short m_ReqSrdVol;   /* 0x28 */
-    unsigned short m_ReqVol;      /* 0x2A: the one of the two that the sound output needs */
-    unsigned short m_ReqPan;      /* 0x2C */
+    unsigned short m_SsqFlag;     /* 0x24 */
+    short m_ReqSteVol;            /* 0x26 */
+    short m_ReqSrdVol;            /* 0x28 */
+    short m_ReqVol;               /* 0x2A: the one of the two that the sound output needs */
+    short m_ReqPan;               /* 0x2C */
     unsigned short m_ReqPitch;    /* 0x2E */
     SDE_FADE m_Fade;              /* 0x30 */
-    unsigned short m_SteVol;      /* 0x38 */
-    unsigned short m_SrdVol;      /* 0x3A */
+    short m_SteVol;               /* 0x38 */
+    short m_SrdVol;               /* 0x3A */
     short m_Vol;                  /* 0x3C */
     unsigned short m_OutVol;      /* 0x3E */
-    unsigned short m_StePan;      /* 0x40 */
-    unsigned short m_SrdDir;      /* 0x42 */
-    unsigned short m_OutPan;      /* 0x44 */
+    short m_StePan;               /* 0x40 */
+    short m_SrdDir;               /* 0x42 */
+    short m_OutPan;               /* 0x44 */
     unsigned short m_PitchRnd;    /* 0x46 */
     unsigned short m_PitchAdd;    /* 0x48 */
     unsigned short m_OutPitch;    /* 0x4A */
@@ -177,6 +187,7 @@ extern SDE_VOICE_STAT Sde_voice_stat[SDE_VOICE_HARD];
 extern SDE_VOICE_OUT Sde_voice_out[SDE_VOICE_HARD];
 
 extern "C" {
+void SdeIssReqMain();
 int SdeIssReqPlay(SDE_ISS_REQ *req);
 void SdeChannelInit(SDE_CHANNEL *ch, SDE_ISS_REQ *req);
 void SdeVoiceInit(SDE_VOICE *voice, SDE_ISS_REQ *req);
@@ -190,31 +201,38 @@ void SdeIssReqParam(SDE_ISS_REQ *req);
 void SdeVoiceSetVol(SDE_VOICE *voice, SDE_ISS_REQ *req, unsigned short bit);
 void SdeVoiceSetPan(SDE_VOICE *voice, SDE_ISS_REQ *req, unsigned short bit);
 void SdeVoiceSetPitch(SDE_VOICE *voice, SDE_ISS_REQ *req, unsigned short bit);
-void func_0037C6A0(SDE_VOICE *voice);
+int SdeIssReqSrdGet(SDE_ISS_REQ *req);
+void SdeVoiceLongVol(SDE_VOICE *voice);
+void SdeVoiceLongPan(SDE_VOICE *voice);
 void SdeVoiceStatGet();
 void SdeChannelCount();
+void SdeVoiceMain();
 void SdeVoiceFade(SDE_VOICE *voice);
+void SdeVoiceCalc(SDE_VOICE *voice);
 void SdeVoiceOutSet();
 SDE_CHANNEL *SdeChannelGet(SDE_ISS_TBL *tbl);
+SDE_CHANNEL *SdeChannelGetPrio(SDE_ISS_TBL *tbl);
 SDE_CHANNEL *SdeChannelSearchId(int id);
-SDE_CHANNEL *func_0037D0A8(int id);
+SDE_CHANNEL *SdeChannelSearchSub(int id);
 SDE_CHANNEL *SdeChannelSearchBlk(unsigned short blk);
 void SdeChannelFree(SDE_VOICE *voice);
 SDE_ISS_REQ *SdeIssReqGet();
 SDE_ISS_REQ *SdeIssReqSearchId(unsigned char kind, int id);
 SDE_ISS_REQ *SdeIssReqSearchBlk(unsigned char kind, short blk);
+SDE_VOICE *SdeVoiceGet(signed char ch);
 SDE_VOICE *SdeVoiceGetAny(signed char ch);
 SDE_VOICE *SdeVoiceGetCore(signed char ch);
 SDE_VOICE *SdeVoiceGetCh(signed char ch);
 void SdeVoiceClear(SDE_VOICE *voice);
 void SdeVoiceCalcVol(SDE_VOICE *voice);
+void SdeVoiceCalcOut(SDE_VOICE *voice);
 void SdeVoiceCalcPan(SDE_VOICE *voice);
 void SdeVoiceCalcPitch(SDE_VOICE *voice);
-int SdePitchRand(SDE_ISS_TBL *tbl);
+short SdePitchRand(SDE_ISS_TBL *tbl);
 void SdeVoiceStop(SDE_VOICE *voice);
 void SdeVoiceFadeOut(SDE_VOICE *voice, short time);
-void func_00378020(SDE_FADE *fade);
-void func_00378070(SDE_FADE *fade);
+void SdeFadeSpdSet(SDE_FADE *fade);
+void SdeFadeStep(SDE_FADE *fade);
 }
 
 #endif

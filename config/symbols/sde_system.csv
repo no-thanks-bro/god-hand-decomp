@@ -1,0 +1,13 @@
+image,addr,name,from
+main,0x373118,setFile__10SDE_PLAYERiP12SDE_LONG_HEDi,ours
+main,0x373298,play__10SDE_PLAYERi,ours
+main,0x3733c8,release__10SDE_PLAYER,ours
+main,0x373430,stop__10SDE_PLAYER,ours
+main,0x373560,setOutVol__10SDE_PLAYERfi,ours
+main,0x3735e0,setPitch__10SDE_PLAYERffi,ours
+main,0x373690,setPan__10SDE_PLAYERii,ours
+main,0x373708,setPos__10SDE_PLAYERii,ours
+main,0x373770,getStat__10SDE_PLAYER,ours
+main,0x3738a0,setVol__10SDE_PLAYERfi,ours
+main,0x373a68,isSrd__10SDE_PLAYER,ours
+main,0x373b68,getChNum__10SDE_PLAYER,ours

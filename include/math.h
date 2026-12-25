@@ -6,6 +6,8 @@
 extern "C" {
 #endif
 
+float cosf(float x);
+float sinf(float x);
 float sqrtf(float x);
 
 #ifdef __cplusplus

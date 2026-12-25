@@ -14,7 +14,31 @@ struct SDE_SYSTEM_VOL {
     short m_AdjSsqSe;       /* 0xE */
 };
 
+/* the volumes that count now */
+struct SDE_SYSTEM_NOW {
+    short field_0x00;       /* 0x0 */
+    short m_IssSe;          /* 0x2 */
+    short m_StrBgm;         /* 0x4 */
+    short m_StrSe;          /* 0x6 */
+    short m_SsqBgm;         /* 0x8 */
+    short m_SsqSe;          /* 0xA */
+};
+
 struct SDE_SYSTEM_WORK {
+    /* m_OutMode */
+    enum {
+        OUT_MONO,
+        OUT_STEREO,
+        OUT_SURROUND
+    };
+    /* m_VoiceNum */
+    enum {
+        NUM_ISS,
+        NUM_STR,
+        NUM_SSQ,
+        NUM_ALL,
+        NUM_MAX
+    };
     /* bits of m_ResetFlag */
     enum {
         ISS_VOL = 0x1,
@@ -29,10 +53,12 @@ struct SDE_SYSTEM_WORK {
     int m_FrameCnt;                 /* 0x10 */
     int m_OutMode;                  /* 0x14 */
     int m_SndId;                    /* 0x18: the last number given to a sound */
-    unsigned char field_0x1c[6];    /* 0x1C */
+    int m_VoiceGet;                 /* 0x1C: how a free voice is looked for */
+    unsigned short m_Rnd;           /* 0x20 */
     unsigned short m_ResetFlag;     /* 0x22: what the voices that play have to take over */
-    unsigned char field_0x24[4];    /* 0x24 */
+    unsigned char m_VoiceNum[NUM_MAX]; /* 0x24: voices that play */
     SDE_SYSTEM_VOL m_Vol;           /* 0x28 */
+    SDE_SYSTEM_NOW m_VolNow;        /* 0x38 */
 };
 
 /* the kinds of sound a voice belongs to */
@@ -52,6 +78,9 @@ extern SDE_SYSTEM_WORK Sde_system;
 
 extern "C" {
 int SdeSndIdGet();
+int SdeSystemOutModeGet();
+unsigned char SdeRnd();
+void SdePanVolGet(unsigned short ang, float *left, float *right);
 void SdeVoiceReset(unsigned char kind, unsigned short type);
 void SdeIssReqMain();
 void SdeIssMain();
