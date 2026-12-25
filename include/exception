@@ -1,0 +1,22 @@
+/* The C++ library: the base of all exceptions. */
+#ifndef __EXCEPTION__
+#define __EXCEPTION__
+
+#pragma interface "exception"
+
+extern "C++" {
+
+namespace std {
+
+class exception {
+public:
+    exception() {}
+    virtual ~exception() {}
+    virtual const char *what() const;
+};
+
+} // namespace std
+
+} // extern "C++"
+
+#endif

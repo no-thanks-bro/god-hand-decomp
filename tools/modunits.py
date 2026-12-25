@@ -11,8 +11,9 @@ every module of the list.
 config/module_units.csv     unit,name_from,start_from,bytes,like,modules
   name_from   path (its path is in a string), class (the file holds the type name of this class), module (the
               file with the module's own class), guess
-  start_from  why the file starts there: block (a new block of literals), names (a function without literals, by
-              its name), none (the file has no ordinary function: only literals, variables or inline functions)
+  start_from  why the file starts there: block (a new block of literals), path (it does not include the C++ library, its
+              literals begin without "bad_alloc"; a string names the file), names (a function without literals, by its
+              name), none (the file has no ordinary function: only literals, variables or inline functions)
   bytes       size of its code in the first module, inline functions included
   like        the unit that shares most of its functions exactly, from 20% on: common bytes / bytes of the larger one
 config/module_sections.csv  where the units lie in every module (tools/modbuild.py). Besides the files:
@@ -100,7 +101,7 @@ def check():
                 bad.append('%s: %s has no code' % (n, u))
             code[u].setdefault(tuple(tuple(m.masked(f)) for f in fs if '.text' in d and f.addr < d['.text'][1]), []).append(n)
         # one block of literals for each file, and the type name of a class in the file of its functions
-        starts = [d['.rodata'][0] for u, d in us if '.rodata' in d and u not in OTHER]
+        starts = [d['.rodata'][0] for u, d in us if '.rodata' in d and u not in OTHER and table.get(u, {}).get('start_from') != 'path']
         if starts != blocks(m, us):
             bad.append('%s: the files do not begin at the blocks of literals' % n)
         ro = {u: d['.rodata'] for u, d in us if '.rodata' in d and u not in OTHER}

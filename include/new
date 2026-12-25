@@ -1,0 +1,30 @@
+/* The C++ library: operator new and delete. */
+#ifndef __NEW__
+#define __NEW__
+
+#pragma interface "new"
+
+#include <exception>
+
+extern "C++" {
+
+namespace std {
+
+class bad_alloc : public exception {
+public:
+    virtual const char *what() const throw() { return "bad_alloc"; }
+};
+
+} // namespace std
+
+void *operator new(__SIZE_TYPE__ size);
+void *operator new[](__SIZE_TYPE__ size);
+void operator delete(void *p);
+void operator delete[](void *p);
+
+inline void *operator new(__SIZE_TYPE__, void *place) { return place; }
+inline void *operator new[](__SIZE_TYPE__, void *place) { return place; }
+
+} // extern "C++"
+
+#endif

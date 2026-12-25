@@ -7,7 +7,7 @@
     asm/modules/<module>/<unit>.s             the code of a unit
     asm/modules/<module>/<unit>.<section>.s   its .data, .rodata, ...
     asm/modules/<module>/names.ld             the names made up here (func_, D_, .L), for the other objects of the module
-    asm/modules/<module>/inline.ld            the places of the inline functions (vtables.ld, vtables.gcc_except_table.ld: virtual tables), each a section
+    asm/modules/<module>/inline.ld            the places of the inline functions (inline.rodata.ld: static members of templates; vtables.ld, vtables.gcc_except_table.ld: virtual tables), each a section
     asm/modules/<module>/symbols.txt          name of the ELF file, then the symbols in the order of the module's table
 
 A module stores every relocated field, so all names in the assembly are exact: %hi, %lo, jal and .word

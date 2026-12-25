@@ -112,7 +112,7 @@ def asm_file(module, unit, section):
 
 def once_script(module, unit, section):
     """The part of the linker script with the places of the inline functions or of the virtual tables in a section."""
-    return 'asm/modules/%s/%s%s.ld' % (module, unit, section if section == '.gcc_except_table' else '')
+    return 'asm/modules/%s/%s%s.ld' % (module, unit, section if section in ('.gcc_except_table', '.rodata') else '')
 
 
 @functools.lru_cache(None)                                # a file system call takes long on the host folder

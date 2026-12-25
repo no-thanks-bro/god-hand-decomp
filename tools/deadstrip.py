@@ -60,7 +60,7 @@ ABS = 0xFFF1
 R32, R26, HI16, LO16 = 2, 4, 5, 6
 MASK = {R32: 0, R26: 0xFC000000, HI16: 0xFFFF0000, LO16: 0xFFFF0000}     # what the linker leaves of a field
 # the places of the sections of their own: (row of the table of units, section) -> what their names begin with
-ONCE = {('inline', '.text'): '.gnu.linkonce.t.', ('inline', '.data'): '.gnu.linkonce.d.', ('vtables', '.data'): '.gnu.linkonce.d.',
+ONCE = {('inline', '.text'): '.gnu.linkonce.t.', ('inline', '.data'): '.gnu.linkonce.d.', ('inline', '.rodata'): '.gnu.linkonce.r.', ('vtables', '.data'): '.gnu.linkonce.d.',
         ('vtables', '.gcc_except_table'): '.gnu.linkonce.d.'}      # in a module they can stand behind the exception table too
 SECTIONS = ('.text', '.data', '.rodata', '.bss')        # of a compiled object, besides those of inline functions
 
