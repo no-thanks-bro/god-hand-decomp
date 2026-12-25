@@ -13,7 +13,8 @@ config/module_units.csv     unit,name_from,start_from,bytes,like,modules
               file with the module's own class), guess
   start_from  why the file starts there: block (a new block of literals), path (it does not include the C++ library, its
               literals begin without "bad_alloc"; a string names the file), names (a function without literals, by its
-              name), none (the file has no ordinary function: only literals, variables or inline functions)
+              name), class (as path, but only the functions of the class show it), none (the file has no ordinary
+              function: only literals, variables or inline functions)
   bytes       size of its code in the first module, inline functions included
   like        the unit that shares most of its functions exactly, from 20% on: common bytes / bytes of the larger one
 config/module_sections.csv  where the units lie in every module (tools/modbuild.py). Besides the files:
@@ -23,8 +24,8 @@ config/module_sections.csv  where the units lie in every module (tools/modbuild.
     vtables     all virtual tables
 
 How the borders are proven: every file that includes the C++ library begins its .rodata with "bad_alloc" (an unused
-string of that header), at an address divisible by 16, and the type name of every class with virtual
-functions stands in the .rodata of its own file.
+string of that header), at an address divisible by 8, and the type name of every class with virtual
+functions stands in the .rodata of its own file (in several files when all its virtual functions are inline).
 
 Library: load() -> {unit: row}, unit_of(module, address) -> name or ''.
 """
@@ -41,6 +42,7 @@ import modbuild as mb  # noqa: E402
 
 UCSV = os.path.join(im.ROOT, 'config', 'module_units.csv')
 OTHER = ('runtime', 'linker', 'inline', 'vtables')
+NO_BLOCK = ('path', 'class')
 BLOCK = re.compile(rb'bad_alloc\0')
 
 
@@ -101,11 +103,13 @@ def check():
                 bad.append('%s: %s has no code' % (n, u))
             code[u].setdefault(tuple(tuple(m.masked(f)) for f in fs if '.text' in d and f.addr < d['.text'][1]), []).append(n)
         # one block of literals for each file, and the type name of a class in the file of its functions
-        starts = [d['.rodata'][0] for u, d in us if '.rodata' in d and u not in OTHER and table.get(u, {}).get('start_from') != 'path']
+        starts = [d['.rodata'][0] for u, d in us if '.rodata' in d and u not in OTHER and table.get(u, {}).get('start_from') not in NO_BLOCK]
         if starts != blocks(m, us):
             bad.append('%s: the files do not begin at the blocks of literals' % n)
         ro = {u: d['.rodata'] for u, d in us if '.rodata' in d and u not in OTHER}
-        home = {c: u for c, t in type_names(m) for u, (lo, hi) in ro.items() if lo <= t < hi}
+        homes = {c: {u for u, (lo, hi) in ro.items() if b'\0%d%s\0' % (len(c), c.encode()) in m.data[lo - 1:hi]}
+                 for c, t in type_names(m) for lo, hi in ro.values() if lo <= t < hi}
+        home = {c: min(u) for c, u in homes.items() if len(u) == 1}
         for f in m.funcs:
             c, u = f.demangled.split('(')[0].rpartition('::')[0], unit_of(n, f.addr)
             if u and c in home and home[c] != u:
@@ -114,9 +118,11 @@ def check():
         at = sorted([(r[0], u) for u, d in us for s, r in d.items() if (u, s) != ('inline', '.text')] + inline_starts(n))
         starts = [a for a, _ in at]
         owner = lambda a: at[bisect.bisect_right(starts, a) - 1][1]  # noqa: E731
+        bss = [d['.bss'] for u, d in us if '.bss' in d and u not in OTHER]       # a member of a global object has a name
+        member = lambda t: any(lo <= t < hi and any(m.sym_at(x) for x in range(lo, t)) for lo, hi in bss)  # noqa: E731
         end, users = m.sections['.text'][1], collections.defaultdict(set)
         for a, r in m.reloc_at.items():
-            if a < end and isinstance(r[1], int) and not m.sym_at(r[1]):
+            if a < end and isinstance(r[1], int) and not m.sym_at(r[1]) and not member(r[1]):
                 users[r[1]].add(owner(a))
         for t, who in users.items():
             who = who | {owner(t)}

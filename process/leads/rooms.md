@@ -4,8 +4,10 @@
   every module has `operator_new` (the four operators, 144 bytes, one source for all 81, written), and the room's file. Besides: `r6xx` (the same file in r600 to r608: `isDeadEm`, `waitEmDead`,
   `waitEmAllDead`, `waitDevil`, `checkDevil`, `getEmNum`, `r6xx_setLever`..., `setHmMess`; copied by the linker, no inline functions), `PetitDevilId` (r040), `r301CannonBall`, `r301CannonGame`,
   `r301CannonGameId` (r301), `cSkillList` (r000; the same file is in main at 0x2c8e60, there with removed functions). Files are linked in the order of their names; `cSkillList` does not include the C++ library.
-- `Event` and `McPort` are still one file each besides `operator_new`: split them in `config/module_sections.csv` at the blocks that `tools/modunits.py` finds (7 each). Names from the paths: `EventSystem/cEventAdditionalLight`,
-  `cMcBoot`, `cMcLoad`, `cMcPort`, `cMcSave`, by class also `cMcSys` and `cEventWait`.
+- `Event` (19 files) and `McPort` (6) are split, one file per class, in the order of their names; each class `cEventXxx` has one global object `EventXxx`, and the objects stand in the same order. Proven by a path or a type name: `cEventAdditionalLight`,
+  `cMcBoot`, `cMcLoad`, `cMcPort`, `cMcSave`; the others by their class. Not proven: `cEventActorWork` is in the file `cEventActor`, `EventInterpolateFloat` at the end of `cEventEnv`; `cEventDebug` has only its object, no code;
+  `McPortLast` (after `cMcSys`) has only "bad_alloc", name unknown. In `Event` two blocks "bad_alloc" have several candidates: 0xcdd8 is given to `cEventEffect` (or `cEventCamera`, `cEventDebug`), 0xcdf0 to `cEventEnv` (or `cEventFade`).
+  0xce10 is `cEventObjLight` very likely: all three files that use `World_light_work` begin with a block. Their `.bss` begins at 0xcf00 and 0x11480: there is no `.sbss`.
 - The four operators stand in main too (0x30f550 to 0x30f5f0, now inside the unit `dbObj`): the same source, so a file border is there (not tested).
 - `include/new` and `include/exception` give the text "bad_alloc"; a room's file includes `<new>`, directly or through a header. The inline functions of `<string>`
   (`lexicographical_compare...`) are in 41 rooms, those of `cEvent` (`getReserve...`, `isSetReserve...`) in others: they tell which headers a room includes. Which one brings which: open.
