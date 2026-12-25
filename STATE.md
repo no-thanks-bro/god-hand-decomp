@@ -5,7 +5,7 @@
 
 **Next steps**
 1. The usage limit was reached with all 12 lanes at work. After a break: `tools/lane.sh status`, look at the changed files of each lane (work that is not landed stays there), then a fresh agent for each lane with its part:
-   1 A6 (tries to refute the helpers for number conversions, `process/leads/asm_itof.md`; **the main session decides after it**), 2 S9e (areas, `file_2b2438`), 3 B6c (`cCollisionUnit`: 87 functions ready, waits for `tools/deadstrip.py`; then `cDamageUnit`),
+   1 A6 (tries to refute the helpers for number conversions, `process/leads/asm_itof.md`; **the main session decides after it**), 2 free (its last part landed; next: `cArea` from 0x1f8ad8 with the scaled `hitCheckQuad`, the 4 parked of `mesh`), 3 B6c (`cCollisionUnit`: 87 functions ready, waits for `tools/deadstrip.py`; then `cDamageUnit`),
    4 R9 (rooms), 5 B4c (open functions of `cEmManage`), 6 **`cEm00`: the whole class in `cEm00.h`, then slice S38**, 7 O5 (objects), 8 `rename_func.py --list`, then `cSnd` with the two FAKE places of `cBgm::UpdateLevel`, 9 effects with `packet.h` (`esp32`, 31, 19),
    10 B5 (saves), 11 B2c (`cScenario` rest, `cSceAtManager`), 12 O6d (seven objects).
    As soon as `cEm00.h` holds the whole class: slices S35, S39, S19 to other lanes (`process/leads/enemies.md`). Then O7, O8, B7 to B10, minigames, Quaternion / cSpline / IK, S1c to S14, T2.
