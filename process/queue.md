@@ -30,7 +30,7 @@ One file of each kind, small, complete with names and data: a player file, an en
 Each writes down what its kind has in common (`process/leads/<kind>.md`). Then compare `decomp-worker` with `decomp-wall` on two equal files and decide who does the mass work.
 
 
-**Part P2e: (lane 8) `sde_adx`** (0x37be98, 18,796 bytes): the 14 parked drafts, then the other 43 with the class from 0x37da28; 0x37c720 (two `div.s` without `nop`) decides whether the sound code had `-g`. Functions that need `std::string` stay `INCLUDE_ASM`.
+**Part P2f: (lane 8)** the class of `sde_adx` from 0x37da28 (30 functions), then `sde_testmenu` (0x378540), `sde_system` (0x372c80), `file_375860`. The sound code is compiled without `-g`. Functions that need `std::string` stay `INCLUDE_ASM`.
 
 ## Phase 2: mass work
 

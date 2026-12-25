@@ -1,10 +1,10 @@
 # State
 
-**Where we are: 0.327% (25 December 2026): foundation done, first files and rooms; 72 functions in C++, about 110 more match and wait in `process/parked/` for shared headers.** 6,355 distinct game functions, 2,540,420 bytes
+**Where we are: 2.6% (25 December 2026): foundation and shared headers done, mass work has begun; 451 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Lanes: 1 P3b, 2 F9g, 3 F7d, 4 F6e, 5 P1b, 6 S2b, 7 S1b, 8 P2d, 9 H2d, 10 S5, 11 S3, 12 S7. Next: R7 (the parked rooms, after lanes 4 and 12), S6, S4, R6, P2d, F4d, S8 to S15, more rooms.
+1. Lanes: 1 P3c, 2 A2, 3 F7d, 4 R7, 5 O1, 6 S7b, 7 O4, 8 P2f, 9 H2d, 10 S5b, 11 O2, 12 O3. Next: T1, S3b, O5 to O8, S1c, S6, S4, R6, F4d, S8 to S14, more rooms.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -21,7 +21,7 @@
 - 855 library functions are named; 123 names are only likely (`process/notes/library_names.csv`).
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
-- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` for main, sound and modules, main also with `-g` (that explains the `nop` in front of its divisions); `classFADE` is `-O0` (`docs/compiler.md`).
+- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` for main, sound and modules, main also with `-g`, its sound code not (that explains the `nop` in front of its divisions); `classFADE` is `-O0` (`docs/compiler.md`).
   Globals that the game reads again after a store to a member (**decided** 25 December 2026, `docs/compiler.md`): the compiler stays unchanged, since every place has a natural form that gives the game's code. Pointers: `inline T *&X() { return g_X; }`, used as `X()->`.
   Numbers: members of one object where neighbours are used together, else an inline function that returns a reference. The changed copy would explain the same with plain variables; nothing in the game separates the two.
 
