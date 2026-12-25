@@ -117,6 +117,8 @@ def settings(src, profile=None, flags=None, image=None, add=""):
     pre = [w for w in words if w[:2] in ("-D", "-U", "-I")]
     out = {"cppflags": shlex.split(prof.get("cppflags", "")) + pre,
            "cflags": [w for w in words if w not in pre], "asflags": shlex.split(prof.get("asflags", ""))}
+    if re.match(r"src/(?!modules/).*\.cpp$", rel(src)):     # in the main program inline functions stand in .text (tools/ps2as.py)
+        out["asflags"].append("--inline-in-text")
     return pid, prof, out
 
 

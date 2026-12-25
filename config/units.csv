@@ -1,4 +1,6 @@
 start,unit,name_from,start_from,opt,inline
 0x100280,main_game,guess,range,2,
+0x2be550,cRelSys,guess,init,2,
+0x2be968,main_game_rest,guess,init,2,
 0x30ac40,main_game2,guess,range,2,
 0x372c80,sound,guess,range,2,

@@ -19,6 +19,8 @@ tools/cc.py calls it as the last step of a compile.
 3. The global pointer. The assembler takes gp as 0x4000 behind the start of the object's small data (.reginfo) and
    writes its gp-relative fields for that. They are written again for gp = 0: then a field holds the
    plain offset, as in the other kinds of relocations.
+4. Inline functions (--inline-in-text; tools/cc.py asks for it for the files of the main program). The compiler gives each one a
+   section of its own, `.gnu.linkonce.t.NAME`. In the main program they stand in .text, in the order in which the compiler wrote them.
 
 The assembler reads its source file with an overlapped read, which wibo 1.2.0 gives to a thread of its own.
 wibo stores the result of such a read without the lock that the waiting side holds. Now and then, mostly
@@ -242,9 +244,13 @@ def main(argv):
     k = rest.index("-o")
     dst, src = rest[k + 1], rest[k + 2]
     opts = rest[:k] + rest[k + 3:]
+    flat = "--inline-in-text" in opts
+    opts = [x for x in opts if x != "--inline-in-text"]
     with open(src, encoding="latin-1", newline="") as f:
         text = f.read().replace("\r\n", "\n")
     text = named(rename(text, os.path.splitext(os.path.basename(src))[0]))
+    if flat:
+        text = re.sub(r"(?m)^\s*\.section\s+\.gnu\.linkonce\.t\.[^\n]*$", "\t.text", text)
     tmp, probe = src + ".fixed.s", dst + ".probe"
     put = lambda t: open(tmp, "w", encoding="latin-1", newline="\n").write(t)
     put(text)

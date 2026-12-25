@@ -19,7 +19,7 @@ The borders of the files inside of the main executable are not known yet: its ga
 ## Two ways of linking
 
 - The linker took the unused functions out of the main executable, in units of 8 bytes. Of some the last instruction and an empty word are left. Its inline functions stand
-  in `.text` among the others. `tools/deadstrip.py` does not do this step yet.
+  in `.text` among the others. `tools/deadstrip.py` does the same with the compiled files.
 - From the modules nothing was removed. Their inline functions stand behind the runtime library, each one once.
 
 The table at `0x3fc880` lists the functions that prepare the global objects of a source file, in the order of the files; each is the last function of its file.

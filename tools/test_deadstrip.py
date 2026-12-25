@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Tests of tools/deadstrip.py: the functions that the linker took out of a file of the main program.
+
+    tools/dk.sh python3 tools/test_deadstrip.py
+
+A small file in assembly stands for the compiled one, and what the linker made of it is written here by hand.
+"""
+import os
+import struct
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import deadstrip as D  # noqa: E402
+
+BASE = 0x100000
+NOP, JR = 0, 0x03E00008
+FAILED = []
+
+
+def check(what, ok, detail=''):
+    print('%s %s%s' % ('ok  ' if ok else 'FAIL', what, '' if ok else ': %s' % (detail,)))
+    if not ok:
+        FAILED.append(what)
+
+
+def func(name, words, kind='.globl'):
+    """words: numbers, or lines of assembly"""
+    return ['.align 3', '%s %s' % (kind, name) if kind else '', '.type %s, @function' % name, name + ':'] + [
+        '.word 0x%X' % w if isinstance(w, int) else w for w in words] + ['.size %s, %d' % (name, 4 * len(words))]
+
+
+def assemble(lines):
+    with tempfile.TemporaryDirectory() as d:
+        s, o = os.path.join(d, 'a.s'), os.path.join(d, 'a.o')
+        with open(s, 'w') as f:
+            f.write('\n'.join(['.set noat', '.set noreorder', '.text'] + lines) + '\n')
+        subprocess.run(['mips-linux-gnu-as', '-EL', '-march=r5900', '-mabi=eabi', '-G0', '-no-pad-sections', '-o', o, s], check=True)
+        with open(o, 'rb') as f:
+            return f.read()
+
+
+# the source: (name, words, binding)
+KEEP1 = ('keep1__Fv', ['jal helper__Fv', NOP, 'jal inl__3Foo', NOP, JR, NOP], '.globl')
+DEAD_ODD = ('dead1__Fv', ['lui $2, %hi(text)', 'lw $2, %lo(text)($2)', JR, NOP, 0x27BD0010], '.globl')      # leaves its last word
+DEAD_EVEN = ('dead2__Fv', ['jal lonely__Fv', NOP, JR, 0x27BD0020], '.globl')                              # leaves nothing
+LONELY = ('lonely__Fv', [JR, NOP, 0x24020009], '')                                                       # static, used by a removed one alone
+HELPER = ('helper__Fv', [JR, 0x24020005], '')                                                           # static, used by one that stays
+TABLED = ('tabled__Fv', [JR, 0x24020006], '')                                                           # static, used by a table alone
+INLINE = ('inl__3Foo', [JR, NOP, 0x24020007], '.weak')                                                  # an earlier file has it
+KEEP2 = ('keep2__Fv', ['jal helper__Fv', NOP, JR, 0x24020008], '.globl')
+SOURCE = [KEEP1, DEAD_ODD, LONELY, DEAD_EVEN, HELPER, TABLED, INLINE, KEEP2]
+DATA = ['.data', '.globl table', '.type table, @object', 'table: .word tabled__Fv, helper__Fv', '.size table, 8',
+        '.section .rodata', 'text: .word 0x64616564', '.text']
+
+# the game: (address, name, words) and the leftovers; {R} = a field of the linker
+GAME = [(0x00, 'keep1__Fv', [0x0C000000 | (BASE + 0x28) >> 2, NOP, 0x0C000000 | 0x200000 >> 2, NOP, JR, NOP]),
+        (0x28, 'func_00100028', [JR, 0x24020005]),
+        (0x30, 'func_00100030', [JR, 0x24020006]),
+        (0x40, 'keep2__Fv', [0x0C000000 | (BASE + 0x28) >> 2, NOP, JR, 0x24020008])]
+LEFT = {0x18: 0x27BD0010, 0x20: 0x24020009, 0x38: 0x24020007}
+END = 0x50
+
+
+def game(left=LEFT):
+    b = bytearray(END)
+    for at, _, ws in GAME:
+        struct.pack_into('<%dI' % len(ws), b, at, *ws)
+    for at, w in left.items():
+        struct.pack_into('<I', b, at, w)
+    return b
+
+
+def unit(left=LEFT, functions=None):
+    names = {'func_00100028': 'helper__Fv', 'func_00100030': 'tabled__Fv'}
+    return {'functions': functions or [[n, BASE + a, 4 * len(w)] for a, n, w in GAME], 'names': names, 'inline': [], 'once': set(), 'tables': {},
+            'leftovers': sorted(BASE + a for a in left), 'sections': {'.text': (BASE, BASE + END), '.data': (0x300000, 0x300008), '.rodata': (0x300010, 0x300014)},
+            'data': {}, 'entry': None, 'why': lambda n: ''}
+
+
+def fit(source, partial=False, left=LEFT, info=None):
+    b, say = game(left), []
+
+    def read(a, n):
+        if a < BASE + END:
+            return bytes(b[a - BASE:a - BASE + n])
+        return bytes(n)
+    e = D.Elf(D.fit(assemble([x for f in source for x in func(*f)] + DATA), info or unit(left), read, partial, say=say.append))
+    return e, say
+
+
+def linked(e):
+    """.text with its fields filled in; every name has an address."""
+    text = e.name.index('.text')
+    b, off = bytearray(e.body[text]), {'inl__3Foo': 0x200000}
+    for o, info in e.rels.get(text, []):
+        s, w = e.syms[info >> 8], D.word(b, o)
+        name = e.sym_name(s)
+        a = BASE + s[1] if s[5] == text else off[name]
+        assert info & 255 == D.R26, 'only calls stay in this file'
+        struct.pack_into('<I', b, o, w & 0xFC000000 | (((w & 0x3FFFFFF) << 2) + a) >> 2)
+    return bytes(b)
+
+
+def refused(what, text, *a, **k):
+    try:
+        fit(*a, **k)
+        check('refused: ' + what, False, 'it was accepted')
+    except D.Error as x:
+        check('refused: ' + what, text in str(x), x)
+
+
+def changed(name, words):
+    return [(n, words if n == name else w, k) for n, w, k in SOURCE]
+
+
+def main():
+    if sys.argv[1:]:
+        print(__doc__)
+        return 0
+    e, say = fit(SOURCE)
+    got, want = linked(e), bytes(game())
+    check('a complete file: the code of the game, leftovers included', got == want, (got.hex(' ', 4), want.hex(' ', 4)))
+    check('a complete file: nothing to say about its leftovers', not say, say)
+    d = e.name.index('.data')
+    at = [D.word(e.body[d], o) + (e.syms[i >> 8][1] if e.syms[i >> 8][3] & 15 != D.SECTION else 0) for o, i in e.rels[d]]
+    check('a table points to the new places', at == [0x30, 0x28], at)
+    inl = [s for s in e.syms if e.sym_name(s) == 'inl__3Foo']
+    check("a later copy of an inline function: the name of the first file's one", len(inl) == 1 and inl[0][5] == 0 and inl[0][3] >> 4 == D.GLOBAL, inl)
+    check('literals of removed functions stay', bytes(e.body[e.name.index('.rodata')]) == b'dead')
+
+    say = fit([KEEP1, ('extra__Fv', [JR, NOP, 0x27BD0030], '.globl')] + SOURCE[1:])[1]
+    check('one leftover too many in the source: WRONG', len(say) == 1 and say[0].startswith('WRONG after keep1__Fv'), say)
+    say = fit(SOURCE, left={**LEFT, 0x18: 0x27BD0050})[1]
+    check('another leftover in the game: WRONG', len(say) == 1 and say[0].startswith('WRONG after keep1__Fv'), say)
+    e, say = fit([f for f in SOURCE if f is not LONELY])
+    check('a removed function that the source does not have: told, not wrong', len(say) == 1 and say[0].startswith('after keep1__Fv'), say)
+    check('a removed function that the source does not have: still the code of the game', linked(e) == want)
+
+    stubbed = [(n, [D.STUB, 0], '.globl') if n in ('keep1__Fv', 'helper__Fv') else (n, w, k) for n, w, k in SOURCE]
+    e, say = fit(stubbed, True)
+    check('a file with INCLUDE_ASM: the code of the game, leftovers included', linked(e) == want, linked(e).hex(' ', 4))
+
+    for part in (True, False):
+        kind = 'with INCLUDE_ASM' if part else 'complete'
+        refused('a missing function, ' + kind, 'function 4 of the file is keep2__Fv in the game, nothing', [f for f in SOURCE if f is not KEEP2], part)
+        refused('two functions exchanged, ' + kind, 'function 1 of the file', [KEEP2] + [f for f in SOURCE if f is not KEEP2], part)
+        refused('a function under another name, ' + kind, 'taken out, because', [('other__Fv', w, k) if n == 'keep2__Fv' else (n, w, k) for n, w, k in SOURCE], part)
+    refused('a wrong word', 'keep2__Fv differs from the game at +0xC', changed('keep2__Fv', ['jal helper__Fv', NOP, JR, 0x24020018]), True)
+    refused('a wrong length', 'keep2__Fv has 0x14 bytes', changed('keep2__Fv', KEEP2[1] + [NOP]), True)
+    refused('a field that is a plain number', 'keep2__Fv differs from the game at +0x0', changed('keep2__Fv', [0x0C000000, NOP, JR, 0x24020008]), True)
+    refused('a complete file that is too long', '.text of the file has', changed('keep2__Fv', KEEP2[1] + [NOP, NOP]))
+    e, _ = fit(changed('keep2__Fv', ['jal tabled__Fv', NOP, JR, 0x24020008]))
+    check('a call to a wrong function is not the code of the game', linked(e) != want)
+    e, _ = fit(changed('keep2__Fv', ['jal helper__Fv', NOP, JR, 0x24020018]))
+    check('a wrong word in a complete file stays in the result, so that the hash shows it', linked(e) != want)
+    print('test_deadstrip.py: %s' % ('%d FAILED' % len(FAILED) if FAILED else 'all passed'))
+    return 1 if FAILED else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

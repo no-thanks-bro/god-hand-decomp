@@ -1,17 +1,33 @@
 #!/usr/bin/env python3
 """Compiled object -> the object that is linked: compares it with the file's place in the game and fills the gaps.
 
-    tools/dk.sh python3 tools/deadstrip.py OBJ --unit cModel [--partial] -o OUT             (a step of build.ninja)
+    tools/dk.sh python3 tools/deadstrip.py OBJ --unit cModel [--partial] [-v] -o OUT        (a step of build.ninja)
+    tools/dk.sh python3 tools/deadstrip.py --notes                    the wrong leftovers of all files of main in the last build
     tools/dk.sh python3 tools/deadstrip.py OBJ --module r001 --unit r001 [--partial] -o OUT
 
 How the original linker put a module together: the .text of every file, the runtime library, and behind it the
 sections `.gnu.linkonce.t.*`, one for every inline or template function, and the first copy of each only. Virtual
 tables (`.gnu.linkonce.d._vt$*`) stand in the same way behind all other .data. So the compiler's object of a module's file can
-be linked nearly as it is. The main program is different: its linker also took out the functions that nobody uses, in units
-of 8 bytes (what is left of some is their last instruction and a zero, see `residue` in tools/image.py), and its inline functions stand in .text among the
-others. NOT HANDLED YET: this tool does not remove or shorten anything in a file of main and expects its functions as in the game. Every function and table that is not compiled yet has a section of the same name in the
+be linked nearly as it is. Every function and table that is not compiled yet has a section of the same name in the
 assembly, which stands behind all compiled files on the linker's command line (tools/split.py, tools/modsplit.py): it
 counts only as long as no compiled file has it.
+
+The main program is different. Its inline functions stand in .text among the others, where the compiler wrote them
+(tools/ps2as.py --inline-in-text), and its linker took out the functions that nobody uses and every copy but the first of
+an inline function. It cut whole units of 8 bytes, and a function starts at a multiple of 8. So one with an odd number of
+instructions left its last instruction and the padding word behind (`residue` in tools/image.py), one with an even number nothing:
+
+    addiu $sp, $sp, 0x10        the delay slot of the removed function's `jr $ra`
+    nop                         padding
+
+strip() does the same with the functions in .text:
+  - a global or weak function stays when the game has its name in this file, a static one also when a function or table
+    that stays uses it. Everything else goes, and calls to it go to the copy in another file;
+  - behind each function follow the leftovers that the game has there. They are compared with those that the removed functions
+    of the source give. "WRONG after F": what they give is not in the game, so a removed function is not right yet. The other
+    differences (-v) are removed functions that the source does not have;
+  - literals, tables and variables of removed functions stay. An address in a static variable that only they used
+    was never filled in.
 
 Checked here, an error stops the build:
   - the functions in .text are those of the file in the game, in its order. A static function has no name in the
@@ -187,6 +203,7 @@ def unit_info(m, unit, places, tables, tail, names, target):
                 'global': ' (there it is an ordinary function: it is not inline)'}.get(kinds.get(n), '')
     return {'functions': rows(*places.get('.text', (0, 0))), 'inline': rows(*tail),
             'once': {n for n, k in kinds.items() if k == 'weak'}, 'tables': table,
+            'leftovers': [a for a in m.residue or () if places.get('.text', (0, 0))[0] <= a < places.get('.text', (0, 0))[1]],
             'sections': places, 'data': {n: a for a, ns in names.items() if inside(a) for n, _ in ns}, 'entry': entry, 'why': why}
 
 
@@ -212,9 +229,10 @@ def functions(e, sec):
     return out
 
 
-def ordinary(e, unit, module):
+def ordinary(e, unit, module, out=None):
     """The functions of .text, each with the game's: the same ones in the same order."""
-    out = functions(e, e.name.index('.text')) if '.text' in e.name else []
+    if out is None:
+        out = functions(e, e.name.index('.text')) if '.text' in e.name else []
     here = unit['functions']
     for i in range(max(len(out), len(here))):
         have, want = out[i] if i < len(out) else None, here[i] if i < len(here) else None
@@ -225,9 +243,149 @@ def ordinary(e, unit, module):
             continue
         if have and nameless and not given and not have.static:
             raise Error('%s stands where the game has %s, a function without a name: it has to be static, or another one is missing' % (have.name, want[0]))
-        raise Error('function %d of the file is %s in the game, %s in the source' % (
-            i + 1, want[0] if want else 'nothing', have.name if have else 'nothing'))
+        raise Error('function %d of the file is %s in the game, %s in the source%s' % (
+            i + 1, want[0] if want else 'nothing', have.name if have else 'nothing', unit.get('removed', '')))
     return out
+
+def targets(e, text):
+    """{(section, number of the relocation): offset in .text} for the fields that name a place in .text without a symbol."""
+    out = {}
+    for sec, rel in e.rels.items():
+        wait, last = [], None
+        for i, (off, info) in enumerate(rel):
+            s, ty = e.syms[info >> 8], info & 255
+            if s[3] & 15 != SECTION or s[5] != text:
+                continue
+            w = word(e.body[sec], off)
+            if ty == R32:
+                out[sec, i] = w
+            elif ty == R26:
+                out[sec, i] = (w & 0x3FFFFFF) << 2
+            elif ty == HI16:
+                wait.append(i)
+            elif ty == LO16:
+                if not wait and last is None:
+                    raise Error('%lo without %hi')
+                last = (word(e.body[sec], rel[wait[-1]][0]) & 0xFFFF) << 16 if wait else last
+                for j in wait:
+                    out[sec, j] = ((word(e.body[sec], rel[j][0]) & 0xFFFF) << 16) + signed(w)
+                out[sec, i], wait = last + signed(w), []
+            else:
+                raise Error('relocation type %d against .text' % ty)
+        if wait:
+            raise Error('%hi without %lo')
+    return out
+
+
+def staying(e, text, funcs, target, names):
+    """The functions (by symbol) that the linker keeps: those with a name of the game's, and the static ones that they use."""
+    owner = lambda off: next((f.sym for f in funcs if f.lo <= off < f.hi), None)     # noqa: E731
+    starts, span = {f.lo: f.sym for f in funcs}, {f.sym: f for f in funcs}
+    live = todo = {f.sym for f in funcs if f.name in names}
+    while todo:
+        new = set()
+        for sec, rel in e.rels.items():
+            for i, (off, info) in enumerate(rel):
+                if sec == text and owner(off) not in todo:
+                    continue
+                t = target.get((sec, i))                    # in a table only whole functions, not the cases of a switch
+                k = info >> 8 if t is None else owner(t) if sec == text else starts.get(t)
+                if k in span and span[k].static and k not in live:
+                    new.add(k)
+        live, todo = live | new, new
+    return live
+
+
+def unused(e, text, live, funcs):
+    """{section: [relocations]} of the static variables that only removed functions used."""
+    label = {}
+    for k, s in enumerate(e.syms):
+        if 0 < s[5] < len(e.sh) and s[5] != text and s[3] & 15 not in (SECTION, 4) and e.sym_name(s):
+            label.setdefault(s[5], []).append((s[1], k))
+    item = lambda sec, off: next((k for a, k in sorted(label.get(sec, []), reverse=True) if a <= off), None)     # noqa: E731
+    used = set()
+    for sec, rel in e.rels.items():
+        hi = 0
+        for off, info in rel:
+            w, ty, s = word(e.body[sec], off), info & 255, e.syms[info >> 8]
+            if ty == HI16:
+                hi = (w & 0xFFFF) << 16
+            if sec == text and not any(f.sym in live and f.lo <= off < f.hi for f in funcs):
+                continue
+            k = info >> 8 if s[3] & 15 != SECTION else item(s[5], w if ty == R32 else hi + signed(w))
+            if sec == text or k != item(sec, off):
+                used.add(k)
+    return {sec: [r for r in rel for k in [item(sec, r[0])] if k is not None and k not in used and e.syms[k][3] >> 4 == LOCAL]
+            for sec, rel in e.rels.items() if e.name[sec] == '.data'}
+
+
+def strip(e, unit, read, partial, say):
+    """What the linker did to a file of main: .text without the functions that nobody uses, with what it left of them."""
+    if '.text' not in e.name:
+        return
+    text = e.name.index('.text')
+    funcs, code = functions(e, text), e.body[text]
+    here = [unit.get('names', {}).get(f[0], f[0]) for f in unit['functions']]
+    target = targets(e, text)
+    live = staying(e, text, funcs, target, set(here) | {f[0] for f in unit['functions']})
+    kept, gone = [f for f in funcs if f.sym in live], [f for f in funcs if f.sym not in live]
+    unit['gone'] = [f.name for f in gone]
+    if gone:
+        unit['removed'] = ' (taken out, because the game has no function of this name in this file: %s; one that it has without a name needs a given name, tools/given.py)' % ' '.join(
+            f.name for f in gone)
+    ordinary(e, unit, None, kept)                           # an error when they are not the game's
+    if not partial:
+        for sec, rel in unused(e, text, live, funcs).items():
+            keep = [(i, r) for i, r in enumerate(e.rels[sec]) if r not in rel]
+            moved = {(sec, n): target[sec, i] for n, (i, _) in enumerate(keep) if (sec, i) in target}
+            target = {**{k: v for k, v in target.items() if k[0] != sec}, **moved}
+            e.rels[sec] = [r for _, r in keep]
+
+    out, new = bytearray(), {}
+    ends = [unit['sections']['.text'][0]] + [f.at + f.long for f in kept]
+    for i, f in enumerate([None] + kept):
+        if f:
+            out += bytes(-len(out) % 8)
+            new[f.sym] = len(out)
+            out += code[f.lo:f.hi]
+        lo, up = ends[i], kept[i].at if i < len(kept) else unit['sections']['.text'][1]
+        want = [read(a) for a in unit.get('leftovers', ()) if lo <= a < up]
+        a, z = f.hi if f else 0, kept[i].lo if i < len(kept) else len(code)
+        have = [word(code, g.hi - 4) for g in gone if a <= g.lo < z and g.hi - g.lo & 4]
+        rest = iter(want)
+        if have != want:
+            say('%safter %s: the source gives [%s], the game has [%s]' % (
+                '' if all(any(x == y for y in rest) for x in have) else 'WRONG ', f.name if f else 'the start',
+                ' '.join('%08x' % x for x in have), ' '.join('%08x' % x for x in want)))
+        for w in want:
+            out += bytes(-len(out) % 8) + struct.pack('<2I', w, 0)
+
+    def moved(off):
+        f = next((f for f in funcs if f.lo <= off < f.hi), None) or next((f for f in funcs if f.hi == off), None)
+        return off - f.lo + new[f.sym] if f and f.sym in new else None
+    e.body[text] = out
+    for sec, rel in e.rels.items():
+        keep = []
+        for i, (off, info) in enumerate(rel):
+            at, t = moved(off) if sec == text else off, target.get((sec, i))
+            if at is None:
+                continue
+            if t is not None:
+                n = moved(t)
+                if n is None:                               # a table of a removed function: never filled in
+                    continue
+                w, ty = word(e.body[sec], at), info & 255
+                w = n if ty == R32 else w & 0xFC000000 | n >> 2 if ty == R26 else \
+                    w & 0xFFFF0000 | (n + 0x8000 >> 16 if ty == HI16 else n & 0xFFFF)
+                struct.pack_into('<I', e.body[sec], at, w)
+            keep.append([at, info])
+        e.rels[sec] = keep
+    dead = {f.sym for f in gone}
+    for k, s in enumerate(e.syms):
+        if k in dead:                                       # another file has it, or nobody
+            s[1:] = [0, 0, s[3], 0, ABS] if s[3] >> 4 == LOCAL else [0, 0, GLOBAL << 4, 0, 0]
+        elif s[5] == text and s[3] & 15 != SECTION:
+            s[1] = moved(s[1]) or 0
 
 
 def inline(e, unit, partial):
@@ -370,7 +528,7 @@ def fits(e, unit, bytes_of):
             raise Error('the source has no %s, the game 0x%X bytes' % (n, z - a))
 
 
-def fit(data, unit, bytes_of, partial, module=None):
+def fit(data, unit, bytes_of, partial, module=None, say=lambda s: None):
     """object -> object. unit: unit_info(); bytes_of(address, size) -> the game's bytes; module: tools/modsplit.py's Unit."""
     e = Elf(data)
     read = lambda a: word(bytes_of(a, 4), 0)            # noqa: E731
@@ -379,6 +537,8 @@ def fit(data, unit, bytes_of, partial, module=None):
         want = [f[0] for f in unit['functions'] if m and f[0].startswith(m.group(0))]
         if want and s[5]:
             e.rename(s, want[0])
+    if not module:
+        strip(e, unit, read, partial, say)
     plain = ordinary(e, unit, module)
     own = inline(e, unit, partial)
     check_tables(e, unit)
@@ -395,7 +555,10 @@ def fit(data, unit, bytes_of, partial, module=None):
     done = [(f, *code_of(e, f, read, module)) for f in plain + own]
     if plain:                                           # .text anew, every function at the game's distance
         text, start = plain[0].sec, unit['sections']['.text'][0]
-        e.body[text] = bytearray(plain[-1].at + plain[-1].long - start)
+        left = [] if module else unit.get('leftovers', [])
+        e.body[text] = bytearray(max([plain[-1].at + plain[-1].long] + [a + 8 for a in left]) - start)
+        for a in left:
+            struct.pack_into('<I', e.body[text], a - start, read(a))
     for sec in {f.sec for f in plain + own if any(d[0].sec == f.sec and d[2] for d in done)}:
         e.need_rels(sec)
     for sec in {f.sec for f in plain + own}:
@@ -421,13 +584,29 @@ def partial(src):
         return re.search(r'^\s*INCLUDE_(ASM|DATA)\b', f.read(), re.M) is not None
 
 
+def notes():
+    """The wrong leftovers that the steps of the last build have written down."""
+    n = 0
+    for d, _, files in sorted(os.walk(os.path.join(ROOT, 'build', 'src'))):
+        for x in sorted(x for x in files if x.endswith('.notes') and os.path.exists(os.path.join(ROOT, 'src', os.path.relpath(d, os.path.join(ROOT, 'build', 'src')), x[:-6] + '.cpp'))):
+            with open(os.path.join(d, x), encoding='utf-8') as f:
+                rows = [r for r in f.read().split('\n') if r]
+            n += len(rows)
+            print(''.join('leftovers: %s\n' % r for r in rows), end='')
+    print('leftovers: %d wrong' % n)
+    return 0
+
+
 def main():
+    if sys.argv[1:] == ['--notes']:
+        return notes()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('obj')
     ap.add_argument('--unit', required=True)
     ap.add_argument('--module')
     ap.add_argument('-o', '--out', required=True)
     ap.add_argument('--partial', action='store_true', help='the source still has INCLUDE_ASM or INCLUDE_DATA')
+    ap.add_argument('-v', action='store_true', help='also the leftovers that no function of the source gives')
     a = ap.parse_args()
     import image
     if a.module:
@@ -438,12 +617,18 @@ def main():
         u, module = split.Unit(a.unit), None
     with open(a.obj, 'rb') as f:
         data = f.read()
+    say = []
     try:
-        new = fit(data, u.info, lambda at, n: u.m.data[at - u.m.bias:at - u.m.bias + n], a.partial, module)
+        new = fit(data, u.info, lambda at, n: u.m.data[at - u.m.bias:at - u.m.bias + n], a.partial, module, say.append)
     except Error as x:
         print('%s%s: %s' % (a.unit, ' in ' + a.module if a.module else '', x), file=sys.stderr)
         return 1
     image.save(a.out, new)
+    wrong = ['%s: %s' % (a.unit, x) for x in say if x.startswith('WRONG')]
+    if not module:
+        image.save(a.out[:-2] + '.notes', ''.join(x + '\n' for x in wrong))
+    for x in ['%s: %s' % (a.unit, x) for x in say] if a.v else wrong:
+        print(x, file=sys.stderr)
     return 0
 
 
