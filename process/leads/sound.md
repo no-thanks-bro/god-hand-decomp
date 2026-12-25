@@ -17,7 +17,10 @@ The C++ library begins at 0x3874c0: the table of exception frames, which only li
 virtual tables 0x45d168 and 0x45d340 that `func_00389090`, `func_0038A298`, ... of the stream library share, next to the type names `3ios`, `7istream`, `7ostream`. Its literals begin at 0x45d0e8 (`%lg`), its data at 0x3f28d8 (that table).
 
 **Driver** (`Sde...`, plain functions with C names, `SdeIssTblGet` and seven more are named by the game). The test menu names three kinds of sound: ISS (one shot), STR (stream), SSQ (sequence); each has a table of headers of 0x20 bytes
-(0x76df10, 0x76e510, 0x76ea50), `...TblGet`, play, stop and requests. STR: 4 headers, 8 requests of 0x70 bytes at 0x76e590, 2 channels of 0xA0 bytes at 0x76e910. The driver's work is `D_0076A790`.
+(0x76df10, 0x76e510, 0x76ea50), `...TblGet`, play, stop and requests. STR: 4 headers, 8 requests of 0x70 bytes at 0x76e590, 2 channels of 0xA0 bytes at 0x76e910. The driver's work is `Sde_system` (0x76a790).
+`src/sde_str.cpp` is complete, `include/sde_str.h` has the names of the test menu for the table entry. ISS and SSQ have the same functions, not written yet: `SdeIssTblGet` (0x374cb8) and 0x375ab0 are sisters of `SdeStrTblGet`
+(its `src += req;` in a line of its own is needed), 0x374d98 / 0x375b90 clear, 0x374df8 plays, 0x375050 stops, 0x376e00 is the frame function of STR, 0x376e38 and 0x375fa0 of the volume; 0x376ea0 works on the STR requests.
+The descriptors of the menu (0x3f21e8 on, 0x14 bytes each) give the offset and the range of every member.
 
 **`std::string`.** The compiler comes without the headers of its C++ library. `sde_dir`, `acxDisp` and most of `sde_adx` need `basic_string`, `basic_string_ref` (a header of 16 bytes in front of the text: length, size,
 reference count, "selfish" flag), the allocator with free lists (`D_003C4030`, blocks up to 128 bytes, `free` above) and `vector`. Known addresses: empty string 0x3bb168, `clone` 0x3bb058, `replace(pos, n, s, len)` 0x3bb178, `find(char, pos)` 0x3bbec0.

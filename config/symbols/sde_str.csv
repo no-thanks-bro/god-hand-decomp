@@ -1,0 +1,11 @@
+image,addr,name,from
+main,0x386d48,SdeIssMain,ours
+main,0x386d70,SdeIssVolReset,ours
+main,0x386de0,SdeStrTblGet,ours
+main,0x386f38,SdeStrTblClear,ours
+main,0x386fa0,SdeStrPlay,ours
+main,0x3870e0,SdeStrStop,ours
+main,0x387160,SdeStrParamSet,ours
+main,0x387270,SdeStrFadeSet,ours
+main,0x387328,SdeStrFadeSetCh,ours
+main,0x387430,SdeStrStatGet,ours

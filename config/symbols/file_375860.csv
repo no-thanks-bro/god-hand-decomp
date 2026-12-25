@@ -1,0 +1,8 @@
+image,addr,name,from
+main,0x377998,SdeStrReqGet,ours
+main,0x3779d0,SdeStrReqSearch,ours
+main,0x377ff8,SdeSndIdGet,ours
+main,0x76a790,Sde_system,ours
+main,0x76e510,Sde_str_hed,ours
+main,0x76e590,Sde_str_req,ours
+main,0x76e910,Sde_str_work,ours
