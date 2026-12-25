@@ -15,6 +15,8 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 **Part H2d: (lane 9) tools and left-overs of the headers.** `check_headers.py` prints OK for a class whose virtual functions are all inline without comparing them, and no longer compiles most shape functions of `cCollisionUnit.h`: make it say so, then solve what shows (two `getSize`, `updateCenter`, three `updateBoundRadius`). `config/functions.csv` cuts `R043Init` at 0x1b4, it goes to 0x1e4: correct the rule, not the line.
 `cCollisionScroll`, `cCollisionSolidManage`, `espBase`; `classflow.py`: an allocator must not get a class by its return value (then the proven size 0x860 of `cOl00` should come back). The four operators in main (0x30f550 to 0x30f5f0, now inside `dbObj`): prove the border, use the source of `operator_new`.
 
+**Part T1: tools, what costs the agents time** (open). (1) The linker crashes instead of naming a function or variable that nobody defines (seen by lanes 1 and 10): find such names before linking (symbols of all objects against the table), print each with the file that uses it and the line of `config/symbols/` to add; test in the selftest. (2) `try.py` should say it too. (3) Read the last 15 reports in `process/leads/*.md` for other complaints about tools and mend the two most frequent.
+
 **Part R6: `r6xx`, r043, r04f, r801** (after F6e): `getEmNum` (76%, the same in three rooms), `checkBattle` of r801 (one register); `process/parked/`. Then the smallest file of `Event`.
 
 **Later rooms**, by size. With `lexicographical_compare` from `<string>` (stays `INCLUDE_ASM` until the headers of the C++ library are there): `r508`, `r509`, `r005`, `r101`. The vector operations are in `include/vec.h` now, so all other rooms are open too.
@@ -38,7 +40,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Part S3b:** `cOtTag` (0x1f6ed8, 3,644; `process/leads/cOtTag.md`), then `cE3` (`process/parked/cE3/`, all 9 match with stand-ins), `cDataManager::load`, `move` (parked, 96% and 89%).
 **Part P3c: (lane 1)** `cOtManager` and `pad` (19 functions match, unlanded in the lane; `classPAD_WORK` is part of `pad`), then pad `move`, `scroll_set`.
 **Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
-**Part S5:** (lane 10) `cMovie` (0x2b48a0, 4,904), `cBgm` (0x2cc500, 4,296).
+**Part S5b: (lane 10)** `cBgm` (0x2cc500, 4,296 bytes), then the movie player (0x2d36e8 on, now in `cSpline`, probably a file of its own; `cMoviePlayer.h`, `process/leads/cMovie.md`), `cMovie::Move` (parked, 95%).
 **Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
 **Part S7b: (lane 6)** `cIDParam` (0x308f18, 4,856), `dbClass` (0x2d9bc0, 804), 0x30e660 of `bg_mode` (1,688, reads a picture back; `process/leads/bg_mode.md`), `classFADE::move` (`process/leads/classFADE.md`).
 **Part S8:** the sub screens `cSubScrBonus`, `cSubScrShopEntrance`, `cSubScrOption`, `cSubScrOptionT`, `cSubScrGodReel` (12,268 together, model `src/cSubScrBase.cpp`).
