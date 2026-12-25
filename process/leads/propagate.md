@@ -10,6 +10,7 @@
 - It makes the source file of a unit that has none yet. An agent who starts on such a unit syncs the lane first and goes on in that file.
 - A copy with the text of an unrelated class is only taken if no constant, type or new member of that class is in it. Comments are dropped then, except `FAKE` and `GUESS`.
 - Open: a pattern that is an inline function in a header; static functions without a name.
+- Open: `sisters.py` compiles a copy first inside the file of its pattern; a function that only the headers of the copy's own file declare is missing there ("implicit declaration"). Next step: compile the texts in the copy's file.
 - `tools/sisters.py` has the part that writes and compares: `locate(x)`, `nearly(f, src, name, text, todo)` -> {ref: (score, match, result, text, error[, {header: new text}])}.
   An error that begins with `held` = its class or a name is not known: nothing is invented there. `--write` changes only files in `src/` that have the INCLUDE_ASM line.
 - Not solved by `--write`: the `#include`s of the file that gets the copy; a unit that has no file yet (`newunit.py`); the last INCLUDE_ASM line of a file (then `INCLUDE_DATA`);

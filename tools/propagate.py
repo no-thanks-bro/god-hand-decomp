@@ -440,6 +440,29 @@ def plain(text):
     return re.sub(r'\n[ \t]*\n(?=[ \t]*\n)', '\n', re.sub(r'(?m)^[ \t]+$', '', COMMENT.sub(one, text)))
 
 
+def parameter(p):
+    """The name of a parameter in its declaration, or ''."""
+    p = re.sub(r'=.*|\[[^\]]*\]|\b(const|unsigned|signed|struct|class|enum|volatile)\b', ' ', p).strip()
+    m = re.search(r'[\s*&](\w+)$', p)
+    return m.group(1) if m and m.group(1) not in ('int', 'char', 'short', 'long', 'float', 'double', 'bool') else ''
+
+
+def own_parameters(text, mine, declared):
+    """The text with the parameter names of the function's own declaration -> text, or None when that does not name one.
+    mine, declared: the parameters in the text and in the header. What the pattern calls them says nothing about another function."""
+    to = {}
+    for i, p in enumerate(mine):
+        old, new = parameter(p), parameter(declared[i]) if i < len(declared) else ''
+        if old and not new:
+            return None
+        if old != new:
+            to[old] = new
+    words = set(re.findall(r'\w+', text))
+    if any(n in words and n not in to for n in to.values()):
+        return None
+    return re.sub(r'"(?:\\.|[^"\\\n])*"|(?<![\w.])(?<!->)\w+', lambda m: to.get(m.group(), m.group()), text) if to else text
+
+
 def constants(text):
     """The enumerators, macros and classes of a header."""
     t = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', text or '', flags=re.S)
@@ -659,7 +682,9 @@ class Work:
             if h in self.taken or OUTSIDE.match(h):
                 return '%s would get a member, and %s' % (h, 'a working copy has changed it' if h in self.taken else 'this tool leaves it alone')
         if self.S.words_of(name) != self.S.words_of(b.name):
-            text = plain(text)
+            text = self.named_parameters(b, c, plain(text))
+            if text is None:
+                return 'the header does not say how its parameters are called'
         ops = []
         if self.files[path] is None:
             ops.append(('new', path, self.newunit.first_text(os.path.splitext(path)[0].split('/', 1)[1], self.info[os.path.splitext(path)[0].split('/', 1)[1]])))
@@ -690,6 +715,14 @@ class Work:
         self.items.append({'ref': ref, 'name': b.demangled if b.named else self.nice(b.name), 'like': self.nice(name).split('(')[0], 'size': b.size,
                            'unit': row['unit'], 'ops': tries, 'first': self.first(pattern)})
         return ''
+
+    def named_parameters(self, b, cls, text):
+        k = text.index('(')
+        mine = self.cppscan.split_params(text[k + 1:self.cppscan.closing(text, k, '(', ')')])
+        base = self.S.words_of(b.name)[-1]
+        found = [x for h in self.cppscan.headers() if base in (self.files[h] or '') for x in self.cppscan.items(h)
+                 if x.name == base and x.params is not None and x.scope.split('::')[-1] == cls.split('::')[-1] and len(x.params) == len(mine)]
+        return own_parameters(text, mine, found[0].params if len(found) == 1 else [])
 
     def nice(self, name):
         import demangle

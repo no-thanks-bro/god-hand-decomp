@@ -38,6 +38,10 @@ def texts():
         check('hunk %r' % new, old.count(x) == 1 and old.replace(x, y) == new, (x, y))
     t = P.plain('a = "/* no */"; // about another one\nb = 1; /* FAKE: why */\nc = 2; /* that one */\n')
     check('comments of the pattern', t == 'a = "/* no */";\nb = 1; /* FAKE: why */\nc = 2;\n', t)
+    t = 'void cA::set(eB size) {\n    m_b = size; x.size = 1;\n}'
+    check('parameters: the names of the own declaration', P.own_parameters(t, ['eB size'], ['eB state']) == t.replace('(eB size', '(eB state').replace('= size', '= state'))
+    check('parameters: not named there, or taken', P.own_parameters(t, ['eB size'], ['eB']) is None and P.own_parameters(t, ['eB size'], ['eB m_b']) is None)
+    check('parameters: types alone', [P.parameter(x) for x in ('unsigned char', 'const char *', 'int *p', 'u8 a[4]', 'int n = 3')] == ['', '', 'p', 'a', 'n'])
     check('constants of a header', {'MAX', 'cA', 'ONE', 'TWO'} <= P.constants('#define MAX 3\nclass cA { enum eX { ONE, TWO = 2 }; };'))
 
 

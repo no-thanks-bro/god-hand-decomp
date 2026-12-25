@@ -37,8 +37,8 @@ INCLUDE_ASM(func_002D0850);
 
 INCLUDE_ASM(BgmControl__4cSnd);
 
-void cSnd::SetBgmState(eBgmState size) {
-    m_BgmState = size;
+void cSnd::SetBgmState(eBgmState state) {
+    m_BgmState = state;
 }
 
 INCLUDE_ASM(SetBgmTbl__FUs9eBgmReqNo9eBgmState);
