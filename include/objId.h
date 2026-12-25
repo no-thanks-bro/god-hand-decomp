@@ -139,6 +139,9 @@ enum eObjId {
     OBJ_ID_ITEM_GOLD_1000 = 0x3C2,
     OBJ_ID_ITEM_GOLD_500 = 0x3C3,
     OBJ_ID_ITEM_GOLD_200 = 0x3C4,
+    OBJ_ID_ITEM_LIFE_3C8 = 0x3C8, /* gives life, or 200 gold when the player has all of it */
+    OBJ_ID_ITEM_GOLD_1000_3D7 = 0x3D7,
+    OBJ_ID_ITEM_GOLD_2000 = 0x3D8,
     OBJ_ID_ITEM_KEY = 0x3D9,      /* cCoreSave::getKeyNum */
     OBJ_ID_ITEM_3DA = 0x3DA,      /* 0x3DA to 0x3DD: a thing that is counted, up to 9 */
     OBJ_ID_ITEM_KEY_CARD = 0x3E3, /* cCoreSave::getKeyCardNum */
