@@ -28,3 +28,6 @@ reference count, "selfish" flag), the allocator with free lists (`D_003C4030`, b
 
 **Library.** `ADXT_...` (`include/adxt.h`): the outer function locks (`func_0033E6A8`), calls the inner one, `adxt_...` in its texts, and unlocks. In `config/symbols.csv` 12 more names stand on the inner function (`ADXT_Create3D`, `Stop`, `GetOutPan`,
 `GetOutBalance`, `GetOutVol`, `SetSvrFreq`, `GetNumSctIbuf`, `ClearErrCode`, `DiscardSmpl`, `SetLnkSw`, `StartAfs`, `ExecHndl`); the outer ones: 0x3297a8, 0x329ea8, 0x32a838, 0x32a988, 0x32aaa0, 0x32ab70, 0x32ad10, 0x32b118, 0x32b4e8, 0x32b660, 0x32bb48, 0x32cfc8.
+
+**Open.** `sde_afs` and `sde_aix` are not begun: pages like `sde_acx`, without the functions that need `std::string`. The `goto vol` in `acxEditVol` stays: written twice, once behind a common test of both keys, with `?:`, with a local for the volume
+or through `m_Acx` it gives 77 to 94%; next idea: how the function keeps the two stores before the shared call apart. The meaning of `SDE_RESET_PAN`, `BE_END` and `BE_ERROR` is a guess: the code of the voices (0x37bf10 on) and 0x3774a8 decide it.
