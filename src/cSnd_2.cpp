@@ -5,11 +5,11 @@ INCLUDE_ASM(GetHeadPtr__8cBgmData);
 
 INCLUDE_ASM(GetTblPtr__8cBgmDatai);
 
-INCLUDE_ASM(func_002D0578);
+INCLUDE_ASM(GetBgmLevel__4cSndi);
 
-INCLUDE_ASM(func_002D0598);
+INCLUDE_ASM(GetBgmTrack__4cSndi);
 
-INCLUDE_ASM(func_002D05B8);
+INCLUDE_ASM(GetBgmTrackVol__4cSndi);
 
 INCLUDE_ASM(func_002D05D8);
 
@@ -23,7 +23,7 @@ INCLUDE_ASM(func_002D0748);
 
 INCLUDE_ASM(func_002D0758);
 
-INCLUDE_ASM(func_002D0770);
+INCLUDE_ASM(GetBgmAttr__4cSnd);
 
 INCLUDE_ASM(SetBgmDefAttr__4cSndUif);
 

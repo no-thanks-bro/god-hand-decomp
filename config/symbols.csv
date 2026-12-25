@@ -2229,6 +2229,7 @@ main,0x36dbe0,m2v_GetVbvBufSiz,library
 main,0x36dc70,m2v_GetLinkFlg,library
 main,0x36dce8,M2VHDEC_Init,library
 main,0x36de00,m2v_DecodePicAtr,library
+main,0x372c68,__4cAdx,ours
 main,0x389828,__tf22_IO_ostream_withassign,types
 main,0x389980,__tf22_IO_istream_withassign,types
 main,0x389bd8,__tf8iostream,types

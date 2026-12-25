@@ -3,7 +3,7 @@
    Next: an inline function that returns the priority of channel no, or the lowest one of a range. */
 #include "math.h"
 #include "sde_iss.h"
-#include "sde_player.h"
+#include "cAdx.h"
 #include "sde_system.h"
 
 SDE_CHANNEL *SdeChannelGetPrio(SDE_ISS_TBL *tbl) {

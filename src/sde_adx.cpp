@@ -2,7 +2,7 @@
 #include "math.h"
 #include "include_asm.h"
 #include "sde_iss.h"
-#include "sde_player.h"
+#include "cAdx.h"
 #include "sde_system.h"
 #include <stdio.h>
 #include <string.h>
@@ -73,9 +73,9 @@ int SdeIssReqPlay(SDE_ISS_REQ *req) {
             SdeVoiceClear(voice);
             return -1;
         }
-        Sde_player[voice->m_No].setVol((short)voice->m_OutVol >> 8, SDE_PLAYER::CH_ALL);
-        Sde_player[voice->m_No].setOutVol((short)voice->m_OutVol >> 8, SDE_PLAYER::CH_ALL);
-        Sde_player[voice->m_No].setPitch(1.0f, 0.0f, SDE_PLAYER::CH_ALL);
+        Sde_player[voice->m_No].setVol((short)voice->m_OutVol >> 8, cAdx::CH_ALL);
+        Sde_player[voice->m_No].setOutVol((short)voice->m_OutVol >> 8, cAdx::CH_ALL);
+        Sde_player[voice->m_No].setFade(1.0f, 0.0f, cAdx::CH_ALL);
         SdeVoiceLongPan(voice);
     } else {
         SdeVoiceCalcOut(voice);
@@ -257,20 +257,20 @@ void SdeVoiceLongPan(SDE_VOICE *voice) {
     for (int i = 0; i < num; i++) {
         if (Sde_system.m_OutMode == SDE_SYSTEM_WORK::OUT_MONO) {
             if (srd) {
-                Sde_player[voice->m_No].setPos(0, -SDE_PLAYER::POS_MAX);
+                Sde_player[voice->m_No].setPos(0, -cAdx::POS_MAX);
             } else {
                 Sde_player[voice->m_No].setPan(0, i);
             }
         } else if (srd) {
-            float x = -cosf(voice->m_SrdDir * 3.1415927f / 180.0f) * SDE_PLAYER::POS_MAX;
-            float y = -sinf(voice->m_SrdDir * 3.1415927f / 180.0f) * SDE_PLAYER::POS_MAX;
+            float x = -cosf(voice->m_SrdDir * 3.1415927f / 180.0f) * cAdx::POS_MAX;
+            float y = -sinf(voice->m_SrdDir * 3.1415927f / 180.0f) * cAdx::POS_MAX;
 
             Sde_player[voice->m_No].setPos((int)x, (int)y);
         } else if (num >= 2) {
             if (i == 0) {
-                Sde_player[voice->m_No].setPan(SDE_PLAYER::PAN_LEFT, 0);
+                Sde_player[voice->m_No].setPan(cAdx::PAN_LEFT, 0);
             } else {
-                Sde_player[voice->m_No].setPan(SDE_PLAYER::PAN_RIGHT, i);
+                Sde_player[voice->m_No].setPan(cAdx::PAN_RIGHT, i);
             }
         } else {
             int pan = voice->m_StePan / 4;
@@ -354,10 +354,10 @@ void SdeVoiceMain() {
         if (voice->m_BeFlag) {
             if (voice->m_Kind & SDE_VOICE_KIND_LONG) {
                 switch (Sde_player[voice->m_No].getStat()) {
-                case SDE_PLAYER::STAT_ERROR:
+                case cAdx::STAT_ERROR:
                     Sde_player[voice->m_No].stop();
                     Sde_player[voice->m_No].release();
-                case SDE_PLAYER::STAT_NONE:
+                case cAdx::STAT_NONE:
                     SdeChannelFree(voice);
                     SdeVoiceClear(voice);
                     break;
@@ -404,8 +404,8 @@ void SdeVoiceCalc(SDE_VOICE *voice) {
     if (voice->m_Kind & SDE_VOICE_KIND_LONG) {
         if (voice->m_SetFlag & SDE_VOICE::SET_VOL) {
             SdeVoiceCalcVol(voice);
-            Sde_player[voice->m_No].setVol((short)voice->m_OutVol >> 8, SDE_PLAYER::CH_ALL);
-            Sde_player[voice->m_No].setOutVol((short)voice->m_OutVol >> 8, SDE_PLAYER::CH_ALL);
+            Sde_player[voice->m_No].setVol((short)voice->m_OutVol >> 8, cAdx::CH_ALL);
+            Sde_player[voice->m_No].setOutVol((short)voice->m_OutVol >> 8, cAdx::CH_ALL);
         }
         if (voice->m_SetFlag & SDE_VOICE::SET_PAN) {
             SdeVoiceCalcPan(voice);

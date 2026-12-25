@@ -41,7 +41,7 @@ All functions up to the class (0x37da28) are written but `SdeChannelGetPrio` (97
 `for (int i = 0; i < MAX; i++)` with `&Sde_voice[i]` inside, not a pointer that is counted up (the compiler makes the pointer and its signed `slt` itself); the store the game shows first (`m_pVoice`, `m_pChannel`) is the last in the source;
 `if (kind & 1) return;` instead of `!(kind & 1)`, which gives an `xori`; the four stores of an error written out at each exit.
 
-**Players** (`include/sde_player.h`, `Sde_player`, 3 of 0x84 bytes; the class `SDE_PLAYER` has a virtual table at 0x80 without type information): ADX or AIX files inside of the AFS file 0x82 + block. Their methods are 0x373118 to 0x373b68, in `sde_system`; `Sde_long_hed` (0x773250) has a header for each block.
+**Players** (`include/cAdx.h`, `Sde_player`, 3 of 0x84 bytes; the class `cAdx` has a virtual table at 0x80 without type information): ADX or AIX files inside of the AFS file 0x82 + block. Their methods are 0x373118 to 0x373b68, in `sde_system`; `Sde_long_hed` (0x773250) has a header for each block.
 The members of the player are not in the header yet: 0x48 open, 0x4C flags (0x1, 0x10 surround), 0x54 kind of output, 0x58 tracks, 0x6C table, 0x70 its entry, 0x74 AFS number, 0x78 number of the sound.
 
 **Without `-g`.** The sound code was compiled without it, other than the rest of main. `SdeVoiceLongPan` (0x37c720) matches with `-O2 -G0 -fno-exceptions`; with `-g` it has one `nop` more in front of the first `div.s`. No other of the 43 functions of `sde_adx` that match changes. All 15 `div.s` between 0x372c80 and 0x3874c0 stand

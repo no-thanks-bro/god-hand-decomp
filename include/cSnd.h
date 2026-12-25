@@ -39,8 +39,23 @@ enum eBgmReqNo {
     BGM_REQ_0
 };
 
+class cBgm;
 class cBgmData;
 class cSeData;
+
+/* GUESS: the names of both */
+struct BGM_LEVEL {
+    int field_0x0; /* 0x0 */
+    int m_Level;   /* 0x4 */
+};
+
+/* the volumes of the tracks on each level */
+struct BGM_TRACK {
+    int m_TrkNum;  /* 0x0 */
+    int field_0x4; /* 0x4 */
+    int m_Top;     /* 0x8: GetBgmTrackVol, for level 0 */
+    f32 m_Time;    /* 0xC: frames of the change to another level */
+};
 
 class cSnd {
 public:
@@ -83,11 +98,26 @@ public:
     void BgmHitBeSet(bool on, u16 a);
     void SetBgmLevel(int a, eBgmReqNo no, int b, f32 c);
     cBgmData *GetBgmData(int no);
+    BGM_LEVEL *GetBgmLevel(int no);
+    BGM_TRACK *GetBgmTrack(int no);
+    s16 *GetBgmTrackVol(int no);
+    u32 GetBgmAttr();
 
-    u8 field_0x000[0xAC];  /* 0x000 */
+    u8 field_0x000[0x18];  /* 0x000 */
+    cBgm *m_pBgmTop;       /* 0x018 */
+    u8 field_0x01c[0x34];  /* 0x01C */
+    u32 m_BgmAttr;         /* 0x050 */
+    u8 field_0x054[0x18];  /* 0x054 */
+    f32 m_BgmVol;          /* 0x06C */
+    u8 field_0x070[0x3C];  /* 0x070 */
     u32 field_0x0ac;       /* 0x0AC */
     u32 field_0x0b0;       /* 0x0B0 */
-    u8 field_0x0b4[0x88];  /* 0x0B4 */
+    u8 field_0x0b4[0x64];  /* 0x0B4 */
+    int m_LevelBlk;        /* 0x118: SetBgmLevel, for this piece of music */
+    int m_LevelNo;         /* 0x11C */
+    int m_Level;           /* 0x120 */
+    f32 m_LevelTime;       /* 0x124 */
+    u8 field_0x128[0x14];  /* 0x128 */
     int m_BgmState;        /* 0x13C eBgmState */
     u8 field_0x140[0xA4];  /* 0x140 */
 };

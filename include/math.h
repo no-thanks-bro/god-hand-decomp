@@ -9,6 +9,7 @@ extern "C" {
 float cosf(float x);
 float sinf(float x);
 float sqrtf(float x);
+float fabsf(float x);
 
 #ifdef __cplusplus
 }
