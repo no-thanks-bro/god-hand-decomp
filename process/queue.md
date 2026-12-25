@@ -8,8 +8,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 are they members of an object or an array (neighbours in `.data`/`.bss`, who uses them together), or read through a reference too? If one natural explanation covers the pointers and the numbers, it is the better one. (b) The seven samples that match with no form: find the real cause of each, at most 8 forms per function; a cause that they share is worth more than a match.
 (c) Rule 2: `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler. (d) A second function that tells `X()->` from `g_X.p->`: a loop that stores through a global pointer. Results in `docs/compiler.md`; causes that hold everywhere in `process/idioms/`. Matching functions whose file and headers are there are landed.
 
-**Part F4c: (lane 7) names, the rest.** `process/leads/names.md`. 283 virtual functions without a name are left (most used first: `cNode` 1, `espWork` 2, `cOmBase` 19, `cOmThrow` 20), then the 6 constructors with arguments, then the return and argument types of all named slots and of the 100 most called functions of main without a type
-(they decide the callers' code): a table `process/notes/signatures.csv` with the proof for each, which the owners of the headers take over. After that: the most called functions of main without a name, by what they do (memory, files, sound, random numbers, vectors, flags).
+**Part F4d: names, the rest** (open, after the first files of phase 2). `process/leads/names.md`, `process/notes/signatures.csv` (119 most called functions with proof). Skipped so far because their class is not proven, and wanted most: `Getplayer`, `GetEm`, `SearchOM`, `CreateObj`, `getMeshPtr`. Then `cNode` slot 1, `espWork` 2, `cOmBase` 19, `cOmThrow` 20, the 6 constructors, the types of the slots.
 
 **Part A1: (lane 11) try to refute the assembly in the vector class.** `process/leads/asm_vec.md`, `CLAUDE.md` §4. The claim: seven small blocks of the vector unit in `cVec` and `cMatrix` were written by hand by the original programmers, and C++ cannot give them. Do not trust the note: count anew, with a script of your own. For **each block apart** (a verdict for each: refuted, in doubt, not refuted):
 (1) Is it one unchanged block in independent places, or are there variants (other registers, other order, other instructions in between, a part of a larger block counted twice)? (2) Can the unchanged compiler give it from C++, above all the two without arithmetic: `sqc2 $vf0` and the copy `lqc2` / `sqc2`? Try variables of its vector register class,
@@ -55,6 +54,22 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 The one `FAKE` in `sde_acx.cpp` (`goto vol`): one more look with a fresh eye, at most 5 forms.
 
 ## Phase 2: mass work
+
+94 files of main (267,844 bytes) have no function with vector code; they need no decision of part A1. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part.
+
+**Part S1: (lane 7)** `cRoomSave` (0x2be968, 3,752 bytes), `cTaskManager` (0x2d5070, 3,132), `cEmWrap` (0x295978, 2,268). Their headers exist (lane 4 wrote them); they are yours now.
+**Part S2:** `rnd` (0x31ceb8, 976), `fileLoad` (0x1ff800, 1,508), `cIDManager` (0x2acc70, 1,472), `cDvd` (0x200ab0, 4,052).
+**Part S3:** `cOtTag` (0x1f6ed8, 3,644), `cDataManager` (0x1fe6b8, 4,260), `cE3` (0x201ad0, 1,216).
+**Part S4:** `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
+**Part S5:** `cMovie` (0x2b48a0, 4,904), `cBgm` (0x2cc500, 4,296).
+**Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
+**Part S7:** `cIDParam` (0x308f18, 4,856), `bg_mode` (0x30e5c0, 2,336), `classFADE` (0x307208, 1,728, compiled with `-O0`), `dbClass` (0x2d9bc0, 804).
+**Part S8:** the sub screens `cSubScrBonus`, `cSubScrShopEntrance`, `cSubScrOption`, `cSubScrOptionT`, `cSubScrGodReel` (12,268 together, model `src/cSubScrBase.cpp`).
+**Part S9:** the slot machine, `slot_reel` (0x1e7118, 3,268) and `slot_id` (0x1e7e18, 4,772).
+**Part S10:** `cGame` (0x2a4f30, 9,176). **Part S11:** `ColiseumEmSelect` (0x1f3580, 9,364). **Part S12:** `cScrSpriteDraw` (0x2c53a8, 10,484).
+**After `cCockBase.h` (H2c), part S13:** `cCockGetPoint`, `cCockActButton`, `cCockTutorial`, `cCockItem`, `cCockBossBar`; **S14:** `cCockMiddleBoss`, `cCockLastBossBar`.
+**After P1b, part S15:** `cOl06` to `cOl09`, `cOl16`, `cOl25`, `cOl26`, `cOl31`, `cOm0e`, `cOm26`, `cOm30`, `cOm34`, `cOm35`, `cOm55`.
+**Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944), `sde_testmenu`, `file_375860`, `sde_system` (sound; many functions wait for `std::string`).
 
 Written by the main session from `tools/similar.py --clusters` and `tools/units.py --list`, in parts of 8 to 12 KB, owners of shared types first. `0x30fe68` (10,400 bytes, one `switch` that makes objects) and the 38 other functions of more
 than 1,000 instructions are parts of their own, begun early.
