@@ -4,6 +4,6 @@ main,0x161500,load__11cSubScrBasePc,ours
 main,0x161590,release__11cSubScrBase,ours
 main,0x1615d0,open__11cSubScrBase,ours
 main,0x1615f0,close__11cSubScrBase,ours
-main,0x161610,update__11cSubScrBase,ours
+main,0x161610,move__11cSubScrBase,ours
 main,0x161618,trans__11cSubScrBase,ours
-main,0x161620,move__11cSubScrBase,ours
+main,0x161620,control__11cSubScrBase,ours

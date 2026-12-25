@@ -43,11 +43,11 @@ void cSubScrBase::close() {
     Sys.m_StopFlag2 = m_StopFlag2;
 }
 
-void cSubScrBase::update() {
+void cSubScrBase::move() {
 }
 
 void cSubScrBase::trans() {
 }
 
-void cSubScrBase::move() {
+void cSubScrBase::control() {
 }

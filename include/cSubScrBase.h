@@ -11,8 +11,8 @@ public:
     virtual void init();
     virtual void open();
     virtual void close();
-    virtual void update();
     virtual void move();
+    virtual void control();
     virtual void trans();
 
     void *load(char *name);
