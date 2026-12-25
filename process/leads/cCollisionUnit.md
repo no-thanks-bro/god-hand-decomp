@@ -12,3 +12,4 @@
 - The functions 0x2bb040 to 0x2bb3f0 (`cCollisionUserData`, `cCollisionShape`) stand in the unit `cPadVib` in `config/units.csv`: its start looks too early, not checked.
 - `cDamageUnit::m_Flag`, `cDamageTake::m_TakeFlag`, `cCollisionShape::m_Flag` are read like bit fields (`lwu` or `lbu`, `dsra`, `andi`), but cleared as a whole: probably a union with bit fields. Try it with the first function that reads a bit.
 - 0x1fcf20 `checkHit`: `m_Flag` bit 0 of either side lets the blow through walls (`ChkLine` is left out); `D_003BF190`, `D_003BF194` are the frames of `setHitStop` for the player's blow and for one at him.
+- `ZeroVec` belongs to the file `objId` (0x3078e0): its declaration should move to a header `objId.h`. `cEvent.h` includes `cCollisionUnit.h` only for it, and every room gets the warnings of `updateBoundRadius` and `updateCenter` with it.

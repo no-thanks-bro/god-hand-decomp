@@ -4,8 +4,10 @@
 
 #include "types.h"
 #include "Sys.h"
+#include "cCollisionUnit.h"
 #include "cObj.h"
 #include "cScenario.h"
+#include "string.h"
 #include "vec.h"
 
 class cObjBase;
@@ -81,11 +83,36 @@ public:
             Sce()->beginRoomJump(getReserveJmpPointNo(), 0, 2, 1);
         }
     }
+    /* a scene in another room. GUESS: the names of the next four */
+    void setReserveEvent(int no, u16 room, const cVec &pos, f32 angY) {
+        clearReserveEventWork();
+        m_pReserve->m_EventNo = no;
+        m_pReserve->m_RoomNo = room;
+        m_pReserve->m_Pos = pos;
+        m_pReserve->m_AngY = angY;
+        m_pReserve->m_Flag |= (1 << EVENT_RESERVE::RESERVE_ON) | (1 << EVENT_RESERVE::RESERVE_POSITION);
+    }
+    void setReserveEventSaveEnable() { m_pReserve->m_Flag |= 1 << EVENT_RESERVE::RESERVE_SAVE_ENABLE; }
+    void setReserveEventSaveEnable2() { m_pReserve->m_Flag |= 1 << EVENT_RESERVE::RESERVE_SAVE_ENABLE2; }
+    /* goes to the room where the scene is played */
+    void beginReserveEventJump(u16 room, u32 a) {
+        if (isSetReserveEventPosition()) {
+            if (Sys.m_RoomNo != room) {
+                if (isSetReserveEventSaveEnable()) {
+                    Sce()->beginRoomJump(room, ZeroVec, 0.0f, 0, a, 0);
+                } else {
+                    Sce()->beginRoomJump(room, ZeroVec, 0.0f, 0, a, 1);
+                }
+            }
+        }
+    }
+    void clearReserveEventWork() { memset(m_pReserve, 0, sizeof(EVENT_RESERVE)); }
     f32 getReserveJumpAngY() { return m_pReserve->m_AngY; }
     cVec getReserveJumpPosition();
     u16 getReserveJmpPointNo() { return m_pReserve->m_PointNo; }
     u16 getReserveRoomNo() { return m_pReserve->m_RoomNo; }
     int isSetReserveEventSaveEnable2() { return (m_pReserve->m_Flag >> EVENT_RESERVE::RESERVE_SAVE_ENABLE2) & 1; }
+    int isSetReserveEventSaveEnable() { return (m_pReserve->m_Flag >> EVENT_RESERVE::RESERVE_SAVE_ENABLE) & 1; }
     int isSetReserveEventPosition() { return (m_pReserve->m_Flag >> EVENT_RESERVE::RESERVE_POSITION) & 1; }
     bool isSetReserveEvent() { return ((m_pReserve->m_Flag >> EVENT_RESERVE::RESERVE_ON) & 1) != 0; }
 };

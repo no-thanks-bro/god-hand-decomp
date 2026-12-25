@@ -26,7 +26,7 @@ cCockItem,cCockBase,0x72c,no,17,at least
 cCockLastBossBar,cCockBase,0xd0,no,10,at least
 cCockLoading,cCockBase,0xc0,no,5,at least
 cCockMess,cCockBase,0xa0,no,9,at least
-cCockMiddleBoss,cCockBase,0x73c,no,34,at least
+cCockMiddleBoss,cCockBase,0x390,yes,34,hand: the next part begins there in the constructor of the cockpit (0x141678)
 cCockPlBar,cCockBase,0x75c,no,177,at least
 cCockPrintData,cCockBase,0x72c,no,4,at least
 cCockRader,cCockBase,0xb2c,no,4,at least

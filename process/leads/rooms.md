@@ -39,10 +39,12 @@ What the headers must give, proven by its functions:
 ## The headers of the rooms: what is proven, what is open
 
 - `cRoomSave.h`: layout read from 0x2bebc8 to 0x2bf108; seven saves of 0x1650 bytes at 0x5e9cb8. `cScenario`: `taskExec` returns the number of the task; in 251 of 253 calls its last argument is -1.
-- `cCockMiddleBoss` has no base class yet and `roomInit` is not `virtual` there: change both as soon as `cCockBase.h` is there (0x84 bytes). It ends at 0x390, where the constructor puts `cCockLastBossBar`; the 0x73C of the class index is too much. Then the 17 parts of `cCockpit` with their classes (places: `cCockpit.h`, from the constructor 0x141678).
-- `cEvent`: the inline functions that rooms hold are not in the header yet: `getReserveJumpAngY`, `getReserveJumpPosition` (gives a `cVec`, copied by the vector unit), `getReserveJmpPointNo`, `getReserveRoomNo`, `isSetReserveEventSaveEnable2` (bit 4 of
-  `EVENT_RESERVE::m_Flag`), `isSetReserveEventPosition` (bit 1), `clearReserveEventWork` (`memset` of 0x30 bytes), `isSetReserveEventSaveEnable` (bit 3): r002 0x4c8 on, r021 0x2a40 on.
-- `cSnd.h` has only what is called most; the methods with `eBgmPt` and `eBgmReqNo` are missing. `SeCall`: `SE_BLK_EM` looks for the block of the enemy (0x2cba48). `cEm00.h` holds only `EM00_GOTO_TYPE`; its values have no meaning yet.
+- `cCockMiddleBoss` has no base class yet and `roomInit` is not `virtual` there: change both as soon as `cCockBase.h` is there (0x84 bytes). It is 0x390 bytes: the constructor puts `cCockLastBossBar` there. Then the 17 parts of `cCockpit` with their classes (places: `cCockpit.h`, from the constructor 0x141678).
+- The way to a scene in another room (r021, r022, r100, r105, r205): `Event.setReserveEvent(no, room, pos, angY); Event.setReserveEventSaveEnable();` (r205: `...Enable2()`), `Event.beginReserveEventJump(room, a); Sce()->exit();`.
+  0xa38 of r100 and 0x440 of r205 match with it as whole functions. Open in `cEvent.h`: the body of `getReserveJumpPosition` (copy of a `cVec`). `-fno-default-inline` is not needed for the getters that are called: the order in the class explains them.
+- `cSnd.h` has all methods; the values of `eBgmReqNo` have no names: `BgmEventStart` gets 0, 0x23 to 0x25, 0x28, 0x29, 0x31 to 0x33 (scenes), `BgmFadeOutAll` -1. The inline bodies `GetSeData` (`m_0x3C + no`, 0x40 bytes each) and `GetBgmData` (`m_0x40 + no`, 0x44 bytes each) wait for the
+  classes `cSeData` and `cBgmData`. `SeCall`: `SE_BLK_EM` looks for the block of the enemy (0x2cba48). `cEm00.h` holds only `EM00_GOTO_TYPE`; its values have no meaning yet.
+- Not begun of the headers of the rooms: `eObjId`, `cEmManage`, `cSceAtUnit`, `cSce`, the 17 parts of `cCockpit`, the border of the four operators in main.
 - `eObjId` stands in `cObj.h` with one value: rooms need more (`setDropItem`: 0x3d9, 0x3e3, 0x3c2, ...). 0x1NN `pl`, 0x2NN `em`, 0x3NN `om`, 0x4NN `ol`, 0x5NN `ef`, 0x6NN `el` (`cScenario::getObjIdFromStr`).
 - The four operators at 0x30f550 in main: border not tested.
 - **A small inline function that is called in the game though it stands in a class** (`getReserve...`, `isSetReserve...` in r002, r004, r008, r110, r021): the call stands in another inline function of the same class that is defined
