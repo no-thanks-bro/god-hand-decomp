@@ -8,14 +8,12 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Numbers without their fraction** (`process/leads/asm_trunc.md`): **no helper**, no function matches with it (decided 25 December 2026). The four functions wait: `RoundFloat`, 0x149220, 0x159ad0, 0x3035d0. To look at again when one of them matches in everything else.
 
-**Part A5: (lane 12) the rare vector operations**: try to refute each: a scalar added (`vaddx.xyz`, 6 places) or subtracted (0x1bbc08), `vmul.xyz`, the copy of a matrix, the product of two matrices; `process/leads/asm_vec.md`. The main session decides after it.
-
 **Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler.
 
 **Part F4d: names, the rest** (open). `process/leads/names.md`, `process/notes/signatures.csv` (119 most called functions with proof). Skipped so far because their class is not proven, and wanted most: `Getplayer`, `GetEm`, `SearchOM`, `CreateObj`, `getMeshPtr`. Then `cNode` slot 1, `espWork` 2, `cOmBase` 19, `cOmThrow` 20, the 6 constructors, the types of the slots.
 
-**Part R8d: (lane 4) the small rooms**, one after the other: r043, r04f, r6xx (`getEmNum` matches now, drafts in `process/parked/`), r408 (needs `cEma2.h`, `cCockGetPoint`), r007 (needs `Poker.h`, `BlackJack.h`), then by size; the two parked functions of r500 (`QuoitsEventHuman`, `QuoitsEventEnemy`). Whole files, compiled without `-g`. Rooms with `lexicographical_compare` include `<stl_algobase.h>` (model `src/modules/r400.cpp`). `cE3::menu`, `movePlay` are parked (headers `cWorldTime`, `printf(int, ...)`).
-**Part R9 and on:** the other rooms by size.
+**Part R9: (lane 4) the small rooms**, by size; the two parked functions of r500 (`QuoitsEventHuman`, `QuoitsEventEnemy`). Whole files, compiled without `-g`. Rooms with `lexicographical_compare` include `<stl_algobase.h>` (model `src/modules/r400.cpp`). `cE3::menu`, `movePlay` are parked (headers `cWorldTime`, `printf(int, ...)`).
+**Later:** the large rooms.
 
 **Part H2e: left-overs of the headers** (open, low). `classflow.py` with the sizes of `cOl00` (0x860) and `cDvd` (0x88), `operator*(cMatrix, cVec)` from `cCollisionUnit.h` to `vec.h`, the operators at 0x30f550, the 12 contradictions that `check_headers.py` names (`process/leads/classes.md`).
 
@@ -36,7 +34,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 94 files of main (267,844 bytes) have no function with vector code. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part. **Header first, landed at once**: finished rooms wait for several of them.
 
 **Part S1c:** `cRoomSave`: `initEm` (84.7%), `loadWait` (95.5%), parked, not tried with `-g`. `cEmWrap` (0x295978, 2,268; `process/leads/cEmWrap.md`; its headers are there but `cEma2`).
-**Part P5: (lane 10) measure all parked drafts again** with one-byte `bool` and the real `a - b`, finish what is near.
+**Part P5b: (lane 10)** the parked drafts, second round: `calcParabolaVector` (`fpuSqrt`), the ones that do not compile (missing declarations), `cOl18::Initialize`, `cDataManager::load`, `cMovie::Move`, `cBgm::UpdateLevel`, `tim2`, `cE3`.
 **Part S3b:** `cOtTag` (0x1f6ed8, 3,644; `process/leads/cOtTag.md`), then `cE3` (`process/parked/cE3/`, all 9 match with stand-ins), `cDataManager::load`, `move` (parked, 96% and 89%).
 **Part S3c:** `scroll_set`, `PathFinding`, `cOtManager::getNo` (one register); `process/leads/system.md`.
 **Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
@@ -50,7 +48,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
-**Part O4d** (lane 7)**:** `Initialize` of `cOl12` and `cOl13` (with `getPartsNum()`), `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5** (lane 7)**:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6c** (open)**:** the 6 parked functions of `cOmDoor`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+**Part O4d** (lane 7)**:** `Initialize` of `cOl12` and `cOl13` (with `getPartsNum()`), `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5** (lane 7)**:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6c** (lane 12)**:** what waited for the vector helpers (`cOl2c::Initialize`, both `setObjCollision`, 0x1574f0, 0x3079c8, 0x133bc8, 0x15c928, 0x1bbc08: samples in `process/leads/asm_rare/`), `cOmDoor::R0_break`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
