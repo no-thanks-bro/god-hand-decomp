@@ -15,6 +15,11 @@
 set -u
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 fail() { echo "VERIFY FAIL - $*"; exit 1; }
+# the steps that failed, without the warnings and without the steps that went well; the end of the log when no step is named
+failed() {
+    awk '/^\[[0-9]+\/[0-9]+\]/ {on = 0} /^FAILED: / {on = 1; print; getline; next} on' "$1" | grep -vE 'warning:|: In (method|function)|: At top level' | head -60 | cut -c1-400 | grep . ||
+        grep -v '^\[' "$1" | tail -60
+}
 if [ "${1:-}" != --inside ]; then
     export DK_TIMEOUT="${DK_TIMEOUT:-1800}"
     case "${1:-}" in
@@ -40,12 +45,12 @@ rm -rf build/out || fail "could not empty build/out"
 if [ ! -e build/split/stamp ]; then      # from nothing: the modules do not have to wait for the assembly of the main program
     { python3 configure.py --modules && nice -n 15 ninja -j 8 -k 20 -f build/modules.ninja; } >build/modules.log 2>&1 & modules=$!
     python3 tools/split.py || fail "tools/split.py"
-    wait $modules || { grep -v '^\[' build/modules.log | tail -60; fail "the build of the modules"; }
+    wait $modules || { failed build/modules.log; fail "the build of the modules"; }
     lap from_nothing
 fi
 python3 configure.py || fail "configure.py"
 lap configure
-ninja -j 8 -k 20 >build/ninja.log 2>&1 || { grep -v '^\[' build/ninja.log | tail -60; fail "the build"; }
+ninja -j 8 -k 20 >build/ninja.log 2>&1 || { failed build/ninja.log; fail "the build"; }
 tail -1 build/ninja.log
 lap build
 python3 tools/deadstrip.py --notes | tail -12     # removed functions of the source that are not right yet; told, no error
