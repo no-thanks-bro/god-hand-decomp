@@ -12,4 +12,4 @@
   the size of `cOl00` is lost: the memory has a class already when the constructor is reached, so `K.news` and the constructor do not meet. Not tested.
 - `check_headers.py` knows the names of `config/symbols.csv`; a method `vfunc_NN` in a header counts as right when its entry has that number.
 - Part H2: `cNode.h`, `espWork.h`, `espSys.h`, `espEmitter.h`, `espStrip.h` are written, `cSubScrBase.h` came with its source file. They include `types.h` and `vec.h`. Open: `cCockBase`, `cUnit`, `cManager<...>`,
-  `cCollision...`, `cDamageUnit`, `cCamera`, `cHeap`, the rest of `classes.py --top`. `cIDBase.h`, `cDvd.h`, `cIDManager.h`, `Sys.h`, `cSubScr.h`, `new.h` are small beginnings: extend them, no second version.
+  `cCollision...`, `cDamageUnit`, `cCamera`, `cHeap`, the rest of `classes.py --top`. `cIDBase.h`, `cDvd.h`, `cIDManager.h`, `Sys.h`, `cSubScr.h` are small beginnings: extend them, no second version.

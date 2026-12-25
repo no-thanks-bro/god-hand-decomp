@@ -1,4 +1,4 @@
-#include "new.h"
+#include <new>
 #include "cSubScrBase.h"
 #include "cHeap.h"
 #include "cIDManager.h"

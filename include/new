@@ -1,4 +1,5 @@
-/* The C++ library: operator new and delete. */
+/* The C++ library: operator new and delete. Every file of the game includes it, the main program's and the modules'.
+   The compiler takes `std` for the global namespace: std::exception has the name `9exception` in the type information. */
 #ifndef __NEW__
 #define __NEW__
 
