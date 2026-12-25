@@ -4,7 +4,9 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
-**Part S9c: (lane 2)** `motion_math`, `cArea` from 0x1f8ad8 on, `mtx_scale` from 0x148358 on (another file: a model and its pool), `hitCheckQuad`, then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done); `process/leads/mtx.md`.
+**Part S9d: (lane 2)** `mtx_scale` from 0x148358 on (another file: a model and its pool: split it), `cArea` from 0x1f8ad8 on with the scaled `hitCheckQuad`, the parked ones of `motion_math`, then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done); `process/leads/mtx.md`.
+
+**Numbers without their fraction** (`process/leads/asm_trunc.md`): **no helper**, no function matches with it (decided 25 December 2026). The four functions wait: `RoundFloat`, 0x149220, 0x159ad0, 0x3035d0. To look at again when one of them matches in everything else.
 
 **Part A5: (lane 12) the rare vector operations**: try to refute each: a scalar added (`vaddx.xyz`, 6 places) or subtracted (0x1bbc08), `vmul.xyz`, the copy of a matrix, the product of two matrices; `process/leads/asm_vec.md`. The main session decides after it.
 
@@ -48,7 +50,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
-**Part O4c** (lane 7)**:** `Initialize` of `cOl12` and `cOl13` (one instruction, parked), `cOm07`, 22, 23, then `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6c** (open)**:** the 6 parked functions of `cOmDoor`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+**Part O4d** (lane 7)**:** `Initialize` of `cOl12` and `cOl13` (with `getPartsNum()`), `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5** (lane 7)**:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6c** (open)**:** the 6 parked functions of `cOmDoor`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
