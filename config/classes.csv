@@ -11,7 +11,7 @@ cAreaCamManager,,0x38,no,11,at least
 CasinoWork,,0x14,no,24,at least
 cBgm,cAdx,0xdc,yes,6,cleared as a whole
 cBgmData,,0x44,yes,15,cleared as a whole
-cBoundingBox,,0x20,no,10,at least
+cBoundingBox,,0x18,yes,10,hand: copied as three times 8 bytes; cModel::m_ppParts stands behind it
 cCamera,,0x360,no,44,"ends with its virtual table, its alignment is not proven"
 cCamManager,,0x1030,no,40,at least
 cCockActButton,cCockBase,0xe8,no,6,at least

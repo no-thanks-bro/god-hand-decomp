@@ -6,6 +6,7 @@
 class cBoundingBox {
 public:
     cBoundingBox();
+    ~cBoundingBox();
 
     f32 m_Min[3]; /* 0x00 GUESS: which of the two is the lower corner */
     f32 m_Max[3]; /* 0x0C */

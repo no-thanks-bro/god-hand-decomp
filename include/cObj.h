@@ -43,7 +43,7 @@ public:
     u16 m_Id;              /* 0x2FE: eObjId */
     u16 field_0x300;       /* 0x300 ? */
     u8 field_0x302[0x2];   /* 0x302 */
-    void *field_0x304;     /* 0x304 */
+    u32 *m_pData;          /* 0x304: the data file; it begins with the offsets of its parts */
     u8 field_0x308[0x8];   /* 0x308 */
     /* size 0x310 */
 };

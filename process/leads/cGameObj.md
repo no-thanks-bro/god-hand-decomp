@@ -1,13 +1,17 @@
 # What the objects prove about the shared classes (`cOl00` to `cOl03`, `cOm56`, all compared)
 
-- **To change in `cGameObj.h`**: (1) `m_Hp` and `m_HpMax` are the wrong way round: 0x1b7118 subtracts the damage from 0x54A and stops at the value of 0x548, and 0x1c2b08 breaks the object when 0x54A is not above 0.
-  (2) `initHp` below is missing. (3) `virtual void setSuspend(bool)` is missing: entry 12 of the tables of `cOl00` to `cOl03` and `cOm56` is `setSuspend__8cGameObjb`, not the one of `cObj`.
-  **In `cObj.h`**: 0x304 is a `u32 *` (the data file), not `void *`; then `m_pData[3] + (u32)m_pData` needs no cast.
+- The corrections of `cGameObj.h` and `cObj.h` are in, `cOmBase.h` stands. The files in `process/parked/objects/` compare as MATCH with them after four changes:
+  in `cOmScrfix.h` `vfunc_20` -> `setBreak`; in the `.cpp` files `(void *)(m_pData[3] + (u32)m_pData)`, `field_0x5a0` -> `m_GameObjFlag`, `eSeBlk_2` -> `SE_BLK_2`.
+- Flags that are tested with `lwu; dsra N; andi 1` and changed with `ori` / `addiu -9; and`: `bitTest(flag, N)`, `bitOn`, `bitOff` of `bit.h`. `u32 &= ~8` gives `lui; ori` instead, `int &= ~8` loads with `lw`.
+  A `bool` function that only returns one: `if (bitTest(f, N)) return true; return false;` (`return bitTest(..) != 0` adds `dsll32; dsra32`). `cOmBase::canCarry`, `setOmData`, `Move`, `setPos`, `setRot`, `setBreak`, `dieCommon` and
+  `cGameObj::isClip`, `setSuspend` match in this way.
+- `cOmBase::m_OmStat` bit 0 (broken) is set by `setBreak`; nothing in 0x16e000 to 0x1c9000 sets bit 1, which `setBreak`, `canItemDrop` and `canTarget` ask for. `m_OmFlag` bit 6 is set by `Initialize`; its meaning is open.
+- `cOmBase::moveEnd` compares positions with an inline of `cVec` (x, y, z, w; `!(a == b)`): not in `vec.h` yet.
 - Virtual table pointer at 0x214, `cParts` ends at 0x220 (aligned to 16). `cParts` 0x80: a `cMatrix` (given to the collision functions as the matrix of the object).
 - Order of the virtual functions: `cParts` destructor; `cModel` Trans, Trans_screen, Tag_set_scr, Tag_set_rate, isClip, Trans_Extra; `cObj` Initialize, Release, Move; `cObjBase` R0_scenario;
   `cGameObj` setSuspend, getLockOnPos, setPos, setRot, getPos, getRot, getHitCheckPos; `cOmBase` slots 19, 20; `cOmScrfix` setDamageEffect, setBreakEffect, callDamageSe, callBreakSe.
 - `cObj` 0x2F4: u8 `m_Rno0` (0x2F5 to 0x2F7 the next three); 0x304: `u32 *`, the data file, offsets from its start.
-- `cGameObj` 0x548 s16 `m_HpMax`, 0x54A s16 `m_Hp`. They are set by an inline function, `void initHp(s16 hp) { m_HpMax = hp; m_Hp = hp; }`: with it all four `Initialize()` match.
+- `cGameObj` 0x548 s16 `m_HpMax`, 0x54A s16 `m_Hp`. They are set by the inline function `initHp`: with it all four `Initialize()` match.
   `cOl00` never matched with two plain assignments (900 orders). `cOl03` matches both ways. 0x5A0: u32 flags, `|= 0x10` in `cOl01`, `cOl02`.
 - `cOmBase` 0x5E4 `eEffId m_DamageEffId`, 0x5E8 `eEffDataType m_DamageEffType`, 0x5EC `eEffId m_BreakEffId`, 0x5F0 `eEffDataType m_BreakEffType`, 0x5F4 s16 `m_DamageSe`, 0x5F6 s16 `m_BreakSe` (-1 = none).
   `int Initialize()`, `int moveBegin()` 0x1b76b0 (0 while the game stands still), `void moveEnd()` 0x1b76d8, `void dieCommon()`.

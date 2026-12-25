@@ -2,14 +2,31 @@
 #define CGAMEOBJ_H
 
 #include "types.h"
+#include "bit.h"
 #include "cObjBase.h"
 #include "vec.h"
 
 class cGameObj : public cObjBase {
 public:
+    enum eGameObjFlag {
+        GAMEOBJ_CLIP_0 = 0, /* the numbers of the bits in m_GameObjFlag; isClip is true with one of these two */
+        GAMEOBJ_CLIP_1 = 1,
+        GAMEOBJ_SUSPEND = 3
+    };
+
     cGameObj();
     virtual ~cGameObj();
+    virtual int Initialize();
+    virtual bool isClip() const;
     void SetTgtTurn(const cVec &tgt, f32 speed);
+    virtual void setSuspend(bool suspend) {
+        cObj::setSuspend(suspend);
+        if (suspend == true) {
+            bitOn(m_GameObjFlag, GAMEOBJ_SUSPEND);
+        } else {
+            bitOff(m_GameObjFlag, GAMEOBJ_SUSPEND);
+        }
+    }
     virtual cVec *getLockOnPos() { return getPos(); }
     virtual void setPos(const cVec &pos) {
         m_PosOld = pos;
@@ -19,6 +36,10 @@ public:
     virtual cVec *getPos() { return m_pPos; }
     virtual cVec *getRot() { return &m_Rot; }
     virtual cVec *getHitCheckPos() { return getPos(); }
+    void initHp(s16 hp) {
+        m_HpMax = hp;
+        m_Hp = hp;
+    }
 
     int field_0x4d0;      /* 0x4D0 */
     u8 field_0x4d4[0x1C]; /* 0x4D4 */
@@ -29,13 +50,13 @@ public:
     s8 field_0x530;       /* 0x530 */
     s8 field_0x531;       /* 0x531 */
     u8 field_0x532[0x6];  /* 0x532 */
-    int field_0x538[2];   /* 0x538 ? */
-    int field_0x540[2];   /* 0x540 ? */
-    s16 m_Hp;             /* 0x548 GUESS: which of the two is the largest value */
-    s16 m_HpMax;          /* 0x54A */
+    u64 m_SaveName;       /* 0x538: eight characters, the name in g_RoomSave; 0 = none */
+    u64 m_ScrName;        /* 0x540: eight characters, the name of its part of the scenery in g_CollScr; 0 = none */
+    s16 m_HpMax;          /* 0x548 */
+    s16 m_Hp;             /* 0x54A */
     f32 field_0x54c;      /* 0x54C */
     cVec field_0x550;     /* 0x550 */
-    int field_0x560;      /* 0x560 */
+    int m_DropItem;       /* 0x560: eObjId, 0xFFFF = none */
     int field_0x564;      /* 0x564 */
     u16 field_0x568;      /* 0x568 ? */
     u16 field_0x56a;      /* 0x56A ? */
@@ -46,7 +67,7 @@ public:
     u8 field_0x578[0x8];  /* 0x578 */
     cVec field_0x580;     /* 0x580 */
     cVec field_0x590;     /* 0x590 */
-    int field_0x5a0;      /* 0x5A0 */
+    u32 m_GameObjFlag;    /* 0x5A0: eGameObjFlag */
     u8 field_0x5a4[0x4];  /* 0x5A4 */
     f32 field_0x5a8;      /* 0x5A8 */
     /* size 0x5B0 */

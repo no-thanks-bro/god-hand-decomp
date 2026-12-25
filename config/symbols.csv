@@ -307,11 +307,13 @@ main,0x1739f0,__5cOl10,types
 main,0x173a78,_$_5cOl10,types
 main,0x173ad8,Initialize__5cOl10,types
 main,0x173cb0,Move__5cOl10,ours
+main,0x1746b0,setBreak__5cOl10,ours
 main,0x174758,__tf5cOl10,types
 main,0x1747a8,__5cOl11,types
 main,0x174830,_$_5cOl11,types
 main,0x174890,Initialize__5cOl11,types
 main,0x174a78,Move__5cOl11,ours
+main,0x1754b0,setBreak__5cOl11,ours
 main,0x175558,__tf5cOl11,types
 main,0x1755a8,__5cOl12,types
 main,0x175630,_$_5cOl12,types
@@ -352,11 +354,13 @@ main,0x178fc8,__5cOl19,types
 main,0x179050,_$_5cOl19,types
 main,0x1790b0,Initialize__5cOl19,types
 main,0x179220,Move__5cOl19,ours
+main,0x179c60,setBreak__5cOl19,ours
 main,0x179d08,__tf5cOl19,types
 main,0x179d58,__5cOl1a,types
 main,0x179de0,_$_5cOl1a,types
 main,0x179e40,Initialize__5cOl1a,types
 main,0x179fd0,Move__5cOl1a,ours
+main,0x17a9e0,setBreak__5cOl1a,ours
 main,0x17aa88,__tf5cOl1a,types
 main,0x17aad8,__5cOl1b,types
 main,0x17ac30,_$_5cOl1b,types
@@ -380,6 +384,7 @@ main,0x17c620,__5cOl1f,types
 main,0x17c6a8,_$_5cOl1f,types
 main,0x17c708,Initialize__5cOl1f,types
 main,0x17c8e0,Move__5cOl1f,ours
+main,0x17d2e0,setBreak__5cOl1f,ours
 main,0x17d388,__tf5cOl1f,types
 main,0x17d3d8,__5cOl20,types
 main,0x17d460,_$_5cOl20,types
@@ -445,6 +450,7 @@ main,0x181838,__5cOl2e,types
 main,0x1818c0,_$_5cOl2e,types
 main,0x181920,Initialize__5cOl2e,types
 main,0x181ae8,Move__5cOl2e,ours
+main,0x1824e8,setBreak__5cOl2e,ours
 main,0x182590,__tf5cOl2e,types
 main,0x1825e0,__5cOl2f,types
 main,0x182668,_$_5cOl2f,types
@@ -483,6 +489,7 @@ main,0x186998,__5cOm01,types
 main,0x186a20,_$_5cOm01,types
 main,0x186a80,Initialize__5cOm01,types
 main,0x186c58,Move__5cOm01,ours
+main,0x187658,setBreak__5cOm01,ours
 main,0x187700,__tf5cOm01,types
 main,0x187750,__5cOm02,types
 main,0x1877d8,_$_5cOm02,types
@@ -498,6 +505,7 @@ main,0x187c88,__5cOm04,types
 main,0x187d10,_$_5cOm04,types
 main,0x187d88,Initialize__5cOm04,types
 main,0x187fe8,Move__5cOm04,ours
+main,0x1889c8,setBreak__5cOm04,ours
 main,0x188a18,__tf5cOm04,types
 main,0x188a68,__5cOm05,types
 main,0x188af0,_$_5cOm05,types
@@ -523,21 +531,25 @@ main,0x18b290,__5cOm09,types
 main,0x18b318,_$_5cOm09,types
 main,0x18b378,Initialize__5cOm09,types
 main,0x18b568,Move__5cOm09,ours
+main,0x18bfa0,setBreak__5cOm09,ours
 main,0x18c048,__tf5cOm09,types
 main,0x18c098,__5cOm0a,types
 main,0x18c120,_$_5cOm0a,types
 main,0x18c180,Initialize__5cOm0a,types
 main,0x18c370,Move__5cOm0a,ours
+main,0x18cda8,setBreak__5cOm0a,ours
 main,0x18ce50,__tf5cOm0a,types
 main,0x18cea0,__5cOm0b,types
 main,0x18cf28,_$_5cOm0b,types
 main,0x18cf88,Initialize__5cOm0b,types
 main,0x18d160,Move__5cOm0b,ours
+main,0x18db60,setBreak__5cOm0b,ours
 main,0x18dc08,__tf5cOm0b,types
 main,0x18dc58,__5cOm0c,types
 main,0x18dce0,_$_5cOm0c,types
 main,0x18dd40,Initialize__5cOm0c,types
 main,0x18df18,Move__5cOm0c,ours
+main,0x18e918,setBreak__5cOm0c,ours
 main,0x18e9c0,__tf5cOm0c,types
 main,0x18ea10,__5cOm0d,types
 main,0x18ea98,_$_5cOm0d,types
@@ -558,6 +570,7 @@ main,0x18f110,__5cOm10,types
 main,0x18f1a0,_$_5cOm10,types
 main,0x18f218,Initialize__5cOm10,types
 main,0x18f488,Move__5cOm10,ours
+main,0x1900c8,setBreak__5cOm10,ours
 main,0x190178,__tf5cOm10,types
 main,0x1901c8,__5cOm11,types
 main,0x190250,_$_5cOm11,types
@@ -658,6 +671,7 @@ main,0x198fb8,__5cOm25,types
 main,0x199040,_$_5cOm25,types
 main,0x1990a0,Initialize__5cOm25,types
 main,0x199290,Move__5cOm25,ours
+main,0x199cc8,setBreak__5cOm25,ours
 main,0x199d70,__tf5cOm25,types
 main,0x199dc0,__5cOm26,types
 main,0x199df8,_$_5cOm26,types
@@ -724,6 +738,7 @@ main,0x19c588,__5cOm32,types
 main,0x19c610,_$_5cOm32,types
 main,0x19c670,Initialize__5cOm32,types
 main,0x19c848,Move__5cOm32,ours
+main,0x19d248,setBreak__5cOm32,ours
 main,0x19d2f0,__tf5cOm32,types
 main,0x19d340,__5cOm33,types
 main,0x19d3c8,_$_5cOm33,types
@@ -789,6 +804,7 @@ main,0x19f0a8,__5cOm3f,types
 main,0x19f130,_$_5cOm3f,types
 main,0x19f190,Initialize__5cOm3f,types
 main,0x19f378,Move__5cOm3f,ours
+main,0x19fdb0,setBreak__5cOm3f,ours
 main,0x19fe58,__tf5cOm3f,types
 main,0x19fea8,__5cOm40,types
 main,0x19ff30,_$_5cOm40,types
@@ -901,6 +917,7 @@ main,0x1a9938,_$_5cOm59,types
 main,0x1a9a30,Initialize__5cOm59,types
 main,0x1aa058,getLockOnPos__5cOm59,types
 main,0x1aa188,Move__5cOm59,ours
+main,0x1aac90,setBreak__5cOm59,ours
 main,0x1abca8,__tf5cOm59,types
 main,0x1abd40,__5cOm5a,types
 main,0x1abe08,_$_5cOm5a,types
@@ -974,6 +991,7 @@ main,0x1b7168,Move__7cOmBase,ours
 main,0x1b7e50,setPos__7cOmBaseRC4cVec,types
 main,0x1b7ea8,setRot__7cOmBaseRC4cVec,types
 main,0x1b8058,__tf7cOmBase,types
+main,0x1b80a8,setBreak__7cOmBase,ours
 main,0x1b80c0,isClip__C7cOmBase,types
 main,0x1b8108,__5cOmbb,types
 main,0x1b8140,_$_5cOmbb,types
@@ -999,6 +1017,7 @@ main,0x1bbeb8,__7cOmDoor,types
 main,0x1bbf00,_$_7cOmDoor,types
 main,0x1bbf68,Initialize__7cOmDoor,types
 main,0x1bc0a0,Move__7cOmDoor,ours
+main,0x1bd1a0,setBreak__7cOmDoor,ours
 main,0x1bd528,__tf7cOmDoor,types
 main,0x1bd580,__8cOmDoor2,types
 main,0x1bd650,_$_8cOmDoor2,types
@@ -1024,6 +1043,7 @@ main,0x1bfac8,__8cOmGlass,types
 main,0x1bfb00,_$_8cOmGlass,types
 main,0x1bfb28,Initialize__8cOmGlass,types
 main,0x1bfb80,Move__8cOmGlass,ours
+main,0x1bffe0,setBreak__8cOmGlass,ours
 main,0x1c0018,__tf8cOmGlass,types
 main,0x1c0068,__7cOmItem,types
 main,0x1c00c8,_$_7cOmItem,types
@@ -1037,6 +1057,7 @@ main,0x1c28a0,Initialize__9cOmScrfix,types
 main,0x1c29d0,Move__9cOmScrfix,ours
 main,0x1c3778,setPos__9cOmScrfixRC4cVec,types
 main,0x1c3988,setRot__9cOmScrfixRC4cVec,types
+main,0x1c3b98,setBreak__9cOmScrfix,ours
 main,0x1c3be8,__tf9cOmScrfix,types
 main,0x1c7d98,__8cOmThrow,types
 main,0x1c7de0,_$_8cOmThrow,types
