@@ -46,15 +46,6 @@ extern "C" EVENT_RESERVE *func_001F9FF0(cCoreSave *);
 extern "C" void func_002CBC58(cSnd *, s16, s16);
 extern "C" void func_002D1E18(cSnd *, eBgmPt, eBgmReqNo);
 
-/* the path of the module; it can come from the PC of the developer */
-inline void getRelPath(char *path) {
-    if (Sys.m_Flag58c[1] & cSys::FLAG58C_HOST_DLL) {
-        sprintf(path, "host0:d:/godhand/localdll/%s", EVENT_REL);
-    } else {
-        sprintf(path, "%s", EVENT_REL);
-    }
-}
-
 cEvent Event;
 
 /* the number in the name of the file */
@@ -70,7 +61,7 @@ void cEvent::systemInit() {
 }
 
 void cEvent::release() {
-    if (flagTest((u32)m_Flag, FLAG_REL_LINKED)) {
+    if (flagCk(FLAG_REL_LINKED)) {
         RelSys.unlinkNoFree((cRelSys::eRelType)2);
     }
     if (m_pRel) {
@@ -94,7 +85,7 @@ void cEvent::playStartWait(int no) {
         }
         g_Sce->startSoftEvent(SOFT_EVENT_PLAY);
         playStart(fileNo);
-        while (flagCk(EVENT_PLAY)) {
+        while (flagCk(FLAG_PLAY)) {
             g_Sce->sleep(1);
         }
         g_Sce->endSoftEvent();
@@ -105,32 +96,84 @@ void cEvent::playStart(int no) {
     initEnv(no);
     bitOn(Sys.m_Flag5e4[0], 29);
     m_Skipped = 0;
-    m_Flag |= 1 << FLAG_PLAY;
+    m_Flag |= FLAG_PLAY;
     cPlBase *pPl = Getplayer();
     m_PlPos = *pPl->m_pPos;
     m_PlAngY = pPl->m_Rot.y;
     pPl->m_MutekiTime = 60.0f;
     setState(STATE_FADE_OUT);
-    if (flagTest(EventConfig.m_Flag, cEventConfig::START_BLACK)) {
+    if (EventConfig.flagCk(cEventConfig::START_BLACK)) {
         Fade.start(0, 10, 0, 0xFF000000, 0xFF000000, 0);
     }
 }
 
-INCLUDE_ASM(move__6cEvent);
+void cEvent::move() {
+    if (!flagCk(FLAG_DEBUG_PLAY)) {
+        if (flagCk(FLAG_PLAY)) {
+            switch (m_State) {
+            case STATE_FADE_OUT:
+                if (!moveFadeOut()) {
+                    break;
+                }
+            case STATE_RELEASE:
+                if (!moveRelease()) {
+                    break;
+                }
+            case STATE_LOAD:
+                if (!moveLoad()) {
+                    break;
+                }
+            case STATE_PLAY:
+                if (!movePlay()) {
+                    break;
+                }
+            case STATE_QUIT:
+                moveQuit();
+                break;
+            }
+        }
+    } else {
+        movePlayMain();
+    }
+}
 
-INCLUDE_ASM(moveFadeOut__6cEvent);
+int cEvent::moveFadeOut() {
+    switch (m_Step) {
+    case 0:
+        startFadeOut();
+        m_Step++;
+    case 1:
+        if (isEndFadeOut()) {
+            bitOn(Sys.m_StopFlag2, 25);
+            HideModelMgr::g_Singleton.ResetHiddenModels();
+            HideModelMgr::g_Singleton.ClearHiddenModelList();
+            bitOn(Sys.m_StopFlag[0], 21);
+            g_Sce->setOmSuspend(true);
+            bitOff(Sys.m_StopFlag[0], 29);
+            bitOff(Sys.m_StopFlag[0], 28);
+            bitOn(Sys.m_Flag5e4[0], 24);
+            bitOff(Sys.m_StopFlag[0], 26);
+            Fade.start(0, 8, 0, 0xFF000000, 0xFF000000, 0);
+            NowLoading->executeTask();
+            setState(STATE_RELEASE);
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
 
 void cEvent::startFadeOut() {
     if ((int)Sys.m_Flag58c[0] < 0) {
         return;
     }
-    if (flagTest(EventConfig.m_Flag, cEventConfig::START_NO_FADE)) {
+    if (EventConfig.flagCk(cEventConfig::START_NO_FADE)) {
         return;
     }
-    if (flagTest(EventConfig.m_Flag, cEventConfig::START_NO_FADE2)) {
+    if (EventConfig.flagCk(cEventConfig::START_NO_FADE2)) {
         return;
     }
-    if (flagTest(EventConfig.m_Flag, cEventConfig::START_BLACK)) {
+    if (EventConfig.flagCk(cEventConfig::START_BLACK)) {
         return;
     }
     Fade.start(0, 10, 0, 0, 0xFF000000, 15);
@@ -140,21 +183,138 @@ int cEvent::isEndFadeOut() {
     if ((int)Sys.m_Flag58c[0] < 0) {
         return 0;
     }
-    if (flagTest(EventConfig.m_Flag, cEventConfig::START_NO_FADE)) {
+    if (EventConfig.flagCk(cEventConfig::START_NO_FADE)) {
         return 1;
     }
-    if (flagTest(EventConfig.m_Flag, cEventConfig::START_NO_FADE2)) {
+    if (EventConfig.flagCk(cEventConfig::START_NO_FADE2)) {
         return 1;
     }
-    if (flagTest(EventConfig.m_Flag, cEventConfig::START_BLACK)) {
+    if (EventConfig.flagCk(cEventConfig::START_BLACK)) {
         return 1;
     }
     return Fade.isEnd();
 }
 
-INCLUDE_ASM(moveRelease__6cEvent);
+int cEvent::moveRelease() {
+    ((pl00 *)Getplayer())->reset();
+    if (EventConfig.flagCk(cEventConfig::KEEP_ROOM)) {
+        setState(STATE_LOAD);
+        return 1;
+    }
+    switch (m_Step) {
+    case 0:
+        g_EmManage.ReleaseEmAll();
+        m_Step++;
+        break;
+    case 6:
+        if (EventConfig.flagCk(cEventConfig::KEEP_EM_DATA)) {
+            setState(STATE_LOAD);
+            return 1;
+        }
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 7:
+        m_Step++;
+        break;
+    case 8:
+        g_EmdManager.clear();
+        cDataHolder *pHolder = g_EmdManager.m_pHolder;
+        int i = g_EmdManager.m_Num;
+        if (pHolder) {
+            while (i--) {
+                pHolder[i].systemInit();
+            }
+        }
+        setState(STATE_LOAD);
+        return 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM(moveLoad__6cEvent);
+int cEvent::moveLoad() {
+    switch (m_Step) {
+    case 0:
+        for (s16 i = 0; i < 0x34; i++) {
+            func_002CBC58(&Snd, i, 0);
+        }
+        startLoadRel();
+        if (!m_pBgmInitFunc) {
+            Snd.BgmEvDataInit(getEventNo());
+        } else {
+            m_pBgmInitFunc();
+            m_pBgmInitFunc = 0;
+        }
+        m_Step++;
+    case 1:
+        if (!isEndLoadRel()) {
+            return 0;
+        }
+        if (!m_pRel) {
+            setState(STATE_QUIT);
+            return 0;
+        }
+        linkRel();
+        clearSystem(m_EventNo);
+        m_Step++;
+    case 2:
+        startLoadData();
+        m_Step++;
+    case 3:
+        if (flagCk(FLAG_DATA)) {
+            if (!Snd.BgmEvDataCheck()) {
+                break;
+            }
+            Snd.BgmEvCutSet(-1);
+        }
+        m_Step++;
+    case 4:
+        if (!isEndLoadData()) {
+            return 0;
+        }
+        if (flagCk(FLAG_DATA)) {
+            if (!Snd.BgmEvCutCheck(-1)) {
+                return 0;
+            }
+        } else {
+            setState(STATE_QUIT);
+            return 0;
+        }
+        setData();
+        startCreateWork();
+        m_Step++;
+        if (flagCk(FLAG_NO_MEMORY)) {
+            setState(STATE_QUIT);
+            return 0;
+        }
+    case 5:
+        if (!isEndCreateWork()) {
+            break;
+        }
+        if (!EventActor.isEndNormal()) {
+            func_002D1E18(&Snd, (eBgmPt)1, (eBgmReqNo)-1);
+            setState(STATE_QUIT);
+            return 0;
+        }
+        m_Flag |= FLAG_CREATED;
+        if (!flagCk(FLAG_WAIT_START)) {
+            NowLoading->exitTask();
+            setState(STATE_PLAY);
+            return 1;
+        }
+        m_Step++;
+    case 6:
+        if (flagCk(FLAG_START)) {
+            setState(STATE_PLAY);
+            NowLoading->exitTask();
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
 
 int cEvent::movePlay() {
     switch (m_Step) {
@@ -173,10 +333,10 @@ int cEvent::movePlay() {
 }
 
 void cEvent::movePlayInit() {
-    if (!flagTest(m_Flag, FLAG_INIT_ENV)) {
+    if (!flagCk(FLAG_INIT_ENV)) {
         return;
     }
-    if (flagTest(m_Flag, FLAG_MOVE)) {
+    if (flagCk(FLAG_MOVE)) {
         return;
     }
     bitOn(Sys.m_Flag5e4[0], 0);
@@ -197,11 +357,11 @@ void cEvent::movePlayInit() {
     EventWait.initPlay();
     EventFade.initPlay();
     EventAdditionalLight.initPlay();
-    m_Flag |= 1 << FLAG_MOVE;
+    m_Flag |= FLAG_MOVE;
 }
 
 int cEvent::movePlayMain() {
-    if (!flagTest((u32)m_Flag, FLAG_MOVE)) {
+    if (!flagCk(FLAG_MOVE)) {
         return 0;
     }
     EventEnv.updateFrame();
@@ -226,7 +386,7 @@ int cEvent::movePlayMain() {
 }
 
 void cEvent::movePlayQuit() {
-    if (!flagTest(m_Flag, FLAG_MOVE)) {
+    if (!flagCk(FLAG_MOVE)) {
         return;
     }
     if (EventEnv.isSkip()) {
@@ -249,50 +409,141 @@ void cEvent::movePlayQuit() {
     EventFade.quitPlay();
     EventAdditionalLight.quitPlay();
     EventEnv.callExtraPlayQuit();
-    m_Flag &= ~(1 << FLAG_MOVE);
+    m_Flag &= ~FLAG_MOVE;
     bitOff(Sys.m_Flag5e4[0], 0);
 }
 
-INCLUDE_ASM(moveQuit__6cEvent);
+void cEvent::moveQuit() {
+    if (!flagCk(FLAG_REL_LINKED) || !flagCk(FLAG_DATA)) {
+        quit();
+        return;
+    }
+    switch (m_Step) {
+    case 0:
+        if (!EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE)) {
+            Fade.start(0, 8, 0, 0xFF000000, 0xFF000000, 0);
+            Set_bg_mode(1, 0, 0, 0);
+            NowLoading->executeTask();
+        }
+        startReleaseObj();
+    default:
+        m_Step++;
+        break;
+    case 8:
+        if (isEndReleaseObj()) {
+            quit();
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(quit__6cEvent);
+void cEvent::quit() {
+    releaseWork();
+    if (m_pData) {
+        cHeap::owner(m_pData)->free(m_pData);
+    }
+    bitOff(CoreSave.m_pSave->m_Flag, 30);
+    pl00 *pPl = (pl00 *)Getplayer();
+    cObjBase *pJacket = GetJacket();
+    pPl->m_ModelFlag &= ~0x8000;
+    pPl->m_ModelFlag &= ~2;
+    if (pJacket) {
+        pJacket->m_ModelFlag &= ~0x8000;
+        pJacket->m_ModelFlag &= ~2;
+    }
+    if (pPl->m_pHair) {
+        pPl->m_pHair->m_ModelFlag &= ~0x8000;
+        pPl->m_pHair->m_ModelFlag &= ~2;
+    }
+    g_Sce->moveObjPos(pPl, m_PlPos.x, m_PlPos.y, m_PlPos.z, m_PlAngY);
+    bitOff(Sys.m_Flag5e4[0], 29);
+    bitOn(Sys.m_StopFlag[0], 30);
+    bitOff(Sys.m_StopFlag[0], 21);
+    if (flagCk(FLAG_REL_LINKED)) {
+        EventEnv.setQuitFadeIn();
+        unlinkRel();
+        if (m_pRel) {
+            cHeap::owner(m_pRel)->free(m_pRel);
+        }
+        m_pRel = 0;
+    }
+    initWork();
+    if (!EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE) && !EventConfig.flagCk(cEventConfig::QUIT_NO_ENEMY) &&
+        !EventConfig.flagCk(cEventConfig::KEEP_ROOM)) {
+        g_EmSet.setEmAll();
+        Set_bg_mode(1, World_light_work.m_BgR, World_light_work.m_BgG, World_light_work.m_BgB);
+        bitOff(Sys.m_StopFlag2, 25);
+        Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+        Game.m_NoSubScrTime = 15;
+    }
+    if (EventConfig.flagCk(cEventConfig::KEEP_ROOM)) {
+        bitOff(Sys.m_StopFlag2, 25);
+    }
+    if (!EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE)) {
+        NowLoading->exitTask();
+    }
+}
 
-INCLUDE_ASM(startLoadRel__6cEvent);
+/* the path of the module; it can come from the PC of the developer */
+inline void getRelPath(char *path) {
+    if (Sys.m_Flag58c[1] & cSys::FLAG58C_HOST_DLL) {
+        sprintf(path, "host0:d:/godhand/localdll/%s", EVENT_REL);
+    } else {
+        sprintf(path, "%s", EVENT_REL);
+    }
+}
+
+void cEvent::startLoadRel() {
+    if (!flagCk(FLAG_REL_LINKED)) {
+        char path[64];
+        getRelPath(path);
+        m_pRel = 0;
+        m_DvdId = Dvd.ReadAlloc(path, &m_pRel, *DefalutHeap(), DVD_ID_NONE, 0, 0, 0);
+    }
+}
 
 int cEvent::isEndLoadRel() {
     return Dvd.Check(m_DvdId) == 0;
 }
 
 void cEvent::linkRel() {
-    if (!flagTest((u32)m_Flag, FLAG_REL_LINKED)) {
+    if (!flagCk(FLAG_REL_LINKED)) {
         char path[64];
         getRelPath(path);
         if (m_pRel) {
             RelSys.linkNoAlloc(m_pRel, path, (cRelSys::eRelType)2);
-            m_Flag |= 1 << FLAG_REL_LINKED;
+            m_Flag |= FLAG_REL_LINKED;
         }
     }
 }
 
 void cEvent::unlinkRel() {
-    if (flagTest((u32)m_Flag, FLAG_REL_LINKED)) {
+    if (flagCk(FLAG_REL_LINKED)) {
         RelSys.unlinkNoFree((cRelSys::eRelType)2);
-        m_Flag &= ~(1 << FLAG_REL_LINKED);
+        m_Flag &= ~FLAG_REL_LINKED;
     }
 }
 
-INCLUDE_ASM(startLoadData__6cEvent);
+void cEvent::startLoadData() {
+    char path[32];
+    sprintf(path, "/event/ev%02x.dat", getEventNo());
+    m_pData = 0;
+    m_DvdId = Dvd.ReadAlloc(path, (void **)&m_pData, *DefalutHeap(), DVD_ID_NONE, 0, 0, 0);
+    if (m_pData) {
+        m_Flag |= FLAG_DATA;
+    }
+}
 
 int cEvent::isEndLoadData() {
     return Dvd.Check(m_DvdId) == 0;
 }
 
 void cEvent::initEnv(int no) {
-    if (!flagTest((u32)m_Flag, FLAG_INIT_ENV)) {
+    if (!flagCk(FLAG_INIT_ENV)) {
         initWork();
         m_EventNo = no;
         EventConfig.setEventNo(no);
-        m_Flag |= 1 << FLAG_INIT_ENV;
+        m_Flag |= FLAG_INIT_ENV;
     }
 }
 
@@ -347,7 +598,7 @@ void cEvent::setData() {
 
 void cEvent::startCreateWork() {
     if (!EventEnv.allocateWork() || !EventActor.allocateWork()) {
-        m_Flag |= 1 << FLAG_NO_MEMORY;
+        m_Flag |= FLAG_NO_MEMORY;
     } else {
         EventActor.suspendUnneededObj();
         EventActor.startCreateObj();
@@ -366,7 +617,13 @@ int cEvent::isEndReleaseObj() {
     return EventActor.isEndReleaseObj() != 0;
 }
 
-INCLUDE_ASM(releaseWork__6cEvent);
+void cEvent::releaseWork() {
+    if (flagCk(FLAG_DATA)) {
+        EventActor.releaseWork();
+        EventActor.unsuspendAllObj();
+        EventEnv.releaseWork();
+    }
+}
 
 void cEvent::setExtraPlayMove(void (&func)(int, f32)) {
     EventEnv.setExtraPlayMove(func);
@@ -417,5 +674,5 @@ void cEvent::setBgmInitFunc(void (*func)()) {
 
 void cEvent::setBgmNo(u16 no) {
     m_BgmNo = no;
-    m_Flag |= 1 << FLAG_BGM;
+    m_Flag |= FLAG_BGM;
 }

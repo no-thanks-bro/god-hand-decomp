@@ -57,6 +57,9 @@ enum {
 void upCutTask();
 static void skipTask();
 
+static cScenario Scenario;
+cScenario *g_Sce = &Scenario;
+
 void cScenario::systemInit() {
     m_Task.init(TASK_NUM, 0x1800, 0x30);
     m_Task.allocStack();
@@ -269,7 +272,12 @@ void cScenario::setMess(u32 no) {
     }
 }
 
-INCLUDE_ASM(isMess__9cScenario);
+bool cScenario::isMess() {
+    if (m_MessNo == cMessage::MESS_NONE) {
+        return false;
+    }
+    return Message->ckMessage(m_MessNo);
+}
 
 void cScenario::endMess() {
     if (m_MessNo != cMessage::MESS_NONE) {
@@ -354,7 +362,20 @@ void cScenario::beginKurohukuBattle() {
     Sce()->beginRoomJump(0x4F, cVec(0.0f, 0.0f, 0.0f), 0.0f, 0, 0x80000000, 1);
 }
 
-INCLUDE_ASM(endKurohukuBattle__9cScenario);
+void cScenario::endKurohukuBattle() {
+    u16 room = m_BackRoomNo;
+    cVec pos(m_BackPos);
+    f32 angY = m_BackAngY;
+    func_002C02E8(SaveManager());
+    if (bitTest(g_CasinoWork.m_Flag, 4)) {
+        Sce()->beginRoomJump(room, pos, angY, 0, 2, 1);
+    } else {
+        Sce()->beginRoomJump(room, pos, angY, 0, 0, 1);
+    }
+    bitOff(Sys.m_Flag584, 27);
+    bitOff(g_CasinoWork.m_Flag, 3);
+    bitOff(g_CasinoWork.m_Flag, 4);
+}
 
 int cScenario::getObjIdFromStr(const char *name) {
     int id;
@@ -480,7 +501,18 @@ void cScenario::setOmSuspend(bool on) {
     }
 }
 
-INCLUDE_ASM(isOmBreak__9cScenarioP7cOmBase);
+int cScenario::isOmBreak(cOmBase *om) {
+    if (!om) {
+        return 1;
+    }
+    if (g_RoomSave.isOmBreak(om->m_SaveName) == 1) {
+        return 1;
+    }
+    if (bitTest(om->m_OmStat, cOmBase::OM_STAT_NO_BREAK)) {
+        return 1;
+    }
+    return 0;
+}
 
 int cScenario::isOmBreak(const char *name) {
     return isOmBreak(objbaseArray.SearchOM(name));
@@ -505,7 +537,3 @@ void cScenario::setOmBreak(const char *name) {
 void cScenario::setOmBreak(u64 name) {
     g_RoomSave.setOmBreak(name);
 }
-
-INCLUDE_ASM(func_002C5338);
-
-INCLUDE_ASM(func_002C5388);

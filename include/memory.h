@@ -14,6 +14,7 @@ extern cHeap ObjHeap; /* GUESS: the name; for the objects of a room */
 extern cHeap ScrHeap; /* GUESS: the name; for the pieces of a room's scenery */
 
 extern cHeap *MemDefalutHeapPtr;
+inline cHeap *&DefalutHeap() { return MemDefalutHeapPtr; }
 
 void MemoryInit(int keepSystem);
 void *_MemoryAlloc(unsigned int size, unsigned int align, cHeap &heap);

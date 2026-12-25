@@ -63,22 +63,19 @@ struct EVENT_DATA {
 
 class cEvent {
 public:
+    /* m_Flag; GUESS: the names */
     enum eFlag {
-        EVENT_PLAY = 1
-    };
-    /* the numbers of the bits of m_Flag */
-    enum {
-        FLAG_PLAY = 0,       /* EVENT_PLAY */
-        FLAG_INIT_ENV = 1,   /* the number of the scene is set */
-        FLAG_MOVE = 2,       /* its parts are started */
-        FLAG_DEBUG_PLAY = 3, /* GUESS: only its parts move */
-        FLAG_CREATED = 4,    /* the figures are there */
-        FLAG_WAIT_START = 5, /* GUESS: it begins only when FLAG_START is set */
-        FLAG_START = 6,
-        FLAG_REL_LINKED = 7, /* the module Event.rel */
-        FLAG_DATA = 8,       /* memory for the file of the scene is there */
-        FLAG_BGM = 9,        /* m_BgmNo counts */
-        FLAG_NO_MEMORY = 28
+        FLAG_PLAY = 1 << 0,
+        FLAG_INIT_ENV = 1 << 1,   /* the number of the scene is set */
+        FLAG_MOVE = 1 << 2,       /* its parts are started */
+        FLAG_DEBUG_PLAY = 1 << 3, /* only its parts move */
+        FLAG_CREATED = 1 << 4,    /* the figures are there */
+        FLAG_WAIT_START = 1 << 5, /* it begins only when FLAG_START is set */
+        FLAG_START = 1 << 6,
+        FLAG_REL_LINKED = 1 << 7, /* the module Event.rel */
+        FLAG_DATA = 1 << 8,       /* memory for the file of the scene is there */
+        FLAG_BGM = 1 << 9,        /* m_BgmNo counts */
+        FLAG_NO_MEMORY = 1 << 28
     };
     enum eState {
         STATE_FADE_OUT = 0,
@@ -147,7 +144,7 @@ public:
     s8 m_Step;                 /* 0x05 inside the state */
     u8 m_StepSub;              /* 0x06 */
     u8 m_StateSub;             /* 0x07 */
-    int m_Flag;                /* 0x08 FLAG_... */
+    int m_Flag;                /* 0x08 eFlag */
     eDvdId m_DvdId;            /* 0x0C */
     void *m_pRel;              /* 0x10 the module Event.rel */
     EVENT_DATA *m_pData;       /* 0x14 */

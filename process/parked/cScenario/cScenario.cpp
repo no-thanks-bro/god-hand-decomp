@@ -1,13 +1,10 @@
-/* Drafts of the 9 functions of src/cScenario.cpp that are open, with the score of try.py.
+/* Drafts of the 6 functions of src/cScenario.cpp that are open, with the score of try.py.
    move 92%: one instruction less; the game keeps bnel to a shared end after each of the four flag tests and loads pMoveFunc into $a0 in the second arm
    startSoftEvent 87%: one instruction more; address of Sys + 0x5e4 in the arms of the switch
    endSoftEvent 84%: order of the three words of Sys; the clears of m_Flag5e4 first gave the right base register
    execUpCut 90%: the number of the task is copied to $t1 once more in the game
    upCutTask 96%: one nop too many; the test of m_UpCutNoWait (xori 1, andi 1) comes out right with isUpCutWait()
-   isMess 73%: the game has b to the end and the 0 behind it; ours turns the test round
    beginExtraGame 84%: order of the constants, the room number and the stores of cVec::set
-   endKurohukuBattle 88%: registers of the two masks of g_CasinoWork (9 places)
-   isOmBreak 58%: movn of 0 and 1 for the bit of m_OmStat, the 1 of the two early exits last. The form with || and one return 0 had 68%
    Forms used: 1 to 4 each. */
 
 void cScenario::move() {
@@ -183,14 +180,6 @@ static void upCutTask() {
     }
 }
 
-bool cScenario::isMess() {
-    if (m_MessNo != cMessage::MESS_NONE) {
-        return Message->ckMessage(m_MessNo);
-    } else {
-        return false;
-    }
-}
-
 void cScenario::beginExtraGame(u16 room, const cVec &pos, f32 angY) {
     if (m_IsExtraGame) {
         return;
@@ -248,26 +237,4 @@ void cScenario::beginExtraGame(u16 room, const cVec &pos, f32 angY) {
         break;
     }
     beginRoomJump(room, jumpPos, angY, 0, 0, 1);
-}
-
-void cScenario::endKurohukuBattle() {
-    u16 room = m_BackRoomNo;
-    cVec pos(m_BackPos);
-    f32 angY = m_BackAngY;
-    func_002C02E8(SaveManager());
-    if (bitTest(g_CasinoWork.m_Flag, 4)) {
-        Sce()->beginRoomJump(room, pos, angY, 0, 2, 1);
-    } else {
-        Sce()->beginRoomJump(room, pos, angY, 0, 0, 1);
-    }
-    bitOff(g_CasinoWork.m_Flag, 3);
-    bitOff(g_CasinoWork.m_Flag, 4);
-    bitOff(Sys.m_Flag584, 27);
-}
-
-int cScenario::isOmBreak(cOmBase *om) {
-    if (om && g_RoomSave.isOmBreak(om->m_SaveName) != 1) {
-        return bitTest(om->m_OmStat, cOmBase::OM_STAT_NO_BREAK) ? 1 : 0;
-    }
-    return 1;
 }
