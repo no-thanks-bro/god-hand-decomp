@@ -68,7 +68,7 @@ int SdeIssReqPlay(SDE_ISS_REQ *req) {
             SdeVoiceClear(voice);
             return -1;
         }
-        if (Sde_player[voice->m_No].play(req->m_LongNo) == 0) {
+        if (Sde_player[voice->m_No].play(req->m_Tbl.m_LongNo) == 0) {
             SdeChannelFree(voice);
             SdeVoiceClear(voice);
             return -1;
@@ -94,7 +94,7 @@ void SdeChannelInit(SDE_CHANNEL *ch, SDE_ISS_REQ *req) {
     ch->m_BlkNo = req->m_Tbl.m_BlkNo;
     ch->m_ReqNo = req->m_Tbl.m_ReqNo;
     ch->m_Prio = req->m_Tbl.m_Prio;
-    ch->m_LongNo = req->m_LongNo;
+    ch->m_LongNo = req->m_Tbl.m_LongNo;
 }
 
 void SdeVoiceInit(SDE_VOICE *voice, SDE_ISS_REQ *req) {
@@ -229,7 +229,7 @@ void SdeVoiceSetPitch(SDE_VOICE *voice, SDE_ISS_REQ *req, unsigned short bit) {
 }
 
 int SdeIssReqSrdGet(SDE_ISS_REQ *req) {
-    if (Sde_long_hed[req->m_Tbl.m_BlkNo]->m_pTbl->m_SrdType >= SDE_LONG_TBL::SRD_MAX) {
+    if (Sde_long_hed[req->m_Tbl.m_BlkNo]->m_pTbl->getChNum() >= SDE_LONG_TBL::SRD_MAX) {
         return 0;
     }
     if (Sde_system.m_OutMode == SDE_SYSTEM_WORK::OUT_SURROUND) {

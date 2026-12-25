@@ -103,7 +103,8 @@ public:
     s16 *GetBgmTrackVol(int no);
     u32 GetBgmAttr();
 
-    u8 field_0x000[0x18];  /* 0x000 */
+    f32 m_OutVol[3];       /* 0x000 GUESS: for the kinds of long sounds, 0 to 127 */
+    f32 m_OutVol2[3];      /* 0x00C GUESS: a second factor */
     cBgm *m_pBgmTop;       /* 0x018 */
     u8 field_0x01c[0x34];  /* 0x01C */
     u32 m_BgmAttr;         /* 0x050 */

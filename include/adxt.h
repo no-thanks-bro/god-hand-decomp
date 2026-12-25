@@ -16,6 +16,7 @@ enum {
 
 extern "C" {
 ADXT ADXT_Create(int maxnch, void *work, int size);
+ADXT ADXT_Create3D(void *work, int size); /* one channel with a place in the room */
 void ADXT_Destroy(ADXT adxt);
 void ADXT_Stop(ADXT adxt);
 int ADXT_GetStat(ADXT adxt);
@@ -27,6 +28,8 @@ int ADXT_GetFmtBps(ADXT adxt);
 int ADXT_GetDecNumSmpl(ADXT adxt);
 void ADXT_SetOutVol(ADXT adxt, int vol);
 void ADXT_SetOutPan(ADXT adxt, int ch, int pan);
+void ADXT_SetOutPos(ADXT adxt, int x, int y);
+void ADXT_SetOutputMono(int flg); /* for all players */
 void ADXT_SetOutBalance(ADXT adxt, int balance);
 void ADXT_SetLpFlg(ADXT adxt, int flg);
 void ADXT_StartFname(ADXT adxt, const char *fname);
@@ -35,6 +38,7 @@ void ADXT_StartMemIdx(ADXT adxt, void *acx, int no);
 int ADXT_GetErrCode(ADXT adxt);
 void ADXT_ClearErrCode(ADXT adxt);
 void ADXT_Pause(ADXT adxt, int sw);
+void func_0032ABE8(ADXT adxt, float time, int nch, int sfreq); /* seconds left in the buffer when it reads again */
 float ADXT_GetIbufRemainTime(ADXT adxt);
 int ADXT_GetStatRead(ADXT adxt);
 int ADXT_GetNumSctIbuf(ADXT adxt);

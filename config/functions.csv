@@ -9062,7 +9062,7 @@ main,0x36f008,64,func_0036F008,,lib,
 main,0x36f048,12256,func_0036F048,,lib,
 main,0x372028,1384,func_00372028,,lib,
 main,0x372590,1752,func_00372590,,lib,
-main,0x372c68,20,func_00372C68,,lib,
+main,0x372c68,20,func_00372C68,sde_system,game,
 main,0x372c80,48,func_00372C80,sde_system,game,main:0x13c198
 main,0x372cb0,1128,func_00372CB0,sde_system,game,
 main,0x373118,64,func_00373118,sde_system,game,

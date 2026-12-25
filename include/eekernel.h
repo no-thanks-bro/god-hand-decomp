@@ -30,6 +30,8 @@ enum {
     WRITEBACK_DCACHE = 0
 };
 
+#define T1_COUNT ((volatile unsigned int *)0x10000800)
+
 extern "C" {
 
 int CreateThread(ThreadParam *param);
@@ -40,6 +42,11 @@ int TerminateThread(int thread);
 int ChangeThreadPriority(int thread, int priority);
 int SleepThread();
 int WakeupThread(int thread);
+
+void SyncDCache(void *begin, void *end); /* writes this part of the data cache back and takes it out */
+
+long GetTimerSystemTime(); /* in clocks of the bus */
+void TimerBusClock2USec(unsigned long clock, int *sec, int *usec);
 
 int CreateSema(SemaParam *param);
 int SignalSema(int sema);

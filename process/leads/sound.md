@@ -57,3 +57,6 @@ Excluded, besides the forms above: inline test of a key, for both pairs or the f
 - 0x378610 the menu, 0x378760 the frame function (START, 0x800, ends the test and deletes `cAdxTest`), 0x378868 draws the menu, 0x378aa8 / 0x378bf8 / 0x378ce0 the pages of ISS / STR / SSQ, 0x37b620 EFX, 0x37ac68 VOL.
 - 0x37a0f0 (menu, short block, short add) looks for the next block with a header and returns -1 when there is none; 0x378b58 changes the kind; 0x379ec0 the keys (0x379f00, then 0x37a020); 0x37a1f0 gets the table entry; 0x378d18 shows an ISS entry.
 - `DrawRect` (0x31cb80) takes four corners of two `short`.
+
+**`sde_system`** (written; open: `AIX_WORK::create`, `AIX_WORK::setFade`, `SdeIssDistSet`, `SdeSystemSend`, all parked with the reason). The methods of `ADX_WORK` and `AIX_WORK` (`include/cAdx.h`) do the work of `cAdx`.
+`file_375860` is next, not begun: `SdeRpcBind` (0x375860), `SdeRpcCall` (0x3758e8), `SdeWorkInit` (0x377bc8), `SdeAngToPan`, `SdeCurveVolGet`, `SdeCurvePitchGet` have names and prototypes; `Sde_rpc` (0x76a880) is the block of the calls, its client data at 0xDC.

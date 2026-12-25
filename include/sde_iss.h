@@ -7,9 +7,14 @@
 /* GUESS: the names of the types and of their members */
 struct SDE_ISS_TBL {
     enum {
+        ATTR_NO_DIST = 0x1,    /* the distance changes nothing */
         ATTR_NO_SRD = 0x2,     /* m_Attr: a long sound is not put into the room with stereo output */
         ATTR_NO_SRD_DPL = 0x4, /* the same with surround output */
-        ATTR_CHANGE = 0x20     /* takes the channel of a sound with the same priority */
+        ATTR_CHANGE = 0x20,    /* takes the channel of a sound with the same priority */
+        ATTR_DUMMY = 0x8000    /* an entry without a sound */
+    };
+    enum {
+        LONG_NONE = 0xFFFF /* m_LongNo */
     };
 
     short m_BlkNo;                /* 0x00 */
@@ -29,7 +34,34 @@ struct SDE_ISS_TBL {
     short m_PitchMin;             /* 0x18 */
     short m_PitchMax;             /* 0x1A */
     unsigned short m_PitchAdd;    /* 0x1C */
-    unsigned short field_0x1e;    /* 0x1E */
+    signed char m_VolCurve;       /* 0x1E: the curves for the distance */
+    signed char m_PitchCurve;     /* 0x1F */
+    unsigned char field_0x20[8];  /* 0x20 */
+    unsigned short m_LongNo;      /* 0x28: a long sound: its number in the block */
+    unsigned short field_0x2a[3]; /* 0x2A */
+};
+
+/* the sounds of a block */
+struct SDE_ISS_HED {
+    int m_TblMax;                 /* 0x00 */
+    SDE_ISS_TBL *m_pTbl;          /* 0x04 */
+    int field_0x08;               /* 0x08 */
+    int field_0x0c;               /* 0x0C */
+    void *m_pCurve;               /* 0x10: how the distance changes volume and pitch */
+    int field_0x14;               /* 0x14 */
+    void *field_0x18;             /* 0x18 */
+    void *field_0x1c;             /* 0x1C */
+};
+
+/* the same in the file: places are counted from its top */
+struct SDE_ISS_FILE {
+    int m_TblMax;                 /* 0x00 */
+    int m_TblOfs;                 /* 0x04 */
+    int field_0x08[2];            /* 0x08 */
+    int m_CurveOfs;               /* 0x10 */
+    int field_0x14;               /* 0x14 */
+    int field_0x18;               /* 0x18 */
+    int field_0x1c;               /* 0x1C */
 };
 
 /* a request to the driver; it works on them once in a frame */
@@ -46,7 +78,7 @@ struct SDE_ISS_REQ {
     unsigned char m_Kind;         /* 0x0D */
     short m_Ctrl;                 /* 0x0E: 0 stop */
     short m_Time;                 /* 0x10: of the fade before the end */
-    unsigned short field_0x12;    /* 0x12 */
+    short field_0x12;             /* 0x12 */
     unsigned short field_0x14;    /* 0x14 */
     unsigned short m_SsqFlag;     /* 0x16 */
     unsigned short m_SteVol;      /* 0x18 */
@@ -54,9 +86,6 @@ struct SDE_ISS_REQ {
     unsigned short m_Pan;         /* 0x1C */
     unsigned short m_Pitch;       /* 0x1E */
     SDE_ISS_TBL m_Tbl;            /* 0x20 */
-    unsigned char field_0x40[8];  /* 0x40 */
-    unsigned short m_LongNo;      /* 0x48: a long sound: its number in the block */
-    unsigned short field_0x4a[3]; /* 0x4A */
 };
 
 struct SDE_VOICE;
@@ -180,6 +209,16 @@ enum {
     SDE_FADE_VOL_MAX = 0x7F00
 };
 
+/* what SdeIssStatGet returns */
+enum {
+    SDE_ISS_STAT_STOP,
+    SDE_ISS_STAT_REQ,
+    SDE_ISS_STAT_PLAY
+};
+
+struct SDE_LONG_HED;
+
+extern SDE_ISS_HED Sde_iss_hed[];
 extern SDE_ISS_REQ Sde_iss_req[SDE_ISS_REQ_MAX];
 extern SDE_CHANNEL Sde_channel[SDE_VOICE_MAX];
 extern SDE_VOICE Sde_voice[SDE_VOICE_MAX];
@@ -187,6 +226,20 @@ extern SDE_VOICE_STAT Sde_voice_stat[SDE_VOICE_HARD];
 extern SDE_VOICE_OUT Sde_voice_out[SDE_VOICE_HARD];
 
 extern "C" {
+void SdeIssDataSet(short blk, SDE_ISS_FILE *file, int a, int b, SDE_LONG_HED *hed);
+int SdeIssTblGet(short blk, short req, SDE_ISS_TBL *tbl);
+void SdeIssTblClear(short blk, short req, SDE_ISS_TBL *tbl);
+int SdeIssPlay(SDE_ISS_TBL *tbl, int id); /* id 0: a new number; returns the number, 0: no sound */
+int SdeIssParamSet(int id, SDE_ISS_TBL *tbl);
+int SdeIssStop(int id, short time);
+int SdeIssStatGet(int id);
+int SdeIssBlkStatGet(short blk);
+int SdeIssIsUse(); /* one shot sounds wait or play */
+int SdeIssDistSet(SDE_ISS_TBL *tbl, short dist);
+int SdeCurveVolGet(short dist, SDE_ISS_TBL *tbl, short *vol); /* -1: no such curve, 1: the volume is 0 for it */
+int SdeCurvePitchGet(short dist, SDE_ISS_TBL *tbl, short *pitch);
+int SdeAngToPan(short ang, short *pan);
+int SdeIssDirSet(SDE_ISS_TBL *tbl, short ang);
 void SdeIssReqMain();
 int SdeIssReqPlay(SDE_ISS_REQ *req);
 void SdeChannelInit(SDE_CHANNEL *ch, SDE_ISS_REQ *req);

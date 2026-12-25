@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x32ddf8,AIXP_SetReloadTime,ours
+main,0x32ba30,ADXT_SetOutputMono,ours
+main,0x3b0510,SyncDCache,ours

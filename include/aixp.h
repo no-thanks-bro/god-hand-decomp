@@ -27,6 +27,7 @@ int AIXP_GetNumTrack(AIXP aixp);
 int AIXP_GetNumPhrase(AIXP aixp);
 int AIXP_GetNumSong(AIXP aixp);
 void AIXP_SetLpSw(AIXP aixp, int sw);                             /* repeats the last phrase */
+void AIXP_SetReloadTime(AIXP aixp, float time);
 void func_0032DEF8(AIXP aixp, int sw);
 void func_0032DF70(AIXP aixp, int no, int sw);
 void AIXP_Pause(AIXP aixp, int sw);                               /* pause */

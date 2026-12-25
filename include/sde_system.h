@@ -24,6 +24,25 @@ struct SDE_SYSTEM_NOW {
     short m_SsqSe;          /* 0xA */
 };
 
+/* the effect of one half of the sound processor */
+struct SDE_EFX {
+    enum {
+        TYPE_MAX = 10,
+        DEPTH_MAX = 128,
+        PARAM_MAX = 127
+    };
+
+    unsigned short m_Type;          /* 0x00 */
+    unsigned short m_Flag;          /* 0x02 */
+    unsigned short m_DepthL;        /* 0x04 */
+    unsigned short m_DepthR;        /* 0x06 */
+    unsigned short m_Delay;         /* 0x08 */
+    unsigned short m_FeedBack;      /* 0x0A */
+    int m_EndAdrs;                  /* 0x0C: of its memory */
+    int m_Size;                     /* 0x10 */
+    int field_0x14[3];              /* 0x14 */
+};
+
 struct SDE_SYSTEM_WORK {
     /* m_OutMode */
     enum {
@@ -48,6 +67,10 @@ struct SDE_SYSTEM_WORK {
         SSQ_VOL = 0x10,
         SSQ_PAN = 0x20
     };
+    enum {
+        CORE_MAX = 2,
+        IOP_STAT_MAX = 7
+    };
 
     unsigned char field_0x00[0x10]; /* 0x00 */
     int m_FrameCnt;                 /* 0x10 */
@@ -59,6 +82,30 @@ struct SDE_SYSTEM_WORK {
     unsigned char m_VoiceNum[NUM_MAX]; /* 0x24: voices that play */
     SDE_SYSTEM_VOL m_Vol;           /* 0x28 */
     SDE_SYSTEM_NOW m_VolNow;        /* 0x38 */
+    SDE_EFX m_Efx[CORE_MAX];        /* 0x44 */
+    int m_SendFlag;                 /* 0x84: the orders have to be sent */
+    int field_0x88;                 /* 0x88 */
+    unsigned int m_MainTime;        /* 0x8C: how long SdeSystemMain takes, in steps of timer 1 */
+    unsigned int m_MainTimeMax;     /* 0x90 */
+    unsigned int m_SendTime;        /* 0x94: and the call of the sound processor */
+    unsigned int m_SendTimeMax;     /* 0x98 */
+    unsigned int m_SendUsec;        /* 0x9C */
+    unsigned int m_SendUsecMax;     /* 0xA0 */
+    int m_IopOrder;                 /* 0xA4 */
+    int m_IopStat[IOP_STAT_MAX];    /* 0xA8 */
+};
+
+/* what a call of the driver's other half, on the IOP, takes and returns */
+struct SDE_RPC {
+    enum {
+        CMD_INIT_0,   /* GUESS */
+        CMD_INIT_1,   /* GUESS */
+        CMD_FRAME,
+        CMD_ISS_DATA
+    };
+
+    int m_Send[16];                 /* 0x00 */
+    int m_Recv[16];                 /* 0x40 */
 };
 
 /* the kinds of sound a voice belongs to */
@@ -74,11 +121,39 @@ enum {
     SDE_RESET_PAN = 2 /* GUESS */
 };
 
+enum {
+    SDE_IOP_BUF_SIZE = 0x800 /* of the orders and of the states */
+};
+
 extern SDE_SYSTEM_WORK Sde_system;
+extern SDE_RPC Sde_rpc;
+extern SDE_EFX Sde_efx_out[SDE_SYSTEM_WORK::CORE_MAX]; /* behind the orders for the voices */
+extern int Sde_iop_order;
+extern int Sde_iop_stat[SDE_SYSTEM_WORK::IOP_STAT_MAX];
 
 extern "C" {
 int SdeSndIdGet();
+void SdeRpcBind();
+int SdeRpcCall(int cmd);
+void SdeWorkInit();
+void func_00375F68();
+void func_00376E00();
+void func_003777C0();
+void func_003778D8();
+void SdeSystemInit();
+void SdeSystemMain(); /* once in a frame */
+void SdeSystemStatGet(SDE_SYSTEM_WORK *sys);
+void SdeSystemOrderSet(SDE_SYSTEM_WORK *sys);
+void SdeSystemSend();
+void SdeSystemVolGet(SDE_SYSTEM_VOL *vol);
+void SdeSystemVolSet(SDE_SYSTEM_VOL *vol);
 int SdeSystemOutModeGet();
+void SdeSystemOutModeSet(int mode);
+void SdePlayVolReset(unsigned char kind);
+void SdeEfxGet(short core, SDE_EFX *efx);
+int SdeEfxSet(short core, SDE_EFX *efx); /* -1: a value is not allowed */
+int SdeEfxSizeGet(short type);
+void SdeEfxOutSet();
 unsigned char SdeRnd();
 void SdePanVolGet(unsigned short ang, float *left, float *right);
 void SdeVoiceReset(unsigned char kind, unsigned short type);
