@@ -31,3 +31,4 @@
   `m_BreakEffType`, `m_DamageSe`, `m_BreakSe`. Effect 17 (or 7) and a sound that is not 0: `initHp`, damage type, id, sound, `m_pPiece`, `m_PieceNum`, `m_BreakEffId`, `m_BreakSe`, `m_BreakEffType` (`cOm02`, 06, 20, 40 to 45).
 - The collision of a door (`cOmDoor::m_pObjColl`, 0x644) has at 0x34 eight objects that touch it and at 0x54 their number (0x1bd430): it is not a `cCollisionUnit`, whose shape is at 0x34. 0x630 and 0x634 of `cOmDoor`: how often in a row, and who.
 - `OM_SET_DATA::m_SizeNo` (0x2C) chooses one of three sizes of `cOm24`; the model is scaled by the quotient.
+- Seven pieces and break effect 7 share one register in the game: with `int num = PIECE_NUM; m_PieceNum = num;` in place of the direct constant it is the same code (`cOm27` to 29, 2b, 2c). Perhaps an inline function with an `int` parameter; none is in the game.
