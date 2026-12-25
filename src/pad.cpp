@@ -337,7 +337,7 @@ bool classPAD_WORK::isConnected(int port) {
 s8 stickValue(s8 value) {
     int limit = 0x3F;
     value += 0x80;
-    bool isOut;
+    int isOut;
     if (value < 0) {
         isOut = value < -limit;
     } else {

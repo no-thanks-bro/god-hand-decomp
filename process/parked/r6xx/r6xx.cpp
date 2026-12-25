@@ -1,11 +1,7 @@
 /* r6xx, whole file: 9 of 12 functions match in r600 (try.py process/parked/r6xx/r6xx.cpp --image r600 --all shows 8; the ninth: -f taskHmMess__FP14_R600_MESS_HIT@r600:0x2418), not linked in the build.
    Waits for headers: everything from here to `enum eR6xx_Obj_Stat` is a stand-in; replace it by the #includes of the owners' headers.
    setHmMess matches as soon as cVec(const cVec &) is inline (tested with process/leads/asm_vec/vec.h).
-   Open: checkDevil (72%) and getEmNum (80%), both only at the test of the id range (`isEmId`, `isDevilId`): the result of `slti` goes into a second
-   register (`slti v0; daddu a2,v0; andi v0,a2,0xff`), ours leaves the copy out. u8 as return type and int as parameter are proven by `andi` and `slti`.
-   Tried: `&&` (becomes one range test), ?:, a local result, if / else, three returns, switch, two nested inlines, u16 or const int & as parameter, bool.
-   permute.py, 5 minutes on checkDevil: 80% at best, with a cast (s16)id that adds instructions; no hint. Next idea: the test is an inline method of the enemy's class
-   or takes an enum type (eObjId); look at other functions that test the same range, in main and in the rooms.
+   checkDevil and getEmNum match with -fbyte-bool (process/leads/byte_bool.md).
    Also needed for the complete file: the two lexicographical_compare functions, from the headers of the C++ library. */
 #include <new>
 #include "types.h"
@@ -36,7 +32,7 @@ public:
     u16 m_Id; /* 0x2FE */
     u8 field_0x300[0x614 - 0x300];
     u8 m_Dead; /* 0x614 */
-    int checkDeadFlag();
+    bool checkDeadFlag();
 };
 class cNodeX { public: void *a; cNodeX *m_pNext; cEmBase *m_pObj; };
 class cEmManage {
@@ -96,22 +92,7 @@ struct _R600_MESS_HIT {
 int checkDevil();
 int getEmNum();
 
-static inline u8 isEmId(int id)
-{
-    if (id < 0x200) {
-        return 0;
-    }
-    return id < 0x300;
-}
-
-static inline u8 isDevilId(int id)
-{
-    if (id < 0x2a0) {
-        return 0;
-    }
-    return id < 0x300;
-}
-
+inline bool isIdInRange(int id, int min, int max) { return id >= min && id < max; }
 
 static inline u64 makeOmName(const char *name) {
     u64 id = 0;
@@ -190,7 +171,7 @@ int checkDevil()
 
     for (cNodeX *p = g_EmManage.m_pList; p; p = p->m_pNext) {
         cEmBase *em = p->m_pObj;
-        if (em && isEmId(em->m_Id) && em->m_Dead == 1) {
+        if (em && isIdInRange(em->m_Id, 0x200, 0x300) && em->m_Dead == 1) {
             num++;
         }
     }
@@ -203,7 +184,7 @@ int getEmNum()
 
     for (cNodeX *p = g_EmManage.m_pList; p; p = p->m_pNext) {
         cEmBase *em = p->m_pObj;
-        if (em && isEmId(em->m_Id) && !isDevilId(em->m_Id) && !em->checkDeadFlag() && em->m_Id != 0x230 && em->m_Id != 0x231) {
+        if (em && isIdInRange(em->m_Id, 0x200, 0x300) && !isIdInRange(em->m_Id, 0x2A0, 0x300) && !em->checkDeadFlag() && em->m_Id != 0x230 && em->m_Id != 0x231) {
             num++;
         }
     }

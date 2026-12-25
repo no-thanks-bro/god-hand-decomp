@@ -1,6 +1,6 @@
-/* r04f, whole file: 4 of 5 functions match. Waits for headers: what stands between the two marks are stand-ins, put the #includes of the
+/* r04f, whole file: all functions match. Waits for headers: what stands between the two marks are stand-ins, put the #includes of the
    owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/.
-   getEmNum is the one of r043: see process/parked/r043/r043.cpp. */
+   Matches complete with -fbyte-bool (process/leads/byte_bool.md). */
 #include <new>
 
 #include "bit.h"
@@ -98,30 +98,13 @@ void R04f_ChkSpDie() {
     Sce()->exit();
 }
 
-static inline u8 isEmId(int id) {
-    if (id < 0x200) {
-        return 0;
-    }
-    return id < 0x300;
-}
-
-static inline u8 isDevilId(int id) {
-    if (id < 0x2a0) {
-        return 0;
-    }
-    return id < 0x300;
-}
-
-static inline bool isAlive(cEmBase *em) {
-    return !em->checkDeadFlag();
-}
 
 static int getEmNum() {
     int num = 0;
 
     for (EM_NODE *p = g_EmManage.m_pList; p; p = p->m_pNext) {
         cEmBase *em = p->m_pEm;
-        if (em && isEmId(em->m_Id) && !isDevilId(em->m_Id) && isAlive(em)) {
+        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
             num++;
         }
     }

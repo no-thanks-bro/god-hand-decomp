@@ -92,4 +92,5 @@
 ## Range of a number
 
 - `r = 0; slti v0,id,LO; bnez; slti v0,id,HI; r = v0; andi v0,r,0xff` (or `bltz` / `slt` with a 0 in a register, the upper bound stored to the stack) -> `isInRange(no, min, max)` of `include/range.h` (min in, max out).
+  The natural cause is a `bool` of one byte: `process/leads/byte_bool.md`. With that option object numbers use `isIdInRange` of `objId.h`.
   It takes `const int &`: a number of another type is stored to the stack. No store in the game -> an inline function around it that takes the number by value: `inline int isEnemy(int id) { return isInRange(id, 0x200, 0x300); }`.

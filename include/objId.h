@@ -17,6 +17,8 @@ enum eObjId {
     OBJ_ID_EF = 0x500,
     OBJ_ID_EL = 0x600,
 
+    OBJ_ID_DEVIL = 0x2A0, /* GUESS: the name; from here on the enemies are devils */
+
     /* enemies */
     OBJ_ID_EM30 = 0x230,
     OBJ_ID_EM32 = 0x232,
@@ -195,6 +197,9 @@ enum eObjId {
     OBJ_ID_OL32 = 0x432,
     OBJ_ID_OL40 = 0x440
 };
+
+/* GUESS: the name; the game only shows the code. min is in the range, max is not */
+inline bool isIdInRange(int id, int min, int max) { return id >= min && id < max; }
 
 extern const cVec ZeroVec;
 extern const cVec V0101; /* {0, 1, 0}, up */
