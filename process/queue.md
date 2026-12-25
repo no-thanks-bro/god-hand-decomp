@@ -17,7 +17,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part H2e: left-overs of the headers** (open, low). `classflow.py` with the sizes of `cOl00` (0x860) and `cDvd` (0x88), `operator*(cMatrix, cVec)` from `cCollisionUnit.h` to `vec.h`, the operators at 0x30f550, the 12 contradictions that `check_headers.py` names (`process/leads/classes.md`).
 
-**Part T2: tools** (open; `rename_func.py` is done): `sisters.py` compiles a copy inside the file of its pattern, so what only the copy's own headers declare is missing; `esp15::~esp15` is tried again each time; `sisters.py --write` should bring the `#include`s of the pattern; `classflow.py` gives wrong class sizes (an allocator must not get a class by its return value).
+**Part T2: tools** (lane 8: `rename_func.py` with a list of names in one run; the rest open): `sisters.py` compiles a copy inside the file of its pattern, so what only the copy's own headers declare is missing; `esp15::~esp15` is tried again each time; `sisters.py --write` should bring the `#include`s of the pattern; `classflow.py` gives wrong class sizes (an allocator must not get a class by its return value).
 
 **Near-copies by script:** `tools/propagate.py` works (17 functions so far). Decided: it is **not** started after each landing (much load, small gain, no check sees a wrong parameter name). The main session runs it once at each checkpoint and reads its commits; `process/leads/propagate.md`.
 
@@ -27,7 +27,7 @@ One file of each kind, small, complete with names and data: a player file, an en
 Each writes down what its kind has in common (`process/leads/<kind>.md`). Then compare `decomp-worker` with `decomp-wall` on two equal files and decide who does the mass work.
 
 
-**Part P2i: (lane 8)** the 17 drafts of `sde_ssq` (`process/parked/sde_ssq/`, one to three forms each so far), `sde_testmenu` (0x378540, 14,340 bytes), the parked ones of `sde_system` (4) and `SdeChannelGetPrio`. The sound code is compiled without `-g`. Functions that need `std::string` stay `INCLUDE_ASM`.
+**Part P2j: sound drafts** (open, low: three agents were at them): 17 of `sde_ssq` (13% to 97%, nearest `SdeSsqCmdNoteOff`, `SdeSsqReqMain`, `SdeStrFadeTrk`), 6 of `sde_testmenu`, 4 of `sde_system`, `SdeChannelGetPrio`. Compiled with `-g0 -fstatic-dtors`. Functions that need `std::string` stay `INCLUDE_ASM`.
 
 ## Phase 2: mass work
 
@@ -54,7 +54,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 ## Phase 3: the large rest (sizes in bytes)
 
 Shared base files first: their inline functions, types and names serve all others.
-**B1d: (lane 5)** `cModel` and `cObj` landed, then the three parked functions of `cGameObj` (`searchNearPoint` brings `sort()` of the C++ library with it). **B2c: (lane 11)** the open functions of `cScenario` and `cEvent`, `cSceAtManager` (10,000). **B3:** `cSnd` (10,152), planned for lane 8; with it the two FAKE places of `cBgm::UpdateLevel` (its inline function `isLevelSet` belongs into `cSnd.h`). **B4: (lane 1)** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5: (lane 10)** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
+**B1d: (lane 5)** `cModel` and `cObj` landed, then the three parked functions of `cGameObj` (`searchNearPoint` brings `sort()` of the C++ library with it). **B2c: (lane 11)** the open functions of `cScenario` and `cEvent`, `cSceAtManager` (10,000). **B3: (lane 8)** `cSnd` (10,152); with it the two FAKE places of `cBgm::UpdateLevel` (its inline function `isLevelSet` belongs into `cSnd.h`). **B4: (lane 1)** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5: (lane 10)** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
 **B6c: (lane 3)** land `cCollisionUnit` (all 87 functions equal; `tools/deadstrip.py` and one address), `cDamageUnit`, the rest of `cCollisionSolidManage`, `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
 **Mathematics (after S9c):** `Quaternion` (11,788), `Quaternion_2` (17,964), `cSpline` (7,600), `IK` (15,916).
 **Enemies.** (`process/leads/enemies.md`) First (lane 6): the frame of `cEm00` (file, whole class, then slice S38); as soon as it is on main S35, S39, S19 to other lanes; `cEmad` (2 open), the parked ones of `cEmBase` and the `Move` of `cEm12`, 53, 7a (97%); then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 to 30 functions, up to four lanes; lane 6 owns `cEm00.h`).
