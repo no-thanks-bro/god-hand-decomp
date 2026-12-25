@@ -65,8 +65,7 @@ public:
 
     f32 m[4][4];
 
-    cMatrix() { vu0UnitMatrix(m); }
-    cMatrix(const cMatrix &o) { vu0CopyMatrix(m, o.m); }
+    void setUnit() { vu0UnitMatrix(m); }
     cMatrix &operator=(const cMatrix &o) {
         vu0CopyMatrix(m, o.m);
         return *this;

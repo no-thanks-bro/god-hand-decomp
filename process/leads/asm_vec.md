@@ -12,8 +12,8 @@ Without these helpers no function that makes, copies, adds or scales a `cVec` ca
 | `lqc2 $vf4, d; lqc2 $vf5, s; vadd.xyz; sqc2 $vf4, d` | 569 | 230 | `operator+=` |
 | `lqc2 $vf4, d; mfc1 $t0, f; qmtc2.ni $t0, $vf5; vmulx.xyz; sqc2 $vf4, d` | 510 | 187 | `operator*=` |
 | `lqc2 $vf4, a; lqc2 $vf5, b; vsub.xyz; sqc2 $vf4, d` | 489 | 202 | `operator-` |
-| `vmove.xyzw; vmr32.xyzw x3; sqc2 x4` | 32 | 13 | `cMatrix()`, the unit matrix |
-| `lqc2 x4; sqc2 x4` | 5 | 3 | `cMatrix::operator=` and copy |
+| `vmove.xyzw; vmr32.xyzw x3; sqc2 x4` | 32 | 13 | `cMatrix::setUnit` (a name of ours), called in the body of the constructor of `cParts`: a `cMatrix` has no constructor |
+| `lqc2 x4; sqc2 x4` | 5 | 3 | `cMatrix::operator=` |
 
 2. **C++ cannot give it.** The compiler (build 1.36) has `lqc2`, `sqc2`, `qmtc2` for variables of the `j` class, but no arithmetic of the vector unit (no `vadd`, `vmul`, `vsub`, `vmr32` among its texts).
    Plain C++, compiled: a copy of an aligned struct is `lq` / `sq`, of a plain one `ldl` / `sdl`; {0, 0, 0, 1} is four `swc1`; the sum is three `add.s`, the product three `mul.s`.

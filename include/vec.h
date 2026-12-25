@@ -54,8 +54,7 @@ public:
 
     f32 m[4][4];
 
-    cMatrix(); /* the unit matrix */
-    cMatrix(const cMatrix &o);
+    void setUnit();
     cMatrix &operator=(const cMatrix &o);
 
     operator Row *() { return m; }

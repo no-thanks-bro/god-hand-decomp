@@ -2,11 +2,13 @@
 
 - `classes.py`, `headers.py` and `card.py` know the class of 1,741 functions without a symbol (`tools/typeinfo.py`, `methods()`), and by the callers the class of more arguments (a guess, `card.py` says so).
 - 109 sizes are proven (mostly `operator new`); no method of a class goes beyond one, no class is smaller than its base.
-- Open, `include/`: no header of the 40 most used classes is written. Take the borders of the files (part F1) first, `headers.py` puts a class into the header of its file. Then `cParts`, `cModel`, `cObj`,
-  `cObjBase`, `cGameObj`, then `cOmBase`, `cPlBase`, `cEmBase`, then `cNode`, `espWork`, `espBase`, then the rest of `classes.py --top`. `types.h` and `vec.h` (`VEC`, `MTX`), which every header includes, do not exist yet.
+- `include/`: `types.h`, `vec.h` and the chain `cParts` to `cGameObj` stand: sizes, the offsets of all 155 members and the inline virtual functions of `cGameObj` are tested. Not understood members are `field_0x..`; the types marked `?` are guesses.
+  Open: `cOmBase`, `cPlBase`, `cEmBase`, then the rest of `classes.py --top`. A `cVec` member shows as `sqc2 $vf0` in the constructor of its class; the generated headers have four floats there.
+  `cParts` 0x154, `cModel` 0x250: flags; some uses (`dsrl`, `andi 1`) look like bit fields, not settled. `cModel::m_ppParts` (0x278) with `m_PartsNum` is read through a small inline that tests the number (0x100530 puts the number on the stack: a class around it).
+  `field_0x340` of `cObjBase` is a `Quaternion`, a class without a header yet.
 - Open, sizes: `cOl00` is made at 0x3168c0 by `_MemoryAlloc(0x860, 16, heap)`, `memset`, constructor; the index had 0x860 as proven and has 0x6d0 "at least" since the names of `config/symbols.csv` are in it.
   Not found why: start at `K.news` and the fact `alloc` (`classflow.py`, `call()`). Other classes made in this way may miss their size too.
-- Open, members: an array of `cParts` behind an object, or an object seen only through its base, puts members of the derived class into the base (`cParts` 0x380 to 0x414). `cParts` ends at 0x218 or 0x220.
+- Open, members: an array of `cParts` behind an object, or an object seen only through its base, puts members of the derived class into the base (`cParts` 0x380 to 0x414). `cParts` ends at 0x220.
 - Names in `config/symbols/<unit>.csv` are not in the index, only those of `config/symbols.csv`: else each new name would make every lane build it again.
 - The index gives what `_MemoryAlloc` returns the class `cObjBase *` (`espStrip` 0x2BC to 0x2D0 are plain buffers). An allocator must never get a class by its return value (`ret` origins in `classflow.py`); likely also why
   the size of `cOl00` is lost: the memory has a class already when the constructor is reached, so `K.news` and the constructor do not meet. Not tested.
