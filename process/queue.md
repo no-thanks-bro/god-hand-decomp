@@ -25,11 +25,12 @@ return and argument types of all named slots (they decide the callers' code), wr
 **Part H2: (lane 9) the other shared headers.** `cNode`, `espWork`, `espBase`, `espStrip`, `espEmitter`; `cCockBase`, `cSubScrBase`; `cUnit`, `cManager<...>`, the `cCollision...` classes, `cDamageUnit`; `cCamera`; `cHeap` (there is a beginning); then the rest of `classes.py --top` that H1 does not have. Same rules as H1.
 Last: why the class index lost the proven size of `cOl00` (0x860; `process/leads/classes.md`), as other sizes may be missing for the same reason.
 
-**Part F6a: (lane 4) the first room.** Compiler and flags are proven (`docs/compiler.md`). Study what the 79 rooms have in common: one source file per room or more, order inside a file, the helpers that many rooms share (`waitEmAllDead`, `waitDevil`, ...:
-one header with inline functions, or copied?), the globals and strings. Then one small room complete, all functions and data in C++, as the model for the others; headers of `cScenario`, `cEvent`, `cSce` as far as it needs them. What the kind has in common goes to
-`process/leads/rooms.md` (one page: how to open a room, the skeleton, the shared helpers, the traps).
+**Part F6c: (lane 4) headers of the rooms, r703 complete.** `process/leads/rooms.md`, `process/leads/vec.md`, `process/parked/r703/r703.cpp` (all 5 functions match, only the headers are missing). Owner of `cScenario`, `cEvent`, `cSce`, `cTaskWork`, `cTaskManager`, `cRoomSave`, `cSaveManager`, `cEmWrap`, `cSnd`, `cCockpit` with `cCockMiddleBoss`.
+First what r703 needs, then r703 landed as the model; then the methods that most rooms call, with proven return types; then r207 and r502. `types.h` and `vec.h` come from H1. The form of `g_Sce` (an object with the pointer) stands in one header; part F9 decides it finally.
+The four operators of `operator_new` stand in main too (0x30f550 to 0x30f5f0, now inside the unit `dbObj`): prove the border and use the same source; only then they count.
 
-**Part F6b: `Event` and `McPort`, and a second, larger room** (after F6a).
+**Part F6b: (lane 10) `Event`, `McPort` and `r6xx`.** `process/leads/rooms.md`. Split `Event` and `McPort` into their files (blocks found by `tools/modunits.py`, 7 each; names from the paths there), rows proven or marked as guesses, everything identical. Then `r6xx` (one source for r600 to r608: `waitEmAllDead`, `waitDevil`, ...), complete;
+the headers it needs come from F6c and H1. Then the smallest file of `Event`.
 
 **Part F7: work without agents** (after F3b). (a) `tools/sisters.py` maps names by address, not by demangling, and adds missing members; (b) `tools/propagate.py`: after a landing, every exact near-copy of the
 new functions in all files is written, compiled, checked and landed as one commit, started by `land.sh` in the background; (c) `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared
