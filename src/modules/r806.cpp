@@ -1,10 +1,10 @@
-/* r806, whole file: all 4 functions match (try.py --image r806). Waits only for headers: what stands between the two marks are stand-ins, put the
-   #includes of the owners' headers in their place (process/leads/rooms.md, last section, says what these must give), and move the file to src/modules/. */
 #include <new>
 
-#include "bit.h"
 #include "cCockpit.h"
 #include "cCoreSave.h"
+#include "cEm00.h"
+#include "cEmManage.h"
+#include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
 #include "cGameObj.h"
@@ -12,43 +12,15 @@
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
+#include "cSceAtManager.h"
 #include "cSnd.h"
+#include "classFADE.h"
 #include "espSys.h"
+#include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
 #include "types.h"
+#include "vec.h"
 
-/* stand-ins: begin */
-/* cEmManage.h */
-class cEm00 { public: void offSunglass(bool a); };
-class cEmManage { public: cEm00 *GetEm(u8 no); u8 a[4]; };
-extern cEmManage g_EmManage;
-/* cEmSetParam.h */
-class cEmSetParam {
-public:
-    int setEm(u8 no);
-    void stopEmSet1Time();
-    u8 field_0x00[0x3C];
-};
-extern cEmSetParam g_EmSet;
-/* cSceAtManager.h */
-class cSceAtUnit;
-enum eScehitType { SCE_HIT_0 };
-class cSceAtManager {
-public:
-    int SetEnable(cSceAtUnit *unit);
-    int SetDisable(cSceAtUnit *unit);
-    int isHit(u32 no, eScehitType type);
-    cSceAtUnit *getJumpPointAt(u32 no);
-    u8 field_0x00[0x7C];
-};
-extern cSceAtManager g_SceAt;
-/* classFADE.h */
-class classFADE { public: void start(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f); u8 x[0x28]; };
-extern classFADE Fade;
-/* setScrollFlagScrollLayer.h */
-void displayScrollLayer(u32 layer, bool on);
-void setAlphaScrollLayer(u32 layer, f32 alpha);
-/* stand-ins: end */
 
 class cR806 {
 public:
@@ -66,7 +38,7 @@ static cR806 *pRoom;
 void R806Init() {
     pRoom = new cR806;
     getCockpit()->m_BossBar.roomInit();
-    if (!(CoreSave.m_pSave->m_Flag & 0x10000)) {
+    if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_R806_OPENING)) {
         Sce()->taskExec(cR806::checkEvent32, -1);
     } else {
         Sce()->taskExec(cR806::checkBattle, -1);
@@ -91,7 +63,7 @@ void cR806::checkEvent32() {
     displayScrollLayer(31, false);
     Event.playStartWait(0x32);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
-    CoreSave.m_pSave->m_Flag |= 0x10000;
+    CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_R806_OPENING;
     Getplayer()->setPosAng(cVec(-0.02f, 2.72f, -7.12f), 0.11f);
     cEmWrap boss(0);
     g_EmSet.setEm(boss.m_No);

@@ -1,6 +1,9 @@
 #ifndef CEM00_H
 #define CEM00_H
 
+#include "types.h"
+#include "cEmBase.h"
+
 /* how an enemy goes to a place; the names are not known yet */
 enum EM00_GOTO_TYPE {
     EM00_GOTO_0,
@@ -14,6 +17,16 @@ enum EM00_GOTO_TYPE {
     EM00_GOTO_11,
     EM00_GOTO_12,
     EM00_GOTO_15 = 15
+};
+
+/* an enemy that fights like a man; only what other files use so far */
+class cEm00 : public cEmBase {
+public:
+    void offSunglass(bool a);
+    void setEm65Separate();
+
+    u8 field_0x670[0x1310]; /* 0x670 */
+    /* size 0x1980 */
 };
 
 #endif

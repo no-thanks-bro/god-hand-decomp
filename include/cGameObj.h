@@ -77,4 +77,10 @@ public:
     /* size 0x5B0 */
 };
 
+/* GUESS: the name */
+inline void setPosAng(cGameObj *obj, const cVec &pos, f32 angY) {
+    obj->setPos(pos);
+    obj->setRot(cVec(0.0f, angY, 0.0f));
+}
+
 #endif
