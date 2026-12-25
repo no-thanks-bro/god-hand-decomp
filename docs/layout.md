@@ -22,7 +22,9 @@ The borders of the files inside of the main executable are not known yet: its ga
   in `.text` among the others. `tools/deadstrip.py` does not do this step yet.
 - From the modules nothing was removed. Their inline functions stand behind the runtime library, each one once.
 
-A module also has a list of relocations. Its order depends on the borders of the source files; `tools/mkrel.py` describes it.
+The table at `0x3fc880` lists the functions that prepare the global objects of a source file, in the order of the files; each is the last function of its file.
+
+A module also has a list of relocations. Its order follows from the code alone; `tools/mkrel.py` has the rule.
 
 ## Folders
 
