@@ -25,7 +25,7 @@ void cObj::setId(eObjId id) {
 void cObj::R0_scenario() {
 }
 
-INCLUDE_ASM(func_0014E778);
+INCLUDE_ASM(setTestReg__4cObjUl);
 
 INCLUDE_ASM(func_0014E818);
 

@@ -1,0 +1,51 @@
+#ifndef ESP05_H
+#define ESP05_H
+
+#include "types.h"
+#include "cParts.h"
+#include "espWork.h"
+#include "worldLight.h"
+
+/* A light of the room. It has a picture only if it is asked for. */
+class esp05 : public espBase
+{
+public:
+    esp05();
+    virtual ~esp05();
+    virtual int setup(tagEFF_PARAM *pParam);
+    virtual void update();
+    virtual void Trans();
+
+    u16 m_LightType;       /* 0x2B0 LIGHT_DATA_TBL::m_Type */
+    u16 m_DelCode;         /* 0x2B2 */
+    cObj *m_pLightObj;     /* 0x2B4 */
+    f32 field_0x2b8;       /* 0x2B8 LIGHT_DATA_TBL::field_0x40 */
+    u8 field_0x2bc[0x8];   /* 0x2BC */
+    u8 m_IsFlag80000000;   /* 0x2C4 what is set in LIGHT_DATA_TBL::m_Flag */
+    u8 m_IsFlag40000000;   /* 0x2C5 */
+    u8 m_IsFlag20000000;   /* 0x2C6 */
+    u8 m_IsFlag10000000;   /* 0x2C7 */
+    u8 m_IsFlag08000000;   /* 0x2C8 */
+    u8 m_IsOffset;         /* 0x2C9 */
+    u8 m_IsTurning;        /* 0x2CA it goes round part 0 of the object */
+    u8 m_IsPicture;        /* 0x2CB */
+    u8 m_TurnSpeed;        /* 0x2CC degrees in a frame */
+    u8 m_IsMoving;         /* 0x2CD it moves with the effect */
+    u8 field_0x2ce;        /* 0x2CE field_0x2cf is 0 or more */
+    s8 field_0x2cf;        /* 0x2CF ? */
+    f32 field_0x2d0;       /* 0x2D0 LIGHT_DATA_TBL::field_0x5e */
+    f32 field_0x2d4;       /* 0x2D4 LIGHT_DATA_TBL::field_0x5c */
+    f32 field_0x2d8;       /* 0x2D8 LIGHT_DATA_TBL::field_0x61 */
+    f32 field_0x2dc;       /* 0x2DC LIGHT_DATA_TBL::field_0x62 */
+    u32 field_0x2e0;       /* 0x2E0 LIGHT_DATA_TBL::field_0x4c */
+    u32 field_0x2e4;       /* 0x2E4 */
+    u8 field_0x2e8[0x8];   /* 0x2E8 */
+    cVec m_Offset;         /* 0x2F0 from the part, before it is turned */
+    cVec m_Turn;           /* 0x300 */
+    cMatrix m_TurnMtx;     /* 0x310 */
+    cParts *m_pParts;      /* 0x350 */
+    LIGHT_DATA_TBL m_Light; /* 0x360 */
+    /* size 0x3D0 */
+};
+
+#endif

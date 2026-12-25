@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x306c78,getModel__9cEspModeliPPC10SCR_HEADERPUi,ours
+main,0x306cc8,getMotion__9cEspModeliiPP11MOTION_DATA,ours
+main,0x307118,isValid__11ESP_CONTROL,ours
+main,0x741dc8,EspModel,ours

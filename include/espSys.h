@@ -5,6 +5,8 @@
 #include "vec.h"
 
 struct SCR_HEADER;
+struct MOTION_DATA;
+struct ESP_CONTROL;
 class cObj;
 
 
@@ -62,7 +64,7 @@ struct tagEFF_PARAM
 {
     tagEFF_PARAM()
         : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f, 1.0f), field_0x40(1.0f), field_0x44(0), m_Flag(0), m_PartsNo(-1), field_0x4d(0),
-          m_TargetPartsNo(0), field_0x4f(0xFF), m_pTarget(0), m_EndFrame(0), field_0x72(0), m_Group(0), field_0x78(0) {
+          m_TargetPartsNo(0), field_0x4f(0xFF), m_pTarget(0), m_EndFrame(0), field_0x72(0), m_Group(0), m_pControl(0) {
     }
 
     cVec m_Scale;       /* 0x00 */
@@ -81,7 +83,7 @@ struct tagEFF_PARAM
     u16 m_EndFrame;     /* 0x70 of the emitter, 0: no end */
     u16 field_0x72;     /* 0x72 */
     u8 m_Group;         /* 0x74 only data of this EST_DATA::m_Group */
-    int field_0x78;     /* 0x78 */
+    ESP_CONTROL *m_pControl; /* 0x78 may be 0 */
     /* size 0x80 */
 
     enum eFlag
@@ -125,6 +127,27 @@ public:
 };
 
 extern espSys EspSys;
+
+/* The files with the models of the effects and their motions. GUESS: the name of the class, no type information names it */
+class cEspModel
+{
+public:
+    enum
+    {
+        MODEL_NUM = 64,
+        FILE_NUM = 1250
+    };
+
+    /* 0: it is not there */
+    int getModel(int no, const SCR_HEADER **ppModel, u32 *pTexture); /* GUESS: what the last one is, for cModel::setupModel */
+    int getMotion(int no, int motionNo, MOTION_DATA **ppMotion);
+
+    void *m_pModel[MODEL_NUM]; /* 0x000 */
+    void *m_pFile[FILE_NUM];   /* 0x100 by eEffDataType, each begins with "EMD" */
+    /* size 0x1488 */
+};
+
+extern cEspModel EspModel;
 
 void getEffTypeString(char *, eEffDataType);
 void KillEffect(eEffDataType, eEffId, eEspEraseMode);

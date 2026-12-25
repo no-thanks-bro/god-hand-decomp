@@ -90,6 +90,13 @@ enum {
     SCE_GS_PSMZ16S = 0x3A
 };
 
+/* the values of the registers ALPHA and TEST */
+#define SCE_GS_SET_ALPHA(a, b, c, d, fix) \
+    ((u64)(a) | (u64)(b) << 2 | (u64)(c) << 4 | (u64)(d) << 6 | (u64)(fix) << 32)
+#define SCE_GS_SET_TEST(ate, atst, aref, afail, date, datm, zte, ztst) \
+    ((u64)(ate) | (u64)(atst) << 1 | (u64)(aref) << 4 | (u64)(afail) << 12 | (u64)(date) << 14 | (u64)(datm) << 15 | \
+     (u64)(zte) << 16 | (u64)(ztst) << 17)
+
 /* the numbers of the registers of the GS */
 enum {
     SCE_GS_TEXFLUSH = 0x3F,

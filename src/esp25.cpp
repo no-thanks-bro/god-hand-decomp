@@ -1,13 +1,175 @@
-#include "include_asm.h"
+#include "esp25.h"
+#include "dbEffErr.h"
+#include "dbObj.h"
+#include "libgraph.h"
+#include "rnd.h"
 
-INCLUDE_ASM(func_002F4290);
+int esp25::createModel() {
+    const SCR_HEADER *pModel;
+    u32 texture;
 
-INCLUDE_ASM(setup__5esp25P12tagEFF_PARAM);
+    if (!EspModel.getModel(m_ModelNo, &pModel, &texture) || !(m_pModel = (cObjTestSet *)CreateObj(OBJ_ID_EF, (eObjId)0xFFFF))) {
+        printEffErr(this, "esp25: model create failed.");
+        return 0;
+    }
+    if (!m_pModel->setupModel(pModel, texture, false, false)) {
+        printEffErr(this, "esp25: model setup failed.");
+        ReleaseObj(m_pModel);
+        return 0;
+    }
+    if (m_EffGroup) {
+        tagEFF_PARAM param;
+        param.m_Flag = m_ParamFlag;
+        param.m_Group = m_EffGroup;
+        param.field_0x40 = m_ParamScale;
+        SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, m_pModel, &param, -1, (cObj *)-1);
+    }
+    return 1;
+}
 
-INCLUDE_ASM(update__5esp25);
+int esp25::setup(tagEFF_PARAM *pParam) {
+    m_ParamScale = pParam->field_0x40;
+    m_ModelNo = m_pEst->m_Tim2No;
+    m_MotionNo = m_pEst->m_ParamB[2];
+    m_EffGroup = m_pEst->m_ParamB[3];
+    if (!createModel()) {
+        return 0;
+    }
+    m_Flag &= ~FLAG_KEEP_ROT;
+    *m_pModel->m_pPos = getWorldTranslation();
+    cVec scale = getLocalScale();
+    scale.z = scale.x;
+    setLocalScale(scale);
+    m_pModel->m_Scale = scale;
+    cVec rot = getWorldRotation();
+    m_pModel->m_Rot = rot;
+    m_pModel->m_Color.x = m_Color.r;
+    m_pModel->m_Color.y = m_Color.g;
+    m_pModel->m_Color.z = m_Color.b;
+    m_pModel->m_Color.w = m_Color.a;
 
-INCLUDE_ASM(Trans__5esp25);
+    u64 alpha;
+    switch (m_BlendId) {
+    case 0:
+        alpha = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
+        break;
+    case 1:
+        alpha = SCE_GS_SET_ALPHA(0, 2, 0, 1, 0x80);
+        break;
+    case 2:
+        alpha = SCE_GS_SET_ALPHA(1, 0, 2, 2, 0x80);
+        break;
+    case 3:
+        alpha = SCE_GS_SET_ALPHA(1, 0, 0, 1, 0x80);
+        break;
+    case 4:
+        alpha = SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80);
+        break;
+    case 5:
+        alpha = SCE_GS_SET_ALPHA(0, 1, 2, 2, 0x80);
+        break;
+    case 6:
+        alpha = SCE_GS_SET_ALPHA(1, 2, 0, 0, 0x80);
+        break;
+    case 7:
+        alpha = SCE_GS_SET_ALPHA(2, 0, 0, 1, 0x80);
+        break;
+    case 8:
+        alpha = SCE_GS_SET_ALPHA(2, 1, 0, 0, 0x80);
+        break;
+    default:
+        printEffErr(this, "ESP_ID[%d] : blendID[%d] invalid.", m_EspId, m_BlendId);
+        return 0;
+    }
+    m_pModel->setAlphaReg(alpha, 0);
+    m_pModel->setAlphaReg(alpha, 1);
+    if (m_Flag & 0x80000) {
+        m_pModel->setTestReg(SCE_GS_SET_TEST(1, 0, 1, 1, 0, 0, 1, 2));
+    }
+    if (m_Flag & 0x2000) {
+        if (m_Flag & 0x4000) {
+            m_pModel->setOt(3, 1);
+        } else {
+            m_pModel->setOt(3, 2);
+        }
+    } else if (m_Flag & 0x4000) {
+        m_pModel->setOt(3, 5);
+    }
+    if (m_MotionNo) {
+        MOTION_DATA *pMotion;
+        if (!EspModel.getMotion(m_ModelNo, m_MotionNo - 1, &pMotion)) {
+            printEffErr(this, "esp25: motion setup failed.");
+        }
+        m_pModel->m_pMotion = pMotion;
+        m_pModel->field_0x4d4 = 1;
+    }
+    f32 rate = 1.0f;
+    if (m_pModel->m_pMotion) {
+        rate = 1.0f / m_pModel->m_pMotion->m_FrameNum;
+    }
+    m_MotionSpeed = m_pEst->m_ParamF[0] * rate;
+    m_MotionAccel = m_pEst->m_ParamF[1] * rate * 0.1f;
+    m_MotionStart = m_pEst->m_ParamF[2] * rate;
+    m_AddSpeed = m_pEst->m_ParamF[3] * rate;
+    m_AddAccel = m_pEst->m_ParamF[4] * rate * 0.1f;
+    m_StartRange = m_pEst->m_ParamF[5] * rate;
+    m_MotionPos = m_MotionStart + m_StartRange * fRand1_1(&m_RandSeed);
+    m_MotionSpeed += m_AddSpeed;
+    m_MotionAccel += m_AddAccel;
+    u32 lastFrame = 0;
+    if (m_pModel->m_pMotion) {
+        lastFrame = m_pModel->m_pMotion->m_FrameNum - 1;
+    }
+    f32 frame = lastFrame * m_MotionPos;
+    if (m_MotionPos > 1.0f) {
+        m_MotionPos = 1.0f;
+    }
+    if (m_MotionPos < 0.0f) {
+        m_MotionPos = 0.0f;
+    }
+    setMotionInfo(m_pModel, (u32)m_pModel->m_pMotion, 0, 0, 0.0f, frame, 0);
+    moveMotion(m_pModel);
+    m_pModel->field_0x254 |= 0x8000000;
+    m_pModel->Move();
+    return 1;
+}
 
-INCLUDE_ASM(_$_5esp25);
+void esp25::update() {
+    espBase::update();
+    u32 lastFrame = 0;
+    m_MotionPos += m_MotionSpeed;
+    m_MotionSpeed += m_MotionAccel;
+    if (m_MotionPos > 1.0f) {
+        m_MotionPos = 1.0f;
+    }
+    if (m_MotionPos < 0.0f) {
+        m_MotionPos = 0.0f;
+    }
+    if (m_pModel->m_pMotion) {
+        lastFrame = m_pModel->m_pMotion->m_FrameNum - 1;
+    }
+    f32 frame = lastFrame * m_MotionPos;
+    setMotionInfo(m_pModel, (u32)m_pModel->m_pMotion, 0, 0, 0.0f, frame, 0);
+    moveMotion(m_pModel);
+    *m_pModel->m_pPos = getWorldTranslation();
+    cVec scale = getLocalScale();
+    scale.z = scale.x;
+    setLocalScale(scale);
+    cVec rot = getWorldRotation();
+    m_pModel->m_Rot = rot;
+    m_pModel->m_Scale = scale;
+    m_pModel->m_Color.x = m_Color.r;
+    m_pModel->m_Color.y = m_Color.g;
+    m_pModel->m_Color.z = m_Color.b;
+    m_pModel->m_Color.w = m_Color.a;
+    m_pModel->m_Color.w *= getFadeRate();
+}
 
-INCLUDE_ASM(__tf5esp25);
+void esp25::Trans() {
+}
+
+esp25::~esp25() {
+    if (m_pModel) {
+        ReleaseObj(m_pModel);
+    }
+}

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "cNode.h"
+#include "cObj.h"
 #include "espSys.h"
 #include "vec.h"
 
@@ -15,7 +16,9 @@ struct EST_DATA
     u8 field_0x0c[0x4];      /* 0x00C */
     f32 field_0x10;          /* 0x010 */
     f32 field_0x14;          /* 0x014 */
-    u8 field_0x18[0xA6];     /* 0x018 */
+    u8 field_0x18[0x64];     /* 0x018 */
+    f32 m_Trans[3];          /* 0x07C */
+    u8 field_0x88[0x36];     /* 0x088 */
     s8 m_PartsNo;            /* 0x0BE -1: the object itself, -4: no parent */
     u8 field_0xbf[0x69];     /* 0x0BF */
     u8 m_EmitterId;          /* 0x128 */
@@ -51,6 +54,19 @@ enum eEspId
 
 class cObj;
 struct tagEFF_PARAM;
+struct ESP_CONTROL;
+
+/* With this the owner of an effect changes it while it is there. GUESS: all names */
+struct ESP_CONTROL
+{
+    int isValid(); /* 1: m_Magic is right */
+
+    u32 m_Magic;         /* 0x00 0xCDCDCDCD */
+    int field_0x04;      /* 0x04 ? */
+    f32 m_Alpha;         /* 0x08 only with bit 1 of m_Flag */
+    cObj *m_pObj;        /* 0x0C */
+    int m_Flag;          /* 0x10 */
+};
 
 class espWork : public cNode
 {
@@ -100,6 +116,29 @@ public:
 
     int stepVanish(); /* 1: it is gone now */
     void killOf(cObj *pOwner, int ownerId);
+    /* GUESS: the names of both */
+    bool isControlled() {
+        if (m_pControl) {
+            if (!(m_pControl->m_pObj->m_ModelFlag & 0x80000000)) {
+                if (m_pControl->isValid() == 1) {
+                    return true;
+                }
+            } else {
+                m_pControl = 0;
+            }
+        }
+        return false;
+    }
+    f32 getFadeRate() {
+        f32 rate = 1.0f;
+        if (m_VanishFrame) {
+            rate = (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
+        }
+        if (isControlled() == 1 && (m_pControl->m_Flag >> 1) & 1) {
+            rate *= m_pControl->m_Alpha;
+        }
+        return rate;
+    }
 
     u8 field_0x100[0x1];  /* 0x100 */
     s8 field_0x101;       /* 0x101 */
@@ -112,7 +151,7 @@ public:
     cObj *m_pObj;         /* 0x114 the object it belongs to, may be 0 */
     void *m_pTim2;        /* 0x118 */
     int m_Flag;           /* 0x11C */
-    void *field_0x120;    /* 0x120 tagEFF_PARAM::field_0x78 */
+    ESP_CONTROL *m_pControl; /* 0x120 may be 0 */
     f32 m_Pos[3];         /* 0x124 */
     f32 field_0x130;      /* 0x130 */
     f32 m_Speed[3];       /* 0x134 added to m_Pos in each frame */
@@ -181,7 +220,7 @@ public:
     s8 field_0x244;       /* 0x244 ? */
     u8 field_0x245;       /* 0x245 */
     u8 field_0x246;       /* 0x246 */
-    u8 field_0x247;       /* 0x247 */
+    u8 m_BlendId;         /* 0x247 how it is mixed with the picture */
     u8 field_0x248[0x1];  /* 0x248 */
     s8 field_0x249;       /* 0x249 ? */
     u8 field_0x24a;       /* 0x24A */

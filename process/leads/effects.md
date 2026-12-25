@@ -27,9 +27,11 @@
   only caller: declared `inline` in the class, body at the end of the .cpp (`esp30::getHalfWay`).
 - A parameter with a usual value, `m_pEst` loaded again for each: `if (param == 0.0f) { m_X = usual; } else { m_X = param; }`, all of them in the same form (`esp38::setup`). `s8 range = m_ParamB[1]; irand() % range` keeps the `s8`.
 - `tagEFF_PARAM::m_pTarget`, `m_TargetPartsNo`, `m_TargetPos`: the object and the place on it that 29 flies to.
-- `esp25` (read, not written): a model as an effect. 0x2B0 the `cObjBase` made with `CreateObj(0x500, 0xFFFF)`, 0x2B4 number of the model (`m_Tim2No`), 0x2B8 number of the motion + 1 (`m_ParamB[2]`), 0x2C0 to 0x2D4 speed and
-  acceleration of the motion, 0x2D8 its place 0 to 1, 0x2DC group of the effect it starts (`m_ParamB[3]`), 0x2E0 `tagEFF_PARAM::field_0x40`. 0x306c78 and 0x306cc8 look up model and motion in the object at 0x741dc8, behind `EspSys`:
-  its class has no header yet. `update` and `setup` share the test 0 to 1 and the copies of position, size and turn.
-- No effect with drawing packets has been read yet.
-- What they are: 16 makes other effects, 21 draws itself several times (circle, line), 24 shakes the camera, 26 lies on the ground, 29 flies to a part of another object, 30 between two parts, 33 far distance, 35 box around the
+- `m_pControl` (0x120, `ESP_CONTROL`): the fade at the end of `update` or in `Trans` is `getFadeRate()` (`espWork.h`), its test `isControlled()`; 0x307118 (`ESP_CONTROL::isValid`) is called in 0x2e1a08, 0x2e6868, 0x2eaf70, 0x2ec398,
+  0x2edf70, 0x2f02b8, 0x2f2250, 0x2f34b0, 0x2fec38: look for the same two inlines there.
+- `EspModel` (0x741dc8, `cEspModel` in `espSys.h`, name guessed): models and motions of the effects ("EMD" files). 0x2e63c0 and 0x2f1b60 use `getModel` like `esp25::createModel`, 0x2f1d58 sets the blending like `esp25::setup`.
+- The number of the blending is `m_BlendId` (0x247), the values are `SCE_GS_SET_ALPHA` (`libgraph.h`). Four stores in a row whose loads come in another order: move the store of the fifth value in front of them (`esp05::setup`).
+- `f32 frame = last * m_MotionPos;` before the call, not in its arguments (`esp25::update`): else the pointers are loaded in another order.
+- No effect with drawing packets has been read yet: how they are built is still open. Next by size: `esp19` (2,404), `esp32` (2,416), `esp31` (2,816).
+- What they are: 5 a light of the room (`LIGHT_DATA_TBL`, `worldLight.h`), 16 makes other effects, 21 draws itself several times (circle, line), 24 shakes the camera, 25 a model (`cObjTestSet`), 26 lies on the ground, 29 flies to a part of another object, 30 between two parts, 33 far distance, 35 box around the
   camera, 38 shadow below a part.

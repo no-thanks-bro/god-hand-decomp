@@ -5,6 +5,7 @@
 #include "cPlBase.h"
 #include "fpu.h"
 #include "include_asm.h"
+#include "motion.h"
 
 /* the effects that a motion starts by itself, behind the head of its file */
 struct SEQ_EFFECT {
@@ -20,7 +21,6 @@ struct SEQ_DATA_HEADER_1 {
 };
 
 f32 Turn_dest(const f32 *pos, f32 angY, const f32 *tgt, f32 speed);
-int setMotionInfo(cObjBase *obj, u32 no, u32 blend, u32 flag, f32 speed, f32 frame, u16 mode);
 
 inline u32 maskTest(u32 flag, u32 mask) { return flag & mask; }
 

@@ -15,6 +15,7 @@ public:
     cObj();
     virtual ~cObj();
     void setId(eObjId id);
+    void setTestReg(u64 test); /* the register TEST of the drawing hardware, for all meshes */
     virtual int Initialize() = 0;
     virtual void Release() {}
     virtual void Move() = 0;

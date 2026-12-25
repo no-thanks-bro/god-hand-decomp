@@ -38,6 +38,12 @@ public:
         return 0;
     }
     void removeMesh();
+    /* GUESS: the name, and that both are for the order in which it is drawn */
+    void setOt(int no, s16 type) {
+        field_0x2c0 = no;
+        field_0x2ac = type;
+    }
+    void setAlphaReg(u64 alpha, int context); /* the register ALPHA of the drawing hardware, for all meshes */
     virtual void Trans_Extra();
     void ScrollTexture(f32);
 
