@@ -12,7 +12,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part F4d: names, the rest** (open). `process/leads/names.md`, `process/notes/signatures.csv` (119 most called functions with proof). Skipped so far because their class is not proven, and wanted most: `Getplayer`, `GetEm`, `SearchOM`, `CreateObj`, `getMeshPtr`. Then `cNode` slot 1, `espWork` 2, `cOmBase` 19, `cOmThrow` 20, the 6 constructors, the types of the slots.
 
-**Part R8b: (lane 4) the small rooms**, one after the other: r303, r203, r500, r800, r506, r007, r302, r503, r408; the data of r406 and r407. Whole files, compiled without `-g`. Rooms with `lexicographical_compare` include `<stl_algobase.h>` (model `src/modules/r400.cpp`). `cE3::menu`, `movePlay` are parked (headers `cWorldTime`, `printf(int, ...)`).
+**Part R8c: (lane 4) the small rooms**, one after the other: r506, r007, r302, r503, r408, then r043, r04f, r6xx once `getEmNum` is there; the two parked functions of r500 (`QuoitsEventHuman`, `QuoitsEventEnemy`). Whole files, compiled without `-g`. Rooms with `lexicographical_compare` include `<stl_algobase.h>` (model `src/modules/r400.cpp`). `cE3::menu`, `movePlay` are parked (headers `cWorldTime`, `printf(int, ...)`).
 **Part R9 and on:** the other rooms by size; r043, r04f, r6xx wait for `getEmNum` (part F9h).
 
 **Part H2e: left-overs of the headers** (open, low). `classflow.py` with the sizes of `cOl00` (0x860) and `cDvd` (0x88), `operator*(cMatrix, cVec)` from `cCollisionUnit.h` to `vec.h`, the operators at 0x30f550, the 12 contradictions that `check_headers.py` names (`process/leads/classes.md`).
