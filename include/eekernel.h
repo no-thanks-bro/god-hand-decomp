@@ -45,6 +45,9 @@ int CreateSema(SemaParam *param);
 int SignalSema(int sema);
 int WaitSema(int sema);
 
+void FlushCache(int operation);  /* 0: write the data cache back to memory */
+void iFlushCache(int operation); /* the same, inside of an interrupt */
+
 void FlushCache(int operation);
 void iFlushCache(int operation);
 

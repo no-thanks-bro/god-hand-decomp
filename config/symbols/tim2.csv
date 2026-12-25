@@ -1,0 +1,12 @@
+image,addr,name,from
+main,0x3090f8,Tim2Load__FUcP15TIM2_FILEHEADERUiUi,ours
+main,0x3092e0,Tim2LoadImage__FP18TIM2_PICTUREHEADERi,ours
+main,0x309568,Tim2LoadClut__FP18TIM2_PICTUREHEADERi,ours
+main,0x3099d8,Tim2LoadTexture__FiUiiiiPv,ours
+main,0x309c30,Tim2CalcBufWidth__Fii,ours
+main,0x309ca0,Tim2CalcBufSize__Fiii,ours
+main,0x309d40,Tim2GetLog2__Fi,ours
+main,0x309d88,TexPackLoad__FiP8TEX_PACKUiii,ours
+main,0x30a200,TexPackSend__Fi,ours
+main,0x30a298,GetClutAddr__Fi,ours
+main,0x747ba0,TexWork,ours

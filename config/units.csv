@@ -350,6 +350,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x3078e0,objId,guess,names,2,,0x3078e0-0x3078e0
 0x307a60,HideModelMgr,guess,init,2,,
 0x308f18,cIDParam,guess,init,2,,
+0x3090f8,tim2,guess,names,2,,0x3090f8-0x3090f8
 0x30ac40,main,guess,range,2,,
 0x30e5c0,bg_mode,guess,init,2,,
 0x30ecf8,memory,guess,names,2,,0x30ecf8-0x30ecf8

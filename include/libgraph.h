@@ -63,8 +63,47 @@ struct sceGsDBuffDc {
     sceGsClear clear1;
 };
 
+/* a picture on its way to the memory of the GS */
+struct sceGsLoadImage {
+    sceGifTag giftag0;
+    sceGsAddrData bitbltbuf;
+    sceGsAddrData trxpos;
+    sceGsAddrData trxreg;
+    sceGsAddrData trxdir;
+    sceGifTag giftag1;
+};
+
+/* the kinds of pixels in the memory of the GS */
+enum {
+    SCE_GS_PSMCT32 = 0x00,
+    SCE_GS_PSMCT24 = 0x01,
+    SCE_GS_PSMCT16 = 0x02,
+    SCE_GS_PSMCT16S = 0x0A,
+    SCE_GS_PSMT8 = 0x13,
+    SCE_GS_PSMT4 = 0x14,
+    SCE_GS_PSMT8H = 0x1B,
+    SCE_GS_PSMT4HL = 0x24,
+    SCE_GS_PSMT4HH = 0x2C,
+    SCE_GS_PSMZ32 = 0x30,
+    SCE_GS_PSMZ24 = 0x31,
+    SCE_GS_PSMZ16 = 0x32,
+    SCE_GS_PSMZ16S = 0x3A
+};
+
+/* the numbers of the registers of the GS */
+enum {
+    SCE_GS_TEXFLUSH = 0x3F,
+    SCE_GS_BITBLTBUF = 0x50,
+    SCE_GS_TRXPOS = 0x51,
+    SCE_GS_TRXREG = 0x52,
+    SCE_GS_TRXDIR = 0x53
+};
+
 extern "C" {
 int sceGsSyncV(int mode);
+int sceGsSyncPath(int mode, u16 timeout);
+int sceGsSetDefLoadImage(sceGsLoadImage *lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
+int sceGsExecLoadImage(sceGsLoadImage *lp, u128 *srcaddr);
 int sceGsSyncPath(int mode, unsigned short timeout);
 }
 
