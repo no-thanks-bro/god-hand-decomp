@@ -3,7 +3,7 @@
 ## Two families
 - `cEm12`, `cEm53`, `cEm57`, `cEm7a`, `cEm7f` are no enemies: they derive from `cGameObj` and are cloth or hair hung on another object by `SetParent(obj, joint)`. `cEm00::0x2022d0` and `0x28b190` (of another enemy) create them.
   Skeleton: tables, `ClothCollision[]`, Initialize, isClip, destructor, Move, initCloth, moveCloth, SetParent. `CLOTH_INFO`, `PEN_INFO`, `ClothInit`, `ClothMove`, `ClothReset`: `emCloth.h`. The same types serve `emCloth` and `file_1038e0`.
-- `cEmBase` and its 12 classes (`cEm00 30 32 3f 63 66 6b 6c a2 a5 a6 ad`) are the enemies. `cEmad` (2,500 bytes) is still untouched: only `src/cEmad.cpp` with its INCLUDE_ASM lines.
+- `cEmBase` and its 12 classes (`cEm00 30 32 3f 63 66 6b 6c a2 a5 a6 ad`) are the enemies. `cEmad` is written: 10 of 12 functions; `setup` and `checkEnter` are parked (`process/parked/cEmad/`).
 
 ## Traps (all proven by a match)
 - A static table of structs with `cVec`: written with braces, `{ 0, 17, 17, 1.0f, 0.15f, cVec(..), cVec(..) }`. The `memset` in front of each entry is the compiler's own.
@@ -14,7 +14,8 @@
 - Data addresses: `(const SCR_HEADER *)(m_pData[1] + (u32)m_pData)`; the pointer form swaps the operands of the `addu`.
 
 ## cEmBase: the header is proven, the names of the slots are ours
-Signatures: read from the overrides and from every call. Return types: no caller masks the result with `andi 0xff`, so these are `int`, not the one-byte `bool`.
+Signatures: read from the overrides and from about a dozen of some 50 virtual calls, not from every one. In the calls that were read nobody masks the result with `andi 0xff`, so the return types are `int` until a call shows a one-byte `bool`.
+`cEmad` compiles with this table: `isClip`, `Release`, `Move`, `vfunc_20` and both destructors match, and `setup` is called on the base by name. It proves no other slot of its own.
 
 | slot | name | who has its own | proof |
 | --- | --- | --- | --- |
@@ -38,6 +39,23 @@ Signatures: read from the overrides and from every call. Return types: no caller
   `g_EmdManager` with 32 `cDataHolder` (0x585960). 0x28fe58 counts the loaded files, 0x28fed8 gives the id of the n-th loaded one (0xFFFF: none), 0x28ff80 and 0x28ffe0 are the static initialisation.
 - `(flags & 1) == 0` gives the `lhu; andi 1; bnez` of the game, `!(flags & 1)` gives `lbu; andi; xori 1`.
 - `if (p != 0) { return p->x == 1; } return true;` and `if (p == 0) { return true; } return p->x == 1;` differ: the game has the first (`checkDeadFlag`).
+
+## Skeleton of an enemy (from `cEmad`, `cEmBase`)
+- **Header**: class from `cEmBase`; own members from 0x670 on, the size from `operator new`. Order in the text: constructor, destructor, `setup`, `Release`, `Move`, the functions of the states, `isClip`, `vfunc_20` (empty), helpers.
+- **Constructor**: only `m_pClassName = "cEm.."`. A member `SET_EM_DATA m_Set` alone gives the store of 0xFF at +0x31 and the `sqc2 $vf0`.
+- **Destructor**: `KillMotionEffect(this)`, `EspSys.effDataRelease`, `Snd.SeStop`, `Release()`.
+- **setup**: keeps `*pSet`; `effDataRegist(type, offset 4 of m_pData)`; model from `SearchData(m_pData, "MD", 0)` and `"TM3"`; `cEmBase::setup(pSet, pParent)`; `m_Scale`; `SetMotion(this, offset 3 of m_pData, ..)`; `moveMotion`, `calcParts`, `m_IK.InverseKinematics(this)`, `calcWorldParts`; `KageInit(m_KageWork, HUMAN_SHADOWLIST)`; returns 1, or 0 when it shall not be there.
+- **Move**: returns at `Sys.m_StopFlag[0] & cSys::STOPFLAG_EM_MOVE`; the state; `SetSeqEffect`, `calcParts`, IK, `calcWorldParts`, `fadeNearCamera(0)`, at the end `m_PosOld = *m_pPos`. The `switch (m_Rno2)` falls from 0 (start the motion) into 1 (turn, `moveMotion`).
+- **isClip**: the same 23 instructions in 12 places: `if (stopCk(1)) return true; if (cGameObj::isClip()) return true; return bitCkTop(Sys.m_Flag58c, 9);`. Take the text from `src/cEmad.cpp`. With `Sys.m_StopFlag2 & cSys::STOPFLAG2_EM_DISP` it does not match.
+- **Shadow**: `GP_KAGE_WORK` has 0x750 bytes, an object has two (`cObjBase.h`). `cObjBase::m_IK` is at 0x448 (`IK.h`).
+- Traps: `if (tex) { return setupModel(..); } return 0;`, not the early `return 0`. A task that shall run on while the others stand still: `Sce()->setTaskNoStop(no)`, always through the inline function (it loads `g_Sce` before the test).
+
+## cEm00: the first four slices to hand out
+Chosen by a script (many small functions, few callees without a name, no overlap); their code was not read. The offsets are those of every pointer in the slice, so some belong to other classes. Nothing of them is begun.
+- **S35** 0x268068 to 0x26b23c, 23 functions, 12,696 bytes, the largest 3320 (few unknown callees). Callees without a name: 0x1b15c8, 0x1b1928, 0x1d04d0, 0x1d0798, 0x273c38, 0x273f08. Members of `cEm00` used most (offset x uses): 0x16D4 x34, 0x16F0 x34, 0x16D0 x16, 0x16FC x14, 0x1869 x10, 0x16F4 x10, 0x1774 x7, 0x1700 x6, 0x760 x5, 0x1784 x5, 0x17B9 x4, 0x1778 x4.
+- **S38** 0x271410 to 0x2744e0, 32 functions, 12,436 bytes, the largest 1756 (32 small functions). Callees without a name: 0x12c748, 0x1c2328, 0x1d0ad0, 0x1d0b08, 0x26af20, 0x26b1e8, 0x2920b0, 0x2c2490, 0x2ddab0. Members of `cEm00` used most (offset x uses): 0x173C x17, 0x16D4 x15, 0x16D0 x13, 0x698 x12, 0x700 x12, 0x1794 x5, 0x1860 x4, 0x1734 x4, 0x186A x3, 0x1710 x2, 0x6EC x2, 0x6F0 x2.
+- **S39** 0x2744e0 to 0x276808, 29 functions, 8,932 bytes, the largest 2100 (the end of the file). Callees without a name: 0x1c2378, 0x1cf3a8, 0x25fe30, 0x26f1d8, 0x274150, 0x27d300, 0x27dd00, 0x27e950, 0x280db8, 0x283070, 0x2c2638. Members of `cEm00` used most (offset x uses): 0x16D4 x16, 0x1680 x7, 0x698 x7, 0x16D0 x6, 0x740 x5, 0x744 x5, 0x6F0 x4, 0x6F8 x4, 0x6FC x4, 0x700 x4, 0x704 x4, 0x708 x4.
+- **S19** 0x237ab0 to 0x23aad0, 18 functions, 12,268 bytes, the largest 1612. Callees without a name: 0x129718, 0x1d0580, 0x2609a8, 0x260b30, 0x262750, 0x2705d8, 0x270db0, 0x271148, 0x274fe8, 0x276468, 0x27dce8, 0x2db770. Members of `cEm00` used most (offset x uses): 0x1864 x30, 0x16D0 x11, 0x16E4 x5, 0x16D4 x4, 0xC20 x3, 0x800 x2, 0x804 x2, 0xC24 x2, 0x1550 x1, 0x1554 x1, 0x6F0 x1, 0x146C x1.
 
 ## cEm00: states
 `Move` (0x208be0) calls through the table 0x3bf1a0 (pointers to members, 8 bytes each) by `m_Rno0`:

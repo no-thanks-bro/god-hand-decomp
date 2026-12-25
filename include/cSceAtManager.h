@@ -38,7 +38,8 @@ enum eAreaType {
 /* which list of cSceAtManager a unit is in */
 enum eScePriority {
     SCE_PRIORITY_0,
-    SCE_PRIORITY_1
+    SCE_PRIORITY_1,
+    SCE_PRIORITY_4 = 4
 };
 
 /* which bits of cSceAtUnit::m_HitFlag are asked for */

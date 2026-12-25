@@ -1,25 +1,113 @@
+#include <new>
+#include "cEmad.h"
+#include "Sys.h"
+#include "cActionButton.h"
+#include "cCollisionScroll.h"
+#include "cCoreSave.h"
+#include "cMessage.h"
+#include "cPlBase.h"
+#include "cScenario.h"
+#include "cSnd.h"
+#include "capVu0.h"
+#include "classFADE.h"
+#include "espSys.h"
+#include "math.h"
+#include "motion.h"
+#include "stageData.h"
+#include "turn.h"
 #include "include_asm.h"
 
-INCLUDE_ASM(__5cEmad);
+void enter(void *arg);
+static void enterTask(void *arg);
 
-INCLUDE_ASM(_$_5cEmad);
+cEmad::cEmad() {
+    m_pClassName = "cEmad";
+}
 
-INCLUDE_ASM(func_0028E0E0);
+cEmad::~cEmad() {
+    KillMotionEffect(this);
+    EspSys.effDataRelease((eEffDataType)EFF_DATA);
+    if (m_SeId) {
+        Snd.SeStop(m_SeId);
+    }
+    Release();
+}
 
-INCLUDE_ASM(Release__5cEmad);
+INCLUDE_ASM(setup__5cEmadPC11SET_EM_DATAP7cEmBase);
 
-INCLUDE_ASM(Move__5cEmad);
+void cEmad::Release() {
+}
 
-INCLUDE_ASM(func_0028E580);
+void cEmad::Move() {
+    if (Sys.m_StopFlag[0] & cSys::STOPFLAG_EM_MOVE) {
+        return;
+    }
+    checkEnter();
+    switch (m_Rno2) {
+    case 0:
+        SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 1:
+        SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
+        moveMotion(this);
+        break;
+    }
+    SetSeqEffect();
+    calcParts();
+    m_IK.InverseKinematics(this);
+    calcWorldParts();
+    fadeNearCamera(0);
+    if (Snd.SeEndCk(m_SeId)) {
+        m_SeId = (eSndId)Snd.SeCall(SE_BLK_EM, 18, *this, 0, 0, 0, 0);
+    }
+    m_PosOld = *m_pPos;
+}
 
-INCLUDE_ASM(func_0028E7C8);
+INCLUDE_ASM(checkEnter__5cEmad);
 
-INCLUDE_ASM(func_0028E858);
+void enter(void *arg) {
+    Sce()->startSoftEvent(SOFT_EVENT_2);
+    bitOffTop(Sys.m_Flag5e4, 15);
+    int no = Sce()->taskExec((void *)enterTask, arg, 1);
+    Sce()->setTaskNoStop(no);
+}
 
-INCLUDE_ASM(isClip__C5cEmad);
+static void enterTask(void *arg) {
+    cEmad *em = (cEmad *)arg;
+    em->setSuspend(false);
+    Getplayer()->setSuspend(false);
+    eSndId se = (eSndId)Snd.SeCall(SE_BLK_EM, 0, *em, 0, 0, 0, 0);
+    Sce()->execUpCut(0x3004, (const char *)0, false, 0, 1);
+    Snd.SeFadeOut(se, 15);
+    if (Message->m_Answer == 0) {
+        Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+        Sce()->sleep(15);
+        Sce()->endSoftEvent();
+        Sce()->beginExtraGame(cEmad::EXTRA_GAME_ROOM, cVec(2.0f, 1.61f, 0.0f), 0.0f);
+    } else {
+        Sce()->endSoftEvent();
+    }
+    Sce()->exit();
+}
 
-INCLUDE_ASM(func_0028EA30);
+bool cEmad::isClip() const {
+    if (stopCk(1)) {
+        return true;
+    }
+    if (cGameObj::isClip()) {
+        return true;
+    }
+    return bitCkTop(Sys.m_Flag58c, 9);
+}
 
-INCLUDE_ASM(func_0028EA38);
+void cEmad::vfunc_20() {
+}
 
-INCLUDE_ASM(__tf5cEmad);
+int cEmad::initModel() {
+    const SCR_HEADER *model = (const SCR_HEADER *)SearchData(m_pData, "MD", 0);
+    u32 tex = (u32)SearchData(m_pData, "TM3", 0);
+    if (tex) {
+        return setupModel(model, tex, false, false);
+    }
+    return 0;
+}

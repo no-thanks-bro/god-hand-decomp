@@ -2,12 +2,20 @@
 #define COBJBASE_H
 
 #include "types.h"
+#include "IK.h"
 #include "cObj.h"
 #include "vec.h"
 
-struct GP_KAGE_WORK;
 struct SEQ_DATA_HEADER_1;
 struct _COBJBASE_SHADOWDATA;
+
+/* the packets of a shadow; an object has two, one for each of the two pictures */
+struct GP_KAGE_WORK {
+    u8 field_0x000[0x750]; /* 0x000 */
+};
+
+/* the shadow of a man: which parts throw it */
+extern _COBJBASE_SHADOWDATA HUMAN_SHADOWLIST[];
 
 class cObjBase : public cObj {
 public:
@@ -53,9 +61,9 @@ public:
     f32 field_0x43c;                     /* 0x43C */
     f32 field_0x440;                     /* 0x440 */
     f32 field_0x444;                     /* 0x444 */
-    int field_0x448;                     /* 0x448 ? */
+    IK m_IK;                             /* 0x448 */
     _COBJBASE_SHADOWDATA *m_pShadowData; /* 0x44C */
-    GP_KAGE_WORK *m_pKageWork;           /* 0x450 ? */
+    GP_KAGE_WORK *m_pKageWork;           /* 0x450: two of them */
     u8 field_0x454[0xC];                 /* 0x454 */
     cVec field_0x460;                    /* 0x460 */
     u8 field_0x470[0x10];                /* 0x470 */

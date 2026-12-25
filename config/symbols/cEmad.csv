@@ -1,0 +1,7 @@
+image,addr,name,from
+main,0x28e0e0,setup__5cEmadPC11SET_EM_DATAP7cEmBase,ours
+main,0x28e580,checkEnter__5cEmad,ours
+main,0x28e7c8,enter__FPv,ours
+main,0x28e858,enterTask__FPv,static
+main,0x28ea30,vfunc_20__5cEmad,ours
+main,0x28ea38,initModel__5cEmad,ours

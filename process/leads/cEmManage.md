@@ -8,3 +8,4 @@
 - Functions that are still named by address take the manager as first argument (`extern "C"`). 0x294968 / 0x294970: time at 0x544, counted down with the speed rate; 0x292018: wait at 0x510; 0x2949e8: one time in about n true.
 - Open in cEmSetParam: `setData`, `setEmAll`, 0x294f70, 0x295860, `keepEm`; drafts of 0x2951b0, `updateSetDataPos`, `getSetDataPos` in `process/parked/cEmSetParam/`.
 - `cEmWrap`: not begun. `cEma2.h` is there now with `setDamage` and `SetEscPos` only.
+- For the owner of `cEmManage.h`: `SET_EM_DATA::field_0x04[0xC]` and `field_0x32[0xE]` are no members, only the space of the alignment: `cEmad::setup` (0x28e0e0) copies the struct with `=` and touches neither. Without the two arrays the copy has the game's code, the size stays 0x40. `cEmBase.h` has the parent pointer now.

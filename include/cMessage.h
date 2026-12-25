@@ -14,6 +14,9 @@ public:
     bool ckMessage(u16 no);
     void deleteMessNo(u16 no);
     void deleteAll();
+
+    u8 field_0x000[0xBEC]; /* 0x000 */
+    s16 m_Answer;          /* 0xBEC: GUESS: what the player chose; 0: yes */
 };
 
 extern cMessage *Message;

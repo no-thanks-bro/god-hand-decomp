@@ -56,6 +56,12 @@ public:
     /* for the task that runs */
     void sleep(u16 frames) { m_Task.m_pTask->sleep(frames); }
     void exit() { m_Task.m_pTask->exit(); }
+    /* GUESS: the name. The task no runs on while bit 0 of m_Task.m_StopFlag stops the others */
+    void setTaskNoStop(int no) {
+        if (no >= 0) {
+            m_Task.m_pWork[no].m_StopMask |= 1;
+        }
+    }
 
     cVec getPos() const { return m_BackPos; } /* GUESS: the name */
 
