@@ -9,7 +9,10 @@ class cSys {
 public:
     unsigned char m_Unknown[0x584];   /* 0x000 */
     u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
-    unsigned char m_Unknown588[0x28]; /* 0x588 */
+    unsigned int m_Unknown588;        /* 0x588 */
+    u32 m_Flag58c[2];                 /* 0x58C asked for by the number of the bit, 0x35 in r104 and r806 */
+    u32 m_Flag594;                    /* 0x594 0x800: r104 calls cE3::setEnding after its first scene */
+    unsigned char m_Unknown598[0x18]; /* 0x598 */
     unsigned short m_RoomNo;          /* 0x5B0 the room that is played */
     unsigned char m_Unknown5B2[0x26]; /* 0x5B2 */
     unsigned int m_StopFlag;          /* 0x5D8 GUESS: the bits that a sub screen sets while the game waits behind it */

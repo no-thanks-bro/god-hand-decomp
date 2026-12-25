@@ -50,3 +50,15 @@ What the headers must give, proven by its functions:
   r021 0x1d10 will need another such function in front of `clearReserveEventWork`, `isSetReserveEventSaveEnable`; these two stand before `isSetReserveEventPosition`.
 - `getReserveJumpPosition` is only declared: it copies a `cVec`; the four rooms are open with `INCLUDE_DATA` for that alone.
 - Flags of `Sys` are set and cleared through `bitOn(Sys.m_Flag584, 17)` (a reference); written directly the address is loaded otherwise.
+
+## Headers that r104, r110, r403, r806 wait for (each matches complete with stand-ins: `process/parked/r104/` and so on)
+
+- `bit.h`: `bitOn(u32 &, int)`, `bitOff(u32 &, int)` (r110), and for several words `bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }`: `bitCk(Sys.m_Flag58c, 0x35)` gives
+  the base 0x58C with offset 4 in r806 0x718 and the plain address 0x590 in r104 0x1a0.
+- Place of an object: `setPosAng(cGameObj *obj, const cVec &pos, f32 angY) { obj->setPos(pos); obj->setRot(cVec(0.0f, angY, 0.0f)); }`, an inline function (the angle is loaded before the first call, two places on the stack);
+  very likely a method `setPos(const cVec &, f32)` as in `cEmWrap`. `Getplayer()` gives an object with the virtual functions of `cGameObj`; the word at `Sys` + 0x5f4.
+- `cSceAtManager`: `SetEnable`, `SetDisable(cSceAtUnit *)`, `isHit(u32, eScehitType)` (compared with 1), `getJumpPointAt(u32)`; the object `g_SceAt`. `cEmSetParam`: `setEm(u8)`, `stopEmSet1Time()`; `g_EmSet`.
+- Scroll layers, free functions: `displayScrollLayer(u32, bool)`, `setAlphaScrollLayer(u32, f32)`. Fading a layer: `do { alpha += 0.04f; ...; sleep(1); } while (alpha < 1.0f)`, a new variable for each loop.
+- `cCoreSave`: its first member points to the save, with a `u32` of flags at 0x14 (0x10000: the first scene of r806 was shown); `getCostumeNo`, `setCostumeNo(u8)`, `GetOliviaCostumeNo`. `cEmManage::GetEm(u8)` returns `cEm00 *`; `cEm00::offSunglass(bool)`.
+- `cCockpit`: `cCockBossBar` at 0x1DC0 with `roomInit()` and an `int` at 0xB8 (r806 sets 8); `cCockMiddleBoss`: `u32` of flags at 0x90, 0x80000000 is set when the battle begins (r403).
+- `classFADE::start` with six `u32`, the object `Fade`; `cE3::setEnding(bool)`, `g_E3`; `ZeroVec`; `CreateObj(eObjId, eObjId)` returns the object, 0xffff as second = none. `eObjId`: 0x3da, 0x3c2, 0x3c3, 0x3c4. `EM00_GOTO_TYPE`: 3. `eEspEraseMode`: 2.
