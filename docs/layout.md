@@ -2,7 +2,7 @@
 
 The game's code is in 82 files: the main executable `SLUS_215.03` (`main` in the tables and tools) and 81 modules, which the game loads when it needs them:
 `Event`, `McPort` and 79 rooms, `r000` to `r806`. The original consists of source files ("units" in the tables). The source here is to be divided in the same way.
-The borders of the files inside of the main executable are not known yet: its game code stands in the tables in a few large pieces.
+The borders of the files inside of the main executable are read from its code and literals; `config/units.csv` says for each one how it is known, and which are guesses.
 
 ## The main executable
 

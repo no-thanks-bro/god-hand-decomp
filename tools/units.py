@@ -6,14 +6,15 @@
   units.py --unit U   the functions of a unit
   units.py --csv      unit,start,end,functions,bytes,inline_functions,inline_bytes
 
-config/units.csv     start,unit,name_from,start_from,opt,inline
+config/units.csv     start,unit,name_from,start_from,opt,inline,between
   A unit reaches from its start to the start of the next one (or to the end of the game's range). A unit without
-  ordinary functions (only literals, variables or inline functions) has the start of the next one.
+  ordinary functions (only literals, variables or inline functions) has the start of the next one, or of the library behind it.
   name_from   symbol (the name is in _GLOBAL_$I$..., _GLOBAL_$N$...), path (its own path is in a string), class (the
               file with the type name of this class: nearly every file of the game is named after its class), guess
   start_from  why the file starts here: init (after _GLOBAL_$I$/$D$ of the file before), block (a new block of
-              literals starts here), names (only the names and the subject change: a guess), none (no ordinary
-              function), range (start of the game's code)
+              literals starts here), names (only the calls, the names and the subject change: a guess), none (no
+              ordinary function), range (start of the game's code, or behind a library)
+  between     for a guess (names): the first and the last function that could be the start
   opt         the unit's optimisation level (tools/cc.py uses it)
   inline      start of its inline functions behind the libraries. They stand there in the order of the units, each one
               with the first file that contains it. The last row, `inline`, is no file: it is that whole range.
@@ -21,7 +22,9 @@ config/sections.csv  where each unit starts in .data, .rodata, .bss (tools/split
 
 How the borders are proven: every file that includes the C++ library begins its .rodata with "bad_alloc" (an unused
 string of that header), and the type name of every class with virtual functions stands in the .rodata of its own
-file. In .data and .bss a border is a guess when a variable that several files use stands at it.
+file. Without that header a file is known by its own literals or table behind the type names of the file before (they end a
+file), or by an initialiser. The starts in .data and .bss are guesses: the first variable that only this file uses. Behind
+0x7474a0, .bss has the common variables of all files; they stand in the table with the last file that has variables of its own.
 
 Library: load() -> [{start, end, unit, name_from, start_from, ordinary, funcs}], unit_of(addr) -> name or ''.
 """
@@ -67,50 +70,82 @@ def unit_of(addr, _memo={}):
     return _memo.get(f.addr, '') if f else ''
 
 
+INITS = 0x3fc880                                        # the table of initialisers: a mark, then one function for each file
+
+
+def initialisers(m):
+    fs, out = {f.addr for f in m.funcs}, []
+    while m.word(INITS + 4 + 4 * len(out)) in fs:
+        out.append(m.word(INITS + 4 + 4 * len(out)))
+    return out
+
+
+def shared(m, users, first, end):
+    """[(start, end)] of the literals that other files may use: virtual tables, and the constants in SHARED."""
+    fs, out = {f.addr for f in m.funcs}, list(SHARED)
+    for a in range(first, end - 8, 8):
+        if m.word(a) == 0 and m.word(a + 4) in fs and any(first <= t < end for t in users.get(m.word(a + 4), ())):
+            b = a + 8
+            while m.word(b + 4) in fs:
+                b += 8
+            out.append((a, b))
+    return sorted(out)
+
+
+SHARED = [(0x41f250, 0x41f368), (0x42ab60, 0x42ad60)]      # constants that several files use: pages of the menu, the weapons
+
+
 def analyse():
     """[contradictions]"""
-    import modunits
     import split
     m, us, bad = im.load('main'), load(), []
     places = dict(split.units())
+    libs = sorted(d['.text'] for u, d in places.items() if u not in {u['unit'] for u in us})
     fs, seen = {f.addr for f in m.funcs}, set()
     for a, b in zip(us, us[1:] + [None]):
-        if a['start'] not in fs or b and (a['start'] > b['start'] or (a['start'] == b['start']) != (a['start_from'] == 'none')):
+        same = b and a['start'] == b['start'] or a['start'] in [x for x, _ in libs]
+        if a['start'] not in fs or b and (a['start'] > b['start'] or same != (a['start_from'] == 'none')):
             bad.append('%s: 0x%x is not a function start, or out of order' % (a['unit'], a['start']))
         if a['unit'] in seen:
             bad.append('%s: used twice' % a['unit'])
         seen.add(a['unit'])
+        if a['start_from'] == 'names':
+            lo, hi = (int(x, 16) for x in a['between'].split('-'))
+            if not {lo, hi} <= fs or not lo <= a['start'] <= hi:
+                bad.append('%s: its start is not in the range of the column between' % a['unit'])
+        elif a['between']:
+            bad.append('%s: a start that is no guess has a range' % a['unit'])
     tails = [int(u['inline'], 16) for u in us if u['inline']]
     if tails != sorted(tails) or not set(tails) <= fs:
         bad.append('the inline functions are not in the order of the units')
+    # an initialiser is the last function of its file
+    last = {u['ordinary'][-1].addr for u in us if u['ordinary']}
+    game = {f.addr: u['unit'] for u in us for f in u['ordinary']}
+    for a in initialisers(m):
+        if a in game and a not in last:
+            bad.append('0x%x: an initialiser inside of %s' % (a, game[a]))
     # one block of literals for each unit, in order (a file in C, or without that header, has none)
     ro = {u['unit']: places[u['unit']]['.rodata'] for u in us if '.rodata' in places.get(u['unit'], {})}
     first = min(a for a, _ in ro.values())
     end = max(b for _, b in ro.values())
     starts = {a for a, _ in ro.values()}
+    of_lib = [d['.rodata'] for u, d in places.items() if u not in ro and '.rodata' in d]
     for x in BLOCK.finditer(m.data, first - m.bias, end - m.bias):
-        if x.start() + m.bias not in starts:
-            bad.append('0x%x: a block of literals starts inside a unit' % (x.start() + m.bias))
-    of = {f.addr: u['unit'] for u in us for f in u['funcs']}
-    home = {}
-    for c, t in modunits.type_names(m):
-        home.update({c: u for u, (a, b) in ro.items() if a <= t < b})
+        t = x.start() + m.bias
+        if t not in starts and not any(a <= t < b for a, b in of_lib):
+            bad.append('0x%x: a block of literals starts inside a unit' % t)
+    # a literal is used by its own file only; a function without a name need not be static, so its users prove nothing
+    uses = {f.addr: [m.reloc_at[a][1] for a in range(f.addr, f.addr + f.size, 4)
+                     if a in m.reloc_at and m.reloc_at[a][0] != 1 and isinstance(m.reloc_at[a][1], int)] for f in m.funcs}
+    free = shared(m, uses, first, end)
     for u in us:
+        lo, hi = ro.get(u['unit'], (0, 0))
         for f in u['funcs']:
-            for a in range(f.addr, f.addr + f.size, 4):
-                r = m.reloc_at.get(a)
-                if not r or r[0] == 1 or not isinstance(r[1], int) or m.sym_at(r[1]):
-                    continue
-                t = r[1]
-                g = m.func(t)
-                if g and not g.named and of.get(t, u['unit']) != u['unit']:
-                    bad.append('0x%x: static function of %s used by %s' % (t, of[t], u['unit']))
-                elif first <= t < end and not ro.get(u['unit'], (0, 0))[0] <= t < ro.get(u['unit'], (0, 0))[1]:
-                    bad.append('0x%x: literal outside of %s, used by %s' % (t, u['unit'], f.demangled))
-    for f in m.funcs:
-        c = f.demangled[:-len(' type_info function')]
-        if f.demangled.endswith(' type_info function') and home.get(c, of.get(f.addr)) != of.get(f.addr):
-            bad.append('0x%x: %s is in %s, its type name in %s' % (f.addr, f.demangled, of.get(f.addr), home[c]))
+            for t in sorted(set(uses[f.addr])):
+                if first <= t < end and not lo <= t < hi and not m.sym_at(t):
+                    i = bisect.bisect_right(free, (t, 1 << 32)) - 1
+                    if i < 0 or t >= free[i][1]:
+                        bad.append('0x%x: literal outside of %s, used by %s (0x%x)' % (t, u['unit'], f.demangled, f.addr))
     return bad
 
 
