@@ -1,10 +1,11 @@
 # State
 
-**Where we are: 4.0% (25 December 2026): foundation and shared headers done, mass work has begun; 573 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
+**Where we are: 7.6% (25 December 2026): mass work; 961 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Lanes: 1 A3 (form of `a - b`), 2 S9b (mathematics), 3 F7d, 4 R8, 5 B1, 6 enemy pilot, 7 O4b (range check), 8 P2f, 9 T1, 10 S5b, 11 O2b, 12 O3b and O6. Next: phase 3 of the queue (B2 on, effects, minigames), S7c, S3b, O5, O7, O8, S1c, S4, S6, S8 to S14, R9.
+1. Lanes: 1 B4 (enemy manager), 2 S9c, 3 B6 (collision), 4 R8d (rooms), 5 B1b (cGameObj), 6 cEmBase and cEmad, 7 O4c, 8 P2h (sound), 9 effects, 10 P5 (parked drafts again), 11 B2b (cScenario), 12 A5 (review of rare vector operations: main session decides after it). Next: `cEm00` in slices once lane 6 has proven `cEmBase` (`process/leads/enemies.md`), O6c, O5, O7, O8, B3, B5, B7 to B10, minigames, S7c, S3b, S4, S6, S8 to S14.
+   At each checkpoint: `python tools/propagate.py --start` once, read its commits.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -48,3 +49,4 @@
 - 2026-12-25: set up; 82 of 82 files identical from assembly.
 - 2026-12-25: 0.327%, 72 functions; vector operations decided (six small helpers, reviewed); first headers of the class chain; near-copies land by themselves.
 - 2026-12-25: 4.0%, 573 functions; `-g` found (main without its sound code), square root decided, compiler stays unchanged; families of objects done by script.
+- 2026-12-25: 7.6%, 961 functions; `bool` has one byte (`-fbyte-bool`, unchanged compiler, 576 places explained); `a - b` of `cVec` in its real form; near-copies tool only at checkpoints.
