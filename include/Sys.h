@@ -15,7 +15,9 @@ public:
         FLAG584_NO_SCENE = 0x2000000,   /* the lists of the scene are not drawn */
         FLAG584_INTERRUPT = 0x20000000, /* GUESS: runs inside an interrupt */
         FLAG58C_HOST_DLL = 0x400,  /* m_Flag58c[1]: the modules come from the PC of the developer */
-        FLAG594_NO_ALLOC = 0x80000 /* m_Flag58c[2]: no heap gives out memory */
+        FLAG594_NO_PARTS = 0x20000, /* m_Flag58c[2]: newParts gives none */
+        FLAG594_NO_MESH = 0x40000,  /* m_Flag58c[2]: the same for the meshes of the models */
+        FLAG594_NO_ALLOC = 0x80000  /* m_Flag58c[2]: no heap gives out memory */
     };
     /* numbers of the bits of m_Flag5e4 */
     enum {

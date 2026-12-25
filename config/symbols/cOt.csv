@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x14fe08,alloc__3cOtUi,ours
+main,0x14fe78,clear__3cOt,ours
+main,0x14ff00,add__3cOtUiPvT2,ours
+main,0x14ff60,link__3cOtP3cOt,ours

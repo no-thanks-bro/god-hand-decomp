@@ -166,7 +166,7 @@ void cOl12::R0_break() {
         }
         cMatrix &board = getParts(PartsGroup[GROUP_BOARD][0])->m_Mtx;
         for (u32 i = PartsGroup[GROUP_BOARD_PIECES][0]; i < PartsGroup[GROUP_BOARD_PIECES][0] + PartsGroup[GROUP_BOARD_PIECES][1]; i++) {
-            MtxMultiply(getParts(i)->m_Mtx, board, getParts(i)->field_0x00);
+            MtxMultiply(getParts(i)->m_Mtx, board, getParts(i)->m_LocalMtx);
         }
         breakGroup(GROUP_BOARD, GROUP_BOARD_PIECES);
         m_Timer = 25;

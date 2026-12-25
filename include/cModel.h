@@ -71,7 +71,7 @@ public:
     cParts *field_0x25c;     /* 0x25C */
     cBoundingBox m_Box;      /* 0x260 */
     cParts **m_ppParts;      /* 0x278 */
-    f32 field_0x27c;         /* 0x27C */
+    f32 m_BlendRate;         /* 0x27C: how much of m_BlendMtx counts, 0 = nothing */
     SCR_HEADER *field_0x280; /* 0x280 ? */
     int field_0x284;         /* 0x284 */
     int field_0x288;         /* 0x288 */

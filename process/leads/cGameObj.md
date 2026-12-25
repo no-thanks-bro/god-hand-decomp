@@ -19,3 +19,13 @@
   `cDamageManage`: `cDamageTake *CreateDamageTake(cGameObj *, DMG_KIND)`, kind 2; `int ReleaseDamageTake(cDamageTake *)` 0x1fe278, `extern cDamageManage g_DmgManage`. The two names with an address are ours.
 - `cSnd`: `SeCall(eSeBlk, short, cObj &, cObj *, cParts *, unsigned int, int)`, `extern cSnd Snd`, block 2 in `cOl03`.
 - `getMeshPtr` returns `MESH *` (`cModel.h`): a list by 0x404, layer at 0x40C, flags at 0x380 (1: not drawn, 0x2000: `cModel::Trans` leaves it out), colour at 0x3A0.
+- `cParts` is complete, its members have names. `calcLocalMtx` makes `m_LocalMtx` from place, `m_Rot` + `m_RotAdd` and scale; `calcWorldMtx` multiplies it with `m_pParentParts->m_Mtx`, or, with 0x40000 and not 4
+  in `m_ModelFlag`, keeps the scale apart (`m_WorldScale`). `field_0x14c`: another part of the same model, from the s16 at 0xC of a joint in the data file (itself if negative; perhaps the one on the other side).
+- `SCR_HEADER`: 0x4 offset of the joints, 0x8 u16 their number; a joint is 16 bytes: position, s16 at 0xC, s16 parent at 0xE (negative: the model). Read in 0x149c20, which makes the parts with `newParts`; 0x149e60 deletes them,
+  0x149be8 gives the part with a number by walking `m_pNext`.
+- `cClassPool<T>` (`cClassPool.h`, all four functions match): the pool of the parts. The pool of the meshes (0x1492c8 to 0x149580, end of `mtx_scale`) is the same template and the same six small functions; its flag is `FLAG594_NO_MESH`.
+- `cMatrix * cVec` is `return cVec(v) *= m;` (`mtx.h`): the result is copied behind the call. A result variable in the operator needs one saved register more.
+- `setTextureExchange` fills 16 bytes at 0x2D4 (`cObj::field_0x2d4`) with 0xFF: they belong to `cModel`, or its size is larger than 0x2D0. Not settled.
+- `cObj`: `setId` (0x14e690) sets `m_IdFlag` by the group of the number: 0x80000000 player, 0x40000000 enemy, 0x20000000 `cOm` and `cOl`, 0x10000000 0x500, 0x800000 0x600; each test is the open inline range check, as in
+  `cObjBaseArray::SearchOM`. The destructor releases the number in `g_EmdManager` if it `isLoaded` there (== 1), else in `g_DataManager`. 0x14e818: turns `m_Rot.y` to a place, at most by the given angle. 0x14e778: 0x155d60 for each mesh, with 0 and 1.
+- Not looked at yet: `src/cGameObj.cpp` (no file, `newunit.py cGameObj`), the rest of `cModel`.

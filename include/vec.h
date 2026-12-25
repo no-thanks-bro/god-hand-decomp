@@ -12,6 +12,8 @@ f32 capVu0Atan2(f32 y, f32 x);
 f32 Adjust_theta(f32 theta);       /* into the range of -PI to PI */
 void Adjust_theta_vec(f32 *v); /* three angles, each into the range of -PI to PI */
 
+class cMatrix;
+
 /* a position, a direction or three angles; w is 1 and only counts in products with a matrix */
 class cVec {
 public:
@@ -75,6 +77,7 @@ public:
         vu0ScaleVectorXYZ(v, s);
         return *this;
     }
+    cVec &operator*=(const cMatrix &m); /* mtx.h */
     cVec operator+(const cVec &o) const {
         cVec r = *this;
         r += o;

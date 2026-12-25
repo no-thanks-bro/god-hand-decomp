@@ -193,6 +193,7 @@ enum eObjId {
 };
 
 extern const cVec ZeroVec;
+extern const cVec V0101; /* {0, 1, 0}, up */
 extern const cMatrix ZeroMat; /* the unit matrix */
 
 #endif

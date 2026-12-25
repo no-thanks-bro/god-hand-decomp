@@ -53,7 +53,7 @@ public:
     void free(void *p);
     void *next(void *p); /* the next element in use; the first one for 0 */
 
-private:
+protected:
     char *m_pTop;         /* 0x00 */
     unsigned int m_Size;  /* 0x04 of an element without its link */
     unsigned int m_Num;   /* 0x08 */

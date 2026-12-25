@@ -14,7 +14,7 @@ public:
     };
 
     cNode(int id, cNode *pParent);
-    virtual ~cNode();
+    virtual ~cNode() {}
     virtual void vfunc_02();
 
     void leave(cNode *pHeir);
@@ -58,7 +58,7 @@ public:
     cVec m_LocalRot;    /* 0x30 */
     cVec m_LocalTrans;  /* 0x40 */
     cMatrix m_LocalMtx; /* 0x50 */
-    int m_Flag;         /* 0x90 eFlag */
+    u32 m_Flag;         /* 0x90 eFlag */
     cVec field_0xa0;    /* 0xA0 */
     cMatrix m_WorldMtx; /* 0xB0 */
     /* size 0x100 */

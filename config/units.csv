@@ -30,9 +30,9 @@ start,unit,name_from,start_from,opt,inline,between
 0x1495a0,cModel,class,init,2,,
 0x14e598,cObj,class,block,2,,
 0x14e990,cObjBase,class,block,2,,
-0x14fd98,literals_41ec70,guess,none,2,,
-0x14fd98,literals_41ec80,guess,none,2,,
-0x14fd98,cParts,class,names,2,,0x14fd98-0x14ff80
+0x14fd98,cObjBaseArray,class,names,2,,
+0x14fe08,cOt,guess,names,2,,
+0x14ff80,cParts,class,names,2,,
 0x1506f0,texture,guess,init,2,,
 0x152448,IK,guess,init,2,,
 0x1563f0,motion_math,guess,init,2,,
