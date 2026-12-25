@@ -40,18 +40,17 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Part P1b: (lane 5) the finished objects.** Everything they waited for is there. `src/cOl00.cpp` to `cOl03`, `cOm56` from `process/parked/objects/` (28 functions, steps in the README there, four small edits in `process/leads/cGameObj.md`), with the four constructors (`cVec()` is live). `process/parked/cOmBase/` (8 functions) into `src/cOmBase.cpp`, then the rest of that file as far as it goes. Then `cOl04` on.
 `cSnd.h` calls the block `SE_BLK_2`. `cVec boxSize = size;` becomes `cVec boxSize(size.x, size.y, size.z);`. What the objects have in common: `process/leads/objects.md`. Names for `field_0x..` of the chain where three or more functions show their use.
 
-**Part P2c: (lane 8) sound code, `sde_afs` and `sde_aix`.** `process/leads/sound.md`, models `src/sde_acx.cpp` and `src/sde_str.cpp`. First 12 more `ADXT_` names that belong to the outer functions (list in `sound.md`; `config/symbols.csv`), landed at once. Then `sde_afs` (0x382d30, 7,968 bytes), then `sde_aix` (0x381940, 5,052); functions that need `std::string` stay `INCLUDE_ASM`.
 
-**Part P2d: `sde_adxt`** (0x3808a0, 4,232), then `sde_adx` (0x37be98, 18,796) without the functions that need `std::string` (after P2c).
+**Part P2d: (lane 8) `sde_adxt`** (0x3808a0, 4,232), then `sde_adx` (0x37be98, 18,796) without the functions that need `std::string`.
 
 ## Phase 2: mass work
 
 94 files of main (267,844 bytes) have no function with vector code. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part. **Header first, landed at once**: finished rooms wait for several of them.
 
 **Part S1b: (lane 7)** `cRoomSave` (0x2be968, 3,752 bytes; layout in `process/leads/cRoomSave.md`; needs more members of `Sys.h`, 0x584 to 0x5ec). `cEmWrap` (0x295978, 2,268) waits for `cEm00`, `cEma2`, `cEmManage` (F6e; `process/leads/cEmWrap.md`).
-**Part S2: (lane 6)** `rnd` (0x31ceb8, 976), `fileLoad` (0x1ff800, 1,508), `cIDManager` (0x2acc70, 1,472), `cDvd` (0x200ab0, 4,052).
+**Part S2b: (lane 6)** `cDvd` (0x200ab0, 4,052 bytes), `cIDManager` (0x2acc70, 1,472); `process/leads/cDvd.md`. Then `cDir::init` (`process/parked/fileLoad/`, 80%) and part S4's `texture`.
 **Part S3:** (lane 11; `cDataManager.h` and `cE3.h` first) `cOtTag` (0x1f6ed8, 3,644), `cDataManager` (0x1fe6b8, 4,260), `cE3` (0x201ad0, 1,216).
-**Part S4:** `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
+**Part S4:** `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396; lane 7 if there is room).
 **Part S5:** (`cMovie.h` first) `cMovie` (0x2b48a0, 4,904), `cBgm` (0x2cc500, 4,296).
 **Part S6:** (`cHeatSys.h` first) `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
 **Part S7:** (lane 12; `classFADE.h` and `bg_mode.h` first) `cIDParam` (0x308f18, 4,856), `bg_mode` (0x30e5c0, 2,336), `classFADE` (0x307208, 1,728, compiled with `-O0`), `dbClass` (0x2d9bc0, 804).
