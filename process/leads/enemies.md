@@ -115,6 +115,20 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 | S38 | 0x271410 | 32 | 12436 |
 | S39 | 0x2744e0 | 29 | 8932 |
 
+## cEm00: several people in one file
+- `cEm00.h` is the whole class: size 0x1980, all offsets checked by the compiler, the vectors, `m_Set`, `m_Cloth` proven by the constructor. Widths come from every load and store; `int` against `u32`, and the class
+  a pointer points to, are read from the use only (the seven `MESH *` and the `cObj *` are the least certain).
+- Rename or retype only the member that your function proves; no other clean-up in the header. One landing per change of the header, at once; `tools/lane.sh sync N` before it, and again before you begin the next function.
+- Work only between the two border comments of your slice. Never move or reorder other lines of `src/cEm00.cpp`.
+- All functions from 0x201fa0 are methods, except 0x276618 and 0x2767e8 (static initialisation). They are declared by address: `void func_0020F3C0();` in the class. The types of the parameters come from the callers, their
+  names (`a`, `b`) say nothing; `int` as return type can still be `bool` or a pointer.
+- The table of names has them still as plain `func_0020F3C0`. The compiler writes `func_0020F3C0__5cEm00`, so a function that calls another one of these shows a difference in the name until it is renamed.
+  `process/leads/cEm00_methods.csv` has address and method name for all of them: for the list mode of `tools/rename_func.py`, in one run. The letters behind `5cEm00` there only count the parameters:
+  take the types from the header. 0x2022d0 is `setup`, 0x268500 `vfunc_20`, 0x26f200 `setAnger`, 0x26f2b8 `isDamage`, 0x26f2f0 `vfunc_26`, 0x26f318 `isDeadHit`, 0x2767e0 `getDamageTake` (inline).
+- A test of the kind with `xori; bnez` is `isKind(OBJ_ID_EM11)` (inline, `cEm00.h`); `field_0x564 == x` gives `li; bne`.
+- `func_002609A8(damage?, ..)` fills both records at 0x1870 and 0x1884 (4 `int`, 1 `s16`), 0x2609e0 the first, 0x2609f8 the second; `func_00260B30` reads them.
+- `m_Flag` (0x16d0), `m_Flag2` (0x16d4): flags, tested in more than 170 functions. A bit gets its name in one `enum` in the class, by whoever proves it.
+
 ## cEm00: functions
 address, size in bytes, what is visible
 

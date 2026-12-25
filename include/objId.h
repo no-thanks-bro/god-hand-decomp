@@ -20,6 +20,7 @@ enum eObjId {
     OBJ_ID_DEVIL = 0x2A0, /* GUESS: the name; from here on the enemies are devils */
 
     /* enemies */
+    OBJ_ID_EM11 = 0x211,
     OBJ_ID_EM30 = 0x230,
     OBJ_ID_EM31 = 0x231,
     OBJ_ID_EM32 = 0x232,

@@ -3,6 +3,17 @@
 
 #include "types.h"
 #include "cEmBase.h"
+#include "cEmManage.h"
+#include "emCloth.h"
+#include "gp.h"
+
+class cDamageGive;
+class cEm12;
+class cEm53;
+class cEm57;
+class cOm60;
+class cOmBase;
+class cOmWeapon;
 
 /* how an enemy goes to a place; the names are not known yet */
 enum EM00_GOTO_TYPE {
@@ -19,9 +30,24 @@ enum EM00_GOTO_TYPE {
     EM00_GOTO_15 = 15
 };
 
-/* an enemy that fights like a man; only what other files use so far */
+/* which movement of the player it asks for; the values are not known yet */
+enum EM00_PLMOT_TYPE {
+    EM00_PLMOT_0
+};
+
+/* an enemy that fights like a man */
 class cEm00 : public cEmBase {
 public:
+    /* m_Flag */
+    enum {
+        FLAG_START_ACTION = 0x20000000 /* StartAction was called; a new place to sit takes it away */
+    };
+    /* m_Flag2 */
+    enum {
+        FLAG2_CLOTH_WIND = 0x20, /* isClothWind */
+        FLAG2_NO_LOST = 0x1000   /* setNoLost */
+    };
+
     cEm00();
     virtual ~cEm00();
     virtual bool isClip() const;
@@ -41,6 +67,7 @@ public:
     void offSunglass(bool a);
     void setEm65Separate();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
+    int isKind(eObjId id) { return field_0x564 == id; } /* GUESS: the name */
     int ckGoto();
     bool CkActive();
     void SetKeepPos(const cVec &pos);
@@ -53,10 +80,545 @@ public:
     void setNoLost();
     int ckBananaDance();
     bool isClothWind(); /* GUESS: the name; for the kind OBJ_ID_EM11 only: cEm12 blows its cloth up */
+    void GetPlMotion(EM00_PLMOT_TYPE type, f32 a, f32 b);
+    int ckDown();
+    int CkDevilEvent();
+    void setSitChair(const cVec &pos, f32 ang);
+    void setDevilFlag();
+    void setDevilEventFlag();
+    void setNeckMoveOff();
+    void setNeckMoveOn();
 
-    u8 field_0x670[0x28];       /* 0x670 */
-    cDamageTake *m_pDamageTake; /* 0x698 */
-    u8 field_0x69c[0x12E4];     /* 0x69C */
+    /* by address; what they do is not known yet */
+    void func_00207EE0();
+    void func_00208260();
+    int func_00208268();
+    int func_0020A178();
+    int func_0020CAC8(int a);
+    int func_0020CD00();
+    int func_0020D138();
+    int func_0020D140();
+    int func_0020D398();
+    int func_0020DA18();
+    int func_0020DCF0();
+    int func_0020E480();
+    int func_0020EF08();
+    void func_0020F310();
+    void func_0020F3C0();
+    void func_0020FBB8();
+    void func_00210EE8();
+    void func_002112F0();
+    void func_00211C08();
+    void func_00212C08();
+    void func_002130C8();
+    void func_00213710();
+    void func_00213EA8();
+    void func_00214298();
+    void func_002147D0();
+    void func_00214DE0();
+    void func_00215D40();
+    void func_00216078();
+    void func_00216760();
+    void func_00216B58();
+    void func_002170B8();
+    void func_00217310();
+    void func_00217560();
+    void func_00217980();
+    void func_00218C48();
+    void func_0021A218();
+    void func_0021A538();
+    void func_0021FD50();
+    void func_00223470();
+    void func_002236E8();
+    void func_00224090();
+    void func_00224A28();
+    void func_00225110();
+    void func_002256C8();
+    void func_002258C0();
+    void func_00225E30();
+    void func_002261C8();
+    void func_00226450();
+    void func_002266F0();
+    void func_002269F0();
+    void func_002274A0();
+    void func_002276B0();
+    void func_00227BB0();
+    void func_00227CA8();
+    void func_00227FE8();
+    void func_002282B8();
+    void func_002284C8();
+    void func_002289B8();
+    void func_00228E18();
+    void func_00229268();
+    void func_002294E0();
+    void func_002299C0();
+    void func_00229D08();
+    void func_0022A258();
+    void func_0022A3F8();
+    void func_0022A8D0();
+    void func_0022ACE0();
+    void func_0022AF90();
+    void func_0022B358();
+    void func_0022B790();
+    void func_0022B9E0();
+    void func_0022BD10();
+    void func_0022C1A8();
+    void func_0022C3F8();
+    void func_0022CBC8();
+    void func_0022D938();
+    void func_0022DFF0();
+    void func_0022E6A0();
+    void func_0022E9E8();
+    void func_0022F698();
+    void func_0022FAE0();
+    void func_00230F20();
+    void func_002311A8();
+    void func_00231300();
+    void func_00231AC0();
+    void func_00232500();
+    void func_00233248();
+    void func_00233738();
+    void func_00233DD8();
+    void func_00234368();
+    void func_002349F8();
+    void func_00234D30();
+    void func_00235DB8();
+    void func_00236190();
+    void func_002363E8();
+    void func_002367C0();
+    void func_00236C60();
+    void func_00236D98();
+    void func_00236ED0();
+    void func_00237078();
+    void func_002373B0();
+    void func_002376C0();
+    void func_002376D0();
+    void func_00237AB0();
+    void func_00237E90();
+    void func_00237F98();
+    void func_002380D0();
+    void func_002383D0();
+    void func_002387B8();
+    void func_00238898();
+    void func_00238C50();
+    void func_00238F10();
+    void func_00239240();
+    void func_00239570();
+    void func_00239698();
+    void func_002397C0();
+    void func_00239B88();
+    void func_0023A010();
+    void func_0023A138();
+    void func_0023A950();
+    void func_0023AAD0();
+    void func_0023ADB8();
+    void func_0023AFD8();
+    void func_0023B678();
+    void func_0023B968();
+    void func_0023C620();
+    void func_0023D410();
+    void func_0023D568();
+    void func_0023D7D0();
+    void func_0023E6B0();
+    void func_0023F028();
+    void func_0023F5C8();
+    void func_0023F970();
+    void func_0023FA88();
+    void func_00240548();
+    void func_00240FA0();
+    void func_002412A8();
+    void func_00241500();
+    void func_00241908();
+    void func_00241C18();
+    void func_00241EB0();
+    void func_00242388();
+    void func_002426A0();
+    void func_00242880();
+    void func_00242B68();
+    void func_00243408();
+    void func_002439A0();
+    void func_00243FA0();
+    void func_00244398();
+    void func_00244610();
+    void func_00244708();
+    void func_002448E0();
+    void func_00244CF8();
+    void func_00244FC8();
+    void func_00245538();
+    void func_002457D0();
+    void func_00245A18();
+    void func_00246088();
+    void func_002461F0();
+    void func_00246370();
+    void func_002464E0();
+    void func_00246698();
+    void func_00246D18();
+    void func_00246F40();
+    void func_00247050();
+    void func_00247218();
+    void func_00247320();
+    void func_00247588();
+    void func_00247708();
+    void func_002477F0();
+    void func_002478B8();
+    void func_002478D8();
+    void func_00247B18();
+    void func_00247E60();
+    void func_00248058();
+    void func_00248738();
+    void func_00248D00();
+    void func_00248FE0();
+    void func_00249250();
+    void func_002495E0(f32 a);
+    void func_00249770(f32 a);
+    void func_002498A8(f32 a);
+    void func_00249960();
+    void func_00249AB0();
+    void func_00249EF8();
+    void func_0024A0B0();
+    void func_0024A518();
+    void func_0024A768();
+    void func_0024AA68();
+    void func_0024ABC0();
+    void func_0024AE50();
+    void func_0024B218();
+    void func_0024B3D0();
+    void func_0024B660();
+    int func_0024BB68();
+    int func_0024BDA0();
+    int func_0024BF20();
+    void func_0024C0F0();
+    void func_0024C3C8();
+    void func_0024DA80();
+    void func_0024F050();
+    void func_0024F638();
+    void func_002508D8();
+    void func_00252070();
+    void func_00253048();
+    void func_00253DE8();
+    void func_00254450();
+    void func_002557F8();
+    void func_00255EB0();
+    void func_00256898();
+    void func_00257560();
+    void func_00257948();
+    void func_00257E90();
+    void func_002580B8();
+    void func_00258C40();
+    void func_00258D80();
+    void func_002591F8();
+    void func_00259548();
+    void func_00259A88();
+    void func_0025A3E8();
+    void func_0025A920();
+    void func_0025AB70();
+    void func_0025ADC0();
+    void func_0025B158();
+    void func_0025B5A8();
+    void func_0025B6E8();
+    void func_0025B9F0();
+    void func_0025BCC0();
+    void func_0025C010();
+    void func_0025C1D0();
+    void func_0025C5D8();
+    void func_0025C830();
+    void func_0025CCC0();
+    void func_0025D0B8();
+    void func_0025D678();
+    void func_0025DB70();
+    void func_0025DE58();
+    void func_0025E248();
+    void func_0025E600();
+    void func_0025E790();
+    void func_0025ED00();
+    void func_0025F1F0();
+    void func_0025FA18();
+    void func_0025FCF8();
+    int func_0025FE30(u32 a, int b);
+    void func_00260278();
+    void func_00260438();
+    int func_00260650();
+    void func_002606E8(eObjId id);
+    void func_00260890(int a);
+    void func_002609A8(int a, int b, int c, int d, s16 e);
+    void func_002609E0(int a, int b, int c, int d, s16 e);
+    void func_002609F8(int a, int b, int c, int d, s16 e);
+    void func_00260A10(int a, cVec *pOut);
+    void func_00260B30();
+    void func_00262750(u32 a);
+    void func_00262980();
+    int func_00262A10();
+    int func_00262AA8();
+    int func_00268068(int a);
+    int func_00268408();
+    void func_00268508();
+    void func_002685D0();
+    void func_00268788();
+    void func_00268DC8();
+    void func_00269AC0();
+    void func_00269B50();
+    void func_0026A018();
+    void func_0026A200();
+    void func_0026A338();
+    void func_0026A3D8();
+    void func_0026A558();
+    void func_0026A638(int a);
+    void func_0026A838(int a);
+    void func_0026A938(int a, int b);
+    cOmWeapon *func_0026AA30(eObjId id);
+    void func_0026AB20(cOmWeapon *pWeapon, eObjId id);
+    void func_0026ADF8(cOmWeapon *pWeapon, int a);
+    void func_0026AF20(cOmWeapon *pWeapon, int a);
+    void func_0026B1E8();
+    void func_0026B240(cOmWeapon *pWeapon, eObjId id, int a);
+    void func_0026B4E8();
+    void func_0026B600();
+    void func_0026B9E8();
+    void func_0026BAD8(u32 num, int a);
+    void func_0026BB70();
+    void func_0026BBD0(cOmWeapon *pWeapon);
+    void func_0026BDD0(cOmWeapon *pWeapon);
+    void func_0026BEF0(int a, int b);
+    void func_0026DB00(int a, int b);
+    int func_0026E258();
+    int func_0026E458();
+    int func_0026E588();
+    int func_0026E6B0();
+    int func_0026E7D8();
+    int func_0026EA50();
+    void func_0026EB00();
+    void func_0026EB20();
+    void func_0026EC60();
+    void func_0026ECD0(int a);
+    void func_0026EE40(int a, int b);
+    int func_0026EF60();
+    int func_0026F120();
+    int func_0026F1D8();
+    int func_0026F308();
+    int func_0026F328();
+    void func_0026F478();
+    void func_00270160(int a, f32 b, f32 c);
+    void func_00270338();
+    void func_002705D8();
+    void func_00270C78();
+    int func_00270D00();
+    int func_00270DB0();
+    void func_00271148();
+    void func_00271298();
+    void func_00271410();
+    void func_002714B0();
+    void func_002714E8();
+    void func_00271518(cVec *pOut);
+    void func_002717D0();
+    void func_00271810();
+    int func_00271EB0();
+    int func_00272588();
+    int func_00272688();
+    void func_002726F8();
+    void func_00272DD8();
+    void func_00273230();
+    void func_00273630();
+    void func_00273748();
+    int func_00273960(f32 a);
+    int func_00273C38();
+    void func_00273D30();
+    int func_00273EB8();
+    int func_00273EE0();
+    void func_00273F08();
+    void func_00273F98();
+    int func_00274018();
+    int func_002740D8();
+    int func_00274150();
+    void func_00274238(bool a);
+    void func_002744E0();
+    void func_00274D18();
+    int func_00274E98();
+    int func_00274F50();
+    void func_00274FE8();
+    void func_002751F0();
+    void func_00275668();
+    int func_00275888(f32 a);
+    int func_00275D68();
+    void func_00275DA8();
+    int func_00276468();
+    void func_00276478();
+
+    cDamageGive *field_0x670;     /* 0x670 */
+    int field_0x674;              /* 0x674 */
+    cDamageGive *field_0x678;     /* 0x678 */
+    int field_0x67c;              /* 0x67C */
+    cDamageGive *field_0x680;     /* 0x680 */
+    int field_0x684;              /* 0x684 */
+    cDamageGive *field_0x688;     /* 0x688 */
+    int field_0x68c;              /* 0x68C */
+    cDamageGive *field_0x690;     /* 0x690 */
+    int field_0x694;              /* 0x694 */
+    cDamageTake *m_pDamageTake;   /* 0x698 */
+    int field_0x69c[5];           /* 0x69C */
+    u8 field_0x6b0[0x4];          /* 0x6B0 */
+    cGameObj *field_0x6b4;        /* 0x6B4 */
+    u8 field_0x6b8[0x8];          /* 0x6B8 */
+    cVec field_0x6c0;             /* 0x6C0 */
+    cVec field_0x6d0;             /* 0x6D0 */
+    f32 field_0x6e0;              /* 0x6E0 */
+    cOm60 *field_0x6e4[2];        /* 0x6E4 */
+    cOmWeapon *field_0x6ec;       /* 0x6EC */
+    cOmBase *field_0x6f0;         /* 0x6F0 */
+    cOmWeapon *field_0x6f4;       /* 0x6F4 */
+    cOmBase *field_0x6f8;         /* 0x6F8 */
+    cOmBase *field_0x6fc;         /* 0x6FC */
+    cOmWeapon *field_0x700;       /* 0x700 */
+    cOmWeapon *field_0x704;       /* 0x704 */
+    cOmBase *field_0x708;         /* 0x708 */
+    cOmBase *field_0x70c;         /* 0x70C */
+    cOmWeapon *field_0x710[8];    /* 0x710 */
+    cOmBase *field_0x730;         /* 0x730 */
+    cOmBase *field_0x734;         /* 0x734 */
+    cOmWeapon *field_0x738;       /* 0x738 */
+    cObj *field_0x73c;            /* 0x73C */
+    cObj *field_0x740;            /* 0x740 */
+    cObj *field_0x744;            /* 0x744 */
+    cObj *field_0x748;            /* 0x748 */
+    cObj *field_0x74c;            /* 0x74C */
+    cObj *field_0x750;            /* 0x750 */
+    cObj *field_0x754;            /* 0x754 */
+    int field_0x758;              /* 0x758 */
+    f32 field_0x75c;              /* 0x75C */
+    f32 field_0x760;              /* 0x760 */
+    f32 field_0x764;              /* 0x764 */
+    f32 field_0x768;              /* 0x768 */
+    f32 field_0x76c;              /* 0x76C */
+    f32 field_0x770;              /* 0x770 */
+    u8 field_0x774[0xC];          /* 0x774 */
+    GP_KAGE_WORK m_KageWork[2];   /* 0x780 */
+    SET_EM_DATA m_Set;            /* 0x1620 */
+    cVec field_0x1660;            /* 0x1660 */
+    f32 field_0x1670;             /* 0x1670 */
+    u8 field_0x1674[0xC];         /* 0x1674 */
+    cVec field_0x1680;            /* 0x1680 */
+    cVec field_0x1690;            /* 0x1690 */
+    cVec field_0x16a0;            /* 0x16A0 */
+    cVec field_0x16b0;            /* 0x16B0 */
+    f32 field_0x16c0;             /* 0x16C0 */
+    EM00_GOTO_TYPE field_0x16c4;  /* 0x16C4 */
+    f32 field_0x16c8;             /* 0x16C8 */
+    f32 field_0x16cc;             /* 0x16CC */
+    u32 m_Flag;                   /* 0x16D0 */
+    u32 m_Flag2;                  /* 0x16D4 */
+    u32 field_0x16d8;             /* 0x16D8 */
+    int field_0x16dc;             /* 0x16DC */
+    int field_0x16e0;             /* 0x16E0 */
+    f32 field_0x16e4;             /* 0x16E4 */
+    int field_0x16e8;             /* 0x16E8 */
+    int field_0x16ec;             /* 0x16EC */
+    f32 field_0x16f0;             /* 0x16F0 */
+    f32 field_0x16f4;             /* 0x16F4 */
+    int field_0x16f8;             /* 0x16F8 */
+    f32 field_0x16fc;             /* 0x16FC */
+    u8 field_0x1700;              /* 0x1700 */
+    u8 field_0x1701[0x3];         /* 0x1701 */
+    f32 field_0x1704;             /* 0x1704 */
+    f32 field_0x1708;             /* 0x1708 */
+    f32 field_0x170c;             /* 0x170C */
+    f32 field_0x1710;             /* 0x1710 */
+    f32 field_0x1714;             /* 0x1714 */
+    f32 field_0x1718;             /* 0x1718 */
+    f32 field_0x171c;             /* 0x171C */
+    f32 field_0x1720;             /* 0x1720 */
+    f32 field_0x1724;             /* 0x1724 */
+    f32 field_0x1728;             /* 0x1728 */
+    f32 field_0x172c;             /* 0x172C */
+    f32 field_0x1730;             /* 0x1730 */
+    f32 field_0x1734;             /* 0x1734 */
+    f32 field_0x1738;             /* 0x1738 */
+    f32 field_0x173c;             /* 0x173C */
+    f32 field_0x1740;             /* 0x1740 */
+    f32 field_0x1744;             /* 0x1744 */
+    f32 field_0x1748;             /* 0x1748 */
+    f32 field_0x174c;             /* 0x174C */
+    f32 field_0x1750;             /* 0x1750 */
+    f32 field_0x1754;             /* 0x1754 */
+    f32 field_0x1758;             /* 0x1758 */
+    f32 field_0x175c;             /* 0x175C */
+    f32 field_0x1760;             /* 0x1760 */
+    f32 field_0x1764;             /* 0x1764 */
+    f32 field_0x1768;             /* 0x1768 */
+    f32 field_0x176c;             /* 0x176C */
+    f32 field_0x1770;             /* 0x1770 */
+    MESH *field_0x1774;           /* 0x1774 */
+    MESH *field_0x1778;           /* 0x1778 */
+    MESH *field_0x177c;           /* 0x177C */
+    MESH *field_0x1780;           /* 0x1780 */
+    MESH *field_0x1784;           /* 0x1784 */
+    MESH *field_0x1788;           /* 0x1788 */
+    MESH *field_0x178c;           /* 0x178C */
+    MESH *field_0x1790;           /* 0x1790 */
+    MESH *field_0x1794;           /* 0x1794 */
+    MESH *field_0x1798;           /* 0x1798 */
+    MESH *field_0x179c;           /* 0x179C */
+    cGameObj *field_0x17a0;       /* 0x17A0 */
+    int field_0x17a4;             /* 0x17A4 */
+    int field_0x17a8;             /* 0x17A8 */
+    int field_0x17ac;             /* 0x17AC */
+    u8 field_0x17b0;              /* 0x17B0 */
+    u8 field_0x17b1;              /* 0x17B1 */
+    u8 field_0x17b2[0x2];         /* 0x17B2 */
+    int field_0x17b4;             /* 0x17B4 */
+    u8 field_0x17b8;              /* 0x17B8 */
+    u8 field_0x17b9;              /* 0x17B9 */
+    u8 field_0x17ba;              /* 0x17BA */
+    u8 field_0x17bb;              /* 0x17BB */
+    u8 field_0x17bc;              /* 0x17BC */
+    u8 field_0x17bd;              /* 0x17BD */
+    u8 field_0x17be;              /* 0x17BE */
+    u8 field_0x17bf;              /* 0x17BF */
+    u8 field_0x17c0;              /* 0x17C0 */
+    u8 field_0x17c1;              /* 0x17C1 */
+    u8 field_0x17c2;              /* 0x17C2 */
+    u8 field_0x17c3;              /* 0x17C3 */
+    int field_0x17c4;             /* 0x17C4 */
+    s16 field_0x17c8;             /* 0x17C8 */
+    s16 field_0x17ca;             /* 0x17CA */
+    f32 field_0x17cc;             /* 0x17CC */
+    u32 field_0x17d0;             /* 0x17D0 */
+    f32 field_0x17d4;             /* 0x17D4 */
+    u8 field_0x17d8[0x8];         /* 0x17D8 */
+    CLOTH_INFO m_Cloth;           /* 0x17E0 */
+    PEN_INFO *m_pPen;             /* 0x1860 */
+    u8 field_0x1864;              /* 0x1864 */
+    s8 field_0x1865;              /* 0x1865 */
+    u8 field_0x1866;              /* 0x1866 */
+    u8 field_0x1867;              /* 0x1867 */
+    u8 field_0x1868;              /* 0x1868 */
+    s8 field_0x1869;              /* 0x1869 */
+    s8 field_0x186a;              /* 0x186A */
+    u8 field_0x186b;              /* 0x186B */
+    s8 field_0x186c;              /* 0x186C */
+    u8 field_0x186d[0x3];         /* 0x186D */
+    int field_0x1870;             /* 0x1870 */
+    int field_0x1874;             /* 0x1874 */
+    int field_0x1878;             /* 0x1878 */
+    int field_0x187c;             /* 0x187C */
+    s16 field_0x1880;             /* 0x1880 */
+    u8 field_0x1882[0x2];         /* 0x1882 */
+    int field_0x1884;             /* 0x1884 */
+    int field_0x1888;             /* 0x1888 */
+    int field_0x188c;             /* 0x188C */
+    int field_0x1890;             /* 0x1890 */
+    s16 field_0x1894;             /* 0x1894 */
+    u8 field_0x1896[0xA];         /* 0x1896 */
+    cVec field_0x18a0[4][2];      /* 0x18A0 */
+    f32 field_0x1920[8];          /* 0x1920 */
+    f32 field_0x1940;             /* 0x1940 */
+    u8 field_0x1944[0xC];         /* 0x1944 */
+    cVec field_0x1950;            /* 0x1950 */
+    f32 field_0x1960;             /* 0x1960 */
+    cEm12 *field_0x1964;          /* 0x1964 */
+    cObj *field_0x1968;           /* 0x1968 */
+    cEm53 *field_0x196c;          /* 0x196C */
+    cEm57 *field_0x1970;          /* 0x1970 */
+    cObj *field_0x1974;           /* 0x1974 */
+    u8 field_0x1978[0x8];         /* 0x1978 */
     /* size 0x1980 */
 };
 

@@ -3,7 +3,9 @@
 
 /* ---- constructor and destructor ---- */
 
-INCLUDE_ASM(__5cEm00);
+cEm00::cEm00() {
+    m_pClassName = "cEm00";
+}
 
 INCLUDE_ASM(_$_5cEm00);
 
@@ -757,7 +759,9 @@ INCLUDE_ASM(func_00271810);
 
 INCLUDE_ASM(func_00271EB0);
 
-INCLUDE_ASM(StartAction__5cEm00);
+void cEm00::StartAction() {
+    m_Flag |= FLAG_START_ACTION;
+}
 
 INCLUDE_ASM(func_00272588);
 
@@ -773,7 +777,18 @@ INCLUDE_ASM(func_00273630);
 
 INCLUDE_ASM(CkDevilEvent__5cEm00);
 
-INCLUDE_ASM(setSitChair__5cEm00RC4cVecf);
+void cEm00::setSitChair(const cVec &pos, f32 ang) {
+    m_Flag &= ~FLAG_START_ACTION;
+    field_0x16ec = 0;
+    m_PosOld = pos;
+    *m_pPos = m_PosOld;
+    m_Rot.y = ang;
+    m_Set.field_0x30 = 5;
+    m_Rno0 = 0;
+    m_Rno1 = 1;
+    m_Rno2 = 0;
+    m_Rno3 = 0;
+}
 
 INCLUDE_ASM(func_002736F8);
 
@@ -783,7 +798,9 @@ INCLUDE_ASM(func_00273960);
 
 INCLUDE_ASM(func_00273C38);
 
-INCLUDE_ASM(setAlphaMode__5cEm00b);
+void cEm00::setAlphaMode(bool on) {
+    field_0x1868 = on;
+}
 
 INCLUDE_ASM(func_00273D30);
 
@@ -799,13 +816,23 @@ INCLUDE_ASM(func_00274018);
 
 INCLUDE_ASM(func_002740D8);
 
-INCLUDE_ASM(setNoLost__5cEm00);
+void cEm00::setNoLost() {
+    m_Flag2 |= FLAG2_NO_LOST;
+}
 
 INCLUDE_ASM(func_00274150);
 
 INCLUDE_ASM(func_00274238);
 
-INCLUDE_ASM(isClothWind__5cEm00);
+bool cEm00::isClothWind() {
+    if (!isKind(OBJ_ID_EM11)) {
+        return false;
+    }
+    if (m_Flag2 & FLAG2_CLOTH_WIND) {
+        return true;
+    }
+    return false;
+}
 
 /* ---- sounds, collision, position; what events set ---- */
 
