@@ -1,7 +1,9 @@
-/* Initialize__5cOl12: 99.65% (286 of 287), [code]: the last test of the inner loop is `slt` in the game, here `sltu`. Also for cOl13 (same code).
-   The test is `j < m_PartsNum` with a sign, but written like that the compiler uses it again for the range check of the first getParts and one `slt` is gone (286 instructions);
-   `(u32)` only shows the place. Excluded with the same result: `m_PartsNum > j`, `!(j >= m_PartsNum)`, a `break` in the body, s16 or int getter, s64 casts, the test through toFlag or an inline function with references.
-   Next: a type or a function for the number that keeps the two tests apart; whether the first bound (now with toFlag) and this one are one inline function, the same as in breakGroup (getGroupEnd). */
+/* Initialize__5cOl12, also for cOl13 (same code): with the one-byte bool still one instruction off. The last test of the inner loop is `slt` in the game;
+   here `sltu`, and `(u32)` only shows the place. Written as `j < m_PartsNum` the compiler uses the result again for the range check of the first getParts: one `slt` is gone (286 of 287).
+   The first test is a `bool` function (isBefore stands for it). Excluded with the one-byte bool: both tests plain (301), getGroupEnd(i) (286, 81%), a function for both ends of the group (293),
+   both tests through isBefore (294), one bool function for both tests (289). Before that: `m_PartsNum > j`, `!(j >= m_PartsNum)`, `break` in the body, s16 or int getter, s64 casts.
+   cOm07::Initialize has the same pair of `slt` behind a plain first test: solve it there. */
+static inline bool isBefore(int no, int end) { return no < end; }
 int cOl12::Initialize() {
     cOmBase::Initialize();
 
@@ -40,11 +42,10 @@ int cOl12::Initialize() {
     setMeshDispFromLayer(GROUP_BOARD | LAYER_PIECES, false);
     calcParts();
     for (int i = GROUP_POST_0_PIECES; i < GROUP_NUM; i++) {
-        for (int j = PartsGroup[i][0]; toFlag(j < PartsGroup[i][0] + PartsGroup[i][1]) && j < (u32)m_PartsNum; j++) {
+        for (int j = PartsGroup[i][0]; isBefore(j, PartsGroup[i][0] + PartsGroup[i][1]) && j < (u32)m_PartsNum; j++) {
             bitOn(getParts(j)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
             bitOn(getParts(j)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
         }
     }
     return 1;
 }
-
