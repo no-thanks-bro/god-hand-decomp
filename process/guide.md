@@ -4,7 +4,7 @@ How to do one function and one file here. "(open)" = not proven for this game ye
 
 ## The game's build
 
-- One main program and 81 loadable modules (`Event`, `McPort`, 79 rooms `r000` to `r806`), C++, SN GCC 2.95.3, `-O2 -G0 -fno-exceptions` (`config/compiler.json`, `docs/compiler.md`).
+- One main program and 81 loadable modules (`Event`, `McPort`, 79 rooms `r000` to `r806`), C++, SN GCC 2.95.3, `-O2 -G0 -fno-exceptions`, the main program also `-g` (`config/compiler.json`, `docs/compiler.md`).
   Name mangling of GCC 2.9x, rtti on, no gp-relative access. Level and flags of single files: (open); when nothing fits in a whole file, try `try.py --flags "-O1 ..."`.
 - Types: `bool` is 4 bytes, `long` 8, `long long` 16; `float` constants need the `f`. Virtual tables: entries of 8 bytes {delta, index, function}, entry 0 is the type function.
 - **Names**: only about 16% of the functions of the main program have one (virtual functions, those that a module uses, ...). Static functions and those that nothing refers to by name

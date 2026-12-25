@@ -35,10 +35,13 @@ The function that tells the forms apart, 0x10f8 of `r100` (matches as it stands;
             Sce()->m_Cur->sleep(1);
         }
     }
-- **Padding in front of `sqrt.s` and `div.s`: open, touches several hundred functions.** The game has `nop; nop` in front of 147 of 155 `sqrt.s` and 623 of 967 `div.s` (62 have one, 278 none), in all units. Our build writes none after a call:
-  `jal; (slot); mov.s $f12,$f0; sqrt.s` is `...; mov.s; nop; nop; sqrt.s` in the game.
-  - It comes from the assembler (`Ps2EeAs`, `-Wdivbug-on` says why): it pads a division nearer than two instructions behind a label or a conditional branch, not behind `jal`, `jalr`, `j`.
-    In the game no division stands within two instructions of such a place without padding, but most padded ones have no branch or label near.
-  - It compares with the address of the last branch even when that is in another section: some functions get the two `nop` by chance, depending on the function before them in the file. A match of such a function alone proves nothing.
-  - Not it: the templates of `cc1plus` 1.36 (no `nop`), `-g`, `-g1`, `-gstabs` (tried on three functions: no label in front of `sqrt.s`).
-  - Next ideas: other builds of the assembler; labels for each statement in the compiler's output; the addresses of the last branch when all functions stand in one section.
+- **Padding in front of `sqrt.s` and `div.s`: solved, it is `-g`** (main only; `docs/compiler.md`, "Debug information"). `main` in `config/compiler.json`; `tools/cc.py` adds it for `src/` without `src/modules/` and for scratch files compared with main.
+  - Two `nop` = the division is the first instruction of a source line, one = the second, none = deeper in the line (one `nop` behind `mtc1` can be the one that `mtc1` needs). Neighbours in different lines after scheduling count too.
+  - A missing or extra pair is now a matter of the source: a local of its own, or an inline function around the division. `m_BoundRadius = sqrtf(capVu0LengthSq(v))` has no padding; with `inline f32 Sqrt(f32 x) { return sqrtf(x); }` 0x2ba878 matches.
+    So `updateBoundRadius` in `cCollisionUnit.h` (`Line`, `Box`, `Rectbox`) needs such a function: for the owner of that header.
+  - `--flags` of `try.py` and `bakeoff.py` replaces everything: write `-g` there for main.
+  - **Open: 101 of 155 `sqrt.s` have no test for a negative number behind them** (`c.eq.s $fN, $fN; bc1t; jal sqrtf`), 54 have it; both kinds stand in the same files (`cEm00` 13 and 3), so it is no option (`-ffast-math` takes the test away for a whole file).
+    All 101 have at least two `nop`; of the 54, 5 have none. Tried on `capVu0Acos` (0x1f8140): an inline function with only `sqrt.s` as `asm volatile` gives everything but the two `nop` (86.7%): the compiler writes no label in front of an `asm`.
+    Not tried: what makes the compiler write a line in front of it. Not proven that it is assembly at all.
+  - Open: 0x2ac5b0 (`cIDBase`) matches but for the pair (95%): the division must come from another line than the call of `ESHermite`; three locals and one inline function did not do it.
+  - Open: was the sound code compiled without `-g`? 16 divisions, none padded; its 20 matching functions are the same with both.

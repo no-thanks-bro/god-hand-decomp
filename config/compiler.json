@@ -1,5 +1,6 @@
 {
   "default": "ee-gcc2.95.3-136",
+  "main": "-g",
   "by_ext": {
     ".s": "selftest",
     ".c": "ee-gcc2.95.3-136-c"

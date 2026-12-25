@@ -25,6 +25,8 @@ config/compiler.json:
      tested   false = written from memory, no such compiler has run here yet }}
   units     {"src/x.cpp": {"profile": id, "cflags": replaces, "add": appended,
              "images": {"r000": "-DROOM=0", "r100": "-DROOM=0x100"}}}   (appended for that image)
+  main      flags of all files of the main program, before "add": the game compiled it with -g, the modules without (docs/compiler.md).
+            A file belongs to it when it is compiled for the image main, without --image when it is in src/ and not in src/modules/
   -O level of a file in src/: "opt" {module: level} for the module it is compiled for (--image), or when the
   module is a directory or the name in its path,
   else the column opt of config/units.csv (units of main), else what cflags says. "cflags" of a unit replaces all.
@@ -104,7 +106,9 @@ def settings(src, profile=None, flags=None, image=None, add=""):
     images = unit.get("images", {})
     if images and image is None:
         image = next(iter(images))
-    more = " ".join(x for x in (unit.get("add", ""), images.get(image, ""), add) if x)
+    main = image == "main" if image else bool(re.match(r"src/(?!modules/)", rel(src)))
+    main = cfg.get("main", "") if main and flags is None and re.match(r"\.(c|cc|cpp)$", os.path.splitext(src)[1]) else ""
+    more = " ".join(x for x in (main, unit.get("add", ""), images.get(image, ""), add) if x)
     cflags = flags if flags is not None else unit.get("cflags", prof.get("cflags", ""))
     if flags is None and "cflags" not in unit and rel(src).startswith("src/"):
         parts = os.path.splitext(rel(src))[0].split("/")

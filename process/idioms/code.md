@@ -81,6 +81,6 @@ Conditional moves: flow.md. Constants in and out of loops: loops.md. Packets and
 
 ## Division
 
-- `nop; nop` in front of `div.s`, `sqrt.s`, `div` in the middle of a block -> a statement begins there: `x = a * PI; x /= 127.0f;`. (Only with line numbers; open for this game.)
+- `nop; nop` in front of `div.s`, `sqrt.s`, `div` in the middle of a block -> a statement begins there: `x = a * PI; x /= 127.0f;`. One `nop`: the division is the second instruction of its line. None, but the game has them: a local or an inline function of its own is missing. Main only (`-g`).
 - `beql x,zero; break 7` without a `div` -> the division was worked out: `n = 2560 / (w * 64)` with `w` just set.
 - Order of the test against the load: order.md.

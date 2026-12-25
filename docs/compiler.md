@@ -1,6 +1,6 @@
 # The compiler
 
-The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions`**. `tools/get_compilers.sh` fetches it,
+The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions`**, the main program also with `-g`. `tools/get_compilers.sh` fetches it,
 `config/compiler.json` holds the settings.
 
 ## The build
@@ -47,6 +47,37 @@ The same functions with build 1.36:
 - `-fno-exceptions`: with exceptions, a function with a local object that has a destructor leaves an entry in `.gcc_except_table`. In the main program and all 81 modules only functions
   of the runtime library have one.
 - `-fstrict-aliasing` makes the two functions of the next section worse (74% to 59%). `-fno-strict-aliasing` changes nothing in any sample: it is off by itself.
+
+## Debug information: the main program has it, the modules do not
+
+The information itself was taken out of the disc's files, but `-g` leaves two traces in the code:
+
+1. **`nop` in front of a division.** With `-g` the compiler writes a label in front of the first instruction of every source line. The assembler keeps `div.s` and `sqrt.s` two instructions away
+   from every label and conditional branch, since a label can be the target of one. So a division that begins a line gets `nop; nop`, one that is the second instruction of a line gets one `nop`, one
+   further inside gets none. `v->x /= l; v->y /= l; v->z /= l;` in three lines has the padding three times; `m->a * (r / 255.0f) * (g / 255.0f)` has none.
+2. **Inline functions and virtual tables** stand in `.text` and `.rodata` of their file. Without `-g` each one gets a section of its own, `.gnu.linkonce.*`.
+
+| | main program | modules |
+| --- | --- | --- |
+| `div.s` / `sqrt.s` with one or more `nop` in front | 839 of 1121 | 11 of 54 |
+| of these, two or more `nop` and no real label or branch within two instructions | 677, in 104 of the 149 files that divide | 0 (8 are next to one, 3 have the `nop` that `mtc1` needs) |
+| `sqrt.s` right behind the delay slot of a call, without padding | none | 4 (0x107c of `r305`, 0x66f8 of `r501`, ...) |
+| inline functions | among the others in `.text` | behind the runtime library, each one once |
+
+No division of the main program stands within two instructions of a visible label or branch without padding, so nothing in the game speaks against it. With the same source:
+
+| function | instructions | without `-g` | with `-g` |
+| --- | --- | --- | --- |
+| 0x1efd70 (three padded divisions) | 61 | 90.2% | **match** |
+| 0x2b3190 (one padded, one not) | 26 | 92.3% | **match** |
+| 0x2ba878 (`sqrtf` in an inline function) | 21 | 90.5% | **match** |
+| 0x2a9c98, 0x2b2f38 | 11, 11 | match | match |
+
+`-g1` writes no labels for lines and gives none of the padding. `-g`, `-g3`, `-gstabs` and `-gstabs+` give the same code in a test with four divisions. The 133 functions that matched before still do. The setting is `main` in `config/compiler.json`.
+
+What it means for the source: where a line begins changes the code. A division gets its padding when it is a statement, or comes from an inline function, on a line of its own.
+
+Not decided: the sound code (0x372c80 on) has 16 divisions and none is padded. All of them can stand inside a longer expression, so this does not prove that it was compiled without `-g`.
 
 ## Files with another level
 
