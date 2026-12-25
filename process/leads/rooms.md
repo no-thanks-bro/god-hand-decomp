@@ -94,12 +94,11 @@ r04e, r400, r023, r202, r401, r704 match complete with stand-ins; r801 lacks one
 - `cOmSub.h` (doors, shutters, sinking floors; 0x160 bytes, inline constructor), `cScrArray.h` (`scrArray.SearchScroll("name")`), `cGame.h` (`Game`) are there. `classflow.py` gives `cOmSub` 0x170: r105 has a member behind it.
 - `cScenario::setCam` returns `int`: the register of the next `sleep` shows it (r805). `cRoomSave::getFree` returns `int &` (r402 compares with a sign).
 - A block of flags of `Sys` in one place (r406): the base register is the word that the source touches first, here `m_Flag5e4` before `m_StopFlag`.
-- r303, r203, r800, r406, r407 are whole; r500 lacks `QuoitsEventHuman`, `QuoitsEventEnemy` (`process/parked/r500/`). r506, r302, r503 are whole too. Next: r408, r007.
+- r303, r203, r800, r406, r407 are whole; r500 lacks `QuoitsEventHuman`, `QuoitsEventEnemy` (`process/parked/r500/`). r506, r302, r503, r408, r007 are whole too.
 - `cOmSub` is 0x160 bytes: in r800 it is the last local, the saved registers follow at once. `cOmSub::addChild` (inline, our name): the loop over `m_pChild`. No room so far says more about the size of `cScrArray`.
 - New, only with what the rooms use: `pl00.h` (`(pl00 *)Getplayer()`; whether `Getplayer` itself returns `pl00 *` is open), `cOl0c.h`, `Cloth.h` (0x1030 bytes, at 0x1AE0 of `cOl0c`). Their files own them: replace them there.
 - r203: the task that waits is in no class; `MoveFlag` stands in a namespace without a name. A lower limit of a float that goes on as an argument: `f32 power = wind < 0.0f ? 0.0f : wind;`, not an `if` (a `mov.s` is missing with it).
 - A room's pointer that gets the result of a call: `cOmDoor2 *door = ...SearchOM(...); Room()->m_pDoor0 = door;`; without the local the address of the pointer is loaded before the call (r302).
 - A wait whose test is not copied in front of the loop: `do { if (done) break; Sce()->sleep(1); } while (1);` (r302). Two `cEmWrap` that share a place on the stack stand in blocks of their own.
-- r007 (read, not begun): `pRoom` holds a `Poker` (0 to 0x305F, base `PokerId`; bit 0 of the 64-bit flags at 0x3020: the game is over) and a `BlackJack` at 0x3060 (base `BlackJackId`), 0x48A0 bytes; the player's place in `R007Init` chooses
-  the table (`Poker::ePokerType`, `BlackJack::eBlackJackType`, 0 to 3), one task for each game. Both tasks set 8 bits of `Sys` at 0x5E0 and 0x5D8 with `bitOn`, fade in, play, fade out, clear the bits and jump to the same room. Needs `Poker.h` and `BlackJack.h`.
-- r408 (read, not begun): `checkEvent` and `checkEventEmSet` share the table `{1, 2, 3, 4}` (`int`) in `.data`; the bridge is a `cOmSub` on the stack as in r800; `cOmDoor2` "dor1". Needs `cEma2.h` (`gotoSwitch(const cVec &)`, `int ckKiss()`), `cCockGetPoint` at 0x15C0 of `cCockpit`.
+- r007 is whole: a task sets its bits of `m_StopFlag2` first, `m_StopFlag[0]` last, and takes the pointer to its game after that; at the end `m_FrameRate` comes before the bits. `Poker.h` and `BlackJack.h` hold only what the room uses; their files own them.
+- r408 is whole: a block-local `cEmWrap` for each enemy; `cEma2.h` and `cCockGetPoint.h` hold only what is known.

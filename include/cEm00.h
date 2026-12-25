@@ -40,6 +40,7 @@ public:
     virtual int isDeadHit();
     void offSunglass(bool a);
     void setEm65Separate();
+    void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
     void setR302Switch(); /* he goes to the switch of the gates in the room r302 */
     int ckBananaDance();
     bool isClothWind(); /* GUESS: the name; for the kind OBJ_ID_EM11 only: cEm12 blows its cloth up */

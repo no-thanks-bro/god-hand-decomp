@@ -43,6 +43,8 @@ public:
     void sleep(u16 frames) { m_Task.m_pTask->sleep(frames); }
     void exit() { m_Task.m_pTask->exit(); }
 
+    cVec getPos() const { return m_Pos; } /* GUESS: the name */
+
     void startSoftEvent(eSoftEventType type);
     void endSoftEvent();
     int isEventStartOk();
@@ -76,9 +78,11 @@ public:
     void setOmBreak(const char *name);
     void setOmBreak(u64 name);
 
-    cVec field_0x00;        /* 0x000 */
-    f32 field_0x10;         /* 0x010 */
-    u8 field_0x14[0x8];     /* 0x014 */
+    cVec m_Pos;             /* 0x000 GUESS: where the player came into the room; r007 begins the room there again */
+    f32 m_AngY;             /* 0x010 */
+    u16 field_0x14;         /* 0x014 */
+    u16 m_Room;             /* 0x016 the number of the room */
+    u8 field_0x18[0x4];     /* 0x018 */
     cSceTaskManager m_Task; /* 0x01C */
     int field_0x54[16][2];  /* 0x054 two for each task, 0 when it starts */
     void *field_0xd4;       /* 0x0D4 the functions of the room */
