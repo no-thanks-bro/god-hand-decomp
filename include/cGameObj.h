@@ -46,6 +46,14 @@ public:
         m_HpMax = hp;
         m_Hp = hp;
     }
+    /* GUESS: the name; the game only shows its code */
+    void setHp(int hp) {
+        if (hp >= m_HpMax) {
+            m_Hp = m_HpMax;
+        } else {
+            m_Hp = hp;
+        }
+    }
 
     int field_0x4d0;      /* 0x4D0 */
     u8 field_0x4d4[0x1C]; /* 0x4D4 */

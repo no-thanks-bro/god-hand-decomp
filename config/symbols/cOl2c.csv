@@ -1,0 +1,10 @@
+image,addr,name,from
+main,0x180cd8,updateMesh__5cOl2c,ours
+main,0x1810a0,moveShake__5cOl2c,ours
+main,0x181118,R0_wait__5cOl2c,ours
+main,0x1812b0,R1_wait__5cOl2c,ours
+main,0x1812b8,R0_open__5cOl2c,ours
+main,0x1815a8,R0_end__5cOl2c,ours
+main,0x1815b0,R0_die__5cOl2c,ours
+main,0x3bdaf8,Rno0_func,static
+main,0x3bdb18,Rno1_func,static
