@@ -1,6 +1,6 @@
 # `sqrt.s` without a test: evidence for a helper of the original programmers
 
-**State: proposed, not decided, not in `include/`.** A second agent has to try to refute it first (`CLAUDE.md` 4). Samples: `process/leads/asm_sqrt/samples.cpp`, seven functions, 219 instructions, all match.
+**State: proposed, not decided, not in `include/`.** A second agent could not refute it: `asm_sqrt_review.md`. Samples: `process/leads/asm_sqrt/samples.cpp`, seven functions, 219 instructions, all match.
 
     inline f32 Sq(f32 x) {
         f32 r;
