@@ -1,0 +1,31 @@
+# Assembly in the vector class: the evidence, for the main session to decide
+
+Without these helpers no function that makes, copies, adds or scales a `cVec` can match: 850 of the 5,000 functions of the main program, among them most large ones.
+**Not landed**: `include/vec.h` only declares these members. The full version stands ready in `asm_vec/vu0.h` and `asm_vec/vec.h`; to switch it on, copy both to `include/` (same interface, no source changes).
+
+1. **The game shows it.** The same blocks, never mixed with other instructions, always in the same fixed registers ($vf4, $vf5, $t0), never in a delay slot (main and all modules, `functions` = distinct):
+
+| block | places | functions | member |
+| --- | --- | --- | --- |
+| `sqc2 $vf0, d` | 3,296 | 702 | `cVec()` |
+| `lqc2 $vf4, s; sqc2 $vf4, d` | 2,459 | 523 | `cVec(const cVec &)`, also for a value that is returned or passed |
+| `lqc2 $vf4, d; lqc2 $vf5, s; vadd.xyz; sqc2 $vf4, d` | 569 | 230 | `operator+=` |
+| `lqc2 $vf4, d; mfc1 $t0, f; qmtc2.ni $t0, $vf5; vmulx.xyz; sqc2 $vf4, d` | 510 | 187 | `operator*=` |
+| `lqc2 $vf4, a; lqc2 $vf5, b; vsub.xyz; sqc2 $vf4, d` | 489 | 202 | `operator-` |
+| `vmove.xyzw; vmr32.xyzw x3; sqc2 x4` | 32 | 13 | `cMatrix()`, the unit matrix |
+| `lqc2 x4; sqc2 x4` | 5 | 3 | `cMatrix::operator=` and copy |
+
+2. **C++ cannot give it.** The compiler (build 1.36) has `lqc2`, `sqc2`, `qmtc2` for variables of the `j` class, but no arithmetic of the vector unit (no `vadd`, `vmul`, `vsub`, `vmr32` among its texts).
+   Plain C++, compiled: a copy of an aligned struct is `lq` / `sq`, of a plain one `ldl` / `sdl`; {0, 0, 0, 1} is four `swc1`; the sum is three `add.s`, the product three `mul.s`.
+3. **With the helpers natural C++ matches at once**: `cVec v; v = *pos - m2; v *= s; v += *pos; return v;` is 0x12a578 (37 instructions). Also `cSpline::getPoint` (50) and `setBasePoint` (76), 0x14e818 (42),
+   `MtxInitRotZ`, 0x1574f0, the constructor 0x134430, `cVec::magnitude`. They must be `volatile` (without it the order is wrong), with the target as `"=m"` and the source as `"r"`: 48 forms were compared on 0x12a578.
+4. Open: a second, fresh agent that tries to refute it (`CLAUDE.md` §4).
+
+Rarer blocks, not in the file yet: add a scalar (`vaddx.xyz`, 6 places: `cOmDoor::setObjCollision`, ...), subtract one (0x1bbc08), `vmul.xyz` (0x15c928, 0x24a0b0), minimum and maximum of two vectors (0x133948, a function of its own),
+product of two matrices (9 places: 0x133bc8, ...). The functions `capVu0...` from 0x1f7d48 and `MtxInverse` are whole blocks too.
+
+## How `cVec` is used
+- `v = a - b;` : zeroed temporary, `vsub`, copy to a second temporary, then `if (this != &o)` and three `lwc1` / `swc1`.  `cVec d = a - b;` has no third part.
+- There is no place of `a + b` or `a * s` that writes to a new vector: it is a copy, then `+=` or `*=`.
+- x, y, z copied with `lwc1` / `swc1` and w = 1.0f: `cVec b(a.x, a.y, a.z)`. Tested on `cOl00` and `cOl01` against a copy constructor of that form: the same code.
+- A constructor with `sqc2 $vf0` at offsets of the object: members of type `cVec`.
