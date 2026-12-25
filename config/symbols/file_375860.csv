@@ -6,3 +6,8 @@ main,0x76a790,Sde_system,ours
 main,0x76e510,Sde_str_hed,ours
 main,0x76e590,Sde_str_req,ours
 main,0x76e910,Sde_str_work,ours
+main,0x76b9c0,Sde_iss_req,ours
+main,0x76c8c0,Sde_channel,ours
+main,0x76cf20,Sde_voice,ours
+main,0x76b1c0,Sde_voice_stat,ours
+main,0x76a9c0,Sde_voice_out,ours
