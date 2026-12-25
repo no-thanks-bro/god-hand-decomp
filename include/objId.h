@@ -21,6 +21,7 @@ enum eObjId {
 
     /* enemies */
     OBJ_ID_EM30 = 0x230,
+    OBJ_ID_EM31 = 0x231,
     OBJ_ID_EM32 = 0x232,
     OBJ_ID_EM3F = 0x23F,
     OBJ_ID_EM63 = 0x263,

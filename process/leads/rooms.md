@@ -27,15 +27,10 @@
 - `Cockpit`, `g_Sce` and `g_SaveManager` have their value in `.data`: they point to static objects (0x464080, 0x5feb00, 0x5f3970).
 - `getFree` as `u32 &getFree(u32)` matches, a pointer as return value was not tried. The object made in `R703Init` is a class without members, `new cR703`.
 
-## r6xx (`process/parked/r6xx/r6xx.cpp`, 9 of 12 functions match, one more with the inline copy of `cVec`)
+## r6xx (`src/modules/r6xx.cpp`, `include/r6xx.h`: complete, with r043 and r04f)
 
-What the headers must give, proven by its functions:
-- `g_Sce->sleep(1)` and `->exit()` as inline functions of `cScenario` on the task at 0x20; `cScenario::taskExec(void *func, void *arg, int no)` is the second overload (r703 uses the one with a function reference).
-  A plain `cScenario *g_Sce` is enough here: these functions do not tell the two forms apart.
-- `cEmWrap(u8)` stores only the byte at 0; `cEmWrap` is 8 bytes; `isDead()` and `GetVital()` return `int`.
-- `g_EmManage` + 0x500 is the list of the enemies: node with the next node at 4 and the object at 8 (`cManager<...>` or `cUnit`?). Enemy numbers are 0x200 to 0x2ff (`cObj` + 0x2fe, `u16`), those of the devils 0x2a0 to 0x2ff; `checkDevil` counts an enemy only when `cEmBase` + 0x614 is 1.
-- `cEmManage::DarkWorldCk()`, `cEmBase::checkDeadFlag()`, `cOm4f::isOpen()`, `isActive()` return `int`; `objbaseArray.SearchOM(unsigned long)` takes the name of an object as 8 characters in one number, made by an inline function (loop over at most 8 characters, `char` signed); three copies here.
-- `cSceAtUnit`: `u16` message at 0x5e. `_R600_MESS_HIT`: `u8` enemy number at 0, `u16` message number at 4, `cSceAtUnit` at 8.
+- The rooms r600 to r608 include `r6xx.h` (levers `cOm4f`, waiting for enemies, a message at an enemy). `cOm4f::isOpen`, `isActive` return `bool`. `cEmBase` + 0x614 is 1 for a devil that lives (`checkDevil`); its name is open.
+
 ## The headers of the rooms: what is proven, what is open
 
 - `cRoomSave.h`: layout read from 0x2bebc8 to 0x2bf108; seven saves of 0x1650 bytes at 0x5e9cb8. `cScenario`: `taskExec` returns the number of the task; in 251 of 253 calls its last argument is -1.
@@ -60,7 +55,7 @@ What the headers must give, proven by its functions:
 - Done in `src/modules`: r023, r04e, r202, r400, r401, r403, r704, r801 complete. `ZeroVec` comes from `objId.h`, not from `cCollisionUnit.h`.
 - `include/stl_algobase.h` gives the two functions `lexicographical_compare...` with the game's names (45 modules): `#include <stl_algobase.h>` behind `<new>` in every room whose symbols have them; r400 is complete with it. They are library code (`lib`),
   not counted, but compared like all others. In r001, r400, r406, r507 the tools had taken them for data: corrected.
-- Left with stand-ins: r043, r04f, r6xx (all wait for `getEmNum`, note in `process/parked/r043/r043.cpp`); `KeyStop` is in `pad.h`.
+- `KeyStop` is in `pad.h`.
 - `cOmBase::m_OmFlag` bit 6: r400 clears it on the two drums for a scene and sets it again; with `bitOn`, `bitOff` it matches, meaning open (`eOmFlag`).
 
 ## Headers that r104, r110, r403, r806 wait for (each matches complete with stand-ins: `process/parked/r104/` and so on)

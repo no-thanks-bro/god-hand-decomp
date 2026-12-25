@@ -1,53 +1,20 @@
-/* r04f, whole file: all functions match. Waits for headers: what stands between the two marks are stand-ins, put the #includes of the
-   owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/.
-   Matches complete with -fbyte-bool (process/leads/byte_bool.md). */
 #include <new>
 
-#include "bit.h"
 #include "CasinoWork.h"
 #include "cCockpit.h"
+#include "cCollisionScroll.h"
 #include "cCoreSave.h"
-#include "cGameObj.h"
-#include "cHeap.h"
-#include "cObj.h"
+#include "cDataManager.h"
+#include "cEmBase.h"
+#include "cEmManage.h"
+#include "classFADE.h"
 #include "ColiseumBattle.h"
 #include "cPlBase.h"
 #include "cScenario.h"
-#include "Sys.h"
+#include "memory.h"
+#include "pad.h"
+#include "setScrollFlagScrollLayer.h"
 #include "types.h"
-
-/* stand-ins: begin */
-class cCollisionScroll { public: void SetLayerCollEnable(u8 layer, bool on); u8 f[0x40]; };
-extern cCollisionScroll g_CollScr;
-class cDataManager { public: int loadWait(eObjId id, cHeap &heap, bool a); u8 f[0x40]; };
-extern cDataManager g_DataManager;
-extern cHeap RoomHeap;
-class cEmBase : public cObj { public: bool checkDeadFlag(); };
-class cEm00 : public cEmBase { public: void setEm65Separate(); };
-struct EM_NODE { int field_0x00; EM_NODE *m_pNext; cEmBase *m_pEm; };
-class cEmManage {
-public:
-    cEm00 *GetEm(u8 no);
-    u8 field_0x000[0x500];
-    EM_NODE *m_pList;
-    u8 field_0x504[0xB1];
-    u8 field_0x5b5;
-};
-extern cEmManage g_EmManage;
-class classFADE {
-public:
-    void start(u32 a, u32 frames, u32 b, u32 color, u32 c, u32 d);
-    u8 field_0x00[0x28];
-};
-extern classFADE Fade;
-void KeyStop();
-void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
-void displayScrollLayer(u32 layer, bool on);
-/* stand-ins: end */
-
-enum {
-    CORE_FLAG_COLISEUM = 0x4000000 /* GUESS: a battle of the arena is on */
-};
 
 /* the arena */
 class cR04f : public ColiseumBattle {
@@ -64,11 +31,11 @@ void R04fInit() {
     Room() = new cR04f;
     getCockpit()->m_MiddleBoss.roomInit();
     getCockpit()->m_BossBar.roomInit();
-    if (CoreSave.m_pSave->m_Flag & CORE_FLAG_COLISEUM) {
+    if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) {
         cR04f *room = Room();
         g_EmManage.field_0x5b5 = 1;
         room->PlCtrlOff(true);
-        g_DataManager.loadWait((eObjId)0x3b3, RoomHeap, true);
+        g_DataManager.loadWait(OBJ_ID_OMB3, RoomHeap, true);
         Sce()->taskExec(R04f_ExecColiseum, -1);
     } else {
         g_CollScr.SetLayerCollEnable(1, false);
@@ -98,11 +65,10 @@ void R04f_ChkSpDie() {
     Sce()->exit();
 }
 
-
 static int getEmNum() {
     int num = 0;
 
-    for (EM_NODE *p = g_EmManage.m_pList; p; p = p->m_pNext) {
+    for (EM_NODE *p = g_EmManage.m_pEmTop; p; p = p->m_pNext) {
         cEmBase *em = p->m_pEm;
         if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
             num++;
