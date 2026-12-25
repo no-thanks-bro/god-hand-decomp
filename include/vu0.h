@@ -54,6 +54,58 @@ inline void vu0ScaleVectorXYZ(f32 (&d)[4], f32 s) {
         : "$8");
 }
 
+/* d += {s, s, s}; w stays */
+inline void vu0AddScalarXYZ(f32 (&d)[4], f32 s) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, %0\n"
+        "mfc1 $8, %1\n"
+        "qmtc2.ni $8, $vf5\n"
+        "vaddx.xyz $vf4, $vf4, $vf5x\n"
+        "sqc2 $vf4, %0"
+        : "=m"(d)
+        : "f"(s)
+        : "$8");
+}
+
+/* d -= {s, s, s}; w stays */
+inline void vu0SubScalarXYZ(f32 (&d)[4], f32 s) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, %0\n"
+        "mfc1 $8, %1\n"
+        "qmtc2.ni $8, $vf5\n"
+        "vsubx.xyz $vf4, $vf4, $vf5x\n"
+        "sqc2 $vf4, %0"
+        : "=m"(d)
+        : "f"(s)
+        : "$8");
+}
+
+/* d = {d.x * s.x, d.y * s.y, d.z * s.z}; w stays */
+inline void vu0MulVectorXYZ(f32 (&d)[4], const f32 *s) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, %0\n"
+        "lqc2 $vf5, 0(%1)\n"
+        "vmul.xyz $vf4, $vf4, $vf5\n"
+        "sqc2 $vf4, %0"
+        : "=m"(d)
+        : "r"(s));
+}
+
+/* d = s. The compiler is not told that d is written: do not read its numbers directly behind it */
+inline void vu0CopyMatrix(f32 (*d)[4], const f32 (*s)[4]) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0(%1)\n"
+        "lqc2 $vf5, 16(%1)\n"
+        "lqc2 $vf6, 32(%1)\n"
+        "lqc2 $vf7, 48(%1)\n"
+        "sqc2 $vf4, 0(%0)\n"
+        "sqc2 $vf5, 16(%0)\n"
+        "sqc2 $vf6, 32(%0)\n"
+        "sqc2 $vf7, 48(%0)"
+        :
+        : "r"(d), "r"(s));
+}
+
 /* the rows {1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1} */
 inline void vu0UnitMatrix(f32 (*d)[4]) {
     __asm__ __volatile__(

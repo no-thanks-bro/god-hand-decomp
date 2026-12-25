@@ -28,7 +28,8 @@ inline function; everything around them is C++.
 
 - [include/vu0.h](include/vu0.h), operations of the vector class: the compiler has no instructions for arithmetic on the
   PlayStation 2's vector unit. `vu0InitVector`, `vu0CopyVector`, `vu0AddVectorXYZ`, `vu0SubVectorXYZ`,
-  `vu0ScaleVectorXYZ`, `vu0UnitMatrix`; and in [include/vec.h](include/vec.h) the body of `cVec::operator-`.
+  `vu0ScaleVectorXYZ`, `vu0AddScalarXYZ`, `vu0SubScalarXYZ`, `vu0MulVectorXYZ`, `vu0UnitMatrix`,
+  `vu0CopyMatrix`; and in [include/vec.h](include/vec.h) the body of `cVec::operator-`.
 - [include/fpu.h](include/fpu.h), `fpuSqrt`: the square root as one instruction. The compiler always adds a test for a
   negative number to its own; 101 of the game's 166 square roots have none, some in the same function as one with the test.
 

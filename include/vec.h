@@ -80,6 +80,18 @@ public:
         vu0ScaleVectorXYZ(v, s);
         return *this;
     }
+    cVec &operator+=(f32 s) {
+        vu0AddScalarXYZ(v, s);
+        return *this;
+    }
+    cVec &operator-=(f32 s) {
+        vu0SubScalarXYZ(v, s);
+        return *this;
+    }
+    cVec &operator*=(const cVec &o) {
+        vu0MulVectorXYZ(v, o.v);
+        return *this;
+    }
     cVec &operator*=(const cMatrix &m); /* mtx.h */
     cVec operator+(const cVec &o) const {
         return cVec(*this) += o;
@@ -141,8 +153,14 @@ public:
 
     f32 m[4][4];
 
+    cMatrix() {}
+    cMatrix(const cMatrix &o) { vu0CopyMatrix(m, o.m); }
+
     void setUnit() { vu0UnitMatrix(m); }
-    cMatrix &operator=(const cMatrix &o);
+    cMatrix &operator=(const cMatrix &o) {
+        vu0CopyMatrix(m, o.m);
+        return *this;
+    }
 
     cVec &row(int no) { return *(cVec *)m[no]; }
     const cVec &row(int no) const { return *(const cVec *)m[no]; }

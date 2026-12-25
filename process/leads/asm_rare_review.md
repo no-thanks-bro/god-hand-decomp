@@ -1,6 +1,9 @@
 # Review of the rare vector operations: may they become inline helpers?
 
-Made to refute them. The main session decides. Nothing in `include/`, `src/` or the checks was changed. The proposed text is `asm_rare/vu0.h` and `asm_rare/vec.h`; the samples beside it were compiled with exactly that text.
+**Decided on 25 December 2026:** 1, 2, 3 and 4 are live in `include/vu0.h` and `include/vec.h` (`v += s`, `v -= s`, `v *= w`, copy and `=` of `cMatrix`). For 2 and 3 one matching function is enough, because the compiler has no such
+instruction at all. **5 waits**: an inline product of two matrices stays `INCLUDE_ASM`.
+
+Made to refute them. The main session decides. The proposed text is `asm_rare/vu0.h` and `asm_rare/vec.h`; the samples beside it were compiled with exactly that text.
 
 | candidate | places | functions | verdict | compiled |
 | --- | --- | --- | --- | --- |
