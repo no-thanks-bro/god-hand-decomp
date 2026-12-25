@@ -1,5 +1,13 @@
 # Compiler: what the samples showed
 
+- **Open decision: the reloads concern numbers too, not only pointers** (`docs/compiler.md`). 0x1344a0, 0x2f11f0, 0x163840 (five plain numbers besides two bytes; two of them used by one function only) match completely with plain variables and the
+  late-loads copy; the unchanged build needs a reference getter or an object around each number. Sources: `process/parked/compiler/`. For the copy: one cause for everything, natural source. Against it: 0x10f8 of `r100` (below)
+  matches only with the reference form, and an unchanged build does have a matching form for every sample, which the rule for a changed compiler (`CLAUDE.md` 4) must be weighed against. Not refuted yet by a second agent.
+- `X()->` gives the same result with both compilers for all 16 pointer samples, so files written with it need no rewrite whatever is decided.
+- To tell a real case: the store must be `sw`/`sh`/`swc1` to a member. After a byte store, or a store through a plain `int *` / `u64 *`, every build loads again (so the many reloads of `DISPLAY_W` between packets prove nothing).
+- `Esp::init2` (0x2f40c0) misses only the name of a callee (`kill`), its code is right.
+- Not done of the open points: 0x139ff8, 0x153b00 (more numbers); the real causes of the other six misses; the two registers for 0xFF; a second function like 0x10f8. Tried there without effect, with plain pointers and the copy only: a local for `now()`,
+  the sum the other way round, a setter, an inline that returns the sum, an inline with the member or the pointer by reference, two statements.
 - A global pointer that the game loads again after `p->member = x`: `extern T *g_X; inline T *&X() { return g_X; }`, used as `X()->...` everywhere (`docs/compiler.md`, 16 functions, 9 match). `g_X.p->` does the same except in 0x10f8 of `r100`; `operator->`, `volatile` and a getter by value do not.
   Best supported, not proven: a second function like that one (a loop that stores through the pointer) would decide. To test a form use `scratch/`-samples with a macro for the declaration.
 - `if (n >= 0) m_Task[n]....` after `taskExec`: an inline member of `cScenario` that gets the result; without it `this` and the pointer change registers (0x1a6a78, 0x28e7c8).

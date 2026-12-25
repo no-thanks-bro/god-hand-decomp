@@ -56,7 +56,7 @@ moved between) found none. It has no literals and no data. The next file, `objId
 
 C or C++ makes no difference to the code: three functions of the sound code give the same result with both. Its functions with a name (`SdeSystemOutModeSet`, ...) have C names.
 
-## Global pointers: read through a reference
+## Global variables are loaded again after a store: two explanations
 
 Build 1.36 takes it that a store to a member through a pointer cannot change a plain global variable, and keeps the value it has. The game loads its global pointers again after such a store,
 in the main program (`pCamWork`, `g_Sce`, `g_SaveManager`) and in 28 rooms (a pointer of their own). With the unchanged compiler this form gives the game's code:
@@ -76,15 +76,31 @@ in the main program (`pCamWork`, `g_Sce`, `g_SaveManager`) and in 28 rooms (a po
 | `volatile` | 0 |
 
 - No function matches with another form and not with the first one. Only one tells the first two apart: 0x10f8 of `r100`, a loop that stores through the room's pointer. With the member it is 54% alike, whatever the kind of loop.
-  So the first form is the best supported one, not a proven one. No name of the game shows such a function.
+  Of the forms for pointers alone the first is the best supported one. No name of the game shows such a function.
 - `volatile` is excluded by the game too: 0x2c4ef0 tests a member of `g_Sce` and passes three more to a function with one load of the pointer.
 - `operator->` changes the order of instructions in `cScenario::beginKurohukuBattle`. A class with a constructor is excluded for `g_Sce` and `g_SaveManager`: they have their value in `.data`, and no
   initialiser writes them.
 - `CoreSave`, `g_RoomSave`, `objbaseArray` and `scrArray` are something else: objects of a class whose first member is a pointer. Their own member functions get their address.
-- Some global numbers seem to be loaded again in the same way (0x3bd540 in 0x139ff8, 0x586b80 in 0x2fe8a0). No sample has tested them.
+
+**The same happens with plain numbers.** The pointers are not a special case. Three functions of the main program, each compiled with the same source, match completely:
+
+| function | instructions | global numbers in it | build 1.36, plain | build 1.36, each number through a reference or in an object of its own | the copy below, plain |
+| --- | --- | --- | --- | --- | --- |
+| 0x1344a0 | 31 | an `int` (0x460d18), counted down | 71% | match | **match** |
+| 0x2f11f0 | 50 | two `int` (0x61b674, 0x3c3bb4); two bytes (0x61b670, 0x3c3bb0), which prove nothing | 80% | match | **match** |
+| 0x163840 | 261 | two `float` (0x3bd9d0, 0x3bd9d4) that no other function uses | 85% | match | **match** |
+
+- It works in both directions: a number is loaded again after a store to a member (0x163840), and a member is loaded again after a store to a number (0x1344a0, 0x2f11f0).
+- No other build at hand gives one of the three with plain variables. Of the options of build 1.36 that take no value, each one tried alone on a small function, only `-fvolatile-global` and `-fvolatile-static`
+  load again (`-fcheck-memory-usage` too, with calls that the game does not have). `-fvolatile-global` gives none of the three; in 0x163840 the game goes on with a value that it has just stored, without a load.
+- 0x3bd540 in 0x139ff8 (a number that only this function uses, loaded again after each of six stores) fits too, but has no sample. 0x586b80 and `DISPLAY_W` in 0x2fe8a0 prove nothing: stores through an `int *`
+  make every compiler load again.
+- So either every global variable of the game, down to a number that a single function uses, was read through a reference or stood in an object of its own; or the compiler of the game did not have
+  rule 1 below. The second explanation is the simpler one. Against it stands one function: 0x10f8 of `r100` matches with the reference and with no plain form (nine tried, 54% at best), also with the copy.
+  The code of the game alone does not decide it: every function above has a form that matches with the unchanged build.
 
 `ee-gcc2.95.3-136-late-loads` is a copy of build 1.36 with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it. With plain pointers it matches 8 of the 16,
-one less than the unchanged compiler with the first form. The two rules it switches off:
+one less than the unchanged compiler with the first form (0x10f8 of `r100`). The two rules it switches off:
 
 1. Late loads: the rule above. This one alone gives these results.
 2. One constant of two widths: inside a loop, build 1.36 may use one register for a constant that is stored into a byte and compared with an `int`. The copy uses two.
