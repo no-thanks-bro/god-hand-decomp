@@ -1,10 +1,10 @@
 # State
 
-**Where we are: 0.00% (25 December 2026): set up, nothing decompiled yet.** 6,356 distinct game functions, 2,540,648 bytes
+**Where we are: 0.013% (25 December 2026): foundation; 9 functions in C++.** 6,356 distinct game functions, 2,540,648 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 run in lanes 1 to 5 since 25 December. No research first: it is done and built into these files.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F3 has landed (first C++ in main: `cRelSys`); F1, F2, F3b, F4, F5 run in lanes 1 to 5, F8 in lane 6. Next: F7 after F3b, F6 after F2. No research first: it is done and built into these files.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)

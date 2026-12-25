@@ -14,9 +14,11 @@ Also: `sound` (0x372c80 to 0x3875a8) and `main_game2`. `units.py` reports 1,895 
 `tools/late_loads.py` apart. Look for files with other levels (`-O0`, `-O1`). Output: `config/compiler.json`, `docs/compiler.md` with the numbers. The changed
 compiler is the last resort: first every original build and flag; terms in `CLAUDE.md` §4. If only it matches some samples, report them in `MAIN:` with the numbers for each build.
 
-**Part F3: (lane 3) C++ in the build of main.** `tools/deadstrip.py` drops nothing yet. For main it must do what the linker did: remove unused functions in units of 8 bytes, keep the
-last word of odd ones, keep literals, merge inline and template functions into the first file that has them. `src/` file with `INCLUDE_ASM` lines -> object -> the game's bytes.
-Prove it with one small file, end to end, through `land.sh`. A wrong leftover ("WRONG after ...") is an error in the source file: print it at every landing.
+**Part F3b: (lane 3) C++ in the build of main, the rest.** F3 landed the linker step (`tools/deadstrip.py`) with `src/cRelSys.cpp`. Open: (a) blocker: `comparison()` in `tools/progress.py` refuses
+a main file with a removed function ("C, but not compared"), because an empty answer of `not_compared` falls back to the old list. Accept exactly the names that `deadstrip.strip()` put into `unit['gone']` in this build, nothing else.
+Tests that must stay red: a function of the game that is in the source but differs, one that is missing, one that is misnamed, a removed name that the game does have. (b) `tools/verify.sh` prints the wrong leftovers after the build
+(`deadstrip.py --notes`), at every landing; they do not make it fail yet. (c) Prove a leftover, "WRONG after" and one complete file on real files of the game, not only in `test_deadstrip.py`: a small file with leftovers, all its functions in C++, landed.
+(d) `newunit.py` opens a file of main in one step. You may change `progress.py` and `verify.sh` (`ALLOW_PROTECTED=1`), never so that a check becomes weaker.
 
 **Part F4: (lane 4) names.** Naming rule: `process/agent_brief.md`. (a) classes and virtual functions from the type information (`process/notes/virtuals.csv`: check the slots, resolve the 18 that
 conflict), constructors, destructors; (b) the 599 functions of main with a named copy in a module; (c) `process/notes/library_names.csv`; (d) names in strings.
@@ -30,12 +32,13 @@ for all lanes in the store, never one per lane. Output: first headers of the 40 
 **Part F6: units and first rooms** (after F2). One source file per room as far as known; helpers that many rooms share (`waitEmAllDead`, `waitDevil`, ...) and `Event`, `McPort` studied. Then two rooms complete, as
 the model for all others: style, header of `cScenario`, `cEvent`, `cSce`.
 
-**Part F7: work without agents** (after F3). (a) `tools/sisters.py` maps names by address, not by demangling, and adds missing members; (b) `tools/propagate.py`: after a landing, every exact near-copy of the
+**Part F7: work without agents** (after F3b). (a) `tools/sisters.py` maps names by address, not by demangling, and adds missing members; (b) `tools/propagate.py`: after a landing, every exact near-copy of the
 new functions in all files is written, compiled, checked and landed as one commit, started by `land.sh` in the background; (c) `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared
 header changed, lands nothing, prints what improved. Tests in `selftest.py`.
 
-**Part F8: landing.** In `land.sh`: before the join, a check of a few seconds for a type, `enum`, macro or global that two headers declare; a second automatic try when only the join failed. `check_rules.py`: catches words about the process in comments.
+**Part F8: (lane 6) landing.** `check_rules.py` refuses constructors of nested classes (`__Q27cRelSys4cRel`): allow them. In `land.sh`: before the join, a check of a few seconds for a type, `enum`, macro or global that two headers declare; a second automatic try when only the join failed. `check_rules.py`: catches words about the process in comments.
 Measure: landing under 90 s with 10 lanes, refused under one in five.
+You may change `land.sh`, `check_rules.py` and `selftest.py` (`ALLOW_PROTECTED=1`), never so that a check becomes weaker; each change with a test.
 
 ## Phase 1: pilots (after F1 to F5)
 
