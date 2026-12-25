@@ -1,0 +1,8 @@
+image,addr,name,from
+main,0x2bb040,clear__18cCollisionUserData,ours
+main,0x2bb0c8,set__18cCollisionUserDataiPv,ours
+main,0x2bb138,get__18cCollisionUserDatai,ours
+main,0x2bb160,__15cCollisionShapeRC7cMatrixRC4cVecT2,ours
+main,0x2bb1f0,update__15cCollisionShape,ours
+main,0x2bb298,setOffsetRot__15cCollisionShapeRC4cVec,ours
+main,0x2bb2d8,updateOffset__15cCollisionShape,ours

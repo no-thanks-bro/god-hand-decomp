@@ -53,9 +53,9 @@ public:
     espWork();
     virtual ~espWork();
     virtual int vfunc_03(tagEFF_PARAM *pParam);
-    virtual void vfunc_04();
+    virtual void Move();
     virtual void vfunc_02();
-    virtual void vfunc_05();
+    virtual void Trans();
     virtual void vfunc_06(int frame);
     virtual void vfunc_07(int frame, int mode);
     void kill();
@@ -77,10 +77,10 @@ public:
 
     espBase();
     virtual ~espBase();
-    virtual void vfunc_04();
+    virtual void Move();
     virtual int vfunc_03(tagEFF_PARAM *pParam);
     virtual void vfunc_02();
-    virtual void vfunc_05();
+    virtual void Trans();
     virtual void vfunc_06(int frame);
     virtual void vfunc_07(int frame, int mode);
     virtual void vfunc_08();

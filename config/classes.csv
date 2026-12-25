@@ -55,10 +55,10 @@ cCollisionSolidSphere,cCollisionSolid,0x80,yes,4,operator new
 cCollisionUnit,cUnit,0x10,no,3,at least
 cCollisionUtils,,,no,3,
 cCoreSave,,0x4,no,578,at least
-cDamageGive,cDamageUnit,0x9d4,no,29,at least
-cDamageManage,,0xb5e0,no,180,at least
-cDamageTake,cDamageUnit,0x630,no,13,at least
-cDamageUnit,,0x54,yes,254,ends with its virtual table
+cDamageGive,cDamageUnit,0x60,yes,29,hand: step of the arrays in cDamageManage
+cDamageManage,,0xace0,yes,180,hand: step of the arrays in cDamageManage
+cDamageTake,cDamageUnit,0x70,yes,13,hand: step of the arrays in cDamageManage
+cDamageUnit,,0x60,yes,254,hand: step of the arrays in cDamageManage
 cDataHolder,,0x5c,no,5,at least
 cDataManager,,0xc,no,45,at least
 cDoor,,0x3c,no,19,at least

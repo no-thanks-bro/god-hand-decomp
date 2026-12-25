@@ -114,7 +114,7 @@ class espFF : public espBase
 {
 public:
     virtual ~espFF();
-    virtual void vfunc_04();
+    virtual void Move();
     /* size 0x2B0 or more */
 };
 

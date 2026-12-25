@@ -12,7 +12,7 @@ public:
     virtual ~espStrip();
     virtual int vfunc_17(int, int num);
     virtual void vfunc_02();
-    virtual void vfunc_05();
+    virtual void Trans();
 
     int field_0x2b0;       /* 0x2B0 ? */
     int field_0x2b4;       /* 0x2B4 ? */
@@ -47,7 +47,7 @@ public:
     esp15();
     virtual int vfunc_03(tagEFF_PARAM *pParam);
     virtual void vfunc_02();
-    virtual void vfunc_05();
+    virtual void Trans();
     /* size 0x2B0 or more */
 };
 

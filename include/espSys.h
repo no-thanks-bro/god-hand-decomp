@@ -10,12 +10,18 @@ class cObj;
 
 enum eEffDataType
 {
-    eEffDataType_0
+    eEffDataType_0,
+    eEffDataType_1,
+    eEffDataType_Ol00 = 0x258,
+    eEffDataType_Ol01 = 0x259,
+    eEffDataType_Ol02 = 0x25A
 };
 
 enum eEffId
 {
-    eEffId_0
+    eEffId_0,
+    eEffId_1,
+    eEffId_3 = 3
 };
 
 enum eEspEraseMode
@@ -84,6 +90,8 @@ public:
     /* 0x424: virtual table */
     /* size 0x428 */
 };
+
+extern espSys EspSys;
 
 void getEffTypeString(char *, eEffDataType);
 void KillEffect(eEffDataType, eEffId, eEspEraseMode);
