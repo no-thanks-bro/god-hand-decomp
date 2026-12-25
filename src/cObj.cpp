@@ -1,7 +1,8 @@
 #include "cObj.h"
 #include "include_asm.h"
 
-INCLUDE_ASM(__4cObj);
+cObj::cObj() {
+}
 
 INCLUDE_ASM(_$_4cObj);
 
