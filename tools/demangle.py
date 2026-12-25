@@ -195,8 +195,8 @@ class P:
             base = self.types[n]
         elif c == 'X' or c == 'Y':
             self.take()
-            n = self.count()
-            self.count()
+            n = self.place()
+            self.place()
             base = self.tparams[n] if n < len(self.tparams) else 'T%d' % n
         elif c == 'G':
             self.take()
@@ -211,6 +211,16 @@ class P:
         if not decl:
             return base
         return base + ('' if decl[0] in '*& ' else ' ') + decl
+
+    def place(self):
+        """The number or the level of a template parameter (X01): one digit, or several between two underscores."""
+        m = re.compile(r'_(\d+)_').match(self.s, self.i)
+        if m:
+            self.i = m.end()
+            return int(m.group(1))
+        if not self.peek().isdigit():
+            raise Bad
+        return int(self.take())
 
     def simple(self):
         c = self.take()

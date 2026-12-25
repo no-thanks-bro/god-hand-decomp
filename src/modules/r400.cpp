@@ -1,4 +1,5 @@
 #include <new>
+#include <stl_algobase.h>
 
 #include "bit.h"
 #include "cEmSetParam.h"
@@ -9,11 +10,8 @@
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
-#include "include_asm.h"
 #include "Sys.h"
 #include "types.h"
-
-INCLUDE_DATA
 
 class cR400 {
 public:

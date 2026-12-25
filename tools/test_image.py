@@ -3,8 +3,10 @@
 
   test_image.py        a small function per form of branch, then the place in the main program that showed it
 """
+import importlib
 import os
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import image  # noqa: E402
@@ -87,6 +89,24 @@ def main():
     check("use behind a likely branch", slot([0x50400004, 0, LOAD]), 0x450010)
     check("no use", slot([0, 0, 0]), None)
     check("a branch forwards", slot([LOAD, 0, 0], 0x14400004), None)
+    # functions without any reference behind the last one that has some, at a multiple of 0x80
+    ends = [(n, image.load(n)) for n in ("r001", "r400", "r406", "r507")]
+    check("code to the end of the last template", [hex(m.sections[".text"][1]) for _, m in ends], ["0x1cc8", "0x5c8", "0xa48", "0x13e8"])
+    check("no function's name in the data", [s.name for n in image.names() if n != "main" for m in [image.load(n)] for s in m.symbols
+                                             if "lexicographical" in s.name and not m.func(s.addr)], [])
+    # the templates of the library in the source: compared, and a wrong one is no match
+    t = importlib.import_module("try")
+    three = "__lexicographical_compare_3way__H2ZPCScZPCSc_X01X01X11X11_i"
+    with open("include/stl_algobase.h", encoding="utf-8") as f:
+        text = f.read()
+    for what, new, want in (("the templates of the library", text, 6), ("a wrong template", text.replace("*first1 < *first2", "*first1 <= *first2"), 4)):
+        with tempfile.TemporaryDirectory(dir="build") as d:
+            p = os.path.join(d, "r400.cpp")
+            with open("src/modules/r400.cpp", encoding="utf-8") as f, open(p, "w", encoding="utf-8") as g:
+                g.write(f.read().replace("#include <stl_algobase.h>\n", new))
+            flags = " ".join(t.cc.settings("src/modules/r400.cpp", image="r400")[2]["cflags"])
+            res = t.evaluate(p, [], "r400", every=True, home="src/modules/r400.cpp", flags=flags)[1]
+        check(what, (len(res), sum(r.match for r in res), three in [r.name for r in res]), (6, want, True))
     print("\n".join(bad + ["IMAGE TEST FAILED" if bad else "IMAGE TEST OK"]))
     return 1 if bad else 0
 

@@ -13,7 +13,7 @@ config/functions.csv     image,addr,size,name,unit,kind,dup_of
   unit = the source file, from config/units.csv (main, tools/units.py) or config/module_sections.csv
   (modules, tools/modunits.py).
   kind: lib = the ranges in LIB (compiler runtime, CRI ADX/Sofdec, the Sony libraries, newlib; in a
-  module everything from __do_global_dtors on), game = everything else, with its own
+  module everything from __do_global_dtors on, and the TEMPLATES), game = everything else, with its own
   sound code (Sde...). Functions that are mostly vector-unit code between the game's functions count as game too.
 config/module_funcs.csv  image,functions,runs
   One row for each module, its functions in address order as runs: '=5' = the next 5 functions are first
@@ -28,6 +28,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import demangle as dm  # noqa: E402
 import image as im  # noqa: E402
 
 FCSV = os.path.join(im.ROOT, 'config', 'functions.csv')
@@ -35,6 +36,14 @@ MCSV = os.path.join(im.ROOT, 'config', 'module_funcs.csv')
 # library ranges of main, by the first and the last function of each (None = to the end of .text)
 LIB = [('func_00100008', 'func_00100250', 'start-up'), ('sceVu0ApplyMatrix', 'func_0030ABD8', 'Sony vector library'),
        ('func_0031DA48', 'func_00372C68', 'gcc runtime, CRI'), ('func_003874C0', None, 'libstdc++, Sony SDK, newlib')]
+
+# template functions of the C++ library that the compiler writes into the files that use them, behind the libraries of a module
+TEMPLATES = {'lexicographical_compare', '__lexicographical_compare_3way'}
+
+
+def of_library(name):
+    d = dm.parse(name)
+    return bool(d) and d.kind == 'func' and not d.cls and d.base.split('<')[0] in TEMPLATES and '<' in d.base
 
 
 def digest(img, f):
@@ -53,7 +62,7 @@ def kinds(img):
         d = img.func('__do_global_dtors')
         e = max([img.func(x).addr for x in ('__main', '__muldi3', 'sn_dereg_frame') if img.func(x)] or [0])
         rg = [(d.addr, e + 4)] if d else []           # linkonce functions stand behind the libraries
-    return {f.addr: 'lib' if any(a <= f.addr < b for a, b in rg) else 'game' for f in img.funcs}
+    return {f.addr: 'lib' if any(a <= f.addr < b for a, b in rg) or of_library(f.name) else 'game' for f in img.funcs}
 
 
 def scan():

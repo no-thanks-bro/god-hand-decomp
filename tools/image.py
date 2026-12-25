@@ -598,6 +598,9 @@ class Image:
             cand = hi
         else:
             lo, last, strings = self._text
+            # a name with parameter types is a function's: code without any reference behind the last one that has some
+            last = max([last] + [s.addr for s in self.symbols if s.kind in ('global', 'weak') and lo <= s.addr < strings and
+                                 s.addr % 8 == 0 and (dm.parse(s.name) or s).kind in ('func', 'oper', 'ctor', 'dtor')])
             cand = (last + 0x4000) & ~3                   # provisional: text ends soon after the last evidence
             cand = min(cand, strings)
             hi = cand

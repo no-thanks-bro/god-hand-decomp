@@ -57,10 +57,9 @@ What the headers must give, proven by its functions:
 
 - There: `bit.h` (`bitCk`), `cCockpit.h` with `cCockScroll`, `cCockBossBar`, `cCockMiddleBoss`, `cCockLastBossBar` and `getCockpit()` (the form with a reference, used in all rooms), `cCoreSave.h` (`CORE_SAVE`, 0x14A0 bytes, layout read from
   all small functions of the class), `ColiseumBattle.h`, `CasinoWork.h`, `cObjBaseArray.h` (`SearchOM`), `cMovie.h`, `cHeatSys.h`, `cPlBase.h` (`Getplayer`, `setHp`), `cGameObj::setPosAng`.
-- Done in `src/modules`: r023, r04e, r202, r401, r403, r704, r801 complete; r400: all functions, open only because of `INCLUDE_DATA`. `ZeroVec` comes from `objId.h`, not from `cCollisionUnit.h`.
-- `process/parked/r400/stl_algobase.h` gives the two functions `lexicographical_compare...` with the game's names (41 rooms); their code is not compared yet. Before it goes to `include/`:
-  the compiler puts them in sections `.gnu.linkonce.t.*`, the game has them in front of `.data` (r400 0x500 and 0x560, `__lexicographical_compare_3way` first, ours comes second); `config/functions.csv` does not
-  know them there, so `tools/progress.py` refuses the file, and `tools/deadstrip.py` says "the source has no .data". Then `#include` it in r400 and take `INCLUDE_DATA` out.
+- Done in `src/modules`: r023, r04e, r202, r400, r401, r403, r704, r801 complete. `ZeroVec` comes from `objId.h`, not from `cCollisionUnit.h`.
+- `include/stl_algobase.h` gives the two functions `lexicographical_compare...` with the game's names (45 modules): `#include <stl_algobase.h>` behind `<new>` in every room whose symbols have them; r400 is complete with it. They are library code (`lib`),
+  not counted, but compared like all others. In r001, r400, r406, r507 the tools had taken them for data: corrected.
 - Left with stand-ins: r043, r04f, r6xx (all wait for `getEmNum`, note in `process/parked/r043/r043.cpp`); `KeyStop` is in `pad.h`.
 - `cOmBase::m_OmFlag` bit 6: r400 clears it on the two drums for a scene and sets it again; with `bitOn`, `bitOff` it matches, meaning open (`eOmFlag`).
 
