@@ -30,7 +30,7 @@ public:
     virtual void setSuspend(bool suspend);
     virtual cVec *getLockOnPos();
     virtual void setPos(const cVec &pos);
-    virtual int setup(const SET_EM_DATA *pSet, int no);
+    virtual int setup(const SET_EM_DATA *pSet, cEmBase *pParent);
     virtual void vfunc_20();
     virtual cDamageTake *getDamageTake() { return m_pDamageTake; }
     virtual int setAnger();

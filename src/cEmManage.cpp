@@ -262,7 +262,7 @@ cEmBase *cEmManage::EntryEm(SET_EM_DATA *pData, int group, cEmBase *pParent) {
         m_GroupNum++;
     }
     pEm->m_DeadFlagNo = pData->m_No;
-    if (pEm->setup(pData, (int)pParent) == 0) {
+    if (pEm->setup(pData, pParent) == 0) {
         ReleaseEm(pEm);
         return 0;
     }

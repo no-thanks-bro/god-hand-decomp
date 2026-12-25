@@ -1,5 +1,5 @@
 image,addr,name,from
-main,0x28ebf0,setup__7cEmBasePC11SET_EM_DATAi,ours
+main,0x28ebf0,setup__7cEmBasePC11SET_EM_DATAP7cEmBase,ours
 main,0x28ed28,addStun__7cEmBasei,ours
 main,0x28ed78,decStun__7cEmBase,ours
 main,0x28f108,drawHpBar__7cEmBaseG4cVec,ours

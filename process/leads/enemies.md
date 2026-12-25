@@ -18,7 +18,7 @@ Signatures: read from the overrides and from every call. Return types: no caller
 
 | slot | name | who has its own | proof |
 | --- | --- | --- | --- |
-| 19 | `setup(const SET_EM_DATA *, int no)` | cEm00 30 32 a2 a5 a6 ad | `cEmManage::EntryEm` takes the enemy away again when it gives 0. The other five call it from `Initialize` |
+| 19 | `setup(const SET_EM_DATA *, cEmBase *pParent)` | cEm00 30 32 a2 a5 a6 ad | `cEmManage::EntryEm` takes the enemy away again when it gives 0, and hands on its own third argument (`cEmBase *` by its mangled name); it is kept at 0x628. The other five call it from `Initialize` |
 | 20 | `vfunc_20()` | all 12, all empty | nothing calls it for an enemy |
 | 21 | `decHp(damage, pFrom, stageRate, noHeat)` | none | some 30 calls in cEm00, two in cEm63; it gives back `m_Hp` |
 | 22 | `getDamageTake()` | cEm00 (0x698) | five calls in cEm00 |

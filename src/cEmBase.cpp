@@ -30,7 +30,34 @@ cEmBase::~cEmBase() {
     g_CollSolidManage.ReleaseUnit(this);
 }
 
-INCLUDE_ASM(setup__7cEmBasePC11SET_EM_DATAi);
+int cEmBase::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
+    *m_pPos = pSet->m_Pos;
+    m_PosOld = *m_pPos;
+    m_Rot.y = pSet->m_AngY;
+    m_pParent = pParent;
+    field_0x531 = 3;
+    field_0x610 = 0;
+    m_HpBarType = 0;
+    m_IsBoss = 0;
+    m_HpBarOff = 0;
+    field_0x623 = 0;
+    m_HpBarFlag = 0;
+    m_LockOff = 0;
+    m_HeatDamageType = 0;
+    m_HpBarRate = 1.0f;
+    m_HpBarAlpha = 1.0f;
+    if (isIdInRange(m_Id, OBJ_ID_DEVIL, OBJ_ID_OM)) {
+        m_pHpBar = &Cockpit->m_EmBar.m_Bar[cCockEmBar::BAR_DEVIL];
+    } else {
+        m_pHpBar = &Cockpit->m_EmBar.m_Bar[cCockEmBar::BAR_NORMAL];
+    }
+    m_pHpBar->restartAnim();
+    field_0x254 |= 0x8000000;
+    m_MotionEffNo = -1;
+    m_MotionEffErase = 2;
+    field_0x3a8 = 1.0f;
+    return 1;
+}
 
 void cEmBase::addStun(int value) {
     m_Stun += value;

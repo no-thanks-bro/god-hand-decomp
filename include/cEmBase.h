@@ -26,7 +26,7 @@ public:
     cEmBase();
     virtual ~cEmBase();
     /* GUESS: the names of the virtual functions of this class, except StartAction */
-    virtual int setup(const SET_EM_DATA *pSet, int no); /* 0: failed, the enemy is taken away again */
+    virtual int setup(const SET_EM_DATA *pSet, cEmBase *pParent); /* 0: failed, the enemy is taken away again */
     virtual void Trans_Extra();
     void addStun(int value);
     void decStun();
@@ -64,7 +64,7 @@ public:
     u8 m_HeatDamageType;   /* 0x622: how much more a blow takes while the gauge of the player is used up; 0: 2.0, 1: 1.5 */
     u8 field_0x623;        /* 0x623 */
     int field_0x624;       /* 0x624: a number by the kind, up to 4000 */
-    int m_SetNo;           /* 0x628: the second argument of setup */
+    cEmBase *m_pParent;    /* 0x628: the third argument of cEmManage::EntryEm */
     u16 m_HpBarFlag;       /* 0x62C: eHpBarFlag */
     u16 field_0x62e;       /* 0x62E ? */
     f32 m_HpBarRate;       /* 0x630: what the bar shows, 0 to 1; it comes after the energy slowly */
