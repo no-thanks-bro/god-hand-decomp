@@ -1,21 +1,13 @@
-/* 52%. Open: the test of the object's number (0x300 <= m_Id < 0x500). The game keeps a jump and a bool that is widened again
-   (slti 0x300; bnez; $a3 = 0; $a3 = slti 0x500; andi 0xFF); with every form of an inline isOm() below the compiler makes a movn or
-   joins both limits into one sltiu. The end pointer is copied too ($a0 to $t0).
-   Tried: && with int and u16 (also with the limits as parameters), if with a result variable, two returns, bool and u8 as result.
-   The same test stands five times in cObj::setId (0x14e690; 0x100 <= id < 0x1FF and so on): it is the inline range check that cModel::getParts needs too.
-   Next idea: that check; then the list is a container with begin() and end(), whose iterator is compared through an inline function. */
+/* 89%. The range check is solved: toFlag of range.h, the limits as parameters of type int by value (not as references).
+   Open: the game loads the end pointer into $a0, compares it and then copies it to $t0 (daddu $t0, $a0, $zero); here it is in $t0 from the start.
+   Next idea: the list is a container; its end() is given to the loop through an inline function or an iterator.
+   cObj::setId (0x14e690) has the same check five times: try inIdRange there first. */
 #include <new>
 #include "cObjBaseArray.h"
 #include "cOmBase.h"
-
-inline bool isOm(int id) {
-    bool om = false;
-    if (id >= OBJ_ID_OM) {
-        om = id < OBJ_ID_EF;
-    }
-    return om;
-}
-
+#include "range.h"
+inline int inIdRange(int id, int a, int b) { return toFlag(id >= a && id < b); }
+inline int isOm(int id) { return inIdRange(id, 0x300, 0x500); }
 cOmBase *cObjBaseArray::SearchOM(unsigned long name) {
     cObjBase **pEnd = m_pList->m_pEnd;
     for (cObjBase **pp = m_pList->m_pBegin; pp < pEnd; pp++) {
