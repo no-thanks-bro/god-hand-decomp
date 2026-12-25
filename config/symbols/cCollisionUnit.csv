@@ -14,6 +14,8 @@ main,0x2ba1b0,init__t8cManager1Z14cCollisionUnit,ours
 main,0x2ba1c8,alloc__t8cManager1Z14cCollisionUnitUi,ours
 main,0x2ba250,update__t8cManager1Z14cCollisionUnit,ours
 main,0x2ba300,create__t8cManager1Z14cCollisionUnitUi,ours
-main,0x2bac88,__Q218cCollisionUserData5Entry,ours
+main,0x2bac88,clear__Q218cCollisionUserData5Entry,ours
 main,0x2bb010,getWorldPos__15cCollisionShape,ours
 main,0x2bb018,__dl__15cCollisionShapePvUi,ours
+main,0x2b9db8,vfunc_05__17cCollisionManagerP14cCollisionUnite,ours
+main,0x2ba3f0,vfunc_05__t8cManager1Z14cCollisionUnitP14cCollisionUnite,ours

@@ -116,6 +116,7 @@ public:
         return r;
     }
     f32 magnitude() const { return capVu0Length(v); }
+    f32 magnitudeSq() const { return capVu0LengthSq(v); }
 } __attribute__((aligned(16)));
 
 extern const f32 V0001[4]; /* {0, 0, 0, 1} */
