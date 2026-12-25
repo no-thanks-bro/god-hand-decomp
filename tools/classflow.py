@@ -280,8 +280,8 @@ class Walk:
                         self.add('made', (v[1], v[3]), (None, n.cls))
                     elif v and v[0] == 'T' and v[4] and v[4][0] == 'n' and v[2] == 0 and n.kind == 'ctor':
                         self.add('made', v[4][1:], (None, n.cls))
-                    elif v and v[0] == 'L' and v[1][0] == 'r' and v[2] == 0 and n.kind == 'ctor':
-                        self.add('alloc', v[1][1], n.cls)
+                    elif v and v[2:3] == (0,) and n.kind == 'ctor' and v[0] in 'LT' and (v[1] if v[0] == 'L' else v[4] or '-')[0] == 'r':
+                        self.add('alloc', (v[1] if v[0] == 'L' else v[4])[1], n.cls)
                     self.vote(v, t[1], 'ctor' if n.kind == 'ctor' else 'dtor' if n.kind == 'dtor' else 'this')
                 else:
                     p = target(t)

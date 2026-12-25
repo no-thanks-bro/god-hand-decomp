@@ -11,3 +11,6 @@
   their files when the borders are known.
 - Same code is no proof of a name: of the nameless functions of main with a named copy in a module nearly all are 8 to 36 bytes long and have several names. Only the runtime library was
   taken over from there (order, texts and calls agree). `process/notes/library_names.csv` holds the 123 library names that are only likely.
+- `tools/typeinfo.py` reads bases, tables and constructors from the disc itself (tools do not read `process/`). Compared with `class_tree.csv`: the same for all classes of
+  the game. Different only in libstdc++, 7 bases (`istream` : `ios`, ... virtual bases) and the constructors of `filebuf` and `stdiobuf`: the tree leaves them empty.
+  Its entry number is the slot here + 1 (entry 0 is the type function): `vfunc_10` of `cObj` is slot 9. `vfunc_NN` is only shown by the tools, it is no name in `config/`.

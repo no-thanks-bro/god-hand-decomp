@@ -379,7 +379,8 @@ def sizes(facts, K, hand):
             if c in aligned:
                 z = 16
             if z > 4 and c not in aligned:                 # a copy of 8 or 16 bytes does not prove how it is aligned
-                out[c] = (at + 4, 'at least', '?')
+                n = (at + 4 + z - 1) // z * z
+                out[c] = (n if n <= min(caps[c] + [n]) else at + 4, 'ends with its virtual table, its alignment is not proven', '?')
             else:
                 out[c] = ((at + 4 + z - 1) // z * z, 'ends with its virtual table', '!')
     for c in sorted(set(low) | set(K.base) | set(K.base.values()), key=lambda c: -len(K.chain(c))):
@@ -514,7 +515,7 @@ def assemble(facts, K, bases, methods, ret, owner, names, sure, hand, special, c
         for k, c in out.items():
             ms = [(m[0] + width(m[1], d), m[1]) for m in flat(c, d)]
             old = c['size'] or (0, 'at least', '?')
-            if ms and old[2] == '?' and 'below' not in old[1]:
+            if ms and old[2] == '?' and old[1] == 'at least':
                 b = K.base.get(k)
                 z = 16 if any(m[1] == 'cVec' or (out.get(m[1]) or {}).get('align') == 16 for m in flat(c, d)) or \
                     b and out[b].get('align') == 16 else 8 if any(m[1] == 'long' for x in (c, out.get(b)) if x for m in flat(x, d)) else 4
@@ -522,6 +523,7 @@ def assemble(facts, K, bases, methods, ret, owner, names, sure, hand, special, c
                 if c['vptr'] is not None and (not b or c['vptr'] >= (out[b]['size'] or (0,))[0]):
                     ms.append((c['vptr'] + 4, ''))
                 e = (max(ms)[0] + z - 1) // z * z
+                e = min([e] + [out[x]['size'][0] for x in c['kids'] if x in out and out[x]['size'] and out[x]['size'][2] == '!'])
                 if e > old[0]:
                     c['size'] = (e, 'at least', '?')
     return d

@@ -1,5 +1,6 @@
 class,base,size,sure,users,how
 (anonymous namespace),,,no,3,
+__class_type_info,__user_type_info,0x0,no,6,at least
 BlackJack,,0x1838,no,8,at least
 BlackJackId,,0x181c,no,9,at least
 cActionButton,,0x18c,no,44,at least
@@ -11,7 +12,7 @@ CasinoWork,,0x14,no,24,at least
 cBgm,cAdx,0xdc,yes,6,cleared as a whole
 cBgmData,,0x44,yes,15,cleared as a whole
 cBoundingBox,,0x20,no,10,at least
-cCamera,,0x360,no,44,at least
+cCamera,,0x360,no,44,"ends with its virtual table, its alignment is not proven"
 cCamManager,,0x1030,no,40,at least
 cCockActButton,cCockBase,0xe8,no,6,at least
 cCockAlert,cCockBase,0xa8,no,3,at least
@@ -19,7 +20,7 @@ cCockBase,,0x84,yes,187,ends with its virtual table
 cCockBossBar,cCockBase,0xd0,no,21,at least
 cCockEmBar,cCockBase,0x71c,no,2,at least
 cCockEventEdge,cCockBase,0x94,no,4,at least
-cCockGameOver,cCockBase,0x23d0,no,12,at least
+cCockGameOver,cCockBase,0x22f0,no,12,at least
 cCockGetPoint,cCockBase,0x340,no,8,at least
 cCockItem,cCockBase,0x72c,no,17,at least
 cCockLastBossBar,cCockBase,0xd0,no,10,at least
@@ -34,19 +35,19 @@ cCockScroll,cCockBase,0x71c,no,11,at least
 cCockSkipIcon,cCockBase,0x94,no,3,at least
 cCockTutorial,cCockBase,0xbc,no,13,at least
 cCollisionManager,cManager<cCollisionUnit>,0x20,no,12,at least
-cCollisionScroll,,0x1a0,no,74,at least
+cCollisionScroll,,0x1a0,no,74,"ends with its virtual table, its alignment is not proven"
 cCollisionScrollBoard,cCollisionScrollSolid,0x100,yes,4,operator new
 cCollisionScrollBox,cCollisionScrollSolid,0x190,yes,5,operator new
-cCollisionScrollSolid,,0x60,yes,14,ends with its virtual table
-cCollisionShape,,0x110,no,593,at least
-cCollisionShapeBox,cCollisionShape,0x130,no,1,at least
+cCollisionScrollSolid,,0x60,yes,13,ends with its virtual table
+cCollisionShape,,0x110,no,594,"ends with its virtual table, its alignment is not proven"
+cCollisionShapeBox,cCollisionShape,0x124,no,1,at least
 cCollisionShapeCapsule,cCollisionShape,0x120,no,5,at least
 cCollisionShapeCylinder,cCollisionShape,0x120,no,7,at least
-cCollisionShapeLine,cCollisionShape,0x120,no,1,at least
+cCollisionShapeLine,cCollisionShape,0x114,no,1,at least
 cCollisionShapePoint,cCollisionShape,0x110,no,1,at least
 cCollisionShapeRectbox,cCollisionShape,0x130,no,10,at least
 cCollisionShapeSphere,cCollisionShape,0x120,no,5,at least
-cCollisionSolid,,0x40,no,9,at least
+cCollisionSolid,,0x40,no,9,"ends with its virtual table, its alignment is not proven"
 cCollisionSolidBox,cCollisionSolid,0x1e0,no,3,at least
 cCollisionSolidCapsule,cCollisionSolid,0x40,no,1,at least
 cCollisionSolidManage,,0x8c,no,220,at least
@@ -135,14 +136,14 @@ cMcBoot,cMcSys,0x100,no,16,at least
 cMcLoad,cMcSys,0x108,no,25,at least
 cMcPort,,0x54,no,47,at least
 cMcSave,cMcSys,0x130,no,40,at least
-cMcSys,,0x69c,no,126,at least
+cMcSys,,0xf0,no,126,"ends with its virtual table, its alignment is not proven"
 cMessage,,0xbf4,no,63,at least
 cMessCommon,,,no,14,
 cMessDrawFont,,0x90,no,41,at least
 cModel,cParts,0x2d0,no,646,"below 0x2d0, the first member of a derived class"
 cMotCamera,cCamera,0x3f0,no,11,"below 0x3f0, the first member of a derived class"
 cMovie,,0x28,no,17,at least
-cNode,,0x2b0,no,128,at least
+cNode,,0x100,no,128,"ends with its virtual table, its alignment is not proven"
 cNowLoading,,,no,8,
 cObj,cModel,0x310,no,993,"below 0x310, the first member of a derived class"
 cObjBase,cObj,0x4d0,no,660,"below 0x4d0, the first member of a derived class"
@@ -314,9 +315,9 @@ cOmTrump,cOmBase,0x610,no,5,at least
 cOmWeapon,cOmBase,0x790,yes,49,operator new
 cOtTag,cUnit,0x34,no,5,"below 0x34, the first member of a derived class"
 cPadVib,,0x28,no,8,at least
-cParts,,0x218,yes,1202,ends with its virtual table
+cParts,,0x220,no,1207,"ends with its virtual table, its alignment is not proven"
 cPartsCamera,cCamera,0x370,no,10,at least
-cPlBase,cGameObj,0x5b0,no,87,"below 0x5b0, the first member of a derived class"
+cPlBase,cGameObj,0x5b0,no,86,"below 0x5b0, the first member of a derived class"
 cPlCamera,cMotCamera,0x1030,no,12,at least
 cR020,,0x700,no,20,at least
 cR021,,0x68c,no,17,at least
@@ -360,7 +361,7 @@ cSaveManager,,0xb100,no,78,at least
 cSceAtManager,,0x7c,no,259,at least
 cSceAtUnit,,0x9c,yes,57,cleared as a whole
 cScenario,,0x120,no,521,at least
-cSceTaskManager,cTaskManager,0x34,no,2,at least
+cSceTaskManager,cTaskManager,0x34,no,3,at least
 cScrArray,,0x14,no,51,at least
 cScrSpriteDraw,,0x34,no,9,at least
 cSeData,,0x40,yes,30,cleared as a whole
@@ -424,17 +425,17 @@ espBase,espWork,0x2b0,no,169,"below 0x2b0, the first member of a derived class"
 espEmitter,cNode,0x240,no,27,"below 0x240, the first member of a derived class"
 espEmitter01,espEmitter,0x240,no,2,at least
 espEmitter02,espEmitter,0x260,no,6,at least
-espEmitter03,espEmitter,0x250,no,4,at least
+espEmitter03,espEmitter,0x250,no,5,at least
 espFF,espBase,0x2b0,no,1,at least
 espStrip,espBase,0x2f0,no,32,"below 0x2f0, the first member of a derived class"
-espSys,,0x428,yes,45,ends with its virtual table
+espSys,,0x428,yes,46,ends with its virtual table
 espWork,cNode,0x100,no,3,"below 0x100, the first member of a derived class"
 HideModelMgr,,0x80,no,9,at least
 IK,,0x4,no,32,at least
 JukeBox,,0x6ac,no,8,at least
 objCock,cObjBase,0x4e0,yes,5,operator new
 objDummy,cObjBase,0x4d0,yes,4,operator new
-objScroll,cObj,0x360,yes,8,operator new
+objScroll,cObj,0x360,yes,9,operator new
 ostream,,,no,1,
 PathFinding,,0x10,no,6,at least
 PetitDevilId,,0xed8,no,23,at least

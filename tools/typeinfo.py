@@ -17,7 +17,7 @@ Library:
   names() -> {address: name the compiler gives it} for the tables and objects in main that have no symbol
   methods() -> {ref: Method(name, how, loose)} for the functions of main without a symbol that belong to a class. name is
                     written like one of the compiler, how says why:
-      given         stands in config/symbols.csv
+      given         stands in config/symbols.csv; loose when a constructor reads other arguments than this name has
       place         overrides a function whose name is known: same place of the table, so the same name and parameters
       copy          a module has the same code (40 bytes or more, or operator new; no other function of main like it) under this name
       table         stands in a virtual table; nobody knows its name: vfunc_NN, NN = the entry
@@ -194,11 +194,16 @@ def tail(name, n):
     return (const, s[len(c):]) if s.startswith(c) else None
 
 
+def tail_args(name):
+    n = dm.parse(name)
+    return ''.join('f' if t == 'float' else 'i' for t in sorted(n.args or [], key='float'.__eq__))
+
+
 def counted(m, fs):
     """Parameters of some functions with one declaration, counted in their code."""
     import abi
     t = [abi.takes(m, f) for f in fs]
-    return 'i' * (max([x.ints for x in t] + [1]) - 1) + 'f' * max([x.floats for x in t] + [0]) or 'v'
+    return 'i' * (max([x.ints for x in t] + [1]) - 1) + 'f' * max([x.floats for x in t] + [0])
 
 
 def deletes(m, f):
@@ -239,7 +244,7 @@ def methods():
             out['main:0x%x' % a] = Method(name, how, loose)
     for g in given.read()[0]:
         if g.image == 'main' and g.where.startswith(given.COMMON + ':') and m.func(g.addr) and dm.parse(g.name):
-            put(g.addr, g.name, 'given')
+            put(g.addr, g.name, 'given', dm.parse(g.name).kind == 'ctor' and counted(m, [m.func(g.addr)]) != tail_args(g.name))
     digests, rows = collections.Counter(), inventory.scan()
     for f, h, _, _ in rows[0][1]:
         digests[h] += 1
