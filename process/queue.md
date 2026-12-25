@@ -48,7 +48,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 94 files of main (267,844 bytes) have no function with vector code. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part. **Header first, landed at once**: finished rooms wait for several of them.
 
-**Part S1: (lane 7)** `cRoomSave` (0x2be968, 3,752 bytes), `cTaskManager` (0x2d5070, 3,132), `cEmWrap` (0x295978, 2,268). Their headers exist (lane 4 wrote them); they are yours now.
+**Part S1b: (lane 7)** `cRoomSave` (0x2be968, 3,752 bytes; layout in `process/leads/cRoomSave.md`; needs more members of `Sys.h`, 0x584 to 0x5ec). `cEmWrap` (0x295978, 2,268) waits for `cEm00`, `cEma2`, `cEmManage` (F6e; `process/leads/cEmWrap.md`).
 **Part S2: (lane 6)** `rnd` (0x31ceb8, 976), `fileLoad` (0x1ff800, 1,508), `cIDManager` (0x2acc70, 1,472), `cDvd` (0x200ab0, 4,052).
 **Part S3:** (lane 11; `cDataManager.h` and `cE3.h` first) `cOtTag` (0x1f6ed8, 3,644), `cDataManager` (0x1fe6b8, 4,260), `cE3` (0x201ad0, 1,216).
 **Part S4:** `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
