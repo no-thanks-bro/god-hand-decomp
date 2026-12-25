@@ -69,6 +69,8 @@ All tools run as `tools/dk.sh python3 tools/X.py`; each explains itself at the t
 
 - Repeated groups of instructions are a small inline (accessor, constructor, vector operator, flag test): find it once, in the class header.
 - Virtual call = load of the table, load of the entry with its `this` adjustment, `jalr`. The slot number gives the function: `classes.py CLASS`.
+- **Global pointers** (`g_Sce`, `pCamWork`, `g_SaveManager`, a room's own): the game loads them again after a store through a pointer. In the header of the owner: `extern cScenario *g_Sce; inline cScenario *&Sce() { return g_Sce; }`, and every use is `Sce()->...`.
+  Not for `CoreSave`, `g_RoomSave`, `objbaseArray`, `scrArray`: these are objects whose first member is a pointer. Never `volatile`. Why: `docs/compiler.md`.
 - An implicit constructor, destructor or copy comes from the class, not by hand.
 - Struct copies: size and alignment decide between word, double and quad moves.
 - `asm`: only the main session adds it, when it is certain (`CLAUDE.md` §4). A helper that exists already in `include/vu0*.h` may be used where the game has exactly its instructions.

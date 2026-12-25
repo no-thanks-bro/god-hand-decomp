@@ -56,21 +56,37 @@ moved between) found none. It has no literals and no data. The next file, `objId
 
 C or C++ makes no difference to the code: three functions of the sound code give the same result with both. Its functions with a name (`SdeSystemOutModeSet`, ...) have C names.
 
-## Global pointers: a copy with two rules switched off
+## Global pointers: read through a reference
 
 Build 1.36 takes it that a store to a member through a pointer cannot change a plain global variable, and keeps the value it has. The game loads its global pointers again after such a store,
-in the main program (`pCamWork`, `g_Sce`, `g_SaveManager`) and in 28 rooms (a pointer of their own). Two functions show it, 0x2f3f30 and `cScenario::beginKurohukuBattle`:
+in the main program (`pCamWork`, `g_Sce`, `g_SaveManager`) and in 28 rooms (a pointer of their own). With the unchanged compiler this form gives the game's code:
 
-| the global pointers are | build 1.36 | `ee-gcc2.95.3-136-late-loads` |
-| --- | --- | --- |
-| plain, `cCamWork *pCamWork;` | 0 of 2 | 2 of 2 |
-| objects that hold a pointer, `struct { cCamWork *p; }` | **2 of 2** | 2 of 2 |
+    extern cScenario *g_Sce;
+    inline cScenario *&Sce() { return g_Sce; }          // every use: Sce()->...
 
-So the unchanged compiler can give the game's code, and it stays the default. The code does not show which of the two the original source was.
+16 functions, 7 of the main program and 9 of nine rooms, written once and compiled with each form. Three of the matches do not need the second load, so a plain pointer gives them too. Seven match with none of the forms, for other reasons:
 
-`ee-gcc2.95.3-136-late-loads` is a copy of build 1.36 with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it. The two rules it switches off:
+| the global pointer is | match |
+| --- | --- |
+| **a plain pointer, read through an inline function that returns a reference to it** | **9** |
+| a member of an object, `struct { T *p; }`, read as `g.p->`; or an element of an array | 8 |
+| the same object, read through a member function that returns the pointer | 7 |
+| an object with `operator->` and a conversion | 7 (one sample does not compile) |
+| a plain pointer; or read through an inline function that returns its value | 3 |
+| `volatile` | 0 |
 
-1. Late loads: the rule above. This one alone gives the results in the table.
+- No function matches with another form and not with the first one. Only one tells the first two apart: 0x10f8 of `r100`, a loop that stores through the room's pointer. With the member it is 54% alike, whatever the kind of loop.
+  So the first form is the best supported one, not a proven one. No name of the game shows such a function.
+- `volatile` is excluded by the game too: 0x2c4ef0 tests a member of `g_Sce` and passes three more to a function with one load of the pointer.
+- `operator->` changes the order of instructions in `cScenario::beginKurohukuBattle`. A class with a constructor is excluded for `g_Sce` and `g_SaveManager`: they have their value in `.data`, and no
+  initialiser writes them.
+- `CoreSave`, `g_RoomSave`, `objbaseArray` and `scrArray` are something else: objects of a class whose first member is a pointer. Their own member functions get their address.
+- Some global numbers seem to be loaded again in the same way (0x3bd540 in 0x139ff8, 0x586b80 in 0x2fe8a0). No sample has tested them.
+
+`ee-gcc2.95.3-136-late-loads` is a copy of build 1.36 with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it. With plain pointers it matches 8 of the 16,
+one less than the unchanged compiler with the first form. The two rules it switches off:
+
+1. Late loads: the rule above. This one alone gives these results.
 2. One constant of two widths: inside a loop, build 1.36 may use one register for a constant that is stored into a byte and compared with an `int`. The copy uses two.
    No sample has shown a difference yet. `cWorldLight::Light_curent_set2` and `Del_LightData` are the places to look at: the game has 0xFF in two registers there.
 
