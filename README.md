@@ -23,10 +23,14 @@ that all 82 files already come out byte for byte.
 
 ## Assembly in the source
 
-The compiler has no instructions for arithmetic on the PlayStation 2's vector unit; the game's programmers wrote these few
-operations of the vector class by hand. They are the only assembly in the C++ source, each a small inline function in
-[include/vu0.h](include/vu0.h): `vu0InitVector`, `vu0CopyVector`, `vu0AddVectorXYZ`, `vu0SubVectorXYZ`,
-`vu0ScaleVectorXYZ`, `vu0UnitMatrix`. Everything around them is C++.
+The game's programmers wrote a few small operations by hand. They are the only assembly in the C++ source, each a small
+inline function; everything around them is C++.
+
+- [include/vu0.h](include/vu0.h), operations of the vector class: the compiler has no instructions for arithmetic on the
+  PlayStation 2's vector unit. `vu0InitVector`, `vu0CopyVector`, `vu0AddVectorXYZ`, `vu0SubVectorXYZ`,
+  `vu0ScaleVectorXYZ`, `vu0UnitMatrix`.
+- [include/fpu.h](include/fpu.h), `fpuSqrt`: the square root as one instruction. The compiler always adds a test for a
+  negative number to its own; 101 of the game's 166 square roots have none, some in the same function as one with the test.
 
 ## How it is made
 

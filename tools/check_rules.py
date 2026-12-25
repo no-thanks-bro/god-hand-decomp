@@ -76,7 +76,9 @@ OPERAND = re.compile(r"(?:%\d|-?(?:0x[0-9a-fA-F]+|\d+)|\$?(?:vf|vi)\d+[xyzw]*|\$
 CONTROL_FILE = "include/eectrl.h"
 CONTROL = {}
 # name: (file, the whole statement; every string is one line)
-ORDINARY = {}
+ORDINARY = {
+    "fpuSqrt": ("include/fpu.h", '__asm__ __volatile__("sqrt.s %0, %1" : "=f"(r) : "f"(x))'),
+}
 # name: (file, SHA-1 of the whole statement without white space and comments: statement_hash())
 WHOLE = {}
 PROCESS = re.compile(r"\b(sub-?agents?|batch(es)? ?\d+|lane[ /]?\d+|parked|mis-?match(es)?|"
