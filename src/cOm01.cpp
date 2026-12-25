@@ -39,10 +39,10 @@ void cOm01::Move() {
 void cOm01::R0_wait() {
     if (checkDamage(m_pDamageTake) == 1) {
         if (m_Hp <= 0) {
-m_Rno0 = R0_BREAK;
-m_Rno1 = 0;
-m_Rno2 = 0;
-m_Rno3 = 0;
+            m_Rno0 = R0_BREAK;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
             bitOn(m_OmStat, OM_STAT_BREAK);
         } else {
             m_Rno0 = R0_DAMAGE;
@@ -136,11 +136,11 @@ void cOm01::setCarry() {
 void cOm01::setBreak() {
     if (!bitTest(m_OmStat, OM_STAT_NO_BREAK)) {
         m_BreakSpeed = *m_pPos - m_PosOld;
-m_Rno0 = R0_BREAK;
-m_Rno1 = 0;
-m_Rno2 = 0;
-m_Rno3 = 0;
-            bitOn(m_OmStat, OM_STAT_BREAK);
+        m_Rno0 = R0_BREAK;
+        m_Rno1 = 0;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+        bitOn(m_OmStat, OM_STAT_BREAK);
         bitOff(m_OmStat, OM_STAT_THROW);
     }
 }
