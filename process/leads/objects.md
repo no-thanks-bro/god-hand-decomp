@@ -45,3 +45,5 @@
 - `cOmDoor2` is complete but for `setObjCollision`, `cOmDoor` but for that, `Initialize`, `setAllPiece`, `R0_break`, `setOpen`, `checkTouch` (`process/parked/cOmDoor/`, each with its cause). Both `setObjCollision` wait only for the helper in `asm_vec.md`.
 - `include/turn.h`: `Turn_dest`, `Turn_dest_dir`, `Dest_ck`. `cCollisionScrollSolid` (`cCollisionScroll.h`): the objects that touch it at 0x34, their number at 0x54.
 - Part O6, not begun: `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+- Part O5, files made, no function written yet: `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. The constructors show a `cOmSub`: `cOl22` at 0x610 (then a `cVec` at 0x770), `cOl29` at 0x600 (then a `u8` at 0x764, read by five functions).
+  `cOl22` has two `u8` at 0x600 and 0x601 (the second is read, the first only written). Both have `setOpen`, `setOpenFix`, `setCloseFix`, `isOpen`, `cOl29` also `setClose`; the names are the game's.
