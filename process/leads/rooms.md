@@ -44,8 +44,8 @@ What the headers must give, proven by its functions:
   0xa38 of r100 and 0x440 of r205 match with it as whole functions. Open in `cEvent.h`: the body of `getReserveJumpPosition` (copy of a `cVec`). `-fno-default-inline` is not needed for the getters that are called: the order in the class explains them.
 - `cSnd.h` has all methods; the values of `eBgmReqNo` have no names: `BgmEventStart` gets 0, 0x23 to 0x25, 0x28, 0x29, 0x31 to 0x33 (scenes), `BgmFadeOutAll` -1. The inline bodies `GetSeData` (`m_0x3C + no`, 0x40 bytes each) and `GetBgmData` (`m_0x40 + no`, 0x44 bytes each) wait for the
   classes `cSeData` and `cBgmData`. `SeCall`: `SE_BLK_EM` looks for the block of the enemy (0x2cba48). `cEm00.h` holds only `EM00_GOTO_TYPE`; its values have no meaning yet.
-- Not begun of the headers of the rooms: `eObjId`, `cEmManage`, `cSceAtUnit`, `cSce`, the 17 parts of `cCockpit`, the border of the four operators in main.
-- `eObjId` stands in `cObj.h` with one value: rooms need more (`setDropItem`: 0x3d9, 0x3e3, 0x3c2, ...). 0x1NN `pl`, 0x2NN `em`, 0x3NN `om`, 0x4NN `ol`, 0x5NN `ef`, 0x6NN `el` (`cScenario::getObjIdFromStr`).
+- Not begun of the headers of the rooms: `cEmManage`, `cSceAtUnit`, `cSce`, the 17 parts of `cCockpit`, the border of the four operators in main.
+- `eObjId`, `ZeroVec`, `ZeroMat`: `objId.h`. The numbers come from the `switch` 0x30fe68 that makes an object (number = the two digits in the name of the class); the items from the `switch` in 0x1c0678 (`cOmItem`): 0x3d1 to 0x3d8 are gold too (3000 to 200), 0x3de to 0x3e1 god items.
 - The four operators at 0x30f550 in main: border not tested.
 - **A small inline function that is called in the game though it stands in a class** (`getReserve...`, `isSetReserve...` in r002, r004, r008, r110, r021): the call stands in another inline function of the same class that is defined
   before it (`cEvent::beginReserveJump` in front of `getReserveJumpAngY`); at that time the compiler has no code for the later one. Called directly from the room's file the same function is inlined (`R002Init`). The order in the class counts.

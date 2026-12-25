@@ -8,6 +8,7 @@
 #include "types.h"
 #include "cManager.h"
 #include "memory.h"
+#include "objId.h"
 #include "vec.h"
 
 f32 capVu0LengthSq(const f32 *v);
@@ -26,8 +27,6 @@ enum eCollisionLayer {
     COLLISION_LAYER_TAKE_3,
     COLLISION_LAYER_NUM
 };
-
-extern const cVec ZeroVec;
 
 class cCollisionShape {
 public:

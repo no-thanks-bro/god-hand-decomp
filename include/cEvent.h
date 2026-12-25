@@ -4,9 +4,9 @@
 
 #include "types.h"
 #include "Sys.h"
-#include "cCollisionUnit.h"
 #include "cObj.h"
 #include "cScenario.h"
+#include "objId.h"
 #include "string.h"
 #include "vec.h"
 

@@ -3,11 +3,7 @@
 
 #include "types.h"
 #include "cModel.h"
-
-/* the kind of an object: 0x100, 0x200, ... begin the groups (cObj::setId) */
-enum eObjId {
-    OBJ_ID_0 = 0 /* GUESS: a value only gives the type its size */
-};
+#include "objId.h"
 
 class cObj : public cModel {
 public:
