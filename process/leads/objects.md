@@ -36,7 +36,7 @@
   the six `SCROLL_ATTR` are a local array with initialisers. The result is a `cCollisionScrollBox` (from `cCollisionScrollSolid`): this is what `m_pObjColl` of `cOmDoor` and `cOmDoor2` points to.
 - A table of states in the function: `OM_FUNC R0_func[] = { (OM_FUNC)&cX::R0_wait, ... };`. With the type of the own class the compiler stops with an internal error (varasm.c). `cOmDoor` has one for `m_Rno0` in `Move()` and one for `m_Rno1` in 0x1bc1c8.
 - `tagEFF_PARAM` has a constructor (all members in its list, in order). `cOmGlass::R0_break` is the model for an effect with a direction: `m_Rot.y`, `m_Trans`, `field_0x40`.
-- `cOm04` and `cOm08` have `cOmBase` as base and run
+- `cOm04` and `cOm08` have `cOmBase` as base and run over the pieces from 0
   in `R0_break` and in the second loop of `setAllPiece`. Meshes 0 and 1 (`MESH_BROKEN`, `MESH_WHOLE`, written with `|=` and `&= ~`, not `bitOn`) with `MESH::NO_DISP` and `NO_TRANS` in 0a, 09, 25, 3f, 08, 04, `cOl11`; the others use the layers.
 - `cOm10` rocks after a blow. Its hit points are 50, `Initialize` has a blow of its own (sphere 2.5, power 80 * a value of the player at 0x600).
 - `cOmSub` (`include/cOmSub.h`, 0x160 bytes): the movement of one joint. `cOl2c` has it at 0x610. `cOmDoor2` has an object of the same size and with 14 vectors at the same place: try `cOmSub m_Sub;` there for `cOmDoor2::cOmDoor2()`.

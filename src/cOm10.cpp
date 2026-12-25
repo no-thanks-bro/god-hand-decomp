@@ -4,8 +4,8 @@
 #include "cCollisionScroll.h"
 #include "cSnd.h"
 #include "espSys.h"
+#include "pl00.h"
 #include "rnd.h"
-#include "include_asm.h"
 
 cOm10::cOm10() {
 }
@@ -21,7 +21,36 @@ cOm10::~cOm10() {
     }
 }
 
-INCLUDE_ASM(Initialize__5cOm10);
+int cOm10::Initialize() {
+    cOmBase::Initialize();
+
+    cVec size(0.872f, 1.34f, 0.872f);
+    {
+        cVec box(size.x, size.y, size.z);
+        cVec ofs(0.0f, 0.0f, 0.0f);
+        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_3, this);
+        if (m_pDamageGive) {
+            pl00 *pl = (pl00 *)Getplayer();
+            m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 2.5f);
+            m_pDamageGive->field_0x46 = 0x52;
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 80.0f);
+            m_pDamageGive->SetDamageCollActive(false);
+        }
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        if (m_pDamageTake) {
+            m_pDamageTake->AddDamageCollCylinder(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box.y, box.x * 0.5f);
+        }
+    }
+    initHp(50);
+    field_0x65c = 0;
+    setMeshDispFromLayer(LAYER_WHOLE, true);
+    setMeshDispFromLayer(LAYER_BROKEN, false);
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    return 1;
+}
 
 void cOm10::Move() {
     if (moveBegin()) {
@@ -159,9 +188,45 @@ void cOm10::R0_die() {
     dieCommon();
 }
 
-INCLUDE_ASM(setPiece__5cOm10iRC4cVecT2);
+void cOm10::setPiece(int no, const cVec &speed, const cVec &rotSpeed) {
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
 
-INCLUDE_ASM(setAllPiece__5cOm10);
+    cVec spd = speed;
+    cVec rot = rotSpeed;
+    spd.x += fRand1_1() * 0.3f;
+    spd.y += fRand0_1() * 0.6f;
+    spd.z += fRand1_1() * 0.3f;
+    rot.x += fRand1_1() * 0.1f;
+    rot.y += fRand1_1() * 0.1f;
+    rot.z += fRand1_1() * 0.1f;
+
+    m_Piece[no].start(&getParts(no)->m_Mtx, spd, rot, -0.02f);
+}
+
+void cOm10::setAllPiece() {
+    if (m_pDamageTake) {
+        m_pDamageTake->SetDamageCollActive(false);
+    }
+    setMeshDispFromLayer(LAYER_WHOLE, false);
+    setMeshDispFromLayer(LAYER_BROKEN, true);
+    setMeshTransFromLayer(LAYER_WHOLE, false);
+    setMeshTransFromLayer(LAYER_BROKEN, false);
+    m_ModelFlag |= 0x10000;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    calcParts();
+
+    cVec speed = m_BreakSpeed;
+    cVec rotSpeed(0.0f, 0.0f, 0.0f);
+    speed *= 0.01f;
+    speed.y += 0.02f * 5.0f;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        setPiece(i, speed, rotSpeed);
+    }
+}
 
 void cOm10::setCarry() {
     bitOff(m_OmStat, OM_STAT_CARRY);

@@ -16,7 +16,9 @@ public:
     void setEventWait();
     void reset();
 
-    u8 field_0x5b0[0xE8];    /* 0x05B0 */
+    u8 field_0x5b0[0x50];    /* 0x05B0 */
+    f32 m_AttackRate;        /* 0x0600 GUESS: the name; the damage of a blow is multiplied by it */
+    u8 field_0x604[0x94];    /* 0x0604 */
     cOmWeapon *m_pWeapon;    /* 0x0698 what he holds, 0 = nothing */
     int field_0x69c;         /* 0x069C */
     cOmThrow *m_pThrowObj;   /* 0x06A0 */
