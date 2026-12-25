@@ -18,35 +18,12 @@
 #include "string.h"
 #include "turn.h"
 
-extern "C" bool func_0026ECC0(cEm00 *pEm); /* it is active */
-
-
 void SetMotionStep(cObjBase *pObj, f32 step);
 
 extern "C" {
 int func_0028FE58(cDataManager *pManager);         /* the number of the kinds that are loaded */
 int func_0028FED8(cDataManager *pManager, u32 no); /* the kind, 0xFFFF: no more */
 void func_00125F38(cPlBase *pPl);
-void func_00291D48(cEmManage *pManage);
-void func_00292018(cEmManage *pManage, int time);
-bool func_00292F18(cEmManage *pManage);
-void func_00292F68(cEmManage *pManage);
-int func_002930A8(cEmManage *pManage);
-void func_002930B8(cEmManage *pManage);
-void func_00293718(cEmManage *pManage, u8 flag);
-void func_00293728(cEmManage *pManage);
-void func_00293738(cEmManage *pManage, u8 flag);
-void func_00293750(cEmManage *pManage);
-void func_00293760(cEmManage *pManage, cEm00 *pEm);
-void func_00294968(cEmManage *pManage, f32 time);
-bool func_00294970(cEmManage *pManage);
-bool func_00294998(cEmManage *pManage);
-void func_002949C8(cEmManage *pManage);
-bool func_002949E8(cEmManage *pManage, u32 num);
-bool func_00294A68(cEmManage *pManage);
-bool func_00294A78(cEmManage *pManage);
-void func_00294A88(cEmManage *pManage);
-void func_00294AD8(cEmManage *pManage);
 }
 
 EM_NODE::EM_NODE() {
@@ -91,14 +68,14 @@ void cEmManage::init() {
     m_List.m_pLast = 0;
     m_EmNum = 0;
     m_GroupNum = 0;
-    field_0x55c = 0;
+    m_SerialNo = 0;
     m_SpeedRate = 1.0f;
-    field_0x53f = irand() % 5;
-    field_0x53e = 0;
-    field_0x540 = 0;
-    field_0x541 = 0;
-    field_0x560 = 0;
-    field_0x564 = 0;
+    m_LotCount = irand() % 5;
+    m_Count = 0;
+    m_Wait540 = 0;
+    m_Wait541 = 0;
+    m_pPairEm = 0;
+    m_pPairEm2 = 0;
     field_0x568 = 0;
     field_0x56c = 0;
     field_0x570 = 0;
@@ -107,10 +84,10 @@ void cEmManage::init() {
     field_0x590 = 0;
     field_0x594 = 0;
     for (i = 0; i < 2; i++) {
-        field_0x5ac[i] = 0;
+        m_pOmbb[i] = 0;
     }
     for (i = 0; i < 5; i++) {
-        field_0x574[i] = 0;
+        m_pEm270[i] = 0;
     }
     m_DarkWorld = 0;
     scrArray.field_0x04 = 0;
@@ -124,12 +101,12 @@ void cEmManage::roomInit() {
 }
 
 void cEmManage::Main() {
-    func_00294AD8(this);
+    moveBegin();
     if (Sys.m_StopFlag[0] & cSys::STOPFLAG_EM_MOVE) {
         return;
     }
-    if (field_0x510) {
-        field_0x510--;
+    if (m_EmWait) {
+        m_EmWait--;
     }
     if (m_SlotWait) {
         m_SlotWait--;
@@ -140,8 +117,8 @@ void cEmManage::Main() {
     if (m_BigHitEffWait) {
         m_BigHitEffWait--;
     }
-    if (field_0x539) {
-        field_0x539--;
+    if (m_IntervalWait) {
+        m_IntervalWait--;
     }
     if (field_0x53a) {
         field_0x53a--;
@@ -155,75 +132,75 @@ void cEmManage::Main() {
     if (m_PlSorry) {
         m_PlSorry--;
     }
-    if (field_0x544 > 0.0f) {
-        field_0x544 -= m_SpeedRate;
+    if (m_WaitTime > 0.0f) {
+        m_WaitTime -= m_SpeedRate;
     }
-    if (field_0x540) {
-        field_0x540--;
+    if (m_Wait540) {
+        m_Wait540--;
     }
-    if (field_0x541) {
-        field_0x541--;
+    if (m_Wait541) {
+        m_Wait541--;
     }
-    if (field_0x542) {
-        field_0x542--;
+    if (m_SeWait) {
+        m_SeWait--;
     }
-    if (field_0x560 && (field_0x560->m_ModelFlag & 0x80000000)) {
-        field_0x560 = 0;
+    if (m_pPairEm && (m_pPairEm->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pPairEm = 0;
     }
-    if (field_0x564 && (field_0x564->m_ModelFlag & 0x80000000)) {
-        field_0x564 = 0;
+    if (m_pPairEm2 && (m_pPairEm2->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pPairEm2 = 0;
     }
-    if (field_0x568 && (field_0x568->m_ModelFlag & 0x80000000)) {
+    if (field_0x568 && (field_0x568->m_ModelFlag & cObj::MODEL_RELEASED)) {
         field_0x568 = 0;
     }
-    if (field_0x56c && (field_0x56c->m_ModelFlag & 0x80000000)) {
+    if (field_0x56c && (field_0x56c->m_ModelFlag & cObj::MODEL_RELEASED)) {
         field_0x56c = 0;
     }
-    if (field_0x570 && (field_0x570->m_ModelFlag & 0x80000000)) {
+    if (field_0x570 && (field_0x570->m_ModelFlag & cObj::MODEL_RELEASED)) {
         field_0x570 = 0;
     }
-    if (field_0x588 && (field_0x588->m_ModelFlag & 0x80000000)) {
+    if (field_0x588 && (field_0x588->m_ModelFlag & cObj::MODEL_RELEASED)) {
         field_0x588 = 0;
     }
-    if (field_0x58c && (field_0x58c->m_ModelFlag & 0x80000000)) {
+    if (field_0x58c && (field_0x58c->m_ModelFlag & cObj::MODEL_RELEASED)) {
         field_0x58c = 0;
     }
-    if (field_0x590 && (field_0x590->m_ModelFlag & 0x80000000)) {
+    if (field_0x590 && (field_0x590->m_ModelFlag & cObj::MODEL_RELEASED)) {
         field_0x590 = 0;
     }
-    if (field_0x594 && (field_0x594->m_ModelFlag & 0x80000000)) {
+    if (field_0x594 && (field_0x594->m_ModelFlag & cObj::MODEL_RELEASED)) {
         field_0x594 = 0;
     }
     u32 i;
     for (i = 0; i < 5; i++) {
-        if (field_0x574[i] && (field_0x574[i]->m_ModelFlag & 0x80000000)) {
-            field_0x574[i] = 0;
+        if (m_pEm270[i] && (m_pEm270[i]->m_ModelFlag & cObj::MODEL_RELEASED)) {
+            m_pEm270[i] = 0;
         }
     }
     for (i = 0; i < 2; i++) {
-        if (field_0x5ac[i] && (field_0x5ac[i]->m_ModelFlag & 0x80000000)) {
-            field_0x5ac[i] = 0;
+        if (m_pOmbb[i] && (m_pOmbb[i]->m_ModelFlag & cObj::MODEL_RELEASED)) {
+            m_pOmbb[i] = 0;
         }
     }
-    if (field_0x5a3 == 3) {
-        field_0x5a0 = 1;
+    if (m_PairReady == 3) {
+        m_PairStart = 1;
     } else {
-        field_0x5a0 = 0;
+        m_PairStart = 0;
     }
-    if (field_0x5a4 == 3) {
-        field_0x5a1 = 1;
+    if (m_PairReady2 == 3) {
+        m_PairStart2 = 1;
     } else {
-        field_0x5a1 = 0;
+        m_PairStart2 = 0;
     }
-    if (field_0x5a5) {
-        field_0x5a2 = 1;
+    if (m_PairFlag) {
+        m_PairFlagOn = 1;
     } else {
-        field_0x5a2 = 0;
+        m_PairFlagOn = 0;
     }
-    if (field_0x560 == 0 || field_0x564 == 0) {
-        field_0x5a0 = 0;
-        field_0x5a1 = 0;
-        field_0x5a2 = 0;
+    if (m_pPairEm == 0 || m_pPairEm2 == 0) {
+        m_PairStart = 0;
+        m_PairStart2 = 0;
+        m_PairFlagOn = 0;
     }
     func_00125F38(Getplayer());
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
@@ -234,8 +211,8 @@ void cEmManage::Main() {
         }
     }
     m_SpeedRate = 1.0f;
-    func_00291D48(this);
-    func_00292F68(this);
+    moveDarkWorld();
+    moveEnd();
 }
 
 cEmBase *cEmManage::EntryEm(SET_EM_DATA *pData, int group, cEmBase *pParent) {
@@ -381,7 +358,7 @@ INCLUDE_ASM(ckNearActiveEm__9cEmManageRC4cVecP7cEmBasef);
 
 INCLUDE_ASM(SetEmAnger__9cEmManageG4cVecfff);
 
-INCLUDE_ASM(func_00291D48);
+INCLUDE_ASM(moveDarkWorld__9cEmManage);
 
 bool cEmManage::DarkWorldCk() {
     return m_DarkWorld != 0;
@@ -396,9 +373,9 @@ void cEmManage::SetDangerPos(const cVec &pos, int time) {
     m_DangerTime = time;
 }
 
-void func_00292018(cEmManage *pManage, int time) {
-    if (pManage->field_0x510 < time) {
-        pManage->field_0x510 = time;
+void cEmManage::SetEmWait(int time) {
+    if (m_EmWait < time) {
+        m_EmWait = time;
     }
 }
 
@@ -526,11 +503,11 @@ bool cEmManage::CkBigHitEffWait() {
     return m_BigHitEffWait != 0;
 }
 
-bool func_00292F18(cEmManage *pManage) {
-    if (pManage->field_0x539) {
+bool cEmManage::startInterval() {
+    if (m_IntervalWait) {
         return false;
     }
-    pManage->field_0x539 = 15;
+    m_IntervalWait = 15;
     return true;
 }
 
@@ -544,19 +521,19 @@ f32 cEmManage::GetSpeedRate() {
     return m_SpeedRate * Sys.m_SpeedRate;
 }
 
-void func_00292F68(cEmManage *) {
+void cEmManage::moveEnd() {
 }
 
 INCLUDE_ASM(func_00292F70);
 
-int func_002930A8(cEmManage *pManage) {
-    int no = pManage->field_0x55c;
-    pManage->field_0x55c = no + 1;
+int cEmManage::getSerialNo() {
+    int no = m_SerialNo;
+    m_SerialNo = no + 1;
     return no;
 }
 
-void func_002930B8(cEmManage *pManage) {
-    pManage->field_0x53a = 2;
+void cEmManage::setTimer53a() {
+    field_0x53a = 2;
 }
 
 void cEmManage::SetPlBombHit() {
@@ -589,42 +566,42 @@ EM_NODE *cEmManage::getEmTop() {
 
 INCLUDE_ASM(func_00293138);
 
-void func_00293718(cEmManage *pManage, u8 flag) {
-    pManage->field_0x5a3 |= flag;
+void cEmManage::setPairReady(u8 flag) {
+    m_PairReady |= flag;
 }
 
-void func_00293728(cEmManage *pManage) {
-    pManage->field_0x5a3 = 0;
-    pManage->field_0x5a0 = 0;
+void cEmManage::clearPairReady() {
+    m_PairReady = 0;
+    m_PairStart = 0;
 }
 
-void func_00293738(cEmManage *pManage, u8 flag) {
-    pManage->field_0x5a4 |= flag;
+void cEmManage::setPairReady2(u8 flag) {
+    m_PairReady2 |= flag;
 }
 
-void func_00293750(cEmManage *pManage) {
-    pManage->field_0x5a5 |= 1;
+void cEmManage::setPairFlag() {
+    m_PairFlag |= 1;
 }
 
-void func_00293760(cEmManage *pManage, cEm00 *pEm) {
+void cEmManage::entryEm270(cEm00 *pEm) {
     if (pEm == 0) {
         return;
     }
     switch (pEm->field_0x564) {
     case 0x270:
-        pManage->field_0x574[1] = pEm;
+        m_pEm270[1] = pEm;
         break;
     case 0x271:
-        pManage->field_0x574[2] = pEm;
+        m_pEm270[2] = pEm;
         break;
     case 0x272:
-        pManage->field_0x574[3] = pEm;
+        m_pEm270[3] = pEm;
         break;
     case 0x273:
-        pManage->field_0x574[4] = pEm;
+        m_pEm270[4] = pEm;
         break;
     case 0x274:
-        pManage->field_0x574[0] = pEm;
+        m_pEm270[0] = pEm;
         break;
     }
 }
@@ -637,8 +614,8 @@ INCLUDE_ASM(func_00294488);
 
 void cEmManage::EntryOmbb(cOmBase *pOmbb) {
     for (u32 i = 0; i < 2; i++) {
-        if (field_0x5ac[i] == 0) {
-            field_0x5ac[i] = pOmbb;
+        if (m_pOmbb[i] == 0) {
+            m_pOmbb[i] = pOmbb;
             return;
         }
     }
@@ -648,7 +625,7 @@ cOmBase *cEmManage::GetOmbb(u32 no) {
     if (no >= 2) {
         return 0;
     }
-    return field_0x5ac[no];
+    return m_pOmbb[no];
 }
 
 void cEmManage::setSuspend(bool suspend) {
@@ -660,57 +637,57 @@ void cEmManage::setSuspend(bool suspend) {
     }
 }
 
-void func_00294968(cEmManage *pManage, f32 time) {
-    pManage->field_0x544 = time;
+void cEmManage::SetWaitTime(f32 time) {
+    m_WaitTime = time;
 }
 
-bool func_00294970(cEmManage *pManage) {
-    return pManage->field_0x544 > 0.0f;
+bool cEmManage::CkWaitTime() {
+    return m_WaitTime > 0.0f;
 }
 
-bool func_00294998(cEmManage *pManage) {
-    if (pManage->field_0x53e) {
-        func_002949C8(pManage);
+bool cEmManage::useCount() {
+    if (m_Count) {
+        decCount();
         return true;
     }
     return false;
 }
 
-void func_002949C8(cEmManage *pManage) {
-    if (pManage->field_0x53e) {
-        pManage->field_0x53e--;
+void cEmManage::decCount() {
+    if (m_Count) {
+        m_Count--;
     }
 }
 
-bool func_002949E8(cEmManage *pManage, u32 num) {
+bool cEmManage::drawLot(u32 num) {
     u8 n = irand() % num;
     if ((irand() & 3) == 0) {
-        pManage->field_0x53f = 0;
+        m_LotCount = 0;
     }
-    if (pManage->field_0x53f >= n) {
-        pManage->field_0x53f = 0;
+    if (m_LotCount >= n) {
+        m_LotCount = 0;
         return true;
     }
-    pManage->field_0x53f++;
+    m_LotCount++;
     return false;
 }
 
-bool func_00294A68(cEmManage *pManage) {
-    return pManage->field_0x540 != 0;
+bool cEmManage::CkWait540() {
+    return m_Wait540 != 0;
 }
 
-bool func_00294A78(cEmManage *pManage) {
-    return pManage->field_0x541 != 0;
+bool cEmManage::CkWait541() {
+    return m_Wait541 != 0;
 }
 
-void func_00294A88(cEmManage *pManage) {
-    if (pManage->field_0x542 == 0) {
-        pManage->field_0x542 = 150;
+void cEmManage::callSe() {
+    if (m_SeWait == 0) {
+        m_SeWait = 150;
         Snd.SeCall((eSeBlk)2, 0xA4, -1, -1, 0, 0);
     }
 }
 
-void func_00294AD8(cEmManage *) {
+void cEmManage::moveBegin() {
 }
 
 INCLUDE_ASM(func_00294AE0);

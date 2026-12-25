@@ -12,6 +12,7 @@ public:
     enum eGameObjFlag {
         GAMEOBJ_CLIP_0 = 0, /* the numbers of the bits in m_GameObjFlag; isClip is true with one of these two */
         GAMEOBJ_CLIP_1 = 1,
+        GAMEOBJ_NO_SCR_COLL = 2, /* the scenery does not stop it (cEmWrap::setScrCollEnable) */
         GAMEOBJ_SUSPEND = 3
     };
 

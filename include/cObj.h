@@ -9,7 +9,8 @@ class cObj : public cModel {
 public:
     enum eModelFlag {
         MODEL_FADE = 0x10,     /* m_Color.w is between 0 and 1: the model is half transparent */
-        MODEL_SUSPEND = 0x8000 /* in m_ModelFlag */
+        MODEL_SUSPEND = 0x8000, /* in m_ModelFlag */
+        MODEL_RELEASED = 0x80000000 /* GUESS: the name; cEmManage forgets such an enemy */
     };
 
     cObj();

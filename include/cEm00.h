@@ -41,6 +41,13 @@ public:
     void offSunglass(bool a);
     void setEm65Separate();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
+    int ckGoto();
+    bool CkActive();
+    void SetKeepPos(const cVec &pos);
+    void SetKeepLength(f32 length);
+    void clearNoMove();
+    void setLockOff(bool on);
+    void setAlphaMode(bool on);
     void setR302Switch(); /* he goes to the switch of the gates in the room r302 */
     int ckBananaDance();
     bool isClothWind(); /* GUESS: the name; for the kind OBJ_ID_EM11 only: cEm12 blows its cloth up */

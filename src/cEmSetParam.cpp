@@ -1,17 +1,29 @@
+#include <new>
+
 #include "cEmSetParam.h"
 #include "cEmBase.h"
+#include "cCoreSave.h"
+#include "cDataManager.h"
 #include "cEmManage.h"
 #include "cRoomSave.h"
 #include "cScenario.h"
 #include "Sys.h"
 #include "include_asm.h"
+#include "memory.h"
+#include "rnd.h"
 #include "string.h"
+
+/* loads the data of an enemy that can come later, with its sounds */
+static inline void loadEm(eObjId id) {
+    g_EmdManager.loadWait(id, RoomHeap, true);
+    g_EmdManager.loadSeWait(id, id, 0);
+}
 
 extern "C" cEmBase *func_002951B0(cEmSetParam *pSet, EM_SAVE *pSave); /* 0: it could not be made */
 
 void cEmSetParam::roomInit() {
-    field_0x08 = 0;
-    field_0x0c = 0;
+    m_pFile = 0;
+    m_pSet = 0;
     initSlot();
 }
 
@@ -20,7 +32,30 @@ void cEmSetParam::rewriteDataSet(void *data) {
     setData(data);
 }
 
-INCLUDE_ASM(setData__11cEmSetParamPv);
+int cEmSetParam::setData(void *data) {
+    if (!(g_RoomSave.m_pSave->field_0x00 & 0x80000000)) {
+        if (data == 0) {
+            return 0;
+        }
+        EM_SET_FILE *pFile = (EM_SET_FILE *)data;
+        m_pFile = pFile;
+        if (pFile->magic != EM_SET_FILE::MAGIC) {
+            m_pFile = 0;
+            return 0;
+        }
+        if (pFile->num == 0) {
+            g_RoomSave.setEmNum(0);
+            g_RoomSave.m_pSave->field_0x00 |= 0x80000000;
+            m_pFile = 0;
+            return 0;
+        }
+        m_pSet = pFile->getSet();
+        g_RoomSave.initEm(pFile->num, m_pSet);
+        initSlot();
+        g_RoomSave.m_pSave->field_0x00 |= 0x80000000;
+    }
+    return 1;
+}
 
 void cEmSetParam::setEmData(void *data) {
     if (setData(data)) {
@@ -30,7 +65,41 @@ void cEmSetParam::setEmData(void *data) {
 
 INCLUDE_ASM(setEmAll__11cEmSetParam);
 
-INCLUDE_ASM(func_00294F70);
+void cEmSetParam::loadExtraEm() {
+    if (Sys.m_RoomNo == 0x506) {
+        return;
+    }
+    switch (m_ExtraId) {
+    case 0x209:
+        loadEm((eObjId)0x209);
+        return;
+    case 0x220:
+        loadEm((eObjId)0x220);
+        return;
+    case 0x223:
+        loadEm((eObjId)0x223);
+        return;
+    }
+    switch (Sys.m_RoomNo) {
+    case 0x801:
+        loadEm((eObjId)0x220);
+        return;
+    case 0x600:
+    case 0x604:
+    case 0x702:
+        loadEm((eObjId)0x209);
+        return;
+    case 0x409:
+    case 0x802:
+        loadEm((eObjId)0x223);
+        return;
+    }
+    if (Sys.m_Stage >= 5 && (Rnd() & 3) == 0 && CoreSave.getGameLevel() >= 3) {
+        loadEm((eObjId)0x223);
+        return;
+    }
+    loadEm((eObjId)0x220);
+}
 
 INCLUDE_ASM(func_002951B0);
 
@@ -94,7 +163,7 @@ void cEmSetParam::stopEmSet1Time() {
 void cEmSetParam::initSlot() {
     if (!(Sys.m_Flag584 & 0x1000000) && g_Sce->m_IsExtraGame != 1) {
         memset(m_Keep, 0, sizeof(m_Keep));
-        field_0x04 = 0xFFFF;
+        m_ExtraId = 0xFFFF;
     }
 }
 
@@ -121,7 +190,23 @@ void cEmSetParam::saveHp(cEmBase *pEm) {
 
 INCLUDE_ASM(keepEm__11cEmSetParamP7cEmBase);
 
-INCLUDE_ASM(func_00295860);
+bool cEmSetParam::setKeptEm() {
+    if (g_Sce->m_IsExtraGame == 1) {
+        return false;
+    }
+    int num = 0;
+    for (u32 i = 0; i < 2; i++) {
+        EM_SAVE *pSave = &m_Keep[i];
+        if (pSave->m_No) {
+            cEmBase *pEm = func_002951B0(this, pSave);
+            pEm->setHp(pSave->m_Hp);
+            num++;
+            m_ExtraId = pSave->m_IdLow + OBJ_ID_EM;
+            pSave->m_No = 0;
+        }
+    }
+    return num != 0;
+}
 
 INCLUDE_ASM(func_00295928);
 

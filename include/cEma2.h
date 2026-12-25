@@ -16,6 +16,7 @@ public:
     virtual bool isClip() const;
     virtual void vfunc_20();
     void setDamage();
+    void StartEscape();
     void SetEscPos(const cVec &pos);
     void SetPoison();
     void SetPoisonDie();

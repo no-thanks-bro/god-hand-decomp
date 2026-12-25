@@ -13,11 +13,12 @@ class cEmWrap {
 public:
     cEmWrap(u8 no) { m_No = no; }
 
+    bool searchEm(); /* sets m_pEm; false: there is no such enemy */
     void setPos(const cVec &pos);
     void setPos(const cVec &pos, f32 angY);
     cVec &getPos();
     cVec &getRot();
-    void release();
+    int release(); /* 0: there was none */
     void setMutekiTimer(f32 time); /* cannot be hurt for that time */
     void setSuspend(bool on);
     void setLockOff(bool on);

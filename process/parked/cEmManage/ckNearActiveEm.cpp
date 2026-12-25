@@ -8,7 +8,7 @@ bool cEmManage::ckNearActiveEm(const cVec &pos, cEmBase *pSelf, f32 range) {
         int id = pEm->m_Id;
         if (id < OBJ_ID_EM) continue;
         if (id >= 0x250) continue;
-        if (!func_0026ECC0((cEm00 *)pEm)) continue;
+        if (!((cEm00 *)pEm)->CkActive()) continue;
         if (capVu0MagnitudeSqXZ(*pEm->m_pPos, pos) < range * range) {
             return true;
         }

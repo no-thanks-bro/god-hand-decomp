@@ -1,2 +1,8 @@
 image,addr,name,from
+main,0x26e7a0,SetKeepLength__5cEm00f,ours
+main,0x26e7a8,SetKeepPos__5cEm00RC4cVec,ours
+main,0x26ea28,ckGoto__5cEm00,ours
+main,0x26ecc0,CkActive__5cEm00,ours
+main,0x2736f8,clearNoMove__5cEm00,ours
 main,0x2744b8,isClothWind__5cEm00,ours
+main,0x276090,setLockOff__5cEm00b,ours

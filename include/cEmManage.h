@@ -17,7 +17,6 @@ struct SET_EM_DATA {
     SET_EM_DATA() { m_No = 0xFF; }
 
     eObjId m_Id;         /* 0x00 */
-    u8 field_0x04[0xC];  /* 0x04 */
     cVec m_Pos;          /* 0x10 */
     f32 m_AngY;          /* 0x20 */
     u32 m_Flag;          /* 0x24 */
@@ -25,7 +24,6 @@ struct SET_EM_DATA {
     int field_0x2c;      /* 0x2C */
     u8 field_0x30;       /* 0x30 */
     u8 m_No;             /* 0x31: cEmBase::m_DeadFlagNo, 0xFF = none */
-    u8 field_0x32[0xE];  /* 0x32 */
     /* size 0x40 */
 };
 
@@ -131,12 +129,33 @@ public:
     void EntryOmbb(cOmBase *pOmbb);
     cOmBase *GetOmbb(u32 no); /* the first two objects of the class cOmbb; 0: there is none */
     void setSuspend(bool suspend);
+    /* GUESS: the names of these */
+    void moveDarkWorld(); /* GUESS: the name; it changes m_DarkWorld */
+    void SetEmWait(int time);
+    bool startInterval(); /* false: the last one was less than 15 frames ago */
+    void moveEnd(); /* the end of Main; empty */
+    int getSerialNo();
+    void setTimer53a();
+    void setPairReady(u8 flag); /* 1 and 2: both of the pair */
+    void clearPairReady();
+    void setPairReady2(u8 flag);
+    void setPairFlag();
+    void entryEm270(cEm00 *pEm); /* the kinds 0x270 to 0x274 */
+    void SetWaitTime(f32 time);
+    bool CkWaitTime();
+    bool useCount(); /* false: nothing is left */
+    void decCount();
+    bool drawLot(u32 num); /* one time in about num true, at the latest the num-th time */
+    bool CkWait540();
+    bool CkWait541();
+    void callSe(); /* a sound, not more often than every 150 frames */
+    void moveBegin(); /* the beginning of Main; empty */
 
-    EM_NODE m_Node[NODE_NUM]; /* 0x000 */
+    EM_NODE m_Node[NODE_NUM];/* 0x000 */
     EM_LIST m_List;         /* 0x500 */
     int m_EmNum;            /* 0x508 */
     int m_GroupNum;         /* 0x50C */
-    int field_0x510;        /* 0x510 */
+    int m_EmWait;           /* 0x510 */
     int m_SlotWait;         /* 0x514 */
     u8 m_DarkWorld;         /* 0x518 */
     u8 field_0x519[0x7];    /* 0x519 */
@@ -144,43 +163,43 @@ public:
     int m_DangerTime;       /* 0x530 */
     int field_0x534;        /* 0x534 ? */
     s8 m_BigHitEffWait;     /* 0x538 */
-    s8 field_0x539;         /* 0x539 */
+    s8 m_IntervalWait;      /* 0x539 */
     s8 field_0x53a;         /* 0x53A */
     s8 m_PlBombHit;         /* 0x53B */
     s8 m_PlCatched;         /* 0x53C */
     s8 m_PlSorry;           /* 0x53D */
-    s8 field_0x53e;         /* 0x53E */
-    s8 field_0x53f;         /* 0x53F */
-    s8 field_0x540;         /* 0x540 */
-    s8 field_0x541;         /* 0x541 */
-    s16 field_0x542;        /* 0x542 */
-    f32 field_0x544;        /* 0x544 */
+    s8 m_Count;             /* 0x53E */
+    s8 m_LotCount;          /* 0x53F */
+    s8 m_Wait540;           /* 0x540 */
+    s8 m_Wait541;           /* 0x541 */
+    s16 m_SeWait;           /* 0x542 */
+    f32 m_WaitTime;         /* 0x544 */
     f32 m_SpeedRate;        /* 0x548 */
     u8 field_0x54c[0x4];    /* 0x54C */
     int field_0x550;        /* 0x550 ? */
     int field_0x554;        /* 0x554 ? */
     int field_0x558;        /* 0x558 ? */
-    int field_0x55c;        /* 0x55C */
-    cEm00 *field_0x560;     /* 0x560 ? */
-    cEm00 *field_0x564;     /* 0x564 ? */
+    int m_SerialNo;         /* 0x55C */
+    cEm00 *m_pPairEm;       /* 0x560: this and the others up to 0x594 are set to 0 when the enemy is taken away */
+    cEm00 *m_pPairEm2;      /* 0x564 ? */
     cEm00 *field_0x568;     /* 0x568 ? */
     cEm00 *field_0x56c;     /* 0x56C ? */
     cEm00 *field_0x570;     /* 0x570 ? */
-    cEm00 *field_0x574[5];  /* 0x574: the kinds 0x270 to 0x274, 0x274 first */
+    cEm00 *m_pEm270[5];     /* 0x574: the kinds 0x270 to 0x274, 0x274 first */
     cEm00 *field_0x588;     /* 0x588 ? */
     cEm00 *field_0x58c;     /* 0x58C ? */
     cEm00 *field_0x590;     /* 0x590 ? */
     cEm00 *field_0x594;     /* 0x594 ? */
     u8 field_0x598[0x8];    /* 0x598 */
-    u8 field_0x5a0;         /* 0x5A0 ? */
-    u8 field_0x5a1;         /* 0x5A1 ? */
-    u8 field_0x5a2;         /* 0x5A2 */
-    u8 field_0x5a3;         /* 0x5A3 */
-    u8 field_0x5a4;         /* 0x5A4 */
-    u8 field_0x5a5;         /* 0x5A5 */
+    u8 m_PairStart;         /* 0x5A0 ? */
+    u8 m_PairStart2;        /* 0x5A1 ? */
+    u8 m_PairFlagOn;        /* 0x5A2 */
+    u8 m_PairReady;         /* 0x5A3 */
+    u8 m_PairReady2;        /* 0x5A4 */
+    u8 m_PairFlag;          /* 0x5A5 */
     u8 field_0x5a6[0x2];    /* 0x5A6 */
     int field_0x5a8;        /* 0x5A8 ? */
-    cOmBase *field_0x5ac[2];/* 0x5AC */
+    cOmBase *m_pOmbb[2];    /* 0x5AC */
     u8 field_0x5b4;         /* 0x5B4 */
     u8 field_0x5b5;         /* 0x5B5 */
     u8 field_0x5b6[0x647B]; /* 0x5B6 */
