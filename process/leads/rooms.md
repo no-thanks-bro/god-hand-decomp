@@ -12,11 +12,13 @@
 - `_Alloc_traits<cObj *, ...>::_S_instanceless` (45 modules) is a static member of a template and stands behind all `.rodata`: row `inline`, column `.rodata`. In r501 jump tables of inline functions stand behind it
   too; there the column is empty, and the last file keeps them. Settle this before r501 is complete.
 
-## The skeleton (read in r703, r207, r502; not compiled yet)
+## The skeleton (r703 is written: `process/parked/r703/r703.cpp`, all 5 functions match; it waits for the headers of other owners. r207 and r502 only read)
 
 - `RxxxInit()` makes the room's object with `new` (1 byte in the small rooms, so a class without members; other rooms name it `cRxxx`) and keeps it in a static pointer, the first word of the room's `.bss`; `RxxxMove()` is often empty. r207 and r502 are only that.
 - Then the room's tasks, static functions without a name: `g_Sce->taskExec(func, -1)` starts one, `g_Sce` + 0x20 is the running `cTaskWork` (`cTaskManager` at 0x1c, its member 4): `sleep(n)` and `exit()` are called on it, surely
   through small inline functions of `cScenario`. Waiting: `while (!g_Sce->isEventStartOk()) sleep(1)`.
 - `g_RoomSave` holds a pointer; the word at 4 of what it points to are the room's flags (0x80000000 the opening scene was shown, 0x40000000 the room is done, in r703). `getFree(n)` gives the address of one of 16 free words.
 - r703: `func_00000210` = opening scene (event 0x7a), check point, then `func_000003C8`; that one waits until the enemy 0 (`cEmWrap`, first byte = number) is dead, then `func_00000300` = jump to room 0x701.
-- Global pointers: in r703 the store into the flags of `g_RoomSave` stands in front of a load of `g_Sce` (0x300) and of `g_SaveManager` (0x210), but each is loaded there for the first time in its block; neither shows whether the game reads again.
+- Global pointers in r703: `taskClear` (0x300) shows the form. After the store into the flags of `g_RoomSave` the game loads `g_Sce` late: with `cScenario *g_Sce` 95.9% (`order`), with an object that holds the pointer
+  and has `operator->` it matches. `R703Init`, `taskOpening` (0x210) and `taskBattle` (0x3c8) match with both forms, so they prove nothing. `g_SaveManager`, `Cockpit` and the pointer in `g_RoomSave` were tried only as plain pointers and match.
+- `getFree` as `u32 &getFree(u32)` matches, a pointer as return value was not tried. The object made in `R703Init` is a class without members, `new cR703`.
