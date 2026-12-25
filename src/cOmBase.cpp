@@ -54,8 +54,8 @@ int cOmBase::Initialize() {
     field_0x254 |= 0x80000000;
     field_0x254 |= 0x8000000;
     field_0x4a8 |= 0x10000000;
-    field_0x570 = -1;
-    field_0x574 = 2;
+    m_MotionEffNo = -1;
+    m_MotionEffErase = 2;
     field_0x3a8 = 1.0f;
     if (m_Id == 0x359) {
         Cockpit->m_MiddleBoss.setObj(this);

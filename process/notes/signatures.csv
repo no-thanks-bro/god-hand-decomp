@@ -69,9 +69,9 @@ addr,name,declaration,sure,proof
 0x295f80,setGoto__7cEmWrapRC4cVec14EM00_GOTO_TYPEUif,"void cEmWrap::setGoto(const cVec &, EM00_GOTO_TYPE, u32, f32)",yes,no caller reads a result
 0x296370,playStartWait__6cEventi,void cEvent::playStartWait(int),yes,no caller reads a result
 0x2a7498,SetTgtTurn__8cGameObjRC4cVecf,"void cGameObj::SetTgtTurn(const cVec &, f32)",yes,no caller reads a result
-0x2a84a8,KillMotionEffect__FP8cObjBase,void KillMotionEffect(cObjBase *obj),yes,KillEffect for each effect of the sequence 0x42C and for 0x570
-0x2a8578,SetMotion__FP8cObjBaseUiUiUifUsUs,"void SetMotion(cObjBase *obj, u32 motion, u32 seq, u32 frames, f32 start, u16 flag, u16 keepEffect)",yes,hands its arguments on to setMotionInfo with the speed 0x5A8; both u16 are cut with andi; no caller reads a result
-0x2a8608,SetMotionEffect__FP8cObjBase12eEffDataType6eEffIdi13eEspEraseModeP4cObj,"void SetMotionEffect(cObjBase *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *target)",args?,"SetEffect(type, id, obj, &param, no, target); no and erase go to 0x570 and 0x574, which KillEffect reads"
+0x2a84a8,KillMotionEffect__FP8cGameObj,void KillMotionEffect(cObjBase *obj),yes,KillEffect for each effect of the sequence 0x42C and for 0x570
+0x2a8578,SetMotion__FP8cGameObjUiUiUifUsUs,"void SetMotion(cObjBase *obj, u32 motion, u32 seq, u32 frames, f32 start, u16 flag, u16 keepEffect)",yes,hands its arguments on to setMotionInfo with the speed 0x5A8; both u16 are cut with andi; no caller reads a result
+0x2a8608,SetMotionEffect__FP8cGameObj12eEffDataType6eEffIdi13eEspEraseModeP4cObj,"void SetMotionEffect(cObjBase *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *target)",args?,"SetEffect(type, id, obj, &param, no, target); no and erase go to 0x570 and 0x574, which KillEffect reads"
 0x2a9680,free__5cHeapPv,void cHeap::free(void *),yes,no caller reads a result
 0x2aa410,getIDWork__7cIDBasei,cIDWork *cIDBase::getIDWork(int),yes,"returns an element of the array of cIDWork, else the common empty one"
 0x2aaa40,move__7cIDBase,void cIDBase::move(),yes,no caller reads a result

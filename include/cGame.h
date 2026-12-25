@@ -3,16 +3,20 @@
 #define CGAME_H
 
 #include "types.h"
+#include "PathFinding.h"
 
 class cGame {
 public:
     void gameLoop();
     void setReleaseActiveHeap(int);
     int isReleaseActiveHeap();
+    PathFinding *getPath() { return &m_Path; } /* GUESS: the name */
 
-    u8 field_0x000[0x1A8]; /* 0x000 */
+    u8 field_0x000[0x18C]; /* 0x000 */
+    PathFinding m_Path;    /* 0x18C the ways of the room */
+    u8 field_0x1a0[0x8];   /* 0x1A0 */
     int field_0x1a8;       /* 0x1A8 */
-    f32 field_0x1ac;       /* 0x1AC */
+    f32 m_PathHeight;      /* 0x1AC GUESS: the ways are looked for at this height above the ground */
     s16 m_NoSubScrTime;    /* 0x1B0 frames in which the button does not open the sub screen */
     s16 field_0x1b2;       /* 0x1B2 */
     /* size 0x1B4 or more */

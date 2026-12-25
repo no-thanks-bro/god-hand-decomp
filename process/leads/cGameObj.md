@@ -28,4 +28,6 @@
 - `setTextureExchange` fills 16 bytes at 0x2D4 (`cObj::field_0x2d4`) with 0xFF: they belong to `cModel`, or its size is larger than 0x2D0. Not settled.
 - `cObj`: `setId` (0x14e690) sets `m_IdFlag` by the group of the number: 0x80000000 player, 0x40000000 enemy, 0x20000000 `cOm` and `cOl`, 0x10000000 0x500, 0x800000 0x600; each test is the open inline range check, as in
   `cObjBaseArray::SearchOM`. The destructor releases the number in `g_EmdManager` if it `isLoaded` there (== 1), else in `g_DataManager`. 0x14e818: turns `m_Rot.y` to a place, at most by the given angle. 0x14e778: 0x155d60 for each mesh, with 0 and 1.
-- Not looked at yet: `src/cGameObj.cpp` (no file, `newunit.py cGameObj`), the rest of `cModel`.
+- `src/cGameObj.cpp`: the net of ways (`PathFinding.h`: points, lines, `Game.m_Path`); `searchRoute` fills `m_RoutePointNo`, `m_RoutePos`, `m_RouteDirect`. Its three searches are parked, each with its reason.
+  0x2a8a08 to 0x2a9300 are the eleven functions of the C++ library's `sort()` for `NEAR_POINT` (`stl_algo.h`, nine match); they stay assembly until `searchNearPoint` matches, because only that call makes them.
+- `CamManager` is declared as a `cCamera`; its real class is open. Not looked at yet: the rest of `cModel` and `cObj`.

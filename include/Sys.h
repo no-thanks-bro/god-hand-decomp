@@ -65,7 +65,9 @@ public:
     sceGsDBuffDc m_DBuff;             /* 0x220 */
     unsigned char m_Unknown550[0x4];  /* 0x550 */
     u32 *m_pTex;                      /* 0x554 GUESS: textures that are always there; [2] is the offset of the one for the parts of the screen */
-    unsigned char m_Unknown558[0xC];  /* 0x558 */
+    unsigned char m_Unknown558[0x4];  /* 0x558 */
+    f32 m_FrameStep;                  /* 0x55C GUESS: a speed for each frame is multiplied by it */
+    unsigned char m_Unknown560[0x4];  /* 0x560 */
     int m_Unknown564;                 /* 0x564 classFADE::start shifts the number of frames to the left by it */
     u8 m_Unknown568;                  /* 0x568 */
     u8 m_FrameRate;                   /* 0x569 GUESS: 1: 60 frames in a second, else 30 */

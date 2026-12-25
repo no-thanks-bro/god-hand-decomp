@@ -57,7 +57,7 @@ cVec func_001565A0(const cVec &p, const cVec &a, const cVec &b) {
     return cross(u, cross(u, w));
 }
 f32 func_00101E28(const cVec *);
-cVec func_001569A0(const cVec &, const cVec &, const cVec &);
+cVec getLineNormal(const cVec &, const cVec &, const cVec &);
 }
 f32 GetDistCalcPointSegment(const cVec &p, const cVec &a, const cVec &b, cVec *out) {
     cVec u = b - p;
@@ -84,7 +84,7 @@ inline cVec normalize(const cVec &v) {
     return n;
 }
 extern "C" f32 func_00156AC0(const cVec &p, const cVec &a, const cVec &b) {
-    cVec n = func_001569A0(p, a, b);
+    cVec n = getLineNormal(p, a, b);
     n = normalize(n);
     cVec d = p - b;
     return n.x * d.x + n.y * d.y + n.z * d.z;
