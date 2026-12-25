@@ -4,9 +4,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
-**Part A3: (lane 1) the real form of `a - b`.** 489 places in 235 functions. The game takes the addresses of the result and both operands first, then sets the result to {0, 0, 0, 1}, then subtracts; `operator-` of `include/vec.h` sets it earlier. `process/leads/asm_vec.md`, `asm_vec_review.md` (what the helpers do not explain), `process/parked/pad/setPad.cpp`. Find one form for `cVec()`, `operator-`, `operator+`, `-=` and the copies that explains all kinds of places. Proposal with samples; the main session changes `include/vu0.h`.
-
-**Part S9b: (lane 2)** the rest of `src/file_2b2438.cpp` (39 of 81 functions are done), then the mathematics of phase 3: `cArea`, `mtx_scale`, `mtx`, `motion_math` (`fpuSqrt()` is there now).
+**Part S9c: (lane 2)** `motion_math`, `cArea` from 0x1f8ad8 on, `mtx_scale` from 0x148358 on (another file: a model and its pool), `hitCheckQuad`, then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done); `process/leads/mtx.md`.
 
 **Part F9h: (lane 10) `getEmNum`, `chekcEmNum`**: the count of the living enemies of a place, unsolved in seven rooms (r043, r04f, r402, r803, r804, r805, r6xx) and probably in more; `process/leads/rooms.md`, drafts in `process/parked/`. Fresh eyes: all places of the game with this loop side by side first, main too.
 
@@ -57,9 +55,9 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 ## Phase 3: the large rest (sizes in bytes)
 
 Shared base files first: their inline functions, types and names serve all others.
-**B1: (lane 5)** `cGameObj` (8,084), `cParts` (2,012), `cNode` (2,208), `cModel`, `cObj`. **B2: (lane 11)** `cEvent` (6,304), `cScenario` (7,088). **B3:** `cSnd` (10,152), `cSceAtManager` (10,888). **B4:** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5:** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
+**B1b: (lane 5)** `cGameObj` (8,084), the rest of `cModel` and `cObj`. **B2: (lane 11)** `cEvent` (6,304), `cScenario` (7,088). **B3:** `cSnd` (10,152), `cSceAtManager` (10,888). **B4: (lane 1)** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5:** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
 **B6:** `cCollisionUnit` (8,240), `cCollisionSolidManage` (3,532), `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cDamageUnit`, `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
-**Mathematics (after A2):** `mtx` (2,812), `mtx_scale` (4,992), `motion_math` (4,068), `cArea` (6,584), `Quaternion` (11,788), `Quaternion_2` (17,964), `cSpline` (7,600), `IK` (15,916).
+**Mathematics (after S9c):** `Quaternion` (11,788), `Quaternion_2` (17,964), `cSpline` (7,600), `IK` (15,916).
 **Enemies.** Pilot (lane 6): `cEm53`, `cEm57`, `cEm7a`, `cEm7f`, `cEm12`, `cEmad` (2,500 to 2,900 each, related), then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 functions, two lanes at most, one of them the owner of `cEm00.h`).
 **Player:** `pl01`, `pl03` first, then `pl00` (150,796, in slices). **Effects** (pilot: lane 9)**:** `esp33`, 26, 30, 38, 35, 24, 16 (small, pilot), then the other 24 by size; `espSys` (7,672), `espStrip`, `classCFILTER_TAG` (46,380).
 **Minigames, one lane each:** `BlackJackId`, `BlackJack`; `PokerId`, `Poker`; `slot_id`, `slot_reel`, `Slot1`, `Slot2`; `dogRaceDraw`, `DogRace`; `ColiseumEmSelect`. **Other:** `CustomIDWork`, `cIDBase`, `cSeData`, `cSescr`, `emCloth`, `HideModelMgr`, `file_1038e0`, `dbObj`, `McPort`, `Event`.
