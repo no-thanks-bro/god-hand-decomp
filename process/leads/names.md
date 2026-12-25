@@ -18,7 +18,10 @@
   - `espEmitter` 3 is called by `MoveEmitter()`, so nearly sure `Move`; its functions are not read yet.
   - `cOmThrow` 20 (15): `SetParent` calls it, so when the object is picked up: switches damage and its collision off. `cOmBase` 19 (21): unless bit 1 of 0x5B0 is set, sets bit 0 and
     routine 2 (0x2F4), some keep position minus 0x490 in 0x5C0; its caller is not read.
-  - Not begun: `cEmBase` 18 to 27, `cOmScrfix` 20 to 23, `cOmGlass` 20, `cCollision...`, `cCamera` 1, `espBase` 7 to 15, `cManager`, `cTaskManager` 1, `cDamageUnit` 1. `streambuf` 1 to 16 are
+  - `cEmBase` 18: `EntryEm` calls it with `SET_EM_DATA *` and its fourth argument, 0 means failed. 19 and 22 are empty or nearly. 21 returns 0x698 of `cEm00`. 23 (`bool`): asked by `SetEmAnger`, so whether it can get angry.
+    24: `GetTargetNear` passes over the enemy when it is not 0. 25: flag 0x100000 of 0x16D0, no caller found. 26 is `StartAction` (`cEmWrap::StartAction` does nothing else). 27: flag 4 of 0x3AC, asked for an enemy without life left.
+  - `cOmBase` 18: `cOmSetParam::setOmData` calls it with the data, it keeps them in 0x5E0, calls `Initialize` and returns 1. 19: 0x1c8dd8 calls it, unless the object is to die at once.
+  - Not begun: `cOmGlass` 20 (two break sounds; caller not read), `cCollision...`, `cCamera` 1, `espBase` 7 to 15, `cTaskManager` 1. `streambuf` 1 to 16 are
     the virtual functions of the public libio header, in its order.
 - Constructors that take more than `this` have no name yet, their types are not known: `cCollisionScrollBoard` 0x12cf70, `cCollisionScrollBox` 0x12d970, `cCollisionSolidSphere` 0x1339f0,
   `cNode` 0x2b5c20, `cManager<cCollisionUnit>` 0x2ba178, `cCollisionShape` 0x2bb160.
@@ -29,3 +32,10 @@
 - `tools/typeinfo.py` reads bases, tables and constructors from the disc itself (tools do not read `process/`). Compared with `class_tree.csv`: the same for all classes of
   the game. Different only in libstdc++, 7 bases (`istream` : `ios`, ... virtual bases) and the constructors of `filebuf` and `stdiobuf`: the tree leaves them empty.
   Its entry number is the slot here + 1 (entry 0 is the type function): `vfunc_10` of `cObj` is slot 9. `vfunc_NN` is only shown by the tools, it is no name in `config/`.
+- **`process/notes/signatures.csv`**: declarations of the most called functions of main (from about 30 calls on), with the proof. `sure` = `yes`; `return?` or `args?`: that part is likely only. How the compiler shows a return type:
+  - `bool` has 4 bytes. Compiled to test it: `!f()` kept as a value is `xori 1` for a `bool` and `sltiu 1` for an `int`; `sltiu 1` also comes from a `bool` in a condition. `xori 1` with `movz`, `movn` or `sltu` behind it is a
+    comparison with 1 and says nothing. Storing an `int` in a `bool` needs `sltu`, a `bool` does not.
+  - `s8`, `u8`, `s16`, `u16`: the function itself cuts the value (`sll` and `sra`, or `andi`), the caller never does. Unsigned shows in `divu` and `sltiu` of the callers.
+  - A function that returns 0 or 1 and is only tested says nothing between `bool` and `int`.
+- Open in the table: the 6 constructors with arguments, the named slots, the pointers whose class is not proven (`Getplayer`, `cEmManage::GetEm`, `cObjBaseArray::SearchOM`, `CreateObj`, `cModel::getMeshPtr`, `cRoomSave::getFree`), the plain
+  setters of attack values of `pl00` (0x10a408, 0x10a420: 0x1660 to 0x1682) and `cEm00` (0x2609a8 both, 0x2609e0, 0x2609f8: 0x1870 to 0x1894; power, kind and three more).

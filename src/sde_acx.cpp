@@ -9,8 +9,8 @@ int cAdxTest::acxMove(sdeTestMenu *menu) {
         if (menu->m_KeyTrg & sdeTestMenu::KEY_ACTION) {
             m_Mode = 0;
         } else {
-            func_002E0DE8(14, 10, 14, "The ACX file is not loaded.");
-            func_002E0DE8(13, 12, 8, "PUSH \x01 or \x02 or \x03 or \x04 BUTTON");
+            DebugPrintf(14, 10, 14, "The ACX file is not loaded.");
+            DebugPrintf(13, 12, 8, "PUSH \x01 or \x02 or \x03 or \x04 BUTTON");
         }
         return 1;
     }

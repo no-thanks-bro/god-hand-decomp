@@ -102,8 +102,9 @@ public:
 
 extern unsigned short deciBelTbl[];
 
+void DebugPrintf(int x, int y, int color, const char *fmt, ...);
+
 extern "C" {
-void func_002E0DE8(int x, int y, int color, const char *fmt, ...);
 void func_0031C900(void *p);
 }
 

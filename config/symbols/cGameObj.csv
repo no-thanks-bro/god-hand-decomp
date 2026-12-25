@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x2a84a8,KillMotionEffect__FP8cObjBase,ours
+main,0x2a8578,SetMotion__FP8cObjBaseUiUiUifUsUs,ours
+main,0x2a8608,SetMotionEffect__FP8cObjBase12eEffDataType6eEffIdi13eEspEraseModeP4cObj,ours

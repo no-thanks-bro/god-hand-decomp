@@ -1,0 +1,3 @@
+image,addr,name,from
+main,0x147c40,MtxSetTrans__FR7cMatrixRC4cVec,ours
+main,0x147c60,MtxGetTrans__FR4cVecRC7cMatrix,ours

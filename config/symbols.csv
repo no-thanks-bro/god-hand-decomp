@@ -251,11 +251,15 @@ main,0x16ff68,__5cOl04,types
 main,0x16fff0,_$_5cOl04,types
 main,0x170050,Initialize__5cOl04,types
 main,0x170130,Move__5cOl04,ours
+main,0x170150,setBreakEffect__5cOl04,ours
+main,0x170188,callBreakSe__5cOl04,ours
 main,0x170200,__tf5cOl04,types
 main,0x170250,__5cOl05,types
 main,0x1702d8,_$_5cOl05,types
 main,0x170338,Initialize__5cOl05,types
 main,0x170418,Move__5cOl05,ours
+main,0x170438,setBreakEffect__5cOl05,ours
+main,0x170470,callBreakSe__5cOl05,ours
 main,0x1704e8,__tf5cOl05,types
 main,0x170538,__5cOl06,types
 main,0x170570,_$_5cOl06,types
@@ -704,6 +708,7 @@ main,0x19be28,__5cOm2f,types
 main,0x19beb0,_$_5cOm2f,types
 main,0x19bf10,Initialize__5cOm2f,types
 main,0x19c030,Move__5cOm2f,ours
+main,0x19c050,callBreakSe__5cOm2f,ours
 main,0x19c0c8,__tf5cOm2f,types
 main,0x19c118,__5cOm30,types
 main,0x19c150,_$_5cOm30,types
@@ -834,6 +839,8 @@ main,0x1a3d10,__5cOm49,types
 main,0x1a3d98,_$_5cOm49,types
 main,0x1a3e10,Initialize__5cOm49,types
 main,0x1a3fd8,Move__5cOm49,ours
+main,0x1a4010,setDamageEffect__5cOm49,ours
+main,0x1a4218,setBreakEffect__5cOm49,ours
 main,0x1a4298,__tf5cOm49,types
 main,0x1a42e8,__5cOm4f,types
 main,0x1a43b8,_$_5cOm4f,types
@@ -1065,6 +1072,7 @@ main,0x202058,_$_5cEm00,types
 main,0x208858,Release__5cEm00,types
 main,0x208be0,Move__5cEm00,ours
 main,0x2684a0,isClip__C5cEm00,types
+main,0x272570,StartAction__5cEm00,ours
 main,0x275308,setSuspend__5cEm00b,types
 main,0x275978,getLockOnPos__5cEm00,types
 main,0x276228,setPos__5cEm00RC4cVec,types
@@ -1085,6 +1093,7 @@ main,0x2780c0,_$_5cEm32,types
 main,0x278368,Release__5cEm32,types
 main,0x278390,Move__5cEm32,ours
 main,0x2798d0,isClip__C5cEm32,types
+main,0x279c88,StartAction__5cEm32,ours
 main,0x279c98,__tf5cEm32,types
 main,0x279ce8,__5cEm3f,types
 main,0x279d40,_$_5cEm3f,types
@@ -1170,6 +1179,7 @@ main,0x28eb00,__7cEmBase,types
 main,0x28eb88,_$_7cEmBase,types
 main,0x28edd0,Trans_Extra__7cEmBase,types
 main,0x28fdd0,__tf7cEmBase,types
+main,0x28fe48,StartAction__7cEmBase,ours
 main,0x2a73f0,Initialize__8cGameObj,types
 main,0x2a98a8,__8cHeatSys,types
 main,0x2a98d8,_$_8cHeatSys,types

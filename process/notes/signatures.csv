@@ -1,0 +1,120 @@
+addr,name,declaration,sure,proof
+0x101e28,magnitude__C4cVec,f32 cVec::magnitude() const,yes,"hands `this` to capVu0Length(const float *); it is the inline cVec::magnitude of vec.h, kept once in main"
+0x10b698,func_0010B698,bool func_0010B698(pl00),return?,flag 0x400000 of 0x15F4 as 0 or 1; not told from int
+0x124ec0,setPartsCam__4pl00,void pl00::setPartsCam(),yes,"sets the camera of parts 0x1B and 0x1C and flag 2 of 0x15F4, which clearMotionCam takes back; no caller reads a result"
+0x124f60,clearMotionCam__4pl00UiUi,"void pl00::clearMotionCam(u32, u32)",yes,no caller reads a result
+0x12c530,func_0012C530,bool func_0012C530(pl00),return?,flag 0x1000 of 0x15F4 as 0 or 1; not told from int
+0x131e10,ChkLine__FRC4cVecT0P4cVecT2UiUiPP11AK_HIT_INFOUiPUiPP8cGameObjUiT8b,"bool ChkLine(const cVec &, const cVec &, cVec *, cVec *, u32, u32, AK_HIT_INFO * *, u32, u32 *, cGameObj * *, u32, u32 *, bool)",return?,0 or 1; the callers do not tell int from bool
+0x1332d0,SetCollEnable__16cCollisionScrollPCcb,"void cCollisionScroll::SetCollEnable(const char *, bool)",yes,no caller reads a result
+0x133330,SetLayerCollEnable__16cCollisionScrollUcb,"void cCollisionScroll::SetLayerCollEnable(u8, bool)",yes,no caller reads a result
+0x1351d8,SetActive__21cCollisionSolidManageP8cGameObjb,"void cCollisionSolidManage::SetActive(cGameObj *, bool)",yes,no caller reads a result
+0x147528,MtxCopy__FR7cMatrixRC7cMatrix,"void MtxCopy(cMatrix &out, const cMatrix &in)",yes,no caller reads a result
+0x147548,MtxMultiply__FR7cMatrixRC7cMatrixT1,"void MtxMultiply(cMatrix &out, const cMatrix &a, const cMatrix &b)",yes,no caller reads a result
+0x147728,MtxInitRotVec__FR7cMatrixRC4cVecUc,"void MtxInitRotVec(cMatrix &, const cVec &, u8)",yes,no caller reads a result
+0x147988,MtxInitRotY__FR7cMatrixf,"void MtxInitRotY(cMatrix &out, f32 angle)",yes,no caller reads a result
+0x147bf8,MtxMulScaleVec__FR7cMatrixRC7cMatrixRC4cVec,"void MtxMulScaleVec(cMatrix &, const cMatrix &, const cVec &)",yes,no caller reads a result
+0x147c40,MtxSetTrans__FR7cMatrixRC4cVec,"void MtxSetTrans(cMatrix &m, const cVec &pos)",yes,"copies x, y, z to the last row"
+0x147c60,MtxGetTrans__FR4cVecRC7cMatrix,"void MtxGetTrans(cVec &pos, const cMatrix &m)",yes,"the last row to x, y, z; no result by value, v0 is not set"
+0x149eb8,calcParts__6cModel,void cModel::calcParts(),yes,no caller reads a result
+0x14a038,calcWorldParts__6cModel,void cModel::calcWorldParts(),yes,no caller reads a result
+0x14a2b0,calcNullPart__6cModel,void cModel::calcNullPart(),yes,no caller reads a result
+0x14f928,addNullSpeed__8cObjBasef,void cObjBase::addNullSpeed(f32),yes,no caller reads a result
+0x14f9f0,addNullSpeed_Rotation__8cObjBasef,void cObjBase::addNullSpeed_Rotation(f32),yes,no caller reads a result
+0x157c18,moveMotion__FP8cObjBase,int moveMotion(cObjBase *obj),return?,"1 when the motion has ended, else 0; no caller tells int from bool"
+0x158288,SetMotionStep__FP8cObjBasef,"void SetMotionStep(cObjBase *obj, f32 step)",yes,no caller reads a result
+0x1595f0,GetSeqSEBase__FP8cObjBase,int GetSeqSEBase(cObjBase *obj),yes,the word 0x424; callers add a number and hand it on as short
+0x1b7280,setMeshDispFromLayer__7cOmBaseUib,"void cOmBase::setMeshDispFromLayer(u32, bool)",yes,no caller reads a result
+0x1b76b0,func_001B76B0,bool func_001B76B0(cOmBase),return?,0 or 1; not told from int
+0x1b79b0,dieCommon__7cOmBase,void cOmBase::dieCommon(),yes,ends with ReleaseObj
+0x1bd178,setLock__7cOmDoorb,void cOmDoor::setLock(bool),yes,no caller reads a result
+0x1c29d0,Move__9cOmScrfix,void cOmScrfix::Move(),yes,no caller reads a result
+0x1f7858,set__13cActionButton12eScePriority8eActType11eActBtnTypePvT48eActFunc,"void cActionButton::set(eScePriority, eActType, eActBtnType, void *, void *, eActFunc)",yes,no caller reads a result
+0x1f7d48,Adjust_theta__Ff,f32 Adjust_theta(f32 angle),yes,f0
+0x1f7da0,Adjust_theta_vec__FPf,void Adjust_theta_vec(f32 *angles),yes,no caller reads a result
+0x1f7e28,capVu0LengthSq__FPCf,f32 capVu0LengthSq(const f32 *v),yes,f0
+0x1f7eb0,capVu0MagnitudeSqXZ__FPCfT0,"f32 capVu0MagnitudeSqXZ(const f32 *a, const f32 *b)",yes,f0
+0x1f7ef0,capVu0Sin__Ff,f32 capVu0Sin(f32 angle),yes,f0
+0x1f7fb8,capVu0Cos__Ff,f32 capVu0Cos(f32 angle),yes,f0
+0x1f8180,capVu0Atan2__Fff,"f32 capVu0Atan2(f32, f32)",yes,f0
+0x1fa010,getGameLevel__9cCoreSave,int cCoreSave::getGameLevel(),yes,1 to 5; callers compare with slti and bne
+0x1fa280,addGameLevelPoint__9cCoreSavei,void cCoreSave::addGameLevelPoint(int),yes,no caller reads a result
+0x1fa678,getGameDifficulty__9cCoreSave,int cCoreSave::getGameDifficulty(),yes,two callers compare with slt
+0x1fa6c0,getClearNum__9cCoreSave,int cCoreSave::getClearNum(),yes,a number
+0x1fa710,getGold__9cCoreSave,int cCoreSave::getGold(),yes,callers compare with slt and slti
+0x1fa750,addGold__9cCoreSaveib,"void cCoreSave::addGold(int, bool)",yes,no caller reads a result
+0x1fac00,useGodItem__9cCoreSave,void cCoreSave::useGodItem(),yes,no caller reads a result
+0x1faf58,getSkill__9cCoreSave8PL_SKILL,int cCoreSave::getSkill(PL_SKILL),yes,16 callers test it with bgez or bltz
+0x1fbe08,getKillEmNum__9cCoreSavei,int cCoreSave::getKillEmNum(int),yes,callers compare with slt
+0x1fc580,getAllKillEmNum__9cCoreSavei,int cCoreSave::getAllKillEmNum(int),yes,callers compare with slt
+0x1fd668,SetDamageCollActive__11cDamageUnitb,void cDamageUnit::SetDamageCollActive(bool),yes,no caller reads a result
+0x1fd7b0,SetDamageCollRadius__11cDamageUnitif,"void cDamageUnit::SetDamageCollRadius(int, f32)",yes,no caller reads a result
+0x1fd888,SetDamageCollOffset__11cDamageUnitRC4cVec,void cDamageUnit::SetDamageCollOffset(const cVec &),yes,no caller reads a result
+0x1fdaf0,AddDamageCollSphere__11cDamageUnitRC7cMatrixRC4cVecf,"int cDamageUnit::AddDamageCollSphere(const cMatrix &, const cVec &, f32)",yes,"number of the new collision, -1 for none"
+0x1fe0e8,CreateDamageGive__13cDamageManage8DMG_KINDP8cGameObj,"cDamageGive *cDamageManage::CreateDamageGive(DMG_KIND, cGameObj *)",yes,"the new object, 0 when there is none"
+0x1fe148,ReleaseDamageGive__13cDamageManageP11cDamageGive,int cDamageManage::ReleaseDamageGive(cDamageGive *),return?,0 or 1; the callers do not tell int from bool
+0x1fe218,CreateDamageTake__13cDamageManageP8cGameObj8DMG_KIND,"cDamageTake *cDamageManage::CreateDamageTake(cGameObj *, DMG_KIND)",yes,"the new object, 0 when there is none"
+0x292030,SetSlotWait__9cEmManagei,void cEmManage::SetSlotWait(int),yes,no caller reads a result
+0x292f38,SetSpeedRate__9cEmManagef,void cEmManage::SetSpeedRate(f32),yes,no caller reads a result
+0x292f50,GetSpeedRate__9cEmManage,f32 cEmManage::GetSpeedRate(),yes,f0
+0x2930f0,SetPlCatched__9cEmManage,void cEmManage::SetPlCatched(),yes,no caller reads a result
+0x295978,searchEm__7cEmWrap,bool cEmWrap::searchEm(),return?,0 or 1 (sltu); finds the enemy again and keeps it in 0x4; not told from int
+0x295ab8,getPos__7cEmWrap,cVec &cEmWrap::getPos(),return?,"address of the position or of ZeroVec; callers compare it with the target like cVec::operator=, so a reference; perhaps const"
+0x295b80,setMutekiTimer__7cEmWrapf,void cEmWrap::setMutekiTimer(f32),yes,no caller reads a result
+0x295bc0,setSuspend__7cEmWrapb,void cEmWrap::setSuspend(bool),yes,no caller reads a result
+0x295c10,setLockOff__7cEmWrapb,void cEmWrap::setLockOff(bool),yes,no caller reads a result
+0x295ca8,isDead__7cEmWrap,int cEmWrap::isDead(),return?,"0 or 1; callers compare with 1 (xori, movz) or take it as 0 or 1 with sltu, which a bool would not need; no proof"
+0x295ce8,StartAction__7cEmWrap,void cEmWrap::StartAction(),yes,no caller reads a result
+0x295e38,setDropItem__7cEmWrap6eObjId,void cEmWrap::setDropItem(eObjId),yes,no caller reads a result
+0x295f28,CkActive__7cEmWrap,int cEmWrap::CkActive(),return?,0 or 1; the callers do not tell int from bool
+0x295f80,setGoto__7cEmWrapRC4cVec14EM00_GOTO_TYPEUif,"void cEmWrap::setGoto(const cVec &, EM00_GOTO_TYPE, u32, f32)",yes,no caller reads a result
+0x296370,playStartWait__6cEventi,void cEvent::playStartWait(int),yes,no caller reads a result
+0x2a7498,SetTgtTurn__8cGameObjRC4cVecf,"void cGameObj::SetTgtTurn(const cVec &, f32)",yes,no caller reads a result
+0x2a84a8,KillMotionEffect__FP8cObjBase,void KillMotionEffect(cObjBase *obj),yes,KillEffect for each effect of the sequence 0x42C and for 0x570
+0x2a8578,SetMotion__FP8cObjBaseUiUiUifUsUs,"void SetMotion(cObjBase *obj, u32 motion, u32 seq, u32 frames, f32 start, u16 flag, u16 keepEffect)",yes,hands its arguments on to setMotionInfo with the speed 0x5A8; both u16 are cut with andi; no caller reads a result
+0x2a8608,SetMotionEffect__FP8cObjBase12eEffDataType6eEffIdi13eEspEraseModeP4cObj,"void SetMotionEffect(cObjBase *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *target)",args?,"SetEffect(type, id, obj, &param, no, target); no and erase go to 0x570 and 0x574, which KillEffect reads"
+0x2a9680,free__5cHeapPv,void cHeap::free(void *),yes,no caller reads a result
+0x2aa410,getIDWork__7cIDBasei,cIDWork *cIDBase::getIDWork(int),yes,"returns an element of the array of cIDWork, else the common empty one"
+0x2aaa40,move__7cIDBase,void cIDBase::move(),yes,no caller reads a result
+0x2aac28,trans__7cIDBase,void cIDBase::trans(),yes,no caller reads a result
+0x2abbe8,restartAnim__7cIDBase,void cIDBase::restartAnim(),yes,no caller reads a result
+0x2c05b0,setCheckPoint__12cSaveManagerbPC4cVecT2,"void cSaveManager::setCheckPoint(bool, const cVec *, const cVec *)",yes,no caller reads a result
+0x2c2790,AtDataSet_exec__13cSceAtManagerUsiPvT312eAreaTrgType,"void cSceAtManager::AtDataSet_exec(u16, int, void *, void *, eAreaTrgType)",yes,no caller reads a result
+0x2c2a48,getCenterPos__13cSceAtManagerUsR4cVec,"void cSceAtManager::getCenterPos(u16, cVec &)",yes,no caller reads a result
+0x2c2a98,isHit__13cSceAtManagerUi11eScehitType,"bool cSceAtManager::isHit(u32, eScehitType)",return?,"0 or 1; four callers cut it to 8 bits, so the variable there is u8 and the result wider; not told from int"
+0x2c3890,taskExec__9cScenarioRFv_vi,"int cScenario::taskExec(void (&)(), int)",yes,"task number, two callers test it with bltz"
+0x2c3920,taskExec__9cScenarioPvT1i,"int cScenario::taskExec(void *, void *, int)",yes,"task number, 7 callers test it with bltz"
+0x2c39b0,startSoftEvent__9cScenario14eSoftEventType,void cScenario::startSoftEvent(eSoftEventType),yes,no caller reads a result
+0x2c3c10,endSoftEvent__9cScenario,void cScenario::endSoftEvent(),yes,no caller reads a result
+0x2c3e88,waitEventStartOk__9cScenario,void cScenario::waitEventStartOk(),yes,no caller reads a result
+0x2c3ed8,setCam__9cScenarioPCc,void cScenario::setCam(const char *),yes,no caller reads a result
+0x2c4078,waitCam__9cScenario,void cScenario::waitCam(),yes,no caller reads a result
+0x2c40c8,execUpCut__9cScenarioUsPCcbUci,"void cScenario::execUpCut(u16, const char *, bool, u8, int)",yes,no caller reads a result
+0x2c4548,beginRoomJump__9cScenarioUsRC4cVecfUcUiUc,"void cScenario::beginRoomJump(u16, const cVec &, f32, u8, u32, u8)",yes,no caller reads a result
+0x2c5420,SearchScroll__9cScrArrayUl,objScroll *cScrArray::SearchScroll(u64),yes,"an element of the array of objScroll, 0 for none"
+0x2cb8a0,SeCall__4cSnd6eSeBlksssUii,"int cSnd::SeCall(eSeBlk, s16, s16, s16, u32, int)",return?,as the other SeCall
+0x2cb968,SeCall__4cSnd6eSeBlksPfUii,"int cSnd::SeCall(eSeBlk, s16, f32 *, u32, int)",return?,as the other SeCall
+0x2cba48,SeCall__4cSnd6eSeBlksR4cObjP4cObjP6cPartsUii,"int cSnd::SeCall(eSeBlk, s16, cObj &, cObj *, cParts *, u32, int)",return?,"a sound number of 32 bits, 0 for none; perhaps eSndId, which SeStop takes"
+0x2cbba0,SeStop__4cSnd6eSndId,void cSnd::SeStop(eSndId),yes,no caller reads a result
+0x2cc4b8,GetSeData__4cSndi,cSeData *cSnd::GetSeData(int),yes,all callers hand the result to methods of cSeData as `this`
+0x2d0ab8,SetBgmState__4cSnd9eBgmState,void cSnd::SetBgmState(eBgmState),yes,no caller reads a result
+0x2d5a48,exit__9cTaskWork,void cTaskWork::exit(),yes,no caller reads a result
+0x2d5aa0,sleep__9cTaskWorkUs,void cTaskWork::sleep(u16),yes,"last call is a system call, no caller reads a result"
+0x2d6490,SetDisp__12CustomIDWorkb,void CustomIDWork::SetDisp(bool),yes,no caller reads a result
+0x2d6548,SetNumber__12CustomIDWorki,void CustomIDWork::SetNumber(int),yes,no caller reads a result
+0x2d66d0,SetOffsetPosX__12CustomIDWorki,void CustomIDWork::SetOffsetPosX(int),yes,no caller reads a result
+0x2d6768,SetMoveOffsetPosX__12CustomIDWorkiiUs,"void CustomIDWork::SetMoveOffsetPosX(int, int, u16)",yes,no caller reads a result
+0x2da038,Turn_dest__FPCffT0f,"f32 Turn_dest(const f32 *, f32, const f32 *, f32)",yes,f0
+0x2da1f8,Turn_dest_dir__Ffff,"f32 Turn_dest_dir(f32, f32, f32)",yes,f0
+0x2db2b0,displayScrollLayer__FUib,"void displayScrollLayer(unsigned int layer, bool disp)",yes,no caller reads a result
+0x2db318,setAlphaScrollLayer__FUif,"void setAlphaScrollLayer(u32, f32)",yes,no caller reads a result
+0x2e0de8,DebugPrintf__FiiiPCce,"void DebugPrintf(int column, int row, int color, const char *format, ...)",args?,"saves t0 to t3 and f12 to f18 like the compiler for `...`, then vsprintf; column and row times 8 are the place on the screen; color: signed or not is open"
+0x306200,KillEffect__FPC4cObji13eEspEraseMode,"void KillEffect(const cObj *, int, eEspEraseMode)",yes,no caller reads a result
+0x306838,SetEffectPos__F12eEffDataType6eEffIdP4cObjRC4cVecfi,"void SetEffectPos(eEffDataType, eEffId, cObj *, const cVec &, f32, int)",return?,ends with the call of SetEffect; no caller reads a result
+0x307208,start__9classFADEUiUiUiUiUiUi,"void classFADE::start(u32, u32, u32, u32, u32, u32)",yes,no caller reads a result
+0x30ee08,_MemoryAlloc__FUiUiR5cHeap,"void *_MemoryAlloc(u32 size, u32 align, cHeap &heap)",yes,the memory; callers test it and then construct objects of any class there
+0x312708,ReleaseObj__FP4cObj,void ReleaseObj(cObj *obj),yes,no caller reads a result
+0x31cef8,Rnd__Fv,u32 Rnd(),yes,"14 callers divide with divu; three with div, after a cast"
+0x31cfe0,irand__Fv,u32 irand(),yes,"over 300 callers divide the result with divu, none with div"
+0x31d000,fRand0_1__Fv,f32 fRand0_1(),yes,"f0, 0 to 1"
+0x31d020,fRand1_1__Fv,f32 fRand1_1(),yes,"f0, -1 to 1"
+0x31d050,frand__Fff,"f32 frand(f32, f32)",yes,f0
