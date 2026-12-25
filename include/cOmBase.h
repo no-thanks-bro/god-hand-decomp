@@ -16,7 +16,8 @@ struct OM_SET_DATA {
     cVec m_Rot;          /* 0x10 */
     u32 m_DropItem;      /* 0x20: 0 = none; else a number that gives an eObjId (cOmBase::setOmData) */
     u8 m_Id;             /* 0x24: the low byte of the eObjId */
-    u8 field_0x25[0x8];  /* 0x25 */
+    u8 field_0x25[0x7];  /* 0x25 */
+    u8 m_SizeNo;         /* 0x2C: which of its sizes the object has (cOm24) */
     u8 m_TexNo;          /* 0x2D: 0 = the texture of the model, else one more than the number for setTexChange */
     u8 field_0x2e;       /* 0x2E: 0x80 = the object is of the group 0x400, not 0x300 */
     u8 field_0x2f;       /* 0x2F */

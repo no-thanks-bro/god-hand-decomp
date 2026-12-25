@@ -27,3 +27,7 @@
 - `cOmGlass` (model `cOl06`), `cOmDoor` (one piece at 0x650; model `cOl20`, with damage `cOl23`), `cOmDoor2` (moves up or down; model `cOl0a`): the headers are there. The offset of the box comes from its size: `cVec ofs(size.x * -0.5f, 0.0f, 0.0f)`.
 - `cOmDoor2` 0x610 to 0x770: an object with an inline constructor (flags, numbers, 14 vectors from 0x660 on); its class is not known yet, needed for `cOmDoor2::cOmDoor2()`.
 - Open of the small files: `cOl16`, 25, 26, `cOm21`, 55 (all directly from `cOmBase`, with a table of states like `cOm56`).
+- Order of the statements at the end of `Initialize()` of the breakable objects, by the numbers: break effect 7 and sound 0: `initHp`, `m_pPiece`, `m_PieceNum`, `m_BreakEffId`, `m_DamageEffType`, `m_DamageEffId`,
+  `m_BreakEffType`, `m_DamageSe`, `m_BreakSe`. Effect 17 (or 7) and a sound that is not 0: `initHp`, damage type, id, sound, `m_pPiece`, `m_PieceNum`, `m_BreakEffId`, `m_BreakSe`, `m_BreakEffType` (`cOm02`, 06, 20, 40 to 45).
+- The collision of a door (`cOmDoor::m_pObjColl`, 0x644) has at 0x34 eight objects that touch it and at 0x54 their number (0x1bd430): it is not a `cCollisionUnit`, whose shape is at 0x34. 0x630 and 0x634 of `cOmDoor`: how often in a row, and who.
+- `OM_SET_DATA::m_SizeNo` (0x2C) chooses one of three sizes of `cOm24`; the model is scaled by the quotient.
