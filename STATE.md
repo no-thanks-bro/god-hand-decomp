@@ -1,10 +1,10 @@
 # State
 
-**Where we are: 2.6% (25 December 2026): foundation and shared headers done, mass work has begun; 451 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
+**Where we are: 4.0% (25 December 2026): foundation and shared headers done, mass work has begun; 573 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Lanes: 1 P3c, 2 A2, 3 F7d, 4 R7, 5 O1, 6 S7b, 7 O4, 8 P2f, 9 H2d, 10 S5b, 11 O2, 12 O3. Next: T1, S3b, O5 to O8, S1c, S6, S4, R6, F4d, S8 to S14, more rooms.
+1. Lanes: 1 A3 (form of `a - b`), 2 S9b (mathematics), 3 F7d, 4 R8, 5 B1, 6 enemy pilot, 7 O4b (range check), 8 P2f, 9 T1, 10 S5b, 11 O2b, 12 O3b and O6. Next: phase 3 of the queue (B2 on, effects, minigames), S7c, S3b, O5, O7, O8, S1c, S4, S6, S8 to S14, R9.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -41,9 +41,10 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed, on the strict terms of `CLAUDE.md` §4; not in use |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the six operations of `include/vu0.h` (review: `process/leads/asm_vec_review.md`). Not allowed yet: the copy of a matrix |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the six operations of `include/vu0.h` and `fpuSqrt` of `include/fpu.h` (reviews: `process/leads/asm_vec_review.md`, `asm_sqrt_review.md`). Not allowed yet: the copy of a matrix |
 
 ## Progress log (one line per checkpoint)
 
 - 2026-12-25: set up; 82 of 82 files identical from assembly.
 - 2026-12-25: 0.327%, 72 functions; vector operations decided (six small helpers, reviewed); first headers of the class chain; near-copies land by themselves.
+- 2026-12-25: 4.0%, 573 functions; `-g` found (main without its sound code), square root decided, compiler stays unchanged; families of objects done by script.
