@@ -31,7 +31,7 @@ def report(source, name, flags):
         text = subprocess.run([sys.executable, 'tools/cc.py', os.path.join(d, 'x.cpp'), '-E'], cwd=ROOT, capture_output=True)
         with open(os.path.join(d, 'x.i'), 'wb') as f:
             f.write(text.stdout)
-        r = subprocess.run(['wibo', os.path.join(ROOT, late_loads.COPY), '-quiet'] + flags.split() +
+        r = subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
                            ['-G0', '-g', '-fno-exceptions', '-ds', '-dL', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'],
                            cwd=d, capture_output=True)
         if r.returncode:

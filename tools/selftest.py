@@ -538,7 +538,15 @@ def compiler_copy():
         check("late_loads.py: the copy was " + what, L.read(p) == new and L.read(os.path.join(root, L.FROM)) == good)
         with open(p, "r+b") as f:
             f.write(b"XX")
-    check("late_loads.py: the C++ files use it", any(L.COPY in s["cmd"] for s in REAL["profiles"][REAL["default"]]["steps"]), REAL["default"])
+    prof = REAL["profiles"][REAL["default"]]
+    runs = [s["cmd"][0].replace("{dir}", os.path.join(ROOT, "tools", "compilers", prof["path"])) for s in prof["steps"]]
+    used = L.cc1plus()
+    check("late_loads.py: lreg, gcse and loops ask the compiler of the C++ files",
+          used in [os.path.join(ROOT, r) for r in runs] and hashlib.sha1(L.read(used)).hexdigest() in (L.SHA1_FROM, L.SHA1_COPY), used)
+    for name in ("lreg", "gcse", "loops"):
+        with open(os.path.join(ROOT, "tools", name + ".py"), encoding="utf-8") as f:
+            text = f.read()
+        check("late_loads.py: %s.py names no compiler itself" % name, "late_loads.cc1plus()" in text and "late_loads.COPY" not in text)
 
 
 def assembler_threads():

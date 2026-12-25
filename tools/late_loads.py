@@ -16,6 +16,7 @@ The original, tools/compilers/ee-gcc2.95.3-136/, is only read. The copy is build
 outside of git like the original. Both are checked by their sha1, the copy at every use.
 """
 import hashlib
+import json
 import os
 import sys
 import tempfile
@@ -65,6 +66,17 @@ def make(root=ROOT):
         os.chmod(tmp, 0o755)
         os.replace(tmp, dst)
     return COPY
+
+
+def cc1plus(root=ROOT):
+    """The cc1plus that the C++ files are compiled with (the default profile of config/compiler.json) -> its full path."""
+    with open(os.path.join(root, "config", "compiler.json"), encoding="utf-8") as f:
+        conf = json.load(f)
+    prof = conf["profiles"][conf["default"]]
+    exe = next(s["cmd"][0] for s in prof["steps"] if s["cmd"][0].endswith("cc1plus.exe"))
+    if exe == COPY:
+        make(root)
+    return os.path.join(root, exe.replace("{dir}", os.path.join(root, "tools", "compilers", prof["path"])))
 
 
 if __name__ == "__main__":

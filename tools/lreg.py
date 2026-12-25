@@ -36,7 +36,7 @@ def main(src, func, flags='-O2'):
         text = subprocess.run([sys.executable, 'tools/cc.py', src, '-E'], cwd=ROOT, capture_output=True).stdout
         with open(os.path.join(d, 'x.i'), 'wb') as f:
             f.write(text)
-        subprocess.run(['wibo', os.path.join(ROOT, late_loads.COPY), '-quiet'] + flags.split() +
+        subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
                        ['-G0', '-g', '-fno-exceptions', '-dl', '-dg', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'], cwd=d)
         low, glob = part(os.path.join(d, 'x.i.lreg'), func), part(os.path.join(d, 'x.i.greg'), func)
     got = {int(a): int(b) for a, b in re.findall(r'(\d+) in (\d+)', glob[glob.index('Register dispositions'):])}
