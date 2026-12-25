@@ -4,6 +4,8 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
+**Part A3: (lane 1) the real form of `a - b`.** 489 places in 235 functions. The game takes the addresses of the result and both operands first, then sets the result to {0, 0, 0, 1}, then subtracts; `operator-` of `include/vec.h` sets it earlier. `process/leads/asm_vec.md`, `asm_vec_review.md` (what the helpers do not explain), `process/parked/pad/setPad.cpp`. Find one form for `cVec()`, `operator-`, `operator+`, `-=` and the copies that explains all kinds of places. Proposal with samples; the main session changes `include/vu0.h`.
+
 **Part A2: (lane 2) try to refute the assembly for the square root.** `process/leads/asm_sqrt.md`, `CLAUDE.md` 4. Result: `process/leads/asm_sqrt_review.md`; nothing of it lands in `include/`. Then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done).
 
 **Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler. (d) A natural source for the copy of a matrix (`cMatrix::operator=`, 5 places in 4 functions) or proof that there is none.
@@ -34,7 +36,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 **Part S1c:** `cRoomSave`: `initEm` (84.7%), `loadWait` (95.5%), parked, not tried with `-g`. `cEmWrap` (0x295978, 2,268; `process/leads/cEmWrap.md`; its headers are there but `cEma2`).
 **Part S3b:** `cOtTag` (0x1f6ed8, 3,644; `process/leads/cOtTag.md`), then `cE3` (`process/parked/cE3/`, all 9 match with stand-ins), `cDataManager::load`, `move` (parked, 96% and 89%).
-**Part P3c: (lane 1)** `cOtManager` and `pad` (19 functions match, unlanded in the lane; `classPAD_WORK` is part of `pad`), then pad `move`, `scroll_set`.
+**Part S3c:** `scroll_set`, `PathFinding`, `cOtManager::getNo` (one register); `process/leads/system.md`.
 **Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
 **Part S5b: (lane 10)** `cBgm` (0x2cc500, 4,296 bytes), then the movie player (0x2d36e8 on, now in `cSpline`, probably a file of its own; `cMoviePlayer.h`, `process/leads/cMovie.md`), `cMovie::Move` (parked, 95%).
 **Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
