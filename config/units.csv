@@ -13,6 +13,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x139bc8,cPlCamera,class,block,2,,
 0x13bc28,cCockActButton,class,block,2,,
 0x13c220,cCockAlert,class,block,2,,
+0x13c5c8,cCockBase,class,range,2,,
 0x13c808,cCockBossBar,class,block,2,,
 0x13d3c0,cCockGetPoint,class,block,2,,
 0x13e380,cCockItem,class,block,2,,

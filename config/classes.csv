@@ -16,7 +16,7 @@ cCamera,,0x360,no,44,"ends with its virtual table, its alignment is not proven"
 cCamManager,,0x1030,no,40,at least
 cCockActButton,cCockBase,0xe8,no,6,at least
 cCockAlert,cCockBase,0xa8,no,3,at least
-cCockBase,,0x84,yes,187,ends with its virtual table
+cCockBase,,0x90,yes,187,hand: aligned to 16 as its cIDBase; the members of the derived classes begin there
 cCockBossBar,cCockBase,0xd0,no,21,at least
 cCockEmBar,cCockBase,0x71c,no,2,at least
 cCockEventEdge,cCockBase,0x94,no,4,at least
