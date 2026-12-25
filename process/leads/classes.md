@@ -18,7 +18,8 @@
 - Part H2b: `cManager.h` (with `cUnit`), `cCollisionUnit.h`, `cDamageUnit.h` are written (`cCollisionUnit.md`). Open: `cCockBase`, `cCamera`, `cCollisionScroll`, `cCollisionSolidManage`, the rest of `classes.py --top`, `classflow.py` (allocators). `cHeap` belongs to lane 1.
 - Part H2d: `check_headers.py` compares every class with virtual functions or says `NOT COMPARED`. What it still names, for the owners of the headers:
   `cGameObj::initHp`, `cGameObj::setPosAng`, `cPlBase::setHp`: the compiler writes a copy of every inline function of these classes, the game has none known: either a nameless function in the game is it, or they are no members.
-  `cDvd`: `config/classes.csv` says 0x88 as proven, the class of the matched file has 0x1114: the entry in `classes.csv` is wrong (`classflow.py`).
+  `cDvd`: `config/classes.csv` says 0x88 as proven, the class of the matched file has 0x1114: the rule `cleared as a whole` takes a `memset` of the first 0x88 bytes for the size; it proves only "at least".
+  `cOl00`: `classes.py` line 163 takes a function for an allocator (`K.news`) only when it feeds the constructors of three classes or more: look there first.
   `cOmItem`: entry 8 of its table is `Initialize` of its own, not of `cOmBase`; its destructor calls `cDamageManage::ReleaseDamageGive`. `cMc` and `classPAD_WORK` are smaller than the game uses them.
   Not begun: `classflow.py` (allocators, `cOl00` 0x860), `cCollisionScroll`, `cCollisionSolidManage`, `espBase`, the operators at 0x30f550.
 - Six rooms had their `Init` function cut in two (r043, r402, r405, r407, r409, r503): `image.py` took bytes of the relocation table for the address of a function. Corrected, with the function 0x293120 of `cEmManage` (12 bytes, was cut in the slot of its `jr`).
