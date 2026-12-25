@@ -50,7 +50,7 @@ void func_002B5F28(void *t, const cVec &p) {
     func_002B6230(t, p - v);
 }
 inline cVec cross(const cVec &a, const cVec &b) { return cVec(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
-cVec func_001565A0(const cVec &p, const cVec &a, const cVec &b) {
+cVec GetDirPointToLine(const cVec &p, const cVec &a, const cVec &b) {
     cVec u; cVec w;
     u = a - p;
     w = b - p;
@@ -83,7 +83,7 @@ inline cVec normalize(const cVec &v) {
     }
     return n;
 }
-extern "C" f32 func_00156AC0(const cVec &p, const cVec &a, const cVec &b) {
+extern "C" f32 GetDistPointToLine(const cVec &p, const cVec &a, const cVec &b) {
     cVec n = getLineNormal(p, a, b);
     n = normalize(n);
     cVec d = p - b;

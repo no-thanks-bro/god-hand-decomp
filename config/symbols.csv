@@ -1527,6 +1527,7 @@ main,0x3071a0,__tf6espSys,types
 main,0x30a548,sceVu0CopyMatrix,ours
 main,0x30a650,sceVu0RotMatrixZ,ours
 main,0x30a700,sceVu0RotMatrixX,ours
+main,0x30aba0,sceVu0ScaleVectorXYZ,ours
 main,0x30f550,__builtin_new,module
 main,0x30f578,__builtin_vec_new,module
 main,0x30f5a0,__builtin_delete,module

@@ -74,7 +74,7 @@ bool cArea::hitCheckQuad(const cVec &pos) const {
     b.set(m_Corner[1].x, 0.0f, m_Corner[1].z);
     c.set(m_Corner[2].x, 0.0f, m_Corner[2].z);
     d.set(m_Corner[3].x, 0.0f, m_Corner[3].z);
-    return func_001573C8(pos, a, b, c, d) != 0;
+    return isInsideQuad(pos, a, b, c, d) != 0;
 }
 
 bool cArea::hitCheckCircle(const cVec &pos) const {

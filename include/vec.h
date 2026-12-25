@@ -120,6 +120,9 @@ public:
     }
     f32 magnitude() const { return capVu0Length(v); }
     f32 magnitudeSq() const { return capVu0LengthSq(v); }
+    /* GUESS: the names of both; the game only shows their code */
+    f32 dot(const cVec &o) const { return x * o.x + y * o.y + z * o.z; }
+    cVec cross(const cVec &o) const { return cVec(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
 } __attribute__((aligned(16)));
 
 extern const f32 V0001[4]; /* {0, 0, 0, 1} */
@@ -140,6 +143,9 @@ public:
 
     void setUnit() { vu0UnitMatrix(m); }
     cMatrix &operator=(const cMatrix &o);
+
+    cVec &row(int no) { return *(cVec *)m[no]; }
+    const cVec &row(int no) const { return *(const cVec *)m[no]; }
 
     operator Row *() { return m; }
     operator const Row *() const { return m; }

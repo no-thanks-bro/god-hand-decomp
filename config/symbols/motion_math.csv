@@ -1,3 +1,7 @@
 image,addr,name,from
+main,0x1565a0,GetDirPointToLine__FRC4cVecN20,ours
 main,0x1569a0,getLineNormal__FRC4cVecN20,ours
+main,0x156ac0,GetDistPointToLine__FRC4cVecN20,ours
 main,0x156be8,getFootOnLine__FRC4cVecN30,ours
+main,0x156d70,MtxInterpolate__FR7cMatrixRC7cMatrixT1f,ours
+main,0x1573c8,isInsideQuad__FRC4cVecN40,ours

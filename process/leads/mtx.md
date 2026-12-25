@@ -21,4 +21,8 @@ Mixed, compiler and vector code in one function, not tried: `MtxInverse` (its te
 - `cBoundingBox` is a center and half of the size, set from the lower and upper corner.
 - `cArea::hitCheckQuad` with a scale (0x1f85d0) is not tried: the corners as in the one without, then their middle (three sums `a + b + c + d`, `* 0.25f`), and each corner moved away from it by the scale.
 - A quotient inside of an inline function has `nop; nop` in front of the first `div.s` only if it is put into a local there.
-- Not started: `motion_math`, the rest of `cArea` (from 0x1f8ad8), the rest of `src/file_2b2438.cpp`.
+- `motion_math` is written but for: `LengthPositionToGivenLine`, `MtxInterpolate` (parked, near), `RoundFloat` (`asm_trunc.md`), func_001574F0 (copies a constant matrix of 0x3bd8d0 into a global one: waits for the copy of a matrix) and its caller func_00157540 (the static constructor).
+  By hand as a whole, they stay INCLUDE_ASM: func_00156508 (`add` instead of `addu`), func_00156550 (four numbers at once, `psllw`, `pand`, `por`); both unpack numbers of 16 bits like `F16toF32`.
+- `isInsideQuad` returns `int`: with `bool`, `cArea::hitCheckQuad` falls from a match to 96%.
+- `a.magnitude()` on a local is expanded in place and is not the same as `capVu0Length(a)`: `GetDistCalcPointSegment` matches only with the first.
+- Not started: `mtx_scale` from 0x148358 on (and its split), `cArea::hitCheckQuad` with a scale and `cArea` from 0x1f8ad8 on,
