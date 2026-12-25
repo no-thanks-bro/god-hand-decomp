@@ -31,9 +31,36 @@ public:
         float m_RemainTime;          /* 0x18 */
         int m_StatRead;              /* 0x1C */
         int m_Balance;               /* 0x20 */
-        unsigned char field_0x24[0xC]; /* 0x24 */
+        int m_NumIbuf;               /* 0x24: sectors that wait in the buffer */
+        int m_NumEe;                 /* 0x28: samples that wait in the memory of the EE */
+        int m_NumIop;                /* 0x2C: and in that of the IOP */
         ADXT m_Adxt;                 /* 0x30 */
         void *m_pBuf;                /* 0x34 */
+    };
+
+    enum {
+        ADX_MAX = 10
+    };
+
+    enum {
+        ADX_CSR_BLOCK,
+        ADX_CSR_VOL,
+        ADX_CSR_PAN_L,
+        ADX_CSR_PAN_R,
+        ADX_CSR_BALANCE,
+        ADX_CSR_MAX
+    };
+
+    /* one of the blocks that play an ADX file each */
+    struct ADX_WRK {
+        unsigned char m_Pause;         /* 0x00 */
+        unsigned char m_Error;         /* 0x01: number of the message, 0: none */
+        unsigned char field_0x02[2];   /* 0x02 */
+        short m_Vol;                   /* 0x04 */
+        short m_VolNo;                 /* 0x06 */
+        short m_Pan[2];                /* 0x08 */
+        int m_Stat;                    /* 0x0C */
+        ADXT_WRK m_Play;               /* 0x10 */
     };
 
     /* what the library tells of a sound of several tracks */
@@ -163,14 +190,23 @@ public:
     void dispCursor(short x, short y, unsigned int color, unsigned int z);
     void smplToTime(int sfreq, int num, int *hour, int *min, int *sec, int *csec);
     short volToNo(short vol);
+    int adxMove(sdeTestMenu *menu);
     int adxtCreate(ADXT_WRK *adxt, unsigned char *pause);
+    int adxPlay(ADX_WRK *adx);
     void adxtCheckEnd(ADXT_WRK *adxt);
     void stopAll();
+    void adxStopAll();
     void adxtRelease(ADXT_WRK *adxt, unsigned char *pause);
     void adxtDestroy(ADXT_WRK *adxt, unsigned char *pause);
     void adxtPause(ADXT_WRK *adxt, unsigned char *pause);
     int adxtCheckError(ADXT_WRK *adxt, unsigned char *pause);
     void moveCursor(sdeTestMenu *menu, unsigned char max);
+    void adxEdit(sdeTestMenu *menu);
+    void adxEditBlock(sdeTestMenu *menu);
+    void adxEditVol(sdeTestMenu *menu);
+    void adxEditPan(sdeTestMenu *menu, unsigned char ch);
+    void adxEditBalance(sdeTestMenu *menu);
+    void adxDisp();
 
     int afsReadEnd(AFS_WRK *afs);
     int afsGetInfo(AFS_WRK *afs);
@@ -264,12 +300,13 @@ public:
     unsigned char m_Mode;            /* 0x000 */
     unsigned char field_0x01;        /* 0x001 */
     unsigned char m_Step;            /* 0x002 */
-    unsigned char field_0x03;        /* 0x003 */
+    unsigned char m_DispBuf;         /* 0x003: the page of an ADX file shows how full the buffers are */
     unsigned char m_Csr;             /* 0x004 */
-    unsigned char field_0x05;        /* 0x005 */
+    unsigned char m_Block;           /* 0x005: the ADX block that is changed */
     unsigned char m_AfsId;           /* 0x006 */
     unsigned char m_AcxId;           /* 0x007 */
-    unsigned char field_0x08[0x310]; /* 0x008 */
+    unsigned char field_0x08[0x40];  /* 0x008 */
+    ADX_WRK m_Adx[ADX_MAX];          /* 0x048 */
     AIX_WRK m_Aix;                   /* 0x318 */
     AFS_WRK m_Afs;                   /* 0x370 */
     ACX_WRK m_Acx;                   /* 0x470 */

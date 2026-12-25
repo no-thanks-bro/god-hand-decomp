@@ -5,6 +5,7 @@
 /* GUESS: the name of this type */
 struct sdeTestMenu {
     enum {
+        KEY_L2 = 0x1,
         KEY_R2 = 0x2,
         KEY_L1 = 0x4,
         KEY_R1 = 0x8,

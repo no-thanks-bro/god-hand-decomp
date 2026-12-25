@@ -15,6 +15,9 @@ enum {
 };
 
 extern "C" {
+ADXT ADXT_Create(int maxnch, void *work, int size);
+void ADXT_Destroy(ADXT adxt);
+void ADXT_Stop(ADXT adxt);
 int ADXT_GetStat(ADXT adxt);
 void ADXT_GetTime(ADXT adxt, int *ncount, int *tscale);
 int ADXT_GetNumSmpl(ADXT adxt);
@@ -26,12 +29,17 @@ void ADXT_SetOutVol(ADXT adxt, int vol);
 void ADXT_SetOutPan(ADXT adxt, int ch, int pan);
 void ADXT_SetOutBalance(ADXT adxt, int balance);
 void ADXT_SetLpFlg(ADXT adxt, int flg);
+void ADXT_StartFname(ADXT adxt, const char *fname);
 void ADXT_StartAfs(ADXT adxt, int patid, int fid);
 void ADXT_StartMemIdx(ADXT adxt, void *acx, int no);
 int ADXT_GetErrCode(ADXT adxt);
+void ADXT_ClearErrCode(ADXT adxt);
 void ADXT_Pause(ADXT adxt, int sw);
 float ADXT_GetIbufRemainTime(ADXT adxt);
 int ADXT_GetStatRead(ADXT adxt);
+int ADXT_GetNumSctIbuf(ADXT adxt);
+int ADXPS2_GetNumDataSjtmp(ADXT adxt, int ch); /* samples that wait in the memory of the EE */
+int ADXPS2_GetNumDataSjiop(ADXT adxt, int ch); /* and in that of the IOP */
 }
 
 #endif
