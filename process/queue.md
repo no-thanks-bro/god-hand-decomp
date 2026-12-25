@@ -4,26 +4,26 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
-**Part F1: file borders of main.** Output: `config/units.csv`, `config/sections.csv`, `tools/units.py` checks them. Evidence, strongest first: the initialisers
+**Part F1: (lane 1) file borders of main.** Output: `config/units.csv`, `config/sections.csv`, `tools/units.py` checks them. Evidence, strongest first: the initialisers
 (table at 0x3fc880, each one is the last function of its file), the blocks of literals (`process/notes/literal_blocks.csv`; 346 "bad_alloc"), weak and template
 functions behind the ordinary ones of a file, leftovers of removed functions, type information, static functions and data used by one file only. Mark each border proven or
 guessed; a guessed one is tested before its file is opened. Names: the main class of the file, else what it does. Expect about 350 files.
 Also: `sound` (0x372c80 to 0x3875a8) and `main_game2`. `units.py` reports 1,895 contradictions now, because main is still three large pieces. Done when it has none and `verify.sh` passes with the new table.
 
-**Part F2: compiler and flags.** `tools/compilers/` holds one build (1.36); fetch the others with `tools/get_compilers.sh --candidates` (allowed). Compile small sure functions (getters, constructors, matrix and list helpers; from main, the sound code and three rooms) with it and the usual flags (`-O2`, `-G0`, `-fno-exceptions`, `-fno-rtti`, ...) by `tools/bakeoff.py`; write at least 40 samples yourself. Test both rules of
+**Part F2: (lane 2) compiler and flags.** `tools/compilers/` holds one build (1.36); fetch the others with `tools/get_compilers.sh --candidates` (allowed). Compile small sure functions (getters, constructors, matrix and list helpers; from main, the sound code and three rooms) with it and the usual flags (`-O2`, `-G0`, `-fno-exceptions`, `-fno-rtti`, ...) by `tools/bakeoff.py`; write at least 40 samples yourself. Test both rules of
 `tools/late_loads.py` apart. Look for files with other levels (`-O0`, `-O1`). Output: `config/compiler.json`, `docs/compiler.md` with the numbers. The changed
 compiler is the last resort: first every original build and flag; terms in `CLAUDE.md` §4. If only it matches some samples, report them in `MAIN:` with the numbers for each build.
 
-**Part F3: C++ in the build of main.** `tools/deadstrip.py` drops nothing yet. For main it must do what the linker did: remove unused functions in units of 8 bytes, keep the
+**Part F3: (lane 3) C++ in the build of main.** `tools/deadstrip.py` drops nothing yet. For main it must do what the linker did: remove unused functions in units of 8 bytes, keep the
 last word of odd ones, keep literals, merge inline and template functions into the first file that has them. `src/` file with `INCLUDE_ASM` lines -> object -> the game's bytes.
 Prove it with one small file, end to end, through `land.sh`. A wrong leftover ("WRONG after ...") is an error in the source file: print it at every landing.
 
-**Part F4: names.** Naming rule: `process/agent_brief.md`. (a) classes and virtual functions from the type information (`process/notes/virtuals.csv`: check the slots, resolve the 18 that
+**Part F4: (lane 4) names.** Naming rule: `process/agent_brief.md`. (a) classes and virtual functions from the type information (`process/notes/virtuals.csv`: check the slots, resolve the 18 that
 conflict), constructors, destructors; (b) the 599 functions of main with a named copy in a module; (c) `process/notes/library_names.csv`; (d) names in strings.
 Put sure ones in `config/symbols.csv` (whole game) or `config/symbols/<unit>.csv`; `tools/given.py` checks them. (e) `tools/rename_func.py`: renames a function everywhere (symbols, src, include, process) in one step, with a test. (f) `tools/given.py` refuses one name
 for two addresses; static functions of different files may share one: allow it when both tables are of different files and neither name is used outside.
 
-**Part F5: class layouts without names.** `tools/classflow.py`, `classes.py`, `abi.py`, `headers.py`, `card.py` take the class of `this` and the argument types from mangled names. Feed them instead
+**Part F5: (lane 5) class layouts without names.** `tools/classflow.py`, `classes.py`, `abi.py`, `headers.py`, `card.py` take the class of `this` and the argument types from mangled names. Feed them instead
 from virtual tables, type information, constructors, `new` sizes, F4's names and the flow of `this` through calls; a type that is a guess stays marked. Watch the memory: one index
 for all lanes in the store, never one per lane. Output: first headers of the 40 most used classes, compiling, `check_headers.py` clean (it reports one contradiction now, not looked into).
 

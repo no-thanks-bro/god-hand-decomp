@@ -20,6 +20,9 @@ only the file for the class of difference that `try.py` names.
   which lines. Read just those you need. Print one function or one class, never a whole file.
 - What takes more than 100 seconds runs in the background from the start. Never a sleep loop: go on
   with the next function meanwhile, the result comes to you.
+- Slow commands: run every check as often as needed, but split it into parts that do not depend on each other and run these at the same
+  time in one call. A script that checks or measures something ends in about a minute, unless a reliable answer needs longer. Stay within
+  the container's 3 GB (`tools/heavy.py`); never a weaker check. Look into what you did not create before you delete it.
 - Git: commits only through `tools/land.sh`. Never `git stash` (all lanes share it), never "wip"
   commits, never `git reset --soft main` (use `$(git merge-base main HEAD)`).
 
