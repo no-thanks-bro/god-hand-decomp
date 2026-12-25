@@ -1,10 +1,10 @@
 # State
 
-**Where we are: 0.103% (25 December 2026): foundation and pilots; 23 functions in C++.** 6,356 distinct game functions, 2,540,648 bytes
+**Where we are: 0.103% (25 December 2026): foundation and pilots; 23 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P3, F9c, F7d, F6c, H1b, F10, F4c, P2b, H2b, F6b, A1 run in lanes 1 to 11. Next: P1b (28 finished functions wait for four headers), more rooms after F6c, the other pilots after H1b and H2b.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P3, F9c, F7d, F6c, H1b, F10, F4c, P2b, H2c, F6b, A1 run in lanes 1 to 11. Next: P1b (28 finished functions wait for `cOmBase.h`, `cSnd.h`, `cGameObj.h`), more rooms after F6c, the other pilots after H1b and H2c.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
