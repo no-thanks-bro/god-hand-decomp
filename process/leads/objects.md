@@ -26,12 +26,15 @@
 - With a break effect that is not 0 or 1 (`eEffId_7`) and a blow of its own (`m_pDamageGive`): `m_BreakEffId` stands directly behind `m_PieceNum`, before the other effect members (`cOl14`, 15, 17, 2f, 32, `cOm81`).
 - `cOmGlass` (model `cOl06`), `cOmDoor` (one piece at 0x650; model `cOl20`, with damage `cOl23`), `cOmDoor2` (moves up or down; model `cOl0a`): the headers are there. The offset of the box comes from its size: `cVec ofs(size.x * -0.5f, 0.0f, 0.0f)`.
 - `cOmDoor2` 0x610 to 0x770: an object with an inline constructor (flags, numbers, 14 vectors from 0x660 on); its class is not known yet, needed for `cOmDoor2::cOmDoor2()`.
-- Open of the small files: `cOl16`, 25, 26, `cOm21`, 55 (all directly from `cOmBase`, with a table of states like `cOm56`).
 - Order of the statements at the end of `Initialize()` of the breakable objects, by the numbers: break effect 7 and sound 0: `initHp`, `m_pPiece`, `m_PieceNum`, `m_BreakEffId`, `m_DamageEffType`, `m_DamageEffId`,
   `m_BreakEffType`, `m_DamageSe`, `m_BreakSe`. Effect 17 (or 7) and a sound that is not 0: `initHp`, damage type, id, sound, `m_pPiece`, `m_PieceNum`, `m_BreakEffId`, `m_BreakSe`, `m_BreakEffType` (`cOm02`, 06, 20, 40 to 45).
 - The collision of a door (`cOmDoor::m_pObjColl`, 0x644) has at 0x34 eight objects that touch it and at 0x54 their number (0x1bd430): it is not a `cCollisionUnit`, whose shape is at 0x34. 0x630 and 0x634 of `cOmDoor`: how often in a row, and who.
 - `OM_SET_DATA::m_SizeNo` (0x2C) chooses one of three sizes of `cOm24`; the model is scaled by the quotient.
 - Seven pieces and break effect 7 share one register in the game: with `int num = PIECE_NUM; m_PieceNum = num;` in place of the direct constant it is the same code (`cOm27` to 29, 2b, 2c). Perhaps an inline function with an `int` parameter; none is in the game.
+- `g_CollScr.createBox(this, mtx, ofs, rot, size, attr[0], ... attr[5])` (0x12ead8; `cOm55`, `cOmDoor::setObjCollision`, `cOmDoor2` 0x1bda00 and six others): the matrix comes from a local, `const cMatrix *mtx = &m_Mtx;`,
+  the six `SCROLL_ATTR` are a local array with initialisers. The result is a `cCollisionScrollBox` (from `cCollisionScrollSolid`): this is what `m_pObjColl` of `cOmDoor` and `cOmDoor2` points to, their headers still say `cCollisionUnit`.
+- A table of states in the function: `OM_FUNC R0_func[] = { (OM_FUNC)&cX::R0_wait, ... };`. With the type of the own class the compiler stops with an internal error (varasm.c). `cOmDoor` has one for `m_Rno0` in `Move()` and one for `m_Rno1` in 0x1bc1c8.
+- `tagEFF_PARAM` has a constructor (all members in its list, in order). `cOmGlass::R0_break` is the model for an effect with a direction: `m_Rot.y`, `m_Trans`, `field_0x40`.
 - The 13 files with `cOmThrow` as base, `cOm08`, `cOm04`, `cOm10`: all functions but `Initialize`, `setPiece`, `setAllPiece` are done. `cOm04` and `cOm08` have `cOmBase` as base and run over the pieces from 0
   in `R0_break` and in the second loop of `setAllPiece`. Meshes 0 and 1 (`MESH_WHOLE`, `MESH_BROKEN`) with `MESH::NO_DISP` and `NO_TRANS` in 0a, 09, 25, 3f, 08, 04, `cOl11`; the others use the layers.
 - `cOm10` rocks after a blow. Its hit points are 50, `Initialize` has a blow of its own (sphere 2.5, power 80 * a value of the player at 0x600).

@@ -1,0 +1,6 @@
+image,addr,name,from
+main,0x1bfc88,R0_wait__8cOmGlass,ours
+main,0x1bfce0,R0_damage__8cOmGlass,ours
+main,0x1bfd28,R0_break__8cOmGlass,ours
+main,0x1bff48,R0_die__8cOmGlass,ours
+main,0x1bff68,hide__8cOmGlass,ours

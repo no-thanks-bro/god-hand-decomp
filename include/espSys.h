@@ -27,6 +27,7 @@ enum eEffId
     eEffId_5 = 5,
     eEffId_7 = 7,
     eEffId_17 = 17,
+    eEffId_28 = 28,
     eEffId_12 = 0x12,
     eEffId_CB = 0xCB,
     eEffId_201 = 201,
@@ -41,6 +42,11 @@ enum eEspEraseMode
 /* What the caller of SetEffect wants to be different. */
 struct tagEFF_PARAM
 {
+    tagEFF_PARAM()
+        : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f), field_0x40(1.0f), field_0x44(0), m_Flag(0), m_PartsNo(-1), field_0x4d(0),
+          field_0x4e(0), field_0x4f(0xFF), field_0x50(0), m_EndFrame(0), field_0x72(0), m_Group(0), field_0x78(0) {
+    }
+
     cVec m_Scale;       /* 0x00 */
     cVec m_Rot;         /* 0x10 */
     cVec m_Trans;       /* 0x20 */

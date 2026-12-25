@@ -8,6 +8,7 @@
 #define PI 3.1415927f
 
 f32 capVu0Length(const f32 *v);
+f32 capVu0Atan2(f32 y, f32 x);
 f32 Adjust_theta(f32 theta);       /* into the range of -PI to PI */
 void Adjust_theta_vec(f32 *v); /* three angles, each into the range of -PI to PI */
 
