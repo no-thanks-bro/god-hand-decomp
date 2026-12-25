@@ -8,7 +8,9 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part F9h: (lane 10) `getEmNum`, `chekcEmNum`**: the count of the living enemies of a place, unsolved in seven rooms (r043, r04f, r402, r803, r804, r805, r6xx) and probably in more; `process/leads/rooms.md`, drafts in `process/parked/`. Fresh eyes: all places of the game with this loop side by side first, main too.
 
-**Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler. (d) A natural source for the copy of a matrix (`cMatrix::operator=`, 5 places in 4 functions) or proof that there is none.
+**Part A5: (lane 12) the rare vector operations**: try to refute each: a scalar added (`vaddx.xyz`, 6 places) or subtracted (0x1bbc08), `vmul.xyz`, the copy of a matrix, the product of two matrices; `process/leads/asm_vec.md`. The main session decides after it.
+
+**Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler.
 
 **Part F4d: names, the rest** (open). `process/leads/names.md`, `process/notes/signatures.csv` (119 most called functions with proof). Skipped so far because their class is not proven, and wanted most: `Getplayer`, `GetEm`, `SearchOM`, `CreateObj`, `getMeshPtr`. Then `cNode` slot 1, `espWork` 2, `cOmBase` 19, `cOmThrow` 20, the 6 constructors, the types of the slots.
 
@@ -48,7 +50,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
 **Part O2c: (lane 7; the range check is there: `isInRange()` of `include/range.h`)** the three waiting functions `Initialize`, `setPiece`, `setAllPiece` in `cOm01` and its 16 siblings (about 25 KB), `R0_open` and `Initialize` of `cOl2c`; `process/leads/objects.md`.
-**Part O4c** (open)**:** `Initialize` of `cOl12` and `cOl13` (one instruction, parked), `cOm07`, 22, 23, then `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6b: (lane 12)** `cOmDoor2`, `cOmDoor`, `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+**Part O4c** (open)**:** `Initialize` of `cOl12` and `cOl13` (one instruction, parked), `cOm07`, 22, 23, then `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6c** (open)**:** the 6 parked functions of `cOmDoor`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
