@@ -55,7 +55,7 @@ What the headers must give, proven by its functions:
 
 ## Headers that r104, r110, r403, r806 wait for (each matches complete with stand-ins: `process/parked/r104/` and so on)
 
-- `bit.h`: `bitOn(u32 &, int)`, `bitOff(u32 &, int)` (r110), and for several words `bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }`: `bitCk(Sys.m_Flag58c, 0x35)` gives
+- `bit.h` still needs for several words `bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }`: `bitCk(Sys.m_Flag58c, 0x35)` gives
   the base 0x58C with offset 4 in r806 0x718 and the plain address 0x590 in r104 0x1a0.
 - Place of an object: `setPosAng(cGameObj *obj, const cVec &pos, f32 angY) { obj->setPos(pos); obj->setRot(cVec(0.0f, angY, 0.0f)); }`, an inline function (the angle is loaded before the first call, two places on the stack);
   very likely a method `setPos(const cVec &, f32)` as in `cEmWrap`. `Getplayer()` gives an object with the virtual functions of `cGameObj`; the word at `Sys` + 0x5f4.
