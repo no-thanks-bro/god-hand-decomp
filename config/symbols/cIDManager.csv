@@ -1,0 +1,10 @@
+image,addr,name,from
+main,0x2accd8,clearData__10cIDManager,ours
+main,0x2acd78,getGroupAddr__10cIDManager7eIdDataUi,ours
+main,0x2ace28,getCommonTexAddr__10cIDManagerUi,ours
+main,0x2ace48,allocWork__10cIDManageri7eIdData5eIdNo,ours
+main,0x2acf30,releaseWork__10cIDManagerP7cIDWork7eIdData5eIdNo,ours
+main,0x2ad108,releaseRoom__10cIDManager,ours
+main,0x2ad1b0,__static_initialization_and_destruction_0$cIDManager,static
+main,0x2ad218,_GLOBAL_$I$src_cIDManager.cpp,ours
+main,0x309000,__7cIDWork,ours

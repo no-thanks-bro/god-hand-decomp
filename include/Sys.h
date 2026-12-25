@@ -20,15 +20,30 @@ public:
         FLAG5E4_MC_TASK = 63    /* the task of the memory card runs */
     };
 
+    /* m_Language */
+    enum {
+        LANGUAGE_JP = 0, /* GUESS: its files have no mark */
+        LANGUAGE_US = 1,
+        LANGUAGE_EN = 2,
+        LANGUAGE_FR = 3,
+        LANGUAGE_GE = 4,
+        LANGUAGE_IT = 5,
+        LANGUAGE_SP = 6
+    };
+
     unsigned char m_Unknown[0x90];    /* 0x000 */
     u8 field_0x90;                    /* 0x090 GUESS: a menu for the developers is open */
     unsigned char m_Unknown91[7];     /* 0x091 */
     u32 m_PadRepeat;                  /* 0x098 GUESS: the buttons, again and again while they are held */
     unsigned char m_Unknown9C[0x184]; /* 0x09C */
     sceGsDBuffDc m_DBuff;             /* 0x220 */
-    unsigned char m_Unknown550[0x14]; /* 0x550 */
+    unsigned char m_Unknown550[0x4];  /* 0x550 */
+    u32 *m_pTex;                      /* 0x554 GUESS: textures that are always there; [2] is the offset of the one for the parts of the screen */
+    unsigned char m_Unknown558[0xC];  /* 0x558 */
     int m_Unknown564;                 /* 0x564 classFADE::start shifts the number of frames to the left by it */
-    unsigned char m_Unknown568[0x1C]; /* 0x568 */
+    unsigned char m_Unknown568[0x4];  /* 0x568 */
+    int m_Language;                   /* 0x56C */
+    unsigned char m_Unknown570[0x14]; /* 0x570 */
     u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
     unsigned int m_Unknown588;        /* 0x588 */
     /* 0x58C asked for by the number of the bit: 0x35 in r104 and r806, 0x4B: r104 calls cE3::setEnding after its first scene */

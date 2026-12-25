@@ -42,6 +42,7 @@
 
 ## Branch or conditional move (`movn` / `movz` / `sltu`)
 
+- `andi; beqz; ori x,x,2` where ours has `ori; movn` for `if (x & 1) x |= 2;` -> the bit is set by the inline function of `bit.h`: `bitOn(x, 1)`.
 - Two `li` with a branch where ours makes `movn`: the choice stands in an inline function with a small return type and two `return`s,
   `inline char kind(p) { if (!x) return 5; return 4; }`; or a `switch` with cases written out in front of `default:`; or the other value is set in each arm of an `if / else`.
 - `bc1tl; li v1,1` where ours has `bc1t; li; li; movn` for `if (f(a, b) <= r) ret = 1;` -> the result into a variable first: `f32 dist = f(a, b); if (dist <= r) ret = 1;`.
