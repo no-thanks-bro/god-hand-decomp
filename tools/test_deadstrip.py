@@ -4,8 +4,11 @@
     tools/dk.sh python3 tools/test_deadstrip.py
 
 A small file in assembly stands for the compiled one, and what the linker made of it is written here by hand.
+Then versions of a real source, each with one thing changed: what tools/progress.py accepts and what it reports.
 """
+import csv
 import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -115,6 +118,49 @@ def changed(name, words):
     return [(n, words if n == name else w, k) for n, w, k in SOURCE]
 
 
+def counted():
+    """tools/progress.py on src/cRelSys.cpp with one change: only a function that the linker takes out may stay without a comparison."""
+    import cc
+    import progress as P
+    src = 'src/cRelSys.cpp'
+    with open(os.path.join(D.ROOT, src), encoding='utf-8') as f:
+        text = f.read()
+    with open(P.FUNCTIONS, newline='', encoding='utf-8') as f:
+        named = next(r['name'] for r in csv.DictReader(f) if r['image'] == 'main' and r['name'].endswith('__Fv') and r['name'][:-4].isidentifier() and
+                     not r['name'].startswith('func_') and r['name'].count('__') == 1)
+    work = os.path.join(D.ROOT, 'build', 'test_deadstrip')
+    os.makedirs(work, exist_ok=True)
+
+    def version(old, new):
+        """-> (how many functions match, [the others], [texts of those that are not compared])"""
+        if old and text.count(old) != 1:
+            return None, ['not once in the source: ' + old], []
+        p = os.path.join(work, 'version.cpp')
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(text.replace(old, new) if old else text + new)
+        c = cc.compile(p, image='main')
+        out, lost, _ = P.comparison((src, 'main', {}, c.key, c.obj))
+        return sum(ok for _, ok, _ in out), [t for _, ok, t in out if not ok], lost
+    try:
+        n, bad, lost = version('', '')
+        check('counted: the source as it is', n and not bad and not lost, (n, bad, lost))
+        got = version('', 'int notInTheGame(int a) {\n    return a * 3;\n}\nstatic int alsoNot(int a) {\n    return a * 5;\n}\n')
+        check('counted: removed functions are accepted and count nothing', got == (n, [], []), got)
+        got = version('snDllUnload(m_pImage);', 'snDllUnload(0);')
+        check('counted: a function that differs', got[0] == n - 1 and len(got[1]) == 1, got)
+        whole = 'void cRel::unlink() {\n    snDllUnload(m_pImage);\n}\n'
+        got = version(whole, '')
+        check('counted: a function that is missing', any('0x2be6c8' in t for t in got[2]), got)
+        got = version(whole, whole.replace('void cRel::unlink() {', 'void wrongName(cRel *rel) {').replace('m_pImage', 'rel->m_pImage'))
+        check('counted: a function under a wrong name', any('0x2be6c8' in t for t in got[2]), got)
+        got = version(whole, whole + 'int notInTheGame(int a) {\n    return a * 3;\n}\n')
+        check('counted: a removed function between the others', got == (n, [], []), got)
+        got = version('', 'void %s() {\n}\n' % named[:-4])
+        check('counted: a function that the game has in another file (%s)' % named, len(got[2]) == 1 and named in got[2][0] and 'another file' in got[2][0], got)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def main():
     if sys.argv[1:]:
         print(__doc__)
@@ -155,6 +201,7 @@ def main():
     check('a call to a wrong function is not the code of the game', linked(e) != want)
     e, _ = fit(changed('keep2__Fv', ['jal helper__Fv', NOP, JR, 0x24020018]))
     check('a wrong word in a complete file stays in the result, so that the hash shows it', linked(e) != want)
+    counted()
     print('test_deadstrip.py: %s' % ('%d FAILED' % len(FAILED) if FAILED else 'all passed'))
     return 1 if FAILED else 0
 

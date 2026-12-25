@@ -181,6 +181,7 @@ class Object(objcmp.Obj):
     marks: {name: (section, offset, size)}"""
 
     def __init__(self, path):
+        self.path = path                    # with the marks
         e = deadstrip.Elf(open(path, "rb").read())
         self.marks = {}
         for s in e.syms:
@@ -292,9 +293,13 @@ def left_out(obj, org, res, src):
     lo, hi = progress.unit_range(cc.rel(src)) if org.name == "main" else (0, 1 << 32)
     known = {r.name for r in res if r.name not in static or lo <= r.addr < hi}
     lost = sorted((n for n in obj.funcs if n not in known), key=lambda n: obj.funcs[n][:2])
+    if lost and hi < 1 << 32:
+        import given
+        gone = progress.removed(cc.rel(src), obj.path, bool(obj.marks) or deadstrip.partial(cc.rel(src)))
+        lost = [n for n in lost if n not in gone]
     out = ["%s: NOT COMPARED, %s has no function of this name%s" % (n, org.name, " in this file" if n in static else "") for n in lost]
     if lost and hi < 1 << 32:
-        out += progress.not_compared(obj, org, [r for r in res if lo <= r.addr < hi], lo, hi)
+        out += progress.not_compared(obj, org, [r for r in res if lo <= r.addr < hi], lo, hi, given.table_of(cc.rel(src)))
     return len(lost), out
 
 

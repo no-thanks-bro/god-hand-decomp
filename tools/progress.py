@@ -28,6 +28,8 @@ And the other way round: every function that the game has in such a unit must be
 game's table does not name static functions, so each needs a given name (tools/given.py); without it nothing would
 compare the function, and in a source that is not complete not even the hash of the whole file would show a wrong
 literal in it (tools/deadstrip.py takes its addresses from the game). The message is the line to add.
+A function of a source of main that the game does not have is accepted only when tools/deadstrip.py takes it out of this very object,
+as the original linker did, and finds all others in their places. See removed().
 
 A result is kept (build/progress_cache.json and the store of tools/store.py) under a hash of all that it depends on, see inputs(). A comparison
 that reads any other file of the repo says so and is not kept.
@@ -68,6 +70,12 @@ def unit_range(src, _memo={}):
     return _memo.get(os.path.splitext(src)[0].split("/", 1)[-1], (0, 1 << 32))
 
 
+def places(src):
+    """{section: (start, end)} of a unit of main, or None."""
+    import split
+    return dict(split.units()).get(os.path.splitext(src)[0].split("/", 1)[-1])
+
+
 def inline_range(src, image):
     """Where the inline functions of a unit start and end, behind the libraries: those that the build takes from this source."""
     import modbuild
@@ -103,7 +111,7 @@ def inputs(src, image):
     return store.digest(store.scripts("progress", "try"), store.container(), image, src, deadstrip.partial(src),
                         file_hash(im.MAIN if image == "main" else os.path.join(im.MODDIR, image + ".rel")),
                         [store.rows(t, image) for t in ("functions.csv", "module_sections.csv")], given.digest(image),
-                        store.rows("module_units.csv", unit, "unit"), (unit_range(src), inline_range(src, image)) if image == "main" else "",
+                        store.rows("module_units.csv", unit, "unit"), (places(src), inline_range(src, image)) if image == "main" else "",
                         json.dumps(cc.config().get("units", {}).get(src, {}), sort_keys=True))
 
 
@@ -163,23 +171,44 @@ def comparison(job):
     if not ready[1].clean():
         OTHER.add("the source in another form")
     known = {r.name for r in res}
-    lost = ["%s: no function of %s is known for it" % (n, image) for n in ready[1].funcs if n not in known]
+    lost = {n: "%s: no function of %s is known for it" % (n, image) for n in ready[1].funcs if n not in known}
     # a copy of an inline function that belongs to another unit is not in the build: tools/deadstrip.py
     # removes it, and checks that the unit has all its functions and no other
     weak, (lo, hi) = {s[0] for s in ready[1].syms if s[4] == 2}, inline_range(src, image)
+    ordinary = {s[0] for s in ready[1].syms if s[4] == 1}
     if image == "main":
         a, e = unit_range(src)
         if e < 1 << 32:
-            lost = not_compared(ready[1], T.original(image), [r for r in res if a <= r.addr < e], a, e, given.table_of(src)) or lost
+            gone = removed(src, obj)
+            elsewhere = ["%s: it is in this source, but the game has it at main:0x%x, in another file" % (r.name, r.addr)
+                         for r in res if r.name in gone and r.name in ordinary and not a <= r.addr < e]
+            rest = not_compared(ready[1], T.original(image), [r for r in res if a <= r.addr < e], a, e, given.table_of(src))
+            lost = dict(enumerate(elsewhere + (rest or [t for n, t in lost.items() if n not in gone])))
             res = [r for r in res if a <= r.addr < e or lo <= r.addr < hi]
     else:
         res = [r for r in res if r.name not in weak or lo <= r.addr < hi]
     out = [[ref(image, r.addr), r.match, "" if r.match else T.head(r)] for r in res]
     out += [[src, False, e] for e in errs]
-    return out, lost, sorted(OTHER)
+    return out, list(lost.values()), sorted(OTHER)
 
 
 HOOKS = []
+
+
+def removed(src, obj, partial=None):
+    """The names of the functions that tools/deadstrip.py takes out of this object in the build. None at all when it refuses
+    the object: only a file whose other functions all stand in their places shows that these are not the game's."""
+    import deadstrip
+    import split
+    if places(src) is None:
+        return set()
+    u = split.Unit(os.path.splitext(src)[0].split("/", 1)[-1])
+    try:
+        deadstrip.fit(store.read(obj), u.info, lambda at, n: u.m.data[at - u.m.bias:at - u.m.bias + n],
+                      deadstrip.partial(src) if partial is None else partial)
+    except deadstrip.Error:
+        return set()
+    return set(u.info["gone"])
 
 
 def not_compared(obj, org, res, a, e, table):

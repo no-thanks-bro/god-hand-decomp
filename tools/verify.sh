@@ -48,6 +48,7 @@ lap configure
 ninja -j 8 -k 20 >build/ninja.log 2>&1 || { grep -v '^\[' build/ninja.log | tail -60; fail "the build"; }
 tail -1 build/ninja.log
 lap build
+python3 tools/deadstrip.py --notes | tail -12     # removed functions of the source that are not right yet; told, no error
 # build/out/ mirrors disc/: every file listed in config/checksums.sha1 is built and hashed.
 files="$(python3 tools/check_files.py)" || { echo "$files"; fail "a rebuilt file differs from the game's or is missing"; }
 files="$(echo "$files" | tail -1)"
