@@ -76,6 +76,9 @@ Never: change an expected hash or a check, claim a match the tool did not print,
 write a word about our process into code or comments, look for an existing decompilation, source or symbols of this game or of another one of its makers, search the web for names of the game.
 Files and commit messages speak only about God Hand.
 
+- **A global is loaded again after a store to a member** (the plain variable gives one load, or another order): not a plain variable. Pointer: `inline T *&X() { return g_X; }` in its header, used as `X()->`. Number: a member of one object if neighbours are used together, else an inline function that returns a reference. No `volatile`, no FAKE mark for it (`docs/compiler.md`).
+- **Main is compiled with `-g`, the modules are not** (`config/compiler.json`, applied by `tools/cc.py` by itself): the `nop; nop` in front of `div.s` and `sqrt.s` come from it. `--flags` in `try.py` replaces everything: write `-g` there too.
+
 You think that the original programmers wrote a piece in assembly? Do not add it; landing refuses it. Leave the `INCLUDE_ASM` line, write the evidence into
 `process/leads/asm_<name>.md` (the instructions, every place in the game with the same block, why C++ cannot give them) and say `MAIN: yes`. Being stuck is no evidence.
 
@@ -88,7 +91,6 @@ You think that the original programmers wrote a piece in assembly? Do not add it
 - `RESULT: NOT LANDED - ...`: read the reason, fix it, run it again. Conflict: the files
   have git's conflict marks; keep both sides' work, take the marks out, land again.
 - What others need goes to `process/leads/<unit>.md` (one file per source file); a cause that holds everywhere:
-- **A global is loaded again after a store to a member** (the plain variable gives one load, or another order): not a plain variable. Pointer: `inline T *&X() { return g_X; }` in its header, used as `X()->`. Number: a member of one object if neighbours are used together, else an inline function that returns a reference. No `volatile`, no FAKE mark for it (`docs/compiler.md`).
   one entry in the right file of `process/idioms/`, symptom first, three lines at most.
 
 ## When to stop
