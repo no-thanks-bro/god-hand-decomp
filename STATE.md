@@ -1,10 +1,10 @@
 # State
 
-**Where we are: 0.025% (25 December 2026): foundation; 14 functions in C++, the first complete file of main (`cSubScrBase`).** 6,356 distinct game functions, 2,540,648 bytes
+**Where we are: 0.103% (25 December 2026): foundation and pilots; 23 functions in C++.** 6,356 distinct game functions, 2,540,648 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P1, F9, F7a, F6c, H1, F8, F4b, P2, H2b, F6b run in lanes 1 to 10. Next: F7b after F7a, more rooms after F6c, the other pilots after H1 and H2b.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P1, F9, F7a, F6c, H1, F8, F4b, P2b, H2b, F6b run in lanes 1 to 10. Next: F7b after F7a, more rooms after F6c, the other pilots after H1 and H2b.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -22,6 +22,9 @@
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
 - Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` for main, sound and modules; `classFADE` is `-O0` (`docs/compiler.md`).
   Some global pointers are read again after a store; an object that holds the pointer gives this with the unchanged compiler. So no changed compiler. Its natural form: part F9.
+
+- The game uses the C++ library of GCC 2.95 (`std::string`, `std::vector`: sound test menu, 41 rooms); no compiler package has its headers. They are in the public GCC 2.95.3 release (ftp.gnu.org); the download waits for the user's yes.
+  If allowed: out of git like the compilers, fetched by `tools/get_compilers.sh`.
 
 ## Decisions
 

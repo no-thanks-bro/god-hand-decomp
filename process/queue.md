@@ -43,7 +43,9 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 **Part P1: (lane 1) pilot, objects.** `cOl00`, then its near relatives `cOl01` to `cOl03`, then `cOm56` (`process/leads/small_files.md`; none has leftovers of removed functions). Complete with names and data; what objects have in common: `process/leads/objects.md`.
 
-**Part P2: (lane 8) pilot, sound code.** It is C++ (11 files from 0x372c80). `sde_dir` (0x385a20), then `sde_acx`; test the guessed border between them first. The style, types and names of the sound code, its macros and error texts: `process/leads/sound.md`.
+**Part P2b: (lane 8) sound code, second part.** `process/leads/sound.md`, model `src/sde_acx.cpp`. First, landed at once: (a) `config/symbols.csv` has four outer `ADXT_` names on the inner functions (0x32ae50, 0x32b0e8, 0x32b340, 0x32d0f8; outer 0x32ae10, 0x32b0b0, 0x32b300, 0x32d0c0): prove it by the texts and calls, correct it;
+(b) the C++ library begins at 0x3874c0, not at 0x3875a8: prove it, correct the range (`tools/inventory.py`, `units.py`), say how the total changes; (c) the borders of `sde_acx`, `sde_dir` and the file from 0x386d48. Then the file from 0x386d48 (plain functions), complete, then `sde_afs` and `sde_aix` without the functions that need `std::string`.
+The one `FAKE` in `sde_acx.cpp` (`goto vol`): one more look with a fresh eye, at most 5 forms.
 
 ## Phase 2: mass work
 
