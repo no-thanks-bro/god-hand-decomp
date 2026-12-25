@@ -4,7 +4,7 @@
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P3, F9c, F7d, F6d, H1b, F10, S1, P2c, H2c, R1, A1, R2 run in lanes 1 to 12. Next: P1b (28 finished functions wait for `cOmBase.h`), the parts S2 to S15 (files of main without vector code), more rooms.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P3, F9c, F7d, F6d, H1b, S2, S1, P2c, H2c, R1, A1, R2 run in lanes 1 to 12. Next: P1b (28 finished functions wait for `cOmBase.h`), the parts S3 to S15 (files of main without vector code), more rooms.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)

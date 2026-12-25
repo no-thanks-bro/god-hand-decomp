@@ -36,10 +36,6 @@ names where three or more functions show their use. A member of type `cVec` show
 **Part F7d: (lane 3) near-copies without an agent.** `tools/propagate.py` as designed in `process/leads/propagate.md`; `tools/sisters.py` has the part that writes and compares. After a landing it writes, compiles, checks and lands every exact copy and exact near-copy of the new functions as one commit, in a working copy of its own; what has no known class or name is held, not invented.
 First the index: 1,242 exact copies in other files (122,676 bytes) are missing from `similar.py` (column `dup_of`). Then the tool, by hand on the functions that have landed until now; the call from `land.sh` comes from lane 6. Prove it with real copies, not only with made-up ones. Say how many bytes it can bring once the headers are there, and which held names would free the most.
 
-**Part F10: (lane 6) tests at the landing, parked functions.** (a) A landing that changes `tools/` or `config/compiler.json` also has to pass `tools/selftest.py`, on the snapshot, at the same time as the check, not after it. Split the selftest into groups that do not depend on each other and run them side by side (`tools/heavy.py` for the memory):
-all 536 checks stay, the aim is under a minute. (b) In e68749b the selftest group about leftovers was changed instead of a tool: look at it with fresh eyes, prove which of the two was wrong. (c) `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared header changed, lands nothing, prints what improved; with a test.
-(d) `check_headers.py` on the current main: 0 contradictions, or each one explained to the owner of the header in `process/leads/`. You may change `land.sh`, `check_rules.py` and `selftest.py` (`ALLOW_PROTECTED=1`), never so that a check becomes weaker.
-
 ## Phase 1: pilots (after F1 to F5)
 
 One file of each kind, small, complete with names and data: a player file, an enemy (`cEm..`), an object (`cOm..`/`cOl..`), an effect, a menu, the sound code (C or C++?), a camera or system file.
@@ -58,7 +54,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 94 files of main (267,844 bytes) have no function with vector code; they need no decision of part A1. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part.
 
 **Part S1: (lane 7)** `cRoomSave` (0x2be968, 3,752 bytes), `cTaskManager` (0x2d5070, 3,132), `cEmWrap` (0x295978, 2,268). Their headers exist (lane 4 wrote them); they are yours now.
-**Part S2:** `rnd` (0x31ceb8, 976), `fileLoad` (0x1ff800, 1,508), `cIDManager` (0x2acc70, 1,472), `cDvd` (0x200ab0, 4,052).
+**Part S2: (lane 6)** `rnd` (0x31ceb8, 976), `fileLoad` (0x1ff800, 1,508), `cIDManager` (0x2acc70, 1,472), `cDvd` (0x200ab0, 4,052).
 **Part S3:** `cOtTag` (0x1f6ed8, 3,644), `cDataManager` (0x1fe6b8, 4,260), `cE3` (0x201ad0, 1,216).
 **Part S4:** `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
 **Part S5:** `cMovie` (0x2b48a0, 4,904), `cBgm` (0x2cc500, 4,296).
