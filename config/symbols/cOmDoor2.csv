@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x1bda00,setObjCollision__8cOmDoor2,ours
+main,0x1bdbb8,releaseObjCollision__8cOmDoor2,ours
+main,0x1bdd88,setOpenHeight__8cOmDoor2f,ours

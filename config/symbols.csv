@@ -269,16 +269,19 @@ main,0x170538,__5cOl06,types
 main,0x170570,_$_5cOl06,types
 main,0x1705d0,Initialize__5cOl06,types
 main,0x1706e0,Move__5cOl06,ours
+main,0x170700,callBreakSe__5cOl06,ours
 main,0x170778,__tf5cOl06,types
 main,0x1707c8,__5cOl07,types
 main,0x170800,_$_5cOl07,types
 main,0x170860,Initialize__5cOl07,types
 main,0x170970,Move__5cOl07,ours
+main,0x170990,callBreakSe__5cOl07,ours
 main,0x170a08,__tf5cOl07,types
 main,0x170a58,__5cOl08,types
 main,0x170a90,_$_5cOl08,types
 main,0x170af0,Initialize__5cOl08,types
 main,0x170c00,Move__5cOl08,ours
+main,0x170c20,callBreakSe__5cOl08,ours
 main,0x170c98,__tf5cOl08,types
 main,0x170ce8,__5cOl09,types
 main,0x170d20,_$_5cOl09,types
@@ -472,6 +475,7 @@ main,0x183348,__5cOl31,types
 main,0x183380,_$_5cOl31,types
 main,0x1833e0,Initialize__5cOl31,types
 main,0x1834f0,Move__5cOl31,ours
+main,0x183510,callBreakSe__5cOl31,ours
 main,0x183550,__tf5cOl31,types
 main,0x1835a0,__5cOl32,types
 main,0x183628,_$_5cOl32,types
@@ -1047,6 +1051,7 @@ main,0x1bfac8,__8cOmGlass,types
 main,0x1bfb00,_$_8cOmGlass,types
 main,0x1bfb28,Initialize__8cOmGlass,types
 main,0x1bfb80,Move__8cOmGlass,ours
+main,0x1bfce8,callBreakSe__8cOmGlass,ours
 main,0x1bffe0,setBreak__8cOmGlass,ours
 main,0x1c0018,__tf8cOmGlass,types
 main,0x1c0068,__7cOmItem,types

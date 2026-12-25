@@ -21,7 +21,11 @@ enum eEffId
 {
     eEffId_0,
     eEffId_1,
-    eEffId_3 = 3
+    eEffId_3 = 3,
+    eEffId_4 = 4,
+    eEffId_5 = 5,
+    eEffId_7 = 7,
+    eEffId_17 = 17
 };
 
 enum eEspEraseMode
