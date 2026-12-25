@@ -47,6 +47,7 @@ public:
     int getMeshNum() const;
     MESH *getMeshPtr(int no);
     MESH *getMeshPtr(const char *name);
+    u8 getPartsNum() const { return m_PartsNum; }
     cParts *getParts(int no) {
         if (isInRange(no, 0, m_PartsNum)) {
             return m_ppParts[no];

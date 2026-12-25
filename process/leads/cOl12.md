@@ -10,8 +10,7 @@
 - The range check is `isInRange` (`include/range.h`), used by `getParts`. `cScrPiece::start` makes the scale of 1 itself, it has no parameter for it. `SetEffect` of the breaking takes 0, not `this`.
 - `cOl12` and `cOl13`: open is `Initialize` only, 99.65%, one instruction (`process/parked/cOl12/`). The six other classes of the family can be written from `cOl12.cpp` now (`tools/sisters.py`).
 - A loop that starts with a jump to its test at the bottom: the end of the group comes from an inline function that takes the group as `const int &` (`getGroupEnd`).
-- `cOm07` (0xCE0, not written yet): 18 pieces; timer 0xCD0, hit points of the posts 0xCD2, the post that breaks 0xCD6; no flags of broken posts: `breakPost` only turns the damage unit off, `breakGroup` is that of `cOl12` without `bitOnTop`.
-  Groups (0x4236c0): {0,1} {1,1} {2,1} {3,3} {6,3} {9,9}. The table of `Move` is that of `cOl12`; the pieces are moved at the end of `R0_break`. Timers: fall 18, stay 30, fade 15; the last step frees the blow.
-  `Initialize` (0x1890b0): board (2.5, 0.5, 7.5), offset 0; posts (0.3, 3.0, 0.3) at (-1.8026, 0.14, -3.7497) and (-1.8126, 0.14, 3.3203), on `m_Mtx` of the object, not of a joint; no `calcParts`.
-  At its end the matrices of the board's pieces are moved by the place of the board: `MtxGetTrans(board, ..)`, then in a loop `MtxGetTrans(pos, mtx); pos = pos - board; MtxSetTrans(mtx, pos)`.
-  The inner loop over the joints has a plain first test (`cOl12`: a flag); the test against `m_PartsNum` and that of the range check stand there twice as in `cOl12`, the open point of `cOl12::Initialize`.
+- `cOm07` is complete; it is the model for the objects whose post stands on the matrix of the object (`cOm22`, `cOm23`). Its groups: {0,1} {1,1} {2,1} {3,3} {6,3} {9,9}.
+- **The pair of `slt` in the inner loop of `Initialize`**: the number of joints comes from a getter that returns `u8` (`cModel::getPartsNum()`): `j < PartsGroup[i][0] + PartsGroup[i][1] && j < getPartsNum()`.
+  With the member itself, or a getter that returns `int`, the compiler copies the test in front of the loop or uses its result again for the range check of `getParts`.
+  `cOl12` and `cOl13` have the same pair behind a first test that is a `bool` function: not tried there with this getter yet.
