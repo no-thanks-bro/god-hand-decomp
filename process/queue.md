@@ -17,8 +17,7 @@ Never anywhere, with enough places where it would show = the compiler; for some 
 **Part F6e: (lane 4) the numbers and managers of the rooms.** `process/leads/rooms.md`, all sections about headers; users: the parked rooms (`process/parked/r*/`, stand-ins there). First `objId.h`: `eObjId` (the numbers that rooms use, named by what they make) and `ZeroVec`, `ZeroMat` (out of `cCollisionUnit.h`, so that `cEvent.h` needs no collision header). Then `cEmManage`, `cEmSetParam`,
 `cSceAtUnit` with `cSceAtManager`, `cSce`, the free functions `KeyStop()`, `displayScrollLayer`, `cCollisionScroll::SetLayerCollEnable`. Land after each header. As soon as a parked room has all its headers: move it to `src/modules/` and land it, that is what the part is measured by.
 
-**Part F6f: (lane 10) what else the rooms wait for.** As F6e. `cCoreSave`, `ColiseumBattle` (0xCE0 bytes), `CasinoWork`, `cObjBaseArray` with `SearchOM`, the inline functions of `cPlBase` and `cEmBase` that the rooms use; the parts of `cCockpit` (`cCockScroll`, `cCockBossBar`, `cCockLastBossBar`, `cCockMiddleBoss`) and `Cockpit` in the form with a reference. Then the rooms that become complete by it (r400, r023, r202, r401, r704, r04e, r104, r403, r806, r110),
-in agreement with lane 4: r1xx and r8xx belong to lane 4, the others to lane 10.
+**Part R7: land the parked rooms** (as soon as `classFADE.h`, `bg_mode.h` (lane 12) and `cEmSetParam`, `cSceAtManager`, `cEmManage`, `KeyStop` (lane 4) are there). `process/parked/r*/`, list in `process/leads/rooms.md`: r04e, r023, r202, r400, r401, r704, r801, r104, r403, r806: swap the last stand-ins for the includes, move the file, land in groups; r110: its data. Then `src/modules` for the next smallest rooms.
 
 **Part H2d: tools and left-overs of the headers** (open). `check_headers.py` prints OK for a class whose virtual functions are all inline without comparing them, and no longer compiles most shape functions of `cCollisionUnit.h`: make it say so, then solve what shows (two `getSize`, `updateCenter`, three `updateBoundRadius`). `config/functions.csv` cuts `R043Init` at 0x1b4, it goes to 0x1e4: correct the rule, not the line.
 `cCollisionScroll`, `cCollisionSolidManage`, `espBase`; `classflow.py`: an allocator must not get a class by its return value (then the proven size 0x860 of `cOl00` should come back). The four operators in main (0x30f550 to 0x30f5f0, now inside `dbObj`): prove the border, use the source of `operator_new`.
@@ -51,13 +50,13 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Part S2b: (lane 6)** `cDvd` (0x200ab0, 4,052 bytes), `cIDManager` (0x2acc70, 1,472); `process/leads/cDvd.md`. Then `cDir::init` (`process/parked/fileLoad/`, 80%) and part S4's `texture`.
 **Part S3:** (lane 11; `cDataManager.h` and `cE3.h` first) `cOtTag` (0x1f6ed8, 3,644), `cDataManager` (0x1fe6b8, 4,260), `cE3` (0x201ad0, 1,216).
 **Part S4:** `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396; lane 7 if there is room).
-**Part S5:** (`cMovie.h` first) `cMovie` (0x2b48a0, 4,904), `cBgm` (0x2cc500, 4,296).
-**Part S6:** (`cHeatSys.h` first) `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
+**Part S5:** (lane 10) `cMovie` (0x2b48a0, 4,904), `cBgm` (0x2cc500, 4,296).
+**Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
 **Part S7:** (lane 12; `classFADE.h` and `bg_mode.h` first) `cIDParam` (0x308f18, 4,856), `bg_mode` (0x30e5c0, 2,336), `classFADE` (0x307208, 1,728, compiled with `-O0`), `dbClass` (0x2d9bc0, 804).
 **Part S8:** the sub screens `cSubScrBonus`, `cSubScrShopEntrance`, `cSubScrOption`, `cSubScrOptionT`, `cSubScrGodReel` (12,268 together, model `src/cSubScrBase.cpp`).
 **Part S9:** the slot machine, `slot_reel` (0x1e7118, 3,268) and `slot_id` (0x1e7e18, 4,772).
 **Part S10:** `cGame` (0x2a4f30, 9,176). **Part S11:** `ColiseumEmSelect` (0x1f3580, 9,364). **Part S12:** `cScrSpriteDraw` (0x2c53a8, 10,484).
-**Part S13** (after F6f): `cCockGetPoint`, `cCockActButton`, `cCockTutorial`, `cCockItem`, `cCockBossBar`; **S14:** `cCockMiddleBoss`, `cCockLastBossBar`.
+**Part S13:** `cCockGetPoint`, `cCockActButton`, `cCockTutorial`, `cCockItem`, `cCockBossBar`; **S14:** `cCockMiddleBoss`, `cCockLastBossBar`.
 **After P1b, part S15:** `cOl06` to `cOl09`, `cOl16`, `cOl25`, `cOl26`, `cOl31`, `cOm0e`, `cOm26`, `cOm30`, `cOm34`, `cOm35`, `cOm55`.
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944), `sde_testmenu`, `file_375860`, `sde_system` (sound; many functions wait for `std::string`).
 
