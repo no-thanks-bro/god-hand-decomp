@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Tests of tools/rename_func.py and of the static names of tools/given.py: tools/dk.sh python3 tools/test_rename_func.py"""
+import contextlib
+import io
 import os
+import subprocess
 import sys
 import tempfile
 import types
@@ -34,17 +37,62 @@ def fresh(files):
     return root
 
 
-def rename(addr, old, new, static=False):
-    root = fresh(FILES)
+def rename(addr, old, new, static=False, files=FILES, taken=TAKEN):
+    root = fresh(files)
     try:
-        out, moves, look = R.plan(root, "main", addr, old, new, "config/symbols/a.csv", static, TAKEN)
+        out, moves, look = R.plan(root, "main", addr, old, new, "config/symbols/a.csv", static, taken)
     except ValueError as e:
         return str(e), {}, []
     R.write(root, out, moves)
     return None, {p: R.get(root, p) for p in list(R.files(root)) + ["config/symbols/a.csv"]}, look
 
 
+NESTED = {
+    "config/symbols/a.csv": HEAD + "main,0x200,__Q24cFoo5Entry,ours\nmain,0x300,set__Q24cFoo5Entryi,ours\n",
+    "src/a.cpp": "INCLUDE_ASM(__Q24cFoo5Entry);\ncFoo::Entry::Entry() {\n    Entry *p = next;\n}\nvoid f(cFoo::Entry *e, cBar::Entry *b) {\n    e->set(1);\n}\n",
+    "include/a.h": "class cBar {\n    struct Entry {\n        void set(int);\n    };\n};\nclass cFoo {\n    struct Entry {\n        Entry *next;\n        Entry();\n"
+                   "        void set(int);\n    };\n    Entry list[4];\n};\n"}
+
+
+def constructors():
+    """The word of a constructor is the name of its class."""
+    taken = {"__Q24cFoo5Entry": 0x200, "set__Q24cFoo5Entryi": 0x300}
+    e, t, look = rename(0x200, "__Q24cFoo5Entry", "init__Q24cFoo5Entry", files=NESTED, taken=taken)
+    s, h = t.get("src/a.cpp", ""), t.get("include/a.h", "")
+    check("constructor of a nested class: the class keeps its name", h == NESTED["include/a.h"] and "Entry *p" in s and "cFoo::Entry *e, cBar::Entry *b" in s, (e, s, h))
+    check("... its own places have the new one", "INCLUDE_ASM(init__Q24cFoo5Entry);" in s and "cFoo::Entry::init() {" in s, s)
+    check("... its declaration is shown, no type is", len(look) == 1 and "include/a.h:9" in look[0], look)
+    e, t, look = rename(0x300, "set__Q24cFoo5Entryi", "put__Q24cFoo5Entryi", files=NESTED, taken=dict(taken, set__Q24cBar5Entryi=0x400))
+    h = t.get("include/a.h", "")
+    check("a method of a nested class: not in the other class with that name", h.count("put") == 1 and h.index("put") > h.index("class cFoo"), (e, h))
+    e, t, look = rename(0x400, "func_00000400", "__4cFooi")
+    check("a function that becomes a constructor: calls stay and are shown", "func_00000400(this, 1);" in t["src/a.cpp"] and "INCLUDE_ASM(__4cFooi);" in t["src/a.cpp"] and
+          any("src/a.cpp:3" in x for x in look) and "process/parked/a/__4cFooi.cpp" in t, (look, list(t)))
+
+
+def two_runs():
+    """Many runs at once that each add a line to one file: without the lock lines get lost."""
+    root = fresh({"src/a.cpp": ""})
+    code = ("import sys, time; sys.path.insert(0, %r); import rename_func as R; held = R.one_at_a_time(%r); t = R.get(%r, 'src/a.cpp'); time.sleep(0.05); "
+            "R.write(%r, {'src/a.cpp': t + sys.argv[1] + chr(10)}, [])" % (os.path.dirname(os.path.abspath(__file__)), root + "/lock", root, root))
+    runs = [subprocess.Popen([sys.executable, "-c", code, str(i)]) for i in range(8)]
+    ends = [p.wait() for p in runs]
+    got = R.get(root, "src/a.cpp").split()
+    check("two runs at once wait for each other", not any(ends) and sorted(got) == [str(i) for i in range(8)], (ends, got))
+    seen = []
+    keep = R.one_at_a_time
+    R.one_at_a_time = lambda *a: seen.append(1)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            R.main(["--help"])
+    finally:
+        R.one_at_a_time = keep
+    check("every run takes the lock", seen == [1], seen)
+
+
 def main():
+    constructors()
+    two_runs()
     e, t, look = rename(0x400, "func_00000400", "add__4cFooi")
     s = t.get("src/a.cpp", "")
     check("a new name in the table", "main,0x400,add__4cFooi,ours\n" in t["config/symbols/a.csv"] and t["config/symbols/a.csv"].startswith(HEAD), t)

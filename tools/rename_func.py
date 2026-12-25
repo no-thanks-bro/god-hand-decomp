@@ -21,6 +21,9 @@ What changes in a text, outside of its string literals:
     the word is printed with LOOK and stays as it is
   - a plain function that becomes a method: f(p, x) becomes p->name(x), f(&o, x) becomes o.name(x); its prototype and its
     definition are printed with LOOK, because they have to move into the class
+  - a constructor, destructor or operator: only the compiler's form and `Class::Class(`. The name of the class stays as it is everywhere
+    else (it is a type there); declarations in the class and calls are printed with LOOK
+Two runs in one checkout wait for each other.
 A method that other classes override: the others keep their name; rename each one, or all of them with --slot.
 Nothing is written when the new name is taken or is not one the compiler makes. Test: tools/test_rename_func.py.
 """
@@ -29,6 +32,7 @@ import io
 import os
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demangle as dm  # noqa: E402
@@ -37,7 +41,14 @@ import given  # noqa: E402
 FOLDERS = ("src", "include", "docs", "process")
 CODE = (".cpp", ".c", ".h", ".inc")
 STRING = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])\'')
+LOCK = os.path.join(tempfile.gettempdir(), "rename_func.lock")     # every checkout has a container, and so a /tmp, of its own
 PLACE = r"[\w.\[\]]+(?:->[\w.\[\]]+)*"
+
+
+def special(name):
+    """A constructor, destructor or operator: its word in the source is that of a type or a sign, never the function's alone."""
+    n = dm.parse(name)
+    return bool(n) and n.kind in ("ctor", "dtor", "oper")
 
 
 def bare(name):
@@ -104,8 +115,11 @@ def to_method(text, old, new, look):
 
 
 def in_class(text, cls, change):
-    """change(body) for the body of `class cls`."""
-    m = re.search(r"\b(?:class|struct)\s+%s\b[^;{()]*\{" % re.escape(cls.split("::")[-1]), text)
+    """change(body) for the body of `class cls`; a nested class A::B: the B in the body of A, or `class A::B {`."""
+    m = re.search(r"\b(?:class|struct)\s+%s(?![\w:])[^;{()]*\{" % re.escape(cls), text)
+    if not m and "::" in cls:
+        outer, inner = cls.split("::", 1)
+        return in_class(text, outer, lambda body: in_class(body, inner, change))
     end = closing(text, m.end() - 1)[0] if m else None
     return text[:m.end()] + change(text[m.end():end]) + text[end:] if end else text
 
@@ -124,15 +138,23 @@ def rewrite(text, code, old, new, alone, look):
     if alone:
         shown = nb if code or not nc or oc else nc + "::" + nb
         if code and nc and not oc:
-            text = to_method(text, ob, nb, look)
+            if special(new):                    # no call can be written in its place
+                for m in re.finditer(r"(?<![\w$])%s(?=\s*\()" % re.escape(ob), text):
+                    look(text, m.start(), "a constructor, destructor or operator is not called by a name")
+            else:
+                text = to_method(text, ob, nb, look)
             return outside(text, lambda t: re.sub(r"(?<![\w$])%s(?![\w$]|\s*\()" % re.escape(ob), lambda m: nc + "::" + nb, t))
         return outside(text, lambda t: word.sub(lambda m: shown, t))
     if oc:
         own = re.compile(r"\b%s::%s(?![\w$])" % (re.escape(oc), re.escape(ob)))
         text = outside(text, lambda t: own.sub(lambda m: (nc or oc) + "::" + nb, t))
-        if code:
+        if code and not special(old):
             text = in_class(text, oc, lambda t: outside(t, lambda x: word.sub(lambda m: nb, x)))
-    if ob != nb and code:
+    if special(old):
+        if code and ob != nb:
+            for m in re.finditer(r"(?<![\w$~])%s(?=\s*\()" % re.escape(ob), text):
+                look(text, m.start(), "perhaps a declaration or a use of it")
+    elif ob != nb and code:
         for m in word.finditer(text):
             look(text, m.start(), "the word belongs to other functions too")
     return text
@@ -185,7 +207,7 @@ def plan(root, image, addr, old, new, table, static, taken):
     out[table] = "".join(",".join(r) + "\n" for r in [given.HEAD] + body)
     made = given.MADE_UP.match(old)
     ob = "func_" + made[1] if made else bare(old)[1]
-    alone = bool(made) or not any(bare(n)[1] == ob for n, a in taken.items() if a != addr)
+    alone = bool(made) or not special(old) and not any(bare(n)[1] == ob for n, a in taken.items() if a != addr)
     for path in files(root):
         t, name = get(root, path), os.path.splitext(os.path.basename(path))
 
@@ -199,7 +221,7 @@ def plan(root, image, addr, old, new, table, static, taken):
         if t != get(root, path):
             out[path] = t
         if path.startswith("process/parked/") and (name[0] == old or name[0] == ob and alone):
-            to = "%s/%s%s" % (os.path.dirname(path), bare(new)[1] if name[0] == ob else new, name[1])
+            to = "%s/%s%s" % (os.path.dirname(path), bare(new)[1] if name[0] == ob and not special(new) else new, name[1])
             if to != path and os.path.exists(os.path.join(root, to)):
                 raise ValueError("%s exists already" % to)
             moves.append((path, to))
@@ -264,6 +286,15 @@ def slot(cls, k, new, dry):
     return 0
 
 
+def one_at_a_time(path=LOCK):
+    """Waits until no other run is at work in this checkout: a run reads all texts first and writes them at its end.
+    -> the open file, which holds the lock until it is closed or the program ends"""
+    import fcntl                                            # only Linux has it, and there the tool runs
+    f = open(path, "a")
+    fcntl.flock(f, fcntl.LOCK_EX)
+    return f
+
+
 def write(root, out, moves):
     for path, t in out.items():
         p = os.path.join(root, path)
@@ -275,6 +306,7 @@ def write(root, out, moves):
 
 
 def main(args):
+    held = one_at_a_time()                                  # noqa: F841 (before the first table is read, until the end)
     dry, static = "--dry" in args, "--static" in args
     args = [a for a in args if a not in ("--dry", "--static")]
     if args[:1] == ["--slot"] and len(args) == 4 and args[2].isdigit() and not static:
