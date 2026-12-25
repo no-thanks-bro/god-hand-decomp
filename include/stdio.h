@@ -3,6 +3,7 @@
 #define _STDIO_H_
 
 extern "C" {
+int printf(const char *format, ...);
 int sprintf(char *out, const char *format, ...);
 }
 

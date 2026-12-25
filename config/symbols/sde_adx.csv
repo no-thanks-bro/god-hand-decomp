@@ -1,6 +1,13 @@
 image,addr,name,from
 main,0x37be98,SdeIssReqMain,ours
 main,0x37d9b0,SdeVoiceReset,ours
+main,0x37fd28,afsReadEnd__8cAdxTestPQ28cAdxTest7AFS_WRK,ours
+main,0x37fe78,afsGetInfo__8cAdxTestPQ28cAdxTest7AFS_WRK,ours
 main,0x380678,dispCursor__8cAdxTestssUiUi,ours
 main,0x380720,smplToTime__8cAdxTestiiPiN33,ours
 main,0x3807e0,volToNo__8cAdxTests,ours
+main,0x3f2820,adxtStatName,ours
+main,0x3f2840,pauseName,ours
+main,0x3f2848,adxtErrorName,ours
+main,0x3f2858,aixpStatName,ours
+main,0x3f2870,muteName,ours

@@ -28,5 +28,11 @@ reference count, "selfish" flag), the allocator with free lists (`D_003C4030`, b
 
 **Library.** `ADXT_...` (`include/adxt.h`): the outer function locks (`func_0033E6A8`), calls the inner one, `adxt_...` in its texts, and unlocks. A few inner ones are named in no text: `adxt_` is ours there.
 
-**Open.** `sde_afs` and `sde_aix` are not begun: pages like `sde_acx`, without the functions that need `std::string`. The `goto vol` in `acxEditVol` stays: written twice, once behind a common test of both keys, with `?:`, with a local for the volume
+**AFS and AIX pages.** `AFS_WRK`, `AIX_WRK`, `AIXP_WRK` in `include/cAdxTest.h`: lists of five, entry 0 stands for all tracks, 1 to 4 for one. `m_Type` of the AFS page: bit 0 the file that plays is an AIX file, bit 1 the selected one.
+Every arm that ends in a call has the call written out; pointers to the four players are set behind the first `return`. The original called the AFS block `pTafs_Info` and its buffer `adxf_ptr` (text of an error).
+
+**Library functions without a name** (`include/aixp.h`, `include/adxf.h`; each is the outer function, which locks). Proven by the text of the inner one or by its name in `config/symbols.csv`: 0x323918 `ADXF_OpenAfs`, 0x323e80 `ADXF_ReadNw`, 0x3244c8 `ADXF_GetStat`, 0x32dcd0 `AIXP_GetAdxt`, 0x32de88 `AIXP_SetLpSw`
+(the names stand on the inner function there, as it was with `ADXT_`). By use only: 0x32da28 `AIXP_StartAfs`, 0x32dc58 `AIXP_GetStat`, 0x32e040 `AIXP_Pause`, 0x32ec78 `AIXP_SetOutVol`. 0x32d340 `AIXP_Create`, 0x32d6f0 `AIXP_Destroy`, 0x32db70 `AIXP_Stop`. Unknown: 0x32def8, 0x32df70.
+
+**Open.** `afsDisp`, `aixMove`, `aixPlay` and `aixDisp` need `std::string`; the names `[ADX]` / `[AIX]` (0x3f28c8) are defined in front of `afsDisp`, `aixPlay` joins `HST:host0:` and the name in a buffer at 0x77bf80. `aixpCheckEnd` compares with 5, the end of an ADX sound, which an AIX sound (3) never reaches. The `goto vol` in `acxEditVol`, `afsEditVol` and `aixEditVol` stays: written twice, once behind a common test of both keys, with `?:`, with a local for the volume
 or through `m_Acx` it gives 77 to 94%; next idea: how the function keeps the two stores before the shared call apart. The meaning of `SDE_RESET_PAN`, `BE_END` and `BE_ERROR` is a guess: the code of the voices (0x37bf10 on) and 0x3774a8 decide it.

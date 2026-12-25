@@ -26,6 +26,7 @@ void ADXT_SetOutVol(ADXT adxt, int vol);
 void ADXT_SetOutPan(ADXT adxt, int ch, int pan);
 void ADXT_SetOutBalance(ADXT adxt, int balance);
 void ADXT_SetLpFlg(ADXT adxt, int flg);
+void ADXT_StartAfs(ADXT adxt, int patid, int fid);
 void ADXT_StartMemIdx(ADXT adxt, void *acx, int no);
 int ADXT_GetErrCode(ADXT adxt);
 void ADXT_Pause(ADXT adxt, int sw);

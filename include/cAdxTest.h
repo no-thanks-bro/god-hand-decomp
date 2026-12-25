@@ -2,14 +2,17 @@
 #ifndef CADXTEST_H
 #define CADXTEST_H
 
+#include "adxf.h"
 #include "adxt.h"
+#include "aixp.h"
 #include "sde_testmenu.h"
 
 /* GUESS: the names of this class and of its members; the game has none for them */
 class cAdxTest {
 public:
     enum {
-        ADXT_BUF_SIZE = 0x231E4
+        ADXT_BUF_SIZE = 0x231E4,
+        AIXP_BUF_SIZE = 0x8C6D0
     };
 
     /* what the library tells of a sound */
@@ -31,6 +34,98 @@ public:
         unsigned char field_0x24[0xC]; /* 0x24 */
         ADXT m_Adxt;                 /* 0x30 */
         void *m_pBuf;                /* 0x34 */
+    };
+
+    /* what the library tells of a sound of several tracks */
+    struct AIX_INFO {
+        int m_NumSmpl;   /* 0x00 */
+        int m_Sfreq;     /* 0x04 */
+        int m_NumTrack;  /* 0x08 */
+        int m_NumPhrase; /* 0x0C */
+        int m_NumSong;   /* 0x10 */
+    };
+
+    enum {
+        TRACK_MAX = 4
+    };
+
+    /* one player of several tracks; in the lists of the tracks 0 stands for all of them */
+    struct AIXP_WRK {
+        AIX_INFO m_Info;                     /* 0x00 */
+        int m_Time;                          /* 0x14: in samples */
+        unsigned char m_Mute[TRACK_MAX + 1]; /* 0x18 */
+        AIXP m_Aixp;                         /* 0x20 */
+        void *m_pBuf;                        /* 0x24 */
+    };
+
+    enum {
+        AIX_CSR_VOL,
+        AIX_CSR_PAN_L,
+        AIX_CSR_PAN_R,
+        AIX_CSR_MUTE,
+        AIX_CSR_MAX
+    };
+
+    struct AIX_WRK {
+        unsigned char m_Pause;         /* 0x00 */
+        unsigned char m_Error;         /* 0x01: number of the message, 0: none */
+        unsigned char m_Track;         /* 0x02: the track that is changed, 0: all */
+        unsigned char field_0x03;      /* 0x03 */
+        short m_Vol[TRACK_MAX + 1];    /* 0x04 */
+        short m_VolNo[TRACK_MAX + 1];  /* 0x0E */
+        short m_PanL[TRACK_MAX + 1];   /* 0x18 */
+        short m_PanR[TRACK_MAX + 1];   /* 0x22 */
+        int m_Stat;                    /* 0x2C */
+        AIXP_WRK m_Play;               /* 0x30 */
+    };
+
+    enum {
+        AFS_CSR_ID,
+        AFS_CSR_VOL,
+        AFS_CSR_PAN_L,
+        AFS_CSR_PAN_R,
+        AFS_CSR_BALANCE, /* of an ADX file; the mute switch of an AIX file */
+        AFS_CSR_MAX
+    };
+
+    /* the steps of a change of the file */
+    enum {
+        AFS_STEP_SELECT,
+        AFS_STEP_READ,
+        AFS_STEP_INFO
+    };
+
+    /* the head of an AFS file */
+    struct AFS_FILE {
+        unsigned char field_0x00[8]; /* 0x0 */
+        int m_FileNum;               /* 0x8 */
+    };
+
+    struct AFS_WRK {
+        /* bits of m_Type: the file is an AIX file */
+        enum {
+            PLAY_AIX = 1,
+            SELECT_AIX = 2
+        };
+
+        unsigned char m_Pause;         /* 0x00 */
+        unsigned char m_Error;         /* 0x01: number of the message, 0: none */
+        unsigned char m_Id;            /* 0x02: the file that plays */
+        unsigned char m_Type;          /* 0x03 */
+        unsigned char m_Track;         /* 0x04: the track that is changed, 0: all */
+        unsigned char field_0x05[3];   /* 0x05 */
+        short m_Vol[TRACK_MAX + 1];    /* 0x08 */
+        short m_VolNo[TRACK_MAX + 1];  /* 0x12 */
+        short m_PanL[TRACK_MAX + 1];   /* 0x1C */
+        short m_PanR[TRACK_MAX + 1];   /* 0x26 */
+        int m_Stat;                    /* 0x30 */
+        ADXT_WRK m_Play;               /* 0x34 */
+        ADXT_WRK m_Select;             /* 0x6C */
+        AIXP_WRK m_AixPlay;            /* 0xA4 */
+        AIXP_WRK m_AixSelect;          /* 0xCC */
+        ADXF m_Adxf;                   /* 0xF4 */
+        int *m_AdxfPtr;                /* 0xF8: the first sector of the file */
+        AFS_FILE *m_pFile;             /* 0xFC */
     };
 
     enum {
@@ -77,6 +172,83 @@ public:
     int adxtCheckError(ADXT_WRK *adxt, unsigned char *pause);
     void moveCursor(sdeTestMenu *menu, unsigned char max);
 
+    int afsReadEnd(AFS_WRK *afs);
+    int afsGetInfo(AFS_WRK *afs);
+
+    int aixMove(sdeTestMenu *menu);
+    int aixpCreate(AIXP_WRK *aixp, unsigned char *pause);
+    int aixPlay(AIX_WRK *aix);
+    void aixpCheckEnd(AIXP_WRK *aixp);
+    void aixpRelease(AIXP_WRK *aixp, unsigned char *pause);
+    void aixpDestroy(AIXP_WRK *aixp, unsigned char *pause);
+    void aixpPause(AIXP_WRK *aixp, unsigned char *pause);
+    void aixMoveTrack(sdeTestMenu *menu);
+    void aixEdit(sdeTestMenu *menu);
+    void aixEditVol(sdeTestMenu *menu);
+    void aixChangeVol(AIX_WRK *aix);
+    void aixSetVol(AIX_WRK *aix);
+    void aixEditPan(sdeTestMenu *menu, unsigned char ch);
+    void aixChangePan(AIX_WRK *aix, unsigned char ch);
+    int aixIsSamePan(AIX_WRK *aix, unsigned char ch);
+    void aixSetPan(AIX_WRK *aix);
+    void aixEditMute(sdeTestMenu *menu);
+    int aixIsSameMute(AIX_WRK *aix);
+    int aixpIsMute(AIXP_WRK *aixp);
+    void aixDisp();
+
+    int afsMove(sdeTestMenu *menu);
+    void afsCheckEnd(AFS_WRK *afs);
+    int afsPlay(AFS_WRK *afs);
+    void afsSetVol(AFS_WRK *afs, unsigned char aix);
+    int afsIsMute(AIXP_WRK *aixp);
+    void afsSetPan(AFS_WRK *afs, unsigned char aix);
+    void afsCheckError(AFS_WRK *afs);
+    void afsPause(AFS_WRK *afs);
+    void afsStop(AFS_WRK *afs);
+    int afsGetNumTrack(AFS_WRK *afs) {
+        if (afs->m_Type & AFS_WRK::PLAY_AIX) {
+            AIXP_WRK *aix = &afs->m_AixPlay;
+
+            if (aix->m_Aixp) {
+                return aix->m_Info.m_NumTrack;
+            }
+        } else {
+            if (afs->m_Play.m_Adxt) {
+                return 0;
+            }
+        }
+        if (afs->m_Type & AFS_WRK::SELECT_AIX) {
+            return afs->m_AixSelect.m_Info.m_NumTrack;
+        }
+        return 0;
+    }
+    void afsMoveTrack(sdeTestMenu *menu);
+    void afsEdit(sdeTestMenu *menu);
+    void afsGetStat(AFS_WRK *afs);
+    void afsEditId(sdeTestMenu *menu);
+    void afsChangeId(sdeTestMenu *menu);
+    void afsCheckRead(sdeTestMenu *menu);
+    void afsCheckInfo(sdeTestMenu *menu);
+    void afsEditVol(sdeTestMenu *menu);
+    void afsChangeVol(AFS_WRK *afs);
+    void afsEditPan(sdeTestMenu *menu, unsigned char ch);
+    void afsChangePan(AFS_WRK *afs, unsigned char ch);
+    int afsIsSamePan(AFS_WRK *afs, unsigned char ch);
+    void afsEditBalanceMute(sdeTestMenu *menu);
+    void afsEditBalance(sdeTestMenu *menu);
+    void afsEditMute(sdeTestMenu *menu);
+    int afsIsSameMute(AFS_WRK *afs);
+    void afsDisp();
+    void afsDispStat(AFS_WRK *afs);
+    void afsDispPlay(AFS_WRK *afs);
+    void afsDispSelect(AFS_WRK *afs);
+    void afsDispParam(AFS_WRK *afs);
+    void afsDispVolPan(AFS_WRK *afs, unsigned char track);
+    void afsDispBalanceMute(AFS_WRK *afs);
+    void afsDispBalance(int balance);
+    void afsDispMute(AFS_WRK *afs, AIXP_WRK *aixp);
+    void afsRelease();
+
     int acxMove(sdeTestMenu *menu);
     int acxPlay(ACX_WRK *acx);
     void acxEdit(sdeTestMenu *menu);
@@ -94,17 +266,27 @@ public:
     unsigned char m_Step;            /* 0x002 */
     unsigned char field_0x03;        /* 0x003 */
     unsigned char m_Csr;             /* 0x004 */
-    unsigned char field_0x05[2];     /* 0x005 */
+    unsigned char field_0x05;        /* 0x005 */
+    unsigned char m_AfsId;           /* 0x006 */
     unsigned char m_AcxId;           /* 0x007 */
-    unsigned char field_0x08[0x468]; /* 0x008 */
+    unsigned char field_0x08[0x310]; /* 0x008 */
+    AIX_WRK m_Aix;                   /* 0x318 */
+    AFS_WRK m_Afs;                   /* 0x370 */
     ACX_WRK m_Acx;                   /* 0x470 */
 };
 
 extern unsigned short deciBelTbl[];
+extern const char *adxtStatName[];
+extern const char *pauseName[];
+extern const char *adxtErrorName[];
+extern const char *aixpStatName[];
+extern const char *muteName[];
 
 void DebugPrintf(int x, int y, int color, const char *fmt, ...);
 
 extern "C" {
+void *func_0031C890(unsigned int size);
+void *func_0031C8B8(unsigned int size, unsigned int align);
 void func_0031C900(void *p);
 }
 

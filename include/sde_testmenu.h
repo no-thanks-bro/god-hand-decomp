@@ -6,6 +6,8 @@
 struct sdeTestMenu {
     enum {
         KEY_R2 = 0x2,
+        KEY_L1 = 0x4,
+        KEY_R1 = 0x8,
         KEY_TRIANGLE = 0x10,
         KEY_CIRCLE = 0x20,
         KEY_CROSS = 0x40,
