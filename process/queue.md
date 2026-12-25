@@ -29,7 +29,7 @@ One file of each kind, small, complete with names and data: a player file, an en
 Each writes down what its kind has in common (`process/leads/<kind>.md`). Then compare `decomp-worker` with `decomp-wall` on two equal files and decide who does the mass work.
 
 
-**Part P2g: (lane 8)** `sde_testmenu` (0x378540, 14,340 bytes), `sde_system` (0x372c80, 10,504), `file_375860` (11,140), then the parked `SdeChannelGetPrio`. The sound code is compiled without `-g`. Functions that need `std::string` stay `INCLUDE_ASM`.
+**Part P2h: (lane 8)** `file_375860` (11,140 bytes, 75 functions), then `sde_testmenu` (0x378540, 14,340), then the parked ones of `sde_system` (4) and `SdeChannelGetPrio`. The sound code is compiled without `-g`. Functions that need `std::string` stay `INCLUDE_ASM`.
 
 ## Phase 2: mass work
 
@@ -46,7 +46,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Part S9:** the slot machine, `slot_reel` (0x1e7118, 3,268) and `slot_id` (0x1e7e18, 4,772).
 **Part S10:** `cGame` (0x2a4f30, 9,176). **Part S11:** `ColiseumEmSelect` (0x1f3580, 9,364). **Part S12:** `cScrSpriteDraw` (0x2c53a8, 10,484).
 **Part S13:** `cCockGetPoint`, `cCockActButton`, `cCockTutorial`, `cCockItem`, `cCockBossBar`; **S14:** `cCockMiddleBoss`, `cCockLastBossBar`.
-**Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944), `sde_testmenu`, `file_375860`, `sde_system` (sound; many functions wait for `std::string`).
+**Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
 **Part O2c: (lane 7; the range check is there: `isInRange()` of `include/range.h`)** the three waiting functions `Initialize`, `setPiece`, `setAllPiece` in `cOm01` and its 16 siblings (about 25 KB), `R0_open` and `Initialize` of `cOl2c`; `process/leads/objects.md`.
