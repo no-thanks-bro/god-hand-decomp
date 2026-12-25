@@ -1,43 +1,19 @@
-/* r403, whole file: all 3 functions match (try.py --image r403). Waits only for headers: what stands between the two marks are stand-ins, put the
-   #includes of the owners' headers in their place (process/leads/rooms.md, last section, says what these must give), and move the file to src/modules/. */
 #include <new>
 
 #include "cCockpit.h"
+#include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
 #include "cGameObj.h"
 #include "cPlBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
+#include "cSceAtManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
+#include "objId.h"
+#include "setScrollFlagScrollLayer.h"
 #include "types.h"
-
-/* stand-ins: begin */
-/* cEmSetParam.h */
-class cEmSetParam {
-public:
-    int setEm(u8 no);
-    void stopEmSet1Time();
-    u8 field_0x00[0x3C];
-};
-extern cEmSetParam g_EmSet;
-/* cSceAtManager.h */
-class cSceAtUnit;
-enum eScehitType { SCE_HIT_0 };
-class cSceAtManager {
-public:
-    int SetEnable(cSceAtUnit *unit);
-    int SetDisable(cSceAtUnit *unit);
-    int isHit(u32 no, eScehitType type);
-    cSceAtUnit *getJumpPointAt(u32 no);
-    u8 field_0x00[0x7C];
-};
-extern cSceAtManager g_SceAt;
-/* setScrollFlagScrollLayer.h */
-void displayScrollLayer(u32 layer, bool on);
-void setAlphaScrollLayer(u32 layer, f32 alpha);
-/* stand-ins: end */
 
 class cR403 {
 public:
@@ -54,7 +30,7 @@ static cR403 *pRoom;
 void R403Init() {
     pRoom = new cR403;
     getCockpit()->m_MiddleBoss.roomInit();
-    getCockpit()->m_MiddleBoss.m_Flag &= 0x7FFFFFFF;
+    getCockpit()->m_MiddleBoss.m_Flag &= ~cCockMiddleBoss::FLAG_SHOW;
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CLEAR)) {
         Sce()->taskExec(cR403::checkBattle, -1);
     }
@@ -86,11 +62,11 @@ void cR403::checkBattle() {
     g_EmSet.setEm(em0.m_No);
     g_EmSet.setEm(em1.m_No);
     g_EmSet.setEm(em2.m_No);
-    em0.setDropItem((eObjId)0x3c4);
-    em1.setDropItem((eObjId)0x3c3);
-    em2.setDropItem((eObjId)0x3c2);
-    em0.setGoto(*Getplayer()->getPos(), (EM00_GOTO_TYPE)3, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->getPos(), (EM00_GOTO_TYPE)3, 0, 999999.9f);
+    em0.setDropItem(OBJ_ID_ITEM_GOLD_200);
+    em1.setDropItem(OBJ_ID_ITEM_GOLD_500);
+    em2.setDropItem(OBJ_ID_ITEM_GOLD_1000);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
     displayScrollLayer(3, true);
     f32 alpha = 0.1f;
     do {

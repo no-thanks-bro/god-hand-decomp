@@ -1,7 +1,3 @@
-/* r801, whole file: 3 of 4 functions match. Waits for headers: what stands between the two marks are stand-ins, put the #includes of the
-   owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/.
-   checkBattle: 98.9%, one register: the address of g_SaveManager at 0x3b8 gets $v0, needs $v1. Excluded: g_SaveManager without the reference, NULL or 0, a pointer to g_HeatSys, a loop for the
-   six items. Next idea: $v0 is still in use after the last addGodItem: its return type, or an inline function around it. */
 #include <new>
 
 #include "bit.h"
@@ -16,14 +12,10 @@
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
+#include "objId.h"
+#include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
 #include "types.h"
-
-/* stand-ins: begin */
-void KeyStop();
-void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
-void displayScrollLayer(u32 layer, bool on);
-/* stand-ins: end */
 
 class cR801 {
 public:
@@ -35,8 +27,6 @@ enum {
 };
 
 static cR801 *pRoom;
-
-extern const cMatrix ZeroMat;
 
 /* what can be broken in this room and in room 0x806 */
 static const char *omName[] = { "a1", "a2", "a3", "a4", "a5", "a6" };

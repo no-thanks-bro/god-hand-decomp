@@ -1,10 +1,9 @@
-/* r704, whole file: all 5 functions match. Waits for headers: what stands between the two marks are stand-ins, put the #includes of the
-   owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/. */
 #include <new>
 
 #include "bit.h"
 #include "cCockpit.h"
-#include "cCollisionUnit.h"
+#include "cEm00.h"
+#include "cEmManage.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
 #include "cObj.h"
@@ -12,26 +11,9 @@
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
+#include "objId.h"
 #include "Sys.h"
 #include "types.h"
-
-/* stand-ins: begin */
-class cEmBase : public cObj { public: bool checkDeadFlag(); };
-class cEm00 : public cEmBase { public: void setEm65Separate(); };
-struct EM_NODE { int field_0x00; EM_NODE *m_pNext; cEmBase *m_pEm; };
-class cEmManage {
-public:
-    cEm00 *GetEm(u8 no);
-    u8 field_0x000[0x500];
-    EM_NODE *m_pList;
-    u8 field_0x504[0xB1];
-    u8 field_0x5b5;
-};
-extern cEmManage g_EmManage;
-void KeyStop();
-void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
-void displayScrollLayer(u32 layer, bool on);
-/* stand-ins: end */
 
 class cR704 {
 };
