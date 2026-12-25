@@ -1,0 +1,233 @@
+class,base,size,sure,users,how
+(anonymous namespace),,,no,3,
+BlackJack,,0x22c0,no,8,at least
+BlackJackId,,0x22c0,no,9,at least
+cActionButton,,0x18c,no,43,at least
+cActionButtonUnit,,0x44,no,5,at least
+CannonGame,,0xdc,no,5,at least
+cArea,,0x30,no,29,at least
+cAreaCamManager,,0x38,no,11,at least
+CasinoWork,,0x14,no,24,at least
+cBgmData,,0x44,yes,15,cleared as a whole
+cBoundingBox,,0x18,no,7,at least
+cCamera,,0x370,no,43,at least
+cCamManager,,0x1030,no,41,at least
+cCockBossBar,,0x22b0,no,12,at least
+cCockGetPoint,,,no,3,
+cCockItem,,0x2360,no,6,at least
+cCockLastBossBar,,0x22b0,no,2,at least
+cCockMess,,0xa0,no,3,at least
+cCockMiddleBoss,,0x22b0,no,18,at least
+cCockPlBar,,0x84,no,11,at least
+cCockScroll,,0x108,no,5,at least
+cCockTutorial,,0x22b0,no,6,at least
+cCollisionManager,,0x20,no,15,at least
+cCollisionScroll,,0x1a0,no,71,at least
+cCollisionScrollSolid,,,no,1,
+cCollisionShape,,0x110,no,5,at least
+cCollisionSolid,,0x80,no,4,at least
+cCollisionSolidManage,,0x8c,no,212,at least
+cCollisionUtils,,,no,3,
+cCoreSave,,0x4,no,578,at least
+cDamageGive,,0x50,no,65,at least
+cDamageManage,,0xace0,no,158,at least
+cDamageUnit,,0x9e0,no,202,at least
+cDataHolder,,0x5c,no,5,at least
+cDataManager,,0xc,no,45,at least
+cDoor,,0x3c,no,18,at least
+cDvd,,0x88,yes,56,cleared as a whole
+cE3,,0x4,no,8,at least
+cEm00,,0x21c0,no,91,at least
+cEm12,,0x21b8,no,3,at least
+cEm30,,0x2f8,no,2,at least
+cEm53,,0x21b8,no,4,at least
+cEm57,,0x218,no,3,at least
+cEma2,,0x1950,no,15,at least
+cEmBase,,0x1950,no,26,at least
+cEmManage,,0x6aa0,no,401,at least
+cEmSetParam,,0x3c,no,141,at least
+cEmWrap,,0x8,no,242,at least
+cEvent,,0x40,no,105,at least
+cEventActor,,0x1c,yes,47,cleared as a whole
+cEventActorWork,,0x48,no,19,at least
+cEventAdditionalLight,,0x1c,yes,8,cleared as a whole
+cEventBgm,,0x18,yes,7,cleared as a whole
+cEventCamera,,0x18,yes,34,cleared as a whole
+cEventConfig,,0x6b38,no,14,at least
+cEventEffect,,0x18,yes,10,cleared as a whole
+cEventEnv,,0x44,yes,96,cleared as a whole
+cEventFade,,0x1c,yes,9,cleared as a whole
+cEventFilter,,0x5e8,yes,11,cleared as a whole
+cEventMessage,,0x4,no,12,at least
+cEventMotion,,,no,45,
+cEventObjLight,,0x34,yes,8,cleared as a whole
+cEventScrLayer,,0x78,yes,6,cleared as a whole
+cEventScrLight,,0xdc,yes,10,cleared as a whole
+cEventSe,,0x18,yes,6,cleared as a whole
+cEventSeqPlayer<cEventSeqAdditionalLight>,,0x18,no,2,at least
+cEventSeqPlayer<cEventSeqBgm>,,,no,1,
+cEventSeqPlayer<cEventSeqEffect>,,0x18,no,2,at least
+cEventSeqPlayer<cEventSeqFade>,,0x18,no,5,at least
+cEventSeqPlayer<cEventSeqFilter>,,0x18,no,5,at least
+cEventSeqPlayer<cEventSeqObjLight>,,0x18,no,4,at least
+cEventSeqPlayer<cEventSeqScrLayer>,,0x18,no,5,at least
+cEventSeqPlayer<cEventSeqScrLight>,,0x18,no,5,at least
+cEventSeqPlayer<cEventSeqSe>,,0x18,no,2,at least
+cEventSeqPlayer<cEventSeqVertex>,,0x18,no,2,at least
+cEventSeqPlayer<cEventSeqVib>,,0x18,no,4,at least
+cEventSeqPlayer<cEventSeqWait>,,0x18,no,4,at least
+cEventSeqPlayerCommon,,,no,20,
+cEventVertex,,0x18,yes,4,cleared as a whole
+cEventVib,,0x1c,yes,6,cleared as a whole
+cEventWait,,0x18,yes,5,cleared as a whole
+cFont,,0x2a090,no,21,at least
+cGame,,0x1b4,no,23,at least
+cGameObj,,0x1980,no,249,at least
+cHeap,,0xc,no,45,at least
+cHeatSys,,0x18,no,54,at least
+cIDBase,,0x22b0,no,244,at least
+cIDManager,,0x1b548,no,51,at least
+cIDParam,,0x2e0,yes,1,cleared as a whole
+classCFILTER_TAG,,0x19ae0,no,30,at least
+classFADE,,0x28,no,84,at least
+classPAD_WORK,,0x4c4,no,15,at least
+Cloth,,0x14,no,5,at least
+cMc,,0x14,no,18,at least
+cMcBoot,cMcSys,0x100,no,16,at least
+cMcLoad,cMcSys,0x110,no,25,at least
+cMcPort,,0x54,no,47,at least
+cMcSave,cMcSys,0x130,no,40,at least
+cMcSys,,0x22d0,no,126,at least
+cMessage,,0xbf4,no,63,at least
+cMessCommon,,,no,14,
+cMessDrawFont,,0x90,no,41,at least
+cModel,,0x21c0,no,317,at least
+cMotCamera,,0x3f0,no,4,at least
+cMovie,,0x28,no,17,at least
+cNode,,0x3d0,no,67,at least
+cNowLoading,,,no,8,
+cObj,,0x1950,no,258,at least
+cObjBase,,0x18a0,no,574,at least
+cObjBaseArray,,0x4,no,118,at least
+cObjPtrArrayWrapper,,0x4,no,17,at least
+cObjSimple,,0x30e0,no,15,at least
+cOl0e,,0xdac,no,2,at least
+cOl1b,,0x604,no,6,at least
+cOl21,,0x660,no,4,at least
+cOl22,,0x604,no,5,at least
+cOl26,,0x604,no,2,at least
+cOl29,,0x768,no,7,at least
+cOl2b,,0x1950,no,13,at least
+cOl2c,,0x774,no,2,at least
+cOl30,,0x21c0,no,4,at least
+cOl40,,0x21c0,no,15,at least
+ColiseumBattle,,0xce0,yes,15,operator new
+ColiseumEmSelect,,0x37e0,no,6,at least
+cOm1f,,0x21c0,no,6,at least
+cOm4f,,0x1980,no,28,at least
+cOm53,,0x62c,no,9,at least
+cOm59,,0x9d0,no,2,at least
+cOm5a,,0x794,no,19,at least
+cOm5c,,0x1980,no,2,at least
+cOm5e,,0x2f8,no,3,at least
+cOm60,,0x1950,no,6,at least
+cOm71,,0x21c0,no,21,at least
+cOmb0,,0x1980,no,4,at least
+cOmb2,,0x780,no,3,at least
+cOmb3,,0x60c,no,3,at least
+cOmb5,,0x5bc,no,3,at least
+cOmBase,,0x21c0,no,154,at least
+cOmbb,,0x1950,no,10,at least
+cOmbe,,0x21c0,no,6,at least
+cOmDoor,,0x21c0,no,28,at least
+cOmDoor2,,0x77c,no,16,at least
+cOme9,,0x21c0,no,3,at least
+cOmea,,0x604,no,2,at least
+cOmItem,,0x678,no,10,at least
+cOmSetParam,,0x8,no,3,at least
+cOmSub,,0x170,no,155,at least
+cOmThrow,,0x1980,no,7,at least
+cOmTrump,,0x21c0,no,3,at least
+cOmWeapon,,0x21c0,no,42,at least
+cPadVib,,0x28,no,8,at least
+cParts,,0x150,no,96,at least
+cPartsCamera,,0x36c,no,6,at least
+cPlBase,,0x15f0,no,7,at least
+cPlCamera,,0x1030,no,15,at least
+cR020,,0x2330,no,20,at least
+cR021,,0x22c0,no,17,at least
+cR022,,0x22c0,no,14,at least
+cR023,,,no,1,
+cR200catapult,,0x4,no,2,at least
+cR301CannonBall,,0xc,no,15,at least
+cR301CannonGame,,0x470,yes,23,operator new
+cR305_Chihuahua,,0xf30,yes,13,operator new
+cR400,,,no,1,
+cR401,,,no,1,
+cR402,,0x4,no,3,at least
+cR403,,,no,1,
+cR405,,0x190,no,10,at least
+cR406,,,no,1,
+cR407,,,no,2,
+cR408,,,no,3,
+cR409,,0x2d0,no,16,at least
+cR500,,0x1,yes,8,operator new
+cR501,,0x3a0,yes,15,operator new
+cR503,,,no,7,
+cR504,,0x1,yes,3,operator new
+cR505,,0x48,yes,6,operator new
+cR506,,0x1d4,yes,7,operator new
+cR507,,0x190,yes,9,operator new
+cR508,,0x8,yes,4,operator new
+cR509,,,no,3,
+cR601,,,no,1,
+cR800,,,no,2,
+cR801,,,no,1,
+cR802,,,no,5,
+cR803,,,no,1,
+cR804,,,no,1,
+cR805,,,no,1,
+cR806,,,no,2,
+cRelSys,,0x8,no,7,at least
+cRoomJump,,0x4,no,14,at least
+cRoomSave,,0x165c,no,258,at least
+cSaveLoad,,0x10,no,13,at least
+cSaveManager,,0xb100,no,78,at least
+cSceAtManager,,0x7c,no,259,at least
+cSceAtUnit,,0x9c,yes,57,cleared as a whole
+cScenario,,0x120,no,522,at least
+cScrArray,,0x14,no,51,at least
+cScrSpriteDraw,,0x34,no,9,at least
+cSeData,,0x40,yes,30,cleared as a whole
+cSescr,,0x34,no,2,at least
+cSkillListManager,,0x18,no,14,at least
+cSnd,,0x1e4,no,671,at least
+cSpline,,0x40,no,4,at least
+cSubScr,,0xf1c,no,29,at least
+cTaskManager,,0x34,no,393,at least
+cTaskWork,,0x38,no,376,at least
+CustomIDWork,,0x7c,no,279,at least
+cVec,,0x530,no,343,at least
+cWorldLight,,0x16290,no,55,at least
+cWorldTime,,0x8,no,14,at least
+DogRace,,0x6280,yes,6,operator new
+EnemyShip,,0x90,no,6,at least
+ESLib,,0x10,no,5,at least
+espSys,,0x428,no,43,at least
+HideModelMgr,,0x80,no,9,at least
+IK,,0x4,no,32,at least
+JukeBox,,0x22e0,no,8,at least
+objScroll,,,no,1,
+ostream,,,no,1,
+PathFinding,,0x10,no,6,at least
+PetitDevilId,,0x22c0,no,23,at least
+pl00,,0x21c0,no,162,at least
+pl01,,0x20d8,no,6,at least
+Poker,,0x48a0,yes,10,operator new
+PokerId,,0x22c0,no,4,at least
+Quaternion,,0x10,no,20,at least
+r301CannonGameId,,0x22c0,no,12,at least
+Site,,0x4,no,2,at least
+Slot1,,0x1690,yes,10,operator new
+Slot2,,0xa90,yes,11,operator new
+UFO,,0xa0,no,3,at least

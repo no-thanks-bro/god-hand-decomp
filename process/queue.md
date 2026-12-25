@@ -1,0 +1,47 @@
+# Queue
+
+Written by the main session. A part is `open`, or `lane N` while an agent works on it. Delete done parts at each checkpoint.
+
+## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
+
+**Part F1: file borders of main.** Output: `config/units.csv`, `config/sections.csv`, `tools/units.py` checks them. Evidence, strongest first: the initialisers
+(table at 0x3fc880, each one is the last function of its file), the blocks of literals (`process/notes/literal_blocks.csv`; 346 "bad_alloc"), weak and template
+functions behind the ordinary ones of a file, leftovers of removed functions, type information, static functions and data used by one file only. Mark each border proven or
+guessed; a guessed one is tested before its file is opened. Names: the main class of the file, else what it does. Expect about 350 files.
+Also: `sound` (0x372c80 to 0x3875a8) and `main_game2`. Done when `units.py` has no contradiction and `verify.sh` passes with the new table.
+
+**Part F2: compiler and flags.** `tools/compilers/` holds one build (1.36); others are a download (`STATE.md`, Approvals). Compile small sure functions (getters, constructors, matrix and list helpers; from main, the sound code and three rooms) with it and the usual flags (`-O2`, `-G0`, `-fno-exceptions`, `-fno-rtti`, ...) by `tools/bakeoff.py`; write at least 40 samples yourself. Test both rules of
+`tools/late_loads.py` apart. Look for files with other levels (`-O0`, `-O1`). Output: `config/compiler.json`, `docs/compiler.md` with the numbers. If only the changed
+compiler matches some samples: say so in `MAIN:`, the user decides (`STATE.md`, Approvals).
+
+**Part F3: C++ in the build of main.** `tools/deadstrip.py` drops nothing yet. For main it must do what the linker did: remove unused functions in units of 8 bytes, keep the
+last word of odd ones, keep literals, merge inline and template functions into the first file that has them. `src/` file with `INCLUDE_ASM` lines -> object -> the game's bytes.
+Prove it with one small file, end to end, through `land.sh`. A wrong leftover ("WRONG after ...") is an error in the source file: print it at every landing.
+
+**Part F4: names.** Naming rule: `process/agent_brief.md`. (a) classes and virtual functions from the type information (`process/notes/virtuals.csv`: check the slots, resolve the 18 that
+conflict), constructors, destructors; (b) the 599 functions of main with a named copy in a module; (c) `process/notes/library_names.csv`; (d) names in strings.
+Put sure ones in `config/symbols.csv` (whole game) or `config/symbols/<unit>.csv`; `tools/given.py` checks them. (e) `tools/rename_func.py`: renames a function everywhere (symbols, src, include, process) in one step, with a test.
+
+**Part F5: class layouts without names.** `tools/classflow.py`, `classes.py`, `abi.py`, `headers.py`, `card.py` take the class of `this` and the argument types from mangled names. Feed them instead
+from virtual tables, type information, constructors, `new` sizes, F4's names and the flow of `this` through calls; a type that is a guess stays marked. Watch the memory: one index
+for all lanes in the store, never one per lane. Output: first headers of the 40 most used classes, compiling, `check_headers.py` clean.
+
+**Part F6: units and first rooms** (after F2). One source file per room as far as known; helpers that many rooms share (`waitEmAllDead`, `waitDevil`, ...) and `Event`, `McPort` studied. Then two rooms complete, as
+the model for all others: style, header of `cScenario`, `cEvent`, `cSce`.
+
+**Part F7: work without agents** (after F3). (a) `tools/sisters.py` maps names by address, not by demangling, and adds missing members; (b) `tools/propagate.py`: after a landing, every exact near-copy of the
+new functions in all files is written, compiled, checked and landed as one commit, started by `land.sh` in the background; (c) `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared
+header changed, lands nothing, prints what improved. Tests in `selftest.py`.
+
+**Part F8: landing.** In `land.sh`: before the join, a check of a few seconds for a type, `enum`, macro or global that two headers declare; a second automatic try when only the join failed. `check_rules.py`: catches words about the process in comments.
+Measure: landing under 90 s with 10 lanes, refused under one in five.
+
+## Phase 1: pilots (after F1 to F5)
+
+One file of each kind, small, complete with names and data: a player file, an enemy (`cEm..`), an object (`cOm..`/`cOl..`), an effect, a menu, the sound code (C or C++?), a camera or system file.
+Each writes down what its kind has in common (`process/leads/<kind>.md`). Then compare `decomp-worker` with `decomp-wall` on two equal files and decide who does the mass work.
+
+## Phase 2: mass work
+
+Written by the main session from `tools/similar.py --clusters` and `tools/units.py --list`, in parts of 8 to 12 KB, owners of shared types first. `0x30fe68` (10,400 bytes, one `switch` that makes objects) and the 38 other functions of more
+than 1,000 instructions are parts of their own, begun early.
