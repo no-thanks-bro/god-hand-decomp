@@ -126,7 +126,67 @@ void cOl2c::R0_wait() {
 void cOl2c::R1_wait() {
 }
 
-INCLUDE_ASM(R0_open__5cOl2c);
+void cOl2c::R0_open() {
+    switch (m_Rno1) {
+    case OPEN_INIT:
+        bitOff(m_OmFlag, OM_FLAG_TARGET);
+        m_Timer = 10;
+        m_IsFireStart = true;
+        m_Rno1 = OPEN_WAIT;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+    case OPEN_WAIT:
+        if (m_Timer < 0) {
+            cVec ang(0.0f, 0.0f, 120.0f * (PI / 180.0f));
+            m_Sub.initMove1_ang(this, 1, 10, ang, 0.0f, 0.0f, 0);
+            cParts *parts = getParts(1);
+            Snd.SeCall(SE_BLK_2, 0xDC, *this, 0, parts, 0, 0);
+            m_Rno1 = OPEN_TURN;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        m_Timer--;
+        break;
+    case OPEN_TURN:
+        if (!m_Sub.move()) {
+            cVec ang(0.0f, 0.0f, -10.0f * (PI / 180.0f));
+            m_Sub.initMove1_ang(this, 1, 2, ang, 0.0f, 0.0f, 0);
+            m_Rno1 = OPEN_BACK;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    case OPEN_BACK:
+        if (!m_Sub.move()) {
+            cVec ang(0.0f, 0.0f, -90.0f * (PI / 180.0f));
+            m_Sub.initMove1_ang(this, 2, 6, ang, 0.0f, 0.0f, 0);
+            cParts *parts = getParts(2);
+            Snd.SeCall(SE_BLK_2, 0xDD, *this, 0, parts, 0, 0);
+            parts = getParts(2);
+            Snd.SeCall(SE_BLK_2, 0xDE, *this, 0, parts, 0, 0);
+            SetEffect((eEffDataType)1, eEffId_1, this, 0, -1, (cObj *)-1);
+            m_Rno1 = OPEN_SECOND;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        m_Timer--;
+        break;
+    case OPEN_SECOND:
+        if (!m_Sub.move()) {
+            m_IsFire = true;
+            m_Rno1 = OPEN_END;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    case OPEN_END:
+        m_Rno0 = 2;
+        m_Rno1 = 0;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+        break;
+    }
+}
 
 void cOl2c::R0_end() {
 }
