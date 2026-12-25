@@ -6,16 +6,14 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part S9c: (lane 2)** `motion_math`, `cArea` from 0x1f8ad8 on, `mtx_scale` from 0x148358 on (another file: a model and its pool), `hitCheckQuad`, then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done); `process/leads/mtx.md`.
 
-**Part F9h: (lane 10) `getEmNum`, `chekcEmNum`**: the count of the living enemies of a place, unsolved in seven rooms (r043, r04f, r402, r803, r804, r805, r6xx) and probably in more; `process/leads/rooms.md`, drafts in `process/parked/`. Fresh eyes: all places of the game with this loop side by side first, main too.
-
 **Part A5: (lane 12) the rare vector operations**: try to refute each: a scalar added (`vaddx.xyz`, 6 places) or subtracted (0x1bbc08), `vmul.xyz`, the copy of a matrix, the product of two matrices; `process/leads/asm_vec.md`. The main session decides after it.
 
 **Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler.
 
 **Part F4d: names, the rest** (open). `process/leads/names.md`, `process/notes/signatures.csv` (119 most called functions with proof). Skipped so far because their class is not proven, and wanted most: `Getplayer`, `GetEm`, `SearchOM`, `CreateObj`, `getMeshPtr`. Then `cNode` slot 1, `espWork` 2, `cOmBase` 19, `cOmThrow` 20, the 6 constructors, the types of the slots.
 
-**Part R8c: (lane 4) the small rooms**, one after the other: r506, r007, r302, r503, r408, then r043, r04f, r6xx once `getEmNum` is there; the two parked functions of r500 (`QuoitsEventHuman`, `QuoitsEventEnemy`). Whole files, compiled without `-g`. Rooms with `lexicographical_compare` include `<stl_algobase.h>` (model `src/modules/r400.cpp`). `cE3::menu`, `movePlay` are parked (headers `cWorldTime`, `printf(int, ...)`).
-**Part R9 and on:** the other rooms by size; r043, r04f, r6xx wait for `getEmNum` (part F9h).
+**Part R8d: (lane 4) the small rooms**, one after the other: r043, r04f, r6xx (`getEmNum` matches now, drafts in `process/parked/`), r408 (needs `cEma2.h`, `cCockGetPoint`), r007 (needs `Poker.h`, `BlackJack.h`), then by size; the two parked functions of r500 (`QuoitsEventHuman`, `QuoitsEventEnemy`). Whole files, compiled without `-g`. Rooms with `lexicographical_compare` include `<stl_algobase.h>` (model `src/modules/r400.cpp`). `cE3::menu`, `movePlay` are parked (headers `cWorldTime`, `printf(int, ...)`).
+**Part R9 and on:** the other rooms by size.
 
 **Part H2e: left-overs of the headers** (open, low). `classflow.py` with the sizes of `cOl00` (0x860) and `cDvd` (0x88), `operator*(cMatrix, cVec)` from `cCollisionUnit.h` to `vec.h`, the operators at 0x30f550, the 12 contradictions that `check_headers.py` names (`process/leads/classes.md`).
 
@@ -36,6 +34,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 94 files of main (267,844 bytes) have no function with vector code. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part. **Header first, landed at once**: finished rooms wait for several of them.
 
 **Part S1c:** `cRoomSave`: `initEm` (84.7%), `loadWait` (95.5%), parked, not tried with `-g`. `cEmWrap` (0x295978, 2,268; `process/leads/cEmWrap.md`; its headers are there but `cEma2`).
+**Part P5: (lane 10) measure all parked drafts again** with one-byte `bool` and the real `a - b`, finish what is near.
 **Part S3b:** `cOtTag` (0x1f6ed8, 3,644; `process/leads/cOtTag.md`), then `cE3` (`process/parked/cE3/`, all 9 match with stand-ins), `cDataManager::load`, `move` (parked, 96% and 89%).
 **Part S3c:** `scroll_set`, `PathFinding`, `cOtManager::getNo` (one register); `process/leads/system.md`.
 **Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
@@ -49,14 +48,13 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
-**Part O2c: (lane 7; the range check is there: `isInRange()` of `include/range.h`)** the three waiting functions `Initialize`, `setPiece`, `setAllPiece` in `cOm01` and its 16 siblings (about 25 KB), `R0_open` and `Initialize` of `cOl2c`; `process/leads/objects.md`.
-**Part O4c** (open)**:** `Initialize` of `cOl12` and `cOl13` (one instruction, parked), `cOm07`, 22, 23, then `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6c** (open)**:** the 6 parked functions of `cOmDoor`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+**Part O4c** (lane 7)**:** `Initialize` of `cOl12` and `cOl13` (one instruction, parked), `cOm07`, 22, 23, then `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6c** (open)**:** the 6 parked functions of `cOmDoor`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
 
 Shared base files first: their inline functions, types and names serve all others.
-**B1b: (lane 5)** `cGameObj` (8,084), the rest of `cModel` and `cObj`. **B2: (lane 11)** `cEvent` (6,304), `cScenario` (7,088). **B3:** `cSnd` (10,152), `cSceAtManager` (10,888). **B4: (lane 1)** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5:** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
+**B1b: (lane 5)** `cGameObj` (8,084), the rest of `cModel` and `cObj`. **B2b: (lane 11)** `cScenario` (7,088), then the 9 open functions of `cEvent`. **B3:** `cSnd` (10,152), `cSceAtManager` (10,888). **B4: (lane 1)** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5:** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
 **B6: (lane 3)** `cCollisionUnit` (8,240), `cCollisionSolidManage` (3,532), `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cDamageUnit`, `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
 **Mathematics (after S9c):** `Quaternion` (11,788), `Quaternion_2` (17,964), `cSpline` (7,600), `IK` (15,916).
 **Enemies.** (`process/leads/enemies.md`) First (lane 6): `cEmBase` complete with its virtual functions proven, `cEmad`, the parked `Move` of `cEm12`, 53, 7a (97%); then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 functions, two lanes at most, one of them the owner of `cEm00.h`).
