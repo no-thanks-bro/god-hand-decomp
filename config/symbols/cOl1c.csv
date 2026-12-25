@@ -1,0 +1,8 @@
+image,addr,name,from
+main,0x17baf0,R0_wait__5cOl1c,ours
+main,0x17c008,R0_die__5cOl1c,ours
+main,0x17c028,SetInitialPosition__5cOl1cRC4cVecT1,ours
+main,0x3bda40,R0_func,static
+main,0x421ad0,ColumnParts,static
+main,0x421ae0,PointData,static
+main,0x421b20,SpringData,static

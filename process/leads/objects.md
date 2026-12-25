@@ -44,6 +44,11 @@
 - A temporary number of `getParts` lies on the stack where a vector was: the vectors stand in a block `{ }`; `size` in front of it, `box` and `ofs` inside (`cOm01::Initialize`). A loop over the pieces ends with `m_PartsNum != i`, the member first.
 - `cOmDoor2` is complete, `cOmDoor` but for `R0_break` (`process/parked/cOmDoor/`).
 - `include/turn.h`: `Turn_dest`, `Turn_dest_dir`, `Dest_ck`. `cCollisionScrollSolid` (`cCollisionScroll.h`): the objects that touch it at 0x34, their number at 0x54.
+- Part O6, not begun: `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+- Cloth (`include/Cloth.h`): `cOl0c`, `cOl1c`, `cOl30`, `cOm57` are one source with other constants (points, steps, springs) and tables; a new find in one goes into all four.
+  Only `R0_wait` is open, in all four: `process/parked/cOl0c/R0_wait__5cOl0c.cpp`; it waits for the inline functions of `Quaternion` (inverse, product).
+  In a loop that is empty after folding, helpers with `const int &` parameters decide whether it counts up or down (`getPrev`, `getNext`).
+- Part O5, not begun: `cOl21`, `cOm50`.
 - Part O6, not begun: `cOmb2`, b6, bb, bd, eb, `cOm71`, 15.
 - `cOm49`: the numbers of the effects stand before their types (`m_DamageEffId`, `m_BreakEffId`, `m_DamageEffType`, `m_BreakEffType`, then the sounds).
 - `cOm15`: `cOmBase` with a timer of the states at 0x600, a timer at 0x602 (30 at the start), `m_pDamageTake` at 0x604; meshes of layer 0 and 0x40; `R0_func` is a local table in `Move()` (`OM_FUNC`).

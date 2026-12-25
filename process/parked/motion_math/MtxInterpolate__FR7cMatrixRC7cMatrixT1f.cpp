@@ -29,8 +29,8 @@ void MtxInterpolate(cMatrix &dst, const cMatrix &a, const cMatrix &b, f32 rate) 
     unscale(rotB, b, scaleB);
     Quaternion q;
     Quaternion qb;
-    func_0015A190(q, rotA);
-    func_0015A190(qb, rotB);
+    q->SetRotationMatrix(rotA);
+    qb->SetRotationMatrix(rotB);
     func_0015A6A0(q, q, qb, rate);
     MtxInitRotQuaternion(dst, q);
     scaleA = lerp(scaleA, scaleB, rate);

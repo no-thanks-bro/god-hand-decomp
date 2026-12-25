@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x2ad238,__5ClothiiP11CLOTH_POINTP12CLOTH_SPRINGi,ours
+main,0x2ad288,_$_5Cloth,ours
+main,0x2ad2b8,init__5ClothUiPC16CLOTH_POINT_DATAiPC17CLOTH_SPRING_DATAif,ours
+main,0x2ad590,move__5Clothf,ours
