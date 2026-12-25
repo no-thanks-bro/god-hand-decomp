@@ -20,6 +20,7 @@ build of its own, and all share one store of finished results.
 | `deadstrip.py` | a compiled file before it is linked: is it the game's; and the game's code in the place of functions that are not written yet (`INCLUDE_ASM`). What the linker removed from the main executable is not handled yet |
 | `modbuild.py`, `mkrel.py` | the modules: link, and write the `.rel` file |
 | `check_files.py`, `progress.py`, `check_rules.py` | hashes of the 82 files; every function against the original; rules for the source |
+| `joinlines.py` | joins two versions of a file line by line where git calls it a conflict: changes in neighbouring lines, new rows of a table |
 | `progress_svg.py` | the progress display in `README.md` |
 | `selftest.py`, `test_image.py`, `test_cppforms.py`, `test_units.py` | tests of the tools themselves |
 

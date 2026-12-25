@@ -29,4 +29,3 @@ Dockerfile text eol=lf
 # Files that only get lines added: a merge keeps those of both sides.
 process/leads/*.md merge=union
 process/idioms.md merge=union
-config/symbols.csv     merge=union

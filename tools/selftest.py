@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks the tools that decide what counts, and those around them: cc.py, try.py, wall.py, variants.py, sisters.py, nearest.py, bakeoff.py,
-progress.py, check_rules.py, deadstrip.py, tree.py, store.py, split.py, permute.py, land.sh. About ten real functions are turned back into assembly
+progress.py, check_rules.py, deadstrip.py, tree.py, store.py, split.py, permute.py, joinlines.py, land.sh. About ten real functions are turned back into assembly
 source, go through the `selftest` profile and must match; then each is broken on purpose and the class must be right.
 
     tools/dk.sh python3 tools/selftest.py [-v]          ends with SELFTEST OK (about 30 s)
@@ -136,7 +136,12 @@ def main():
     saving()
     splitting()
     build()
+    join_lines()
+    taken_out()
     landing()
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "test_deadstrip.py")], cwd=ROOT, capture_output=True, text=True,
+                       env={k: v for k, v in os.environ.items() if not k.startswith("CC_") and k not in ("TRY_LOG", "RESULT_STORE")})      # the real compiler
+    check("test_deadstrip.py", p.returncode == 0 and p.stdout.strip().endswith("all passed"), "\n".join(x for x in (p.stdout + p.stderr).split("\n") if not x.startswith("ok")))
     print("%d checks, %d failed, %.1f s" % (sum(COUNT), COUNT[1], time.time() - t0))
     print("SELFTEST FAILED" if COUNT[1] else "SELFTEST OK")
     return 1 if COUNT[1] else 0
@@ -166,6 +171,190 @@ def landing():
     check("land.sh --main --help: nothing landed", rc == 1 and "RESULT: NOT LANDED" in out and sh("git", "log", "--all", "--format=%H") == before, out[-300:])
     rc, out = sh("bash", "tools/land.sh", "a message", cwd=lane)      # there is no container here, so it stops at the check
     check("land.sh with a message begins to land", rc == 1 and "snapshot taken" in out, (rc, out[-300:]))
+    landed()
+
+
+STAND_IN = """#!/usr/bin/env bash
+# In place of tools/dk.sh: the check of the source is only an answer, everything else runs here.
+[ "$1" = -i ] && shift
+case "$*" in
+*verify.sh*)
+    n="$(ls "$STAND" | grep -c '^check')"; cat > "$STAND/check$n.tar"
+    [ ! -x "$STAND/meanwhile" ] || { mv "$STAND/meanwhile" "$STAND/once"; "$STAND/once" > "$STAND/once.txt" 2>&1; }
+    if [ -s "$STAND/answers" ]; then head -1 "$STAND/answers"; sed -i 1d "$STAND/answers"; exit 1; fi
+    echo "VERIFY PASS - files: 1 of 1 identical" ;;
+*) exec "$@" ;;
+esac
+"""
+
+
+def landed():
+    """tools/land.sh from the snapshot to main, with two lanes: joins, conflicts, what is refused before the check and what is tried twice."""
+    repo, stand = os.path.join(WORK, "landed"), os.path.join(WORK, "stand")
+    os.makedirs(stand)
+    env = dict(os.environ, STAND=stand, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@localhost", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@localhost",
+               GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null")
+
+    def sh(*cmd, cwd=repo):
+        p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        return p.returncode, p.stdout + p.stderr
+    for n in ["land.sh", "check_personal.sh", "push.sh"] + [n for n in os.listdir(os.path.join(ROOT, "tools")) if n.endswith(".py")]:
+        put(repo, "tools/" + n, tree_read(os.path.join(ROOT, "tools", n)).decode())
+    put(repo, "tools/dk.sh", STAND_IN)
+    os.chmod(os.path.join(repo, "tools/dk.sh"), 0o755)
+    os.chmod(os.path.join(repo, "tools/check_personal.sh"), 0o755)
+    os.chmod(os.path.join(repo, "tools/push.sh"), 0o755)
+    for n in ("README.md", ".gitattributes", "config/compiler.json", "config/functions.csv", "config/vector_functions.csv"):
+        shutil.copy(os.path.join(ROOT, n), put(repo, n, "") and os.path.join(repo, n))
+    put(repo, "config/symbols.csv", "image,addr,name\n" + "".join("main,0x%x,name%d\n" % (i, i) for i in range(16, 24)))
+    put(repo, "src/u.cpp", '#include "a.h"\n\n' + "".join("/* %s */\n" % x for x in ("one", "two", "three", "four")))
+    put(repo, "include/a.h", "struct A {\n    int a;\n};\n")
+    for cmd in (("init", "-q", "-b", "main"), ("add", "-A"), ("commit", "-q", "-m", "one"), ("worktree", "add", "-q", "-b", "lane/1", "lane1"),
+                ("worktree", "add", "-q", "-b", "lane/2", "lane2")):
+        rc, out = sh("git", *cmd)
+        check("land.sh: the repository of the test, git " + cmd[0], rc == 0, out)
+    lanes = [os.path.join(repo, "lane%d" % i) for i in (1, 2)]
+
+    def land(i, changes=(), **more):
+        """Changes [(file, old, new)] (old None: a new file) in a lane, landed -> (LANDED?, output, number of checks)"""
+        for f, old, new in changes:
+            t = (tree_read(os.path.join(lanes[i], f)) or b"").decode()
+            assert old is None or old in t, (f, old, t)
+            put(lanes[i], f, new if old is None else t.replace(old, new))
+        before = len([x for x in os.listdir(stand) if x.startswith("check")])
+        env.update(more)
+        rc, out = sh("bash", "tools/land.sh", "a change", cwd=lanes[i])
+        for k in more:
+            env.pop(k)
+        last = out.strip().split("\n")[-1]
+        ok = last.startswith("RESULT: LANDED ")
+        return ok if ok == (rc == 0) and (ok or last.startswith("RESULT: NOT LANDED - ")) else None, out, len(os.listdir(stand)) and len(
+            [x for x in os.listdir(stand) if x.startswith("check")]) - before
+
+    def main(f):
+        return sh("git", "show", "main:" + f)[1]
+
+    def sync(i):
+        rc, out = sh("bash", "tools/land.sh", "--sync", cwd=lanes[i])
+        check("land.sh --sync", rc == 0 and "conflict marks" not in out, out)
+
+    def answers(*x):
+        put(stand, "answers", "".join(a + "\n" for a in x))
+    ok, out, n = land(0, [("src/new.txt", None, "new\n")])
+    check("land.sh: a landing", ok is True and n == 1 and main("src/new.txt") == "new\n", out[-600:])
+    # neighbouring lines: a conflict for git, none line by line
+    ok, out, n = land(0, [("config/symbols.csv", "0x12,name18", "0x12,Mine"), ("src/u.cpp", "/* two */", "/* two, mine */")])
+    check("land.sh: the first of two that change neighbouring lines", ok is True, out[-600:])
+    ok, out, n = land(1, [("config/symbols.csv", "0x13,name19", "0x13,Theirs"), ("src/u.cpp", "/* three */", "/* three, theirs */")])
+    check("land.sh: the second is joined line by line, checked and landed", ok is True and n == 1 and "joined with main line by line" in out and
+          "0x12,Mine\nmain,0x13,Theirs\n" in main("config/symbols.csv") and main("config/symbols.csv").count("\n") == 9 and
+          "/* two, mine */\n/* three, theirs */\n" in main("src/u.cpp"), out[-600:])
+    check("land.sh: the lane has what was landed", sh("git", "status", "--porcelain", cwd=lanes[1])[1] == "" and
+          sh("git", "rev-parse", "HEAD", cwd=lanes[1]) == sh("git", "rev-parse", "main"), out[-600:])
+    sync(0)
+    # the check decides about such a join too
+    land(0, [("src/u.cpp", "/* one */", "/* one, mine */")])
+    was = sh("git", "rev-parse", "main")
+    answers("VERIFY FAIL - the build")
+    ok, out, n = land(1, [("src/u.cpp", "/* two, mine */", "/* two, again */")])
+    check("land.sh: a join line by line that does not pass the check is refused, without a second check", ok is False and n == 1 and "joined with main" in out and
+          sh("git", "rev-parse", "main") == was, out[-600:])
+    ok, out, n = land(1)
+    check("land.sh: ... and the work is still there", ok is True and "/* one, mine */\n/* two, again */" in main("src/u.cpp"), out[-600:])
+    # the same line on both sides
+    sync(0)
+    land(0, [("src/u.cpp", "/* four */", "/* four, mine */")])
+    ok, out, n = land(1, [("src/u.cpp", "/* four */", "/* four, theirs */")])
+    t = tree_read(os.path.join(lanes[1], "src/u.cpp")).decode()
+    check("land.sh: the same line on both sides stays a conflict", ok is False and n == 0 and "conflict with main in: src/u.cpp" in out and "<<<<<<<" in t and
+          "four, mine" in t and "four, theirs" in t, out[-600:])
+    ok, out, n = land(1)
+    check("land.sh: conflict marks do not land", ok is False and n == 0 and "conflict marks" in out.strip().split("\n")[-1], out[-600:])
+    put(lanes[1], "src/u.cpp", re.sub(r"<<<<<<<.*?>>>>>>>[^\n]*", "/* four, both */", t, flags=re.S))
+    ok, out, n = land(1)
+    check("land.sh: ... and land without them", ok is True and "/* four, both */" in main("src/u.cpp"), out[-600:])
+    # a type that two headers declare: each lane alone is right
+    sync(0)
+    land(0, [("include/b.h", None, "struct B {\n    int b;\n};\n")])
+    ok, out, n = land(1, [("include/c.h", None, "struct B {\n    int c;\n};\n")])
+    check("land.sh: a type that main declares in another header is refused before the check", ok is False and n == 0 and "type B is declared in include/b.h:1 too" in out
+          and "the rules for the source" in out.strip().split("\n")[-1] and os.path.exists(os.path.join(lanes[1], "include/b.h")), out[-900:])
+    os.remove(os.path.join(lanes[1], "include/c.h"))
+    # a check that breaks off is made once more, one that says no is not
+    for what, x, want, checks in (("that breaks off once", ("Killed",), True, 2), ("that breaks off twice", ("Killed", "Killed"), False, 2),
+                                  ("that says no", ("VERIFY FAIL - the build",), False, 1)):
+        answers(*x)
+        ok, out, n = land(0, [("src/new.txt", None, what + "\n")])
+        check("land.sh: a check " + what, ok is want and n == checks and (main("src/new.txt") == what + "\n") is want, (n, out[-600:]))
+    # main moves on during the check
+    sync(1)
+    put(lanes[1], "src/other.txt", "other\n")
+    put(stand, "meanwhile", "#!/usr/bin/env bash\ncd '%s' && exec bash tools/land.sh other\n" % lanes[1])
+    os.chmod(os.path.join(stand, "meanwhile"), 0o755)
+    ok, out, n = land(0, [("src/new.txt", None, "last\n")])
+    check("land.sh: main moves on during the check: it is joined and checked again", ok is True and n == 3 and "main has moved" in out and
+          main("src/other.txt") == "other\n" and main("src/new.txt") == "last\n", (n, out[-600:]))
+    ok, out, n = land(0, [("tools/land.sh", "set -u\n", "set -u \n")])
+    check("land.sh: a protected file is refused", ok is False and n == 0 and "protected files changed: tools/land.sh" in out, out[-600:])
+
+
+def taken_out():
+    """check_headers.taken_out(): what a source file of the main program shows as removed, and nothing from one that cannot show it."""
+    import check_headers as H
+    import progress
+    old, old_cc = progress.removed, H.cc.compile
+    asked = []
+    progress.removed = lambda src, obj: asked.append(src) or ({"gone__2cX"} if src == "src/cRelSys.cpp" else set())
+    H.cc.compile = lambda src: type("R", (), {"obj": ""})
+    try:
+        got = H.taken_out([])
+    finally:
+        progress.removed, H.cc.compile = old, old_cc
+    check("check_headers.py: the removed functions of the files of main", got == {"gone__2cX"} and "src/cRelSys.cpp" in asked and
+          not any("modules/" in x for x in asked), (got, asked))
+    H.taken_out.__defaults__[0].clear()
+    real = H.taken_out()
+    check("check_headers.py: no function that the game has counts as removed", not [n for n in real if H.places(n)], real)
+
+
+def join_lines():
+    """tools/joinlines.py on places that git calls a conflict."""
+    import joinlines as J
+    rows = "main,0x10,a\nmain,0x20,b\nmain,0x30,c\n"
+    text = "one\ntwo\nthree\n"
+    for what, name, base, ours, theirs, want in (
+            ("neighbouring lines", "src/u.cpp", text, text.replace("one", "1"), text.replace("two", "2"), "1\n2\nthree\n"),
+            ("the same line", "src/u.cpp", text, text.replace("two", "2"), text.replace("two", "zwei"), None),
+            ("a line taken out next to a changed one", "src/u.cpp", text, "two\nthree\n", text.replace("two", "2"), "2\nthree\n"),
+            ("a line changed and taken out", "src/u.cpp", text, "one\nthree\n", text.replace("two", "2"), None),
+            ("new functions at the same place", "src/u.cpp", "", "void a()\n{\n}\n", "void b()\n{\n}\n", "void a()\n{\n}\nvoid b()\n{\n}\n"),
+            ("the same new line and others", "src/u.cpp", "", "void a();\nvoid b();\n", "void b();\nvoid c();\n", None),
+            ("the same #include", "src/u.cpp", "", '#include "a.h"\n#include "b.h"\n', '#include "b.h"\n#include "c.h"\n',
+             '#include "a.h"\n#include "b.h"\n#include "c.h"\n'),
+            ("new members of a class", "include/u.h", "", "    int m_a; /* 0x10 */\n", "    int m_b; /* 0x14 */\n", None),
+            ("new members without a place", "include/u.h", "", "    unsigned char m_a[4];\n", "    cX *m_pB;\n", None),
+            ("new virtual functions", "include/u.h", "", "    virtual void a();\n", "    virtual void b();\n", None),
+            ("new functions in a class", "include/u.h", "", "    void a();\n", "    int b(int x);\n", "    void a();\n    int b(int x);\n"),
+            ("new constants of an enum", "include/u.h", "", "    K_A,\n", "    K_B,\n", None),
+            ("the same with values", "include/u.h", "", "    K_A = 1,\n", "    K_B = 2,\n", "    K_A = 1,\n    K_B = 2,\n"),
+            ("a new member next to a changed one", "include/u.h", "    int m_a;\n", "    short m_a;\n", "    int m_a;\n    int m_b;\n", None),
+            ("new rows", "config/symbols.csv", "", "main,0x18,x\nmain,0x40,y\n", "main,0x8,z\nmain,0x20,w\n",
+             "main,0x8,z\nmain,0x18,x\nmain,0x20,w\nmain,0x40,y\n"),
+            ("the same new row", "config/symbols.csv", "", "main,0x18,x\nmain,0x40,y\n", "main,0x18,x\n", "main,0x18,x\nmain,0x40,y\n"),
+            ("two names for one address", "config/symbols.csv", "", "main,0x18,x\n", "main,0x18,y\n", None),
+            ("one address in two images", "config/symbols.csv", "", "main,0x18,x\n", "Event,0x18,y\n", "Event,0x18,y\nmain,0x18,x\n"),
+            ("a changed row and a new one for the same address", "config/symbols.csv", rows, rows.replace("0x20,b", "0x20,B"), rows.replace("0x30,c", "0x20,d\nmain,0x30,c"), None),
+            ("neighbouring rows", "config/symbols.csv", rows, rows.replace("0x20,b", "0x20,B"), rows.replace("0x30,c", "0x30,C"),
+             "main,0x10,a\nmain,0x20,B\nmain,0x30,C\n")):
+        marked = "top\n<<<<<<< ours\n%s||||||| base\n%s=======\n%s>>>>>>> theirs\nend\n" % (ours, base, theirs)
+        try:
+            got = J.resolve(name, marked)
+        except J.Conflict as e:
+            got = None
+            info = e
+        else:
+            info = got
+        check("joinlines.py: " + what, got == (want and "top\n%send\n" % want), info)
 
 
 def put(root, name, text, like=None):
@@ -451,9 +640,8 @@ def sharing():
     conf = json.loads(tree_read(os.environ["CC_CONFIG"]))
     prof = dict(conf["profiles"]["fake"], path="slow")
     put(root, "config/compiler.json", json.dumps({"default": "slow", "profiles": {"slow": prof}, "units": {}}))
-    # a file of the modules: for one of the main program cc.py adds an option that only tools/ps2as.py knows
-    put(root, "src/modules/a.cpp", '#include "a.h"\nint x;\n')
-    put(root, "src/modules/a.h", "int one;\n")
+    put(root, "src/a.cpp", '#include "a.h"\nint x;\n')
+    put(root, "src/a.h", "int one;\n")
     runs = [0]
 
     def cc(*more, store_at=home):
@@ -462,14 +650,14 @@ def sharing():
         out, log = os.path.join(root, "out%d.o" % runs[0]), os.path.join(root, "count%d" % runs[0])
         env = dict({k: v for k, v in os.environ.items() if not k.startswith("CC_")},
                    CC_CACHE=os.path.join(root, "own%d" % runs[0]), RESULT_STORE=store_at, STORE_COUNT=log)
-        p = subprocess.run([sys.executable, "tools/cc.py", "src/modules/a.cpp", "-o", out, *more], cwd=root, env=env, capture_output=True, text=True)
+        p = subprocess.run([sys.executable, "tools/cc.py", "src/a.cpp", "-o", out, *more], cwd=root, env=env, capture_output=True, text=True)
         n = (tree_read(log) or b"").decode().split()
         return tuple(n.count(x) for x in ("made", "taken", "damaged")), tree_read(out) if p.returncode == 0 else p.stderr[-500:]
     made, taken = (1, 0, 0), (0, 1, 0)
     n, first = cc()
     check("store: the first compile is made", n == made and first[:4] == b"\x7fELF", (n, first[:300]))
     check("store: another working copy takes it", cc() == (taken, first))
-    for what, f, change in (("header", "src/modules/a.h", "int one, two;\n"), ("compiler", "tools/compilers/slow/cc1plus", SLOW + "# changed\n"),
+    for what, f, change in (("header", "src/a.h", "int one, two;\n"), ("compiler", "tools/compilers/slow/cc1plus", SLOW + "# changed\n"),
                             ("script", "tools/ps2as.py", None), ("compiler setting", "config/compiler.json", None)):
         p = os.path.join(root, f)
         old = tree_read(p).decode()
@@ -491,7 +679,7 @@ def sharing():
         check("store: a damaged entry (%s) is noticed and made anew" % what, a == ((1, 0, 1), first) and b == (taken, first), (a[0], b[0]))
     size = len(tree_files(home))
     check("store: switched off, nothing is taken or left", cc(store_at="off") == ((1, 0, 0), first) and len(tree_files(home)) == size)
-    put(root, "src/modules/a.h", "int slow;\n")
+    put(root, "src/a.h", "int slow;\n")
     with cf.ThreadPoolExecutor(6) as ex:
         got = list(ex.map(lambda _: cc(), range(6)))
     check("store: six at the same time compile once", sorted(x[0] for x in got) == [taken] * 5 + [made] and len({x[1] for x in got}) == 1,
@@ -1414,6 +1602,56 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
             got = classes.made({"made": {("main:0x100", 0x9A0): {(off, "_vt$5cItem")}}}, K, demangle)
             check("classes.py: the same without a call, the table stored at 0x%x" % off, list(got.get("cItem", ())) == want, got)
 
+    @staticmethod
+    def headers(R):
+        """check_rules.twice(): what two headers declare."""
+        one = """#ifndef A_H
+#define A_H
+#include "x.h"
+class cFwd;
+struct S { int a, b; };
+typedef struct { int q; } T1, *pT1;
+typedef void (*Fn)(int, int);
+enum eK { K_A, K_B = 3, K_C = M(1, 2), };
+enum { ANON = 1 };
+extern "C" { void f(int); extern int gA; int g(void); }
+extern "C" void ff();
+extern cFwd gX, *gpX, arr[3][4];
+static const float PI = 3.0f;
+const int tab[] = { 1, 2, 3 };
+inline int foo(int a = 3) { return a; }
+template <class T> class cList { T a; int b; };
+template <> class cList<int> { int c; };
+extern void (*pCall)(int);
+class cY : public cX { public: enum eIn { I_A }; int m; virtual void v() { int q; } } __attribute__((aligned(16)));
+namespace N { struct In { int a; }; extern int gN; }
+struct cX *getX();
+#define MAX(a, b) \\
+   ((a))
+#define HERE 1
+#undef HERE
+/* struct Text { int a; }; */
+#endif
+"""
+        want = "A_H MAX S T1 pT1 Fn eK K_A K_B K_C ANON gA gX gpX arr PI tab cList pCall cY N::In N::gN".split()
+        got = [n for _, n, _ in R.declared(one)]
+        check("check_rules.py: what a header declares", sorted(got) == sorted(want), sorted(set(got) ^ set(want)))
+        for what, text, bad in (
+                ("a type", "\n\nstruct S\n{\n    int c;\n};\n", "include/b.h:3: type S is declared in include/a.h:5 too"),
+                ("a type as a typedef", "typedef int S;\n", "type S"), ("an enum", "enum eK { OTHER };\n", "type eK"),
+                ("a constant of an enum", "enum eOther {\n    K_B\n};\n", "K_B"), ("a macro", "#define MAX(x, y) 0\n", "macro MAX"),
+                ("a global", "extern int gX;\n", "gX is"), ("a global in extern C", 'extern "C" {\nextern int gA;\n}\n', "gA is"),
+                ("a type in a namespace", "namespace N { class In { }; }\n", "type N::In"),
+                ("only announced", "class cY;\nstruct S;\nvoid use(struct S *p, cY &q);\n", ""), ("a function", "void ff();\nint foo(int a);\n", ""),
+                ("the same name in another namespace", "namespace M { struct In { int b; }; }\n", ""),
+                ("a class of that name in another class", "class cZ { struct S { int b; }; enum eIn { I_A }; int gX; };\n", ""),
+                ("a parameter and a local of that name", "inline int h(int gX) { int gA = gX; return gA; }\n", ""),
+                ("a macro for a moment", "#define HERE 2\nextern int q[HERE];\n#undef HERE\n", "")):
+            got = R.twice({"include/a.h": one, "include/b.h": text, "src/c.cpp": one})
+            check("check_rules.py: two headers declare " + what, (not got) if not bad else len(got) == 1 and bad in got[0], got)
+        head = {os.path.relpath(p, ROOT): tree_read(p).decode() for p in tree_files(os.path.join(ROOT, "include"))}
+        check("check_rules.py: the headers as they are", not R.twice(head), R.twice(head))
+
     def unused_static(self):
         """check_rules.in_game(): a static function without a user is right only when the comparison finds it at its own place,
         in every module that has the file."""
@@ -1500,6 +1738,16 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
                   "in the order of the buttons only", "colours, hours and yours", "FAKE: the compiler makes one address of the three",
                   "the GS register ALPHA for it", "$ in a name"):
             check("check_rules.py: the ordinary comment `%s`" % c, not R.PROCESS.search("/* %s */" % c), R.PROCESS.search("/* %s */" % c))
+        for c in ("does not match yet", "/* matches the original binary */", "a loop: only so it is byte-identical", "see tools/try.py", "TODO", "first draft of the function",
+                  "Matching version", "written like this for the match.", "this does not match", "variants.py finds it", "from splat"):
+            check("check_rules.py: the comment `%s`" % c, R.process_word("/* %s */" % c))
+        for c in ("Does the pad match the pattern?", "the number of the match", "The colours have to match those of the room.", "He waits until the match with the boss begins.",
+                  "FAKE: without the variable the loop does not match", "draft of air", "the original position", "matches the name with the table", "a tool for the player",
+                  "The batch of polygons", "a lane of the road", "the original matrix comes back"):
+            check("check_rules.py: the ordinary comment `%s`" % c, not R.process_word("/* %s */" % c), R.process_word("/* %s */" % c))
+        for c in ("FAKE: see tools/try.py", "FAKE: next idea a loop"):
+            check("check_rules.py: a FAKE comment is no excuse for `%s`" % c, R.process_word("/* %s */" % c))
+        self.headers(R)
         # functions that the game does not have
         names = {"main": ["Kept__Fi", "Turn__2cXi", "__2cX", "Turn__C2cYi", "plain", "func_00123450",
                           "__Q22cX3cIn", "Turn__Q22cX3cIni", "Turn__CQ32cX3cIn5cDeepi", "__Q32cX3cIn5cDeepi"], MODULE: ["InModule__Fi", "func_00000040"]}

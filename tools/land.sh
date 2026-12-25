@@ -14,6 +14,9 @@
 #   - the result goes into the container as a checkout of its own, build/land/, with its own build, and is checked there;
 #   - that commit, and no other, goes to main, and only if main is still the one it was joined with. If main has
 #     moved, it is joined and checked again. The only difference to what was checked is the progress display.
+# Where the join has a conflict, tools/joinlines.py tries again line by line: git calls it a conflict when the two sides changed lines
+# next to each other or added lines at the same place. What it joins goes through the same check as everything else. Before that check, which
+# may have to wait for its turn, the rules of tools/check_rules.py are looked at in a second or two.
 # At the end the lane is brought up to the new main, and what was edited meanwhile stays as uncommitted work. The same
 # happens when the landing failed on a main that is newer than the lane. Where both sides changed the same lines, the
 # files get git's conflict marks, and their names are printed.
@@ -89,12 +92,31 @@ snap() {   # the files of the lane as they are now -> SNAP (a tree); INDEX fits 
     rm -f "$INDEX" "$INDEX.lock"; cp -p "$GD/index" "$INDEX" 2>/dev/null
     GIT_INDEX_FILE="$INDEX" git add -A && SNAP="$(GIT_INDEX_FILE="$INDEX" git write-tree)"
 }
-join() {   # join BASE OURS THEIRS (commits) -> JOINED (a tree), CLASH (files with conflict marks)
+join() {   # join BASE OURS THEIRS (commits) -> JOINED (a tree), CLASH (files with conflict marks), BYLINE (those joined line by line)
     local o rc
+    BYLINE=""
     o="$(git merge-tree --write-tree --name-only --no-messages --merge-base="$1" "$2" "$3")"; rc=$?
     [ $rc -le 1 ] || no "git merge-tree failed (see above)"
     JOINED="$(echo "$o" | head -1)"; CLASH="$(echo "$o" | tail -n +2 | grep . | sort -u | tr '\n' ' ')"
     [ $rc -eq 0 ] || [ -n "$CLASH" ] || CLASH="(unnamed files) "
+    [ $rc -eq 0 ] || lines "$@"
+}
+lines() {  # the files of CLASH once more, line by line. What cannot be joined so either stays in CLASH, with its marks in JOINED.
+    local d side f info id left="" index="$GD/index.lines"
+    local -a has; d="$(mktemp -d)" && mkdir "$d/new" || return 0
+    for side in "base $1" "ours $2" "theirs $3"; do
+        has=(); for f in $CLASH; do git cat-file -e "${side#* }:$f" 2>/dev/null && has+=("$f"); done
+        [ ${#has[@]} = 0 ] || git -c core.autocrlf=false archive --format=tar --prefix="${side%% *}/" "${side#* }" -- "${has[@]}"
+    done | tools/dk.sh -i python3 tools/joinlines.py --all 2>"$d/why" >"$d/new.tar" && tar xf "$d/new.tar" -C "$d/new" 2>/dev/null
+    rm -f "$index" "$index.lock"; GIT_INDEX_FILE="$index" git read-tree "$JOINED" || return 0
+    for f in $CLASH; do
+        info="$(git ls-tree "$JOINED" -- "$f")"
+        if [ -f "$d/new/$f" ] && [ -n "$info" ] && id="$(git hash-object -w --no-filters "$d/new/$f")" &&
+           GIT_INDEX_FILE="$index" git update-index --cacheinfo "${info%% *},$id,$f"; then BYLINE="$BYLINE$f "; else left="$left$f "; fi
+    done
+    if f="$(GIT_INDEX_FILE="$index" git write-tree)"; then JOINED="$f"; CLASH="$left"; else BYLINE=""; fi
+    [ -z "$CLASH" ] || cut -c1-300 "$d/why"
+    rm -rf "$d" "$index"
 }
 # Bring the lane up to NEW; BASE is the commit both come from. Edits stay, as uncommitted work. "git read-tree -m -u" writes only
 # the files that differ, and nothing at all when a file was changed since the snapshot: then once more from the start.
@@ -137,9 +159,22 @@ find . -mindepth 1 -maxdepth 1 ! -name build ! -name asm -exec rm -rf {} +
 tar xf -; mkdir -p build asm; ln -s /work/disc disc; ln -s /work/tools/compilers tools/compilers
 exec python3 tools/heavy.py 700 python3 tools/tree.py bash tools/verify.sh --inside'
 check() {
-    out="$(git -c core.autocrlf=false archive --format=tar "$1" | DK_TIMEOUT=1800 tools/dk.sh -i sh -c "$INSIDE" 2>&1)"; local rc=$?
-    echo "$out" | tail -25 | cut -c1-1500
-    case "$rc $(echo "$out" | tail -1)" in "0 VERIFY PASS - "*) return 0 ;; *) return 1 ;; esac
+    local i rc
+    for i in 1 2; do
+        out="$(git -c core.autocrlf=false archive --format=tar "$1" | DK_TIMEOUT=1800 tools/dk.sh -i sh -c "$INSIDE" 2>&1)"; rc=$?
+        echo "$out" | tail -25 | cut -c1-1500
+        case "$rc $(echo "$out" | tail -1)" in "0 VERIFY PASS - "*) return 0 ;; *" VERIFY FAIL - "*) return 1 ;; esac
+        [ $i = 2 ] || echo "the check did not come to its end (exit $rc, no word about the source): once more"
+    done
+    return 1
+}
+# The rules alone, without the game's files and without waiting for a turn. They stand in the check too: this only tells it sooner.
+RULES='d="$(mktemp -d)" && cd "$d" && tar xf - && python3 tools/check_rules.py; rc=$?; cd /; rm -rf "$d"; exit $rc'
+rules() {
+    local o; o="$(git -c core.autocrlf=false archive --format=tar "$1" README.md config include src tools | tools/dk.sh -i sh -c "$RULES" 2>&1)" && return 0
+    echo "$o" | tail -45 | cut -c1-600
+    echo "$o" | grep -q '^rules: [1-9]' || return 0         # it did not come to its end: the check itself decides
+    return 1
 }
 # The number in README.md changes only here. -> LAND: the checked commit with the progress display of its own check
 display() {
@@ -184,6 +219,12 @@ for try in 1 2 3; do
     u="$(undone "$base" "$new")"
     [ -z "$u" ] || [ "${ALLOW_UNDO:-0}" = 1 ] || { echo "$u" | head -20
         no "$(echo "$u" | wc -l) files (above) would go back to an older state and undo what others landed; if it is meant: ALLOW_UNDO=1"; }
+    [ -z "$BYLINE" ] || echo "joined with main line by line (both sides changed lines next to each other): $BYLINE"
+    if ! rules "$new"; then
+        release; [ "$base" = "$from" ] && no "the rules for the source (above)"
+        bring "$from" "$base"
+        no "the rules for the source (above), together with the current main; the lane is on it now"
+    fi
     if ! check "$new"; then
         release; [ "$base" = "$from" ] && no "the check failed"
         bring "$from" "$base"

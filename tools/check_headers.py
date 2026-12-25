@@ -17,6 +17,7 @@ Compared:
     The compiler does not write them in the same order in every unit. So a header of another unit may have one function in
     another place, if the header of the unit that the copies come from (config/functions.csv) gives the game's order;
   - every declared function of a class: a function of that name is in the game.
+An inline function that the linker took out of the main program is no contradiction when a source file shows it (taken_out()).
 A class with virtual functions has no other inline functions than those in the game: the compiler writes all of them.
 """
 import argparse
@@ -146,6 +147,25 @@ def places(name, _memo={}):
     return _memo.get(name, [])
 
 
+def taken_out(_memo=[]):
+    """The functions that the linker took out of the files of the main program: shown by a source file whose other functions
+    all stand in their places (progress.removed())."""
+    if not _memo:
+        import progress
+        out = set()
+        for d, dirs, files in os.walk(os.path.join(ROOT, 'src')):
+            dirs[:] = [x for x in dirs if x != 'modules']
+            for x in sorted(files):
+                if x.endswith('.cpp'):
+                    src = os.path.relpath(os.path.join(d, x), ROOT).replace(os.sep, '/')
+                    try:
+                        out |= progress.removed(src, cc.compile(src).obj)
+                    except cc.CompileError:
+                        pass
+        _memo.append(out)
+    return _memo[0]
+
+
 def original(nm, _memo={}):
     if nm not in _memo:
         _memo[nm] = objcmp.Original(nm)
@@ -241,6 +261,9 @@ def check(name):
             sym = nm[len('.gnu.linkonce.t.'):]
             at = places(sym)
             p_ = D.parse(sym)
+            if not at and sym in taken_out():
+                n['inline functions that the linker removed'] += 1
+                continue
             if not at:
                 bad.append('%s: the game has no such inline function' % (D.demangle(sym) or sym))
                 continue

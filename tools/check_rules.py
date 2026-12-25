@@ -24,9 +24,12 @@ FAIL (nothing lands):
     few of a loop (LOOP). No addresses, symbols, directives or .word / .byte / .incbin;
   - something that is not said openly: README.md names every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
     tools/late_loads.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
-  - words of the working process (agent, batch, lane, parked, queue, scores in %) and notes about a comparison with
-    the game's code ("next idea", "ours", "not tried", "the game stores", names of registers): the code
-    must read as if only the game existed, so that no clean-up is needed at the end;
+  - words of the working process (agent, batch, lane, parked, queue, scores in %), notes about a comparison with
+    the game's code ("next idea", "ours", "not tried", "the game stores", names of registers) and names of tools, in a comment:
+    the code must read as if only the game existed, so that no clean-up is needed at the end. That a form matches or not may stand
+    in a FAKE comment alone (MATCHING);
+  - a type, an enum, a constant of an enum, a macro or a global variable that two headers declare. Its owner declares it (the header
+    of its class or source file), the others include that one;
   - addresses of the original kept as comments in bulk (dumps) and very large data arrays
     (game data belongs to the disc, not into the repo);
   - an invented function without its mark. The linker took out functions that nobody used, but not their literals; what stands in
@@ -82,6 +85,13 @@ PROCESS = re.compile(r"\b(sub-?agents?|batch(es)? ?\d+|lane[ /]?\d+|parked|mis-?
                      r"m2c|gcse|decomp(iled?|ilation|iler)?|un-?matched|\d+ of \d+ instructions?|instructions?,? \d+ in the game|"
                      r"the game has \d+ instructions?)\b|"
                      r"\$(?:[astvk]\d|f\d\d?|zero|at|ra|sp|fp|gp)\b|\b\d+(\.\d+)? ?%[,:] (?:order|regs|flow|code|calls|referent|\d+ of \d+)\b", re.I)
+TOOLS = re.compile(r"\b(?:[a-z]\w*\.(?:py|sh)\b|tools/|process/|scratch/|(?:asm-?differ|objdiff|splat|spimdisasm|ghidra|ida pro|godbolt|github|worktree)\b)|"
+                   r"\b(?:TODO|FIXME|WIP)\b|\b(?:first|rough|second|old|new|best|my) drafts?\b", re.I)
+MATCHING = re.compile(r"\b(?:does(?:n't| not)|do(?:n't| not)|did(?:n't| not)|will not|won't|to|now|only|still|already|not) match(?:es|ed|ing)?"
+                      r"(?=\s*(?:$|[.,;:)*]|\byet\b|\bwith(?:out)?\b))|\bfor (?:the |a )?match(?:ing)?\b(?=\s*(?:$|[.,;:)*]))|"
+                      r"\bmatch(?:es|ed|ing)? (?:the |its )?(?:game's|original|retail|target|disc|binary|asm|assembly|bytes|code|build)\b|"
+                      r"\b(?:non-?)?matching (?:source|code|form|version|build|function)|\bbyte[- ](?:perfect|exact|identical)|"
+                      r"\boriginal (?:binary|elf|executable|bytes|asm|assembly|source|compiler|object code|instructions?)\b", re.I)
 RAW = re.compile(r"\.(word|byte|half|dword|incbin)\b", re.I)
 FAKE = re.compile(r"\bFAKE\b")
 GUESS = re.compile(r"\bGUESS\b")
@@ -93,6 +103,13 @@ WAITS = re.compile(r"^\s*INCLUDE_ASM\b", re.M)
 def comments(text):
     for m in re.finditer(r"/\*.*?\*/|//[^\n]*", text, re.S):
         yield text.count("\n", 0, m.start()) + 1, m.group(0)
+
+
+def process_word(c, build=False):
+    """The words in a comment that do not belong into the source of a game ('' = none). build: a file that belongs to the build
+    (RAW_OK), which may name its tools."""
+    m = PROCESS.search(c) or (not build and TOOLS.search(c)) or (not FAKE.search(c) and MATCHING.search(c))
+    return m.group(0) if m else ""
 
 
 def blank(text, strings=True):
@@ -143,6 +160,79 @@ def definitions(code):
 def functions(code):
     """The same without the last part."""
     return [d[:4] for d in definitions(code)]
+
+
+def declared(text):
+    """What a header declares for everybody: [(kind, name, line)]. Kinds: type, macro, name (a global variable or a constant of an enum)."""
+    code = blank(text)
+    line = lambda i: code.count("\n", 0, i) + 1  # noqa: E731
+    out = [("macro", m.group(1), line(m.start())) for m in re.finditer(r"^[ \t]*#[ \t]*define[ \t]+(\w+)", code, re.M)
+           if not re.search(r"^[ \t]*#[ \t]*undef[ \t]+%s\b" % m.group(1), code[m.end():], re.M)]
+    code = re.sub(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", lambda m: re.sub(r"[^\n]", " ", m.group(0)), code, flags=re.M)
+    code = re.sub(r"__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)", lambda m: re.sub(r"[^\n]", " ", m.group(0)), code)
+
+    def scope(i, end, space):
+        """The declarations of code[i:end], which stands in the namespace `space` ("" or "a::")."""
+        head, body = i, None                                   # body: (its start, its end) of the type that is being declared
+        while i < end:
+            c = code[i]
+            if c == "(":
+                i = closing(code, i) + 1
+            elif c == "{":
+                h, e = code[head:i], min(closing(code, i, "{", "}"), end)
+                m = re.search(r"\bnamespace\s+(\w*)\s*$", h)
+                if m or not h.strip(" \n\t\"") or re.search(r'\bextern\s*"[^"]*"\s*$', h):       # blank() leaves the quotes
+                    scope(i + 1, e, space + m.group(1) + "::" if m and m.group(1) else space)
+                    i = head = e + 1
+                    continue
+                if re.search(r"\b(?:class|struct|union|enum)\b[^()=]*$", h):
+                    body = (i, e)
+                elif "=" not in re.sub(r"\([^()]*\)", "", h):          # a function
+                    head = e + 1
+                i = e + 1
+            elif c == ";":
+                statement(head, i, body, space)
+                head, body = i + 1, None
+                i += 1
+            else:
+                i += 1
+
+    def statement(a, b, body, space):
+        a += len(code[a:b]) - len(code[a:b].lstrip())
+        h, tail = (code[a:body[0]], code[body[1] + 1:b]) if body else (code[a:b], "")
+        h = re.sub(r"^template\s*<[^<>]*>\s*", lambda m: "template " if m.group(0).count("class") + m.group(0).count("typename") else m.group(0), h)
+        add = lambda kind, name: name and out.append((kind, space + name, line(a)))  # noqa: E731
+        if body:
+            m = re.search(r"\b(class|struct|union|enum)\b\s*(\w*)", h)
+            add("type", m.group(2) if "<" not in h[m.end():].split(":")[0] else "")     # not `template <> class cX<int>`
+            if m.group(1) == "enum":
+                for x in re.finditer(r"(?:^|,)\s*(\w+)", re.sub(r"\([^()]*\)", "", code[body[0] + 1:body[1]])):
+                    add("name", x.group(1))
+        x = tail if body else h
+        x = re.sub(r"=.*", "", x, flags=re.S)
+        if re.match(r"(?:template|using|friend)\b", h) or not body and re.match(r"(?:class|struct|union|enum)\s+\w+\s*$", h):
+            return
+        pointer = re.search(r"\(\s*(?:\w+\s*::\s*)?\*\s*(?:const\s+)?(\w+)\s*(?:\[[^\]]*\]\s*)*\)\s*\(", x)      # void (*pFunc)(int)
+        if not pointer and "(" in x:                           # the declaration of a function; it may stand in two headers
+            return
+        names = [pointer.group(1)] if pointer else [m.group(1) for part in x.split(",") for m in [re.search(r"(\w+)\s*(?:\[[^\]]*\]\s*)*$", part)] if m]
+        for n in names:
+            add("type" if re.match(r"typedef\b", h) else "name", n)
+    scope(0, len(code), "")
+    return out
+
+
+def twice(files):
+    """What two headers declare -> texts. files: {path: text}"""
+    first, out = {}, []
+    for p in sorted(files):
+        if p.startswith("include/") and p.endswith((".h", ".hpp")):
+            for kind, name, no in declared(files[p]):
+                q, at = first.setdefault((kind, name), (p, no))
+                if q != p:
+                    out.append("%s:%d: %s%s is declared in %s:%d too: one header owns it, the others include that one" % (
+                        p, no, "" if kind == "name" else kind + " ", name, q, at))
+    return out
 
 
 def macro(code, m):
@@ -464,11 +554,13 @@ def main():
                 for m in re.finditer(r"\{(\s*(0x[0-9A-Fa-f]+|-?\d+)\s*,){256,}", t):
                     bad.append("%s:%d: very large data array" % (rel, t.count("\n", 0, m.start()) + 1))
                 for i, c in comments(t):
-                    if PROCESS.search(c):
-                        bad.append("%s:%d: a word of the working process in a comment" % (rel, i))
+                    w = process_word(c, RAW_OK.match(rel))
+                    if w:
+                        bad.append("%s:%d: a word of the working process in a comment: `%s`" % (rel, i, w))
                     for k, x in (("FAKE", FAKE), ("GUESS", GUESS)):
                         if x.search(c):
                             marks[k].append("%s:%d" % (rel, i))
+    bad += twice(files)
     names = game_names()
     if names is None:
         print("rules: without the game's files: config/vector_functions.csv, the names of removed functions and static functions without a user are not checked")
