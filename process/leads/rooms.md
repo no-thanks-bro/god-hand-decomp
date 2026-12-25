@@ -27,6 +27,15 @@
 - `Cockpit`, `g_Sce` and `g_SaveManager` have their value in `.data`: they point to static objects (0x464080, 0x5feb00, 0x5f3970).
 - `getFree` as `u32 &getFree(u32)` matches, a pointer as return value was not tried. The object made in `R703Init` is a class without members, `new cR703`.
 
+## r6xx (`process/parked/r6xx/r6xx.cpp`, 9 of 12 functions match, one more with the inline copy of `cVec`)
+
+What the headers must give, proven by its functions:
+- `g_Sce->sleep(1)` and `->exit()` as inline functions of `cScenario` on the task at 0x20; `cScenario::taskExec(void *func, void *arg, int no)` is the second overload (r703 uses the one with a function reference).
+  A plain `cScenario *g_Sce` is enough here: these functions do not tell the two forms apart.
+- `cEmWrap(u8)` stores only the byte at 0; `cEmWrap` is 8 bytes; `isDead()` and `GetVital()` return `int`.
+- `g_EmManage` + 0x500 is the list of the enemies: node with the next node at 4 and the object at 8 (`cManager<...>` or `cUnit`?). Enemy numbers are 0x200 to 0x2ff (`cObj` + 0x2fe, `u16`), those of the devils 0x2a0 to 0x2ff; `checkDevil` counts an enemy only when `cEmBase` + 0x614 is 1.
+- `cEmManage::DarkWorldCk()`, `cEmBase::checkDeadFlag()`, `cOm4f::isOpen()`, `isActive()` return `int`; `objbaseArray.SearchOM(unsigned long)` takes the name of an object as 8 characters in one number, made by an inline function (loop over at most 8 characters, `char` signed); three copies here.
+- `cSceAtUnit`: `u16` message at 0x5e. `_R600_MESS_HIT`: `u8` enemy number at 0, `u16` message number at 4, `cSceAtUnit` at 8.
 ## The headers of the rooms: what is proven, what is open
 
 - `cRoomSave.h`: layout read from 0x2bebc8 to 0x2bf108; seven saves of 0x1650 bytes at 0x5e9cb8. `cScenario`: `taskExec` returns the number of the task; in 251 of 253 calls its last argument is -1.
