@@ -62,7 +62,7 @@ struct tagEFF_PARAM
 {
     tagEFF_PARAM()
         : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f, 1.0f), field_0x40(1.0f), field_0x44(0), m_Flag(0), m_PartsNo(-1), field_0x4d(0),
-          field_0x4e(0), field_0x4f(0xFF), field_0x50(0), m_EndFrame(0), field_0x72(0), m_Group(0), field_0x78(0) {
+          m_TargetPartsNo(0), field_0x4f(0xFF), m_pTarget(0), m_EndFrame(0), field_0x72(0), m_Group(0), field_0x78(0) {
     }
 
     cVec m_Scale;       /* 0x00 */
@@ -74,10 +74,10 @@ struct tagEFF_PARAM
     int m_Flag;         /* 0x48 eFlag */
     s8 m_PartsNo;       /* 0x4C -1: the one of the data, -4: no parent */
     u8 field_0x4d;      /* 0x4D */
-    u8 field_0x4e;      /* 0x4E */
+    u8 m_TargetPartsNo; /* 0x4E part of m_pTarget */
     u8 field_0x4f;      /* 0x4F */
-    int field_0x50;     /* 0x50 */
-    cVec field_0x60;    /* 0x60 */
+    cObj *m_pTarget;    /* 0x50 an object that the effect flies to or reaches to, may be 0 */
+    cVec m_TargetPos;   /* 0x60 place on m_TargetPartsNo */
     u16 m_EndFrame;     /* 0x70 of the emitter, 0: no end */
     u16 field_0x72;     /* 0x72 */
     u8 m_Group;         /* 0x74 only data of this EST_DATA::m_Group */

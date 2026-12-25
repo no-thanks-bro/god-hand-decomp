@@ -163,7 +163,7 @@ public:
     u8 field_0x20e;       /* 0x20E ? */
     u8 field_0x20f;       /* 0x20F ? */
     cVec field_0x210;     /* 0x210 ? */
-    int m_RandSeed;       /* 0x220 */
+    u32 m_RandSeed;       /* 0x220 */
     u16 m_Frame;          /* 0x224 whole part of m_FrameCnt */
     u8 field_0x226[0x2];  /* 0x226 */
     f32 m_FrameCnt;       /* 0x228 */

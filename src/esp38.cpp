@@ -1,15 +1,24 @@
-/* The whole file. update and Trans wait for the range check of cModel::getParts (isInRange): one andi is missing, the rest fits.
-   setup: the game writes m_Depth and m_FadeStart in both arms of an if (bc1fl) and loads m_pEst again for each; if / else with a store in each arm: 36 of 37
-   instructions, getParamOr: 32. Next idea: a volatile-free reload, m_pEst through an accessor. */
 #include <new>
 #include "esp38.h"
 #include "cCollisionScroll.h"
 #include "cObj.h"
 
 int esp38::setup(tagEFF_PARAM *pParam) {
-    m_Depth = getParamOr(m_pEst->m_ParamF[0], 30.0f);
-    m_FadeStart = getParamOr(m_pEst->m_ParamF[3], 3.0f);
-    m_FadeLength = m_pEst->m_ParamF[4] == 0.0f ? 40.0f : m_pEst->m_ParamF[3];
+    if (m_pEst->m_ParamF[0] == 0.0f) {
+        m_Depth = 30.0f;
+    } else {
+        m_Depth = m_pEst->m_ParamF[0];
+    }
+    if (m_pEst->m_ParamF[3] == 0.0f) {
+        m_FadeStart = 3.0f;
+    } else {
+        m_FadeStart = m_pEst->m_ParamF[3];
+    }
+    if (m_pEst->m_ParamF[4] == 0.0f) {
+        m_FadeLength = 40.0f;
+    } else {
+        m_FadeLength = m_pEst->m_ParamF[3];
+    }
     m_PartsNo = m_pEst->m_ParamB[0];
     return 1;
 }
@@ -28,8 +37,7 @@ void esp38::update() {
 }
 
 void esp38::Trans() {
-    cParts *pParts = m_pObj->getParts(m_PartsNo);
-    cVec pos(pParts->m_Mtx.m[3][0], pParts->m_Mtx.m[3][1], pParts->m_Mtx.m[3][2]);
+    cVec pos = m_pObj->getParts(m_PartsNo)->getWorldTranslation();
     cVec ground;
     cVec from = pos;
     cVec to = pos;

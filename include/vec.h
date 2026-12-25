@@ -98,6 +98,9 @@ public:
     cVec operator*(f32 s) const {
         return cVec(*this) *= s;
     }
+    cVec operator/(f32 s) const {
+        return cVec(*this) *= 1.0f / s;
+    }
 
     operator f32 *() { return v; }
     operator const f32 *() const { return v; }

@@ -55,7 +55,7 @@ public:
     u8 field_0x190;       /* 0x190 ? */
     u8 field_0x191[0xF];  /* 0x191 */
     tagEFF_PARAM m_Param; /* 0x1A0 handed to each effect it makes */
-    int m_RandSeed;       /* 0x220 */
+    u32 m_RandSeed;       /* 0x220 */
     u16 m_EndFrame;       /* 0x224 0: no end */
     u8 field_0x226[0x2];  /* 0x226 */
     f32 m_FrameCnt;       /* 0x228 */
