@@ -32,6 +32,6 @@
 - `EspModel` (0x741dc8, `cEspModel` in `espSys.h`, name guessed): models and motions of the effects ("EMD" files). 0x2e63c0 and 0x2f1b60 use `getModel` like `esp25::createModel`, 0x2f1d58 sets the blending like `esp25::setup`.
 - The number of the blending is `m_BlendId` (0x247), the values are `SCE_GS_SET_ALPHA` (`libgraph.h`). Four stores in a row whose loads come in another order: move the store of the fifth value in front of them (`esp05::setup`).
 - `f32 frame = last * m_MotionPos;` before the call, not in its arguments (`esp25::update`): else the pointers are loaded in another order.
-- No effect with drawing packets has been read yet: how they are built is still open. Next by size: `esp19` (2,404), `esp32` (2,416), `esp31` (2,816).
+- Drawing packets: `process/leads/packets.md` (the head of `espStrip` is read there, not written). Next by size: `esp19` (2,404), `esp32` (2,416), `esp31` (2,816).
 - What they are: 5 a light of the room (`LIGHT_DATA_TBL`, `worldLight.h`), 16 makes other effects, 21 draws itself several times (circle, line), 24 shakes the camera, 25 a model (`cObjTestSet`), 26 lies on the ground, 29 flies to a part of another object, 30 between two parts, 33 far distance, 35 box around the
   camera, 38 shadow below a part.

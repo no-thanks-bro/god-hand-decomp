@@ -90,20 +90,83 @@ enum {
     SCE_GS_PSMZ16S = 0x3A
 };
 
-/* the values of the registers ALPHA and TEST */
+/* the values of the registers */
 #define SCE_GS_SET_ALPHA(a, b, c, d, fix) \
     ((u64)(a) | (u64)(b) << 2 | (u64)(c) << 4 | (u64)(d) << 6 | (u64)(fix) << 32)
 #define SCE_GS_SET_TEST(ate, atst, aref, afail, date, datm, zte, ztst) \
     ((u64)(ate) | (u64)(atst) << 1 | (u64)(aref) << 4 | (u64)(afail) << 12 | (u64)(date) << 14 | (u64)(datm) << 15 | \
      (u64)(zte) << 16 | (u64)(ztst) << 17)
 
-/* the numbers of the registers of the GS */
+#define SCE_GS_SET_RGBAQ(r, g, b, a, q) \
+    ((u64)(r) | (u64)(g) << 8 | (u64)(b) << 16 | (u64)(a) << 24 | (u64)(q) << 32)
+#define SCE_GS_SET_XYZ(x, y, z) ((u64)(x) | (u64)(y) << 16 | (u64)(z) << 32)
+#define SCE_GS_SET_TEX0(tbp, tbw, psm, tw, th, tcc, tfx, cbp, cpsm, csm, csa, cld) \
+    ((u64)(tbp) | (u64)(tbw) << 14 | (u64)(psm) << 20 | (u64)(tw) << 26 | (u64)(th) << 30 | (u64)(tcc) << 34 | \
+     (u64)(tfx) << 35 | (u64)(cbp) << 37 | (u64)(cpsm) << 51 | (u64)(csm) << 55 | (u64)(csa) << 56 | (u64)(cld) << 61)
+#define SCE_GS_SET_TEX1(lcm, mxl, mmag, mmin, mtba, l, k) \
+    ((u64)(lcm) | (u64)(mxl) << 2 | (u64)(mmag) << 5 | (u64)(mmin) << 6 | (u64)(mtba) << 9 | (u64)(l) << 19 | (u64)(k) << 32)
+#define SCE_GS_SET_CLAMP(wms, wmt, minu, maxu, minv, maxv) \
+    ((u64)(wms) | (u64)(wmt) << 2 | (u64)(minu) << 4 | (u64)(maxu) << 14 | (u64)(minv) << 24 | (u64)(maxv) << 34)
+#define SCE_GS_SET_FRAME(fbp, fbw, psm, fbmsk) ((u64)(fbp) | (u64)(fbw) << 16 | (u64)(psm) << 24 | (u64)(fbmsk) << 32)
+#define SCE_GS_SET_ZBUF(zbp, psm, zmsk) ((u64)(zbp) | (u64)(psm) << 24 | (u64)(zmsk) << 32)
+
+/* the numbers of the registers of the GS, as they stand in a packet */
 enum {
+    SCE_GS_PRIM = 0x00,
+    SCE_GS_RGBAQ = 0x01,
+    SCE_GS_ST = 0x02,
+    SCE_GS_UV = 0x03,
+    SCE_GS_XYZF2 = 0x04,
+    SCE_GS_XYZ2 = 0x05,
+    SCE_GS_TEX0_1 = 0x06,
+    SCE_GS_TEX0_2 = 0x07,
+    SCE_GS_CLAMP_1 = 0x08,
+    SCE_GS_CLAMP_2 = 0x09,
+    SCE_GS_XYZF3 = 0x0C,
+    SCE_GS_XYZ3 = 0x0D,
+    SCE_GS_TEX1_1 = 0x14,
+    SCE_GS_TEX1_2 = 0x15,
+    SCE_GS_XYOFFSET_1 = 0x18,
+    SCE_GS_XYOFFSET_2 = 0x19,
     SCE_GS_TEXFLUSH = 0x3F,
+    SCE_GS_SCISSOR_1 = 0x40,
+    SCE_GS_SCISSOR_2 = 0x41,
+    SCE_GS_ALPHA_1 = 0x42,
+    SCE_GS_ALPHA_2 = 0x43,
+    SCE_GS_TEST_1 = 0x47,
+    SCE_GS_TEST_2 = 0x48,
+    SCE_GS_FRAME_1 = 0x4C,
+    SCE_GS_FRAME_2 = 0x4D,
+    SCE_GS_ZBUF_1 = 0x4E,
+    SCE_GS_ZBUF_2 = 0x4F,
     SCE_GS_BITBLTBUF = 0x50,
     SCE_GS_TRXPOS = 0x51,
     SCE_GS_TRXREG = 0x52,
     SCE_GS_TRXDIR = 0x53
+};
+
+/* what is drawn (PRIM) */
+enum {
+    SCE_GS_PRIM_POINT = 0,
+    SCE_GS_PRIM_LINE = 1,
+    SCE_GS_PRIM_LINESTRIP = 2,
+    SCE_GS_PRIM_TRI = 3,
+    SCE_GS_PRIM_TRISTRIP = 4,
+    SCE_GS_PRIM_TRIFAN = 5,
+    SCE_GS_PRIM_SPRITE = 6,
+    SCE_GS_PRIM_IIP = 1 << 3,
+    SCE_GS_PRIM_TME = 1 << 4,
+    SCE_GS_PRIM_FGE = 1 << 5,
+    SCE_GS_PRIM_ABE = 1 << 6
+};
+
+/* the first half of a GIF tag; its second half are the registers, four bits for each */
+#define SCE_GIF_SET_TAG(nloop, eop, pre, prim, flg, nreg) \
+    ((u64)(nloop) | (u64)(eop) << 15 | (u64)(pre) << 46 | (u64)(prim) << 47 | (u64)(flg) << 58 | (u64)(nreg) << 60)
+
+enum {
+    SCE_GIF_PACKED = 0,
+    SCE_GIF_PACKED_AD = 0x0E /* a value and the number of its register */
 };
 
 extern "C" {

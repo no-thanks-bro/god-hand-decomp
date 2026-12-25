@@ -1,0 +1,58 @@
+/* The packets for the drawing hardware: how one begins, and the registers that follow. */
+#ifndef PACKET_H
+#define PACKET_H
+
+#include "libgraph.h"
+#include "types.h"
+
+/* the first word of a DMA tag: its kind and the number of quadwords behind it */
+enum {
+    DMA_TAG_CNT = 0x10000000, /* what follows, then the next tag stands behind it */
+    DMA_TAG_REF = 0x30000000, /* data from another place, the next tag stands behind this one */
+    DMA_TAG_RET = 0x60000000,
+    DMA_TAG_END = 0x70000000
+};
+
+/* commands for VIF1, in the two last words of a DMA tag */
+enum {
+    VIF1_NOP = 0,
+    VIF1_FLUSH = 0x11000000,
+    VIF1_DIRECT = 0x50000000 /* + the number of quadwords that go to the GIF */
+};
+
+/* a register of the GS in a packet */
+struct PACKET_REG {
+    union {
+        u64 data;
+        struct { /* SCE_GS_ST */
+            f32 s;
+            f32 t;
+        };
+    };
+    u64 addr;
+
+    void set(u64 value, u64 no) {
+        data = value;
+        addr = no;
+    }
+};
+
+/* The start of a packet: qwc quadwords go straight to the GIF, the first of them is the tag in here. */
+struct PACKET_HEAD {
+    u64 dma;     /* 0x00 */
+    u32 vif[2];  /* 0x08 */
+    u64 gif;     /* 0x10 */
+    u64 gifRegs; /* 0x18 */
+
+    void setDma(u32 qwc) {
+        dma = DMA_TAG_CNT | qwc;
+        vif[0] = VIF1_FLUSH;
+        vif[1] = VIF1_DIRECT | qwc;
+    }
+    void setGif(u64 tag, u64 regs) {
+        gif = tag;
+        gifRegs = regs;
+    }
+};
+
+#endif

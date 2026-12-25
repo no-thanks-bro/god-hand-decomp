@@ -1,2 +1,4 @@
 image,addr,name,from
+main,0x2a4f30,allocPacket__5cFontUi,ours
+main,0x2a52e8,setColor__5cFontUi,ours
 main,0x2a7280,free__t8cManager1Z14cCollisionUnit,ours

@@ -1,6 +1,7 @@
 #ifndef COBJBASE_H
 #define COBJBASE_H
 
+#include "packet.h"
 #include "types.h"
 #include "IK.h"
 #include "cObj.h"
@@ -11,7 +12,27 @@ struct _COBJBASE_SHADOWDATA;
 
 /* the packets of a shadow; an object has two, one for each of the two pictures */
 struct GP_KAGE_WORK {
-    u8 field_0x000[0x750]; /* 0x000 */
+    enum {
+        QUAD_NUM = 12
+    };
+    struct VTX {
+        PACKET_REG st;
+        PACKET_REG xyz;
+    };
+    struct QUAD {
+        PACKET_REG rgbaq;
+        VTX vtx[4];
+    };
+
+    PACKET_HEAD head;    /* 0x000 */
+    PACKET_REG alpha;    /* 0x020 */
+    PACKET_REG test;     /* 0x030 */
+    PACKET_REG clamp;    /* 0x040 */
+    PACKET_REG zbuf;     /* 0x050 the shadow does not change the depth */
+    PACKET_REG tex0;     /* 0x060 */
+    PACKET_REG tex1;     /* 0x070 */
+    QUAD quad[QUAD_NUM]; /* 0x080 */
+    PACKET_REG zbufEnd;  /* 0x740 */
 };
 
 /* the shadow of a man: which parts throw it */
