@@ -26,6 +26,10 @@ struct SemaParam {
     unsigned int option; /* 0x14 */
 };
 
+enum {
+    WRITEBACK_DCACHE = 0
+};
+
 extern "C" {
 
 int CreateThread(ThreadParam *param);
@@ -40,6 +44,9 @@ int WakeupThread(int thread);
 int CreateSema(SemaParam *param);
 int SignalSema(int sema);
 int WaitSema(int sema);
+
+void FlushCache(int operation);
+void iFlushCache(int operation);
 
 }
 

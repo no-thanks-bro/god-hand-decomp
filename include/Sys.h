@@ -2,6 +2,7 @@
 #ifndef SYS_H
 #define SYS_H
 
+#include "pad.h"
 #include "types.h"
 #include "vec.h"
 #include "bit.h"
@@ -11,6 +12,8 @@
 class cSys {
 public:
     enum {
+        FLAG584_NO_SCENE = 0x2000000,   /* the lists of the scene are not drawn */
+        FLAG584_INTERRUPT = 0x20000000, /* GUESS: runs inside an interrupt */
         FLAG58C_HOST_DLL = 0x400,  /* m_Flag58c[1]: the modules come from the PC of the developer */
         FLAG594_NO_ALLOC = 0x80000 /* m_Flag58c[2]: no heap gives out memory */
     };
@@ -18,6 +21,19 @@ public:
     enum {
         FLAG5E4_SAVE_LOAD = 62, /* a screen for saving or loading is asked for or open */
         FLAG5E4_MC_TASK = 63    /* the task of the memory card runs */
+    };
+
+    enum {
+        STOP_KEY_EVENT = 4,      /* number of a bit of m_StopFlag: only the buttons of the system count */
+        STOP_REPLAY = 5,         /* number of a bit: a record is played in place of the controller */
+        STOP_KEY = 25,           /* number of a bit: the same as STOP_KEY_EVENT, but not while a record is played */
+
+        /* for bitCkTop(), which counts from the highest bit */
+        NOSTOP_VIB = 5,       /* m_StopFlag: the vibrations wait */
+        NOSTOP_KEY = 6,       /* m_StopFlag: STOP_KEY */
+        NO584_INTERRUPT = 2,  /* m_Flag584: FLAG584_INTERRUPT */
+        NO58C_NO_VIB = 4,     /* m_Flag58c: no vibration */
+        NO594_KEY_TYPE_2 = 20 /* m_Flag58c[2]: the second arrangement of the buttons, whatever m_Language says */
     };
 
     /* m_Language */
@@ -31,19 +47,26 @@ public:
         LANGUAGE_SP = 6
     };
 
-    unsigned char m_Unknown[0x90];    /* 0x000 */
-    u8 field_0x90;                    /* 0x090 GUESS: a menu for the developers is open */
-    unsigned char m_Unknown91[7];     /* 0x091 */
-    u32 m_PadRepeat;                  /* 0x098 GUESS: the buttons, again and again while they are held */
-    unsigned char m_Unknown9C[0x184]; /* 0x09C */
+    bool isType578() const { return m_Unknown578 == 1; }
+
+    PAD_INFO m_Pad[2];                /* 0x000 the two controllers */
+    unsigned char m_UnknownF8[0x80];  /* 0x0F8 */
+    KEY_INFO m_Key;                   /* 0x178 what the player does, with the buttons in the order that the options give them */
+    u8 m_Unknown208[0x8];             /* 0x208 */
+    int m_FrameNo;                    /* 0x210 */
+    u8 m_Unknown214[0xC];             /* 0x214 */
     sceGsDBuffDc m_DBuff;             /* 0x220 */
     unsigned char m_Unknown550[0x4];  /* 0x550 */
     u32 *m_pTex;                      /* 0x554 GUESS: textures that are always there; [2] is the offset of the one for the parts of the screen */
     unsigned char m_Unknown558[0xC];  /* 0x558 */
     int m_Unknown564;                 /* 0x564 classFADE::start shifts the number of frames to the left by it */
-    unsigned char m_Unknown568[0x4];  /* 0x568 */
-    int m_Language;                   /* 0x56C */
-    unsigned char m_Unknown570[0x14]; /* 0x570 */
+    u8 m_Unknown568;                  /* 0x568 */
+    u8 m_FrameRate;                   /* 0x569 GUESS: 1: 60 frames in a second, else 30 */
+    u8 m_Unknown56a[0x2];             /* 0x56A */
+    int m_Language;                   /* 0x56C LANGUAGE_..., also the arrangement of the buttons: the first one for LANGUAGE_JP */
+    u8 m_Unknown570[0x8];             /* 0x570 */
+    int m_Unknown578;                 /* 0x578 */
+    u8 m_Unknown57c[0x8];             /* 0x57C */
     u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
     unsigned int m_Unknown588;        /* 0x588 */
     /* 0x58C asked for by the number of the bit: 0x35 in r104 and r806, 0x4B: r104 calls cE3::setEnding after its first scene */

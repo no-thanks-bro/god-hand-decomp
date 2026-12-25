@@ -65,6 +65,7 @@ struct sceGsDBuffDc {
 
 extern "C" {
 int sceGsSyncV(int mode);
+int sceGsSyncPath(int mode, unsigned short timeout);
 }
 
 #endif

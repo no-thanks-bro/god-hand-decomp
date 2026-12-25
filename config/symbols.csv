@@ -2381,6 +2381,7 @@ main,0x3afae0,ExitDeleteThread,ours
 main,0x3afb30,ChangeThreadPriority,ours
 main,0x3afbc0,SleepThread,ours
 main,0x3afbd0,WakeupThread,ours
+main,0x3aff50,iFlushCache,ours
 main,0x3b0130,VSync,library
 main,0x3b01c0,VSync2,library
 main,0x3b0268,write,library

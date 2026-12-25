@@ -2,12 +2,8 @@
 #ifndef GP_H
 #define GP_H
 
+#include "cOtManager.h"
 #include "types.h"
-
-/* The ordering table that a packet goes into. The values have no names yet. */
-enum eOtType {
-    OT_TYPE_7 = 7
-};
 
 /* What differs from the usual settings of a polygon; m_Flag tells which members count. */
 class GP_INFO {

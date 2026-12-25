@@ -46,7 +46,7 @@ void cE3::menu() {
     if (!bitCk(Sys.m_Flag58c, 75)) {
         return;
     }
-    if (!Sys.field_0x90) {
+    if (!Sys.m_Pad[1].m_Connected) {
         return;
     }
     if (m_TimeLimit > 0) {
@@ -54,10 +54,10 @@ void cE3::menu() {
     } else {
         printf(10, 16, 50, 50, 0, 0, "TIME LIMIT = unlimited");
     }
-    if (Sys.m_PadRepeat & 0x2000) {
+    if (Sys.m_Pad[1].m_Onon & PAD_RIGHT) {
         m_TimeLimit++;
     }
-    if (Sys.m_PadRepeat & 0x8000) {
+    if (Sys.m_Pad[1].m_Onon & PAD_LEFT) {
         m_TimeLimit--;
     }
     m_TimeLimit = m_TimeLimit < 0 ? 0 : m_TimeLimit > 120 ? 120 : m_TimeLimit;

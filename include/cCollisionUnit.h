@@ -7,12 +7,12 @@
 
 #include "types.h"
 #include "cManager.h"
+#include "libvu0.h"
 #include "memory.h"
 #include "objId.h"
 #include "vec.h"
 
 f32 capVu0LengthSq(const f32 *v);
-extern "C" void sceVu0ApplyMatrix(f32 *dst, const f32 (*mtx)[4], const f32 *src);
 
 /* a giver and a taker for each DMG_KIND */
 enum eCollisionLayer {

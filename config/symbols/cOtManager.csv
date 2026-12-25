@@ -1,0 +1,10 @@
+image,addr,name,from
+main,0x31a0e8,init__10cOtManager,ours
+main,0x31a300,setOt__10cOtManageriP3cOt,ours
+main,0x31a320,clearOt__10cOtManageri,ours
+main,0x31a338,reset__10cOtManager,ours
+main,0x31a538,send__10cOtManager,ours
+main,0x31a600,add__10cOtManager7eOtTypeUiPv,ours
+main,0x31a650,add__10cOtManager7eOtTypeUiPvT3,ours
+main,0x31a6b0,getNo__10cOtManagerRC4cVec,ours
+main,0x754c80,OtManager,ours
