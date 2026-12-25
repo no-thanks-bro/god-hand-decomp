@@ -1,0 +1,112 @@
+#include <new>
+
+#include "cEmWrap.h"
+#include "cObj.h"
+#include "cPlBase.h"
+#include "cRoomSave.h"
+#include "cScenario.h"
+#include "cSceAtManager.h"
+#include "cScrArray.h"
+#include "cSnd.h"
+#include "include_asm.h"
+#include "rnd.h"
+#include "types.h"
+#include "vec.h"
+
+/* The enemies come in groups: the number of the dead ones is kept in the save of the room.
+   After two the next two go to the player, after four three more come through a door. */
+class cR402 {
+public:
+    static void checkEmSetG1();
+    static void checkEmSetG0();
+    int chekcEmNum(); /* the enemies that live */
+    static void ctrlEmSet();
+
+    int m_EmNum; /* 0x0 how many there were at the beginning */
+};
+
+/* numbers for g_RoomSave.getFree */
+enum {
+    FREE_DEAD_NUM = 0
+};
+
+static cR402 *pRoom;
+inline cR402 *&Room() { return pRoom; }
+
+static void taskMess();
+
+void R402Init() {
+    Room() = new cR402;
+    Sce()->taskExec(cR402::ctrlEmSet, -1);
+    Sce()->taskExec(cR402::checkEmSetG0, -1);
+    Sce()->taskExec(cR402::checkEmSetG1, -1);
+    cObj *scr = scrArray.SearchScroll("Z_Evcap0");
+    if (scr) {
+        scr->field_0x2b5 = -4;
+    }
+    g_SceAt.AtDataSet_exec(1, -1, (void *)taskMess, 0, AREA_TRG_NONE);
+}
+
+void R402Move() {
+}
+
+static void taskMess() {
+    Sce()->execUpCut(0x1000, 0, false, 0, 1);
+    Sce()->exit();
+}
+
+void cR402::checkEmSetG1() {
+    while (g_RoomSave.getFree(FREE_DEAD_NUM) < 2) {
+        Sce()->sleep(1);
+    }
+    cEmWrap em0(4);
+    cEmWrap em1(5);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    Sce()->exit();
+}
+
+void cR402::checkEmSetG0() {
+    while (g_RoomSave.getFree(FREE_DEAD_NUM) < 4 || Sce()->isEventStartOk() != 1) {
+        Sce()->sleep(1);
+    }
+    Sce()->startSoftEvent(SOFT_EVENT_0);
+    Sce()->setCam("A00");
+    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    cEmWrap em0(6);
+    cEmWrap em1(7);
+    cEmWrap em2(8);
+    em0.setSuspend(false);
+    em1.setSuspend(false);
+    em2.setSuspend(false);
+    em0.setAlphaMode(false);
+    em1.setAlphaMode(false);
+    em2.setAlphaMode(false);
+    Sce()->sleep(10);
+    cVec pos;
+    g_SceAt.getCenterPos(0, pos);
+    Sce()->sleep((irand() & 7) + 2);
+    em0.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
+    Sce()->sleep((irand() & 7) + 2);
+    em1.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
+    Sce()->sleep((irand() & 7) + 2);
+    em2.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
+    Sce()->sleep(10);
+    Sce()->waitCam();
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    Sce()->endSoftEvent();
+    Sce()->exit();
+}
+
+INCLUDE_ASM(chekcEmNum__5cR402);
+
+void cR402::ctrlEmSet() {
+    Sce()->sleep(1);
+    Room()->m_EmNum = Room()->chekcEmNum() + g_RoomSave.getFree(FREE_DEAD_NUM);
+    while (1) {
+        g_RoomSave.getFree(FREE_DEAD_NUM) = Room()->m_EmNum - Room()->chekcEmNum();
+        Sce()->sleep(1);
+    }
+}

@@ -47,7 +47,7 @@ public:
     void endSoftEvent();
     int isEventStartOk();
     void waitEventStartOk();
-    void setCam(const char *name);
+    int setCam(const char *name);
     void resetCam();
     int isCamEnd();
     void waitCam();

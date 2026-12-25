@@ -77,7 +77,7 @@ struct ROOM_SAVE {
     u8 m_EmNum;        /* 0x0008 */
     EM_SAVE m_Em[64];  /* 0x000C */
     OM_SAVE m_Om[256]; /* 0x0610 */
-    u32 m_Free[16];    /* 0x1610 each room has its own */
+    int m_Free[16];    /* 0x1610 each room has its own */
 };
 
 class cRoomSave {
@@ -94,7 +94,7 @@ public:
     EM_SAVE *searchEm(u32 no); /* 0: none has this number, or it is 0xFF */
     int setEmDeadFlag(u32 no);
     int clearEmDeadFlag(u32 no);
-    u32 &getFree(u32 no); /* 16 and more: m_Free of m_Local */
+    int &getFree(u32 no); /* 16 and more: m_Free of m_Local */
 
     ROOM_SAVE *m_pSave; /* 0x0000 that of this room */
     ROOM_SAVE m_Local;  /* 0x0008 for a room that is not remembered */

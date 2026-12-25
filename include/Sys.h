@@ -66,7 +66,8 @@ public:
     u8 m_FrameRate;                   /* 0x569 GUESS: 1: 60 frames in a second, else 30 */
     u8 m_Unknown56a[0x2];             /* 0x56A */
     int m_Language;                   /* 0x56C LANGUAGE_..., also the arrangement of the buttons: the first one for LANGUAGE_JP */
-    u8 m_Unknown570[0x8];             /* 0x570 */
+    u8 m_Unknown570[0x4];             /* 0x570 */
+    f32 m_SpeedRate;                  /* 0x574 GUESS: how fast the game runs, 1: as usual; 0.1 after the battle of r406 */
     int m_Unknown578;                 /* 0x578 */
     u8 m_Unknown57c[0x8];             /* 0x57C */
     u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */

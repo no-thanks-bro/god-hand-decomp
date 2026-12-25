@@ -67,7 +67,7 @@ void cE3::setEnding(bool fade) {
     bitOn(Sys.m_StopFlag[0], 22);
     bitOn(Sys.m_StopFlag[0], 20);
     bitOn(Sys.m_Flag584, 3);
-    Getplayer()->field_0x54c = 100.0f;
+    Getplayer()->m_MutekiTime = 100.0f;
     m_Fade = fade;
     m_Mode = MODE_ENDING;
 }

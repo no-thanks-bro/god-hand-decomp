@@ -1,0 +1,114 @@
+#include <new>
+
+#include "bit.h"
+#include "cCockpit.h"
+#include "cEmSetParam.h"
+#include "cEmWrap.h"
+#include "cPlBase.h"
+#include "cRoomSave.h"
+#include "cSaveManager.h"
+#include "cScenario.h"
+#include "cSceAtManager.h"
+#include "cSnd.h"
+#include "include_asm.h"
+#include "setScrollFlagScrollLayer.h"
+#include "Sys.h"
+#include "types.h"
+#include "vec.h"
+
+/* a battle; when it is won, a message stands where the leader died and the door opens */
+class cR803 {
+public:
+    int getEmNum();
+    static void checkBattle();
+
+    cSceAtUnit m_Mess; /* 0x00 */
+};
+
+enum {
+    ROOM_FLAG_CLEAR = 0x80000000,  /* the battle has begun: it is not fought again */
+    ROOM_FLAG_OPENING = 0x40000000 /* the enemies were shown */
+};
+
+/* number of a bit of Sys.m_Flag5ec */
+enum {
+    NO5EC_LEADER_COMES = 31 /* one of the two others is dead: the leader goes to the player */
+};
+
+static cR803 *pRoom;
+inline cR803 *&Room() { return pRoom; }
+
+void R803Init() {
+    Room() = new cR803;
+    if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CLEAR)) {
+        Sce()->taskExec(cR803::checkBattle, -1);
+    }
+}
+
+void R803Move() {
+}
+
+void cR803::checkBattle() {
+    Snd.SetBgmState(BGM_STATE_1);
+    cEmWrap boss(0);
+    cEmWrap em1(1);
+    cEmWrap em2(2);
+    if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
+        g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
+        Sce()->startSoftEvent(SOFT_EVENT_0);
+        g_EmSet.setEm(boss.m_No);
+        boss.setSuspend(false);
+        g_EmSet.setEm(em1.m_No);
+        em1.setSuspend(false);
+        g_EmSet.setEm(em2.m_No);
+        em2.setSuspend(false);
+        Snd.SeCall(SE_BLK_2, 60, -1, -1, 0, 0);
+        Sce()->setCam("A00");
+        Sce()->waitCam();
+        Sce()->endSoftEvent();
+        g_EmSet.updateSetDataAppPattern(0, 1);
+        cVec pos;
+        pos = em1.getPos();
+        pos.x += 0.5f;
+        g_EmSet.updateSetDataPos(1, pos);
+        g_EmSet.updateSetDataAppPattern(1, 0);
+        pos = em1.getPos();
+        pos.x += 0.5f;
+        g_EmSet.updateSetDataPos(2, pos);
+        g_EmSet.updateSetDataAppPattern(2, 0);
+        SaveManager()->setCheckPoint(false, 0, 0);
+    }
+    em1.StartAction();
+    em2.StartAction();
+    g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
+    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+    getCockpit()->m_MiddleBoss.roomInit();
+    while (1) {
+        if (!bitCk(&Sys.m_Flag5ec, NO5EC_LEADER_COMES) && (em1.isDead() == 1 || em2.isDead() == 1)) {
+            bitOn(Sys.m_Flag5ec, NO5EC_LEADER_COMES);
+            boss.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+        }
+        if (!Room()->getEmNum()) {
+            break;
+        }
+        Sce()->sleep(1);
+    }
+    Snd.SetBgmState(BGM_STATE_0);
+    cVec pos = boss.getPos();
+    Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
+    Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+    Room()->m_Mess.m_Mess.m_MessNo = 0x1000;
+    g_SceAt.addUnitData(&Room()->m_Mess, SCE_PRIORITY_1, 0, -1);
+    Sce()->sleep(30);
+    f32 alpha = 1.0f;
+    do {
+        alpha -= 0.02f;
+        setAlphaScrollLayer(3, alpha);
+        Sce()->sleep(1);
+    } while (alpha > 0.1f);
+    displayScrollLayer(3, false);
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
+    Sce()->exit();
+}
+
+INCLUDE_ASM(getEmNum__5cR803);

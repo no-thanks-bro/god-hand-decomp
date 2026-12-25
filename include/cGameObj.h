@@ -60,7 +60,7 @@ public:
     u64 m_ScrName;        /* 0x540: eight characters, the name of its part of the scenery in g_CollScr; 0 = none */
     s16 m_HpMax;          /* 0x548 */
     s16 m_Hp;             /* 0x54A */
-    f32 field_0x54c;      /* 0x54C */
+    f32 m_MutekiTime;     /* 0x54C cannot be hurt for that time */
     cVec field_0x550;     /* 0x550 */
     int m_DropItem;       /* 0x560: eObjId, 0xFFFF = none */
     int field_0x564;      /* 0x564 */

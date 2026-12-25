@@ -91,3 +91,12 @@ r04e, r400, r023, r202, r401, r704 match complete with stand-ins; r801 lacks one
 - `cMovie`: `int Start(int, bool)`, `GetStatus(u32)`, `Stop(u32)`, object `Movie`. `g_HeatSys`: first member `f32`, `SetHeatGage(f32)`. `g_DataManager.loadWait(eObjId, cHeap &, bool)` with `RoomHeap`; `g_CollScr.SetLayerCollEnable(u8, bool)`;
   `g_CasinoWork`: flags at 0; `CoreSave.addGodItem(u8)`, `addKillEmNum()`, `translateSaveItem(u16, u16, const cMatrix &)`; `ZeroMat`.
 - `R043Init` is one function to 0x1e4 in `config/functions.csv` now (also the `Init` of r402, r405, r407, r409, r503): the draft of it can be compared.
+
+## The small rooms (r402, r406, r407, r803, r804, r805)
+
+- r803 to r805 and r402: all functions but the count of the living enemies (`getEmNum`, `chekcEmNum`). r406 and r407: all functions, `INCLUDE_DATA` because of `lexicographical_compare`.
+- r803, r804, r805 have the same battle: the class holds one `cSceAtUnit` (0x9C), a message (0x1000) put where the leader died; the layer 3 fades out; the door `getJumpPointAt(1)` opens.
+- `cOmSub.h` (doors, shutters, sinking floors; 0x160 bytes, inline constructor), `cScrArray.h` (`scrArray.SearchScroll("name")`), `cGame.h` (`Game`) are there. `classflow.py` gives `cOmSub` 0x170: r105 has a member behind it.
+- `cScenario::setCam` returns `int`: the register of the next `sleep` shows it (r805). `cRoomSave::getFree` returns `int &` (r402 compares with a sign).
+- A block of flags of `Sys` in one place (r406): the base register is the word that the source touches first, here `m_Flag5e4` before `m_StopFlag`.
+- Next: r303, r203, r500, r800, r506, r007, r302, r503, r408 (not begun).

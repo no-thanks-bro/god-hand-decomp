@@ -26,6 +26,7 @@ enum eAreaTrgType {
 
 enum eActType {
     ACT_TYPE_0,
+    ACT_TYPE_2 = 2,
     ACT_TYPE_14 = 14
 };
 

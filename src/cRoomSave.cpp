@@ -188,7 +188,7 @@ int cRoomSave::clearEmDeadFlag(u32 no) {
     return 0;
 }
 
-u32 &cRoomSave::getFree(u32 no) {
+int &cRoomSave::getFree(u32 no) {
     if (no >= 16) {
         return m_Local.m_Free[no];
     }
