@@ -1,10 +1,11 @@
 # State
 
-**Where we are: 0.207% (25 December 2026): foundation done, first files and rooms; 37 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
+**Where we are: 0.327% (25 December 2026): foundation done, first files and rooms; 72 functions in C++, about 110 more match and wait in `process/parked/` for shared headers.** 6,355 distinct game functions, 2,540,420 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P3, F9c, F7d, F6d, H1b, S2, S1, P2c, H2c, R1, A1, R2 run in lanes 1 to 12. Next: P1b (28 finished functions wait for `cOmBase.h`), the parts S3 to S15 (files of main without vector code), more rooms.
+1. Lanes: 1 P3b, 2 F9d, 3 F7d, 4 F6e, 5 P1b, 6 S2, 7 S1, 8 P2c, 9 F9e, 10 F6f, 11 S3, 12 S7. Next: H2d, S5, S6, S4, R6, P2d, F4d, S8 to S15, more rooms.
+   F9d first in importance: the padding in front of divisions keeps several hundred functions from matching.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -22,7 +23,7 @@
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
 - Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` for main, sound and modules; `classFADE` is `-O0` (`docs/compiler.md`).
-  Global pointers that the game reads again after a store: `inline T *&X() { return g_X; }`, used as `X()->`, with the unchanged compiler (9 of 16 samples; a changed copy with plain pointers 8; the other 7 miss with every form). Best supported, not proven; F9c goes on.
+  Global pointers that the game reads again after a store: `inline T *&X() { return g_X; }`, used as `X()->`, with the unchanged compiler (9 of 16 samples; a changed copy with plain pointers 8; the other 7 miss with every form). Best supported, not proven: plain numbers show the same (`docs/compiler.md`); F9e makes the decisive test.
 
 - The game uses the C++ library of GCC 2.95 (`std::string`, `std::vector`: sound test menu, 41 rooms); no compiler package has its headers. They are in the public GCC 2.95.3 release (ftp.gnu.org); the download waits for the user's yes.
   If allowed: out of git like the compilers, fetched by `tools/get_compilers.sh`.
@@ -40,8 +41,9 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed, on the strict terms of `CLAUDE.md` §4; not in use |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4; none so far. One case is open: the vector operations of `cVec` (about 850 functions of main; `process/leads/asm_vec.md`), under review in part A1 |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the six operations of `include/vu0.h` (review: `process/leads/asm_vec_review.md`). Not allowed yet: the copy of a matrix |
 
 ## Progress log (one line per checkpoint)
 
 - 2026-12-25: set up; 82 of 82 files identical from assembly.
+- 2026-12-25: 0.327%, 72 functions; vector operations decided (six small helpers, reviewed); first headers of the class chain; near-copies land by themselves.
