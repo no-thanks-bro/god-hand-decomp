@@ -37,3 +37,6 @@ product of two matrices (9 places: 0x133bc8, ...). The functions `capVu0...` fro
 - There is no place of `a + b` or `a * s` that writes to a new vector: it is a copy, then `+=` or `*=`.
 - x, y, z copied with `lwc1` / `swc1` and w = 1.0f: `cVec b(a.x, a.y, a.z)`. Tested on `cOl00` and `cOl01` against a copy constructor of that form: the same code.
 - A constructor with `sqc2 $vf0` at offsets of the object: members of type `cVec`.
+- **`operator-` and `volatile`**: the result of `a - b` is set to {0, 0, 0, 1} directly in front of the two `lqc2`, behind the addresses of all operands, in most of its places (0x135348, 0x2ec398, 0x1c3fc0, `setPad` 0x31b560).
+  `vu0InitVector` with `volatile` gives it in front of the addresses. Without `volatile` in this one helper `setPad` matches with the present `operator-` and no other change; `cCamera`, `cDamageUnit`, `cOmScrfix`, `cRoomSave`, r104, r401, r703, r806 stay equal,
+  but `__7cOmBase` and the constructors of `cOl00` to `cOl03` need it (members set one after the other). To decide: a form of the helper that gives both, or a second one for `operator-`.

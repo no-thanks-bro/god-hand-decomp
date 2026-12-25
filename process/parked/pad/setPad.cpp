@@ -1,5 +1,8 @@
-/* setPad, 98%: only `cVec dir = target - pos` differs: the game makes the address of the result (sp+0x50) before those of target and pos,
-   and sets it to {0, 0, 0, 1} after all three. Next: another form of operator- in vec.h (outside of the class, or by -=) */
+/* setPad, 98%: complete; it matches as it stands (361 of 361) when the asm of vu0InitVector() in vu0.h is not `volatile`.
+   Only `cVec dir = target - pos` differs: the game takes the addresses of the result, target and pos first and sets the result to {0, 0, 0, 1} after them.
+   Without `volatile` everywhere the constructors of cOmBase and cOl00 to cOl03 do not match any more, so it can only hold for the result of operator-.
+   With `volatile` 60 forms of operator- were tried (constructor of two vectors, sub() as a member, references); none gives it.
+   The capVu0Atan2() and Adjust_theta() need a declaration */
 void classPAD_WORK::setPad(PAD_INFO *pad, int port) {
     PAD_DATA none;
     memset(&none, 0, sizeof(none));

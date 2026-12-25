@@ -10,6 +10,11 @@
 
 f32 Diff_theta(f32 to, f32 from); /* GUESS: the name; to - from, between -PI and PI */
 
+/* GUESS: the names. A record that is played in place of the first controller */
+static int ReplayNo;
+static int ReplayNum;
+static u8 (*ReplayData)[32];
+
 /* GUESS: the names. Set by move() after the arrangement of the buttons */
 u64 KeyMask0 = 0;
 u64 KeyMask1 = 0;
@@ -78,7 +83,238 @@ void classPAD_WORK::init() {
     }
 }
 
-INCLUDE_ASM(move__13classPAD_WORK);
+void classPAD_WORK::move() {
+    int id;
+    if (Sys.m_Language == cSys::LANGUAGE_JP) {
+        KeyMask0 = 1UL << 35;
+        KeyMask1 = 1UL << 33;
+        KeyMask2 = 1UL << 32;
+    } else {
+        KeyMask0 = 0x40;
+        KeyMask1 = 0x10;
+        KeyMask2 = 0x10;
+    }
+    cSys *sys = &Sys;
+    m_State[0] = scePadGetState(0, 0);
+    if (m_State[0] == scePadStateStable || m_State[0] == scePadStateFindCTP1) {
+        if (m_Setup.m_Flag & PAD_SETUP::FLAG_READY) {
+            if (m_Setup.m_Id != scePadInfoMode(0, 0, InfoModeCurID, 0)) {
+                m_Setup.m_Flag = 0;
+                m_Setup.m_Step = 0;
+            }
+            scePadRead(0, 0, m_Data.m_Byte);
+        } else {
+            switch (m_Setup.m_Step) {
+            case 0:
+                id = scePadInfoMode(0, 0, InfoModeCurID, 0);
+                if (id == PAD_SETUP::ID_DIGITAL || id == PAD_SETUP::ID_ANALOG) {
+                    m_Setup.m_Step = 1;
+                    m_Setup.m_Flag |= PAD_SETUP::FLAG_FOUND;
+                    if (id == PAD_SETUP::ID_ANALOG) {
+                        m_Setup.m_Flag |= PAD_SETUP::FLAG_ANALOG;
+                    }
+                }
+                break;
+            case 1:
+                if (scePadInfoMode(0, 0, InfoModeCurExID, 0) == 2) {
+                    m_Setup.m_Flag |= PAD_SETUP::FLAG_MODE;
+                }
+                m_Setup.m_Step = 2;
+                break;
+            case 2:
+                if (scePadSetMainMode(0, 0, 1, 3) == 1) {
+                    m_Setup.m_Step = 3;
+                }
+                break;
+            case 3:
+                switch (scePadGetReqState(0, 0)) {
+                case scePadReqStateFaild:
+                    m_Setup.m_Step = 2;
+                    break;
+                case scePadReqStateComplete:
+                    m_Setup.m_Step = 4;
+                    m_Setup.m_Flag |= PAD_SETUP::FLAG_MODE_SET;
+                    break;
+                }
+                break;
+            case 4:
+                if (scePadSetActAlign(0, 0, m_Setup.m_Align)) {
+                    m_Setup.m_Step = 5;
+                }
+                break;
+            case 5:
+                switch (scePadGetReqState(0, 0)) {
+                case scePadReqStateFaild:
+                    m_Setup.m_Step = 4;
+                    break;
+                case scePadReqStateComplete:
+                    m_Setup.m_Step = 6;
+                    m_Setup.m_Flag |= PAD_SETUP::FLAG_ALIGN;
+                    break;
+                }
+                break;
+            case 6:
+                if (scePadInfoMode(0, 0, InfoModeCurID, 0) == PAD_SETUP::ID_ANALOG) {
+                    m_Setup.m_Flag |= PAD_SETUP::FLAG_ANALOG;
+                }
+                m_Setup.m_Step = 7;
+                break;
+            case 7:
+                if (scePadInfoPressMode(0, 0)) {
+                    if (scePadEnterPressMode(0, 0)) {
+                        m_Setup.m_Step = 8;
+                        m_Setup.m_Flag |= PAD_SETUP::FLAG_PRESS;
+                    }
+                } else {
+                    m_Setup.m_Step = 9;
+                }
+                break;
+            case 8:
+                switch (scePadGetReqState(0, 0)) {
+                case scePadReqStateFaild:
+                    m_Setup.m_Step = 7;
+                    break;
+                case scePadReqStateComplete:
+                    m_Setup.m_Step = 9;
+                    break;
+                }
+                break;
+            case 9:
+                m_Setup.m_Flag |= PAD_SETUP::FLAG_READY;
+                m_Setup.m_Id = scePadInfoMode(0, 0, InfoModeCurID, 0);
+                m_Setup.m_Step = 0;
+                break;
+            }
+            m_Data.m_Button = 0xFFFF;
+        }
+    } else {
+        m_Data.m_Button = 0xFFFF;
+        m_Data.m_Stick = 0x80808080;
+        if (m_State[0] == scePadStateDiscon) {
+            m_Setup.m_Flag = 0;
+            m_Setup.m_Step = 0;
+        }
+    }
+    if (!(m_Setup.m_Flag & PAD_SETUP::FLAG_ANALOG)) {
+        m_Data.m_Stick = 0x80808080;
+    }
+    m_Data.m_Button = ~m_Data.m_Button;
+    m_Data.m_Stick = ~m_Data.m_Stick;
+    setPad(&sys->m_Pad[0], 1);
+    setKey(&sys->m_Key, &sys->m_Pad[0]);
+    m_State[1] = scePadGetState(1, 0);
+    if (m_State[1] == scePadStateStable || m_State[1] == scePadStateFindCTP1) {
+        if (m_Setup2.m_Flag & PAD_SETUP::FLAG_READY) {
+            if (m_Setup2.m_Id != scePadInfoMode(1, 0, InfoModeCurID, 0)) {
+                m_Setup2.m_Flag = 0;
+                m_Setup2.m_Step = 0;
+            }
+            scePadRead(1, 0, m_Data2.m_Byte);
+        } else {
+            switch (m_Setup2.m_Step) {
+            case 0:
+                id = scePadInfoMode(1, 0, InfoModeCurID, 0);
+                if (id == PAD_SETUP::ID_DIGITAL || id == PAD_SETUP::ID_ANALOG) {
+                    m_Setup2.m_Step = 1;
+                    m_Setup2.m_Flag |= PAD_SETUP::FLAG_FOUND;
+                    if (id == PAD_SETUP::ID_ANALOG) {
+                        m_Setup2.m_Flag |= PAD_SETUP::FLAG_ANALOG;
+                    }
+                }
+                break;
+            case 1:
+                if (scePadInfoMode(1, 0, InfoModeCurExID, 0) == 2) {
+                    m_Setup2.m_Flag |= PAD_SETUP::FLAG_MODE;
+                }
+                m_Setup2.m_Step = 2;
+                break;
+            case 2:
+                if (scePadSetMainMode(1, 0, 1, 3) == 1) {
+                    m_Setup2.m_Step = 3;
+                }
+                break;
+            case 3:
+                switch (scePadGetReqState(1, 0)) {
+                case scePadReqStateFaild:
+                    m_Setup2.m_Step = 2;
+                    break;
+                case scePadReqStateComplete:
+                    m_Setup2.m_Step = 4;
+                    m_Setup2.m_Flag |= PAD_SETUP::FLAG_MODE_SET;
+                    break;
+                }
+                break;
+            case 4:
+                if (scePadSetActAlign(1, 0, m_Setup2.m_Align)) {
+                    m_Setup2.m_Step = 5;
+                }
+                break;
+            case 5:
+                switch (scePadGetReqState(1, 0)) {
+                case scePadReqStateFaild:
+                    m_Setup2.m_Step = 4;
+                    break;
+                case scePadReqStateComplete:
+                    m_Setup2.m_Step = 6;
+                    m_Setup2.m_Flag |= PAD_SETUP::FLAG_ALIGN;
+                    break;
+                }
+                break;
+            case 6:
+                if (scePadInfoMode(1, 0, InfoModeCurID, 0) == PAD_SETUP::ID_ANALOG) {
+                    m_Setup2.m_Flag |= PAD_SETUP::FLAG_ANALOG;
+                }
+                m_Setup2.m_Step = 7;
+                break;
+            case 7:
+                if (scePadInfoPressMode(1, 0)) {
+                    if (scePadEnterPressMode(1, 0)) {
+                        m_Setup2.m_Step = 8;
+                        m_Setup2.m_Flag |= PAD_SETUP::FLAG_PRESS;
+                    }
+                } else {
+                    m_Setup2.m_Step = 9;
+                }
+                break;
+            case 8:
+                switch (scePadGetReqState(1, 0)) {
+                case scePadReqStateFaild:
+                    m_Setup2.m_Step = 7;
+                    break;
+                case scePadReqStateComplete:
+                    m_Setup2.m_Step = 9;
+                    break;
+                }
+                break;
+            case 9:
+                m_Setup2.m_Flag |= PAD_SETUP::FLAG_READY;
+                m_Setup2.m_Id = scePadInfoMode(1, 0, InfoModeCurID, 0);
+                m_Setup2.m_Step = 0;
+                break;
+            }
+            m_Data2.m_Button = 0xFFFF;
+        }
+    } else {
+        m_Data2.m_Button = 0xFFFF;
+        m_Data2.m_Stick = 0x80808080;
+        if (m_State[1] == scePadStateDiscon) {
+            m_Setup2.m_Flag = 0;
+            m_Setup2.m_Step = 0;
+        }
+    }
+    if (!(m_Setup2.m_Flag & PAD_SETUP::FLAG_ANALOG)) {
+        m_Data2.m_Stick = 0x80808080;
+    }
+    scePadRead(1, 0, m_Data2.m_Byte);
+    m_Data2.m_Button = ~m_Data2.m_Button;
+    m_Data2.m_Stick = ~m_Data2.m_Stick;
+    if (bitCk(Sys.m_StopFlag, cSys::STOP_PAD2)) {
+        setPad(&sys->m_Pad[1], 0);
+    } else {
+        setPad(&sys->m_Pad[1], 0);
+    }
+    moveAct();
+}
 
 bool classPAD_WORK::isConnected(int port) {
     switch (port) {
@@ -111,7 +347,94 @@ void KeyStop() {
     g_ps2.stopKey(&Sys.m_Key);
 }
 
-INCLUDE_ASM(setKey__13classPAD_WORKP8KEY_INFOP8PAD_INFO);
+void classPAD_WORK::setKey(KEY_INFO *key, PAD_INFO *pad) {
+    key->m_Rep = 0;
+    key->m_Old = key->m_Now;
+    key->m_StickOld = key->m_Stick;
+    key->m_Now = 0;
+    key->m_Onon = 0;
+    key->m_Stick = 0;
+    u32 *table;
+    u64 bit = 1;
+    if (Sys.m_Language == cSys::LANGUAGE_JP) {
+        table = KeyTable[0];
+    } else {
+        table = KeyTable[1];
+    }
+    if (bitCkTop(&Sys.m_Flag58c[2], cSys::NO594_KEY_TYPE_2)) {
+        table = KeyTable[1];
+    }
+    for (u32 i = 0; i < 64; i++) {
+        if (pad->m_On & *table) {
+            key->m_Now |= bit;
+        }
+        if (pad->m_Rep & *table) {
+            key->m_Rep |= bit;
+        }
+        if (pad->m_Onon & *table) {
+            key->m_Onon |= bit;
+        }
+        table++;
+        bit <<= 1;
+    }
+    if (pad->m_Lx > 0) {
+        key->m_Stick |= STICK_L_RIGHT;
+    }
+    if (pad->m_Lx < 0) {
+        key->m_Stick |= STICK_L_LEFT;
+    }
+    if (pad->m_Ly > 0) {
+        key->m_Stick |= STICK_L_UP;
+    }
+    if (pad->m_Ly < 0) {
+        key->m_Stick |= STICK_L_DOWN;
+    }
+    if (pad->m_Rx > 0) {
+        key->m_Stick |= STICK_R_RIGHT;
+    }
+    if (pad->m_Rx < 0) {
+        key->m_Stick |= STICK_R_LEFT;
+    }
+    if (pad->m_Ry > 0) {
+        key->m_Stick |= STICK_R_UP;
+    }
+    if (pad->m_Ry < 0) {
+        key->m_Stick |= STICK_R_DOWN;
+    }
+    key->m_Push = (key->m_Now ^ key->m_Old) & key->m_Now;
+    key->m_Rel = (key->m_Now ^ key->m_Old) & key->m_Old;
+    key->m_StickPush = (key->m_Stick ^ key->m_StickOld) & key->m_Stick;
+    if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_KEY) && !flagTest(Sys.m_StopFlag[0], cSys::STOP_REPLAY)) {
+        stopKey(key);
+    } else if (flagTest(Sys.m_StopFlag[0], cSys::STOP_KEY_EVENT)) {
+        stopKeyEvent(key);
+    } else {
+        key->m_On = key->m_Now;
+        key->m_RawRx = pad->m_RawRx;
+        key->m_RawRy = pad->m_RawRy;
+        key->m_RawLx = pad->m_RawLx;
+        key->m_RawLy = pad->m_RawLy;
+        key->m_PressRight = pad->m_PressRight;
+        key->m_PressLeft = pad->m_PressLeft;
+        key->m_PressUp = pad->m_PressUp;
+        key->m_PressDown = pad->m_PressDown;
+        key->m_PressTriangle = pad->m_PressTriangle;
+        key->m_PressCircle = pad->m_PressCircle;
+        key->m_PressCross = pad->m_PressCross;
+        key->m_PressSquare = pad->m_PressSquare;
+        key->m_PressL1 = pad->m_PressL1;
+        key->m_PressR1 = pad->m_PressR1;
+        key->m_PressL2 = pad->m_PressL2;
+        key->m_PressR2 = pad->m_PressR2;
+        key->m_Lx = pad->m_Lx;
+        key->m_Ly = pad->m_Ly;
+        key->m_Rx = pad->m_Rx;
+        key->m_Ry = pad->m_Ry;
+        key->m_Angle = pad->m_Angle;
+        key->m_WorldAngle = pad->m_WorldAngle;
+        setTurn(key);
+    }
+}
 
 int classPAD_WORK::setTurn(KEY_INFO *key) {
     key->m_Turn = 0;
@@ -272,4 +595,14 @@ void classPAD_WORK::Pad_act_all_stop() {
     }
 }
 
-INCLUDE_ASM(replay__13classPAD_WORK);
+void classPAD_WORK::replay() {
+    if (flagTest(Sys.m_StopFlag[0], cSys::STOP_REPLAY)) {
+        for (int i = 0; i < 32; i++) {
+            m_Data.m_Byte[i] = ReplayData[ReplayNo][i];
+        }
+        ReplayNo++;
+        if (ReplayNo >= ReplayNum) {
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_REPLAY);
+        }
+    }
+}

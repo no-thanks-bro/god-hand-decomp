@@ -27,6 +27,7 @@ public:
     enum {
         STOP_KEY_EVENT = 4,      /* number of a bit of m_StopFlag: only the buttons of the system count */
         STOP_REPLAY = 5,         /* number of a bit: a record is played in place of the controller */
+        STOP_PAD2 = 24,          /* GUESS: number of a bit: the second controller gives nothing; now it never does */
         STOP_KEY = 25,           /* number of a bit: the same as STOP_KEY_EVENT, but not while a record is played */
 
         /* for bitCkTop(), which counts from the highest bit */

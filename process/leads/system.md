@@ -9,6 +9,7 @@
 - **Borders behind `objScroll`**: 0x31a088 and 0x31a0b8 (a bit on / off in the array of `objScroll` at 0x350, highest bit first) belong to `objScroll`. `cOtManager` (0x31a0e8, name is a guess; the drawing lists, `OtManager` 0x754c80, 0xB80 bytes) has no literals.
   `pad` (0x31a718 to 0x31be58) holds all of `classPAD_WORK` (`g_ps2`, 0x4C0 bytes; 0x5e8600 behind it belongs to `cPadVib`). `PathFinding` (0x31be58) begins with the "bad_alloc" at 0x450e70; its floats and "PFD2" follow.
 - `cOt` (one list, 0x80 bytes) and its four functions at 0x14fe08 to 0x14ff60 are declared in `cOtManager.h`.
-- `pad`: open are `move` (0x31a808, not begun: two times the same `switch` over `PAD_SETUP::m_Step`, for `m_Setup` and `m_Setup2`), `setKey`, `setPad`, `replay` (`process/parked/pad/`). The unused strings "ON   %08X", "PUSH", "REL", "ONON", "REP" are of a removed function that printed `PAD_INFO`.
+- `pad`: only `setPad` is open: it waits for the helper of `operator-` (`process/parked/pad/setPad.cpp`, `process/leads/asm_vec.md`). The unused strings "ON   %08X", "PUSH", "REL", "ONON", "REP" are of a removed function that printed `PAD_INFO`.
 - `Sys.h`: `m_Pad` (0x000), `m_Key` (0x178), `m_FrameNo` (0x210), `m_Language` (0x56C, decides the arrangement of the buttons) are there. Flags of `Sys` are read by `bitCkTop(array, number)` of `bit.h`; it takes the address of the word itself.
-- Next: `pad` (the four above), `PathFinding`, then `scroll_set`: not begun.
+- `cOtManager`: only `getNo` is open (one register). `Diff_theta` (0x2da940) is the difference of two angles.
+- Next: `PathFinding`, then `scroll_set`: not begun.

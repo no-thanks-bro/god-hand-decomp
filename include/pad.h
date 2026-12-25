@@ -146,6 +146,11 @@ struct PAD_SETUP {
         FLAG_ALIGN = 0x20,
         FLAG_PRESS = 0x40
     };
+    /* what scePadInfoMode() gives as InfoModeCurID */
+    enum {
+        ID_DIGITAL = 4,
+        ID_ANALOG = 7
+    };
 
     u16 m_Step;       /* 0x00 */
     u16 m_Id;         /* 0x02 */
