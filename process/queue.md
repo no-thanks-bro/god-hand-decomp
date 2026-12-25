@@ -18,9 +18,11 @@ Tests that must stay red: a function of the game that is in the source but diffe
 `espWork` 2 and 4, `cOmBase` 19, `cCockBase` 1, 3, 4, `cOmThrow` 20, `cSubScrBase` 1 to 5, then the others. Read at least three implementations and one caller before naming; not understood: it stays open. Then the 6 constructors with arguments and the
 return and argument types of all named slots (they decide the callers' code), written where the headers can take them.
 
-**Part F5: (lane 5) class layouts without names.** `tools/classflow.py`, `classes.py`, `abi.py`, `headers.py`, `card.py` take the class of `this` and the argument types from mangled names. Feed them instead
-from virtual tables, type information, constructors, `new` sizes, F4's names and the flow of `this` through calls; a type that is a guess stays marked. Watch the memory: one index
-for all lanes in the store, never one per lane. Output: first headers of the 40 most used classes, compiling, `check_headers.py` clean (it reports one contradiction now, not looked into).
+**Part H1: (lane 5) headers of the object chain.** Tools and order: `process/leads/classes.md`. First `types.h` and `vec.h` (`VEC`, `MTX`, the integer types the game's mangled names imply), landed at once: every lane waits for them. Then `cParts`, `cModel`, `cObj`, `cObjBase`, `cGameObj`
+(190 classes derive from them), then `cOmBase`, `cPlBase`, `cEmBase`. Start with `headers.py`, then read: members named by their use, sizes and virtual tables right, `check_headers.py` clean. Return types of the methods most called come before rare members. Land after each two or three classes.
+
+**Part H2: (lane 9) the other shared headers.** `cNode`, `espWork`, `espBase`, `espStrip`, `espEmitter`; `cCockBase`, `cSubScrBase`; `cUnit`, `cManager<...>`, the `cCollision...` classes, `cDamageUnit`; `cCamera`; `cHeap` (there is a beginning); then the rest of `classes.py --top` that H1 does not have. Same rules as H1.
+Last: why the class index lost the proven size of `cOl00` (0x860; `process/leads/classes.md`), as other sizes may be missing for the same reason.
 
 **Part F6a: (lane 4) the first room.** Compiler and flags are proven (`docs/compiler.md`). Study what the 79 rooms have in common: one source file per room or more, order inside a file, the helpers that many rooms share (`waitEmAllDead`, `waitDevil`, ...:
 one header with inline functions, or copied?), the globals and strings. Then one small room complete, all functions and data in C++, as the model for the others; headers of `cScenario`, `cEvent`, `cSce` as far as it needs them. What the kind has in common goes to
