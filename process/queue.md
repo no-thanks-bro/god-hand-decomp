@@ -30,7 +30,8 @@ one header with inline functions, or copied?), the globals and strings. Then one
 
 **Part F7: work without agents** (after F3b). (a) `tools/sisters.py` maps names by address, not by demangling, and adds missing members; (b) `tools/propagate.py`: after a landing, every exact near-copy of the
 new functions in all files is written, compiled, checked and landed as one commit, started by `land.sh` in the background; (c) `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared
-header changed, lands nothing, prints what improved. Tests in `selftest.py`.
+header changed, lands nothing, prints what improved. Tests in `selftest.py`. (d) `tools/units.py` lost its test that a type function stands in the file of its type name; put it back from
+`process/tools/type_borders.py` (it holds for all 289 that can be checked).
 
 **Part F8: (lane 6) landing.** `check_rules.py` refuses constructors of nested classes (`__Q27cRelSys4cRel`): allow them. In `land.sh`: before the join, a check of a few seconds for a type, `enum`, macro or global that two headers declare; a second automatic try when only the join failed. `check_rules.py`: catches words about the process in comments.
 Measure: landing under 90 s with 10 lanes, refused under one in five.
