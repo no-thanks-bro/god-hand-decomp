@@ -4,12 +4,6 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
-**Part F1: (lane 1) file borders of main.** Output: `config/units.csv`, `config/sections.csv`, `tools/units.py` checks them. Evidence, strongest first: the initialisers
-(table at 0x3fc880, each one is the last function of its file), the blocks of literals (`process/notes/literal_blocks.csv`; 346 "bad_alloc"), weak and template
-functions behind the ordinary ones of a file, leftovers of removed functions, type information, static functions and data used by one file only. Mark each border proven or
-guessed; a guessed one is tested before its file is opened. Names: the main class of the file, else what it does. Expect about 350 files.
-Also: `sound` (0x372c80 to 0x3875a8) and `main_game2`. `units.py` reports 1,895 contradictions now, because main is still three large pieces. Done when it has none and `verify.sh` passes with the new table.
-
 **Part F2: (lane 2) compiler and flags.** `tools/compilers/` holds one build (1.36); fetch the others with `tools/get_compilers.sh --candidates` (allowed). Compile small sure functions (getters, constructors, matrix and list helpers; from main, the sound code and three rooms) with it and the usual flags (`-O2`, `-G0`, `-fno-exceptions`, `-fno-rtti`, ...) by `tools/bakeoff.py`; write at least 40 samples yourself. Test both rules of
 `tools/late_loads.py` apart. Look for files with other levels (`-O0`, `-O1`). Output: `config/compiler.json`, `docs/compiler.md` with the numbers. The changed
 compiler is the last resort: first every original build and flag; terms in `CLAUDE.md` §4. If only it matches some samples, report them in `MAIN:` with the numbers for each build.
@@ -46,6 +40,10 @@ You may change `land.sh`, `check_rules.py` and `selftest.py` (`ALLOW_PROTECTED=1
 
 One file of each kind, small, complete with names and data: a player file, an enemy (`cEm..`), an object (`cOm..`/`cOl..`), an effect, a menu, the sound code (C or C++?), a camera or system file.
 Each writes down what its kind has in common (`process/leads/<kind>.md`). Then compare `decomp-worker` with `decomp-wall` on two equal files and decide who does the mass work.
+
+**Part P1: (lane 1) pilot, objects.** `cOl00`, then its near relatives `cOl01` to `cOl03`, then `cOm56` (`process/leads/small_files.md`; none has leftovers of removed functions). Complete with names and data; what objects have in common: `process/leads/objects.md`.
+
+**Part P2: (lane 8) pilot, sound code.** It is C++ (11 files from 0x372c80). `sde_dir` (0x385a20), then `sde_acx`; test the guessed border between them first. The style, types and names of the sound code, its macros and error texts: `process/leads/sound.md`.
 
 ## Phase 2: mass work
 

@@ -4,7 +4,7 @@
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F3 and F4 have landed. F1, F2, F3b, F6a, F5, F8, F4b run in lanes 1 to 7. Next: F7 after F3b, F6b and more rooms after F6a.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1, F3 and F4 have landed. P1, F2, F3b, F6a, F5, F8, F4b, P2 run in lanes 1 to 8. Next: F7 after F3b, F6b and more rooms after F6a, the other pilots after F5.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -16,8 +16,7 @@
   inline and template functions stand in `.text` with the first file that has them; literals of removed functions stay. The modules are not stripped.
 - **Names**: 2,643 proven names in `config/symbols.csv` (about 1,050 game functions; column `from`: the game's or ours). Classes: `process/notes/class_tree.csv` (326, with base, table, constructor), virtual functions:
   `process/notes/virtuals.csv` (617 without a name in the game). That code is the same as a named function of a module proves no name.
-- **File borders**: `.rodata` has 346 blocks that begin with "bad_alloc" (a header's string, one for nearly every C++ file); 1,661 functions use exactly one block and
-  97% of them are in rising order (`process/notes/literal_blocks.csv`). 67 initialisers of the game (table at 0x3fc880) each close a file. No source paths in main.
+- **File borders**: `config/units.csv`, 375 files (350 with code), 63 starts are guesses with their range in the column `between`; starts in `.data` and `.bss` are guesses. How they were found: `process/leads/units.md`. No source paths in main.
 - 855 library functions are named; 123 names are only likely (`process/notes/library_names.csv`).
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
