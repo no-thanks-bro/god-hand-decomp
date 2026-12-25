@@ -1,8 +1,7 @@
-/* r400, whole file: all 4 functions match. Waits for headers: what stands between the two marks are stand-ins, put the #includes of the
-   owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/. */
 #include <new>
 
 #include "bit.h"
+#include "cEmSetParam.h"
 #include "cEvent.h"
 #include "cGameObj.h"
 #include "cObjBaseArray.h"
@@ -10,16 +9,11 @@
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
+#include "include_asm.h"
 #include "Sys.h"
 #include "types.h"
 
-/* stand-ins: begin */
-class cEmSetParam { public: int setEm(u8 no); void stopEmSet1Time(); u8 f[0x3C]; };
-extern cEmSetParam g_EmSet;
-void KeyStop();
-void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
-void displayScrollLayer(u32 layer, bool on);
-/* stand-ins: end */
+INCLUDE_DATA
 
 class cR400 {
 public:
@@ -54,17 +48,17 @@ void cR400::startEvent40() {
     cOmBase *drum0 = objbaseArray.SearchOM("FxDrm0");
     cOmBase *drum1 = objbaseArray.SearchOM("FxDrm1");
     if (drum0) {
-        bitOff(drum0->m_OmFlag, 6);
+        bitOff(drum0->m_OmFlag, cOmBase::OM_FLAG_6);
     }
     if (drum1) {
-        bitOff(drum1->m_OmFlag, 6);
+        bitOff(drum1->m_OmFlag, cOmBase::OM_FLAG_6);
     }
     Event.playStartWait(0x40);
     if (drum0) {
-        bitOn(drum0->m_OmFlag, 6);
+        bitOn(drum0->m_OmFlag, cOmBase::OM_FLAG_6);
     }
     if (drum1) {
-        bitOn(drum1->m_OmFlag, 6);
+        bitOn(drum1->m_OmFlag, cOmBase::OM_FLAG_6);
     }
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->exit();

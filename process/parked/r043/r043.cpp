@@ -3,6 +3,11 @@
    getEmNum: 76%. Same cause as in r6xx (process/parked/r6xx): the game keeps the result of `slti` in a second register (slti v0; daddu a1,v0; andi v0,a1,0xff), ours drops the copy.
    The rest is right when the last test is an inline function of its own with bool: `!em->checkDeadFlag()` as a value gives the `xori`, so checkDeadFlag returns bool, not int.
    Excluded: about 500 forms of the range test: bool, u8, int, u32, s64 as result, int, u16, s16, u32, eObjId, const u16 & as parameter, two returns, three returns, ?:, &&, a local, case range, one or two nested inline functions. */
+/* getEmNum, the test of the number of the enemy: the game has `lhu id; slti v0,id,0x200; bnez; r = 0; slti v0,id,0x300; r = v0; andi v0,r,0xff`; r is 0 before the test
+   (cEmBase 0x28ec60 has it far in front of the branch). Nearest form (all but the two `andi`): `u8 isEm(int id) { u8 r = 0; if (id >= 0x200) { u8 q = id < 0x300; r = q; } return r; }`;
+   with s8 or int as result the `andi` is there and the copy is gone. About 20,000 forms were compiled (two returns, ?:, &&, nested inline functions, all integer types): none has both.
+   Next idea: write the same test in cEmBase (0x28ec60, once, 0x2a0 to 0x2ff) or cEmSetParam first, where it stands alone.
+*/
 #include <new>
 
 #include "cObj.h"
