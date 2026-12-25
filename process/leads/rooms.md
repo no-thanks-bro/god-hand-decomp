@@ -62,3 +62,20 @@ What the headers must give, proven by its functions:
 - `cCoreSave`: its first member points to the save, with a `u32` of flags at 0x14 (0x10000: the first scene of r806 was shown); `getCostumeNo`, `setCostumeNo(u8)`, `GetOliviaCostumeNo`. `cEmManage::GetEm(u8)` returns `cEm00 *`; `cEm00::offSunglass(bool)`.
 - `cCockpit`: `cCockBossBar` at 0x1DC0 with `roomInit()` and an `int` at 0xB8 (r806 sets 8); `cCockMiddleBoss`: `u32` of flags at 0x90, 0x80000000 is set when the battle begins (r403).
 - `classFADE::start` with six `u32`, the object `Fade`; `cE3::setEnding(bool)`, `g_E3`; `ZeroVec`; `CreateObj(eObjId, eObjId)` returns the object, 0xffff as second = none. `eObjId`: 0x3da, 0x3c2, 0x3c3, 0x3c4. `EM00_GOTO_TYPE`: 3. `eEspEraseMode`: 2.
+
+## Headers that r04e, r043, r400, r023, r04f, r202, r401, r801, r704 wait for (drafts in `process/parked/<room>/`)
+
+r04e, r400, r023, r202, r401, r704 match complete with stand-ins; r801 lacks one register, r043 and r04f only the count of the living enemies (`getEmNum`, same cause as in r6xx).
+
+- The rooms of the arena: the room's class is derived from `ColiseumBattle` (0xCE0 bytes) and has no constructor of its own (`class cR04e : public ColiseumBattle {}`): `R04eInit` stores the pointer of `new`, not what the constructor returns.
+  `ColiseumBattle`: `Initialize()`, `Main()`, `PlCtrlOff(bool)`. `cCoreSave::m_pSave` + 0x14, 0x4000000: the battle of the arena is on.
+- `Sys`: a flag is set by an inline function that takes the word by reference: `bitOn(Sys.m_StopFlag, 31)` of `bit.h`, one call for each bit (r023 sets 18). With a plain `|=` the base is `Sys`, the game has `Sys + 0x5d8`.
+  `bitCk(Sys.m_Flag58c, 0x35)` is in r202, r400, r023, r801 too, always around the way to the next room or `stopEmSet1Time()`. Free functions: `KeyStop()`, `Set_bg_mode(u32, u8, u8, u8)`, `displayScrollLayer(u32, bool)`.
+- `Cockpit`: r801 loads it only after the store to the room's flags, so it needs the form with a reference, like `Sce()`; the other rooms match with both. Parts: `cCockScroll` 0x1CB0 `OnScroll(u16, u16)`, `cCockBossBar` 0x1DC0 and
+  `cCockLastBossBar` 0x2220 `roomInit()`, `cCockMiddleBoss` + 0x90 flags.
+- `cEmBase::checkDeadFlag()` returns `bool` (`xori`, not `sltiu`); the test stands in an inline function of its own. `cEmManage`: list at 0x500, `u8` at 0x5b5 (r04f sets 1), `GetEm(u8)`; `cEm00::setEm65Separate()`.
+- `cPlBase`: an inline function that sets the vitality (`s16` 0x54a) and keeps it at the maximum (0x548) at most: `if (hp >= max) { hp = max } else { ... }` with a store in both arms.
+- `cOmBase` + 0x5b8 is an `int` with flags (0x40 is cleared for a scene in r400); `objbaseArray.SearchOM("FxDrm0")` with the inline loop of r6xx.
+- `cMovie`: `int Start(int, bool)`, `GetStatus(u32)`, `Stop(u32)`, object `Movie`. `g_HeatSys`: first member `f32`, `SetHeatGage(f32)`. `g_DataManager.loadWait(eObjId, cHeap &, bool)` with `RoomHeap`; `g_CollScr.SetLayerCollEnable(u8, bool)`;
+  `g_CasinoWork`: flags at 0; `CoreSave.addGodItem(u8)`, `addKillEmNum()`, `translateSaveItem(u16, u16, const cMatrix &)`; `ZeroMat`.
+- `config/functions.csv` cuts `R043Init` at 0x1b4 (20 + 48 bytes): it is one function to 0x1e4, and the draft of it cannot be compared before this is corrected.

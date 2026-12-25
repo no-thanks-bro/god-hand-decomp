@@ -23,6 +23,8 @@ public:
     unsigned int m_StopFlag;          /* 0x5D8 GUESS: the bits that a sub screen sets while the game waits behind it */
     unsigned int m_Unknown5DC;        /* 0x5DC */
     unsigned int m_StopFlag2;         /* 0x5E0 GUESS: like m_StopFlag */
+    u32 m_Unknown5E4[2];              /* 0x5E4 */
+    u32 m_Flag5ec;                    /* 0x5EC 0x40000000: the enemy of r704 has come apart */
 };
 
 extern cSys Sys;
