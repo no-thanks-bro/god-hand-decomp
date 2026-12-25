@@ -23,10 +23,13 @@ enum eSoftEventType {
 /* one room in the table SceRoomTable; the room 0xFFFF ends it */
 struct SCE_ROOM_DATA {
     u16 room;          /* 0x00 the stage in the upper byte */
-    u16 field_0x02;    /* 0x02 0xFFFF: none */
+    u16 saveNo;        /* 0x02 the number of its ROOM_SAVE, 0xFFFF: it is not remembered */
     u8 field_0x04[12]; /* 0x04 */
     u8 hasModule;      /* 0x10 */
+    u8 field_0x11[3];  /* 0x11 */
 };
+
+extern SCE_ROOM_DATA SceRoomTable[];
 
 class cScenario {
 public:

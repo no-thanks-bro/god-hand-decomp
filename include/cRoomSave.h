@@ -1,8 +1,58 @@
-/* What the game remembers of a room. */
+/* What the game remembers of a room, the places where the player can appear in it, and the screens for saving and loading. */
 #ifndef CROOMSAVE_H
 #define CROOMSAVE_H
 
 #include "types.h"
+#include "vec.h"
+#include "cIDBase.h"
+
+/* a room in the table of cRoomJump */
+struct ROOM_JUMP_ROOM {
+    u16 room;   /* 0x0 */
+    u8 posNum;  /* 0x2 */
+    u8 posTop;  /* 0x3 the number of its first position */
+};
+
+/* a place where the player can appear */
+struct ROOM_JUMP_POS {
+    f32 x, y, z;         /* 0x00 */
+    f32 angY;            /* 0x0C in degrees when it is not between -pi and pi */
+    u8 field_0x10[0x20]; /* 0x10 */
+};
+
+/* the table; the positions stand behind the rooms */
+struct ROOM_JUMP_TBL {
+    u32 roomNum;    /* 0x0 */
+    u32 field_0x04; /* 0x4 */
+    u32 posOffset;  /* 0x08 from here to the positions */
+    u32 field_0x0c; /* 0x0C */
+    ROOM_JUMP_ROOM room[1]; /* 0x10 roomNum of them */
+};
+
+class cRoomJump {
+public:
+    cRoomJump();
+    cRoomJump(u32 *tbl);
+    void setTblAddr(u32 *tbl);
+    void setNextPos(u16 room, u8 no, cVec *pos); /* pos: gets the position, the angle in w; may be 0 */
+    ROOM_JUMP_ROOM *getRoom(u16 room);           /* 0: not in the table */
+    ROOM_JUMP_POS *getPos(u16 room, u8 no);      /* 0: there is none */
+
+    u32 *m_pTbl; /* 0x0 a ROOM_JUMP_TBL */
+};
+
+/* an enemy as the file of the room places it */
+struct EM_SET {
+    cVec pos;            /* 0x00 */
+    cVec ang;            /* 0x10 */
+    int field_0x20;      /* 0x20 */
+    int field_0x24;      /* 0x24 */
+    u8 field_0x28;       /* 0x28 */
+    u8 field_0x29;       /* 0x29 */
+    u8 field_0x2a;       /* 0x2A */
+    u8 no;               /* 0x2B */
+    u8 field_0x2c[0x14]; /* 0x2C */
+};
 
 struct EM_SAVE {
     s16 m_Pos[3];   /* 0x00 in 1/20 */
@@ -33,9 +83,17 @@ struct ROOM_SAVE {
 class cRoomSave {
 public:
     void systemInit();
+    void setRoom(u16 room);
+    void setOmBreak(u64 name); /* the object is broken from now on */
+    int isOmBreak(u64 name);
+    int isOmBreak(u16 room, u64 name); /* only for a room of the same stage */
+    void setEmNum(u32 num);
+    u32 getEmNum();
+    void initEm(u32 num, const EM_SET *pSet);
+    EM_SAVE *getEm(u32 index);
+    EM_SAVE *searchEm(u32 no); /* 0: none has this number, or it is 0xFF */
     int setEmDeadFlag(u32 no);
     int clearEmDeadFlag(u32 no);
-    void setOmBreak(u64 name); /* the object is broken from now on */
     u32 &getFree(u32 no); /* 16 and more: m_Free of m_Local */
 
     ROOM_SAVE *m_pSave; /* 0x0000 that of this room */
@@ -43,6 +101,71 @@ public:
     int m_SaveNo;       /* 0x1658 0xFFFF: m_Local */
 };
 
+/* GUESS: the values; the memory card keeps one of them */
+enum eSavePoint {
+    SAVE_POINT_NONE = -1,
+    SAVE_POINT_0
+};
+
+class cSaveLoad {
+public:
+    enum eMode {
+        MODE_NONE,
+        MODE_1,
+        MODE_LOAD,
+        MODE_SAVE,
+        MODE_LOADED,
+        MODE_END
+    };
+
+    void systemInit();
+    void init();
+    void clear();
+    int openSave(eSavePoint point); /* 1: it is open, or the game does not save now */
+    int openLoad();
+    void move();
+    void debugMove(); /* GUESS: the name; it is empty */
+    void moveLoad();
+    void loadStart();
+    void loadWait();
+    void moveSave();
+    void saveStart();
+    void saveWait();
+    void moveLoaded();
+    void moveEnd();
+    int isOpenOk();
+    void setStopFlag2();
+    void resetStopFlag2();
+    void setStopFlag();
+    void resetStopFlag();
+
+    void setMode(s8 mode, s8 step) {
+        m_Mode = mode;
+        m_Step = step;
+        field_0x02 = 0;
+        field_0x03 = 0;
+    }
+
+    s8 m_Mode;           /* 0x00 eMode */
+    s8 m_Step;           /* 0x01 */
+    s8 field_0x02;       /* 0x02 */
+    s8 field_0x03;       /* 0x03 */
+    u16 field_0x04;      /* 0x04 */
+    u8 field_0x06;       /* 0x06 */
+    u8 field_0x07;       /* 0x07 */
+    u8 field_0x08;       /* 0x08 */
+    u8 field_0x09;       /* 0x09 */
+    u8 field_0x0a;       /* 0x0A */
+    u8 field_0x0b;       /* 0x0B */
+    u8 m_IsLoaded;       /* 0x0C a game was loaded: the player goes through the door into it */
+    u8 field_0x0d;       /* 0x0D */
+    u8 field_0x0e[0x12]; /* 0x0E */
+    cIDBase field_0x20;  /* 0x20 */
+    u32 m_StopFlag2;     /* 0x70 what Sys had before the screen */
+    u32 m_StopFlag[2];   /* 0x74 */
+};
+
 extern cRoomSave g_RoomSave;
+extern cSaveLoad *SaveLoad;
 
 #endif

@@ -8,6 +8,9 @@
 class cSaveManager {
 public:
     void stageClear();
+    void restartGame(); /* a new game after the end of the last one, some values stay */
+    void execSave();
+    void execLoad();
     void setCheckPoint(bool a, const cVec *pos, const cVec *ang); /* pos 0: where the player is */
     void getCheckPoint(bool a);
 

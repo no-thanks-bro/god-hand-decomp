@@ -31,14 +31,14 @@ static cR023 *pRoom;
 
 void R023Init() {
     pRoom = new cR023;
-    bitOn(Sys.m_StopFlag, 31);
-    bitOn(Sys.m_StopFlag, 30);
-    bitOn(Sys.m_StopFlag, 29);
-    bitOn(Sys.m_StopFlag, 28);
-    bitOn(Sys.m_StopFlag, 19);
-    bitOn(Sys.m_StopFlag, 13);
-    bitOn(Sys.m_StopFlag, 18);
-    bitOn(Sys.m_StopFlag, 14);
+    bitOn(Sys.m_StopFlag[0], 31);
+    bitOn(Sys.m_StopFlag[0], 30);
+    bitOn(Sys.m_StopFlag[0], 29);
+    bitOn(Sys.m_StopFlag[0], 28);
+    bitOn(Sys.m_StopFlag[0], 19);
+    bitOn(Sys.m_StopFlag[0], 13);
+    bitOn(Sys.m_StopFlag[0], 18);
+    bitOn(Sys.m_StopFlag[0], 14);
     bitOn(Sys.m_StopFlag2, 23);
     bitOn(Sys.m_StopFlag2, 31);
     bitOn(Sys.m_StopFlag2, 30);
@@ -56,7 +56,7 @@ void R023Init() {
 
 void R023Move() {
     Set_bg_mode(1, 0, 0, 0);
-    bitOn(Sys.m_StopFlag, 14);
+    bitOn(Sys.m_StopFlag[0], 14);
     bitOn(Sys.m_StopFlag2, 31);
 }
 

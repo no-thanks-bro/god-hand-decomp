@@ -46,7 +46,7 @@ void R104PreInit() {
 
 void R104Init() {
     pRoom = new cR104;
-    if (!(Sys.m_Flag594 & 0x800)) {
+    if (!(Sys.m_Flag58c[2] & 0x800)) {
         g_SceAt.SetEnable(g_SceAt.getJumpPointAt(0));
         g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
         pRoom->m_JumpPoint = 0;
@@ -74,7 +74,7 @@ void R104Move() {
 
 static void taskOpening() {
     Event.playStartWait(5);
-    if (Sys.m_Flag594 & 0x800) {
+    if (Sys.m_Flag58c[2] & 0x800) {
         g_E3.setEnding(false);
         Sce()->exit();
     }

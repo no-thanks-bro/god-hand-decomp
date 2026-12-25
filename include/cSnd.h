@@ -84,7 +84,10 @@ public:
     void SetBgmLevel(int a, eBgmReqNo no, int b, f32 c);
     cBgmData *GetBgmData(int no);
 
-    u8 field_0x000[0x13C]; /* 0x000 */
+    u8 field_0x000[0xAC];  /* 0x000 */
+    u32 field_0x0ac;       /* 0x0AC */
+    u32 field_0x0b0;       /* 0x0B0 */
+    u8 field_0x0b4[0x88];  /* 0x0B4 */
     int m_BgmState;        /* 0x13C eBgmState */
     u8 field_0x140[0xA4];  /* 0x140 */
 };

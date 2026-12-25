@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x2c0840,restartGame__12cSaveManager,ours
+main,0x2c09e8,execSave__12cSaveManager,ours
+main,0x2c0a08,execLoad__12cSaveManager,ours

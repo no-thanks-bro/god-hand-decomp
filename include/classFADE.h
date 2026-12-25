@@ -39,6 +39,7 @@ public:
     u8 status();
     void setOt(eOtType type, u32 no);
     void init();
+    bool isEnd() { return (m_Status & FADE_END) != 0; } /* GUESS: the name */
 
     u64 m_Alpha;    /* 0x00 ALPHA register of the GS */
     u16 m_X;        /* 0x08 1/16 of a pixel, like the next three */

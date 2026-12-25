@@ -32,7 +32,7 @@ void cHeap::release() {
 }
 
 void *cHeap::alloc(unsigned int size, unsigned int align) {
-    if (Sys.m_Flag594 & cSys::FLAG594_NO_ALLOC) {
+    if (Sys.m_Flag58c[2] & cSys::FLAG594_NO_ALLOC) {
         return 0;
     }
     if (size == 0) {
@@ -127,7 +127,7 @@ void cPool::release() {
 }
 
 void *cPool::alloc() {
-    if (Sys.m_Flag594 & cSys::FLAG594_NO_ALLOC) {
+    if (Sys.m_Flag58c[2] & cSys::FLAG594_NO_ALLOC) {
         return 0;
     }
     LINK *pLink = m_pFree;

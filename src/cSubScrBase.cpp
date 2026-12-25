@@ -34,12 +34,12 @@ void cSubScrBase::release() {
 }
 
 void cSubScrBase::open() {
-    m_StopFlag = Sys.m_StopFlag;
+    m_StopFlag = Sys.m_StopFlag[0];
     m_StopFlag2 = Sys.m_StopFlag2;
 }
 
 void cSubScrBase::close() {
-    Sys.m_StopFlag = m_StopFlag;
+    Sys.m_StopFlag[0] = m_StopFlag;
     Sys.m_StopFlag2 = m_StopFlag2;
 }
 

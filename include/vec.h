@@ -5,6 +5,8 @@
 #include "types.h"
 #include "vu0.h"
 
+#define PI 3.1415927f
+
 f32 capVu0Length(const f32 *v);
 
 /* a position, a direction or three angles; w is 1 and only counts in products with a matrix */
@@ -26,6 +28,12 @@ public:
         y = vy;
         z = vz;
         w = 1.0f;
+    }
+    void set(f32 vx, f32 vy, f32 vz, f32 vw) {
+        x = vx;
+        y = vy;
+        z = vz;
+        w = vw;
     }
     cVec(const cVec &o) { vu0CopyVector(v, o.v); } /* with w */
 
