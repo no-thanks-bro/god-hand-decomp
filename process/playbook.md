@@ -71,6 +71,7 @@ in it (`docker stats --no-stream`) start with 6 to 8 lanes and add the rest when
 2. Read the notes only of parts that said `MAIN: yes`.
 3. Read three landed functions at random, as a reviewer: is it code a person would write? Are names there?
    `tools/check_rules.py --list` for the `FAKE` and `GUESS` places. Send back what is not honest.
+   Every new assembly helper since the last checkpoint: do the four conditions of `CLAUDE.md` §4 hold? If not, it goes out again and its functions count as not done.
 4. Measure: `python process/tools/agent_cost.py <folder with this chat's agent transcripts>`. Change one thing if cost per KB got worse, landings are
    refused more than one time in five, or a tool fails often. Ask the last lanes which tool they missed.
 5. Prune: `process/idioms/` (merge duplicates), `STATE.md` under 150 lines. Refill the queue, land, report to the user.

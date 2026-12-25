@@ -22,6 +22,8 @@ FAIL (nothing lands):
     Everywhere only instructions of the vector unit and the 128-bit ones, which the compiler cannot
     produce, with the moves to and from them (lq, sq, mfc1, mtc1) and a pointer moved on by quadwords; in the functions of the list also the
     few of a loop (LOOP). No addresses, symbols, directives or .word / .byte / .incbin;
+  - something that is not said openly: README.md names every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
+    tools/late_loads.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
   - words of the working process (agent, batch, lane, parked, queue, scores in %) and notes about a comparison with
     the game's code ("next idea", "ours", "not tried", "the game stores", names of registers): the code
     must read as if only the game existed, so that no clean-up is needed at the end;
@@ -46,6 +48,7 @@ import collections
 import csv
 import hashlib
 import importlib
+import json
 import os
 import re
 import sys
@@ -266,6 +269,19 @@ def check_whole(rows):
             yield "tools/check_rules.py: %s of WHOLE is %d functions of %s in the game, not one" % (name, n[name], WHOLE[name][0])
 
 
+def check_open(readme, names, conf):
+    """What README.md (its text) does not say: the names of functions in assembly, the changed compiler -> texts."""
+    for n in sorted(names):
+        if not re.search(r"(?<!\w)%s(?!\w)" % re.escape(n), readme):
+            yield "README.md does not name %s, which is assembly" % n
+    changed = {i for i, p in conf["profiles"].items() if any("late_loads" in w for s in p["steps"] for w in s["cmd"])}
+    if conf["default"] in changed and "tools/late_loads.py" not in readme:
+        yield "README.md does not name tools/late_loads.py, the changed compiler in use"
+    for u, s in sorted(conf.get("units", {}).items()):
+        if isinstance(s, dict) and s.get("profile") in changed and conf["default"] not in changed:
+            yield "config/compiler.json: the changed compiler for %s alone" % u
+
+
 def check_asm(rel, text, listed):
     """Rules for asm in one file -> texts."""
     code = blank(text)
@@ -407,6 +423,8 @@ def main():
     bad += check_list(rows)
     with open(os.path.join(ROOT, "config", "functions.csv"), newline="", encoding="utf-8") as f:
         bad += check_whole(list(csv.DictReader(f)))
+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "config", "compiler.json"), encoding="utf-8") as g:
+        bad += check_open(f.read(), {r["name"] for r in rows} | set(CONTROL) | set(ORDINARY) | set(WHOLE), json.load(g))
     for top in ("src", "include"):
         for d, _, inside in os.walk(os.path.join(ROOT, top)):
             for f in sorted(inside):

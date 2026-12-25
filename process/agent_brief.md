@@ -67,9 +67,12 @@ only the file for the class of difference that `try.py` names.
 14. A vector aligned to 16 bytes against a plain one; struct copies; `const` initialisers.
 15. `nop; nop; div.s` in the middle of a block: look at where a statement begins.
 
-Never: change an expected hash or a check, claim a match the tool did not print, put assembly into C (but for a helper that your part allows by name),
+Never: change an expected hash or a check, claim a match the tool did not print, put assembly into C,
 write a word about our process into code or comments, look for an existing decompilation, source or symbols of this game or of another one of its makers, search the web for names of the game.
 Files and commit messages speak only about God Hand.
+
+You think that the original programmers wrote a piece in assembly? Do not add it; landing refuses it. Leave the `INCLUDE_ASM` line, write the evidence into
+`process/leads/asm_<name>.md` (the instructions, every place in the game with the same block, why C++ cannot give them) and say `MAIN: yes`. Being stuck is no evidence.
 
 ## Landing
 

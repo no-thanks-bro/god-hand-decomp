@@ -184,7 +184,7 @@ def copy_of_the_source():
     import tree
     a, b = os.path.join(WORK, "tree_from"), os.path.join(WORK, "tree_to")
     conf = json.dumps({"default": "p", "profiles": {"p": {"path": "ours"}, "q": {"path": "other"}}, "units": {}})
-    files = {"configure.py": "x = 1\n", "src/a.cpp": "int a;\n", "src/modules/m.cpp": "int m;\n", "include/a.h": "#define A 1\n",
+    files = {"configure.py": "x = 1\n", "README.md": "x\n", "src/a.cpp": "int a;\n", "src/modules/m.cpp": "int m;\n", "include/a.h": "#define A 1\n",
              "tools/t.py": "V = 1\n", "tools/__pycache__/t.pyc": "-", "config/compiler.json": conf, "disc/G": "game",
              "tools/compilers/ours/cc1": "one", "tools/compilers/other/cc1": "two",
              "config/checksums.sha1": hashlib.sha1(b"game").hexdigest() + "  G\n"}
@@ -538,6 +538,15 @@ def compiler_copy():
         check("late_loads.py: the copy was " + what, L.read(p) == new and L.read(os.path.join(root, L.FROM)) == good)
         with open(p, "r+b") as f:
             f.write(b"XX")
+    import check_rules as R
+    both = {"profiles": {"old": {"steps": [{"cmd": ["{dir}/cc1plus.exe"]}]}, "new": {"steps": [{"cmd": [L.COPY]}]}}}
+    for what, text, names, conf, want in (
+            ("nothing to say", "", (), {"default": "old"}, 0), ("a function is not named", "copyAll", ("copy",), {"default": "old"}, 1),
+            ("a function is named", "`copy`", ("copy",), {"default": "old"}, 0), ("the changed compiler is not named", "", (), {"default": "new"}, 1),
+            ("the changed compiler is named", "tools/late_loads.py", (), {"default": "new"}, 0),
+            ("the changed compiler for one file", "tools/late_loads.py", (), {"default": "old", "units": {"src/x.cpp": {"profile": "new"}}}, 1)):
+        got = list(R.check_open(text, names, {**both, **conf}))
+        check("check_rules.py: README.md, " + what, len(got) == want, got)
     prof = REAL["profiles"][REAL["default"]]
     runs = [s["cmd"][0].replace("{dir}", os.path.join(ROOT, "tools", "compilers", prof["path"])) for s in prof["steps"]]
     used = L.cc1plus()

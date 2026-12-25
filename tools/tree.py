@@ -6,7 +6,7 @@
 
 /work is a shared folder: one look at a file takes 2 to 15 ms there and a build needs thousands.
 So the build works in build/tree/, which is on the container's own disk:
-    configure.py src/ include/ config/ tools/     copies
+    configure.py README.md src/ include/ config/ tools/     copies
     disc/                                         copies of the files of config/checksums.sha1
     tools/compilers/<those in use>                copies
     build/ asm/                                   links to the ones of /work
@@ -154,7 +154,7 @@ def sync(src, dst):
         if not os.path.isdir(os.path.join(src, 'tools', 'compilers', c)):
             sys.exit('tree.py: tools/compilers/%s is missing (tools/get_compilers.sh fetches it)' % c)
     with cf.ThreadPoolExecutor(32) as ex:
-        files = ['configure.py'] + [f for t in TOPS for f in listing(src, t, SKIP)]
+        files = ['configure.py', 'README.md'] + [f for t in TOPS for f in listing(src, t, SKIP)]
         tools = [f for c in compilers(src) for f in listing(src, 'tools/compilers/' + c)]
         changed = same(src, dst, files + tools, ex)
         disc(src, dst, ex)

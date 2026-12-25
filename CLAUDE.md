@@ -54,9 +54,16 @@ at once, in plain words, as one short question; go on with everything that does 
   unnatural form matches, it is marked `/* FAKE: why */`; the number of such places is
   reported with the progress. Assembly is never pasted into C to count as done
   (`tools/check_rules.py`).
-- Small assembly helpers that the original programmers wrote themselves, and changes to the
-  compiler: only as far as the user has allowed it, see "Approvals" in `STATE.md`. `README.md`
-  names every one of them openly.
+- **Assembly only when we are certain, never to get past a function** (the user, 25 December 2026). They allowed small assembly helpers
+  that the original programmers wrote themselves, but the match stays strict. One is added only when all of this holds:
+  1. the game's code shows it: instructions that the compiler never makes from C or C++, or the same hand-written block, unchanged, in several
+     independent places. "We could not match it" is no reason;
+  2. natural C/C++ was tried with the proven compiler, and the notes say why it cannot give these instructions;
+  3. a second, fresh agent tried to refute it and could not; then the main session decides, and only it lands the change;
+  4. it holds these instructions and nothing more, everything around it is C++, and `README.md` names it.
+  In doubt the function stays an `INCLUDE_ASM` and counts as not done. Functions that are as a whole assembly are reported apart, never in the percentage.
+- **A changed copy of the compiler** is allowed on the same terms: only if no original build gives the game's code, shown on many functions of different
+  files, for all C++ files or for none, never to save single functions. `README.md` says so openly.
 
 ## 5. From scratch
 

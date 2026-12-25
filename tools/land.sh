@@ -36,7 +36,7 @@ cd "$LAND_ROOT" || exit 1
 ROOT="$(pwd -P)"; MAIN="$(cd "$(git rev-parse --git-common-dir)/.." && pwd -P)"
 unset LAND_ROOT; export -n LAND_COPY
 LOCK="$MAIN/.git/land.lock"; HELD=0; MINE=""; WORKDIR=""
-PROTECTED='^(CLAUDE\.md|\.claude/|config/checksums\.sha1|tools/(verify|land|lane|push|check_personal)\.sh|tools/(check_rules|check_files|objcmp|progress|selftest|tree)\.py|docker/)'
+PROTECTED='^(CLAUDE\.md|\.claude/|config/(checksums\.sha1|compiler\.json|vector_functions\.csv)|include/(vu0|eectrl)|tools/(verify|land|lane|push|check_personal|get_compilers)\.sh|tools/(check_rules|check_files|objcmp|progress|selftest|tree|late_loads)\.py|docker/)'
 release() { [ $HELD = 1 ] && rm -rf "$LOCK"; HELD=0; }
 finish() { release; [ -z "$MINE" ] || rm -rf "$MINE"; [ -z "$WORKDIR" ] || rm -rf "$WORKDIR"; rm -f "$LAND_COPY"; }
 trap finish EXIT

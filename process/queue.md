@@ -10,9 +10,9 @@ functions behind the ordinary ones of a file, leftovers of removed functions, ty
 guessed; a guessed one is tested before its file is opened. Names: the main class of the file, else what it does. Expect about 350 files.
 Also: `sound` (0x372c80 to 0x3875a8) and `main_game2`. `units.py` reports 1,895 contradictions now, because main is still three large pieces. Done when it has none and `verify.sh` passes with the new table.
 
-**Part F2: compiler and flags.** `tools/compilers/` holds one build (1.36); others are a download (`STATE.md`, Approvals). Compile small sure functions (getters, constructors, matrix and list helpers; from main, the sound code and three rooms) with it and the usual flags (`-O2`, `-G0`, `-fno-exceptions`, `-fno-rtti`, ...) by `tools/bakeoff.py`; write at least 40 samples yourself. Test both rules of
-`tools/late_loads.py` apart. Look for files with other levels (`-O0`, `-O1`). Output: `config/compiler.json`, `docs/compiler.md` with the numbers. If only the changed
-compiler matches some samples: say so in `MAIN:`, the user decides (`STATE.md`, Approvals).
+**Part F2: compiler and flags.** `tools/compilers/` holds one build (1.36); fetch the others with `tools/get_compilers.sh --candidates` (allowed). Compile small sure functions (getters, constructors, matrix and list helpers; from main, the sound code and three rooms) with it and the usual flags (`-O2`, `-G0`, `-fno-exceptions`, `-fno-rtti`, ...) by `tools/bakeoff.py`; write at least 40 samples yourself. Test both rules of
+`tools/late_loads.py` apart. Look for files with other levels (`-O0`, `-O1`). Output: `config/compiler.json`, `docs/compiler.md` with the numbers. The changed
+compiler is the last resort: first every original build and flag; terms in `CLAUDE.md` §4. If only it matches some samples, report them in `MAIN:` with the numbers for each build.
 
 **Part F3: C++ in the build of main.** `tools/deadstrip.py` drops nothing yet. For main it must do what the linker did: remove unused functions in units of 8 bytes, keep the
 last word of odd ones, keep literals, merge inline and template functions into the first file that has them. `src/` file with `INCLUDE_ASM` lines -> object -> the game's bytes.

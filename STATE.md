@@ -34,9 +34,9 @@
 | --- | --- |
 | Publishing on GitHub, every landing at once | allowed |
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
-| Other builds of the same compiler from the public collection `decompme/compilers` (a download), if part F2 needs them | **not answered yet** |
-| A changed copy of the compiler (`tools/late_loads.py`), said openly in `README.md` | **not answered yet** |
-| Small assembly helpers that the original programmers wrote themselves, each named in `README.md` | **not answered yet** |
+| Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed |
+| A changed copy of the compiler (`tools/late_loads.py`) | allowed, on the strict terms of `CLAUDE.md` §4; not in use |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4; none so far |
 
 ## Progress log (one line per checkpoint)
 
