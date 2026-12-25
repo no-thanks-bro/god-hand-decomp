@@ -6,7 +6,6 @@ main,0x2b5e50,getParent__5cNode,ours
 main,0x2b5e58,getChildNum__5cNode,ours
 main,0x2b5e90,getChild__5cNodei,ours
 main,0x2b5ec0,detach__5cNode,ours
-main,0x2b5f18,vfunc_02__5cNode,ours
 main,0x2b5f28,setWorldRotation__5cNodeRC4cVec,ours
 main,0x2b5fc8,setWorldTranslation__5cNodeRC4cVec,ours
 main,0x2b6080,getWorldScale__5cNode,ours

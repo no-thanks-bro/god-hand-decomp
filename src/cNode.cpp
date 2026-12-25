@@ -82,7 +82,7 @@ void cNode::detach() {
     }
 }
 
-void cNode::vfunc_02() {
+void cNode::update() {
 }
 
 void cNode::setWorldRotation(const cVec &rot) {

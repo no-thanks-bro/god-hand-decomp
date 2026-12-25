@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "cNode.h"
+#include "espSys.h"
 #include "vec.h"
 
 /* One effect of the effect data. The rest of it is read by the class of the effect. */
@@ -28,7 +29,11 @@ struct EST_DATA
     u8 m_EspId;              /* 0x133 eEspId */
     u8 field_0x134[0x2];     /* 0x134 */
     u8 m_Group;              /* 0x136 */
-    u8 field_0x137[0x155];   /* 0x137 */
+    u8 field_0x137[0x5];     /* 0x137 */
+    f32 m_ParamF[12];        /* 0x13C the parameters: what they mean is up to the class of the effect */
+    int m_ParamI[8];         /* 0x16C */
+    s8 m_ParamB[16];         /* 0x18C some classes read them as u8 */
+    u8 field_0x19c[0xF0];    /* 0x19C */
     s16 m_Tim2Type;          /* 0x28C eEffDataType */
     u8 m_IsSameRand;         /* 0x28E */
     u8 field_0x28f[0x8];     /* 0x28F */
@@ -52,12 +57,12 @@ class espWork : public cNode
 public:
     espWork();
     virtual ~espWork();
-    virtual int vfunc_03(tagEFF_PARAM *pParam);
+    virtual int setup(tagEFF_PARAM *pParam); /* 0: it is not made */
     virtual void Move();
-    virtual void vfunc_02();
+    virtual void update();
     virtual void Trans();
-    virtual void vfunc_06(int frame);
-    virtual void vfunc_07(int frame, int mode);
+    virtual void vanish(int frame); /* gets fainter and is gone after so many frames */
+    virtual void setEndFrame(int frame, int mode);
     void kill();
     /* size 0x100 */
 };
@@ -78,20 +83,20 @@ public:
     espBase();
     virtual ~espBase();
     virtual void Move();
-    virtual int vfunc_03(tagEFF_PARAM *pParam);
-    virtual void vfunc_02();
+    virtual int setup(tagEFF_PARAM *pParam); /* 0: it is not made */
+    virtual void update();
     virtual void Trans();
-    virtual void vfunc_06(int frame);
-    virtual void vfunc_07(int frame, int mode);
+    virtual void vanish(int frame); /* gets fainter and is gone after so many frames */
+    virtual void setEndFrame(int frame, int mode);
     virtual void vfunc_08();
-    virtual int vfunc_09();
-    virtual void vfunc_10(); /* return type ? */
+    virtual int stepPattern(); /* 1: it has ended */
+    virtual void leaveParent(); /* return type ? */
     virtual void vfunc_11();
     virtual void vfunc_12();
     virtual void vfunc_13();
     virtual void vfunc_14();
     virtual void vfunc_15();
-    virtual void vfunc_16(); /* return type ? */
+    virtual void draw(); /* return type ? */
 
     int stepVanish(); /* 1: it is gone now */
     void killOf(cObj *pOwner, int ownerId);
@@ -133,7 +138,7 @@ public:
     u8 field_0x185;       /* 0x185 ? */
     u8 field_0x186;       /* 0x186 ? */
     u8 field_0x187;       /* 0x187 ? */
-    f32 m_Scale[4];       /* 0x188 GUESS */
+    ESP_COLOR m_Color;    /* 0x188 */
     f32 field_0x198;      /* 0x198 ? */
     f32 field_0x19c;      /* 0x19C ? */
     f32 field_0x1a0;      /* 0x1A0 ? */
@@ -151,7 +156,7 @@ public:
     f32 field_0x1d0;      /* 0x1D0 ? */
     f32 field_0x1d4;      /* 0x1D4 ? */
     u8 field_0x1d8[0x20]; /* 0x1D8 */
-    f32 m_Color[4];       /* 0x1F8 GUESS */
+    f32 field_0x1f8[4];   /* 0x1F8 1 at first, like m_Color */
     f32 field_0x208;      /* 0x208 ? */
     u8 field_0x20c;       /* 0x20C ? */
     u8 field_0x20d;       /* 0x20D ? */
@@ -215,5 +220,13 @@ void MoveEsp();
 void TransEsp();
 void KillEventEsp();
 void EspAllKill();
+
+/* GUESS: the name; a parameter of EST_DATA that is 0 stands for the usual value */
+inline f32 getParamOr(f32 param, f32 usual) {
+    if (param == 0.0f) {
+        return usual;
+    }
+    return param;
+}
 
 #endif

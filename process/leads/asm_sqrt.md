@@ -71,9 +71,9 @@ So in the game a local or an inline function stands between the root and a call:
 - `cSnd_2`: func_002D22F0
 - `cSubScr`: drawCircleLine__FPC4cVecT0fUi (2)
 - `esp02`: func_002E2E00 (and 1 with the test)
-- `esp03`: func_002E4280 (4)
+- `esp03`: esp03::update (4)
 - `esp04`: func_002E7098 (and 1 with the test)
-- `esp37`: func_002F8570 (2)
+- `esp37`: esp37::update (2)
 - `file_1038e0`: func_001067B8 (and 1 with the test), func_00106BF8 (3), func_00107360 (3), func_00104010 (5)
 - `modules/r206/r206`: func_00001570
 - `mtx_scale`: MtxGetScaleVec__FR4cVecRC7cMatrix (3)

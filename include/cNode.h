@@ -15,7 +15,7 @@ public:
 
     cNode(int id, cNode *pParent);
     virtual ~cNode() {}
-    virtual void vfunc_02();
+    virtual void update(); /* GUESS: the name; the work of one frame */
 
     void leave(cNode *pHeir);
     void setParent(cNode *pParent);

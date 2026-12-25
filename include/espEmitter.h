@@ -12,9 +12,9 @@ class espEmitter : public cNode
 public:
     espEmitter();
     virtual ~espEmitter();
-    virtual int vfunc_03();
+    virtual int setup();
     virtual void vfunc_04();
-    virtual void vfunc_05(int frame, int mode);
+    virtual void setEndFrame(int frame, int mode);
     virtual void vfunc_06(espBase *pEsp);
     virtual void vfunc_07();
     virtual void vfunc_08();
@@ -74,7 +74,7 @@ public:
     virtual void vfunc_08();
     virtual void vfunc_09();
     virtual void vfunc_10(); /* return type ? */
-    virtual int vfunc_03();
+    virtual int setup();
 
     f32 field_0x240;     /* 0x240 */
     f32 field_0x244;     /* 0x244 */
@@ -91,7 +91,7 @@ class espEmitter03 : public espEmitter
 public:
     espEmitter03();
     virtual ~espEmitter03();
-    virtual int vfunc_03();
+    virtual int setup();
     virtual void vfunc_04();
 
     int field_0x240; /* 0x240 */

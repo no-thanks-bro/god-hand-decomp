@@ -5,6 +5,8 @@
 #include "types.h"
 #include "vec.h"
 
+struct AK_HIT_INFO;
+class cGameObj;
 class cObj;
 class cCollisionScrollBox;
 
@@ -35,5 +37,8 @@ public:
 };
 
 extern cCollisionScroll g_CollScr;
+
+/* The line from `from` to `to` against the scenery. 1: it hits; pHit is the place, pNormal the direction of the surface (GUESS: the rest). */
+int ChkLine(const cVec &from, const cVec &to, cVec *pHit, cVec *pNormal, u32 mask, u32 noMask, AK_HIT_INFO **ppInfo, u32, u32 *, cGameObj **, u32, u32 *, bool);
 
 #endif

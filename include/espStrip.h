@@ -11,7 +11,7 @@ class espStrip : public espBase
 public:
     virtual ~espStrip();
     virtual int vfunc_17(int, int num);
-    virtual void vfunc_02();
+    virtual void update();
     virtual void Trans();
 
     int field_0x2b0;       /* 0x2B0 ? */
@@ -35,8 +35,8 @@ class esp09 : public espStrip
 public:
     esp09();
     virtual ~esp09();
-    virtual int vfunc_03(tagEFF_PARAM *pParam);
-    virtual void vfunc_02();
+    virtual int setup(tagEFF_PARAM *pParam);
+    virtual void update();
     /* size 0x2F0 or more */
 };
 
@@ -45,8 +45,8 @@ class esp15 : public espBase
 public:
     virtual ~esp15();
     esp15();
-    virtual int vfunc_03(tagEFF_PARAM *pParam);
-    virtual void vfunc_02();
+    virtual int setup(tagEFF_PARAM *pParam);
+    virtual void update();
     virtual void Trans();
     /* size 0x2B0 or more */
 };

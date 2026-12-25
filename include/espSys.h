@@ -39,18 +39,35 @@ enum eEspEraseMode
     eEspEraseMode_0
 };
 
+/* GUESS: the name; four factors, 1.0f at first */
+struct ESP_COLOR
+{
+    f32 r; /* 0x0 */
+    f32 g; /* 0x4 */
+    f32 b; /* 0x8 */
+    f32 a; /* 0xC */
+
+    ESP_COLOR() {}
+    ESP_COLOR(f32 red, f32 green, f32 blue, f32 alpha) {
+        r = red;
+        g = green;
+        b = blue;
+        a = alpha;
+    }
+};
+
 /* What the caller of SetEffect wants to be different. */
 struct tagEFF_PARAM
 {
     tagEFF_PARAM()
-        : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f), field_0x40(1.0f), field_0x44(0), m_Flag(0), m_PartsNo(-1), field_0x4d(0),
+        : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f, 1.0f), field_0x40(1.0f), field_0x44(0), m_Flag(0), m_PartsNo(-1), field_0x4d(0),
           field_0x4e(0), field_0x4f(0xFF), field_0x50(0), m_EndFrame(0), field_0x72(0), m_Group(0), field_0x78(0) {
     }
 
     cVec m_Scale;       /* 0x00 */
     cVec m_Rot;         /* 0x10 */
     cVec m_Trans;       /* 0x20 */
-    cVec m_Color;       /* 0x30 GUESS */
+    ESP_COLOR m_Color;  /* 0x30 */
     f32 field_0x40;     /* 0x40 */
     int field_0x44;     /* 0x44 */
     int m_Flag;         /* 0x48 eFlag */

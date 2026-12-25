@@ -41,12 +41,12 @@ INCLUDE_ASM(__7espWork);
 
 INCLUDE_ASM(_$_7espWork);
 
-INCLUDE_ASM(func_002FBE08);
+INCLUDE_ASM(setup__7espWorkP12tagEFF_PARAM);
 
 void espWork::Move() {
 }
 
-INCLUDE_ASM(func_002FBE18);
+INCLUDE_ASM(update__7espWork);
 
 void espWork::Trans() {
 }
@@ -57,31 +57,31 @@ INCLUDE_ASM(kill__7espWork);
 
 INCLUDE_ASM(Move__7espBase);
 
-INCLUDE_ASM(func_002FBEC8);
+INCLUDE_ASM(setup__7espBaseP12tagEFF_PARAM);
 
-INCLUDE_ASM(func_002FBED0);
+INCLUDE_ASM(update__7espBase);
 
 INCLUDE_ASM(func_002FBFB0);
 
 INCLUDE_ASM(func_002FC1A0);
 
-INCLUDE_ASM(func_002FC9A8);
+INCLUDE_ASM(stepPattern__7espBase);
 
 INCLUDE_ASM(stepVanish__7espBase);
 
-INCLUDE_ASM(func_002FCB88);
+INCLUDE_ASM(leaveParent__7espBase);
 
 INCLUDE_ASM(func_002FCD60);
 
-INCLUDE_ASM(func_002FCF88);
+INCLUDE_ASM(vfunc_11__7espBase);
 
-INCLUDE_ASM(func_002FD078);
+INCLUDE_ASM(vfunc_12__7espBase);
 
-INCLUDE_ASM(func_002FD530);
+INCLUDE_ASM(vfunc_13__7espBase);
 
-INCLUDE_ASM(func_002FD610);
+INCLUDE_ASM(vfunc_14__7espBase);
 
-INCLUDE_ASM(func_002FDD10);
+INCLUDE_ASM(vfunc_15__7espBase);
 
 INCLUDE_ASM(func_002FDDA8);
 
@@ -95,17 +95,17 @@ INCLUDE_ASM(Trans__7espBase);
 
 INCLUDE_ASM(killOf__7espBaseP4cObji);
 
-INCLUDE_ASM(func_002FEBB8);
+INCLUDE_ASM(vanish__7espWorki);
 
-INCLUDE_ASM(func_002FEBD8);
+INCLUDE_ASM(setEndFrame__7espWorkii);
 
-INCLUDE_ASM(func_002FEBE0);
+INCLUDE_ASM(vanish__7espBasei);
 
-INCLUDE_ASM(func_002FEBE8);
+INCLUDE_ASM(setEndFrame__7espBaseii);
 
-INCLUDE_ASM(func_002FEC30);
+INCLUDE_ASM(vfunc_08__7espBase);
 
-INCLUDE_ASM(func_002FEC38);
+INCLUDE_ASM(draw__7espBase);
 
 INCLUDE_ASM(func_002FF748);
 
