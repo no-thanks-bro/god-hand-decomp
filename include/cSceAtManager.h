@@ -3,6 +3,7 @@
 #define CSCEATMANAGER_H
 
 #include "types.h"
+#include "cArea.h"
 
 class cObj;
 class cSceAtUnit;
@@ -66,7 +67,7 @@ public:
     void getCenterPos(cVec &pos);
 
     u32 field_0x00;       /* 0x00 the next unit */
-    u8 m_Area[0x30];      /* 0x04 a cArea */
+    cArea m_Area;         /* 0x04 */
     u8 m_Flag;            /* 0x34 1: enabled */
     u8 m_Id;              /* 0x35 eSceAt_id */
     u16 m_No;             /* 0x36 0xFFFF: none (cSceAtManager::getUnit) */

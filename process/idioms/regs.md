@@ -83,3 +83,5 @@ So ask for each wrong register: does the value live in one block or in the whole
 - A wish for `$f12` or `$a0` far from any call came over operands that die on the way: in the compiler's dumps (`-da`) `.greg` shows `preferences`, `.lreg` the `REG_DEAD` notes.
 - `permute.py` for some minutes, before anything `FAKE`. It finds narrower locals and declaration orders, not missing getters or wrong return types.
 - `do { } while (0)` around a statement raises its loop depth: a probe that shows which use is missing. Then look for the real cause.
+- One of two addresses (`lui %hi`) that are made at the top of a function has the last saved register, ours gives it to the other one -> a pointer member that is read before a call into a local of its own block
+  (`cOm4f *lever = Room()->m_pLever; lever->setLock(true);`), also far from the place that differs (r608 `taskBridge`; `permute.py` found it in a second).

@@ -15,6 +15,8 @@ public:
     void DiscardThrowObj();
     void setEventWait();
     void reset();
+    int ckAtkActBtnEnable(); /* he can jump or strike with the action button now */
+    void setJump(f32 angY);
 
     u8 field_0x5b0[0x50];    /* 0x05B0 */
     f32 m_AttackRate;        /* 0x0600 GUESS: the name; the damage of a blow is multiplied by it */
