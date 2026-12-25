@@ -6,7 +6,8 @@
   A `bool` function that only returns one: `if (bitTest(f, N)) return true; return false;` (`return bitTest(..) != 0` adds `dsll32; dsra32`). `cOmBase::canCarry`, `setOmData`, `Move`, `setPos`, `setRot`, `setBreak`, `dieCommon` and
   `cGameObj::isClip`, `setSuspend` match in this way.
 - `cOmBase::m_OmStat` bit 0 (broken) is set by `setBreak`; nothing in 0x16e000 to 0x1c9000 sets bit 1, which `setBreak`, `canItemDrop` and `canTarget` ask for. `m_OmFlag` bit 6 is set by `Initialize`; its meaning is open.
-- `cOmBase::moveEnd` compares positions with an inline of `cVec` (x, y, z, w; `!(a == b)`): not in `vec.h` yet.
+- `process/parked/cOmBase/cOmBase.cpp` holds 8 functions of `src/cOmBase.cpp` that are finished. `cVec::operator==` of `vec.h` (`moveEnd` matches with it) tests for "different" and returns `false`; the form `return x == o.x && ...` does not match.
+- `cEmBase`: the parameters and return values of its virtual functions 19 to 28 are read from the code only (19: a record with the position at 0x10 and the angle at 0x20); 22 to 26 and 28 return 0. `cPlBase` has no members of its own.
 - Virtual table pointer at 0x214, `cParts` ends at 0x220 (aligned to 16). `cParts` 0x80: a `cMatrix` (given to the collision functions as the matrix of the object).
 - Order of the virtual functions: `cParts` destructor; `cModel` Trans, Trans_screen, Tag_set_scr, Tag_set_rate, isClip, Trans_Extra; `cObj` Initialize, Release, Move; `cObjBase` R0_scenario;
   `cGameObj` setSuspend, getLockOnPos, setPos, setRot, getPos, getRot, getHitCheckPos; `cOmBase` slots 19, 20; `cOmScrfix` setDamageEffect, setBreakEffect, callDamageSe, callBreakSe.

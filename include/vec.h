@@ -37,6 +37,14 @@ public:
         }
         return *this;
     }
+    /* with w */
+    bool operator==(const cVec &o) const {
+        if (x != o.x || y != o.y || z != o.z || w != o.w) {
+            return false;
+        }
+        return true;
+    }
+    bool operator!=(const cVec &o) const { return !(*this == o); }
     cVec &operator+=(const cVec &o); /* x, y, z only, as the next two */
     cVec &operator*=(f32 s);
     cVec operator-(const cVec &o) const;

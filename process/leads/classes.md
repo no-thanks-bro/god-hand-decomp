@@ -3,7 +3,7 @@
 - `classes.py`, `headers.py` and `card.py` know the class of 1,741 functions without a symbol (`tools/typeinfo.py`, `methods()`), and by the callers the class of more arguments (a guess, `card.py` says so).
 - 109 sizes are proven (mostly `operator new`); no method of a class goes beyond one, no class is smaller than its base.
 - `include/`: `types.h`, `vec.h` and the chain `cParts` to `cGameObj` stand: sizes, the offsets of all 155 members and the inline virtual functions of `cGameObj` are tested. Not understood members are `field_0x..`; the types marked `?` are guesses.
-  Open: `cPlBase`, `cEmBase`, then the rest of `classes.py --top`. A `cVec` member shows as `sqc2 $vf0` in the constructor of its class; the generated headers have four floats there.
+  `cOmBase`, `cPlBase`, `cEmBase` too, `cEmBase` with most members `field_0x..`. Open: the rest of `classes.py --top`. A `cVec` member shows as `sqc2 $vf0` in the constructor of its class; the generated headers have four floats there.
   `cParts` 0x154, `cModel` 0x250: flags; some uses (`dsrl`, `andi 1`) look like bit fields, not settled. `cModel::m_ppParts` (0x278) with `m_PartsNum` is read through a small inline that tests the number (0x100530 puts the number on the stack: a class around it).
   `field_0x340` of `cObjBase` is a `Quaternion`, a class without a header yet.
 - Open, sizes: `cOl00` is made at 0x3168c0 by `_MemoryAlloc(0x860, 16, heap)`, `memset`, constructor; the index had 0x860 as proven and has 0x6d0 "at least" since the names of `config/symbols.csv` are in it.
