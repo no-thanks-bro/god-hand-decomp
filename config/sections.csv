@@ -306,6 +306,7 @@ file_2cd638,,,0x44cf10,,,
 cSeData,,0x3c3100,0x44cf20,,,
 cSnd_2,,0x3c3120,0x44d0f0,,,
 cSpline,,0x3c3560,0x44d150,,,
+file_2d5070,,,0x44d190,,,
 cTaskManager,,,0x44d198,,,
 CustomIDWork,,,0x44d238,,,0x61a400
 literals_44d2c8,,,0x44d2c8,,,

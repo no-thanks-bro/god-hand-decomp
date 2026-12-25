@@ -1,0 +1,46 @@
+/* Threads and semaphores of the console's operating system. */
+#ifndef EEKERNEL_H
+#define EEKERNEL_H
+
+struct ThreadParam {
+    int status;            /* 0x00 */
+    void (*entry)(void *); /* 0x04 */
+    void *stack;           /* 0x08 */
+    int stackSize;         /* 0x0C */
+    void *gpReg;           /* 0x10 */
+    int initPriority;      /* 0x14 */
+    int currentPriority;   /* 0x18 */
+    unsigned int attr;     /* 0x1C */
+    unsigned int option;   /* 0x20 */
+    int waitType;          /* 0x24 */
+    int waitId;            /* 0x28 */
+    int wakeupCount;       /* 0x2C */
+};
+
+struct SemaParam {
+    int currentCount;    /* 0x00 */
+    int maxCount;        /* 0x04 */
+    int initCount;       /* 0x08 */
+    int numWaitThreads;  /* 0x0C */
+    unsigned int attr;   /* 0x10 */
+    unsigned int option; /* 0x14 */
+};
+
+extern "C" {
+
+int CreateThread(ThreadParam *param);
+int DeleteThread(int thread);
+int StartThread(int thread, void *arg);
+void ExitDeleteThread();
+int TerminateThread(int thread);
+int ChangeThreadPriority(int thread, int priority);
+int SleepThread();
+int WakeupThread(int thread);
+
+int CreateSema(SemaParam *param);
+int SignalSema(int sema);
+int WaitSema(int sema);
+
+}
+
+#endif

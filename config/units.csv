@@ -306,7 +306,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x2cda08,cSeData,guess,init,2,,
 0x2d04f8,cSnd_2,guess,names,2,,0x2d04f8-0x2d0ac0
 0x2d3200,cSpline,guess,init,2,,
-0x2d5070,cTaskManager,class,init,2,,
+0x2d5070,file_2d5070,guess,init,2,,
+0x2d50c0,cTaskManager,class,block,2,,
 0x2d5d60,CustomIDWork,guess,names,2,,0x2d5d60-0x2d6a60
 0x2d9bc0,literals_44d2c8,guess,none,2,,
 0x2d9bc0,dbClass,class,init,2,,
