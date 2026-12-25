@@ -20,9 +20,8 @@ enum eR6xx_Obj_Stat {
 
 /* a message at an enemy, as long as it lives */
 struct _R600_MESS_HIT {
-    u8 m_EmNo;         /* 0x0 */
-    u16 field_0x02;    /* 0x2 */
-    u16 m_MessNo;      /* 0x4 */
+    int m_EmNo;        /* 0x0 */
+    int m_MessNo;      /* 0x4 */
     cSceAtUnit m_Unit; /* 0x8 */
 };
 

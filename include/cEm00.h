@@ -49,6 +49,7 @@ public:
     void setLockOff(bool on);
     void setAlphaMode(bool on);
     void setR302Switch(); /* he goes to the switch of the gates in the room r302 */
+    void setNoLost();
     int ckBananaDance();
     bool isClothWind(); /* GUESS: the name; for the kind OBJ_ID_EM11 only: cEm12 blows its cloth up */
 

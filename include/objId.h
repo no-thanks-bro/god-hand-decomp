@@ -145,6 +145,7 @@ enum eObjId {
     OBJ_ID_ITEM_LIFE_3C8 = 0x3C8, /* gives life, or 200 gold when the player has all of it */
     OBJ_ID_ITEM_LIFE_3D0 = 0x3D0, /* gives all life, or 1000 gold when the player has it */
     OBJ_ID_ITEM_GOLD_3D2 = 0x3D2,
+    OBJ_ID_ITEM_GOLD_3D6 = 0x3D6,
     OBJ_ID_ITEM_GOLD_1000_3D7 = 0x3D7,
     OBJ_ID_ITEM_GOLD_2000 = 0x3D8,
     OBJ_ID_ITEM_KEY = 0x3D9,      /* cCoreSave::getKeyNum */
