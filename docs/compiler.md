@@ -42,18 +42,37 @@ The same functions with build 1.36:
 | `-O2 -fno-schedule-insns2` | 12 |
 | `-O1` | 8 |
 
-Not told apart by these functions: `-O2` and `-O3`, `-fexceptions`, `-fno-strict-aliasing`, and the two rules below.
+- `-O3` puts small functions of a file into their callers by itself. The game does not: in `src/cRelSys.cpp` nine functions match with `-O2`, eight with `-O3` (`linkNoAlloc` calls
+  `cRel::linkNoAlloc`, which stands above it).
+- `-fno-exceptions`: with exceptions, a function with a local object that has a destructor leaves an entry in `.gcc_except_table`. In the main program and all 81 modules only functions
+  of the runtime library have one.
+- `-fstrict-aliasing` makes the two functions of the next section worse (74% to 59%). `-fno-strict-aliasing` changes nothing in any sample: it is off by itself.
 
-## A copy with two rules switched off
+## Files with another level
 
-`ee-gcc2.95.3-136-late-loads` is a copy of build 1.36 with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it. The two rules:
+The file of `classFADE` in the main program, 0x307208 to 0x3078dc, is compiled with `-O0`: its functions keep a frame pointer, store their arguments on the stack and have empty branches to the end.
+`status`, `setOt` and 0x3077b0 match with `-O0`, none of them with `-O1` or `-O2`. No other function of the game looks like that. A search for files with `-O1` (registers saved in one run, nothing
+moved between) found none.
 
-1. Late loads. Build 1.36 takes it that a store through a pointer cannot change a plain global variable, and may read the variable before the store or keep
-   the value it has. The copy reads it after the store.
-2. One constant of two widths. Inside a loop, build 1.36 may use one register for a constant that is stored into a byte and compared with an `int`.
-   The copy uses two.
+C or C++ makes no difference to the code: three functions of the sound code give the same result with both. Its functions with a name (`SdeSystemOutModeSet`, ...) have C names.
 
-Whether the game follows them has to be shown with functions of the game.
+## Global pointers: a copy with two rules switched off
+
+Build 1.36 takes it that a store to a member through a pointer cannot change a plain global variable, and keeps the value it has. The game loads its global pointers again after such a store,
+in the main program (`pCamWork`, `g_Sce`, `g_SaveManager`) and in 28 rooms (a pointer of their own). Two functions show it, 0x2f3f30 and `cScenario::beginKurohukuBattle`:
+
+| the global pointers are | build 1.36 | `ee-gcc2.95.3-136-late-loads` |
+| --- | --- | --- |
+| plain, `cCamWork *pCamWork;` | 0 of 2 | 2 of 2 |
+| objects that hold a pointer, `struct { cCamWork *p; }` | **2 of 2** | 2 of 2 |
+
+So the unchanged compiler can give the game's code, and it stays the default. The code does not show which of the two the original source was.
+
+`ee-gcc2.95.3-136-late-loads` is a copy of build 1.36 with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it. The two rules it switches off:
+
+1. Late loads: the rule above. This one alone gives the results in the table.
+2. One constant of two widths: inside a loop, build 1.36 may use one register for a constant that is stored into a byte and compared with an `int`. The copy uses two.
+   No sample has shown a difference yet. `cWorldLight::Light_curent_set2` and `Del_LightData` are the places to look at: the game has 0xFF in two registers there.
 
 ## How to compare
 

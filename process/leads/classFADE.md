@@ -1,0 +1,9 @@
+# classFADE (0x307208 to 0x3078dc)
+
+Compiled with `-O0` (`docs/compiler.md`): needs a unit of its own with 0 in the column `opt` of `config/units.csv`. Three functions match:
+
+    u8 classFADE::status() { return m_Status; }                                       /* u8 at 0x1c */
+    void classFADE::setOt(eOtType type, u32 no) { m_OtType = type; m_OtNo = no; }     /* 0x20, 0x24 */
+    void classFADE::...() { }                                                         /* 0x3077b0 */
+
+One `b` + `nop` pair more in the code = one `return` more in the source; a function without any has one pair already.
