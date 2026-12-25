@@ -8,12 +8,14 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part S9b: (lane 2)** the rest of `src/file_2b2438.cpp` (39 of 81 functions are done), then the mathematics of phase 3: `cArea`, `mtx_scale`, `mtx`, `motion_math` (`fpuSqrt()` is there now).
 
+**Part F9h: `getEmNum`, `chekcEmNum`** (open, `decomp-wall`): the count of the living enemies of a place, unsolved in seven rooms (r043, r04f, r402, r803, r804, r805, r6xx) and probably in more; `process/leads/rooms.md`, drafts in `process/parked/`. Fresh eyes: all places of the game with this loop side by side first, main too.
+
 **Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler. (d) A natural source for the copy of a matrix (`cMatrix::operator=`, 5 places in 4 functions) or proof that there is none.
 
 **Part F4d: names, the rest** (open). `process/leads/names.md`, `process/notes/signatures.csv` (119 most called functions with proof). Skipped so far because their class is not proven, and wanted most: `Getplayer`, `GetEm`, `SearchOM`, `CreateObj`, `getMeshPtr`. Then `cNode` slot 1, `espWork` 2, `cOmBase` 19, `cOmThrow` 20, the 6 constructors, the types of the slots.
 
-**Part R8: (lane 4) the small rooms**, one after the other: r804, r805, r803, r407, r406, r402, r303, r203, r500, r800, r506, r007, r302, r503, r408. Whole files, compiled without `-g`. Rooms with `lexicographical_compare` include `<stl_algobase.h>` (model `src/modules/r400.cpp`). `cE3::menu`, `movePlay` are parked (headers `cWorldTime`, `printf(int, ...)`).
-**Part R9 and on:** the other rooms by size; r043, r04f, r6xx wait for `getEmNum` (no form found, far over the limit: leave it).
+**Part R8b: (lane 4) the small rooms**, one after the other: r303, r203, r500, r800, r506, r007, r302, r503, r408; the data of r406 and r407. Whole files, compiled without `-g`. Rooms with `lexicographical_compare` include `<stl_algobase.h>` (model `src/modules/r400.cpp`). `cE3::menu`, `movePlay` are parked (headers `cWorldTime`, `printf(int, ...)`).
+**Part R9 and on:** the other rooms by size; r043, r04f, r6xx wait for `getEmNum` (part F9h).
 
 **Part H2e: left-overs of the headers** (open, low). `classflow.py` with the sizes of `cOl00` (0x860) and `cDvd` (0x88), `operator*(cMatrix, cVec)` from `cCollisionUnit.h` to `vec.h`, the operators at 0x30f550, the 12 contradictions that `check_headers.py` names (`process/leads/classes.md`).
 
