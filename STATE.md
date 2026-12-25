@@ -4,7 +4,7 @@
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1, F3, F4 and the tools of F5 have landed. P1, F2, F3b, F6a, H1, F8, F4b, P2, H2 run in lanes 1 to 9. Next: F7 after F3b, F6b and more rooms after F6a, the other pilots after H1 and H2.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F4 and the tools of F5 have landed. P1, F9, F3b, F6a, H1, F8, F4b, P2, H2 run in lanes 1 to 9. Next: F7 after F3b, F6b and more rooms after F6a, the other pilots after H1 and H2.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -20,7 +20,8 @@
 - 855 library functions are named; 123 names are only likely (`process/notes/library_names.csv`).
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
-- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` (39 of 48 samples, the next build 11; `docs/compiler.md`). F2 studies the rest.
+- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` for main, sound and modules; `classFADE` is `-O0` (`docs/compiler.md`).
+  Some global pointers are read again after a store; an object that holds the pointer gives this with the unchanged compiler. So no changed compiler. Its natural form: part F9.
 
 ## Decisions
 

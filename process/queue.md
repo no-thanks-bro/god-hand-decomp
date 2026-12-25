@@ -4,9 +4,10 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
-**Part F2: (lane 2) compiler and flags.** `tools/compilers/` holds one build (1.36); fetch the others with `tools/get_compilers.sh --candidates` (allowed). Compile small sure functions (getters, constructors, matrix and list helpers; from main, the sound code and three rooms) with it and the usual flags (`-O2`, `-G0`, `-fno-exceptions`, `-fno-rtti`, ...) by `tools/bakeoff.py`; write at least 40 samples yourself. Test both rules of
-`tools/late_loads.py` apart. Look for files with other levels (`-O0`, `-O1`). Output: `config/compiler.json`, `docs/compiler.md` with the numbers. The changed
-compiler is the last resort: first every original build and flag; terms in `CLAUDE.md` §4. If only it matches some samples, report them in `MAIN:` with the numbers for each build.
+**Part F9: (lane 2) the form of the global pointers.** `process/leads/compiler.md`, `docs/compiler.md`. The game reads `pCamWork`, `g_Sce`, `g_SaveManager` and one or more globals of each of 28 rooms again after a store through a pointer. With the unchanged compiler, which is decided and stays,
+an object that holds the pointer gives this; a plain pointer does not. (a) Which declarations a programmer would write give it: a class with a pointer and `operator->` or a conversion, a template of such, a member of a larger object, an array, a `static` member, `volatile`, a reference, an access through an inline getter? Search the game for proof of one:
+initialisers of these globals, their size and place in `.bss`, neighbours, a constructor, how they are assigned and passed on, functions where two forms differ. (b) Test the best on at least 15 functions of five rooms and of main, also on functions that do NOT read again: a form that is right for one group must not break the other.
+(c) Rule 2 (one constant of two widths): `Light_curent_set2`, `Del_LightData`. (d) Unit `classFADE` (0x307208 to 0x3078dc) of its own with `opt` 0 in `config/units.csv`; look for its neighbours at the same level. Output: the rule in `docs/compiler.md` and two lines for every agent in `process/guide.md`.
 
 **Part F3b: (lane 3) C++ in the build of main, the rest.** F3 landed the linker step (`tools/deadstrip.py`) with `src/cRelSys.cpp`. Open: (a) blocker: `comparison()` in `tools/progress.py` refuses
 a main file with a removed function ("C, but not compared"), because an empty answer of `not_compared` falls back to the old list. Accept exactly the names that `deadstrip.strip()` put into `unit['gone']` in this build, nothing else.
