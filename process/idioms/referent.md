@@ -21,5 +21,5 @@ Also printed when all operations and registers are right and only an immediate d
 - `lui; addiu` of an address in the middle of another function, or in front of a table -> a table with an index that does not start at 0: `&tbl[no - 5]`.
 - A jump table `jtbl_...` differs only by its place -> data.md; by its entries -> flow.md, "Switch".
 - A symbol that holds a size (`_heap_size`, `_stack_size`) is made by the linker: `(u32)&_heap_size`.
-- **`mips-ps2-decompals-ld: Segmentation fault` in the full build, `try.py` says MATCH**: a called function is undefined; the linker crashes in place of naming it.
+- **`mips-ps2-decompals-ld: Segmentation fault` in the full build, `try.py` says MATCH**: a name is undefined. The lines behind `link.py:` name it, its user and the line for `config/symbols/`; `try.py` says it before the build (`link: ...`).
   A line `func_ADDRESS__Fff` in a table of names is not taken over by the assembly: give a real name with `tools/rename_func.py main:0xADDRESS Name__Fff`, or declare it `extern "C"` as `func_ADDRESS`.

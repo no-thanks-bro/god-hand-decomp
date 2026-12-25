@@ -35,7 +35,7 @@ import split  # noqa: E402
 import tree  # noqa: E402
 
 AS = 'mips-ps2-decompals-as -EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -I include -I .'
-LD = 'mips-ps2-decompals-ld -EL'
+LD = 'python3 tools/link.py'
 NAME = 'SLUS_215.03'
 RULES = '''# written by configure.py
 builddir = build
@@ -59,7 +59,7 @@ rule deadstrip
   restat = 1
   description = fit $unit
 rule ld
-  command = %s $in -T $script -Map $map -o $out
+  command = %s -T $script -Map $map -o $out $in
   description = ld $out
 rule raw
   command = mips-ps2-decompals-objcopy -O binary $in $out
@@ -190,7 +190,7 @@ def main():
     write('build/%s.ld' % NAME, linker_script(m, table, objs, data))
     done = [u for u in objs if source(u)]       # the first copy of an inline function or a virtual table counts
     every = [objs[u] for u in done] + list(data.values()) + [objs[u] for u in objs if u not in done] + ['build/asm/%s.o' % x for x in raw] + ['build/asm/sndata.o']
-    n.append('build build/%s.elf: ld %s | build/%s.ld asm/undefined_funcs.txt asm/undefined_syms.txt asm/names.ld asm/inline.ld asm/vtables.ld\n'
+    n.append('build build/%s.elf: ld %s | build/%s.ld asm/undefined_funcs.txt asm/undefined_syms.txt asm/names.ld asm/inline.ld asm/vtables.ld tools/link.py\n'
              '  script = build/%s.ld\n  map = build/%s.map' % (NAME, ' '.join(every), NAME, NAME, NAME))
     n.append('build build/out/%s: raw build/%s.elf' % (NAME, NAME))
     n.append('default build/out/%s' % NAME)

@@ -30,6 +30,8 @@ A function, member or constant that does not exist: the three nearest real names
 
 `unnamed: x = main:0x...` under a MATCH: the original has no name for that address and neither do
 our tables; the name was accepted. Give it that name (tools/given.py), the link needs it.
+`link: x: nobody defines it` at the end (main program): the link will fail on this name; the line below it says which
+line in config/symbols/ is missing, or which name the address has already (tools/link.py). It changes no result.
 
 Attempt log: build/attempts.jsonl, one line per run and function (function, hash of its preprocessed
 text, score). The same text again says so and is no new run; after 4 runs without a better score:
@@ -63,6 +65,11 @@ SKIP = "-DSKIP_ASM"         # include_asm.h: INCLUDE_ASM leaves nothing at all i
 def nearest():
     """tools/nearest.py; not a plain import, because it has no part in a result (store.scripts() counts the imports)."""
     return importlib.import_module("nearest")
+
+
+def link():
+    """tools/link.py, for the same reason."""
+    return importlib.import_module("link")
 
 
 def room(n):
@@ -344,11 +351,12 @@ def layout(obj, org, res, whole):
     return out
 
 
-def evaluate(src, specs, image, every=False, data=False, profile=None, flags=None, add="", auto=None, home=None, order=None, lost=None, ready=None):
+def evaluate(src, specs, image, every=False, data=False, profile=None, flags=None, add="", auto=None, home=None, order=None, lost=None, ready=None, links=None):
     """Compile and compare. -> (cc.Result, [objcmp.Result], [data rows], [errors]).
     home: the source file that src is a version of. order: a list that gets what layout() finds.
     lost: with every, a list that gets left_out(): the number of functions without an original, and what to say about them.
-    ready: what build() gave for the same source and settings."""
+    ready: what build() gave for the same source and settings.
+    links: a list that gets the names that the link of the main program will not find."""
     r, obj = ready or build(src, profile, flags, image, add)
     whole = obj
     if not obj.clean():
@@ -370,6 +378,8 @@ def evaluate(src, specs, image, every=False, data=False, profile=None, flags=Non
         fmap.update({s[0]: org.addr[s[0]] for s in obj.syms if s[4] == 2 and s[0] in fmap and s[0] in org.addr})
     for n, f in todo:
         res.append(objcmp.compare(obj, n, org, f, fmap))
+    if links is not None and org.name == "main":
+        links += link().ahead(obj, cc.rel(home or src), org, res)
     if lost is not None and every:
         lost += left_out(obj, org, res, home or src)
     if order is not None and every and all(x.match for x in res):
@@ -599,9 +609,9 @@ def main():
         return max(run_variants(a, im) for im in images)
     code, js = 0, []
     for im in images:
-        order, lost = [], []
+        order, lost, links = [], [], []
         try:
-            c, res, data, errs = evaluate(a.src, a.func, im, a.all, a.data, a.profile, a.flags, a.add, order=order, lost=lost)
+            c, res, data, errs = evaluate(a.src, a.func, im, a.all, a.data, a.profile, a.flags, a.add, order=order, lost=lost, links=links)
         except cc.CompileError as e:
             lines = str(e).split("\n")
             print("COMPILE ERROR %s: %s" % (a.src, "\n".join(lines[:25] + (["..."] if len(lines) > 25 else []))))
@@ -629,6 +639,8 @@ def main():
         missing, texts = lost or (0, [])
         for e in errs + texts + ["data order, " + x for x in order]:
             print("ERROR " + e, file=sys.stderr if a.json else sys.stdout)
+        for x in links if not a.json else ():
+            print(x if x.startswith(" ") else "link: " + x)
         bad = [d for d in data if d[0] is False]
         if a.data and a.json:
             js.append({"data": [dict(ok=o, what=w, detail=d) for o, w, d in data]})

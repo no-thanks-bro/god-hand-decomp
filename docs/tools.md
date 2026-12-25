@@ -22,6 +22,7 @@ build of its own, and all share one store of finished results.
 | `check_files.py`, `progress.py`, `check_rules.py` | hashes of the 82 files; every function against the original; rules for the source |
 | `joinlines.py` | joins two versions of a file line by line where git calls it a conflict: changes in neighbouring lines, new rows of a table |
 | `progress_svg.py` | the progress display in `README.md` |
+| `link.py` | links the main program; when that fails it names every function and variable that nobody defines, the file that uses it, and the line for `config/symbols/` or the name the address has already (`test_link.py` tests it). `try.py` says the same before the build |
 | `selftest.py` | tests of the tools themselves, in groups that run side by side (about 40 s); it runs `test_*.py` too. What changes `tools/` lands only with it |
 
 ## Look something up
