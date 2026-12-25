@@ -82,11 +82,11 @@ int cAdxTest::afsPlay(AFS_WRK *afs) {
             afs->m_Error = error;
             return 1;
         }
-        func_0032DE88(aixPlay->m_Aixp, 1);
+        AIXP_SetLpSw(aixPlay->m_Aixp, 1);
         func_0032DEF8(aixPlay->m_Aixp, 1);
         func_0032DF70(aixPlay->m_Aixp, 1, 1);
         afs->m_Pause = 0;
-        func_0032E040(aixPlay->m_Aixp, 0);
+        AIXP_Pause(aixPlay->m_Aixp, 0);
         aixPlay->m_Info.m_NumSmpl = aixSelect->m_Info.m_NumSmpl;
         aixPlay->m_Info.m_Sfreq = aixSelect->m_Info.m_Sfreq;
         aixPlay->m_Info.m_NumTrack = aixSelect->m_Info.m_NumTrack;
@@ -94,7 +94,7 @@ int cAdxTest::afsPlay(AFS_WRK *afs) {
         aixPlay->m_Info.m_NumSong = aixSelect->m_Info.m_NumSong;
         afsSetVol(afs, 1);
         afsSetPan(afs, 1);
-        func_0032DA28(aixPlay->m_Aixp, 0xFF, m_AfsId);
+        AIXP_StartAfs(aixPlay->m_Aixp, 0xFF, m_AfsId);
         afs->m_Id = m_AfsId;
         afs->m_Type |= AFS_WRK::PLAY_AIX;
     } else {
@@ -126,14 +126,14 @@ void cAdxTest::afsSetVol(AFS_WRK *afs, unsigned char aix) {
         if (afsIsMute(play)) {
             for (int i = 0; i < play->m_Info.m_NumTrack; i++) {
                 if (play->m_Mute[i + 1]) {
-                    func_0032EC78(play->m_Aixp, i, VOL_MIN);
+                    AIXP_SetOutVol(play->m_Aixp, i, VOL_MIN);
                 } else {
-                    func_0032EC78(play->m_Aixp, i, afs->m_Vol[i + 1]);
+                    AIXP_SetOutVol(play->m_Aixp, i, afs->m_Vol[i + 1]);
                 }
             }
         } else {
             for (int i = 0; i < play->m_Info.m_NumTrack; i++) {
-                func_0032EC78(play->m_Aixp, i, afs->m_Vol[i + 1]);
+                AIXP_SetOutVol(play->m_Aixp, i, afs->m_Vol[i + 1]);
             }
         }
     } else {
@@ -155,7 +155,7 @@ void cAdxTest::afsSetPan(AFS_WRK *afs, unsigned char aix) {
         AIXP_WRK *play = &afs->m_AixPlay;
 
         for (int i = 0; i < play->m_Info.m_NumTrack; i++) {
-            ADXT adxt = func_0032DCD0(play->m_Aixp, i);
+            ADXT adxt = AIXP_GetAdxt(play->m_Aixp, i);
             ADXT_SetOutPan(adxt, 0, afs->m_PanL[i + 1]);
             ADXT_SetOutPan(adxt, 1, afs->m_PanR[i + 1]);
         }
@@ -236,12 +236,12 @@ void cAdxTest::afsGetStat(AFS_WRK *afs) {
         AIXP_WRK *play = &afs->m_AixPlay;
 
         if (play->m_Aixp) {
-            afs->m_Stat = func_0032DC58(play->m_Aixp);
+            afs->m_Stat = AIXP_GetStat(play->m_Aixp);
         } else {
             afs->m_Stat = -1;
         }
         if (afs->m_Stat >= 0) {
-            ADXT adxt = func_0032DCD0(play->m_Aixp, 0);
+            ADXT adxt = AIXP_GetAdxt(play->m_Aixp, 0);
             if (adxt) {
                 ADXT_GetTime(adxt, &play->m_Time, &tscale);
             }
@@ -381,12 +381,12 @@ void cAdxTest::afsChangeVol(AFS_WRK *afs) {
         if (play->m_Aixp) {
             if (afs->m_Track) {
                 if (!play->m_Mute[afs->m_Track]) {
-                    func_0032EC78(play->m_Aixp, afs->m_Track - 1, afs->m_Vol[afs->m_Track]);
+                    AIXP_SetOutVol(play->m_Aixp, afs->m_Track - 1, afs->m_Vol[afs->m_Track]);
                 }
             } else {
                 for (int i = 0; i < play->m_Info.m_NumTrack; i++) {
                     if (!play->m_Mute[i + 1]) {
-                        func_0032EC78(play->m_Aixp, i, afs->m_Vol[afs->m_Track]);
+                        AIXP_SetOutVol(play->m_Aixp, i, afs->m_Vol[afs->m_Track]);
                     }
                 }
             }
@@ -452,10 +452,10 @@ void cAdxTest::afsChangePan(AFS_WRK *afs, unsigned char ch) {
 
         if (play->m_Aixp) {
             if (afs->m_Track) {
-                ADXT_SetOutPan(func_0032DCD0(play->m_Aixp, afs->m_Track - 1), no, pan[afs->m_Track]);
+                ADXT_SetOutPan(AIXP_GetAdxt(play->m_Aixp, afs->m_Track - 1), no, pan[afs->m_Track]);
             } else {
                 for (int i = 0; i < play->m_Info.m_NumTrack; i++) {
-                    ADXT_SetOutPan(func_0032DCD0(play->m_Aixp, i), no, pan[i + 1]);
+                    ADXT_SetOutPan(AIXP_GetAdxt(play->m_Aixp, i), no, pan[i + 1]);
                 }
             }
         }
@@ -543,18 +543,18 @@ void cAdxTest::afsEditMute(sdeTestMenu *menu) {
         if (play->m_Aixp) {
             if (afs->m_Track) {
                 if (play->m_Mute[afs->m_Track]) {
-                    func_0032EC78(play->m_Aixp, afs->m_Track - 1, VOL_MIN);
+                    AIXP_SetOutVol(play->m_Aixp, afs->m_Track - 1, VOL_MIN);
                 } else {
-                    func_0032EC78(play->m_Aixp, afs->m_Track - 1, afs->m_Vol[afs->m_Track]);
+                    AIXP_SetOutVol(play->m_Aixp, afs->m_Track - 1, afs->m_Vol[afs->m_Track]);
                 }
             } else {
                 if (play->m_Mute[afs->m_Track]) {
                     for (int i = 0; i < play->m_Info.m_NumTrack; i++) {
-                        func_0032EC78(play->m_Aixp, i, VOL_MIN);
+                        AIXP_SetOutVol(play->m_Aixp, i, VOL_MIN);
                     }
                 } else {
                     for (int i = 0; i < play->m_Info.m_NumTrack; i++) {
-                        func_0032EC78(play->m_Aixp, i, afs->m_Vol[i + 1]);
+                        AIXP_SetOutVol(play->m_Aixp, i, afs->m_Vol[i + 1]);
                     }
                 }
             }
