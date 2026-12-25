@@ -65,4 +65,6 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
 - A copy of a pointer in front of each inner loop, used only there -> an inline function takes the variable by reference.
 - `for (i = 0; i < num; i++, no++)`: two counters give two groups of addresses; the second vanishes.
 - Two constants of a loop in each other's saved register, uses equal -> one instruction more or less in the loop turns it (an argument taken into a variable first).
+- `lbu v0; beq v0,i; daddu v1,v0` (a loaded bound is copied before the loop), ours loads it into `v1` at once -> the bound is read in the loop's condition, not in a local
+  (`p < m_pList->m_pEnd`), or through a getter with the member's narrow type: `getPartsNum() != i` (`cOmDoor::Initialize`).
 - The game jumps to the test at the bottom (`b`), ours copies the test in front of the loop -> a part of the test is an inline function that takes a `const int &`: `i < getGroupEnd(group)` (`cOl12::breakGroup`).

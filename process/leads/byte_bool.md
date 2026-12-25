@@ -13,3 +13,5 @@ An option of the compiler build itself (its help: "byte sized bool type"); witho
 - The limits must be parameters: with constants in the test itself the compiler makes one subtraction and one `sltiu` of it. Object numbers go by value (`isIdInRange`, `objId.h`: no store to the stack), `getParts` by reference (`range.h`).
 - `em->checkDeadFlag() != true` gives `xori v0,1; movn`; `!em->checkDeadFlag()` gives `movz` or a branch (r6xx has the branch).
 - After the switch: members that are `u8` and hold only 0 or 1 can be `bool`; drafts with `u8` results, casts or `? 1 : 0` around a test are worth another look (`tools/retry_parked.py`).
+- `bitTest` and `flagTest` (`bit.h`) return `bool` too: with `s64` the 1 of `bitTest(..) == true` was another constant than the one of a `bool` function, and one register over the calls was missing
+  (`cOmBase::canTarget`, `dropItem`, `cOmDoor::setOpen`). All files that use them compare as before.

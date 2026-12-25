@@ -1,6 +1,8 @@
-/* R0_break__7cOmDoor, 98.8% (243 of 243). In front of the loop at the end the constants stand in another order: the game has 1 ($s7), -1000.0f, g_EmManage, the address of the vector, 0x60;
-   ours has the address of the vector, -1000.0f, 0x60, 1, g_EmManage. Excluded: a pointer to the piece, m_pPiece + i, break in place of the second condition.
-   Next idea: the same cause as in Initialize (m_PieceNum). The 5 is a bit of m_OmFlag that has no name yet (include/cOmBase.h). */
+/* R0_break__7cOmDoor, 99.2% (243 of 243). In front of the loop at the end the constants stand in another order: the game has 1 ($s7), -1000.0f, g_EmManage, the address of the matrix, 0x60;
+   ours has the address of the matrix in front and the 1 behind -1000.0f. tools/loops.py: the first pass sees 63 instructions and leaves the 1 and g_EmManage for the second one.
+   getPartsNum() in the test (right in Initialize and setAllPiece) gives 241 instructions here (89%): no register is kept for the 1.
+   Excluded: helpers around move() by number, by pointer, for the whole loop; break in place of the second condition; a pointer to the piece; y in front of the loop; bool for m_Active.
+   Next: what makes the loop shorter or longer in the first pass. */
 void cOmDoor::R0_break() {
     switch (m_Rno1) {
     case BREAK_INIT: {
@@ -48,10 +50,8 @@ void cOmDoor::R0_break() {
         break;
     }
 
-    for (int i = 1; i < m_PieceNum; i++) {
-        if (m_PartsNum == i) {
-            break;
-        }
-        m_pPiece[i].move(-1000.0f);
+    for (int i = 1; i < m_PieceNum && m_PartsNum != i; i++) {
+        f32 minSpeedY = -1000.0f;
+        m_pPiece[i].move(minSpeedY);
     }
 }

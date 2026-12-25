@@ -27,7 +27,19 @@ cOmDoor::~cOmDoor() {
     releaseObjCollision();
 }
 
-INCLUDE_ASM(Initialize__7cOmDoor);
+int cOmDoor::Initialize() {
+    setMeshDispFromLayer(LAYER_WHOLE, true);
+    setMeshDispFromLayer(LAYER_BROKEN, false);
+    for (int i = 1; i < m_PieceNum && getPartsNum() != i; i++) {
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    bitOn(m_OmFlag, OM_FLAG_HIDE);
+    if (m_pDamageTake) {
+        m_pDamageTake->m_Flag |= 1;
+    }
+    return 1;
+}
 
 void cOmDoor::Move() {
     if (moveBegin()) {
@@ -184,9 +196,74 @@ void cOmDoor::setPiece(int no, const cVec &speed, const cVec &rotSpeed) {
     m_pPiece[no].start(&getParts(no)->m_Mtx, spd, rot, -0.02f);
 }
 
-INCLUDE_ASM(setAllPiece__7cOmDoor);
+void cOmDoor::setAllPiece() {
+    if (m_pDamageTake) {
+        m_pDamageTake->SetDamageCollActive(false);
+    }
+    getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_DISP;
+    getMeshPtr(MESH_WHOLE)->m_Flag &= ~MESH::NO_DISP;
+    getMeshPtr(MESH_WHOLE)->m_Flag |= MESH::NO_TRANS;
+    getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_TRANS;
+    m_ModelFlag |= 0x10000;
+    for (int i = 1; i < m_PieceNum && getPartsNum() != i; i++) {
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    calcParts();
 
-INCLUDE_ASM(setOpen__7cOmDoor13eDoorOpenKindb);
+    cVec speed = m_BreakSpeed;
+    cVec rotSpeed(0.0f, 0.0f, 0.0f);
+    speed *= 0.01f;
+    speed.y += 0.02f;
+    for (u32 i = 1; i < m_PieceNum; i++) {
+        if (m_PartsNum == i) {
+            break;
+        }
+        setPiece(i, speed, rotSpeed);
+    }
+}
+
+void cOmDoor::setOpen(eDoorOpenKind kind, bool now) {
+    if (bitTest(m_DoorFlag, DOOR_FLAG_OPEN) == 1 || bitTest(m_DoorFlag, DOOR_FLAG_LOCK) == 1 || m_Rno0 >= R0_BREAK) {
+        return;
+    }
+    m_CloseAng = m_Rot.y;
+    switch (kind) {
+    case DOOR_OPEN_MINUS:
+        switch (m_Id) {
+        case OBJ_ID_OM14:
+        case OBJ_ID_OM54:
+        case OBJ_ID_OL20:
+            m_OpenAng = Adjust_theta(m_Rot.y - PI / 2);
+            break;
+        default:
+            m_OpenAng = Adjust_theta(m_Rot.y - PI * 100 / 180);
+            break;
+        }
+        break;
+    case DOOR_OPEN_PLUS:
+        switch (m_Id) {
+        case OBJ_ID_OM14:
+        case OBJ_ID_OM54:
+        case OBJ_ID_OL20:
+            m_OpenAng = Adjust_theta(m_Rot.y + PI / 2);
+            break;
+        default:
+            m_OpenAng = Adjust_theta(m_Rot.y + PI * 100 / 180);
+            break;
+        }
+        break;
+    }
+    bitOn(m_DoorFlag, DOOR_FLAG_OPEN);
+    if (!now) {
+        m_Rno0 = R0_WAIT;
+        m_Rno1 = R1_OPEN;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+    } else {
+        m_Rot.y = m_OpenAng;
+    }
+}
 
 void cOmDoor::setClose(bool now) {
     if (!bitTest(m_DoorFlag, DOOR_FLAG_OPEN) || bitTest(m_DoorFlag, DOOR_FLAG_LOCK) == 1 || m_Rno0 >= R0_BREAK) {
@@ -227,4 +304,26 @@ void cOmDoor::releaseObjCollision() {
     }
 }
 
-INCLUDE_ASM(checkTouch__7cOmDoor);
+void cOmDoor::checkTouch() {
+    if (m_pObjColl) {
+        cObj **list = m_pObjColl->m_pTouchObj;
+        if (list[0]) {
+            u32 num = m_pObjColl->m_TouchNum;
+            for (u32 i = 0; i < num; i++) {
+                int id = list[i]->m_Id;
+                if (isIdInRange(id, OBJ_ID_PL, 0x1FF) == true || isIdInRange(id, OBJ_ID_EM, OBJ_ID_OM) == true) {
+                    m_pTouchObj = list[i];
+                    m_TouchCount++;
+                    break;
+                }
+            }
+        } else {
+            m_pTouchObj = 0;
+            m_TouchCount = 0;
+        }
+        m_pObjColl->clearTouch();
+    } else {
+        m_pTouchObj = 0;
+        m_TouchCount = 0;
+    }
+}

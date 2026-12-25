@@ -1,10 +1,10 @@
-/* 93%, same length: only $v0 and $v1 are swapped from `damage *= 2` to the store of m_Hp, and one `beqz` is a `beql` in the game. The padding in front of `div.s` is right.
-   Tried without a change: the hit points as if / else both ways, as ?:, as inline function, with a local for m_HpMax; damage as ?:.
-   Next: tools/lreg.py on the pseudo of `damage * 2`. Needs g_HeatSys (cHeatSys.h, u8 at 0x10: damage counts twice).
-   cVec needs, in front of magnitude() (it is called, not inlined):
-     cVec operator*(f32 s) const { cVec r = *this; r *= s; return r; }
-     cVec normalize() const { cVec r; f32 length = magnitude(); if (length > 0.0f) { f32 s = 1.0f / length; r.x = x * s; r.y = y * s; r.z = z * s; r.w = w; } return r; } */
+/* 93.4%, same length: only $v0 and $v1 are swapped from `damage *= 2` to the store of m_Hp, and one `beqz` is a `beql` in the game. The padding in front of `div.s` is right.
+   Compiles with the present headers. Tried without a change: the hit points as if / else both ways, as ?:, as inline function, with a local for m_HpMax; damage as ?:.
+   The limit put into hp first (`if (hp > m_HpMax) hp = m_HpMax; m_Hp = hp;`): 74%.
+   Next: tools/lreg.py on the pseudo of `damage * 2`. */
 #include "cOmBase.h"
+#include "cDamageUnit.h"
+#include "cHeatSys.h"
 
 int cOmBase::checkDamage(cDamageTake *take) {
     if (bitTest(m_OmFlag, 1) == 1) {
@@ -17,7 +17,7 @@ int cOmBase::checkDamage(cDamageTake *take) {
     setDamageFlag(take);
     if (bitTest(m_OmFlag, 11) == 1 && !bitTest(m_DamageFlag, 1) && !bitTest(m_DamageFlag, 0)) return 0;
     int damage = take->m_Damage;
-    if (g_HeatSys.m_IsHeat) {
+    if (g_HeatSys.m_HeatMode) {
         damage *= 2;
     }
     int hp = m_Hp - damage;
@@ -26,7 +26,7 @@ int cOmBase::checkDamage(cDamageTake *take) {
     } else {
         m_Hp = hp;
     }
-    field_0x54c = 3.0f;
+    m_MutekiTime = 3.0f;
     cVec dir = take->m_HitVec;
     dir = dir.normalize();
     if (damage > 60) {

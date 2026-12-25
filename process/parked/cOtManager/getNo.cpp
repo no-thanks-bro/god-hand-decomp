@@ -1,5 +1,8 @@
 /* getNo, 92%: only the register of the converted value differs (the game converts $f0 into $f0, ours $f1 into $f0 or the reverse).
    Excluded: 300 forms of toNo() (types of result and parameter, reference, product inside or outside, casts, one or two returns). Next: permute.py */
+#include "cOtManager.h"
+#include "cCamera.h"
+#include "libvu0.h"
 static inline u32 toNo(f32 z) {
     if (z < 0.0f) {
         return 0;

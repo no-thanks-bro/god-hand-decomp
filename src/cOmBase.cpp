@@ -3,6 +3,7 @@
 #include "cCollisionScroll.h"
 #include "cCollisionSolidManage.h"
 #include "cDamageUnit.h"
+#include "cEmManage.h"
 #include "cRoomSave.h"
 #include "dbObj.h"
 #include "stageData.h"
@@ -124,7 +125,24 @@ void cOmBase::setMeshTransFromLayer(u32 layer, bool trans) {
 
 INCLUDE_ASM(checkDamage__7cOmBaseP11cDamageTake);
 
-INCLUDE_ASM(setDamageFlag__7cOmBaseP11cDamageTake);
+void cOmBase::setDamageFlag(cDamageTake *take) {
+    s16 type = take->field_0x46;
+    switch (type) {
+    case 0x2E:
+    case 0x2F:
+        bitOn(m_DamageFlag, 0);
+        break;
+    }
+    if (type != 7 && type != 8 && type != 0x15 && type != 0x13 && type != 0x18 && type != 0x1C && type != 0x21 && type != 0x22 && type != 0x29 && type != 0x2A &&
+        type != 0x2B && type != 0x31) {
+        if (take->m_pHitObj && isIdInRange(take->m_pHitObj->m_Id, OBJ_ID_PL, 0x1FF) == true && take->m_Damage > 10) {
+            bitOn(m_DamageFlag, 1);
+        }
+    }
+    if ((type >= 8 && type <= 0xB) || type == 0x1C || type == 0x30 || type == 0x52) {
+        bitOn(m_DamageFlag, 2);
+    }
+}
 
 void cOmBase::setScrSollEnable(bool enable) {
     u64 name = m_ScrName;
@@ -178,7 +196,27 @@ bool cOmBase::canCarry() {
     return false;
 }
 
-INCLUDE_ASM(canTarget__7cOmBase);
+bool cOmBase::canTarget() {
+    if (bitTest(m_OmStat, OM_STAT_NO_BREAK) == true) {
+        return false;
+    }
+    if (bitTest(m_OmFlag, OM_FLAG_NO_TARGET) == true) {
+        return false;
+    }
+    if (canItemDrop() == true) {
+        switch (m_Id) {
+        case 0x3DA:
+        case 0x3DB:
+        case 0x3DC:
+        case 0x3DD:
+        case 0x3EA:
+            break;
+        default:
+            return true;
+        }
+    }
+    return bitTest(m_OmFlag, OM_FLAG_TARGET);
+}
 
 bool cOmBase::canItemDrop() {
     if (bitTest(m_OmStat, OM_STAT_NO_BREAK) == true) {
@@ -229,7 +267,19 @@ bool cOmBase::canItemDrop() {
     return false;
 }
 
-INCLUDE_ASM(dropItem__7cOmBase);
+void cOmBase::dropItem() {
+    if (bitTest(m_OmStat, OM_STAT_DROPPED) == true) {
+        return;
+    }
+    bitOn(m_OmStat, OM_STAT_DROPPED);
+    if (canItemDrop() == true) {
+        if (m_DropItem != OBJ_ID_NONE) {
+            g_EmManage.CreateItem(*m_pPos, (eObjId)m_DropItem, 0);
+        } else {
+            g_EmManage.CreateItem(*m_pPos, OBJ_ID_NONE, 0);
+        }
+    }
+}
 
 INCLUDE_ASM(calcParabolaVector__7cOmBaseR4cVecRC4cVecT2ff);
 
@@ -250,4 +300,6 @@ void cOmBase::setRot(const cVec &rot) {
 
 INCLUDE_ASM(setPickUpButton__7cOmBasef);
 
-INCLUDE_ASM(isItem__C7cOmBase);
+bool cOmBase::isItem() const {
+    return isIdInRange(m_Id, 0x3C0, 0x400);
+}
