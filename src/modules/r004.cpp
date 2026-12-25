@@ -2,7 +2,6 @@
 
 #include "cEvent.h"
 #include "cScenario.h"
-#include "include_asm.h"
 
 class cR004 {
 };
@@ -26,5 +25,3 @@ static void taskEvent() {
     Event.beginReserveJump();
     Sce()->exit();
 }
-
-INCLUDE_DATA

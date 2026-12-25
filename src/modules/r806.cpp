@@ -21,7 +21,6 @@
 #include "types.h"
 #include "vec.h"
 
-
 class cR806 {
 public:
     static void checkEvent32();

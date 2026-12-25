@@ -108,7 +108,7 @@ public:
     }
     void clearReserveEventWork() { memset(m_pReserve, 0, sizeof(EVENT_RESERVE)); }
     f32 getReserveJumpAngY() { return m_pReserve->m_AngY; }
-    cVec getReserveJumpPosition();
+    cVec getReserveJumpPosition() { return m_pReserve->m_Pos; }
     u16 getReserveJmpPointNo() { return m_pReserve->m_PointNo; }
     u16 getReserveRoomNo() { return m_pReserve->m_RoomNo; }
     int isSetReserveEventSaveEnable2() { return (m_pReserve->m_Flag >> EVENT_RESERVE::RESERVE_SAVE_ENABLE2) & 1; }
