@@ -24,6 +24,7 @@ class cEm00 : public cEmBase {
 public:
     void offSunglass(bool a);
     void setEm65Separate();
+    int ckBananaDance();
     bool isClothWind(); /* GUESS: the name; for the kind OBJ_ID_EM11 only: cEm12 blows its cloth up */
 
     u8 field_0x670[0x1310]; /* 0x670 */

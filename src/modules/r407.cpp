@@ -1,4 +1,5 @@
 #include <new>
+#include <stl_algobase.h>
 
 #include "cCollisionScroll.h"
 #include "cEmSetParam.h"
@@ -8,11 +9,8 @@
 #include "cScenario.h"
 #include "cScrArray.h"
 #include "cSnd.h"
-#include "include_asm.h"
 #include "types.h"
 #include "vec.h"
-
-INCLUDE_DATA
 
 /* when three of the five enemies are dead, the shutter opens and one more comes */
 class cR407 {

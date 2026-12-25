@@ -122,6 +122,7 @@ enum eObjId {
     OBJ_ID_OM71 = 0x371,
     OBJ_ID_OM81 = 0x381,
     OBJ_ID_OMB0 = 0x3B0,
+    OBJ_ID_OMB1 = 0x3B1,
     OBJ_ID_OMB2 = 0x3B2,
     OBJ_ID_OMB3 = 0x3B3,
     OBJ_ID_OMB5 = 0x3B5,

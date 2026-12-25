@@ -23,5 +23,6 @@ public:
 };
 
 cPlBase *Getplayer();
+void setPlayerPos(const cVec &pos, f32 angY);
 
 #endif

@@ -99,4 +99,8 @@ r04e, r400, r023, r202, r401, r704 match complete with stand-ins; r801 lacks one
 - `cOmSub.h` (doors, shutters, sinking floors; 0x160 bytes, inline constructor), `cScrArray.h` (`scrArray.SearchScroll("name")`), `cGame.h` (`Game`) are there. `classflow.py` gives `cOmSub` 0x170: r105 has a member behind it.
 - `cScenario::setCam` returns `int`: the register of the next `sleep` shows it (r805). `cRoomSave::getFree` returns `int &` (r402 compares with a sign).
 - A block of flags of `Sys` in one place (r406): the base register is the word that the source touches first, here `m_Flag5e4` before `m_StopFlag`.
-- Next: r303, r203, r500, r800, r506, r007, r302, r503, r408 (not begun).
+- r303, r203, r800, r406, r407 are whole; r500 lacks `QuoitsEventHuman`, `QuoitsEventEnemy` (`process/parked/r500/`). Next: r506, r007, r302, r503, r408 (not begun).
+- r506: the class is 0x1D4 bytes, three `cSceAtUnit` (0x00, 0x9C, 0x138: the messages 0x1003 to 0x1005 where the enemies died); its tasks get the object as argument: `taskExec((void *)cR506::DropTask, this, -1)`.
+- `cOmSub` is 0x160 bytes: in r800 it is the last local, the saved registers follow at once. `cOmSub::addChild` (inline, our name): the loop over `m_pChild`. No room so far says more about the size of `cScrArray`.
+- New, only with what the rooms use: `pl00.h` (`(pl00 *)Getplayer()`; whether `Getplayer` itself returns `pl00 *` is open), `cOl0c.h`, `Cloth.h` (0x1030 bytes, at 0x1AE0 of `cOl0c`). Their files own them: replace them there.
+- r203: the task that waits is in no class; `MoveFlag` stands in a namespace without a name. A lower limit of a float that goes on as an argument: `f32 power = wind < 0.0f ? 0.0f : wind;`, not an `if` (a `mov.s` is missing with it).

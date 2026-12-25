@@ -1,0 +1,27 @@
+/* The player; only what other files use so far. */
+#ifndef PL00_H
+#define PL00_H
+
+#include "types.h"
+#include "cPlBase.h"
+
+class cOmThrow;
+class cOmWeapon;
+
+class pl00 : public cPlBase {
+public:
+    void clearMotionCam(u32 a, u32 b);
+    void DiscardWeapon();
+    void DiscardThrowObj();
+    void setEventWait();
+    void reset();
+
+    u8 field_0x5b0[0xE8];    /* 0x05B0 */
+    cOmWeapon *m_pWeapon;    /* 0x0698 what he holds, 0 = nothing */
+    int field_0x69c;         /* 0x069C */
+    cOmThrow *m_pThrowObj;   /* 0x06A0 */
+    u8 field_0x6a4[0xFEC];   /* 0x06A4 */
+    /* size 0x1690 */
+};
+
+#endif

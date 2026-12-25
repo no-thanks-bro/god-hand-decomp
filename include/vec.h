@@ -141,4 +141,6 @@ public:
     operator const Row *() const { return m; }
 } __attribute__((aligned(16)));
 
+void VecRotVec(cVec &dst, const cVec &src, const cVec &rot, u8 order); /* src turned by three angles. GUESS: the name order; the rooms give 0 */
+
 #endif

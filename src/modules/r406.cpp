@@ -1,4 +1,5 @@
 #include <new>
+#include <stl_algobase.h>
 
 #include "bit.h"
 #include "cCockpit.h"
@@ -14,13 +15,10 @@
 #include "cScenario.h"
 #include "cScrArray.h"
 #include "cSnd.h"
-#include "include_asm.h"
 #include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
 #include "types.h"
 #include "vec.h"
-
-INCLUDE_DATA
 
 /* the battle on the slope: at half of his strength the enemy ends it, and the way out opens */
 class cR406 {
