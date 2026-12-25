@@ -1,0 +1,230 @@
+#include <new>
+#include "cOmDoor.h"
+#include "bit.h"
+#include "cCollisionScroll.h"
+#include "cDamageUnit.h"
+#include "cEmBase.h"
+#include "cEmManage.h"
+#include "cPlBase.h"
+#include "cSnd.h"
+#include "espSys.h"
+#include "include_asm.h"
+#include "rnd.h"
+#include "turn.h"
+
+cOmDoor::cOmDoor() {
+    m_DoorFlag = 0;
+    m_pTouchObj = 0;
+    m_TouchCount = 0;
+    m_pObjColl = 0;
+}
+
+cOmDoor::~cOmDoor() {
+    if (m_pDamageTake) {
+        g_DmgManage.ReleaseDamageTake(m_pDamageTake);
+        m_pDamageTake = 0;
+    }
+    releaseObjCollision();
+}
+
+INCLUDE_ASM(Initialize__7cOmDoor);
+
+void cOmDoor::Move() {
+    if (moveBegin()) {
+        if (!bitTest(m_OmStat, OM_STAT_NO_BREAK)) {
+            checkTouch();
+        }
+        OM_FUNC R0_func[] = {
+            (OM_FUNC)&cOmDoor::R0_wait,
+            (OM_FUNC)&cOmDoor::R0_damage,
+            (OM_FUNC)&cOmDoor::R0_break,
+            (OM_FUNC)&cOmDoor::R0_die
+        };
+        (this->*R0_func[m_Rno0])();
+        moveEnd();
+    }
+}
+
+void cOmDoor::R0_wait() {
+    OM_FUNC R1_func[] = {
+        (OM_FUNC)&cOmDoor::R1_idle,
+        (OM_FUNC)&cOmDoor::R1_open,
+        (OM_FUNC)&cOmDoor::R1_close
+    };
+    (this->*R1_func[m_Rno1])();
+    if (checkDamage(m_pDamageTake) == 1) {
+        if (m_Hp <= 0) {
+            m_Rno0 = R0_BREAK;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+            bitOn(m_OmStat, OM_STAT_BREAK);
+        } else {
+            m_Rno0 = R0_DAMAGE;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+    }
+}
+
+void cOmDoor::R1_idle() {
+    if (!bitTest(m_DoorFlag, DOOR_FLAG_OPEN)) {
+        if (m_pTouchObj && m_TouchCount >= 5) {
+            f32 ang = Adjust_theta(m_Rot.y - PI / 2);
+            if (Turn_dest(*m_pPos, ang, *m_pTouchObj->m_pPos, PI) >= 0.0f) {
+                setOpen(DOOR_OPEN_MINUS, false);
+            } else {
+                setOpen(DOOR_OPEN_PLUS, false);
+            }
+        }
+    } else {
+        f32 dist = m_Size.x + 0.7f;
+        f32 range = dist * dist;
+        cVec d = *m_pPos - *Getplayer()->m_pPos;
+        f32 ang = Adjust_theta(m_CloseAng + -PI / 2);
+        if (capVu0LengthSq(d) < range) {
+            cPlBase *pl = Getplayer();
+            if (Dest_ck(*m_pPos, ang, *pl->m_pPos, PI * 100 / 180) == 1) {
+                return;
+            }
+        }
+        bool clear = true;
+        for (EM_NODE *node = g_EmManage.m_pEmTop; node; node = node->m_pNext) {
+            cEmBase *em = node->m_pEm;
+            cVec d = *m_pPos - *em->m_pPos;
+            if (capVu0LengthSq(d) < range && Dest_ck(*m_pPos, ang, *em->m_pPos, PI * 100 / 180) == 1) {
+                clear = false;
+                break;
+            }
+        }
+        if (clear == true) {
+            setClose(false);
+        }
+    }
+}
+
+void cOmDoor::R1_open() {
+    switch (m_Rno2) {
+    case 0:
+        if (m_Id != OBJ_ID_OM14 && m_Id != OBJ_ID_OM54) {
+            Snd.SeCall(SE_BLK_2, 3, *this, 0, 0, 0, 0);
+        }
+        m_Rno2 = 1;
+        m_Rno3 = 0;
+    case 1:
+        m_Rot.y += Turn_dest_dir(m_Rot.y, m_OpenAng, PI * 8 / 180);
+        m_Rot.y = Adjust_theta(m_Rot.y);
+        if (m_Rot.y == m_OpenAng) {
+            m_Rno0 = R0_WAIT;
+            m_Rno1 = R1_IDLE;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
+
+void cOmDoor::R1_close() {
+    switch (m_Rno2) {
+    case 0:
+        if (m_Id != OBJ_ID_OM14 && m_Id != OBJ_ID_OM54) {
+            Snd.SeCall(SE_BLK_2, 3, *this, 0, 0, 0, 0);
+        }
+        m_Rno2 = 1;
+        m_Rno3 = 0;
+    case 1:
+        m_Rot.y += Turn_dest_dir(m_Rot.y, m_CloseAng, PI * 8 / 180);
+        m_Rot.y = Adjust_theta(m_Rot.y);
+        if (m_Rot.y == m_CloseAng) {
+            m_Rno0 = R0_WAIT;
+            m_Rno1 = R1_IDLE;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
+
+void cOmDoor::R0_damage() {
+    switch (m_Rno1) {
+    case 0:
+        m_Timer = 15;
+        m_Rno1 = 1;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+    case 1:
+        if (--m_Timer <= 0) {
+            m_Rno0 = R0_WAIT;
+            m_Rno1 = R1_IDLE;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
+
+INCLUDE_ASM(R0_break__7cOmDoor);
+
+void cOmDoor::R0_die() {
+    dieCommon();
+}
+
+void cOmDoor::setPiece(int no, const cVec &speed, const cVec &rotSpeed) {
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    cVec spd = speed;
+    cVec rot = rotSpeed;
+    spd.x += fRand1_1() * 0.2f;
+    spd.y += fRand0_1() * 0.3f;
+    spd.z += fRand1_1() * 0.2f;
+    rot.x += fRand1_1() * 0.2f;
+    rot.y += fRand1_1() * 0.2f;
+    rot.z += fRand1_1() * 0.2f;
+    m_pPiece[no].start(&getParts(no)->m_Mtx, spd, rot, -0.02f);
+}
+
+INCLUDE_ASM(setAllPiece__7cOmDoor);
+
+INCLUDE_ASM(setOpen__7cOmDoor13eDoorOpenKindb);
+
+void cOmDoor::setClose(bool now) {
+    if (!bitTest(m_DoorFlag, DOOR_FLAG_OPEN) || bitTest(m_DoorFlag, DOOR_FLAG_LOCK) == 1 || m_Rno0 >= R0_BREAK) {
+        return;
+    }
+    bitOff(m_DoorFlag, DOOR_FLAG_OPEN);
+    m_Rno0 = R0_WAIT;
+    m_Rno1 = R1_CLOSE;
+    m_Rno2 = 0;
+    m_Rno3 = 0;
+}
+
+void cOmDoor::setLock(bool lock) {
+    if (lock == true) {
+        bitOn(m_DoorFlag, DOOR_FLAG_LOCK);
+    } else {
+        bitOff(m_DoorFlag, DOOR_FLAG_LOCK);
+    }
+}
+
+void cOmDoor::setBreak() {
+    if (!bitTest(m_OmStat, OM_STAT_NO_BREAK)) {
+        m_BreakSpeed = *m_pPos - m_PosOld;
+        m_Rno0 = R0_BREAK;
+        m_Rno1 = 0;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+        bitOn(m_OmStat, OM_STAT_BREAK);
+    }
+}
+
+INCLUDE_ASM(setObjCollision__7cOmDoor);
+
+void cOmDoor::releaseObjCollision() {
+    if (m_pObjColl) {
+        g_CollScr.release(m_pObjColl);
+        m_pObjColl = 0;
+    }
+}
+
+INCLUDE_ASM(checkTouch__7cOmDoor);

@@ -1,0 +1,11 @@
+image,addr,name,from
+main,0x1bc1c8,R0_wait__7cOmDoor,ours
+main,0x1bc300,R1_idle__7cOmDoor,ours
+main,0x1bc538,R1_open__7cOmDoor,ours
+main,0x1bc610,R1_close__7cOmDoor,ours
+main,0x1bc6e8,R0_damage__7cOmDoor,ours
+main,0x1bc748,R0_break__7cOmDoor,ours
+main,0x1bcb18,R0_die__7cOmDoor,ours
+main,0x1bcb38,setPiece__7cOmDooriRC4cVecT2,ours
+main,0x1bcd70,setAllPiece__7cOmDoor,ours
+main,0x1bd430,checkTouch__7cOmDoor,ours

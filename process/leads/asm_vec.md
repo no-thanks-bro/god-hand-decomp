@@ -32,6 +32,9 @@ Without these helpers no function that makes, copies, adds or scales a `cVec` ca
 Rarer blocks, not in the file yet: add a scalar (`vaddx.xyz`, 6 places: `cOmDoor::setObjCollision`, ...), subtract one (0x1bbc08), `vmul.xyz` (0x15c928, 0x24a0b0), minimum and maximum of two vectors (0x133948, a function of its own),
 product of two matrices (9 places: 0x133bc8, ...). The functions `capVu0...` from 0x1f7d48 and `MtxInverse` are whole blocks too.
 
+Adding a scalar, tried out: `lqc2 $vf4, d; mfc1 $8, s; qmtc2.ni $8, $vf5; vaddx.xyz $vf4, $vf4, $vf5x; sqc2 $vf4, d`, the form of `vu0ScaleVectorXYZ` with the other operation. With it `cOmDoor::setObjCollision` (452 bytes)
+and `cOmDoor2::setObjCollision` (440 bytes) match at the first try (`process/parked/cOmDoor/`, `process/parked/cOmDoor2/`). It is not in `vu0.h`: open are the refutation and the decision.
+
 ## How `cVec` is used
 - `v = a - b;` : zeroed temporary, `vsub`, copy to a second temporary, then `if (this != &o)` and three `lwc1` / `swc1`.  `cVec d = a - b;` has no third part.
 - There is no place of `a + b` or `a * s` that writes to a new vector: it is a copy, then `+=` or `*=`.

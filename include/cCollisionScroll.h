@@ -2,13 +2,14 @@
 #ifndef CCOLLISIONSCROLL_H
 #define CCOLLISIONSCROLL_H
 
+#include <string.h>
+
 #include "types.h"
 #include "vec.h"
 
 struct AK_HIT_INFO;
 class cGameObj;
 class cObj;
-class cCollisionScrollBox;
 
 /* What one face of a shape is.
    GUESS: the names of this type and of its members; the game has none for them */
@@ -20,6 +21,35 @@ struct SCROLL_ATTR {
     u8 field_0xb;  /* 0xB */
     int field_0xc; /* 0xC */
     /* size 0x10 */
+};
+
+/* A shape of the scenery that moves with an object.
+   GUESS: the names of the members and of clearTouch */
+class cCollisionScrollSolid {
+public:
+    enum {
+        TOUCH_MAX = 8
+    };
+
+    virtual ~cCollisionScrollSolid();
+    void clearTouch() {
+        memset(m_pTouchObj, 0, sizeof(m_pTouchObj));
+        m_TouchNum = 0;
+    }
+
+    u8 field_0x00[0x34];          /* 0x00 */
+    cObj *m_pTouchObj[TOUCH_MAX]; /* 0x34: who touches it in this frame */
+    u32 m_TouchNum;               /* 0x54 */
+    u8 field_0x58[0x4];           /* 0x58 */
+    /* the virtual table is at 0x5C, size 0x60 */
+};
+
+class cCollisionScrollBox : public cCollisionScrollSolid {
+public:
+    virtual ~cCollisionScrollBox();
+
+    u8 field_0x60[0x130]; /* 0x60 */
+    /* size 0x190 */
 };
 
 class cCollisionScroll {

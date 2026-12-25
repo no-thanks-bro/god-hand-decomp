@@ -27,6 +27,7 @@ enum eEffId
     eEffId_5 = 5,
     eEffId_7 = 7,
     eEffId_17 = 17,
+    eEffId_26 = 26,
     eEffId_28 = 28,
     eEffId_12 = 0x12,
     eEffId_CB = 0xCB,

@@ -1,4 +1,11 @@
 image,addr,name,from
+main,0x1bd778,R0_wait__8cOmDoor2,ours
+main,0x1bd780,R0_open__8cOmDoor2,ours
+main,0x1bd8c8,R0_close__8cOmDoor2,ours
+main,0x1bd9e0,R0_die__8cOmDoor2,ours
 main,0x1bda00,setObjCollision__8cOmDoor2,ours
 main,0x1bdbb8,releaseObjCollision__8cOmDoor2,ours
 main,0x1bdd88,setOpenHeight__8cOmDoor2f,ours
+main,0x1bdd90,isOpen__8cOmDoor2,ours
+main,0x1bdd98,isMove__8cOmDoor2,ours
+main,0x3bddc8,R0_func,static
