@@ -4,7 +4,7 @@
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P1, F9, F7a, F6c, H1, F8, F4b, P2b, H2b, F6b run in lanes 1 to 10. Next: F7b after F7a, more rooms after F6c, the other pilots after H1 and H2b.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P1, F9, F7a, F6c, H1, F8, F4c, P2b, H2b, F6b run in lanes 1 to 10. Next: F7b after F7a, more rooms after F6c, the other pilots after H1 and H2b.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -15,7 +15,7 @@
 - **Main was dead-stripped by the linker**: unused functions are gone, in units of 8 bytes, so odd ones leave their last word (1,295 such leftovers);
   inline and template functions stand in `.text` with the first file that has them; literals of removed functions stay. The modules are not stripped.
 - **Names**: 2,643 proven names in `config/symbols.csv` (about 1,050 game functions; column `from`: the game's or ours). Classes: `process/notes/class_tree.csv` (326, with base, table, constructor), virtual functions:
-  `process/notes/virtuals.csv` (617 without a name in the game). That code is the same as a named function of a module proves no name.
+  `process/notes/virtuals.csv` (327 of the 617 without a name in the game have one of ours). That code is the same as a named function of a module proves no name.
 - **File borders**: `config/units.csv`, 375 files (350 with code), 63 starts are guesses with their range in the column `between`; starts in `.data` and `.bss` are guesses. How they were found: `process/leads/units.md`. No source paths in main.
 - 855 library functions are named; 123 names are only likely (`process/notes/library_names.csv`).
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
