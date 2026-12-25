@@ -1,2 +1,4 @@
 image,addr,name,from
 main,0x1331b8,SetCollEnable__16cCollisionScrollUlb,ours
+main,0x12ead8,createBox__16cCollisionScrollP4cObjPC7cMatrixRC4cVecN23RC11SCROLL_ATTRN56,ours
+main,0x12ec58,release__16cCollisionScrollP19cCollisionScrollBox,ours

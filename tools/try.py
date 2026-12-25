@@ -293,6 +293,16 @@ def originals(obj, org, src):
     return out
 
 
+def own_statics(org, src):
+    """A static name that several files have means the one of this file, variables too (R0_func of the objects)."""
+    if org.name == "main" and org.several:
+        import given
+        table = given.table_of(cc.rel(src))
+        for g in given.read()[0]:
+            if g.image == org.name and g.name in org.several and g.where.split(":")[0] == table:
+                org.addr[g.name] = g.addr
+
+
 def left_out(obj, org, res, src):
     """[text] for each function of the object that was compared with nothing, or with one of another file."""
     import progress
@@ -364,6 +374,7 @@ def evaluate(src, specs, image, every=False, data=False, profile=None, flags=Non
     unit = cc.config().get("units", {}).get(cc.rel(src), {}).get("images") or module_file(src) or [image]
     at = places(home or src, image, profile, flags, image, add, obj=None if home else whole)
     org = original(image, next(iter(unit)) == image if auto is None else auto)
+    own_statics(org, home or src)
     fmap, res, errs, todo = at or originals(obj, org, home or src), [], [], []
     for s in specs:
         try:
