@@ -4,7 +4,7 @@
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F3 has landed (first C++ in main: `cRelSys`); F1, F2, F3b, F4, F5 run in lanes 1 to 5, F8 in lane 6. Next: F7 after F3b, F6 after F2. No research first: it is done and built into these files.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F3 and F4 have landed. F1, F2, F3b, F6a, F5, F8, F4b run in lanes 1 to 7. Next: F7 after F3b, F6b and more rooms after F6a.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -14,14 +14,14 @@
   game's own sound code (`Sde...`, counted as game) 0x372c80-0x3875a8, libstdc++, Sony SDK and newlib to the end. Libraries stay assembly and do not count.
 - **Main was dead-stripped by the linker**: unused functions are gone, in units of 8 bytes, so odd ones leave their last word (1,295 such leftovers);
   inline and template functions stand in `.text` with the first file that has them; literals of removed functions stay. The modules are not stripped.
-- **Names**: 16% of main's game functions, 64% of the modules'. Type information names 282 classes with virtual tables; their tables hold 1,224 functions,
-  507 of them with a method name guessed from a relative (`process/notes/virtuals.csv`). 599 nameless functions of main have a named copy in a module.
+- **Names**: 2,643 proven names in `config/symbols.csv` (about 1,050 game functions; column `from`: the game's or ours). Classes: `process/notes/class_tree.csv` (326, with base, table, constructor), virtual functions:
+  `process/notes/virtuals.csv` (617 without a name in the game). That code is the same as a named function of a module proves no name.
 - **File borders**: `.rodata` has 346 blocks that begin with "bad_alloc" (a header's string, one for nearly every C++ file); 1,661 functions use exactly one block and
   97% of them are in rising order (`process/notes/literal_blocks.csv`). 67 initialisers of the game (table at 0x3fc880) each close a file. No source paths in main.
-- 978 nameless library functions have a proven or very likely name (`process/notes/library_names.csv`).
+- 855 library functions are named; 123 names are only likely (`process/notes/library_names.csv`).
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
-- Compiler: GCC 2.95 family by SN Systems, C++. Exact build and flags are **not proven yet** (part F2); `config/compiler.json` uses the unchanged build 1.36 until then.
+- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` (39 of 48 samples, the next build 11; `docs/compiler.md`). F2 studies the rest.
 
 ## Decisions
 
