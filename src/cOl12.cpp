@@ -3,7 +3,6 @@
 #include "cDamageUnit.h"
 #include "cSnd.h"
 #include "espSys.h"
-#include "include_asm.h"
 #include "rnd.h"
 
 /* the first joint of a group and the number of joints */
@@ -31,7 +30,51 @@ cOl12::~cOl12() {
     }
 }
 
-INCLUDE_ASM(Initialize__5cOl12);
+int cOl12::Initialize() {
+    cOmBase::Initialize();
+
+    {
+        cVec boardSize(7.5f, 0.4f, 2.0f);
+        cVec boardOfs(0.0f, -0.2f, 0.0f);
+        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
+        if (m_pDamageGive) {
+            m_pDamageGive->AddDamageCollBox(getParts(PartsGroup[GROUP_BOARD][0])->m_Mtx, boardOfs, cVec(0.0f, 0.0f, 0.0f), boardSize);
+            m_pDamageGive->field_0x46 = 0x53;
+            m_pDamageGive->m_Damage = 10;
+            m_pDamageGive->SetDamageCollActive(false);
+        }
+
+        cVec postSize(0.3f, 3.0f, 0.3f);
+        cVec postOfs0(0.0f, 0.0f, 0.0f);
+        cVec postOfs1(0.0f, 0.0f, 0.0f);
+        m_pDamageTake[0] = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        m_pDamageTake[1] = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        if (m_pDamageTake[0]) {
+            m_pDamageTake[0]->AddDamageCollBox(getParts(PartsGroup[GROUP_POST_0][0])->m_Mtx, postOfs0, cVec(0.0f, 0.0f, 0.0f), postSize);
+            m_pDamageTake[0]->m_Flag |= 1;
+        }
+        if (m_pDamageTake[1]) {
+            m_pDamageTake[1]->AddDamageCollBox(getParts(PartsGroup[GROUP_POST_1][0])->m_Mtx, postOfs1, cVec(0.0f, 0.0f, 0.0f), postSize);
+            m_pDamageTake[1]->m_Flag |= 1;
+        }
+    }
+    m_PostHp[1] = m_PostHp[0] = 1;
+
+    setMeshDispFromLayer(GROUP_POST_0, true);
+    setMeshDispFromLayer(GROUP_POST_1, true);
+    setMeshDispFromLayer(GROUP_BOARD, true);
+    setMeshDispFromLayer(GROUP_POST_0 | LAYER_PIECES, false);
+    setMeshDispFromLayer(GROUP_POST_1 | LAYER_PIECES, false);
+    setMeshDispFromLayer(GROUP_BOARD | LAYER_PIECES, false);
+    calcParts();
+    for (int i = GROUP_POST_0_PIECES; i < GROUP_NUM; i++) {
+        for (int j = PartsGroup[i][0]; j < PartsGroup[i][0] + PartsGroup[i][1] && j < getPartsNum(); j++) {
+            bitOn(getParts(j)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+            bitOn(getParts(j)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+        }
+    }
+    return 1;
+}
 
 void cOl12::Move() {
     if (moveBegin()) {

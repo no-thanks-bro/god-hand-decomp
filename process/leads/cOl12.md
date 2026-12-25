@@ -9,10 +9,10 @@
   Where a temporary vector of a later call lies at the place of `speed` in the frame, `speed` and `rotSpeed` have a block of their own (`R0_break`).
 - `cOl13` is `cOl12` with other addresses: when a draft matches there, `tools/sisters.py` writes it.
 - The range check is `isInRange` (`include/range.h`), used by `getParts`. `cScrPiece::start` makes the scale of 1 itself, it has no parameter for it. `SetEffect` of the breaking takes 0, not `this`.
-- `cOl12` and `cOl13`: open is `Initialize` only, 99.65%, one instruction (`process/parked/cOl12/`). The six other classes of the family can be written from `cOl12.cpp` now (`tools/sisters.py`).
+- `cOl12` and `cOl13` are complete.
 - A loop that starts with a jump to its test at the bottom: the end of the group comes from an inline function that takes the group as `const int &` (`getGroupEnd`).
 - `cOm07` is complete; it is the model for the objects whose post stands on the matrix of the object (`cOm22`, `cOm23`). Its groups: {0,1} {1,1} {2,1} {3,3} {6,3} {9,9}.
 - **The pair of `slt` in the inner loop of `Initialize`**: the number of joints comes from a getter that returns `u8` (`cModel::getPartsNum()`): `j < PartsGroup[i][0] + PartsGroup[i][1] && j < getPartsNum()`.
   With the member itself, or a getter that returns `int`, the compiler copies the test in front of the loop or uses its result again for the range check of `getParts`.
-  `cOl12` and `cOl13` have the same pair behind a first test that is a `bool` function: not tried there with this getter yet.
+  The same form gives `cOl12` and `cOl13`.
 - Not begun: `cOm11`, `cOm46`, `cOm47`.
