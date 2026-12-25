@@ -23,5 +23,13 @@
 - `tagEFF_PARAM param;` has a constructor (0x60 to 0x74 on the stack: 1.0f, -1, 255, zeros). `ESP_COLOR` (four `f32`, aligned to 4: `ldl` / `ldr`) is the colour in it and in `espBase` at 0x188; alpha is 0x194, `Trans` often
   makes it smaller, calls `espBase::Trans()` and puts it back.
 - `func_002D9F68(this, text, ...)` is `printEffErr` (`dbEffErr.h`). `ChkLine` is in `cCollisionScroll.h`.
+- `cParts::getWorldTranslation()` (`cParts.h`) is the place of a part; written out, the places on the stack differ. An inline function of the class in the text behind its type function that is not put into its
+  only caller: declared `inline` in the class, body at the end of the .cpp (`esp30::getHalfWay`).
+- A parameter with a usual value, `m_pEst` loaded again for each: `if (param == 0.0f) { m_X = usual; } else { m_X = param; }`, all of them in the same form (`esp38::setup`). `s8 range = m_ParamB[1]; irand() % range` keeps the `s8`.
+- `tagEFF_PARAM::m_pTarget`, `m_TargetPartsNo`, `m_TargetPos`: the object and the place on it that 29 flies to.
+- `esp25` (read, not written): a model as an effect. 0x2B0 the `cObjBase` made with `CreateObj(0x500, 0xFFFF)`, 0x2B4 number of the model (`m_Tim2No`), 0x2B8 number of the motion + 1 (`m_ParamB[2]`), 0x2C0 to 0x2D4 speed and
+  acceleration of the motion, 0x2D8 its place 0 to 1, 0x2DC group of the effect it starts (`m_ParamB[3]`), 0x2E0 `tagEFF_PARAM::field_0x40`. 0x306c78 and 0x306cc8 look up model and motion in the object at 0x741dc8, behind `EspSys`:
+  its class has no header yet. `update` and `setup` share the test 0 to 1 and the copies of position, size and turn.
+- No effect with drawing packets has been read yet.
 - What they are: 16 makes other effects, 21 draws itself several times (circle, line), 24 shakes the camera, 26 lies on the ground, 29 flies to a part of another object, 30 between two parts, 33 far distance, 35 box around the
   camera, 38 shadow below a part.
