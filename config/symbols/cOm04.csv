@@ -1,0 +1,7 @@
+image,addr,name,from
+main,0x188118,R0_wait__5cOm04,ours
+main,0x188190,R0_damage__5cOm04,ours
+main,0x1881f0,R0_break__5cOm04,ours
+main,0x188528,R0_die__5cOm04,ours
+main,0x188548,setPiece__5cOm04iRC4cVecT2,ours
+main,0x188798,setAllPiece__5cOm04,ours

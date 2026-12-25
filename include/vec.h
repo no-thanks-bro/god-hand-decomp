@@ -8,6 +8,7 @@
 #define PI 3.1415927f
 
 f32 capVu0Length(const f32 *v);
+f32 Adjust_theta(f32 theta);       /* into the range of -PI to PI */
 void Adjust_theta_vec(f32 *v); /* three angles, each into the range of -PI to PI */
 
 /* a position, a direction or three angles; w is 1 and only counts in products with a matrix */
@@ -90,6 +91,19 @@ public:
     operator f32 *() { return v; }
     operator const f32 *() const { return v; }
 
+    /* GUESS: the name; the game only shows its code. A vector without length gives {0, 0, 0, 1} */
+    cVec normalize() const {
+        cVec r;
+        f32 length = magnitude();
+        if (length > 0.0f) {
+            f32 rate = 1.0f / length;
+            r.x = x * rate;
+            r.y = y * rate;
+            r.z = z * rate;
+            r.w = w;
+        }
+        return r;
+    }
     f32 magnitude() const { return capVu0Length(v); }
 } __attribute__((aligned(16)));
 
