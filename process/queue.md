@@ -19,7 +19,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part H2e: left-overs of the headers** (open, low). `classflow.py` with the sizes of `cOl00` (0x860) and `cDvd` (0x88), `operator*(cMatrix, cVec)` from `cCollisionUnit.h` to `vec.h`, the operators at 0x30f550, the 12 contradictions that `check_headers.py` names (`process/leads/classes.md`).
 
-**Part T2: tools** (open, after F7d): `sisters.py --write` should bring the `#include`s of the pattern; `classflow.py` gives wrong class sizes (an allocator must not get a class by its return value).
+**Part T2: tools** (open, after F7d): `rename_func.py` needs a lock (two at once damaged a file); `sisters.py --write` should bring the `#include`s of the pattern; `classflow.py` gives wrong class sizes (an allocator must not get a class by its return value).
 
 **Part F7d: (lane 3) near-copies without an agent.** `tools/propagate.py` as designed in `process/leads/propagate.md`; `tools/sisters.py` has the part that writes and compares. After a landing it writes, compiles, checks and lands every exact copy and exact near-copy of the new functions as one commit, in a working copy of its own; what has no known class or name is held, not invented.
 First the index: 1,242 exact copies in other files (122,676 bytes) are missing from `similar.py` (column `dup_of`). Then the tool, by hand on the functions that have landed until now; the call from `land.sh` comes from lane 6. Prove it with real copies, not only with made-up ones. Say how many bytes it can bring once the headers are there, and which held names would free the most.
@@ -30,7 +30,7 @@ One file of each kind, small, complete with names and data: a player file, an en
 Each writes down what its kind has in common (`process/leads/<kind>.md`). Then compare `decomp-worker` with `decomp-wall` on two equal files and decide who does the mass work.
 
 
-**Part P2f: (lane 8)** the class of `sde_adx` from 0x37da28 (30 functions), then `sde_testmenu` (0x378540), `sde_system` (0x372c80), `file_375860`. The sound code is compiled without `-g`. Functions that need `std::string` stay `INCLUDE_ASM`.
+**Part P2g: (lane 8)** `sde_testmenu` (0x378540, 14,340 bytes), `sde_system` (0x372c80, 10,504), `file_375860` (11,140), then the parked `SdeChannelGetPrio`. The sound code is compiled without `-g`. Functions that need `std::string` stay `INCLUDE_ASM`.
 
 ## Phase 2: mass work
 
