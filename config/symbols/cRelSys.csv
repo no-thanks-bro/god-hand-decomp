@@ -9,5 +9,3 @@ main,0x2be6c8,unlink__4cRel
 main,0x2be818,unlinkRoom__7cRelSys
 main,0x2be838,load__7cRelSysPcQ27cRelSys8eRelType
 main,0x2be858,unlinkFree__7cRelSysQ27cRelSys8eRelType
-main,0x394dd8,snDllLoaded
-main,0x394f20,snDllUnload

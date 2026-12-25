@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
-"""The names given to functions and variables that have none in the game's symbol tables: the one reader of them.
+"""The names of functions and variables that have none in the game's symbol tables: the one reader of them.
 
     tools/dk.sh python3 tools/given.py [IMAGE:0xADDR | NAME]     check them all; show one
 
-They stand in tables with the columns image,addr,name (the name as the compiler writes it):
+They stand in tables with the columns image,addr,name,from (the name as the compiler writes it):
     config/symbols/<unit>.csv            of a source file of the main program, src/<unit>.cpp
     config/symbols/modules/<unit>.csv    of a source file of the modules, src/modules/<unit>.cpp
     config/symbols.csv                   what belongs to no source file
+The column `from` tells a name of the game from one that this project gave:
+    types     the game's own: the class stands in its type information, the method is the one that a class above or below it has
+              in the same place of its virtual table; constructors and destructors by the table they set
+    module    the game's own: the same code has this name in the symbol table of a module, and refers to the same things
+    library   the name in the public library: compiler runtime, Sony, CRI
+    ours      given by this project; the same when the column is empty or missing
+    static    given by this project, a static function or variable of this source file
 An address has one name and a name one address in an image, over all tables together, and neither may have
-one in the game already. Everything else is an error that names both places.
+one in the game already. Everything else is an error that names both places. The one exception: `static` names of different
+source files may be equal, when no other file uses them.
 
     names(image)     {address: name}
+    shared(image)    the names that several source files have, each for itself
     digest(image)    hash of them, for the keys of tools/store.py
     table_of(src)    the table for the names of a source file
     files()          the tables that exist
@@ -27,11 +36,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMMON, FOLDER = "config/symbols.csv", "config/symbols"
-HEAD = ["image", "addr", "name"]
+HEAD = ["image", "addr", "name", "from"]
+OF_THE_GAME, OURS = ("types", "module", "library"), ("ours", "static")
 ADDRESS = re.compile(r"0x[0-9A-Fa-f]{1,8}$")
 NAME = re.compile(r"[\w$.]+$")
 MADE_UP = re.compile(r"(?:func|D)_([0-9A-F]{8})(?![0-9A-Za-z])")      # what our tools call a place without a name
-Given = collections.namedtuple("Given", "image addr name where")
+Given = collections.namedtuple("Given", "image addr name where how", defaults=("",))
 
 
 def folders(root=ROOT):
@@ -56,17 +66,22 @@ def read(root=ROOT):
     for path in files(root):
         with open(os.path.join(root, path), newline="", encoding="utf-8") as f:
             r = csv.reader(f)
-            if next(r, None) != HEAD:
+            if next(r, None) not in (HEAD, HEAD[:3]):
                 bad.append("%s: the first line has to be %s" % (path, ",".join(HEAD)))
                 continue
             for x in r:
                 where = "%s:%d" % (path, r.line_num)
                 if not x:
                     continue
-                if len(x) != 3 or not x[0] or not ADDRESS.match(x[1]) or not NAME.match(x[2]):
-                    bad.append("%s: not a line image,0xADDRESS,name: %s" % (where, ",".join(x)))
+                if len(x) not in (3, 4) or not x[0] or not ADDRESS.match(x[1]) or not NAME.match(x[2]):
+                    bad.append("%s: not a line image,0xADDRESS,name,from: %s" % (where, ",".join(x)))
                     continue
-                g = Given(x[0], int(x[1], 16), x[2], where)
+                how = (x[3:] or [""])[0] or "ours"
+                if how not in OF_THE_GAME + OURS:
+                    bad.append("%s: `from` is one of %s, not %s" % (where, ", ".join(OF_THE_GAME + OURS), how))
+                if how == "static" and path == COMMON:
+                    bad.append("%s: a static name belongs in the table of its source file" % where)
+                g = Given(x[0], int(x[1], 16), x[2], where, how)
                 m = MADE_UP.match(g.name)
                 if m and int(m[1], 16) != g.addr:
                     bad.append("%s: %s is the name of another address than 0x%x" % (where, g.name, g.addr))
@@ -84,6 +99,11 @@ def of_the_game(root=ROOT):
                 if not MADE_UP.match(r["name"])]
 
 
+def own(a, b):
+    """Two static names of different source files: they may be equal."""
+    return a.how == b.how == "static" and a.where.split(":")[0] != b.where.split(":")[0]
+
+
 def clashes(given, game):
     """What two lines, or a line and the game, say differently (or twice)."""
     out, at, called = [], {}, {}
@@ -97,7 +117,7 @@ def clashes(given, game):
             continue
         if a is not g:
             out.append("%s:0x%x has two names: %s in %s, %s in %s" % (g.image, g.addr, a.name, a.where, g.name, g.where))
-        if b is not g:
+        if b is not g and not own(b, g):
             out.append("%s: %s has two addresses: 0x%x in %s, 0x%x in %s" % (g.image, g.name, b.addr, b.where, g.addr, g.where))
     return out
 
@@ -122,8 +142,37 @@ def names(image, root=ROOT):
     return every(root).get(image, {})
 
 
+def shared(image, root=ROOT):
+    n = collections.Counter(names(image, root).values())
+    return {x for x in n if n[x] > 1}
+
+
 def digest(image, root=ROOT):
     return hashlib.sha256(repr(sorted(names(image, root).items())).encode()).hexdigest()[:40]
+
+
+def outside(m, rows):
+    """What is wrong with equal static names of the image m: a use from another source file than their own."""
+    n = collections.Counter(g.name for g in rows)
+    at = {g.addr: g for g in rows if n[g.name] > 1}
+    if not at:
+        return []
+    if m.name == "main":
+        places = importlib.import_module("split").units()
+        load = {u["unit"]: {f.addr for f in u.get("tail", [])} for u in importlib.import_module("units").load()}
+    else:
+        places, load = importlib.import_module("modbuild").units(m.name), {}
+    out = []
+    for a, r in sorted(m.reloc_at.items()):
+        g = at.get(r[1])
+        if not g:
+            continue
+        unit = os.path.splitext(g.where.split(":")[0])[0].split(FOLDER + "/", 1)[1]
+        unit = unit.split("modules/", 1)[-1]
+        f = m.in_func(a)
+        if not any(lo <= a < hi for u, d in places if u == unit for lo, hi in d.values()) and not (f and f.addr in load.get(unit, ())):
+            out.append("%s: %s is static, but %s uses it at 0x%x, outside of its file" % (g.where, g.name, m.name, a))
+    return out
 
 
 def check(load, images):
@@ -138,6 +187,7 @@ def check(load, images):
         m = load(n)
         game += [Given(n, s.addr, s.name, "the game's symbol table") for s in m.symbols if s.name and s.addr and s.kind in ("global", "weak")]
         bad += ["%s: %s has nothing at 0x%x" % (g.where, n, g.addr) for g in mine if not m.section(g.addr)]
+        bad += outside(m, mine)
     stop(bad + clashes(rows, game))
     return len(rows)
 
@@ -150,11 +200,12 @@ def main(args):
     image = importlib.import_module("image")             # not `import`: tools/store.py would add it to every key
     n = check(image.load, image.names())
     if not args:
-        print("%d given names in %d tables" % (n, len(files())))
+        how = collections.Counter(g.how for g in read()[0])
+        print("%d names in %d tables: %s" % (n, len(files()), ", ".join("%d %s" % (how[k], k) for k in OF_THE_GAME + OURS)))
         return 0
     i, _, a = args[0].rpartition(":")
     found = [g for g in read()[0] if g.name == args[0] or i and g.image == i and ADDRESS.match(a) and g.addr == int(a, 16)]
-    print("\n".join("%s:0x%x %s  %s" % (g.image, g.addr, g.name, g.where) for g in found) or "no given name")
+    print("\n".join("%s:0x%x %s  %s (%s)" % (g.image, g.addr, g.name, g.where, g.how) for g in found) or "no given name")
     return 0 if found else 1
 
 

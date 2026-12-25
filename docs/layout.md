@@ -62,7 +62,7 @@ The libraries of Sony and CRI and the runtime library of the compiler are not pa
 | `functions.csv` | every function of the game once, with its address, size, name and source file; `kind` is `game` or `lib` (a library) |
 | `module_funcs.csv` | the functions of each module, by reference to `functions.csv` |
 | `classes.csv` | the classes, their base and size (written by `tools/classes.py --write`) |
-| `symbols.csv`, `symbols/<unit>.csv`, `symbols/modules/<unit>.csv` | names for functions and variables that have none in the game's symbol tables, one table per source file (`tools/given.py`) |
+| `symbols.csv`, `symbols/<unit>.csv`, `symbols/modules/<unit>.csv` | names for functions and variables that have none in the game's symbol tables, one table per source file (`tools/given.py`). The column `from` says where a name comes from: `types`, `module` and `library` are names of the game or of a public library, found again in its type information, its modules or the library; `ours` and `static` (or nothing) are names that this project gave |
 | `vector_functions.csv` | functions that are vector unit assembly from beginning to end |
 
 The columns are explained at the top of the tool that reads the table: `tools/units.py`, `tools/modunits.py`, `tools/inventory.py`, `tools/classes.py`.
