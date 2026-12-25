@@ -5,7 +5,7 @@
   A `bool` function that only returns one: `if (bitTest(f, N)) return true; return false;` (`return bitTest(..) != 0` adds `dsll32; dsra32`). `cOmBase::canCarry`, `setOmData`, `Move`, `setPos`, `setRot`, `setBreak`, `dieCommon` and
   `cGameObj::isClip`, `setSuspend` match in this way.
 - `cOmBase::m_OmStat` bit 0 (broken) is set by `setBreak`; nothing in 0x16e000 to 0x1c9000 sets bit 1, which `setBreak`, `canItemDrop` and `canTarget` ask for. `m_OmFlag` bit 6 is set by `Initialize`; its meaning is open.
-- `process/parked/cOmBase/cOmBase.cpp` holds 8 functions of `src/cOmBase.cpp` that are finished. `cVec::operator==` of `vec.h` (`moveEnd` matches with it) tests for "different" and returns `false`; the form `return x == o.x && ...` does not match.
+- `src/cOmBase.cpp`: 7 functions are open, each with its reason in `process/parked/cOmBase/`. `cVec::operator==` of `vec.h` (`moveEnd` matches with it) tests for "different" and returns `false`; the form `return x == o.x && ...` does not match.
 - `cEmBase`: the parameters and return values of its virtual functions 19 to 28 are read from the code only (19: a record with the position at 0x10 and the angle at 0x20); 22 to 26 and 28 return 0. `cPlBase` has no members of its own.
 - Virtual table pointer at 0x214, `cParts` ends at 0x220 (aligned to 16). `cParts` 0x80: a `cMatrix` (given to the collision functions as the matrix of the object).
 - Order of the virtual functions: `cParts` destructor; `cModel` Trans, Trans_screen, Tag_set_scr, Tag_set_rate, isClip, Trans_Extra; `cObj` Initialize, Release, Move; `cObjBase` R0_scenario;
@@ -18,3 +18,4 @@
 - `cDamageUnit`: `int AddDamageCollBox(const cMatrix &, const cVec &, const cVec &, const cVec &)` 0x1fd9d8, `AddDamageCollCylinder(const cMatrix &, const cVec &, const cVec &, f32, f32)`.
   `cDamageManage`: `cDamageTake *CreateDamageTake(cGameObj *, DMG_KIND)`, kind 2; `int ReleaseDamageTake(cDamageTake *)` 0x1fe278, `extern cDamageManage g_DmgManage`. The two names with an address are ours.
 - `cSnd`: `SeCall(eSeBlk, short, cObj &, cObj *, cParts *, unsigned int, int)`, `extern cSnd Snd`, block 2 in `cOl03`.
+- `getMeshPtr` returns `MESH *` (`cModel.h`): a list by 0x404, layer at 0x40C, flags at 0x380 (1: not drawn, 0x2000: `cModel::Trans` leaves it out), colour at 0x3A0.

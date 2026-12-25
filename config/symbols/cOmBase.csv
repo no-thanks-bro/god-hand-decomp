@@ -1,9 +1,12 @@
 image,addr,name,from
 main,0x1b7118,setOmData__7cOmBasePC11OM_SET_DATA,ours
 main,0x1b7220,setMeshAlphaFromLayer__7cOmBaseUif,ours
+main,0x1b7300,setMeshTransFromLayer__7cOmBaseUib,ours
 main,0x1b7568,setDamageFlag__7cOmBaseP11cDamageTake,ours
 main,0x1b76b0,moveBegin__7cOmBase,ours
 main,0x1b76d8,moveEnd__7cOmBase,ours
 main,0x1b7908,breakCommon__7cOmBase,ours
 main,0x1b79e0,canTarget__7cOmBase,ours
 main,0x1b7bb8,dropItem__7cOmBase,ours
+main,0x1b7ee0,setPickUpButton__7cOmBasef,ours
+main,0x1b8030,isItem__C7cOmBase,ours

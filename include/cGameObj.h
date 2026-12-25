@@ -66,8 +66,8 @@ public:
     u16 field_0x56a;      /* 0x56A ? */
     s16 field_0x56c;      /* 0x56C */
     s16 field_0x56e;      /* 0x56E ? */
-    u16 field_0x570;      /* 0x570 ? */
-    int field_0x574;      /* 0x574 ? */
+    s16 field_0x570;      /* 0x570 */
+    int field_0x574;      /* 0x574 */
     u8 field_0x578[0x8];  /* 0x578 */
     cVec field_0x580;     /* 0x580 */
     cVec field_0x590;     /* 0x590 */

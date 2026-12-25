@@ -2,6 +2,7 @@
 #define COMBASE_H
 
 #include "types.h"
+#include "Sys.h"
 #include "cGameObj.h"
 #include "espSys.h"
 #include "vec.h"
@@ -52,6 +53,7 @@ public:
     void setMeshColorFromLayer(u32 layer, f32 r, f32 g, f32 b);
     void setMeshAlphaFromLayer(u32 layer, f32 alpha);
     void setMeshDispFromLayer(u32 layer, bool disp);
+    void setMeshTransFromLayer(u32 layer, bool trans);
     int checkDamage(cDamageTake *take);
     void setDamageFlag(cDamageTake *take);
     void setScrSollEnable(bool enable);
@@ -67,8 +69,15 @@ public:
     void setTexChange(u32 no);
     virtual void setPos(const cVec &pos);
     virtual void setRot(const cVec &rot);
-    virtual void setBreak();
-    virtual bool isClip() const;
+    void setPickUpButton(f32 distance);
+    bool isItem() const;
+    virtual void setBreak() {}
+    virtual bool isClip() const {
+        if (Sys.m_StopFlag2 & 0x20000000) {
+            return true;
+        }
+        return cGameObj::isClip() != 0;
+    }
 
     u32 m_OmStat;                 /* 0x5B0: eOmStat */
     u32 m_DamageFlag;             /* 0x5B4: 0 at the start of each frame, set by setDamageFlag */

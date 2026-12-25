@@ -7,6 +7,8 @@
 #include "cIDBase.h"
 #include "vec.h"
 
+class cObj;
+
 class cEmBase;
 
 class cCockMiddleBoss : public cCockBase {
@@ -19,6 +21,7 @@ public:
     virtual void roomInit(); /* loads its pictures */
     virtual void move();
     virtual void trans();
+    void setObj(cObj *pObj); /* a bar for this one too, five at most */
 
     u32 m_Flag;            /* 0x090 eFlag */
     f32 field_0x94;        /* 0x094 */

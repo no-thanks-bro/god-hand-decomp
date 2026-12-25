@@ -35,6 +35,7 @@ public:
     void systemInit();
     int setEmDeadFlag(u32 no);
     int clearEmDeadFlag(u32 no);
+    void setOmBreak(u64 name); /* the object is broken from now on */
     u32 &getFree(u32 no); /* 16 and more: m_Free of m_Local */
 
     ROOM_SAVE *m_pSave; /* 0x0000 that of this room */

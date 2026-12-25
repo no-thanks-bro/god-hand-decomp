@@ -63,7 +63,7 @@ public:
     cVec m_PosOld;                       /* 0x490 GUESS: cGameObj::setPos sets it together with *m_pPos */
     int field_0x4a0;                     /* 0x4A0 */
     int field_0x4a4;                     /* 0x4A4 */
-    u8 field_0x4a8[0x4];                 /* 0x4A8 */
+    int field_0x4a8;                     /* 0x4A8 */
     const char *m_pClassName;            /* 0x4AC */
     int field_0x4b0;                     /* 0x4B0 */
     int field_0x4b4;                     /* 0x4B4 */

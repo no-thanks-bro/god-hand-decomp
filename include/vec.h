@@ -29,6 +29,11 @@ public:
     }
     cVec(const cVec &o) { vu0CopyVector(v, o.v); } /* with w */
 
+    void set(f32 vx, f32 vy, f32 vz) {
+        x = vx;
+        y = vy;
+        z = vz;
+    }
     /* w is not copied */
     cVec &operator=(const cVec &o) {
         if (this != &o) {
