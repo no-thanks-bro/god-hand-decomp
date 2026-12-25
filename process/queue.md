@@ -52,8 +52,8 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
 **Part O1: (lane 5)** the small `cOm` files, 5 functions and 500 to 800 bytes each: `cOm00`, 02, 03, 05, 06, 0d, 0e, 0f, 12 to 14, 17 to 1e, 20, 24, 26 to 2c, 2e, 30, 31, 33 to 3e, 40 to 45, 48 (about 50 files, 31 KB).
 **Part O2: (lane 11)** the family of 13 functions, about 3,464 bytes: `cOm01`, 0a, 0b, 0c, 32, `cOl10`, `cOl1f` (same size), then `cOl11`, 19, 1a, 2e, `cOm08`, 09, 25, 3f (15 files, 52 KB). `cOm10`, `cOl2c`, `cOm04` are related.
-**Part O3: (lane 12)** the small `cOl` files: `cOl04` to 09, 0a, 0d, 14 to 18, 1d, 20, 23 to 26, 28, 2d, 2f, 31, 32, `cOm21`, 54, 55, 5f, 81 (27 files, 16 KB).
-**Part O4: (lane 7)** the family of 12 functions, about 5,700 bytes: `cOl12`, 13, `cOm07`, 22, 23, then `cOm11`, 46, 47 (8 files, 46 KB). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6:** `cOmDoor2`, `cOmDoor`, `cOmGlass`, `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+**Part O3b: (lane 12)** `cOl16`, `cOl25`, `cOl26`, `cOm21`, `cOm55`, the parked `cOl18::Initialize` (two stores swapped); then part O6.
+**Part O4: (lane 7)** the family of 12 functions, about 5,700 bytes: `cOl12`, 13, `cOm07`, 22, 23, then `cOm11`, 46, 47 (8 files, 46 KB). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6: (lane 12)** `cOmDoor2`, `cOmDoor`, `cOmGlass`, `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 Written by the main session from `tools/similar.py --clusters` and `tools/units.py --list`, in parts of 8 to 12 KB, owners of shared types first. `0x30fe68` (10,400 bytes, one `switch` that makes objects) and the 38 other functions of more
