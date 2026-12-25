@@ -22,7 +22,7 @@ config/sections.csv  where each unit starts in .data, .rodata, .bss (tools/split
 
 How the borders are proven: every file that includes the C++ library begins its .rodata with "bad_alloc" (an unused
 string of that header), and the type name of every class with virtual functions stands in the .rodata of its own
-file. Without that header a file is known by its own literals or table behind the type names of the file before (they end a
+file, the one that also has its type function (__tf..., checked). Without that header a file is known by its own literals or table behind the type names of the file before (they end a
 file), or by an initialiser. The starts in .data and .bss are guesses: the first variable that only this file uses. Behind
 0x7474a0, .bss has the common variables of all files; they stand in the table with the last file that has variables of its own.
 
@@ -95,6 +95,24 @@ def shared(m, users, first, end):
 SHARED = [(0x41f250, 0x41f368), (0x42ab60, 0x42ad60)]      # constants that several files use: pages of the menu, the weapons
 
 
+def type_names(m, us, ro):
+    """(functions checked, [contradictions]): a type function (__tf...) stands in the file whose .rodata has its type name."""
+    import given
+    first, end = min(a for a, _ in ro.values()), max(b for _, b in ro.values())
+    names, n, bad = given.names('main'), 0, []
+    for u, f in ((u['unit'], f) for u in us for f in u['funcs']):
+        name = names.get(f.addr, f.name)
+        if not name.startswith('__tf'):
+            continue
+        text = re.compile(rb'(?<=\0)%s\0' % re.escape(name[4:].encode()))
+        at = [x.start() + m.bias for x in text.finditer(m.data, first - m.bias, end - m.bias)]
+        there = [x for x, (a, b) in ro.items() for t in at if t % 8 == 0 and a <= t < b]
+        n += bool(there)
+        if there and u not in there:
+            bad.append('0x%x: %s stands in %s, its type name in %s' % (f.addr, name, u, ', '.join(there)))
+    return n, bad
+
+
 def analyse():
     """[contradictions]"""
     import split
@@ -134,6 +152,8 @@ def analyse():
         t = x.start() + m.bias
         if t not in starts and not any(a <= t < b for a, b in of_lib):
             bad.append('0x%x: a block of literals starts inside a unit' % t)
+    n, wrong = type_names(m, us, ro)
+    bad += wrong + ['no type function could be checked'] * (not n)
     # a literal is used by its own file only; a function without a name need not be static, so its users prove nothing
     uses = {f.addr: [m.reloc_at[a][1] for a in range(f.addr, f.addr + f.size, 4)
                      if a in m.reloc_at and m.reloc_at[a][0] != 1 and isinstance(m.reloc_at[a][1], int)] for f in m.funcs}
