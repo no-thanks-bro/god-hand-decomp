@@ -3,8 +3,11 @@
 progress.py, check_rules.py, deadstrip.py, tree.py, store.py, split.py, permute.py, joinlines.py, land.sh. About ten real functions are turned back into assembly
 source, go through the `selftest` profile and must match; then each is broken on purpose and the class must be right.
 
-    tools/dk.sh python3 tools/selftest.py [-v]          ends with SELFTEST OK (about 30 s)
+    tools/dk.sh python3 tools/selftest.py [-v] [--group NAME]       ends with SELFTEST OK (about 40 s)
 
+The groups of GROUPS do not depend on each other: each one is a process with a folder of its own, and all run at the same time. The scripts
+tools/test_*.py are groups too. The last lines name every check that failed, with its group. tools/land.sh runs this on what it lands
+when that changes tools/ or config/compiler.json.
 Everything it writes is under build/selftest/ (never tracked: it holds game code).
 """
 import csv
@@ -20,7 +23,9 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORK = os.path.join(ROOT, "build", "selftest")
+GROUP = sys.argv[sys.argv.index("--group") + 1] if "--group" in sys.argv[:-1] else ""
+REL = "build/selftest/" + (GROUP or "all")
+WORK = os.path.join(ROOT, REL)
 os.environ["TRY_LOG"] = os.path.join(WORK, "attempts.jsonl")
 os.environ["CC_CACHE"] = os.path.join(WORK, "cache")
 os.environ["CC_CONFIG"] = os.path.join(WORK, "compiler.json")
@@ -97,53 +102,113 @@ def write(name, lines):
     return p
 
 
-def main():
-    t0 = time.time()
+def functions():
+    """The real functions, for the groups that need them."""
+    import cc
+    import image
+    import objcmp
+    import wall
+    code = Functions(image, objcmp, wall)
+    code.prepare(importlib.import_module("try"), cc)
+    return code
+
+
+def set_up():
+    """The folder of this group, with its settings and a stand-in compiler."""
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK)
     with open(os.path.join(ROOT, "config", "compiler.json")) as f:
         cfg = json.load(f)
     REAL.update(json.loads(json.dumps(cfg)))
-    cfg["units"] = {"build/selftest/pair.s": {"images": {MODULE: "-DEM=10", SISTER: "-DEM=11"}}}
+    cfg["units"] = {REL + "/pair.s": {"images": {MODULE: "-DEM=10", SISTER: "-DEM=11"}}}
     # a stand-in compiler with three steps, so that C++ sources, units and a compiler directory are tested
     os.makedirs(os.path.join(WORK, "fakecc"))
     with open(os.path.join(WORK, "fakecc", "cc1plus"), "w") as f:
         f.write(FAKE)
     os.chmod(f.name, 0o755)
     asm = cfg["profiles"]["selftest"]
-    cfg["profiles"]["fake"] = {"path": "../../build/selftest/fakecc", "cppflags": "-undef -nostdinc", "cflags": "-O2",
+    cfg["profiles"]["fake"] = {"path": os.path.join(WORK, "fakecc"), "cppflags": "-undef -nostdinc", "cflags": "-O2",
         "asflags": asm["asflags"], "steps": [
             {"name": "cpp", "run": "host", "ext": ".ii", "cmd": ["cpp", "-x", "c", "-std=gnu99", "{cppflags}", "{in}", "-o", "{out}"]},
             {"name": "cc1plus", "run": "native", "ext": ".s", "cmd": ["{dir}/cc1plus", "{cflags}", "{in}", "{out}"]}, asm["steps"][1]]}
     cfg["default"] = "fake"
-    cfg["units"]["build/selftest/unit.cpp"] = {"add": "-DUNIT -fslow"}
+    cfg["units"][REL + "/unit.cpp"] = {"add": "-DUNIT -fslow"}
     with open(os.environ["CC_CONFIG"], "w") as f:
         json.dump(cfg, f)
-    import cc
-    import image
-    import objcmp
-    import wall
-    try_ = importlib.import_module("try")
-    code = Functions(image, objcmp, wall)
-    code.run(try_, cc)
-    copy_of_the_source()
-    keys()
-    given_names()
-    sharing()
-    compiler_copy()
-    assembler_threads()
-    permuting()
-    saving()
-    splitting()
-    build()
-    join_lines()
-    taken_out()
-    landing()
-    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "test_deadstrip.py")], cwd=ROOT, capture_output=True, text=True,
-                       env={k: v for k, v in os.environ.items() if not k.startswith("CC_") and k not in ("TRY_LOG", "RESULT_STORE")})      # the real compiler
-    check("test_deadstrip.py", p.returncode == 0 and p.stdout.strip().endswith("all passed"), "\n".join(x for x in (p.stdout + p.stderr).split("\n") if not x.startswith("ok")))
-    print("%d checks, %d failed, %.1f s" % (sum(COUNT), COUNT[1], time.time() - t0))
-    print("SELFTEST FAILED" if COUNT[1] else "SELFTEST OK")
+
+
+GROUPS = {
+    "functions": lambda: functions().run(),
+    "attempts": lambda: functions().log_and_cli(),
+    "c++": lambda: [f() for c in [functions()] for f in (c.variants, c.cplusplus)],
+    "names": lambda: functions().names_and_sisters(),
+    "keys": lambda: keys(),
+    "store": lambda: sharing(),
+    "land": lambda: landing(),
+    "permute": lambda: permuting(),
+    "build": lambda: [build()] + [f() for c in [functions()] for f in (c.deadstrip, c.module_stubs)],      # they write into asm/ and build/ too
+    "tables": lambda: [f() for f in (copy_of_the_source, given_names, compiler_copy, assembler_threads, saving, splitting, join_lines, taken_out)],
+    "parked": lambda: parked(),
+}
+MEMORY = 1500                             # megabytes: all groups together
+
+
+def scripts():
+    return sorted(n[:-3] for n in os.listdir(os.path.join(ROOT, "tools")) if re.fullmatch(r"test_\w+\.py", n))
+
+
+def group(name):
+    """One group, or one script tools/test_*.py -> (name, number of checks, [what failed], output, seconds, did it come to its end)"""
+    import heavy
+    t0 = time.time()
+    env = dict(os.environ)
+    if name in GROUPS:
+        cmd = [sys.executable, os.path.join(ROOT, "tools", "selftest.py"), "--group", name] + ["-v"] * VERBOSE
+    else:                                 # with the real compiler
+        cmd = [sys.executable, os.path.join(ROOT, "tools", name + ".py")]
+        env = {k: v for k, v in env.items() if not k.startswith("CC_") and k not in ("TRY_LOG", "RESULT_STORE") + ("HEAVY_HELD",) * (name == "test_heavy")}      # that one shares out places of its own
+    p = subprocess.run(cmd, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace", preexec_fn=heavy.child)
+    if name not in GROUPS:
+        return name, 1, [] if p.returncode == 0 else [name + ".py"], p.stdout if p.returncode or VERBOSE else "", time.time() - t0, p.returncode >= 0
+    end = re.search(r"^(\d+) checks, (\d+) failed\n\Z", p.stdout, re.M)
+    bad = re.findall(r"^FAIL (.*?)(?:  |$)", p.stdout, re.M)
+    if not end or bool(bad) != bool(int(end[2])) or bool(p.returncode) != bool(bad):
+        bad.append("the group broke off (exit %d): %s" % (p.returncode, (p.stdout.strip().split("\n") or [""])[-1][:200]))
+    return name, int(end[1]) if end else 0, bad, p.stdout[:end.start()] if end else p.stdout, time.time() - t0, p.returncode >= 0
+
+
+def everything():
+    import concurrent.futures as cf
+    import heavy
+    t0 = time.time()
+    with heavy.places(MEMORY, "selftest.py"):
+        t1 = time.time()
+        names = list(GROUPS) + scripts()
+        with cf.ThreadPoolExecutor(len(names)) as ex:
+            got = list(ex.map(group, names))
+    for name, _, bad, out, _, _ in got:
+        if out.strip():
+            print("--- %s\n%s" % (name, out.strip()[-6000:]))
+    print("seconds: " + ", ".join("%s %.0f" % (n, s) for n, _, _, _, s, _ in sorted(got, key=lambda g: -g[4])) + ", waited for memory %.0f" % (t1 - t0))
+    failed = [(n, b) for n, _, bad, _, _, _ in got for b in bad]
+    print("%d checks, %d failed, %.1f s" % (sum(g[1] for g in got), len(failed), time.time() - t0))
+    for n, b in failed[:12]:
+        print("FAILED in %s: %s" % (n, b[:300]))
+    if not all(g[5] for g in got):
+        print("SELFTEST BROKE OFF: a process was killed")
+        return 2
+    print("SELFTEST FAILED" if failed else "SELFTEST OK")
+    return 1 if failed else 0
+
+
+def main():
+    if not GROUP:
+        return everything()
+    if GROUP not in GROUPS:
+        sys.exit("selftest.py: the groups are: " + " ".join(GROUPS))
+    set_up()
+    GROUPS[GROUP]()
+    print("%d checks, %d failed" % (sum(COUNT), COUNT[1]))
     return 1 if COUNT[1] else 0
 
 
@@ -181,8 +246,15 @@ case "$*" in
 *verify.sh*)
     n="$(ls "$STAND" | grep -c '^check')"; cat > "$STAND/check$n.tar"
     [ ! -x "$STAND/meanwhile" ] || { mv "$STAND/meanwhile" "$STAND/once"; "$STAND/once" > "$STAND/once.txt" 2>&1; }
-    if [ -s "$STAND/answers" ]; then head -1 "$STAND/answers"; sed -i 1d "$STAND/answers"; exit 1; fi
-    echo "VERIFY PASS - files: 1 of 1 identical" ;;
+    v="VERIFY PASS - files: 1 of 1 identical"; rc=0
+    if [ -s "$STAND/answers" ]; then v="$(head -1 "$STAND/answers")"; sed -i 1d "$STAND/answers"; rc=1; fi
+    echo "$v"
+    for a in "$@"; do last="$a"; done
+    if [ "$last" = tools ]; then
+        echo "=== tools/selftest.py"; echo x >> "$STAND/selftests"
+        if [ -s "$STAND/tests" ]; then cat "$STAND/tests"; rm "$STAND/tests"; [ $rc != 0 ] || rc=1; else echo "SELFTEST OK"; fi
+    fi
+    exit $rc ;;
 *) exec "$@" ;;
 esac
 """
@@ -294,6 +366,54 @@ def landed():
     ok, out, n = land(0, [("src/new.txt", None, "last\n")])
     check("land.sh: main moves on during the check: it is joined and checked again", ok is True and n == 3 and "main has moved" in out and
           main("src/other.txt") == "other\n" and main("src/new.txt") == "last\n", (n, out[-600:]))
+    tests = lambda: (tree_read(os.path.join(stand, "selftests")) or b"").count(b"x")  # noqa: E731
+    # a change of the tools has to pass the tests of the tools, one of the source does not run them
+    check("land.sh: the tests of the tools do not run for a change of the source", tests() == 0, tests())
+    ok, out, n = land(0, [("tools/new.py", None, "one\n")])
+    check("land.sh: a change of tools/ lands with the tests of the tools", ok is True and n == 1 and tests() == 1 and main("tools/new.py") == "one\n", (n, tests(), out[-600:]))
+    was = sh("git", "rev-parse", "main")
+    put(stand, "tests", "noise\n3 checks, 1 failed, 2 s\nFAILED in store: store: six at the same time\nSELFTEST FAILED\n")
+    ok, out, n = land(0, [("tools/new.py", None, "two\n")])
+    end = out.strip().split("\n")
+    check("land.sh: a failed test of the tools refuses it, once, and the last lines name the test", ok is False and n == 1 and sh("git", "rev-parse", "main") == was
+          and "store: six at the same time" in end[-1] and "FAILED in store" in "\n".join(end[-4:]), (n, out[-700:]))
+    put(stand, "tests", "the source is right all the same\n")
+    ok, out, n = land(0)
+    check("land.sh: tests of the tools that break off are made once more", ok is True and n == 2 and main("tools/new.py") == "two\n", (n, out[-600:]))
+    answers("VERIFY FAIL - the build")
+    ok, out, n = land(0, [("tools/new.py", None, "three\n")])
+    check("land.sh: good tests of the tools do not cover a failed check", ok is False and n == 1 and "the check failed" in out.strip().split("\n")[-1], (n, out[-600:]))
+    ok, out, n = land(0, [("config/compiler.json", "{", "{ ")])
+    check("land.sh: config/compiler.json is protected", ok is False and n == 0, out[-300:])
+    k = tests()
+    ok, out, n = land(0, ALLOW_PROTECTED="1")
+    check("land.sh: a change of config/compiler.json needs the tests of the tools", ok is True and tests() == k + 1, (tests(), k, out[-600:]))
+    # a file that goes, and files that only are not there
+    sync(1)
+    os.remove(os.path.join(lanes[1], "src/other.txt"))
+    ok, out, n = land(1)
+    check("land.sh: a file that the lane had and deletes", ok is True and sh("git", "cat-file", "-e", "main:src/other.txt")[0] != 0, out[-600:])
+    sync(0)
+    land(0, [("src/fresh.txt", None, "fresh\n")])
+    sh("git", "reset", "--soft", "main", cwd=lanes[1])
+    ok, out, n = land(1, [("src/mine.txt", None, "mine\n")])
+    check("land.sh: a file that the lane never had is not deleted by it (git reset --soft main)", ok is False and n == 0 and "src/fresh.txt" in out and
+          "undo what others landed" in out.strip().split("\n")[-1], out[-600:])
+    sh("git", "reset", "-q", "--hard", "main", cwd=lanes[1])
+    ok, out, n = land(1, [("src/new.txt", None, "new\n")])
+    check("land.sh: an older state of a file is still refused", ok is False and n == 0 and "src/new.txt" in out and "undo what others landed" in out, out[-600:])
+    # what runs after a landing
+    sync(0)
+    put(repo, "tools/propagate.sh", "echo \"$1 $(git rev-parse --show-toplevel)\" > \"$STAND/propagated\"\n")
+    ok, out, n = land(0, [("src/more.txt", None, "more\n")])
+    for _ in range(50):
+        if os.path.exists(os.path.join(stand, "propagated")):
+            break
+        time.sleep(0.1)
+    time.sleep(0.1)
+    got = (tree_read(os.path.join(stand, "propagated")) or b"").decode().split()
+    check("land.sh: tools/propagate.sh is started when it is there, with the commit", ok is True and got == [sh("git", "rev-parse", "main")[1].strip(), repo], (got, out[-300:]))
+    os.remove(os.path.join(repo, "tools/propagate.sh"))
     ok, out, n = land(0, [("tools/land.sh", "set -u\n", "set -u \n")])
     check("land.sh: a protected file is refused", ok is False and n == 0 and "protected files changed: tools/land.sh" in out, out[-600:])
 
@@ -420,6 +540,55 @@ def copy_of_the_source():
         check("tree.py: a wrong file of the disc is an error", "disc/G" in str(e), e)
 
 
+def parked():
+    """tools/retry_parked.py: what a header changes in the saved versions, and that they stay as they are."""
+    import types
+    import retry_parked as R
+    T, root = importlib.import_module("try"), os.path.join(WORK, "parked_root")
+    text = "/* 90%, the type of the member */\nvoid cA::one() {\n    use(m_a);\n}\n\nvoid cA::two() {\n}\n"
+    put(root, "process/parked/u/one.cpp", text)
+    put(root, "process/parked/m/m.cpp", "/* complete */\n#include <a.h>\nvoid three() { }\n")
+    put(root, "process/parked/gone/x.cpp", "void x() { }\n")
+    put(root, "src/u.cpp", '#include "a.h"\nINCLUDE_ASM(one__2cA);\nvoid cA::two() { old(); }\nvoid kept() { }\n')
+    put(root, "src/modules/m.cpp", "")
+    now = {"one__2cA": 90.0, "two__2cA": 100.0, "three__Fv": 50.0}
+    seen, fail = [], []
+
+    def compared(path, home, image):
+        with open(path, encoding="utf-8") as f:
+            seen.append((f.read(), home, image))
+        if fail:
+            raise T.cc.CompileError(fail[0])
+        return {n: s for n, s in now.items() if re.search(r"\b%s\(" % n.split("__")[0], seen[-1][0])}
+    files = {p: tree_read(p) for p in tree_files(root)}
+    run = lambda: R.retry(root, compared, lambda src: ["r001"] if src == "src/modules/m.cpp" else [], lambda t: [n for n in now if re.search(r"\b%s\(" % n.split("__")[0], t)])  # noqa: E731
+    first, again = run(), run()
+    by = {r.path: r for r in first}
+    u = next(s for s in seen if s[1] == "src/u.cpp")
+    check("retry_parked.py: a function takes its place in the source file", "INCLUDE_ASM" not in u[0] and "old()" not in u[0] and "kept()" in u[0]
+          and u[0].index("a.h") < u[0].index("use(m_a)") and u[2] == "main", u)
+    check("retry_parked.py: a complete file, compared with its module", any(s[1:] == ("src/modules/m.cpp", "r001") and s[0].startswith("/* complete") for s in seen), seen)
+    check("retry_parked.py: the first run and one without a change: nothing improved", len(first) == 3 and not [r for r in first + again if r.better], (first, again))
+    check("retry_parked.py: a folder that is no source file is told", "no source file" in by["process/parked/gone/x.cpp"].error, first)
+    now["one__2cA"] = 95.0
+    got = [r for r in run() if r.better]
+    check("retry_parked.py: a better score is told, with both numbers", [r.better for r in got] == [[("one__2cA", 90.0, 95.0)]], got)
+    now["one__2cA"] = 80.0
+    worse = run()
+    now["one__2cA"] = 95.0
+    check("retry_parked.py: a worse one, and back to the best: nothing improved", not [r for r in worse + run() if r.better], worse)
+    fail.append("x.cpp:1: parse error")
+    broken = run()
+    del fail[:]
+    now["one__2cA"] = 100.0
+    got = [r for r in run() if r.better]
+    check("retry_parked.py: a version that does not compile is told", all(r.error for r in broken) and any("parse error" in r.error for r in broken), broken)
+    check("retry_parked.py: ... and does not count as its best", [r.better for r in got] == [[("one__2cA", 95.0, 100.0)]] and "MATCH" in R.line(got[0]), got)
+    check("retry_parked.py: no file of the source changes", {p: tree_read(p) for p in tree_files(root) if "/build/retry_parked/" not in p} == files)
+    real = R.retry(ROOT)
+    check("retry_parked.py: every version that is saved here gets a result", len(real) == len(R.versions(ROOT)) and all(r.scores or r.error for r in real), real)
+
+
 def permuting():
     """tools/permute.py reads C as well as C++, and comments inside a function."""
     env = {k: v for k, v in os.environ.items() if k not in ("CC_CONFIG", "CC_CACHE", "RESULT_STORE")}
@@ -428,7 +597,7 @@ def permuting():
     for what, name, body in (("a C file", "permute.c", plain), ("comments inside a function", "permute_notes.c", noted),
                              ("a C++ file", "permute.cpp", 'extern "C" {\n%s}\n' % noted)):
         put(WORK, name, body)
-        p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "permute.py"), "build/selftest/" + name, "-f", "func_00328CD8", "--image", "main", "--print"], cwd=ROOT, env=env,
+        p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "permute.py"), REL + "/" + name, "-f", "func_00328CD8", "--image", "main", "--print"], cwd=ROOT, env=env,
                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=300)
         last = (p.stdout.strip().split("\n") or [""])[-1]
         check("permute.py: " + what, p.returncode == 0 and "100.00% in the whole file, 100.00% here, cost 0" in last, p.stdout[-400:])
@@ -840,13 +1009,17 @@ class Functions:
                 out.append(f)
         return out[::max(1, len(out) // n)][:n]
 
-    def run(self, T, cc):
-        self.T, self.cc, self.src = T, cc, {}
+    def prepare(self, T, cc):
+        self.T, self.cc, self.src, self.same = T, cc, {}, {}
         for name, org in self.org.items():
             fs = self.choose(org, 5)
             for f in fs:
                 self.src[f.name] = (org, f, disassemble(org.img, f, self.sym(org)))
-            p = write("same_%s.s" % name, HEAD + sum((self.src[f.name][2] for f in fs), []))
+            self.same[name] = fs, write("same_%s.s" % name, HEAD + sum((self.src[f.name][2] for f in fs), []))
+
+    def run(self):
+        T = self.T
+        for name, (fs, p) in self.same.items():
             c, res, data, errs = T.evaluate(p, [f.name for f in fs], name)
             check("%s: %d functions taken" % (name, len(fs)), len(fs) == 5 and len(res) == 5 and not errs, errs)
             for r in res:
@@ -856,16 +1029,10 @@ class Functions:
         self.lone_low_paths()
         self.local_data()
         self.near_copies()
-        self.log_and_cli()
         self.cache()
-        self.variants()
-        self.cplusplus()
         self.bakeoff()
         self.progress()
         self.rules()
-        self.deadstrip()
-        self.module_stubs()
-        self.names_and_sisters()
 
     # ---- one deliberate mistake each
     def judge(self, what, name, lines, want, text=""):
@@ -1104,7 +1271,7 @@ class Functions:
             _, res, _, errs = T.evaluate(p, [f.name], im, add=add)
             check("one source for two modules: %s %s" % (im, add), res and res[0].match == bool(good), T.head(res[0]) if res else errs)
         o = os.path.join(WORK, "refused.o")
-        e, out = self.cli("build/selftest/pair.s", "--image", MODULE, "--same", SISTER, "-o", o, tool="cc.py")
+        e, out = self.cli(REL + "/pair.s", "--image", MODULE, "--same", SISTER, "-o", o, tool="cc.py")
         check("one object for two modules with other settings is refused", e == 1 and not os.path.exists(o) and "Error" not in out, out)
 
     # ---- the command line, the attempt log, STALLED
@@ -1154,7 +1321,7 @@ class Functions:
     def cache(self):
         cc = self.cc
         write("part.inc", ["    .word 1"])
-        p = write("cached.s", ['#include "cached.h"', ".text", '.include "build/selftest/part.inc"'])
+        p = write("cached.s", ['#include "cached.h"', ".text", '.include "%s/part.inc"' % REL])
         write("cached.h", ["/* one */", "nop"])
         a = cc.compile(p)
         write("cached.h", ["/* two: only a comment */", "", "nop"])
@@ -1168,8 +1335,8 @@ class Functions:
         o, d = os.path.join(WORK, "x.o"), os.path.join(WORK, "x.d")
         e, out = self.cli(p, "-o", o, "--dep", d, tool="cc.py")
         dep = open(d).read() if os.path.exists(d) else ""
-        check("depfile names the header and the .include'd file", e == 0 and os.path.exists(o) and "build/selftest/cached.h" in dep
-              and "build/selftest/part.inc" in dep, out + dep)
+        check("depfile names the header and the .include'd file", e == 0 and os.path.exists(o) and REL + "/cached.h" in dep
+              and REL + "/part.inc" in dep, out + dep)
         t = os.stat(o).st_mtime_ns
         self.cli(p, "-o", o, tool="cc.py")
         check("an unchanged object is not rewritten", os.stat(o).st_mtime_ns == t)
@@ -1244,7 +1411,7 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         check("C++ unit: a function still in assembly is not a match", e == 1 and "is not in the object" in o, o)
         write("unit.cpp", [top + "INCLUDE_ASM(\"asm/x\", %s);\n" % other + cpp(ops)])
         import progress as P
-        done, bad, lost = P.collect({"units": [{"src": "build/selftest/unit.cpp", "images": ["main"]}]}, False, os.path.join(WORK, "p2.json"))
+        done, bad, lost = P.collect({"units": [{"src": REL + "/unit.cpp", "images": ["main"]}]}, False, os.path.join(WORK, "p2.json"))
         check("C++ unit: progress counts it", list(done) == ["main:0x%x" % f.addr] and not bad and not lost, (done, bad, lost))
 
     # ---- INCLUDE_ASM in a file of main, and functions that the game does not have
@@ -1294,6 +1461,19 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
             off = [hex(a) for f in fs for a in range(f[1], f[1] + f[2], 4) if a not in rel and code[a - lo:a - lo + 4] != img.read(a, 4)]
             check("deadstrip.py --partial: the game's code, %s" % what, not off and len(code) == fs[-1][1] + fs[-1][2] - lo, off)
             check("deadstrip.py --partial: names stay for the linker, %s" % what, all(rel.values()) and bool(rel) == (body is written), rel)
+        # a real file as a whole, with everything that removed functions left in it
+        w = next(w for n, _ in split.units() if n not in ("crt0", "lib", "inline") for w in [split.Unit(n)]
+                 if len(w.info["functions"]) <= 60 and sum(img.read(a, 4) != bytes(4) for a in w.info["leftovers"]) >= 3)
+        rows, left = w.info["functions"], w.info["leftovers"]
+        lo, hi = w.info["sections"][".text"]
+        code, rel = self.fitted(w, [self.stub(f[0]) for f in rows], True)
+        want = img.read(lo, hi - lo)
+        off = [hex(lo + i) for i in range(0, len(want), 4) if lo + i not in rel and code[i:i + 4].ljust(4, b"\0") != want[i:i + 4]]
+        check("deadstrip.py --partial: a whole file with %d leftovers (%s)" % (len(left), rows[0][0]), not off and len(code) <= len(want), off[:9])
+        gone = next(a for a in left if img.read(a, 4) != bytes(4))
+        w.info["leftovers"] = [a for a in left if a != gone]
+        code, _ = self.fitted(w, [self.stub(f[0]) for f in rows], True)
+        check("deadstrip.py --partial: ... one that is not listed is missing", code[gone - lo:gone - lo + 4] == bytes(4), hex(gone))
         extra = ['.section ".gnu.linkonce.t.%s", "ax"' % "extra__Fv", self.stub("extra__Fv").replace(".globl", ".weak"), ".text"]
         for what, body, partial, want in (
                 ("a wrong function", wrong, True, "differs from the game"),
@@ -1347,10 +1527,10 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         check("nearest.py: an address inside a function", N.function(x)[0][0] == one.ref, N.function(x))
         e, o = self.cli("main:" + short[:-1], tool="card.py")
         check("card.py: an unknown function: three real names", e == 1 and "did you mean" in o and one.name in o and o.count("\n") == 4, o)
-        put(ROOT, "build/selftest/unit.h", "enum { STATE_WALK, STATE_RUN };\nclass cBase {\n    int m_life;\n};\nclass cOne : public cBase {\n    int m_state;\n};\n")
+        put(ROOT, REL + "/unit.h", "enum { STATE_WALK, STATE_RUN };\nclass cBase {\n    int m_life;\n};\nclass cOne : public cBase {\n    int m_state;\n};\n")
         text = ("x.cpp:5: `struct cOne' has no member named `m_stat'\nx.cpp:6: `STATE_WLK' undeclared (first use this function)\n"
                 "x.cpp:7: `struct cOne' has no member named `m_lif'\n")
-        got = N.explain(text, "build/selftest/unit.h")
+        got = N.explain(text, REL + "/unit.h")
         check("nearest.py: members, those of the base too, and constants in the errors of the compiler",
               [g.split("did you mean ")[1].split()[0] for g in got] == ["m_state", "STATE_WALK", "m_life"], got)
         # a match of one working copy is seen in the others
@@ -1385,8 +1565,8 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         a, b = "main:0x17aea0", "main:0x2376c0"
         group = next(({index["fs"][j][0] for _, j in g} for _, g in similar.clusters(index, 0.85) if a in {index["fs"][j][0] for _, j in g}), set())
         check("similar.py: the near-copy of %s is found" % a, b in group, group)
-        put(ROOT, "build/selftest/sample.c", "void func_0017AEA0(char* p)\n{\n    *(short*)(p + 0x606) = 6;\n}\n")
-        r = subprocess.run([sys.executable, "tools/sisters.py", a, "--src", "build/selftest/sample.c", "--only", b], cwd=ROOT, env=env, capture_output=True, text=True)
+        put(ROOT, REL + "/sample.c", "void func_0017AEA0(char* p)\n{\n    *(short*)(p + 0x606) = 6;\n}\n")
+        r = subprocess.run([sys.executable, "tools/sisters.py", a, "--src", REL + "/sample.c", "--only", b], cwd=ROOT, env=env, capture_output=True, text=True)
         got = {x.split()[1] for x in r.stdout.split("\n") if x.startswith("MATCH ")}
         check("sisters.py: %s gives its near-copy" % a, got == {b}, r.stdout + r.stderr)
 
@@ -1413,8 +1593,8 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
                 for i, fs in (("main", main), (MODULE, em)) for n, f in fs]
         rows += [dict(rows[0], addr="0x1", dup_of="main:" + rows[0]["addr"]), dict(rows[1], addr="0x2", kind="lib"),
                  dict(rows[1], addr="0x3")]
-        man = {"units": [{"src": "build/selftest/same_main.s", "images": ["main"]},
-                         {"src": "build/selftest/same_%s.s" % MODULE, "images": [MODULE]}]}
+        man = {"units": [{"src": REL + "/same_main.s", "images": ["main"]},
+                         {"src": REL + "/same_%s.s" % MODULE, "images": [MODULE]}]}
         memo = os.path.join(WORK, "progress.json")
         for again in (0, 1):
             done, bad, lost = P.collect(man, True, memo)
@@ -1424,7 +1604,7 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
                 100.0 * size / (size + int(rows[1]["size"])), format(size, ","), format(size + int(rows[1]["size"]), ","))
             check("progress.py: the line%s" % (" from its cache" if again else ""), P.line(t) == want and not bad and not lost, (P.line(t), want, bad, lost))
         check("progress.py: assembly never counts", P.collect(man, False, memo)[0] == {})
-        man["units"][0]["src"] = "build/selftest/broken.s"
+        man["units"][0]["src"] = REL + "/broken.s"
         write("broken.s", HEAD + self.src[main[0][0]][2] + [l if "jal" not in l else "    nop" for l in self.src[main[1][0]][2]])
         done, bad, lost = P.collect(man, True, memo)
         check("progress.py: a C function that does not match is an error", len(bad) == 1 and main[1][0] in bad[0] and len(done) == 6, bad)
@@ -1445,7 +1625,7 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         import io
         from contextlib import redirect_stderr, redirect_stdout
         name, f = one
-        src = "build/selftest/static.s"
+        src = REL + "/static.s"
         text = [re.sub(r"\b%s\b" % re.escape(name), "hidden", l) for l in self.src[name][2] if not l.startswith(".globl")]
         write("static.s", HEAD + text)
         write("manifest.json", [json.dumps({"units": [{"src": src, "images": ["main"]}]})])
@@ -1751,6 +1931,8 @@ struct cX *getX();
         # functions that the game does not have
         names = {"main": ["Kept__Fi", "Turn__2cXi", "__2cX", "Turn__C2cYi", "plain", "func_00123450",
                           "__Q22cX3cIn", "Turn__Q22cX3cIni", "Turn__CQ32cX3cIn5cDeepi", "__Q32cX3cIn5cDeepi"], MODULE: ["InModule__Fi", "func_00000040"]}
+        with open(os.path.join(ROOT, "config", "module_units.csv"), newline="", encoding="utf-8") as f:       # a source file of that module, whichever there is
+            unit = next(r["unit"] for r in csv.DictReader(f) if r["modules"].split() == [MODULE])
         body = "(int a)\n{\n    return;\n}\n"
         guess = "/* What it does.\n   GUESS: the game removed this function; known is only its text. */\n"
         for what, rel, text, want, waits in (
@@ -1774,8 +1956,9 @@ struct cX *getX();
                 ("a function by its address", "src/u.c", "void func_00123450" + body, "", 0),
                 ("the address of no function", "src/u.c", "void func_00123454" + body, "neither a name", 0),
                 ("a file in a folder", "src/st0/u.cpp", "void Gone" + body, "config/symbols/st0/u.csv", 0),
-                ("a function of a module", "src/modules/%s.cpp" % MODULE, "void InModule" + body + "void func_00000040" + body, "", 0),
-                ("a removed function of a module", "src/modules/%s.cpp" % MODULE, "void Kept" + body, "%s,0xADDR,name` in config/symbols/modules/%s.csv" % (MODULE, MODULE), 0),
+                ("a function of a module", "src/modules/%s.cpp" % unit, "void InModule" + body + "void func_00000040" + body, "", 0),
+                ("a removed function of a module", "src/modules/%s.cpp" % unit, "void Kept" + body, "%s,0xADDR,name` in config/symbols/modules/%s.csv" % (MODULE, unit), 0),
+                ("a file that no module has", "src/modules/noSuchUnit.cpp", "void InModule" + body, "neither a name", 0),
                 ("a static function with a user", "src/u.cpp", "static void own" + body + "void Kept(int a)\n{\n    own(a);\n}\n", "", 0),
                 ("a static function declared first", "src/u.cpp", "static void own(int a);\nvoid Kept(int a)\n{\n    own(a);\n}\nvoid own" + body, "", 0),
                 ("a static function without a user", "src/u.cpp", "static void own" + body, "nothing in the source uses it", 0),

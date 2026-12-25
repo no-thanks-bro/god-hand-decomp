@@ -16,3 +16,9 @@
 - Part H2: `cNode.h`, `espWork.h`, `espSys.h`, `espEmitter.h`, `espStrip.h` are written, `cSubScrBase.h` came with its source file. They include `types.h` and `vec.h`. Open: `cCockBase`, `cUnit`, `cManager<...>`,
   `cCollision...`, `cDamageUnit`, `cCamera`, `cHeap`, the rest of `classes.py --top`. `cIDBase.h`, `cDvd.h`, `cIDManager.h`, `Sys.h`, `cSubScr.h` are small beginnings: extend them, no second version.
 - Part H2b: `cManager.h` (with `cUnit`), `cCollisionUnit.h`, `cDamageUnit.h` are written (`cCollisionUnit.md`). Open: `cCockBase`, `cCamera`, `cCollisionScroll`, `cCollisionSolidManage`, the rest of `classes.py --top`, `classflow.py` (allocators). `cHeap` belongs to lane 1.
+- `check_headers.py` on the main of 50e296d has 13 contradictions. None has been looked into; for the owners of the headers, with a guess where there is one:
+  `cGameObj` (H1): `isClip` is `const` in `cModel` and in the table of `cGameObj`, so entry 6 has to be declared again in `cGameObj` with `const`.
+  `cCockMiddleBoss` (F6c): 0x390 bytes, the game uses it up to 0x73C: members are missing.
+  `cCollision...` (H2b): two `getSize()` call `operator+` where the game has none at that place; the type function of `cCollisionManager` wants a base `cManager<...>`;
+  the destructors stand behind the type functions. Three inline constructors and the table of `cCollisionShape` are not in the game: perhaps removed by the linker, but no source file shows that yet
+  (`taken_out()` of `check_headers.py` needs one).

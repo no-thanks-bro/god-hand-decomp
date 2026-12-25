@@ -22,7 +22,7 @@ build of its own, and all share one store of finished results.
 | `check_files.py`, `progress.py`, `check_rules.py` | hashes of the 82 files; every function against the original; rules for the source |
 | `joinlines.py` | joins two versions of a file line by line where git calls it a conflict: changes in neighbouring lines, new rows of a table |
 | `progress_svg.py` | the progress display in `README.md` |
-| `selftest.py`, `test_image.py`, `test_cppforms.py`, `test_units.py`, `test_sisters.py` | tests of the tools themselves |
+| `selftest.py` | tests of the tools themselves, in groups that run side by side (about 40 s); it runs `test_*.py` too. What changes `tools/` lands only with it |
 
 ## Look something up
 
@@ -45,6 +45,7 @@ build of its own, and all share one store of finished results.
 | --- | --- |
 | `try.py SRC -f FUNC` | compiles and compares; names the kind of difference to work on first (`wall.py`; `objcmp.py` compares), and the nearest real names for an unknown one |
 | `sisters.py FUNC` | writes the near-copies of a function that matches, compiles them and reports the exact ones |
+| `retry_parked.py` | compiles the saved versions of unfinished functions again after a header has changed, and says which became better |
 | `variants.py` | many spellings of one function from a template, for `try.py --variants` |
 | `permute.py` | searches for a form that matches better (`cppforms.py` has the steps) |
 | `lreg.py`, `gcse.py`, `loops.py` | why a variable got its register or its place on the stack, and what the compiler takes out of a loop |

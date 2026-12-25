@@ -17,6 +17,8 @@
 # Where the join has a conflict, tools/joinlines.py tries again line by line: git calls it a conflict when the two sides changed lines
 # next to each other or added lines at the same place. What it joins goes through the same check as everything else. Before that check, which
 # may have to wait for its turn, the rules of tools/check_rules.py are looked at in a second or two.
+# A landing that changes tools/, configure.py or config/compiler.json also has to pass tools/selftest.py, on the same snapshot and at the same time.
+# After a landing that changes include/, tools/retry_parked.py tells which saved versions of functions became better.
 # At the end the lane is brought up to the new main, and what was edited meanwhile stays as uncommitted work. The same
 # happens when the landing failed on a main that is newer than the lane. Where both sides changed the same lines, the
 # files get git's conflict marks, and their names are printed.
@@ -144,28 +146,56 @@ fi
 
 # Files that this landing would set back to a state main had before: the sign of old files put on top
 # of a newer main (after "git reset --soft main", for example), which takes back what others landed.
+# A file that is deleted is none of them when the lane had it as it is in main. What the lane had tells the last commit that the lane was
+# made from or brought up to by this file, not its HEAD: "git reset --soft" moves that one without the files.
 undone() {
-    local base old; base="$1"
+    local base old start; base="$1"
+    start="$(git reflog show --format='%H %gs' "$branch" -- | awk '$2 == "" || /^[0-9a-f]+ branch: Created/ {print $1; exit}')"
     old="$(git rev-parse -q --verify "$base~60" || git rev-list --max-parents=0 "$base" | tail -1)"
     { git log --raw --no-abbrev --no-renames --format= "$old..$base"; echo =; git diff --raw --no-abbrev --no-renames "$base" "$2"
-    } | awk -F'\t' '/^=$/ {now = 1; next} !/^:/ {next} {split($1, x, " ")}
+    } | awk -F'\t' -v had_all="$([ -z "$start" ] || git ls-tree -r "$start" | awk '{sub(/^[^ ]+ [^ ]+ /, ""); print}' > "$MINE/had"; echo "$MINE/had")" '
+        function had(f, blob) {return (f "\t" blob) in has}
+        BEGIN {while ((getline line < had_all) > 0) {split(line, y, "\t"); has[y[2] "\t" y[1]] = 1}}
+        /^=$/ {now = 1; next} !/^:/ {next} {split($1, x, " ")}
         !now {was[$2 "\t" x[3]] = 1; next}
+        $1 ~ / D$/ && had($2, x[3]) {next}
         $2 !~ /^(README\.md|docs\/progress-|process\/parked\/)/ && ($2 "\t" x[4]) in was {print $2}'
 }
 # The commit as a checkout of its own in the container, next to the lane's: build/land/ with its own build/ and asm/.
 # Its own scripts check it, so nothing that is edited in the lane meanwhile has a part in the result.
+# With the argument "tools" the tests of the tools run beside it. What they print stands behind the line "=== tools/selftest.py".
 INSIDE='set -e; mkdir -p build/land; cd build/land; exec 9>/tmp/land.lock; flock 9
 find . -mindepth 1 -maxdepth 1 ! -name build ! -name asm -exec rm -rf {} +
 tar xf -; mkdir -p build asm; ln -s /work/disc disc; ln -s /work/tools/compilers tools/compilers
-exec python3 tools/heavy.py 700 python3 tools/tree.py bash tools/verify.sh --inside'
+[ "$1" = tools ] || exec python3 tools/heavy.py 700 python3 tools/tree.py bash tools/verify.sh --inside
+python3 tools/heavy.py 700 python3 tools/tree.py bash tools/verify.sh --inside >build/check.txt 2>&1 & v=$!
+python3 tools/selftest.py >build/selftest.txt 2>&1 & s=$!
+trap "kill $v $s 2>/dev/null; exit 124" TERM INT
+a=0; b=0; wait $v || a=$?; wait $s || b=$?
+cat build/check.txt; echo "=== tools/selftest.py"; cat build/selftest.txt; [ $a = 0 ] || exit $a; exit $b'
+TOOLS='^(tools/|configure\.py$|config/compiler\.json$)'
+# check COMMIT BASE -> 0, or 1 and FAILED (what failed, for the last line)
 check() {
-    local i rc
+    local i rc all own tests with=""
+    git diff --name-only --no-renames "$2" "$1" | grep -qE "$TOOLS" && with=tools
     for i in 1 2; do
-        out="$(git -c core.autocrlf=false archive --format=tar "$1" | DK_TIMEOUT=1800 tools/dk.sh -i sh -c "$INSIDE" 2>&1)"; rc=$?
+        FAILED="the check failed"
+        all="$(git -c core.autocrlf=false archive --format=tar "$1" | DK_TIMEOUT=1800 tools/dk.sh -i sh -c "$INSIDE" - $with 2>&1)"; rc=$?
+        out="${all%%=== tools/selftest.py*}"; tests="${all#"$out"}"; own="$(echo "$out" | grep . | tail -1)"
         echo "$out" | tail -25 | cut -c1-1500
-        case "$rc $(echo "$out" | tail -1)" in "0 VERIFY PASS - "*) return 0 ;; *" VERIFY FAIL - "*) return 1 ;; esac
+        case "$own" in "VERIFY FAIL - "*) echo "$tests" | grep '^FAILED in ' | cut -c1-400; return 1 ;; esac
+        if [ -z "$with" ]; then
+            case "$rc $own" in "0 VERIFY PASS - "*) return 0 ;; esac
+        else
+            echo "$tests" | tail -45 | cut -c1-600
+            case "$own|$rc $(echo "$tests" | tail -1)" in
+            "VERIFY PASS - "*"|0 SELFTEST OK") return 0 ;;
+            "VERIFY PASS - "*"SELFTEST FAILED") FAILED="tests of the tools (tools/selftest.py): $(echo "$tests" | sed -n 's/^FAILED in //p' | cut -c1-200 | paste -sd'|' - | cut -c1-900)"; return 1 ;;
+            esac
+        fi
         [ $i = 2 ] || echo "the check did not come to its end (exit $rc, no word about the source): once more"
     done
+    FAILED="the check did not come to its end, twice"
     return 1
 }
 # The rules alone, without the game's files and without waiting for a turn. They stand in the check too: this only tells it sooner.
@@ -225,10 +255,10 @@ for try in 1 2 3; do
         bring "$from" "$base"
         no "the rules for the source (above), together with the current main; the lane is on it now"
     fi
-    if ! check "$new"; then
-        release; [ "$base" = "$from" ] && no "the check failed"
+    if ! check "$new" "$base"; then
+        release; [ "$base" = "$from" ] && no "$FAILED"
         bring "$from" "$base"
-        no "the check failed on top of the current main, which the lane was behind; the lane is on it now"
+        no "$FAILED | on top of the current main, which the lane was behind; the lane is on it now"
     fi
     display "$new" || no "the progress display could not be made"
     [ $try = 3 ] || take
@@ -240,4 +270,10 @@ git -C "$MAIN" merge -q --ff-only "$LAND" || no "main could not take the commit 
 release
 bring "$work" "$LAND"; note="$([ $? = 0 ] && [ -z "$CLASH" ] || echo " | the lane needs a look, see above")"
 tools/push.sh | tail -1
+if [ -f tools/retry_parked.py ] && git diff --name-only "$LAND^" "$LAND" | grep -q '^include/'; then
+    DK_TIMEOUT=100 tools/dk.sh python3 tools/retry_parked.py 2>&1 | grep '^BETTER' | cut -c1-300
+fi
+# Near-copies of what has landed, written without anybody (tools/propagate.sh): it runs on by itself, and keeps a second run out itself.
+[ "$lane" = propagate ] || [ ! -f "$MAIN/tools/propagate.sh" ] ||
+    ( cd "$MAIN" && unset LAND_COPY && nohup bash tools/propagate.sh "$LAND" </dev/null >/dev/null 2>&1 & )
 echo "RESULT: LANDED $(git rev-parse --short "$LAND") | $what | ${prog#progress: }${apart:+ | $apart}$note"

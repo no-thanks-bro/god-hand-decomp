@@ -10,3 +10,5 @@
 - One wrong copy must not stop the others: check all, on failure halve the files. Then one commit by its own `tools/land.sh`. `ALLOW_UNDO` and `ALLOW_PROTECTED` are never set there.
 - Proposal for `land.sh` (its owner decides): as the last step before the line `RESULT:`, only when the lane is not `propagate`, start the run in the background without its output;
   a lock with the process number as `land.lock`; a run that finds the lock taken ends, the running one looks at the end whether main has moved.
+- Decided for `land.sh`: after each landing, not from the lane `propagate`, it starts `bash tools/propagate.sh COMMIT` in the main folder, in the background, without output and without waiting; nothing happens
+  while that file does not exist. It is a shell script because the host has no python: it takes the lock, makes the lane, calls `tools/dk.sh python3 tools/propagate.py` there and then `tools/land.sh`.
