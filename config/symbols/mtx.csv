@@ -4,3 +4,6 @@ main,0x147bb0,MtxMulRotQuaternion__FR7cMatrixRC7cMatrixRC10Quaternion,ours
 main,0x147c40,MtxSetTrans__FR7cMatrixRC4cVec,ours
 main,0x147c60,MtxGetTrans__FR4cVecRC7cMatrix,ours
 main,0x147c88,MtxGetRotVec__FR4cVecRC7cMatrixUc,ours
+main,0x148200,MtxInitTrans2D__FR7cMatrixff,ours
+main,0x148250,MtxInitScale2D__FR7cMatrixff,ours
+main,0x1482c0,MtxInitRot2D__FR7cMatrixf,ours

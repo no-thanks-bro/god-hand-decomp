@@ -76,6 +76,6 @@ So in the game a local or an inline function stands between the root and a call:
 - `esp37`: esp37::update (2)
 - `file_1038e0`: func_001067B8 (and 1 with the test), func_00106BF8 (3), func_00107360 (3), func_00104010 (5)
 - `modules/r206/r206`: func_00001570
-- `mtx_scale`: MtxGetScaleVec__FR4cVecRC7cMatrix (3)
+- `mtx`: MtxGetScaleVec__FR4cVecRC7cMatrix (3)
 - `pl00`: func_00123160 (2), func_0010C5A8
 - `setScrollFlagScrollLayer`: func_002DAF68, func_002DB008, func_002DACE8 (3), func_002DAA40 (3)

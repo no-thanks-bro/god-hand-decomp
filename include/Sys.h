@@ -103,7 +103,9 @@ public:
     u32 m_StopFlag2;                  /* 0x5E0 GUESS: like m_StopFlag */
     u32 m_Flag5e4[2];                 /* 0x5E4 asked for by the number of the bit, FLAG5E4_... */
     u32 m_Flag5ec;                    /* 0x5EC 0x40000000: the enemy of r704 has come apart */
-    unsigned char m_Unknown5F0[0x1C]; /* 0x5F0 */
+    unsigned char m_Unknown5F0[0xC];  /* 0x5F0 */
+    const void *m_pExtraTex;          /* 0x5FC GUESS: textures that the meshes get in place of their own ones */
+    unsigned char m_Unknown600[0xC];  /* 0x600 */
     u32 m_BgColor;                    /* 0x60C 0x00BBGGRR, for BG_MODE_COLOR */
     u32 m_Unknown610;                 /* 0x610 */
 };

@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "fpu.h"
 #include "libvu0.h"
 #include "math.h"
 #include "mtx.h"
@@ -216,4 +217,69 @@ void MtxGetRotVec(cVec &rot, const cMatrix &mtx, u8 order) {
         break;
     }
     VecSet(rot, x, y, z);
+}
+
+void MtxGetScaleVec(cVec &scale, const cMatrix &mtx) {
+    f32 x = fpuSqrt(mtx.m[0][0] * mtx.m[0][0] + mtx.m[0][1] * mtx.m[0][1] + mtx.m[0][2] * mtx.m[0][2]);
+    f32 y = fpuSqrt(mtx.m[1][0] * mtx.m[1][0] + mtx.m[1][1] * mtx.m[1][1] + mtx.m[1][2] * mtx.m[1][2]);
+    f32 z = fpuSqrt(mtx.m[2][0] * mtx.m[2][0] + mtx.m[2][1] * mtx.m[2][1] + mtx.m[2][2] * mtx.m[2][2]);
+    VecSet(scale, x, y, z);
+}
+
+void MtxInitTrans2D(cMatrix &mtx, f32 x, f32 y) {
+    mtx.m[0][0] = 1.0f;
+    mtx.m[0][1] = 0.0f;
+    mtx.m[0][2] = 0.0f;
+    mtx.m[0][3] = 0.0f;
+    mtx.m[1][0] = 0.0f;
+    mtx.m[1][1] = 1.0f;
+    mtx.m[1][2] = 0.0f;
+    mtx.m[1][3] = 0.0f;
+    mtx.m[2][0] = x;
+    mtx.m[2][1] = y;
+    mtx.m[2][2] = 1.0f;
+    mtx.m[2][3] = 0.0f;
+    mtx.m[3][0] = 0.0f;
+    mtx.m[3][1] = 0.0f;
+    mtx.m[3][2] = 0.0f;
+    mtx.m[3][3] = 0.0f;
+}
+
+void MtxInitScale2D(cMatrix &mtx, f32 x, f32 y) {
+    mtx.setUnit();
+    mtx.m[0][0] = x;
+    mtx.m[0][1] = 0.0f;
+    mtx.m[0][2] = 0.0f;
+    mtx.m[0][3] = 0.0f;
+    mtx.m[1][0] = 0.0f;
+    mtx.m[1][1] = y;
+    mtx.m[1][2] = 0.0f;
+    mtx.m[1][3] = 0.0f;
+    mtx.m[2][0] = 0.0f;
+    mtx.m[2][1] = 0.0f;
+    mtx.m[2][2] = 1.0f;
+    mtx.m[2][3] = 0.0f;
+    mtx.m[3][0] = 0.0f;
+    mtx.m[3][1] = 0.0f;
+    mtx.m[3][2] = 0.0f;
+    mtx.m[3][3] = 0.0f;
+}
+
+void MtxInitRot2D(cMatrix &mtx, f32 ang) {
+    mtx.m[0][0] = cosf(ang);
+    mtx.m[0][1] = -sinf(ang);
+    mtx.m[0][2] = 0.0f;
+    mtx.m[0][3] = 0.0f;
+    mtx.m[1][0] = sinf(ang);
+    mtx.m[1][1] = cosf(ang);
+    mtx.m[1][2] = 0.0f;
+    mtx.m[1][3] = 0.0f;
+    mtx.m[2][0] = 0.0f;
+    mtx.m[2][1] = 0.0f;
+    mtx.m[2][2] = 1.0f;
+    mtx.m[2][3] = 0.0f;
+    mtx.m[3][0] = 0.0f;
+    mtx.m[3][1] = 0.0f;
+    mtx.m[3][2] = 0.0f;
+    mtx.m[3][3] = 0.0f;
 }

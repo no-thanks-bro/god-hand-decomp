@@ -25,7 +25,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x144b50,cCockScroll,class,block,2,,
 0x147018,cCockTutorial,class,block,2,,
 0x147528,mtx,guess,names,2,,0x147528-0x147728
-0x148160,mtx_scale,guess,names,2,,0x148160-0x148690
+0x148358,mesh,guess,names,2,,
 0x1495a0,literals_41ea60,guess,none,2,,
 0x1495a0,cModel,class,init,2,,
 0x14e598,cObj,class,block,2,,

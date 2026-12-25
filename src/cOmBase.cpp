@@ -94,7 +94,7 @@ void cOmBase::setMeshColorFromLayer(u32 layer, f32 r, f32 g, f32 b) {
 void cOmBase::setMeshAlphaFromLayer(u32 layer, f32 alpha) {
     for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
         if (mesh->m_Layer == layer) {
-            mesh->m_Color.w = alpha;
+            mesh->m_Color.a = alpha;
         }
     }
 }

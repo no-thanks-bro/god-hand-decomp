@@ -43,8 +43,8 @@ void cClassPool<T>::release() {
 template <class T>
 void cClassPool<T>::init(u32 num) {
     release();
-    u32 size = getSize(sizeof(T), num, 16);
-    cPool::init(_MemoryAlloc(size, 16, *MemDefalutHeapPtr), sizeof(T), num, 16);
+    u32 size = getSize(sizeof(T), num, __alignof__(T));
+    cPool::init(_MemoryAlloc(size, __alignof__(T), *MemDefalutHeapPtr), sizeof(T), num, __alignof__(T));
     m_Max = num;
     m_FreeNum = num;
     m_FreeMin = num;

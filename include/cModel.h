@@ -5,28 +5,11 @@
 #include "cBoundingBox.h"
 #include "cHeap.h"
 #include "cParts.h"
+#include "mesh.h"
 #include "range.h"
 #include "vec.h"
 
 struct SCR_HEADER;
-
-/* one mesh of a model.
-   GUESS: the names of this type and of its members */
-struct MESH {
-    enum {
-        NO_DISP = 0x1,    /* in m_Flag: is not drawn */
-        NO_TRANS = 0x2000 /* in m_Flag: cModel::Trans leaves it out */
-    };
-
-    u8 field_0x000[0x380]; /* 0x000 */
-    u32 m_Flag;            /* 0x380 */
-    u8 field_0x384[0x1C];  /* 0x384 */
-    cVec m_Color;          /* 0x3A0: red, green, blue, alpha */
-    u8 field_0x3b0[0x54];  /* 0x3B0 */
-    MESH *m_pNext;         /* 0x404 */
-    u8 field_0x408[0x4];   /* 0x408 */
-    u8 m_Layer;            /* 0x40C */
-};
 
 class cModel : public cParts {
 public:

@@ -4,7 +4,7 @@ Decision open. The pair stands in the game with nothing between the two instruct
 | place | what follows |
 | --- | --- |
 | 0x1574AC and 0x1574B8, `RoundFloat` (motion_math) | the same number is cut twice, no common result |
-| 0x14927C and 0x149294, func_00149220 (mtx_scale) | the member that was just stored is loaded again behind each pair |
+| 0x14927C and 0x149294, `MESH::scrollTexture` (mesh) | the member that was just stored is loaded again behind each pair |
 | 0x159B10, func_00159AD0 (Quaternion) | `mfc1 $s1, $f0; c.eq.s; bc1tl; nop; addiu`: rounds up |
 | 0x3035F4, func_003035D0 (espEmitter) | compared with a number of 16 bits |
 
