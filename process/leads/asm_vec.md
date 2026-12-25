@@ -60,3 +60,4 @@ Why: a called helper gets its own copies of the two addresses, made after the co
 - `operator+`: `return cVec(*this) += o` and a named local gave the same score everywhere. The patch takes the first because `*` has it: by analogy, not proven.
 - The other blocks written directly in their members instead of helpers: also the same code everywhere. So helpers or not is open for them; the patch leaves them.
 - Not matched yet, with the same score in both forms: `calcParabolaVector__7cOmBase...` 96%, 0x1c20d8 62%, 0x2bb488 and 0x2bcd58 57%, `AddWind__5Cloth...` 54%.
+- The same block gives `cOl2c::Initialize` (0x180a10, 708 bytes) as MATCH: `process/parked/cOl2c/`. Second proof next to `cOmDoor::setObjCollision`.
