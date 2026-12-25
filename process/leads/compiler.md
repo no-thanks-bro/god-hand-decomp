@@ -21,3 +21,10 @@ The function that tells the forms apart, 0x10f8 of `r100` (matches as it stands;
             Sce()->m_Cur->sleep(1);
         }
     }
+- **Padding in front of `sqrt.s` and `div.s`: open, touches several hundred functions.** The game has `nop; nop` in front of 147 of 155 `sqrt.s` and 623 of 967 `div.s` (62 have one, 278 none), in all units. Our build writes none after a call:
+  `jal; (slot); mov.s $f12,$f0; sqrt.s` is `...; mov.s; nop; nop; sqrt.s` in the game.
+  - It comes from the assembler (`Ps2EeAs`, `-Wdivbug-on` says why): it pads a division nearer than two instructions behind a label or a conditional branch, not behind `jal`, `jalr`, `j`.
+    In the game no division stands within two instructions of such a place without padding, but most padded ones have no branch or label near.
+  - It compares with the address of the last branch even when that is in another section: some functions get the two `nop` by chance, depending on the function before them in the file. A match of such a function alone proves nothing.
+  - Not it: the templates of `cc1plus` 1.36 (no `nop`), `-g`, `-g1`, `-gstabs` (tried on three functions: no label in front of `sqrt.s`).
+  - Next ideas: other builds of the assembler; labels for each statement in the compiler's output; the addresses of the last branch when all functions stand in one section.

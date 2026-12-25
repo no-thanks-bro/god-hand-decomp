@@ -2,9 +2,16 @@
 #ifndef CCOLLISIONUNIT_H
 #define CCOLLISIONUNIT_H
 
+#include <math.h>
+#include <string.h>
+
 #include "types.h"
 #include "cManager.h"
+#include "memory.h"
 #include "vec.h"
+
+f32 capVu0LengthSq(const f32 *v);
+extern "C" void sceVu0ApplyMatrix(f32 *dst, const f32 (*mtx)[4], const f32 *src);
 
 /* a giver and a taker for each DMG_KIND */
 enum eCollisionLayer {
@@ -141,7 +148,7 @@ public:
     /* GUESS: made nowhere; its m_Type is not known */
     cCollisionShapeLine(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) {}
     virtual ~cCollisionShapeLine() {}
-    virtual void updateBoundRadius();
+    virtual void updateBoundRadius() { m_BoundRadius = sqrtf(capVu0LengthSq(m_Line)); }
 
     cVec m_Line; /* 0x110 */
     /* size 0x120 */
@@ -158,12 +165,25 @@ public:
 
 class cCollisionShapeBox : public cCollisionShape {
 public:
+    enum {
+        CORNER_NUM = 8
+    };
+
     /* GUESS: made nowhere; its m_Type is not known */
     cCollisionShapeBox(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) {}
     virtual ~cCollisionShapeBox() {}
-    virtual void updateBoundRadius();
+    virtual void updateBoundRadius() {
+        f32 max = 0.0f;
+        for (u32 i = 0; i < CORNER_NUM; i++) {
+            f32 length = sqrtf(capVu0LengthSq(m_Corner[i]));
+            if (max < length) {
+                max = length;
+            }
+        }
+        m_BoundRadius = max;
+    }
 
-    cVec m_Corner[8]; /* 0x110 */
+    cVec m_Corner[CORNER_NUM]; /* 0x110 */
     /* size 0x190 */
 };
 
@@ -182,9 +202,20 @@ public:
         m_Size.y = height;
         updateBoundRadius();
     }
-    virtual void updateBoundRadius();
+    virtual void updateBoundRadius() {
+        cVec half = getSize();
+        half.x *= 0.5f;
+        half.y *= 0.5f;
+        half.z *= 0.5f;
+        m_BoundRadius = sqrtf(capVu0LengthSq(half));
+    }
     virtual const cVec &getCenter() { return m_Center; }
-    virtual void updateCenter();
+    virtual void updateCenter() {
+        cVec center(0.0f, getSize().y * 0.5f, 0.0f);
+        cVec world = center;
+        sceVu0ApplyMatrix(world, *m_pWorldMtx, world);
+        m_Center = world;
+    }
 
     cVec m_Size;   /* 0x110 */
     cVec m_Center; /* 0x120 */
@@ -251,9 +282,13 @@ public:
 
     cCollisionManager();
     virtual ~cCollisionManager();
-    virtual void *allocWork(u32 size);
-    virtual void freeWork(void *p);
-    virtual void clearWork(void *p, u32 size);
+    virtual void *allocWork(u32 size) { return _MemoryAlloc(size, 16, *MemDefalutHeapPtr); }
+    virtual void freeWork(void *p) {
+        if (p) {
+            cHeap::owner(p)->free(p);
+        }
+    }
+    virtual void clearWork(void *p, u32 size) { memset(p, 0, size); }
     virtual void vfunc_05(cCollisionUnit *pUnit, ...);
     virtual int construct(cCollisionUnit *pUnit, u32 id);
 

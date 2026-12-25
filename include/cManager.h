@@ -36,7 +36,7 @@ public:
     };
 
     cManager(u32 size, u32 mode);
-    virtual ~cManager();
+    virtual ~cManager() {}
     virtual void *allocWork(u32 size) = 0;
     virtual void freeWork(void *p) = 0;
     virtual void clearWork(void *p, u32 size) = 0;
