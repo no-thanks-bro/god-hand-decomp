@@ -119,10 +119,11 @@ def changed(name, words):
 
 
 def counted():
-    """tools/progress.py on src/cRelSys.cpp with one change: only a function that the linker takes out may stay without a comparison."""
+    """tools/progress.py on src/cHeap.cpp with one change: only a function that the linker takes out may stay without a comparison.
+    The file must have no initialiser: the name of that function contains the path of the source."""
     import cc
     import progress as P
-    src = 'src/cRelSys.cpp'
+    src = 'src/cHeap.cpp'
     with open(os.path.join(D.ROOT, src), encoding='utf-8') as f:
         text = f.read()
     with open(P.FUNCTIONS, newline='', encoding='utf-8') as f:
@@ -146,13 +147,13 @@ def counted():
         check('counted: the source as it is', n and not bad and not lost, (n, bad, lost))
         got = version('', 'int notInTheGame(int a) {\n    return a * 3;\n}\nstatic int alsoNot(int a) {\n    return a * 5;\n}\n')
         check('counted: removed functions are accepted and count nothing', got == (n, [], []), got)
-        got = version('snDllUnload(m_pImage);', 'snDllUnload(0);')
+        got = version('align) * num;', 'align) + num;')
         check('counted: a function that differs', got[0] == n - 1 and len(got[1]) == 1, got)
-        whole = 'void cRel::unlink() {\n    snDllUnload(m_pImage);\n}\n'
+        whole = 'unsigned int cPool::getSize(unsigned int size, unsigned int num, unsigned int align) {\n    return alignUp(size + sizeof(LINK), align) * num;\n}\n'
         got = version(whole, '')
-        check('counted: a function that is missing', any('0x2be6c8' in t for t in got[2]), got)
-        got = version(whole, whole.replace('void cRel::unlink() {', 'void wrongName(cRel *rel) {').replace('m_pImage', 'rel->m_pImage'))
-        check('counted: a function under a wrong name', any('0x2be6c8' in t for t in got[2]), got)
+        check('counted: a function that is missing', any('0x2a96c0' in t for t in got[2]), got)
+        got = version(whole, whole.replace('cPool::getSize', 'wrongName').replace('LINK', 'cPool::LINK'))
+        check('counted: a function under a wrong name', any('0x2a96c0' in t for t in got[2]), got)
         got = version(whole, whole + 'int notInTheGame(int a) {\n    return a * 3;\n}\n')
         check('counted: a removed function between the others', got == (n, [], []), got)
         got = version('', 'void %s() {\n}\n' % named[:-4])

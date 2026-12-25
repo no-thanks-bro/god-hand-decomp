@@ -7,6 +7,11 @@
 /* GUESS: the name of this class; the game has none for it */
 class cSys {
 public:
+    enum {
+        FLAG58C_HOST_DLL = 0x400,  /* m_Flag58c[1]: the modules come from the PC of the developer */
+        FLAG594_NO_ALLOC = 0x80000 /* no heap gives out memory */
+    };
+
     unsigned char m_Unknown[0x584];   /* 0x000 */
     u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
     unsigned int m_Unknown588;        /* 0x588 */

@@ -12,6 +12,7 @@ class cDvd {
 public:
     /* The meaning of the last three parameters is not known. */
     eDvdId ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int, unsigned int, unsigned int);
+    void CheckSleep(eDvdId id); /* like CheckWait(), but other tasks run meanwhile */
     void CheckWait(eDvdId id);
 };
 

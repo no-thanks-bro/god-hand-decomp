@@ -12,6 +12,7 @@ public:
     void unlinkNoFree();
     unsigned char link();
     void unlink();
+    unsigned char isLinked() { return m_Linked; }
 
     void *m_pImage;          /* 0x0 */
     unsigned char m_Linked;  /* 0x4 */
@@ -20,10 +21,12 @@ public:
 class cRelSys {
 public:
     enum eRelType {
-        REL_ROOM = 0, /* GUESS: the only one that has a function of its own */
+        REL_ROOM = 0,
         REL_MAX = 3
     };
 
+    void init();
+    void loadRoom(unsigned short room);
     void unlinkRoom();
     unsigned char load(char *path, eRelType type);
     void unlinkFree(eRelType type);

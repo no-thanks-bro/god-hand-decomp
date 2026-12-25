@@ -9,3 +9,7 @@ main,0x2be6c8,unlink__4cRel
 main,0x2be818,unlinkRoom__7cRelSys
 main,0x2be838,load__7cRelSysPcQ27cRelSys8eRelType
 main,0x2be858,unlinkFree__7cRelSysQ27cRelSys8eRelType
+main,0x2be6e8,init__7cRelSys
+main,0x2be708,loadRoom__7cRelSysUs
+main,0x2be8e8,__static_initialization_and_destruction_0$cRelSys
+main,0x2be948,_GLOBAL_$I$src_cRelSys.cpp

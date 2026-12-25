@@ -278,8 +278,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x2a4970,cFont,guess,init,2,,
 0x2a4f30,cGame,guess,names,2,,0x2a4e58-0x2a5998
 0x2a7338,cGameObj,class,init,2,,
-0x2a9498,literals_44aed8,guess,none,2,,
-0x2a9498,cHeatSys,class,names,2,,0x2a9498-0x2a98a8
+0x2a9498,cHeap,class,block,2,,
+0x2a98a8,cHeatSys,class,names,2,,0x2a98a8-0x2a98a8
 0x2a9dc0,cIDBase,guess,init,2,,
 0x2acc70,cIDManager,guess,init,2,,
 0x2ad238,literals_44b040,guess,none,2,,
@@ -351,7 +351,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x308f18,cIDParam,guess,init,2,,
 0x30ac40,main,guess,range,2,,
 0x30e5c0,bg_mode,guess,init,2,,
-0x30eee8,literals_4509e0,guess,none,2,,
+0x30ecf8,memory,guess,names,2,,0x30ecf8-0x30ecf8
 0x30eee8,file_30eee8,guess,init,2,,
 0x30f228,literals_450b08,guess,none,2,,
 0x30f228,dbObj,class,names,2,,0x30f228-0x312e88
@@ -363,7 +363,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x31c348,literals_450ea0,guess,none,2,,
 0x31c348,stageData,guess,names,2,,0x31c238-0x31cc48
 0x31ceb8,rnd,guess,init,2,,
-0x31d2b8,memory,guess,names,2,,0x31d2b8-0x31d6e8
+0x31d2b8,scroll_set,guess,names,2,,0x31d2b8-0x31d6e8
 0x31da48,literals_450f48,guess,none,2,,
 0x31da48,literals_450fb0,guess,none,2,,
 0x372c80,sde_system,guess,range,2,,

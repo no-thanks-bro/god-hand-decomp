@@ -17,6 +17,7 @@ So ask for each wrong register: does the value live in one block or in the whole
 - A function that only hands on to another one has its saved parameters elsewhere -> `return f(..);`.
 - All scratch registers of a block are shifted -> a value lives there that leaves no code: a first value never read (`cFoo *p = NULL;`), a small getter,
   or an address in a local pointer that finds no register (`f32 (*mat)[4] = Work.m_Mat;` in front of the loops).
+- `addu a0, OFFSET, this` where ours has `addu a0, this, OFFSET` for an element of a member array -> its member is read through an inline getter of the element: `m_Rel[type].isLinked()`.
 - A scratch value sits in the argument register of another call -> one variable `no` for the whole function that elsewhere is that argument.
 - A value has the register that the one in front of it just gave up -> a variable with a second life far away: use one variable for both places.
 - `lw v0,X; lw v0,n(v0); sw a,m(v0)` several times, ours has `$v1` in the middle -> one pointer variable set anew each time.

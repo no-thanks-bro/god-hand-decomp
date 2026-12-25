@@ -23,8 +23,8 @@ config/sections.csv  where each unit starts in .data, .rodata, .bss (tools/split
 How the borders are proven: every file that includes the C++ library begins its .rodata with "bad_alloc" (an unused
 string of that header), and the type name of every class with virtual functions stands in the .rodata of its own
 file, the one that also has its type function (__tf..., checked). Without that header a file is known by its own literals or table behind the type names of the file before (they end a
-file), or by an initialiser. The starts in .data and .bss are guesses: the first variable that only this file uses. Behind
-0x7474a0, .bss has the common variables of all files; they stand in the table with the last file that has variables of its own.
+file), or by an initialiser. The starts in .data and .bss are guesses: the first variable that only this file uses. From 0x752780 on (main) .bss
+is in the order of the files too.
 
 Library: load() -> [{start, end, unit, name_from, start_from, ordinary, funcs}], unit_of(addr) -> name or ''.
 """

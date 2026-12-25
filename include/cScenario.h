@@ -20,6 +20,14 @@ enum eSoftEventType {
     SOFT_EVENT_5     /* only the hidden models are shown again */
 };
 
+/* one room in the table SceRoomTable; the room 0xFFFF ends it */
+struct SCE_ROOM_DATA {
+    u16 room;          /* 0x00 the stage in the upper byte */
+    u16 field_0x02;    /* 0x02 0xFFFF: none */
+    u8 field_0x04[12]; /* 0x04 */
+    u8 hasModule;      /* 0x10 */
+};
+
 class cScenario {
 public:
     void debugPrint(const char *format, ...) {}
@@ -56,6 +64,7 @@ public:
     int getObjIdFromStr(const char *name);
     void getStrFromObjId(char *name, eObjId id);
     void SetRoomExitFunc(void *func, void *arg);
+    SCE_ROOM_DATA *getRoomData(u16 room); /* 0 when the table does not have it */
     void setOmSuspend(bool on);
     int isOmBreak(cOmBase *om);
     int isOmBreak(const char *name);

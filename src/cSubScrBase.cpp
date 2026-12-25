@@ -1,6 +1,6 @@
 #include <new>
 #include "cSubScrBase.h"
-#include "cHeap.h"
+#include "memory.h"
 #include "cIDManager.h"
 #include "Sys.h"
 

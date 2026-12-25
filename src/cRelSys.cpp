@@ -1,14 +1,34 @@
+#include <new>
 #include "cRelSys.h"
-#include "cHeap.h"
+#include "cDvd.h"
+#include "cScenario.h"
+#include "memory.h"
 #include "sndll.h"
-#include "include_asm.h"
+#include "Sys.h"
+#include "stdio.h"
+
+cRelSys RelSys;
+
+enum {
+    STAGE_TOOL = 0xF /* the modules of this one are kept apart */
+};
 
 cRel::cRel() {
     m_pImage = 0;
     m_Linked = 0;
 }
 
-INCLUDE_ASM(load__4cRelPc);
+unsigned char cRel::load(char *path) {
+    Dvd.CheckSleep(Dvd.ReadAlloc(path, &m_pImage, RoomHeap, DVD_ID_NONE, 0, 0, 0));
+    m_Linked = link();
+    if (!m_Linked) {
+        if (m_pImage) {
+            cHeap::owner(m_pImage)->free(m_pImage);
+        }
+        m_pImage = 0;
+    }
+    return m_Linked;
+}
 
 void cRel::unlinkFree() {
     unlink();
@@ -42,9 +62,46 @@ void cRel::unlink() {
     snDllUnload(m_pImage);
 }
 
-INCLUDE_ASM(func_002BE6E8);
+void cRelSys::init() {
+    snInitDllSystem(0);
+}
 
-INCLUDE_ASM(func_002BE708);
+void cRelSys::loadRoom(unsigned short room) {
+    SCE_ROOM_DATA *pData = Sce()->getRoomData(room);
+    if (pData && pData->hasModule == 1) {
+        int stage = room >> 8;
+        int no = room & 0xFF;
+        if (stage == 0) {
+            switch (no) {
+            case 0x40:
+            case 0x41:
+            case 0x42:
+            case 0x43:
+            case 0x44:
+            case 0x45:
+            case 0x4C:
+            case 0x4D:
+                no = 0x40;
+                break;
+            }
+        }
+        char path[64];
+        if (Sys.m_Flag58c[1] & cSys::FLAG58C_HOST_DLL) {
+            if (stage == STAGE_TOOL) {
+                sprintf(path, "host0:d:/godhand/localdll/dlltool/Release/r%x%02x.rel", stage, no);
+            } else {
+                sprintf(path, "host0:d:/godhand/localdll/dll/Release/r%x%02x.rel", stage, no);
+            }
+        } else {
+            if (stage == STAGE_TOOL) {
+                sprintf(path, "dlltool/Release/r%x%02x.rel", stage, no);
+            } else {
+                sprintf(path, "dll/Release/r%x%02x.rel", stage, no);
+            }
+        }
+        load(path, REL_ROOM);
+    }
+}
 
 void cRelSys::unlinkRoom() {
     unlinkFree(REL_ROOM);
@@ -54,14 +111,18 @@ unsigned char cRelSys::load(char *path, eRelType type) {
     return m_Rel[type].load(path);
 }
 
-INCLUDE_ASM(unlinkFree__7cRelSysQ27cRelSys8eRelType);
+void cRelSys::unlinkFree(eRelType type) {
+    if (m_Rel[type].isLinked() == 1) {
+        m_Rel[type].unlinkFree();
+    }
+}
 
 unsigned char cRelSys::linkNoAlloc(void *image, const char *path, eRelType type) {
     return m_Rel[type].linkNoAlloc(image);
 }
 
-INCLUDE_ASM(unlinkNoFree__7cRelSysQ27cRelSys8eRelType);
-
-INCLUDE_ASM(func_002BE8E8);
-
-INCLUDE_ASM(func_002BE948);
+void cRelSys::unlinkNoFree(eRelType type) {
+    if (m_Rel[type].isLinked() == 1) {
+        m_Rel[type].unlinkNoFree();
+    }
+}

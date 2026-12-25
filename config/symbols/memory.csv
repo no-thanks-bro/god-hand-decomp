@@ -1,0 +1,8 @@
+image,addr,name,from
+main,0x30ecf8,MemoryInit__Fi,ours
+main,0x754200,SystemHeap,ours
+main,0x754240,EspHeap,ours
+main,0x754c10,ObjHeap,ours
+main,0x754c20,ScrHeap,ours
+main,0x30ee68,__static_initialization_and_destruction_0$memory,static
+main,0x30eec8,_GLOBAL_$I$src_memory.cpp,ours
