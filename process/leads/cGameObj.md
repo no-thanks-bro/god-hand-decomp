@@ -1,0 +1,16 @@
+# What the objects prove about the shared classes (`cOl00` to `cOl03`, `cOm56`, all compared)
+
+- **To change in `cGameObj.h`**: (1) `m_Hp` and `m_HpMax` are the wrong way round: 0x1b7118 subtracts the damage from 0x54A and stops at the value of 0x548, and 0x1c2b08 breaks the object when 0x54A is not above 0.
+  (2) `initHp` below is missing. (3) `virtual void setSuspend(bool)` is missing: entry 12 of the tables of `cOl00` to `cOl03` and `cOm56` is `setSuspend__8cGameObjb`, not the one of `cObj`.
+  **In `cObj.h`**: 0x304 is a `u32 *` (the data file), not `void *`; then `m_pData[3] + (u32)m_pData` needs no cast.
+- Virtual table pointer at 0x214, `cParts` ends at 0x220 (aligned to 16). `cParts` 0x80: a `cMatrix` (given to the collision functions as the matrix of the object).
+- Order of the virtual functions: `cParts` destructor; `cModel` Trans, Trans_screen, Tag_set_scr, Tag_set_rate, isClip, Trans_Extra; `cObj` Initialize, Release, Move; `cObjBase` R0_scenario;
+  `cGameObj` setSuspend, getLockOnPos, setPos, setRot, getPos, getRot, getHitCheckPos; `cOmBase` slots 19, 20; `cOmScrfix` setDamageEffect, setBreakEffect, callDamageSe, callBreakSe.
+- `cObj` 0x2F4: u8 `m_Rno0` (0x2F5 to 0x2F7 the next three); 0x304: `u32 *`, the data file, offsets from its start.
+- `cGameObj` 0x548 s16 `m_HpMax`, 0x54A s16 `m_Hp`. They are set by an inline function, `void initHp(s16 hp) { m_HpMax = hp; m_Hp = hp; }`: with it all four `Initialize()` match.
+  `cOl00` never matched with two plain assignments (900 orders). `cOl03` matches both ways. 0x5A0: u32 flags, `|= 0x10` in `cOl01`, `cOl02`.
+- `cOmBase` 0x5E4 `eEffId m_DamageEffId`, 0x5E8 `eEffDataType m_DamageEffType`, 0x5EC `eEffId m_BreakEffId`, 0x5F0 `eEffDataType m_BreakEffType`, 0x5F4 s16 `m_DamageSe`, 0x5F6 s16 `m_BreakSe` (-1 = none).
+  `int Initialize()`, `int moveBegin()` 0x1b76b0 (0 while the game stands still), `void moveEnd()` 0x1b76d8, `void dieCommon()`.
+- `cDamageUnit`: `int AddDamageCollBox(const cMatrix &, const cVec &, const cVec &, const cVec &)` 0x1fd9d8, `AddDamageCollCylinder(const cMatrix &, const cVec &, const cVec &, f32, f32)`.
+  `cDamageManage`: `cDamageTake *CreateDamageTake(cGameObj *, DMG_KIND)`, kind 2; `int ReleaseDamageTake(cDamageTake *)` 0x1fe278, `extern cDamageManage g_DmgManage`. The two names with an address are ours.
+- `cSnd`: `SeCall(eSeBlk, short, cObj &, cObj *, cParts *, unsigned int, int)`, `extern cSnd Snd`, block 2 in `cOl03`.

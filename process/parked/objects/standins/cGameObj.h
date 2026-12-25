@@ -1,0 +1,59 @@
+#ifndef CGAMEOBJ_H
+#define CGAMEOBJ_H
+
+#include "types.h"
+#include "cObjBase.h"
+#include "vec.h"
+
+class cGameObj : public cObjBase {
+public:
+    void initHp(s16 hp) {
+        m_HpMax = hp;
+        m_Hp = hp;
+    }
+    cGameObj();
+    virtual ~cGameObj();
+    void SetTgtTurn(const cVec &tgt, f32 speed);
+    virtual cVec *getLockOnPos() { return getPos(); }
+    virtual void setPos(const cVec &pos) {
+        m_PosOld = pos;
+        *m_pPos = m_PosOld;
+    }
+    virtual void setRot(const cVec &rot) { m_Rot = rot; }
+    virtual cVec *getPos() { return m_pPos; }
+    virtual cVec *getRot() { return &m_Rot; }
+    virtual cVec *getHitCheckPos() { return getPos(); }
+
+    int field_0x4d0;      /* 0x4D0 */
+    u8 field_0x4d4[0x1C]; /* 0x4D4 */
+    int field_0x4f0;      /* 0x4F0 ? */
+    u8 field_0x4f4[0x1C]; /* 0x4F4 */
+    f32 field_0x510;      /* 0x510 */
+    cVec field_0x520;     /* 0x520 */
+    s8 field_0x530;       /* 0x530 */
+    s8 field_0x531;       /* 0x531 */
+    u8 field_0x532[0x6];  /* 0x532 */
+    int field_0x538[2];   /* 0x538 ? */
+    int field_0x540[2];   /* 0x540 ? */
+    s16 m_HpMax;          /* 0x548 */
+    s16 m_Hp;             /* 0x54A */
+    f32 field_0x54c;      /* 0x54C */
+    cVec field_0x550;     /* 0x550 */
+    int field_0x560;      /* 0x560 */
+    int field_0x564;      /* 0x564 */
+    u16 field_0x568;      /* 0x568 ? */
+    u16 field_0x56a;      /* 0x56A ? */
+    s16 field_0x56c;      /* 0x56C */
+    s16 field_0x56e;      /* 0x56E ? */
+    u16 field_0x570;      /* 0x570 ? */
+    int field_0x574;      /* 0x574 ? */
+    u8 field_0x578[0x8];  /* 0x578 */
+    cVec field_0x580;     /* 0x580 */
+    cVec field_0x590;     /* 0x590 */
+    int field_0x5a0;      /* 0x5A0 */
+    u8 field_0x5a4[0x4];  /* 0x5A4 */
+    f32 field_0x5a8;      /* 0x5A8 */
+    /* size 0x5B0 */
+};
+
+#endif

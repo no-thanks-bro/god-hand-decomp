@@ -1,0 +1,3 @@
+image,addr,name,from
+main,0x16f608,setBreakEffect__5cOl00,ours
+main,0x16f640,setActive__9cScrPieceUc,ours

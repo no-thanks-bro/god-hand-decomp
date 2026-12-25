@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x1c2b80,setDamageEffect__9cOmScrfix,ours
+main,0x1c2c00,callDamageSe__9cOmScrfix,ours
+main,0x1c2ce0,setBreakEffect__9cOmScrfix,ours
+main,0x1c2d60,callBreakSe__9cOmScrfix,ours
