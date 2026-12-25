@@ -76,7 +76,7 @@ int checkDevil() {
 
     for (EM_NODE *p = g_EmManage.m_pEmTop; p; p = p->m_pNext) {
         cEmBase *em = p->m_pEm;
-        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && em->field_0x614 == 1) {
+        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && em->m_HpBarType == 1) {
             num++;
         }
     }

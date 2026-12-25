@@ -256,6 +256,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x28b0f0,cEma6,class,block,2,,
 0x28e018,cEmad,class,block,2,,
 0x28eb00,cEmBase,class,block,2,,
+0x28fe58,cEmdManager,guess,init,2,,
 0x290000,cEmManage,guess,init,2,,
 0x294b38,cEmSetParam,guess,init,2,,
 0x295978,cEmWrap,guess,init,2,,

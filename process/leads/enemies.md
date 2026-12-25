@@ -13,20 +13,31 @@
 - `if (cModel::isClip()) return true; return false;`, not `return cModel::isClip();` (gives no `sltu`).
 - Data addresses: `(const SCR_HEADER *)(m_pData[1] + (u32)m_pData)`; the pointer form swaps the operands of the `addu`.
 
-## cEmBase: virtual functions, read from the code, not compared
-Slots 22 to 28 stand behind the type function, so they are inline functions of the class (`StartAction` too; it is written outside at present).
+## cEmBase: the header is proven, the names of the slots are ours
+Signatures: read from the overrides and from every call. Return types: no caller masks the result with `andi 0xff`, so these are `int`, not the one-byte `bool`.
 
-| slot | address | what it does |
-| --- | --- | --- |
-| 19 | 0x28ebf0 | sets the enemy up: `(const EM_SET *set, int no)`. `set`: place 0x10, angle 0x20 (cEm00 also copies 0x24 to 0x31). Clears 0x610 to 0x62c, takes its life bar from `Cockpit` (another one for the kinds 0x2A0 to 0x2FF), stores `no` at 0x628. Return value open |
-| 20 | pure | each class has its own; open |
-| 21 | 0x28fb88 | `(int damage, int, int, int)`: damage by the level of the game (a byte in `Sys`: 1.3 to 3.0 times); open: the meaning of the last three |
-| 22 to 26, 28 | 0x28fe20 on | return 0 here |
-| 27 | 0x28fe48 | `StartAction()`, empty here |
+| slot | name | who has its own | proof |
+| --- | --- | --- | --- |
+| 19 | `setup(const SET_EM_DATA *, int no)` | cEm00 30 32 a2 a5 a6 ad | `cEmManage::EntryEm` takes the enemy away again when it gives 0. The other five call it from `Initialize` |
+| 20 | `vfunc_20()` | all 12, all empty | nothing calls it for an enemy |
+| 21 | `decHp(damage, pFrom, stageRate, noHeat)` | none | some 30 calls in cEm00, two in cEm63; it gives back `m_Hp` |
+| 22 | `getDamageTake()` | cEm00 (0x698) | five calls in cEm00 |
+| 23 | `vfunc_23()` | none | no call |
+| 24 | `setAnger()` | cEm00 | `cEmManage::SetEmAnger` |
+| 25 | `isDamage()` | cEm00: state 1, or state 2 without step 2 | `GetTargetNear`, 0x291010 |
+| 26 | `vfunc_26()` | cEm00: flag 0x100000 of 0x16D0 | no call |
+| 27 | `StartAction()` | cEm00 32 | name of the game |
+| 28 | `isDeadHit()` | cEm00: bit 4 of 0x3AC | asked when `m_Hp` is 0: 0x291010, 0x124c30 |
 
-Others: 0x28fb08 sets the dead flag (`g_RoomSave.setEmDeadFlag(m_DeadFlagNo)`, 0xFF = none). 0x28ed28 adds to the int 0x5b4 (0 to 100,000), and if the amount is positive sets 0x5b8 to 90.0f: `f32`, not `u32` as in the header.
-0x28ed78 takes 30 from 0x5b4 whenever 0x5b8 has run down (by 0x5a8, the length of the frame). What that counter means is open.
-`cGameObj` 0x564: the kind in the numbers of `eObjId` (0x208 to 0x27E are tested in cEm00).
+- **Free for the states**: `m_WorkVec[2]`, `m_WorkF[4]`, `m_WorkI[4]`, `m_WorkTime[4]` (0x5C0 to 0x60F). Each state uses them in its own way; do not rename them for one state.
+- `m_Stun` (0x5B4): `addStun`, `decStun`; 0x26f120 stuns from 200 on, 99,999 is "at once".
+- Bar above the head: all `m_HpBar...` members. `m_HpBarType` and `m_IsBoss` are set by kind in `cEm00::setup`.
+- `cIDBase.h` has `setWorldPos`, `setOffset`, `setOtNo` with parameters by value (proven by `drawHpBar`), `cParts::getWorldTranslation()` gives a `cVec` by value.
+- Open: 0x5B0, 0x610, 0x620, 0x621, 0x623, 0x624 (a number by the kind, up to 4000: 0x273230), 0x62E.
+- **0x28fe58 to the end is another file** (GUESS `cEmdManager.cpp`: it stands between `cEmBase` and `cEmManage` in the alphabet): the inline functions of `cEmBase` end before it, and it makes
+  `g_EmdManager` with 32 `cDataHolder` (0x585960). 0x28fe58 counts the loaded files, 0x28fed8 gives the id of the n-th loaded one (0xFFFF: none), 0x28ff80 and 0x28ffe0 are the static initialisation.
+- `(flags & 1) == 0` gives the `lhu; andi 1; bnez` of the game, `!(flags & 1)` gives `lbu; andi; xori 1`.
+- `if (p != 0) { return p->x == 1; } return true;` and `if (p == 0) { return true; } return p->x == 1;` differ: the game has the first (`checkDeadFlag`).
 
 ## cEm00: states
 `Move` (0x208be0) calls through the table 0x3bf1a0 (pointers to members, 8 bytes each) by `m_Rno0`:

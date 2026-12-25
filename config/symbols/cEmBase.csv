@@ -1,0 +1,14 @@
+image,addr,name,from
+main,0x28ebf0,setup__7cEmBasePC11SET_EM_DATAi,ours
+main,0x28ed28,addStun__7cEmBasei,ours
+main,0x28ed78,decStun__7cEmBase,ours
+main,0x28f108,drawHpBar__7cEmBaseG4cVec,ours
+main,0x28f5b0,drawHpBar2__7cEmBaseG4cVec,ours
+main,0x28fb08,setDeadFlag__7cEmBase,ours
+main,0x28fb88,decHp__7cEmBaseiP8cObjBaseii,ours
+main,0x28fe20,getDamageTake__7cEmBase,ours
+main,0x28fe28,vfunc_23__7cEmBase,ours
+main,0x28fe30,setAnger__7cEmBase,ours
+main,0x28fe38,isDamage__7cEmBase,ours
+main,0x28fe40,vfunc_26__7cEmBase,ours
+main,0x28fe50,isDeadHit__7cEmBase,ours

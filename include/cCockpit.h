@@ -7,13 +7,32 @@
 #include "cCockLastBossBar.h"
 #include "cCockMiddleBoss.h"
 #include "cCockScroll.h"
+#include "cIDBase.h"
 
-/* the parts before these: cCockGameOver 0x0000, cCockLoading 0x03A0, cCockPlBar 0x0460, cCockRader 0x06E0, cCockEmBar 0x0CC0, cCockRoulette 0x0EA0,
+/* the parts before these: cCockGameOver 0x0000, cCockLoading 0x03A0, cCockPlBar 0x0460, cCockRader 0x06E0, cCockRoulette 0x0EA0,
    cCockActButton 0x1380, cCockAlert 0x1470, cCockMess 0x1520, cCockGetPoint 0x15C0, cCockItem 0x1910, cCockTutorial 0x1A20, cCockPrintData 0x1AE0 */
+/* the bars above the heads of the enemies */
+class cCockEmBar {
+public:
+    enum {
+        BAR_BOSS,      /* GUESS: the use, by the kinds that take it: 0x220 to 0x222 */
+        BAR_1,
+        BAR_EM23,      /* the kind 0x223 */
+        BAR_EM09,      /* the kind 0x209 */
+        BAR_NORMAL,
+        BAR_DEVIL,     /* OBJ_ID_DEVIL and what follows it */
+        BAR_NUM
+    };
+
+    cIDBase m_Bar[BAR_NUM]; /* 0x00 */
+};
+
 /* GUESS: the name of this class; the game has none for it */
 class cCockpit {
 public:
-    u8 field_0x0000[0x1CB0];        /* 0x0000 */
+    u8 field_0x0000[0xCC0];         /* 0x0000 */
+    cCockEmBar m_EmBar;             /* 0x0CC0 */
+    u8 field_0x0ea0[0xE10];         /* 0x0EA0 */
     cCockScroll m_Scroll;           /* 0x1CB0 */
     cCockBossBar m_BossBar;         /* 0x1DC0 */
     cCockMiddleBoss m_MiddleBoss;   /* 0x1E90 */

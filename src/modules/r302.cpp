@@ -174,7 +174,7 @@ static void checkTrapBattle() {
     while (1) {
         bool found = false;
         for (EM_NODE *node = g_EmManage.m_pEmTop; node; node = node->m_pNext) {
-            if (node->m_pEm && node->m_pEm->field_0x614) {
+            if (node->m_pEm && node->m_pEm->m_HpBarType) {
                 found = true;
             }
         }

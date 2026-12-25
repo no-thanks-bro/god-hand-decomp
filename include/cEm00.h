@@ -22,13 +22,31 @@ enum EM00_GOTO_TYPE {
 /* an enemy that fights like a man; only what other files use so far */
 class cEm00 : public cEmBase {
 public:
+    cEm00();
+    virtual ~cEm00();
+    virtual bool isClip() const;
+    virtual void Release();
+    virtual void Move();
+    virtual void setSuspend(bool suspend);
+    virtual cVec *getLockOnPos();
+    virtual void setPos(const cVec &pos);
+    virtual int setup(const SET_EM_DATA *pSet, int no);
+    virtual void vfunc_20();
+    virtual cDamageTake *getDamageTake() { return m_pDamageTake; }
+    virtual int setAnger();
+    virtual int isDamage();
+    virtual int vfunc_26();
+    virtual void StartAction();
+    virtual int isDeadHit();
     void offSunglass(bool a);
     void setEm65Separate();
     void setR302Switch(); /* he goes to the switch of the gates in the room r302 */
     int ckBananaDance();
     bool isClothWind(); /* GUESS: the name; for the kind OBJ_ID_EM11 only: cEm12 blows its cloth up */
 
-    u8 field_0x670[0x1310]; /* 0x670 */
+    u8 field_0x670[0x28];       /* 0x670 */
+    cDamageTake *m_pDamageTake; /* 0x698 */
+    u8 field_0x69c[0x12E4];     /* 0x69C */
     /* size 0x1980 */
 };
 
