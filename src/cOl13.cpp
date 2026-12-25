@@ -11,6 +11,9 @@ static const u8 PartsGroup[cOl13::GROUP_NUM][2] = {
     { 0, 1 }, { 1, 1 }, { 2, 1 }, { 3, 5 }, { 8, 5 }, { 13, 6 }
 };
 
+/* the joint behind the last one of a group */
+static inline int getGroupEnd(const int &group) { return PartsGroup[group][0] + PartsGroup[group][1]; }
+
 cOl13::cOl13() {
     m_BrokenFlag[0] = 0;
 }
@@ -230,4 +233,17 @@ void cOl13::breakPost(u32 no) {
     bitOnTop(m_BrokenFlag, no);
 }
 
-INCLUDE_ASM(breakGroup__5cOl13Uii);
+void cOl13::breakGroup(u32 no, int group) {
+    bitOnTop(m_BrokenFlag, no);
+    setMeshDispFromLayer(no, false);
+    setMeshDispFromLayer(no | LAYER_PIECES, true);
+    setMeshTransFromLayer(no, false);
+    setMeshTransFromLayer(no | LAYER_PIECES, false);
+    m_ModelFlag |= 0x10000;
+    cVec speed = m_BreakSpeed;
+    cVec rotSpeed(0.0f, 0.0f, 0.0f);
+    speed *= 0.02f;
+    for (int i = PartsGroup[group][0]; i < getGroupEnd(group) && m_PartsNum != i; i++) {
+        startPiece(i, speed, rotSpeed, group);
+    }
+}

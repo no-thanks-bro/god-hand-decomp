@@ -1,19 +1,11 @@
-/* Initialize__5cOl12: 81.4%, [flow], before the two changes below. The range check is solved. Still open: the inner loop of the last double loop (as in breakGroup).
-   Next: `m_PostHp[1] = m_PostHp[0] = 1` (the game stores [1] first), `m_PartsNum` as the last part of the condition, then the form of the loop. */
-#include <new>
-#include "cOl12.h"
-#include "cDamageUnit.h"
-#include "cSnd.h"
-#include "rnd.h"
-
-/* the first joint of a group and the number of joints */
-static const u8 PartsGroup[cOl12::GROUP_NUM][2] = {
-    { 0, 1 }, { 1, 1 }, { 2, 1 }, { 3, 5 }, { 8, 5 }, { 13, 6 }
-};
-
+/* Initialize__5cOl12: 99.65% (286 of 287), [code]: the last test of the inner loop is `slt` in the game, here `sltu`. Also for cOl13 (same code).
+   The test is `j < m_PartsNum` with a sign, but written like that the compiler uses it again for the range check of the first getParts and one `slt` is gone (286 instructions);
+   `(u32)` only shows the place. Excluded with the same result: `m_PartsNum > j`, `!(j >= m_PartsNum)`, a `break` in the body, s16 or int getter, s64 casts, the test through toFlag or an inline function with references.
+   Next: a type or a function for the number that keeps the two tests apart; whether the first bound (now with toFlag) and this one are one inline function, the same as in breakGroup (getGroupEnd). */
 int cOl12::Initialize() {
     cOmBase::Initialize();
 
+    {
     cVec boardSize(7.5f, 0.4f, 2.0f);
     cVec boardOfs(0.0f, -0.2f, 0.0f);
     m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
@@ -37,7 +29,8 @@ int cOl12::Initialize() {
         m_pDamageTake[1]->AddDamageCollBox(getParts(PartsGroup[GROUP_POST_1][0])->m_Mtx, postOfs1, cVec(0.0f, 0.0f, 0.0f), postSize);
         m_pDamageTake[1]->m_Flag |= 1;
     }
-    m_PostHp[0] = m_PostHp[1] = 1;
+    }
+    m_PostHp[1] = m_PostHp[0] = 1;
 
     setMeshDispFromLayer(GROUP_POST_0, true);
     setMeshDispFromLayer(GROUP_POST_1, true);
@@ -47,13 +40,11 @@ int cOl12::Initialize() {
     setMeshDispFromLayer(GROUP_BOARD | LAYER_PIECES, false);
     calcParts();
     for (int i = GROUP_POST_0_PIECES; i < GROUP_NUM; i++) {
-        for (int j = PartsGroup[i][0]; j < PartsGroup[i][0] + PartsGroup[i][1]; j++) {
-            if (j >= m_PartsNum) {
-                break;
-            }
+        for (int j = PartsGroup[i][0]; toFlag(j < PartsGroup[i][0] + PartsGroup[i][1]) && j < (u32)m_PartsNum; j++) {
             bitOn(getParts(j)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
             bitOn(getParts(j)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
         }
     }
     return 1;
 }
+
