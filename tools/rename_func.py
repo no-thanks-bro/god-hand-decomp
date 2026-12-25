@@ -2,10 +2,13 @@
 """Renames a function everywhere in one step: the tables of names, src/, include/, docs/ and process/.
 
     tools/dk.sh python3 tools/rename_func.py OLD NEW [--static] [--dry]
+    tools/dk.sh python3 tools/rename_func.py --slot CLASS N NEW [--dry]
 
   OLD   main:0xADDR or r001:0xADDR, or its present name as the compiler writes it (func_001F7D48, move__4cFoo)
   NEW   the new name as the compiler writes it: setSpeed__4cFoof, waitEvent__Fi
   --static   a static function of its source file (column `from` of the table, tools/given.py)
+  --slot     entry N of the virtual table of CLASS (tools/typeinfo.py CLASS prints it), in the class and in all that are derived from it:
+             NEW is the name in CLASS (Move__4cObj), each function gets it with its own class. They stand in config/symbols.csv
   --dry      only say what would change
 
 The new name goes into the table of the function's source file (config/symbols/<unit>.csv). A name of the game (its symbol
@@ -18,7 +21,7 @@ What changes in a text, outside of its string literals:
     the word is printed with LOOK and stays as it is
   - a plain function that becomes a method: f(p, x) becomes p->name(x), f(&o, x) becomes o.name(x); its prototype and its
     definition are printed with LOOK, because they have to move into the class
-A method that other classes override: the others keep their name; rename each one.
+A method that other classes override: the others keep their name; rename each one, or all of them with --slot.
 Nothing is written when the new name is taken or is not one the compiler makes. Test: tools/test_rename_func.py.
 """
 import csv
@@ -203,6 +206,64 @@ def plan(root, image, addr, old, new, table, static, taken):
     return out, moves, look
 
 
+def of_slot(cols, up_of, cls, k, new, codes):
+    """[(address, name)] for the functions in entry k of the tables of cls and of the classes derived from it.
+    cols: typeinfo.columns(); up_of(c): c and the classes above it; codes: {class: its name as the compiler writes it}"""
+    n = dm.parse(new)
+    head = "%s__" % (n.base if n else "")
+    const = "C" if new[len(head):].startswith("C" + codes.get(cls, "?")) else ""
+    if not n or n.kind != "func" or not new.startswith(head + const + codes.get(cls, "?")):
+        raise ValueError("%s is not the name of a method of %s" % (new, cls))
+    args, out = new[len(head + const + codes[cls]):], []
+    roots = {}
+    for (top, _), fs in cols.items():
+        for v in fs:
+            roots.setdefault(v, set()).add(up_of(top)[-1])
+    for v, users in sorted(cols.get((cls, k), {}).items()):
+        own = [c for c in up_of(users[0]) if all(c in up_of(x) for x in users)]
+        if own and len(roots[v]) == 1:                      # else the function that unrelated classes share: a pure virtual
+            owner = next((c for c in reversed(own) if c in users), own[0])
+            out.append((v, head + const + codes[owner] + args))
+    if len({n for _, n in out}) != len(out):
+        raise ValueError("two functions would have the same name: %s" % " ".join(sorted({n for _, n in out if [x[1] for x in out].count(n) > 1})))
+    if not out:
+        raise ValueError("no function in entry %d that begins with %s" % (k, cls))
+    return out
+
+
+def slot(cls, k, new, dry):
+    import image as im
+    import typeinfo as ti
+    img, bases = im.load("main"), ti.scan().bases
+    try:
+        todo = of_slot(ti.columns(), lambda c: ti.chain(c, bases), cls, k, new, ti.codes())
+    except ValueError as e:
+        sys.exit("rename_func.py: %s" % e)
+    had = dict(given.names("main"))
+    taken = {s.name: s.addr for s in img.symbols if s.name}
+    taken.update({n: a for a, n in had.items()})
+    rows = {g.addr: g for g in given.read()[0] if g.image == "main"}
+    keep = [v for v, _ in todo if img.func(v).named or v in rows and rows[v].how in given.OF_THE_GAME]
+    if keep:
+        sys.exit("rename_func.py: this entry has a name of the game: %s" % ", ".join(had.get(v) or img.func(v).name for v in keep))
+    clash = ["%s is the name of 0x%x" % (n, taken[n]) for v, n in todo if taken.get(n, v) != v]
+    if clash:
+        sys.exit("rename_func.py: " + "\nrename_func.py: ".join(clash))
+    paths, looks = set(), []
+    for v, name in todo:
+        old = had.get(v, "func_%08X" % v)
+        out, moves, look = plan(im.ROOT, "main", v, old, name, given.COMMON, False, taken)
+        if not dry:
+            write(im.ROOT, out, moves)
+        taken.pop(old, None)
+        taken[name] = v
+        paths |= set(out)
+        looks += ["  LOOK " + x for x in look]
+        print("main:0x%x %s -> %s%s" % (v, old, name, " (nothing written)" if dry else ""))
+    print("\n".join(["%d functions" % len(todo)] + ["  " + p for p in sorted(paths)] + looks))
+    return 0
+
+
 def write(root, out, moves):
     for path, t in out.items():
         p = os.path.join(root, path)
@@ -216,6 +277,8 @@ def write(root, out, moves):
 def main(args):
     dry, static = "--dry" in args, "--static" in args
     args = [a for a in args if a not in ("--dry", "--static")]
+    if args[:1] == ["--slot"] and len(args) == 4 and args[2].isdigit() and not static:
+        return slot(args[1], int(args[2]), args[3], dry)
     if len(args) != 2 or args[0].startswith("-"):
         print(__doc__)
         return 0 if args[:1] in (["-h"], ["--help"]) else 2

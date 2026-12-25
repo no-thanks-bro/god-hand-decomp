@@ -68,6 +68,25 @@ def main():
                           ("a name the compiler does not make", (0x400, "func_00000400", "add__9cFoo"), "as the compiler"),
                           ("an address as a name", (0x400, "func_00000400", "func_00000500"), "no name")):
         check("refused: " + what, want in (rename(*x)[0] or ""), rename(*x)[0])
+    codes = {"cA": "2cA", "cB": "2cB", "cC": "2cC", "cD": "2cD", "cX": "2cX"}
+    bases = {"cA": [], "cB": ["cA"], "cC": ["cB"], "cD": ["cB"], "cX": []}
+
+    def chain(c):
+        return [c] + (chain(bases[c][0]) if bases[c] else [])
+    cols = {("cA", 3): {0x10: ["cA"], 0x20: ["cC", "cD"], 0x30: ["cC"], 0x40: ["cA"]}, ("cA", 4): {0x40: ["cA"]}, ("cX", 1): {0x40: ["cX"]},
+            ("cA", 5): {0x20: ["cC", "cD"], 0x30: ["cB"]}}
+
+    def slot(*x):
+        try:
+            return R.of_slot(cols, chain, *x, codes)
+        except ValueError as e:
+            return str(e)
+    check("--slot: each class has its name, a shared function that of the class above",
+          slot("cA", 3, "Move__2cAi") == [(0x10, "Move__2cAi"), (0x20, "Move__2cBi"), (0x30, "Move__2cCi")], slot("cA", 3, "Move__2cAi"))
+    check("--slot: a const method", slot("cA", 3, "Move__C2cA")[0] == (0x10, "Move__C2cA"), slot("cA", 3, "Move__C2cA"))
+    for what, x, want in (("another class", ("cA", 3, "Move__2cB"), "not the name of a method of cA"), ("two functions of one class", ("cA", 5, "Move__2cA"), "same name"), ("no such entry", ("cA", 9, "Move__2cA"), "no function"),
+                          ("a function of unrelated classes", ("cA", 4, "Move__2cA"), "no function"), ("no method", ("cA", 3, "Move__Fi"), "not the name")):
+        check("--slot refuses " + what, want in slot(*x), slot(*x))
     for what, how, second, want in (("static names of two files", "static", "b", ""), ("only one is static", "ours", "b", "two addresses"),
                                     ("static names of one file", "static", "a", "two addresses")):
         f = {"config/symbols/a.csv": HEAD + "main,0x200,help__Fv,static\n"}
