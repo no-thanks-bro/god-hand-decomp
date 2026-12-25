@@ -50,9 +50,8 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944), `sde_testmenu`, `file_375860`, `sde_system` (sound; many functions wait for `std::string`).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
-**Part O2c** (as soon as the range check of lane 7 is on main)**:** the three waiting functions `Initialize`, `setPiece`, `setAllPiece` in `cOm01` and its 16 siblings (about 25 KB), `R0_open` and `Initialize` of `cOl2c`; `process/leads/objects.md`.
-**Part O3b: (lane 12)** `cOl16`, `cOl25`, `cOl26`, `cOm21`, `cOm55`, the parked `cOl18::Initialize` (two stores swapped); then part O6.
-**Part O4b: (lane 7; `process/leads/cOl12.md`, first `startPiece` and `isInRange`)** the family of 12 functions, about 5,700 bytes: `cOl12`, 13, `cOm07`, 22, 23, then `cOm11`, 46, 47 (8 files, 46 KB). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6: (lane 12)** `cOmDoor2`, `cOmDoor`, `cOmGlass`, `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+**Part O2c: (lane 7; the range check is there: `isInRange()` of `include/range.h`)** the three waiting functions `Initialize`, `setPiece`, `setAllPiece` in `cOm01` and its 16 siblings (about 25 KB), `R0_open` and `Initialize` of `cOl2c`; `process/leads/objects.md`.
+**Part O4c** (open)**:** `Initialize` of `cOl12` and `cOl13` (one instruction, parked), `cOm07`, 22, 23, then `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6b: (lane 12)** `cOmDoor2`, `cOmDoor`, `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
