@@ -1,17 +1,17 @@
 # State
 
-**Where we are: 0.135% (25 December 2026): foundation and pilots; 28 functions in C++, the first three rooms complete (`r703`, `r207`, `r502`).** 6,355 distinct game functions, 2,540,420 bytes
+**Where we are: 0.207% (25 December 2026): foundation done, first files and rooms; 37 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P3, F9c, F7d, F6d, H1b, F10, S1, P2b, H2c, R1, A1, R2 run in lanes 1 to 12. Next: P1b (28 finished functions wait for `cOmBase.h`), the parts S2 to S15 (files of main without vector code), more rooms.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P3, F9c, F7d, F6d, H1b, F10, S1, P2c, H2c, R1, A1, R2 run in lanes 1 to 12. Next: P1b (28 finished functions wait for `cOmBase.h`), the parts S2 to S15 (files of main without vector code), more rooms.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
 
 - Main program `SLUS_215.03` (3,607,008 bytes) and 81 modules from `_DATA.AFS`: `Event`, `McPort`, 79 rooms `r000` to `r806`; hashes in `config/checksums.sha1`.
 - Main: game 0x100280-0x30a2b0, Sony's vector library 0x30a2b0-0x30ac40, game 0x30ac40-0x31da48, runtime and CRI 0x31da48-0x372c80, the
-  game's own sound code (`Sde...`, counted as game) 0x372c80-0x3875a8, libstdc++, Sony SDK and newlib to the end. Libraries stay assembly and do not count.
+  game's own sound code (`Sde...`, counted as game) 0x372c80-0x3874c0, libstdc++, Sony SDK and newlib to the end. Libraries stay assembly and do not count.
 - **Main was dead-stripped by the linker**: unused functions are gone, in units of 8 bytes, so odd ones leave their last word (1,295 such leftovers);
   inline and template functions stand in `.text` with the first file that has them; literals of removed functions stay. The modules are not stripped.
 - **Names**: 2,643 proven names in `config/symbols.csv` (about 1,050 game functions; column `from`: the game's or ours). Classes: `process/notes/class_tree.csv` (326, with base, table, constructor), virtual functions:

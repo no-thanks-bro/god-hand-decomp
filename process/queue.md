@@ -49,9 +49,9 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 **Part P1b: the finished objects** (waits for `cOmBase.h` and corrections of `cGameObj.h`; `cDamageUnit.h`, `cSnd.h` and `espSys.h` are there; whoever lands the last of them says so in `MAIN:`). `process/parked/objects/`: 28 functions, steps in the README there. Then `cOl04` on, with the four constructors once `cVec()` is decided. `cSnd.h` calls the block `SE_BLK_2`, not `eSeBlk_2`. `cVec boxSize = size;` becomes `cVec boxSize(size.x, size.y, size.z);`.
 
-**Part P2b: (lane 8) sound code, second part.** `process/leads/sound.md`, model `src/sde_acx.cpp`. First, landed at once: (a) `config/symbols.csv` has four outer `ADXT_` names on the inner functions (0x32ae50, 0x32b0e8, 0x32b340, 0x32d0f8; outer 0x32ae10, 0x32b0b0, 0x32b300, 0x32d0c0): prove it by the texts and calls, correct it;
-(b) the C++ library begins at 0x3874c0, not at 0x3875a8: prove it, correct the range (`tools/inventory.py`, `units.py`), say how the total changes; (c) the borders of `sde_acx`, `sde_dir` and the file from 0x386d48. Then the file from 0x386d48 (plain functions), complete, then `sde_afs` and `sde_aix` without the functions that need `std::string`.
-The one `FAKE` in `sde_acx.cpp` (`goto vol`): one more look with a fresh eye, at most 5 forms.
+**Part P2c: (lane 8) sound code, `sde_afs` and `sde_aix`.** `process/leads/sound.md`, models `src/sde_acx.cpp` and `src/sde_str.cpp`. First 12 more `ADXT_` names that belong to the outer functions (list in `sound.md`; `config/symbols.csv`), landed at once. Then `sde_afs` (0x382d30, 7,968 bytes), then `sde_aix` (0x381940, 5,052); functions that need `std::string` stay `INCLUDE_ASM`.
+
+**Part P2d: `sde_adxt`** (0x3808a0, 4,232), then `sde_adx` (0x37be98, 18,796) without the functions that need `std::string` (after P2c).
 
 ## Phase 2: mass work
 
