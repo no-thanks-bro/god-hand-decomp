@@ -22,7 +22,7 @@ build of its own, and all share one store of finished results.
 | `check_files.py`, `progress.py`, `check_rules.py` | hashes of the 82 files; every function against the original; rules for the source |
 | `joinlines.py` | joins two versions of a file line by line where git calls it a conflict: changes in neighbouring lines, new rows of a table |
 | `progress_svg.py` | the progress display in `README.md` |
-| `selftest.py`, `test_image.py`, `test_cppforms.py`, `test_units.py` | tests of the tools themselves |
+| `selftest.py`, `test_image.py`, `test_cppforms.py`, `test_units.py`, `test_sisters.py` | tests of the tools themselves |
 
 ## Look something up
 

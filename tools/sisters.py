@@ -12,12 +12,17 @@ How a text is made: the instructions of both functions are laid side by side. Wh
 float, a number, an enumerator or the offset of a member, the text gets the one of the near-copy. What stands
 for several others is replaced one after the other, in the order of the code. The members come from the declarations: the class
 of the near-copy must be in the headers or in the file itself, and its header is included by itself.
+Names go by address: what a function or variable is called says the game or tools/given.py, for FUNC, for the near-copy and for what they
+refer to. Where the near-copy uses something that has no name yet, or is a method without a name itself, nothing is invented: HELD, with the address.
+A member that only the class of FUNC declares is added to the class of the near-copy, at the offset that its code has, if there is
+an unknown stretch or the end of the class, and if the text does not match without it. --write puts it into the header.
 An exact near-copy is the pattern for those that are more like it than like FUNC.
 
 One line per near-copy: MATCH, or the score and what still differs, with the file of the best text. Go on there with tools/try.py.
 """
 import argparse
 import collections
+import copy
 import concurrent.futures as cf
 import difflib
 import glob
@@ -33,6 +38,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import cc  # noqa: E402
 import cppscan  # noqa: E402
 import demangle as dm  # noqa: E402
+import given  # noqa: E402
 import heavy  # noqa: E402
 import image as im  # noqa: E402
 import nearest  # noqa: E402
@@ -44,6 +50,32 @@ T = importlib.import_module('try')
 OUT = os.path.join(ROOT, 'scratch', 'sisters')
 TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*|(?<![\w.])(?:0[xX][0-9a-fA-F]+[uUlL]*|\d+\.\d*(?:[eE][-+]?\d+)?[fF]?|\.\d+[fF]?|\d+[uUlL]*)|[A-Za-z_]\w*', re.S)
 IMM = {8, 9, 10, 11, 12, 13, 14, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 49, 54, 55, 57, 62, 63, 26, 27}
+
+
+# ------------------------------------------------------------------ names
+def named(f):
+    """The function with the name it has in the source: the game's, the one of tools/given.py, or func_ADDRESS."""
+    f = copy.copy(f)
+    f.name = f.name if f.named else given.names(f.image).get(f.addr, f.name)
+    return f
+
+
+def made_up(name):
+    return bool(given.MADE_UP.match(name))
+
+
+def locate(x):
+    """Like image.find(), and with the names of tools/given.py -> function with its name in the source, or None."""
+    f = im.find(x)
+    if f:
+        return named(f)
+    image, _, y = x.partition(':') if x.split(':')[0] in im.names() and '::' not in x.split('(')[0] else ('', '', x)
+    got = [(i, a) for i, rows in given.every().items() if image in ('', i) for a, n in rows.items()
+           if y == n or y in (dm.demangle(n) or n, (dm.demangle(n) or n).split('(')[0])]
+    if len(got) > 1:
+        sys.exit('sisters.py: %s is the name of %s' % (x, ', '.join('%s:0x%x' % g for g in got[:6])))
+    f = im.load(got[0][0]).func(got[0][1]) if got else None
+    return named(f) if f else None
 
 
 # ------------------------------------------------------------------ what a function refers to
@@ -190,6 +222,44 @@ def offsets(cls, head, how):
     return {m: (got[a % (cls, m)], got[b % (cls, m)]) for m in ms if a % (cls, m) in got and b % (cls, m) in got}
 
 
+FILLER = re.compile(r'([ \t]*)(u8|s8|char|unsigned char)[ \t]+field_0x([0-9A-Fa-f]+)\[(0x[0-9A-Fa-f]+|\d+)\];[^\n]*\n')
+
+
+def with_member(cls, like, name, off, size, head, how):
+    """The header of cls with the member `name` of the class `like` at the offset off -> (path, text, the new line), or a text that says why not."""
+    decl = None
+    for _, x in class_items(like):
+        decl = decl or re.search(r'^[ \t]*((?:[\w:]+[ \t]+)*[\w:]+[ \t*&]+)%s((?:\[[^\]]*\])*)[ \t]*;' % re.escape(name), x.text, re.M)
+    x = next(iter(class_items(cls)), (0, None))[1]
+    if not decl or not x or not x.path.startswith('include/'):
+        return '%s::%s is not declared in a header' % (cls, name)
+    whole = sizeof(cls, head, how)
+    line = '%s%s%s;' % (decl.group(1), name, decl.group(2))
+    show = lambda pad, d, o: '%s%-25s /* 0x%02X */\n' % (pad, d, o)              # noqa: E731
+    for m in FILLER.finditer(x.text):
+        a, n = int(m.group(3), 16), int(m.group(4), 0)
+        if a <= off and off + size <= a + n:
+            fill = lambda o, k: show(m.group(1), '%s field_0x%02x%s;' % (m.group(2), o, '[0x%X]' % k), o) if k else ''     # noqa: E731,B023
+            new = fill(a, off - a) + show(m.group(1), line, off) + fill(off + size, a + n - off - size)
+            text = x.text[:m.start()] + new + x.text[m.end():]
+            break
+    else:
+        derived = any(re.search(r':\s*(?:public\s+)?%s\b' % re.escape(cls), y.text.split('{')[0]) for p in cppscan.headers() for y in cppscan.items(p) if y.kind == 'class')
+        if off < whole or derived or re.search(r'/\* size 0x', x.text):
+            return '%s has another member at 0x%X, or its size is known: no place for %s' % (cls, off, name)
+        byte = 'u8' if re.search(r'\bu8\b|"types\.h"', cppscan.read(x.path)) else 'unsigned char'
+        gap = '    %s field_0x%02x[0x%X];' % (byte, whole, off - whole) if off > whole else ''
+        k = x.text.rindex('}')
+        text = x.text[:k] + (show('', gap, whole) if gap else '') + show('    ', line, off) + x.text[k:]
+    t = cppscan.read(x.path)
+    return (x.path, t.replace(x.text, text, 1), line) if t.count(x.text) == 1 else '%s: the class %s was not found' % (x.path, cls)
+
+
+def sizeof(cls, head, how):
+    e = 'sizeof(%s)' % cls
+    return probe(head, [e], how).get(e, 0)
+
+
 # ------------------------------------------------------------------ the text of a near-copy
 def number(tok):
     """('float', bits) or ('int', value) of a literal."""
@@ -241,9 +311,10 @@ def words_of(name):
     return [x for x in (p.cls or '').split('::') if x] + [p.base]
 
 
-def candidates(text, oa, a, ob, b, name, head, how):
+def candidates(text, oa, a, ob, b, name, head, how, adds=None, lack=None):
     """The possible texts of b, the most likely first. name: a's name in the source; head: a file that declares
-    both classes."""
+    both classes. adds: a dict that gets the members that b's class does not declare, {(class, member): (class that has it, offset,
+    size)}. lack: a list that gets what has no name yet."""
     diff, words, nums, strs = compare(oa, a, ob, b), Replace(), Replace(), Replace()
     x, y = words_of(name), words_of(b.name)
     ca, cb = '::'.join(x[:-1]), '::'.join(y[:-1])
@@ -256,6 +327,13 @@ def candidates(text, oa, a, ob, b, name, head, how):
         for u, v in zip(nearest.WORD.findall(str(p)), nearest.WORD.findall(str(q))):
             words.add(u, v)
     for p, q in diff['name']:
+        (p, _, off), (q, _, off2) = p.partition('+'), q.partition('+')
+        if off != off2:                                       # a member of it: the class says which
+            continue
+        if made_up(q) and p != q and (not made_up(p) or q.startswith('func_')) and words_of(p)[-1] in text:
+            if lack is not None:
+                lack.append('%s has no name yet (%s in the pattern)' % (q, dm.demangle(p) or p))
+            continue
         p, q = words_of(p), words_of(q)
         for u, v in zip(p, q) if len(p) == len(q) else [(p[-1], q[-1])]:
             words.add(u, v)
@@ -283,8 +361,11 @@ def candidates(text, oa, a, ob, b, name, head, how):
                 continue
             for k, q in seen or [(0, off)]:
                 n = next((n for n, (o, s) in to.items() if o <= q - k < o + max(s, 1) and (o == q - k or n == m)), None)
-                if n:
+                if n and (not n.startswith('field_0x') or to[n][1] == size or n == m):
                     words.add(m, n)
+                elif ka != kb and adds is not None and k + off in alone[0] and q in alone[1] and to:
+                    adds[kb, m] = ka, q - k, size
+                    words.add(m, m)
     # enumerators
     groups = [g for g in enums() if any(n in used for n in g)]
     if groups:
@@ -406,14 +487,30 @@ def place(whole, a_name, b_name, new):
 
 
 def attempt(job):
-    """Compile one text of a near-copy -> (score, match, Result or None, text, error)"""
+    """Compile one text of a near-copy -> (score, match, Result or None, text, error). job[5]: {header: its text with more members}, for a
+    text that does not compile without them; they are in the result of a match."""
+    more = job[5] if len(job) > 5 else {}
+    got = compiled(job[:5], {})
+    if more and got[0] < 0:
+        got = compiled(job[:5], more)
+        return got + (more,) if got[1] else got
+    return got
+
+
+def compiled(job, headers):
     whole, base, text, b, how = job
     with tempfile.TemporaryDirectory(dir=SCRATCH) as d:
+        for path, t in headers.items():
+            q = os.path.join(d, path.split('/', 1)[1])
+            os.makedirs(os.path.dirname(q), exist_ok=True)
+            with open(q, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(t)
+            whole = '#include "%s"\n' % path.split('/', 1)[1] + whole              # first, so that no other header brings the old one
         p = os.path.join(d, base)
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write(whole)
         try:
-            ours = b.name if b.named else b.name + how[2]                       # a static one has no name in the game
+            ours = b.name + how[2] if made_up(b.name) and '__' not in b.name else b.name       # a static one has no name in the game
             _, res, _, errs = T.evaluate(p, ['%s@%s' % (ours, b.ref)], b.image, flags=how[0], add=how[1])
         except cc.CompileError as e:
             return -1, False, None, text, str(e).replace(cc.rel(d) + '/', '')
@@ -433,6 +530,77 @@ def put_into_source(b, text):
             return os.path.relpath(p, ROOT).replace(os.sep, '/')
 
 
+def refused(text, why):
+    """What stands in the place of attempt()'s result for a near-copy that waits for a name or a declaration."""
+    return -1, False, None, text, 'held\n' + why
+
+
+def nearly(f, src, name, text, todo, j=8):
+    """{ref: result of attempt()} for the functions of the list todo, written from the text of f, which matches."""
+    FILES[:] = [src] * bool(src) + cppscan.headers()                # what the file declares itself counts before a header's
+    _PROBE.clear()
+    whole = open(os.path.join(ROOT, src), encoding='utf-8').read() if src else text
+    how = ' '.join(cc.settings(src or 'src/x.cpp', None, None, f.image)[2]['cflags']), '-I' + (os.path.dirname(src) if src else '.'), \
+        name[name.index('__', 1):] if '__' in name[1:] else ''
+    of = lambda n: ORG.get(n) or ORG.setdefault(n, objcmp.Original(n))          # noqa: E731
+    base = os.path.basename(src or 'sister.cpp')
+    first = attempt((whole if src else include(text, [header_of('::'.join(words_of(name)[:-1]))]), base, text, f, how)) if name == f.name else None
+    if first and not first[1]:
+        raise LookupError('%s itself does not match here: %s' % (f.ref, T.head(first[2]) if first[2] else ' '.join(first[4].split())[:200]))
+    from Levenshtein import ratio
+    ops = {f.ref: similar.opstring(f.img if hasattr(f, 'img') else im.load(f.image), f)}
+    fs = {r: named(im.find(r)) for r in todo}
+    ops.update((r, similar.opstring(im.load(b.image), b)) for r, b in fs.items())
+    todo, best, rounds, fresh = list(todo), {}, 0, [(f.ref, f, name, text)]
+    while fresh and todo and rounds < 4:
+        rounds += 1
+        jobs = []
+        for r in todo:
+            b = fs[r]
+            near = lambda s: ratio(ops[s[0]], ops[r])            # noqa: E731,B023
+            s = max(fresh, key=near)
+            if rounds > 1 and near(s) <= best[r][1]:
+                continue
+            cls = '::'.join(words_of(b.name)[:-1])
+            if made_up(b.name) and words_of(name)[:-1]:
+                best[r] = refused(s[3], '%s has no name and class yet' % b.name), 0
+                continue
+            if cls and not class_items(cls):
+                best[r] = refused(s[3], 'the class %s is not declared yet' % cls), 0
+                continue
+            full = whole if src else text
+            own = {'::'.join(words_of(n)[:-1]) for n in (name, s[2], b.name)}
+            own = sorted(c for c in own if not re.search(r'^[ \t]*(class|struct)[ \t]+%s\b[^;{]*\{' % re.escape(c), full, re.M))    # else it is there twice
+            full = include(full, [header_of(c) for c in own])
+            adds, lack, more = {}, [], {}
+            texts = candidates(s[3], of(s[1].image), s[1], of(b.image), b, s[2], full, how, adds, lack)
+            for (c, m), (like, off, size) in sorted(adds.items(), key=lambda x: x[1][1]):
+                got = with_member(c, like, m, off, size, full, how)
+                if isinstance(got, str) or got[0] in more:             # one new member at a time in one header
+                    lack.append(got if isinstance(got, str) else '%s needs more than one new member' % c)
+                else:
+                    more[got[0]] = got[1]
+            if lack:
+                best[r] = refused(s[3], '; '.join(dict.fromkeys(lack))), 0
+                continue
+            for t in texts:
+                jobs.append((r, near(s), (place(full, name, b.name, t), base, t, b, how, more)))
+        with heavy.places(500, 'sisters.py'), cf.ThreadPoolExecutor(max(1, min(8, j))) as ex:
+            for (r, like, job), got in zip(jobs, ex.map(attempt, [x[2] for x in jobs])):
+                old = best.get(r)
+                if not old or (got[1], got[0]) > (old[0][1], old[0][0]):
+                    best[r] = got, max(like, old[1] if old else 0)
+        fresh = []
+        for r in list(todo):
+            if r in best and best[r][0][1]:
+                fresh.append((r, fs[r], fs[r].name, best[r][0][3]))
+                todo.remove(r)
+    return {r: got for r, (got, _) in best.items()}
+
+
+ORG = {}
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('func')
@@ -444,7 +612,7 @@ def main(argv):
     ap.add_argument('-j', type=int, default=8)
     a = ap.parse_args(argv)
     store.SHARE = False
-    f = im.find(a.func)
+    f = locate(a.func)
     if not f:
         sys.exit('sisters.py: no function ' + a.func + nearest.hint(a.func))
     d, ref = similar.index(), similar.first_copy(f)
@@ -455,7 +623,7 @@ def main(argv):
     if a.only:
         todo = []
         for x in a.only.split(','):
-            g = im.find(x)
+            g = locate(x)
             if not g:
                 sys.exit('sisters.py: no function ' + x + nearest.hint(x))
             todo.append(similar.first_copy(g))
@@ -467,54 +635,15 @@ def main(argv):
         print('%s has no near-copy that is not finished' % f.ref)
         return 0
     src, name, text = source_of(f, ref, a.src)
-    FILES[:] = [src] * bool(src) + cppscan.headers()                # what the file declares itself counts before a header's
-    whole = open(os.path.join(ROOT, src), encoding='utf-8').read() if src else text
-    how = ' '.join(cc.settings(src or 'src/x.cpp', None, None, f.image)[2]['cflags']), '-I' + (os.path.dirname(src) if src else '.'), \
-        name[name.index('__', 1):] if '__' in name[1:] else ''
-    org = {}
-    of = lambda n: org.setdefault(n, None) or org.__setitem__(n, objcmp.Original(n)) or org[n]          # noqa: E731
-    base = os.path.basename(src or 'sister.cpp')
-    first = attempt((whole if src else include(text, [header_of('::'.join(words_of(name)[:-1]))]), base, text, f, how)) if name == f.name else None
-    if first and not first[1]:
-        sys.exit('sisters.py: %s itself does not match here: %s' % (f.ref, T.head(first[2]) if first[2] else first[4].split('\n')[0]))
-    from Levenshtein import ratio
-    seeds, best, rounds = [(ref, f, name, text)], {}, 0
-    fresh = seeds
-    while fresh and todo and rounds < 4:
-        rounds += 1
-        jobs = []
-        for r in todo:
-            b = im.find(r)
-            near = lambda s: ratio(d['ops'][pos[s[0]]], d['ops'][pos[r]])            # noqa: E731,B023
-            s = max(fresh, key=near)
-            if rounds > 1 and near(s) <= best[r][1]:
-                continue
-            cls = '::'.join(words_of(b.name)[:-1])
-            if cls and not class_items(cls):
-                best[r] = (-1, False, None, s[3], '\nthe class %s is not declared yet' % cls), 0
-                continue
-            full = whole if src else text
-            own = {'::'.join(words_of(n)[:-1]) for n in (name, s[2], b.name)}
-            own = sorted(c for c in own if not re.search(r'^[ \t]*(class|struct)[ \t]+%s\b[^;{]*\{' % re.escape(c), full, re.M))    # else it is there twice
-            full = include(full, [header_of(c) for c in own])
-            for t in candidates(s[3], of(s[1].image), s[1], of(b.image), b, s[2], full, how):
-                jobs.append((r, near(s), (place(full, name, b.name, t), base, t, b, how)))
-        with heavy.places(500, 'sisters.py'), cf.ThreadPoolExecutor(max(1, min(8, a.j))) as ex:
-            for (r, like, job), got in zip(jobs, ex.map(attempt, [j[2] for j in jobs])):
-                old = best.get(r)
-                if not old or (got[1], got[0]) > (old[0][1], old[0][0]):
-                    best[r] = got, max(like, old[1] if old else 0)
-        fresh = []
-        for r in list(todo):
-            if r in best and best[r][0][1]:
-                b = im.find(r)
-                fresh.append((r, b, b.name, best[r][0][3]))
-                todo.remove(r)
+    try:
+        best = nearly(f, src, name, text, todo, a.j)
+    except LookupError as e:
+        sys.exit('sisters.py: %s' % e)
     folder = os.path.join(OUT, re.sub(r'\W+', '_', f.demangled.split('(')[0]))
     os.makedirs(folder, exist_ok=True)
     good = size = 0
-    for r, (got, _) in sorted(best.items(), key=lambda x: (-x[1][0][1], -x[1][0][0], x[0])):
-        b = im.find(r)
+    for r, got in sorted(best.items(), key=lambda x: (-x[1][1], -x[1][0], x[0])):
+        b = named(im.find(r))
         p = os.path.join(folder, '%s_%s.cpp' % (b.image, b.name))
         with open(p, 'w', encoding='utf-8', newline='\n') as h:
             h.write(got[3].strip('\n') + '\n')
@@ -523,11 +652,17 @@ def main(argv):
             good, size = good + 1, size + b.size
             store.keep_match(r, b.name, src or 'src/x.cpp', got[3].strip('\n') + '\n')
             into = put_into_source(b, got[3]) if a.write else None
-            print('MATCH   %-14s %s  %d bytes%s' % (r, b.demangled, b.size, '  -> ' + into if into else '  ' + where))
+            for path, t in (got[5] if into and len(got) > 5 else {}).items():
+                with open(os.path.join(ROOT, path), 'w', encoding='utf-8', newline='\n') as h:
+                    h.write(t)
+                into += ', ' + path
+            print('MATCH   %-14s %s  %d bytes%s' % (r, dm.demangle(b.name) or b.name, b.size, '  -> ' + into if into else '  ' + where))
+        elif got[4].startswith('held\n'):
+            print('HELD    %-14s %s  %s' % (r, dm.demangle(b.name) or b.name, got[4][5:]))
         elif got[2]:
-            print('%6.2f%% %-14s %s  [%s] %s  %s' % (got[0], r, b.demangled, got[2].cls, got[2].detail[:90], where))
+            print('%6.2f%% %-14s %s  [%s] %s  %s' % (got[0], r, dm.demangle(b.name) or b.name, got[2].cls, got[2].detail[:90], where))
         else:
-            print('ERROR   %-14s %s  %s' % (r, b.demangled, ' / '.join([x for x in got[4].split('\n')[1:] if ': In ' not in x][:2]) or got[4]))
+            print('ERROR   %-14s %s  %s' % (r, dm.demangle(b.name) or b.name, ' / '.join([x for x in got[4].split('\n')[1:] if ': In ' not in x][:2]) or got[4]))
             for x in nearest.explain(got[4], src, 2):
                 print('        ' + x)
     print('%d of %d near-copies match (%d bytes)' % (good, len(best), size))
