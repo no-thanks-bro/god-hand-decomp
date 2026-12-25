@@ -1,7 +1,7 @@
 #include "cGameObj.h"
 #include "PathFinding.h"
 #include "Sys.h"
-#include "cCamera.h"
+#include "cCamManager.h"
 #include "cPlBase.h"
 #include "fpu.h"
 #include "include_asm.h"
@@ -150,7 +150,7 @@ void cGameObj::fadeNearCamera(const cVec *pPos) {
         m_ModelFlag &= ~MODEL_FADE;
         return;
     }
-    cCamera *camera = &CamManager;
+    cCamera *camera = &CamManager.m_PlCamera;
     cPlBase *player = Getplayer();
     cVec camPos;
     if (!CamWork()) {

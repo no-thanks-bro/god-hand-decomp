@@ -298,7 +298,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x2be968,cRoomSave,guess,init,2,,
 0x2bf878,cSaveManager,guess,init,2,,
 0x2c0a98,cSceAtManager,guess,init,2,,
-0x2c3678,cScenario,guess,names,2,,0x2c2eb8-0x2c39b0
+0x2c3280,cScenario,guess,names,2,,0x2c31d0-0x2c39b0
 0x2c53a8,cScrSpriteDraw,guess,init,2,,
 0x2c7d18,cSescr,guess,names,2,,0x2c7d18-0x2c7fd0
 0x2c9c88,cSnd,guess,init,2,,

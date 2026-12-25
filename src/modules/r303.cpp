@@ -54,12 +54,12 @@ static void setKeyItem() {
 
 static void openDoor() {
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1000, 0, false, 0, 1);
+        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
     CoreSave.setKeyNum(0);
     Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, 0, false, 0, 1);
+    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
     g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(1));
     Sce()->exit();
 }

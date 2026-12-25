@@ -118,10 +118,10 @@ void cR506::CheckTask() {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DOOR_OPEN;
         CoreSave.setKeyNum(0);
         Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-        Sce()->execUpCut(0x300B, 0, false, 0, 1);
+        Sce()->execUpCut(0x300B, (const char *)0, false, 0, 1);
         g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(1));
     } else {
-        Sce()->execUpCut(0x300C, 0, false, 0, 1);
+        Sce()->execUpCut(0x300C, (const char *)0, false, 0, 1);
     }
     Sce()->exit();
 }
@@ -129,7 +129,7 @@ void cR506::CheckTask() {
 void cR506::BrotherTask(cR506 *room) {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BROTHER;
     SaveManager()->setCheckPoint(false, 0, 0);
-    Sce()->execUpCut(0x1003, 0, false, 0, 1);
+    Sce()->execUpCut(0x1003, (const char *)0, false, 0, 1);
     Sce()->waitEventStartOk();
     Snd.BgmFadeOutAll(10.0f, BGM_PT_0, BGM_REQ_NONE);
     cEmWrap brother(2);

@@ -92,7 +92,7 @@ void cEmSetParam::stopEmSet1Time() {
 }
 
 void cEmSetParam::initSlot() {
-    if (!(Sys.m_Flag584 & 0x1000000) && (u8)g_Sce->field_0x14 != 1) {
+    if (!(Sys.m_Flag584 & 0x1000000) && g_Sce->m_IsExtraGame != 1) {
         memset(m_Keep, 0, sizeof(m_Keep));
         field_0x04 = 0xFFFF;
     }

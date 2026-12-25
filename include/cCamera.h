@@ -73,7 +73,6 @@ public:
 
 /* the camera in use; a global pointer is read through a reference */
 extern cCamera *pCamWork;
-extern cCamera CamManager; /* the camera that follows the player. GUESS: the class, it may be one derived from cCamera */
 inline cCamera *&CamWork() { return pCamWork; }
 
 #endif

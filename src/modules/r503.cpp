@@ -136,10 +136,10 @@ void cR503::DoorTask(cR503 *room) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DOOR_OPEN;
         CoreSave.setKeyNum(0);
         Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-        Sce()->execUpCut(0x300B, 0, false, 0, 1);
+        Sce()->execUpCut(0x300B, (const char *)0, false, 0, 1);
         g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(2));
     } else {
-        Sce()->execUpCut(0x300C, 0, false, 0, 1);
+        Sce()->execUpCut(0x300C, (const char *)0, false, 0, 1);
     }
     Sce()->exit();
 }

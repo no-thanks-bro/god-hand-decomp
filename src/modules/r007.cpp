@@ -108,7 +108,7 @@ static void taskPoker() {
     bitOff(Sys.m_StopFlag2, 28);
     bitOff(Sys.m_StopFlag2, 27);
     bitOff(Sys.m_StopFlag[0], 31);
-    Sce()->beginRoomJump(Sce()->m_Room, Sce()->getPos(), Sce()->m_AngY, 0, 0, 1);
+    Sce()->beginRoomJump(Sce()->m_BackRoomNo, Sce()->getPos(), Sce()->m_BackAngY, 0, 0, 1);
     Sce()->exit();
 }
 
@@ -157,6 +157,6 @@ static void taskBlackJack() {
     bitOff(Sys.m_StopFlag2, 28);
     bitOff(Sys.m_StopFlag2, 27);
     bitOff(Sys.m_StopFlag[0], 31);
-    Sce()->beginRoomJump(Sce()->m_Room, Sce()->getPos(), Sce()->m_AngY, 0, 0, 1);
+    Sce()->beginRoomJump(Sce()->m_BackRoomNo, Sce()->getPos(), Sce()->m_BackAngY, 0, 0, 1);
     Sce()->exit();
 }

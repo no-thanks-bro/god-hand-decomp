@@ -53,7 +53,7 @@ void R402Move() {
 }
 
 static void taskMess() {
-    Sce()->execUpCut(0x1000, 0, false, 0, 1);
+    Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
     Sce()->exit();
 }
 

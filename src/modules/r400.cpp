@@ -46,17 +46,17 @@ void cR400::startEvent40() {
     cOmBase *drum0 = objbaseArray.SearchOM("FxDrm0");
     cOmBase *drum1 = objbaseArray.SearchOM("FxDrm1");
     if (drum0) {
-        bitOff(drum0->m_OmFlag, cOmBase::OM_FLAG_6);
+        bitOff(drum0->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
     if (drum1) {
-        bitOff(drum1->m_OmFlag, cOmBase::OM_FLAG_6);
+        bitOff(drum1->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
     Event.playStartWait(0x40);
     if (drum0) {
-        bitOn(drum0->m_OmFlag, cOmBase::OM_FLAG_6);
+        bitOn(drum0->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
     if (drum1) {
-        bitOn(drum1->m_OmFlag, cOmBase::OM_FLAG_6);
+        bitOn(drum1->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->exit();

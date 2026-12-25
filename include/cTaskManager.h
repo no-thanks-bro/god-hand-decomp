@@ -63,6 +63,18 @@ public:
     int execute(void (&func)(void *), void *arg, int no);
     int execute(void *func, void *arg, int no);
     void killAll();
+    void sleep(u16 frames) { m_pTask->sleep(frames); } /* the task that runs */
+    /* GUESS: the names of the next two */
+    void onStopMask(int no, int bit) {
+        if (no >= 0) {
+            m_pWork[no].m_StopMask |= 1 << bit;
+        }
+    }
+    void offStopMask(int no, int bit) {
+        if (no >= 0) {
+            m_pWork[no].m_StopMask &= ~(1 << bit);
+        }
+    }
 
     cTaskWork *m_pWork; /* 0x00 all tasks */
     cTaskWork *m_pTask; /* 0x04 the one that runs */
