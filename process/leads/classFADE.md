@@ -1,6 +1,6 @@
 # classFADE (0x307208 to 0x3078dc)
 
-Compiled with `-O0` (`docs/compiler.md`): needs a unit of its own with 0 in the column `opt` of `config/units.csv`. Three functions match:
+Compiled with `-O0` (`docs/compiler.md`, column `opt` of `config/units.csv`), alone: the file before it (`espSys`) and the one behind it (`objId`) are `-O2`. Three functions match:
 
     u8 classFADE::status() { return m_Status; }                                       /* u8 at 0x1c */
     void classFADE::setOt(eOtType type, u32 no) { m_OtType = type; m_OtNo = no; }     /* 0x20, 0x24 */

@@ -344,7 +344,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x2fa620,espWork,class,names,2,,0x2fa620-0x2faca8
 0x3003f0,espEmitter,class,names,2,,0x3003f0-0x300628
 0x305358,espSys,class,block,2,,
-0x307208,classFADE,guess,init,2,,
+0x307208,classFADE,guess,init,0,,
+0x3078e0,objId,guess,names,2,,0x3078e0-0x3078e0
 0x307a60,HideModelMgr,guess,init,2,,
 0x308f18,cIDParam,guess,init,2,,
 0x30ac40,main,guess,range,2,,

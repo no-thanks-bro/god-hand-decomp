@@ -52,7 +52,7 @@ The same functions with build 1.36:
 
 The file of `classFADE` in the main program, 0x307208 to 0x3078dc, is compiled with `-O0`: its functions keep a frame pointer, store their arguments on the stack and have empty branches to the end.
 `status`, `setOt` and 0x3077b0 match with `-O0`, none of them with `-O1` or `-O2`. No other function of the game looks like that. A search for files with `-O1` (registers saved in one run, nothing
-moved between) found none.
+moved between) found none. It has no literals and no data. The next file, `objId` (0x3078e0: `FileNameFromObjId`, `ZeroVec`), is `-O2` again.
 
 C or C++ makes no difference to the code: three functions of the sound code give the same result with both. Its functions with a name (`SdeSystemOutModeSet`, ...) have C names.
 
