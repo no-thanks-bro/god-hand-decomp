@@ -364,7 +364,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x31c348,literals_450ea0,guess,none,2,,
 0x31c348,stageData,guess,names,2,,0x31c238-0x31cc48
 0x31ceb8,rnd,guess,init,2,,
-0x31d2b8,scroll_set,guess,names,2,,0x31d2b8-0x31d6e8
+0x31d1b0,scroll_set,guess,names,2,,0x31d1b0-0x31d1b0
 0x31da48,literals_450f48,guess,none,2,,
 0x31da48,literals_450fb0,guess,none,2,,
 0x372c80,sde_system,guess,range,2,,

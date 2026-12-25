@@ -1,0 +1,13 @@
+image,addr,name,from
+main,0x1ff800,__4cDir,ours
+main,0x1ff858,init__4cDir,ours
+main,0x1ff9c0,getFileNo__4cDirPCcPUiPc,ours
+main,0x1ffa28,getFileSize__4cDirPCc,ours
+main,0x1ffa68,search__4cDirPCc,ours
+main,0x1ffbf0,loadPartition__4cDirPCc,ours
+main,0x1ffc60,loadFile__4cDirPCc,ours
+main,0x1ffd00,read__4cDirPCcPv,ours
+main,0x1ffd98,getSize__4cDirPQ24cDir5ENTRY,ours
+main,0x1ffdb0,__static_initialization_and_destruction_0$fileLoad,static
+main,0x1ffde0,_GLOBAL_$I$src_fileLoad.cpp,ours
+main,0x580d40,Dir,ours

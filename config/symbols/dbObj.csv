@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x30f2b0,init_genrand__FUi,ours
+main,0x30f348,genrand_int32__Fv,ours
+main,0x30f518,genrand_real__Fv,ours

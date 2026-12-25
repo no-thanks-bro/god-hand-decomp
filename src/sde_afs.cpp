@@ -297,21 +297,21 @@ void cAdxTest::afsChangeId(sdeTestMenu *menu) {
         return;
     }
     afs->m_Track = 0;
-    afs->m_Adxf = func_00323918(0xFF, m_AfsId);
+    afs->m_Adxf = ADXF_OpenAfs(0xFF, m_AfsId);
     afs->m_AdxfPtr = (int *)func_0031C8B8(0x800, 0x40);
     if (afs->m_AdxfPtr == 0) {
         printf("Error:Memory Allocating Error!!(pTafs_Info->adxf_ptr)\n");
         afs->m_Error = 1;
         return;
     }
-    func_00323E80(afs->m_Adxf, 1, afs->m_AdxfPtr);
+    ADXF_ReadNw(afs->m_Adxf, 1, afs->m_AdxfPtr);
     m_Step = AFS_STEP_READ;
 }
 
 void cAdxTest::afsCheckRead(sdeTestMenu *menu) {
     AFS_WRK *afs = &m_Afs;
 
-    if (func_003244C8(afs->m_Adxf) == ADXF_STAT_READEND) {
+    if (ADXF_GetStat(afs->m_Adxf) == ADXF_STAT_READEND) {
         if (afsReadEnd(afs)) {
             m_Step = AFS_STEP_SELECT;
         } else {

@@ -2,18 +2,61 @@
 #ifndef CDVD_H
 #define CDVD_H
 
+#include "adxf.h"
+#include "types.h"
+
 class cHeap;
 
 enum eDvdId {
-    DVD_ID_NONE = 0 /* GUESS: with it ReadAlloc() makes a new number */
+    DVD_ID_NONE = 0 /* ReadAlloc() makes a new number */
 };
 
 class cDvd {
 public:
-    /* The meaning of the last three parameters is not known. */
-    eDvdId ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int, unsigned int, unsigned int);
+    enum eStep {
+        STEP_IDLE = 0,
+        STEP_START = 1, /* the next request is started */
+        STEP_READ = 2
+    };
+
+    enum eCheck {
+        CHECK_DONE = 0,
+        CHECK_WAITING = 1,
+        CHECK_READING = 2
+    };
+
+    enum {
+        REQUEST_NUM = 32
+    };
+
+    /* a file that is to be read */
+    struct REQUEST {
+        int used;            /* 0x00 */
+        eDvdId id;           /* 0x04 */
+        int fileNo;          /* 0x08 in data.afs */
+        char path[0x60];     /* 0x0C GUESS: only its address is used */
+        u32 priority;        /* 0x6C the highest is read first */
+        int offset;          /* 0x70 where to begin, in sectors */
+        u32 sectors;         /* 0x74 how much to read */
+        u32 fileSize;        /* 0x78 in bytes */
+        cHeap *pHeap;        /* 0x7C 0: the caller gave the memory */
+        void *pData;         /* 0x80 */
+        ADXF adxf;           /* 0x84 */
+    };
+
+    /* size 0: the whole file */
+    eDvdId ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int size, unsigned int offset, unsigned int priority);
+    int Check(eDvdId id); /* eCheck */
     void CheckSleep(eDvdId id); /* like CheckWait(), but other tasks run meanwhile */
     void CheckWait(eDvdId id);
+    bool FileExist(const char *path);
+
+    REQUEST *m_pReading;            /* 0x0000 */
+    REQUEST m_Request[REQUEST_NUM]; /* 0x0004 */
+    int m_LastId;                   /* 0x1104 */
+    int m_Step;                     /* 0x1108 eStep */
+    u8 m_DiscError;                 /* 0x110C the disc cannot be read */
+    int m_ErrorTime;                /* 0x1110 frames until the error ends, once the disc is there again */
 };
 
 extern cDvd Dvd;

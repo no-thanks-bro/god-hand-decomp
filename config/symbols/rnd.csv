@@ -1,0 +1,10 @@
+image,addr,name,from
+main,0x31ceb8,RndInit__Fv,ours
+main,0x31cf30,fRndNot0__Fv,ours
+main,0x31cf78,fRnd__Fv,ours
+main,0x31d098,irand__FPUi,ours
+main,0x31d0c0,fRand0_1__FPUi,ours
+main,0x31d108,fRand1_1__FPUi,ours
+main,0x31d168,frand__FPUiff,ours
+main,0x747b10,RndSeed,ours
+main,0x747b14,RndSeed2,ours

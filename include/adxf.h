@@ -1,18 +1,33 @@
-/* Files of the ADX library: the functions that the game uses. */
+/* The files of the ADX library: the functions that the game uses. */
 #ifndef ADXF_H
 #define ADXF_H
 
 typedef void *ADXF;
 
 enum {
-    ADXF_STAT_READEND = 3
+    ADXF_STAT_STOP = 1,
+    ADXF_STAT_READING = 2,
+    ADXF_STAT_READEND = 3,
+    ADXF_STAT_ERROR = 4
 };
 
-/* GUESS: what the functions without a name do; each locks and calls the one of the library that is named */
+enum {
+    ADXF_SEEK_SET = 0,
+    ADXF_SEEK_CUR = 1,
+    ADXF_SEEK_END = 2
+};
+
 extern "C" {
-ADXF func_00323918(int patid, int fid);                 /* ADXF_OpenAfs */
-int func_00323E80(ADXF adxf, int nsct, void *buf);      /* ADXF_ReadNw */
-int func_003244C8(ADXF adxf);                           /* ADXF_GetStat */
+int ADXF_LoadPartitionNw(int ptid, const char *fname, void *atr, void *ptinfo);
+int ADXF_GetPtStat(int ptid);
+ADXF ADXF_Open(const char *fname, void *atr);
+ADXF ADXF_OpenAfs(int ptid, int flid);
+void ADXF_Close(ADXF adxf);
+int ADXF_ReadNw(ADXF adxf, int nsct, void *buf);
+int ADXF_StopNw(ADXF adxf);
+int ADXF_Seek(ADXF adxf, int pos, int type);
+int ADXF_GetFsizeSct(ADXF adxf);
+int ADXF_GetStat(ADXF adxf);
 }
 
 #endif
