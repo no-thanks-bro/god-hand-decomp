@@ -37,7 +37,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 `cSnd.h` calls the block `SE_BLK_2`. `cVec boxSize = size;` becomes `cVec boxSize(size.x, size.y, size.z);`. What the objects have in common: `process/leads/objects.md`. Names for `field_0x..` of the chain where three or more functions show their use.
 
 
-**Part P2d: (lane 8) `sde_adxt`** (0x3808a0, 4,232), then `sde_adx` (0x37be98, 18,796) without the functions that need `std::string`.
+**Part P2e: (lane 8) `sde_adx`** (0x37be98, 18,796 bytes): the 14 parked drafts, then the other 43 with the class from 0x37da28; 0x37c720 (two `div.s` without `nop`) decides whether the sound code had `-g`. Functions that need `std::string` stay `INCLUDE_ASM`.
 
 ## Phase 2: mass work
 
