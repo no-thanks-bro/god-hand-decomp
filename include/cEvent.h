@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Sys.h"
+#include "cDvd.h"
 #include "cObj.h"
 #include "cScenario.h"
 #include "objId.h"
@@ -29,42 +30,133 @@ struct EVENT_RESERVE {
     f32 m_AngY;     /* 0x20 */
 };
 
+/* the file of a scene, event/evNN.dat; a table that it does not have has the offset 0 */
+struct EVENT_DATA {
+    enum eTable {
+        TABLE_CAMERA = 0,
+        TABLE_ACTOR_INFO = 1,
+        TABLE_ACTOR_CUT = 2,
+        TABLE_EFFECT = 5,
+        TABLE_EFFECT_DATA = 6,
+        TABLE_SCR_LIGHT = 7,
+        TABLE_OBJ_LIGHT = 8,
+        TABLE_FILTER = 9,
+        TABLE_BGM = 10,
+        TABLE_SE = 11,
+        TABLE_WAIT = 16,
+        TABLE_SCR_LAYER = 17,
+        TABLE_FADE = 18,
+        TABLE_VERTEX = 19,
+        TABLE_VIB = 20,
+        TABLE_ADDITIONAL_LIGHT = 21,
+        TABLE_MAX = 22
+    };
+
+    void *getTable(eTable no) { return m_Offset[no] ? (u8 *)this + m_Offset[no] : 0; }
+
+    u8 field_0x00;           /* 0x00 */
+    u8 m_CutNum;             /* 0x01 */
+    u8 m_ActorNum;           /* 0x02 */
+    u8 field_0x03;           /* 0x03 */
+    u32 m_Offset[TABLE_MAX]; /* 0x04 from the start of the file */
+};
+
 class cEvent {
 public:
     enum eFlag {
         EVENT_PLAY = 1
     };
+    /* the numbers of the bits of m_Flag */
+    enum {
+        FLAG_PLAY = 0,       /* EVENT_PLAY */
+        FLAG_INIT_ENV = 1,   /* the number of the scene is set */
+        FLAG_MOVE = 2,       /* its parts are started */
+        FLAG_DEBUG_PLAY = 3, /* GUESS: only its parts move */
+        FLAG_CREATED = 4,    /* the figures are there */
+        FLAG_WAIT_START = 5, /* GUESS: it begins only when FLAG_START is set */
+        FLAG_START = 6,
+        FLAG_REL_LINKED = 7, /* the module Event.rel */
+        FLAG_DATA = 8,       /* memory for the file of the scene is there */
+        FLAG_BGM = 9,        /* m_BgmNo counts */
+        FLAG_NO_MEMORY = 28
+    };
+    enum eState {
+        STATE_FADE_OUT = 0,
+        STATE_RELEASE = 1, /* the enemies of the room go */
+        STATE_LOAD = 2,
+        STATE_PLAY = 3,
+        STATE_QUIT = 4
+    };
 
+    void systemInit();
+    void release();
+    void roomInit();
     void playStartWait(int no); /* the task that calls it sleeps until the scene is over */
     void playStart(int no);
+    void move();
+    int moveFadeOut();
+    void startFadeOut();
+    int isEndFadeOut();
+    int moveRelease();
+    int moveLoad();
+    int movePlay();
     void movePlayInit();
+    int movePlayMain(); /* 0: the scene is over */
     void movePlayQuit();
+    void moveQuit();
+    void quit();
+    void startLoadRel();
+    int isEndLoadRel();
+    void linkRel();
+    void unlinkRel();
+    void startLoadData();
+    int isEndLoadData();
     void initEnv(int no);
-    void clearSystem(int a);
+    void initWork();
+    void clearSystem(int no);
+    void setData(); /* gives the tables of the file to the parts */
     void startCreateWork();
     int isEndCreateWork() const;
     void startReleaseObj();
+    int isEndReleaseObj();
     void releaseWork();
+    /* functions of other files that the scene calls */
+    void setExtraPlayMove(void (&func)(int, f32));
+    void setExtraPlayMoveObj(void (&func)(cObj *, u8, int, f32));
+    void setExtraPlayQuit(void (&func)(int));
+    int getEventNo();
     f32 getCutFrame() const;
+    int getCutNo();
+    void setCutSyncMess(int cut); /* the cut waits for the message */
+    void clearCutSync();
     int isPlaying() const;
     cObjBase *getObjPtr(eObjId id, u8 no);
+    void setBgmInitFunc(void (*func)());
+    void setBgmNo(u16 no);
     bool flagCk(eFlag flag) const { return (m_Flag & flag) != 0; }
 
-    int field_0x00;            /* 0x00 */
-    s8 m_State;                /* 0x04 3: it plays */
-    s8 field_0x05;             /* 0x05 */
-    u8 field_0x06;             /* 0x06 */
-    u8 field_0x07;             /* 0x07 */
-    u32 m_Flag;                /* 0x08 eFlag */
-    int field_0x0c;            /* 0x0C */
-    void *field_0x10;          /* 0x10 */
-    void *field_0x14;          /* 0x14 */
-    int field_0x18;            /* 0x18 */
+    void setState(int state) {
+        m_State = state;
+        m_Step = 0;
+        m_StepSub = 0;
+        m_StateSub = 0;
+    }
+
+    void (*m_pBgmInitFunc)();  /* 0x00 called once in place of BgmEvDataInit() */
+    s8 m_State;                /* 0x04 eState */
+    s8 m_Step;                 /* 0x05 inside the state */
+    u8 m_StepSub;              /* 0x06 */
+    u8 m_StateSub;             /* 0x07 */
+    int m_Flag;                /* 0x08 FLAG_... */
+    eDvdId m_DvdId;            /* 0x0C */
+    void *m_pRel;              /* 0x10 the module Event.rel */
+    EVENT_DATA *m_pData;       /* 0x14 */
+    int m_EventNo;             /* 0x18 */
     cVec m_PlPos;              /* 0x20 where the player was when it began */
     f32 m_PlAngY;              /* 0x30 */
-    u8 field_0x34;             /* 0x34 */
+    u8 m_Skipped;              /* 0x34 GUESS: 1: the player skipped it */
     EVENT_RESERVE *m_pReserve; /* 0x38 */
-    u16 field_0x3c;            /* 0x3C */
+    u16 m_BgmNo;               /* 0x3C */
 
     /* after the scene that was reserved: goes to the room or the point that belongs to it */
     void beginReserveJump() {

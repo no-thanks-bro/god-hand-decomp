@@ -22,8 +22,12 @@ public:
     cOmWeapon *m_pWeapon;    /* 0x0698 what he holds, 0 = nothing */
     int field_0x69c;         /* 0x069C */
     cOmThrow *m_pThrowObj;   /* 0x06A0 */
-    u8 field_0x6a4[0xFEC];   /* 0x06A4 */
+    u8 field_0x6a4[0x4];     /* 0x06A4 */
+    cObjBase *m_pHair;       /* 0x06A8 GUESS: the name; a model that belongs to the figure */
+    u8 field_0x6ac[0xFE4];   /* 0x06AC */
     /* size 0x1690 */
 };
+
+cObjBase *GetJacket(); /* 0 when there is none */
 
 #endif

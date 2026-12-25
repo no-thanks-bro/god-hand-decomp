@@ -259,7 +259,7 @@ cEmBase,,,0x44a620,,,0x585960
 cEmManage,,0x3c0490,0x44a760,,,
 cEmSetParam,,,0x44a850,,,
 cEmWrap,,,0x44a860,,,
-cEvent,,,0x44a880,,,0x586b30
+cEvent,,,0x44a880,,,0x586af0
 literals_44a980,,,0x44a980,,,
 literals_44a990,,,0x44a990,,,
 ev_hand1,,,0x44a9a0,,,
