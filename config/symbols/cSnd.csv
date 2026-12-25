@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x2cb278,SeDataLoad__4cSnd6eObjId,ours
+main,0x2cb340,SeDataRelease__4cSndi,ours
+main,0x2cb778,SeDataLoadCk__4cSndi,ours
+main,0x2cb830,SeDataReleaseCk__4cSndi,ours

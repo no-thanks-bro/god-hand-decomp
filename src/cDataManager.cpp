@@ -1,0 +1,414 @@
+#include <new>
+#include "cDataManager.h"
+#include "cHeap.h"
+#include "cScenario.h"
+#include "cSnd.h"
+#include "Sys.h"
+#include "include_asm.h"
+
+extern "C" int func_003078E0(eObjId id); /* -1 for an object without a file of its own */
+void FileNameFromObjId(char *name, eObjId id);
+
+/* GUESS: the name */
+static inline u64 flagTest(u64 flag, int no) { return (flag >> no) & 1; }
+
+static cDataHolder DataHolder[80];
+cDataManager g_DataManager(DataHolder, 80);
+
+cDataManager::cDataManager(cDataHolder *pHolder, int num) {
+    m_Num = num;
+    m_pHolder = pHolder;
+}
+
+void cDataManager::systemInit(cHeap *pHeap) {
+    int i = m_Num;
+    while (i--) {
+        m_pHolder[i].systemInit();
+    }
+    m_pHeap = pHeap;
+}
+
+INCLUDE_ASM(move__12cDataManager);
+
+void *cDataManager::loadWait(eObjId id, cHeap &heap, bool use) {
+    int no = getNo(id);
+    if (no >= 0) {
+        m_pHolder[no].use();
+        return m_pHolder[no].m_pData;
+    }
+    no = getFreeNo();
+    if (no < 0) {
+        return 0;
+    }
+    void *pData = m_pHolder[no].load(id, &heap);
+    while (!m_pHolder[no].isLoaded()) {
+        taskSleep(1);
+    }
+    if (use) {
+        m_pHolder[no].use();
+    } else {
+        m_pHolder[no].m_RefNum = cDataHolder::REF_LOCKED;
+    }
+    return pData;
+}
+
+int cDataManager::isLoaded(eObjId id) {
+    int no = getNo(id);
+    if (no >= 0) {
+        return m_pHolder[no].isLoaded();
+    }
+    return 0;
+}
+
+void *cDataManager::seeDataAddress(eObjId id) {
+    int no = getNo(id);
+    if (no >= 0) {
+        return m_pHolder[no].m_pData;
+    }
+    return 0;
+}
+
+void *cDataManager::getDataAddress(eObjId id) {
+    int no = getNo(id);
+    if (no >= 0) {
+        m_pHolder[no].use();
+        return m_pHolder[no].m_pData;
+    }
+    return 0;
+}
+
+void cDataManager::loadSeWait(eObjId id, eObjId seId, u32 flag) {
+    int no = getNo(id);
+    if (no < 0) {
+        return;
+    }
+    if (flag & 1) {
+        switch (seId) {
+        case 0x200:
+            seId = (eObjId)0x227;
+            break;
+        case 0x203:
+            seId = (eObjId)0x22A;
+            break;
+        case 0x204:
+            seId = (eObjId)0x22B;
+            break;
+        case 0x21A:
+            seId = (eObjId)0x22C;
+            break;
+        case 0x21D:
+            seId = (eObjId)0x22E;
+            break;
+        case 0x21E:
+            seId = (eObjId)0x22F;
+            break;
+        case 0x21B:
+            seId = (eObjId)0x22D;
+            break;
+        case 0x225:
+            seId = (eObjId)0x24D;
+            break;
+        case 0x240:
+            seId = (eObjId)0x24A;
+            break;
+        case 0x242:
+            seId = (eObjId)0x243;
+            break;
+        case 0x249:
+            seId = (eObjId)0x24E;
+            break;
+        }
+    }
+    if (Sys.m_RoomNo == 0x504 && (seId == 0x250 || seId == 0x251)) {
+        return;
+    }
+    m_pHolder[no].loadSe(seId);
+    switch (id) {
+    case 0x264:
+        m_pHolder[no].loadSe((eObjId)0x263);
+        break;
+    case 0x278:
+        m_pHolder[no].loadSe((eObjId)0x20F);
+        break;
+    case 0x211:
+        m_pHolder[no].loadSe((eObjId)0x200);
+        m_pHolder[no].loadSe((eObjId)0x203);
+        m_pHolder[no].loadSe((eObjId)0x227);
+        m_pHolder[no].loadSe((eObjId)0x22A);
+        break;
+    }
+    while (!m_pHolder[no].isLoaded()) {
+        taskSleep(1);
+    }
+}
+
+int cDataManager::remove(eObjId id) {
+    int no = getNo(id);
+    if (no < 0) {
+        return 0;
+    }
+    m_pHolder[no].systemInit();
+    return 1;
+}
+
+int cDataManager::setData(eObjId id, void *pData) {
+    if (getNo(id) >= 0) {
+        remove(id);
+    }
+    int no = getFreeNo();
+    if (no < 0) {
+        return 0;
+    }
+    m_pHolder[no].set(id, pData);
+    m_pHolder[no].m_RefNum = cDataHolder::REF_LOCKED;
+    return 1;
+}
+
+void cDataManager::release(eObjId id, bool force) {
+    for (int i = 0; i < m_Num; i++) {
+        if (m_pHolder[i].m_Id == id) {
+            m_pHolder[i].release(force);
+        }
+    }
+}
+
+int cDataManager::getNo(eObjId id) {
+    int i = m_Num;
+    while (i--) {
+        if (m_pHolder[i].isUsed() && m_pHolder[i].m_Id == id) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int cDataManager::getFreeNo() {
+    for (int i = 0; i < m_Num; i++) {
+        if (!m_pHolder[i].isUsed() && !flagTest(m_pHolder[i].m_Flag, cDataHolder::FLAG_SE_RELEASE)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void cDataManager::clear() {
+    int i = m_Num;
+    while (i--) {
+        m_pHolder[i].clear();
+    }
+}
+
+int cDataManager::isUnload(eObjId id) {
+    int i = m_Num;
+    while (i--) {
+        if (m_pHolder[i].m_Id == id && m_pHolder[i].m_State != cDataHolder::STATE_UNLOADED) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void cDataHolder::systemInit() {
+    m_State = STATE_FREE;
+    m_RefNum = 0;
+    m_FileNo = -1;
+    m_pData = 0;
+    m_Flag = 0;
+    m_DvdId = DVD_ID_NONE;
+    m_Id = ID_NONE;
+    m_LinkId[0] = ID_NONE;
+    m_LinkId[1] = ID_NONE;
+    m_LinkId[2] = ID_NONE;
+    m_LinkId[3] = ID_NONE;
+    m_SeNum = 0;
+    for (int i = 0; i < SE_NUM; i++) {
+        m_SeNo[i] = -1;
+    }
+    m_pHeap = 0;
+}
+
+void cDataHolder::use() {
+    if (m_RefNum >= 0) {
+        m_RefNum++;
+    }
+    m_State = STATE_USED;
+}
+
+void cDataHolder::unuse() {
+    if (m_RefNum > 0) {
+        m_RefNum--;
+    }
+    if (m_RefNum == 0) {
+        m_State = STATE_UNUSED;
+    }
+}
+
+bool cDataHolder::isUsed() {
+    if (m_RefNum != 0) {
+        return 1;
+    }
+    if (flagTest(m_Flag, FLAG_SE_RELEASE)) {
+        return 0;
+    }
+    return m_pData != 0;
+}
+
+void cDataHolder::move() {
+    switch (m_State) {
+    case STATE_FREE:
+        break;
+    case STATE_LOADING:
+        isLoaded();
+        break;
+    case STATE_LOADED:
+    case STATE_USED:
+    case STATE_UNUSED:
+        break;
+    case STATE_RELEASE:
+        m_State = STATE_RELEASE_2;
+        break;
+    case STATE_RELEASE_2:
+        m_State = STATE_RELEASE_3;
+        break;
+    case STATE_RELEASE_3:
+        checkUnload();
+        break;
+    case STATE_UNLOADED:
+        break;
+    }
+}
+
+INCLUDE_ASM(load__11cDataHolder6eObjIdP5cHeap);
+
+INCLUDE_ASM(isLoaded__11cDataHolder);
+
+void cDataHolder::release(bool force) {
+    if (force) {
+        m_RefNum = 0;
+    }
+    unuse();
+    if (m_RefNum == 0) {
+        releaseSe();
+        m_State = STATE_RELEASE;
+    } else {
+        m_State = STATE_USED;
+    }
+}
+
+bool cDataHolder::checkUnload() {
+    if (m_RefNum < 0) {
+        return 0;
+    }
+    if (m_RefNum > 0) {
+        return 1;
+    }
+    if (flagTest(m_Flag, FLAG_KEEP)) {
+        return 0;
+    }
+    if (!isSeReleased()) {
+        return 0;
+    }
+    unload();
+    return 1;
+}
+
+void cDataHolder::unload() {
+    m_RefNum = 0;
+    m_Flag = 0;
+    if (m_pData) {
+        cHeap::owner(m_pData)->free(m_pData);
+    }
+    m_pData = 0;
+    m_FileNo = -1;
+    m_DvdId = DVD_ID_NONE;
+    m_SeNum = 0;
+    for (int i = 0; i < SE_NUM; i++) {
+        Snd.SeDataRelease(m_SeNo[i]);
+        m_SeNo[i] = -1;
+    }
+    m_State = STATE_UNLOADED;
+}
+
+void cDataHolder::clear() {
+    if (m_RefNum >= 0) {
+        unload();
+    }
+}
+
+void cDataHolder::set(eObjId id, void *pData) {
+    m_RefNum = 1;
+    m_FileNo = func_003078E0(id);
+    m_pData = pData;
+    m_Id = id;
+    m_State = STATE_LOADED;
+}
+
+void cDataHolder::loadSe(eObjId id) {
+    if (id >= 0x200 && id < 0x2FF) {
+        m_SeNo[m_SeNum] = Snd.SeDataLoad(id);
+        if (m_SeNo[m_SeNum] != -1) {
+            m_SeNum++;
+        }
+    }
+}
+
+bool cDataHolder::isSeLoaded() {
+    for (int i = 0; i < SE_NUM; i++) {
+        if (!Snd.SeDataLoadCk(m_SeNo[i])) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void cDataHolder::releaseSe() {
+    for (int i = 0; i < SE_NUM; i++) {
+        if (m_SeNo[i] >= 0) {
+            m_Flag |= 1 << FLAG_SE_RELEASE;
+            Snd.SeDataRelease(m_SeNo[i]);
+            m_SeNo[i] = -1;
+        }
+    }
+}
+
+bool cDataHolder::isSeReleased() {
+    bool released = true;
+    for (int i = 0; i < SE_NUM; i++) {
+        if (m_SeNo[i] >= 0) {
+            if (Snd.SeDataReleaseCk(m_SeNo[i])) {
+                m_SeNo[i] = -1;
+                m_Flag &= ~(1 << FLAG_SE_RELEASE);
+                released = true;
+            } else if (released) {
+                released = false;
+            }
+        }
+    }
+    return released;
+}
+
+bool cDataHolder::isLinked(u32 id) {
+    for (u32 i = 0; i < LINK_NUM; i++) {
+        if (m_LinkId[i] == id) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+bool cDataHolder::unlink(u32 id) {
+    int free = 0;
+    int found = 0;
+    for (u32 i = 0; i < LINK_NUM; i++) {
+        if (m_LinkId[i] == id) {
+            m_LinkId[i] = ID_NONE;
+            found = 1;
+        } else if (m_LinkId[i] == ID_NONE) {
+            free++;
+        }
+    }
+    if (free == LINK_NUM - 1 && found) {
+        return 1;
+    }
+    return 0;
+}

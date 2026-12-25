@@ -54,6 +54,10 @@ public:
     int SeFadeOut(eSndId id, s16 a);
     int SeEndCk(eSndId id);
     cSeData *GetSeData(int no);
+    int SeDataLoad(eObjId id); /* the sounds of an enemy; returns their number for GetSeData, -1: none */
+    void SeDataRelease(int no);
+    int SeDataLoadCk(int no);    /* 1: they are there, or there are none */
+    int SeDataReleaseCk(int no); /* 1: they are gone */
     void SetBgmTblNo(u32 a, int b);
     void SetBgmDefAttr(u32 a, f32 b);
     void BgmControl();
