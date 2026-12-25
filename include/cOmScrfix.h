@@ -46,7 +46,7 @@ public:
     virtual void Move();
     virtual void setPos(const cVec &);
     virtual void setRot(const cVec &);
-    virtual void vfunc_20();
+    virtual void setBreak();
     virtual void setDamageEffect();
     virtual void setBreakEffect();
     virtual void callDamageSe();

@@ -1,7 +1,6 @@
 # What the objects prove about the shared classes (`cOl00` to `cOl03`, `cOm56`, all compared)
 
-- The corrections of `cGameObj.h` and `cObj.h` are in, `cOmBase.h` stands. The files in `process/parked/objects/` compare as MATCH with them after four changes:
-  in `cOmScrfix.h` `vfunc_20` -> `setBreak`; in the `.cpp` files `(void *)(m_pData[3] + (u32)m_pData)`, `field_0x5a0` -> `m_GameObjFlag`, `eSeBlk_2` -> `SE_BLK_2`.
+- The corrections of `cGameObj.h` and `cObj.h` are in, `cOmBase.h` stands.
 - Flags that are tested with `lwu; dsra N; andi 1` and changed with `ori` / `addiu -9; and`: `bitTest(flag, N)`, `bitOn`, `bitOff` of `bit.h`. `u32 &= ~8` gives `lui; ori` instead, `int &= ~8` loads with `lw`.
   A `bool` function that only returns one: `if (bitTest(f, N)) return true; return false;` (`return bitTest(..) != 0` adds `dsll32; dsra32`). `cOmBase::canCarry`, `setOmData`, `Move`, `setPos`, `setRot`, `setBreak`, `dieCommon` and
   `cGameObj::isClip`, `setSuspend` match in this way.

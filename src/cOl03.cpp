@@ -2,9 +2,9 @@
 #include "cOl03.h"
 #include "cDamageUnit.h"
 #include "cSnd.h"
-#include "include_asm.h"
 
-INCLUDE_ASM(__5cOl03);
+cOl03::cOl03() {
+}
 
 cOl03::~cOl03() {
     if (m_pDamageTake) {
@@ -44,6 +44,6 @@ void cOl03::setBreakEffect() {
 }
 
 void cOl03::callBreakSe() {
-    Snd.SeCall(eSeBlk_2, 0, *this, 0, 0, 0, 0);
-    Snd.SeCall(eSeBlk_2, 2, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_2, 0, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_2, 2, *this, 0, 0, 0, 0);
 }

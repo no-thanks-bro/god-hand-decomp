@@ -10,4 +10,4 @@
 - The size of a box stands in two vectors: `cVec size(1.6f, 1.0f, 1.2f); cVec box(size.x, size.y, size.z);`, then `cVec ofs(0.0f, 0.0f, 0.0f);`.
 - `cScrPiece::setActive` stands behind the constructor in the class: a constructor in the class body cannot inline what comes after it, so the call stays and its text is in `cOl00`, the first file.
 - Address of a part of the data file: `(void *)(m_pData[3] + (u32)m_pData)`; with the pointer first the operands are swapped.
-- The constructors of all `cOmScrfix` classes need `cVec()` (`asm_vec.md`); until then they stay `INCLUDE_ASM(__5cOl00)`.
+- The constructors of `cOl00` to `cOl03` are empty (`cOl00::cOl00() {}`): the array of pieces and the bases do everything.
