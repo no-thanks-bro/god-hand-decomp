@@ -1,0 +1,81 @@
+# `sqrt.s` without a test: evidence for a helper of the original programmers
+
+**State: proposed, not decided, not in `include/`.** A second agent has to try to refute it first (`CLAUDE.md` 4). Samples: `process/leads/asm_sqrt/samples.cpp`, seven functions, 219 instructions, all match.
+
+    inline f32 Sq(f32 x) {
+        f32 r;
+        asm volatile("sqrt.s %0, %1" : "=f"(r) : "f"(x));
+        return r;
+    }
+
+101 places in 67 functions have a `sqrt.s` with no test behind it (list below). A script that looks only at the next four instructions counts one more: 0x33e6b8, where the test of `sqrtf(2.0f)` stands further down.
+
+## 1. The game shows it
+- 4 functions hold **both kinds**, so it is no option and no other compiler for a file. The test stands mostly where the argument comes from a call such as `capVu0LengthSq`, the bare one where a sum of products is written out.
+- The bare instruction is a **wall for the order of the others**: in `MtxGetScaleVec` the three sums and roots stand strictly one after the other, no load of the second sum is above the first root. With an instruction of its own the
+  compiler mixes them (the third column below); with an `asm volatile` it does not.
+- All in main have two `nop` in front (one has a third, from the branch before). They are not a part of the block: the one place in the modules (0x1570 of `r206`), which are compiled without `-g`, has none. They come from the label of a line.
+
+## 2. C++ does not give it (build 1.36, compiled, `-O2 -g`)
+- `sqrtf`, `__builtin_sqrtf`: always the test and the call, also for `x * x`, `x * x + y * y`, `fabsf(x)`, a constant, an argument compared with 0 before, a result converted to `int`.
+- `sqrt`, `__builtin_fsqrt`: calls (with `double`). `sqrtf` declared with `__attribute__((const))`, `__attribute__((pure))`, `throw()`: still the test.
+- The compiler knows no other name for a root: `sqrt`, `sqrtf`, `sqrtl`, `__builtin_sqrt*`, `__builtin_fsqrt`; the ones for this processor (`__builtin_p...`) are for integers.
+- Only `-ffast-math` was found to take the test away. The program names the address of its flag 30 times in its code, each time to read it, and once in the table of the options: so no pragma or attribute was found that could set it for one function.
+- The same samples with each form:
+
+| function | `asm volatile` | `asm` | `sqrtf` with `-ffast-math` |
+| --- | --- | --- | --- |
+| `capVu0Acos` (15) | **match** | 60% | 67% |
+| `MtxGetScaleVec` (40) | **match** | 45% | 40% |
+| 0x2c0cb0 (25) | **match** | 92% | match |
+| 0x2c0c28 (33) | **match** | 97% | 97% |
+| 0x1f8550 (32) | **match** | 88% | 94% |
+| 0x1f8810 (35) | **match** | 72% | 77% |
+| 0x2daf68 (39) | **match** | 97% | 97% |
+
+  The source was fitted with the first form only (about 3 tries for the three shape tests), so the other two columns are a comparison, no proof by themselves.
+
+## 3. The label
+An `asm` does get the label of its line: the front end writes a line for it like for every statement. It is lost when the result goes straight into a fixed register: `return Sq(a);` of a function that is not inline, or `f(Sq(a), b)`.
+With a local (`f32 r = Sq(a);`), an `if` or a member it is there. 12 ways to write the helper make no difference; a macro with `({ })` never has the label.
+So in the game a local or an inline function stands between the root and a call: `f32 y = Sq(1.0f - x * x); return capVu0Atan2(y, x);`.
+
+## 4. Open, for the one who tries to refute it
+- `"=f"(r) : "f"(x)` and `"+f"(x)` give the same in `capVu0Acos` and `MtxGetScaleVec`; 39 places with two different registers speak for the first.
+- Compiled were seven functions of 67; not one of the large ones, and not 0x1570 of `r206`. In 0x2abc30 the loop with the root is right, the rest is not.
+- The name of the function is not known.
+
+## Where
+- `Quaternion_2`: func_0015AF30
+- `cArea`: capVu0Acos__Ff, func_001F8550, func_001F8810
+- `cCamera`: func_001377E8
+- `cCollisionScroll`: func_0012FC20, func_001311A0 (2)
+- `cCollisionSolidManage`: func_00134CB0, func_00135040, func_00134E18
+- `cEm00`: func_0026A838, func_00274D18, func_0026A018, func_0026E258, func_00270338, func_0024A0B0, func_00248738, func_00248058, func_0026F478 (4), func_00253048
+- `cEm63`: func_0027D400
+- `cEmManage`: func_00291010
+- `cEma2`: func_002890A0
+- `cEma5`: func_0028AE18
+- `cEma6`: func_0028CB90
+- `cGameObj`: func_002A87E8 (2)
+- `cIDBase`: func_002ABC30, func_002AC878, func_002AC6E0
+- `cMc`: AddWind__5ClothRC4cVecfT1f
+- `cModel`: func_0014D828
+- `cObjSimple`: func_002B6A40, func_002B79E0 (2)
+- `cOm52`: func_001A70D8 (2)
+- `cOmBase`: calcParabolaVector__7cOmBaseR4cVecRC4cVecT2ff (3)
+- `cOmThrow`: func_001C8930, func_001C86E8, func_001C8288
+- `cOmWeapon`: func_001CA238, func_001CCDE0, func_001CE870 (3), func_001CD1A0 (and 1 with the test), func_001CE068 (2), func_001CD9C0 (2), func_001CBA28
+- `cPlCamera`: func_0013AD90, func_00139FF8 (2)
+- `cSceAtManager`: func_002C0CB0, func_002C0C28
+- `cSnd_2`: func_002D22F0
+- `cSubScr`: drawCircleLine__FPC4cVecT0fUi (2)
+- `esp02`: func_002E2E00 (and 1 with the test)
+- `esp03`: func_002E4280 (4)
+- `esp04`: func_002E7098 (and 1 with the test)
+- `esp37`: func_002F8570 (2)
+- `file_1038e0`: func_001067B8 (and 1 with the test), func_00106BF8 (3), func_00107360 (3), func_00104010 (5)
+- `modules/r206/r206`: func_00001570
+- `mtx_scale`: MtxGetScaleVec__FR4cVecRC7cMatrix (3)
+- `pl00`: func_00123160 (2), func_0010C5A8
+- `setScrollFlagScrollLayer`: func_002DAF68, func_002DB008, func_002DACE8 (3), func_002DAA40 (3)

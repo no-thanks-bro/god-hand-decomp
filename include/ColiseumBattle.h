@@ -36,7 +36,7 @@ public:
     int field_0xb8c;      /* 0xB8C */
     u8 field_0xb90[0x4];  /* 0xB90 */
     int field_0xb94;      /* 0xB94 */
-    f32 field_0xb98;      /* 0xB98 */
+    f32 m_Time;           /* 0xB98 what is left of the time, 30 for a second */
     u8 field_0xb9c[0x10]; /* 0xB9C */
     int field_0xbac;      /* 0xBAC */
     u8 field_0xbb0[0x20]; /* 0xBB0 */
