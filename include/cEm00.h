@@ -24,6 +24,7 @@ class cEm00 : public cEmBase {
 public:
     void offSunglass(bool a);
     void setEm65Separate();
+    void setR302Switch(); /* he goes to the switch of the gates in the room r302 */
     int ckBananaDance();
     bool isClothWind(); /* GUESS: the name; for the kind OBJ_ID_EM11 only: cEm12 blows its cloth up */
 

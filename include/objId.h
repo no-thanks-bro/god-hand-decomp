@@ -142,6 +142,7 @@ enum eObjId {
     OBJ_ID_ITEM_GOLD_500 = 0x3C3,
     OBJ_ID_ITEM_GOLD_200 = 0x3C4,
     OBJ_ID_ITEM_LIFE_3C8 = 0x3C8, /* gives life, or 200 gold when the player has all of it */
+    OBJ_ID_ITEM_LIFE_3D0 = 0x3D0, /* gives all life, or 1000 gold when the player has it */
     OBJ_ID_ITEM_GOLD_1000_3D7 = 0x3D7,
     OBJ_ID_ITEM_GOLD_2000 = 0x3D8,
     OBJ_ID_ITEM_KEY = 0x3D9,      /* cCoreSave::getKeyNum */
@@ -202,6 +203,7 @@ enum eObjId {
 inline bool isIdInRange(int id, int min, int max) { return id >= min && id < max; }
 
 extern const cVec ZeroVec;
+extern const cVec V1111; /* {1, 1, 1, 1} */
 extern const cVec V0101; /* {0, 1, 0}, up */
 extern const cMatrix ZeroMat; /* the unit matrix */
 
