@@ -2,8 +2,6 @@
 
 - How it works and what it never does: the head of the file. Tests: `tools/test_propagate.py`. Log: `python tools/propagate.py --status`; the full list of
   what is held, with reasons: `.lanes/propagate/tools/dk.sh cat build/propagate.json`.
-- **For `land.sh` (its owner decides)**: as the last step before the line `RESULT:`, only when the lane is not `propagate`:
-  `python "$MAIN/tools/propagate.py" --start`. It returns at once; a second run ends at the lock, and the running one looks at its end whether main has moved.
 - It runs from the main folder, with the Python of the PC (standard library only); the part `--inside` runs in the container of `.lanes/propagate`.
 - Held are above all functions without a name and classes without a header. Each new header or name in `config/symbols/` frees some; nothing has to be told to the tool.
 - A file whose last INCLUDE_ASM line it replaces gets `INCLUDE_DATA`: taking that out (data, inline functions) stays work for an agent.
@@ -23,3 +21,6 @@
   a lock with the process number as `land.lock`; a run that finds the lock taken ends, the running one looks at the end whether main has moved.
 - Decided for `land.sh`: after each landing, not from the lane `propagate`, it starts `bash tools/propagate.sh COMMIT` in the main folder, in the background, without output and without waiting; nothing happens
   while that file does not exist. It is a shell script because the host has no python: it takes the lock, makes the lane, calls `tools/dk.sh python3 tools/propagate.py` there and then `tools/land.sh`.
+- **Not switched on yet.** `land.sh` starts `tools/propagate.sh` after each landing as soon as that file exists. It lies ready as `process/leads/propagate.sh`, not run so far: moving it to `tools/` switches the tool on.
+  Before that: watch one more run whose commit has a function with parameters. The first runs took a parameter name from the pattern (`eBgmState size`), which no check sees; since then the name comes from the header, shown by a test only.
+- `esp15::~esp15` (main:0x2efc80) matches alone, but `deadstrip.py` refuses `espStrip` with it (function 16 of the file). It was tried again in several rounds, because every new name anywhere changes the key of all: costs some builds each time.
