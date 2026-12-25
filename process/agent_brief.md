@@ -46,7 +46,7 @@ only the file for the class of difference that `try.py` names.
    compiler that is stuck ("p gets $s2, needs $s0"), what is excluded and the next idea, not "tried everything".
 7. **Names at once.** Five of six functions of main have only an address (`func_001F7D48`). When you understand what a function does, give it its name: class (known from the
    virtual table or from `this`), a verb, the case the neighbours use, and a line in `config/symbols/<unit>.csv`. Never invent a class that the type information does not have without
-   `GUESS`. Not understood: it keeps `func_...`; a wrong name is worse than none. Rename only with the tool. Members, constants, flags and states get a meaningful name when you read
+   `GUESS`. Not understood: it keeps `func_...`; a wrong name is worse than none. Rename only with `tools/rename_func.py`, several names in one run (`--list FILE`, lines `main:0xADDRESS NAME`). Members, constants, flags and states get a meaningful name when you read
    their use (constants as `enum` in the header of the class that owns them; the cases of a `switch` too). One declaration per type, `enum` and global,
    in the header of its owner. No pointer arithmetic with offsets.
    Style: 4 spaces, an opening brace on the same line except at a function.

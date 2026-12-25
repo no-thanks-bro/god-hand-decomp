@@ -2,11 +2,15 @@
 """Renames a function everywhere in one step: the tables of names, src/, include/, docs/ and process/.
 
     tools/dk.sh python3 tools/rename_func.py OLD NEW [--static] [--dry]
+    tools/dk.sh python3 tools/rename_func.py --list FILE [--dry]
     tools/dk.sh python3 tools/rename_func.py --slot CLASS N NEW [--dry]
 
   OLD   main:0xADDR or r001:0xADDR, or its present name as the compiler writes it (func_001F7D48, move__4cFoo)
   NEW   the new name as the compiler writes it: setSpeed__4cFoof, waitEvent__Fi
   --static   a static function of its source file (column `from` of the table, tools/given.py)
+  --list     many names in one run, which takes about as long as one name: each line of FILE is `OLD NEW`, or `OLD NEW static`; empty lines and
+             lines with # are skipped. All lines are checked first; when one is refused, every reason is printed and nothing is written.
+             Two functions may swap their names
   --slot     entry N of the virtual table of CLASS (tools/typeinfo.py CLASS prints it), in the class and in all that are derived from it:
              NEW is the name in CLASS (Move__4cObj), each function gets it with its own class. They stand in config/symbols.csv
   --dry      only say what would change
@@ -18,7 +22,7 @@ What changes in a text, outside of its string literals:
   - the compiler's form (INCLUDE_ASM lines, comments, notes), and the file process/parked/<unit>/<name>.cpp
   - the bare name, when it belongs to this function alone (func_ADDRESS always does)
   - a bare name that others have too: only `Class::name`, and inside of the body of `class Class`. Every other place that has
-    the word is printed with LOOK and stays as it is
+    the word is printed with LOOK and stays as it is. When all functions with that word get the same new one in this run, it changes everywhere
   - a plain function that becomes a method: f(p, x) becomes p->name(x), f(&o, x) becomes o.name(x); its prototype and its
     definition are printed with LOOK, because they have to move into the class
   - a constructor, destructor or operator: only the compiler's form and `Class::Class(`. The name of the class stays as it is everywhere
@@ -27,6 +31,8 @@ Two runs in one checkout wait for each other.
 A method that other classes override: the others keep their name; rename each one, or all of them with --slot.
 Nothing is written when the new name is taken or is not one the compiler makes. Test: tools/test_rename_func.py.
 """
+import collections
+import concurrent.futures
 import csv
 import io
 import os
@@ -42,6 +48,8 @@ FOLDERS = ("src", "include", "docs", "process")
 CODE = (".cpp", ".c", ".h", ".inc")
 STRING = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])\'')
 LOCK = os.path.join(tempfile.gettempdir(), "rename_func.lock")     # every checkout has a container, and so a /tmp, of its own
+MARK = re.compile(r"RENAMED_(\d+)_(FULL|BARE)_")                      # stands for a new name until every old one is replaced
+Job = collections.namedtuple("Job", "image addr old new table static")
 PLACE = r"[\w.\[\]]+(?:->[\w.\[\]]+)*"
 
 
@@ -124,9 +132,12 @@ def in_class(text, cls, change):
     return text[:m.end()] + change(text[m.end():end]) + text[end:] if end else text
 
 
-def rewrite(text, code, old, new, alone, look):
-    """A text with the new name. alone: the bare old name belongs to this function only."""
+def rewrite(text, code, old, new, alone, look, marks=None):
+    """A text with the new name. alone: the bare old name belongs to this function only.
+    marks: (for the compiler's form, for the bare name) what is written in place of the new name"""
     (oc, ob), (nc, nb) = bare(old), bare(new)
+    same, called = ob == nb, special(new)
+    new, nb = marks or (new, nb)
     made = given.MADE_UP.match(old)
     if made:                                    # alone in INCLUDE_ASM, elsewhere with its arguments behind it
         ob = "func_" + made[1]
@@ -138,7 +149,7 @@ def rewrite(text, code, old, new, alone, look):
     if alone:
         shown = nb if code or not nc or oc else nc + "::" + nb
         if code and nc and not oc:
-            if special(new):                    # no call can be written in its place
+            if called:                          # no call can be written in its place
                 for m in re.finditer(r"(?<![\w$])%s(?=\s*\()" % re.escape(ob), text):
                     look(text, m.start(), "a constructor, destructor or operator is not called by a name")
             else:
@@ -151,24 +162,29 @@ def rewrite(text, code, old, new, alone, look):
         if code and not special(old):
             text = in_class(text, oc, lambda t: outside(t, lambda x: word.sub(lambda m: nb, x)))
     if special(old):
-        if code and ob != nb:
+        if code and not same:
             for m in re.finditer(r"(?<![\w$~])%s(?=\s*\()" % re.escape(ob), text):
                 look(text, m.start(), "perhaps a declaration or a use of it")
-    elif ob != nb and code:
+    elif code and not same:
         for m in word.finditer(text):
             look(text, m.start(), "the word belongs to other functions too")
     return text
 
 
-def table_for(image, addr):
-    """The table of the source file that the function is in."""
-    if image == "main":
+def tables_for(places):
+    """{(image, address): the table of the source file that the function is in}"""
+    out, main = {}, {}
+    if any(image == "main" for image, _ in places):
         import units
-        unit = next((u["unit"] for u in units.load() if any(f.addr == addr for f in u["funcs"])), "")
-        return given.table_of("src/%s.cpp" % unit) if unit else given.COMMON
-    import modunits
-    unit = modunits.unit_of(image, addr)
-    return given.table_of("src/modules/%s.cpp" % unit) if unit else given.COMMON
+        main = {f.addr: u["unit"] for u in units.load() for f in u["funcs"]}
+    for image, addr in places:
+        if image == "main":
+            unit, form = main.get(addr, ""), "src/%s.cpp"
+        else:
+            import modunits
+            unit, form = modunits.unit_of(image, addr), "src/modules/%s.cpp"
+        out[image, addr] = given.table_of(form % unit) if unit else given.COMMON
+    return out
 
 
 def files(root):
@@ -184,48 +200,98 @@ def get(root, path):
         return f.read()
 
 
-def plan(root, image, addr, old, new, table, static, taken):
-    """-> {path: new text}, [(old path, new path)], [what a person has to look at]; ValueError when it cannot be done.
-    taken: {name as the compiler writes it: address} of the image."""
-    if not given.NAME.match(new) or given.MADE_UP.match(new):
-        raise ValueError("%s is no name for a function" % new)
-    if "__" in new.strip("_") and not dm.parse(new):
-        raise ValueError("%s is not a name as the compiler writes it" % new)
-    if taken.get(new, addr) != addr and not static:
-        raise ValueError("%s is the name of %s:0x%x" % (new, image, taken[new]))
+def at_once(do, things):
+    """[do(x)]: the folder is shared with the host, where a file costs 10 ms, but many can be on their way together."""
+    with concurrent.futures.ThreadPoolExecutor(16) as pool:
+        return list(pool.map(do, things))
+
+
+def refused(jobs, taken, mine):
+    """[why a job cannot be done]. taken: {image: {name as the compiler writes it: address}}; mine: {(image, address): given.Given}"""
+    out, places, names = [], collections.Counter((j.image, j.addr) for j in jobs), {}
+    out += ["%s:0x%x stands there %d times" % (*p, n) for p, n in places.items() if n > 1]
+    for j in jobs:
+        row, has = mine.get((j.image, j.addr)), taken[j.image].get(j.new, j.addr)
+        if not given.NAME.match(j.new) or given.MADE_UP.match(j.new):
+            out.append("%s is no name for a function" % j.new)
+        elif "__" in j.new.strip("_") and not dm.parse(j.new):
+            out.append("%s is not a name as the compiler writes it" % j.new)
+        elif has != j.addr and not j.static and (j.image, has) not in places:
+            out.append("%s is the name of %s:0x%x" % (j.new, j.image, has))
+        if row and row.how in given.OF_THE_GAME:
+            out.append("%s is a name of the game (%s, %s)" % (row.name, row.where, row.how))
+        first = names.setdefault((j.image, j.new), j)
+        if first.addr != j.addr and not (first.static and j.static):
+            out.append("%s is the new name of 0x%x and of 0x%x" % (j.new, first.addr, j.addr))
+    return out
+
+
+def new_tables(root, jobs, mine):
+    """{path of a table: its new text}"""
+    out, todo = {}, {}
+    for j in jobs:
+        row = mine.get((j.image, j.addr))
+        todo.setdefault(row.where.rsplit(":", 1)[0] if row else j.table, []).append(j)
+    for table, js in todo.items():
+        have = list(csv.reader(io.StringIO(get(root, table)))) if os.path.exists(os.path.join(root, table)) else [given.HEAD]
+        gone = {(j.image, j.addr) for j in js}
+        body = [(r + [""])[:4] for r in have[1:] if r and (r[0], int(r[1], 16)) not in gone]
+        body += [[j.image, "0x%x" % j.addr, j.new, "static" if j.static else "ours"] for j in js]
+        body.sort(key=lambda r: (r[0] != "main", r[0], int(r[1], 16)))
+        out[table] = "".join(",".join(r) + "\n" for r in [given.HEAD] + body)
+    return out
+
+
+def plan(root, jobs, taken):
+    """-> {path: new text}, [(old path, new path)], [what a person has to look at]; ValueError, a reason in each line, when one job
+    cannot be done. taken: {image: {name as the compiler writes it: address}}
+
+    Every old name becomes a mark first, and the marks become the new names at the end: so no job sees what another one wrote."""
     rows, bad = given.read(root)
     given.stop(bad)
-    mine = [g for g in rows if (g.image, g.addr) == (image, addr)]
-    if mine and mine[0].how in given.OF_THE_GAME:
-        raise ValueError("%s is a name of the game (%s, %s)" % (mine[0].name, mine[0].where, mine[0].how))
-    out, look, moves = {}, [], []
-    table = mine[0].where.rsplit(":", 1)[0] if mine else table
-    have = list(csv.reader(io.StringIO(get(root, table)))) if os.path.exists(os.path.join(root, table)) else [given.HEAD]
-    body = [(r + [""])[:4] for r in have[1:] if r and (r[0], int(r[1], 16)) != (image, addr)]
-    body.append([image, "0x%x" % addr, new, "static" if static else "ours"])
-    body.sort(key=lambda r: (r[0] != "main", r[0], int(r[1], 16)))
-    out[table] = "".join(",".join(r) + "\n" for r in [given.HEAD] + body)
-    made = given.MADE_UP.match(old)
-    ob = "func_" + made[1] if made else bare(old)[1]
-    alone = bool(made) or not special(old) and not any(bare(n)[1] == ob for n, a in taken.items() if a != addr)
-    for path in files(root):
-        t, name = get(root, path), os.path.splitext(os.path.basename(path))
+    mine = {(g.image, g.addr): g for g in rows}
+    bad = refused(jobs, taken, mine)
+    if bad:
+        raise ValueError("\n".join(dict.fromkeys(bad)))
+    out, look, moves, work = new_tables(root, jobs, mine), [], {}, []
+    users, news = {}, {(j.image, j.addr): j for j in jobs}
+    for image in {j.image for j in jobs}:
+        for n, a in taken[image].items():
+            users.setdefault((image, bare(n)[1]), set()).add(a)
+    for i, j in enumerate(jobs):
+        made = given.MADE_UP.match(j.old)
+        (oc, ob), (nc, nb) = bare(j.old), bare(j.new)
+        ob = "func_" + made[1] if made else ob
 
-        def seen(text, at, why, path=path):
-            line = text[text.rfind("\n", 0, at) + 1:].split("\n")[0].strip()[:100]
-            look.append("%s:%d: %s: %s" % (path, text.count("\n", 0, at) + 1, why, line))
-        if ob in t and path.endswith(".csv"):               # a table has the compiler's names only
-            t = re.sub(r"(?<![\w$.])%s(?![\w$])" % re.escape(old), lambda m: new, t)
-        elif ob in t:
-            t = rewrite(t, path.endswith(CODE), old, new, alone, seen)
-        if t != get(root, path):
-            out[path] = t
-        if path.startswith("process/parked/") and (name[0] == old or name[0] == ob and alone):
-            to = "%s/%s%s" % (os.path.dirname(path), bare(new)[1] if name[0] == ob and not special(new) else new, name[1])
-            if to != path and os.path.exists(os.path.join(root, to)):
-                raise ValueError("%s exists already" % to)
-            moves.append((path, to))
-    return out, moves, look
+        def with_it(a, j=j, oc=oc, nc=nc, nb=nb):           # another function with the same word that gets the same new one
+            k = news.get((j.image, a))
+            return a == j.addr or k and oc == nc and not special(k.old) and bare(k.old)[0] == bare(k.new)[0] and bare(k.new)[1] == nb
+        alone = bool(made) or not special(j.old) and all(with_it(a) for a in users.get((j.image, ob), ()))
+        work.append((j, ob, alone, ("RENAMED_%d_FULL_" % i, "RENAMED_%d_BARE_" % i)))
+
+    def real(text):
+        return MARK.sub(lambda m: jobs[int(m[1])].new if m[2] == "FULL" else bare(jobs[int(m[1])].new)[1], text)
+    paths = list(files(root))
+    for path, was in zip(paths, at_once(lambda p: get(root, p), paths)):
+        t, name = was, os.path.splitext(os.path.basename(path))
+        for j, ob, alone, marks in work:
+            def seen(text, at, why, path=path):
+                line = text[text.rfind("\n", 0, at) + 1:].split("\n")[0].strip()
+                look.append("%s:%d: %s: %s" % (path, text.count("\n", 0, at) + 1, why, real(line)[:100]))
+            if ob in t and path.endswith(".csv"):           # a table has the compiler's names only
+                t = re.sub(r"(?<![\w$.])%s(?![\w$])" % re.escape(j.old), marks[0], t)
+            elif ob in t:
+                t = rewrite(t, path.endswith(CODE), j.old, j.new, alone, seen, marks)
+            if path.startswith("process/parked/") and (name[0] == j.old or name[0] == ob and alone):
+                moves[path] = "%s/%s%s" % (os.path.dirname(path), bare(j.new)[1] if name[0] == ob and not special(j.new) else j.new, name[1])
+        if t != was and real(t) != was:
+            out[path] = real(t)
+    moves = {a: b for a, b in moves.items() if a != b}
+    ends = collections.Counter(moves.values())
+    bad = ["%s exists already" % b for b in ends if ends[b] > 1 or b not in moves and os.path.exists(os.path.join(root, b))]
+    if bad:
+        raise ValueError("\n".join(bad))
+    return out, list(moves.items()), list(dict.fromkeys(look))
 
 
 def of_slot(cols, up_of, cls, k, new, codes):
@@ -256,33 +322,77 @@ def of_slot(cols, up_of, cls, k, new, codes):
 def slot(cls, k, new, dry):
     import image as im
     import typeinfo as ti
-    img, bases = im.load("main"), ti.scan().bases
+    bases = ti.scan().bases
     try:
         todo = of_slot(ti.columns(), lambda c: ti.chain(c, bases), cls, k, new, ti.codes())
     except ValueError as e:
         sys.exit("rename_func.py: %s" % e)
-    had = dict(given.names("main"))
-    taken = {s.name: s.addr for s in img.symbols if s.name}
-    taken.update({n: a for a, n in had.items()})
-    rows = {g.addr: g for g in given.read()[0] if g.image == "main"}
-    keep = [v for v, _ in todo if img.func(v).named or v in rows and rows[v].how in given.OF_THE_GAME]
+    img = im.load("main")
+    keep = [img.func(v).name for v, _ in todo if img.func(v).named]
     if keep:
-        sys.exit("rename_func.py: this entry has a name of the game: %s" % ", ".join(had.get(v) or img.func(v).name for v in keep))
-    clash = ["%s is the name of 0x%x" % (n, taken[n]) for v, n in todo if taken.get(n, v) != v]
-    if clash:
-        sys.exit("rename_func.py: " + "\nrename_func.py: ".join(clash))
-    paths, looks = set(), []
-    for v, name in todo:
-        old = had.get(v, "func_%08X" % v)
-        out, moves, look = plan(im.ROOT, "main", v, old, name, given.COMMON, False, taken)
-        if not dry:
-            write(im.ROOT, out, moves)
-        taken.pop(old, None)
-        taken[name] = v
-        paths |= set(out)
-        looks += ["  LOOK " + x for x in look]
-        print("main:0x%x %s -> %s%s" % (v, old, name, " (nothing written)" if dry else ""))
-    print("\n".join(["%d functions" % len(todo)] + ["  " + p for p in sorted(paths)] + looks))
+        sys.exit("rename_func.py: this entry has a name of the game: %s" % ", ".join(keep))
+    return run([("main", v, name, False) for v, name in todo], dry, given.COMMON)
+
+
+def place(old, rows):
+    """main:0xADDR or a present name -> (image, address); ValueError when there is no such function without a name of the game."""
+    import image as im
+    m, made = re.fullmatch(r"(\w+):(0x[0-9A-Fa-f]+)", old), given.MADE_UP.match(old)
+    places = [(m[1], int(m[2], 16))] if m else [("main", int(made[1], 16))] if made else [(g.image, g.addr) for g in rows if g.name == old]
+    if len(places) != 1:
+        raise ValueError("%s is the given name of %d functions; write IMAGE:0xADDRESS" % (old, len(places)))
+    image, addr = places[0]
+    if image not in im.names():
+        raise ValueError("there is no image %s" % image)
+    f = im.load(image).func(addr)
+    if not f or f.addr != addr or f.named:
+        raise ValueError("%s is a name of the game (its symbol table)" % f.name if f and f.named else "no function starts at %s:0x%x" % (image, addr))
+    return image, addr
+
+
+def wanted(lines):
+    """[(old, new, static)] of the lines of a list; ValueError for a line of another form."""
+    out, bad = [], []
+    for n, line in enumerate(lines, 1):
+        x = line.split("#")[0].split()
+        if len(x) == 2 or len(x) == 3 and x[2] == "static":
+            out.append((x[0], x[1], len(x) == 3))
+        elif x:
+            bad.append("line %d is not `OLD NEW` or `OLD NEW static`: %s" % (n, line.strip()))
+    if bad or not out:
+        raise ValueError("\n".join(bad) or "the list is empty")
+    return out
+
+
+def find(asked):
+    """[(old, new, static)] -> [(image, address, new, static)]; ValueError with every reason."""
+    rows, out, bad = given.read()[0], [], []
+    for old, new, static in asked:
+        try:
+            out.append((*place(old, rows), new, static))
+        except ValueError as e:
+            bad.append(str(e))
+    if bad:
+        raise ValueError("\n".join(bad))
+    return out
+
+
+def run(todo, dry, table=None):
+    """Renames [(image, address, new, static)] and prints what changed. table: for all of them, else that of each function's file"""
+    import image as im
+    taken = {}
+    for image in {x[0] for x in todo}:
+        taken[image] = {s.name: s.addr for s in im.load(image).symbols if s.name}
+        taken[image].update({n: a for a, n in given.names(image).items()})
+    tables = {} if table else tables_for([x[:2] for x in todo])
+    jobs = [Job(i, a, given.names(i).get(a, "func_%08X" % a), new, table or tables[i, a], static) for i, a, new, static in todo]
+    out, moves, look = plan(im.ROOT, jobs, taken)
+    if not dry:
+        write(im.ROOT, out, moves)
+    for j in jobs:
+        print("%s:0x%x %s -> %s%s" % (j.image, j.addr, j.old, j.new, " (nothing written)" if dry else ""))
+    print("\n".join(["%d functions" % len(jobs)] * (len(jobs) > 1) + ["  " + p for p in sorted(out)] + ["  %s -> %s" % x for x in moves] +
+                    ["  LOOK " + x for x in look]))
     return 0
 
 
@@ -296,50 +406,34 @@ def one_at_a_time(path=LOCK):
 
 
 def write(root, out, moves):
-    for path, t in out.items():
-        p = os.path.join(root, path)
+    def one(item):
+        p = os.path.join(root, item[0])
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8", newline="") as f:
-            f.write(t)
+            f.write(item[1])
+    at_once(one, out.items())
+    for a, _ in moves:                                      # two files can swap their names
+        os.replace(os.path.join(root, a), os.path.join(root, a + ".moved"))
     for a, b in moves:
-        os.replace(os.path.join(root, a), os.path.join(root, b))
+        os.replace(os.path.join(root, a + ".moved"), os.path.join(root, b))
 
 
 def main(args):
     held = one_at_a_time()                                  # noqa: F841 (before the first table is read, until the end)
     dry, static = "--dry" in args, "--static" in args
     args = [a for a in args if a not in ("--dry", "--static")]
-    if args[:1] == ["--slot"] and len(args) == 4 and args[2].isdigit() and not static:
-        return slot(args[1], int(args[2]), args[3], dry)
-    if len(args) != 2 or args[0].startswith("-"):
-        print(__doc__)
-        return 0 if args[:1] in (["-h"], ["--help"]) else 2
-    import image as im
-    old, new = args
-    m, made = re.fullmatch(r"(\w+):(0x[0-9A-Fa-f]+)", old), given.MADE_UP.match(old)
-    places = [(m[1], int(m[2], 16))] if m else [("main", int(made[1], 16))] if made else \
-        [(g.image, g.addr) for g in given.read()[0] if g.name == old]
-    if len(places) != 1:
-        sys.exit("rename_func.py: %s is the given name of %d functions; write IMAGE:0xADDRESS" % (old, len(places)))
-    image, addr = places[0]
-    if image not in im.names():
-        sys.exit("rename_func.py: there is no image %s" % image)
-    img = im.load(image)
-    f = img.func(addr)
-    if not f or f.named:
-        sys.exit("rename_func.py: " + ("%s is a name of the game (its symbol table)" % f.name if f else "no function starts at %s:0x%x" % (image, addr)))
-    taken = {s.name: s.addr for s in img.symbols if s.name}
-    taken.update({n: a for a, n in given.names(image).items()})
-    old = given.names(image).get(addr, "func_%08X" % addr)
     try:
-        out, moves, look = plan(im.ROOT, image, addr, old, new, table_for(image, addr), static, taken)
+        if args[:1] == ["--slot"] and len(args) == 4 and args[2].isdigit() and not static:
+            return slot(args[1], int(args[2]), args[3], dry)
+        if args[:1] == ["--list"] and len(args) == 2 and not static:
+            with open(args[1], encoding="utf-8") as f:
+                return run(find(wanted(f)), dry)
+        if len(args) == 2 and not args[0].startswith("-"):
+            return run(find([(*args, static)]), dry)
     except ValueError as e:
-        sys.exit("rename_func.py: %s" % e)
-    if not dry:
-        write(im.ROOT, out, moves)
-    print("%s:0x%x %s -> %s%s" % (image, addr, old, new, " (nothing written)" if dry else ""))
-    print("\n".join(["  " + p for p in sorted(out)] + ["  %s -> %s" % x for x in moves] + ["  LOOK " + x for x in look]))
-    return 0
+        sys.exit("\n".join("rename_func.py: " + x for x in str(e).split("\n")))
+    print(__doc__)
+    return 0 if args[:1] in (["-h"], ["--help"]) else 2
 
 
 if __name__ == "__main__":
