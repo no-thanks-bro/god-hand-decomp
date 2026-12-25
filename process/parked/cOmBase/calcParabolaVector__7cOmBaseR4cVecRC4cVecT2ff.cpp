@@ -1,4 +1,5 @@
-/* 40%: `sqrt.s` with `nop; nop` in front (padding, process/leads/compiler.md), without a call of sqrtf behind it.
+/* 40%: the game has only `sqrt.s`; ours has a call of sqrtf behind it for a negative number, so everything else is in other registers.
+   Find the form of the square root first; then compare the rest again.
    cVec needs operator*(f32), see checkDamage__7cOmBaseP11cDamageTake.cpp. */
 #include "cOmBase.h"
 
