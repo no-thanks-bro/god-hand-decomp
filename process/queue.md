@@ -36,12 +36,11 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 94 files of main (267,844 bytes) have no function with vector code. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part. **Header first, landed at once**: finished rooms wait for several of them.
 
 **Part S1c:** `cRoomSave`: `initEm` (84.7%), `loadWait` (95.5%), parked, not tried with `-g`. `cEmWrap` (0x295978, 2,268; `process/leads/cEmWrap.md`; its headers are there but `cEma2`).
-**Part S2b: (lane 6)** `cDvd` (0x200ab0, 4,052 bytes), `cIDManager` (0x2acc70, 1,472); `process/leads/cDvd.md`. Then `cDir::init` (`process/parked/fileLoad/`, 80%) and part S4's `texture`.
 **Part S3b:** `cOtTag` (0x1f6ed8, 3,644; `process/leads/cOtTag.md`), then `cE3` (`process/parked/cE3/`, all 9 match with stand-ins), `cDataManager::load`, `move` (parked, 96% and 89%).
-**Part S4:** `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
+**Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
 **Part S5:** (lane 10) `cMovie` (0x2b48a0, 4,904), `cBgm` (0x2cc500, 4,296).
 **Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
-**Part S7b:** `cIDParam` (0x308f18, 4,856), `dbClass` (0x2d9bc0, 804), 0x30e660 of `bg_mode` (1,688, reads a picture back; `process/leads/bg_mode.md`), `classFADE::move` (`process/leads/classFADE.md`).
+**Part S7b: (lane 6)** `cIDParam` (0x308f18, 4,856), `dbClass` (0x2d9bc0, 804), 0x30e660 of `bg_mode` (1,688, reads a picture back; `process/leads/bg_mode.md`), `classFADE::move` (`process/leads/classFADE.md`).
 **Part S8:** the sub screens `cSubScrBonus`, `cSubScrShopEntrance`, `cSubScrOption`, `cSubScrOptionT`, `cSubScrGodReel` (12,268 together, model `src/cSubScrBase.cpp`).
 **Part S9:** the slot machine, `slot_reel` (0x1e7118, 3,268) and `slot_id` (0x1e7e18, 4,772).
 **Part S10:** `cGame` (0x2a4f30, 9,176). **Part S11:** `ColiseumEmSelect` (0x1f3580, 9,364). **Part S12:** `cScrSpriteDraw` (0x2c53a8, 10,484).
