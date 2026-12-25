@@ -33,7 +33,39 @@ void MtxInitTransVec(cMatrix &mtx, const cVec &trans) {
     mtx.m[3][3] = 1.0f;
 }
 
-INCLUDE_ASM(MtxInitRotVec__FR7cMatrixRC4cVecUc);
+void MtxInitRotVec(cMatrix &mtx, const cVec &rot, u8 order) {
+    mtx.setUnit();
+    switch (order) {
+    case 0:
+        sceVu0RotMatrixX(mtx.m, mtx.m, rot.x);
+        sceVu0RotMatrixY(mtx.m, mtx.m, rot.y);
+        sceVu0RotMatrixZ(mtx.m, mtx.m, rot.z);
+        break;
+    case 1:
+        sceVu0RotMatrixX(mtx.m, mtx.m, rot.x);
+        sceVu0RotMatrixZ(mtx.m, mtx.m, rot.z);
+        sceVu0RotMatrixY(mtx.m, mtx.m, rot.y);
+        break;
+    case 2:
+        sceVu0RotMatrixY(mtx.m, mtx.m, rot.y);
+        sceVu0RotMatrixX(mtx.m, mtx.m, rot.x);
+        sceVu0RotMatrixZ(mtx.m, mtx.m, rot.z);
+        break;
+    case 3:
+        sceVu0RotMatrixY(mtx.m, mtx.m, rot.y);
+        sceVu0RotMatrixZ(mtx.m, mtx.m, rot.z);
+        sceVu0RotMatrixX(mtx.m, mtx.m, rot.x);
+        break;
+    case 4:
+        sceVu0RotMatrixZ(mtx.m, mtx.m, rot.z);
+        sceVu0RotMatrixX(mtx.m, mtx.m, rot.x);
+        sceVu0RotMatrixY(mtx.m, mtx.m, rot.y);
+        break;
+    case 5:
+        sceVu0RotMatrix(mtx.m, mtx.m, rot);
+        break;
+    }
+}
 
 void MtxInitRotQuaternion(cMatrix &mtx, const Quaternion &rot) {
     f32 xx = rot.x * rot.x * 2.0f;

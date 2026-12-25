@@ -61,11 +61,11 @@ inline void vu0UnitMatrix(f32 (*d)[4]) {
         "vmr32.xyzw $vf5, $vf4\n"
         "vmr32.xyzw $vf6, $vf5\n"
         "vmr32.xyzw $vf7, $vf6\n"
-        "sqc2 $vf4, 48(%0)\n"
-        "sqc2 $vf5, 32(%0)\n"
-        "sqc2 $vf6, 16(%0)\n"
-        "sqc2 $vf7, 0(%0)"
-        :
+        "sqc2 $vf4, 48(%1)\n"
+        "sqc2 $vf5, 32(%1)\n"
+        "sqc2 $vf6, 16(%1)\n"
+        "sqc2 $vf7, 0(%1)"
+        : "=m"(*(f32(*)[4][4])d)
         : "r"(d));
 }
 
