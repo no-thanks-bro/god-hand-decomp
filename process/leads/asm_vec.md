@@ -37,6 +37,24 @@ product of two matrices (9 places: 0x133bc8, ...). The functions `capVu0...` fro
 - There is no place of `a + b` or `a * s` that writes to a new vector: it is a copy, then `+=` or `*=`.
 - x, y, z copied with `lwc1` / `swc1` and w = 1.0f: `cVec b(a.x, a.y, a.z)`. Tested on `cOl00` and `cOl01` against a copy constructor of that form: the same code.
 - A constructor with `sqc2 $vf0` at offsets of the object: members of type `cVec`.
-- **`operator-` and `volatile`**: the result of `a - b` is set to {0, 0, 0, 1} directly in front of the two `lqc2`, behind the addresses of all operands, in the 30 most common forms of the block (0x135348, 0x2ec398, 0x1c3fc0, `setPad` 0x31b560).
-  `vu0InitVector` with `volatile` gives it in front of the addresses. Without `volatile` in this one helper `setPad` matches with the present `operator-` and no other change; `cCamera`, `cDamageUnit`, `cOmScrfix`, `cRoomSave`, r104, r401, r703, r806 stay equal,
-  but `__7cOmBase` and the constructors of `cOl00` to `cOl03` need it (members set one after the other). With `volatile` one other form matches `setPad` (`process/parked/pad/setPad.cpp`): a constructor of two vectors, its temporary copied through a reference. To decide: a form of the helper that gives both, or a second one for `operator-`.
+
+## The form of `a - b` (proposal, not live: `asm_vec/sub/vec.patch`)
+
+**The vector instructions stand in the body of `operator-` itself, not in a function that it calls**: `cVec r; asm("lqc2 a; lqc2 b; vsub.xyz; sqc2" : "=m"(r.v) : "r"(v), "r"(o.v)); return r;`. The block, its operands and `volatile` stay as decided.
+Why: a called helper gets its own copies of the two addresses, made after the constructor of `r`; in the operator itself they are its parameters, which exist before.
+
+- All 489 places are explained by two forms, `operator-` (459) and `-=` (30, result = first operand):
+  422 are {0, 0, 0, 1} directly in front of the block; 19 have only a reload in between (a value from the stack, or a stack address made again, in large functions);
+  18 looked like "straight into a member", but are the same temporary under another address (`0x20($s1)` with `$s1 = $sp + 0x20`, set to {0, 0, 0, 1} as `0x40($sp)` just before). So no third function exists.
+- Compiled: `setPad` matches (361 of 361, the only one that tells the two forms apart), the ones in `asm_vec/sub/samples.cpp` match with both forms. All 1,040 functions of `src/` that match today still match.
+- 21 places have the address of a vector on the stack taken in front of the {0, 0, 0, 1}, as the patch gives it. 8 have it behind (0x12fc20, 0x130700, 0x2f12b8, 0x2f8570), as the present form gives it: all in functions of 294 to 696 instructions
+  that also keep other values on the stack, so read as reloads. **That is inferred, none of the 19 places with a reload was compiled.** The first of these functions that is written should be compared with both forms.
+- Weak point: a single compiled function, `setPad`, decides between the two forms.
+- Member or free function `operator-(const cVec &a, const cVec &b)`: the same code in all of them, not decided; the patch keeps the member.
+- Excluded for `operator-` (`setPad` or several others get worse or stay as they are): `return cVec(*this, o)` (a constructor of two vectors), `return cVec().sub(*this, o)`, `cVec r; return r.sub(...)`, `sub(r, a, b)` with a reference or `f32 *`,
+  the same as a free function; a helper with `f32 *`, arrays, `const cVec &`, `const void *`, `u32`, `const` or `register` parameters, or with both addresses in locals.
+- `operator*`: only `return cVec(*this) *= s` gives `GetDistCalcPointSegment`, 0x2f6bb8 and `R0_break__5cOm01`; a named local, with the helper or with the instructions in the operator, does not.
+- `operator+`: `return cVec(*this) += o` and a named local gave the same score everywhere. The patch takes the first because `*` has it: by analogy, not proven.
+- The other blocks written directly in their members instead of helpers: also the same code everywhere. So helpers or not is open for them; the patch leaves them.
+- `tools/check_rules.py` refuses the patch: it knows assembly only in named functions of `include/vu0*.h`, and does not read `operator-` as a function name. The main session has to allow it for `include/vec.h`.
+- Not matched yet, with the same score in both forms: `calcParabolaVector__7cOmBase...` 96%, 0x1c20d8 62%, 0x2bb488 and 0x2bcd58 57%, `AddWind__5Cloth...` 54%.
