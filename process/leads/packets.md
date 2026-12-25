@@ -16,7 +16,7 @@ Not tried yet: a head like that of `espStrip` below.
 - Tag `0x8172 << 45`: strip of triangles, IIP, TME, ABE, PRE, nreg 1. `0x8000 << 45`: no PRE, nreg 1.
 - A loop over the points: `QUAD &quad = p->quad[i];`. A pointer that is counted up gives other registers.
 - ZBUF with `0x3A` in bits 24 on = `SCE_GS_PSMZ16S`; the effects have `0x0A` there.
-- Next small ones, not begun: 0x1509a0 (`texture`, 260 bytes, a loop of 0x280 transfers), 0x15e510, 0x15e708, 0x15e8b8 (`Quaternion_2`), 0x154da0 (`IK`). `Gp_draw_line` (0x15b138) returns its packet, also NULL; `gp.h` has `void` for this family where it is declared: check the others.
+- Next small ones, not begun: 0x1509a0 (`texture`, 260 bytes, a loop of 0x280 passes), 0x15e510, 0x15e708, 0x15e8b8 (`Quaternion_2`), 0x154da0 (`IK`). `Gp_draw_line` (0x15b138) returns its packet, also NULL; `gp.h` has `void` for this family where it is declared: check the others.
 
 ## The strip of `espStrip` (0x2edf70, 0x2ec398; filled in by the `setup` of `esp31`, `esp32`): read, not written
 
@@ -27,4 +27,4 @@ Not tried yet: a head like that of `espStrip` below.
 - 0x2ff748 puts it into the list, by `m_Flag` and 0x101.
 - `esp31`, `esp32` `setup` set in both packets of `m_pPacket`: RGBAQ (0x80, 0x80, 0x80, 0x80, 1.0f) at 0x60, then s and t of each point (`m_Flag` 0x10000000 turns s, 0x08000000 t), member by member through `m_pPacket[0]` and `[1]`.
   So `espStrip::m_pPacket` should be a pointer to such a struct, not `void *`.
-- `esp19` has no packet: 0x2f1758 reads the depth buffer back (`sceGsSetDefStoreImage`) and tests seven places around the light; its `Trans` (0x2f1750) is empty.
+- `esp19` has no packet: 0x2f1758 reads the depth buffer back (`sceGsSetDefStoreImage`) and compares a few places around the light; its `Trans` (0x2f1750) is empty.
