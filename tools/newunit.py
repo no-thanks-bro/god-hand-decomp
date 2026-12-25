@@ -9,6 +9,9 @@ other. The inline functions and virtual tables of the file have no lines: they c
 that makes the compiler write them is there. They are listed at the end of the output. A file without ordinary functions gets
 INCLUDE_DATA.
 
+In main a type function (__tf4cFoo) has a line too. It goes when the first virtual function of the class that is not inline is
+written: from then on the compiler writes the type function, and with it all inline functions of the class.
+
 A function without a name (it was static) is called func_ and its address, in a module the one in the first module that has the file;
 for the other modules the order counts.
 """

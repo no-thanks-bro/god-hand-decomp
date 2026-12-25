@@ -55,7 +55,7 @@ INLINE = ('inl__3Foo', [JR, NOP, 0x24020007], '.weak')                          
 KEEP2 = ('keep2__Fv', ['jal helper__Fv', NOP, JR, 0x24020008], '.globl')
 SOURCE = [KEEP1, DEAD_ODD, LONELY, DEAD_EVEN, HELPER, TABLED, INLINE, KEEP2]
 DATA = ['.data', '.globl table', '.type table, @object', 'table: .word tabled__Fv, helper__Fv', '.size table, 8',
-        '.section .rodata', 'text: .word 0x64616564', '.text']
+        '.section .rodata', 'text: .word 0x64616564', '.text', '.comm shared, 8, 8']
 
 # the game: (address, name, words) and the leftovers; {R} = a field of the linker
 GAME = [(0x00, 'keep1__Fv', [0x0C000000 | (BASE + 0x28) >> 2, NOP, 0x0C000000 | 0x200000 >> 2, NOP, JR, NOP]),
@@ -174,6 +174,8 @@ def main():
     check('a table points to the new places', at == [0x30, 0x28], at)
     inl = [s for s in e.syms if e.sym_name(s) == 'inl__3Foo']
     check("a later copy of an inline function: the name of the first file's one", len(inl) == 1 and inl[0][5] == 0 and inl[0][3] >> 4 == D.GLOBAL, inl)
+    shared = [s for s in e.syms if e.sym_name(s) == 'shared']
+    check('a variable without a file: only its name', len(shared) == 1 and shared[0][5] == 0 and shared[0][3] >> 4 == D.GLOBAL, shared)
     check('literals of removed functions stay', bytes(e.body[e.name.index('.rodata')]) == b'dead')
 
     say = fit([KEEP1, ('extra__Fv', [JR, NOP, 0x27BD0030], '.globl')] + SOURCE[1:])[1]
@@ -201,6 +203,10 @@ def main():
     check('a call to a wrong function is not the code of the game', linked(e) != want)
     e, _ = fit(changed('keep2__Fv', ['jal helper__Fv', NOP, JR, 0x24020018]))
     check('a wrong word in a complete file stays in the result, so that the hash shows it', linked(e) != want)
+    rows = [['a', 0x100, 12], ['b', 0x120, 8]]
+    check('every 8 bytes between the functions are a leftover', D.left(rows, 0x100, 0x138) == [0x110, 0x118, 0x128, 0x130], D.left(rows, 0x100, 0x138))
+    e, say = fit([(n, w[:-1] + [NOP], k) if n == 'dead1__Fv' else (n, w, k) for n, w, k in SOURCE], left={**LEFT, 0x18: NOP})
+    check('a removed function that ended with a nop: its leftover is empty and keeps its place', linked(e) == bytes(game({**LEFT, 0x18: NOP})) and not say, say)
     counted()
     print('test_deadstrip.py: %s' % ('%d FAILED' % len(FAILED) if FAILED else 'all passed'))
     return 1 if FAILED else 0

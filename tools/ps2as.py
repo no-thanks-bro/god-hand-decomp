@@ -21,6 +21,7 @@ tools/cc.py calls it as the last step of a compile.
    plain offset, as in the other kinds of relocations.
 4. Inline functions (--inline-in-text; tools/cc.py asks for it for the files of the main program). The compiler gives each one a
    section of its own, `.gnu.linkonce.t.NAME`. In the main program they stand in .text, in the order in which the compiler wrote them.
+   Its virtual tables (`.gnu.linkonce.d._vt$CLASS`) stand in .rodata in the same way, between the literals.
 
 The assembler reads its source file with an overlapped read, which wibo 1.2.0 gives to a thread of its own.
 wibo stores the result of such a read without the lock that the waiting side holds. Now and then, mostly
@@ -251,6 +252,7 @@ def main(argv):
     text = named(rename(text, os.path.splitext(os.path.basename(src))[0]))
     if flat:
         text = re.sub(r"(?m)^\s*\.section\s+\.gnu\.linkonce\.t\.[^\n]*$", "\t.text", text)
+        text = re.sub(r"(?m)^\s*\.section\s+\.gnu\.linkonce\.d\._vt[^\n]*$", "\t.rdata", text)
     tmp, probe = src + ".fixed.s", dst + ".probe"
     put = lambda t: open(tmp, "w", encoding="latin-1", newline="\n").write(t)
     put(text)

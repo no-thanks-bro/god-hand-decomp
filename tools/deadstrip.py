@@ -26,6 +26,7 @@ strip() does the same with the functions in .text:
   - behind each function follow the leftovers that the game has there. They are compared with those that the removed functions
     of the source give. "WRONG after F": what they give is not in the game, so a removed function is not right yet. The other
     differences (-v) are removed functions that the source does not have;
+  - a variable without a file (the objects of the type information, for one) becomes a reference to its name;
   - literals, tables and variables of removed functions stay. An address in a static variable that only they used
     was never filled in.
 
@@ -57,6 +58,7 @@ STUB = 0x00DEC0DE                                       # first word of an INCLU
 LOCAL, GLOBAL, WEAK = 0, 1, 2
 FUNC, SECTION = 2, 3
 ABS = 0xFFF1
+SHARED = 0xFFF2, 0xFF03                                 # variables without a file (COMMON and the small ones, .scommon)
 R32, R26, HI16, LO16 = 2, 4, 5, 6
 MASK = {R32: 0, R26: 0xFC000000, HI16: 0xFFFF0000, LO16: 0xFFFF0000}     # what the linker leaves of a field
 # the places of the sections of their own: (row of the table of units, section) -> what their names begin with
@@ -203,8 +205,14 @@ def unit_info(m, unit, places, tables, tail, names, target):
                 'global': ' (there it is an ordinary function: it is not inline)'}.get(kinds.get(n), '')
     return {'functions': rows(*places.get('.text', (0, 0))), 'inline': rows(*tail),
             'once': {n for n, k in kinds.items() if k == 'weak'}, 'tables': table,
-            'leftovers': [a for a in m.residue or () if places.get('.text', (0, 0))[0] <= a < places.get('.text', (0, 0))[1]],
+            'leftovers': [] if m.residue is None else left(rows(*places.get('.text', (0, 0))), *places.get('.text', (0, 0))),
             'sections': places, 'data': {n: a for a, ns in names.items() if inside(a) for n, _ in ns}, 'entry': entry, 'why': why}
+
+
+def left(rows, lo, hi):
+    """The addresses of the leftovers in a file of main: every 8 bytes between its functions, also {0, 0}, left by a removed function that ended with a nop."""
+    ends, starts = [lo] + [a + n for _, a, n in rows], [a for _, a, _ in rows] + [hi]
+    return [x for a, b in zip(ends, starts) for x in range(a + 7 & ~7, b - 7, 8)]
 
 
 class Function:
@@ -380,6 +388,9 @@ def strip(e, unit, read, partial, say):
                 struct.pack_into('<I', e.body[sec], at, w)
             keep.append([at, info])
         e.rels[sec] = keep
+    for s in e.syms:                                        # the linker gave them one place for all files: the name leads there
+        if s[5] in SHARED:
+            s[1:] = [0, 0, GLOBAL << 4, 0, 0]
     dead = {f.sym for f in gone}
     for k, s in enumerate(e.syms):
         if k in dead:                                       # another file has it, or nobody
