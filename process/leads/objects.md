@@ -14,7 +14,7 @@
 
 ## The family of `cOm01` (objects that can be lifted and thrown, `cOmThrow`)
 
-- `cOm01` is the model: all but three functions match; these wait for the inline function `getParts` (`process/parked/cOm01/`). As soon as it is found, all 15 files can be written.
+- `cOm01` is the model; it and its 16 siblings are complete. Collision by class: cylinder (`cOm01` and most), box (`cOl11`, `cOm04`, 0a, 25, 3f; 0a and 25 are 0.2 higher), sphere (`cOl19`).
 - A table of member functions that is a local array crashes the compiler (varasm.c) with `void (cOm01::*f[])() = {&cOm01::R0_wait}`; with the type of a base class and a cast it works: `OM_FUNC f[] = {(OM_FUNC)&cOm01::R0_wait}`.
 - `cScrPiece` (`include/cScrPiece.h`): `start` and `move` stand in the class before the setters, so their calls stay calls; the text of `isActive` to `setMat` is in `cOl0e`, the first file that needs it.
 - Inline functions with a constant that is loaded early or kept over a loop: the constant is a parameter (`move(-1000.0f)`, `start(.., -0.02f)`).
@@ -36,11 +36,10 @@
   the six `SCROLL_ATTR` are a local array with initialisers. The result is a `cCollisionScrollBox` (from `cCollisionScrollSolid`): this is what `m_pObjColl` of `cOmDoor` and `cOmDoor2` points to.
 - A table of states in the function: `OM_FUNC R0_func[] = { (OM_FUNC)&cX::R0_wait, ... };`. With the type of the own class the compiler stops with an internal error (varasm.c). `cOmDoor` has one for `m_Rno0` in `Move()` and one for `m_Rno1` in 0x1bc1c8.
 - `tagEFF_PARAM` has a constructor (all members in its list, in order). `cOmGlass::R0_break` is the model for an effect with a direction: `m_Rot.y`, `m_Trans`, `field_0x40`.
-- The 13 files with `cOmThrow` as base, `cOm08`, `cOm04`, `cOm10`: all functions but `Initialize`, `setPiece`, `setAllPiece` are done. `cOm04` and `cOm08` have `cOmBase` as base and run over the pieces from 0
-  in `R0_break` and in the second loop of `setAllPiece`. Meshes 0 and 1 (`MESH_WHOLE`, `MESH_BROKEN`) with `MESH::NO_DISP` and `NO_TRANS` in 0a, 09, 25, 3f, 08, 04, `cOl11`; the others use the layers.
+- `cOm04` and `cOm08` have `cOmBase` as base and run
+  in `R0_break` and in the second loop of `setAllPiece`. Meshes 0 and 1 (`MESH_BROKEN`, `MESH_WHOLE`, written with `|=` and `&= ~`, not `bitOn`) with `MESH::NO_DISP` and `NO_TRANS` in 0a, 09, 25, 3f, 08, 04, `cOl11`; the others use the layers.
 - `cOm10` rocks after a blow. Its hit points are 50, `Initialize` has a blow of its own (sphere 2.5, power 80 * a value of the player at 0x600).
 - `cOmSub` (`include/cOmSub.h`, 0x160 bytes): the movement of one joint. `cOl2c` has it at 0x610. `cOmDoor2` has an object of the same size and with 14 vectors at the same place: try `cOmSub m_Sub;` there for `cOmDoor2::cOmDoor2()`.
-- Open in `cOl2c`: `Initialize` (0x180a10, no draft), `R0_open` (parked, range check).
 - A rate that is changed in place (`rate = (1.0f - rate) / 0.3f;`) and a difference in two steps (`int hp = m_Hp; hp -= damage;`) gave the registers in `cOl2c`.
 - A temporary number of `getParts` lies on the stack where a vector was: the vectors stand in a block `{ }`; `size` in front of it, `box` and `ofs` inside (`cOm01::Initialize`). A loop over the pieces ends with `m_PartsNum != i`, the member first.
 - `cOmDoor2` is complete but for `setObjCollision`, `cOmDoor` but for that, `Initialize`, `setAllPiece`, `R0_break`, `setOpen`, `checkTouch` (`process/parked/cOmDoor/`, each with its cause). Both `setObjCollision` wait only for the helper in `asm_vec.md`.

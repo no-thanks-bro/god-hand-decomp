@@ -4,7 +4,7 @@
 #include "cCollisionScroll.h"
 #include "cSnd.h"
 #include "espSys.h"
-#include "include_asm.h"
+#include "rnd.h"
 
 cOm04::cOm04() {
 }
@@ -20,7 +20,35 @@ cOm04::~cOm04() {
     }
 }
 
-INCLUDE_ASM(Initialize__5cOm04);
+int cOm04::Initialize() {
+    cOmBase::Initialize();
+
+    cVec size(0.6f, 1.5f, 0.6f);
+    {
+        cVec box(size.x, size.y, size.z);
+        cVec ofs(0.0f, 0.0f, 0.0f);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        if (m_pDamageTake) {
+            m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+        }
+        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+        if (m_pDamageGive) {
+            m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 1.0f);
+            m_pDamageGive->field_0x46 = 0x2E;
+            m_pDamageGive->m_Damage = 0;
+            m_pDamageGive->SetDamageCollActive(false);
+        }
+    }
+    initHp(1);
+    m_Count = 30;
+    getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_DISP;
+    getMeshPtr(MESH_WHOLE)->m_Flag &= ~MESH::NO_DISP;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    return 1;
+}
 
 void cOm04::Move() {
     if (moveBegin()) {
@@ -125,9 +153,45 @@ void cOm04::R0_die() {
     dieCommon();
 }
 
-INCLUDE_ASM(setPiece__5cOm04iRC4cVecT2);
+void cOm04::setPiece(int no, const cVec &speed, const cVec &rotSpeed) {
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
 
-INCLUDE_ASM(setAllPiece__5cOm04);
+    cVec spd = speed;
+    cVec rot = rotSpeed;
+    spd.x += fRand1_1() * 0.2f;
+    spd.y += fRand0_1() * 0.4f;
+    spd.z += fRand1_1() * 0.2f;
+    rot.x += fRand1_1() * 0.1f;
+    rot.y += fRand1_1() * 0.1f;
+    rot.z += fRand1_1() * 0.1f;
+
+    m_Piece[no].start(&getParts(no)->m_Mtx, spd, rot, -0.02f);
+}
+
+void cOm04::setAllPiece() {
+    if (m_pDamageTake) {
+        m_pDamageTake->SetDamageCollActive(false);
+    }
+    getMeshPtr(MESH_WHOLE)->m_Flag |= MESH::NO_DISP;
+    getMeshPtr(MESH_BROKEN)->m_Flag &= ~MESH::NO_DISP;
+    getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_TRANS;
+    getMeshPtr(MESH_WHOLE)->m_Flag |= MESH::NO_TRANS;
+    m_ModelFlag |= 0x10000;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    calcParts();
+
+    cVec speed = m_BreakSpeed;
+    cVec rotSpeed(0.0f, 0.0f, 0.0f);
+    speed *= 0.01f;
+    speed.y += 0.02f * 5.0f;
+    for (int i = 0; i < PIECE_NUM && m_PartsNum != i; i++) {
+        setPiece(i, speed, rotSpeed);
+    }
+}
 
 void cOm04::setBreak() {
     if (!bitTest(m_OmStat, OM_STAT_NO_BREAK)) {

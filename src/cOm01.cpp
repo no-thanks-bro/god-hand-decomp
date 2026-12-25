@@ -21,12 +21,12 @@ int cOm01::Initialize() {
 
     cVec size(1.02f, 1.288f, 1.02f);
     {
-    cVec box(size.x, size.y, size.z);
-    cVec ofs(0.0f, 0.0f, 0.0f);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
-    if (m_pDamageTake) {
-        m_pDamageTake->AddDamageCollCylinder(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box.y, box.x * 0.5f);
-    }
+        cVec box(size.x, size.y, size.z);
+        cVec ofs(0.0f, 0.0f, 0.0f);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        if (m_pDamageTake) {
+            m_pDamageTake->AddDamageCollCylinder(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box.y, box.x * 0.5f);
+        }
     }
     initHp(1);
     setMeshDispFromLayer(LAYER_WHOLE, true);

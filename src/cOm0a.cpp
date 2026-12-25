@@ -4,7 +4,7 @@
 #include "cCollisionScroll.h"
 #include "cSnd.h"
 #include "espSys.h"
-#include "include_asm.h"
+#include "rnd.h"
 
 cOm0a::cOm0a() {
 }
@@ -16,7 +16,27 @@ cOm0a::~cOm0a() {
     }
 }
 
-INCLUDE_ASM(Initialize__5cOm0a);
+int cOm0a::Initialize() {
+    cOmBase::Initialize();
+
+    cVec size(1.0568f, 1.0587f, 1.0568f);
+    {
+        cVec box(size.x, size.y + 0.2f, size.z);
+        cVec ofs(0.0f, 0.0f, 0.0f);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        if (m_pDamageTake) {
+            m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+        }
+    }
+    initHp(1);
+    getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_DISP;
+    getMeshPtr(MESH_WHOLE)->m_Flag &= ~MESH::NO_DISP;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    return 1;
+}
 
 void cOm0a::Move() {
     if (moveBegin()) {
@@ -119,9 +139,45 @@ void cOm0a::R0_die() {
     dieCommon();
 }
 
-INCLUDE_ASM(setPiece__5cOm0aiRC4cVecT2);
+void cOm0a::setPiece(int no, const cVec &speed, const cVec &rotSpeed) {
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
 
-INCLUDE_ASM(setAllPiece__5cOm0a);
+    cVec spd = speed;
+    cVec rot = rotSpeed;
+    spd.x += fRand1_1() * 0.2f;
+    spd.y += fRand0_1() * 0.4f;
+    spd.z += fRand1_1() * 0.2f;
+    rot.x += fRand1_1() * 0.1f;
+    rot.y += fRand1_1() * 0.1f;
+    rot.z += fRand1_1() * 0.1f;
+
+    m_Piece[no].start(&getParts(no)->m_Mtx, spd, rot, -0.02f);
+}
+
+void cOm0a::setAllPiece() {
+    if (m_pDamageTake) {
+        m_pDamageTake->SetDamageCollActive(false);
+    }
+    getMeshPtr(MESH_WHOLE)->m_Flag |= MESH::NO_DISP;
+    getMeshPtr(MESH_BROKEN)->m_Flag &= ~MESH::NO_DISP;
+    getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_TRANS;
+    getMeshPtr(MESH_WHOLE)->m_Flag |= MESH::NO_TRANS;
+    m_ModelFlag |= 0x10000;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    calcParts();
+
+    cVec speed = m_BreakSpeed;
+    cVec rotSpeed(0.0f, 0.0f, 0.0f);
+    speed *= 0.01f;
+    speed.y += 0.02f * 5.0f;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        setPiece(i, speed, rotSpeed);
+    }
+}
 
 void cOm0a::setCarry() {
     bitOff(m_OmStat, OM_STAT_CARRY);

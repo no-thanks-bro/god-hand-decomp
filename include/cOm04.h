@@ -23,8 +23,8 @@ public:
 
     /* the meshes of the model */
     enum eMesh {
-        MESH_WHOLE = 0,
-        MESH_BROKEN = 1
+        MESH_BROKEN = 0,
+        MESH_WHOLE = 1
     };
 
     /* values of m_Rno1 in R0_break */

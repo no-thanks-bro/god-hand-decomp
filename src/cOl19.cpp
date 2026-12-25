@@ -4,7 +4,7 @@
 #include "cCollisionScroll.h"
 #include "cSnd.h"
 #include "espSys.h"
-#include "include_asm.h"
+#include "rnd.h"
 
 cOl19::cOl19() {
 }
@@ -16,7 +16,25 @@ cOl19::~cOl19() {
     }
 }
 
-INCLUDE_ASM(Initialize__5cOl19);
+int cOl19::Initialize() {
+    cOmBase::Initialize();
+
+    {
+        cVec ofs(0.0f, 0.5f, 0.0f);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        if (m_pDamageTake) {
+            m_pDamageTake->AddDamageCollSphere(m_Mtx, ofs, 0.5f);
+        }
+    }
+    initHp(1);
+    setMeshDispFromLayer(LAYER_WHOLE, true);
+    setMeshDispFromLayer(LAYER_BROKEN, false);
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOn(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    return 1;
+}
 
 void cOl19::Move() {
     if (moveBegin()) {
@@ -120,9 +138,45 @@ void cOl19::R0_die() {
     dieCommon();
 }
 
-INCLUDE_ASM(setPiece__5cOl19iRC4cVecT2);
+void cOl19::setPiece(int no, const cVec &speed, const cVec &rotSpeed) {
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+    bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
 
-INCLUDE_ASM(setAllPiece__5cOl19);
+    cVec spd = speed;
+    cVec rot = rotSpeed;
+    spd.x += fRand1_1() * 0.2f;
+    spd.y += fRand0_1() * 0.2f;
+    spd.z += fRand1_1() * 0.2f;
+    rot.x += fRand1_1() * 0.1f;
+    rot.y += fRand1_1() * 0.1f;
+    rot.z += fRand1_1() * 0.1f;
+
+    m_Piece[no].start(&getParts(no)->m_Mtx, spd, rot, -0.02f);
+}
+
+void cOl19::setAllPiece() {
+    if (m_pDamageTake) {
+        m_pDamageTake->SetDamageCollActive(false);
+    }
+    setMeshDispFromLayer(LAYER_WHOLE, false);
+    setMeshDispFromLayer(LAYER_BROKEN, true);
+    setMeshTransFromLayer(LAYER_WHOLE, false);
+    setMeshTransFromLayer(LAYER_BROKEN, false);
+    m_ModelFlag |= 0x10000;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+        bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+    }
+    calcParts();
+
+    cVec speed = m_BreakSpeed;
+    cVec rotSpeed(0.0f, 0.0f, 0.0f);
+    speed *= 0.01f;
+    speed.y += 0.02f * 5.0f;
+    for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
+        setPiece(i, speed, rotSpeed);
+    }
+}
 
 void cOl19::setCarry() {
     bitOff(m_OmStat, OM_STAT_CARRY);
