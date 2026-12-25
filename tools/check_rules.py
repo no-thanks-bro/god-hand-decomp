@@ -348,13 +348,34 @@ def images_of(rel):
         return next((r["modules"].split() for r in csv.DictReader(f) if r["unit"] == unit), [])
 
 
+def class_name(classes):
+    """A class as the compiler writes it: ["cX"] -> 2cX, ["cX", "cIn"] (cIn is declared in cX) -> Q22cX3cIn"""
+    n = len(classes)
+    return ("" if n == 1 else "Q%d" % n if n < 10 else "Q_%d_" % n) + "".join("%d%s" % (len(c), c) for c in classes)
+
+
+def class_of(text):
+    """The class at the beginning of the part of a name behind its `__`, as the compiler writes it ('' = none)."""
+    m = re.match(r"Q(?:(\d)|_(\d+)_)|", text)
+    out = []
+    for _ in range(int(m.group(1) or m.group(2) or 1)):
+        k = re.compile(r"\d+").match(text, m.end() + sum(len("%d%s" % (len(c), c)) for c in out))
+        c = text[k.end():k.end() + int(k.group(0))] if k else ""
+        if not c or len(c) != int(k.group(0)):
+            return ""
+        out.append(c)
+    return class_name(out)
+
+
 def known(names):
-    """The beginnings of these names that tell a function: `Whole`, `Whole__2cX`."""
+    """The beginnings of these names that tell a function: `Whole`, `Whole__2cX`, `Whole__Q22cX3cIn`."""
     out = set()
     for n in names:
         out.update(n[:m.start()] for m in re.finditer(r"__|$", n))
-        for m in re.finditer(r"__C?(\d+)", n):          # a member: the length of the name of its class and that name
-            out.add("%s__%s" % (n[:m.start()], n[m.start(1):m.end() + int(m.group(1))]))
+        for m in re.finditer(r"__C?(?=[\dQ])", n):      # a member: the class it belongs to
+            c = class_of(n[m.end():])
+            if c:
+                out.add("%s__%s" % (n[:m.start()], c))
     return out
 
 
@@ -407,8 +428,9 @@ def invented(files, names, shown=in_game):
                         bad.append(at + "is static or inline and nothing in the source uses it: use it, or take it out. Only if its text or table is in the "
                                    "game: " + MARK)
             elif names is not None and p.startswith("src/") and name[0] != "~" and not re.search(r"\boperator\b", head):
-                cls = re.search(r"(?<![\w:>])(\w+)\s*::\s*%s\s*\(" % name, head)
-                full = "%s__%d%s" % ("" if cls.group(1) == name else name, len(cls.group(1)), cls.group(1)) if cls else name
+                cls = re.search(r"(?<![\w:>])((?:\w+\s*::\s*)+)%s\s*\(" % name, head)
+                cls = re.findall(r"\w+", cls.group(1)) if cls else []       # of cX::cIn::cIn( it is cX, cIn
+                full = "%s__%s" % ("" if cls[-1] == name else name, class_name(cls)) if cls else name
                 if not any(full in names.get(i, ()) for i in images_of(p)) and not re.search(r"^\s*static\b[^;{}]*\b%s\s*\(" % name, c[:a], re.M):
                     bad.append(at + "is neither a name of the game nor a given one. Did the game remove it (only its text or table is left)? Then " + MARK +
                                ". Is its code in the game without a name? Then it is `static`, or needs a line `%s,0xADDR,name` in %s" % (

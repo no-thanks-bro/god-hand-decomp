@@ -451,8 +451,9 @@ def sharing():
     conf = json.loads(tree_read(os.environ["CC_CONFIG"]))
     prof = dict(conf["profiles"]["fake"], path="slow")
     put(root, "config/compiler.json", json.dumps({"default": "slow", "profiles": {"slow": prof}, "units": {}}))
-    put(root, "src/a.cpp", '#include "a.h"\nint x;\n')
-    put(root, "src/a.h", "int one;\n")
+    # a file of the modules: for one of the main program cc.py adds an option that only tools/ps2as.py knows
+    put(root, "src/modules/a.cpp", '#include "a.h"\nint x;\n')
+    put(root, "src/modules/a.h", "int one;\n")
     runs = [0]
 
     def cc(*more, store_at=home):
@@ -461,14 +462,14 @@ def sharing():
         out, log = os.path.join(root, "out%d.o" % runs[0]), os.path.join(root, "count%d" % runs[0])
         env = dict({k: v for k, v in os.environ.items() if not k.startswith("CC_")},
                    CC_CACHE=os.path.join(root, "own%d" % runs[0]), RESULT_STORE=store_at, STORE_COUNT=log)
-        p = subprocess.run([sys.executable, "tools/cc.py", "src/a.cpp", "-o", out, *more], cwd=root, env=env, capture_output=True, text=True)
+        p = subprocess.run([sys.executable, "tools/cc.py", "src/modules/a.cpp", "-o", out, *more], cwd=root, env=env, capture_output=True, text=True)
         n = (tree_read(log) or b"").decode().split()
         return tuple(n.count(x) for x in ("made", "taken", "damaged")), tree_read(out) if p.returncode == 0 else p.stderr[-500:]
     made, taken = (1, 0, 0), (0, 1, 0)
     n, first = cc()
     check("store: the first compile is made", n == made and first[:4] == b"\x7fELF", (n, first[:300]))
     check("store: another working copy takes it", cc() == (taken, first))
-    for what, f, change in (("header", "src/a.h", "int one, two;\n"), ("compiler", "tools/compilers/slow/cc1plus", SLOW + "# changed\n"),
+    for what, f, change in (("header", "src/modules/a.h", "int one, two;\n"), ("compiler", "tools/compilers/slow/cc1plus", SLOW + "# changed\n"),
                             ("script", "tools/ps2as.py", None), ("compiler setting", "config/compiler.json", None)):
         p = os.path.join(root, f)
         old = tree_read(p).decode()
@@ -490,7 +491,7 @@ def sharing():
         check("store: a damaged entry (%s) is noticed and made anew" % what, a == ((1, 0, 1), first) and b == (taken, first), (a[0], b[0]))
     size = len(tree_files(home))
     check("store: switched off, nothing is taken or left", cc(store_at="off") == ((1, 0, 0), first) and len(tree_files(home)) == size)
-    put(root, "src/a.h", "int slow;\n")
+    put(root, "src/modules/a.h", "int slow;\n")
     with cf.ThreadPoolExecutor(6) as ex:
         got = list(ex.map(lambda _: cc(), range(6)))
     check("store: six at the same time compile once", sorted(x[0] for x in got) == [taken] * 5 + [made] and len({x[1] for x in got}) == 1,
@@ -1093,7 +1094,8 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
                     for k, f in enumerate(u.info["functions"][:-1]) if k and plain(f))
         fs = u.info["functions"][max(0, k - 5):k + 6]         # as if these were a file of their own: a real one can have thousands
         k = min(k, 5)
-        u.info.update(functions=fs, sections={".text": (fs[0][1], fs[-1][1] + fs[-1][2])}, inline=[])
+        u.info.update(functions=fs, sections={".text": (fs[0][1], fs[-1][1] + fs[-1][2])}, inline=[],
+                      leftovers=[a for a in u.info.get("leftovers", []) if fs[0][1] <= a < fs[-1][1]])
         lo, text = u.info["sections"][".text"][0], disassemble(img, img.func(fs[k][1]), self.sym(org))
         stubs = [self.stub(f[0]) for f in fs]
         written = stubs[:k] + [".align 3"] + text + stubs[k + 1:]
@@ -1499,12 +1501,22 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
                   "the GS register ALPHA for it", "$ in a name"):
             check("check_rules.py: the ordinary comment `%s`" % c, not R.PROCESS.search("/* %s */" % c), R.PROCESS.search("/* %s */" % c))
         # functions that the game does not have
-        names = {"main": ["Kept__Fi", "Turn__2cXi", "__2cX", "Turn__C2cYi", "plain", "func_00123450"], MODULE: ["InModule__Fi", "func_00000040"]}
+        names = {"main": ["Kept__Fi", "Turn__2cXi", "__2cX", "Turn__C2cYi", "plain", "func_00123450",
+                          "__Q22cX3cIn", "Turn__Q22cX3cIni", "Turn__CQ32cX3cIn5cDeepi", "__Q32cX3cIn5cDeepi"], MODULE: ["InModule__Fi", "func_00000040"]}
         body = "(int a)\n{\n    return;\n}\n"
         guess = "/* What it does.\n   GUESS: the game removed this function; known is only its text. */\n"
         for what, rel, text, want, waits in (
                 ("a function of the game", "src/u.cpp", "void Kept" + body, "", 0),
                 ("a member and a constructor of the game", "src/u.cpp", "void cX::Turn" + body + "cX::cX" + body + "void cY::Turn" + body.replace(")", ") const", 1), "", 0),
+                ("a nested class: constructor and member", "src/u.cpp", "cX::cIn::cIn" + body + "void cX::cIn::Turn" + body, "", 0),
+                ("a class nested twice: constructor and member", "src/u.cpp", "cX::cIn::cDeep::cDeep" + body + "int cX::cIn::cDeep::Turn(int a) const {\n}\n", "", 0),
+                ("a nested type as the result", "src/u.cpp", "cX::cIn cX::Turn" + body + "cX::cIn *cX::cIn::Turn" + body, "", 0),
+                ("the constructor of a nested class that the game does not have", "src/u.cpp", "cX::cOut::cOut" + body, "neither a name", 0),
+                ("the same class in another one", "src/u.cpp", "cY::cIn::cIn" + body, "neither a name", 0),
+                ("the same class outside of the other one", "src/u.cpp", "cIn::cIn" + body, "neither a name", 0),
+                ("a constructor of the outer class alone", "src/u.cpp", "cX::cIn::cX" + body, "neither a name", 0),
+                ("a removed member of a nested class", "src/u.cpp", "void cX::cIn::Gone" + body, "neither a name", 0),
+                ("a member of the outer class in the nested one", "src/u.cpp", "void cX::cIn::Kept" + body, "neither a name", 0),
                 ("a removed function", "src/u.cpp", "void Gone" + body, "config/symbols/u.csv", 0),
                 ("a removed function in C", "src/u.c", "void Gone" + body, "neither a name", 0),
                 ("a removed member with the name of another class's", "src/u.cpp", "void cZ::Turn" + body, "neither a name", 0),
