@@ -4,7 +4,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
-**Part S9d: (lane 2)** `mtx_scale` from 0x148358 on (another file: a model and its pool: split it), `cArea` from 0x1f8ad8 on with the scaled `hitCheckQuad`, the parked ones of `motion_math`, then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done); `process/leads/mtx.md`.
+**Part S9e: (lane 2)** the parked and copy-of-a-matrix functions of `motion_math`, the 4 parked of `mesh`, `cArea` from 0x1f8ad8 on with the scaled `hitCheckQuad` (93%), then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done); `process/leads/mtx.md`.
 
 **Numbers without their fraction** (`process/leads/asm_trunc.md`): **no helper**, no function matches with it (decided 25 December 2026). The four functions wait: `RoundFloat`, 0x149220, 0x159ad0, 0x3035d0. To look at again when one of them matches in everything else.
 
@@ -17,7 +17,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part H2e: left-overs of the headers** (open, low). `classflow.py` with the sizes of `cOl00` (0x860) and `cDvd` (0x88), `operator*(cMatrix, cVec)` from `cCollisionUnit.h` to `vec.h`, the operators at 0x30f550, the 12 contradictions that `check_headers.py` names (`process/leads/classes.md`).
 
-**Part T2: tools** (open, next free lane, first `rename_func.py`: it takes a constructor of a nested class for the class and renamed `struct Entry`; a test for both faults): `sisters.py` compiles a copy inside the file of its pattern, so what only the copy's own headers declare is missing; `esp15::~esp15` is tried again each time; `rename_func.py` needs a lock (two at once damaged a file); `sisters.py --write` should bring the `#include`s of the pattern; `classflow.py` gives wrong class sizes (an allocator must not get a class by its return value).
+**Part T2: tools** (open; `rename_func.py` is done): `sisters.py` compiles a copy inside the file of its pattern, so what only the copy's own headers declare is missing; `esp15::~esp15` is tried again each time; `sisters.py --write` should bring the `#include`s of the pattern; `classflow.py` gives wrong class sizes (an allocator must not get a class by its return value).
 
 **Near-copies by script:** `tools/propagate.py` works (17 functions so far). Decided: it is **not** started after each landing (much load, small gain, no check sees a wrong parameter name). The main session runs it once at each checkpoint and reads its commits; `process/leads/propagate.md`.
 
@@ -48,13 +48,13 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
-**Part O4d** (lane 7)**:** `Initialize` of `cOl12` and `cOl13` (with `getPartsNum()`), `cOm11`, 46, 47; `process/leads/cOl12.md`. `cOl18::Initialize` (parked). **Part O5** (lane 7)**:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. **Part O6c** (lane 12)**:** what waited for the vector helpers (`cOl2c::Initialize`, both `setObjCollision`, 0x1574f0, 0x3079c8, 0x133bc8, 0x15c928, 0x1bbc08: samples in `process/leads/asm_rare/`), `cOmDoor::R0_break`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+**Part O5** (lane 7)**:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50: the files are there, no function written yet. **Part O6c** (lane 12)**:** what waited for the vector helpers (`cOl2c::Initialize`, both `setObjCollision`, 0x1574f0, 0x3079c8, 0x133bc8, 0x15c928, 0x1bbc08: samples in `process/leads/asm_rare/`), `cOmDoor::R0_break`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
 
 Shared base files first: their inline functions, types and names serve all others.
-**B1c: (lane 5)** the rest of `cModel` and `cObj` with `SearchOM`, then the three parked functions of `cGameObj` (`searchNearPoint` brings `sort()` of the C++ library with it). **B2b: (lane 11)** `cScenario` (7,088), then the 9 open functions of `cEvent`. **B3:** `cSnd` (10,152), `cSceAtManager` (10,888). **B4: (lane 1)** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5:** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
+**B1d: (lane 5)** `cModel` and `cObj` landed, then the three parked functions of `cGameObj` (`searchNearPoint` brings `sort()` of the C++ library with it). **B2c: (lane 11)** the open functions of `cScenario` and `cEvent`, `cSceAtManager` (10,000). **B3:** `cSnd` (10,152), planned for lane 8. **B4: (lane 1)** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5:** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
 **B6b: (lane 3)** `cManager::release` (92%, holds back all of `cCollisionUnit`), `cCollisionUnit`, the rest of `cCollisionSolidManage`, `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cDamageUnit`, `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
 **Mathematics (after S9c):** `Quaternion` (11,788), `Quaternion_2` (17,964), `cSpline` (7,600), `IK` (15,916).
 **Enemies.** (`process/leads/enemies.md`) First (lane 6): `cEmad` as the first real enemy, which proves `cEmBase.h`; the skeleton of an enemy, the first slices of `cEm00`; the parked ones of `cEmBase` and the `Move` of `cEm12`, 53, 7a (97%); then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 functions, two lanes at most, one of them the owner of `cEm00.h`).
