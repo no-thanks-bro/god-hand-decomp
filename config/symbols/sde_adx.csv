@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x380678,dispCursor__8cAdxTestssUiUi,ours
+main,0x380720,smplToTime__8cAdxTestiiPiN33,ours
+main,0x3807e0,volToNo__8cAdxTests,ours

@@ -1,0 +1,12 @@
+image,addr,name,from
+main,0x384ca0,acxMove__8cAdxTestP11sdeTestMenu,ours
+main,0x384ec8,acxPlay__8cAdxTestPQ28cAdxTest7ACX_WRK,ours
+main,0x384fa8,acxEdit__8cAdxTestP11sdeTestMenu,ours
+main,0x385030,acxEditId__8cAdxTestP11sdeTestMenu,ours
+main,0x385078,acxChangeId__8cAdxTestP11sdeTestMenu,ours
+main,0x385138,acxGetInfo__8cAdxTestP11sdeTestMenu,ours
+main,0x3851c0,acxEditVol__8cAdxTestP11sdeTestMenu,ours
+main,0x385308,acxEditPan__8cAdxTestP11sdeTestMenuUc,ours
+main,0x385410,acxEditBalance__8cAdxTestP11sdeTestMenu,ours
+main,0x3854b0,acxDisp__8cAdxTest,ours
+main,0x385a20,acxRelease__8cAdxTest,ours

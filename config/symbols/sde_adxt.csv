@@ -1,0 +1,9 @@
+image,addr,name,from
+main,0x380ae8,adxtCreate__8cAdxTestPQ28cAdxTest8ADXT_WRKPUc,ours
+main,0x380d68,adxtCheckEnd__8cAdxTestPQ28cAdxTest8ADXT_WRK,ours
+main,0x380dc0,stopAll__8cAdxTest,ours
+main,0x380e88,adxtRelease__8cAdxTestPQ28cAdxTest8ADXT_WRKPUc,ours
+main,0x380eb0,adxtDestroy__8cAdxTestPQ28cAdxTest8ADXT_WRKPUc,ours
+main,0x380f10,adxtPause__8cAdxTestPQ28cAdxTest8ADXT_WRKPUc,ours
+main,0x380f80,adxtCheckError__8cAdxTestPQ28cAdxTest8ADXT_WRKPUc,ours
+main,0x381010,moveCursor__8cAdxTestP11sdeTestMenuUc,ours
