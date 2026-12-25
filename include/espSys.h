@@ -1,0 +1,96 @@
+#ifndef ESPSYS_H
+#define ESPSYS_H
+
+#include "types.h"
+#include "vec.h"
+
+struct SCR_HEADER;
+class cObj;
+
+
+enum eEffDataType
+{
+    eEffDataType_0
+};
+
+enum eEffId
+{
+    eEffId_0
+};
+
+enum eEspEraseMode
+{
+    eEspEraseMode_0
+};
+
+/* What the caller of SetEffect wants to be different. */
+struct tagEFF_PARAM
+{
+    cVec m_Scale;       /* 0x00 */
+    cVec m_Rot;         /* 0x10 */
+    cVec m_Trans;       /* 0x20 */
+    cVec m_Color;       /* 0x30 GUESS */
+    f32 field_0x40;     /* 0x40 */
+    int field_0x44;     /* 0x44 */
+    int m_Flag;         /* 0x48 eFlag */
+    s8 m_PartsNo;       /* 0x4C -1: the one of the data, -4: no parent */
+    u8 field_0x4d;      /* 0x4D */
+    u8 field_0x4e;      /* 0x4E */
+    u8 field_0x4f;      /* 0x4F */
+    int field_0x50;     /* 0x50 */
+    cVec field_0x60;    /* 0x60 */
+    u16 m_EndFrame;     /* 0x70 of the emitter, 0: no end */
+    u16 field_0x72;     /* 0x72 */
+    u8 m_Group;         /* 0x74 only data of this EST_DATA::m_Group */
+    int field_0x78;     /* 0x78 */
+    /* size 0x80 */
+
+    enum eFlag
+    {
+        FLAG_EVENT = 2,    /* made in an event, KillEventEsp removes it */
+        FLAG_EVENT_OBJ = 8 /* the object is looked for by EST_DATA::m_EventObjId */
+    };
+};
+
+class espSys
+{
+public:
+    espSys();
+    virtual ~espSys();
+    void effDataRegist(eEffDataType, void *);
+    void effDataRelease(eEffDataType);
+    void sstClearSetFlag();
+    int getEffT32Addr(eEffDataType, int);
+
+    int field_0x00;          /* 0x000 */
+    void *field_0x04;        /* 0x004 ? */
+    void *field_0x08;        /* 0x008 ? */
+    int field_0x0c;          /* 0x00C */
+    int field_0x10;          /* 0x010 */
+    int field_0x14;          /* 0x014 ? */
+    int field_0x18;          /* 0x018 ? */
+    u8 field_0x1c[992];      /* 0x01C ?: 62 of 0x10 bytes, int first in each */
+    u8 field_0x3fc[0x4];     /* 0x3FC */
+    SCR_HEADER *field_0x400; /* 0x400 ? */
+    SCR_HEADER *field_0x404; /* 0x404 ? */
+    int field_0x408;         /* 0x408 */
+    int field_0x40c;         /* 0x40C */
+    int field_0x410;         /* 0x410 ? */
+    int field_0x414;         /* 0x414 */
+    int field_0x418;         /* 0x418 ? */
+    u8 field_0x41c;          /* 0x41C */
+    u8 field_0x41d[0x3];     /* 0x41D */
+    f32 field_0x420;         /* 0x420 */
+    /* 0x424: virtual table */
+    /* size 0x428 */
+};
+
+void getEffTypeString(char *, eEffDataType);
+void KillEffect(eEffDataType, eEffId, eEspEraseMode);
+void KillEffect(const cObj *, int, eEspEraseMode);
+void VanishEffect(eEffDataType, eEffId, eEspEraseMode, u8, bool);
+int SetEffect(eEffDataType, eEffId, cObj *, tagEFF_PARAM *, int, cObj *);
+void SetEffectPos(eEffDataType, eEffId, cObj *, const cVec &, f32, int);
+void SetEffectParts(eEffDataType, eEffId, cObj *, int, f32, f32, f32, f32, int);
+
+#endif

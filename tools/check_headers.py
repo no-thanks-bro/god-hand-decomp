@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import cc  # noqa: E402
 import demangle as D  # noqa: E402
+import given  # noqa: E402
 import heavy  # noqa: E402
 import image as im  # noqa: E402
 import objcmp  # noqa: E402
@@ -140,6 +141,8 @@ def places(name, _memo={}):
             for s in im.load(nm).symbols:
                 if s.kind in ('global', 'weak'):
                     _memo.setdefault(s.name, []).append((nm, s.addr))
+        for a, n in given.names('main').items():               # the main program has few symbols: the names of config/
+            _memo.setdefault(n, []).append(('main', a))
     return _memo.get(name, [])
 
 
@@ -168,6 +171,7 @@ def is_virtual(name, _memo=set()):
     if not _memo:
         for nm in im.names():
             _memo |= {D.parse(s.name).cls for s in im.load(nm).symbols if s.name.startswith('_vt$') and s.kind != 'import' and D.parse(s.name)}
+        _memo |= {D.parse(x).cls for x in given.names('main').values() if x.startswith('_vt$') and D.parse(x)}
     return name in _memo
 
 
@@ -220,8 +224,14 @@ def check(name):
                 bad.append('%s: the game has no virtual table of that class' % sym)
                 continue
             img = im.load(at[0][0])
+            had = given.names('main') if at[0][0] == 'main' else {}
             theirs = [img.sym_at(x) if isinstance(x, int) else x for x in img.vtable(at[0][1])]
+            theirs = [had.get(int(x[5:], 16), x) if re.match(r'func_[0-9A-F]{8}$', str(x)) else x for x in theirs]
             ours = [ref.sym for k, ref in sorted(o.refs(sec).items())]
+            for k, (a, b) in enumerate(zip(ours, theirs)):      # a method without a name yet: its number must be that of its entry
+                if re.match(r'func_[0-9A-F]{8}$', str(b)) and re.match(r'vfunc_%02d__' % k, str(a)):
+                    ours[k] = b
+                    n['virtual functions without a name'] += 1
             n['virtual tables'] += 1
             if ours != theirs:
                 k = next((k for k, (a, b) in enumerate(zip(ours, theirs)) if a != b), min(len(ours), len(theirs)))

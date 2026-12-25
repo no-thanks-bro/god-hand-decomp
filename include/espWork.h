@@ -1,0 +1,219 @@
+#ifndef ESPWORK_H
+#define ESPWORK_H
+
+#include "types.h"
+#include "cNode.h"
+#include "vec.h"
+
+/* One effect of the effect data. The rest of it is read by the class of the effect. */
+struct EST_DATA
+{
+    int m_Flag;              /* 0x000 */
+    int m_Flag2;             /* 0x004 */
+    f32 field_0x08;          /* 0x008 */
+    u8 field_0x0c[0x4];      /* 0x00C */
+    f32 field_0x10;          /* 0x010 */
+    f32 field_0x14;          /* 0x014 */
+    u8 field_0x18[0xA6];     /* 0x018 */
+    s8 m_PartsNo;            /* 0x0BE -1: the object itself, -4: no parent */
+    u8 field_0xbf[0x69];     /* 0x0BF */
+    u8 m_EmitterId;          /* 0x128 */
+    u8 field_0x129;          /* 0x129 */
+    u8 field_0x12a;          /* 0x12A */
+    u8 field_0x12b;          /* 0x12B */
+    u8 field_0x12c;          /* 0x12C */
+    u8 field_0x12d;          /* 0x12D */
+    u8 m_Tim2No;             /* 0x12E */
+    u8 field_0x12f[0x4];     /* 0x12F */
+    u8 m_EspId;              /* 0x133 eEspId */
+    u8 field_0x134[0x2];     /* 0x134 */
+    u8 m_Group;              /* 0x136 */
+    u8 field_0x137[0x155];   /* 0x137 */
+    s16 m_Tim2Type;          /* 0x28C eEffDataType */
+    u8 m_IsSameRand;         /* 0x28E */
+    u8 field_0x28f[0x8];     /* 0x28F */
+    u8 m_Tim2SubNo;          /* 0x297 */
+    u8 field_0x298[0x8];     /* 0x298 */
+    u32 m_EventObjId;        /* 0x2A0 for getEventObjPtr */
+    u8 field_0x2a4[0x4C];    /* 0x2A4 */
+    /* size 0x2F0 */
+};
+
+enum eEspId
+{
+    eEspId_0
+};
+
+class cObj;
+struct tagEFF_PARAM;
+
+class espWork : public cNode
+{
+public:
+    espWork();
+    virtual ~espWork();
+    virtual int vfunc_03(tagEFF_PARAM *pParam);
+    virtual void vfunc_04();
+    virtual void vfunc_02();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int frame);
+    virtual void vfunc_07(int frame, int mode);
+    void kill();
+    /* size 0x100 */
+};
+
+class espBase : public espWork
+{
+public:
+    enum eFlag
+    {
+        FLAG_LOOP_PAT = 0x400,     /* m_PatNo begins again at 0 */
+        FLAG_STAY_PAT = 0x800,     /* m_PatNo stays at the last one */
+        FLAG_DETACHED = 0x8000,    /* has left its parent */
+        FLAG_STOP = 0x10000,       /* does not move */
+        FLAG_HIDE = 0x800000,      /* is not drawn */
+        FLAG_KEEP_ROT = 0x40000000 /* keeps its own rotation when it leaves its parent */
+    };
+
+    espBase();
+    virtual ~espBase();
+    virtual void vfunc_04();
+    virtual int vfunc_03(tagEFF_PARAM *pParam);
+    virtual void vfunc_02();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int frame);
+    virtual void vfunc_07(int frame, int mode);
+    virtual void vfunc_08();
+    virtual int vfunc_09();
+    virtual void vfunc_10(); /* return type ? */
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16(); /* return type ? */
+
+    int stepVanish(); /* 1: it is gone now */
+    void killOf(cObj *pOwner, int ownerId);
+
+    u8 field_0x100[0x1];  /* 0x100 */
+    s8 field_0x101;       /* 0x101 */
+    u8 m_EspId;           /* 0x102 eEspId */
+    s8 m_DetachFrame;     /* 0x103 at this m_PatNo it leaves its parent, below 0: never */
+    int m_ParamFlag;      /* 0x104 tagEFF_PARAM::m_Flag */
+    cObj *m_pOwner;       /* 0x108 with m_OwnerId for KillEffect */
+    int m_OwnerId;        /* 0x10C */
+    EST_DATA *m_pEst;     /* 0x110 */
+    cObj *m_pObj;         /* 0x114 the object it belongs to, may be 0 */
+    void *m_pTim2;        /* 0x118 */
+    int m_Flag;           /* 0x11C */
+    void *field_0x120;    /* 0x120 tagEFF_PARAM::field_0x78 */
+    f32 m_Pos[3];         /* 0x124 */
+    f32 field_0x130;      /* 0x130 */
+    f32 m_Speed[3];       /* 0x134 added to m_Pos in each frame */
+    u8 field_0x140;       /* 0x140 ? */
+    u8 field_0x141;       /* 0x141 */
+    u8 field_0x142[0x2];  /* 0x142 */
+    f32 field_0x144;      /* 0x144 ? */
+    f32 field_0x148;      /* 0x148 ? */
+    f32 field_0x14c;      /* 0x14C ? */
+    f32 field_0x150;      /* 0x150 ? */
+    f32 field_0x154;      /* 0x154 ? */
+    f32 field_0x158;      /* 0x158 ? */
+    f32 field_0x15c;      /* 0x15C ? */
+    s16 field_0x160;      /* 0x160 ? */
+    s16 field_0x162;      /* 0x162 ? */
+    u16 field_0x164;      /* 0x164 ? */
+    u16 field_0x166;      /* 0x166 ? */
+    u8 field_0x168[0x10]; /* 0x168 */
+    f32 field_0x178;      /* 0x178 */
+    f32 field_0x17c;      /* 0x17C */
+    f32 field_0x180;      /* 0x180 */
+    u8 field_0x184[0x1];  /* 0x184 */
+    u8 field_0x185;       /* 0x185 ? */
+    u8 field_0x186;       /* 0x186 ? */
+    u8 field_0x187;       /* 0x187 ? */
+    f32 m_Scale[4];       /* 0x188 GUESS */
+    f32 field_0x198;      /* 0x198 ? */
+    f32 field_0x19c;      /* 0x19C ? */
+    f32 field_0x1a0;      /* 0x1A0 ? */
+    f32 field_0x1a4;      /* 0x1A4 ? */
+    f32 field_0x1a8;      /* 0x1A8 ? */
+    f32 field_0x1ac;      /* 0x1AC ? */
+    f32 field_0x1b0;      /* 0x1B0 ? */
+    f32 field_0x1b4;      /* 0x1B4 ? */
+    f32 field_0x1b8;      /* 0x1B8 ? */
+    f32 field_0x1bc;      /* 0x1BC ? */
+    f32 field_0x1c0;      /* 0x1C0 ? */
+    f32 field_0x1c4;      /* 0x1C4 ? */
+    f32 field_0x1c8;      /* 0x1C8 ? */
+    f32 field_0x1cc;      /* 0x1CC ? */
+    f32 field_0x1d0;      /* 0x1D0 ? */
+    f32 field_0x1d4;      /* 0x1D4 ? */
+    u8 field_0x1d8[0x20]; /* 0x1D8 */
+    f32 m_Color[4];       /* 0x1F8 GUESS */
+    f32 field_0x208;      /* 0x208 ? */
+    u8 field_0x20c;       /* 0x20C ? */
+    u8 field_0x20d;       /* 0x20D ? */
+    u8 field_0x20e;       /* 0x20E ? */
+    u8 field_0x20f;       /* 0x20F ? */
+    cVec field_0x210;     /* 0x210 ? */
+    int m_RandSeed;       /* 0x220 */
+    u16 m_Frame;          /* 0x224 whole part of m_FrameCnt */
+    u8 field_0x226[0x2];  /* 0x226 */
+    f32 m_FrameCnt;       /* 0x228 */
+    u16 m_EndFrame;       /* 0x22C 0: no end */
+    s16 m_PatNo;          /* 0x22E picture that is shown, whole part of m_PatCnt */
+    s16 m_OldPatNo;       /* 0x230 */
+    u8 field_0x232[0x2];  /* 0x232 */
+    f32 m_PatCnt;         /* 0x234 */
+    s16 m_PatNum;         /* 0x238 0 or less: no end */
+    s16 m_DataType;       /* 0x23A eEffDataType */
+    u16 m_EffId;          /* 0x23C eEffId */
+    u8 field_0x23e;       /* 0x23E ? */
+    s8 field_0x23f;       /* 0x23F */
+    f32 field_0x240;      /* 0x240 */
+    s8 field_0x244;       /* 0x244 ? */
+    u8 field_0x245;       /* 0x245 */
+    u8 field_0x246;       /* 0x246 */
+    u8 field_0x247;       /* 0x247 */
+    u8 field_0x248[0x1];  /* 0x248 */
+    s8 field_0x249;       /* 0x249 ? */
+    u8 field_0x24a;       /* 0x24A */
+    u8 field_0x24b;       /* 0x24B */
+    u8 m_VanishFrame;     /* 0x24C 0: does not vanish */
+    u8 m_VanishCnt;       /* 0x24D whole part of m_VanishTimer */
+    u8 field_0x24e[0x2];  /* 0x24E */
+    f32 m_VanishTimer;    /* 0x250 */
+    f32 field_0x254;      /* 0x254 */
+    f32 field_0x258;      /* 0x258 ? */
+    void *m_pTim2Sub;     /* 0x25C */
+    f32 field_0x260;      /* 0x260 ? */
+    f32 field_0x264;      /* 0x264 ? */
+    f32 field_0x268;      /* 0x268 ? */
+    f32 field_0x26c;      /* 0x26C ? */
+    f32 field_0x270;      /* 0x270 ? */
+    u8 field_0x274[0x2];  /* 0x274 */
+    u16 field_0x276;      /* 0x276 */
+    u8 field_0x278[0x8];  /* 0x278 */
+    cVec field_0x280;     /* 0x280 ? */
+    int field_0x290;      /* 0x290 ? */
+    int field_0x294;      /* 0x294 ? */
+    int field_0x298;      /* 0x298 ? */
+    u8 field_0x29c[0x4];  /* 0x29C */
+    s8 field_0x2a0;       /* 0x2A0 */
+    u8 field_0x2a1;       /* 0x2A1 ? */
+    /* size 0x2B0 or more */
+};
+
+extern int g_iObjCnt; /* 0x3C3BB8 ? */
+
+void InitEspWork();
+espWork *PullEsp(eEspId);
+void PushEsp(espWork *);
+void MoveEsp();
+void TransEsp();
+void KillEventEsp();
+void EspAllKill();
+
+#endif

@@ -285,8 +285,8 @@ literals_44b040,,,0x44b040,,,
 cMc,,0x3c2388,0x44b050,,,
 cMessage,,0x3c23a8,0x44b100,,,0x5e75a0
 file_2b2438,,0x3c2550,0x44b1b0,,,
-cNode,,,0x44b250,,,0x5e7bf0
-cNode_2,,,0x44b330,,,
+cMovie,,,0x44b250,,,0x5e7bf0
+cNode,,,0x44b330,,,
 literals_44b338,,,0x44b338,,,
 cObjSimple,,,0x44b350,,,
 cCollisionUnit,,,0x44b8c0,,,

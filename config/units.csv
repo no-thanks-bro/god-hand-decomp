@@ -285,8 +285,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x2ad238,cMc,guess,init,2,,
 0x2ae990,cMessage,guess,init,2,,
 0x2b2438,file_2b2438,guess,names,2,,0x2b17a8-0x2b2438
-0x2b48a0,cNode,class,init,2,,
-0x2b5c20,cNode_2,class,init,2,,
+0x2b48a0,cMovie,class,init,2,,
+0x2b5c20,cNode,class,init,2,,
 0x2b6598,literals_44b338,guess,none,2,,
 0x2b6598,cObjSimple,class,names,2,,0x2b6598-0x2b6688
 0x2b8990,cCollisionUnit,class,block,2,,
