@@ -22,6 +22,9 @@ virtual tables 0x45d168 and 0x45d340 that `func_00389090`, `func_0038A298`, ... 
 (its `src += req;` in a line of its own is needed), 0x374d98 / 0x375b90 clear, 0x374df8 plays, 0x375050 stops, 0x376e00 is the frame function of STR, 0x376e38 and 0x375fa0 of the volume; 0x376ea0 works on the STR requests.
 The descriptors of the menu (0x3f21e8 on, 0x14 bytes each) give the offset and the range of every member.
 
+**Page of the files** (`sde_adx`, 0x37e128 on): all functions without `std::string` match. Left: the constructor, the destructor, `fileOpen`, `fileOpenAdx/Aix/Afs/Acx`, `fileDispDirError`, `fileDisp`. `include/sde_dir.h` is the directory class with plain members in the place of its strings and vectors; `getNum` must return an `int` around an unsigned `size()`.
+`DebugPrintf` takes `short` places.
+
 **`std::string`.** The compiler comes without the headers of its C++ library. `sde_dir`, `acxDisp` and most of `sde_adx` need `basic_string`, `basic_string_ref` (a header of 16 bytes in front of the text: length, size,
 reference count, "selfish" flag), the allocator with free lists (`D_003C4030`, blocks up to 128 bytes, `free` above) and `vector`. Known addresses: empty string 0x3bb168, `clone` 0x3bb058, `replace(pos, n, s, len)` 0x3bb178, `find(char, pos)` 0x3bbec0.
 `c_str()` returns a literal "" for length 0, else it sets the end mark. Each such file begins its literals with `bad_alloc` and ends them with `out of memory`. The directory class: 0x24 bytes, two strings, vectors at 0x08 and 0x14 (8 bytes per entry), error flag 0x20.

@@ -5,11 +5,50 @@
 #include "adxf.h"
 #include "adxt.h"
 #include "aixp.h"
+#include "sde_dir.h"
 #include "sde_testmenu.h"
 
 /* GUESS: the names of this class and of its members; the game has none for them */
 class cAdxTest {
 public:
+    /* the pages, m_Mode */
+    enum {
+        MODE_SELECT,
+        MODE_FILE,
+        MODE_ADX,
+        MODE_AIX,
+        MODE_AFS,
+        MODE_ACX,
+        MODE_MAX
+    };
+
+    /* the steps of the page that opens the files */
+    enum {
+        FILE_STEP_DIR,
+        FILE_STEP_SELECT,
+        FILE_STEP_ADX_INFO,
+        FILE_STEP_AIX_INFO,
+        FILE_STEP_AFS_OPEN,
+        FILE_STEP_AFS_READ,
+        FILE_STEP_AFS_INFO,
+        FILE_STEP_ACX_INFO,
+        FILE_STEP_ADX_ERROR,
+        FILE_STEP_AIX_ERROR,
+        FILE_STEP_AFS_ERROR,
+        FILE_STEP_ACX_ERROR,
+        FILE_STEP_DIR_ERROR
+    };
+
+    enum {
+        FILE_LINE_MAX = 10 /* files on the screen */
+    };
+
+    /* the numbers in m_Error */
+    enum {
+        ERROR_MEMORY = 1,
+        ERROR_HANDLE = 2
+    };
+
     enum {
         ADXT_BUF_SIZE = 0x231E4,
         AIXP_BUF_SIZE = 0x8C6D0
@@ -172,6 +211,12 @@ public:
         PAN_RIGHT = 15
     };
 
+    /* the head of an ACX file */
+    struct ACX_FILE {
+        unsigned char field_0x00[4]; /* 0x0 */
+        unsigned int m_FileNum;      /* 0x4: the high byte first */
+    };
+
     struct ACX_WRK {
         unsigned char m_Pause;   /* 0x00 */
         unsigned char m_Error;   /* 0x01: number of the message, 0: none */
@@ -184,9 +229,33 @@ public:
         int m_IdMax;             /* 0x10 */
         ADXT_WRK m_Play;         /* 0x14 */
         ADXT_WRK m_Select;       /* 0x4C */
-        void *m_pFile;           /* 0x84 */
+        ACX_FILE *m_pFile;       /* 0x84 */
     };
 
+    cAdxTest();
+    ~cAdxTest();
+    void move(sdeTestMenu *menu);
+    int selectMode(sdeTestMenu *menu);
+    int fileMove(sdeTestMenu *menu);
+    void fileReadDir();
+    void fileSelect(sdeTestMenu *menu);
+    void fileOpen();
+    int readDir();
+    void fileOpenAdx();
+    void fileOpenAix();
+    void fileOpenAfs();
+    void fileOpenAcx();
+    void fileGetAdxInfo();
+    void fileGetAixInfo();
+    void fileReadAfs();
+    void fileCheckAfsRead();
+    void fileGetAfsInfo();
+    void fileGetAcxInfo();
+    void fileDispError(sdeTestMenu *menu, unsigned char step);
+    void fileDispDirError(sdeTestMenu *menu);
+    void fileDisp();
+    void fileDispCursor();
+    void releaseAll();
     void dispCursor(short x, short y, unsigned int color, unsigned int z);
     void smplToTime(int sfreq, int num, int *hour, int *min, int *sec, int *csec);
     short volToNo(short vol);
@@ -298,28 +367,40 @@ public:
     void acxRelease();
 
     unsigned char m_Mode;            /* 0x000 */
-    unsigned char field_0x01;        /* 0x001 */
+    unsigned char m_ModeCsr;         /* 0x001 */
     unsigned char m_Step;            /* 0x002 */
     unsigned char m_DispBuf;         /* 0x003: the page of an ADX file shows how full the buffers are */
     unsigned char m_Csr;             /* 0x004 */
     unsigned char m_Block;           /* 0x005: the ADX block that is changed */
     unsigned char m_AfsId;           /* 0x006 */
     unsigned char m_AcxId;           /* 0x007 */
-    unsigned char field_0x08[0x40];  /* 0x008 */
+    unsigned int m_FileTop;          /* 0x008: the first file on the screen */
+    unsigned int m_FileCsr;          /* 0x00C */
+    sdeDir *m_pDir;                  /* 0x010 */
+    char *m_AdxName[ADX_MAX];        /* 0x014: these four are std::string */
+    char *m_AixName;                 /* 0x03C */
+    char *m_AfsName;                 /* 0x040 */
+    char *m_AcxName;                 /* 0x044 */
     ADX_WRK m_Adx[ADX_MAX];          /* 0x048 */
     AIX_WRK m_Aix;                   /* 0x318 */
     AFS_WRK m_Afs;                   /* 0x370 */
     ACX_WRK m_Acx;                   /* 0x470 */
 };
 
-extern unsigned short deciBelTbl[];
+extern short deciBelTbl[];
 extern const char *adxtStatName[];
 extern const char *pauseName[];
 extern const char *adxtErrorName[];
 extern const char *aixpStatName[];
 extern const char *muteName[];
+extern const char *modeName[];
+extern const char *fileErrorName[];
+extern const char *handleErrorName[];
 
-void DebugPrintf(int x, int y, int color, const char *fmt, ...);
+void DebugPrintf(short x, short y, int color, const char *fmt, ...);
+
+unsigned int SwapEndian(unsigned int n);
+void DrawRect(short (*pos)[2], unsigned int color, unsigned int z);
 
 extern "C" {
 void *func_0031C890(unsigned int size);

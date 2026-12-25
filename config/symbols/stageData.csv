@@ -1,0 +1,2 @@
+image,addr,name,from
+main,0x31cb80,DrawRect__FPA1_sUiUi,ours

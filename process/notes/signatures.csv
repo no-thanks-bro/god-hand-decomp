@@ -107,7 +107,7 @@ addr,name,declaration,sure,proof
 0x2da1f8,Turn_dest_dir__Ffff,"f32 Turn_dest_dir(f32, f32, f32)",yes,f0
 0x2db2b0,displayScrollLayer__FUib,"void displayScrollLayer(unsigned int layer, bool disp)",yes,no caller reads a result
 0x2db318,setAlphaScrollLayer__FUif,"void setAlphaScrollLayer(u32, f32)",yes,no caller reads a result
-0x2e0de8,DebugPrintf__FiiiPCce,"void DebugPrintf(int column, int row, int color, const char *format, ...)",args?,"saves t0 to t3 and f12 to f18 like the compiler for `...`, then vsprintf; column and row times 8 are the place on the screen; color: signed or not is open"
+0x2e0de8,DebugPrintf__FssiPCce,"void DebugPrintf(int column, int row, int color, const char *format, ...)",args?,"saves t0 to t3 and f12 to f18 like the compiler for `...`, then vsprintf; column and row times 8 are the place on the screen; color: signed or not is open"
 0x306200,KillEffect__FPC4cObji13eEspEraseMode,"void KillEffect(const cObj *, int, eEspEraseMode)",yes,no caller reads a result
 0x306838,SetEffectPos__F12eEffDataType6eEffIdP4cObjRC4cVecfi,"void SetEffectPos(eEffDataType, eEffId, cObj *, const cVec &, f32, int)",return?,ends with the call of SetEffect; no caller reads a result
 0x307208,start__9classFADEUiUiUiUiUiUi,"void classFADE::start(u32, u32, u32, u32, u32, u32)",yes,no caller reads a result

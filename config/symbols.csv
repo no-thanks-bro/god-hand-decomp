@@ -1757,6 +1757,10 @@ main,0x32dd18,aixp_GetAdxt,ours
 main,0x32de88,AIXP_SetLpSw,library
 main,0x32dec8,aixp_SetLpSw,ours
 main,0x32e040,AIXP_Pause,ours
+main,0x32e118,AIXP_GetNumSmpl,ours
+main,0x32e1f0,AIXP_GetNumTrack,ours
+main,0x32e280,AIXP_GetNumPhrase,ours
+main,0x32e310,AIXP_GetNumSong,ours
 main,0x32e3a0,AIXP_GetByteRate,library
 main,0x32e720,AIXP_ExecHndl,library
 main,0x32ec78,AIXP_SetOutVol,ours

@@ -22,6 +22,10 @@ void AIXP_StartAfs(AIXP aixp, int patid, int fid);                /* starts a fi
 void AIXP_Stop(AIXP aixp);                                        /* stops it */
 int AIXP_GetStat(AIXP aixp);                                      /* the state, AIXP_STAT_... */
 ADXT AIXP_GetAdxt(AIXP aixp, int trno);                           /* the player of one track */
+int AIXP_GetNumSmpl(AIXP aixp);                                   /* the length in samples */
+int AIXP_GetNumTrack(AIXP aixp);
+int AIXP_GetNumPhrase(AIXP aixp);
+int AIXP_GetNumSong(AIXP aixp);
 void AIXP_SetLpSw(AIXP aixp, int sw);                             /* repeats the last phrase */
 void func_0032DEF8(AIXP aixp, int sw);
 void func_0032DF70(AIXP aixp, int no, int sw);

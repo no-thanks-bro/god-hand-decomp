@@ -1,8 +1,11 @@
+#include "cAdxTest.h"
 #include "math.h"
 #include "include_asm.h"
 #include "sde_iss.h"
 #include "sde_player.h"
 #include "sde_system.h"
+#include <stdio.h>
+#include <string.h>
 
 void SdeIssReqMain() {
     for (int i = 0; i < SDE_ISS_REQ_MAX; i++) {
@@ -773,62 +776,427 @@ void SdeVoiceReset(unsigned char kind, unsigned short type) {
     }
 }
 
-INCLUDE_ASM(func_0037DA28);
+INCLUDE_ASM(__8cAdxTest);
 
-INCLUDE_ASM(func_0037DC88);
+INCLUDE_ASM(_._8cAdxTest);
 
-INCLUDE_ASM(func_0037E128);
+void cAdxTest::move(sdeTestMenu *menu) {
+    int ret = 1;
 
-INCLUDE_ASM(func_0037E200);
+    switch (m_Mode) {
+    case MODE_SELECT:
+        ret = selectMode(menu);
+        break;
+    case MODE_FILE:
+        ret = fileMove(menu);
+        break;
+    case MODE_ADX:
+        ret = adxMove(menu);
+        break;
+    case MODE_AIX:
+        ret = aixMove(menu);
+        break;
+    case MODE_AFS:
+        ret = afsMove(menu);
+        break;
+    case MODE_ACX:
+        ret = acxMove(menu);
+        break;
+    }
+    if (ret == 0) {
+        menu->m_End = 1;
+    }
+}
 
-INCLUDE_ASM(func_0037E368);
+int cAdxTest::selectMode(sdeTestMenu *menu) {
+    if (menu->m_KeyTrg & sdeTestMenu::KEY_CROSS) {
+        return 0;
+    }
+    if (menu->m_KeyRep & sdeTestMenu::KEY_UP) {
+        if (m_ModeCsr == 0) {
+            m_ModeCsr = MODE_MAX - 2;
+        } else {
+            m_ModeCsr--;
+        }
+    }
+    if (menu->m_KeyRep & sdeTestMenu::KEY_DOWN) {
+        if (m_ModeCsr < MODE_MAX - 2) {
+            m_ModeCsr++;
+        } else {
+            m_ModeCsr = 0;
+        }
+    }
+    if (menu->m_KeyTrg & sdeTestMenu::KEY_CIRCLE) {
+        m_Mode = m_ModeCsr + 1;
+        m_Csr = 0;
+        m_Block = 0;
+        return 1;
+    }
+    DebugPrintf(21, 3, 13, "TEST ADX");
+    for (signed char i = 0; i < MODE_MAX - 1; i++) {
+        DebugPrintf(20, i + 5, i == m_ModeCsr ? 14 : 8, "%s", modeName[i]);
+    }
+    return 1;
+}
 
-INCLUDE_ASM(func_0037E488);
+int cAdxTest::fileMove(sdeTestMenu *menu) {
+    if ((menu->m_KeyTrg & sdeTestMenu::KEY_CROSS) && m_Step == FILE_STEP_SELECT) {
+        m_Mode = MODE_SELECT;
+        m_Step = FILE_STEP_DIR;
+        return 1;
+    }
+    switch (m_Step) {
+    case FILE_STEP_DIR:
+        fileReadDir();
+        break;
+    case FILE_STEP_SELECT:
+        fileSelect(menu);
+        break;
+    case FILE_STEP_ADX_INFO:
+        fileGetAdxInfo();
+        break;
+    case FILE_STEP_AIX_INFO:
+        fileGetAixInfo();
+        break;
+    case FILE_STEP_AFS_OPEN:
+        fileReadAfs();
+        break;
+    case FILE_STEP_AFS_READ:
+        fileCheckAfsRead();
+        break;
+    case FILE_STEP_AFS_INFO:
+        fileGetAfsInfo();
+        break;
+    case FILE_STEP_ACX_INFO:
+        fileGetAcxInfo();
+        break;
+    case FILE_STEP_ADX_ERROR:
+    case FILE_STEP_AIX_ERROR:
+    case FILE_STEP_AFS_ERROR:
+    case FILE_STEP_ACX_ERROR:
+        fileDispError(menu, m_Step);
+        break;
+    case FILE_STEP_DIR_ERROR:
+        fileDispDirError(menu);
+        break;
+    }
+    fileDisp();
+    fileDispCursor();
+    return 1;
+}
 
-INCLUDE_ASM(func_0037E4C0);
+void cAdxTest::fileReadDir() {
+    if (readDir()) {
+        m_Step = FILE_STEP_DIR_ERROR;
+    } else {
+        m_Step = FILE_STEP_SELECT;
+    }
+}
 
-INCLUDE_ASM(func_0037E670);
+void cAdxTest::fileSelect(sdeTestMenu *menu) {
+    unsigned int num = m_pDir->getNum();
 
-INCLUDE_ASM(func_0037E8D8);
+    if (menu->m_KeyTrg & sdeTestMenu::KEY_CIRCLE) {
+        fileOpen();
+        return;
+    }
+    if (menu->m_KeyRep & sdeTestMenu::KEY_UP) {
+        if (m_FileCsr == 0) {
+            m_FileCsr = num - 1;
+        } else {
+            m_FileCsr--;
+        }
+    }
+    if (menu->m_KeyRep & sdeTestMenu::KEY_DOWN) {
+        if (m_FileCsr < num - 1) {
+            m_FileCsr++;
+        } else {
+            m_FileCsr = 0;
+        }
+    }
+    if (num > FILE_LINE_MAX) {
+        if (menu->m_KeyRep & sdeTestMenu::KEY_LEFT) {
+            if (m_FileTop >= FILE_LINE_MAX) {
+                m_FileTop -= FILE_LINE_MAX;
+            } else {
+                m_FileTop = (num - 1) / FILE_LINE_MAX * FILE_LINE_MAX;
+            }
+            m_FileCsr = m_FileTop;
+        }
+        if (menu->m_KeyRep & sdeTestMenu::KEY_RIGHT) {
+            if (m_FileTop < num / FILE_LINE_MAX * FILE_LINE_MAX) {
+                m_FileTop += FILE_LINE_MAX;
+            } else {
+                m_FileTop = 0;
+            }
+            m_FileCsr = m_FileTop;
+        }
+    }
+    if (menu->m_KeyRep & sdeTestMenu::KEY_L1) {
+        if (m_Block == 0) {
+            m_Block = ADX_MAX - 1;
+        } else {
+            m_Block--;
+        }
+    }
+    if (menu->m_KeyRep & sdeTestMenu::KEY_R1) {
+        if (m_Block < ADX_MAX - 1) {
+            m_Block++;
+        } else {
+            m_Block = 0;
+        }
+    }
+    m_FileTop = m_FileCsr / FILE_LINE_MAX * FILE_LINE_MAX;
+}
 
-INCLUDE_ASM(func_0037E908);
+INCLUDE_ASM(fileOpen__8cAdxTest);
 
-INCLUDE_ASM(func_0037EDA8);
+int cAdxTest::readDir() {
+    m_FileTop = 0;
+    m_FileCsr = 0;
+    return m_pDir->read() != 0;
+}
 
-INCLUDE_ASM(func_0037F0E0);
+INCLUDE_ASM(fileOpenAdx__8cAdxTest);
 
-INCLUDE_ASM(func_0037F4F8);
+INCLUDE_ASM(fileOpenAix__8cAdxTest);
 
-INCLUDE_ASM(func_0037FAC8);
+INCLUDE_ASM(fileOpenAfs__8cAdxTest);
 
-INCLUDE_ASM(func_0037FB70);
+INCLUDE_ASM(fileOpenAcx__8cAdxTest);
 
-INCLUDE_ASM(func_0037FC28);
+void cAdxTest::fileGetAdxInfo() {
+    ADX_WRK *adx = &m_Adx[m_Block];
+    ADXT_WRK *play = &adx->m_Play;
 
-INCLUDE_ASM(func_0037FCC8);
+    if (ADXT_GetStat(play->m_Adxt) >= ADXT_STAT_PREP) {
+        play->m_Info.m_NumSmpl = ADXT_GetNumSmpl(play->m_Adxt);
+        play->m_Info.m_Sfreq = ADXT_GetSfreq(play->m_Adxt);
+        play->m_Info.m_NumChan = ADXT_GetNumChan(play->m_Adxt);
+        play->m_Info.m_FmtBps = ADXT_GetFmtBps(play->m_Adxt);
+        adxtDestroy(play, &adx->m_Pause);
+        m_Step = FILE_STEP_SELECT;
+    }
+}
 
-INCLUDE_ASM(afsReadEnd__8cAdxTestPQ28cAdxTest7AFS_WRK);
+void cAdxTest::fileGetAixInfo() {
+    AIX_WRK *aix = &m_Aix;
+    AIXP_WRK *play = &m_Aix.m_Play;
+    ADXT adxt = AIXP_GetAdxt(play->m_Aixp, 0);
 
-INCLUDE_ASM(func_0037FE40);
+    if (ADXT_GetStat(adxt) == ADXT_STAT_PREP) {
+        play->m_Info.m_NumSmpl = AIXP_GetNumSmpl(play->m_Aixp);
+        play->m_Info.m_Sfreq = ADXT_GetSfreq(adxt);
+        play->m_Info.m_NumTrack = AIXP_GetNumTrack(play->m_Aixp);
+        play->m_Info.m_NumPhrase = AIXP_GetNumPhrase(play->m_Aixp);
+        play->m_Info.m_NumSong = AIXP_GetNumSong(play->m_Aixp);
+        aixpDestroy(play, &aix->m_Pause);
+        m_Step = FILE_STEP_SELECT;
+    }
+}
 
-INCLUDE_ASM(afsGetInfo__8cAdxTestPQ28cAdxTest7AFS_WRK);
+void cAdxTest::fileReadAfs() {
+    AFS_WRK *afs = &m_Afs;
 
-INCLUDE_ASM(func_0037FF98);
+    if (ADXF_GetPtStat(0xFF) == ADXF_STAT_READEND) {
+        afs->m_Adxf = ADXF_OpenAfs(0xFF, m_AfsId);
+        afs->m_AdxfPtr = (int *)func_0031C8B8(0x800, 0x40);
+        if (afs->m_AdxfPtr == 0) {
+            printf("Error:Memory Allocating Error!!(pTafs_Info->adxf_ptr)\n");
+            afs->m_Error = ERROR_MEMORY;
+            ADXF_Close(afs->m_Adxf);
+            m_Step = FILE_STEP_AFS_ERROR;
+        } else {
+            ADXF_ReadNw(afs->m_Adxf, 1, afs->m_AdxfPtr);
+            m_Step = FILE_STEP_AFS_READ;
+        }
+    }
+}
 
-INCLUDE_ASM(func_00380048);
+void cAdxTest::fileCheckAfsRead() {
+    AFS_WRK *afs = &m_Afs;
 
-INCLUDE_ASM(func_00380138);
+    if (ADXF_GetStat(afs->m_Adxf) == ADXF_STAT_READEND) {
+        if (afsReadEnd(afs)) {
+            m_Step = FILE_STEP_AFS_ERROR;
+        } else {
+            m_Step = FILE_STEP_AFS_INFO;
+        }
+    }
+}
 
-INCLUDE_ASM(func_00380280);
+int cAdxTest::afsReadEnd(AFS_WRK *afs) {
+    if (afs->m_AdxfPtr[0] == 0 && afs->m_AdxfPtr[1] == 0 && afs->m_AdxfPtr[2] == 0 && afs->m_AdxfPtr[3] == 0) {
+        return 1;
+    }
+    ADXF_Close(afs->m_Adxf);
+    if (strncasecmp((char *)afs->m_AdxfPtr, "AIXF", 4) == 0) {
+        afs->m_Type |= AFS_WRK::SELECT_AIX;
+    } else {
+        afs->m_Type &= ~AFS_WRK::SELECT_AIX;
+    }
+    func_0031C900(afs->m_AdxfPtr);
+    if (afs->m_Type & AFS_WRK::SELECT_AIX) {
+        AIXP_WRK *select = &afs->m_AixSelect;
+        int error = aixpCreate(select, &afs->m_Pause);
 
-INCLUDE_ASM(func_00380638);
+        if (error) {
+            afs->m_Error = error;
+            return 1;
+        }
+        AIXP_StartAfs(select->m_Aixp, 0xFF, m_AfsId);
+    } else {
+        ADXT_WRK *select = &afs->m_Select;
+        int error = adxtCreate(select, &afs->m_Pause);
 
-INCLUDE_ASM(dispCursor__8cAdxTestssUiUi);
+        if (error) {
+            afs->m_Error = error;
+            return 1;
+        }
+        ADXT_StartAfs(select->m_Adxt, 0xFF, m_AfsId);
+    }
+    return 0;
+}
 
-INCLUDE_ASM(func_003806D8);
+void cAdxTest::fileGetAfsInfo() {
+    if (afsGetInfo(&m_Afs)) {
+        m_Step = FILE_STEP_SELECT;
+    }
+}
 
-INCLUDE_ASM(smplToTime__8cAdxTestiiPiN33);
+int cAdxTest::afsGetInfo(AFS_WRK *afs) {
+    if (afs->m_Type & AFS_WRK::SELECT_AIX) {
+        AIXP_WRK *select = &afs->m_AixSelect;
+        ADXT adxt = AIXP_GetAdxt(select->m_Aixp, 0);
 
-INCLUDE_ASM(volToNo__8cAdxTests);
+        if (ADXT_GetStat(adxt) == ADXT_STAT_PREP) {
+            select->m_Info.m_NumSmpl = AIXP_GetNumSmpl(select->m_Aixp);
+            select->m_Info.m_Sfreq = ADXT_GetSfreq(adxt);
+            select->m_Info.m_NumTrack = AIXP_GetNumTrack(select->m_Aixp);
+            select->m_Info.m_NumPhrase = AIXP_GetNumPhrase(select->m_Aixp);
+            select->m_Info.m_NumSong = AIXP_GetNumSong(select->m_Aixp);
+            aixpDestroy(select, &afs->m_Pause);
+            return 1;
+        }
+    } else {
+        ADXT_WRK *select = &afs->m_Select;
 
-INCLUDE_ASM(func_00380870);
+        if (ADXT_GetStat(select->m_Adxt) >= ADXT_STAT_PREP) {
+            select->m_Info.m_NumSmpl = ADXT_GetNumSmpl(select->m_Adxt);
+            select->m_Info.m_Sfreq = ADXT_GetSfreq(select->m_Adxt);
+            select->m_Info.m_NumChan = ADXT_GetNumChan(select->m_Adxt);
+            select->m_Info.m_FmtBps = ADXT_GetFmtBps(select->m_Adxt);
+            adxtDestroy(select, &afs->m_Pause);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void cAdxTest::fileGetAcxInfo() {
+    ACX_WRK *acx = &m_Acx;
+    ADXT_WRK *select = &m_Acx.m_Select;
+
+    if (ADXT_GetStat(select->m_Adxt) >= ADXT_STAT_PREP) {
+        select->m_Info.m_NumSmpl = ADXT_GetNumSmpl(select->m_Adxt);
+        select->m_Info.m_Sfreq = ADXT_GetSfreq(select->m_Adxt);
+        select->m_Info.m_NumChan = ADXT_GetNumChan(select->m_Adxt);
+        select->m_Info.m_FmtBps = ADXT_GetFmtBps(select->m_Adxt);
+        adxtDestroy(select, &acx->m_Pause);
+        acx->m_IdMax = acx->m_pFile->m_FileNum;
+        acx->m_IdMax = SwapEndian(acx->m_IdMax);
+        m_Step = FILE_STEP_SELECT;
+    }
+}
+
+void cAdxTest::fileDispError(sdeTestMenu *menu, unsigned char step) {
+    unsigned char *error;
+
+    if (step == FILE_STEP_ADX_ERROR) {
+        error = &m_Adx[m_Block].m_Error;
+    } else if (step == FILE_STEP_AIX_ERROR) {
+        error = &m_Aix.m_Error;
+    } else if (step == FILE_STEP_AFS_ERROR) {
+        error = &m_Afs.m_Error;
+    } else {
+        error = &m_Acx.m_Error;
+    }
+    if (menu->m_KeyTrg & sdeTestMenu::KEY_CROSS) {
+        m_Step = FILE_STEP_SELECT;
+        *error = 0;
+        return;
+    }
+    if (*error == ERROR_HANDLE) {
+        DebugPrintf(3, 20, 10, handleErrorName[step - FILE_STEP_ADX_ERROR]);
+    } else {
+        DebugPrintf(3, 20, 10, fileErrorName[*error - 1]);
+    }
+    DebugPrintf(3, 21, 10, "Press \x02 key.");
+}
+
+INCLUDE_ASM(fileDispDirError__8cAdxTestP11sdeTestMenu);
+
+INCLUDE_ASM(fileDisp__8cAdxTest);
+
+void cAdxTest::fileDispCursor() {
+    int y = m_FileCsr - m_FileTop + 7;
+
+    DebugPrintf(3, y, 12, ">");
+}
+
+void cAdxTest::dispCursor(short x, short y, unsigned int color, unsigned int z) {
+    short pos[4][2];
+
+    pos[0][0] = x;
+    pos[0][1] = y;
+    pos[1][0] = x + 200;
+    pos[1][1] = y;
+    pos[2][0] = x;
+    pos[2][1] = y + 8;
+    pos[3][0] = x + 200;
+    pos[3][1] = y + 8;
+    DrawRect(pos, color, z);
+}
+
+void cAdxTest::releaseAll() {
+    adxStopAll();
+    aixpRelease(&m_Aix.m_Play, &m_Aix.m_Pause);
+    afsRelease();
+    acxRelease();
+}
+
+void cAdxTest::smplToTime(int sfreq, int num, int *hour, int *min, int *sec, int *csec) {
+    int time;
+
+    if (sfreq <= 0 && num <= 0) {
+        time = 0;
+    } else {
+        time = (int)((float)num / (float)sfreq * 100.0f);
+    }
+    *hour = time / (100 * 60 * 60);
+    *min = time / (100 * 60) - *hour * 60;
+    *sec = time / 100 - *hour * (60 * 60) - *min * 60;
+    *csec = time % 100;
+}
+
+short cAdxTest::volToNo(short vol) {
+    for (short i = 0; i < VOL_NO_MAX + 1; i++) {
+        if (vol == deciBelTbl[i]) {
+            return i;
+        }
+        if (vol < deciBelTbl[i]) {
+            short half = deciBelTbl[i] - deciBelTbl[i - 1];
+            short mid = deciBelTbl[i] - (half >> 1);
+
+            if (vol < mid) {
+                return i - 1;
+            }
+            return i;
+        }
+    }
+    return -1;
+}
+
+unsigned int SwapEndian(unsigned int n) {
+    return (n << 24) | ((n << 8) & 0xFF0000) | ((n >> 8) & 0xFF00) | (n >> 24);
+}
