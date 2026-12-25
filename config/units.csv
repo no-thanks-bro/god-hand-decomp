@@ -371,7 +371,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x31da48,literals_450f48,guess,none,2,,
 0x31da48,literals_450fb0,guess,none,2,,
 0x372c68,sde_system,guess,range,2,,
-0x375860,file_375860,guess,init,2,,
+0x375860,sde_ssq,guess,init,2,,
 0x378540,sde_testmenu,guess,names,2,,0x378180-0x378540
 0x37be98,literals_45c028,guess,none,2,,
 0x37be98,sde_adx,guess,names,2,,0x37be98-0x37da28
