@@ -3,15 +3,24 @@
 #define CEVENT_H
 
 #include "types.h"
+#include "Sys.h"
 #include "cObj.h"
+#include "cScenario.h"
 #include "vec.h"
 
 class cObjBase;
 
 /* where the game goes on after a scene */
 struct EVENT_RESERVE {
-    int m_Flag;     /* 0x00 */
-    int field_0x04; /* 0x04 */
+    enum eFlag { /* the numbers of the bits */
+        RESERVE_ON = 0,
+        RESERVE_POSITION = 1, /* m_RoomNo, m_Pos and m_AngY count, not m_PointNo */
+        RESERVE_SAVE_ENABLE = 3,
+        RESERVE_SAVE_ENABLE2 = 4
+    };
+
+    int m_Flag;     /* 0x00 eFlag */
+    int m_EventNo;  /* 0x04 */
     u16 m_RoomNo;   /* 0x08 */
     u16 m_PointNo;  /* 0x0A */
     cVec m_Pos;     /* 0x10 */
@@ -54,6 +63,31 @@ public:
     u8 field_0x34;             /* 0x34 */
     EVENT_RESERVE *m_pReserve; /* 0x38 */
     u16 field_0x3c;            /* 0x3C */
+
+    /* after the scene that was reserved: goes to the room or the point that belongs to it */
+    void beginReserveJump() {
+        m_pReserve->m_Flag &= 0xFFFFFFFE;
+        if (isSetReserveEventPosition()) {
+            if (Sys.m_RoomNo != m_pReserve->m_RoomNo) {
+                if (isSetReserveEventSaveEnable2()) {
+                    Sce()->beginRoomJump(getReserveRoomNo(), getReserveJumpPosition(), getReserveJumpAngY(), 0, 0, 0);
+                } else {
+                    Sce()->beginRoomJump(getReserveRoomNo(), getReserveJumpPosition(), getReserveJumpAngY(), 0, 0, 1);
+                }
+            }
+        } else if (isSetReserveEventSaveEnable2()) {
+            Sce()->beginRoomJump(getReserveJmpPointNo(), 0, 2, 0);
+        } else {
+            Sce()->beginRoomJump(getReserveJmpPointNo(), 0, 2, 1);
+        }
+    }
+    f32 getReserveJumpAngY() { return m_pReserve->m_AngY; }
+    cVec getReserveJumpPosition();
+    u16 getReserveJmpPointNo() { return m_pReserve->m_PointNo; }
+    u16 getReserveRoomNo() { return m_pReserve->m_RoomNo; }
+    int isSetReserveEventSaveEnable2() { return (m_pReserve->m_Flag >> EVENT_RESERVE::RESERVE_SAVE_ENABLE2) & 1; }
+    int isSetReserveEventPosition() { return (m_pReserve->m_Flag >> EVENT_RESERVE::RESERVE_POSITION) & 1; }
+    bool isSetReserveEvent() { return ((m_pReserve->m_Flag >> EVENT_RESERVE::RESERVE_ON) & 1) != 0; }
 };
 
 extern cEvent Event;

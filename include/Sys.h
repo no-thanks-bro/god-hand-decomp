@@ -2,13 +2,19 @@
 #ifndef SYS_H
 #define SYS_H
 
+#include "types.h"
+
 /* GUESS: the name of this class; the game has none for it */
 class cSys {
 public:
-    unsigned char m_Unknown[0x5D8]; /* 0x000 */
-    unsigned int m_StopFlag;        /* 0x5D8 GUESS: the bits that a sub screen sets while the game waits behind it */
-    unsigned int m_Unknown5DC;      /* 0x5DC */
-    unsigned int m_StopFlag2;       /* 0x5E0 GUESS: like m_StopFlag */
+    unsigned char m_Unknown[0x584];   /* 0x000 */
+    u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
+    unsigned char m_Unknown588[0x28]; /* 0x588 */
+    unsigned short m_RoomNo;          /* 0x5B0 the room that is played */
+    unsigned char m_Unknown5B2[0x26]; /* 0x5B2 */
+    unsigned int m_StopFlag;          /* 0x5D8 GUESS: the bits that a sub screen sets while the game waits behind it */
+    unsigned int m_Unknown5DC;        /* 0x5DC */
+    unsigned int m_StopFlag2;         /* 0x5E0 GUESS: like m_StopFlag */
 };
 
 extern cSys Sys;

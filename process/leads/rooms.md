@@ -45,3 +45,8 @@ What the headers must give, proven by its functions:
 - `cSnd.h` has only what is called most; the methods with `eBgmPt` and `eBgmReqNo` are missing. `SeCall`: `SE_BLK_EM` looks for the block of the enemy (0x2cba48). `cEm00.h` holds only `EM00_GOTO_TYPE`; its values have no meaning yet.
 - `eObjId` stands in `cObj.h` with one value: rooms need more (`setDropItem`: 0x3d9, 0x3e3, 0x3c2, ...). 0x1NN `pl`, 0x2NN `em`, 0x3NN `om`, 0x4NN `ol`, 0x5NN `ef`, 0x6NN `el` (`cScenario::getObjIdFromStr`).
 - The four operators at 0x30f550 in main: border not tested.
+- **A small inline function that is called in the game though it stands in a class** (`getReserve...`, `isSetReserve...` in r002, r004, r008, r110, r021): the call stands in another inline function of the same class that is defined
+  before it (`cEvent::beginReserveJump` in front of `getReserveJumpAngY`); at that time the compiler has no code for the later one. Called directly from the room's file the same function is inlined (`R002Init`). The order in the class counts.
+  r021 0x1d10 will need another such function in front of `clearReserveEventWork`, `isSetReserveEventSaveEnable`; these two stand before `isSetReserveEventPosition`.
+- `getReserveJumpPosition` is only declared: it copies a `cVec`; the four rooms are open with `INCLUDE_DATA` for that alone.
+- Flags of `Sys` are set and cleared through `bitOn(Sys.m_Flag584, 17)` (a reference); written directly the address is loaded otherwise.
