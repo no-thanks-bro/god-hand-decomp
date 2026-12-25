@@ -100,7 +100,6 @@ public:
 /* the radius is at most half of the height */
 class cCollisionShapeCapsule : public cCollisionShape {
 public:
-    /* GUESS: made nowhere */
     cCollisionShapeCapsule(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) { m_Type = TYPE_CAPSULE; }
     virtual f32 getRadius() { return m_Radius; }
     virtual void setRadius(f32 radius) {
@@ -147,7 +146,6 @@ public:
 
 class cCollisionShapeLine : public cCollisionShape {
 public:
-    /* GUESS: made nowhere */
     cCollisionShapeLine(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) { m_Type = TYPE_LINE; }
     virtual void updateBoundRadius() { m_BoundRadius = sqrtf(m_Line.magnitudeSq()); }
 
@@ -157,7 +155,6 @@ public:
 
 class cCollisionShapePoint : public cCollisionShape {
 public:
-    /* GUESS: made nowhere */
     cCollisionShapePoint(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) { m_Type = TYPE_POINT; }
     virtual void updateBoundRadius() { m_BoundRadius = 0.0f; }
     /* size 0x110 */
@@ -169,7 +166,6 @@ public:
         CORNER_NUM = 8
     };
 
-    /* GUESS: made nowhere */
     cCollisionShapeBox(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) { m_Type = TYPE_BOX; }
     virtual void updateBoundRadius() {
         f32 max = 0.0f;
@@ -226,8 +222,6 @@ public:
         NUM = 4
     };
 
-    cCollisionUserData() { clear(); }
-
     struct Entry {
         Entry() { clear(); }
         ~Entry() {}
@@ -239,6 +233,8 @@ public:
         int m_Key;     /* 0x0 0: free */
         void *m_pData; /* 0x4 */
     };
+
+    cCollisionUserData() { clear(); }
 
     void clear();
     int set(int key, void *p); /* 0: no place is free */
@@ -258,10 +254,10 @@ public:
     };
 
     bool hasRoom() {
-        if (m_Num < HIT_MAX) {
-            return true;
+        if (m_Num >= HIT_MAX) {
+            return false;
         }
-        return false;
+        return true;
     }
     void add(cCollisionUnit *pUnit, f32 distSq) {
         if (hasRoom() == true) {
@@ -293,6 +289,7 @@ public:
 
     cCollisionUnit();
 
+    bool isReportOff() { return (m_ReportFlag & REPORT_OFF) != 0; }
     void setLayer(eCollisionLayer layer);
     void update();
 
@@ -361,8 +358,12 @@ public:
     void checkAll();
     void move();
     cCollisionUnit *createSphere(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, f32 radius);
+    cCollisionUnit *createCapsule(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, const cVec &rot, f32 height, f32 radius);
     cCollisionUnit *createCylinder(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, const cVec &rot, f32 height, f32 radius);
+    cCollisionUnit *createBox(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, const cVec &rot, const cVec *pCorner);
     cCollisionUnit *createRectbox(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, const cVec &rot, const cVec &size);
+    cCollisionUnit *createLine(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, const cVec &rot, const cVec &line);
+    cCollisionUnit *createPoint(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos);
 
     u32 m_HitMask[COLLISION_LAYER_NUM]; /* 0x1C one bit for each layer that can be hit */
     /* size 0x40 */

@@ -19,3 +19,5 @@ main,0x2bb010,getWorldPos__15cCollisionShape,ours
 main,0x2bb018,__dl__15cCollisionShapePvUi,ours
 main,0x2b9db8,vfunc_05__17cCollisionManagerP14cCollisionUnite,ours
 main,0x2ba3f0,vfunc_05__t8cManager1Z14cCollisionUnitP14cCollisionUnite,ours
+main,0x2ba428,__static_initialization_and_destruction_0$cCollisionUnit,static
+main,0x2bb020,_GLOBAL_$I$src_cCollisionUnit.cpp,static

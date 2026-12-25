@@ -1,2 +1,5 @@
 image,addr,name,from
 main,0x1f7d18,__dl__5cUnitPvUi,ours
+main,0x1f7b50,vfunc_02__5cUnit,ours
+main,0x1f7b58,vfunc_03__5cUnit,ours
+main,0x42c320,_vt$5cUnit,types

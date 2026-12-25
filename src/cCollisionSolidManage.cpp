@@ -76,7 +76,26 @@ cCollisionSolidManageUnit *cCollisionSolidManage::findUnit(cGameObj *pObj) {
     return p;
 }
 
-INCLUDE_ASM(CreateUnit__21cCollisionSolidManageP8cGameObjQ225cCollisionSolidManageUnit9ePRIORITYf);
+void cCollisionSolidManage::CreateUnit(cGameObj *pObj, cCollisionSolidManageUnit::ePRIORITY priority, f32 rate) {
+    if (!pObj || findUnit(pObj)) {
+        return;
+    }
+    if (m_pTop) {
+        cCollisionSolidManageUnit *p = m_pTop;
+        while (p->m_pNext) {
+            p = p->m_pNext;
+        }
+        p->m_pNext = new cCollisionSolidManageUnit(pObj, priority, rate);
+        if (p->m_pNext) {
+            m_Num++;
+        }
+    } else {
+        m_pTop = new cCollisionSolidManageUnit(pObj, priority, rate);
+        if (m_pTop) {
+            m_Num++;
+        }
+    }
+}
 
 void cCollisionSolidManage::ReleaseUnit(cGameObj *pObj) {
     cCollisionSolidManageUnit *pPrev = 0;

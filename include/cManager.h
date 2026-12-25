@@ -48,7 +48,29 @@ public:
     virtual void freeWork(void *p) = 0;
     virtual void clearWork(void *p, u32 size) = 0;
     virtual void vfunc_05(T *pUnit, ...);       /* does nothing */
-    virtual void release(T *pUnit);             /* as m_ReleaseMode says */
+    /* as m_ReleaseMode says */
+    virtual void release(T *pUnit) {
+        if (!pUnit) {
+            return;
+        }
+        if (pUnit->isUsed()) {
+            unlink(pUnit);
+        }
+        switch (m_ReleaseMode) {
+        case RELEASE_AT_ONCE:
+            if (pUnit->isUsed()) {
+                delete pUnit;
+                pUnit->m_Flag = 0;
+            }
+            break;
+        case RELEASE_NEXT:
+            pUnit->m_Flag |= cUnit::FLAG_RELEASE | cUnit::FLAG_RELEASE_NEXT;
+            break;
+        case RELEASE_LATER:
+            pUnit->m_Flag |= cUnit::FLAG_RELEASE;
+            break;
+        }
+    }
     virtual int construct(T *pUnit, u32 id) = 0; /* 0: failed */
 
     int init();
@@ -67,12 +89,13 @@ public:
         m_pTop = pUnit;
     }
     void unlink(T *pUnit) {
-        if (m_pTop == pUnit) {
+        T *p = m_pTop;
+        if (p == pUnit) {
             m_pTop = (T *)pUnit->m_pNext;
             pUnit->m_pNext = 0;
             return;
         }
-        for (T *p = m_pTop; p->m_pNext; p = (T *)p->m_pNext) {
+        for (; p->m_pNext; p = (T *)p->m_pNext) {
             if (p->m_pNext == pUnit) {
                 p->m_pNext = pUnit->m_pNext;
                 pUnit->m_pNext = 0;
