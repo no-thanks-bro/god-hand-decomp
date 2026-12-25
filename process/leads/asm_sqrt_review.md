@@ -10,7 +10,7 @@
 | without | 100 | 1 (`r206`, 0x15e0) | 101, in 67 functions |
 
 - "101 of 155" in the queue mixes two counts: it is 100 of 155 in main, 101 of 166 in all. The list of places in the note is right, also 0x33e6b8 (its test stands 12 instructions further down).
-- It is one instruction, nothing constant stands around it. Registers: 31 different pairs, as an operand of the compiler gives them.
+- It is one instruction, nothing constant stands around it. Registers: 32 different pairs, as an operand of the compiler gives them.
 - Looked for as a refutation, not found: one in a delay slot, one away from the start of its line. **All 100 in main have two or more `nop` in front**, so each is the first instruction behind a label.
   Of the 55 with the test 5 have none. The place in `r206` (no `-g`) has none either.
 - `rsqrt.s` does not occur in any function. The compiler has patterns for it, for a reciprocal root under `-ffast-math`; 0x1a7284 divides by a bare root and uses `div.s`.
@@ -65,7 +65,7 @@ double forms; guards `x < 0`, `x >= 0`; the result compared with itself before u
 | result through a reference | 0 |
 
 So: `volatile`, an inline function, the argument by value, two operands. This decides the open point of the note about `"+f"`. Whether the result has a variable of its own cannot be told.
-**Name:** none found. The texts of the main program with "sqrt" in them are only `sqrtf`; the modules were not searched. A name we give is a guess and has to be marked so.
+**Name:** none found. The only text with "sqrt" in it, in main and in all modules, is `sqrtf`. A name we give is a guess and has to be marked so.
 
 ## Reasons on both sides
 - For the assembly: no switch of the compiler reaches the test for part of a file; both kinds stand in one function; the instruction is a wall for the order of the others, which only `volatile` gives; 11 functions of different files match.
