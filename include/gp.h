@@ -1,0 +1,37 @@
+/* Drawing of single polygons: each call writes a packet and puts it into an ordering table. */
+#ifndef GP_H
+#define GP_H
+
+#include "types.h"
+
+/* The ordering table that a packet goes into. The values have no names yet. */
+enum eOtType {
+    OT_TYPE_7 = 7
+};
+
+/* What differs from the usual settings of a polygon; m_Flag tells which members count. */
+class GP_INFO {
+public:
+    enum {
+        UV_RECT = 0x01,  /* m_Uv: left, top, right, bottom */
+        UV_POINT = 0x10, /* m_Uv: u and v of each of the four points */
+        TEST = 0x20,
+        ALPHA = 0x40
+    };
+
+    GP_INFO() { m_Flag = 0; }
+
+    u32 m_Flag;     /* 0x00 */
+    f32 m_Uv[8];    /* 0x04 */
+    f32 m_Unknown24; /* 0x24 */
+    f32 m_Unknown28; /* 0x28 */
+    u32 m_Unknown2C; /* 0x2C */
+    u64 m_Test;     /* 0x30 TEST register of the GS */
+    u64 m_Alpha;    /* 0x38 ALPHA register of the GS */
+    u64 m_Unknown40; /* 0x40 flag 0x80 */
+};
+
+/* GUESS: the name. A rectangle of one colour, turned by angle; places and sizes in 1/16 of a pixel. */
+void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const GP_INFO *info, eOtType otType, u32 otNo, u32 corner);
+
+#endif

@@ -1,0 +1,6 @@
+image,addr,name,from
+main,0x307388,move__9classFADE,ours
+main,0x3077b0,init__9classFADE,ours
+main,0x3077e8,stopCk__FUi,ours
+main,0x307840,__7GP_INFO,ours
+main,0x307878,bitCkTop__FPCUiUi,ours

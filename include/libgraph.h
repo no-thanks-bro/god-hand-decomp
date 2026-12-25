@@ -1,6 +1,67 @@
-/* The library of the Graphics Synthesizer. */
-#ifndef _LIBGRAPH_H_
-#define _LIBGRAPH_H_
+/* The parts of Sony's graphics library that the game uses. */
+#ifndef LIBGRAPH_H
+#define LIBGRAPH_H
+
+#include "types.h"
+
+struct sceGifTag {
+    u64 NLOOP : 15;
+    u64 EOP : 1;
+    u64 pad16 : 16;
+    u64 id : 14;
+    u64 PRE : 1;
+    u64 PRIM : 11;
+    u64 FLG : 2;
+    u64 NREG : 4;
+    u64 REGS;
+};
+
+struct sceGsDispEnv {
+    u64 pmode;
+    u64 smode2;
+    u64 dispfb;
+    u64 display;
+    u64 bgcolor;
+};
+
+/* a register of the GS and its number, as a packet has them */
+struct sceGsAddrData {
+    u64 data;
+    u64 addr;
+};
+
+struct sceGsDrawEnv {
+    sceGsAddrData frame;
+    sceGsAddrData zbuf;
+    sceGsAddrData xyoffset;
+    sceGsAddrData scissor;
+    sceGsAddrData prmodecont;
+    sceGsAddrData colclamp;
+    sceGsAddrData dthe;
+    sceGsAddrData test;
+};
+
+struct sceGsClear {
+    sceGsAddrData testa;
+    sceGsAddrData prim;
+    sceGsAddrData rgbaq;
+    sceGsAddrData xyz2a;
+    sceGsAddrData xyz2b;
+    sceGsAddrData testb;
+};
+
+/* two pictures that take turns, each drawn in both contexts */
+struct sceGsDBuffDc {
+    sceGsDispEnv disp[2];
+    sceGifTag giftag0;
+    sceGsDrawEnv draw01;
+    sceGsDrawEnv draw02;
+    sceGsClear clear0;
+    sceGifTag giftag1;
+    sceGsDrawEnv draw11;
+    sceGsDrawEnv draw12;
+    sceGsClear clear1;
+};
 
 extern "C" {
 int sceGsSyncV(int mode);

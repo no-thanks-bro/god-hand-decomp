@@ -3,6 +3,8 @@
 #define SYS_H
 
 #include "types.h"
+#include "bit.h"
+#include "libgraph.h"
 
 /* GUESS: the name of this class; the game has none for it */
 class cSys {
@@ -12,7 +14,11 @@ public:
         FLAG594_NO_ALLOC = 0x80000 /* no heap gives out memory */
     };
 
-    unsigned char m_Unknown[0x584];   /* 0x000 */
+    unsigned char m_Unknown[0x220];   /* 0x000 */
+    sceGsDBuffDc m_DBuff;             /* 0x220 */
+    unsigned char m_Unknown550[0x14]; /* 0x550 */
+    int m_Unknown564;                 /* 0x564 classFADE::start shifts the number of frames to the left by it */
+    unsigned char m_Unknown568[0x1C]; /* 0x568 */
     u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
     unsigned int m_Unknown588;        /* 0x588 */
     u32 m_Flag58c[2];                 /* 0x58C asked for by the number of the bit, 0x35 in r104 and r806 */
@@ -25,8 +31,13 @@ public:
     unsigned int m_StopFlag2;         /* 0x5E0 GUESS: like m_StopFlag */
     u32 m_Unknown5E4[2];              /* 0x5E4 */
     u32 m_Flag5ec;                    /* 0x5EC 0x40000000: the enemy of r704 has come apart */
+    unsigned char m_Unknown5F0[0x1C]; /* 0x5F0 */
+    u32 m_BgColor;                    /* 0x60C 0x00BBGGRR, for BG_MODE_COLOR */
 };
 
 extern cSys Sys;
+
+/* GUESS: the name; 14: classFADE stands still */
+inline u8 stopCk(u32 no) { return bitCkTop(&Sys.m_StopFlag2, no); }
 
 #endif

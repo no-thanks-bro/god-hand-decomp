@@ -11,4 +11,7 @@ inline void bitOff(u32 &flag, int no) { flag &= ~(1 << no); }
 /* the same for flags that fill several words */
 inline bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }
 
+/* The same for a row of words, counted from the highest bit of the first word. */
+inline u8 bitCkTop(const u32 *flag, u32 no) { return (flag[no >> 5] & (0x80000000 >> (no & 31))) != 0; }
+
 #endif
