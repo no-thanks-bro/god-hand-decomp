@@ -26,6 +26,7 @@ config/compiler.json:
   units     {"src/x.cpp": {"profile": id, "cflags": replaces, "add": appended,
              "images": {"r000": "-DROOM=0", "r100": "-DROOM=0x100"}}}   (appended for that image)
   main      flags of all files of the main program, before "add": the game compiled it with -g, the modules without (docs/compiler.md).
+  main_cpp  the same for its C++ files only (options that the C compiler does not know)
             A file belongs to it when it is compiled for the image main, without --image when it is in src/ and not in src/modules/
   -O level of a file in src/: "opt" {module: level} for the module it is compiled for (--image), or when the
   module is a directory or the name in its path,
@@ -108,6 +109,8 @@ def settings(src, profile=None, flags=None, image=None, add=""):
         image = next(iter(images))
     main = image == "main" if image else bool(re.match(r"src/(?!modules/)", rel(src)))
     main = cfg.get("main", "") if main and flags is None and re.match(r"\.(c|cc|cpp)$", os.path.splitext(src)[1]) else ""
+    if main and not src.endswith(".c"):
+        main += " " + cfg.get("main_cpp", "")
     more = " ".join(x for x in (main, unit.get("add", ""), images.get(image, ""), add) if x)
     cflags = flags if flags is not None else unit.get("cflags", prof.get("cflags", ""))
     if flags is None and "cflags" not in unit and rel(src).startswith("src/"):

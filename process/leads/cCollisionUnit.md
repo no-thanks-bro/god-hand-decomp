@@ -17,5 +17,5 @@
 - **`-fno-static-dtors`** (an option of the compiler build itself, "Generate static destructors"): static objects of main are never destroyed. The initializers of `cCollisionUnit`, `cHeatSys`,
   `cTaskManager`, `cCollisionScroll` only construct, though the classes have a virtual destructor; without the option the destructor is called there (62.50%, with it a match).
   The 9 finished files of main with a static object match with and without it. The module `McPort` has a `_GLOBAL_$D$` function, so the modules were compiled without it.
-  Not set yet; it belongs into the flags of all of main (`config/compiler.json`).
+  Live for all of main since 25 December 2026 (`config/compiler.json`).
 - `tools/ps2as.py` stops with "a branch that misses its label" at a short loop behind `.p2align 3` (`unlink` of `cManager` as a function of its own, `scratch` only); no file of the game needs it so far.

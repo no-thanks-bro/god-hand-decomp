@@ -1,6 +1,6 @@
 # The compiler
 
-The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions -fbyte-bool`**, the main program without its sound code also with `-g`. `tools/get_compilers.sh` fetches it,
+The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions -fbyte-bool`**, the main program without its sound code also with `-g -fno-static-dtors`. `tools/get_compilers.sh` fetches it,
 `config/compiler.json` holds the settings.
 
 ## The build
@@ -45,6 +45,9 @@ The same functions with build 1.36:
 - `-O3` puts small functions of a file into their callers by itself. The game does not: in `src/cRelSys.cpp` nine functions match with `-O2`, eight with `-O3` (`linkNoAlloc` calls
   `cRel::linkNoAlloc`, which stands above it).
 - `-fbyte-bool`: `bool` has one byte (without it four). A `bool` function that returns `a && b` keeps its result in a register of a byte: `slti` into one register, a copy, `andi 0xff`.
+- `-fno-static-dtors` (main program without its sound code): a static object is constructed at the start and never destroyed. The start functions of `cCollisionUnit`, `cHeatSys`, `cTaskManager`, `cCollisionScroll` and `cScenario` only construct,
+  though the classes have a destructor; without the option the compiler adds the call of the destructor and a function `_GLOBAL_$D$...`. The module `McPort` has such a function, so the modules were compiled without the option,
+  and `sde_system` calls the destructor of its static object: the sound code, which has no `-g` either, was compiled apart.
   The game has this at 576 places; with a `bool` of four bytes no source gives it.
 - `-fno-exceptions`: with exceptions, a function with a local object that has a destructor leaves an entry in `.gcc_except_table`. In the main program and all 81 modules only functions
   of the runtime library have one.
