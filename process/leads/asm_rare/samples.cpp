@@ -65,7 +65,7 @@ void Om::func() {
         spd.z = -0.1f;
         rno++;
     case 3:
-        func_0014FA60(this, ry, 1.0f);
+        this->addNullSpeedDir(ry, 1.0f);
         rx += -0.1745329201221466f;
         spd -= 0.02f;
         if (timer < 15) {

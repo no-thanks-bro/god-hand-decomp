@@ -42,8 +42,13 @@
 - `cOmSub` (`include/cOmSub.h`, 0x160 bytes): the movement of one joint. `cOl2c` has it at 0x610. `cOmDoor2` has an object of the same size and with 14 vectors at the same place: try `cOmSub m_Sub;` there for `cOmDoor2::cOmDoor2()`.
 - A rate that is changed in place (`rate = (1.0f - rate) / 0.3f;`) and a difference in two steps (`int hp = m_Hp; hp -= damage;`) gave the registers in `cOl2c`.
 - A temporary number of `getParts` lies on the stack where a vector was: the vectors stand in a block `{ }`; `size` in front of it, `box` and `ofs` inside (`cOm01::Initialize`). A loop over the pieces ends with `m_PartsNum != i`, the member first.
-- `cOmDoor2` is complete but for `setObjCollision`, `cOmDoor` but for that, `Initialize`, `setAllPiece`, `R0_break`, `setOpen`, `checkTouch` (`process/parked/cOmDoor/`, each with its cause). Both `setObjCollision` wait only for the helper in `asm_vec.md`.
+- `cOmDoor2` is complete, `cOmDoor` but for `R0_break` (`process/parked/cOmDoor/`).
 - `include/turn.h`: `Turn_dest`, `Turn_dest_dir`, `Dest_ck`. `cCollisionScrollSolid` (`cCollisionScroll.h`): the objects that touch it at 0x34, their number at 0x54.
-- Part O6, not begun: `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+- Part O6, not begun: `cOmb2`, b6, bb, bd, eb, `cOm71`, 15.
+- `cOm49`: the numbers of the effects stand before their types (`m_DamageEffId`, `m_BreakEffId`, `m_DamageEffType`, `m_BreakEffType`, then the sounds).
+- `cOm15`: `cOmBase` with a timer of the states at 0x600, a timer at 0x602 (30 at the start), `m_pDamageTake` at 0x604; meshes of layer 0 and 0x40; `R0_func` is a local table in `Move()` (`OM_FUNC`).
+- `cOmeb`: number of the tutorial at 0x600 (-1), timer at 0x602; 0x1bf7d8 is the function of the action button, 0x1bf8c8 the task that it starts with `Sce()->taskExec`; it turns 6 degrees in each frame.
+- `cOmbd`: two vectors at 0x600 and 0x610 (the second is the speed of `calcParabolaVector`), `m_pDamageGive` 0x620, `m_pDamageTake` 0x624, timer 0x628, a sound 0x62C, 0x630 = 1 after its first state; no draft yet.
+- `cObjBase::addNullSpeedDir(angY, rate)`: moves the object by `field_0x330`, turned to a direction.
 - Part O5, files made, no function written yet: `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. The constructors show a `cOmSub`: `cOl22` at 0x610 (then a `cVec` at 0x770), `cOl29` at 0x600 (then a `u8` at 0x764, read by five functions).
   `cOl22` has two `u8` at 0x600 and 0x601 (the second is read, the first only written). Both have `setOpen`, `setOpenFix`, `setCloseFix`, `isOpen`, `cOl29` also `setClose`; the names are the game's.

@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x1bbc08,R0_move__5cOmbf,ours
+main,0x1bbe48,R0_die__5cOmbf,ours
+main,0x3bddb8,R0_func,static

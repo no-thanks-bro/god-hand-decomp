@@ -26,6 +26,7 @@ public:
     void KageDraw();
     void addNullSpeed(f32);
     void addNullSpeed_Rotation(f32);
+    void addNullSpeedDir(f32 angY, f32 rate); /* moves it by field_0x330, turned to the direction angY */
     void SetSeqEffect();
 
     cVec field_0x310;                    /* 0x310 */

@@ -24,6 +24,7 @@ enum eEffId
 {
     eEffId_0,
     eEffId_1,
+    eEffId_2 = 2,
     eEffId_3 = 3,
     eEffId_4 = 4,
     eEffId_5 = 5,

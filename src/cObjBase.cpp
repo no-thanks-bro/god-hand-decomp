@@ -26,7 +26,7 @@ INCLUDE_ASM(addNullSpeed__8cObjBasef);
 
 INCLUDE_ASM(addNullSpeed_Rotation__8cObjBasef);
 
-INCLUDE_ASM(func_0014FA60);
+INCLUDE_ASM(addNullSpeedDir__8cObjBaseff);
 
 INCLUDE_ASM(SetSeqEffect__8cObjBase);
 

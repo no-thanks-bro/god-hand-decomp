@@ -69,8 +69,8 @@ public:
     cVec field_0x550;     /* 0x550 */
     int m_DropItem;       /* 0x560: eObjId, 0xFFFF = none */
     int field_0x564;      /* 0x564 */
-    u16 field_0x568;      /* 0x568 ? */
-    u16 field_0x56a;      /* 0x56A ? */
+    s16 m_StateTimer;     /* 0x568: frames, for the states of an object (cOmbf) */
+    s16 m_SeTimer;        /* 0x56A GUESS: frames until the next sound (cOmbf) */
     s16 field_0x56c;      /* 0x56C */
     s16 field_0x56e;      /* 0x56E ? */
     s16 m_MotionEffNo;    /* 0x570: the effect of SetMotionEffect, -1 = none */
