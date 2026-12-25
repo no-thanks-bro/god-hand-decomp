@@ -2,24 +2,21 @@
    owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/. */
 #include <new>
 
-#include "types.h"
 #include "bit.h"
 #include "cGameObj.h"
+#include "cMovie.h"
+#include "cPlBase.h"
 #include "cScenario.h"
 #include "Sys.h"
+#include "types.h"
 
 /* stand-ins: begin */
-class cMovie { public: int Start(int no, bool a); void Stop(u32 id); int GetStatus(u32 id); u8 f[0x28]; };
-extern cMovie Movie;
-class cPlBase : public cGameObj { public: void setHp(s16 hp) { if (hp >= m_Hp) { m_HpMax = m_Hp; } else { m_HpMax = hp; } } };
-cPlBase *Getplayer();
 class classFADE {
 public:
     void start(u32 a, u32 frames, u32 b, u32 color, u32 c, u32 d);
     u8 field_0x00[0x28];
 };
 extern classFADE Fade;
-inline bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }
 void KeyStop();
 void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
 void displayScrollLayer(u32 layer, bool on);

@@ -2,38 +2,22 @@
    #includes of the owners' headers in their place (process/leads/rooms.md, last section, says what these must give), and move the file to src/modules/. */
 #include <new>
 
-#include "types.h"
-#include "Sys.h"
+#include "bit.h"
+#include "cCockpit.h"
+#include "cCoreSave.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
+#include "cGameObj.h"
+#include "cPlBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
 #include "espSys.h"
-#include "cGameObj.h"
+#include "Sys.h"
+#include "types.h"
 
 /* stand-ins: begin */
-/* bit.h */
-inline bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }
-/* cCockpit.h */
-class cCockBossBar { public: void roomInit(); u8 f[0xB8]; int m_B8; u8 g[0x14]; };
-class cCockMiddleBoss { public: void roomInit(); u8 f[0x90]; u32 m_Flag; u8 g[0x2FC]; };
-class cCockpit { public:
-    u8 field_0x0000[0x1DC0];
-    cCockBossBar m_BossBar;
-    cCockMiddleBoss m_MiddleBoss;
-};
-extern cCockpit *Cockpit;
-/* cCoreSave.h */
-struct CORE_SAVE { u8 a[0x14]; u32 m_Flag; };
-class cCoreSave { public:
-    int getCostumeNo();
-    void setCostumeNo(u8 no);
-    int GetOliviaCostumeNo();
-    CORE_SAVE *m_pSave;
-};
-extern cCoreSave CoreSave;
 /* cEmManage.h */
 class cEm00 { public: void offSunglass(bool a); };
 class cEmManage { public: cEm00 *GetEm(u8 no); u8 a[4]; };
@@ -64,11 +48,6 @@ extern classFADE Fade;
 /* setScrollFlagScrollLayer.h */
 void displayScrollLayer(u32 layer, bool on);
 void setAlphaScrollLayer(u32 layer, f32 alpha);
-cGameObj *Getplayer();
-inline void setPosAng(cGameObj *obj, const cVec &pos, f32 angY) {
-    obj->setPos(pos);
-    obj->setRot(cVec(0.0f, angY, 0.0f));
-}
 /* stand-ins: end */
 
 class cR806 {
@@ -86,7 +65,7 @@ static cR806 *pRoom;
 
 void R806Init() {
     pRoom = new cR806;
-    Cockpit->m_BossBar.roomInit();
+    getCockpit()->m_BossBar.roomInit();
     if (!(CoreSave.m_pSave->m_Flag & 0x10000)) {
         Sce()->taskExec(cR806::checkEvent32, -1);
     } else {
@@ -113,7 +92,7 @@ void cR806::checkEvent32() {
     Event.playStartWait(0x32);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
     CoreSave.m_pSave->m_Flag |= 0x10000;
-    setPosAng(Getplayer(), cVec(-0.02f, 2.72f, -7.12f), 0.11f);
+    Getplayer()->setPosAng(cVec(-0.02f, 2.72f, -7.12f), 0.11f);
     cEmWrap boss(0);
     g_EmSet.setEm(boss.m_No);
     SaveManager()->setCheckPoint(false, 0, 0);
@@ -146,7 +125,7 @@ void cR806::checkBattle() {
     if (g_EmManage.GetEm(boss.m_No)) {
         g_EmManage.GetEm(boss.m_No)->offSunglass(true);
     }
-    Cockpit->m_BossBar.m_B8 = 8;
+    getCockpit()->m_BossBar.m_Flag = 8;
     Snd.SetBgmState(BGM_STATE_2);
     while (boss.isDead() != 1) {
         Sce()->sleep(1);

@@ -3,44 +3,22 @@
    getEmNum is the one of r043: see process/parked/r043/r043.cpp. */
 #include <new>
 
-#include "types.h"
 #include "bit.h"
+#include "CasinoWork.h"
+#include "cCockpit.h"
+#include "cCoreSave.h"
 #include "cGameObj.h"
 #include "cHeap.h"
 #include "cObj.h"
+#include "ColiseumBattle.h"
+#include "cPlBase.h"
 #include "cScenario.h"
 #include "Sys.h"
+#include "types.h"
 
 /* stand-ins: begin */
-struct CasinoWork { u32 m_Flag; u8 f[0x3C]; };
-extern CasinoWork g_CasinoWork;
-class cCockScroll { public: void OnScroll(u16 no, u16 a); u8 f[0x110]; };
-class cCockBossBar { public: void roomInit(); u8 f[0xD0]; };
-class cCockMiddleBoss { public: void roomInit(); u8 field_0x000[0x90]; u32 m_Flag; u8 f[0x2FC]; };
-class cCockLastBossBar { public: void roomInit(); u8 f[0xD0]; };
-class cCockpit {
-public:
-    u8 field_0x0000[0x1CB0];
-    cCockScroll m_Scroll;
-    cCockBossBar m_BossBar;
-    cCockMiddleBoss m_MiddleBoss;
-    cCockLastBossBar m_LastBossBar;
-};
-extern cCockpit *Cockpit;
 class cCollisionScroll { public: void SetLayerCollEnable(u8 layer, bool on); u8 f[0x40]; };
 extern cCollisionScroll g_CollScr;
-class cMatrix;
-struct CORE_SAVE { u8 field_0x00[0x14]; u32 m_Flag; };
-class cCoreSave {
-public:
-    void addGodItem(u8 no);
-    void addKillEmNum();
-    int GetOliviaCostumeNo();
-    void setCostumeNo(u8 no);
-    void translateSaveItem(u16 from, u16 to, const cMatrix &mtx);
-    CORE_SAVE *m_pSave;
-};
-extern cCoreSave CoreSave;
 class cDataManager { public: int loadWait(eObjId id, cHeap &heap, bool a); u8 f[0x40]; };
 extern cDataManager g_DataManager;
 extern cHeap RoomHeap;
@@ -56,23 +34,12 @@ public:
     u8 field_0x5b5;
 };
 extern cEmManage g_EmManage;
-class cPlBase : public cGameObj { public: void setHp(s16 hp) { if (hp >= m_HpMax) { m_Hp = m_HpMax; } else { m_Hp = hp; } } };
-cPlBase *Getplayer();
 class classFADE {
 public:
     void start(u32 a, u32 frames, u32 b, u32 color, u32 c, u32 d);
     u8 field_0x00[0x28];
 };
 extern classFADE Fade;
-class ColiseumBattle {
-public:
-    ColiseumBattle();
-    void Initialize();
-    void Main();
-    void PlCtrlOff(bool off);
-    u8 field_0x000[0xCE0];
-};
-inline bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }
 void KeyStop();
 void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
 void displayScrollLayer(u32 layer, bool on);
@@ -95,8 +62,8 @@ static int getEmNum();
 
 void R04fInit() {
     Room() = new cR04f;
-    Cockpit->m_MiddleBoss.roomInit();
-    Cockpit->m_BossBar.roomInit();
+    getCockpit()->m_MiddleBoss.roomInit();
+    getCockpit()->m_BossBar.roomInit();
     if (CoreSave.m_pSave->m_Flag & CORE_FLAG_COLISEUM) {
         cR04f *room = Room();
         g_EmManage.field_0x5b5 = 1;

@@ -31,7 +31,7 @@ cCockPlBar,cCockBase,0x75c,no,177,at least
 cCockPrintData,cCockBase,0x72c,no,4,at least
 cCockRader,cCockBase,0xb2c,no,4,at least
 cCockRoulette,cCockBase,0x77c,no,11,at least
-cCockScroll,cCockBase,0x71c,no,11,at least
+cCockScroll,cCockBase,0x110,yes,11,hand: the next part begins there in the constructor of the cockpit (0x141678)
 cCockSkipIcon,cCockBase,0x94,no,3,at least
 cCockTutorial,cCockBase,0xbc,no,13,at least
 cCollisionManager,cManager<cCollisionUnit>,0x20,no,12,at least

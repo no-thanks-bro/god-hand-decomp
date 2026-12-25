@@ -2,8 +2,8 @@
    owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/. */
 #include <new>
 
-#include "types.h"
 #include "bit.h"
+#include "cCockpit.h"
 #include "cCollisionUnit.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
@@ -13,21 +13,9 @@
 #include "cScenario.h"
 #include "cSnd.h"
 #include "Sys.h"
+#include "types.h"
 
 /* stand-ins: begin */
-class cCockScroll { public: void OnScroll(u16 no, u16 a); u8 f[0x110]; };
-class cCockBossBar { public: void roomInit(); u8 f[0xD0]; };
-class cCockMiddleBoss { public: void roomInit(); u8 field_0x000[0x90]; u32 m_Flag; u8 f[0x2FC]; };
-class cCockLastBossBar { public: void roomInit(); u8 f[0xD0]; };
-class cCockpit {
-public:
-    u8 field_0x0000[0x1CB0];
-    cCockScroll m_Scroll;
-    cCockBossBar m_BossBar;
-    cCockMiddleBoss m_MiddleBoss;
-    cCockLastBossBar m_LastBossBar;
-};
-extern cCockpit *Cockpit;
 class cEmBase : public cObj { public: bool checkDeadFlag(); };
 class cEm00 : public cEmBase { public: void setEm65Separate(); };
 struct EM_NODE { int field_0x00; EM_NODE *m_pNext; cEmBase *m_pEm; };
@@ -40,7 +28,6 @@ public:
     u8 field_0x5b5;
 };
 extern cEmManage g_EmManage;
-inline bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }
 void KeyStop();
 void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
 void displayScrollLayer(u32 layer, bool on);
@@ -63,7 +50,7 @@ static void taskBattle();
 void R704Init() {
     pRoom = new cR704;
     g_RoomSave.getFree(0) = 0;
-    Cockpit->m_BossBar.roomInit();
+    getCockpit()->m_BossBar.roomInit();
     Sce()->taskExec(taskOpening, -1);
 }
 

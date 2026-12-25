@@ -36,6 +36,10 @@ public:
     virtual cVec *getPos() { return m_pPos; }
     virtual cVec *getRot() { return &m_Rot; }
     virtual cVec *getHitCheckPos() { return getPos(); }
+    void setPosAng(const cVec &pos, f32 angY) {
+        setPos(pos);
+        setRot(cVec(0.0f, angY, 0.0f));
+    }
     void initHp(s16 hp) {
         m_HpMax = hp;
         m_Hp = hp;

@@ -5,9 +5,9 @@
    Excluded: about 500 forms of the range test: bool, u8, int, u32, s64 as result, int, u16, s16, u32, eObjId, const u16 & as parameter, two returns, three returns, ?:, &&, a local, case range, one or two nested inline functions. */
 #include <new>
 
-#include "types.h"
 #include "cObj.h"
 #include "cScenario.h"
+#include "types.h"
 
 /* stand-ins: begin */
 class cEmBase : public cObj { public: bool checkDeadFlag(); };

@@ -2,32 +2,20 @@
    owners' headers in their place (process/leads/rooms.md, last section), and move the file to src/modules/. */
 #include <new>
 
-#include "types.h"
 #include "bit.h"
 #include "cEvent.h"
 #include "cGameObj.h"
+#include "cObjBaseArray.h"
+#include "cOmBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "Sys.h"
+#include "types.h"
 
 /* stand-ins: begin */
 class cEmSetParam { public: int setEm(u8 no); void stopEmSet1Time(); u8 f[0x3C]; };
 extern cEmSetParam g_EmSet;
-class cOmBase : public cGameObj { public: u8 field_0x5b0[8]; int field_0x5b8; };
-inline u64 nameToU64(const char *name) {
-    u64 id = 0;
-    for (int i = 0; i < 8 && name[i]; i++) {
-        id |= (u64)name[i] << (i * 8);
-    }
-    return id;
-}
-class cObjBaseArray { public:
-    cOmBase *SearchOM(unsigned long name);
-    cOmBase *SearchOM(const char *name) { return SearchOM(nameToU64(name)); }
-    u8 f[0x40]; };
-extern cObjBaseArray objbaseArray;
-inline bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }
 void KeyStop();
 void Set_bg_mode(u32 a, u8 r, u8 g, u8 b);
 void displayScrollLayer(u32 layer, bool on);
@@ -66,17 +54,17 @@ void cR400::startEvent40() {
     cOmBase *drum0 = objbaseArray.SearchOM("FxDrm0");
     cOmBase *drum1 = objbaseArray.SearchOM("FxDrm1");
     if (drum0) {
-        drum0->field_0x5b8 &= ~0x40;
+        bitOff(drum0->m_OmFlag, 6);
     }
     if (drum1) {
-        drum1->field_0x5b8 &= ~0x40;
+        bitOff(drum1->m_OmFlag, 6);
     }
     Event.playStartWait(0x40);
     if (drum0) {
-        drum0->field_0x5b8 |= 0x40;
+        bitOn(drum0->m_OmFlag, 6);
     }
     if (drum1) {
-        drum1->field_0x5b8 |= 0x40;
+        bitOn(drum1->m_OmFlag, 6);
     }
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->exit();

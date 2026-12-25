@@ -24,7 +24,7 @@ static void taskBattle();
 
 void R703Init() {
     pRoom = new cR703;
-    Cockpit->m_MiddleBoss.roomInit();
+    getCockpit()->m_MiddleBoss.roomInit();
     g_RoomSave.getFree(0) = 0;
     Sce()->taskExec(taskOpening, -1);
 }

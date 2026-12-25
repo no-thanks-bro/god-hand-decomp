@@ -3,28 +3,21 @@
    */
 #include <new>
 
-#include "types.h"
-#include "Sys.h"
+#include "bit.h"
+#include "cCockpit.h"
+#include "cCollisionUnit.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
+#include "cGameObj.h"
+#include "cPlBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
-#include "cGameObj.h"
+#include "Sys.h"
+#include "types.h"
 
 /* stand-ins: begin */
-/* bit.h */
-inline bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }
-/* cCockpit.h */
-class cCockBossBar { public: void roomInit(); u8 f[0xB8]; int m_B8; u8 g[0x14]; };
-class cCockMiddleBoss { public: void roomInit(); u8 f[0x90]; u32 m_Flag; u8 g[0x2FC]; };
-class cCockpit { public:
-    u8 field_0x0000[0x1DC0];
-    cCockBossBar m_BossBar;
-    cCockMiddleBoss m_MiddleBoss;
-};
-extern cCockpit *Cockpit;
 /* cE3.h */
 class cE3 { public: void setEnding(bool a); u8 x[4]; };
 extern cE3 g_E3;
@@ -51,11 +44,6 @@ extern cSceAtManager g_SceAt;
 /* setScrollFlagScrollLayer.h */
 void displayScrollLayer(u32 layer, bool on);
 void setAlphaScrollLayer(u32 layer, f32 alpha);
-cGameObj *Getplayer();
-inline void setPosAng(cGameObj *obj, const cVec &pos, f32 angY) {
-    obj->setPos(pos);
-    obj->setRot(cVec(0.0f, angY, 0.0f));
-}
 /* stand-ins: end */
 
 class cR104 {
@@ -90,7 +78,7 @@ void R104Init() {
         g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
         pRoom->m_JumpPoint = 0;
         displayScrollLayer(2, false);
-        Cockpit->m_BossBar.roomInit();
+        getCockpit()->m_BossBar.roomInit();
     } else {
         g_SceAt.SetDisable(g_SceAt.getJumpPointAt(0));
         g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
@@ -117,7 +105,7 @@ static void taskOpening() {
         g_E3.setEnding(false);
         Sce()->exit();
     }
-    setPosAng(Getplayer(), cVec(-1.44f, 0.0f, 0.3f), -1.47f);
+    Getplayer()->setPosAng(cVec(-1.44f, 0.0f, 0.3f), -1.47f);
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->taskExec(taskBattle, -1);
     Sce()->exit();
@@ -137,9 +125,9 @@ static void taskBattle() {
     obj->Initialize();
     obj->setPos(cVec(-15.7f, 0.2f, -0.15f));
     obj->setRot(cVec(0.0f, -1.5707964f, 0.0f));
-    obj->field_0x560 = 0xa5d;
+    obj->m_DropItem = 0xa5d;
     ((u8 *)obj)[0x676] |= 2;
-    setPosAng(Getplayer(), cVec(-1.44f, 0.0f, 0.3f), -1.47f);
+    Getplayer()->setPosAng(cVec(-1.44f, 0.0f, 0.3f), -1.47f);
     Sce()->sleep(1);
     displayScrollLayer(3, true);
     f32 alpha = 0.1f;

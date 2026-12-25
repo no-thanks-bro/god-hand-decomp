@@ -11,7 +11,17 @@ public:
     virtual ~cPlBase();
     virtual void Move();
     virtual int Initialize();
+    /* GUESS: the name */
+    void setHp(s16 hp) {
+        if (hp >= m_HpMax) {
+            m_Hp = m_HpMax;
+        } else {
+            m_Hp = hp;
+        }
+    }
     /* size 0x5B0 */
 };
+
+cPlBase *Getplayer();
 
 #endif

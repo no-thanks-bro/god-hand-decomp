@@ -53,6 +53,13 @@ What the headers must give, proven by its functions:
 - `getReserveJumpPosition` is only declared: it copies a `cVec`; the four rooms are open with `INCLUDE_DATA` for that alone.
 - Flags of `Sys` are set and cleared through `bitOn(Sys.m_Flag584, 17)` (a reference); written directly the address is loaded otherwise.
 
+## State of the headers (the parked rooms include them already; what is left between their marks is what is really missing)
+
+- There: `bit.h` (`bitCk`), `cCockpit.h` with `cCockScroll`, `cCockBossBar`, `cCockMiddleBoss`, `cCockLastBossBar` and `getCockpit()` (the form with a reference, used in all rooms), `cCoreSave.h` (`CORE_SAVE`, 0x14A0 bytes, layout read from
+  all small functions of the class), `ColiseumBattle.h`, `CasinoWork.h`, `cObjBaseArray.h` (`SearchOM`), `cMovie.h`, `cHeatSys.h`, `cPlBase.h` (`Getplayer`, `setHp`), `cGameObj::setPosAng`.
+- Missing: r04e: `classFADE.h`. r023: `classFADE.h`, `bg_mode.h`, `KeyStop`. r400, r202: `cEmSetParam` (and nothing else). r401: `cEmSetParam`, `cSceAtManager`. r704: `cEmManage`. The others: see their marks.
+- `cOmBase::m_OmFlag` bit 6: r400 clears it on the two drums for a scene and sets it again; with `bitOn`, `bitOff` it matches, meaning open (`eOmFlag`).
+
 ## Headers that r104, r110, r403, r806 wait for (each matches complete with stand-ins: `process/parked/r104/` and so on)
 
 - `bit.h` still needs for several words `bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }`: `bitCk(Sys.m_Flag58c, 0x35)` gives

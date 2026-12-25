@@ -2,25 +2,18 @@
    #includes of the owners' headers in their place (process/leads/rooms.md, last section, says what these must give), and move the file to src/modules/. */
 #include <new>
 
-#include "types.h"
+#include "cCockpit.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
+#include "cGameObj.h"
+#include "cPlBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
-#include "cGameObj.h"
+#include "types.h"
 
 /* stand-ins: begin */
-/* cCockpit.h */
-class cCockBossBar { public: void roomInit(); u8 f[0xB8]; int m_B8; u8 g[0x14]; };
-class cCockMiddleBoss { public: void roomInit(); u8 f[0x90]; u32 m_Flag; u8 g[0x2FC]; };
-class cCockpit { public:
-    u8 field_0x0000[0x1DC0];
-    cCockBossBar m_BossBar;
-    cCockMiddleBoss m_MiddleBoss;
-};
-extern cCockpit *Cockpit;
 /* cEmSetParam.h */
 class cEmSetParam {
 public:
@@ -44,11 +37,6 @@ extern cSceAtManager g_SceAt;
 /* setScrollFlagScrollLayer.h */
 void displayScrollLayer(u32 layer, bool on);
 void setAlphaScrollLayer(u32 layer, f32 alpha);
-cGameObj *Getplayer();
-inline void setPosAng(cGameObj *obj, const cVec &pos, f32 angY) {
-    obj->setPos(pos);
-    obj->setRot(cVec(0.0f, angY, 0.0f));
-}
 /* stand-ins: end */
 
 class cR403 {
@@ -65,8 +53,8 @@ static cR403 *pRoom;
 
 void R403Init() {
     pRoom = new cR403;
-    Cockpit->m_MiddleBoss.roomInit();
-    Cockpit->m_MiddleBoss.m_Flag &= 0x7FFFFFFF;
+    getCockpit()->m_MiddleBoss.roomInit();
+    getCockpit()->m_MiddleBoss.m_Flag &= 0x7FFFFFFF;
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CLEAR)) {
         Sce()->taskExec(cR403::checkBattle, -1);
     }
@@ -86,11 +74,11 @@ void cR403::checkBattle() {
         }
         Event.playStartWait(0x4a);
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
-        setPosAng(Getplayer(), cVec(-0.92f, 0.0f, 1.99f), 3.1f);
+        Getplayer()->setPosAng(cVec(-0.92f, 0.0f, 1.99f), 3.1f);
         SaveManager()->setCheckPoint(false, 0, 0);
     }
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
-    Cockpit->m_MiddleBoss.m_Flag |= 0x80000000;
+    getCockpit()->m_MiddleBoss.m_Flag |= cCockMiddleBoss::FLAG_SHOW;
     Snd.SetBgmState(BGM_STATE_1);
     cEmWrap em0(0);
     cEmWrap em1(1);
