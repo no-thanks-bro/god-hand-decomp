@@ -14,13 +14,25 @@
 - `_Alloc_traits<cObj *, ...>::_S_instanceless` (45 modules) is a static member of a template and stands behind all `.rodata`: row `inline`, column `.rodata`. In r501 jump tables of inline functions stand behind it
   too; there the column is empty, and the last file keeps them. Settle this before r501 is complete.
 
-## The skeleton (r703 is written: `process/parked/r703/r703.cpp`, all 5 functions match; it waits for the headers of other owners. r207 and r502 only read)
+## The skeleton (model: `src/modules/r703.cpp`; r207 and r502 are the smallest rooms, all three complete)
 
 - `RxxxInit()` makes the room's object with `new` (1 byte in the small rooms, so a class without members; other rooms name it `cRxxx`) and keeps it in a static pointer, the first word of the room's `.bss`; `RxxxMove()` is often empty. r207 and r502 are only that.
 - Then the room's tasks, static functions without a name: `g_Sce->taskExec(func, -1)` starts one, `g_Sce` + 0x20 is the running `cTaskWork` (`cTaskManager` at 0x1c, its member 4): `sleep(n)` and `exit()` are called on it, surely
   through small inline functions of `cScenario`. Waiting: `while (!g_Sce->isEventStartOk()) sleep(1)`.
 - `g_RoomSave` holds a pointer; the word at 4 of what it points to are the room's flags (0x80000000 the opening scene was shown, 0x40000000 the room is done, in r703). `getFree(n)` gives the address of one of 16 free words.
 - r703: `func_00000210` = opening scene (event 0x7a), check point, then `func_000003C8`; that one waits until the enemy 0 (`cEmWrap`, first byte = number) is dead, then `func_00000300` = jump to room 0x701.
-- Global pointers in r703: `taskClear` (0x300) shows the form. After the store into the flags of `g_RoomSave` the game loads `g_Sce` late: with `cScenario *g_Sce` 95.9% (`order`), with an object that holds the pointer
-  and has `operator->` it matches. `R703Init`, `taskOpening` (0x210) and `taskBattle` (0x3c8) match with both forms, so they prove nothing. `g_SaveManager`, `Cockpit` and the pointer in `g_RoomSave` were tried only as plain pointers and match.
+- **Global pointers, the pattern for all rooms**: `Sce()->taskExec(...)`, `SaveManager()->setCheckPoint(...)`: inline functions in `cScenario.h` and `cSaveManager.h` that return a reference to the pointer
+  (`docs/compiler.md`). A room's own pointer in the same way: `static cR100 *pRoom; inline cR100 *&Room() { return pRoom; }`. All 5 functions of r703 match with it; with a plain pointer `taskClear` is 95.9%.
+  `g_RoomSave` is an object whose first member is a pointer: `g_RoomSave.m_pSave->m_Flag`. `Cockpit` is a plain pointer so far: no function of r703 needs a second load.
+- `Cockpit`, `g_Sce` and `g_SaveManager` have their value in `.data`: they point to static objects (0x464080, 0x5feb00, 0x5f3970).
 - `getFree` as `u32 &getFree(u32)` matches, a pointer as return value was not tried. The object made in `R703Init` is a class without members, `new cR703`.
+
+## The headers of the rooms: what is proven, what is open
+
+- `cRoomSave.h`: layout read from 0x2bebc8 to 0x2bf108; seven saves of 0x1650 bytes at 0x5e9cb8. `cScenario`: `taskExec` returns the number of the task; in 251 of 253 calls its last argument is -1.
+- `cCockMiddleBoss` has no base class yet and `roomInit` is not `virtual` there: change both as soon as `cCockBase.h` is there (0x84 bytes). It ends at 0x390, where the constructor puts `cCockLastBossBar`; the 0x73C of the class index is too much. Then the 17 parts of `cCockpit` with their classes (places: `cCockpit.h`, from the constructor 0x141678).
+- `cEvent`: the inline functions that rooms hold are not in the header yet: `getReserveJumpAngY`, `getReserveJumpPosition` (gives a `cVec`, copied by the vector unit), `getReserveJmpPointNo`, `getReserveRoomNo`, `isSetReserveEventSaveEnable2` (bit 4 of
+  `EVENT_RESERVE::m_Flag`), `isSetReserveEventPosition` (bit 1), `clearReserveEventWork` (`memset` of 0x30 bytes), `isSetReserveEventSaveEnable` (bit 3): r002 0x4c8 on, r021 0x2a40 on.
+- `cSnd.h` has only what is called most; the methods with `eBgmPt` and `eBgmReqNo` are missing. `SeCall`: `SE_BLK_EM` looks for the block of the enemy (0x2cba48). `cEm00.h` holds only `EM00_GOTO_TYPE`; its values have no meaning yet.
+- `eObjId` stands in `cObj.h` with one value: rooms need more (`setDropItem`: 0x3d9, 0x3e3, 0x3c2, ...). 0x1NN `pl`, 0x2NN `em`, 0x3NN `om`, 0x4NN `ol`, 0x5NN `ef`, 0x6NN `el` (`cScenario::getObjIdFromStr`).
+- The four operators at 0x30f550 in main: border not tested.

@@ -1,0 +1,3 @@
+image,addr,name,from
+main,0x2d5610,getFreeNo__12cTaskManageri,ours
+main,0x2d5b30,getFreeNo__15cSceTaskManageri,ours
