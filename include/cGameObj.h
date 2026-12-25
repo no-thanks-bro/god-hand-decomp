@@ -36,6 +36,8 @@ public:
     virtual cVec *getPos() { return m_pPos; }
     virtual cVec *getRot() { return &m_Rot; }
     virtual cVec *getHitCheckPos() { return getPos(); }
+    void fadeNearCamera(const cVec *pPos); /* m_Color.w from the distance to the camera; 0: at its own place.
+                                              GUESS: the name */
     void setPosAng(const cVec &pos, f32 angY) {
         setPos(pos);
         setRot(cVec(0.0f, angY, 0.0f));

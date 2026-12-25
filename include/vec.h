@@ -84,9 +84,7 @@ public:
         return r;
     }
     cVec operator*(f32 s) const {
-        cVec r = *this;
-        r *= s;
-        return r;
+        return cVec(*this) *= s;
     }
 
     operator f32 *() { return v; }

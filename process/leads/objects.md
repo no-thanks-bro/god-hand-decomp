@@ -11,6 +11,18 @@
 - `cScrPiece::setActive` stands behind the constructor in the class: a constructor in the class body cannot inline what comes after it, so the call stays and its text is in `cOl00`, the first file.
 - Address of a part of the data file: `(void *)(m_pData[3] + (u32)m_pData)`; with the pointer first the operands are swapped.
 - The constructors of `cOl00` to `cOl03` are empty (`cOl00::cOl00() {}`): the array of pieces and the bases do everything.
+
+## The family of `cOm01` (objects that can be lifted and thrown, `cOmThrow`)
+
+- `cOm01` is the model: all but three functions match; these wait for the inline function `getParts` (`process/parked/cOm01/`). As soon as it is found, all 15 files can be written.
+- A table of member functions that is a local array crashes the compiler (varasm.c) with `void (cOm01::*f[])() = {&cOm01::R0_wait}`; with the type of a base class and a cast it works: `OM_FUNC f[] = {(OM_FUNC)&cOm01::R0_wait}`.
+- `cScrPiece` (`include/cScrPiece.h`): `start` and `move` stand in the class before the setters, so their calls stay calls; the text of `isActive` to `setMat` is in `cOl0e`, the first file that needs it.
+- Inline functions with a constant that is loaded early or kept over a loop: the constant is a parameter (`move(-1000.0f)`, `start(.., -0.02f)`).
+- `m_Rno0` to `m_Rno3` are set first, the bits of `m_OmStat` after them.
+- Differences to `cOm01` (effect, sound of `R0_break`; other): `cOm0b` 0xCB, 15; `cOm0c` none; `cOm32` 0xCC, 16; `cOl10` 0xCB, 15; `cOl1f` 0xCB, 0x2E;
+  `cOl2e` 0xCB, 6, size (1.0, 1.3, 1.0); `cOl19` 0xCC, 1, a cylinder with constants, `R0_damage` calls `SeCall(SE_BLK_2, 2, ..)`; `cOl1a` 7, 0, 9 pieces.
+- `cOl11`, `cOm3f` (13 pieces), `cOm09`, `cOm0a`, `cOm25` (9 pieces): effect 7, sound 0, `spd.y` with 0.4f, `getMeshPtr(0)` and `(1)` with `m_Flag` in place of the layers; `cOl11`, `cOm3f`, `cOm0a`, `cOm25`
+  have another size of the collision. `cOl1a` has the 0.4f too. `cOm08` is not a `cOmThrow` (11 functions).
 - With a break effect that is not 0 or 1 (`eEffId_7`) and a blow of its own (`m_pDamageGive`): `m_BreakEffId` stands directly behind `m_PieceNum`, before the other effect members (`cOl14`, 15, 17, 2f, 32, `cOm81`).
 - `cOmGlass` (model `cOl06`), `cOmDoor` (one piece at 0x650; model `cOl20`, with damage `cOl23`), `cOmDoor2` (moves up or down; model `cOl0a`): the headers are there. The offset of the box comes from its size: `cVec ofs(size.x * -0.5f, 0.0f, 0.0f)`.
 - `cOmDoor2` 0x610 to 0x770: an object with an inline constructor (flags, numbers, 14 vectors from 0x660 on); its class is not known yet, needed for `cOmDoor2::cOmDoor2()`.

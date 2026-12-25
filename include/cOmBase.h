@@ -32,6 +32,7 @@ public:
     enum eOmStat {
         OM_STAT_BREAK = 0,    /* setBreak was called or the hit points are used up */
         OM_STAT_NO_BREAK = 1, /* GUESS: setBreak does nothing, no item is dropped */
+        OM_STAT_THROW = 2,    /* somebody carries it or has thrown it (cOmThrow) */
         OM_STAT_CARRY = 3,    /* can be carried */
         OM_STAT_DROPPED = 4,  /* dropItem was called */
         OM_STAT_FIX_POS = 5   /* an item that stands at a fixed place of the room */

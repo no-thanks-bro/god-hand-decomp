@@ -25,7 +25,8 @@ enum eEffId
     eEffId_4 = 4,
     eEffId_5 = 5,
     eEffId_7 = 7,
-    eEffId_17 = 17
+    eEffId_17 = 17,
+    eEffId_CC = 0xCC
 };
 
 enum eEspEraseMode
