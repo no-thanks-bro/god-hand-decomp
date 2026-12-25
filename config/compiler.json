@@ -186,5 +186,16 @@
       ]
     }
   },
-  "units": {}
+  "units": {
+    "src/sde_system.cpp": {"add": "-g0"},
+    "src/file_375860.cpp": {"add": "-g0"},
+    "src/sde_testmenu.cpp": {"add": "-g0"},
+    "src/sde_adx.cpp": {"add": "-g0"},
+    "src/sde_adxt.cpp": {"add": "-g0"},
+    "src/sde_aix.cpp": {"add": "-g0"},
+    "src/sde_afs.cpp": {"add": "-g0"},
+    "src/sde_acx.cpp": {"add": "-g0"},
+    "src/sde_dir.cpp": {"add": "-g0"},
+    "src/sde_str.cpp": {"add": "-g0"}
+  }
 }

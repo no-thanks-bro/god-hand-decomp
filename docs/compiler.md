@@ -1,6 +1,6 @@
 # The compiler
 
-The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions`**, the main program also with `-g`. `tools/get_compilers.sh` fetches it,
+The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions`**, the main program without its sound code also with `-g`. `tools/get_compilers.sh` fetches it,
 `config/compiler.json` holds the settings.
 
 ## The build
@@ -77,7 +77,8 @@ No division of the main program stands within two instructions of a visible labe
 
 What it means for the source: where a line begins changes the code. A division gets its padding when it is a statement, or comes from an inline function, on a line of its own.
 
-Not decided: the sound code (0x372c80 on) has 16 divisions and none is padded. All of them can stand inside a longer expression, so this does not prove that it was compiled without `-g`.
+The sound code (0x372c80 to 0x3874c0, `sde_...` and the file at 0x375860) was compiled without `-g`: 0x37c720 has two `div.s` that start a line; it matches without `-g` and has one `nop` too much with it. None of the 15 `div.s` of the range is padded,
+the files whose functions match show no difference. The setting stands under `units` in `config/compiler.json`.
 
 ## Files with another level
 
