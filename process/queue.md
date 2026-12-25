@@ -48,7 +48,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
-**Part O5** (lane 7)**:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50: the files are there, no function written yet. **Part O6c** (lane 12)**:** what waited for the vector helpers (`cOl2c::Initialize`, both `setObjCollision`, 0x1574f0, 0x3079c8, 0x133bc8, 0x15c928, 0x1bbc08: samples in `process/leads/asm_rare/`), `cOmDoor::R0_break`, then `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
+**Part O5** (lane 7)**:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50: the files are there, no function written yet. **Part O6d** (lane 12)**:** `cOmb2`, b6, bb, bd, eb, `cOm71`, 15. 0x133bc8 waits for the inline product of two matrices.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
