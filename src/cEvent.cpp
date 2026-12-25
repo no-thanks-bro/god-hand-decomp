@@ -388,7 +388,7 @@ f32 cEvent::getCutFrame() const {
     return EventEnv.m_CutFrame;
 }
 
-int cEvent::getCutNo() {
+u32 cEvent::getCutNo() {
     return EventEnv.m_CutNo;
 }
 

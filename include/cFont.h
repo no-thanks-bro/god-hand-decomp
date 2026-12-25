@@ -12,6 +12,7 @@ public:
 
     void *allocPacket(u32 size); /* 0: the buffer is full */
     void setColor(u32 color);    /* red in the lowest byte */
+    u8 getAttr(u16 code);        /* GUESS: the name; bit 0: the letter makes no sound */
 
     u8 field_0x00000[0x50];         /* 0x00000 */
     u8 m_Packet[2][PACKET_SIZE];    /* 0x00050 */
@@ -22,5 +23,7 @@ public:
     u32 m_PacketMax;                /* 0x2A08C the most that was ever used */
     /* size 0x2A090 or more */
 };
+
+extern cFont *Font;
 
 #endif

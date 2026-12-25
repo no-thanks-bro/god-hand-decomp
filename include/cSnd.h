@@ -71,6 +71,8 @@ public:
     cSeData *GetSeData(int no);
     int SeDataLoad(eObjId id); /* the sounds of an enemy; returns their number for GetSeData, -1: none */
     void SeDataRelease(int no);
+    int SeDataLoad(u32 *data);   /* GUESS: the names of these two */
+    void SeDataDelete(int no);
     int SeDataLoadCk(int no);    /* 1: they are there, or there are none */
     int SeDataReleaseCk(int no); /* 1: they are gone */
     void SetBgmTblNo(u32 a, int b);

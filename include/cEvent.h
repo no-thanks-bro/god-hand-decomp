@@ -126,7 +126,7 @@ public:
     void setExtraPlayQuit(void (&func)(int));
     int getEventNo();
     f32 getCutFrame() const;
-    int getCutNo();
+    u32 getCutNo();
     void setCutSyncMess(int cut); /* the cut waits for the message */
     void clearCutSync();
     int isPlaying() const;

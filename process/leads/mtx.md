@@ -21,13 +21,11 @@ Mixed, compiler and vector code in one function, not tried: `MtxInverse` (its te
 - `VecCopy`, `VecSet`, `VecAdd`, `VecSub`, `VecMul` (0x1506f0 to 0x1507f7) stand in `texture`; they are declared in `vec.h`.
 - `cBoundingBox` is a center and half of the size, set from the lower and upper corner.
 - A quotient inside of an inline function has `nop; nop` in front of the first `div.s` only if it is put into a local there.
+- `motion_math` is written but for: `LengthPositionToGivenLine`, `MtxInterpolate` (parked, near), `RoundFloat` (`asm_trunc.md`). `UnitMatrix` is a global matrix, copied from a table by the static constructor.
 - `motion_math` is written but for: `LengthPositionToGivenLine`, `MtxInterpolate` (parked, near), `RoundFloat` (`asm_trunc.md`).
   By hand as a whole, they stay INCLUDE_ASM: func_00156508 (`add` instead of `addu`), func_00156550 (four numbers at once, `psllw`, `pand`, `por`); both unpack numbers of 16 bits like `F16toF32`.
 - `isInsideQuad` returns `int`: with `bool`, `cArea::hitCheckQuad` falls from a match to 96%.
 - `a.magnitude()` on a local is expanded in place and is not the same as `capVu0Length(a)`: `GetDistCalcPointSegment` matches only with the first.
-
-- The line "motion_math: WRONG after func_00157540" is the copy of `cVec::magnitude` that the compiler writes behind the last function while func_001574F0 and func_00157540 are INCLUDE_ASM.
-  In the game its leftover (27bd0010) stands at 0x157538, between the two: it will be right by itself as soon as both are compiled (they wait for the copy of a matrix).
-  The body of `magnitude` is proven by the rooms, it is not the cause. The other leftover, 27bd0020 at 0x157560, stands behind `_GLOBAL_$I$`, where no function of this file can be:
-  probably the first, removed function of `Quaternion`; then that file starts at 0x157560, not at 0x157568. Not tested.
-- `cArea::hitCheckQuad` with a scale is parked at 93.01%. `cArea` from 0x1f8ad8 on and the rest of `src/file_2b2438.cpp` are not started; `LengthPositionToGivenLine` and `MtxInterpolate` are as they were.
+- `motion_math`: the leftover 27bd0020 at 0x157560 stands behind `_GLOBAL_$I$`, where no function of this file can be: probably the first, removed function of `Quaternion`; then that file starts at 0x157560. Not tested.
+- Open: the scaled `cArea::hitCheckQuad` (parked at 93.01%), `cArea` from 0x1f8ad8 on (not started), `LengthPositionToGivenLine` and `MtxInterpolate`. In `LengthPositionToGivenLine` the sum under the root written in one or two statements,
+  as reference or with the lengths swapped gives no better result.

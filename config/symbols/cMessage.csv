@@ -1,0 +1,6 @@
+image,addr,name,from
+main,0x2aedc0,getWorkNum__8cMessageUc,ours
+main,0x2aef90,isField0xbf0__8cMessage,ours
+main,0x2af218,getCodeTime__11cMessCommonPCUs,ours
+main,0x2b21f0,setMessage__10MessScriptUs,ours
+main,0x2b22e0,setObj__10MessScriptP4cObj,ours

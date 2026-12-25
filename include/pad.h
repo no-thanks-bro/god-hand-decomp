@@ -217,4 +217,9 @@ extern classPAD_WORK g_ps2;
 
 void KeyStop();
 
+/* GUESS: the bits of KEY_INFO that count as three of the buttons; they follow the language */
+extern u64 KeyMask0;
+extern u64 KeyMask1;
+extern u64 KeyMask2;
+
 #endif

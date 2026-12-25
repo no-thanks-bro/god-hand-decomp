@@ -1,331 +1,721 @@
 #include "include_asm.h"
+#include "cCamera.h"
+#include "cEvent.h"
+#include "cFont.h"
+#include "cGameObj.h"
+#include "cMessage.h"
+#include "cScenario.h"
 #include "cSnd.h"
+#include "espSys.h"
+#include "messScript.h"
+#include "objFind.h"
 #include "stageData.h"
-#include "types.h"
+#include "string.h"
+#include "Sys.h"
 
-/* GUESS: a text on the screen that is driven by a script of 16-bit words. The game shows no class for it. */
-struct MessScript {
-    u8 field_0x00[0x10];    /* 0x00 */
-    int m_Frame;            /* 0x10 frames since the text began to grow */
-    u32 m_Flag;             /* 0x14 */
-    int field_0x18;         /* 0x18 */
-    int field_0x1c;         /* 0x1C */
-    int field_0x20;         /* 0x20 */
-    u8 field_0x24[0xD];     /* 0x24 */
-    u8 field_0x31;          /* 0x31 */
-    u8 field_0x32[0x2];     /* 0x32 */
-    int field_0x34;         /* 0x34 */
-    s16 field_0x38;         /* 0x38 */
-    u8 field_0x3a[0x2];     /* 0x3A */
-    u8 field_0x3c;          /* 0x3C */
-    u8 field_0x3d[0x2F];    /* 0x3D */
-    f32 field_0x6c;         /* 0x6C */
-    u8 field_0x70;          /* 0x70 */
-    u8 field_0x71[0x1B];    /* 0x71 */
-    u16 *m_pScript;         /* 0x8C the command that is running; its arguments follow it */
-    u8 field_0x90[0x4];     /* 0x90 */
-    s16 field_0x94;         /* 0x94 */
-    s16 field_0x96;         /* 0x96 */
-    f32 m_ScaleX;           /* 0x98 GUESS: which of the two is X */
-    f32 m_ScaleY;           /* 0x9C */
-    f32 m_Rate;             /* 0xA0 */
-    u8 field_0xa4;          /* 0xA4 */
-    u8 field_0xa5[0xF];     /* 0xA5 */
-    int field_0xb4;         /* 0xB4 */
-    int field_0xb8;         /* 0xB8 */
-};
+static int WaitKeyCount = 0;
+static cCamera SaveCam; /* the camera of the game while the message has its own */
 
-extern "C" {
-
-int func_002CB778(cSnd *snd, int no);
-int func_002B2A88(MessScript *mess);
-void func_002B4428(MessScript *mess, int kind, u32 *data);
-int func_002B4518(MessScript *mess, int kind);
-void func_002B4528(MessScript *mess, const char *name);
-void func_002B4560(MessScript *mess);
-void func_002B4598(MessScript *mess);
-void func_002B45C8(MessScript *mess);
-void func_002B45E0(MessScript *mess, int n);
-
-INCLUDE_ASM(func_002B2438);
-
-INCLUDE_ASM(func_002B2500);
-
-void func_002B2580(MessScript *mess) {
+void MessScript::move() {
+    switch (m_State) {
+    case STATE_START:
+        if (!moveStart()) {
+            break;
+        }
+    case STATE_OPEN:
+        moveOpen();
+        break;
+    case STATE_TEXT:
+        moveText();
+        break;
+    case STATE_WAIT_KEY:
+        moveWaitKey();
+        break;
+    case STATE_SELECT:
+        moveSelect();
+        break;
+    case STATE_SELECT2:
+        moveSelect2();
+        break;
+    case STATE_CLOSE:
+        moveClose();
+        break;
+    case STATE_END:
+        break;
+    }
+    if (m_Wait != 0) {
+        m_Wait--;
+    }
+    pauseCamera();
 }
 
-INCLUDE_ASM(func_002B2588);
-
-INCLUDE_ASM(func_002B2638);
-
-int func_002B2A30(MessScript *mess) {
-    mess->field_0x70 = 0;
-    mess->field_0xa4 = 0;
-    func_002B2A88(mess);
-    return 0;
+int MessScript::moveStart() {
+    switch (m_Step) {
+    case 0:
+        initStart();
+        m_Step++;
+    case 1:
+        if (readStart()) {
+            beginPage();
+            setState(STATE_OPEN);
+            return 1;
+        }
+        return 0;
+    }
 }
 
-int func_002B2A58(MessScript *mess) {
-    mess->field_0x70 = 1;
-    mess->field_0xa4 = 0;
-    func_002B2A88(mess);
-    return 0;
+void MessScript::initStart() {
 }
 
-INCLUDE_ASM(func_002B2A88);
-
-int func_002B2AE8(MessScript *mess) {
-    mess->field_0x70 = 2;
-    mess->field_0x18 = 0;
-    mess->field_0xa4 = 2;
-    mess->field_0x3c = 0;
-    return 0;
+/* 1: the text begins */
+int MessScript::readStart() {
+    if (Message->getWorkNum(m_Group) >= 2) {
+        return 0;
+    }
+    while (1) {
+        if (!(*m_pScript >> 15)) {
+            return 1;
+        }
+        switch (runStartCode()) {
+        case CODE_NEXT:
+            nextCode(&m_ScriptTime, &m_pScript);
+            break;
+        case CODE_WAIT:
+            return 0;
+        case CODE_BREAK:
+            return 1;
+        }
+    }
 }
 
-INCLUDE_ASM(func_002B2B08);
-
-int func_002B2B78(MessScript *mess) {
-    mess->field_0x70 = 2;
-    mess->field_0x18 = 0;
-    mess->field_0xa4 = 4;
-    mess->field_0x94 = mess->m_pScript[1];
-    mess->field_0x96 = 0;
-    mess->field_0x3c = 0;
-    return 0;
+int MessScript::runStartCode() {
+    switch (*m_pScript & 0xFF00) {
+    default:
+        return CODE_BREAK;
+    case 0x8100:
+        return startSpeaker();
+    case 0x8200:
+        return startSpeakerNoSe();
+    case 0x8300:
+        return startKind2();
+    case 0x8500:
+        return startPos();
+    case 0xA600:
+        return startSelect();
+    case 0xA700:
+        return startSelect2();
+    case 0x8700:
+        return startWaitKey();
+    case 0x8A00:
+        return startNoKey();
+    case 0xA100:
+    case 0xA500:
+        return CODE_NEXT;
+    case 0xA200:
+        return codeSpeed();
+    case 0xE100:
+        return codeE100();
+    case 0xE000:
+        return codeE000();
+    case 0xE200:
+        return codeE200();
+    case 0xE400:
+        return startCut();
+    case 0xE500:
+        return waitCutFrame();
+    case 0xD300:
+        return codeD300();
+    case 0x8800:
+        return code8800();
+    case 0x8B00:
+        return code8B00();
+    case 0xD500:
+        return codeD500();
+    case 0xAC00:
+        return codeAC00();
+    case 0xD600:
+        return codeD600();
+    case 0xD700:
+        return codeD700();
+    case 0xD800:
+        return codeD800();
+    case 0x8C00:
+        return code8C00();
+    case 0x8E00:
+        return code8E00();
+    case 0xAD00:
+        return startWait();
+    case 0x8F00:
+        return code8F00();
+    case 0xDA00:
+        return codeCamera();
+    case 0xE700:
+        return startCutFrame();
+    }
 }
 
-INCLUDE_ASM(func_002B2BA8);
-
-INCLUDE_ASM(func_002B2BD8);
-
-INCLUDE_ASM(func_002B2C98);
-
-int func_002B2D08(MessScript *mess) {
-    mess->field_0x34 = 1;
-    return 0;
+int MessScript::startSpeaker() {
+    field_0x70 = 0;
+    m_Kind = 0;
+    setSpeaker();
+    return CODE_NEXT;
 }
 
-INCLUDE_ASM(func_002B2D18);
-
-INCLUDE_ASM(func_002B2D28);
-
-INCLUDE_ASM(func_002B2D88);
-
-INCLUDE_ASM(func_002B2E80);
-
-int func_002B2F38(MessScript *mess) {
-    mess->field_0x6c = mess->m_pScript[1] / 100.0f;
-    return 0;
+int MessScript::startSpeakerNoSe() {
+    field_0x70 = 1;
+    m_Kind = 0;
+    setSpeaker();
+    return CODE_NEXT;
 }
 
-int func_002B2F68(MessScript *mess) {
-    return 0;
+void MessScript::setSpeaker() {
+    setObj(getSpeaker((const char *)&m_pScript[1]));
+    field_0x3c = 0;
+    if (m_pObj != NULL && m_pObj->m_Id == 0x102) {
+        m_Kind = 1;
+    }
 }
 
-int func_002B2F70(MessScript *mess) {
-    return 0;
+int MessScript::startKind2() {
+    field_0x70 = 2;
+    m_pObj = NULL;
+    m_Kind = 2;
+    field_0x3c = 0;
+    return CODE_NEXT;
 }
 
-int func_002B2F78(MessScript *mess) {
-    return 0;
+int MessScript::startPos() {
+    field_0x70 = 2;
+    m_Kind = 3;
+    m_pObj = NULL;
+    field_0x3c = 0;
+    if (m_pScript[1] != 0xFFFF) {
+        field_0x62 = m_pScript[1];
+    } else {
+        field_0x62 = 0;
+    }
+    if (m_pScript[2] != 0xFFFF) {
+        m_PosX = m_pScript[2];
+    } else {
+        m_PosX = 256;
+    }
+    if (m_pScript[3] != 0xFFFF) {
+        m_PosY = m_pScript[3];
+    } else {
+        m_PosY = 224;
+    }
+    return CODE_NEXT;
 }
 
-int func_002B2F80(MessScript *mess) {
-    func_002B45E0(mess, mess->m_pScript[1]);
-    return 0;
+int MessScript::startSelect() {
+    field_0x70 = 2;
+    m_pObj = NULL;
+    m_Kind = 4;
+    m_Select = m_pScript[1];
+    m_SelectNum = 0;
+    field_0x3c = 0;
+    return CODE_NEXT;
 }
 
-int func_002B2FA8(MessScript *mess) {
-    return 0;
+int MessScript::startSelect2() {
+    field_0x70 = 2;
+    m_pObj = NULL;
+    m_Kind = 5;
+    m_Select = m_pScript[1];
+    m_SelectNum = 0;
+    field_0x3c = 0;
+    return CODE_NEXT;
 }
 
-int func_002B2FB0(MessScript *mess) {
-    mess->field_0x31 = mess->m_pScript[1];
-    mess->m_Flag |= 0x200;
-    return 0;
+int MessScript::startCut() {
+    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+        return CODE_NEXT;
+    }
+    m_StartCut = m_pScript[1] == 0xFF ? Event.getCutNo() : m_pScript[1];
+    m_EndCut = m_pScript[2] == 0xFF ? Event.getCutNo() : m_pScript[2];
+    Event.setCutSyncMess(m_EndCut);
+    return Event.getCutNo() < m_StartCut;
 }
 
-int func_002B2FD0(MessScript *mess) {
-    return 0;
+INCLUDE_ASM(waitCutFrame__10MessScript);
+
+int MessScript::startWaitKey() {
+    m_KeyMode = 1;
+    return CODE_NEXT;
 }
 
-int func_002B2FD8(MessScript *mess) {
-    mess->field_0x38 = mess->m_pScript[1];
-    return 0;
+int MessScript::startNoKey() {
+    m_KeyMode = 2;
+    return CODE_NEXT;
 }
 
-int func_002B2FF0(MessScript *mess) {
-    return 0;
+int MessScript::startWait() {
+    if (!(m_Flag & FLAG_WAIT)) {
+        m_WaitTime = m_pScript[1];
+        m_Flag |= FLAG_WAIT;
+    }
+    if (m_WaitTime != 0) {
+        m_WaitTime--;
+        return CODE_WAIT;
+    }
+    m_Flag &= ~FLAG_WAIT;
+    return CODE_NEXT;
 }
 
-int func_002B2FF8(MessScript *mess) {
-    return 0;
+int MessScript::startCutFrame() {
+    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+        return CODE_NEXT;
+    }
+    m_StartCut = m_pScript[1] == 0xFF ? Event.getCutNo() : m_pScript[1];
+    m_StartFrame = m_pScript[2];
+    m_EndCut = m_pScript[3] == 0xFF ? Event.getCutNo() : m_pScript[3];
+    m_EndFrame = m_pScript[4];
+    if (Event.getCutNo() < m_StartCut) {
+        return CODE_WAIT;
+    }
+    if (Event.getCutFrame() >= m_StartFrame) {
+        return CODE_NEXT;
+    }
+    return CODE_WAIT;
 }
 
-int func_002B3000(MessScript *mess) {
-    return 0;
+INCLUDE_ASM(beginPage__10MessScript);
+
+int MessScript::codeSpeed() {
+    m_Speed = m_pScript[1] / 100.0f;
+    return CODE_NEXT;
 }
 
-int func_002B3008(MessScript *mess) {
-    mess->field_0x3c = mess->m_pScript[1];
-    return 0;
+int MessScript::codeE100() {
+    return CODE_NEXT;
 }
 
-int func_002B3020(MessScript *mess) {
-    mess->m_Flag |= 0x4000;
-    return 0;
+int MessScript::codeE000() {
+    return CODE_NEXT;
 }
 
-int func_002B3038(MessScript *mess) {
-    mess->m_Flag |= 4;
-    return 0;
+int MessScript::codeE200() {
+    return CODE_NEXT;
 }
 
-int func_002B3050(MessScript *mess) {
-    func_002B4528(mess, (const char *)&mess->m_pScript[1]);
-    return 0;
+int MessScript::codeD300() {
+    func_002B45E0(m_pScript[1]);
+    return CODE_NEXT;
 }
 
-INCLUDE_ASM(func_002B3078);
-
-void func_002B3158(MessScript *mess) {
-    mess->m_Frame = 0;
-    mess->m_Flag |= 8;
-    mess->m_ScaleX = 0.0f;
-    mess->m_ScaleY = 0.0f;
-    mess->m_Rate = 0.0f;
-    func_002B45C8(mess);
+int MessScript::code8800() {
+    return CODE_NEXT;
 }
 
-int func_002B3190(MessScript *mess) {
-    mess->m_Frame++;
-    mess->m_Rate = mess->m_Frame * mess->m_Frame / 36.0f;
-    f32 t = mess->m_Frame / 6.0f;
-    mess->m_ScaleY = mess->m_ScaleX = t * 2.0f - mess->m_Rate;
-    return mess->m_Frame == 6;
+int MessScript::code8B00() {
+    field_0x31 = m_pScript[1];
+    m_Flag |= FLAG_200;
+    return CODE_NEXT;
 }
 
-int func_002B31F8(MessScript *mess) {
-    if (mess->field_0x1c != 0) {
-        return func_002CB778(&Snd, mess->field_0x20);
+int MessScript::codeD500() {
+    return CODE_NEXT;
+}
+
+int MessScript::codeAC00() {
+    field_0x38 = m_pScript[1];
+    return CODE_NEXT;
+}
+
+int MessScript::codeD600() {
+    return CODE_NEXT;
+}
+
+int MessScript::codeD700() {
+    return CODE_NEXT;
+}
+
+int MessScript::codeD800() {
+    return CODE_NEXT;
+}
+
+int MessScript::code8C00() {
+    field_0x3c = m_pScript[1];
+    return CODE_NEXT;
+}
+
+int MessScript::code8E00() {
+    m_Flag |= FLAG_4000;
+    return CODE_NEXT;
+}
+
+int MessScript::code8F00() {
+    m_Flag |= FLAG_NO_VOICE;
+    return CODE_NEXT;
+}
+
+int MessScript::codeCamera() {
+    setCameraName((const char *)&m_pScript[1]);
+    return CODE_NEXT;
+}
+
+void MessScript::moveOpen() {
+    switch (m_Step) {
+    case 0:
+        initOpen();
+        switch (m_Kind) {
+        case 3:
+            m_Step = 1;
+            break;
+        case 1:
+            break;
+        case 0:
+        case 2:
+        case 4:
+        case 5:
+            m_Step = 2;
+            break;
+        }
+    case 1:
+        if (!open()) {
+            break;
+        }
+        m_Step++;
+    case 2:
+        if (isVoiceReady()) {
+            endOpen();
+            setState(STATE_TEXT);
+        }
+        break;
+    }
+}
+
+void MessScript::initOpen() {
+    m_Frame = 0;
+    m_Flag |= FLAG_OPEN;
+    m_ScaleX = 0.0f;
+    m_ScaleY = 0.0f;
+    m_Rate = 0.0f;
+    func_002B45C8();
+}
+
+int MessScript::open() {
+    m_Frame++;
+    m_Rate = m_Frame * m_Frame / 36.0f;
+    f32 t = m_Frame / 6.0f;
+    m_ScaleY = m_ScaleX = t * 2.0f - m_Rate;
+    return m_Frame == OPEN_FRAMES;
+}
+
+int MessScript::isVoiceReady() {
+    if (m_pVoiceData != NULL) {
+        return Snd.SeDataLoadCk(m_VoiceId);
     }
     return 1;
 }
 
-void func_002B3230(MessScript *mess) {
-    mess->m_Flag |= 0x10;
+void MessScript::endOpen() {
+    m_Flag |= FLAG_OPENED;
 }
 
-INCLUDE_ASM(func_002B3240);
+void MessScript::moveText() {
+    switch (m_Step) {
+    case 0:
+        func_002B45D0();
+        m_Step++;
+    case 1:
+        func_002B45D8();
+        break;
+    }
+    int time = (s16)(Message->m_Speed * m_Speed);
+    if (Sys.m_Key.m_Push & 0x10000000) {
+        m_Flag |= FLAG_SKIP;
+    }
+    if (m_KeyMode == 0) {
+        if ((m_Flag & FLAG_SKIP) || (Sys.m_Key.m_On & KeyMask2)) {
+            time *= 10;
+        }
+    }
+    m_Time += time;
+    readText();
+}
 
-INCLUDE_ASM(func_002B3338);
+void MessScript::readText() {
+    while (m_ScriptTime <= m_Time && m_State == STATE_TEXT) {
+        if (!(*m_pScript >> 15)) {
+            readLetter();
+        } else if (runCode()) {
+            m_Time = m_ScriptTime;
+            break;
+        }
+        nextCode(&m_ScriptTime, &m_pScript);
+    }
+}
 
-INCLUDE_ASM(func_002B33D8);
+void MessScript::readLetter() {
+    if (m_pVoiceData != NULL) {
+        u8 attr = Font->getAttr(*m_pScript);
+        if (!flagTest(m_Flag, 1) || flagTest(m_Flag, 2) || (attr & 1)) {
+            m_Flag |= FLAG_SPEAK;
+        } else {
+            playVoice();
+        }
+    }
+}
 
-INCLUDE_ASM(func_002B3460);
+INCLUDE_ASM(playVoice__10MessScript);
 
-INCLUDE_ASM(func_002B34D8);
+INCLUDE_ASM(runCode__10MessScript);
 
-INCLUDE_ASM(func_002B39B0);
+int MessScript::codeSe() {
+    int blk;
+    switch (m_pScript[1]) {
+    case 0:
+    case 5:
+    default:
+        blk = 0;
+        break;
+    case 1:
+        blk = 1;
+        break;
+    case 2:
+        blk = 6;
+        break;
+    case 3:
+        blk = 2;
+        break;
+    case 4:
+        blk = 3;
+        break;
+    case 6:
+        blk = m_VoiceId;
+        break;
+    }
+    playSe(blk, m_pScript[2], m_pObj);
+    return CODE_NEXT;
+}
 
-INCLUDE_ASM(func_002B3A38);
+int MessScript::codeNewPage() {
+    int time = m_ScriptTime + cMessCommon::getCodeTime(m_pScript);
+    int size = cMessCommon::getCodeSize(*m_pScript);
+    m_Time = time;
+    m_PageTime = time;
+    m_pPage = m_pScript + size;
+    m_Page++;
+    m_Flag &= ~FLAG_SPEAK;
+    m_Flag &= ~FLAG_NO_VOICE;
+    clearCamera();
+    func_002B45E8();
+    return CODE_NEXT;
+}
 
-INCLUDE_ASM(func_002B3AD0);
+int MessScript::codeWait() {
+    switch (m_Kind) {
+    case 0:
+    default:
+        setState(STATE_WAIT_KEY);
+        break;
+    case 1:
+        setState(STATE_WAIT_KEY);
+        break;
+    case 2:
+        setState(STATE_WAIT_KEY);
+        break;
+    case 3:
+        setState(STATE_WAIT_KEY);
+        break;
+    case 4:
+        setState(STATE_SELECT);
+        break;
+    case 5:
+        setState(STATE_SELECT2);
+        break;
+    }
+    return CODE_BREAK;
+}
 
-int func_002B3B40(MessScript *mess) {
-    int n = (s16)(mess->m_pScript[1] + 1);
-    if (mess->field_0x96 < n) {
-        mess->field_0x96 = n;
+/* the number of an answer */
+int MessScript::codeSelect() {
+    int n = (s16)(m_pScript[1] + 1);
+    if (m_SelectNum < n) {
+        m_SelectNum = n;
+    }
+    return CODE_NEXT;
+}
+
+int MessScript::codeEnd() {
+    if (!Message->isField0xbf0() || !isCodeAhead(m_pScript, 0x8000)) {
+        clearCamera();
+    }
+    func_002B45E8();
+    setState(STATE_CLOSE);
+    return CODE_BREAK;
+}
+
+int MessScript::codeStop() {
+    m_Flag |= FLAG_STOP;
+    if (m_Flag & FLAG_GO) {
+        m_Flag &= ~FLAG_STOP;
+        m_Flag &= ~FLAG_GO;
+        return CODE_NEXT;
+    }
+    return CODE_WAIT;
+}
+
+int MessScript::codeEffect() {
+    cObj *obj = getSpeaker((const char *)&m_pScript[4]);
+    eEffId id = (eEffId)(m_pScript[3] + 1);
+    switch ((u32)((m_pScript[2] << 16) | m_pScript[1])) {
+    case 0x45524F43: /* "CORE" */
+    case 0x65726F63: /* "core" */
+        SetEffect(eEffDataType_0, id, obj, NULL, -1, (cObj *)0xFFFFFFFF);
+        break;
+    case 0x4D4F4F52: /* "ROOM" */
+    case 0x6D6F6F72: /* "room" */
+        SetEffect(eEffDataType_1, id, obj, NULL, -1, (cObj *)0xFFFFFFFF);
+        break;
+    }
+    return CODE_NEXT;
+}
+
+INCLUDE_ASM(codeBgm__10MessScript);
+
+INCLUDE_ASM(moveWaitKey__10MessScript);
+
+INCLUDE_ASM(moveSelect__10MessScript);
+
+INCLUDE_ASM(moveSelect2__10MessScript);
+
+void MessScript::moveClose() {
+    switch (m_Step) {
+    case 0:
+        initClose();
+        m_Step++;
+    case 1:
+        if (close()) {
+            endClose();
+        }
+        break;
+    }
+}
+
+void MessScript::initClose() {
+    func_002B45F0();
+    m_Frame = 0;
+    m_Flag &= ~FLAG_OPENED;
+}
+
+int MessScript::close() {
+    m_Frame++;
+    u32 left = OPEN_FRAMES - m_Frame;
+    f32 t = left / 6.0f;
+    m_Rate = left * left / 36.0f;
+    m_ScaleY = m_ScaleX = t * 2.0f - m_Rate;
+    return m_Frame == OPEN_FRAMES;
+}
+
+INCLUDE_ASM(endClose__10MessScript);
+
+void MessScript::pauseCamera() {
+    stopCameraMove();
+}
+
+void MessScript::clearCamera() {
+    if (!isCodeAhead(m_pScript, 0xD200) && !isCodeAhead(m_pScript, 0xD900) && !isCodeAhead(m_pScript, 0xDA00)) {
+        setCamera(0, NULL);
+    }
+}
+
+INCLUDE_ASM(setCamera__10MessScriptiPUi);
+
+int MessScript::isCamera(int kind) {
+    return m_CamKind == kind;
+}
+
+void MessScript::setCameraName(const char *name) {
+    setCamera(1, SearchCameraData(name));
+}
+
+void MessScript::stopCameraMove() {
+    if (isCamera(1)) {
+        stopCamera();
+    }
+}
+
+void MessScript::stopCamera() {
+    if (m_CamStop != 1) {
+        m_CamStop = 1;
+    }
+}
+
+void MessScript::startCamera() {
+    if (m_CamStop == 1) {
+        m_CamStop = 0;
+    }
+}
+
+void MessScript::func_002B45C8() {
+}
+
+void MessScript::func_002B45D0() {
+}
+
+void MessScript::func_002B45D8() {
+}
+
+void MessScript::func_002B45E0(int no) {
+}
+
+void MessScript::func_002B45E8() {
+}
+
+void MessScript::func_002B45F0() {
+}
+
+int MessScript::isCodeAhead(const u16 *script, u16 code) {
+    while (cMessCommon::getCodeTime(script) == 0) {
+        u16 word = *script;
+        if (word >> 15) {
+            if ((word & 0xFF00) == code) {
+                return 1;
+            }
+            if ((word & 0xFF00) == 0x8000) {
+                return 0;
+            }
+        }
+        script += cMessCommon::getCodeSize(*script);
     }
     return 0;
 }
 
-INCLUDE_ASM(func_002B3B70);
-
-INCLUDE_ASM(func_002B3BE0);
-
-INCLUDE_ASM(func_002B3C20);
-
-INCLUDE_ASM(func_002B3CF8);
-
-INCLUDE_ASM(func_002B3D70);
-
-INCLUDE_ASM(func_002B3EC8);
-
-INCLUDE_ASM(func_002B4028);
-
-INCLUDE_ASM(func_002B4188);
-
-INCLUDE_ASM(func_002B41F0);
-
-INCLUDE_ASM(func_002B4228);
-
-INCLUDE_ASM(func_002B42F0);
-
-void func_002B4390(MessScript *mess) {
-    func_002B4560(mess);
+cObj *MessScript::getSpeaker(const char *name) {
+    int id = Sce()->getObjIdFromStr(name);
+    if (id == 0xFFFF) {
+        return NULL;
+    }
+    cVec pos(CamWork()->m_Pos);
+    return getNearestObj(id, &pos, -1.0f);
 }
 
-INCLUDE_ASM(func_002B43B0);
-
-INCLUDE_ASM(func_002B4428);
-
-int func_002B4518(MessScript *mess, int kind) {
-    return mess->field_0xb4 == kind;
-}
-
-void func_002B4528(MessScript *mess, const char *name) {
-    func_002B4428(mess, 1, SearchCameraData(name));
-}
-
-void func_002B4560(MessScript *mess) {
-    if (func_002B4518(mess, 1)) {
-        func_002B4598(mess);
+void MessScript::playSe(int blk, s16 no, cObj *obj) {
+    if (!flagTest(Sys.m_Flag58c[1], 1)) {
+        if (obj != NULL) {
+            Snd.SeCall((eSeBlk)blk, no, *obj, NULL, NULL, 0, 0);
+        } else {
+            Snd.SeCall((eSeBlk)blk, no, -1, -1, 0, 0);
+        }
     }
 }
 
-void func_002B4598(MessScript *mess) {
-    if (mess->field_0xb8 != 1) {
-        mess->field_0xb8 = 1;
+void MessScript::nextCode(int *time, u16 **script) {
+    *time += cMessCommon::getCodeTime(*script);
+    *script += cMessCommon::getCodeSize(**script);
+}
+
+int MessScript::codeWaitCutFrame() {
+    if (Event.getCutNo() < m_StartCut) {
+        return CODE_NEXT;
     }
-}
-
-void func_002B45B0(MessScript *mess) {
-    if (mess->field_0xb8 == 1) {
-        mess->field_0xb8 = 0;
+    if (Event.getCutNo() < m_EndCut) {
+        return CODE_WAIT;
     }
-}
-
-void func_002B45C8(MessScript *mess) {
-}
-
-void func_002B45D0(MessScript *mess) {
-}
-
-void func_002B45D8(MessScript *mess) {
-}
-
-void func_002B45E0(MessScript *mess, int n) {
-}
-
-void func_002B45E8(MessScript *mess) {
-}
-
-void func_002B45F0(MessScript *mess) {
-}
-
-INCLUDE_ASM(func_002B45F8);
-
-INCLUDE_ASM(func_002B4690);
-
-INCLUDE_ASM(func_002B46F0);
-
-INCLUDE_ASM(func_002B4768);
-
-INCLUDE_ASM(func_002B47C8);
-
-INCLUDE_ASM(func_002B4850);
-
-INCLUDE_ASM(func_002B4880);
-
+    if (Event.getCutFrame() > m_EndFrame) {
+        return CODE_NEXT;
+    }
+    return CODE_WAIT;
 }
