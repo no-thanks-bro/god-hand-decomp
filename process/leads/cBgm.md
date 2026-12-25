@@ -8,3 +8,5 @@
 - `cSnd_2`: 0x2d0578, 0x2d0598, 0x2d05b8 give a level, a track table and its volumes from the header at `cSnd` 0x30.
 - Leftovers behind the type function: `ClearFlag`, `GetBlk`, `GetUser` explain the last three. Two with a frame of 0x10 in front of them are open.
 - Missing: `UpdateLevel` (parked, 90%).
+- `isLevelSet` in `src/cBgm.cpp` is probably an inline method of `cSnd` (it reads `m_LevelBlk` and `m_LevelNo`); move it when `cSnd.h` is free. A copy of a comparison's result (`sltiu v0; move a2,v0`) came from
+  comparing in 64 bits inside a nested inline function; the `nop` in front of the last label from an empty loop. Both are marked FAKE: the natural form is not known.

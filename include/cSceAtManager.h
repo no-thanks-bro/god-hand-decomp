@@ -27,7 +27,8 @@ enum eAreaTrgType {
 enum eActType {
     ACT_TYPE_0,
     ACT_TYPE_2 = 2,
-    ACT_TYPE_14 = 14
+    ACT_TYPE_14 = 14,
+    ACT_TYPE_PICK_UP = 27 /* an object, cOmBase::setPickUpButton */
 };
 
 enum eAreaType {
@@ -39,6 +40,7 @@ enum eAreaType {
 enum eScePriority {
     SCE_PRIORITY_0,
     SCE_PRIORITY_1,
+    SCE_PRIORITY_3 = 3,
     SCE_PRIORITY_4 = 4
 };
 

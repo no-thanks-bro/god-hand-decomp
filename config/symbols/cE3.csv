@@ -3,3 +3,5 @@ main,0x201ad0,init__3cE3,ours
 main,0x201be0,move__3cE3,ours
 main,0x201c28,movePlay__3cE3,ours
 main,0x201d20,moveEnding__3cE3,ours
+main,0x201f20,__static_initialization_and_destruction_0$cE3,static
+main,0x201f80,_GLOBAL_$I$src_cE3.cpp,static

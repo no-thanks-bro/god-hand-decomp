@@ -1,12 +1,16 @@
 #include "cOmBase.h"
+#include "cActionButton.h"
 #include "cCockpit.h"
 #include "cCollisionScroll.h"
 #include "cCollisionSolidManage.h"
 #include "cDamageUnit.h"
 #include "cEmManage.h"
+#include "cPlBase.h"
 #include "cRoomSave.h"
 #include "dbObj.h"
+#include "fpu.h"
 #include "stageData.h"
+#include "turn.h"
 #include "include_asm.h"
 
 cOmBase::cOmBase() : m_OmStat(0), m_DamageFlag(0), m_OmFlag(0) {
@@ -281,7 +285,22 @@ void cOmBase::dropItem() {
     }
 }
 
-INCLUDE_ASM(calcParabolaVector__7cOmBaseR4cVecRC4cVecT2ff);
+void cOmBase::calcParabolaVector(cVec &speed, const cVec &from, const cVec &to, f32 height, f32 gravity) {
+    if (height <= 0.0f) {
+        speed = to - from;
+        return;
+    }
+    if (to.y < from.y) {
+        height += from.y;
+    } else {
+        height += to.y;
+    }
+    f32 time = fpuSqrt((height - from.y) * -2.0f / gravity);
+    time += fpuSqrt((height - to.y) * -2.0f / gravity);
+    speed = to - from;
+    speed = speed * 1.0f / time;
+    speed.y = fpuSqrt(gravity * -2.0f * (height - from.y));
+}
 
 void cOmBase::setTexChange(u32 no) {
     m_TransFlag |= TRANS_TEX_EXCHANGE;
@@ -298,7 +317,16 @@ void cOmBase::setRot(const cVec &rot) {
     bitOn(m_OmFlag, OM_FLAG_MOVED);
 }
 
-INCLUDE_ASM(setPickUpButton__7cOmBasef);
+void cOmBase::setPickUpButton(f32 distance) {
+    if (!bitTest(m_OmStat, OM_STAT_NO_BREAK)) {
+        cVec d = *Getplayer()->getPos() - *getLockOnPos();
+        if (d.magnitudeSq() < distance * distance) {
+            if (Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getLockOnPos(), 75.0f * (PI / 180.0f))) {
+                g_ActBtn.set(SCE_PRIORITY_3, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_18, 0, 0, ACT_FUNC_CALL);
+            }
+        }
+    }
+}
 
 bool cOmBase::isItem() const {
     return isIdInRange(m_Id, 0x3C0, 0x400);

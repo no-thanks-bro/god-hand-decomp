@@ -4,16 +4,39 @@
 #include "cE3.h"
 #include "classFADE.h"
 #include "cPlBase.h"
-#include "include_asm.h"
+#include "cScenario.h"
+#include "cWorldTime.h"
+#include "esp01.h"
 #include "pad.h"
 #include "Sys.h"
+
+cE3 g_E3;
 
 void cE3::init() {
     m_Mode = MODE_PLAY;
     m_Step = 0;
 }
 
-INCLUDE_ASM(menu__3cE3);
+void cE3::menu() {
+    if (!bitCk(Sys.m_Flag58c, 75)) {
+        return;
+    }
+    if (!Sys.m_Pad[1].m_Connected) {
+        return;
+    }
+    if (m_TimeLimit > 0) {
+        printf(10, 16, 50, 50, 0, 0, "TIME LIMIT = %d [min]", m_TimeLimit);
+    } else {
+        printf(10, 16, 50, 50, 0, 0, "TIME LIMIT = unlimited");
+    }
+    if (Sys.m_Pad[1].m_Onon & PAD_RIGHT) {
+        m_TimeLimit++;
+    }
+    if (Sys.m_Pad[1].m_Onon & PAD_LEFT) {
+        m_TimeLimit--;
+    }
+    m_TimeLimit = m_TimeLimit < 0 ? 0 : m_TimeLimit > 120 ? 120 : m_TimeLimit;
+}
 
 void cE3::move() {
     switch (m_Mode) {
@@ -26,7 +49,28 @@ void cE3::move() {
     }
 }
 
-INCLUDE_ASM(movePlay__3cE3);
+void cE3::movePlay() {
+    if (Sys.m_RoomNo == 0x20) {
+        return;
+    }
+    if (!bitCk(Sys.m_Flag5e4, 14) && bitCk(Sys.m_Flag5e4, 25)) {
+        return;
+    }
+    if (bitCk(Sys.m_Flag58c, 31)) {
+        return;
+    }
+    if (m_TimeLimit > 0) {
+        u32 minute;
+        WorldTime.getGlobalHMS(0, &minute, 0);
+        if (minute >= m_TimeLimit) {
+            setEnding(true);
+        }
+        g_Sce->debugPrint("limit=%d", m_TimeLimit * 1800 - WorldTime.m_GlobalTime);
+    }
+    if (flagTest((const int &)Sys.m_Flag584, 3)) {
+        setEnding(true);
+    }
+}
 
 void cE3::moveEnding() {
     switch (m_Step) {
@@ -71,9 +115,3 @@ void cE3::setEnding(bool fade) {
     m_Fade = fade;
     m_Mode = MODE_ENDING;
 }
-
-INCLUDE_ASM(func_00201F20);
-
-INCLUDE_ASM(debugPrint__9cScenarioPCce);
-
-INCLUDE_ASM(func_00201F80);

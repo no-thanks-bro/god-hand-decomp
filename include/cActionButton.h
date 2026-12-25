@@ -7,13 +7,16 @@
 
 /* which button; the names are not known yet */
 enum eActBtnType {
-    ACT_BTN_TYPE_0
+    ACT_BTN_TYPE_0,
+    ACT_BTN_TYPE_18 = 18
 };
 
 /* what is done with the function */
 enum eActFunc {
-    ACT_FUNC_CALL, /* it is called */
-    ACT_FUNC_TASK  /* it runs as a task of the room */
+    ACT_FUNC_CALL,   /* it is called */
+    ACT_FUNC_TASK,   /* it runs as a task of the room */
+    ACT_FUNC_SCE_AT, /* it is a cSceAtUnit */
+    ACT_FUNC_COMMAND /* it is a list of buttons */
 };
 
 /* only what other files use so far */
