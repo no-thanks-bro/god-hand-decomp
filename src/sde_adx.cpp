@@ -89,8 +89,8 @@ void SdeChannelInit(SDE_CHANNEL *ch, SDE_ISS_REQ *req) {
     ch->m_Kind = req->m_Kind;
     ch->m_FrameCnt = 0;
     ch->m_SndId = req->m_SndId;
-    ch->field_0x14 = req->field_0x08;
-    ch->field_0x18 = req->field_0x12;
+    ch->m_OwnerId = req->m_OwnerId;
+    ch->m_OwnerNo = req->m_OwnerNo;
     ch->m_BlkNo = req->m_Tbl.m_BlkNo;
     ch->m_ReqNo = req->m_Tbl.m_ReqNo;
     ch->m_Prio = req->m_Tbl.m_Prio;
@@ -104,9 +104,9 @@ void SdeVoiceInit(SDE_VOICE *voice, SDE_ISS_REQ *req) {
     voice->m_SetFlag = 0;
     voice->m_FrameCnt = 0;
     voice->m_SndId = req->m_SndId;
-    voice->field_0x14 = req->field_0x08;
-    voice->field_0x18 = req->field_0x12;
-    voice->field_0x1a = req->field_0x14;
+    voice->m_OwnerId = req->m_OwnerId;
+    voice->m_OwnerNo = req->m_OwnerNo;
+    voice->m_OwnerTrk = req->m_OwnerTrk;
     voice->m_BlkNo = req->m_Tbl.m_BlkNo;
     voice->m_ReqNo = req->m_Tbl.m_ReqNo;
     voice->field_0x20 = req->m_Tbl.field_0x04;
@@ -436,18 +436,18 @@ void SdeVoiceOutSet() {
         if (voice->m_BeFlag == 0) {
             out->m_BeFlag = 0;
             out->m_SndId = 0;
-            out->field_0x08 = 0;
+            out->m_OwnerId = 0;
         } else {
             out->m_BeFlag = voice->m_BeFlag;
             out->m_Type = voice->m_Type;
             out->m_Kind = voice->m_Kind;
             out->m_SndId = voice->m_SndId;
-            out->field_0x08 = voice->field_0x14;
+            out->m_OwnerId = voice->m_OwnerId;
             out->m_BlkNo = voice->m_BlkNo;
             out->m_ReqNo = voice->m_ReqNo;
             out->field_0x10 = voice->field_0x20;
-            out->field_0x12 = voice->field_0x18;
-            out->field_0x14 = voice->field_0x1a;
+            out->m_OwnerNo = voice->m_OwnerNo;
+            out->m_OwnerTrk = voice->m_OwnerTrk;
             out->m_Flag = voice->m_Flag;
             out->m_Pitch = voice->m_OutPitch;
             out->m_VolL = voice->m_OutVolL;
@@ -482,7 +482,7 @@ SDE_CHANNEL *SdeChannelSearchSub(int id) {
     for (int i = 0; i < SDE_VOICE_MAX; i++) {
         SDE_CHANNEL *ch = &Sde_channel[i];
 
-        if (ch->m_BeFlag && (ch->m_Kind & SDE_KIND_ISS) == 0 && ch->field_0x14 == id) {
+        if (ch->m_BeFlag && (ch->m_Kind & SDE_KIND_ISS) == 0 && ch->m_OwnerId == id) {
             return ch;
         }
     }
@@ -506,7 +506,7 @@ void SdeChannelFree(SDE_VOICE *voice) {
     if (ch) {
         ch->m_BeFlag = 0;
         ch->m_SndId = 0;
-        ch->field_0x14 = 0;
+        ch->m_OwnerId = 0;
         ch->m_pVoice = 0;
     }
 }
@@ -595,7 +595,7 @@ SDE_VOICE *SdeVoiceGetCh(signed char ch) {
 void SdeVoiceClear(SDE_VOICE *voice) {
     voice->m_BeFlag = 0;
     voice->m_SndId = 0;
-    voice->field_0x14 = 0;
+    voice->m_OwnerId = 0;
     voice->m_pChannel = 0;
 }
 

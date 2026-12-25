@@ -59,4 +59,6 @@ Excluded, besides the forms above: inline test of a key, for both pairs or the f
 - `DrawRect` (0x31cb80) takes four corners of two `short`.
 
 **`sde_system`** (written; open: `AIX_WORK::create`, `AIX_WORK::setFade`, `SdeIssDistSet`, `SdeSystemSend`, all parked with the reason). The methods of `ADX_WORK` and `AIX_WORK` (`include/cAdx.h`) do the work of `cAdx`.
-`file_375860` is next, not begun: `SdeRpcBind` (0x375860), `SdeRpcCall` (0x3758e8), `SdeWorkInit` (0x377bc8), `SdeAngToPan`, `SdeCurveVolGet`, `SdeCurvePitchGet` have names and prototypes; `Sde_rpc` (0x76a880) is the block of the calls, its client data at 0xDC.
+`file_375860` (0x375860, should be called `sde_ssq`: the entry in `config/compiler.json` has to change with it; `include/sde_ssq.h`): calls of the IOP, the sequences, the inner half of the streams, the start of all work, the curves of the distance and the table of the pan. The rest is parked as first
+versions in `process/parked/file_375860/`, most with one or two forms tried. A sequence is a list of commands of 0x10 bytes (`SDE_SSQ_CMD`, functions in `Sde_ssq_cmd`); `m_OwnerId`, `m_OwnerNo`, `m_OwnerTrk` of a request or voice
+name the sequence or stream it belongs to. `func_00378540` is `SdeTestMenuInit`.

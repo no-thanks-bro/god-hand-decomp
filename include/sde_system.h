@@ -2,6 +2,8 @@
 #ifndef SDE_SYSTEM_H
 #define SDE_SYSTEM_H
 
+#include "sifrpc.h"
+
 /* GUESS: the names of the types and of their members */
 struct SDE_SYSTEM_VOL {
     short m_MasterBgm;      /* 0x0 */
@@ -40,7 +42,8 @@ struct SDE_EFX {
     unsigned short m_FeedBack;      /* 0x0A */
     int m_EndAdrs;                  /* 0x0C: of its memory */
     int m_Size;                     /* 0x10 */
-    int field_0x14[3];              /* 0x14 */
+    short m_No;                     /* 0x14 */
+    int field_0x18[2];              /* 0x18 */
 };
 
 struct SDE_SYSTEM_WORK {
@@ -72,7 +75,7 @@ struct SDE_SYSTEM_WORK {
         IOP_STAT_MAX = 7
     };
 
-    unsigned char field_0x00[0x10]; /* 0x00 */
+    char m_Version[0x10];           /* 0x00 */
     int m_FrameCnt;                 /* 0x10 */
     int m_OutMode;                  /* 0x14 */
     int m_SndId;                    /* 0x18: the last number given to a sound */
@@ -92,7 +95,7 @@ struct SDE_SYSTEM_WORK {
     unsigned int m_SendUsec;        /* 0x9C */
     unsigned int m_SendUsecMax;     /* 0xA0 */
     int m_IopOrder;                 /* 0xA4 */
-    int m_IopStat[IOP_STAT_MAX];    /* 0xA8 */
+    unsigned int m_IopStat[IOP_STAT_MAX]; /* 0xA8 */
 };
 
 /* what a call of the driver's other half, on the IOP, takes and returns */
@@ -101,11 +104,14 @@ struct SDE_RPC {
         CMD_INIT_0,   /* GUESS */
         CMD_INIT_1,   /* GUESS */
         CMD_FRAME,
-        CMD_ISS_DATA
+        CMD_ISS_DATA,
+        CMD_SSQ_DATA = 6
     };
 
     int m_Send[16];                 /* 0x00 */
     int m_Recv[16];                 /* 0x40 */
+    int field_0x80[0x17];           /* 0x80 */
+    sceSifClientData m_Client;      /* 0xDC */
 };
 
 /* the kinds of sound a voice belongs to */
@@ -127,6 +133,7 @@ enum {
 
 extern SDE_SYSTEM_WORK Sde_system;
 extern SDE_RPC Sde_rpc;
+extern float Sde_pan_tbl[361][2]; /* volume of the left and the right side, in steps of half a degree */
 extern SDE_EFX Sde_efx_out[SDE_SYSTEM_WORK::CORE_MAX]; /* behind the orders for the voices */
 extern int Sde_iop_order;
 extern int Sde_iop_stat[SDE_SYSTEM_WORK::IOP_STAT_MAX];
@@ -136,10 +143,6 @@ int SdeSndIdGet();
 void SdeRpcBind();
 int SdeRpcCall(int cmd);
 void SdeWorkInit();
-void func_00375F68();
-void func_00376E00();
-void func_003777C0();
-void func_003778D8();
 void SdeSystemInit();
 void SdeSystemMain(); /* once in a frame */
 void SdeSystemStatGet(SDE_SYSTEM_WORK *sys);
@@ -154,6 +157,8 @@ void SdeEfxGet(short core, SDE_EFX *efx);
 int SdeEfxSet(short core, SDE_EFX *efx); /* -1: a value is not allowed */
 int SdeEfxSizeGet(short type);
 void SdeEfxOutSet();
+void SdeEfxInit();
+short SdeVolMul(short vol, short adj);
 unsigned char SdeRnd();
 void SdePanVolGet(unsigned short ang, float *left, float *right);
 void SdeVoiceReset(unsigned char kind, unsigned short type);

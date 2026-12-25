@@ -34,11 +34,38 @@ struct SDE_ISS_TBL {
     short m_PitchMin;             /* 0x18 */
     short m_PitchMax;             /* 0x1A */
     unsigned short m_PitchAdd;    /* 0x1C */
-    signed char m_VolCurve;       /* 0x1E: the curves for the distance */
-    signed char m_PitchCurve;     /* 0x1F */
+    signed char m_Curve;          /* 0x1E: the curves for the distance, in m_pCurve of the block */
+    signed char field_0x1f;       /* 0x1F */
     unsigned char field_0x20[8];  /* 0x20 */
     unsigned short m_LongNo;      /* 0x28: a long sound: its number in the block */
     unsigned short field_0x2a[3]; /* 0x2A */
+};
+
+/* the curves of a block; places are counted from its top */
+struct SDE_CURVE_HED {
+    int field_0x00;               /* 0x00 */
+    int m_SetOfs;                 /* 0x04: of the SDE_CURVE_SET */
+    int m_VolOfs;                 /* 0x08: of the SDE_CURVE for the volume */
+    int m_PitchOfs;               /* 0x0C: and for the pitch */
+};
+
+/* the curves a sound uses; below 0: none */
+struct SDE_CURVE_SET {
+    signed char m_SteVol;         /* 0x0 */
+    signed char m_StePitch;       /* 0x1 */
+    signed char m_SrdVol;         /* 0x2 */
+    signed char m_SrdPitch;       /* 0x3 */
+};
+
+struct SDE_CURVE {
+    int m_PointOfs;               /* 0x0 */
+    unsigned short field_0x04;    /* 0x4 */
+    unsigned short m_PointMax;    /* 0x6 */
+};
+
+struct SDE_CURVE_POINT {
+    short m_Dist;                 /* 0x0 */
+    short m_Val;                  /* 0x2 */
 };
 
 /* the sounds of a block */
@@ -47,7 +74,7 @@ struct SDE_ISS_HED {
     SDE_ISS_TBL *m_pTbl;          /* 0x04 */
     int field_0x08;               /* 0x08 */
     int field_0x0c;               /* 0x0C */
-    void *m_pCurve;               /* 0x10: how the distance changes volume and pitch */
+    SDE_CURVE_HED *m_pCurve;      /* 0x10: how the distance changes volume and pitch */
     int field_0x14;               /* 0x14 */
     void *field_0x18;             /* 0x18 */
     void *field_0x1c;             /* 0x1C */
@@ -71,15 +98,15 @@ struct SDE_ISS_REQ {
     };
 
     unsigned short m_BeFlag;      /* 0x00: in use */
-    unsigned short field_0x02;    /* 0x02 */
+    short m_No;                   /* 0x02 */
     int m_SndId;                  /* 0x04 */
-    int field_0x08;               /* 0x08 */
+    int m_OwnerId;                /* 0x08: the sequence or stream it belongs to */
     unsigned char m_Type;         /* 0x0C */
     unsigned char m_Kind;         /* 0x0D */
     short m_Ctrl;                 /* 0x0E: 0 stop */
     short m_Time;                 /* 0x10: of the fade before the end */
-    short field_0x12;             /* 0x12 */
-    unsigned short field_0x14;    /* 0x14 */
+    short m_OwnerNo;              /* 0x12 */
+    unsigned short m_OwnerTrk;    /* 0x14 */
     unsigned short m_SsqFlag;     /* 0x16 */
     unsigned short m_SteVol;      /* 0x18 */
     unsigned short m_SrdVol;      /* 0x1A */
@@ -100,8 +127,8 @@ struct SDE_CHANNEL {
     SDE_VOICE *m_pVoice;          /* 0x08 */
     unsigned int m_FrameCnt;      /* 0x0C */
     int m_SndId;                  /* 0x10 */
-    int field_0x14;               /* 0x14 */
-    unsigned short field_0x18;    /* 0x18 */
+    int m_OwnerId;                /* 0x14: the sequence or stream it belongs to */
+    unsigned short m_OwnerNo;     /* 0x18 */
     short m_BlkNo;                /* 0x1A */
     unsigned short m_ReqNo;       /* 0x1C */
     signed char m_Prio;           /* 0x1E */
@@ -138,9 +165,9 @@ struct SDE_VOICE {
     SDE_CHANNEL *m_pChannel;      /* 0x08 */
     int m_FrameCnt;               /* 0x0C */
     int m_SndId;                  /* 0x10 */
-    int field_0x14;               /* 0x14 */
-    unsigned short field_0x18;    /* 0x18 */
-    unsigned short field_0x1a;    /* 0x1A */
+    int m_OwnerId;                /* 0x14: the sequence or stream it belongs to */
+    unsigned short m_OwnerNo;     /* 0x18 */
+    unsigned short m_OwnerTrk;    /* 0x1A */
     unsigned short m_BlkNo;       /* 0x1C */
     unsigned short m_ReqNo;       /* 0x1E */
     unsigned short field_0x20;    /* 0x20 */
@@ -186,12 +213,12 @@ struct SDE_VOICE_OUT {
     unsigned char m_Type;         /* 0x02 */
     unsigned char m_Kind;         /* 0x03 */
     int m_SndId;                  /* 0x04 */
-    int field_0x08;               /* 0x08 */
+    int m_OwnerId;                /* 0x08 */
     unsigned short m_BlkNo;       /* 0x0C */
     unsigned short m_ReqNo;       /* 0x0E */
     unsigned short field_0x10;    /* 0x10 */
-    unsigned short field_0x12;    /* 0x12 */
-    unsigned short field_0x14;    /* 0x14 */
+    unsigned short m_OwnerNo;     /* 0x12 */
+    unsigned short m_OwnerTrk;    /* 0x14 */
     unsigned short m_Flag;        /* 0x16 */
     unsigned short m_Pitch;       /* 0x18 */
     unsigned short m_VolL;        /* 0x1A */
@@ -240,6 +267,7 @@ int SdeCurveVolGet(short dist, SDE_ISS_TBL *tbl, short *vol); /* -1: no such cur
 int SdeCurvePitchGet(short dist, SDE_ISS_TBL *tbl, short *pitch);
 int SdeAngToPan(short ang, short *pan);
 int SdeIssDirSet(SDE_ISS_TBL *tbl, short ang);
+void SdeIssInit();
 void SdeIssReqMain();
 int SdeIssReqPlay(SDE_ISS_REQ *req);
 void SdeChannelInit(SDE_CHANNEL *ch, SDE_ISS_REQ *req);
@@ -263,6 +291,7 @@ void SdeVoiceMain();
 void SdeVoiceFade(SDE_VOICE *voice);
 void SdeVoiceCalc(SDE_VOICE *voice);
 void SdeVoiceOutSet();
+void SdeVoiceWorkInit();
 SDE_CHANNEL *SdeChannelGet(SDE_ISS_TBL *tbl);
 SDE_CHANNEL *SdeChannelGetPrio(SDE_ISS_TBL *tbl);
 SDE_CHANNEL *SdeChannelSearchId(int id);

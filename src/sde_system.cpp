@@ -7,6 +7,7 @@
 #include "sde_iss.h"
 #include "sde_system.h"
 #include "sde_str.h"
+#include "sde_ssq.h"
 #include "include_asm.h"
 #include <string.h>
 
@@ -854,7 +855,7 @@ void SdeIssDataSet(short blk, SDE_ISS_FILE *file, int a, int b, SDE_LONG_HED *he
     if (file->m_CurveOfs == 0) {
         iss->m_pCurve = 0;
     } else {
-        iss->m_pCurve = (char *)file + file->m_CurveOfs;
+        iss->m_pCurve = (SDE_CURVE_HED *)((char *)file + file->m_CurveOfs);
     }
     iss->field_0x14 = file->field_0x14;
     if (file->field_0x18 == 0) {
@@ -929,13 +930,13 @@ int SdeIssPlay(SDE_ISS_TBL *tbl, int id) {
     } else {
         req->m_SndId = SdeSndIdGet();
     }
-    req->field_0x08 = 0;
+    req->m_OwnerId = 0;
     req->m_Type = 2;
     req->m_Kind = SDE_KIND_ISS;
     req->m_Ctrl = -1;
     req->m_Time = 0;
-    req->field_0x12 = -1;
-    req->field_0x14 = 0;
+    req->m_OwnerNo = -1;
+    req->m_OwnerTrk = 0;
     req->m_SsqFlag = 0;
     req->m_SteVol = 0;
     req->m_SrdVol = 0;
@@ -956,13 +957,13 @@ int SdeIssParamSet(int id, SDE_ISS_TBL *tbl) {
     }
     req->m_BeFlag = 1;
     req->m_SndId = id;
-    req->field_0x08 = 0;
+    req->m_OwnerId = 0;
     req->m_Type = SDE_ISS_REQ::TYPE_CTRL;
     req->m_Kind = SDE_KIND_ISS;
     req->m_Ctrl = 1;
     req->m_Time = 0;
-    req->field_0x12 = -1;
-    req->field_0x14 = 0;
+    req->m_OwnerNo = -1;
+    req->m_OwnerTrk = 0;
     req->m_SsqFlag = 0;
     req->m_SteVol = 0;
     req->m_SrdVol = 0;
@@ -983,13 +984,13 @@ int SdeIssStop(int id, short time) {
     }
     req->m_BeFlag = 1;
     req->m_SndId = id;
-    req->field_0x08 = 0;
+    req->m_OwnerId = 0;
     req->m_Type = SDE_ISS_REQ::TYPE_CTRL;
     req->m_Kind = SDE_KIND_ISS;
     req->m_Ctrl = 0;
     req->m_Time = time;
-    req->field_0x12 = -1;
-    req->field_0x14 = 0;
+    req->m_OwnerNo = -1;
+    req->m_OwnerTrk = 0;
     req->m_SsqFlag = 0;
     req->m_SteVol = 0;
     req->m_SrdVol = 0;
@@ -1065,16 +1066,16 @@ void SdeSystemMain() {
     unsigned int start = *T1_COUNT;
     sys->m_FrameCnt++;
     SdeRnd();
-    func_003777C0();
+    SdeStrIopStatGet();
     SdeVoiceStatGet();
     SdeSystemStatGet(sys);
     SdeChannelCount();
     SdeIssMain();
-    func_00376E00();
-    func_00375F68();
+    SdeStrMain();
+    SdeSsqMain();
     SdeVoiceMain();
     SdeEfxOutSet();
-    func_003778D8();
+    SdeStrOutSet();
     SdeVoiceOutSet();
     SdeSystemOrderSet(sys);
     for (int i = 0; i < SDE_VOICE_LONG; i++) {

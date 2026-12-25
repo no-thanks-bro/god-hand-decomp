@@ -32,4 +32,8 @@ struct sdeTestMenu {
     unsigned int m_KeyRep;         /* 0x38: the same, repeated while held down */
 };
 
+extern "C" {
+void SdeTestMenuInit();
+}
+
 #endif

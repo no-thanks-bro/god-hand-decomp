@@ -42,7 +42,7 @@ struct SDE_STR_TBL {
     short m_SrdVol;               /* 0x36 */
     short m_StePan[2];            /* 0x38 */
     short m_SrdDir[2];            /* 0x3C */
-    int m_TrkMax;                 /* 0x40 */
+    unsigned int m_TrkMax;                /* 0x40 */
     int m_SmpRate;                /* 0x44 */
     int m_Ofst;                   /* 0x48 */
     int m_Size;                   /* 0x4C */
@@ -99,18 +99,95 @@ struct SDE_STR_WORK {
     enum {
         BE_PLAY = 0x2,
         BE_END = 0x4, /* GUESS */
+        BE_EMPTY = 0x8, /* GUESS: nothing left to read */
         BE_FADE = 0x10,
+        BE_STOP = 0x20,
         BE_ERROR = 0x8000 /* GUESS */
+    };
+    /* bits of m_SetFlag: what the voices have to take over */
+    enum {
+        SET_VOL = 0x1,
+        SET_PAN = 0x2
+    };
+    /* m_State */
+    enum {
+        STATE_INIT,
+        STATE_WAIT,
+        STATE_PLAY,
+        STATE_END
+    };
+    enum {
+        TRK_MAX = 8
     };
 
     unsigned short m_BeFlag;      /* 0x00 */
     short m_No;                   /* 0x02 */
     int m_SndId;                  /* 0x04 */
-    unsigned char field_0x08[0x98]; /* 0x08 */
+    short m_BlkNo;                /* 0x08 */
+    short m_ReqNo;                /* 0x0A */
+    short m_StrNo;                /* 0x0C */
+    unsigned char m_Type;         /* 0x0E */
+    unsigned char m_Kind;         /* 0x0F */
+    unsigned short m_SetFlag;     /* 0x10 */
+    unsigned short m_Flag;        /* 0x12 */
+    unsigned short m_State;       /* 0x14 */
+    unsigned short m_StopReq;     /* 0x16 */
+    int m_TrkId[TRK_MAX];         /* 0x18: the number of the sound of each track */
+    SDE_FADE m_Fade[SDE_STR_TBL::FADE_MAX]; /* 0x38: for two tracks each */
+    unsigned int m_FadeBit;       /* 0x58 */
+    short m_SteVol;               /* 0x5C */
+    short m_SrdVol;               /* 0x5E */
+    short m_OutSteVol[SDE_STR_TBL::FADE_MAX]; /* 0x60 */
+    short m_OutSrdVol[SDE_STR_TBL::FADE_MAX]; /* 0x68 */
+    short m_StePan[2];            /* 0x70 */
+    short m_SrdDir[2];            /* 0x74 */
+    unsigned int m_TrkMax;        /* 0x78 */
+    int m_SmpRate;                /* 0x7C */
+    int m_Ofst;                   /* 0x80 */
+    int m_Size;                   /* 0x84 */
+    int m_LoopTop;                /* 0x88 */
+    int m_LoopEnd;                /* 0x8C */
+    int field_0x90[4];            /* 0x90 */
+};
+
+/* what the sound processor tells of a stream */
+struct SDE_STR_STAT {
+    enum {
+        STAT_PLAY = 0x2,
+        STAT_EMPTY = 0x8, /* GUESS */
+        STAT_FREE = 0x200,
+        STAT_ERROR = 0x8000 /* GUESS */
+    };
+
+    unsigned short m_Stat;        /* 0x00 */
+    unsigned short field_0x02;    /* 0x02 */
+    int m_SndId;                  /* 0x04 */
+    unsigned char field_0x08[0xF8]; /* 0x08 */
+};
+
+/* what the driver sends to it for a stream */
+struct SDE_STR_OUT {
+    unsigned short m_BeFlag;      /* 0x00 */
+    unsigned char m_Type;         /* 0x02 */
+    unsigned char m_Kind;         /* 0x03 */
+    int m_SndId;                  /* 0x04 */
+    short m_BlkNo;                /* 0x08 */
+    short m_ReqNo;                /* 0x0A */
+    short m_StrNo;                /* 0x0C */
+    unsigned short m_Flag;        /* 0x0E */
+    int m_TrkMax;                 /* 0x10 */
+    int m_SmpRate;                /* 0x14 */
+    int m_Ofst;                   /* 0x18 */
+    int m_Size;                   /* 0x1C */
+    int m_LoopTop;                /* 0x20 */
+    int m_LoopEnd;                /* 0x24 */
+    unsigned char field_0x28[0x18]; /* 0x28 */
 };
 
 enum {
     SDE_STR_MAX = 2,
+    SDE_STR_REQ_MAX = 8,
+    SDE_STR_BLK_MAX = 4,
     SDE_STR_ALL = -1 /* a stream number: all of them */
 };
 
@@ -125,9 +202,34 @@ enum {
 };
 
 extern SDE_STR_HED Sde_str_hed[];
+extern SDE_STR_REQ Sde_str_req[];
 extern SDE_STR_WORK Sde_str_work[];
+extern SDE_STR_STAT Sde_str_stat[];
+extern SDE_STR_OUT Sde_str_out[];
 
 extern "C" {
+void SdeStrInit();
+void SdeStrMain();
+void SdeStrVolReset();
+void SdeStrReqMain();
+int SdeStrReqPlay(SDE_STR_REQ *req);
+int SdeStrTrkPlay(SDE_STR_WORK *work, SDE_STR_TBL *tbl, unsigned int trk);
+int SdeStrReqCtrl(SDE_STR_REQ *req);
+void SdeStrReqFade(SDE_STR_WORK *work, SDE_STR_REQ *req);
+void SdeStrReqParam(SDE_STR_WORK *work, SDE_STR_REQ *req);
+void SdeStrWorkMain();
+void SdeStrStateInit(SDE_STR_WORK *work);
+void SdeStrStateWait(SDE_STR_WORK *work);
+void SdeStrStatePlay(SDE_STR_WORK *work);
+void SdeStrStateEnd(SDE_STR_WORK *work);
+void SdeStrFadeMain(SDE_STR_WORK *work);
+void SdeStrFadeTrk(SDE_STR_WORK *work, int no);
+void SdeStrOutMain(SDE_STR_WORK *work);
+void SdeStrIopStatGet();
+void SdeStrOutSet();
+void SdeStrWorkEnd(SDE_STR_WORK *work);
+void SdeStrVoiceSet(SDE_STR_WORK *work, unsigned short type);
+
 SDE_STR_REQ *SdeStrReqGet();
 SDE_STR_REQ *SdeStrReqSearch(short ch);
 
