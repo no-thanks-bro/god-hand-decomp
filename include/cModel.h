@@ -9,6 +9,9 @@
 
 struct SCR_HEADER;
 
+/* GUESS: the name; the game only shows its code */
+inline u8 isInRange(int no, const int &num) { return no >= 0 && no < num; }
+
 /* one mesh of a model.
    GUESS: the names of this type and of its members */
 struct MESH {
@@ -46,6 +49,12 @@ public:
     int getMeshNum() const;
     MESH *getMeshPtr(int no);
     MESH *getMeshPtr(const char *name);
+    cParts *getParts(int no) {
+        if (isInRange(no, m_PartsNum)) {
+            return m_ppParts[no];
+        }
+        return 0;
+    }
     void removeMesh();
     virtual void Trans_Extra();
     void ScrollTexture(f32);

@@ -1,0 +1,10 @@
+# The family of `cOl12` (`cOl13`, `cOm07`, `cOm22`, `cOm23`, `cOm11`, `cOm46`, `cOm47`)
+
+- A board on two posts; both posts have hit points, the falling board gives a blow, the pieces are `cScrPiece` (`include/cScrPiece.h`).
+- One file: constructor, destructor, `Initialize`, `Move`, `R0_wait`, `R0_damage`, `R0_break`, `R0_die`, `startPiece`, `breakPost`, `breakGroup`, type function. Then the table of the groups of joints: pairs {first, number}, behind the class name in `.rodata`.
+- The numbers that differ: the pieces (`PIECE_NUM`), the table, the sizes of the boxes, the timers.
+- A table of member functions on the stack: the compiler stops with an internal error (varasm.c:2449) for `void (cOl12::*f[])()`. The game has pointers to members of a base class: `OM_FUNC` with a cast. It also gives the test of the index.
+- `cScrPiece::start` and `move` stand in front of the small setters in the class: the setters stay calls.
+- `cOm22`, `cOm23`: 10 pieces, but only one damage unit that takes blows (0x600), the one that gives them is at 0x604; it breaks at `<= 0`, not `< 0`. Members behind the pieces: flags 0x9D0, timer 0x9D4, then the hit points of one, the number of the post at 0x9DA.
+  `cOl13` is `cOl12` with other addresses: when a draft matches there, `tools/sisters.py` writes it.
+- Open in the family: the five functions in `process/parked/cOl12/`; begin with `startPiece` (the smallest with `isInRange`).

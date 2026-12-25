@@ -98,4 +98,7 @@ public:
     /* size 0x600 */
 };
 
+/* a state of an object, in the table that its Move calls by m_Rno0. GUESS: the name */
+typedef void (cOmBase::*OM_FUNC)();
+
 #endif

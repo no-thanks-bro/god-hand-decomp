@@ -7,9 +7,16 @@
 /* one joint of a model: its place against its parent, and its matrix */
 class cParts {
 public:
+    /* the numbers of the bits in m_PartsFlag */
+    enum {
+        PARTS_NO_CALC_LOCAL = 3, /* cModel::calcParts leaves field_0x00 as it is */
+        PARTS_NO_CALC_WORLD = 4  /* the same for m_Mtx */
+    };
+
     cParts();
     virtual ~cParts();
     void setRotationOrder(u8 order);
+    void calcWorldMtx(u32 modelFlag); /* m_Mtx from field_0x00 and the matrix of the parent */
 
     cMatrix field_0x00;    /* 0x000 */
     u8 field_0x40[0x40];   /* 0x040 */

@@ -8,6 +8,7 @@
 #define PI 3.1415927f
 
 f32 capVu0Length(const f32 *v);
+void Adjust_theta_vec(f32 *v); /* three angles, each into the range of -PI to PI */
 
 /* a position, a direction or three angles; w is 1 and only counts in products with a matrix */
 class cVec {
@@ -80,6 +81,11 @@ public:
     cVec operator-(const cVec &o) const {
         cVec r;
         vu0SubVectorXYZ(r.v, v, o.v);
+        return r;
+    }
+    cVec operator*(f32 s) const {
+        cVec r = *this;
+        r *= s;
         return r;
     }
 

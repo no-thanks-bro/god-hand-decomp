@@ -1,0 +1,6 @@
+image,addr,name,from
+main,0x173900,isActive__9cScrPiece,ours
+main,0x173908,setSpeed__9cScrPieceRC4cVec,ours
+main,0x173938,setRotSpeed__9cScrPieceRC4cVec,ours
+main,0x173968,setScale__9cScrPieceRC4cVec,ours
+main,0x173998,setMat__9cScrPieceP7cMatrix,ours
