@@ -6,7 +6,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part A3: (lane 1) the real form of `a - b`.** 489 places in 235 functions. The game takes the addresses of the result and both operands first, then sets the result to {0, 0, 0, 1}, then subtracts; `operator-` of `include/vec.h` sets it earlier. `process/leads/asm_vec.md`, `asm_vec_review.md` (what the helpers do not explain), `process/parked/pad/setPad.cpp`. Find one form for `cVec()`, `operator-`, `operator+`, `-=` and the copies that explains all kinds of places. Proposal with samples; the main session changes `include/vu0.h`.
 
-**Part A2: (lane 2) try to refute the assembly for the square root.** `process/leads/asm_sqrt.md`, `CLAUDE.md` 4. Result: `process/leads/asm_sqrt_review.md`; nothing of it lands in `include/`. Then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done).
+**Part S9b: (lane 2)** the rest of `src/file_2b2438.cpp` (39 of 81 functions are done), then the mathematics of phase 3: `cArea`, `mtx_scale`, `mtx`, `motion_math` (`fpuSqrt()` is there now).
 
 **Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler. (d) A natural source for the copy of a matrix (`cMatrix::operator=`, 5 places in 4 functions) or proof that there is none.
 
@@ -40,7 +40,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
 **Part S5b: (lane 10)** `cBgm` (0x2cc500, 4,296 bytes), then the movie player (0x2d36e8 on, now in `cSpline`, probably a file of its own; `cMoviePlayer.h`, `process/leads/cMovie.md`), `cMovie::Move` (parked, 95%).
 **Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
-**Part S7b: (lane 6)** `cIDParam` (0x308f18, 4,856), `dbClass` (0x2d9bc0, 804), 0x30e660 of `bg_mode` (1,688, reads a picture back; `process/leads/bg_mode.md`), `classFADE::move` (`process/leads/classFADE.md`).
+**Part S7c:** `tim2` (4 parked functions, `process/leads/tim2.md`), `dbClass` (0x2d9bc0, 804), 0x30e660 of `bg_mode` (1,688; `process/leads/bg_mode.md`), `classFADE::move` (`process/leads/classFADE.md`).
 **Part S8:** the sub screens `cSubScrBonus`, `cSubScrShopEntrance`, `cSubScrOption`, `cSubScrOptionT`, `cSubScrGodReel` (12,268 together, model `src/cSubScrBase.cpp`).
 **Part S9:** the slot machine, `slot_reel` (0x1e7118, 3,268) and `slot_id` (0x1e7e18, 4,772).
 **Part S10:** `cGame` (0x2a4f30, 9,176). **Part S11:** `ColiseumEmSelect` (0x1f3580, 9,364). **Part S12:** `cScrSpriteDraw` (0x2c53a8, 10,484).
@@ -59,7 +59,7 @@ Shared base files first: their inline functions, types and names serve all other
 **B1: (lane 5)** `cGameObj` (8,084), `cParts` (2,012), `cNode` (2,208), `cModel`, `cObj`. **B2:** `cEvent` (6,304), `cScenario` (7,088). **B3:** `cSnd` (10,152), `cSceAtManager` (10,888). **B4:** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5:** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
 **B6:** `cCollisionUnit` (8,240), `cCollisionSolidManage` (3,532), `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cDamageUnit`, `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
 **Mathematics (after A2):** `mtx` (2,812), `mtx_scale` (4,992), `motion_math` (4,068), `cArea` (6,584), `Quaternion` (11,788), `Quaternion_2` (17,964), `cSpline` (7,600), `IK` (15,916).
-**Enemies.** Pilot: `cEm53`, `cEm57`, `cEm7a`, `cEm7f`, `cEm12`, `cEmad` (2,500 to 2,900 each, related), then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 functions, two lanes at most, one of them the owner of `cEm00.h`).
+**Enemies.** Pilot (lane 6): `cEm53`, `cEm57`, `cEm7a`, `cEm7f`, `cEm12`, `cEmad` (2,500 to 2,900 each, related), then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 functions, two lanes at most, one of them the owner of `cEm00.h`).
 **Player:** `pl01`, `pl03` first, then `pl00` (150,796, in slices). **Effects:** `esp33`, 26, 30, 38, 35, 24, 16 (small, pilot), then the other 24 by size; `espSys` (7,672), `espStrip`, `classCFILTER_TAG` (46,380).
 **Minigames, one lane each:** `BlackJackId`, `BlackJack`; `PokerId`, `Poker`; `slot_id`, `slot_reel`, `Slot1`, `Slot2`; `dogRaceDraw`, `DogRace`; `ColiseumEmSelect`. **Other:** `CustomIDWork`, `cIDBase`, `cSeData`, `cSescr`, `emCloth`, `HideModelMgr`, `file_1038e0`, `dbObj`, `McPort`, `Event`.
 
