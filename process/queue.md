@@ -29,11 +29,9 @@ the headers it needs come from F6c and H1. Then the smallest file of `Event`.
 (b) `tools/units.py` lost its test that a type function stands in the file of its type name; put it back from `process/tools/type_borders.py` (it holds for all 289 that can be checked), remove that file. (c) `tools/sisters.py` maps names by address, not by demangling, and adds missing members;
 (d) `tools/propagate.py`: after a landing, every exact near-copy of the new functions in all files is written, compiled, checked and landed as one commit, started by `land.sh` in the background (lane 6 owns `land.sh`: agree on the call through `process/leads/propagate.md`). Tests in `selftest.py`.
 
-**Part F7b: parked functions** (after F7a). `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared header changed, lands nothing, prints what improved.
-
-**Part F8: (lane 6) landing.** `check_rules.py` refuses constructors of nested classes (`__Q27cRelSys4cRel`): allow them. In `land.sh`: before the join, a check of a few seconds for a type, `enum`, macro or global that two headers declare; a second automatic try when only the join failed. `check_rules.py`: catches words about the process in comments.
-Measure: landing under 90 s with 10 lanes, refused under one in five.
-You may change `land.sh`, `check_rules.py` and `selftest.py` (`ALLOW_PROTECTED=1`), never so that a check becomes weaker; each change with a test.
+**Part F10: (lane 6) tests at the landing, parked functions.** (a) A landing that changes `tools/` or `config/compiler.json` also has to pass `tools/selftest.py`, on the snapshot, at the same time as the check, not after it. Split the selftest into groups that do not depend on each other and run them side by side (`tools/heavy.py` for the memory):
+all 536 checks stay, the aim is under a minute. (b) In e68749b the selftest group about leftovers was changed instead of a tool: look at it with fresh eyes, prove which of the two was wrong. (c) `tools/retry_parked.py`: compiles all of `process/parked/` again when a shared header changed, lands nothing, prints what improved; with a test.
+(d) `check_headers.py` on the current main: 0 contradictions, or each one explained to the owner of the header in `process/leads/`. You may change `land.sh`, `check_rules.py` and `selftest.py` (`ALLOW_PROTECTED=1`), never so that a check becomes weaker.
 
 ## Phase 1: pilots (after F1 to F5)
 
