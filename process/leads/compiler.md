@@ -1,8 +1,14 @@
 # Compiler: what the samples showed
 
+- **Result of the count over the whole game (F9e):** no place was found that needs the rule, numbers or pointers (table in `docs/compiler.md`). Plain variables with the unchanged build are out. Reference or object everywhere against a compiler without the rule stays open: both give identical code in all six pieces.
+  For the copy: one cause; also numbers of a single function (0x3bd540, 0x3bd9d0). Against it: 0x10f8 of `r100` still has no plain form that matches; no original build without the rule is at hand; the reference form costs nothing in the match.
+  Checked by hand: about 40 places. Counted by the script only: the rest of the packets and two kept pointers (0x2bffc0, 0x2c047c). The script takes a pointer as a member store when its base comes from a parameter or from memory; a store through a plain `int *` looks the same.
+  `process/tools/global_scan.py` counts, `process/parked/compiler/six_forms.cpp` holds the six pieces (`-DNF=1` plain, 2 reference, 3 object). None of the six is a full match: names and types are stand-ins, compared were the order and number of loads and stores.
+  What would decide: a flag of a `static` object tested after a store to a member (none found), or a plain form for 0x10f8 of `r100`.
+- Not started from F9e: (b) the seven missed samples, (c) `Light_curent_set2` and `Del_LightData`.
 - **Open decision: the reloads concern numbers too, not only pointers** (`docs/compiler.md`). 0x1344a0, 0x2f11f0, 0x163840 (five plain numbers besides two bytes; two of them used by one function only) match completely with plain variables and the
   late-loads copy; the unchanged build needs a reference getter or an object around each number. Sources: `process/parked/compiler/`. For the copy: one cause for everything, natural source. Against it: 0x10f8 of `r100` (below)
-  matches only with the reference form, and an unchanged build does have a matching form for every sample, which the rule for a changed compiler (`CLAUDE.md` 4) must be weighed against. Not refuted yet by a second agent.
+  matches only with the reference form, and an unchanged build does have a matching form for every sample, which the rule for a changed compiler (`CLAUDE.md` 4) must be weighed against.
 - `X()->` gives the same result with both compilers for all 16 pointer samples, so files written with it need no rewrite whatever is decided.
 - To tell a real case: the store must be `sw`/`sh`/`swc1` to a member. After a byte store, or a store through a plain `int *` / `u64 *`, every build loads again (so the many reloads of `DISPLAY_W` between packets prove nothing).
 - `Esp::init2` (0x2f40c0) misses only the name of a callee (`kill`), its code is right.

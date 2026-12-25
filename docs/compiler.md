@@ -96,8 +96,31 @@ in the main program (`pCamWork`, `g_Sce`, `g_SaveManager`) and in 28 rooms (a po
 - 0x3bd540 in 0x139ff8 (a number that only this function uses, loaded again after each of six stores) fits too, but has no sample. 0x586b80 and `DISPLAY_W` in 0x2fe8a0 prove nothing: stores through an `int *`
   make every compiler load again.
 - So either every global variable of the game, down to a number that a single function uses, was read through a reference or stood in an object of its own; or the compiler of the game did not have
-  rule 1 below. The second explanation is the simpler one. Against it stands one function: 0x10f8 of `r100` matches with the reference and with no plain form (nine tried, 54% at best), also with the copy.
-  The code of the game alone does not decide it: every function above has a form that matches with the unchanged build.
+  rule 1 below. Against the second explanation stands one function: 0x10f8 of `r100` matches with the reference and with no plain form (nine tried, 54% at best), also with the copy.
+
+**Is there any place that needs the rule?** A search through all functions of the main program and the 81 modules, without the libraries, for a global value that is loaded, followed by a store of two bytes or
+more through a pointer, and used again, with no call and no label in between:
+
+| | kept over the store | loaded again | left inside a loop without a call that has such a store |
+| --- | --- | --- | --- |
+| numbers (57 variables) | 43, none found that needs the rule | 98 | 75 |
+| pointers (52 variables) | 19, none found that needs the rule | 215 | 55 |
+| constants (6 variables, in `.rodata`) | 7, and 2 moved out of a loop | 0 | 0 |
+
+- The variables include members of global objects (`Sys`, `EventEnv`), which build 1.36 loads again too; the table alone therefore does not prove more than its first column. One value, 0xd208 of `Event`, is loaded in front of such a loop:
+  it is a member of `EventEnv`, which neither compiler moves, so it was read into a local variable.
+- 36 of the 43 kept numbers have a store of 8 bytes into a drawing packet behind the load (`DISPLAY_W`, 0x61b7a8): in the 11 places looked at it belongs to a later statement and was moved up, which every build does. Most of the 98 and 75 are packets too,
+  where the type of the store is not known; 30 and 13 have a store of 2 or 4 bytes. The other seven: 0x2fe05c stores through a pointer parameter, three in 0x2fe8a0 fill a packet, two at 0x3f215e
+  pass on the value just stored, one is library code. Of the 19 kept pointers 17 were looked at: one evaluation of the pointer (a member function or a copy of a vector
+  that stands inline), and in `r003` a store that every form of the third piece below puts there.
+- Six numbers that only one function uses are loaded again or stand below a store that build 1.36 moves them over: 0x3bd540, 0x3bd9d0, 0x3bf8b0, 0x3bf8b4, 0x3c3d20, 0x3c3d24 (the last four may belong to two arrays).
+- A load that stands above an independent store of 2 or 4 bytes, with its value used only below it, is what the rule gives all the time. In the whole game there are 10 for global variables: five in 0x2fe8a0, three of a member of `Sys`, 0x2fe05c and one in library code; none of those looked at needs the rule. 187 loads stand below such a store although the
+  upper half of their address was ready above it.
+- Six pieces of the game compiled in three forms (0x2c4940, the end of 0x1f5c48, 0x1a0 of `r003`, and out of 0x268788, 0x139ff8 and 0x153b00 the statements with the numbers): with build 1.36 the plain form gives another order or number of loads than the game in all six.
+  The copy with the plain form gives the same code as build 1.36 with a reference or an object, instruction for instruction, and that has the loads and stores of the game (in 0x1f5c48 only with a member function for the two stores).
+- So no place was found where the rule shows, and no variable follows it in one place and not in another. That excludes plain variables together with build 1.36 as it is. It does not separate the other two explanations: they give the same code in all six.
+- What could separate them is a number that the source cannot wrap: the hidden flag of a `static` object inside a function, tested after a store to a member. None of the flags found (0x466444, 0x4a6e00, 0x61b6f0, 0xfc0 of `r503`, 0x26b0 of `r607`,
+  0x2140 of `r608`) stands so: they are tested at the start of the function or after a call. The order of their own stores is the same with both compilers.
 
 `ee-gcc2.95.3-136-late-loads` is a copy of build 1.36 with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it. With plain pointers it matches 8 of the 16,
 one less than the unchanged compiler with the first form (0x10f8 of `r100`). The two rules it switches off:
