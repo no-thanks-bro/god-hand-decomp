@@ -52,6 +52,13 @@ public:
         }
         return *this;
     }
+    /* from four plain numbers; w is not copied */
+    cVec &operator=(const f32 *o) {
+        x = o[0];
+        y = o[1];
+        z = o[2];
+        return *this;
+    }
     /* with w */
     bool operator==(const cVec &o) const {
         if (x != o.x || y != o.y || z != o.z || w != o.w) {
@@ -110,6 +117,8 @@ public:
     }
     f32 magnitude() const { return capVu0Length(v); }
 } __attribute__((aligned(16)));
+
+extern const f32 V0001[4]; /* {0, 0, 0, 1} */
 
 void VecCopy(cVec &dst, const cVec &src); /* with w */
 /* these set w to 1 */

@@ -1,0 +1,25 @@
+#include "include_asm.h"
+
+INCLUDE_ASM(__5cEmad);
+
+INCLUDE_ASM(_$_5cEmad);
+
+INCLUDE_ASM(func_0028E0E0);
+
+INCLUDE_ASM(Release__5cEmad);
+
+INCLUDE_ASM(Move__5cEmad);
+
+INCLUDE_ASM(func_0028E580);
+
+INCLUDE_ASM(func_0028E7C8);
+
+INCLUDE_ASM(func_0028E858);
+
+INCLUDE_ASM(isClip__C5cEmad);
+
+INCLUDE_ASM(func_0028EA30);
+
+INCLUDE_ASM(func_0028EA38);
+
+INCLUDE_ASM(__tf5cEmad);

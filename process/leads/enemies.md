@@ -1,0 +1,562 @@
+# Enemies: what the pilot shows
+
+## Two families
+- `cEm12`, `cEm53`, `cEm57`, `cEm7a`, `cEm7f` are no enemies: they derive from `cGameObj` and are cloth or hair hung on another object by `SetParent(obj, joint)`. `cEm00::0x2022d0` and `0x28b190` (of another enemy) create them.
+  Skeleton: tables, `ClothCollision[]`, Initialize, isClip, destructor, Move, initCloth, moveCloth, SetParent. `CLOTH_INFO`, `PEN_INFO`, `ClothInit`, `ClothMove`, `ClothReset`: `emCloth.h`. The same types serve `emCloth` and `file_1038e0`.
+- `cEmBase` and its 12 classes (`cEm00 30 32 3f 63 66 6b 6c a2 a5 a6 ad`) are the enemies. `cEmad` (2,500 bytes) is still untouched: only `src/cEmad.cpp` with its INCLUDE_ASM lines.
+
+## Traps (all proven by a match)
+- A static table of structs with `cVec`: written with braces, `{ 0, 17, 17, 1.0f, 0.15f, cVec(..), cVec(..) }`. The `memset` in front of each entry is the compiler's own.
+- The tables of the cloth files are not `const`: they stand in `.data`.
+- `V0001` (`vec.h`) is an array of four numbers; `vec = V0001` has no test for "the same object" (`operator=(const f32 *)`).
+- `wind.x = ..; wind.y = ..; wind.z = ..;` and then `wind *= mtx` matches where `wind.set(..)` keeps the address in a saved register.
+- `if (cModel::isClip()) return true; return false;`, not `return cModel::isClip();` (gives no `sltu`).
+- Data addresses: `(const SCR_HEADER *)(m_pData[1] + (u32)m_pData)`; the pointer form swaps the operands of the `addu`.
+
+## cEmBase: virtual functions, read from the code, not compared
+Slots 22 to 28 stand behind the type function, so they are inline functions of the class (`StartAction` too; it is written outside at present).
+
+| slot | address | what it does |
+| --- | --- | --- |
+| 19 | 0x28ebf0 | sets the enemy up: `(const EM_SET *set, int no)`. `set`: place 0x10, angle 0x20 (cEm00 also copies 0x24 to 0x31). Clears 0x610 to 0x62c, takes its life bar from `Cockpit` (another one for the kinds 0x2A0 to 0x2FF), stores `no` at 0x628. Return value open |
+| 20 | pure | each class has its own; open |
+| 21 | 0x28fb88 | `(int damage, int, int, int)`: damage by the level of the game (a byte in `Sys`: 1.3 to 3.0 times); open: the meaning of the last three |
+| 22 to 26, 28 | 0x28fe20 on | return 0 here |
+| 27 | 0x28fe48 | `StartAction()`, empty here |
+
+Others: 0x28fb08 sets the dead flag (`g_RoomSave.setEmDeadFlag(m_DeadFlagNo)`, 0xFF = none). 0x28ed28 adds to the int 0x5b4 (0 to 100,000), and if the amount is positive sets 0x5b8 to 90.0f: `f32`, not `u32` as in the header.
+0x28ed78 takes 30 from 0x5b4 whenever 0x5b8 has run down (by 0x5a8, the length of the frame). What that counter means is open.
+`cGameObj` 0x564: the kind in the numbers of `eObjId` (0x208 to 0x27E are tested in cEm00).
+
+## cEm00: states
+`Move` (0x208be0) calls through the table 0x3bf1a0 (pointers to members, 8 bytes each) by `m_Rno0`:
+
+| m_Rno0 | function | its own table by m_Rno1 | entries |
+| --- | --- | --- | --- |
+| 0 and 3 | 0x20f3c0 | 0x3bf1c8 | up to 174 |
+| 1 | 0x24c0f0 | 0x3bf738 | up to 40 |
+| 2 | 0x25e600 | 0x3bf878 | up to 6 |
+
+GUESS by the pattern of the objects: 0 acts, 1 is hurt, 2 dies. The sizes are the distances between the tables. State number = (place in the table - start - 4) / 8, with the place given below.
+
+## cEm00: slices
+By address, whole functions, at most 12,800 bytes; a larger function is a slice of its own. The borders are drawn by size only: shift them where functions call each other.
+First 0x208be0, 0x20f3c0 and the small functions called by many (names and members for all others), then the rest by table; the seven functions of more than 7,000 bytes last.
+"uses" lists the first four named functions that it calls.
+
+| slice | from | functions | bytes |
+| --- | --- | --- | --- |
+| S01 | 0x201fa0 | 2 | 812 |
+| S02 | 0x2022d0 | 1 | 23564 |
+| S03 | 0x207ee0 | 5 | 8848 |
+| S04 | 0x20a178 | 4 | 12228 |
+| S05 | 0x20d140 | 8 | 10848 |
+| S06 | 0x20fbb8 | 4 | 12356 |
+| S07 | 0x212c08 | 7 | 12580 |
+| S08 | 0x215d40 | 8 | 12020 |
+| S09 | 0x218c48 | 2 | 6380 |
+| S10 | 0x21a538 | 1 | 22552 |
+| S11 | 0x21fd50 | 1 | 14112 |
+| S12 | 0x223470 | 9 | 12248 |
+| S13 | 0x226450 | 13 | 12392 |
+| S14 | 0x2294e0 | 13 | 12020 |
+| S15 | 0x22c3f8 | 5 | 9696 |
+| S16 | 0x22e9e8 | 6 | 12496 |
+| S17 | 0x231ac0 | 6 | 12080 |
+| S18 | 0x2349f8 | 13 | 12432 |
+| S19 | 0x237ab0 | 18 | 12268 |
+| S20 | 0x23aad0 | 8 | 11496 |
+| S21 | 0x23d7d0 | 6 | 11632 |
+| S22 | 0x240548 | 11 | 11948 |
+| S23 | 0x243408 | 15 | 12480 |
+| S24 | 0x2464e0 | 19 | 12508 |
+| S25 | 0x2495e0 | 19 | 11704 |
+| S26 | 0x24c3c8 | 2 | 11396 |
+| S27 | 0x24f050 | 3 | 12320 |
+| S28 | 0x252070 | 3 | 9176 |
+| S29 | 0x254450 | 4 | 12552 |
+| S30 | 0x257560 | 9 | 11904 |
+| S31 | 0x25a3e8 | 14 | 11436 |
+| S32 | 0x25d0b8 | 12 | 12720 |
+| S33 | 0x260278 | 13 | 10268 |
+| S34 | 0x262aa8 | 1 | 21948 |
+| S35 | 0x268068 | 23 | 12696 |
+| S36 | 0x26b240 | 10 | 12296 |
+| S37 | 0x26e258 | 35 | 12652 |
+| S38 | 0x271410 | 32 | 12436 |
+| S39 | 0x2744e0 | 29 | 8932 |
+
+## cEm00: functions
+address, size in bytes, what is visible
+
+**S01**
+- 0x201fa0 184: -
+- 0x202058 628: in the table 0x4479d4; uses espSys::effDataRelease
+
+**S02**
+- 0x2022d0 23564: in the table 0x447a64; uses espSys::effDataRegist, cParts::setRotationOrder, cCoreSave::getGodItemNum, cCoreSave::getGameDifficulty
+
+**S03**
+- 0x207ee0 892: called by 1 here
+- 0x208260 8: called by 1 here
+- 0x208268 1520: called by 1 here; uses GetEm00CharIndex, SearchData, cModel::setTextureExchange, cModel::setupModel
+- 0x208858 904: in the table 0x447a14; called by 1 here; uses cDamageManage::ReleaseDamageGive, cOmBase::dieCommon, ReleaseObj, cCollisionSolidManage::ReleaseUnit
+- 0x208be0 5524: in the table 0x447a1c; uses cDamageManage::CkHitStop, Getplayer, Turn_dest, cCoreSave::addGameLevelPoint
+
+**S04**
+- 0x20a178 10576: called by 1 here; uses Getplayer, cSnd::SeCall, cHeatSys::AddHeatGage, cCoreSave::getGameLevel
+- 0x20cac8 564: called by 3 here; uses Getplayer, irand, cCoreSave::getGameLevel
+- 0x20cd00 1080: called by 3 here; uses Getplayer, cCoreSave::getGameLevel, irand
+- 0x20d138 8: called by 3 here
+
+**S05**
+- 0x20d140 600: called by 3 here; uses Getplayer, cCoreSave::getGameLevel, irand
+- 0x20d398 1660: called by 3 here; uses Getplayer, cCoreSave::getGameLevel, fRand0_1, irand
+- 0x20da18 724: called by 1 here; uses Getplayer, irand
+- 0x20dcf0 1936: called by 1 here; uses Getplayer, Turn_dest, irand, cCoreSave::getGameLevel
+- 0x20e480 2692: called by 1 here; uses Getplayer, Turn_dest, irand, cSnd::SeCall
+- 0x20ef08 1028: called by 1 here; uses Getplayer, Turn_dest
+- 0x20f310 172: called by 1 here; uses cDamageUnit::SetDamageCollActive
+- 0x20f3c0 2036: in the table 0x3bf1a4; uses cEmManage::DarkWorldCk, cCoreSave::getGameLevel, Getplayer, ChkLine
+
+**S06**
+- 0x20fbb8 4908: in the table 0x3bf1d4; uses irand, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x210ee8 1028: in the table 0x3bf1dc; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x2112f0 2324: in the table 0x3bf1e4; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, Getplayer
+- 0x211c08 4096: in the table 0x3bf1cc; uses irand, moveMotion, Getplayer, cObjBase::addNullSpeed_Rotation
+
+**S07**
+- 0x212c08 1216: in the table 0x3bf1ec; uses Getplayer, moveMotion, cCamManager::setPartsCamera, cPartsCamera::SetParts
+- 0x2130c8 1604: in the table 0x3bf1f4; uses irand, GetSeqSEBase, cSnd::SeCall, cGameObj::SetTgtTurn
+- 0x213710 1940: in the table 0x3bf1fc; uses irand, GetSeqSEBase, cSnd::SeCall, cGameObj::SetTgtTurn
+- 0x213ea8 1004: in the table 0x3bf204; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x214298 1336: in the table 0x3bf20c; uses Turn_dest, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x2147d0 1548: in the table 0x3bf214; uses Getplayer, irand, cGameObj::SetTgtTurn, moveMotion
+- 0x214de0 3932: in the table 0x3bf21c; uses Rnd, irand, Getplayer, cGameObj::SetTgtTurn
+
+**S08**
+- 0x215d40 820: in the table 0x3bf224; uses irand, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x216078 1764: in the table 0x3bf22c; uses irand, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x216760 1016: in the table 0x3bf234; uses irand, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x216b58 1372: in the table 0x3bf23c; uses cCoreSave::getGameLevel, Getplayer, Turn_dest, Adjust_theta
+- 0x2170b8 596: in the table 0x3bf244; uses cCoreSave::getGameLevel, Getplayer, Turn_dest, Adjust_theta
+- 0x217310 588: in the table 0x3bf24c; uses cCoreSave::getGameLevel, Getplayer, Turn_dest, Adjust_theta
+- 0x217560 1056: in the table 0x3bf254; uses Getplayer, Turn_dest, cGameObj::SetTgtTurn, moveMotion
+- 0x217980 4808: in the table 0x3bf25c; uses Getplayer, Turn_dest, Adjust_theta, MtxInitRotY
+
+**S09**
+- 0x218c48 5580: in the table 0x3bf264; uses GetSeqSEBase, cSnd::SeCall, Turn_dest, cGameObj::SetTgtTurn
+- 0x21a218 800: in the table 0x3bf26c; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+
+**S10**
+- 0x21a538 22552: in the table 0x3bf274; uses Getplayer, cCoreSave::getGameLevel, irand, Rnd
+
+**S11**
+- 0x21fd50 14112: in the table 0x3bf27c; uses irand, cCoreSave::getGameLevel, Getplayer, Turn_dest
+
+**S12**
+- 0x223470 632: in the table 0x3bf28c; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x2236e8 2472: in the table 0x3bf294; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x224090 2452: in the table 0x3bf29c; uses SetEffect, cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn
+- 0x224a28 1764: in the table 0x3bf2a4; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x225110 1464: in the table 0x3bf2ac; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x2256c8 504: in the table 0x3bf2bc; uses Getplayer, Turn_dest, Adjust_theta, moveMotion
+- 0x2258c0 1392: in the table 0x3bf2b4; uses cGameObj::SetTgtTurn, moveMotion, cCoreSave::getGameLevel, cObjBase::addNullSpeed_Rotation
+- 0x225e30 920: in the table 0x3bf2c4; uses cCoreSave::getGameLevel, irand, Getplayer, cGameObj::SetTgtTurn
+- 0x2261c8 648: in the table 0x3bf2cc; uses cCoreSave::getGameLevel, irand, Getplayer, cGameObj::SetTgtTurn
+
+**S13**
+- 0x226450 668: in the table 0x3bf2d4; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x2266f0 764: in the table 0x3bf2dc; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x2269f0 2736: in the table 0x3bf2e4; uses Getplayer, cCoreSave::getGameLevel, irand, Turn_dest
+- 0x2274a0 524: in the table 0x3bf2ec; uses cCoreSave::getGameLevel, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x2276b0 1276: in the table 0x3bf2f4; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x227bb0 244: in the table 0x3bf2fc; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x227ca8 828: in the table 0x3bf304; uses irand, cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn
+- 0x227fe8 716: in the table 0x3bf30c; uses irand, cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn
+- 0x2282b8 528: in the table 0x3bf314; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x2284c8 1260: in the table 0x3bf31c; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cCoreSave::getGameLevel
+- 0x2289b8 1120: in the table 0x3bf324; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x228e18 1100: in the table 0x3bf32c; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x229268 628: in the table 0x3bf334; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+
+**S14**
+- 0x2294e0 1244: in the table 0x3bf33c; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x2299c0 840: in the table 0x3bf344; uses Getplayer, ChkLine, MtxInitRotY, fRand1_1
+- 0x229d08 1360: in the table 0x3bf34c; uses Getplayer, cGameObj::SetTgtTurn, cCoreSave::getGameLevel, moveMotion
+- 0x22a258 416: in the table 0x3bf354; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x22a3f8 1236: in the table 0x3bf35c; uses Getplayer, Turn_dest, Adjust_theta, moveMotion
+- 0x22a8d0 1036: in the table 0x3bf364; uses Getplayer, Turn_dest, Adjust_theta, moveMotion
+- 0x22ace0 688: in the table 0x3bf36c; uses irand, cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn
+- 0x22af90 964: in the table 0x3bf374; uses Getplayer, Turn_dest, Adjust_theta, Turn_dest_dir
+- 0x22b358 1076: in the table 0x3bf37c; uses cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x22b790 588: in the table 0x3bf384; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x22b9e0 812: in the table 0x3bf38c; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x22bd10 1172: in the table 0x3bf394; uses irand, cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn
+- 0x22c1a8 588: in the table 0x3bf39c; uses irand, cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn
+
+**S15**
+- 0x22c3f8 1996: in the table 0x3bf3a4; uses GetSeqSEBase, cSnd::SeCall, cGameObj::SetTgtTurn, moveMotion
+- 0x22cbc8 3436: in the table 0x3bf3ac; uses GetSeqSEBase, cSnd::SeCall, cGameObj::SetTgtTurn, moveMotion
+- 0x22d938 1720: in the table 0x3bf3b4; uses cCollisionSolidManage::SetActive, cGameObj::SetTgtTurn, Turn_dest, Adjust_theta
+- 0x22dff0 1708: in the table 0x3bf3bc; uses cCollisionSolidManage::SetActive, cGameObj::SetTgtTurn, moveMotion, MtxInitRotY
+- 0x22e6a0 836: in the table 0x3bf3c4; uses cCollisionSolidManage::SetActive, cGameObj::SetTgtTurn, Getplayer, MtxInitRotY
+
+**S16**
+- 0x22e9e8 3248: in the table 0x3bf3cc; uses cCollisionSolidManage::SetActive, cGameObj::SetTgtTurn, Getplayer, moveMotion
+- 0x22f698 1096: in the table 0x3bf3d4; uses cCollisionSolidManage::SetActive, cGameObj::SetTgtTurn, Getplayer, MtxInitRotY
+- 0x22fae0 5180: in the table 0x3bf284; uses fRand0_1, cCoreSave::getGameLevel, irand, Getplayer
+- 0x230f20 648: in the table 0x3bf3dc; uses cGameObj::SetTgtTurn, Getplayer, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x2311a8 340: in the table 0x3bf4f4; uses GetSeqSEBase, cSnd::SeCall, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x231300 1984: in the table 0x3bf3e4; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+
+**S17**
+- 0x231ac0 2620: in the table 0x3bf3ec; uses Adjust_theta, cCoreSave::getGameLevel, Getplayer, Turn_dest
+- 0x232500 3400: in the table 0x3bf3f4; uses cCoreSave::getGameLevel, irand, Getplayer, Turn_dest
+- 0x233248 1264: in the table 0x3bf3fc; uses cCoreSave::getGameLevel, Getplayer, Turn_dest, Adjust_theta
+- 0x233738 1692: in the table 0x3bf404; uses cCoreSave::getGameLevel, irand, Getplayer, cGameObj::SetTgtTurn
+- 0x233dd8 1424: in the table 0x3bf40c; uses irand, cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn
+- 0x234368 1680: in the table 0x3bf414; uses irand, Getplayer, cGameObj::SetTgtTurn, moveMotion
+
+**S18**
+- 0x2349f8 820: in the table 0x3bf41c; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x234d30 4232: in the table 0x3bf424; uses cCoreSave::getGameLevel, irand, Getplayer, sqrtf
+- 0x235db8 980: in the table 0x3bf42c; uses Getplayer, cCoreSave::getGameLevel, cCollisionSolidManage::SetActive, moveMotion
+- 0x236190 596: in the table 0x3bf434; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, moveMotion
+- 0x2363e8 980: in the table 0x3bf43c; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, moveMotion
+- 0x2367c0 1180: in the table 0x3bf444; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, moveMotion
+- 0x236c60 308: in the table 0x3bf44c; uses Getplayer, cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x236d98 308: in the table 0x3bf454; uses Getplayer, cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x236ed0 420: in the table 0x3bf45c; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x237078 824: in the table 0x3bf464; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, moveMotion
+- 0x2373b0 784: in the table 0x3bf46c; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, moveMotion
+- 0x2376c0 12: -
+- 0x2376d0 988: in the table 0x3bf474; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, irand
+
+**S19**
+- 0x237ab0 988: in the table 0x3bf47c; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, irand
+- 0x237e90 260: in the table 0x3bf484; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x237f98 308: in the table 0x3bf48c; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x2380d0 764: in the table 0x3bf494; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, moveMotion
+- 0x2383d0 996: in the table 0x3bf49c; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, SetMotionStep
+- 0x2387b8 224: in the table 0x3bf4a4; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x238898 952: in the table 0x3bf4ac; uses Getplayer, cCoreSave::getGameLevel, cCollisionSolidManage::SetActive, moveMotion
+- 0x238c50 704: in the table 0x3bf4b4; uses Getplayer, cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x238f10 812: in the table 0x3bf4bc; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, moveMotion
+- 0x239240 812: in the table 0x3bf4c4; uses Getplayer, cCoreSave::getGameLevel, cCollisionSolidManage::SetActive, moveMotion
+- 0x239570 292: in the table 0x3bf4cc; uses Getplayer, cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x239698 292: in the table 0x3bf4d4; uses Getplayer, cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x2397c0 968: in the table 0x3bf4dc; uses Getplayer, cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, moveMotion
+- 0x239b88 1156: in the table 0x3bf4e4; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cCollisionSolidManage::SetActive
+- 0x23a010 292: in the table 0x3bf4ec; uses Getplayer, cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x23a138 452: in the table 0x3bf734; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x23a300 1612 `cEm00::GetPlMotion`: in the table 0x41565c; uses Getplayer
+- 0x23a950 384: in the table 0x3bf4fc; uses irand, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+
+**S20**
+- 0x23aad0 740: in the table 0x3bf504; uses moveMotion, Getplayer, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x23adb8 544: in the table 0x3bf50c; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x23afd8 1692: in the table 0x3bf514; uses GetSeqSEBase, cSnd::SeCall, irand, Getplayer
+- 0x23b678 748: in the table 0x3bf51c; uses GetSeqSEBase, cSnd::SeCall, Getplayer, cGameObj::SetTgtTurn
+- 0x23b968 3252: in the table 0x3bf524; uses irand, GetSeqSEBase, cSnd::SeCall, Getplayer
+- 0x23c620 3564: in the table 0x3bf52c; uses irand, GetSeqSEBase, cSnd::SeCall, Rnd
+- 0x23d410 340: in the table 0x3bf534; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x23d568 616: in the table 0x3bf53c; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+
+**S21**
+- 0x23d7d0 3804: in the table 0x3bf544; uses irand, SetEffectPos, cSnd::SeCall, cGameObj::SetTgtTurn
+- 0x23e6b0 2424: in the table 0x3bf54c; uses irand, cCoreSave::getGameLevel, cGameObj::SetTgtTurn, moveMotion
+- 0x23f028 1440: in the table 0x3bf554; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, Getplayer
+- 0x23f5c8 932: in the table 0x3bf55c; uses irand, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x23f970 280: in the table 0x3bf564; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x23fa88 2752: in the table 0x3bf56c; uses MtxInitRotY, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+
+**S22**
+- 0x240548 2648: in the table 0x3bf574; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, ChkLine
+- 0x240fa0 776: in the table 0x3bf57c; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, ChkLine
+- 0x2412a8 596: in the table 0x3bf584; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x241500 1028: in the table 0x3bf58c; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x241908 784: in the table 0x3bf594; uses cCoreSave::getGameLevel, Turn_dest_dir, Adjust_theta, moveMotion
+- 0x241c18 664: in the table 0x3bf59c; uses Turn_dest_dir, Adjust_theta, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x241eb0 1236: in the table 0x3bf5a4; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, ChkLine
+- 0x242388 788: in the table 0x3bf5ac; uses Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x2426a0 480: in the table 0x3bf5b4; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x242880 740: in the table 0x3bf5bc; uses cCollisionSolidManage::SetActive, cCoreSave::getGameLevel, cSnd::SeCall, SetEffect
+- 0x242b68 2208: in the table 0x3bf5c4; uses cCollisionSolidManage::SetActive, Getplayer, cGameObj::SetTgtTurn, moveMotion
+
+**S23**
+- 0x243408 1432: in the table 0x3bf5cc; uses cCollisionSolidManage::SetActive, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x2439a0 1536: in the table 0x3bf5d4; uses cCollisionSolidManage::SetActive, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x243fa0 1016: in the table 0x3bf5dc; uses cCollisionSolidManage::SetActive, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x244398 632: in the table 0x3bf5e4; uses cCollisionSolidManage::SetActive, KillEffect, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x244610 248: in the table 0x3bf5ec; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x244708 468: in the table 0x3bf5f4; uses cCollisionSolidManage::SetActive, cSnd::SeCall, Getplayer, cGameObj::SetTgtTurn
+- 0x2448e0 1048: in the table 0x3bf5fc; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x244cf8 720: in the table 0x3bf604; uses cCollisionSolidManage::SetActive, moveMotion, Getplayer, cObjBase::addNullSpeed_Rotation
+- 0x244fc8 1388: in the table 0x3bf60c; uses cCollisionSolidManage::SetActive, moveMotion, Turn_dest, Adjust_theta
+- 0x245538 664: in the table 0x3bf614; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, cGameObj::SetTgtTurn
+- 0x2457d0 584: in the table 0x3bf61c; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x245a18 1644: in the table 0x3bf624; uses cCollisionSolidManage::SetActive, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x246088 356: in the table 0x3bf62c; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x2461f0 380: in the table 0x3bf634; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x246370 364: in the table 0x3bf63c; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+
+**S24**
+- 0x2464e0 440: in the table 0x3bf644; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x246698 1664: in the table 0x3bf64c; uses irand, fRand1_1, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x246d18 552: in the table 0x3bf654; uses moveMotion
+- 0x246f40 272: in the table 0x3bf65c; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x247050 452: in the table 0x3bf664; uses fRand1_1, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x247218 264: in the table 0x3bf66c; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x247320 616: in the table 0x3bf674; uses cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x247588 380: in the table 0x3bf684; uses Getplayer, cCamManager::setPartsCamera, cPartsCamera::SetParts, moveMotion
+- 0x247708 232: in the table 0x3bf68c; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x2477f0 200: in the table 0x3bf67c; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x2478b8 28: -
+- 0x2478d8 572: in the table 0x3bf694; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, cActionButton::set
+- 0x247b18 836: in the table 0x3bf69c; uses Getplayer, cModel::getMeshPtr, cCamManager::setPartsCamera, cPartsCamera::SetParts
+- 0x247e60 500: in the table 0x3bf6a4; uses ReleaseObj, SetEffect, cModel::getMeshPtr, moveMotion
+- 0x248058 1756: in the table 0x3bf6ac; uses Getplayer, cGameObj::SetTgtTurn, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x248738 1480: in the table 0x3bf6b4; uses fRand1_1, Adjust_theta, MtxInitRotY, Getplayer
+- 0x248d00 732: in the table 0x3bf6bc; uses MtxInitRotY, ChkLine, Rnd, Getplayer
+- 0x248fe0 620: in the table 0x3bf6c4; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, KillEffect
+- 0x249250 912: in the table 0x3bf6cc; uses fRand1_1, cCollisionSolidManage::SetActive, moveMotion, cObjBase::addNullSpeed_Rotation
+
+**S25**
+- 0x2495e0 396: called by 3 here; uses Adjust_theta, MtxInitRotY, Turn_dest_dir
+- 0x249770 312: called by 1 here; uses Adjust_theta, MtxInitRotY, Turn_dest_dir
+- 0x2498a8 180: called by 1 here; uses Adjust_theta, MtxInitRotY
+- 0x249960 336: in the table 0x3bf6d4; uses Getplayer, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x249ab0 1096: in the table 0x3bf6dc; uses Getplayer, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x249ef8 436: in the table 0x3bf6e4; uses cCoreSave::getGameLevel, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x24a0b0 1124: in the table 0x3bf6ec; uses cCoreSave::getGameLevel, MtxInitRotY, Getplayer, moveMotion
+- 0x24a518 592: in the table 0x3bf6f4; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x24a768 768: in the table 0x3bf6fc; uses moveMotion, cCoreSave::getGameLevel, irand, cObjBase::addNullSpeed_Rotation
+- 0x24aa68 344: in the table 0x3bf704; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x24abc0 652: in the table 0x3bf70c; uses cCoreSave::getGameLevel, moveMotion, irand, cObjBase::addNullSpeed_Rotation
+- 0x24ae50 964: in the table 0x3bf714; uses Getplayer, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x24b218 436: in the table 0x3bf71c; uses cCoreSave::getGameLevel, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x24b3d0 652: in the table 0x3bf724; uses cCoreSave::getGameLevel, Getplayer, cGameObj::SetTgtTurn, moveMotion
+- 0x24b660 1284: in the table 0x3bf72c; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, irand
+- 0x24bb68 564: called by 5 here; uses Turn_dest, ChkLine, MtxInitRotY
+- 0x24bda0 380: called by 5 here; uses Turn_dest, Turn_dest_dir
+- 0x24bf20 464: called by 1 here; uses ChkLine, MtxInitRotY
+- 0x24c0f0 724: in the table 0x3bf1ac; uses KillEffect
+
+**S26**
+- 0x24c3c8 5812: in the table 0x3bf73c; uses irand, Turn_dest, GetSeqSEBase, cSnd::SeCall
+- 0x24da80 5584: in the table 0x3bf744; uses irand, Turn_dest, GetSeqSEBase, cSnd::SeCall
+
+**S27**
+- 0x24f050 1512: in the table 0x3bf74c; uses GetSeqSEBase, cSnd::SeCall, cCoreSave::getGameLevel, irand
+- 0x24f638 4768: in the table 0x3bf754; uses irand, Adjust_theta, cSnd::SeCall, GetSeqSEBase
+- 0x2508d8 6040: in the table 0x3bf75c; uses irand, Turn_dest_dir, Adjust_theta, GetSeqSEBase
+
+**S28**
+- 0x252070 4052: in the table 0x3bf764; uses Turn_dest, Getplayer, Adjust_theta, cGameObj::SetTgtTurn
+- 0x253048 3488: in the table 0x3bf76c; uses Getplayer, Turn_dest, Adjust_theta, cGameObj::SetTgtTurn
+- 0x253de8 1636: in the table 0x3bf774; uses irand, cGameObj::SetTgtTurn, GetSeqSEBase, cSnd::SeCall
+
+**S29**
+- 0x254450 5028: in the table 0x3bf77c; uses irand, GetSeqSEBase, cSnd::SeCall, cGameObj::SetTgtTurn
+- 0x2557f8 1720: in the table 0x3bf784; uses irand, GetSeqSEBase, cSnd::SeCall, fRand1_1
+- 0x255eb0 2532: in the table 0x3bf78c; uses irand, GetSeqSEBase, cSnd::SeCall, cGameObj::SetTgtTurn
+- 0x256898 3272: in the table 0x3bf794; uses irand, GetSeqSEBase, cSnd::SeCall, moveMotion
+
+**S30**
+- 0x257560 1000: in the table 0x3bf79c; uses irand, GetSeqSEBase, cSnd::SeCall, cDamageUnit::SetDamageCollActive
+- 0x257948 1352: in the table 0x3bf7a4; uses irand, GetSeqSEBase, cSnd::SeCall, moveMotion
+- 0x257e90 552: in the table 0x3bf7ac; uses irand, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x2580b8 2948: in the table 0x3bf7b4; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed, KillEffect
+- 0x258c40 320: in the table 0x3bf7bc; uses moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x258d80 1144: in the table 0x3bf7c4; uses irand, GetSeqSEBase, cSnd::SeCall, cGameObj::SetTgtTurn
+- 0x2591f8 848: in the table 0x3bf7cc; uses GetSeqSEBase, cSnd::SeCall, cGameObj::SetTgtTurn, moveMotion
+- 0x259548 1340: in the table 0x3bf7d4; uses irand, GetSeqSEBase, cSnd::SeCall, cCollisionSolidManage::SetActive
+- 0x259a88 2400: in the table 0x3bf7dc; uses fRand0_1, cCoreSave::getGameLevel, irand, GetSeqSEBase
+
+**S31**
+- 0x25a3e8 1332: in the table 0x3bf7e4; uses irand, GetSeqSEBase, cSnd::SeCall, moveMotion
+- 0x25a920 592: in the table 0x3bf7ec; uses cCollisionSolidManage::SetActive, GetSeqSEBase, cSnd::SeCall, moveMotion
+- 0x25ab70 592: in the table 0x3bf7f4; uses cCollisionSolidManage::SetPriority, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x25adc0 916: in the table 0x3bf7fc; uses cCollisionSolidManage::SetPriority, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x25b158 1100: in the table 0x3bf804; uses fRand1_1, moveMotion, cObjBase::addNullSpeed_Rotation, cObjBase::addNullSpeed
+- 0x25b5a8 316: in the table 0x3bf80c; uses irand, moveMotion
+- 0x25b6e8 772: in the table 0x3bf814; uses Turn_dest_dir, moveMotion
+- 0x25b9f0 720: in the table 0x3bf81c; uses Getplayer, moveMotion
+- 0x25bcc0 848: in the table 0x3bf824; uses Getplayer, cCollisionSolidManage::SetActive, cHeatSys::AddHeatGage, moveMotion
+- 0x25c010 444: in the table 0x3bf82c; uses Getplayer, cCollisionSolidManage::SetActive, cHeatSys::AddHeatGage, moveMotion
+- 0x25c1d0 1028: in the table 0x3bf834; uses Getplayer, SetMotionStep, cCollisionSolidManage::SetActive, moveMotion
+- 0x25c5d8 596: in the table 0x3bf83c; uses Getplayer, cCollisionSolidManage::SetActive, cHeatSys::AddHeatGage, moveMotion
+- 0x25c830 1164: in the table 0x3bf844; uses Getplayer, SetMotionStep, cCollisionSolidManage::SetActive, moveMotion
+- 0x25ccc0 1016: in the table 0x3bf84c; uses Getplayer, SetMotionStep, cCollisionSolidManage::SetActive, moveMotion
+
+**S32**
+- 0x25d0b8 1472: in the table 0x3bf854; uses irand, GetSeqSEBase, cSnd::SeCall, moveMotion
+- 0x25d678 1272: in the table 0x3bf85c; uses Getplayer, SetMotionStep, cCollisionSolidManage::SetActive, moveMotion
+- 0x25db70 744: in the table 0x3bf864; uses Getplayer, SetMotionStep, cCollisionSolidManage::SetActive, moveMotion
+- 0x25de58 1008: in the table 0x3bf86c; uses Getplayer, SetMotionStep, cCollisionSolidManage::SetActive, moveMotion
+- 0x25e248 952: in the table 0x3bf874; uses Getplayer, SetMotionStep, cCollisionSolidManage::SetActive, moveMotion
+- 0x25e600 396: in the table 0x3bf1b4; uses KillEffect
+- 0x25e790 1392: in the table 0x3bf87c; uses irand, GetSeqSEBase, cSnd::SeCall, KillEffect
+- 0x25ed00 1260: in the table 0x3bf884; uses irand, GetSeqSEBase, cSnd::SeCall, SetEffect
+- 0x25f1f0 2088: in the table 0x3bf88c; uses cCollisionSolidManage::SetActive, KillEffect, cSnd::SeCall, SetEffect
+- 0x25fa18 732: in the table 0x3bf894; uses Getplayer, cDamageUnit::SetDamageCollActive, moveMotion, cObjBase::addNullSpeed_Rotation
+- 0x25fcf8 312: in the table 0x3bf89c; uses cDamageUnit::SetDamageCollActive, GetSeqSEBase, cSnd::SeCall, moveMotion
+- 0x25fe30 1092: called by 14 here; uses cCoreSave::getGameLevel, irand, cEmManage::EntryEm, cDamageUnit::SetDamageCollActive
+
+**S33**
+- 0x260278 448: called by 1 here; uses irand, cEmManage::EntryEm
+- 0x260438 536: called by 1 here; uses MtxInitRotY, fRand1_1, Adjust_theta, cEmManage::EntryEm
+- 0x260650 152: called by 3 here
+- 0x2606e8 424: called by 1 here; uses cCoreSave::getGameLevel, irand, cEmManage::EntryEm
+- 0x260890 268: called by 1 here; uses cEmManage::EntryEm
+- 0x2609a8 52: called by 49 here
+- 0x2609e0 24: called by 7 here
+- 0x2609f8 24: called by 7 here
+- 0x260a10 288: called by 1 here; uses MtxInitRotY, MtxInverse
+- 0x260b30 7200: called by 51 here; uses cDamageUnit::SetDamageCollOffset, cDamageUnit::SetDamageCollActive, cDamageGive::SetDmgGiveHitVecDir, cDamageGive::SetDmgGiveHitVec
+- 0x262750 560: called by 20 here; uses cDamageUnit::SetDamageCollActive, cDamageUnit::SetDamageCollOffset, cDamageGive::SetDmgGiveHitVec
+- 0x262980 144: called by 2 here; uses cDamageUnit::SetDamageCollRadius, cDamageUnit::SetDamageCollActive, cDamageGive::SetDmgGiveHitVec
+- 0x262a10 148: called by 27 here
+
+**S34**
+- 0x262aa8 21948: called by 40 here; uses Getplayer, cEmManage::CkPlCatched, cCoreSave::getGameLevel, Turn_dest
+
+**S35**
+- 0x268068 924: called by 4 here; uses cCoreSave::getGameLevel, irand
+- 0x268408 152: called by 1 here
+- 0x2684a0 92: in the table 0x4479fc; uses cGameObj::isClip
+- 0x268500 8: in the table 0x447a6c
+- 0x268508 196: called by 1 here; uses SetEffectParts, KillEffect
+- 0x2685d0 436: called by 1 here; uses cEmManage::DarkWorldCk, SetEffect, KillEffect
+- 0x268788 1600: called by 1 here; uses SetEffect, KillEffect, cModel::getMeshPtr
+- 0x268dc8 3320: called by 1 here; uses cModel::setTextureExchange, KillEffect, SetEffect, cModel::getMeshPtr
+- 0x269ac0 140: called by 1 here; uses cModel::getMeshPtr
+- 0x269b50 1220: called by 1 here; uses Getplayer, Turn_dest, Turn_dest_dir, Adjust_theta
+- 0x26a018 488: called by 1 here; uses Getplayer, Adjust_theta, Turn_dest_dir
+- 0x26a200 312: called by 1 here
+- 0x26a338 156: called by 3 here
+- 0x26a3d8 380: called by 1 here
+- 0x26a558 220: called by 1 here; uses cModel::setTextureExchange
+- 0x26a638 508: called by 5 here; uses CreateObj, GetSeqSEBase
+- 0x26a838 256: called by 2 here; uses fRand1_1, cOm60::setThrow
+- 0x26a938 244: called by 6 here; uses fRand1_1, cOm60::setThrow
+- 0x26aa30 236: called by 8 here; uses CreateObj
+- 0x26ab20 724: called by 3 here; uses cOmWeapon::setParent
+- 0x26adf8 292: called by 1 here; uses cOmWeapon::setParent
+- 0x26af20 708: called by 6 here; uses cOmWeapon::setParent
+- 0x26b1e8 84: called by 33 here; uses cOmWeapon::SetBreak, cOmWeapon::setFall
+
+**S36**
+- 0x26b240 676: called by 4 here; uses Getplayer, fRand1_1, cCoreSave::getGameLevel, cSnd::SeCall
+- 0x26b4e8 280: called by 1 here; uses Getplayer, Turn_dest, Adjust_theta, MtxInitRotY
+- 0x26b600 996: called by 2 here; uses cSnd::SeCall, irand, CreateObj, fRand1_1
+- 0x26b9e8 240: called by 2 here; uses CreateObj
+- 0x26bad8 152: called by 2 here
+- 0x26bb70 96: called by 2 here; uses cOmWeapon::SetBreak
+- 0x26bbd0 508: called by 1 here; uses MtxInitRotY
+- 0x26bdd0 284: called by 1 here; uses MtxInitRotY
+- 0x26bef0 7184: called by 11 here; uses Getplayer, CreateObj, cCoreSave::getGameLevel, MtxInitRotY
+- 0x26db00 1880: called by 7 here; uses Getplayer, CreateObj, cSnd::SeCall, Adjust_theta
+
+**S37**
+- 0x26e258 508: called by 1 here; uses cEm00::setGoto
+- 0x26e458 300: called by 1 here; uses cEm00::setGoto
+- 0x26e588 296: called by 1 here; uses Getplayer, cEm00::setGoto
+- 0x26e6b0 240: called by 1 here; uses cEm00::setGoto
+- 0x26e7a0 8: -
+- 0x26e7a8 44: called by 3 here
+- 0x26e7d8 432: called by 2 here; uses Getplayer, fRand1_1, cEm00::setGoto
+- 0x26e988 156 `cEm00::setGoto`: in the table 0x4145ac; called by 7 here; uses cEm00::setAlphaMode
+- 0x26ea28 40: -
+- 0x26ea50 172: called by 2 here; uses cCollisionSolidManage::SetActive
+- 0x26eb00 32: called by 1 here
+- 0x26eb20 320: called by 1 here
+- 0x26ec60 92: called by 1 here
+- 0x26ecc0 16: -
+- 0x26ecd0 364: called by 5 here; uses cSnd::SeCall, GetSeqSEBase, cCoreSave::getGameLevel
+- 0x26ee40 288: called by 13 here; uses cCoreSave::getGameLevel
+- 0x26ef60 380: called by 1 here; uses Turn_dest
+- 0x26f0e0 60 `cEm00::ckDown`: in the table 0x4156e0
+- 0x26f120 180: called by 14 here; uses cSnd::SeCall, irand
+- 0x26f1d8 40: called by 35 here
+- 0x26f200 184: in the table 0x447a8c
+- 0x26f2b8 52: in the table 0x447a94
+- 0x26f2f0 20: in the table 0x447a9c
+- 0x26f308 16: -
+- 0x26f318 16: in the table 0x447aac
+- 0x26f328 332: called by 4 here; uses Getplayer, ChkLine
+- 0x26f478 3300: called by 1 here
+- 0x270160 468: called by 1 here
+- 0x270338 668: called by 1 here; uses MtxInverse
+- 0x2705d8 1692: called by 141 here; uses Getplayer, cCoreSave::getGameLevel, irand, getItemNumInRoom
+- 0x270c78 136: called by 16 here
+- 0x270d00 176: called by 3 here; uses Getplayer
+- 0x270db0 916: called by 5 here; uses Getplayer, MtxInitRotY, MtxInverse, ChkLine
+- 0x271148 332: called by 2 here; uses Getplayer, Turn_dest
+- 0x271298 376: called by 1 here; uses Getplayer, Turn_dest
+
+**S38**
+- 0x271410 160: called by 1 here; uses EmClothInit
+- 0x2714b0 56: called by 1 here
+- 0x2714e8 44: called by 1 here; uses EmClothMove
+- 0x271518 696: called by 2 here; uses Getplayer, MtxInitRotY, fRand1_1
+- 0x2717d0 64: called by 3 here; uses SetEffectPos
+- 0x271810 1692: called by 1 here; uses Getplayer, cSnd::SeCall, SetEffect, irand
+- 0x271eb0 1724: called by 3 here; uses MtxInitRotY, Turn_dest_dir, ChkLine, Adjust_theta
+- 0x272570 20: in the table 0x447aa4
+- 0x272588 256: called by 1 here; uses Getplayer, cEm00::setGoto
+- 0x272688 112: called by 1 here
+- 0x2726f8 1756: called by 1 here; uses MtxInitRotY, cModel::getMeshPtr
+- 0x272dd8 1112: called by 1 here; uses ChkLine, Adjust_theta_vec, MtxInitTransVec, MtxMulRotVec
+- 0x273230 1020: uses cCoreSave::getGameLevel
+- 0x273630 12: called by 3 here
+- 0x273640 56 `cEm00::CkDevilEvent`: in the table 0x4146e4
+- 0x273678 128 `cEm00::setSitChair`: in the table 0x4144e0
+- 0x2736f8 76: called by 1 here; uses cEmSetParam::updateSetDataFlag
+- 0x273748 532: called by 1 here
+- 0x273960 724: called by 4 here; uses Getplayer, MtxInitRotY, ChkLine, cEm00::setGoto
+- 0x273c38 236: called by 4 here; uses ChkLine
+- 0x273d28 8 `cEm00::setAlphaMode`: in the table 0x4148c4; called by 2 here
+- 0x273d30 392: called by 4 here; uses irand, cEmManage::CreateItem
+- 0x273eb8 40: -
+- 0x273ee0 40: -
+- 0x273f08 144: called by 1 here; uses cModel::setTextureExchange, cModel::getMeshPtr
+- 0x273f98 124: called by 1 here; uses cModel::setTextureExchange
+- 0x274018 188: called by 2 here
+- 0x2740d8 104: called by 10 here
+- 0x274140 16 `cEm00::setNoLost`: in the table 0x4151f4; called by 1 here
+- 0x274150 228: called by 5 here
+- 0x274238 636: called by 9 here; uses cCoreSave::getGameLevel, fRand0_1, cSnd::SeCall
+- 0x2744b8 40: -
+
+**S39**
+- 0x2744e0 2100: called by 5 here; uses irand, GetSeqSEBase, cSnd::SeCall
+- 0x274d18 380: called by 1 here; uses Getplayer, Turn_dest_dir, Adjust_theta
+- 0x274e98 180: called by 7 here
+- 0x274f50 152: called by 2 here
+- 0x274fe8 480: called by 18 here; uses irand
+- 0x2751c8 40 `cEm00::setR302Switch`: in the table 0x413d30
+- 0x2751f0 280: called by 1 here; uses ChkLine, SetEffectPos, cSnd::SeCall
+- 0x275308 728: in the table 0x447a2c
+- 0x2755e0 84 `cEm00::setDevilFlag`: in the table 0x414a14
+- 0x275638 20 `cEm00::setDevilEventFlag`: in the table 0x414354
+- 0x275650 20 `cEm00::ckBananaDance`: in the table 0x413aa8
+- 0x275668 544: called by 1 here
+- 0x275888 240: called by 5 here; uses MtxInitRotY, ChkLine
+- 0x275978 1004: in the table 0x447a34; uses Getplayer
+- 0x275d68 60: -
+- 0x275da8 744: called by 2 here; uses cCollisionSolidManage::ReleaseUnit, cCollisionSolidManage::CreateUnit, cCollisionSolidManage::CreateSphere, cDamageManage::CreateDamageTake
+- 0x276090 48: -
+- 0x2760c0 236 `cEm00::offSunglass`: in the table 0x413cc4; uses cModel::getMeshPtr, cCoreSave::getGameLevel
+- 0x2761b0 28 `cEm00::setR608EventEnd`: in the table 0x413454
+- 0x2761d0 36 `cEm00::setEm65Separate`: in the table 0x414780
+- 0x2761f8 20 `cEm00::setNeckMoveOff`: in the table 0x413940
+- 0x276210 24 `cEm00::setNeckMoveOn`: in the table 0x413c04
+- 0x276228 572: in the table 0x447a3c; uses cModel::calcParts, IK::InverseKinematics, cModel::calcWorldParts
+- 0x276468 16: called by 169 here
+- 0x276478 412: called by 2 here
+- 0x276618 364: called by 1 here
+- 0x276790 80: in the table 0x4479cc
+- 0x2767e0 8: in the table 0x447a7c
+- 0x2767e8 32: in the table 0x3fc8ec

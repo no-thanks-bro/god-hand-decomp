@@ -1,0 +1,168 @@
+#include <new>
+#include "cEm7a.h"
+#include "Sys.h"
+#include "include_asm.h"
+#include "mtx.h"
+
+static u8 ClothParts[] = {
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+    21
+};
+static u8 ClothParent[] = {
+    0xFF, 1, 2, 0xFF, 4, 5, 0xFF, 7, 8, 0xFF, 10, 11, 0xFF, 13, 14, 0xFF, 16, 17, 0xFF, 19,
+    20
+};
+static u8 ClothChild[] = {
+    2, 3, 0xFF, 5, 6, 0xFF, 8, 9, 0xFF, 11, 12, 0xFF, 14, 15, 0xFF, 17, 18, 0xFF, 20, 21,
+    0xFF
+};
+static u8 ClothLink[] = {
+    4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 0xFF, 0xFF,
+    0xFF
+};
+static f32 ClothAngleLimit[] = {
+    1.5707964f, 1.5707964f, 1.5707964f,
+    1.5707964f, 1.5707964f, 1.5707964f,
+    1.5707964f, 1.5707964f, 1.5707964f,
+    1.5707964f, 1.5707964f, 1.5707964f,
+    1.5707964f, 1.5707964f, 1.5707964f,
+    1.5707964f, 1.5707964f, 1.5707964f,
+    1.5707964f, 1.5707964f, 1.5707964f
+};
+static f32 ClothWindPhase[] = {
+    0.0f, 0.0f, 0.0f,
+    0.4f, 0.4f, 0.4f,
+    0.8f, 0.8f, 0.8f,
+    1.2f, 1.2f, 1.2f,
+    1.6f, 1.6f, 1.6f,
+    2.0f, 2.0f, 2.0f,
+    2.4f, 2.4f, 2.4f
+};
+static f32 ClothWindScale[] = {
+    1.0f, 1.0f, 1.0f,
+    1.0f, 1.0f, 1.0f,
+    1.0f, 1.0f, 1.0f,
+    1.0f, 1.0f, 1.0f,
+    1.0f, 1.0f, 1.0f,
+    1.0f, 1.0f, 1.0f,
+    1.0f, 1.0f, 1.0f
+};
+
+static CLOTH_COLLISION ClothCollision[] = {
+    { 0, 2, 2, 1.0f, 0.3f, cVec(-0.08f, 0.1f, 0.055f), cVec(-0.08f, 0.1f, 0.055f) },
+    { 0, 2, 2, 1.0f, 0.3f, cVec(0.08f, 0.1f, 0.055f), cVec(0.08f, 0.1f, 0.055f) },
+    { 0, 2, 2, 1.0f, 0.3f, cVec(-0.08f, 0.0f, 0.055f), cVec(-0.08f, 0.0f, 0.055f) },
+    { 0, 2, 2, 1.0f, 0.3f, cVec(0.08f, 0.0f, 0.055f), cVec(0.08f, 0.0f, 0.055f) }
+};
+
+int cEm7a::Initialize() {
+    int ret = 0;
+    const SCR_HEADER *model = (const SCR_HEADER *)(m_pData[1] + (u32)m_pData);
+    u32 tex = m_pData[2] + (u32)m_pData;
+
+    if (setupModel(model, tex, false, false)) {
+        ret = 1;
+        field_0x2f0 |= 0x40;
+        field_0x531 = -1;
+        m_pParentObj = 0;
+        m_ModelFlag |= 0x10000;
+        if (getParts(0)) {
+            getParts(0)->field_0xe0 = V0001;
+            *getParts(0)->m_pLocalPos = V0001;
+        }
+        calcParts();
+        initCloth();
+    }
+    return ret;
+}
+
+bool cEm7a::isClip() const {
+    if (Sys.m_StopFlag2 & cSys::STOPFLAG2_EM_DISP) {
+        return true;
+    }
+    if (cModel::isClip()) {
+        return true;
+    }
+    return false;
+}
+
+cEm7a::~cEm7a() {
+}
+
+INCLUDE_ASM(Move__5cEm7a);
+
+void cEm7a::initCloth() {
+    m_Cloth.m_Num = CLOTH_NUM;
+    m_Cloth.m_pParts = ClothParts;
+    m_Cloth.m_pLink[0] = ClothLink;
+    m_Cloth.m_pLink[1] = 0;
+    m_Cloth.m_pLink[2] = 0;
+    m_Cloth.m_pLink[3] = 0;
+    m_Cloth.m_pParent = ClothParent;
+    m_Cloth.m_pChild = ClothChild;
+    m_Cloth.m_pGravity = 0;
+    m_Cloth.m_pDamping = 0;
+    m_Cloth.m_pAngleLimit = ClothAngleLimit;
+    m_Cloth.m_pWindPhase = ClothWindPhase;
+    m_Cloth.m_pWindScale = ClothWindScale;
+    m_Cloth.m_pCollision = ClothCollision;
+    m_Cloth.m_CollisionNum = 0;
+    m_Cloth.m_pBody = 0;
+    m_Cloth.m_Gravity = 0.015f;
+    m_Cloth.m_Damping = 0.8f;
+    m_Cloth.m_LengthLoop = 1;
+    m_Cloth.m_WindAng = 0.0f;
+    m_Cloth.m_LengthRate = 0.8f;
+    m_Cloth.field_0x50 = 0.5f;
+    m_Cloth.m_ppParts = 0;
+    m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR;
+    m_Cloth.m_Wind = cVec(0.0f, 0.0f, 0.0f);
+    m_Cloth.m_WindAngSpeed = 0.0f;
+    ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
+}
+
+/* on a living body the cloth is blown up and to the back */
+void cEm7a::moveCloth() {
+    m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR;
+    cGameObj *body = m_pParentObj;
+    if (body && body->m_Hp > 0) {
+        cMatrix mtx;
+        cVec wind;
+        f32 ang;
+        cParts *parts = body->getParts(2);
+        if (parts) {
+            wind.x = 0.0f;
+            wind.y = 0.0f;
+            wind.z = 1.0f;
+            wind *= parts->m_Mtx;
+            wind -= *parts->m_pPos;
+            ang = capVu0Atan2(wind.x, wind.z);
+        } else {
+            ang = body->m_Rot.y;
+        }
+        MtxInitRotY(mtx, ang);
+        wind.x = 0.0f;
+        wind.y = 0.01f;
+        wind.z = -0.01f;
+        wind *= mtx;
+        m_Cloth.m_Wind = wind;
+        m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR | CLOTH_INFO::OWN_WIND;
+    }
+    ClothMove(this, &m_Cloth, m_Pen);
+}
+
+void cEm7a::SetParent(cObj *parent, u32 partsNo) {
+    if (parent) {
+        cParts *root = getParts(0);
+        if (root) {
+            cParts *parts = parent->getParts(partsNo);
+            if (parts) {
+                root->m_pParentParts = parts;
+                m_pParentObj = (cGameObj *)parent;
+                m_ParentPartsNo = partsNo;
+                m_Cloth.m_pBody = parent;
+                m_Cloth.m_CollisionNum = sizeof(ClothCollision) / sizeof(ClothCollision[0]);
+            }
+        }
+    }
+}

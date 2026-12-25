@@ -1,0 +1,6 @@
+image,addr,name,from
+main,0x283968,initCloth__5cEm7a,ours
+main,0x283aa8,moveCloth__5cEm7a,ours
+main,0x283c70,__static_initialization_and_destruction_0$cEm7a,static
+main,0x283ea8,_GLOBAL_$I$src_cEm7a.cpp,static
+main,0x283be8,SetParent__5cEm7aP4cObjUi,ours

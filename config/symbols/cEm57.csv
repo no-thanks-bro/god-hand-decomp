@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x27b0f8,initCloth__5cEm57,ours
+main,0x27b240,moveCloth__5cEm57,ours
+main,0x27b2e8,__static_initialization_and_destruction_0$cEm57,static
+main,0x27b748,_GLOBAL_$I$src_cEm57.cpp,static

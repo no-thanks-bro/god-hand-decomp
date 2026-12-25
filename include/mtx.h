@@ -36,6 +36,8 @@ void MtxInitTrans2D(cMatrix &mtx, f32 x, f32 y);
 void MtxInitScale2D(cMatrix &mtx, f32 x, f32 y);
 void MtxInitRot2D(cMatrix &mtx, f32 ang);
 
+void MtxInitRotY(cMatrix &m, f32 ang);
+
 inline cVec &cVec::operator*=(const cMatrix &m) {
     sceVu0ApplyMatrix(v, m, v);
     return *this;

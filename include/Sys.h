@@ -27,6 +27,9 @@ public:
     };
 
     enum {
+        STOPFLAG_EM_MOVE = 0x40000000, /* m_StopFlag[0]: what hangs on the enemies stands still */
+        STOPFLAG2_EM_DISP = 0x40000000, /* m_StopFlag2: it is not drawn */
+
         STOP_KEY_EVENT = 4,      /* number of a bit of m_StopFlag: only the buttons of the system count */
         STOP_REPLAY = 5,         /* number of a bit: a record is played in place of the controller */
         STOP_PAD2 = 24,          /* GUESS: number of a bit: the second controller gives nothing; now it never does */

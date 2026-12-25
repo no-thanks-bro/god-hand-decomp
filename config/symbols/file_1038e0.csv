@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x1038e0,ClothInit__FP4cObjP10CLOTH_INFOP8PEN_INFOff,ours
+main,0x104010,ClothMove__FP4cObjP10CLOTH_INFOP8PEN_INFO,ours
+main,0x107c68,ClothReset__FP4cObjP10CLOTH_INFOP8PEN_INFO,ours
