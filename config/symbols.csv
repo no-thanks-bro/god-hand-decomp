@@ -1598,11 +1598,14 @@ main,0x32abb0,ADXT_SetSvrFreq,library
 main,0x32ac48,ADXT_SetReloadTime,library
 main,0x32ad48,ADXT_GetNumSctIbuf,library
 main,0x32ada8,ADXT_GetNumSmplObuf,library
-main,0x32ae50,ADXT_GetIbufRemainTime,library
-main,0x32b0e8,ADXT_GetErrCode,library
+main,0x32ae10,ADXT_GetIbufRemainTime,library
+main,0x32ae50,adxt_GetIbufRemainTime,library
+main,0x32b0b0,ADXT_GetErrCode,library
+main,0x32b0e8,adxt_GetErrCode,library
 main,0x32b148,ADXT_ClearErrCode,library
 main,0x32b188,ADXT_SetLpFlg,ours
-main,0x32b340,ADXT_Pause,library
+main,0x32b300,ADXT_Pause,library
+main,0x32b340,adxt_Pause,library
 main,0x32b530,ADXT_DiscardSmpl,library
 main,0x32b6a0,ADXT_SetLnkSw,library
 main,0x32b6e0,ADXT_GetDecNumSmpl,ours
@@ -1621,7 +1624,8 @@ main,0x32cc90,adxt_stat_decend,library
 main,0x32ceb0,ADXT_ExecRdErrChk,library
 main,0x32cf30,ADXT_ExecRdCompChk,library
 main,0x32cff8,ADXT_ExecHndl,library
-main,0x32d0f8,ADXT_GetStatRead,library
+main,0x32d0c0,ADXT_GetStatRead,library
+main,0x32d0f8,adxt_GetStatRead,ours
 main,0x32d3a8,AIXP_Create,library
 main,0x32da08,AIXP_StartFname,library
 main,0x32dd18,AIXP_GetAdxt,library

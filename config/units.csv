@@ -373,5 +373,6 @@ start,unit,name_from,start_from,opt,inline,between
 0x3808a0,sde_adxt,guess,names,2,,0x380678-0x380ae8
 0x381940,sde_aix,guess,block,2,,
 0x382d30,sde_afs,guess,block,2,,
-0x384ca0,sde_acx,guess,names,2,,0x384c60-0x384ca0
-0x385a68,sde_dir,guess,names,2,,0x385a20-0x385a68
+0x384ca0,sde_acx,guess,names,2,,0x384ca0-0x384ca0
+0x385a68,sde_dir,guess,names,2,,0x385a68-0x385a68
+0x386d48,sde_str,guess,names,2,,0x386d48-0x386d48

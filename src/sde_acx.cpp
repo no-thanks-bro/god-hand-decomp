@@ -56,8 +56,8 @@ int cAdxTest::acxMove(sdeTestMenu *menu) {
             int tscale;
             ADXT_GetTime(play->m_Adxt, &play->m_Time, &tscale);
             play->m_DecNumSmpl = ADXT_GetDecNumSmpl(play->m_Adxt);
-            play->m_RemainTime = func_0032AE10(play->m_Adxt);
-            play->m_StatRead = func_0032D0C0(play->m_Adxt);
+            play->m_RemainTime = ADXT_GetIbufRemainTime(play->m_Adxt);
+            play->m_StatRead = ADXT_GetStatRead(play->m_Adxt);
         }
     }
 disp:
@@ -84,7 +84,7 @@ int cAdxTest::acxPlay(ACX_WRK *acx) {
     ADXT_SetOutPan(play->m_Adxt, 0, acx->m_Pan[0]);
     ADXT_SetOutPan(play->m_Adxt, 1, acx->m_Pan[1]);
     acx->m_Pause = 0;
-    func_0032B300(play->m_Adxt, 0);
+    ADXT_Pause(play->m_Adxt, 0);
     ADXT_StartMemIdx(play->m_Adxt, acx->m_pFile, m_AcxId);
     return 0;
 }

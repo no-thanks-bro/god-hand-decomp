@@ -34,7 +34,7 @@ FCSV = os.path.join(im.ROOT, 'config', 'functions.csv')
 MCSV = os.path.join(im.ROOT, 'config', 'module_funcs.csv')
 # library ranges of main, by the first and the last function of each (None = to the end of .text)
 LIB = [('func_00100008', 'func_00100250', 'start-up'), ('sceVu0ApplyMatrix', 'func_0030ABD8', 'Sony vector library'),
-       ('func_0031DA48', 'func_00372C68', 'gcc runtime, CRI'), ('func_003875A8', None, 'libstdc++, Sony SDK, newlib')]
+       ('func_0031DA48', 'func_00372C68', 'gcc runtime, CRI'), ('func_003874C0', None, 'libstdc++, Sony SDK, newlib')]
 
 
 def digest(img, f):

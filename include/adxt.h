@@ -27,12 +27,10 @@ void ADXT_SetOutPan(ADXT adxt, int ch, int pan);
 void ADXT_SetOutBalance(ADXT adxt, int balance);
 void ADXT_SetLpFlg(ADXT adxt, int flg);
 void ADXT_StartMemIdx(ADXT adxt, void *acx, int no);
-
-/* These four lock the library and call the function with the name behind them. */
-int func_0032B0B0(ADXT adxt);           /* ADXT_GetErrCode */
-void func_0032B300(ADXT adxt, int sw);  /* ADXT_Pause */
-float func_0032AE10(ADXT adxt);         /* ADXT_GetIbufRemainTime */
-int func_0032D0C0(ADXT adxt);           /* ADXT_GetStatRead */
+int ADXT_GetErrCode(ADXT adxt);
+void ADXT_Pause(ADXT adxt, int sw);
+float ADXT_GetIbufRemainTime(ADXT adxt);
+int ADXT_GetStatRead(ADXT adxt);
 }
 
 #endif

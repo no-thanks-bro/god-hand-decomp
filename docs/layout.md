@@ -13,8 +13,8 @@ The borders of the files inside of the main executable are read from its code an
 | `0x30a2b0` - `0x30ac40` | Sony's vector library |
 | `0x30ac40` - `0x31da48` | the game |
 | `0x31da48` - `0x372c80` | the runtime library of the compiler, CRI's libraries |
-| `0x372c80` - `0x3875a8` | the game's sound code (`Sde...`) |
-| `0x3875a8` - end of the code | libstdc++, Sony's libraries, newlib |
+| `0x372c80` - `0x3874c0` | the game's sound code (`Sde...`) |
+| `0x3874c0` - end of the code | libstdc++, Sony's libraries, newlib |
 
 ## Two ways of linking
 
