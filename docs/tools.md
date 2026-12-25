@@ -31,6 +31,7 @@ build of its own, and all share one store of finished results.
 | `funcasm.py FUNC` | its assembly with names, or a first C draft by m2c |
 | `refs.py X` | who calls, reads or points to something |
 | `classes.py NAME` | a class: size, bases, virtual functions, members, who uses them (`classflow.py` does the reading) |
+| `typeinfo.py CLASS` | the virtual table of a class of the main executable, read from the type information; which class a function without a symbol belongs to, and why |
 | `similar.py FUNC` | the functions most like it; `--text` prints the source of the nearest one that matches, in any working copy; `--clusters` the groups of near-copies, `--order` what to write next |
 | `nearest.py NAME` | the real names nearest to one that does not exist (the other tools print them by themselves) |
 | `cppscan.py NAME` | where the source defines and declares it |

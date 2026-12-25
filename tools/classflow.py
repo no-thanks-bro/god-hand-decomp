@@ -45,6 +45,9 @@ class Known:
     def __init__(self):
         self.base, self.vptr, self.members, self.globs, self.params, self.rets = {}, {}, {}, {}, {}, {}
         self.slots, self.first, self.spans, self.statics = {}, {}, [], set()
+        self.alias, self.refs, self.loose = {}, {}, set()   # nameless functions of main: tools/typeinfo.py, methods()
+        self.news = set()                                  # functions of the game that work like operator new
+        self.spots = {}                                    # the names of the virtual tables in main
         self.size, self.weak = {}, set()                   # weak: origins whose class is known from stores only
 
     def chain(self, c):
@@ -70,6 +73,11 @@ class Known:
             if b in self.size and off < self.size[b]:
                 return b
         return c
+
+    def label(self, f):
+        """What the facts call a function: its name, the name that its class gives it, or its place."""
+        ref = self.first.get(f.ref, f.ref)
+        return f.name if f.named else self.alias.get(f.ref) or self.alias.get(ref, ref)
 
     def vtable_at(self, c):
         return next((self.vptr[x] for x in reversed(self.chain(c)) if x in self.vptr), None)
@@ -166,7 +174,7 @@ class Walk:
     def gname(self, t):
         if isinstance(t, str):
             return t, 0
-        n = self.img.sym_at(t)
+        n = self.img.sym_at(t) or self.img.name == 'main' and K.spots.get(t)
         if not n and self.img.name == 'main':
             i = bisect.bisect(K.spans, (t, 1 << 40)) - 1
             if i >= 0 and t < K.spans[i][1]:
@@ -188,15 +196,21 @@ class Walk:
     def start(self):
         f = self.f
         st = {29: ('S', 0)}
-        n = dm.parse(f.name) if f.named else None
+        n = dm.parse(K.label(f)) if ':' not in K.label(f) else None
         if n and n.kind in ('func', 'oper', 'ctor', 'dtor'):
             for r, t in spread(n):
                 st[r] = self.param(r, t)
+            if f.ref in K.loose:                           # only `this` is known
+                for i in range(5, 12):
+                    st[i] = self.nameless(i)
         else:
             for i in range(4, 12):
-                t = K.params.get((f.ref, i))
-                st[i] = ('T', t, 0, 0, ('p', f.ref, i)) if t else ('L', ('p', f.ref, i), 0)
+                st[i] = self.nameless(i)
         return st
+
+    def nameless(self, i):
+        t = K.params.get((self.f.ref, i))
+        return ('T', t, 0, 0, ('p', self.f.ref, i)) if t else ('L', ('p', self.f.ref, i), 0)
 
     def param(self, r, t):
         if isinstance(t, tuple):
@@ -243,7 +257,7 @@ class Walk:
         if tgt is not None:
             c = abi.callee(self.img, tgt)
             if c:
-                name = c[1].name if c[1].named else K.first.get(c[1].ref, c[1].ref)
+                name = K.label(c[1])
             elif isinstance(tgt, str):
                 name = tgt
         elif jr and jr[0] == 'F':
@@ -266,6 +280,8 @@ class Walk:
                         self.add('made', (v[1], v[3]), (None, n.cls))
                     elif v and v[0] == 'T' and v[4] and v[4][0] == 'n' and v[2] == 0 and n.kind == 'ctor':
                         self.add('made', v[4][1:], (None, n.cls))
+                    elif v and v[0] == 'L' and v[1][0] == 'r' and v[2] == 0 and n.kind == 'ctor':
+                        self.add('alloc', v[1][1], n.cls)
                     self.vote(v, t[1], 'ctor' if n.kind == 'ctor' else 'dtor' if n.kind == 'dtor' else 'this')
                 else:
                     p = target(t)
@@ -274,13 +290,14 @@ class Walk:
             if n.kind == 'ctor':
                 v = self.norm(st.get(4))
                 ret = v if v and v[0] == 'T' and v[1] != n.cls and v[2] == 0 else ('T', n.cls, 0, 0, ('n', v[1], v[3]) if v and v[0] == 'N' and v[2] == 0 else None)
-        elif name:
-            for i in range(4, 12):
+        ref = name if name and ':' in name else K.refs.get(name)
+        if ref and (ref == name or ref in K.loose):
+            for i in range(4 if ref == name else 5, 12):
                 v = self.norm(st.get(i))
-                if v and v[0] == 'T' and ':' in name:
-                    self.add('passed', (name, i), (v[1], v[2]))
+                if v and v[0] == 'T':
+                    self.add('passed', (ref, i), (v[1], v[2]))
         if name:
-            if name in ('__builtin_new', '__builtin_vec_new') or name.startswith('__nw'):
+            if name in ('__builtin_new', '__builtin_vec_new') or name.startswith('__nw') or name in K.news:
                 k = st.get(4)
                 if k and k[0] == 'K':
                     ret = ('N', '%s:0x%x' % (self.img.name, self.at), 0, k[1])
@@ -467,9 +484,9 @@ class Walk:
             if not g[b][1]:
                 v = self.norm(st.get(2))
                 if v and v[0] in 'TL' and v[2] == 0:
-                    self.add('ret', self.f.name if self.f.named else self.f.ref, v[1] if v[0] == 'T' else '?')
+                    self.add('ret', K.label(self.f), v[1] if v[0] == 'T' else '?')
                 elif v and v != ('K', 0):
-                    self.add('ret', self.f.name if self.f.named else self.f.ref, '?')
+                    self.add('ret', K.label(self.f), '?')
         for m in self.tables.values():
             if len(m) == 1 and None not in m:              # in a loop over an array it is another object each time
                 site, size, off, name = next(iter(m))
@@ -477,7 +494,7 @@ class Walk:
         return self
 
 
-FACTS = 'access use embed gis size made clear slot table passed vptr store ret calls own deref'.split()
+FACTS = 'access use embed gis size made clear slot table passed vptr store ret calls own deref alloc'.split()
 
 
 def work(job):

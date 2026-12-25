@@ -12,7 +12,7 @@
 NAME: cModel, cEventSeqPlayer<cEventSeqSe>, or cEventSeqPlayer<T> for what all its instances have in common.
 
 Where it comes from:
-  bases      the type_info functions; without one the constructor (guess)
+  bases      the type_info functions (tools/typeinfo.py for main, which has few symbols); without one the constructor (guess)
   size       operator new (exact, when nothing derives from the class); else from the last member
              used by its own methods up to the first one only a derived class uses
   members    tools/classflow.py: every load and store through a pointer whose class is known, in all distinct
@@ -36,7 +36,7 @@ import heavy  # noqa: E402
 
 PK = os.path.join(ROOT, 'build', 'classes.pkl')              # used only without tools/store.py
 CSV = os.path.join(ROOT, 'config', 'classes.csv')
-ROUNDS = 4
+ROUNDS = 7
 BUILD_MB = 700                                                 # what build() needs with its workers
 SIZES = {'cVec': 16, 'cMatrix': 64, 'float': 4, 'int': 4, 'unsigned int': 4, 'short': 2, 'unsigned short': 2, 'char': 1, 'signed char': 1,
          'unsigned char': 1, 'float[4]': 64}
@@ -67,6 +67,14 @@ def hierarchy(im, dm):
                             seen.append(m)
                 if how in ('user', 'si', 'class'):
                     bases[n.cls] = seen if how == 'class' else seen[:1]
+    import inventory
+    import typeinfo
+    kind, i = inventory.kinds(im.load('main')), typeinfo.scan()
+    for t in i.tables:
+        if t.first and kind[t.entries[0][1]] == 'game':
+            vt.setdefault(t.cls, []).insert(0, ('main', t.addr))
+            for c in typeinfo.chain(t.cls, i.bases):
+                bases[c] = list(i.bases[c])
     return bases, vt
 
 
@@ -152,6 +160,7 @@ def solve(facts, K, void, cf, dm, im):
     for c in K.vptr:                                       # the instances of a template are only seen inside other objects
         if '<' in c:
             K.vptr[c] = TEMPLATES.get(c.split('<')[0], K.vptr[c])
+    K.news |= {f for f, c in facts['alloc'].items() if len(c) > 2}     # gives memory to the constructors of three classes or more
     parts(facts, K, dm)
     K.members, K.globs, K.params = {}, {}, {}
     K.weak = set()
@@ -209,7 +218,7 @@ def solve(facts, K, void, cf, dm, im):
 def key():
     """Everything that decides the index, by content: so all working copies find the same one."""
     import store
-    return store.digest(heavy.tools('classes', 'classflow', 'image', 'demangle', 'abi', 'inventory', 'refs'), heavy.game_files(), store.container(),
+    return store.digest(heavy.tools('classes', 'classflow', 'typeinfo', 'given', 'image', 'demangle', 'abi', 'inventory', 'refs'), heavy.game_files(), store.container(), store.read(os.path.join(ROOT, 'config', 'symbols.csv')),
                         sorted((r['class'], r['base'], r['size']) for r in table() if r['how'].startswith('hand')))
 
 
@@ -230,8 +239,12 @@ def build():
     import demangle as dm
     import image as im
     import inventory
+    import typeinfo
     bases, vt = hierarchy(im, dm)
     K = cf.Known()
+    who = typeinfo.methods()
+    K.alias, K.refs = {r: x.name for r, x in who.items()}, {x.name: r for r, x in who.items()}
+    K.loose, K.spots = {r for r, x in who.items() if x.loose}, typeinfo.names()
     K.base = {c: b[0] for c, b in bases.items() if b}
     hand = {r['class']: r for r in table() if r['how'].startswith('hand')}
     for c, r in hand.items():
@@ -242,7 +255,7 @@ def build():
     for nm, rs in inventory.scan():
         for f, _, ref, kind in rs:
             K.first[f.ref] = ref
-            if ref == f.ref and kind == 'game':
+            if kind == 'game' and (ref == f.ref or f.ref in K.alias):      # the same code in two classes says something about both
                 funcs.setdefault(nm, []).append(f)
     methods, seen = {}, set()
     for nm in im.names():
@@ -257,12 +270,17 @@ def build():
                 seen.add(s.name)
                 f = img.func(s.addr)
                 methods.setdefault(n.cls, []).append((nm, s.addr, s.name, s.kind == 'weak', f.size if f else 0))
+    for r, x in who.items():
+        n, f = dm.parse(x.name), im.find(r)
+        if n and n.cls and n.kind in ('func', 'oper', 'ctor', 'dtor') and x.name not in seen:
+            methods.setdefault(n.cls, []).append(('main', f.addr, x.name, False, f.size))
     for c, l in vt.items():
         nm, a = l[0]
         for i, t in enumerate(im.load(nm).vtable(a)):
             if isinstance(t, str):
-                K.slots[c, i] = t
-    void = {f.name if f.named else f.ref for nm, fs in funcs.items() for f in fs if abi.returns(im.load(nm), f) == 'void'}
+                f = im.load(nm).func(t)
+                K.slots[c, i] = K.label(f) if f else t
+    void = {K.label(f) for nm, fs in funcs.items() for f in fs if abi.returns(im.load(nm), f) == 'void'}
     K.size = {c: int(r['size'], 0) for c, r in hand.items() if r['size']}
     for _ in range(ROUNDS):
         facts = cf.round_(funcs, K)
@@ -272,9 +290,9 @@ def build():
     ret = {}
     for d in heavy.run(signature, [todo[i::60] for i in range(60)]):
         ret.update(d)
-    owner = {K.first.get(f.ref, f.ref): dm.parse(f.name).cls for nm, fs in funcs.items() for f in fs
-             if f.named and dm.parse(f.name) and dm.parse(f.name).cls}
-    names = {f.ref: f.demangled.split('(')[0] for nm, fs in funcs.items() for f in fs if f.named}
+    parsed = {K.first.get(f.ref, f.ref): dm.parse(K.label(f)) for nm, fs in funcs.items() for f in fs if ':' not in K.label(f)}
+    owner = {r: n.cls for r, n in parsed.items() if n and n.cls}
+    names = {f.ref: (dm.demangle(K.label(f)) or K.label(f)).split('(')[0] for nm, fs in funcs.items() for f in fs if ':' not in K.label(f)}
     if os.environ.get('RAW'):
         pickle.dump((facts, K.__dict__), open(os.environ['RAW'], 'wb'))
     special = {}                                           # the class that a module implements, when it has the virtual table of one derived class only
@@ -491,7 +509,7 @@ def assemble(facts, K, bases, methods, ret, owner, names, sure, hand, special, c
             fs.append((nm, a, name, str(n), n.kind, weak, sz, ret.get(name), K.rets.get(name), name in K.statics, n.args or [], n.base, n.const))
         out[c] = dict(bases=bases.get(c, [K.base[c]] if c in K.base else []), rtti=c in bases, size=size.get(c), vptr=K.vtable_at(c), loose=c in loose,
                       members=ms, slots=sl, methods=fs, users=len(users[c]), kids=sorted(k for k, b in K.base.items() if b == c))
-    d = dict(classes=out, names=names, base=K.base, globs=dict(K.globs))
+    d = dict(classes=out, names=names, base=K.base, globs=dict(K.globs), params=dict(K.params), how={})
     for _ in range(3):                                     # an embedded object can reach beyond the last access
         for k, c in out.items():
             ms = [(m[0] + width(m[1], d), m[1]) for m in flat(c, d)]

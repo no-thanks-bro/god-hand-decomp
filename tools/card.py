@@ -96,6 +96,24 @@ def short(s, n):
     return s if len(s) <= n else s[:n - 3] + '...'
 
 
+PROOF = {'given': 'named in config/symbols.csv', 'place': 'proven by its place in the virtual table', 'copy': 'probable: a module has the same code under this name',
+         'table': 'in the virtual table, its real name is not known', 'constructor': 'puts the virtual table of the class into its first argument'}
+
+
+def belongs(f, ref):
+    """The class of a function without a symbol, and the classes its arguments point to where that is known only from the callers and the use."""
+    import classes
+    import typeinfo
+    if f.named:
+        return []
+    x, out = typeinfo.methods().get(ref), []
+    if x:
+        out.append('   is %s: %s%s' % (dm.demangle(x.name) or x.name, PROOF[x.how], '; its parameters are only counted' if x.loose else ''))
+    ps = classes.data()['params']
+    got = ['a%d: %s*' % (i - 4, ps[ref, i]) for i in range(4, 12) if (ref, i) in ps]
+    return out + (['   a guess from its callers and its code: ' + ', '.join(got)] if got else [])
+
+
 def head(img, f, row, ref, names, fin, d):
     m = dm.parse(f.name)
     unit = (row or {}).get('unit', '')
@@ -105,6 +123,7 @@ def head(img, f, row, ref, names, fin, d):
     how = (kind or ('static member' if m and m.cls and abi.is_static(m) else 'member' if m and m.cls else 'function')) if f.named else \
         'no symbol: static, or never exported'
     out.append('   symbol %s; %d bytes, %d instructions; %s%s' % (f.name, f.size, f.size // 4, how, ', weak: inline or implicit' if weak else ''))
+    out += belongs(f, ref)
     x = locate(img, f, names, unit)
     state = 'C in %s:%d-%d%s' % (x.path, x.first, x.last, ', finished' if ref in fin else ', not finished') if x and x.kind == 'def' else \
         'still assembly, %s:%d' % (x.path, x.first) if x else 'finished' if ref in fin else 'not in the source yet'

@@ -1,55 +1,92 @@
 class,base,size,sure,users,how
 (anonymous namespace),,,no,3,
-BlackJack,,0x22c0,no,8,at least
-BlackJackId,,0x22c0,no,9,at least
-cActionButton,,0x18c,no,43,at least
-cActionButtonUnit,,0x44,no,5,at least
+BlackJack,,0x1838,no,8,at least
+BlackJackId,,0x181c,no,9,at least
+cActionButton,,0x18c,no,44,at least
+cActionButtonUnit,cOtTag,0x38,no,6,at least
 CannonGame,,0xdc,no,5,at least
-cArea,,0x30,no,29,at least
+cArea,,0x30,no,36,at least
 cAreaCamManager,,0x38,no,11,at least
 CasinoWork,,0x14,no,24,at least
+cBgm,cAdx,0xdc,yes,6,cleared as a whole
 cBgmData,,0x44,yes,15,cleared as a whole
-cBoundingBox,,0x18,no,7,at least
-cCamera,,0x370,no,43,at least
-cCamManager,,0x1030,no,41,at least
-cCockBossBar,,0x22b0,no,12,at least
-cCockGetPoint,,,no,3,
-cCockItem,,0x2360,no,6,at least
-cCockLastBossBar,,0x22b0,no,2,at least
-cCockMess,,0xa0,no,3,at least
-cCockMiddleBoss,,0x22b0,no,18,at least
-cCockPlBar,,0x84,no,11,at least
-cCockScroll,,0x108,no,5,at least
-cCockTutorial,,0x22b0,no,6,at least
-cCollisionManager,,0x20,no,15,at least
-cCollisionScroll,,0x1a0,no,71,at least
-cCollisionScrollSolid,,,no,1,
-cCollisionShape,,0x110,no,5,at least
-cCollisionSolid,,0x80,no,4,at least
-cCollisionSolidManage,,0x8c,no,212,at least
+cBoundingBox,,0x20,no,10,at least
+cCamera,,0x360,no,44,at least
+cCamManager,,0x1030,no,40,at least
+cCockActButton,cCockBase,0xe8,no,6,at least
+cCockAlert,cCockBase,0xa8,no,3,at least
+cCockBase,,0x84,yes,187,ends with its virtual table
+cCockBossBar,cCockBase,0xd0,no,21,at least
+cCockEmBar,cCockBase,0x71c,no,2,at least
+cCockEventEdge,cCockBase,0x94,no,4,at least
+cCockGameOver,cCockBase,0x23d0,no,12,at least
+cCockGetPoint,cCockBase,0x340,no,8,at least
+cCockItem,cCockBase,0x72c,no,17,at least
+cCockLastBossBar,cCockBase,0xd0,no,10,at least
+cCockLoading,cCockBase,0xc0,no,5,at least
+cCockMess,cCockBase,0xa0,no,9,at least
+cCockMiddleBoss,cCockBase,0x73c,no,34,at least
+cCockPlBar,cCockBase,0x75c,no,177,at least
+cCockPrintData,cCockBase,0x72c,no,4,at least
+cCockRader,cCockBase,0xb2c,no,4,at least
+cCockRoulette,cCockBase,0x77c,no,11,at least
+cCockScroll,cCockBase,0x71c,no,11,at least
+cCockSkipIcon,cCockBase,0x94,no,3,at least
+cCockTutorial,cCockBase,0xbc,no,13,at least
+cCollisionManager,cManager<cCollisionUnit>,0x20,no,12,at least
+cCollisionScroll,,0x1a0,no,74,at least
+cCollisionScrollBoard,cCollisionScrollSolid,0x100,yes,4,operator new
+cCollisionScrollBox,cCollisionScrollSolid,0x190,yes,5,operator new
+cCollisionScrollSolid,,0x60,yes,14,ends with its virtual table
+cCollisionShape,,0x110,no,593,at least
+cCollisionShapeBox,cCollisionShape,0x130,no,1,at least
+cCollisionShapeCapsule,cCollisionShape,0x120,no,5,at least
+cCollisionShapeCylinder,cCollisionShape,0x120,no,7,at least
+cCollisionShapeLine,cCollisionShape,0x120,no,1,at least
+cCollisionShapePoint,cCollisionShape,0x110,no,1,at least
+cCollisionShapeRectbox,cCollisionShape,0x130,no,10,at least
+cCollisionShapeSphere,cCollisionShape,0x120,no,5,at least
+cCollisionSolid,,0x40,no,9,at least
+cCollisionSolidBox,cCollisionSolid,0x1e0,no,3,at least
+cCollisionSolidCapsule,cCollisionSolid,0x40,no,1,at least
+cCollisionSolidManage,,0x8c,no,220,at least
+cCollisionSolidSphere,cCollisionSolid,0x80,yes,4,operator new
+cCollisionUnit,cUnit,0x10,no,3,at least
 cCollisionUtils,,,no,3,
 cCoreSave,,0x4,no,578,at least
-cDamageGive,,0x50,no,65,at least
-cDamageManage,,0xace0,no,158,at least
-cDamageUnit,,0x9e0,no,202,at least
+cDamageGive,cDamageUnit,0x9d4,no,29,at least
+cDamageManage,,0xb5e0,no,180,at least
+cDamageTake,cDamageUnit,0x630,no,13,at least
+cDamageUnit,,0x54,yes,254,ends with its virtual table
 cDataHolder,,0x5c,no,5,at least
 cDataManager,,0xc,no,45,at least
-cDoor,,0x3c,no,18,at least
+cDoor,,0x3c,no,19,at least
 cDvd,,0x88,yes,56,cleared as a whole
 cE3,,0x4,no,8,at least
-cEm00,,0x21c0,no,91,at least
-cEm12,,0x21b8,no,3,at least
-cEm30,,0x2f8,no,2,at least
-cEm53,,0x21b8,no,4,at least
-cEm57,,0x218,no,3,at least
-cEma2,,0x1950,no,15,at least
-cEmBase,,0x1950,no,26,at least
-cEmManage,,0x6aa0,no,401,at least
+cEm00,cEmBase,0x1980,yes,152,operator new
+cEm12,cGameObj,0x21c0,no,6,at least
+cEm30,cEmBase,0x1570,yes,7,operator new
+cEm32,cEmBase,0x15b0,yes,7,operator new
+cEm3f,cEmBase,0x15b0,no,5,at least
+cEm53,cGameObj,0x21c0,no,7,at least
+cEm57,cGameObj,0x21c0,no,6,at least
+cEm63,cEmBase,0x15e0,yes,8,operator new
+cEm66,cEmBase,0x31b0,yes,6,operator new
+cEm6b,cEmBase,0x15c0,yes,7,operator new
+cEm6c,cEmBase,0x15c0,no,7,at least
+cEm7a,cGameObj,0x21c0,yes,4,operator new
+cEm7f,cGameObj,0x21c0,no,6,at least
+cEma2,cEmBase,0x1610,yes,24,operator new
+cEma5,cEmBase,0x1600,yes,9,operator new
+cEma6,cEmBase,0x1660,yes,13,operator new
+cEmad,cEmBase,0x1560,yes,6,operator new
+cEmBase,cGameObj,0x670,no,92,"below 0x670, the first member of a derived class"
+cEmManage,,0x6aa0,no,404,at least
 cEmSetParam,,0x3c,no,141,at least
 cEmWrap,,0x8,no,242,at least
 cEvent,,0x40,no,105,at least
 cEventActor,,0x1c,yes,47,cleared as a whole
-cEventActorWork,,0x48,no,19,at least
+cEventActorWork,,0x50,no,36,at least
 cEventAdditionalLight,,0x1c,yes,8,cleared as a whole
 cEventBgm,,0x18,yes,7,cleared as a whole
 cEventCamera,,0x18,yes,34,cleared as a whole
@@ -80,83 +117,210 @@ cEventSeqPlayerCommon,,,no,20,
 cEventVertex,,0x18,yes,4,cleared as a whole
 cEventVib,,0x1c,yes,6,cleared as a whole
 cEventWait,,0x18,yes,5,cleared as a whole
-cFont,,0x2a090,no,21,at least
+cFont,,0x2a090,no,22,at least
 cGame,,0x1b4,no,23,at least
-cGameObj,,0x1980,no,249,at least
+cGameObj,cObjBase,0x5b0,no,704,"below 0x5b0, the first member of a derived class"
 cHeap,,0xc,no,45,at least
-cHeatSys,,0x18,no,54,at least
-cIDBase,,0x22b0,no,244,at least
+cHeatSys,,0x1c,yes,56,ends with its virtual table
+cIDBase,,0x67c,no,498,at least
 cIDManager,,0x1b548,no,51,at least
 cIDParam,,0x2e0,yes,1,cleared as a whole
-classCFILTER_TAG,,0x19ae0,no,30,at least
+classCFILTER_TAG,,0x19ae0,no,23,at least
 classFADE,,0x28,no,84,at least
-classPAD_WORK,,0x4c4,no,15,at least
+classPAD_WORK,,0x4c4,no,17,at least
 Cloth,,0x14,no,5,at least
+cManager<cCollisionUnit>,,0x1c,yes,20,ends with its virtual table
 cMc,,0x14,no,18,at least
 cMcBoot,cMcSys,0x100,no,16,at least
-cMcLoad,cMcSys,0x110,no,25,at least
+cMcLoad,cMcSys,0x108,no,25,at least
 cMcPort,,0x54,no,47,at least
 cMcSave,cMcSys,0x130,no,40,at least
-cMcSys,,0x22d0,no,126,at least
+cMcSys,,0x69c,no,126,at least
 cMessage,,0xbf4,no,63,at least
 cMessCommon,,,no,14,
 cMessDrawFont,,0x90,no,41,at least
-cModel,,0x21c0,no,317,at least
-cMotCamera,,0x3f0,no,4,at least
+cModel,cParts,0x2d0,no,646,"below 0x2d0, the first member of a derived class"
+cMotCamera,cCamera,0x3f0,no,11,"below 0x3f0, the first member of a derived class"
 cMovie,,0x28,no,17,at least
-cNode,,0x3d0,no,67,at least
+cNode,,0x2b0,no,128,at least
 cNowLoading,,,no,8,
-cObj,,0x1950,no,258,at least
-cObjBase,,0x18a0,no,574,at least
+cObj,cModel,0x310,no,993,"below 0x310, the first member of a derived class"
+cObjBase,cObj,0x4d0,no,660,"below 0x4d0, the first member of a derived class"
 cObjBaseArray,,0x4,no,118,at least
 cObjPtrArrayWrapper,,0x4,no,17,at least
-cObjSimple,,0x30e0,no,15,at least
-cOl0e,,0xdac,no,2,at least
-cOl1b,,0x604,no,6,at least
-cOl21,,0x660,no,4,at least
-cOl22,,0x604,no,5,at least
-cOl26,,0x604,no,2,at least
-cOl29,,0x768,no,7,at least
-cOl2b,,0x1950,no,13,at least
-cOl2c,,0x774,no,2,at least
-cOl30,,0x21c0,no,4,at least
-cOl40,,0x21c0,no,15,at least
-ColiseumBattle,,0xce0,yes,15,operator new
+cObjSimple,cObjBase,0x30e0,yes,20,operator new
+cObjTestSet,cObjBase,0x4e0,yes,3,operator new
+cOl00,cOmScrfix,0x6d0,no,3,at least
+cOl01,cOmScrfix,0x6d0,no,3,at least
+cOl02,cOmScrfix,0x6d0,no,4,at least
+cOl03,cOmScrfix,0x6d0,no,3,at least
+cOl04,cOmScrfix,0x6d0,no,2,at least
+cOl05,cOmScrfix,0x6d0,no,4,at least
+cOl06,cOmGlass,0x610,no,1,at least
+cOl07,cOmGlass,0x610,no,1,at least
+cOl08,cOmGlass,0x610,no,2,at least
+cOl09,cOmGlass,0x610,no,1,at least
+cOl0a,cOmDoor2,0x780,no,1,at least
+cOl0c,cOmBase,0x2b10,yes,4,operator new
+cOl0d,cOmDoor2,0x780,no,1,at least
+cOl0e,cOmBase,0xdb0,yes,7,operator new
+cOl10,cOmThrow,0x710,no,4,at least
+cOl11,cOmThrow,0x710,no,4,at least
+cOl12,cOmBase,0xd40,yes,5,operator new
+cOl13,cOmBase,0xd40,no,7,at least
+cOl14,cOmScrfix,0x6d0,no,2,at least
+cOl15,cOmScrfix,0x6d0,no,2,at least
+cOl16,cOmBase,0x610,no,1,at least
+cOl17,cOmScrfix,0x6d0,no,2,at least
+cOl18,cOmScrfix,0x6d0,no,2,at least
+cOl19,cOmThrow,0x710,no,4,at least
+cOl1a,cOmThrow,0x710,no,4,at least
+cOl1b,cOmBase,0x8e0,yes,15,operator new
+cOl1c,cOmBase,0x1db0,yes,4,operator new
+cOl1d,cOmDoor2,0x780,no,1,at least
+cOl1f,cOmThrow,0x710,no,4,at least
+cOl20,cOmDoor,0x700,no,2,at least
+cOl21,cOmBase,0x680,no,9,at least
+cOl22,cOmBase,0x780,no,7,at least
+cOl23,cOmDoor,0x700,no,1,at least
+cOl24,cOmDoor2,0x780,no,1,at least
+cOl25,cOmBase,0x600,no,2,at least
+cOl26,cOmBase,0x610,no,2,at least
+cOl28,cOmDoor,0x700,no,2,at least
+cOl29,cOmBase,0x770,no,8,at least
+cOl2b,cOmBase,0xa30,yes,15,operator new
+cOl2c,cOmBase,0x780,no,7,at least
+cOl2d,cOmDoor,0x700,no,2,at least
+cOl2e,cOmThrow,0x710,no,4,at least
+cOl2f,cOmScrfix,0x6d0,no,2,at least
+cOl30,cOmBase,0x1b40,yes,9,operator new
+cOl31,cOmGlass,0x610,no,1,at least
+cOl32,cOmScrfix,0x6d0,no,2,at least
+cOl40,cOmBase,0x1cc0,yes,20,operator new
+ColiseumBattle,,0xce0,yes,12,operator new
 ColiseumEmSelect,,0x37e0,no,6,at least
-cOm1f,,0x21c0,no,6,at least
-cOm4f,,0x1980,no,28,at least
-cOm53,,0x62c,no,9,at least
-cOm59,,0x9d0,no,2,at least
-cOm5a,,0x794,no,19,at least
-cOm5c,,0x1980,no,2,at least
-cOm5e,,0x2f8,no,3,at least
-cOm60,,0x1950,no,6,at least
-cOm71,,0x21c0,no,21,at least
-cOmb0,,0x1980,no,4,at least
-cOmb2,,0x780,no,3,at least
-cOmb3,,0x60c,no,3,at least
-cOmb5,,0x5bc,no,3,at least
-cOmBase,,0x21c0,no,154,at least
-cOmbb,,0x1950,no,10,at least
-cOmbe,,0x21c0,no,6,at least
-cOmDoor,,0x21c0,no,28,at least
-cOmDoor2,,0x77c,no,16,at least
-cOme9,,0x21c0,no,3,at least
-cOmea,,0x604,no,2,at least
-cOmItem,,0x678,no,10,at least
+cOm00,cOmDoor,0x8f0,yes,3,operator new
+cOm01,cOmThrow,0x8a0,yes,5,operator new
+cOm02,cOmScrfix,0x920,yes,3,operator new
+cOm03,cOmScrfix,0x9e0,yes,3,operator new
+cOm04,cOmBase,0x850,yes,5,operator new
+cOm05,cOmScrfix,0x860,yes,3,operator new
+cOm06,cOmScrfix,0x6d0,no,2,at least
+cOm07,cOmBase,0xce0,yes,4,operator new
+cOm08,cOmBase,0x910,yes,5,operator new
+cOm09,cOmThrow,0x9c0,yes,5,operator new
+cOm0a,cOmThrow,0x710,no,4,at least
+cOm0b,cOmThrow,0x710,no,4,at least
+cOm0c,cOmThrow,0x710,no,4,at least
+cOm0d,cOmScrfix,0x6d0,no,2,at least
+cOm0e,cOmGlass,0x610,yes,2,operator new
+cOm0f,cOmDoor,0x700,no,1,at least
+cOm10,cOmThrow,0x730,no,5,at least
+cOm11,cOmBase,0xfa0,yes,5,operator new
+cOm12,cOmScrfix,0x6d0,no,2,at least
+cOm13,cOmDoor,0x700,no,2,at least
+cOm14,cOmDoor,0x6b0,yes,3,operator new
+cOm15,cOmBase,0x610,no,4,at least
+cOm17,cOmScrfix,0x6d0,no,2,at least
+cOm18,cOmScrfix,0x6d0,no,2,at least
+cOm19,cOmScrfix,0x800,yes,2,operator new
+cOm1a,cOmScrfix,0x7a0,yes,3,operator new
+cOm1b,cOmScrfix,0x6d0,no,2,at least
+cOm1c,cOmScrfix,0x6d0,no,2,at least
+cOm1d,cOmScrfix,0x6d0,no,2,at least
+cOm1e,cOmScrfix,0x6d0,no,2,at least
+cOm1f,cOmBase,0xb30,yes,11,operator new
+cOm20,cOmScrfix,0x6d0,no,2,at least
+cOm22,cOmBase,0x9e0,no,4,at least
+cOm23,cOmBase,0x9e0,no,7,at least
+cOm24,cOmGlass,0x610,no,1,at least
+cOm25,cOmThrow,0x710,no,6,at least
+cOm26,cOmGlass,0x610,no,1,at least
+cOm27,cOmScrfix,0x8c0,yes,3,operator new
+cOm28,cOmScrfix,0x6d0,no,2,at least
+cOm29,cOmScrfix,0x6d0,no,2,at least
+cOm2a,cOmScrfix,0x6d0,no,2,at least
+cOm2b,cOmScrfix,0x6d0,no,2,at least
+cOm2c,cOmScrfix,0x6d0,no,3,at least
+cOm2d,cOmBase,0xaa0,yes,5,operator new
+cOm2e,cOmScrfix,0x6d0,no,2,at least
+cOm2f,cOmScrfix,0x6d0,no,4,at least
+cOm30,cOmGlass,0x610,no,1,at least
+cOm31,cOmDoor,0x700,no,2,at least
+cOm32,cOmThrow,0x710,no,6,at least
+cOm33,cOmDoor,0x700,no,3,at least
+cOm34,cOmGlass,0x610,no,1,at least
+cOm35,cOmGlass,0x610,no,1,at least
+cOm36,cOmScrfix,0x6d0,no,2,at least
+cOm37,cOmScrfix,0x6d0,no,2,at least
+cOm38,cOmScrfix,0x6d0,no,2,at least
+cOm39,cOmScrfix,0x6d0,no,2,at least
+cOm3a,cOmScrfix,0x6d0,no,3,at least
+cOm3b,cOmScrfix,0x6d0,no,2,at least
+cOm3c,cOmScrfix,0x6d0,no,2,at least
+cOm3d,cOmScrfix,0x6d0,no,3,at least
+cOm3e,cOmScrfix,0x6d0,no,2,at least
+cOm3f,cOmThrow,0xb40,yes,10,operator new
+cOm40,cOmScrfix,0x6d0,no,1,at least
+cOm41,cOmScrfix,0x6d0,no,1,at least
+cOm42,cOmScrfix,0x6d0,no,1,at least
+cOm43,cOmScrfix,0x6d0,no,1,at least
+cOm44,cOmScrfix,0x6d0,no,3,at least
+cOm45,cOmScrfix,0x6d0,no,3,at least
+cOm46,cOmBase,0xda0,yes,6,operator new
+cOm47,cOmBase,0xda0,no,5,at least
+cOm48,cOmScrfix,0x6d0,no,2,at least
+cOm49,cOmScrfix,0x980,yes,6,operator new
+cOm4f,cOmBase,0x7a0,no,32,at least
+cOm50,cOmBase,0x8d0,yes,5,operator new
+cOm51,cOmBase,0x690,yes,6,operator new
+cOm52,cOmBase,0x770,yes,1,operator new
+cOm53,cOmBase,0x630,yes,11,operator new
+cOm54,cOmDoor,0x700,no,3,at least
+cOm55,cOmBase,0x610,no,4,at least
+cOm57,cOmBase,0x1e70,yes,6,operator new
+cOm58,cOmBase,0x600,no,1,at least
+cOm59,cOmBase,0xa00,yes,11,operator new
+cOm5a,cOmBase,0x7a0,no,24,at least
+cOm5c,cOmBase,0x630,no,5,at least
+cOm5d,cOmBase,0xb00,yes,5,operator new
+cOm5e,cOmBase,0x630,no,8,at least
+cOm5f,cOmDoor2,0x780,yes,2,operator new
+cOm60,cOmBase,0x680,yes,15,operator new
+cOm71,cOmBase,0x610,no,25,at least
+cOm81,cOmScrfix,0x6d0,no,3,at least
+cOmb0,cOmBase,0x640,yes,8,operator new
+cOmb2,cOmBase,0x780,no,5,at least
+cOmb3,cOmBase,0x970,yes,10,operator new
+cOmb5,cOmBase,0x6c0,no,7,at least
+cOmb6,cOmBase,0x630,no,3,at least
+cOmBase,cGameObj,0x600,yes,469,operator new
+cOmbb,cOmBase,0x610,no,12,at least
+cOmbd,cOmBase,0x640,no,4,at least
+cOmbe,cOmBase,0x630,no,9,at least
+cOmbf,cOmBase,0x600,no,1,at least
+cOmDoor,cOmBase,0x650,no,67,"below 0x650, the first member of a derived class"
+cOmDoor2,cOmBase,0x780,no,41,"below 0x780, the first member of a derived class"
+cOme9,cOmBase,0x6b0,no,9,at least
+cOmea,cOmBase,0x610,no,4,at least
+cOmeb,cOmBase,0x610,no,3,at least
+cOmGlass,cOmBase,0x610,no,47,"below 0x610, the first member of a derived class"
+cOmItem,cOmBase,0x690,no,15,at least
+cOmScrfix,cOmBase,0x620,no,223,"below 0x620, the first member of a derived class"
 cOmSetParam,,0x8,no,3,at least
-cOmSub,,0x170,no,155,at least
-cOmThrow,,0x1980,no,7,at least
-cOmTrump,,0x21c0,no,3,at least
-cOmWeapon,,0x21c0,no,42,at least
+cOmSub,,0x170,no,118,at least
+cOmThrow,cOmBase,0x650,no,69,"below 0x650, the first member of a derived class"
+cOmTrump,cOmBase,0x610,no,5,at least
+cOmWeapon,cOmBase,0x790,yes,49,operator new
+cOtTag,cUnit,0x34,no,5,"below 0x34, the first member of a derived class"
 cPadVib,,0x28,no,8,at least
-cParts,,0x150,no,96,at least
-cPartsCamera,,0x36c,no,6,at least
-cPlBase,,0x15f0,no,7,at least
-cPlCamera,,0x1030,no,15,at least
-cR020,,0x2330,no,20,at least
-cR021,,0x22c0,no,17,at least
-cR022,,0x22c0,no,14,at least
+cParts,,0x218,yes,1202,ends with its virtual table
+cPartsCamera,cCamera,0x370,no,10,at least
+cPlBase,cGameObj,0x5b0,no,87,"below 0x5b0, the first member of a derived class"
+cPlCamera,cMotCamera,0x1030,no,12,at least
+cR020,,0x700,no,20,at least
+cR021,,0x68c,no,17,at least
+cR022,,0x68c,no,14,at least
 cR023,,,no,1,
 cR200catapult,,0x4,no,2,at least
 cR301CannonBall,,0xc,no,15,at least
@@ -170,7 +334,7 @@ cR405,,0x190,no,10,at least
 cR406,,,no,1,
 cR407,,,no,2,
 cR408,,,no,3,
-cR409,,0x2d0,no,16,at least
+cR409,,0xbd0,no,19,at least
 cR500,,0x1,yes,8,operator new
 cR501,,0x3a0,yes,15,operator new
 cR503,,,no,7,
@@ -188,45 +352,99 @@ cR803,,,no,1,
 cR804,,,no,1,
 cR805,,,no,1,
 cR806,,,no,2,
-cRelSys,,0x8,no,7,at least
+cRelSys,,0x8,no,11,at least
 cRoomJump,,0x4,no,14,at least
 cRoomSave,,0x165c,no,258,at least
-cSaveLoad,,0x10,no,13,at least
+cSaveLoad,,0x74,no,21,at least
 cSaveManager,,0xb100,no,78,at least
 cSceAtManager,,0x7c,no,259,at least
 cSceAtUnit,,0x9c,yes,57,cleared as a whole
-cScenario,,0x120,no,522,at least
+cScenario,,0x120,no,521,at least
+cSceTaskManager,cTaskManager,0x34,no,2,at least
 cScrArray,,0x14,no,51,at least
 cScrSpriteDraw,,0x34,no,9,at least
 cSeData,,0x40,yes,30,cleared as a whole
-cSescr,,0x34,no,2,at least
-cSkillListManager,,0x18,no,14,at least
-cSnd,,0x1e4,no,671,at least
+cSescr,,0x28,no,2,at least
+cSkillListManager,,0x18,no,44,at least
+cSnd,,0x1e4,no,676,at least
 cSpline,,0x40,no,4,at least
-cSubScr,,0xf1c,no,29,at least
-cTaskManager,,0x34,no,393,at least
-cTaskWork,,0x38,no,376,at least
-CustomIDWork,,0x7c,no,279,at least
-cVec,,0x530,no,343,at least
-cWorldLight,,0x16290,no,55,at least
-cWorldTime,,0x8,no,14,at least
+cSubScr,,0xf1c,no,30,at least
+cSubScrBase,,0x80,no,74,"below 0x80, the first member of a derived class"
+cSubScrBonus,cSubScrBase,0xc0,no,4,at least
+cSubScrGodReel,cSubScrBase,0xf4,no,4,at least
+cSubScrMap,cSubScrBase,0x140,no,17,at least
+cSubScrMenu,cSubScrBase,0x77c,no,15,at least
+cSubScrOption,cSubScrBase,0x75c,no,6,at least
+cSubScrOptionT,cSubScrBase,0x73c,no,6,at least
+cSubScrShopEntrance,cSubScrBase,0x94,no,5,at least
+cSubScrShopMain,cSubScrBase,0x74c,no,14,at least
+cSubScrWaza,cSubScrBase,0x7ec,no,7,at least
+cTaskManager,,0x34,yes,36,ends with its virtual table
+cTaskWork,,0x58,yes,385,ends with its virtual table
+cUnit,,0xc,yes,11,ends with its virtual table
+CustomIDWork,,0x7c,no,183,at least
+cVec,,0x120,no,533,at least
+cWorldLight,,0x16290,no,56,at least
+cWorldTime,,0x8,no,10,at least
+dbClass,,0x4,yes,2,ends with its virtual table
+dbEffErr,,0x4,yes,2,ends with its virtual table
+dbObj,cObjBase,0x4d0,no,2,at least
 DogRace,,0x6280,yes,6,operator new
 EnemyShip,,0x90,no,6,at least
 ESLib,,0x10,no,5,at least
-espSys,,0x428,no,43,at least
+esp01,espBase,0x2d0,no,4,at least
+esp02,espBase,0x2e0,no,6,at least
+esp03,espStrip,0x340,no,5,at least
+esp04,espBase,0x2f0,no,10,at least
+esp05,espBase,0x3d0,no,6,at least
+esp06,espBase,0x2c0,no,5,at least
+esp07,espBase,0x2e0,no,5,at least
+esp08,espBase,0x2d0,no,4,at least
+esp09,espStrip,0x2f0,no,3,at least
+esp15,espBase,0x2b0,no,2,at least
+esp16,espBase,0x2d0,no,3,at least
+esp18,espBase,0x2f0,no,4,at least
+esp19,espBase,0x2c0,no,3,at least
+esp20,espBase,0x310,no,7,at least
+esp21,espBase,0x2f0,no,4,at least
+esp22,espBase,0x2c0,no,3,at least
+esp24,espBase,0x2c0,no,4,at least
+esp25,espBase,0x2f0,no,6,at least
+esp26,espBase,0x2b0,no,2,at least
+esp29,espBase,0x2f0,no,5,at least
+esp30,espBase,0x2c0,no,4,at least
+esp31,espStrip,0x340,no,4,at least
+esp32,espStrip,0x310,no,3,at least
+esp33,espBase,0x2d0,no,5,at least
+esp35,espBase,0x2c0,no,4,at least
+esp36,espStrip,0x310,no,4,at least
+esp37,espStrip,0x380,no,5,at least
+esp38,espBase,0x2c0,no,4,at least
+espBase,espWork,0x2b0,no,169,"below 0x2b0, the first member of a derived class"
+espEmitter,cNode,0x240,no,27,"below 0x240, the first member of a derived class"
+espEmitter01,espEmitter,0x240,no,2,at least
+espEmitter02,espEmitter,0x260,no,6,at least
+espEmitter03,espEmitter,0x250,no,4,at least
+espFF,espBase,0x2b0,no,1,at least
+espStrip,espBase,0x2f0,no,32,"below 0x2f0, the first member of a derived class"
+espSys,,0x428,yes,45,ends with its virtual table
+espWork,cNode,0x100,no,3,"below 0x100, the first member of a derived class"
 HideModelMgr,,0x80,no,9,at least
 IK,,0x4,no,32,at least
-JukeBox,,0x22e0,no,8,at least
-objScroll,,,no,1,
+JukeBox,,0x6ac,no,8,at least
+objCock,cObjBase,0x4e0,yes,5,operator new
+objDummy,cObjBase,0x4d0,yes,4,operator new
+objScroll,cObj,0x360,yes,8,operator new
 ostream,,,no,1,
 PathFinding,,0x10,no,6,at least
-PetitDevilId,,0x22c0,no,23,at least
-pl00,,0x21c0,no,162,at least
-pl01,,0x20d8,no,6,at least
+PetitDevilId,,0xed8,no,23,at least
+pl00,cPlBase,0x1690,yes,185,operator new
+pl01,cObjBase,0x20e0,yes,11,operator new
+pl03,cPlBase,0x14c0,yes,4,operator new
 Poker,,0x48a0,yes,10,operator new
-PokerId,,0x22c0,no,4,at least
-Quaternion,,0x10,no,20,at least
-r301CannonGameId,,0x22c0,no,12,at least
+PokerId,,0x68c,no,4,at least
+Quaternion,,0x10,no,24,at least
+r301CannonGameId,,0x68c,no,18,at least
 Site,,0x4,no,2,at least
 Slot1,,0x1690,yes,10,operator new
 Slot2,,0xa90,yes,11,operator new
