@@ -26,7 +26,7 @@ inline f32 Sq(f32 x) {
 #endif
 
 f32 capVu0Atan2(f32 y, f32 x);
-extern "C" void func_00150710(cVec &d, f32 x, f32 y, f32 z);
+extern "C" void VecSet(cVec &d, f32 x, f32 y, f32 z);
 struct Area { int k; f32 y, h, r, x, z; };
 
 f32 capVu0Acos(f32 x) {
@@ -37,7 +37,7 @@ void MtxGetScaleVec(cVec &d, const cMatrix &m) {
     f32 x = Sq(m.m[0][0] * m.m[0][0] + m.m[0][1] * m.m[0][1] + m.m[0][2] * m.m[0][2]);
     f32 y = Sq(m.m[1][0] * m.m[1][0] + m.m[1][1] * m.m[1][1] + m.m[1][2] * m.m[1][2]);
     f32 z = Sq(m.m[2][0] * m.m[2][0] + m.m[2][1] * m.m[2][1] + m.m[2][2] * m.m[2][2]);
-    func_00150710(d, x, y, z);
+    VecSet(d, x, y, z);
 }
 extern "C" bool func_002C0CB0(f32 *a, const f32 *p) {
     f32 dx = p[0] - a[0];

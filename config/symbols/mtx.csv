@@ -1,4 +1,6 @@
 image,addr,name,from
+main,0x147ab8,MtxInitCoord__FR7cMatrixRC4cVecRC10QuaternionT1,ours
+main,0x147bb0,MtxMulRotQuaternion__FR7cMatrixRC7cMatrixRC10Quaternion,ours
 main,0x147c40,MtxSetTrans__FR7cMatrixRC4cVec,ours
 main,0x147c60,MtxGetTrans__FR4cVecRC7cMatrix,ours
 main,0x147c88,MtxGetRotVec__FR4cVecRC7cMatrixUc,ours

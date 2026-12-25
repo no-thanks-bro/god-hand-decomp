@@ -7,9 +7,10 @@ class cBoundingBox {
 public:
     cBoundingBox();
     ~cBoundingBox();
+    void set(f32 minX, f32 maxX, f32 minY, f32 maxY, f32 minZ, f32 maxZ);
 
-    f32 m_Min[3]; /* 0x00 GUESS: which of the two is the lower corner */
-    f32 m_Max[3]; /* 0x0C */
+    f32 m_Center[3]; /* 0x00 */
+    f32 m_Half[3];   /* 0x0C from the center to a side */
     /* size 0x18 */
 };
 

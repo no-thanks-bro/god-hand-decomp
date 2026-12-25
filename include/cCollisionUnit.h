@@ -12,8 +12,6 @@
 #include "objId.h"
 #include "vec.h"
 
-f32 capVu0LengthSq(const f32 *v);
-
 /* a giver and a taker for each DMG_KIND */
 enum eCollisionLayer {
     COLLISION_LAYER_NONE,

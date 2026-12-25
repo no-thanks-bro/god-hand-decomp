@@ -1449,6 +1449,9 @@ main,0x305308,__tf5espFF,types
 main,0x305a18,__6espSys,types
 main,0x305a38,_$_6espSys,types
 main,0x3071a0,__tf6espSys,types
+main,0x30a548,sceVu0CopyMatrix,ours
+main,0x30a650,sceVu0RotMatrixZ,ours
+main,0x30a700,sceVu0RotMatrixX,ours
 main,0x30f550,__builtin_new,module
 main,0x30f578,__builtin_vec_new,module
 main,0x30f5a0,__builtin_delete,module
@@ -2321,6 +2324,7 @@ main,0x39ec20,_sceMpegFlushBuf,library
 main,0x39fe78,_sceMpegSliceA0,library
 main,0x3a0e28,_sceMpegNextHeader,library
 main,0x3a1ae8,tanf,library
+main,0x3a1b78,asinf,ours
 main,0x3a1df0,logf,library
 main,0x3a2558,__ieee754_asinf,library
 main,0x3a2bb0,__ieee754_logf,library

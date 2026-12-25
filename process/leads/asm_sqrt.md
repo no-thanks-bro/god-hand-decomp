@@ -47,7 +47,7 @@ So in the game a local or an inline function stands between the root and a call:
 
 ## Where
 - `Quaternion_2`: func_0015AF30
-- `cArea`: capVu0Acos__Ff, func_001F8550, func_001F8810
+- `cArea`: capVu0Acos__Ff, cArea::hitCheckCircle, cArea::hitCheckCircle
 - `cCamera`: func_001377E8
 - `cCollisionScroll`: func_0012FC20, func_001311A0 (2)
 - `cCollisionSolidManage`: func_00134CB0, func_00135040, func_00134E18

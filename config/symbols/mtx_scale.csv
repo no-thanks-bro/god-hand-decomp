@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x148200,MtxInitTrans2D__FR7cMatrixff,ours
+main,0x148250,MtxInitScale2D__FR7cMatrixff,ours
+main,0x1482c0,MtxInitRot2D__FR7cMatrixf,ours

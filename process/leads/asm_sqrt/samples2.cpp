@@ -38,9 +38,9 @@ void sceVu0ScaleVector(f32 *d, const f32 *a, f32 s);
 void sceVu0RotMatrixY(Mtx d, Mtx s, f32 a);
 void sceVu0MulMatrix(Mtx d, Mtx a, Mtx b);
 void sceVu0ApplyMatrix(f32 *d, Mtx m, const f32 *v);
-void func_0030A650(Mtx d, Mtx s, f32 a);
+void sceVu0RotMatrixZ(Mtx d, Mtx s, f32 a);
 void func_0030A3B0(Mtx d, Mtx s);
-void func_0030A700(Mtx d, Mtx s, f32 a);
+void sceVu0RotMatrixX(Mtx d, Mtx s, f32 a);
 bool func_00136A88(const f32 *a, const f32 *b, f32 *d);
 extern Mtx D_003C3C40;
 }
@@ -198,14 +198,14 @@ extern "C" void func_0015AF30(Mtx d, const cVec &dir, const f32 *at, f32 roll) {
     f32 v[4];
     Mtx t;
     if (dir.x == 0.0f && dir.z == 0.0f) {
-        func_0030A650(m, D_003C3C40, -capVu0Atan2(dir.y, 0.0f));
+        sceVu0RotMatrixZ(m, D_003C3C40, -capVu0Atan2(dir.y, 0.0f));
     } else {
         sceVu0RotMatrixY(m, D_003C3C40, capVu0Atan2(dir.z, dir.x));
         f32 l = Sq(dir.x * dir.x + dir.z * dir.z);
-        func_0030A650(m, m, -capVu0Atan2(dir.y, l));
+        sceVu0RotMatrixZ(m, m, -capVu0Atan2(dir.y, l));
     }
     func_0030A3B0(t, m);
-    func_0030A700(m, m, roll);
+    sceVu0RotMatrixX(m, m, roll);
     sceVu0MulMatrix(d, t, m);
     sceVu0ApplyMatrix(v, d, at);
     sceVu0SubVector(d[3], at, v);

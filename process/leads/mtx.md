@@ -1,0 +1,24 @@
+# mtx, mtx_scale, cArea, motion_math
+
+## Decision open: the operands of `vu0UnitMatrix()` (include/vu0.h)
+The helper writes four rows through a pointer and does not say so (`: : "r"(d)`, no clobber). `MtxInitRotVec` (0x147728) shows the difference:
+| operands | MtxInitRotVec |
+| --- | --- |
+| as it is | 95.83%, one register copy too many |
+| `: : "r"(d) : "memory"` | match |
+| `"=m"(matrix) : "r"(d)` | match |
+Tested in a copy of the helper inside of this one function. Not tested: `MtxInitRotY`, `MtxInitRotZ`, `MtxInitScaleVec`, `MtxInitScale2D` (they match with the present form) with the changed one.
+No instruction changes. Afterwards `process/parked/mtx/MtxInitRotVec__FR7cMatrixRC4cVecUc.cpp` goes in as it is.
+
+## Written by hand as a whole: they stay INCLUDE_ASM
+Fixed registers, vector instructions that the compiler does not have, no saved register, no scheduling:
+`Adjust_theta` (`add` instead of `addu`), `Adjust_theta_vec`, `capVu0Length`, `capVu0LengthSq`, `capVu0LengthAB`, `capVu0MagnitudeXZ`, `capVu0MagnitudeSqXZ`, `capVu0AddVectorXYZ`, `capVu0ApplyMatrixXYZ`.
+Mixed, compiler and vector code in one function, not tried: `MtxInverse` (its test of the determinant, and `setUnit` for 0), `capVu0Atan2` (the tests before and after the block), `capVu0Sin`, `capVu0Cos`, `capVu0SinCos` (a compiled test for the sign, then one block with fixed registers).
+
+## Found
+- mtx_scale from 0x148358 on is another file: a drawn model of 0x480 bytes and its pool (`D_00466448`, 0x1492c8 to 0x149580), not matrices. 0x148160 to 0x148357 belongs to `mtx`.
+- `VecCopy`, `VecSet`, `VecAdd`, `VecSub`, `VecMul` (0x1506f0 to 0x1507f7) stand in `texture`; they are declared in `vec.h`.
+- `cBoundingBox` is a center and half of the size, set from the lower and upper corner.
+- `cArea::hitCheckQuad` with a scale (0x1f85d0) is not tried: the corners as in the one without, then their middle (three sums `a + b + c + d`, `* 0.25f`), and each corner moved away from it by the scale.
+- A quotient inside of an inline function has `nop; nop` in front of the first `div.s` only if it is put into a local there.
+- Not started: `motion_math`, the rest of `cArea` (from 0x1f8ad8), the rest of `src/file_2b2438.cpp`.

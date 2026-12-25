@@ -3,14 +3,10 @@
 #define VEC_H
 
 #include "types.h"
+#include "capVu0.h"
 #include "vu0.h"
 
 #define PI 3.1415927f
-
-f32 capVu0Length(const f32 *v);
-f32 capVu0Atan2(f32 y, f32 x);
-f32 Adjust_theta(f32 theta);       /* into the range of -PI to PI */
-void Adjust_theta_vec(f32 *v); /* three angles, each into the range of -PI to PI */
 
 class cMatrix;
 
@@ -110,6 +106,13 @@ public:
     }
     f32 magnitude() const { return capVu0Length(v); }
 } __attribute__((aligned(16)));
+
+void VecCopy(cVec &dst, const cVec &src); /* with w */
+/* these set w to 1 */
+void VecSet(cVec &dst, f32 x, f32 y, f32 z);
+void VecAdd(cVec &dst, const cVec &a, const cVec &b);
+void VecSub(cVec &dst, const cVec &a, const cVec &b);
+void VecMul(cVec &dst, const cVec &a, const cVec &b);
 
 /* four rows; the last one is the translation */
 class cMatrix {
