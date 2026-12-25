@@ -55,15 +55,18 @@ struct EM_SET {
 };
 
 struct EM_SAVE {
+    bool isAlive() { return m_Dead != 1; }
+
     s16 m_Pos[3];   /* 0x00 in 1/20 */
     s16 m_AngY;     /* 0x06 in degrees */
-    int field_0x08; /* 0x08 */
+    u32 m_Flag;     /* 0x08 */
     int field_0x0c; /* 0x0C */
-    u8 field_0x10;  /* 0x10 */
-    u8 field_0x11;  /* 0x11 */
-    u8 field_0x12;  /* 0x12 */
+    u8 m_AppPattern; /* 0x10 */
+    u8 m_Kind;      /* 0x11 cGameObj::field_0x564 without OBJ_ID_EM */
+    u8 m_IdLow;     /* 0x12 the eObjId without OBJ_ID_EM */
     u8 m_No;        /* 0x13 */
     u8 m_Dead;      /* 0x14 */
+    s16 m_Hp;       /* 0x16 */
 };
 
 struct OM_SAVE {

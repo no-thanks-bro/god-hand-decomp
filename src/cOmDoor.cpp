@@ -102,7 +102,7 @@ void cOmDoor::R1_idle() {
             }
         }
         bool clear = true;
-        for (EM_NODE *node = g_EmManage.m_pEmTop; node; node = node->m_pNext) {
+        for (EM_NODE *node = g_EmManage.m_List.m_pTop; node; node = node->m_pNext) {
             cEmBase *em = node->m_pEm;
             cVec d = *m_pPos - *em->m_pPos;
             if (capVu0LengthSq(d) < range && Dest_ck(*m_pPos, ang, *em->m_pPos, PI * 100 / 180) == 1) {

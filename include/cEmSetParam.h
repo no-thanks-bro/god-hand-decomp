@@ -3,12 +3,16 @@
 #define CEMSETPARAM_H
 
 #include "types.h"
+#include "cRoomSave.h"
 #include "vec.h"
+
+class cEmBase;
 
 class cEmSetParam {
 public:
     void roomInit();
     void rewriteDataSet(void *data);
+    int setData(void *data); /* 0: there are no enemies in it */
     void setEmData(void *data);
     void setEmAll();
     int setEm(u8 no); /* no: EM_SAVE::m_No */
@@ -16,22 +20,22 @@ public:
     void updateSetDataRot(u32 no, f32 angY);
     void updateSetDataAppPattern(u32 no, u8 pattern);
     void updateSetDataFlag(u32 no, u32 flag);
+    void updateSetDataHp(u32 no, int hp);
     cVec getSetDataPos(u32 no);
     void stopEmSet1Time(); /* the next time nobody is put into the room */
+    /* GUESS: the names; two kinds of enemies (OBJ_ID_EM + 0x20 and 0x23) come along into the next room */
+    void initSlot();
+    EM_SAVE *getFreeSlot(); /* 0: both are used */
+    void saveHp(cEmBase *pEm);
+    void keepEm(cEmBase *pEm);
 
     u8 m_Stop1Time;         /* 0x000 */
     u8 field_0x01[0x3];     /* 0x001 */
     int field_0x04;         /* 0x004 */
     int field_0x08;         /* 0x008 ? */
     int field_0x0c;         /* 0x00C ? */
-    u8 field_0x10[0x12];    /* 0x010 */
-    u8 field_0x22;          /* 0x022 ? */
-    u8 field_0x23;          /* 0x023 */
-    u8 field_0x24[0x2];     /* 0x024 */
-    s16 field_0x26;         /* 0x026 ? */
-    u8 field_0x28[0x13];    /* 0x028 */
-    u8 field_0x3b;          /* 0x03B */
-    /* size 0x3C or more */
+    EM_SAVE m_Keep[2];      /* 0x010: m_No is 0 when it is free */
+    /* size 0x40 */
 };
 
 extern cEmSetParam g_EmSet;

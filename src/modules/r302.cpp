@@ -173,7 +173,7 @@ static void checkTrapBattle() {
     Sce()->sleep(15);
     while (1) {
         bool found = false;
-        for (EM_NODE *node = g_EmManage.m_pEmTop; node; node = node->m_pNext) {
+        for (EM_NODE *node = g_EmManage.m_List.m_pTop; node; node = node->m_pNext) {
             if (node->m_pEm && node->m_pEm->m_HpBarType) {
                 found = true;
             }

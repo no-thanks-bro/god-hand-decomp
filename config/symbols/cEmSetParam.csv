@@ -1,0 +1,7 @@
+image,addr,name,from
+main,0x294b98,setData__11cEmSetParamPv,ours
+main,0x2954d0,updateSetDataHp__11cEmSetParamUii,ours
+main,0x295600,initSlot__11cEmSetParam,ours
+main,0x295660,getFreeSlot__11cEmSetParam,ours
+main,0x2956a0,saveHp__11cEmSetParamP7cEmBase,ours
+main,0x2956f0,keepEm__11cEmSetParamP7cEmBase,ours

@@ -14,7 +14,9 @@ public:
     cObj *SearchScroll(const char *name) { return SearchScroll(nameToU64(name)); }
 
     cObjBaseArray::LIST *m_pList; /* 0x00 */
-    u8 field_0x04[0xC];           /* 0x04 */
+    u8 field_0x04;                /* 0x04 */
+    int field_0x08;               /* 0x08 */
+    int field_0x0c;               /* 0x0C */
     f32 m_SpeedRate;              /* 0x10 cEmManage::SetSpeedRate */
     /* size 0x14 or more */
 };
