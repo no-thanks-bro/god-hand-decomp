@@ -26,8 +26,7 @@ The descriptors of the menu (0x3f21e8 on, 0x14 bytes each) give the offset and t
 reference count, "selfish" flag), the allocator with free lists (`D_003C4030`, blocks up to 128 bytes, `free` above) and `vector`. Known addresses: empty string 0x3bb168, `clone` 0x3bb058, `replace(pos, n, s, len)` 0x3bb178, `find(char, pos)` 0x3bbec0.
 `c_str()` returns a literal "" for length 0, else it sets the end mark. Each such file begins its literals with `bad_alloc` and ends them with `out of memory`. The directory class: 0x24 bytes, two strings, vectors at 0x08 and 0x14 (8 bytes per entry), error flag 0x20.
 
-**Library.** `ADXT_...` (`include/adxt.h`): the outer function locks (`func_0033E6A8`), calls the inner one, `adxt_...` in its texts, and unlocks. In `config/symbols.csv` 12 more names stand on the inner function (`ADXT_Create3D`, `Stop`, `GetOutPan`,
-`GetOutBalance`, `GetOutVol`, `SetSvrFreq`, `GetNumSctIbuf`, `ClearErrCode`, `DiscardSmpl`, `SetLnkSw`, `StartAfs`, `ExecHndl`); the outer ones: 0x3297a8, 0x329ea8, 0x32a838, 0x32a988, 0x32aaa0, 0x32ab70, 0x32ad10, 0x32b118, 0x32b4e8, 0x32b660, 0x32bb48, 0x32cfc8.
+**Library.** `ADXT_...` (`include/adxt.h`): the outer function locks (`func_0033E6A8`), calls the inner one, `adxt_...` in its texts, and unlocks. A few inner ones are named in no text: `adxt_` is ours there.
 
 **Open.** `sde_afs` and `sde_aix` are not begun: pages like `sde_acx`, without the functions that need `std::string`. The `goto vol` in `acxEditVol` stays: written twice, once behind a common test of both keys, with `?:`, with a local for the volume
 or through `m_Acx` it gives 77 to 94%; next idea: how the function keeps the two stores before the shared call apart. The meaning of `SDE_RESET_PAN`, `BE_END` and `BE_ERROR` is a guess: the code of the voices (0x37bf10 on) and 0x3774a8 decide it.
