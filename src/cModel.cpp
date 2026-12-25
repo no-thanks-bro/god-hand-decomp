@@ -255,7 +255,22 @@ void cModel::removeMesh() {
     m_Box.set(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
 }
 
-INCLUDE_ASM(addOtMeshScr__6cModelP4MESHs);
+void cModel::addOtMeshScr(MESH *pMesh, s16 no) {
+    u32 flag = pMesh->m_Flag;
+    MESH::GS_PACKET *packet = &pMesh->m_Gs[flagTest(Sys.m_FrameNo, 0)];
+    /* FAKE: &m_Gs[..].last in one expression gives other code */
+    u8 *last = (u8 *)&pMesh->m_Gs[flagTest(Sys.m_FrameNo, 0)];
+    last += sizeof(MESH::GS_PACKET) - sizeof(packet->last);
+    if (m_OtType == OT_NUM) {
+        if (flag & MESH::SORT) {
+            ADD_OT(OT_TYPE_2, no, packet, last)
+        } else {
+            ADD_OT(OT_TYPE_1, 13, packet, last)
+        }
+    } else {
+        ADD_OT(m_OtType, m_OtNo, packet, last)
+    }
+}
 
 void cModel::addOtMeshScreen(MESH *pMesh, s16 no) {
     int frame = Sys.m_FrameNo & 1;

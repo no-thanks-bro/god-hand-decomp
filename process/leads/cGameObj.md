@@ -37,4 +37,5 @@
   `setTextureExchange` (magic, u16 number, u16 number of names, u64 names, then for each exchange a count and pairs (new number, name); fills 16 bytes at 0x2D4);
   `createParts` (two loops over the joints, then the inverse of each `m_Mtx` into `m_InvBasePos`); `calcParts`, `calcWorldParts` (0x156d70 blends two matrices by `m_BlendRate`; the scale is copied to `m_WorldScale`);
   `setMeshMaterial`, `getPrgNoRate`, `getPrgNoScr` use `getAlpha()`; `Tag_set_scr` calls 0x155ae8 with the program, and for the last mesh of a program again without 0x80000000. `Sys` 0x608: a word that stands for a texture.
-- `cObj`: only `turnTo` is open, parked and nearly done. The three parked searches of `cGameObj` were not taken up again.
+- `cObj` is complete. The frame of the packets in `addOtMeshScr` is `flagTest(Sys.m_FrameNo, 0)`, written twice; with an `int` in a local the two addresses become one. The other functions of `cModel` match with the `int`.
+- The three searches of `cGameObj`: `process/parked/cGameObj/`; the head of `searchNearPoint` has the form of the comparison for `sort()` and what is left.

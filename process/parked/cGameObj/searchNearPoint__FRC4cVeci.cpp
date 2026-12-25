@@ -1,15 +1,23 @@
-/* 90.32% (93.1% before the one-byte bool). Open: fabsf stands behind the load of the distance to compare with; the copy of the list in $a0 in front of __lg(); getPoint().
-   Nine of the eleven functions of sort() (stl_algo.h) match in the same file; they can only land together with this one. The other two:
-   __push_heap: 39 of 39 instructions, 9 other registers when the test gives an int, one `andi` too many when it gives a bool;
-   __final_insertion_sort: the game keeps the comparison (empty, in $s2) for the calls, ours passes 0. */
+/* 93.09% with the test in PathFinding::getPoint() written `if (isInRange(no, 0, m_PointNum) == false) return 0;` (90.32% with `!isInRange(..)`; `if (isInRange(..)) return &..;` and ?: 91.24%).
+   Needs cGame.h, cCollisionScroll.h, PathFinding.h. Open:
+   1. abs.s of the height stands in front of the load of list[farthest].m_Dist, ours behind the first branch. Excluded: __builtin_fabsf, fabsf of a variable, ?:, if (height < 0), the whole test in a bool.
+   2. the copy of the list to $a0 in front of the loop of __lg() (slot of `beq first, last`); ours makes it at the call. Not tried: other forms of sort() and __lg().
+   The eleven functions of sort() (stl_algo.h) can only land together with this one. With the comparison below __push_heap and __final_insertion_sort match, which never did before;
+   it needs both the empty base class (else __final_insertion_sort passes 0) and the operator< (else __push_heap has one `andi` too many).
+   Left with it: sort_heap, __partial_sort, __unguarded_insertion_sort_aux, __make_heap, __adjust_heap, __introsort_loop: the game copies a NEAR_POINT to an argument with lw, lwu, dsll32, ours with one ld
+   (excluded: a constructor, a copy constructor or an operator= of NEAR_POINT, all worse; next: *x in place of T(*x) in stl_algo.h). */
 #include "stl_algo.h"
 /* a point of the net of ways and how far away it is, squared */
 struct NEAR_POINT {
     PATH_POINT *m_pPoint;
     f32 m_Dist;
 };
-struct NEAR_POINT_LESS {
-    bool operator()(const NEAR_POINT &a, const NEAR_POINT &b) const { return a.m_Dist < b.m_Dist; }
+inline bool operator<(const NEAR_POINT &a, const NEAR_POINT &b) { return a.m_Dist < b.m_Dist; }
+template <class Arg1, class Arg2, class Result>
+struct binary_function {
+};
+struct NEAR_POINT_LESS : public binary_function<NEAR_POINT, NEAR_POINT, bool> {
+    bool operator()(const NEAR_POINT &a, const NEAR_POINT &b) const { return a < b; }
 };
 
 /* whether something of the scenery stands between two places */

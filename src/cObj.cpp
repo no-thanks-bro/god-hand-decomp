@@ -1,4 +1,6 @@
+#include <new>
 #include "cObj.h"
+#include "capVu0.h"
 #include "cDataManager.h"
 #include "include_asm.h"
 
@@ -45,4 +47,17 @@ void cObj::setTestReg(u64 test) {
     }
 }
 
-INCLUDE_ASM(turnTo__4cObjRC4cVecf);
+void cObj::turnTo(const cVec &pos, f32 speed) {
+    cVec dir(pos - *m_pPos);
+    f32 ang = Adjust_theta(capVu0Atan2(dir.x, dir.z) - m_Rot.y);
+    f32 step;
+    if (ang < -speed) {
+        step = -speed;
+    } else if (ang > speed) {
+        step = speed;
+    } else {
+        step = ang;
+    }
+    m_Rot.y += step;
+    m_Rot.y = Adjust_theta(m_Rot.y);
+}

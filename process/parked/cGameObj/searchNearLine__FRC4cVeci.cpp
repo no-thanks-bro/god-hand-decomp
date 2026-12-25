@@ -1,4 +1,5 @@
-/* 78.45% (84.8% before the one-byte bool). The game joins the three calls of ChkLine to one, ours keeps two; getPoint() as in searchRoute. */
+/* 78.45% (84.8% before the one-byte bool). The game joins the three calls of ChkLine to one, ours keeps two; getPoint() as in searchRoute.
+   Not compared yet with the getter as `if (isInRange(..) == false) return 0;`, which gives the bnel of the game in searchNearPoint. Needs cGame.h, cCollisionScroll.h, motion_math.h. */
 #define FLT_MAX 3.4028235e+38f
 
 /* whether something of the scenery stands between two places */

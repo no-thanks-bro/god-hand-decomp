@@ -1,5 +1,6 @@
 /* 56.65% (60.3% with a bool of four bytes and an inline range test that ended in `return 0`). Flow at the tests of getPoint(): the game has bnel behind andi 0xff, 92 blocks.
-   Next: the form of PathFinding::getPoint / getLine with the one-byte bool. */
+   Next: the form of PathFinding::getPoint / getLine with the one-byte bool.
+   Not compared yet with the getter as `if (isInRange(..) == false) return 0;`, which gives the bnel of the game in searchNearPoint. Needs cGame.h, cCollisionScroll.h, motion_math.h. */
 /* whether something of the scenery stands between two places */
 inline int isBlocked(const cVec &from, const cVec &to) {
     return ChkLine(from, to, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true);
