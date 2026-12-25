@@ -905,6 +905,8 @@ def compiler_copy():
             ("the changed compiler for one file", "tools/late_loads.py", (), {"default": "old", "units": {"src/x.cpp": {"profile": "new"}}}, 1)):
         got = list(R.check_open(text, names, {**both, **conf}))
         check("check_rules.py: README.md, " + what, len(got) == want, got)
+    got = R.helper_names("inline void vu0A(f32 (&d)[4], f32 s) {\n    g(d);\n}\n/* d = 0 */\ninline f32 *vu0B(f32 *d) {\n    return d;\n}\nvoid h();\n")
+    check("check_rules.py: README.md has to name the helpers", got == {"vu0A", "vu0B"}, got)
     prof = REAL["profiles"][REAL["default"]]
     runs = [s["cmd"][0].replace("{dir}", os.path.join(ROOT, "tools", "compilers", prof["path"])) for s in prof["steps"]]
     used = L.cc1plus()

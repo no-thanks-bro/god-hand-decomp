@@ -3,6 +3,7 @@
 #define VEC_H
 
 #include "types.h"
+#include "vu0.h"
 
 f32 capVu0Length(const f32 *v);
 
@@ -19,14 +20,14 @@ public:
         f32 v[4];
     };
 
-    cVec(); /* {0, 0, 0, 1} */
+    cVec() { vu0InitVector(v); } /* {0, 0, 0, 1} */
     cVec(f32 vx, f32 vy, f32 vz) {
         x = vx;
         y = vy;
         z = vz;
         w = 1.0f;
     }
-    cVec(const cVec &o); /* with w */
+    cVec(const cVec &o) { vu0CopyVector(v, o.v); } /* with w */
 
     /* w is not copied */
     cVec &operator=(const cVec &o) {
@@ -45,9 +46,29 @@ public:
         return true;
     }
     bool operator!=(const cVec &o) const { return !(*this == o); }
-    cVec &operator+=(const cVec &o); /* x, y, z only, as the next two */
-    cVec &operator*=(f32 s);
-    cVec operator-(const cVec &o) const;
+    /* the operations change x, y and z only */
+    cVec &operator+=(const cVec &o) {
+        vu0AddVectorXYZ(v, o.v);
+        return *this;
+    }
+    cVec &operator-=(const cVec &o) {
+        vu0SubVectorXYZ(v, o.v);
+        return *this;
+    }
+    cVec &operator*=(f32 s) {
+        vu0ScaleVectorXYZ(v, s);
+        return *this;
+    }
+    cVec operator+(const cVec &o) const {
+        cVec r = *this;
+        r += o;
+        return r;
+    }
+    cVec operator-(const cVec &o) const {
+        cVec r;
+        vu0SubVectorXYZ(r.v, v, o.v);
+        return r;
+    }
 
     operator f32 *() { return v; }
     operator const f32 *() const { return v; }
@@ -62,7 +83,7 @@ public:
 
     f32 m[4][4];
 
-    void setUnit();
+    void setUnit() { vu0UnitMatrix(m); }
     cMatrix &operator=(const cMatrix &o);
 
     operator Row *() { return m; }

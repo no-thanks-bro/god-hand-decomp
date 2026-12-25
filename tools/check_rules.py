@@ -22,7 +22,7 @@ FAIL (nothing lands):
     Everywhere only instructions of the vector unit and the 128-bit ones, which the compiler cannot
     produce, with the moves to and from them (lq, sq, mfc1, mtc1) and a pointer moved on by quadwords; in the functions of the list also the
     few of a loop (LOOP). No addresses, symbols, directives or .word / .byte / .incbin;
-  - something that is not said openly: README.md names every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
+  - something that is not said openly: README.md names every helper of include/vu0*.h, every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
     tools/late_loads.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
   - words of the working process (agent, batch, lane, parked, queue, scores in %), notes about a comparison with
     the game's code ("next idea", "ours", "not tried", "the game stores", names of registers) and names of tools, in a comment:
@@ -49,6 +49,7 @@ them are left out, and a line says so.
 """
 import collections
 import csv
+import glob
 import hashlib
 import importlib
 import json
@@ -359,6 +360,11 @@ def check_whole(rows):
             yield "tools/check_rules.py: %s of WHOLE is %d functions of %s in the game, not one" % (name, n[name], WHOLE[name][0])
 
 
+def helper_names(text):
+    """The inline functions of a file include/vu0*.h."""
+    return set(re.findall(r"^\s*(?:static\s+)?(?:__)?inline(?:__)?\s[^(;{]*?(\w+)\s*\(", text, re.M))
+
+
 def check_open(readme, names, conf):
     """What README.md (its text) does not say: the names of functions in assembly, the changed compiler -> texts."""
     for n in sorted(names):
@@ -536,7 +542,11 @@ def main():
     with open(os.path.join(ROOT, "config", "functions.csv"), newline="", encoding="utf-8") as f:
         bad += check_whole(list(csv.DictReader(f)))
     with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "config", "compiler.json"), encoding="utf-8") as g:
-        bad += check_open(f.read(), {r["name"] for r in rows} | set(CONTROL) | set(ORDINARY) | set(WHOLE), json.load(g))
+        helpers = set()
+        for p in glob.glob(os.path.join(ROOT, "include", "vu0*.h")):
+            with open(p, encoding="utf-8") as h:
+                helpers |= helper_names(h.read())
+        bad += check_open(f.read(), helpers | {r["name"] for r in rows} | set(CONTROL) | set(ORDINARY) | set(WHOLE), json.load(g))
     for top in ("src", "include"):
         for d, _, inside in os.walk(os.path.join(ROOT, top)):
             for f in sorted(inside):

@@ -1,7 +1,15 @@
-# Assembly in the vector class: the evidence, for the main session to decide
+# Assembly in the vector class: decided on 25 December 2026
+
+**Live in `include/vu0.h` and `include/vec.h`**: `cVec()`, the copy, `+=`, `-=`, `*=`, `+`, `-` and `cMatrix::setUnit()`. Just write C++ with them; never call the `vu0...` helpers outside of `vec.h`, never add one.
+- The review (`asm_vec_review.md`) could not refute these blocks; 20 functions of main and modules match with them, `a -= b` in 0x283aa8 (80 instructions).
+- **Not in: the copy of a matrix** (`cMatrix::operator=`, 5 places in 4 functions): too few C++ forms tried. Functions with it stay `INCLUDE_ASM`.
+- `operator*` is not there: no function with it was compiled yet. If one needs it, write it with a copy and `*=`, say so in the report.
+- 0x283aa8 matches only if `sceVu0ApplyMatrix` is called through an inline function with references: `inline void apply(cVec &d, const cMatrix &m, const cVec &s) { sceVu0ApplyMatrix(d.v, m.m, s.v); }`.
+  Called directly, the address of the vector stays in a saved register; in the game it is computed anew for each call. Also there: `i < num` through an inline function with `const int &`: the number is stored to the stack without need.
+
+What follows is the evidence as it was put up for the decision; `asm_vec/` holds the first proposal.
 
 Without these helpers no function that makes, copies, adds or scales a `cVec` can match: 850 of the 5,000 functions of the main program, among them most large ones.
-**Not landed**: `include/vec.h` only declares these members. The full version stands ready in `asm_vec/vu0.h` and `asm_vec/vec.h`; to switch it on, copy both to `include/` (same interface, no source changes).
 
 1. **The game shows it.** The same blocks, never mixed with other instructions, always in the same fixed registers ($vf4, $vf5, $t0), never in a delay slot (main and all modules, `functions` = distinct):
 

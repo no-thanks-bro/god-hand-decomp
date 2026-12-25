@@ -21,6 +21,13 @@ This repository contains no game data. To build it you need your own copy of the
 [docs/building.md](docs/building.md). Until a function is written in C++, the build takes it from your copy, so
 that all 82 files already come out byte for byte.
 
+## Assembly in the source
+
+The compiler has no instructions for arithmetic on the PlayStation 2's vector unit; the game's programmers wrote these few
+operations of the vector class by hand. They are the only assembly in the C++ source, each a small inline function in
+[include/vu0.h](include/vu0.h): `vu0InitVector`, `vu0CopyVector`, `vu0AddVectorXYZ`, `vu0SubVectorXYZ`,
+`vu0ScaleVectorXYZ`, `vu0UnitMatrix`. Everything around them is C++.
+
 ## How it is made
 
 The work is done by AI coding agents (Claude) under human direction. A function only counts as
