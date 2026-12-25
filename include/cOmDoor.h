@@ -7,7 +7,7 @@
 #include "cScrPiece.h"
 #include "vec.h"
 
-class cCollisionUnit;
+class cCollisionScrollBox;
 class cDamageTake;
 
 /* GUESS: the names of the values */
@@ -36,18 +36,18 @@ public:
     void setObjCollision();
     void releaseObjCollision();
 
-    cDamageTake *m_pDamageTake; /* 0x600 */
-    cVec m_Size;                /* 0x610: of the collision */
-    u32 m_DoorFlag;             /* 0x620: eDoorFlag */
-    s8 m_PieceNum;              /* 0x624 */
-    cScrPiece *m_pPiece;        /* 0x628: in the derived class */
-    u16 field_0x62c;            /* 0x62C */
-    s16 field_0x630;            /* 0x630 */
-    int field_0x634;            /* 0x634 */
-    f32 m_CloseAng;             /* 0x638: m_Rot.y before it was opened */
-    u8 field_0x63c[0x4];        /* 0x63C */
-    f32 m_OpenAng;              /* 0x640: m_Rot.y when it is open */
-    cCollisionUnit *m_pObjColl; /* 0x644 */
+    cDamageTake *m_pDamageTake;          /* 0x600 */
+    cVec m_Size;                         /* 0x610: of the collision */
+    u32 m_DoorFlag;                      /* 0x620: eDoorFlag */
+    s8 m_PieceNum;                       /* 0x624 */
+    cScrPiece *m_pPiece;                 /* 0x628: in the derived class */
+    u16 field_0x62c;                     /* 0x62C */
+    s16 field_0x630;                     /* 0x630 */
+    int field_0x634;                     /* 0x634 */
+    f32 m_CloseAng;                      /* 0x638: m_Rot.y before it was opened */
+    u8 field_0x63c[0x4];                 /* 0x63C */
+    f32 m_OpenAng;                       /* 0x640: m_Rot.y when it is open */
+    cCollisionScrollBox *m_pObjColl;     /* 0x644 */
     /* size 0x650 */
 };
 
