@@ -78,6 +78,9 @@ Files and commit messages speak only about God Hand.
 
 - **A global is loaded again after a store to a member** (the plain variable gives one load, or another order): not a plain variable. Pointer: `inline T *&X() { return g_X; }` in its header, used as `X()->`. Number: a member of one object if neighbours are used together, else an inline function that returns a reference. No `volatile`, no FAKE mark for it (`docs/compiler.md`).
 - **Main is compiled with `-g`, the modules are not** (`config/compiler.json`, applied by `tools/cc.py` by itself): the `nop; nop` in front of `div.s` and `sqrt.s` come from it. `--flags` in `try.py` replaces everything: write `-g` there too.
+- **Vector operations and square roots are operators and functions, never assembly of your own**: `include/vec.h` has `a + b`, `a - b`, `+=`, `-=`, `*=` of `cVec` with a vector, `v += s`, `v -= s`, `v *= s` with a number, copy, `=` and `setUnit()` of `cMatrix`; `include/fpu.h` has `fpuSqrt()`. Do not call `vu0...` yourself.
+  Not allowed yet: an inline product of two matrices, `cvt.w.s; cvt.s.w` without moves between them (`process/leads/asm_trunc.md`): park with that reason.
+- **`bool` has one byte** (`-fbyte-bool`): `slti; copy; andi 0xff` is a function or variable of type `bool` (`isInRange` of `range.h`, `isIdInRange` of `objId.h`, `bitTest`, `flagTest`). A pair `slt` / `sltu` in a loop limit: the getter returns `u8`.
 
 You think that the original programmers wrote a piece in assembly? Do not add it; landing refuses it. Leave the `INCLUDE_ASM` line, write the evidence into
 `process/leads/asm_<name>.md` (the instructions, every place in the game with the same block, why C++ cannot give them) and say `MAIN: yes`. Being stuck is no evidence.

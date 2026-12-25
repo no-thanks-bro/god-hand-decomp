@@ -1,10 +1,10 @@
 # State
 
-**Where we are: 7.6% (25 December 2026): mass work; 961 functions in C++.** 6,355 distinct game functions, 2,540,420 bytes
+**Where we are: 9.45% (25 December 2026): mass work; 1,192 functions in C++.** 6,348 distinct game functions, 2,540,208 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Lanes: 1 B4 (enemy manager), 2 S9c, 3 B6 (collision), 4 R8d (rooms), 5 B1b (cGameObj), 6 cEmBase and cEmad, 7 O4c, 8 P2h (sound), 9 effects, 10 P5 (parked drafts again), 11 B2b (cScenario), 12 A5 (review of rare vector operations: main session decides after it). Next: `cEm00` in slices once lane 6 has proven `cEmBase` (`process/leads/enemies.md`), O6c, O5, O7, O8, B3, B5, B7 to B10, minigames, S7c, S3b, S4, S6, S8 to S14.
+1. Lanes: 1 B4b (enemy manager), 2 S9d (areas, mathematics), 3 B6b (collision), 4 R9 (rooms), 5 B1c (cModel, cObj), 6 `cEmad` (first enemy, proves `cEmBase.h`), 7 O4d and O5, 8 P2i (sound), 9 effects, 10 P5b (parked drafts, `rename_func.py`), 11 B2b (cScenario), 12 O6c. Next: `cEm00` in slices once lane 6 reports (`process/leads/enemies.md`), O7, O8, B3, B5, B7 to B10, minigames, Quaternion / cSpline / IK, S7c, S3b, S4, S6, S8 to S14, tools T2.
    At each checkpoint: `python tools/propagate.py --start` once, read its commits.
 2. Then the pilots (phase 1), then mass work.
 
@@ -22,7 +22,7 @@
 - 855 library functions are named; 123 names are only likely (`process/notes/library_names.csv`).
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
-- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` for main, sound and modules, main also with `-g`, its sound code not (that explains the `nop` in front of its divisions); `classFADE` is `-O0` (`docs/compiler.md`).
+- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions -fbyte-bool` for main, sound and modules, main also with `-g`, its sound code not (that explains the `nop` in front of its divisions); `classFADE` is `-O0` (`docs/compiler.md`).
   Globals that the game reads again after a store to a member (**decided** 25 December 2026, `docs/compiler.md`): the compiler stays unchanged, since every place has a natural form that gives the game's code. Pointers: `inline T *&X() { return g_X; }`, used as `X()->`.
   Numbers: members of one object where neighbours are used together, else an inline function that returns a reference. The changed copy would explain the same with plain variables; nothing in the game separates the two.
 
@@ -42,7 +42,7 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed, on the strict terms of `CLAUDE.md` §4; not in use |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the six operations of `include/vu0.h` and `fpuSqrt` of `include/fpu.h` (reviews: `process/leads/asm_vec_review.md`, `asm_sqrt_review.md`). Not allowed yet: the copy of a matrix |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h`, `operator-` of `include/vec.h`, `fpuSqrt` of `include/fpu.h` (reviews: `process/leads/asm_vec_review.md`, `asm_rare_review.md`, `asm_sqrt_review.md`). Not allowed: the inline product of two matrices, the cut number (`asm_trunc.md`) |
 
 ## Progress log (one line per checkpoint)
 
@@ -50,3 +50,4 @@
 - 2026-12-25: 0.327%, 72 functions; vector operations decided (six small helpers, reviewed); first headers of the class chain; near-copies land by themselves.
 - 2026-12-25: 4.0%, 573 functions; `-g` found (main without its sound code), square root decided, compiler stays unchanged; families of objects done by script.
 - 2026-12-25: 7.6%, 961 functions; `bool` has one byte (`-fbyte-bool`, unchanged compiler, 576 places explained); `a - b` of `cVec` in its real form; near-copies tool only at checkpoints.
+- 2026-12-25: 9.45%, 1,192 functions; number added to a vector, product of two vectors and copy of a matrix decided after a review; enemy manager half done.
