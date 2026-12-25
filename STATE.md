@@ -4,7 +4,7 @@
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P1, F9c, F7a, F6c, H1, F10, F4c, P2b, H2b, F6b run in lanes 1 to 10. Next: more rooms after F6c, the other pilots after H1 and H2b.
+1. Phase 0 of `process/queue.md` (foundation): parts F1 to F8, five lanes side by side. F1 to F5 have landed (F5: the tools). P1, F9c, F7a, F6c, H1b, F10, F4c, P2b, H2b, F6b, A1 run in lanes 1 to 11. Next: more rooms after F6c, the other pilots after H1b and H2b.
 2. Then the pilots (phase 1), then mass work.
 
 ## What is known (measured during the set-up)
@@ -39,7 +39,7 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed, on the strict terms of `CLAUDE.md` §4; not in use |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4; none so far |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4; none so far. One case is open: the vector operations of `cVec` (about 850 functions of main; `process/leads/asm_vec.md`), under review in part A1 |
 
 ## Progress log (one line per checkpoint)
 
