@@ -88,6 +88,7 @@ You think that the original programmers wrote a piece in assembly? Do not add it
 - `RESULT: NOT LANDED - ...`: read the reason, fix it, run it again. Conflict: the files
   have git's conflict marks; keep both sides' work, take the marks out, land again.
 - What others need goes to `process/leads/<unit>.md` (one file per source file); a cause that holds everywhere:
+- **A global is loaded again after a store to a member** (the plain variable gives one load, or another order): not a plain variable. Pointer: `inline T *&X() { return g_X; }` in its header, used as `X()->`. Number: a member of one object if neighbours are used together, else an inline function that returns a reference. No `volatile`, no FAKE mark for it (`docs/compiler.md`).
   one entry in the right file of `process/idioms/`, symptom first, three lines at most.
 
 ## When to stop

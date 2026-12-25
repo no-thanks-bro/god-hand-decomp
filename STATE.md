@@ -4,7 +4,7 @@
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. Lanes: 1 P3b, 2 F9d, 3 F7d, 4 F6e, 5 P1b, 6 S2, 7 S1, 8 P2c, 9 F9e, 10 F6f, 11 S3, 12 S7. Next: H2d, S5, S6, S4, R6, P2d, F4d, S8 to S15, more rooms.
+1. Lanes: 1 P3b, 2 F9d, 3 F7d, 4 F6e, 5 P1b, 6 S2b, 7 S1b, 8 P2d, 9 H2d, 10 S5, 11 S3, 12 S7. Next: R7 (the parked rooms, after lanes 4 and 12), S6, S4, R6, P2d, F4d, S8 to S15, more rooms.
    F9d first in importance: the padding in front of divisions keeps several hundred functions from matching.
 2. Then the pilots (phase 1), then mass work.
 
@@ -23,7 +23,8 @@
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
 - Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions` for main, sound and modules; `classFADE` is `-O0` (`docs/compiler.md`).
-  Global pointers that the game reads again after a store: `inline T *&X() { return g_X; }`, used as `X()->`, with the unchanged compiler (9 of 16 samples; a changed copy with plain pointers 8; the other 7 miss with every form). Best supported, not proven: plain numbers show the same (`docs/compiler.md`); F9e makes the decisive test.
+  Globals that the game reads again after a store to a member (**decided** 25 December 2026, `docs/compiler.md`): the compiler stays unchanged, since every place has a natural form that gives the game's code. Pointers: `inline T *&X() { return g_X; }`, used as `X()->`.
+  Numbers: members of one object where neighbours are used together, else an inline function that returns a reference. The changed copy would explain the same with plain variables; nothing in the game separates the two.
 
 - The game uses the C++ library of GCC 2.95 (`std::string`, `std::vector`: sound test menu, 41 rooms); no compiler package has its headers. They are in the public GCC 2.95.3 release (ftp.gnu.org); the download waits for the user's yes.
   If allowed: out of git like the compilers, fetched by `tools/get_compilers.sh`.
