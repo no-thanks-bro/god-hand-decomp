@@ -1,0 +1,21 @@
+#include "include_asm.h"
+
+INCLUDE_ASM(__5cOm57);
+
+INCLUDE_ASM(_$_5cOm57);
+
+INCLUDE_ASM(Initialize__5cOm57);
+
+INCLUDE_ASM(Move__5cOm57);
+
+INCLUDE_ASM(func_001A8B38);
+
+INCLUDE_ASM(func_001A91F0);
+
+INCLUDE_ASM(func_001A9210);
+
+INCLUDE_ASM(setPos__5cOm57RC4cVec);
+
+INCLUDE_ASM(setRot__5cOm57RC4cVec);
+
+INCLUDE_ASM(__tf5cOm57);

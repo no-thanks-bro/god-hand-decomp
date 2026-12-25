@@ -1,0 +1,21 @@
+#include "include_asm.h"
+
+INCLUDE_ASM(__5cOm50);
+
+INCLUDE_ASM(_$_5cOm50);
+
+INCLUDE_ASM(Initialize__5cOm50);
+
+INCLUDE_ASM(Move__5cOm50);
+
+INCLUDE_ASM(func_001A5540);
+
+INCLUDE_ASM(func_001A57A8);
+
+INCLUDE_ASM(func_001A5B08);
+
+INCLUDE_ASM(func_001A5B28);
+
+INCLUDE_ASM(func_001A5D68);
+
+INCLUDE_ASM(__tf5cOm50);

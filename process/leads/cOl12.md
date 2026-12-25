@@ -15,4 +15,5 @@
 - **The pair of `slt` in the inner loop of `Initialize`**: the number of joints comes from a getter that returns `u8` (`cModel::getPartsNum()`): `j < PartsGroup[i][0] + PartsGroup[i][1] && j < getPartsNum()`.
   With the member itself, or a getter that returns `int`, the compiler copies the test in front of the loop or uses its result again for the range check of `getParts`.
   The same form gives `cOl12` and `cOl13`.
-- Not begun: `cOm11`, `cOm46`, `cOm47`.
+- `cOm11` (four posts), `cOm46`, `cOm47` (no blow of the falling board) are complete. In `R0_break` the posts that still stand are not taken from the table: the first joints of the pieces of the board are, `PartsGroup[GROUP_BOARD_PIECES][0] + i`.
+- `cOm47::breakGroup`: the end of the loop is a `bool` function of two `int` values (`isInGroup`), so `group * 2` is kept over the loop; with `getGroupEnd(const int &)` it is made again.

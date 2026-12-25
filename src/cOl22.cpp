@@ -1,0 +1,27 @@
+#include "include_asm.h"
+
+INCLUDE_ASM(__5cOl22);
+
+INCLUDE_ASM(_$_5cOl22);
+
+INCLUDE_ASM(Initialize__5cOl22);
+
+INCLUDE_ASM(Move__5cOl22);
+
+INCLUDE_ASM(func_0017E2F0);
+
+INCLUDE_ASM(func_0017E2F8);
+
+INCLUDE_ASM(func_0017E4C8);
+
+INCLUDE_ASM(func_0017E658);
+
+INCLUDE_ASM(setOpen__5cOl22);
+
+INCLUDE_ASM(setOpenFix__5cOl22);
+
+INCLUDE_ASM(setCloseFix__5cOl22);
+
+INCLUDE_ASM(isOpen__5cOl22);
+
+INCLUDE_ASM(__tf5cOl22);

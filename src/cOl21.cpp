@@ -1,0 +1,25 @@
+#include "include_asm.h"
+
+INCLUDE_ASM(__5cOl21);
+
+INCLUDE_ASM(_$_5cOl21);
+
+INCLUDE_ASM(Initialize__5cOl21);
+
+INCLUDE_ASM(Move__5cOl21);
+
+INCLUDE_ASM(func_0017D798);
+
+INCLUDE_ASM(func_0017DB40);
+
+INCLUDE_ASM(initMove__5cOl21RC4cVecT1f);
+
+INCLUDE_ASM(func_0017DCB8);
+
+INCLUDE_ASM(func_0017DF88);
+
+INCLUDE_ASM(setCollisionActive__5cOl21bf);
+
+INCLUDE_ASM(func_0017E058);
+
+INCLUDE_ASM(__tf5cOl21);

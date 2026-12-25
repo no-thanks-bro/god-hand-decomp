@@ -1,0 +1,8 @@
+image,addr,name,from
+main,0x1a1690,R0_wait__5cOm46,ours
+main,0x1a1768,R0_damage__5cOm46,ours
+main,0x1a17c8,R0_break__5cOm46,ours
+main,0x1a20a8,R0_die__5cOm46,ours
+main,0x1a20c8,startPiece__5cOm46iRC4cVecT2i,ours
+main,0x1a2350,breakPost__5cOm46Ui,ours
+main,0x1a23c0,breakGroup__5cOm46Uii,ours

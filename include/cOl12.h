@@ -26,7 +26,7 @@ public:
 
     /* the steps of R0_BREAK, in m_Rno1 */
     enum {
-        BREAK_POST = 0,  /* a post breaks; the last one lets the board fall */
+        BREAK_POST = 0,  /* a post breaks, the board falls */
         BREAK_FALL = 1,
         BREAK_BOARD = 2, /* the board breaks */
         BREAK_STAY = 3,  /* the pieces fly */
