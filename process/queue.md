@@ -4,8 +4,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
-**Part F9g: (lane 2) the 101 `sqrt.s` without a check, and what `-g` brings.** `process/leads/compiler.md`. The compiler puts a test for a negative number behind its own `sqrtf`; 54 of 155 places have it, 101 do not. Which functions, files and classes have which kind; is there a file with both? Natural explanations first: another function (`sqrt`, `fsqrt`, a builtin, a cast), an option for some files
-(`-ffast-math` and its other traces: then a whole file shows them), the test removed because the compiler knows the argument (`x * x`), a macro or inline function of a public header of the compiler or the SDK. Only if all that fails: the evidence for a helper in `process/leads/asm_sqrt.md`, not landed. Then `capVu0Acos`, 0x1efd70, 0x2b3190, 0x2ba878 as samples, and a list of all parked functions that gain by `-g`.
+**Part A2: (lane 2) try to refute the assembly for the square root.** `process/leads/asm_sqrt.md`, `CLAUDE.md` 4. Result: `process/leads/asm_sqrt_review.md`; nothing of it lands in `include/`. Then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done).
 
 **Part F9f: missed samples** (open, low). (b) The seven samples of `docs/compiler.md` that match with no form: the real cause of each, at most 8 forms per function. (c) `Light_curent_set2`, `Del_LightData` (0xFF in two registers) with the unchanged compiler. (d) A natural source for the copy of a matrix (`cMatrix::operator=`, 5 places in 4 functions) or proof that there is none.
 
