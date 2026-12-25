@@ -32,7 +32,7 @@ def report(source, name, flags):
         with open(os.path.join(d, 'x.i'), 'wb') as f:
             f.write(text.stdout)
         r = subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
-                           ['-G0', '-g', '-fno-exceptions', '-ds', '-dL', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'],
+                           ['-G0', '-g', '-fno-exceptions', '-fbyte-bool', '-ds', '-dL', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'],
                            cwd=d, capture_output=True)
         if r.returncode:
             return 'does not compile'

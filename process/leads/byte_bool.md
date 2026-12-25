@@ -1,7 +1,7 @@
 # `-fbyte-bool`: `bool` has one byte in the game
 
-An option of the compiler build itself (its help: "byte sized bool type"); without it `bool` has four bytes. No changed compiler is needed. The switch is ready in
-`process/parked/compiler/byte_bool.patch`: `git apply` it, check, land with `ALLOW_PROTECTED=1` (`config/compiler.json` is protected, so the main session decides).
+An option of the compiler build itself (its help: "byte sized bool type"); without it `bool` has four bytes. No changed compiler is needed.
+**Live since 25 December 2026** for all C++ files (`config/compiler.json`).
 
 - **Symptom**: `r = 0; slti v0,x,LO; bnez; slti v0,x,HI; r = v0; andi v0,r,0xff`: 576 places in main and the rooms (three instructions `slti`, copy, `andi` close together; counted by a script).
 - **Why**: `a && b` as the value of a `bool` function sets its result to 0, tests, sets it to 1. With one byte the result is a byte register that is set in two blocks. The copy stays because `slt` has no form that writes a byte,
@@ -12,4 +12,4 @@ An option of the compiler build itself (its help: "byte sized bool type"); witho
 - **Against it**: nothing found. All functions finished on 25 December 2026 were compiled with both: one differed, `stickValue` in `pad.cpp`; with `int isOut` it matches with both.
 - The limits must be parameters: with constants in the test itself the compiler makes one subtraction and one `sltiu` of it. Object numbers go by value (`isIdInRange`, `objId.h`: no store to the stack), `getParts` by reference (`range.h`).
 - `em->checkDeadFlag() != true` gives `xori v0,1; movn`; `!em->checkDeadFlag()` gives `movz` or a branch (r6xx has the branch).
-- After the switch: members that are `u8` and hold only 0 or 1 can be `bool`; drafts with `u8` results, casts or `? 1 : 0` around a test are worth another look (`tools/retry_parked.py`). `lreg.py`, `gcse.py`, `loops.py` have the options written in; the patch does not change them.
+- After the switch: members that are `u8` and hold only 0 or 1 can be `bool`; drafts with `u8` results, casts or `? 1 : 0` around a test are worth another look (`tools/retry_parked.py`).

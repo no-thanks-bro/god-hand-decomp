@@ -1,5 +1,8 @@
 #include <new>
+#include <stl_algobase.h>
 
+#include "cEmBase.h"
+#include "cEmManage.h"
 #include "cEmWrap.h"
 #include "cObj.h"
 #include "cPlBase.h"
@@ -8,7 +11,6 @@
 #include "cSceAtManager.h"
 #include "cScrArray.h"
 #include "cSnd.h"
-#include "include_asm.h"
 #include "rnd.h"
 #include "types.h"
 #include "vec.h"
@@ -100,7 +102,17 @@ void cR402::checkEmSetG0() {
     Sce()->exit();
 }
 
-INCLUDE_ASM(chekcEmNum__5cR402);
+int cR402::chekcEmNum() {
+    int num = 0;
+
+    for (EM_NODE *p = g_EmManage.m_pEmTop; p; p = p->m_pNext) {
+        cEmBase *em = p->m_pEm;
+        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+            num++;
+        }
+    }
+    return num;
+}
 
 void cR402::ctrlEmSet() {
     Sce()->sleep(1);

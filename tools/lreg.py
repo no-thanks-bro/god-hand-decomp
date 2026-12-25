@@ -37,7 +37,7 @@ def main(src, func, flags='-O2'):
         with open(os.path.join(d, 'x.i'), 'wb') as f:
             f.write(text)
         subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
-                       ['-G0', '-g', '-fno-exceptions', '-dl', '-dg', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'], cwd=d)
+                       ['-G0', '-g', '-fno-exceptions', '-fbyte-bool', '-dl', '-dg', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'], cwd=d)
         low, glob = part(os.path.join(d, 'x.i.lreg'), func), part(os.path.join(d, 'x.i.greg'), func)
     got = {int(a): int(b) for a, b in re.findall(r'(\d+) in (\d+)', glob[glob.index('Register dispositions'):])}
     rows = []

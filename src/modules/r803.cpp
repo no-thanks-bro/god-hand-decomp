@@ -2,6 +2,8 @@
 
 #include "bit.h"
 #include "cCockpit.h"
+#include "cEmBase.h"
+#include "cEmManage.h"
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cPlBase.h"
@@ -10,7 +12,6 @@
 #include "cScenario.h"
 #include "cSceAtManager.h"
 #include "cSnd.h"
-#include "include_asm.h"
 #include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
 #include "types.h"
@@ -111,4 +112,14 @@ void cR803::checkBattle() {
     Sce()->exit();
 }
 
-INCLUDE_ASM(getEmNum__5cR803);
+int cR803::getEmNum() {
+    int num = 0;
+
+    for (EM_NODE *p = g_EmManage.m_pEmTop; p; p = p->m_pNext) {
+        cEmBase *em = p->m_pEm;
+        if (em && isIdInRange(em->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(em->m_Id, OBJ_ID_DEVIL, OBJ_ID_OM) && em->checkDeadFlag() != true) {
+            num++;
+        }
+    }
+    return num;
+}
