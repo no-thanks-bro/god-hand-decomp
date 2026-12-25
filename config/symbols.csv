@@ -33,12 +33,16 @@ main,0x133ba0,_$_18cCollisionSolidBox,types
 main,0x1342b8,__tf21cCollisionSolidSphere,types
 main,0x134330,__tf22cCollisionSolidCapsule,types
 main,0x1343a8,__tf18cCollisionSolidBox,types
+main,0x138bb8,calc__7cCamera,ours
+main,0x139060,calc__10cMotCamera,ours
 main,0x139090,reset__10cMotCamera,types
 main,0x139820,__tf10cMotCamera,types
 main,0x139878,_$_10cMotCamera,types
 main,0x1398d0,__12cPartsCamera,types
 main,0x139910,reset__12cPartsCamera,types
+main,0x1399a0,calc__12cPartsCamera,ours
 main,0x139b78,__tf12cPartsCamera,types
+main,0x139c88,calc__9cPlCamera,ours
 main,0x13bbd8,__tf9cPlCamera,types
 main,0x13bc28,systemInit__14cCockActButton,ours
 main,0x13bcc0,roomInit__14cCockActButton,types

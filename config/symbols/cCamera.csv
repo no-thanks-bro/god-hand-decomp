@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x138210,init__7cCamera,ours
+main,0x138558,moveVib__7cCamera,ours
+main,0x138648,updateView__7cCamera,ours

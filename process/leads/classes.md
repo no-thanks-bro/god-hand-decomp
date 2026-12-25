@@ -21,3 +21,10 @@
   `cCollision...` (H2b): two `getSize()` call `operator+` where the game has none at that place; the type function of `cCollisionManager` wants a base `cManager<...>`;
   the destructors stand behind the type functions. Three inline constructors and the table of `cCollisionShape` are not in the game: perhaps removed by the linker, but no source file shows that yet
   (`taken_out()` of `check_headers.py` needs one).
+- Part H2c: `cCollisionUnit.h` (state: `cCollisionUnit.md`), `cCockBase.h`, `cCamera.h` stand. Open: `cCollisionScroll`, `cCollisionSolidManage`, the allocators in `classflow.py`.
+  `cCockBase`: no base class (`__rtti_user`), a `cIDBase` as its first member: the derived classes call `m_ID.initialize()`, `getIDWork()`, `trans()`. 0x90 bytes. The 19 derived classes and `cCockMiddleBoss.h` can now be written as derived ones.
+  0x78 is set by `cCockSkipIcon::move` when nobody asked for the icon in this frame (hidden?), nobody was found who reads it. 0x68 and 0x6C: the type is a guess (only cleared).
+  `cCamera`: no virtual destructor, the first one is in `cMotCamera`. Offsets proven by the constructor, the vibration ones by the matching `moveVib`. Read, not compared: `m_Target`, `m_Pos`, `m_Up` (arguments of 0x30a8c8 in `updateView`),
+  `m_ProjMtx`, `m_ViewMtx`, `m_ScreenMtx` (`update`), the return type `cVec` of `calcRotation` and `getScreenPos`. 0x27A to 0x340 are used by `cMotCamera` (0x1390b8, 0x139180). `setMode`: no value of `eMode` is known.
+  Open in the camera: `reset`, `getScreenPos`, `updateView`, the constructor wait for `cVec` and `cMatrix` (part A1). The unit `cCamera` starts at 0x135348 with functions of other classes (`SphereTriangle`, `cAreaCamManager`): probably several files.
+  `CamWork()` is the form of `docs/compiler.md`, not tried on a function that uses `pCamWork` yet.
