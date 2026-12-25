@@ -1,0 +1,10 @@
+image,addr,name,from
+main,0x2d36e8,__12cMoviePlayer,ours
+main,0x2d3710,Release__12cMoviePlayer,ours
+main,0x2d3750,Move__12cMoviePlayer,ours
+main,0x2d3ba8,Start__12cMoviePlayerPC9MOVIE_SET,ours
+main,0x2d3c78,Setup__12cMoviePlayerPC9MOVIE_SET,ours
+main,0x2d40f8,Free__12cMoviePlayer,ours
+main,0x2d4210,GetStat__12cMoviePlayer,ours
+main,0x2d42e0,Stop__12cMoviePlayer,ours
+main,0x2d42f8,PauseOff__12cMoviePlayer,ours
