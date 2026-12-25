@@ -460,7 +460,7 @@ def source_of(f, ref, given):
     if d:
         src = d['src'] if os.path.exists(os.path.join(ROOT, d['src'])) else None
         return src, d['name'], d['text']
-    sys.exit('sisters.py: the source of %s was not found (--src FILE)' % f.ref)
+    raise LookupError('the source of %s was not found (--src FILE)' % f.ref)
 
 
 def header_of(cls):
@@ -634,8 +634,8 @@ def main(argv):
     if not todo:
         print('%s has no near-copy that is not finished' % f.ref)
         return 0
-    src, name, text = source_of(f, ref, a.src)
     try:
+        src, name, text = source_of(f, ref, a.src)
         best = nearly(f, src, name, text, todo, a.j)
     except LookupError as e:
         sys.exit('sisters.py: %s' % e)

@@ -1,5 +1,15 @@
-# tools/propagate.py (part F7a d): not written yet, what is settled
+# tools/propagate.py: near-copies without an agent
 
+- How it works and what it never does: the head of the file. Tests: `tools/test_propagate.py`. Log: `python tools/propagate.py --status`; the full list of
+  what is held, with reasons: `.lanes/propagate/tools/dk.sh cat build/propagate.json`.
+- **For `land.sh` (its owner decides)**: as the last step before the line `RESULT:`, only when the lane is not `propagate`:
+  `python "$MAIN/tools/propagate.py" --start`. It returns at once; a second run ends at the lock, and the running one looks at its end whether main has moved.
+- It runs from the main folder, with the Python of the PC (standard library only); the part `--inside` runs in the container of `.lanes/propagate`.
+- Held are above all functions without a name and classes without a header. Each new header or name in `config/symbols/` frees some; nothing has to be told to the tool.
+- A file whose last INCLUDE_ASM line it replaces gets `INCLUDE_DATA`: taking that out (data, inline functions) stays work for an agent.
+- It makes the source file of a unit that has none yet. An agent who starts on such a unit syncs the lane first and goes on in that file.
+- A copy with the text of an unrelated class is only taken if no constant, type or new member of that class is in it. Comments are dropped then, except `FAKE` and `GUESS`.
+- Open: a pattern that is an inline function in a header; static functions without a name.
 - `tools/sisters.py` has the part that writes and compares: `locate(x)`, `nearly(f, src, name, text, todo)` -> {ref: (score, match, result, text, error[, {header: new text}])}.
   An error that begins with `held` = its class or a name is not known: nothing is invented there. `--write` changes only files in `src/` that have the INCLUDE_ASM line.
 - Not solved by `--write`: the `#include`s of the file that gets the copy; a unit that has no file yet (`newunit.py`); the last INCLUDE_ASM line of a file (then `INCLUDE_DATA`);

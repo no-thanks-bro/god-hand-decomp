@@ -33,6 +33,18 @@ def info(unit):
     return modsplit.Unit(table[unit[8:]]['modules'][0], unit[8:]).info if unit[8:] in table else None
 
 
+def first_text(unit, x):
+    """The text of a new source file: an INCLUDE_ASM line for each ordinary function. x: from info()."""
+    given = x.get('names', {})
+    w = ['#include "%s.h"' % os.path.basename(unit)] if os.path.exists(os.path.join(im.ROOT, 'include', os.path.basename(unit) + '.h')) else []
+    w += ['#include "include_asm.h"', '']
+    for f in x['functions']:
+        w += ['INCLUDE_ASM(%s);' % given.get(f[0], f[0]), '']
+    if not x['functions']:
+        w += ['INCLUDE_DATA', '']
+    return '\n'.join(w[:-1]) + '\n'
+
+
 def main(a):
     if not a or a[0] in ('-h', '--help'):
         print(__doc__)
@@ -43,16 +55,9 @@ def main(a):
         if not x or any(os.path.exists(p[:-4] + e) for e in ('.cpp', '.c')):
             print('%s: %s' % (u, 'the source exists' if x else 'no such unit in config/units.csv or config/module_units.csv'))
             return 1
-        given = x.get('names', {})
-        w = ['#include "%s.h"' % os.path.basename(u)] if os.path.exists(os.path.join(im.ROOT, 'include', os.path.basename(u) + '.h')) else []
-        w += ['#include "include_asm.h"', '']
-        for f in x['functions']:
-            w += ['INCLUDE_ASM(%s);' % given.get(f[0], f[0]), '']
-        if not x['functions']:
-            w += ['INCLUDE_DATA', '']
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, 'w', encoding='utf-8', newline='\n') as f:
-            f.write('\n'.join(w[:-1]) + '\n')
+            f.write(first_text(u, x))
         print('src/%s.cpp: %d functions' % (u, len(x['functions'])))
         if x['inline']:
             print('%d inline functions belong to it: %s' % (len(x['inline']), ' '.join(f[0] for f in x['inline'])))
