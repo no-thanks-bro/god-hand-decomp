@@ -5,3 +5,5 @@ main,0x156ac0,GetDistPointToLine__FRC4cVecN20,ours
 main,0x156be8,getFootOnLine__FRC4cVecN30,ours
 main,0x156d70,MtxInterpolate__FR7cMatrixRC7cMatrixT1f,ours
 main,0x1573c8,isInsideQuad__FRC4cVecN40,ours
+main,0x1574f0,__static_initialization_and_destruction_0$motion_math,static
+main,0x157540,_GLOBAL_$I$src_motion_math.cpp,static

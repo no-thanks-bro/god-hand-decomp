@@ -2,6 +2,15 @@
 #include "libvu0.h"
 #include "motion_math.h"
 
+static f32 UnitTable[4][4] = {
+    { 1.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 1.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f }
+};
+
+static const cMatrix UnitMatrix(UnitTable); /* not used */
+
 u16 F32toF16(f32 x) {
     u32 bits = *(u32 *)&x;
     u32 value = bits & 0x7FFFFFFF;
@@ -143,7 +152,3 @@ int isInsideQuad(const cVec &pos, const cVec &a, const cVec &b, const cVec &c, c
 }
 
 INCLUDE_ASM(RoundFloat__Fff);
-
-INCLUDE_ASM(func_001574F0);
-
-INCLUDE_ASM(func_00157540);

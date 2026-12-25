@@ -21,7 +21,7 @@ Mixed, compiler and vector code in one function, not tried: `MtxInverse` (its te
 - `VecCopy`, `VecSet`, `VecAdd`, `VecSub`, `VecMul` (0x1506f0 to 0x1507f7) stand in `texture`; they are declared in `vec.h`.
 - `cBoundingBox` is a center and half of the size, set from the lower and upper corner.
 - A quotient inside of an inline function has `nop; nop` in front of the first `div.s` only if it is put into a local there.
-- `motion_math` is written but for: `LengthPositionToGivenLine`, `MtxInterpolate` (parked, near), `RoundFloat` (`asm_trunc.md`), func_001574F0 (copies a constant matrix of 0x3bd8d0 into a global one: waits for the copy of a matrix) and its caller func_00157540 (the static constructor).
+- `motion_math` is written but for: `LengthPositionToGivenLine`, `MtxInterpolate` (parked, near), `RoundFloat` (`asm_trunc.md`).
   By hand as a whole, they stay INCLUDE_ASM: func_00156508 (`add` instead of `addu`), func_00156550 (four numbers at once, `psllw`, `pand`, `por`); both unpack numbers of 16 bits like `F16toF32`.
 - `isInsideQuad` returns `int`: with `bool`, `cArea::hitCheckQuad` falls from a match to 96%.
 - `a.magnitude()` on a local is expanded in place and is not the same as `capVu0Length(a)`: `GetDistCalcPointSegment` matches only with the first.

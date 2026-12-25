@@ -27,6 +27,8 @@ public:
     u64 m_Unknown40; /* 0x40 flag 0x80 */
 };
 
+void Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *info, eOtType otType, u32 otNo);
+
 /* GUESS: the name. A rectangle of one colour, turned by angle; places and sizes in 1/16 of a pixel. */
 void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const GP_INFO *info, eOtType otType, u32 otNo, u32 corner);
 

@@ -154,6 +154,7 @@ public:
     f32 m[4][4];
 
     cMatrix() {}
+    explicit cMatrix(const Row *o) { vu0CopyMatrix(m, o); }
     cMatrix(const cMatrix &o) { vu0CopyMatrix(m, o.m); }
 
     void setUnit() { vu0UnitMatrix(m); }

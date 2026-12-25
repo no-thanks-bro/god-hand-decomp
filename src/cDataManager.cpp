@@ -6,8 +6,6 @@
 #include "Sys.h"
 #include "include_asm.h"
 
-extern "C" int func_003078E0(eObjId id); /* -1 for an object without a file of its own */
-void FileNameFromObjId(char *name, eObjId id);
 
 static cDataHolder DataHolder[80];
 cDataManager g_DataManager(DataHolder, 80);
@@ -353,7 +351,7 @@ void cDataHolder::clear() {
 
 void cDataHolder::set(eObjId id, void *pData) {
     m_RefNum = 1;
-    m_FileNo = func_003078E0(id);
+    m_FileNo = FileNoFromObjId(id);
     m_pData = pData;
     m_Id = id;
     m_State = STATE_LOADED;

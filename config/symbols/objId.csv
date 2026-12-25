@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x3078e0,FileNoFromObjId__F6eObjId,ours
+main,0x3079c8,__static_initialization_and_destruction_0$objId,static
+main,0x307a40,_GLOBAL_$I$src_objId.cpp,static
