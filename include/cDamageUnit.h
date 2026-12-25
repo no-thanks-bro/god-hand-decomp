@@ -104,7 +104,6 @@ public:
 class cDamageGive : public cDamageUnit {
 public:
     cDamageGive();
-    virtual ~cDamageGive() {}
     virtual cDamageColl *getFreeColl() {
         for (u32 i = 0; i < GIVE_COLL_NUM; i++) {
             if (!g_DamageGiveColl[i].m_IsUsed) {
@@ -126,7 +125,6 @@ public:
 class cDamageTake : public cDamageUnit {
 public:
     cDamageTake();
-    virtual ~cDamageTake() {}
     virtual cDamageColl *getFreeColl() {
         for (u32 i = 0; i < TAKE_COLL_NUM; i++) {
             if (!g_DamageTakeColl[i].m_IsUsed) {

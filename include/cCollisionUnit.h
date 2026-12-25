@@ -14,6 +14,12 @@
 
 f32 capVu0LengthSq(const f32 *v);
 
+inline cVec operator*(const cMatrix &m, const cVec &v) {
+    cVec r = v;
+    sceVu0ApplyMatrix(r, m, r);
+    return r;
+}
+
 /* a giver and a taker for each DMG_KIND */
 enum eCollisionLayer {
     COLLISION_LAYER_NONE,
@@ -80,7 +86,6 @@ public:
 class cCollisionShapeSphere : public cCollisionShape {
 public:
     cCollisionShapeSphere(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) { m_Type = TYPE_SPHERE; }
-    virtual ~cCollisionShapeSphere() {}
     virtual f32 getRadius() { return m_Radius; }
     virtual void setRadius(f32 radius) {
         m_Radius = radius;
@@ -97,7 +102,6 @@ class cCollisionShapeCapsule : public cCollisionShape {
 public:
     /* GUESS: made nowhere; its m_Type is not known */
     cCollisionShapeCapsule(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) {}
-    virtual ~cCollisionShapeCapsule() {}
     virtual f32 getRadius() { return m_Radius; }
     virtual void setRadius(f32 radius) {
         m_Radius = radius;
@@ -124,7 +128,6 @@ public:
 class cCollisionShapeCylinder : public cCollisionShape {
 public:
     cCollisionShapeCylinder(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) { m_Type = TYPE_CYLINDER; }
-    virtual ~cCollisionShapeCylinder() {}
     virtual f32 getRadius() { return m_Radius; }
     virtual void setRadius(f32 radius) {
         m_Radius = radius;
@@ -146,7 +149,6 @@ class cCollisionShapeLine : public cCollisionShape {
 public:
     /* GUESS: made nowhere; its m_Type is not known */
     cCollisionShapeLine(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) {}
-    virtual ~cCollisionShapeLine() {}
     virtual void updateBoundRadius() { m_BoundRadius = sqrtf(capVu0LengthSq(m_Line)); }
 
     cVec m_Line; /* 0x110 */
@@ -157,7 +159,6 @@ class cCollisionShapePoint : public cCollisionShape {
 public:
     /* GUESS: made nowhere; its m_Type is not known */
     cCollisionShapePoint(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) {}
-    virtual ~cCollisionShapePoint() {}
     virtual void updateBoundRadius() { m_BoundRadius = 0.0f; }
     /* size 0x110 */
 };
@@ -170,7 +171,6 @@ public:
 
     /* GUESS: made nowhere; its m_Type is not known */
     cCollisionShapeBox(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) {}
-    virtual ~cCollisionShapeBox() {}
     virtual void updateBoundRadius() {
         f32 max = 0.0f;
         for (u32 i = 0; i < CORNER_NUM; i++) {
@@ -190,7 +190,6 @@ public:
 class cCollisionShapeRectbox : public cCollisionShape {
 public:
     cCollisionShapeRectbox(const cMatrix &mtx, const cVec &pos, const cVec &rot) : cCollisionShape(mtx, pos, rot) { m_Type = TYPE_RECTBOX; }
-    virtual ~cCollisionShapeRectbox() {}
     virtual cVec getSize() { return m_Size; }
     virtual void setSize(const cVec &size) {
         m_Size = size;
@@ -211,9 +210,7 @@ public:
     virtual const cVec &getCenter() { return m_Center; }
     virtual void updateCenter() {
         cVec center(0.0f, getSize().y * 0.5f, 0.0f);
-        cVec world = center;
-        sceVu0ApplyMatrix(world, *m_pWorldMtx, world);
-        m_Center = world;
+        m_Center = *m_pWorldMtx * center;
     }
 
     cVec m_Size;   /* 0x110 */
@@ -255,7 +252,6 @@ public:
     };
 
     cCollisionUnit();
-    virtual ~cCollisionUnit() {}
 
     void setLayer(eCollisionLayer layer);
     void update();

@@ -64,6 +64,7 @@ All tools run as `tools/dk.sh python3 tools/X.py`; each explains itself at the t
 - Sure: names, parameters, `const`, bases, what is virtual. Not sure: return types, whether a constructor or destructor was written.
 - Members in order with their offset: `u16 m_Parent; /* 0x88 */`, unknown stretches `u8 field_0x0c[0x58]; /* 0x0C */`, one per line. Real names when the use is read; `members.py CLASS.OLD`, `--rename CLASS.OLD=NEW`.
 - After a change: `check_headers.py NAME` (sizes, places, virtual tables, inline functions). A shared header is landed at once.
+  `NOT COMPARED`: the compiler wrote no virtual table of that class, so nothing is known about its functions. `X::~X() stands behind X type_info function, in the game before it`: the destructor of `X` is not written in the source, take the line away.
 
 ## C++ to look for before anything clever
 

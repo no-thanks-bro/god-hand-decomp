@@ -87,4 +87,4 @@ r04e, r400, r023, r202, r401, r704 match complete with stand-ins; r801 lacks one
 - `cOmBase` + 0x5b8 is an `int` with flags (0x40 is cleared for a scene in r400); `objbaseArray.SearchOM("FxDrm0")` with the inline loop of r6xx.
 - `cMovie`: `int Start(int, bool)`, `GetStatus(u32)`, `Stop(u32)`, object `Movie`. `g_HeatSys`: first member `f32`, `SetHeatGage(f32)`. `g_DataManager.loadWait(eObjId, cHeap &, bool)` with `RoomHeap`; `g_CollScr.SetLayerCollEnable(u8, bool)`;
   `g_CasinoWork`: flags at 0; `CoreSave.addGodItem(u8)`, `addKillEmNum()`, `translateSaveItem(u16, u16, const cMatrix &)`; `ZeroMat`.
-- `config/functions.csv` cuts `R043Init` at 0x1b4 (20 + 48 bytes): it is one function to 0x1e4, and the draft of it cannot be compared before this is corrected.
+- `R043Init` is one function to 0x1e4 in `config/functions.csv` now (also the `Init` of r402, r405, r407, r409, r503): the draft of it can be compared.

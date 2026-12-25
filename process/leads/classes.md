@@ -16,7 +16,13 @@
 - Part H2: `cNode.h`, `espWork.h`, `espSys.h`, `espEmitter.h`, `espStrip.h` are written, `cSubScrBase.h` came with its source file. They include `types.h` and `vec.h`. Open: `cCockBase`, `cUnit`, `cManager<...>`,
   `cCollision...`, `cDamageUnit`, `cCamera`, `cHeap`, the rest of `classes.py --top`. `cIDBase.h`, `cDvd.h`, `cIDManager.h`, `Sys.h`, `cSubScr.h` are small beginnings: extend them, no second version.
 - Part H2b: `cManager.h` (with `cUnit`), `cCollisionUnit.h`, `cDamageUnit.h` are written (`cCollisionUnit.md`). Open: `cCockBase`, `cCamera`, `cCollisionScroll`, `cCollisionSolidManage`, the rest of `classes.py --top`, `classflow.py` (allocators). `cHeap` belongs to lane 1.
-- `check_headers.py` on the main of 50e296d has 13 contradictions. None has been looked into; for the owners of the headers, with a guess where there is one:
+- Part H2d: `check_headers.py` compares every class with virtual functions or says `NOT COMPARED`. What it still names, for the owners of the headers:
+  `cGameObj::initHp`, `cGameObj::setPosAng`, `cPlBase::setHp`: the compiler writes a copy of every inline function of these classes, the game has none known: either a nameless function in the game is it, or they are no members.
+  `cDvd`: `config/classes.csv` says 0x88 as proven, the class of the matched file has 0x1114: the entry in `classes.csv` is wrong (`classflow.py`).
+  `cOmItem`: entry 8 of its table is `Initialize` of its own, not of `cOmBase`; its destructor calls `cDamageManage::ReleaseDamageGive`. `cMc` and `classPAD_WORK` are smaller than the game uses them.
+  Not begun: `classflow.py` (allocators, `cOl00` 0x860), `cCollisionScroll`, `cCollisionSolidManage`, `espBase`, the operators at 0x30f550.
+- Six rooms had their `Init` function cut in two (r043, r402, r405, r407, r409, r503): `image.py` took bytes of the relocation table for the address of a function. Corrected, with the function 0x293120 of `cEmManage` (12 bytes, was cut in the slot of its `jr`).
+- `check_headers.py` on the main of 50e296d had 13 contradictions. None has been looked into; for the owners of the headers, with a guess where there is one:
   `cCockMiddleBoss` (F6c): 0x390 bytes, the game uses it up to 0x73C: members are missing.
   `cCollision...` (H2b): two `getSize()` call `operator+` where the game has none at that place; the type function of `cCollisionManager` wants a base `cManager<...>`;
   the destructors stand behind the type functions. Three inline constructors and the table of `cCollisionShape` are not in the game: perhaps removed by the linker, but no source file shows that yet

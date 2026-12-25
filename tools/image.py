@@ -281,8 +281,7 @@ class Image:
         assert w[0] == 0x32524E53 and w[11] == len(d), self.name
         self._syms(w[3], w[4], 0)
         self.header = {'relocs': (w[1], w[2]), 'symbols': (w[3], w[4]), 'elf_name': self.cstring(w[5]),
-                       'ctors': w[6], 'dtors': w[7], 'prologue': self.word(w[8] + 4), 'epilogue': self.word(w[8] + 8),
-                       'local_relocs': w[13]}
+                       'ctors': w[6], 'dtors': w[7], 'local_relocs': w[13]}        # w[8] is the same place as w[13]
         raw = {}
         for i in range(w[2]):
             off, info, add = struct.unpack_from('<3I', d, w[1] + 12 * i)
@@ -610,9 +609,6 @@ class Image:
             # every forward j is a tail call too: GCC uses b inside a function (the vector library does not: _inner_j)
             if r[0] == 2 and isinstance(r[1], int) and lo <= r[1] < hi and (self.word(a) >> 26 == 3 or r[1] > a and not self._inner_j(r[1])):
                 how.setdefault(r[1], 'jal')
-        if not main:
-            how.setdefault(self.header['prologue'], 'ptr')
-            how.setdefault(self.header['epilogue'], 'ptr')
         for round_ in range(2):
             starts = sorted(how)
             funcs, crossing, ends = {}, [], {}
@@ -663,11 +659,11 @@ class Image:
                             t not in funcs:
                         k = bisect.bisect_right(fa, t) - 1
                         s0 = fa[k]
-                        # only where the code before it is finished: a jump and its delay slot, then padding
+                        # only where the code before it is finished: a jump and its delay slot (not that slot itself), then padding
                         p = t - 4
                         while p > s0 and self.word(p) == 0:
                             p -= 4
-                        if (self.word(p) == JR_RA or self.word(p - 4) == JR_RA) and self.word(t) and \
+                        if (self.word(p) == JR_RA and p < t - 4 or self.word(p - 4) == JR_RA) and self.word(t) and \
                                 (r[0] == 0 or t == s0 or self.section(x) != '.text'):
                             how[t] = 'ptr'
                             added += 1

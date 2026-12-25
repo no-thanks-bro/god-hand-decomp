@@ -78,6 +78,10 @@ def main():
     check("register written before its use", slot([ADDIU, LOAD, 0]), None)
     check("register lost in a call", slot([call, 0, LOAD]), None)
     check("used in the slot of a call", slot([call, LOAD, 0]), 0x450010)
+    # where functions begin and end, in the game
+    main_, r043 = image.load("main"), image.load("r043")
+    check("a call in the middle of a function does not end it", (r043.func("R043Init__Fv").size, r043.func(0x1B4)), (0x44, None))
+    check("no function begins in the slot of a jr", (main_.func(0x293120).size, main_.func(0x293128)), (12, None))
     check("use behind a jump", slot([0x10000004, 0, LOAD]), None)
     check("use only in the slot of a likely branch", slot([0x50400004, LOAD, 0]), None)
     check("use behind a likely branch", slot([0x50400004, 0, LOAD]), 0x450010)
