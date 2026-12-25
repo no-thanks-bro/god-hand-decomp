@@ -5,12 +5,10 @@
 #include "cBoundingBox.h"
 #include "cHeap.h"
 #include "cParts.h"
+#include "range.h"
 #include "vec.h"
 
 struct SCR_HEADER;
-
-/* GUESS: the name; the game only shows its code */
-inline u8 isInRange(int no, const int &num) { return no >= 0 && no < num; }
 
 /* one mesh of a model.
    GUESS: the names of this type and of its members */
@@ -50,7 +48,7 @@ public:
     MESH *getMeshPtr(int no);
     MESH *getMeshPtr(const char *name);
     cParts *getParts(int no) {
-        if (isInRange(no, m_PartsNum)) {
+        if (isInRange(no, 0, m_PartsNum)) {
             return m_ppParts[no];
         }
         return 0;

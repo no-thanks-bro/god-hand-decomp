@@ -41,3 +41,4 @@
 - `cOmSub` (`include/cOmSub.h`, 0x160 bytes): the movement of one joint. `cOl2c` has it at 0x610. `cOmDoor2` has an object of the same size and with 14 vectors at the same place: try `cOmSub m_Sub;` there for `cOmDoor2::cOmDoor2()`.
 - Open in `cOl2c`: `Initialize` (0x180a10, no draft), `R0_open` (parked, range check).
 - A rate that is changed in place (`rate = (1.0f - rate) / 0.3f;`) and a difference in two steps (`int hp = m_Hp; hp -= damage;`) gave the registers in `cOl2c`.
+- A temporary number of `getParts` lies on the stack where a vector was: the vectors stand in a block `{ }`; `size` in front of it, `box` and `ofs` inside (`cOm01::Initialize`). A loop over the pieces ends with `m_PartsNum != i`, the member first.

@@ -7,4 +7,5 @@
 - `cScrPiece::start` and `move` stand in front of the small setters in the class: the setters stay calls.
 - `cOm22`, `cOm23`: 10 pieces, but only one damage unit that takes blows (0x600), the one that gives them is at 0x604; it breaks at `<= 0`, not `< 0`. Members behind the pieces: flags 0x9D0, timer 0x9D4, then the hit points of one, the number of the post at 0x9DA.
   `cOl13` is `cOl12` with other addresses: when a draft matches there, `tools/sisters.py` writes it.
-- Open in the family: the five functions in `process/parked/cOl12/`; begin with `startPiece` (the smallest with `isInRange`).
+- `cOl12` and `cOl13`: open are `Initialize` and `breakGroup` only. Both wait for one cause: the loop over the joints of a group starts with a jump to its test at the bottom (`process/parked/cOl12/breakGroup__5cOl12Uii.cpp`).
+- The range check is `isInRange` (`include/range.h`), used by `getParts`. `cScrPiece::start` makes the scale of 1 itself, it has no parameter for it. `SetEffect` of the breaking takes 0, not `this`.

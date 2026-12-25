@@ -13,14 +13,14 @@ class cScrPiece {
 public:
     cScrPiece() { setActive(0); }
     /* lets the piece fly from where its joint is */
-    void start(cMatrix *mtx, const cVec &speed, const cVec &rotSpeed, const cVec &scale, f32 gravity) {
+    void start(cMatrix *mtx, const cVec &speed, const cVec &rotSpeed, f32 gravity) {
         setActive(1);
         setMat(mtx);
         MtxGetTrans(m_Pos, *mtx);
         MtxGetRotVec(m_Rot, *mtx, 0);
         setSpeed(speed);
         setRotSpeed(rotSpeed);
-        setScale(scale);
+        setScale(cVec(1.0f, 1.0f, 1.0f));
         m_Gravity = gravity;
     }
     void move(f32 minSpeedY) {

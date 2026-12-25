@@ -1,8 +1,5 @@
-/* Initialize__5cOl12: 76.4%, [flow]: `bltz` in place of `slti; bnez` five times.
-   Common to the family (cOl12, cOl13, cOm07, cOm22, cOm23, cOm11, cOm46, cOm47): the draft is the whole function, only the inline functions are open.
-   isInRange (include/cModel.h): the game keeps `andi 0xFF` on its result, and tests `no >= 0` with slti + bnez where the number comes from the table. Here the andi is gone.
-   Tried for isInRange: result u8, bool, a u8 local, `if` with a flag, an object with the number in it, the minimum as a parameter (gives slti + bnez here,
-   but takes one test for all in startPiece). Next: the minimum by reference, a template with both limits, m_PartsNum through a getter. */
+/* Initialize__5cOl12: 81.4%, [flow], before the two changes below. The range check is solved. Still open: the inner loop of the last double loop (as in breakGroup).
+   Next: `m_PostHp[1] = m_PostHp[0] = 1` (the game stores [1] first), `m_PartsNum` as the last part of the condition, then the form of the loop. */
 #include <new>
 #include "cOl12.h"
 #include "cDamageUnit.h"
