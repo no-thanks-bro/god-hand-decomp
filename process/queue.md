@@ -17,10 +17,9 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 **Part H2e: left-overs of the headers** (open, low). `classflow.py` with the sizes of `cOl00` (0x860) and `cDvd` (0x88), `operator*(cMatrix, cVec)` from `cCollisionUnit.h` to `vec.h`, the operators at 0x30f550, the 12 contradictions that `check_headers.py` names (`process/leads/classes.md`).
 
-**Part T2: tools** (open, after F7d): `rename_func.py` needs a lock (two at once damaged a file); `sisters.py --write` should bring the `#include`s of the pattern; `classflow.py` gives wrong class sizes (an allocator must not get a class by its return value).
+**Part T2: tools** (open): `sisters.py` compiles a copy inside the file of its pattern, so what only the copy's own headers declare is missing; `esp15::~esp15` is tried again each time; `rename_func.py` needs a lock (two at once damaged a file); `sisters.py --write` should bring the `#include`s of the pattern; `classflow.py` gives wrong class sizes (an allocator must not get a class by its return value).
 
-**Part F7d: (lane 3) near-copies without an agent.** `tools/propagate.py` as designed in `process/leads/propagate.md`; `tools/sisters.py` has the part that writes and compares. After a landing it writes, compiles, checks and lands every exact copy and exact near-copy of the new functions as one commit, in a working copy of its own; what has no known class or name is held, not invented.
-First the index: 1,242 exact copies in other files (122,676 bytes) are missing from `similar.py` (column `dup_of`). Then the tool, by hand on the functions that have landed until now; the call from `land.sh` comes from lane 6. Prove it with real copies, not only with made-up ones. Say how many bytes it can bring once the headers are there, and which held names would free the most.
+**Near-copies by script:** `tools/propagate.py` works (17 functions so far). Decided: it is **not** started after each landing (much load, small gain, no check sees a wrong parameter name). The main session runs it once at each checkpoint and reads its commits; `process/leads/propagate.md`.
 
 ## Phase 1: pilots (after F1 to F5)
 
@@ -56,7 +55,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 Shared base files first: their inline functions, types and names serve all others.
 **B1b: (lane 5)** `cGameObj` (8,084), the rest of `cModel` and `cObj`. **B2: (lane 11)** `cEvent` (6,304), `cScenario` (7,088). **B3:** `cSnd` (10,152), `cSceAtManager` (10,888). **B4: (lane 1)** `cEmManage` (18,928), `cEmSetParam` (3,424), `cEmWrap`. **B5:** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
-**B6:** `cCollisionUnit` (8,240), `cCollisionSolidManage` (3,532), `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cDamageUnit`, `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
+**B6: (lane 3)** `cCollisionUnit` (8,240), `cCollisionSolidManage` (3,532), `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cDamageUnit`, `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
 **Mathematics (after S9c):** `Quaternion` (11,788), `Quaternion_2` (17,964), `cSpline` (7,600), `IK` (15,916).
 **Enemies.** (`process/leads/enemies.md`) First (lane 6): `cEmBase` complete with its virtual functions proven, `cEmad`, the parked `Move` of `cEm12`, 53, 7a (97%); then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 functions, two lanes at most, one of them the owner of `cEm00.h`).
 **Player:** `pl01`, `pl03` first, then `pl00` (150,796, in slices). **Effects** (lane 9; `process/leads/effects.md`; whole: `esp16`, 24, 26, 33)**:** the parked rest of `esp30`, 38, 35, then `esp29`, 21, 05, 25, then the others by size; `espSys` (7,672), `espStrip`, `classCFILTER_TAG` (46,380).
