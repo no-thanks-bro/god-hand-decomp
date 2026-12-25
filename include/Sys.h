@@ -14,7 +14,11 @@ public:
         FLAG594_NO_ALLOC = 0x80000 /* no heap gives out memory */
     };
 
-    unsigned char m_Unknown[0x220];   /* 0x000 */
+    unsigned char m_Unknown[0x90];    /* 0x000 */
+    u8 field_0x90;                    /* 0x090 GUESS: a menu for the developers is open */
+    unsigned char m_Unknown91[7];     /* 0x091 */
+    u32 m_PadRepeat;                  /* 0x098 GUESS: the buttons, again and again while they are held */
+    unsigned char m_Unknown9C[0x184]; /* 0x09C */
     sceGsDBuffDc m_DBuff;             /* 0x220 */
     unsigned char m_Unknown550[0x14]; /* 0x550 */
     int m_Unknown564;                 /* 0x564 classFADE::start shifts the number of frames to the left by it */

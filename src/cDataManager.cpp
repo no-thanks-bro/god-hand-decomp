@@ -9,9 +9,6 @@
 extern "C" int func_003078E0(eObjId id); /* -1 for an object without a file of its own */
 void FileNameFromObjId(char *name, eObjId id);
 
-/* GUESS: the name */
-static inline u64 flagTest(u64 flag, int no) { return (flag >> no) & 1; }
-
 static cDataHolder DataHolder[80];
 cDataManager g_DataManager(DataHolder, 80);
 
@@ -280,7 +277,26 @@ void cDataHolder::move() {
 
 INCLUDE_ASM(load__11cDataHolder6eObjIdP5cHeap);
 
-INCLUDE_ASM(isLoaded__11cDataHolder);
+bool cDataHolder::isLoaded() {
+    if (m_Flag & (1 << FLAG_LOADING)) {
+        int check = Dvd.Check(m_DvdId);
+        if (check == cDvd::CHECK_WAITING) {
+            return false;
+        }
+        switch (check) {
+        case cDvd::CHECK_DONE:
+            m_Flag &= ~(1 << FLAG_LOADING);
+            break;
+        case cDvd::CHECK_READING:
+            return false;
+        }
+    }
+    if (m_Id != ID_NONE && !isSeLoaded()) {
+        return 0;
+    }
+    m_State = STATE_LOADED;
+    return 1;
+}
 
 void cDataHolder::release(bool force) {
     if (force) {
