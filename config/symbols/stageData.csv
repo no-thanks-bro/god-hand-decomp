@@ -1,2 +1,4 @@
 image,addr,name,from
+main,0x31c950,DrawLine__FssssUiUi,ours
+main,0x31ca88,DrawLines__FPA1_ssUiUi,ours
 main,0x31cb80,DrawRect__FPA1_sUiUi,ours

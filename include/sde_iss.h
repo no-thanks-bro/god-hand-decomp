@@ -7,9 +7,13 @@
 /* GUESS: the names of the types and of their members */
 struct SDE_ISS_TBL {
     enum {
+        FLAG_EFX = 0x1 /* m_Flag */
+    };
+    enum {
         ATTR_NO_DIST = 0x1,    /* the distance changes nothing */
         ATTR_NO_SRD = 0x2,     /* m_Attr: a long sound is not put into the room with stereo output */
         ATTR_NO_SRD_DPL = 0x4, /* the same with surround output */
+        ATTR_PRIO_F = 0x10,    /* GUESS: m_Attr: among sounds of one priority the first wins */
         ATTR_CHANGE = 0x20,    /* takes the channel of a sound with the same priority */
         ATTR_DUMMY = 0x8000    /* an entry without a sound */
     };
@@ -19,11 +23,11 @@ struct SDE_ISS_TBL {
 
     short m_BlkNo;                /* 0x00 */
     short m_ReqNo;                /* 0x02 */
-    unsigned short field_0x04;    /* 0x04 */
+    short m_SmpNo;                /* 0x04 */
     signed char m_ChNo;           /* 0x06: the first channel */
     signed char m_ChMax;          /* 0x07: the last one, counted from the first */
     signed char m_Prio;           /* 0x08 */
-    unsigned char field_0x09;     /* 0x09 */
+    signed char m_SrdType;        /* 0x09 */
     unsigned short m_SetFlag;     /* 0x0A: what a request changes: 1 volume, 2 surround volume, 4 pan, 8 pitch */
     unsigned short m_Flag;        /* 0x0C */
     unsigned short m_Attr;        /* 0x0E */
@@ -36,7 +40,8 @@ struct SDE_ISS_TBL {
     unsigned short m_PitchAdd;    /* 0x1C */
     signed char m_Curve;          /* 0x1E: the curves for the distance, in m_pCurve of the block */
     signed char field_0x1f;       /* 0x1F */
-    unsigned char field_0x20[8];  /* 0x20 */
+    signed char m_Free[4];        /* 0x20 */
+    int field_0x24;               /* 0x24 */
     unsigned short m_LongNo;      /* 0x28: a long sound: its number in the block */
     unsigned short field_0x2a[3]; /* 0x2A */
 };
@@ -227,6 +232,7 @@ struct SDE_VOICE_OUT {
 };
 
 enum {
+    SDE_ISS_BLK_MAX = 48,
     SDE_ISS_REQ_MAX = 48,
     SDE_VOICE_HARD = 48,   /* the voices of the hardware */
     SDE_VOICE_CORE = 24,   /* those of one of its two halves */

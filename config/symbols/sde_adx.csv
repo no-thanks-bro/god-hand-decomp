@@ -45,7 +45,7 @@ main,0x37d820,SdeVoiceStop,ours
 main,0x37d8b8,SdeVoiceFadeOut,ours
 main,0x37d9b0,SdeVoiceReset,ours
 main,0x37da28,__8cAdxTest,ours
-main,0x37dc88,_._8cAdxTest,ours
+main,0x37dc88,_$_8cAdxTest,ours
 main,0x37e128,move__8cAdxTestP11sdeTestMenu,ours
 main,0x37e200,selectMode__8cAdxTestP11sdeTestMenu,ours
 main,0x37e368,fileMove__8cAdxTestP11sdeTestMenu,ours

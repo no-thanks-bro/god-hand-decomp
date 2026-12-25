@@ -9,6 +9,14 @@
 /* one sequence of a block */
 struct SDE_SSQ_TBL {
     enum {
+        TYPE_BGM = 0x1 /* m_Type; without it: an effect */
+    };
+    enum {
+        FLAG_EFX = 0x1 /* m_Flag */
+    };
+    enum {
+        ATTR_PAN_SSQ = 0x2,    /* the pan comes from its commands */
+        ATTR_PRIO_F = 0x10,
         ATTR_CHANGE = 0x20,    /* takes the place of a sequence with the same priority */
         ATTR_DUMMY = 0x8000    /* an entry without a sequence */
     };
@@ -17,7 +25,7 @@ struct SDE_SSQ_TBL {
     short m_ReqNo;                /* 0x02 */
     short m_SsqNo;                /* 0x04 */
     unsigned char m_Type;         /* 0x06 */
-    unsigned char m_ChNo;         /* 0x07: the channel of its first track */
+    signed char m_ChNo;           /* 0x07: the channel of its first track */
     signed char m_Prio;           /* 0x08 */
     signed char m_WorkNo;         /* 0x09 */
     unsigned short m_SetFlag;     /* 0x0A: what SdeSsqParamSet changes: 1 volume, 2 surround volume, 4 pan, 8 pitch */
@@ -30,7 +38,8 @@ struct SDE_SSQ_TBL {
     short m_SrdDir;               /* 0x1E */
     int field_0x20;               /* 0x20 */
     short m_Pitch;                /* 0x24 */
-    short field_0x26;             /* 0x26 */
+    signed char m_Curve;          /* 0x26 */
+    signed char field_0x27;       /* 0x27 */
     signed char m_Free[4];        /* 0x28 */
     int field_0x2c;               /* 0x2C */
 };

@@ -34,12 +34,12 @@ struct SDE_EFX {
         PARAM_MAX = 127
     };
 
-    unsigned short m_Type;          /* 0x00 */
+    short m_Type;          /* 0x00 */
     unsigned short m_Flag;          /* 0x02 */
-    unsigned short m_DepthL;        /* 0x04 */
-    unsigned short m_DepthR;        /* 0x06 */
-    unsigned short m_Delay;         /* 0x08 */
-    unsigned short m_FeedBack;      /* 0x0A */
+    short m_DepthL;        /* 0x04 */
+    short m_DepthR;        /* 0x06 */
+    short m_Delay;         /* 0x08 */
+    short m_FeedBack;      /* 0x0A */
     int m_EndAdrs;                  /* 0x0C: of its memory */
     int m_Size;                     /* 0x10 */
     short m_No;                     /* 0x14 */

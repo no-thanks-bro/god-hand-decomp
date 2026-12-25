@@ -30,8 +30,8 @@ struct SDE_STR_TBL {
     short m_ReqNo;                /* 0x02 */
     short m_StrNo;                /* 0x04 */
     unsigned char m_Type;         /* 0x06 */
-    unsigned char m_ChNo;         /* 0x07 */
-    unsigned char m_SrdType;      /* 0x08 */
+    signed char m_ChNo;           /* 0x07 */
+    signed char m_SrdType;        /* 0x08 */
     unsigned char field_0x09;     /* 0x09 */
     unsigned short m_SetFlag;     /* 0x0A: what SdeStrParamSet changes: 1 volume, 2 surround volume, 4 pan */
     unsigned short m_Flag;        /* 0x0C */
@@ -162,7 +162,38 @@ struct SDE_STR_STAT {
     unsigned short m_Stat;        /* 0x00 */
     unsigned short field_0x02;    /* 0x02 */
     int m_SndId;                  /* 0x04 */
-    unsigned char field_0x08[0xF8]; /* 0x08 */
+    int field_0x08[2];            /* 0x08 */
+    unsigned short m_FuncBit;     /* 0x10 */
+    unsigned short m_State;       /* 0x12 */
+    int field_0x14[4];            /* 0x14 */
+    int m_Ofst;                   /* 0x24: of the sound data in its file */
+    int field_0x28;               /* 0x28 */
+    int m_LoopTop;                /* 0x2C */
+    int m_LoopEnd;                /* 0x30 */
+    int field_0x34[12];           /* 0x34 */
+    int m_ReadTop;                /* 0x64 */
+    int m_TrnsTop;                /* 0x68 */
+    int m_PlayTop;                /* 0x6C */
+    int m_PlaySpu;                /* 0x70 */
+    int m_PlayTtl;                /* 0x74 */
+    int field_0x78[3];            /* 0x78 */
+    signed char m_PlayNow;        /* 0x84 */
+    signed char m_PlayOld;        /* 0x85 */
+    signed char m_IopMax;         /* 0x86 */
+    signed char m_SpuMax;         /* 0x87 */
+    signed char field_0x88;       /* 0x88 */
+    signed char m_IopEnb;         /* 0x89 */
+    signed char m_SpuEnb;         /* 0x8A */
+    signed char m_IopDvd;         /* 0x8B */
+    signed char m_IopDma;         /* 0x8C */
+    signed char m_SpuDma;         /* 0x8D */
+    unsigned char field_0x8e[6];  /* 0x8E */
+    unsigned short m_DvdBusy;     /* 0x94 */
+    unsigned short m_DvdCmp;      /* 0x96 */
+    unsigned char field_0x98[0x30]; /* 0x98 */
+    unsigned short m_DmaBusy;     /* 0xC8 */
+    unsigned short m_DmaCmp;      /* 0xCA */
+    unsigned char field_0xcc[0x34]; /* 0xCC */
 };
 
 /* what the driver sends to it for a stream */

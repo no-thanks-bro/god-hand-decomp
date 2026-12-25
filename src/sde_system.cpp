@@ -798,19 +798,19 @@ int SdeEfxSet(short core, SDE_EFX *efx) {
     if (core == 0) {
         err = efx->m_Flag & 1;
     }
-    if (efx->m_Type >= SDE_EFX::TYPE_MAX) {
+    if (efx->m_Type < 0 || efx->m_Type >= SDE_EFX::TYPE_MAX) {
         err++;
     }
-    if (efx->m_DepthL > SDE_EFX::DEPTH_MAX) {
+    if (efx->m_DepthL < 0 || efx->m_DepthL > SDE_EFX::DEPTH_MAX) {
         err++;
     }
-    if (efx->m_DepthR > SDE_EFX::DEPTH_MAX) {
+    if (efx->m_DepthR < 0 || efx->m_DepthR > SDE_EFX::DEPTH_MAX) {
         err++;
     }
-    if (efx->m_Delay > SDE_EFX::PARAM_MAX) {
+    if (efx->m_Delay < 0 || efx->m_Delay > SDE_EFX::PARAM_MAX) {
         err++;
     }
-    if (efx->m_FeedBack > SDE_EFX::PARAM_MAX) {
+    if (efx->m_FeedBack < 0 || efx->m_FeedBack > SDE_EFX::PARAM_MAX) {
         err++;
     }
     if ((efx->m_EndAdrs & 0x1FFFF) != 0x1FFFF) {

@@ -387,6 +387,7 @@ public:
     ACX_WRK m_Acx;                   /* 0x470 */
 };
 
+extern cAdxTest *Sde_adx_test;
 extern short deciBelTbl[];
 extern const char *adxtStatName[];
 extern const char *pauseName[];
@@ -401,6 +402,8 @@ void DebugPrintf(short x, short y, int color, const char *fmt, ...);
 
 unsigned int SwapEndian(unsigned int n);
 void DrawRect(short (*pos)[2], unsigned int color, unsigned int z);
+void DrawLine(short x0, short y0, short x1, short y1, unsigned int color, unsigned int z);
+void DrawLines(short (*pos)[2], short num, unsigned int color, unsigned int z);
 
 extern "C" {
 void *func_0031C890(unsigned int size);

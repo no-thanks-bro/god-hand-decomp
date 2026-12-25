@@ -109,7 +109,7 @@ void SdeVoiceInit(SDE_VOICE *voice, SDE_ISS_REQ *req) {
     voice->m_OwnerTrk = req->m_OwnerTrk;
     voice->m_BlkNo = req->m_Tbl.m_BlkNo;
     voice->m_ReqNo = req->m_Tbl.m_ReqNo;
-    voice->field_0x20 = req->m_Tbl.field_0x04;
+    voice->field_0x20 = req->m_Tbl.m_SmpNo;
     voice->m_Flag = req->m_Tbl.m_Flag;
     voice->m_SsqFlag = req->m_SsqFlag;
 }
@@ -778,7 +778,7 @@ void SdeVoiceReset(unsigned char kind, unsigned short type) {
 
 INCLUDE_ASM(__8cAdxTest);
 
-INCLUDE_ASM(_._8cAdxTest);
+INCLUDE_ASM(_$_8cAdxTest);
 
 void cAdxTest::move(sdeTestMenu *menu) {
     int ret = 1;
