@@ -22,7 +22,7 @@ int cOl04::Initialize() {
         m_pDamageTake->AddDamageCollCylinder(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), 4.0f, 0.8f);
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_pPiece = m_Piece;
     m_PieceNum = PIECE_NUM;
     m_DamageEffType = eEffDataType_0;

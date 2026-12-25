@@ -15,7 +15,8 @@ public:
     cObj();
     virtual ~cObj();
     void setId(eObjId id);
-    void setTestReg(u64 test); /* the register TEST of the drawing hardware, for all meshes */
+    void turnTo(const cVec &pos, f32 speed); /* m_Rot.y towards a place, at most by speed. GUESS: the name */
+    void setTestReg(u64 test); /* for both frames: the register TEST of the drawing hardware, for all meshes */
     virtual int Initialize() = 0;
     virtual void Release() {}
     virtual void Move() = 0;

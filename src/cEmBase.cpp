@@ -19,7 +19,7 @@ extern "C" int func_0012C748(cPlBase *pPl);     /* the blows of the player are s
 
 cEmBase::cEmBase() : field_0x610(0) {
     m_pClassName = "cEmBase";
-    field_0x2ae = 600;
+    m_FadeFar = 600;
     field_0x610 = 0;
     field_0x62e = 0;
     m_HpBarAlpha = 0.0f;
@@ -52,7 +52,7 @@ int cEmBase::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_pHpBar = &Cockpit->m_EmBar.m_Bar[cCockEmBar::BAR_NORMAL];
     }
     m_pHpBar->restartAnim();
-    field_0x254 |= 0x8000000;
+    m_TransFlag |= TRANS_LIGHT;
     m_MotionEffNo = -1;
     m_MotionEffErase = 2;
     field_0x3a8 = 1.0f;
@@ -126,7 +126,7 @@ void cEmBase::drawHpBar(cVec pos) {
         pWork[1]->m_ScaleX = hpRate;
         pWork[2]->m_ScaleX = m_HpBarRate;
         m_HpBarRate -= (m_HpBarRate - hpRate) * 0.07f;
-        m_pHpBar->setOtNo(field_0x2ac);
+        m_pHpBar->setOtNo(m_OtNo);
         if (field_0x564 == 0x209) {
             m_pHpBar->m_Scale = 0.00724635f;
             m_pHpBar->setOffset(cVec(-0.35f, 0.2f, 0.0f));
@@ -193,7 +193,7 @@ void cEmBase::drawHpBar2(cVec pos) {
         pWork[2]->m_Color.rgba = oldColor;
         pWork[3]->m_Color.rgba = oldColor;
         m_HpBarRate -= (m_HpBarRate - hpRate) * 0.07f;
-        m_pHpBar->setOtNo(field_0x2ac);
+        m_pHpBar->setOtNo(m_OtNo);
         switch (field_0x564) {
         case 0x223:
             m_pHpBar->m_Scale = 0.0096956f;

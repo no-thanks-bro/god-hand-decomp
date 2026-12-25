@@ -26,7 +26,7 @@ int cOl32::Initialize() {
         m_pDamageGive->SetDamageCollActive(false);
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_pPiece = m_Piece;
     m_PieceNum = PIECE_NUM;
     m_BreakEffId = eEffId_7;

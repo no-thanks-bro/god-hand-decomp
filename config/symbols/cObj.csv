@@ -1,2 +1,3 @@
 image,addr,name,from
 main,0x14e778,setTestReg__4cObjUl,ours
+main,0x14e818,turnTo__4cObjRC4cVecf,ours

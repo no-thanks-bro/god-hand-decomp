@@ -44,7 +44,7 @@ void R402Init() {
     Sce()->taskExec(cR402::checkEmSetG1, -1);
     cObj *scr = scrArray.SearchScroll("Z_Evcap0");
     if (scr) {
-        scr->field_0x2b5 = -4;
+        scr->m_OtOffset = -4;
     }
     g_SceAt.AtDataSet_exec(1, -1, (void *)taskMess, 0, AREA_TRG_NONE);
 }

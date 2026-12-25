@@ -28,7 +28,7 @@ int cOm3f::Initialize() {
             m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
         }
     }
-    initHp(1);
+    initHp(this, 1);
     getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_DISP;
     getMeshPtr(MESH_WHOLE)->m_Flag &= ~MESH::NO_DISP;
     for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {

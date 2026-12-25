@@ -23,7 +23,7 @@ int cOm02::Initialize() {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_DamageEffType = eEffDataType_0;
     m_DamageEffId = eEffId_0;
     m_DamageSe = -1;

@@ -46,10 +46,6 @@ public:
         setPos(pos);
         setRot(cVec(0.0f, angY, 0.0f));
     }
-    void initHp(s16 hp) {
-        m_HpMax = hp;
-        m_Hp = hp;
-    }
     /* GUESS: the name; the game only shows its code */
     void setHp(int hp) {
         if (hp >= m_HpMax) {
@@ -92,6 +88,12 @@ public:
 void KillMotionEffect(cGameObj *obj);
 void SetMotion(cGameObj *obj, u32 no, u32 blend, u32 flag, f32 frame, u16 mode, u16 keepEffect);
 void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *parent);
+
+/* GUESS: the name */
+inline void initHp(cGameObj *obj, s16 hp) {
+    obj->m_HpMax = hp;
+    obj->m_Hp = hp;
+}
 
 /* GUESS: the name */
 inline void setPosAng(cGameObj *obj, const cVec &pos, f32 angY) {

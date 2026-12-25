@@ -1,10 +1,21 @@
 #include "cObj.h"
+#include "cDataManager.h"
 #include "include_asm.h"
+
+extern "C" void func_00155D60(MESH *pMesh, u64 test, int context);
 
 cObj::cObj() {
 }
 
-INCLUDE_ASM(_$_4cObj);
+cObj::~cObj() {
+    if (m_Id) {
+        if (g_EmdManager.isLoaded((eObjId)m_Id) == 1) {
+            g_EmdManager.release((eObjId)m_Id, false);
+        } else if (g_DataManager.isLoaded((eObjId)m_Id) == 1) {
+            g_DataManager.release((eObjId)m_Id, false);
+        }
+    }
+}
 
 void cObj::setId(eObjId id) {
     m_Id = id;
@@ -25,12 +36,13 @@ void cObj::setId(eObjId id) {
 void cObj::R0_scenario() {
 }
 
-INCLUDE_ASM(setTestReg__4cObjUl);
+void cObj::setTestReg(u64 test) {
+    int num = getMeshNum();
+    for (int i = 0; i < num; i++) {
+        MESH *mesh = getMeshPtr(i);
+        func_00155D60(mesh, test, 0);
+        func_00155D60(mesh, test, 1);
+    }
+}
 
-INCLUDE_ASM(func_0014E818);
-
-INCLUDE_ASM(__tf4cObj);
-
-INCLUDE_ASM(Release__4cObj);
-
-INCLUDE_ASM(setSuspend__4cObjb);
+INCLUDE_ASM(turnTo__4cObjRC4cVecf);

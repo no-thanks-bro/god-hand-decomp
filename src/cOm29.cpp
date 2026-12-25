@@ -23,7 +23,7 @@ int cOm29::Initialize() {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_pPiece = m_Piece;
     int num = PIECE_NUM;
     m_PieceNum = num;

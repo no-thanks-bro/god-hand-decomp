@@ -27,7 +27,7 @@ int cOm18::Initialize() {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs1, cVec(0.0f, 0.0f, 0.0f), box1);
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_pPiece = m_Piece;
     m_PieceNum = PIECE_NUM;
     m_BreakEffId = eEffId_7;

@@ -52,8 +52,8 @@ int cOmBase::Initialize() {
     }
     setRotationOrder(0);
     bitOn(m_OmFlag, 6);
-    field_0x254 |= 0x80000000;
-    field_0x254 |= 0x8000000;
+    m_TransFlag |= TRANS_FADE_FAR;
+    m_TransFlag |= TRANS_LIGHT;
     field_0x4a8 |= 0x10000000;
     m_MotionEffNo = -1;
     m_MotionEffErase = 2;
@@ -284,7 +284,7 @@ void cOmBase::dropItem() {
 INCLUDE_ASM(calcParabolaVector__7cOmBaseR4cVecRC4cVecT2ff);
 
 void cOmBase::setTexChange(u32 no) {
-    field_0x254 |= 0x10000000;
+    m_TransFlag |= TRANS_TEX_EXCHANGE;
     setTextureExchange((const u32 *)field_0x284, SearchData(m_pData, "TXE", 0), no);
 }
 

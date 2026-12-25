@@ -24,7 +24,7 @@ int cOm26::Initialize() {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }
 
-    initHp(1);
+    initHp(this, 1);
     cOmGlass::Initialize();
     bitOn(m_OmFlag, 9);
     return 1;

@@ -31,7 +31,7 @@ int cOm38::Initialize() {
         m_pDamageGive->m_Flag |= 1;
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_pPiece = m_Piece;
     m_PieceNum = PIECE_NUM;
     m_BreakEffId = eEffId_7;

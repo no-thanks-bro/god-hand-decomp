@@ -24,7 +24,7 @@ int cOm20::Initialize() {
         m_pDamageTake->m_Flag |= 1;
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_DamageEffType = eEffDataType_0;
     m_DamageEffId = eEffId_0;
     m_DamageSe = -1;

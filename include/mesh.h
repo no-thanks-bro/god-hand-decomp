@@ -57,7 +57,11 @@ private:
 
 /* what the file of the model says about a mesh */
 struct MESH_INFO {
-    u8 field_0x00[0x3E];
+    u8 field_0x00[0x8];
+    u64 m_Name;            /* 0x08 eight characters */
+    u8 field_0x10[0x24];
+    u32 m_Flag;            /* 0x34 */
+    u8 field_0x38[0x6];
     u16 m_ScrollU; /* 0x3E a number of 16 bits, see F16toF32 */
     u16 m_ScrollV; /* 0x40 */
 };
@@ -68,6 +72,7 @@ struct MESH {
     enum {
         NO_DISP = 0x1,          /* in m_Flag: is not drawn */
         TEX_FIRST = 0x4,        /* in m_Flag: all parts have the first texture of the file */
+        SORT = 0x4080,          /* in m_Flag, one of the two: goes into the drawing list by its distance */
         NO_TRANS = 0x2000,      /* in m_Flag: cModel::Trans leaves it out */
         VERTEX_16 = 0x1000000,  /* in m_Flag: the vertices are numbers of 16 bits, in hundredths */
         TEX_ARCHIVE = 0x2000000, /* in m_Flag: the file of textures is an archive */
@@ -82,7 +87,8 @@ struct MESH {
     struct GS_PACKET {
         u8 field_0x00[0x50];
         u64 alpha; /* 0x50 */
-        u8 field_0x58[0x58];
+        u8 field_0x58[0x48];
+        u8 last[0x10]; /* 0xA0 the end of the list from the texture to here */
     };
 
     /* the packet for the vector unit */

@@ -30,4 +30,11 @@
   `cObjBaseArray::SearchOM`. The destructor releases the number in `g_EmdManager` if it `isLoaded` there (== 1), else in `g_DataManager`. 0x14e818: turns `m_Rot.y` to a place, at most by the given angle. 0x14e778: 0x155d60 for each mesh, with 0 and 1.
 - `src/cGameObj.cpp`: the net of ways (`PathFinding.h`: points, lines, `Game.m_Path`); `searchRoute` fills `m_RoutePointNo`, `m_RoutePos`, `m_RouteDirect`. Its three searches are parked, each with its reason.
   0x2a8a08 to 0x2a9300 are the eleven functions of the C++ library's `sort()` for `NEAR_POINT` (`stl_algo.h`, nine match); they stay assembly until `searchNearPoint` matches, because only that call makes them.
-- `CamManager` is declared as a `cCamera`; its real class is open. Not looked at yet: the rest of `cModel` and `cObj`.
+- `CamManager` is declared as a `cCamera`; its real class is open.
+- `initHp` is a free inline function: as a member it leaves `sh $a1, 0x548($a0)` behind `getHitCheckPos`, where the game has `sltiu $v0, $v0, 1`, the end of a removed one-line test (something `== 0`); not written, nothing shows of what.
+- `cModel` (`src/cModel.cpp`): the file of a model, its meshes and parts are types in `cModel.h`. Read, not written yet:
+  `setupModel` (for each mesh: `newMesh`, 0x148420 with a `cBoundingBox`, `addMesh`; the errors are bits of `Sys.m_Flag584`: 0x800000 no part, 0x400000 no mesh, 0x200000 no memory; tex begins with "T?3": mesh flag 0x8000000, or 0x4000000 when its word at 0xC is set);
+  `setTextureExchange` (magic, u16 number, u16 number of names, u64 names, then for each exchange a count and pairs (new number, name); fills 16 bytes at 0x2D4);
+  `createParts` (two loops over the joints, then the inverse of each `m_Mtx` into `m_InvBasePos`); `calcParts`, `calcWorldParts` (0x156d70 blends two matrices by `m_BlendRate`; the scale is copied to `m_WorldScale`);
+  `setMeshMaterial`, `getPrgNoRate`, `getPrgNoScr` use `getAlpha()`; `Tag_set_scr` calls 0x155ae8 with the program, and for the last mesh of a program again without 0x80000000. `Sys` 0x608: a word that stands for a texture.
+- `cObj`: only `turnTo` is open, parked and nearly done. The three parked searches of `cGameObj` were not taken up again.

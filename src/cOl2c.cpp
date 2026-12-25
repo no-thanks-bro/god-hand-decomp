@@ -40,7 +40,7 @@ int cOl2c::Initialize() {
             m_pDamageTake->SetDamageCollActive(true);
         }
     }
-    initHp(297);
+    initHp(this, 297);
 
     cVec box(size.x, size.y, size.z);
     box += 0.1f;

@@ -23,7 +23,7 @@ int cOm3b::Initialize() {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_pPiece = m_Piece;
     m_PieceNum = PIECE_NUM;
     m_BreakEffId = eEffId_7;

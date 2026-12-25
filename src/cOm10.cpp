@@ -41,7 +41,7 @@ int cOm10::Initialize() {
             m_pDamageTake->AddDamageCollCylinder(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box.y, box.x * 0.5f);
         }
     }
-    initHp(50);
+    initHp(this, 50);
     field_0x65c = 0;
     setMeshDispFromLayer(LAYER_WHOLE, true);
     setMeshDispFromLayer(LAYER_BROKEN, false);

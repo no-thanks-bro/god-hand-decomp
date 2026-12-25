@@ -14,7 +14,7 @@ int cOl2d::Initialize() {
     cVec size(1.66f, 4.47f, 0.2f);
     cVec ofs(size.x * -0.5f, 0.0f, 0.0f); /* not used */
 
-    initHp(1);
+    initHp(this, 1);
     m_Size = size;
     setObjCollision();
     m_PieceNum = PIECE_NUM;

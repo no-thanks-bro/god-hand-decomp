@@ -191,12 +191,12 @@ void cBoundingBox::set(f32 minX, f32 maxX, f32 minY, f32 maxY, f32 minZ, f32 max
     m_Half[2] = z;
 }
 
-INCLUDE_ASM(func_001F8AD8);
+INCLUDE_ASM(isInView__C12cBoundingBoxRC7cMatrix);
 
 INCLUDE_ASM(func_001F8DF8);
 
 INCLUDE_ASM(func_001F9070);
 
-INCLUDE_ASM(func_001F91D0);
+INCLUDE_ASM(add__12cBoundingBoxRC12cBoundingBox);
 
 INCLUDE_ASM(func_001F92C0);

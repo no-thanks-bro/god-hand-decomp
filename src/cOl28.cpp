@@ -20,7 +20,7 @@ int cOl28::Initialize() {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_Size = size;
     setObjCollision();
     m_PieceNum = PIECE_NUM;

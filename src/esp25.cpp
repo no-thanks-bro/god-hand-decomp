@@ -129,7 +129,7 @@ int esp25::setup(tagEFF_PARAM *pParam) {
     }
     setMotionInfo(m_pModel, (u32)m_pModel->m_pMotion, 0, 0, 0.0f, frame, 0);
     moveMotion(m_pModel);
-    m_pModel->field_0x254 |= 0x8000000;
+    m_pModel->m_TransFlag |= cModel::TRANS_LIGHT;
     m_pModel->Move();
     return 1;
 }

@@ -23,7 +23,7 @@ int cOm34::Initialize() {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }
 
-    initHp(1);
+    initHp(this, 1);
     cOmGlass::Initialize();
     return 1;
 }

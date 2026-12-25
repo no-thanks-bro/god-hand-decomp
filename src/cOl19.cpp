@@ -26,7 +26,7 @@ int cOl19::Initialize() {
             m_pDamageTake->AddDamageCollSphere(m_Mtx, ofs, 0.5f);
         }
     }
-    initHp(1);
+    initHp(this, 1);
     setMeshDispFromLayer(LAYER_WHOLE, true);
     setMeshDispFromLayer(LAYER_BROKEN, false);
     for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {

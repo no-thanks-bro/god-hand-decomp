@@ -184,7 +184,7 @@ void cR408::checkEvent() {
                 gold = 2000;
             }
             CoreSave.addGold(gold, false);
-            getCockpit()->m_GetPoint.setData(*Getplayer()->m_pPos, gold, Getplayer()->field_0x2ac);
+            getCockpit()->m_GetPoint.setData(*Getplayer()->m_pPos, gold, Getplayer()->m_OtNo);
         }
     }
     Sce()->exit();

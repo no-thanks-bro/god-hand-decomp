@@ -39,7 +39,7 @@ int cOm04::Initialize() {
             m_pDamageGive->SetDamageCollActive(false);
         }
     }
-    initHp(1);
+    initHp(this, 1);
     m_Count = 30;
     getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_DISP;
     getMeshPtr(MESH_WHOLE)->m_Flag &= ~MESH::NO_DISP;

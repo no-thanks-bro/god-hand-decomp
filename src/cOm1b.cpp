@@ -26,7 +26,7 @@ int cOm1b::Initialize() {
         m_pDamageTake->m_Flag |= 1;
     }
 
-    initHp(1);
+    initHp(this, 1);
     m_pPiece = m_Piece;
     m_PieceNum = PIECE_NUM;
     m_BreakEffId = eEffId_7;

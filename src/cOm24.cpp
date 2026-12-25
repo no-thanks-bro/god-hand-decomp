@@ -41,7 +41,7 @@ int cOm24::Initialize() {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }
 
-    initHp(1);
+    initHp(this, 1);
     cVec scale;
     scale.x = size.x / sizeModel.x;
     scale.y = size.y / sizeModel.y;

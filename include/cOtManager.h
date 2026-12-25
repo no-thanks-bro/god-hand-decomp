@@ -7,6 +7,10 @@
 
 /* The ordering table that a packet goes into. The values have no names yet. */
 enum eOtType {
+    OT_TYPE_1 = 1,
+    OT_TYPE_2 = 2, /* by the distance from the camera */
+    OT_TYPE_4 = 4,
+    OT_TYPE_6 = 6,
     OT_TYPE_7 = 7,
     OT_NUM = 10, /* in the order of the numbers, without the lists of type 10 */
     OT_MAX = 11

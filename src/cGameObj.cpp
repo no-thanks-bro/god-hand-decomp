@@ -46,9 +46,9 @@ int cGameObj::Initialize() {
     m_MotionSpeed = 1.0f;
     field_0x3a8 = 1.0f;
     m_GameObjFlag = 0;
-    initHp(0);
+    initHp(this, 0);
     m_MutekiTime = 0.0f;
-    field_0x254 |= 0x8000000;
+    m_TransFlag |= TRANS_LIGHT;
     return 1;
 }
 

@@ -28,7 +28,7 @@ int cOl2e::Initialize() {
             m_pDamageTake->AddDamageCollCylinder(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box.y, box.x * 0.5f);
         }
     }
-    initHp(1);
+    initHp(this, 1);
     setMeshDispFromLayer(LAYER_WHOLE, true);
     setMeshDispFromLayer(LAYER_BROKEN, false);
     for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {

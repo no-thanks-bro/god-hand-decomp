@@ -28,7 +28,7 @@ int cOm09::Initialize() {
             m_pDamageTake->AddDamageCollCylinder(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box.y, box.x * 0.5f);
         }
     }
-    initHp(1);
+    initHp(this, 1);
     getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_DISP;
     getMeshPtr(MESH_WHOLE)->m_Flag &= ~MESH::NO_DISP;
     for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
