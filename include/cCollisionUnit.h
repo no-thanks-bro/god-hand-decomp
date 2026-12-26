@@ -275,6 +275,32 @@ public:
         }
     }
 
+    /* GUESS: the names of the next three */
+    int getNum() const { return m_Num; }
+    cCollisionUnit *get(u32 no) const {
+        if (no >= m_Num) {
+            return 0;
+        }
+        return m_pUnit[no];
+    }
+    void sort() { /* the nearest first */
+        if (getNum() < 2) {
+            return;
+        }
+        for (u32 i = 0; i < m_Num - 1; i++) {
+            for (u32 j = i; j < m_Num; j++) {
+                if (m_DistSq[i] > m_DistSq[j]) {
+                    cCollisionUnit *pUnit = m_pUnit[i];
+                    f32 distSq = m_DistSq[i];
+                    m_pUnit[i] = m_pUnit[j];
+                    m_DistSq[i] = m_DistSq[j];
+                    m_pUnit[j] = pUnit;
+                    m_DistSq[j] = distSq;
+                }
+            }
+        }
+    }
+
     cCollisionUnit *m_pUnit[HIT_MAX]; /* 0x00 */
     f32 m_DistSq[HIT_MAX];            /* 0x50 */
     u32 m_Num;                        /* 0xA0 */

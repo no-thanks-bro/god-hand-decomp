@@ -23,6 +23,14 @@ public:
     bool isUsed() const { return (m_Flag & (FLAG_USED | FLAG_RELEASE)) == FLAG_USED; }
     bool isActive() const { return (m_Flag & (FLAG_USED | FLAG_ACTIVE | FLAG_RELEASE)) == (FLAG_USED | FLAG_ACTIVE); }
 
+    void setActive(bool on) {
+        if (on == true) {
+            m_Flag |= FLAG_ACTIVE;
+        } else {
+            m_Flag &= ~FLAG_ACTIVE;
+        }
+    }
+
     /* the memory belongs to the manager */
     void *operator new(size_t, void *p) { return p; }
     void operator delete(void *, unsigned int) {}

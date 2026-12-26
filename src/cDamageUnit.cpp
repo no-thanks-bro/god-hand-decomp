@@ -1,129 +1,580 @@
 #include "cDamageUnit.h"
+#include "Sys.h"
+#include "bit.h"
+#include "cCollisionScroll.h"
+#include "cGameObj.h"
+#include "cPlBase.h"
 #include "include_asm.h"
+#include "mtx.h"
 
-INCLUDE_ASM(__11cDamageColl);
+cDamageColl::cDamageColl() {
+    m_No = -1;
+    m_pUnit = 0;
+    m_IsUsed = 0;
+    m_pPrev = 0;
+    m_pNext = 0;
+}
 
-INCLUDE_ASM(init__11cDamageColl);
+void cDamageColl::init() {
+    m_pUnit = 0;
+    m_FlashTime = 0;
+    m_pPrev = 0;
+    m_pNext = 0;
+}
 
-INCLUDE_ASM(getHit__11cDamageCollPP14cCollisionUnitUs);
+void cDamageColl::getHit(cCollisionUnit **pHit, u16 max) {
+    u16 num = 0;
+    if (!m_pUnit || !m_pUnit->isActive() || m_pUnit->m_Hit.getNum() <= 0) {
+        return;
+    }
+    m_pUnit->m_Hit.sort();
+    for (int i = 0; i < m_pUnit->m_Hit.getNum(); i++) {
+        cCollisionUnit *pUnit = m_pUnit->m_Hit.get(i);
+        if (pUnit && pUnit->isActive() == true) {
+            pHit[num++] = pUnit;
+            if (num >= max) {
+                break;
+            }
+        }
+    }
+}
 
-INCLUDE_ASM(setBox__11cDamageColl15eCollisionLayerRC7cMatrixRC4cVecN23P11cDamageUnit);
+int cDamageColl::setBox(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, const cVec &rot, const cVec &size, cDamageUnit *pOwner) {
+    m_pUnit = g_CollisionManager.createRectbox(layer, mtx, pos, rot, size);
+    if (!m_pUnit) {
+        return -1;
+    }
+    m_pUnit->m_UserData.set(cCollisionUserData::KEY_DAMAGE, pOwner);
+    m_Pos = field_0x10 = m_pUnit->m_pShape->getWorldPos();
+    m_IsUsed = 1;
+    return m_No;
+}
 
-INCLUDE_ASM(setSphere__11cDamageColl15eCollisionLayerRC7cMatrixRC4cVecfP11cDamageUnit);
+int cDamageColl::setSphere(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, f32 radius, cDamageUnit *pOwner) {
+    m_pUnit = g_CollisionManager.createSphere(layer, mtx, pos, radius);
+    if (!m_pUnit) {
+        return -1;
+    }
+    m_pUnit->m_UserData.set(cCollisionUserData::KEY_DAMAGE, pOwner);
+    m_Pos = field_0x10 = m_pUnit->m_pShape->getWorldPos();
+    m_IsUsed = 1;
+    return m_No;
+}
 
-INCLUDE_ASM(setCylinder__11cDamageColl15eCollisionLayerRC7cMatrixRC4cVecT3ffP11cDamageUnit);
+int cDamageColl::setCylinder(eCollisionLayer layer, const cMatrix &mtx, const cVec &pos, const cVec &rot, f32 height, f32 radius, cDamageUnit *pOwner) {
+    m_pUnit = g_CollisionManager.createCylinder(layer, mtx, pos, rot, height, radius);
+    if (!m_pUnit) {
+        return -1;
+    }
+    m_pUnit->m_UserData.set(cCollisionUserData::KEY_DAMAGE, pOwner);
+    m_Pos = field_0x10 = m_pUnit->m_pShape->getWorldPos();
+    m_IsUsed = 1;
+    return m_No;
+}
 
-INCLUDE_ASM(release__11cDamageColl);
+int cDamageColl::release() {
+    g_CollisionManager.release(m_pUnit);
+    m_pUnit = 0;
+    m_IsUsed = 0;
+    return 1;
+}
 
-INCLUDE_ASM(stepFlash__11cDamageColl);
+void cDamageColl::stepFlash() {
+    if (m_FlashTime != 0) {
+        m_FlashTime--;
+        if (m_FlashTime == 0) {
+            m_pUnit->setActive(false);
+        }
+    }
+}
 
-INCLUDE_ASM(init__11cDamageUnit);
+void cDamageUnit::init() {
+    m_Flag = 0;
+    m_IsUsed = 0;
+    m_HitVec = cVec(0.0f, 0.0f, 0.0f);
+    m_HitPos = cVec(0.0f, 0.0f, 0.0f);
+    m_pObj = 0;
+    m_pSkipObj = 0;
+    m_pColl = 0;
+    field_0x40 = -1;
+    field_0x44 = 0;
+    field_0x46 = 0;
+    setKind(DMG_KIND_NONE);
+    m_Damage = 0;
+}
 
-INCLUDE_ASM(init__11cDamageGive);
+void cDamageGive::init() {
+    cDamageUnit::init();
+    m_Type = TYPE_GIVE;
+    m_pHitObj = 0;
+}
 
-INCLUDE_ASM(init__11cDamageTake);
+void cDamageTake::init() {
+    cDamageUnit::init();
+    m_Type = TYPE_TAKE;
+    m_pHitObj = 0;
+    m_TakeFlag = 0;
+}
 
-INCLUDE_ASM(__11cDamageGive);
+cDamageGive::cDamageGive() {
+    m_Type = TYPE_GIVE;
+    init();
+}
 
-INCLUDE_ASM(_$_11cDamageGive);
+cDamageGive::~cDamageGive() {
+}
 
-INCLUDE_ASM(updatePos__11cDamageGive);
+void cDamageGive::updatePos() {
+    m_pHitObj = 0;
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->m_Pos = p->m_pUnit->m_pShape->getWorldPos();
+        p->field_0x10 = p->m_Pos;
+    }
+}
 
 INCLUDE_ASM(checkHit__11cDamageGive);
 
-INCLUDE_ASM(setup__11cDamageGive8DMG_KINDP8cGameObj);
+int cDamageGive::setup(DMG_KIND kind, cGameObj *pObj) {
+    if (m_Type == TYPE_NONE) {
+        return 1;
+    }
+    m_pHitObj = 0;
+    m_pObj = pObj;
+    setKind(kind);
+    m_IsUsed = 1;
+    return 1;
+}
 
-INCLUDE_ASM(SetDmgGiveHitVec__11cDamageGiveRC4cVec);
+void cDamageGive::SetDmgGiveHitVec(const cVec &vec) {
+    m_HitVec = vec;
+}
 
-INCLUDE_ASM(SetDmgGiveHitVecDir__11cDamageGiveRC4cVec);
+void cDamageGive::SetDmgGiveHitVecDir(const cVec &rot) {
+    cMatrix mtx;
+    cVec vec;
+    vec.x = 0.0f;
+    vec.y = 0.0f;
+    vec.z = 1.0f;
+    MtxInitRotVec(mtx, rot, 0);
+    sceVu0ApplyMatrix(vec, mtx, vec);
+    m_HitVec = vec;
+}
 
-INCLUDE_ASM(__11cDamageTake);
+cDamageTake::cDamageTake() {
+    m_Type = TYPE_TAKE;
+    m_TakeFlag = 0;
+    init();
+}
 
-INCLUDE_ASM(_$_11cDamageTake);
+cDamageTake::~cDamageTake() {
+}
 
-INCLUDE_ASM(reset__11cDamageTake);
+void cDamageTake::reset() {
+    bitOff(m_TakeFlag, 0);
+    bitOff(m_TakeFlag, 1);
+    bitOff(m_TakeFlag, 2);
+    bitOff(m_TakeFlag, 3);
+    bitOff(m_TakeFlag, 4);
+    bitOff(m_TakeFlag, 5);
+    bitOff(m_TakeFlag, 7);
+    bitOff(m_TakeFlag, 8);
+    bitOff(m_TakeFlag, 9);
+    m_pHitObj = 0;
+    field_0x40 = -1;
+    field_0x44 = 0;
+    m_HitVec.set(0.0f, 0.0f, 0.0f);
+    if (!bitCkTop(Sys.m_StopFlag, 0) && m_pObj && m_pObj->m_MutekiTime != 0.0f) {
+        m_pObj->m_MutekiTime -= m_pObj->m_MotionSpeed * Sys.m_SpeedRate;
+        if (m_pObj->m_MutekiTime < 0.0f) {
+            m_pObj->m_MutekiTime = 0.0f;
+        }
+    }
+}
 
 void cDamageTake::move() {
 }
 
-INCLUDE_ASM(setup__11cDamageTakeP8cGameObj8DMG_KIND);
+int cDamageTake::setup(cGameObj *pObj, DMG_KIND kind) {
+    if (m_Type == TYPE_NONE) {
+        return 1;
+    }
+    m_pObj = pObj;
+    m_IsUsed = 1;
+    setKind(kind);
+    m_pHitObj = 0;
+    return 1;
+}
 
-INCLUDE_ASM(releaseColl__11cDamageUnit);
+int cDamageUnit::releaseColl() {
+    cDamageColl *p = m_pColl;
+    if (p) {
+        do {
+            if (!m_pColl->release()) {
+                return 0;
+            }
+            p = m_pColl;
+            m_pColl = p->m_pNext;
+            if (p->m_pPrev) {
+                p->m_pPrev->m_pNext = p->m_pNext;
+            }
+            if (p->m_pNext) {
+                p->m_pNext->m_pPrev = p->m_pPrev;
+            }
+            p->init();
+        } while (m_pColl);
+    }
+    return 1;
+}
 
-INCLUDE_ASM(SetDamageCollActive__11cDamageUnitib);
+void cDamageUnit::SetDamageCollActive(int no, bool on) {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        if (p->m_No == no) {
+            p->m_pUnit->setActive(on);
+            return;
+        }
+    }
+}
 
-INCLUDE_ASM(SetDamageCollActive__11cDamageUnitb);
+void cDamageUnit::SetDamageCollActive(bool on) {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->m_pUnit->setActive(on);
+    }
+}
 
-INCLUDE_ASM(SetDamageCollFlashActive__11cDamageUnitibs);
+void cDamageUnit::SetDamageCollFlashActive(int no, bool on, s16 time) {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        if (p->m_No == no) {
+            p->m_pUnit->setActive(on);
+            p->m_FlashTime = time;
+            return;
+        }
+    }
+}
 
-INCLUDE_ASM(SetDamageCollFlashActive__11cDamageUnitbs);
+void cDamageUnit::SetDamageCollFlashActive(bool on, s16 time) {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->m_pUnit->setActive(on);
+        p->m_FlashTime = time;
+    }
+}
 
-INCLUDE_ASM(stepFlash__11cDamageUnit);
+void cDamageUnit::stepFlash() {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->stepFlash();
+    }
+}
 
-INCLUDE_ASM(SetDamageCollRadius__11cDamageUnitif);
+void cDamageUnit::SetDamageCollRadius(int no, f32 radius) {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        if (p->m_No == no) {
+            p->m_pUnit->m_pShape->setRadius(radius);
+            return;
+        }
+    }
+}
 
-INCLUDE_ASM(SetDamageCollSize__11cDamageUnitRC4cVec);
+void cDamageUnit::SetDamageCollSize(const cVec &size) {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->m_pUnit->m_pShape->setSize(size);
+    }
+}
 
-INCLUDE_ASM(SetDamageCollOffset__11cDamageUnitRC4cVec);
+void cDamageUnit::SetDamageCollOffset(const cVec &pos) {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->m_pUnit->m_pShape->setOffsetPos(pos);
+    }
+}
 
-INCLUDE_ASM(getCollUnit__11cDamageUniti);
+cCollisionUnit *cDamageUnit::getCollUnit(int no) {
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        if (p->m_No == no) {
+            return p->m_pUnit;
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM(getLayer__11cDamageUnit);
+eCollisionLayer cDamageUnit::getLayer() {
+    switch (m_Kind) {
+    case DMG_KIND_0:
+        if (m_Type == TYPE_GIVE) {
+            return COLLISION_LAYER_GIVE_0;
+        }
+        return COLLISION_LAYER_TAKE_0;
+    case DMG_KIND_1:
+        if (m_Type == TYPE_GIVE) {
+            return COLLISION_LAYER_GIVE_1;
+        }
+        return COLLISION_LAYER_TAKE_1;
+    case DMG_KIND_2:
+        if (m_Type == TYPE_GIVE) {
+            return COLLISION_LAYER_GIVE_2;
+        }
+        return COLLISION_LAYER_TAKE_2;
+    case DMG_KIND_3:
+        if (m_Type == TYPE_GIVE) {
+            return COLLISION_LAYER_GIVE_3;
+        }
+        return COLLISION_LAYER_TAKE_3;
+    case DMG_KIND_NONE:
+        break;
+    }
+    return COLLISION_LAYER_NONE;
+}
 
-INCLUDE_ASM(setKind__11cDamageUnit8DMG_KIND);
+void cDamageUnit::setKind(DMG_KIND kind) {
+    m_Kind = kind;
+    eCollisionLayer layer = getLayer();
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->m_pUnit->m_Layer = layer;
+    }
+}
 
-INCLUDE_ASM(AddDamageCollBox__11cDamageUnitRC7cMatrixRC4cVecN22);
+inline void cDamageUnit::addColl(cDamageColl *pColl) {
+    if (m_pColl) {
+        cDamageColl *p = m_pColl;
+        while (p->m_pNext) {
+            p = p->m_pNext;
+        }
+        p->m_pNext = pColl;
+        pColl->m_pPrev = p;
+    } else {
+        m_pColl = pColl;
+    }
+}
 
-INCLUDE_ASM(AddDamageCollSphere__11cDamageUnitRC7cMatrixRC4cVecf);
+int cDamageUnit::AddDamageCollBox(const cMatrix &mtx, const cVec &pos, const cVec &rot, const cVec &size) {
+    if (m_Type == TYPE_NONE) {
+        return -1;
+    }
+    cDamageColl *pColl = getFreeColl();
+    if (!pColl) {
+        return -1;
+    }
+    if (getLayer() == COLLISION_LAYER_NONE) {
+        return -1;
+    }
+    int no = pColl->setBox(getLayer(), mtx, pos, rot, size, this);
+    if (no == -1) {
+        return -1;
+    }
+    addColl(pColl);
+    return no;
+}
 
-INCLUDE_ASM(AddDamageCollCylinder__11cDamageUnitRC7cMatrixRC4cVecT2ff);
+int cDamageUnit::AddDamageCollSphere(const cMatrix &mtx, const cVec &pos, f32 radius) {
+    if (m_Type == TYPE_NONE) {
+        return -1;
+    }
+    cDamageColl *pColl = getFreeColl();
+    if (!pColl) {
+        return -1;
+    }
+    if (getLayer() == COLLISION_LAYER_NONE) {
+        return -1;
+    }
+    int no = pColl->setSphere(getLayer(), mtx, pos, radius, this);
+    if (no == -1) {
+        return -1;
+    }
+    addColl(pColl);
+    return no;
+}
 
-INCLUDE_ASM(isHit__11cDamageUnitPC8cGameObj);
+int cDamageUnit::AddDamageCollCylinder(const cMatrix &mtx, const cVec &pos, const cVec &rot, f32 height, f32 radius) {
+    if (m_Type == TYPE_NONE) {
+        return -1;
+    }
+    cDamageColl *pColl = getFreeColl();
+    if (!pColl) {
+        return -1;
+    }
+    if (getLayer() == COLLISION_LAYER_NONE) {
+        return -1;
+    }
+    int no = pColl->setCylinder(getLayer(), mtx, pos, rot, height, radius, this);
+    if (no == -1) {
+        return -1;
+    }
+    addColl(pColl);
+    return no;
+}
 
-INCLUDE_ASM(__13cDamageManage);
+int cDamageUnit::isHit(const cGameObj *pObj) {
+    enum {
+        HIT_MAX = 20
+    };
+    cCollisionUnit *hit[HIT_MAX];
+    memset(hit, 0, sizeof(hit));
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->getHit(hit, HIT_MAX);
+        for (int i = 0; i < HIT_MAX; i++) {
+            cCollisionUnit *pHit = hit[i];
+            if (!pHit) {
+                break;
+            }
+            cDamageUnit *pUnit = (cDamageUnit *)pHit->m_UserData.get(cCollisionUserData::KEY_DAMAGE);
+            if (pUnit->m_pObj == pObj) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM(reset__13cDamageManage);
+cDamageManage::cDamageManage() {
+}
 
-INCLUDE_ASM(init__13cDamageManage);
+void cDamageManage::reset() {
+    for (u32 i = 0; i < GIVE_NUM; i++) {
+        m_Give[i].init();
+    }
+    for (u32 i = 0; i < TAKE_NUM; i++) {
+        m_Take[i].init();
+    }
+    m_NoGive.setType(cDamageUnit::TYPE_NONE);
+    m_NoTake.setType(cDamageUnit::TYPE_NONE);
+    for (u32 i = 0; i < GIVE_COLL_NUM; i++) {
+        g_DamageGiveColl[i].init();
+        g_DamageGiveColl[i].m_No = i;
+    }
+    for (u32 i = 0; i < TAKE_COLL_NUM; i++) {
+        g_DamageTakeColl[i].init();
+        g_DamageTakeColl[i].m_No = i;
+    }
+}
 
-INCLUDE_ASM(releaseAll__13cDamageManage);
+void cDamageManage::init() {
+    reset();
+}
 
-INCLUDE_ASM(move__13cDamageManage);
+void cDamageManage::releaseAll() {
+    releaseAllGive();
+    releaseAllTake();
+}
 
-INCLUDE_ASM(CreateDamageGive__13cDamageManage8DMG_KINDP8cGameObj);
+void cDamageManage::move() {
+    if (m_HitStop) {
+        m_HitStop--;
+        return;
+    }
+    for (u32 i = 0; i < GIVE_NUM; i++) {
+        cDamageGive *pGive = &m_Give[i];
+        if (pGive->m_IsUsed) {
+            pGive->updatePos();
+        }
+    }
+    for (u32 i = 0; i < TAKE_NUM; i++) {
+        cDamageTake *pTake = &m_Take[i];
+        if (pTake->m_IsUsed) {
+            pTake->reset();
+        }
+    }
+    for (u32 i = 0; i < GIVE_NUM; i++) {
+        cDamageGive *pGive = &m_Give[i];
+        if (pGive->m_IsUsed) {
+            pGive->checkHit();
+            pGive->stepFlash();
+        }
+    }
+    for (u32 i = 0; i < TAKE_NUM; i++) {
+        cDamageTake *pTake = &m_Take[i];
+        if (pTake->m_IsUsed) {
+            pTake->move();
+            pTake->stepFlash();
+        }
+    }
+}
 
-INCLUDE_ASM(ReleaseDamageGive__13cDamageManageP11cDamageGive);
+cDamageGive *cDamageManage::CreateDamageGive(DMG_KIND kind, cGameObj *pObj) {
+    cDamageGive *pGive = getFreeGive();
+    if (pGive) {
+        return pGive->setup(kind, pObj) ? pGive : 0;
+    }
+    return 0;
+}
 
-INCLUDE_ASM(releaseAllGive__13cDamageManage);
+int cDamageManage::ReleaseDamageGive(cDamageGive *pGive) {
+    if (!pGive) {
+        return 0;
+    }
+    pGive->releaseColl();
+    pGive->init();
+    return 1;
+}
 
-INCLUDE_ASM(getFreeGive__13cDamageManage);
+void cDamageManage::releaseAllGive() {
+    for (u32 i = 0; i < GIVE_NUM; i++) {
+        ReleaseDamageGive(&m_Give[i]);
+    }
+}
 
-INCLUDE_ASM(CreateDamageTake__13cDamageManageP8cGameObj8DMG_KIND);
+cDamageGive *cDamageManage::getFreeGive() {
+    for (u32 i = 0; i < GIVE_NUM; i++) {
+        cDamageGive *pGive = &m_Give[i];
+        if (!pGive->m_IsUsed) {
+            return pGive;
+        }
+    }
+    return &m_NoGive;
+}
 
-INCLUDE_ASM(ReleaseDamageTake__13cDamageManageP11cDamageTake);
+cDamageTake *cDamageManage::CreateDamageTake(cGameObj *pObj, DMG_KIND kind) {
+    cDamageTake *pTake = getFreeTake();
+    if (pTake) {
+        return pTake->setup(pObj, kind) ? pTake : 0;
+    }
+    return 0;
+}
 
-INCLUDE_ASM(releaseAllTake__13cDamageManage);
+int cDamageManage::ReleaseDamageTake(cDamageTake *pTake) {
+    if (!pTake) {
+        return 0;
+    }
+    pTake->releaseColl();
+    pTake->init();
+    return 1;
+}
 
-INCLUDE_ASM(getFreeTake__13cDamageManage);
+void cDamageManage::releaseAllTake() {
+    for (u32 i = 0; i < TAKE_NUM; i++) {
+        ReleaseDamageTake(&m_Take[i]);
+    }
+}
 
-INCLUDE_ASM(setHitStop__13cDamageManagei);
+cDamageTake *cDamageManage::getFreeTake() {
+    for (u32 i = 0; i < TAKE_NUM; i++) {
+        cDamageTake *pTake = &m_Take[i];
+        if (!pTake->m_IsUsed) {
+            return pTake;
+        }
+    }
+    return &m_NoTake;
+}
 
-INCLUDE_ASM(CkHitStop__13cDamageManage);
+void cDamageManage::setHitStop(int frame) {
+    m_HitStop = frame;
+}
 
-INCLUDE_ASM(releaseOf__13cDamageManagePC8cGameObj);
+int cDamageManage::CkHitStop() {
+    return m_HitStop != 0;
+}
 
-INCLUDE_ASM(func_001FE428);
+void cDamageManage::releaseOf(const cGameObj *pObj) {
+    for (u32 i = 0; i < GIVE_NUM; i++) {
+        cDamageGive *pGive = &m_Give[i];
+        if (pGive->m_IsUsed && pGive->m_pObj == pObj) {
+            ReleaseDamageGive(pGive);
+        }
+    }
+    for (u32 i = 0; i < TAKE_NUM; i++) {
+        cDamageTake *pTake = &m_Take[i];
+        if (pTake->m_IsUsed && pTake->m_pObj == pObj) {
+            ReleaseDamageTake(pTake);
+        }
+    }
+}
 
-INCLUDE_ASM(__tf11cDamageUnit);
-
-INCLUDE_ASM(_$_11cDamageUnit);
-
-INCLUDE_ASM(__tf11cDamageGive);
-
-INCLUDE_ASM(getFreeColl__11cDamageGive);
-
-INCLUDE_ASM(__tf11cDamageTake);
-
-INCLUDE_ASM(getFreeColl__11cDamageTake);
-
-INCLUDE_ASM(func_001FE698);
+cDamageColl g_DamageGiveColl[GIVE_COLL_NUM];
+cDamageColl g_DamageTakeColl[TAKE_COLL_NUM];
+cDamageManage g_DmgManage;

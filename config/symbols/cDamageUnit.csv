@@ -37,3 +37,5 @@ main,0x1fe2b8,releaseAllTake__13cDamageManage,ours
 main,0x1fe310,getFreeTake__13cDamageManage,ours
 main,0x1fe348,setHitStop__13cDamageManagei,ours
 main,0x1fe370,releaseOf__13cDamageManagePC8cGameObj,ours
+main,0x1fe428,__static_initialization_and_destruction_0$cDamageUnit,static
+main,0x1fe698,_GLOBAL_$I$src_cDamageUnit.cpp,static

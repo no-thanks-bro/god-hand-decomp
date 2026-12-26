@@ -30,6 +30,13 @@ public:
         }
     }
 
+    bool isSuspend() const {
+        if (m_ModelFlag & MODEL_SUSPEND) {
+            return true;
+        }
+        return false;
+    }
+
     u32 m_IdFlag;          /* 0x2D0: the group of m_Id as one bit */
     u8 field_0x2d4[0x1C];  /* 0x2D4 */
     int field_0x2f0;       /* 0x2F0 */

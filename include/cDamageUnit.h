@@ -57,9 +57,11 @@ public:
         TYPE_GIVE,
         TYPE_TAKE
     };
+    enum eFlag {
+        FLAG_THROUGH_WALL = 0 /* number of the bit: walls do not stop the blow */
+    };
 
-    cDamageUnit() {
-        m_Flag = 0;
+    cDamageUnit() : m_Flag(0) {
         m_pColl = 0;
     }
     virtual ~cDamageUnit() {}
@@ -82,13 +84,17 @@ public:
     int AddDamageCollSphere(const cMatrix &mtx, const cVec &pos, f32 radius);
     int AddDamageCollCylinder(const cMatrix &mtx, const cVec &pos, const cVec &rot, f32 height, f32 radius);
     int isHit(const cGameObj *pObj);
-    /* GUESS: the name; the game only shows the code */
+    /* GUESS: the names of these four; the game only shows the code */
+    void setHitVec(const cVec &vec) { m_HitVec = vec; }
+    void setType(eType type) { m_Type = type; }
+    void setNo46(s16 no) { field_0x46 = no; }
     void setHandOn(int a, s16 b) {
         field_0x44 = b;
         field_0x40 = a;
     }
+    void addColl(cDamageColl *pColl);
 
-    u32 m_Flag;           /* 0x00 bit 0: also through walls */
+    u32 m_Flag;           /* 0x00 eFlag */
     cVec m_HitVec;        /* 0x10 direction of the blow */
     cVec m_HitPos;        /* 0x20 */
     cGameObj *m_pObj;     /* 0x30 it belongs to this one */
@@ -109,6 +115,7 @@ public:
 class cDamageGive : public cDamageUnit {
 public:
     cDamageGive();
+    virtual ~cDamageGive();
     virtual cDamageColl *getFreeColl() {
         for (u32 i = 0; i < GIVE_COLL_NUM; i++) {
             if (!g_DamageGiveColl[i].m_IsUsed) {
@@ -130,6 +137,7 @@ public:
 class cDamageTake : public cDamageUnit {
 public:
     cDamageTake();
+    virtual ~cDamageTake();
     virtual cDamageColl *getFreeColl() {
         for (u32 i = 0; i < TAKE_COLL_NUM; i++) {
             if (!g_DamageTakeColl[i].m_IsUsed) {
