@@ -40,9 +40,11 @@ Checked here, an error stops the build:
     config/module_sections.csv); the copy in a later file is taken out here;
   - a complete file has all its inline functions, and each section has the size of its place.
 
-A file that is not complete (INCLUDE_ASM or INCLUDE_DATA of include/include_asm.h; --partial):
+A file that is not complete (INCLUDE_ASM, INCLUDE_INLINE or INCLUDE_DATA of include/include_asm.h; --partial):
   - each INCLUDE_ASM left a function of two words, which gets the code of the game, in a module with its relocations;
-  - its inline functions need no line: those that the compiler does not write come from the assembly;
+  - its inline functions need no line in a module: those that the compiler does not write come from the assembly;
+  - in main they stand in .text, so one that is not written yet needs its line, INCLUDE_INLINE with name and size. It is put where
+    the game has it (waiting()): a function of this file, of this size, behind all ordinary ones. All others are compared;
   - every written function must already be the game's: the same size and words;
   - .data, .rodata and .bss come from the game's file, so the object's own go: a variable with a name becomes a
     reference to that name (its contents are compared here), a literal or static variable the address that the
@@ -56,7 +58,7 @@ import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STUB = 0x00DEC0DE                                       # first word of an INCLUDE_ASM
+STUB = 0x00DEC0DE                                       # first word of an INCLUDE_ASM or INCLUDE_INLINE; the second is 0 or the size
 LOCAL, GLOBAL, WEAK = 0, 1, 2
 FUNC, SECTION = 2, 3
 ABS = 0xFFF1
@@ -223,8 +225,9 @@ class Function:
     def __init__(self, e, k, sec):
         s = e.syms[k]
         self.sym, self.sec, self.lo, self.hi, self.name = k, sec, s[1], s[1] + s[2], e.sym_name(s)
-        self.static = s[3] >> 4 == LOCAL
+        self.static, self.weak = s[3] >> 4 == LOCAL, s[3] >> 4 == WEAK
         self.stub = s[2] == 8 and word(e.body[sec], s[1]) == STUB
+        self.inline = word(e.body[sec], s[1] + 4) if self.stub else 0       # the size in an INCLUDE_INLINE
         self.at = self.long = self.theirs = None
 
     def game(self, row):
@@ -329,12 +332,35 @@ def unused(e, text, live, funcs):
             for sec, rel in e.rels.items() if e.name[sec] == '.data'}
 
 
+def waiting(kept, lines, unit, size):
+    """kept with the functions of the INCLUDE_INLINE lines among them, each at the game's place, as an empty function in front of the next one."""
+    rows, given = unit['functions'], unit.get('names', {})
+    place = {n: i for i, r in enumerate(rows) for n in (r[0], given.get(r[0])) if n}
+    for f in sorted(lines, key=lambda f: place.get(f.name, 0), reverse=True):
+        if f.name not in place:
+            raise Error('INCLUDE_INLINE(%s): the game has no function of this name in this file' % f.name)
+        i = place[f.name]
+        if f.inline != rows[i][2]:
+            raise Error('INCLUDE_INLINE(%s): it has %d bytes in the game, not %d' % (f.name, rows[i][2], f.inline))
+        last = next((g for g in kept if place.get(g.name, -1) > i and not g.weak and not g.name.startswith('_GLOBAL_$')), None)
+        if last:
+            raise Error('INCLUDE_INLINE(%s): the game has it in front of %s, where the compiler writes no inline function' % (f.name, last.name))
+        k = next((k for k, g in enumerate(kept) if place.get(g.name, -1) > i), len(kept))
+        f.lo = f.hi = kept[k].lo if k < len(kept) else size
+        kept = kept[:k] + [f] + kept[k:]
+    return kept
+
+
 def strip(e, unit, read, partial, say):
     """What the linker did to a file of main: .text without the functions that nobody uses, with what it left of them."""
     if '.text' not in e.name:
         return
     text = e.name.index('.text')
     funcs, code = functions(e, text), e.body[text]
+    lines = [f for f in funcs if f.inline]
+    if lines and not partial:
+        raise Error('INCLUDE_INLINE in a file that is built as complete')
+    funcs = [f for f in funcs if not f.inline]
     here = [unit.get('names', {}).get(f[0], f[0]) for f in unit['functions']]
     target = targets(e, text)
     live = staying(e, text, funcs, target, set(here) | {f[0] for f in unit['functions']})
@@ -343,6 +369,7 @@ def strip(e, unit, read, partial, say):
     if gone:
         unit['removed'] = ' (taken out, because the game has no function of this name in this file: %s; one that it has without a name needs a given name, tools/given.py)' % ' '.join(
             f.name for f in gone)
+    kept = waiting(kept, lines, unit, len(code))
     ordinary(e, unit, None, kept)                           # an error when they are not the game's
     if not partial:
         for sec, rel in unused(e, text, live, funcs).items():
@@ -351,24 +378,28 @@ def strip(e, unit, read, partial, say):
             target = {**{k: v for k, v in target.items() if k[0] != sec}, **moved}
             e.rels[sec] = [r for _, r in keep]
 
-    out, new = bytearray(), {}
+    out, new, before = bytearray(), {}, ([], [])
     ends = [unit['sections']['.text'][0]] + [f.at + f.long for f in kept]
     for i, f in enumerate([None] + kept):
         if f:
             out += bytes(-len(out) % 8)
             new[f.sym] = len(out)
-            out += code[f.lo:f.hi]
+            out += struct.pack('<2I', STUB, f.inline) if f.inline else code[f.lo:f.hi]
         lo, up = ends[i], kept[i].at if i < len(kept) else unit['sections']['.text'][1]
         want = [read(a) for a in unit.get('leftovers', ()) if lo <= a < up]
         a, z = f.hi if f else 0, kept[i].lo if i < len(kept) else len(code)
         have = [word(code, g.hi - 4) for g in gone if a <= g.lo < z and g.hi - g.lo & 4]
-        rest = iter(want)
+        for w in want:
+            out += bytes(-len(out) % 8) + struct.pack('<2I', w, 0)
+        have, want = before[0] + have, before[1] + want
+        before = have, want
+        if i < len(kept) and kept[i].inline:                # on which side of it the removed ones stood is not known
+            continue
+        before, rest = ([], []), iter(want)
         if have != want:
             say('%safter %s: the source gives [%s], the game has [%s]' % (
                 '' if all(any(x == y for y in rest) for x in have) else 'WRONG ', f.name if f else 'the start',
                 ' '.join('%08x' % x for x in have), ' '.join('%08x' % x for x in want)))
-        for w in want:
-            out += bytes(-len(out) % 8) + struct.pack('<2I', w, 0)
 
     def moved(off):
         f = next((f for f in funcs if f.lo <= off < f.hi), None) or next((f for f in funcs if f.hi == off), None)
@@ -397,6 +428,8 @@ def strip(e, unit, read, partial, say):
     for k, s in enumerate(e.syms):
         if k in dead:                                       # another file has it, or nobody
             s[1:] = [0, 0, s[3], 0, ABS] if s[3] >> 4 == LOCAL else [0, 0, GLOBAL << 4, 0, 0]
+        elif k in new:
+            s[1] = new[k]
         elif s[5] == text and s[3] & 15 != SECTION:
             s[1] = moved(s[1]) or 0
 
@@ -583,6 +616,8 @@ def fit(data, unit, bytes_of, partial, module=None, say=lambda s: None):
             e.rename(s, want[0])
     if not module:
         strip(e, unit, read, partial, say)
+    elif any(f.inline for i, n in enumerate(e.name) if n.startswith(('.text', '.gnu.linkonce.t.')) and e.sh[i][1] == 1 for f in functions(e, i)):
+        raise Error('INCLUDE_INLINE in a module, where an inline function needs no line')
     plain = ordinary(e, unit, module)
     own = inline(e, unit, partial)
     check_tables(e, unit)
@@ -625,9 +660,9 @@ def fit(data, unit, bytes_of, partial, module=None, say=lambda s: None):
 
 @functools.lru_cache(None)
 def partial(src):
-    """Does a source file still have an INCLUDE_ASM or INCLUDE_DATA?"""
+    """Does a source file still have an INCLUDE_ASM, INCLUDE_INLINE or INCLUDE_DATA?"""
     with open(os.path.join(ROOT, src), encoding='utf-8') as f:
-        return re.search(r'^\s*INCLUDE_(ASM|DATA)\b', f.read(), re.M) is not None
+        return re.search(r'^\s*INCLUDE_(ASM|INLINE|DATA)\b', f.read(), re.M) is not None
 
 
 def notes():
@@ -651,7 +686,7 @@ def main():
     ap.add_argument('--unit', required=True)
     ap.add_argument('--module')
     ap.add_argument('-o', '--out', required=True)
-    ap.add_argument('--partial', action='store_true', help='the source still has INCLUDE_ASM or INCLUDE_DATA')
+    ap.add_argument('--partial', action='store_true', help='the source still has INCLUDE_ASM, INCLUDE_INLINE or INCLUDE_DATA')
     ap.add_argument('-v', action='store_true', help='also the leftovers that no function of the source gives')
     a = ap.parse_args()
     import image

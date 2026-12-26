@@ -141,7 +141,7 @@ def rewrite(text, code, old, new, alone, look, marks=None):
     made = given.MADE_UP.match(old)
     if made:                                    # alone in INCLUDE_ASM, elsewhere with its arguments behind it
         ob = "func_" + made[1]
-        text = re.sub(r"(INCLUDE_ASM\(\s*)%s(?:__\w+)?(?=\s*\))" % ob, lambda m: m[1] + new, text)
+        text = re.sub(r"(INCLUDE_(?:ASM|INLINE)\(\s*)%s(?:__\w+)?(?=\s*[,)])" % ob, lambda m: m[1] + new, text)
         text = outside(text, lambda t: re.sub(r"\b%s__\w+" % ob, lambda m: new, t))
     elif old != ob:
         text = outside(text, lambda t: re.sub(r"(?<![\w$.])%s(?![\w$])" % re.escape(old), lambda m: new, t))

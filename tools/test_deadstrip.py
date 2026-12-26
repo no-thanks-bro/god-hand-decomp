@@ -118,6 +118,47 @@ def changed(name, words):
     return [(n, words if n == name else w, k) for n, w, k in SOURCE]
 
 
+def waiting():
+    """INCLUDE_INLINE: the line stands anywhere in the source, the function comes from the game's file, at its place."""
+    made = lambda n, size=8: (n, [D.STUB, size], '.weak')     # noqa: E731
+    game2 = unit(functions=[[n if n != 'func_00100030' else 'late__3Foo', a, z] for n, a, z in unit()['functions']])
+    # the game: keep1, helper, late (inline), keep2 (inline here), as the compiler writes them behind the ordinary functions
+    source = [f for f in SOURCE if f is not TABLED and f is not KEEP2] + [KEEP2[:2] + ('.weak',)]
+    want = bytes(game())
+    DATA[3] = DATA[3].replace('tabled__Fv', 'late__3Foo')
+    try:
+        for what, src in (('in front', [made('late__3Foo')] + source), ('behind', source + [made('late__3Foo')]), ('at its place', source[:-1] + [made('late__3Foo'), source[-1]])):
+            e, say = fit(src, True, info=dict(game2))
+            s = [s for s in e.syms if e.sym_name(s) == 'late__3Foo']
+            check('INCLUDE_INLINE %s: the code of the game' % what, linked(e) == want and not say, (linked(e).hex(' ', 4), say))
+            check('INCLUDE_INLINE %s: its name leads to the place' % what, len(s) == 1 and s[0][1:3] == [0x30, 8] and s[0][3] == D.WEAK << 4 | D.FUNC, s)
+        two = [made('late__3Foo'), made('keep2__Fv', 16)] + source[:-1]
+        e, _ = fit(two, True, info=dict(game2))
+        check('INCLUDE_INLINE: two of them', linked(e) == want, linked(e).hex(' ', 4))
+        for size in (0x00DEC0DE, 4, 12, 16):
+            refused('INCLUDE_INLINE with a wrong size (%d)' % size, 'it has 8 bytes in the game, not %d' % size, [made('late__3Foo', size)] + source, True, info=dict(game2))
+        ordinary = source[:-1] + [KEEP2]
+        refused('INCLUDE_INLINE in front of an ordinary function', 'in front of keep2__Fv, where', [made('late__3Foo')] + ordinary, True, info=dict(game2))
+        stub = source[:-1] + [('keep2__Fv', [D.STUB, 0], '.globl')]
+        refused('INCLUDE_INLINE in front of an INCLUDE_ASM', 'in front of keep2__Fv, where', [made('late__3Foo')] + stub, True, info=dict(game2))
+        refused('INCLUDE_INLINE of an ordinary function', 'in front of helper__Fv, where', [made('keep1__Fv', 24)] + [f for f in SOURCE if f is not KEEP1], True)
+        refused('INCLUDE_INLINE of a function that the file does not have', 'no function of this name in this file', [made('other__3Foo')] + source, True, info=dict(game2))
+        refused('INCLUDE_INLINE in a complete file', 'INCLUDE_INLINE in a file that is built as complete', [made('late__3Foo')] + source, info=dict(game2))
+        refused('an inline function without a line', 'function 3 of the file is late__3Foo in the game', source, True, info=dict(game2))
+        wrong = source[:-1] + [('keep2__Fv', KEEP2[1][:-1] + [0x24020018], '.weak')]
+        refused('another inline function that differs, beside an INCLUDE_INLINE', 'keep2__Fv differs from the game at +0xC', [made('late__3Foo')] + wrong, True, info=dict(game2))
+        long = source[:-1] + [('keep2__Fv', KEEP2[1] + [NOP], '.weak')]
+        refused('another inline function that is too long, beside an INCLUDE_INLINE', 'keep2__Fv has 0x14 bytes', [made('late__3Foo')] + long, True, info=dict(game2))
+    finally:
+        DATA[3] = DATA[3].replace('late__3Foo', 'tabled__Fv')
+    with tempfile.TemporaryDirectory(dir=os.path.join(D.ROOT, 'build')) as d:
+        for line, open_ in (('INCLUDE_INLINE(late__3Foo, 8);', True), ('INCLUDE_ASM(a);', True), ('INCLUDE_DATA', True), ('/* INCLUDE_INLINE */', False)):
+            with open(os.path.join(d, 'a.cpp'), 'w') as f:
+                f.write('int a;\n%s\n' % line)
+            D.partial.cache_clear()
+            check('a file with the line %s is %s' % (line, 'not complete' if open_ else 'complete'), D.partial(os.path.join(d, 'a.cpp')) == open_)
+
+
 def counted():
     """tools/progress.py on src/cHeap.cpp with one change: only a function that the linker takes out may stay without a comparison.
     The file must have no initialiser: the name of that function contains the path of the source."""
@@ -156,6 +197,9 @@ def counted():
         check('counted: a function under a wrong name', any('0x2a96c0' in t for t in got[2]), got)
         got = version(whole, whole + 'int notInTheGame(int a) {\n    return a * 3;\n}\n')
         check('counted: a removed function between the others', got == (n, [], []), got)
+        # INCLUDE_INLINE: the compiler's own object with the line of a function that the source has not: neither counted nor asked for
+        got = version(whole, '#include "include_asm.h"\nINCLUDE_INLINE(getSize__5cPoolUiUiUi, 32);\n')
+        check('counted: an INCLUDE_INLINE counts as not done', got == (n - 1, [], []), got)
         got = version('', 'void %s() {\n}\n' % named[:-4])
         check('counted: a function that the game has in another file (%s)' % named, len(got[2]) == 1 and named in got[2][0] and 'another file' in got[2][0], got)
     finally:
@@ -208,6 +252,7 @@ def main():
     check('every 8 bytes between the functions are a leftover', D.left(rows, 0x100, 0x138) == [0x110, 0x118, 0x128, 0x130], D.left(rows, 0x100, 0x138))
     e, say = fit([(n, w[:-1] + [NOP], k) if n == 'dead1__Fv' else (n, w, k) for n, w, k in SOURCE], left={**LEFT, 0x18: NOP})
     check('a removed function that ended with a nop: its leftover is empty and keeps its place', linked(e) == bytes(game({**LEFT, 0x18: NOP})) and not say, say)
+    waiting()
     counted()
     print('test_deadstrip.py: %s' % ('%d FAILED' % len(FAILED) if FAILED else 'all passed'))
     return 1 if FAILED else 0

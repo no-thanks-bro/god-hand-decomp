@@ -531,4 +531,4 @@ static void drawFace(const cVec *pPos, int isQuad, u32 color) {
     }
 }
 
-INCLUDE_ASM(sortMinMax__16cCollisionScrollR4cVecT1);
+INCLUDE_INLINE(sortMinMax__16cCollisionScrollR4cVecT1, 32);

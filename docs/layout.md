@@ -47,6 +47,7 @@ The libraries of Sony and CRI and the runtime library of the compiler are not pa
 - `/* GUESS: ... */`: something the game does not prove, for example a member that nothing uses, or a function that the linker removed and
   of which only a text is left.
 - `INCLUDE_ASM(name);`: a function that is not written yet; the build puts the game's own code there.
+- `INCLUDE_INLINE(name, size);`: the same in main for an inline function that the compiler wrote out behind the ordinary ones; its place and size are those of the game.
 
 `python3 tools/check_rules.py --list` shows every `FAKE` and `GUESS`.
 

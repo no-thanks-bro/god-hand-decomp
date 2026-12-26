@@ -20,7 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Item = collections.namedtuple('Item', 'path kind scope name params first last text')
 HIDE = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|^[ \t]*#(?:[^\n\\]|\\.|\\\n)*', re.S | re.M)
-ASM = re.compile(r'^[ \t]*INCLUDE_ASM\([^)]*?([\w$.]+)"?\s*\)', re.M)
+ASM = re.compile(r'^[ \t]*INCLUDE_(?:ASM\([^)]*?|INLINE\(\s*)([\w$.]+)"?\s*(?:,\s*\w+\s*)?\)', re.M)
 FUNC = re.compile(r'((?:~?\w+(?:<[^<>()]*>)?\s*::\s*)*)(operator\s*(?:\(\s*\)|[^\s(]+(?:\s*\[\s*\])?)|~?\w+(?:<[^<>()]*>)?)\s*\(')
 SCOPE = re.compile(r'(?:^|[\s>])(class|struct|union)\s+(\w+(?:<[^{;]*>)?)?\s*(?::[^{;(]*)?$')
 NOT = {'if', 'for', 'while', 'switch', 'return', 'sizeof', 'throw', '__attribute__', 'asm', '__asm__'}

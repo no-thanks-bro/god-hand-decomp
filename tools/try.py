@@ -184,7 +184,7 @@ def module_file(src):
 
 
 class Object(objcmp.Obj):
-    """An object without the marks of INCLUDE_ASM: their names are undefined, as those of other files are.
+    """An object without the marks of INCLUDE_ASM and INCLUDE_INLINE: their names are undefined, as those of other files are.
     marks: {name: (section, offset, size)}"""
 
     def __init__(self, path):
@@ -193,7 +193,7 @@ class Object(objcmp.Obj):
         self.marks = {}
         for s in e.syms:
             if s[3] & 15 == deadstrip.FUNC and s[2] == 8 and 0 < s[5] < len(e.sh) and \
-                    bytes(e.body[s[5]][s[1]:s[1] + 8]) == struct.pack("<2I", deadstrip.STUB, 0):
+                    deadstrip.word(e.body[s[5]], s[1]) == deadstrip.STUB:
                 self.marks[e.sym_name(s)] = (s[5], s[1], s[2])
                 s[1:] = [0, 0, deadstrip.GLOBAL << 4, 0, 0]
         if self.marks:
