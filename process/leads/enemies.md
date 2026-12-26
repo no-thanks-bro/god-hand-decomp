@@ -126,6 +126,10 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
   the `INCLUDE_ASM` line together (`tools/rename_func.py` refuses names of the form `func_ADDRESS__...`; a real name goes through it).
   0x2022d0 is `setup`, 0x268500 `vfunc_20`, 0x26f200 `setAnger`, 0x26f2b8 `isDamage`, 0x26f2f0 `vfunc_26`, 0x26f318 `isDeadHit`, 0x2767e0 `getDamageTake` (inline).
 - A test of the kind with `xori; bnez` is `isKind(OBJ_ID_EM11)` (inline, `cEm00.h`); `field_0x564 == x` gives `li; bne`.
+- `getParts(n)` whose result is copied once more (`lw v0; daddu a0,v0`), the last one of a row not: one variable `pParts` for all, filled by `getBodyParts(n)` (inline, `cEm00.h`).
+- `slti 0x216; beqz; slti 0x214` (the upper limit first) is a `switch` with the two kinds. `objId.h` has all kinds from `OBJ_ID_EM00` to `OBJ_ID_EM7E` and those of `cOmWeapon`.
+- `field_0x16ec` is the time that it is angry, `field_0x16f0` the colour (1 as usual, 0 red), flag 0x800 of `m_Flag` its effect: all in 0x268788, still to be written.
+- Still without a header, needed by S35: `cOmWeapon` (`SetBreak`, `setFall`, `setParent(cGameObj *, u32, const cVec &, const cVec &)`), `cOm60` (`setThrow(const cVec &, f32)`).
 - `func_002609A8(damage?, ..)` fills both records at 0x1870 and 0x1884 (4 `int`, 1 `s16`), 0x2609e0 the first, 0x2609f8 the second; `func_00260B30` reads them.
 - `m_Flag` (0x16d0), `m_Flag2` (0x16d4): flags, tested in more than 170 functions. A bit gets its name in one `enum` in the class, by whoever proves it.
 

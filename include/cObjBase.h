@@ -88,7 +88,9 @@ public:
     GP_KAGE_WORK *m_pKageWork;           /* 0x450: two of them */
     u8 field_0x454[0xC];                 /* 0x454 */
     cVec field_0x460;                    /* 0x460 */
-    u8 field_0x470[0x10];                /* 0x470 */
+    u8 field_0x470[0x4];                 /* 0x470 */
+    int m_FloorAttr;                     /* 0x474 GUESS: the kind of the ground on which it stands, 0 = none */
+    u8 field_0x478[0x8];                 /* 0x478 */
     cVec field_0x480;                    /* 0x480 */
     cVec m_PosOld;                       /* 0x490 GUESS: cGameObj::setPos sets it together with *m_pPos */
     int field_0x4a0;                     /* 0x4A0 */

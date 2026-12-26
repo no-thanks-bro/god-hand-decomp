@@ -40,12 +40,22 @@ class cEm00 : public cEmBase {
 public:
     /* m_Flag */
     enum {
+        FLAG_DIZZY_EFFECT = 0x80,      /* the effect of m_DizzyTime is there */
+        FLAG_DARK_EFFECT = 0x100,      /* the effect of moveDarkEffect is there */
+        FLAG_LOOK_PLAYER = 0x400,      /* turns its head to the player */
+        FLAG_NOSE_DISP = 0x400000,     /* the other nose is drawn */
         FLAG_START_ACTION = 0x20000000 /* StartAction was called; a new place to sit takes it away */
     };
     /* m_Flag2 */
     enum {
         FLAG2_CLOTH_WIND = 0x20, /* isClothWind */
-        FLAG2_NO_LOST = 0x1000   /* setNoLost */
+        FLAG2_NO_LOST = 0x1000,  /* setNoLost */
+        FLAG2_NECK_OFF = 0x80000000 /* setNeckMoveOff */
+    };
+    /* its effects: the numbers for SetEffect and KillEffect */
+    enum {
+        EFFECT_NO_DIZZY = 3,
+        EFFECT_NO_DARK = 4
     };
 
     cEm00();
@@ -67,6 +77,7 @@ public:
     void offSunglass(bool a);
     void setEm65Separate();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
+    cParts *getBodyParts(int no) { return getParts(no); } /* GUESS: the name; moveNeck and moveShake go through it */
     int isKind(eObjId id) { return field_0x564 == id; } /* GUESS: the name */
     int ckGoto();
     bool CkActive();
@@ -350,22 +361,22 @@ public:
     int func_00262A10();
     int func_00262AA8();
     int func_00268068(int a);
-    int func_00268408();
-    void func_00268508();
-    void func_002685D0();
+    int ckR700FloorAction(); /* GUESS: the name; the state 134 on some kinds of ground in the room r700 */
+    void moveDizzyEffect();
+    void moveDarkEffect(); /* it glows in the dark world */
     void func_00268788();
     void func_00268DC8();
-    void func_00269AC0();
-    void func_00269B50();
-    void func_0026A018();
-    void func_0026A200();
-    void func_0026A338();
-    void func_0026A3D8();
-    void func_0026A558();
+    void dispNose();
+    void moveNeck();
+    void moveEm64Look();
+    void moveEm22Swell(); /* some of its parts grow for m_SwellTime */
+    void startShake();
+    void moveShake();
+    void moveEm51Texture();
     void func_0026A638(int a);
     void func_0026A838(int a);
     void func_0026A938(int a, int b);
-    cOmWeapon *func_0026AA30(eObjId id);
+    cOmWeapon *createWeapon(eObjId id); /* 0: it could not be made */
     void func_0026AB20(cOmWeapon *pWeapon, eObjId id);
     void func_0026ADF8(cOmWeapon *pWeapon, int a);
     void func_0026AF20(cOmWeapon *pWeapon, int a);
@@ -512,10 +523,10 @@ public:
     int field_0x16e8;             /* 0x16E8 */
     int field_0x16ec;             /* 0x16EC */
     f32 field_0x16f0;             /* 0x16F0 */
-    f32 field_0x16f4;             /* 0x16F4 */
+    f32 m_LookAng;                /* 0x16F4: how far it turns its head and shoulders to the player */
     int field_0x16f8;             /* 0x16F8 */
-    f32 field_0x16fc;             /* 0x16FC */
-    u8 field_0x1700;              /* 0x1700 */
+    f32 m_ShakeAng;               /* 0x16FC: the upper part of the body shakes: startShake, moveShake */
+    u8 m_ShakeCount;              /* 0x1700: odd: to the other side */
     u8 field_0x1701[0x3];         /* 0x1701 */
     f32 field_0x1704;             /* 0x1704 */
     f32 field_0x1708;             /* 0x1708 */
@@ -555,7 +566,7 @@ public:
     MESH *field_0x1790;           /* 0x1790 */
     MESH *field_0x1794;           /* 0x1794 */
     MESH *field_0x1798;           /* 0x1798 */
-    MESH *field_0x179c;           /* 0x179C */
+    MESH *m_pNoseMesh;            /* 0x179C */
     cGameObj *field_0x17a0;       /* 0x17A0 */
     int field_0x17a4;             /* 0x17A4 */
     int field_0x17a8;             /* 0x17A8 */
@@ -579,14 +590,14 @@ public:
     int field_0x17c4;             /* 0x17C4 */
     s16 field_0x17c8;             /* 0x17C8 */
     s16 field_0x17ca;             /* 0x17CA */
-    f32 field_0x17cc;             /* 0x17CC */
+    f32 m_DizzyTime;              /* 0x17CC: while it is stunned */
     u32 field_0x17d0;             /* 0x17D0 */
-    f32 field_0x17d4;             /* 0x17D4 */
+    f32 m_SwellMax;               /* 0x17D4 */
     u8 field_0x17d8[0x8];         /* 0x17D8 */
     CLOTH_INFO m_Cloth;           /* 0x17E0 */
     PEN_INFO *m_pPen;             /* 0x1860 */
     u8 field_0x1864;              /* 0x1864 */
-    s8 field_0x1865;              /* 0x1865 */
+    s8 m_SwellTime;               /* 0x1865: GUESS: the name; moveEm22Swell */
     u8 field_0x1866;              /* 0x1866 */
     u8 field_0x1867;              /* 0x1867 */
     u8 field_0x1868;              /* 0x1868 */
