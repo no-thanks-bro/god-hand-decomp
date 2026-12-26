@@ -229,7 +229,7 @@ void cCoreSave::saveCasinoJump() {
         m_pSave->m_CasinoAngY = pJump->m_AngY;
         m_pSave->field_0x158 = pJump->field_0x12;
         m_pSave->field_0x159 = pJump->field_0x13;
-        m_pSave->field_0x16c = pJump->field_0x14;
+        m_pSave->field_0x16c = pJump->m_Flag;
     }
 }
 
@@ -243,7 +243,7 @@ void cCoreSave::loadCasinoJump() {
         jump.m_AngY = m_pSave->m_CasinoAngY;
         jump.field_0x12 = m_pSave->field_0x158;
         jump.field_0x13 = m_pSave->field_0x159;
-        jump.field_0x14 = m_pSave->field_0x16c;
+        jump.m_Flag = m_pSave->field_0x16c;
         Door.setCasinoJump(&jump);
     }
 }

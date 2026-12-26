@@ -32,8 +32,6 @@ extern cWorldTime WorldTime;
 
 extern "C" int func_0012BAF0(pl00 *);
 extern "C" void func_001F7360(cActionButton *);
-extern "C" void func_001FFE60(cDoor *, u8, u8, u32, u8);
-extern "C" void func_001FFEB8(cDoor *, u16, const cVec &, f32, u8, u32, u8);
 extern "C" void func_002D9BD0(cWorldTime *);
 extern "C" void func_002D9BD8(cWorldTime *);
 extern "C" void func_002FA470(bool); /* stops the effects or lets them go on */
@@ -296,11 +294,11 @@ void cScenario::moveObjPos(cGameObj *obj, f32 x, f32 y, f32 z, f32 angY) {
 }
 
 void cScenario::beginRoomJump(u8 a, u8 b, u32 c, u8 d) {
-    func_001FFE60(&Door, a, b, c, d);
+    Door.setDoorJump(a, b, c, d);
 }
 
 void cScenario::beginRoomJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 b, u8 c) {
-    func_001FFEB8(&Door, room, pos, angY, a, b, c);
+    Door.setRoomJump(room, pos, angY, a, b, c);
 }
 
 void cScenario::beginRoomJumpForce(u16 room, const cVec &pos, f32 angY, u8 a, u32 b, u8 c) {

@@ -1,5 +1,15 @@
 image,addr,name,from
 main,0x1ffe00,systemInit__5cDoor,ours
 main,0x1ffe08,roomInit__5cDoor,ours
+main,0x1ffe10,move__5cDoor,ours
+main,0x1ffe60,setDoorJump__5cDoorUcUcUiUc,ours
+main,0x1ffeb8,setRoomJump__5cDoorUsRC4cVecfUcUiUc,ours
 main,0x1fff30,setJump__5cDoorUsRC4cVecfUcUiUc,ours
+main,0x2000f8,jump__5cDoor,ours
+main,0x200638,keyStop__5cDoor,ours
+main,0x200658,endJump__5cDoor,ours
+main,0x2006b0,getRoomNo__5cDoorUs,ours
+main,0x2006b8,isJumpOk__5cDoor,ours
 main,0x2009b0,setCasinoJump__5cDoorPC9DOOR_JUMP,ours
+main,0x2009e8,__static_initialization_and_destruction_0$cDoor,static
+main,0x200a90,_GLOBAL_$I$src_cDoor.cpp,static

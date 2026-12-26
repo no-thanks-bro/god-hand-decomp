@@ -32,6 +32,12 @@ public:
 
     cGame();
     void init();
+    void setStep(u8 step) { /* GUESS: the name */
+        m_Step = step;
+        m_ExitStep = 0;
+        field_0x002 = 0;
+        field_0x003 = 0;
+    }
     void gameInit();
     void systemInit();
     void stageInit();

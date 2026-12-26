@@ -328,7 +328,7 @@ static int execJump(cSceAtUnit *unit, u32 trg) {
         }
         if (jump->m_pDoorFunc) {
             Sce()->SetDoorExitFunc(jump->m_pDoorFunc, jump->m_pDoorArg);
-            if (door->m_RoomNo != 0xFFFF) {
+            if (door->m_Jump.m_RoomNo != cDoor::ROOM_SAME) {
                 jump->m_pDoorFunc = 0;
             }
         }

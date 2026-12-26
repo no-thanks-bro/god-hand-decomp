@@ -1,0 +1,8 @@
+image,addr,name,from
+main,0x2a9b50,UpdateHeatLv__8cHeatSys,ours
+main,0x2a9bf0,SetHeatGageMax__8cHeatSysf,ours
+main,0x2a9c90,SetHeatLvGage__8cHeatSysf,ours
+main,0x2a9c98,GetHeatGageRate__8cHeatSys,ours
+main,0x2a9d28,GetHeatGageMin__8cHeatSys,ours
+main,0x2a9d30,__static_initialization_and_destruction_0$cHeatSys,static
+main,0x2a9da0,_GLOBAL_$I$src_cHeatSys.cpp,static

@@ -29,7 +29,8 @@ public:
     virtual void trans();
     void initData();
 
-    u8 field_0x90[0x1F0]; /* 0x090 */
+    u32 m_Flag;           /* 0x090 0x1000000: the heat gauge got much at once */
+    u8 field_0x94[0x1EC]; /* 0x094 */
     /* size 0x280 */
 };
 
