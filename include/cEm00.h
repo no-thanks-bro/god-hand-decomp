@@ -102,6 +102,13 @@ public:
     void offSunglass(bool a);
     void setEm65Separate();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
+    /* GUESS: the name; the game only shows its code */
+    void setRno(u8 no) {
+        m_Rno0 = 0;
+        m_Rno1 = no;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+    }
     cParts *getBodyParts(int no) { return getParts(no); } /* GUESS: the name; moveNeck and moveShake go through it */
     int isKind(eObjId id) { return field_0x564 == id; } /* GUESS: the name */
     int ckGoto();

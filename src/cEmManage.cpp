@@ -2,6 +2,8 @@
 #include "cCoreSave.h"
 #include "cDataManager.h"
 #include "cGame.h"
+#include "cHeatSys.h"
+#include "cCollisionScroll.h"
 #include "cEm00.h"
 #include "cEma2.h"
 #include "cEmSetParam.h"
@@ -16,6 +18,7 @@
 #include "espSys.h"
 #include "include_asm.h"
 #include "math.h"
+#include "mtx.h"
 #include "motion.h"
 #include "rnd.h"
 #include "string.h"
@@ -333,11 +336,126 @@ bool cEmManage::ChkActiveEm(cEmBase *em) {
     return false;
 }
 
-INCLUDE_ASM(GetTargetNear__9cEmManageG4cVecfffP4cObjUi);
+cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, u32 type) {
+    cObj *pNear = 0;
+    f32 diff;
+    cVec from;
+    cVec to;
+    from = pos;
+    from.y += 1.0f;
+    for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+        cEmBase *pEm = pNode->m_pEm;
+        if (pEm == 0) continue;
+        if (pEm == pSelf) continue;
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
+        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
+        if (type != 2 && pEm->isDamage() == 0) {
+            f32 height = pos.y - pEm->getLockOnPos()->y;
+            height = absF(height);
+            if (height > 1.5f) continue;
+        }
+        f32 size = 0.0f;
+        switch (pEm->field_0x564) {
+        case 0x260:
+        case 0x264:
+        case 0x265:
+            size = 4.0f;
+            break;
+        case 0x26A:
+            size = 8.0f;
+            break;
+        }
+        if (capVu0MagnitudeSqXZ(pos, *pEm->getLockOnPos()) > (range + size) * (range + size)) continue;
+        diff = Turn_dest(pos, ang, *pEm->getLockOnPos(), PI);
+        f32 absDiff = absF(diff);
+        if (absDiff > angRange) continue;
+        switch (pEm->field_0x564) {
+        case 0x260:
+        case 0x264:
+        case 0x265:
+        case 0x26A:
+            break;
+        default:
+            if (type == 0 || type == 2) {
+                to = *pEm->getLockOnPos();
+                to.y += 1.0f;
+                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) continue;
+            }
+            break;
+        }
+        pNear = pEm;
+        angRange = absDiff;
+    }
+    cObjBase **p = objbaseArray.m_pList->m_pBegin;
+    cObjBase **pEnd = objbaseArray.m_pList->m_pEnd;
+    while (p != pEnd) {
+        cObjBase **pp = p++;
+        cOmBase *pOm = (cOmBase *)*pp;
+        if (pOm->m_ModelFlag & 0x8000) continue;
+        if (pOm->m_ModelFlag & 0x80000000) continue;
+        if (!isIdInRange(pOm->m_Id, OBJ_ID_OM, 0x500)) continue;
+        if (!pOm->canTarget()) continue;
+        if (pOm == pSelf) continue;
+        if (bitTest(pOm->m_OmStat, 2)) continue;
+        cVec tgt(*pOm->getLockOnPos());
+        f32 dist = capVu0MagnitudeSqXZ(pos, tgt);
+        if (bitTest(pOm->m_OmFlag, 10) == 1) {
+            if (dist > (range * 2.0f) * (range * 2.0f)) continue;
+            f32 height = pos.y - tgt.y;
+            height = absF(height);
+            if (height > 1.5f) continue;
+            diff = Turn_dest(pos, ang, tgt, PI);
+            diff = absF(diff);
+            if (diff > angRange * 1.25f) continue;
+        } else {
+            if (dist > range * range) continue;
+            f32 height = pos.y - tgt.y;
+            height = absF(height);
+            if (height > 1.0f) continue;
+            diff = Turn_dest(pos, ang, tgt, PI);
+            diff = absF(diff);
+            if (diff > angRange) continue;
+        }
+        if (type == 0 || type == 2) {
+            if (!bitTest(pOm->m_OmFlag, 7)) {
+                to.x = tgt.x;
+                to.y = tgt.y + 1.0f;
+                to.z = tgt.z;
+                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) continue;
+            }
+        }
+        pNear = pOm;
+        angRange = diff;
+    }
+    return pNear;
+}
 
 INCLUDE_ASM(func_00291010);
 
-INCLUDE_ASM(func_002917F8);
+int cEmManage::getNearRank(cEmBase *pSelf) {
+    int num = 0;
+    f32 selfDist = capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, *pSelf->m_pPos);
+    f32 selfHeight = absF(Getplayer()->m_pPos->y - pSelf->m_pPos->y);
+    for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+        cEmBase *pEm = pNode->m_pEm;
+        if (pEm == 0) continue;
+        if (pEm == pSelf) continue;
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
+        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
+        if (pEm->m_LockOff) continue;
+        f32 dist = capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, *pEm->m_pPos);
+        f32 height = absF(Getplayer()->m_pPos->y - pEm->m_pPos->y);
+        if (dist < selfDist) {
+            if (selfHeight < 2.0f && height > 2.0f) continue;
+            num++;
+        } else {
+            if (selfHeight > 2.0f && height < 2.0f) {
+                num++;
+            }
+        }
+    }
+    return num;
+}
 
 int cEmManage::getKindEmNum(int a, int kind) {
     int num = 0;
@@ -378,7 +496,33 @@ bool cEmManage::ckNearActiveEm(const cVec &pos, cEmBase *pSelf, f32 range) {
     return false;
 }
 
-INCLUDE_ASM(SetEmAnger__9cEmManageG4cVecfff);
+cEmBase *cEmManage::SetEmAnger(cVec pos, f32 ang, f32 range, f32 angRange) {
+    cEmBase *pNear = 0;
+    f32 diff;
+    f32 nearest = range * range;
+    for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+        cEmBase *pEm = pNode->m_pEm;
+        f32 limit = 2.0f;
+        if (pEm == 0) continue;
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
+        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
+        if (pEm->m_Hp <= 0) continue;
+        f32 height = pos.y - pEm->m_pPos->y;
+        height = absF(height);
+        if (height > limit) continue;
+        f32 dist = capVu0MagnitudeSqXZ(pos, *pEm->m_pPos);
+        if (dist > range * range) continue;
+        diff = Turn_dest(pos, ang, *pEm->m_pPos, PI);
+        diff = absF(diff);
+        if (diff > angRange) continue;
+        if (pEm->setAnger() == 0) continue;
+        if (dist <= nearest) {
+            nearest = dist;
+            pNear = pEm;
+        }
+    }
+    return pNear;
+}
 
 void cEmManage::moveDarkWorld() {
     int on = 0;
@@ -883,7 +1027,71 @@ EM_NODE *cEmManage::getEmTop() {
     return m_List.m_pTop;
 }
 
-INCLUDE_ASM(func_00293138);
+int cEmManage::startPair() {
+    if (m_pPairEm == 0) return 0;
+    if (m_pPairEm2 == 0) return 0;
+    if (m_pPairEm->m_Hp <= 0) return 0;
+    if (m_pPairEm2->m_Hp <= 0) return 0;
+    if (m_pPairEm->m_Rno0 != 0) return 0;
+    if (m_pPairEm2->m_Rno0 != 0) return 0;
+    if (m_pPairEm->field_0x3ac & 0x90C) return 0;
+    if (m_pPairEm2->field_0x3ac & 0x90C) return 0;
+    if (g_EmManage.CkPlCatched()) return 0;
+    if (g_HeatSys.m_HeatMode) return 0;
+    cVec pos;
+    cVec pos2;
+    cVec from;
+    cVec to;
+    from = *Getplayer()->m_pPos;
+    from.y += 0.5f;
+    to.x = -2.0f;
+    to.y = 0.5f;
+    to.z = 15.0f;
+    to *= Getplayer()->m_Mtx;
+    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+    pos = to - from;
+    pos = pos.normalize();
+    pos *= 12.0f;
+    pos += from;
+    pos.y = Getplayer()->m_pPos->y;
+    cMatrix mtx;
+    cVec dir;
+    dir = pos - *Getplayer()->m_pPos;
+    dir.y = 0.0f;
+    f32 ang = Adjust_theta(capVu0Atan2(dir.x, dir.z) - PI / 2);
+    MtxInitRotY(mtx, ang);
+    from = pos;
+    from.y += 0.5f;
+    to.x = 0.0f;
+    to.y = 0.5f;
+    to.z = m_pPairEm->m_Scale.z * 1.8f + 2.0f;
+    to *= mtx;
+    to += pos;
+    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+    pos2 = to - from;
+    pos2 = pos.normalize();
+    pos2 *= 1.8f;
+    pos2 += pos;
+    pos2.y = Getplayer()->m_pPos->y;
+    if (irand() & 1) {
+        m_pPairEm->field_0x580 = pos;
+        m_pPairEm->setRno(0x3B);
+        m_pPairEm2->field_0x580 = pos2;
+        m_pPairEm2->setRno(0x3C);
+    } else {
+        m_pPairEm2->field_0x580 = pos;
+        m_pPairEm2->setRno(0x3B);
+        m_pPairEm->field_0x580 = pos2;
+        m_pPairEm->setRno(0x3C);
+    }
+    m_PairReady = 0;
+    m_PairReady2 = 0;
+    m_PairFlag = 0;
+    m_PairStart = 0;
+    m_PairStart2 = 0;
+    m_PairFlagOn = 0;
+    return 1;
+}
 
 void cEmManage::setPairReady(u8 flag) {
     m_PairReady |= flag;
@@ -925,7 +1133,84 @@ void cEmManage::entryEm270(cEm00 *pEm) {
     }
 }
 
-INCLUDE_ASM(func_002937C0);
+int cEmManage::startPair270(cEm00 *pEm) {
+    if (g_EmManage.CkPlCatched()) return 0;
+    if (pEm->func_00273EE0() == 0) return 0;
+    if (g_HeatSys.m_HeatMode) return 0;
+    if (pEm->func_0026F308()) return 0;
+    for (u32 i = 0; i < 5; i++) {
+        cEm00 *pEm2 = m_pEm270[i];
+        if (pEm2 == 0) continue;
+        if (pEm2->m_Hp <= 0) continue;
+        if (pEm2 == pEm) continue;
+        if (pEm2->func_00273EB8() == 0) continue;
+        if (pEm2->m_DeadFlagNo <= pEm->m_DeadFlagNo) continue;
+        if (pEm2->m_MutekiTime > 0.0f) continue;
+        if (pEm2->m_Rno0 != 0) continue;
+        if (pEm2->field_0x3ac & 0x90C) continue;
+        cVec pos;
+        cVec pos2;
+        cVec from;
+        cVec to;
+        from = *Getplayer()->m_pPos;
+        from.y += 1.0f;
+        to.x = -2.0f;
+        to.y = 1.0f;
+        to.z = 15.0f;
+        to *= Getplayer()->m_Mtx;
+        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+        pos.x = -2.0f;
+        pos.y = 1.0f;
+        pos.z = 12.0f;
+        switch (pEm->field_0x564) {
+        case 0x270:
+            break;
+        case 0x271:
+            pos.x += 1.0f;
+            break;
+        case 0x272:
+            pos.x += 2.0f;
+            break;
+        case 0x273:
+            pos.x += -1.0f;
+            break;
+        case 0x274:
+            pos.x += -2.0f;
+            break;
+        }
+        pos *= Getplayer()->m_Mtx;
+        cMatrix mtx;
+        cVec dir;
+        dir = pos - *Getplayer()->m_pPos;
+        dir.y = 0.0f;
+        f32 ang = Adjust_theta(capVu0Atan2(dir.x, dir.z) - PI / 2);
+        MtxInitRotY(mtx, ang);
+        from = pos;
+        to.x = 0.0f;
+        to.y = 0.0f;
+        to.z = 4.0f;
+        to *= mtx;
+        to += pos;
+        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+        pos2.x = 0.0f;
+        pos2.y = 0.0f;
+        pos2.z = 3.0f;
+        pos2 *= mtx;
+        pos2 += pos;
+        pEm->field_0x580 = pos;
+        pEm->setRno(0x3D);
+        pEm->field_0x6b4 = pEm2;
+        pEm->field_0x1720 = 300.0f;
+        pEm->m_MutekiTime = 30.0f;
+        pEm2->field_0x580 = pos2;
+        pEm2->setRno(0x3E);
+        pEm2->field_0x6b4 = pEm;
+        pEm2->field_0x1720 = 300.0f;
+        pEm2->m_MutekiTime = 30.0f;
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM(func_00293C40);
 

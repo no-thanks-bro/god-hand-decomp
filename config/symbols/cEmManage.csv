@@ -48,3 +48,6 @@ main,0x294ad8,moveBegin__9cEmManage,ours
 main,0x2920b0,getSkillItemObjId__9cEmManage,ours
 main,0x292f70,func_00292F70__9cEmManageRC4cVec,ours
 main,0x291010,func_00291010__9cEmManageG4cVecfffP4cObjii,ours
+main,0x293138,startPair__9cEmManage,ours
+main,0x2937c0,startPair270__9cEmManageP5cEm00,ours
+main,0x2917f8,getNearRank__9cEmManageP7cEmBase,ours
