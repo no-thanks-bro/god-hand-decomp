@@ -889,7 +889,70 @@ void pl00::func_00111750() {
 
 INCLUDE_ASM(func_00111A20__4pl00);
 
-INCLUDE_ASM(func_00111DD8__4pl00);
+void pl00::func_00111DD8() {
+    m_MutekiTime = 30.0f;
+    g_EmManage.SetSlotWait(2);
+    g_EmManage.SetPlCatched();
+    g_EmManage.SetBigHitEffWait(2);
+    m_PlFlag |= 0x200;
+    switch (m_Rno2) {
+    case 0:
+        clearTarget();
+        m_ComboCnt = 0;
+        m_ComboNo = 0;
+        m_IsAttackStart = 1;
+        setGodHandEffect();
+        CoreSave.useGodItem();
+        CoreSave.useGodItem();
+        CoreSave.useGodItem();
+        SetMotion(this, DATA(8), DATA(9), 3, 0.0f, 0, 0);
+        g_EmManage.SetSpeedRate(0.1f);
+        m_WorkI[0] = 1;
+        m_Rno2++;
+    case 1:
+        setPartsCam();
+        if (moveMotion(this)) {
+            endGodHandEffect();
+            clearMotionCam(1, 0);
+            setRno(this, 0, 0, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    if ((field_0x3ac & SEQ_ATTACK1) && (m_WorkI[0] != 0)) {
+        m_WorkI[0] = 0;
+        switch (CoreSave.getCostumeNo()) {
+        default:
+        case 0:
+        case 2:
+        case 4:
+        case 6:
+            func_0012BC00(0x29, 0);
+            break;
+        case 1:
+        case 3:
+        case 5:
+        case 7:
+            func_0012BC00(0x2A, 0);
+            func_0012BC00(0x2B, 0);
+            break;
+        }
+    }
+    if (field_0x3ac & 0x100) {
+        g_EmManage.SetSpeedRate(0.1f);
+    }
+    if (field_0x3ac & SEQ_ATTACK1) {
+        stopAttackSe();
+    }
+    if (checkCommand(1)) {
+        endGodHandEffect();
+        clearMotionCam(1, 0);
+        return;
+    }
+    field_0x3ac |= 0x800;
+    field_0x674 = 0.05f;
+}
 
 void pl00::func_001120A8() {
     m_MutekiTime = 30.0f;
@@ -1087,7 +1150,56 @@ INCLUDE_ASM(func_00112A48__4pl00);
 
 INCLUDE_ASM(func_00112CB8__4pl00);
 
-INCLUDE_ASM(func_00113228__4pl00);
+void pl00::func_00113228() {
+    m_MutekiTime = 30.0f;
+    g_EmManage.SetSlotWait(2);
+    g_EmManage.SetPlCatched();
+    g_EmManage.SetBigHitEffWait(2);
+    m_PlFlag |= 0x200;
+    if (m_Rno2 != 0 && !m_IsAttackHit && isAttackHit(1)) {
+        m_IsAttackHit = 1;
+        CoreSave.useGodItem();
+    }
+    switch (m_Rno2) {
+    case 0:
+        m_ComboCnt = 0;
+        m_ComboNo = 0;
+        setAttack1(200, 20, 38, 0, 291);
+        setAttack2(200, 20, 38, 0, 291);
+        m_IsAttackStart = 1;
+        setGodHandEffect();
+        SetMotion(this, DATA(387), DATA(388), 3, 0.0f, 0, 0);
+        g_EmManage.SetSpeedRate(0.1f);
+        m_Rno2++;
+    case 1:
+        setPartsCam();
+        if (moveMotion(this)) {
+            endGodHandEffect();
+            clearMotionCam(1, 0);
+            setRno(this, 0, 0, 0, 0);
+        }
+        if (m_pTarget) {
+            if (capVu0MagnitudeSqXZ(*m_pPos, *m_pTarget->getLockOnPos()) < 1.21f) {
+                field_0x330.x = 0.0f;
+                field_0x330.z = 0.0f;
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    moveAttack();
+    if (field_0x3ac & 0x100) {
+        g_EmManage.SetSpeedRate(0.1f);
+    }
+    if (checkCommand(1)) {
+        endGodHandEffect();
+        clearMotionCam(1, 0);
+        return;
+    }
+    field_0x3ac |= 0x800;
+    field_0x674 = 0.05f;
+}
 
 INCLUDE_ASM(func_001134C8__4pl00);
 

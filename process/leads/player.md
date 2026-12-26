@@ -36,3 +36,5 @@
   `isAttackHit(any)`, `checkCommand(a)` (0x123938, 1 = a new action has begun), `setNextCombo`, `setSkill(no, a)` (0x1269e0), `stopAttackSe()`, `clearActionButton`, `dropWeapon`, `dropThrowObj`, `damageWeapon`, `setCatchPos(em, ofs, mode, angY)`.
 - Bits that need this form: `and; sltu $zero` = `bool ret = false; if (m_PlFlag & BIT) ret = true; return ret;`; `lbu` of one byte of the word = `if (m_PlFlag & BIT) return 1; return 0;`.
 - 0x125048: the roulette of the god reel; it is the biggest one left beside `setSkill`, `moveAttack`, `Move`, `checkCommand`. Written as whole: the constructor to `Initialize` and the small ones; see the `INCLUDE_ASM` lines for the rest.
+- Next: 0x1134C8 (its draft needs `func_0027A128` of a cEm3f, else done), 0x113CF8, 0x112A48, 0x114120, 0x114CB8 (45% as drafted: the draft lacks something at the head), then the group 0x118b68 (0x119750 is its best draft: `setCatchPos`, `m_pCatchEm->GetPlMotion`,
+  `*m_pPos += ...` where the draft has M2C_ERROR). A switch by `getCostumeNo()` has all eight cases: `default: case 0: case 2: case 4: case 6:` and `case 1: case 3: case 5: case 7:`.
