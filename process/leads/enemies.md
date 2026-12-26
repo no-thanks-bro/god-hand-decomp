@@ -129,7 +129,6 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `getParts(n)` whose result is copied once more (`lw v0; daddu a0,v0`), the last one of a row not: one variable `pParts` for all, filled by `getBodyParts(n)` (inline, `cEm00.h`).
 - `slti 0x216; beqz; slti 0x214` (the upper limit first) is a `switch` with the two kinds. `objId.h` has all kinds from `OBJ_ID_EM00` to `OBJ_ID_EM7E` and those of `cOmWeapon`.
 - A static number loaded again after each store to a member: an inline function with `const f32 &` parameters (`mixColor`).
-- Still without a header, needed by S35: `cOmWeapon` (`SetBreak`, `setFall`, `setParent(cGameObj *, u32, const cVec &, const cVec &)`), `cOm60` (`setThrow(const cVec &, f32)`).
 - `func_002609A8(damage?, ..)` fills both records at 0x1870 and 0x1884 (4 `int`, 1 `s16`), 0x2609e0 the first, 0x2609f8 the second; `func_00260B30` reads them.
 - `m_Flag` (0x16d0), `m_Flag2` (0x16d4): flags, tested in more than 170 functions. A bit gets its name in one `enum` in the class, by whoever proves it.
 - **Small functions that everybody calls** (names in `cEm00.h`): `canGetWeapon`, `setGotoWeapon`, `searchItem3D1`, `isBackFree` (then the callers begin state 10, a jump back), `checkFall` (1: it fell down, the callers begin state 137, back to `field_0x6c0`),
@@ -139,6 +138,17 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - Kinds are `OBJ_ID_EM00` to `OBJ_ID_EM7F` (`objId.h`). Long `switch` lists over them: read the numbers from the jump table with a script, not by hand.
 - S38 still open: 0x271518 (the place of an effect of a blow, returned in `pOut`), 0x271810, 0x271eb0, 0x2726f8, 0x272dd8, 0x273230, `CkDevilEvent`; parked: `setGotoPlayerSide`, `checkFall`.
 
+- **S35, the open functions (read, not one written yet; `cOm60.h` is complete, constructor and `ckParent` match with it)**. `field_0x6e4[2]` of `cEm00` are the two `cOm60` in its hands, number 0 on part 10, number 1 on part 16.
+  - 0x26a638(no): nothing for `no >= 2` (a one-byte `bool`, `slti; xori; bnez`) or a full hand; place (-0.1 or 0.1, -0.2, -0.05); part by `getParts(n)`; `CreateObj` 0x364, `Initialize()`, place and `m_PosOld` from the part, `m_Rot` 0;
+    then 0x1b1928(1, `GetSeqSEBase(this) + 0x11` as `s16`) and 0x1b15c8(this, part, place, zero vector) of `cOm60`; `field_0x1714` = 150.
+  - 0x26a838(no) throws it forward: z = `fpuSqrt(field_0x618) - 3.0f`, times 0.02, at least 0.05; x = `fRand1_1() * 0.02f`, y = `fRand1_1() * 0.01f + 0.3f`; `capVu0ApplyMatrixXYZ(v, m_Mtx, v)`; `setThrow(v, 150.0f)`.
+  - 0x26a938(no, b) drops it: x, z = `fRand1_1() * 0.02f`, y = `fRand1_1() * 0.01f + 0.2f`; time 0 if `b`, else 150. In both the hand is emptied first.
+  - 0x1b15c8 is a `setParent(holder, part, const cVec &, const cVec &)`, 0x1b1928 keeps 0x660 and 0x664 and clears 0x666; nobody reads 0x660 and 0x664 in the functions of the class that were read. Both have no name yet.
+  - 0x26ab20(weapon, id) puts a weapon into the hand: `switch (id)` from 0x361 (87 cases) for place, angle and part 16; then `switch` over the kind of the enemy (0x21F, 0x209: as it is; 0x223 part 18, 0x279 part 16, others part 10, all three with x and angle y negated);
+    `setParent`; `switch (id)` from 0x366 (19 cases) for the member: 0x366 0x1d04d0 and `field_0x6f0`, 0x369 0x1d0798 and `field_0x734`, 0x36D `field_0x6f4`, 0x375, 0x377, 0x378 `field_0x704`, others `field_0x6ec`.
+    0x1d04d0 and 0x1d0798 of `cOmWeapon` set `m_Rno1` to 6 and 8, the other three to 0.
+  - 0x26adf8(weapon, right): kinds 0x225 and 0x24D have their own place; part 10, with `right` part 16. 0x26af20(weapon, n): `switch (n)` with 11 cases, `default` = case 0. 0x26b1e8: gives up `field_0x6ec`, kind 0x279 by `SetBreak`, others by `setFall`.
+  - 0x268068, 0x268dc8 and all of S36: not begun.
 - State numbers of `m_Rno1` while it acts stand in the enum `ACT_...` of the class; 0x9A is the function 0x247b18.
 - `getMotionFlag()` (0x276468) gives 0 or 2; all callers put it into a `u16`.
 - `field_0x740`, 744, 748 are a `cEm63 *`, `cEm66 *`, `cEm6b *`, 0x74C and 0x750 `cEm6c *` (0x276228 calls 0x27d300, 0x27e950, 0x280db8, 0x283070 of these classes). 0x6EC, 6F0, 6F4, 6F8, 6FC, 700, 704, 708, 734 are all
