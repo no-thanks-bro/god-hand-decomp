@@ -1,5 +1,7 @@
 # Conversions of numbers: `mtc1; nop; cvt.s.w` and `cvt.w.s $fN, $fN; mfc1`
 
+**Reviewed: `asm_conv_review.md`** has the forms that match, more places and what was wrong here.
+
 Decision open; related: `asm_trunc.md`. Two helpers explain all places seen so far (drafts only, nothing of it is in `src/`):
 
 ```

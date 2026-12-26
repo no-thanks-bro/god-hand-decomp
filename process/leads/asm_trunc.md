@@ -1,5 +1,7 @@
 # A number without its fraction: `cvt.w.s $f0, x; cvt.s.w y, $f0`
 
+**Reviewed: `asm_conv_review.md`** has the forms that match, more places and what was wrong here.
+
 Decision open. The pair stands in the game with nothing between the two instructions, the whole number always in $f0:
 | place | what follows |
 | --- | --- |
