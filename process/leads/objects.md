@@ -47,7 +47,8 @@
 - Cloth (`include/Cloth.h`): `cOl0c`, `cOl1c`, `cOl30`, `cOm57` are one source with other constants (points, steps, springs) and tables; a new find in one goes into all four.
   Only `R0_wait` is open, in all four: `process/parked/cOl0c/R0_wait__5cOl0c.cpp`; it waits for the inline functions of `Quaternion` (inverse, product).
   In a loop that is empty after folding, helpers with `const int &` parameters decide whether it counts up or down (`getPrev`, `getNext`).
-- Part O5, not begun: `cOl21`, `cOm50`.
+- Part O5, not begun: `cOl21`. `cOm50` is complete (pieces as in `cOm04`, from 1 on; a `cParts *` in a local before `SeCall` gave the order in `R0_break`).
+- `cOmItem`: `src/cOmItem.cpp` has only its `INCLUDE_ASM` lines, 26 functions; the header knows only what other files use. Not begun.
 - `cOm49`: the numbers of the effects stand before their types (`m_DamageEffId`, `m_BreakEffId`, `m_DamageEffType`, `m_BreakEffType`, then the sounds).
 - `cObjBase::addNullSpeedDir(angY, rate)`: moves the object by `field_0x330`, turned to a direction.
 - Part O5, files made, no function written yet: `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. The constructors show a `cOmSub`: `cOl22` at 0x610 (then a `cVec` at 0x770), `cOl29` at 0x600 (then a `u8` at 0x764, read by five functions).
