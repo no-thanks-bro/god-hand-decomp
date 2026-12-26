@@ -138,6 +138,7 @@ public:
 } __attribute__((aligned(16)));
 
 extern const f32 V0001[4]; /* {0, 0, 0, 1} */
+extern const f32 V0011[4]; /* {0, 0, 1, 1} */
 
 void VecCopy(cVec &dst, const cVec &src); /* with w */
 /* these set w to 1 */
