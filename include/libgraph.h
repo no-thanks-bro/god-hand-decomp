@@ -157,7 +157,8 @@ enum {
     SCE_GS_PRIM_IIP = 1 << 3,
     SCE_GS_PRIM_TME = 1 << 4,
     SCE_GS_PRIM_FGE = 1 << 5,
-    SCE_GS_PRIM_ABE = 1 << 6
+    SCE_GS_PRIM_ABE = 1 << 6,
+    SCE_GS_PRIM_FST = 1 << 8
 };
 
 /* the first half of a GIF tag; its second half are the registers, four bits for each */

@@ -1,2 +1,16 @@
 image,addr,name,from
+main,0x2a4970,systemInit__5cFont,ours
+main,0x2a4b20,getWidth__5cFontUs,ours
+main,0x2a4b88,getHeight__5cFontUs,ours
+main,0x2a4ba0,getLetterHeight__5cFontUs,ours
 main,0x2a4c00,getAttr__5cFontUs,ours
+main,0x2a4c38,roomInit__5cFont,ours
+main,0x2a4df8,move__5cFont,ours
+main,0x2a4e58,setParam__5cFontUiUsfff7eOtTypeUi,ours
+main,0x2a4ed8,resetPacket__5cFont,ours
+main,0x2a4fa0,startPacket__5cFont,ours
+main,0x2a4fd8,setTexture__5cFontUi,ours
+main,0x2a53a8,draw__5cFontUsfff,ours
+main,0x2a58a0,setOtType__5cFont7eOtType,ours
+main,0x2a58d8,setOtNo__5cFontUi,ours
+main,0x2a5930,endPacket__5cFont,ours

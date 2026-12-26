@@ -40,6 +40,19 @@ struct PACKET_REG {
     }
 };
 
+/* a tag of the DMA controller; the two last words go to VIF1 */
+struct PACKET_TAG {
+    u64 dma;    /* 0x0 */
+    u32 vif[2]; /* 0x8 */
+
+    /* qwc quadwords behind it go straight to the GIF; flush: VIF1_FLUSH, or VIF1_NOP */
+    void setDirect(u32 qwc, u32 flush) {
+        dma = DMA_TAG_CNT | qwc;
+        vif[0] = flush;
+        vif[1] = VIF1_DIRECT | qwc;
+    }
+};
+
 /* The start of a packet: qwc quadwords go straight to the GIF, the first of them is the tag in here. */
 struct PACKET_HEAD {
     u64 dma;     /* 0x00 */

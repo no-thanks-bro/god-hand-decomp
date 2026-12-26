@@ -93,7 +93,7 @@ public:
     sceGsDBuffDc m_DBuff;             /* 0x220 */
     u32 *m_pRoomHead;                 /* 0x550 GUESS: the name; the data of the room, it begins with the places of its parts */
     u32 *m_pTex;                      /* 0x554 GUESS: textures that are always there; [2] is the offset of the one for the parts of the screen */
-    unsigned char m_Unknown558[0x4];  /* 0x558 */
+    u32 *m_pSysData;                  /* 0x558 GUESS: the name; the file of what is always there, for SearchData */
     f32 m_FrameStep;                  /* 0x55C GUESS: a speed for each frame is multiplied by it */
     unsigned char m_Unknown560[0x4];  /* 0x560 */
     int m_Unknown564;                 /* 0x564 classFADE::start shifts the number of frames to the left by it */

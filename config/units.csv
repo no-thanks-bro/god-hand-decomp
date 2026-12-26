@@ -282,7 +282,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x2991b0,ev_hand6,guess,names,2,,0x2991b0-0x2991d8
 0x299320,classCFILTER_TAG,guess,names,2,,0x299320-0x2993a0
 0x2a4970,cFont,guess,init,2,,
-0x2a4f30,cGame,guess,names,2,,0x2a4e58-0x2a5998
+0x2a5998,cGame,guess,names,2,,0x2a4e58-0x2a5998
 0x2a7338,cGameObj,class,init,2,,
 0x2a9498,cHeap,class,block,2,,
 0x2a98a8,cHeatSys,class,names,2,,0x2a98a8-0x2a98a8
