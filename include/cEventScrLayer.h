@@ -5,7 +5,14 @@
 #include "types.h"
 #include "cEventSeqPlayer.h"
 
-struct cEventSeqScrLayer;
+/* one bit for each layer of the scenery */
+struct SCR_LAYER_BITS {
+    u32 m_Bit[8];
+};
+
+struct cEventSeqScrLayer : public cEventSeq {
+    SCR_LAYER_BITS m_Suspend; /* 0x08 the layers that are away */
+};
 
 class cEventScrLayer : public cEventSeqPlayer<cEventSeqScrLayer> {
 public:
@@ -13,11 +20,9 @@ public:
     void movePlay();
     void quitPlay();
 
-    u8 field_0x18[0x20];                     /* 0x018 */
-    u32 field_0x38;                          /* 0x038 */
-    u8 field_0x3c[0x1C];                     /* 0x03C */
-    u32 field_0x58;                          /* 0x058 */
-    u8 field_0x5c[0x1C];                     /* 0x05C */
+    SCR_LAYER_BITS m_Suspend; /* 0x018 what holds now */
+    SCR_LAYER_BITS m_None;    /* 0x038 no layer is away */
+    SCR_LAYER_BITS m_View;    /* 0x058 what was seen before the scene */
     /* size 0x78 */
 };
 

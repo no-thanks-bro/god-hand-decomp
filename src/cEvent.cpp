@@ -670,7 +670,7 @@ void cEvent::setBgmInitFunc(void (*func)()) {
     m_pBgmInitFunc = func;
 }
 
-void cEvent::setBgmNo(u16 no) {
-    m_BgmNo = no;
-    m_Flag |= FLAG_BGM;
+void cEvent::setMessNo(u16 no) {
+    m_MessNo = no;
+    m_Flag |= FLAG_MESS;
 }

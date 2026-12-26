@@ -5,19 +5,15 @@
 #include "types.h"
 #include "cEventSeqPlayer.h"
 
-struct cEventSeqFade;
+struct cEventSeqFade : public cEventSeq {
+    enum { FLAG_INTER = 0x01 }; /* the colour goes over to that of the next row */
 
-struct cEventSeqFade {
-    u8 field_0x00[0x3]; /* 0x000 */
-    u8 field_0x03;      /* 0x003 ? */
-    u8 field_0x04[0x2]; /* 0x004 */
-    s16 field_0x06;     /* 0x006 ? */
-    u8 field_0x08[0x4]; /* 0x008 */
-    u8 field_0x0c;      /* 0x00C */
-    u8 field_0x0d;      /* 0x00D */
-    u8 field_0x0e;      /* 0x00E */
-    u8 field_0x0f;      /* 0x00F */
-    /* size 0x10 or more */
+    u8 m_Flag;          /* 0x08 */
+    u8 field_0x09[0x3]; /* 0x09 */
+    u8 m_R;             /* 0x0C */
+    u8 m_G;             /* 0x0D */
+    u8 m_B;             /* 0x0E */
+    u8 m_A;             /* 0x0F 0: no fade */
 };
 
 class cEventFade : public cEventSeqPlayer<cEventSeqFade> {
@@ -30,8 +26,7 @@ public:
     void killFade();
     void quitPlay();
 
-    u8 field_0x18;                           /* 0x018 */
-    u8 field_0x19[0x3];                      /* 0x019 */
+    u8 m_IsFade;                             /* 0x018 Fade is in use for it */
     /* size 0x1C */
 };
 

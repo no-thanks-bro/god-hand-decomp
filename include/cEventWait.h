@@ -5,7 +5,10 @@
 #include "types.h"
 #include "cEventSeqPlayer.h"
 
-struct cEventSeqWait;
+struct cEventSeqWait : public cEventSeq {
+    u8 m_FrameRate;     /* 0x08 for SetEventFrame() */
+    u8 field_0x09[0x3]; /* 0x09 */
+};
 
 class cEventWait : public cEventSeqPlayer<cEventSeqWait> {
 public:

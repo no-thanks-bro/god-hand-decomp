@@ -6,20 +6,33 @@
 #include "cEventSeqPlayer.h"
 
 struct cEventSeq;
-struct cEventSeqBgm;
+struct cEventSeqBgm : public cEventSeq {
+    /* m_Flag */
+    enum {
+        FLAG_SET = 0x01,
+        FLAG_START = 0x02,
+        FLAG_FADE = 0x04,      /* with FLAG_TBL: the table has a number of its own */
+        FLAG_TBL = 0x08,
+        FLAG_FADE_OUT = 0x10,  /* all but this one */
+        FLAG_FADE_OUT_ALL = 0x20,
+        FLAG_END = 0x40,       /* only when the scene ends */
+        FLAG_SUSPEND = 0x80,
+        FLAG_SIGNAL = 0x100,
+        FLAG_LEVEL = 0x200,
+        FLAG_HIT_ON = 0x400,
+        FLAG_HIT_OFF = 0x800,
+        FLAG_STOP = 0x1000
+    };
 
-struct cEventSeqBgm {
-    u8 field_0x00[0x8]; /* 0x000 */
-    u16 field_0x08;     /* 0x008 ? */
-    u8 field_0x0a;      /* 0x00A ? */
-    u8 field_0x0b[0x1]; /* 0x00B */
-    u16 field_0x0c;     /* 0x00C ? */
-    u16 field_0x0e;     /* 0x00E ? */
-    f32 field_0x10;     /* 0x010 ? */
-    f32 field_0x14;     /* 0x014 ? */
-    s16 field_0x18;     /* 0x018 ? */
-    u8 field_0x1a[0x2]; /* 0x01A */
-    /* size 0x1C or more */
+    u16 m_Flag;         /* 0x08 */
+    u8 m_Pt;            /* 0x0A eBgmPt */
+    u8 field_0x0b[0x1]; /* 0x0B */
+    u16 m_ReqNo;        /* 0x0C eBgmReqNo */
+    u16 m_Param;        /* 0x0E table, or blow, or level */
+    f32 field_0x10;     /* 0x10 */
+    f32 field_0x14;     /* 0x14 */
+    s16 m_Time;         /* 0x18 GUESS: the name */
+    u8 field_0x1a[0x2]; /* 0x1A */
 };
 
 class cEventBgm : public cEventSeqPlayer<cEventSeqBgm> {

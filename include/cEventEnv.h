@@ -22,6 +22,8 @@ struct EVENT_CUT_WORK {
 class cEventEnv {
 public:
     enum eFlag {
+        FLAG_MOVE = 0x01, /* GUESS: the frame has moved on; sounds and the pad only play then */
+        FLAG_QUIT = 0x02, /* GUESS: the scene ends */
         FLAG_SKIP = 0x20 /* the player skips the scene */
     };
 
@@ -79,6 +81,8 @@ public:
     int debugIsToolMode() const;
     int debugGetEventLength() const;
     inline void flagSet(eFlag, bool); /* inline, not written yet */
+    u8 isMove() const { return flagCk(FLAG_MOVE); } /* GUESS: the name */
+    u8 isQuit() const { return flagCk(FLAG_QUIT); } /* GUESS: the name */
     u8 isSkip() const { return flagCk(FLAG_SKIP); } /* GUESS: the name */
     bool flagCk(eFlag a) const { return (m_Flag & a) != 0; }
 

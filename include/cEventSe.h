@@ -5,21 +5,21 @@
 #include "types.h"
 #include "cEventSeqPlayer.h"
 
-struct cEventSeqSe;
+struct cEventSeqSe : public cEventSeq {
+    enum {
+        FLAG_OBJ = 0x01, /* the sound follows the object */
+        FLAG_2 = 0x02
+    };
 
-struct cEventSeqSe {
-    u16 field_0x00; /* 0x000 ? */
-    u8 field_0x02[0x6]; /* 0x002 */
-    u16 field_0x08;     /* 0x008 ? */
-    u8 field_0x0a;      /* 0x00A ? */
-    u8 field_0x0b;      /* 0x00B ? */
-    s16 field_0x0c;     /* 0x00C ? */
-    s16 field_0x0e;     /* 0x00E ? */
-    s16 field_0x10;     /* 0x010 ? */
-    s16 field_0x12;     /* 0x012 ? */
-    s16 field_0x14;     /* 0x014 ? */
-    u8 field_0x16[0x2]; /* 0x016 */
-    /* size 0x18 or more */
+    u16 m_SrcObjId;     /* 0x08 the object that makes the sound */
+    u8 m_SrcObjNo;      /* 0x0A */
+    u8 m_Flag;          /* 0x0B */
+    s16 m_Blk;          /* 0x0C eSeBlk */
+    s16 m_No;           /* 0x0E */
+    s16 field_0x10;     /* 0x10 */
+    s16 field_0x12;     /* 0x12 */
+    s16 field_0x14;     /* 0x14 above 0: a position without a place */
+    u8 field_0x16[0xA]; /* 0x16 */
 };
 
 class cEventSe : public cEventSeqPlayer<cEventSeqSe> {

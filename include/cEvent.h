@@ -74,7 +74,7 @@ public:
         FLAG_START = 1 << 6,
         FLAG_REL_LINKED = 1 << 7, /* the module Event.rel */
         FLAG_DATA = 1 << 8,       /* memory for the file of the scene is there */
-        FLAG_BGM = 1 << 9,        /* m_BgmNo counts */
+        FLAG_MESS = 1 << 9,       /* m_MessNo counts */
         FLAG_NO_MEMORY = 1 << 28
     };
     enum eState {
@@ -129,7 +129,8 @@ public:
     int isPlaying() const;
     cObjBase *getObjPtr(eObjId id, u8 no);
     void setBgmInitFunc(void (*func)());
-    void setBgmNo(u16 no);
+    void setMessNo(u16 no);
+    int getMessNo() const { return flagCk(FLAG_MESS) ? m_MessNo : 0xFFFF; } /* GUESS: the name */
     bool flagCk(eFlag flag) const { return (m_Flag & flag) != 0; }
 
     void setState(int state) {
@@ -153,7 +154,7 @@ public:
     f32 m_PlAngY;              /* 0x30 */
     u8 m_Skipped;              /* 0x34 GUESS: 1: the player skipped it */
     EVENT_RESERVE *m_pReserve; /* 0x38 */
-    u16 m_BgmNo;               /* 0x3C */
+    u16 m_MessNo;              /* 0x3C the text of the scene */
 
     /* after the scene that was reserved: goes to the room or the point that belongs to it */
     void beginReserveJump() {

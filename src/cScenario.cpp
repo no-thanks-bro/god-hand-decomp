@@ -403,14 +403,13 @@ static OBJ_ID_GROUP ObjIdGroup[] = {
     {"pl", OBJ_ID_PL}, {"em", OBJ_ID_EM}, {"om", OBJ_ID_OM}, {"ol", OBJ_ID_OL}, {"el", OBJ_ID_EL},
 };
 
-void cScenario::getStrFromObjId(char *name, eObjId id) {
+int cScenario::getStrFromObjId(char *name, eObjId id) {
     for (u32 i = 0; i < 5; i++) {
         if ((id & 0xFF00) == ObjIdGroup[i].id) {
-            sprintf(name, "%s%02x", ObjIdGroup[i].name, id & 0xFF);
-            return;
+            return sprintf(name, "%s%02x", ObjIdGroup[i].name, id & 0xFF);
         }
     }
-    sprintf(name, "????");
+    return sprintf(name, "????");
 }
 
 void cScenario::SetRoomExitFunc(void *func, void *arg) {

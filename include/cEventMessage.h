@@ -14,8 +14,8 @@ public:
     void closeMessage(u16);
     void deleteMessage(u16);
 
-    u16 field_0x00; /* 0x000 */
-    u16 field_0x02; /* 0x002 */
+    u16 m_MessNo; /* 0x0 0xFFFF: none */
+    u16 m_WorkId; /* 0x2 */
     /* size 0x4 or more */
 };
 

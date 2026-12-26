@@ -8,24 +8,34 @@
 struct cEventSeq;
 struct cEventSeqEffect;
 
-struct cEventSeqEffect {
-    u8 field_0x00[0x8]; /* 0x000 */
-    u16 field_0x08;     /* 0x008 */
-    u8 field_0x0a;      /* 0x00A */
-    u8 field_0x0b;      /* 0x00B ? */
-    int field_0x0c;     /* 0x00C */
-    u8 field_0x10;      /* 0x010 */
-    u8 field_0x11;      /* 0x011 */
-    u8 field_0x12;      /* 0x012 */
-    u8 field_0x13;      /* 0x013 ? */
-    f32 field_0x14;     /* 0x014 ? */
-    f32 field_0x18;     /* 0x018 ? */
-    f32 field_0x1c;     /* 0x01C ? */
-    f32 field_0x20;     /* 0x020 ? */
-    u8 field_0x24[0x4]; /* 0x024 */
-    u8 field_0x28;      /* 0x028 ? */
-    u8 field_0x29[0x3]; /* 0x029 */
-    /* size 0x2C or more */
+struct cEventSeqEffect : public cEventSeq {
+    /* m_Mode */
+    enum {
+        MODE_SET = 0,
+        MODE_KILL_OBJ = 1,  /* those of the object go, slowly */
+        MODE_KILL_OBJ0 = 2, /* at once */
+        MODE_VANISH = 3
+    };
+    /* m_Flag */
+    enum {
+        FLAG_POS = 0x01,        /* place, part and size are given */
+        FLAG_FIRST_LOOP = 0x02, /* only when the motion runs for the first time */
+        FLAG_4 = 0x04
+    };
+
+    u16 m_SrcObjId;     /* 0x08 the object that it belongs to */
+    u8 m_SrcObjNo;      /* 0x0A */
+    s8 m_PartsNo;       /* 0x0B */
+    int m_EffId;        /* 0x0C */
+    u8 m_DataType;      /* 0x10 number in EffDataTypeTbl */
+    u8 m_OwnerId;       /* 0x11 for KillEffect() */
+    u8 m_Mode;          /* 0x12 */
+    u8 m_Flag;          /* 0x13 */
+    f32 m_Pos[3];       /* 0x14 */
+    f32 m_Scale;        /* 0x20 */
+    u8 field_0x24[0x4]; /* 0x24 */
+    u8 m_VanishTime;    /* 0x28 GUESS: the name */
+    u8 field_0x29[0x3]; /* 0x29 */
 };
 
 class cEventEffect : public cEventSeqPlayer<cEventSeqEffect> {

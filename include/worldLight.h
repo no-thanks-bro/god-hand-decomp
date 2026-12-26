@@ -40,9 +40,16 @@ struct LIGHT_DATA_TBL {
     /* size 0x70 */
 };
 
+/* the light on the objects in one part of a room */
+struct OBJ_LIGHT_DATA {
+    u8 field_0x00[0x10]; /* 0x00 */
+    f32 m_Color[4];      /* 0x10 */
+    u8 field_0x20[0x60]; /* 0x20 */
+};
+
 class cWorldLight {
 public:
-    enum { LIGHT_NUM = 256 };
+    enum { LIGHT_NUM = 256, OBJ_LIGHT_NUM = 32 };
 
     void Move();
     void Light_curent_set(u32);
@@ -57,10 +64,13 @@ public:
     u8 m_BgR;                              /* 0x00 the colour behind the picture */
     u8 m_BgG;                              /* 0x01 */
     u8 m_BgB;                              /* 0x02 */
-    u8 field_0x03[0x75];                   /* 0x03 */
+    u8 field_0x03[0x3D];                   /* 0x03 */
+    f32 m_ObjColor[4];                     /* 0x40 GUESS: the name; the light on the objects */
+    u8 field_0x50[0x28];                   /* 0x50 */
     int m_LightNum;                        /* 0x78 */
     LIGHT_DATA_TBL m_LightTbl[LIGHT_NUM]; /* 0x80 */
-    /* the size is not known yet: 0x1628C or more */
+    u8 field_0x7080[0xEC80];               /* 0x7080 */
+    OBJ_LIGHT_DATA m_ObjLight[OBJ_LIGHT_NUM]; /* 0x15D00 GUESS: the names; those of the room */
 };
 
 extern cWorldLight World_light_work;

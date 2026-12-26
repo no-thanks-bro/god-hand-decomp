@@ -94,7 +94,7 @@ public:
     void beginKurohukuBattle();
     void endKurohukuBattle();
     int getObjIdFromStr(const char *name);
-    void getStrFromObjId(char *name, eObjId id);
+    int getStrFromObjId(char *name, eObjId id); /* returns the length */
     void SetRoomExitFunc(void *func, void *arg);
     void SetDoorExitFunc(void *func, void *arg); /* GUESS: the name; for the door that the player takes */
     void execDoorExitFunc();

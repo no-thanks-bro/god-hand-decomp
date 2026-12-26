@@ -30,7 +30,7 @@ main,0x297b98,getCutNo__6cEvent,ours
 main,0x297ba8,setCutSyncMess__6cEventi,ours
 main,0x297bf8,clearCutSync__6cEvent,ours
 main,0x297c80,setBgmInitFunc__6cEventPFv_v,ours
-main,0x297c88,setBgmNo__6cEventUs,ours
+main,0x297c88,setMessNo__6cEventUs,ours
 main,0x297ca0,setSeq__t15cEventSeqPlayer1Z15cEventSeqVertexP15cEventSeqVertexi,ours
 main,0x297cb0,setSeqTable__t15cEventSeqPlayer1Z15cEventSeqVertexP15EVENT_SEQ_TABLE,ours
 main,0x297ce8,setSeq__t15cEventSeqPlayer1Z15cEventSeqEffectP15cEventSeqEffecti,ours

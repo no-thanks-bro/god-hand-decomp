@@ -38,6 +38,49 @@ struct cEventActorInfo {
     /* size 0x8 or more */
 };
 
+class cEventActorWork {
+public:
+    void initPlay();
+    void movePlay(int, f32);
+    void movePlaySetMotionParam(int, f32);
+    void movePlaySetColorParam(int, f32);
+    void movePlayMotion();
+    void movePlayColor();
+    void movePlayPendulum();
+    void movePlaySuspend();
+    void quitPlay();
+    int isMotionFrame(u8, u8, f32) const;
+    f32 getMotMainPassing(u8, u8, f32) const;
+    int getMainMotionLength(int) const;
+    int getLoopMotionLength(int) const;
+    int getMainColorLength(int) const;
+    int getLoopColorLength(int) const;
+    void ctrlChildObj(bool, bool);
+
+    cObjBase *m_pObj;           /* 0x000 */
+    int field_0x04;             /* 0x004 */
+    u8 m_ObjNo;                 /* 0x008 */
+    s8 m_MotionType;            /* 0x009 */
+    s16 m_MotionNo;             /* 0x00A */
+    int m_LoopTimes;            /* 0x00C */
+    f32 m_MotionFrame;          /* 0x010 */
+    int field_0x14;             /* 0x014 */
+    int field_0x18;             /* 0x018 */
+    f32 field_0x1c;             /* 0x01C */
+    int field_0x20;             /* 0x020 */
+    u16 field_0x24;             /* 0x024 */
+    u8 field_0x26[0x2];         /* 0x026 */
+    cGameObj *field_0x28;       /* 0x028 */
+    pl01 *field_0x2c;           /* 0x02C */
+    int field_0x30;             /* 0x030 */
+    int field_0x34;             /* 0x034 ? */
+    pl01 *field_0x38;           /* 0x038 ? */
+    cOmWeapon *field_0x3c;      /* 0x03C */
+    int field_0x40;             /* 0x040 */
+    cEventActorCut *field_0x44; /* 0x044 ? */
+    /* size 0x48 */
+};
+
 class cEventActor {
 public:
     void setActorInfo(cEventActorInfo *, int);
@@ -70,65 +113,20 @@ public:
     int isRepeatMotion(s8, int) const;
     int isHaveMainMotion(s8, int) const;
     void setSoftColor(u16, u8);
-    int debugGetMotionLength(s8, u8, u8) const;
+    s16 debugGetMotionLength(s8, u8, u8) const;
     int debugGetLoopMotionNo(s8, int) const;
     int ExtraInitialize(eObjId, int);
     void ExtraRelease(int);
 
     int field_0x00;              /* 0x000 */
-    int field_0x04;              /* 0x004 */
+    int m_WorkNum;               /* 0x004 */
     u8 crntCreateObjNo;          /* 0x008 */
     u8 field_0x09[0x3];          /* 0x009 */
     cEventActorInfo *field_0x0c; /* 0x00C ? */
     cEventActorCut *field_0x10;  /* 0x010 */
-    cEventActorWork *field_0x14; /* 0x014 */
+    cEventActorWork *m_pWork;    /* 0x014 */
     u8 field_0x18[0x4];          /* 0x018 */
     /* size 0x1C */
-};
-
-class cEventActorWork {
-public:
-    void initPlay();
-    void movePlay(int, f32);
-    void movePlaySetMotionParam(int, f32);
-    void movePlaySetColorParam(int, f32);
-    void movePlayMotion();
-    void movePlayColor();
-    void movePlayPendulum();
-    void movePlaySuspend();
-    void quitPlay();
-    int isMotionFrame(u8, u8, f32) const;
-    f32 getMotMainPassing(u8, u8, f32) const;
-    int getMainMotionLength(int) const;
-    int getLoopMotionLength(int) const;
-    int getMainColorLength(int) const;
-    int getLoopColorLength(int) const;
-    void ctrlChildObj(bool, bool);
-
-    cObjBase *field_0x00;       /* 0x000 */
-    int field_0x04;             /* 0x004 */
-    u8 field_0x08;              /* 0x008 */
-    s8 field_0x09;              /* 0x009 ? */
-    s16 field_0x0a;             /* 0x00A ? */
-    int field_0x0c;             /* 0x00C ? */
-    f32 field_0x10;             /* 0x010 */
-    int field_0x14;             /* 0x014 */
-    int field_0x18;             /* 0x018 */
-    f32 field_0x1c;             /* 0x01C */
-    int field_0x20;             /* 0x020 */
-    u16 field_0x24;             /* 0x024 */
-    u8 field_0x26[0x2];         /* 0x026 */
-    cGameObj *field_0x28;       /* 0x028 */
-    pl01 *field_0x2c;           /* 0x02C */
-    int field_0x30;             /* 0x030 */
-    int field_0x34;             /* 0x034 ? */
-    pl01 *field_0x38;           /* 0x038 ? */
-    cOmWeapon *field_0x3c;      /* 0x03C */
-    int field_0x40;             /* 0x040 */
-    cEventActorCut *field_0x44; /* 0x044 ? */
-    int field_0x48;             /* 0x048 ? */
-    int field_0x4c;             /* 0x04C ? */
-    /* size 0x50 or more */
 };
 
 extern cEventActor EventActor;

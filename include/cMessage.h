@@ -25,6 +25,10 @@ public:
     bool ckMessage(u16 no);
     void deleteMessNo(u16 no);
     void deleteAll();
+    void deleteWorkId(u16 id);
+    int searchWorkId(u16 id) const; /* 0: it is gone */
+    void closeAll();
+    void closeMessNo(u16 no);
 
     u8 field_0x000[0xBDA]; /* 0x000 */
     s16 m_Speed;           /* 0xBDA time that passes in a frame */
@@ -35,5 +39,6 @@ public:
 };
 
 extern cMessage *Message;
+inline cMessage *&getMessage() { return Message; }
 
 #endif

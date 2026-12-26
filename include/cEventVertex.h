@@ -5,7 +5,15 @@
 #include "types.h"
 #include "cEventSeqPlayer.h"
 
-struct cEventSeqVertex;
+struct cEventSeqVertex : public cEventSeq {
+    enum {
+        FLAG_INTER = 0x01,
+        FLAG_NONE = 0x02 /* from here on the actor has none */
+    };
+
+    u16 m_Flag;         /* 0x08 */
+    u8 field_0x0a[0x2]; /* 0x0A */
+};
 
 class cEventVertex : public cEventSeqPlayer<cEventSeqVertex> {
 public:

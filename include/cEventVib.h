@@ -5,28 +5,23 @@
 #include "types.h"
 #include "cEventSeqPlayer.h"
 
-struct cEventSeqVib;
+struct cEventSeqVib : public cEventSeq {
+    enum {
+        FLAG_STOP = 0x01,
+        FLAG_PARAM = 0x02, /* the two motors are set here, not by a sequence */
+        FLAG_LOOP = 0x04,
+        FLAG_INTER = 0x08  /* the strength goes over to that of the next row */
+    };
 
-struct cEventSeqVib {
-    u16 field_0x00; /* 0x000 */
-    u8 field_0x02;      /* 0x002 */
-    u8 field_0x03;      /* 0x003 */
-    u8 field_0x04;      /* 0x004 */
-    s8 field_0x05;      /* 0x005 */
-    s16 field_0x06;     /* 0x006 */
-    u8 field_0x08;      /* 0x008 ? */
-    u8 field_0x09;      /* 0x009 ? */
-    u8 field_0x0a[0x2]; /* 0x00A */
-    u8 field_0x0c;      /* 0x00C ? */
-    u8 field_0x0d;      /* 0x00D ? */
-    u8 field_0x0e;      /* 0x00E ? */
-    u8 field_0x0f[0x1]; /* 0x00F */
-    u8 field_0x10;      /* 0x010 ? */
-    s8 field_0x11;      /* 0x011 */
-    u8 field_0x12;      /* 0x012 */
-    u8 field_0x13;      /* 0x013 ? */
-    f32 field_0x14;     /* 0x014 ? */
-    /* size 0x18 or more */
+    u8 m_Flag;          /* 0x08 */
+    u8 m_SeqNo;         /* 0x09 for cPadVib */
+    u8 field_0x0a[0x2]; /* 0x0A */
+    f32 m_Power;        /* 0x0C GUESS: the name; for cPadVib */
+    u8 field_0x10[0x4]; /* 0x10 */
+    u8 m_Big;           /* 0x14 strength of the large motor */
+    u8 m_BigTime;       /* 0x15 */
+    u8 m_Small;         /* 0x16 strength of the small motor: it runs in this part of the frames */
+    u8 m_SmallTime;     /* 0x17 */
 };
 
 class cEventVib : public cEventSeqPlayer<cEventSeqVib> {
@@ -37,7 +32,7 @@ public:
     void movePlaySeqParam(cEventSeqVib *, cEventSeqVib *) const;
     void quitPlay();
 
-    int field_0x18;                          /* 0x018 ? */
+    mutable u32 m_SmallCount; /* 0x018 */
     /* size 0x1C */
 };
 

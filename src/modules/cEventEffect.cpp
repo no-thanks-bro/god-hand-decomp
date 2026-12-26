@@ -1,0 +1,112 @@
+#include <new>
+
+#include "cEventEffect.h"
+#include "cEventConfig.h"
+#include "cEventEnv.h"
+#include "cEventMotion.h"
+#include "cObjBase.h"
+#include "effEvent.h"
+#include "espSys.h"
+#include "Sys.h"
+#include "bit.h"
+
+static eEffDataType EffDataTypeTbl[] = {eEffDataType_0, eEffDataType_1, eEffDataType_6};
+
+void cEventEffect::registEffData(void *pData) {
+    EffEventDataRegist(pData);
+}
+
+void cEventEffect::initPlay() {
+    mappingSeq("EFFECT");
+    bitOn(Sys.m_Flag5e4[0], 16);
+    if (EventConfig.flagCk(cEventConfig::FLAG_0x200)) {
+        bitOn(Sys.m_Flag5e4[0], 26);
+    }
+}
+
+void cEventEffect::movePlay() const {
+    if (EventEnv.isMove()) {
+        u32 num = m_SeqNum;
+        const cEventSeqEffect *pSeq = m_pSeq;
+        for (u32 i = 0; i < num; i++, pSeq++) {
+            if (!isMotionFrame(pSeq)) {
+                continue;
+            }
+            if (pSeq->m_Mode == cEventSeqEffect::MODE_SET) {
+                continue;
+            }
+            if ((pSeq->m_Flag & cEventSeqEffect::FLAG_FIRST_LOOP) && !isFirstLoop(pSeq)) {
+                continue;
+            }
+            movePlaySeqDel(pSeq);
+        }
+        if (EventEnv.m_CutFrame == 0.0f) {
+            SetEventCutEffect(EventEnv.m_CutNo);
+        }
+        pSeq = m_pSeq;
+        for (u32 i = 0; i < num; i++, pSeq++) {
+            if (!isMotionFrame(pSeq)) {
+                continue;
+            }
+            if (pSeq->m_Mode != cEventSeqEffect::MODE_SET) {
+                continue;
+            }
+            if ((pSeq->m_Flag & cEventSeqEffect::FLAG_FIRST_LOOP) && !isFirstLoop(pSeq)) {
+                continue;
+            }
+            movePlaySeqSet(pSeq);
+        }
+    }
+}
+
+void cEventEffect::movePlaySeqDel(const cEventSeqEffect *pSeq) const {
+    switch (pSeq->m_Mode) {
+    case cEventSeqEffect::MODE_KILL_OBJ:
+        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, (eEspEraseMode)2);
+        break;
+    case cEventSeqEffect::MODE_KILL_OBJ0:
+        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, (eEspEraseMode)0);
+        break;
+    case cEventSeqEffect::MODE_VANISH:
+        VanishEffect(EffDataTypeTbl[pSeq->m_DataType], (eEffId)pSeq->m_EffId, (eEspEraseMode)2, pSeq->m_VanishTime, true);
+        break;
+    }
+}
+
+void cEventEffect::movePlaySeqSet(const cEventSeqEffect *pSeq) const {
+    cObj *pObj = EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo);
+    eEffDataType type = EffDataTypeTbl[pSeq->m_DataType];
+
+    if (pSeq->m_Mode == cEventSeqEffect::MODE_SET) {
+        if (pSeq->m_Flag & cEventSeqEffect::FLAG_POS) {
+            tagEFF_PARAM param;
+
+            param.m_PartsNo = pSeq->m_PartsNo;
+            param.m_Flag = tagEFF_PARAM::FLAG_EVENT;
+            param.field_0x40 = pSeq->m_Scale;
+            param.m_Trans.x = pSeq->m_Pos[0];
+            param.m_Trans.y = pSeq->m_Pos[1];
+            param.m_Trans.z = pSeq->m_Pos[2];
+            SetEffect(type, (eEffId)pSeq->m_EffId, pObj, &param, pSeq->m_OwnerId, (cObj *)0xFFFFFFFF);
+            if (pSeq->m_Flag & cEventSeqEffect::FLAG_4) {
+                param.m_Flag |= 4;
+            }
+        } else {
+            tagEFF_PARAM param;
+
+            param.m_Flag = tagEFF_PARAM::FLAG_EVENT;
+            if (pSeq->m_Flag & cEventSeqEffect::FLAG_4) {
+                param.m_Flag |= 4;
+            }
+            SetEffect(type, (eEffId)pSeq->m_EffId, pObj, &param, pSeq->m_OwnerId, (cObj *)0xFFFFFFFF);
+        }
+    }
+}
+
+void cEventEffect::quitPlay() {
+    EffectEventEndProc();
+    EffEventDataRelease();
+    bitOff(Sys.m_Flag5e4[0], 16);
+}
+
+cEventEffect EventEffect;

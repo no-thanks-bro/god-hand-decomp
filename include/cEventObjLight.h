@@ -5,18 +5,17 @@
 #include "types.h"
 #include "cEventSeqPlayer.h"
 
-struct cEventSeqObjLight;
+struct cEventSeqObjLight : public cEventSeq {
+    enum {
+        FLAG_INTER = 0x01, /* the colour goes over to that of the next row */
+        FLAG_COPY = 0x02   /* the colour is that of light m_CopyNo of the room */
+    };
+    enum { COPY_ORIGIN = 0xFF }; /* m_CopyNo: the one from before the scene */
 
-struct cEventSeqObjLight {
-    u8 field_0x00[0x3]; /* 0x000 */
-    u8 field_0x03;      /* 0x003 ? */
-    u8 field_0x04[0x2]; /* 0x004 */
-    s16 field_0x06;     /* 0x006 ? */
-    u8 field_0x08[0x4]; /* 0x008 */
-    f32 field_0x0c;     /* 0x00C */
-    f32 field_0x10;     /* 0x010 */
-    f32 field_0x14;     /* 0x014 */
-    /* size 0x18 or more */
+    u8 m_Flag;          /* 0x08 */
+    u8 m_CopyNo;        /* 0x09 */
+    u8 field_0x0a[0x2]; /* 0x0A */
+    f32 m_Color[4];     /* 0x0C only three are used */
 };
 
 class cEventObjLight : public cEventSeqPlayer<cEventSeqObjLight> {
@@ -30,11 +29,7 @@ public:
     void copyFromRoomData(cEventSeqObjLight *, int);
     void copyFromOrigin(cEventSeqObjLight *);
 
-    u8 field_0x18[0xC];                      /* 0x018 */
-    f32 field_0x24;                          /* 0x024 */
-    f32 field_0x28;                          /* 0x028 */
-    f32 field_0x2c;                          /* 0x02C */
-    f32 field_0x30;                          /* 0x030 ? */
+    cEventSeqObjLight m_Origin; /* 0x018 as it was before the scene */
     /* size 0x34 */
 };
 
