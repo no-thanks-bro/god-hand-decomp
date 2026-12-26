@@ -168,6 +168,7 @@ public:
     void setGameLevelPoint(s16 point);
     void setGameDifficulty(eDifficulty difficulty);
     int getGameDifficulty();
+    bool isHard() { return getGameDifficulty() == DIFFICULTY_HARD; } /* GUESS: the name */
     void setClearNum(u16 num);
     int getClearNum();
     void setGold(int gold);

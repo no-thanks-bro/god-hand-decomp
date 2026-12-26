@@ -132,6 +132,7 @@ enum eObjId {
     OBJ_ID_OMB5 = 0x3B5,
     OBJ_ID_OMB6 = 0x3B6,
     OBJ_ID_OMBB = 0x3BB,
+    OBJ_ID_OMBC = 0x3BC,
     OBJ_ID_OMBD = 0x3BD,
     OBJ_ID_OMBE = 0x3BE,
     OBJ_ID_OMBF = 0x3BF,
@@ -140,19 +141,30 @@ enum eObjId {
     OBJ_ID_OMEB = 0x3EB,
 
     /* cOmItem: what the player can pick up */
+    OBJ_ID_ITEM_3C1 = 0x3C1,
     OBJ_ID_ITEM_GOLD_1000 = 0x3C2,
     OBJ_ID_ITEM_GOLD_500 = 0x3C3,
     OBJ_ID_ITEM_GOLD_200 = 0x3C4,
     OBJ_ID_ITEM_LIFE_3C8 = 0x3C8, /* gives life, or 200 gold when the player has all of it */
     OBJ_ID_ITEM_LIFE_3D0 = 0x3D0, /* gives all life, or 1000 gold when the player has it */
+    OBJ_ID_ITEM_3D1 = 0x3D1,
     OBJ_ID_ITEM_GOLD_3D2 = 0x3D2,
     OBJ_ID_ITEM_GOLD_3D6 = 0x3D6,
     OBJ_ID_ITEM_GOLD_1000_3D7 = 0x3D7,
     OBJ_ID_ITEM_GOLD_2000 = 0x3D8,
     OBJ_ID_ITEM_KEY = 0x3D9,      /* cCoreSave::getKeyNum */
     OBJ_ID_ITEM_3DA = 0x3DA,      /* 0x3DA to 0x3DD: a thing that is counted, up to 9 */
+    OBJ_ID_ITEM_3DB = 0x3DB,
+    OBJ_ID_ITEM_3DC = 0x3DC,
+    OBJ_ID_ITEM_3DE = 0x3DE,
+    OBJ_ID_ITEM_3DF = 0x3DF,
+    OBJ_ID_ITEM_3E0 = 0x3E0,
+    OBJ_ID_ITEM_3E1 = 0x3E1,
+    OBJ_ID_ITEM_3E2 = 0x3E2,
     OBJ_ID_ITEM_KEY_CARD = 0x3E3, /* cCoreSave::getKeyCardNum */
     OBJ_ID_ITEM_NONE = 0x9C1,     /* GUESS: cEmWrap::setDropItem: the enemy leaves nothing */
+
+    OBJ_ID_ITEM_SKILL = 0xA00,    /* and the PL_SKILL: the scroll of a skill */
 
     /* objects */
     OBJ_ID_OL00 = 0x400,

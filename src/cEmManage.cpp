@@ -1,5 +1,7 @@
 #include "cEmManage.h"
+#include "cCoreSave.h"
 #include "cDataManager.h"
+#include "cGame.h"
 #include "cEm00.h"
 #include "cEma2.h"
 #include "cEmSetParam.h"
@@ -17,12 +19,19 @@
 #include "rnd.h"
 #include "string.h"
 #include "turn.h"
+#include "worldLight.h"
+
+/* GUESS: the names of both; the game only shows their code */
+inline f32 absF(const f32 &x) { return x < 0.0f ? -x : x; }
+inline bool isIdFrom(int id, int from) { return id >= from; }
 
 void SetMotionStep(cObjBase *pObj, f32 step);
 
 extern "C" {
 int func_0028FE58(cDataManager *pManager);         /* the number of the kinds that are loaded */
 int func_0028FED8(cDataManager *pManager, u32 no); /* the kind, 0xFFFF: no more */
+int func_002D8A10(cWorldLight *pLight, u32 no);
+void func_002D8E18(cWorldLight *pLight, u32 no, int time);
 void func_00125F38(cPlBase *pPl);
 }
 
@@ -354,11 +363,80 @@ bool cEmManage::ckNearEm(const cVec &pos, f32 range) {
     return false;
 }
 
-INCLUDE_ASM(ckNearActiveEm__9cEmManageRC4cVecP7cEmBasef);
+bool cEmManage::ckNearActiveEm(const cVec &pos, cEmBase *pSelf, f32 range) {
+    for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+        cEmBase *pEm = pNode->m_pEm;
+        if (pEm == 0) continue;
+        if (pEm == pSelf) continue;
+        int id = pEm->m_Id;
+        if (id < OBJ_ID_EM) continue;
+        if (isIdFrom(id, OBJ_ID_EM + 0x50)) continue;
+        if (!((cEm00 *)pEm)->CkActive()) continue;
+        if (capVu0MagnitudeSqXZ(*pEm->m_pPos, pos) < range * range) {
+            return true;
+        }
+    }
+    return false;
+}
 
 INCLUDE_ASM(SetEmAnger__9cEmManageG4cVecfff);
 
-INCLUDE_ASM(moveDarkWorld__9cEmManage);
+void cEmManage::moveDarkWorld() {
+    int on = 0;
+    for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
+        cEmBase *pEm = pNode->m_pEm;
+        if (pEm == 0) continue;
+        int kind = pEm->field_0x564;
+        if ((kind >= 0x220 && kind <= 0x223) || kind == 0x209 || kind == 0x260 || kind == 0x263 || kind == 0x266) {
+            on = 1;
+            break;
+        }
+    }
+    switch (Sys.m_RoomNo) {
+    case 0x40:
+    case 0x41:
+    case 0x42:
+    case 0x43:
+    case 0x44:
+    case 0x45:
+    case 0x4C:
+    case 0x4D:
+    case 0x4E:
+    case 0x4F:
+        on = 0;
+        break;
+    }
+    if (CoreSave.m_pSave->m_Flag & 0x80000000) {
+        if (m_DarkWorld == 0) {
+            SetEffect((eEffDataType)0, (eEffId)9, 0, 0, 1, (cObj *)0xFFFFFFFF);
+            scrArray.setDarkWorld(1, 0);
+            func_002D8A10(&World_light_work, 1);
+            m_DarkWorld = 1;
+        }
+    } else if (CoreSave.m_pSave->m_Flag & 0x40000000) {
+        if (m_DarkWorld) {
+            SetEffect((eEffDataType)0, (eEffId)0xA, 0, 0, -1, (cObj *)0xFFFFFFFF);
+            scrArray.setDarkWorld(0, 0);
+            func_002D8A10(&World_light_work, 0);
+            m_DarkWorld = 0;
+        }
+    } else if (bitCkTop(Sys.m_Flag5e4, 2)) {
+        m_DarkWorld = 0;
+    } else if (m_DarkWorld) {
+        if (on == 0) {
+            m_DarkWorld = 0;
+            KillEffect(0, 1, (eEspEraseMode)2);
+            SetEffect((eEffDataType)0, (eEffId)0xA, 0, 0, -1, (cObj *)0xFFFFFFFF);
+            scrArray.setDarkWorld(0, 60);
+            func_002D8E18(&World_light_work, 0, 60);
+        }
+    } else if (on) {
+        m_DarkWorld = 1;
+        SetEffect((eEffDataType)0, (eEffId)9, 0, 0, 1, (cObj *)0xFFFFFFFF);
+        scrArray.setDarkWorld(1, 0);
+        World_light_work.Light_curent_set(1);
+    }
+}
 
 bool cEmManage::DarkWorldCk() {
     return m_DarkWorld != 0;
@@ -407,9 +485,234 @@ eObjId cEmManage::getItemObjId(eObjId id) {
     return OBJ_ID_NONE;
 }
 
-INCLUDE_ASM(func_002920B0);
+/* the numbers of the skills (PL_SKILL) that can be found in each stage */
+static int s_StageSkill1[] = {0x07, 0x10, 0x17, 0x22, 0x2F, 0x59};
+static int s_StageSkill2[] = {0x43, 0x47, 0x11, 0x56};
+static int s_StageSkill3[] = {0x24, 0x2D, 0x38, 0x29, 0x28};
+static int s_StageSkill4[] = {0x15, 0x18, 0x5A, 0x3B, 0x37};
+static int s_StageSkill5[] = {0x4C, 0x4F, 0x08, 0x6A, 0x03};
+static int s_StageSkill6[] = {0x3F, 0x12, 0x27, 0x30, 0x3E};
+static int s_StageSkill7[] = {0x6C, 0x5B, 0x40, 0x4B, 0x64};
+static int s_StageSkill8[] = {0x67, 0x68, 0x13, 0x49, 0x39};
+/* one that the player does not have yet; when there is none, money */
+eObjId cEmManage::getSkillItemObjId() {
+    int list[20];
+    int skill;
+    int id = OBJ_ID_ITEM_GOLD_2000;
+    u32 num = 0;
+    u32 i;
+    switch (Sys.m_Stage) {
+    case 1:
+        for (i = 0; i < sizeof(s_StageSkill1) / sizeof(s_StageSkill1[0]); i++) {
+            skill = s_StageSkill1[i];
+            if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
+                list[num] = skill;
+                num++;
+            }
+        }
+        break;
+    case 2:
+        for (i = 0; i < sizeof(s_StageSkill2) / sizeof(s_StageSkill2[0]); i++) {
+            skill = s_StageSkill2[i];
+            if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
+                list[num] = skill;
+                num++;
+            }
+        }
+        break;
+    case 3:
+        for (i = 0; i < sizeof(s_StageSkill3) / sizeof(s_StageSkill3[0]); i++) {
+            skill = s_StageSkill3[i];
+            if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
+                list[num] = skill;
+                num++;
+            }
+        }
+        break;
+    case 4:
+        for (i = 0; i < sizeof(s_StageSkill4) / sizeof(s_StageSkill4[0]); i++) {
+            skill = s_StageSkill4[i];
+            if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
+                list[num] = skill;
+                num++;
+            }
+        }
+        break;
+    case 5:
+        for (i = 0; i < sizeof(s_StageSkill5) / sizeof(s_StageSkill5[0]); i++) {
+            skill = s_StageSkill5[i];
+            if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
+                list[num] = skill;
+                num++;
+            }
+        }
+        break;
+    case 6:
+        for (i = 0; i < sizeof(s_StageSkill6) / sizeof(s_StageSkill6[0]); i++) {
+            skill = s_StageSkill6[i];
+            if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
+                list[num] = skill;
+                num++;
+            }
+        }
+        break;
+    case 7:
+        for (i = 0; i < sizeof(s_StageSkill7) / sizeof(s_StageSkill7[0]); i++) {
+            skill = s_StageSkill7[i];
+            if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
+                list[num] = skill;
+                num++;
+            }
+        }
+        break;
+    case 8:
+        for (i = 0; i < sizeof(s_StageSkill8) / sizeof(s_StageSkill8[0]); i++) {
+            skill = s_StageSkill8[i];
+            if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
+                list[num] = skill;
+                num++;
+            }
+        }
+        break;
+    }
+    if (num) {
+        skill = list[irand() % num];
+        id = skill + OBJ_ID_ITEM_SKILL;
+    }
+    return (eObjId)id;
+}
 
-INCLUDE_ASM(CreateItem__9cEmManageRC4cVec6eObjIdUi);
+cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 a) {
+    eObjId dropId = itemId;
+    eObjId newId;
+    cGameObj *pObj = 0;
+    itemId = getItemObjId(dropId);
+    f32 r;
+    if (itemId == 0x9C0) {
+        EntryItemEm(pos);
+        return 0;
+    }
+    if (itemId == OBJ_ID_ITEM_LIFE_3D0 && CoreSave.getGameLevel() >= 3) {
+        if (irand() & 1) {
+            itemId = OBJ_ID_ITEM_3D1;
+        }
+    }
+    if (itemId == OBJ_ID_NONE) {
+        int rate = m_NoItemNum * 10;
+        switch (CoreSave.getGameLevel()) {
+        default:
+        case 1:
+            rate = (int)(rate * 1.0f);
+            break;
+        case 2:
+            rate = (int)(rate * 0.9f);
+            break;
+        case 3:
+            rate = (int)(rate * 0.8f);
+            break;
+        case 4:
+            rate = (int)(rate * 0.8f);
+            break;
+        case 5:
+            rate = (int)(rate * 0.65f);
+            break;
+        }
+        u32 max = 50;
+        if (!CoreSave.isHard() && (Game.field_0x004 >= 4 || CoreSave.getGameDifficulty() == DIFFICULTY_EASY)) {
+            max = 40;
+        }
+        if (a != 2 && irand() % max > rate) {
+            m_NoItemNum++;
+            if (irand() & 3) {
+                return 0;
+            }
+            newId = OBJ_ID_ITEM_GOLD_3D6;
+            pObj = (cGameObj *)CreateObj(a ? OBJ_ID_ITEM_GOLD_200 : newId, OBJ_ID_NONE);
+            m_NoItemNum = 0;
+        } else {
+            m_NoItemNum = 0;
+        }
+    } else if (itemId != OBJ_ID_ITEM_NONE) {
+        pObj = (cGameObj *)CreateObj(itemId, OBJ_ID_NONE);
+        switch (itemId) {
+        case OBJ_ID_ITEM_3DA:
+        case OBJ_ID_ITEM_3DB:
+        case OBJ_ID_ITEM_3DC:
+            pObj->m_DropItem = dropId;
+            break;
+        }
+    }
+    if (pObj == 0) {
+        newId = OBJ_ID_ITEM_3C1;
+        r = fRand0_1();
+        if (r >= 0.5f) newId = OBJ_ID_ITEM_3E0;
+        if (r >= 0.85f) newId = OBJ_ID_ITEM_3E2;
+        if (r >= 0.9f) newId = OBJ_ID_ITEM_3DF;
+        if (newId == OBJ_ID_ITEM_3C1) {
+            r = fRand0_1();
+            if (r >= 0.55f) newId = OBJ_ID_ITEM_LIFE_3C8;
+            if (r >= 0.85f) newId = OBJ_ID_ITEM_3D1;
+            if (r >= 0.95f) newId = OBJ_ID_ITEM_LIFE_3D0;
+            if (newId == OBJ_ID_ITEM_LIFE_3D0 && CoreSave.getGameLevel() >= 3) {
+                if (irand() & 1) {
+                    newId = OBJ_ID_ITEM_3D1;
+                }
+            }
+        }
+        if (newId == OBJ_ID_ITEM_3E0) {
+            r = fRand0_1();
+            if (r >= 0.75f) newId = OBJ_ID_ITEM_3E1;
+            if (r >= 0.95f) newId = OBJ_ID_ITEM_3DE;
+        }
+        if (newId == OBJ_ID_ITEM_3DF) {
+            if (func_00291010(pos, 0.0f, 25.0f, PI, 0, 1, 0) == 0) {
+                newId = (irand() & 1) ? OBJ_ID_ITEM_3E0 : OBJ_ID_ITEM_LIFE_3C8;
+            }
+        }
+        if (Game.field_0x004 >= 4 && !CoreSave.isHard()) {
+            if (fRand0_1() >= 0.8f) {
+                newId = OBJ_ID_ITEM_3C1;
+                r = fRand0_1();
+                if (r >= 0.55f) newId = OBJ_ID_ITEM_LIFE_3C8;
+                if (r >= 0.85f) newId = OBJ_ID_ITEM_3D1;
+                if (r >= 0.95f) newId = OBJ_ID_ITEM_LIFE_3D0;
+            }
+        } else if (a) {
+            r = fRand0_1();
+            if (itemId == OBJ_ID_ITEM_NONE) {
+                if (r >= 0.75f) newId = OBJ_ID_ITEM_GOLD_500;
+            } else {
+                if (r >= 0.75f) newId = OBJ_ID_ITEM_GOLD_200;
+            }
+        } else {
+            r = fRand0_1();
+            if (r >= 0.8f) newId = OBJ_ID_ITEM_GOLD_1000_3D7;
+            if (r >= 0.95f) newId = OBJ_ID_ITEM_GOLD_2000;
+        }
+        if (m_LastItem == newId) {
+            newId = (irand() & 1) ? OBJ_ID_ITEM_3C1 : OBJ_ID_ITEM_LIFE_3C8;
+        }
+        pObj = (cGameObj *)CreateObj(newId, OBJ_ID_NONE);
+        m_LastItem = newId;
+        if (pObj == 0) {
+            return 0;
+        }
+    }
+    pObj->Initialize();
+    cVec itemPos = pos;
+    itemPos.y += 0.5f;
+    pObj->setPos(itemPos);
+    if (pObj->m_Id == OBJ_ID_OMBC) {
+        pObj->m_Rot = Getplayer()->m_Rot;
+        pObj->m_Rot.y += PI;
+        pObj->m_Rot.y = Adjust_theta(pObj->m_Rot.y);
+    } else {
+        pObj->m_Rot = Getplayer()->m_Rot;
+    }
+    pObj->calcParts();
+    Snd.SeCall((eSeBlk)0, 0xFA, *pObj, 0, 0, 0, 0);
+    return pObj;
+}
 
 int cEmManage::getItemEmId(SET_EM_DATA *pData) {
     for (u32 i = 0; i < func_0028FE58(&g_EmdManager); i++) {
@@ -524,7 +827,24 @@ f32 cEmManage::GetSpeedRate() {
 void cEmManage::moveEnd() {
 }
 
-INCLUDE_ASM(func_00292F70);
+void cEmManage::func_00292F70(const cVec &pos) {
+    f32 dist = capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, pos);
+    if (dist < 1.8f * 1.8f || dist > 5.0f * 5.0f) {
+        return;
+    }
+    f32 ang = Turn_dest(*Getplayer()->m_pPos, Getplayer()->m_Rot.y, pos, PI);
+    f32 absAng = absF(ang);
+    if (absAng < PI / 4) {
+        return;
+    }
+    if (absAng > PI * 3 / 4) {
+        field_0x550 = 2;
+    } else if (ang > 0.0f) {
+        field_0x554 = 2;
+    } else {
+        field_0x558 = 2;
+    }
+}
 
 int cEmManage::getSerialNo() {
     int no = m_SerialNo;

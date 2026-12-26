@@ -8,9 +8,9 @@
 
 class cEm00;
 class cEmBase;
+class cGameObj;
 class cObj;
 class cOmBase;
-class cOme9;
 
 /* what EntryEm needs to make an enemy; GUESS: the names of the members */
 struct SET_EM_DATA {
@@ -107,7 +107,10 @@ public:
     bool CkDangerPos();
     void SetDangerPos(const cVec &pos, int time);
     void SetSlotWait(int time);
-    cOme9 *CreateItem(const cVec &pos, eObjId id, u32 a);
+    cGameObj *CreateItem(const cVec &pos, eObjId id, u32 a);
+    eObjId getSkillItemObjId(); /* GUESS: the name; the scroll of a skill that can be found in this stage */
+    void func_00292F70(const cVec &pos); /* something 1.8 to 5 m from the player that he does not look at: sets field_0x550, 0x554 or 0x558 */
+    cObj *func_00291010(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, int a, int b);
     /* an enemy in place of an item: the first loaded kind that can come out of one */
     eObjId getItemObjId(eObjId id);
     int getItemEmId(SET_EM_DATA *pData); /* 0xFFFF: none is loaded */
@@ -161,7 +164,7 @@ public:
     u8 field_0x519[0x7];    /* 0x519 */
     cVec m_DangerPos;       /* 0x520 */
     int m_DangerTime;       /* 0x530 */
-    int field_0x534;        /* 0x534 ? */
+    int m_NoItemNum;        /* 0x534: how often no item came out, one after the other */
     s8 m_BigHitEffWait;     /* 0x538 */
     s8 m_IntervalWait;      /* 0x539 */
     s8 field_0x53a;         /* 0x53A */
@@ -176,9 +179,9 @@ public:
     f32 m_WaitTime;         /* 0x544 */
     f32 m_SpeedRate;        /* 0x548 */
     u8 field_0x54c[0x4];    /* 0x54C */
-    int field_0x550;        /* 0x550 ? */
-    int field_0x554;        /* 0x554 ? */
-    int field_0x558;        /* 0x558 ? */
+    int field_0x550;        /* 0x550: 2 frames: something is behind the player */
+    int field_0x554;        /* 0x554: the same, at one side */
+    int field_0x558;        /* 0x558: at the other side */
     int m_SerialNo;         /* 0x55C */
     cEm00 *m_pPairEm;       /* 0x560: this and the others up to 0x594 are set to 0 when the enemy is taken away */
     cEm00 *m_pPairEm2;      /* 0x564 ? */
@@ -198,7 +201,7 @@ public:
     u8 m_PairReady2;        /* 0x5A4 */
     u8 m_PairFlag;          /* 0x5A5 */
     u8 field_0x5a6[0x2];    /* 0x5A6 */
-    int field_0x5a8;        /* 0x5A8 ? */
+    int m_LastItem;         /* 0x5A8: eObjId of the last item that came by chance */
     cOmBase *m_pOmbb[2];    /* 0x5AC */
     u8 field_0x5b4;         /* 0x5B4 */
     u8 field_0x5b5;         /* 0x5B5 */

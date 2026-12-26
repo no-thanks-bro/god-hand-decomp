@@ -13,6 +13,13 @@ public:
     cObj *SearchScroll(unsigned long name); /* eight characters in one number; 0 = none */
     cObj *SearchScroll(const char *name) { return SearchScroll(nameToU64(name)); }
 
+    /* GUESS: the name; the scenery gets dark or light again within so many frames */
+    void setDarkWorld(int on, int time) {
+        field_0x04 = on;
+        field_0x08 = time;
+        field_0x0c = time;
+    }
+
     cObjBaseArray::LIST *m_pList; /* 0x00 */
     u8 field_0x04;                /* 0x04 */
     int field_0x08;               /* 0x08 */

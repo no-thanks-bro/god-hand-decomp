@@ -45,3 +45,6 @@ main,0x294a68,CkWait540__9cEmManage,ours
 main,0x294a78,CkWait541__9cEmManage,ours
 main,0x294a88,callSe__9cEmManage,ours
 main,0x294ad8,moveBegin__9cEmManage,ours
+main,0x2920b0,getSkillItemObjId__9cEmManage,ours
+main,0x292f70,func_00292F70__9cEmManageRC4cVec,ours
+main,0x291010,func_00291010__9cEmManageG4cVecfffP4cObjii,ours
