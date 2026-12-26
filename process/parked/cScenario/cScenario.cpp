@@ -44,7 +44,7 @@ void cScenario::startSoftEvent(eSoftEventType type) {
         bitOn(Sys.m_StopFlag[0], 20);
         bitOn(Sys.m_StopFlag2, 20);
         bitOn(Sys.m_StopFlag2, 25);
-        func_00126770((pl00 *)Getplayer());
+        ((pl00 *)Getplayer())->clearActionButton();
         switch (m_SoftEventType) {
         case SOFT_EVENT_0:
         case SOFT_EVENT_1:

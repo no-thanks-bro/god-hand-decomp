@@ -30,7 +30,6 @@ struct cWorldTime;
 extern cActionButton g_ActBtn;
 extern cWorldTime WorldTime;
 
-extern "C" void func_00126770(pl00 *);
 extern "C" int func_0012BAF0(pl00 *);
 extern "C" void func_001F7360(cActionButton *);
 extern "C" void func_001FFE60(cDoor *, u8, u8, u32, u8);

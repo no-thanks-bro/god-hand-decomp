@@ -28,6 +28,16 @@ public:
     u32 m_Flag;           /* 0x3E4 */
 };
 
+/* looks from one part of a model at another one */
+class cPartsCamera : public cCamera {
+public:
+    void SetParts(cParts *parent, cParts *eye, cParts *target);
+
+    cParts *m_pParent; /* 0x360 */
+    cParts *m_pEye;    /* 0x364 */
+    cParts *m_pTarget; /* 0x368 */
+};
+
 /* the cameras of the areas of a room */
 class cAreaCamManager {
 public:
@@ -39,10 +49,12 @@ public:
     u32 isCk_CamClass(u32 mask); /* is a camera of these kinds in use? */
     void setMotCamera(u8 a);
     void setPlCamera(u8 a);
+    void setPartsCamera(u8 a);
 
     cPlCamera m_PlCamera;   /* 0x000 */
     cMotCamera m_MotCamera; /* 0x530 */
-    u8 field_0x918[0x6DC];  /* 0x918 */
+    cPartsCamera m_PartsCamera; /* 0x920 */
+    u8 field_0xc90[0x364];  /* 0xC90 */
     cAreaCamManager m_Area; /* 0xFF4 */
 };
 

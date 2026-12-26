@@ -20,6 +20,13 @@ enum eActFunc {
 };
 
 /* only what other files use so far */
+/* one button that is shown now */
+class cActionButtonUnit {
+public:
+    void setExit();
+    void setOk();
+};
+
 class cActionButton {
 public:
     void roomInit();

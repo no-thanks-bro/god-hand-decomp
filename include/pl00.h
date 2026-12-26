@@ -4,7 +4,9 @@
 
 #include "types.h"
 #include "cPlBase.h"
+#include "cSnd.h"
 
+class cActionButtonUnit;
 class cDamageGive;
 class cDamageTake;
 class MESH;
@@ -16,6 +18,19 @@ class pl01;
 
 class pl00 : public cPlBase {
 public:
+    enum { /* m_Rno0 */
+        R0_MOVE = 0,
+        R0_DAMAGE = 1,
+        R0_DIE = 2,
+        R0_EVENT = 4,
+        R0_SUB_SCREEN = 5,
+        R0_CANNON = 6
+    };
+    enum { /* what a motion marks in field_0x3ac. GUESS: the names */
+        SEQ_ATTACK1 = 0x1, /* the blow of setAttack1 can hit now */
+        SEQ_ATTACK2 = 0x2,
+        SEQ_ATTACK = SEQ_ATTACK1 | SEQ_ATTACK2
+    };
     pl00();
     virtual ~pl00();
     virtual int Initialize();
@@ -44,6 +59,166 @@ public:
     void setJump(f32 angY);
     void changePl03(int on);     /* 1: he becomes the other figure (pl03), 0: he is himself again. GUESS: the names of these three */
     void setVib(u32 no);         /* the vibration of the controller for a blow at him, 0 to 4 */
+    /* the states, m_Rno0 */
+    void R0_move();
+    void R0_damage();
+    void R0_die();
+    void R0_event();
+    void R0_subScreen();
+    void R0_cannon();
+    /* the states of R0_move, m_Rno1 from 0 on */
+    void func_0010BE18(); /* 0 */
+    void func_0010C300(); /* 1 */
+    void func_0010C5A8(); /* 2 */
+    void func_0010C930(); /* 3 */
+    void func_0010CB10(); /* 4 */
+    void func_0010CC58(); /* 5 */
+    void func_0010CD38(); /* 6 */
+    void func_0010D0E0(); /* 7 */
+    void func_00114120(); /* 8 */
+    void func_001142E0(); /* 9 */
+    void func_00114460(); /* 10 */
+    void func_0010D3A8(); /* 11 */
+    void func_0010DE70(); /* 12 */
+    void func_0010E230(); /* 13 */
+    void func_0010E5B8(); /* 14 */
+    void func_0010EBF8(); /* 15 */
+    void func_0010F4B8(); /* 16 */
+    void func_0010F720(); /* 17 */
+    void func_0010FE18(); /* 18 */
+    void func_0010FF80(); /* 19 */
+    void func_001101A8(); /* 20 */
+    void func_00110B20(); /* 21 */
+    void func_00110E98(); /* 22 */
+    void func_00111010(); /* 23 */
+    void func_0010EE80(); /* 24 */
+    void func_0010F1F0(); /* 25 */
+    void func_00111210(); /* 26 */
+    void func_001114B0(); /* 27 */
+    void func_00111750(); /* 28 */
+    void func_00111A20(); /* 29 */
+    void func_00111DD8(); /* 30 */
+    void func_001120A8(); /* 31 */
+    void func_00112318(); /* 32 */
+    void func_001125A0(); /* 33 */
+    void func_001127F8(); /* 34 */
+    void func_00112A48(); /* 35 */
+    void func_00112CB8(); /* 36 */
+    void func_00113228(); /* 37 */
+    void func_001134C8(); /* 38 */
+    void func_00113768(); /* 39 */
+    void func_00113A20(); /* 40 */
+    void func_00113CF8(); /* 41 */
+    void func_00113F68(); /* 42 */
+    void func_00114608(); /* 43 */
+    void func_00114AC0(); /* 44 */
+    void func_00114CB8(); /* 45 */
+    void func_00114E28(); /* 46 */
+    void func_00115030(); /* 47 */
+    void func_00115310(); /* 48 */
+    void func_001156D8(); /* 49 */
+    void func_001158E8(); /* 50 */
+    void func_00115C00(); /* 51 */
+    void func_00115F60(); /* 52 */
+    void func_001160A0(); /* 53 */
+    void func_001161E0(); /* 54 */
+    void func_001162C0(); /* 55 */
+    void func_00116A88(); /* 56 */
+    void func_00117600(); /* 57 */
+    void func_001177F8(); /* 58 */
+    void func_001179C8(); /* 59 */
+    void func_00117F78(); /* 60 */
+    void func_00118158(); /* 61 */
+    void func_00118690(); /* 62 */
+    void func_00118B68(); /* 63 */
+    void func_001191A0(); /* 64 */
+    void func_00119750(); /* 65 */
+    void func_00119BF0(); /* 66 */
+    void func_0011A060(); /* 67 */
+    void func_0011A2C0(); /* 68 */
+    void func_0011A530(); /* 69 */
+    void func_0011A660(); /* 70 */
+    /* the same of R0_damage */
+    void func_0011A8F8(); /* 0 */
+    void func_0011AAA0(); /* 1 */
+    void func_0011AC80(); /* 2 */
+    void func_0011ADD8(); /* 3 */
+    void func_0011B280(); /* 4 */
+    void func_0011B3E8(); /* 5 */
+    void func_0011B5F8(); /* 6 */
+    void func_0011B900(); /* 7 */
+    void func_0011BAF8(); /* 8 */
+    void func_0011BF20(); /* 9 */
+    void func_0011C348(); /* 10 */
+    void func_0011C608(); /* 11 */
+    void func_0011C988(); /* 12 */
+    void func_0011CEE8(); /* 13 */
+    void func_0011D198(); /* 14 */
+    void func_0011D4B0(); /* 15 */
+    void func_0011DA30(); /* 16 */
+    void func_0011DE30(); /* 17 */
+    void func_0011E1E0(); /* 18 */
+    void func_0011E748(); /* 19 */
+    void func_0011ECB0(); /* 20 */
+    void func_0011F0D0(); /* 21 */
+    void func_0011F438(); /* 22 */
+    void func_0011F810(); /* 23 */
+    void func_0011FD10(); /* 24 */
+    void func_001205D8(); /* 25 */
+    void func_001209A0(); /* 26 */
+    void func_00120BC0(); /* 27 */
+    void func_00120E00(); /* 28 */
+    void func_001212D0(); /* 29 */
+    void func_001215C8(); /* 30 */
+    void func_00121798(); /* 31 */
+    void func_00121AC0(); /* 32 */
+    void func_00121E88(); /* 33 */
+    void func_00122140(); /* 34 */
+    void func_001223F8(); /* 35 */
+    void func_001228D8(); /* 36 */
+    void func_00122A50(); /* 37 */
+    /* the same of R0_die */
+    void func_00122D18(); /* 0 */
+    void func_00122E90(); /* 1 */
+    void clearAttackColl();
+    /* the two blows of a motion, GUESS: the names; damage, the shape of the blow, cDamageUnit::field_0x46 and the sound */
+    void setAttack1(int damage, int part, int type, int seBlk, s16 seNo);
+    void setAttack2(int damage, int part, int type, int seBlk, s16 seNo);
+    void moveAttack(); /* switches the collisions of the blows on while the motion marks it */
+    int isAttackHit(int any); /* 1: a blow has hit an enemy; any: or something else */
+    bool isDamage();
+    bool func_0010B5C8();
+    int func_0010B5F0();
+    bool func_0010B620();
+    bool func_0010B648();
+    bool func_0010B670();
+    bool func_0010B698();
+    void clearTarget();
+    void turnTarget(f32 speed);
+    void setGodHandEffect(); /* the light of his arm; GUESS: the names of these two */
+    void endGodHandEffect();
+    void setPartsCam();
+    void dropWeapon();
+    void dropThrowObj();
+    void damageWeapon(int damage);
+    void setCatched(cEm00 *em, int no); /* the state in which this enemy holds him */
+    void setCatchPos(cEm00 *em, const cVec &ofs, int mode, f32 angY);
+    /* GUESS: the name */
+    void stopAttackSe() {
+        Snd.SeStop(m_AttackSe);
+        m_AttackSe = SND_ID_0;
+        Snd.m_SuspendFlag2 &= ~cSnd::SUSPEND_START;
+        Snd.m_SuspendFlag &= ~cSnd::SUSPEND_START;
+    }
+    void clearActionButton();
+    void okActionButton();
+    void checkPushLog(); /* GUESS: the names of these three */
+    void addPushLog(int no);
+    void clearPushLog();
+    int setNextCombo();
+    void setSkill(int no, int a);
+    int checkCommand(int a); /* 1: a new action has begun */
+    bool isPl03();
     void addDamage(int damage);  /* by the level of the game */
 
     struct DMG_GIVE {
@@ -62,10 +237,10 @@ public:
     DMG_GIVE m_DmgGive[DMG_GIVE_NUM]; /* 0x05B0 */
     int field_0x5d8;         /* 0x05D8 4 = he moves slower */
     f32 field_0x5dc;         /* 0x05DC GUESS: m_MotionSpeed as it was */
-    s16 field_0x5e0;         /* 0x05E0 */
-    s16 field_0x5e2;         /* 0x05E2 */
-    s16 field_0x5e4;         /* 0x05E4 */
-    s16 field_0x5e6;         /* 0x05E6 */
+    u16 m_ComboCnt;          /* 0x05E0 the blow of the combination, cCoreSave::getCombo */
+    u16 m_ComboNo;           /* 0x05E2 the combination */
+    u16 field_0x5e4;         /* 0x05E4 */
+    u16 field_0x5e6;         /* 0x05E6 */
     int field_0x5e8;         /* 0x05E8 */
     int field_0x5ec;         /* 0x05EC */
     s16 field_0x5f0;         /* 0x05F0 */
@@ -94,10 +269,10 @@ public:
     s8 m_DoublePush;         /* 0x0627 GUESS: the left stick was pushed forward twice */
     s8 m_DoublePushWait;     /* 0x0628 frames in which the second push counts */
     cVec field_0x630;        /* 0x0630 the place before the last one */
-    cObj *field_0x640;       /* 0x0640 */
+    cGameObj *m_pTarget;     /* 0x0640 turnTarget */
     cObj *field_0x644;       /* 0x0644 */
     s8 field_0x648;          /* 0x0648 */
-    u8 field_0x649;          /* 0x0649 */
+    u8 m_IsAttackHit;        /* 0x0649 1: this blow has hit already */
     cVec field_0x650;        /* 0x0650 */
     cVec field_0x660;        /* 0x0660 */
     f32 field_0x670;         /* 0x0670 */
@@ -106,7 +281,7 @@ public:
     int m_DmgColl[4];        /* 0x067C the numbers of its shapes; off while field_0x1603 is not 0 */
     pl01 *m_pHair;           /* 0x068C */
     cEmBase *m_pNearEm;      /* 0x0690 the nearest enemy, first of those in front of him */
-    cEm00 *field_0x694;      /* 0x0694 */
+    cEm00 *m_pCatchEm;       /* 0x0694 the enemy that holds him */
     cOmWeapon *m_pWeapon;    /* 0x0698 what he holds, 0 = nothing */
     int field_0x69c;         /* 0x069C */
     cOmThrow *m_pThrowObj;   /* 0x06A0 */
@@ -117,16 +292,12 @@ public:
     MESH *m_pMeshHandR[4];   /* 0x1554 "RH_00" to "RH_03" */
     MESH *m_pMeshHandL[4];   /* 0x1564 "LH_00" to "LH_03" */
     MESH *m_pMeshGodArm;     /* 0x1574 "GHA_00" */
-    cVec field_0x1580[2];    /* 0x1580 */
+    /* what the states need, each for something else. GUESS: the names */
+    cVec m_WorkVec[2];       /* 0x1580 */
     u8 field_0x15a0[0x10];   /* 0x15A0 */
-    int field_0x15b0;        /* 0x15B0 */
-    int field_0x15b4;        /* 0x15B4 */
-    int field_0x15b8;        /* 0x15B8 */
-    int field_0x15bc;        /* 0x15BC */
-    f32 field_0x15c0;        /* 0x15C0 */
-    f32 field_0x15c4;        /* 0x15C4 */
-    u8 field_0x15c8[0x8];    /* 0x15C8 */
-    f32 field_0x15d0;        /* 0x15D0 */
+    int m_WorkI[4];          /* 0x15B0 */
+    f32 m_WorkF[4];          /* 0x15C0 */
+    f32 m_WorkTime;          /* 0x15D0 counts down in each frame */
     cVec field_0x15e0;       /* 0x15E0 */
     f32 field_0x15f0;        /* 0x15F0 0.88f, 0.7f or 0.5f, new in each frame */
     int m_PlFlag;            /* 0x15F4 */
@@ -139,13 +310,23 @@ public:
     f32 m_Gravity;           /* 0x1604 */
     f32 m_SpeedY;            /* 0x1608 of a fall */
     int field_0x160c;        /* 0x160C */
-    f32 field_0x1610;        /* 0x1610 */
+    f32 m_DamageRate;        /* 0x1610 the damage of a blow is multiplied by it */
     s16 field_0x1614;        /* 0x1614 */
     s16 field_0x1616;        /* 0x1616 counts down in each frame */
     s16 field_0x1618;        /* 0x1618 the same */
-    int field_0x161c;        /* 0x161C */
-    int field_0x1620;        /* 0x1620 */
-    u8 field_0x1624[0x6C];   /* 0x1624 */
+    eSndId m_AttackSe;       /* 0x161C the sound that ends with the blow. GUESS: the names of these two */
+    eSndId m_LoopSe;         /* 0x1620 */
+    u8 field_0x1624[0x20];   /* 0x1624 */
+    int m_PushLog[5];        /* 0x1644 addPushLog */
+    int m_PushLogTime;       /* 0x1658 */
+    cActionButtonUnit *m_pActionButton; /* 0x165C */
+    /* of setAttack1 and setAttack2 */
+    int m_AttackPart[2];     /* 0x1660 */
+    int m_AttackDamage[2];   /* 0x1668 */
+    int m_AttackType[2];     /* 0x1670 */
+    int m_AttackSeBlk[2];    /* 0x1678 */
+    s16 m_AttackSeNo[2];     /* 0x1680 */
+    u8 m_IsAttackStart;      /* 0x1684 GUESS: the name */
     /* size 0x1690 */
 };
 

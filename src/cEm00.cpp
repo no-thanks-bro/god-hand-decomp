@@ -17,6 +17,7 @@
 #include "memory.h"
 #include "mesh.h"
 #include "motion.h"
+#include "pl00.h"
 #include "mtx.h"
 #include "rnd.h"
 #include "Sys.h"
@@ -29,11 +30,11 @@
 #include "turn.h"
 #include "dbObj.h"
 #include "math.h"
+#include "pl00.h"
 #include "include_asm.h"
 
 int func_0028FE58(cDataManager *pManager);         /* the number of the kinds that are loaded */
 int func_0028FED8(cDataManager *pManager, u32 no); /* the kind, 0xFFFF: no more */
-void func_00129718(cPlBase *pPl, cEm00 *pEm, int a); /* pl00.cpp: the player begins a state against this enemy */
 
 /* ---- constructor and destructor ---- */
 
@@ -1804,7 +1805,7 @@ void cEm00::func_0025BCC0() {
             m_SeTimer = 999;
             if (field_0x186b >= 5 && m_Rno3 == 1 && (irand() & 1)) {
                 setRno(0, 77, 0, m_Rno3);
-                func_00129718(pPl, this, 2);
+                ((pl00 *)pPl)->setCatched(this, 2);
             }
         }
         break;

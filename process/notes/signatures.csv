@@ -3,7 +3,7 @@ addr,name,declaration,sure,proof
 0x10b698,func_0010B698,bool func_0010B698(pl00),return?,flag 0x400000 of 0x15F4 as 0 or 1; not told from int
 0x124ec0,setPartsCam__4pl00,void pl00::setPartsCam(),yes,"sets the camera of parts 0x1B and 0x1C and flag 2 of 0x15F4, which clearMotionCam takes back; no caller reads a result"
 0x124f60,clearMotionCam__4pl00UiUi,"void pl00::clearMotionCam(u32, u32)",yes,no caller reads a result
-0x12c530,func_0012C530,bool func_0012C530(pl00),return?,flag 0x1000 of 0x15F4 as 0 or 1; not told from int
+0x12c530,isPl03__4pl00,bool isPl03__4pl00(pl00),return?,flag 0x1000 of 0x15F4 as 0 or 1; not told from int
 0x131e10,ChkLine__FRC4cVecT0P4cVecT2UiUiPP11AK_HIT_INFOUiPUiPP8cGameObjUiT8b,"bool ChkLine(const cVec &, const cVec &, cVec *, cVec *, u32, u32, AK_HIT_INFO * *, u32, u32 *, cGameObj * *, u32, u32 *, bool)",return?,0 or 1; the callers do not tell int from bool
 0x1332d0,SetCollEnable__16cCollisionScrollPCcb,"void cCollisionScroll::SetCollEnable(const char *, bool)",yes,no caller reads a result
 0x133330,SetLayerCollEnable__16cCollisionScrollUcb,"void cCollisionScroll::SetLayerCollEnable(u8, bool)",yes,no caller reads a result
