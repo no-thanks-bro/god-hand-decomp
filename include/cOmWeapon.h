@@ -140,14 +140,6 @@ public:
     void ckWaterSplash();
     cOmWeapon *getSubWeapon();
     void clearSubWeapon();
-    /* GUESS: the name; the game only shows its code */
-    void setRno(u8 no0, u8 no1, u8 no2, u8 no3) {
-        m_Rno0 = no0;
-        m_Rno1 = no1;
-        m_Rno2 = no2;
-        m_Rno3 = no3;
-    }
-
     cGameObj *m_pParent;         /* 0x600: who holds it, 0 = nobody */
     int m_ParentParts;           /* 0x604: the number of the part of m_pParent that it hangs on */
     cVec m_ParentPos;            /* 0x610: its place on that part */

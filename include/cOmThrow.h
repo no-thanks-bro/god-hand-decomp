@@ -28,13 +28,6 @@ public:
     void endThrow();      /* it breaks; under water it is just gone */
     void ckWaterSplash(); /* the splash when it falls into water */
 
-    void setRno(u8 no0, u8 no1, u8 no2, u8 no3) {
-        m_Rno0 = no0;
-        m_Rno1 = no1;
-        m_Rno2 = no2;
-        m_Rno3 = no3;
-    }
-
     cDamageGive *m_pDamageGive; /* 0x600: hits what the object flies against */
     int m_DamageCollNo;         /* 0x604: of m_pDamageGive, -1 = none */
     u8 field_0x608[0x8];        /* 0x608 */

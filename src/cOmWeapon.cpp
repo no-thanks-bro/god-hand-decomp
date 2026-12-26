@@ -187,7 +187,7 @@ int cOmWeapon::Initialize() {
     setMeshDispFromLayer(0x40, false);
     switch (m_Id) {
     default:
-        setRno(R0_MOVE, R1_FALL, 2, 0);
+        setRno(this, R0_MOVE, R1_FALL, 2, 0);
         break;
     case OBJ_ID_OMA8:
     case OBJ_ID_OMA9:
@@ -196,16 +196,16 @@ int cOmWeapon::Initialize() {
     case OBJ_ID_OMAD:
     case OBJ_ID_OMAE:
     case OBJ_ID_OMB4:
-        setRno(R0_MOVE, R1_FALL, 3, 0);
+        setRno(this, R0_MOVE, R1_FALL, 3, 0);
         break;
     case OBJ_ID_OM6A:
         m_Scale.x = m_Scale.y = m_Scale.z = 1.3f;
         break;
     case OBJ_ID_OM82:
-        setRno(R0_MOVE, R1_LEAVE, 0, 0);
+        setRno(this, R0_MOVE, R1_LEAVE, 0, 0);
         break;
     case OBJ_ID_OL2A:
-        setRno(R0_MOVE, R1_APPEAR, 0, 0);
+        setRno(this, R0_MOVE, R1_APPEAR, 0, 0);
         break;
     }
     if (m_Id == OBJ_ID_OL2A) {
@@ -293,7 +293,7 @@ void cOmWeapon::R1_fall() {
         m_pPos->y += m_FallSpeed * rate;
         m_FallSpeed -= rate * 0.013f;
         if (m_FallSpeed < -1.95f) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
             break;
         }
         to = *m_pPos;
@@ -356,7 +356,7 @@ void cOmWeapon::R1_fall() {
         m_pPos->y += m_FallSpeed * rate;
         m_FallSpeed -= rate * 0.013f;
         if (m_FallSpeed < -1.95f) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
             break;
         }
         to = *m_pPos;
@@ -372,7 +372,7 @@ void cOmWeapon::R1_fall() {
         if (m_Id == OBJ_ID_OMAF) {
             m_Timer -= rate;
             if (m_Timer <= 0.0f) {
-                setRno(R0_DIE, 0, 0, 0);
+                setRno(this, R0_DIE, 0, 0, 0);
             }
         }
         break;
@@ -393,7 +393,7 @@ void cOmWeapon::R1_fall() {
         m_FallSpeed -= rate * 0.013f;
         m_Timer -= rate;
         if (m_Timer <= 0.0f) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -492,7 +492,7 @@ void cOmWeapon::R1_throw() {
         m_Rno2++;
     case 3:
         if (--m_StateTimer <= 0) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -769,7 +769,7 @@ void cOmWeapon::R1_once() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            setRno(R0_MOVE, R1_PARENT, 0, 0);
+            setRno(this, R0_MOVE, R1_PARENT, 0, 0);
         }
         break;
     }
@@ -1060,7 +1060,7 @@ void cOmWeapon::R1_throwPL() {
         }
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     case 2:
@@ -1077,7 +1077,7 @@ void cOmWeapon::R1_throwPL() {
         m_pDamageGive->setHandOn(0, 0x123);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -1158,7 +1158,7 @@ void cOmWeapon::R1_break() {
         m_ModelFlag |= MODEL_FADE;
         if (m_Color.w <= 0.0f) {
             m_Color.w = 0.0f;
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -1559,7 +1559,7 @@ void cOmWeapon::R1_homing() {
         m_Rno2++;
     case 3:
         if (--m_StateTimer <= 0) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -1670,7 +1670,7 @@ void cOmWeapon::R1_homing2() {
         m_Rno2++;
     case 3:
         if (--m_StateTimer <= 0) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -1698,7 +1698,7 @@ void cOmWeapon::R1_fly() {
         if (m_LifeTime <= 0.0f) {
             m_Color.w -= rate * 0.1f;
             if (m_Color.w <= 0.0f) {
-                setRno(R0_DIE, 0, 0, 0);
+                setRno(this, R0_DIE, 0, 0, 0);
             }
         }
         break;
@@ -1754,7 +1754,7 @@ void cOmWeapon::R1_jump() {
             if (pEm) {
                 pEm->func_002896B0();
             }
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -1773,7 +1773,7 @@ void cOmWeapon::R1_vanish() {
         m_Timer -= m_FallSpeed * rate;
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -1826,7 +1826,7 @@ void cOmWeapon::R1_appear() {
         m_Color.w -= rate * 0.1f;
         if (m_Color.w < 0.0f) {
             m_Color.w = 0.0f;
-            setRno(R0_DIE, 0, 0, 0);
+            setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
     }
@@ -1868,7 +1868,7 @@ void cOmWeapon::R1_leave() {
             m_Color.w -= rate * 0.1f;
             if (m_Color.w < 0.0f) {
                 m_Color.w = 0.0f;
-                setRno(R0_DIE, 0, 0, 0);
+                setRno(this, R0_DIE, 0, 0, 0);
             }
         }
         break;
@@ -1895,7 +1895,7 @@ void cOmWeapon::setParent(cGameObj *pParent, u32 parts, const cVec &pos, const c
             m_pParent = pParent;
             m_ParentPos = pos;
             m_ParentRot = rot;
-            setRno(R0_MOVE, R1_PARENT, 0, 0);
+            setRno(this, R0_MOVE, R1_PARENT, 0, 0);
             m_IsGetEnable = 0;
             calcParentPos();
             calcParts();
@@ -1916,7 +1916,7 @@ void cOmWeapon::setMotion() {
     m_Color.w = 1.0f;
     m_ModelFlag &= ~MODEL_FADE;
     m_FallSpeed = 0.0f;
-    setRno(R0_MOVE, R1_MOTION, 0, 0);
+    setRno(this, R0_MOVE, R1_MOTION, 0, 0);
     g_CollScr.SetCollEnable(m_ScrName, false);
 }
 
@@ -1973,7 +1973,7 @@ void cOmWeapon::setFall() {
         pRoot->m_Rot.y = 0.0f;
         pRoot->m_Rot.z = 0.0f;
         calcParts();
-        setRno(R0_MOVE, R1_FALL, 0, 0);
+        setRno(this, R0_MOVE, R1_FALL, 0, 0);
     }
 }
 
@@ -2008,7 +2008,7 @@ void cOmWeapon::setFly() {
         pRoot->m_Rot.y = 0.0f;
         pRoot->m_Rot.z = 0.0f;
         calcParts();
-        setRno(R0_MOVE, R1_FLY, 0, 0);
+        setRno(this, R0_MOVE, R1_FLY, 0, 0);
     }
 }
 
@@ -2037,7 +2037,7 @@ void cOmWeapon::setDiscard() {
         pRoot->m_Rot.y = 0.0f;
         pRoot->m_Rot.z = 0.0f;
         calcParts();
-        setRno(R0_MOVE, R1_FALL, 4, 0);
+        setRno(this, R0_MOVE, R1_FALL, 4, 0);
     }
 }
 
@@ -2058,7 +2058,7 @@ void cOmWeapon::setThrow(const cVec &speed, cGameObj *pTarget) {
         calcParts();
         m_Speed = speed;
         m_pTarget = pTarget;
-        setRno(R0_MOVE, R1_THROW, 0, 0);
+        setRno(this, R0_MOVE, R1_THROW, 0, 0);
     }
 }
 
@@ -2082,7 +2082,7 @@ void cOmWeapon::setBoomerang(const cVec &speed, cGameObj *pTarget) {
         calcParts();
         m_Speed = speed;
         m_pTarget = pTarget;
-        setRno(R0_MOVE, R1_BOOMERANG, 0, 0);
+        setRno(this, R0_MOVE, R1_BOOMERANG, 0, 0);
     }
 }
 
@@ -2102,7 +2102,7 @@ void cOmWeapon::setThrowPL(const cVec &speed) {
         pRoot->m_Rot.z = fRand1_1() * (PI / 6.0f) + PI / 6.0f;
         calcParts();
         m_Speed = speed;
-        setRno(R0_MOVE, R1_THROW_PL, 0, 0);
+        setRno(this, R0_MOVE, R1_THROW_PL, 0, 0);
     }
 }
 
@@ -2126,7 +2126,7 @@ void cOmWeapon::setOrbit(cGameObj *pCenter) {
         m_CenterPos.y = fRand0_1() * 2.0f + 2.0f;
         m_CenterPos.z = fRand0_1() * 2.0f + 7.0f;
         m_CenterAng = fRand1_1() * PI;
-        setRno(R0_MOVE, R1_ORBIT, 0, 0);
+        setRno(this, R0_MOVE, R1_ORBIT, 0, 0);
     }
 }
 
@@ -2152,9 +2152,9 @@ void cOmWeapon::setShot(int isAbove) {
         speed *= 1.0f;
         m_Speed = speed;
         if (!isAbove) {
-            setRno(R0_MOVE, R1_SHOT, 0, 0);
+            setRno(this, R0_MOVE, R1_SHOT, 0, 0);
         } else {
-            setRno(R0_MOVE, R1_SHOT_ABOVE, 0, 0);
+            setRno(this, R0_MOVE, R1_SHOT_ABOVE, 0, 0);
         }
     }
 }
@@ -2168,13 +2168,13 @@ void cOmWeapon::setFollow(cGameObj *pTarget) {
     m_pParent = 0;
     m_FallSpeed = 0.0f;
     m_pTarget = pTarget;
-    setRno(R0_MOVE, R1_FOLLOW, 0, 0);
+    setRno(this, R0_MOVE, R1_FOLLOW, 0, 0);
 }
 
 void cOmWeapon::setDrop() {
     m_Color.w = 1.0f;
     m_ModelFlag &= ~MODEL_FADE;
-    setRno(R0_MOVE, R1_DROP, 0, 0);
+    setRno(this, R0_MOVE, R1_DROP, 0, 0);
 }
 
 void cOmWeapon::setHoming(const cVec &speed, cGameObj *pTarget) {
@@ -2194,7 +2194,7 @@ void cOmWeapon::setHoming(const cVec &speed, cGameObj *pTarget) {
         calcParts();
         m_pTarget = pTarget;
         m_Speed = speed;
-        setRno(R0_MOVE, R1_HOMING, 0, 0);
+        setRno(this, R0_MOVE, R1_HOMING, 0, 0);
     }
 }
 
@@ -2215,7 +2215,7 @@ void cOmWeapon::setHoming2(const cVec &speed, cGameObj *pTarget) {
         calcParts();
         m_pTarget = pTarget;
         m_Speed = speed;
-        setRno(R0_MOVE, R1_HOMING_2, 0, 0);
+        setRno(this, R0_MOVE, R1_HOMING_2, 0, 0);
     }
 }
 
@@ -2235,7 +2235,7 @@ void cOmWeapon::setJump() {
         pRoot->m_Rot.z = 0.0f;
         calcParts();
         m_pTarget = 0;
-        setRno(R0_MOVE, R1_JUMP, 0, 0);
+        setRno(this, R0_MOVE, R1_JUMP, 0, 0);
     }
 }
 
@@ -2255,61 +2255,61 @@ void cOmWeapon::setVanish() {
         pRoot->m_Rot.z = 0.0f;
         calcParts();
         m_pTarget = 0;
-        setRno(R0_MOVE, R1_VANISH, 0, 0);
+        setRno(this, R0_MOVE, R1_VANISH, 0, 0);
     }
 }
 
-void cOmWeapon::setActA0() { setRno(R0_MOVE, R1_ACT_A, 0, 0); }
+void cOmWeapon::setActA0() { setRno(this, R0_MOVE, R1_ACT_A, 0, 0); }
 
-void cOmWeapon::setActA2(u8 isBlend) { setRno(R0_MOVE, R1_ACT_A, 2, isBlend); }
+void cOmWeapon::setActA2(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 2, isBlend); }
 
-void cOmWeapon::setActA4(u8 isBlend) { setRno(R0_MOVE, R1_ACT_A, 4, isBlend); }
+void cOmWeapon::setActA4(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 4, isBlend); }
 
-void cOmWeapon::setActA6(u8 isBlend) { setRno(R0_MOVE, R1_ACT_A, 6, isBlend); }
+void cOmWeapon::setActA6(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 6, isBlend); }
 
-void cOmWeapon::setActA12(u8 isBlend) { setRno(R0_MOVE, R1_ACT_A, 12, isBlend); }
+void cOmWeapon::setActA12(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 12, isBlend); }
 
-void cOmWeapon::setActA8(u8 isBlend) { setRno(R0_MOVE, R1_ACT_A, 8, isBlend); }
+void cOmWeapon::setActA8(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 8, isBlend); }
 
-void cOmWeapon::setActA10() { setRno(R0_MOVE, R1_ACT_A, 10, 0); }
+void cOmWeapon::setActA10() { setRno(this, R0_MOVE, R1_ACT_A, 10, 0); }
 
-void cOmWeapon::setActA14(u8 isBlend) { setRno(R0_MOVE, R1_ACT_A, 14, isBlend); }
+void cOmWeapon::setActA14(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 14, isBlend); }
 
-void cOmWeapon::setActB0() { setRno(R0_MOVE, R1_ACT_B, 0, 0); }
+void cOmWeapon::setActB0() { setRno(this, R0_MOVE, R1_ACT_B, 0, 0); }
 
-void cOmWeapon::setActB2() { setRno(R0_MOVE, R1_ACT_B, 2, 0); }
+void cOmWeapon::setActB2() { setRno(this, R0_MOVE, R1_ACT_B, 2, 0); }
 
-void cOmWeapon::setActB4() { setRno(R0_MOVE, R1_ACT_B, 4, 0); }
+void cOmWeapon::setActB4() { setRno(this, R0_MOVE, R1_ACT_B, 4, 0); }
 
-void cOmWeapon::setActB6() { setRno(R0_MOVE, R1_ACT_B, 6, 0); }
+void cOmWeapon::setActB6() { setRno(this, R0_MOVE, R1_ACT_B, 6, 0); }
 
-void cOmWeapon::setActB8() { setRno(R0_MOVE, R1_ACT_B, 8, 0); }
+void cOmWeapon::setActB8() { setRno(this, R0_MOVE, R1_ACT_B, 8, 0); }
 
-void cOmWeapon::setActB10(u8 isBlend) { setRno(R0_MOVE, R1_ACT_B, 10, isBlend); }
+void cOmWeapon::setActB10(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, 10, isBlend); }
 
-void cOmWeapon::setActB12(u8 isBlend) { setRno(R0_MOVE, R1_ACT_B, 12, isBlend); }
+void cOmWeapon::setActB12(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, 12, isBlend); }
 
-void cOmWeapon::setActB14(u8 isBlend) { setRno(R0_MOVE, R1_ACT_B, 14, isBlend); }
+void cOmWeapon::setActB14(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, 14, isBlend); }
 
-void cOmWeapon::setActB16() { setRno(R0_MOVE, R1_ACT_B, 16, 0); }
+void cOmWeapon::setActB16() { setRno(this, R0_MOVE, R1_ACT_B, 16, 0); }
 
-void cOmWeapon::setActB18() { setRno(R0_MOVE, R1_ACT_B, 18, 0); }
+void cOmWeapon::setActB18() { setRno(this, R0_MOVE, R1_ACT_B, 18, 0); }
 
-void cOmWeapon::setActB20() { setRno(R0_MOVE, R1_ACT_B, 20, 0); }
+void cOmWeapon::setActB20() { setRno(this, R0_MOVE, R1_ACT_B, 20, 0); }
 
-void cOmWeapon::setActB22() { setRno(R0_MOVE, R1_ACT_B, 22, 0); }
+void cOmWeapon::setActB22() { setRno(this, R0_MOVE, R1_ACT_B, 22, 0); }
 
-void cOmWeapon::setActB24() { setRno(R0_MOVE, R1_ACT_B, 24, 0); }
+void cOmWeapon::setActB24() { setRno(this, R0_MOVE, R1_ACT_B, 24, 0); }
 
-void cOmWeapon::setActB26(u8 isBlend) { setRno(R0_MOVE, R1_ACT_B, 26, isBlend); }
+void cOmWeapon::setActB26(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, 26, isBlend); }
 
-void cOmWeapon::setActB28() { setRno(R0_MOVE, R1_ACT_B, 28, 0); }
+void cOmWeapon::setActB28() { setRno(this, R0_MOVE, R1_ACT_B, 28, 0); }
 
-void cOmWeapon::setLoop() { setRno(R0_MOVE, R1_LOOP, 0, 0); }
+void cOmWeapon::setLoop() { setRno(this, R0_MOVE, R1_LOOP, 0, 0); }
 
-void cOmWeapon::setOnce() { setRno(R0_MOVE, R1_ONCE, 0, 0); }
+void cOmWeapon::setOnce() { setRno(this, R0_MOVE, R1_ONCE, 0, 0); }
 
-void cOmWeapon::setWing() { setRno(R0_MOVE, R1_WING, 0, 0); }
+void cOmWeapon::setWing() { setRno(this, R0_MOVE, R1_WING, 0, 0); }
 
 u8 cOmWeapon::ckGetEnable() { return m_IsGetEnable; }
 
@@ -2339,7 +2339,7 @@ void cOmWeapon::SetBreak() {
         pRoot->m_Rot.y = 0.0f;
         pRoot->m_Rot.z = 0.0f;
         calcParts();
-        setRno(R0_MOVE, R1_BREAK, 0, 0);
+        setRno(this, R0_MOVE, R1_BREAK, 0, 0);
         setMeshDispFromLayer(0, false);
         setMeshDispFromLayer(0x40, true);
         switch (m_Id) {
