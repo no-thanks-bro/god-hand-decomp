@@ -3376,7 +3376,7 @@ void cEm00::func_00273748() {
     }
     switch (field_0x564) {
     case OBJ_ID_EM08:
-        if (field_0x700->func_001D0B08()) {
+        if (field_0x700->isBoomerang()) {
             if (m_Rno0 == 0 && m_Rno1 == 14) {
                 return;
             }
@@ -3391,7 +3391,7 @@ void cEm00::func_00273748() {
         break;
     case OBJ_ID_EM2F: {
         int big = 1;
-        if (field_0x700->func_001D0B08()) {
+        if (field_0x700->isBoomerang()) {
             if (!(m_Rno0 == 0 && m_Rno1 == 14)) {
                 if (capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.6f * 0.6f) {
                     func_0026AF20(field_0x700, 2);

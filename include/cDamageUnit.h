@@ -93,6 +93,10 @@ public:
         field_0x44 = b;
         field_0x40 = a;
     }
+    void clearHandOn() { /* GUESS: the name */
+        field_0x40 = -1;
+        field_0x44 = 0;
+    }
     void addColl(cDamageColl *pColl);
 
     u32 m_Flag;           /* 0x00 eFlag */

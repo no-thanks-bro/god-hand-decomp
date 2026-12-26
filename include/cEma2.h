@@ -21,6 +21,7 @@ public:
     void SetPoison();
     void SetPoisonDie();
     void gotoSwitch(const cVec &pos);
+    void func_002896B0(); /* in state 0, 8: the next step */
     int ckKiss(); /* 1: she has kissed the player */
 
     u8 field_0x670[0xF41];  /* 0x0670 */
