@@ -119,4 +119,10 @@ r04e, r400, r023, r202, r401, r704 match complete with stand-ins; r801 lacks one
   global's: `cEmWrap *em = ems[i];` as a local; one `u32 i` at the top when the counters share a register (r205 `taskLever`). A `cVec` whose place on the stack is not used again by later
   blocks is a named local, not an argument written in the call (r405 `moveGondola`). `cOmSub::removeChild` is new; `cOmb5.h` holds only what r205 uses.
   `Sys` + 0x550 (`m_pRoomHead`, GUESS): the data of the room; word 8 = where the enemies stand. `(eObjId)0x919` (r205) has no name yet.
-- Next: r006, r305, r505, then the battle of r103 (0x670): not begun.
+- r006, r802 and r205 are whole. `Slot1.h` is new, only with what r006 uses (its file owns it); r006 has a `Slot1` and a `Slot2`, `Sys.m_Language` decides which one is played.
+  r802: the place of the player is `*Getplayer()->m_pPos` there, not `getPos()` (no virtual call). Doors with two wings: two `cVec` angles as named locals, then the `cOmSub`s; `scrArray.SearchScroll` finds the wings.
+  r802 0xcc8: the table of enemy numbers is a local of the function, in a block of its own the frame is 0x20 smaller.
+- A class of a room can have a constructor of its own (r003 `new cR003`: the three values are stored after the pointer).
+- A float loop whose start is copied to its end (r205 `taskOpenDoor`): the step is one local (`f32 speed = 0.1f; f32 way = speed;`), and the wait stands in a `do { } while (0)`, which stops the compiler from turning the loop round.
+- Address of a local that the game makes anew at every call instead of keeping it in a register: the call goes through a small inline function with a `const cVec &` (r003 `addWind`).
+- Next: r206, r305, r505, r105, then the battle of r103 (0x670): not begun.

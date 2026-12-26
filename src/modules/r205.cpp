@@ -1,4 +1,5 @@
 #include <new>
+#include <stl_algobase.h>
 
 #include "bit.h"
 #include "cCollisionScroll.h"
@@ -9,7 +10,6 @@
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "cObjBaseArray.h"
 #include "cOm4f.h"
@@ -67,7 +67,7 @@ static void taskActive0();
 static void taskActive1();
 static void taskLever();
 static void setKeyItem();
-extern "C" void func_00000EA8(void); /* taskOpenDoor */
+static void taskOpenDoor();
 static void taskKeyEnemy();
 static int isEmLeft();
 
@@ -200,7 +200,7 @@ static void taskLever() {
             }
         }
         Sce()->setCam("A00");
-        Sce()->taskExec((void *)func_00000EA8, 0, -1);
+        Sce()->taskExec((void *)taskOpenDoor, 0, -1);
         Sce()->sleep(75);
         Sce()->setCam("A01");
         Sce()->waitCam();
@@ -233,8 +233,33 @@ static void setKeyItem() {
     em1.setDropItem(OBJ_ID_ITEM_KEY);
 }
 
-/* the door of the side room goes up */
-INCLUDE_ASM(func_00000EA8);
+/* the door of the side room slides away */
+static void taskOpenDoor() {
+    cOmBase *door = objbaseArray.SearchOM("dr_01");
+    Snd.SeCall(SE_BLK_2, 14, -1, -1, 0, 0);
+    if (door) {
+        door->setScrSollEnable(false);
+        f32 speed = 0.1f;
+        f32 way = speed;
+        cVec *pos = door->m_pPos;
+        while (1) {
+            pos->z += speed;
+            /* FAKE: the loop around it runs once; without it the compiler turns the outer loop round */
+            do {
+                Sce()->sleep(1);
+            } while (0);
+            if (!(way < 10.0f)) {
+                break;
+            }
+            pos = door->m_pPos;
+            way += speed;
+        }
+        bitOn(Sys.m_Flag5ec, NO5EC_DOOR_OPEN);
+        bitOn(door->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
+        ReleaseObj(door);
+    }
+    Sce()->exit();
+}
 
 /* the enemy with the key runs away when all others are dead; the message goes with him */
 static void taskKeyEnemy() {
