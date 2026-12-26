@@ -393,9 +393,11 @@ if __name__=='__main__':
     from concurrent.futures import ThreadPoolExecutor
     os.makedirs('scratch/f',exist_ok=True)
     def one(a):
-        t=subprocess.run(['python3','tools/card.py',a,'--only','draft','--lines','9000'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
-        if len(t.split('\n'))<12 and '--draft' in t:
+        raw='scratch/d/%s.raw'%a[2:].upper() # what m2c wrote, also used by em_draft.py; delete it after a rename
+        if os.path.exists(raw): t=open(raw,encoding='utf-8').read()
+        else:
             t='\n'+subprocess.run(['python3','tools/funcasm.py','main:'+a,'--draft'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
+            open(raw,'w',encoding='utf-8').write(t)
         m=re.search(r'^[\w ?]+\**func_\w+\([^;]*\{',t,re.M); i=m.start() if m else 0
         n=a[2:].upper(); open('scratch/f/%s.cpp'%n,'w').write(fin(post(conv(t[i:]),n)))
     with ThreadPoolExecutor(4) as e: list(e.map(one,sys.argv[1:]))

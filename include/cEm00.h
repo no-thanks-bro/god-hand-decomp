@@ -494,16 +494,16 @@ public:
     int func_0026E258();
     int func_0026E458();
     int func_0026E588();
-    int func_0026E6B0();
+    int setGotoEma2(); /* GUESS: the names of these three; 1: he goes to a cEma2 near him (room r501) */
     int func_0026E7D8();
-    int func_0026EA50();
-    void func_0026EB00();
+    int moveFadeIn(); /* 1: he is still becoming visible */
+    void startFadeIn();
     void func_0026EB20();
     void func_0026EC60();
     void func_0026ECD0(int a);
     void setAttackWait(int wait, int waitAll); /* frames until it, and until every enemy, may attack again; less at the higher levels */
     int func_0026EF60();
-    int func_0026F120();
+    int ckStun(); /* GUESS: the name; 1: m_Stun was high enough, m_DizzyTime begins */
     int isDizzy(); /* m_DizzyTime */
     int func_0026F308();
     int func_0026F328();
@@ -511,7 +511,7 @@ public:
     void func_00270160(int a, f32 b, f32 c);
     void func_00270338();
     void setNextAfterAttack(); /* the state that follows an attack */
-    void func_00270C78();
+    void setDizzy(); /* GUESS: the name; the state while he is stunned */
     int func_00270D00();
     int func_00270DB0();
     void func_00271148();

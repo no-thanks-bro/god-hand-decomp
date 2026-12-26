@@ -664,7 +664,9 @@ address, size in bytes, what is visible
 - 0x276790 80: in the table 0x4479cc
 - 0x2767e0 8: in the table 0x447a7c
 - 0x2767e8 32: in the table 0x3fc8ec
-- **The states after a hit from 0x25bcc0 to 0x25e248** (a hold or a special blow of the player: `*m_pPos += pPl->field_0x550`, `m_Rno2` follows that of the player). Written: 0x25bcc0, 0x25c010, 0x25c1d0, 0x25c5d8, 0x25c830, 0x25de58; open and alike:
-  0x25ccc0, 0x25d678, 0x25db70 (`cEm63::setMove_08`), 0x25e248. In the draft of `em_draft.py`: `unk214->unkAC(..)` is `decHp(..)`, the four vector lines are `*m_pPos += pPl->field_0x550;`, a `goto` in front of `addNullSpeed_Rotation` means
-  `if (m_Hp <= 0) { ..; return; } setNextAfterDamage();`, `unk4` of `unkF0` is `m_pPos->y`. A second vector in a function: `v.x = ..; v.y = ..;`, not `v.set(..)`.
+- **Last third**: all states from 0x257560 to 0x25fcf8 are written but 0x2580b8 (2,400 bytes), 0x25e600 (the call through the table), 0x25f1f0 (he dies). Then 0x24f050 to 0x256898, the small functions from 0x26e258 on.
+  `em_draft.py` (pass `hurt`) alone gives these states nearly complete, `em_post.py` leaves more by hand here. What was left: a `goto` into another arm (write the arm out); `SetMotion` numbers in the order motion, seq;
+  `case OBJ_ID_EM00:` in front of `default:` when the jump table begins at 0x200; equal arms that stand apart in the table stay apart (`case 5:` with the value of `case 4:`); `setHp(0)` for a compare of 0 with `m_HpMax`;
+  `if ((wall = f()) == 0 || wall >= 3)` where the local first folds the two tests; `f32 z = v.z;` in front of `capVu0Atan2(v.x, z)`; a pointer in an `if` of its own (`if (m_pDamageTake) { cGameObj *pHit = ..; if (pHit)`).
+- Fast tries: a file in `scratch/` with the head of `cEm00.cpp` and only the functions at work, `try.py scratch/x.cpp --image main -f ..`: 8 seconds, the whole file takes more than two minutes.
 - 0x25fe30, 0x260438, 0x2606e8 (each makes another enemy; the pattern is `createEm20`, `createEm1F`) and 0x268068 are read, not written.

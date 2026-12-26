@@ -283,20 +283,92 @@ def late(t):
     t=re.sub(r'\(?func_00293120\(\w+\) != 0\)? \|\| \(?\w+->CkPlCatched\(\) != 0\)?','g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()',t)
     t=re.sub(r' == 0\) \{',r' == 0) {',t)
     return t
+def names():
+    """address -> method of the other classes"""
+    import glob
+    d={}
+    for f in glob.glob('config/symbols/*.csv')+['config/symbols.csv']:
+        for l in open(f):
+            q=l.strip().split(',')
+            m=len(q)>2 and re.match(r'(\w+?)__(F|\d+)([a-zA-Z]\w*)',q[2])
+            if m and q[1].startswith('0x') and q[0]=='main' and not m.group(1).startswith('func_'): d['%08X'%int(q[1],16)]=(m.group(1),m.group(2)=='F')
+    return d
+def hurt(t):
+    """The states after a blow: energy, player, the things that hang on it, the code behind the switch."""
+    t=re.sub(r'\b0U\b','0',t).replace('g_HeatSys->','g_HeatSys.')
+    for x in set(re.findall(r'^ *(temp_\w+) = Getplayer\(\);',t,re.M)):
+        t=re.sub(r'\b%s->unk([0-9A-F]+)'%x,lambda m:'pPl->'+mem(m),t); t=re.sub(r'\b%s\b'%x,'pPl',t)
+    t=re.sub(r'pPl->unk([0-9A-F]+)',lambda m:'pPl->'+('m_MotionSpeed' if m.group(1)=='5A8' else mem(m)),t)
+    t=re.sub(r'\((?:u8|s32|u16)\) (pPl->m_Rno\d|field_0x\w+|m_\w+)',r'\1',t)
+    for o,n in ((0xA8,'decHp'),(0xB0,'getDamageTake'),(0xC0,'setAnger'),(0xC8,'isDamage'),(0xE0,'isDeadHit')):
+        t=re.sub(r'\bunk214->unk%X\(this \+ unk214->unk%X(?:, )?'%(o+4,o),n+'(',t)
+    t=re.sub(r'\bunk1644\b','m_Set.m_Flag',t).replace('m_Set.m_Flag & 0x800000','m_Set.m_Flag & SET_FLAG_DEVIL_EVENT')
+    t=re.sub(r'(?<=decHp\()0x(\w+)',lambda m:str(int(m.group(1),16)),t)
+    t=re.sub(r'(?<=m_Hp )([<>=]+ )0x(\w+)',lambda m:m.group(1)+str(int(m.group(2),16)),t)
+    t=re.sub(r'^( *)(temp_\w+) = pPl->m_MotionSpeed;\n *m_MotionSpeed = \2;\n *SetMotionStep\(this, \2\);',r'\1m_MotionSpeed = pPl->m_MotionSpeed;\n\1SetMotionStep(this, m_MotionSpeed);',t,flags=re.M)
+    t=t.replace('zbufEnd','m_pEm63').replace('(->unk740','(m_pEm63')
+    # its place moves with the player
+    t=re.sub(r'^( *)M2C_ERROR\(/\* unknown instruction: lqc2 \$vf4, \((\$\w+)\) \*/\);\n.*lqc2 \$vf5, .*\n.*vadd\.xyz \$vf4, \$vf4, \$vf5.*\n.*sqc2 \$vf4, \(\2\) \*/\);',r'\1*m_pPos += pPl->field_0x550;',t,flags=re.M)
+    d=names()
+    t=re.sub(r'\bfunc_(00\w{6})\((m_pEm\w+|field_0x\w+|pPl|m_pDamageTake)(?:, )?',lambda m:'%s->%s('%(m.group(2),d.get(m.group(1),('func_'+m.group(1),))[0]),t)
+    t=re.sub(r'\bfunc_(00\w{6})\(&(g_\w+|Snd|Sys|CoreSave)(?:, )?',lambda m:'%s.%s('%(m.group(2),d.get(m.group(1),('func_'+m.group(1),))[0]),t)
+    t=re.sub(r'\bfunc_(00\w{6})\(this(?:, )?',lambda m:m.group(0) if m.group(1) not in d else d[m.group(1)][0]+('('+m.group(0).split('(')[1] if d[m.group(1)][1] else '('),t)
+    t=re.sub(r'\bfunc_(00\w{6})\(',lambda m:d[m.group(1)][0]+'(' if m.group(1) in d else m.group(0),t)
+    t=re.sub(r'SetMotionEffect\(this, 0x(\w+), (\w+)',lambda m:'SetMotionEffect(this, eEffDataType_%s, (eEffId)%s'%(m.group(1),m.group(2)),t)
+    t=re.sub(r'\b(KillEffect\(this, \w+), (\d)\)',r'\1, eEspEraseMode_\2)',t); t=t.replace('pPl->clearMotionCam(0, 1U)','((pl00 *)pPl)->clearMotionCam(0, 1)').replace(', 0, 2, 0);',', 0, eEspEraseMode_2, 0);')
+    t=re.sub(r'\(s16\) (m_Hp|m_Stun)\b',r'\1',t)
+    # sounds
+    for x in set(re.findall(r'^ *(var_\w+) = (?:&Snd|\(cSnd \*\)0x\w+);',t,re.M)):
+        t=re.sub(r'^ *%s = (?:&Snd|\(cSnd \*\)0x\w+);\n'%x,'',t,flags=re.M); t=re.sub(r'\b%s->'%x,'Snd.',t)
+    t=re.sub(r'\(s16\) \(GetSeqSEBase\(this\) \+ (\w+)\)',lambda m:'(s16)(GetSeqSEBase(this) + %d)'%int(m.group(1),0),t)
+    t=re.sub(r'SeCall\(([01]), (.*?), this,',lambda m:'SeCall(%s, %s, *this,'%(('SE_BLK_0','SE_BLK_EM')[int(m.group(1))],m.group(2)),t)
+    # a member that is loaded once, tested or handed on
+    for _ in range(2):
+        for x in set(re.findall(r'^ *(temp_\w+) = [\w\[\]\.]+;$',t,re.M)):
+            v=set(re.findall(r'^ *%s = (.*);$'%x,t,re.M))
+            if len(v)==1 and len(re.findall(r'^ *%s = '%x,t,re.M))==1 and not re.match(r'\d|sp',min(v)):
+                t=re.sub(r'^ *%s = .*;\n'%x,'',t,flags=re.M); t=re.sub(r'\b%s\b'%x,min(v).replace('\\','\\\\'),t)
+    t=re.sub(r'^( *)(temp_\w+) = (.*);\n *(\w+(?:\[\d\])?) = \2;\n( *(?:if|switch) \()\2\b',r'\1\4 = \3;\n\5\4',t,flags=re.M)
+    # the end that the arms share: behind the switch
+    m=re.search(r'^    default:\n(?:block_(\d+):\n)?((?: {8}.*\n|block_\d+:\n)+)(?=    (?:case|\}))',t,re.M)
+    if m and re.search(r'^    switch \(m_Rno2',t,re.M) and '    case' in t[m.end():]:
+        h=t[:m.start()]; r=t[m.end():]; b=m.group(1); body=re.sub(r'^        (?:break;|return[^;]*;)\n\Z','',m.group(2),flags=re.M)
+        if not re.search(r'(?:break|return);\n$',h): h+='        break;\n'
+        if b: h=h.replace('goto block_%s;'%b,'break;'); r=r.replace('goto block_%s;'%b,'break;')
+        k=r.rstrip()
+        if k.endswith('    }\n}'): t=h+k[:-1]+re.sub(r'^    ','',body,flags=re.M)+'}\n'
+    # a function without a result
+    if re.search(r'^void ',t,re.M):
+        t=re.sub(r'^( *)return (\w[\w.]*\(.*\));',r'\1\2;\n\1return;',t,flags=re.M); t=re.sub(r'^( *)return [^;\n]+;',r'\1return;',t,flags=re.M)
+        t=re.sub(r'\n    return;\n\}\s*$','\n}\n',t)
+    t=re.sub(r'^( *)\} else \{\n *return;\n *\}\n( *)break;\n    \}\n\}',r'\1}\n\2break;\n    }\n}',t,flags=re.M)
+    for _ in range(4):
+        t=re.sub(r'^( *)goto (block_\d+);\n((?: *\}\n)*)\2:\n',r'\3\2:\n',t,flags=re.M)
+        for b in set(re.findall(r'^(block_\d+):$',t,re.M)):
+            if not re.search('goto %s;'%b,t): t=re.sub(r'^%s:\n'%b,'',t,flags=re.M)
+    t=re.sub(r'^( *)m_Rno(\d) = (\w+);\n *m_Rno(\d) = (\w+);\n *m_Rno(\d) = (\w+);\n *m_Rno(\d) = (\w+);',rno,t,flags=re.M)
+    t=re.sub(r'((?:isDizzy|ckDown|moveMotion|setNextAttack|func_00\w+|irand|decHp)\((?:this)?\)) != 0\)',r'\1)',t)
+    t=re.sub(r'^( *)(\w+(?:\[\d\])?) = \2 - 1;',r'\1\2--;',t,flags=re.M)
+    t=re.sub(r'\((!?\w+\([^()]*\)|\w+(?:\[\d\])?)\) (&&|\|\|)',r'\1 \2',t); t=re.sub(r'(&&|\|\|) \((!?\w+\([^()]*\)|\w+(?:\[\d\])?)\)(?=\)| [&|])',r'\1 \2',t)
+    for x,n in re.findall(r'^ *(temp_\w+) = (getDamageTake)\(\);',t,re.M): t=re.sub(r'\b%s\b'%x,'pTake',t).replace('    pTake = ','    cDamageTake *pTake = ',1)
+    t=re.sub(r'if \(m_PartsNum > (\w+)\) \{\n *(\w+) = m_ppParts->unk\w+;\n *\} else \{\n *\2 = 0;\n *\}',lambda m:'%s = getParts(%d);'%(m.group(2),int(m.group(1),0)),t)
+    t=re.sub(r'(\w+) = m_PartsNum > (\w+);\n *if \(\1 != 0\) \{\n *\1 = m_ppParts;\n *(\w+) = \1->unk\w+;\n *\} else \{\n *\3 = 0;\n *\}',lambda m:'%s = getParts(%d);'%(m.group(3),int(m.group(2),0)),t)
+    if 'pPl' in t: t=t.replace('{\n','{\n    cPlBase *pPl;\n',1); t=re.sub(r'    cPlBase \*pPl;\n((?:    .*;\n)*?)    pPl = Getplayer\(\);\n',r'\1    cPlBase *pPl = Getplayer();\n',t)
+    return t
+def rno(m):
+    d=dict(zip(m.groups()[1::2],m.groups()[2::2]))
+    return '%ssetRno(%s);'%(m.group(1),', '.join(num(d[k]) for k in '0123')) if len(d)==4 else m.group(0)
 if __name__=='__main__':
     sys.path.insert(0,'tools')
     os.makedirs('scratch/d',exist_ok=True)
     from concurrent.futures import ThreadPoolExecutor
     def one(a):
         raw='scratch/d/%s.raw'%a[2:].upper() # what m2c wrote; delete it after a rename
-        t=open(raw).read() if os.path.exists(raw) else fetch(a)
-        open(raw,'w').write(t)
+        t=open(raw,encoding='utf-8').read() if os.path.exists(raw) else fetch(a)
+        open(raw,'w',encoding='utf-8').write(t)
         m=re.search(r'^[\w ?]+\**func_\w+\([^;]*\{',t,re.M); i=m.start() if m else 0
-        open('scratch/d/%s.c'%a[2:].upper(),'w').write(late(tidy(conv(late0(t[i:])))))
+        t=late(tidy(conv(late0(t[i:]))))
+        open('scratch/d/%s.c'%a[2:].upper(),'w',encoding='utf-8').write(t if PL else hurt(t))
     def fetch(a):
-        t=subprocess.run(['python3','tools/card.py',a,'--only','draft','--lines','9000'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
-        if len(t.split('\n'))<12 and '--draft' in t:
-            t=subprocess.run(['python3','tools/funcasm.py','main:'+a,'--draft'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
-            t='\n'+t
-        return t
+        return '\n'+subprocess.run(['python3','tools/funcasm.py','main:'+a,'--draft'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
     with ThreadPoolExecutor(4) as e: list(e.map(one,sys.argv[1:]))
