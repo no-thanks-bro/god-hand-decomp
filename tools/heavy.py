@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import store  # noqa: E402
 
 PLACE = 500                             # megabytes
-PLACES = 14
+PLACES = 12                             # the check of a landing (tools/land.sh) comes on top of them
 WORKERS = 6
 WAIT = int(os.environ.get('HEAVY_WAIT', '1500'))       # seconds, then an error
 SHARED = '/cache'

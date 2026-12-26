@@ -43,14 +43,14 @@ lap rules
 # The outputs go first: a link that fails must never leave an old, good file to be hashed.
 rm -rf build/out || fail "could not empty build/out"
 if [ ! -e build/split/stamp ]; then      # from nothing: the modules do not have to wait for the assembly of the main program
-    { python3 configure.py --modules && nice -n 15 ninja -j 8 -k 20 -f build/modules.ninja; } >build/modules.log 2>&1 & modules=$!
+    { python3 configure.py --modules && nice -n 15 ninja -j "${VERIFY_JOBS:-8}" -k 20 -f build/modules.ninja; } >build/modules.log 2>&1 & modules=$!
     python3 tools/split.py || fail "tools/split.py"
     wait $modules || { failed build/modules.log; fail "the build of the modules"; }
     lap from_nothing
 fi
 python3 configure.py || fail "configure.py"
 lap configure
-ninja -j 8 -k 20 >build/ninja.log 2>&1 || { failed build/ninja.log; fail "the build"; }
+ninja -j "${VERIFY_JOBS:-8}" -k 20 >build/ninja.log 2>&1 || { failed build/ninja.log; fail "the build"; }
 tail -1 build/ninja.log
 lap build
 python3 tools/deadstrip.py --notes | tail -12     # removed functions of the source that are not right yet; told, no error

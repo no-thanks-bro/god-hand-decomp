@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import struct
 import subprocess
 import sys
@@ -242,12 +243,14 @@ def landing():
 STAND_IN = """#!/usr/bin/env bash
 # In place of tools/dk.sh: the check of the source is only an answer, everything else runs here.
 [ "$1" = -i ] && shift
+[ "$1" = --first ] && exit 0
 case "$*" in
 *verify.sh*)
     n="$(ls "$STAND" | grep -c '^check')"; cat > "$STAND/check$n.tar"
     [ ! -x "$STAND/meanwhile" ] || { mv "$STAND/meanwhile" "$STAND/once"; "$STAND/once" > "$STAND/once.txt" 2>&1; }
     v="VERIFY PASS - files: 1 of 1 identical"; rc=0
     if [ -s "$STAND/answers" ]; then v="$(head -1 "$STAND/answers")"; sed -i 1d "$STAND/answers"; rc=1; fi
+    if tar xOf "$STAND/check$n.tar" src/wrong.txt >/dev/null 2>&1; then v="VERIFY FAIL - the build of src/wrong.txt"; rc=1; fi
     echo "$v"
     for a in "$@"; do last="$a"; done
     if [ "$last" = tools ]; then
@@ -258,6 +261,74 @@ case "$*" in
 *) exec "$@" ;;
 esac
 """
+
+
+def queue(repo, stand, env, sh, main):
+    """tools/land.sh when several land at the same time: they wait during the check of the first and are then checked together."""
+    names = ["q%d" % i for i in range(5)]
+    folder = os.path.join(repo, ".git", "land.queue")
+    for n in names:
+        sh("git", "worktree", "add", "-q", "-b", "lane/" + n, n, "main")
+
+    def start(n, files):
+        for f, t in files.items():
+            put(os.path.join(repo, n), f, t)
+        return subprocess.Popen(["bash", "tools/land.sh", "work of " + n], cwd=os.path.join(repo, n), env=env, text=True, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+
+    def together(first, others, kill=False):
+        """The first is in its check until the others stand in the queue -> {name: last line}, the checks, all that was printed"""
+        for n in names:
+            sh("git", "reset", "-q", "--hard", "main", cwd=os.path.join(repo, n))
+            sh("git", "clean", "-f", "-d", "-q", cwd=os.path.join(repo, n))
+        before = len([x for x in os.listdir(stand) if x.startswith("check")])
+        put(stand, "meanwhile", "#!/usr/bin/env bash\ntouch '%s/begun'; for i in $(seq 600); do [ $(ls '%s' | grep -c '^[0-9]') -ge %d ] && break; %s 0.1; done\n" % (
+            stand, folder, len(others) + 1, "sleep"))
+        os.chmod(os.path.join(stand, "meanwhile"), 0o755)
+        p = {"q0": start("q0", first)}
+        for _ in range(600):
+            if os.path.exists(os.path.join(stand, "begun")):
+                break
+            time.sleep(0.1)
+        os.remove(os.path.join(stand, "begun"))
+        for n, files in others.items():                     # in this order
+            k = len(os.listdir(folder))
+            p[n] = start(n, files)
+            for _ in range(100 if n != list(others)[-1] else 0):
+                if len(os.listdir(folder)) > k:
+                    break
+                time.sleep(0.1)
+        if kill:
+            gone = p.pop("q0")
+            os.killpg(gone.pid, signal.SIGKILL)
+            gone.communicate()                              # it has to be gone wholly, or its number still counts as alive
+        out = {n: q.communicate(timeout=300)[0] for n, q in p.items()}
+        return {n: o.strip().split("\n")[-1] for n, o in out.items()}, len([x for x in os.listdir(stand) if x.startswith("check")]) - before, "\n".join(out.values())
+    good = lambda x: x.startswith("RESULT: LANDED ")  # noqa: E731
+    clean = lambda n: sh("git", "status", "--porcelain", cwd=os.path.join(repo, n))[1] == ""  # noqa: E731
+    log = lambda k: sh("git", "log", "-%d" % k, "--format=%s", "main")[1].split("\n")[:k]  # noqa: E731
+    end, n, out = together({"src/w0.txt": "0\n"}, {"q%d" % i: {"src/w%d.txt" % i: "%d\n" % i} for i in (1, 2, 3)})
+    check("land.sh: three that wait are checked once and land, each as a commit of its own", all(map(good, end.values())) and n == 2 and
+          sorted(log(4)) == ["work of q%d" % i for i in range(4)] and all(main("src/w%d.txt" % i) == "%d\n" % i for i in range(4)), (n, end, log(4), out[-900:]))
+    check("land.sh: ... with the lines of their own commits, and their lanes are on main", all(clean(x) for x in end) and all(
+        sh("git", "show", "--format=%s", "--name-only", x.split()[2])[1].split() == ["work", "of", k, "src/w%s.txt" % k[1]] for k, x in end.items()), end)
+    end, n, out = together({"src/x0.txt": "0\n"}, {"q1": {"src/x1.txt": "1\n"}, "q2": {"src/wrong.txt": "2\n"}, "q3": {"src/x3.txt": "3\n"}, "q4": {"src/x4.txt": "4\n"}})
+    check("land.sh: of four that wait one is wrong: only this one is refused, with its reason", [k for k in end if not good(end[k])] == ["q2"] and "the check failed" in end["q2"]
+          and "src/wrong.txt" in out and n <= 6 and main("src/x4.txt") == "4\n", (n, end, out[-900:]))
+    check("land.sh: ... and its work is still in its lane", os.path.exists(os.path.join(repo, "q2", "src/wrong.txt")) and sh("git", "cat-file", "-e", "main:src/wrong.txt")[0] != 0)
+    end, n, out = together({"src/y0.txt": "0\n"}, {"q1": {"src/w1.txt": "one\n"}, "q2": {"src/w1.txt": "two\n"}, "q3": {"tools/y.py": "3\n"}})
+    refused = [k for k in end if not good(end[k])]
+    check("land.sh: two that wait change the same file: one lands, the other has the conflict", len(refused) == 1 and refused[0] in ("q1", "q2") and
+          "conflict with main in: src/w1.txt" in end[refused[0]] and n == 3, (n, end, out[-900:]))
+    k = (tree_read(os.path.join(stand, "selftests")) or b"").count(b"x")
+    check("land.sh: only what changes the tools waits for their tests", k == 1, k)
+    os.remove(os.path.join(stand, "selftests"))
+    end, n, out = together({"src/z0.txt": "0\n"}, {"q1": {"src/z1.txt": "1\n"}, "q2": {"src/z2.txt": "2\n"}}, kill=True)
+    check("land.sh: the one that has the lock is killed: the others go on without it", len(end) == 2 and all(map(good, end.values())) and main("src/z2.txt") == "2\n"
+          and sh("git", "cat-file", "-e", "main:src/z0.txt")[0] != 0, (n, end, out[-900:]))
+    check("land.sh: nothing is left in the queue", not os.listdir(folder) and not os.path.exists(os.path.join(repo, ".git", "land.lock")), os.listdir(folder))
+    for x in names:
+        sh("git", "worktree", "remove", "--force", x)
 
 
 def landed():
@@ -358,14 +429,18 @@ def landed():
         answers(*x)
         ok, out, n = land(0, [("src/new.txt", None, what + "\n")])
         check("land.sh: a check " + what, ok is want and n == checks and (main("src/new.txt") == what + "\n") is want, (n, out[-600:]))
-    # main moves on during the check
+    # main moves on during the check, by somebody who does not ask for the lock
     sync(1)
-    put(lanes[1], "src/other.txt", "other\n")
-    put(stand, "meanwhile", "#!/usr/bin/env bash\ncd '%s' && exec bash tools/land.sh other\n" % lanes[1])
+    put(stand, "meanwhile", "#!/usr/bin/env bash\ncd '%s' && echo other > other.txt && git add other.txt && git commit -q -m other\n" % repo)
     os.chmod(os.path.join(stand, "meanwhile"), 0o755)
     ok, out, n = land(0, [("src/new.txt", None, "last\n")])
-    check("land.sh: main moves on during the check: it is joined and checked again", ok is True and n == 3 and "main has moved" in out and
-          main("src/other.txt") == "other\n" and main("src/new.txt") == "last\n", (n, out[-600:]))
+    check("land.sh: main moves on during the check: it is joined and checked again", ok is True and n == 2 and "main has moved" in out and
+          main("other.txt") == "other\n" and main("src/new.txt") == "last\n", (n, out[-600:]))
+    queue(repo, stand, env, sh, main)
+    for i in (0, 1):
+        sync(i)
+    put(lanes[1], "src/other.txt", "other\n")
+    land(1)
     tests = lambda: (tree_read(os.path.join(stand, "selftests")) or b"").count(b"x")  # noqa: E731
     # a change of the tools has to pass the tests of the tools, one of the source does not run them
     check("land.sh: the tests of the tools do not run for a change of the source", tests() == 0, tests())

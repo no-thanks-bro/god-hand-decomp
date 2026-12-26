@@ -6,6 +6,7 @@
 #   tools/dk.sh --build                build the image            tools/dk.sh --versions
 #   tools/dk.sh --reset [--wipe]       remove this checkout's container (--wipe: its asm/ and build/ too)
 #   tools/dk.sh --ps                   every container of this project
+#   tools/dk.sh --first                this checkout's container goes before the others when the processor is full (tools/land.sh)
 #
 # How it is built, and why:
 #  - Every checkout (the clone and each git worktree of it) has ONE container that stays up, so a call costs a few
@@ -57,6 +58,7 @@ ninja)      set -- python3 /work/tools/tree.py "$@" ;;      # the build works on
 --reset)    docker rm -f "$NAME" "$NAME-old" "$NAME-new" >/dev/null 2>&1 || true
             [ "${2:-}" = "--wipe" ] && { docker volume rm "$NAME-asm" "$NAME-build" "$NAME-work" >/dev/null 2>&1 || true; }
             echo "container $NAME removed"; exit 0 ;;
+--first)    exec docker update --cpu-shares 2048 "$NAME" ;;
 --versions) set -- cat /opt/toolchain-versions.txt ;;
 -i)         shift; STDIN=yes ;;
 -h|--help|"") sed -n '2,/^set -/p' tools/dk.sh | sed '$d; s/^# \{0,1\}//'; exit 0 ;;

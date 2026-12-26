@@ -15,7 +15,7 @@ build of its own, and all share one store of finished results.
 | `extract.py` | takes the code files out of the disc image (on the host) |
 | `verify.sh` | the full check: rules, build, hashes, every function (on the host) |
 | `configure.py` | writes `build.ninja`; `tree.py` keeps the build's own copy of the source; `store.py` keeps the finished results and the texts of functions that match, for all working copies |
-| `heavy.py` | shares out 7 GB of memory between the tools that need much of it, over all working copies, so that together they do not take more; without arguments it shows who has some now (`test_heavy.py` tests it) |
+| `heavy.py` | shares out 6 GB of memory between the tools that need much of it, over all working copies, so that together they do not take more; without arguments it shows who has some now (`test_heavy.py` tests it) |
 | `split.py`, `modsplit.py` | main executable and modules -> assembly |
 | `cc.py` | the one place that runs the compiler; with `late_loads.py` (a changed copy, see `docs/compiler.md`) and `ps2as.py` (its assembler) |
 | `deadstrip.py` | a compiled file before it is linked: is it the game's; and the game's code in the place of functions that are not written yet (`INCLUDE_ASM`). What the linker removed from the main executable is not handled yet |
