@@ -136,7 +136,11 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `field_0x6ec`, `field_0x6f0`, `field_0x700`, `field_0x704`: what it holds; all four 0 means that its hands are free. `cOmWeapon.h` has the class of the weapons; `reserve()` keeps other enemies away from one.
 - A vector for a place near something: `v.x = ..; v.y = ..; v.z = ..; v *= m_Mtx;` matches, `v.set(..)` does not. `*p++` in a loop over `objbaseArray`: `pNow = p++; .. *pNow`, with `m_pEnd` in a local; `isId(id)` of `cObj` gives the `xori; bnez`.
 - Kinds are `OBJ_ID_EM00` to `OBJ_ID_EM7F` (`objId.h`). Long `switch` lists over them: read the numbers from the jump table with a script, not by hand.
-- S38 still open: 0x271518 (the place of an effect of a blow, returned in `pOut`), 0x271810, 0x271eb0, 0x2726f8, 0x272dd8, 0x273230, `CkDevilEvent`; parked: `setGotoPlayerSide`, `checkFall`.
+- S38 still open: 0x271810 (effects and sounds of a blow; draft of 91% in `process/parked/cEm00/`), 0x271eb0 (1 or 2: he hits a wall and changes to state 1, 3; not begun); parked: `CkDevilEvent`, `setGotoPlayerSide`, `checkFall`.
+- 0x271eb0, read but not written: two `ChkLine` (right and left in front of him, mask 1, without 0x124); the same block stands twice, probably an inline function: room 0x409, a bit of the save, 7.5 to 12 m from (-33, -17, -4).
+- `setLostHead`, `moveLostHead`: the head is the part 29, 30 or 31 by the kind; it uses `m_pLocalPos` of the part as its speed and `m_RotAdd` of the enemy as its turning.
+- Many constants by kind and level (0x273230): equal arms of the `switch`es join only when they fill a local, `value = 50; break;` and one store at the end.
+- Three kinds that are tested one by one (`beq 0x264; slti 0x265`) although 0x264 and 0x265 do the same: each `case` has its own copy of the body.
 
 - **S35, the open functions (read, not one written yet; `cOm60.h` is complete, constructor and `ckParent` match with it)**. `field_0x6e4[2]` of `cEm00` are the two `cOm60` in its hands, number 0 on part 10, number 1 on part 16.
   - 0x26a638(no): nothing for `no >= 2` (a one-byte `bool`, `slti; xori; bnez`) or a full hand; place (-0.1 or 0.1, -0.2, -0.05); part by `getParts(n)`; `CreateObj` 0x364, `Initialize()`, place and `m_PosOld` from the part, `m_Rot` 0;

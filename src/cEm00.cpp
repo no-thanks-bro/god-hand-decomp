@@ -1339,11 +1339,59 @@ void cEm00::moveCloth() {
     }
 }
 
-INCLUDE_ASM(func_00271518__5cEm00P4cVec);
+void cEm00::getHitPos(cVec *pOut) {
+    cPlBase *pPl = Getplayer();
+    f32 length;
+    switch (field_0x564) {
+    default:
+        length = 0.4f;
+        break;
+    case OBJ_ID_EM60:
+        length = 0.8f;
+        break;
+    case OBJ_ID_EM64:
+        length = 0.8f;
+        break;
+    case OBJ_ID_EM65:
+        length = 0.8f;
+        break;
+    }
+    if (m_pDamageTake) {
+        cMatrix mtx;
+        cVec rel;
+        *pOut = m_pDamageTake->getHitPos();
+        switch (field_0x564) {
+        default: {
+            rel = *pOut - *m_pPos;
+            MtxInitRotY(mtx, capVu0Atan2(rel.x, rel.z));
+            rel.x = fRand1_1() * 0.2f;
+            rel.y = fRand1_1() * 0.2f;
+            rel.z = length + fRand1_1() * 0.1f;
+            rel *= mtx;
+            pOut->x = m_pPos->x + rel.x;
+            pOut->z = m_pPos->z + rel.z;
+            break;
+        }
+        case OBJ_ID_EM60:
+        case OBJ_ID_EM64:
+        case OBJ_ID_EM65:
+        case OBJ_ID_EM6A:
+            pOut->x += fRand1_1() * 0.1f;
+            pOut->y += fRand1_1() * 0.1f;
+            pOut->z += fRand1_1() * 0.1f;
+            break;
+        }
+    } else {
+        *pOut = *getParts(4)->m_pPos;
+    }
+    if (m_pDamageTake->field_0x46 == 33 || m_pDamageTake->field_0x46 == 43) {
+        *pOut = *pPl->getParts(20)->m_pPos;
+    }
+}
 
 void cEm00::func_002717D0() {
     cVec pos;
-    func_00271518(&pos);
+    getHitPos(&pos);
     SetEffectPos(eEffDataType_0, (eEffId)11, 0, pos, 1.0f, -1);
 }
 
@@ -1439,11 +1487,688 @@ int cEm00::canLostHead() {
     }
 }
 
-INCLUDE_ASM(func_002726F8__5cEm00);
+void cEm00::setLostHead() {
+    if (Sys.m_Language == cSys::LANGUAGE_JP && !isKind(OBJ_ID_EM44)) {
+        return;
+    }
+    if ((m_Flag2 & FLAG2_NO_LOST) && !isKind(OBJ_ID_EM44)) {
+        return;
+    }
+    int no;
+    switch (field_0x564) {
+    case OBJ_ID_EM00:
+    case OBJ_ID_EM01:
+    case OBJ_ID_EM02:
+    case OBJ_ID_EM03:
+    case OBJ_ID_EM04:
+    case OBJ_ID_EM05:
+    case OBJ_ID_EM07:
+    case OBJ_ID_EM16:
+    case OBJ_ID_EM24:
+    case OBJ_ID_EM27:
+    case OBJ_ID_EM28:
+    case OBJ_ID_EM29:
+    case OBJ_ID_EM2A:
+    case OBJ_ID_EM2B:
+    case OBJ_ID_EM3A:
+    case OBJ_ID_EM40:
+    case OBJ_ID_EM41:
+    case OBJ_ID_EM42:
+    case OBJ_ID_EM43:
+    case OBJ_ID_EM4A:
+    case OBJ_ID_EM4B:
+        no = 29;
+        break;
+    case OBJ_ID_EM0A:
+    case OBJ_ID_EM0C:
+    case OBJ_ID_EM0D:
+    case OBJ_ID_EM18:
+    case OBJ_ID_EM44:
+    case OBJ_ID_EM45:
+    case OBJ_ID_EM46:
+    case OBJ_ID_EM47:
+        no = 30;
+        break;
+    case OBJ_ID_EM06:
+        no = 31;
+        break;
+    default:
+        return;
+    }
+    cParts *pHead = getParts(no);
+    if (pHead == 0) {
+        return;
+    }
+    pHead->m_PartsFlag |= 1 << PARTS_NO_CALC_LOCAL | 1 << PARTS_NO_CALC_WORLD | 0x200;
+    cMatrix mtx;
+    cVec speed;
+    MtxInitRotY(mtx, m_Rot.y);
+    speed.x = 0.0f;
+    speed.y = 0.4f;
+    speed.z = -0.1f;
+    *pHead->m_pLocalPos = mtx * speed;
+    pHead->m_Rot = m_Rot;
+    m_RotAdd.x = -PI / 6.0f;
+    m_RotAdd.y = 0.0f;
+    m_RotAdd.z = 0.0f;
+    if (field_0x178c[0]) {
+        field_0x178c[0]->m_Flag |= MESH::NO_DISP;
+    }
+    if (field_0x178c[1]) {
+        field_0x178c[1]->m_Flag |= MESH::NO_DISP;
+    }
+    if (field_0x178c[2]) {
+        field_0x178c[2]->m_Flag &= ~MESH::NO_DISP;
+    }
+    MESH *pMesh;
+    switch (field_0x564) {
+    case OBJ_ID_EM04:
+        pMesh = getMeshPtr("eyeP");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("eyeP_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("eyeP2");
+        if (pMesh) {
+            pMesh->m_Flag &= ~MESH::NO_DISP;
+        }
+        break;
+    case OBJ_ID_EM01:
+    case OBJ_ID_EM28:
+        pMesh = getMeshPtr("MOHI_00");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("MOHI_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        if (m_Flag2 & 8) {
+            pMesh = getMeshPtr("MOHI_01");
+            if (pMesh) {
+                pMesh->m_Flag |= MESH::NO_DISP;
+            }
+        } else {
+            pMesh = getMeshPtr("MOHI_01");
+            if (pMesh) {
+                pMesh->m_Flag &= ~MESH::NO_DISP;
+            }
+        }
+        break;
+    case OBJ_ID_EM40:
+        pMesh = getMeshPtr("visor");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("visor_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("visor_cut");
+        if (pMesh) {
+            pMesh->m_Flag &= ~MESH::NO_DISP;
+        }
+        break;
+    case OBJ_ID_EM43:
+        pMesh = getMeshPtr("ben_00");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("ben_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("ben_01");
+        if (pMesh) {
+            pMesh->m_Flag &= ~MESH::NO_DISP;
+        }
+        break;
+    case OBJ_ID_EM06:
+        pMesh = getMeshPtr("MOHI_00");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("MOHI_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        break;
+    case OBJ_ID_EM07:
+        pMesh = getMeshPtr("visor");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("visor_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        break;
+    case OBJ_ID_EM44:
+        pMesh = getMeshPtr("ben_00");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("ben_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("ben_01");
+        if (pMesh) {
+            pMesh->m_Flag &= ~MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("UP_AFRO");
+        if (pMesh) {
+            pMesh->m_Flag &= ~MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("Atooth_u");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("Atooth_d");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        break;
+    case OBJ_ID_EM18:
+        pMesh = getMeshPtr("glass");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        break;
+    case OBJ_ID_EM47:
+        pMesh = getMeshPtr("Zmao_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("Zmao2_mip");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("Z_hige");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("Y_hige");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("X_mage");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("W_mage");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("V_mage");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("U_mage");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("T_mage");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        pMesh = getMeshPtr("S_mage");
+        if (pMesh) {
+            pMesh->m_Flag |= MESH::NO_DISP;
+        }
+        if (field_0x178c[2]) {
+            field_0x178c[2]->m_Flag |= MESH::NO_DISP;
+        }
+        break;
+    }
+    m_Flag |= FLAG_HEAD_LOST;
+}
 
-INCLUDE_ASM(func_00272DD8__5cEm00);
+void cEm00::moveLostHead() {
+    if ((m_Flag & FLAG_HEAD_LOST) == 0) {
+        return;
+    }
+    int no;
+    switch (field_0x564) {
+    case OBJ_ID_EM00:
+    case OBJ_ID_EM01:
+    case OBJ_ID_EM02:
+    case OBJ_ID_EM03:
+    case OBJ_ID_EM04:
+    case OBJ_ID_EM05:
+    case OBJ_ID_EM07:
+    case OBJ_ID_EM16:
+    case OBJ_ID_EM24:
+    case OBJ_ID_EM27:
+    case OBJ_ID_EM28:
+    case OBJ_ID_EM29:
+    case OBJ_ID_EM2A:
+    case OBJ_ID_EM2B:
+    case OBJ_ID_EM3A:
+    case OBJ_ID_EM40:
+    case OBJ_ID_EM41:
+    case OBJ_ID_EM42:
+    case OBJ_ID_EM43:
+    case OBJ_ID_EM4A:
+    case OBJ_ID_EM4B:
+        no = 29;
+        break;
+    case OBJ_ID_EM0A:
+    case OBJ_ID_EM0C:
+    case OBJ_ID_EM0D:
+    case OBJ_ID_EM18:
+    case OBJ_ID_EM44:
+    case OBJ_ID_EM45:
+    case OBJ_ID_EM46:
+    case OBJ_ID_EM47:
+        no = 30;
+        break;
+    case OBJ_ID_EM06:
+        no = 31;
+        break;
+    default:
+        return;
+    }
+    cParts *pHead = getParts(no);
+    if (pHead == 0) {
+        return;
+    }
+    cVec from;
+    cVec to;
+    cVec hit;
+    from = *pHead->m_pPos;
+    from.y += 0.2f;
+    *pHead->m_pPos += *pHead->m_pLocalPos * m_MotionSpeed;
+    to = *pHead->m_pPos;
+    to.y -= 10.0f;
+    from.x = to.x;
+    from.z = to.z;
+    if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        f32 y = hit.y + 0.15f;
+        if (pHead->m_pPos->y < y) {
+            pHead->m_pPos->y = y;
+            f32 speed = pHead->m_pLocalPos->y;
+            if (speed < 0.0f) {
+                speed = -speed;
+            }
+            if (speed < field_0x170c * 4.0f) {
+                pHead->m_pLocalPos->x = 0.0f;
+                pHead->m_pLocalPos->y = 0.0f;
+                pHead->m_pLocalPos->z = 0.0f;
+                m_RotAdd.x = 0.0f;
+                m_RotAdd.y = 0.0f;
+                m_RotAdd.z = 0.0f;
+            } else {
+                pHead->m_pLocalPos->x *= 0.6f;
+                pHead->m_pLocalPos->y *= -0.6f;
+                pHead->m_pLocalPos->z *= 0.6f;
+                m_RotAdd.x *= -0.5f;
+                m_RotAdd.y = 0.0f;
+                m_RotAdd.z = 0.0f;
+            }
+        }
+    }
+    pHead->m_Rot += m_RotAdd * m_MotionSpeed;
+    Adjust_theta_vec(pHead->m_Rot);
+    MtxInitTransVec(pHead->m_Mtx, *pHead->m_pPos);
+    MtxMulRotVec(pHead->m_Mtx, pHead->m_Mtx, pHead->m_Rot, 0);
+    if (m_pPos->y + 3.0f < pHead->m_pPos->y) {
+        MESH *pMesh;
+        if (field_0x564 != OBJ_ID_EM44 && field_0x178c[2]) {
+            field_0x178c[2]->m_Flag |= MESH::NO_DISP;
+        }
+        if (field_0x564 == OBJ_ID_EM04) {
+            pMesh = getMeshPtr("eyeP2");
+            if (pMesh) {
+                pMesh->m_Flag |= MESH::NO_DISP;
+            }
+        }
+        switch (field_0x564) {
+        case OBJ_ID_EM01:
+        case OBJ_ID_EM28:
+            pMesh = getMeshPtr("MOHI_01");
+            if (pMesh) {
+                pMesh->m_Flag |= MESH::NO_DISP;
+            }
+            break;
+        case OBJ_ID_EM44:
+            pMesh = getMeshPtr("UP_AFRO");
+            if (pMesh) {
+                pMesh->m_Flag |= MESH::NO_DISP;
+            }
+            break;
+        }
+    }
+}
 
-INCLUDE_ASM(func_00273230__5cEm00);
+void cEm00::func_00273230() {
+    int value;
+    switch (field_0x564) {
+    case OBJ_ID_EM00:
+    case OBJ_ID_EM01:
+    case OBJ_ID_EM02:
+    case OBJ_ID_EM03:
+    default:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 50;
+            break;
+        case 2:
+            value = 60;
+            break;
+        case 3:
+        case 4:
+            value = 100;
+            break;
+        case 5:
+            value = 150;
+            break;
+        }
+        break;
+    case OBJ_ID_EM04:
+    case OBJ_ID_EM27:
+    case OBJ_ID_EM28:
+    case OBJ_ID_EM29:
+    case OBJ_ID_EM2A:
+    case OBJ_ID_EM2B:
+    case OBJ_ID_EM2C:
+    case OBJ_ID_EM2D:
+    case OBJ_ID_EM2E:
+    case OBJ_ID_EM2F:
+    case OBJ_ID_EM3A:
+    case OBJ_ID_EM43:
+    case OBJ_ID_EM44:
+    case OBJ_ID_EM4A:
+    case OBJ_ID_EM4B:
+    case OBJ_ID_EM5A:
+    case OBJ_ID_EM5B:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 200;
+            break;
+        case 2:
+            value = 250;
+            break;
+        case 3:
+        case 4:
+            value = 400;
+            break;
+        case 5:
+            value = 600;
+            break;
+        }
+        break;
+    case OBJ_ID_EM0F:
+    case OBJ_ID_EM10:
+    case OBJ_ID_EM26:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 30;
+            break;
+        case 2:
+            value = 40;
+            break;
+        case 3:
+        case 4:
+            value = 60;
+            break;
+        case 5:
+            value = 90;
+            break;
+        }
+        break;
+    case OBJ_ID_EM0A:
+    case OBJ_ID_EM0C:
+    case OBJ_ID_EM0D:
+    case OBJ_ID_EM18:
+    case OBJ_ID_EM45:
+    case OBJ_ID_EM46:
+    case OBJ_ID_EM47:
+    case OBJ_ID_EM4F:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 100;
+            break;
+        case 2:
+            value = 120;
+            break;
+        case 3:
+        case 4:
+            value = 200;
+            break;
+        case 5:
+            value = 300;
+            break;
+        }
+        break;
+    case OBJ_ID_EM05:
+    case OBJ_ID_EM06:
+    case OBJ_ID_EM07:
+    case OBJ_ID_EM24:
+    case OBJ_ID_EM41:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 100;
+            break;
+        case 2:
+            value = 120;
+            break;
+        case 3:
+        case 4:
+            value = 200;
+            break;
+        case 5:
+            value = 300;
+            break;
+        }
+        break;
+    case OBJ_ID_EM50:
+    case OBJ_ID_EM51:
+    case OBJ_ID_EM52:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 2000;
+            break;
+        case 2:
+            value = 2400;
+            break;
+        case 3:
+        case 4:
+            value = 3000;
+            break;
+        case 5:
+            value = 4000;
+            break;
+        }
+        break;
+    case OBJ_ID_EM60:
+    case OBJ_ID_EM64:
+    case OBJ_ID_EM65:
+    case OBJ_ID_EM6A:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 4000;
+            break;
+        case 2:
+            value = 4800;
+            break;
+        case 3:
+        case 4:
+            value = 6000;
+            break;
+        case 5:
+            value = 8000;
+            break;
+        }
+        break;
+    case OBJ_ID_EM1A:
+    case OBJ_ID_EM1B:
+    case OBJ_ID_EM1D:
+    case OBJ_ID_EM1E:
+    case OBJ_ID_EM25:
+    case OBJ_ID_EM48:
+    case OBJ_ID_EM49:
+    case OBJ_ID_EM4C:
+    case OBJ_ID_EM4D:
+    case OBJ_ID_EM4E:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 50;
+            break;
+        case 2:
+            value = 60;
+            break;
+        case 3:
+        case 4:
+            value = 100;
+            break;
+        case 5:
+            value = 150;
+            break;
+        }
+        break;
+    case OBJ_ID_EM14:
+    case OBJ_ID_EM15:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 750;
+            break;
+        case 2:
+            value = 900;
+            break;
+        case 3:
+        case 4:
+            value = 1500;
+            break;
+        case 5:
+            value = 2250;
+            break;
+        }
+        break;
+    case OBJ_ID_EM08:
+    case OBJ_ID_EM0B:
+    case OBJ_ID_EM1C:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 2000;
+            break;
+        case 2:
+            value = 2500;
+            break;
+        case 3:
+        case 4:
+            value = 3000;
+            break;
+        case 5:
+            value = 4000;
+            break;
+        }
+        break;
+    case OBJ_ID_EM09:
+    case OBJ_ID_EM1F:
+    case OBJ_ID_EM20:
+    case OBJ_ID_EM21:
+    case OBJ_ID_EM22:
+    case OBJ_ID_EM23:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 500;
+            break;
+        case 2:
+            value = 600;
+            break;
+        case 3:
+        case 4:
+            value = 1000;
+            break;
+        case 5:
+            value = 1500;
+            break;
+        }
+        break;
+    case OBJ_ID_EM75:
+    case OBJ_ID_EM76:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 2000;
+            break;
+        case 2:
+            value = 2500;
+            break;
+        case 3:
+        case 4:
+            value = 3000;
+            break;
+        case 5:
+            value = 4000;
+            break;
+        }
+        break;
+    case OBJ_ID_EM78:
+    case OBJ_ID_EM79:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 2000;
+            break;
+        case 2:
+            value = 2500;
+            break;
+        case 3:
+        case 4:
+            value = 3000;
+            break;
+        case 5:
+            value = 4000;
+            break;
+        }
+        break;
+    case OBJ_ID_EM0E:
+    case OBJ_ID_EM11:
+    case OBJ_ID_EM13:
+    case OBJ_ID_EM17:
+    case OBJ_ID_EM56:
+    case OBJ_ID_EM70:
+    case OBJ_ID_EM71:
+    case OBJ_ID_EM72:
+    case OBJ_ID_EM73:
+    case OBJ_ID_EM74:
+    case OBJ_ID_EM7E:
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            value = 2000;
+            break;
+        case 2:
+            value = 2500;
+            break;
+        case 3:
+        case 4:
+            value = 3000;
+            break;
+        case 5:
+            value = 4000;
+            break;
+        }
+        break;
+    }
+    field_0x624 = value;
+}
 
 void cEm00::func_00273630() {
     int work[8]; /* not used */

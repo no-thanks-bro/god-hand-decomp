@@ -49,7 +49,8 @@ public:
         FLAG_LOOK_PLAYER = 0x400,      /* turns its head to the player */
         FLAG_NOSE_DISP = 0x400000,     /* the other nose is drawn */
         FLAG_ANGER_EFFECT = 0x800,     /* the effect of the anger is there */
-        FLAG_START_ACTION = 0x20000000 /* StartAction was called; a new place to sit takes it away */
+        FLAG_START_ACTION = 0x20000000, /* StartAction was called; a new place to sit takes it away */
+        FLAG_HEAD_LOST = 0x40000000     /* its head is off and falls */
     };
     /* m_Flag2 */
     enum {
@@ -452,14 +453,14 @@ public:
     void initCloth();
     void releaseCloth();
     void moveCloth();
-    void func_00271518(cVec *pOut);
+    void getHitPos(cVec *pOut); /* GUESS: the name; the place for the effect of a blow */
     void func_002717D0();
     void func_00271810();
     int func_00271EB0();
     int setGotoWeapon(); /* 1: it goes to a weapon on the ground */
     int canLostHead(); /* GUESS: the name; not in the Japanese version, not after setNoLost */
-    void func_002726F8();
-    void func_00272DD8();
+    void setLostHead(); /* GUESS: the names of these two; the head comes off, if canLostHead allows it */
+    void moveLostHead(); /* it falls and jumps up from the ground */
     void func_00273230();
     void func_00273630();
     void func_00273748();

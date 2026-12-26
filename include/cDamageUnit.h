@@ -84,7 +84,8 @@ public:
     int AddDamageCollSphere(const cMatrix &mtx, const cVec &pos, f32 radius);
     int AddDamageCollCylinder(const cMatrix &mtx, const cVec &pos, const cVec &rot, f32 height, f32 radius);
     int isHit(const cGameObj *pObj);
-    /* GUESS: the names of these four; the game only shows the code */
+    /* GUESS: the names of these five; the game only shows the code */
+    cVec getHitPos() const { return m_HitPos; }
     void setHitVec(const cVec &vec) { m_HitVec = vec; }
     void setType(eType type) { m_Type = type; }
     void setNo46(s16 no) { field_0x46 = no; }

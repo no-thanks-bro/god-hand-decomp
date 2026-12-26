@@ -322,14 +322,14 @@ main,0x00271298,func_00271298__5cEm00,ours
 main,0x271410,initCloth__5cEm00,ours
 main,0x2714b0,releaseCloth__5cEm00,ours
 main,0x2714e8,moveCloth__5cEm00,ours
-main,0x00271518,func_00271518__5cEm00P4cVec,ours
+main,0x00271518,getHitPos__5cEm00P4cVec,ours
 main,0x002717d0,func_002717D0__5cEm00,ours
 main,0x00271810,func_00271810__5cEm00,ours
 main,0x00271eb0,func_00271EB0__5cEm00,ours
 main,0x272588,setGotoWeapon__5cEm00,ours
 main,0x272688,canLostHead__5cEm00,ours
-main,0x002726f8,func_002726F8__5cEm00,ours
-main,0x00272dd8,func_00272DD8__5cEm00,ours
+main,0x002726f8,setLostHead__5cEm00,ours
+main,0x00272dd8,moveLostHead__5cEm00,ours
 main,0x00273230,func_00273230__5cEm00,ours
 main,0x00273630,func_00273630__5cEm00,ours
 main,0x2736f8,clearNoMove__5cEm00,ours
