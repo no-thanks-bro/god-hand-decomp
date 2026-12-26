@@ -1,0 +1,8 @@
+image,addr,name,from
+main,0x2cd638,SpuHeapInit__Fv,ours
+main,0x2cd668,Create__8cSpuHeapii,ours
+main,0x2cd6d0,Create__8cSpuHeapP8cSpuHeapi,ours
+main,0x2cd780,Release__8cSpuHeap,ours
+main,0x602f80,SpuHeap,ours
+main,0x603310,SpuHeapHigh,ours
+main,0x6036a0,SpuHeapRoom,ours

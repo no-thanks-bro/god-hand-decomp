@@ -46,6 +46,14 @@ class cSe;
 class cSescr;
 struct BGM_HEAD;
 
+/* GUESS: the names */
+struct SE_AREA {
+    u8 field_0x00[0x2C]; /* 0x00 */
+    int m_In;            /* 0x2C: what counts inside of it */
+    int field_0x30;      /* 0x30 */
+    int m_Off;           /* 0x34: not looked at */
+};
+
 /* what a room says about its sounds (SEH). GUESS: the name */
 struct SE_HEAD {
     char m_Name[4]; /* 0x00 */
@@ -55,6 +63,8 @@ struct SE_HEAD {
     u8 field_0x0a[2]; /* 0x0A */
     int m_MemSize;  /* 0x0C */
     int m_EfxNo;    /* 0x10: cSnd::SetEfx */
+    u8 field_0x14[0xC]; /* 0x14 */
+    SE_AREA m_Area[1];  /* 0x20: m_AreaNum of them, the last one counts first */
 };
 
 /* GUESS: the names of both */
@@ -74,7 +84,8 @@ struct BGM_TRACK {
 class cSnd {
 public:
     enum {
-        VOL_NUM = 5, /* volumes that go to their value in steps */
+        VOL_BGM = 3, /* m_Vol */
+        VOL_NUM = 5,
         SE_MAX = 64,
         SE_DATA_MAX = 52,
         SE_DATA_FREE = 20, /* from here on for data that is already in memory */
@@ -200,6 +211,11 @@ public:
     s16 *GetBgmTrackVol(int no);
     u32 GetBgmAttr();
 
+    void SetVol(int no, f32 vol, f32 add) {
+        m_VolEnd[no] = vol;
+        m_VolAdd[no] = add;
+    }
+
     f32 m_OutVol[3];       /* 0x000 GUESS: for the kinds of long sounds, 0 to 127 */
     f32 m_OutVol2[3];      /* 0x00C GUESS: a second factor */
     cBgm *m_pBgmTop;       /* 0x018 */
@@ -219,9 +235,7 @@ public:
     u8 field_0x054[0x4];   /* 0x054 */
     u32 field_0x058;       /* 0x058 */
     u32 field_0x05c;       /* 0x05C */
-    f32 m_Vol[3];          /* 0x060 GUESS: with the three members behind it one row of five */
-    f32 m_BgmVol;          /* 0x06C */
-    f32 field_0x070;       /* 0x070 */
+    f32 m_Vol[VOL_NUM];    /* 0x060: goes to m_VolEnd in steps */
     f32 m_VolEnd[VOL_NUM]; /* 0x074 */
     f32 m_VolAdd[VOL_NUM]; /* 0x088 */
     f32 field_0x09c;       /* 0x09C */

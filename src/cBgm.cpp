@@ -53,7 +53,7 @@ void cBgm::Move() {
     }
     if (isOpen() == 1) {
         for (int i = 0; i < getTrkNum(); i++) {
-            setMasterVol(Snd.m_BgmVol, 0);
+            setMasterVol(Snd.m_Vol[cSnd::VOL_BGM], 0);
         }
     }
     switch (m_Kind) {
