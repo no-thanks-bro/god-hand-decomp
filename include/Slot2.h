@@ -16,7 +16,9 @@ public:
         PATT_3,
         PATT_4,
         PATT_5,
-        PATT_8 = 8
+        PATT_6,
+        PATT_7,
+        PATT_8
     };
 };
 
