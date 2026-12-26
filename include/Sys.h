@@ -17,10 +17,24 @@ public:
         FLAG58C_HOST_DLL = 0x400,  /* m_Flag58c[1]: the modules come from the PC of the developer */
         FLAG594_NO_PARTS = 0x20000, /* m_Flag58c[2]: newParts gives none */
         FLAG594_NO_MESH = 0x40000,  /* m_Flag58c[2]: the same for the meshes of the models */
-        FLAG594_NO_ALLOC = 0x80000  /* m_Flag58c[2]: no heap gives out memory */
+        FLAG594_NO_ALLOC = 0x80000, /* m_Flag58c[2]: no heap gives out memory */
+        /* these make cCoreSave give another value than the saved one */
+        FLAG58C_KEEP_GOD_ITEM = 0x80000, /* m_Flag58c[0]: a god item is not used up */
+        FLAG594_COMBO_ST_MAX = 0x1000000, /* m_Flag58c[2] */
+        FLAG594_ALL_SKILL = 0x800000,    /* m_Flag58c[2]: the player has every skill */
+        FLAG594_GOLD_MAX = 0x2000000,    /* m_Flag58c[2] */
+        FLAG598_ITEM_MAX = 0x8000000,    /* m_Flag58c[3]: the items for the vital, the tension and the reel */
+        FLAG59C_CLEAR_GAME = 0x40000,    /* m_Flag58c[4]: as if the game was finished once */
+        FLAG59C_CLEAR_STAGE = 0x80000    /* m_Flag58c[4]: as if every stage was cleared */
+    };
+    /* numbers of the bits of m_Flag58c */
+    enum {
+        FLAG58C_ALL_GOD_REEL = 65,
+        FLAG58C_E3 = 75 /* the version for a show, see cE3 */
     };
     /* numbers of the bits of m_Flag5e4 */
     enum {
+        FLAG5E4_KEEP_LEVEL = 22, /* the level of the game does not change */
         FLAG5E4_MOVIE = 18,     /* a film was started and not stopped */
         FLAG5E4_SAVE_LOAD = 62, /* a screen for saving or loading is asked for or open */
         FLAG5E4_MC_TASK = 63    /* the task of the memory card runs */
@@ -80,8 +94,8 @@ public:
     u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
     unsigned int m_Unknown588;        /* 0x588 */
     /* 0x58C asked for by the number of the bit: 0x35 in r104 and r806, 0x4B: r104 calls cE3::setEnding after its first scene */
-    u32 m_Flag58c[4];
-    unsigned char m_Unknown59C[0x8];  /* 0x59C */
+    u32 m_Flag58c[5];
+    unsigned char m_Unknown5A0[0x4];  /* 0x5A0 */
     u32 *m_pRoomJumpTbl;              /* 0x5A4 where the player can appear in each room, see cRoomJump */
     unsigned char m_Unknown5A8[0x8];  /* 0x5A8 */
     union {
@@ -93,7 +107,8 @@ public:
     };
     unsigned char m_Unknown5B2[0x2];  /* 0x5B2 */
     u16 m_NextRoomNo;                 /* 0x5B4 */
-    unsigned char m_Unknown5B6[0x4];  /* 0x5B6 */
+    u16 m_Unknown5B6;                 /* 0x5B6 goes into the saved game with m_NextRoomNo */
+    unsigned char m_Unknown5B8[0x2];  /* 0x5B8 */
     u8 m_Unknown5BA;                  /* 0x5BA */
     unsigned char m_Unknown5BB[0x5];  /* 0x5BB */
     cVec m_NextPos;                   /* 0x5C0 where the player appears in the next room */

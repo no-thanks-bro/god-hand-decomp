@@ -3,6 +3,7 @@
 #define COMITEM_H
 
 #include "types.h"
+#include "cCoreSave.h"
 #include "cOmBase.h"
 
 class cOmItem : public cOmBase {
@@ -12,9 +13,12 @@ public:
     void setScrCheck(bool on);
     void setFixPos(const cVec &pos);
 
-    u8 field_0x600[0x76]; /* 0x600 */
-    u8 m_ItemFlag;        /* 0x676 */
-    u8 field_0x677[0x19]; /* 0x677 */
+    u8 field_0x600[0x62]; /* 0x600 */
+    u16 m_ItemNo;         /* 0x662 ITEM_SAVE::m_No, 0: cCoreSave does not remember it */
+    u8 field_0x664[0x12]; /* 0x664 */
+    ITEM_FLAG m_ItemFlag;    /* 0x676 */
+    ITEM_FLAG m_ItemFlagOld; /* 0x677 what cCoreSave has */
+    u8 field_0x678[0x18]; /* 0x678 */
     /* size 0x690 */
 };
 

@@ -12,7 +12,9 @@ public:
     int isReleaseActiveHeap();
     PathFinding *getPath() { return &m_Path; } /* GUESS: the name */
 
-    u8 field_0x000[0x18C]; /* 0x000 */
+    u8 field_0x000[0x4];   /* 0x000 */
+    u16 field_0x004;       /* 0x004 from 2 on the points for the level of the game count less */
+    u8 field_0x006[0x186]; /* 0x006 */
     PathFinding m_Path;    /* 0x18C the ways of the room */
     u8 field_0x1a0[0x8];   /* 0x1A0 */
     int field_0x1a8;       /* 0x1A8 */

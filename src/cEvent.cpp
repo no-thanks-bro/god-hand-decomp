@@ -42,7 +42,6 @@
 /* the module that plays the scenes */
 #define EVENT_REL "dll/Release/Event.rel"
 
-extern "C" EVENT_RESERVE *func_001F9FF0(cCoreSave *);
 extern "C" void func_002CBC58(cSnd *, s16, s16);
 extern "C" void func_002D1E18(cSnd *, eBgmPt, eBgmReqNo);
 
@@ -54,7 +53,7 @@ static int getFileNo(int no) {
 }
 
 void cEvent::systemInit() {
-    m_pReserve = func_001F9FF0(&CoreSave);
+    m_pReserve = CoreSave.getEventReserve();
     initWork();
     m_Skipped = 0;
     m_pBgmInitFunc = 0;

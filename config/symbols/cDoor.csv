@@ -1,2 +1,3 @@
 image,addr,name,from
 main,0x1fff30,setJump__5cDoorUsRC4cVecfUcUiUc,ours
+main,0x2009b0,setCasinoJump__5cDoorPC9DOOR_JUMP,ours

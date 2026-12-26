@@ -99,7 +99,7 @@ static void taskBattle() {
     obj->setPos(cVec(-15.7f, 0.2f, -0.15f));
     obj->setRot(cVec(0.0f, -1.5707964f, 0.0f));
     obj->m_DropItem = 0xa5d;
-    obj->m_ItemFlag |= 2;
+    obj->m_ItemFlag.m_Flag |= 2;
     Getplayer()->setPosAng(cVec(-1.44f, 0.0f, 0.3f), -1.47f);
     Sce()->sleep(1);
     displayScrollLayer(3, true);
