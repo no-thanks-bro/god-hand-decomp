@@ -6,19 +6,14 @@
 #include "cIDParam.h"
 
 /* a colour, 0x80 is the usual brightness */
-struct COL {
-    COL() {}
-    COL(u8 cr, u8 cg, u8 cb, u8 ca) {
-        r = cr;
-        g = cg;
-        b = cb;
-        a = ca;
-    }
-
-    u8 r; /* 0x0 */
-    u8 g; /* 0x1 */
-    u8 b; /* 0x2 */
-    u8 a; /* 0x3 */
+union COL {
+    u32 rgba;
+    struct {
+        u8 r;
+        u8 g;
+        u8 b;
+        u8 a;
+    };
 };
 
 class CustomIDWork {

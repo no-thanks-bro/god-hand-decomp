@@ -19,10 +19,10 @@ public:
         memset(this, 0, sizeof(SlotParts));
         m_pObj = pObj;
     }
-    void setStep(int step) {
+    void setStep(int step, int subStep = 0) {
         m_Step = step;
-        m_SubStep = 0;
-        field_0x0c = 0;
+        m_SubStep = subStep;
+        m_SubStep2 = 0;
     }
     /* true: the time is over */
     bool countDown() {
@@ -36,9 +36,12 @@ public:
     objScroll *m_pObj;       /* 0x00 */
     int m_Step;              /* 0x04 */
     int m_SubStep;           /* 0x08 GUESS */
-    int field_0x0c;          /* 0x0C */
+    int m_SubStep2;          /* 0x0C */
     int m_Timer;             /* 0x10 */
-    u8 field_0x14[0x40];     /* 0x14 */
+    u8 field_0x14[0x14];     /* 0x14 */
+    int m_AddGold;           /* 0x28 so much gold is paid out in each frame, */
+    int m_AddNum;            /* 0x2C and so often */
+    u8 field_0x30[0x24];     /* 0x30 */
     /* size 0x54 */
 };
 
@@ -57,7 +60,7 @@ public:
 
     /* m_Flag */
     enum {
-        FLAG_DOWN = 1 /* it was pulled */
+        FLAG_DOWN = 0 /* the number of a bit: it was pulled */
     };
 
     SlotStick();
@@ -102,6 +105,7 @@ public:
     void setMessDisp(int no, bool isDisp); /* MESS_WORK_NUM: all */
     void reset();
     void setLight(u8 type);
+    void setGold(int gold) { m_Work[WORK_CHIP].SetNumber(gold); }
     void setBonusDisp(bool isDisp);
     void setNumber3(int number);
     void setNumber4(int number);

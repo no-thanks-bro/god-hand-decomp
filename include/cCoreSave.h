@@ -60,7 +60,8 @@ struct CORE_SAVE_FLAG {
 struct CORE_SAVE {
     enum eFlag {
         FLAG_R806_OPENING = 0x10000, /* the first scene of r806 was shown */
-        FLAG_COLISEUM = 0x4000000    /* GUESS: a battle of the arena is on */
+        FLAG_COLISEUM = 0x4000000,    /* GUESS: a battle of the arena is on */
+        FLAG_CASINO_TICKET = 0x8000000 /* the first ticket was won, its text was shown */
     };
 
     enum eOption {

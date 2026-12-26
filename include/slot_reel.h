@@ -7,6 +7,17 @@
 #include "types.h"
 #include "vec.h"
 
+/* the buttons of both machines, in m_Push of KEY_INFO */
+#define KEY_SLOT_STOP_L 0x0000000400000000UL
+#define KEY_SLOT_STOP_S 0x0000000100000000UL
+#define KEY_SLOT_STOP_R 0x0000000800000000UL
+#define KEY_SLOT_BET 0x0000000400000000UL
+#define KEY_SLOT_CANCEL 0x0000000200000000UL /* takes a coin back, or ends the game */
+#define KEY_SLOT_START 0x0002200802000000UL
+#define KEY_SLOT_HELP 0x0000010000000000UL /* shows what the pictures bring */
+#define KEY_SLOT_HELP_CLOSE 0x0000033F00000000UL
+#define KEY_SLOT_ANY 0x0000000F00000000UL
+
 class SlotReelBase : public SlotParts {
 public:
     enum {
@@ -14,17 +25,17 @@ public:
         LINE_NUM = 3   /* those that can be seen: the next one, the one in the middle, the last one */
     };
 
-    /* GUESS: PATT_NONE closes the row; what the others show is not known */
+    /* the names stand in the test menu of Slot1; GUESS: the two of the chance, which that menu does not have */
     enum ePattId {
-        PATT_NONE,
-        PATT_1,
-        PATT_2,
-        PATT_3,
-        PATT_4,
-        PATT_5,
-        PATT_6,
-        PATT_7,
-        PATT_8,
+        PATT_777,
+        PATT_BAR,
+        PATT_BELZE,
+        PATT_SHANNON,
+        PATT_ELVIS,
+        PATT_ZAKO,
+        PATT_CHANCE,
+        PATT_CHANCE_END,
+        PATT_TREASURE,
         PATT_ANY /* GUESS: no picture is asked for */
     };
 

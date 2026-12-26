@@ -51,11 +51,13 @@ public:
     cMotCamera *getMotCamera() { return &m_MotCamera; } /* GUESS: the name */
     void setPlCamera(u8 a);
     void setPartsCamera(u8 a);
+    void setSubScrCamera(u8 a);
 
     cPlCamera m_PlCamera;   /* 0x000 */
     cMotCamera m_MotCamera; /* 0x530 */
     cPartsCamera m_PartsCamera; /* 0x920 */
-    u8 field_0xc90[0x364];  /* 0xC90 */
+    cCamera m_SubScrCamera; /* 0xC90 set by who takes it */
+    u8 field_0xff0[0x4];    /* 0xFF0 */
     cAreaCamManager m_Area; /* 0xFF4 */
 };
 

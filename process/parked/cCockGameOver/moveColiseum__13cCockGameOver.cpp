@@ -1,8 +1,7 @@
-/* 0x13db50, 25%. Calls, steps and members are right; open is only how a COL is built. The game keeps each COL in a register and sets its four bytes
-   one after the other (and ~0xFF, or 0x80, and ~0xFF00, or 0x8000 ...), starting from a register that was never written. Excluded: a constructor with four u8
-   (the bytes go through the stack), members `u32 r : 8` with a constructor, an inline function that returns a COL, plain assignments to a local,
-   an initialiser list. Next idea: a union of a u32 and bit fields, or shifts and masks on a u32 in the setters; in case 3 one COL is a plain 0
-   and another one comes from the stack (lw 0x0($sp)), so the one there has a constructor of its own or is shared by two calls. */
+/* 0x13db50, 95.65%, whole code right. COL is a union with a u32 and has no constructor (even an empty one puts it on the stack): that was the cause.
+   Left: 0x00FFFFFF gets $s1, the pointer to m_ColiseumWork[1] $s2, the game has them the other way round, and `addiu $a0, $s7, 0x310` stands before `or $a1`
+   in case 3. tools/permute.py came to 99.52% by turning the test in case 5 round (STEP_FADE == m_Step) and one more step; go on from there.
+   Give each COL a name of its own when it lands. */
 #include "cCockGameOver.h"
 
 void cCockGameOver::moveColiseum() {
@@ -16,7 +15,14 @@ void cCockGameOver::moveColiseum() {
             m_ColiseumTimer--;
             break;
         }
-        m_ColiseumWork[4].SetColorAnimNormal(COL(0x80, 0x80, 0x80, 0x80), 1);
+        {
+        COL to;
+        to.r = 0x80;
+        to.g = 0x80;
+        to.b = 0x80;
+        to.a = 0x80;
+        m_ColiseumWork[4].SetColorAnimNormal(to, 1);
+        }
         m_ColiseumWork[4].SetDisp(true);
         m_ColiseumStep++;
         break;
@@ -32,19 +38,55 @@ void cCockGameOver::moveColiseum() {
             m_ColiseumTimer--;
             break;
         }
-        m_ColiseumWork[4].SetColorAnimNormal(COL(0x80, 0x80, 0x80, 0x80), COL(0xD0, 0xD0, 0xD0, 0x80), 15);
+        {
+        COL from;
+        COL to;
+        from.r = 0x80;
+        from.g = 0x80;
+        from.b = 0x80;
+        from.a = 0x80;
+        to.r = 0xD0;
+        to.g = 0xD0;
+        to.b = 0xD0;
+        to.a = 0;
+        m_ColiseumWork[4].SetColorAnimNormal(from, to, 15);
+        }
         m_ColiseumWork[1].SetDisp(true);
-        m_ColiseumWork[1].SetColorAnimNormal(COL(0, 0, 0, 0), COL(0x80, 0x80, 0x80, 0x80), 6);
+        {
+        COL from;
+        COL to;
+        from.r = 0;
+        from.g = 0;
+        from.b = 0;
+        from.a = 0;
+        to.r = 0x80;
+        to.g = 0x80;
+        to.b = 0x80;
+        to.a = 0x80;
+        m_ColiseumWork[1].SetColorAnimNormal(from, to, 6);
+        }
         m_ColiseumTimer = 6;
         m_ColiseumStep++;
         break;
     case 4:
-        if (m_ColiseumTimer) {
+        if (m_ColiseumTimer == 0) {
+            {
+            COL from;
+            COL to;
+            from.r = 0x80;
+            from.g = 0x80;
+            from.b = 0x80;
+            from.a = 0x80;
+            to.r = 0xD0;
+            to.g = 0xD0;
+            to.b = 0xD0;
+            to.a = 0x80;
+            m_ColiseumWork[1].SetColorAnimSin(from, to, 6);
+            }
+            m_ColiseumStep++;
+        } else {
             m_ColiseumTimer--;
-            break;
         }
-        m_ColiseumWork[1].SetColorAnimSin(COL(0x80, 0x80, 0x80, 0x80), COL(0xD0, 0xD0, 0xD0, 0x80), 6);
-        m_ColiseumStep++;
         break;
     case 5:
         if (m_Step == STEP_FADE) {
@@ -53,7 +95,19 @@ void cCockGameOver::moveColiseum() {
         break;
     case 6:
         m_ColiseumWork[3].SetDisp(true);
-        m_ColiseumWork[3].SetColorAnimNormal(COL(0x80, 0x80, 0x80, 0), COL(0x80, 0x80, 0x80, 0x80), 30);
+        {
+        COL from;
+        COL to;
+        from.r = 0x80;
+        from.g = 0x80;
+        from.b = 0x80;
+        from.a = 0;
+        to.r = 0x80;
+        to.g = 0x80;
+        to.b = 0x80;
+        to.a = 0x80;
+        m_ColiseumWork[3].SetColorAnimNormal(from, to, 30);
+        }
         m_ColiseumStep++;
         break;
     case 7:

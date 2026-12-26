@@ -77,19 +77,19 @@ void R006Move() {
 
 static void initSlot1() {
     SlotReelBase::ePattId pattL[] = {
-        SlotReelBase::PATT_7, SlotReelBase::PATT_5, SlotReelBase::PATT_6, SlotReelBase::PATT_4, SlotReelBase::PATT_3, SlotReelBase::PATT_1, SlotReelBase::PATT_5,
-        SlotReelBase::PATT_8, SlotReelBase::PATT_6, SlotReelBase::PATT_7, SlotReelBase::PATT_8, SlotReelBase::PATT_3, SlotReelBase::PATT_7, SlotReelBase::PATT_6,
-        SlotReelBase::PATT_1, SlotReelBase::PATT_4, SlotReelBase::PATT_2, SlotReelBase::PATT_NONE, SlotReelBase::PATT_6, SlotReelBase::PATT_NONE, SlotReelBase::PATT_2
+        SlotReelBase::PATT_CHANCE_END, SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_BAR, SlotReelBase::PATT_ZAKO,
+        SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_CHANCE_END, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_CHANCE_END, SlotReelBase::PATT_CHANCE,
+        SlotReelBase::PATT_BAR, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_777, SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_777, SlotReelBase::PATT_BELZE
     };
     SlotReelBase::ePattId pattS[] = {
-        SlotReelBase::PATT_5, SlotReelBase::PATT_NONE, SlotReelBase::PATT_3, SlotReelBase::PATT_6, SlotReelBase::PATT_2, SlotReelBase::PATT_1, SlotReelBase::PATT_4,
-        SlotReelBase::PATT_6, SlotReelBase::PATT_1, SlotReelBase::PATT_7, SlotReelBase::PATT_5, SlotReelBase::PATT_8, SlotReelBase::PATT_2, SlotReelBase::PATT_6,
-        SlotReelBase::PATT_7, SlotReelBase::PATT_3, SlotReelBase::PATT_NONE, SlotReelBase::PATT_8, SlotReelBase::PATT_4, SlotReelBase::PATT_6, SlotReelBase::PATT_7
+        SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_777, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_BAR, SlotReelBase::PATT_ELVIS,
+        SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_BAR, SlotReelBase::PATT_CHANCE_END, SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_CHANCE,
+        SlotReelBase::PATT_CHANCE_END, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_777, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_CHANCE_END
     };
     SlotReelBase::ePattId pattR[] = {
-        SlotReelBase::PATT_6, SlotReelBase::PATT_2, SlotReelBase::PATT_8, SlotReelBase::PATT_4, SlotReelBase::PATT_1, SlotReelBase::PATT_NONE, SlotReelBase::PATT_6,
-        SlotReelBase::PATT_8, SlotReelBase::PATT_7, SlotReelBase::PATT_3, SlotReelBase::PATT_2, SlotReelBase::PATT_5, SlotReelBase::PATT_6, SlotReelBase::PATT_NONE,
-        SlotReelBase::PATT_5, SlotReelBase::PATT_4, SlotReelBase::PATT_7, SlotReelBase::PATT_6, SlotReelBase::PATT_3, SlotReelBase::PATT_1, SlotReelBase::PATT_7
+        SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_BAR, SlotReelBase::PATT_777, SlotReelBase::PATT_CHANCE,
+        SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_CHANCE_END, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_777,
+        SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_CHANCE_END, SlotReelBase::PATT_CHANCE, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_BAR, SlotReelBase::PATT_CHANCE_END
     };
     int layer[Slot1::LAYER_NUM] = {1, 2, 9, 10, 11, 6, 7, 8, 3, 4, 5, 12, 13, 14, 15, 34, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 35, 33};
 
@@ -126,19 +126,19 @@ static void initSlot1() {
 
 static void initSlot2() {
     SlotReelBase::ePattId pattL[] = {
-        SlotReelBase::PATT_5, SlotReelBase::PATT_8, SlotReelBase::PATT_1, SlotReelBase::PATT_4, SlotReelBase::PATT_3, SlotReelBase::PATT_1, SlotReelBase::PATT_5,
-        SlotReelBase::PATT_8, SlotReelBase::PATT_2, SlotReelBase::PATT_NONE, SlotReelBase::PATT_8, SlotReelBase::PATT_3, SlotReelBase::PATT_4, SlotReelBase::PATT_5,
-        SlotReelBase::PATT_1, SlotReelBase::PATT_4, SlotReelBase::PATT_2, SlotReelBase::PATT_NONE, SlotReelBase::PATT_3, SlotReelBase::PATT_NONE, SlotReelBase::PATT_2
+        SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_BAR, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_BAR, SlotReelBase::PATT_ZAKO,
+        SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_777, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_ZAKO,
+        SlotReelBase::PATT_BAR, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_777, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_777, SlotReelBase::PATT_BELZE
     };
     SlotReelBase::ePattId pattS[] = {
-        SlotReelBase::PATT_5, SlotReelBase::PATT_1, SlotReelBase::PATT_3, SlotReelBase::PATT_5, SlotReelBase::PATT_2, SlotReelBase::PATT_NONE, SlotReelBase::PATT_4,
-        SlotReelBase::PATT_8, SlotReelBase::PATT_1, SlotReelBase::PATT_NONE, SlotReelBase::PATT_5, SlotReelBase::PATT_2, SlotReelBase::PATT_8, SlotReelBase::PATT_4,
-        SlotReelBase::PATT_1, SlotReelBase::PATT_3, SlotReelBase::PATT_NONE, SlotReelBase::PATT_8, SlotReelBase::PATT_4, SlotReelBase::PATT_2, SlotReelBase::PATT_3
+        SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_BAR, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_777, SlotReelBase::PATT_ELVIS,
+        SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_BAR, SlotReelBase::PATT_777, SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_ELVIS,
+        SlotReelBase::PATT_BAR, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_777, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_SHANNON
     };
     SlotReelBase::ePattId pattR[] = {
-        SlotReelBase::PATT_3, SlotReelBase::PATT_4, SlotReelBase::PATT_8, SlotReelBase::PATT_2, SlotReelBase::PATT_4, SlotReelBase::PATT_1, SlotReelBase::PATT_2,
-        SlotReelBase::PATT_8, SlotReelBase::PATT_NONE, SlotReelBase::PATT_3, SlotReelBase::PATT_2, SlotReelBase::PATT_5, SlotReelBase::PATT_8, SlotReelBase::PATT_NONE,
-        SlotReelBase::PATT_5, SlotReelBase::PATT_4, SlotReelBase::PATT_1, SlotReelBase::PATT_NONE, SlotReelBase::PATT_3, SlotReelBase::PATT_1, SlotReelBase::PATT_5
+        SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_BAR, SlotReelBase::PATT_BELZE,
+        SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_777, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_BELZE, SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_777,
+        SlotReelBase::PATT_ZAKO, SlotReelBase::PATT_ELVIS, SlotReelBase::PATT_BAR, SlotReelBase::PATT_777, SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_BAR, SlotReelBase::PATT_ZAKO
     };
     int layer[Slot2::LAYER_NUM] = {100, 220, 50, 51, 52, 120, 121, 122, 123, 124, 126, 128};
 

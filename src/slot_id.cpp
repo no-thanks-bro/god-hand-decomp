@@ -112,7 +112,34 @@ void SlotId::reset() {
     setDisp(WORK_BACK, true);
 }
 
-INCLUDE_ASM(setLight__6SlotIdUc);
+void SlotId::setLight(u8 type) {
+    switch (type) {
+    case LIGHT_OFF:
+        m_Work[WORK_LIGHT].ResetColorAnim();
+        setDisp(WORK_LIGHT, false);
+        break;
+    case LIGHT_ON: {
+        COL from;
+        COL to;
+        from.r = from.g = from.b = 0x80;
+        from.a = 0;
+        to.r = to.g = to.b = 0x80;
+        to.a = 0x48;
+        m_Work[WORK_LIGHT].SetColorAnimNormal(from, to, 2);
+        setDisp(WORK_LIGHT, true);
+        break;
+    }
+    case LIGHT_FADE: {
+        COL to;
+        to.r = to.g = to.b = 0x80;
+        to.a = 0;
+        m_Work[WORK_LIGHT].SetColorAnimNormal(to, 2);
+        setDisp(WORK_LIGHT, true);
+        break;
+    }
+    }
+}
+
 
 void SlotId::setBonusDisp(bool isDisp) {
     setDisp(2, isDisp);
@@ -184,7 +211,7 @@ void SlotStick::move() {
         if (countDown()) {
             m_pObj->setRotSpeed(cVec(0.0f, 0.0f, 0.0f));
             m_pObj->m_Rot.x = 100.0f * (PI / 180.0f);
-            m_Flag |= FLAG_DOWN;
+            bitOn(m_Flag, FLAG_DOWN);
             setStep(STEP_UP);
         }
         break;
