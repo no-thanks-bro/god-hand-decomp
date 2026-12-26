@@ -1,0 +1,12 @@
+image,addr,name,from
+main,0x194550,R0_wait__5cOm1f,ours
+main,0x194558,checkHit__5cOm1f,ours
+main,0x1946e0,R0_move__5cOm1f,ours
+main,0x1947c8,R1_chase__5cOm1f,ours
+main,0x194cb0,R1_stay__5cOm1f,ours
+main,0x194d10,R1_press__5cOm1f,ours
+main,0x195068,R0_break__5cOm1f,ours
+main,0x1953c8,R0_die__5cOm1f,ours
+main,0x1953e8,setPiece__5cOm1fiRC4cVecT2,ours
+main,0x195620,setAllPiece__5cOm1f,ours
+main,0x3bdb48,R0_func,static

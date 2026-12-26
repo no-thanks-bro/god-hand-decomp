@@ -1,4 +1,13 @@
 image,addr,name,from
+main,0x172490,R0_wait__5cOl0e,ours
+main,0x172570,R0_fake__5cOl0e,ours
+main,0x172850,R0_break__5cOl0e,ours
+main,0x173198,R0_die__5cOl0e,ours
+main,0x1731b8,startShake__5cOl0e,ours
+main,0x173258,moveShake__5cOl0e,ours
+main,0x1733b0,startPiece__5cOl0eiRC4cVecT2i,ours
+main,0x173638,breakFoot__5cOl0eUi,ours
+main,0x1736a8,breakGroup__5cOl0eUii,ours
 main,0x173900,isActive__9cScrPiece,ours
 main,0x173908,setSpeed__9cScrPieceRC4cVec,ours
 main,0x173938,setRotSpeed__9cScrPieceRC4cVec,ours

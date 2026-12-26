@@ -16,6 +16,7 @@ enum eEffDataType
     eEffDataType_1,
     eEffDataType_6 = 6,
     eEffDataType_58 = 0x58,
+    eEffDataType_Om1f = 0x177,
     eEffDataType_Ome9 = 0x241,
     eEffDataType_Ol00 = 0x258,
     eEffDataType_Ol01 = 0x259,
