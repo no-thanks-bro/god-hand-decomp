@@ -4,15 +4,15 @@
     python3 tools/tree.py CMD [args...]       in the container; tools/dk.sh does it for `ninja`
     python3 tools/tree.py --clean CMD ...     from an empty build/ and asm/, without tools/store.py
 
-/work is a shared folder: one look at a file takes 2 to 15 ms there and a build needs thousands.
-So the build works in build/tree/, which is on the container's own disk:
+A command in another window brings /work up to date with the checkout (tools/look.py), also in the middle of a build. So the
+build works in build/tree/, a copy that stands still meanwhile, with times that fit to what ninja remembers:
     configure.py README.md src/ include/ config/ tools/     copies
     disc/                                         copies of the files of config/checksums.sha1
     tools/compilers/<those in use>                copies
     build/ asm/                                   links to the ones of /work
 
-Nothing is taken over by its time or size: every file is read and compared at every call (many at the same
-time, about half a second), those of the disc by their hash. A changed file gets the present time of
+Nothing is taken over by its time or size: every file is read and compared at every call (0.1 s), those of the
+disc by their hash. A changed file gets the present time of
 the container's clock, or a later one if the clock was set back since the last build, so ninja sees every
 change, also one back to an older version. Files that are gone are removed. When the programs of the container itself are others,
 everything is built anew. One command at a time works in the tree; the next one waits.

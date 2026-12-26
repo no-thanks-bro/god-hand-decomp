@@ -10,6 +10,7 @@ build of its own, and all share one store of finished results.
 | tool | what it does |
 | --- | --- |
 | `dk.sh` | the container: builds the image, runs a command in it (on the host). A container gets 3 GB; a call that needs more ends with the line "OUT OF MEMORY" |
+| `look.py` | what `dk.sh` does before and after each command: `/work` in the container is a copy of the working copy on a fast volume. A file that was edited, added, renamed or removed on the host is so there when the command begins; what the command writes comes back to the host at its end and every 5 seconds. When both sides changed the same file, the host keeps its own and the other version is in `scratch/conflict/` (`test_look.py` tests it; `python tools/test_look.py --real` on the host) |
 | `get_compilers.sh` | fetches the compiler (on the host) |
 | `extract.py` | takes the code files out of the disc image (on the host) |
 | `verify.sh` | the full check: rules, build, hashes, every function (on the host) |
