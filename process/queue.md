@@ -50,7 +50,7 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
-**Part O5:** `cOl21` (12 functions open), `cOm50` (10); `R0_wait` of `cOl0c`, 1c, 30, `cOm57` waits for `Quaternion`. **Part O6d** (lane 12)**:** `cOmb2`, b6, bb, bd, eb, `cOm71`, 15. 0x133bc8 waits for the inline product of two matrices.
+`R0_wait` of `cOl0c`, 1c, 30, `cOm57` waits for `Quaternion`. **Part O6e** (lane 12)**:** `cOmbb`, `cOm71`, `cOl21`, `cOm50`, the leftover of `cOm15`, then `cOmItem` (O8). 0x133bc8 waits for the inline product of two matrices.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
