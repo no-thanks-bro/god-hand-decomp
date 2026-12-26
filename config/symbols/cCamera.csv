@@ -1,4 +1,6 @@
 image,addr,name,from
+main,0x136a88,ObbCheckObb__FRC4cObbT0Pf,ours
+main,0x137670,ObbGetNearestPos__FRC4cVecRC4cObbR4cVec,ours
 main,0x138210,init__7cCamera,ours
 main,0x138558,moveVib__7cCamera,ours
 main,0x138648,updateView__7cCamera,ours

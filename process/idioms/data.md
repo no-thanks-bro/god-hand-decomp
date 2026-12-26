@@ -56,3 +56,4 @@ Its literals, tables and statics stay. So, with a function in the source that th
 - The game only constructs a static object of main whose class has a destructor, ours also calls `_$_4cFoo` -> `-fno-static-dtors` (`process/leads/cCollisionUnit.md`).
 - An inline function counts for the first file that has it: if it stands in the text of another unit than expected, that unit includes the header too.
 - `mkrel.py: symbols that the module does not have` = those functions are `static`.
+- **A number at 0x460d00 to 0x460dff** (between the `__ti...`) = a static member of a class (`T X::s_n;` without a value goes into COMMON; `static` and plain globals go into the file's `.bss`).

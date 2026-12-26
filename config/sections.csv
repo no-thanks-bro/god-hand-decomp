@@ -7,8 +7,8 @@ file_1038e0,,0x3bc7c8,0x41b7d8,,,0x4615f0
 pl00,,0x3bd0b8,0x41b7f0,,,
 cCollisionScroll,,,0x41d2d0,,,0x462f00
 cCollisionSolid,,,0x41d790,,,
-cCollisionSolidManage,,,0x41d898,,,
-cCamera,,,0x41d8a8,,,
+cCollisionSolidManage,,,0x41d898,,,0x462fc0
+cCamera,,,0x41d8a8,,,0x463050
 cMotCamera,,,0x41d8e8,,,
 cPlCamera,,0x3bd530,0x41d960,,,
 cCockActButton,,0x3bd6e0,0x41dbf0,,,

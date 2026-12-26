@@ -41,7 +41,7 @@ void sceVu0ApplyMatrix(f32 *d, Mtx m, const f32 *v);
 void sceVu0RotMatrixZ(Mtx d, Mtx s, f32 a);
 void func_0030A3B0(Mtx d, Mtx s);
 void sceVu0RotMatrixX(Mtx d, Mtx s, f32 a);
-bool func_00136A88(const f32 *a, const f32 *b, f32 *d);
+bool ObbCheckObb(const f32 *a, const f32 *b, f32 *d);
 extern Mtx D_003C3C40;
 }
 class ESLib {
@@ -257,7 +257,7 @@ extern "C" bool func_00134CB0(void *, Unit *a, Shape *sa, Unit *b, Shape *sb) {
 extern "C" bool func_00135040(void *, Unit *a, Ball *sa, Unit *b, Ball *sb) {
     f32 v[4];
     f32 r;
-    if (!func_00136A88(sa->c, sb->c, &r)) {
+    if (!ObbCheckObb(sa->c, sb->c, &r)) {
         return false;
     }
     f32 dx = sb->c.x - sa->c.x;

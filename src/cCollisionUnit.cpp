@@ -502,9 +502,10 @@ cCollisionUnit *cCollisionManager::createCapsule(eCollisionLayer layer, const cM
     if (pUnit) {
         if (pUnit->isUsed()) {
             pUnit->setLayer(layer);
-            cCollisionShapeCapsule *pShape = new (pUnit->m_ShapeBuf) cCollisionShapeCapsule(mtx, pos, rot);
-            pShape->setHeight(height);
+            cCollisionShape *pShape = new (pUnit->m_ShapeBuf) cCollisionShapeCapsule(mtx, pos, rot);
             pShape->setRadius(radius);
+            pShape->setHeight(height);
+            pShape->updateBoundRadius();
             pUnit->m_pShape = pShape;
             return pUnit;
         }

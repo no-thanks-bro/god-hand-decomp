@@ -18,6 +18,7 @@ public:
 
     cCollisionSolidManageUnit(cGameObj *pObj, ePRIORITY priority, f32 rate);
     ~cCollisionSolidManageUnit();
+    cCollisionSolid *&getTop() { return m_pSolid; }
     void releaseAll();
     void addSphere(const cMatrix &mtx, const cVec &pos, f32 radius);
     void setActive(bool active);
@@ -30,6 +31,8 @@ public:
     cCollisionSolidManageUnit *m_pNext; /* 0x10 */
     cVec m_Min;                        /* 0x20 around all its shapes */
     cVec m_Max;                        /* 0x30 */
+
+    static u32 s_SolidNum; /* of all units */
     /* size 0x40 */
 };
 
@@ -41,6 +44,7 @@ public:
 
     cCollisionSolidManage();
     void init();
+    void Move();
     void clearHit() {
         for (u32 i = 0; i < HIT_MAX; i++) {
             m_pHit[i] = 0;
@@ -51,13 +55,18 @@ public:
     void CreateUnit(cGameObj *pObj, cCollisionSolidManageUnit::ePRIORITY priority, f32 rate);
     void ReleaseUnit(cGameObj *pObj); /* all that belong to it */
     void CreateSphere(cGameObj *pObj, const cMatrix &mtx, const cVec &pos, f32 radius);
-    int ChkHit(cGameObj *pObj);
+    int ChkHit(cGameObj *pObj); /* pushes it out of the others; 1: it touches one */
+    /* These push the object of the first unit and give 1 when the shapes touch. */
+    int pushSphereSphere(cCollisionSolidManageUnit *pUnit, cCollisionSolidSphere *pSolid, cCollisionSolidManageUnit *pOther, cCollisionSolidSphere *pOtherSolid);
+    int pushSphereBox(cCollisionSolidManageUnit *pUnit, cCollisionSolidSphere *pSphere, cCollisionSolidManageUnit *pOther, cCollisionSolidBox *pBox, int isBoxPushed);
+    int pushBoxBox(cCollisionSolidManageUnit *pUnit, cCollisionSolidBox *pSolid, cCollisionSolidManageUnit *pOther, cCollisionSolidBox *pOtherSolid);
     void SetActive(cGameObj *pObj, bool active);
     void SetPriority(cGameObj *pObj, cCollisionSolidManageUnit::ePRIORITY priority);
+    int isOverlap(const cVec &minA, const cVec &maxA, const cVec &minB, const cVec &maxB);
 
     cCollisionSolidManageUnit *m_pTop; /* 0x00 */
     u32 m_Num;                         /* 0x04 */
-    void *m_pHit[HIT_MAX];             /* 0x08 GUESS: what was touched in this frame */
+    cGameObj *m_pHit[HIT_MAX];         /* 0x08 what the last ChkHit touched */
     u32 m_HitNum;                      /* 0x88 */
     /* size 0x8C */
 };

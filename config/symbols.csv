@@ -28,8 +28,14 @@ main,0x133810,__tf21cCollisionScrollBoard,types
 main,0x133888,__tf19cCollisionScrollBox,types
 main,0x133900,__tf16cCollisionScroll,types
 main,0x133a80,_$_21cCollisionSolidSphere,types
+main,0x133aa8,update__21cCollisionSolidSphere,ours
+main,0x133b28,draw__21cCollisionSolidSpherei,ours
 main,0x133b58,_$_22cCollisionSolidCapsule,types
+main,0x133b80,update__22cCollisionSolidCapsule,ours
+main,0x133b98,draw__22cCollisionSolidCapsulei,ours
 main,0x133ba0,_$_18cCollisionSolidBox,types
+main,0x133bc8,update__18cCollisionSolidBox,ours
+main,0x133da0,draw__18cCollisionSolidBoxi,ours
 main,0x1342b8,__tf21cCollisionSolidSphere,types
 main,0x134330,__tf22cCollisionSolidCapsule,types
 main,0x1343a8,__tf18cCollisionSolidBox,types

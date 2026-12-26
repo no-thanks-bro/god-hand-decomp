@@ -1,6 +1,6 @@
 # `cManager.h`, `cCollisionUnit.h`, `cDamageUnit.h`
 
-- `cCollisionUnit` is complete. Its one wrong leftover: `createCapsule` (removed, a guess) has an odd length, the game has only a small function with the frame 0x10 there, one behind `createCylinder` and three behind `createRectbox`; not known which.
+- `cCollisionUnit` is complete, no wrong leftover. The game has small removed functions with the frame 0x10: one between `createSphere` and `createCylinder`, one behind `createCylinder`, three behind `createRectbox`; perhaps forms with fewer arguments, not written.
 - `cDamageUnit` is written but for `checkHit` (`process/parked/cDamageUnit`). Its `.data` holds two numbers of frames, both 0, that only `checkHit` uses: they come into the source with it.
 - `check_headers.py` compares all inline functions of the shapes, the units and the managers now.
 - The destructors of the derived shapes, of `cCollisionUnit`, `cDamageGive` and `cDamageTake` are not written in the source: the game has them in front of the type function, a written one stands behind it.

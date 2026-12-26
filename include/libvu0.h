@@ -19,6 +19,7 @@ void sceVu0RotMatrix(f32 (*dst)[4], const f32 (*src)[4], const f32 *rot);
 void sceVu0RotMatrixX(f32 (*dst)[4], const f32 (*src)[4], f32 rx);
 void sceVu0RotMatrixY(f32 (*dst)[4], const f32 (*src)[4], f32 ry);
 void sceVu0RotMatrixZ(f32 (*dst)[4], const f32 (*src)[4], f32 rz);
+void sceVu0SubVector(f32 *dst, const f32 *a, const f32 *b);
 void sceVu0Normalize(f32 *dst, const f32 *src);
 void sceVu0OuterProduct(f32 *dst, const f32 *a, const f32 *b);
 void sceVu0DivVector(f32 *dst, const f32 *src, f32 q);
