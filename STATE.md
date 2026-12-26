@@ -1,14 +1,16 @@
 # State
 
-**Where we are: 13.13% (26 December 2026): mass work; 1,582 functions in C++.** 6,348 distinct game functions, 2,540,208 bytes
-(main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
+**Where we are: 16.77% (26 December 2026): mass work; 2,053 functions in C++.** 6,348 distinct game functions, 2,540,208 bytes
+(main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte.
+The user ended the session on 26 December 2026; no agent runs. In a new chat "continue" is enough.
 
 **Next steps**
-1. Lanes (after a break: `tools/lane.sh status`; work that is not landed stays in the lane): 1 A6 (tries to refute the helpers for number conversions, `process/leads/asm_itof.md`; **the main session decides after it**),
-   2 `cEm00` S39, 3 B6d (`cDamageUnit`, `cCollisionSolid`), 4 R9 (rooms), 5 B4c (`cEmManage`), 6 `cEm00` S38 (owner of `cEm00.h`), 7 `cEm00` S35, 8 `cSnd` with the two FAKE places of `cBgm::UpdateLevel`, 9 effects with `packet.h`,
-   10 B5 (saves), 11 B2d (`cSceAtManager`), 12 O6d (objects). Next: `cEm00` S19 and on (`process/leads/enemies.md`), S9f, O7, O8, B7 to B10, minigames, Quaternion / cSpline / IK, S1c to S14, T2.
-   At each checkpoint: `python tools/propagate.py --start` once, read its commits.
-2. Then the pilots (phase 1), then mass work.
+1. **Lane 3 holds work that is not landed: do not reset it.** `cCollisionSolidManage` (22 of 22 functions), `cCollisionSolid` (15 of 16) and the corrected leftover of `cCollisionUnit` match; the build refuses them because `config/sections.csv` has no start of
+   `.bss` for `cCollisionSolidManage`: `g_CollSolidManage` is at 0x462fc0, the counter `s_SolidNum` at 0x460d18, right behind the type information of `cCollisionSolid` (0x460d10). Find out which of them stands in the file's `.bss` and what the counter really is, enter the start, land.
+2. Hand out by the new rules (`process/playbook.md` §4): parts of 20 to 30 KB, **near-copies of finished functions first**, then the headers of the enemies and weapons, then the rest of `process/queue.md`. All other lanes are clean: `tools/lane.sh sync N`.
+3. Open decisions of the main session: `abs.s` as a helper (two places now, `process/leads/asm_abs.md`: a fresh agent tries to refute it first); `fpuFraction` (`process/leads/asm_conv_review.md`: it needs a full match in a second function, r505 or r501). `itof` was refused: one deciding function only.
+4. Small: `leftovers: 4 wrong` in the build (`cCollisionUnit`, corrected in lane 3; `cEm00`; `cEmManage`; `cOm15`, `process/leads/objects.md`); `tools/units.py` without arguments stops at rows with `names` and an empty `between` (mesh, cObjBaseArray, cOt, cParts).
+5. At each checkpoint: `python tools/propagate.py --start` once, read its commits; measure the pace (`process/playbook.md` §5).
 
 ## What is known (measured during the set-up)
 
@@ -28,8 +30,8 @@
   Globals that the game reads again after a store to a member (**decided** 25 December 2026, `docs/compiler.md`): the compiler stays unchanged, since every place has a natural form that gives the game's code. Pointers: `inline T *&X() { return g_X; }`, used as `X()->`.
   Numbers: members of one object where neighbours are used together, else an inline function that returns a reference. The changed copy would explain the same with plain variables; nothing in the game separates the two.
 
-- The game uses the C++ library of GCC 2.95 (`std::string`, `std::vector`: sound test menu, 41 rooms); no compiler package has its headers. They are in the public GCC 2.95.3 release (ftp.gnu.org); the download waits for the user's yes.
-  If allowed: out of git like the compilers, fetched by `tools/get_compilers.sh`.
+- The game uses the C++ library of GCC 2.95 (`std::string`, `std::vector`: sound test menu, 41 rooms); no compiler package has its headers. They are in the public GCC 2.95.3 release (ftp.gnu.org). The user was asked for the download and has not said yes:
+  do not download it and do not ask again unless they bring it up.
 
 ## Decisions
 
@@ -44,7 +46,7 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed, on the strict terms of `CLAUDE.md` §4; not in use |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h`, `operator-` of `include/vec.h`, `fpuSqrt` of `include/fpu.h` (reviews: `process/leads/asm_vec_review.md`, `asm_rare_review.md`, `asm_sqrt_review.md`). Not allowed: the inline product of two matrices, the cut number (`asm_trunc.md`) |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h`, `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi` and `fpuTruncate` of `include/fpu.h` (reviews: `process/leads/asm_vec_review.md`, `asm_rare_review.md`, `asm_sqrt_review.md`, `asm_conv_review.md`). Not allowed: the inline product of two matrices, `itof`, `fpuFraction`, `abs.s` |
 
 ## Progress log (one line per checkpoint)
 
@@ -54,3 +56,4 @@
 - 2026-12-25: 7.6%, 961 functions; `bool` has one byte (`-fbyte-bool`, unchanged compiler, 576 places explained); `a - b` of `cVec` in its real form; near-copies tool only at checkpoints.
 - 2026-12-25: 9.45%, 1,192 functions; number added to a vector, product of two vectors and copy of a matrix decided after a review; enemy manager half done.
 - 2026-12-25: 12.28%, 1,488 functions; `-fno-static-dtors` found (main without its sound code); header for drawing packets; `cObj`, `cEvent`, `cEmWrap` complete; the frame of `cEm00` begun.
+- 2026-12-26: 16.77%, 2,053 functions; `ftoi` and `fpuTruncate` decided after a review; `cDamageUnit`, `cSceAtManager`, `cSaveManager`, `cEm00` begun or nearly whole; pace measured: agents were stopped too early and the parts were too small, both changed.
