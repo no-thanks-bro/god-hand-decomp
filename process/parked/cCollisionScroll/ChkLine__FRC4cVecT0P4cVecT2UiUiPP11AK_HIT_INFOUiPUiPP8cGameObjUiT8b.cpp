@@ -1,5 +1,7 @@
 /* 85.89%, ours 239, original 241.
-   Next: the loop: the game ends it with two likely branches; other forms of the last tests. */
+   Stuck: `step > 1.0f`: the game loads 1.0f behind the division and keeps bc1f and b; ours loads it in front, bc1tl. So a border of blocks stands between the
+   division and the test. An empty do { } while (0) there gives 87.97%; other orders and forms of the tests give nothing.
+   Next: a function or macro for the limits that takes the place of the empty loop; then s1 / s2 for from and dir. */
 int ChkLine(const cVec &from, const cVec &to, cVec *pHit, cVec *pNormal, u32 mask, u32 noMask, AK_HIT_INFO **ppInfo, u32 infoMax, u32 *pInfoNum,
             cGameObj **ppObj, u32 objMax, u32 *pObjNum, bool isFirst) {
     if (isFirst) {

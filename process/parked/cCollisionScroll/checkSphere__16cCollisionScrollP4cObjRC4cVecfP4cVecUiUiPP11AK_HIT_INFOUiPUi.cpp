@@ -1,5 +1,8 @@
 /* 97.10%, ours 241, original 241.
-   Next: only the three spilled values (from, to, the loop) lie in another order on the stack. */
+   Stuck: only the stack places of three addresses that gcse keeps (&m_HitPos, &m_SpherePos, x + 1). They are numbered by their place in its table, whose size is
+   (instructions / 2) | 1 = 109 here. The game's order comes out with 111: the source has one to four instructions more in front of gcse that vanish later.
+   `return m_IsHit ? 1 : 0;` gives the right order, but one sltu too many (99.59%). Excluded: bool as the return type, forms of the color, of the end, of `no`.
+   Next: `gcse.py --variants` with small forms that add instructions. */
 int cCollisionScroll::checkSphere(cObj *pObj, const cVec &pos, f32 radius, cVec *pHit, u32 mask, u32 noMask, AK_HIT_INFO **ppInfo, u32 infoMax, u32 *pInfoNum) {
     if (!m_pData) {
         return 0;

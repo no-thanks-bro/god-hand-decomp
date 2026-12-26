@@ -53,7 +53,23 @@ inline void calcNormal(cVec &normal, const cVec &a, const cVec &b, const cVec &c
     sceVu0Normalize(normal, normal);
 }
 
-INCLUDE_ASM(__21cCollisionScrollBoardP4cObjPC7cMatrixRC4cVecT3ffRC11AK_HIT_INFO);
+cCollisionScrollBoard::cCollisionScrollBoard(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, f32 width, f32 height, const AK_HIT_INFO &attr) {
+    m_pMtx = mtx;
+    m_Type = TYPE_BOARD;
+    m_pObj = obj;
+    m_ObjPos = *obj->m_pPos;
+    m_Offset = ofs;
+    m_ObjRot = obj->m_Rot;
+    m_Rot = rot;
+    m_Width = getAbs(width);
+    m_Height = getAbs(height);
+    m_Attr = attr;
+    m_Attr.field_0x8 = 0xFFFF;
+    m_Attr.field_0xb = 0;
+    m_Attr.field_0xa = 0;
+    bitOn(m_Flag, FLAG_ACTIVE);
+    bitOn(m_Flag, FLAG_MTX);
+}
 
 cCollisionScrollBoard::~cCollisionScrollBoard() {
 }
@@ -98,9 +114,198 @@ void cCollisionScrollBoard::update() {
     }
 }
 
-INCLUDE_ASM(draw__21cCollisionScrollBoardii);
+void cCollisionScrollBoard::draw(int mode, int style) {
+    cVec line[5];
+    line[0] = m_Corner[0];
+    line[1] = m_Corner[1];
+    line[2] = m_Corner[2];
+    line[3] = m_Corner[3];
+    line[4] = m_Corner[0];
+    cVec face[4];
+    face[0] = m_Corner[0];
+    face[1] = m_Corner[3];
+    face[2] = m_Corner[1];
+    face[3] = m_Corner[2];
+    switch (mode) {
+    case DRAW_KIND:
+        if (m_Attr.m_Kind & AK_HIT_INFO::KIND_WALL) {
+            if (style == DRAW_LINE) {
+                Draw_Line2(line, 5, 0x80FF0000, true);
+            } else if (style == DRAW_FILL) {
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+                drawFace(face, true, 0x20FF0000);
+            }
+        } else if (m_Attr.m_Kind & AK_HIT_INFO::KIND_FLOOR) {
+            if (style == DRAW_LINE) {
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+            } else if (style == DRAW_FILL) {
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+                drawFace(face, true, 0x20FFFFFF);
+            }
+        } else if (m_Attr.m_Kind & AK_HIT_INFO::KIND_CEILING) {
+            if (style == DRAW_LINE) {
+                Draw_Line2(line, 5, 0x8000FFFF, true);
+            } else if (style == DRAW_FILL) {
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+                drawFace(face, true, 0x2000FFFF);
+            }
+        } else {
+            if (style == DRAW_LINE) {
+                Draw_Line2(line, 5, 0x80808080, true);
+            } else if (style == DRAW_FILL) {
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+                drawFace(face, true, 0x80808080);
+            }
+        }
+        break;
+    case DRAW_MATERIAL:
+        if (style == DRAW_LINE) {
+            u32 color;
+            switch (m_Attr.m_Material) {
+            case AK_HIT_INFO::MATERIAL_SAND:
+                color = 0x8000FFFF;
+                break;
+            case AK_HIT_INFO::MATERIAL_WOOD:
+                color = 0x80FF0000;
+                break;
+            case AK_HIT_INFO::MATERIAL_IRON:
+                color = 0x80808080;
+                break;
+            case AK_HIT_INFO::MATERIAL_STONE_TILE:
+                color = 0x8000FF00;
+                break;
+            case AK_HIT_INFO::MATERIAL_ROCK:
+                color = 0x80FFFFFF;
+                break;
+            case AK_HIT_INFO::MATERIAL_NONE:
+                color = 0x800000FF;
+                break;
+            case AK_HIT_INFO::MATERIAL_CARPET:
+                color = 0x800000FF;
+                break;
+            case AK_HIT_INFO::MATERIAL_WATER:
+                color = 0x800000FF;
+                break;
+            case AK_HIT_INFO::MATERIAL_PLANT:
+                color = 0x800000FF;
+                break;
+            case AK_HIT_INFO::MATERIAL_DESERT:
+                color = 0x800000FF;
+                break;
+            default:
+                color = 0x800000FF;
+                break;
+            }
+            Draw_Line2(line, 5, color, true);
+        } else if (style == DRAW_FILL) {
+            u32 color;
+            switch (m_Attr.m_Material) {
+            case AK_HIT_INFO::MATERIAL_SAND:
+                color = 0x2000FFFF;
+                break;
+            case AK_HIT_INFO::MATERIAL_WOOD:
+                color = 0x20FF0000;
+                break;
+            case AK_HIT_INFO::MATERIAL_IRON:
+                color = 0x20808080;
+                break;
+            case AK_HIT_INFO::MATERIAL_STONE_TILE:
+                color = 0x2000FF00;
+                break;
+            case AK_HIT_INFO::MATERIAL_ROCK:
+                color = 0x20FFFFFF;
+                break;
+            case AK_HIT_INFO::MATERIAL_NONE:
+                color = 0x200000FF;
+                break;
+            case AK_HIT_INFO::MATERIAL_CARPET:
+                color = 0x200000FF;
+                break;
+            case AK_HIT_INFO::MATERIAL_WATER:
+                color = 0x200000FF;
+                break;
+            case AK_HIT_INFO::MATERIAL_PLANT:
+                color = 0x200000FF;
+                break;
+            case AK_HIT_INFO::MATERIAL_DESERT:
+                color = 0x200000FF;
+                break;
+            default:
+                color = 0x200000FF;
+                break;
+            }
+            Draw_Line2(line, 5, 0x80FFFFFF, true);
+            drawFace(face, true, color);
+        }
+        break;
+    case DRAW_FLAG_0 ... DRAW_FLAG_MAX: {
+        int no = mode - DRAW_FLAG_0;
+        u32 bit[32] = {
+            0x00000001, 0x00000002, 0x00000004, 0x00000008, 0x00000010, 0x00000020, 0x00000040, 0x00000080,
+            0x00000100, 0x00000200, 0x00000400, 0x00000800, 0x00001000, 0x00002000, 0x00004000, 0x00008000,
+            0x00010000, 0x00020000, 0x00040000, 0x00080000, 0x00100000, 0x00200000, 0x00400000, 0x00800000,
+            0x01000000, 0x02000000, 0x04000000, 0x08000000, 0x10000000, 0x20000000, 0x40000000, 0x80000000
+        };
+        if (m_Attr.m_Flag & bit[no]) {
+            if (style == DRAW_LINE) {
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+            } else if (style == DRAW_FILL) {
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+                drawFace(face, true, 0x20FFFFFF);
+            }
+        } else {
+            if (style == DRAW_LINE) {
+                Draw_Line2(line, 5, 0x800000FF, true);
+            } else if (style == DRAW_FILL) {
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+                drawFace(face, true, 0x200000FF);
+            }
+        }
+        break;
+    }
+    }
+}
 
-INCLUDE_ASM(__19cCollisionScrollBoxP4cObjPC7cMatrixRC4cVecN23RC11AK_HIT_INFON56);
+cCollisionScrollBox::cCollisionScrollBox(cObj *obj, const cMatrix *mtx, const cVec &ofs, const cVec &rot, const cVec &size, const AK_HIT_INFO &attr0,
+                                         const AK_HIT_INFO &attr1, const AK_HIT_INFO &attr2, const AK_HIT_INFO &attr3, const AK_HIT_INFO &attr4,
+                                         const AK_HIT_INFO &attr5) {
+    m_pMtx = mtx;
+    m_Type = TYPE_BOX;
+    m_pObj = obj;
+    m_ObjPos = *obj->m_pPos;
+    m_Offset = ofs;
+    m_ObjRot = obj->m_Rot;
+    m_Rot = rot;
+    m_Size.x = getAbs(size.x);
+    m_Size.y = getAbs(size.y);
+    m_Size.z = getAbs(size.z);
+    m_Attr[0] = attr0;
+    m_Attr[0].field_0x8 = 0xFFFF;
+    m_Attr[0].field_0xb = 0;
+    m_Attr[0].field_0xa = 0;
+    m_Attr[1] = attr1;
+    m_Attr[1].field_0x8 = 0xFFFF;
+    m_Attr[1].field_0xb = 0;
+    m_Attr[1].field_0xa = 0;
+    m_Attr[2] = attr2;
+    m_Attr[2].field_0x8 = 0xFFFF;
+    m_Attr[2].field_0xb = 0;
+    m_Attr[2].field_0xa = 0;
+    m_Attr[3] = attr3;
+    m_Attr[3].field_0x8 = 0xFFFF;
+    m_Attr[3].field_0xb = 0;
+    m_Attr[3].field_0xa = 0;
+    m_Attr[4] = attr4;
+    m_Attr[4].field_0x8 = 0xFFFF;
+    m_Attr[4].field_0xb = 0;
+    m_Attr[4].field_0xa = 0;
+    m_Attr[5] = attr5;
+    m_Attr[5].field_0x8 = 0xFFFF;
+    m_Attr[5].field_0xb = 0;
+    m_Attr[5].field_0xa = 0;
+    bitOn(m_Flag, FLAG_ACTIVE);
+    bitOn(m_Flag, FLAG_MTX);
+}
 
 cCollisionScrollBox::~cCollisionScrollBox() {
 }
@@ -145,7 +350,159 @@ void cCollisionScrollBox::update() {
     }
 }
 
-INCLUDE_ASM(draw__19cCollisionScrollBoxii);
+void cCollisionScrollBox::draw(int mode, int style) {
+    for (u32 i = 0; i < FACE_NUM; i++) {
+        cVec line[5];
+        line[0] = m_Corner[s_BoxFace[i][0]];
+        line[1] = m_Corner[s_BoxFace[i][1]];
+        line[2] = m_Corner[s_BoxFace[i][2]];
+        line[3] = m_Corner[s_BoxFace[i][3]];
+        line[4] = m_Corner[s_BoxFace[i][0]];
+        cVec face[4];
+        face[0] = m_Corner[s_BoxFace[i][0]];
+        face[1] = m_Corner[s_BoxFace[i][3]];
+        face[2] = m_Corner[s_BoxFace[i][1]];
+        face[3] = m_Corner[s_BoxFace[i][2]];
+        switch (mode) {
+        case DRAW_KIND:
+            if (m_Attr[i].m_Kind & AK_HIT_INFO::KIND_WALL) {
+                if (style == DRAW_LINE) {
+                    Draw_Line2(line, 5, 0x80FF0000, true);
+                } else if (style == DRAW_FILL) {
+                    Draw_Line2(line, 5, 0x80FFFFFF, true);
+                    drawFace(face, true, 0x20FF0000);
+                }
+            } else if (m_Attr[i].m_Kind & AK_HIT_INFO::KIND_FLOOR) {
+                if (style == DRAW_LINE) {
+                    Draw_Line2(line, 5, 0x80FFFFFF, true);
+                } else if (style == DRAW_FILL) {
+                    Draw_Line2(line, 5, 0x80FFFFFF, true);
+                    drawFace(face, true, 0x20FFFFFF);
+                }
+            } else if (m_Attr[i].m_Kind & AK_HIT_INFO::KIND_CEILING) {
+                if (style == DRAW_LINE) {
+                    Draw_Line2(line, 5, 0x8000FFFF, true);
+                } else if (style == DRAW_FILL) {
+                    Draw_Line2(line, 5, 0x80FFFFFF, true);
+                    drawFace(face, true, 0x2000FFFF);
+                }
+            } else {
+                if (style == DRAW_LINE) {
+                    Draw_Line2(line, 5, 0x80808080, true);
+                } else if (style == DRAW_FILL) {
+                    Draw_Line2(line, 5, 0x80FFFFFF, true);
+                    drawFace(face, true, 0x80808080);
+                }
+            }
+            break;
+        case DRAW_MATERIAL:
+            if (style == DRAW_LINE) {
+                u32 color;
+                switch (m_Attr[i].m_Material) {
+                case AK_HIT_INFO::MATERIAL_SAND:
+                    color = 0x8000FFFF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_WOOD:
+                    color = 0x80FF0000;
+                    break;
+                case AK_HIT_INFO::MATERIAL_IRON:
+                    color = 0x80808080;
+                    break;
+                case AK_HIT_INFO::MATERIAL_STONE_TILE:
+                    color = 0x8000FF00;
+                    break;
+                case AK_HIT_INFO::MATERIAL_ROCK:
+                    color = 0x80FFFFFF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_NONE:
+                    color = 0x800000FF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_CARPET:
+                    color = 0x800000FF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_WATER:
+                    color = 0x800000FF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_PLANT:
+                    color = 0x800000FF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_DESERT:
+                    color = 0x800000FF;
+                    break;
+                default:
+                    color = 0x800000FF;
+                    break;
+                }
+                Draw_Line2(line, 5, color, true);
+            } else if (style == DRAW_FILL) {
+                u32 color;
+                switch (m_Attr[i].m_Material) {
+                case AK_HIT_INFO::MATERIAL_SAND:
+                    color = 0x2000FFFF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_WOOD:
+                    color = 0x20FF0000;
+                    break;
+                case AK_HIT_INFO::MATERIAL_IRON:
+                    color = 0x20808080;
+                    break;
+                case AK_HIT_INFO::MATERIAL_STONE_TILE:
+                    color = 0x2000FF00;
+                    break;
+                case AK_HIT_INFO::MATERIAL_ROCK:
+                    color = 0x20FFFFFF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_NONE:
+                    color = 0x200000FF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_CARPET:
+                    color = 0x200000FF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_WATER:
+                    color = 0x200000FF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_PLANT:
+                    color = 0x200000FF;
+                    break;
+                case AK_HIT_INFO::MATERIAL_DESERT:
+                    color = 0x200000FF;
+                    break;
+                default:
+                    color = 0x200000FF;
+                    break;
+                }
+                Draw_Line2(line, 5, 0x80FFFFFF, true);
+                drawFace(face, true, color);
+            }
+            break;
+        case DRAW_FLAG_0 ... DRAW_FLAG_MAX: {
+            int no = mode - DRAW_FLAG_0;
+            u32 bit[32] = {
+                0x00000001, 0x00000002, 0x00000004, 0x00000008, 0x00000010, 0x00000020, 0x00000040, 0x00000080,
+                0x00000100, 0x00000200, 0x00000400, 0x00000800, 0x00001000, 0x00002000, 0x00004000, 0x00008000,
+                0x00010000, 0x00020000, 0x00040000, 0x00080000, 0x00100000, 0x00200000, 0x00400000, 0x00800000,
+                0x01000000, 0x02000000, 0x04000000, 0x08000000, 0x10000000, 0x20000000, 0x40000000, 0x80000000
+            };
+            if (m_Attr[i].m_Flag & bit[no]) {
+                if (style == DRAW_LINE) {
+                    Draw_Line2(line, 5, 0x80FFFFFF, true);
+                } else if (style == DRAW_FILL) {
+                    Draw_Line2(line, 5, 0x80FFFFFF, true);
+                    drawFace(face, true, 0x20FFFFFF);
+                }
+            } else {
+                if (style == DRAW_LINE) {
+                    Draw_Line2(line, 5, 0x800000FF, true);
+                } else if (style == DRAW_FILL) {
+                    Draw_Line2(line, 5, 0x80FFFFFF, true);
+                    drawFace(face, true, 0x200000FF);
+                }
+            }
+            break;
+        }
+        }
+    }
+}
 
 cCollisionScroll::cCollisionScroll() {
     m_pData = 0;
@@ -317,7 +674,72 @@ void cCollisionScroll::releaseAll() {
     }
 }
 
-INCLUDE_ASM(checkLine__16cCollisionScrollRC4cVecT1P4cVecT3UiUiPP11AK_HIT_INFOUiPUiPP8cGameObjUiT9b);
+int cCollisionScroll::checkLine(const cVec &from, const cVec &to, cVec *pHit, cVec *pNormal, u32 mask, u32 noMask, AK_HIT_INFO **ppInfo, u32 infoMax, u32 *pInfoNum,
+                                cGameObj **ppObj, u32 objMax, u32 *pObjNum, bool isFirst) {
+    if (!m_pData) {
+        return 0;
+    }
+    m_AllFrom = m_From = from;
+    m_AllTo = m_To = to;
+    m_Dir = (m_AllTo - m_AllFrom).normalize();
+    m_Mask = mask;
+    m_DistMin = m_Dist = getDistSq(from, to);
+    m_ppInfo = ppInfo;
+    m_InfoMax = infoMax;
+    m_IsFirst = isFirst;
+    m_NoMask = noMask;
+    m_InfoNum = 0;
+    m_IsHit = false;
+    if (!setCheckArea(m_AllFrom, m_AllTo)) {
+        return 0;
+    }
+    clearChecked(m_StartX, m_EndX, m_StartY, m_EndY, m_StartZ, m_EndZ, m_Mask);
+    u32 no[3]; /* the last one is not used */
+    for (u32 x = m_StartX; x <= m_EndX; x++) {
+        no[0] = x * m_CellNumY * m_CellNumZ;
+        for (u32 y = m_StartY; y <= m_EndY; y++) {
+            no[1] = y * m_CellNumZ;
+            for (u32 z = m_StartZ; z <= m_EndZ; z++) {
+                const AKG_CELL *pCell = &m_pCell[no[0] + no[1] + z];
+                if (pCell->m_ListNo == AKG_CELL::EMPTY) {
+                    continue;
+                }
+                const u16 *pList = &m_pFaceList[pCell->m_ListNo];
+                if (m_Mask & AK_HIT_INFO::KIND_WALL) {
+                    const u16 *pNo = pList;
+                    for (u32 n = pCell->m_WallNum; n--;) {
+                        checkLineFace(*pNo++);
+                    }
+                }
+                if (m_Mask & AK_HIT_INFO::KIND_FLOOR) {
+                    const u16 *pNo = pList + pCell->m_WallNum;
+                    for (u32 n = pCell->m_FloorNum; n--;) {
+                        checkLineFace(*pNo++);
+                    }
+                }
+                if (m_Mask & AK_HIT_INFO::KIND_CEILING) {
+                    const u16 *pNo = pList + pCell->m_WallNum + pCell->m_FloorNum;
+                    for (u32 n = pCell->m_CeilingNum; n--;) {
+                        checkLineFace(*pNo++);
+                    }
+                }
+            }
+        }
+    }
+    checkLineSolid(ppObj, objMax, pObjNum);
+    if (m_IsHit) {
+        if (pHit) {
+            *pHit = m_HitPos;
+        }
+        if (pNormal) {
+            *pNormal = m_HitNormal.normalize();
+        }
+        if (pInfoNum) {
+            *pInfoNum = m_InfoNum;
+        }
+    }
+    return m_IsHit;
+}
 
 bool cCollisionScroll::setCheckArea(const cVec &from, const cVec &to) {
     m_CheckMin = from;
@@ -411,7 +833,46 @@ INCLUDE_ASM(checkSphere__16cCollisionScrollP4cObjRC4cVecfP4cVecUiUiPP11AK_HIT_IN
 
 INCLUDE_ASM(draw__16cCollisionScrollRC4cVec);
 
-INCLUDE_ASM(ChkCollScrGround__FR8cGameObjfP4cVecT2PP11AK_HIT_INFO);
+int ChkCollScrGround(cGameObj &obj, f32 height, cVec *pHit, cVec *pNormal, AK_HIT_INFO **ppInfo) {
+    cVec from;
+    cVec to;
+    cVec dir;
+    dir = *obj.m_pPos - obj.m_PosOld;
+    dir.y = 0.0f;
+    f32 length = sqrtf(dir.magnitudeSq());
+    dir = dir.normalize();
+    if (length >= 1.5f) {
+        /* in steps, so that it keeps to the ground on its way */
+        f32 y = obj.m_PosOld.y + 1.0f;
+        f32 dist = 1.5f;
+        do {
+            from = obj.m_PosOld + dir * dist;
+            from.y = y;
+            to = from;
+            to.y -= height;
+            cVec hit;
+            if (g_CollScr.checkLine(from, to, &hit, 0, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, 0, 0, 0, 0, 0, 0, true)) {
+                y = hit.y + 1.0f;
+            }
+            dist += 1.5f;
+        } while (!(dist >= length));
+        from = to = *obj.m_pPos;
+        from.y = y;
+        to.y -= height;
+    } else {
+        from = to = *obj.m_pPos;
+        from.y += 1.0f;
+        to.y -= height;
+    }
+    u32 max = 0;
+    if (ppInfo) {
+        max = 1;
+    }
+    if (ChkLine(from, to, pHit, pNormal, AK_HIT_INFO::KIND_FLOOR, AK_HIT_INFO::FLAG_WATER, ppInfo, max, 0, 0, 0, 0, true)) {
+        return 1;
+    }
+    return 0;
+}
 
 int ChkCollScrWall(cGameObj &obj, f32 radius, cVec *pHit, u32 noMask, AK_HIT_INFO **ppInfo, u32 infoMax, u32 *pInfoNum) {
     if (bitTest(obj.m_GameObjFlag, cGameObj::GAMEOBJ_NO_SCR_COLL)) {
@@ -447,18 +908,35 @@ int ChkCollScrWall(cGameObj &obj, f32 radius, cVec *pHit, u32 noMask, AK_HIT_INF
 }
 
 /* the eight characters as one number */
-inline u64 getName(const s8 *p) {
-    u64 name = 0;
+inline u64 getName(const s8 *name) {
+    u64 value = 0;
     for (int i = 0; i < 8; i++) {
-        if (!*p) {
+        if (!name[i]) {
             break;
         }
-        name |= (u64)*p++ << (i * 8);
+        value |= (u64)name[i] << (i * 8);
     }
-    return name;
+    return value;
 }
 
-INCLUDE_ASM(SetCollEnable__16cCollisionScrollUlb);
+void cCollisionScroll::SetCollEnable(u64 name, bool enable) {
+    if (!m_pData) {
+        return;
+    }
+    for (u32 i = 0; i < m_pData->m_GroupNum; i++) {
+        if (name == getName(m_pGroup[i].m_Name)) {
+            u32 no = m_pGroup[i].m_FaceNo;
+            for (u32 n = m_pGroup[i].m_FaceNum; n--; no++) {
+                if (enable) {
+                    m_pFace[no].m_Flag &= ~(u32)AKG_FACE::FLAG_OFF;
+                } else {
+                    m_pFace[no].m_Flag |= AKG_FACE::FLAG_OFF;
+                }
+            }
+            return;
+        }
+    }
+}
 
 void cCollisionScroll::SetCollEnable(const char *name, bool enable) {
     SetCollEnable(getName((const s8 *)name), enable);

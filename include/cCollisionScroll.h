@@ -81,7 +81,8 @@ public:
         m_pMtx = 0;
         m_pObj = 0;
         m_pNext = 0;
-        clearTouch();
+        m_TouchNum = 0;
+        memset(m_pTouchObj, 0, sizeof(m_pTouchObj));
     }
     virtual ~cCollisionScrollSolid() {}
     virtual void draw(int mode, int style) = 0; /* eDrawMode, eDrawStyle */

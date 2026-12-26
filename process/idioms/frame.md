@@ -33,3 +33,5 @@ place = (13258 + register number + constant) mod size, size = (instructions in f
 - A big function has some variables on the stack that the game has in registers -> the order of the declarations with their first values decides (life length).
 - The packet pointer lies on two stack places and ours exchanges them -> the first asm helper that is called inside another inline function gets a place of its own,
   later ones share one: packets.md.
+- Addresses kept over a loop lie on the stack or in `$s7` / `$fp` in a rotated order (the last one first) -> `gcse` numbers them by hash modulo (instructions / 2) | 1: calculate the size that gives the
+  game's order, then look for that many more instructions that vanish later, such as a body of its own for each equal `case` of a `switch` (+3 each).
