@@ -50,7 +50,7 @@ public:
     /* each begins the state R1_move_.. of its number. step: with which of its motions it begins */
     void setMove_02();
     void setMove_04();
-    void setMove_05(int type);
+    void setMove_05(u32 type);
     void setMove_06(u32 step);
     void setMove_07(u32 step);
     void setMove_08(u32 step);

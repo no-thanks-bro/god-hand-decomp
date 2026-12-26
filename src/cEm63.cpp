@@ -16,7 +16,7 @@
 #include "stageData.h"
 #include "include_asm.h"
 
-static void (cEm63::*R0_func[])() = {
+static void (cEm63::*R0_tbl[])() = {
     &cEm63::R0_move,
     &cEm63::R0_damage,
     &cEm63::R0_die
@@ -96,25 +96,213 @@ void cEm63::R0_move() {
 
 INCLUDE_ASM(R1_move_00__5cEm63);
 
-INCLUDE_ASM(R1_move_01__5cEm63);
+void cEm63::R1_move_01() {
+    m_Flag |= FLAG_SHOOT | FLAG_TURN;
+    switch (m_Rno2) {
+    case 0:
+        m_Rno3 = irand() & 1;
+        if (m_Rno3) {
+            SetMotion(this, m_pData[6] + (u32)m_pData, m_pData[7] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)30, 0, eEspEraseMode_2, m_pWeapon);
+        } else {
+            SetMotion(this, m_pData[8] + (u32)m_pData, m_pData[9] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)31, 0, eEspEraseMode_2, m_pWeapon);
+        }
+        m_WorkI[0] = 1;
+        m_WorkTime[0] = 0.0f;
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+    if (field_0x3ac & 1) {
+        if (m_Rno3) {
+            m_WorkTime[0] -= m_MotionSpeed;
+            if (m_WorkTime[0] <= 0.0f) {
+                m_WorkTime[0] = 6.0f;
+                shoot(m_Rno3, 0);
+            }
+        } else {
+            if (m_WorkI[0]) {
+                m_WorkI[0] = 0;
+                shoot(m_Rno3, 0);
+            }
+        }
+    } else {
+        m_WorkI[0] = 1;
+    }
+}
 
 INCLUDE_ASM(R1_move_02__5cEm63);
 
-INCLUDE_ASM(R1_move_03__5cEm63);
+void cEm63::R1_move_03() {
+    switch (m_Rno2) {
+    case 0:
+        SetMotion(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)28, 0, eEspEraseMode_2, m_pWeapon);
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_04__5cEm63);
+void cEm63::R1_move_04() {
+    switch (m_Rno2) {
+    case 0:
+        Snd.SeCall(SE_BLK_EM, 0, *this, 0, 0, 0, 0);
+        SetMotion(this, m_pData[12] + (u32)m_pData, m_pData[13] + (u32)m_pData, 5, 0.0f, 0, 0);
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_05__5cEm63);
+void cEm63::R1_move_05() {
+    switch (m_Rno2) {
+    case 0:
+        Snd.SeCall(SE_BLK_EM, 12, *this, 0, 0, 0, 0);
+        if (m_Rno3) {
+            SetMotion(this, m_pData[16] + (u32)m_pData, m_pData[17] + (u32)m_pData, 0, 0.0f, 0, 0);
+        } else {
+            SetMotion(this, m_pData[14] + (u32)m_pData, m_pData[15] + (u32)m_pData, 0, 0.0f, 0, 0);
+        }
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_06__5cEm63);
+void cEm63::R1_move_06() {
+    switch (m_Rno2) {
+    case 0:
+        Snd.SeCall(SE_BLK_EM, 12, *this, 0, 0, 0, 0);
+        if (m_Rno3) {
+            SetMotion(this, m_pData[24] + (u32)m_pData, m_pData[25] + (u32)m_pData, 0, 0.0f, 0, 0);
+        } else {
+            SetMotion(this, m_pData[18] + (u32)m_pData, m_pData[19] + (u32)m_pData, 0, 0.0f, 0, 0);
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        if (m_Rno3) {
+            SetMotion(this, m_pData[26] + (u32)m_pData, m_pData[27] + (u32)m_pData, 3, 0.0f, 0, 0);
+        } else {
+            SetMotion(this, m_pData[20] + (u32)m_pData, m_pData[21] + (u32)m_pData, 3, 0.0f, 0, 0);
+        }
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        break;
+    case 4:
+        if (m_Rno3) {
+            SetMotion(this, m_pData[28] + (u32)m_pData, m_pData[29] + (u32)m_pData, 3, 0.0f, 0, 0);
+        } else {
+            SetMotion(this, m_pData[22] + (u32)m_pData, m_pData[23] + (u32)m_pData, 3, 0.0f, 0, 0);
+        }
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_07__5cEm63);
+void cEm63::R1_move_07() {
+    switch (m_Rno2) {
+    case 0:
+        SetMotion(this, m_pData[36] + (u32)m_pData, m_pData[37] + (u32)m_pData, 5, 0.0f, 0, 0);
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        SetMotion(this, m_pData[38] + (u32)m_pData, m_pData[39] + (u32)m_pData, 5, 0.0f, 0, 0);
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        break;
+    case 4:
+        SetMotion(this, m_pData[40] + (u32)m_pData, m_pData[41] + (u32)m_pData, 5, 0.0f, 0, 0);
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM(R1_move_08__5cEm63);
 
-INCLUDE_ASM(R1_move_09__5cEm63);
+void cEm63::R1_move_09() {
+    switch (m_Rno2) {
+    case 0:
+        switch (m_Rno3) {
+        case 0:
+        default:
+            SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 0, 0.0f, 0, 0);
+            break;
+        case 1:
+            SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 0, 0.0f, 0, 0);
+            break;
+        case 2:
+            SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 0, 0.0f, 0, 0);
+            break;
+        }
+        m_TurnAng = 0.0f;
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_10__5cEm63);
+void cEm63::R1_move_10() {
+    switch (m_Rno2) {
+    case 0:
+        if (m_Rno3) {
+            SetMotion(this, m_pData[44] + (u32)m_pData, m_pData[45] + (u32)m_pData, 3, 0.0f, 0, 0);
+        } else {
+            SetMotion(this, m_pData[46] + (u32)m_pData, m_pData[47] + (u32)m_pData, 3, 0.0f, 0, 0);
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    }
+}
 
 void cEm63::R0_damage() {
 }
@@ -208,9 +396,41 @@ void cEm63::setMove_04() {
     setRno(0, 4, 0, 0);
 }
 
-INCLUDE_ASM(setMove_05__5cEm63Ui);
+void cEm63::setMove_05(u32 type) {
+    switch (type) {
+    case 0:
+    default:
+        setRno(0, 5, 0, 0);
+        break;
+    case 1:
+        setRno(0, 5, 0, 1);
+        break;
+    }
+}
 
-INCLUDE_ASM(setMove_06__5cEm63Ui);
+void cEm63::setMove_06(u32 step) {
+    switch (step) {
+    case 0:
+    default:
+        setRno(0, 6, 0, 0);
+        break;
+    case 1:
+        setRno(0, 6, 2, 0);
+        break;
+    case 2:
+        setRno(0, 6, 4, 0);
+        break;
+    case 3:
+        setRno(0, 6, 0, 1);
+        break;
+    case 4:
+        setRno(0, 6, 2, 1);
+        break;
+    case 5:
+        setRno(0, 6, 4, 1);
+        break;
+    }
+}
 
 void cEm63::setMove_07(u32 step) {
     switch (step) {
@@ -261,5 +481,9 @@ u32 cEm63::isShoot() {
     return m_Flag & FLAG_SHOOT;
 }
 
-INCLUDE_ASM(setShootWait__5cEm63f);
+void cEm63::setShootWait(f32 time) {
+    if (m_ShootWait < time) {
+        m_ShootWait = time;
+    }
+}
 
