@@ -14,7 +14,7 @@ void cScenario::move() {
         return;
     }
     if (!bitTest(m_Task.m_StopFlag, STOP_PLAYER_DEAD)) {
-        func_002C14F8(&g_SceAt);
+        g_SceAt.move();
         if (m_pRoom->pMoveFunc) {
             m_pRoom->pMoveFunc();
         }

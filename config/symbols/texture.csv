@@ -4,3 +4,4 @@ main,0x150710,VecSet__FR4cVecfff,ours
 main,0x150738,VecAdd__FR4cVecRC4cVecT1,ours
 main,0x150778,VecSub__FR4cVecRC4cVecT1,ours
 main,0x1507b8,VecMul__FR4cVecRC4cVecT1,ours
+main,0x1508d8,MtxMulVec__FR4cVecRC7cMatrixRC4cVec,ours

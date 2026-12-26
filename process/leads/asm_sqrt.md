@@ -67,7 +67,7 @@ So in the game a local or an inline function stands between the root and a call:
 - `cOmThrow`: func_001C8930, func_001C86E8, func_001C8288
 - `cOmWeapon`: func_001CA238, func_001CCDE0, func_001CE870 (3), func_001CD1A0 (and 1 with the test), func_001CE068 (2), func_001CD9C0 (2), func_001CBA28
 - `cPlCamera`: func_0013AD90, func_00139FF8 (2)
-- `cSceAtManager`: func_002C0CB0, func_002C0C28
+- `cSceAtManager`: cSceHitArea::hitCheckSphere, cSceHitArea::hitCheckCircle
 - `cSnd_2`: func_002D22F0
 - `cSubScr`: drawCircleLine__FPC4cVecT0fUi (2)
 - `esp02`: func_002E2E00 (and 1 with the test)

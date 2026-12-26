@@ -26,6 +26,8 @@ void MtxMulRotVec(cMatrix &dst, const cMatrix &src, const cVec &rot, u8 order);
 void MtxMulRotQuaternion(cMatrix &dst, const cMatrix &src, const Quaternion &rot);
 void MtxMulScaleVec(cMatrix &dst, const cMatrix &src, const cVec &scale);
 
+void MtxMulVec(cVec &dst, const cMatrix &mtx, const cVec &src); /* GUESS: the name */
+
 void MtxSetTrans(cMatrix &mtx, const cVec &trans);
 void MtxGetTrans(cVec &trans, const cMatrix &mtx);
 void MtxGetRotVec(cVec &rot, const cMatrix &mtx, u8 order); /* GUESS: the name; the three angles of a matrix */

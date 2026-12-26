@@ -38,8 +38,6 @@ extern "C" void func_001FFEB8(cDoor *, u16, const cVec &, f32, u8, u32, u8);
 extern "C" void func_002BFC80(cSaveManager *);
 extern "C" void func_002C0038(cSaveManager *);
 extern "C" void func_002C02E8(cSaveManager *);
-extern "C" void func_002C14F8(cSceAtManager *);
-extern "C" void func_002C1540(cSceAtManager *);
 extern "C" void func_002D9BD0(cWorldTime *);
 extern "C" void func_002D9BD8(cWorldTime *);
 extern "C" void func_002FA470(bool); /* stops the effects or lets them go on */
@@ -142,7 +140,7 @@ void cScenario::moveBegin() {
     }
     Sys.m_Unknown610 = 0xFFFF;
     if (!bitTest(m_Task.m_StopFlag, STOP_PLAYER_DEAD)) {
-        func_002C1540(&g_SceAt);
+        g_SceAt.moveBegin();
     }
     if (field_0x104) {
         field_0x104();

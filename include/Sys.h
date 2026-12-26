@@ -98,7 +98,8 @@ public:
     u32 m_Flag58c[5];
     unsigned char m_Unknown5A0[0x4];  /* 0x5A0 */
     u32 *m_pRoomJumpTbl;              /* 0x5A4 where the player can appear in each room, see cRoomJump */
-    unsigned char m_Unknown5A8[0x8];  /* 0x5A8 */
+    unsigned char m_Unknown5A8[0x4];  /* 0x5A8 */
+    u32 *m_pRoomData;                 /* 0x5AC the file of the room, for SearchData */
     union {
         unsigned short m_RoomNo;      /* 0x5B0 the room that is played */
         struct {

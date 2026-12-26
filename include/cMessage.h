@@ -21,6 +21,7 @@ public:
     u8 isField0xbf0();
 
     int create(u32 no, cObj *obj, u8 a, s16 b); /* MESS_NONE: it could not be made */
+    int getMessNo(u16 kind, u16 no); /* GUESS: the name; the number of a message of the room */
     bool ckMessage(u16 no);
     void deleteMessNo(u16 no);
     void deleteAll();

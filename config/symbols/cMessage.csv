@@ -1,4 +1,5 @@
 image,addr,name,from
+main,0x2aeb50,getMessNo__8cMessageUsUs,ours
 main,0x2aedc0,getWorkNum__8cMessageUc,ours
 main,0x2aef90,isField0xbf0__8cMessage,ours
 main,0x2af218,getCodeTime__11cMessCommonPCUs,ours
