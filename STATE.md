@@ -1,14 +1,12 @@
 # State
 
-**Where we are: 12.41% (25 December 2026): mass work; 1,501 functions in C++.** 6,348 distinct game functions, 2,540,208 bytes
+**Where we are: 13.13% (26 December 2026): mass work; 1,582 functions in C++.** 6,348 distinct game functions, 2,540,208 bytes
 (main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte from assembly.
 
 **Next steps**
-1. The usage limit was reached with all 12 lanes at work. After a break: `tools/lane.sh status`, look at the changed files of each lane (work that is not landed stays there), then a fresh agent for each lane with its part:
-   1 A6 (tries to refute the helpers for number conversions, `process/leads/asm_itof.md`; **the main session decides after it**), 2 free (its last part landed; next: `cArea` from 0x1f8ad8 with the scaled `hitCheckQuad`, the 4 parked of `mesh`), 3 B6c (`cCollisionUnit`: 87 functions ready, waits for `tools/deadstrip.py`; then `cDamageUnit`),
-   4 R9 (rooms), 5 B4c (open functions of `cEmManage`), 6 **`cEm00`: the whole class in `cEm00.h`, then slice S38**, 7 O5 (objects), 8 `rename_func.py --list`, then `cSnd` with the two FAKE places of `cBgm::UpdateLevel`, 9 effects with `packet.h` (`esp32`, 31, 19),
-   10 B5 (saves), 11 free (`cEvent` is complete; next: `cSceAtManager`, not begun, then the 6 parked of `cScenario`), 12 O6d (seven objects).
-   As soon as `cEm00.h` holds the whole class: slices S35, S39, S19 to other lanes (`process/leads/enemies.md`). Then O7, O8, B7 to B10, minigames, Quaternion / cSpline / IK, S1c to S14, T2.
+1. Lanes (after a break: `tools/lane.sh status`; work that is not landed stays in the lane): 1 A6 (tries to refute the helpers for number conversions, `process/leads/asm_itof.md`; **the main session decides after it**),
+   2 `cEm00` S39, 3 B6d (`cDamageUnit`, `cCollisionSolid`), 4 R9 (rooms), 5 B4c (`cEmManage`), 6 `cEm00` S38 (owner of `cEm00.h`), 7 `cEm00` S35, 8 `cSnd` with the two FAKE places of `cBgm::UpdateLevel`, 9 effects with `packet.h`,
+   10 B5 (saves), 11 B2d (`cSceAtManager`), 12 O6d (objects). Next: `cEm00` S19 and on (`process/leads/enemies.md`), S9f, O7, O8, B7 to B10, minigames, Quaternion / cSpline / IK, S1c to S14, T2.
    At each checkpoint: `python tools/propagate.py --start` once, read its commits.
 2. Then the pilots (phase 1), then mass work.
 
