@@ -38,7 +38,7 @@ void cEm00::setNextAfterDamage() {
     }
     switch (field_0x564) {
     default:
-        if (field_0x17c1 && !func_0026F1D8() && m_TgtDistSq < 2.5f * 2.5f && (irand() & 3)) {
+        if (field_0x17c1 && !isDizzy() && m_TgtDistSq < 2.5f * 2.5f && (irand() & 3)) {
             m_MutekiTime = 5.0f;
             m_Rno0 = 1;
             m_Rno1 = 20;
@@ -64,7 +64,7 @@ void cEm00::setNextAfterDamage() {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
-        if (func_0026F1D8()) {
+        if (isDizzy()) {
             m_Rno0 = 1;
             m_Rno1 = 13;
             m_Rno2 = 0;

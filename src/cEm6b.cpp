@@ -444,7 +444,7 @@ void cEm6b::R1_move_11() {
     cEm00 *pEm = m_pParent;
     switch (m_Rno2) {
     case 0:
-        if (pEm->func_0026F1D8()) {
+        if (pEm->isDizzy()) {
             switch (irand() & 1) {
             case 0:
             default:
@@ -472,7 +472,7 @@ void cEm6b::R1_move_11() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            if (pEm->func_0026F1D8()) {
+            if (pEm->isDizzy()) {
                 m_Rno0 = 0;
                 m_Rno1 = 16;
                 m_Rno2 = 2;
@@ -492,7 +492,7 @@ void cEm6b::R1_move_12() {
     cEm00 *pEm = m_pParent;
     switch (m_Rno2) {
     case 0:
-        if (pEm->func_0026F1D8()) {
+        if (pEm->isDizzy()) {
             switch (irand() & 1) {
             case 0:
             default:
@@ -520,7 +520,7 @@ void cEm6b::R1_move_12() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            if (pEm->func_0026F1D8()) {
+            if (pEm->isDizzy()) {
                 m_Rno0 = 0;
                 m_Rno1 = 16;
                 m_Rno2 = 2;

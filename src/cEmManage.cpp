@@ -1075,14 +1075,14 @@ int cEmManage::startPair() {
     pos2.y = Getplayer()->m_pPos->y;
     if (irand() & 1) {
         m_pPairEm->field_0x580 = pos;
-        m_pPairEm->setRno(0x3B);
+        m_pPairEm->setRno(0, 0x3B, 0, 0);
         m_pPairEm2->field_0x580 = pos2;
-        m_pPairEm2->setRno(0x3C);
+        m_pPairEm2->setRno(0, 0x3C, 0, 0);
     } else {
         m_pPairEm2->field_0x580 = pos;
-        m_pPairEm2->setRno(0x3B);
+        m_pPairEm2->setRno(0, 0x3B, 0, 0);
         m_pPairEm->field_0x580 = pos2;
-        m_pPairEm->setRno(0x3C);
+        m_pPairEm->setRno(0, 0x3C, 0, 0);
     }
     m_PairReady = 0;
     m_PairReady2 = 0;
@@ -1198,12 +1198,12 @@ int cEmManage::startPair270(cEm00 *pEm) {
         pos2 *= mtx;
         pos2 += pos;
         pEm->field_0x580 = pos;
-        pEm->setRno(0x3D);
+        pEm->setRno(0, 0x3D, 0, 0);
         pEm->field_0x6b4 = pEm2;
         pEm->field_0x1720 = 300.0f;
         pEm->m_MutekiTime = 30.0f;
         pEm2->field_0x580 = pos2;
-        pEm2->setRno(0x3E);
+        pEm2->setRno(0, 0x3E, 0, 0);
         pEm2->field_0x6b4 = pEm;
         pEm2->field_0x1720 = 300.0f;
         pEm2->m_MutekiTime = 30.0f;

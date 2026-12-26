@@ -31,8 +31,8 @@ cVec *cEm00::getLockOnPos() {
             m_LockOnPos = *pParts->m_pPos;
             m_LockOnPos.y = m_pPos->y;
         }
-        if (field_0x744) {
-            cParts *pParts3 = field_0x744->getParts(3);
+        if (m_pEm66) {
+            cParts *pParts3 = m_pEm66->getParts(3);
             pParts = pParts3;
             if (pParts) {
                 if (capVu0MagnitudeSqXZ(*pPl->m_pPos, *pParts->m_pPos) < m_TgtDistSq) {

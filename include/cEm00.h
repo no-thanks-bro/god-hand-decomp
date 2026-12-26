@@ -2,6 +2,7 @@
 #define CEM00_H
 
 #include "types.h"
+#include "cCoreSave.h"
 #include "cEmBase.h"
 #include "cEmManage.h"
 #include "emCloth.h"
@@ -11,6 +12,10 @@ class cDamageGive;
 class cEm12;
 class cEm53;
 class cEm57;
+class cEm63;
+class cEm66;
+class cEm6b;
+class cEm6c;
 class cOm60;
 class cOmBase;
 class cOmItem;
@@ -47,7 +52,9 @@ public:
         FLAG_DARK_EFFECT = 0x100,      /* the effect of moveDarkEffect is there */
         FLAG_DEVIL = 0x200, /* GUESS: the name; setDevilFlag sets it together with FLAG2_DEVIL */
         FLAG_LOOK_PLAYER = 0x400,      /* turns its head to the player */
+        FLAG_GUARD = 0x2000,           /* it blocks blows */
         FLAG_NOSE_DISP = 0x400000,     /* the other nose is drawn */
+        FLAG_ARMOR = 0x800000,         /* GUESS: the name; blows do not interrupt it */
         FLAG_ANGER_EFFECT = 0x800,     /* the effect of the anger is there */
         FLAG_START_ACTION = 0x20000000, /* StartAction was called; a new place to sit takes it away */
         FLAG_HEAD_LOST = 0x40000000     /* its head is off and falls */
@@ -57,8 +64,11 @@ public:
         FLAG2_ITEM_DROPPED = 0x2, /* dropItem was called */
         FLAG2_EYE_OFF = 0x10,    /* setEyeOff */
         FLAG2_CLOTH_WIND = 0x20, /* isClothWind */
+        FLAG2_BEFORE_BLOW = 0x400,  /* GUESS: the name; an attack has begun and has not struck yet */
         FLAG2_GOTO_PL_SIDE = 0x800, /* setGotoPlayerSide */
         FLAG2_NO_LOST = 0x1000,  /* setNoLost */
+        FLAG2_COUNTER = 0x2000,         /* together with FLAG_GUARD: it answers the blow that it blocks */
+        FLAG2_COUNTER_HIT = 0x4000,     /* such a blow came */
         FLAG2_TURN_PARTS = 0x20000,     /* turnPartsToPlayer: the part follows the player */
         FLAG2_LOCK_OFF = 0x200000,      /* setLockOff */
         FLAG2_DEVIL = 0x1000000,        /* setDevilFlag */
@@ -70,9 +80,18 @@ public:
     enum {
         SET_FLAG_DEVIL_EVENT = 0x800000 /* setDevilEventFlag */
     };
+    /* what a motion marks in field_0x3ac. GUESS: the names */
+    enum {
+        SEQ_BLOW1 = 0x1, /* the first of the two blows of setAttack1 and setAttack2 can hit now */
+        SEQ_BLOW2 = 0x2, /* the second one */
+        SEQ_BLOW = SEQ_BLOW1 | SEQ_BLOW2,
+        SEQ_NEXT = 0x10 /* the next attack may begin */
+    };
     /* m_Rno1 while it acts (m_Rno0 0) */
     enum {
         ACT_R608_EVENT_END = 0x68, /* setR608EventEnd */
+        ACT_GUARD = 0x69,          /* setGuard */
+        ACT_GUARD_HIT = 0x6F,      /* it has blocked a blow */
         ACT_SUNGLASS = 0x8D,       /* offSunglass */
         ACT_R302_SWITCH = 0x8F,    /* setR302Switch */
         ACT_EM65_SEPARATE = 0x9A   /* setEm65Separate */
@@ -103,12 +122,24 @@ public:
     void offSunglass(bool a);
     void setEm65Separate();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
-    /* GUESS: the name; the game only shows its code */
-    void setRno(u8 no) {
-        m_Rno0 = 0;
-        m_Rno1 = no;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+    /* GUESS: the name; the game only shows its code. In an attack m_WorkI[0] is the time while he turns to the player;
+       it is shorter at the lower levels */
+    void scaleTurnTime() {
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            m_WorkI[0] = (int)(m_WorkI[0] * 0.75f);
+            break;
+        case 2:
+            m_WorkI[0] = (int)(m_WorkI[0] * 0.8f);
+            break;
+        case 3:
+        case 4:
+            m_WorkI[0] = (int)(m_WorkI[0] * 0.9f);
+            break;
+        case 5:
+            break;
+        }
     }
     cParts *getBodyParts(int no) { return getParts(no); } /* GUESS: the name; moveNeck and moveShake go through it */
     int isKind(eObjId id) { return field_0x564 == id; } /* GUESS: the name */
@@ -137,7 +168,7 @@ public:
     void func_00207EE0();
     void func_00208260();
     int func_00208268();
-    int func_0020A178();
+    int ckDamage(); /* GUESS: the name; 1: a blow has changed the state */
     int func_0020CAC8(int a);
     int func_0020CD00();
     int func_0020D138();
@@ -384,15 +415,15 @@ public:
     int func_00260650();
     void func_002606E8(eObjId id);
     void func_00260890(int a);
-    void func_002609A8(int a, int b, int c, int d, s16 e);
-    void func_002609E0(int a, int b, int c, int d, s16 e);
-    void func_002609F8(int a, int b, int c, int d, s16 e);
+    void setAttack(int damage, int part, int type, int d, s16 e); /* both blows, for moveAttack */
+    void setAttack1(int damage, int part, int type, int d, s16 e);
+    void setAttack2(int damage, int part, int type, int d, s16 e);
     void func_00260A10(int a, cVec *pOut);
-    void func_00260B30();
-    void func_00262750(u32 a);
-    void func_00262980();
-    int func_00262A10();
-    int func_00262AA8();
+    void moveAttack(); /* switches the collisions of the blows on while the motion marks it */
+    void setAreaBlow(u32 type); /* a blow around him */
+    void setCounterBlow(); /* a blow around him after FLAG2_COUNTER_HIT */
+    int ckAttackHit(); /* GUESS: the names of this one and the next ones; sets m_IsAttackHit */
+    int setNextAttack(); /* 1: a new attack has begun */
     int func_00268068(int a);
     int ckR700FloorAction(); /* GUESS: the name; the state 134 on some kinds of ground in the room r700 */
     void moveDizzyEffect();
@@ -423,7 +454,7 @@ public:
     void func_0026BB70();
     void func_0026BBD0(cOmWeapon *pWeapon);
     void func_0026BDD0(cOmWeapon *pWeapon);
-    void func_0026BEF0(int a, int b);
+    void shoot(int type, int no); /* makes the object of a shot */
     void func_0026DB00(int a, int b);
     int func_0026E258();
     int func_0026E458();
@@ -435,16 +466,16 @@ public:
     void func_0026EB20();
     void func_0026EC60();
     void func_0026ECD0(int a);
-    void func_0026EE40(int a, int b);
+    void setAttackWait(int wait, int waitAll); /* frames until it, and until every enemy, may attack again; less at the higher levels */
     int func_0026EF60();
     int func_0026F120();
-    int func_0026F1D8();
+    int isDizzy(); /* m_DizzyTime */
     int func_0026F308();
     int func_0026F328();
     void func_0026F478();
     void func_00270160(int a, f32 b, f32 c);
     void func_00270338();
-    void func_002705D8();
+    void setNextAfterAttack(); /* the state that follows an attack */
     void func_00270C78();
     int func_00270D00();
     int func_00270DB0();
@@ -474,7 +505,7 @@ public:
     cOmItem *searchItem3D1();
     int canGetWeapon(); /* its hands are free and it is of a kind that takes weapons */
     int checkFall(); /* 1: it fell down (SCE_AT_FALL, rooms r200 and r204); field_0x6c0 is the place where it comes back */
-    void func_00274238(u8 a); /* begins state 105; field_0x173c is set by the kind and the level of the game */
+    void setGuard(u8 a); /* GUESS: the name; begins ACT_GUARD; m_GuardTime is set by the kind and the level of the game */
     void func_002744E0();
     void turnPartsToPlayer(); /* GUESS: the name; the part 31 of the kind OBJ_ID_EM0D */
     int ckR700Area(); /* GUESS: the name; 1: he stands in an area of the kind 12 in the room r700 and goes to its middle */
@@ -521,17 +552,17 @@ public:
     cOmBase *field_0x734;         /* 0x734 */
     cOmWeapon *field_0x738;       /* 0x738 */
     cObj *field_0x73c;            /* 0x73C */
-    cObj *field_0x740;            /* 0x740 */
-    cObj *field_0x744;            /* 0x744 */
-    cObj *field_0x748;            /* 0x748 */
-    cObj *field_0x74c;            /* 0x74C */
-    cObj *field_0x750;            /* 0x750 */
+    cEm63 *m_pEm63;                /* 0x740: these hang on it */
+    cEm66 *m_pEm66;                /* 0x744 */
+    cEm6b *m_pEm6b;                /* 0x748 */
+    cEm6c *m_pEm6c;                /* 0x74C: one on each side */
+    cEm6c *m_pEm6c2;               /* 0x750 */
     cObj *field_0x754;            /* 0x754 */
     int field_0x758;              /* 0x758 */
-    f32 field_0x75c;              /* 0x75C */
-    f32 field_0x760;              /* 0x760 */
-    f32 field_0x764;              /* 0x764 */
-    f32 field_0x768;              /* 0x768 */
+    f32 m_PlayerAng;              /* 0x75C: how far it would have to turn to the player */
+    f32 m_PlayerAngAbs;           /* 0x760: the same without the sign */
+    f32 m_BackAng;                /* 0x764: how far the player would have to turn to it */
+    f32 m_BackAngAbs;             /* 0x768: the same without the sign */
     f32 field_0x76c;              /* 0x76C */
     f32 field_0x770;              /* 0x770 */
     u8 field_0x774[0xC];          /* 0x774 */
@@ -551,7 +582,7 @@ public:
     u32 m_Flag;                   /* 0x16D0 */
     u32 m_Flag2;                  /* 0x16D4 */
     u32 field_0x16d8;             /* 0x16D8 */
-    int field_0x16dc;             /* 0x16DC */
+    int m_AttackWait;             /* 0x16DC: frames until it may attack again: setAttackWait */
     int field_0x16e0;             /* 0x16E0 */
     f32 field_0x16e4;             /* 0x16E4 */
     int field_0x16e8;             /* 0x16E8 */
@@ -576,7 +607,7 @@ public:
     f32 field_0x1730;             /* 0x1730 */
     f32 m_FallTime;           /* 0x1734: until checkFall looks again */
     f32 field_0x1738;             /* 0x1738 */
-    f32 field_0x173c;             /* 0x173C */
+    f32 m_GuardTime;              /* 0x173C: it blocks as long as this is above 0 */
     f32 field_0x1740;             /* 0x1740 */
     f32 field_0x1744;             /* 0x1744 */
     f32 field_0x1748;             /* 0x1748 */
@@ -598,7 +629,7 @@ public:
     cGameObj *field_0x17a0;       /* 0x17A0 */
     int field_0x17a4;             /* 0x17A4 */
     int field_0x17a8;             /* 0x17A8 */
-    int field_0x17ac;             /* 0x17AC */
+    int m_HpOld;                  /* 0x17AC: the energy before the last blow; a blow that is blocked gives it back */
     u8 field_0x17b0;              /* 0x17B0 */
     u8 field_0x17b1;              /* 0x17B1 */
     u8 field_0x17b2[0x2];         /* 0x17B2 */
@@ -624,7 +655,7 @@ public:
     u8 field_0x17d8[0x8];         /* 0x17D8 */
     CLOTH_INFO m_Cloth;           /* 0x17E0 */
     PEN_INFO *m_pPen;             /* 0x1860 */
-    u8 field_0x1864;              /* 0x1864 */
+    u8 m_IsAttackHit;             /* 0x1864: its attack has hit the player: ckAttackHit */
     s8 m_SwellTime;               /* 0x1865: GUESS: the name; moveEm22Swell */
     u8 field_0x1866;              /* 0x1866 */
     u8 field_0x1867;              /* 0x1867 */

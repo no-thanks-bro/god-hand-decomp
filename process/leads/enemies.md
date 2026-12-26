@@ -129,10 +129,10 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `getParts(n)` whose result is copied once more (`lw v0; daddu a0,v0`), the last one of a row not: one variable `pParts` for all, filled by `getBodyParts(n)` (inline, `cEm00.h`).
 - `slti 0x216; beqz; slti 0x214` (the upper limit first) is a `switch` with the two kinds. `objId.h` has all kinds from `OBJ_ID_EM00` to `OBJ_ID_EM7E` and those of `cOmWeapon`.
 - A static number loaded again after each store to a member: an inline function with `const f32 &` parameters (`mixColor`).
-- `func_002609A8(damage?, ..)` fills both records at 0x1870 and 0x1884 (4 `int`, 1 `s16`), 0x2609e0 the first, 0x2609f8 the second; `func_00260B30` reads them.
+- `setAttack(damage?, ..)` fills both records at 0x1870 and 0x1884 (4 `int`, 1 `s16`), 0x2609e0 the first, 0x2609f8 the second; `moveAttack` reads them.
 - `m_Flag` (0x16d0), `m_Flag2` (0x16d4): flags, tested in more than 170 functions. A bit gets its name in one `enum` in the class, by whoever proves it.
 - **Small functions that everybody calls** (names in `cEm00.h`): `canGetWeapon`, `setGotoWeapon`, `searchItem3D1`, `isBackFree` (then the callers begin state 10, a jump back), `checkFall` (1: it fell down, the callers begin state 137, back to `field_0x6c0`),
-  `canLostHead`, `dropItem`, `initCloth` / `moveCloth` / `releaseCloth`; `func_00274238(a)` begins state 105 with the time `field_0x173c` by kind and level of the game. The front of an enemy is +z, `m_Mtx` turns a point from it into the room.
+  `canLostHead`, `dropItem`, `initCloth` / `moveCloth` / `releaseCloth`; `setGuard(a)` begins state 105 with the time `field_0x173c` by kind and level of the game. The front of an enemy is +z, `m_Mtx` turns a point from it into the room.
 - `field_0x6ec`, `field_0x6f0`, `field_0x700`, `field_0x704`: what it holds; all four 0 means that its hands are free. `cOmWeapon.h` has the class of the weapons; `reserve()` keeps other enemies away from one.
 - A vector for a place near something: `v.x = ..; v.y = ..; v.z = ..; v *= m_Mtx;` matches, `v.set(..)` does not. `*p++` in a loop over `objbaseArray`: `pNow = p++; .. *pNow`, with `m_pEnd` in a local; `isId(id)` of `cObj` gives the `xori; bnez`.
 - Kinds are `OBJ_ID_EM00` to `OBJ_ID_EM7F` (`objId.h`). Long `switch` lists over them: read the numbers from the jump table with a script, not by hand.
@@ -164,6 +164,22 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
   it takes the rotation (0x100), 0x24C and the bit 0x10 of 0x250 from that object. The offsets in the three other classes are not read yet.
 - `tools/card.py` finds the named functions of `cEm00` that are still assembly (`setPos`, `setSuspend`) only by address.
 - 0x276618 and 0x2767e8 are the initialisation of two `static cVec` arrays at 0x585040 (7 places of the room, 0x242b68) and 0x5850b0 (the origin, seven users): write them with the first user.
+
+## cEm00: how the states are written (all matched)
+- **Drafts**: `tools/dk.sh python3 process/tools/em_draft.py 0x229268 ...` writes the draft of m2c with the members, names, constants and motions of `cEm00` put in (`scratch/d/ADDR.c`). Then only locals and jumps are left by hand.
+- `flag = getMotionFlag();` with `u16 flag` stands before the numbers of the motion are read; `SetMotion(this, m_pData[n] + (u32)m_pData, m_pData[n + 1] + (u32)m_pData, 10, 0.0f, flag, 0)`.
+  Is something stored between the load of `m_pData` and the call (`m_WorkI[0] = 15`)? Then `motion = ..; seq = ..;` (`u32`) stand in front of it. Level 5 has a sequence of its own: `if (CoreSave.getGameLevel() == 5) seq = ..;`.
+- Time to turn: `m_WorkI[0]`; `scaleTurnTime()` (inline) is the `switch` with 0.75, 0.8, 0.9. `m_Rot.y += ang; m_Rot.y = Adjust_theta(m_Rot.y);`.
+- `(field_0x3ac & SEQ_NEXT) && setNextAttack()` with `return;`, then the two `if` for `m_WorkI[3]` and `FLAG2_BEFORE_BLOW`: the end of most attacks. `field_0x3ac` holds what the motion marks: `SEQ_BLOW1`, `SEQ_BLOW2`, `SEQ_NEXT`.
+- A `switch` whose arms end in the same call with another number: the call stands in each arm (`shoot(10, 0); break;`).
+- `(u32)(kind - 0x250) < 2` is `kind == OBJ_ID_EM50 || kind == OBJ_ID_EM51`. A range test and then the default's body: the kinds stand in front of `default:`.
+- `setAttack(damage, part, type, d, e)` both blows, `setAttack1`, `setAttack2` one of them (0x1870, 0x1884); `moveAttack()` switches them on; `ckAttackHit()` sets `m_IsAttackHit`.
+- An absolute angle: `ang = Turn_dest(..); if (ang < 0.0f) { ang = -ang; }` (0x215d40); where the game negates into another register (0x216760, parked) the form is not found yet.
+- `if (level == 5) x = m_MotionSpeed * 0.6f; else x = m_MotionSpeed * 0.3f;`: both arms whole. The arm with the `b` in front of the other stands first in the source.
+- Open in the first third, read but not written: 0x216b58, 0x217560, 0x224a28 (a run into the player: `tagEFF_PARAM` with `field_0x40 = m_Scale.y`, 0x270db0 has it caught him, then 0x129718 of the player with 10),
+  0x225110 (jumps: `ChkLine` down and up), 0x2258c0 (picks up the item of `searchItem3D1`, puts it to `field_0x70c` with 0x1c2280 of `cOmItem`, 300 energy), 0x2236e8 (the kinds 0x20C, 0x24F to 0x251 have their own motions).
+  In them `m_WorkVec[0]` or a part of it times a number goes to `field_0x330`: `cVec v = m_WorkVec[0]; v *= m_MotionSpeed; field_0x330 = v;` (GUESS).
+- State numbers for `m_Rno1`: 108 comes after an attack from far away, 0x69 blocks, 0x6F has blocked, 19 goes back to a place.
 
 ## cEm00: functions
 address, size in bytes, what is visible
