@@ -11,11 +11,11 @@
 - The 6 drafts of `cScenario` that are left were not tried yet with what `cEvent` showed: flags by mask against number, a test written the other way round (`if (a) { .. } else { quit; }`), the order of `bitOn` / `bitOff`.
 
 ## The parts of a scene (module `Event`)
-- Not begun: `cEventAdditionalLight`, `cEventActor`, `cEventEnv`, `cEventCamera`, `cEventScrLight`, `cEventFilter`; the other files are written. Left in them: `cEventMessage::initPlay`, `cEventSeqPlayer<cEventSeqScrLayer>::getInitSeqPtr` (`process/parked/`).
+- Not begun: `cEventActor` (15 KB). Left in the others: `cEventMessage::initPlay`, `cEventSeqPlayer<cEventSeqScrLayer>::getInitSeqPtr`, `cEventEnv::calcObjSync`, `ClutColorSetWorkInterpolate` (`process/parked/`); `checkNotMotion` still has its `goto`.
+- What gave the last matches: an inline function that returns `u16` (`getMainLength`) gives `beql; move; lhu`; `u32 length = getCutLength()` (the function returns `int`) gives the two ways to `f32`; one `return 1;` for each `case` stops the compiler from joining cases that stand side by side;
+  an `if` whose two arms are the same leaves its test in the code (`setQuitFadeOut`); a flag that is written as `lui symbol+offset`, not through the object: `bitOn(s_Light.m_Flag, n)`.
+- `cWorldLight` has room for ten lights of rooms (0x15D00, 0x80 each), the scenes allow numbers up to 32: a mistake of the game.
 - The rows of all parts begin with `cEventSeq` (object, cut, main or loop motion, actor, frame); the members of `cEventSeqPlayer<T>` are templates in `include/cEventSeqPlayer.h`: a new part gets its `getPrevSeqPtr`, `getNextSeqPtr`, `mappingSeq` for nothing.
   `getInterRate()` there is the block of three `getCutMainPassing` calls in every `movePlayInter`; with `EventInterpolateFloat()` it matches.
 - `EventEnv.isMove()`, `isQuit()`, `isSkip()` give the call of `flagCk` that the game has (they stand in front of it in the class).
-- `cEventFilter` (not begun, 5.3 KB): `cEventSeqFilter` is a `cEventSeq`, a `u8` of flags, the number to copy from (0xFF: the origin), then at 0x10 a block of 0x2D8 bytes that is copied as a whole; `initPlay`, `movePlay`, `copyFrom` are those of `cEventObjLight`.
-  `CLUT_COLOR_SET_WORK` is 0x64 bytes. Its source is the object `cFilter_tag` at 0x140c8 (now) and 0x143b0 (from there one for each of 32 parts of a room, 0x278 bytes); that class has no header yet.
-- `cEventScrLight` and `cEventAdditionalLight`: same scheme with `World_light_work` (`worldLight.h`: `m_ObjColor`, `m_ObjLight`).
 - A result of a call that nobody uses still counts: `getStrFromObjId` returns `int`; with `void` the next number sits in $v0 in place of $v1.

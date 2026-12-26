@@ -6,9 +6,12 @@
 
 class cEventDebug {
 public:
-    enum {
+    enum eFlag {
+        FLAG_FREE_CAMERA = 0x02, /* GUESS: the name; the scene does not move the camera */
         FLAG_NO_STREAM = 0x01 /* GUESS: the name; without the sound from the disc */
     };
+
+    bool flagCk(eFlag flag) const { return (m_Flag & flag) != 0; }
 
     u32 m_Flag; /* 0x00 */
 };

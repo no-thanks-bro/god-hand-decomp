@@ -9,7 +9,7 @@ struct EVENT_CONFIG {
     u16 m_MessNo;       /* 0x0 0xFFFF: no text */
     u8 field_0x02[0x2]; /* 0x2 */
     int m_Flag;         /* 0x4 cEventConfig::eFlag */
-    u8 field_0x08[0x4]; /* 0x8 */
+    void (*m_pInit)();  /* 0x8 called at the start, may be 0 */
 };
 
 class cEventConfig {
@@ -20,8 +20,10 @@ public:
         START_NO_FADE = 1 << 1,  /* it begins at once */
         START_NO_FADE2 = 1 << 2,
         START_BLACK = 1 << 3,    /* it begins with a black picture */
-        SKIP_NO_FADE = 1 << 4,   /* no fading out when it is skipped */
+        QUIT_NO_FADE = 1 << 4,   /* it only fades out when it is skipped */
+        FLAG_0x20 = 1 << 5,      /* the scene stays dark at the end, like START_BLACK */
         QUIT_KEEP_FADE = 1 << 6, /* the picture stays as it is behind the scene, no sign of loading */
+        QUIT_KEEP_CAMERA = 1 << 7, /* GUESS: the camera stays where the scene left it */
         KEEP_FILTER = 1 << 8,    /* the filter of the picture stays as the scene left it */
         FLAG_0x200 = 1 << 9,     /* sets bit 26 of cSystem::m_Flag5e4 */
         KEEP_EM_DATA = 1 << 10,  /* the data of the enemies stays */

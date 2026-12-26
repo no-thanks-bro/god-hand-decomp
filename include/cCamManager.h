@@ -48,6 +48,7 @@ class cCamManager {
 public:
     u32 isCk_CamClass(u32 mask); /* is a camera of these kinds in use? */
     void setMotCamera(u8 a);
+    cMotCamera *getMotCamera() { return &m_MotCamera; } /* GUESS: the name */
     void setPlCamera(u8 a);
     void setPartsCamera(u8 a);
 

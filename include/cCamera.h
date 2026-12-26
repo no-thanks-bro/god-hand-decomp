@@ -8,7 +8,8 @@
 class cCamera {
 public:
     enum eMode {
-        MODE_NONE /* GUESS: no value is known, setMode() does nothing */
+        MODE_EVENT = 10, /* GUESS: the name; the cases that scenes set */
+        MODE_NONE = 0 /* GUESS: no value is known, setMode() does nothing */
     };
 
     cCamera();

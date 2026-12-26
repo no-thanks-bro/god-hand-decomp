@@ -469,7 +469,7 @@ void cEvent::quit() {
     if (!EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE) && !EventConfig.flagCk(cEventConfig::QUIT_NO_ENEMY) &&
         !EventConfig.flagCk(cEventConfig::KEEP_ROOM)) {
         g_EmSet.setEmAll();
-        Set_bg_mode(1, World_light_work.m_BgR, World_light_work.m_BgG, World_light_work.m_BgB);
+        Set_bg_mode(1, World_light_work.m_BgColor[0], World_light_work.m_BgColor[1], World_light_work.m_BgColor[2]);
         bitOff(Sys.m_StopFlag2, 25);
         Fade.start(0, 8, 0, 0xFF000000, 0, 15);
         Game.m_NoSubScrTime = 15;

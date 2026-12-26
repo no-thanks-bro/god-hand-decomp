@@ -11,6 +11,7 @@ struct cEventSeqObjLight : public cEventSeq {
         FLAG_COPY = 0x02   /* the colour is that of light m_CopyNo of the room */
     };
     enum { COPY_ORIGIN = 0xFF }; /* m_CopyNo: the one from before the scene */
+    enum { ROOM_LIGHT_NUM = 32 }; /* ? cWorldLight has room for ten */
 
     u8 m_Flag;          /* 0x08 */
     u8 m_CopyNo;        /* 0x09 */
