@@ -321,6 +321,70 @@ def late(t):
     t=re.sub(r'\(?func_00293120\(\w+\) != 0\)? \|\| \(?\w+->CkPlCatched\(\) != 0\)?','g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()',t)
     t=re.sub(r' == 0\) \{',r' == 0) {',t)
     return t
+def player(t):
+    """The last words for pl00: names of the helpers, vectors, tests."""
+    t=re.sub(r'\(?m_pData\[(\d+)\] \+ \(u32\)\s?m_pData\)?',r'DATA(\1)',t)
+    # one number of a motion that is chosen before the call
+    def one(m):
+        body,a,b,rest=m.group(1),m.group(3),m.group(4),m.group(5)
+        return re.sub(r'\b(%s|%s) = m_pData\[(\d+)\];'%(a or '~',b),lambda k:('motion' if k.group(1)==a else 'seq')+' = DATA(%s);'%k.group(2),body)+m.group(2)+('motion, ' if a else '')+'seq,'+rest
+    t=re.sub(r'((?:.*\n){1,14}?)( *SetMotion\(this, )(?:\((var_\w+) \+ m_pData\), )\((var_\w+) \+ m_pData\),(.*)',one,t)
+    m=re.search(r'SetMotion\(this, (DATA\(\d+\)), \((var_\w+) \+ m_pData\),',t)
+    if m:
+        t=t.replace(m.group(0),'SetMotion(this, %s, seq,'%m.group(1)); t=re.sub(r'\b%s = m_pData\[(\d+)\];'%m.group(2),r'seq = DATA(\1);',t)
+    t=re.sub(r'func_002A8578\((m_pThrowObj), (.*?), (\w+), 0, 0, 0\.0f\);',r'SetMotion(\1, \2, \3, 0.0f, 0, 0);',t)
+    t=t.replace('D_00747A0C != 0','Sys.m_Language != cSys::LANGUAGE_JP').replace('D_00747A0C == 0','Sys.m_Language == cSys::LANGUAGE_JP').replace('D_00747A24 |= 8;','Sys.m_Flag584 |= 1 << cSys::FLAG584_GAME_OVER;')
+    # is it an enemy
+    t=re.sub(r'^( *)(temp_\w+) = (\S+)->unk2FE;\n *(var_\w+) = 0;\n *if \(\2 >= 0x200\) \{\n *\4 = \2 < 0x300;\n *\}\n( *)if \(\4 & 0xFF\)',r'\1if (isIdInRange(\3->m_Id, OBJ_ID_EM, OBJ_ID_OM))',t,flags=re.M)
+    # how far the target is
+    t=re.sub(r'^ *(temp_\w+) = m_pTarget->unk214;\n(.*)\1->unk6C\(m_pTarget \+ \1->unk68, m_pTarget\)',r'\2*m_pTarget->getLockOnPos()',t,flags=re.M)
+    # vectors
+    t=re.sub(r'^( *)M2C_ERROR\(.* lqc2 \$vf4.*\n.*lqc2 \$vf5.*\n.*vadd\.xyz \$vf4, \$vf4, \$vf5.*\n.*sqc2 \$vf4.*\n',r'\1*m_pPos += m_pCatchEm->field_0x550;\n',t,flags=re.M)
+    t=re.sub(r'^( *)temp_a0 = this \+ 0x490;\n((?:.*\n){0,3}?) *if \(temp_a0 != \*m_pPos\) \{\n(?:.*\n){3} *\}\n',r'\2\1m_PosOld = *m_pPos;\n',t,flags=re.M)
+    t=re.sub(r'^( *)if \(&sp(\w+) != \*m_pPos\) \{\n(?:.*\n){3} *\}\n',r'\1sp\2 = *m_pPos;\n',t,flags=re.M)
+    def catch(m):
+        i,lines,mode,ang,ex=m.group(1),m.group(2),m.group(3),m.group(4),m.group(5)
+        d={k:v for k,v in re.findall(r'sp(\w*) = (.*);',lines)}
+        x=d.get('0',ex); y=d.get('4','0.0f'); f=lambda v:'0.0f' if v in('0',None) else v
+        a=d.get(ang[2:]) if ang.startswith('sp') else ang
+        return '%ssetCatchPos(m_pCatchEm, cVec(%s, %s, %s), %s, %s);\n'%(i,f(x),f(y),f(d.get('8')),mode,f(a))
+    t=re.sub(r'^( *)((?:sp\w? = .*;\n *){2,4})setCatchPos\(m_pCatchEm, sp, (\w+), ([^,]*?)(?:, /\* extra\? \*/ (.*))?\);\n',catch,t,flags=re.M)
+    t=re.sub(r'GetPlMotion\(->unk694, (\w+), (\w+(?:\.\w+)?), (\w+(?:\.\w+)?)\)',lambda m:'m_pCatchEm->GetPlMotion((EM00_PLMOT_TYPE)%s, %s, %s)'%(m.group(1),*['0.0f' if x.startswith('sp') else x for x in m.groups()[1:]]),t)
+    t=re.sub(r'm_pCatchEm->unk11([048])',lambda m:'m_pCatchEm->m_Scale.'+'xyz'[int(m.group(1))//4],t)
+    t=re.sub(r'= \((?:f32|u16)\) (m_\w+|field_\w+|\*?m_pPos)',r'= \1',t)
+    t=re.sub(r'(m_\w+|field_\w+) = \1 - 1;',r'\1--;',t)
+    t=t.replace('m_ModelFlag |= 0x10000','m_ModelFlag |= 0x10000').replace('(checkCommand(1) != 0)','(checkCommand(1))').replace('(checkCommand(0) != 0)','(checkCommand(0))').replace('(isAttackHit(0) != 0)','(isAttackHit(0))').replace('(isAttackHit(0) != 0','(isAttackHit(0)')
+    t=re.sub(r'(addGameLevelPoint\(|field_0x648 = |m_StateTimer = |field_0x56e = |SeCall\(\(eSeBlk\)\d, )0x([0-9A-F]+)\b',lambda m:m.group(1)+str(int(m.group(2),16)),t)
+    t=re.sub(r'setAttack([12])\(\((m_AttackRate \* \S+)\),',r'setAttack\1((int)(\2),',t)
+    t=re.sub(r'\((m_\w+(?:\[\d\])?|field_0x\w+|!m_\w+)\) (&&|\|\|) ',r'\1 \2 ',t); t=re.sub(r'(&&|\|\|) \((!?m_\w+(?:\[\d\])?|field_0x\w+)\)',r'\1 \2',t)
+    t=re.sub(r' (field_0x3(?:30|b8)|m_WorkVec\[\d\])(\.\w)? = 0;',lambda m:' %s%s = 0.0f;'%(m.group(1),m.group(2) or '.x'),t)
+    # the seven states in which an enemy holds him and the buttons free him
+    t=re.sub(r'setCatchPos\(m_pCatchEm, sp, (\d), (\w+), /\* extra\? \*/ (\S+), /\* extra\? \*/ (\S+), /\* extra\? \*/ (\S+), /\* extra\? \*/ 1\.0f\);',lambda m:'setCatchPos(m_pCatchEm, cVec(%s, %s, %s), %s, %s);'%(m.group(3),'0.0f' if m.group(4)=='0' else m.group(4),m.group(5),m.group(1),m.group(2)),t)
+    if '            var_v1 = 0x3E7;' in t:
+        t=re.sub(r'\bvar_v1 = 0x3E7;','var_v1 = 999;',t).replace('(var_v1 < m_WorkI[0])','(m_WorkI[0] > var_v1)')
+        t=re.sub(r'\bvar_v1\b','wait',t).replace('{\n','{\n    int wait;\n',1)
+    t=re.sub(r'\bvar_f0 = (\S+;\n *break;)',r'm_MotionSpeed = \1',t).replace('        m_MotionSpeed = var_f0;\n','')
+    b=re.search(r'^ *var_v0 = m_Rno2 \+ 1;\n(block_\d+):\n( *)m_Rno2 = var_v0;\n',t,re.M)
+    if b:
+        t=t.replace(b.group(0),b.group(2)+'m_Rno2++;\n')
+        t=re.sub(r'^( *)var_v0 = (\d);\n *if \((.*)\) \{\n( *)goto %s;'%b.group(1),r'\1if (\3) {\n\4m_Rno2 = \2;',t,flags=re.M)
+    b=re.search(r'^(block_\d+):\n( *m_Rno2\+\+;\n)( *\}\n)',t,re.M)
+    if b and '            goto %s;'%b.group(1) in t: t=re.sub(r'^ *goto %s;\n'%b.group(1),b.group(2),t.replace(b.group(0),b.group(2)+b.group(3)),flags=re.M)
+    t=re.sub(r'\n    default:\n        return;\n    \}\n\}\n$','\n        break;\n    }\n}\n',t); t=t.replace('        break;\n        break;\n','        break;\n')
+    def turn(m):
+        i=m.group(1); f=lambda v:'0.0f' if v=='0' else v
+        d=dict(re.findall(r'sp(\w) = (.*);',m.group(2)))
+        L=['cVec pos;']+['pos.%s = %s;'%(c,f(d[k])) for k,c in (('0','x'),('4','y'),('8','z'))]+['sceVu0ApplyMatrix(pos, m_pCatchEm->m_Mtx, pos);','m_pPos->x = pos.x;','m_pPos->z = pos.z;','m_Rot.y = m_pCatchEm->m_Rot.y + PI;','m_Rot.y = Adjust_theta(m_Rot.y);']
+        return ''.join(i+l+'\n' for l in L)
+    t=re.sub(r'^( *)M2C_ERROR\(.* sqc2 \$vf0, \(\$sp\) \*/\);\n((?: *sp\w = .*;\n){3}) *sceVu0ApplyMatrix\(sp, m_pCatchEm \+ 0x80, sp\);\n *m_pPos->x = .*\n *m_pPos->z = .*\n *(temp_f0) = m_pCatchEm->m_Rot\.y \+ PI;\n.*\n.*\n',turn,t,flags=re.M)
+    t=re.sub(r'^ *\?32 sp0;\n+','',t,flags=re.M).replace('m_pCatchEm->unk54A','m_pCatchEm->m_Hp')
+    t=t.replace('func_002DB7A8();','func_002DB7A8(m_pCatchEm);') if 0 else t
+    if t.count('m_pCatchEm')>1:
+        t=re.sub(r'\bm_pCatchEm\b','em',t); t=re.sub(r'^((?:void .*\n)?(?:    \w+ ?\w+;\n)*)\n?',lambda m:m.group(1)+'    cEm00 *em = m_pCatchEm;\n',t,count=1)
+    if not re.search(r'^    \w+ ?\**\w+;\n\n',t,re.M): t=re.sub(r'(\{\n(?:    (?:u32|u16) \w+;\n)+)(?!\n)',r'\1\n',t,count=1)
+    if re.search(r'\bseq\b',t) and '    u32 seq;' not in t: t=t.replace('{\n','{\n    u32 seq;\n\n',1)
+    if re.search(r'\bmotion\b',t) and '    u32 motion;' not in t: t=t.replace('{\n','{\n    u32 motion;\n',1)
+    return re.sub(r'^    return (checkCommand.*)',r'    \1',t,flags=re.M)
 def raw(a):
     """What m2c wrote for a function, with the pointers of the vectors; scratch/d/ADDR.raw keeps it: delete it after a rename."""
     f='scratch/d/%s.raw'%a[2:].upper(); os.makedirs('scratch/d',exist_ok=True)

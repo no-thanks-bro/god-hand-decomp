@@ -25,7 +25,7 @@
 
 ## `pl00`, the states: how to write one
 
-- `tools/dk.sh python3 process/tools/em_draft.py --class pl00 0x111750 ...` writes `scratch/d/111750.c`, for the small states often the final text (`func_00111010`, `func_00113F68` matched as they came). The first run takes
+- `tools/dk.sh python3 process/tools/em_draft.py --class pl00 0x111750 ...` writes `scratch/d/111750.c`, for the small states often the final text (`func_00111010`, `R1_godLevel` matched as they came). The first run takes
   about 5 s for each, then m2c's text is kept in `scratch/d/*.raw`: change the tool, run it again (delete the .raw after a rename). `m_pData[n] + (u32)m_pData` is `DATA(n)`.
   Compile many at once with `try.py src/pl00.cpp -f func_00111750__4pl00 --variants FILE`, six at a time by `xargs -P 6` in one container call.
 - By hand after the tool: `m_ComboCnt = 0; m_ComboNo = 0;`, then `setAttack1/2`; `field_0x3ac |= 0x800; field_0x674 = 0.05f;` in this order; `if (checkCommand(1)) { ...; return; }` in front of these two.
@@ -36,6 +36,17 @@
   `isAttackHit(any)`, `checkCommand(a)` (0x123938, 1 = a new action has begun), `setNextCombo`, `setSkill(no, a)` (0x1269e0), `stopAttackSe()`, `clearActionButton`, `dropWeapon`, `dropThrowObj`, `damageWeapon`, `setCatchPos(em, ofs, mode, angY)`.
 - Bits that need this form: `and; sltu $zero` = `bool ret = false; if (m_PlFlag & BIT) ret = true; return ret;`; `lbu` of one byte of the word = `if (m_PlFlag & BIT) return 1; return 0;`.
 - 0x125048: the roulette of the god reel; it is the biggest one left beside `setSkill`, `moveAttack`, `Move`, `checkCommand`. Written as whole: the constructor to `Initialize` and the small ones; see the `INCLUDE_ASM` lines for the rest.
+- `em_draft.py --class pl00` now writes most of a state as it stands: names, `DATA()`, `cVec(..)` for `setCatchPos`, the struggle group (0x1179C8 to 0x119BF0, done but 0x1191A0, 98%, parked), `cEm00 *em = m_pCatchEm;` at the top.
+  By hand: in the states with `em` the first statements are `m_ModelFlag |= ..; m_MutekiTime = ..;` in this order when the prologue differs; vectors that the game clears at the top of the function are declared there.
+- `keepHp(1)` where the constant 1 stands in front of the test of `m_Hp` and is used by the switch behind it (attacks), the plain `if (m_Hp <= 0) m_Hp = 1;` elsewhere (0x10C930, 0x10CB10).
+- The start of an attack: `m_WorkF[0] = 1.0f; m_WorkF[1] = 0.0f; m_WorkI[0] = 1; m_WorkI[1] = 0; m_WorkI[2] = 1; m_WorkVec[0].z = 0.0f; m_StateTimer = 50; (field_0x1603) m_Rno2++;`.
+- `lui; lwc1` of 0x3BD468 to 0x3BD4A0: `MoveParam`, members of one constant structure (a plain `const f32` becomes an immediate).
+- A chosen sequence with a fixed motion: both are set in both arms.
+- 0x1158E8 and `R1_jump` (0x115C00) are parked at 99%: the order of two `addu`; one cause for both.
+- The struggle by hand after the draft: the pressed buttons are the first arm of the `if`; `case 0:` with its own body beside `default:` in the switch of `wait`; `default: case 0:` in that of the speed; in the last cases `*m_pPos += field_0x550` is his own.
+- A switch that becomes a table although its cases are alike: each case has its own body (0x112CB8).
+- Next: 0x10C300, 0x10C5A8, 0x10BE18, 0x10CD38, then 0x114E28 to 0x115310.
+  A switch by `getCostumeNo()` has all eight cases: `default: case 0: case 2: case 4: case 6:` and `case 1: case 3: case 5: case 7:`.
 - Next: 0x1134C8 (its draft needs `func_0027A128` of a cEm3f, else done), 0x113CF8, 0x112A48, 0x114120, 0x114CB8 (45% as drafted: the draft lacks something at the head), then the group 0x118b68 (0x119750 is its best draft: `setCatchPos`, `m_pCatchEm->GetPlMotion`,
   `*m_pPos += ...` where the draft has M2C_ERROR). A switch by `getCostumeNo()` has all eight cases: `default: case 0: case 2: case 4: case 6:` and `case 1: case 3: case 5: case 7:`.
 

@@ -29,7 +29,15 @@ public:
     enum { /* what a motion marks in field_0x3ac. GUESS: the names */
         SEQ_ATTACK1 = 0x1, /* the blow of setAttack1 can hit now */
         SEQ_ATTACK2 = 0x2,
-        SEQ_ATTACK = SEQ_ATTACK1 | SEQ_ATTACK2
+        SEQ_ATTACK = SEQ_ATTACK1 | SEQ_ATTACK2,
+        SEQ_NEXT = 0x10     /* the next blow of the combination can follow */
+    };
+    enum { /* m_PlFlag. GUESS: the names */
+        PLFLAG_HEAT = 0x10,       /* R1_heatStart sets it, R1_heatEnd takes it away and sets the next one */
+        PLFLAG_HEAT_END = 0x20,
+        PLFLAG_NO_GROUND = 0x80,  /* a jump */
+        PLFLAG_PL03 = 0x1000,     /* the other figure is there */
+        PLFLAG_NO_WALL = 0x2000
     };
     pl00();
     virtual ~pl00();
@@ -76,9 +84,9 @@ public:
     void func_0010CC58(); /* 5 */
     void func_0010CD38(); /* 6 */
     void func_0010D0E0(); /* 7 */
-    void func_00114120(); /* 8 */
-    void func_001142E0(); /* 9 */
-    void func_00114460(); /* 10 */
+    void R1_heatStart(); /* 8 */
+    void R1_heatEnd(); /* 9 */
+    void R1_taunt(); /* 10 */
     void func_0010D3A8(); /* 11 */
     void func_0010DE70(); /* 12 */
     void func_0010E230(); /* 13 */
@@ -90,7 +98,7 @@ public:
     void func_0010FF80(); /* 19 */
     void func_001101A8(); /* 20 */
     void func_00110B20(); /* 21 */
-    void func_00110E98(); /* 22 */
+    void R1_throwObj(); /* 22 */
     void func_00111010(); /* 23 */
     void func_0010EE80(); /* 24 */
     void func_0010F1F0(); /* 25 */
@@ -107,22 +115,22 @@ public:
     void func_00112CB8(); /* 36 */
     void func_00113228(); /* 37 */
     void func_001134C8(); /* 38 */
-    void func_00113768(); /* 39 */
-    void func_00113A20(); /* 40 */
+    void R1_godHeat(); /* 39 */
+    void R1_godHeal(); /* 40 */
     void func_00113CF8(); /* 41 */
-    void func_00113F68(); /* 42 */
+    void R1_godLevel(); /* 42 */
     void func_00114608(); /* 43 */
-    void func_00114AC0(); /* 44 */
-    void func_00114CB8(); /* 45 */
+    void R1_goto(); /* 44 */
+    void R1_takeWeapon(); /* 45 */
     void func_00114E28(); /* 46 */
     void func_00115030(); /* 47 */
     void func_00115310(); /* 48 */
     void func_001156D8(); /* 49 */
     void func_001158E8(); /* 50 */
-    void func_00115C00(); /* 51 */
-    void func_00115F60(); /* 52 */
-    void func_001160A0(); /* 53 */
-    void func_001161E0(); /* 54 */
+    void R1_jump(); /* 51 */
+    void R1_ignition(); /* 52 */
+    void R1_lookCliff(); /* 53 */
+    void R1_pyramidIn(); /* 54 */
     void func_001162C0(); /* 55 */
     void func_00116A88(); /* 56 */
     void func_00117600(); /* 57 */
@@ -222,10 +230,18 @@ public:
     int checkCommand(int a); /* 1: a new action has begun */
     bool isPl03();
     bool func_00124FD8(cGameObj *obj); /* an enemy that lies on the ground */
-    void func_00124540(int a);
+    int func_00124540(int a);
+    /* the damage of his own blows does not kill him. GUESS: the name */
+    void keepHp(int min) {
+        if (m_Hp < min) {
+            m_Hp = min;
+        }
+    }
     void func_00129430();
+    void setOmBF(); /* makes an object 0x3BF in front of him */
+    void throwObj(); /* what he holds, at the target. GUESS: the names of these two */
     void func_00129EB0();
-    void func_0012A8D8();
+    void takeWeapon();
     void func_0012BC00(int no, int a); /* sends an OBJ 0x3BE from him, no 0x29 to 0x2F */
     int func_0012C000(int no);
     void func_0012BFB8();
@@ -234,6 +250,8 @@ public:
     void func_0012C708();
     bool func_0012C748();
     bool func_0012CA48();
+    cActionButtonUnit *moveGodReel(); /* GUESS: the names of these two; the wheel of the god blows */
+    void setGodReelEffect(); /* on the enemies that can be hit */
     void func_0012CDF0(const cVec &pos);
     bool func_0012CED8();
     bool func_0012CEF0();
@@ -329,7 +347,7 @@ public:
     f32 m_SpeedY;            /* 0x1608 of a fall */
     int field_0x160c;        /* 0x160C */
     f32 m_DamageRate;        /* 0x1610 the damage of a blow is multiplied by it */
-    s8 field_0x1614;         /* 0x1614 */
+    u8 field_0x1614;         /* 0x1614 */
     s8 field_0x1615;         /* 0x1615 */
     s16 field_0x1616;        /* 0x1616 counts down in each frame */
     s16 field_0x1618;        /* 0x1618 the same */
