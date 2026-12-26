@@ -3,94 +3,129 @@
 #define CEVENTACTOR_H
 
 #include "types.h"
+#include "cObjSimple.h"
+#include "motion.h"
 #include "objId.h"
 
-struct cEventActorCut;
-struct cEventActorInfo;
-class cEventActorWork;
-class cGameObj;
-class cObjBase;
-class cOmWeapon;
 class pl01;
 
+/* what a figure does in one cut; places in the file, addresses after setActorCut */
 struct cEventActorCut {
-    u8 field_0x00; /* 0x000 */
-    u8 field_0x01[0x3]; /* 0x001 */
-    void *field_0x04;   /* 0x004 */
-    void *field_0x08;   /* 0x008 */
-    u8 field_0x0c;      /* 0x00C */
-    u8 field_0x0d;      /* 0x00D */
-    s16 field_0x0e;     /* 0x00E */
-    void *field_0x10;   /* 0x010 */
-    void *field_0x14;   /* 0x014 ? */
-    u8 field_0x18;      /* 0x018 ? */
-    u8 field_0x19;      /* 0x019 */
-    s16 field_0x1a;     /* 0x01A */
-    u8 field_0x1c[0x4]; /* 0x01C */
-    int field_0x20;     /* 0x020 */
-    /* size 0x24 or more */
+    enum {
+        FLAG_REPEAT_MOTION = 0x1, /* the loop of the cut before it goes on */
+        FLAG_REPEAT_COLOR = 0x2
+    };
+
+    /* GUESS: the names of these four; 0: there is none */
+    u16 getMainLength() const {
+        if (m_pMain) {
+            return m_pMain->m_FrameNum;
+        }
+        return 0;
+    }
+    u16 getLoopLength() const {
+        if (m_pLoop) {
+            return m_pLoop->m_FrameNum;
+        }
+        return 0;
+    }
+    u16 getMainColorLength() const {
+        if (m_pMainColor) {
+            return m_pMainColor->m_FrameNum;
+        }
+        return 0;
+    }
+    u16 getLoopColorLength() const {
+        if (m_pLoopColor) {
+            return m_pLoopColor->m_FrameNum;
+        }
+        return 0;
+    }
+
+    u8 m_Flag;                 /* 0x00 */
+    MOTION_DATA *m_pMain;      /* 0x04 0: the cut is only a loop */
+    MOTION_DATA *m_pLoop;      /* 0x08 */
+    u8 m_LoopNo;               /* 0x0C the cut that the loop belongs to */
+    u8 m_LoopStartCut;         /* 0x0D where it began */
+    s16 m_LoopStartFrame;      /* 0x0E */
+    MOTION_DATA *m_pMainColor; /* 0x10 the same for its colour */
+    MOTION_DATA *m_pLoopColor; /* 0x14 */
+    u8 m_ColorLoopNo;          /* 0x18 */
+    u8 m_ColorLoopStartCut;    /* 0x19 */
+    s16 m_ColorLoopStartFrame; /* 0x1A */
 };
 
 struct cEventActorInfo {
-    u8 field_0x00[0x4]; /* 0x000 */
-    u8 field_0x04;      /* 0x004 ? */
-    u8 field_0x05[0x3]; /* 0x005 */
-    /* size 0x8 or more */
+    char m_Name[0x4];   /* 0x0 cScenario::getObjIdFromStr */
+    u8 m_ObjNo;         /* 0x4 */
+    u8 field_0x05[0x3]; /* 0x5 */
 };
 
 class cEventActorWork {
 public:
+    enum { /* in m_Flag */
+        FLAG_CREATED = 0x1,    /* the scene has made it */
+        FLAG_SOFT_COLOR = 0x2, /* its colour is not set by the scene */
+        FLAG_DATA = 0x4,       /* its file was loaded for the scene */
+        FLAG_BUST = 0x8        /* cObjSimple::SetBustFlag */
+    };
+    enum { MOTION_NONE = -1, MOTION_MAIN = 0, MOTION_LOOP = 1 }; /* m_MotionType */
+
     void initPlay();
-    void movePlay(int, f32);
-    void movePlaySetMotionParam(int, f32);
-    void movePlaySetColorParam(int, f32);
+    void movePlay(int cut, f32 frame);
+    void movePlaySetMotionParam(int cut, f32 frame);
+    void movePlaySetColorParam(int cut, f32 frame);
     void movePlayMotion();
     void movePlayColor();
     void movePlayPendulum();
     void movePlaySuspend();
     void quitPlay();
-    int isMotionFrame(u8, u8, f32) const;
-    f32 getMotMainPassing(u8, u8, f32) const;
-    int getMainMotionLength(int) const;
-    int getLoopMotionLength(int) const;
-    int getMainColorLength(int) const;
-    int getLoopColorLength(int) const;
-    void ctrlChildObj(bool, bool);
+    int isMotionFrame(u8 cut, u8 type, f32 frame) const;
+    f32 getMotMainPassing(u8 cut, u8 type, f32 frame) const;
+    s16 getMainMotionLength(int cut) const;
+    s16 getLoopMotionLength(int cut) const;
+    s16 getMainColorLength(int cut) const;
+    s16 getLoopColorLength(int cut) const;
+    void ctrlChildObj(bool disp, bool first); /* first: it was hidden until now */
 
-    cObjBase *m_pObj;           /* 0x000 */
-    int field_0x04;             /* 0x004 */
-    u8 m_ObjNo;                 /* 0x008 */
-    s8 m_MotionType;            /* 0x009 */
-    s16 m_MotionNo;             /* 0x00A */
-    int m_LoopTimes;            /* 0x00C */
-    f32 m_MotionFrame;          /* 0x010 */
-    int field_0x14;             /* 0x014 */
-    int field_0x18;             /* 0x018 */
-    f32 field_0x1c;             /* 0x01C */
-    int field_0x20;             /* 0x020 */
-    u16 field_0x24;             /* 0x024 */
-    u8 field_0x26[0x2];         /* 0x026 */
-    cGameObj *field_0x28;       /* 0x028 */
-    pl01 *field_0x2c;           /* 0x02C */
-    int field_0x30;             /* 0x030 */
-    int field_0x34;             /* 0x034 ? */
-    pl01 *field_0x38;           /* 0x038 ? */
-    cOmWeapon *field_0x3c;      /* 0x03C */
-    int field_0x40;             /* 0x040 */
-    cEventActorCut *field_0x44; /* 0x044 ? */
-    /* size 0x48 */
+    cObjSimple *m_pObj;          /* 0x00 */
+    int m_Id;                    /* 0x04 eObjId */
+    u8 m_ObjNo;                  /* 0x08 */
+    s8 m_MotionType;             /* 0x09 */
+    s16 m_MotionNo;              /* 0x0A the cut of the motion */
+    int m_LoopTimes;             /* 0x0C */
+    f32 m_MotionFrame;           /* 0x10 */
+    MOTION_DATA *m_pMotion;      /* 0x14 */
+    MOTION_DATA *m_pMotionOld;   /* 0x18 that of the last frame */
+    f32 m_ColorFrame;            /* 0x1C */
+    MOTION_DATA *m_pColorMotion; /* 0x20 */
+    u16 m_Flag;                  /* 0x24 */
+    cObjBase *m_pChildParent;    /* 0x28 on whom m_pChild hung before the scene */
+    cObj *m_pChild;              /* 0x2C hair, clothes and so on that hang on it */
+    u32 m_ChildId;               /* 0x30 eObjId */
+    int m_PendulumId;            /* 0x34 eObjId, cObjSimple::SetPendulum */
+    cObj *m_pHide;               /* 0x38 GUESS: the name; it is not shown as long as this one is */
+    cObj *m_pPaper;              /* 0x3C pl00::m_pPaper */
+    int m_ModelId;               /* 0x40 eObjId, the file of its model */
+    cEventActorCut *m_pCut;      /* 0x44 one for each cut */
 };
 
 class cEventActor {
 public:
-    void setActorInfo(cEventActorInfo *, int);
-    void setActorCut(cEventActorCut *, u32);
-    void mapActorCut(cEventActorCut *, int, u32);
+    enum { /* in m_Flag */
+        FLAG_END_CREATE = 0x1,
+        FLAG_ERROR = 0x2 /* not all could be made */
+    };
+    enum { INDEX_NONE = -2 }; /* getObjIndex */
+
+    void setActorInfo(cEventActorInfo *pInfo, int num);
+    void setActorCut(cEventActorCut *pCut, u32 base);
+    void mapActorCut(cEventActorCut *pCut, int num, u32 base);
     int allocateWork();
     void suspendUnneededObj();
     void unsuspendAllObj();
     void startCreateObj();
-    void threadCreateObj(void *);
+    static void threadCreateObj(void *pArg);
     void moveCreateObj();
     int isEndCreateObj() const;
     int isEndNormal() const;
@@ -101,32 +136,30 @@ public:
     void initPlay();
     void movePlay();
     void quitPlay();
-    int getObjIndex(u16, u8) const;
-    cObjBase *getObjPtr(u16, u8) const;
-    int isMotionFrame(s8, u8, u8, f32) const;
-    f32 getMotMainPassing(s8, u8, u8, f32) const;
-    f32 getMotMainPassing(s8) const;
-    int searchObj(eObjId);
-    int getMainMotionLength(s8, int) const;
-    int getLoopMotionLength(s8, int) const;
-    int getLoopMotionLengthNoRepeat(s8, int) const;
-    int isRepeatMotion(s8, int) const;
-    int isHaveMainMotion(s8, int) const;
-    void setSoftColor(u16, u8);
-    s16 debugGetMotionLength(s8, u8, u8) const;
-    int debugGetLoopMotionNo(s8, int) const;
-    int ExtraInitialize(eObjId, int);
-    void ExtraRelease(int);
+    int getObjIndex(u16 id, u8 no) const;
+    cObjBase *getObjPtr(u16 id, u8 no) const;
+    int isMotionFrame(s8 actor, u8 cut, u8 type, f32 frame) const;
+    f32 getMotMainPassing(s8 actor, u8 cut, u8 type, f32 frame) const;
+    f32 getMotMainPassing(s8 actor) const;
+    cObj *searchObj(eObjId id);
+    int getMainMotionLength(s8 actor, int cut) const;
+    int getLoopMotionLength(s8 actor, int cut) const;
+    int getLoopMotionLengthNoRepeat(s8 actor, int cut) const;
+    int isRepeatMotion(s8 actor, int cut) const;
+    int isHaveMainMotion(s8 actor, int cut) const;
+    void setSoftColor(u16 id, u8 no);
+    s16 debugGetMotionLength(s8 actor, u8 cut, u8 type) const;
+    int debugGetLoopMotionNo(s8 actor, int cut) const;
+    int ExtraInitialize(eObjId id, int no); /* 0: something is missing */
+    void ExtraRelease(int no);
 
-    int field_0x00;              /* 0x000 */
-    int m_WorkNum;               /* 0x004 */
-    u8 crntCreateObjNo;          /* 0x008 */
-    u8 field_0x09[0x3];          /* 0x009 */
-    cEventActorInfo *field_0x0c; /* 0x00C ? */
-    cEventActorCut *field_0x10;  /* 0x010 */
-    cEventActorWork *m_pWork;    /* 0x014 */
-    u8 field_0x18[0x4];          /* 0x018 */
-    /* size 0x1C */
+    u32 m_Flag;               /* 0x00 */
+    int m_WorkNum;            /* 0x04 */
+    u8 m_CrntCreateObjNo;     /* 0x08 */
+    cEventActorInfo *m_pInfo; /* 0x0C */
+    cEventActorCut *m_pCut;   /* 0x10 for each figure all its cuts */
+    cEventActorWork *m_pWork; /* 0x14 */
+    u8 field_0x18[0x4];       /* 0x18 */
 };
 
 extern cEventActor EventActor;

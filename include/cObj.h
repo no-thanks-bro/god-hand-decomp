@@ -13,6 +13,11 @@ public:
         MODEL_RELEASED = 0x80000000 /* GUESS: the name; cEmManage forgets such an enemy */
     };
 
+    enum { /* in field_0x2f0; GUESS: the names, for cloth and hair that hang on another object */
+        CLOTH_RESET = 0x1, /* it begins again to swing */
+        CLOTH_FOLLOW = 0x2 /* it is moved to its parent as a whole */
+    };
+
     cObj();
     virtual ~cObj();
     void setId(eObjId id);

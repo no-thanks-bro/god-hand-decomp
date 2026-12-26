@@ -19,6 +19,10 @@ void SetMotionStep(cObjBase *obj, f32 step); /* how far moveMotion goes; 1 = as 
 void SetSeqSEBase(cObjBase *obj, int no); /* GUESS: the name */
 int GetSeqSEBase(cObjBase *obj);
 
+/* A motion can hold numbers of its own beside those of the parts, as a colour (partsNo -1) */
+int MotionIsHaveParam(void *pMotion, int partsNo, int no);
+f32 MotionGetParam(void *pMotion, int partsNo, int no, f32 frame);
+
 int GetSeqSEBase(cObjBase *obj); /* the number of the first sound of an enemy in its file */
 
 #endif
