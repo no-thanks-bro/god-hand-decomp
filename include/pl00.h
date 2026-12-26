@@ -63,6 +63,7 @@ public:
     void R0_move();
     void R0_damage();
     void R0_die();
+    void func_0010BE10(); /* back to R0_MOVE */
     void R0_event();
     void R0_subScreen();
     void R0_cannon();
@@ -219,6 +220,22 @@ public:
     void setSkill(int no, int a);
     int checkCommand(int a); /* 1: a new action has begun */
     bool isPl03();
+    bool func_00124FD8(cGameObj *obj); /* an enemy that lies on the ground */
+    void func_00124540(int a);
+    void func_00129430();
+    void func_00129EB0();
+    void func_0012A8D8();
+    void func_0012BC00(int no, int a); /* sends an OBJ 0x3BE from him, no 0x29 to 0x2F */
+    int func_0012C000(int no);
+    void func_0012BFB8();
+    void func_0012BB38();
+    int func_0012C4F0();
+    void func_0012C708();
+    bool func_0012C748();
+    bool func_0012CA48();
+    void func_0012CDF0(const cVec &pos);
+    bool func_0012CED8();
+    bool func_0012CEF0();
     void addDamage(int damage);  /* by the level of the game */
 
     struct DMG_GIVE {
@@ -311,7 +328,8 @@ public:
     f32 m_SpeedY;            /* 0x1608 of a fall */
     int field_0x160c;        /* 0x160C */
     f32 m_DamageRate;        /* 0x1610 the damage of a blow is multiplied by it */
-    s16 field_0x1614;        /* 0x1614 */
+    s8 field_0x1614;         /* 0x1614 */
+    s8 field_0x1615;         /* 0x1615 */
     s16 field_0x1616;        /* 0x1616 counts down in each frame */
     s16 field_0x1618;        /* 0x1618 the same */
     eSndId m_AttackSe;       /* 0x161C the sound that ends with the blow. GUESS: the names of these two */
@@ -329,6 +347,13 @@ public:
     u8 m_IsAttackStart;      /* 0x1684 GUESS: the name */
     /* size 0x1690 */
 };
+
+/* by the number of the skill. GUESS: the names of this type and of its members */
+struct PL_SKILL_POWER {
+    int m_Power;         /* 0x00 */
+    int field_0x04[4];   /* 0x04 */
+};
+extern PL_SKILL_POWER pl_skill_power_tbl[];
 
 cObjBase *GetJacket(); /* 0 when there is none */
 

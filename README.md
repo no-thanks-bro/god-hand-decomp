@@ -12,7 +12,7 @@ byte-identical copy of the original code. Work in progress.
 </picture>
 
 <!-- progress:begin -->
-**26.59%** of the game's code is matching C: 2,722 of 6,348 functions, 675,548 of 2,540,208 bytes.
+**26.94%** of the game's code is matching C: 2,755 of 6,348 functions, 684,284 of 2,540,208 bytes.
 <!-- progress:end -->
 
 ## Building

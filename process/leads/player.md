@@ -2,7 +2,7 @@
 
 - `pl01` (id 0x101): the hair, `emCloth` with four data sets by the costume (0/1, 2/3, 4/5, 6/7). `Sys.m_pHair`, `pl00` +0x68C. Done.
 - `pl03` (id 0x103): the figure he changes into for 300 frames, `g_EmManage.m_pPl03`; hidden it follows him, active he follows it.
-- `pl00::changePl03` (0x12c540), `setVib` (0x12c348), `addDamage` (0x12c0f8): declared, not written. 0x11a660 is the state in which he changes.
+- `pl00::changePl03` (0x12c540), `setVib` (0x12c348), `addDamage` (0x12c0f8): declared, not written. 0x11a660 (state 70 of R0_move) is the state in which he changes.
 - The state in all of them: `m_Rno0` to `m_Rno3`, set by the inline `setRno(this, a, b, c, d)` of `cPlBase.h`; in `pl03::change` by plain stores, 0, 2 and 3 first, then the members, m_Rno1 among them.
   Tables of member pointers: `static void (pl03::*R0Table[])() = { ... &pl03::R0_scenario }`, called `(this->*R0Table[m_Rno0])()`; index 4 is the virtual `R0_scenario`. In `pl00` the table is 0x3bd0b8.
 - Flag words that the game loads with `lw`, not `lwu`, and tests twice: an `int` member with `flagTest(m, NO)`, set by `|= 1 << NO`, `&= ~(1 << NO)` (`li -2`). `pl00::m_PlFlag` (0x15F4) shows the same `lw`: try `int` there.
@@ -15,11 +15,24 @@
 - Input (names in `pl00.h`): 0x604 to 0x620 the two sticks (`Sys.m_Key`, direction by `capVu0Atan2(-x, y)`, power is the square, pushed over 100), 0x621 to 0x626 the buttons (a press counts for 3 frames),
   0x627, 0x628: the left stick pushed forward twice within 10 frames.
 - 0x5D8: a number, 4 = another speed (0x15F0 is 0.7f, else 0.88f). 0x5F4 is set to 0 when 0x5F8 has run down. 0x5FC: frames, at the end the effects with 5 are removed (`KillEffect`). 0x600: 1.0f to 2.4f by the stage.
-- 0x678: his `cDamageTake`, 0x67C, 0x680, 0x684 its shapes; they are off while 0x1603 is not 0. 0x5B0 to 0x5D4: five pairs of a damage unit and a number (GUESS: `cDamageGive` and its shape).
+- 0x678: his `cDamageTake`; its shapes are off while 0x1603 is not 0.
 - 0x690: the nearest enemy (0x291010 of `g_EmManage`, first in front of him, then all around). 0x694: a `cEm00`.
 - 0x6A8 `m_pPaper` (named hair before): `cSaveManager` keeps it as `isPaper`. The hair is 0x68C.
 - 0x648, 0x1600 to 0x1603, 0x1616, 0x1618, 0x15D0: counters that run down by one in a frame. 0x15F8, 0x15FC: the game's own words are `CamDir` and `JoyDir`.
 - 0x15F4 bits: 0x1000 the other figure is there (no walls), 0x2000 no walls, 0x80 no ground (a jump), 0x40000 one more bit in 0x258; every frame only 0xFE000076 stays.
 - 0x1604 is taken from the speed of the fall 0x1608 while that is not 0. 0x630: the place before the last one.
 - The constructor and `Initialize` are written: five `cDamageGive` with one shape each (`m_DmgGive`), the meshes of the hands (`m_pMeshGodHand`, `m_pMeshGodArm`, `m_pMeshHandR`, `m_pMeshHandL`).
-- Groups of near-copies, not begun: 0x118b68 (0x119750, 0x118690, 0x119bf0, 0x118158, 0x1179c8, 0x1191a0), 0x111750 (0x112318, 0x111210, 0x1114b0, 0x1125a0, 0x1127f8, 0x113228, 0x1134c8).
+
+## `pl00`, the states: how to write one
+
+- `tools/dk.sh python3 process/tools/em_draft.py --class pl00 0x111750 ...` writes `scratch/d/111750.c`, for the small states often the final text (`func_00111010`, `func_00113F68` matched as they came). The first run takes
+  about 5 s for each, then m2c's text is kept in `scratch/d/*.raw`: change the tool, run it again (delete the .raw after a rename). `m_pData[n] + (u32)m_pData` is `DATA(n)`.
+  Compile many at once with `try.py src/pl00.cpp -f func_00111750__4pl00 --variants FILE`, six at a time by `xargs -P 6` in one container call.
+- By hand after the tool: `m_ComboCnt = 0; m_ComboNo = 0;`, then `setAttack1/2`; `field_0x3ac |= 0x800; field_0x674 = 0.05f;` in this order; `if (checkCommand(1)) { ...; return; }` in front of these two.
+- Tables: `m_Rno0` -> `R0Table` (0 move, 1 damage, 2 die, 4 event, 5 sub screen, 6 cannon game); `m_Rno1` -> `R1MoveTable` (71), `R1DamageTable` (38), `R1DieTable` (2). The numbers stand behind the names in `pl00.h`.
+- States known by who sets them: 51 `setJump`, 52 `setIgnition`, 53 `lookCliff`, 54 `setPyramidIn`, 69 `setEventWait`, 56 to 67 and the damage states 8 to 37 `setCatched` (an enemy holds him, `m_pCatchEm`).
+  26 to 43: the blows of the god reel (`CoreSave.useGodItem()` with the first hit, `setGodHandEffect`, slower time by `g_EmManage.SetSpeedRate(0.1f)`).
+- Helpers: `clearTarget`, `turnTarget(speed)`, `setPartsCam`, `clearMotionCam`, `setGodHandEffect` / `endGodHandEffect`, `setAttack1/2(damage, part, type, seBlk, seNo)` with `moveAttack` (0x10a438, `part` is its switch, 40 shapes, as in `cEm00`),
+  `isAttackHit(any)`, `checkCommand(a)` (0x123938, 1 = a new action has begun), `setNextCombo`, `setSkill(no, a)` (0x1269e0), `stopAttackSe()`, `clearActionButton`, `dropWeapon`, `dropThrowObj`, `damageWeapon`, `setCatchPos(em, ofs, mode, angY)`.
+- Bits that need this form: `and; sltu $zero` = `bool ret = false; if (m_PlFlag & BIT) ret = true; return ret;`; `lbu` of one byte of the word = `if (m_PlFlag & BIT) return 1; return 0;`.
+- 0x125048: the roulette of the god reel; it is the biggest one left beside `setSkill`, `moveAttack`, `Move`, `checkCommand`. Written as whole: the constructor to `Initialize` and the small ones; see the `INCLUDE_ASM` lines for the rest.

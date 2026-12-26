@@ -117,6 +117,8 @@ def tidy(t):
         t=re.sub(r'^ *(temp_\w+) = m_Rno2;\n((?:.*\n){1,3}?)( *switch \()\1\)',r'\2\3m_Rno2)',t,flags=re.M)
         t=re.sub(r'^ *(temp_\w+) = CoreSave\.getCostumeNo\(\);\n( *switch \()\1\)',r'\2CoreSave.getCostumeNo())',t,flags=re.M)
         t=re.sub(r'^( *field_0x674 = \S+;\n)( *field_0x3ac \|= 0x800;\n)',r'\2\1',t,flags=re.M)
+        t=t.replace('g_HeatSys->','g_HeatSys.').replace('0x123)','291)').replace('D_007474A8','Sys.m_Pad[0].m_Push')
+        t=re.sub(r'\bSeCall\((\d+), (\w+), this,',r'SeCall((eSeBlk)\1, \2, *this,',t); t=re.sub(r'\b(\d+)U\b',r'\1',t)
         t=re.sub(r'\bg_HeatSys\.unk10\b','g_HeatSys.m_HeatMode',t)
         t=re.sub(r'^( *)motion = (DATA\(\d+\));\n *seq = (DATA\(\d+\));\n((?:.*\n){0,4}?)( *SetMotion\(this, )motion, seq,',r'\4\5\2, \3,',t,flags=re.M)
     # single loads used once
