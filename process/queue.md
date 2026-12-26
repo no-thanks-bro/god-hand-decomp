@@ -33,6 +33,11 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 ## Phase 2: mass work
 
+**First of all: near-copies of finished functions** (`tools/similar.py --clusters`; 622 groups hold 2,465 functions, 329 KB follow from a finished member). One agent takes several groups, 20 to 30 KB: 0x18f858 (5 of 17 open, 916 bytes each), 0x1a34c0 (6 of 15),
+0x1aedb0 (18 of 23), 0x1afe10 (4 of 13), 0x1aa188 (3 of 7), 0x1b39d0 (6 of 32), 0x172850 (1 of 5). Then groups without a finished member, the largest gain first: 0x118b68 (7), 0x3139e0 (56), `Event:0xa960` (13), 0x111750 (8), 0x1e2008 (9), 0x1a8b38 (4).
+**Headers next:** `cEm63`, `cEm66`, `cEm6b`, `cEm6c`, `cOm60`, `cOmWeapon` (whole class): one part, before the rest of `cEm00`.
+The parts below were cut to 8 to 12 KB: hand out two or three neighbours together.
+
 94 files of main (267,844 bytes) have no function with vector code. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part. **Header first, landed at once**: finished rooms wait for several of them.
 
 **Part S1c:** `cRoomSave`: `initEm` (84.7%), `loadWait` (95.5%), parked, not tried with `-g`. `cEmWrap` (0x295978, 2,268; `process/leads/cEmWrap.md`; its headers are there but `cEma2`).
@@ -63,5 +68,5 @@ Shared base files first: their inline functions, types and names serve all other
 **Player:** `pl01`, `pl03` first, then `pl00` (150,796, in slices). **Effects** (lane 9, with `packet.h`: `esp32`, 31, 19, then `espStrip`; `process/leads/effects.md`; whole: `esp16`, 24, 26, 33)**:** the parked rest of `esp30`, 38, 35, then `esp29`, 21, 05, 25, then the others by size; `espSys` (7,672), `espStrip`, `classCFILTER_TAG` (46,380).
 **Minigames, one lane each:** `BlackJackId`, `BlackJack`; `PokerId`, `Poker`; `slot_id`, `slot_reel`, `Slot1`, `Slot2`; `dogRaceDraw`, `DogRace`; `ColiseumEmSelect`. **Other:** `CustomIDWork`, `cIDBase`, `cSeData`, `cSescr`, `emCloth`, `HideModelMgr`, `file_1038e0`, `dbObj`, `McPort`, `Event`.
 
-Written by the main session from `tools/similar.py --clusters` and `tools/units.py --list`, in parts of 8 to 12 KB, owners of shared types first. `0x30fe68` (10,400 bytes, one `switch` that makes objects) and the 38 other functions of more
+Written by the main session from `tools/similar.py --clusters` and `tools/units.py --list`, in parts of 20 to 30 KB, owners of shared types first. `0x30fe68` (10,400 bytes, one `switch` that makes objects) and the 38 other functions of more
 than 1,000 instructions are parts of their own, begun early.

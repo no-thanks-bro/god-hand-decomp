@@ -34,7 +34,7 @@
 ## Decisions
 
 - Every distinct game function counts once, main and modules together. Every lane lands its own work.
-- Parts of 8 to 12 KB. Agents stop at 150,000 to 200,000 tokens of context; `.claude/hooks/agent_guard.py` enforces it and refuses waiting loops.
+- Since 26 December 2026: parts of 20 to 30 KB, near-copies of finished functions first, headers before the parts that need them (`process/playbook.md` §4). Agents stop at 240,000 to 300,000 tokens of context; `.claude/hooks/agent_guard.py` enforces it and refuses waiting loops.
 
 ## Approvals by the user
 
