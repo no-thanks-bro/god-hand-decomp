@@ -143,6 +143,12 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `getMotionFlag()` (0x276468) gives 0 or 2; all callers put it into a `u16`.
 - `field_0x740`, 744, 748 are a `cEm63 *`, `cEm66 *`, `cEm6b *`, 0x74C and 0x750 `cEm6c *` (0x276228 calls 0x27d300, 0x27e950, 0x280db8, 0x283070 of these classes). 0x6EC, 6F0, 6F4, 6F8, 6FC, 700, 704, 708, 734 are all
   `cOmWeapon *` (0x1cf3a8). `setPos`, `setSuspend` and 0x275d68 wait for the headers of these classes; they are plain lists of calls.
+- Read, not written yet: `setPos` (0x276228) copies the position to `*m_pPos`, 0x490 and 0xB0, then `calcParts`, `m_IK.InverseKinematics(this)`, `calcWorldParts`; then for each object that is there its "follow" function and `calcParts`, in this order:
+  0x6EC, 6F0, 6F8, 6FC, 700, 704, 708, 734, 6F4 (0x1cf3a8), 70C (0x1c2378), 740 (0x27d300), 744 (0x27e950), 748 (0x280db8), 74C, 750 (0x283070).
+  0x275d68: only for the kind 0x264 (`OBJ_ID_EM64`) and with 0x740 set: `return cEm63::0x27dd00() != 0`, else 0 (called by 0x139ff8, which reads the result).
+- The "follow" functions 0x27d300, 0x27e950, 0x280db8, 0x283070 have the same code (also 0x279b20, 0x279ff0); 0x1cf3a8 begins alike. In `cEm6c`: 0x1580 the object it hangs on, 0x1584 the number of its part, 0x1590 the place relative to that part;
+  it takes the rotation (0x100), 0x24C and the bit 0x10 of 0x250 from that object. The offsets in the three other classes are not read yet.
+- `tools/card.py` finds the named functions of `cEm00` that are still assembly (`setPos`, `setSuspend`) only by address.
 - 0x276618 and 0x2767e8 are the initialisation of two `static cVec` arrays at 0x585040 (7 places of the room, 0x242b68) and 0x5850b0 (the origin, seven users): write them with the first user.
 
 ## cEm00: functions
