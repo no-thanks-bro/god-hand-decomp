@@ -195,6 +195,7 @@ public:
     void BgmControl();
     void SetBgmState(eBgmState state);
     void BattleBgmAllPause(f32 a);
+    void BattleBgmAllPauseOff(f32 a); /* GUESS: the name */
     void BgmEventSet(eBgmReqNo no, int a, int b);
     void BgmEventStart(eBgmReqNo no, int a, int b);
     void BgmEventFade(eBgmReqNo no, f32 a, f32 b, f32 c);

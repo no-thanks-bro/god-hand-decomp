@@ -82,4 +82,12 @@ struct PACKET_HEAD {
     }
 };
 
+/* the packet of Gp_draw_poly4, as far as others change it */
+struct GP_POLY4_WORK {
+    PACKET_HEAD head;    /* 0x00 */
+    PACKET_REG texFlush; /* 0x20 */
+    PACKET_REG alpha;    /* 0x30 */
+    PACKET_REG test;     /* 0x40 */
+};
+
 #endif

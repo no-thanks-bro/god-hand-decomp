@@ -12,6 +12,7 @@ enum eOtType {
     OT_TYPE_4 = 4,
     OT_TYPE_6 = 6,
     OT_TYPE_7 = 7,
+    OT_TYPE_8 = 8,
     OT_NUM = 10, /* in the order of the numbers, without the lists of type 10 */
     OT_MAX = 11
 };

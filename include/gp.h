@@ -27,9 +27,13 @@ public:
     u64 m_Unknown40; /* 0x40 flag 0x80 */
 };
 
+struct GP_POLY4_WORK;
+
+void Gp_draw_line(const f32 (*pos)[4], u32 color, u32 num, eOtType otType, u32 otNo, const GP_INFO *info);
 void *Gp_alloc(u32 size); /* room for a packet of this frame, 0: none is left. GUESS: the name */
 void Gp_draw_poly3(const f32 (*pos)[4], u32 color, u32 num, eOtType otType, u32 otNo);
-void Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *info, eOtType otType, u32 otNo);
+/* gives the packet, 0: there is no room for one */
+GP_POLY4_WORK *Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *info, eOtType otType, u32 otNo);
 
 /* GUESS: the name. A rectangle of one colour, turned by angle; places and sizes in 1/16 of a pixel. */
 void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const GP_INFO *info, eOtType otType, u32 otNo, u32 corner);

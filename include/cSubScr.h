@@ -25,14 +25,76 @@ void Circle_line2(const f32 *pPos, f32 radius, u32 color, bool, int);
 /* Opens and closes the screens, one after the other. */
 class cSubScr {
 public:
+    /* m_Step */
+    enum {
+        STEP_NONE = 0,
+        STEP_START = 1,          /* the picture of the game gets dark */
+        STEP_OPEN = 2,
+        STEP_OPEN_WAIT = 3,
+        STEP_FADE_IN = 4,
+        STEP_MAIN = 5,
+        STEP_CHANGE = 6,         /* the screen gets dark, m_NextId follows */
+        STEP_CHANGE_CLOSE = 7,
+        STEP_END = 8,            /* the screen gets dark, the game follows */
+        STEP_END_CLOSE = 9,
+        STEP_SAVE = 10,          /* SUB_SCR_SAVE */
+        STEP_SAVE_MAIN = 12,
+        STEP_SAVE_END = 13,
+        STEP_LOAD = 14,          /* SUB_SCR_LOAD */
+        STEP_LOAD_MAIN = 15,
+        STEP_LOAD_END = 16,
+        STEP_MOVIE = 17,         /* SUB_SCR_BONUS_MOVIE */
+        STEP_MOVIE_MAIN = 18,
+        STEP_MOVIE_END = 19,
+        STEP_CHANGE_PL_WAIT = 20, /* until the player has left his screen */
+        STEP_END_FADE_IN = 21
+    };
+
+    /* m_Flag */
+    enum {
+        FLAG_START_NO_FADE = 0x01,
+        FLAG_OPEN_NO_FADE = 0x02, /* only for the first screen */
+        FLAG_END_NO_FADE_IN = 0x10,
+        FLAG_END_NO_FADE = 0x20,
+        FLAG_CHANGE = 0x80        /* the next screen opens behind another one */
+    };
+
+    /* m_FadeStep of m_FadeColor */
+    enum {
+        FADE_STEP_CLEAR = 0,
+        FADE_STEP_DARK = 1,
+        FADE_STEP_IN = 2,
+        FADE_STEP_OUT = 3
+    };
+
+    enum {
+        FADE_FRAME = 15,
+        FADE_COLOR_FRAME = 4
+    };
+
     struct SCREEN {
         eSubScrId id;      /* 0x0 */
         cSubScrBase *pScr; /* 0x4 */
     };
 
+    cSubScr();
+    bool entry(cSubScrBase *pScr, eSubScrId id); /* false: there is no free place */
+    cSubScrBase *search(eSubScrId id);
+    int getFreeNo(); /* -1: none */
     void init();
     void clearHistory();
-    void SubScrOn(eSubScrId id, u8 a, u8 b);
+    void forceClose(); /* at once, without the fades */
+    /* mode: m_Mode of the screen, flag: FLAG_... */
+    void SubScrOn(eSubScrId id, u8 mode, u8 flag);
+    void move();
+    void trans();
+    void moveFade();
+    void transFade();
+    /* these three: true: it is over */
+    bool moveSave();
+    bool moveLoad();
+    bool moveMovie();
+    cSubScrBase *getScreen();
     void finish();
 
     bool isFirst() { /* GUESS: the name; the menu was opened, not another screen by itself */
@@ -40,6 +102,13 @@ public:
             return true;
         }
         return false;
+    }
+
+    void resetHistory() { /* GUESS: the name; the same as clearHistory */
+        for (int i = 0; i < SUB_SCR_NUM; i++) {
+            m_History[i] = SUB_SCR_NONE;
+        }
+        m_HistoryNum = 0;
     }
 
     SCREEN m_Screen[SUB_SCR_NUM];      /* 0x000 */

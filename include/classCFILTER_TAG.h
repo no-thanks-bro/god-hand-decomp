@@ -7,6 +7,7 @@
 /* only what other files use */
 class classCFILTER_TAG {
 public:
+    void initialize();
     void roomInit();
     void Filter_main();
 };
