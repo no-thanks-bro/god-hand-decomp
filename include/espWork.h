@@ -62,6 +62,7 @@ enum eEspId
 
 class cObj;
 struct tagEFF_PARAM;
+struct PACKET_REG;
 struct ESP_CONTROL;
 
 /* With this the owner of an effect changes it while it is there. GUESS: all names */
@@ -109,6 +110,7 @@ public:
 
     enum
     {
+        FLAG_OWN_ALPHA = 7,    /* does not fade with its object */
         FLAG_NO_SPEED_RATE = 8 /* number of a bit in m_Flag: moves with espSys::m_SpeedRate, see scaleSpeed */
     };
 
@@ -130,6 +132,8 @@ public:
     virtual void vfunc_15();
     virtual void draw(); /* return type ? */
 
+    void addOt(int z, void *pPacket, int unknown); /* puts a packet into the drawing list. GUESS: the name */
+    void setAlphaReg(PACKET_REG *pReg);            /* by m_BlendId */
     int stepVanish(); /* 1: it is gone now */
     void killOf(cObj *pOwner, int ownerId);
     /* GUESS: the names of both */
@@ -240,9 +244,9 @@ public:
     u8 field_0x23e;       /* 0x23E ? */
     s8 field_0x23f;       /* 0x23F */
     f32 field_0x240;      /* 0x240 */
-    s8 field_0x244;       /* 0x244 ? */
-    u8 field_0x245;       /* 0x245 */
-    u8 field_0x246;       /* 0x246 */
+    s8 m_PatPicNo;        /* 0x244 number of the picture in the texture */
+    u8 m_PatCols;         /* 0x245 pictures beside each other in the texture */
+    u8 m_PatRows;         /* 0x246 pictures below each other */
     u8 m_BlendId;         /* 0x247 how it is mixed with the picture */
     u8 field_0x248[0x1];  /* 0x248 */
     s8 m_PointNum;        /* 0x249 points of a strip (espStrip) */
@@ -252,7 +256,7 @@ public:
     u8 m_VanishCnt;       /* 0x24D whole part of m_VanishTimer */
     u8 field_0x24e[0x2];  /* 0x24E */
     f32 m_VanishTimer;    /* 0x250 */
-    f32 field_0x254;      /* 0x254 */
+    f32 m_DepthOffset;    /* 0x254 so far behind its place it is drawn */
     f32 field_0x258;      /* 0x258 ? */
     void *m_pTim2Sub;     /* 0x25C */
     f32 field_0x260;      /* 0x260 ? */

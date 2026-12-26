@@ -7,8 +7,6 @@
 #include "texture.h"
 
 extern "C" {
-u64 func_00151368(cVram *vram, int no);
-int func_00151398(cVram *vram, const void *file, int no);
 int func_00155138(MESH *mesh);
 int func_00155248(MESH *mesh);
 int func_00155358(MESH *mesh, void *buf, cHeap *heap);
@@ -133,13 +131,13 @@ INCLUDE_ASM(setTexture__4MESHiPCUci);
 void MESH::setTexture(int no, const void *pTexFile, int func) {
     cMeshData data(m_pData);
     int num = data.getPartNum();
-    int first = func_00151398(&cVram_work, pTexFile, no);
+    int first = cVram_work.load(pTexFile, no);
     int frame = Sys.m_FrameNo & 1;
     for (int i = 0; i < num; i++) {
         cMeshPart part(data.getPart(i));
         if (part.getTexNo() != MESH_DATA::TEX_NONE) {
             TEX_PACKET *pTex = m_pTex[frame][i];
-            pTex->tex0 = func_00151368(&cVram_work, first);
+            pTex->tex0 = cVram_work.getTex0(first);
             pTex->tex0Bits.CBP += m_ClutOfs;
             pTex->tex0Bits.TFX = func;
         }

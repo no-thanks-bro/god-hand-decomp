@@ -20,12 +20,12 @@ Not tried yet: a head like that of `espStrip` below.
 - ZBUF with `0x3A` in bits 24 on = `SCE_GS_PSMZ16S`; the effects have `0x0A` there.
 - Next small ones, not begun: 0x1509a0 (`texture`, 260 bytes, a loop of 0x280 passes), 0x15e510, 0x15e708, 0x15e8b8 (`Quaternion_2`), 0x154da0 (`IK`). `Gp_draw_line` (0x15b138) returns its packet, also NULL; `gp.h` has `void` for this family where it is declared: check the others.
 
-## The strip of `espStrip` (0x2edf70, 0x2ec398; filled in by the `setup` of `esp31`, `esp32`): read, not written
+## The strip of `espStrip`
 
-- Head, offsets from the start: 0x00 tag and `VIF1_DIRECT` with qwc made from the byte size (`srl 4; addiu -1`), `vif[0]` is 0 here, not `VIF1_FLUSH`; 0x10 GIF tag, nloop 7, its registers written as two words (0xE, 0);
-  0x20 TEST_1 (0x5000D, with `m_Flag` 0x1000 0x3000D), 0x30 ALPHA_1 by 0x3002b0 (`m_BlendId`), 0x40 CLAMP_1 0, 0x50 TEX0_1 from `cVram_work` (0x151398 the number, 0x151368 the value), 0x60 RGBAQ,
-  0x70 ZBUF_1 (0xA0000F8, zmsk = `m_Flag` 0x80000 not set), 0x80 FRAME_1 (0x70, width of `DISPLAY_W` / 64, mask 0xFF000000 without flag 0x1000 of the data), 0x90 second GIF tag.
-- From 0xA0 0x40 bytes for each point: ST, XYZ, ST, XYZ (with flag 8 of `field_0x2e0` 0x60 for each). Behind the points ZBUF_1 and FRAME_1 again. Size: `num * 0x40 + 0xF0` (0x60 with flag 8), two of them, 0x2ebd10.
-- 0x2ff748 puts it into the list, by `m_Flag` and 0x101.
-- `esp31`, `esp32` `setup` set in both packets of `m_pPacket`: RGBAQ (0x80, 0x80, 0x80, 0x80, 1.0f) at 0x60, then s and t of each point (`m_Flag` 0x10000000 turns s, 0x08000000 t), member by member through `m_pPacket[0]` and `[1]`.
+- Read completely and written: `process/parked/espStrip/Trans__8espStrip.cpp` (66%, what is open stands at its head); `TransSmooth` is the same with `getSmoothPoint`. Types in `espStrip.h`.
+- `m_StripFlag`: 1 more than one picture, 2 thin ends, 4 a second row of points, 8 a colour for each corner (`m_pColorPacket`). `m_DivNum` other than 1: `TransSmooth`.
+- Helpers that all effects with a packet use, all found here: `setAlphaReg`, `addOt` (`espWork.h`), `cVram::load` / `getTex0` (`texture.h`), `getTex0Size` (0x2d5080), `ESP_COLOR::operator*` and `clamp` (`espSys.h`), `cModel::getAlpha`.
+- The words of the first quadword are written VIF1_NOP first; the second half of the GIF tag as two words. `if (flag) data = A; else data = B;` then `addr`: both arms written out. `if (x < 3) type = 1; else type = 2;` gives `slti; movn`.
+- A test on a flag that goes into a register or stays in a variable (`sltu`, `sltiu`) is a `bool` variable.
+- Depth in the list: `z = (int)w` of the first point on the screen (at least 1) + 50.
 - `esp19` has no packet: 0x2f1758 reads the depth buffer back (`sceGsSetDefStoreImage`) and compares a few places around the light; its `Trans` (0x2f1750) is empty.

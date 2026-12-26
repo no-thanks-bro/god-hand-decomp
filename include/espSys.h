@@ -68,6 +68,44 @@ struct ESP_COLOR
         b = blue;
         a = alpha;
     }
+
+    ESP_COLOR &operator*=(f32 s) {
+        r *= s;
+        g *= s;
+        b *= s;
+        a *= s;
+        return *this;
+    }
+    ESP_COLOR operator*(f32 s) const {
+        return ESP_COLOR(*this) *= s;
+    }
+    /* GUESS: the name */
+    void clamp(f32 min, f32 max) {
+        if (r < min) {
+            r = min;
+        }
+        if (g < min) {
+            g = min;
+        }
+        if (b < min) {
+            b = min;
+        }
+        if (a < min) {
+            a = min;
+        }
+        if (r > max) {
+            r = max;
+        }
+        if (g > max) {
+            g = max;
+        }
+        if (b > max) {
+            b = max;
+        }
+        if (a > max) {
+            a = max;
+        }
+    }
 };
 
 /* What the caller of SetEffect wants to be different. */

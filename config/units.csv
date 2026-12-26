@@ -325,6 +325,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x2e9b68,esp07,class,block,2,,
 0x2ea908,esp08,class,block,2,,
 0x2ebc50,espStrip,class,block,2,,
+0x2efb40,esp15,class,block,2,,
 0x2efca8,esp16,class,block,2,,
 0x2f00e0,esp18,class,block,2,,
 0x2f11f0,esp19,class,block,2,,

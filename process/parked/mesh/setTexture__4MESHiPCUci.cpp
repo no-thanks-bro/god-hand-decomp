@@ -5,7 +5,7 @@ void MESH::setTexture(int no, const u8 *pExchange, int func) {
     cMeshData data(m_pData);
     int num = data.getPartNum();
     if (m_Flag & TEX_ONE) {
-        int first = func_00151398(&cVram_work, m_pTexFile, no);
+        int first = cVram_work.load(m_pTexFile, no);
         int frame = Sys.m_FrameNo & 1;
         for (int i = 0; i < num; i++) {
             cMeshPart part(data.getPart(i));
@@ -18,7 +18,7 @@ void MESH::setTexture(int no, const u8 *pExchange, int func) {
             }
             if (texNo != MESH_DATA::TEX_NONE) {
                 TEX_PACKET *pTex = m_pTex[frame][i];
-                pTex->tex0 = func_00151368(&cVram_work, first + texNo);
+                pTex->tex0 = cVram_work.getTex0(first + texNo);
                 pTex->tex0Bits.CBP += m_ClutOfs;
                 pTex->tex0Bits.TFX = func;
             }
@@ -36,13 +36,13 @@ void MESH::setTexture(int no, const u8 *pExchange, int func) {
             }
             if (texNo != MESH_DATA::TEX_NONE) {
                 TEX_PACKET *pTex = m_pTex[frame][i];
-                pTex->tex0 = func_00151368(&cVram_work, func_00151398(&cVram_work, func_001522C0(&cVram_work, m_pTexFile, texNo), no));
+                pTex->tex0 = cVram_work.getTex0(cVram_work.load(func_001522C0(&cVram_work, m_pTexFile, texNo), no));
                 pTex->tex0Bits.CBP += m_ClutOfs;
                 pTex->tex0Bits.TFX = func;
             }
         }
     } else if (!(m_Flag & TEX_ARCHIVE)) {
-        int first = func_00151398(&cVram_work, m_pTexFile, no);
+        int first = cVram_work.load(m_pTexFile, no);
         int frame = Sys.m_FrameNo & 1;
         for (int i = 0; i < num; i++) {
             cMeshPart part(data.getPart(i));
@@ -55,7 +55,7 @@ void MESH::setTexture(int no, const u8 *pExchange, int func) {
             }
             if (texNo != MESH_DATA::TEX_NONE) {
                 TEX_PACKET *pTex = m_pTex[frame][i];
-                pTex->tex0 = func_00151368(&cVram_work, first + texNo);
+                pTex->tex0 = cVram_work.getTex0(first + texNo);
                 pTex->tex0Bits.CBP += m_ClutOfs;
                 pTex->tex0Bits.TFX = func;
             }
@@ -73,7 +73,7 @@ void MESH::setTexture(int no, const u8 *pExchange, int func) {
             }
             if (texNo != MESH_DATA::TEX_NONE) {
                 TEX_PACKET *pTex = m_pTex[frame][i];
-                pTex->tex0 = func_00151368(&cVram_work, func_00151398(&cVram_work, func_0031CDC0(m_pTexFile, "T32", "TM2", texNo), no));
+                pTex->tex0 = cVram_work.getTex0(cVram_work.load(func_0031CDC0(m_pTexFile, "T32", "TM2", texNo), no));
                 pTex->tex0Bits.CBP += m_ClutOfs;
                 pTex->tex0Bits.TFX = func;
             }

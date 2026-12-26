@@ -4,6 +4,9 @@
 
 #include "types.h"
 
+typedef f32 sceVu0FVECTOR[4] __attribute__((aligned(16)));
+typedef int sceVu0IVECTOR[4] __attribute__((aligned(16)));
+
 extern "C" {
 f32 sceVu0InnerProduct(const f32 *a, const f32 *b);
 void sceVu0ScaleVector(f32 *dst, const f32 *src, f32 s);
@@ -16,6 +19,9 @@ void sceVu0RotMatrixX(f32 (*dst)[4], const f32 (*src)[4], f32 rx);
 void sceVu0RotMatrixY(f32 (*dst)[4], const f32 (*src)[4], f32 ry);
 void sceVu0RotMatrixZ(f32 (*dst)[4], const f32 (*src)[4], f32 rz);
 void sceVu0Normalize(f32 *dst, const f32 *src);
+void sceVu0OuterProduct(f32 *dst, const f32 *a, const f32 *b);
+void sceVu0DivVector(f32 *dst, const f32 *src, f32 q);
+void sceVu0FTOI4Vector(int *dst, const f32 *src); /* 4 bits behind the point */
 }
 
 #endif

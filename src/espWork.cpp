@@ -107,7 +107,7 @@ INCLUDE_ASM(vfunc_08__7espBase);
 
 INCLUDE_ASM(draw__7espBase);
 
-INCLUDE_ASM(func_002FF748);
+INCLUDE_ASM(addOt__7espBaseiPvi);
 
 INCLUDE_ASM(func_002FF8A0);
 
@@ -173,4 +173,4 @@ INCLUDE_ASM(__tf7espWork);
 
 INCLUDE_ASM(__tf7espBase);
 
-INCLUDE_ASM(func_003002B0);
+INCLUDE_ASM(setAlphaReg__7espBaseP10PACKET_REG);

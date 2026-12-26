@@ -14,9 +14,9 @@ void MESH::setExtraTexture(int no) {
             u8 texNo = part.getTexNo();
             if (texNo != MESH_DATA::TEX_NONE) {
                 const void *file = func_0031CDC0(Sys.m_pExtraTex, "T32", "TM2", texNo);
-                int tex = func_00151398(&cVram_work, file, no);
+                int tex = cVram_work.load(file, no);
                 TEX_PACKET *pTex = m_pTex[frame][i];
-                pTex->tex0 = func_00151368(&cVram_work, tex);
+                pTex->tex0 = cVram_work.getTex0(tex);
             }
         }
     } else {
@@ -28,9 +28,9 @@ void MESH::setExtraTexture(int no) {
             u8 texNo = part.getTexNo();
             if (texNo != MESH_DATA::TEX_NONE) {
                 const void *file = func_001522C0(&cVram_work, Sys.m_pExtraTex, texNo);
-                int tex = func_00151398(&cVram_work, file, no);
+                int tex = cVram_work.load(file, no);
                 TEX_PACKET *pTex = m_pTex[frame][i];
-                pTex->tex0 = func_00151368(&cVram_work, tex);
+                pTex->tex0 = cVram_work.getTex0(tex);
             }
         }
     }

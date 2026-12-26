@@ -1,2 +1,4 @@
 image,addr,name,from
 main,0x2ebd10,createBuffer__8espStripP12tagEFF_PARAMUi,ours
+main,0x2edea0,getSmoothPoint__8espStripP4cVecR4cVeci,ours
+main,0x2edf70,TransSmooth__8espStrip,ours

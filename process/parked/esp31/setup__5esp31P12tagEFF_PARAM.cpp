@@ -36,10 +36,10 @@ int esp31::setup(tagEFF_PARAM *pParam) {
     cVec pos = getWorldTranslation();
     for (int i = 0; i < m_PointNum; i++) {
         m_pPoint[i] = pos;
-        m_pPacket[0]->rgbaq.data = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE);
-        m_pPacket[0]->rgbaq.addr = SCE_GS_RGBAQ;
-        m_pPacket[1]->rgbaq.data = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE);
-        m_pPacket[1]->rgbaq.addr = SCE_GS_RGBAQ;
+        m_pPacket[0]->regs.rgbaq.data = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE);
+        m_pPacket[0]->regs.rgbaq.addr = SCE_GS_RGBAQ;
+        m_pPacket[1]->regs.rgbaq.data = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE);
+        m_pPacket[1]->regs.rgbaq.addr = SCE_GS_RGBAQ;
         f32 s = 1.0f;
         if (m_Flag & FLAG_FLIP_S) {
             s = -1.0f;
@@ -48,18 +48,18 @@ int esp31::setup(tagEFF_PARAM *pParam) {
         if (m_Flag & FLAG_FLIP_T) {
             t = -1.0f;
         }
-        m_pPacket[0]->point[i].side[0].st.s = 0.0f;
-        m_pPacket[0]->point[i].side[0].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
-        m_pPacket[0]->point[i].side[0].st.addr = SCE_GS_ST;
-        m_pPacket[0]->point[i].side[1].st.s = s;
-        m_pPacket[0]->point[i].side[1].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
-        m_pPacket[0]->point[i].side[1].st.addr = SCE_GS_ST;
-        m_pPacket[1]->point[i].side[0].st.s = 0.0f;
-        m_pPacket[1]->point[i].side[0].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
-        m_pPacket[1]->point[i].side[0].st.addr = SCE_GS_ST;
-        m_pPacket[1]->point[i].side[1].st.s = s;
-        m_pPacket[1]->point[i].side[1].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
-        m_pPacket[1]->point[i].side[1].st.addr = SCE_GS_ST;
+        m_pPacket[0]->points.point[i].side[0].st.s = 0.0f;
+        m_pPacket[0]->points.point[i].side[0].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
+        m_pPacket[0]->points.point[i].side[0].st.addr = SCE_GS_ST;
+        m_pPacket[0]->points.point[i].side[1].st.s = s;
+        m_pPacket[0]->points.point[i].side[1].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
+        m_pPacket[0]->points.point[i].side[1].st.addr = SCE_GS_ST;
+        m_pPacket[1]->points.point[i].side[0].st.s = 0.0f;
+        m_pPacket[1]->points.point[i].side[0].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
+        m_pPacket[1]->points.point[i].side[0].st.addr = SCE_GS_ST;
+        m_pPacket[1]->points.point[i].side[1].st.s = s;
+        m_pPacket[1]->points.point[i].side[1].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
+        m_pPacket[1]->points.point[i].side[1].st.addr = SCE_GS_ST;
     }
     cMatrix mtx;
     MtxCopy(mtx, getWorldMatrix());
