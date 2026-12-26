@@ -40,7 +40,7 @@ foundation, studies, large functions and functions that stalled; always `model: 
 
 ## 3. How many lanes: by the stage
 
-More than 12 lanes give no more progress per hour, and landing takes three times as long. Usage is not a
+More than 12 lanes gave no more progress per hour while each landing was checked alone (since 26 December 2026 those that wait are checked together: measure again before you change it). Usage is not a
 reason for fewer lanes and is not looked at; the user says when it runs short. Docker has 15.5 GB in all: with other heavy work
 in it (`docker stats --no-stream`) start with 6 to 8 lanes and add the rest when there is room.
 

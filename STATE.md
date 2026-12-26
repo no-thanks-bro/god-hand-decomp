@@ -1,16 +1,18 @@
 # State
 
-**Where we are: 16.77% (26 December 2026): mass work; 2,053 functions in C++.** 6,348 distinct game functions, 2,540,208 bytes
-(main program 5,273 / 2,128,324; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte.
-The user ended the session on 26 December 2026; no agent runs. In a new chat "continue" is enough.
+**Where we are: 36.43% (26 December 2026, evening): mass work; 3,374 of 6,348 functions in C++.** 925,368 of 2,540,208 bytes
+(main program 5,273 functions / 2,128,324 bytes; modules 1,083 / 412,324). All 82 files of the game are rebuilt byte for byte (`tools/verify.sh` passed at the end of the session).
+The user ended the session on 26 December 2026; no agent runs, all 12 lanes are clean, nothing is unlanded. In a new chat "continue" is enough.
 
 **Next steps**
-1. **Lane 3 holds work that is not landed: do not reset it.** `cCollisionSolidManage` (22 of 22 functions), `cCollisionSolid` (15 of 16) and the corrected leftover of `cCollisionUnit` match; the build refuses them because `config/sections.csv` has no start of
-   `.bss` for `cCollisionSolidManage`: `g_CollSolidManage` is at 0x462fc0, the counter `s_SolidNum` at 0x460d18, right behind the type information of `cCollisionSolid` (0x460d10). Find out which of them stands in the file's `.bss` and what the counter really is, enter the start, land.
-2. Hand out by the new rules (`process/playbook.md` §4): parts of 20 to 30 KB, **near-copies of finished functions first**, then the headers of the enemies and weapons, then the rest of `process/queue.md`. All other lanes are clean: `tools/lane.sh sync N`.
-3. Open decisions of the main session: `abs.s` as a helper (two places now, `process/leads/asm_abs.md`: a fresh agent tries to refute it first); `fpuFraction` (`process/leads/asm_conv_review.md`: it needs a full match in a second function, r505 or r501). `itof` was refused: one deciding function only.
-4. Small: `leftovers: 4 wrong` in the build (`cCollisionUnit`, corrected in lane 3; `cEm00`; `cEmManage`; `cOm15`, `process/leads/objects.md`); `tools/units.py` without arguments stops at rows with `names` and an empty `between` (mesh, cObjBaseArray, cOt, cParts).
-5. At each checkpoint: `python tools/propagate.py --start` once, read its commits; measure the pace (`process/playbook.md` §5).
+1. `tools/lane.sh sync N` for all lanes, then launch the twelve parts of the first table of `process/queue.md`, one per lane, at once. Docker has room for 12 lanes.
+2. Decision of the main session: `abs.s` as a helper. Five functions in five files match with it and with nothing else (`process/leads/asm_abs.md`); a fresh agent has to try to refute it first (lane 1 of the queue). Until then `fpuAbs` in `include/fpu.h` is a loop that runs once, marked FAKE, and that loop is refuted as the explanation.
+3. Not done at the last checkpoint: `python tools/propagate.py --start` once, and the reading of three landed functions (`process/playbook.md` §5).
+4. `leftovers: 5 wrong` in the build (`cCockScroll`, `cEm00`, `cEmBase`, `cEmManage`, `cOm15`): lane 12 of the queue. They do not touch the hashes.
+5. The new landing queue has not yet run with many real lanes waiting: look at the first joint landings (`tools/land.sh`).
+
+**Speed** (measured 26 December 2026). Until this day every comparison read hundreds of small files through the slow shared folder. Now the commands work on a copy on the container's own disk that follows each edit (`tools/look.py`, `tools/dk.sh`): `try.py --all` on a small file 1.5 s in place of 30 to 49 s,
+`verify.sh` in the main folder 42 s in place of 3.5 minutes (the load was lower for the second number). Landings that wait are checked together and land together. Pace of the day before most of this was in: about 190 KB per hour with 8 to 12 lanes. **Measure again after two hours of the next session and tell the user the real gain**: it was promised to them.
 
 ## What is known (measured during the set-up)
 
@@ -35,6 +37,8 @@ The user ended the session on 26 December 2026; no agent runs. In a new chat "co
 
 ## Decisions
 
+- The app task that writes "continue" every 30 minutes (`process/playbook.md` §6): the user was asked once and has not answered; do not ask again, do not create it.
+
 - Every distinct game function counts once, main and modules together. Every lane lands its own work.
 - Since 26 December 2026: parts of 20 to 30 KB, near-copies of finished functions first, headers before the parts that need them (`process/playbook.md` §4). Agents stop at 240,000 to 300,000 tokens of context; `.claude/hooks/agent_guard.py` enforces it and refuses waiting loops.
 
@@ -46,7 +50,7 @@ The user ended the session on 26 December 2026; no agent runs. In a new chat "co
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed, on the strict terms of `CLAUDE.md` §4; not in use |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h`, `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi` and `fpuTruncate` of `include/fpu.h` (reviews: `process/leads/asm_vec_review.md`, `asm_rare_review.md`, `asm_sqrt_review.md`, `asm_conv_review.md`). Not allowed: the inline product of two matrices, `itof`, `fpuFraction`, `abs.s` |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h`, `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi` and `fpuTruncate` of `include/fpu.h` (reviews: `process/leads/asm_vec_review.md`, `asm_rare_review.md`, `asm_sqrt_review.md`, `asm_conv_review.md`). Not allowed: the inline product of two matrices, `itof`, `sortMinMax`; open: `fpuFraction`, `abs.s` |
 
 ## Progress log (one line per checkpoint)
 
@@ -57,3 +61,4 @@ The user ended the session on 26 December 2026; no agent runs. In a new chat "co
 - 2026-12-25: 9.45%, 1,192 functions; number added to a vector, product of two vectors and copy of a matrix decided after a review; enemy manager half done.
 - 2026-12-25: 12.28%, 1,488 functions; `-fno-static-dtors` found (main without its sound code); header for drawing packets; `cObj`, `cEvent`, `cEmWrap` complete; the frame of `cEm00` begun.
 - 2026-12-26: 16.77%, 2,053 functions; `ftoi` and `fpuTruncate` decided after a review; `cDamageUnit`, `cSceAtManager`, `cSaveManager`, `cEm00` begun or nearly whole; pace measured: agents were stopped too early and the parts were too small, both changed.
+- 2026-12-26: 36.43%, 3,374 functions; most of the day's gain from `pl00`, `cEm00`, the objects, the cockpit and the `Event` module; drafts of the states nearly final by script; commands work on a fast copy, landings are joined; `sortMinMax` stays not done (`INCLUDE_INLINE`), it is no assembly helper.
