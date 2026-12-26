@@ -1,0 +1,114 @@
+#include <new>
+#include "esp32.h"
+#include "cObj.h"
+#include "mtx.h"
+
+esp32::esp32() {
+}
+
+esp32::~esp32() {
+}
+
+/* the place in the world that lies at offset from the node */
+static cVec getOffsetTranslation(cNode *pNode, const cVec &offset) {
+    cVec local = pNode->getLocalTranslation();
+    cVec next = local + offset;
+    pNode->setLocalTranslation(next);
+    cVec pos = pNode->getWorldTranslation();
+    pNode->setLocalTranslation(local);
+    return pos;
+}
+
+int esp32::setup(tagEFF_PARAM *pParam) {
+    m_StripFlag |= STRIP_SECOND_ROW;
+    m_IsToObj = m_pEst->m_ParamI[0];
+    m_PartsNo = m_pEst->m_ParamI[1];
+    if (m_IsToObj) {
+        if (!m_pObj || !m_pObj->getParts(m_PartsNo)) {
+            return 0;
+        }
+        if (m_ParamFlag & tagEFF_PARAM::FLAG_LINKED_PARTS && m_pObj->getParts(m_PartsNo)->m_pLinked) {
+            cParts *pLinked = m_pObj->getParts(m_PartsNo)->m_pLinked;
+            m_PartsNo = pLinked - m_pObj->getParts(0);
+        }
+    }
+    m_PointNum = m_pEst->m_ParamB[1];
+    if (m_PointNum > POINT_NUM_MAX || m_PointNum == 0) {
+        m_PointNum = POINT_NUM_DEFAULT;
+    }
+    if (!espStrip::createBuffer(pParam, m_PointNum)) {
+        return 0;
+    }
+    m_Offset.x = m_pEst->m_ParamF[0] * 0.01f;
+    m_Offset.y = m_pEst->m_ParamF[1] * 0.01f;
+    m_Offset.z = m_pEst->m_ParamF[2] * 0.01f;
+    m_FollowRate = 1.0f - m_pEst->m_ParamF[3];
+    cVec pos = getWorldTranslation();
+    cVec pos2 = getOffsetTranslation(this, m_Offset);
+    for (int i = 0; i < m_PointNum; i++) {
+        m_pPoint[i] = pos;
+        m_pPoint2[i] = pos2;
+        m_pPacket[0]->rgbaq.data = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE);
+        m_pPacket[0]->rgbaq.addr = SCE_GS_RGBAQ;
+        m_pPacket[1]->rgbaq.data = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE);
+        m_pPacket[1]->rgbaq.addr = SCE_GS_RGBAQ;
+        f32 s = 1.0f;
+        if (m_Flag & FLAG_FLIP_S) {
+            s = -1.0f;
+        }
+        f32 t = 1.0f;
+        if (!(m_Flag & FLAG_FLIP_T)) {
+            t = -1.0f;
+        }
+        m_pPacket[0]->point[i].side[0].st.s = 0.0f;
+        m_pPacket[0]->point[i].side[0].st.t = t * i / (m_PointNum - 1) * m_RepeatT;
+        m_pPacket[0]->point[i].side[0].st.addr = SCE_GS_ST;
+        m_pPacket[0]->point[i].side[1].st.s = s;
+        m_pPacket[0]->point[i].side[1].st.t = m_pPacket[0]->point[i].side[0].st.t;
+        m_pPacket[0]->point[i].side[1].st.addr = SCE_GS_ST;
+        m_pPacket[1]->point[i].side[0].st.s = 0.0f;
+        m_pPacket[1]->point[i].side[0].st.t = m_pPacket[0]->point[i].side[0].st.t;
+        m_pPacket[1]->point[i].side[0].st.addr = SCE_GS_ST;
+        m_pPacket[1]->point[i].side[1].st.s = s;
+        m_pPacket[1]->point[i].side[1].st.t = m_pPacket[0]->point[i].side[0].st.t;
+        m_pPacket[1]->point[i].side[1].st.addr = SCE_GS_ST;
+    }
+    cMatrix mtx;
+    MtxCopy(mtx, getWorldMatrix());
+    cVec zero;
+    MtxSetTrans(mtx, zero);
+    field_0x2e4 = (u8)m_pEst->m_ParamB[0] + 1;
+    if (m_IsToObj && !m_pObj) {
+        return 0;
+    }
+    return 1;
+}
+
+void esp32::update() {
+    espStrip::update();
+    if (m_FollowRate == 1.0f) {
+        for (int i = m_PointNum - 1; i > 0; i--) {
+            m_pPoint[i] = m_pPoint[i - 1];
+            m_pPoint2[i] = m_pPoint2[i - 1];
+        }
+    } else {
+        for (int i = m_PointNum - 1; i > 0; i--) {
+            m_pPoint[i] = m_pPoint[i] + (m_pPoint[i - 1] - m_pPoint[i]) * m_FollowRate;
+            m_pPoint2[i] = m_pPoint2[i] + (m_pPoint2[i - 1] - m_pPoint2[i]) * m_FollowRate;
+        }
+    }
+    m_pPoint[0] = getWorldTranslation();
+    if (m_IsToObj == 0) {
+        m_pPoint2[0] = getOffsetTranslation(this, m_Offset);
+    } else if (m_PartsNo >= 0 && m_pObj->getParts(m_PartsNo)) {
+        m_pPoint2[0] = m_pObj->getParts(m_PartsNo)->getWorldTranslation();
+    } else {
+        m_pPoint2[0] = m_pObj->cParts::getWorldTranslation();
+    }
+    if (!(m_Flag & FLAG_DEPTH)) {
+        for (int i = 0; i < m_PointNum - 1; i++) {
+            m_pPoint[i].z = 65520.0f;
+            m_pPoint2[i].z = 65520.0f;
+        }
+    }
+}

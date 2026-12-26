@@ -38,7 +38,7 @@ public:
     u8 m_RotOrder;         /* 0x140 */
     cParts *m_pNext;       /* 0x144 */
     cParts *m_pParentParts; /* 0x148: the root is the model itself */
-    int field_0x14c;       /* 0x14C */
+    cParts *m_pLinked;     /* 0x14C: GUESS: the name; another part of the same model, may be 0. An effect with tagEFF_PARAM::FLAG_LINKED_PARTS goes to it */
     f32 m_TurnY;           /* 0x150: PARTS_TURN_Y */
     u32 m_PartsFlag;       /* 0x154 */
     int field_0x158;       /* 0x158 */

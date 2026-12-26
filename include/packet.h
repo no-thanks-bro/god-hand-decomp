@@ -20,6 +20,9 @@ enum {
     VIF1_DIRECT = 0x50000000 /* + the number of quadwords that go to the GIF */
 };
 
+/* the q of SCE_GS_SET_RGBAQ: 1.0f */
+#define PACKET_Q_ONE 0x3F800000
+
 /* a register of the GS in a packet */
 struct PACKET_REG {
     union {

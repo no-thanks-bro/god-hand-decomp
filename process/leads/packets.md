@@ -13,6 +13,8 @@ Not tried yet: a head like that of `espStrip` below.
 | `andi 0xFF; dsll 8 / 16 / 24; or` | the four colours of `SCE_GS_SET_RGBAQ` |
 | `sw / swc1 0x0; sw / swc1 0x4; li 2; sd 0x8` | `st.s = ..; reg.st.t = ..; reg.st.addr = SCE_GS_ST;`: written out. In an inline function of the register the loop gets another base address (81% for 100%) |
 
+- The packet of a strip is `ESP_STRIP_PACKET` (`espStrip.h`), its points `point[i].side[0 or 1].st / .xyz`; `esp32::setup` matches with it. `esp09::setup` (0x2ebf98) has the same loop without the second row: copy it.
+- `sd data; load of the pointer again; sd addr`: `m_pPacket[0]->rgbaq.data = ..; m_pPacket[0]->rgbaq.addr = ..`, written out; `set()` gives the number first and one load. A constant q is `PACKET_Q_ONE`.
 - Tag `0x8172 << 45`: strip of triangles, IIP, TME, ABE, PRE, nreg 1. `0x8000 << 45`: no PRE, nreg 1.
 - A loop over the points: `QUAD &quad = p->quad[i];`. A pointer that is counted up gives other registers.
 - ZBUF with `0x3A` in bits 24 on = `SCE_GS_PSMZ16S`; the effects have `0x0A` there.
@@ -26,5 +28,4 @@ Not tried yet: a head like that of `espStrip` below.
 - From 0xA0 0x40 bytes for each point: ST, XYZ, ST, XYZ (with flag 8 of `field_0x2e0` 0x60 for each). Behind the points ZBUF_1 and FRAME_1 again. Size: `num * 0x40 + 0xF0` (0x60 with flag 8), two of them, 0x2ebd10.
 - 0x2ff748 puts it into the list, by `m_Flag` and 0x101.
 - `esp31`, `esp32` `setup` set in both packets of `m_pPacket`: RGBAQ (0x80, 0x80, 0x80, 0x80, 1.0f) at 0x60, then s and t of each point (`m_Flag` 0x10000000 turns s, 0x08000000 t), member by member through `m_pPacket[0]` and `[1]`.
-  So `espStrip::m_pPacket` should be a pointer to such a struct, not `void *`.
 - `esp19` has no packet: 0x2f1758 reads the depth buffer back (`sceGsSetDefStoreImage`) and compares a few places around the light; its `Trans` (0x2f1750) is empty.

@@ -4,12 +4,20 @@
 #include "types.h"
 #include "cNode.h"
 #include "cObj.h"
+#include "Sys.h"
+#include "bit.h"
 #include "espSys.h"
+#include "libvu0.h"
 #include "vec.h"
 
 /* One effect of the effect data. The rest of it is read by the class of the effect. */
 struct EST_DATA
 {
+    enum eFlag2
+    {
+        FLAG2_OWN_SPEED = 0x2000 /* espSys::m_SpeedRate does not count */
+    };
+
     int m_Flag;              /* 0x000 */
     int m_Flag2;             /* 0x004 */
     f32 field_0x08;          /* 0x008 */
@@ -93,7 +101,15 @@ public:
         FLAG_DETACHED = 0x8000,    /* has left its parent */
         FLAG_STOP = 0x10000,       /* does not move */
         FLAG_HIDE = 0x800000,      /* is not drawn */
+        FLAG_DEPTH = 0x1000000,    /* GUESS: a strip without it lies in front of everything */
+        FLAG_FLIP_T = 0x8000000,   /* the picture of a strip lies the other way round */
+        FLAG_FLIP_S = 0x10000000,
         FLAG_KEEP_ROT = 0x40000000 /* keeps its own rotation when it leaves its parent */
+    };
+
+    enum
+    {
+        FLAG_NO_SPEED_RATE = 8 /* number of a bit in m_Flag: moves with espSys::m_SpeedRate, see scaleSpeed */
     };
 
     espBase();
@@ -128,6 +144,13 @@ public:
             }
         }
         return false;
+    }
+    bool isFlag(int no) { return (m_Flag >> no) & 1; } /* GUESS: the name */
+    /* a speed in the units of the usual speed -> the one of this frame. GUESS: the name */
+    void scaleSpeed(cVec &speed) {
+        if ((!(m_pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED) && isFlag(FLAG_NO_SPEED_RATE)) || bitCkTop(Sys.m_Flag5e4, cSys::FLAG5E4_SLOW)) {
+            sceVu0ScaleVector(speed, (const cVec &)speed, EspSys.m_SpeedRate * Sys.m_SpeedRate);
+        }
     }
     f32 getFadeRate() {
         f32 rate = 1.0f;
@@ -222,7 +245,7 @@ public:
     u8 field_0x246;       /* 0x246 */
     u8 m_BlendId;         /* 0x247 how it is mixed with the picture */
     u8 field_0x248[0x1];  /* 0x248 */
-    s8 field_0x249;       /* 0x249 ? */
+    s8 m_PointNum;        /* 0x249 points of a strip (espStrip) */
     u8 field_0x24a;       /* 0x24A */
     u8 field_0x24b;       /* 0x24B */
     u8 m_VanishFrame;     /* 0x24C 0: does not vanish */

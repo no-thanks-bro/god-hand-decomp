@@ -90,7 +90,8 @@ struct tagEFF_PARAM
     enum eFlag
     {
         FLAG_EVENT = 2,    /* made in an event, KillEventEsp removes it */
-        FLAG_EVENT_OBJ = 8 /* the object is looked for by EST_DATA::m_EventObjId */
+        FLAG_EVENT_OBJ = 8, /* the object is looked for by EST_DATA::m_EventObjId */
+        FLAG_LINKED_PARTS = 0x80 /* a strip ends at cParts::m_pLinked */
     };
 };
 
@@ -122,7 +123,7 @@ public:
     int field_0x418;         /* 0x418 ? */
     u8 field_0x41c;          /* 0x41C */
     u8 field_0x41d[0x3];     /* 0x41D */
-    f32 field_0x420;         /* 0x420 */
+    f32 m_SpeedRate;         /* 0x420 how fast the effects move, 1: as usual */
     /* 0x424: virtual table */
     /* size 0x428 */
 };

@@ -10,7 +10,7 @@ static cClassPool<cParts> PartsPool;
 
 cParts::cParts()
     : m_pLocalPos((cVec *)m_LocalMtx.m[3]), m_pPos((cVec *)m_Mtx.m[3]), m_Scale(1.0f, 1.0f, 1.0f),
-      m_WorldScale(1.0f, 1.0f, 1.0f), m_RotOrder(0), m_pNext(NULL), m_pParentParts(NULL), field_0x14c(0), field_0x158(0) {
+      m_WorldScale(1.0f, 1.0f, 1.0f), m_RotOrder(0), m_pNext(NULL), m_pParentParts(NULL), m_pLinked(NULL), field_0x158(0) {
     m_LocalMtx.setUnit();
     m_Mtx.setUnit();
 }

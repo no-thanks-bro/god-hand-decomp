@@ -35,3 +35,5 @@
 - Drawing packets: `process/leads/packets.md` (the head of `espStrip` is read there, not written). Next by size: `esp19` (2,404), `esp32` (2,416), `esp31` (2,816).
 - What they are: 5 a light of the room (`LIGHT_DATA_TBL`, `worldLight.h`), 16 makes other effects, 21 draws itself several times (circle, line), 24 shakes the camera, 25 a model (`cObjTestSet`), 26 lies on the ground, 29 flies to a part of another object, 30 between two parts, 33 far distance, 35 box around the
   camera, 38 shadow below a part.
+- `lbu 0x11D; andi 1` (bit 8 of `m_Flag`): `isFlag(FLAG_NO_SPEED_RATE)`, an inline `bool`; with the test of `FLAG2_OWN_SPEED` and of `Sys` it is `scaleSpeed(speed)` (`espWork.h`), also in 0x2fd078, 0x2fd530, 0x2fd610.
+- Strips: `espStrip::createBuffer(pParam, m_PointNum)` is slot 17, called with the class name; test of the object and of its part in one `if (!a || !b) return 0;` (`esp32::setup`). 0x2f71a0 (`esp36`) is a copy of `getOffsetTranslation` of `esp32.cpp`.

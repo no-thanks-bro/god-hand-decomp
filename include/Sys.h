@@ -34,6 +34,7 @@ public:
     };
     /* numbers of the bits of m_Flag5e4 */
     enum {
+        FLAG5E4_SLOW = 14,      /* GUESS: the effects move with m_SpeedRate, too */
         FLAG5E4_KEEP_LEVEL = 22, /* the level of the game does not change */
         FLAG5E4_MOVIE = 18,     /* a film was started and not stopped */
         FLAG5E4_SAVE_LOAD = 62, /* a screen for saving or loading is asked for or open */

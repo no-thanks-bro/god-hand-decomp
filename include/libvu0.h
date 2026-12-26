@@ -6,6 +6,7 @@
 
 extern "C" {
 f32 sceVu0InnerProduct(const f32 *a, const f32 *b);
+void sceVu0ScaleVector(f32 *dst, const f32 *src, f32 s);
 void sceVu0ScaleVectorXYZ(f32 *dst, const f32 *src, f32 s); /* w is copied */
 void sceVu0ApplyMatrix(f32 *dst, const f32 (*mtx)[4], const f32 *src);
 void sceVu0MulMatrix(f32 (*dst)[4], const f32 (*a)[4], const f32 (*b)[4]);

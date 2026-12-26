@@ -513,7 +513,7 @@ bool cEmManage::startInterval() {
 
 void cEmManage::SetSpeedRate(f32 rate) {
     m_SpeedRate = rate;
-    EspSys.field_0x420 = rate;
+    EspSys.m_SpeedRate = rate;
     scrArray.m_SpeedRate = rate;
 }
 
