@@ -14,10 +14,12 @@
 - `cSubScrGodReel.cpp` begins with the table `SubScrItemScale` (`extern const`), which `cSubScrShopMain` and `cSubScrWaza` read; once with the indexes the wrong way round (0x16bf50: row 5, column language).
 - cIDBase.h, cIDParam.h, cIDManager.h got members and names from here (`cIDWork::HIDE`, `releaseIDData`, `initialize`, `release`, `resetAnim`, `setPackedMessData`).
 - `cSubScr.cpp`: 26 functions written; not begun: 0x15ec60, 0x15eee0, `Draw_Line2`; parked: `Draw_Line_sc`, `drawCircleLine`, `moveMovie` (`process/parked/cSubScr/`). Bits of `Sys` are asked for with `bitCkTop()`, bits 3 and 6 of a word with `flagTest()`.
-- `cSubScrMenu` (0x164ef8, 10 functions, read, nothing written; slots in this order): init, open 0x164f30, close 0x1655d8, move 0x165638, trans 0x165e88, control 0x165eb8,
-  then moveParts 0x1661a0 (move of 0x100, 0x180, 0x230), transParts 0x1661d8 (ring of the level at 0x230, 33 points, `func_0015C410`, `getCommonTexAddr(0x21)`), loadPhoto(char *) 0x166540, type function.
+- `cSubScrMenu`: 8 of 10 functions; parked: `move`, `transParts` (registers only). What was read before writing:
+  then moveParts 0x1661a0 (move of 0x100, 0x180, 0x230), transParts 0x1661d8 (ring of the level at 0x230, 33 points, `Gp_draw_fan`, `getCommonTexAddr(0x21)`), loadPhoto(char *) 0x166540, type function.
   Members: works `m_pWork[31]` at 0x80, 10 at 0x158 (group 0x100), 19 at 0x1D0 (group 0x180), 6 at 0x280 (group 0x230); 0x220 f32 rate of the level; 0x298 the picture, 0x29C its eDvdId;
   s8 0x2A0 photo that is chosen, 0x2A1 photo that is shown, u8 0x2A2 flags (1: changes, 2: loads), 0x2A3 frames until it is loaded, 0x2A4 number of photos. `m_Cursor`: the line, `m_Cursor2`: step of the change (0 to 5).
   Groups: `ID_DATA` 4 with the numbers 0, 1, 2 and texts 3 ("idsubscrmenu"); group 0x180 is 12 of `ID_DATA_COMMON`. Lines lead to WAZA, GOD_REEL, MAP, OPTION, NONE.
   Data: `s16[5]` 0x3bd9d8 = {46, 96, 153, 201, 254} (y of the line); table 0x41f718: 24 times { char path[0x20]; u16 stage; u16 minute; }, "id/photo/orivia_tex001.tm2" on, stage 1 to 6 with 0, 15, 30, 45 each.
   0x5fec58 (`func_002C8EF8` sets it up, +0x10 = number of the blows) is the list of the blows that `cSubScrWaza` uses, too.
+- For cIDManager.h: `ID_DATA_MENU = 4`, `ID_DATA_SLOT = 17`; the classes cast their own `ID_DATA_NO` until these are there.
+- `v *= mtx` (`mtx.h`) instead of `sceVu0ApplyMatrix(v, mtx, v)`: the address of `v` is made anew in a loop, not kept in a saved register.

@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x1661a0,moveParts__11cSubScrMenu,ours
+main,0x1661d8,transParts__11cSubScrMenu,ours
+main,0x166540,loadPhoto__11cSubScrMenuPCc,ours

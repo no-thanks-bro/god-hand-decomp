@@ -226,8 +226,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x1dd068,PokerId,guess,init,2,,
 0x1dfb98,Slot1,guess,names,2,,0x1df940-0x1e0310
 0x1e4730,Slot2,guess,names,2,,0x1e4438-0x1e4e28
-0x1e7118,slot_reel,guess,names,2,,0x1e7118-0x1e71b8
-0x1e7e18,slot_id,guess,names,2,,0x1e7e18-0x1e7ea0
+0x1e7118,slot_id,guess,names,2,,0x1e7118-0x1e71b8
+0x1e7e18,slot_reel,guess,names,2,,0x1e7e18-0x1e7ea0
 0x1e90f8,literals_42bba0,guess,none,2,,
 0x1e90f8,DogRace,guess,names,2,,0x1e8da8-0x1e91f8
 0x1eca80,dogRaceDraw,guess,init,2,,

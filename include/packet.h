@@ -99,4 +99,13 @@ struct GP_POLY4_WORK {
     PACKET_REG test;     /* 0x40 */
 };
 
+/* the packet of Gp_draw_fan, as far as others change it */
+struct GP_FAN_WORK {
+    u8 field_0x000[0x160]; /* 0x000 */
+    PACKET_HEAD head;      /* 0x160 */
+    PACKET_REG texFlush;   /* 0x180 */
+    PACKET_REG alpha;      /* 0x190 */
+    PACKET_REG test;       /* 0x1A0 */
+};
+
 #endif

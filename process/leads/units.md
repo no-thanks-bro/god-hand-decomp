@@ -8,4 +8,4 @@
 - `literals_...`: a block of literals whose file has no function left. Which side its neighbours' functions are on is open.
 - `.data`, `.bss`: start = first variable used by this file only, rounded down to 8. Variables that several files use can be on the wrong side.
 - Libraries: `.data` 0x3c4080 and 0x3f3d18 are guesses.
-- `file_...` and names like `ev_hand1`, `slot_reel` are placeholders by address or subject.
+- `file_...` and names like `ev_hand1`, `dogRaceDraw` are placeholders by address or subject.

@@ -22,7 +22,8 @@ enum {
     SE_NO_DECIDE = 0x15E,
     SE_NO_CURSOR = 0x15F,
     SE_NO_BEEP = 0x160, /* that cannot be chosen */
-    SE_NO_CANCEL = 0x161
+    SE_NO_CANCEL = 0x161,
+    SE_NO_PHOTO = 0x164 /* GUESS: the picture of a page changes */
 };
 
 /* GUESS: a value only gives the type its size */

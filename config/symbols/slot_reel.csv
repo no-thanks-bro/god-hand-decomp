@@ -1,0 +1,15 @@
+image,addr,name,from
+main,0x1e7e18,__9SlotReel1,ours
+main,0x1e7e68,initialize__9SlotReel1P9objScrollPQ212SlotReelBase7ePattIdUs,ours
+main,0x1e7ea0,move__9SlotReel1,ours
+main,0x1e8798,__9SlotReel2,ours
+main,0x1e87e0,initialize__9SlotReel2P9objScrollPQ212SlotReelBase7ePattIdUs,ours
+main,0x1e8830,move__9SlotReel2,ours
+main,0x1e8da8,__12SlotReelBase,ours
+main,0x1e8df0,initialize__12SlotReelBaseP9objScrollPQ212SlotReelBase7ePattIdUs,ours
+main,0x1e8e48,getPos__12SlotReelBaseR4cVec,ours
+main,0x1e8e88,clearPatt__12SlotReelBase,ours
+main,0x1e8eb8,updatePatt__12SlotReelBase,ours
+main,0x1e8f78,setSpeed__12SlotReelBasef,ours
+main,0x1e9028,addSpeed__12SlotReelBaseff,ours
+main,0x1e9078,getAngle__12SlotReelBase,ours

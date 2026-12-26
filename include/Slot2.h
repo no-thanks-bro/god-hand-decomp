@@ -2,25 +2,10 @@
 #ifndef SLOT2_H
 #define SLOT2_H
 
+#include "slot_reel.h"
 #include "types.h"
 
 class objScroll;
-
-class SlotReelBase {
-public:
-    /* GUESS: PATT_NONE closes the row; what the others show is not known */
-    enum ePattId {
-        PATT_NONE,
-        PATT_1,
-        PATT_2,
-        PATT_3,
-        PATT_4,
-        PATT_5,
-        PATT_6,
-        PATT_7,
-        PATT_8
-    };
-};
 
 class Slot2 {
 public:

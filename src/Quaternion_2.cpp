@@ -37,7 +37,7 @@ INCLUDE_ASM(Gp_draw_poly4__FPA3_CfUiUiPC7GP_INFO7eOtTypeUi);
 
 INCLUDE_ASM(Gp_draw_polyFT4__FPA3_CfUiUiPUiUiUiPC7GP_INFO7eOtTypeUi);
 
-INCLUDE_ASM(func_0015C410);
+INCLUDE_ASM(Gp_draw_fan__FPA3_CfPCfT1UiUiiPUiUiUiPC7GP_INFO7eOtTypeUi);
 
 void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const GP_INFO *info, eOtType otType, u32 otNo, u32 corner) {
     cVec pos[4];

@@ -1,0 +1,3 @@
+image,addr,name,from
+main,0x31a088,onFlag__9objScrollUi,ours
+main,0x31a0b8,offFlag__9objScrollUi,ours
