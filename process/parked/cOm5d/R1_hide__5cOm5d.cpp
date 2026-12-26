@@ -1,7 +1,5 @@
-/* 96.88%, 255 of 256 instructions. Needs math.h and turn.h. One place is left: fabsf(dir.y) < 1.5f in HIDE_SEARCH.
-   The game has `lwc1; abs.s; lui; mtc1; nop; c.lt.s`, ours puts abs.s behind mtc1 (`lwc1; lui; mtc1; abs.s; c.lt.s`): the scheduler moves it.
-   Excluded: a local for the result (in the function, in the case), 1.5f > .., !(.. >= ..), an inline with fabsf, `x < 0 ? -x : x`,
-   a comparison by reference, __builtin_fabs. Next: other places of the game with abs.s in front of the constant, then the common form of all. */
+/* 98.4%: only abs.s of the height stands behind the constant 1.5f. Needs math.h and turn.h. All 256 instructions match when the helper `fpuAbs` of
+   process/leads/asm_abs.md stands in place of fabsf. fpuAbs of fpu.h (a loop that runs once) puts a `nop` in front of the next label. */
 void cOm5d::R1_hide() {
     cVec dir = *getPos();
     dir -= *Getplayer()->getPos();
@@ -45,10 +43,10 @@ void cOm5d::R1_hide() {
                 m_pDamageTake->SetDamageCollActive(true);
             }
             SetEffect(eEffDataType_0, (eEffId)0x4A, this, 0, -1, (cObj *)0xFFFFFFFF);
+            m_IsUp = 1;
             m_Timer = 30;
             m_ModelFlag &= ~MODEL_NO_CLIP_OUT;
             bitOff(m_OmFlag, OM_FLAG_NO_TARGET);
-            m_IsUp = 1;
             m_Rot.y += Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
             m_Rot.y = Adjust_theta(m_Rot.y);
             m_MoveSe = Snd.SeCall(SE_BLK_0, 0x106, *this, 0, 0, 0, 0);

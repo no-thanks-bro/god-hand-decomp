@@ -1,6 +1,6 @@
 /* cSceAtManager, the whole file as a draft. Six functions are open, the others stand in src/cSceAtManager.cpp:
-   97.52% hitCheckUnit: everything but the order at fabsf: the game loads PI behind abs.s, ours in front (process/leads/asm_abs.md).
-          Excluded: PI on the left, fabsf in a local, in an inline function, the limit in a local.
+   97.52% hitCheckUnit: everything but the order at fabsf: the game loads PI behind abs.s, ours in front. All 121 instructions match when the helper
+          of process/leads/asm_abs.md stands in place of fabsf; fpuAbs of fpu.h (a loop that runs once) gives one `nop` too many.
    96.67% messTask: `no` is a copy of getMessNo's result without `andi 0xFFFF`. u16, u32 and int tried. Next: the result type of getMessNo,
           or both arms of the `if` with a value of their own.
    80.00% AreaSet: `andi $a2` belongs into the slot of the call, behind `mov.s $f13, $f12`. Excluded: casts, locals, an inline function between.

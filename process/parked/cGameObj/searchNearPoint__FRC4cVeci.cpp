@@ -1,6 +1,7 @@
 /* 93.09% with the test in PathFinding::getPoint() written `if (isInRange(no, 0, m_PointNum) == false) return 0;` (90.32% with `!isInRange(..)`; `if (isInRange(..)) return &..;` and ?: 91.24%).
    Needs cGame.h, cCollisionScroll.h, PathFinding.h. Open:
-   1. abs.s of the height stands in front of the load of list[farthest].m_Dist, ours behind the first branch. Excluded: __builtin_fabsf, fabsf of a variable, ?:, if (height < 0), the whole test in a bool.
+   1. abs.s of the height stands in front of the load of list[farthest].m_Dist, ours behind the first branch: solved by the helper of process/leads/asm_abs.md
+      in place of fabsf (90.32% -> 94.93% with `!isInRange(..)`).
    2. the copy of the list to $a0 in front of the loop of __lg() (slot of `beq first, last`); ours makes it at the call. Not tried: other forms of sort() and __lg().
    The eleven functions of sort() (stl_algo.h) can only land together with this one. With the comparison below __push_heap and __final_insertion_sort match, which never did before;
    it needs both the empty base class (else __final_insertion_sort passes 0) and the operator< (else __push_heap has one `andi` too many).

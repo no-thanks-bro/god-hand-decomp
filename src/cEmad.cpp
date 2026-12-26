@@ -11,6 +11,7 @@
 #include "capVu0.h"
 #include "classFADE.h"
 #include "espSys.h"
+#include "fpu.h"
 #include "math.h"
 #include "motion.h"
 #include "stageData.h"
@@ -63,7 +64,20 @@ void cEmad::Move() {
     m_PosOld = *m_pPos;
 }
 
-INCLUDE_ASM(checkEnter__5cEmad);
+void cEmad::checkEnter() {
+    if (Sce()->m_IsExtraGame == 1) {
+        return;
+    }
+    if (checkDeadFlag() == 1) {
+        return;
+    }
+    cVec dist = *Getplayer()->getPos() - *getPos();
+    if (fpuAbs(Getplayer()->getPos()->y - getPos()->y) < 2.0f && capVu0LengthSq(dist) < 3.0f * 3.0f
+        && Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getPos(), 110.0f * PI / 180.0f)
+        && !ChkLine(*Getplayer()->getPos(), *getPos(), 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_14, ACT_BTN_TYPE_0, (void *)enter, this, ACT_FUNC_CALL);
+    }
+}
 
 void enter(void *arg) {
     Sce()->startSoftEvent(SOFT_EVENT_2);
