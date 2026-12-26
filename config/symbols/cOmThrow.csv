@@ -1,0 +1,16 @@
+image,addr,name,from
+main,0x1c7f80,R0_move__8cOmThrow,ours
+main,0x1c8020,R1_carry__8cOmThrow,ours
+main,0x1c8288,R1_throw__8cOmThrow,ours
+main,0x1c86e8,R1_fall__8cOmThrow,ours
+main,0x1c8930,R1_discard__8cOmThrow,ours
+main,0x1c8d48,SetDiscard__8cOmThrow,ours
+main,0x1c8dd8,endThrow__8cOmThrow,ours
+main,0x1c8e50,ckWaterSplash__8cOmThrow,ours
+main,0x3bde50,R1_func,static
+main,0x3bde70,CarryOfsX,static
+main,0x3bde74,CarryOfsY,static
+main,0x3bde78,CarryOfsZ,static
+main,0x3bde7c,CarryOfs2X,static
+main,0x3bde80,CarryOfs2Y,static
+main,0x3bde84,CarryOfs2Z,static

@@ -1,6 +1,8 @@
 /* 93.4%, same length: only $v0 and $v1 are swapped from `damage *= 2` to the store of m_Hp, and one `beqz` is a `beql` in the game. The padding in front of `div.s` is right.
    Compiles with the present headers. Tried without a change: the hit points as if / else both ways, as ?:, as inline function, with a local for m_HpMax; damage as ?:.
    The limit put into hp first (`if (hp > m_HpMax) hp = m_HpMax; m_Hp = hp;`): 74%.
+   Also excluded: setHp() of cGameObj, early returns or nested tests in front, damage as a variable of the whole function, a local for m_HeatMode. The game believes $v0 is still in use behind
+   the test of m_DamageFlag bit 0 (`beql`, not `beqz`), so a value in $v0 lives there: a result variable or an inline function around the tests.
    Next: tools/lreg.py on the pseudo of `damage * 2`. */
 #include "cOmBase.h"
 #include "cDamageUnit.h"

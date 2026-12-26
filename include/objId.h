@@ -312,6 +312,11 @@ enum eObjId {
     OBJ_ID_OMBD = 0x3BD,
     OBJ_ID_OMBE = 0x3BE,
     OBJ_ID_OMBF = 0x3BF,
+    OBJ_ID_OME4 = 0x3E4, /* from here to 0x3E8: cOmTrump */
+    OBJ_ID_OME5 = 0x3E5,
+    OBJ_ID_OME6 = 0x3E6,
+    OBJ_ID_OME7 = 0x3E7,
+    OBJ_ID_OME8 = 0x3E8,
     OBJ_ID_OME9 = 0x3E9,
     OBJ_ID_OMEA = 0x3EA,
     OBJ_ID_OMEB = 0x3EB,
