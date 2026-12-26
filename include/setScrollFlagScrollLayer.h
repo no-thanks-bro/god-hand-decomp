@@ -9,6 +9,8 @@ void setAlphaScrollLayer(u32 layer, f32 alpha);
 void setColorScrollLayer(u32 layer, f32 r, f32 g, f32 b);
 void displayOmLayer(u32 layer, bool on);
 
+void setEscapeActBtn(); /* GUESS: the name; the button to get free while an enemy holds the player */
+
 /* one bit for each layer */
 void SetSuspendScrollLayerAll(const u32 *pBit);
 void GetViewScrollIdAll(u32 *pBit);

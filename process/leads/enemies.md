@@ -186,6 +186,10 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `ang = Turn_dest(..); ang = absF(ang);` (0x224090) against `if (absF(ang) < x)` (0x224a28): in the first the result goes back into the variable.
 - State numbers for `m_Rno1`: 108 comes after an attack from far away, 0x69 blocks, 0x6F has blocked, 19 goes back to a place.
 
+- **Second pass**: `process/tools/em_post.py 0xADDR ...` takes the drafts further (jumps, temporaries, names of methods); of the small states about two of three match at once. From 0x2294e0 to 0x24fa90 the open ones with few lines left
+  by hand: 0x23f970, 0x2426a0, 0x2461f0, 0x23a950, 0x246f40, 0x247320, 0x248fe0, 0x23d410, 0x244708, 0x249ef8.
+- `pPl->m_Rno2` and `m_Hp` are read in the states that hold the player (0x235db8 to 0x2397c0): `setEscapeActBtn()` shows the button, `m_Pad[0].m_Push` takes 1 (buttons) or 4 (sticks) from `m_StateTimer`, `field_0x56e` frames he is moved by `field_0x550` of the player.
+
 ## cEm00: functions
 address, size in bytes, what is visible
 

@@ -574,13 +574,13 @@ public:
     f32 field_0x6e0;              /* 0x6E0 */
     cOm60 *field_0x6e4[2];        /* 0x6E4 */
     cOmWeapon *field_0x6ec;       /* 0x6EC */
-    cOmBase *field_0x6f0;         /* 0x6F0 */
+    cOmWeapon *field_0x6f0;       /* 0x6F0 */
     cOmWeapon *field_0x6f4;       /* 0x6F4 */
     cOmBase *field_0x6f8;         /* 0x6F8 */
     cOmBase *field_0x6fc;         /* 0x6FC */
     cOmWeapon *field_0x700;       /* 0x700 */
     cOmWeapon *field_0x704;       /* 0x704 */
-    cOmBase *field_0x708;         /* 0x708 */
+    cOmWeapon *field_0x708;       /* 0x708 */
     cOmItem *field_0x70c;         /* 0x70C */
     cOmWeapon *field_0x710[8];    /* 0x710 */
     cOmBase *field_0x730;         /* 0x730 */

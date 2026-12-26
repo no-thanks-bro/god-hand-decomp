@@ -4,9 +4,14 @@
 #include "capVu0.h"
 #include "cCollisionScroll.h"
 #include "cObjBaseArray.h"
-#include "cDataManager.h"
+#include "cEmManage.h"
+#include "cEm63.h"
 #include "cEm66.h"
 #include "cEm6b.h"
+#include "cEm6c.h"
+#include "pl00.h"
+#include "setScrollFlagScrollLayer.h"
+#include "cDataManager.h"
 #include "cHeatSys.h"
 #include "cOm60.h"
 #include "cOmItem.h"
@@ -20,7 +25,6 @@
 #include "memory.h"
 #include "mesh.h"
 #include "motion.h"
-#include "pl00.h"
 #include "mtx.h"
 #include "rnd.h"
 #include "Sys.h"
@@ -31,9 +35,6 @@
 #include "cCollisionSolidManage.h"
 #include "cDamageUnit.h"
 #include "turn.h"
-#include "dbObj.h"
-#include "math.h"
-#include "pl00.h"
 #include "include_asm.h"
 
 int func_0028FE58(cDataManager *pManager);         /* the number of the kinds that are loaded */
@@ -4045,27 +4046,807 @@ INCLUDE_ASM(func_002294E0__5cEm00);
 
 INCLUDE_ASM(func_002299C0__5cEm00);
 
-INCLUDE_ASM(func_00229D08__5cEm00);
+void cEm00::func_00229D08() {
+    u16 flag;
+    u32 motion;
+    u32 seq;
 
-INCLUDE_ASM(func_0022A258__5cEm00);
+    m_TexTime = 2;
+    switch (m_Rno2) {
+    case 0:
+        flag = getMotionFlag();
+        motion = m_pData[3542] + (u32)m_pData;
+        seq = m_pData[3543] + (u32)m_pData;
+        if (m_pEm66) {
+            m_pEm66->setMotion(17);
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_WorkI[0] = 1;
+        m_StateTimer = 0;
+        m_Rno2++;
+    case 1:
+        SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        flag = getMotionFlag();
+        motion = m_pData[3563] + (u32)m_pData;
+        if (CoreSave.getGameLevel() == 5) {
+            seq = m_pData[3564] + (u32)m_pData;
+            if (m_pEm66) {
+                m_pEm66->setMotion(18);
+            }
+        } else {
+            seq = m_pData[3565] + (u32)m_pData;
+            if (m_pEm66) {
+                m_pEm66->setMotion(19);
+            }
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        setAttack(40, 56, 62, 0, 240);
+        m_WorkVec[1].x = 99999.9f;
+        m_WorkVec[1].y = 99999.9f;
+        m_WorkVec[1].z = 99999.9f;
+        m_StateTimer = 1;
+        m_SeTimer = 4;
+        m_WorkI[1] = 0;
+        m_Rno2++;
+    case 3:
+        m_Flag |= FLAG_ARMOR;
+        if (m_TgtDistSq > 25.0f && m_StateTimer) {
+            SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
+        } else {
+            m_StateTimer = 0;
+        }
+        if (moveMotion(this)) {
+            m_SeTimer--;
+            if (m_SeTimer <= 0) {
+                m_Rno2 = 10;
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        moveAttack();
+        if (ckFrontWall(5.0f)) {
+            m_Rno2 = 4;
+            return;
+        }
+    default:
+        break;
+    case 4:
+        flag = getMotionFlag();
+        motion = m_pData[3566] + (u32)m_pData;
+        seq = m_pData[3567] + (u32)m_pData;
+        if (m_pEm66) {
+            m_pEm66->setMotion(20);
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            field_0x16e4 = 180.0f;
+            break;
+        case 2:
+            field_0x16e4 = 150.0f;
+            break;
+        case 3:
+            field_0x16e4 = 120.0f;
+            break;
+        case 4:
+            field_0x16e4 = 120.0f;
+            break;
+        case 5:
+            field_0x16e4 = 90.0f;
+            break;
+        }
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 6:
+        flag = getMotionFlag();
+        motion = m_pData[3568] + (u32)m_pData;
+        seq = m_pData[3569] + (u32)m_pData;
+        if (m_pEm66) {
+            m_pEm66->setMotion(21);
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_Rno2++;
+    case 7:
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 8:
+        flag = getMotionFlag();
+        motion = m_pData[3570] + (u32)m_pData;
+        seq = m_pData[3571] + (u32)m_pData;
+        if (m_pEm66) {
+            m_pEm66->setMotion(22);
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_Rno2++;
+    case 9:
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 10:
+        flag = getMotionFlag();
+        motion = m_pData[3544] + (u32)m_pData;
+        seq = m_pData[3545] + (u32)m_pData;
+        if (m_pEm66) {
+            m_pEm66->setMotion(23);
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_Rno2++;
+    case 11:
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+}
 
-INCLUDE_ASM(func_0022A3F8__5cEm00);
+void cEm00::func_0022A258() {
+    cOmWeapon *pWeapon;
+    u16 flag;
 
-INCLUDE_ASM(func_0022A8D0__5cEm00);
+    m_TexTime = 2;
+    switch (m_Rno2) {
+    case 0:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[3653] + (u32)m_pData, m_pData[3654] + (u32)m_pData, 3, 0.0f, flag, 0);
+        m_WorkI[0] = 1;
+        m_WorkI[1] = 1;
+        m_Rno2++;
+    case 1:
+        SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
+        m_Flag |= FLAG_ARMOR;
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (field_0x3ac & SEQ_BLOW1) {
+            if (m_WorkI[0]) {
+                m_WorkI[0] = 0;
+                pWeapon = createWeapon(OBJ_ID_OM7E);
+                if (pWeapon) {
+                    throwWeapon(pWeapon, OBJ_ID_OM7E, 14);
+                }
+            }
+        } else {
+            m_WorkI[0] = 1;
+        }
+        if (field_0x3ac & SEQ_BLOW1) {
+            if (m_WorkI[1]) {
+                m_WorkI[1] = 0;
+                pWeapon = createWeapon(OBJ_ID_OM7E);
+                if (pWeapon) {
+                    throwWeapon(pWeapon, OBJ_ID_OM7E, 18);
+                }
+            }
+        } else {
+            m_WorkI[1] = 1;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(func_0022ACE0__5cEm00);
+void cEm00::func_0022A3F8() {
+    f32 ang;
+    u16 flag;
+
+    m_TexTime = 2;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    ckAttackHit();
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[899] + (u32)m_pData, m_pData[900] + (u32)m_pData, 10, 0.0f, flag, 0);
+        setAttack(5, 35, 61, 0, 240);
+        m_WorkI[3] = 0;
+        m_WorkTime[0] = m_Rot.y;
+        m_Rno2++;
+    case 1:
+        ang = Turn_dest(*m_pPos, m_WorkTime[0], *Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
+        m_WorkTime[0] += ang;
+        m_WorkTime[0] = Adjust_theta(m_WorkTime[0]);
+        m_Rot.y += ang;
+        m_Rot.y = Adjust_theta(m_Rot.y);
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[901] + (u32)m_pData, m_pData[902] + (u32)m_pData, 0, 0.0f, flag, 0);
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            m_StateTimer = 5;
+            break;
+        case 2:
+            m_StateTimer = 6;
+            break;
+        case 3:
+            m_StateTimer = 7;
+            break;
+        case 4:
+            m_StateTimer = 7;
+            break;
+        case 5:
+            m_StateTimer = 8;
+            break;
+        }
+        m_Rno2++;
+    case 3:
+        if (m_TgtDistSq > 9.0f) {
+            ang = Turn_dest(*m_pPos, m_WorkTime[0], *Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
+            m_WorkTime[0] += ang;
+            m_WorkTime[0] = Adjust_theta(m_WorkTime[0]);
+            m_Rot.y += ang;
+            m_Rot.y = Adjust_theta(m_Rot.y);
+        }
+        if (m_IsAttackHit && m_StateTimer >= 2) {
+            m_StateTimer = 1;
+        }
+        if (moveMotion(this)) {
+            if (m_StateTimer) {
+                m_StateTimer--;
+            } else {
+                m_Rno2 = 4;
+            }
+        }
+        if (g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()) {
+            m_Rno2 = 4;
+        }
+        addNullSpeed_Rotation(1.0f);
+        field_0x330.x = 0;
+        field_0x330.y = 0;
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            field_0x330.z = 0.15f;
+            break;
+        case 2:
+            field_0x330.z = 0.15f;
+            break;
+        case 3:
+            field_0x330.z = 0.15f;
+            break;
+        case 4:
+            field_0x330.z = 0.15f;
+            break;
+        case 5:
+            field_0x330.z = 0.2f;
+            break;
+        }
+        field_0x330.z *= m_MotionSpeed;
+        addNullSpeedDir(m_WorkTime[0], 1.0f);
+        break;
+    case 4:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[903] + (u32)m_pData, m_pData[904] + (u32)m_pData, 0, 0.0f, flag, 0);
+        m_WorkI[1] = 0;
+        m_WorkVec[1].x = 99999.9f;
+        m_WorkVec[1].y = 99999.9f;
+        m_WorkVec[1].z = 99999.9f;
+        m_Stun = 99999;
+        func_0026F120();
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            func_00270C78();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    moveAttack();
+    if (field_0x3ac & SEQ_BLOW) {
+        m_WorkI[3] = 1;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
+
+void cEm00::func_0022A8D0() {
+    f32 ang;
+    u16 flag;
+
+    m_TexTime = 2;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    ckAttackHit();
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2375] + (u32)m_pData, m_pData[2376] + (u32)m_pData, 3, 0.0f, flag, 0);
+        SetMotionEffect(this, (eEffDataType)170, (eEffId)7, 0, (eEspEraseMode)2, 0);
+        setAttack1(40, 28, 62, -1, 0);
+        setAttack2(60, 27, 62, -1, 0);
+        m_WorkI[3] = 0;
+        m_WorkTime[0] = m_Rot.y;
+        m_Rno2++;
+    case 1:
+        m_Flag |= FLAG_ARMOR;
+        ang = Turn_dest(*m_pPos, m_WorkTime[0], *Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
+        m_WorkTime[0] += ang;
+        m_WorkTime[0] = Adjust_theta(m_WorkTime[0]);
+        m_Rot.y += ang;
+        m_Rot.y = Adjust_theta(m_Rot.y);
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2377] + (u32)m_pData, m_pData[2378] + (u32)m_pData, 0, 0.0f, flag, 1);
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            m_StateTimer = 1;
+            break;
+        case 2:
+            m_StateTimer = 2;
+            break;
+        case 3:
+            m_StateTimer = 2;
+            break;
+        case 4:
+            m_StateTimer = 2;
+            break;
+        case 5:
+            m_StateTimer = 3;
+            break;
+        }
+        m_Rno2++;
+    case 3:
+        m_Flag |= FLAG_ARMOR;
+        ang = Turn_dest(*m_pPos, m_WorkTime[0], *Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
+        m_WorkTime[0] += ang;
+        m_WorkTime[0] = Adjust_theta(m_WorkTime[0]);
+        m_Rot.y += ang;
+        m_Rot.y = Adjust_theta(m_Rot.y);
+        if (moveMotion(this)) {
+            if (m_StateTimer) {
+                m_StateTimer--;
+            } else {
+                m_Rno2 = 4;
+            }
+        }
+        if (g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()) {
+            m_Rno2 = 4;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 4:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2379] + (u32)m_pData, m_pData[2380] + (u32)m_pData, 0, 0.0f, flag, 0);
+        SetMotionEffect(this, (eEffDataType)170, (eEffId)8, 0, (eEspEraseMode)2, 0);
+        m_Rno2++;
+    case 5:
+        m_Flag |= FLAG_ARMOR;
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    moveAttack();
+    if (field_0x3ac & SEQ_BLOW) {
+        m_WorkI[3] = 1;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
+
+void cEm00::func_0022ACE0() {
+    u16 flag;
+    u32 motion;
+    u32 seq;
+    int isDrop;
+
+    m_TexTime = 2;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    switch (m_Rno2) {
+    case 0:
+        flag = getMotionFlag();
+        isDrop = irand() & 1;
+        if (m_TgtDistSq > 64.0f) {
+            isDrop = 0;
+        }
+        if (m_TgtDistSq < 16.0f) {
+            isDrop = 1;
+        }
+        if (isDrop) {
+            motion = m_pData[884] + (u32)m_pData;
+            seq = m_pData[885] + (u32)m_pData;
+            if (CoreSave.getGameLevel() == 5) {
+                seq = m_pData[885] + (u32)m_pData;
+            }
+            m_Rno3 = 1;
+        } else {
+            motion = m_pData[881] + (u32)m_pData;
+            seq = m_pData[882] + (u32)m_pData;
+            if (CoreSave.getGameLevel() == 5) {
+                seq = m_pData[883] + (u32)m_pData;
+            }
+            m_Rno3 = 0;
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_WorkI[0] = 100;
+        m_WorkI[3] = 0;
+        m_Rno2++;
+    case 1:
+        m_AttackWait = 100;
+        field_0x16e0 = 150;
+        if (m_WorkI[0]) {
+            m_WorkI[0]--;
+            SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        }
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (field_0x3ac & SEQ_BLOW1) {
+            if (field_0x17c3) {
+                createBomb(1);
+            } else {
+                createBomb(0);
+            }
+        }
+        if (field_0x3ac & SEQ_BLOW2) {
+            if (m_Rno3) {
+                dropBomb(0, 0);
+                dropBomb(1, 0);
+            } else {
+                throwBomb(0);
+                throwBomb(1);
+            }
+        }
+        break;
+    }
+    if (field_0x3ac & SEQ_BLOW) {
+        m_WorkI[3] = 1;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
 
 INCLUDE_ASM(func_0022AF90__5cEm00);
 
 INCLUDE_ASM(func_0022B358__5cEm00);
 
-INCLUDE_ASM(func_0022B790__5cEm00);
+void cEm00::func_0022B790() {
+    u16 flag;
+    u32 motion;
+    u32 seq;
 
-INCLUDE_ASM(func_0022B9E0__5cEm00);
+    m_TexTime = 2;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    ckAttackHit();
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        setAttack(20, 0, 55, -1, 0);
+        motion = m_pData[2173] + (u32)m_pData;
+        seq = m_pData[2174] + (u32)m_pData;
+        if (CoreSave.getGameLevel() == 5) {
+            seq = m_pData[2175] + (u32)m_pData;
+        }
+        SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
+        m_WorkI[0] = 10;
+        scaleTurnTime();
+        m_WorkI[3] = 0;
+        m_Rno2++;
+    case 1:
+        if (m_WorkI[0]) {
+            m_WorkI[0]--;
+            SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        }
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    moveAttack();
+    if (field_0x3ac & SEQ_BLOW) {
+        m_WorkI[3] = 1;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
 
-INCLUDE_ASM(func_0022BD10__5cEm00);
+void cEm00::func_0022B9E0() {
+    u16 flag;
 
-INCLUDE_ASM(func_0022C1A8__5cEm00);
+    m_TexTime = 2;
+    m_Flag |= FLAG_LOOK_PLAYER;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2176] + (u32)m_pData, m_pData[2177] + (u32)m_pData, 3, 0.0f, flag, 0);
+        m_WorkI[3] = 0;
+        m_SeTimer = 0;
+        m_Rno2++;
+    case 1:
+        if (m_Rno3 == 0) {
+            SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        }
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2178] + (u32)m_pData, m_pData[2179] + (u32)m_pData, 3, 0.0f, flag, 0);
+        m_WorkTime[0] = 0.0f;
+        m_WorkI[2] = 1;
+        m_StateTimer = 1;
+        m_Rno2++;
+    case 3:
+        if (m_Rno3 == 0 && m_WorkI[0]) {
+            m_WorkI[0]--;
+            SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
+        }
+        if (moveMotion(this)) {
+            m_StateTimer--;
+            if (m_StateTimer <= 0) {
+                m_Rno2++;
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 4:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2180] + (u32)m_pData, m_pData[2181] + (u32)m_pData, 3, 0.0f, flag, 0);
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            setRno(0, 107, 0, m_Rno3);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    if (m_WorkTime[0] > 0.0f) {
+        m_WorkTime[0] -= m_MotionSpeed;
+    } else {
+        if (field_0x3ac & SEQ_BLOW1) {
+            shoot(6, 0);
+            m_WorkTime[0] = 3.0f;
+            Snd.SeCall(SE_BLK_EM, 34, *this, NULL, NULL, 0, 0);
+        }
+    }
+    if (field_0x3ac & SEQ_BLOW) {
+        m_WorkI[3] = 1;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
+
+void cEm00::func_0022BD10() {
+    cOmWeapon *pWeapon;
+    u16 flag;
+    u32 motion;
+    u32 seq;
+
+    m_TexTime = 2;
+    m_Flag |= FLAG_LOOK_PLAYER;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        m_Rno3 = irand() & 1;
+        motion = m_pData[2252] + (u32)m_pData;
+        seq = m_pData[2253] + (u32)m_pData;
+        if (CoreSave.getGameLevel() == 5) {
+            seq = m_pData[2254] + (u32)m_pData;
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_WorkI[3] = 0;
+        m_WorkTime[1] = 35.0f;
+        m_WorkI[0] = 1;
+        m_StateTimer = 1;
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            if (irand() & 1) {
+                m_StateTimer = 2;
+            }
+            break;
+        case 2:
+            m_StateTimer = 2;
+            if (irand() & 1) {
+                m_StateTimer = 3;
+            }
+            break;
+        case 3:
+        case 4:
+            m_StateTimer = 2;
+            if (irand() & 1) {
+                m_StateTimer = 4;
+            }
+            break;
+        case 5:
+            m_StateTimer = 4;
+            break;
+        }
+        if (field_0x1869 < m_StateTimer) {
+            m_StateTimer = field_0x1869;
+        }
+        m_Rno2++;
+    case 1:
+        m_Flag |= FLAG_ARMOR;
+        SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        if (moveMotion(this)) {
+            m_Rno2 = 2;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        m_Rno3 = irand() & 1;
+        motion = m_pData[2255] + (u32)m_pData;
+        seq = m_pData[2256] + (u32)m_pData;
+        if (CoreSave.getGameLevel() == 5) {
+            seq = m_pData[2257] + (u32)m_pData;
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_WorkI[3] = 0;
+        m_WorkI[0] = 1;
+        Snd.SeCall(SE_BLK_EM, 35, *this, NULL, NULL, 0, 0);
+        m_StateTimer--;
+        if (field_0x1869 > 0) {
+            pWeapon = createWeapon(OBJ_ID_OM6A);
+            if (pWeapon) {
+                shootHoming(pWeapon);
+            }
+        }
+        m_Rno2++;
+    case 3:
+        SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        if (moveMotion(this)) {
+            if (m_StateTimer <= 0) {
+                m_Rno2 = 4;
+            } else {
+                m_Rno2 = 2;
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 4:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        m_Rno3 = irand() & 1;
+        motion = m_pData[2258] + (u32)m_pData;
+        seq = m_pData[2259] + (u32)m_pData;
+        if (CoreSave.getGameLevel() == 5) {
+            seq = m_pData[2260] + (u32)m_pData;
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_Rno2++;
+    case 5:
+        SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    if (field_0x3ac & SEQ_BLOW) {
+        m_WorkI[3] = 1;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
+
+void cEm00::func_0022C1A8() {
+    cOmWeapon *pWeapon;
+    u16 flag;
+    u32 motion;
+    u32 seq;
+
+    m_TexTime = 2;
+    m_Flag |= FLAG_LOOK_PLAYER;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        m_Rno3 = irand() & 1;
+        motion = m_pData[2232] + (u32)m_pData;
+        seq = m_pData[2233] + (u32)m_pData;
+        if (CoreSave.getGameLevel() == 5) {
+            seq = m_pData[2234] + (u32)m_pData;
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
+        m_WorkI[0] = 1;
+        m_WorkTime[1] = 35.0f;
+        m_WorkI[3] = 0;
+        m_Rno2++;
+    case 1:
+        if (m_WorkTime[1] > 0.0f) {
+            m_Flag |= FLAG_ARMOR;
+            m_WorkTime[1] -= m_MotionSpeed;
+        }
+        SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    if (field_0x3ac & SEQ_BLOW1) {
+        if (m_WorkI[0]) {
+            m_WorkI[0] = 0;
+            if (field_0x564 == OBJ_ID_EM76) {
+                pWeapon = createWeapon(OBJ_ID_OM73);
+            } else {
+                pWeapon = createWeapon(OBJ_ID_OM6B);
+            }
+            if (pWeapon) {
+                shootHoming2(pWeapon);
+                m_Flag2 |= 0x10000;
+            }
+        }
+    } else {
+        m_WorkI[0] = 1;
+    }
+    if (field_0x3ac & SEQ_BLOW) {
+        m_WorkI[3] = 1;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
 
 /* ---- acting: states 59 to 63 ---- */
 
@@ -4087,9 +4868,134 @@ INCLUDE_ASM(func_0022F698__5cEm00);
 
 INCLUDE_ASM(func_0022FAE0__5cEm00);
 
-INCLUDE_ASM(func_00230F20__5cEm00);
+void cEm00::func_00230F20() {
+    u16 flag;
+    u32 motion;
+    u32 seq;
 
-INCLUDE_ASM(func_002311A8__5cEm00);
+    m_TexTime = 2;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    ckAttackHit();
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        if (field_0x564 != OBJ_ID_EM13 && field_0x564 != OBJ_ID_EM17) {
+            motion = m_pData[110] + (u32)m_pData;
+            seq = m_pData[111] + (u32)m_pData;
+        } else {
+            motion = m_pData[3035] + (u32)m_pData;
+            seq = m_pData[3036] + (u32)m_pData;
+            if (field_0x708) {
+                field_0x708->setActB22();
+            }
+        }
+        SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
+        m_WorkI[0] = 22;
+        m_WorkI[2] = 15;
+        m_WorkI[1] = 0;
+        m_WorkI[3] = 0;
+        m_Rno2++;
+    case 1:
+        if (m_WorkI[2]) {
+            m_WorkI[2]--;
+        }
+        if (m_WorkI[0]) {
+            m_WorkI[0]--;
+            if (field_0x17a0) {
+                SetTgtTurn(*field_0x17a0->m_pPos, m_MotionSpeed * (PI / 16.0f));
+            } else if (m_WorkI[2] <= 0) {
+                SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+            }
+        }
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    if ((field_0x3ac & SEQ_BLOW2) && (m_WorkI[1] == 0)) {
+        m_WorkI[1] = 1;
+        func_0026EC60();
+        field_0x17a0 = NULL;
+    }
+    if (field_0x3ac & 0x20) {
+        g_CollSolidManage.SetActive(this, 0);
+    }
+    if (field_0x3ac & SEQ_BLOW1) {
+        setAttack(30, 2, 62, -1, 0);
+        moveAttack();
+    }
+    if (field_0x3ac & SEQ_BLOW) {
+        m_WorkI[3] = 1;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
+
+void cEm00::func_002311A8() {
+    u16 flag;
+    u32 motion;
+    u32 seq;
+
+    switch (m_Rno2) {
+    case 0:
+        flag = getMotionFlag();
+        switch (field_0x564) {
+        default:
+            motion = m_pData[112] + (u32)m_pData;
+            seq = m_pData[113] + (u32)m_pData;
+            break;
+        case OBJ_ID_EM0A:
+        case OBJ_ID_EM0B:
+        case OBJ_ID_EM0C:
+        case OBJ_ID_EM0D:
+        case OBJ_ID_EM0E:
+        case OBJ_ID_EM18:
+        case OBJ_ID_EM45:
+        case OBJ_ID_EM46:
+        case OBJ_ID_EM47:
+        case OBJ_ID_EM4F:
+        case OBJ_ID_EM78:
+        case OBJ_ID_EM79:
+            motion = m_pData[594] + (u32)m_pData;
+            seq = m_pData[595] + (u32)m_pData;
+            break;
+        case OBJ_ID_EM1A:
+        case OBJ_ID_EM1B:
+        case OBJ_ID_EM1C:
+        case OBJ_ID_EM1D:
+        case OBJ_ID_EM1E:
+        case OBJ_ID_EM25:
+        case OBJ_ID_EM2C:
+        case OBJ_ID_EM2D:
+        case OBJ_ID_EM2E:
+        case OBJ_ID_EM2F:
+        case OBJ_ID_EM48:
+        case OBJ_ID_EM49:
+        case OBJ_ID_EM4C:
+        case OBJ_ID_EM4D:
+        case OBJ_ID_EM4E:
+        case OBJ_ID_EM52:
+        case OBJ_ID_EM5A:
+            motion = m_pData[1128] + (u32)m_pData;
+            seq = m_pData[1129] + (u32)m_pData;
+            break;
+        }
+        SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
+        Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, NULL, NULL, 0, 0);
+        m_MutekiTime = 2.0f;
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
 INCLUDE_ASM(func_00231300__5cEm00);
 
@@ -4099,7 +5005,107 @@ INCLUDE_ASM(func_00231AC0__5cEm00);
 
 INCLUDE_ASM(func_00232500__5cEm00);
 
-INCLUDE_ASM(func_00233248__5cEm00);
+void cEm00::func_00233248() {
+    f32 ang;
+    f32 frame = 0.0f;
+    u16 flag;
+    u32 motion;
+    u32 seq;
+
+    m_TexTime = 2;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    ckAttackHit();
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        m_WorkI[1] = 0;
+        m_WorkI[3] = 0;
+        m_WorkI[0] = 15;
+        m_WorkTime[2] = 1.0f;
+        setAttack(20, 0, 55, -1, 0);
+        m_WorkTime[1] = 0.0f;
+        m_WorkTime[3] = 0.0f;
+        switch (field_0x564) {
+        default:
+            setAttack(20, 3, 55, -1, 0);
+            motion = m_pData[228] + (u32)m_pData;
+            seq = m_pData[229] + (u32)m_pData;
+            if (CoreSave.getGameLevel() == 5) {
+                seq = m_pData[230] + (u32)m_pData;
+            }
+            frame = 2.0f;
+            break;
+        case OBJ_ID_EM50:
+        case OBJ_ID_EM51:
+            setAttack(30, 27, 69, -1, 0);
+            motion = m_pData[1658] + (u32)m_pData;
+            seq = m_pData[1659] + (u32)m_pData;
+            if (CoreSave.getGameLevel() == 5) {
+                seq = m_pData[1660] + (u32)m_pData;
+            }
+            frame = 3.0f;
+            m_WorkTime[1] = 20.0f;
+            break;
+        case OBJ_ID_EM60:
+            setAttack(70, 27, 69, -1, 0);
+            motion = m_pData[3126] + (u32)m_pData;
+            seq = m_pData[3127] + (u32)m_pData;
+            frame = 3.0f;
+            m_WorkTime[1] = 20.0f;
+            break;
+        }
+        scaleTurnTime();
+        SetMotion(this, motion, seq, 5, frame, flag, 0);
+        if (field_0x6f0) {
+            field_0x6f0->setActA0();
+        }
+        if (field_0x708) {
+            field_0x708->setActB0();
+        }
+        m_MutekiTime = 5.0f;
+        m_WorkTime[0] = m_Rot.y;
+        m_Rno2++;
+    case 1:
+        if (m_WorkTime[1] > 0.0f) {
+            m_Flag |= FLAG_ARMOR;
+            m_WorkTime[1] -= m_MotionSpeed;
+        }
+        if (m_WorkI[0]) {
+            m_WorkI[0]--;
+            ang = Turn_dest(*m_pPos, m_WorkTime[0], *Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+            m_WorkTime[0] += ang;
+            m_WorkTime[0] = Adjust_theta(m_WorkTime[0]);
+            m_Rot.y += ang;
+            m_Rot.y = Adjust_theta(m_Rot.y);
+        }
+        if (moveMotion(this)) {
+            addNullSpeed_Rotation(1.0f);
+            addNullSpeed(1.0f);
+            setNextAfterAttack();
+            return;
+        }
+        field_0x330.z *= m_WorkTime[2];
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    if (field_0x564 == OBJ_ID_EM22 && (field_0x3ac & SEQ_BLOW2)) {
+        field_0x3ac &= ~SEQ_BLOW2;
+        m_SwellTime = 2;
+        m_SwellMax = 6.0f;
+    }
+    if (field_0x564 == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
+        m_Flag |= 0x80000000;
+    }
+    moveAttack();
+    if (CoreSave.getGameLevel() >= 3 && isDizzy() == 0 && (field_0x3ac & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
+        return;
+    }
+    if (m_WorkI[3]) {
+        m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+    }
+}
 
 INCLUDE_ASM(func_00233738__5cEm00);
 
@@ -4109,7 +5115,72 @@ INCLUDE_ASM(func_00234368__5cEm00);
 
 /* ---- acting: states 74 to 85 ---- */
 
-INCLUDE_ASM(func_002349F8__5cEm00);
+void cEm00::func_002349F8() {
+    cOmWeapon *pWeapon;
+    u16 flag;
+    u32 motion;
+    u32 seq;
+
+    m_TexTime = 2;
+    m_Flag2 |= FLAG2_BEFORE_BLOW;
+    ckAttackHit();
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        motion = m_pData[2060] + (u32)m_pData;
+        seq = m_pData[2061] + (u32)m_pData;
+        if (CoreSave.getGameLevel() == 5) {
+            seq = m_pData[2062] + (u32)m_pData;
+        }
+        SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
+        m_WorkI[0] = 30;
+        setAttack(40, 18, 58, 0, 274);
+        scaleTurnTime();
+        m_WorkI[1] = 1;
+        m_WorkI[3] = 0;
+        m_Rno2++;
+    case 1:
+        if (m_WorkI[0]) {
+            m_WorkI[0]--;
+            SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        }
+        if (moveMotion(this)) {
+            addNullSpeed_Rotation(1.0f);
+            addNullSpeed(1.0f);
+            setNextAfterAttack();
+            return;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+        if (field_0x3ac & SEQ_BLOW2) {
+            if (m_WorkI[1]) {
+                m_WorkI[1] = 0;
+                if (field_0x6ec) {
+                    dropWeapon();
+                } else {
+                    pWeapon = createWeapon(OBJ_ID_OM62);
+                    field_0x6ec = pWeapon;
+                    setWeapon(pWeapon, OBJ_ID_OM62);
+                }
+            }
+        } else {
+            m_WorkI[1] = 1;
+        }
+        field_0x3ac &= ~SEQ_BLOW2;
+        moveAttack();
+        if (CoreSave.getGameLevel() >= 3 && isDizzy() == 0 && (field_0x3ac & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
+            return;
+        }
+        if (field_0x3ac & SEQ_BLOW) {
+            m_WorkI[3] = 1;
+        }
+        if (m_WorkI[3]) {
+            m_Flag2 &= ~FLAG2_BEFORE_BLOW;
+        }
+}
 
 INCLUDE_ASM(func_00234D30__5cEm00);
 
@@ -4117,21 +5188,211 @@ INCLUDE_ASM(func_00235DB8__5cEm00);
 
 INCLUDE_ASM(func_00236190__5cEm00);
 
-INCLUDE_ASM(func_002363E8__5cEm00);
+void cEm00::func_002363E8() {
+    cPlBase *pPl;
+    u32 motion;
+    u32 seq;
+
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[506] + (u32)m_pData, m_pData[507] + (u32)m_pData, 0, 0.0f, 0, 0);
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            m_StateTimer = 20;
+            break;
+        case 2:
+            m_StateTimer = 30;
+            break;
+        case 3:
+        case 4:
+            m_StateTimer = 40;
+            break;
+        case 5:
+            m_StateTimer = 50;
+            break;
+        }
+        m_SeTimer = 4;
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        setEscapeActBtn();
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (Sys.m_Pad[0].m_Push & 0xF0) {
+            m_StateTimer--;
+        }
+        if (Sys.m_Pad[0].m_Push & 0xF00000) {
+            m_StateTimer -= 4;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[502] + (u32)m_pData, m_pData[503] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 3:
+        setEscapeActBtn();
+        if (Sys.m_Pad[0].m_Push & 0xF0) {
+            m_StateTimer--;
+        }
+        if (Sys.m_Pad[0].m_Push & 0xF00000) {
+            m_StateTimer -= 4;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            if (m_StateTimer <= 0) {
+                m_Rno2 = 6;
+                pPl->m_Rno2 = 6;
+            }
+            m_SeTimer--;
+            if (m_SeTimer <= 0) {
+                m_Rno2 = 6;
+                pPl->m_Rno2 = 6;
+            }
+            if (pPl->m_Hp <= 0) {
+                m_Rno2 = 4;
+                pPl->m_Rno2 = 4;
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 4:
+        m_IsAttackHit = 0;
+        if (pPl->m_Hp <= 0) {
+            motion = m_pData[508] + (u32)m_pData;
+            seq = m_pData[509] + (u32)m_pData;
+        } else {
+            motion = m_pData[504] + (u32)m_pData;
+            seq = m_pData[505] + (u32)m_pData;
+        }
+        SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
+        m_Rno2++;
+    case 5:
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 6:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[504] + (u32)m_pData, m_pData[505] + (u32)m_pData, 3, 0.0f, 0, 0);
+        m_Rno2++;
+    case 7:
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+            return;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
 INCLUDE_ASM(func_002367C0__5cEm00);
 
-INCLUDE_ASM(func_00236C60__5cEm00);
+void cEm00::func_00236C60() {
+    cPlBase *pPl;
 
-INCLUDE_ASM(func_00236D98__5cEm00);
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1894] + (u32)m_pData, m_pData[1895] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        m_ModelFlag |= 0x40000;
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
-INCLUDE_ASM(func_00236ED0__5cEm00);
+void cEm00::func_00236D98() {
+    cPlBase *pPl;
+
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3006] + (u32)m_pData, m_pData[3007] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        m_ModelFlag |= 0x40000;
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
+
+void cEm00::func_00236ED0() {
+    g_CollSolidManage.SetActive(this, 0);
+    m_Flag |= 0x20000;
+    m_MutekiTime = 3.0f;
+    m_ModelFlag |= 0x10000;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1768] + (u32)m_pData, m_pData[1769] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1770] + (u32)m_pData, m_pData[1771] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 3:
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
 INCLUDE_ASM(func_00237078__5cEm00);
 
 INCLUDE_ASM(func_002373B0__5cEm00);
 
-INCLUDE_ASM(func_002376C0__5cEm00);
+void cEm00::func_002376C0() {
+    m_StateTimer = 1;
+}
 
 INCLUDE_ASM(func_002376D0__5cEm00);
 
@@ -4139,33 +5400,589 @@ INCLUDE_ASM(func_002376D0__5cEm00);
 
 INCLUDE_ASM(func_00237AB0__5cEm00);
 
-INCLUDE_ASM(func_00237E90__5cEm00);
+void cEm00::func_00237E90() {
+    g_CollSolidManage.SetActive(this, 0);
+    m_Flag |= 0x20000;
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1364] + (u32)m_pData, m_pData[1365] + (u32)m_pData, 0, 0.0f, 0, 0);
+        if (field_0x6f0) {
+            field_0x6f0->setActA10();
+        }
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
-INCLUDE_ASM(func_00237F98__5cEm00);
+void cEm00::func_00237F98() {
+    g_CollSolidManage.SetActive(this, 0);
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1307] + (u32)m_pData, m_pData[1308] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_pPos->y -= ((m_Scale.y - 1.0f) * 1.6f);
+        m_Rno2++;
+    case 1:
+        m_Flag |= 0x10000;
+        if (moveMotion(this)) {
+            m_Rno1 = 108;
+            m_Flag &= ~0x10000;
+            m_Rno0 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
-INCLUDE_ASM(func_002380D0__5cEm00);
+void cEm00::func_002380D0() {
+    cPlBase *pPl;
+
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1320] + (u32)m_pData, m_pData[1321] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            m_StateTimer = 15;
+            break;
+        case 2:
+            m_StateTimer = 20;
+            break;
+        case 3:
+        case 4:
+            m_StateTimer = 25;
+            break;
+        case 5:
+            m_StateTimer = 30;
+            break;
+        }
+        if (pPl->m_Hp < 2) {
+            m_StateTimer = 25;
+        }
+        m_SeTimer = 0;
+        m_Rno2++;
+    case 1:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (m_SeTimer > 0) {
+            m_SeTimer--;
+        } else {
+            setEscapeActBtn();
+            if (Sys.m_Pad[0].m_Push & 0xF0) {
+                m_StateTimer--;
+            }
+            if (Sys.m_Pad[0].m_Push & 0xF00000) {
+                m_StateTimer -= 4;
+            }
+        }
+        if (field_0x3ac & SEQ_NEXT) {
+            if (m_StateTimer <= 0) {
+                pPl->m_Rno2 = 2;
+                m_Rno2 = 2;
+            }
+            m_SeTimer = 999;
+            return;
+        }
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1322] + (u32)m_pData, m_pData[1323] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        m_Rno2++;
+    case 3:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+}
 
 INCLUDE_ASM(func_002383D0__5cEm00);
 
-INCLUDE_ASM(func_002387B8__5cEm00);
+void cEm00::func_002387B8() {
+    g_CollSolidManage.SetActive(this, 0);
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3508] + (u32)m_pData, m_pData[3509] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
-INCLUDE_ASM(func_00238898__5cEm00);
+void cEm00::func_00238898() {
+    cPlBase *pPl;
 
-INCLUDE_ASM(func_00238C50__5cEm00);
+    pPl = Getplayer();
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3209] + (u32)m_pData, m_pData[3210] + (u32)m_pData, 0, 0.0f, 0, 0);
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            m_StateTimer = 30;
+            break;
+        case 2:
+            m_StateTimer = 35;
+            break;
+        case 3:
+        case 4:
+            m_StateTimer = 40;
+            break;
+        case 5:
+            m_StateTimer = 45;
+            break;
+        }
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        g_CollSolidManage.SetActive(this, 0);
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            m_Rno2 = 2;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3211] + (u32)m_pData, m_pData[3212] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 3:
+        g_CollSolidManage.SetActive(this, 0);
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            pPl->m_Rno2 = 4;
+            m_Rno2 = 4;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (pPl->m_Hp > 0) {
+            setEscapeActBtn();
+            if (Sys.m_Pad[0].m_Push & 0xF0) {
+                m_StateTimer--;
+            }
+            if (Sys.m_Pad[0].m_Push & 0xF00000) {
+                m_StateTimer -= 4;
+            }
+            if (m_StateTimer <= 0) {
+                m_Rno2 = 6;
+                pPl->m_Rno2 = 6;
+                return;
+            }
+        } else {
+        default:
+            return;
+        }
+        break;
+    case 4:
+        SetMotion(this, m_pData[3213] + (u32)m_pData, m_pData[3214] + (u32)m_pData, 3, 0.0f, 0, 0);
+        m_Rno2++;
+    case 5:
+        g_CollSolidManage.SetActive(this, 0);
+        m_MutekiTime = 3.0f;
+        field_0x434 |= 8;
+        moveMotion(this);
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 6:
+        SetMotion(this, m_pData[3215] + (u32)m_pData, m_pData[3216] + (u32)m_pData, 3, 0.0f, 0, 0);
+        m_StateTimer = 30;
+        m_Rno2++;
+    case 7:
+        if (m_StateTimer) {
+            m_StateTimer--;
+            g_CollSolidManage.SetActive(this, 0);
+            m_MutekiTime = 3.0f;
+        }
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+            return;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+}
 
-INCLUDE_ASM(func_00238F10__5cEm00);
+void cEm00::func_00238C50() {
+    cPlBase *pPl;
+
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3315] + (u32)m_pData, m_pData[3316] + (u32)m_pData, 0, 0.0f, 0, 0);
+        if (m_pEm63) {
+            m_pEm63->setMove_03();
+        }
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        m_MutekiTime = 3.0f;
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3317] + (u32)m_pData, m_pData[3318] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        m_MutekiTime = 5.0f;
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            field_0x16e4 = 180.0f;
+            break;
+        case 2:
+            field_0x16e4 = 150.0f;
+            break;
+        case 3:
+            field_0x16e4 = 120.0f;
+            break;
+        case 4:
+            field_0x16e4 = 120.0f;
+            break;
+        case 5:
+            field_0x16e4 = 90.0f;
+            break;
+        }
+        m_Rno2++;
+    case 3:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (moveMotion(this)) {
+            if (CoreSave.getGameLevel() < 3) {
+                setRno(0, 108, 0, 0);
+            } else {
+                setNextAfterAttack();
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
+
+void cEm00::func_00238F10() {
+    cPlBase *pPl;
+
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3703] + (u32)m_pData, m_pData[3704] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            m_StateTimer = 15;
+            break;
+        case 2:
+            m_StateTimer = 20;
+            break;
+        case 3:
+        case 4:
+            m_StateTimer = 25;
+            break;
+        case 5:
+            m_StateTimer = 30;
+            break;
+        }
+        m_SeTimer = 0;
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (m_SeTimer) {
+            m_SeTimer--;
+        } else {
+            setEscapeActBtn();
+            if (Sys.m_Pad[0].m_Push & 0xF0) {
+                m_StateTimer--;
+            }
+            if (Sys.m_Pad[0].m_Push & 0xF00000) {
+                m_StateTimer -= 4;
+            }
+        }
+        if (field_0x3ac & SEQ_NEXT) {
+            if (m_StateTimer <= 0) {
+                pPl->m_Rno2 = 2;
+                m_Rno2 = 2;
+            }
+            m_SeTimer = 999;
+            return;
+        }
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3705] + (u32)m_pData, m_pData[3706] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Flag2 &= ~0x20000000;
+        KillEffect(this, 1, (eEspEraseMode)2);
+        m_StateTimer = 1;
+        field_0x56e = 15;
+        m_Rno2++;
+    case 3:
+        if (moveMotion(this)) {
+            if (m_Hp < 2) {
+                m_Hp = 0;
+                setRno(2, 0, 0, 0);
+                return;
+            }
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (field_0x3ac & SEQ_BLOW1) {
+            if (m_StateTimer) {
+                decHp(50, 0, 0, 0);
+                if (m_Hp <= 0) {
+                    m_Hp = 1;
+                }
+                m_StateTimer = 0;
+            }
+        } else {
+            m_StateTimer = 1;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM(func_00239240__5cEm00);
 
-INCLUDE_ASM(func_00239570__5cEm00);
+void cEm00::func_00239570() {
+    cPlBase *pPl;
 
-INCLUDE_ASM(func_00239698__5cEm00);
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3790] + (u32)m_pData, m_pData[3791] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
-INCLUDE_ASM(func_002397C0__5cEm00);
+void cEm00::func_00239698() {
+    cPlBase *pPl;
+
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1313] + (u32)m_pData, m_pData[1314] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
+
+void cEm00::func_002397C0() {
+    cPlBase *pPl;
+
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3857] + (u32)m_pData, m_pData[3858] + (u32)m_pData, 0, 0.0f, 0, 0);
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            m_StateTimer = 15;
+            break;
+        case 2:
+            m_StateTimer = 20;
+            break;
+        case 3:
+        case 4:
+            m_StateTimer = 25;
+            break;
+        case 5:
+            m_StateTimer = 30;
+            break;
+        }
+        m_SeTimer = 4;
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3859] + (u32)m_pData, m_pData[3860] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 3:
+        setEscapeActBtn();
+        if (Sys.m_Pad[0].m_Push & 0xF0) {
+            m_StateTimer--;
+        }
+        if (Sys.m_Pad[0].m_Push & 0xF00000) {
+            m_StateTimer -= 4;
+        }
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            if (m_StateTimer <= 0) {
+                m_Rno2 = 6;
+                pPl->m_Rno2 = 6;
+            }
+            m_SeTimer--;
+            if (m_SeTimer <= 0) {
+                m_Rno2 = 4;
+                pPl->m_Rno2 = 4;
+            }
+            if (pPl->m_Hp <= 0) {
+                m_Rno2 = 4;
+                pPl->m_Rno2 = 4;
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 4:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[3861] + (u32)m_pData, m_pData[3862] + (u32)m_pData, 3, 0.0f, 0, 0);
+        m_Rno2++;
+    case 5:
+        m_MutekiTime = 3.0f;
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 6:
+        SetMotion(this, m_pData[3863] + (u32)m_pData, m_pData[3864] + (u32)m_pData, 3, 0.0f, 0, 0);
+        m_WorkI[0] = 1;
+        m_MutekiTime = 5.0f;
+        m_Rno2++;
+    case 7:
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if ((field_0x3ac & SEQ_BLOW1) && m_WorkI[0]) {
+            m_WorkI[0] = 0;
+            decHp(10, pPl, 1, 0);
+            if (m_Hp <= 0) {
+                m_Hp = 1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM(func_00239B88__5cEm00);
 
-INCLUDE_ASM(func_0023A010__5cEm00);
+void cEm00::func_0023A010() {
+    cPlBase *pPl;
+
+    pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        SetMotion(this, m_pData[1045] + (u32)m_pData, m_pData[1046] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        m_Rno2++;
+    case 1:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (moveMotion(this)) {
+            setRno(0, 108, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
 INCLUDE_ASM(func_0023A138__5cEm00);
 
@@ -4259,31 +6076,260 @@ INCLUDE_ASM(func_00246088__5cEm00);
 
 INCLUDE_ASM(func_002461F0__5cEm00);
 
-INCLUDE_ASM(func_00246370__5cEm00);
+void cEm00::func_00246370() {
+    u16 flag;
+    u32 motion;
+    u32 seq;
+
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        if (field_0x564 == OBJ_ID_EM56) {
+            motion = m_pData[2785] + (u32)m_pData;
+            seq = m_pData[2786] + (u32)m_pData;
+        } else {
+            motion = m_pData[2830] + (u32)m_pData;
+            seq = m_pData[2831] + (u32)m_pData;
+        }
+        flag = getMotionFlag();
+        SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
+        m_WorkTime[0] = 30.0f;
+        m_Rno2++;
+    case 1:
+        if (m_WorkTime[0] > 0.0f) {
+            m_Flag |= FLAG_ARMOR;
+            m_WorkTime[0] -= m_MotionSpeed;
+        }
+        SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
+        if (moveMotion(this) || (field_0x3ac & SEQ_NEXT)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
 /* ---- acting: states 143 to 160 ---- */
 
-INCLUDE_ASM(func_002464E0__5cEm00);
+void cEm00::func_002464E0() {
+    u16 flag;
+    u32 motion;
+    u32 seq;
+
+    m_MutekiTime = 3.0f;
+    m_LockOff = 1;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        motion = m_pData[2369] + (u32)m_pData;
+        seq = m_pData[2370] + (u32)m_pData;
+        flag = getMotionFlag();
+        m_Flag &= ~0x20000000;
+        SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2363] + (u32)m_pData, m_pData[2364] + (u32)m_pData, 10, 0.0f, flag, 0);
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (m_Flag & 0x20000000) {
+            setNextAfterAttack();
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM(func_00246698__5cEm00);
 
-INCLUDE_ASM(func_00246D18__5cEm00);
+void cEm00::func_00246D18() {
+    u16 flag;
+
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[38] + (u32)m_pData, m_pData[39] + (u32)m_pData, 10, 0.0f, flag, 0);
+        m_Flag &= ~0x20000000;
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        if (m_Flag & 0x20000000) {
+            m_Rno2++;
+        }
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[243] + (u32)m_pData, m_pData[244] + (u32)m_pData, 6, 0.0f, flag, 0);
+        m_Rno2++;
+    case 3:
+        if (moveMotion(this)) {
+            m_Rno2++;
+            break;
+        }
+        break;
+    case 4:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[38] + (u32)m_pData, m_pData[39] + (u32)m_pData, 10, 0.0f, flag, 0);
+        m_Flag &= ~0x20000000;
+        m_Rno2++;
+    case 5:
+        moveMotion(this);
+        if (m_Flag & 0x20000000) {
+            m_Rno2++;
+            break;
+        }
+        break;
+    case 6:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[249] + (u32)m_pData, m_pData[250] + (u32)m_pData, 6, 0.0f, flag, 0);
+        m_Rno2++;
+    case 7:
+        if (moveMotion(this)) {
+            m_Rno2 = 4;
+            break;
+        }
+        break;
+    }
+    if ((field_0x3ac & SEQ_BLOW) && m_WorkI[0]) {
+        m_WorkI[0] = 0;
+        func_002744E0();
+    }
+}
 
 INCLUDE_ASM(func_00246F40__5cEm00);
 
-INCLUDE_ASM(func_00247050__5cEm00);
+void cEm00::func_00247050() {
+    u16 flag;
 
-INCLUDE_ASM(func_00247218__5cEm00);
+    m_LockOff = 1;
+    switch (m_Rno2) {
+    case 0:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[1066] + (u32)m_pData, m_pData[1067] + (u32)m_pData, 10, 0.0f, flag, 0);
+        m_WorkTime[0] = fRand1_1() * 150.0f + 150.0f;
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        m_WorkTime[0] -= m_MotionSpeed;
+        if (m_WorkTime[0] <= 0.0f) {
+            m_Rno2 = 2;
+        }
+        if (field_0x16c0 > 0.0f) {
+            setNextAfterAttack();
+            return;
+        }
+        break;
+    case 2:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[1130] + (u32)m_pData, m_pData[1133] + (u32)m_pData, 10, 0.0f, flag, 0);
+        if (field_0x6f0) {
+            field_0x6f0->setActA14(0);
+        }
+        m_Rno2++;
+    case 3:
+        if (moveMotion(this)) {
+            m_Rno2 = 0;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+}
+
+void cEm00::func_00247218() {
+    u16 flag;
+    u32 motion;
+    u32 seq;
+
+    m_LockOff = 1;
+    switch (m_Rno2) {
+    case 0:
+        flag = getMotionFlag();
+        if (field_0x564 == OBJ_ID_EM4F) {
+            motion = m_pData[2012] + (u32)m_pData;
+            seq = m_pData[2013] + (u32)m_pData;
+        } else {
+            motion = m_pData[2014] + (u32)m_pData;
+            seq = m_pData[2015] + (u32)m_pData;
+        }
+        SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
+        m_StateTimer = 10;
+        field_0x623 = 1;
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (m_StateTimer > 0) {
+            m_StateTimer--;
+            return;
+        }
+        field_0x623 = 0;
+    }
+}
 
 INCLUDE_ASM(func_00247320__5cEm00);
 
 INCLUDE_ASM(func_00247588__5cEm00);
 
-INCLUDE_ASM(func_00247708__5cEm00);
+void cEm00::func_00247708() {
+    u16 flag;
 
-INCLUDE_ASM(func_002477F0__5cEm00);
+    m_Flag |= 0x30000;
+    m_MutekiTime = 3.0f;
+    m_ModelFlag |= 0x10000;
+    switch (m_Rno2) {
+    case 0:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2130] + (u32)m_pData, m_pData[2131] + (u32)m_pData, 0, 0.0f, flag, 0);
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
-INCLUDE_ASM(func_002478B8__5cEm00);
+void cEm00::func_002477F0() {
+    u16 flag;
+
+    m_MutekiTime = 3.0f;
+    m_Flag |= 0x20000;
+    switch (m_Rno2) {
+    case 0:
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[2302] + (u32)m_pData, m_pData[2303] + (u32)m_pData, 0, 0.0f, flag, 0);
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
+
+void cEm00::func_002478B8() {
+    setRno(0, 153, 2, 0);
+}
 
 INCLUDE_ASM(func_002478D8__5cEm00);
 
@@ -4317,11 +6363,95 @@ INCLUDE_ASM(func_00249EF8__5cEm00);
 
 INCLUDE_ASM(func_0024A0B0__5cEm00);
 
-INCLUDE_ASM(func_0024A518__5cEm00);
+void cEm00::func_0024A518() {
+    u16 flag;
+
+    m_Flag |= 0x30400;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[3935] + (u32)m_pData, m_pData[3936] + (u32)m_pData, 10, 0.0f, flag, 0);
+        if (m_pEm6b) {
+            m_pEm6b->setMove_03(1, 0);
+        }
+        if (m_pEm6c) {
+            m_pEm6c->setMove_03(1, 0);
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (field_0x176c <= 0.0f) {
+            m_Rno2++;
+            return;
+        }
+        break;
+    case 2:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[3937] + (u32)m_pData, m_pData[3938] + (u32)m_pData, 10, 0.0f, flag, 0);
+        if (m_pEm6b) {
+            m_pEm6b->setMove_03(2, 0);
+        }
+        if (m_pEm6c) {
+            m_pEm6c->setMove_03(2, 0);
+        }
+        m_WorkTime[0] = 30.0f;
+        m_Rno2++;
+    case 3:
+        if (m_WorkTime[0] > 0.0f) {
+            m_WorkTime[0] -= m_MotionSpeed;
+        } else {
+            m_Flag &= ~0x1000000;
+        }
+        func_002495E0(0.0f);
+        m_Flag |= FLAG_ARMOR;
+        if (moveMotion(this)) {
+            m_Flag &= ~0x1000000;
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+}
 
 INCLUDE_ASM(func_0024A768__5cEm00);
 
-INCLUDE_ASM(func_0024AA68__5cEm00);
+void cEm00::func_0024AA68() {
+    u16 flag;
+
+    m_Flag |= 0x30400;
+    switch (m_Rno2) {
+    case 0:
+        m_IsAttackHit = 0;
+        flag = getMotionFlag();
+        SetMotion(this, m_pData[3941] + (u32)m_pData, m_pData[3942] + (u32)m_pData, 10, 0.0f, flag, 0);
+        if (m_pEm6b) {
+            m_pEm6b->setMove_05();
+        }
+        if (m_pEm6c) {
+            m_pEm6c->setMove_00();
+        }
+        if (m_pEm6c2) {
+            m_pEm6c2->setMove_00();
+        }
+        m_WorkTime[0] = 30.0f;
+        m_Rno2++;
+    case 1:
+        if (m_WorkTime[0] > 0.0f) {
+            m_Flag |= FLAG_ARMOR;
+            m_WorkTime[0] -= m_MotionSpeed;
+        }
+        if (moveMotion(this)) {
+            setRno(0, 161, 0, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+    }
+}
 
 INCLUDE_ASM(func_0024ABC0__5cEm00);
 
