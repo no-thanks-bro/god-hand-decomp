@@ -56,11 +56,13 @@ public:
         }
     }
 
+    s8 getRaderMark() { return field_0x531; } /* GUESS: the name */
+
     int m_RoutePointNo[16]; /* 0x4D0: the way to the goal, numbers of PathFinding::getPoint, NO_POINT behind the last one */
     f32 m_RouteLength;    /* 0x510: how far it is to the goal */
     cVec m_RoutePos;      /* 0x520: the next place on the way to the goal */
     u8 m_RouteDirect;     /* 0x530: 1: nothing stands between the object and the goal */
-    s8 field_0x531;       /* 0x531 */
+    s8 field_0x531;       /* 0x531 its mark on the map, see cCockRader; -1: none */
     u8 field_0x532[0x6];  /* 0x532 */
     u64 m_SaveName;       /* 0x538: eight characters, the name in g_RoomSave; 0 = none */
     u64 m_ScrName;        /* 0x540: eight characters, the name of its part of the scenery in g_CollScr; 0 = none */

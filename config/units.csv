@@ -26,8 +26,11 @@ start,unit,name_from,start_from,opt,inline,between
 0x13f2f8,cCockMiddleBoss,class,block,2,,
 0x140bf0,cockpit,guess,names,2,,0x140bf0-0x1410a8
 0x141b18,cCockPlBar,class,init,2,,
+0x143558,cCockPrintData,class,range,2,,
 0x143b70,cCockRader,class,block,2,,
-0x144b50,cCockScroll,class,block,2,,
+0x144b50,cCockRoulette,class,block,2,,
+0x1467e8,cCockScroll,class,range,2,,
+0x146ef0,cCockSkipIcon,class,range,2,,
 0x147018,cCockTutorial,class,block,2,,
 0x147528,mtx,guess,names,2,,0x147528-0x147728
 0x148358,mesh,guess,names,2,,

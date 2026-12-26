@@ -21,6 +21,7 @@ public:
     virtual void roomInit(); /* loads its pictures */
     virtual void move();
     virtual void trans();
+    void roomExit(); /* GUESS: the name */
     void setObj(cObj *pObj); /* a bar for this one too, five at most */
 
     u32 m_Flag;            /* 0x090 eFlag */

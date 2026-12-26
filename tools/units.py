@@ -113,6 +113,17 @@ def type_names(m, us, ro):
     return n, bad
 
 
+def guess_range(u, starts):
+    """What is wrong with the column between of a guessed start, '' if nothing."""
+    try:
+        lo, hi = (int(x, 16) for x in u['between'].split('-'))
+    except ValueError:
+        return 'a guessed start (0x%x) needs a range in the column between, it has %r' % (u['start'], u['between'])
+    if not {lo, hi} <= starts or not lo <= u['start'] <= hi:
+        return 'its start is not in the range of the column between'
+    return ''
+
+
 def analyse():
     """[contradictions]"""
     import split
@@ -128,9 +139,9 @@ def analyse():
             bad.append('%s: used twice' % a['unit'])
         seen.add(a['unit'])
         if a['start_from'] == 'names':
-            lo, hi = (int(x, 16) for x in a['between'].split('-'))
-            if not {lo, hi} <= fs or not lo <= a['start'] <= hi:
-                bad.append('%s: its start is not in the range of the column between' % a['unit'])
+            wrong = guess_range(a, fs)
+            if wrong:
+                bad.append('%s: %s' % (a['unit'], wrong))
         elif a['between']:
             bad.append('%s: a start that is no guess has a range' % a['unit'])
     tails = [int(u['inline'], 16) for u in us if u['inline']]

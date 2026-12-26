@@ -26,7 +26,6 @@
 void ObjTrans();
 void Trans_Clipmatrix_set();
 extern "C" void func_002AF028(cMessage *);
-extern "C" void func_001410A8(cCockpit *);
 
 extern u32 FilterTime; /* GUESS: the name; how long the filters take, in counts of T1 */
 
@@ -118,7 +117,7 @@ void Trans() {
     g_Sce->trans();
     func_002AF028(Message);
     TransEsp();
-    func_001410A8(Cockpit);
+    Cockpit->trans();
     SubScr->trans();
 }
 

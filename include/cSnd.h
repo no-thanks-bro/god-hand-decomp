@@ -8,6 +8,9 @@
 class cParts;
 
 /* a block of sounds */
+enum {
+    SE_BLK_NUM = 52 /* GUESS */
+};
 enum eSeBlk {
     SE_BLK_0,
     SE_BLK_EM, /* that of the enemy who makes the sound */

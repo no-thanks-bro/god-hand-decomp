@@ -33,11 +33,11 @@ public:
     virtual void move();
     virtual void trans();
     void roomExit(); /* GUESS: the name */
+    cEmBase *getEm() const { return m_pEm; } /* GUESS: the name */
     /* GUESS: the names of these four */
     void show() { m_Flag |= FLAG_SHOW; }
     void start() { m_Flag |= FLAG_START; }
     void hide() { m_Flag &= ~FLAG_SHOW; }
-    bool isShow() const { return m_pEm && (m_Flag & FLAG_SHOW); }
 
     int field_0x90;             /* 0x90 */
     void *m_pIDData;            /* 0x94 the file with its pictures */

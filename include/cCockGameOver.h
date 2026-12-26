@@ -43,6 +43,8 @@ public:
     void moveFade();
     void moveColiseum(); /* the words for a lost battle of the arena */
 
+    bool isEnd() const { if (m_Step == STEP_END) { return true; } return false; } /* GUESS: the name */
+
     u8 m_IsYes;                               /* 0x090 */
     u16 m_Step;                               /* 0x092 */
     cIDWork *m_pWork[WORK_NUM];               /* 0x094 */

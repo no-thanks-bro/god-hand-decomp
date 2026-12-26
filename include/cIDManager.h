@@ -32,12 +32,21 @@ enum eIdNo {
     ID_NO_EM_BAR_NORMAL = 7,
     ID_NO_EM_BAR_DEVIL = 8,
     ID_NO_ALERT = 10,
+    ID_NO_RADER_BACK = 13,
+    ID_NO_RADER_ARROW = 14,
+    ID_NO_RADER = 15,
     ID_NO_MESS = 17,
     ID_NO_GET_POINT = 18,
+    ID_NO_RADER_ARROW_EM = 21,
     ID_NO_EM_BAR_EM23 = 27,
     ID_NO_EM_BAR_EM09 = 28,
     ID_NO_ITEM = 31,
     ID_NO_GAME_OVER_COLISEUM = 32
+};
+
+/* the number of a texture in the file of ID_DATA_COMMON */
+enum {
+    ID_TEX_RADER = 54 /* the marks of cCockRader */
 };
 
 class cIDManager {

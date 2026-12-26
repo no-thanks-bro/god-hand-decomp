@@ -15,6 +15,9 @@ public:
     void OnScroll(u16 no, u16 type); /* one more line; four can wait */
     virtual void move();
     virtual void trans();
+    /* GUESS: the names of both */
+    void setFlag1() { m_Flag |= 1; }
+    void setFlag2() { m_Flag |= 2; }
 
     cIDWork *m_pWork[4];   /* 0x090 the parts of the picture */
     cIDBase m_TextID;      /* 0x0A0 */

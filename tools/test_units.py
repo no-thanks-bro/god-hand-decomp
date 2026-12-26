@@ -31,6 +31,11 @@ def main():
     us[k - 1]['funcs'] = us[k - 1]['funcs'] + [f]
     n2, wrong = units.type_names(m, us, ro)
     check('a wrong border is found', n2 == n and len(wrong) == 1 and names[f.addr] in wrong[0] and us[k]['unit'] in wrong[0], (n2, wrong))
+    # the column between of a guessed start
+    starts = {0x100, 0x200, 0x300}
+    for between, word in ('0x100-0x300', ''), ('', 'needs a range'), ('0x100', 'needs a range'), ('0x300-0x300', 'not in'), ('0x100-0x304', 'not in'):
+        got = units.guess_range({'unit': 'x', 'start': 0x200, 'between': between}, starts)
+        check('a guessed start with the range %r' % between, word in got and bool(got) == bool(word), got)
     print('test_units: %s' % ('OK' if not bad else '%d wrong' % bad))
     return 1 if bad else 0
 

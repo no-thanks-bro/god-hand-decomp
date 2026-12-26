@@ -137,8 +137,8 @@ public:
     cVec cross(const cVec &o) const { return cVec(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
 } __attribute__((aligned(16)));
 
-extern const f32 V0001[4]; /* {0, 0, 0, 1} */
-extern const f32 V0011[4]; /* {0, 0, 1, 1} */
+extern f32 V0001[4]; /* {0, 0, 0, 1} */
+extern f32 V0011[4]; /* {0, 0, 1, 1} */
 
 void VecCopy(cVec &dst, const cVec &src); /* with w */
 /* these set w to 1 */

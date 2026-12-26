@@ -1,2 +1,3 @@
 image,addr,name,from
+main,0x13f510,roomExit__15cCockMiddleBoss,ours
 main,0x13f558,setObj__15cCockMiddleBossP4cObj,ours
