@@ -167,9 +167,9 @@ void cCoreSave::loadState(bool all) {
         WorldTime.setStageTime(m_pSave->m_StageTime);
         Getplayer()->m_HpMax = getVitalMax();
         if (getVital() > 0) {
-            Getplayer()->cGameObj::setHp(getVital());
+            Getplayer()->setHp(getVital());
         } else {
-            Getplayer()->cGameObj::setHp(1);
+            Getplayer()->setHp(1);
         }
         loadVibration();
         loadSoundOutMode();
@@ -315,7 +315,7 @@ void cCoreSave::setGameLevel(int level) {
     }
 }
 
-void cCoreSave::GameLevelDown() {
+void cCoreSave::lowerGameLevel() {
     if (!m_pSave) {
         return;
     }

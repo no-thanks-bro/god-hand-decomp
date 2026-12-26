@@ -57,7 +57,7 @@ void cR801::checkBattle() {
         Event.playStartWait(0x33);
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
         getCockpit()->m_Scroll.OnScroll(0x18, 0);
-        Getplayer()->setHp(Getplayer()->m_HpMax);
+        setHp(Getplayer(), Getplayer()->m_HpMax);
         g_HeatSys.SetHeatGage(g_HeatSys.m_HeatGageMax);
         CoreSave.addGodItem(1);
         CoreSave.addGodItem(1);

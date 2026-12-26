@@ -11,6 +11,7 @@ class cEmBase;
 class cGameObj;
 class cObj;
 class cOmBase;
+class pl03;
 
 /* what EntryEm needs to make an enemy; GUESS: the names of the members */
 struct SET_EM_DATA {
@@ -198,7 +199,8 @@ public:
     cEm00 *field_0x58c;     /* 0x58C ? */
     cEm00 *field_0x590;     /* 0x590 ? */
     cEm00 *field_0x594;     /* 0x594 ? */
-    u8 field_0x598[0x8];    /* 0x598 */
+    pl03 *m_pPl03;          /* 0x598: the other figure of the player */
+    u8 field_0x59c[0x4];    /* 0x59C */
     u8 m_PairStart;         /* 0x5A0 ? */
     u8 m_PairStart2;        /* 0x5A1 ? */
     u8 m_PairFlagOn;        /* 0x5A2 */

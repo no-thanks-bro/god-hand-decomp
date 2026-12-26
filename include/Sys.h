@@ -8,6 +8,8 @@
 #include "bit.h"
 #include "libgraph.h"
 
+class pl01;
+
 /* GUESS: the name of this class; the game has none for it */
 class cSys {
 public:
@@ -38,6 +40,9 @@ public:
         FLAG58C_DRAW_COLL = 91, /* draws the collision of the scenery */
         FLAG58C_E3 = 75 /* the version for a show, see cE3 */
     };
+    enum {
+        FLAG584_GAME_OVER = 3 /* number of a bit of m_Flag584. GUESS: the name; set at the end of the death of the player */
+    };
     /* numbers of the bits of m_Flag5e4 */
     enum {
         FLAG5E4_SLOW = 14,      /* GUESS: the effects move with m_SpeedRate, too */
@@ -50,6 +55,7 @@ public:
     enum {
         STOPFLAG_EM_MOVE = 0x40000000, /* m_StopFlag[0]: what hangs on the enemies stands still */
         STOPFLAG2_EM_DISP = 0x40000000, /* m_StopFlag2: it is not drawn */
+        STOPFLAG2_PL01_DISP = 0x200000, /* m_StopFlag2: the hair of the player is not drawn */
 
         STOP_KEY_EVENT = 4,      /* number of a bit of m_StopFlag: only the buttons of the system count */
         STOP_REPLAY = 5,         /* number of a bit: a record is played in place of the controller */
@@ -126,7 +132,8 @@ public:
     u32 m_StopFlag2;                  /* 0x5E0 GUESS: like m_StopFlag */
     u32 m_Flag5e4[2];                 /* 0x5E4 asked for by the number of the bit, FLAG5E4_... */
     u32 m_Flag5ec;                    /* 0x5EC 0x40000000: the enemy of r704 has come apart */
-    unsigned char m_Unknown5F0[0xC];  /* 0x5F0 */
+    unsigned char m_Unknown5F0[0x8];  /* 0x5F0 */
+    pl01 *m_pHair;                    /* 0x5F8 GUESS: the name; the hair of the player */
     const void *m_pExtraTex;          /* 0x5FC GUESS: textures that the meshes get in place of their own ones */
     unsigned char m_Unknown600[0xC];  /* 0x600 */
     u32 m_BgColor;                    /* 0x60C 0x00BBGGRR, for BG_MODE_COLOR */

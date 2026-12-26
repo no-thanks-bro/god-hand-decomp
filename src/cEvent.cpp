@@ -449,9 +449,9 @@ void cEvent::quit() {
         pJacket->m_ModelFlag &= ~0x8000;
         pJacket->m_ModelFlag &= ~2;
     }
-    if (pPl->m_pHair) {
-        pPl->m_pHair->m_ModelFlag &= ~0x8000;
-        pPl->m_pHair->m_ModelFlag &= ~2;
+    if (pPl->m_pPaper) {
+        pPl->m_pPaper->m_ModelFlag &= ~0x8000;
+        pPl->m_pPaper->m_ModelFlag &= ~2;
     }
     g_Sce->moveObjPos(pPl, m_PlPos.x, m_PlPos.y, m_PlPos.z, m_PlAngY);
     bitOff(Sys.m_Flag5e4[0], 29);

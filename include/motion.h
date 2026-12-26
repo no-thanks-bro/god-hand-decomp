@@ -19,4 +19,6 @@ void SetMotionStep(cObjBase *obj, f32 step); /* how far moveMotion goes; 1 = as 
 void SetSeqSEBase(cObjBase *obj, int no); /* GUESS: the name */
 int GetSeqSEBase(cObjBase *obj);
 
+int GetSeqSEBase(cObjBase *obj); /* the number of the first sound of an enemy in its file */
+
 #endif

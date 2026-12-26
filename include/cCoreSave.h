@@ -162,7 +162,7 @@ public:
     int getGameLevel();
     f32 getGameLevelRate(); /* how far the points are on the way to the next level, 0 to 1 */
     void setGameLevel(int level);
-    void GameLevelDown();
+    void lowerGameLevel();
     void addGameLevelPoint(int point);
     void GameLevelUp();
     s16 getGameLevelPoint();

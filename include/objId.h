@@ -19,6 +19,11 @@ enum eObjId {
 
     OBJ_ID_DEVIL = 0x2A0, /* GUESS: the name; from here on the enemies are devils */
 
+    /* the player */
+    OBJ_ID_PL00 = 0x100,
+    OBJ_ID_PL01 = 0x101, /* his hair */
+    OBJ_ID_PL03 = 0x103, /* what he can change into for a time */
+
     /* enemies; some of the numbers have no file of their own */
     OBJ_ID_EM00 = 0x200,
     OBJ_ID_EM01 = 0x201,

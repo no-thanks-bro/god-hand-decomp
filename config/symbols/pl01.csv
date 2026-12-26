@@ -1,2 +1,6 @@
 image,addr,name,from
+main,0x100870,initCloth__4pl01,ours
+main,0x100ce0,moveCloth__4pl01,ours
 main,0x101e28,magnitude__C4cVec,ours
+main,0x100fb8,__static_initialization_and_destruction_0$pl01,static
+main,0x101e98,_GLOBAL_$I$src_pl01.cpp,static

@@ -1,6 +1,6 @@
 unit,.text,.data,.rodata,.gcc_except_table,.sbss,.bss
-crt0,0x100000,,,,,
-cPlBase,,,0x41b580,,0x460d00,
+crt0,0x100000,,,,0x460d00,
+cPlBase,,,0x41b580,,,
 pl01,,0x3bbf80,0x41b650,,,0x460e00
 pl03,,0x3bc748,0x41b720,,,
 file_1038e0,,0x3bc7c8,0x41b7d8,,,0x4615f0

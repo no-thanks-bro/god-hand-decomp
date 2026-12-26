@@ -51,7 +51,7 @@ void cSaveManager::endExtraGame() {
     int vibration = CoreSave.m_pSave->m_Vibration;
     int language = CoreSave.m_pSave->m_Language;
     int option = CoreSave.m_pSave->m_Option;
-    isPaper = pPl->m_pHair != 0;
+    isPaper = pPl->m_pPaper != 0;
     COMBO_SAVE combo[6];
     memcpy(combo, CoreSave.m_pSave->m_Combo, sizeof(combo));
     u8 reelCommand[10];
@@ -71,7 +71,7 @@ void cSaveManager::endExtraGame() {
             CoreSave.addGodItem(1);
         }
     } else {
-        Getplayer()->cGameObj::setHp(CoreSave.getVital());
+        Getplayer()->setHp(CoreSave.getVital());
     }
     memcpy(&CoreSave.m_pSave->m_Flag, flag, sizeof(flag));
     *pPl->m_pPos = pos;
@@ -105,7 +105,7 @@ void cSaveManager::endCasinoBattle() {
     int soundOutMode = CoreSave.m_pSave->m_SoundOutMode;
     int vibration = CoreSave.m_pSave->m_Vibration;
     int option = CoreSave.m_pSave->m_Option;
-    bool isPaper = ((pl00 *)Getplayer())->m_pHair != 0;
+    bool isPaper = ((pl00 *)Getplayer())->m_pPaper != 0;
     cVec pos(Sys.m_NextPos);
     f32 angY = Sys.m_NextAngY;
 

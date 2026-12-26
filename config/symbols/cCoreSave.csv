@@ -18,7 +18,7 @@ main,0x1f9f50,loadCasinoJump__9cCoreSave,ours
 main,0x1f9fc0,clearEventReserve__9cCoreSave,ours
 main,0x1f9ff0,getEventReserve__9cCoreSave,ours
 main,0x1fa080,getGameLevelRate__9cCoreSave,ours
-main,0x1fa1a0,GameLevelDown__9cCoreSave,ours
+main,0x1fa1a0,lowerGameLevel__9cCoreSave,ours
 main,0x1fa638,setGameLevelPoint__9cCoreSaves,ours
 main,0x1fa838,getAddGold__9cCoreSavei,ours
 main,0x1fa858,getAddGoldNum__9cCoreSave,ours

@@ -1,13 +1,18 @@
+#include <new>
 #include "cPlBase.h"
-#include "include_asm.h"
+#include "cCollisionSolidManage.h"
 
-INCLUDE_ASM(__7cPlBase);
+cPlBase::cPlBase() {
+    m_pClassName = "cPlBase";
+}
 
-INCLUDE_ASM(_$_7cPlBase);
+cPlBase::~cPlBase() {
+    g_CollSolidManage.ReleaseUnit(this);
+}
 
 void cPlBase::Move() {
 }
 
-INCLUDE_ASM(Initialize__7cPlBase);
-
-INCLUDE_ASM(__tf7cPlBase);
+int cPlBase::Initialize() {
+    return 1;
+}

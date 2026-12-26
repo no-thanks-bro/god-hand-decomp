@@ -1,7 +1,6 @@
 #include <new>
 #include "cEm53.h"
 #include "Sys.h"
-#include "include_asm.h"
 
 static u8 ClothParts[] = {
     2, 3, 4, 5, 7, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 23, 24, 25, 26
@@ -80,7 +79,59 @@ bool cEm53::isClip() const {
 cEm53::~cEm53() {
 }
 
-INCLUDE_ASM(Move__5cEm53);
+void cEm53::Move() {
+    if (Sys.m_StopFlag[0] & cSys::STOPFLAG_EM_MOVE) {
+        return;
+    }
+    switch (m_Rno0) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        break;
+    case 4:
+        R0_scenario();
+        break;
+    }
+    if (field_0x2f0 & 2) {
+        if (m_pParentObj) {
+            cVec diff;
+            cParts *root = getParts(0);
+            cParts *parent = m_pParentObj->getParts(m_ParentPartsNo);
+            if (root) {
+                if (parent) {
+                    diff = *parent->m_pPos - *root->m_pPos;
+                    cParts *parts = m_pNext;
+                    for (int i = 0; i < m_PartsNum; i++) {
+                        parts->m_Mtx.m[3][0] += diff.x;
+                        parts->m_Mtx.m[3][1] += diff.y;
+                        parts->m_Mtx.m[3][2] += diff.z;
+                        parts = parts->m_pNext;
+                    }
+                    ClothReset(this, &m_Cloth, m_Pen);
+                }
+            }
+        }
+    }
+    if (m_pParentObj) {
+        cParts *parent = m_pParentObj->getParts(m_ParentPartsNo);
+        *m_pPos = *m_pParentObj->m_pPos;
+        if (parent) {
+            *getParts(0)->m_pPos = *parent->m_pPos;
+        }
+        m_Rot = parent->m_Rot;
+        m_Color.w = m_pParentObj->m_Color.w;
+        m_ModelFlag &= ~MODEL_FADE;
+        m_ModelFlag |= m_pParentObj->m_ModelFlag & MODEL_FADE;
+        if (m_pParentObj->m_ModelFlag & MODEL_CLIP_OFF) {
+            m_ModelFlag |= MODEL_CLIP_OFF;
+        } else {
+            m_ModelFlag &= ~MODEL_CLIP_OFF;
+        }
+    }
+    calcParts();
+    moveCloth();
+}
 
 void cEm53::initCloth() {
     m_Cloth.m_Num = CLOTH_NUM;
