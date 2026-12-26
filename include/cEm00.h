@@ -29,11 +29,13 @@ enum EM00_GOTO_TYPE {
     EM00_GOTO_3,
     EM00_GOTO_4,
     EM00_GOTO_6 = 6,
+    EM00_GOTO_AWAY_DANGER = 7, /* away from cEmManage::m_DangerPos */
     EM00_GOTO_WEAPON = 8, /* to a weapon on the ground */
     EM00_GOTO_9 = 9,
     EM00_GOTO_10,
     EM00_GOTO_11,
     EM00_GOTO_12,
+    EM00_GOTO_OMBB = 13,  /* to a cOmbb, to light it */
     EM00_GOTO_PL_SIDE = 14, /* a place beside or in front of the player */
     EM00_GOTO_15 = 15
 };
@@ -53,6 +55,7 @@ public:
         FLAG_DEVIL = 0x200, /* GUESS: the name; setDevilFlag sets it together with FLAG2_DEVIL */
         FLAG_LOOK_PLAYER = 0x400,      /* turns its head to the player */
         FLAG_GUARD = 0x2000,           /* it blocks blows */
+        FLAG_SEE_PLAYER = 0x200000,    /* ckSeePlayer */
         FLAG_NOSE_DISP = 0x400000,     /* the other nose is drawn */
         FLAG_ARMOR = 0x800000,         /* GUESS: the name; blows do not interrupt it */
         FLAG_ANGER_EFFECT = 0x800,     /* the effect of the anger is there */
@@ -491,31 +494,31 @@ public:
     void shootHoming2(cOmWeapon *pWeapon);
     void shoot(int type, int no); /* makes the object of a shot */
     void func_0026DB00(int a, int b);
-    int func_0026E258();
-    int func_0026E458();
-    int func_0026E588();
+    int setGotoAwayDanger();
+    int setGotoOmbb();
+    int setGotoKeepPos();
     int setGotoEma2(); /* GUESS: the names of these three; 1: he goes to a cEma2 near him (room r501) */
-    int func_0026E7D8();
+    int setGotoFarPlace();
     int moveFadeIn(); /* 1: he is still becoming visible */
     void startFadeIn();
-    void func_0026EB20();
+    void moveSlopeAng();
     void func_0026EC60();
-    void func_0026ECD0(int a);
+    void startAnger(int a);
     void setAttackWait(int wait, int waitAll); /* frames until it, and until every enemy, may attack again; less at the higher levels */
     int func_0026EF60();
     int ckStun(); /* GUESS: the name; 1: m_Stun was high enough, m_DizzyTime begins */
     int isDizzy(); /* m_DizzyTime */
     int func_0026F308();
-    int func_0026F328();
-    void func_0026F478();
-    void func_00270160(int a, f32 b, f32 c);
-    void func_00270338();
+    int ckSeePlayer();
+    void moveSwing();
+    void swingPart(int no, f32 swing, f32 pull);
+    void moveHang();
     void setNextAfterAttack(); /* the state that follows an attack */
     void setDizzy(); /* GUESS: the name; the state while he is stunned */
-    int func_00270D00();
-    int func_00270DB0();
-    void func_00271148();
-    void func_00271298();
+    int isSameHeight();
+    int ckCatchPlayer();
+    void setBackActBtn();
+    void setFrontActBtn();
     void initCloth();
     void releaseCloth();
     void moveCloth();
