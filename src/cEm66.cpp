@@ -264,7 +264,214 @@ void cEm66::calcParentPos() {
     }
 }
 
-INCLUDE_ASM(setMotion__5cEm66i);
+void cEm66::setMotion(int no) {
+    u32 motion;
+    u32 seq;
+    switch (no) {
+    case 0:
+    default:
+        motion = m_pData[3] + (u32)m_pData;
+        seq = m_pData[4] + (u32)m_pData;
+        break;
+    case 1:
+        motion = m_pData[5] + (u32)m_pData;
+        seq = m_pData[6] + (u32)m_pData;
+        break;
+    case 2:
+        motion = m_pData[5] + (u32)m_pData;
+        seq = m_pData[6] + (u32)m_pData;
+        break;
+    case 3:
+        motion = m_pData[20] + (u32)m_pData;
+        seq = m_pData[21] + (u32)m_pData;
+        break;
+    case 4:
+        motion = m_pData[7] + (u32)m_pData;
+        seq = m_pData[8] + (u32)m_pData;
+        break;
+    case 5:
+        motion = m_pData[7] + (u32)m_pData;
+        seq = m_pData[9] + (u32)m_pData;
+        break;
+    case 6:
+        motion = m_pData[10] + (u32)m_pData;
+        seq = m_pData[11] + (u32)m_pData;
+        break;
+    case 7:
+        motion = m_pData[26] + (u32)m_pData;
+        seq = m_pData[27] + (u32)m_pData;
+        break;
+    case 8:
+        motion = m_pData[26] + (u32)m_pData;
+        seq = m_pData[28] + (u32)m_pData;
+        break;
+    case 9:
+        motion = m_pData[38] + (u32)m_pData;
+        seq = m_pData[39] + (u32)m_pData;
+        break;
+    case 10:
+        motion = m_pData[38] + (u32)m_pData;
+        seq = m_pData[40] + (u32)m_pData;
+        break;
+    case 11:
+        motion = m_pData[41] + (u32)m_pData;
+        seq = m_pData[42] + (u32)m_pData;
+        break;
+    case 12:
+        motion = m_pData[41] + (u32)m_pData;
+        seq = m_pData[43] + (u32)m_pData;
+        break;
+    case 13:
+        motion = m_pData[44] + (u32)m_pData;
+        seq = m_pData[45] + (u32)m_pData;
+        break;
+    case 14:
+        motion = m_pData[44] + (u32)m_pData;
+        seq = m_pData[46] + (u32)m_pData;
+        break;
+    case 15:
+        motion = m_pData[53] + (u32)m_pData;
+        seq = m_pData[54] + (u32)m_pData;
+        break;
+    case 16:
+        motion = m_pData[53] + (u32)m_pData;
+        seq = m_pData[55] + (u32)m_pData;
+        break;
+    case 17:
+        motion = m_pData[16] + (u32)m_pData;
+        seq = m_pData[17] + (u32)m_pData;
+        break;
+    case 18:
+        motion = m_pData[29] + (u32)m_pData;
+        seq = m_pData[30] + (u32)m_pData;
+        break;
+    case 19:
+        motion = m_pData[29] + (u32)m_pData;
+        seq = m_pData[31] + (u32)m_pData;
+        break;
+    case 20:
+        motion = m_pData[32] + (u32)m_pData;
+        seq = m_pData[33] + (u32)m_pData;
+        break;
+    case 21:
+        motion = m_pData[34] + (u32)m_pData;
+        seq = m_pData[35] + (u32)m_pData;
+        break;
+    case 22:
+        motion = m_pData[36] + (u32)m_pData;
+        seq = m_pData[37] + (u32)m_pData;
+        break;
+    case 23:
+        motion = m_pData[18] + (u32)m_pData;
+        seq = m_pData[19] + (u32)m_pData;
+        break;
+    case 24:
+        motion = m_pData[92] + (u32)m_pData;
+        seq = m_pData[93] + (u32)m_pData;
+        break;
+    case 25:
+        motion = m_pData[94] + (u32)m_pData;
+        seq = m_pData[95] + (u32)m_pData;
+        break;
+    case 26:
+        motion = m_pData[96] + (u32)m_pData;
+        seq = m_pData[97] + (u32)m_pData;
+        break;
+    case 27:
+        motion = m_pData[98] + (u32)m_pData;
+        seq = m_pData[99] + (u32)m_pData;
+        break;
+    case 28:
+        motion = m_pData[12] + (u32)m_pData;
+        seq = m_pData[13] + (u32)m_pData;
+        break;
+    case 29:
+        motion = m_pData[14] + (u32)m_pData;
+        seq = m_pData[15] + (u32)m_pData;
+        break;
+    case 30:
+        motion = m_pData[82] + (u32)m_pData;
+        seq = m_pData[83] + (u32)m_pData;
+        break;
+    case 31:
+        motion = m_pData[84] + (u32)m_pData;
+        seq = m_pData[85] + (u32)m_pData;
+        break;
+    case 32:
+        motion = m_pData[86] + (u32)m_pData;
+        seq = m_pData[87] + (u32)m_pData;
+        break;
+    case 33:
+        motion = m_pData[88] + (u32)m_pData;
+        seq = m_pData[89] + (u32)m_pData;
+        break;
+    case 34:
+        motion = m_pData[90] + (u32)m_pData;
+        seq = m_pData[91] + (u32)m_pData;
+        break;
+    case 35:
+        motion = m_pData[56] + (u32)m_pData;
+        seq = m_pData[57] + (u32)m_pData;
+        break;
+    case 36:
+        motion = m_pData[58] + (u32)m_pData;
+        seq = m_pData[59] + (u32)m_pData;
+        break;
+    case 37:
+        motion = m_pData[60] + (u32)m_pData;
+        seq = m_pData[61] + (u32)m_pData;
+        break;
+    case 38:
+        motion = m_pData[62] + (u32)m_pData;
+        seq = m_pData[63] + (u32)m_pData;
+        break;
+    case 39:
+        motion = m_pData[64] + (u32)m_pData;
+        seq = m_pData[65] + (u32)m_pData;
+        break;
+    case 40:
+        motion = m_pData[66] + (u32)m_pData;
+        seq = m_pData[67] + (u32)m_pData;
+        break;
+    case 41:
+        motion = m_pData[68] + (u32)m_pData;
+        seq = m_pData[69] + (u32)m_pData;
+        break;
+    case 42:
+        motion = m_pData[70] + (u32)m_pData;
+        seq = m_pData[71] + (u32)m_pData;
+        break;
+    case 43:
+        motion = m_pData[72] + (u32)m_pData;
+        seq = m_pData[73] + (u32)m_pData;
+        break;
+    case 44:
+        motion = m_pData[74] + (u32)m_pData;
+        seq = m_pData[75] + (u32)m_pData;
+        break;
+    case 45:
+        motion = m_pData[76] + (u32)m_pData;
+        seq = m_pData[77] + (u32)m_pData;
+        break;
+    case 46:
+        motion = m_pData[78] + (u32)m_pData;
+        seq = m_pData[79] + (u32)m_pData;
+        break;
+    case 47:
+        motion = m_pData[80] + (u32)m_pData;
+        seq = m_pData[81] + (u32)m_pData;
+        break;
+    case 48:
+        motion = m_pData[22] + (u32)m_pData;
+        seq = m_pData[23] + (u32)m_pData;
+        break;
+    case 49:
+        motion = m_pData[24] + (u32)m_pData;
+        seq = m_pData[25] + (u32)m_pData;
+        break;
+    }
+    SetMotion(this, motion, seq, 10, 0.0f, 0, 0);
+}
 
 void cEm66::initCloth() {
     EmClothInit((eObjId)field_0x564, this, m_Pen, &m_Cloth);

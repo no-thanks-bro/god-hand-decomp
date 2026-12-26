@@ -9,4 +9,4 @@
 - `Initialize`: `SET_EM_DATA set;` is the first line, then the kind; `field_0x1568 = 0` stands before the last member of its own. All of 6b, 6c, 66 match: the pattern for `cEm30`, `cEm32`, `cEm3f`, `cEma5` too.
 - A static table named `R0_func` is taken for that of another file by `try.py` (`referent`): here it is `R0_tbl`.
 - `case 0: default: A; case 1: A; case 2: A` with the same text three times is real (`cEm63::R1_move_09`): `case 0: case 1:` together gives a `bltz`.
-- Not written: `cEm63` `Initialize`, `Move` (it takes the speed of `m_pParent`), `R1_move_00`, `R1_move_08`, `moveSwing`, `shoot` (needs a header for `cOmbe`); the states of `cEm6c` (as those of `cEm6b`, mode 2 if `m_IsMirror`); `cEm6b::shoot`; `cEm66::setMotion` (a `switch` of 50 cases, each `data[a]`, `data[a+1]`).
+- Not written: `cEm63` `Initialize`, `Move` (it takes the speed of `m_pParent`), `R1_move_00`, `R1_move_08`, `moveSwing`, `shoot` (needs a header for `cOmbe`); the states of `cEm6c` (as those of `cEm6b`, mode 2 if `m_IsMirror`); `cEm6b::shoot`.
