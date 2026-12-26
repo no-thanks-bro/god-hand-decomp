@@ -79,7 +79,7 @@ def unit(left=LEFT, functions=None):
     names = {'func_00100028': 'helper__Fv', 'func_00100030': 'tabled__Fv'}
     return {'functions': functions or [[n, BASE + a, 4 * len(w)] for a, n, w in GAME], 'names': names, 'inline': [], 'once': set(), 'tables': {},
             'leftovers': sorted(BASE + a for a in left), 'sections': {'.text': (BASE, BASE + END), '.data': (0x300000, 0x300008), '.rodata': (0x300010, 0x300014)},
-            'data': {}, 'entry': None, 'why': lambda n: ''}
+            'data': {}, 'places': {}, 'called': {}, 'entry': None, 'why': lambda n: ''}
 
 
 def fit(source, partial=False, left=LEFT, info=None):

@@ -27,6 +27,8 @@ strip() does the same with the functions in .text:
     of the source give. "WRONG after F": what they give is not in the game, so a removed function is not right yet. The other
     differences (-v) are removed functions that the source does not have;
   - a variable without a file (the objects of the type information, for one) becomes a reference to its name;
+  - the linker kept every copy of a virtual table, and its name leads to the first one. When that stands in another
+    file, the copy here keeps its bytes and the name becomes a reference (copies());
   - literals, tables and variables of removed functions stay. An address in a static variable that only they used
     was never filled in.
 
@@ -443,6 +445,37 @@ def check_tables(e, unit):
                     n, off // 8, ' '.join(sorted(want)) or 'nothing', ours.get(off, 'nothing')))
 
 
+def copies(e, unit, read):
+    """The virtual tables of a complete file of main whose name leads to a copy in another file: the name becomes a
+    reference, the bytes stay. The source's table must be the game's, here and there: its length (the last entry is empty),
+    every word, every function by its name. One whose name leads to this file must stand at that place.
+    unit: places: {virtual table: address}, called: {address: name}, both of all files."""
+    for s in e.syms:
+        n, (at, size) = e.sym_name(s), s[1:3]
+        there = unit['places'].get(n)
+        if not n.startswith('_vt$') or s[3] >> 4 == LOCAL or not 0 < s[5] < len(e.sh) or e.name[s[5]] not in SECTIONS or there is None:
+            continue
+        lo, hi = unit['sections'].get(e.name[s[5]], (0, 0))
+        if any(a <= there < z for a, z in unit['sections'].values()):
+            if there != lo + at:
+                raise Error('%s stands at 0x%X in the game, at 0x%X in the source' % (n, there, lo + at))
+            continue
+        end = next(a for a in range(there + 12, there + 0x4000, 8) if not read(a)) + 4
+        if size != end - there or lo + at + size > hi:
+            raise Error('%s has 0x%X bytes, 0x%X in the game' % (n, size, end - there))
+        ours = {off - at: e.sym_name(e.syms[info >> 8]) for off, info in e.rels.get(s[5], []) if at <= off < at + size}
+        for off in range(0, size, 4):
+            here = read(lo + at + off)
+            if here != read(there + off):
+                raise Error('%s: the game has another table at 0x%X than at 0x%X, where its name leads' % (n, lo + at, there))
+            want = unit['called'].get(here, 'func_%08X' % here) if off & 4 and here else '%08x' % here
+            w = '%08x' % word(e.body[s[5]], at + off)
+            have = ours.get(off, w) if off not in ours or not int(w, 16) else '%s + 0x%s' % (ours[off], w)
+            if have != want:
+                raise Error('%s: entry %d is %s in the game, %s in the source' % (n, off // 8, want, have))
+        s[1:] = [0, 0, GLOBAL << 4, 0, 0]
+
+
 def same(e, f, read, module):
     """A function of a file that is not complete must already be the game's: size, words, places of the addresses."""
     if f.hi - f.lo != f.long:
@@ -557,6 +590,8 @@ def fit(data, unit, bytes_of, partial, module=None, say=lambda s: None):
         if any(f.stub for f in plain):
             raise Error('INCLUDE_ASM in a file that is built as complete')
         fits(e, unit, bytes_of)
+        if not module:
+            copies(e, unit, read)
         return e.pack()
 
     check_data(e, unit, bytes_of)

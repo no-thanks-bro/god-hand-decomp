@@ -1,6 +1,7 @@
 # `cManager.h`, `cCollisionUnit.h`, `cDamageUnit.h`
 
-- `cCollisionUnit` is written and compares equal in full, parked because of one address in the link (head of `process/parked/cCollisionUnit/cCollisionUnit.cpp`). Read from the code, no source file yet: `cDamageUnit` (0x1fc7c8). Members, slots and arguments are read; return types: `int` where the callers test it.
+- `cCollisionUnit` is complete. Its one wrong leftover: `createCapsule` (removed, a guess) has an odd length, the game has only a small function with the frame 0x10 there, one behind `createCylinder` and three behind `createRectbox`; not known which.
+- Read from the code, no source file yet: `cDamageUnit` (0x1fc7c8). Members, slots and arguments are read; return types: `int` where the callers test it.
 - `check_headers.py` compares all inline functions of the shapes, the units and the managers now.
 - The destructors of the derived shapes, of `cCollisionUnit`, `cDamageGive` and `cDamageTake` are not written in the source: the game has them in front of the type function, a written one stands behind it.
 - The table of `cUnit` (0x44bf30) is that of the unit `cCollisionUnit`. At 0x44bf80 a second table and the type name of `cCollisionShape` follow: the next file, whose code starts at 0x2bb040 with its constructor.

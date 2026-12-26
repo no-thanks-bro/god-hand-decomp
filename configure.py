@@ -170,7 +170,7 @@ def main():
         src = source(u)
         if src:
             objs[u] = 'build/src/%s.o' % u
-            write('build/units/%s' % u, '%s %s %s\n' % (d, split.tail(u), split.given_in(d)))      # what a step depends on besides the object
+            write('build/units/%s' % u, '%s %s %s %s\n' % (d, split.tail(u), split.given_in(d), split.tables()))      # what a step depends on besides the object
             n.append('build build/cc/%s.o: cc %s | cc_needs config/units.csv' % (u, src))
             n.append('build %s: deadstrip build/cc/%s.o | tools/deadstrip.py tools/split.py tools/image.py tools/given.py build/units/%s\n  unit = %s\n  partial = %s' % (
                 objs[u], u, u, u, '--partial' if deadstrip.partial(src) else ''))

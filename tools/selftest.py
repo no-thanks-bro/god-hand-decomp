@@ -146,7 +146,7 @@ GROUPS = {
     "store": lambda: sharing(),
     "land": lambda: landing(),
     "permute": lambda: permuting(),
-    "build": lambda: [build()] + [f() for c in [functions()] for f in (c.deadstrip, c.module_stubs)],      # they write into asm/ and build/ too
+    "build": lambda: [build()] + [f() for c in [functions()] for f in (c.deadstrip, c.second_tables, c.module_stubs)],      # they write into asm/ and build/ too
     "tables": lambda: [f() for f in (copy_of_the_source, given_names, compiler_copy, assembler_threads, saving, splitting, join_lines, taken_out)],
     "parked": lambda: parked(),
 }
@@ -1487,6 +1487,59 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
                 check("deadstrip.py: %s is an error" % what, False)
             except D.Error as x:
                 check("deadstrip.py: %s is an error" % what, want in str(x), x)
+
+    # ---- a virtual table of main that has its name in another file
+    def second_tables(self):
+        """The name of a second copy leads to the first one and the bytes stay; every table that is not the game's is refused."""
+        import deadstrip as D
+        import split
+        m = self.org["main"].img
+        names, called = split.tables(), split.Unit("crt0").info["called"]
+        end = lambda a: next(x for x in range(a + 12, a + 0x4000, 8) if not m.word(x)) + 4       # noqa: E731
+        ro, found = m.sections[".rodata"], []
+        whole = m.read(ro[0], ro[1] - ro[0])
+        for n, a in names.items():
+            if ro[0] <= a < ro[1] and end(a) - a >= 32:
+                b = m.read(a, end(a) - a)
+                k = whole.find(b, a - ro[0] + 4)
+                if k >= 0 and not k & 3 and ro[0] + k not in names.values():
+                    found.append((n, a, ro[0] + k, len(b)))
+        check("deadstrip.py: the game has second copies of virtual tables", bool(found))
+        name, first, second, size = found[0]
+        words = [m.word(first + i) for i in range(0, size, 4)]
+        good = [called.get(w, "func_%08X" % w) if i & 1 and w else str(w) for i, w in enumerate(words)]
+
+        def fitted(rows, at=second, **more):
+            """An object with this table and a pointer to it -> the Elf that is linked"""
+            info = {"functions": [], "inline": [], "once": set(), "tables": {}, "leftovers": [], "data": {}, "places": names, "called": called,
+                    "sections": {".text": (at, at), ".rodata": (at, at + size), ".data": (0x10, 0x14)}, **more}
+            body = [".section .rodata", '.weak "%s"' % name, '.type "%s", @object' % name, '"%s":' % name] + ['    .word "%s"' % w if not w.isdigit() else "    .word " + w for w in rows]
+            body = [re.sub(r'"(.*)\+4"', r'"\1"+4', x) for x in body] + ['.size "%s", %d' % (name, 4 * len(rows)), ".data", '    .word "%s"' % name]
+            return D.Elf(D.fit(self.assemble("vt", HEAD + body), info, m.read, False))
+        for what, e, inside in (("a second copy", fitted(good), False), ("the first one", fitted(good, first), True)):
+            s = e.syms[e.symbol(name)]
+            r = [e.sym_name(e.syms[i >> 8]) for _, i in e.rels[e.name.index(".data")]]
+            check("deadstrip.py: the name of a virtual table, %s" % what, (0 < s[5] < len(e.sh)) == inside and s[3] >> 4 == (D.WEAK if inside else D.GLOBAL) and r == [name], (s, r))
+            at = e.name.index(".rodata")
+            got = {o: e.sym_name(e.syms[i >> 8]) for o, i in e.rels[at]}
+            check("deadstrip.py: the bytes of a virtual table stay, %s" % what, len(e.body[at]) == size and got == {4 * i: x for i, x in enumerate(good) if not x.isdigit()}, got)
+        k = next(i for i, w in enumerate(good) if not w.isdigit())
+        put = lambda i, x: good[:i] + [x] + good[i + 1:]     # noqa: E731
+        other = next(a for n, a in names.items() if ro[0] <= a < ro[1] and end(a) - a == size and m.read(a, size) != m.read(first, size))
+        for what, rows, more, want in (
+                ("another function", put(k, "other__Fv"), {}, "entry %d is %s in the game, other__Fv in the source" % (k // 2, good[k])),
+                ("a place behind the function", put(k, good[k] + "+4"), {}, "in the source"),
+                ("no function", put(k, "0"), {}, "entry %d is %s in the game" % (k // 2, good[k])),
+                ("another offset of the object", put(k - 1, "8"), {}, "entry %d is" % (k // 2)),
+                ("an entry too few", good[:-2], {}, "has 0x%X bytes, 0x%X in the game" % (size - 8, size)),
+                ("a function in the last entry", put(len(good) - 1, "other__Fv"), {}, "entry %d is 00000000 in the game" % (len(good) // 2 - 1)),
+                ("a name that leads to another table", good, {"places": {**names, name: other}}, "the game has another table"),
+                ("a name that leads to another place of the file", good, {"places": {**names, name: second + 4}}, "stands at 0x%X in the game" % (second + 4))):
+            try:
+                fitted(rows, **more)
+                check("deadstrip.py: a virtual table with %s is an error" % what, False)
+            except D.Error as x:
+                check("deadstrip.py: a virtual table with %s is an error" % what, want in str(x), x)
 
     # ---- INCLUDE_ASM in a module: the code with the relocations of the module's table
     def module_stubs(self):

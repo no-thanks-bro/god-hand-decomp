@@ -1,8 +1,3 @@
-/* The whole file: all 87 functions and all data compare equal. Put it back as src/cCollisionUnit.cpp with, in config/compiler.json under "units",
-   "src/cCollisionUnit.cpp": {"add": "-fno-static-dtors"} (or the option for all of main). The build then differs from the game in one address (two instructions, 0x2BACA4):
-   ~cCollisionUnit refers to the table of cUnit, in the game to its first copy (0x42c320, file of cOtTag), in ours to the copy of this file (0x44bf30).
-   Needed: tools/deadstrip.py turns a virtual table whose name in config/symbols/ lies outside of the file into a reference, and leaves its bytes in .rodata;
-   the PROVIDE of the name does not win against the weak table of the object. */
 #include <new>
 #include "cCollisionUnit.h"
 

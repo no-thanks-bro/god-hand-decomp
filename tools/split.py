@@ -204,12 +204,19 @@ class Unit:
         self.info = deadstrip.unit_info(m, unit, table[unit], [table['inline']['.data']] if 'inline' in table else [], tail(unit), names,
                                         lambda a: names[m.word(a)][0][0] if m.word(a) in names else None)
         self.info['names'] = {'func_%08X' % a: n for a, n in given_in(table[unit]).items()}
+        self.info['places'] = tables()
+        self.info['called'] = {**{a: ns[0][0] for a, ns in names.items()}, **given.names('main')}
 
 
 def given_in(places):
     """{address: given name} of the functions of a unit; configure.py makes its step depend on them."""
     lo, hi = places.get('.text', (0, 0))
     return {a: n for a, n in sorted(given.names('main').items()) if lo <= a < hi}
+
+
+def tables():
+    """{virtual table: address} of all files; configure.py makes the step of every unit depend on them."""
+    return {n: a for a, n in sorted(given.names('main').items()) if n.startswith('_vt$')}
 
 
 def tail(unit):

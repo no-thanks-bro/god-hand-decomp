@@ -48,6 +48,7 @@ Its literals, tables and statics stay. So, with a function in the source that th
 ## Virtual tables, type functions, inline functions
 
 - Entries are 8 bytes {delta, index, function}; entry 0 is the type function `__tf..`. A table comes out in the file of the class's first ordinary virtual function; in the order of the class definitions.
+- In main every file kept its copy of a table, the name leads to the first one: `config/symbols/` gives that address, and `tools/deadstrip.py` makes a reference of the later copies by itself.
 - Inline functions of a unit in another order -> the order of the class definitions: the unit's class before its manager. An empty destructor of a derived class written out (`virtual ~cFoo() {}`) stands behind `__tf`.
 - An inline or a table that the game does not have: a class with virtual functions writes everything defined in it. Your own helper is a free `static inline` beside the class.
 - An implicit constructor or destructor comes from the class: write none that has no name in the game. One that calls `_$_4cBar` comes from a member or base with a destructor.
