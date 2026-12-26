@@ -14,5 +14,6 @@ struct MOTION_DATA {
 
 int setMotionInfo(cObjBase *obj, u32 no, u32 blend, u32 flag, f32 speed, f32 frame, u16 mode);
 int moveMotion(cObjBase *obj); /* return type ? */
+void SetMotionStep(cObjBase *obj, f32 step); /* how far moveMotion goes; 1 = as usual */
 
 #endif

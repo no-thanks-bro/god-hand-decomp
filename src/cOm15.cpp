@@ -8,6 +8,7 @@
 
 /* GUESS: the game removed this function; known is only its virtual table. */
 cOm15::cOm15() {
+    m_pDamageTake = 0;
 }
 
 cOm15::~cOm15() {

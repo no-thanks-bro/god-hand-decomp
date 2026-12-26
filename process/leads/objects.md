@@ -53,6 +53,8 @@
 - Part O5, files made, no function written yet: `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. The constructors show a `cOmSub`: `cOl22` at 0x610 (then a `cVec` at 0x770), `cOl29` at 0x600 (then a `u8` at 0x764, read by five functions).
   `cOl22` has two `u8` at 0x600 and 0x601 (the second is read, the first only written). Both have `setOpen`, `setOpenFix`, `setCloseFix`, `isOpen`, `cOl29` also `setClose`; the names are the game's.
 - `cOm15`, `cOmb2`, `cOmb6`, `cOmbd`, `cOmeb` are complete. `cOmb6` (shot that flies straight on) and `cOmbd` (arc) are the models for `ChkLine` with a hit: `if (ChkLine(..)) { isHit = 1; } else { isHit = 0; }`.
-- Part O6, not begun: `cOmbb` (14 functions, `setFire`, `clearFire`, `ckBomb`), `cOm71` (15 functions, `SetMotion...`).
-- `cOm15` has the texts `_00m` to `_09m` in front of its table and nothing that reads them: a removed function (an unused static table leaves no texts).
+- `cOmbb` (a thing with a fuse that enemies light; `ckBomb` is asked by r204) and `cOm71` (the small dog of r305 and `DogRace`) are complete. `cOmbb::Move` ends without `moveEnd()`: `calcParts()`, `m_PosOld`, `m_RotOld`.
+- `ChkCollScrGround(obj, height, &pos, 0, 0)` (0x1329c0, name of ours) and `ChkCollScrWall`: declared in `cCollisionScroll.h`.
+- `cOm15` has the texts `_00m` to `_09m` in front of its table and nothing that reads them: a removed function (an unused static table leaves no texts). It has an even number of instructions; `hidePieces` is
+  still odd as written (`|= NO_DISP`), and also with `&= ~`, with `if (pMesh)` around each (one local, or two calls), with `bitOn`, with `return 1`. Behind `R0_die` the game has another leftover with the frame 0x50.
 - Several vectors for spheres of one blow are a local array with constructors (`cVec ofs[] = { cVec(..), .. }`): the address of each stands twice in the code.

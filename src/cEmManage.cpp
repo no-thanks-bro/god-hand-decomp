@@ -16,6 +16,7 @@
 #include "espSys.h"
 #include "include_asm.h"
 #include "math.h"
+#include "motion.h"
 #include "rnd.h"
 #include "string.h"
 #include "turn.h"
@@ -24,8 +25,6 @@
 /* GUESS: the names of both; the game only shows their code */
 inline f32 absF(const f32 &x) { return x < 0.0f ? -x : x; }
 inline bool isIdFrom(int id, int from) { return id >= from; }
-
-void SetMotionStep(cObjBase *pObj, f32 step);
 
 extern "C" {
 int func_0028FE58(cDataManager *pManager);         /* the number of the kinds that are loaded */

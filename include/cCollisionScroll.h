@@ -75,5 +75,8 @@ extern cCollisionScroll g_CollScr;
 
 /* The line from `from` to `to` against the scenery. 1: it hits; pHit is the place, pNormal the direction of the surface (GUESS: the rest). */
 int ChkLine(const cVec &from, const cVec &to, cVec *pHit, cVec *pNormal, u32 mask, u32 noMask, AK_HIT_INFO **ppInfo, u32, u32 *, cGameObj **, u32, u32 *, bool);
+/* The collision of an object with the room. The result is not 0 when there is one; pHit is the place where the object has to go */
+int ChkCollScrGround(cGameObj &obj, f32 height, cVec *pHit, cVec *pNormal, AK_HIT_INFO **ppInfo); /* what is below it */
+int ChkCollScrWall(cGameObj &obj, f32 radius, cVec *pHit, u32 mask, AK_HIT_INFO **ppInfo, u32, u32 *);
 
 #endif

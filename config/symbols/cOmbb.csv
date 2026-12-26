@@ -1,0 +1,8 @@
+image,addr,name,from
+main,0x1b8338,R0_move__5cOmbb,ours
+main,0x1b8448,R0_die__5cOmbb,ours
+main,0x1b8640,isFire__5cOmbb,ours
+main,0x1b8648,isWait__5cOmbb,ours
+main,0x1b8670,setWait__5cOmbb,ours
+main,0x1b8720,getPartsPos__5cOmbb,ours
+main,0x3bdd88,R0_func,static
