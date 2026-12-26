@@ -32,9 +32,10 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 ## Phase 2: mass work
 
-**First of all: near-copies of finished functions** (`tools/similar.py --clusters`; 622 groups hold 2,465 functions, 329 KB follow from a finished member). One agent takes several groups, 20 to 30 KB: 0x18f858 (5 of 17 open, 916 bytes each), 0x1a34c0 (6 of 15),
-0x1aedb0 (18 of 23), 0x1afe10 (4 of 13), 0x1aa188 (3 of 7), 0x1b39d0 (6 of 32), 0x172850 (1 of 5). Then groups without a finished member, the largest gain first: 0x118b68 (7), 0x3139e0 (56), `Event:0xa960` (13), 0x111750 (8), 0x1e2008 (9), 0x1a8b38 (4).
-**Headers next:** `cEm63`, `cEm66`, `cEm6b`, `cEm6c`, `cOm60`, `cOmWeapon` (whole class): one part, before the rest of `cEm00`.
+**In work** (lanes): objects `cOmb3`, `cOm1f`, `cOl0e`, `cOm5d`, `cOm59`, `cOm5a`, `cOl40`, `cOmbe` with their near-copy groups; `cOmWeapon` (16 drafted), `cOmBase`, `cOmThrow`, `cOmTrump`; `cCollisionScroll`; rooms r206, r305, r105, r505; `cEm00` in three thirds; `pl00`;
+the large cockpit files; `cSubScr`, `cSubScrMenu`, `slot_reel`, `slot_id`; effects; `cGame`, `ColiseumEmSelect`, `cHeatSys`, `cDoor`, `JukeBox`.
+**Next:** (1) the small enemies: `cEm6b` (1 open), `cEm63` (7), `cEm6c` (15), then `cEm3f`, `cEm30`, `cEma5`, `cEm32` (headers first; `process/leads/cEm6x.md`), with the wrong leftovers of `cEmBase`, `cEmManage`, `cEm00`, `cOm15`; (2) `cSaveManager`, `cSnd`, `cModel`, `cSceAtManager`;
+(3) a second slice of `pl00` when its header is complete. The groups 0x3139e0 (56 functions of 112 bytes, one member not written) and 0x1a8b38 (4) have no finished member yet.
 The parts below were cut to 8 to 12 KB: hand out two or three neighbours together.
 
 94 files of main (267,844 bytes) have no function with vector code. Each part: complete files with data, names and leftovers, landed file by file; types of called functions from `process/notes/signatures.csv`; the class header comes with its file, or its ownership passes to the part. **Header first, landed at once**: finished rooms wait for several of them.
@@ -45,12 +46,7 @@ The parts below were cut to 8 to 12 KB: hand out two or three neighbours togethe
 **Part S3c:** `scroll_set`, `PathFinding`, `cOtManager::getNo` (one register); `process/leads/system.md`.
 **Part S4:** `cDir::init` (`process/parked/fileLoad/`, 80%), `texture` (0x1506f0, 7,320), `cFont` (0x2a4970, 1,396).
 **Part S5c:** the movie player (0x2d36e8 on, now in `cSpline`, probably a file of its own; `process/leads/cMovie.md`), `cBgm::UpdateLevel` (parked, 90%), `cMovie::Move` (parked, 95%).
-**Part S6:** `JukeBox` (0x1f5a58, 5,064), `cHeatSys` (0x2a9498, 2,304), `cDoor` (0x1ffe00, 3,216).
 **Part S7c:** `tim2` (4 parked functions, `process/leads/tim2.md`), `dbClass` (0x2d9bc0, 804), 0x30e660 of `bg_mode` (1,688; `process/leads/bg_mode.md`), `classFADE::move` (`process/leads/classFADE.md`).
-**Part S8:** the sub screens `cSubScrBonus`, `cSubScrShopEntrance`, `cSubScrOption`, `cSubScrOptionT`, `cSubScrGodReel` (12,268 together, model `src/cSubScrBase.cpp`).
-**Part S9:** the slot machine, `slot_reel` (0x1e7118, 3,268) and `slot_id` (0x1e7e18, 4,772).
-**Part S10:** `cGame` (0x2a4f30, 9,176). **Part S11:** `ColiseumEmSelect` (0x1f3580, 9,364). **Part S12:** `cScrSpriteDraw` (0x2c53a8, 10,484).
-**Part S13:** `cCockGetPoint`, `cCockActButton`, `cCockTutorial`, `cCockItem`, `cCockBossBar`; **S14:** `cCockMiddleBoss`, `cCockLastBossBar`.
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.

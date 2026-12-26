@@ -16,7 +16,9 @@ this file by replacing text, not by adding history.
 5. New PC or fresh clone: `git config --local user.name / user.email` (public identity, noreply
    address), `.git/personal_patterns` (one personal string per line),
    `tools/check_personal.sh --install-hooks`.
-6. Launch. No question first.
+6. The project folder was moved or renamed (git calls in a lane fail, `lane.sh status` shows "changed 0" for all): `git worktree repair .lanes/*/`, then
+   `docker rm` the stopped `godhand-...` containers (they mount the old path; the volumes stay, the next call makes them anew). No `--wipe`, and look at the lanes before a sync.
+7. Launch. No question first.
 
 ## 2. Launching and receiving
 
