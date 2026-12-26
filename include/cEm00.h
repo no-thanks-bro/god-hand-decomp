@@ -141,6 +141,40 @@ public:
             break;
         }
     }
+    /* GUESS: the name; the game only shows its code. The higher the level, the larger field_0x16d8 may be */
+    int canAttackAtLevel() {
+        int ret = 1;
+
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            if (field_0x16d8 >= 1) {
+                ret = 0;
+            }
+            break;
+        case 2:
+            if (field_0x16d8 >= 2) {
+                ret = 0;
+            }
+            break;
+        case 3:
+            if (field_0x16d8 >= 3) {
+                ret = 0;
+            }
+            break;
+        case 4:
+            if (field_0x16d8 >= 3) {
+                ret = 0;
+            }
+            break;
+        case 5:
+            if (field_0x16d8 >= 100) {
+                ret = 0;
+            }
+            break;
+        }
+        return ret;
+    }
     cParts *getBodyParts(int no) { return getParts(no); } /* GUESS: the name; moveNeck and moveShake go through it */
     int isKind(eObjId id) { return field_0x564 == id; } /* GUESS: the name */
     int ckGoto();
@@ -547,7 +581,7 @@ public:
     cOmWeapon *field_0x700;       /* 0x700 */
     cOmWeapon *field_0x704;       /* 0x704 */
     cOmBase *field_0x708;         /* 0x708 */
-    cOmBase *field_0x70c;         /* 0x70C */
+    cOmItem *field_0x70c;         /* 0x70C */
     cOmWeapon *field_0x710[8];    /* 0x710 */
     cOmBase *field_0x730;         /* 0x730 */
     cOmBase *field_0x734;         /* 0x734 */

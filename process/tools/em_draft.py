@@ -80,7 +80,7 @@ def conv(t):
     t=re.sub(r'((?:field_0x564|m_Id|case) *(?:[=!]=|\^)? *)(0x2[0-7][0-9A-F])\b',objid,t)
     return t
 def tidy(t):
-    m=re.search(r'^void func_(\w+)\(s32 this\) \{\n',t,re.M)
+    m=re.search(r'^(?:void|s32) func_(\w+)\(s32 this(?:, [^)]*)?\) \{\n',t,re.M)
     if not m: return t
     t='void %s::func_%s() {\n'%(CLS,m.group(1))+t[m.end():]
     t=re.sub(r'^    (?!return|break|goto|default|case)[\w]+ \**[\w]+;\n','',t,flags=re.M)
@@ -173,19 +173,128 @@ def tidy(t):
     if dec: t=re.sub(r'\{\n+','{\n'+''.join(dec)+'\n',t,count=1)
     else: t=re.sub(r'\{\n+','{\n',t,count=1)
     return t
+def late0(t):
+    """Before the names: pointers that are loaded once into a register stand for what they hold."""
+    t=re.sub(r'^( *)M2C_ERROR\(/\* unknown instruction: sqc2 \$vf0, (0x\w+)\(\$sp\) \*/\);',lambda m:m.group(1)+'cVec v%X;'%int(m.group(2),16),t,flags=re.M)
+    t=re.sub(r'^( *)M2C_ERROR\(/\* unknown instruction: lqc2 \$vf(\d), (0x\w+)?\((\$\w+)\) \*/\);\n(?: *(.*)\n)?? *M2C_ERROR\(/\* unknown instruction: sqc2 \$vf\2, (0x\w+)?\((\$\w+)\) \*/\);',vec,t,flags=re.M)
+    # a register that holds a member which is read through at once
+    for _ in range(3):
+        for x in re.findall(r'^ *(temp_\w+) = arg0->unk\w+;$',t,re.M):
+            d=re.findall(r'^ *%s = (arg0->unk\w+);$'%x,t,re.M)
+            if len(set(d))!=1 or len(re.findall(r'^ *%s = '%x,t,re.M))!=len(d) or re.search(r'^ *%s [-+*]?= .*'%re.escape(d[0]),t,re.M) and not d[0].endswith(('unkF0','unk1554','unk564')): continue
+            t=re.sub(r'^ *%s = arg0->unk\w+;\n'%x,'',t,flags=re.M); t=re.sub(r'\b%s\b'%x,d[0],t)
+    return t
+def vec(m):
+    i,n,o,r,mid,o2,r2=m.groups()
+    src='*(%s + %s)'%(r,o) if o else '*%s'%r
+    dst='cVec v%X'%int(o2 or '0',16) if r2=='$sp' else ('*(%s + %s)'%(r2,o2) if o2 else '*%s'%r2)
+    if r=='$sp': src='v%X'%int(o or '0',16)
+    return ('%s%s\n'%(i,mid) if mid else '')+'%s%s = %s;'%(i,dst,src)
+def tail(t):
+    """The code behind the switch stands in its default: put it back."""
+    t=t.rstrip('\n')+'\n'
+    m=re.search(r'^    default:\n(?:block_(\d+):\n)?((?: {8}.*\n)+?)        (?:return[^;]*|break);\n',t,re.M)
+    if not m or not re.search(r'\n    \}\n\}\n$',t): return t
+    b,body=m.group(1),m.group(2)
+    h=t[:m.start()]; r=t[m.end():]
+    k=re.search(r'^block_(\d+):\n((?: {8}add.*;\n){1,3})$',h,re.M)
+    if not re.search(r'(?:break|return);\n$',h): h+='        break;\n'
+    if b: h=h.replace('goto block_%s;'%b,'break;'); r=r.replace('goto block_%s;'%b,'break;')
+    if k:
+        h=h.replace('block_%s:\n'%k.group(1),'')
+        r=re.sub(r'^ *goto block_%s;\n'%k.group(1),lambda _:k.group(2)+'        break;\n',r,flags=re.M)
+    r=re.sub(r'\n    \}\n\}\n$','\n    }\n',r)
+    return h+r+re.sub(r'^    ','',body,flags=re.M)+'}\n'
+def late(t):
+    t=tail(t)
+    if re.search(r'^    sp\w+ = 0xFF;',t,re.M) and t.count(' = 1.0f;\n    sp')>2:
+        t=re.sub(r'^    sp40 = m_Scale.y;','    param.field_0x40 = m_Scale.y;',t,flags=re.M)
+        t=re.sub(r'(?:^    sp\w+(?:\.unk\w+)? = (?:1\.0f|0|-1|0xFF);\n)+',lambda m:'    tagEFF_PARAM param;\n' if '0xFF' in m.group(0) else '',t,flags=re.M)
+        t=re.sub(r', sp, -1, \(cObj',', &param, -1, (cObj',t)
+    # a number of a motion from a call that is kept in a register
+    for x in set(re.findall(r'(temp_\w+) = getMotionFlag\(\);',t)): t=re.sub(r'\b%s( & 0xFFFF)?'%x,'flag',t)
+    # vector * number, stored to another vector
+    t=re.sub(r'^( *)cVec v\w+ = \*(\S+);\n(?: *M2C.*\n){4} *cVec v\w+ = .*\n *(temp_\w+) = (?:this \+ 0x330|field_0x330);\n *if \(.*\n(?:.*\n){3} *\}\n',r'\1field_0x330 = VEC(\2) * m_MotionSpeed;\n',t,flags=re.M)
+    # places of the vectors of the stack frame
+    vs=sorted({int(x,16) for x in re.findall(r'\bv([0-9A-F]{2,3})\b',t)}|{int(x,16) for x in re.findall(r'&unksp([0-9A-F]+)',t)})
+    def slot(m):
+        o=int(m.group(1),16)
+        for v in vs:
+            if v<=o<v+16 and (o-v)%4==0: return 'v%X.%s'%(v,'xyzw'[(o-v)//4])
+        return m.group(0)
+    t=re.sub(r'\bsp([0-9A-F]{2,3})\b(?!\()',slot,t)
+    t=re.sub(r'&unksp([0-9A-F]+)',r'&v\1',t)
+    t=re.sub(r'ChkLine\(&(v\w+), &(v\w+), ([^,]+), NULL, (\d+)U, (\d+)U, NULL, 0U, NULL, NULL, 0U, NULL, 1U\)',r'ChkLine(\1, \2, \3, 0, \4, \5, 0, 0, 0, 0, 0, 0, true)',t)
+    t=re.sub(r'\bunkF0->unk0\b|\bm_pPos->unk0\b','m_pPos->x',t)
+    t=re.sub(r'\bunkF0->unk4\b|\bm_pPos->unk4\b','m_pPos->y',t)
+    t=re.sub(r'\bunkF0->unk8\b|\bm_pPos->unk8\b','m_pPos->z',t)
+    t=re.sub(r'\bunkF0\b','*m_pPos',t)
+    t=re.sub(r'(m_WorkVec\[\d\]) = ([^;]*\df);',lambda m:m.group(1)+'.x = '+m.group(2)+';',t)
+    # a test of two kinds is a switch
+    def two(m):
+        i,x,a,b,body,els=m.group(1),m.group(2),m.group(3),m.group(4),m.group(5),m.group(6)
+        K=lambda n:'OBJ_ID_EM%02X'%(int(n,16)-0x200) if n.startswith('0x') else n
+        ind=lambda s:''.join('    '+l+'\n' for l in s.rstrip('\n').split('\n')) if s.strip() else ''
+        return '%sswitch (%s) {\n%scase OBJ_ID_EM00:\n%sdefault:\n%s%s    break;\n%scase %s:\n%scase %s:\n%s%s    break;\n%s}\n'%(i,x,i,i,body,i,i,K(a),i,K(b),els or '',i,i)
+    t=re.sub(r'^( *)if \(\((field_0x564) != (\w+)\) && \(\(\2 < \w+\) \|\| \(\2 != (\w+)\)\)\) \{\n((?:\1 .*\n|\n)*?)\1\}(?: else \{\n((?:\1 .*\n|\n)*?)\1\})?\n',two,t,flags=re.M)
+    # the numbers of a motion that are chosen before the call
+    for a,b in re.findall(r'SetMotion\(this, (var_\w+), (var_\w+),',t):
+        t=re.sub(r'\b%s\b'%a,'motion',t); t=re.sub(r'\b%s\b'%b,'seq',t)
+    for a,b in re.findall(r'SetMotion\(this, \(?(\w+) \+ m_pData\)?, \(?(\w+) \+ m_pData\)?,',t):
+        t=re.sub(r'\b%s = (\w+(?:\[\d+\])?);'%a,r'motion = \1 + (u32)m_pData;',t); t=re.sub(r'\b%s = (\w+(?:\[\d+\])?);'%b,r'seq = \1 + (u32)m_pData;',t)
+        t=t.replace('SetMotion(this, %s + m_pData, %s + m_pData,'%(a,b),'SetMotion(this, motion, seq,')
+    t=re.sub(r'm_pData->unk([0-9A-F]+)',lambda m:'m_pData[%d]'%(int(m.group(1),16)//4),t)
+    t=re.sub(r'^( *)(field_0x\w+|m_\w+(?:\[\d\])?(?:\.\w)?) = \2 ([-+*]) (.*);$',r'\1\2 \3= \4;',t,flags=re.M)
+    # the call that starts a motion
+    t=re.sub(r'\(?(m_pData\[\d+\]) \+ m_pData\b\)?',r'\1 + (u32)m_pData',t)
+    t=re.sub(r'func_002A8578\(this, (.*), (.*), (\d+), (getMotionFlag\(\)|\w+), (\w+), ([^;]*)\);',r'SetMotion(this, \1, \2, \3, \6, \4, \5);',t)
+    t=re.sub(r'^( *)(SetMotion\(.*), getMotionFlag\(\), (\w+\);)',r'\1flag = getMotionFlag();\n\1\2, flag, \3',t,flags=re.M)
+    for a,b in re.findall(r'SetMotion\(this, (var_\w+) \+ m_pData, (var_\w+) \+ m_pData,',t):
+        t=re.sub(r'\b%s = (m_pData\[\d+\]);'%a,r'motion = \1 + (u32)m_pData;',t); t=re.sub(r'\b%s = (m_pData\[\d+\]);'%b,r'seq = \1 + (u32)m_pData;',t)
+        t=t.replace('SetMotion(this, %s + m_pData, %s + m_pData,'%(a,b),'SetMotion(this, motion, seq,')
+    # the same two registers for every pair of numbers of a motion
+    t=re.sub(r'^( *)(var_\w+) = (m_pData\[\d+\]);\n *(var_\w+) = (m_pData\[\d+\]);\n *motion = \2 \+ m_pData;\n *seq = \4 \+ m_pData;',r'\1motion = \3 + (u32)m_pData;\n\1seq = \5 + (u32)m_pData;',t,flags=re.M)
+    for a,b in set(re.findall(r'^ *motion = (var_\w+) \+ m_pData;\n(?: *m_\w+(?:\[\d\])? = \w+;\n)*? *seq = (var_\w+) \+ m_pData;',t,re.M)):
+        t=re.sub(r'^ *(motion|seq) = (%s|%s) \+ m_pData;\n'%(a,b),'',t,flags=re.M)
+        t=re.sub(r'\b%s = (m_pData\[\d+\]);'%a,r'motion = \1 + (u32)m_pData;',t); t=re.sub(r'\b%s = (m_pData\[\d+\]);'%b,r'seq = \1 + (u32)m_pData;',t)
+    t=re.sub(r'func_0027DD10\(\W*unk740, ','m_pEm63->setShootWait(',t); t=re.sub(r'func_0027EA50\(\W*unk744, ','m_pEm66->setMotion(',t)
+    t=re.sub(r'func_0012C530\((\w+)\) == 0','!\\1->isPl03()',t)
+    # stores between the load of m_pData and the call: motion and seq first
+    t=re.sub(r'^( *)flag = getMotionFlag\(\);\n((?:\1[^;(\n]*;\n){1,9}?)\1SetMotion\(this, (m_pData[^,]*), (m_pData[^,]*),',r'\1flag = getMotionFlag();\n\1motion = \3;\n\1seq = \4;\n\2\1SetMotion(this, motion, seq,',t,flags=re.M)
+    t=re.sub(r'\(u32\) \((irand\(\) % \d+)\)',r'\1',t)
+    t=re.sub(r' *var_\w+ = (?:&CoreSave|\(cCoreSave \*\)0x\w+);\n','',t)
+    t=re.sub(r'^( *)(\w+) = \w+(?:->|\.)getGameLevel\(\);\n *switch \(\2\) \{\n((?:.*\n){10,22}?)\1\}\n',lambda m:m.group(1)+'scaleTurnTime();\n' if '0.75f' in m.group(3) and '0.9f' in m.group(3) else m.group(0),t,flags=re.M)
+    t=re.sub(r'^    \? .*;\n\n?','',t,flags=re.M)
+    for k in ('u32 seq','u32 motion','u16 flag'):
+        if re.search(r'^ *%s = '%k.split()[1],t,re.M) and '    %s;\n'%k not in t: t=t.replace('{\n','{\n    %s;\n'%k,1)
+    t=re.sub(r'^( *)(\S+) = \2 \+ \((.*)\);$',r'\1\2 += \3;',t,flags=re.M)
+    t=re.sub(r'^( *)(temp_[fv]\w+) = (\S+) ([-+]) (.*);\n((?:\1[^;\n]*;\n){0,4}?) *\3 = \2;\n(.*)',lambda m:m.group(6) + m.group(1)+m.group(3)+' '+m.group(4)+'= '+m.group(5)+';\n'+re.sub(r'\b%s\b'%m.group(2),lambda q:m.group(3),m.group(7)),t,flags=re.M)
+    t=t.replace('m_Flag |= 0x10000;','m_Flag |= 0x10000;')
+    t=t.replace('NULL','0').replace('m_Flag |= 0x800000;','m_Flag |= FLAG_ARMOR;')
+    t=re.sub(r'\b0x3([67][0-9A-F])\b',r'OBJ_ID_OM\1',t).replace('func_0026AA30(','createWeapon(')
+    t=re.sub(r'^( *)\w+ = (createWeapon\(\w+\));\n *if \(\w+ != 0\) \{\n( *func_0026B240\()\w+',r'\1cOmWeapon *pWeapon = \2;\n\1if (pWeapon) {\n\3pWeapon',t,flags=re.M)
+    t=re.sub(r'(func_0026B240\(.*, )0x10\)',r'\g<1>16)',t)
+    t=re.sub(r'(m_\w+|field_0x\w+) = (\d+)U;',r'\1 = \2;',t)
+    t=re.sub(r'temp_\w+ = (\*Getplayer\(\)->m_pPos);\n(.*Turn_dest\()temp_\w+, \(Getplayer\(\)\)->',r'\2\1, Getplayer()->',t)
+    t=re.sub(r'(m_\w+(?:\[\d\])?|field_0x\w+) != 0\)',r'\1)',t)
+    t=re.sub(r'^( *)\w+ = (g_EmManage\.\w+\(\)|\(cEmManage \*\)0x\w+|&g_EmManage);\n','',t,flags=re.M)
+    t=re.sub(r'\(?func_00293120\(\w+\) != 0\)? \|\| \(?\w+->CkPlCatched\(\) != 0\)?','g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()',t)
+    t=re.sub(r' == 0\) \{',r' == 0) {',t)
+    return t
 if __name__=='__main__':
     sys.path.insert(0,'tools')
     os.makedirs('scratch/d',exist_ok=True)
     from concurrent.futures import ThreadPoolExecutor
     def one(a):
         raw='scratch/d/%s.raw'%a[2:].upper() # what m2c wrote; delete it after a rename
-        if os.path.exists(raw): t=open(raw).read()
-        else:
-            t=subprocess.run(['python3','tools/card.py',a,'--only','draft','--lines','9000'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
-            if len(t.split('\n'))<12 and '--draft' in t:
-                t=subprocess.run(['python3','tools/funcasm.py','main:'+a,'--draft'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
-                t='\n'+t
-            open(raw,'w').write(t)
+        t=open(raw).read() if os.path.exists(raw) else fetch(a)
+        open(raw,'w').write(t)
         m=re.search(r'^[\w ?]+\**func_\w+\([^;]*\{',t,re.M); i=m.start() if m else 0
-        open('scratch/d/%s.c'%a[2:].upper(),'w').write(tidy(conv(t[i:])))
+        open('scratch/d/%s.c'%a[2:].upper(),'w').write(late(tidy(conv(late0(t[i:])))))
+    def fetch(a):
+        t=subprocess.run(['python3','tools/card.py',a,'--only','draft','--lines','9000'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
+        if len(t.split('\n'))<12 and '--draft' in t:
+            t=subprocess.run(['python3','tools/funcasm.py','main:'+a,'--draft'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
+            t='\n'+t
+        return t
     with ThreadPoolExecutor(4) as e: list(e.map(one,sys.argv[1:]))

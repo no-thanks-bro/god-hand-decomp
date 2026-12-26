@@ -174,11 +174,16 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - A `switch` whose arms end in the same call with another number: the call stands in each arm (`shoot(10, 0); break;`).
 - `(u32)(kind - 0x250) < 2` is `kind == OBJ_ID_EM50 || kind == OBJ_ID_EM51`. A range test and then the default's body: the kinds stand in front of `default:`.
 - `setAttack(damage, part, type, d, e)` both blows, `setAttack1`, `setAttack2` one of them (0x1870, 0x1884); `moveAttack()` switches them on; `ckAttackHit()` sets `m_IsAttackHit`.
-- An absolute angle: `ang = Turn_dest(..); if (ang < 0.0f) { ang = -ang; }` (0x215d40); where the game negates into another register (0x216760, parked) the form is not found yet.
+- An absolute angle: `absF(ang)` (`turn.h`), in all states. The game negates into another register (`mov.s f3,f2; neg.s f3,f2`)? The variable is used once more behind the test: the next `Turn_dest` or a distance goes into the same variable (0x217560, 0x216760, 0x224a28).
 - `if (level == 5) x = m_MotionSpeed * 0.6f; else x = m_MotionSpeed * 0.3f;`: both arms whole. The arm with the `b` in front of the other stands first in the source.
-- Open in the first third, read but not written: 0x216b58, 0x217560, 0x224a28 (a run into the player: `tagEFF_PARAM` with `field_0x40 = m_Scale.y`, 0x270db0 has it caught him, then 0x129718 of the player with 10),
-  0x225110 (jumps: `ChkLine` down and up), 0x2258c0 (picks up the item of `searchItem3D1`, puts it to `field_0x70c` with 0x1c2280 of `cOmItem`, 300 energy), 0x2236e8 (the kinds 0x20C, 0x24F to 0x251 have their own motions).
-  In them `m_WorkVec[0]` or a part of it times a number goes to `field_0x330`: `cVec v = m_WorkVec[0]; v *= m_MotionSpeed; field_0x330 = v;` (GUESS).
+- `beq kind,0x21E; slti kind,0x21F; bnez default; beq 0x22F`: a `switch` with a third kind below that does the same as the default: `case OBJ_ID_EM00: default: .. case OBJ_ID_EM1E: case OBJ_ID_EM2F:` (0x216b58; which kind it is, nobody can see).
+- `field_0x330 = m_WorkVec[0] * m_MotionSpeed;` and `field_0x580 * m_MotionSpeed` are the speed of a run or jump. The start of a jump: `x = 0; y = ..; z = ..;` of `field_0x580` in this order, `m_WorkTime[0]` and `m_WorkI[0]` behind it.
+- `setAttack` (a call) between `getMotionFlag()` and `SetMotion`: the numbers of the motion stand in the call of `SetMotion`; only plain stores between want `motion = ..; seq = ..;` in front.
+- `tagEFF_PARAM param; param.field_0x40 = m_Scale.y;` is the group of stores at the top of 0x224a28 (the effects of a big enemy).
+- `canAttackAtLevel()` (inline) is the `switch` over the level with `sltiu field_0x16d8, 2 / 3 / 3 / 100`; before `setNextAttack()` in the waiting and turning states.
+- First third, open: 0x210ee8, 0x2130c8, 0x213710 (drafts of `em_draft.py` are near), 0x212c08 (needs the headers `cPartsCamera.h`, `cCamManager`; ends of motions as in the others), the three `Set..`-like tests 0x20cac8 to 0x20ef08
+  (may it guard, dodge or answer the blow in `m_pDamageTake->field_0x46`; called by `ckDamage`; the kind of the blow by long `switch`es), 0x20f3c0, 0x214de0, 0x217980, 0x218c48 and the largest. `D_005CB010` in them has no name yet.
+- `ang = Turn_dest(..); ang = absF(ang);` (0x224090) against `if (absF(ang) < x)` (0x224a28): in the first the result goes back into the variable.
 - State numbers for `m_Rno1`: 108 comes after an attack from far away, 0x69 blocks, 0x6F has blocked, 19 goes back to a place.
 
 ## cEm00: functions

@@ -11,4 +11,7 @@ f32 Turn_dest_dir(f32 ang, f32 dest, f32 max);
 /* 1: dest lies in front of pos, at most range to the side */
 int Dest_ck(const f32 *pos, f32 ang, const f32 *dest, f32 range);
 
+/* GUESS: the name; an angle without its sign */
+inline f32 absF(const f32 &x) { return x < 0.0f ? -x : x; }
+
 #endif

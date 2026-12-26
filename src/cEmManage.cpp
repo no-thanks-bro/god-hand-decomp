@@ -26,7 +26,6 @@
 #include "worldLight.h"
 
 /* GUESS: the names of both; the game only shows their code */
-inline f32 absF(const f32 &x) { return x < 0.0f ? -x : x; }
 inline bool isIdFrom(int id, int from) { return id >= from; }
 
 extern "C" {

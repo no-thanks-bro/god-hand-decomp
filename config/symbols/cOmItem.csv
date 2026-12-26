@@ -1,2 +1,4 @@
 image,addr,name,from
 main,0x1c2328,isLying__7cOmItem,ours
+main,0x1c2280,setParent__7cOmItemP4cObjiRC4cVecT3,ours
+main,0x1c2308,setTaken__7cOmItem,ours

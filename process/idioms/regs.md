@@ -85,3 +85,5 @@ So ask for each wrong register: does the value live in one block or in the whole
 - `do { } while (0)` around a statement raises its loop depth: a probe that shows which use is missing. Then look for the real cause.
 - One of two addresses (`lui %hi`) that are made at the top of a function has the last saved register, ours gives it to the other one -> a pointer member that is read before a call into a local of its own block
   (`cOm4f *lever = Room()->m_pLever; lever->setLock(true);`), also far from the place that differs (r608 `taskBridge`; `permute.py` found it in a second).
+- `mov.s b,a; neg.s b,a` (the first variable is read again), ours `neg.s b,b` with one register less -> the first variable is mentioned once more behind the last use of the second one,
+  also in a store that is thrown away: the next result goes into the same variable (`ang = Turn_dest(..); if (absF(ang) < x) { ang = capVu0MagnitudeSqXZ(..); if (ang < 1.0f)`).
