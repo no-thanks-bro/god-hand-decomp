@@ -1,13 +1,30 @@
-#include "include_asm.h"
+#include "cCockSkipIcon.h"
+#include "Sys.h"
 
-INCLUDE_ASM(systemInit__13cCockSkipIcon);
+void cCockSkipIcon::systemInit() {
+    cCockBase::systemInit();
+    m_IsShow = 0;
+}
 
-INCLUDE_ASM(roomInit__13cCockSkipIcon);
+void cCockSkipIcon::roomInit() {
+    cCockBase::roomInit();
+    if (Sys.m_RoomNo == 0x20) {
+        m_OffsetX = -130.0f;
+        m_OffsetY = 5.0f;
+    } else {
+        m_OffsetX = 0.0f;
+        m_OffsetY = 0.0f;
+    }
+}
 
-INCLUDE_ASM(move__13cCockSkipIcon);
+void cCockSkipIcon::move() {
+    if (m_IsShow) {
+        field_0x78 = 0;
+    } else {
+        field_0x78 = 1;
+    }
+    m_IsShow = 0;
+}
 
-INCLUDE_ASM(trans__13cCockSkipIcon);
-
-INCLUDE_ASM(_$_13cCockSkipIcon);
-
-INCLUDE_ASM(__tf13cCockSkipIcon);
+void cCockSkipIcon::trans() {
+}

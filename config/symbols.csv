@@ -125,7 +125,6 @@ main,0x13f5d0,move__15cCockMiddleBoss,ours
 main,0x140638,trans__15cCockMiddleBoss,ours
 main,0x140b58,_$_15cCockMiddleBoss,types
 main,0x140b88,__tf15cCockMiddleBoss,types
-main,0x141678,__13cCockGameOver,types
 main,0x141b18,systemInit__10cCockPlBar,ours
 main,0x141ce8,roomInit__10cCockPlBar,types
 main,0x142060,move__10cCockPlBar,ours

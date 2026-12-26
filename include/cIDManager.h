@@ -16,6 +16,7 @@ enum eIdData {
     ID_DATA_GOD_REEL = 6,
     ID_DATA_OPTION = 8,
     ID_DATA_BONUS = 9,
+    ID_DATA_MIDDLE_BOSS = 13,
     ID_DATA_SHOP_ENTRANCE = 22,
     ID_DATA_OPTION_T = 27,
     ID_DATA_NUM = 32,
@@ -24,23 +25,35 @@ enum eIdData {
 
 /* the number of a group in its file */
 enum eIdNo {
-    ID_NO_NONE = 0,
+    ID_NO_NONE = 0, /* also the bars of the player in the common file */
+    /* in the file of ID_DATA_MIDDLE_BOSS */
+    ID_NO_MIDDLE_BOSS_BAR = 1,
     /* in the file of ID_DATA_COMMON */
+    ID_NO_PL_BAR_LEVEL = 1,
     ID_NO_LOADING = 2,
     ID_NO_GAME_OVER = 3,
     ID_NO_ACT_BUTTON = 4,
+    ID_NO_ROULETTE = 5,
     ID_NO_EM_BAR_BOSS = 6,
     ID_NO_EM_BAR_NORMAL = 7,
     ID_NO_EM_BAR_DEVIL = 8,
     ID_NO_ALERT = 10,
+    ID_NO_PL_BAR_GOD = 12,
     ID_NO_RADER_BACK = 13,
     ID_NO_RADER_ARROW = 14,
     ID_NO_RADER = 15,
     ID_NO_MESS = 17,
     ID_NO_GET_POINT = 18,
+    ID_NO_GOLD = 19,
+    ID_NO_PL_BAR_DANGER = 20,
     ID_NO_RADER_ARROW_EM = 21,
+    ID_NO_GOLD_ADD = 24,
+    ID_NO_ROULETTE_CLOCK = 25,
+    ID_NO_ROULETTE_CLOCK_FRONT = 26,
     ID_NO_EM_BAR_EM23 = 27,
     ID_NO_EM_BAR_EM09 = 28,
+    ID_NO_SCROLL = 29,
+    ID_NO_SCROLL_OTHER = 30,
     ID_NO_ITEM = 31,
     ID_NO_GAME_OVER_COLISEUM = 32
 };

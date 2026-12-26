@@ -30,7 +30,7 @@ cCockPrintData,,,0x41e668,,,
 cCockRader,,0x3bd6f4,0x41e6b8,,,
 cCockRoulette,,0x3bd6f8,0x41e7d0,,,
 cCockScroll,,,0x41e8a0,,,
-cCockSkipIcon,,,0x41e908,,,
+cCockSkipIcon,,,0x41e910,,,
 cCockTutorial,,,0x41e960,,,
 mtx,,,0x41ea00,,,
 mesh,,0x3bd718,0x41ea40,,,0x466448

@@ -9,7 +9,6 @@
 #include "cScrSpriteDraw.h"
 #include "cSnd.h"
 #include "classFADE.h"
-#include "include_asm.h"
 #include "pad.h"
 #include "string.h"
 #include "Sys.h"
@@ -17,6 +16,9 @@
 extern "C" void func_002C7850(cScrSpriteDraw *, int, int); /* the whole screen in one colour */
 
 extern "C" void func_001415E0(cCockpit *);
+
+static cCockpit CockpitWork;
+cCockpit *Cockpit = &CockpitWork;
 
 int cCockpit::entry(cCockBase *pPart, int no) {
     int entryNo = getFreeEntry();
@@ -238,9 +240,3 @@ void cCockpit::roomExit() {
     m_Tutorial.roomExit();
     m_PlBar.initData();
 }
-
-INCLUDE_ASM(func_00141678);
-
-INCLUDE_ASM(func_00141AC8);
-
-INCLUDE_ASM(func_00141AF8);

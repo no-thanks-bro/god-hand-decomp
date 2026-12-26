@@ -1,0 +1,13 @@
+image,addr,name,from
+main,0x144c90,reset__13cCockRoulette,ours
+main,0x144fd8,start__13cCockRoulettePPUiPsPUcsUs,ours
+main,0x1450a0,setSkill__13cCockRoulettePss,ours
+main,0x145100,setTex__13cCockRoulettePPUis,ours
+main,0x145160,setCost__13cCockRoulettePs,ours
+main,0x1451a0,setUsed__13cCockRoulettePUcs,ours
+main,0x1451e0,getSkill__13cCockRoulette,ours
+main,0x145410,moveWait__13cCockRoulette,ours
+main,0x145460,moveOpen__13cCockRoulette,ours
+main,0x145810,moveSelect__13cCockRoulette,ours
+main,0x145fc8,moveDecide__13cCockRoulette,ours
+main,0x146190,moveClose__13cCockRoulette,ours

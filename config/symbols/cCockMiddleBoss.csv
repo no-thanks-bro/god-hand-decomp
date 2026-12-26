@@ -1,3 +1,5 @@
 image,addr,name,from
 main,0x13f510,roomExit__15cCockMiddleBoss,ours
 main,0x13f558,setObj__15cCockMiddleBossP4cObj,ours
+main,0x140718,setFront__15cCockMiddleBossii,ours
+main,0x140860,removeDead__15cCockMiddleBoss,ours

@@ -14,54 +14,13 @@
 #include "cCockLoading.h"
 #include "cCockMess.h"
 #include "cCockMiddleBoss.h"
+#include "cCockPlBar.h"
+#include "cCockPrintData.h"
 #include "cCockRader.h"
+#include "cCockRoulette.h"
 #include "cCockScroll.h"
 #include "cCockTutorial.h"
 #include "cIDBase.h"
-
-/* the bars and the gold of the player */
-class cCockPlBar : public cCockBase {
-public:
-    virtual ~cCockPlBar();
-    virtual void systemInit();
-    virtual void roomInit();
-    virtual void move();
-    virtual void trans();
-    void initData();
-
-    u32 m_Flag;           /* 0x090 0x1000000: the heat gauge got much at once */
-    u8 field_0x94[0x1EC]; /* 0x094 */
-    /* size 0x280 */
-};
-
-/* the wheel that begins to turn now and then */
-class cCockRoulette : public cCockBase {
-public:
-    virtual ~cCockRoulette();
-    virtual void systemInit();
-    virtual void roomInit();
-    virtual void move();
-    virtual void trans();
-
-    u8 field_0x90[0x450]; /* 0x090 */
-    /* size 0x4E0 */
-};
-
-/* GUESS: the use */
-class cCockPrintData : public cCockBase {
-public:
-    virtual ~cCockPrintData();
-    virtual void systemInit();
-    virtual void roomInit();
-    virtual void move();
-    virtual void trans();
-
-    void setFlag2() { m_Flag |= 2; } /* GUESS: the name */
-
-    u8 field_0x090[0x130]; /* 0x090 */
-    u8 m_Flag;             /* 0x1C0 */
-    /* size 0x1D0 */
-};
 
 /* GUESS: the name of this class; the game has none for it */
 class cCockpit {

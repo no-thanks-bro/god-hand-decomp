@@ -36,7 +36,7 @@ public:
     s16 m_Speed;           /* 0xBDA time that passes in a frame */
     u8 field_0xbdc[0x10];  /* 0xBDC */
     s16 m_Answer;          /* 0xBEC: GUESS: what the player chose; 0: yes */
-    u8 field_0xbee[0x2];   /* 0xBEE */
+    u16 m_ScrollMessNo;    /* 0xBEE: the line that cCockScroll shows */
     u8 field_0xbf0;        /* 0xBF0 */
 };
 

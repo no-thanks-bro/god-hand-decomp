@@ -1,5 +1,6 @@
 image,addr,name,from
 main,0x140bf0,entry__8cCockpitP9cCockBasei,ours
+main,0x141678,__8cCockpit,ours
 main,0x140c58,getFreeEntry__8cCockpit,ours
 main,0x140c88,systemInit__8cCockpit,ours
 main,0x140de0,roomInit__8cCockpit,ours
@@ -7,3 +8,6 @@ main,0x140e58,move__8cCockpit,ours
 main,0x1410a8,trans__8cCockpit,ours
 main,0x1415e8,startSlide__8cCockpiti,ours
 main,0x141628,roomExit__8cCockpit,ours
+main,0x141ac8,__static_initialization_and_destruction_0$cockpit,static
+main,0x141af8,_GLOBAL_$I$src_cockpit.cpp,static
+main,0x464080,CockpitWork,static

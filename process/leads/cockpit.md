@@ -11,9 +11,15 @@
   `isHide()` of `cIDWork` returns `int`. `m_ID.startAnim()` when `m_IsAnim = 1` follows `restartAnim()`.
 - `CoreSave.isBossBar()` true hides the bars: the name should be turned round.
 - `static const` tables at file scope lie behind the virtual table and the type name of the class (`cCockRader`, `cCockRoulette`: 0x41e840 to 0x41e89f), not in front of it.
-- `cockpit.cpp`: left are the constructor (0x141678) and the two functions that call it for the object at 0x464080 (`Cockpit` points to it). The constructor is the implicit one:
-  it needs `cIDBase` members in `cCockPlBar` (+0x90 is data; +0xE0, +0x190, +0x210), `cCockRoulette` (5 from +0x100, `cVec` +0x290, +0x430, +0x480) and `cCockPrintData` (+0xB0), now byte arrays in `cCockpit.h`.
-- 0x3bd70c (`.data`, 0x5f) is read by `cCockRoulette` (0x146328) and by `cCockScroll` (0x146878, 0x1468b0): one global for both.
+- `cockpit.cpp` is complete: the constructor is the implicit one, `static cCockpit CockpitWork` in front of `Cockpit`.
+- Drafts of all functions of a file, by address: `tools/funcasm.py 0xADDRESS --draft` (`card.py` does not know given names and fails for some units).
+- Left: `cCockMiddleBoss` `move` (1049 instructions; the longest part is one `switch` that sets `m_pFaceTex` and `m_BarTex`: u0, u1, v0, v1; `case OBJ_ID_EM14` jumps into `default`), `removeDead` (parked);
+  `cCockRoulette` `reset` and `moveSelect` (parked), `trans`; `cCockPlBar` `move` and `trans`; `cCockGameOver::moveColiseum`.
+- `cCockPlBar::move`: a `static f32` in the function takes `m_pWork[WORK_VITAL_FRAME]->m_Y` in the first call (0x466440, its mark 0x466444); 0x3bd6ec is the shaking of that part (1.0, then times -0.8 in each frame),
+  0x3bd6f0 a `u8` that counts to 15, 0x3bd6f1 a `u8` (1: the level went down). Its parts and flags have names in `cCockPlBar.h`.
+- The two `trans` draw a fan of 0x21 points with 0x15c410 (positions, two rows of numbers, 0x80808080, 1, the texture, `STENCIL_COCKPIT_ADDR`, 0x1cf0, ...); not declared yet.
+- `cCockRoulette`: the time to choose (0x3bd70c) is read through an inline function that returns a reference, else the load goes in front of the stores.
+- A range of ids in an `if`: `getId()` twice; two tests of the member itself become one subtraction.
 - A flag that is tested as `if (!x) ... else if (x)`: twice `bitCk(flags, no)`, not a local.
 - `COL` in `cCockGameOver::moveColiseum`: each byte is put into a register on its own (`and ~0xff; or 0x80; and 0xffff00ff; ori 0x8000; ...`): a struct of four `u8` with the alignment
   of a word, whose members are set one after the other (not an initialiser); next idea for that function.
