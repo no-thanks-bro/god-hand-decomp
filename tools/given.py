@@ -61,7 +61,17 @@ def table_of(src):
 
 
 def read(root=ROOT):
-    """-> [Given], [what is wrong with the lines themselves]"""
+    """-> [Given], [what is wrong with the lines themselves]. The tables of this checkout are read once per process."""
+    out, bad = _read_own() if root == ROOT else _read(root)
+    return list(out), list(bad)
+
+
+@functools.lru_cache(None)
+def _read_own():
+    return _read(ROOT)
+
+
+def _read(root):
     out, bad = [], []
     for path in files(root):
         with open(os.path.join(root, path), newline="", encoding="utf-8") as f:
