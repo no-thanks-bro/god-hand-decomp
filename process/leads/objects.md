@@ -44,16 +44,15 @@
 - A temporary number of `getParts` lies on the stack where a vector was: the vectors stand in a block `{ }`; `size` in front of it, `box` and `ofs` inside (`cOm01::Initialize`). A loop over the pieces ends with `m_PartsNum != i`, the member first.
 - `cOmDoor2` is complete, `cOmDoor` but for `R0_break` (`process/parked/cOmDoor/`).
 - `include/turn.h`: `Turn_dest`, `Turn_dest_dir`, `Dest_ck`. `cCollisionScrollSolid` (`cCollisionScroll.h`): the objects that touch it at 0x34, their number at 0x54.
-- Part O6, not begun: `cOmb2`, b6, bb, bd, bf, eb, `cOm71`, 58, 49, 2f, 15.
 - Cloth (`include/Cloth.h`): `cOl0c`, `cOl1c`, `cOl30`, `cOm57` are one source with other constants (points, steps, springs) and tables; a new find in one goes into all four.
   Only `R0_wait` is open, in all four: `process/parked/cOl0c/R0_wait__5cOl0c.cpp`; it waits for the inline functions of `Quaternion` (inverse, product).
   In a loop that is empty after folding, helpers with `const int &` parameters decide whether it counts up or down (`getPrev`, `getNext`).
 - Part O5, not begun: `cOl21`, `cOm50`.
-- Part O6, not begun: `cOmb2`, b6, bb, bd, eb, `cOm71`, 15.
 - `cOm49`: the numbers of the effects stand before their types (`m_DamageEffId`, `m_BreakEffId`, `m_DamageEffType`, `m_BreakEffType`, then the sounds).
-- `cOm15`: `cOmBase` with a timer of the states at 0x600, a timer at 0x602 (30 at the start), `m_pDamageTake` at 0x604; meshes of layer 0 and 0x40; `R0_func` is a local table in `Move()` (`OM_FUNC`).
-- `cOmeb`: number of the tutorial at 0x600 (-1), timer at 0x602; 0x1bf7d8 is the function of the action button, 0x1bf8c8 the task that it starts with `Sce()->taskExec`; it turns 6 degrees in each frame.
-- `cOmbd`: two vectors at 0x600 and 0x610 (the second is the speed of `calcParabolaVector`), `m_pDamageGive` 0x620, `m_pDamageTake` 0x624, timer 0x628, a sound 0x62C, 0x630 = 1 after its first state; no draft yet.
 - `cObjBase::addNullSpeedDir(angY, rate)`: moves the object by `field_0x330`, turned to a direction.
 - Part O5, files made, no function written yet: `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50. The constructors show a `cOmSub`: `cOl22` at 0x610 (then a `cVec` at 0x770), `cOl29` at 0x600 (then a `u8` at 0x764, read by five functions).
   `cOl22` has two `u8` at 0x600 and 0x601 (the second is read, the first only written). Both have `setOpen`, `setOpenFix`, `setCloseFix`, `isOpen`, `cOl29` also `setClose`; the names are the game's.
+- `cOm15`, `cOmb2`, `cOmb6`, `cOmbd`, `cOmeb` are complete. `cOmb6` (shot that flies straight on) and `cOmbd` (arc) are the models for `ChkLine` with a hit: `if (ChkLine(..)) { isHit = 1; } else { isHit = 0; }`.
+- Part O6, not begun: `cOmbb` (14 functions, `setFire`, `clearFire`, `ckBomb`), `cOm71` (15 functions, `SetMotion...`).
+- `cOm15` has the texts `_00m` to `_09m` in front of its table and nothing that reads them: a removed function (an unused static table leaves no texts).
+- Several vectors for spheres of one blow are a local array with constructors (`cVec ofs[] = { cVec(..), .. }`): the address of each stands twice in the code.

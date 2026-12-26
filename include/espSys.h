@@ -30,6 +30,8 @@ enum eEffId
     eEffId_5 = 5,
     eEffId_7 = 7,
     eEffId_17 = 17,
+    eEffId_19 = 19,
+    eEffId_20 = 20,
     eEffId_26 = 26,
     eEffId_28 = 28,
     eEffId_12 = 0x12,
@@ -40,7 +42,8 @@ enum eEffId
 
 enum eEspEraseMode
 {
-    eEspEraseMode_0
+    eEspEraseMode_0,
+    eEspEraseMode_2 = 2
 };
 
 /* GUESS: the name; four factors, 1.0f at first */

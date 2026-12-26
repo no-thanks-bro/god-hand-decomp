@@ -1,0 +1,6 @@
+image,addr,name,from
+main,0x1bf5e0,R0_wait__5cOmeb,ours
+main,0x1bf7d8,startTutorial__5cOmebPv,ours
+main,0x1bf8c8,taskTutorial__5cOmebPv,ours
+main,0x1bfa58,R0_die__5cOmeb,ours
+main,0x3bde30,R0_func,static

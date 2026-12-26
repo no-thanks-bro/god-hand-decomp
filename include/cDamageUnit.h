@@ -82,6 +82,11 @@ public:
     int AddDamageCollSphere(const cMatrix &mtx, const cVec &pos, f32 radius);
     int AddDamageCollCylinder(const cMatrix &mtx, const cVec &pos, const cVec &rot, f32 height, f32 radius);
     int isHit(const cGameObj *pObj);
+    /* GUESS: the name; the game only shows the code */
+    void setHandOn(int a, s16 b) {
+        field_0x44 = b;
+        field_0x40 = a;
+    }
 
     u32 m_Flag;           /* 0x00 bit 0: also through walls */
     cVec m_HitVec;        /* 0x10 direction of the blow */

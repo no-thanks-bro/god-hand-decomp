@@ -29,7 +29,8 @@ enum eActType {
     ACT_TYPE_0,
     ACT_TYPE_2 = 2,
     ACT_TYPE_14 = 14,
-    ACT_TYPE_PICK_UP = 27 /* an object, cOmBase::setPickUpButton */
+    ACT_TYPE_PICK_UP = 27, /* an object, cOmBase::setPickUpButton */
+    ACT_TYPE_TUTORIAL = 40 /* a text at a sign, cOmeb */
 };
 
 enum eAreaType {

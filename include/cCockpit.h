@@ -9,10 +9,11 @@
 #include "cCockLastBossBar.h"
 #include "cCockMiddleBoss.h"
 #include "cCockScroll.h"
+#include "cCockTutorial.h"
 #include "cIDBase.h"
 
 /* the other parts: cCockGameOver 0x0000, cCockLoading 0x03A0, cCockPlBar 0x0460, cCockRader 0x06E0, cCockRoulette 0x0EA0,
-   cCockActButton 0x1380, cCockAlert 0x1470, cCockMess 0x1520, cCockTutorial 0x1A20, cCockPrintData 0x1AE0 */
+   cCockActButton 0x1380, cCockAlert 0x1470, cCockMess 0x1520, cCockPrintData 0x1AE0 */
 /* the bars above the heads of the enemies */
 class cCockEmBar {
 public:
@@ -37,7 +38,8 @@ public:
     u8 field_0x0ea0[0x720];         /* 0x0EA0 */
     cCockGetPoint m_GetPoint;       /* 0x15C0 */
     cCockItem m_Item;               /* 0x1910 */
-    u8 field_0x1a20[0x290];         /* 0x1A20 */
+    cCockTutorial m_Tutorial;       /* 0x1A20 */
+    u8 field_0x1ae0[0x1D0];         /* 0x1AE0 */
     cCockScroll m_Scroll;           /* 0x1CB0 */
     cCockBossBar m_BossBar;         /* 0x1DC0 */
     cCockMiddleBoss m_MiddleBoss;   /* 0x1E90 */

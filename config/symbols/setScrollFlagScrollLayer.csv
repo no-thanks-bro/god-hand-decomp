@@ -1,3 +1,4 @@
 image,addr,name,from
+main,0x2da7a8,getTurnAng__FPCffT0,ours
 main,0x2da940,Diff_theta__Fff,ours
 main,0x2db0d0,getNearestObj__FiPC4cVecf,ours
