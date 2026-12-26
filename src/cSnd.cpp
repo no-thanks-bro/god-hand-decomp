@@ -372,7 +372,7 @@ int cSnd::IsRoomSilent() {
     return silent;
 }
 
-INCLUDE_ASM(func_002CABE0);
+INCLUDE_ASM(InitStage__4cSnd);
 
 INCLUDE_ASM(InitRoom__4cSnd);
 

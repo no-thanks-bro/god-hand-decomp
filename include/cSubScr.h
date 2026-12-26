@@ -30,7 +30,10 @@ public:
         cSubScrBase *pScr; /* 0x4 */
     };
 
+    void init();
+    void clearHistory();
     void SubScrOn(eSubScrId id, u8 a, u8 b);
+    void finish();
 
     bool isFirst() { /* GUESS: the name; the menu was opened, not another screen by itself */
         if (m_History[0] == SUB_SCR_MENU) {

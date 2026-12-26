@@ -1,3 +1,5 @@
 image,addr,name,from
 main,0x2d69a8,SetScaleXAnimNormal__12CustomIDWorkffUs,ours
+main,0x2d6f40,roomInit__11cWorldLight,ours
+main,0x2d73e0,roomExit__11cWorldLight,ours
 main,0x2d93e8,getFreeDelCode__11cWorldLight,ours

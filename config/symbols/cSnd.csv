@@ -18,6 +18,7 @@ main,0x2ca8c8,StartRoom__4cSnd,ours
 main,0x2ca910,EndRoom__4cSnd,ours
 main,0x2caa00,FadeOutRoom__4cSnd,ours
 main,0x2cab58,IsRoomSilent__4cSnd,ours
+main,0x2cabe0,InitStage__4cSnd,ours
 main,0x2cabe8,InitRoom__4cSnd,ours
 main,0x2cae10,CheckSeArea__4cSndPf,ours
 main,0x2caf28,MoveVol__4cSnd,ours
@@ -48,14 +49,14 @@ main,0x2cbf78,SearchSe__4cSndP3cSessii,ours
 main,0x2cc050,GetFreeDataNo__4cSnd,ours
 main,0x2cc0c0,SearchDataNo__4cSndPUi,ours
 main,0x2cc150,MoveListener__4cSnd,ours
+main,0x2cc3b8,__static_initialization_and_destruction_0$cSnd,static
 main,0x2cc4a0,Clear__Q24cSnd6SE_LOG,ours
 main,0x2cc4c8,GetSe__4cSndi,ours
+main,0x2cc4e0,_GLOBAL_$I$src_cSnd.cpp,static
+main,0x3c30c0,SeIdTbl,static
+main,0x44ce40,SndEfxEnd,static
 main,0x5feff0,SndSeData,static
 main,0x5ffcf0,SndBgmData,static
 main,0x5ffd80,SndSe,static
 main,0x601180,SndBgm,static
-main,0x44ce40,SndEfxEnd,static
 main,0x601f80,SndFcache,static
-main,0x3c30c0,SeIdTbl,static
-main,0x2cc3b8,__static_initialization_and_destruction_0$cSnd,static
-main,0x2cc4e0,_GLOBAL_$I$src_cSnd.cpp,static

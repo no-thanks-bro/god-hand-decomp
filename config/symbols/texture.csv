@@ -5,5 +5,6 @@ main,0x150738,VecAdd__FR4cVecRC4cVecT1,ours
 main,0x150778,VecSub__FR4cVecRC4cVecT1,ours
 main,0x1507b8,VecMul__FR4cVecRC4cVecT1,ours
 main,0x1508d8,MtxMulVec__FR4cVecRC7cMatrixRC4cVec,ours
+main,0x1509a0,roomInit__5cVram,ours
 main,0x151368,getTex0__5cVrami,ours
 main,0x151398,load__5cVramPCvi,ours

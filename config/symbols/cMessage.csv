@@ -1,4 +1,6 @@
 image,addr,name,from
+main,0x2ae990,systemInit__8cMessage,ours
+main,0x2aea18,roomInit__8cMessage,ours
 main,0x2aeb50,getMessNo__8cMessageUsUs,ours
 main,0x2aedc0,getWorkNum__8cMessageUc,ours
 main,0x2aef90,isField0xbf0__8cMessage,ours

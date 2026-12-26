@@ -86,6 +86,15 @@ public:
     int getNo(eObjId id); /* -1: none */
     int getFreeNo();      /* -1: none */
     void clear();
+    void initHolder() { /* GUESS: the name */
+        cDataHolder *pHolder = m_pHolder;
+        if (pHolder) {
+            int i = m_Num;
+            while (i--) {
+                pHolder[i].systemInit();
+            }
+        }
+    }
     int isUnload(eObjId id);
 
     cHeap *m_pHeap;         /* 0x0 */

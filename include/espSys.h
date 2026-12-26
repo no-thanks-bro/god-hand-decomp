@@ -151,6 +151,8 @@ class espSys
 public:
     espSys();
     virtual ~espSys();
+    void roomInit();
+    void roomExit();
     void effDataRegist(eEffDataType, void *);
     void effDataRelease(eEffDataType);
     void sstClearSetFlag();

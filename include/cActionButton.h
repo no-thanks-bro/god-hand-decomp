@@ -22,6 +22,7 @@ enum eActFunc {
 /* only what other files use so far */
 class cActionButton {
 public:
+    void roomInit();
     void set(eScePriority priority, eActType act, eActBtnType btn, void *func, void *arg, eActFunc kind);
 };
 

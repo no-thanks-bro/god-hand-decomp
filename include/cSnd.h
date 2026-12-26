@@ -91,6 +91,7 @@ struct BGM_TRACK {
 
 class cSnd {
 public:
+    void InitStage(); /* does nothing */
     enum {
         VOL_BGM = 3, /* m_Vol */
         VOL_NUM = 5,

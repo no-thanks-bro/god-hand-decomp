@@ -6,6 +6,7 @@
 
 class cPadVib {
 public:
+    void systemInit();
     void setSeq(int no, u32 loop, f32 power); /* GUESS: the names of the last two */
     void stopSeq();
 };

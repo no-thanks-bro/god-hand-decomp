@@ -7,6 +7,7 @@
 class cWorldTime {
 public:
     void gameInit();
+    void roomInit(); /* does nothing */
     void setGlobalTime(u32 time);
     void setStageTime(u32 time);
     void getGlobalHMS(u32 *hour, u32 *minute, u32 *second); /* each may be 0 */

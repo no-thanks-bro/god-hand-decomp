@@ -17,6 +17,8 @@ class cMessage {
 public:
     enum { MESS_NONE = 0xFFFF };
 
+    void systemInit();
+    void roomInit();
     int getWorkNum(u8 group); /* GUESS: the name; the messages with this number at 0x2C */
     u8 isField0xbf0();
 

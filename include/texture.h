@@ -7,6 +7,7 @@
 /* GUESS: the name of the class; the variable has its name from the game */
 class cVram {
 public:
+    void roomInit();
     int load(const void *pTim2, int type); /* the number of the picture, it is loaded if it is not there. GUESS: the name, and what type means */
     u64 getTex0(int no);             /* the register TEX0 of a picture for this frame. GUESS: the name */
 

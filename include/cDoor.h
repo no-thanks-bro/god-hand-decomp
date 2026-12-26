@@ -19,6 +19,8 @@ struct DOOR_JUMP {
 
 class cDoor {
 public:
+    void systemInit(); /* does nothing */
+    void roomInit();   /* does nothing */
     void setJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 b, u8 c);
     void setDoorJump();
     int getJumpData(u8 a, u8 b, u8 c, bool d, u8 e);

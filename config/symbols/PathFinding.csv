@@ -1,2 +1,4 @@
 image,addr,name,from
+main,0x31be78,init__11PathFinding,ours
 main,0x31be88,search__11PathFindingPiUiiii,ours
+main,0x31c1d0,setData__11PathFindingPv,ours

@@ -4,6 +4,7 @@
 
 class HideModelMgr {
 public:
+    void roomInit();
     void ResetHiddenModels();
     void ClearHiddenModelList();
 

@@ -19,7 +19,6 @@
 extern "C" int func_002BE240(classPAD_WORK *, const char *, int, const char *); /* a driver for the other processor */
 extern "C" void func_002AEFA8(cMessage *);
 extern "C" void func_002AF028(cMessage *);
-extern "C" void func_00140E58(cCockpit *);
 void BootMovieTask();
 void MoveEffect();
 void ObjTrans();
@@ -87,7 +86,7 @@ void cMc::Move() {
     CamWork()->move();
     MoveEffect();
     func_002AEFA8(Message);
-    func_00140E58(getCockpit());
+    getCockpit()->move();
     for (cObjBase **p = objbaseArray.m_pList->m_pBegin; p != objbaseArray.m_pList->m_pEnd; p++) {
         cObjBase *pObj = *p;
         if (pObj->m_ModelFlag & 0x8000) {

@@ -33,6 +33,8 @@ public:
     };
 
     PathFinding();
+    void init();
+    void setData(void *pData); /* 0: there is none. GUESS: the name */
     /* The numbers of the points from start to goal go to pPointNo, at most max; gives the length of the way.
        depth: how many points the way can have. */
     f32 search(int *pPointNo, u32 max, int start, int goal, int depth);
@@ -55,6 +57,8 @@ public:
     int m_LineNum;        /* 0x08 */
     PATH_POINT *m_pPoint; /* 0x0C */
     int m_PointNum;       /* 0x10 */
+    u32 field_0x14;       /* 0x14 */
+    u32 field_0x18;       /* 0x18 */
 };
 
 #endif

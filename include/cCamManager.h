@@ -28,6 +28,12 @@ public:
     u32 m_Flag;           /* 0x3E4 */
 };
 
+/* the cameras of the areas of a room */
+class cAreaCamManager {
+public:
+    void SetData(u32 data);
+};
+
 class cCamManager {
 public:
     u32 isCk_CamClass(u32 mask); /* is a camera of these kinds in use? */
@@ -36,6 +42,8 @@ public:
 
     cPlCamera m_PlCamera;   /* 0x000 */
     cMotCamera m_MotCamera; /* 0x530 */
+    u8 field_0x918[0x6DC];  /* 0x918 */
+    cAreaCamManager m_Area; /* 0xFF4 */
 };
 
 extern cCamManager CamManager;

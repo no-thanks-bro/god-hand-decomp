@@ -36,6 +36,12 @@ public:
 /* GUESS: the name of this class; the game has none for it */
 class cCockpit {
 public:
+    void systemInit();
+    void roomInit();
+    void move();
+    void trans();
+    void roomExit();
+
     cCockGameOver m_GameOver;       /* 0x0000 */
     cCockLoading m_Loading;         /* 0x03A0 */
     cCockPlBar m_PlBar;             /* 0x0460 */

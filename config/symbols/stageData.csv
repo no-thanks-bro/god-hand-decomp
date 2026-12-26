@@ -1,6 +1,7 @@
 image,addr,name,from
 main,0x31c350,saveCheckPoint__FPC4cVecT0,ours
 main,0x31c438,loadCheckPoint__Fv,ours
+main,0x31c4e0,createPlayer__Fv,ours
 main,0x31c950,DrawLine__FssssUiUi,ours
 main,0x31ca88,DrawLines__FPA1_ssUiUi,ours
 main,0x31cb80,DrawRect__FPA1_sUiUi,ours

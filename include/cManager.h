@@ -84,6 +84,7 @@ public:
     int init();
     int alloc(u32 num);
     int free(); /* 0: there was no memory */
+    void releaseAll();
     int update();      /* removes what waits for it */
     T *create(u32 id); /* 0: none is free */
     /* into and out of the list of those in use */
@@ -158,6 +159,18 @@ int cManager<T>::free() {
     freeWork(m_pArray);
     m_pArray = 0;
     return 1;
+}
+
+template <class T>
+void cManager<T>::releaseAll() {
+    if (m_pArray) {
+        for (u32 i = 0; i < m_Num; i++) {
+            T *pUnit = (T *)(m_pArray + m_Size * i);
+            if (pUnit->isUsed()) {
+                release(pUnit);
+            }
+        }
+    }
 }
 
 template <class T>

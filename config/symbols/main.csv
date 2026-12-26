@@ -1,4 +1,10 @@
 image,addr,name,from
+main,0x30d8e0,loadPlayer__F6eObjId,ours
 main,0x30da08,BootMovieTask__Fv,ours
 main,0x586b80,DISPLAY_TOP,ours
 main,0x586b88,DISPLAY_SCALE_Y,ours
+main,0x752c38,PlFile,ours
+main,0x3c3cc4,PlFileTbl,ours
+main,0x752cf0,FrameTime,ours
+main,0x3c1184,DISPLAY_WF,ours
+main,0x3c1190,DISPLAY_HF,ours

@@ -51,6 +51,8 @@ class cWorldLight {
 public:
     enum { LIGHT_NUM = 256, OBJ_LIGHT_NUM = 32 };
 
+    void roomInit();
+    void roomExit();
     void Move();
     void Light_curent_set(u32);
     void Light_curent_set2(u32);

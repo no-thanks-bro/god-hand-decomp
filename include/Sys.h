@@ -122,13 +122,22 @@ public:
     };
     unsigned char m_Unknown5B2[0x2];  /* 0x5B2 */
     u16 m_NextRoomNo;                 /* 0x5B4 */
-    u16 m_Unknown5B6;                 /* 0x5B6 goes into the saved game with m_NextRoomNo */
-    unsigned char m_Unknown5B8[0x2];  /* 0x5B8 */
+    union {
+        u16 m_Unknown5B6;                 /* 0x5B6 goes into the saved game with m_NextRoomNo */
+        struct {
+            u8 m_LastRoom;            /* 0x5B6 GUESS: the names; the room before this one */
+            u8 m_LastStage;           /* 0x5B7 */
+        };
+    };
+    u8 m_Unknown5B8;                  /* 0x5B8 */
+    u8 m_Unknown5B9;                  /* 0x5B9 like m_RoomNo: 0x5BA is the next one, 0x5BB the last */
     u8 m_Unknown5BA;                  /* 0x5BA */
-    unsigned char m_Unknown5BB[0x5];  /* 0x5BB */
+    u8 m_Unknown5BB;                  /* 0x5BB */
+    unsigned char m_Unknown5BC[0x4];  /* 0x5BC */
     cVec m_NextPos;                   /* 0x5C0 where the player appears in the next room */
     f32 m_NextAngY;                   /* 0x5D0 */
-    unsigned char m_Unknown5D4[0x4];  /* 0x5D4 */
+    s16 m_Unknown5D4;                 /* 0x5D4 20 at the start of a room */
+    unsigned char m_Unknown5D6[0x2];  /* 0x5D6 */
     u32 m_StopFlag[2];                /* 0x5D8 GUESS: the bits that a sub screen sets while the game waits behind it */
     u32 m_StopFlag2;                  /* 0x5E0 GUESS: like m_StopFlag */
     u32 m_Flag5e4[2];                 /* 0x5E4 asked for by the number of the bit, FLAG5E4_... */
@@ -137,7 +146,8 @@ public:
     pl00 *m_pPlayer;                  /* 0x5F4 */
     pl01 *m_pHair;                    /* 0x5F8 GUESS: the name; the hair of the player */
     const void *m_pExtraTex;          /* 0x5FC GUESS: textures that the meshes get in place of their own ones */
-    unsigned char m_Unknown600[0xC];  /* 0x600 */
+    unsigned char m_Unknown600[0x8];  /* 0x600 */
+    u32 *m_pEnv;                      /* 0x608 GUESS: the name; the part "ENV" of the file of the room */
     u32 m_BgColor;                    /* 0x60C 0x00BBGGRR, for BG_MODE_COLOR */
     u32 m_Unknown610;                 /* 0x610 */
 };
