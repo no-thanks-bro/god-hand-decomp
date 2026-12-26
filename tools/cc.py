@@ -271,8 +271,8 @@ def compile(src, profile=None, flags=None, image=None, add="", cache=True, only_
             with open(ii, "w", encoding="latin-1", newline="\n") as f:
                 f.write(raw)
         deps = [rel(src)]
-        for m in MARK.finditer(raw):
-            n = m.group(1).replace("\\\\", "\\").replace("\\", "/")
+        for n in dict.fromkeys(m.group(1) for m in MARK.finditer(raw)):
+            n = n.replace("\\\\", "\\").replace("\\", "/")
             if n and n[0] != "<" and os.path.isfile(os.path.join(ROOT, n)) and rel(os.path.join(ROOT, n)) not in deps:
                 deps.append(rel(os.path.join(ROOT, n)))
         pre = re.sub(r"\n{2,}", "\n", MARK.sub("", raw))

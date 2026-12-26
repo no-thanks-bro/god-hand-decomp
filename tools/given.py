@@ -157,6 +157,7 @@ def shared(image, root=ROOT):
     return {x for x in n if n[x] > 1}
 
 
+@functools.lru_cache(None)
 def digest(image, root=ROOT):
     return hashlib.sha256(repr(sorted(names(image, root).items())).encode()).hexdigest()[:40]
 

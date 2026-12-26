@@ -24,6 +24,7 @@ A class with virtual functions has no other inline functions than those in the g
 """
 import argparse
 import collections
+import concurrent.futures as cf
 import csv
 import os
 import re
@@ -293,16 +294,19 @@ def taken_out(_memo=[]):
     all stand in their places (progress.removed())."""
     if not _memo:
         import progress
-        out = set()
+        out, every = set(), []
         for d, dirs, files in os.walk(os.path.join(ROOT, 'src')):
             dirs[:] = [x for x in dirs if x != 'modules']
-            for x in sorted(files):
-                if x.endswith('.cpp'):
-                    src = os.path.relpath(os.path.join(d, x), ROOT).replace(os.sep, '/')
-                    try:
-                        out |= progress.removed(src, cc.compile(src).obj)
-                    except cc.CompileError:
-                        pass
+            every += [os.path.relpath(os.path.join(d, x), ROOT).replace(os.sep, '/') for x in sorted(files) if x.endswith('.cpp')]
+
+        def built(src):
+            try:
+                return cc.compile(src).obj
+            except cc.CompileError:
+                return None
+        with cf.ThreadPoolExecutor(8) as ex:
+            for src, obj in zip(every, ex.map(built, every)):
+                out |= progress.removed(src, obj) if obj is not None else set()
         _memo.append(out)
     return _memo[0]
 
@@ -484,6 +488,8 @@ def main():
     names = [os.path.basename(x)[:-2] if x.endswith('.h') else x for x in a.headers] or \
         header_names()
     sizes(), places(''), is_virtual('')
+    if len(names) > 1:                                      # once, before the workers begin: each of them would do it again
+        taken_out()
     total, wrong = collections.Counter(), 0
     in_order, other, tables = {}, [], set()
     with heavy.places(500, 'check_headers.py'):

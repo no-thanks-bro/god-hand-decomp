@@ -26,6 +26,7 @@ at the places of the units, so that a corrected place takes a second and not a n
 """
 import collections
 import csv
+import functools
 import hashlib
 import json
 import os
@@ -58,7 +59,12 @@ FILE = {'.text': 'asm/%s.s', '.data': 'asm/data/%s.data.s', '.rodata': 'asm/data
 
 
 def units():
-    """[(unit, {section: (start, end)})] in link order."""
+    """[(unit, {section: (start, end)})] in link order. The tables are read once per process."""
+    return [(u, dict(d)) for u, d in _units(UNITS, PLACES)]
+
+
+@functools.lru_cache(None)
+def _units(UNITS, PLACES):
     ends = {s: b for s, (a, b) in im.load('main').sections.items()}
     with open(UNITS, newline='', encoding='utf-8') as f:
         text = {r['unit']: r['start'] for r in csv.DictReader(f)}
@@ -219,10 +225,15 @@ def tables():
     return {n: a for a, n in sorted(given.names('main').items()) if n.startswith('_vt$')}
 
 
+@functools.lru_cache(None)
+def _tails(UNITS):
+    with open(UNITS, newline='', encoding='utf-8') as f:
+        return {r['unit']: int(r['inline'], 16) for r in csv.DictReader(f) if r['inline']}
+
+
 def tail(unit):
     """(start, end) of the inline functions of a file."""
-    with open(UNITS, newline='', encoding='utf-8') as f:
-        rows = {r['unit']: int(r['inline'], 16) for r in csv.DictReader(f) if r['inline']}
+    rows = _tails(UNITS)
     if unit not in rows:
         return 0, 0
     return rows[unit], min([a for a in rows.values() if a > rows[unit]], default=dict(units())['inline']['.text'][1])
