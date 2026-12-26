@@ -786,7 +786,113 @@ void cEm00::moveDarkEffect() {
     }
 }
 
-INCLUDE_ASM(func_00268788__5cEm00);
+/* the colour of the angry enemy, against 1.0f */
+static f32 AngerColorR = 0.9f;
+static f32 AngerColorG = 0.5f;
+static f32 AngerColorB = 0.5f;
+
+/* rate 0: min, 1: 1.0f */
+inline f32 mixColor(const f32 &min, const f32 &rate) {
+    return min + rate * (1.0f - min);
+}
+
+inline void cEm00::setAngerColor(MESH *pMesh) {
+    pMesh->m_Color.r = mixColor(AngerColorR, m_AngerColorRate);
+    pMesh->m_Color.g = mixColor(AngerColorG, m_AngerColorRate);
+    pMesh->m_Color.b = mixColor(AngerColorB, m_AngerColorRate);
+}
+
+void cEm00::moveAngerEffect() {
+    tagEFF_PARAM param;
+
+    param.field_0x40 = m_Scale.y;
+    if (m_AngerTime > 0) {
+        if (!(m_Flag & FLAG_ANGER_EFFECT)) {
+            m_Flag |= FLAG_ANGER_EFFECT;
+            SetEffect(eEffDataType_58, eEffId_7, this, &param, EFFECT_NO_ANGER, (cObj *)-1);
+            SetEffect(eEffDataType_58, eEffId_0F, this, &param, -1, (cObj *)-1);
+        }
+        m_AngerColorRate -= 0.1f;
+        if (m_AngerColorRate <= 0.0f) {
+            m_AngerColorRate = 0.0f;
+        }
+    } else {
+        if (m_Flag & FLAG_ANGER_EFFECT) {
+            m_Flag &= ~FLAG_ANGER_EFFECT;
+            KillEffect(this, EFFECT_NO_ANGER, (eEspEraseMode)2);
+        }
+        m_AngerColorRate += 0.1f;
+        if (m_AngerColorRate > 1.0f) {
+            m_AngerColorRate = 1.0f;
+        }
+    }
+    switch (field_0x564) {
+    case OBJ_ID_EM20:
+    case OBJ_ID_EM21:
+    case OBJ_ID_EM22:
+    case OBJ_ID_EM23:
+        return;
+    }
+    MESH *pMesh;
+    u32 i;
+    for (i = 0; i < 3; i++) {
+        pMesh = field_0x178c[i];
+        if (pMesh) {
+            setAngerColor(pMesh);
+            if (m_Flag & 0x40000) {
+                pMesh->m_Color.r = 0.6f;
+                pMesh->m_Color.g = 0.6f;
+                pMesh->m_Color.b = 1.0f;
+            }
+        }
+    }
+    if (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) {
+        for (i = 0; i < 3; i++) {
+            pMesh = field_0x1774[i];
+            if (pMesh) {
+                setAngerColor(pMesh);
+            }
+        }
+        for (i = 0; i < 3; i++) {
+            pMesh = field_0x1780[i];
+            if (pMesh) {
+                setAngerColor(pMesh);
+            }
+        }
+    }
+    switch (field_0x564) {
+    case OBJ_ID_EM0B:
+    case OBJ_ID_EM50:
+    case OBJ_ID_EM51:
+        pMesh = field_0x1798;
+        if (pMesh) {
+            setAngerColor(pMesh);
+        }
+        break;
+    }
+    if (field_0x564 == OBJ_ID_EM52) {
+        pMesh = getMeshPtr("BY_00");
+        if (pMesh) {
+            setAngerColor(pMesh);
+        }
+        pMesh = getMeshPtr("RH_00a");
+        if (pMesh) {
+            setAngerColor(pMesh);
+        }
+        pMesh = getMeshPtr("RH_01a");
+        if (pMesh) {
+            setAngerColor(pMesh);
+        }
+        pMesh = getMeshPtr("LH_00a");
+        if (pMesh) {
+            setAngerColor(pMesh);
+        }
+        pMesh = getMeshPtr("LH_01a");
+        if (pMesh) {
+            setAngerColor(pMesh);
+        }
+    }
+}
 
 INCLUDE_ASM(func_00268DC8__5cEm00);
 
@@ -1347,7 +1453,7 @@ INCLUDE_ASM(CkDevilEvent__5cEm00);
 
 void cEm00::setSitChair(const cVec &pos, f32 ang) {
     m_Flag &= ~FLAG_START_ACTION;
-    field_0x16ec = 0;
+    m_AngerTime = 0;
     m_PosOld = pos;
     *m_pPos = m_PosOld;
     m_Rot.y = ang;

@@ -34,6 +34,7 @@ enum eEffId
     eEffId_0C = 0x0C,
     eEffId_0D = 0x0D,
     eEffId_0E = 0x0E,
+    eEffId_0F = 0x0F,
     eEffId_17 = 17,
     eEffId_19 = 19,
     eEffId_20 = 20,

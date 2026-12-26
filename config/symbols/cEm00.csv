@@ -263,7 +263,7 @@ main,0x00268408,ckR700FloorAction__5cEm00,ours
 main,0x268500,vfunc_20__5cEm00,ours
 main,0x00268508,moveDizzyEffect__5cEm00,ours
 main,0x002685d0,moveDarkEffect__5cEm00,ours
-main,0x00268788,func_00268788__5cEm00,ours
+main,0x268788,moveAngerEffect__5cEm00,ours
 main,0x00268dc8,func_00268DC8__5cEm00,ours
 main,0x00269ac0,dispNose__5cEm00,ours
 main,0x00269b50,moveNeck__5cEm00,ours

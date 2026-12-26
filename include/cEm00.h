@@ -48,6 +48,7 @@ public:
         FLAG_DEVIL = 0x200, /* GUESS: the name; setDevilFlag sets it together with FLAG2_DEVIL */
         FLAG_LOOK_PLAYER = 0x400,      /* turns its head to the player */
         FLAG_NOSE_DISP = 0x400000,     /* the other nose is drawn */
+        FLAG_ANGER_EFFECT = 0x800,     /* the effect of the anger is there */
         FLAG_START_ACTION = 0x20000000 /* StartAction was called; a new place to sit takes it away */
     };
     /* m_Flag2 */
@@ -78,7 +79,8 @@ public:
     /* its effects: the numbers for SetEffect and KillEffect */
     enum {
         EFFECT_NO_DIZZY = 3,
-        EFFECT_NO_DARK = 4
+        EFFECT_NO_DARK = 4,
+        EFFECT_NO_ANGER = 5
     };
 
     cEm00();
@@ -387,7 +389,8 @@ public:
     int ckR700FloorAction(); /* GUESS: the name; the state 134 on some kinds of ground in the room r700 */
     void moveDizzyEffect();
     void moveDarkEffect(); /* it glows in the dark world */
-    void func_00268788();
+    void setAngerColor(MESH *pMesh);
+    void moveAngerEffect();
     void func_00268DC8();
     void dispNose();
     void moveNeck();
@@ -544,8 +547,8 @@ public:
     int field_0x16e0;             /* 0x16E0 */
     f32 field_0x16e4;             /* 0x16E4 */
     int field_0x16e8;             /* 0x16E8 */
-    int field_0x16ec;             /* 0x16EC */
-    f32 field_0x16f0;             /* 0x16F0 */
+    int m_AngerTime;              /* 0x16EC: it is angry as long as this is above 0 */
+    f32 m_AngerColorRate;         /* 0x16F0: 1: the usual colour, 0: that of the anger */
     f32 m_LookAng;                /* 0x16F4: how far it turns its head and shoulders to the player */
     int field_0x16f8;             /* 0x16F8 */
     f32 m_ShakeAng;               /* 0x16FC: the upper part of the body shakes: startShake, moveShake */
@@ -579,15 +582,9 @@ public:
     f32 field_0x1768;             /* 0x1768 */
     f32 field_0x176c;             /* 0x176C */
     f32 field_0x1770;             /* 0x1770 */
-    MESH *field_0x1774;           /* 0x1774 */
-    MESH *field_0x1778;           /* 0x1778 */
-    MESH *field_0x177c;           /* 0x177C */
-    MESH *field_0x1780;           /* 0x1780 */
-    MESH *field_0x1784;           /* 0x1784 */
-    MESH *field_0x1788;           /* 0x1788 */
-    MESH *field_0x178c;           /* 0x178C */
-    MESH *field_0x1790;           /* 0x1790 */
-    MESH *field_0x1794;           /* 0x1794 */
+    MESH *field_0x1774[3];        /* 0x1774 */
+    MESH *field_0x1780[3];        /* 0x1780 */
+    MESH *field_0x178c[3];        /* 0x178C */
     MESH *field_0x1798;           /* 0x1798 */
     MESH *m_pNoseMesh;            /* 0x179C */
     cGameObj *field_0x17a0;       /* 0x17A0 */
