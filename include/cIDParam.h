@@ -132,6 +132,15 @@ public:
 
 /* A part that is shown. */
 struct cIDWork {
+    /* bits of m_Flag, behind those of cIDParam */
+    enum {
+        HIDE = 0x08000000
+    };
+    /* numbers of bits of m_Flag */
+    enum {
+        NO_3 = 3 /* set for a cursor that is not on a place */
+    };
+
     cIDWork();
     void initialize();
 

@@ -6,4 +6,7 @@
 /* min is in the range, max is not */
 inline bool isInRange(const int &no, const int &min, const int &max) { return no >= min && no < max; }
 
+/* GUESS: the name. For a choice in a menu: before min comes max, behind max comes min */
+#define LOOP_NO(no, min, max) ((no) < (min) ? (max) : (no) > (max) ? (min) : (no))
+
 #endif

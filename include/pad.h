@@ -84,6 +84,15 @@ enum {
 /* the meanings that count while the player cannot act */
 #define KEY_MASK_SYSTEM 0x000F00807FF00000UL
 
+/* the meanings that the menus use; a direction counts for the direction buttons and for the left stick */
+#define KEY_MENU_START 0x0000000000200000UL /* closes them, too */
+#define KEY_MENU_UP 0x0001000001000000UL
+#define KEY_MENU_DOWN 0x0002000002000000UL
+#define KEY_MENU_RIGHT 0x0008000004000000UL
+#define KEY_MENU_LEFT 0x0004000008000000UL
+#define KEY_MENU_DECIDE 0x0000000010000000UL
+#define KEY_MENU_CANCEL 0x0000000020000000UL
+
 /* GUESS: the name. The first controller, by the meaning of the buttons; a bit for each of the 64 meanings */
 struct KEY_INFO {
     u64 m_On;           /* 0x00 like m_Now, without those that are blocked */

@@ -14,6 +14,14 @@ enum eSeBlk {
     SE_BLK_2
 };
 
+/* sounds of SE_BLK_0 */
+enum {
+    SE_NO_DECIDE = 0x15E,
+    SE_NO_CURSOR = 0x15F,
+    SE_NO_BEEP = 0x160, /* that cannot be chosen */
+    SE_NO_CANCEL = 0x161
+};
+
 /* GUESS: a value only gives the type its size */
 enum eSndId {
     SND_ID_0

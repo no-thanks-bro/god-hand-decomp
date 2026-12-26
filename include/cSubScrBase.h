@@ -4,7 +4,27 @@
 
 #include "cDvd.h"
 #include "cIDBase.h"
-#include "cSubScr.h"
+
+/* The numbers of the screens; the first nine are the places in cSubScr, too. */
+enum eSubScrId {
+    SUB_SCR_NONE = -1, /* the game goes on */
+    SUB_SCR_MENU = 0,
+    SUB_SCR_WAZA = 1, /* the blows of the player */
+    SUB_SCR_GOD_REEL = 2,
+    SUB_SCR_MAP = 3,
+    SUB_SCR_OPTION = 4,
+    SUB_SCR_OPTION_T = 5, /* the options of the title */
+    SUB_SCR_BONUS = 6,
+    SUB_SCR_SHOP_MAIN = 7,
+    SUB_SCR_SHOP_ENTRANCE = 8,
+    SUB_SCR_NUM = 9,
+    /* these are no screens of their own */
+    SUB_SCR_BACK = 10,       /* the one that was open before */
+    SUB_SCR_TITLE = 11,      /* GUESS: the game ends */
+    SUB_SCR_SAVE = 12,
+    SUB_SCR_LOAD = 13,
+    SUB_SCR_BONUS_MOVIE = 14 /* the film that was chosen in cSubScrBonus */
+};
 
 class cSubScrBase {
 public:
@@ -31,10 +51,13 @@ public:
     signed char m_Cursor2;    /* 0x5B */
     signed char m_Cursor3;    /* 0x5C */
     signed char m_Unknown5D;  /* 0x5D */
-    eSubScrId m_NextId;       /* 0x60 the screen that follows */
-    unsigned char m_Mode;     /* 0x64 */
+    eSubScrId m_NextId;       /* 0x60 the screen that follows; its own number: it stays open */
+    unsigned char m_Mode;     /* 0x64 GUESS: 1: opened without another screen before it */
     unsigned int m_StopFlag;  /* 0x68 what Sys had before open() */
     unsigned int m_StopFlag2; /* 0x6C */
 };
+
+/* how wide the names of the ten kinds of items are, for each language */
+extern const f32 SubScrItemScale[7][10];
 
 #endif

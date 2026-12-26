@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x167eb0,setDefault__14cSubScrOptionT,ours
+main,0x167ee8,hideAll__14cSubScrOptionT,ours
+main,0x3bd9e9,KeyStep,static

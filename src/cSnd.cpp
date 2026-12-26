@@ -402,7 +402,7 @@ void cSnd::MoveVol() {
     if (Sys.m_Flag5e4[0] & 0x8000000) {
         SetVol(1, 0.0f, 0.1f);
         SetVol(2, 0.45f, 0.1f);
-        if (SubScr.isFirst()) {
+        if (getSubScr()->isFirst()) {
             SetVol(VOL_BGM, 0.45f, 0.1f);
         } else {
             SetVol(VOL_BGM, 1.0f, 0.1f);

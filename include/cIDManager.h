@@ -8,6 +8,11 @@
 /* the files that can be loaded at the same time */
 enum eIdData {
     ID_DATA_COMMON = 1,  /* GUESS: it stays when a room ends */
+    ID_DATA_GOD_REEL = 6,
+    ID_DATA_OPTION = 8,
+    ID_DATA_BONUS = 9,
+    ID_DATA_SHOP_ENTRANCE = 22,
+    ID_DATA_OPTION_T = 27,
     ID_DATA_NUM = 32,
     ID_DATA_DEFAULT = 33 /* no file: the texture that is always there */
 };
@@ -49,6 +54,10 @@ public:
     int releaseWork(cIDWork *pWork, eIdData data, eIdNo no); /* only the ones that were taken last */
     /* language -1: the one that is set. 0: there is no file for it, path is the one for all languages */
     int getLocalFileName(char *path, char *name, signed char language);
+    void releaseIDData(eIdData data) { /* GUESS: the name */
+        m_Data[data].pTex = 0;
+        m_Data[data].pGroup = 0;
+    }
     int releaseRoom(); /* gives back all works but the common ones */
 
 private:

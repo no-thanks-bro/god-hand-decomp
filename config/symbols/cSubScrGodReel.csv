@@ -1,0 +1,7 @@
+image,addr,name,from
+main,0x162720,back__14cSubScrGodReel,ours
+main,0x3bd938,CommandTable,static
+main,0x41f3e0,PlaceY,static
+main,0x41f3f8,PlaceX,static
+main,0x41f400,LineY,static
+main,0x41f250,SubScrItemScale,ours

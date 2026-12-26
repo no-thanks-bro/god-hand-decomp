@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x1672f0,setDefault__13cSubScrOption,ours
+main,0x167328,hideAll__13cSubScrOption,ours
+main,0x3bd9e8,KeyStep,static
+main,0x41fb70,CursorY,static

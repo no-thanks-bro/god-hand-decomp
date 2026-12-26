@@ -28,6 +28,10 @@ public:
         FLAG59C_CLEAR_GAME = 0x40000,    /* m_Flag58c[4]: as if the game was finished once */
         FLAG59C_CLEAR_STAGE = 0x80000    /* m_Flag58c[4]: as if every stage was cleared */
     };
+    /* numbers of the bits of m_Flag584 */
+    enum {
+        FLAG584_BONUS_MOVIE = 54 /* GUESS: all films of cSubScrBonus can be seen, else the first only */
+    };
     /* numbers of the bits of m_Flag58c */
     enum {
         FLAG58C_ALL_GOD_REEL = 65,
@@ -95,7 +99,7 @@ public:
     int m_Unknown578;                 /* 0x578 */
     u8 m_Unknown57c[0x8];             /* 0x57C */
     u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
-    unsigned int m_Unknown588;        /* 0x588 */
+    unsigned int m_Unknown588;        /* 0x588 goes on with the bits of m_Flag584 */
     /* 0x58C asked for by the number of the bit: 0x35 in r104 and r806, 0x4B: r104 calls cE3::setEnding after its first scene */
     u32 m_Flag58c[5];
     unsigned char m_Unknown5A0[0x4];  /* 0x5A0 */

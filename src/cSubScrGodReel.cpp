@@ -1,0 +1,186 @@
+#include <new>
+#include "cSubScrGodReel.h"
+#include "include_asm.h"
+#include "cIDManager.h"
+#include "cSnd.h"
+#include "Sys.h"
+
+extern const f32 SubScrItemScale[7][10] = {
+    {0.75f, 0.8f, 0.7f, 0.8f, 0.45f, 0.5f, 0.75f, 0.7f, 0.7f, 0.6f},
+    {0.7f, 0.8f, 0.7f, 0.7f, 0.45f, 0.5f, 0.7f, 0.7f, 0.7f, 0.6f},
+    {0.75f, 0.8f, 0.7f, 0.8f, 0.45f, 0.5f, 0.75f, 0.7f, 0.7f, 0.6f},
+    {0.75f, 0.8f, 0.7f, 0.8f, 0.45f, 0.5f, 0.75f, 0.7f, 0.7f, 0.6f},
+    {0.75f, 0.8f, 0.7f, 0.8f, 0.45f, 0.5f, 0.75f, 0.7f, 0.7f, 0.6f},
+    {0.75f, 0.8f, 0.7f, 0.8f, 0.45f, 0.5f, 0.75f, 0.7f, 0.7f, 0.6f},
+    {0.75f, 0.8f, 0.7f, 0.8f, 0.45f, 0.5f, 0.75f, 0.7f, 0.7f, 0.6f},
+};
+
+/* the blows in the order of the list */
+static eCommandNo CommandTable[cSubScrGodReel::COMMAND_NUM] = {
+    (eCommandNo)0, (eCommandNo)1, (eCommandNo)2, (eCommandNo)3, (eCommandNo)4, (eCommandNo)5, (eCommandNo)6,
+    (eCommandNo)7, (eCommandNo)8, (eCommandNo)9, (eCommandNo)10, (eCommandNo)12, (eCommandNo)13, (eCommandNo)14,
+    (eCommandNo)16, (eCommandNo)17, (eCommandNo)18, (eCommandNo)19, (eCommandNo)20, (eCommandNo)21, (eCommandNo)22,
+    (eCommandNo)23, (eCommandNo)25, (eCommandNo)26, (eCommandNo)27, (eCommandNo)28, (eCommandNo)29, (eCommandNo)30,
+};
+
+/* the places of the cursors in the picture */
+static const f32 PlaceY[] = {132.0f, 178.0f, 225.0f, 270.0f, 317.0f};
+static const f32 PlaceX[cSubScrGodReel::COLUMN_NUM] = {96.0f, 254.0f};
+static const f32 LineY[cSubScrGodReel::LINE_NUM] = {37.0f, 78.0f, 118.0f, 159.0f, 200.0f, 240.0f};
+
+void cSubScrGodReel::init() {
+    cSubScrBase::init();
+}
+
+void cSubScrGodReel::open() {
+    cSubScrBase::open();
+    if (load("idsubscrgodreel")) {
+        IDSys->pManager->setIDData(ID_DATA_GOD_REEL, (u32 *)m_pData);
+        m_IdBase.initialize(ID_DATA_GOD_REEL, ID_NO_NONE);
+        m_IdBase.resetAnim();
+        m_IdBase.field_0x1c = 1;
+        m_IdBase.setPackedMessData(ID_DATA_GOD_REEL, (eIdNo)1);
+        m_NextId = SUB_SCR_GOD_REEL;
+        m_Cursor = 0;
+        m_Cursor2 = 0;
+        m_Cursor3 = 0;
+        m_Unknown5D = 0;
+    }
+    for (u16 i = 0; i < WORK_NUM; i++) {
+        m_pWork[i] = m_IdBase.getIDWork(i);
+    }
+    m_Row = 0;
+    m_Column = 0;
+    m_Line = 0;
+    m_LineTop = 0;
+}
+
+void cSubScrGodReel::close() {
+    cSubScrBase::close();
+    m_IdBase.release();
+    IDSys->pManager->releaseIDData(ID_DATA_GOD_REEL);
+    release();
+}
+
+void cSubScrGodReel::move() {
+    m_pWork[WORK_PLACE_CURSOR]->m_X = PlaceX[m_Column];
+    if (m_Row != ROW_BACK) {
+        m_pWork[WORK_PLACE_CURSOR]->m_Y = PlaceY[m_Row];
+    }
+    m_pWork[WORK_LINE_CURSOR]->m_Y = LineY[m_Line];
+    m_pWork[WORK_KEY_HELP]->m_MessageNo = 0x20BB;
+    m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = 0x20BB;
+    m_CommandNum = 0;
+    for (u32 i = 0; i < COMMAND_NUM; i++) {
+        if (CoreSave.ckGodReel(CommandTable[i])) {
+            bool used = false;
+            for (u32 j = 0; j < PLACE_NUM; j++) {
+                if (CoreSave.getReelCommand(j) == CommandTable[i]) {
+                    used = true;
+                    break;
+                }
+            }
+            if (!used) {
+                m_Command[m_CommandNum] = i;
+                m_CommandNum++;
+            }
+        }
+    }
+    for (u32 i = 0; i < PLACE_NUM; i++) {
+        if (CoreSave.getReelCommand(i) != COMMAND_NO_NUM) {
+            m_pWork[WORK_PLACE + i]->m_TexNo = TEX_COMMAND;
+            m_pWork[WORK_PLACE + i]->m_MessageNo = CoreSave.getReelCommand(i) + 0x30D1;
+        } else {
+            m_pWork[WORK_PLACE + i]->m_TexNo = TEX_EMPTY;
+            m_pWork[WORK_PLACE + i]->m_MessageNo = 0x30C1;
+        }
+    }
+    for (u32 i = 0; i < LINE_NUM; i++) {
+        if (i + m_LineTop >= m_CommandNum) {
+            m_pWork[WORK_LINE + i]->m_TexNo = TEX_EMPTY;
+            m_pWork[WORK_LINE + i]->m_MessageNo = 0x30C1;
+        } else {
+            m_pWork[WORK_LINE + i]->m_MessageNo = CommandTable[m_Command[i + m_LineTop]] + 0x30D1;
+            m_pWork[WORK_LINE + i]->m_TexNo = TEX_COMMAND;
+        }
+    }
+    if (m_Row == ROW_BACK) {
+        m_pWork[WORK_BACK]->m_Flag &= ~cIDWork::HIDE;
+        m_pWork[WORK_PLACE_CURSOR]->m_Flag |= cIDWork::HIDE;
+        bitOn(m_pWork[WORK_PLACE_CURSOR]->m_Flag, cIDWork::NO_3);
+        m_pWork[WORK_LINE_CURSOR]->m_Flag |= cIDWork::HIDE;
+    } else {
+        m_pWork[WORK_BACK]->m_Flag |= cIDWork::HIDE;
+        bitOff(m_pWork[WORK_PLACE_CURSOR]->m_Flag, cIDWork::NO_3);
+        switch (m_Cursor) {
+        case STATE_PLACE:
+            m_pWork[WORK_PLACE_CURSOR]->m_Flag &= ~cIDWork::HIDE;
+            bitOff(m_pWork[WORK_21]->m_Flag, cIDWork::NO_3);
+            m_pWork[WORK_LINE_CURSOR]->m_Flag |= cIDWork::HIDE;
+            break;
+        case STATE_COMMAND:
+            m_pWork[WORK_PLACE_CURSOR]->m_Flag |= cIDWork::HIDE;
+            bitOff(m_pWork[WORK_21]->m_Flag, cIDWork::NO_3);
+            m_pWork[WORK_LINE_CURSOR]->m_Flag &= ~cIDWork::HIDE;
+            if (m_pWork[WORK_LINE + m_Line]->m_TexNo == TEX_COMMAND) {
+                m_pWork[WORK_KEY_HELP]->m_MessageNo = 0x20BB;
+                m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = 0x20BB;
+            } else {
+                m_pWork[WORK_KEY_HELP]->m_MessageNo = 0x20BC;
+                m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = 0x20BC;
+            }
+            break;
+        }
+    }
+    if (m_CommandNum > LINE_NUM) {
+        m_pWork[WORK_BAR]->m_ScaleY = 6.0f / m_CommandNum;
+        m_pWork[WORK_BAR]->m_Y = m_pWork[WORK_BAR]->m_pParam->m_Y + m_pWork[WORK_BAR]->m_pParam->m_H * (1.0f - m_pWork[WORK_BAR]->m_ScaleY) * (m_LineTop / (m_CommandNum - 6.0f));
+    } else {
+        m_pWork[WORK_BAR]->m_ScaleY = 1.0f;
+        m_pWork[WORK_BAR]->m_Y = m_pWork[WORK_BAR]->m_pParam->m_Y;
+    }
+    if (m_Row == ROW_BACK) {
+        m_pWork[WORK_HELP]->m_MessageNo = 0x2000;
+        m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2000;
+    } else {
+        u16 command = CoreSave.getReelCommand(m_Row + m_Column * ROW_NUM);
+        switch (m_Cursor) {
+        case STATE_PLACE:
+            if (command != COMMAND_NO_NUM) {
+                m_pWork[WORK_HELP]->m_MessageNo = command + 0x2085;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = command + 0x2085;
+            } else {
+                m_pWork[WORK_HELP]->m_MessageNo = 0x2000;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2000;
+            }
+            break;
+        case STATE_COMMAND:
+            if (m_CommandNum != 0 && m_Line + m_LineTop < m_CommandNum) {
+                m_pWork[WORK_HELP]->m_MessageNo = CommandTable[m_Command[m_Line + m_LineTop]] + 0x2085;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = CommandTable[m_Command[m_Line + m_LineTop]] + 0x2085;
+            } else {
+                m_pWork[WORK_HELP]->m_MessageNo = 0x2000;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2000;
+            }
+            break;
+        }
+    }
+    m_IdBase.move();
+}
+
+void cSubScrGodReel::trans() {
+    m_IdBase.trans();
+}
+
+INCLUDE_ASM(control__14cSubScrGodReel);
+
+void cSubScrGodReel::back() {
+    switch (m_Mode) {
+    case 0:
+        m_NextId = SUB_SCR_BACK;
+        break;
+    case 1:
+        m_NextId = SUB_SCR_NONE;
+        break;
+    }
+}
