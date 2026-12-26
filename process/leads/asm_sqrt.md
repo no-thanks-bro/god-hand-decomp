@@ -54,7 +54,7 @@ So in the game a local or an inline function stands between the root and a call:
 - `cCollisionSolidManage`: func_00134CB0, func_00135040, func_00134E18
 - `cEm00`: func_0026A838, cEm00::turnPartsToPlayer, func_0026A018, func_0026E258, func_00270338, func_0024A0B0, func_00248738, func_00248058, func_0026F478 (4), func_00253048
 - `cEm00`: func_0026A838, func_00274D18, cEm00::moveEm64Look, func_0026E258, func_00270338, func_0024A0B0, func_00248738, func_00248058, func_0026F478 (4), func_00253048
-- `cEm63`: func_0027D400
+- `cEm63`: cEm63::moveSwing
 - `cEmManage`: func_00291010
 - `cEma2`: func_002890A0
 - `cEma5`: func_0028AE18

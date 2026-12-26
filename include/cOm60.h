@@ -17,6 +17,8 @@ public:
     virtual void Move();
     int ckParent(); /* 1 while somebody holds it */
     void setThrow(const cVec &speed, f32 time);
+    void setParent(cObj *pParent, int parts, const cVec &pos, const cVec &rot); /* on that part of it. GUESS: the names of these two */
+    void setBounceSe(eSeBlk blk, s16 no);
 
     cObj *m_pParent;           /* 0x600: who holds it; 0 = thrown */
     int m_ParentParts;         /* 0x604: the number of the part of m_pParent that it hangs on */

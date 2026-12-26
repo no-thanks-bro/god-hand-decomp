@@ -15,5 +15,8 @@ struct MOTION_DATA {
 int setMotionInfo(cObjBase *obj, u32 no, u32 blend, u32 flag, f32 speed, f32 frame, u16 mode);
 int moveMotion(cObjBase *obj); /* return type ? */
 void SetMotionStep(cObjBase *obj, f32 step); /* how far moveMotion goes; 1 = as usual */
+/* the number of the first sound in SE_BLK_EM that belongs to the motions of this one */
+void SetSeqSEBase(cObjBase *obj, int no); /* GUESS: the name */
+int GetSeqSEBase(cObjBase *obj);
 
 #endif

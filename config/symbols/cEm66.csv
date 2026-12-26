@@ -1,0 +1,17 @@
+image,addr,name,from
+main,0x27e228,checkDamage__5cEm66,ours
+main,0x27e348,R0_move__5cEm66,ours
+main,0x27e3f8,R1_move_wait__5cEm66,ours
+main,0x27e438,R1_move_fall__5cEm66,ours
+main,0x27e4e0,R0_damage__5cEm66,ours
+main,0x27e4e8,R0_die__5cEm66,ours
+main,0x27e5c0,R1_die_00__5cEm66,ours
+main,0x27e5c8,R1_die_01__5cEm66,ours
+main,0x27e630,vfunc_20__5cEm66,ours
+main,0x27e638,initModel__5cEm66,ours
+main,0x27e6b8,setParent__5cEm66P5cEm00iRC4cVecT3,ours
+main,0x27e7f0,setFall__5cEm66P5cEm00,ours
+main,0x27e950,calcParentPos__5cEm66,ours
+main,0x27ea50,setMotion__5cEm66i,ours
+main,0x27edc8,initCloth__5cEm66,ours
+main,0x27edf0,moveCloth__5cEm66,ours
