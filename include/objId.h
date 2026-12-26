@@ -256,6 +256,7 @@ enum eObjId {
     OBJ_ID_OM61 = 0x361, /* from here to 0x380 and 0x3B7: cOmWeapon */
     OBJ_ID_OM62 = 0x362,
     OBJ_ID_OM63 = 0x363,
+    OBJ_ID_OM64 = 0x364, /* cOm60 */
     OBJ_ID_OM65 = 0x365,
     OBJ_ID_OM66 = 0x366,
     OBJ_ID_OM67 = 0x367,

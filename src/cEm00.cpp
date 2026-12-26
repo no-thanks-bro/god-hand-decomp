@@ -4,6 +4,10 @@
 #include "capVu0.h"
 #include "cCollisionScroll.h"
 #include "cObjBaseArray.h"
+#include "cDataManager.h"
+#include "cEm6b.h"
+#include "cHeatSys.h"
+#include "cOm60.h"
 #include "cOmItem.h"
 #include "cOmWeapon.h"
 #include "cPlBase.h"
@@ -25,6 +29,10 @@
 #include "dbObj.h"
 #include "math.h"
 #include "include_asm.h"
+
+int func_0028FE58(cDataManager *pManager);         /* the number of the kinds that are loaded */
+int func_0028FED8(cDataManager *pManager, u32 no); /* the kind, 0xFFFF: no more */
+void func_00129718(cPlBase *pPl, cEm00 *pEm, int a); /* pl00.cpp: the player begins a state against this enemy */
 
 /* ---- constructor and destructor ---- */
 
@@ -1734,13 +1742,164 @@ INCLUDE_ASM(func_0025B6E8__5cEm00);
 
 INCLUDE_ASM(func_0025B9F0__5cEm00);
 
-INCLUDE_ASM(func_0025BCC0__5cEm00);
+void cEm00::func_0025BCC0() {
+    cPlBase *pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0: {
+        dropWeapon();
+        s16 hp = m_Hp;
+        decHp(50, pPl, 1, 0);
+        if (m_Hp <= 0) {
+            SetMotion(this, m_pData[332] + (u32)m_pData, m_pData[333] + (u32)m_pData, 0, 0.0f, 0, 0);
+            m_StateTimer = 1;
+        } else {
+            SetMotion(this, m_pData[330] + (u32)m_pData, m_pData[331] + (u32)m_pData, 0, 0.0f, 0, 0);
+            m_StateTimer = 0;
+        }
+        m_Hp = hp;
+        m_WorkI[0] = 42;
+        m_WorkI[1] = 1;
+        field_0x56e = 30;
+        m_SeTimer = 15;
+        m_Rno2++;
+        m_AngerTime = 0;
+    }
+    case 1:
+        if (!(field_0x3ac & 8)) {
+            m_Flag |= 0x10000;
+            m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
+        }
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if ((field_0x3ac & SEQ_BLOW2) && m_WorkI[1]) {
+            m_WorkI[1] = 0;
+            decHp(50, pPl, 1, 0);
+            if (m_StateTimer) {
+                m_Hp = 0;
+            }
+            g_HeatSys.AddHeatGage(10.0f, 0);
+        }
+        if (moveMotion(this)) {
+            if (m_Hp <= 0) {
+                if (m_Set.m_Flag & SET_FLAG_DEVIL_EVENT) {
+                    setRno(2, 3, 0, 0);
+                    return;
+                }
+                func_0025FE30(0x1000000, 0);
+                setRno(2, 2, 0, 0);
+            } else {
+                setNextAfterDamage();
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if (m_SeTimer) {
+            m_SeTimer--;
+        } else {
+            m_SeTimer = 999;
+            if (field_0x186b >= 5 && m_Rno3 == 1 && (irand() & 1)) {
+                setRno(0, 77, 0, m_Rno3);
+                func_00129718(pPl, this, 2);
+            }
+        }
+        break;
+    }
+    if (field_0x3ac & SEQ_BLOW1) {
+        setAreaBlow(0);
+    }
+}
 
-INCLUDE_ASM(func_0025C010__5cEm00);
+void cEm00::func_0025C010() {
+    cPlBase *pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0:
+        dropWeapon();
+        SetMotion(this, m_pData[1053] + (u32)m_pData, m_pData[1054] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_WorkI[0] = 42;
+        field_0x56e = 15;
+        m_Rno2++;
+        m_AngerTime = 0;
+    case 1:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (m_WorkI[0]) {
+            m_WorkI[0]--;
+            if (m_WorkI[0] <= 0) {
+                decHp(50, pPl, 1, 0);
+                g_HeatSys.AddHeatGage(10.0f, 0);
+            }
+        }
+        if (moveMotion(this)) {
+            if (m_Hp <= 0) {
+                setRno(2, 4, 0, 0);
+            } else {
+                setRno(1, 22, 2, 0);
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    field_0x3ac |= 0x400;
+}
 
 INCLUDE_ASM(func_0025C1D0__5cEm00);
 
-INCLUDE_ASM(func_0025C5D8__5cEm00);
+void cEm00::func_0025C5D8() {
+    cPlBase *pPl = Getplayer();
+    g_CollSolidManage.SetActive(this, 0);
+    m_MutekiTime = 3.0f;
+    switch (m_Rno2) {
+    case 0:
+        dropWeapon();
+        SetMotion(this, m_pData[3839] + (u32)m_pData, m_pData[3840] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_WorkI[0] = 42;
+        m_WorkI[1] = 1;
+        field_0x56e = 30;
+        m_Rno2++;
+        m_AngerTime = 0;
+    case 1:
+        if (!(field_0x3ac & 8)) {
+            m_Flag |= 0x10000;
+            m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
+        }
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if ((field_0x3ac & SEQ_BLOW2) && m_WorkI[1]) {
+            m_WorkI[1] = 0;
+            decHp(100, pPl, 1, 0);
+            g_HeatSys.AddHeatGage(10.0f, 0);
+        }
+        if (moveMotion(this)) {
+            if (m_Hp <= 0) {
+                if (m_Set.m_Flag & SET_FLAG_DEVIL_EVENT) {
+                    setRno(2, 3, 0, 0);
+                    return;
+                }
+                func_0025FE30(0x1000000, 0);
+                setRno(2, 2, 0, 0);
+            } else {
+                setNextAfterDamage();
+            }
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+    if (field_0x3ac & SEQ_BLOW1) {
+        setAreaBlow(0);
+    }
+}
 
 INCLUDE_ASM(func_0025C830__5cEm00);
 
@@ -1774,31 +1933,251 @@ INCLUDE_ASM(func_0025FE30__5cEm00Uii);
 
 /* ---- creating other enemies; the volumes of its blows ---- */
 
-INCLUDE_ASM(func_00260278__5cEm00);
+void cEm00::createEm20() {
+    if (!isKind(OBJ_ID_EM6A)) {
+        return;
+    }
+    if (m_pEm6b == 0) {
+        return;
+    }
+    cParts *pParts = m_pEm6b->getParts(10);
+    if (pParts == 0) {
+        return;
+    }
+    cVec pos;
+    pos.x = 0.0f;
+    pos.y = 0.1f;
+    pos.z = 0.05f;
+    pos *= pParts->m_Mtx;
+    pos.y -= 1.0f;
+    int id = OBJ_ID_NONE;
+    for (u32 i = 0; i < func_0028FE58(&g_EmdManager); i++) {
+        id = func_0028FED8(&g_EmdManager, i);
+        if (id == OBJ_ID_EM20) {
+            break;
+        }
+    }
+    SET_EM_DATA data;
+    if (id == OBJ_ID_EM20) {
+        data.m_Id = (eObjId)id;
+        data.m_Pos = pos;
+        data.m_AngY = m_Rot.y;
+        data.m_Flag = 0;
+        data.field_0x2c = 0;
+        data.field_0x30 = 0x21;
+        data.m_No = 0xFF;
+        switch (irand() % 3) {
+        case 0:
+        default:
+            data.field_0x28 = id;
+            break;
+        case 1:
+            data.field_0x28 = OBJ_ID_EM21;
+            break;
+        case 2:
+            data.field_0x28 = OBJ_ID_EM22;
+            break;
+        }
+        g_EmManage.EntryEm(&data, 0, this);
+    }
+}
 
 INCLUDE_ASM(func_00260438__5cEm00);
 
-INCLUDE_ASM(func_00260650__5cEm00);
+int cEm00::getChildNum() {
+    if (!isKind(OBJ_ID_EM11)) {
+        return 0;
+    }
+    int num = g_EmManage.getKindEmNum(m_Id, OBJ_ID_EM00);
+    num += g_EmManage.getKindEmNum(m_Id, OBJ_ID_EM03);
+    num += g_EmManage.getKindEmNum(m_Id, OBJ_ID_EM27);
+    num += g_EmManage.getKindEmNum(m_Id, OBJ_ID_EM2A);
+    return num;
+}
 
 INCLUDE_ASM(func_002606E8__5cEm006eObjId);
 
-INCLUDE_ASM(func_00260890__5cEm00i);
+void cEm00::createEm1F(int no) {
+    if (!isKind(OBJ_ID_EM1F)) {
+        return;
+    }
+    cVec pos;
+    pos = *m_pPos;
+    f32 ang = m_Rot.y;
+    SET_EM_DATA data;
+    data.m_Id = (eObjId)m_Id;
+    data.m_Pos = pos;
+    data.m_AngY = ang;
+    data.m_Flag = 0x40C0000;
+    data.field_0x28 = field_0x564;
+    data.field_0x2c = 0;
+    data.m_No = 0xFF;
+    switch (no) {
+    case 0:
+    default:
+        data.field_0x30 = 0x12;
+        break;
+    case 1:
+        data.field_0x30 = 0x13;
+        break;
+    case 2:
+        data.field_0x30 = 0x14;
+        break;
+    case 3:
+        data.field_0x30 = 0x15;
+        break;
+    case 4:
+        data.field_0x30 = 0x16;
+        break;
+    }
+    g_EmManage.EntryEm(&data, 0, this);
+}
 
-INCLUDE_ASM(setAttack__5cEm00iiiis);
+void cEm00::setAttack(int a, int b, int c, int d, s16 e) {
+    field_0x1874 = a;
+    field_0x1870 = b;
+    field_0x1878 = c;
+    field_0x187c = d;
+    field_0x1880 = e;
+    field_0x1888 = a;
+    field_0x1884 = b;
+    field_0x188c = c;
+    field_0x1890 = d;
+    field_0x1894 = e;
+}
 
-INCLUDE_ASM(setAttack1__5cEm00iiiis);
+void cEm00::setAttack1(int a, int b, int c, int d, s16 e) {
+    field_0x1874 = a;
+    field_0x1870 = b;
+    field_0x1878 = c;
+    field_0x187c = d;
+    field_0x1880 = e;
+}
 
-INCLUDE_ASM(setAttack2__5cEm00iiiis);
+void cEm00::setAttack2(int a, int b, int c, int d, s16 e) {
+    field_0x1888 = a;
+    field_0x1884 = b;
+    field_0x188c = c;
+    field_0x1890 = d;
+    field_0x1894 = e;
+}
 
-INCLUDE_ASM(func_00260A10__5cEm00iP4cVec);
+void cEm00::getPartsLocalPos(int parts, cVec *pOut) {
+    *pOut = *m_pPos;
+    cParts *pParts = getParts(parts);
+    if (pParts) {
+        cMatrix mtx;
+        cMatrix inv;
+        cVec pos;
+        MtxInitRotY(mtx, m_Rot.y);
+        MtxSetTrans(mtx, *m_pPos);
+        MtxInverse(inv, mtx);
+        pos = inv * *pParts->m_pPos;
+        *pOut = pos;
+    }
+}
 
 INCLUDE_ASM(moveAttack__5cEm00);
 
-INCLUDE_ASM(setAreaBlow__5cEm00Ui);
+void cEm00::setAreaBlow(u32 type) {
+    cVec pos;
+    cVec size;
+    pos.set(0.0f, 0.0f, 0.0f);
+    size.x = 1.0f;
+    size.y = 1.0f;
+    size.z = 1.0f;
+    switch (type) {
+    case 0:
+    default:
+        field_0x690->setNo46(0x2E);
+        field_0x690->m_Damage = 10;
+        field_0x690->SetDamageCollActive(true);
+        pos.set(0.0f, 0.0f, 0.0f);
+        size.x = 2.0f;
+        size.y = 2.0f;
+        size.z = 2.0f;
+        break;
+    case 1:
+        field_0x690->setNo46(0x2F);
+        field_0x690->m_Damage = 20;
+        field_0x690->SetDamageCollActive(true);
+        pos.set(0.0f, 0.0f, 0.0f);
+        size.x = 2.0f;
+        size.y = 2.0f;
+        size.z = 2.0f;
+        break;
+    case 2:
+        field_0x690->setNo46(0x2E);
+        field_0x690->m_Damage = 1;
+        field_0x690->SetDamageCollActive(true);
+        pos.set(0.0f, -2.0f, 0.0f);
+        size.x = 0.3f;
+        size.y = 1.0f;
+        size.z = 0.3f;
+        break;
+    case 3:
+        field_0x690->setNo46(0x2F);
+        field_0x690->m_Damage = 20;
+        field_0x690->SetDamageCollActive(true);
+        pos.set(0.0f, 0.0f, 0.0f);
+        size.x = 2.5f;
+        size.y = 2.5f;
+        size.z = 2.5f;
+        break;
+    case 4:
+        field_0x690->setNo46(0x2E);
+        field_0x690->m_Damage = 1;
+        field_0x690->SetDamageCollActive(true);
+        pos.set(0.0f, -0.5f, 0.0f);
+        size.x = 1.0f;
+        size.y = 1.5f;
+        size.z = 1.0f;
+        break;
+    }
+    field_0x690->SetDamageCollOffset(pos);
+    field_0x690->SetDamageCollSize(size);
+    cVec vec;
+    vec = *m_pPos - m_PosOld;
+    field_0x690->SetDmgGiveHitVec(vec);
+    field_0x690->setHandOn(-1, 0);
+}
 
-INCLUDE_ASM(setCounterBlow__5cEm00);
+inline void cEm00::setCounterBlow(f32 radius) {
+    field_0x680->setNo46(0x49);
+    field_0x680->SetDamageCollRadius(field_0x684, radius);
+    field_0x680->m_Damage = 0;
+    field_0x680->SetDamageCollActive(true);
+    field_0x680->SetDmgGiveHitVec(ZeroVec);
+    field_0x680->setHandOn(-1, 0);
+}
 
-INCLUDE_ASM(ckAttackHit__5cEm00);
+void cEm00::setCounterBlow() {
+    if (field_0x564 != OBJ_ID_EM60) {
+        setCounterBlow(2.0f);
+    } else {
+        setCounterBlow(3.0f);
+    }
+}
+
+int cEm00::ckAttackHit() {
+    if (field_0x670->m_pHitObj && field_0x670->m_pHitObj->m_Id == OBJ_ID_PL) {
+        m_IsAttackHit = 1;
+        return 1;
+    }
+    if (field_0x678->m_pHitObj && field_0x678->m_pHitObj->m_Id == OBJ_ID_PL) {
+        m_IsAttackHit = 1;
+        return 1;
+    }
+    if (field_0x680->m_pHitObj && field_0x680->m_pHitObj->m_Id == OBJ_ID_PL) {
+        m_IsAttackHit = 1;
+        return 1;
+    }
+    if (field_0x688->m_pHitObj && field_0x688->m_pHitObj->m_Id == OBJ_ID_PL) {
+        m_IsAttackHit = 1;
+        return 1;
+    }
+    return 0;
+}
 
 /* ---- the reaction to a blow ---- */
 
@@ -2325,11 +2704,37 @@ void cEm00::moveEm51Texture() {
     }
 }
 
-INCLUDE_ASM(func_0026A638__5cEm00i);
+INCLUDE_ASM(createBomb__5cEm00i);
 
-INCLUDE_ASM(func_0026A838__5cEm00i);
+void cEm00::throwBomb(int hand) {
+    cVec speed;
+    cOm60 *pBomb = field_0x6e4[hand];
+    if (pBomb) {
+        field_0x6e4[hand] = 0;
+        f32 z = (fpuSqrt(m_TgtDistSq) - 3.0f) * 0.02f;
+        if (z < 0.05f) {
+            z = 0.05f;
+        }
+        speed.set(fRand1_1() * 0.02f, fRand1_1() * 0.01f + 0.3f, z);
+        capVu0ApplyMatrixXYZ(speed, (const cMatrix &)m_Mtx, (const cVec &)speed);
+        pBomb->setThrow(speed, 150.0f);
+    }
+}
 
-INCLUDE_ASM(func_0026A938__5cEm00ii);
+void cEm00::dropBomb(int hand, int now) {
+    cVec speed;
+    cOm60 *pBomb = field_0x6e4[hand];
+    if (pBomb) {
+        field_0x6e4[hand] = 0;
+        speed.set(fRand1_1() * 0.02f, fRand1_1() * 0.01f + 0.2f, fRand1_1() * 0.02f);
+        capVu0ApplyMatrixXYZ(speed, (const cMatrix &)m_Mtx, (const cVec &)speed);
+        if (now) {
+            pBomb->setThrow(speed, 0.0f);
+        } else {
+            pBomb->setThrow(speed, 150.0f);
+        }
+    }
+}
 
 cOmWeapon *cEm00::createWeapon(eObjId id) {
     switch (id) {
@@ -2376,31 +2781,493 @@ cOmWeapon *cEm00::createWeapon(eObjId id) {
     return 0;
 }
 
-INCLUDE_ASM(func_0026AB20__5cEm00P9cOmWeapon6eObjId);
+void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
+    if (pWeapon == 0) {
+        return;
+    }
+    cVec pos;
+    cVec rot;
+    int parts = 16;
+    switch (id) {
+    case OBJ_ID_OM61:
+    case OBJ_ID_OM62:
+    case OBJ_ID_OM65:
+    case OBJ_ID_OM67:
+    case OBJ_ID_OM68:
+    case OBJ_ID_OM6A:
+    case OBJ_ID_OM6B:
+    case OBJ_ID_OM6C:
+    case OBJ_ID_OM6E:
+    case OBJ_ID_OM6F:
+    case OBJ_ID_OM70:
+    case OBJ_ID_OM72:
+    case OBJ_ID_OM73:
+    case OBJ_ID_OM74:
+    case OBJ_ID_OM75:
+    case OBJ_ID_OM79:
+    case OBJ_ID_OM7A:
+    case OBJ_ID_OM7D:
+    case OBJ_ID_OM7E:
+    case OBJ_ID_OM7F:
+    case OBJ_ID_OM80:
+    case OBJ_ID_OMB7:
+    default:
+        pos.set(0.2f, -0.03f, 0.3f);
+        rot.x = 0.0f;
+        rot.y = 20.0f * (PI / 180.0f);
+        rot.z = 0.0f;
+        break;
+    case OBJ_ID_OM63:
+        pos.set(0.3f, -0.07f, 0.6f);
+        rot.x = 0.0f;
+        rot.y = 20.0f * (PI / 180.0f);
+        rot.z = 0.0f;
+        break;
+    case OBJ_ID_OM66:
+    case OBJ_ID_OM69:
+        pos.set(0.0f, 0.0f, 0.0f);
+        rot.x = 0.0f;
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        break;
+    case OBJ_ID_OM6D:
+        if (!isKind(OBJ_ID_EM23)) {
+            parts = 16;
+        } else {
+            parts = 12;
+        }
+        pos.set(-0.5452f, -0.0683f, 0.6069f);
+        rot.x = 0.4714501f;
+        rot.y = 0.17922088f;
+        rot.z = -2.014021f;
+        break;
+    case OBJ_ID_OM77:
+    case OBJ_ID_OM78:
+        parts = 16;
+        pos.set(0.57f, -0.04f, 0.47f);
+        rot.x = 0.0f;
+        rot.y = PI / 4.0f;
+        rot.z = 0.0f;
+        break;
+    }
+    if (field_0x564 == OBJ_ID_EM79) {
+        parts = 10;
+        pos.x = -pos.x;
+        rot.y = -rot.y;
+    }
+    if (field_0x17c3) {
+        switch (field_0x564) {
+        case OBJ_ID_EM09:
+        case OBJ_ID_EM1F:
+            break;
+        case OBJ_ID_EM23:
+            parts = 18;
+            pos.x = -pos.x;
+            rot.y = -rot.y;
+            break;
+        case OBJ_ID_EM79:
+            parts = 16;
+            pos.x = -pos.x;
+            rot.y = -rot.y;
+            break;
+        default:
+            parts = 10;
+            pos.x = -pos.x;
+            rot.y = -rot.y;
+            break;
+        }
+    }
+    pWeapon->setParent(this, parts, pos, rot);
+    switch (id) {
+    default:
+        field_0x6ec = pWeapon;
+        break;
+    case OBJ_ID_OM66:
+        pWeapon->setActA0();
+        field_0x6f0 = pWeapon;
+        break;
+    case OBJ_ID_OM69:
+        pWeapon->setLoop();
+        field_0x734 = pWeapon;
+        break;
+    case OBJ_ID_OM6D:
+        field_0x6f4 = pWeapon;
+        break;
+    case OBJ_ID_OM75:
+    case OBJ_ID_OM77:
+    case OBJ_ID_OM78:
+        field_0x704 = pWeapon;
+        break;
+    }
+}
 
-INCLUDE_ASM(func_0026ADF8__5cEm00P9cOmWeaponi);
+void cEm00::holdWeapon(cOmWeapon *pWeapon, int other) {
+    if (pWeapon == 0) {
+        return;
+    }
+    cVec pos;
+    cVec rot;
+    int parts;
+    switch (field_0x564) {
+    default:
+        parts = 10;
+        pos.set(-0.28f, -0.035f, 0.185f);
+        rot.x = 0.0f;
+        rot.y = -PI / 4.0f;
+        rot.z = 0.0f;
+        if (other) {
+            parts = 16;
+            pos.x = 0.28f;
+            rot.y = PI / 4.0f;
+        }
+        break;
+    case OBJ_ID_EM25:
+    case OBJ_ID_EM4D:
+        parts = 10;
+        pos.set(-0.08f, -0.03f, 0.0f);
+        rot.x = 0.0f;
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        if (other) {
+            parts = 16;
+            pos.x = 0.08f;
+            rot.z = PI;
+        }
+        break;
+    }
+    pWeapon->setParent(this, parts, pos, rot);
+}
 
-INCLUDE_ASM(func_0026AF20__5cEm00P9cOmWeaponi);
+void cEm00::attachWeapon(cOmWeapon *pWeapon, int place) {
+    if (pWeapon == 0) {
+        return;
+    }
+    cVec pos;
+    cVec rot;
+    int parts;
+    switch (place) {
+    case 0:
+    default:
+        parts = 2;
+        pos.set(-0.36f, 0.43f, -0.17f);
+        rot.x = PI / 2.0f;
+        rot.y = 0.0f;
+        rot.z = 40.0f * (PI / 180.0f);
+        break;
+    case 1:
+        parts = 16;
+        pos.set(0.71f, -0.044f, -0.054f);
+        rot.x = 0.0f;
+        rot.y = -PI / 6.0f;
+        rot.z = 0.0f;
+        break;
+    case 2:
+        parts = 4;
+        pos.set(0.0f, 0.0975f, 0.019f);
+        rot.x = 0.0f;
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        break;
+    case 3:
+        parts = 10;
+        pos.set(-0.2f, -0.1f, 0.08f);
+        rot.x = 0.0f;
+        rot.y = 155.0f * (PI / 180.0f);
+        rot.z = 40.0f * (PI / 180.0f);
+        break;
+    case 4:
+        pos.set(0.0f, 0.0f, 0.0f);
+        parts = 4;
+        rot.x = 0.0f;
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        break;
+    case 5:
+        pos.set(0.0f, 0.0f, 0.0f);
+        parts = 2;
+        rot.x = 0.0f;
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        break;
+    case 6:
+        pos.set(0.0f, 0.0f, 0.0f);
+        parts = 4;
+        rot.x = 0.0f;
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        break;
+    case 7:
+        pos.set(0.0f, 0.0f, 0.0f);
+        parts = 2;
+        rot.x = 0.0f;
+        rot.y = 0.0f;
+        rot.z = 0.0f;
+        break;
+    case 8:
+        parts = 2;
+        pos.set(0.01f, 0.15f, -0.17f);
+        rot.x = PI / 2.0f;
+        rot.y = 0.0f;
+        rot.z = 35.0f * (PI / 180.0f);
+        break;
+    case 9:
+        parts = 16;
+        pos.set(0.435f, -0.037f, 0.297f);
+        rot.x = 0.0f;
+        rot.y = -PI / 4.0f;
+        rot.z = -PI;
+        break;
+    case 10:
+        parts = 16;
+        pos.set(0.1f, -0.027f, 0.01f);
+        rot.x = 0.0f;
+        rot.y = PI / 2.0f;
+        rot.z = 0.0f;
+        break;
+    }
+    pWeapon->setParent(this, parts, pos, rot);
+}
 
-INCLUDE_ASM(func_0026B1E8__5cEm00);
+void cEm00::dropWeapon() {
+    if (field_0x6ec) {
+        if (field_0x564 == OBJ_ID_EM79) {
+            field_0x6ec->SetBreak();
+            field_0x6ec = 0;
+        } else {
+            field_0x6ec->setFall();
+            field_0x6ec = 0;
+        }
+    }
+}
 
 /* ---- things that it throws and shoots ---- */
 
-INCLUDE_ASM(func_0026B240__5cEm00P9cOmWeapon6eObjIdi);
+void cEm00::throwWeapon(cOmWeapon *pWeapon, eObjId id, int parts) {
+    if (pWeapon == 0) {
+        return;
+    }
+    cParts *pParts = getParts(parts);
+    if (pParts == 0) {
+        return;
+    }
+    cVec pos;
+    cVec speed;
+    pos = *Getplayer()->m_pPos;
+    pos.x += fRand1_1() * 0.2f;
+    pos.y += fRand1_1() * 0.2f + 1.5f;
+    pos.z += fRand1_1() * 0.2f;
+    speed = pos - *pParts->m_pPos;
+    speed = speed.normalize();
+    if (CoreSave.getGameLevel() == 5) {
+        speed *= 0.9f;
+    } else {
+        speed *= 0.6f;
+    }
+    Snd.SeCall(SE_BLK_EM, 0x1E, *this, 0, 0, 0, 0);
+    *pWeapon->m_pPos = *pParts->m_pPos;
+    pWeapon->m_PosOld = *pParts->m_pPos;
+    pWeapon->setThrow(speed, this);
+}
 
-INCLUDE_ASM(func_0026B4E8__5cEm00);
+void cEm00::throwBoomerang() {
+    cOmWeapon *pWeapon = field_0x700;
+    if (pWeapon == 0) {
+        return;
+    }
+    cMatrix mtx;
+    cVec speed;
+    f32 ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI / 3.0f);
+    MtxInitRotY(mtx, Adjust_theta(ang + m_Rot.y));
+    speed.x = 0.0f;
+    speed.y = 0.0f;
+    speed.z = 0.3f;
+    speed *= mtx;
+    *pWeapon->m_pPos = *m_pPos;
+    pWeapon->m_pPos->y += 1.5f;
+    pWeapon->m_PosOld = *m_pPos;
+    pWeapon->setBoomerang(speed, this);
+}
 
-INCLUDE_ASM(func_0026B600__5cEm00);
+void cEm00::createBalls() {
+    if (!isKind(OBJ_ID_EM11)) {
+        return;
+    }
+    Snd.SeCall(SE_BLK_0, 0x107, *this, 0, 0, 0, 0);
+    for (u32 i = 0; i < 8; i++) {
+        eObjId id;
+        switch (irand() % 3) {
+        case 0:
+        default:
+            id = OBJ_ID_OMB8;
+            break;
+        case 1:
+            id = OBJ_ID_OMB9;
+            break;
+        case 2:
+            id = OBJ_ID_OMBA;
+            break;
+        }
+        cOmWeapon *pObj = (cOmWeapon *)CreateObj(id, OBJ_ID_NONE);
+        if (pObj == 0) {
+            return;
+        }
+        pObj->Initialize();
+        *pObj->m_pPos = *m_pPos;
+        switch (i & 7) {
+        case 0:
+        default:
+            pObj->m_pPos->x += fRand1_1() * 0.5f + 0.0f;
+            pObj->m_pPos->z += fRand1_1() * 0.5f + 5.0f;
+            break;
+        case 1:
+            pObj->m_pPos->x += fRand1_1() * 0.5f + 5.0f;
+            pObj->m_pPos->z += fRand1_1() * 0.5f + 0.0f;
+            break;
+        case 2:
+            pObj->m_pPos->x += fRand1_1() * 0.5f + -5.0f;
+            pObj->m_pPos->z += fRand1_1() * 0.5f + 0.0f;
+            break;
+        case 3:
+            pObj->m_pPos->x += fRand1_1() * 0.5f + 0.0f;
+            pObj->m_pPos->z += fRand1_1() * 0.5f + -5.0f;
+            break;
+        case 4:
+            pObj->m_pPos->x += fRand1_1() * 0.5f + 3.5f;
+            pObj->m_pPos->z += fRand1_1() * 0.5f + 3.5f;
+            break;
+        case 5:
+            pObj->m_pPos->x += fRand1_1() * 0.5f + -3.5f;
+            pObj->m_pPos->z += fRand1_1() * 0.5f + 3.5f;
+            break;
+        case 6:
+            pObj->m_pPos->x += fRand1_1() * 0.5f + 3.5f;
+            pObj->m_pPos->z += fRand1_1() * 0.5f + -3.5f;
+            break;
+        case 7:
+            pObj->m_pPos->x += fRand1_1() * 0.5f + -3.5f;
+            pObj->m_pPos->z += fRand1_1() * 0.5f + -3.5f;
+            break;
+        }
+        pObj->m_pPos->y -= 6.0f;
+        pObj->m_PosOld = *pObj->m_pPos;
+        pObj->m_Rot.set(0.0f, 0.0f, 0.0f);
+        pObj->setOrbit(this);
+        field_0x710[i] = pObj;
+    }
+}
 
-INCLUDE_ASM(func_0026B9E8__5cEm00);
+void cEm00::createFollowBall() {
+    if (!isKind(OBJ_ID_EM11)) {
+        return;
+    }
+    cOmWeapon *pObj = (cOmWeapon *)CreateObj(OBJ_ID_OMB8, OBJ_ID_NONE);
+    if (pObj) {
+        pObj->Initialize();
+        *pObj->m_pPos = *m_pPos;
+        pObj->m_pPos->y -= 0.6f;
+        pObj->m_PosOld = *pObj->m_pPos;
+        pObj->m_Rot.set(0.0f, 0.0f, 0.0f);
+        pObj->setFollow(this);
+        field_0x730 = pObj;
+    }
+}
 
-INCLUDE_ASM(func_0026BAD8__5cEm00Uii);
+void cEm00::shootBalls(u32 num, int a) {
+    if (!isKind(OBJ_ID_EM11)) {
+        return;
+    }
+    u32 count = 0;
+    for (u32 i = 0; i < 8 && count < num; i++) {
+        if (field_0x710[i]) {
+            field_0x710[i]->setShot(a);
+            field_0x710[i] = 0;
+            count++;
+        }
+    }
+}
 
-INCLUDE_ASM(func_0026BB70__5cEm00);
+void cEm00::breakBalls() {
+    if (!isKind(OBJ_ID_EM11)) {
+        return;
+    }
+    for (u32 i = 0; i < 8; i++) {
+        if (field_0x710[i]) {
+            field_0x710[i]->SetBreak();
+            field_0x710[i] = 0;
+        }
+    }
+}
 
-INCLUDE_ASM(func_0026BBD0__5cEm00P9cOmWeapon);
+void cEm00::shootHoming(cOmWeapon *pWeapon) {
+    if (pWeapon == 0) {
+        return;
+    }
+    cParts *pParts = getParts(8);
+    if (pParts == 0) {
+        return;
+    }
+    cMatrix mtx;
+    cVec pos;
+    cVec speed;
+    switch (field_0x1869) {
+    case 0:
+    default:
+        pos.x = -0.4407f;
+        pos.y = 0.1209f;
+        pos.z = 0.1202f;
+        break;
+    case 1:
+        pos.x = -0.4407f;
+        pos.y = -0.1205f;
+        pos.z = 0.1209f;
+        break;
+    case 2:
+        pos.x = -0.4407f;
+        pos.y = -0.121f;
+        pos.z = -0.12f;
+        break;
+    case 3:
+        pos.x = -0.4407f;
+        pos.y = 0.1201f;
+        pos.z = -0.121f;
+        break;
+    }
+    field_0x1869--;
+    if (field_0x1869 <= 0) {
+        field_0x1869 = 0;
+    }
+    pos *= pParts->m_Mtx;
+    *pWeapon->m_pPos = pos;
+    pWeapon->m_PosOld = pos;
+    MtxInitRotY(mtx, m_Rot.y);
+    speed.x = 0.0f;
+    speed.y = 0.0f;
+    speed.z = 0.1f;
+    speed *= mtx;
+    pWeapon->setHoming(speed, this);
+}
 
-INCLUDE_ASM(func_0026BDD0__5cEm00P9cOmWeapon);
+void cEm00::shootHoming2(cOmWeapon *pWeapon) {
+    if (pWeapon == 0) {
+        return;
+    }
+    cParts *pParts = getParts(10);
+    if (pParts == 0) {
+        return;
+    }
+    cMatrix mtx;
+    cVec pos;
+    cVec speed;
+    pos = *pParts->m_pPos;
+    *pWeapon->m_pPos = pos;
+    pWeapon->m_PosOld = pos;
+    MtxInitRotY(mtx, m_Rot.y);
+    speed.x = 0.0f;
+    speed.y = 0.0f;
+    speed.z = 0.1f;
+    speed *= mtx;
+    pWeapon->setHoming2(speed, this);
+}
 
 INCLUDE_ASM(shoot__5cEm00ii);
 
@@ -3381,12 +4248,12 @@ void cEm00::func_00273748() {
                 return;
             }
             if (capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.6f * 0.6f) {
-                func_0026AF20(field_0x700, 0);
+                attachWeapon(field_0x700, 0);
             }
         } else if (m_Flag & 0x80000000) {
-            func_0026AF20(field_0x700, 1);
+            attachWeapon(field_0x700, 1);
         } else {
-            func_0026AF20(field_0x700, 0);
+            attachWeapon(field_0x700, 0);
         }
         break;
     case OBJ_ID_EM2F: {
@@ -3394,14 +4261,14 @@ void cEm00::func_00273748() {
         if (field_0x700->isBoomerang()) {
             if (!(m_Rno0 == 0 && m_Rno1 == 14)) {
                 if (capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.6f * 0.6f) {
-                    func_0026AF20(field_0x700, 2);
+                    attachWeapon(field_0x700, 2);
                 }
             }
         } else if (m_Flag & 0x80000000) {
-            func_0026AF20(field_0x700, 3);
+            attachWeapon(field_0x700, 3);
         } else {
             big = 0;
-            func_0026AF20(field_0x700, 2);
+            attachWeapon(field_0x700, 2);
         }
         cParts *pParts = field_0x700->getParts(1);
         if (pParts) {
@@ -3733,7 +4600,7 @@ void cEm00::setGuard(u8 a) {
         }
     }
     if (field_0x564 == OBJ_ID_EM79) {
-        func_0026B1E8();
+        dropWeapon();
     }
     m_Rno0 = 0;
     m_Rno1 = 105;

@@ -1,0 +1,3 @@
+image,addr,name,from
+main,0x28fe58,func_0028FE58__FP12cDataManager,ours
+main,0x28fed8,func_0028FED8__FP12cDataManagerUi,ours

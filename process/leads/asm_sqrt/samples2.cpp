@@ -176,7 +176,7 @@ extern "C" bool func_002AC6E0(f32 t, void *, f32 *ox, f32 *oy, Curve *c) {
 
 /* 5 */
 struct Thrower { u8 pad[0x80]; Mtx mat; u8 pad2[0x558]; f32 z; u8 pad3[0xC8]; cOm60 *om[1]; };
-extern "C" void func_0026A838(Thrower *t, int no) {
+extern "C" void throwBomb(Thrower *t, int no) {
     cVec v;
     cOm60 *om = t->om[no];
     if (om) {

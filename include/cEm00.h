@@ -410,17 +410,18 @@ public:
     void func_0025FA18();
     void func_0025FCF8();
     int func_0025FE30(u32 a, int b);
-    void func_00260278();
+    void createEm20(); /* GUESS: the name; OBJ_ID_EM6A lets one of three kinds out */
     void func_00260438();
-    int func_00260650();
+    int getChildNum(); /* GUESS: the name; the enemies that OBJ_ID_EM11 calls */
     void func_002606E8(eObjId id);
-    void func_00260890(int a);
+    void createEm1F(int no); /* GUESS: the name; OBJ_ID_EM1F makes another one of his kind */
     void setAttack(int damage, int part, int type, int d, s16 e); /* both blows, for moveAttack */
     void setAttack1(int damage, int part, int type, int d, s16 e);
     void setAttack2(int damage, int part, int type, int d, s16 e);
-    void func_00260A10(int a, cVec *pOut);
+    void getPartsLocalPos(int parts, cVec *pOut); /* GUESS: the name; the place of the part, seen from the enemy */
     void moveAttack(); /* switches the collisions of the blows on while the motion marks it */
     void setAreaBlow(u32 type); /* a blow around him */
+    void setCounterBlow(f32 radius);
     void setCounterBlow(); /* a blow around him after FLAG2_COUNTER_HIT */
     int ckAttackHit(); /* GUESS: the names of this one and the next ones; sets m_IsAttackHit */
     int setNextAttack(); /* 1: a new attack has begun */
@@ -438,22 +439,22 @@ public:
     void startShake();
     void moveShake();
     void moveEm51Texture();
-    void func_0026A638(int a);
-    void func_0026A838(int a);
-    void func_0026A938(int a, int b);
+    void createBomb(int hand); /* GUESS: the names of these three; field_0x6e4: 0 on the part 10, 1 on the part 16 */
+    void throwBomb(int hand);
+    void dropBomb(int hand, int now); /* now: it blows up at once */
     cOmWeapon *createWeapon(eObjId id); /* 0: it could not be made */
-    void func_0026AB20(cOmWeapon *pWeapon, eObjId id);
-    void func_0026ADF8(cOmWeapon *pWeapon, int a);
-    void func_0026AF20(cOmWeapon *pWeapon, int a);
-    void func_0026B1E8();
-    void func_0026B240(cOmWeapon *pWeapon, eObjId id, int a);
-    void func_0026B4E8();
-    void func_0026B600();
-    void func_0026B9E8();
-    void func_0026BAD8(u32 num, int a);
-    void func_0026BB70();
-    void func_0026BBD0(cOmWeapon *pWeapon);
-    void func_0026BDD0(cOmWeapon *pWeapon);
+    void setWeapon(cOmWeapon *pWeapon, eObjId id); /* GUESS: the names from here to shootHoming2; into the hand */
+    void holdWeapon(cOmWeapon *pWeapon, int other); /* on the part 10, other: 16 */
+    void attachWeapon(cOmWeapon *pWeapon, int place);
+    void dropWeapon();
+    void throwWeapon(cOmWeapon *pWeapon, eObjId id, int parts); /* from that part of his to the player */
+    void throwBoomerang();
+    void createBalls(); /* OBJ_ID_EM11: eight that circle around him, field_0x710 */
+    void createFollowBall();
+    void shootBalls(u32 num, int isAbove); /* the first num of them */
+    void breakBalls();
+    void shootHoming(cOmWeapon *pWeapon);
+    void shootHoming2(cOmWeapon *pWeapon);
     void shoot(int type, int no); /* makes the object of a shot */
     void func_0026DB00(int a, int b);
     int func_0026E258();

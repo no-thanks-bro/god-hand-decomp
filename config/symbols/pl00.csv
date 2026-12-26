@@ -1,5 +1,6 @@
 image,addr,name,from
 main,0x124ec0,setPartsCam__4pl00,ours
+main,0x129718,func_00129718__FP7cPlBaseP5cEm00i,ours
 main,0x12c0f8,addDamage__4pl00i,ours
 main,0x12c348,setVib__4pl00Ui,ours
 main,0x12c540,changePl03__4pl00i,ours
