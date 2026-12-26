@@ -7,11 +7,14 @@ main,0x2fd078,vfunc_12__7espBase,
 main,0x2fd530,vfunc_13__7espBase,
 main,0x2fd610,vfunc_14__7espBase,
 main,0x2fdd10,vfunc_15__7espBase,
+main,0x2fdda8,calcDepth__FRC7cMatrixPi,ours
+main,0x2fde60,calcDepthOffset__FRC7cMatrixRC4cVecfPiPf,ours
 main,0x2fe0d8,calcCorner__7espBasePA3_i,ours
 main,0x2fe8a0,calcCornerFlat__7espBasePA3_i,ours
 main,0x2feb80,killOf__7espBaseP4cObji,
 main,0x2fec30,vfunc_08__7espBase,
 main,0x2ff748,addOt__7espBaseiPvi,ours
+main,0x2ff8a0,addOt__7espBaseiPviii,ours
 main,0x3002b0,setAlphaReg__7espBaseP10PACKET_REG,ours
 main,0x61b7a0,g_pEspGifTag,ours
 main,0x61b7a8,g_EspCornerQ,ours

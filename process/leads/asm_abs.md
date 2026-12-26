@@ -22,4 +22,5 @@ The helper, built like `fpuSqrt` of `fpu.h`, which stands beside `sqrtf` in the 
 - The compiler keeps the order only at a loop note, a call, a branch, a label or a volatile `asm`. In `esp35::setup` two loads of members that have nothing to do with the number stay behind it: it is a border for everything, not a matter of the number's own cost.
 - Against it: `cBgm::MoveTrack` matches only with `fabsf`. So both were used, as for the square root.
 - The files in `asm/` hold 39 `abs.s` in 21 files. Not written yet: `DogRace` (2), `IK`, `cArea` (2), `cCamera` (2), `cCockRader` (3), `cIDBase` (6), `cOl21` (2), `cOm4f`, `cOmThrow` (2), `esp08`, `esp18`, `espWork`, `file_1038e0` (2).
+- Two more functions with the same `nop` too many behind the loop, both still open for other reasons: `esp08::draw` (0x2eaf70) and `esp18::Trans` (0x2f02b8); with the helper that place is right.
 - Until it is decided: `fpuAbs` of `fpu.h` is the loop, marked FAKE. If the helper comes, it takes the place of the loop, the mark goes, and the three parked functions above land.

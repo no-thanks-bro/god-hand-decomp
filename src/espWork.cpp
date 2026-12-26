@@ -83,9 +83,9 @@ INCLUDE_ASM(vfunc_14__7espBase);
 
 INCLUDE_ASM(vfunc_15__7espBase);
 
-INCLUDE_ASM(func_002FDDA8);
+INCLUDE_ASM(calcDepth__FRC7cMatrixPi);
 
-INCLUDE_ASM(func_002FDE60);
+INCLUDE_ASM(calcDepthOffset__FRC7cMatrixRC4cVecfPiPf);
 
 INCLUDE_ASM(calcCorner__7espBasePA3_i);
 
@@ -109,7 +109,7 @@ INCLUDE_ASM(draw__7espBase);
 
 INCLUDE_ASM(addOt__7espBaseiPvi);
 
-INCLUDE_ASM(func_002FF8A0);
+INCLUDE_ASM(addOt__7espBaseiPviii);
 
 INCLUDE_ASM(func_002FFA68);
 

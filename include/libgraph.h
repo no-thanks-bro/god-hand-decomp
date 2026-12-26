@@ -107,6 +107,7 @@ enum {
     ((u64)(lcm) | (u64)(mxl) << 2 | (u64)(mmag) << 5 | (u64)(mmin) << 6 | (u64)(mtba) << 9 | (u64)(l) << 19 | (u64)(k) << 32)
 #define SCE_GS_SET_CLAMP(wms, wmt, minu, maxu, minv, maxv) \
     ((u64)(wms) | (u64)(wmt) << 2 | (u64)(minu) << 4 | (u64)(maxu) << 14 | (u64)(minv) << 24 | (u64)(maxv) << 34)
+#define SCE_GS_SET_TEXA(ta0, aem, ta1) ((u64)(ta0) | (u64)(aem) << 15 | (u64)(ta1) << 32)
 #define SCE_GS_SET_FRAME(fbp, fbw, psm, fbmsk) ((u64)(fbp) | (u64)(fbw) << 16 | (u64)(psm) << 24 | (u64)(fbmsk) << 32)
 #define SCE_GS_SET_ZBUF(zbp, psm, zmsk) ((u64)(zbp) | (u64)(psm) << 24 | (u64)(zmsk) << 32)
 
@@ -128,6 +129,7 @@ enum {
     SCE_GS_TEX1_2 = 0x15,
     SCE_GS_XYOFFSET_1 = 0x18,
     SCE_GS_XYOFFSET_2 = 0x19,
+    SCE_GS_TEXA = 0x3B,
     SCE_GS_TEXFLUSH = 0x3F,
     SCE_GS_SCISSOR_1 = 0x40,
     SCE_GS_SCISSOR_2 = 0x41,

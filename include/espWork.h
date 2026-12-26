@@ -116,7 +116,9 @@ public:
         FLAG_DEPTH = 0x1000000,    /* GUESS: a strip without it lies in front of everything */
         FLAG_FLIP_T = 0x8000000,   /* the picture of a strip lies the other way round */
         FLAG_FLIP_S = 0x10000000,
-        FLAG_KEEP_ROT = 0x40000000 /* keeps its own rotation when it leaves its parent */
+        FLAG_FACE_CAMERA = 0x20000000,  /* with the two below: always faces the camera. GUESS: the names of this one and the last one */
+        FLAG_KEEP_ROT = 0x40000000,     /* keeps its own rotation when it leaves its parent */
+        FLAG_CAMERA_ROT = (int)0x80000000 /* turns with the camera */
     };
 
     enum
@@ -146,6 +148,7 @@ public:
     int calcCorner(sceVu0IVECTOR *pCorner);     /* the four corners on the screen and g_EspCornerQ; returns the depth, below 0: not to be seen. GUESS: the names of both */
     int calcCornerFlat(sceVu0IVECTOR *pCorner); /* the same without the camera: m_Pos is a place on the screen */
     void addOt(int z, void *pPacket, int unknown); /* puts a packet into the drawing list. GUESS: the name */
+    void addOt(int z, void *pPacket, int unknown, int unknown2, int unknown3); /* the same for a picture that changes what is drawn so far */
     void setAlphaReg(PACKET_REG *pReg);            /* by m_BlendId */
     int stepVanish(); /* 1: it is gone now */
     void killOf(cObj *pOwner, int ownerId);
@@ -163,6 +166,7 @@ public:
         return false;
     }
     bool isFlag(int no) { return bitTest(m_Flag, no); } /* GUESS: the name */
+    int checkFlag(int flag) { return m_Flag & flag; } /* flag: a value of eFlag. GUESS: the name */
     /* a speed in the units of the usual speed -> the one of this frame. GUESS: the name */
     void scaleSpeed(cVec &speed) {
         if ((!(m_pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED) && isFlag(FLAG_NO_SPEED_RATE)) || bitCkTop(Sys.m_Flag5e4, cSys::FLAG5E4_SLOW)) {
@@ -289,6 +293,11 @@ public:
     u8 field_0x2a1;       /* 0x2A1 ? */
     /* size 0x2B0 or more */
 };
+
+/* Is a place on the screen? The place 0, 0, 0 of a matrix, its depth goes to *pZ; 0: yes, -1: no. GUESS: the names of both */
+int calcDepth(const cMatrix &mtx, int *pZ);
+/* also: so much farther away (*pOffset) it is when it is moved by offset away from the camera; pos: the place in the world */
+int calcDepthOffset(const cMatrix &mtx, const cVec &pos, f32 offset, int *pZ, f32 *pOffset);
 
 extern int g_iObjCnt; /* 0x3C3BB8 ? */
 extern u16 *g_pEspGifTag; /* 0x61B7A0 the open GIF tag of a packet, or 0. GUESS: the names of both */

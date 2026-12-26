@@ -48,4 +48,9 @@
   1 bounce and effect, 2 effect and end, 3 end), `m_ParamF[0]`, `[1]` times 0.1f (0x2B0 `cVec`: x along the ground, y up), `m_ParamB[0]` to `[7]` (0x2C0 to 0x2C3 type and id of the effect on the ground and on a wall, 0x2D5 to 0x2D7), 0x2CC flags
   (1 lies, 2 the height of the ground 0x2D0 is known, 4 vanishes when it lies). Functions: 0x2e28f0 hit the ground at a height (`f32`), 0x2e2c50 look for the ground once, 0x2e2d40 in each frame, 0x2e2e00 also walls (reflects `m_Speed`).
 - Text on the picture is `src/moji.cpp`, curves are `src/ESLib.cpp` (both were in front of `esp01`). Signs: `.rodata` (`bad_alloc` and the names of the fonts, the matrix, the table of `esp01`), calls and subject; no proof.
-- 0x2ff8a0 is a second `addOt` with six arguments, used by `esp18`, `esp07`, `esp08`.
+- `esp07`, `esp08`, `esp18`: all but the drawing. The matrix of an effect on the screen (three arms: `checkFlag(FLAG_CAMERA_ROT) && checkFlag(FLAG_KEEP_ROT) && checkFlag(FLAG_FACE_CAMERA)`, only `FLAG_KEEP_ROT`, neither) stands
+  written out in `esp08::calcPoint`, which matches; the same text is in `esp08::draw`, `esp18::Trans`, `espBase::calcCorner` (0x2fe0d8). `checkFlag` because plain `m_Flag & a && m_Flag & b` becomes one test. The places on the
+  stack show the order of the declarations: matrices first, `pos` where it is set. A place that is given to the vector unit without a constructor is `sceVu0FVECTOR`, `mtx.h` functions take it.
+- `if (a) isOut = f(); else isOut = g(); if (isOut) return 0;` for two calls with one `bnez` behind them; four limits in one `if` with `||`, else the last one becomes `xori`.
+- 0x2ff8a0 is `addOt` with five numbers, 0x2fdda8 `calcDepth`, 0x2fde60 `calcDepthOffset` (`espWork.h`); none of the three is written yet.
+- `s_FanOrder` {0, 1, 3, 2, 0} stands in `.data` (0x3c3b80 `esp07`, 0x3c3b98 `esp18`): not `const`.
