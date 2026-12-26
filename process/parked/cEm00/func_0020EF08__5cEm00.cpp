@@ -141,9 +141,9 @@ int cEm00::func_0020EF08() {
         }
     }
     if (!isDizzy()) {
-        func_0026F120();
+        ckStun();
         if (isDizzy()) {
-            func_00270C78();
+            setDizzy();
             return 1;
         }
     }

@@ -1,5 +1,7 @@
-/* 93%. Stuck: the first `return 0` stands behind the test of func_0012C748 and the switch jumps there; ours has a register less ($s2 holds the 1 of `case 1`).
-   Next: one `return 0` less in front of the switch; the result 1 as a copy of the compared value. */
+/* 98%. Stuck: the `return 0` behind the test of func_0012C748 stands there in the game (beqzl over it) and both exits of the first switch
+   (0x20d4d4, 0x20d514) jump back to it; ours leaves by a branch to the end and has one instruction more behind 0x17C.
+   Excluded: both first tests exchanged, both joined by ||. `if (irand() % 4 == 0) { isOk = 1; } else { isOk = 0; }` gave the register of the 1.
+   Next: the places of the returns in the first switch (`default:` first, the body of 9, 10, 26 last). */
 int cEm00::func_0020D398() {
     int isOk = 0;
     int no3 = 0;
@@ -114,7 +116,11 @@ int cEm00::func_0020D398() {
         if (CoreSave.getGameLevel() < 2) {
             return 0;
         }
-        isOk = irand() % 4 == 0 ? 1 : 0;
+        if (irand() % 4 == 0) {
+            isOk = 1;
+        } else {
+            isOk = 0;
+        }
         if (m_pDamageTake->getNo46() == 45) {
             if (fRand0_1() < 0.2f) {
                 switch (field_0x17b9) {
@@ -150,7 +156,11 @@ int cEm00::func_0020D398() {
         if (CoreSave.getGameLevel() < 2) {
             return 0;
         }
-        isOk = irand() % 4 == 0 ? 1 : 0;
+        if (irand() % 4 == 0) {
+            isOk = 1;
+        } else {
+            isOk = 0;
+        }
         if (m_pDamageTake->getNo46() == 45) {
             if (fRand0_1() < 0.2f) {
                 switch (field_0x17b9) {
