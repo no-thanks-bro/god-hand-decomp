@@ -1,0 +1,10 @@
+image,addr,name,from
+main,0x2e0ad8,isTextOff__Fi,ours
+main,0x2e0ae0,isOutY__Fi,ours
+main,0x2e0b18,isOutX__Fii,ours
+main,0x2e0b78,printText__FiiiiiiUiPCcPc,ours
+main,0x2e0c80,printText__FiiiiUiPCcPc,ours
+main,0x2e0f18,drawText__FPCciiUiUi,ours
+main,0x2e12d8,getPicNo__Fc,ours
+main,0x2e1348,initMoji__Fv,ours
+main,0x2e0de8,DebugPrintf__FssiPCce,ours

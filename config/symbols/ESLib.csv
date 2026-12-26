@@ -1,3 +1,2 @@
 image,addr,name,from
-main,0x2e0de8,DebugPrintf__FssiPCce,ours
 main,0x2e1468,ESHermiteVec__FR4cVecRC4cVecT1fff,ours

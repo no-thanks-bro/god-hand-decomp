@@ -40,15 +40,24 @@ struct PACKET_REG {
     }
 } __attribute__((aligned(16)));
 
-/* The same for a packet that is written word by word. GUESS: the names */
-inline void setPacketReg(u64 *p, u64 value, u64 no) {
+/* The same for a packet that is written word by word; p goes on behind it. GUESS: the names */
+inline void putPacketReg(u64 *&p, u64 value, u64 no) {
     p[0] = value;
     p[1] = no;
+    p += 2;
 }
-inline void setPacketSt(u64 *p, f32 s, f32 t) {
+inline void putPacketSt(u64 *&p, f32 s, f32 t) {
     ((f32 *)p)[0] = s;
     ((f32 *)p)[1] = t;
     p[1] = SCE_GS_ST;
+    p += 2;
+}
+/* a GIF tag for registers with their numbers */
+inline void putGifTag(u64 *&p, u64 tag) {
+    p[0] = tag;
+    ((u32 *)p)[2] = SCE_GIF_PACKED_AD;
+    ((u32 *)p)[3] = 0;
+    p += 2;
 }
 
 /* a tag of the DMA controller; the two last words go to VIF1 */

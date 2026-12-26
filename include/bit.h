@@ -8,6 +8,7 @@
 inline bool bitTest(u32 flag, int no) { return ((s64)flag >> no) & 1; }
 inline bool flagTest(const int &flag, int no) { return ((u64)flag >> no) & 1; } /* for a flag word with a sign */
 inline bool flagTest(const u32 &flag, int no) { return ((u64)flag >> no) & 1; }
+inline bool isFlagClear(int flag, int bit) { return (flag & bit) == 0; } /* bit: its value, not its number */
 inline void bitOn(u32 &flag, int no) { flag |= 1 << no; }
 inline void bitOff(u32 &flag, int no) { flag &= ~(1 << no); }
 /* the same for flags that fill several words */

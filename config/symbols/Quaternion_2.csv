@@ -1,3 +1,4 @@
 image,addr,name,from
 main,0x15b0f0,Gp_alloc__FUi,ours
 main,0x15c928,Gp_draw_rect__FfffffUifPC7GP_INFO7eOtTypeUiUi,ours
+main,0x15db30,Gp_draw_sprite__FPA3_CfUiUiPC7GP_INFO7eOtTypeUi,ours

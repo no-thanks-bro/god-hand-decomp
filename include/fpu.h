@@ -4,6 +4,7 @@
 #define FPU_H
 
 #include "types.h"
+#include "math.h"
 
 inline f32 fpuSqrt(f32 x) {
     f32 r;
@@ -33,6 +34,14 @@ inline f32 fpuTruncate(f32 x) {
         : "f"(x)
         : "$f0", "memory");
     return r;
+}
+
+/* The size of x without its sign.
+   FAKE: a loop that runs once; without it the instruction moves behind the ones that follow */
+inline f32 fpuAbs(f32 x) {
+    do {
+        return fabsf(x);
+    } while (0);
 }
 
 #endif

@@ -3,36 +3,6 @@
 #include "capVu0.h"
 #include "include_asm.h"
 
-INCLUDE_ASM(func_002E0AD8);
-
-INCLUDE_ASM(func_002E0AE0);
-
-INCLUDE_ASM(func_002E0B18);
-
-INCLUDE_ASM(func_002E0B78);
-
-INCLUDE_ASM(func_002E0C80);
-
-INCLUDE_ASM(printf__FiiiiiiPCce);
-
-INCLUDE_ASM(printf__FiiiiPCce);
-
-INCLUDE_ASM(DebugPrintf__FssiPCce);
-
-INCLUDE_ASM(func_002E0F18);
-
-INCLUDE_ASM(func_002E12D8);
-
-INCLUDE_ASM(func_002E1348);
-
-INCLUDE_ASM(Moji_size_set__FUcUc);
-
-INCLUDE_ASM(func_002E1468);
-
-INCLUDE_ASM(ESHermite__5ESLibfffff);
-
-INCLUDE_ASM(ESCatMullRom__5ESLibfffff);
-
 esp01::~esp01() {
 }
 

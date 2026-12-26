@@ -38,10 +38,14 @@
 - `lbu 0x11D; andi 1` (bit 8 of `m_Flag`): `isFlag(FLAG_NO_SPEED_RATE)`, an inline `bool`; with the test of `FLAG2_OWN_SPEED` and of `Sys` it is `scaleSpeed(speed)` (`espWork.h`), also in 0x2fd078, 0x2fd530, 0x2fd610.
 - Strips: `espStrip::createBuffer(pParam, m_PointNum)` is slot 17, called with the class name; test of the object and of its part in one `if (!a || !b) return 0;` (`esp32::setup`). 0x2f71a0 (`esp36`) is a copy of `getOffsetTranslation` of `esp32.cpp`.
 - Whole: `esp20` (a model whose picture moves over it; `esp04` has 0x2e63c0 like `esp20::createModel`). `esp36` = `esp32` with a colour for each corner; `esp01` = the usual flat picture, all but `draw`.
-- **The picture of an effect** (`draw`, slot 16): `process/parked/esp01/draw__5esp01.cpp` (95%) is the pattern for 0x2f34b0 (`esp22`), 0x2f02b8 (`esp18`), 0x2e9d48 (`esp07`), 0x2eaf70 (`esp08`): the fade by `m_NearFade` / `m_FarFade` /
-  `m_FadeWidth`, texture, colour, packet. A packet that is written word by word goes through a `u64 *`: `setPacketReg`, `setPacketSt` (`packet.h`), `setGifTag`, `closeGifTag` (`espWork.h`), `p += 2`.
+- **The picture of an effect**: `esp22::drawOne` (0x2f34b0) matches and is the pattern for 0x2f02b8 (`esp18`), 0x2e9d48 (`esp07`), 0x2eaf70 (`esp08`); `process/parked/esp01/draw__5esp01.cpp` (99.2%) has the same head.
+  Head: fade by `m_NearFade` / `m_FarFade` / `m_FadeWidth` with two variables `start` and `end` for both tests, `m_FadeWidth` read from the member each time, `fpuAbs` (`fpu.h`).
+  Packet, two ways that must not be mixed in one function: `esp01` uses `putPacketReg(p, value, no)`, `putPacketSt`, `putGifTag` (`packet.h`, they move `p` on); `esp22` writes `p[0] = ..; p[1] = ..; p += 2;`
+  as statements, the GIF tag too (sign: the q of a corner is loaded twice for s and t). `u64 *pReg = (u64 *)Gp_alloc(n); .. PACKET_HEAD *pPacket = pReg` if the pointer is copied behind the test.
+  `isFlagClear(m_Flag, 0x80000)` (`bit.h`) for ZBUF.
 - `PACKET_REG` is aligned to 16: `sd 0xB0(base)` behind a call in place of `addiu base, 0xB0` in front of it.
 - `esp02` and `esp04` are near-copies (an effect that falls, lies or bounces, and makes another one where it lands). `esp02`, read: `m_ParamI[0]` type 0 to 2 (0x2C4), `m_ParamI[1]` 0 to 3 what happens at the hit (0x2C8: 0 bounce,
   1 bounce and effect, 2 effect and end, 3 end), `m_ParamF[0]`, `[1]` times 0.1f (0x2B0 `cVec`: x along the ground, y up), `m_ParamB[0]` to `[7]` (0x2C0 to 0x2C3 type and id of the effect on the ground and on a wall, 0x2D5 to 0x2D7), 0x2CC flags
   (1 lies, 2 the height of the ground 0x2D0 is known, 4 vanishes when it lies). Functions: 0x2e28f0 hit the ground at a height (`f32`), 0x2e2c50 look for the ground once, 0x2e2d40 in each frame, 0x2e2e00 also walls (reflects `m_Speed`).
-- `src/esp01.cpp` begins with other files: 0x2e0ae0 to 0x2e1460 text on the picture (font `/etc/moji8.tm2`, its state at 0x61b280), 0x2e1468 to 0x2e16ac `ESLib` (curves; 0x2e1468 is the one for a `cVec`). `esp01` itself begins at 0x2e16b0.
+- Text on the picture is `src/moji.cpp`, curves are `src/ESLib.cpp` (both were in front of `esp01`). Signs: `.rodata` (`bad_alloc` and the names of the fonts, the matrix, the table of `esp01`), calls and subject; no proof.
+- 0x2ff8a0 is a second `addOt` with six arguments, used by `esp18`, `esp07`, `esp08`.

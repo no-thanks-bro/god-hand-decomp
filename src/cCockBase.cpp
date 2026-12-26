@@ -1,7 +1,7 @@
 #include "cCockBase.h"
 #include "vec.h"
 
-cVec ESHermiteVec(cVec &dst, const cVec &from, const cVec &to, f32 t, f32 a, f32 b); /* GUESS: the name */
+#include "ESLib.h"
 
 void cCockBase::systemInit() {
     m_SlideStartX = 0.0f;

@@ -324,7 +324,9 @@ start,unit,name_from,start_from,opt,inline,between
 0x2da038,literals_44d3e8,guess,none,2,,
 0x2da038,setScrollFlagScrollLayer,guess,names,2,,0x2da038-0x2db978
 0x2de980,emCloth,guess,block,2,,
-0x2e0ad8,esp01,class,init,2,,
+0x2e0ad8,moji,guess,init,2,,
+0x2e1468,ESLib,class,names,2,,0x2e1420-0x2e1468
+0x2e16b0,esp01,class,names,2,,0x2e1528-0x2e16b0
 0x2e25b0,esp02,class,block,2,,
 0x2e3480,esp03,class,block,2,,
 0x2e6368,esp04,class,block,2,,

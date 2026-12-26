@@ -303,16 +303,11 @@ void TransEsp();
 void KillEventEsp();
 void EspAllKill();
 
-/* GUESS: the names of both; a tag ends the packet of the one before it */
+/* GUESS: the name; a tag ends the packet of the one before it */
 inline void closeGifTag() {
     if (g_pEspGifTag) {
         *g_pEspGifTag &= ~1;
     }
-}
-inline void setGifTag(u64 *pReg, u64 tag) {
-    pReg[0] = tag;
-    ((u32 *)pReg)[2] = SCE_GIF_PACKED_AD;
-    ((u32 *)pReg)[3] = 0;
 }
 
 /* GUESS: the name; a parameter of EST_DATA that is 0 stands for the usual value */
