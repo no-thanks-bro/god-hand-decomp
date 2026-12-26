@@ -139,6 +139,12 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - Kinds are `OBJ_ID_EM00` to `OBJ_ID_EM7F` (`objId.h`). Long `switch` lists over them: read the numbers from the jump table with a script, not by hand.
 - S38 still open: 0x271518 (the place of an effect of a blow, returned in `pOut`), 0x271810, 0x271eb0, 0x2726f8, 0x272dd8, 0x273230, `CkDevilEvent`; parked: `setGotoPlayerSide`, `checkFall`.
 
+- State numbers of `m_Rno1` while it acts stand in the enum `ACT_...` of the class; 0x9A is the function 0x247b18.
+- `getMotionFlag()` (0x276468) gives 0 or 2; all callers put it into a `u16`.
+- `field_0x740`, 744, 748 are a `cEm63 *`, `cEm66 *`, `cEm6b *`, 0x74C and 0x750 `cEm6c *` (0x276228 calls 0x27d300, 0x27e950, 0x280db8, 0x283070 of these classes). 0x6EC, 6F0, 6F4, 6F8, 6FC, 700, 704, 708, 734 are all
+  `cOmWeapon *` (0x1cf3a8). `setPos`, `setSuspend` and 0x275d68 wait for the headers of these classes; they are plain lists of calls.
+- 0x276618 and 0x2767e8 are the initialisation of two `static cVec` arrays at 0x585040 (7 places of the room, 0x242b68) and 0x5850b0 (the origin, seven users): write them with the first user.
+
 ## cEm00: functions
 address, size in bytes, what is visible
 

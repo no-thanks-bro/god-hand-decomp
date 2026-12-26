@@ -20,7 +20,6 @@ enum eObjId {
     OBJ_ID_DEVIL = 0x2A0, /* GUESS: the name; from here on the enemies are devils */
 
     /* enemies; some of the numbers have no file of their own */
-    /* enemies; 0x200 to 0x27E are made by cEm00, but for those that have a class of their own */
     OBJ_ID_EM00 = 0x200,
     OBJ_ID_EM01 = 0x201,
     OBJ_ID_EM02 = 0x202,

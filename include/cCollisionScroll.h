@@ -7,7 +7,12 @@
 #include "types.h"
 #include "vec.h"
 
-struct AK_HIT_INFO;
+/* what ChkLine has hit. GUESS: the names of the members */
+struct AK_HIT_INFO {
+    u32 field_0x00; /* 0x0 */
+    u32 m_Flag;     /* 0x4: 0x400: water */
+};
+
 class cGameObj;
 class cObj;
 

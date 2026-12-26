@@ -17,7 +17,12 @@
 #include "dbObj.h"
 #include "fpu.h"
 #include "math.h"
+#include "cCamera.h"
+#include "cCollisionSolidManage.h"
+#include "cDamageUnit.h"
 #include "turn.h"
+#include "dbObj.h"
+#include "math.h"
 #include "include_asm.h"
 
 /* ---- constructor and destructor ---- */
@@ -1743,58 +1748,299 @@ bool cEm00::isClothWind() {
 
 INCLUDE_ASM(func_002744E0__5cEm00);
 
-INCLUDE_ASM(func_00274D18__5cEm00);
+void cEm00::turnPartsToPlayer() {
+    if (isKind(OBJ_ID_EM0D)) {
+        cParts *pParts = getParts(31);
+        if (pParts) {
+            if (m_Flag2 & FLAG2_TURN_PARTS) {
+                cVec dir;
+                cVec pos;
+                pos = *Getplayer()->m_pPos;
+                pos.y += 1.7f;
+                dir = pos - *pParts->m_pPos;
+                f32 ang = capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z));
+                pParts->m_Rot.x = Adjust_theta(pParts->m_Rot.x += Turn_dest_dir(pParts->m_Rot.x, -ang, m_MotionSpeed * (PI / 32.0f)));
+            } else {
+                pParts->m_Rot.x = Adjust_theta(pParts->m_Rot.x += Turn_dest_dir(pParts->m_Rot.x, 0.0f, m_MotionSpeed * (PI / 32.0f)));
+            }
+        }
+    }
+}
 
-INCLUDE_ASM(func_00274E98__5cEm00);
+int cEm00::ckR700Area() {
+    cVec pos;
+    f32 radius;
+    if (Sys.m_RoomNo != 0x700) {
+        return 0;
+    }
+    switch (field_0x564) {
+    case OBJ_ID_EM20:
+    case OBJ_ID_EM21:
+    case OBJ_ID_EM22:
+    case OBJ_ID_EM23:
+        return 0;
+    }
+    if (!g_SceAt.isHitAt12(*m_pPos, &pos, &radius)) {
+        return 0;
+    }
+    field_0x580 = pos;
+    field_0x590.z = radius;
+    m_Rno0 = 0;
+    m_Rno1 = 0x88;
+    m_Rno2 = 0;
+    m_Rno3 = 0;
+    return 1;
+}
 
-INCLUDE_ASM(func_00274F50__5cEm00);
+INCLUDE_ASM(ckR403Pair__5cEm00);
 
-INCLUDE_ASM(func_00274FE8__5cEm00);
+INCLUDE_ASM(setNextAfterDamage__5cEm00);
 
-INCLUDE_ASM(setR302Switch__5cEm00);
+void cEm00::setR302Switch() {
+    if (isKind(OBJ_ID_EM52)) {
+        m_Rno0 = 0;
+        m_Rno1 = ACT_R302_SWITCH;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+    }
+}
 
-INCLUDE_ASM(func_002751F0__5cEm00);
+void cEm00::ckWaterSplash() {
+    if (!field_0x17c2 && !(m_PosOld.y <= m_pPos->y) && ((field_0x3ac & 4) || field_0x1710 < 0.0f)) {
+        cVec hit;
+        AK_HIT_INFO *pInfo;
+        if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
+            if (pInfo->m_Flag & 0x400) {
+                SetEffectPos((eEffDataType)0, (eEffId)0x55, 0, hit, 1.0f, -1);
+                Snd.SeCall(SE_BLK_2, 80, *m_pPos, 0, 0);
+                field_0x17c2 = 1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM(setSuspend__5cEm00b);
 
-INCLUDE_ASM(setDevilFlag__5cEm00);
+void cEm00::setDevilFlag() {
+    switch (field_0x564) {
+    case OBJ_ID_EM08:
+    case OBJ_ID_EM09:
+    case OBJ_ID_EM0B:
+    case OBJ_ID_EM0E:
+    case OBJ_ID_EM13:
+    case OBJ_ID_EM14:
+    case OBJ_ID_EM15:
+    case OBJ_ID_EM17:
+    case OBJ_ID_EM1C:
+    case OBJ_ID_EM1F:
+    case OBJ_ID_EM20:
+    case OBJ_ID_EM21:
+    case OBJ_ID_EM22:
+    case OBJ_ID_EM23:
+    case OBJ_ID_EM50:
+    case OBJ_ID_EM51:
+    case OBJ_ID_EM52:
+    case OBJ_ID_EM56:
+    case OBJ_ID_EM60:
+    case OBJ_ID_EM64:
+    case OBJ_ID_EM65:
+    case OBJ_ID_EM6A:
+    case OBJ_ID_EM70:
+    case OBJ_ID_EM71:
+    case OBJ_ID_EM72:
+    case OBJ_ID_EM73:
+    case OBJ_ID_EM74:
+    case OBJ_ID_EM75:
+    case OBJ_ID_EM76:
+    case OBJ_ID_EM78:
+    case OBJ_ID_EM79:
+    case OBJ_ID_EM7E:
+        break;
+    default:
+        m_Flag |= FLAG_DEVIL;
+        m_Flag2 |= FLAG2_DEVIL;
+        break;
+    }
+}
 
-INCLUDE_ASM(setDevilEventFlag__5cEm00);
+void cEm00::setDevilEventFlag() {
+    m_Set.m_Flag |= SET_FLAG_DEVIL_EVENT;
+}
 
-INCLUDE_ASM(ckBananaDance__5cEm00);
+int cEm00::ckBananaDance() {
+    if (m_Flag2 & FLAG2_BANANA_DANCE) {
+        return 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM(func_00275668__5cEm00);
+void cEm00::sinkOnSlope() {
+    f32 rate = 0.5f;
+    f32 max = 0.4f;
+    switch (field_0x564) {
+    case OBJ_ID_EM05:
+    case OBJ_ID_EM06:
+    case OBJ_ID_EM07:
+    case OBJ_ID_EM08:
+    case OBJ_ID_EM09:
+    case OBJ_ID_EM1F:
+    case OBJ_ID_EM24:
+    case OBJ_ID_EM41:
+        rate = 0.7f;
+        max = 0.06f;
+        break;
+    case OBJ_ID_EM0F:
+    case OBJ_ID_EM10:
+    case OBJ_ID_EM23:
+    case OBJ_ID_EM26:
+    case OBJ_ID_EM60:
+    case OBJ_ID_EM64:
+    case OBJ_ID_EM65:
+    case OBJ_ID_EM6A:
+    case OBJ_ID_EM70:
+    case OBJ_ID_EM71:
+    case OBJ_ID_EM72:
+    case OBJ_ID_EM73:
+    case OBJ_ID_EM74:
+        return;
+    }
+    cParts *pRoot = getParts(0);
+    if (pRoot) {
+        rate *= m_Scale.y;
+        max *= m_Scale.y;
+        field_0x480 = field_0x480.normalize();
+        f32 sink;
+        if (field_0x480.y == 0.0f || m_Hp <= 0) {
+            sink = 0.0f;
+        } else {
+            sink = (1.0f - field_0x480.y) * rate;
+            if (sink > max) {
+                sink = max;
+            }
+            if (field_0x3ac & 0x42C) {
+                sink = 0.0f;
+            }
+            if (m_Rno0 == 2) {
+                sink = 0.0f;
+            }
+        }
+        f32 old = 1.0f - m_MotionSpeed * 0.15f;
+        m_SlopeSink = m_SlopeSink * old + sink * (1.0f - old);
+        if (m_SlopeSink < 0.0f) {
+            m_SlopeSink = 0.0f;
+        }
+        pRoot->m_pLocalPos->y -= m_SlopeSink;
+    }
+}
 
-INCLUDE_ASM(func_00275888__5cEm00f);
+INCLUDE_ASM(ckFrontWall__5cEm00f);
 
 INCLUDE_ASM(getLockOnPos__5cEm00);
 
 INCLUDE_ASM(func_00275D68__5cEm00);
 
-INCLUDE_ASM(func_00275DA8__5cEm00);
+void cEm00::setEm65Collision() {
+    if (isKind(OBJ_ID_EM65)) {
+        if (g_DmgManage.ReleaseDamageTake(m_pDamageTake)) {
+            m_pDamageTake = 0;
+            for (u32 i = 0; i < 5; i++) {
+                m_DamageTakeColl[i] = -1;
+            }
+        }
+        g_CollSolidManage.ReleaseUnit(this);
+        g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIXED, 0.2f);
+        g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 1.8f);
+        g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, -0.8f), 1.0f);
+        g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, -1.4f), 1.0f);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(2)->m_Mtx, cVec(0.0f, -0.3f, 0.0f), m_Scale.z * 0.7f);
+        m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(19)->m_Mtx, cVec(0.0f, -0.3f, 0.4f), m_Scale.z * 0.8f);
+        m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(32)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.7f);
+        m_DamageTakeColl[3] = -1;
+        m_DamageTakeColl[4] = -1;
+    }
+}
 
-INCLUDE_ASM(func_00276090);
+void cEm00::setLockOff(bool on) {
+    if (on) {
+        m_Flag2 |= FLAG2_LOCK_OFF;
+    } else {
+        m_Flag2 &= ~FLAG2_LOCK_OFF;
+    }
+}
 
 INCLUDE_ASM(offSunglass__5cEm00b);
 
-INCLUDE_ASM(setR608EventEnd__5cEm00);
+void cEm00::setR608EventEnd() {
+    m_Rno0 = 0;
+    m_Rno1 = ACT_R608_EVENT_END;
+    m_Rno2 = 4;
+    m_Rno3 = 0;
+}
 
-INCLUDE_ASM(setEm65Separate__5cEm00);
+void cEm00::setEm65Separate() {
+    m_MutekiTime = 3.0f;
+    m_Rno0 = 0;
+    m_Rno1 = ACT_EM65_SEPARATE;
+    m_Rno2 = 0;
+    m_Rno3 = 0;
+}
 
-INCLUDE_ASM(setNeckMoveOff__5cEm00);
+void cEm00::setNeckMoveOff() {
+    m_Flag2 |= FLAG2_NECK_OFF;
+}
 
-INCLUDE_ASM(setNeckMoveOn__5cEm00);
+void cEm00::setNeckMoveOn() {
+    m_Flag2 &= ~FLAG2_NECK_OFF;
+}
 
 INCLUDE_ASM(setPos__5cEm00RC4cVec);
 
-INCLUDE_ASM(func_00276468__5cEm00);
+int cEm00::getMotionFlag() {
+    if (field_0x17c3) {
+        return 2;
+    }
+    return 0;
+}
 
-INCLUDE_ASM(func_00276478__5cEm00);
+void cEm00::fadeEm6a() {
+    if (isKind(OBJ_ID_EM6A)) {
+        if (!bitCkTop(Sys.m_Flag5e4, 2) && !bitCkTop(Sys.m_Flag5e4, 1) && !bitCkTop(Sys.m_Flag5e4, 25)) {
+            if (CamWork() == 0) {
+                return;
+            }
+            cVec pos;
+            pos = CamWork()->m_Pos;
+            int isNear = 0;
+            cParts *pParts = getParts(16);
+            if (pParts) {
+                if (capVu0MagnitudeSqXZ(*pParts->m_pPos, pos) < 8.0f * 8.0f) {
+                    isNear = 1;
+                }
+            }
+            if (m_Flag & 0x1000000) {
+                pParts = getParts(9);
+                if (pParts) {
+                    if (capVu0MagnitudeSqXZ(*pParts->m_pPos, pos) < 6.0f * 6.0f) {
+                        isNear = 1;
+                    }
+                }
+            }
+            if (isNear) {
+                m_Color.w = 0.3f;
+                m_ModelFlag |= MODEL_FADE;
+                return;
+            }
+        }
+        m_Color.w = 1.0f;
+        m_ModelFlag &= ~MODEL_FADE;
+    }
+}
 
 INCLUDE_ASM(func_00276618);
 
 INCLUDE_ASM(__tf5cEm00);
 
-INCLUDE_ASM(func_002767E0);
+INCLUDE_ASM(getDamageTake__5cEm00);
 
 INCLUDE_ASM(func_002767E8);

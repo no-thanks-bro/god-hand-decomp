@@ -45,6 +45,7 @@ public:
     enum {
         FLAG_DIZZY_EFFECT = 0x80,      /* the effect of m_DizzyTime is there */
         FLAG_DARK_EFFECT = 0x100,      /* the effect of moveDarkEffect is there */
+        FLAG_DEVIL = 0x200, /* GUESS: the name; setDevilFlag sets it together with FLAG2_DEVIL */
         FLAG_LOOK_PLAYER = 0x400,      /* turns its head to the player */
         FLAG_NOSE_DISP = 0x400000,     /* the other nose is drawn */
         FLAG_START_ACTION = 0x20000000 /* StartAction was called; a new place to sit takes it away */
@@ -56,7 +57,23 @@ public:
         FLAG2_CLOTH_WIND = 0x20, /* isClothWind */
         FLAG2_GOTO_PL_SIDE = 0x800, /* setGotoPlayerSide */
         FLAG2_NO_LOST = 0x1000,  /* setNoLost */
+        FLAG2_TURN_PARTS = 0x20000,     /* turnPartsToPlayer: the part follows the player */
+        FLAG2_LOCK_OFF = 0x200000,      /* setLockOff */
+        FLAG2_DEVIL = 0x1000000,        /* setDevilFlag */
+        FLAG2_BANANA_DANCE = 0x2000000, /* ckBananaDance */
+        FLAG2_SUNGLASS_OFF = 0x4000000, /* offSunglass */
         FLAG2_NECK_OFF = 0x80000000 /* setNeckMoveOff */
+    };
+    /* m_Set.m_Flag */
+    enum {
+        SET_FLAG_DEVIL_EVENT = 0x800000 /* setDevilEventFlag */
+    };
+    /* m_Rno1 while it acts (m_Rno0 0) */
+    enum {
+        ACT_R608_EVENT_END = 0x68, /* setR608EventEnd */
+        ACT_SUNGLASS = 0x8D,       /* offSunglass */
+        ACT_R302_SWITCH = 0x8F,    /* setR302Switch */
+        ACT_EM65_SEPARATE = 0x9A   /* setEm65Separate */
     };
     /* its effects: the numbers for SetEffect and KillEffect */
     enum {
@@ -448,17 +465,17 @@ public:
     int checkFall(); /* 1: it fell down (SCE_AT_FALL, rooms r200 and r204); field_0x6c0 is the place where it comes back */
     void func_00274238(u8 a); /* begins state 105; field_0x173c is set by the kind and the level of the game */
     void func_002744E0();
-    void func_00274D18();
-    int func_00274E98();
-    int func_00274F50();
-    void func_00274FE8();
-    void func_002751F0();
-    void func_00275668();
-    int func_00275888(f32 a);
+    void turnPartsToPlayer(); /* GUESS: the name; the part 31 of the kind OBJ_ID_EM0D */
+    int ckR700Area(); /* GUESS: the name; 1: he stands in an area of the kind 12 in the room r700 and goes to its middle */
+    int ckR403Pair(); /* GUESS: the name; 1: both others in the room r403 are alive, he begins the state 0x7A */
+    void setNextAfterDamage(); /* GUESS: the name; the state that follows a blow */
+    void ckWaterSplash(); /* he falls through the surface of the water */
+    void sinkOnSlope(); /* the model goes down a little on a slope */
+    int ckFrontWall(f32 length); /* 1: a wall stands in front of him within the length */
     int func_00275D68();
-    void func_00275DA8();
-    int func_00276468();
-    void func_00276478();
+    void setEm65Collision(); /* after setEm65Separate */
+    int getMotionFlag(); /* GUESS: the name; for the start of a motion */
+    void fadeEm6a(); /* transparent while parts of him are near the camera */
 
     cDamageGive *field_0x670;     /* 0x670 */
     int field_0x674;              /* 0x674 */
@@ -471,7 +488,7 @@ public:
     cDamageGive *field_0x690;     /* 0x690 */
     int field_0x694;              /* 0x694 */
     cDamageTake *m_pDamageTake;   /* 0x698 */
-    int field_0x69c[5];           /* 0x69C */
+    int m_DamageTakeColl[5];      /* 0x69C the collisions of m_pDamageTake, -1: none */
     u8 field_0x6b0[0x4];          /* 0x6B0 */
     cGameObj *field_0x6b4;        /* 0x6B4 */
     u8 field_0x6b8[0x8];          /* 0x6B8 */
@@ -512,7 +529,7 @@ public:
     cVec field_0x1660;            /* 0x1660 */
     f32 field_0x1670;             /* 0x1670 */
     u8 field_0x1674[0xC];         /* 0x1674 */
-    cVec field_0x1680;            /* 0x1680 */
+    cVec m_LockOnPos;             /* 0x1680 */
     cVec field_0x1690;            /* 0x1690 */
     cVec field_0x16a0;            /* 0x16A0 */
     cVec field_0x16b0;            /* 0x16B0 */
@@ -555,7 +572,7 @@ public:
     f32 field_0x174c;             /* 0x174C */
     f32 field_0x1750;             /* 0x1750 */
     f32 field_0x1754;             /* 0x1754 */
-    f32 field_0x1758;             /* 0x1758 */
+    f32 m_SlopeSink;              /* 0x1758 sinkOnSlope */
     f32 field_0x175c;             /* 0x175C */
     f32 field_0x1760;             /* 0x1760 */
     f32 field_0x1764;             /* 0x1764 */
