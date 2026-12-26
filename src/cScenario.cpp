@@ -40,7 +40,6 @@ extern "C" void func_002C0038(cSaveManager *);
 extern "C" void func_002C02E8(cSaveManager *);
 extern "C" void func_002C14F8(cSceAtManager *);
 extern "C" void func_002C1540(cSceAtManager *);
-extern "C" void func_002CA6B0(cSnd *);
 extern "C" void func_002D9BD0(cWorldTime *);
 extern "C" void func_002D9BD8(cWorldTime *);
 extern "C" void func_002FA470(bool); /* stops the effects or lets them go on */
@@ -465,7 +464,7 @@ static void skipTask() {
         bitOnTop(&Sys.m_Flag5ec, Sce()->m_SkipFlagNo);
     }
     Message->deleteAll();
-    func_002CA6B0(&Snd);
+    Snd.SeFadeOutScene();
     func_00306140();
     if (Sce()->m_pSkipFunc) {
         Sce()->taskExec(Sce()->m_pSkipFunc, Sce()->m_pSkipArg, Sce()->m_SkipTaskNo);

@@ -3,3 +3,4 @@ main,0x2d0578,GetBgmLevel__4cSndi,ours
 main,0x2d0598,GetBgmTrack__4cSndi,ours
 main,0x2d05b8,GetBgmTrackVol__4cSndi,ours
 main,0x2d0770,GetBgmAttr__4cSnd,ours
+main,0x2d2db0,GetBgm__4cSndi,ours

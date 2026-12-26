@@ -111,7 +111,7 @@ INCLUDE_ASM(SetBgmLevel__4cSndi9eBgmReqNoif);
 
 INCLUDE_ASM(GetBgmData__4cSndi);
 
-INCLUDE_ASM(func_002D2DB0);
+INCLUDE_ASM(GetBgm__4cSndi);
 
 INCLUDE_ASM(func_002D2DC8);
 

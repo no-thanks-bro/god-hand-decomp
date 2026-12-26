@@ -42,7 +42,6 @@
 /* the module that plays the scenes */
 #define EVENT_REL "dll/Release/Event.rel"
 
-extern "C" void func_002CBC58(cSnd *, s16, s16);
 extern "C" void func_002D1E18(cSnd *, eBgmPt, eBgmReqNo);
 
 cEvent Event;
@@ -237,7 +236,7 @@ int cEvent::moveLoad() {
     switch (m_Step) {
     case 0:
         for (s16 i = 0; i < 0x34; i++) {
-            func_002CBC58(&Snd, i, 0);
+            Snd.SeFadeOutBlk(i, 0);
         }
         startLoadRel();
         if (!m_pBgmInitFunc) {

@@ -42,6 +42,20 @@ enum eBgmReqNo {
 class cBgm;
 class cBgmData;
 class cSeData;
+class cSe;
+class cSescr;
+struct BGM_HEAD;
+
+/* what a room says about its sounds (SEH). GUESS: the name */
+struct SE_HEAD {
+    char m_Name[4]; /* 0x00 */
+    f32 m_Version;  /* 0x04 */
+    u8 m_AreaNum;   /* 0x08 */
+    s8 m_AreaOut;   /* 0x09: what counts outside of all areas */
+    u8 field_0x0a[2]; /* 0x0A */
+    int m_MemSize;  /* 0x0C */
+    int m_EfxNo;    /* 0x10: cSnd::SetEfx */
+};
 
 /* GUESS: the names of both */
 struct BGM_LEVEL {
@@ -59,6 +73,87 @@ struct BGM_TRACK {
 
 class cSnd {
 public:
+    enum {
+        VOL_NUM = 5, /* volumes that go to their value in steps */
+        SE_MAX = 64,
+        SE_DATA_MAX = 52,
+        SE_DATA_FREE = 20, /* from here on for data that is already in memory */
+        BGM_MAX = 16,
+        BGM_DATA_MAX = 2,
+        STOP_MAX = 8,
+        LOG_MAX = 16
+    };
+    /* m_SuspendFlag. GUESS: the names */
+    enum {
+        SUSPEND_SE = 0x4000000,
+        SUSPEND_FADE_OUT = 0x800000,
+        SUSPEND_START = 0x400000,
+        SUSPEND_DIE = 0x100000
+    };
+    /* SearchSe */
+    enum {
+        SEARCH_WAIT,
+        SEARCH_PLAY,
+        SEARCH_OLDEST
+    };
+
+    /* one of the last sounds that were called for. GUESS: the names */
+    struct SE_LOG {
+        SE_LOG() { Clear(); }
+        void Clear();
+
+        s16 m_Blk;    /* 0x0 */
+        s16 m_No;     /* 0x2 */
+        cObj *m_pObj; /* 0x4 */
+    };
+
+    /* GUESS: the names of the functions of this first part */
+    cSnd();
+    void Init();
+    void LoadModule();
+    void InitDriver();
+    void InitWork();
+    void End();
+    void InitData();
+    void InitAdx();
+    void SetEfx(int no); /* a line of SndEfxTbl */
+    void MoveDriver();
+    void Move();
+    void MoveData();
+    void MoveSe();
+    void SeFadeOutScene();
+    void LoadCommon();
+    void InitRoom();
+    void StartRoom();
+    void FadeOutRoom();
+    int IsRoomSilent(); /* 1: all sounds of the room have ended */
+    void EndRoom();
+    int CheckSeArea(f32 *pos);
+    void MoveVol();
+    void ClearRoomData();
+    void SetSescr(u32 *data);
+    void MoveSescr();
+    int IsSescrStop();
+    void MoveListener();
+    void EmDataRelease();
+    int GetSeId(int id);     /* enemies of one kind share their sounds */
+    int GetEmDataNo(int id); /* -1: not there */
+    int GetFreeEmDataNo();
+    int SeFileLoad(int no, char *name);
+    int SeFileLoad(int no, int id);
+    void SeFadeOutBlk(s16 blk, s16 time);
+    int CheckSeLog(s16 blk, s16 no, cObj *pObj, s16 min, s16 max, int num);
+    void AddSeLog(s16 blk, s16 no, cObj *pObj);
+    void SeReleaseObj(cObj *pObj);
+    void SeStopBlk(int blk, int keep);
+    cSe *GetFreeSe();
+    cSe *SearchSe(eSndId id);
+    cSe *SearchSe(cSe *except, s16 blk, s16 no, int how, int time);
+    int GetFreeDataNo();
+    int SearchDataNo(u32 *data);
+    cSe *GetSe(int no);
+    cBgm *GetBgm(int no);
+
     void DieDemoStart();
     int EmSeCheck(eObjId id);
     /* 0: no sound */
@@ -108,21 +203,50 @@ public:
     f32 m_OutVol[3];       /* 0x000 GUESS: for the kinds of long sounds, 0 to 127 */
     f32 m_OutVol2[3];      /* 0x00C GUESS: a second factor */
     cBgm *m_pBgmTop;       /* 0x018 */
-    u8 field_0x01c[0x34];  /* 0x01C */
+    cSe *m_pSeTop;         /* 0x01C */
+    SE_HEAD *m_pSeHead;    /* 0x020 */
+    u32 *m_pBgmHead;       /* 0x024 */
+    u32 *m_pSescrData;     /* 0x028 */
+    cSescr *m_pSescrTop;   /* 0x02C */
+    int field_0x030;       /* 0x030 */
+    cSe *m_pSe;            /* 0x034 */
+    cBgm *m_pBgm;          /* 0x038 */
+    cSeData *m_pSeData;    /* 0x03C */
+    cBgmData *m_pBgmData;  /* 0x040 */
+    int field_0x044;       /* 0x044 */
+    u8 field_0x048[0x8];   /* 0x048 */
     u32 m_BgmAttr;         /* 0x050 */
-    u8 field_0x054[0x18];  /* 0x054 */
+    u8 field_0x054[0x4];   /* 0x054 */
+    u32 field_0x058;       /* 0x058 */
+    u32 field_0x05c;       /* 0x05C */
+    f32 m_Vol[3];          /* 0x060 GUESS: with the three members behind it one row of five */
     f32 m_BgmVol;          /* 0x06C */
-    u8 field_0x070[0x3C];  /* 0x070 */
-    u32 field_0x0ac;       /* 0x0AC */
-    u32 field_0x0b0;       /* 0x0B0 */
-    u8 field_0x0b4[0x64];  /* 0x0B4 */
+    f32 field_0x070;       /* 0x070 */
+    f32 m_VolEnd[VOL_NUM]; /* 0x074 */
+    f32 m_VolAdd[VOL_NUM]; /* 0x088 */
+    f32 field_0x09c;       /* 0x09C */
+    f32 field_0x0a0;       /* 0x0A0 */
+    int field_0x0a4;       /* 0x0A4 */
+    int field_0x0a8;       /* 0x0A8 */
+    u32 m_SuspendFlag;     /* 0x0AC SUSPEND_... */
+    u32 m_SuspendFlag2;    /* 0x0B0 GUESS: the same for the next frame */
+    u8 field_0x0b4[0xC];   /* 0x0B4 */
+    f32 m_ListenerPos[4];  /* 0x0C0 */
+    f32 m_ListenerMtx[4][4]; /* 0x0D0 */
+    int m_ListenerKind;    /* 0x110 */
+    int field_0x114;       /* 0x114 */
     int m_LevelBlk;        /* 0x118: SetBgmLevel, for this piece of music */
     int m_LevelNo;         /* 0x11C */
     int m_Level;           /* 0x120 */
     f32 m_LevelTime;       /* 0x124 */
-    u8 field_0x128[0x14];  /* 0x128 */
+    int field_0x128;       /* 0x128 */
+    s16 field_0x12c;       /* 0x12C */
+    int m_EfxNo;           /* 0x130 */
+    u8 field_0x134[0x8];   /* 0x134 */
     int m_BgmState;        /* 0x13C eBgmState */
-    u8 field_0x140[0xA4];  /* 0x140 */
+    int m_StopId[STOP_MAX]; /* 0x140 SeStop: faded out once more in the next frame */
+    SE_LOG m_SeLog[LOG_MAX]; /* 0x160 */
+    int m_SeLogNo;         /* 0x1E0 the last one */
 };
 
 extern cSnd Snd;

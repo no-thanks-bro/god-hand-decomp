@@ -8,12 +8,17 @@ struct SDE_LONG_HED;
 
 class cBgmData {
 public:
-    /* m_State. GUESS: the name; the values before it are not known */
+    /* GUESS: the names of the functions, but GetHeadPtr. m_State. GUESS: the name; the values before it are not known */
     enum {
         STATE_READY = 0xF
     };
 
+    cBgmData();
     int IsReady();
+    int IsFree();
+    void Release();
+    void Move();
+    int Load(int no, int b); /* GUESS */
     SDE_LONG_HED *GetHeadPtr(); /* 0: not there yet */
 
     int field_0x00;        /* 0x00 */

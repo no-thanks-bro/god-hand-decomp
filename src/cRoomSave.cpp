@@ -331,8 +331,8 @@ void cSaveLoad::moveEnd() {
         if (m_IsLoaded == 1) {
             bitOn(Sys.m_Flag584, 6);
             Snd.BgmEventFade(BGM_REQ_0, 10.0f, 0.0f, -1.0f);
-            bitOn(Snd.field_0x0b0, 21);
-            bitOn(Snd.field_0x0ac, 21);
+            bitOn(Snd.m_SuspendFlag2, 21);
+            bitOn(Snd.m_SuspendFlag, 21);
             bitOff(Sys.m_Flag5e4, 14);
             if (Sys.m_NextRoomNo == 0x100) {
                 SaveManager()->restartGame();
