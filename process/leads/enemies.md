@@ -680,8 +680,8 @@ address, size in bytes, what is visible
   `if ((wall = f()) == 0 || wall >= 3)` where the local first folds the two tests; `f32 z = v.z;` in front of `capVu0Atan2(v.x, z)`; a pointer in an `if` of its own (`if (m_pDamageTake) { cGameObj *pHit = ..; if (pHit)`).
 - Fast tries: a file in `scratch/` with the head of `cEm00.cpp` and only the functions at work, `try.py scratch/x.cpp --image main -f ..`: 8 seconds, the whole file takes more than two minutes.
 - 0x25fe30, 0x260438, 0x2606e8 (each makes another enemy; the pattern is `createEm20`, `createEm1F`) and 0x268068 are read, not written.
-- **Small functions from 0x26e258**: written but `setGotoAwayDanger`, `ckSeePlayer`, `moveSwing` (`process/parked/cEm00/`, 81 to 98%), 0x2705d8, 0x2744e0 (the drafts of `em_draft.py` / `em_post.py` for both are near: plain lists of cases), 0x26db00.
+- **Small functions from 0x26e258**: written but `setGotoAwayDanger`, `ckSeePlayer` (`process/parked/cEm00/`, 98 and 90%), 0x2705d8, 0x2744e0 (the drafts of `em_draft.py` / `em_post.py` for both are near: plain lists of cases), 0x26db00.
   What decided: `y = absF(y); if (y > x)` for `mov.s b,a; neg.s b,a`; `if (m_Flag & 2) return true; return false;` for `andi; sltu` of a low bit; two early `return 0;` and `return 1;` last for `ckDown`;
-  a number by level is stored in the member in each arm (`m_AngerTime = 150; break;`) when equal arms stay apart; `ang *= 0.5f;` as a statement of its own.
+  a number by level is stored in the member in each arm (`m_AngerTime = 150; break;`) when equal arms stay apart; `ang *= 0.5f;`, `rate -= 0.5f;` as statements of their own.
 - Three functions 0x2dc260, 0x2dc390, 0x2dc5e0 show buttons of the player for an enemy behind him, in front of him; 0x2db6d0 gives the height of the ground below a place. They still need names in their file.
 - The states 0x24f050 to 0x256898 are not begun by hand; of their drafts 0x2557f8, 0x255eb0 and 0x253de8 have the fewest open lines.

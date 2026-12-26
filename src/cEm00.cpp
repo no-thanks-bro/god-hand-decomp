@@ -14245,7 +14245,139 @@ int cEm00::isDeadHit() {
 
 INCLUDE_ASM(ckSeePlayer__5cEm00);
 
-INCLUDE_ASM(moveSwing__5cEm00);
+/* The parts that hang between two others swing: by the angle between those, and by the way they made */
+void cEm00::moveSwing() {
+    f32 length[2];
+    f32 swing;
+    f32 pull;
+
+    switch (field_0x564) {
+    case OBJ_ID_EM50:
+    case OBJ_ID_EM51:
+        {
+            swing = pull = 0.0f;
+            cParts *pFrom = getParts(8);
+            cParts *pTo = getParts(10);
+            if (pFrom && pTo) {
+                cVec dir;
+
+                dir = pTo->getWorldTranslation() - pFrom->getWorldTranslation();
+                swing = capVu0Sin(-capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z))) * 0.03f;
+                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), field_0x18a0[0][0]);
+                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), field_0x18a0[0][1]);
+                cVec move;
+                dir = field_0x18a0[0][0] - field_0x18a0[0][1];
+                move = pTo->getWorldTranslation() - field_0x18a0[0][0];
+                f32 rate = dir.dot(move);
+                rate -= 0.5f;
+                rate *= 2.0f;
+                if (rate > 1.0f) {
+                    rate = 1.0f;
+                }
+                if (rate < -1.0f) {
+                    rate = -1.0f;
+                }
+                pull = -rate * (length[0] * 0.1f);
+                field_0x18a0[0][0] = pTo->getWorldTranslation();
+                field_0x18a0[0][1] = pFrom->getWorldTranslation();
+            }
+            swingPart(0, swing, pull);
+            swingPart(1, swing, pull);
+            swingPart(2, swing, pull);
+        }
+        {
+            swing = pull = 0.0f;
+            cParts *pFrom = getParts(14);
+            cParts *pTo = getParts(16);
+            if (pFrom && pTo) {
+                cVec dir;
+
+                dir = pTo->getWorldTranslation() - pFrom->getWorldTranslation();
+                swing = capVu0Sin(-capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z))) * 0.03f;
+                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), field_0x18a0[1][0]);
+                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), field_0x18a0[1][1]);
+                cVec move;
+                dir = field_0x18a0[1][0] - field_0x18a0[1][1];
+                move = pTo->getWorldTranslation() - field_0x18a0[1][0];
+                f32 rate = dir.dot(move);
+                rate -= 0.5f;
+                rate *= 2.0f;
+                if (rate > 1.0f) {
+                    rate = 1.0f;
+                }
+                if (rate < -1.0f) {
+                    rate = -1.0f;
+                }
+                pull = -rate * (length[0] * 0.1f);
+                field_0x18a0[1][0] = pTo->getWorldTranslation();
+                field_0x18a0[1][1] = pFrom->getWorldTranslation();
+            }
+            swingPart(3, swing, pull);
+            swingPart(4, swing, pull);
+            swingPart(5, swing, pull);
+        }
+        {
+            swing = pull = 0.0f;
+            cParts *pFrom = getParts(7);
+            cParts *pTo = getParts(8);
+            if (pFrom && pTo) {
+                cVec dir;
+
+                dir = pTo->getWorldTranslation() - pFrom->getWorldTranslation();
+                swing = capVu0Sin(-capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z))) * 0.03f;
+                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), field_0x18a0[2][0]);
+                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), field_0x18a0[2][1]);
+                cVec move;
+                dir = field_0x18a0[2][0] - field_0x18a0[2][1];
+                move = pTo->getWorldTranslation() - field_0x18a0[2][0];
+                f32 rate = dir.dot(move);
+                rate -= 0.5f;
+                rate *= 2.0f;
+                if (rate > 1.0f) {
+                    rate = 1.0f;
+                }
+                if (rate < -1.0f) {
+                    rate = -1.0f;
+                }
+                pull = -rate * (length[0] * 0.1f);
+                field_0x18a0[2][0] = pTo->getWorldTranslation();
+                field_0x18a0[2][1] = pFrom->getWorldTranslation();
+            }
+            swingPart(6, swing, pull);
+        }
+        {
+            swing = pull = 0.0f;
+            cParts *pFrom = getParts(13);
+            cParts *pTo = getParts(14);
+            if (pFrom && pTo) {
+                cVec dir;
+
+                dir = pTo->getWorldTranslation() - pFrom->getWorldTranslation();
+                swing = capVu0Sin(-capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z))) * 0.03f;
+                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), field_0x18a0[3][0]);
+                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), field_0x18a0[3][1]);
+                cVec move;
+                dir = field_0x18a0[3][0] - field_0x18a0[3][1];
+                move = pTo->getWorldTranslation() - field_0x18a0[3][0];
+                f32 rate = dir.dot(move);
+                rate -= 0.5f;
+                rate *= 2.0f;
+                if (rate > 1.0f) {
+                    rate = 1.0f;
+                }
+                if (rate < -1.0f) {
+                    rate = -1.0f;
+                }
+                pull = -rate * (length[0] * 0.1f);
+                field_0x18a0[3][0] = pTo->getWorldTranslation();
+                field_0x18a0[3][1] = pFrom->getWorldTranslation();
+            }
+            swingPart(7, swing, pull);
+        }
+        field_0x1940 = 0.0f;
+        break;
+    }
+}
 
 static int SwingPartsNo[8] = { 30, 31, 32, 33, 34, 35, 40, 41 };
 static f32 SwingRatePlus[8] = { -0.5f, -0.75f, -1.0f, 0.5f, 0.75f, 1.0f, -0.5f, 0.5f };
