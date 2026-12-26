@@ -1,0 +1,9 @@
+image,addr,name,from
+main,0x278110,setup__5cEm32PC11SET_EM_DATAP7cEmBase,ours
+main,0x278570,checkDamage__5cEm32,ours
+main,0x2785e0,R0_move__5cEm32,ours
+main,0x279670,R0_damage__5cEm32,ours
+main,0x279678,R0_die__5cEm32,ours
+main,0x279930,vfunc_20__5cEm32,ours
+main,0x279938,initModel__5cEm32,ours
+main,0x279b20,calcParentPos__5cEm32,ours

@@ -3,6 +3,7 @@
 
     tools/dk.sh python3 process/tools/em_draft.py 0x229268 0x226450 ...      one file scratch/d/229268.c for each
     tools/dk.sh python3 process/tools/em_draft.py --class pl00 0x111750 ...    the same for the player
+    tools/dk.sh python3 process/tools/em_draft.py --class cEm32 0x278390 ...   a small enemy: names from its header and config/symbols/cEm32.csv
 
 About half of the states with less than 1,300 bytes match with it at once. What is left by hand stands where a line has `temp_`, `var_`,
 `block_`, `unk` or M2C_ERROR (a vector operation): grep for these with two lines around, do not read the whole draft.
@@ -13,7 +14,7 @@ CLS='cEm00'
 if sys.argv[1:2]==['--class']:
     CLS=sys.argv[2]; del sys.argv[1:3]
 PL=CLS=='pl00'
-hdrs=['cModel','cObj','cObjBase','cGameObj']+(['pl00'] if PL else ['cEmBase','cEm00'])
+hdrs=['cModel','cObj','cObjBase','cGameObj']+(['pl00'] if PL else ['cEmBase',CLS])
 RNO='setRno(this, ' if PL else 'setRno('
 off={}
 for h in hdrs:
@@ -44,7 +45,8 @@ def conv(t):
     t=re.sub(r'\b(?:cGameObj|cObjBase|cObj|cEmBase|cModel)::(\w+)\(arg0(?:, )?',r'\1(',t)
     t=re.sub(r'\bfunc_('+(r'001[012]\w{4}' if PL else r'002[0-7]\w{4}')+r')\(arg0(?:, )?',r'func_\1(',t)
     t=t.replace('func_00276468(','getMotionFlag(')
-    for l in open('config/symbols/%s.csv'%CLS):
+    table='config/symbols/%s.csv'%CLS
+    for l in open(table) if os.path.exists(table) else ():
         q=l.split(',')
         if len(q)>2 and '__%d%s'%(len(CLS),CLS) in q[2] and not q[2].startswith('func_'):
             t=re.sub('func_00'+q[1][2:].upper()+r'\(','%s('%q[2].split('__')[0],t)

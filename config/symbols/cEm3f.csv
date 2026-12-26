@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x279f60,vfunc_20__5cEm3f,ours
+main,0x279f68,initModel__5cEm3f,ours
+main,0x279ff0,calcParentPos__5cEm3f,ours
+main,0x27a128,getParent__5cEm3f,ours

@@ -4,7 +4,12 @@
 #include "cCollisionSolidManage.h"
 #include "cDamageUnit.h"
 #include "cEm00.h"
+#include "cCoreSave.h"
+#include "cDataManager.h"
 #include "cEmManage.h"
+#include "dbObj.h"
+#include "cHeatSys.h"
+#include "fpu.h"
 #include "cOmWeapon.h"
 #include "cPlBase.h"
 #include "cSnd.h"
@@ -14,6 +19,7 @@
 #include "mtx.h"
 #include "rnd.h"
 #include "stageData.h"
+#include "turn.h"
 #include "include_asm.h"
 
 static void (cEm63::*R0_tbl[])() = {
@@ -46,7 +52,61 @@ cEm63::~cEm63() {
     Release();
 }
 
-INCLUDE_ASM(Initialize__5cEm63);
+int cEm63::Initialize() {
+    SET_EM_DATA set;
+    field_0x564 = OBJ_ID_EM63;
+    set.m_Pos.x = 0.0f;
+    set.m_Pos.y = 0.0f;
+    set.m_Pos.z = 0.0f;
+    set.m_AngY = 0.0f;
+    if (!initModel()) {
+        return 0;
+    }
+    cEmBase::setup(&set, 0);
+    m_Rno0 = 0;
+    m_Rno1 = 0;
+    m_Rno2 = 0;
+    m_Rno3 = 0;
+    m_pParent = 0;
+    m_ParentParts = 0;
+    SetMotion(this, m_pData[4] + (u32)m_pData, m_pData[5] + (u32)m_pData, 0, 0.0f, 0, 0);
+    moveMotion(this);
+    calcParts();
+    m_IK.InverseKinematics(this);
+    calcWorldParts();
+    m_HpBarOff = 1;
+    g_CollSolidManage.SetActive(this, false);
+    setRotationOrder(4);
+    initHp(this, 1);
+    m_pDamageTake = 0;
+    if (field_0x564 != OBJ_ID_EM63) {
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_DamageTakeColl = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+    }
+    g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
+    g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
+    g_EmdManager.setData(OBJ_ID_OM69, (void *)(m_pData[3] + (u32)m_pData));
+    m_pWeapon = (cOmWeapon *)CreateObj(OBJ_ID_OM69, OBJ_ID_NONE);
+    if (m_pWeapon) {
+        cVec pos;
+        cVec rot;
+        m_pWeapon->Initialize();
+        *m_pWeapon->m_pPos = *m_pPos;
+        m_pWeapon->m_PosOld = *m_pPos;
+        m_pWeapon->m_Rot.set(0.0f, 0.0f, 0.0f);
+        pos.set(0.0f, 0.0f, 0.0f);
+        rot.set(0.0f, 0.0f, 0.0f);
+        m_pWeapon->setParent(this, 18, pos, rot);
+        m_pWeapon->setLoop();
+    }
+    field_0x531 = -1;
+    m_LockOff = 1;
+    m_ShootWait = 0.0f;
+    field_0x1568 = 0;
+    field_0x1564 = 0.02f;
+    m_TurnAng = 0.0f;
+    return 1;
+}
 
 void cEm63::Release() {
     g_CollSolidManage.ReleaseUnit(this);
@@ -56,7 +116,45 @@ void cEm63::Release() {
     }
 }
 
-INCLUDE_ASM(Move__5cEm63);
+void cEm63::Move() {
+    cEm00 *pEm = m_pParent;
+    if (Sys.m_StopFlag[0] & cSys::STOPFLAG_EM_MOVE) {
+        return;
+    }
+    if (pEm) {
+        m_MotionSpeed = pEm->m_MotionSpeed;
+    } else {
+        m_MotionSpeed = g_EmManage.GetSpeedRate();
+    }
+    SetMotionStep(this, m_MotionSpeed);
+    m_TgtDistSq = capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, *m_pPos);
+    checkDamage();
+    m_Flag &= ~(FLAG_SHOOT | FLAG_TURN);
+    if (m_ShootWait > 0.0f) {
+        m_ShootWait -= m_MotionSpeed;
+    }
+    (this->*R0_tbl[m_Rno0])();
+    SetSeqEffect();
+    cParts *pParts = getParts(0);
+    if (pParts && pEm) {
+        f32 ang;
+        if (m_Flag & FLAG_TURN) {
+            ang = Turn_dest(*pEm->m_pPos, pEm->m_Rot.y, *Getplayer()->m_pPos, PI);
+        } else {
+            ang = 0.0f;
+        }
+        m_TurnAng += Turn_dest_dir(m_TurnAng, ang, m_MotionSpeed * (PI / 64.0f));
+        m_TurnAng = Adjust_theta(m_TurnAng);
+        pParts->m_Rot.y = m_TurnAng;
+    }
+    calcParentPos();
+    calcParts();
+    m_IK.InverseKinematics(this);
+    calcWorldParts();
+    moveSwing();
+    g_CollSolidManage.SetActive(this, false);
+    m_PosOld = *m_pPos;
+}
 
 void cEm63::checkDamage() {
     if (field_0x564 == OBJ_ID_EM63) {
@@ -264,7 +362,73 @@ void cEm63::R1_move_07() {
     }
 }
 
-INCLUDE_ASM(R1_move_08__5cEm63);
+void cEm63::R1_move_08() {
+    cEm00 *pEm = m_pParent;
+    switch (m_Rno2) {
+    case 0:
+        SetMotion(this, m_pData[50] + (u32)m_pData, m_pData[51] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_TurnAng = 0.0f;
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        SetMotion(this, m_pData[52] + (u32)m_pData, m_pData[53] + (u32)m_pData, 5, 0.0f, 0, 0);
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        break;
+    case 4:
+        SetMotion(this, m_pData[54] + (u32)m_pData, m_pData[55] + (u32)m_pData, 5, 0.0f, 0, 0);
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this) && pEm && pEm->m_Hp > 0) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    case 6:
+        SetMotion(this, m_pData[42] + (u32)m_pData, m_pData[43] + (u32)m_pData, 5, 0.0f, 0, 0);
+        m_Rno2++;
+    case 7:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+    if (field_0x3ac & 3) {
+        if (m_SeTimer) {
+            cParts *pParts = getParts(6);
+            if (pParts) {
+                cVec pos;
+                pos.x = fRand1_1() * 0.1f;
+                pos.y = fRand1_1() * 0.1f + 0.1f;
+                pos.z = fRand0_1() * 0.1f + 0.2f;
+                pos *= pParts->m_Mtx;
+                SetEffectPos((eEffDataType)0, (eEffId)0x4F, 0, pos, 1.0f, -1);
+            }
+        }
+        if (pEm) {
+            cPlBase *pPl = Getplayer();
+            if (field_0x3ac & 1) {
+                pEm->decHp(10, pPl, 0, 0);
+                g_HeatSys.AddHeatGage(0.5f, 0);
+            }
+            if (field_0x3ac & 2) {
+                pEm->decHp(30, pPl, 0, 0);
+                g_HeatSys.AddHeatGage(0.5f, 0);
+            }
+        }
+        m_SeTimer = 0;
+    } else {
+        m_SeTimer = 1;
+    }
+}
 
 void cEm63::R1_move_09() {
     switch (m_Rno2) {
@@ -384,7 +548,43 @@ void cEm63::calcParentPos() {
     }
 }
 
-INCLUDE_ASM(moveSwing__5cEm63);
+void cEm63::moveSwing() {
+    cParts *pParts = getParts(19);
+    if (pParts) {
+        cMatrix inv;
+        cVec v;
+        v = *m_pPos - m_PosOld;
+        v.y = 0.0f;
+        m_SwingPos += v;
+        MtxInverse(inv, pParts->m_Mtx);
+        v = inv * m_SwingPos;
+        f32 ang = -capVu0Atan2(v.y, fpuSqrt(v.x * v.x + v.z * v.z));
+        if (ang > PI / 6.0f) {
+            ang = PI / 6.0f;
+        }
+        if (ang < -PI / 6.0f) {
+            ang = -PI / 6.0f;
+        }
+        ang *= 0.5f;
+        pParts->m_Rot.x += ang * m_MotionSpeed;
+        pParts->m_Rot.x += m_SwingSpeed * m_MotionSpeed;
+        if (pParts->m_Rot.x > PI / 6.0f) {
+            pParts->m_Rot.x = PI / 6.0f;
+            m_SwingSpeed = 0.0f;
+        }
+        if (pParts->m_Rot.x < -PI / 6.0f) {
+            pParts->m_Rot.x = -PI / 6.0f;
+            m_SwingSpeed = 0.0f;
+        }
+        m_SwingSpeed *= 1.0f - m_MotionSpeed * 0.2f;
+        m_SwingSpeed += -pParts->m_Rot.x * 0.5f * m_MotionSpeed;
+        v.x = 0.0f;
+        v.y = 0.0f;
+        v.z = 0.03f;
+        v *= pParts->m_Mtx;
+        m_SwingPos = v;
+    }
+}
 
 INCLUDE_ASM(shoot__5cEm63ii);
 

@@ -159,35 +159,442 @@ void cEm6c::R0_move() {
     (this->*R1_move_func[m_Rno1])();
 }
 
-INCLUDE_ASM(R1_move_00__5cEm6c);
+void cEm6c::R1_move_00() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 5, 0.0f, mode, 0);
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_01__5cEm6c);
+void cEm6c::R1_move_01() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        switch (m_Rno3) {
+        case 0:
+        default:
+            SetMotion(this, m_pData[11] + (u32)m_pData, m_pData[12] + (u32)m_pData, 5, 0.0f, mode, 0);
+            break;
+        case 1:
+            SetMotion(this, m_pData[13] + (u32)m_pData, m_pData[14] + (u32)m_pData, 5, 0.0f, mode, 0);
+            break;
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_02__5cEm6c);
+void cEm6c::R1_move_02() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        if (m_Rno3) {
+            SetMotion(this, m_pData[21] + (u32)m_pData, m_pData[23] + (u32)m_pData, 5, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[21] + (u32)m_pData, m_pData[22] + (u32)m_pData, 5, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_03__5cEm6c);
+void cEm6c::R1_move_03() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        if (m_Rno3) {
+            SetMotion(this, m_pData[24] + (u32)m_pData, m_pData[26] + (u32)m_pData, 5, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[24] + (u32)m_pData, m_pData[25] + (u32)m_pData, 5, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        SetMotion(this, m_pData[27] + (u32)m_pData, m_pData[28] + (u32)m_pData, 5, 0.0f, mode, 0);
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        break;
+    case 4:
+        SetMotion(this, m_pData[29] + (u32)m_pData, m_pData[30] + (u32)m_pData, 5, 0.0f, mode, 0);
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_04__5cEm6c);
+void cEm6c::R1_move_04() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        SetMotion(this, m_pData[31] + (u32)m_pData, m_pData[32] + (u32)m_pData, 5, 0.0f, mode, 0);
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_05__5cEm6c);
+void cEm6c::R1_move_05() {
+    switch (m_Rno2) {
+    case 0:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[35] + (u32)m_pData, m_pData[36] + (u32)m_pData, 5, 0.0f, 0, 0);
+        } else {
+            SetMotion(this, m_pData[33] + (u32)m_pData, m_pData[34] + (u32)m_pData, 5, 0.0f, 0, 0);
+        }
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_06__5cEm6c);
+void cEm6c::R1_move_06() {
+    int mode = 0;
+    switch (m_Rno2) {
+    case 0:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[15] + (u32)m_pData, m_pData[16] + (u32)m_pData, 5, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[5] + (u32)m_pData, m_pData[6] + (u32)m_pData, 5, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[17] + (u32)m_pData, m_pData[18] + (u32)m_pData, 5, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[7] + (u32)m_pData, m_pData[8] + (u32)m_pData, 5, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 3:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    case 4:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[19] + (u32)m_pData, m_pData[20] + (u32)m_pData, 5, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 5, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_07__5cEm6c);
+void cEm6c::R1_move_07() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        if (m_Rno3) {
+            SetMotion(this, m_pData[37] + (u32)m_pData, m_pData[39] + (u32)m_pData, 5, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[37] + (u32)m_pData, m_pData[38] + (u32)m_pData, 5, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_08__5cEm6c);
+void cEm6c::R1_move_08() {
+    switch (m_Rno2) {
+    case 0:
+        if (m_Rno3) {
+            if (m_IsMirror) {
+                SetMotion(this, m_pData[43] + (u32)m_pData, m_pData[45] + (u32)m_pData, 5, 0.0f, 0, 0);
+            } else {
+                SetMotion(this, m_pData[40] + (u32)m_pData, m_pData[42] + (u32)m_pData, 5, 0.0f, 0, 0);
+            }
+        } else {
+            if (m_IsMirror) {
+                SetMotion(this, m_pData[43] + (u32)m_pData, m_pData[44] + (u32)m_pData, 5, 0.0f, 0, 0);
+            } else {
+                SetMotion(this, m_pData[40] + (u32)m_pData, m_pData[41] + (u32)m_pData, 5, 0.0f, 0, 0);
+            }
+        }
+        m_Rno2++;
+    case 1:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_09__5cEm6c);
+void cEm6c::R1_move_09() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        SetMotion(this, m_pData[78] + (u32)m_pData, m_pData[79] + (u32)m_pData, 5, 0.0f, mode, 0);
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        SetMotion(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 5, 0.0f, mode, 0);
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        break;
+    case 4:
+        SetMotion(this, m_pData[82] + (u32)m_pData, m_pData[83] + (u32)m_pData, 5, 0.0f, mode, 0);
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    case 6:
+        SetMotion(this, m_pData[84] + (u32)m_pData, m_pData[85] + (u32)m_pData, 5, 0.0f, mode, 0);
+        m_Rno2++;
+    case 7:
+        moveMotion(this);
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_10__5cEm6c);
+void cEm6c::R1_move_10() {
+    switch (m_Rno2) {
+    case 0:
+        if (m_Rno3) {
+            if (m_IsMirror) {
+                SetMotion(this, m_pData[64] + (u32)m_pData, m_pData[65] + (u32)m_pData, 2, 0.0f, 0, 0);
+            } else {
+                SetMotion(this, m_pData[60] + (u32)m_pData, m_pData[61] + (u32)m_pData, 2, 0.0f, 0, 0);
+            }
+        } else {
+            if (m_IsMirror) {
+                SetMotion(this, m_pData[62] + (u32)m_pData, m_pData[63] + (u32)m_pData, 2, 0.0f, 0, 0);
+            } else {
+                SetMotion(this, m_pData[58] + (u32)m_pData, m_pData[59] + (u32)m_pData, 2, 0.0f, 0, 0);
+            }
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_11__5cEm6c);
+void cEm6c::R1_move_11() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        switch (m_Rno3) {
+        case 0:
+        default:
+            SetMotion(this, m_pData[48] + (u32)m_pData, m_pData[49] + (u32)m_pData, 2, 0.0f, mode, 0);
+            break;
+        case 1:
+            SetMotion(this, m_pData[46] + (u32)m_pData, m_pData[47] + (u32)m_pData, 2, 0.0f, mode, 0);
+            break;
+        case 2:
+            SetMotion(this, m_pData[50] + (u32)m_pData, m_pData[51] + (u32)m_pData, 2, 0.0f, mode, 0);
+            break;
+        case 3:
+            SetMotion(this, m_pData[52] + (u32)m_pData, m_pData[53] + (u32)m_pData, 2, 0.0f, mode, 0);
+            break;
+        case 4:
+            SetMotion(this, m_pData[54] + (u32)m_pData, m_pData[55] + (u32)m_pData, 2, 0.0f, mode, 0);
+            break;
+        case 5:
+            SetMotion(this, m_pData[52] + (u32)m_pData, m_pData[53] + (u32)m_pData, 2, 0.0f, mode, 0);
+            break;
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_12__5cEm6c);
+void cEm6c::R1_move_12() {
+    int mode = 0;
+    if (m_IsMirror) {
+        mode |= 2;
+    }
+    switch (m_Rno2) {
+    case 0:
+        SetMotion(this, m_pData[86] + (u32)m_pData, m_pData[87] + (u32)m_pData, 2, 0.0f, mode, 0);
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        SetMotion(this, m_pData[88] + (u32)m_pData, m_pData[89] + (u32)m_pData, 2, 0.0f, mode, 0);
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_13__5cEm6c);
+void cEm6c::R1_move_13() {
+    int mode = 0;
+    switch (m_Rno2) {
+    case 0:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[72] + (u32)m_pData, m_pData[73] + (u32)m_pData, 2, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[66] + (u32)m_pData, m_pData[67] + (u32)m_pData, 2, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[74] + (u32)m_pData, m_pData[75] + (u32)m_pData, 2, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[68] + (u32)m_pData, m_pData[69] + (u32)m_pData, 2, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        break;
+    case 4:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[76] + (u32)m_pData, m_pData[77] + (u32)m_pData, 2, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[70] + (u32)m_pData, m_pData[71] + (u32)m_pData, 2, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_move_14__5cEm6c);
+void cEm6c::R1_move_14() {
+    int mode = 0;
+    m_MotionSpeed = Getplayer()->m_MotionSpeed;
+    SetMotionStep(this, m_MotionSpeed);
+    switch (m_Rno2) {
+    case 0:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[96] + (u32)m_pData, m_pData[97] + (u32)m_pData, 2, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[90] + (u32)m_pData, m_pData[91] + (u32)m_pData, 2, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    case 2:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[98] + (u32)m_pData, m_pData[99] + (u32)m_pData, 2, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[92] + (u32)m_pData, m_pData[93] + (u32)m_pData, 2, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 3:
+        moveMotion(this);
+        break;
+    case 4:
+        if (m_IsMirror) {
+            SetMotion(this, m_pData[100] + (u32)m_pData, m_pData[101] + (u32)m_pData, 2, 0.0f, mode, 0);
+        } else {
+            SetMotion(this, m_pData[94] + (u32)m_pData, m_pData[95] + (u32)m_pData, 2, 0.0f, mode, 0);
+        }
+        m_Rno2++;
+    case 5:
+        if (moveMotion(this)) {
+            m_Rno0 = 0;
+            m_Rno1 = 0;
+            m_Rno2 = 0;
+            m_Rno3 = 0;
+        }
+        break;
+    }
+}
 
 void cEm6c::R0_damage() {
 }

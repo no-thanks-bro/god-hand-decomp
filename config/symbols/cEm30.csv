@@ -1,0 +1,12 @@
+image,addr,name,from
+main,0x277348,setup__5cEm30PC11SET_EM_DATAP7cEmBase,ours
+main,0x2777a8,R0_move__5cEm30,ours
+main,0x277858,R1_move_wait__5cEm30,ours
+main,0x277a48,R1_move_sleep__5cEm30,ours
+main,0x277b18,R1_move_goWeapon__5cEm30,ours
+main,0x277c48,R1_move_takeWeapon__5cEm30,ours
+main,0x277d38,R1_move_event__5cEm30,ours
+main,0x277f08,R0_damage__5cEm30,ours
+main,0x277f10,R0_die__5cEm30,ours
+main,0x277f78,vfunc_20__5cEm30,ours
+main,0x277f80,initModel__5cEm30,ours
