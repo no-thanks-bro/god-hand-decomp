@@ -8,6 +8,10 @@
 /* the files that can be loaded at the same time */
 enum eIdData {
     ID_DATA_COMMON = 1,  /* GUESS: it stays when a room ends */
+    ID_DATA_BOSS_BAR = 3,
+    ID_DATA_TICKET = 25,
+    ID_DATA_LAST_BOSS_BAR = 28,
+    ID_DATA_TUTORIAL = 29,
     ID_DATA_GOD_REEL = 6,
     ID_DATA_OPTION = 8,
     ID_DATA_BONUS = 9,
@@ -19,7 +23,21 @@ enum eIdData {
 
 /* the number of a group in its file */
 enum eIdNo {
-    ID_NO_NONE = 0
+    ID_NO_NONE = 0,
+    /* in the file of ID_DATA_COMMON */
+    ID_NO_LOADING = 2,
+    ID_NO_GAME_OVER = 3,
+    ID_NO_ACT_BUTTON = 4,
+    ID_NO_EM_BAR_BOSS = 6,
+    ID_NO_EM_BAR_NORMAL = 7,
+    ID_NO_EM_BAR_DEVIL = 8,
+    ID_NO_ALERT = 10,
+    ID_NO_MESS = 17,
+    ID_NO_GET_POINT = 18,
+    ID_NO_EM_BAR_EM23 = 27,
+    ID_NO_EM_BAR_EM09 = 28,
+    ID_NO_ITEM = 31,
+    ID_NO_GAME_OVER_COLISEUM = 32
 };
 
 class cIDManager {

@@ -377,7 +377,7 @@ void cCoreSave::addGameLevelPoint(int point) {
             rate = 0.5f;
             break;
         }
-        if (Game.field_0x004 >= 2) {
+        if (Game.getContinueNum() >= 2) {
             rate *= 0.8f;
         }
     } else {

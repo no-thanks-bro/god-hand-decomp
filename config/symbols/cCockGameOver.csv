@@ -1,0 +1,5 @@
+image,addr,name,from
+main,0x13d698,moveTitle__13cCockGameOver,ours
+main,0x13d7b0,moveSelect__13cCockGameOver,ours
+main,0x13da98,moveFade__13cCockGameOver,ours
+main,0x13db50,moveColiseum__13cCockGameOver,ours

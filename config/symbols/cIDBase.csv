@@ -1,0 +1,10 @@
+image,addr,name,from
+main,0x2a9df8,clear__7cIDBase,ours
+main,0x2aa3d8,resetWork__7cIDBasei,ours
+main,0x2aaba0,addAnimCount__7cIDBase,ours
+main,0x2abc18,setTexAnim__7cIDBaseP7cIDWork,ours
+main,0x2abc30,setPosAnim__7cIDBaseP7cIDWork,ours
+main,0x2abce8,setScaleAnim__7cIDBaseP7cIDWork,ours
+main,0x2abd30,setRotAnim__7cIDBaseP7cIDWork,ours
+main,0x2abd78,setColorAnim__7cIDBaseP7cIDWork,ours
+main,0x2ac9b8,restartWorkAnim__7cIDBaseP7cIDWorkUs,ours

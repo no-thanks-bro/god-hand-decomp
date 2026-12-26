@@ -72,7 +72,7 @@ void cR406::checkBattle() {
     Sys.m_SpeedRate = 1.0f;
     bitOff(Sys.m_Flag5e4[0], 17);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
-    getCockpit()->m_BossBar.field_0xa0 &= ~0x20000000;
+    getCockpit()->m_BossBar.m_Flag &= ~cCockBossBar::FLAG_SHOW;
     Event.playStartWait(0x18);
     Snd.SetBgmState(BGM_STATE_0);
     displayScrollLayer(2, false);

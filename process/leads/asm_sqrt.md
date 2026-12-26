@@ -60,7 +60,7 @@ So in the game a local or an inline function stands between the root and a call:
 - `cEma5`: func_0028AE18
 - `cEma6`: func_0028CB90
 - `cGameObj`: func_002A87E8 (2)
-- `cIDBase`: func_002ABC30, func_002AC878, func_002AC6E0
+- `cIDBase`: cIDBase::setPosAnim, func_002AC878, func_002AC6E0
 - `cMc`: AddWind__5ClothRC4cVecfT1f
 - `cModel`: func_0014D828
 - `cObjSimple`: func_002B6A40, func_002B79E0 (2)

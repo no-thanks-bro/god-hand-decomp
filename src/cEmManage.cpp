@@ -761,7 +761,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 a) {
             break;
         }
         u32 max = 50;
-        if (!CoreSave.isHard() && (Game.field_0x004 >= 4 || CoreSave.getGameDifficulty() == DIFFICULTY_EASY)) {
+        if (!CoreSave.isHard() && (Game.getContinueNum() >= 4 || CoreSave.getGameDifficulty() == DIFFICULTY_EASY)) {
             max = 40;
         }
         if (a != 2 && irand() % max > rate) {
@@ -812,7 +812,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 a) {
                 newId = (irand() & 1) ? OBJ_ID_ITEM_3E0 : OBJ_ID_ITEM_LIFE_3C8;
             }
         }
-        if (Game.field_0x004 >= 4 && !CoreSave.isHard()) {
+        if (Game.getContinueNum() >= 4 && !CoreSave.isHard()) {
             if (fRand0_1() >= 0.8f) {
                 newId = OBJ_ID_ITEM_3C1;
                 r = fRand0_1();

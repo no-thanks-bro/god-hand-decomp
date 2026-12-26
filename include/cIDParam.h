@@ -132,9 +132,20 @@ public:
 
 /* A part that is shown. */
 struct cIDWork {
-    /* bits of m_Flag, behind those of cIDParam */
+    /* bits of m_Flag */
     enum {
-        HIDE = 0x08000000
+        FLAG_MESSAGE_ON = 0x00000002,  /* the text of the part is there */
+        FLAG_RANDOM_START = 0x00000040, /* each animation begins somewhere */
+        FLAG_COMMON = 0x00000200,      /* GUESS: the only ones that the common manager takes */
+        /* an animation without its loop bit has come to its last key */
+        FLAG_COLOR_END = 0x00000400,
+        FLAG_ROT_END = 0x00000800,
+        FLAG_SCALE_END = 0x00001000,
+        FLAG_POS_END = 0x00002000,
+        FLAG_TEX_END = 0x00004000,
+        HIDE = 0x08000000,
+        FLAG_HIDE_FAMILY = 0x20000000, /* cIDBase::setDispFamily() */
+        FLAG_USED = 0x80000000
     };
     /* numbers of bits of m_Flag */
     enum {
@@ -143,6 +154,10 @@ struct cIDWork {
 
     cIDWork();
     void initialize();
+    /* GUESS: the names of these three */
+    int isHide() const { return m_Flag & HIDE; }
+    void show() { m_Flag &= ~HIDE; }
+    void hide() { m_Flag |= HIDE; }
 
     cIDPoint *m_pPos;             /* 0x00 */
     cIDKey *m_pPosKey;            /* 0x04 */

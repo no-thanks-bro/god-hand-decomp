@@ -47,9 +47,9 @@ int cEmBase::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_HpBarRate = 1.0f;
     m_HpBarAlpha = 1.0f;
     if (isIdInRange(m_Id, OBJ_ID_DEVIL, OBJ_ID_OM)) {
-        m_pHpBar = &Cockpit->m_EmBar.m_Bar[cCockEmBar::BAR_DEVIL];
+        m_pHpBar = &Cockpit->m_EmBar.m_DevilID;
     } else {
-        m_pHpBar = &Cockpit->m_EmBar.m_Bar[cCockEmBar::BAR_NORMAL];
+        m_pHpBar = &Cockpit->m_EmBar.m_NormalID;
     }
     m_pHpBar->restartAnim();
     m_TransFlag |= TRANS_LIGHT;

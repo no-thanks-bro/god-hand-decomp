@@ -15,7 +15,7 @@ void cSubScrBonus::open() {
         IDSys->pManager->setIDData(ID_DATA_BONUS, (u32 *)m_pData);
         m_IdBase.initialize(ID_DATA_BONUS, ID_NO_NONE);
         m_IdBase.resetAnim();
-        m_IdBase.field_0x1c = 1;
+        m_IdBase.m_IsAnim = 1;
         m_NextId = SUB_SCR_BONUS;
         m_Cursor = 0;
         m_Cursor2 = 0;

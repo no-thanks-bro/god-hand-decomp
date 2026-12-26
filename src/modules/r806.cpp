@@ -96,7 +96,7 @@ void cR806::checkBattle() {
     if (g_EmManage.GetEm(boss.m_No)) {
         g_EmManage.GetEm(boss.m_No)->offSunglass(true);
     }
-    getCockpit()->m_BossBar.m_Flag = 8;
+    getCockpit()->m_BossBar.m_NameNo = 8;
     Snd.SetBgmState(BGM_STATE_2);
     while (boss.isDead() != 1) {
         Sce()->sleep(1);

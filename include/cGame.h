@@ -10,11 +10,12 @@ public:
     void gameLoop();
     void setReleaseActiveHeap(int);
     int isReleaseActiveHeap();
+    u16 getContinueNum() const { return m_ContinueNum; } /* GUESS: the name */
     PathFinding *getPath() { return &m_Path; } /* GUESS: the name */
 
     u8 field_0x000[0x4];   /* 0x000 */
-    u16 field_0x004;       /* 0x004 from 2 on the points for the level of the game count less, from 4 on the player gets better items (not when it is hard) */
-    u8 field_0x006[0x186]; /* 0x006 */
+    int m_ContinueNum;     /* 0x004 GUESS: the name; the continues of this stage: from 2 on the points for the level of the game count less, from 4 on the player gets better items (not when it is hard) */
+    u8 field_0x008[0x184]; /* 0x008 */
     PathFinding m_Path;    /* 0x18C the ways of the room */
     u8 field_0x1a0[0x8];   /* 0x1A0 */
     int field_0x1a8;       /* 0x1A8 */

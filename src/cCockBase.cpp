@@ -1,5 +1,7 @@
 #include "cCockBase.h"
-#include "include_asm.h"
+#include "vec.h"
+
+cVec ESHermiteVec(cVec &dst, const cVec &from, const cVec &to, f32 t, f32 a, f32 b); /* GUESS: the name */
 
 void cCockBase::systemInit() {
     m_SlideStartX = 0.0f;
@@ -31,7 +33,31 @@ void cCockBase::roomInit() {
     field_0x7c = 0;
 }
 
-INCLUDE_ASM(move__9cCockBase);
+void cCockBase::move() {
+    if (m_IsStop || !m_IsSlide) {
+        return;
+    }
+    if (m_IsSlideOut) {
+        m_SlideCount++;
+        if (m_SlideCount > m_SlideFrames) {
+            m_SlideCount = m_SlideFrames;
+            m_IsSlide = 0;
+        }
+    } else {
+        m_SlideCount--;
+        if (m_SlideCount < 0) {
+            m_SlideCount = 0;
+            m_IsSlide = 0;
+        }
+    }
+    f32 t = (f32)m_SlideCount / (f32)m_SlideFrames;
+    cVec from(0.0f, 0.0f, 0.0f);
+    cVec to(m_SlideEndX - m_SlideStartX, m_SlideEndY - m_SlideStartY, 0.0f);
+    cVec offset;
+    ESHermiteVec(offset, from, to, t, 0.0f, 0.0f);
+    m_OffsetX = offset.x;
+    m_OffsetY = offset.y;
+}
 
 void cCockBase::trans() {
 }
