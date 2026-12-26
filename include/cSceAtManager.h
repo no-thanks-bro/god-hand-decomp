@@ -132,7 +132,10 @@ public:
         HIT_BIT_5,
         HIT_BIT_EXEC   /* the unit did something */
     };
-    enum { NO_NONE = 0xFFFF };
+    enum {
+        NO_NONE = 0xFFFF,
+        NO_NO_UNIT = 0xFFFFF /* cSceAtManager::getUnit returns 0 for it */
+    };
     enum { JUMP_KIND_UP = 1 }; /* the player gets there with a jump */
 
     void AtInit(eSceAt_id id, eAreaHitType hitType, eAreaTrgType trgType, eActType actType);
@@ -150,7 +153,7 @@ public:
     cArea m_Area;         /* 0x04 */
     u8 m_Flag;            /* 0x34 1: enabled */
     u8 m_Id;              /* 0x35 eSceAt_id */
-    u16 m_No;             /* 0x36 0xFFFF: none (cSceAtManager::getUnit) */
+    u16 m_No;             /* 0x36 0xFFFF: none */
     u8 m_HitType;         /* 0x38 eAreaHitType */
     u8 m_Priority;        /* 0x39 eScePriority */
     u8 m_ActType;         /* 0x3A eActType */
@@ -170,7 +173,7 @@ public:
     u8 field_0x55[0x7];   /* 0x55 */
     /* depends on m_Id */
     union {
-        struct {
+        struct Jump {
             u8 field_0x5c[0x2];   /* 0x5C */
             u8 field_0x5e;        /* 0x5E */
             u8 field_0x5f[0x11];  /* 0x5F */
@@ -180,28 +183,28 @@ public:
             u8 m_JumpNo;          /* 0x79 cSceAtManager::getJumpPointAt */
             u8 m_Kind;            /* 0x7A */
         } m_Jump;
-        struct {
+        struct FlagData {
             u8 m_Kind;            /* 0x5C FLAG_KIND_... */
             u8 m_On;              /* 0x5D 1: it is set, else cleared */
             u16 m_No;             /* 0x5E */
         } m_FlagData;
-        struct {
+        struct Mess {
             u8 field_0x5c[0x2];   /* 0x5C */
             u16 m_MessNo;         /* 0x5E */
             u8 field_0x60[0x4];   /* 0x60 */
             u16 m_CamNo;          /* 0x64 from 1 on, 0: none */
             u32 *m_pCam;          /* 0x68 */
         } m_Mess;
-        struct {
+        struct Button {
             void *m_pFunc;        /* 0x5C */
             u8 field_0x60[0x4];   /* 0x60 */
             void *m_pArg;         /* 0x64 */
         } m_Button;
-        struct {
+        struct Disp {
             u32 m_Flag[8];        /* 0x5C a bit for each group of objects that is hidden */
             u32 field_0x7c[8];    /* 0x7C */
         } m_Disp;
-        struct {
+        struct At8 {
             u32 field_0x5c[8];    /* 0x5C */
             u8 m_Enter;           /* 0x7C */
             u8 m_Leave;           /* 0x7D */
