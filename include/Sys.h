@@ -79,7 +79,7 @@ public:
     int m_FrameNo;                    /* 0x210 */
     u8 m_Unknown214[0xC];             /* 0x214 */
     sceGsDBuffDc m_DBuff;             /* 0x220 */
-    unsigned char m_Unknown550[0x4];  /* 0x550 */
+    u32 *m_pRoomHead;                 /* 0x550 GUESS: the name; the data of the room, it begins with the places of its parts */
     u32 *m_pTex;                      /* 0x554 GUESS: textures that are always there; [2] is the offset of the one for the parts of the screen */
     unsigned char m_Unknown558[0x4];  /* 0x558 */
     f32 m_FrameStep;                  /* 0x55C GUESS: a speed for each frame is multiplied by it */

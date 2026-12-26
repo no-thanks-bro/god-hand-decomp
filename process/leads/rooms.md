@@ -115,3 +115,8 @@ r04e, r400, r023, r202, r401, r704 match complete with stand-ins; r801 lacks one
   r507: `room->m_A || room->m_B || room->m_C` written out in the loop, an inline test of the three gives other branches; the place for `AddWind` is a local. Two static objects of one file: the last one declared is constructed first.
 - r103 lacks 0x258 (`taskGuard`, `process/parked/r103/`) and 0x670 (2,908 bytes, the battle; not drafted). 0x670: enemies 2 and 3, then 6 and 7, 4 and 5, at last 0 and 1, by the bits 31, 30, 29, 28 of `Sys.m_Flag5ec`;
   bit 26: `taskVoice` was started (two are dead). It counts the frames of the battle; under 0xB23 with `getGameLevel()` 3 or more it does something else (not read). Its end is that of r803 `checkBattle` with two messages (0x1000, 0x1001) and the layer 1.
+- r405 is whole. r205 lacks 0xea8 (`taskOpenDoor`, the loop that moves the door; `process/parked/r205/`). A loop over `cEmWrap *ems[]` whose array address is set before the
+  global's: `cEmWrap *em = ems[i];` as a local; one `u32 i` at the top when the counters share a register (r205 `taskLever`). A `cVec` whose place on the stack is not used again by later
+  blocks is a named local, not an argument written in the call (r405 `moveGondola`). `cOmSub::removeChild` is new; `cOmb5.h` holds only what r205 uses.
+  `Sys` + 0x550 (`m_pRoomHead`, GUESS): the data of the room; word 8 = where the enemies stand. `(eObjId)0x919` (r205) has no name yet.
+- Next: r006, r305, r505, then the battle of r103 (0x670): not begun.

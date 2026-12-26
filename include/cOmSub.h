@@ -46,6 +46,17 @@ public:
             }
         }
     }
+    /* GUESS: the name */
+    void removeChild(cObj *obj) {
+        if (obj) {
+            for (u32 i = 0; i < 8; i++) {
+                if (m_pChild[i] == obj) {
+                    m_pChild[i] = 0;
+                    break;
+                }
+            }
+        }
+    }
     int move(); /* 1: it still moves */
     /* parts: -1 the whole object; move: how far; begin, end: the parts of the time for getting faster and slower */
     void initMove1_pos(cObj *obj, int parts, u32 time, const cVec &move, f32 begin, f32 end);
