@@ -41,6 +41,7 @@ public:
 
     /* the numbers of the bits in m_OmFlag */
     enum eOmFlag {
+        OM_FLAG_ACTIVE = 0,      /* switched on: a trap that shoots (cOmb5, cOmb6) */
         OM_FLAG_NO_DAMAGE = 1,   /* checkDamage does nothing */
         OM_FLAG_HIDE = 2,        /* GUESS: HideModelMgr may hide it */
         OM_FLAG_CALC_ALWAYS = 3, /* the matrices are made anew in each frame */

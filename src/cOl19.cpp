@@ -130,7 +130,7 @@ void cOl19::R0_break() {
     }
 
     for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
-        m_Piece[i].move(-1000.0f);
+        m_Piece[i].move();
     }
 }
 

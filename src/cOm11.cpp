@@ -117,7 +117,7 @@ void cOm11::Move() {
             if (m_PartsNum == i) {
                 break;
             }
-            m_Piece[i].move(-1000.0f);
+            m_Piece[i].move();
         }
         moveEnd();
     }

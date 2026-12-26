@@ -47,7 +47,7 @@ int cOmbd::Initialize() {
         m_pDamageTake->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 3.0f), 1.5f);
         m_pDamageTake->SetDamageCollActive(false);
     }
-    bitOff(m_OmFlag, 0);
+    bitOff(m_OmFlag, OM_FLAG_ACTIVE);
     return 1;
 }
 
@@ -74,7 +74,7 @@ void cOmbd::R0_move() {
         m_Rno3 = 0;
     case MOVE_WAIT:
         if (m_Timer <= 0) {
-            if (bitTest(m_OmFlag, 0)) {
+            if (bitTest(m_OmFlag, OM_FLAG_ACTIVE)) {
                 m_SeId = (eSndId)Snd.SeCall(SE_BLK_2, 0x1A, *this, 0, 0, 0, 0);
                 cVec target(0.0f, 0.0f, 4.0f);
                 VecRotY(target, target, Getplayer()->m_Rot.y);

@@ -230,7 +230,7 @@ void cOm07::R0_break() {
     }
 
     for (int i = 0; i < PIECE_NUM && m_PartsNum != i; i++) {
-        m_Piece[i].move(-1000.0f);
+        m_Piece[i].move();
     }
 }
 

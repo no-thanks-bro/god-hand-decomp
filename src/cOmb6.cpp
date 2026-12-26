@@ -50,7 +50,7 @@ int cOmb6::Initialize() {
         m_pDamageGive->setHandOn(0, 240);
         m_pDamageGive->m_HitVec = dir;
     }
-    bitOff(m_OmFlag, 0);
+    bitOff(m_OmFlag, OM_FLAG_ACTIVE);
     return 1;
 }
 
@@ -63,7 +63,7 @@ void cOmb6::Move() {
 }
 
 void cOmb6::R0_move() {
-    if (field_0x62c >= 0) {
+    if (!(m_ShotFlag & 0x80000000)) {
         m_ModelFlag &= ~2;
     }
     switch (m_Rno1) {
@@ -74,8 +74,8 @@ void cOmb6::R0_move() {
         m_Rno2 = 0;
         m_Rno3 = 0;
     case MOVE_WAIT:
-        if (!bitTest(m_OmFlag, 0)) {
-            if (field_0x62c < 0) {
+        if (!bitTest(m_OmFlag, OM_FLAG_ACTIVE)) {
+            if (m_ShotFlag & 0x80000000) {
                 m_ModelFlag |= 2;
             }
             break;

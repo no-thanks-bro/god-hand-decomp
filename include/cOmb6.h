@@ -25,19 +25,25 @@ public:
         MOVE_HIT = 4   /* stays hidden for the rest of the time */
     };
 
+    /* the numbers of the bits in m_ShotFlag */
+    enum {
+        SHOT_FLAG_HIDE = 31 /* hidden while it waits */
+    };
+
     cOmb6();
     virtual ~cOmb6();
     virtual int Initialize();
     virtual void Move();
     void R0_move();
     void R0_die();
+    void setStartPos(cVec pos) { m_StartPos = pos; }
 
     cVec m_StartPos;            /* 0x600 */
     cVec m_Speed;               /* 0x610 */
     cDamageGive *m_pDamageGive; /* 0x620 */
     cDamageTake *m_pDamageTake; /* 0x624: never made */
     s16 m_Timer;                /* 0x628: frames */
-    int field_0x62c;            /* 0x62C: below 0: hidden while it waits */
+    u32 m_ShotFlag;             /* 0x62C */
     /* size 0x630 */
 };
 

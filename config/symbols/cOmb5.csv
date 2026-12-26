@@ -1,0 +1,7 @@
+image,addr,name,from
+main,0x1b5b30,R0_wait__5cOmb5,ours
+main,0x1b5ea0,R0_break__5cOmb5,ours
+main,0x1b6218,setPiece__5cOmb5iRC4cVecT2,ours
+main,0x1b6458,setAllPiece__5cOmb5,ours
+main,0x1b6660,R0_die__5cOmb5,ours
+main,0x3bdd60,R0_func,static

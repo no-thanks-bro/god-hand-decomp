@@ -23,7 +23,7 @@ public:
         setScale(cVec(1.0f, 1.0f, 1.0f));
         m_Gravity = gravity;
     }
-    void move(f32 minSpeedY) {
+    void move() {
         if (isActive() == 1) {
             f32 rate = g_EmManage.GetSpeedRate();
             m_Pos += m_Speed * rate;
@@ -35,7 +35,7 @@ public:
             MtxMulScaleVec(mtx, mtx, m_Scale);
             MtxCopy(*m_pMat, mtx);
             m_Speed.y += m_Gravity * rate;
-            if (m_Speed.y < minSpeedY) {
+            if (m_Speed.y < -1000.0f) {
                 setActive(0);
             }
         }
@@ -46,6 +46,7 @@ public:
     void setRotSpeed(const cVec &rotSpeed) { m_RotSpeed = rotSpeed; }
     void setScale(const cVec &scale) { m_Scale = scale; }
     void setMat(cMatrix *mtx) { m_pMat = mtx; }
+    void changeScale(cVec scale) { m_Scale = scale; }
 
     cVec m_Pos;           /* 0x00 */
     cVec m_Rot;           /* 0x10 */

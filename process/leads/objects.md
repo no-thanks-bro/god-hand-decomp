@@ -17,7 +17,7 @@
 - `cOm01` is the model; it and its 16 siblings are complete. Collision by class: cylinder (`cOm01` and most), box (`cOl11`, `cOm04`, 0a, 25, 3f; 0a and 25 are 0.2 higher), sphere (`cOl19`).
 - A table of member functions that is a local array crashes the compiler (varasm.c) with `void (cOm01::*f[])() = {&cOm01::R0_wait}`; with the type of a base class and a cast it works: `OM_FUNC f[] = {(OM_FUNC)&cOm01::R0_wait}`.
 - `cScrPiece` (`include/cScrPiece.h`): `start` and `move` stand in the class before the setters, so their calls stay calls; the text of `isActive` to `setMat` is in `cOl0e`, the first file that needs it.
-- Inline functions with a constant that is loaded early or kept over a loop: the constant is a parameter (`move(-1000.0f)`, `start(.., -0.02f)`).
+- Inline functions with a constant that is loaded early or kept over a loop: the constant is a parameter (`start(.., -0.02f)`). Not so `cScrPiece::move()`: its -1000.0f stands inside; all its users match, and `cOme9`, `cOmb3` need it.
 - `m_Rno0` to `m_Rno3` are set first, the bits of `m_OmStat` after them.
 - Differences to `cOm01` (effect, sound of `R0_break`; other): `cOm0b` 0xCB, 15; `cOm0c` none; `cOm32` 0xCC, 16; `cOl10` 0xCB, 15; `cOl1f` 0xCB, 0x2E;
   `cOl2e` 0xCB, 6, size (1.0, 1.3, 1.0); `cOl19` 0xCC, 1, a cylinder with constants, `R0_damage` calls `SeCall(SE_BLK_2, 2, ..)`; `cOl1a` 7, 0, 9 pieces.
@@ -59,3 +59,10 @@
 - `cOm15` has the texts `_00m` to `_09m` in front of its table and nothing that reads them: a removed function (an unused static table leaves no texts). It has an even number of instructions; `hidePieces` is
   still odd as written (`|= NO_DISP`), and also with `&= ~`, with `if (pMesh)` around each (one local, or two calls), with `bitOn`, with `return 1`. Behind `R0_die` the game has another leftover with the frame 0x50.
 - Several vectors for spheres of one blow are a local array with constructors (`cVec ofs[] = { cVec(..), .. }`): the address of each stands twice in the code.
+- `cOm2d` (two parts that break one after the other; the source of `cOl12` without posts) and `cOmb5` (shoots two `cOmb6`) are complete. `cOme9`: only `R0_break` is open (`process/parked/cOme9/`).
+- A member set through an inline function that takes a `cVec` by value (`setStartPos(cVec pos)`, `cScrPiece::changeScale(cVec scale)`): the vector is copied with `lqc2` / `sqc2` first, then member by member with a test for the same address.
+- `m_Rno0` to `m_Rno3` first and `bitOn(m_OmStat, ..)` behind them: also where the asm loads `m_OmStat` early.
+- `cOmb3` (not begun; r300 gives it its points): walks along `SetPointTbl` (0x604, number 0x608, next 0x60A) and spins. Table of states 0x3bdd38: 0x1b43c8 wait (0x62C to 0x630), 0x1b4460 shakes, 0x1b4528 spins, 0x1b4a18 breaks, 0x1b5160 dies.
+  Flags at 0x600: bit 0 = backwards, 1 = to and fro, 2, 4 = hit (red). 0x64C the `cCollisionScrollBox`, 0x650 damage taken, 0x654 and 0x658 blows, 0x648 the sound, 0x660 eight `cScrPiece`, 0x960 `s16` timer, 0x964 how far it leans.
+  0x1b51b0 goes to the next point, 0x1b5430 hit, 0x1b54e8 end of the hit, 0x1b55a0 releases everything (its destructor and the end of 0x1b4f48 call it).
+- `cOm1f`: `R0_break` (0x195068) runs over the pieces 3 to 8 of `cScrPiece` at 0x630. Its near-copies, those of `cOl0e`, `cOm5d` and `cOm59` are not begun: write the class header first, then `tools/sisters.py`.
