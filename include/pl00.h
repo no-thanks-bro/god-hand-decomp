@@ -135,52 +135,52 @@ public:
     void func_001191A0(); /* 64 */
     void func_00119750(); /* 65 */
     void func_00119BF0(); /* 66 */
-    void func_0011A060(); /* 67 */
+    void R1_catched39(); /* 67 */
     void func_0011A2C0(); /* 68 */
-    void func_0011A530(); /* 69 */
-    void func_0011A660(); /* 70 */
-    /* the same of R0_damage */
+    void R1_eventWait(); /* 69 */
+    void R1_changePl03(); /* 70 */
+    /* the same of R0_damage. GUESS: the names; R1_catched and the number: the state of setCatched(em, number) */
     void func_0011A8F8(); /* 0 */
     void func_0011AAA0(); /* 1 */
     void func_0011AC80(); /* 2 */
-    void func_0011ADD8(); /* 3 */
-    void func_0011B280(); /* 4 */
+    void R1_damageDown(); /* 3 */
+    void R1_damageStandUp(); /* 4 */
     void func_0011B3E8(); /* 5 */
-    void func_0011B5F8(); /* 6 */
+    void R1_damageDizzy(); /* 6 */
     void func_0011B900(); /* 7 */
-    void func_0011BAF8(); /* 8 */
-    void func_0011BF20(); /* 9 */
-    void func_0011C348(); /* 10 */
-    void func_0011C608(); /* 11 */
-    void func_0011C988(); /* 12 */
-    void func_0011CEE8(); /* 13 */
-    void func_0011D198(); /* 14 */
-    void func_0011D4B0(); /* 15 */
-    void func_0011DA30(); /* 16 */
-    void func_0011DE30(); /* 17 */
-    void func_0011E1E0(); /* 18 */
-    void func_0011E748(); /* 19 */
-    void func_0011ECB0(); /* 20 */
-    void func_0011F0D0(); /* 21 */
-    void func_0011F438(); /* 22 */
-    void func_0011F810(); /* 23 */
-    void func_0011FD10(); /* 24 */
-    void func_001205D8(); /* 25 */
-    void func_001209A0(); /* 26 */
-    void func_00120BC0(); /* 27 */
-    void func_00120E00(); /* 28 */
-    void func_001212D0(); /* 29 */
-    void func_001215C8(); /* 30 */
-    void func_00121798(); /* 31 */
-    void func_00121AC0(); /* 32 */
-    void func_00121E88(); /* 33 */
-    void func_00122140(); /* 34 */
-    void func_001223F8(); /* 35 */
-    void func_001228D8(); /* 36 */
-    void func_00122A50(); /* 37 */
+    void R1_catched00(); /* 8 */
+    void R1_catched01(); /* 9 */
+    void R1_catched02(); /* 10 */
+    void R1_catched03(); /* 11 */
+    void R1_catched04(); /* 12 */
+    void R1_catched05(); /* 13 */
+    void R1_catched06(); /* 14 */
+    void R1_catched07(); /* 15 */
+    void R1_catched08(); /* 16 */
+    void R1_catched12(); /* 17 */
+    void R1_catched13(); /* 18 */
+    void R1_catched14(); /* 19 */
+    void R1_catched15(); /* 20 */
+    void R1_catched16(); /* 21 */
+    void R1_catched17(); /* 22 */
+    void R1_catched18(); /* 23 */
+    void R1_catched19(); /* 24 */
+    void R1_catched20(); /* 25 */
+    void R1_catched09(); /* 26 */
+    void R1_catched10(); /* 27 */
+    void R1_catched11(); /* 28 */
+    void R1_catched21(); /* 29 */
+    void R1_catched22(); /* 30 */
+    void R1_catched23(); /* 31 */
+    void R1_catched24(); /* 32 */
+    void R1_catched25(); /* 33 */
+    void R1_catched26(); /* 34 */
+    void R1_catched27(); /* 35 */
+    void R1_catched40(); /* 36 */
+    void R1_catched41(); /* 37 */
     /* the same of R0_die */
-    void func_00122D18(); /* 0 */
-    void func_00122E90(); /* 1 */
+    void R1_die(); /* 0 */
+    void R1_dieBlow(); /* 1 */
     void clearAttackColl();
     /* the two blows of a motion, GUESS: the names; damage, the shape of the blow, cDamageUnit::field_0x46 and the sound */
     void setAttack1(int damage, int part, int type, int seBlk, s16 seNo);
@@ -198,6 +198,7 @@ public:
     void turnTarget(f32 speed);
     void setGodHandEffect(); /* the light of his arm; GUESS: the names of these two */
     void endGodHandEffect();
+    void setHandMesh(); /* GUESS: the name; which of his hands is shown */
     void setPartsCam();
     void dropWeapon();
     void dropThrowObj();
@@ -236,7 +237,7 @@ public:
     void func_0012CDF0(const cVec &pos);
     bool func_0012CED8();
     bool func_0012CEF0();
-    void addDamage(int damage);  /* by the level of the game */
+    int addDamage(int damage);   /* by the level of the game */
 
     struct DMG_GIVE {
         cDamageGive *m_pGive;

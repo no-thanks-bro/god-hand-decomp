@@ -22,6 +22,7 @@ public:
     void SetPoisonDie();
     void gotoSwitch(const cVec &pos);
     void func_002896B0(); /* in state 0, 8: the next step */
+    void GetPlMotion(int type, f32 a, f32 b); /* GUESS: the name, after cEm00; type is not used. The motion of the player that goes with hers */
     int ckKiss(); /* 1: she has kissed the player */
 
     u8 field_0x670[0xF41];  /* 0x0670 */

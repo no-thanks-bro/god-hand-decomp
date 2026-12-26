@@ -4,6 +4,7 @@ main,0x2da940,Diff_theta__Fff,ours
 main,0x2db0d0,getNearestObj__FiPC4cVecf,ours
 main,0x2db770,setEscapeActBtn__Fv,ours
 main,0x2ddab0,searchWeapon__FRC4cVecfi,ours
+main,0x2db7a8,setMashActBtn__Fv,ours
 main,0x2dc260,func_002DC260__FP5cEm00,ours
 main,0x2dc390,func_002DC390__FP5cEm00,ours
 main,0x2dc5e0,func_002DC5E0__FP5cEm00,ours

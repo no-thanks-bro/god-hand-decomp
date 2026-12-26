@@ -38,3 +38,13 @@
 - 0x125048: the roulette of the god reel; it is the biggest one left beside `setSkill`, `moveAttack`, `Move`, `checkCommand`. Written as whole: the constructor to `Initialize` and the small ones; see the `INCLUDE_ASM` lines for the rest.
 - Next: 0x1134C8 (its draft needs `func_0027A128` of a cEm3f, else done), 0x113CF8, 0x112A48, 0x114120, 0x114CB8 (45% as drafted: the draft lacks something at the head), then the group 0x118b68 (0x119750 is its best draft: `setCatchPos`, `m_pCatchEm->GetPlMotion`,
   `*m_pPos += ...` where the draft has M2C_ERROR). A switch by `getCostumeNo()` has all eight cases: `default: case 0: case 2: case 4: case 6:` and `case 1: case 3: case 5: case 7:`.
+
+## `pl00`, the second half (0x11a060 to the end)
+
+- All states of damage and death and the moves 67 to 70 are written (44 functions). `process/tools/em_draft.py` has `player()`: `setCatchPos`, `GetPlMotion`, `em->field_0x550`, `addDamage`, the end of the game,
+  the order of the cases behind `irand()`. What is left by hand after it: a vector product, `goto`, `case 0:` beside `default:` in a switch over a member.
+- `addDamage` returns an `int` (what is behind it uses `$v1`, not `$v0`).
+- The head of a state: when only the order at the top differs, try `m_ModelFlag |= 0x10000; m_MutekiTime = 5.0f; m_PlFlag |= ...;` in the other orders, all in one `--variants` run (`R1_catched13`, 0x11a2c0).
+- `cVec pos; pos.x = ; pos.y = ; pos.z = ;` one by one, not `set()`. `*m_pPos = mtx * ofs + pos;` has two places of 16 bytes more than `ofs *= mtx; *m_pPos = pos + ofs;`.
+- `if (m_pThrowObj) { ... m_Rno3 = 3; }`: `motion` and `seq` first, then `m_Rno3`.
+- Left: 0x123160 (his transparency by the camera), 0x123460 (heat gage, the light of the god hand), then `checkCommand` to the end. Their drafts come from `em_draft.py --class pl00`; these need more by hand.

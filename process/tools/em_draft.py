@@ -188,6 +188,42 @@ def late0(t):
             if len(set(d))!=1 or len(re.findall(r'^ *%s = '%x,t,re.M))!=len(d) or re.search(r'^ *%s [-+*]?= .*'%re.escape(d[0]),t,re.M) and not d[0].endswith(('unkF0','unk1554','unk564')): continue
             t=re.sub(r'^ *%s = arg0->unk\w+;\n'%x,'',t,flags=re.M); t=re.sub(r'\b%s\b'%x,d[0],t)
     return t
+def player(t):
+    """What the states of the player have in common, above all those in which an enemy holds him."""
+    N=r'-?(?:PI(?: / [\d.]+f)?|[\d.]+f|sp\w*|0)'
+    t=re.sub(r'^    \?32 .*;\n','',t,flags=re.M)
+    def catch(m):
+        v=dict(re.findall(r'^ *(sp\w*) = (%s);$'%N,m.group(1) or '',re.M)); f=lambda x:v.get(x,x)
+        ex=[x for x in re.findall(r'/\* extra\? \*/ (%s)'%N,m.group(6))]
+        x=ex[0] if ex else f('sp0'); z=f('sp8') if 'sp8' in v else ex[2] if len(ex)>2 else '0.0f'
+        return '%ssetCatchPos(%s, cVec(%s, 0.0f, %s), %s, %s);\n'%(m.group(2),m.group(3),x,z,m.group(4),f(m.group(5)))+re.sub(r'\bsp[04]\b','0.0f',m.group(7) or '')
+    t=re.sub(r'((?:^ *sp\w* = %s;\n)*)^( *)setCatchPos\((\w+), sp, (\d), ([^,]+)((?:, /\* extra\? \*/ [^,)]+)*)\);\n( *GetPlMotion.*\n)?'%N,catch,t,flags=re.M)
+    t=t.replace('sp4, sp4);','0.0f, 0.0f);')
+    t=re.sub(r'GetPlMotion\(->unk694, (\w+), ([^,]+), ([^)]+)\);',lambda m:'m_pCatchEm->GetPlMotion((EM00_PLMOT_TYPE)%s, %s, %s);'%(num(m.group(1)),m.group(2).replace('sp4','0.0f'),m.group(3).replace('sp4','0.0f')),t)
+    t=re.sub(r'^( *)(temp_\w+) = (m_pCatchEm->m_pPos);\n *if \(\2 != \*m_pPos\) \{\n(?:.*\n){3} *\}',r'\1*\3 = *m_pPos;',t,flags=re.M)
+    err=r' *M2C_ERROR\(.*lqc2.*\n *M2C_ERROR\(.*lqc2.*\n *M2C_ERROR\(.*vadd\.xyz.*\n *M2C_ERROR\(.*sqc2.*\n'
+    t=re.sub(r'^( *)field_0x56e = \(u16\) field_0x56e - 1;\n'+err,r'\1field_0x56e--;\n\1*m_pPos += m_pCatchEm->field_0x550;\n',t,flags=re.M)
+    t=t.replace('D_00747A24 |= 8;','bitOn(&Sys.m_Flag584, cSys::FLAG584_GAME_OVER);').replace('->unk76C','->field_0x76c').replace('->unk564','->field_0x564').replace('->unk3AC','->field_0x3ac')
+    t=re.sub(r'addDamage\(\((.*)\)\);',r'addDamage(\1);',t)
+    t=re.sub(r'(addGameLevelPoint|SetSlotWait|setPartsCam)\((-?)(0x\w+)\)',lambda m:'%s(%s%d)'%(m.group(1),m.group(2),int(m.group(3),16)),t)
+    t=re.sub(r'(field_0x56e|field_0x56c|m_SeTimer|field_0x648) = (0x\w+?)U?;',lambda m:'%s = %d;'%(m.group(1),int(m.group(2),16)),t)
+    t=re.sub(r'^( *)m_Rno3 = 0;\n *m_Rno0 = 0;\n *m_Rno1 = 0;\n *m_Rno2 = 0;',r'\1setRno(this, 0, 0, 0, 0);',t,flags=re.M)
+    t=re.sub(r'setRno\(this, 1, (\d+)',r'setRno(this, R0_DAMAGE, \1',t)
+    t=re.sub(r'^( *)(temp_\w+) = (m_WorkI\[\d\]);\n *(temp_\w+) = \2 - 1;\n *if \(\2 != 0\) \{\n( *)\3 = \4;\n( *)if \(\4 == 0\)',r'\1if (\3) {\n\5\3--;\n\5if (\3 == 0)',t,flags=re.M)
+    t=re.sub(r'^( *)(temp_\w+) = (irand\(\) [%&] \d+);\n( *switch \()\2\)',r'\4\3)',t,flags=re.M)
+    if t.count('m_pCatchEm')>1 and not re.search(r'm_pCatchEm = ',t):
+        t=re.sub(r'\bm_pCatchEm\b','em',t); t=t.replace('{\n','{\n    cEm00 *em = m_pCatchEm;\n',1)
+    t=re.sub(r'^( *)if \(em == 0\) \{\n *\} else \{\n( *addDamage.*\n) *\}\n *var_a0->',r'\1if (em) {\n\2\1}\n\1CoreSave.',t,flags=re.M)
+    t=re.sub(r'^( *)(temp_\w+) = (m_WorkI\[\d\]);\n( *if \()\2( >=? 0\) \{\n *)\3 = \2 - 1;',r'\4\3\5\3--;',t,flags=re.M)
+    t=re.sub(r'^( *m_WorkI\[1\] = 1;\n)( *field_0x56e = \d+;\n)?( *m_WorkI\[0\] = 1;\n)',lambda m:m.group(3)+m.group(1)+(m.group(2) or ''),t,flags=re.M)
+    t=re.sub(r'^( *)(temp_f\w+) = (\w[^;]* \+ PI);\n *((?:em->)?m_Rot\.y) = \2;\n *\4 = Adjust_theta\(\2\);',r'\1\4 = \3;\n\1\4 = Adjust_theta(\4);',t,flags=re.M)
+    def cases(m):
+        b=re.findall(r'((?: *(?:default|case \d+):\n)+)((?:(?! *(?:default|case)\b).*\n)*)',m.group(3))
+        key=lambda x:-1 if 'default' in x[0] else int(re.search(r'\d+',x[0]).group(0))
+        return m.group(1)+''.join(x[0]+x[1] for x in sorted(b,key=key))+m.group(4)
+    t=re.sub(r'^(( *)switch \(irand\(\) .*\) \{\n)((?:.*\n)*?)(\2\}\n)',cases,t,flags=re.M)
+    t=t.replace(' (f32) ',' ')
+    return t
 def vec(m):
     i,n,o,r,mid,o2,r2=m.groups()
     src='*(%s + %s)'%(r,o) if o else '*%s'%r
@@ -431,4 +467,4 @@ if __name__=='__main__':
         t=open('scratch/d/%s.raw'%a[2:].upper()).read()
         m=re.search(r'^[\w ?]+\**func_\w+\([^;]*\{',t,re.M); i=m.start() if m else 0
         x=late(tidy(conv(late0(t[i:]))))
-        open('scratch/d/%s.c'%a[2:].upper(),'w').write(jumps(hurt(x) if not PL else x))
+        open('scratch/d/%s.c'%a[2:].upper(),'w',encoding='utf-8').write(jumps(player(x) if PL else hurt(x)))
