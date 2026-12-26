@@ -5,6 +5,7 @@
 #include "cCollisionScroll.h"
 #include "cObjBaseArray.h"
 #include "cDataManager.h"
+#include "cEm66.h"
 #include "cEm6b.h"
 #include "cHeatSys.h"
 #include "cOm60.h"
@@ -1851,7 +1852,77 @@ void cEm00::func_0025C010() {
     field_0x3ac |= 0x400;
 }
 
-INCLUDE_ASM(func_0025C1D0__5cEm00);
+void cEm00::func_0025C1D0() {
+    cPlBase *pPl = Getplayer();
+    m_MotionSpeed = pPl->m_MotionSpeed;
+    SetMotionStep(this, m_MotionSpeed);
+    m_MutekiTime = 3.0f;
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        dropWeapon();
+        SetMotion(this, m_pData[806] + (u32)m_pData, m_pData[807] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_AngerTime = 0;
+        m_Rno2++;
+    case 1:
+        m_Flag |= 0x10000;
+        m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
+        *m_pPos += pPl->field_0x550;
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        dropWeapon();
+        SetMotion(this, m_pData[808] + (u32)m_pData, m_pData[809] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 3:
+        m_Flag |= 0x10000;
+        m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
+        *m_pPos += pPl->field_0x550;
+        if (moveMotion(this)) {
+            decHp(8, pPl, 1, 0);
+            g_HeatSys.AddHeatGage(0.5f, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        m_Rno2 = pPl->m_Rno2;
+        break;
+    case 4:
+        dropWeapon();
+        SetMotion(this, m_pData[810] + (u32)m_pData, m_pData[811] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_WorkI[0] = 1;
+        field_0x56e = 15;
+        m_Rno2++;
+    case 5:
+        if (!(field_0x3ac & 8)) {
+            m_Flag |= 0x10000;
+            m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
+        }
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if ((field_0x3ac & SEQ_BLOW1) && m_WorkI[0]) {
+            m_WorkI[0] = 0;
+            decHp(20, pPl, 1, 0);
+            g_HeatSys.AddHeatGage(1.0f, 0);
+        }
+        if (moveMotion(this)) {
+            if (m_Hp <= 0) {
+                func_0025FE30(0x1000000, 0);
+                setRno(2, 2, 0, 0);
+                return;
+            }
+            setNextAfterDamage();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+}
 
 void cEm00::func_0025C5D8() {
     cPlBase *pPl = Getplayer();
@@ -1901,7 +1972,101 @@ void cEm00::func_0025C5D8() {
     }
 }
 
-INCLUDE_ASM(func_0025C830__5cEm00);
+void cEm00::func_0025C830() {
+    cPlBase *pPl = Getplayer();
+    m_MotionSpeed = pPl->m_MotionSpeed;
+    SetMotionStep(this, m_MotionSpeed);
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        dropWeapon();
+        SetMotion(this, m_pData[1544] + (u32)m_pData, m_pData[1545] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_AngerTime = 0;
+        m_Rno2++;
+    case 1:
+        m_MutekiTime = 3.0f;
+        m_Flag |= 0x10000;
+        m_pPos->y = pPl->m_pPos->y;
+        *m_pPos += pPl->field_0x550;
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        dropWeapon();
+        SetMotion(this, m_pData[1546] + (u32)m_pData, m_pData[1547] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_Rno2++;
+    case 3:
+        m_MutekiTime = 3.0f;
+        m_Flag |= 0x10000;
+        m_pPos->y = pPl->m_pPos->y;
+        *m_pPos += pPl->field_0x550;
+        if (moveMotion(this)) {
+            decHp(8, pPl, 1, 0);
+            g_HeatSys.AddHeatGage(1.0f, 0);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        m_Rno2 = pPl->m_Rno2;
+        break;
+    case 4:
+        SetMotion(this, m_pData[1550] + (u32)m_pData, m_pData[1551] + (u32)m_pData, 0, 0.0f, 0, 0);
+        m_WorkI[0] = 1;
+        field_0x56e = 15;
+        m_Rno2++;
+    case 5:
+        m_MutekiTime = 3.0f;
+        m_Flag |= 0x10000;
+        m_pPos->y = pPl->m_pPos->y;
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (moveMotion(this)) {
+            if (m_Hp <= 0) {
+                func_0025FE30(0x1000000, 0);
+                setRno(2, 2, 0, 0);
+                return;
+            }
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        if ((field_0x3ac & SEQ_BLOW1) && m_WorkI[0]) {
+            m_WorkI[0] = 0;
+            decHp(20, pPl, 1, 0);
+            g_HeatSys.AddHeatGage(1.0f, 0);
+        }
+        if ((field_0x3ac & SEQ_NEXT) && (m_Hp > 0)) {
+            pPl->m_Rno2 = 6;
+            m_Rno2 = 6;
+        }
+        break;
+    case 6:
+        SetMotion(this, m_pData[1548] + (u32)m_pData, m_pData[1549] + (u32)m_pData, 0, 0.0f, 0, 0);
+        field_0x56e = 15;
+        m_MutekiTime = 15.0f;
+        m_Rno2++;
+    case 7:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (moveMotion(this)) {
+            if (m_Hp <= 0) {
+                func_0025FE30(0x1000000, 0);
+                setRno(2, 2, 0, 0);
+                return;
+            }
+            setNextAfterAttack();
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+}
 
 INCLUDE_ASM(func_0025CCC0__5cEm00);
 
@@ -1913,7 +2078,81 @@ INCLUDE_ASM(func_0025D678__5cEm00);
 
 INCLUDE_ASM(func_0025DB70__5cEm00);
 
-INCLUDE_ASM(func_0025DE58__5cEm00);
+void cEm00::func_0025DE58() {
+    cPlBase *pPl = Getplayer();
+    m_MotionSpeed = pPl->m_MotionSpeed;
+    SetMotionStep(this, m_MotionSpeed);
+    m_MutekiTime = 3.0f;
+    g_CollSolidManage.SetActive(this, 0);
+    switch (m_Rno2) {
+    case 0:
+        dropWeapon();
+        SetMotion(this, m_pData[3688] + (u32)m_pData, m_pData[3689] + (u32)m_pData, 0, 0.0f, 0, 0);
+        if (m_pEm66) {
+            m_pEm66->setMotion(0x19);
+        }
+        m_AngerTime = 0;
+        m_SeTimer = 0;
+        m_Rno2++;
+    case 1:
+        *m_pPos += pPl->field_0x550;
+        if (moveMotion(this)) {
+            m_Rno2++;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    case 2:
+        dropWeapon();
+        SetMotion(this, m_pData[3690] + (u32)m_pData, m_pData[3691] + (u32)m_pData, 0, 0.0f, 0, 0);
+        if (m_pEm66) {
+            m_pEm66->setMotion(0x1A);
+        }
+        m_WorkI[0] = 1;
+        m_WorkTime[0] = 0.0f;
+        m_Rno2++;
+    case 3:
+        *m_pPos += pPl->field_0x550;
+        if (moveMotion(this)) {
+            m_WorkTime[0] += 1.0f;
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        m_Rno2 = pPl->m_Rno2;
+        break;
+    case 4:
+        dropWeapon();
+        SetMotion(this, m_pData[3692] + (u32)m_pData, m_pData[3693] + (u32)m_pData, 0, 0.0f, 0, 0);
+        if (m_pEm66) {
+            m_pEm66->setMotion(0x1B);
+        }
+        m_WorkI[0] = 1;
+        field_0x56e = 15;
+        m_Rno2++;
+    case 5:
+        if (field_0x56e) {
+            field_0x56e--;
+            *m_pPos += pPl->field_0x550;
+        }
+        if (moveMotion(this)) {
+            cParts *pParts = getParts(4);
+            if (pParts) {
+                cVec pos;
+                pos.x = fRand1_1() * 0.1f;
+                pos.y = fRand1_1() * 0.1f + 0.1f;
+                pos.z = fRand0_1() * 0.1f + 0.2f;
+                pos *= pParts->m_Mtx;
+                SetEffectPos(eEffDataType_0, (eEffId)0x4F, 0, pos, 1.0f, -1);
+            }
+            decHp((int)(m_WorkTime[0] * 20.0f), pPl, 0, 0);
+            g_HeatSys.AddHeatGage(m_WorkTime[0], 0);
+            setRno(1, 4, 0, 2);
+        }
+        addNullSpeed_Rotation(1.0f);
+        addNullSpeed(1.0f);
+        break;
+    }
+}
 
 INCLUDE_ASM(func_0025E248__5cEm00);
 
