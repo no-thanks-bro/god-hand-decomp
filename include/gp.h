@@ -27,6 +27,7 @@ public:
     u64 m_Unknown40; /* 0x40 flag 0x80 */
 };
 
+void *Gp_alloc(u32 size); /* room for a packet of this frame, 0: none is left. GUESS: the name */
 void Gp_draw_poly3(const f32 (*pos)[4], u32 color, u32 num, eOtType otType, u32 otNo);
 void Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *info, eOtType otType, u32 otNo);
 

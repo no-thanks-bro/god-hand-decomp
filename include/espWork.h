@@ -8,6 +8,7 @@
 #include "bit.h"
 #include "espSys.h"
 #include "libvu0.h"
+#include "packet.h"
 #include "vec.h"
 
 /* One effect of the effect data. The rest of it is read by the class of the effect. */
@@ -15,7 +16,13 @@ struct EST_DATA
 {
     enum eFlag2
     {
-        FLAG2_OWN_SPEED = 0x2000 /* espSys::m_SpeedRate does not count */
+        FLAG2_1000 = 0x1000,          /* GUESS: also the alpha of the picture is drawn */
+        FLAG2_OWN_SPEED = 0x2000,     /* espSys::m_SpeedRate does not count */
+        FLAG2_SUB_TIM2 = 0x8000000,   /* the second picture has its own texture, m_Tim2SubNo */
+        FLAG2_SUB_ALPHA = 0x10000000, /* its alpha does not depend on the first one */
+        FLAG2_SUB_COLOR = 0x20000000, /* its colour does not depend on the first one */
+        FLAG2_SUB_BEHIND = 0x40000000, /* it is drawn before the first one */
+        FLAG2_SUB = 0x80000000        /* there is a second picture around the first one, for example a glow */
     };
 
     int m_Flag;              /* 0x000 */
@@ -47,9 +54,13 @@ struct EST_DATA
     u8 field_0x19c[0xF0];    /* 0x19C */
     s16 m_Tim2Type;          /* 0x28C eEffDataType */
     u8 m_IsSameRand;         /* 0x28E */
-    u8 field_0x28f[0x8];     /* 0x28F */
+    u8 field_0x28f[0x5];     /* 0x28F */
+    u8 m_SubFlick;           /* 0x294 how much the size of the second picture changes */
+    u8 m_SubFlickSpeed;      /* 0x295 0: not at all */
+    u8 m_SubBlendId;         /* 0x296 m_BlendId of the second picture */
     u8 m_Tim2SubNo;          /* 0x297 */
-    u8 field_0x298[0x8];     /* 0x298 */
+    u8 m_SubColor[4];        /* 0x298 its colour and alpha; alpha 0 stands for 255 */
+    f32 m_SubScale;          /* 0x29C so much larger it is, in twentieths */
     u32 m_EventObjId;        /* 0x2A0 for getEventObjPtr */
     u8 field_0x2a4[0x4C];    /* 0x2A4 */
     /* size 0x2F0 */
@@ -71,7 +82,7 @@ struct ESP_CONTROL
     int isValid(); /* 1: m_Magic is right */
 
     u32 m_Magic;         /* 0x00 0xCDCDCDCD */
-    int field_0x04;      /* 0x04 ? */
+    f32 m_Scale;         /* 0x04 only with bit 0 of m_Flag */
     f32 m_Alpha;         /* 0x08 only with bit 1 of m_Flag */
     cObj *m_pObj;        /* 0x0C */
     int m_Flag;          /* 0x10 */
@@ -132,6 +143,8 @@ public:
     virtual void vfunc_15();
     virtual void draw(); /* return type ? */
 
+    int calcCorner(sceVu0IVECTOR *pCorner);     /* the four corners on the screen and g_EspCornerQ; returns the depth, below 0: not to be seen. GUESS: the names of both */
+    int calcCornerFlat(sceVu0IVECTOR *pCorner); /* the same without the camera: m_Pos is a place on the screen */
     void addOt(int z, void *pPacket, int unknown); /* puts a packet into the drawing list. GUESS: the name */
     void setAlphaReg(PACKET_REG *pReg);            /* by m_BlendId */
     int stepVanish(); /* 1: it is gone now */
@@ -149,7 +162,7 @@ public:
         }
         return false;
     }
-    bool isFlag(int no) { return (m_Flag >> no) & 1; } /* GUESS: the name */
+    bool isFlag(int no) { return bitTest(m_Flag, no); } /* GUESS: the name */
     /* a speed in the units of the usual speed -> the one of this frame. GUESS: the name */
     void scaleSpeed(cVec &speed) {
         if ((!(m_pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED) && isFlag(FLAG_NO_SPEED_RATE)) || bitCkTop(Sys.m_Flag5e4, cSys::FLAG5E4_SLOW)) {
@@ -250,14 +263,14 @@ public:
     u8 m_BlendId;         /* 0x247 how it is mixed with the picture */
     u8 field_0x248[0x1];  /* 0x248 */
     s8 m_PointNum;        /* 0x249 points of a strip (espStrip) */
-    u8 field_0x24a;       /* 0x24A */
-    u8 field_0x24b;       /* 0x24B */
+    u8 m_NearFade;        /* 0x24A nearer than this (in 2 units of the depth list) it is not drawn, 0: always */
+    u8 m_FadeWidth;       /* 0x24B so far before m_NearFade and m_FarFade it gets fainter */
     u8 m_VanishFrame;     /* 0x24C 0: does not vanish */
     u8 m_VanishCnt;       /* 0x24D whole part of m_VanishTimer */
     u8 field_0x24e[0x2];  /* 0x24E */
     f32 m_VanishTimer;    /* 0x250 */
     f32 m_DepthOffset;    /* 0x254 so far behind its place it is drawn */
-    f32 field_0x258;      /* 0x258 ? */
+    f32 m_SubFlickAng;    /* 0x258 */
     void *m_pTim2Sub;     /* 0x25C */
     f32 field_0x260;      /* 0x260 ? */
     f32 field_0x264;      /* 0x264 ? */
@@ -265,7 +278,7 @@ public:
     f32 field_0x26c;      /* 0x26C ? */
     f32 field_0x270;      /* 0x270 ? */
     u8 field_0x274[0x2];  /* 0x274 */
-    u16 field_0x276;      /* 0x276 */
+    u16 m_FarFade;        /* 0x276 farther than this it is not drawn, 0: always */
     u8 field_0x278[0x8];  /* 0x278 */
     cVec field_0x280;     /* 0x280 ? */
     int field_0x290;      /* 0x290 ? */
@@ -278,14 +291,29 @@ public:
 };
 
 extern int g_iObjCnt; /* 0x3C3BB8 ? */
+extern u16 *g_pEspGifTag; /* 0x61B7A0 the open GIF tag of a packet, or 0. GUESS: the names of both */
+extern f32 g_EspCornerQ[4]; /* 0x61B7A8 1 / w of the four corners */
 
 void InitEspWork();
 espWork *PullEsp(eEspId);
 void PushEsp(espWork *);
+bool isEspUsed(espWork *); /* false also when it is about to be removed. GUESS: the name */
 void MoveEsp();
 void TransEsp();
 void KillEventEsp();
 void EspAllKill();
+
+/* GUESS: the names of both; a tag ends the packet of the one before it */
+inline void closeGifTag() {
+    if (g_pEspGifTag) {
+        *g_pEspGifTag &= ~1;
+    }
+}
+inline void setGifTag(u64 *pReg, u64 tag) {
+    pReg[0] = tag;
+    ((u32 *)pReg)[2] = SCE_GIF_PACKED_AD;
+    ((u32 *)pReg)[3] = 0;
+}
 
 /* GUESS: the name; a parameter of EST_DATA that is 0 stands for the usual value */
 inline f32 getParamOr(f32 param, f32 usual) {

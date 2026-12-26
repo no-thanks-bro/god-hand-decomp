@@ -1,4 +1,5 @@
 image,addr,name,from
+main,0x2fb060,isEspUsed__FP7espWork,ours
 main,0x2fbe50,kill__7espWork,
 main,0x2fcac8,stepVanish__7espBase,
 main,0x2fcf88,vfunc_11__7espBase,
@@ -6,7 +7,11 @@ main,0x2fd078,vfunc_12__7espBase,
 main,0x2fd530,vfunc_13__7espBase,
 main,0x2fd610,vfunc_14__7espBase,
 main,0x2fdd10,vfunc_15__7espBase,
+main,0x2fe0d8,calcCorner__7espBasePA3_i,ours
+main,0x2fe8a0,calcCornerFlat__7espBasePA3_i,ours
 main,0x2feb80,killOf__7espBaseP4cObji,
 main,0x2fec30,vfunc_08__7espBase,
 main,0x2ff748,addOt__7espBaseiPvi,ours
 main,0x3002b0,setAlphaReg__7espBaseP10PACKET_REG,ours
+main,0x61b7a0,g_pEspGifTag,ours
+main,0x61b7a8,g_EspCornerQ,ours

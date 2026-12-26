@@ -15,4 +15,6 @@ public:
 };
 extern cVram cVram_work;
 
+void getTex0Size(const u64 *pTex0, int *pWidth, int *pHeight);
+
 #endif

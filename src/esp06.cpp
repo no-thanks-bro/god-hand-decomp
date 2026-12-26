@@ -1,0 +1,25 @@
+#include "include_asm.h"
+
+INCLUDE_ASM(func_002E8038);
+
+INCLUDE_ASM(func_002E8168);
+
+INCLUDE_ASM(__5esp06);
+
+INCLUDE_ASM(setup__5esp06P12tagEFF_PARAM);
+
+INCLUDE_ASM(update__5esp06);
+
+INCLUDE_ASM(Trans__5esp06);
+
+INCLUDE_ASM(func_002E83D8);
+
+INCLUDE_ASM(func_002E8B38);
+
+INCLUDE_ASM(func_002E8EE8);
+
+INCLUDE_ASM(func_002E9808);
+
+INCLUDE_ASM(__tf5esp06);
+
+INCLUDE_ASM(_$_5esp06);

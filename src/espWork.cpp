@@ -13,7 +13,7 @@ INCLUDE_ASM(func_002FACA8);
 
 INCLUDE_ASM(PushEsp__FP7espWork);
 
-INCLUDE_ASM(func_002FB060);
+INCLUDE_ASM(isEspUsed__FP7espWork);
 
 INCLUDE_ASM(MoveEsp__Fv);
 
@@ -87,9 +87,9 @@ INCLUDE_ASM(func_002FDDA8);
 
 INCLUDE_ASM(func_002FDE60);
 
-INCLUDE_ASM(func_002FE0D8);
+INCLUDE_ASM(calcCorner__7espBasePA3_i);
 
-INCLUDE_ASM(func_002FE8A0);
+INCLUDE_ASM(calcCornerFlat__7espBasePA3_i);
 
 INCLUDE_ASM(Trans__7espBase);
 

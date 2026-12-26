@@ -38,7 +38,18 @@ struct PACKET_REG {
         data = value;
         addr = no;
     }
-};
+} __attribute__((aligned(16)));
+
+/* The same for a packet that is written word by word. GUESS: the names */
+inline void setPacketReg(u64 *p, u64 value, u64 no) {
+    p[0] = value;
+    p[1] = no;
+}
+inline void setPacketSt(u64 *p, f32 s, f32 t) {
+    ((f32 *)p)[0] = s;
+    ((f32 *)p)[1] = t;
+    p[1] = SCE_GS_ST;
+}
 
 /* a tag of the DMA controller; the two last words go to VIF1 */
 struct PACKET_TAG {
