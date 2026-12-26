@@ -1,2 +1,3 @@
 image,addr,name,from
 main,0x289028,StartEscape__5cEma2,ours
+main,0x2896b0,func_002896B0__5cEma2,ours

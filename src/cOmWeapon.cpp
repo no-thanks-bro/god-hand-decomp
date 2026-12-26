@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "cOmWeapon.h"
 #include "bit.h"
 #include "capVu0.h"
@@ -12,6 +11,7 @@
 #include "dbObj.h"
 #include "espSys.h"
 #include "fpu.h"
+#include "include_asm.h"
 #include "math.h"
 #include "motion.h"
 #include "mtx.h"
@@ -71,17 +71,377 @@ cOmWeapon::~cOmWeapon() {
     }
 }
 
-INCLUDE_ASM(Initialize__9cOmWeapon);
+int cOmWeapon::Initialize() {
+    if (!cOmBase::Initialize()) {
+        return 0;
+    }
+    m_pParent = 0;
+    m_ParentParts = 0;
+    m_FallSpeed = 0.0f;
+    switch (m_Id) {
+    default:
+        m_Durability = 100;
+        break;
+    case OBJ_ID_OM61:
+        m_Durability = 120;
+        break;
+    case OBJ_ID_OM62:
+        m_Durability = 90;
+        break;
+    case OBJ_ID_OM63:
+        m_Durability = 60;
+        break;
+    case OBJ_ID_OM68:
+        m_Durability = 150;
+        break;
+    case OBJ_ID_OMB7:
+        m_Durability = 40;
+        break;
+    case OBJ_ID_OMB4:
+        m_Durability = 60;
+        break;
+    case OBJ_ID_OMAD:
+        m_Durability = 60;
+        break;
+    case OBJ_ID_OMAE:
+        m_Durability = 60;
+        break;
+    case OBJ_ID_OMAA:
+        m_Durability = 60;
+        break;
+    case OBJ_ID_OMAB:
+        m_Durability = 60;
+        break;
+    case OBJ_ID_OMAF:
+        m_Durability = 1;
+        break;
+    case OBJ_ID_OM6D:
+        m_Durability = 80;
+        break;
+    case OBJ_ID_OMA9:
+        m_Durability = 90;
+        break;
+    case OBJ_ID_OMA8:
+        m_Durability = 90;
+        break;
+    case OBJ_ID_OM79:
+        m_Durability = 90;
+        break;
+    case OBJ_ID_OM75:
+        m_Durability = 100;
+        break;
+    case OBJ_ID_OM77:
+        m_Durability = 100;
+        break;
+    case OBJ_ID_OM78:
+        m_Durability = 100;
+        break;
+    case OBJ_ID_OM7B:
+        m_Durability = 90;
+        break;
+    case OBJ_ID_OM80:
+        m_Durability = 150;
+        break;
+    case OBJ_ID_OM90:
+        m_Durability = 999;
+        break;
+    }
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_DamageCollNo = m_pDamageGive->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.3f);
+    m_pDamageGive->SetDamageCollActive(false);
+    m_pDamageGive2 = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    if (m_pDamageGive2) {
+        m_DamageCollNo2 = m_pDamageGive2->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.4f);
+        m_pDamageGive2->SetDamageCollActive(false);
+        m_pDamageGive2->setNo46(0x2F);
+        m_pDamageGive2->m_Damage = 50;
+        m_pDamageGive2->SetDmgGiveHitVec(ZeroVec);
+        m_pDamageGive2->clearHandOn();
+    }
+    if (m_Id == OBJ_ID_OMB7) {
+        SetEffect(eEffDataType_58, (eEffId)0x8D, this, 0, 8, (cObj *)-1);
+    }
+    switch (m_Id) {
+    case OBJ_ID_OM69:
+        break;
+    case OBJ_ID_OMAE:
+        EspSys.effDataRegist((eEffDataType)0x206, (void *)(m_pData[3] + (u32)m_pData));
+        SetEffect((eEffDataType)0x206, eEffId_1, this, 0, 8, (cObj *)-1);
+        break;
+    case OBJ_ID_OMB7:
+        SetEffect(eEffDataType_58, (eEffId)0x8D, this, 0, 8, (cObj *)-1);
+        break;
+    case OBJ_ID_OMB8:
+        SetEffect((eEffDataType)0x69, eEffId_4, this, 0, 8, (cObj *)-1);
+        SetEffect((eEffDataType)0x69, (eEffId)9, this, 0, -1, (cObj *)-1);
+        break;
+    case OBJ_ID_OMB9:
+        SetEffect((eEffDataType)0x69, eEffId_5, this, 0, 8, (cObj *)-1);
+        SetEffect((eEffDataType)0x69, (eEffId)10, this, 0, -1, (cObj *)-1);
+        break;
+    case OBJ_ID_OMBA:
+        SetEffect((eEffDataType)0x69, (eEffId)6, this, 0, 8, (cObj *)-1);
+        SetEffect((eEffDataType)0x69, (eEffId)11, this, 0, -1, (cObj *)-1);
+        break;
+    }
+    setMeshDispFromLayer(0x40, false);
+    switch (m_Id) {
+    default:
+        setRno(R0_MOVE, R1_FALL, 2, 0);
+        break;
+    case OBJ_ID_OMA8:
+    case OBJ_ID_OMA9:
+    case OBJ_ID_OMAA:
+    case OBJ_ID_OMAB:
+    case OBJ_ID_OMAD:
+    case OBJ_ID_OMAE:
+    case OBJ_ID_OMB4:
+        setRno(R0_MOVE, R1_FALL, 3, 0);
+        break;
+    case OBJ_ID_OM6A:
+        m_Scale.x = m_Scale.y = m_Scale.z = 1.3f;
+        break;
+    case OBJ_ID_OM82:
+        setRno(R0_MOVE, R1_LEAVE, 0, 0);
+        break;
+    case OBJ_ID_OL2A:
+        setRno(R0_MOVE, R1_APPEAR, 0, 0);
+        break;
+    }
+    if (m_Id == OBJ_ID_OL2A) {
+        bitOn(m_OmFlag, OM_FLAG_NO_SUSPEND);
+    } else {
+        bitOff(m_OmFlag, OM_FLAG_NO_SUSPEND);
+    }
+    m_IsSplash = 0;
+    m_pSubWeapon = 0;
+    if (m_Id == OBJ_ID_OM7B || m_Id == OBJ_ID_OM90) {
+        m_pSubWeapon = (cOmWeapon *)CreateObj(OBJ_ID_OM7C, OBJ_ID_NONE);
+        if (m_pSubWeapon) {
+            cVec pos;
+            cVec rot;
+            m_pSubWeapon->Initialize();
+            *m_pSubWeapon->m_pPos = *m_pPos;
+            m_pSubWeapon->m_PosOld = *m_pPos;
+            m_pSubWeapon->m_Rot.set(0.0f, 0.0f, 0.0f);
+            pos.set(0.0f, 0.0f, 0.0f);
+            rot.set(0.0f, 0.0f, 0.0f);
+            m_pSubWeapon->setParent(this, 2, pos, rot);
+        }
+    }
+    if (m_Id == OBJ_ID_OM76) {
+        m_IdFlag &= ~0x20000000;
+        m_IdFlag |= 0x80000000;
+    }
+    return 1;
+}
 
-INCLUDE_ASM(Move__9cOmWeapon);
+void cOmWeapon::Move() {
+    if (moveBegin()) {
+        if (m_pDamageGive) {
+            m_pDamageGive->setNo46(0);
+            m_pDamageGive->m_Damage = 0;
+            m_pDamageGive->SetDamageCollActive(false);
+        }
+        if (m_pDamageGive2) {
+            m_pDamageGive2->setNo46(0);
+            m_pDamageGive2->m_Damage = 0;
+            m_pDamageGive2->SetDamageCollActive(false);
+        }
+        m_MotionSpeed = g_EmManage.GetSpeedRate();
+        if (m_ReserveTime > 0.0f) {
+            m_ReserveTime -= m_MotionSpeed;
+        }
+        m_IsOnGround = 0;
+        m_IsGetEnable = 0;
+        (this->*R0_func[m_Rno0])();
+        ScrollTexture(m_MotionSpeed);
+        calcParentPos();
+        calcParts();
+        m_PosOld = *m_pPos;
+        m_RotOld = m_Rot;
+        if (!m_pParent && m_pPos->y < -1000.0f) {
+            dieCommon();
+        }
+        if (m_Id == OBJ_ID_OM90) {
+            m_Durability = 999;
+        }
+    }
+}
 
 void cOmWeapon::R0_move() { (this->*R1_func[m_Rno1])(); }
 
-INCLUDE_ASM(R1_fall__9cOmWeapon);
+void cOmWeapon::R1_fall() {
+    f32 rate = g_EmManage.GetSpeedRate();
+    cParts *pRoot = getParts(0);
+    if (m_pParent) {
+        return;
+    }
+    cVec to;
+    cVec from = *m_pPos;
+    cVec hit;
+    switch (m_Rno2) {
+    case 0:
+        field_0x531 = 2;
+        m_Timer = 450.0f;
+        m_SeTimer = 0;
+        m_Rno2++;
+    case 1:
+        if (pRoot) {
+            pRoot->m_Rot.x += rate * (PI / 6.0f);
+        }
+        m_pPos->y += m_FallSpeed * rate;
+        m_FallSpeed -= rate * 0.013f;
+        if (m_FallSpeed < -1.95f) {
+            setRno(R0_DIE, 0, 0, 0);
+            break;
+        }
+        to = *m_pPos;
+        to.y -= 1.0f;
+        from.y += 0.5f;
+        if (ChkLine(from, to, &hit, 0, 2, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+            f32 y = hit.y + 0.15f;
+            if (m_pPos->y < y) {
+                m_pPos->y = y;
+                m_FallSpeed = 0.0f;
+                switch (m_Id) {
+                case OBJ_ID_OM61:
+                default:
+                    Snd.SeCall(SE_BLK_0, 0x115, *this, 0, 0, 0, 0);
+                    break;
+                case OBJ_ID_OM62:
+                case OBJ_ID_OM6D:
+                case OBJ_ID_OM75:
+                case OBJ_ID_OM77:
+                case OBJ_ID_OM78:
+                case OBJ_ID_OMA8:
+                case OBJ_ID_OMA9:
+                case OBJ_ID_OMAA:
+                case OBJ_ID_OMAB:
+                case OBJ_ID_OMAD:
+                case OBJ_ID_OMAE:
+                case OBJ_ID_OMB4:
+                    Snd.SeCall(SE_BLK_0, 0x116, *this, 0, 0, 0, 0);
+                    break;
+                case OBJ_ID_OM63:
+                    Snd.SeCall(SE_BLK_0, 0x11E, *this, 0, 0, 0, 0);
+                    break;
+                case OBJ_ID_OM80:
+                    Snd.SeCall(SE_BLK_0, 0xEA, *this, 0, 0, 0, 0);
+                    break;
+                case OBJ_ID_OMB7:
+                    Snd.SeCall(SE_BLK_2, 0x27, *this, 0, 0, 0, 0);
+                    break;
+                case OBJ_ID_OMAF:
+                    Snd.SeCall(SE_BLK_2, 0xD4, *this, 0, 0, 0, 0);
+                    break;
+                }
+                SetEffect(eEffDataType_0, (eEffId)0x2D, this, 0, -1, (cObj *)-1);
+                m_Rno2++;
+                if (pRoot) {
+                    pRoot->m_Rot.x = 0.0f;
+                    pRoot->m_Rot.y = 0.0f;
+                    pRoot->m_Rot.z = 0.0f;
+                }
+            }
+        }
+        ckWaterSplash();
+        break;
+    case 2:
+        if (--m_SeTimer <= 0) {
+            m_SeTimer = 60;
+            SetEffectPos(eEffDataType_0, (eEffId)0x1B, 0, *m_pPos, 1.0f, -1);
+        }
+        m_IsGetEnable = 1;
+        m_pPos->y += m_FallSpeed * rate;
+        m_FallSpeed -= rate * 0.013f;
+        if (m_FallSpeed < -1.95f) {
+            setRno(R0_DIE, 0, 0, 0);
+            break;
+        }
+        to = *m_pPos;
+        to.y -= 1.0f;
+        from.y += 0.5f;
+        if (ChkLine(from, to, &hit, 0, 2, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+            f32 y = hit.y + 0.15f;
+            if (m_pPos->y < y) {
+                m_pPos->y = y;
+                m_FallSpeed = 0.0f;
+            }
+        }
+        if (m_Id == OBJ_ID_OMAF) {
+            m_Timer -= rate;
+            if (m_Timer <= 0.0f) {
+                setRno(R0_DIE, 0, 0, 0);
+            }
+        }
+        break;
+    case 3:
+        m_IsOnGround = 1;
+        m_IsGetEnable = 1;
+        break;
+    case 4:
+        field_0x531 = -1;
+        m_Timer = 15.0f;
+        m_SeTimer = 0;
+        m_Rno2++;
+    case 5:
+        if (pRoot) {
+            pRoot->m_Rot.x += rate * (PI / 6.0f);
+        }
+        m_pPos->y += m_FallSpeed * rate;
+        m_FallSpeed -= rate * 0.013f;
+        m_Timer -= rate;
+        if (m_Timer <= 0.0f) {
+            setRno(R0_DIE, 0, 0, 0);
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_parent__9cOmWeapon);
+void cOmWeapon::R1_parent() {
+    f32 rate = g_EmManage.GetSpeedRate();
+    if (getId() == OBJ_ID_OMAA || getId() == OBJ_ID_OMAB) {
+        cParts *pParts = getParts(5);
+        if (pParts) {
+            pParts->m_Scale.x -= 0.05f;
+            if (pParts->m_Scale.x < 0.05f) {
+                pParts->m_Scale.x = 0.05f;
+            }
+            pParts->m_Scale.y = pParts->m_Scale.z = pParts->m_Scale.x;
+        }
+    }
+    if (m_Rno2 == 0) {
+        field_0x531 = -1;
+        if (m_Id != OBJ_ID_OMAE && m_Id != OBJ_ID_OMB7) {
+            KillEffect(this, 8, eEspEraseMode_2);
+        }
+        m_Rno2++;
+    }
+    if (m_SwingTime > 0.0f) {
+        m_SwingTime -= rate;
+        cParts *pRoot = getParts(0);
+        if (pRoot) {
+            if (m_SwingTime > 0.0f) {
+                pRoot->m_Rot.y += rate * (PI / 6.0f);
+                pRoot->m_Rot.y = Adjust_theta(pRoot->m_Rot.y);
+            } else {
+                const cVec &rot = m_ParentRot;
+                pRoot->m_Rot = rot;
+            }
+        }
+    }
+}
 
-INCLUDE_ASM(R1_motion__9cOmWeapon);
+void cOmWeapon::R1_motion() {
+    switch (m_Rno2) {
+    case 0:
+        m_Rno2++;
+    case 1:
+        moveMotion(this);
+        break;
+    }
+}
 
 void cOmWeapon::R1_throw() {
     f32 rate = g_EmManage.GetSpeedRate();
@@ -429,11 +789,451 @@ void cOmWeapon::R1_wing() {
     }
 }
 
-INCLUDE_ASM(R1_throwPL__9cOmWeapon);
+void cOmWeapon::R1_throwPL() {
+    pl00 *pl = (pl00 *)Getplayer();
+    f32 rate = g_EmManage.GetSpeedRate();
+    cVec to;
+    cVec from = *m_pPos;
+    cVec hit;
+    cParts *pRoot = getParts(0);
+    cVec dir;
+    switch (m_Rno2) {
+    case 0: {
+        m_Timer = 10.0f;
+        if (m_Id == OBJ_ID_OMAF) {
+            m_Timer = 0.0f;
+        }
+        f32 length = fpuSqrt(m_Speed.x * m_Speed.x + m_Speed.z * m_Speed.z);
+        switch (m_Id) {
+        default:
+            m_Rot.x = 0.0f;
+            m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
+            m_Rot.z = 0.0f;
+            m_Rno3 = 0;
+            break;
+        case OBJ_ID_OM6D:
+        case OBJ_ID_OM77:
+        case OBJ_ID_OM78:
+        case OBJ_ID_OMAA:
+        case OBJ_ID_OMAB:
+            m_Rot.x = -capVu0Atan2(m_Speed.y, length);
+            m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
+            m_Rot.z = 0.0f;
+            m_Speed *= 1.5f;
+            m_Rno3 = 1;
+            m_Timer = 999.0f;
+            break;
+        case OBJ_ID_OM7C:
+            m_Rot.x = -capVu0Atan2(m_Speed.y, length);
+            m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
+            m_Rot.z = 0.0f;
+            m_Rno3 = 1;
+            m_Timer = 999.0f;
+            SetEffect(eEffDataType_0, (eEffId)0x68, this, 0, 8, (cObj *)-1);
+            break;
+        }
+        m_StateTimer = 1;
+        m_LifeTime = 90.0f;
+        field_0x531 = 2;
+        m_Rno2++;
+    }
+    case 1:
+        if (m_StateTimer > 0) {
+            m_StateTimer--;
+        } else {
+            if (m_Rno3 == 0) {
+                m_StateTimer = 4;
+            } else {
+                m_StateTimer = 9999;
+            }
+            switch (m_Id) {
+            case OBJ_ID_OM61:
+            default:
+                Snd.SeCall(SE_BLK_0, 0x12F, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OM62:
+            case OBJ_ID_OM75:
+            case OBJ_ID_OMA8:
+            case OBJ_ID_OMA9:
+            case OBJ_ID_OMAD:
+            case OBJ_ID_OMAE:
+            case OBJ_ID_OMB4:
+                Snd.SeCall(SE_BLK_0, 0x130, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OMB7:
+                Snd.SeCall(SE_BLK_2, 0x23, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OMAF:
+                Snd.SeCall(SE_BLK_2, 0xD5, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OM6D:
+            case OBJ_ID_OM77:
+            case OBJ_ID_OM78:
+            case OBJ_ID_OMAA:
+            case OBJ_ID_OMAB:
+                Snd.SeCall(SE_BLK_0, 0x12F, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, 0x132, *this, 0, 0, 0, 0);
+                break;
+            }
+        }
+        if (m_Rno3 == 0) {
+            if (pRoot) {
+                pRoot->m_Rot.x += rate * (50.0f * PI / 180.0f);
+                pRoot->m_Rot.x = Adjust_theta(pRoot->m_Rot.x);
+            }
+        } else {
+            switch (m_Id) {
+            case OBJ_ID_OM6D:
+            case OBJ_ID_OM77:
+            case OBJ_ID_OM78:
+            case OBJ_ID_OMAA:
+            case OBJ_ID_OMAB:
+                if (pRoot) {
+                    pRoot->m_Rot.z += rate * (50.0f * PI / 180.0f);
+                    pRoot->m_Rot.z = Adjust_theta(pRoot->m_Rot.z);
+                }
+                break;
+            }
+        }
+        *m_pPos += m_Speed * rate;
+        to = *m_pPos;
+        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+            int isCeiling = 0;
+            dir = m_Speed * -1.0f;
+            dir = dir.normalize();
+            dir *= 0.8f;
+            *m_pPos = hit + dir;
+            to = *m_pPos;
+            from = *m_pPos;
+            from.y -= 0.5f;
+            to.y += 0.5f;
+            if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+                isCeiling = 1;
+                m_pPos->y = hit.y - 0.5f;
+            }
+            to = *m_pPos;
+            from = *m_pPos;
+            from.y += 0.5f;
+            to.y -= 0.5f;
+            if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+                f32 y = hit.y + 0.3f;
+                if (m_pPos->y < y) {
+                    m_pPos->y = y;
+                }
+            }
+            switch (m_Id) {
+            case OBJ_ID_OM61:
+            default:
+                Snd.SeCall(SE_BLK_0, 0x115, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OM62:
+            case OBJ_ID_OM6D:
+            case OBJ_ID_OM75:
+            case OBJ_ID_OM77:
+            case OBJ_ID_OM78:
+            case OBJ_ID_OMA8:
+            case OBJ_ID_OMA9:
+            case OBJ_ID_OMAA:
+            case OBJ_ID_OMAB:
+            case OBJ_ID_OMAD:
+            case OBJ_ID_OMAE:
+            case OBJ_ID_OMB4:
+                Snd.SeCall(SE_BLK_0, 0x116, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OM63:
+                Snd.SeCall(SE_BLK_0, 0x11E, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OM80:
+                Snd.SeCall(SE_BLK_0, 0xEA, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OMAF:
+                Snd.SeCall(SE_BLK_2, 0xD4, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OMB7:
+                Snd.SeCall(SE_BLK_2, 0x27, *this, 0, 0, 0, 0);
+                break;
+            case OBJ_ID_OM7C:
+                Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+                m_Rno2 = 2;
+                SetEffectPos(eEffDataType_0, eEffId_12, 0, *m_pPos, 1.0f, -1);
+                return;
+            }
+            setFall();
+            if (isCeiling) {
+                m_FallSpeed = -0.013f;
+            }
+            return;
+        }
+        ckWaterSplash();
+        if (m_Timer > 0.0f) {
+            m_Timer -= rate;
+        } else {
+            m_Speed.y -= rate * 0.013f;
+        }
+        if (m_pDamageGive->m_pHitObj) {
+            if (m_Id == OBJ_ID_OM63 || m_Id == OBJ_ID_OMB7) {
+                Snd.SeCall(SE_BLK_0, 0x137, *this, 0, 0, 0, 0);
+            }
+            if (m_Id != OBJ_ID_OM7C) {
+                SetBreak();
+                return;
+            }
+            Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+            m_Rno2 = 2;
+            SetEffectPos(eEffDataType_0, eEffId_12, 0, *m_pPos, 1.0f, -1);
+            return;
+        }
+        m_pDamageGive->setKind(DMG_KIND_0);
+        m_pDamageGive->setNo46(0x33);
+        m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.8f);
+        m_pDamageGive->SetDamageCollActive(true);
+        m_pDamageGive->clearHandOn();
+        m_pDamageGive->SetDmgGiveHitVec(m_Speed);
+        switch (m_Id) {
+        case OBJ_ID_OM61:
+        default:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 70.0f);
+            m_pDamageGive->setHandOn(0, 0x111);
+            break;
+        case OBJ_ID_OM62:
+        case OBJ_ID_OM7B:
+        case OBJ_ID_OM90:
+        case OBJ_ID_OMA9:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 53.0f);
+            m_pDamageGive->setHandOn(0, 0x112);
+            break;
+        case OBJ_ID_OMA8:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
+            m_pDamageGive->setHandOn(0, 0x112);
+            break;
+        case OBJ_ID_OMAD:
+        case OBJ_ID_OMAE:
+        case OBJ_ID_OMB4:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
+            m_pDamageGive->setHandOn(0, 0x112);
+            break;
+        case OBJ_ID_OMAA:
+        case OBJ_ID_OMAB:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 70.0f);
+            m_pDamageGive->setHandOn(0, 0xF0);
+            break;
+        case OBJ_ID_OM6D:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 175.0f);
+            m_pDamageGive->setHandOn(0, 0xF0);
+            break;
+        case OBJ_ID_OM75:
+        case OBJ_ID_OM77:
+        case OBJ_ID_OM78:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 175.0f);
+            m_pDamageGive->setHandOn(0, 0xF0);
+            break;
+        case OBJ_ID_OM63:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 88.0f);
+            m_pDamageGive->setHandOn(0, 0x11D);
+            break;
+        case OBJ_ID_OMB7:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 70.0f);
+            m_pDamageGive->setHandOn(0, 0x11D);
+            break;
+        case OBJ_ID_OM80:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 14.0f);
+            m_pDamageGive->setHandOn(0, 0x11D);
+            break;
+        case OBJ_ID_OM68:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
+            m_pDamageGive->setHandOn(0, 0x111);
+            break;
+        case OBJ_ID_OM79:
+            m_pDamageGive->setNo46(0x35);
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
+            m_pDamageGive->setHandOn(0, 0x12B);
+            break;
+        case OBJ_ID_OMAF:
+            m_pDamageGive->setNo46(0x32);
+            m_pDamageGive->m_Damage = 3;
+            m_pDamageGive->setHandOn(0, 0x11D);
+            break;
+        case OBJ_ID_OM7C:
+            m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 500.0f);
+            m_pDamageGive->setHandOn(0, 0x123);
+            break;
+        }
+        m_LifeTime -= rate;
+        if (m_LifeTime <= 0.0f) {
+            setRno(R0_DIE, 0, 0, 0);
+        }
+        break;
+    case 2:
+        m_LifeTime = 2.0f;
+        m_Rno2++;
+    case 3:
+        m_pDamageGive->setKind(DMG_KIND_0);
+        m_pDamageGive->setNo46(0x33);
+        m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 8.0f);
+        m_pDamageGive->SetDamageCollActive(true);
+        m_pDamageGive->clearHandOn();
+        m_pDamageGive->SetDmgGiveHitVec(m_Speed);
+        m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 80.0f);
+        m_pDamageGive->setHandOn(0, 0x123);
+        m_LifeTime -= rate;
+        if (m_LifeTime <= 0.0f) {
+            setRno(R0_DIE, 0, 0, 0);
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_break__9cOmWeapon);
+void cOmWeapon::R1_break() {
+    f32 rate = g_EmManage.GetSpeedRate();
+    switch (m_Rno2) {
+    case 0:
+        KillEffect(this, 8, eEspEraseMode_2);
+        m_Rno2++;
+    case 1:
+        switch (m_Id) {
+        case OBJ_ID_OM61:
+        case OBJ_ID_OM62:
+        case OBJ_ID_OM63:
+        case OBJ_ID_OM68:
+        case OBJ_ID_OM6D:
+        case OBJ_ID_OM75:
+        case OBJ_ID_OM77:
+        case OBJ_ID_OM78:
+        case OBJ_ID_OM79:
+        case OBJ_ID_OM7B:
+        case OBJ_ID_OM80:
+        case OBJ_ID_OM90:
+        case OBJ_ID_OMA8:
+        case OBJ_ID_OMA9:
+        case OBJ_ID_OMAA:
+        case OBJ_ID_OMAB:
+        case OBJ_ID_OMAD:
+        case OBJ_ID_OMAE:
+        case OBJ_ID_OMAF:
+        case OBJ_ID_OMB4:
+        case OBJ_ID_OMB7:
+        {
+            cParts *pParts = getParts(1);
+            if (pParts) {
+                pParts->m_Rot.x += rate * (50.0f * PI / 180.0f);
+                pParts->m_pLocalPos->z += rate * 0.05f;
+                pParts->m_pLocalPos->x += rate * 0.02f;
+            }
+            pParts = getParts(2);
+            if (pParts) {
+                pParts->m_Rot.x += rate * -(50.0f * PI / 180.0f);
+                pParts->m_pLocalPos->z -= rate * 0.05f;
+                pParts->m_pLocalPos->x += rate * 0.02f;
+            }
+            m_pPos->y += m_FallSpeed;
+            m_FallSpeed -= 0.013f;
+            break;
+        }
+        default: {
+            cParts *pRoot = getParts(0);
+            if (pRoot) {
+                pRoot->m_Rot.x += rate * (50.0f * PI / 180.0f);
+            }
+            m_pPos->y += m_FallSpeed;
+            m_FallSpeed -= 0.013f;
+            break;
+        }
+        case OBJ_ID_OMB8:
+        case OBJ_ID_OMB9:
+        case OBJ_ID_OMBA:
+            for (u32 i = 0; i < PIECE_NUM; i++) {
+                cParts *pParts = getParts(i + 1);
+                if (!pParts) {
+                    break;
+                }
+                PIECE *pPiece = &m_Piece[i];
+                pParts->m_Rot += pPiece->m_RotSpeed * rate;
+                Adjust_theta_vec(pParts->m_Rot);
+                *pParts->m_pLocalPos += pPiece->m_Speed * rate;
+                pPiece->m_Speed.y -= rate * 0.013f;
+            }
+            break;
+        }
+        m_Color.w -= 0.02f;
+        m_ModelFlag |= MODEL_FADE;
+        if (m_Color.w <= 0.0f) {
+            m_Color.w = 0.0f;
+            setRno(R0_DIE, 0, 0, 0);
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_orbit__9cOmWeapon);
+void cOmWeapon::R1_orbit() {
+    f32 rate = g_EmManage.GetSpeedRate();
+    cGameObj *pCenter = m_pCenter;
+    cMatrix mtx;
+    cVec goal;
+    cVec dir;
+    switch (m_Rno2) {
+    case 0:
+        field_0x531 = 2;
+        m_Timer = 300.0f;
+        m_Timer2 = 0.005f;
+        m_Rno2++;
+    case 1:
+        if (pCenter) {
+            m_pPos->y += m_Timer2 * rate;
+            if (m_pPos->y > pCenter->m_pPos->y + 2.0f) {
+                m_Timer2 -= rate * 0.01f;
+                if (m_Timer2 <= 0.0f) {
+                    m_Rno2++;
+                }
+            } else {
+                m_Timer2 += rate * 0.002f;
+                if (m_Timer2 > 0.15f) {
+                    m_Timer2 = 0.15f;
+                }
+            }
+        }
+        m_Timer -= rate;
+        if (m_Timer <= 0.0f) {
+            SetBreak();
+        }
+        break;
+    case 2:
+        if (pCenter) {
+            cVec ofs;
+            ofs = *m_pPos - *pCenter->m_pPos;
+            m_CenterAng = capVu0Atan2(ofs.x, ofs.z);
+            m_CenterPos.x = 0.0f;
+            m_CenterPos.y = ofs.y;
+            f32 lengthSq = ofs.x * ofs.x + ofs.z * ofs.z;
+            m_CenterPos.z = sqrtf(lengthSq);
+        }
+        field_0x531 = 2;
+        m_Timer = 300.0f;
+        m_Timer2 = PI / 180.0f;
+        m_Rno2++;
+    case 3: {
+        g_EmManage.callSe();
+        MtxInitRotY(mtx, m_CenterAng);
+        if (pCenter) {
+            MtxSetTrans(mtx, *pCenter->m_pPos);
+        }
+        goal = mtx * m_CenterPos;
+        m_CenterAng += m_Timer2 * rate;
+        m_CenterAng = Adjust_theta(m_CenterAng);
+        m_Timer2 += PI / 180.0f;
+        if (m_Timer2 > 20.0f * (PI / 180.0f)) {
+            m_Timer2 = 20.0f * (PI / 180.0f);
+        }
+        dir = goal - *m_pPos;
+        dir *= rate * 0.2f;
+        *m_pPos += dir;
+        m_Timer -= rate;
+        if (m_Timer <= 0.0f) {
+            SetBreak();
+        }
+        break;
+    }
+    }
+}
 
 void cOmWeapon::R1_shot() {
     f32 rate = g_EmManage.GetSpeedRate();
@@ -645,13 +1445,320 @@ void cOmWeapon::R1_drop() {
     }
 }
 
-INCLUDE_ASM(R1_homing__9cOmWeapon);
+void cOmWeapon::R1_homing() {
+    cPlBase *pl = Getplayer();
+    f32 rate = g_EmManage.GetSpeedRate();
+    cVec to;
+    cVec from = *m_pPos;
+    cVec hit;
+    cMatrix mtx;
+    cVec goal;
+    cVec dir;
+    goal = *pl->m_pPos;
+    goal.y += 1.6f;
+    f32 dist = capVu0MagnitudeSqXZ(*m_pPos, *pl->m_pPos);
+    f32 length;
+    switch (m_Rno2) {
+    case 0:
+        SetEffect((eEffDataType)0xCD, (eEffId)0x19, this, 0, 8, (cObj *)-1);
+        length = fpuSqrt(m_Speed.x * m_Speed.x + m_Speed.z * m_Speed.z);
+        m_Rot.x = -capVu0Atan2(m_Speed.y, length);
+        m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
+        m_Rot.z = 0.0f;
+        m_LifeTime = 300.0f;
+        field_0x531 = 2;
+        m_Timer = 20.0f;
+        if (g_EmManage.getSerialNo() & 1) {
+            m_Timer2 = PI / 180.0f;
+        } else {
+            m_Timer2 = -(PI / 180.0f);
+        }
+        m_TurnSpeed = PI / 180.0f;
+        m_Speed.x = 0.0f;
+        m_Speed.y = 0.0f;
+        m_Speed.z = 0.3f;
+        m_Rno2++;
+    case 1: {
+        if (m_Timer > 0.0f) {
+            m_Timer -= rate;
+            if (m_Timer <= 13.0f) {
+                m_Rot.x -= rate * (24.0f * (PI / 180.0f));
+                m_Rot.x = Adjust_theta(m_Rot.x);
+                m_pPos->y += rate * 0.13f;
+            }
+            m_Rot.y += m_Timer2 * rate;
+            m_Rot.y = Adjust_theta(m_Rot.y);
+        } else {
+            m_TurnSpeed += rate * (0.1f * (PI / 180.0f));
+            if (m_TurnSpeed > 4.5f * (PI / 180.0f)) {
+                m_TurnSpeed = 4.5f * (PI / 180.0f);
+            }
+            if (dist > 9.0f) {
+                SetTgtTurn(goal, m_TurnSpeed * rate);
+            }
+            if (dist > 0.25f) {
+                dir = goal - *m_pPos;
+                length = fpuSqrt(dir.x * dir.x + dir.z * dir.z);
+                m_Rot.x += Turn_dest_dir(m_Rot.x, -capVu0Atan2(dir.y, length), m_TurnSpeed * rate);
+                m_Rot.x = Adjust_theta(m_Rot.x);
+            }
+            m_Speed.z += rate * 0.005f;
+            if (CoreSave.getGameLevel() == 5) {
+                if (m_Speed.z > 1.0f) {
+                    m_Speed.z = 1.0f;
+                }
+            } else {
+                if (m_Speed.z > 0.5f) {
+                    m_Speed.z = 0.5f;
+                }
+            }
+        }
+        MtxInitRotVec(mtx, m_Rot, 0);
+        dir = mtx * m_Speed;
+        *m_pPos += dir * rate;
+        to = *m_pPos;
+        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+            *m_pPos = hit;
+            m_Rno2 = 2;
+            break;
+        }
+        m_pDamageGive->setKind(DMG_KIND_1);
+        m_pDamageGive->setNo46(0x3E);
+        m_pDamageGive->m_Damage = 60;
+        if (m_pTarget) {
+            switch (m_pTarget->field_0x564) {
+            case OBJ_ID_EM75:
+            default:
+                m_pDamageGive->m_Damage = 60;
+                break;
+            case OBJ_ID_EM76:
+                m_pDamageGive->m_Damage = 120;
+                break;
+            }
+        }
+        m_pDamageGive->SetDamageCollActive(true);
+        m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
+        m_pDamageGive->setHandOn(0, 0x123);
+        m_pDamageGive->SetDmgGiveHitVec(dir);
+        g_EmManage.func_00292F70(*m_pPos);
+        if (m_pDamageGive->m_pHitObj) {
+            m_Rno2 = 2;
+            break;
+        }
+        m_LifeTime -= rate;
+        if (m_LifeTime <= 0.0f) {
+            m_Rno2 = 2;
+        }
+        break;
+    }
+    case 2:
+        KillEffect(this, 8, eEspEraseMode_2);
+        SetEffectPos((eEffDataType)0xCD, (eEffId)0x13, 0, *m_pPos, 1.0f, -1);
+        Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+        m_StateTimer = 2;
+        m_Rno2++;
+    case 3:
+        if (--m_StateTimer <= 0) {
+            setRno(R0_DIE, 0, 0, 0);
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_homing2__9cOmWeapon);
+void cOmWeapon::R1_homing2() {
+    cPlBase *pl = Getplayer();
+    f32 rate = g_EmManage.GetSpeedRate();
+    cVec to;
+    cVec from = *m_pPos;
+    cVec hit;
+    cMatrix mtx;
+    cVec goal;
+    cVec dir;
+    goal = *pl->m_pPos;
+    goal.y += 1.8f;
+    f32 length;
+    switch (m_Rno2) {
+    case 0:
+        SetEffect((eEffDataType)0xCD, (eEffId)0x1A, this, 0, 8, (cObj *)-1);
+        length = fpuSqrt(m_Speed.x * m_Speed.x + m_Speed.z * m_Speed.z);
+        m_Rot.x = -capVu0Atan2(m_Speed.y, length);
+        m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
+        m_Rot.z = 0.0f;
+        m_LifeTime = 300.0f;
+        field_0x531 = 2;
+        m_Timer = 30.0f;
+        m_TurnSpeed = 0.0f;
+        if (irand() & 1) {
+            m_Timer2 = 0.2f * (PI / 180.0f);
+        } else {
+            m_Timer2 = -(0.2f * (PI / 180.0f));
+        }
+        m_Speed.x = 0.0f;
+        m_Speed.y = 0.0f;
+        m_Speed.z = 0.05f;
+        m_Rno2++;
+    case 1: {
+        dir.x = capVu0Cos(m_TurnSpeed) * rate * 0.1f;
+        dir.y = capVu0Sin(m_TurnSpeed) * rate * 0.1f;
+        dir.z = 0.0f;
+        MtxInitRotVec(mtx, m_Rot, 0);
+        m_TurnSpeed += rate * (30.0f * (PI / 180.0f));
+        m_TurnSpeed = Adjust_theta(m_TurnSpeed);
+        *m_pPos += dir;
+        if (m_Timer > 0.0f) {
+            m_Timer -= rate;
+            f32 turn = rate * (6.0f * (PI / 180.0f));
+            SetTgtTurn(goal, turn);
+            dir = goal - *m_pPos;
+            length = fpuSqrt(dir.x * dir.x + dir.z * dir.z);
+            m_Rot.x += Turn_dest_dir(m_Rot.x, -capVu0Atan2(dir.y, length), turn);
+            m_Rot.x = Adjust_theta(m_Rot.x);
+        } else {
+            m_Speed.z += rate * 0.25f;
+            if (CoreSave.getGameLevel() == 5) {
+                if (m_Speed.z > 2.0f) {
+                    m_Speed.z = 2.0f;
+                }
+            } else {
+                if (m_Speed.z > 1.5f) {
+                    m_Speed.z = 1.5f;
+                }
+            }
+        }
+        MtxInitRotVec(mtx, m_Rot, 0);
+        dir = mtx * m_Speed;
+        m_Speed.z += rate * 0.005f;
+        if (m_Speed.z > 0.2f) {
+            m_Speed.z = 0.2f;
+        }
+        *m_pPos += dir * rate;
+        to = *m_pPos;
+        if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
+            *m_pPos = hit;
+            m_Rno2 = 2;
+        }
+        m_pDamageGive->setKind(DMG_KIND_1);
+        m_pDamageGive->setNo46(0x3E);
+        m_pDamageGive->m_Damage = 60;
+        if (m_pTarget) {
+            switch (m_pTarget->field_0x564) {
+            case OBJ_ID_EM75:
+            default:
+                m_pDamageGive->m_Damage = 60;
+                break;
+            case OBJ_ID_EM76:
+                m_pDamageGive->m_Damage = 120;
+                break;
+            }
+        }
+        m_pDamageGive->SetDamageCollActive(true);
+        m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
+        m_pDamageGive->setHandOn(0, 0x111);
+        m_pDamageGive->SetDmgGiveHitVec(dir);
+        g_EmManage.func_00292F70(*m_pPos);
+        m_LifeTime -= rate;
+        if (m_LifeTime <= 0.0f) {
+            m_Rno2 = 2;
+        }
+        break;
+    }
+    case 2:
+        KillEffect(this, 8, eEspEraseMode_2);
+        SetEffectPos((eEffDataType)0xCD, (eEffId)0x13, 0, *m_pPos, 1.0f, -1);
+        Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+        m_StateTimer = 2;
+        m_Rno2++;
+    case 3:
+        if (--m_StateTimer <= 0) {
+            setRno(R0_DIE, 0, 0, 0);
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(R1_fly__9cOmWeapon);
+void cOmWeapon::R1_fly() {
+    f32 rate = g_EmManage.GetSpeedRate();
+    cMatrix mtx;
+    cVec up;
+    switch (m_Rno2) {
+    case 0:
+        m_LifeTime = 30.0f;
+        m_Rno2++;
+    case 1: {
+        m_Rot.x += rate * (10.0f * (PI / 180.0f));
+        m_Rot.x = Adjust_theta(m_Rot.x);
+        MtxInitRotVec(mtx, m_Rot, 0);
+        up.x = 0.0f;
+        up.y = -0.1f;
+        up.z = 0.0f;
+        up *= mtx;
+        *m_pPos += up * rate;
+        *m_pPos += m_Speed * rate;
+        m_LifeTime -= rate;
+        if (m_LifeTime <= 0.0f) {
+            m_Color.w -= rate * 0.1f;
+            if (m_Color.w <= 0.0f) {
+                setRno(R0_DIE, 0, 0, 0);
+            }
+        }
+        break;
+    }
+    }
+}
 
-INCLUDE_ASM(R1_jump__9cOmWeapon);
+void cOmWeapon::R1_jump() {
+    f32 rate = g_EmManage.GetSpeedRate();
+    cParts *pRoot = getParts(0);
+    switch (m_Rno2) {
+    case 0: {
+        m_Speed.x = 0.0f;
+        m_Speed.y = 0.0f;
+        m_Speed.z = 0.1f;
+        m_FallSpeed = 0.013f;
+        cEmBase *pEm = g_EmManage.SearchEma2(*m_pPos, 10.0f);
+        m_LifeTime = 30.0f;
+        if (pEm) {
+            cVec goal;
+            goal = *pEm->m_pPos;
+            goal.y += 1.8f;
+            m_Speed = goal - *m_pPos;
+            f32 length = fpuSqrt(m_Speed.x * m_Speed.x + m_Speed.z * m_Speed.z);
+            f32 height = m_Speed.y;
+            if (height < 0.0f) {
+                height = -height;
+            }
+            f32 time = fpuSqrt(height / m_FallSpeed) + 20.0f;
+            m_Speed.y = 0.0f;
+            m_Speed = m_Speed.normalize() * (length / time);
+            m_Speed.y = m_FallSpeed * 10.0f;
+            m_LifeTime = time - 2.0f;
+        }
+        fpuSqrt(m_Speed.x * m_Speed.x + m_Speed.z * m_Speed.z); /* not used */
+        m_Rot.x = -10.0f * (PI / 180.0f);
+        m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
+        m_Rot.z = 0.0f;
+        m_StateTimer = 1;
+        field_0x531 = 2;
+        m_Rno2++;
+    }
+    case 1:
+        if (pRoot) {
+            pRoot->m_Rot.y += rate * (PI / 6.0f);
+        }
+        *m_pPos += m_Speed * rate;
+        m_Speed.y -= m_FallSpeed * rate;
+        g_EmManage.func_00292F70(*m_pPos);
+        m_LifeTime -= rate;
+        if (m_LifeTime <= 0.0f) {
+            cEma2 *pEm = (cEma2 *)g_EmManage.SearchEma2(*m_pPos, 10.0f);
+            if (pEm) {
+                pEm->func_002896B0();
+            }
+            setRno(R0_DIE, 0, 0, 0);
+        }
+        break;
+    }
+}
 
 void cOmWeapon::R1_vanish() {
     f32 rate = g_EmManage.GetSpeedRate();
@@ -870,7 +1977,40 @@ void cOmWeapon::setFall() {
     }
 }
 
-INCLUDE_ASM(setFly__9cOmWeapon);
+void cOmWeapon::setFly() {
+    if (m_pParent) {
+        cVec pos;
+        cParts *pRoot = getParts(0);
+        m_PosOld = *m_pParent->m_pPos;
+        pos = *m_pParent->m_pPos;
+        if (pRoot) {
+            pos.y = pRoot->m_pPos->y;
+        } else {
+            pos.y = m_pPos->y;
+        }
+        m_PosOld = pos;
+        *m_pPos = pos;
+    }
+    m_Color.w = 1.0f;
+    m_ModelFlag &= ~MODEL_FADE;
+    m_pParent = 0;
+    m_FallSpeed = 0.065f;
+    cMatrix mtx;
+    MtxInitRotY(mtx, Getplayer()->m_Rot.y);
+    m_Speed.x = 0.1f;
+    m_Speed.y = 0.05f;
+    m_Speed.z = -0.1f;
+    m_Speed *= mtx;
+    cParts *pRoot = getParts(0);
+    if (pRoot) {
+        pRoot->m_pParentParts = this;
+        pRoot->m_Rot.x = 0.0f;
+        pRoot->m_Rot.y = 0.0f;
+        pRoot->m_Rot.z = 0.0f;
+        calcParts();
+        setRno(R0_MOVE, R1_FLY, 0, 0);
+    }
+}
 
 void cOmWeapon::setDiscard() {
     if (m_pParent) {
@@ -990,7 +2130,34 @@ void cOmWeapon::setOrbit(cGameObj *pCenter) {
     }
 }
 
-INCLUDE_ASM(setShot__9cOmWeaponi);
+void cOmWeapon::setShot(int isAbove) {
+    cPlBase *pl = Getplayer();
+    cVec speed;
+    if (m_pParent) {
+        m_PosOld = *m_pParent->m_pPos;
+    }
+    m_Color.w = 1.0f;
+    m_ModelFlag &= ~MODEL_FADE;
+    m_pParent = 0;
+    m_FallSpeed = 0.0f;
+    cParts *pRoot = getParts(0);
+    if (pRoot) {
+        pRoot->m_pParentParts = this;
+        pRoot->m_Rot.x = 0.0f;
+        pRoot->m_Rot.y = 0.0f;
+        pRoot->m_Rot.z = 0.0f;
+        calcParts();
+        speed = *pl->m_pPos - *m_pPos;
+        speed = speed.normalize();
+        speed *= 1.0f;
+        m_Speed = speed;
+        if (!isAbove) {
+            setRno(R0_MOVE, R1_SHOT, 0, 0);
+        } else {
+            setRno(R0_MOVE, R1_SHOT_ABOVE, 0, 0);
+        }
+    }
+}
 
 void cOmWeapon::setFollow(cGameObj *pTarget) {
     if (m_pParent) {
@@ -1157,7 +2324,70 @@ int cOmWeapon::SetDamage(int damage) {
     return 0;
 }
 
-INCLUDE_ASM(SetBreak__9cOmWeapon);
+void cOmWeapon::SetBreak() {
+    if (m_pParent) {
+        m_PosOld = *m_pParent->m_pPos;
+    }
+    m_Color.w = 1.0f;
+    m_ModelFlag &= ~MODEL_FADE;
+    m_pParent = 0;
+    m_FallSpeed = 0.013f * 7.0f;
+    cParts *pRoot = getParts(0);
+    if (pRoot) {
+        pRoot->m_pParentParts = this;
+        pRoot->m_Rot.x = 0.0f;
+        pRoot->m_Rot.y = 0.0f;
+        pRoot->m_Rot.z = 0.0f;
+        calcParts();
+        setRno(R0_MOVE, R1_BREAK, 0, 0);
+        setMeshDispFromLayer(0, false);
+        setMeshDispFromLayer(0x40, true);
+        switch (m_Id) {
+        case OBJ_ID_OM61:
+        default:
+            Snd.SeCall(SE_BLK_0, 0x115, *this, 0, 0, 0, 0);
+            break;
+        case OBJ_ID_OM62:
+        case OBJ_ID_OM6D:
+        case OBJ_ID_OM75:
+        case OBJ_ID_OM77:
+        case OBJ_ID_OM78:
+        case OBJ_ID_OMA8:
+        case OBJ_ID_OMA9:
+        case OBJ_ID_OMAA:
+        case OBJ_ID_OMAB:
+        case OBJ_ID_OMAD:
+        case OBJ_ID_OMAE:
+        case OBJ_ID_OMB4:
+            Snd.SeCall(SE_BLK_0, 0x116, *this, 0, 0, 0, 0);
+            break;
+        case OBJ_ID_OM63:
+        case OBJ_ID_OM80:
+        case OBJ_ID_OMB7:
+            Snd.SeCall(SE_BLK_0, 0x11D, *this, 0, 0, 0, 0);
+            break;
+        case OBJ_ID_OMAF:
+            Snd.SeCall(SE_BLK_2, 0xD4, *this, 0, 0, 0, 0);
+        case OBJ_ID_OMB8:
+        case OBJ_ID_OMB9:
+        case OBJ_ID_OMBA:
+            Snd.SeCall(SE_BLK_0, 0x11C, *this, 0, 0, 0, 0);
+            break;
+        }
+        for (u32 i = 0; i < PIECE_NUM; i++) {
+            if (!getParts(i + 1)) {
+                break;
+            }
+            PIECE *pPiece = &m_Piece[i];
+            pPiece->m_Speed.x = fRand1_1() * 0.3f;
+            pPiece->m_Speed.y = fRand0_1() * 0.6f;
+            pPiece->m_Speed.z = fRand1_1() * 0.3f;
+            pPiece->m_RotSpeed.x = fRand1_1() * (PI / 6.0f);
+            pPiece->m_RotSpeed.y = fRand1_1() * (PI / 6.0f);
+            pPiece->m_RotSpeed.z = fRand1_1() * (PI / 6.0f);
+        }
+    }
+}
 
 void cOmWeapon::reserve() { m_ReserveTime = 450.0f; }
 

@@ -71,3 +71,5 @@ main,0x1d0b30,setSwingTime__9cOmWeaponf,ours
 main,0x1d0b38,ckWaterSplash__9cOmWeapon,ours
 main,0x1d0c10,getSubWeapon__9cOmWeapon,ours
 main,0x1d0c18,clearSubWeapon__9cOmWeapon,ours
+main,0x3bde88,R0_func,static
+main,0x3bde98,R1_func,static
