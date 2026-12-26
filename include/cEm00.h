@@ -372,7 +372,7 @@ public:
     void func_00247588();
     void func_00247708();
     void func_002477F0();
-    void func_002478B8();
+    static void endSit(cEm00 *pEm); /* GUESS: the name; the player has pressed the button beside him */
     void func_002478D8();
     void func_00247B18();
     void func_00247E60();
@@ -381,9 +381,9 @@ public:
     void func_00248D00();
     void func_00248FE0();
     void func_00249250();
-    void func_002495E0(f32 a);
-    void func_00249770(f32 a);
-    void func_002498A8(f32 a);
+    void approachArenaEdge(f32 a);
+    void moveArenaEdge(f32 a);
+    void setArenaEdge(f32 a);
     void func_00249960();
     void func_00249AB0();
     void func_00249EF8();
@@ -396,9 +396,9 @@ public:
     void func_0024B218();
     void func_0024B3D0();
     void func_0024B660();
-    int func_0024BB68();
-    int func_0024BDA0();
-    int func_0024BF20();
+    int ckClimbWall();
+    int ckJumpUp();
+    int ckHitBackWall();
     void func_0024C0F0();
     void func_0024C3C8();
     void func_0024DA80();
@@ -586,7 +586,7 @@ public:
     cOmWeapon *field_0x708;       /* 0x708 */
     cOmItem *field_0x70c;         /* 0x70C */
     cOmWeapon *field_0x710[8];    /* 0x710 */
-    cOmBase *field_0x730;         /* 0x730 */
+    cOmWeapon *field_0x730;       /* 0x730 */
     cOmBase *field_0x734;         /* 0x734 */
     cOmWeapon *field_0x738;       /* 0x738 */
     cObj *field_0x73c;            /* 0x73C */

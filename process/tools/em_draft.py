@@ -321,6 +321,89 @@ def late(t):
     t=re.sub(r'\(?func_00293120\(\w+\) != 0\)? \|\| \(?\w+->CkPlCatched\(\) != 0\)?','g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()',t)
     t=re.sub(r' == 0\) \{',r' == 0) {',t)
     return t
+def raw(a):
+    """What m2c wrote for a function, with the pointers of the vectors; scratch/d/ADDR.raw keeps it: delete it after a rename."""
+    f='scratch/d/%s.raw'%a[2:].upper(); os.makedirs('scratch/d',exist_ok=True)
+    if os.path.exists(f): return open(f,encoding='utf-8').read()
+    def run(*o): return subprocess.run(['python3','tools/funcasm.py','main:'+a]+list(o),stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
+    t='\n'+bases(run('--draft'),run())
+    open(f,'w',encoding='utf-8').write(t)
+    return t
+def bases(t,s):
+    """m2c does not say what the registers of its unknown vector instructions hold: read it from the assembly."""
+    S=[re.sub(r'^\s*/\*.*?\*/\s*','',l).strip() for l in s.split('\n')]; L=[l.split('#')[0].strip() for l in S]
+    V=r'(?:lqc2|sqc2)\s+\$vf\d+, (?:(0x\w+))?\((\$\w+)\)'
+    L=[l.replace(', 0x0($',', ($') for l in L]
+    at=[i for i,l in enumerate(L) if re.match(V,l)]
+    def val(i,r,n=0):
+        """the vector that the register r points to in line i"""
+        if n>6: return None
+        for j in range(i-1,-1,-1):
+            l=L[j]
+            m=re.match(r'(\w+(?:\.\w+)?)\s+(\$\w+)(?:, (.*))?$',l)
+            if r=='$v0' and l.startswith('jal') and j<i-1:
+                m=re.match(r'jal\s+(\w+)',l); return 'CALL '+m.group(1).split('__')[0]
+            if not m or m.group(2)!=r or m.group(1).startswith(('sw','sb','sh','sd','sq','beq','bne','bgt','blt','bge','ble','c.')): continue
+            if m.group(1)!='lw' and re.match(r'(?:beq|bne|b)\w*\s',L[j-1]) and 'l ' in L[j-1].split('$')[0]: pass
+            o,x=m.group(1),m.group(3) or ''
+            if o=='daddu' and x.endswith('$zero'): 
+                y=x.split(',')[0]
+                return 'this' if y=='$a0' and j<45 else val(j,y,n+1)
+            q=re.match(r'(0x\w+)?\((\$\w+)\)',x)
+            if o=='lw' and q:
+                b=val(j,q.group(2),n+1)
+                if not b: return None
+                b={'this':'','CALL Getplayer':'Getplayer()->'}.get(b,b.strip('*&')+'->' if not b.startswith('CALL') else None)
+                if b is None: return None
+                k=int(q.group(1) or '0',16); return '*'+b+(off.get(k,'unk%X'%k) if k!=0xF0 else 'm_pPos')
+            q=re.match(r'(\$\w+), (0x\w+)$',x)
+            if o=='addiu' and q:
+                if q.group(1)=='$sp': return 'sp%X'%int(q.group(2),16)
+                b=val(j,q.group(1),n+1)
+                b={'this':'','CALL Getplayer':'Getplayer()->','*m_pEm63':'m_pEm63->'}.get(b)
+                return None if b is None else b+str(off.get(('v',int(q.group(2),16)),'unk%X'%int(q.group(2),16)))
+            q=re.search(r'%lo\((\w+)\)',x)
+            return q.group(1) if q and o=='addiu' else None
+        return 'this' if r=='$a0' else None
+    def num(i,r,n=0):
+        """the number in the register r in line i"""
+        for j in range(i-1,-1,-1):
+            m=re.match(r'([\w.]+)\s+(.*)$',L[j])
+            if not m or n>5: continue
+            o,x=m.group(1),m.group(2).split(', ')
+            if o in('mfc1','mtc1') and x[0 if o=='mfc1' else 1]==r:
+                if o=='mfc1': return num(j,x[1],n+1)
+                c=re.search(r'# (-?[\d.e-]+)f$',S[j]); return (c.group(1) if '.' in c.group(1) else c.group(1)+'.0')+'f' if c else '0.0f' if x[0]=='$zero' else None
+            if x[0]!=r or o.startswith(('swc1','c.')): continue
+            q=re.match(r'(0x\w+)?\((\$\w+)\)',x[-1])
+            if o=='lwc1' and q:
+                b=val(j,q.group(2)); k=int(q.group(1) or '0',16)
+                return off.get(k) if b=='this' else 'Getplayer()->'+off.get(k,'unk') if b=='CALL Getplayer' else None
+            if o in('mul.s','add.s','sub.s'):
+                a,b=num(j,x[1],n+1),num(j,x[2],n+1)
+                return '(%s %s %s)'%(a,{'m':'*','a':'+','s':'-'}[o[0]],b) if a and b else None
+            if o=='mov.s': return num(j,x[1],n+1)
+            return None
+    sc=[i for i,l in enumerate(L) if l.startswith('qmtc2')]
+    if len(sc)==len(re.findall(r'M2C_ERROR\(/\* unknown instruction: qmtc2',t)):
+        it=iter(sc)
+        def f(m):
+            i=next(it); r=re.search(r'\$\w+',L[i]).group(0); x=num(i,r)
+            return m.group(0) if not x else re.sub(r'\$\w+,','{'+(x[1:-1] if x[0]=='(' else x).replace('\\','')+'},',m.group(0),count=1)
+        t=re.sub(r'M2C_ERROR\(/\* unknown instruction: qmtc2[^;]*;',f,t)
+    P=re.compile(r'(M2C_ERROR\(/\* unknown instruction: '+V+')')
+    ms=list(P.finditer(t))
+    if len(ms)!=len(at): return t
+    out='';k=0
+    for m,i in zip(ms,at):
+        x=re.match(V,L[i]); n=None
+        if x.group(2)!='$sp' and re.sub(r'\s+',' ',L[i])==m.group(1).split(': ')[1]:
+            b=val(i,x.group(2))
+            if b and not b.startswith('CALL'): n=b if b.startswith('*') else '*&'+b
+            if b=='this' or b and 'unk' in b and not x.group(1): n=None
+            if x.group(1): n=(lambda z:'*&'+z if z else None)(off.get(('v',int(x.group(1),16))) if b=='this' else None)
+        out+=t[k:m.start()]+(m.group(1)[:m.group(1).index(', ')+2]+'{'+n[1:].lstrip('&') +'}' + ('*' if n[1]!='&' else '') if n else m.group(1)); k=m.end()
+    return out+t[k:]
 def jumps(t):
     """The compiler joins equal ends of blocks: write them out where a draft jumps to them."""
     ind=lambda l: len(l)-len(l.lstrip(' '))
@@ -452,19 +535,10 @@ def rno(m):
 if __name__=='__main__':
     sys.path.insert(0,'tools')
     os.makedirs('scratch/d',exist_ok=True)
-    import funcasm
-    todo=[a for a in sys.argv[1:] if not os.path.exists('scratch/d/%s.raw'%a[2:].upper())] # what m2c wrote; delete it after a rename
-    for k in range(0,len(todo),6):
-        run=[]
-        for a in todo[k:k+6]:
-            f=funcasm.im.find('main:'+a); img=funcasm.im.load(f.image)
-            run.append((a,img,f,funcasm.draft_start(img,f)))
-        for a,img,f,r in run:
-            text,bad=funcasm.draft_end(img,f,r)
-            if bad: print(a,'; '.join(sorted(set(bad)))[:200])
-            open('scratch/d/%s.raw'%a[2:].upper(),'w').write('\n'+text)
-    for a in sys.argv[1:]:
-        t=open('scratch/d/%s.raw'%a[2:].upper()).read()
+    from concurrent.futures import ThreadPoolExecutor
+    def one(a):
+        t=raw(a)
         m=re.search(r'^[\w ?]+\**func_\w+\([^;]*\{',t,re.M); i=m.start() if m else 0
         x=late(tidy(conv(late0(t[i:]))))
         open('scratch/d/%s.c'%a[2:].upper(),'w',encoding='utf-8').write(jumps(player(x) if PL else hurt(x)))
+    with ThreadPoolExecutor(4) as e: list(e.map(one,sys.argv[1:]))

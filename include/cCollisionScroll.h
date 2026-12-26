@@ -31,6 +31,7 @@ struct AK_HIT_INFO {
         KIND_CEILING = 4 /* GUESS */
     };
     enum eFlag {
+        FLAG_CLIMB = 0x20, /* GUESS: the name; enemies climb it */
         FLAG_WATER = 0x400
     };
 

@@ -55,6 +55,7 @@ enum eActType {
     ACT_TYPE_PICK_UP = 27, /* an object, cOmBase::setPickUpButton */
     ACT_TYPE_JUMP = 32,    /* a door */
     ACT_TYPE_TUTORIAL = 40, /* a text at a sign, cOmeb */
+    ACT_TYPE_42 = 42, /* an enemy that sits, cEm00::func_002478D8 */
     ACT_TYPE_NONE = 49
 };
 
@@ -69,6 +70,7 @@ enum eScePriority {
     SCE_PRIORITY_1,
     SCE_PRIORITY_3 = 3,
     SCE_PRIORITY_4 = 4,
+    SCE_PRIORITY_7 = 7,
     SCE_PRIORITY_8 = 8,
     SCE_PRIORITY_NUM = 16
 };

@@ -10,7 +10,8 @@ By hand: grep for `temp_`, `var_`, `goto`, `unk`, `vec`, `SCALAR` (a number time
   - what stands behind the switch is often copied into the cases (FLAG2_BEFORE_BLOW): write it once, behind it.
 Compile many functions in one file: one call of try.py takes as long for one as for twenty.
 """
-import sys,os,glob,subprocess
+import sys,os,glob,time,warnings
+warnings.simplefilter("ignore")
 sys.path.insert(0,'process/tools')
 import re,sys,os,glob
 def ind(l): return len(l)-len(l.lstrip(' '))
@@ -34,8 +35,10 @@ def pre(t):
                 else: OFF.setdefault(o,name)
     E=r'(?:M2C_ERROR\(/\* unknown instruction: %s \*/\);\n)'
     I=r'^( *)M2C_ERROR\(/\* unknown instruction: '; N=r' \*/\);\n *M2C_ERROR\(/\* unknown instruction: '; Z=r' \*/\);\n'
-    A=r'((?:0x\w+)?\(\$\w+\))'
+    A=r'((?:0x\w+)?\(\$\w+\)|\{[^}]*\}\*?)'
     def nm(a):
+        m=re.match(r'\{([^}]*)\}(\*?)',a)
+        if m: return m.group(2)+m.group(1)
         m=re.match(r'(0x\w+)?\(\$sp\)',a)
         if m: return 'sp%X'%int(m.group(1) or '0',16)
         m=re.match(r'0x(580|590|5[0-9a-f]0)\(',a)
@@ -48,7 +51,7 @@ def pre(t):
         return f
     for op,ins in(('+','vadd'),('-','vsub'),('*','vmul')):
         t=re.sub(I+r'lqc2 \$vf4, '+A+N+r'lqc2 \$vf5, '+A+N+ins+r'\.xyz \$vf4, \$vf4, \$vf5'+N+r'sqc2 \$vf4, '+A+Z,bi(op),t,flags=re.M)
-    t=re.sub(I+r'lqc2 \$vf4, '+A+N+r'qmtc2\.ni \$a4, \$vf5'+N+r'vmulx\.xyz \$vf4, \$vf4, \$vf5x'+N+r'sqc2 \$vf4, '+A+Z,lambda m:m.group(1)+('%s *= SCALAR;\n'%nm(m.group(2)) if m.group(2)==m.group(3) else '%s = %s * SCALAR;\n'%(nm(m.group(3)),nm(m.group(2)))),t,flags=re.M)
+    t=re.sub(I+r'lqc2 \$vf4, '+A+N+r'qmtc2\.ni (\$\w+|\{[^}]*\}), \$vf5'+N+r'vmulx\.xyz \$vf4, \$vf4, \$vf5x'+N+r'sqc2 \$vf4, '+A+Z,lambda m:m.group(1)+(lambda s,x,y:'%s *= %s;\n'%(x,s) if x==y else '%s = %s * %s;\n'%(y,x,s if ' ' not in s else '('+s+')'))(m.group(3).strip('{}') if m.group(3)[0]=='{' else 'SCALAR',nm(m.group(2)),nm(m.group(4))),t,flags=re.M)
     t=re.sub(I+r'lqc2 \$vf4, '+A+N+r'sqc2 \$vf4, '+A+Z,lambda m:m.group(1)+'%s = %s;\n'%(nm(m.group(3)),nm(m.group(2))),t,flags=re.M)
     # vectors on the stack
     vs=set(re.findall(r'\bsp[0-9A-F]+\b(?= [-+*]?= (?:[^;]*\*?R|SCALAR|\*))',t))|set(re.findall(r'&(sp[0-9A-F]+)\b',t))
@@ -387,17 +390,96 @@ def fin(t):
     if not re.match(r'.*\{\n(    [\w ]+[ *]+\w+;\n)+\n',t): t=re.sub(r'(\{\n(?:    [\w ]+[ *]+\w+;\n)+)(?!\n)',r'\1\n',t,1)
     t=re.sub(r'\n    break;\n(    \})',r'\n\1',t) if 0 else t
     return t
+MT={}
+def types(t):
+    """A local that takes a member has the type of the member."""
+    if not MT:
+        for h in('cModel','cObj','cObjBase','cGameObj','cEmBase','cEm00'):
+            for m in re.finditer(r'^    ((?:const )?\w+ \**)(\w+)(?:\[\w+\])*;',open('include/%s.h'%h).read(),re.M): MT.setdefault(m.group(2),m.group(1))
+    for v in dict.fromkeys(re.findall(r'^    (?:int|void \*|u32) ?\*?((?:temp|var)_\w+);$',t,flags=re.M)):
+        s=set(re.findall(r'^ *%s = ([^;]*);'%v,t,flags=re.M))
+        k={MT.get(re.sub(r'\[\w+\]$','',x)) if re.match(r'^\w+(\[\w+\])?$',x) else '?' for x in s if x not in('0','NULL')}
+        if len(k)==1 and '*' in (list(k)[0] or ''): t=re.sub(r'^    (?:int|void \*|u32) ?\*?%s;$'%v,'    %s%s;'%(list(k)[0],v),t,flags=re.M)
+    t=re.sub(r'^    \? \*?\w+;\n','',t,flags=re.M)
+    return t
+def last(t):
+    """What came up again and again in the states, repaired in the finished text."""
+    V={v:n for (k,v),n in ((k,n) for k,n in OFF.items() if isinstance(k,tuple))}
+    A=lambda o:V.get(int(o,16)) or OFF.get(int(o,16)) or 'this + '+o
+    # the parameters of an effect
+    m=re.search(r'^( *)sp(\w+) = 1\.0f;\n(?: *sp\2\.unk\w+ = 1\.0f;\n)+(?: *sp\w+ = [-\w.]+;\n| *M2C_ERROR\(\);\n)*',t,re.M)
+    if m:
+        k=re.search(r'^( *)sp%X = m_Scale\.y;\n'%(int(m.group(2),16)+16),t[m.start():],re.M)
+        t=t[:m.start()]+m.group(1)+'tagEFF_PARAM param;\n\n'+(m.group(1)+'param.field_0x40 = m_Scale.y;\n' if k else '')+t[m.end():]
+        t=re.sub(r'^ *sp\w+ = (?:-?\d+|m_Scale\.y);\n','',t,flags=re.M)
+        t=re.sub(r'(SetEffect\([^;]*this, )vec\w+(, .*?)(?:, 1\.0f)*\);',r'\1&param\2);',t)
+        t=re.sub(r'(SetActive\(this, \d)(?:, 1\.0f)+\)',r'\1)',t)
+    t=re.sub(r'SetEffect\((\w+), (\w+), this, ([^;]*)\(cObj \*\)0xFFFFFFFF',lambda m:'SetEffect((eEffDataType)%s, (eEffId)%d, this, %s(cObj *)-1'%(m.group(1),int(m.group(2),0),m.group(3)),t)
+    t=re.sub(r'^ *M2C_ERROR\(\);\n','',t,flags=re.M)
+    # two numbers of a motion that are added to m_pData behind all arms
+    m=re.search(r'^(?:block_\d+:\n)? *motion = ((?:var|temp)_\w+) \+ m_pData;\n *seq = ((?:var|temp)_\w+) \+ m_pData;\n',t,re.M)
+    while m:
+        a,b=m.group(1),m.group(2); l=re.match(r'block_\d+',m.group(0))
+        t=t[:m.start()]+t[m.end():]
+        for x,y in((a,'motion'),(b,'seq')): t=re.sub(r'\b%s = m_pData->unk(\w+);'%x,lambda q:'%s = m_pData[%d] + (u32)m_pData;'%(y,int(q.group(1),16)//4),t); t=re.sub(r'\b%s = (m_pData\[\d+\]);'%x,r'%s = \1 + (u32)m_pData;'%y,t)
+        if l: t=t.replace('goto %s;'%l.group(0),'break;')
+        m=re.search(r'^(?:block_\d+:\n)? *motion = ((?:var|temp)_\w+) \+ m_pData;\n *seq = ((?:var|temp)_\w+) \+ m_pData;\n',t,re.M)
+    # SetMotion(this, x, y + m_pData, ..) with x and y from the arms
+    for a,b in re.findall(r'SetMotion\(this, ((?:var|temp)_\w+)(?: \+ m_pData)?, ((?:var|temp)_\w+)(?: \+ m_pData)?,',t):
+        for x,y in((a,'motion'),(b,'seq')):
+            t=re.sub(r'\b%s = m_pData->unk(\w+);'%x,lambda q:'%s = m_pData[%d] + (u32)m_pData;'%(y,int(q.group(1),16)//4),t); t=re.sub(r'\b%s\b(?: \+ m_pData)?'%x,y,t)
+    # an angle, a member by its address, copies of a vector
+    t=re.sub(r'^( *)(temp_\w+) = (m_\w+(?:\.\w)?) \+ (.*);\n *\3 = \2;\n *\3 = Adjust_theta\(\2\);',r'\1\3 += \4;\n\1\3 = Adjust_theta(\3);',t,flags=re.M)
+    def cp(m):
+        d=m.group(3); d=re.sub(r'\.x$','',d); v=re.sub(r'\.x$','',m.group(4))
+        return '%s%s = %s;\n'%(m.group(1),d,v)
+    t=re.sub(r'^( *)(temp_\w+) = (this \+ 0x\w+);\n(?=(?:.*\n){0,3}? *if \(\2 != )','',t,flags=re.M) if 0 else t
+    t=re.sub(r'^( *)if \((\S+) != (\S+)\) \{\n *([^;=]+) = ([^;]*);\n[^;]*(?:\.y|unk4) = [^;]*;\n[^;]*(?:\.z|unk8) = [^;]*;\n *\}\n',lambda m:'%s%s = %s;\n'%(m.group(1),re.sub(r'\.x$','',m.group(4)) if not m.group(4).startswith(m.group(2)+'->') else '*'+m.group(2),m.group(5) if m.group(5)==m.group(3) else re.sub(r'\.x$|^\(f32\) ','',m.group(5))),t,flags=re.M)
+    t=re.sub(r'(?<![=] )\bthis \+ (0x\w+)',lambda m:A(m.group(1)),t)
+    for v in dict.fromkeys(re.findall(r'^ *(temp_\w+) = this \+ 0x\w+;$',t,flags=re.M)):
+        x=set(re.findall(r'^ *%s = this \+ (0x\w+);$'%v,t,flags=re.M))
+        if len(x)==1:
+            t=re.sub(r'^ *%s = this \+ .*\n'%v,'',t,flags=re.M); t=re.sub(r'^    .*\b%s;\n'%v,'',t,flags=re.M); t=re.sub(r'\b%s\b'%v,A(x.pop()),t)
+    # a matrix of its own, vectors that are used as a whole
+    for v in dict.fromkeys(re.findall(r'(?:MtxInitRotY|MtxInitRot\w*)\(&unk(sp\w+)',t)): t=re.sub(r'&unk%s\b'%v,'mtx'+v[2:],t); t=t.replace(' {\n',' {\n    cMatrix mtx%s;\n'%v[2:],1)
+    t=re.sub(r'\b(vec\w+|field_0x\w+|m_WorkVec\[\d\]) = (vec\w+)\.x;',r'\1 = \2;',t); t=re.sub(r'(\*m_pPos|field_0x\w+) ([-+]=) ((?:vec|field_0x)\w+)\.x;',r'\1 \2 \3;',t)
+    t=re.sub(r'\*(m_pPos|\w+\(\)->m_pPos) \+= (vec\w+)\.x;',r'*\1 += \2;',t)
+    for v in dict.fromkeys(re.findall(r'\bsp([0-9A-F]+) [-+*]?= [^;]* [-+*] [^;]*;|&unksp([0-9A-F]+)|\bsp([0-9A-F]+) [-+*]= ',t)):
+        b=int(max(v),16)
+        for k,c in enumerate('xyzw'): t=re.sub(r'\b(?:sp|unksp)%X\b'%(b+4*k),'vec%X'%b+('.'+c if k else ''),t)
+        t=t.replace(' {\n',' {\n    cVec vec%X;\n'%b,1) if '    cVec vec%X;\n'%b not in t else t
+    t=re.sub(r'(ChkLine\((?:[^;,]*, ){0,2})(?=vec|&vec)',r'\1',t)
+    t=re.sub(r'(Turn_dest\()m_pPos, ',r'\1*m_pPos, ',t); t=re.sub(r'((?:SearchEma2|ckNearEm|searchWeapon|getEscapePos)\()m_pPos, ',r'\1*m_pPos, ',t)
+    t=re.sub(r'(\w+) != 0 \? ',r'\1 ? ',t)
+    t=t.replace('g_ActBtn->','g_ActBtn.').replace('D_00747A50','Sys.m_RoomNo')
+    t=re.sub(r'SetMotionEffect\(this, 0x(\w+), (\w+), ([^,]*), (\d), ',lambda m:'SetMotionEffect(this, (eEffDataType)0x%s, (eEffId)%s, %s, (eEspEraseMode)%s, '%m.groups(),t)
+    t=re.sub(r'if \((moveMotion\(this\)) && (\w+) = (m_WorkI\[\d\]) - 1, \3 = \2, \(\2 (<=|<) 0\)',r'if (\1 && --\3 \4 0',t)
+    # a method that says what it did
+    if re.search(r'^ *return (?:\d|0x\w+|temp_\w+);',t,re.M): t=re.sub(r'^( *)return [\w]+;',r'\1return;',t,flags=re.M)
+    t=re.sub(r'sceVu0ApplyMatrix\((\w+), (\w+), \1\);',r'\1 *= \2;',t)
+    # flags that are set one by one
+    t=re.sub(r'^( *)(m_\w+) \|= (\w+) \| (\w+);',r'\1\2 |= \3;\n\1\2 |= \4;',t,flags=re.M)
+    t=re.sub(r'^( *)(m_\w+) &= (0x[7-9A-F]\w{7}) & (0x[7-9A-F]\w{7});',lambda m:''.join('%s%s &= ~0x%X;%s'%(m.group(1),m.group(2),0xffffffff&~int(m.group(k),16),'\n' if k==3 else '') for k in(3,4)),t,flags=re.M)
+    t=re.sub(r'^( *)m_Flag \|= 0x30400;',r'\1m_Flag |= 0x30000;\n\1m_Flag |= FLAG_LOOK_PLAYER;',t,flags=re.M)
+    t=re.sub(r'(m_Flag (?:&|\|=|&=) ~?)0x20000000\b',r'\1FLAG_START_ACTION',t); t=re.sub(r'(m_Flag2 (?:&|\|=|&=) ~?)0x20\b',r'\1FLAG2_CLOTH_WIND',t)
+    t=t.replace('NULL','0').replace('unk118','m_Scale.z').replace('->unk380','->m_Flag').replace('unk1644','m_Set.m_Flag').replace('func_001C2318(field_0x70c)','field_0x70c->func_001C2318()')
+    t=re.sub(r'(ChkLine\([^;]*, 0, )1\)',r'\1true)',t)
+    for v in dict.fromkeys(re.findall(r'\b(temp_\w+) = getMeshPtr',t)): t=re.sub(r'\b%s\b'%v,'pMesh',t); t=re.sub(r'^    \w+ \*?pMesh;','    MESH *pMesh;',t,flags=re.M)
+    # what is not used any more
+    h=t.find('\n\n'); hd=[l for l in t[:h].split('\n')]
+    if '    }' not in t[:h]:
+        hd=[l for l in hd if not re.match(r'^    .*?(\w+);$',l) or len(re.findall(r'\b%s\b'%re.match(r'^    .*?(\w+);$',l).group(1),t))>1]
+        for v,k in(('motion','u32'),('seq','u32'),('flag','u16')):
+            if re.search(r'\b%s = '%v,t) and '    %s %s;'%(k,v) not in hd: hd.append('    %s %s;'%(k,v))
+        t='\n'.join(hd)+t[h:]
+    return t
 if __name__=='__main__':
     sys.path.insert(0,'tools')
-    from em_draft import conv
+    from em_draft import conv,raw
     from concurrent.futures import ThreadPoolExecutor
     os.makedirs('scratch/f',exist_ok=True)
     def one(a):
-        raw='scratch/d/%s.raw'%a[2:].upper() # what m2c wrote, also used by em_draft.py; delete it after a rename
-        if os.path.exists(raw): t=open(raw,encoding='utf-8').read()
-        else:
-            t='\n'+subprocess.run(['python3','tools/funcasm.py','main:'+a,'--draft'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
-            open(raw,'w',encoding='utf-8').write(t)
+        t=raw(a)
         m=re.search(r'^[\w ?]+\**func_\w+\([^;]*\{',t,re.M); i=m.start() if m else 0
-        n=a[2:].upper(); open('scratch/f/%s.cpp'%n,'w').write(fin(post(conv(t[i:]),n)))
+        n=a[2:].upper(); open('scratch/f/%s.cpp'%n,'w').write(last(types(fin(post(conv(t[i:]),n)))))
     with ThreadPoolExecutor(4) as e: list(e.map(one,sys.argv[1:]))

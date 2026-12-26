@@ -190,8 +190,14 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `ang = Turn_dest(..); ang = absF(ang);` (0x224090) against `if (absF(ang) < x)` (0x224a28): in the first the result goes back into the variable.
 - State numbers for `m_Rno1`: 108 comes after an attack from far away, 0x69 blocks, 0x6F has blocked, 19 goes back to a place.
 
-- **Second pass**: `process/tools/em_post.py 0xADDR ...` takes the drafts further (jumps, temporaries, names of methods); of the small states about two of three match at once. From 0x2294e0 to 0x24fa90 the open ones with few lines left
-  by hand: 0x23f970, 0x2426a0, 0x2461f0, 0x23a950, 0x246f40, 0x247320, 0x248fe0, 0x23d410, 0x244708, 0x249ef8.
+- **Second pass**: `process/tools/em_post.py 0xADDR ...` writes `scratch/f/ADDR.cpp`; `process/tools/em_batch.py scratch/f` compiles all of them in groups of 12, tells what does not compile and compares the rest;
+  `em_batch.py scratch/f --put 0xADDR ...` puts what matches into the file. Both scripts keep what m2c wrote in `scratch/d/ADDR.raw`: then a second run over 60 functions takes seconds.
+- What was left by hand in 26 states (0x23a138 to 0x24bf20): two `m_Flag |= ..` in a row (`lui 0x30000` is one); `motion = ..; seq = ..;` in front of `getMotionFlag()` or of the stores behind it, `motion` first;
+  a `switch` over the kind whose arms are all equal (0x23d410); `case 0: break;` that is only seen as a `slti 2` (0x2457d0); `ang` used again later gives `neg.s f1,f0` (`ckClimbWall`);
+  a test of three neighbouring kinds with two `slti` is a `switch`; `*R..` in a draft is a vector whose pointer nobody could read, `SCALAR` its number.
+- `ArenaCenter` (0x5850b0) is `extern` until the destructor is C++; the definitions of it and of the seven places at 0x585040 wait in `process/parked/cEm00/static_init.cpp` (they match). The three `..ArenaEdge(ang)` keep him on the circle of 26 m around the middle.
+- Near: `ckJumpUp` (90%, one more `absF` in the other form, the second `return 0` in front of the good case), 0x249960 (94%: the game keeps the address of `g_HeatSys` in a register, `lbu 0x10`), 0x244cf8 (98.9%: `searchRoute` gets a third argument 1), 0x247320 and 0x248fe0 (91%, from the drafts).
+- A static vector `= cVec(..)` and `(..)` differ in the initialisation: `sw $zero` for each 0 needs the first form.
 - `pPl->m_Rno2` and `m_Hp` are read in the states that hold the player (0x235db8 to 0x2397c0): `setEscapeActBtn()` shows the button, `m_Pad[0].m_Push` takes 1 (buttons) or 4 (sticks) from `m_StateTimer`, `field_0x56e` frames he is moved by `field_0x550` of the player.
 
 ## cEm00: functions

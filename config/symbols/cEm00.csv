@@ -169,7 +169,7 @@ main,0x00247320,func_00247320__5cEm00,ours
 main,0x00247588,func_00247588__5cEm00,ours
 main,0x00247708,func_00247708__5cEm00,ours
 main,0x002477f0,func_002477F0__5cEm00,ours
-main,0x002478b8,func_002478B8__5cEm00,ours
+main,0x002478b8,endSit__5cEm00P5cEm00,ours
 main,0x002478d8,func_002478D8__5cEm00,ours
 main,0x00247b18,func_00247B18__5cEm00,ours
 main,0x00247e60,func_00247E60__5cEm00,ours
@@ -178,9 +178,9 @@ main,0x00248738,func_00248738__5cEm00,ours
 main,0x00248d00,func_00248D00__5cEm00,ours
 main,0x00248fe0,func_00248FE0__5cEm00,ours
 main,0x00249250,func_00249250__5cEm00,ours
-main,0x002495e0,func_002495E0__5cEm00f,ours
-main,0x00249770,func_00249770__5cEm00f,ours
-main,0x002498a8,func_002498A8__5cEm00f,ours
+main,0x2495e0,approachArenaEdge__5cEm00f,ours
+main,0x249770,moveArenaEdge__5cEm00f,ours
+main,0x2498a8,setArenaEdge__5cEm00f,ours
 main,0x00249960,func_00249960__5cEm00,ours
 main,0x00249ab0,func_00249AB0__5cEm00,ours
 main,0x00249ef8,func_00249EF8__5cEm00,ours
@@ -193,9 +193,9 @@ main,0x0024ae50,func_0024AE50__5cEm00,ours
 main,0x0024b218,func_0024B218__5cEm00,ours
 main,0x0024b3d0,func_0024B3D0__5cEm00,ours
 main,0x0024b660,func_0024B660__5cEm00,ours
-main,0x0024bb68,func_0024BB68__5cEm00,ours
-main,0x0024bda0,func_0024BDA0__5cEm00,ours
-main,0x0024bf20,func_0024BF20__5cEm00,ours
+main,0x24bb68,ckClimbWall__5cEm00,ours
+main,0x24bda0,ckJumpUp__5cEm00,ours
+main,0x24bf20,ckHitBackWall__5cEm00,ours
 main,0x0024c0f0,func_0024C0F0__5cEm00,ours
 main,0x0024c3c8,func_0024C3C8__5cEm00,ours
 main,0x0024da80,func_0024DA80__5cEm00,ours
@@ -364,3 +364,4 @@ main,0x276090,setLockOff__5cEm00b,ours
 main,0x276468,getMotionFlag__5cEm00,ours
 main,0x276478,fadeEm6a__5cEm00,ours
 main,0x2767e0,getDamageTake__5cEm00,ours
+main,0x5850b0,ArenaCenter,ours
