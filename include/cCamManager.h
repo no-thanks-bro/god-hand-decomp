@@ -30,6 +30,7 @@ public:
 
 class cCamManager {
 public:
+    u32 isCk_CamClass(u32 mask); /* is a camera of these kinds in use? */
     void setMotCamera(u8 a);
     void setPlCamera(u8 a);
 

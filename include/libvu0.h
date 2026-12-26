@@ -8,6 +8,7 @@ typedef f32 sceVu0FVECTOR[4] __attribute__((aligned(16)));
 typedef int sceVu0IVECTOR[4] __attribute__((aligned(16)));
 
 extern "C" {
+void sceVu0CopyVector(f32 *dst, const f32 *src);
 f32 sceVu0InnerProduct(const f32 *a, const f32 *b);
 void sceVu0ScaleVector(f32 *dst, const f32 *src, f32 s);
 void sceVu0ScaleVectorXYZ(f32 *dst, const f32 *src, f32 s); /* w is copied */

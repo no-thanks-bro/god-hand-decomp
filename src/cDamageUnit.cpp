@@ -1,11 +1,15 @@
+#include <new>
 #include "cDamageUnit.h"
 #include "Sys.h"
 #include "bit.h"
 #include "cCollisionScroll.h"
 #include "cGameObj.h"
 #include "cPlBase.h"
-#include "include_asm.h"
 #include "mtx.h"
+
+/* frames for which everything stands still */
+static int s_HitStopGive = 0; /* the player has hit something */
+static int s_HitStopTake = 0; /* the player was hit */
 
 cDamageColl::cDamageColl() {
     m_No = -1;
@@ -132,7 +136,74 @@ void cDamageGive::updatePos() {
     }
 }
 
-INCLUDE_ASM(checkHit__11cDamageGive);
+void cDamageGive::checkHit() {
+    enum {
+        HIT_MAX = 20
+    };
+    if (m_pObj && m_pObj->isSuspend() == true) {
+        return;
+    }
+    cCollisionUnit *hit[HIT_MAX];
+    memset(hit, 0, sizeof(hit));
+    for (cDamageColl *p = m_pColl; p; p = p->m_pNext) {
+        p->getHit(hit, HIT_MAX);
+        for (int i = 0; i < HIT_MAX; i++) {
+            cCollisionUnit *pHit = hit[i];
+            if (!pHit) {
+                break;
+            }
+            cDamageTake *pTake = (cDamageTake *)pHit->m_UserData.get(cCollisionUserData::KEY_DAMAGE);
+            cGameObj *pObj = pTake->m_pObj;
+            if (pObj) {
+                if (pObj->m_MutekiTime > 0.0f) {
+                    continue;
+                }
+                if (pObj == m_pObj) {
+                    continue;
+                }
+                if (pObj == m_pSkipObj) {
+                    continue;
+                }
+                if (pObj->isSuspend() == true) {
+                    continue;
+                }
+                if (!bitTest(pTake->m_Flag, FLAG_THROUGH_WALL) && !bitTest(m_Flag, FLAG_THROUGH_WALL) && m_pObj) {
+                    cVec from = *m_pObj->getHitCheckPos();
+                    cVec to = *pObj->getHitCheckPos();
+                    from.y += 1.0f;
+                    to.y += 1.0f;
+                    if (ChkLine(from, to, 0, 0, 7, 0x34, 0, 0, 0, 0, 0, 0, true)) {
+                        continue;
+                    }
+                }
+            }
+            bitOn(pTake->m_TakeFlag, 0);
+            bitOn(pTake->m_TakeFlag, 1);
+            pTake->setNo46(field_0x46);
+            pTake->setHandOn(field_0x40, field_0x44);
+            cVec vec = m_HitVec;
+            if (vec.x == 0.0f && vec.y == 0.0f && vec.z == 0.0f) {
+                if (pObj) {
+                    vec = *pObj->m_pPos - p->m_Pos;
+                }
+                vec.y = 0.0f;
+                pTake->setHitVec(vec);
+            } else {
+                pTake->setHitVec(vec);
+            }
+            pTake->m_HitPos = p->m_pUnit->m_pShape->getCenter();
+            pTake->m_Damage = m_Damage;
+            pTake->m_pHitObj = m_pObj;
+            m_pHitObj = pTake->m_pObj;
+            if (Getplayer() == m_pObj) {
+                g_DmgManage.setHitStop(s_HitStopGive);
+            }
+            if (Getplayer() == pObj) {
+                g_DmgManage.setHitStop(s_HitStopTake);
+            }
+        }
+    }
+}
 
 int cDamageGive::setup(DMG_KIND kind, cGameObj *pObj) {
     if (m_Type == TYPE_NONE) {

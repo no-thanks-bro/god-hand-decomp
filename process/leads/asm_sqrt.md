@@ -49,7 +49,7 @@ So in the game a local or an inline function stands between the root and a call:
 - `Quaternion_2`: func_0015AF30
 - `cArea`: capVu0Acos__Ff, cArea::hitCheckCircle, cArea::hitCheckCircle
 - `cCamera`: func_001377E8
-- `cCollisionScroll`: func_0012FC20, func_001311A0 (2)
+- `cCollisionScroll`: cCollisionScroll::checkSphereFace, cCollisionScroll::checkSphereSolid (2)
 - `cCollisionSolidManage`: cCollisionSolidManage::pushSphereSphere, cCollisionSolidManage::pushBoxBox, cCollisionSolidManage::pushSphereBox
 - `cCollisionSolidManage`: func_00134CB0, func_00135040, func_00134E18
 - `cEm00`: func_0026A838, cEm00::turnPartsToPlayer, func_0026A018, func_0026E258, func_00270338, func_0024A0B0, func_00248738, func_00248058, func_0026F478 (4), func_00253048

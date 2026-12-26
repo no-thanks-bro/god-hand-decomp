@@ -33,7 +33,7 @@
 - Seven pieces and break effect 7 share one register in the game: with `int num = PIECE_NUM; m_PieceNum = num;` in place of the direct constant it is the same code (`cOm27` to 29, 2b, 2c). Perhaps an inline function with an `int` parameter; none is in the game.
 - `cOmDoor::m_pObjColl` (0x644): a `cCollisionScrollBox`, made by 0x12ead8 of `cCollisionScroll` and removed by 0x12ec58 (`g_CollScr`).
 - `g_CollScr.createBox(this, mtx, ofs, rot, size, attr[0], ... attr[5])` (0x12ead8; `cOm55`, `cOmDoor::setObjCollision`, `cOmDoor2` 0x1bda00 and six others): the matrix comes from a local, `const cMatrix *mtx = &m_Mtx;`,
-  the six `SCROLL_ATTR` are a local array with initialisers. The result is a `cCollisionScrollBox` (from `cCollisionScrollSolid`): this is what `m_pObjColl` of `cOmDoor` and `cOmDoor2` points to.
+  the six `AK_HIT_INFO` are a local array with initialisers. The result is a `cCollisionScrollBox` (from `cCollisionScrollSolid`): this is what `m_pObjColl` of `cOmDoor` and `cOmDoor2` points to.
 - A table of states in the function: `OM_FUNC R0_func[] = { (OM_FUNC)&cX::R0_wait, ... };`. With the type of the own class the compiler stops with an internal error (varasm.c). `cOmDoor` has one for `m_Rno0` in `Move()` and one for `m_Rno1` in 0x1bc1c8.
 - `tagEFF_PARAM` has a constructor (all members in its list, in order). `cOmGlass::R0_break` is the model for an effect with a direction: `m_Rot.y`, `m_Trans`, `field_0x40`.
 - `cOm04` and `cOm08` have `cOmBase` as base and run over the pieces from 0

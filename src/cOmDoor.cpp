@@ -300,13 +300,13 @@ void cOmDoor::setObjCollision() {
     size += 0.1f;
     cVec ofs(m_Size.x * -0.5f, m_Size.y * 0.5f, 0.0f);
     cVec rot(0.0f, 0.0f, 0.0f);
-    SCROLL_ATTR attr[6] = {
-        { 0x20000, 0x40 },
-        { 0x40000, 0x40 },
-        { 0x10000, 0x40 },
-        { 0x10000, 0x40 },
-        { 0x10000, 0x40 },
-        { 0x10000, 0x40 }
+    AK_HIT_INFO attr[6] = {
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_FLOOR, 0x40 },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_CEILING, 0x40 },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x40 },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x40 },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x40 },
+        { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x40 }
     };
     const cMatrix *mtx = &m_Mtx;
     m_pObjColl = g_CollScr.createBox(this, mtx, ofs, rot, size, attr[0], attr[1], attr[2], attr[3], attr[4], attr[5]);
