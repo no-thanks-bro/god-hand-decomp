@@ -4,7 +4,7 @@ Written by the main session. A part is `open`, or `lane N` while an agent works 
 
 ## Phase 0: foundation (`decomp-wall`; F1 to F5 start at once, one lane each)
 
-**Part S9e: (lane 2)** the parked and copy-of-a-matrix functions of `motion_math`, the 4 parked of `mesh`, `cArea` from 0x1f8ad8 on with the scaled `hitCheckQuad` (93%), then the rest of `src/file_2b2438.cpp` (39 of 81 functions are done); `process/leads/mtx.md`.
+**Part S9f:** `cArea` from 0x1f8ad8 on with the scaled `hitCheckQuad` (93%), the 4 parked of `mesh`, `MtxInterpolate`, the 10 parked of `messScript` (`process/leads/messScript.md`, `mtx.md`).
 
 **Part A6: (lane 1)** try to refute the helpers for number conversions, `itof` / `ftoi` (`process/leads/asm_itof.md`: two functions match with them, 11 files) and the cut number (`asm_trunc.md`); then the main session decides. Until then `cEmSetParam` (5 parked), `initEm` and the like wait.
 
@@ -50,16 +50,16 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 **Large files:** `main` (0x30ac40, 14,664; one function of 4,652), `esp06` (0x2e8038, 6,944).
 
 **Object families** (`process/leads/objects.md`; models `src/cOl00.cpp` to `cOl03.cpp`, `src/cOm56.cpp`). Files of one family are near-copies: finish one completely with good names, then the others with `tools/sisters.py`, `tools/newunit.py`, a file each, landed in groups.
-**Part O5** (lane 7)**:** `cOl29`, 22, 0c, 30, 1c, 21, `cOm57`, 50: the files are there, no function written yet. **Part O6d** (lane 12)**:** `cOmb2`, b6, bb, bd, eb, `cOm71`, 15. 0x133bc8 waits for the inline product of two matrices.
+**Part O5:** `cOl21` (12 functions open), `cOm50` (10); `R0_wait` of `cOl0c`, 1c, 30, `cOm57` waits for `Quaternion`. **Part O6d** (lane 12)**:** `cOmb2`, b6, bb, bd, eb, `cOm71`, 15. 0x133bc8 waits for the inline product of two matrices.
 **Part O7:** `cOmBase`, the 7 parked functions (`process/parked/cOmBase/`), `cOmTrump`, `cOmThrow`. **Part O8:** `cOmItem`. **Later:** `cOmWeapon` (31 KB), `cOm59`, 5a, 5d, 1f, `cOl40`, 0e, `cOmb3`, b5, be, `cOmSetParam`.
 
 ## Phase 3: the large rest (sizes in bytes)
 
 Shared base files first: their inline functions, types and names serve all others.
-**B1e:** `cModel` (26 functions are done, some open), the three parked functions of `cGameObj` (`searchNearPoint` brings `sort()` of the C++ library with it). **B2c: (lane 11)** the open functions of `cScenario` and `cEvent`, `cSceAtManager` (10,000). **B3: (lane 8)** `cSnd` (10,152); with it the two FAKE places of `cBgm::UpdateLevel` (its inline function `isLevelSet` belongs into `cSnd.h`). **B4c: (lane 5)** the open functions of `cEmManage` (12, the big ones; `process/leads/cEmManage.md`). **B5: (lane 10)** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
-**B6c: (lane 3)** land `cCollisionUnit` (all 87 functions equal; `tools/deadstrip.py` and one address), `cDamageUnit`, the rest of `cCollisionSolidManage`, `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
+**B1e:** `cModel` (26 functions are done, some open), the three parked functions of `cGameObj` (`searchNearPoint` brings `sort()` of the C++ library with it). **B2d: (lane 11)** `cSceAtManager` (10,000), then the 6 parked of `cScenario`. **B3: (lane 8)** `cSnd` (10,152); with it the two FAKE places of `cBgm::UpdateLevel` (its inline function `isLevelSet` belongs into `cSnd.h`). **B4c: (lane 5)** the open functions of `cEmManage` (12, the big ones; `process/leads/cEmManage.md`). **B5: (lane 10)** `cCoreSave` (11,808), `cSaveManager` (4,460), `cMc` (5,660).
+**B6d: (lane 3)** `cDamageUnit`, the rest of `cCollisionSolidManage`, `cCollisionSolid`. **B7:** `cCollisionScroll` (26,612). **B8:** `setScrollFlagScrollLayer` (18,264), `objScroll` (6,032). **B9:** `cCockBase` rest, `cockpit` (3,776), `cMotCamera` (2,688), `cCamera`, `cPlCamera` (8,124). **B10:** `cPadVib` (12,420), `cMessage` (14,264).
 **Mathematics (after S9c):** `Quaternion` (11,788), `Quaternion_2` (17,964), `cSpline` (7,600), `IK` (15,916).
-**Enemies.** (`process/leads/enemies.md`) First (lane 6): the frame of `cEm00` (file, whole class, then slice S38); as soon as it is on main S35, S39, S19 to other lanes; `cEmad` (2 open), the parked ones of `cEmBase` and the `Move` of `cEm12`, 53, 7a (97%); then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 to 30 functions, up to four lanes; lane 6 owns `cEm00.h`).
+**Enemies.** (`process/leads/enemies.md`) `cEm00`: file and class are there; S38 lane 6 (owner of `cEm00.h`), S39 lane 2, S35 lane 7, then S19; `cEmad` (2 open), the parked ones of `cEmBase` and the `Move` of `cEm12`, 53, 7a (97%); then `cEm3f`, `cEm30`, `cEm66`, `cEma5`, `cEm32`; then `cEm00` (476,304 bytes, 390 functions, a fifth of the game: in slices of 20 to 30 functions, up to four lanes; lane 6 owns `cEm00.h`).
 **Player:** `pl01`, `pl03` first, then `pl00` (150,796, in slices). **Effects** (lane 9, with `packet.h`: `esp32`, 31, 19, then `espStrip`; `process/leads/effects.md`; whole: `esp16`, 24, 26, 33)**:** the parked rest of `esp30`, 38, 35, then `esp29`, 21, 05, 25, then the others by size; `espSys` (7,672), `espStrip`, `classCFILTER_TAG` (46,380).
 **Minigames, one lane each:** `BlackJackId`, `BlackJack`; `PokerId`, `Poker`; `slot_id`, `slot_reel`, `Slot1`, `Slot2`; `dogRaceDraw`, `DogRace`; `ColiseumEmSelect`. **Other:** `CustomIDWork`, `cIDBase`, `cSeData`, `cSescr`, `emCloth`, `HideModelMgr`, `file_1038e0`, `dbObj`, `McPort`, `Event`.
 
