@@ -6,6 +6,7 @@
 
 class CasinoWork {
 public:
+    void init();
     void SetWarmUpRoom(int vital, f32 heatGage, s16 levelPoint, u16 godItem); /* what ResetWarmUpRoom gives back */
     void ResetWarmUpRoom();
 

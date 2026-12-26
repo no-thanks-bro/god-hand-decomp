@@ -469,7 +469,7 @@ void cCoreSave::GameLevelUp() {
     m_pSave->m_LevelKeep = 2;
 }
 
-int cCoreSave::getGameLevelPoint() {
+s16 cCoreSave::getGameLevelPoint() {
     if (!m_pSave) {
         return 0;
     }
@@ -1134,7 +1134,7 @@ void cCoreSave::addContinueNum() {
     }
 }
 
-int cCoreSave::getContinueNum() {
+u16 cCoreSave::getContinueNum() {
     if (!m_pSave) {
         return 0;
     }

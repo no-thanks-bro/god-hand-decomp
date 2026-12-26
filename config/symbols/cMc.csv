@@ -1,5 +1,10 @@
 image,addr,name,from
-main,0x2ad238,__5ClothiiP11CLOTH_POINTP12CLOTH_SPRINGi,ours
-main,0x2ad288,_$_5Cloth,ours
-main,0x2ad2b8,init__5ClothUiPC16CLOTH_POINT_DATAiPC17CLOTH_SPRING_DATAif,ours
-main,0x2ad590,move__5Clothf,ours
+main,0x2ae3d0,__3cMc,ours
+main,0x2ae3f0,LoadIrx__3cMc,ours
+main,0x2ae740,SaveTaskStart__Fi,ours
+main,0x2ae788,SaveTask__Fv,static
+main,0x2ae7f0,LoadTaskStart__Fi,ours
+main,0x2ae838,LoadTask__Fv,static
+main,0x2ae8a8,BootTask__Fv,ours
+main,0x2ae940,__static_initialization_and_destruction_0$cMc,static
+main,0x2ae970,_GLOBAL_$I$src_cMc.cpp,ours

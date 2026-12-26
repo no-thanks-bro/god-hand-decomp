@@ -83,6 +83,11 @@ struct ROOM_SAVE {
     int m_Free[16];    /* 0x1610 each room has its own */
 };
 
+/* the rooms of a stage that are remembered. GUESS: the name */
+struct ROOM_SAVE_WORK {
+    ROOM_SAVE m_Room[7];
+};
+
 class cRoomSave {
 public:
     void systemInit();
@@ -169,6 +174,7 @@ public:
 };
 
 extern cRoomSave g_RoomSave;
+extern ROOM_SAVE_WORK RoomSaveWork;
 extern cSaveLoad *SaveLoad;
 
 #endif

@@ -283,8 +283,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x2a98a8,cHeatSys,class,names,2,,0x2a98a8-0x2a98a8
 0x2a9dc0,cIDBase,guess,init,2,,
 0x2acc70,cIDManager,guess,init,2,,
-0x2ad238,literals_44b040,guess,none,2,,
-0x2ad238,cMc,guess,init,2,,
+0x2ad238,Cloth,class,init,2,,
+0x2ae3d0,cMc,class,names,2,,0x2ae3d0-0x2ae3d0
 0x2ae990,cMessage,guess,init,2,,
 0x2b2438,file_2b2438,guess,names,2,,0x2b17a8-0x2b2438
 0x2b48a0,cMovie,class,init,2,,

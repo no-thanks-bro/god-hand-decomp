@@ -2908,6 +2908,8 @@ main,0x460db0,__ti8_IO_FILE,types
 main,0x460db8,__ti11_ios_fields,types
 main,0x569b80,g_DamageGiveColl,ours
 main,0x56c380,g_DamageTakeColl,ours
+main,0x5e9cb8,RoomSaveWork,ours
+main,0x755880,CheckPoint,ours
 main,0x7854e8,__ti4pl01,types
 main,0x785508,__ti4pl03,types
 main,0x785518,__ti4pl00,types

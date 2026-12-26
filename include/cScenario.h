@@ -113,7 +113,8 @@ public:
     f32 m_BackAngY;         /* 0x010 */
     u8 m_IsExtraGame;       /* 0x014 */
     u16 m_BackRoomNo;       /* 0x016 */
-    int field_0x18;         /* 0x018 */
+    u8 field_0x18[0x2];     /* 0x018 */
+    u8 m_IsKeepState;       /* 0x01A GUESS: the name; after an extra game the player keeps the gold, the vital and the gauge from it */
     cSceTaskManager m_Task; /* 0x01C */
     int m_TaskWork[16][2];  /* 0x054 two for each task, 0 when it starts */
     SCE_ROOM_DATA *m_pRoom; /* 0x0D4 */

@@ -35,9 +35,6 @@ extern "C" int func_0012BAF0(pl00 *);
 extern "C" void func_001F7360(cActionButton *);
 extern "C" void func_001FFE60(cDoor *, u8, u8, u32, u8);
 extern "C" void func_001FFEB8(cDoor *, u16, const cVec &, f32, u8, u32, u8);
-extern "C" void func_002BFC80(cSaveManager *);
-extern "C" void func_002C0038(cSaveManager *);
-extern "C" void func_002C02E8(cSaveManager *);
 extern "C" void func_002D9BD0(cWorldTime *);
 extern "C" void func_002D9BD8(cWorldTime *);
 extern "C" void func_002FA470(bool); /* stops the effects or lets them go on */
@@ -320,7 +317,7 @@ void cScenario::endExtraGame() {
         cVec pos(m_BackPos);
         f32 angY = m_BackAngY;
         bool isDead = Getplayer()->m_Hp == 0;
-        func_002BFC80(SaveManager());
+        SaveManager()->endExtraGame();
         if (!isDead) {
             Sce()->beginRoomJump(room, pos, angY, 0, 2, 1);
         } else {
@@ -343,7 +340,7 @@ void cScenario::beginCasinoBattle() {
 }
 
 void cScenario::endCasinoBattle() {
-    func_002C0038(SaveManager());
+    SaveManager()->endCasinoBattle();
     bitOff(Sys.m_Flag584, 27);
     bitOff(CoreSave.m_pSave->m_Flag, 26);
 }
@@ -363,7 +360,7 @@ void cScenario::endKurohukuBattle() {
     u16 room = m_BackRoomNo;
     cVec pos(m_BackPos);
     f32 angY = m_BackAngY;
-    func_002C02E8(SaveManager());
+    SaveManager()->endKurohukuBattle();
     if (bitTest(g_CasinoWork.m_Flag, 4)) {
         Sce()->beginRoomJump(room, pos, angY, 0, 2, 1);
     } else {

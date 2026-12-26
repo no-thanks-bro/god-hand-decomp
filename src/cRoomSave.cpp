@@ -14,7 +14,7 @@
 #include "include_asm.h"
 
 cRoomSave g_RoomSave;
-static ROOM_SAVE RoomSaveWork[7];
+ROOM_SAVE_WORK RoomSaveWork;
 
 static cSaveLoad SaveLoadWork;
 cSaveLoad *SaveLoad = &SaveLoadWork;
@@ -78,7 +78,7 @@ ROOM_JUMP_POS *cRoomJump::getPos(u16 room, u8 no) {
 }
 
 void cRoomSave::systemInit() {
-    memset(RoomSaveWork, 0, sizeof(RoomSaveWork));
+    memset(&RoomSaveWork, 0, sizeof(RoomSaveWork));
     memset(&m_Local, 0, sizeof(m_Local));
     m_pSave = 0;
 }
@@ -92,7 +92,7 @@ void cRoomSave::setRoom(u16 room) {
         memset(&m_Local, 0, sizeof(m_Local));
         m_pSave = &m_Local;
     } else {
-        m_pSave = &RoomSaveWork[pData->saveNo];
+        m_pSave = &RoomSaveWork.m_Room[pData->saveNo];
     }
     m_SaveNo = pData->saveNo;
     if (m_SaveNo == 0 && !(Sys.m_Flag584 & 0x4000000)) {

@@ -1,4 +1,12 @@
 image,addr,name,from
+main,0x2bf878,systemInit__12cSaveManager,ours
+main,0x2bf8f8,roomInit__12cSaveManager,ours
+main,0x2bf948,continueGame__12cSaveManager,ours
+main,0x2bfc80,endExtraGame__12cSaveManager,ours
+main,0x2c0038,endCasinoBattle__12cSaveManager,ours
+main,0x2c02e8,endKurohukuBattle__12cSaveManager,ours
 main,0x2c0840,restartGame__12cSaveManager,ours
 main,0x2c09e8,execSave__12cSaveManager,ours
 main,0x2c0a08,execLoad__12cSaveManager,ours
+main,0x2c0a28,__static_initialization_and_destruction_0$cSaveManager,static
+main,0x2c0a78,_GLOBAL_$I$src_cSaveManager.cpp,ours

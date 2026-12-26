@@ -13,6 +13,7 @@ class cSys {
 public:
     enum {
         FLAG584_NO_SCENE = 0x2000000,   /* the lists of the scene are not drawn */
+        FLAG584_EXTRA_GAME = 0x8000000, /* GUESS: an extra game or a battle of the casino is on; the rooms are no check points */
         FLAG584_INTERRUPT = 0x20000000, /* GUESS: runs inside an interrupt */
         FLAG58C_HOST_DLL = 0x400,  /* m_Flag58c[1]: the modules come from the PC of the developer */
         FLAG594_NO_PARTS = 0x20000, /* m_Flag58c[2]: newParts gives none */

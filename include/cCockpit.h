@@ -12,8 +12,22 @@
 #include "cCockTutorial.h"
 #include "cIDBase.h"
 
-/* the other parts: cCockGameOver 0x0000, cCockLoading 0x03A0, cCockPlBar 0x0460, cCockRader 0x06E0, cCockRoulette 0x0EA0,
+/* the other parts: cCockGameOver 0x0000, cCockLoading 0x03A0, cCockRader 0x06E0, cCockRoulette 0x0EA0,
    cCockActButton 0x1380, cCockAlert 0x1470, cCockMess 0x1520, cCockPrintData 0x1AE0 */
+/* the bars and the gold of the player */
+class cCockPlBar : public cCockBase {
+public:
+    virtual ~cCockPlBar();
+    virtual void systemInit();
+    virtual void roomInit();
+    virtual void move();
+    virtual void trans();
+    void initData();
+
+    u8 field_0x90[0x1F0]; /* 0x090 */
+    /* size 0x280 */
+};
+
 /* the bars above the heads of the enemies */
 class cCockEmBar {
 public:
@@ -33,7 +47,9 @@ public:
 /* GUESS: the name of this class; the game has none for it */
 class cCockpit {
 public:
-    u8 field_0x0000[0xCC0];         /* 0x0000 */
+    u8 field_0x0000[0x460];         /* 0x0000 */
+    cCockPlBar m_PlBar;             /* 0x0460 */
+    u8 field_0x06e0[0x5E0];         /* 0x06E0 */
     cCockEmBar m_EmBar;             /* 0x0CC0 */
     u8 field_0x0ea0[0x720];         /* 0x0EA0 */
     cCockGetPoint m_GetPoint;       /* 0x15C0 */

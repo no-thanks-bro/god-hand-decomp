@@ -26,6 +26,7 @@ enum eDifficulty {
 /* GUESS: the names of the type and of the member; cOmItem has two of them */
 struct ITEM_FLAG {
     ITEM_FLAG() { m_Flag = 0; }
+    ~ITEM_FLAG() {}
 
     u8 m_Flag; /* 0x0 */
 };
@@ -164,7 +165,7 @@ public:
     void GameLevelDown();
     void addGameLevelPoint(int point);
     void GameLevelUp();
-    int getGameLevelPoint();
+    s16 getGameLevelPoint();
     void setGameLevelPoint(s16 point);
     void setGameDifficulty(eDifficulty difficulty);
     int getGameDifficulty();
@@ -233,7 +234,7 @@ public:
     int getKillNpcNum();
     void addKillNpcNum();
     void addContinueNum();
-    int getContinueNum();
+    u16 getContinueNum();
     void initContinueNum();
     void setContinueNum(u16 num);
     void setClearStage(u16 stage);
