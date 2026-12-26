@@ -65,4 +65,8 @@
 - `cOmb3` (not begun; r300 gives it its points): walks along `SetPointTbl` (0x604, number 0x608, next 0x60A) and spins. Table of states 0x3bdd38: 0x1b43c8 wait (0x62C to 0x630), 0x1b4460 shakes, 0x1b4528 spins, 0x1b4a18 breaks, 0x1b5160 dies.
   Flags at 0x600: bit 0 = backwards, 1 = to and fro, 2, 4 = hit (red). 0x64C the `cCollisionScrollBox`, 0x650 damage taken, 0x654 and 0x658 blows, 0x648 the sound, 0x660 eight `cScrPiece`, 0x960 `s16` timer, 0x964 how far it leans.
   0x1b51b0 goes to the next point, 0x1b5430 hit, 0x1b54e8 end of the hit, 0x1b55a0 releases everything (its destructor and the end of 0x1b4f48 call it).
-- `cOm1f`: `R0_break` (0x195068) runs over the pieces 3 to 8 of `cScrPiece` at 0x630. Its near-copies, those of `cOl0e`, `cOm5d` and `cOm59` are not begun: write the class header first, then `tools/sisters.py`.
+- `cOm1f`, `cOl0e`, `cOm5d` are complete but for `cOm5d::R1_hide` (`process/parked/cOm5d/`). Models: `cOm1f` press that follows the player (range, `cOmSub`), `cOl0e` pillar that falls (`cOl12` with a fade by distance), `cOm5d` comes out of the ground.
+  `cOm59`, `cOl40`, `cOm5a`, `cOmbe`, `cOmb3`: source files with their `INCLUDE_ASM` lines only, no headers for `cOm59`, `cOl40`, `cOmbe`, `cOmb3` yet. `cOm59` begins like `cOm5d`: take `setPiece`, `setAllPiece`, `Move`, `R0_break` from there.
+- A table of states of its own class as `static void (cX::*R0_func[])()` at the top of the file is in `.data`; a local `OM_FUNC` table is copied from `.rodata`: the code tells which.
+- Blocks: a stack slot that is used again means `{ }` around the vectors before. A vector with `w` stored again is a new object in a new block, not `set()`.
+- `clamp()` of `range.h` (references, `? :`): `x < min ? min : (max < x ? max : x)`; with values the branches are others.
