@@ -21,5 +21,5 @@
 - 0x648, 0x1600 to 0x1603, 0x1616, 0x1618, 0x15D0: counters that run down by one in a frame. 0x15F8, 0x15FC: the game's own words are `CamDir` and `JoyDir`.
 - 0x15F4 bits: 0x1000 the other figure is there (no walls), 0x2000 no walls, 0x80 no ground (a jump), 0x40000 one more bit in 0x258; every frame only 0xFE000076 stays.
 - 0x1604 is taken from the speed of the fall 0x1608 while that is not 0. 0x630: the place before the last one.
-- Not read yet: the constructor and `Initialize` (0x107f58); they set 0x1550 to 0x15E0 and 0x160C to 0x1690.
+- The constructor and `Initialize` are written: five `cDamageGive` with one shape each (`m_DmgGive`), the meshes of the hands (`m_pMeshGodHand`, `m_pMeshGodArm`, `m_pMeshHandR`, `m_pMeshHandL`).
 - Groups of near-copies, not begun: 0x118b68 (0x119750, 0x118690, 0x119bf0, 0x118158, 0x1179c8, 0x1191a0), 0x111750 (0x112318, 0x111210, 0x1114b0, 0x1125a0, 0x1127f8, 0x113228, 0x1134c8).

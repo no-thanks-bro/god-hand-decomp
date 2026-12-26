@@ -8,6 +8,7 @@
 #include "bit.h"
 #include "libgraph.h"
 
+class pl00;
 class pl01;
 
 /* GUESS: the name of this class; the game has none for it */
@@ -132,7 +133,8 @@ public:
     u32 m_StopFlag2;                  /* 0x5E0 GUESS: like m_StopFlag */
     u32 m_Flag5e4[2];                 /* 0x5E4 asked for by the number of the bit, FLAG5E4_... */
     u32 m_Flag5ec;                    /* 0x5EC 0x40000000: the enemy of r704 has come apart */
-    unsigned char m_Unknown5F0[0x8];  /* 0x5F0 */
+    unsigned char m_Unknown5F0[0x4];  /* 0x5F0 */
+    pl00 *m_pPlayer;                  /* 0x5F4 */
     pl01 *m_pHair;                    /* 0x5F8 GUESS: the name; the hair of the player */
     const void *m_pExtraTex;          /* 0x5FC GUESS: textures that the meshes get in place of their own ones */
     unsigned char m_Unknown600[0xC];  /* 0x600 */
