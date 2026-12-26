@@ -7,6 +7,7 @@
 #include "cEmManage.h"
 #include "cRoomSave.h"
 #include "cScenario.h"
+#include "fpu.h"
 #include "Sys.h"
 #include "include_asm.h"
 #include "memory.h"
@@ -120,7 +121,14 @@ int cEmSetParam::setEm(u8 no) {
     return (int)func_002951B0(this, pSave);
 }
 
-INCLUDE_ASM(updateSetDataPos__11cEmSetParamUiRC4cVec);
+void cEmSetParam::updateSetDataPos(u32 no, const cVec &pos) {
+    EM_SAVE *pSave = g_RoomSave.searchEm(no);
+    if (pSave) {
+        pSave->m_Pos[0] = ftoi(pos.x * 20.0f);
+        pSave->m_Pos[1] = ftoi(pos.y * 20.0f);
+        pSave->m_Pos[2] = ftoi(pos.z * 20.0f);
+    }
+}
 
 void cEmSetParam::updateSetDataRot(u32 no, f32 angY) {
     EM_SAVE *pSave = g_RoomSave.searchEm(no);

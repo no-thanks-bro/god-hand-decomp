@@ -1614,14 +1614,17 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         check("sisters.py: names, numbers one after the other, floats and strings",
               got[0] == 'void cGate::shut(int a) { /* 7 door */ snd.stop(3); f(8, 2.5f); g(0x9, "gate"); }', got)
         # and with the real compiler: the text of one function of the game gives its near-copy with two other numbers. It is named here
-        # (--only), so it does not matter whether the project has finished it; that it is found is checked by itself.
+        # (--only), so it does not matter whether the project has finished it; that it is found is checked by itself. The names that the project
+        # gives are taken away: a near-copy that became the member of a class would bring the header of the class, which is no C.
         env = {k: v for k, v in os.environ.items() if k not in ("CC_CONFIG", "CC_CACHE")}
         index = similar.index()
         a, b = "main:0x17aea0", "main:0x2376c0"
         group = next(({index["fs"][j][0] for _, j in g} for _, g in similar.clusters(index, 0.85) if a in {index["fs"][j][0] for _, j in g}), set())
         check("similar.py: the near-copy of %s is found" % a, b in group, group)
         put(ROOT, REL + "/sample.c", "void func_0017AEA0(char* p)\n{\n    *(short*)(p + 0x606) = 6;\n}\n")
-        r = subprocess.run([sys.executable, "tools/sisters.py", a, "--src", REL + "/sample.c", "--only", b], cwd=ROOT, env=env, capture_output=True, text=True)
+        bare = ("import runpy, sys; sys.path.insert(0, 'tools'); import given; given.every = lambda root=None: {}; "
+                "runpy.run_path('tools/sisters.py', run_name='__main__')")
+        r = subprocess.run([sys.executable, "-c", bare, a, "--src", REL + "/sample.c", "--only", b], cwd=ROOT, env=env, capture_output=True, text=True)
         got = {x.split()[1] for x in r.stdout.split("\n") if x.startswith("MATCH ")}
         check("sisters.py: %s gives its near-copy" % a, got == {b}, r.stdout + r.stderr)
 

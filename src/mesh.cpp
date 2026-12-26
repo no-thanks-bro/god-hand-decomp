@@ -2,6 +2,8 @@
 #include "include_asm.h"
 #include "mesh.h"
 #include "cClassPool.h"
+#include "fpu.h"
+#include "motion_math.h"
 #include "mtx.h"
 #include "Sys.h"
 #include "texture.h"
@@ -235,7 +237,17 @@ void MESH::calcBox(const cMeshData &data, cBoundingBox *pBox) {
 
 INCLUDE_ASM(setTexMtx__4MESHRC7cMatrix);
 
-INCLUDE_ASM(scrollTexture__4MESHf);
+void MESH::scrollTexture(f32 step) {
+    if (m_Flag2 & NO_SCROLL) {
+        return;
+    }
+    f32 u = F16toF32(m_pInfo->m_ScrollU) * step;
+    f32 v = F16toF32(m_pInfo->m_ScrollV) * step;
+    m_ScrollU += u;
+    m_ScrollV += v;
+    m_ScrollU -= fpuTruncate(m_ScrollU);
+    m_ScrollV -= fpuTruncate(m_ScrollV);
+}
 
 void releaseMeshPool() {
     MeshPool.release();

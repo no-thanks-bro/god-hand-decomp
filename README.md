@@ -12,7 +12,7 @@ byte-identical copy of the original code. Work in progress.
 </picture>
 
 <!-- progress:begin -->
-**16.75%** of the game's code is matching C: 2,050 of 6,348 functions, 425,528 of 2,540,208 bytes.
+**16.77%** of the game's code is matching C: 2,053 of 6,348 functions, 425,920 of 2,540,208 bytes.
 <!-- progress:end -->
 
 ## Building
@@ -32,6 +32,8 @@ inline function; everything around them is C++.
   `vu0CopyMatrix`; and in [include/vec.h](include/vec.h) the body of `cVec::operator-`.
 - [include/fpu.h](include/fpu.h), `fpuSqrt`: the square root as one instruction. The compiler always adds a test for a
   negative number to its own; 101 of the game's 166 square roots have none, some in the same function as one with the test.
+  `ftoi` and `fpuTruncate`: a number without its fraction, as `int` and as `f32`. The game converts it in one register (40 and 18
+  places); the compiler cannot keep a whole number in a register of the FPU and always takes a second one.
 
 ## How it is made
 

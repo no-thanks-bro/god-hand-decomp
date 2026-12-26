@@ -1,8 +1,10 @@
 #include "cOtManager.h"
+#include "cCamera.h"
 #include "eekernel.h"
 #include "eeregs.h"
-#include "include_asm.h"
+#include "fpu.h"
 #include "libgraph.h"
+#include "libvu0.h"
 #include "string.h"
 #include "Sys.h"
 
@@ -110,4 +112,15 @@ void cOtManager::add(eOtType type, u32 no, void *first, void *last) {
     }
 }
 
-INCLUDE_ASM(getNo__10cOtManagerRC4cVec);
+inline u32 toNo(f32 z) {
+    if (z < 0.0f) {
+        return 0;
+    }
+    return ftoi(z);
+}
+
+u32 cOtManager::getNo(const cVec &pos) {
+    f32 v[4] __attribute__((aligned(16)));
+    sceVu0ApplyMatrix(v, CamWork()->m_ScreenMtx, pos.v);
+    return toNo(v[3] * 10.0f) >> m_Shift;
+}
