@@ -1,4 +1,6 @@
-/* 91%, waits for include/cOmbe.h too. Stuck: our zero of dir.set / m_Rot is kept in $f20 over the calls (one register more to save), in the game each is `sw $zero`. Next idea: the form of the zeros (dir, m_Rot) one by one; the same end matches in cEm63::shoot. */
+/* 99.57%, needs cOmbe.h and dbObj.h. One instruction: the address of mtx for `dir *= mtx` is $s2 (kept from MtxInitRotY), the game makes it anew (addiu $a1, $sp, 0x50).
+   Excluded: ternary, one local for the x, dir.set, sceVu0ApplyMatrix written out, a pointer or a local for the angle, mtx outside the block. Next idea: the two uses of the
+   matrix are not the same expression for gcse (another helper that makes the matrix from a direction). */
 void cEm6b::shoot(int type, int no) {
     cOmbe *pObj = (cOmbe *)CreateObj(OBJ_ID_OMBE, OBJ_ID_NONE);
     if (pObj) {
@@ -15,7 +17,15 @@ void cEm6b::shoot(int type, int no) {
             cMatrix mtx;
             dir = target - *pParts->m_pPos;
             MtxInitRotY(mtx, capVu0Atan2(dir.x, dir.z));
-            dir.set(no ? -0.4f : 0.4f, 0.0f, 0.0f);
+            if (no) {
+                dir.x = -0.4f;
+                dir.y = 0.0f;
+                dir.z = 0.0f;
+            } else {
+                dir.x = 0.4f;
+                dir.y = 0.0f;
+                dir.z = 0.0f;
+            }
             dir *= mtx;
             target += dir;
         }
@@ -33,7 +43,11 @@ void cEm6b::shoot(int type, int no) {
         }
         dir = target - pos;
         speed = dir.normalize();
-        speed *= CoreSave.getGameLevel() == 5 ? 1.7f : 1.5f;
+        if (CoreSave.getGameLevel() == 5) {
+            speed *= 1.7f;
+        } else {
+            speed *= 1.5f;
+        }
         pObj->Initialize();
         *pObj->m_pPos = pos;
         pObj->m_PosOld = *pObj->m_pPos;

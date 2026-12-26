@@ -4,3 +4,4 @@ main,0x2da940,Diff_theta__Fff,ours
 main,0x2db0d0,getNearestObj__FiPC4cVecf,ours
 main,0x2db770,setEscapeActBtn__Fv,ours
 main,0x2ddab0,searchWeapon__FRC4cVecfi,ours
+main,0x2ddd18,getGroundHeight__FRC4cVec,ours

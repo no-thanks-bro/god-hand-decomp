@@ -209,7 +209,7 @@ void KillEffect(eEffDataType, eEffId, eEspEraseMode);
 void KillEffect(const cObj *, int, eEspEraseMode);
 void VanishEffect(eEffDataType, eEffId, eEspEraseMode, u8, bool);
 int SetEffect(eEffDataType, eEffId, cObj *, tagEFF_PARAM *, int, cObj *);
-void SetEffectPos(eEffDataType, eEffId, cObj *, const cVec &, f32, int);
+int SetEffectPos(eEffDataType, eEffId, cObj *, const cVec &, f32, int);
 void SetEffectParts(eEffDataType, eEffId, cObj *, int, f32, f32, f32, f32, int);
 
 #endif
