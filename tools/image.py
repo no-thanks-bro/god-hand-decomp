@@ -787,13 +787,14 @@ def load(name):
 
 
 def find(ref):
-    """'r000:0x100', 'r000:name', a name or an address of main -> Func (main first, then the modules)."""
+    """'r000:0x100', 'r000:name', a name or an address of main -> Func (main first, then the modules; the game's names
+    before those of tools/given.py)."""
     if ':' in ref and '::' not in ref.split(':', 1)[0] + ':' and ref.split(':', 1)[0] in names():
         img, x = ref.split(':', 1)
         f = load(img).func(x)
         if not f and re.fullmatch(r'0x[0-9a-fA-F]+', x):
             f = load(img).in_func(int(x, 16))
-        return f
+        return f or by_given_name(x, img)
     f = load('main').func(ref)
     if not f and re.fullmatch(r'0x[0-9a-fA-F]+', ref):
         return load('main').in_func(int(ref, 16))
@@ -802,7 +803,15 @@ def find(ref):
             f = load(n).func(ref)
             if f:
                 break
-    return f
+    return f or by_given_name(ref)
+
+
+def by_given_name(x, img=''):
+    """The function that has the name x, mangled or demangled, in the tables of tools/given.py; None if there is none or more than one."""
+    import given
+    got = [(i, a) for i, rows in given.every().items() if img in ('', i) for a, n in rows.items()
+           if x == n or x in (dm.demangle(n) or n, (dm.demangle(n) or n).split('(')[0])]
+    return load(got[0][0]).func(got[0][1]) if len(got) == 1 else None
 
 
 def info(img):

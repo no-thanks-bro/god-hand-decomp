@@ -42,7 +42,9 @@ import inventory  # noqa: E402
 import nearest  # noqa: E402
 import refs  # noqa: E402
 import similar  # noqa: E402
+import sisters  # noqa: E402
 import store  # noqa: E402
+import units  # noqa: E402
 
 PARTS = 'parked near class calls data callers draft asm'.split()
 WIDTH = {32: 's8', 33: 's16', 34: 's32', 35: 's32', 36: 'u8', 37: 'u16', 38: 's32', 39: 'u32', 49: 'f32', 55: 's64', 26: 's64', 27: 's64',
@@ -129,7 +131,6 @@ def head(img, f, row, ref, names, fin, d):
         'still assembly, %s:%d' % (x.path, x.first) if x else 'finished' if ref in fin else 'not in the source yet'
     near = ''
     if unit and f.image == 'main':
-        import units
         u = next((u for u in units.load() if u['unit'] == unit), None)
         if u:
             i = next(i for i, g in enumerate(u['funcs']) if g.addr == f.addr)
@@ -405,6 +406,9 @@ def card(x, parts, room, fresh=False):
     d['copies'] = refs.index()['copies']
     ref = similar.first_copy(f)
     row, names, fin = tab.get(f.ref) or tab.get(ref), given_names(), similar.done(cppscan.ROOT, fresh)
+    f = sisters.named(f)
+    if row and f.image == 'main':                           # the borders of the units: config/units.csv, the table can be older
+        row = dict(row, unit=units.unit_of(f.addr) or row['unit'])
     out, unit, ret = head(img, f, row, ref, names, fin, d)
     # abi.py must not work on two functions at the same time: the draft gets its declarations here, m2c runs beside the rest
     run = funcasm.draft_start(img, f, 'void' if ret == 'maybe' else ret) if 'draft' in parts and not vector_code(img, f) else None

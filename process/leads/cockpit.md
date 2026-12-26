@@ -12,7 +12,7 @@
 - `CoreSave.isBossBar()` true hides the bars: the name should be turned round.
 - `static const` tables at file scope lie behind the virtual table and the type name of the class (`cCockRader`, `cCockRoulette`: 0x41e840 to 0x41e89f), not in front of it.
 - `cockpit.cpp` is complete: the constructor is the implicit one, `static cCockpit CockpitWork` in front of `Cockpit`.
-- Drafts of all functions of a file, by address: `tools/funcasm.py 0xADDRESS --draft` (`card.py` does not know given names and fails for some units).
+- Drafts of all functions of a file, by address or name: `tools/funcasm.py FUNC --draft`; `card.py` and all tools that use `image.find()` know given names too.
 - Left: `cCockMiddleBoss` `move` (1049 instructions; the longest part is one `switch` that sets `m_pFaceTex` and `m_BarTex`: u0, u1, v0, v1; `case OBJ_ID_EM14` jumps into `default`), `removeDead` (parked);
   `cCockRoulette` `reset` and `moveSelect` (parked), `trans`; `cCockPlBar` `move` and `trans`; `cCockGameOver::moveColiseum`.
 - `cCockPlBar::move`: a `static f32` in the function takes `m_pWork[WORK_VITAL_FRAME]->m_Y` in the first call (0x466440, its mark 0x466444); 0x3bd6ec is the shaking of that part (1.0, then times -0.8 in each frame),
