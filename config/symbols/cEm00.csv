@@ -1,7 +1,7 @@
 image,addr,name,from
-main,0x00207ee0,func_00207EE0__5cEm00,ours
+main,0x207ee0,entryPartsData__5cEm00,ours
 main,0x00208260,func_00208260__5cEm00,ours
-main,0x00208268,func_00208268__5cEm00,ours
+main,0x208268,setupKindModel__5cEm00,ours
 main,0x20a178,ckDamage__5cEm00,ours
 main,0x0020cac8,func_0020CAC8__5cEm00i,ours
 main,0x0020cd00,func_0020CD00__5cEm00,ours
@@ -12,7 +12,7 @@ main,0x0020da18,func_0020DA18__5cEm00,ours
 main,0x0020dcf0,func_0020DCF0__5cEm00,ours
 main,0x0020e480,func_0020E480__5cEm00,ours
 main,0x0020ef08,func_0020EF08__5cEm00,ours
-main,0x0020f310,func_0020F310__5cEm00,ours
+main,0x20f310,clearBlows__5cEm00,ours
 main,0x0020f3c0,func_0020F3C0__5cEm00,ours
 main,0x0020fbb8,func_0020FBB8__5cEm00,ours
 main,0x00210ee8,func_00210EE8__5cEm00,ours

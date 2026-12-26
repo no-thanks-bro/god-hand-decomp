@@ -181,8 +181,12 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `setAttack` (a call) between `getMotionFlag()` and `SetMotion`: the numbers of the motion stand in the call of `SetMotion`; only plain stores between want `motion = ..; seq = ..;` in front.
 - `tagEFF_PARAM param; param.field_0x40 = m_Scale.y;` is the group of stores at the top of 0x224a28 (the effects of a big enemy).
 - `canAttackAtLevel()` (inline) is the `switch` over the level with `sltiu field_0x16d8, 2 / 3 / 3 / 100`; before `setNextAttack()` in the waiting and turning states.
-- First third, open: 0x210ee8, 0x2130c8, 0x213710 (drafts of `em_draft.py` are near), 0x212c08 (needs the headers `cPartsCamera.h`, `cCamManager`; ends of motions as in the others), the three `Set..`-like tests 0x20cac8 to 0x20ef08
-  (may it guard, dodge or answer the blow in `m_pDamageTake->field_0x46`; called by `ckDamage`; the kind of the blow by long `switch`es), 0x20f3c0, 0x214de0, 0x217980, 0x218c48 and the largest. `D_005CB010` in them has no name yet.
+- First third, open: 0x212c08 (draft of `em_draft.py` near; `CamManager.m_PartsCamera.SetParts`), 0x20f3c0, 0x2112f0, 0x211c08, 0x20fbb8, 0x214de0, 0x217980, 0x218c48 and the largest; parked at 83 to 96%: 0x20cd00, 0x20d140, 0x20d398, 0x20da18
+  (may it jump back, guard, dodge, .. the blow `m_pDamageTake->getNo46()`), 0x20dcf0, 0x20e480, 0x20ef08 (which state follows a blow; called by `ckDamage`).
+- **`em_draft.py` now shows the `switch`es** (`tools/switches.py` turns every tree of comparisons into a table for m2c), writes out joined ends of blocks, `setRno`, `setHp`. A draft of 1 to 2 KB is C++ but for the declarations; four of twelve
+  matched at the first compile. What it cannot know: a chain `bne x,30; bne x,31; bne x,33` without `slti` is a row of `if`, not a `switch` (0x20dcf0).
+- A `switch` with a table on an `s16` member: `lh` alone is a getter that gives `int` (`getNo46()`), the member itself gives `lhu; sll; sra`. The game has a table where ours has tests: equal cases stood with a body each (`case 3: .. case 4: .. case 5: ..`).
+- The tables of the blows go up to 85: `case 28: case 44: case 48: case 54: case 82: case 85:` stand in front of the `default:` with the same body.
 - `ang = Turn_dest(..); ang = absF(ang);` (0x224090) against `if (absF(ang) < x)` (0x224a28): in the first the result goes back into the variable.
 - State numbers for `m_Rno1`: 108 comes after an attack from far away, 0x69 blocks, 0x6F has blocked, 19 goes back to a place.
 

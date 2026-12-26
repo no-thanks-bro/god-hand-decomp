@@ -163,10 +163,17 @@ def draft_start(img, f, ret=None, extra=()):
     """Start m2c on f; draft_end() waits for it. The declarations of f and its callees come from their mangled
     names and their code (abi.py); without them m2c guesses the arguments of a call, often wrongly."""
     import abi
+    import switches
     if not os.path.exists(M2C):
         sys.exit('funcasm.py: no m2c here; run it in the container (tools/dk.sh python3 tools/funcasm.py ...)')
     p = tempfile.mkdtemp(prefix='draft')
-    for e, t in (('f.s', render(img, f, draft=True)), ('f.c', abi.context(img, f, ret or abi.settled(img, f)[0]))):
+    ret = ret or abi.settled(img, f)[0]
+    text = render(img, f, draft=True)
+    try:
+        text = switches.rewrite(text, ret == 'void')
+    except Exception as e:                                     # the draft is worse without it, not wrong
+        print('/* switches.py failed: %r */' % e, file=sys.stderr)
+    for e, t in (('f.s', text), ('f.c', abi.context(img, f, ret))):
         with open(os.path.join(p, e), 'w', encoding='utf8') as h:
             h.write(t)
     return p, subprocess.Popen([sys.executable, '-c', RUN, M2C, '-t', 'mipsee-gcc-c', '--no-cache', '--context', p + '/f.c', *extra, p + '/f.s'],
@@ -182,6 +189,9 @@ def draft_end(img, f, run):
     bad = [re.sub(r'\s+on line \d+$', '', x.strip()) for x in re.findall(r'M2C_ERROR\(/\* (.*?) \*/\)', out)]
     if not out or 'Decompilation failure' in out:
         bad.append('m2c stopped: ' + ((r.stderr or out).strip().splitlines() or ['no output'])[-1][:120])
+    # a tree of comparisons has no cases for the default (switches.py)
+    out = re.sub(r'(?m)(?:^ *case [^\n]*\n)*^ *default:[^\n]*\n(?:^ *case [^\n]*\n)*',
+                 lambda m: m.group() if m.group().count('\n') < 5 else re.sub(r'(?m)^ *case .*\n', '', m.group()), out)
     names = {re.sub(r'[$.]', '_', n): n for n in [f.name] + [x[2] for x in img.relocs(f) if isinstance(x[2], str)]}
 
     def readable(m):

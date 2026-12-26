@@ -199,9 +199,9 @@ public:
     void setNeckMoveOn();
 
     /* by address; what they do is not known yet */
-    void func_00207EE0();
+    void entryPartsData();
     void func_00208260();
-    int func_00208268();
+    int setupKindModel();
     int ckDamage(); /* GUESS: the name; 1: a blow has changed the state */
     int func_0020CAC8(int a);
     int func_0020CD00();
@@ -212,7 +212,7 @@ public:
     int func_0020DCF0();
     int func_0020E480();
     int func_0020EF08();
-    void func_0020F310();
+    void clearBlows();
     void func_0020F3C0();
     void func_0020FBB8();
     void func_00210EE8();
@@ -592,8 +592,7 @@ public:
     cEm6b *m_pEm6b;                /* 0x748 */
     cEm6c *m_pEm6c;                /* 0x74C: one on each side */
     cEm6c *m_pEm6c2;               /* 0x750 */
-    cObj *field_0x754;            /* 0x754 */
-    int field_0x758;              /* 0x758 */
+    cObj *field_0x754[2];         /* 0x754 */
     f32 m_PlayerAng;              /* 0x75C: how far it would have to turn to the player */
     f32 m_PlayerAngAbs;           /* 0x760: the same without the sign */
     f32 m_BackAng;                /* 0x764: how far the player would have to turn to it */

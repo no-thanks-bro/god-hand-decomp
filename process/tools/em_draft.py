@@ -285,6 +285,59 @@ def late(t):
     t=re.sub(r'\(?func_00293120\(\w+\) != 0\)? \|\| \(?\w+->CkPlCatched\(\) != 0\)?','g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()',t)
     t=re.sub(r' == 0\) \{',r' == 0) {',t)
     return t
+def jumps(t):
+    """The compiler joins equal ends of blocks: write them out where a draft jumps to them."""
+    ind=lambda l: len(l)-len(l.lstrip(' '))
+    size=len(t)
+    for _ in range(12):
+        if len(t)>2*size+4000: break
+        ls=t.split('\n'); lab={}
+        for i,l in enumerate(ls):
+            m=re.match(r'(block_\d+):$',l)
+            if not m: continue
+            body=[]; k=i+1
+            while k<len(ls) and len(body)<26:
+                x=ls[k]
+                n=re.match(r'(block_\d+):$',x)
+                if n: body.append(' '*(ind(body[-1]) if body else 0)+'goto %s;'%n.group(1)); break
+                if body and ind(x)<ind(body[0]) or re.match(r' *(?:case .*|default):$',x) and ind(x)<=ind(body[0] if body else x): body=None; break
+                body.append(x)
+                if ind(x)==ind(body[0]) and re.match(r' *(?:return\b.*|break|goto \w+);$',x): break
+                k+=1
+            else: body=None
+            if body and not any('goto %s;'%m.group(1) in b for b in body) and len(body)<=(26 if t.count('goto %s;'%m.group(1))<3 else 14): lab[m.group(1)]=body
+        out=[]; done=False
+        for i,l in enumerate(ls):
+            m=re.match(r'( *)goto (block_\d+);$',l)
+            if m and m.group(2) in lab:
+                b=lab[m.group(2)]; d=ind(l)-ind(b[0]); done=True
+                out+=[' '*max(0,ind(x)+d)+x.lstrip(' ') if x.strip() else x for x in b]
+            else: out.append(l)
+        t='\n'.join(out)
+        used=set(re.findall(r'goto (block_\d+);',t))
+        t='\n'.join(l for l in t.split('\n') if not re.match(r'(block_\d+):$',l) or l[:-1] in used)
+        if not done: break
+    # a result that is set and given back
+    for _ in range(3):
+        t=re.sub(r'^ *(var_\w+) = (-?\w+);\n((?:(?! *(?:break|return|goto))[^{}\n:]*;\n){0,12})( *)return \1;',lambda m:m.group(3)+m.group(4)+'return %s;'%m.group(2),t,flags=re.M)
+        t=re.sub(r'^( *)(field_0x\w+ = [^;]*;|var_\w+ = [^;]*;|temp_\w+ = [^;]*;|m_MutekiTime = [^;]*;|m_\w*Time = [^;]*;)\n(?=\1m_Rno\d = )((?:\1m_Rno\d = [^;\n]*;\n)+)',lambda m:m.group(0) if m.group(3).count('\n')>3 else m.group(3)+m.group(1)+m.group(2)+'\n',t,flags=re.M)
+    def rno(m):
+        v=dict(re.findall(r'm_Rno(\d) = (?:\(s8\) )?([^;]*);',m.group(0)))
+        return m.group(0) if len(v)<4 else '%s%s%s);\n'%(m.group(1),RNO,', '.join(num(v[k]) for k in '0123'))
+    t=re.sub(r'^( *)m_Rno\d = [^;]*;\n(?:\1m_Rno\d = [^;]*;\n){3}',rno,t,flags=re.M)
+    t=re.sub(r'^( *)if \(m_HpOld >= m_HpMax\) \{\n.*\n *\} else \{\n.*\n *\}\n',r'\1setHp(m_HpOld);\n',t,flags=re.M)
+    t=re.sub(r'\(var_v0 = \d+, (\([^()]*(?:\([^()]*(?:\([^()]*\)[^()]*)*\)[^()]*)*\))\)',r'\1',t)
+    t=re.sub(r'\(var_v0 = \d+, (!.*?\))\)(?= [&|])',r'\1',t)
+    # the arms of ? : and copies of a vector
+    t=re.sub(r'^( *)(temp_\w+) = (?:this \+ (0x\w+)|(\S+));\n((?:.*\n){0,2}?) *if \(\2 != ([^)]*)\) \{\n.* = .*x;\n.*\n.*\n *\}\n',lambda m:'%s%s%s = %s;\n'%(m.group(5),m.group(1),off.get(('v',int(m.group(3),16)),off.get(int(m.group(3),16),m.group(3))) if m.group(3) else m.group(4),m.group(6)),t,flags=re.M)
+    t=t.replace('(bitwise f32) ','').replace('D_005CB010','g_HeatSys.m_HeatMode').replace('m_pDamageTake->unk46','m_pDamageTake->field_0x46')
+    t=re.sub(r'\(\((\w+) \^ (\d+)\) != 0\) \? 0 : 1',r'\1 == \2',t)
+    t=re.sub(r'func_0012C748\((.*?)\) == 0',r'!\1->func_0012C748()',t)
+    t=re.sub(r'(?<!:)\b(isDizzy|isKind)\(([^()]*)\) == 0',r'!\1(\2)',t)
+    t=re.sub(r'\(Getplayer\(\)\)',r'Getplayer()',t).replace('g_EmManage.unk5B5 != 0','g_EmManage.field_0x5b5').replace('unk54A','m_Hp')
+    t=re.sub(r'g_EmManage\.(\w+)\(\) != 0',r'g_EmManage.\1()',t)
+    t=re.sub(r'(?<=[ (])(\d+|0x[0-9A-F]+)U\b',r'\1',t)
+    return t
 def names():
     """address -> method of the other classes"""
     import glob
@@ -363,14 +416,19 @@ def rno(m):
 if __name__=='__main__':
     sys.path.insert(0,'tools')
     os.makedirs('scratch/d',exist_ok=True)
-    from concurrent.futures import ThreadPoolExecutor
-    def one(a):
-        raw='scratch/d/%s.raw'%a[2:].upper() # what m2c wrote; delete it after a rename
-        t=open(raw,encoding='utf-8').read() if os.path.exists(raw) else fetch(a)
-        open(raw,'w',encoding='utf-8').write(t)
+    import funcasm
+    todo=[a for a in sys.argv[1:] if not os.path.exists('scratch/d/%s.raw'%a[2:].upper())] # what m2c wrote; delete it after a rename
+    for k in range(0,len(todo),6):
+        run=[]
+        for a in todo[k:k+6]:
+            f=funcasm.im.find('main:'+a); img=funcasm.im.load(f.image)
+            run.append((a,img,f,funcasm.draft_start(img,f)))
+        for a,img,f,r in run:
+            text,bad=funcasm.draft_end(img,f,r)
+            if bad: print(a,'; '.join(sorted(set(bad)))[:200])
+            open('scratch/d/%s.raw'%a[2:].upper(),'w').write('\n'+text)
+    for a in sys.argv[1:]:
+        t=open('scratch/d/%s.raw'%a[2:].upper()).read()
         m=re.search(r'^[\w ?]+\**func_\w+\([^;]*\{',t,re.M); i=m.start() if m else 0
-        t=late(tidy(conv(late0(t[i:]))))
-        open('scratch/d/%s.c'%a[2:].upper(),'w',encoding='utf-8').write(t if PL else hurt(t))
-    def fetch(a):
-        return '\n'+subprocess.run(['python3','tools/funcasm.py','main:'+a,'--draft'],stdout=subprocess.PIPE,env=dict(os.environ,CAP='0')).stdout.decode()
-    with ThreadPoolExecutor(4) as e: list(e.map(one,sys.argv[1:]))
+        x=late(tidy(conv(late0(t[i:]))))
+        open('scratch/d/%s.c'%a[2:].upper(),'w').write(jumps(hurt(x) if not PL else x))
