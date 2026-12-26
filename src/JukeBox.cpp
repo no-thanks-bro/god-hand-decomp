@@ -377,8 +377,8 @@ void CasinoWork::init() {
     m_HeatGage = 0.0f;
     m_LevelPoint = 0;
     m_GodItem = 0;
-    field_0x10 = 0;
-    field_0x12 = 0;
+    m_EntryNo = 0;
+    m_EntryTop = 0;
     m_Flag = 0;
 }
 

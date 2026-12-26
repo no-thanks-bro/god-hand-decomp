@@ -1,4 +1,9 @@
 image,addr,name,from
+main,0x2d6578,SetW__12CustomIDWorki,ours
+main,0x2d65a0,SetH__12CustomIDWorki,ours
+main,0x2d65d0,GetH__12CustomIDWorkPf,ours
+main,0x2d65f8,SetUV__12CustomIDWorkffff,ours
+main,0x2d6838,SetMoveOffsetPosYSin__12CustomIDWorkiUs,ours
 main,0x2d69a8,SetScaleXAnimNormal__12CustomIDWorkffUs,ours
 main,0x2d6f40,roomInit__11cWorldLight,ours
 main,0x2d73e0,roomExit__11cWorldLight,ours

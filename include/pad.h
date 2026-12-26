@@ -91,6 +91,8 @@ enum {
 #define KEY_MENU_RIGHT 0x0008000004000000UL
 #define KEY_MENU_LEFT 0x0004000008000000UL
 /* a direction without the one of the other stick, and two more buttons that turn a page */
+#define KEY_LIST_UP 0x0001100001000000UL /* GUESS: the names; also with the button that turns a page */
+#define KEY_LIST_DOWN 0x0002200002000000UL
 #define KEY_CURSOR_UP 0x0000000001000000UL
 #define KEY_CURSOR_DOWN 0x0000000002000000UL
 #define KEY_CURSOR_RIGHT 0x0000000004000000UL

@@ -27,6 +27,10 @@ public:
     void SetChildNoDisp(bool isNoDisp);
     void SetNumber(int number);
     void SetMessNo(int no);
+    void SetW(int w); /* GUESS: the names of these four */
+    void SetH(int h);
+    void GetH(f32 *pH);
+    void SetUV(f32 u0, f32 v0, f32 u1, f32 v1);
     void SetLocalPosX(int x);
     void SetLocalPosY(int y);
     void SetLocalPosXY(int x, int y);
@@ -36,6 +40,7 @@ public:
     void SetMoveOffsetPosX(int from, int to, u16 frames);
     void SetMoveOffsetPosXSin(int to, u16 frames);
     void SetMoveOffsetPosY(int from, int to, u16 frames);
+    void SetMoveOffsetPosYSin(int to, u16 frames); /* GUESS: the name */
     void ResetMoveOffsetPos();
     void SetColorAnimNormal(COL to, u16 frames);
     void SetColorAnimNormal(COL from, COL to, u16 frames);
