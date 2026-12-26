@@ -1,11 +1,22 @@
 #include "cEm00.h"
-#include "Sys.h"
-#include "cPlBase.h"
+#include "cCoreSave.h"
+#include "cSnd.h"
 #include "capVu0.h"
+#include "cCollisionScroll.h"
+#include "cObjBaseArray.h"
+#include "cOmItem.h"
+#include "cOmWeapon.h"
+#include "cPlBase.h"
+#include "cSceAtManager.h"
+#include "espSys.h"
+#include "memory.h"
+#include "mesh.h"
+#include "mtx.h"
+#include "rnd.h"
+#include "Sys.h"
 #include "dbObj.h"
 #include "fpu.h"
 #include "math.h"
-#include "mesh.h"
 #include "turn.h"
 #include "include_asm.h"
 
@@ -1011,7 +1022,7 @@ void cEm00::moveEm51Texture() {
     if (isKind(OBJ_ID_EM51)) {
         if (!(m_Flag2 & 0x10)) {
             if (m_Hp <= m_HpMax / 2) {
-                func_00273F08();
+                setEyeOff();
             } else {
                 setTextureExchange((const u32 *)field_0x284, (const void *)(m_pData[24] + (u32)m_pData), 0);
                 if (field_0x17b0 && ((field_0x17b0 & 1) || field_0x17b0 >= 8)) {
@@ -1179,15 +1190,51 @@ INCLUDE_ASM(func_00271298__5cEm00);
 
 /* ---- clothes, neck, places, items; what events set ---- */
 
-INCLUDE_ASM(func_00271410__5cEm00);
+void cEm00::initCloth() {
+    switch (field_0x564) {
+    case OBJ_ID_EM14:
+    case OBJ_ID_EM15:
+    case OBJ_ID_EM1C:
+    case OBJ_ID_EM23:
+    case OBJ_ID_EM43:
+    case OBJ_ID_EM44:
+    case OBJ_ID_EM50:
+    case OBJ_ID_EM51:
+    case OBJ_ID_EM52:
+    case OBJ_ID_EM56:
+    case OBJ_ID_EM70:
+    case OBJ_ID_EM71:
+    case OBJ_ID_EM72:
+    case OBJ_ID_EM73:
+    case OBJ_ID_EM74:
+        m_pPen = new PEN_INFO[44];
+        if (m_pPen) {
+            EmClothInit((eObjId)field_0x564, this, m_pPen, &m_Cloth);
+        }
+        break;
+    }
+}
 
-INCLUDE_ASM(func_002714B0__5cEm00);
+void cEm00::releaseCloth() {
+    if (m_pPen) {
+        delete[] m_pPen;
+        m_pPen = 0;
+    }
+}
 
-INCLUDE_ASM(func_002714E8__5cEm00);
+void cEm00::moveCloth() {
+    if (m_pPen) {
+        EmClothMove((eObjId)field_0x564, this, m_pPen, &m_Cloth);
+    }
+}
 
 INCLUDE_ASM(func_00271518__5cEm00P4cVec);
 
-INCLUDE_ASM(func_002717D0__5cEm00);
+void cEm00::func_002717D0() {
+    cVec pos;
+    func_00271518(&pos);
+    SetEffectPos(eEffDataType_0, (eEffId)11, 0, pos, 1.0f, -1);
+}
 
 INCLUDE_ASM(func_00271810__5cEm00);
 
@@ -1197,9 +1244,89 @@ void cEm00::StartAction() {
     m_Flag |= FLAG_START_ACTION;
 }
 
-INCLUDE_ASM(func_00272588__5cEm00);
+int cEm00::setGotoWeapon() {
+    if (field_0x6ec) {
+        return 0;
+    }
+    if (field_0x6f0) {
+        return 0;
+    }
+    switch (field_0x564) {
+    case OBJ_ID_EM00:
+    case OBJ_ID_EM01:
+    case OBJ_ID_EM02:
+    case OBJ_ID_EM03:
+    case OBJ_ID_EM16:
+    case OBJ_ID_EM27:
+    case OBJ_ID_EM28:
+    case OBJ_ID_EM29:
+    case OBJ_ID_EM2A:
+    case OBJ_ID_EM2B:
+    case OBJ_ID_EM3A:
+    case OBJ_ID_EM40:
+    case OBJ_ID_EM4A:
+    case OBJ_ID_EM4B:
+        cOmWeapon *pWeapon = searchWeapon(*m_pPos, 10.0f, 0);
+        if (pWeapon == 0) {
+            return 0;
+        }
+        if (capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, *pWeapon->m_pPos) < 2.5f * 2.5f) {
+            return 0;
+        }
+        pWeapon->reserve();
+        setGoto(*pWeapon->m_pPos, EM00_GOTO_WEAPON, 0, 300.0f);
+        m_Rno0 = 0;
+        m_Rno1 = 19;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+        return 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM(func_00272688__5cEm00);
+int cEm00::canLostHead() {
+    if (Sys.m_Language == cSys::LANGUAGE_JP && !isKind(OBJ_ID_EM44)) {
+        return 0;
+    }
+    if ((m_Flag2 & FLAG2_NO_LOST) && !isKind(OBJ_ID_EM44)) {
+        return 0;
+    }
+    switch (field_0x564) {
+    default:
+        return 0;
+    case OBJ_ID_EM00:
+    case OBJ_ID_EM01:
+    case OBJ_ID_EM02:
+    case OBJ_ID_EM03:
+    case OBJ_ID_EM04:
+    case OBJ_ID_EM05:
+    case OBJ_ID_EM06:
+    case OBJ_ID_EM07:
+    case OBJ_ID_EM0A:
+    case OBJ_ID_EM0C:
+    case OBJ_ID_EM0D:
+    case OBJ_ID_EM16:
+    case OBJ_ID_EM18:
+    case OBJ_ID_EM24:
+    case OBJ_ID_EM27:
+    case OBJ_ID_EM28:
+    case OBJ_ID_EM29:
+    case OBJ_ID_EM2A:
+    case OBJ_ID_EM2B:
+    case OBJ_ID_EM3A:
+    case OBJ_ID_EM40:
+    case OBJ_ID_EM41:
+    case OBJ_ID_EM42:
+    case OBJ_ID_EM43:
+    case OBJ_ID_EM44:
+    case OBJ_ID_EM45:
+    case OBJ_ID_EM46:
+    case OBJ_ID_EM47:
+    case OBJ_ID_EM4A:
+    case OBJ_ID_EM4B:
+        return 1;
+    }
+}
 
 INCLUDE_ASM(func_002726F8__5cEm00);
 
@@ -1207,7 +1334,9 @@ INCLUDE_ASM(func_00272DD8__5cEm00);
 
 INCLUDE_ASM(func_00273230__5cEm00);
 
-INCLUDE_ASM(func_00273630__5cEm00);
+void cEm00::func_00273630() {
+    int work[8]; /* not used */
+}
 
 INCLUDE_ASM(CkDevilEvent__5cEm00);
 
@@ -1226,37 +1355,379 @@ void cEm00::setSitChair(const cVec &pos, f32 ang) {
 
 INCLUDE_ASM(func_002736F8);
 
-INCLUDE_ASM(func_00273748__5cEm00);
+void cEm00::func_00273748() {
+    if (field_0x700 == 0) {
+        return;
+    }
+    switch (field_0x564) {
+    case OBJ_ID_EM08:
+        if (field_0x700->func_001D0B08()) {
+            if (m_Rno0 == 0 && m_Rno1 == 14) {
+                return;
+            }
+            if (capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.6f * 0.6f) {
+                func_0026AF20(field_0x700, 0);
+            }
+        } else if (m_Flag & 0x80000000) {
+            func_0026AF20(field_0x700, 1);
+        } else {
+            func_0026AF20(field_0x700, 0);
+        }
+        break;
+    case OBJ_ID_EM2F: {
+        int big = 1;
+        if (field_0x700->func_001D0B08()) {
+            if (!(m_Rno0 == 0 && m_Rno1 == 14)) {
+                if (capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.6f * 0.6f) {
+                    func_0026AF20(field_0x700, 2);
+                }
+            }
+        } else if (m_Flag & 0x80000000) {
+            func_0026AF20(field_0x700, 3);
+        } else {
+            big = 0;
+            func_0026AF20(field_0x700, 2);
+        }
+        cParts *pParts = field_0x700->getParts(1);
+        if (pParts) {
+            f32 scale = 1.0f;
+            if (big) {
+                scale = 4.0f;
+            }
+            f32 rate = 1.0f - m_MotionSpeed * 0.1f;
+            f32 now = pParts->m_Scale.x * rate + scale * (1.0f - rate);
+            pParts->m_Scale.x = now;
+            pParts->m_Scale.y = now;
+            pParts->m_Scale.z = now;
+            field_0x700->m_ModelFlag |= MODEL_40000;
+        }
+        break;
+    }
+    }
+}
 
-INCLUDE_ASM(func_00273960__5cEm00f);
+INCLUDE_ASM(setGotoPlayerSide__5cEm00f);
 
-INCLUDE_ASM(func_00273C38__5cEm00);
+int cEm00::isBackFree() {
+    cVec from;
+    cVec to;
+    switch (field_0x564) {
+    case OBJ_ID_EM20:
+    case OBJ_ID_EM21:
+    case OBJ_ID_EM22:
+        return 0;
+    }
+    int ret = 1;
+    from.x = 0.0f;
+    from.y = 0.5f;
+    from.z = 0.0f;
+    from *= m_Mtx;
+    to.x = 0.0f;
+    to.y = 0.5f;
+    to.z = -6.0f;
+    to *= m_Mtx;
+    if (ChkLine(from, to, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
+        ret = 0;
+    }
+    return ret;
+}
 
 void cEm00::setAlphaMode(bool on) {
     field_0x1868 = on;
 }
 
-INCLUDE_ASM(func_00273D30__5cEm00);
+void cEm00::dropItem() {
+    if (m_Flag2 & FLAG2_ITEM_DROPPED) {
+        return;
+    }
+    m_Flag2 |= FLAG2_ITEM_DROPPED;
+    switch (field_0x564) {
+    case OBJ_ID_EM1F:
+    case OBJ_ID_EM50:
+    case OBJ_ID_EM51:
+    case OBJ_ID_EM52:
+    case OBJ_ID_EM56:
+    case OBJ_ID_EM60:
+    case OBJ_ID_EM64:
+    case OBJ_ID_EM65:
+    case OBJ_ID_EM6A:
+    case OBJ_ID_EM75:
+    case OBJ_ID_EM7E:
+        return;
+    case OBJ_ID_EM20:
+    case OBJ_ID_EM21:
+    case OBJ_ID_EM22:
+    case OBJ_ID_EM23:
+        if (Sys.m_RoomNo == 0x801) {
+            u32 rnd = irand() % 100;
+            m_DropItem = OBJ_ID_ITEM_3C1;
+            if (rnd >= 20) {
+                m_DropItem = OBJ_ID_ITEM_LIFE_3C8;
+            }
+            if (rnd >= 40) {
+                m_DropItem = OBJ_ID_ITEM_3D1;
+            }
+            if (rnd >= 49) {
+                m_DropItem = OBJ_ID_ITEM_LIFE_3D0;
+            }
+            if (rnd >= 50) {
+                m_DropItem = OBJ_ID_ITEM_3E0;
+            }
+            if (rnd >= 65) {
+                m_DropItem = OBJ_ID_ITEM_3E1;
+            }
+            if (rnd >= 59) {
+                m_DropItem = OBJ_ID_ITEM_3DE;
+            }
+            if (rnd >= 80) {
+                m_DropItem = OBJ_ID_ITEM_3E2;
+            }
+            if (rnd >= 90) {
+                m_DropItem = OBJ_ID_ITEM_3DF;
+            }
+        } else {
+            m_DropItem = g_EmManage.getSkillItemObjId();
+            if (irand() % 100 >= 70) {
+                m_DropItem = OBJ_ID_ITEM_GOLD_2000;
+            }
+        }
+        break;
+    }
+    g_EmManage.CreateItem(*m_pPos, (eObjId)m_DropItem, 1);
+}
 
-INCLUDE_ASM(func_00273EB8__5cEm00);
+int cEm00::func_00273EB8() {
+    if (field_0x1720 > 0.0f) {
+        return 0;
+    }
+    return 1;
+}
 
-INCLUDE_ASM(func_00273EE0__5cEm00);
+int cEm00::func_00273EE0() {
+    if (field_0x1724 > 0.0f) {
+        return 0;
+    }
+    return 1;
+}
 
-INCLUDE_ASM(func_00273F08__5cEm00);
+void cEm00::setEyeOff() {
+    if (isKind(OBJ_ID_EM51)) {
+        m_Flag2 |= FLAG2_EYE_OFF;
+        m_TransFlag |= TRANS_TEX_EXCHANGE;
+        setTextureExchange((const u32 *)field_0x284, (const void *)(m_pData[24] + (u32)m_pData), 0);
+        MESH *pMesh = getMeshPtr("eye");
+        if (pMesh) {
+            pMesh->m_Flag &= ~MESH::NO_DISP;
+        }
+    }
+}
 
-INCLUDE_ASM(func_00273F98__5cEm00);
+void cEm00::moveTexture() {
+    if (isKind(OBJ_ID_EM65)) {
+        if (m_TexTime) {
+            m_TexTime--;
+            m_TransFlag &= ~TRANS_TEX_EXCHANGE;
+        } else {
+            m_TransFlag |= TRANS_TEX_EXCHANGE;
+        }
+        setTextureExchange((const u32 *)field_0x284, (const void *)(m_pData[35] + (u32)m_pData), 0);
+    }
+}
 
-INCLUDE_ASM(func_00274018__5cEm00);
+cOmItem *cEm00::searchItem3D1() {
+    cObjBase **pEnd = objbaseArray.m_pList->m_pEnd;
+    for (cObjBase **p = objbaseArray.m_pList->m_pBegin; p != pEnd;) {
+        cObjBase **pNow = p++;
+        cObj *pObj = (cObj *)*pNow;
+        if (pObj->m_ModelFlag & MODEL_SUSPEND) continue;
+        if (pObj->m_ModelFlag & MODEL_RELEASED) continue;
+        if (!isIdInRange(pObj->m_Id, OBJ_ID_OM, OBJ_ID_EF)) continue;
+        if (!pObj->isId(OBJ_ID_ITEM_3D1)) continue;
+        if (((cOmItem *)pObj)->isLying()) {
+            return (cOmItem *)pObj;
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM(func_002740D8__5cEm00);
+int cEm00::canGetWeapon() {
+    if (field_0x6ec || field_0x6f0 || field_0x700 || field_0x704) {
+        return 0;
+    }
+    switch (field_0x564) {
+    case OBJ_ID_EM09:
+    case OBJ_ID_EM13:
+    case OBJ_ID_EM17:
+    case OBJ_ID_EM1F:
+    case OBJ_ID_EM21:
+    case OBJ_ID_EM23:
+    case OBJ_ID_EM24:
+    case OBJ_ID_EM42:
+    case OBJ_ID_EM43:
+    case OBJ_ID_EM44:
+    case OBJ_ID_EM52:
+    case OBJ_ID_EM56:
+    case OBJ_ID_EM64:
+    case OBJ_ID_EM65:
+    case OBJ_ID_EM6A:
+    case OBJ_ID_EM75:
+    case OBJ_ID_EM76:
+    case OBJ_ID_EM7E:
+        return 0;
+    }
+    return 1;
+}
 
 void cEm00::setNoLost() {
     m_Flag2 |= FLAG2_NO_LOST;
 }
 
-INCLUDE_ASM(func_00274150__5cEm00);
+INCLUDE_ASM(checkFall__5cEm00);
 
-INCLUDE_ASM(func_00274238__5cEm00b);
+void cEm00::func_00274238(u8 a) {
+    if (!(m_Flag & 0x2000)) {
+        switch (field_0x564) {
+        default:
+            switch (CoreSave.getGameLevel()) {
+            case 1:
+            default:
+                field_0x173c = 40.0f;
+                break;
+            case 2:
+                field_0x173c = 30.0f;
+                break;
+            case 3:
+                field_0x173c = 20.0f;
+                break;
+            case 4:
+                field_0x173c = 20.0f;
+                break;
+            case 5:
+                field_0x173c = 15.0f;
+                break;
+            }
+            if (CoreSave.getGameLevel() < 5) {
+                field_0x173c += fRand0_1() * 4.0f;
+            }
+            break;
+        case OBJ_ID_EM04:
+        case OBJ_ID_EM08:
+        case OBJ_ID_EM09:
+        case OBJ_ID_EM0B:
+        case OBJ_ID_EM0E:
+        case OBJ_ID_EM11:
+        case OBJ_ID_EM13:
+        case OBJ_ID_EM14:
+        case OBJ_ID_EM15:
+        case OBJ_ID_EM17:
+        case OBJ_ID_EM18:
+        case OBJ_ID_EM1C:
+        case OBJ_ID_EM1F:
+        case OBJ_ID_EM20:
+        case OBJ_ID_EM21:
+        case OBJ_ID_EM22:
+        case OBJ_ID_EM23:
+        case OBJ_ID_EM41:
+        case OBJ_ID_EM44:
+        case OBJ_ID_EM47:
+        case OBJ_ID_EM50:
+        case OBJ_ID_EM51:
+        case OBJ_ID_EM52:
+        case OBJ_ID_EM56:
+        case OBJ_ID_EM5B:
+        case OBJ_ID_EM60:
+        case OBJ_ID_EM64:
+        case OBJ_ID_EM65:
+        case OBJ_ID_EM6A:
+        case OBJ_ID_EM70:
+        case OBJ_ID_EM71:
+        case OBJ_ID_EM72:
+        case OBJ_ID_EM73:
+        case OBJ_ID_EM74:
+        case OBJ_ID_EM75:
+        case OBJ_ID_EM76:
+        case OBJ_ID_EM7E:
+            switch (CoreSave.getGameLevel()) {
+            case 1:
+            default:
+                field_0x173c = 10.0f;
+                break;
+            case 2:
+                field_0x173c = 8.0f;
+                break;
+            case 3:
+                field_0x173c = 6.0f;
+                break;
+            case 4:
+                field_0x173c = 6.0f;
+                break;
+            case 5:
+                field_0x173c = 5.0f;
+                break;
+            }
+            if (CoreSave.getGameLevel() < 5) {
+                field_0x173c += fRand0_1() * 4.0f;
+            }
+            break;
+        case OBJ_ID_EM4F:
+        case OBJ_ID_EM78:
+        case OBJ_ID_EM79:
+            field_0x173c = 0.0f;
+            break;
+        case OBJ_ID_EM06:
+        case OBJ_ID_EM0C:
+        case OBJ_ID_EM0D:
+        case OBJ_ID_EM24:
+        case OBJ_ID_EM25:
+        case OBJ_ID_EM27:
+        case OBJ_ID_EM28:
+        case OBJ_ID_EM29:
+        case OBJ_ID_EM2A:
+        case OBJ_ID_EM2B:
+        case OBJ_ID_EM2C:
+        case OBJ_ID_EM2D:
+        case OBJ_ID_EM2E:
+        case OBJ_ID_EM2F:
+        case OBJ_ID_EM3A:
+        case OBJ_ID_EM46:
+        case OBJ_ID_EM4B:
+        case OBJ_ID_EM4D:
+        case OBJ_ID_EM5A:
+            switch (CoreSave.getGameLevel()) {
+            case 1:
+            default:
+                field_0x173c = 15.0f;
+                break;
+            case 2:
+                field_0x173c = 13.0f;
+                break;
+            case 3:
+                field_0x173c = 12.0f;
+                break;
+            case 4:
+                field_0x173c = 12.0f;
+                break;
+            case 5:
+                field_0x173c = 10.0f;
+                break;
+            }
+            if (CoreSave.getGameLevel() < 5) {
+                field_0x173c += fRand0_1() * 4.0f;
+            }
+            break;
+        }
+    }
+    if (field_0x564 == OBJ_ID_EM79) {
+        func_0026B1E8();
+    }
+    m_Rno0 = 0;
+    m_Rno1 = 105;
+    m_Rno2 = 0;
+    m_Rno3 = a;
+    if (a) {
+        Snd.SeCall(SE_BLK_0, 124, *this, 0, 0, 0, 0);
+    }
+}
 
 bool cEm00::isClothWind() {
     if (!isKind(OBJ_ID_EM11)) {

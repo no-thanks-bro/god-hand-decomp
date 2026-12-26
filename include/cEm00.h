@@ -13,6 +13,7 @@ class cEm53;
 class cEm57;
 class cOm60;
 class cOmBase;
+class cOmItem;
 class cOmWeapon;
 
 /* how an enemy goes to a place; the names are not known yet */
@@ -23,10 +24,12 @@ enum EM00_GOTO_TYPE {
     EM00_GOTO_3,
     EM00_GOTO_4,
     EM00_GOTO_6 = 6,
+    EM00_GOTO_WEAPON = 8, /* to a weapon on the ground */
     EM00_GOTO_9 = 9,
     EM00_GOTO_10,
     EM00_GOTO_11,
     EM00_GOTO_12,
+    EM00_GOTO_PL_SIDE = 14, /* a place beside or in front of the player */
     EM00_GOTO_15 = 15
 };
 
@@ -48,7 +51,10 @@ public:
     };
     /* m_Flag2 */
     enum {
+        FLAG2_ITEM_DROPPED = 0x2, /* dropItem was called */
+        FLAG2_EYE_OFF = 0x10,    /* setEyeOff */
         FLAG2_CLOTH_WIND = 0x20, /* isClothWind */
+        FLAG2_GOTO_PL_SIDE = 0x800, /* setGotoPlayerSide */
         FLAG2_NO_LOST = 0x1000,  /* setNoLost */
         FLAG2_NECK_OFF = 0x80000000 /* setNeckMoveOff */
     };
@@ -416,31 +422,31 @@ public:
     int func_00270DB0();
     void func_00271148();
     void func_00271298();
-    void func_00271410();
-    void func_002714B0();
-    void func_002714E8();
+    void initCloth();
+    void releaseCloth();
+    void moveCloth();
     void func_00271518(cVec *pOut);
     void func_002717D0();
     void func_00271810();
     int func_00271EB0();
-    int func_00272588();
-    int func_00272688();
+    int setGotoWeapon(); /* 1: it goes to a weapon on the ground */
+    int canLostHead(); /* GUESS: the name; not in the Japanese version, not after setNoLost */
     void func_002726F8();
     void func_00272DD8();
     void func_00273230();
     void func_00273630();
     void func_00273748();
-    int func_00273960(f32 a);
-    int func_00273C38();
-    void func_00273D30();
-    int func_00273EB8();
-    int func_00273EE0();
-    void func_00273F08();
-    void func_00273F98();
-    int func_00274018();
-    int func_002740D8();
-    int func_00274150();
-    void func_00274238(bool a);
+    int setGotoPlayerSide(f32 distance); /* to a free place in front of the player or beside him */
+    int isBackFree(); /* 6 m behind it */
+    void dropItem();
+    int func_00273EB8(); /* field_0x1720 has run out */
+    int func_00273EE0(); /* field_0x1724 has run out */
+    void setEyeOff(); /* GUESS: the name; OBJ_ID_EM51 only */
+    void moveTexture(); /* GUESS: the name; OBJ_ID_EM65 only */
+    cOmItem *searchItem3D1();
+    int canGetWeapon(); /* its hands are free and it is of a kind that takes weapons */
+    int checkFall(); /* 1: it fell down (SCE_AT_FALL, rooms r200 and r204); field_0x6c0 is the place where it comes back */
+    void func_00274238(u8 a); /* begins state 105; field_0x173c is set by the kind and the level of the game */
     void func_002744E0();
     void func_00274D18();
     int func_00274E98();
@@ -540,7 +546,7 @@ public:
     f32 field_0x1728;             /* 0x1728 */
     f32 field_0x172c;             /* 0x172C */
     f32 field_0x1730;             /* 0x1730 */
-    f32 field_0x1734;             /* 0x1734 */
+    f32 m_FallTime;           /* 0x1734: until checkFall looks again */
     f32 field_0x1738;             /* 0x1738 */
     f32 field_0x173c;             /* 0x173C */
     f32 field_0x1740;             /* 0x1740 */
@@ -602,7 +608,7 @@ public:
     u8 field_0x1867;              /* 0x1867 */
     u8 field_0x1868;              /* 0x1868 */
     s8 field_0x1869;              /* 0x1869 */
-    s8 field_0x186a;              /* 0x186A */
+    s8 m_TexTime;                 /* 0x186A: until moveTexture changes the texture again */
     u8 field_0x186b;              /* 0x186B */
     s8 field_0x186c;              /* 0x186C */
     u8 field_0x186d[0x3];         /* 0x186D */

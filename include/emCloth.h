@@ -64,11 +64,15 @@ struct CLOTH_INFO {
 /* one joint of a cloth.
    GUESS: the names of the members */
 struct PEN_INFO {
-    u8 field_0x00[0x30]; /* 0x00 */
+    cVec field_0x00;     /* 0x00 */
+    cVec field_0x10;     /* 0x10 */
+    u8 field_0x20[0x10]; /* 0x20 */
     cVec m_Speed;        /* 0x30 */
     cVec m_Pos;          /* 0x40 */
     cVec m_PosOld;       /* 0x50 */
-    u8 field_0x60[0x40]; /* 0x60 */
+    u8 field_0x60[0x20]; /* 0x60 */
+    cVec field_0x80;     /* 0x80 */
+    u8 field_0x90[0x10]; /* 0x90 */
 };
 
 void ClothInit(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen, f32 length, f32 radius);

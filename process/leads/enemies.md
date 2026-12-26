@@ -132,6 +132,12 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - Still without a header, needed by S35: `cOmWeapon` (`SetBreak`, `setFall`, `setParent(cGameObj *, u32, const cVec &, const cVec &)`), `cOm60` (`setThrow(const cVec &, f32)`).
 - `func_002609A8(damage?, ..)` fills both records at 0x1870 and 0x1884 (4 `int`, 1 `s16`), 0x2609e0 the first, 0x2609f8 the second; `func_00260B30` reads them.
 - `m_Flag` (0x16d0), `m_Flag2` (0x16d4): flags, tested in more than 170 functions. A bit gets its name in one `enum` in the class, by whoever proves it.
+- **Small functions that everybody calls** (names in `cEm00.h`): `canGetWeapon`, `setGotoWeapon`, `searchItem3D1`, `isBackFree` (then the callers begin state 10, a jump back), `checkFall` (1: it fell down, the callers begin state 137, back to `field_0x6c0`),
+  `canLostHead`, `dropItem`, `initCloth` / `moveCloth` / `releaseCloth`; `func_00274238(a)` begins state 105 with the time `field_0x173c` by kind and level of the game. The front of an enemy is +z, `m_Mtx` turns a point from it into the room.
+- `field_0x6ec`, `field_0x6f0`, `field_0x700`, `field_0x704`: what it holds; all four 0 means that its hands are free. `cOmWeapon.h` has the class of the weapons; `reserve()` keeps other enemies away from one.
+- A vector for a place near something: `v.x = ..; v.y = ..; v.z = ..; v *= m_Mtx;` matches, `v.set(..)` does not. `*p++` in a loop over `objbaseArray`: `pNow = p++; .. *pNow`, with `m_pEnd` in a local; `isId(id)` of `cObj` gives the `xori; bnez`.
+- Kinds are `OBJ_ID_EM00` to `OBJ_ID_EM7F` (`objId.h`). Long `switch` lists over them: read the numbers from the jump table with a script, not by hand.
+- S38 still open: 0x271518 (the place of an effect of a blow, returned in `pOut`), 0x271810, 0x271eb0, 0x2726f8, 0x272dd8, 0x273230, `CkDevilEvent`; parked: `setGotoPlayerSide`, `checkFall`.
 
 ## cEm00: functions
 address, size in bytes, what is visible
