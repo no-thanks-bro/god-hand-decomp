@@ -13,6 +13,7 @@ struct COLISEUM_ENTRY {
 
 class CasinoWork {
 public:
+    CasinoWork();
     COLISEUM_ENTRY getEntry() { return m_Entry; } /* GUESS: the name */
     void init();
     void SetWarmUpRoom(int vital, f32 heatGage, s16 levelPoint, u16 godItem); /* what ResetWarmUpRoom gives back */

@@ -158,6 +158,9 @@ struct cIDWork {
     int isHide() const { return m_Flag & HIDE; }
     void show() { m_Flag &= ~HIDE; }
     void hide() { m_Flag |= HIDE; }
+    /* the same for the part with all that hangs on it */
+    void showFamily() { m_Flag &= ~FLAG_HIDE_FAMILY; }
+    void hideFamily() { m_Flag |= FLAG_HIDE_FAMILY; }
 
     cIDPoint *m_pPos;             /* 0x00 */
     cIDKey *m_pPosKey;            /* 0x04 */

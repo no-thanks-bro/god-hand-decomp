@@ -47,6 +47,7 @@ enum eBgmPt {
 
 /* a piece of music that a scene or a room asks for; the names are not known yet */
 enum eBgmReqNo {
+    BGM_REQ_ROOM = -2, /* GUESS: the name; in the jukebox: the music of the room goes on */
     BGM_REQ_NONE = -1, /* GUESS */
     BGM_REQ_0
 };
@@ -203,6 +204,7 @@ public:
     void BgmEventSet(eBgmReqNo no, int a, int b);
     void BgmEventStart(eBgmReqNo no, int a, int b);
     void BgmEventFade(eBgmReqNo no, f32 a, f32 b, f32 c);
+    int BgmEventCheck(eBgmReqNo no); /* GUESS: the name; 1: it is there */
     void BgmEventStop(bool a);
     void BgmEvDataInit(u32 a);
     void BgmEvDataEnd();

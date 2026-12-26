@@ -1,0 +1,409 @@
+#include <new>
+#include "JukeBox.h"
+#include "include_asm.h"
+#include "CasinoWork.h"
+#include "bg_mode.h"
+#include "cCoreSave.h"
+#include "cDvd.h"
+#include "cGame.h"
+#include "cHeatSys.h"
+#include "cIDManager.h"
+#include "cScenario.h"
+#include "classFADE.h"
+#include "memory.h"
+#include "pl00.h"
+#include "Sys.h"
+
+/* the music of each page */
+static const int BgmTbl0[] = { 2, 3, 4, 5, 6, 7, 8, 9, 26, 52, 53 };
+static const int BgmTbl1[] = { 0, 10, 29, 33, 47, 32, 35, 36, 37, 39, 42, 43 };
+static const int BgmTbl2[] = { 11, 12, 14, 15, 16, 20, 22, 27, 38, 48, 1, 46 };
+static const int BgmTbl3[] = { 19, 30, 13, 21, 17, 23, 18, 44, 24, 25, 54, 55 };
+
+static const int *BgmTbl[JukeBox::PAGE_NUM] = { BgmTbl0, BgmTbl1, BgmTbl2, BgmTbl3 };
+
+static int BgmNumTbl[JukeBox::PAGE_NUM] = {
+    sizeof(BgmTbl0) / sizeof(BgmTbl0[0]),
+    sizeof(BgmTbl1) / sizeof(BgmTbl1[0]),
+    sizeof(BgmTbl2) / sizeof(BgmTbl2[0]),
+    sizeof(BgmTbl3) / sizeof(BgmTbl3[0])
+};
+
+static void (JukeBox::*MoveTbl[])() = {
+    &JukeBox::MoveStart,
+    &JukeBox::MoveMain,
+    &JukeBox::MoveEnd
+};
+
+static void (JukeBox::*SelectTbl[])() = {
+    &JukeBox::SelectPage,
+    &JukeBox::SelectBgm,
+    &JukeBox::SelectEnd
+};
+
+CasinoWork g_CasinoWork;
+
+JukeBox::JukeBox() : m_IsEnd(0) {
+    m_pFile = 0;
+}
+
+int JukeBox::Initialize() {
+    char path[64];
+    IDManager->getLocalFileName(path, "idJukebox", -1);
+    Dvd.CheckWait(Dvd.ReadAlloc(path, &m_pFile, RoomHeap, DVD_ID_NONE, 0, 0, 0));
+    IDSys->pManager->setIDData(ID_DATA_JUKE_BOX, (u32 *)m_pFile);
+    if (!m_ID.initialize(ID_DATA_JUKE_BOX, ID_NO_NONE) || !m_ID.setPackedMessData(ID_DATA_JUKE_BOX, (eIdNo)1)) {
+        return 0;
+    }
+    Sys.m_Pad[0].m_StickToCross = 1;
+    m_IsEnd = 0;
+    m_Page = 1;
+    m_Cursor = 0;
+    m_IsFade = 0;
+    m_BgmNo = BGM_REQ_ROOM;
+    m_Wait = 10;
+    if (bitCk(&Sys.m_Flag584, 59)) {
+        m_IsOpen[0] = 1;
+    } else {
+        m_IsOpen[0] = 0;
+    }
+    if (bitCk(&Sys.m_Flag584, 58)) {
+        m_IsOpen[1] = 1;
+    } else {
+        m_IsOpen[1] = 0;
+    }
+    if (bitCk(&Sys.m_Flag584, 57)) {
+        m_IsOpen[2] = 1;
+    } else {
+        m_IsOpen[2] = 0;
+    }
+    if (bitCk(&Sys.m_Flag584, 56)) {
+        m_IsOpen[3] = 1;
+    } else {
+        m_IsOpen[3] = 0;
+    }
+    PrevPage();
+    setRno(0, 0, 0, 0);
+    return 1;
+}
+
+void JukeBox::Release() {
+    Sys.m_Pad[0].m_StickToCross = 0;
+    Snd.BgmEventFade(m_BgmNo, 20.0f, 0.0f, -1.0f);
+    m_ID.release();
+    IDManager->releaseIDData(ID_DATA_JUKE_BOX);
+    if (m_pFile) {
+        cHeap::owner(m_pFile)->free(m_pFile);
+    }
+}
+
+void JukeBox::Execute() {
+    bitOn(Sys.m_StopFlag, 14);
+    u32 bgColor = Sys.m_BgColor;
+    Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
+    Game.m_NoSubScrTime = 30;
+    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    g_Sce->sleep(15);
+    ((pl00 *)Getplayer())->reset();
+    SetDispStop(1);
+    SetMoveStop(1);
+    if (Initialize()) {
+        while (!m_IsEnd) {
+            Move();
+            g_Sce->sleep(1);
+        }
+    }
+    Release();
+    Game.m_NoSubScrTime = 30;
+    Snd.BattleBgmAllPauseOff(20.0f);
+    SetDispStop(0);
+    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    g_Sce->sleep(15);
+    Fade.kill();
+    Set_bg_mode(BG_MODE_COLOR, bgColor, bgColor >> 8, bgColor >> 16);
+    SetMoveStop(0);
+}
+
+void JukeBox::Move() {
+    (this->*MoveTbl[m_Rno0])();
+    Game.m_NoSubScrTime = 10;
+    m_ID.move();
+    m_ID.trans();
+}
+
+void JukeBox::MoveStart() {
+    m_ID.restartAnim();
+    setRno(1, 1, 0, 0);
+    Fade.start(0, 10, 0, 0xFF000000, 0, 10);
+    g_Sce->sleep(10);
+}
+
+void JukeBox::MoveMain() {
+    (this->*SelectTbl[m_Rno1])();
+    if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
+        setRno1(CURSOR_END);
+    }
+    DispPage();
+    DispBgm();
+    DispEnd();
+    if (--m_Wait < 0) {
+        if (m_IsFade) {
+            if (m_BgmNo != BGM_REQ_ROOM) {
+                m_IsFade = 0;
+                Snd.BgmEventStart(m_BgmNo, 0, 0);
+            }
+        } else if (m_BgmNo != BGM_REQ_ROOM) {
+            if (!Snd.BgmEventCheck(m_BgmNo)) {
+                Snd.BgmEventStart(m_BgmNo, 0, 0);
+            }
+        }
+    }
+}
+
+void JukeBox::MoveEnd() {
+    Fade.start(0, 10, 0, 0, 0xFF000000, 10);
+    g_Sce->sleep(10);
+    m_IsEnd = 1;
+}
+
+void JukeBox::SelectPage() {
+    if (Sys.m_Key.m_Onon & KEY_CURSOR_LEFT) {
+        PrevPage();
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_RIGHT) {
+        NextPage();
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_DOWN) {
+        m_Cursor = 0;
+        setRno1(CURSOR_BGM);
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_UP) {
+        setRno1(CURSOR_END);
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_PAGE_PREV) {
+        PrevPage();
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_PAGE_NEXT) {
+        NextPage();
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    }
+}
+
+void JukeBox::SelectBgm() {
+    if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
+        if (m_BgmNo != BgmTbl[m_Page][m_Cursor]) {
+            if (m_BgmNo == BGM_REQ_ROOM) {
+                Snd.BattleBgmAllPause(20.0f);
+            }
+            Snd.BgmEventFade(m_BgmNo, 20.0f, 0.0f, -1.0f);
+            m_IsFade = 1;
+            m_Wait = 10;
+            m_BgmNo = (eBgmReqNo)BgmTbl[m_Page][m_Cursor];
+        }
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_LEFT) {
+        if (BgmNumTbl[m_Page] > LINE_NUM) {
+            if (m_Cursor >= LINE_NUM) {
+                m_Cursor -= LINE_NUM;
+            } else {
+                m_Cursor += LINE_NUM;
+                if (m_Cursor > BgmNumTbl[m_Page] - 1) {
+                    m_Cursor = BgmNumTbl[m_Page] - 1;
+                }
+            }
+        }
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_RIGHT) {
+        if (BgmNumTbl[m_Page] > LINE_NUM) {
+            if (m_Cursor >= LINE_NUM) {
+                m_Cursor -= LINE_NUM;
+            } else {
+                m_Cursor += LINE_NUM;
+                if (m_Cursor > BgmNumTbl[m_Page] - 1) {
+                    m_Cursor = BgmNumTbl[m_Page] - 1;
+                }
+            }
+        }
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_DOWN) {
+        m_Cursor++;
+        if (m_Cursor == LINE_NUM || m_Cursor == BgmNumTbl[m_Page]) {
+            m_Cursor--;
+            setRno1(CURSOR_END);
+        }
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_UP) {
+        m_Cursor--;
+        if (m_Cursor == -1 || m_Cursor == LINE_NUM - 1) {
+            m_Cursor++;
+            setRno1(CURSOR_END);
+        }
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_PAGE_PREV) {
+        PrevPage();
+        if (m_Cursor > BgmNumTbl[m_Page] - 1) {
+            m_Cursor = BgmNumTbl[m_Page] - 1;
+        }
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_PAGE_NEXT) {
+        NextPage();
+        if (m_Cursor > BgmNumTbl[m_Page] - 1) {
+            m_Cursor = BgmNumTbl[m_Page] - 1;
+        }
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    }
+}
+
+void JukeBox::SelectEnd() {
+    if (Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) {
+        setRno(2, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, SE_NO_BEEP, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_DOWN) {
+        m_Cursor = 0;
+        setRno1(CURSOR_BGM);
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_CURSOR_UP) {
+        m_Cursor = LINE_NUM - 1;
+        setRno1(CURSOR_BGM);
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_PAGE_PREV) {
+        PrevPage();
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    } else if (Sys.m_Key.m_Onon & KEY_PAGE_NEXT) {
+        NextPage();
+        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+    }
+}
+
+void JukeBox::DispPage() {
+    for (int i = 0; i < PAGE_NUM; i++) {
+        if (m_IsOpen[i]) {
+            m_ID.showFamily(i);
+        } else {
+            m_ID.hideFamily(i);
+        }
+        if (i == m_Page) {
+            m_ID.showFamily(i + 4);
+        } else {
+            m_ID.hideFamily(i + 4);
+        }
+    }
+}
+
+INCLUDE_ASM(DispBgm__7JukeBox);
+
+void JukeBox::DispEnd() {
+    if (m_Rno1 == CURSOR_END) {
+        m_ID.showFamily(10);
+    } else {
+        m_ID.hideFamily(10);
+    }
+}
+
+void JukeBox::PrevPage() {
+    for (int i = m_Page - 1; i >= 0; i--) {
+        if (m_IsOpen[i]) {
+            m_Page = i;
+            return;
+        }
+    }
+    for (int i = PAGE_NUM - 1; i > m_Page; i--) {
+        if (m_IsOpen[i]) {
+            m_Page = i;
+            return;
+        }
+    }
+}
+
+void JukeBox::NextPage() {
+    for (int i = m_Page + 1; i < PAGE_NUM; i++) {
+        if (m_IsOpen[i]) {
+            m_Page = i;
+            return;
+        }
+    }
+    for (int i = 0; i < m_Page; i++) {
+        if (m_IsOpen[i]) {
+            m_Page = i;
+            return;
+        }
+    }
+}
+
+void JukeBox::SetDispStop(int isStop) {
+    if (isStop) {
+        bitOn(&Sys.m_StopFlag2, 26);
+        bitOn(&Sys.m_StopFlag2, 25);
+        bitOn(&Sys.m_StopFlag2, 30);
+        bitOn(&Sys.m_StopFlag2, 31);
+        bitOn(&Sys.m_StopFlag2, 21);
+        bitOn(&Sys.m_StopFlag2, 29);
+        bitOn(&Sys.m_StopFlag2, 28);
+        bitOn(&Sys.m_StopFlag2, 27);
+    } else {
+        bitOff(&Sys.m_StopFlag2, 26);
+        bitOff(&Sys.m_StopFlag2, 25);
+        bitOff(&Sys.m_StopFlag2, 30);
+        bitOff(&Sys.m_StopFlag2, 31);
+        bitOff(&Sys.m_StopFlag2, 21);
+        bitOff(&Sys.m_StopFlag2, 29);
+        bitOff(&Sys.m_StopFlag2, 28);
+        bitOff(&Sys.m_StopFlag2, 27);
+    }
+}
+
+void JukeBox::SetMoveStop(int isStop) {
+    if (isStop) {
+        bitOn(Sys.m_StopFlag, 31);
+        bitOn(Sys.m_StopFlag, 30);
+        bitOn(Sys.m_StopFlag, 29);
+        bitOn(Sys.m_StopFlag, 28);
+        bitOn(Sys.m_StopFlag, 19);
+        bitOn(Sys.m_StopFlag, 18);
+    } else {
+        bitOff(Sys.m_StopFlag, 31);
+        bitOff(Sys.m_StopFlag, 30);
+        bitOff(Sys.m_StopFlag, 29);
+        bitOff(Sys.m_StopFlag, 28);
+        bitOff(Sys.m_StopFlag, 19);
+        bitOff(Sys.m_StopFlag, 18);
+    }
+}
+
+CasinoWork::CasinoWork() {
+    m_Flag = 0;
+}
+
+void CasinoWork::init() {
+    m_HeatGage = 0.0f;
+    m_LevelPoint = 0;
+    m_GodItem = 0;
+    field_0x10 = 0;
+    field_0x12 = 0;
+    m_Flag = 0;
+}
+
+void CasinoWork::SetWarmUpRoom(int vital, f32 heatGage, s16 levelPoint, u16 godItem) {
+    m_Vital = vital;
+    m_HeatGage = heatGage;
+    m_LevelPoint = levelPoint;
+    m_GodItem = godItem;
+    m_Flag |= 1;
+}
+
+void CasinoWork::ResetWarmUpRoom() {
+    cPlBase *pl = Getplayer();
+    int vital = m_Vital;
+    if (vital >= pl->m_HpMax) {
+        pl->m_Hp = pl->m_HpMax;
+    } else {
+        pl->m_Hp = vital;
+    }
+    CoreSave.setVital(m_Vital);
+    g_HeatSys.SetHeatGage(m_HeatGage);
+    CoreSave.setGameLevelPoint(m_LevelPoint);
+    CoreSave.clearGodItem();
+    for (int i = 0; i < m_GodItem; i++) {
+        CoreSave.addGodItem(1);
+    }
+    bitOff(&m_Flag, 0);
+}

@@ -57,7 +57,7 @@ INCLUDE_ASM(BattleBgmAllPause__4cSndf);
 
 INCLUDE_ASM(BattleBgmAllPauseOff__4cSndf);
 
-INCLUDE_ASM(func_002D1578);
+INCLUDE_ASM(BgmEventCheck__4cSnd9eBgmReqNo);
 
 INCLUDE_ASM(BgmEventSet__4cSnd9eBgmReqNoii);
 

@@ -28,13 +28,15 @@ public:
     void setScaleAnim(cIDWork *pWork);
     void setRotAnim(cIDWork *pWork);
     void setColorAnim(cIDWork *pWork);
-    /* GUESS: the names of these six */
+    /* GUESS: the names of these eight */
     void setAnim(int isAnim) { m_IsAnim = isAnim; }
     void setScale(f32 scale) { m_Scale = scale; }
     void startAnim() {
         restartAnim();
         m_IsAnim = 1;
     }
+    void showFamily(int no) { getIDWork(no)->showFamily(); }
+    void hideFamily(int no) { getIDWork(no)->hideFamily(); }
     void setWorldPos(cVec pos) { m_WorldPos = pos; }
     void setOffset(cVec offset) { m_Offset = offset; }
     void setOtNo(int no) { m_OtNo = no; }

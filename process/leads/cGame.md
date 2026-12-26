@@ -10,4 +10,5 @@
 
 # Next files of the part, not begun
 - `cHeatSys` begins at 0x2a98a8 (0x2a9498 is `cHeap`). `cDoor` 0x1ffe00: 0x1ffe00 `systemInit` and 0x1ffe08 `roomInit` do nothing. `JukeBox` 0x1f5a58: from 0x1f6cf8 on it is `CasinoWork`; `CasinoWork` has at 0x18 an entry of 0x28 bytes (its number first) for the battle that was chosen.
-- `ColiseumEmSelect` 0x1f3580, `cOtTag` (`process/leads/cOtTag.md`): not begun.
+- `JukeBox` is written (`DispBgm` parked). `cOtTag` (`process/leads/cOtTag.md`): not begun; its `.bss` begins at `g_ActBtn` 0x568288 or 0x568280, which `config/sections.csv` still counts to `tty`.
+- `ColiseumEmSelect` 0x1f3580: see `process/leads/ColiseumEmSelect.md`.
