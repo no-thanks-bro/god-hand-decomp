@@ -187,22 +187,15 @@ void cBgm::Stop() {
     }
 }
 
-/* FAKE: 64 bits; the game's code has the copy that the change of the width leaves behind */
-inline bool isSameNo(s64 a, s64 b) { return a == b; }
-
 /* GUESS: the name; the level is set for this piece of music */
-inline int isLevelSet(const cSnd &snd, int blk, int no) {
-    bool set = false;
-    if (blk == snd.m_LevelBlk) {
-        set = isSameNo(no, snd.m_LevelNo);
-    }
-    return set;
+inline bool isLevelSet(const cSnd &snd, int blk, int no) {
+    return blk == snd.m_LevelBlk && no == snd.m_LevelNo;
 }
 
 int cBgm::UpdateLevel() {
     int set = 0;
     m_OldLevel = m_Level;
-    if (isLevelSet(Snd, GetBlk(), m_BgmNo) == 1) {
+    if (isLevelSet(Snd, GetBlk(), m_BgmNo) == true) {
         m_Level = Snd.m_Level;
         m_Flag |= FLAG_LEVEL_SET;
         set = 1;

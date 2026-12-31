@@ -52,3 +52,17 @@ The marks that are not named here were not tried in this round (`DogRace`, `IK`,
   so `between` is the end of the function and both loops leave towards it.
 - `checkNotMotion`: the four searches as an inline function with references or a struct for the place: the values stay on the stack (5%). Next: an inline that returns a number, the places in members or globals.
 - Not reached: `cEma6`, `cActionButton::move`, `main`, `isValid` (for `isValid` see `cEspVecPool::joinFree` in `idioms/regs.md`: a use that is gone after the registers are given can be a store of the same value).
+
+## Fourth round, 31 December 2026
+
+- **Solved.** `cEma6::dispHands`, `cEm00::dispHands`: two lanes found the same independently (`isMirror()`; the variable `isDisp` for both hands). `getInitSeqPtr`: the `if (m_CutType == 0) { continue; } else { continue; }` of its sisters. `cBgm` `isLevelSet`: `inline bool f() { return a == b && c == d; }`
+  makes `sltiu; daddu` (a copy without `andi 0xff`); 1,155 forms with a variable or two `return`s do not.
+- `ESP_CONTROL::isValid`: `if (== 0xCDCDCDCD) return 1; else if (== 0xDDDDDDDD) return 0; else return 0;` matches too (any second constant with the bits set), but nothing in the game shows that number: not taken. 49 forms.
+- `cScenario::execUpCut`: `no = 0;` in front of `upCutTask()` in the other branch matches too; nobody reads it: not taken. About 40 other forms with inline functions, `return`s and `setTaskNoStop()`: at most 90%.
+- `cBgm::UpdateLevel` (the `nop`): a loop with `break` around the whole or around the other branch: at most 92.5%; a getter with a loop inside matches and is no better.
+- `cEm00::Move`: `isCollision` is a real variable: it has to be set in front of the long `if` / `else` (so that only `gcse` finds out that it is 1); an inline function that returns 1, or the collision as an inline function (nested, early `return`): 98.3 to 99.7%.
+- `pl00::kickBomb`: `pBomb` needs two assignments that both live. A function that gives the bomb or NULL (`getBomb(pObj)`) with `setThrow` through `pObj`: 97.4%, all registers right, but the test for NULL stays (`b` for `bnez`). About 75 forms.
+- `getTrackKeyFloat`: about 11,000 forms with `process/tools/mini_variants.py`: 5 kinds of loop, 5 of the test, nested, second loop as a function, `break` with a test, exit first with `return` inside: at most 72% of the lines. `8` and `16` not tried by themselves.
+- `checkNotMotion`: the tail written out at each success, or as an inline function: 11 to 21%, 165 instructions for 159.
+- r205 `taskOpenDoor`: 36 plain loops (`way` from 0, `door->m_pPos->z +=`): at most 82.6%, the loop is turned round.
+- Not reached: `ChkLine`, `checkLineSolid`, `DogRace::moveBet`, the statement without effect (`R1_arenaStand`, `checkPlCamera`: only read; a store that is removed after the registers are given).

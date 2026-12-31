@@ -204,12 +204,19 @@ T *cEventSeqPlayer<T>::getInitSeqPtr(int actor) const {
         if (pSeq->m_CutNo != 0) {
             continue;
         }
-        if (pSeq->m_CutType == 0 || !isMain) {
-            if (pSeq->m_Frame == 0) {
-                pRet = 0; /* FAKE: the game keeps a branch here, not a conditional move; one statement alone does not give it */
-                pRet = pSeq;
+        if (pSeq->m_CutType == 0) {
+            if (pSeq->m_Frame != 0) {
+                continue;
+            }
+        } else {
+            if (isMain) {
+                continue;
+            }
+            if (pSeq->m_Frame != 0) {
+                continue;
             }
         }
+        pRet = pSeq;
     }
     return pRet;
 }

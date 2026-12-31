@@ -102,3 +102,4 @@ Conditional moves: flow.md. Constants in and out of loops: loops.md. Packets and
 - **A value 0 is stored on the stack (`sw $zero, x($sp)`) or set and never read; the address of an object is in a register though only one member is read:** a variable set to the same constant in both arms of an `if` on another member
   (`if (p->m_Field) { half = 0; } else { half = 0; }`), used further down in a sum. The place of the use shows only in the order of the instructions there: try every sum (`drawDepthBlur`).
 - **`lh; sll 16; sra 16` where `lh` would do, one `sra` more at each use:** the number is read through an inline getter that returns `s16`, at each use (`getPatNum()`, `espBase::stepColor`); a plain member, a local or a parameter gives `lh` alone.
+- `sltiu; daddu` (a copy of a truth value, no `andi 0xff`) behind a first test -> an inline `bool` function with `return a == b && c == d;` (`isLevelSet`, `src/cBgm.cpp`).
