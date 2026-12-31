@@ -3,30 +3,29 @@
 Written by the main session. A part is `open`, or `lane N` while an agent works on it. Delete done parts at each checkpoint. Notes of a part: `process/leads/<name>.md`; drafts that nearly match: `process/parked/<unit>/`.
 Numbers: open bytes (open functions), 27 December 2026.
 
-## Now in the lanes (31 December 2026, 13:50 UTC)
+## Now in the lanes (31 December 2026, 14:35 UTC)
 
 Every launch says "use the full path of your lane in every command" and "at most about 15 tries on one function before the others had their turn". "Excluded" in an old note is not reliable.
 
 | lane | part |
 | --- | --- |
-| 1 | `Quaternion_2` (`setTransImage`, `setTransClut`, `Gp_draw_fan`), `moveSkill`, `makeSaveData`, `cMcBoot::fileLoad`, `continueGame`, `moveWaitKey` |
-| 2 | `cEm00` 0x268DC8, `kickBomb`, `readMotionCurveKeys`, `getMotionCurve`, `joinFree` |
-| 3 | review of the copy of `cVec`; `texture`, `TexPackLoad`, `setDispEnv`, `clearVram` |
-| 4 | r501 |
-| 5 | `DispBgm`, `getInitSeqPtr`, `dbEffErr`, small ones; `INCLUDE_DATA`; names |
-| 6 | `esp07::Trans`, `esp03::setup`, `esp06::blur` |
-| 7 | `espBase::init`, `checkLineSolid`, `stepColor`, `InitPacket` |
-| 8 | `HideModelMgr::move`, the FAKE places |
-| 9 | rooms r700, r020, r505, r300, r000; `cOl40::Initialize`, `MoveRoomBgm` |
-| 10 | `sort()` and `searchNearPoint`, `cGame::roomInit`, `checkDamage`, `waitPad` |
-| 11 | `cSnd`, the split of `sde_testmenu`, leftovers, `sde_ssq`, `sde_adx` |
-| 12 | the six functions with `itof`, all parked drafts again, `setVibration`, `genrand_real` |
+| 1 | `cMcBoot::fileLoad`, `setTransImage`, `setTransClut`; are `Quaternion_2`, `trans`, `cSubScr` whole |
+| 2 | refute `asm_ceil.md` (`getMotionCurve`); data of `cEm00` and `pl00`; `func_00208260`, `R0_toMove` back to C++; marks in `dispHands`, `kickBomb` |
+| 3 | `clearVram`, `sendImage`, `setDispEnv`; `main` and `texture` whole |
+| 4 | r501: `Move`, `BossControlTask`, `MoveScroll`, the mark in `leave` |
+| 5 | leftovers, the last `INCLUDE_DATA`, names of functions |
+| 6 | `cOmBase::checkDamage`, names in `esp*.h` |
+| 7 | refute the operators of `cVec` that hold their instructions |
+| 8 | `joinFree`, `cSaveLoad::debugMove`, marks |
+| 9 | `cOl40::Initialize`, `MoveRoomBgm` |
+| 10 | the seven functions of `sort()`; names in `cEmManage.h` and others |
+| 11 | `InitAdx`, `SdeChannelGetPrio`, `SdePanVolGet`, `SdeRnd`, `goto` marks and names of the sound files |
+| 12 | names in the headers |
 
 ## Next
 
 1. What the lanes leave open, each to a fresh reader (drafts: `process/parked/`).
-2. `clothMove.cpp`: `ClothHitLink` after the decision about `cVec`, then its seven FAKE places (probably one cause).
-3. Names of functions and members, file by file: `cEm00`, `pl00`, then by the count of `unk` in the headers.
+2. Free lanes: names of functions and members, file by file, by the count of `unk` in the headers; then the marks; then the wholeness of the files (`tools/check_files.py`).
 
 ## Reserve
 

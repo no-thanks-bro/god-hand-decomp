@@ -1,17 +1,18 @@
 # State
 
-**Where we are: 96.83% (31 December 2026, 13:50 UTC), 12 lanes at work.** 6,250 of 6,329 functions in C++, 2,458,340 of 2,538,808 bytes; 79 functions are open.
+**Where we are: 99.28% (31 December 2026, 14:35 UTC), 12 lanes at work.** 6,301 of 6,329 functions in C++, 2,520,504 of 2,538,808 bytes; 28 functions are open (`grep -rn "INCLUDE_ASM(\|INCLUDE_INLINE(" src`).
 18 functions that are as a whole assembly are counted apart (1,380 bytes, in neither side of the number).
 
 **Next steps**
 1. "continue": `tools/lane.sh status`, wake or relaunch the lanes, supply them from `process/queue.md` (what each lane has stands there).
-2. **To decide**: the copy constructor of `cVec` holds its two instructions itself (`process/leads/cVec_copy.md`); `cCockRader::move`, `ClothHitLink`, `cEmManage` 0x291010 wait for it. Lane 3 tries to refute it; if it cannot, its patch
-   (`scratch/cVec_copy.patch` in lane 3) is landed by the main session with `ALLOW_PROTECTED=1`.
-3. 49 FAKE places (`tools/check_rules.py --list`), lane 8 takes them out where a natural form exists.
-4. About 12 wrong leftovers (`process/leads/leftovers.md`, lane 11); they do not touch the hashes.
-5. Before the end: 240 names that are only an address (lane 5 has begun), 1,066 `unk`/`field_` members, `INCLUDE_DATA` in 9 files, the last review of every FAKE.
+2. **To decide by the main session, together**: `genrand_real` (`dbObj`, 52 bytes; `process/leads/asm_genrand.md`: reviewed twice, not refuted, but one place only) and the round-up block of `getMotionCurve` (`asm_ceil.md`; lane 2 tries to refute it).
+   Until then both stay `INCLUDE_ASM`.
+3. The operators of `cVec` (`process/leads/cVec_add.md`): lane 7 tries to refute that they hold their instructions themselves, as the copy constructor does since today; if it cannot, its patch (`scratch/cVec_ops.patch` in lane 7) is landed by the main session with `ALLOW_PROTECTED=1`.
+4. About 41 FAKE places (`tools/check_rules.py --list`). A form that is only as odd as the marked one does not take a mark away (`process/leads/odd_forms.md`).
+5. About 8 wrong leftovers (`process/leads/leftovers.md`, lane 5); they do not touch the hashes.
+6. Before the end: names that are only an address, `unk`/`field_` members, the last `INCLUDE_DATA`, the last review of every FAKE, `tools/verify.sh --clean`.
 
-**Speed**: 93.09 to 96.83% in the first 45 minutes of this session (much had only waited for the option `-mvu0-use-vf0-vf15`). What is left are single hard functions.
+**Speed**: 93.09 to 99.28% in the first 90 minutes of this session (much had only waited for the option `-mvu0-use-vf0-vf15`). What is left are single hard functions.
 
 ## What is known (measured during the set-up)
 
@@ -49,7 +50,7 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed by the user on the strict terms of `CLAUDE.md` §4; **not in use, decided again 31 December 2026** after a study (`process/leads/late_loads.md`): the original compiler probably lacked one rule (159 functions match with plain variables only without it), but the unchanged build gives the game's code too, through references, and only two of 225 stuck drafts would match at once |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h` (`vu0MulMatrix` since 31 December 2026; `vu0Atan`, `vu0Inverse`, `vu0ClampMatrix` the same day), the constructor (27 December 2026, by the user) and `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi`, `fpuTruncate`, `fpuFraction` and `fpuAbs` of `include/fpu.h`, `ExitHandler()` of `include/eekernel.h`; each reviewed twice (`process/leads/asm_*.md`, `mtx.md`). 18 whole functions apart: `README.md`. `itof` since 31 December 2026 (six full matches in three files with one text, second review could not refute it). Not allowed: `fpuRemainder` (two places in one file, partly ordinary instructions): r501 `Move` and `MoveScroll` stay open |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h` (`vu0MulMatrix` since 31 December 2026; `vu0Atan`, `vu0Inverse`, `vu0ClampMatrix` the same day), the constructor (27 December 2026, by the user), the copy constructor (31 December 2026, two agents tried to refute it) and `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi`, `fpuTruncate`, `fpuFraction` and `fpuAbs` of `include/fpu.h`, `ExitHandler()` of `include/eekernel.h`; each reviewed twice (`process/leads/asm_*.md`, `mtx.md`). 18 whole functions apart: `README.md`. `itof` since 31 December 2026 (six full matches in three files with one text, second review could not refute it). Not allowed: `fpuRemainder` (two places in one file, partly ordinary instructions): r501 `Move` and `MoveScroll` stay open |
 
 ## Progress log (one line per checkpoint)
 
@@ -65,3 +66,4 @@
 - 2026-12-27: 84.40%, 5,842 functions; poker and black jack, 14 more rooms, `cEm00` but for three functions, the cloth, the menus, texture memory, music scenes; `vu0.h` names what it reads; `retry_parked.py` knows `static` functions.
 - 2026-12-31: 89.20%, 6,029 functions; product of two matrices, fraction and the end of an interrupt handler decided after two reviews, 18 whole functions apart; headers of the C++ string; the sound code has a `bool` of four bytes (`-fno-byte-bool`); cloth, dog race, `IK`, `cScenario`, `obb`, r020 complete; compiler stays unchanged.
 - 2026-12-31: 93.09%, 6,177 functions; the option `-mvu0-use-vf0-vf15` found and set (16 functions gained, 16 fitted ones taken back); inline functions of the sound files compared in sections of their own; slot machines, cockpit roulette, `esp01`, `esp08`, `esp18`, `sde_aix`, more rooms complete.
+- 2026-12-31: 99.28%, 6,301 functions; `itof` and the copy constructor of `cVec` decided after reviews, compiler stays unchanged; the test menu of the sound is four files; `cEm00` and `pl00` written but for one function each, effects, cloth, menus, rooms r020, r300, r505, r700 complete.
