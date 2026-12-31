@@ -8,8 +8,6 @@
 #include "cSnd.h"
 #include "espSys.h"
 #include "fpu.h"
-#include "include_asm.h"
-#include "math.h"
 #include "motion.h"
 #include "objId.h"
 #include "pl00.h"

@@ -1,7 +1,6 @@
 #include <new>
 #include "cOm04.h"
 #include "cDamageUnit.h"
-#include "cCollisionScroll.h"
 #include "cSnd.h"
 #include "espSys.h"
 #include "rnd.h"

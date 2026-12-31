@@ -1,4 +1,3 @@
-#include <new>
 #include "cActionButton.h"
 #include "cScenario.h"
 #include "CasinoWork.h"
@@ -21,7 +20,6 @@
 #include "classFADE.h"
 #include "effEvent.h"
 #include "espSys.h"
-#include "include_asm.h"
 #include "objId.h"
 #include "pad.h"
 #include "pl00.h"

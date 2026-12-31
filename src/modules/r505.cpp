@@ -14,7 +14,6 @@
 #include "cScrArray.h"
 #include "cSnd.h"
 #include "espSys.h"
-#include "include_asm.h"
 #include "motion_math.h"
 #include "objId.h"
 #include "pad.h"

@@ -9,7 +9,6 @@
 #include "pl00.h"
 #include "string.h"
 #include "Sys.h"
-#include "include_asm.h"
 
 static cSaveManager SaveManagerWork;
 cSaveManager *g_SaveManager = &SaveManagerWork;

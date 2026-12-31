@@ -12,7 +12,6 @@
 #include "cSkillListManager.h"
 #include "cSnd.h"
 #include "dbObj.h"
-#include "mtx.h"
 #include "pad.h"
 #include "rnd.h"
 

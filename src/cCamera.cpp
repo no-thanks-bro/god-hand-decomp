@@ -1,8 +1,6 @@
 #include "cCamera.h"
-#include "include_asm.h"
 #include "display.h"
 #include "libvu0.h"
-#include "math.h"
 #include "mtx.h"
 
 cCamera::cCamera() {

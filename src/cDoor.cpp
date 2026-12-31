@@ -1,6 +1,5 @@
 #include <new>
 #include "cDoor.h"
-#include "cCoreSave.h"
 #include "cGame.h"
 #include "cMessage.h"
 #include "classFADE.h"
@@ -9,7 +8,6 @@
 #include "cSnd.h"
 #include "cSubScr.h"
 #include "cWorldTime.h"
-#include "memory.h"
 #include "mtx.h"
 #include "pl00.h"
 #include "stageData.h"

@@ -8,7 +8,6 @@
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSceAtManager.h"
-#include "types.h"
 #include "vec.h"
 
 /* enemies who come when the player reaches certain places */

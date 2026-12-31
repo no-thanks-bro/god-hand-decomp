@@ -7,7 +7,6 @@
 #include "cOmBase.h"
 #include "cPlBase.h"
 #include "cScrArray.h"
-#include "include_asm.h"
 #include "mesh.h"
 #include "objId.h"
 #include "Quaternion.h"

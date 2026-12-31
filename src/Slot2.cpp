@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "Slot2.h"
 #include "bit.h"
 #include "cActionButton.h"

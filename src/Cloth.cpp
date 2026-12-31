@@ -1,7 +1,6 @@
 #include <new>
 #include "Cloth.h"
 #include "fpu.h"
-#include "include_asm.h"
 #include "obb.h"
 
 /* what all cloth is made of. GUESS: the names */

@@ -1,7 +1,6 @@
 #include "cPadVib.h"
 #include "Sys.h"
 #include "pad.h"
-#include "include_asm.h"
 
 cPadVib PadVib;
 

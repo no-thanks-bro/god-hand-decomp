@@ -1,7 +1,6 @@
 /* What the rooms and the characters share: turning to a place, tests of a place against simple shapes, the layers of the scenery,
    and the things that the player can do with the action button. */
 #include "setScrollFlagScrollLayer.h"
-#include "include_asm.h"
 #include "bit.h"
 #include "cActionButton.h"
 #include "cCollisionScroll.h"

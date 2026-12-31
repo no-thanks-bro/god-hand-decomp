@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "fpu.h"
 #include "libvu0.h"
 #include "math.h"

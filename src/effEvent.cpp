@@ -1,4 +1,3 @@
-#include <new>
 #include "effEvent.h"
 #include "cEvent.h"
 #include "cObj.h"

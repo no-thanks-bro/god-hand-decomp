@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "cOm5d.h"
 #include "Sys.h"
 #include "bit.h"
@@ -10,9 +9,7 @@
 #include "cSnd.h"
 #include "espSys.h"
 #include "fpu.h"
-#include "math.h"
 #include "motion.h"
-#include "mtx.h"
 #include "rnd.h"
 #include "turn.h"
 

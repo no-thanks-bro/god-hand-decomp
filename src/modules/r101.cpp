@@ -16,7 +16,6 @@
 #include "cSceAtManager.h"
 #include "cSnd.h"
 #include "dbObj.h"
-#include "include_asm.h"
 #include "objScroll.h"
 #include "setScrollFlagScrollLayer.h"
 #include "types.h"

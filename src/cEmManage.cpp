@@ -17,8 +17,6 @@
 #include "dbObj.h"
 #include "espSys.h"
 #include "fpu.h"
-#include "include_asm.h"
-#include "math.h"
 #include "mtx.h"
 #include "pl00.h"
 #include "motion.h"

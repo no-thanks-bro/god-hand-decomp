@@ -3,7 +3,6 @@
 #include "cEventConfig.h"
 #include "cEventEnv.h"
 #include "cMessage.h"
-#include "include_asm.h"
 
 void cEventMessage::initPlay() {
     m_MessNo = EventConfig.m_pConfig->m_MessNo;

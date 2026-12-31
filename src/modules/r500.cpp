@@ -10,11 +10,9 @@
 #include "cScenario.h"
 #include "cSceAtManager.h"
 #include "dbObj.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "pl00.h"
 #include "setScrollFlagScrollLayer.h"
-#include "types.h"
 #include "vec.h"
 
 /* the game of quoits: three enemies hold a man, he can be saved */

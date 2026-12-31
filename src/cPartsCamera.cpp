@@ -1,7 +1,6 @@
 #include "cPartsCamera.h"
 #include "cParts.h"
 #include "mtx.h"
-#include "bit.h"
 #include "Sys.h"
 
 cPartsCamera::cPartsCamera() {

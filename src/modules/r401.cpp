@@ -4,7 +4,6 @@
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
-#include "cGameObj.h"
 #include "cPlBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
@@ -12,7 +11,6 @@
 #include "cScenario.h"
 #include "cSnd.h"
 #include "objId.h"
-#include "types.h"
 
 class cR401 {
 public:

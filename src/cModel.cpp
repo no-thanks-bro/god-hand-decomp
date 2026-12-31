@@ -8,7 +8,6 @@
 #include "float.h"
 #include "fpu.h"
 #include "gp.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "motion_math.h"
 #include "mtx.h"

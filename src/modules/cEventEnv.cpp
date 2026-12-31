@@ -18,7 +18,6 @@
 #include "pl00.h"
 #include "string.h"
 #include "Sys.h"
-#include "include_asm.h"
 
 void cEventEnv::setEventNo(int no) {
     m_EventNo = no;

@@ -3,7 +3,6 @@
 #include "cBgm.h"
 #include "cBgmData.h"
 #include "cSnd.h"
-#include "include_asm.h"
 #include "string.h"
 
 cBgm::cBgm() {

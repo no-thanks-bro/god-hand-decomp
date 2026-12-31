@@ -2,7 +2,6 @@
 #include "cDvd.h"
 #include "cDir.h"
 #include "cTaskManager.h"
-#include "include_asm.h"
 #include "libcdvd.h"
 #include "memory.h"
 #include "string.h"

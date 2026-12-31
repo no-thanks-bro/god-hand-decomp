@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "cOm60.h"
 #include "cCollisionScroll.h"
 #include "cDamageUnit.h"
@@ -7,7 +6,6 @@
 #include "cParts.h"
 #include "capVu0.h"
 #include "espSys.h"
-#include "mtx.h"
 #include "turn.h"
 
 static void (cOm60::*R0_func[])() = {

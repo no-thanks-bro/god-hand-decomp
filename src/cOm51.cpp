@@ -12,7 +12,6 @@
 #include "cScenario.h"
 #include "cSnd.h"
 #include "capVu0.h"
-#include "mtx.h"
 #include "rnd.h"
 
 cOm51::cOm51() {

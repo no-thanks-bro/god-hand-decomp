@@ -4,7 +4,6 @@
 #include "cDamageUnit.h"
 #include "cParts.h"
 #include "cSnd.h"
-#include "math.h"
 #include "rnd.h"
 
 static void (cOl1b::*R0_func[])() = {

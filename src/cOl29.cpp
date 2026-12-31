@@ -1,7 +1,6 @@
 #include <new>
 #include "cOl29.h"
 #include "cSnd.h"
-#include "mtx.h"
 
 static void (cOl29::*R0_func[])() = {
     &cOl29::R0_wait,

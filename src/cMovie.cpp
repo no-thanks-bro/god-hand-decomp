@@ -3,7 +3,6 @@
 #include "cMovie.h"
 #include "Sys.h"
 #include "display.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "string.h"
 

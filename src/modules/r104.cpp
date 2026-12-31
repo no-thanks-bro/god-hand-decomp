@@ -6,7 +6,6 @@
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
-#include "cGameObj.h"
 #include "cOmItem.h"
 #include "cPlBase.h"
 #include "cRoomSave.h"

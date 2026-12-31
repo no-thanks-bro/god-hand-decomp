@@ -1,5 +1,4 @@
 #include "cAdxTest.h"
-#include "include_asm.h"
 #include <stdio.h>
 
 int cAdxTest::adxMove(sdeTestMenu *menu) {
@@ -25,7 +24,9 @@ int cAdxTest::adxMove(sdeTestMenu *menu) {
                 stopAll();
             }
             if (adxPlay(adx)) {
-                goto disp;
+                adxDisp();
+                dispCursor(24, m_Csr * 8 + 120, 0x80006060, 0xFFF8);
+                return 1;
             }
         }
         int error = adxtCheckError(play, &adx->m_Pause);
@@ -62,7 +63,6 @@ int cAdxTest::adxMove(sdeTestMenu *menu) {
             }
         }
     }
-disp:
     adxDisp();
     dispCursor(24, m_Csr * 8 + 120, 0x80006060, 0xFFF8);
     return 1;

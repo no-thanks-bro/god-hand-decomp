@@ -4,7 +4,6 @@
 #include "cParts.h"
 #include "cSnd.h"
 #include "espSys.h"
-#include "math.h"
 
 
 /* the angles of the joints before it was used */

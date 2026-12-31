@@ -1,7 +1,6 @@
 /* The motions of the models, and rotations as four numbers. */
 #include <new>
 #include "Quaternion.h"
-#include "ESLib.h"
 #include "IK.h"
 #include "Sys.h"
 #include "bit.h"

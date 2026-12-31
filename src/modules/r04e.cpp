@@ -5,7 +5,6 @@
 #include "classFADE.h"
 #include "ColiseumBattle.h"
 #include "cScenario.h"
-#include "types.h"
 
 /* the arena */
 class cR04e : public ColiseumBattle {

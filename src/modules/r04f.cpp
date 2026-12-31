@@ -14,7 +14,6 @@
 #include "memory.h"
 #include "pad.h"
 #include "setScrollFlagScrollLayer.h"
-#include "types.h"
 
 /* the arena */
 class cR04f : public ColiseumBattle {

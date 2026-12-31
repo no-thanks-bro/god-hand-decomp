@@ -2,7 +2,6 @@
 #include "cEmManage.h"
 #include "cObj.h"
 #include "fpu.h"
-#include "include_asm.h"
 #include "rnd.h"
 
 int cOmSub::move() {

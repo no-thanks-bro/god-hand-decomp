@@ -7,8 +7,6 @@
 #include "fpu.h"
 #include "gp.h"
 #include "mtx.h"
-#include "texture.h"
-#include "turn.h"
 
 int esp18::setup(tagEFF_PARAM *pParam) {
     m_ShiftMaxS = m_pEst->m_ParamF[0] * 0.01f;

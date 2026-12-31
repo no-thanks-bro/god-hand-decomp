@@ -9,7 +9,6 @@
 #include "cSnd.h"
 #include "capVu0.h"
 #include "dbObj.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "mtx.h"

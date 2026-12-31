@@ -5,8 +5,6 @@
 #include "cDamageUnit.h"
 #include "cEmManage.h"
 #include "cSnd.h"
-#include "include_asm.h"
-#include "mtx.h"
 #include "rnd.h"
 
 /* GUESS: the name */

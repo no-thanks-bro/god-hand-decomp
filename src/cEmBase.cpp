@@ -15,7 +15,6 @@
 #include "pl00.h"
 #include "bit.h"
 #include "Sys.h"
-#include "include_asm.h"
 
 
 cEmBase::cEmBase() : field_0x610(0) {

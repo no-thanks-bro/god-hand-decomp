@@ -11,9 +11,7 @@
 #include "espSys.h"
 #include "motion.h"
 #include "mtx.h"
-#include "rnd.h"
 #include "stageData.h"
-#include "include_asm.h"
 
 static void (cEm66::*R0_tbl[])() = {
     &cEm66::R0_move,

@@ -15,7 +15,6 @@
 #include "sifrpc.h"
 #include "stdio.h"
 #include "string.h"
-#include "include_asm.h"
 
 extern "C" void exit(int code);
 extern "C" void resetVif0(); /* GUESS: the name; also the vector unit VU0 */

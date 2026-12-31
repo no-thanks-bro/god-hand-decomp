@@ -14,7 +14,6 @@
 #include "rnd.h"
 #include "stageData.h"
 #include "turn.h"
-#include "include_asm.h"
 
 static void (cEm32::*R0_tbl[])() = {
     &cEm32::R0_move,

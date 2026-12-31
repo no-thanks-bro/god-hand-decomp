@@ -19,8 +19,6 @@
 #include "cSceAtManager.h"
 #include "cSnd.h"
 #include "dbObj.h"
-#include "include_asm.h"
-#include "math.h"
 #include "Sys.h"
 #include "types.h"
 #include "vec.h"

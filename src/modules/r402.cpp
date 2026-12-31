@@ -12,7 +12,6 @@
 #include "cScrArray.h"
 #include "cSnd.h"
 #include "rnd.h"
-#include "types.h"
 #include "vec.h"
 
 /* The enemies come in groups: the number of the dead ones is kept in the save of the room.

@@ -1,4 +1,3 @@
-#include <new>
 #include "file_30eee8.h"
 #include "bit.h"
 #include "cCamManager.h"
@@ -14,7 +13,6 @@
 #include "cMessage.h"
 #include "cObj.h"
 #include "cObjPtrArrayWrapper.h"
-#include "cRoomSave.h"
 #include "cSaveLoad.h"
 #include "cScenario.h"
 #include "cScrArray.h"

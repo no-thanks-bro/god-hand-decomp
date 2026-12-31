@@ -1,10 +1,7 @@
-#include <new>
-#include "include_asm.h"
 #include "mesh.h"
 #include "cClassPool.h"
 #include "fpu.h"
 #include "motion_math.h"
-#include "mtx.h"
 #include "Sys.h"
 #include "stageData.h"
 #include "texture.h"

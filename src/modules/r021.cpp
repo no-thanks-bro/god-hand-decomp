@@ -6,7 +6,6 @@
 #include "cDvd.h"
 #include "cEvent.h"
 #include "cGame.h"
-#include "cHeap.h"
 #include "cIDBase.h"
 #include "cIDManager.h"
 #include "cRoomSave.h"

@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "cSubScrMenu.h"
 #include "cCoreSave.h"
 #include "cFont.h"
@@ -9,7 +8,6 @@
 #include "cPlBase.h"
 #include "cSnd.h"
 #include "cWorldTime.h"
-#include "display.h"
 #include "gp.h"
 #include "libvu0.h"
 #include "mtx.h"

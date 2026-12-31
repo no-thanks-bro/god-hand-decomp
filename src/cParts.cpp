@@ -1,8 +1,6 @@
-#include <new>
 #include "cParts.h"
 #include "cClassPool.h"
 #include "mtx.h"
-#include "objId.h"
 #include "Quaternion.h"
 #include "Sys.h"
 

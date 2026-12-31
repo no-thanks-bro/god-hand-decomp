@@ -7,7 +7,6 @@
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
-#include "cGameObj.h"
 #include "cPlBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
@@ -18,7 +17,6 @@
 #include "espSys.h"
 #include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
-#include "types.h"
 #include "vec.h"
 
 class cR806 {

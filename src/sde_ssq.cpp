@@ -7,7 +7,6 @@
 #include "sde_system.h"
 #include "sde_work.h"
 #include "sde_testmenu.h"
-#include "include_asm.h"
 
 SDE_VOICE_OUT Sde_voice_out[SDE_VOICE_HARD];
 SDE_STR_OUT Sde_str_out[SDE_STR_MAX];

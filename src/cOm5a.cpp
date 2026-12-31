@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "cOm5a.h"
 #include "cCollisionScroll.h"
 #include "cDamageUnit.h"

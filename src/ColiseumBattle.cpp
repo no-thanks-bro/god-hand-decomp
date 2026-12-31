@@ -23,7 +23,6 @@
 #include "dbObj.h"
 #include "espSys.h"
 #include "memory.h"
-#include "mtx.h"
 #include "pad.h"
 #include "rnd.h"
 #include "setScrollFlagScrollLayer.h"

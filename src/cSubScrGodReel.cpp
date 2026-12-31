@@ -13,7 +13,6 @@ extern const f32 SubScrItemScale[7][10] = {
 
 #include <new>
 #include "cSubScrGodReel.h"
-#include "include_asm.h"
 #include "cIDManager.h"
 #include "cSnd.h"
 #include "Sys.h"

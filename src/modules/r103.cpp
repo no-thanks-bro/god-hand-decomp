@@ -17,7 +17,6 @@
 #include "cSceAtManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
-#include "include_asm.h"
 #include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
 #include "types.h"

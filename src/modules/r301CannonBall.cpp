@@ -1,5 +1,3 @@
-#include <new>
-
 #include "cCamera.h"
 #include "cObjPtrArrayWrapper.h"
 #include "cSnd.h"

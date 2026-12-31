@@ -1,5 +1,3 @@
-#include <new>
-
 #include "cEventScrLight.h"
 #include "cCoreSave.h"
 #include "cEventConfig.h"

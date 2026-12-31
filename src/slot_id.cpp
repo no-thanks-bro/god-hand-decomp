@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "slot_id.h"
 #include "cDvd.h"
 #include "cIDManager.h"

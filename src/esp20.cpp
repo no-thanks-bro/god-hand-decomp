@@ -3,7 +3,6 @@
 #include "dbEffErr.h"
 #include "dbObj.h"
 #include "libgraph.h"
-#include "math.h"
 #include "mtx.h"
 
 int esp20::createModel() {

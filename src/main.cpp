@@ -11,7 +11,6 @@
 #include "cE3.h"
 #include "cEvent.h"
 #include "cFont.h"
-#include "cGame.h"
 #include "cIDManager.h"
 #include "cMc.h"
 #include "cMessage.h"

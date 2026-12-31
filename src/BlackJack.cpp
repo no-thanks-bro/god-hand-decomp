@@ -8,7 +8,6 @@
 #include "cOmTrump.h"
 #include "cSnd.h"
 #include "dbObj.h"
-#include "include_asm.h"
 #include "pad.h"
 #include "rnd.h"
 #include "Sys.h"

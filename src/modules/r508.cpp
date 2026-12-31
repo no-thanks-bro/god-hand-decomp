@@ -7,7 +7,6 @@
 #include "cRoomSave.h"
 #include "cScenario.h"
 #include "cSceAtManager.h"
-#include "include_asm.h"
 
 /* two parts of a bridge: when the first one moves, the second one goes down too */
 class cR508 {

@@ -1,7 +1,6 @@
 #include <new>
 #include <stl_algobase.h>
 
-#include "bit.h"
 #include "cCollisionScroll.h"
 #include "cEm00.h"
 #include "cEmBase.h"
@@ -20,7 +19,6 @@
 #include "cSceAtManager.h"
 #include "cSnd.h"
 #include "objId.h"
-#include "range.h"
 #include "rnd.h"
 #include "Sys.h"
 #include "types.h"

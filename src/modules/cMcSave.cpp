@@ -9,8 +9,6 @@
 #include "cMc.h"
 #include "cMcPort.h"
 #include "cSnd.h"
-#include "cTaskManager.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "pad.h"
 #include "stdio.h"

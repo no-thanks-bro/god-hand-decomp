@@ -1,6 +1,5 @@
 #include <new>
 #include <stl_algobase.h>
-#include "bit.h"
 #include "cCollisionScroll.h"
 #include "cCoreSave.h"
 #include "cDamageUnit.h"
@@ -19,9 +18,6 @@
 #include "cSceAtManager.h"
 #include "cScrArray.h"
 #include "cSnd.h"
-#include "capVu0.h"
-#include "include_asm.h"
-#include "mtx.h"
 #include "objId.h"
 #include "rnd.h"
 #include "string.h"

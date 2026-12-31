@@ -1,18 +1,14 @@
-#include <new>
-
 #include "bit.h"
 #include "cCamManager.h"
 #include "cCollisionScroll.h"
 #include "cCoreSave.h"
 #include "cObjBaseArray.h"
-#include "cOmBase.h"
 #include "cSceAtManager.h"
 #include "cScrArray.h"
 #include "cSnd.h"
 #include "capVu0.h"
 #include "classFADE.h"
 #include "espSys.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "mtx.h"
 #include "pl00.h"

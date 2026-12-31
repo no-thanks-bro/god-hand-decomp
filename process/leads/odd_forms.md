@@ -92,3 +92,17 @@ Tested means: the plainer form was compiled and every function of the file compa
 - `checkNotMotion`: the tail written out at each success, or as an inline function: 11 to 21%, 165 instructions for 159.
 - r205 `taskOpenDoor`: 36 plain loops (`way` from 0, `door->m_pPos->z +=`): at most 82.6%, the loop is turned round.
 - Not reached: `ChkLine`, `checkLineSolid`, `DogRace::moveBet`, the statement without effect (`R1_arenaStand`, `checkPlCamera`: only read; a store that is removed after the registers are given).
+
+## Second half of the audit, 31 December 2026: stopped early, what is done and what is left
+
+Every change was compiled by itself and the whole object (code, data, references, symbols) compared with the one before.
+
+- **Done: the includes.** Of the 619 that clang calls unused 255 are out. 4 more can go in the files that were left out (`Quaternion_2`, `texture`, `cSnd`, r501). The others change something:
+  mostly `<new>` (its table and text are in the object) and `<stl_algobase.h>`, some give a compile error (`moji.h` in 10 files). Do not try them again.
+- **Done: `goto disp`** of `sde_acx`, `sde_adxt`, `sde_afs`, `sde_aix`: the drawing and the `return` written out at the place of the jump give the same object.
+- **Open: `goto next`** of `cMcLoad` and `cMcSave`, no mark yet. `fileCheck` without the jump: the block written out at each place or as an inline function 73 to 79%, a call of itself 87 to 92%, with `m_SubStep = 0` in front 86 to 91%.
+  Not tried: `fileLoad`; a loop around the `switch`. The jumps of `cMcBoot` have no mark either.
+- **Open: `isFrom`, `isIdFrom`, `isObjId`, `isSameKind`**: only read, nothing compiled. The five definitions: `cEmManage.cpp` (`int`, no reference, no mark), `cEventActor.cpp` and `r300.cpp` (only the constant by reference), `r607.cpp` and
+  `setScrollFlagScrollLayer.cpp` (both by reference); `isNotSame` of r501 also has both by reference. Next: both by reference in all of them, then a small class for the id with its own comparisons.
+- **Open: the plainer forms** of `cScrSpriteDraw.cpp` (`w2`, `h2` stand like this in 2 functions), `cOmb3.cpp` (`clampTime` with `time = x` in front is not it: `R0_spin` 92.8%), `sde_ssq.cpp`.
+- **Not begun:** 155 local copies, 294 `== true`, 292 `switch` with equal neighbours, 145 unused parameters.

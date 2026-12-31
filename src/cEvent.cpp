@@ -32,7 +32,6 @@
 #include "cRelSys.h"
 #include "cSnd.h"
 #include "classFADE.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "cOmWeapon.h"
 #include "pl00.h"

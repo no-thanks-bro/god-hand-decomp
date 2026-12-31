@@ -1,4 +1,3 @@
-#include <new>
 #include <stl_algobase.h>
 
 #include "cEmBase.h"

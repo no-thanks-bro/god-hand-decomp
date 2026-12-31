@@ -1,5 +1,3 @@
-#include <new>
-#include "include_asm.h"
 #include "DogRace.h"
 #include "bit.h"
 #include "cActionButton.h"

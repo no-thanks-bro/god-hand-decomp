@@ -5,7 +5,6 @@
 #include "cDvd.h"
 #include "cIDManager.h"
 #include "cSnd.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "r301CannonGameId.h"
 #include "types.h"

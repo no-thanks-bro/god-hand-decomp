@@ -1,6 +1,5 @@
 #include <new>
 #include "cSubScrWaza.h"
-#include "include_asm.h"
 #include "bit.h"
 #include "cCamManager.h"
 #include "cCoreSave.h"

@@ -1,4 +1,3 @@
-#include <new>
 #include "cOl21.h"
 #include "bit.h"
 #include "capVu0.h"
@@ -7,11 +6,9 @@
 #include "cObjBaseArray.h"
 #include "fpu.h"
 #include "libvu0.h"
-#include "math.h"
 #include "objId.h"
 #include "pl00.h"
 #include "rnd.h"
-#include "include_asm.h"
 
 static void (cOl21::*R0_func[])() = {
     &cOl21::R0_move,

@@ -14,7 +14,6 @@
 #include "cEvent.h"
 #include "cObjBaseArray.h"
 #include "cObjPtrArrayWrapper.h"
-#include "cOl16.h"
 #include "cOm4f.h"
 #include "cOmDoor2.h"
 #include "cRoomSave.h"
@@ -22,15 +21,12 @@
 #include "cScenario.h"
 #include "cSceAtManager.h"
 #include "cSnd.h"
-#include "include_asm.h"
-#include "math.h"
 #include "memory.h"
 #include "pl00.h"
 #include "r301CannonGame.h"
 #include "rnd.h"
 #include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
-#include "types.h"
 #include "vec.h"
 
 /* The ship: a battle on the deck, then the game with the cannons that brings down the mast. The enemy that comes after

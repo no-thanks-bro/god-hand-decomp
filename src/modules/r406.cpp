@@ -17,7 +17,6 @@
 #include "cSnd.h"
 #include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
-#include "types.h"
 #include "vec.h"
 
 /* the battle on the slope: at half of his strength the enemy ends it, and the way out opens */

@@ -33,7 +33,6 @@
 #include "pl00.h"
 #include "cSceAtManager.h"
 #include "espSys.h"
-#include "memory.h"
 #include "mesh.h"
 #include "motion.h"
 #include "mtx.h"
@@ -51,7 +50,6 @@
 #include "worldLight.h"
 #include "file_31d6e8.h"
 #include "turn.h"
-#include "include_asm.h"
 
 int GetEm00CharIndex(eObjId id, eObjId kind);
 void KillMotionEffectSub(cGameObj *pObj);

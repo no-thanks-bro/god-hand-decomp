@@ -6,7 +6,6 @@
 #include "memory.h"
 #include "mtx.h"
 #include "rnd.h"
-#include "include_asm.h"
 
 esp31::esp31() {
     m_pSpeed = 0;

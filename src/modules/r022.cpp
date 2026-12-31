@@ -7,12 +7,10 @@
 #include "cDvd.h"
 #include "cEvent.h"
 #include "cGame.h"
-#include "cHeap.h"
 #include "cIDBase.h"
 #include "cIDManager.h"
 #include "cRoomSave.h"
 #include "cSaveLoad.h"
-#include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
 #include "cWorldTime.h"
@@ -23,7 +21,6 @@
 #include "types.h"
 #include "vec.h"
 
-#include "include_asm.h"
 
 /* The result of the whole game: the time, the continues, the dead and the level of the enemies.
    Then what the end of the game opens, and the save. */

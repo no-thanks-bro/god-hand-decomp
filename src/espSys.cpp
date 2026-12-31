@@ -11,7 +11,6 @@
 #include "moji.h"
 #include "Sys.h"
 #include "bit.h"
-#include "include_asm.h"
 
 cObj *getEventObjPtr(u32 id);
 

@@ -12,7 +12,6 @@
 #include "cScenario.h"
 #include "cSceAtManager.h"
 #include "cSnd.h"
-#include "types.h"
 #include "vec.h"
 
 /* the enemy who dances: when he is dead, his key opens the door */

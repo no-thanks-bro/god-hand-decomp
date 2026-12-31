@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "cOm59.h"
 #include "cOm5c.h"
 #include "bit.h"
@@ -12,7 +11,6 @@
 #include "cSnd.h"
 #include "espSys.h"
 #include "motion.h"
-#include "mtx.h"
 #include "rnd.h"
 
 void VanishEffect(cObj *obj, int no, int mode, u8 time);

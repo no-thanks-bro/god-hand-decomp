@@ -3,7 +3,6 @@
 #include <string.h>
 
 #include "stageData.h"
-#include "include_asm.h"
 #include "Sys.h"
 #include "cCamManager.h"
 #include "cCollisionScroll.h"

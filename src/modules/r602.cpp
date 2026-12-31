@@ -8,7 +8,6 @@
 #include "cScenario.h"
 #include "cSnd.h"
 #include "setScrollFlagScrollLayer.h"
-#include "vec.h"
 
 /* a battle with one enemy, a scene before it and a scene after it */
 class cR602 {

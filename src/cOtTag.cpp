@@ -5,7 +5,6 @@
 #include "cScenario.h"
 #include "pl00.h"
 #include "Sys.h"
-#include "include_asm.h"
 
 cActionButton g_ActBtn;
 

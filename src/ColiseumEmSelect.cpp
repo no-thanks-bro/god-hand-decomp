@@ -1,6 +1,5 @@
 #include <new>
 #include "ColiseumEmSelect.h"
-#include "include_asm.h"
 #include "cCoreSave.h"
 #include "cDvd.h"
 #include "cEmManage.h"

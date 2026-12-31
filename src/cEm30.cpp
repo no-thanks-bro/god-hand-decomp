@@ -8,7 +8,6 @@
 #include "cPlBase.h"
 #include "capVu0.h"
 #include "motion.h"
-#include "mtx.h"
 #include "rnd.h"
 #include "stageData.h"
 #include "cOmWeapon.h"

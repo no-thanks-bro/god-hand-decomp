@@ -6,14 +6,12 @@
 #include "cEmManage.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
-#include "cObj.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
 #include "objId.h"
 #include "Sys.h"
-#include "types.h"
 
 class cR704 {
 };

@@ -10,7 +10,6 @@
 #include "pad.h"
 #include "Poker.h"
 #include "Sys.h"
-#include "types.h"
 #include "vec.h"
 
 /* the tables of the casino: poker on one side, black jack on the other */

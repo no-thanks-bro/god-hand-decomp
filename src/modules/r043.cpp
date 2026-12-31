@@ -3,7 +3,6 @@
 #include "cEmBase.h"
 #include "cEmManage.h"
 #include "cScenario.h"
-#include "types.h"
 
 class cR043 {
 };

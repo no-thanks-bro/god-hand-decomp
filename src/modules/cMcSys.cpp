@@ -5,7 +5,6 @@
 #include "cMcPort.h"
 #include "cTaskManager.h"
 #include "memory.h"
-#include "include_asm.h"
 #include "Sys.h"
 
 void cMcSys::Initialize() {

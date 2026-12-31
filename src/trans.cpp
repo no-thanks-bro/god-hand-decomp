@@ -1,5 +1,4 @@
 #include "cSubScr.h"
-#include "packet.h"
 #include "cCockpit.h"
 #include "cMessage.h"
 #include "cScenario.h"

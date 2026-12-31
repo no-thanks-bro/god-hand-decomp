@@ -13,11 +13,9 @@
 #include "classFADE.h"
 #include "espSys.h"
 #include "fpu.h"
-#include "math.h"
 #include "motion.h"
 #include "stageData.h"
 #include "turn.h"
-#include "include_asm.h"
 
 void enter(void *arg);
 static void enterTask(void *arg);

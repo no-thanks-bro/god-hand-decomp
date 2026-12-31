@@ -1,11 +1,6 @@
-#include <new>
-
 #include "cEvent.h"
-#include "cObj.h"
 #include "cObjBaseArray.h"
 #include "cOmBase.h"
-#include "objId.h"
-#include "types.h"
 
 static void event7bQuit(int cut);
 

@@ -1,5 +1,4 @@
 #include "sde_dir.h"
-#include "include_asm.h"
 #include "sifdev.h"
 #include <stdio.h>
 #include <string.h>

@@ -1,4 +1,3 @@
-#include <new>
 #include "pl00.h"
 #include "CasinoWork.h"
 #include "Sys.h"
@@ -31,7 +30,6 @@
 #include "cObjBaseArray.h"
 #include "dbObj.h"
 #include "fpu.h"
-#include "include_asm.h"
 #include "math.h"
 #include "mesh.h"
 #include "moji.h"

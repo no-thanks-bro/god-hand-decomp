@@ -19,7 +19,6 @@
 #include "cSceAtManager.h"
 #include "cSnd.h"
 #include "pl00.h"
-#include "r6xx.h"
 #include "rnd.h"
 #include "types.h"
 #include "vec.h"

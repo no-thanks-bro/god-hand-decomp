@@ -1,6 +1,5 @@
 #include "sde_testmenu.h"
 #include "cAdxTest.h"
-#include "cAdx.h"
 #include <string.h>
 
 cAdxTest *Sde_adx_test = 0;

@@ -1,4 +1,3 @@
-
 #include <new>
 #include <stl_algobase.h>
 
@@ -22,7 +21,6 @@
 #include "classFADE.h"
 #include "dbObj.h"
 #include "espSys.h"
-#include "math.h"
 #include "pl00.h"
 #include "rnd.h"
 #include "setScrollFlagScrollLayer.h"

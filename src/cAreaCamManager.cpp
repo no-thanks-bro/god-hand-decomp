@@ -1,5 +1,4 @@
 #include "cAreaCamManager.h"
-#include "include_asm.h"
 #include "cPlBase.h"
 #include "cPlCamera.h"
 #include "libvu0.h"

@@ -20,7 +20,6 @@
 #include "espSys.h"
 #include "r6xx.h"
 #include "setScrollFlagScrollLayer.h"
-#include "include_asm.h"
 #include "types.h"
 #include "vec.h"
 

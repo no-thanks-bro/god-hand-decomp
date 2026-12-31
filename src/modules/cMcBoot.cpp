@@ -7,7 +7,6 @@
 #include "memory.h"
 #include "include_asm.h"
 #include "pad.h"
-#include "string.h"
 #include "Sys.h"
 
 cMcBoot McBoot;

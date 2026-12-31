@@ -1,5 +1,4 @@
 #include <new>
-#include <stl_vector.h>
 #include <stl_algo.h>
 #include <string.h>
 

@@ -1,4 +1,3 @@
-#include <new>
 #include "cOm57.h"
 #include "cObjBaseArray.h"
 #include "mtx.h"

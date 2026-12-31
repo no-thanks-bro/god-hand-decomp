@@ -2,7 +2,6 @@
 #include <string.h>
 
 #include "PathFinding.h"
-#include "include_asm.h"
 
 PathFinding::PathFinding() {
     field_0x00 = 0;

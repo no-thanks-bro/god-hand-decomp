@@ -1,6 +1,5 @@
 #include <new>
 #include "cMotCamera.h"
-#include "include_asm.h"
 #include "cParts.h"
 #include "motion.h"
 #include "mtx.h"

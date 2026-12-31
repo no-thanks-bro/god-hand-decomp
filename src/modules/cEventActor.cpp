@@ -1,5 +1,3 @@
-#include "include_asm.h"
-#include <new>
 #include <stl_algobase.h>
 
 #include "cEventActor.h"

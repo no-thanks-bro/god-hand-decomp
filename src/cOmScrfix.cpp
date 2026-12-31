@@ -6,7 +6,6 @@
 #include "objId.h"
 #include "rnd.h"
 #include "espSys.h"
-#include "include_asm.h"
 
 cOmScrfix::cOmScrfix() {
 }

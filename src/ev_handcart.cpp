@@ -1,7 +1,4 @@
-#include <new>
-
 #include "cEvent.h"
-#include "cObj.h"
 #include "cObjBaseArray.h"
 #include "cOmBase.h"
 #include "setScrollFlagScrollLayer.h"

@@ -1,6 +1,5 @@
 #include <new>
 #include "cSubScrShopMain.h"
-#include "include_asm.h"
 #include "bit.h"
 #include "cCamManager.h"
 #include "cCockpit.h"

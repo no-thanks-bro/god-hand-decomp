@@ -1,9 +1,7 @@
-#include <new>
 #include "cMc.h"
 #include "cCamera.h"
 #include "cCockpit.h"
 #include "cDvd.h"
-#include "cGame.h"
 #include "cMessage.h"
 #include "cMcPort.h"
 #include "cMcBoot.h"

@@ -1,9 +1,7 @@
 #include <new>
-#include "include_asm.h"
 #include "cCamera.h"
 #include "cEvent.h"
 #include "cFont.h"
-#include "cGameObj.h"
 #include "cMessage.h"
 #include "cScenario.h"
 #include "cSnd.h"

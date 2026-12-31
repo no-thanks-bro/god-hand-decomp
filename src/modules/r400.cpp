@@ -4,14 +4,12 @@
 #include "bit.h"
 #include "cEmSetParam.h"
 #include "cEvent.h"
-#include "cGameObj.h"
 #include "cObjBaseArray.h"
 #include "cOmBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "Sys.h"
-#include "types.h"
 
 class cR400 {
 public:

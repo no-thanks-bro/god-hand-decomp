@@ -9,7 +9,6 @@
 #include "cScenario.h"
 #include "fpu.h"
 #include "Sys.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "rnd.h"
 #include "string.h"

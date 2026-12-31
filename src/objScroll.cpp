@@ -8,7 +8,6 @@
 #include "capVu0.h"
 #include "motion_math.h"
 #include "mtx.h"
-#include "math.h"
 #include "scroll_set.h"
 #include "setScrollFlagScrollLayer.h"
 

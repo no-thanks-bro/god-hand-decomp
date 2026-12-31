@@ -2,7 +2,6 @@
 #include "cObj.h"
 #include "capVu0.h"
 #include "cDataManager.h"
-#include "include_asm.h"
 
 cObj::cObj() {
 }

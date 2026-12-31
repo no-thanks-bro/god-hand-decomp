@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "slot_reel.h"
 #include "bit.h"
 #include "capVu0.h"

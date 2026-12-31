@@ -1,7 +1,6 @@
 #include "esp06.h"
 #include "alphaReg.h"
 #include "display.h"
-#include "effEvent.h"
 #include "espPacket.h"
 #include "gp.h"
 #include "math.h"

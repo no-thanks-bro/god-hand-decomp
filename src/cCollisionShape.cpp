@@ -1,6 +1,5 @@
 #include "cCollisionUnit.h"
 #include "bit.h"
-#include "include_asm.h"
 
 void cCollisionUserData::clear() {
     for (u32 i = 0; i < NUM; i++) {

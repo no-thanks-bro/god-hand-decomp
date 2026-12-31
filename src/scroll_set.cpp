@@ -1,12 +1,10 @@
 #include "scroll_set.h"
-#include "include_asm.h"
 #include "Sys.h"
 #include "cBoundingBox.h"
 #include "cModel.h"
 #include "cObjPtrArrayWrapper.h"
 #include "dbObj.h"
 #include "mesh.h"
-#include "mtx.h"
 #include "objScroll.h"
 #include "stageData.h"
 

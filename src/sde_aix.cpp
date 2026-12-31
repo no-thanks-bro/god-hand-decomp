@@ -30,7 +30,9 @@ int cAdxTest::aixMove(sdeTestMenu *menu) {
                 stopAll();
             }
             if (aixPlay(aix)) {
-                goto disp;
+                aixDisp();
+                dispCursor(24, m_Csr * 8 + 120, 0x80006060, 0xFFF8);
+                return 1;
             }
         }
         if (menu->m_KeyTrg & sdeTestMenu::KEY_SQUARE) {
@@ -56,7 +58,6 @@ int cAdxTest::aixMove(sdeTestMenu *menu) {
             }
         }
     }
-disp:
     aixDisp();
     dispCursor(24, m_Csr * 8 + 120, 0x80006060, 0xFFF8);
     return 1;

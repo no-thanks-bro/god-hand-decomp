@@ -1,11 +1,8 @@
-#include <new>
 #include "cCockRader.h"
 #include "cObjBaseArray.h"
 #include "cPlBase.h"
 #include "fpu.h"
 #include "gp.h"
-#include "include_asm.h"
-#include "memory.h"
 #include "mtx.h"
 #include "objId.h"
 #include "packet.h"

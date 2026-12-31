@@ -8,7 +8,6 @@
 #include "cPlBase.h"
 #include "cWorldTime.h"
 #include "dbObj.h"
-#include "include_asm.h"
 #include "mtx.h"
 #include "pad.h"
 #include "sde_system.h"

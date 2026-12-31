@@ -1,5 +1,4 @@
 #include "cSubScr.h"
-#include "cObjBase.h"
 #include "packet.h"
 #include "bg_mode.h"
 #include "cMovie.h"
@@ -7,7 +6,6 @@
 #include "cCockpit.h"
 #include "cMessage.h"
 #include "cSaveLoad.h"
-#include "cScenario.h"
 #include "cSnd.h"
 #include "pad.h"
 #include "pl00.h"

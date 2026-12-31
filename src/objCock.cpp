@@ -1,5 +1,4 @@
 #include "objCock.h"
-#include "include_asm.h"
 #include "Sys.h"
 #include "cParts.h"
 #include "mtx.h"

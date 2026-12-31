@@ -8,12 +8,10 @@
 #include "cSnd.h"
 #include "capVu0.h"
 #include "espSys.h"
-#include "math.h"
 #include "motion.h"
 #include "mtx.h"
 #include "rnd.h"
 #include "setScrollFlagScrollLayer.h"
-#include "turn.h"
 
 static void (cOmbe::*R0_tbl[])() = {
     &cOmbe::R0_move,

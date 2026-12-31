@@ -1,4 +1,3 @@
-#include <new>
 #include "cObjBaseArray.h"
 #include "cOmBase.h"
 

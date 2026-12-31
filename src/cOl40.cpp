@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "cOl40.h"
 #include "cCollisionScroll.h"
 #include "cDamageUnit.h"
@@ -8,7 +7,6 @@
 #include "cSnd.h"
 #include "capVu0.h"
 #include "espSys.h"
-#include "mtx.h"
 #include "rnd.h"
 #include "turn.h"
 

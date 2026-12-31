@@ -1,5 +1,4 @@
 #include <new>
-#include "include_asm.h"
 #include "DogRaceDog.h"
 #include "dbObj.h"
 #include "rnd.h"

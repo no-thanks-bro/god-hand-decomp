@@ -3,7 +3,6 @@
 #include "cCamera.h"
 #include "cHeap.h"
 #include "capVu0.h"
-#include "cModel.h"
 #include "cObj.h"
 #include "display.h"
 #include "fpu.h"

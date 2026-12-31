@@ -11,7 +11,6 @@
 #include "cPlBase.h"
 #include "cScenario.h"
 #include "fpu.h"
-#include "include_asm.h"
 #include "mtx.h"
 #include "stageData.h"
 #include "stdio.h"

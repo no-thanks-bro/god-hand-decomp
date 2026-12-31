@@ -1,7 +1,6 @@
 #include "Sys.h"
 #include "classFADE.h"
 #include "display.h"
-#include "include_asm.h"
 
 classFADE Fade;
 

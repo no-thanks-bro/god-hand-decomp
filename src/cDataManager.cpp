@@ -5,7 +5,6 @@
 #include "cScenario.h"
 #include "cSnd.h"
 #include "Sys.h"
-#include "include_asm.h"
 
 
 static cDataHolder DataHolder[80];

@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "cArea.h"
 #include "cBoundingBox.h"
 #include "capVu0.h"

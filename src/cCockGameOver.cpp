@@ -3,7 +3,6 @@
 #include "cCoreSave.h"
 #include "cGame.h"
 #include "cSnd.h"
-#include "include_asm.h"
 #include "Sys.h"
 
 /* bits of KEY_INFO; the first two take a direction button or the stick */

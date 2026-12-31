@@ -7,7 +7,6 @@
 #include "cSceAtManager.h"
 #include "classCFILTER_TAG.h"
 #include "fpu.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "memory.h"
 #include "motion_math.h"

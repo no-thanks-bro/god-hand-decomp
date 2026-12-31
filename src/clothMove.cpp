@@ -4,7 +4,6 @@
 #include "cCollisionScroll.h"
 #include "cObj.h"
 #include "fpu.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "mtx.h"
 #include "pl00.h"

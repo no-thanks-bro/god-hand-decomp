@@ -7,7 +7,6 @@
 #include "cSnd.h"
 #include "espSys.h"
 #include "motion.h"
-#include "mtx.h"
 #include "rnd.h"
 
 static void (cOm50::*R0_func[])() = {

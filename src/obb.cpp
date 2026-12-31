@@ -1,6 +1,5 @@
 #include <new>
 #include "fpu.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "obb.h"
 #include "range.h"

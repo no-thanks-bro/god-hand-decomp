@@ -9,14 +9,9 @@
 #include "cSnd.h"
 #include "capVu0.h"
 #include "espSys.h"
-#include "math.h"
 #include "motion.h"
-#include "mtx.h"
-#include "rnd.h"
 #include "stageData.h"
-#include "turn.h"
 #include "worldLight.h"
-#include "include_asm.h"
 
 static void (cEm6c::*R0_tbl[])() = {
     &cEm6c::R0_move,

@@ -2,7 +2,6 @@
 
 #include "cEvent.h"
 #include "cObj.h"
-#include "cSeData.h"
 #include "cSnd.h"
 #include "cBgmData.h"
 #include "ev61.h"

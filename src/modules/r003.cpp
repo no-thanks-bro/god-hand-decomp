@@ -5,7 +5,6 @@
 #include "cObjBaseArray.h"
 #include "cOl1c.h"
 #include "cScenario.h"
-#include "include_asm.h"
 #include "rnd.h"
 #include "types.h"
 #include "vec.h"

@@ -13,7 +13,6 @@
 #include "cSnd.h"
 #include "dbObj.h"
 #include "objId.h"
-#include "types.h"
 #include "vec.h"
 
 /* two enemies who leave the key of the door, and their brother; a message stands where each of them died */

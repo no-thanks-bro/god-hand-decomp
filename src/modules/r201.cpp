@@ -22,7 +22,6 @@
 #include "cSceAtManager.h"
 #include "cSnd.h"
 #include "dbObj.h"
-#include "include_asm.h"
 #include "objId.h"
 #include "types.h"
 #include "vec.h"

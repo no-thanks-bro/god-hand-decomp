@@ -1,10 +1,7 @@
 #include "esp07.h"
 #include "cCamera.h"
-#include "cObj.h"
 #include "display.h"
-#include "fpu.h"
 #include "gp.h"
-#include "texture.h"
 
 static f32 s_CenterQ;    /* 1 / w of the center */
 static bool s_IsReady;   /* the place on the screen is known */

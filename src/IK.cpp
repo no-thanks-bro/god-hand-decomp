@@ -1,6 +1,5 @@
 #include <new>
 #include "IK.h"
-#include "include_asm.h"
 #include "cCamera.h"
 #include "cHeap.h"
 #include "cModel.h"
@@ -16,7 +15,6 @@
 #include "motion.h"
 #include "mtx.h"
 #include "mesh.h"
-#include "objId.h"
 #include "packet.h"
 #include "Quaternion.h"
 #include "range.h"

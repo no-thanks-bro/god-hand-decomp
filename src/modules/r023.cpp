@@ -2,14 +2,12 @@
 
 #include "bg_mode.h"
 #include "bit.h"
-#include "cGameObj.h"
 #include "classFADE.h"
 #include "cMovie.h"
 #include "cPlBase.h"
 #include "cScenario.h"
 #include "pad.h"
 #include "Sys.h"
-#include "types.h"
 
 class cR023 {
 public:

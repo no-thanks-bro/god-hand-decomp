@@ -19,10 +19,8 @@
 #include "cSceAtManager.h"
 #include "cSnd.h"
 #include "dbObj.h"
-#include "include_asm.h"
 #include "setScrollFlagScrollLayer.h"
 #include "Sys.h"
-#include "types.h"
 #include "vec.h"
 
 /* A yard with four spinning machines that go along rows of points. When enough enemies are dead a double door opens and
