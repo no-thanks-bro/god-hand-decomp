@@ -289,7 +289,48 @@ void ColiseumEmSelect::SetLine(u16 line, const COLISEUM_ENTRY *pEntry, int isDis
     }
 }
 
-INCLUDE_ASM(SetStatus__16ColiseumEmSelecti);
+void ColiseumEmSelect::SetStatus(int isDisp) {
+    if (IsOpen(m_Entry.m_No, m_Entry.m_Stage)) {
+        s16 vitalMax;
+        s16 vital;
+        s16 heatMax;
+        s16 heat;
+        if (m_Entry.m_VitalItem != -1) {
+            vitalMax = m_Entry.m_VitalItem * 20 + 100;
+            vital = m_Entry.m_Vital;
+        } else {
+            vitalMax = CoreSave.getVitalMax();
+            f32 rate = m_Entry.m_Vital;
+            if (rate > 100.0f) {
+                rate = 100.0f;
+            }
+            vital = (int)(rate / 100.0f * vitalMax);
+        }
+        if (m_Entry.m_TensionItem != -1) {
+            heatMax = m_Entry.m_TensionItem * 30 + 120;
+            heat = (int)m_Entry.m_HeatGage;
+        } else {
+            heatMax = (int)g_HeatSys.m_HeatGageMax;
+            f32 rate = m_Entry.m_HeatGage;
+            if (rate > 100.0f) {
+                rate = 100.0f;
+            }
+            heat = (int)(rate / 100.0f * heatMax);
+        }
+        s16 reelItem;
+        s16 reelNum;
+        if (m_Entry.m_ReelItem != -1) {
+            reelItem = m_Entry.m_ReelItem;
+            reelNum = m_Entry.m_ReelNum;
+        } else {
+            reelItem = CoreSave.getReelItem();
+            reelNum = m_Entry.m_ReelNum;
+        }
+        m_Id.SetStatus(ColiseumEmSelectId::STATUS_OPEN, vitalMax, vital, heatMax, heat, reelItem, reelNum);
+    } else {
+        m_Id.SetStatus(ColiseumEmSelectId::STATUS_LOCKED, 0, 0, 0, 0, 0, 0);
+    }
+}
 
 void ColiseumEmSelect::StartFade(u8 type) {
     if (bitTest(m_Flag, 1)) {
