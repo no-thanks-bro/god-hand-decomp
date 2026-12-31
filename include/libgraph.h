@@ -28,13 +28,13 @@ struct sceGsSmode2 {
     u64 pad04 : 60;
 };
 struct sceGsDispfb {
-    u64 FBP : 9;
-    u64 FBW : 6;
-    u64 PSM : 5;
-    u64 pad20 : 12;
-    u64 DBX : 11;
-    u64 DBY : 11;
-    u64 pad54 : 10;
+    u32 FBP : 9;
+    u32 FBW : 6;
+    u32 PSM : 5;
+    u32 pad20 : 12;
+    u32 DBX : 11;
+    u32 DBY : 11;
+    u32 pad54 : 10;
 };
 struct sceGsDisplay {
     u32 DX : 12;

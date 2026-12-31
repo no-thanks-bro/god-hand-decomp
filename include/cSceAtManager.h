@@ -92,7 +92,7 @@ enum eActType {
     ACT_TYPE_39,
     ACT_TYPE_TUTORIAL, /* a text at a sign, cOmeb */
     ACT_TYPE_41,
-    ACT_TYPE_42, /* an enemy that sits, cEm00::func_002478D8 */
+    ACT_TYPE_42, /* an enemy that sits, cEm00::R1_sitChair */
     ACT_TYPE_43,
     ACT_TYPE_44,
     ACT_TYPE_45,

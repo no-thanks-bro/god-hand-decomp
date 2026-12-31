@@ -52,8 +52,8 @@ So in the game a local or an inline function stands between the root and a call:
 - `cCollisionScroll`: cCollisionScroll::checkSphereFace, cCollisionScroll::checkSphereSolid (2)
 - `cCollisionSolidManage`: cCollisionSolidManage::pushSphereSphere, cCollisionSolidManage::pushBoxBox, cCollisionSolidManage::pushSphereBox
 - `cCollisionSolidManage`: func_00134CB0, func_00135040, func_00134E18
-- `cEm00`: throwBomb, cEm00::turnPartsToPlayer, func_0026A018, setGotoAwayDanger, moveHang, R1_arenaMoveToPlayer, R1_step, R1_waitAndStep, moveSwing (4), func_00253048
-- `cEm00`: throwBomb, func_00274D18, cEm00::moveEm64Look, setGotoAwayDanger, moveHang, R1_arenaMoveToPlayer, R1_step, R1_waitAndStep, moveSwing (4), func_00253048
+- `cEm00`: throwBomb, cEm00::turnPartsToPlayer, func_0026A018, setGotoAwayDanger, moveHang, R1_arenaMoveToPlayer, R1_step, R1_waitAndStep, moveSwing (4), R1_damagePulled
+- `cEm00`: throwBomb, func_00274D18, cEm00::moveEm64Look, setGotoAwayDanger, moveHang, R1_arenaMoveToPlayer, R1_step, R1_waitAndStep, moveSwing (4), R1_damagePulled
 - `cEm63`: cEm63::moveSwing
 - `cEmManage`: func_00291010
 - `cEma2`: cEma2::moveHang

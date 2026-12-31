@@ -153,98 +153,99 @@ public:
     void setNeckMoveOff();
     void setNeckMoveOn();
 
-    /* by address; what they do is not known yet */
+    /* where only the address stands, the use is not known yet */
     void entryPartsData();
     void func_00208260();
     int setupKindModel();
     int ckDamage(); /* GUESS: the name; 1: a blow has changed the state */
-    int func_0020CAC8(int a);
+    int ckEvadeAttack(int a);
     int ckDodge(); /* GUESS: the name; 1: it evades the blow, by a jump back (state 10) or by R1_vanish */
     int func_0020D138();
     int ckGuardByHits(); /* GUESS: the names of the next ones; 1: it has begun to block, after a number of blows that the level sets */
-    int func_0020D398();
-    int func_0020DA18();
+    int ckStrikeBack();
+    int ckJumpOut();
     int ckDamageEm75(); /* these three: the state that a blow leads to, for the kinds that have their own */
     int ckDamageEm23();
     int ckDamageEm6a();
     void clearBlows();
     void R0_act(); /* GUESS: the name; its rank, the way to the player, then the state R1_act_func[m_Rno1] */
     void R1_wait(); /* GUESS: the name; stands, sits or lies at his place until something wakes him; m_Set.field_0x30: how */
-    void func_00210EE8();
-    void func_002112F0();
-    void func_00211C08();
-    void func_00212C08();
-    void func_002130C8();
-    void func_00213710();
-    void func_00213EA8();
-    void func_00214298();
-    void func_002147D0();
-    void func_00214DE0();
-    void func_00215D40();
-    void func_00216078();
-    void func_00216760();
-    void func_00216B58();
-    void func_002170B8();
-    void func_00217310();
-    void func_00217560();
+    void R1_waitAction(); /* until FLAG_START_ACTION */
+    void R1_waitTurn(); /* turns to the player until he comes near */
+    /* GUESS: the names of the states that say nothing else */
+    void R1_stand(); /* stands and chooses what to do next */
+    void R1_appear();
+    void R1_walk();
+    void R1_run();
+    void R1_walkBack();
+    void R1_turn();
+    void R1_walkSide();
+    void R1_dodgeBack();
+    void R1_dash();
+    void R1_jumpThrow();
+    void R1_dashBlow();
+    void R1_throwBoomerang();
+    void R1_throwMohawk(); /* OBJ_ID_EM28; R1_putOnMohawk: a new one */
+    void R1_putOnMohawk();
+    void R1_stepSide();
     void R1_vanish(); /* GUESS: the names of these two; OBJ_ID_EM20 to OBJ_ID_EM22: vanishes and appears behind the player or beside him */
-    void R1_goto(); /* goes to field_0x16b0 until he is there or field_0x16c0 has run out */
+    void R1_goto(); /* goes to m_GotoPos until he is there or m_GotoTime has run out */
     void func_0021A218();
     void R1_attack();
-    void func_0021FD50();
+    void R1_attackCombo(); /* several blows */
     void func_00223470();
-    void func_002236E8();
-    void func_00224090();
-    void func_00224A28();
-    void func_00225110();
+    void R1_rush();
+    void R1_rushTurn(); /* follows the player while it runs */
+    void R1_rushCatch();
+    void R1_rushBounce();
     void func_002256C8();
-    void func_002258C0();
+    void R1_eatItem(); /* gives it 300 energy */
     void func_00225E30();
     void func_002261C8();
     void func_00226450();
     void func_002266F0();
-    void func_002269F0();
-    void func_002274A0();
-    void func_002276B0();
-    void func_00227BB0();
+    void R1_shoot();
+    void R1_shootRow();
+    void R1_aimShoot();
+    void R1_waitRange();
     void func_00227CA8();
-    void func_00227FE8();
+    void R1_counter();
     void func_002282B8();
-    void func_002284C8();
-    void func_002289B8();
+    void R1_repeatBlow();
+    void R1_doubleBlow();
     void func_00228E18();
     void func_00229268();
-    void func_002294E0();
-    void func_002299C0();
-    void func_00229D08();
-    void func_0022A258();
-    void func_0022A3F8();
+    void R1_rushSwell();
+    void R1_jumpBlow();
+    void R1_rushToWall();
+    void R1_throwOm7e();
+    void R1_spinUntilDizzy();
     void func_0022A8D0();
-    void func_0022ACE0();
+    void R1_throwBombPair();
     void R1_throwBombs();
     void R1_carryBomb();
     void func_0022B790();
-    void func_0022B9E0();
-    void func_0022BD10();
-    void func_0022C1A8();
+    void R1_shootStream();
+    void R1_shootHoming();
+    void R1_shootHoming2();
     void R1_pairSwing();
     void R1_pairSwung();
-    void func_0022D938();
-    void func_0022DFF0();
+    void R1_pair270Lead();
+    void R1_pair270Follow();
     void R1_pair270Jump();
     void R1_pairRush();
     void R1_pair270JumpWait();
-    void func_0022FAE0();
-    void func_00230F20();
-    void func_002311A8();
+    void R1_attackFar();
+    void R1_callPartner();
+    void R1_partnerStart();
     void R1_waitPlayerNear();
     void R1_turnBlow();
-    void func_00232500();
-    void func_00233248();
+    void R1_singleBlow();
+    void R1_evadeAttack(); /* after ckEvadeAttack */
     void R1_swingWeapon();
     void R1_attackOm66();
     void R1_shootSpread();
-    void func_002349F8();
+    void R1_takeOm62();
     void R1_reachForPlayer();
     void R1_catch00();
     void R1_catch02();
@@ -286,11 +287,11 @@ public:
     void R1_strikeBack();
     void R1_attackEma2();
     void R1_standUp();
-    void func_0023F970();
+    void R1_pickWeapon();
     void R1_jumpToPlace();
     void R1_landToPlace();
     void R1_landToKeepPos();
-    void func_002412A8();
+    void R1_waitOthers(); /* until no other enemy is near */
     void R1_waitPartner();
     void R1_waitPartners();
     void R1_jumpToPartners();
@@ -302,19 +303,19 @@ public:
     void R1_floatShoot();
     void R1_floatRapidShoot();
     void R1_floatCatch();
-    void func_00244398();
-    void func_00244610();
-    void func_00244708();
+    void R1_floatFall();
+    void R1_createChildren();
+    void R1_fireOmbb();
     void R1_burrow();
     void R1_waitBurrowed();
     void R1_totterAtEdge();
     void R1_returnFromFall();
-    void func_002457D0();
+    void R1_changeForm();
     void R1_createEm1F();
     void R1_callEm0F();
-    void func_002461F0();
-    void func_00246370();
-    void func_002464E0();
+    void R1_takeOffSunglass();
+    void R1_putOnSunglass();
+    void R1_r302Switch();
     void R1_watchEma2();
     void func_00246D18();
     void func_00246F40();
@@ -325,7 +326,7 @@ public:
     void func_00247708();
     void func_002477F0();
     static void endSit(cEm00 *pEm); /* GUESS: the name; the player has pressed the button beside him */
-    void func_002478D8();
+    void R1_sitChair();
     void R1_em65Separate();
     void func_00247E60();
     void R1_waitAndStep();
@@ -336,17 +337,17 @@ public:
     void approachArenaEdge(f32 a);
     void moveArenaEdge(f32 a);
     void setArenaEdge(f32 a);
-    void func_00249960();
+    void R1_arenaStand();
     void R1_arenaMove();
-    void func_00249EF8();
+    void R1_arenaBlow();
     void R1_arenaMoveToPlayer();
-    void func_0024A518();
-    void func_0024A768();
+    void R1_arenaDown();
+    void R1_arenaShoot();
     void func_0024AA68();
-    void func_0024ABC0();
+    void R1_arenaCatch();
     void R1_arenaChangeSide();
     void func_0024B218();
-    void func_0024B3D0();
+    void R1_arenaTurnBlow();
     void R1_callEm20();
     int ckClimbWall();
     int ckJumpUp();
@@ -354,16 +355,16 @@ public:
     void R0_damage(); /* its states by m_Rno1 from 0 on. GUESS: the names; the number of R1_catched is m_Rno1: the player has seized him, he moves along with the blows of the player */
     void R1_damageLight(); /* 0. GUESS: the names of both; he staggers and soon strikes back or blocks, m_Rno3: drops his weapon as well */
     void R1_damageHeavy(); /* 1, the same after a harder blow: it takes longer */
-    void func_0024F050();
+    void R1_damageSide();
     void R1_damageBlowBack(); /* GUESS: the name; thrown back by a blow, until he lies or hits a wall */
     void R1_damageBlowFar(); /* GUESS: the name; the same with a hard blow; he sweeps others with him */
-    void func_00252070();
-    void func_00253048();
+    void R1_damageBlowAway(); /* flies out of the picture */
+    void R1_damagePulled(); /* to a place in front of the player */
     void func_00253DE8();
     void R1_damageLaunch(); /* GUESS: the name; thrown up into the air; m_Rno3: how high */
-    void func_002557F8();
+    void R1_damageJumpOut(); /* ckJumpOut: out of a row of blows, becomes angry */
     void R1_damageSlam(); /* GUESS: the name; struck down to the ground, he bounces and goes on in R1_damageLaunch */
-    void func_00256898();
+    void R1_damageFloat();
     void R1_damageHead(); /* 12, a blow that can take the head off */
     void R1_damageStandUp(); /* 13 */
     void R1_damageLie(); /* 14, OBJ_ID_EM20 to OBJ_ID_EM22: lies for a while, stands up */
@@ -427,7 +428,7 @@ public:
     void startShake();
     void moveShake();
     void moveEm51Texture();
-    void createBomb(int hand); /* GUESS: the names of these three; field_0x6e4: 0 on the part 10, 1 on the part 16 */
+    void createBomb(int hand); /* GUESS: the names of these three; m_pBomb: 0 on the part 10, 1 on the part 16 */
     void throwBomb(int hand);
     void dropBomb(int hand, int now); /* now: it blows up at once */
     cOmWeapon *createWeapon(eObjId id); /* 0: it could not be made */
@@ -437,7 +438,7 @@ public:
     void dropWeapon();
     void throwWeapon(cOmWeapon *pWeapon, eObjId id, int parts); /* from that part of his to the player */
     void throwBoomerang();
-    void createBalls(); /* OBJ_ID_EM11: eight that circle around him, field_0x710 */
+    void createBalls(); /* OBJ_ID_EM11: eight that circle around him, m_pBall */
     void createFollowBall();
     void shootBalls(u32 num, int isAbove); /* the first num of them */
     void breakBalls();
@@ -453,13 +454,13 @@ public:
     int moveFadeIn(); /* 1: he is still becoming visible */
     void startFadeIn();
     void moveSlopeAng();
-    void startPartner(); /* GUESS: the name; the other of his kind in field_0x17a0 begins the state 101 */
+    void startPartner(); /* GUESS: the name; the other of his kind in m_pPartner begins the state 101 */
     void startAnger(int a);
     void setAttackWait(int wait, int waitAll); /* frames until it, and until every enemy, may attack again; less at the higher levels */
     int isSeenOrMoving(); /* GUESS: the name; 0: he stands still, far away behind the camera */
     int ckStun(); /* GUESS: the name; 1: m_Stun was high enough, m_DizzyTime begins */
     int isDizzy(); /* m_DizzyTime */
-    int func_0026F308();
+    int isPairAttack();
     int ckSeePlayer();
     void moveSwing();
     void swingPart(int no, f32 swing, f32 pull);
@@ -487,13 +488,13 @@ public:
     int setGotoPlayerSide(f32 distance); /* to a free place in front of the player or beside him */
     int isBackFree(); /* 6 m behind it */
     void dropItem();
-    int func_00273EB8(); /* field_0x1720 has run out */
-    int func_00273EE0(); /* field_0x1724 has run out */
+    int isPairPartnerReady(); /* m_PairPartnerWait has run out */
+    int isPairStartReady(); /* m_PairStartWait has run out */
     void setEyeOff(); /* GUESS: the name; OBJ_ID_EM51 only */
     void moveTexture(); /* GUESS: the name; OBJ_ID_EM65 only */
     cOmItem *searchItem3D1();
     int canGetWeapon(); /* its hands are free and it is of a kind that takes weapons */
-    int checkFall(); /* 1: it fell down (SCE_AT_FALL, rooms r200 and r204); field_0x6c0 is the place where it comes back */
+    int checkFall(); /* 1: it fell down (SCE_AT_FALL, rooms r200 and r204); m_ReturnPos is the place where it comes back */
     void setGuard(u8 a); /* GUESS: the name; begins ACT_GUARD; m_GuardTime is set by the kind and the level of the game */
     void callVoice(); /* GUESS: the name; one of the voices of his kind */
     void turnPartsToPlayer(); /* GUESS: the name; the part 31 of the kind OBJ_ID_EM0D */
@@ -521,13 +522,13 @@ public:
     cDamageTake *m_pDamageTake;   /* 0x698 */
     int m_DamageTakeColl[5];      /* 0x69C the collisions of m_pDamageTake, -1: none */
     u8 field_0x6b0[0x4];          /* 0x6B0 */
-    cGameObj *field_0x6b4;        /* 0x6B4 */
+    cGameObj *m_pPairEm;        /* 0x6B4 */
     u8 field_0x6b8[0x8];          /* 0x6B8 */
-    cVec field_0x6c0;             /* 0x6C0 */
-    cVec field_0x6d0;             /* 0x6D0 */
-    f32 field_0x6e0;              /* 0x6E0 */
-    cOm60 *field_0x6e4[2];        /* 0x6E4 */
-    cOmWeapon *field_0x6ec;       /* 0x6EC */
+    cVec m_ReturnPos;             /* 0x6C0 */
+    cVec m_PlacePos;             /* 0x6D0 */
+    f32 m_PlaceAng;              /* 0x6E0 */
+    cOm60 *m_pBomb[2];        /* 0x6E4 */
+    cOmWeapon *m_pHandWeapon;       /* 0x6EC */
     cOmWeapon *field_0x6f0;       /* 0x6F0 */
     cOmWeapon *field_0x6f4;       /* 0x6F4 */
     cOmWeapon *field_0x6f8;        /* 0x6F8 */
@@ -535,9 +536,9 @@ public:
     cOmWeapon *field_0x700;       /* 0x700 */
     cOmWeapon *field_0x704;       /* 0x704 */
     cOmWeapon *field_0x708;       /* 0x708 */
-    cOmItem *field_0x70c;         /* 0x70C */
-    cOmWeapon *field_0x710[8];    /* 0x710 */
-    cOmWeapon *field_0x730;       /* 0x730 */
+    cOmItem *m_pEatItem;         /* 0x70C */
+    cOmWeapon *m_pBall[8];    /* 0x710 */
+    cOmWeapon *m_pFollowBall;       /* 0x730 */
     cOmWeapon *field_0x734;        /* 0x734 */
     cOmWeapon *field_0x738;       /* 0x738 */
     cObj *field_0x73c;            /* 0x73C */
@@ -552,28 +553,28 @@ public:
     f32 m_BackAng;                /* 0x764: how far the player would have to turn to it */
     f32 m_BackAngAbs;             /* 0x768: the same without the sign */
     f32 field_0x76c;              /* 0x76C */
-    f32 field_0x770;              /* 0x770 */
+    f32 m_DeathTime;              /* 0x770 when it ends he dies */
     u8 field_0x774[0xC];          /* 0x774 */
     GP_KAGE_WORK m_KageWork[2];   /* 0x780 */
     SET_EM_DATA m_Set;            /* 0x1620 */
-    cVec field_0x1660;            /* 0x1660 */
-    f32 field_0x1670;             /* 0x1670 */
+    cVec m_KeepPos;            /* 0x1660 */
+    f32 m_KeepAng;             /* 0x1670 */
     u8 field_0x1674[0xC];         /* 0x1674 */
     cVec m_LockOnPos;             /* 0x1680 */
-    cVec field_0x1690;            /* 0x1690 */
-    cVec field_0x16a0;            /* 0x16A0 */
-    cVec field_0x16b0;            /* 0x16B0 */
-    f32 field_0x16c0;             /* 0x16C0 */
-    EM00_GOTO_TYPE field_0x16c4;  /* 0x16C4 */
-    f32 field_0x16c8;             /* 0x16C8 */
-    f32 field_0x16cc;             /* 0x16CC */
+    cVec m_TgtPos;            /* 0x1690 */
+    cVec m_GoalPos;            /* 0x16A0 the point it walks to: the next one of its way, or the player */
+    cVec m_GotoPos;            /* 0x16B0 */
+    f32 m_GotoTime;             /* 0x16C0 */
+    EM00_GOTO_TYPE m_GotoType;  /* 0x16C4 */
+    f32 m_KeepLength;             /* 0x16C8 */
+    f32 m_WallRadius;             /* 0x16CC */
     u32 m_Flag;                   /* 0x16D0 */
     u32 m_Flag2;                  /* 0x16D4 */
-    u32 field_0x16d8;             /* 0x16D8 */
+    u32 m_NearerNum;             /* 0x16D8 how many of the others are nearer to the player */
     int m_AttackWait;             /* 0x16DC: frames until it may attack again: setAttackWait */
     int field_0x16e0;             /* 0x16E0 */
-    f32 field_0x16e4;             /* 0x16E4 */
-    int field_0x16e8;             /* 0x16E8 */
+    f32 m_SpecialWait;             /* 0x16E4 GUESS: the name; until its special attacks begin again */
+    int m_Anger;             /* 0x16E8 */
     int m_AngerTime;              /* 0x16EC: it is angry as long as this is above 0 */
     f32 m_AngerColorRate;         /* 0x16F0: 1: the usual colour, 0: that of the anger */
     f32 m_LookAng;                /* 0x16F4: how far it turns its head and shoulders to the player */
@@ -581,64 +582,64 @@ public:
     f32 m_ShakeAng;               /* 0x16FC: the upper part of the body shakes: startShake, moveShake */
     u8 m_ShakeCount;              /* 0x1700: odd: to the other side */
     u8 field_0x1701[0x3];         /* 0x1701 */
-    f32 field_0x1704;             /* 0x1704 */
-    f32 field_0x1708;             /* 0x1708 */
-    f32 field_0x170c;             /* 0x170C */
-    f32 field_0x1710;             /* 0x1710 */
-    f32 field_0x1714;             /* 0x1714 */
-    f32 field_0x1718;             /* 0x1718 */
-    f32 field_0x171c;             /* 0x171C */
-    f32 field_0x1720;             /* 0x1720 */
-    f32 field_0x1724;             /* 0x1724 */
-    f32 field_0x1728;             /* 0x1728 */
-    f32 field_0x172c;             /* 0x172C */
-    f32 field_0x1730;             /* 0x1730 */
+    f32 m_FadeRate;             /* 0x1704 */
+    f32 m_SlopeAng;             /* 0x1708 */
+    f32 m_Gravity;             /* 0x170C */
+    f32 m_FallSpeed;             /* 0x1710 */
+    f32 m_BombWait;             /* 0x1714 */
+    f32 m_DeathSeWait;             /* 0x1718 */
+    f32 m_UnseenWait;             /* 0x171C */
+    f32 m_PairPartnerWait;             /* 0x1720 */
+    f32 m_PairStartWait;             /* 0x1724 */
+    f32 m_CallWait;             /* 0x1728 */
+    f32 m_FloatTime;             /* 0x172C */
+    f32 m_FloatWait;             /* 0x1730 */
     f32 m_FallTime;           /* 0x1734: until checkFall looks again */
-    f32 field_0x1738;             /* 0x1738 */
+    f32 m_FloatHeight;             /* 0x1738 */
     f32 m_GuardTime;              /* 0x173C: it blocks as long as this is above 0 */
     f32 m_NoGuardTime;            /* 0x1740: after a blow through its guard it does not block or dodge */
-    f32 field_0x1744;             /* 0x1744 */
+    f32 m_BurrowWait;             /* 0x1744 */
     f32 field_0x1748;             /* 0x1748 */
-    f32 field_0x174c;             /* 0x174C */
-    f32 field_0x1750;             /* 0x1750 */
+    f32 m_SunglassWait;             /* 0x174C */
+    f32 m_SunglassOffTime;             /* 0x1750 */
     f32 field_0x1754;             /* 0x1754 */
     f32 m_SlopeSink;              /* 0x1758 sinkOnSlope */
     f32 field_0x175c;             /* 0x175C */
     f32 field_0x1760;             /* 0x1760 */
-    f32 field_0x1764;             /* 0x1764 */
+    f32 m_SeparateWait;             /* 0x1764 */
     f32 field_0x1768;             /* 0x1768 */
-    f32 field_0x176c;             /* 0x176C */
-    f32 field_0x1770;             /* 0x1770 */
+    f32 m_ArenaDownTime;             /* 0x176C */
+    f32 m_NoHitTime;             /* 0x1770 */
     MESH *field_0x1774[3];        /* 0x1774 */
     MESH *field_0x1780[3];        /* 0x1780 */
     MESH *field_0x178c[3];        /* 0x178C */
     MESH *field_0x1798;           /* 0x1798 */
     MESH *m_pNoseMesh;            /* 0x179C */
-    cGameObj *field_0x17a0;       /* 0x17A0 */
+    cGameObj *m_pPartner;       /* 0x17A0 */
     int field_0x17a4;             /* 0x17A4 */
-    int field_0x17a8;             /* 0x17A8 */
+    int m_FormDamage;             /* 0x17A8 OBJ_ID_EM75, OBJ_ID_EM76: since R1_changeForm */
     int m_HpOld;                  /* 0x17AC: the energy before the last blow; a blow that is blocked gives it back */
     u8 field_0x17b0;              /* 0x17B0 */
-    u8 field_0x17b1;              /* 0x17B1 */
+    u8 m_OmbbNo;              /* 0x17B1 */
     u8 field_0x17b2[0x2];         /* 0x17B2 */
-    int field_0x17b4;             /* 0x17B4 */
-    u8 field_0x17b8;              /* 0x17B8 */
-    u8 field_0x17b9;              /* 0x17B9 */
-    u8 field_0x17ba;              /* 0x17BA */
-    u8 field_0x17bb;              /* 0x17BB */
-    u8 field_0x17bc;              /* 0x17BC */
+    int m_LastDamage;             /* 0x17B4 */
+    u8 m_JumpOutLevel;              /* 0x17B8 */
+    u8 m_DodgeLevel;              /* 0x17B9 */
+    u8 m_StrikeBackLevel;              /* 0x17BA */
+    u8 m_CanGuard;              /* 0x17BB */
+    u8 m_EvadeLevel;              /* 0x17BC */
     u8 field_0x17bd;              /* 0x17BD */
-    u8 field_0x17be;              /* 0x17BE */
+    u8 m_Form;              /* 0x17BE */
     u8 m_HitCount;                /* 0x17BF: blows since it blocked the last time: ckGuardByHits */
     u8 field_0x17c0;              /* 0x17C0 */
-    u8 field_0x17c1;              /* 0x17C1 */
+    u8 m_IsStrong;              /* 0x17C1 GUESS: the name; 0: some blows kill it at once */
     u8 field_0x17c2;              /* 0x17C2 */
-    u8 field_0x17c3;              /* 0x17C3 */
-    int field_0x17c4;             /* 0x17C4 */
-    s16 field_0x17c8;             /* 0x17C8 */
+    u8 m_IsMirror;              /* 0x17C3 its motions run mirrored: getMotionFlag */
+    int m_DamageSeBlk;             /* 0x17C4 */
+    s16 m_DamageSeNo;             /* 0x17C8 */
     s16 field_0x17ca;             /* 0x17CA */
     f32 m_DizzyTime;              /* 0x17CC: while it is stunned */
-    u32 field_0x17d0;             /* 0x17D0 */
+    u32 m_FrameSlot;             /* 0x17D0 */
     f32 m_SwellMax;               /* 0x17D4 */
     u8 field_0x17d8[0x8];         /* 0x17D8 */
     CLOTH_INFO m_Cloth;           /* 0x17E0 */
@@ -647,11 +648,11 @@ public:
     s8 m_SwellTime;               /* 0x1865: GUESS: the name; moveEm22Swell */
     u8 field_0x1866;              /* 0x1866 */
     u8 field_0x1867;              /* 0x1867 */
-    u8 field_0x1868;              /* 0x1868 */
-    s8 field_0x1869;              /* 0x1869 */
+    u8 m_IsAlphaMode;              /* 0x1868 */
+    s8 m_HomingNum;              /* 0x1869 what is left for R1_shootHoming */
     s8 m_TexTime;                 /* 0x186A: until moveTexture changes the texture again */
-    u8 field_0x186b;              /* 0x186B */
-    s8 field_0x186c;              /* 0x186C */
+    u8 m_Stage;              /* 0x186B the stage, or that of the arena: how strong his attacks are */
+    s8 m_SeparateSeWait;              /* 0x186C */
     u8 field_0x186d[0x3];         /* 0x186D */
     int m_Blow1Part;             /* 0x1870 */
     int m_Blow1Damage;             /* 0x1874 */
@@ -671,11 +672,11 @@ public:
     u8 field_0x1944[0xC];         /* 0x1944 */
     cVec field_0x1950;            /* 0x1950 */
     f32 field_0x1960;             /* 0x1960 */
-    cEm12 *field_0x1964;          /* 0x1964 */
-    cEm7a *field_0x1968;          /* 0x1968 */
-    cEm53 *field_0x196c;          /* 0x196C */
-    cEm57 *field_0x1970;          /* 0x1970 */
-    cEm7f *field_0x1974;          /* 0x1974 */
+    cEm12 *m_pEm12;          /* 0x1964 */
+    cEm7a *m_pEm7a;          /* 0x1968 */
+    cEm53 *m_pEm53;          /* 0x196C */
+    cEm57 *m_pEm57;          /* 0x1970 */
+    cEm7f *m_pEm7f;          /* 0x1974 */
     u8 field_0x1978[0x8];         /* 0x1978 */
     /* size 0x1980 */
 };

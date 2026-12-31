@@ -571,7 +571,7 @@ void cR409::setBomb(cGameObj *pObj, f32 radius) {
 void cR409::checkBomb_main(cGameObj *pObj) {
     if (pObj && pObj->m_Hp > 0) {
         if (strcmp("cEm00", pObj->m_pClassName) == 0) {
-            setBomb(pObj, ((cEm00 *)pObj)->field_0x16cc + 0.1f);
+            setBomb(pObj, ((cEm00 *)pObj)->m_WallRadius + 0.1f);
         } else {
             setBomb(pObj, 0.5f);
         }

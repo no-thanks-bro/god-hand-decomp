@@ -344,7 +344,7 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                     case 0x113:
                     case 0x114:
                         if (strcmp("cEm00", obj->m_pClassName) == 0) {
-                            cOmWeapon *pWeapon = ((cEm00 *)obj)->field_0x6ec;
+                            cOmWeapon *pWeapon = ((cEm00 *)obj)->m_pHandWeapon;
                             if (pWeapon) {
                                 switch (pWeapon->m_Id) {
                                 case OBJ_ID_OM61:
@@ -397,7 +397,7 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                     case 0x112:
                     case 0x11D:
                         if (strcmp("cEm00", obj->m_pClassName) == 0) {
-                            cOmWeapon *pWeapon = ((cEm00 *)obj)->field_0x6ec;
+                            cOmWeapon *pWeapon = ((cEm00 *)obj)->m_pHandWeapon;
                             if (pWeapon) {
                                 switch (pWeapon->m_Id) {
                                 case OBJ_ID_OM61:

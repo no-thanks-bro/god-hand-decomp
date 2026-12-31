@@ -133,7 +133,7 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `m_Flag` (0x16d0), `m_Flag2` (0x16d4): flags, tested in more than 170 functions. A bit gets its name in one `enum` in the class, by whoever proves it.
 - **Small functions that everybody calls** (names in `cEm00.h`): `canGetWeapon`, `setGotoWeapon`, `searchItem3D1`, `isBackFree` (then the callers begin state 10, a jump back), `checkFall` (1: it fell down, the callers begin state 137, back to `field_0x6c0`),
   `canLostHead`, `dropItem`, `initCloth` / `moveCloth` / `releaseCloth`; `setGuard(a)` begins state 105 with the time `field_0x173c` by kind and level of the game. The front of an enemy is +z, `m_Mtx` turns a point from it into the room.
-- `field_0x6ec`, `field_0x6f0`, `field_0x700`, `field_0x704`: what it holds; all four 0 means that its hands are free. `cOmWeapon.h` has the class of the weapons; `reserve()` keeps other enemies away from one.
+- `m_pHandWeapon`, `field_0x6f0`, `field_0x700`, `field_0x704`: what it holds; all four 0 means that its hands are free. `cOmWeapon.h` has the class of the weapons; `reserve()` keeps other enemies away from one.
 - A vector for a place near something: `v.x = ..; v.y = ..; v.z = ..; v *= m_Mtx;` matches, `v.set(..)` does not. `*p++` in a loop over `objbaseArray`: `pNow = p++; .. *pNow`, with `m_pEnd` in a local; `isId(id)` of `cObj` gives the `xori; bnez`.
 - Kinds are `OBJ_ID_EM00` to `OBJ_ID_EM7F` (`objId.h`). Long `switch` lists over them: read the numbers from the jump table with a script, not by hand.
 - S38 still open: 0x271810 (effects and sounds of a blow; draft of 91% in `process/parked/cEm00/`), 0x271eb0 (1 or 2: he hits a wall and changes to state 1, 3; not begun); parked: `CkDevilEvent`, `setGotoPlayerSide`, `checkFall`.
@@ -144,14 +144,14 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 
 - **S35, the open functions (read, not one written yet; `cOm60.h` is complete, constructor and `ckParent` match with it)**. `field_0x6e4[2]` of `cEm00` are the two `cOm60` in its hands, number 0 on part 10, number 1 on part 16.
   - 0x26a638(no): nothing for `no >= 2` (a one-byte `bool`, `slti; xori; bnez`) or a full hand; place (-0.1 or 0.1, -0.2, -0.05); part by `getParts(n)`; `CreateObj` 0x364, `Initialize()`, place and `m_PosOld` from the part, `m_Rot` 0;
-    then 0x1b1928(1, `GetSeqSEBase(this) + 0x11` as `s16`) and 0x1b15c8(this, part, place, zero vector) of `cOm60`; `field_0x1714` = 150.
+    then 0x1b1928(1, `GetSeqSEBase(this) + 0x11` as `s16`) and 0x1b15c8(this, part, place, zero vector) of `cOm60`; `m_BombWait` = 150.
   - 0x26a838(no) throws it forward: z = `fpuSqrt(field_0x618) - 3.0f`, times 0.02, at least 0.05; x = `fRand1_1() * 0.02f`, y = `fRand1_1() * 0.01f + 0.3f`; `capVu0ApplyMatrixXYZ(v, m_Mtx, v)`; `setThrow(v, 150.0f)`.
   - 0x26a938(no, b) drops it: x, z = `fRand1_1() * 0.02f`, y = `fRand1_1() * 0.01f + 0.2f`; time 0 if `b`, else 150. In both the hand is emptied first.
   - 0x1b15c8 is a `setParent(holder, part, const cVec &, const cVec &)`, 0x1b1928 keeps 0x660 and 0x664 and clears 0x666; nobody reads 0x660 and 0x664 in the functions of the class that were read. Both have no name yet.
   - 0x26ab20(weapon, id) puts a weapon into the hand: `switch (id)` from 0x361 (87 cases) for place, angle and part 16; then `switch` over the kind of the enemy (0x21F, 0x209: as it is; 0x223 part 18, 0x279 part 16, others part 10, all three with x and angle y negated);
-    `setParent`; `switch (id)` from 0x366 (19 cases) for the member: 0x366 0x1d04d0 and `field_0x6f0`, 0x369 0x1d0798 and `field_0x734`, 0x36D `field_0x6f4`, 0x375, 0x377, 0x378 `field_0x704`, others `field_0x6ec`.
+    `setParent`; `switch (id)` from 0x366 (19 cases) for the member: 0x366 0x1d04d0 and `field_0x6f0`, 0x369 0x1d0798 and `field_0x734`, 0x36D `field_0x6f4`, 0x375, 0x377, 0x378 `field_0x704`, others `m_pHandWeapon`.
     0x1d04d0 and 0x1d0798 of `cOmWeapon` set `m_Rno1` to 6 and 8, the other three to 0.
-  - 0x26adf8(weapon, right): kinds 0x225 and 0x24D have their own place; part 10, with `right` part 16. 0x26af20(weapon, n): `switch (n)` with 11 cases, `default` = case 0. 0x26b1e8: gives up `field_0x6ec`, kind 0x279 by `SetBreak`, others by `setFall`.
+  - 0x26adf8(weapon, right): kinds 0x225 and 0x24D have their own place; part 10, with `right` part 16. 0x26af20(weapon, n): `switch (n)` with 11 cases, `default` = case 0. 0x26b1e8: gives up `m_pHandWeapon`, kind 0x279 by `SetBreak`, others by `setFall`.
   - 0x268068, 0x268dc8 and all of S36: not begun.
 - State numbers of `m_Rno1` while it acts stand in the enum `ACT_...` of the class; 0x9A is the function 0x247b18.
 - `getMotionFlag()` (0x276468) gives 0 or 2; all callers put it into a `u16`.
@@ -180,7 +180,7 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `field_0x330 = m_WorkVec[0] * m_MotionSpeed;` and `field_0x580 * m_MotionSpeed` are the speed of a run or jump. The start of a jump: `x = 0; y = ..; z = ..;` of `field_0x580` in this order, `m_WorkTime[0]` and `m_WorkI[0]` behind it.
 - `setAttack` (a call) between `getMotionFlag()` and `SetMotion`: the numbers of the motion stand in the call of `SetMotion`; only plain stores between want `motion = ..; seq = ..;` in front.
 - `tagEFF_PARAM param; param.field_0x40 = m_Scale.y;` is the group of stores at the top of 0x224a28 (the effects of a big enemy).
-- `canAttackAtLevel()` (inline) is the `switch` over the level with `sltiu field_0x16d8, 2 / 3 / 3 / 100`; before `setNextAttack()` in the waiting and turning states.
+- `canAttackAtLevel()` (inline) is the `switch` over the level with `sltiu m_NearerNum, 2 / 3 / 3 / 100`; before `setNextAttack()` in the waiting and turning states.
 - First third, open: `Move` 0x208be0 (99.42%, one instruction at another place) is parked with its notes; 0x21fd50 (14 KB): 99.55%, parked, one `switch` over the weapon is left; 0x214de0: 99.8%, parked.
 - Two states of one object compared in one 64-bit test (`ld 0x2f0; and; li 0x8080 << 26`): `m_Rno0 == 2 && m_Rno1 == 2`; bits 32 to 39 are m_Rno0, 40 to 47 m_Rno1. `nor; beqz` on a sound block: `if (~blk)`. Pointers and numbers whose address is taken get their place at the end of the frame, behind all vectors.
 - **`process/tools/em_short.py`**: write a state in the short form of `em_view.py` (`K 02 03: M38 BR`), it expands, compiles and prints only the rows that really differ. The order of work that matched 0x217980 and 0x218c48 (5 KB each) in 4 and 5 rounds:
@@ -190,7 +190,7 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
   a store that stands behind the arms in the game stands in the arms (or the other way round, seen at which end the `b` goes); `effectId = 13; if (level 5) { 14; seq }` against `E` (the constant in the delay slot of the test);
   the order of `effectType`, `effectId`, `erase`, `pParent`; one random number of the function (`no`) or one of the block (`u32 type`): saved register against `a2`; the order of the kinds in the short switches is the order of the code.
   The number of cases of a `switch` over a weapon follows from its pivot: count (ranges twice) + 1, halved, is the place of the first test; cases that do the default's work are found this way.
-- 0x20f3c0 (`R0_act`) is done: it runs the states by `m_Rno1` below 174 from `R1_act_func` (0x3bf1c8, `extern` until all states have their names; the numbers of the states can be read from it). `field_0x16d8`: how many of the others are nearer to the player.
+- 0x20f3c0 (`R0_act`) is done: it runs the states by `m_Rno1` below 174 from `R1_act_func` (0x3bf1c8, `extern` until all states have their names; the numbers of the states can be read from it). `m_NearerNum`: how many of the others are nearer to the player.
 - 0x20fbb8 (`R1_wait`) is done. A constant compared by `xori; beqz` though it is no `isKind`: `hasEffect = effectType != 1250; if (hasEffect)`. `motion = seq = m_pData[1007] + ..` (one number for both) is an `addu; daddu`, a draft shows only `motion`.
   States of waiting 0x2112f0 and 0x211c08: the draft of `em_post.py` is right but for these: `fabsf` is always `ang = Turn_dest(..); ang = absF(ang);` with one `ang` for the function; the `switch` of the second arm
   (`case X: case Y: case X: case Y:`) holds bodies that belong to both arms; angles are `20.0f * (PI / 180.0f)`; `searchRoute(goal, 1)`; a `goto` web behind the switch is one plain sequence of `if .. return;`.
@@ -717,7 +717,7 @@ address, size in bytes, what is visible
 - **States 0x24f050 to 0x256898**: 0x24f050, 0x253de8, 0x256898 are written; parked with one small thing left 0x252070, 0x253048, 0x2557f8; open 0x24f638, 0x2508d8, 0x254450, 0x255eb0. Parked with its reason: 0x25e600.
   What the drafts get wrong here, each proven: a `switch (irand() % 5)` with `default:` first has a table, so `case 0: default:`; with `% 3` the order is `default: case 0:`, 1, 2; the table of the kinds goes to 0x27E: `case OBJ_ID_EM7E:` in front of `default:`;
   `0x226, 0x20F..0x211, 0x270..0x274` is the `switch` with SE 0x1E, the default is 0x2B and 0x2E; `unk34` of `m_pDamageTake` is `m_pHitObj`; a value set by `m_Rno3` with the zeros around it (`y, z, w, x`) stood whole in both arms;
-  `int no = m_Rno3; if (field_0x17c3) no ^= 1;` (an `int`, not `u8`) gives the `movn`; `m_WorkVec` has a third element at 0x5E0.
+  `int no = m_Rno3; if (m_IsMirror) no ^= 1;` (an `int`, not `u8`) gives the `movn`; `m_WorkVec` has a third element at 0x5E0.
   The first moves by kind at the top (0x2580b8): the bodies stand in the order of the code, not of the numbers. `SET_EM_DATA` is filled x, z, y; flag, 0x30, 0x28, 0x31, 0x2c in `createEm0F`.
 - **Last third, done in this round**: `R1_dieVanish`, `createDevil`, `createGroundBlow`, `callVoice`, `setNextAfterAttack`, 0x268068. Four of them matched after reading the jump table first: the order of the bodies in the game is the order of the `case`s.
   A `(flag & 0x8000)` of the save that is `lbu 0x15; dsrl 7`: an inline function that returns `(m_Flag & flag) != 0` as `int`. `sltiu` against a small number behind a getter: the getter returns `u32` (`getItemNumInRoom`).
@@ -746,7 +746,7 @@ address, size in bytes, what is visible
 - An angle to one side and the other: `m_WorkTime[0] = m_Rot.y + PI / 4.0f;` and `m_Rot.y + -PI / 4.0f` (not `- PI / 4.0f`), then `Adjust_theta` in both arms (`R1_turnBlow`).
 - A blow with a level: `m_WorkTime[2] = 16.0f; if (level == 5) { m_WorkTime[2] = 13.0f; }` here, both arms written out in `R1_pairSwing`: `bnel` with the first store in its delay slot is the second form.
 - **The second third is done** but for 0x249960 and `ckJumpUp` (both parked): `R1_strikeBack`, `R1_guardHit`, `R1_pairRush`, `R1_reachForPlayer`, states 23 (0x22fae0) and 69 (0x232500), 22 KB, each in one to four compiles from the draft in the short form. What decided:
-  a flag of the motion with a branch in place of `movn`: `if (field_0x17c3) { flag &= ~2; } else { flag |= 2; }` (`idioms/flow.md`); two values with a wrong saved register each: the order of their two first statements (`effectType` in front of `effectId`),
+  a flag of the motion with a branch in place of `movn`: `if (m_IsMirror) { flag &= ~2; } else { flag |= 2; }` (`idioms/flow.md`); two values with a wrong saved register each: the order of their two first statements (`effectType` in front of `effectId`),
   or the last statements of an `if` / `else` stand in both arms (`blend = 10`); a level `slti 5; slti 2`: `case 1: break;` in front; `blez; slti 3; slti 6`: `case 1: case 2: default:` first, then `case 3: case 4: case 5:`;
   `li 1; movz; ..; movz` over `m_Rno0`: `isEnd = 0; if (m_Rno0 != 0) isEnd = 1; if (m_Rno0 == 0 && m_Rno1 == 64 && m_Rno2 >= 8) isEnd = 1;`; one number for motion and sequence: `motion = seq = ..`.
 - States 0 and 1 of `R1_damage_func` are done (`R1_damageLight`, `R1_damageHeavy`). From the end of the file only the parked small ones are open, downwards from `setPos`: `offSunglass`, `getLockOnPos`, `ckFrontWall`, `setSuspend`, `setNextAfterDamage`, `ckR403Pair`, `checkFall`,

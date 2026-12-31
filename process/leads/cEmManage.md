@@ -6,7 +6,7 @@
 - Test of an object number: call `isIdInRange()` directly in the `if`. Through a second inline function that returns `bool` the `andi 0xff` is gone.
 - Open in cEmManage: only 0x291010 (parked). `startGroup270` and `startRow270`: one `cEm00 *pEm` for the whole function.
 - An absolute value in its own register: `height = absF(height); if (height > x)`. A constant in front of the loop, but later than the others: a local at the top of the loop's body (`SetEmAnger`).
-- `cEm00::setRno(no)`: the state `no` from its first step. `cEm00::field_0x16d8` = `getNearRank`; `func_00273EE0`, `func_00273EB8`: the times 0x1724 and 0x1720 are over.
+- `cEm00::setRno(no)`: the state `no` from its first step. `cEm00::m_NearerNum` = `getNearRank`; `isPairStartReady`, `isPairPartnerReady`: the times 0x1724 and 0x1720 are over.
 - Names of 0x291d48 to 0x294ad8 in `cEmManage` are guesses from their code (marked in the header); their callers are all in `cEm00` and `cOmWeapon`: correct them there.
 - `SET_EM_DATA` has no members for the space of its alignment: the compiler would copy them.
 - cEmSetParam: all match, the positions through `EM_SAVE::getPos()` (`itof`). A byte that is stored from a whole load (`lhu`, `lw`): the value goes through an `int` local first (`keepEm`).

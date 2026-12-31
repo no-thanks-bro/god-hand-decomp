@@ -5,6 +5,9 @@ The marks that are not named here were not tried in this round (`DogRace`, `IK`,
 - `cEma6::dispHands` (`one`, two places): the 1 has to be set in a block in front of the test, else `combine` makes `sltu` of `li 1; movz`. No difference: `no = 1` in front, `|=`, `++`, `? :`, a `switch`,
   an inline function for the test or for the whole piece, `int`, 1 minus the opposite.
   no more natural. No difference: a new variable, the value as argument, `const int &`, the tests written out.
+- `cModel::addOtMeshScr`: the pointer has to be set in two statements; `PACKET_TAG *last = (PACKET_TAG *)&pMesh->m_Gs[..]; last += 10;` matches too. One expression (any cast, `offsetof`) or an inline function: 74%.
+- `MessScript::beginPage`: also with -1 and 0xFFFF in the two arms; `? :` gives 83%.
+- `cEm00::R1_arenaStand`, `pl00::checkPlCamera`: the address is kept in a register for something that is removed only after the registers are given; only a store to itself was found to do that.
 - `cTaskWork::move`: the two lines written in two or three of the cases are not joined (85%, 54 instructions for 49): the scheduler orders the copy behind `StartThread` in another way.
 - `cSndTransferList::Move`: the outer loop has no alignment `nop`, so it is no loop for the compiler; `for (;;)` around a `do` with the exit inside is the nearest (93%).
 - `getTrackKey8`, `getTrackKey16`, `getTrackKeyFloat`: second loop inside the first, `for (;;)` with the exit first, `while (1)`: 10 to 85%.

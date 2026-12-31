@@ -13,6 +13,7 @@ What was learned:
 - `getSys()` (`Sys.h`), used for a member, makes the address of `Sys` anew (`lui; addiu` and an offset); `Sys.m_X` takes the address of the member itself (`LoadCoreTask`: 53% to a match).
 - `bitOn(&Sys.m_Flag584, no)`, `bitCk(&Sys.m_Flag584, no)`, not `|=` and `&`: that gives `lui %hi(Sys+0x584)`. The bits go on in `m_Unknown588` (number 55).
 - `VSyncCount`, `DispPacketReady` and `TimerCount` are `volatile`: a store to one never goes into a delay slot, and `VSyncCount >= 0` (always true, it has no sign) leaves a load that nobody uses in `main` and `VSyncHandler`.
+- `setDispEnv`: `a.F = b.F = value` on bit fields of 32 bits gives a copy of the value for each (`andi; daddu; dsll32` twice), on fields of 64 bits one value for both; the fields of `sceGsDispfb` are 32 bits wide.
 - `sceGsDBuffDc` has bit fields now (`disp[0].display.DX += ..`), as `setDispEnv` shows.
 - .bss from 0x752AF0 to 0x752C00 has no user; 0x752D3C is only set to 0.
 - `systemInit`: `cSys *sys = &Sys` for the first and the last use only, plain `Sys` between them. `checkSoftReset`: the mask in a local in front of an `if` that does not use it, so that its constant is loaded in the branch slot.

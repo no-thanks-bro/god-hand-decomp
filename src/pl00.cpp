@@ -745,7 +745,7 @@ void pl00::checkDamage() {
         case 0x3A:
         case 0x3B:
             if (hitObj && strcmp("cEm00", hitObj->m_pClassName) == 0) {
-                cOmWeapon *pWeapon = ((cEm00 *)hitObj)->field_0x6ec;
+                cOmWeapon *pWeapon = ((cEm00 *)hitObj)->m_pHandWeapon;
                 if (pWeapon && (pWeapon->m_Id == OBJ_ID_OM63 || pWeapon->m_Id == OBJ_ID_OMB7)) {
                     Snd.SeCall(SE_BLK_0, 311, *this, 0, 0, 0, 0);
                 }

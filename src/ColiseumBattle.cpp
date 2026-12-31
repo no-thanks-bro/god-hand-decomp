@@ -667,7 +667,7 @@ void ColiseumBattle::CheckFence(cGameObj *pObj, f32 range) {
 void ColiseumBattle::CheckFence(cGameObj *pObj) {
     if (pObj && pObj->m_Hp > 0) {
         if (strcmp("cEm00", pObj->m_pClassName) == 0) {
-            CheckFence(pObj, ((cEm00 *)pObj)->field_0x16cc + 0.1f);
+            CheckFence(pObj, ((cEm00 *)pObj)->m_WallRadius + 0.1f);
         } else {
             CheckFence(pObj, 0.5f);
         }

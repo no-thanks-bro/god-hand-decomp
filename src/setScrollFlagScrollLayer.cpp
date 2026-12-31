@@ -1015,8 +1015,8 @@ void actCatched34(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        if (pEm->field_0x770 > 0.0f && pEm->field_0x770 < 10.0f) {
-            pEm->field_0x770 = 10.0f;
+        if (pEm->m_DeathTime > 0.0f && pEm->m_DeathTime < 10.0f) {
+            pEm->m_DeathTime = 10.0f;
         }
         setRno(pEm, 1, 34, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);

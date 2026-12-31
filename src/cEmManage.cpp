@@ -1248,15 +1248,15 @@ void cEmManage::entryEm270(cEm00 *pEm) {
 
 int cEmManage::startPair270(cEm00 *pEm) {
     if (g_EmManage.CkPlCatched()) return 0;
-    if (pEm->func_00273EE0() == 0) return 0;
+    if (pEm->isPairStartReady() == 0) return 0;
     if (g_HeatSys.m_HeatMode) return 0;
-    if (pEm->func_0026F308()) return 0;
+    if (pEm->isPairAttack()) return 0;
     for (u32 i = 0; i < 5; i++) {
         cEm00 *pEm2 = m_pEm270[i];
         if (pEm2 == 0) continue;
         if (pEm2->m_Hp <= 0) continue;
         if (pEm2 == pEm) continue;
-        if (pEm2->func_00273EB8() == 0) continue;
+        if (pEm2->isPairPartnerReady() == 0) continue;
         if (pEm2->m_DeadFlagNo <= pEm->m_DeadFlagNo) continue;
         if (pEm2->m_MutekiTime > 0.0f) continue;
         if (pEm2->m_Rno0 != 0) continue;
@@ -1312,13 +1312,13 @@ int cEmManage::startPair270(cEm00 *pEm) {
         pos2 += pos;
         pEm->field_0x580 = pos;
         setRno(pEm, 0, 0x3D, 0, 0);
-        pEm->field_0x6b4 = pEm2;
-        pEm->field_0x1720 = 300.0f;
+        pEm->m_pPairEm = pEm2;
+        pEm->m_PairPartnerWait = 300.0f;
         pEm->m_MutekiTime = 30.0f;
         pEm2->field_0x580 = pos2;
         setRno(pEm2, 0, 0x3E, 0, 0);
-        pEm2->field_0x6b4 = pEm;
-        pEm2->field_0x1720 = 300.0f;
+        pEm2->m_pPairEm = pEm;
+        pEm2->m_PairPartnerWait = 300.0f;
         pEm2->m_MutekiTime = 30.0f;
         return 1;
     }
@@ -1335,12 +1335,12 @@ int cEmManage::startGroup270(int type) {
         pEm = m_pEm270[i];
         if (pEm == 0) continue;
         if (pEm->m_Hp <= 0) continue;
-        if (pEm->func_0026F308()) return 0;
+        if (pEm->isPairAttack()) return 0;
         if (pEm->m_Rno0 != 0) return 0;
         if (pEm->m_SeqFlag & 0x90C) return 0;
         if (pEm->m_MutekiTime > 0.0f) return 0;
-        if (pEm->func_0026F308()) return 0;
-        if (pEm->func_00273EE0() == 0) return 0;
+        if (pEm->isPairAttack()) return 0;
+        if (pEm->isPairStartReady() == 0) return 0;
         num++;
     }
     if (num < 2) return 0;
@@ -1427,7 +1427,7 @@ int cEmManage::startGroup270(int type) {
                 break;
             }
             setRno(pEm, 0, 0x3F, 0, 0);
-            pEm->field_0x1720 = 300.0f;
+            pEm->m_PairPartnerWait = 300.0f;
             pEm->m_MutekiTime = 3.0f;
         }
         break;
@@ -1445,34 +1445,34 @@ int cEmManage::startGroup270(int type) {
                 pEm->field_0x580 = pos;
                 pFirst = pEm;
                 setRno(pEm, 0, 0x40, 0, 0);
-                pEm->field_0x6b4 = 0;
+                pEm->m_pPairEm = 0;
                 break;
             case 1:
                 pEm->field_0x580 = posLeft;
                 setRno(pEm, 0, 0x40, 0, 1);
-                pEm->field_0x6b4 = pFirst;
+                pEm->m_pPairEm = pFirst;
                 break;
             case 2:
                 pEm->field_0x580 = posRight;
                 setRno(pEm, 0, 0x40, 0, 2);
-                pEm->field_0x6b4 = pFirst;
+                pEm->m_pPairEm = pFirst;
                 break;
             case 3:
                 pEm->field_0x580 = posLeft2;
                 setRno(pEm, 0, 0x40, 0, 3);
-                pEm->field_0x6b4 = pFirst;
+                pEm->m_pPairEm = pFirst;
                 break;
             case 4:
                 pEm->field_0x580 = posRight2;
                 setRno(pEm, 0, 0x40, 0, 4);
-                pEm->field_0x6b4 = pFirst;
+                pEm->m_pPairEm = pFirst;
                 break;
             }
             pEm->m_StateTimer = 0;
             if (no + 1 == num) {
                 pEm->m_StateTimer = 1;
             }
-            pEm->field_0x1720 = 300.0f;
+            pEm->m_PairPartnerWait = 300.0f;
             no++;
         }
         break;
@@ -1491,12 +1491,12 @@ int cEmManage::startRow270() {
         pEm = m_pEm270[i];
         if (pEm == 0) continue;
         if (pEm->m_Hp <= 0) continue;
-        if (pEm->func_0026F308()) return 0;
+        if (pEm->isPairAttack()) return 0;
         if (pEm->m_Rno0 != 0) return 0;
         if (pEm->m_SeqFlag & 0x90C) return 0;
         if (pEm->m_MutekiTime > 0.0f) return 0;
-        if (pEm->func_0026F308()) return 0;
-        if (pEm->func_00273EE0() == 0) return 0;
+        if (pEm->isPairAttack()) return 0;
+        if (pEm->isPairStartReady() == 0) return 0;
         num++;
     }
     if (num < 2) return 0;
@@ -1557,7 +1557,7 @@ int cEmManage::startRow270() {
             break;
         }
         setRno(pEm, 0, 0x41, 0, 0);
-        pEm->field_0x1720 = 300.0f;
+        pEm->m_PairPartnerWait = 300.0f;
         pEm->m_MutekiTime = 3.0f;
     }
     return 1;
