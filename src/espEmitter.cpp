@@ -60,7 +60,37 @@ void InitEmitterWork() {
     memset(g_EmitterKillOld, 0, sizeof(g_EmitterKillOld));
 }
 
-INCLUDE_ASM(PullEmitter__FUc);
+espEmitter *PullEmitter(u8 id) {
+    for (int i = 0; i < EMITTER_NUM; i++) {
+        if (!bitCkTop(g_EmitterUsed, i)) {
+            bitOnTop(g_EmitterUsed, i);
+            bitOffTop(g_EmitterKill, i);
+            bitOffTop(g_EmitterKillOld, i);
+            memset(&g_EmitterBuf[i], 0, sizeof(EMITTER_BUF));
+            espEmitter *pEmitter;
+            switch (id) {
+            case 0:
+                pEmitter = createEmitter<espEmitter>(&g_EmitterBuf[i]);
+                break;
+            case 1:
+                pEmitter = createEmitter<espEmitter01>(&g_EmitterBuf[i]);
+                break;
+            case 2:
+                pEmitter = createEmitter<espEmitter02>(&g_EmitterBuf[i]);
+                break;
+            case 3:
+                pEmitter = createEmitter<espEmitter03>(&g_EmitterBuf[i]);
+                break;
+            default:
+                pEmitter = createEmitter<espEmitter>(&g_EmitterBuf[i]);
+                break;
+            }
+            pEmitter->m_Id = id;
+            return pEmitter;
+        }
+    }
+    return 0;
+}
 
 void PushEmitter(espEmitter *pEmitter) {
     u32 no = ((u32)pEmitter - (u32)g_EmitterBuf) / sizeof(EMITTER_BUF);

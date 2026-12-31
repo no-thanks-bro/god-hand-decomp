@@ -1,6 +1,6 @@
 # The compiler
 
-The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions -fbyte-bool`** (the sound code without `-fbyte-bool`), the main program without its sound code also with `-g -fno-static-dtors`. `tools/get_compilers.sh` fetches it,
+The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions -fbyte-bool -mvu0-use-vf0-vf15`** (the sound code without the last two), the main program without its sound code also with `-g -fno-static-dtors`. `tools/get_compilers.sh` fetches it,
 `config/compiler.json` holds the settings.
 
 ## The build
@@ -46,6 +46,12 @@ The same functions with build 1.36:
   `cRel::linkNoAlloc`, which stands above it).
 - `-fbyte-bool`: `bool` has one byte (without it four). A `bool` function that returns `a && b` keeps its result in a register of a byte: `slti` into one register, a copy, `andi 0xff`.
   The sound code was compiled without it: the flag in the header of a `std::string` is read as a word (`src/sde_dir.cpp`).
+- `-mvu0-use-vf0-vf15` (an option of this build, "Specify the range of vu0 registers to use"): the compiler counts 15 registers more. Nothing uses them in plain C++, but the pass that takes constants and
+  addresses out of loops measures with the number of registers: a constant that is used once leaves a loop with a call of up to 79 instructions, without the option of up to 64. Five loops of three functions of
+  `classCFILTER_TAG` need exactly 79. Compiled without a change of their text, 17 functions of the main program and the modules that had only this difference match with it, among them `calcForce` of `Cloth`,
+  `R0_break` of four objects, `R305Init` and `Tim2Load`; of about 8,000 functions that matched before, 18 do not, each with a form that had been chosen for the shorter loops.
+  `-mvu0-use-vf0-vf31` (95) loses 9 of the 35 functions of `classCFILTER_TAG`. The file of `classFADE` (`-O0`) is the same with and without. The sound code was compiled without it: `SdeVoiceMain` and `SdeVoiceStatGet`
+  match only without, no function of it needs the option. The setting is in `cflags` of the profile in `config/compiler.json`, the sound code's own under `units`.
 - `-fno-static-dtors` (main program without its sound code): a static object is constructed at the start and never destroyed. The start functions of `cCollisionUnit`, `cHeatSys`, `cTaskManager`, `cCollisionScroll` and `cScenario` only construct,
   though the classes have a destructor; without the option the compiler adds the call of the destructor and a function `_GLOBAL_$D$...`. The module `McPort` has such a function, so the modules were compiled without the option,
   and `sde_system` calls the destructor of its static object: the sound code, which has no `-g` either, was compiled apart.

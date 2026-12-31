@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Which constants and addresses the compiler takes out of a loop, and why.
 
-  loops.py SRC FUNC [--variants FILE] [--flags "-O2"]
+  loops.py SRC FUNC [--variants FILE] [--flags "-O2 -mvu0-use-vf0-vf15"]      (the sound code, sde_..: --flags "-O2")
 
 The pass "loop" runs twice. In each run it goes through the constants of a loop in their order and moves one out when
     T * savings * life >= number of instructions in the loop       (T falls by 3 with each one that is moved)
+T starts at 79 in a loop with a call and at 158 in one without: the number of registers that the compiler may use, 15 of them by -mvu0-use-vf0-vf15 (docs/compiler.md).
+Without that option, as in the sound code, it starts at 64 and 128.
 What the first run leaves behind can be moved by the second, behind the others: so one instruction more or less in the
 loop changes which constants are moved and in which order, and with it their saved registers. An instruction more that is
 gone at the end: a getter, a local of another width (u32 for a u8), an index in place of a pointer.
@@ -60,7 +62,7 @@ def main():
     p.add_argument('src')
     p.add_argument('func', help='mangled name')
     p.add_argument('--variants')
-    p.add_argument('--flags', default='-O2')
+    p.add_argument('--flags', default='-O2 -mvu0-use-vf0-vf15')
     a = p.parse_args()
     with open(a.src, encoding='utf-8') as f:
         source = f.read()

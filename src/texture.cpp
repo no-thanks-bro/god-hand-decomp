@@ -320,53 +320,7 @@ int getTexFileKind(const void *pFile) {
 
 INCLUDE_ASM(loadPack__5cVramP8TEX_PACKPiT2i);
 
-void cVram::loadTim2(TIM2_FILEHEADER *pFile, int *pTbp, int *pCbp, int type) {
-    TIM2_PICTUREHEADER *ph;
-    if (pFile->FormatId == 0) {
-        ph = (TIM2_PICTUREHEADER *)((u8 *)pFile + 0x10);
-    } else {
-        ph = (TIM2_PICTUREHEADER *)((u8 *)pFile + 0x80);
-    }
-    u32 num = pFile->Pictures;
-    int tbp = *pTbp;
-    int cbp = *pCbp;
-    for (u32 i = 0; i < num; i++) {
-        static const int psmtbl[] = { SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8 };
-        int psm = psmtbl[ph->ImageType - 1];
-        ph->GsTex0.PSM = psm;
-        int w = ph->ImageWidth;
-        int h = ph->ImageHeight;
-        u8 *pImage = (u8 *)ph + ph->HeaderSize;
-        sceGsTex0 tex0 = ph->GsTex0;
-        int tbw = Tim2CalcBufWidth(psm, w);
-        tex0.TBP0 = tbp;
-        tex0.TBW = tbw;
-        tex0.TCC = 1;
-        tex0.CPSM = 0;
-        tex0.CSM = 0;
-        tex0.CSA = 0;
-        tex0.CLD = 1;
-        tex0.CBP = cbp;
-        u8 *pClut = (u8 *)ph + ph->HeaderSize + ph->ImageSize;
-        m_Tex0[m_TexNum][Sys.m_FrameNo & 1].m_Data = *(u64 *)&tex0;
-        m_TexNum++;
-        sendImage(pImage, psm, tbp, tbw, w, h, 0, type);
-        m_ImageNum++;
-        if (ph->ImageType == TIM2_IDTEX8) {
-            sendImage(pClut, SCE_GS_PSMCT32, cbp, 1, 16, 16, 0, type);
-        } else if (ph->ClutSize != 0x40) {
-            sendImage(pClut, SCE_GS_PSMCT32, cbp, 1, 16, 16, 0, type);
-        } else {
-            sendImage(pClut, SCE_GS_PSMCT32, cbp, 1, 8, 2, 0, type);
-        }
-        cbp += 4;
-        m_ClutNum++;
-        tbp += ph->ImageSize / 256;
-        ph++;
-    }
-    *pTbp = tbp;
-    *pCbp = cbp;
-}
+INCLUDE_ASM(loadTim2__5cVramP15TIM2_FILEHEADERPiT2i);
 
 void cVram::loadTim2As32(TIM2_FILEHEADER *pFile, int *pTbp, int *pCbp, int type) {
     static const int psmtbl[] = { SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8 };
@@ -407,52 +361,7 @@ void cVram::loadTim2As32(TIM2_FILEHEADER *pFile, int *pTbp, int *pCbp, int type)
     *pCbp = cbp;
 }
 
-void cVram::loadSet(TEX_SET *pSet, int *pTbp, int *pCbp, int type) {
-    u32 *pOfs = pSet->ofs;
-    int num = pSet->num;
-    TIM2_FILEHEADER *pFile = (TIM2_FILEHEADER *)(pOfs[0] + (u32)pSet);
-    u8 *pImage = (u8 *)pFile + num * 0x40;
-    int tbp = *pTbp;
-    int cbp = *pCbp;
-    sendImage32(pImage, SCE_GS_PSMT4, tbp, 2, 128, (pSet->imageSize >> 13) << 7, 0, type);
-    m_ImageNum++;
-    u8 *pClut = pImage + pSet->imageSize;
-    u8 i = 0;
-    u8 rest = num;
-    do {
-        static const int psmtbl[] = { SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8 };
-        pFile = (TIM2_FILEHEADER *)(pOfs[i] + (u32)pSet);
-        TIM2_PICTUREHEADER *ph = (TIM2_PICTUREHEADER *)(pFile + 1);
-        int psm = psmtbl[ph->ImageType - 1];
-        ph->GsTex0.PSM = psm;
-        sceGsTex0 tex0 = ph->GsTex0;
-        int tbw = Tim2CalcBufWidth(psm, ph->ImageWidth);
-        tex0.TBP0 = tbp;
-        tex0.TBW = tbw;
-        tex0.TCC = 1;
-        tex0.CPSM = 0;
-        tex0.CSM = 0;
-        tex0.CSA = 0;
-        tex0.CLD = 1;
-        tex0.CBP = cbp;
-        u8 *pData = pClut;
-        pClut += ph->ClutSize;
-        if (ph->ImageType == TIM2_IDTEX8) {
-            sendImage(pData, SCE_GS_PSMCT32, cbp, 1, 16, 16, 0, type);
-        } else {
-            sendImage(pData, SCE_GS_PSMCT32, cbp, 1, 8, 8, 0, type);
-        }
-        m_ClutNum++;
-        cbp += 4;
-        m_Tex0[m_TexNum][Sys.m_FrameNo & 1].m_Data = *(u64 *)&tex0;
-        m_TexNum++;
-        tbp += ph->ImageSize / 256;
-        i++;
-        rest--;
-    } while (rest != 0);
-    *pTbp = tbp;
-    *pCbp = cbp;
-}
+INCLUDE_ASM(loadSet__5cVramP7TEX_SETPiT2i);
 
 const void *cVram::getPicture(const void *pFile, u8 no) {
     if (getTexFileKind(pFile) == TEX_FILE_SET) {

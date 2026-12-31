@@ -49,7 +49,7 @@ enum {
 
 static cR103 *pRoom;
 inline cR103 *&Room() { return pRoom; }
-inline u32 &Flag5ec() { return Sys.m_Flag5ec; }
+inline bool ckFlag5ec(int no) { return bitCk(&Sys.m_Flag5ec, no); }
 
 static void taskVoice();
 static void taskOpening();
@@ -72,7 +72,7 @@ void R103Move() {
 /* the enemies who wait cannot be hurt */
 static void taskGuard() {
     while (1) {
-        if (!bitGet(&Sys.m_Flag5ec, NO5EC_PAIR_1)) {
+        if (!ckFlag5ec(NO5EC_PAIR_1)) {
             cEmWrap em0(2);
             cEmWrap em1(3);
             em0.setMutekiTimer(20.0f);
@@ -80,7 +80,7 @@ static void taskGuard() {
             em0.setLockOff(true);
             em1.setLockOff(true);
         }
-        if (!(Flag5ec() & (1 << NO5EC_PAIR_2))) {
+        if (!ckFlag5ec(NO5EC_PAIR_2)) {
             cEmWrap em0(6);
             cEmWrap em1(7);
             em0.setMutekiTimer(20.0f);
@@ -88,7 +88,7 @@ static void taskGuard() {
             em0.setLockOff(true);
             em1.setLockOff(true);
         }
-        if (!bitGet(&Sys.m_Flag5ec, NO5EC_PAIR_3)) {
+        if (!ckFlag5ec(NO5EC_PAIR_3)) {
             cEmWrap em0(4);
             cEmWrap em1(5);
             em0.setMutekiTimer(20.0f);
@@ -96,7 +96,7 @@ static void taskGuard() {
             em0.setLockOff(true);
             em1.setLockOff(true);
         }
-        if (bitGet(&Sys.m_Flag5ec, NO5EC_PAIR_4)) {
+        if (ckFlag5ec(NO5EC_PAIR_4)) {
             break;
         }
         cEmWrap em0(0);

@@ -372,7 +372,37 @@ void cR301CannonGame::ExecGameEnd() {
     }
 }
 
-INCLUDE_ASM(ChkMastCannonBallHit__15cR301CannonGame);
+void cR301CannonGame::ChkMastCannonBallHit() {
+    if (!m_pMast) {
+        return;
+    }
+    if (m_MastHitTimer) {
+        m_MastHitTimer--;
+        return;
+    }
+    for (int i = 0; i < BALL_NUM; i++) {
+        if (m_pBall[i] && m_pBall[i]->IsFlag(cR301CannonBall::BIT_REFLECT)) {
+            cVec mastPos = *m_pMast->m_pPos;
+            cVec pos;
+            m_pBall[i]->GetPos(pos);
+            f32 y = pos.y;
+            mastPos.y = 0.0f;
+            pos.y = 0.0f;
+            if (getLengthXZ(mastPos - pos) <= 5.0f) {
+                cVec effPos = mastPos;
+                effPos.y = y;
+                SetEffectPos(eEffDataType_1, eEffId_5, NULL, effPos, 1.0f, -1);
+                Snd.SeCall(SE_BLK_0, 0x5B, effPos, 0, 0);
+                m_MastHitNum++;
+                m_MastHitTimer = 10;
+                m_WaveHitNum++;
+                m_pBall[i]->Delete();
+                m_pBall[i] = NULL;
+                break;
+            }
+        }
+    }
+}
 
 cR301CannonBall *cR301CannonGame::CreateCannonBall(u16 cannon) {
     if (!m_pCannon[CANNON_UP] || !m_pCannon[CANNON_DOWN] || !m_pCannon[CANNON_RIGHT] || !m_pCannon[CANNON_LEFT]) {
@@ -456,36 +486,27 @@ int cR301CannonGame::ChkReflectKeyInput(cR301CannonBall *pBall) {
     return KEY_INPUT_NONE;
 }
 
-INCLUDE_ASM(ChkPlCannonBallHit__15cR301CannonGame);
-
-void cR301CannonGame::ChkCannonBallReflect() {
+void cR301CannonGame::ChkPlCannonBallHit() {
     pl00 *pl = (pl00 *)Getplayer();
     if (!pl) {
         return;
     }
     for (int i = 0; i < BALL_NUM; i++) {
-        if (m_pBall[i] && m_pBall[i]->IsFlag(cR301CannonBall::BIT_KICK) && !m_pBall[i]->IsFlag(cR301CannonBall::BIT_LEG)) {
-            cVec pos;
-            m_pBall[i]->GetPos(pos);
-            if (getLengthXZ(pos - *pl->m_pPos) <= 2.0f) {
-                u8 kicks[] = {1, 2, 3, 0}; /* for each cannon */
-                pl->SetCannonReflect(kicks[m_pBall[i]->m_Cannon]);
-                bitOn(m_pBall[i]->m_Flag, cR301CannonBall::BIT_LEG);
-                break;
-            }
-        }
-    }
-    for (int i = 0; i < BALL_NUM; i++) {
-        if (m_pBall[i] && m_pBall[i]->IsFlag(cR301CannonBall::BIT_LEG) && !m_pBall[i]->IsFlag(cR301CannonBall::BIT_REFLECT)) {
+        if (m_pBall[i] && m_pBall[i]->IsFlag(cR301CannonBall::BIT_MISS)) {
             cVec pos;
             m_pBall[i]->GetPos(pos);
             if (getLengthXZ(pos - *pl->m_pPos) <= 1.5f) {
-                m_pBall[i]->SetReflect();
+                pl->SetCannonDamage();
+                m_pBall[i]->Delete();
+                m_pBall[i] = NULL;
+                bitOn(m_Flag, BIT_PL_DAMAGE);
                 break;
             }
         }
     }
 }
+
+INCLUDE_ASM(ChkCannonBallReflect__15cR301CannonGame);
 
 void cR301CannonGame::SetCannonGameCamera(cVec pos, cVec target) {
     CamManager.setSubScrCamera(0);

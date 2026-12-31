@@ -13950,7 +13950,28 @@ int pl00::checkKickBomb() {
 
 INCLUDE_ASM(kickBomb__4pl00);
 
-INCLUDE_ASM(checkClearFire__4pl00);
+void pl00::checkClearFire() {
+    if (m_pThrowObj) {
+        return;
+    }
+    for (u32 i = 0; i < 2; i++) {
+        cOmbb *pFire = (cOmbb *)g_EmManage.GetOmbb(i);
+        if (!pFire) continue;
+        if (!pFire->isFire()) continue;
+        cVec pos;
+        cMatrix inv;
+        MtxInverse(inv, m_Mtx);
+        pos = inv * pFire->getPartsPos();
+        if (pos.x < -1.0f) continue;
+        if (pos.x > 1.0f) continue;
+        if (pos.z < -0.8f) continue;
+        if (pos.z > 3.0f) continue;
+        if (pos.y < -0.5f) continue;
+        if (pos.y > 0.5f) continue;
+        SetActionClearFire();
+        return;
+    }
+}
 
 const cVec &pl00::getFirePos() {
     cVec pos;

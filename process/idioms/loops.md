@@ -32,7 +32,7 @@ Classes `flow`, `code`, `regs` and `order`, when the difference is in or right i
 
 ## What `loop.c` moves out (`loops.py SRC FUNC`)
 
-A constant or address goes out when `T * savings * life >= instructions in the loop`; T starts at 64 (loop with calls) and falls by 3 with each one moved; two passes. So the game's
+A constant or address goes out when `T * savings * life >= instructions in the loop`; T starts at 79 (loop with calls; 158 without; the sound code `sde_`: 64 and 128) and falls by 3 with each one moved; two passes. So the game's
 asm gives a window for the number of instructions at that time, and instructions that vanish later count. What adds some and leaves no code:
 
 - a value read through an inline getter (+1), a getter inside a getter (`Mgr.getX(no)` -> `getElem(no)->getX()`), narrow return types (`s8`, `s16`: the widening vanishes in combine);
@@ -47,6 +47,8 @@ asm gives a window for the number of instructions at that time, and instructions
   before the text is changed: with it the plain form was right in `espStrip::Trans`, `PullEmitter`, `Cloth::calcForce`.
 - The address of one vector (`addiu a0,sp,0x70; jal; daddu a1,a0`) is made anew at each call in a loop, ours keeps it in a saved register -> every call stands in an inline function with `f32 (&)[4]`,
   used with `.v`: `VecNormalize(side.v)`; a `cVec &` gives no difference (`espStrip::Trans`, 77.5 to 94.2%).
+
+Until 31 December 2026 the files were compiled without `-mvu0-use-vf0-vf15` and T was 64: what older drafts and notes say about counts of loops, missing instructions and refused forms is to be measured again.
 
 Do not leave senseless code (`size++; size--;`, results nobody reads) as the answer: it only shows how many instructions are missing. Look for the getter.
 

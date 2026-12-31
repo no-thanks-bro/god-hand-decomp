@@ -46,7 +46,7 @@
       "tested": true,
       "path": "ee-gcc2.95.3-136",
       "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
-      "cflags": "-O2 -G0 -fno-exceptions -fbyte-bool",
+      "cflags": "-O2 -G0 -fno-exceptions -fbyte-bool -mvu0-use-vf0-vf15",
       "asflags": "-O2 -mabi=eabi -G0",
       "steps": [
         {
@@ -188,15 +188,15 @@
     }
   },
   "units": {
-    "src/sde_system.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_ssq.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_testmenu.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_adx.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_adxt.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_aix.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_afs.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_acx.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_dir.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"},
-    "src/sde_str.cpp": {"add": "-g0 -fstatic-dtors -fno-byte-bool"}
+    "src/sde_system.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_ssq.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_testmenu.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_adx.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_adxt.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_aix.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_afs.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_acx.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_dir.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"},
+    "src/sde_str.cpp": {"cflags": "-O2 -G0 -fno-exceptions", "add": "-g0 -fstatic-dtors"}
   }
 }

@@ -23,7 +23,26 @@ void cDataManager::systemInit(cHeap *pHeap) {
     m_pHeap = pHeap;
 }
 
-INCLUDE_ASM(move__12cDataManager);
+void cDataManager::move() {
+    int i = m_Num;
+    while (i--) {
+        m_pHolder[i].move();
+        if (m_pHolder[i].isLinked(cDataHolder::LINK_PARENT)) {
+            if (m_pHolder[i].m_State == cDataHolder::STATE_UNLOADED) {
+                int id = m_pHolder[i].m_Id;
+                m_pHolder[i].unlink(cDataHolder::LINK_PARENT);
+                int j = m_Num;
+                while (j--) {
+                    if (m_pHolder[j].isUsed() && m_pHolder[j].isLinked(id) && m_pHolder[j].unlink(id)) {
+                        m_pHolder[j].m_RefNum = 0;
+                        m_pHolder[j].release(false);
+                    }
+                }
+            }
+        }
+    }
+}
+
 
 void *cDataManager::loadWait(eObjId id, cHeap &heap, bool use) {
     int no = getNo(id);

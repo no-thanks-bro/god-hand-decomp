@@ -83,7 +83,50 @@ void Cloth::move(f32 time) {
     }
 }
 
-INCLUDE_ASM(calcForce__5Cloth);
+void Cloth::calcForce() {
+    CLOTH_POINT *p;
+    for (int y = 0; y <= m_DivY; y++) {
+        for (int x = 0; x <= m_DivX; x++) {
+            getPoint(x, y).m_Force.set(0.0f, 0.0f, 0.0f);
+        }
+    }
+    for (int y = 0; y <= m_DivY; y++) {
+        for (int x = 0; x <= m_DivX; x++) {
+            CLOTH_POINT &p = getPoint(x, y);
+            if (p.m_IsFix != 1) {
+                p.m_Force.y += Gravity() * p.m_Mass;
+                cVec dir = getPoint(x, y).m_Speed.normalize();
+                CLOTH_POINT &q = getPoint(x, y);
+                cVec drag = dir * q.m_Speed.magnitudeSq() * AirDrag();
+                q.m_Force -= drag;
+            }
+        }
+    }
+    CLOTH_SPRING *spring = m_pSpring;
+    for (int i = 0; i < m_SpringNum; i++, spring++) {
+        cVec diff = spring->m_pPoint[0]->m_Pos - spring->m_pPoint[1]->m_Pos;
+        cVec speed = spring->m_pPoint[0]->m_Speed - spring->m_pPoint[1]->m_Speed;
+        f32 length = diff.magnitude();
+        cVec force = diff / length * -((length - spring->m_Length) * spring->m_Power + speed.dot(diff) / length * spring->m_Damping);
+        cVec back(-force.x, -force.y, -force.z);
+        if (!spring->m_pPoint[0]->m_IsFix) {
+            spring->m_pPoint[0]->m_Force += force;
+        }
+        if (!spring->m_pPoint[1]->m_IsFix) {
+            spring->m_pPoint[1]->m_Force += back;
+        }
+    }
+    for (int y = 0; y <= m_DivY; y++) {
+        for (int x = 0; x <= m_DivX; x++) {
+            p = &getPoint(x, y);
+            if (p->m_IsFix != 1) {
+                if (p->m_Force.magnitudeSq() > ForceMax() * ForceMax()) {
+                    p->m_Force *= ForceMax() / sqrtf(p->m_Force.magnitudeSq());
+                }
+            }
+        }
+    }
+}
 
 void Cloth::hitCapsule(const cVec &pos, f32 radius, f32 height) {
     if (m_PushNum >= PUSH_MAX) {

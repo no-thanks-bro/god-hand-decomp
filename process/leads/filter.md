@@ -17,7 +17,7 @@
   0x400 0x2a1bf8, 0x4000 0x2a39a8; with 0x1000 most of them are off. `m_Flag`: 1 0x2a0c60, 2 0x2a10e8, 4 0x2a1640.
 - 0x2a2ed0 (`CLUT_COLOR_SET_WORK *`, `u32 *pClut`, mode, colour) makes a palette from the points, `sortPoint` first; the places are raised to a power when mode is 1.
 - Parked: see `process/parked/classCFILTER_TAG/`. The pattern for the others: 0x29e2c0, 0x29ce70 in the source.
-- **`-mvu0-use-vf0-vf15`** (`vu0_option.md`, not decided): with it `clearSmall`, `drawCrossBlur` and a new `Fil_clut_set` match; the ready forms are parked.
+- **`-mvu0-use-vf0-vf15`** is set for all C++ files now (`vu0_option.md`): `clearSmall`, `drawCrossBlur` and a new `Fil_clut_set` match.
 - Open: `drawDepthBlur` (99.2%) and `drawDepthBlur2` (97.1%), both with the right number of instructions, only order and registers; `makeClut`, `loadClutAlpha`: the heads of the files in `process/parked/classCFILTER_TAG/`.
 - The palette by the distance (`Fil_clut_set`, 100%): the game calculates a number from the unsigned `alpha` in floats and does not use it. The conversion leaves the branch on `alpha`, the dead rest lengthens the loop: 74 to 76
   instructions in the second pass, without `128.0f` in it (it would be loaded there). `drawDepthBlur` accepts the same formula.

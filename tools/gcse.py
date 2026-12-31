@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Why two values that are kept over a loop lie on each other's place on the stack (-O2 only).
 
-  gcse.py SRC FUNC [--variants FILE] [--flags "-O2"]
+  gcse.py SRC FUNC [--variants FILE] [--flags "-O2 -mvu0-use-vf0-vf15"]
 
 The pass "gcse" gives each expression it keeps (an address, x + 1, a + b) a register, in the order of its hash table;
 those that find no register get their place on the stack in that order. Prints for the function (or for each version of
@@ -73,7 +73,7 @@ def main():
     p.add_argument('src')
     p.add_argument('func', help='mangled name')
     p.add_argument('--variants')
-    p.add_argument('--flags', default='-O2')
+    p.add_argument('--flags', default='-O2 -mvu0-use-vf0-vf15')
     a = p.parse_args()
     with open(a.src, encoding='utf-8') as f:
         source = f.read()
