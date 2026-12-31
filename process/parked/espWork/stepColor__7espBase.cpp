@@ -2,7 +2,11 @@
    Open: the game keeps m_PatNum << 16 ($t0) and makes the s16 from it again (sra) at each use in the first loop, ours has it once: 2 sra too few; $t0 for $v0 at the first lh.
    Found: m_PatCnt is a parameter; the test is on (s16) of an int; m_PatNum is loaded again for getKeyAlpha; * (1.0f / 255.0f), not / 255.0f.
    Excluded: the whole case in one inline function (85.8%), m_PatCnt read in the functions, s16 local or parameter in all places (94.7 to 96.3%).
-   Next: a function between, that returns or takes the s16 once more. */
+   Read in the passes: the game's shift is that of the load itself (lh into a 16 bit register, sll 16 shared, one sra for the test and `%`, one for `float`), so there is
+   no `int num` in it: a second sign extension of the int is a second shift and gcse puts it into both arms of the test in the loop.
+   m_PatNum read at `%`, `*` and `/` in place of the parameter, 288 mixtures: 96.69% at best (test and `%` read the member, the other two the parameter), 510 instructions.
+   Excluded too: const, s16 and reference parameters, a local for `%`.
+   Next: from that 96.69% form, what keeps the number in 16 bits: a member of a struct copied whole, a template with the type of the member. */
 inline ESP_COLOR getKeyColor(espBase *p, f32 cnt, int num) {
         if (p->m_ColorKey.color[0].time == 1.0f) {
             return ESP_COLOR(p->m_ColorKey.color[0].r, p->m_ColorKey.color[0].g, p->m_ColorKey.color[0].b, 1.0f);
