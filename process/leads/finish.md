@@ -1,31 +1,54 @@
-# When everything is done: what has to change before `process/`, `CLAUDE.md`, `STATE.md` and `.claude/` are deleted
+# The end: how `process/`, `CLAUDE.md`, `STATE.md` and `.claude/` go, step by step
 
-Looked at on 31 December 2026: a search of `tools/`, `config/`, `docs/`, `docker/`, `configure.py`, `.gitignore`, `.gitattributes`, `src/`, `include/`.
-**The build and the full check need nothing of the four**: `configure.py`, `verify.sh`, `config/`, `docker/`, `docs/`, `src/` and `include/` do not name them. What does is below. `tools/` is protected: the main session lands it.
-Prove it at the end: a clone without the four, `tools/verify.sh --clean`, then `tools/selftest.py`.
+Tried on 31 December 2026 in a fresh `git clone` without the four, after `README.md` and `docs/building.md`, with containers of its own (`DK_PREFIX`):
+- `tools/extract.py`, `tools/verify.sh --clean`: `VERIFY PASS - files: 82 of 82 identical`, 3 minutes, `git status` clean afterwards. `check_rules.py`, `progress.py`, `try.py`, `card.py` work; `selftest.py`: 876 checks, 0 failed.
+- Not tried, because nothing was to be downloaded: `tools/get_compilers.sh` (the compiler was copied into its place; it said "already there") and `tools/dk.sh --build` (the image that is here was used).
+- **The local git hooks stop the last commit**: they refuse every commit and every push when `tools/check_personal.sh` is missing. Step 2 takes care of it.
 
-## Delete with them (they only serve the work here)
-- `tools/land.sh` (reads `process/coauthor.txt`, 41 lines about lanes), `lane.sh`, `push.sh`, `propagate.py` (works through `lane.sh` and `land.sh`), `quick.py` (only `land.sh` calls it), `joinlines.py` (the same), `retry_parked.py` (reads `process/parked/`).
-  With each its test: `test_propagate.py`, `test_quick.py`, `test_retry_parked.py`, and its groups in `selftest.py`.
-- `check_personal.sh`: decide. It keeps names out of commits; its comment in line 135 speaks about agents.
-- `late_loads.py` and the profile `ee-gcc2.95.3-136-late-loads` of `config/compiler.json`: nothing is compiled with it. `configure.py` (line 30, 161), `cc.py`, `gcse.py`, `loops.py`, `lreg.py`, `members.py`, `check_rules.py`, `selftest.py` name it.
-  Either all of it goes, with the end of the section "loaded again after a store" of `docs/compiler.md`, or it stays as the proof of that section.
+## Steps, in the main folder
 
-## Change
-- `.gitattributes`: the last three lines (`process/leads/*.md`, `process/idioms.md`). `.gitignore`: `/.lanes/`, `.claude/...`, `/CLAUDE.local.md`, `/local/` can go; `scratch/` stays, `docs/building.md` uses it.
-- `card.py` line 186: prints `process/leads/<unit>.md` when there is one, and saved versions from `process/parked/`; its test data (line 465 to 488) and `test_card.py` name both. Take the part out.
-- `members.py` (`PARKED`, line 53), `rename_func.py` (`FOLDERS`, line 285, its description), `test_rename_func.py`: `process` as a folder to rename in. Harmless when it is missing? Not tested; take it out.
-- `selftest.py`: 37 lines with lanes, landing or `process/`; go through its groups after the deletions.
-- `verify.sh` line 12 (comment about the lane), `look.py` (`.lanes` in `LEAVE`), `dk.sh` (line 48: the container of a worktree is called `lane-N`, line 69: `.lanes/`): work without the folder; only the words change.
-- `check_rules.py`: the check of "words of the working process" (`PROCESS`, `TOOLS`) keeps the source clean; its description speaks about agents and lanes. Its rule about functions not in the tables stays.
-- `docs/tools.md`: the lines of `joinlines.py`, `retry_parked.py`; "working copy" may stay.
-- `README.md`, "Building": the sentence that begins "Until a function is written in C++" when the last one is; "How it is made" as the user wants it.
-- When no `INCLUDE_ASM`, `INCLUDE_INLINE`, `INCLUDE_DATA` is left: `include/include_asm.h` and its `#include` lines, the marks in `docs/layout.md`, the words about it in `docs/tools.md`, `docs/building.md` ("The rest is taken from your copy").
-- The local git hooks (`check_personal.sh --install-hooks`) are in `.git`, not in the repository: nothing to do.
+1. No lane has open work (`tools/lane.sh status`), every lane is dropped (`tools/lane.sh drop N`), `main` is pushed.
+2. The check of personal details moves out of the repository, so that it goes on working after `tools/check_personal.sh` is gone. It finds the root as the folder above its own, so `.git/` is right:
 
-## Tools without a caller besides a person
-- `bakeoff.py` (`docs/compiler.md` explains it), `permute.py`, `variants.py`, `lreg.py`, `gcse.py`, `loops.py`, `sisters.py`, `nearest.py`, `check_headers.py`, `rename_func.py`, `members.py`: for matching functions; all in `docs/tools.md`, may stay for the reader or go. `headers.py`, `headertext.py`, `inlines.py`, `newunit.py`: they made the first versions of the files.
-- `docs/tools.md` names no `land.sh`, `lane.sh`, `push.sh`, `propagate.py`, `quick.py`, `check_personal.sh`: right, they go.
+       cp tools/check_personal.sh .git/check_personal.sh
+       sed -i 's#tools/check_personal.sh#.git/check_personal.sh#g' .git/hooks/pre-commit .git/hooks/commit-msg .git/hooks/pre-push
+       printf '/local/\n/CLAUDE.local.md\n/.lanes/\n/.claude/\n' >> .git/info/exclude
+
+   The last line comes before step 3: the patch takes these names out of `.gitignore`, and the private notes would show up as new files.
+3. The patch for the tools, first as a trial. It was made on the state of 31 December; where a tool has changed since, `-3` leaves conflict marks:
+
+       git rm -q tools/{land,lane,push,check_personal}.sh tools/{propagate,quick,joinlines,retry_parked,late_loads,test_propagate,test_quick,test_retry_parked}.py
+       git apply --check process/leads/finish.patch
+       git apply -3 process/leads/finish.patch
+
+4. `git rm -r process CLAUDE.md STATE.md .claude`. A copy of `process/` stays outside of the repository if somebody wants it.
+5. `README.md`: the sentence "Until a function is written in C++ ..." when the last one is; "How it is made" as the user wants it. The user sees it before it is published.
+6. When no `INCLUDE_ASM`, `INCLUDE_INLINE`, `INCLUDE_DATA` is left: `include/include_asm.h` and its `#include` lines, the marks in `docs/layout.md`, the words about it in `docs/tools.md` and `docs/building.md` ("The rest is taken from your copy").
+   `deadstrip.py`, `split.py`, `selftest.py` and `check_headers.py` know the marks too; they may keep them, a build without marks does not need them.
+7. `grep -rniE "\blanes?\b|process/|parked|late_loads|land\.sh|agent" tools docs config docker configure.py README.md .gitignore .gitattributes`: what is left must be the words that `check_rules.py` looks for and its tests in `selftest.py`.
+8. `bash tools/verify.sh --clean`, then `bash tools/dk.sh python3 tools/selftest.py`. Then the same in a fresh clone with the steps of `docs/building.md` alone, this time with `get_compilers.sh` and `dk.sh --build` (downloads: the user's yes).
+9. Commit with plain `git commit` and push with plain `git push origin main`: `land.sh` and `push.sh` are gone, the hooks of step 2 check both.
+   The progress display is not written by `land.sh` any more: `python3 tools/progress_svg.py "<progress line>" "<apart line>"` with the two lines of `verify.sh`.
+
+## The tools
+
+| tools | for a stranger | at the end |
+| --- | --- | --- |
+| `dk.sh`, `look.py`, `tree.py`, `store.py`, `heavy.py`, `cap.py`, `get_compilers.sh`, `extract.py`, `verify.sh`, `configure.py`, `split.py`, `modsplit.py`, `cc.py`, `ps2as.py`, `deadstrip.py`, `modbuild.py`, `mkrel.py`, `link.py`, `check_files.py`, `check_rules.py`, `image.py`, `given.py`, `units.py`, `modunits.py`, `inventory.py`, `demangle.py` | the build and the check | stay |
+| `progress.py`, `progress_svg.py` | the number, and the comparison of every function | stay |
+| `try.py`, `objcmp.py`, `wall.py`, `card.py`, `funcasm.py`, `switches.py`, `refs.py`, `classes.py`, `classflow.py`, `typeinfo.py`, `abi.py`, `cppscan.py`, `similar.py`, `nearest.py` | compare and understand a function | stay |
+| `selftest.py`, `test_*.py` of what stays | whoever changes a tool | stay |
+| `sisters.py`, `variants.py`, `permute.py`, `cppforms.py`, `lreg.py`, `gcse.py`, `loops.py`, `members.py`, `rename_func.py`, `check_headers.py`, `bakeoff.py` | improve or rename a function, compare compilers | stay: described in `docs/tools.md`, `docs/compiler.md` uses `bakeoff.py`. They served the way here; taking them out later is possible, `selftest.py` tests most of them |
+| `newunit.py`, `headers.py`, `headertext.py`, `inlines.py` | first versions of files; needed by nobody when the source is whole | stay as long as they work (`selftest.py`, `check_headers.py` use parts); else the first to go |
+| `land.sh`, `lane.sh`, `push.sh`, `quick.py`, `joinlines.py`, `propagate.py` with their tests | nothing | go: they only bring the work of several lanes together |
+| `retry_parked.py` with its test | nothing, it reads `process/parked/` | goes |
+| `check_personal.sh` | nothing: it guards the names of this PC, and its hooks would only disturb a stranger | goes from the repository, lives on in `.git/` (step 2) |
+| `late_loads.py`, its profile in `config/compiler.json` | nothing is compiled with it, but `configure.py` makes the changed copy in every build, which looks as if it were used | goes; `docs/compiler.md` keeps what was measured and says that the copy is not part of the repository |
+
+`git rm` in step 3 takes the "go" files away, `finish.patch` does what hangs on them: `cc1plus()` moves from `late_loads.py` to `cc.py`; `card.py`, `members.py`, `rename_func.py` and their tests lose the saved versions and `process/`; `selftest.py` its groups `land` and `parked`,
+`join_lines` and `compiler_copy` (the two tests of `check_rules.py` in it stay as `open_words`); words about lanes and landing in `check_rules.py`, `dk.sh`, `heavy.py`, `look.py`, `tree.py`, `verify.sh`; `docs/tools.md`, `docs/compiler.md`, `.gitignore`, `.gitattributes`.
+Tried in the copy: `VERIFY PASS - files: 82 of 82 identical`, `selftest.py`: 773 checks, 0 failed; a commit goes through the moved check of step 2, one with an e-mail address in a file is refused.
+In the patch `dk.sh` calls the container of a worktree `tree-N` in place of `lane-N`: remove the old containers and volumes with `lane.sh drop` first (step 1).
 
 ## Names that are still only an address (`grep -rhoE "\bfunc_[0-9A-F]{8}" src include | sort | uniq -c`)
 - The library: `func_003229D0`, `func_00329298`, `func_00329278`, `func_00329260`, `func_0032DEF8`, `func_0032DF70`, `func_003481D8`, `func_00342870`, `func_00342888`, `func_003261F0`, `func_00326208`, `func_003498E8`, `func_00349960`, `func_003466A8`:
