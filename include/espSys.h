@@ -139,7 +139,7 @@ struct ESP_COLOR
 struct tagEFF_PARAM
 {
     tagEFF_PARAM()
-        : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f, 1.0f), m_SizeRate(1.0f), m_PatNum(0), m_Flag(0), m_PartsNo(-1), field_0x4d(0),
+        : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f, 1.0f), m_SizeRate(1.0f), m_PatNum(0), m_Flag(0), m_PartsNo(-1), m_Delay(0),
           m_TargetPartsNo(0), field_0x4f(0xFF), m_pTarget(0), m_EndFrame(0), field_0x72(0), m_Group(0), m_pControl(0) {
     }
 
@@ -151,7 +151,7 @@ struct tagEFF_PARAM
     int m_PatNum;       /* 0x44 in place of EST_DATA::m_PatNum, 0: that one */
     int m_Flag;         /* 0x48 eFlag */
     s8 m_PartsNo;       /* 0x4C -1: the one of the data, -4: no parent */
-    u8 field_0x4d;      /* 0x4D */
+    u8 m_Delay;         /* 0x4D frames that the emitter begins and ends later. GUESS: the name */
     u8 m_TargetPartsNo; /* 0x4E part of m_pTarget */
     u8 field_0x4f;      /* 0x4F */
     cObj *m_pTarget;    /* 0x50 an object that the effect flies to or reaches to, may be 0 */

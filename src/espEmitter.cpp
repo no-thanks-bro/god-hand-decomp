@@ -664,11 +664,11 @@ void espEmitter::setEndFrame(int frame, int mode) {
 
 void espEmitter::setEst(EST_DATA *pEst) {
     m_pEst = pEst;
-    m_StartFrame = pEst->m_StartFrame + m_Param.field_0x4d;
+    m_StartFrame = pEst->m_StartFrame + m_Param.m_Delay;
     u16 last = pEst->m_LastFrame;
     m_LastFrame = last;
     if (m_LastFrame > 0) {
-        m_LastFrame = last + m_Param.field_0x4d;
+        m_LastFrame = last + m_Param.m_Delay;
     }
 }
 

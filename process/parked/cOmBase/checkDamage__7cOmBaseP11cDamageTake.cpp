@@ -19,7 +19,18 @@
    and this use was taken away late, after the lives were counted, by the combine pass. Proof: `bool b = bitTest(m_DamageFlag, 0); if (!b) return 0; if (b != true) return 0;` gives the `beql` (and one `bnez` too many).
    The same cause fits the other place: a second question about m_HeatMode between its load and `sll` ends the block there, then the doubled damage may use $v0 again.
    Excluded as second question: >0, <0, == 2, switch with 0 / 1 / default (stay in the code or are answered too early), a dead store behind it (removed too early, or its branch stays).
-   Next: a second question that only the combine pass can answer (it knows that `x & 1` has one bit, cse does not), in a form that a person would write. */
+   Next: a second question that only the combine pass can answer (it knows that `x & 1` has one bit, cse does not), in a form that a person would write.
+   31 December 2026, a fresh reader; about 1,200 more texts, the same 93.4% at best. The reading of the `beql` above is not the whole rule. A script listed the 32 places of the game
+   with `beql` / `bnel` on $v0 whose slot sets $v0 and whose fall-through sets $v0 again; about ten were read (`ckAtkActBtnEnable`, `cManager::free`, `SdeIssIsUse`, `movePrizeTreasure` ...): there, apart from
+   branches over one single instruction, the way behind the branch reaches a plain `b` before any other conditional branch, and $v0 is in use at its target. The game also has 396 plain branches of the same shape;
+   they were not checked against this rule, and `cMcSave::slotCheck` seems not to follow it. So this is a well supported reading, not a proof. If it holds:
+   when the slots were filled there was a plain jump between `lw $s0, 0x4C` and `bnez $v1`, to a place where $v0 is in use, and it went away afterwards. That could happen when what lies between
+   the jump and its target is itself taken into a slot: the `$v0 = 0; b end` of this very `return 0`, standing in the middle of the good way.
+   Seen to help: a second `return 0` is not joined with the last one when the last comes out of a variable (`int ret; ... else { ret = 0; } return ret;`), 89 to 91%, then the others are in the wrong place.
+   The `beql` itself comes out (80%) when the good way is the first arm and `return 0` the `else`, all in an inline function whose result is asked; but then the result needs a register of its own and the vectors are copied otherwise.
+   The other place ($v0 / $v1): the doubled damage and `m_HpMax` are given out inside one block; ours takes `m_HpMax` first. Excluded for it: m_Hp or m_HpMax loaded before the doubling, do { } while (0) around each part,
+   five ways to double, the load of m_HpMax not shared between test and store (that repairs only the `lhu`).
+   Next: a form in which the code from the load of m_HeatMode on stands behind a label that the good way jumps to. */
 #include "cOmBase.h"
 #include "cDamageUnit.h"
 #include "cHeatSys.h"
