@@ -1,20 +1,24 @@
 /* The whole room as a draft. Compile it with `tools/try.py process/parked/r501/r501.cpp --all --image r501`.
-   What matches of the room's own functions and does not need the fraction is in src/modules/r501.cpp.
-   All scores: 31 December 2026, with -mvu0-use-vf0-vf15 (until config/compiler.json has it: --add " -mvu0-use-vf0-vf15").
-   In src/modules/r501.cpp since then: the static constructor (`static cVec X = cVec(..)`, not `X(..)`: the zeros are `sw $zero`), StateMove, StateWait, StateNeutral.
-   EmControlTask (500 instructions) matches with that option as it stands here, and only with it: when the option is in config/compiler.json copy it with isNotSame, arrive() and stop() into src (the two vectors are there).
+   Everything that is whole is in src/modules/r501.cpp, EmControlTask since 31 December 2026. Left here: game, EnemyShipTask, BossControlTask, Move, MoveScroll.
+   Scores of 31 December 2026 (2).
+   CannonGame::game 94.5% (1177 instructions, the game 1181). What brought it from 36.4%, keep it:
+   - an inline function of the class must stand in front of the one that calls it, else it is called (checkHit in front of moveShell);
+   - the parts for the mark, the camera and the word are written out in game() itself, not in inline functions: only so the places on the stack are right (an inline function gets its stack as one block);
+   - what the game reads through m_pShip + 0x8C belongs to EnemyShip (isHit, sink), what it reads through m_pShip + 0x20 to Ship (addDamage, WorldPosition);
+   - the way of a shell comes from a function that returns a Flight (makeFlight): then m_Speed is stored through the pointer;
+   - m_pHitWork->m_X and m_Y are written through a reference: DISPLAY_H is loaded behind the store.
+   Left in game():
+   a) hideAll: the game has the three pointers in $a1, $a0, $a1 and &m_Panel in $a3, ours $a0, $v1, $a0 and $a2; hide(no) of the class loses &m_Panel. Tried: mixed forms, hideClear outside. Nothing changed.
+   b) 10.5f of isHit is taken out of the loop here ($f21), the game loads it anew. The loop is a few instructions short (tools/loops.py: savings * life against the number); do c) and d) first. The swap of $f23 and $f24 (2 PI, PI) probably goes with it.
+   c) getHitPos: the last branch of the loop has `lw $v1, 0x1B4($sp)` (the result) behind it, ours the first instruction of the loop. Tried: two breaks, return in place of break, while with a condition, for(;;) with the step in its head.
+   d) the alpha 128 of the word: the game has 0x80 in an int register, set in front of `lw 0x2C($a0)`; a plain 128 gives -0x80. Something that the compiler folds late: min(128.0f, 255.0f) (here now, not a natural form) gives the right number, only behind the branch, where the
+      game has `move $v1, $v0` (m_HitTimer). Next: a function that takes the alpha as a number from 0 to 1 and limits it.
+   EnemyShipTask 98.5% (331 instructions, as the game). Left, all in the constructors:
+   a) EnemyShip::ShipSize is loaded before the first stores of m_Pos, in the game behind m_Pos.x. Every order of the stores of numbers was tried (no change, or worse); m_Scale through a reference 95.2;
+   b) the last store, m_State = STATE_START_WAIT, is `0x20($sp)` in the game, `0x20($s2)` here; written in the task behind the constructor it is 0x20($s2) too.
    BossControlTask (97.40%, 4 places): only the registers $s5 and $s6 of the addresses of g_CollScr and "High_WAL" are exchanged. The compiler sorts them by the number of the string: with 38 or 39 literals in front of
-   "High_WAL" in the file it matches, this draft has 19. So the text is right, and literals of inline functions are missing in front of the constructor (probably texts for debugPrint in CannonGame::game). Compile it again after game(); do not change its text.
-   EnemyShipTask 57.7% (322 instructions, the game 331). Read from the game, none of it compiled yet:
-   - `EnemyShip *p = &ship;` in front of the loop and p-> in it, as in UFOTask (everything goes through $s1; the test of m_IsSunk too);
-   - m_Timer = 30 is written through the pointer of the Ship, so it is the last line of setNextTarget() (StateWait writes it directly behind the call, so it can go in there for both);
-   - WorldPosition(): the test is the other way round (the sum first, `return m_Pos` last: if (state != TO_PLAYER && state != END) return sum;);
-   - the address of m_Ship is kept on the stack over the loop (0x110) for the call of the state and for m_Height: a reference or pointer to it in move();
-   - the search for the parts: the game has the first round in front of the loop (test, load, compare, store in [0], number = 1). The compiler copies the end of a loop there when it has no label and at most 20 instructions; ours begins with a jump.
-     Compare with the loops of the constructor of cR501.
-   game 36.4%: not touched. CannonPanel: a function that names its parts by constants keeps &m_Panel in a register ($a1 + 0x28, as in the game), m_pWork[no] with a parameter gives the offset from `this`: use the first for setDamage there too.
-   checkHit (with both isHit) is inline in it in the game, here it is called.
-   Move and MoveScroll match with fpuFraction and fpuRemainder (process/leads/asm_conv_review.md). fpuRemainder is not allowed: they stay as they are. Not looked at: C++ around fpuFraction in its place.
+   "High_WAL" in the file it matches, the older draft had 19. So the text is right, and literals are missing in front of the constructor. Compile it again after game(); do not change its text.
+   Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed, and C++ around fpuFraction gives 95.3 and 97.0 at best (process/leads/asm_conv_review.md, second review): nothing left to try there.
    Not looked at again: the FAKE in EnemyShip::leave; the place of the inline jump tables in tools/deadstrip.py. */
 #include <new>
 #include <stl_algobase.h>
@@ -91,7 +95,12 @@ inline int minInt(int a, int b) { return a < b ? a : b; }
 
 inline int getBetween(int a, int b, int rate, int max) { return (a * rate + b * (max - rate)) / max; }
 
-inline f32 getBetween(f32 a, f32 b, f32 rate) { return a + (b - a) * rate; }
+inline f32 getBetween(const f32 &a, const f32 &b, const f32 &rate) {
+    return a + (b - a) * rate;
+}
+inline void setCamPos(cCamera &cam, const cVec &pos) { cam.m_Pos = pos; }
+inline void setCamTarget(cCamera &cam, const cVec &pos) { cam.m_Target = pos; }
+
 
 inline cVec getScaleVector(const f32 &scale) { return cVec(scale, scale, scale); }
 class UFO {
@@ -269,13 +278,13 @@ public:
         MtxInitCoord(mtx, WorldPosition() - cVec(0.0f, size.y * 0.5f, 0.0f), cVec(*(const cVec *)V0001), cVec(*(const cVec *)V1110), 0);
         return cCollisionUtils::checkRectboxPoint(mtx, size, pos);
     }
+    void addDamage() { m_Damage++; }
     void damage() {
-        m_Damage++;
         if (m_Damage >= UFO_HIT_NUM) {
             resetMesh();
-            m_State = STATE_FALL;
             m_AnimFrame = -1;
             m_Alpha = 1.0f;
+            m_State = STATE_FALL;
             CoreSave.m_pSave->m_Flag |= 0x10000000;
             Snd.SeCall(SE_BLK_2, 241, -1, -1, 0, 0);
         } else if (m_State == STATE_FLY) {
@@ -347,14 +356,14 @@ public:
             m_Speed = 0.0f;
             m_IsSunk = 0;
             m_IsLeaving = 0;
-            m_Height = 0.0f;
             m_IsTarget = 0;
+            m_Height = 0.0f;
         }
         cVec WorldPosition() const {
-            if (m_State == STATE_TO_PLAYER || m_State == STATE_END) {
-                return m_Pos;
+            if (m_State != STATE_TO_PLAYER && m_State != STATE_END) {
+                return m_Center + m_Pos + cVec(0.0f, m_Height, 0.0f);
             }
-            return m_Center + m_Pos + cVec(0.0f, m_Height, 0.0f);
+            return m_Pos;
         }
         /* where it goes next */
         void setNextTarget() {
@@ -370,6 +379,7 @@ public:
             } else if (CoreSave.getGameLevel() < 2) {
                 m_Speed = frand(0.12f, 0.16f);
             }
+            m_Timer = 30;
         }
         /* beside the ship of the player */
         void setStartPos() {
@@ -386,25 +396,8 @@ public:
             m_Scale = 1.0f;
         }
         bool isLost() const { return m_IsLost; }
-        bool isHit(const cVec &pos) {
-            if (m_Alpha <= 0.2f) {
-                return false;
-            }
-            cMatrix mtx;
-            cVec size;
-            MtxInitCoord(mtx, WorldPosition(), m_Rot, cVec(*(const cVec *)V1110), 0);
-            size = cVec(10.5f, 9.0f, 33.0f) * ShipSize;
-            return cCollisionUtils::checkRectboxPoint(mtx, size, pos);
-        }
         void addDamage() {
-            m_Damage = minInt(max(0, m_Damage + 1), DAMAGE_MAX);
-        }
-        void sink() {
-            m_State = STATE_SINKING;
-            m_IsLost = 1;
-            m_Timer = 120;
-            m_IsTarget = 0;
-            m_Alpha = 1.0f;
+            m_Damage = min(max(0, m_Damage + 1), DAMAGE_MAX);
         }
 
         int m_State;     /* 0x00 eState */
@@ -434,15 +427,14 @@ public:
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
             if ((*p)->field_0x2fd == 0x50) {
-                m_pParts[num++] = *p;
-                if (num == PARTS_NUM) {
+                m_pParts[num] = *p;
+                if (++num == PARTS_NUM) {
                     break;
                 }
             }
         }
         m_Ship.m_Start = *m_pParts[0]->m_pPos;
         m_Ship.setNextTarget();
-        m_Ship.m_Timer = 30;
         m_Ship.m_pUFO = ufo;
         m_Ship.m_State = STATE_START_WAIT;
     }
@@ -460,6 +452,23 @@ public:
             m_pParts[i]->m_Scale.set(m_Ship.m_Scale, m_Ship.m_Scale, m_Ship.m_Scale);
             m_pParts[i]->calcParts();
         }
+    }
+    bool isHit(const cVec &pos) {
+        if (m_Ship.m_Alpha <= 0.2f) {
+            return false;
+        }
+        cMatrix mtx;
+        cVec size;
+        MtxInitCoord(mtx, m_Ship.WorldPosition(), m_Ship.m_Rot, cVec(*(const cVec *)V1110), 0);
+        size = cVec(10.5f, 9.0f, 33.0f) * ShipSize;
+        return cCollisionUtils::checkRectboxPoint(mtx, size, pos);
+    }
+    void sink() {
+        m_Ship.m_State = STATE_SINKING;
+        m_Ship.m_IsLost = 1;
+        m_Ship.m_Timer = 120;
+        m_Ship.m_Alpha = 1.0f;
+        m_Ship.m_IsTarget = 0;
     }
     /* the cannon did not sink it */
     void leave() {
@@ -587,8 +596,8 @@ public:
             m_pWork[0]->hide();
         }
     }
-    void move(const cVec &pos, bool isTarget) {
-        m_TargetScale = limit2((pos.z - 20.0f) / 30.0f + 0.6f, 0.1f, 1.0f) * (isTarget ? 1.0f : 0.0f);
+    void move(const cVec &pos, f32 rate) {
+        m_TargetScale = limit2((pos.z - 20.0f) / 30.0f + 0.6f, 0.1f, 1.0f) * rate;
         Sce()->debugPrint("z:%1.3f", pos.z);
         m_pWork[0]->m_X = pos.x;
         m_pWork[0]->m_Y = pos.y;
@@ -602,9 +611,9 @@ public:
             m_ScaleSpeed = -TargetScaleVector;
         }
         int alpha = (int)(m_AlphaRate * m_Scale * 128.0f);
-        m_pWork[0]->m_Color.c.a = minInt(max(0, alpha), 128);
+        m_pWork[0]->m_Color.c.a = min(max(0, alpha), 128);
         alpha = (int)(m_Scale * 128.0f);
-        m_pWork[1]->m_Color.c.a = m_pWork[2]->m_Color.c.a = minInt(max(0, alpha), 128);
+        m_pWork[1]->m_Color.c.a = m_pWork[2]->m_Color.c.a = min(max(0, alpha), 128);
     }
 
     static const f32 TargetScaleVector;
@@ -723,14 +732,19 @@ public:
     }
     void setDamage(int damage) {
         if (damage < 10) {
-            show(WORK_DAMAGE1);
-            hide(WORK_DAMAGE2);
-            setNumber(WORK_DAMAGE1, damage);
+            m_pWork[WORK_DAMAGE1]->show();
+            m_pWork[WORK_DAMAGE2]->hide();
+            m_pWork[WORK_DAMAGE1]->m_Number = damage;
         } else {
-            hide(WORK_DAMAGE1);
-            show(WORK_DAMAGE2);
-            setNumber(WORK_DAMAGE2, damage);
+            m_pWork[WORK_DAMAGE1]->hide();
+            m_pWork[WORK_DAMAGE2]->show();
+            m_pWork[WORK_DAMAGE2]->m_Number = damage;
         }
+    }
+    void hideAll() {
+        m_pWork[WORK_DAMAGE_BACK]->hide();
+        m_pWork[WORK_DAMAGE_BACK2]->hide();
+        m_pWork[WORK_CLEAR]->hide();
     }
 
     cIDWork *m_pWork[WORK_NUM]; /* 0x00 */
@@ -923,16 +937,6 @@ public:
     /* the way of a shell. GUESS: the name */
     struct Flight {
         Flight(const cVec &pos, const cVec &speed) : m_Pos(pos), m_Speed(speed) {}
-        void move() {
-            m_PosOld = m_Pos;
-            m_Speed.y += -0.02f;
-            m_Pos += m_Speed;
-        }
-        bool isCross(f32 z) const {
-            bool isBehind = m_Pos.z - z >= 0.0f;
-            bool isBehindOld = m_PosOld.z - z >= 0.0f;
-            return isBehind != isBehindOld;
-        }
 
         cVec m_Pos;    /* 0x00 */
         cVec m_Speed;  /* 0x10 */
@@ -966,54 +970,45 @@ public:
             }
         }
     }
+    static Flight makeFlight(const cVec &speed) { return Flight(CannonPosition, speed); }
     cVec getHitPos(const cVec &speed, f32 z) const {
-        Flight flight(CannonPosition, speed);
-        while (!flight.isCross(z) && !(fabsf(flight.m_Pos.z) >= 300.0f)) {
-            flight.move();
+        Flight flight(makeFlight(speed));
+        while (1) {
+            bool isBehind = flight.m_Pos.z - z >= 0.0f;
+            bool isBehindOld = flight.m_PosOld.z - z >= 0.0f;
+            if (isBehind != isBehindOld || fabsf(flight.m_Pos.z) >= 300.0f) {
+                break;
+            }
+            flight.m_PosOld = flight.m_Pos;
+            flight.m_Speed.y += -0.02f;
+            flight.m_Pos += flight.m_Speed;
         }
         return flight.m_Pos;
     }
-    void moveSite() {
-        cVec pos(getHitPos(m_Cannon.getShellSpeed(), m_pShip->m_Ship.WorldPosition().z));
-        pos *= CamWork()->m_ScreenMtx;
-        pos *= 1.0f / pos.w;
-        pos.x = pos.x - 2048.0f + DISPLAY_W / 2;
-        pos.y = pos.y - 2048.0f + DISPLAY_H / 2;
-        m_Site.move(pos, m_pShip->m_Ship.m_IsTarget);
-    }
-    void shakeCamera() {
-        if (m_Cannon.m_ShakeCount) {
-            f32 x = capVu0Sin(getTurnAngle(m_Cannon.m_ShakeCount / 15.0f)) * (m_Cannon.m_ShakeCount / 15.0f) * 0.3f;
-            f32 y = capVu0Sin(getTurnAngle(m_Cannon.m_ShakeCount / 5.0f)) * (m_Cannon.m_ShakeCount / 15.0f) * 0.15f;
-            CamManager.m_SubScrCamera.m_Pos = CameraTranslation + cVec(x, y, 0.0f);
-            CamManager.m_SubScrCamera.m_Target = CameraTarget + cVec(x, y, 0.0f);
-            m_Cannon.m_ShakeCount++;
-            if (m_Cannon.m_ShakeCount >= 15) {
-                m_Cannon.m_ShakeCount = 0;
+    /* the word that jumps up when something was hit */
+    void checkHit(Shell *shell) {
+        if (!shell->m_IsHit) {
+            if (m_pShip->isHit(*shell->m_pObj->m_pPos)) {
+                SetEffectPos(eEffDataType_0, eEffId_12, 0, *shell->m_pObj->m_pPos, 2.0f, -1);
+                Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
+                m_pShip->m_Ship.addDamage();
+                if (m_pShip->m_Ship.m_Damage >= DAMAGE_MAX) {
+                    m_pShip->sink();
+                }
+                shell->m_IsHit = 1;
+                shell->kill();
+                m_HitTimer = 0;
             }
         }
-    }
-    /* the word that jumps up when something was hit */
-    void moveHitMark() {
-        if (m_HitTimer == 0) {
-            m_pHitWork->showFamily();
-            m_pHitWork->m_Color.c.a = 128;
-            m_pHitWork->m_X = DISPLAY_W * 0.5f;
-            m_pHitWork->m_Y = DISPLAY_H * 0.45f;
-            m_HitSpeed = -3.5f;
-            m_HitY = 0.0f;
-            m_HitTimer++;
-        } else if (m_HitTimer > 0) {
-            f32 size = max((30 - m_HitTimer) / 30.0f * 7.0f, 0.0f);
-            m_pHitWork->m_Color.c.a = (int)(getBetween(0.0f, m_pHitWork->m_Color.c.a * 0.0078125f, 0.78f) * 128.0f);
-            m_pHitWork->m_X = DISPLAY_W * 0.5f + capVu0Sin(Adjust_theta(m_HitTimer * 456 * (PI / 180.0f))) * size;
-            m_pHitWork->m_Y = DISPLAY_H * 0.45f + m_HitY + capVu0Cos(Adjust_theta(m_HitTimer * 234 * (PI / 180.0f))) * size;
-            m_HitY += m_HitSpeed;
-            m_HitSpeed = getBetween(0.0f, m_HitSpeed, 0.88f);
-            m_HitTimer++;
-            if (m_HitTimer >= 60) {
-                m_HitTimer = -1;
-                m_pHitWork->hideFamily();
+        if (!shell->m_IsHit) {
+            if (m_pUFO->isHit(*shell->m_pObj->m_pPos)) {
+                SetEffectPos(eEffDataType_0, eEffId_12, 0, *shell->m_pObj->m_pPos, 2.0f, -1);
+                Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
+                m_pUFO->addDamage();
+                m_pUFO->damage();
+                shell->m_IsHit = 1;
+                shell->kill();
+                m_HitTimer = 0;
             }
         }
     }
@@ -1028,31 +1023,6 @@ public:
                 } else {
                     checkHit(shell);
                 }
-            }
-        }
-    }
-    void checkHit(Shell *shell) {
-        if (!shell->m_IsHit) {
-            if (m_pShip->m_Ship.isHit(*shell->m_pObj->m_pPos)) {
-                SetEffectPos(eEffDataType_0, eEffId_12, 0, *shell->m_pObj->m_pPos, 2.0f, -1);
-                Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
-                m_pShip->m_Ship.addDamage();
-                if (m_pShip->m_Ship.m_Damage >= DAMAGE_MAX) {
-                    m_pShip->m_Ship.sink();
-                }
-                shell->m_IsHit = 1;
-                shell->kill();
-                m_HitTimer = 0;
-            }
-        }
-        if (!shell->m_IsHit) {
-            if (m_pUFO->isHit(*shell->m_pObj->m_pPos)) {
-                SetEffectPos(eEffDataType_0, eEffId_12, 0, *shell->m_pObj->m_pPos, 2.0f, -1);
-                Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
-                m_pUFO->damage();
-                shell->m_IsHit = 1;
-                shell->kill();
-                m_HitTimer = 0;
             }
         }
     }
@@ -1115,9 +1085,7 @@ public:
         cam.m_Rot = cam.calcRotation(cam.m_Pos, cam.m_Target);
     }
     void game() {
-        m_Panel.hide(CannonPanel::WORK_DAMAGE_BACK);
-        m_Panel.hide(CannonPanel::WORK_DAMAGE_BACK2);
-        m_Panel.hide(CannonPanel::WORK_CLEAR);
+        m_Panel.hideAll();
         while (!m_pShip->m_Ship.m_IsEnd) {
             if (isInRange(m_Cannon.m_State, 0, STATE_NUM)) {
                 StateFunctions[m_Cannon.m_State](m_Cannon);
@@ -1128,9 +1096,48 @@ public:
             m_pBase->calcParts();
             m_pCannon->calcParts();
             moveShell();
-            moveSite();
-            shakeCamera();
-            moveHitMark();
+            {
+                cVec pos(getHitPos(m_Cannon.getShellSpeed(), m_pShip->m_Ship.WorldPosition().z));
+                pos *= CamWork()->m_ScreenMtx;
+                pos *= 1.0f / pos.w;
+                pos.x = pos.x - 2048.0f + DISPLAY_W / 2;
+                pos.y = pos.y - 2048.0f + DISPLAY_H / 2;
+                m_Site.move(pos, m_pShip->m_Ship.m_IsTarget ? 1.0f : 0.0f);
+            }
+            if (m_Cannon.m_ShakeCount) {
+                f32 x = capVu0Sin(getTurnAngle(m_Cannon.m_ShakeCount / 15.0f)) * (m_Cannon.m_ShakeCount / 15.0f) * 0.3f;
+                f32 y = capVu0Sin(getTurnAngle(m_Cannon.m_ShakeCount / 5.0f)) * (m_Cannon.m_ShakeCount / 15.0f) * 0.15f;
+                setCamPos(CamManager.m_SubScrCamera, CameraTranslation + cVec(x, y, 0.0f));
+                setCamTarget(CamManager.m_SubScrCamera, CameraTarget + cVec(x, y, 0.0f));
+                m_Cannon.m_ShakeCount++;
+                if (m_Cannon.m_ShakeCount >= 15) {
+                    m_Cannon.m_ShakeCount = 0;
+                }
+            }
+            int timer = m_HitTimer;
+            if (timer == 0) {
+                m_pHitWork->showFamily();
+                m_pHitWork->m_Color.c.a = (int)min(128.0f, 255.0f);
+                f32 &x = m_pHitWork->m_X;
+                x = DISPLAY_W * 0.5f;
+                f32 &y = m_pHitWork->m_Y;
+                y = DISPLAY_H * 0.45f;
+                m_HitSpeed = -3.5f;
+                m_HitY = 0.0f;
+                m_HitTimer++;
+            } else if (m_HitTimer > 0) {
+                f32 size = max(0.0f, (30 - m_HitTimer) / 30.0f * 7.0f);
+                m_pHitWork->m_Color.c.a = (int)(getBetween(0.0f, m_pHitWork->m_Color.c.a * 0.0078125f, 0.78f) * 128.0f);
+                m_pHitWork->m_X = DISPLAY_W * 0.5f + capVu0Sin(Adjust_theta(m_HitTimer * 456 * (PI / 180.0f))) * size;
+                m_pHitWork->m_Y = DISPLAY_H * 0.45f + m_HitY + capVu0Cos(Adjust_theta(m_HitTimer * 234 * (PI / 180.0f))) * size;
+                m_HitY += m_HitSpeed;
+                m_HitSpeed = getBetween(0.0f, m_HitSpeed, 0.88f);
+                m_HitTimer++;
+                if (m_HitTimer >= 60) {
+                    m_HitTimer = -1;
+                    m_pHitWork->hideFamily();
+                }
+            }
             m_Panel.setDamage(m_pShip->m_Ship.m_Damage);
             m_pId->move();
             m_pId->trans();
@@ -1518,9 +1525,10 @@ cR501::cR501() {
 void cR501::EnemyShipTask(cR501 *room) {
     EnemyShip ship(room->m_pUFO);
     room->m_pShip = &ship;
+    EnemyShip *p = &ship;
     while (1) {
-        ship.move();
-        if (ship.m_Ship.m_IsSunk) {
+        p->move();
+        if (p->m_Ship.m_IsSunk) {
             break;
         }
         Sce()->sleep(1);

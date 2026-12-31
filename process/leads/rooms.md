@@ -271,6 +271,11 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - A loop `for (..; T[no + i] != 0xFF; ..)` whose first test is `xori; beqz` and whose last one is `bne` with a saved register: an inline comparison with the constant as `const int &` (`isNotSame(T[no + i], 0xFF)`); by value it is `xori` in both places. 1,300 other forms do not give it.
 - A constant of a call that is loaded only behind the branches of the statements before it: these statements stand in another function (`setStartPos(); goToPlayer(20.0f, 0.09f, 1.0f);`), not in one with the constants as parameters.
 - In since 31 December 2026, evening: func_00002C50, `StateMove`, `StateWait`, `StateNeutral`. Left: `EmControlTask` (matches in the draft, waits for the option in config/compiler.json), `BossControlTask`, `EnemyShipTask`, `game`, `Move`, `MoveScroll`; what is known stands at the top of the draft.
+- `EmControlTask` is in. `game` 94.5%, `EnemyShipTask` 98.5% in the draft; what is left and what was tried stands at its top.
+- An inline function in a class that the compiler calls although the game has it in place: it stands behind its caller in the class; put it in front (r501 `checkHit`: 36 to 71%).
+- An inline function gets its stack as one block when it is put in. Slots that are used again right behind each other in a big function: the text stands in the function itself, not in helpers (r501 `game`).
+- The first round of a search loop stands in front of the loop, with the store at index 0: `p[num] = x; if (++num == MAX) break;`, not `p[num++]` (r501 `EnemyShip`: 90.6 to 97.9%).
+- A global number is loaded only behind a store to a member (r501 `game`, `DISPLAY_H`): the member is written through a reference.
 - A member that is loaded again right behind its own store (r501 `StateNeutral`): both arms of the `if` in front of it hold all statements in full, and the compiler joined their ends. Written out there, not in an inline function with parameters (that changes the registers).
 - A test in front of an inline call whose pointer the game loads before the branch (`bnez` with the load behind it, ours `bnel`): the test stands inside the inline function (r501 `UFO::start`).
 - Slots of the stack: a slot that is not used again belongs to a variable that lives to the end; a temporary in the argument list frees its slot at the `;` (r501 `StateMove`).
