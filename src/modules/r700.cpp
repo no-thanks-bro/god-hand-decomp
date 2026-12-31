@@ -1,4 +1,3 @@
-#include "include_asm.h"
 
 #include <new>
 #include <stl_algobase.h>
@@ -155,7 +154,7 @@ inline cR700 *&Room() { return pRoom; }
 static void taskAddEm();
 static void taskPillar();
 static void taskBoss();
-extern "C" void func_00001378(void); /* taskLight: the scene in which the light comes down to the pyramid */
+static void taskLight(); /* the scene in which the light comes down to the pyramid */
 static void setBossScene(int no);
 static void resetBossScene(int no);
 static int addEm(const cVec &pos);
@@ -368,7 +367,7 @@ static void taskPillar() {
                 }
                 Sce()->sleep(45);
                 if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_BOSS_DEAD)) {
-                    Sce()->taskExec(func_00001378, -1);
+                    Sce()->taskExec(taskLight, -1);
                     break;
                 }
                 bitOffTop(&flag, no[i]);
@@ -479,7 +478,125 @@ static void taskBoss() {
     Sce()->exit();
 }
 
-INCLUDE_ASM(func_00001378);
+static void taskLight() {
+    const char *name[] = {"_p00", "_p01", "_p02", "_p03"};
+    cObj *obj[4];
+    int num = sizeof(name) / sizeof(name[0]);
+    u8 step = 0;
+    u8 no = g_RoomSave.getFree(FREE_PILLAR_NO);
+    cVec pos(PillarPos[no]);
+    cVec oldPos;
+    bool isEnd = false;
+    cVec move;
+    cVec way(ZeroVec);
+    Sce()->waitEventStartOk();
+    Sce()->startSoftEvent(SOFT_EVENT_0);
+    Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
+    while (1) {
+        switch (step) {
+        case 0:
+            if (Fade.isEnd()) {
+                cOmBase *pillar = objbaseArray.SearchOM(PillarName[no]);
+                if (pillar) {
+                    ReleaseObj(pillar);
+                }
+                bitOn(Sys.m_Flag5ec, NO5EC_NO_ADD_EM);
+                bitOn(Sys.m_Flag5ec, NO5EC_NO_PILLAR);
+                for (int i = 0; i < num; i++) {
+                    obj[i] = scrArray.SearchScroll(name[i]);
+                }
+                move.set(0.0f, 0.25f, 0.0f);
+                step++;
+            }
+            break;
+        case 1:
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
+            Sce()->setCam("A00");
+            Snd.SeCall(SE_BLK_2, 255, -1, -1, 0, 0);
+            step++;
+            break;
+        case 2:
+            for (int i = 0; i < 4; i++) {
+                if (obj[i]) {
+                    *obj[i]->m_pPos += move;
+                }
+            }
+            way += move;
+            if (Sce()->isCamEnd()) {
+                step++;
+            }
+            break;
+        case 3:
+            Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
+            step++;
+            break;
+        case 4:
+            if (Fade.isEnd()) {
+                for (int i = 0; i < 4; i++) {
+                    if (obj[i]) {
+                        obj[i]->m_pPos->y = 45.0f;
+                    }
+                }
+                move.set(0.0f, 0.0f, 0.5f);
+                way = ZeroVec;
+                step++;
+                Sce()->setCam("A01");
+                Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
+            } else {
+                for (int i = 0; i < 4; i++) {
+                    if (obj[i]) {
+                        *obj[i]->m_pPos += move;
+                    }
+                }
+            }
+            break;
+        case 5:
+            for (int i = 0; i < 4; i++) {
+                if (obj[i]) {
+                    *obj[i]->m_pPos += move;
+                }
+            }
+            way += move;
+            if (way.z >= 70.0f) {
+                way = ZeroVec;
+                step++;
+            }
+            break;
+        case 6:
+            for (int i = 0; i < 4; i++) {
+                if (obj[i]) {
+                    *obj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
+                }
+            }
+            isEnd = true;
+            SetEffect(eEffDataType_1, eEffId_2, 0, 0, -1, (cObj *)0xFFFFFFFF);
+            Sce()->sleep(90);
+            Sce()->endSoftEvent();
+            ((pl00 *)Getplayer())->clearMotionCam(0, 1);
+            KillEffect(eEffDataType_1, eEffId_2, eEspEraseMode_2);
+            SetEffect(eEffDataType_1, eEffId_1, 0, 0, -1, (cObj *)0xFFFFFFFF);
+            displayScrollLayer(LAYER_LIGHT, true);
+            Snd.SeCall(SE_BLK_2, 256, &cVec(-7.0f, 0.5f, 49.35f).x, 0, 0);
+            break;
+        }
+        if (isEnd) {
+            break;
+        }
+        Sce()->sleep(1);
+    }
+    g_SceAt.SetEnable(AT_LIGHT);
+    g_SceAt.SetDisable(AT_MESS);
+    g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LIGHT;
+    oldPos = *Getplayer()->getPos();
+    Getplayer()->setPos(pos);
+    SaveManager()->setCheckPoint(false, 0, 0);
+    Getplayer()->setPos(oldPos);
+    bitOff(Sys.m_Flag5ec, NO5EC_NO_ADD_EM);
+    bitOff(Sys.m_Flag5ec, NO5EC_NO_PILLAR);
+    Sce()->taskExec(taskAddEm, -1);
+    Sce()->taskExec(taskPillar, -1);
+    Sce()->exit();
+}
 
 /* the scenery for the battle at a pillar in place of the whole field */
 static void setBossScene(int no) {

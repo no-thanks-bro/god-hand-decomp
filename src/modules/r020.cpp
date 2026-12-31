@@ -16,7 +16,6 @@
 #include "cTaskManager.h"
 #include "capVu0.h"
 #include "classFADE.h"
-#include "include_asm.h"
 #include "memory.h"
 #include "pad.h"
 #include "types.h"
@@ -144,7 +143,7 @@ public:
     f32 m_MoveX;            /* 0x3C the other lines leave with it */
     f32 m_ModeAng[GAME_NUM]; /* 0x40 */
     int m_Unknown4c;        /* 0x4C */
-    int m_LevelId[LEVEL_NUM][LINE_NUM]; /* 0x50 */
+    int m_LevelId[LEVEL_NUM * LINE_NUM]; /* 0x50 */
     cIDBase m_Id;           /* 0x80 */
     u32 *m_pIdFile;         /* 0xD0 */
     int m_JumpNo;           /* 0xD4 */
@@ -212,20 +211,20 @@ void cR020::Initialize() {
         m_Mode = GAME_NEW;
     }
     m_ModeOld = m_Mode;
-    m_LevelId[LEVEL_EASY][LINE_NORMAL] = 32;
-    m_LevelId[LEVEL_EASY][LINE_LIGHT] = 33;
-    m_LevelId[LEVEL_EASY][LINE_MOVE] = 34;
-    m_LevelId[LEVEL_NORMAL][LINE_NORMAL] = 35;
-    m_LevelId[LEVEL_NORMAL][LINE_LIGHT] = 36;
-    m_LevelId[LEVEL_NORMAL][LINE_MOVE] = 37;
+    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_NORMAL] = 32;
+    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_LIGHT] = 33;
+    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_MOVE] = 34;
+    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_NORMAL] = 35;
+    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_LIGHT] = 36;
+    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_MOVE] = 37;
     if (isHardOpen()) {
-        m_LevelId[LEVEL_HARD][LINE_NORMAL] = 38;
-        m_LevelId[LEVEL_HARD][LINE_LIGHT] = 39;
-        m_LevelId[LEVEL_HARD][LINE_MOVE] = 40;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_NORMAL] = 38;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_LIGHT] = 39;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_MOVE] = 40;
     } else {
-        m_LevelId[LEVEL_HARD][LINE_NORMAL] = 11;
-        m_LevelId[LEVEL_HARD][LINE_LIGHT] = 12;
-        m_LevelId[LEVEL_HARD][LINE_MOVE] = 13;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_NORMAL] = 11;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_LIGHT] = 12;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_MOVE] = 13;
     }
     Snd.BgmEventSet(BGM_REQ_0, 0, 0);
     m_JumpRoom = 0x100;
@@ -706,7 +705,147 @@ void cR020::titleGameSel() {
     }
 }
 
-INCLUDE_ASM(titleLevelSel__5cR020);
+void cR020::titleLevelSel() {
+    int i;
+
+    switch (m_Rno2) {
+    case 0:
+        SetPos_LevelID(m_Level);
+        m_Id.setDispFamily(ID_LEVEL, true);
+        for (i = 0; i < LEVEL_NUM; i++) {
+            if (i == m_Level) {
+                setAng(m_LevelAng[i], 0.0f);
+            } else {
+                setAng(m_LevelAng[i], 0.0f);
+            }
+            setDispId(m_LevelId[i * LINE_NUM + LINE_NORMAL], true);
+            setDispId(m_LevelId[i * LINE_NUM + LINE_LIGHT], true);
+            setDispId(m_LevelId[i * LINE_NUM + LINE_MOVE], false);
+        }
+        m_Timer = 0;
+        setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
+    case 1:
+        m_LevelOld = m_Level;
+        for (i = 0; i < LEVEL_NUM; i++) {
+            if (!isHardOpen() && m_Level == LEVEL_HARD) {
+                m_LevelAng[i] += 1.0f;
+                if (m_LevelAng[i] > 15.0f) {
+                    m_LevelAng[i] = 15.0f;
+                }
+            } else if (m_Level == i) {
+                m_LevelAng[i] += 3.5f;
+                if (m_LevelAng[i] > 160.0f) {
+                    m_LevelAng[i] = 15.0f;
+                }
+            } else {
+                m_LevelAng[i] += 1.0f;
+                if (m_LevelAng[i] > 15.0f) {
+                    m_LevelAng[i] = 15.0f;
+                }
+            }
+        }
+        if (Sys.m_Key.m_Onon & KEY_CURSOR_LEFT) {
+            m_Level--;
+            if (m_Level < 0) {
+                m_Level = LEVEL_NUM - 1;
+            }
+            Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+        } else if (Sys.m_Key.m_Onon & KEY_CURSOR_RIGHT) {
+            m_Level++;
+            if (m_Level >= LEVEL_NUM) {
+                m_Level = 0;
+            }
+            Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+        } else {
+            if (++m_Timer > 3 && (Sys.m_Key.m_Push & KEY_TITLE_DECIDE)) {
+                if (!isHardOpen() && m_Level == LEVEL_HARD) {
+                    Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+                } else {
+                    m_LevelAng[m_Level] = 90.0f;
+                    setRno(m_Rno0, m_Rno1, 5, 0);
+                }
+                break;
+            }
+            if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
+                m_Id.setDispFamily(ID_LEVEL, false);
+                setRno(m_Rno0, TITLE_GAME_SEL, 0, 0);
+                Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+                break;
+            }
+        }
+        if (m_LevelOld != m_Level) {
+            for (i = 0; i < LEVEL_NUM; i++) {
+                setDispId(m_LevelId[i * LINE_NUM + LINE_NORMAL], false);
+                setDispId(m_LevelId[i * LINE_NUM + LINE_LIGHT], false);
+                setDispId(m_LevelId[i * LINE_NUM + LINE_MOVE], true);
+                if (i == m_LevelOld) {
+                    m_Id.getIDWork(m_LevelId[i * LINE_NUM + LINE_MOVE])->m_Color.c.a = 80;
+                    m_Id.getIDWork(m_LevelId[i * LINE_NUM + LINE_MOVE])->m_ScaleX = 1.0f;
+                } else {
+                    m_Id.getIDWork(m_LevelId[i * LINE_NUM + LINE_MOVE])->setAlpha(48);
+                    m_Id.getIDWork(m_LevelId[i * LINE_NUM + LINE_MOVE])->m_ScaleX = 0.72f;
+                }
+            }
+            if (m_Id.getIDWork(m_LevelId[m_Level * LINE_NUM + LINE_NORMAL])->m_X < m_Id.getIDWork(m_LevelId[m_LevelOld * LINE_NUM + LINE_NORMAL])->m_X) {
+                m_MoveX = 40.0f;
+            } else {
+                m_MoveX = -40.0f;
+            }
+            setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
+        }
+        break;
+    case 2:
+        for (i = 0; i < LEVEL_NUM; i++) {
+            if (i != m_LevelOld) {
+                m_Id.getIDWork(m_LevelId[i * LINE_NUM + LINE_MOVE])->m_X += m_MoveX;
+            }
+        }
+        m_Id.getIDWork(m_LevelId[m_LevelOld * LINE_NUM + LINE_MOVE])->m_ScaleX += 0.15f;
+        if (m_Id.getIDWork(m_LevelId[m_LevelOld * LINE_NUM + LINE_MOVE])->m_ScaleX > 1.2f) {
+            SetPos_LevelID(m_Level);
+            for (i = 0; i < LEVEL_NUM; i++) {
+                if (i == m_Level) {
+                    setDispId(m_LevelId[i * LINE_NUM + LINE_NORMAL], false);
+                    setDispId(m_LevelId[i * LINE_NUM + LINE_LIGHT], false);
+                    setDispId(m_LevelId[i * LINE_NUM + LINE_MOVE], true);
+                    setIdScale(m_LevelId[i * LINE_NUM + LINE_MOVE], 1.2f);
+                } else {
+                    setDispId(m_LevelId[i * LINE_NUM + LINE_NORMAL], true);
+                    setDispId(m_LevelId[i * LINE_NUM + LINE_LIGHT], true);
+                    setDispId(m_LevelId[i * LINE_NUM + LINE_MOVE], false);
+                }
+            }
+            setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
+        }
+        break;
+    case 3:
+        m_Id.getIDWork(m_LevelId[m_Level * LINE_NUM + LINE_MOVE])->m_ScaleX -= 0.15f;
+        if (m_Id.getIDWork(m_LevelId[m_Level * LINE_NUM + LINE_MOVE])->m_ScaleX < 1.0f) {
+            setDispId(m_LevelId[m_Level * LINE_NUM + LINE_NORMAL], true);
+            setDispId(m_LevelId[m_Level * LINE_NUM + LINE_LIGHT], true);
+            setDispId(m_LevelId[m_Level * LINE_NUM + LINE_MOVE], false);
+            for (i = 0; i < LEVEL_NUM; i++) {
+                setIdScale(m_LevelId[i * LINE_NUM + LINE_MOVE], 1.0f);
+            }
+            setRno(m_Rno0, m_Rno1, 1, 0);
+        }
+        break;
+    case 5:
+        if (++m_Timer > 5) {
+            setRno(m_Rno0, TITLE_EXIT, 0, 0);
+        }
+        break;
+    }
+    if (isHardOpen()) {
+        setDispId(11, false);
+        setDispId(12, false);
+        setDispId(13, false);
+    } else {
+        setDispId(38, false);
+        setDispId(39, false);
+        setDispId(40, false);
+    }
+}
 
 void cR020::titleExit() {
     switch (m_Rno2) {
@@ -942,11 +1081,11 @@ void cR020::SetPos_LevelID(int no) {
 
     for (int i = 0; i < LEVEL_NUM; i++) {
         setAng(m_LevelAng[i], 15.0f);
-        getWork(m_LevelId[i][LINE_NORMAL])->m_X = x[i][no];
-        getWork(m_LevelId[i][LINE_LIGHT])->m_X = x[i][no];
-        getWork(m_LevelId[i][LINE_MOVE])->m_X = x[i][no];
-        getWork(m_LevelId[i][LINE_NORMAL])->m_ScaleX = scale[i][no];
-        getWork(m_LevelId[i][LINE_LIGHT])->m_ScaleX = scale[i][no];
-        getWork(m_LevelId[i][LINE_MOVE])->m_ScaleX = scale[i][no];
+        getWork(m_LevelId[i * LINE_NUM + LINE_NORMAL])->m_X = x[i][no];
+        getWork(m_LevelId[i * LINE_NUM + LINE_LIGHT])->m_X = x[i][no];
+        getWork(m_LevelId[i * LINE_NUM + LINE_MOVE])->m_X = x[i][no];
+        getWork(m_LevelId[i * LINE_NUM + LINE_NORMAL])->m_ScaleX = scale[i][no];
+        getWork(m_LevelId[i * LINE_NUM + LINE_LIGHT])->m_ScaleX = scale[i][no];
+        getWork(m_LevelId[i * LINE_NUM + LINE_MOVE])->m_ScaleX = scale[i][no];
     }
 }
