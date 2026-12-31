@@ -80,12 +80,22 @@ public:
     void setPickUpButton(f32 distance);
     bool isItem() const;
     virtual void setBreak() {}
+    /* GUESS: the names of both */
+    void setDamageEff(eEffDataType type, eEffId id) {
+        m_DamageEffType = type;
+        m_DamageEffId = id;
+    }
+    void setBreakEff(eEffDataType type, eEffId id) {
+        m_BreakEffType = type;
+        m_BreakEffId = id;
+    }
     virtual bool isClip() const {
         if (Sys.m_StopFlag2 & cSys::STOPFLAG2_OM) {
             return true;
         }
         return cGameObj::isClip() != 0;
     }
+    void setHard() { bitOn(m_OmFlag, OM_FLAG_HARD); } /* GUESS: the name, and which bit it sets */
 
     u32 m_OmStat;                 /* 0x5B0: eOmStat */
     u32 m_DamageFlag;             /* 0x5B4: 0 at the start of each frame, set by setDamageFlag */
@@ -101,12 +111,6 @@ public:
     s16 m_BreakSe;                /* 0x5F6: -1 = none */
     /* size 0x600 */
 };
-
-/* GUESS: the name; the sounds when it breaks and when it is hit, -1 = none */
-inline void initSe(cOmBase *obj, int breakSe, int damageSe) {
-    obj->m_DamageSe = damageSe;
-    obj->m_BreakSe = breakSe;
-}
 
 /* a state of an object, in the table that its Move calls by m_Rno0. GUESS: the name */
 typedef void (cOmBase::*OM_FUNC)();
