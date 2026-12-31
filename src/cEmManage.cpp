@@ -1026,8 +1026,8 @@ int cEmManage::startPair() {
     if (m_pPairEm2->m_Hp <= 0) return 0;
     if (m_pPairEm->m_Rno0 != 0) return 0;
     if (m_pPairEm2->m_Rno0 != 0) return 0;
-    if (m_pPairEm->field_0x3ac & 0x90C) return 0;
-    if (m_pPairEm2->field_0x3ac & 0x90C) return 0;
+    if (m_pPairEm->m_SeqFlag & 0x90C) return 0;
+    if (m_pPairEm2->m_SeqFlag & 0x90C) return 0;
     if (g_EmManage.CkPlCatched()) return 0;
     if (g_HeatSys.m_HeatMode) return 0;
     cVec pos;
@@ -1139,7 +1139,7 @@ int cEmManage::startPair270(cEm00 *pEm) {
         if (pEm2->m_DeadFlagNo <= pEm->m_DeadFlagNo) continue;
         if (pEm2->m_MutekiTime > 0.0f) continue;
         if (pEm2->m_Rno0 != 0) continue;
-        if (pEm2->field_0x3ac & 0x90C) continue;
+        if (pEm2->m_SeqFlag & 0x90C) continue;
         cVec pos;
         cVec pos2;
         cVec from;
@@ -1216,7 +1216,7 @@ int cEmManage::startGroup270(int type) {
         if (pEm->m_Hp <= 0) continue;
         if (pEm->func_0026F308()) return 0;
         if (pEm->m_Rno0 != 0) return 0;
-        if (pEm->field_0x3ac & 0x90C) return 0;
+        if (pEm->m_SeqFlag & 0x90C) return 0;
         if (pEm->m_MutekiTime > 0.0f) return 0;
         if (pEm->func_0026F308()) return 0;
         if (pEm->func_00273EE0() == 0) return 0;
@@ -1372,7 +1372,7 @@ int cEmManage::startRow270() {
         if (pEm->m_Hp <= 0) continue;
         if (pEm->func_0026F308()) return 0;
         if (pEm->m_Rno0 != 0) return 0;
-        if (pEm->field_0x3ac & 0x90C) return 0;
+        if (pEm->m_SeqFlag & 0x90C) return 0;
         if (pEm->m_MutekiTime > 0.0f) return 0;
         if (pEm->func_0026F308()) return 0;
         if (pEm->func_00273EE0() == 0) return 0;

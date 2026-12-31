@@ -405,7 +405,7 @@ void cOm59::R1_strike() {
             m_ReadyTime = 0;
             m_ArmFlag |= ARM_READY;
         }
-        if (field_0x3ac & 1) {
+        if (m_SeqFlag & 1) {
             if (m_pDamageGive) {
                 m_pDamageGive->m_Damage = 40;
                 m_pDamageGive->SetDamageCollFlashActive(m_GiveCollNo, true, 1);

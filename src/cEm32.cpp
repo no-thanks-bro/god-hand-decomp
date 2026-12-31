@@ -92,7 +92,7 @@ void cEm32::Move() {
     checkDamage();
     m_Flag &= ~2;
     (this->*R0_tbl[m_Rno0])();
-    if (field_0x3ac & 0x8000) {
+    if (m_SeqFlag & 0x8000) {
         if (m_pHand0) {
             m_pHand0->m_Flag &= ~MESH::NO_DISP;
         }
@@ -241,7 +241,7 @@ void cEm32::R1_move_flyAway() {
         } else {
             field_0x580.y = 0.1f;
         }
-        field_0x330 = field_0x580 * (m_MotionSpeed * m_WorkTime[0]);
+        m_MotionPosDiff = field_0x580 * (m_MotionSpeed * m_WorkTime[0]);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         break;
@@ -320,7 +320,7 @@ void cEm32::R1_move_flyRound() {
             }
         }
         moveMotion(this);
-        field_0x330 = field_0x580 * m_MotionSpeed;
+        m_MotionPosDiff = field_0x580 * m_MotionSpeed;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         m_WorkTime[1] -= m_MotionSpeed;
@@ -342,7 +342,7 @@ void cEm32::R1_move_flyRound() {
             }
         }
         moveMotion(this);
-        field_0x330 = field_0x580 * m_MotionSpeed;
+        m_MotionPosDiff = field_0x580 * m_MotionSpeed;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (dist < 0.25f) {

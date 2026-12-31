@@ -44,7 +44,7 @@ int cGameObj::Initialize() {
     m_MotionEffNo = -1;
     m_MotionEffErase = 2;
     m_MotionSpeed = 1.0f;
-    field_0x3a8 = 1.0f;
+    m_SeqSpeedOld = 1.0f;
     m_GameObjFlag = 0;
     initHp(this, 0);
     m_MutekiTime = 0.0f;
@@ -315,7 +315,7 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
 }
 
 void KillMotionEffect(cGameObj *obj) {
-    SEQ_DATA_HEADER_1 *seq = obj->field_0x42c;
+    SEQ_DATA_HEADER_1 *seq = obj->m_pSeq;
     if (seq) {
         SEQ_EFFECT *effect = (SEQ_EFFECT *)((u8 *)seq + seq->m_EffectOfs);
         for (u32 i = 0; i < seq->m_EffectNum; i++, effect++) {
@@ -347,7 +347,7 @@ void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEr
     obj->m_MotionEffNo = no;
     obj->m_MotionEffErase = erase;
     if (!parent) {
-        if (obj && (obj->field_0x434 & 2)) {
+        if (obj && (obj->m_MotionMode & cObjBase::MOTION_MIRROR)) {
             param.m_Flag |= 0x80;
             param.field_0x40 = obj->m_Scale.y;
         }
@@ -361,7 +361,7 @@ void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEr
 }
 
 void KillMotionEffectSub(cGameObj *obj) {
-    SEQ_DATA_HEADER_1 *seq = obj->field_0x42c;
+    SEQ_DATA_HEADER_1 *seq = obj->m_pSeq;
     if (seq) {
         SEQ_EFFECT *effect = (SEQ_EFFECT *)((u8 *)seq + seq->m_EffectOfs);
         for (u32 i = 0; i < seq->m_EffectNum; i++, effect++) {

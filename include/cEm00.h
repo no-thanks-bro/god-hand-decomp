@@ -87,7 +87,7 @@ public:
     enum {
         SET_FLAG_DEVIL_EVENT = 0x800000 /* setDevilEventFlag */
     };
-    /* what a motion marks in field_0x3ac. GUESS: the names */
+    /* what a motion marks in m_SeqFlag. GUESS: the names */
     enum {
         SEQ_BLOW1 = 0x1, /* the first of the two blows of setAttack1 and setAttack2 can hit now */
         SEQ_BLOW2 = 0x2, /* the second one */

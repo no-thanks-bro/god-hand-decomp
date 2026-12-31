@@ -3,10 +3,7 @@
 - Two files, probably: the motions (0x157568 to 0x159fc3) and the class Quaternion (0x159fc8 on, its rest is at the head of `Quaternion_2`). The packets `Gp_...` of `Quaternion_2` would then be a third one. Not tested.
 - All 25 functions are written; those that do not match are in `process/parked/Quaternion/`. Done on 31 December: `calcMotion`, `resetMotionPose`, `getTrackKeyFloat`, `getTrackKey16`, `SetRotationMatrix`; also `setMotionInfo`, `getTrackKey8`, `moveMotion`; also `MotionGetParam`; `readMotionCurveKeys`; open: `getMotionCurve` (complete but for one block, `asm_ceil.md`).
 - The functions of the table `MotionTrackFunc` (0x3bd910, seven entries, .data of this file) and all helpers are `static` in the end; they stand without it as long as their users are assembly (table `ours`, not `static`).
-- Members of `cObjBase` that this file explains, their names are free to give (56 users of 0x434, so in one step, when no lane has open work on it):
-  0x310/0x320/0x330 the way of the motion now, before, difference; 0x340/0x350/0x360 the same for its angles (0x340 and 0x350 have a copy by four numbers, 0x360 is a cVec); 0x370/0x380/0x390 for its size;
-  0x424 first sound; 0x428 the motion (MOTION_DATA), 0x42C its sounds and effects; 0x430 frame; 0x434 mode: 1 stays in its frame, 2 mirrored, 4 backwards, 8 no jump back to the start value, 0x10 the way goes into the first part, 0x40 no way in the first frame;
-  0x436 how often it ended; 0x438/0x43C frames of the blend that are left, and all; 0x440 speed; 0x444 step.
+- The motion members of `cObjBase` have their names (31 December): `m_MotionPos`, `m_MotionRot`, `m_MotionScale` with `Old` and `Diff`, `m_pMotionData`, `m_pSeq`, `m_MotionFrame`, `m_MotionMode` (`MOTION_...`), `m_SeqFlag` (was 0x3AC), `m_SeqSpeed`; an older text is brought up with `tools/members.py --rename -f process/notes/cObjBase_names.txt --done`.
 - `swap` in `initMotionCurves`: `int swap = 0; if (a && b) { swap = isFlagClear(flag, bit); } if (swap)` where `a && b && !(flag & bit)` gives 88%.
 - The product of two quaternions and `Conjugate()` give their four results to the constructor, and the class has a copy constructor of its own that copies number by number
   (`Quaternion::Rotate` matches with them): try `R0_wait` of cOl0c, cOl1c, cOl30, cOm57 with that, the inverse too.

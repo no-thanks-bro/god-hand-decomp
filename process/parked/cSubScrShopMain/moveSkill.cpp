@@ -25,7 +25,7 @@ void cSubScrShopMain::moveSkill() {
     m_pWork[WORK_PICTURE]->hide();
     m_pWork[WORK_PICTURE_REEL]->hide();
     m_pListWork[LIST_PL]->show();
-    if (m_pPl->field_0x3ac & 3 & ~m_PlFlagOld) {
+    if (m_pPl->m_SeqFlag & 3 & ~m_PlFlagOld) {
         m_PowerTime[m_PowerNo] = POWER_TIME;
         m_Power[m_PowerNo] = pl_skill_power_tbl[m_SkillNo].m_Power[m_PowerNo];
         m_PowerNo++;
@@ -33,7 +33,7 @@ void cSubScrShopMain::moveSkill() {
             m_PowerNo = 0;
         }
     }
-    m_PlFlagOld = m_pPl->field_0x3ac;
+    m_PlFlagOld = m_pPl->m_SeqFlag;
     for (u32 j = 0; j < POWER_NUM; j++) {
         m_PowerTime[j]--;
         if (m_PowerTime[j] < 0) {
@@ -184,7 +184,7 @@ void cSubScrShopMain::moveSkill() {
         memset(m_PowerTime, 0, sizeof(m_PowerTime));
         m_PowerNo = 0;
         m_PlFlagOld = 0;
-        m_pPl->field_0x3ac = 0;
+        m_pPl->m_SeqFlag = 0;
     }
     setSkillKind(m_Top + m_Line);
 }

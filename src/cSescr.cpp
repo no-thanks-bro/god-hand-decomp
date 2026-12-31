@@ -97,23 +97,23 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
     if (!seq) {
         return;
     }
-    if (!(obj->field_0x434 & 0x20)) {
+    if (!(obj->m_MotionMode & cObjBase::MOTION_NO_SEQ_SPEED)) {
         SEQ_SPD_DATA *pSpd = (SEQ_SPD_DATA *)((u8 *)seq + seq->m_SpdOfs);
-        if (obj->field_0x418 != (void *)pSpd) {
+        if (obj->m_pSeqSpd != (void *)pSpd) {
             for (u32 i = 0; i < 8; i++) {
-                obj->field_0x410[i] = 0;
+                obj->m_SeqEffState[i] = 0;
             }
         } else {
-            obj->field_0x418 = (SEQ_DATA_HEADER_1 *)pSpd;
+            obj->m_pSeqSpd = (SEQ_DATA_HEADER_1 *)pSpd;
         }
         u32 num = seq->m_SpdNum;
         if (num) {
-            obj->field_0x440 = 1.0f;
+            obj->m_SeqSpeed = 1.0f;
             for (; num; num--, pSpd++) {
                 SEQ_SPD_DATA data;
                 data = Motion_seq_readSpdData(pSpd, seq->m_SpdVersion);
-                if (data.m_Start <= obj->field_0x430 && obj->field_0x430 < data.m_End) {
-                    obj->field_0x440 = data.m_Speed;
+                if (data.m_Start <= obj->m_MotionFrame && obj->m_MotionFrame < data.m_End) {
+                    obj->m_SeqSpeed = data.m_Speed;
                 }
             }
         }
@@ -121,18 +121,18 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
     SEQ_SE_DATA *pSe = (SEQ_SE_DATA *)((u8 *)seq + seq->m_SeOfs);
     u32 seNum = seq->m_SeNum;
     if (seNum) {
-        obj->field_0x3a2 = 0;
-        obj->field_0x3a0 = 0;
-        obj->field_0x3a4 = 0;
+        obj->m_SeqSeBlk = 0;
+        obj->m_SeqSeNo = 0;
+        obj->m_SeqSeRandNum = 0;
         for (; seNum; pSe++, seNum--) {
             SEQ_SE_DATA data;
             data = Motion_seq_readSeData(pSe, seq->m_SeVersion);
-            if (data.m_Frame <= obj->field_0x430 && obj->field_0x430 < data.m_Frame + obj->field_0x444 * obj->field_0x3a8 * speed && obj->field_0x41c != obj->field_0x430) {
-                obj->field_0x3a0 = data.m_No;
-                obj->field_0x3a2 = data.m_Blk;
-                obj->field_0x3a4 = data.m_RandNum;
-                u16 no = obj->field_0x3a0 + ((obj->field_0x3a2 & 0x30) << 4);
-                u8 blk = obj->field_0x3a2;
+            if (data.m_Frame <= obj->m_MotionFrame && obj->m_MotionFrame < data.m_Frame + obj->m_MotionStep * obj->m_SeqSpeedOld * speed && obj->m_SeqFrame != obj->m_MotionFrame) {
+                obj->m_SeqSeNo = data.m_No;
+                obj->m_SeqSeBlk = data.m_Blk;
+                obj->m_SeqSeRandNum = data.m_RandNum;
+                u16 no = obj->m_SeqSeNo + ((obj->m_SeqSeBlk & 0x30) << 4);
+                u8 blk = obj->m_SeqSeBlk;
                 if (obj->m_Id == OBJ_ID_PL00) {
                     int costume;
                     switch (no) {
@@ -291,7 +291,7 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                         case OBJ_ID_EM78:
                         case OBJ_ID_EM79:
                             blk = SE_BLK_EM;
-                            no = obj->field_0x424 + 17;
+                            no = obj->m_SeqSeBase + 17;
                             break;
                         }
                         break;
@@ -337,7 +337,7 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                         case OBJ_ID_EM78:
                         case OBJ_ID_EM79:
                             blk = SE_BLK_EM;
-                            no = obj->field_0x424 + 17;
+                            no = obj->m_SeqSeBase + 17;
                             break;
                         }
                         break;
@@ -447,7 +447,7 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                         break;
                     }
                 }
-                if (!(data.m_Flag & SEQ_SE_DATA::FLAG_4) || obj->field_0x436 == 0) {
+                if (!(data.m_Flag & SEQ_SE_DATA::FLAG_4) || obj->m_MotionEndCnt == 0) {
                     cParts *pParts = 0;
                     if (getObjId(obj) >= OBJ_ID_EM && getObjId(obj) < OBJ_ID_OM) {
                         if (((cGameObj *)obj)->field_0x564 == OBJ_ID_EM6A) {
@@ -475,8 +475,8 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                             break;
                         }
                         }
-                        if (obj->field_0x3a4) {
-                            Snd.SeCall((eSeBlk)blk, no + (int)Rnd() % obj->field_0x3a4, *obj, 0, pParts, 0, 0);
+                        if (obj->m_SeqSeRandNum) {
+                            Snd.SeCall((eSeBlk)blk, no + (int)Rnd() % obj->m_SeqSeRandNum, *obj, 0, pParts, 0, 0);
                         } else {
                             Snd.SeCall((eSeBlk)blk, no, *obj, 0, pParts, 0, 0);
                         }
@@ -486,41 +486,41 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
         }
     }
     SEQ_FLAG_DATA *pFlag = (SEQ_FLAG_DATA *)((u8 *)seq + seq->m_FlagOfs);
-    obj->field_0x3ac = 0;
+    obj->m_SeqFlag = 0;
     for (u32 flagNum = seq->m_FlagNum; flagNum; flagNum--, pFlag++) {
         SEQ_FLAG_DATA data;
         data = Motion_seq_readFlagData(pFlag, seq->m_FlagVersion);
         f32 start = data.m_Start;
         f32 end = data.m_End;
-        if ((start <= obj->field_0x430 && obj->field_0x430 <= end) ||
-            (obj->field_0x430 <= end && end + obj->field_0x444 * obj->field_0x3a8 * speed < obj->field_0x430) ||
-            (start <= obj->field_0x430 && obj->field_0x430 < start + obj->field_0x444 * obj->field_0x3a8 * speed)) {
-            obj->field_0x3ac |= data.m_Flag;
+        if ((start <= obj->m_MotionFrame && obj->m_MotionFrame <= end) ||
+            (obj->m_MotionFrame <= end && end + obj->m_MotionStep * obj->m_SeqSpeedOld * speed < obj->m_MotionFrame) ||
+            (start <= obj->m_MotionFrame && obj->m_MotionFrame < start + obj->m_MotionStep * obj->m_SeqSpeedOld * speed)) {
+            obj->m_SeqFlag |= data.m_Flag;
         }
     }
     u32 effNum = 0;
-    if (!(obj->field_0x420 & 1)) {
+    if (!(obj->m_SeqStop & cObjBase::SEQ_STOP_EFFECT)) {
         SEQ_EFFECT *pEffect = (SEQ_EFFECT *)((u8 *)seq + seq->m_EffectOfs);
         u32 num = seq->m_EffectNum;
         for (; num; num--, pEffect++) {
             SEQ_EFFECT data;
             data = Motion_seq_readEffectData(pEffect, seq->m_EffectVersion);
-            if (data.m_Frame <= obj->field_0x430 && obj->field_0x430 < data.m_Frame + obj->field_0x444 * obj->field_0x3a8 * speed) {
-                if (effNum < 8 && !(obj->field_0x410[effNum] & 0x80)) {
+            if (data.m_Frame <= obj->m_MotionFrame && obj->m_MotionFrame < data.m_Frame + obj->m_MotionStep * obj->m_SeqSpeedOld * speed) {
+                if (effNum < 8 && !(obj->m_SeqEffState[effNum] & 0x80)) {
                     obj->m_SeqEff[effNum].m_No = data.m_No;
                     obj->m_SeqEff[effNum].m_Id = data.m_Id;
                     obj->m_SeqEff[effNum].m_PartsNo = data.m_PartsNo;
                     obj->m_SeqEff[effNum].m_DataType = data.m_DataType;
                     obj->m_SeqEff[effNum].m_Flag = data.m_Flag;
-                    obj->field_0x410[effNum] |= 0x80;
+                    obj->m_SeqEffState[effNum] |= 0x80;
                     effNum++;
                 }
             }
         }
-        obj->field_0x3ae = effNum;
+        obj->m_SeqEffNum = effNum;
     }
-    obj->field_0x41c = obj->field_0x430;
-    obj->field_0x3a8 = obj->field_0x440;
+    obj->m_SeqFrame = obj->m_MotionFrame;
+    obj->m_SeqSpeedOld = obj->m_SeqSpeed;
 }
 
 void cSescr::Move() {

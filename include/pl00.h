@@ -26,7 +26,7 @@ public:
         R0_SUB_SCREEN = 5,
         R0_CANNON = 6
     };
-    enum { /* what a motion marks in field_0x3ac. GUESS: the names */
+    enum { /* what a motion marks in m_SeqFlag. GUESS: the names */
         SEQ_ATTACK1 = 0x1, /* the blow of setAttack1 can hit now */
         SEQ_ATTACK2 = 0x2,
         SEQ_ATTACK = SEQ_ATTACK1 | SEQ_ATTACK2,

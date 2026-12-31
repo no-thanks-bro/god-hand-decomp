@@ -216,7 +216,7 @@ public:
     virtual ~dbObj() {}
     virtual int Initialize() {
         m_TransFlag |= 0x8000000;
-        field_0x4a8 |= 0x10000000;
+        m_BaseFlag |= BASE_NO_LIGHT_AREA;
         return 1;
     }
     virtual void Move() {

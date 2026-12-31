@@ -465,13 +465,13 @@ void cEma2::checkDamage() {
                 m_MutekiTime = 8.0f;
             }
             if (hp <= 0) {
-                if (field_0x3ac & 2) {
+                if (m_SeqFlag & 2) {
                     setRno(this, R0_DIE, DIE_SIT, 0, 0);
                 } else {
                     setRno(this, R0_DIE, DIE_MOTION, 0, 0);
                 }
             } else {
-                if ((m_EmaFlag & EMA_SIT) || (field_0x3ac & 2)) {
+                if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & 2)) {
                     setRno(this, R0_DAMAGE, DAMAGE_SIT, 0, 0);
                 } else {
                     setRno(this, R0_DAMAGE, DAMAGE_MOTION, 0, 0);
@@ -534,7 +534,7 @@ void cEma2::R1_move_thank() {
         SetMotion(this, m_pData[12] + (u32)m_pData, m_pData[13] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case THANK_STAND_UP + 1:
-        if (!(field_0x3ac & 2)) {
+        if (!(m_SeqFlag & 2)) {
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
         }
         if (moveMotion(this)) {
@@ -588,7 +588,7 @@ void cEma2::R1_move_thank() {
         }
         calcNullPart();
         Add_nullspeed(this);
-        if ((field_0x3ac & 1) && !m_pItem) {
+        if ((m_SeqFlag & 1) && !m_pItem) {
             m_pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, (eObjId)m_DropItem, 0);
             if (m_pItem) {
                 cVec pos;
@@ -1425,13 +1425,13 @@ void cEma2::setDamage() {
             m_Hp--;
         }
         if (m_Hp <= 0) {
-            if ((m_EmaFlag & EMA_SIT) || (field_0x3ac & 2)) {
+            if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & 2)) {
                 setRno(this, R0_DIE, DIE_SIT, 0, 0);
             } else {
                 setRno(this, R0_DIE, DIE_MOTION, 0, 0);
             }
         } else {
-            if ((m_EmaFlag & EMA_SIT) || (field_0x3ac & 2)) {
+            if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & 2)) {
                 setRno(this, R0_DAMAGE, DAMAGE_SIT, 0, 1);
             } else {
                 setRno(this, R0_DAMAGE, DAMAGE_MOTION, 0, 0);

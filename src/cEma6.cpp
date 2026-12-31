@@ -1190,7 +1190,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         pos.x = -pos.x;
         rot.y = -rot.y;
     }
-    if (field_0x434 & 2) {
+    if (m_MotionMode & MOTION_MIRROR) {
         switch (field_0x564) {
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
@@ -1492,39 +1492,39 @@ void cEma6::dispHands() {
         break;
     }
     if (m_Set.m_Flag & 1) {
-        field_0x3ac |= 0x40;
+        m_SeqFlag |= 0x40;
     }
     if (m_Set.m_Flag & 2) {
-        field_0x3ac |= 0x4000;
+        m_SeqFlag |= 0x4000;
     }
     if (m_Set.m_Flag & 4) {
-        field_0x3ac |= 0x80;
+        m_SeqFlag |= 0x80;
     }
     if (m_Set.m_Flag & 8) {
-        field_0x3ac |= 0x8000;
+        m_SeqFlag |= 0x8000;
     }
     {
         u32 one = 1; /* FAKE: the constant itself gives sltu in place of movz */
-        if (field_0x434 & 2) {
+        if (m_MotionMode & MOTION_MIRROR) {
             no = 0;
-            if (field_0x3ac & 0x80) {
+            if (m_SeqFlag & 0x80) {
                 no = one;
             }
-            if (field_0x3ac & 0x8000) {
+            if (m_SeqFlag & 0x8000) {
                 no = 2;
             }
-            if ((field_0x3ac & 0x80) && (field_0x3ac & 0x8000)) {
+            if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
                 no = 3;
             }
         } else {
             no = 0;
-            if (field_0x3ac & 0x40) {
+            if (m_SeqFlag & 0x40) {
                 no = one;
             }
-            if (field_0x3ac & 0x4000) {
+            if (m_SeqFlag & 0x4000) {
                 no = 2;
             }
-            if ((field_0x3ac & 0x40) && (field_0x3ac & 0x4000)) {
+            if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
                 no = 3;
             }
         }
@@ -1569,26 +1569,26 @@ void cEma6::dispHands() {
     }
     {
         u32 one = 1; /* FAKE: the constant itself gives sltu in place of movz */
-        if (field_0x434 & 2) {
+        if (m_MotionMode & MOTION_MIRROR) {
             no = 0;
-            if (field_0x3ac & 0x40) {
+            if (m_SeqFlag & 0x40) {
                 no = one;
             }
-            if (field_0x3ac & 0x4000) {
+            if (m_SeqFlag & 0x4000) {
                 no = 2;
             }
-            if ((field_0x3ac & 0x40) && (field_0x3ac & 0x4000)) {
+            if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
                 no = 3;
             }
         } else {
             no = 0;
-            if (field_0x3ac & 0x80) {
+            if (m_SeqFlag & 0x80) {
                 no = one;
             }
-            if (field_0x3ac & 0x8000) {
+            if (m_SeqFlag & 0x8000) {
                 no = 2;
             }
-            if ((field_0x3ac & 0x80) && (field_0x3ac & 0x8000)) {
+            if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
                 no = 3;
             }
         }

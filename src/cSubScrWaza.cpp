@@ -304,7 +304,7 @@ void cSubScrWaza::move() {
                 memset(m_PowerTime, 0, sizeof(m_PowerTime));
                 m_PowerNo = 0;
                 m_PlFlagOld = 0;
-                m_pPl->field_0x3ac = 0;
+                m_pPl->m_SeqFlag = 0;
             }
         } else {
             if (g_SkillList.GetData(CoreSave.getCombo(m_Select + 1, 0))
@@ -314,7 +314,7 @@ void cSubScrWaza::move() {
                 memset(m_PowerTime, 0, sizeof(m_PowerTime));
                 m_PowerNo = 0;
                 m_PlFlagOld = 0;
-                m_pPl->field_0x3ac = 0;
+                m_pPl->m_SeqFlag = 0;
             }
         }
         break;
@@ -326,7 +326,7 @@ void cSubScrWaza::move() {
             memset(m_PowerTime, 0, sizeof(m_PowerTime));
             m_PowerNo = 0;
             m_PlFlagOld = 0;
-            m_pPl->field_0x3ac = 0;
+            m_pPl->m_SeqFlag = 0;
         }
         break;
     case STEP_END:
@@ -335,7 +335,7 @@ void cSubScrWaza::move() {
         }
         break;
     }
-    if (m_pPl->field_0x3ac & 3 & ~m_PlFlagOld) {
+    if (m_pPl->m_SeqFlag & 3 & ~m_PlFlagOld) {
         m_PowerTime[m_PowerNo] = POWER_TIME;
         m_Power[m_PowerNo] = pl_skill_power_tbl[m_SkillNo].m_Power[m_PowerNo];
         m_PowerNo++;
@@ -343,7 +343,7 @@ void cSubScrWaza::move() {
             m_PowerNo = 0;
         }
     }
-    m_PlFlagOld = m_pPl->field_0x3ac;
+    m_PlFlagOld = m_pPl->m_SeqFlag;
     for (i = 0; i < POWER_NUM; i++) {
         m_PowerTime[i]--;
         if (m_PowerTime[i] < 0) {

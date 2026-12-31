@@ -19,13 +19,13 @@
 
 cObjBase::cObjBase() {
     m_pClassName = "cObjBase";
-    memset(&field_0x4a8, 0, sizeof(field_0x4a8));
+    memset(&m_BaseFlag, 0, sizeof(m_BaseFlag));
     field_0x4a0 = -1;
     field_0x4b4 = 0;
     field_0x4b0 = 0;
     field_0x4a4 = 0;
     m_pShadowData = 0;
-    field_0x420 = 0;
+    m_SeqStop = 0;
 }
 
 cObjBase::~cObjBase() {
@@ -56,7 +56,7 @@ void cObjBase::R0_scenario() {
 void cObjBase::R1_motion() {
     switch (m_Rno2) {
     case 0:
-        setMotionInfo(this, (u32)field_0x428, (u32)field_0x42c, (u32)field_0x438, field_0x440, field_0x430, field_0x434);
+        setMotionInfo(this, (u32)m_pMotionData, (u32)m_pSeq, (u32)m_MotionBlend, m_SeqSpeed, m_MotionFrame, m_MotionMode);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -72,7 +72,7 @@ void cObjBase::R1_motion() {
 void cObjBase::R1_motionTurn() {
     switch (m_Rno2) {
     case 0:
-        setMotionInfo(this, (u32)field_0x428, (u32)field_0x42c, (u32)field_0x438, field_0x440, field_0x430, field_0x434);
+        setMotionInfo(this, (u32)m_pMotionData, (u32)m_pSeq, (u32)m_MotionBlend, m_SeqSpeed, m_MotionFrame, m_MotionMode);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -92,7 +92,7 @@ void cObjBase::R1_motionTurn() {
 void cObjBase::R1_motionMove() {
     switch (m_Rno2) {
     case 0:
-        setMotionInfo(this, (u32)field_0x428, (u32)field_0x42c, (u32)field_0x438, field_0x440, field_0x430, field_0x434);
+        setMotionInfo(this, (u32)m_pMotionData, (u32)m_pSeq, (u32)m_MotionBlend, m_SeqSpeed, m_MotionFrame, m_MotionMode);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -110,7 +110,7 @@ void cObjBase::R1_motionMove() {
 void cObjBase::R1_motionMoveRot() {
     switch (m_Rno2) {
     case 0:
-        setMotionInfo(this, (u32)field_0x428, (u32)field_0x42c, (u32)field_0x438, field_0x440, field_0x430, field_0x434);
+        setMotionInfo(this, (u32)m_pMotionData, (u32)m_pSeq, (u32)m_MotionBlend, m_SeqSpeed, m_MotionFrame, m_MotionMode);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -130,19 +130,19 @@ void cObjBase::R1_motionMoveRot() {
 void cObjBase::R1_motionFix() {
     switch (m_Rno2) {
     case 0:
-        setMotionInfo(this, (u32)field_0x428, (u32)field_0x42c, (u32)field_0x438, field_0x440, field_0x430, field_0x434);
+        setMotionInfo(this, (u32)m_pMotionData, (u32)m_pSeq, (u32)m_MotionBlend, m_SeqSpeed, m_MotionFrame, m_MotionMode);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
             m_Rno2++;
         }
-        field_0x340.GetEulerXYZ(m_Rot);
-        VecCopy(*m_pPos, field_0x310);
+        m_MotionRot.GetEulerXYZ(m_Rot);
+        VecCopy(*m_pPos, m_MotionPos);
         break;
     case 2:
         moveMotion(this);
-        field_0x340.GetEulerXYZ(m_Rot);
-        VecCopy(*m_pPos, field_0x310);
+        m_MotionRot.GetEulerXYZ(m_Rot);
+        VecCopy(*m_pPos, m_MotionPos);
         break;
     }
 }
@@ -164,7 +164,7 @@ void cObjBase::KageDraw() {
     if (stopCk(9)) {
         return;
     }
-    if (field_0x4a8 < 0 || (m_ModelFlag & MODEL_NO_CLIP_OUT) || m_Color.w <= 0.3f || m_pShadowData == 0 || m_pKageWork == 0) {
+    if (m_BaseFlag < 0 || (m_ModelFlag & MODEL_NO_CLIP_OUT) || m_Color.w <= 0.3f || m_pShadowData == 0 || m_pKageWork == 0) {
         return;
     }
     GP_KAGE_WORK *pWork = &m_pKageWork[Sys.m_FrameNo & 1];
@@ -185,7 +185,7 @@ void cObjBase::KageDraw() {
     cVec dir = KageDir.normalize();
     f32 scale = sqrtf(m_Scale.magnitudeSq());
     f32 length = scale * 1.3f;
-    int isSimple = !(field_0x4a8 & 0x20000000) && (CamWork()->m_Pos - *m_pPos).magnitudeSq() >= 100.0f ? 1 : 0;
+    int isSimple = !(m_BaseFlag & BASE_SHADOW_PARTS) && (CamWork()->m_Pos - *m_pPos).magnitudeSq() >= 100.0f ? 1 : 0;
     if (!isSimple) {
         GP_KAGE_WORK::QUAD *pQuad = pWork->quad;
         for (int i = 0; i < GP_KAGE_WORK::QUAD_NUM; i++, pQuad++) {
@@ -245,12 +245,12 @@ void cObjBase::KageDraw() {
         cVec hit;
         int i = 0;
         GP_KAGE_WORK::QUAD *pQuad = m_pKageWork[Sys.m_FrameNo & 1].quad;
-        if (ChkLine(*m_pPos, *m_pPos + cVec(0.0f, -length, 0.0f), &hit, &field_0x460, 2, 0, 0, 0, 0, 0, 0, 0, true)) {
-            field_0x470 = hit.y;
+        if (ChkLine(*m_pPos, *m_pPos + cVec(0.0f, -length, 0.0f), &hit, &m_KageNormal, 2, 0, 0, 0, 0, 0, 0, 0, true)) {
+            m_KageY = hit.y;
             f32 rate = limit2(1.0f - (hit.y - m_pPos->y) / length, 0.0f, 1.0f);
             f32 a = rate * 128.0f * World_light_work.m_ShadowColor.x * m_Color.w;
             a = limit2(a, 0.0f, 128.0f);
-            rot.SetVectorRotation(cVec(*(const cVec *)V0101), field_0x460);
+            rot.SetVectorRotation(cVec(*(const cVec *)V0101), m_KageNormal);
             setKageQuad(pQuad, hit, rot, (u8)a, scale * 0.55f);
             pQuad++;
             i++;
@@ -266,9 +266,9 @@ void cObjBase::KageDraw() {
 void cObjBase::addNullSpeed(f32 rate) {
     if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
         cVec speed;
-        speed.x = field_0x330.x * m_Scale.x * rate;
-        speed.y = field_0x330.y * m_Scale.y * rate;
-        speed.z = field_0x330.z * m_Scale.z * rate;
+        speed.x = m_MotionPosDiff.x * m_Scale.x * rate;
+        speed.y = m_MotionPosDiff.y * m_Scale.y * rate;
+        speed.z = m_MotionPosDiff.z * m_Scale.z * rate;
         VecRotVec(speed, speed, m_Rot, 0);
         m_pPos->x += speed.x;
         m_pPos->y += speed.y;
@@ -278,9 +278,9 @@ void cObjBase::addNullSpeed(f32 rate) {
 
 void cObjBase::addNullSpeed_Rotation(f32 rate) {
     if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
-        m_Rot.x += field_0x360.x * rate;
-        m_Rot.y += field_0x360.y * rate;
-        m_Rot.z += field_0x360.z * rate;
+        m_Rot.x += m_MotionRotDiff.x * rate;
+        m_Rot.y += m_MotionRotDiff.y * rate;
+        m_Rot.z += m_MotionRotDiff.z * rate;
         Adjust_theta_vec(m_Rot);
     }
 }
@@ -288,9 +288,9 @@ void cObjBase::addNullSpeed_Rotation(f32 rate) {
 void cObjBase::addNullSpeedDir(f32 angY, f32 rate) {
     if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
         cVec speed;
-        speed.x = field_0x330.x * m_Scale.x * rate;
-        speed.y = field_0x330.y * m_Scale.y * rate;
-        speed.z = field_0x330.z * m_Scale.z * rate;
+        speed.x = m_MotionPosDiff.x * m_Scale.x * rate;
+        speed.y = m_MotionPosDiff.y * m_Scale.y * rate;
+        speed.z = m_MotionPosDiff.z * m_Scale.z * rate;
         VecRotVec(speed, speed, cVec(0.0f, angY, 0.0f), 4);
         m_pPos->x += speed.x;
         m_pPos->y += speed.y;
@@ -301,8 +301,8 @@ void cObjBase::addNullSpeedDir(f32 angY, f32 rate) {
 void cObjBase::SetSeqEffect() {
     tagEFF_PARAM param;
     param.field_0x40 = m_Scale.y;
-    for (u32 i = 0; i < field_0x3ae; i++) {
-        if ((m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_4) && field_0x436) {
+    for (u32 i = 0; i < m_SeqEffNum; i++) {
+        if ((m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_4) && m_MotionEndCnt) {
             continue;
         }
         eEffDataType type = (eEffDataType)m_SeqEff[i].m_DataType;
@@ -316,7 +316,7 @@ void cObjBase::SetSeqEffect() {
             if (parts == 0xFF) {
                 if (m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_POS) {
                     SetEffectPos(type, id, 0, *m_pPos, 1.0f, -1);
-                } else if (field_0x434 & 2) {
+                } else if (m_MotionMode & MOTION_MIRROR) {
                     param.m_Flag |= tagEFF_PARAM::FLAG_LINKED_PARTS;
                     SetEffect(type, id, pParent, &param, no, pParent);
                 } else {

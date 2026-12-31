@@ -276,7 +276,7 @@ void cEm63::R1_move_01() {
         }
         break;
     }
-    if (field_0x3ac & 1) {
+    if (m_SeqFlag & 1) {
         if (m_Rno3) {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_WorkTime[0] <= 0.0f) {
@@ -498,7 +498,7 @@ void cEm63::R1_move_08() {
         }
         break;
     }
-    if (field_0x3ac & 3) {
+    if (m_SeqFlag & 3) {
         if (m_SeTimer) {
             cParts *pParts = getParts(6);
             if (pParts) {
@@ -512,11 +512,11 @@ void cEm63::R1_move_08() {
         }
         if (pEm) {
             cPlBase *pPl = Getplayer();
-            if (field_0x3ac & 1) {
+            if (m_SeqFlag & 1) {
                 pEm->decHp(10, pPl, 0, 0);
                 g_HeatSys.AddHeatGage(0.5f, 0);
             }
-            if (field_0x3ac & 2) {
+            if (m_SeqFlag & 2) {
                 pEm->decHp(30, pPl, 0, 0);
                 g_HeatSys.AddHeatGage(0.5f, 0);
             }

@@ -58,10 +58,10 @@ int cOmBase::Initialize() {
     bitOn(m_OmFlag, 6);
     m_TransFlag |= TRANS_FADE_FAR;
     m_TransFlag |= TRANS_LIGHT;
-    field_0x4a8 |= 0x10000000;
+    m_BaseFlag |= BASE_NO_LIGHT_AREA;
     m_MotionEffNo = -1;
     m_MotionEffErase = 2;
-    field_0x3a8 = 1.0f;
+    m_SeqSpeedOld = 1.0f;
     if (m_Id == 0x359) {
         Cockpit->m_MiddleBoss.setObj(this);
     }

@@ -56,7 +56,7 @@ int cEmBase::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_TransFlag |= TRANS_LIGHT;
     m_MotionEffNo = -1;
     m_MotionEffErase = 2;
-    field_0x3a8 = 1.0f;
+    m_SeqSpeedOld = 1.0f;
     return 1;
 }
 

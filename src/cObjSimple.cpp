@@ -224,11 +224,11 @@ int cObjSimple::Initialize() {
         break;
     case SHADOW_PL:
         KageInit(m_Kage, PlShadowList);
-        field_0x4a8 |= 0x40000000;
+        m_BaseFlag |= BASE_SHADOW_PL;
         break;
     case SHADOW_HUMAN2:
         KageInit(m_Kage, HUMAN_SHADOWLIST);
-        field_0x4a8 |= 0x20000000;
+        m_BaseFlag |= BASE_SHADOW_PARTS;
         break;
     case SHADOW_EM64:
         KageInit(m_Kage, Em64ShadowList);

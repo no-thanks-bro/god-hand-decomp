@@ -54,7 +54,7 @@ void cOmbb::R0_move() {
     case MOVE_INIT:
         SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         moveMotion(this);
-        field_0x434 |= 8;
+        m_MotionMode |= MOTION_NO_LOOP;
         m_Rno2++;
         break;
     case MOVE_STAY:
@@ -62,7 +62,7 @@ void cOmbb::R0_move() {
     case MOVE_FIRE_INIT:
         m_Rno2++;
     case MOVE_FIRE:
-        field_0x434 |= 8;
+        m_MotionMode |= MOTION_NO_LOOP;
         if (moveMotion(this)) {
             m_IsBomb = true;
         }

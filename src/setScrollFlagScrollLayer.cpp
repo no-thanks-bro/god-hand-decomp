@@ -159,7 +159,7 @@ f32 Diff_theta(f32 ang1, f32 ang2) {
 }
 
 void Add_nullspeed(cObjBase *obj) {
-    sceVu0ApplyMatrix(*obj->m_pPos, obj->m_Mtx, obj->field_0x330);
+    sceVu0ApplyMatrix(*obj->m_pPos, obj->m_Mtx, obj->m_MotionPosDiff);
 }
 
 void Add_nullspeedDir(cObjBase *obj, f32 angY) {
@@ -169,7 +169,7 @@ void Add_nullspeedDir(cObjBase *obj, f32 angY) {
     rot.x = 0.0f;
     rot.z = 0.0f;
     MtxInitCoord(mtx, *obj->m_pPos, rot, obj->m_Scale, obj->m_RotOrder);
-    sceVu0ApplyMatrix(*obj->m_pPos, mtx, obj->field_0x330);
+    sceVu0ApplyMatrix(*obj->m_pPos, mtx, obj->m_MotionPosDiff);
 }
 
 bool hitCkCylinder(const cVec *from, const cVec *to, const cVec *pos, f32 radius, f32 posRadius, f32 *pDist, cVec *pHit) {

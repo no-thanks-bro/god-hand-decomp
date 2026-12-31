@@ -631,7 +631,7 @@ void cWorldLight::Move() {
             if (isIdInRange((*p)->m_Id, OBJ_ID_EF, OBJ_ID_EL)) {
                 continue;
             }
-            if ((*p)->field_0x4a8 & 0x10000000) {
+            if ((*p)->m_BaseFlag & cObjBase::BASE_NO_LIGHT_AREA) {
                 continue;
             }
             for (i = m_pObjArea->m_Num - 1; i >= 0; i--) {

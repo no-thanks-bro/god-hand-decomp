@@ -1,4 +1,4 @@
-/* 98.6%, 829 of 830 instructions. Draws the meshes of the hands: which one of four the motion marks (field_0x3ac), and what lies in them.
+/* 98.6%, 829 of 830 instructions. Draws the meshes of the hands: which one of four the motion marks (m_SeqFlag), and what lies in them.
    Left: in the right hand the 1 of getting no is in $a2 and movz stands in both arms of field_0x17c3; here it is $a3 and one shared movz.
    The left hand has exactly the form that ours gives. Excluded: 6 forms of the first step of no, no set in front of the if, the result of isRightHandFree() used as no,
    permute.py (6 minutes), 48 more (`no = 1` first, `? :`, else arms, inline marks, per arm). In the game the 1 dies at `no = 1` of the right hand (its register holds the mask 0x8080 behind it). Next: isRightHandFree() with another form of its three tests; name: dispHands. 
@@ -307,24 +307,24 @@ void cEm00::func_00268DC8() {
     if (isRightHandFree(this)) {
         if (field_0x17c3) {
             no = 0;
-            if (field_0x3ac & 0x80) {
+            if (m_SeqFlag & 0x80) {
                 no = 1;
             }
-            if (field_0x3ac & 0x8000) {
+            if (m_SeqFlag & 0x8000) {
                 no = 2;
             }
-            if ((field_0x3ac & 0x80) && (field_0x3ac & 0x8000)) {
+            if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
                 no = 3;
             }
         } else {
             no = 0;
-            if (field_0x3ac & 0x40) {
+            if (m_SeqFlag & 0x40) {
                 no = 1;
             }
-            if (field_0x3ac & 0x4000) {
+            if (m_SeqFlag & 0x4000) {
                 no = 2;
             }
-            if ((field_0x3ac & 0x40) && (field_0x3ac & 0x4000)) {
+            if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
                 no = 3;
             }
         }
@@ -370,24 +370,24 @@ void cEm00::func_00268DC8() {
     if (isLeftHandFree(this)) {
         if (field_0x17c3) {
             no = 0;
-            if (field_0x3ac & 0x40) {
+            if (m_SeqFlag & 0x40) {
                 no = 1;
             }
-            if (field_0x3ac & 0x4000) {
+            if (m_SeqFlag & 0x4000) {
                 no = 2;
             }
-            if ((field_0x3ac & 0x40) && (field_0x3ac & 0x4000)) {
+            if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
                 no = 3;
             }
         } else {
             no = 0;
-            if (field_0x3ac & 0x80) {
+            if (m_SeqFlag & 0x80) {
                 no = 1;
             }
-            if (field_0x3ac & 0x8000) {
+            if (m_SeqFlag & 0x8000) {
                 no = 2;
             }
-            if ((field_0x3ac & 0x80) && (field_0x3ac & 0x8000)) {
+            if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
                 no = 3;
             }
         }

@@ -7,7 +7,7 @@
 int cObjTestSet::Initialize() {
     field_0x4d4 = 0;
     m_TransFlag |= TRANS_LIGHT;
-    field_0x4a8 |= 0x10000000;
+    m_BaseFlag |= BASE_NO_LIGHT_AREA;
     return 1;
 }
 

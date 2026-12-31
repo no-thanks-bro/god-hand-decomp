@@ -34,7 +34,7 @@ struct SEQ_SPD_DATA {
 
 struct SEQ_SE_DATA {
     enum {
-        FLAG_4 = 0x1 /* only while cObjBase::field_0x436 is 0 */
+        FLAG_4 = 0x1 /* only while cObjBase::m_MotionEndCnt is 0 */
     };
 
     u16 m_Frame;      /* 0x0 */
@@ -49,7 +49,7 @@ struct SEQ_SE_DATA {
 struct SEQ_FLAG_DATA {
     u16 m_Start;   /* 0x0 */
     u16 m_End;     /* 0x2 */
-    u16 m_Flag;    /* 0x4: for cObjBase::field_0x3ac */
+    u16 m_Flag;    /* 0x4: for cObjBase::m_SeqFlag */
     u16 field_0x6; /* 0x6 */
 };
 

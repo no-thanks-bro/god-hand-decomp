@@ -296,7 +296,7 @@ void cEm6b::R1_move_05() {
         }
         break;
     }
-    if (field_0x3ac & 1) {
+    if (m_SeqFlag & 1) {
         if (m_WorkI[0]) {
             m_WorkI[0] = 0;
             shoot(0, 0);

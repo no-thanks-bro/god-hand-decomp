@@ -14,7 +14,7 @@ public:
         SHADOW_NONE,
         SHADOW_HUMAN,
         SHADOW_PL,
-        SHADOW_HUMAN2, /* the same parts with another bit in field_0x4a8 */
+        SHADOW_HUMAN2, /* the same parts with another bit in m_BaseFlag */
         SHADOW_EM64
     };
 

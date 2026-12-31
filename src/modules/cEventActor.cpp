@@ -1420,20 +1420,20 @@ void cEventActorWork::movePlayMotion() {
         pParts->m_RotAdd.y = 0.0f;
         pParts->m_RotAdd.z = 0.0f;
     }
-    if (pObj->field_0x428 != m_pMotion) {
+    if (pObj->m_pMotionData != m_pMotion) {
         setMotionInfo(pObj, (u32)m_pMotion, 0, 0, 1.0f, m_MotionFrame, 0);
     } else {
-        pObj->field_0x430 = m_MotionFrame;
+        pObj->m_MotionFrame = m_MotionFrame;
     }
     moveMotion(pObj);
-    *pObj->m_pPos = pObj->field_0x310;
-    pObj->m_Rot = (const f32 *)&pObj->field_0x340;
-    pObj->m_Scale = pObj->field_0x370;
-    pObj->field_0x320 = pObj->field_0x310;
+    *pObj->m_pPos = pObj->m_MotionPos;
+    pObj->m_Rot = (const f32 *)&pObj->m_MotionRot;
+    pObj->m_Scale = pObj->m_MotionScale;
+    pObj->m_MotionPosOld = pObj->m_MotionPos;
     pObj->m_Color.w = 1.0f;
-    pObj->field_0x330.x = 0.0f;
-    pObj->field_0x330.y = 0.0f;
-    pObj->field_0x330.z = 0.0f;
+    pObj->m_MotionPosDiff.x = 0.0f;
+    pObj->m_MotionPosDiff.y = 0.0f;
+    pObj->m_MotionPosDiff.z = 0.0f;
     if (pObj->m_pMesh) {
         ctrlChildObj(true, isFirst);
     }
