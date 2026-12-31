@@ -158,7 +158,108 @@ void func_0030E558();
 void execFilter();
 void func_0031C348();
 
-INCLUDE_ASM(main);
+int main() {
+    cSys *pSys;
+
+    func_0030E538();
+    func_0030E540();
+    func_0030E548();
+    func_0030E550();
+    func_0030E558();
+    systemInit();
+    *GS_CSR |= 8;
+    *T1_MODE = 0x8B;
+    taskInit();
+restart:
+    gameInit();
+    pSys = &Sys;
+    pSys->m_Field = sceGsSyncV(0);
+    while (1) {
+        memset(Sys.m_Flag58c, 0, sizeof(Sys.m_Flag58c));
+        SyncTime -= *T1_COUNT;
+        DispPacketReady = 0;
+        while (sceGsSyncPath(1, 0) != 0) {
+        }
+        if (!Sys.isType578()) {
+            DispPacketReady = 1;
+            if (bitCk(Sys.m_Flag5e4, 29)) {
+                while (VSyncCount < pSys->m_EventFrame) {
+                    Movie.ExecServer();
+                }
+            } else {
+                pSys->m_EventFrame = pSys->m_FrameRate;
+                while (VSyncCount < pSys->m_FrameRate) {
+                    Movie.ExecServer();
+                }
+            }
+            if (DispPacketReady) {
+                sceGsSyncV(0);
+            }
+        } else {
+            DispPacketReady = 1;
+            if (bitCk(Sys.m_Flag5e4, 29)) {
+                while (TimerCount < pSys->m_EventFrame) {
+                    Movie.ExecServer();
+                }
+            } else {
+                pSys->m_EventFrame = pSys->m_FrameRate;
+                while (TimerCount < pSys->m_FrameRate) {
+                    Movie.ExecServer();
+                }
+            }
+            if (DispPacketReady && sceDmaSync(SCE_DMA_GIF, 1, 0) == 0 && VSyncCount >= 0) {
+                sceDmaSend(SCE_DMA_GIF, DispPacket);
+                DispPacketReady = 0;
+            }
+        }
+        pSys->m_FrameStep = 1.0f;
+        pSys->m_Unknown560 = 4;
+        pSys->m_FramesPerSec = 30;
+        pSys->m_Unknown564 = 0;
+        if (pSys->m_FrameRate == 1) {
+            pSys->m_FrameStep = 0.5f;
+            pSys->m_FramesPerSec = 60;
+            pSys->m_Unknown560 = 2;
+            pSys->m_Unknown564 = 1;
+        }
+        Movie.Move();
+        VSyncCount = 0;
+        TimerCount = 0;
+        swapDisplay();
+        func_0030AC38();
+        OtManager.send();
+        pSys->m_FrameNo++;
+        Gp_reset();
+        func_00306D10();
+        OtManager.reset();
+        checkSoftReset();
+        if (bitCk(&Sys.m_Flag584, 15) && !bitCk(&Sys.m_Flag584, 14)) {
+            softReset();
+            goto restart; /* FAKE: the jump out of two loops; the outer one written as a loop gives other code */
+        }
+        cVram_work.beginFrame();
+        PadVib.moveCk();
+        g_ps2.update();
+        if (Sys.isType578() && !bitCkTop(Sys.m_StopFlag, 16)) {
+            drawScaledPicture();
+        }
+        Font->move();
+        irand();
+        Sys.m_Rand = fRand1_1();
+        GlobalTask.move();
+        Fade.move();
+        Dvd.Move();
+        Snd.MoveDriver();
+        if (pSys->m_FrameRate >= 2) {
+            Movie.ExecServer();
+        }
+        execFilter();
+        if (func_002F1A90()) {
+            func_002F1758();
+        }
+    }
+    return 0;
+}
 
 void checkSoftReset() {
     if (bitCk(Sys.m_Flag58c, 148) && !bitCk(&Sys.m_Flag584, 15)) {
@@ -742,7 +843,67 @@ void BootMovieTask() {
     GlobalTask.m_pTask->exit();
 }
 
-INCLUDE_ASM(drawScaledPicture__Fv);
+void drawScaledPicture() {
+    u64 *pPacket = (u64 *)Gp_alloc(0xA10);
+    if (pPacket == NULL) {
+        return;
+    }
+    u64 *p = pPacket;
+    int centerX = 0x800;
+
+    *p++ = DMA_TAG_CNT | 0xA0;
+    *p++ = (u64)(VIF1_DIRECT | 0xA0) << 32;
+    *p++ = SCE_GIF_SET_TAG(0x9F, 1, 0, 0, SCE_GIF_PACKED, 1);
+    *p++ = SCE_GIF_PACKED_AD;
+    PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_2);
+    PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
+    PUT_REG(p, 0xFF, SCE_GS_TEXFLUSH);
+    PUT_REG(p, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_OUT_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_2);
+    PUT_REG(p, SCE_GS_SET_TEX0(DISP_TEX_ADDR, DISPLAY_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 0, 1, 0, 0, 1, 0, 2), SCE_GS_TEX0_2);
+    PUT_REG(p, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_2);
+    PUT_REG(p, SCE_GS_SET_CLAMP(2, 2, 1, DISPLAY_W - 1, 0, DISPLAY_H - 1), SCE_GS_CLAMP_2);
+    PUT_REG(p, SCE_GS_SET_ALPHA(2, 2, 2, 0, 0x80), SCE_GS_ALPHA_2);
+    PUT_REG(p, SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE), SCE_GS_RGBAQ);
+    for (int i = 0; i < DISPLAY_OUT_W / 64; i++) {
+        PUT_REG(p, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_OUT_H - 1), SCE_GS_SCISSOR_2);
+        PUT_REG(p, SCE_GS_SET_UV(i * (DISPLAY_W << 4) / DISPLAY_OUT_W * 64 + 8, 8), SCE_GS_UV);
+        PUT_REG(p, SCE_GS_SET_XYZ((i * 64 + centerX - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF), SCE_GS_XYZ3);
+        PUT_REG(p, SCE_GS_SET_UV((i + 1) * (DISPLAY_W << 4) / DISPLAY_OUT_W * 64 + 8, DISPLAY_H * 16 + 8), SCE_GS_UV);
+        PUT_REG(p, SCE_GS_SET_XYZ(((i + 1) * 64 + centerX - DISPLAY_W / 2) * 16, (DISPLAY_TOP + DISPLAY_OUT_H) * 16, 0xFFFF), SCE_GS_XYZ2);
+    }
+    PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
+    PUT_REG(p, 0xFF, SCE_GS_TEXFLUSH);
+    PUT_REG(p, SCE_GS_SET_FRAME(DISP_TEX_ADDR / 32, DISPLAY_OUT_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_2);
+    PUT_REG(p, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_OUT_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 0, 0, 0, 0, 1, 0, 2), SCE_GS_TEX0_2);
+    PUT_REG(p, 0, SCE_GS_TEX1_2);
+    PUT_REG(p, SCE_GS_SET_CLAMP(2, 2, 1, DISPLAY_OUT_W - 1, 0, DISPLAY_OUT_H - 1), SCE_GS_CLAMP_2);
+    PUT_REG(p, SCE_GS_SET_RGBAQ(FLICKER_RATE, FLICKER_RATE, FLICKER_RATE, 0x80, PACKET_Q_ONE), SCE_GS_RGBAQ);
+    PUT_REG(p, SCE_GS_SET_ALPHA(0, 1, 2, 1, 0x80), SCE_GS_ALPHA_2);
+    for (int i = 0; i < DISPLAY_OUT_W / 64; i++) {
+        PUT_REG(p, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_OUT_H - 1), SCE_GS_SCISSOR_2);
+        PUT_REG(p, SCE_GS_SET_UV(i * 64 * 16 + 8, 8), SCE_GS_UV);
+        PUT_REG(p, SCE_GS_SET_XYZ((i * 64 + centerX - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF), SCE_GS_XYZ3);
+        PUT_REG(p, SCE_GS_SET_UV((i + 1) * 64 * 16 + 8, DISPLAY_OUT_H * 16 + 8), SCE_GS_UV);
+        PUT_REG(p, SCE_GS_SET_XYZ(((i + 1) * 64 + centerX - DISPLAY_W / 2) * 16, (DISPLAY_TOP + DISPLAY_OUT_H) * 16, 0xFFFF), SCE_GS_XYZ2);
+    }
+    PUT_REG(p, SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80), SCE_GS_ALPHA_2);
+    PUT_REG(p, SCE_GS_SET_RGBAQ((0x80 - FLICKER_RATE) / 2, (0x80 - FLICKER_RATE) / 2, (0x80 - FLICKER_RATE) / 2, 0x80, PACKET_Q_ONE), SCE_GS_RGBAQ);
+    for (int i = 0; i < DISPLAY_OUT_W / 64; i++) {
+        PUT_REG(p, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_OUT_H - 1), SCE_GS_SCISSOR_2);
+        PUT_REG(p, SCE_GS_SET_UV(i * 64 * 16 + 8, 8), SCE_GS_UV);
+        PUT_REG(p, SCE_GS_SET_XYZ((i * 64 + centerX - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16 - FLICKER_OFS, 0xFFFF), SCE_GS_XYZ3);
+        PUT_REG(p, SCE_GS_SET_UV((i + 1) * 64 * 16 + 8, DISPLAY_OUT_H * 16 + 8), SCE_GS_UV);
+        PUT_REG(p, SCE_GS_SET_XYZ(((i + 1) * 64 + centerX - DISPLAY_W / 2) * 16, (DISPLAY_TOP + DISPLAY_OUT_H) * 16 - FLICKER_OFS, 0xFFFF), SCE_GS_XYZ2);
+    }
+    for (int i = 0; i < DISPLAY_OUT_W / 64; i++) {
+        PUT_REG(p, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_OUT_H - 1), SCE_GS_SCISSOR_2);
+        PUT_REG(p, SCE_GS_SET_UV(i * 64 * 16 + 8, 8), SCE_GS_UV);
+        PUT_REG(p, SCE_GS_SET_XYZ((i * 64 + centerX - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16 + FLICKER_OFS, 0xFFFF), SCE_GS_XYZ3);
+        PUT_REG(p, SCE_GS_SET_UV((i + 1) * 64 * 16 + 8, DISPLAY_OUT_H * 16 + 8), SCE_GS_UV);
+        PUT_REG(p, SCE_GS_SET_XYZ(((i + 1) * 64 + centerX - DISPLAY_W / 2) * 16, (DISPLAY_TOP + DISPLAY_OUT_H) * 16 + FLICKER_OFS, 0xFFFF), SCE_GS_XYZ2);
+    }
+    OtManager.add((eOtType)9, 1, pPacket);
+}
 
 extern "C" void func_0030E538() {
 }

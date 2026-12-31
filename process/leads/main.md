@@ -1,8 +1,8 @@
 # `main` (0x30ac40, 27 functions, 14,664 bytes)
 
-21 functions stand in `src/main.cpp` with all names, data and variables. Open: four parked in `process/parked/main/` (`main`, `setDispEnv`, `clearVram`, `drawScaledPicture`; each says what is stuck), and
-- `VSyncHandler__Fi`, `TimerHandler__Fi`: in the source, with `ExitHandler()` at the end, see `asm_exit_handler.md`;
-- `drawScaledPicture__Fv` (2,652): parked at 99.25%, its head says what is left (the order of constants in front of three loops).
+Open: `setDispEnv` and `clearVram`, parked in `process/parked/main/`, each says what is stuck. All others are in `src/main.cpp`.
+`main`: a pointer `pSys` set behind `gameInit()`, used for the frame rate members, `m_Field` and `m_FrameNo`; plain `Sys` for the flags, `isType578()` and `m_Rand`.
+`drawScaledPicture`: the parked text matched as it stood once the option `-mvu0-use-vf0-vf15` was there.
 
 `makeDispPacket` matched with `PUT_REG(p, value, no)` = `*(p)++ = ..; *(p)++ = ..` and the macros of `libgraph.h`. What it needed: `int i` of its own for each loop; a constant centre in a local
 (`int top = 0x870 - DISPLAY_H / 2;` in the loop) where a plain number was folded into `/ 2`; the order in which `h` and `w` are declared gives their places on the stack; `FLICKER_OFS` u32, `FIELD_OFS` u8.

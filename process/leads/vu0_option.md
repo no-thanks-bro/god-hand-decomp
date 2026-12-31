@@ -26,3 +26,4 @@ Then a getter of the class or a `bool` function that a person would write brings
    The two `drawDepthBlur` texts do not compile as they stand: `#include "fpu.h"` for `ftoi()`.
 **Solved, look for the same in the others:** `cVram::loadTim2`, `cVram::loadSet` had 9 equal lines that fill a register written out; as one inline function with the values as parameters both match (each parameter is an instruction
 more in the loop). `Tim2LoadTexture`: the pointer goes on behind the last register too (`p += 2;`, one instruction more in the loop). How many are missing shows a try with copies: `int a = cbp + 4; int b = a; cbp = b;` is one more.
+Parked texts that matched untouched with the option: `drawScaledPicture` (99.25% before). So `retry_parked.py` over the rest is worth its time; a park that is a whole file must be cut down to its function first.

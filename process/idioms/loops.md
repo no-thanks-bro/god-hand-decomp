@@ -136,3 +136,5 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
   (r103 `taskGuard`, uniform and plain with T = 79; the mixed tests that matched with 64 were wrong).
 - The game loads the bound (`p->num`) again in each round though nothing in the loop writes, ours keeps it in a register -> the test in front of the loop reads it through another variable than the loop: the typed pointer is
   declared inside the test of the parameter, `if (pMotion) { MOTION_DATA *motion = (MOTION_DATA *)pMotion; for (..)`, not above it (`MotionGetParam`: 71 to 100%).
+- **All operations right, but one or two constants leave the loop that stay in the game's** (order and registers wrong everywhere): the loop is one to three instructions short. A group of lines that stands in several functions
+  is an inline function with the values as parameters: each parameter is an instruction more that is gone at the end (`setTex0` in `texture.cpp`). Or a pointer that goes on behind the last use too (`Tim2LoadTexture`).
