@@ -151,3 +151,5 @@ So ask for each wrong register: does the value live in one block or in the whole
 - The variable that a `switch` sets gets too low a priority (`$t1` for `$t0`), the blocks stand 0, 1, 2 -> a body for every `case` in the order of the numbers (1, 2, 0, 1, 2); the first copies vanish
   behind the later ones (`cSubScrWaza::move`). In the same way a timer: `if (t == 0) { ... } else { t--; }`, not `if (t) { t--; break; }` (`cCockGameOver::moveColiseum`).
 - A copy too many, or `bc1fl` for `bc1t`, around a smaller value or an absolute value -> macros, and the result goes back into the variable that was asked: `x = MIN(max, ABS(x))` (`Turn_dest`).
+- `addiu $a0, $sp, N` straight in the slot of a call and the same address made anew behind it, ours keeps it in a saved register -> the array of the vector is the argument: `capVu0Length((to - from).v)` in place of `capVu0Length(to - from)` (`ChkLine`, 86 to 96%).
+- `lui %hi(g_X)` leaves a loop in ours -> only a memory reference without a register for the address stays (life 1 in `loops.py`); a getter with a reference has at least 2.

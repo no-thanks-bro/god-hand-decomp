@@ -1,6 +1,7 @@
 /* 95.01%, 341 of 341, only order: the load of FILTER_ADDR and the constants of the first tag (VIF1_DIRECT | 3) come later in the game, everything behind the loop is equal.
    Excluded: place of `addr` and `pSrc` (seven forms), s16 / u32 / u64 for w, h, bufW, addr, the tag written out or by a function with (qwc, flush).
-   Next: another form of the first tag alone, the order of `h`, `bufW` and `pos`. */
+   Also excluded (31 December 2026): FilterAddr(), addr and pSrc and size at every place among the first five packet steps (120), six orders and seven helper functions of the first tag,
+   a variable of its own for it, empty loops around it, permute.py (6 minutes). In the game the whole first tag is written before the constant of the first SCE_GIF_SET_TAG is loaded. */
 void cMoviePlayer::InitPacket(int no) {
     sceVu0FVECTOR pos[2];
     pos[0][0] = m_X;

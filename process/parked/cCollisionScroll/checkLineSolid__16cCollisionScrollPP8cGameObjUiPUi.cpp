@@ -6,7 +6,10 @@
    One guess explains both places: a piece of the tail stands twice in the source and is joined after the registers are given; then s_BoxFace[i][1] and [3] would
    have a third use and need no at().
    Excluded: forms of m_IsHit = true (setter, local, |=), another order of m_DistMin and m_HitPos, the edges in a function (calcNormal(), with an array),
-   s_BoardFace through at(), s_BoxFace[0][i * 4 + n]. Next: which statement could stand twice. */
+   s_BoardFace through at(), s_BoxFace[0][i * 4 + n]. Also excluded (31 December 2026): m_IsHit = true in the arms of m_IsFirst and of m_Dist < m_DistMin, 49 mixtures of both cases (each gives a jump more);
+   `.v` for the vectors in the calls, all 128 mixtures (no difference). The second place shows again in front of the loop of the box (0x574: the round of the addresses 0x90, 0x70, 0x10, m_Dir).
+   With m_IsHit = true once more behind `m_To = m_HitPos` of the board (98.39%, one jump too many) only these stores differ. Next: which statement could stand twice.
+   To compile: the text without this comment behind a line `//== base`, try.py --variants. */
 inline int at(const int *p, int i) { return p[i]; }
 
 void cCollisionScroll::checkLineSolid(cGameObj **ppObj, u32 objMax, u32 *pObjNum) {

@@ -1108,7 +1108,49 @@ void cCollisionScroll::checkSphereSolid(cObj *pObj) {
     }
 }
 
-INCLUDE_ASM(ChkLine__FRC4cVecT0P4cVecT2UiUiPP11AK_HIT_INFOUiPUiPP8cGameObjUiT8b);
+int ChkLine(const cVec &from, const cVec &to, cVec *pHit, cVec *pNormal, u32 mask, u32 noMask, AK_HIT_INFO **ppInfo, u32 infoMax, u32 *pInfoNum,
+            cGameObj **ppObj, u32 objMax, u32 *pObjNum, bool isFirst) {
+    if (isFirst) {
+        f32 length = capVu0Length((to - from).v);
+        cVec pos[2];
+        cVec dir = (to - from).normalize();
+        if (length == 0.0f) {
+            return 0;
+        }
+        /* piece by piece, so that few cells have to be searched */
+        f32 step = 8.0f / length;
+        /* FAKE: the three empty loops; the game's code is in the order that they give, as if a macro without contents stood there */
+        do { } while (0);
+        if (step > 1.0f) {
+            step = 1.0f;
+        } else {
+            do { } while (0);
+            if (step <= 0.0f) {
+                return 0;
+            }
+            do { } while (0);
+        }
+        f32 start = 0.0f;
+        f32 end = step;
+        while (1) {
+            pos[0] = from + dir * (length * start);
+            pos[1] = from + dir * (length * end);
+            if (g_CollScr.checkLine(pos[0], pos[1], pHit, pNormal, mask, noMask, ppInfo, infoMax, pInfoNum, ppObj, objMax, pObjNum, isFirst)) {
+                return 1;
+            }
+            if (end >= 1.0f) {
+                return 0;
+            }
+            start += step;
+            start -= step / 100.0f;
+            end = start + step;
+            if (end > 1.0f) {
+                end = 1.0f;
+            }
+        }
+    }
+    return g_CollScr.checkLine(from, to, pHit, pNormal, mask, noMask, ppInfo, infoMax, pInfoNum, ppObj, objMax, pObjNum, false);
+}
 
 /* num faces out of the list of a cell */
 inline void checkSphereFaces(cCollisionScroll *pScr, const u16 *pNo, u32 num) {

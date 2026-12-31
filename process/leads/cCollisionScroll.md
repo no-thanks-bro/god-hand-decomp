@@ -1,4 +1,4 @@
-# `cCollisionScroll` (0x12cf70): 42 of 44 functions are in the build
+# `cCollisionScroll` (0x12cf70): 43 of 45 functions are in the build
 
 - The open functions stand in `process/parked/cCollisionScroll/`, each with its score and the next idea.
 - 0x133948 `sortMinMax(cVec &, cVec &)` (`lqc2; lqc2; vmini.xyzw; vmax.xyzw; sqc2; sqc2`, `asm_minmax.md`) is an inline member that the compiler wrote out: since 31 December 2026 it stands in the source as one block, counted apart (as a whole assembly).
@@ -7,5 +7,5 @@
 - What brought the last seven: separate bodies for equal cases of a `switch` (the drawing of the shapes), `from = to = x` as one statement, `getName` with an index, the distance as the second statement of `checkLine`. Try these in the open ones too.
 - Written: `checkLineFace` (`getDistSq` takes plain `const f32 *`: the address then stays in a register), `checkSphereFace` (differences of vectors are arguments of `sceVu0OuterProduct`, `push` is a plain `f32[4]`, a pointer
   into the corners of the file for each corner).
-- Open: `checkLineSolid` (97.79%), `ChkLine` (85.89%), `cCollisionSolidBox::update` (parked beside its file, not tried again).
+- Open: `checkLineSolid` (97.79%), `checkSphereSolid` (98.7%), `cCollisionSolidBox::update` (parked beside its file, not tried again).
 - `draw`: `m_pFace[*pList]` and `m_pVtx[no0].x` written out each time (no pointer to the element), `pList++` as the last statement of the loop.

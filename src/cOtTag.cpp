@@ -1,4 +1,5 @@
 /* The buttons at the edge of the screen: what the player can do now, the most important one is shown. */
+#include <new>
 #include "cActionButton.h"
 #include "cCockpit.h"
 #include "cScenario.h"
@@ -114,6 +115,53 @@ int cActionButtonUnit::isActOk() {
     return 0;
 }
 
+/* The name of the action. GUESS: the game removed this function; known are only its texts, not to which numbers they belong */
+const char *cActionButtonUnit::getActName() {
+    if (m_ActType == ACT_TYPE_0) {
+        return "DOOR";
+    }
+    if (m_ActType == ACT_TYPE_1) {
+        return "ITEM";
+    }
+    if (m_ActType == ACT_TYPE_2) {
+        return "CEHCK";
+    }
+    if (m_ActType == ACT_TYPE_3) {
+        return "KICK";
+    }
+    if (m_ActType == ACT_TYPE_4) {
+        return "STAMP";
+    }
+    if (m_ActType == ACT_TYPE_5) {
+        return "AIR ATTACK";
+    }
+    if (m_ActType == ACT_TYPE_6) {
+        return "PICK UP";
+    }
+    if (m_ActType == ACT_TYPE_7) {
+        return "CARRY";
+    }
+    if (m_ActType == ACT_TYPE_8) {
+        return "JUMP UP";
+    }
+    if (m_ActType == ACT_TYPE_9) {
+        return "JUMP DOWN";
+    }
+    if (m_ActType == ACT_TYPE_10) {
+        return "CLIMB UP";
+    }
+    if (m_ActType == ACT_TYPE_11) {
+        return "CLIMB DOWN";
+    }
+    if (m_ActType == ACT_TYPE_12) {
+        return "COUNTER";
+    }
+    if (m_ActType == ACT_TYPE_13) {
+        return "CATCH";
+    }
+    return 0;
+}
+
 int cActionButtonUnit::moveReel() {
     if (m_IsEnd == 1) {
         return 0;
@@ -165,7 +213,72 @@ void cActionButton::roomInit() {
     }
 }
 
-INCLUDE_ASM(move__13cActionButton);
+/* FAKE: g_Sce asked for as a member of a structure; the game loads it behind the store into m_Push, and with Sce() its address would leave the loop */
+struct SCENARIO_PTR {
+    cScenario *p;
+};
+
+void cActionButton::move() {
+    if (stopCk(cSys::NOSTOP2_ACT_BTN)) {
+        hide();
+        moveUnit();
+        return;
+    }
+    if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_ACT_BTN)) {
+        return;
+    }
+    hide();
+    cOtTag *tag = &m_Ot[SCE_PRIORITY_NUM - 1];
+    if (tag) {
+        cUnit *next;
+        do {
+            if (tag->m_Kind != cOtTag::KIND_UNIT) {
+                continue;
+            }
+            cActionButtonUnit *unit = (cActionButtonUnit *)tag;
+            if (unit->m_ActType == ACT_TYPE_NONE) {
+                continue;
+            }
+            if (!unit->isActOk()) {
+                continue;
+            }
+            switch (unit->m_FuncType) {
+            case ACT_FUNC_CALL:
+                show(unit);
+                if (unit->isPush() == 1 && unit->m_pFunc) {
+                    ((void (*)(void *))unit->m_pFunc)(unit->m_pArg);
+                }
+                break;
+            case ACT_FUNC_TASK:
+                show(unit);
+                if (unit->isPush() == 1 && unit->m_pFunc) {
+                    g_ps2.stopKey(&Sys.m_Key);
+                    Sys.m_Pad[0].m_Push = 0;
+                    ((SCENARIO_PTR *)&g_Sce)->p->taskExec(*(void (*)(void *))unit->m_pFunc, unit->m_pArg, -1);
+                }
+                break;
+            case ACT_FUNC_SCE_AT:
+                show(unit);
+                if (unit->isPush() == 1 && unit->m_pFunc) {
+                    g_ps2.stopKey(&Sys.m_Key);
+                    Sys.m_Pad[0].m_Push = 0;
+                    cSceAtUnit *at = (cSceAtUnit *)unit->m_pArg;
+                    bitOnTop(&at->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
+                    ((void (*)(void *))unit->m_pFunc)(unit->m_pArg);
+                    if (at->m_TrgType & 0x80) {
+                        g_SceAt.SetDisable(at->m_No);
+                    }
+                }
+                break;
+            case ACT_FUNC_COMMAND:
+                unit->moveReel();
+                break;
+            }
+            break;
+        } while (next = tag->m_pNext, tag = (cOtTag *)next, next);
+    }
+    moveUnit();
+}
 
 void cActionButton::hide() {
     Cockpit->m_ActButton.hide();

@@ -94,6 +94,7 @@ public:
     int isReelOk();
     int isPush();
     int isActOk();
+    const char *getActName();
     int moveReel();
     void finish();
     void closeReel() {
