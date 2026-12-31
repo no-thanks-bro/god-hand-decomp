@@ -77,7 +77,6 @@ and the parked `SdeTestEfxDisp` falls from 75.8 to 21.1%. So their loops ask for
 
 **`.bss` of the pages.** The buffers `name` of the functions that open a file: 0x77be80 `sde_adx`, 0x77bf80 `sde_aix` (complete), the C++ library goes on at 0x77c080. What lies in front (0x76a600 on, the work of the driver) still belongs to `lib` in `config/sections.csv`.
 
-**`sde_testmenu` is three files** (not split yet; until then `SdeTestEfxOff` is parked, though it matches). Its `.rodata` (0x45b160 to 0x45c028) shows it: "%02d" and "out of memory" stand behind the texts of `SdeTestMenuDisp`;
-"out of memory" comes from a template of `<string>`, which the compiler writes at the end of a file. So the first file ends with `SdeTestMenuDisp`, the second begins with `SdeTestIss`, without `<string>` in it.
-`SdeTestEfxItemDisp` has its own copies of six texts that `SdeTestItemDisp` and `SdeTestIssStatDisp` have too ("-- TABLE PARAMETER --", "STOP"): the compiler joins equal texts of one file, so a third file begins at it or
-at an earlier function of the effect page (`SdeTestEfxInit`). "%02d": a removed function of the first file.
+**The test menu is four files.** The split is ready and was checked as a whole (`verify.sh`: all files identical, `SdeTestEfxOff` in): `git apply process/parked/sde_testmenu/split.patch`, then take that folder away. It waits for the main session,
+because it adds three lines to `config/compiler.json` (the same options as `sde_testmenu`). The files: `sde_testmenu` (the menu; ends with "%02d", "out of memory"), `sde_testsnd` (0x378aa8), `sde_testvol` (0x37ac68), `sde_testefx` (0x37b5e0). What showed the borders: equal texts twice (the compiler joins those of one file),
+"out of memory" (a template of `<string>`, written at the end of a file) and a string at a multiple of 16 behind a jump table that ends 8 bytes earlier (`.rodata` of a file begins at a multiple of 16, a string at one of 8).

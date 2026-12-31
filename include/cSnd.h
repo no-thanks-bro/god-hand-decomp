@@ -112,6 +112,8 @@ struct BGM_HIT : public cSceHitArea {
         EAR_PLAYER
     };
 
+    bool isIn() { return m_State & STATE_IN; }
+    bool isInOrEnter() { return m_State & (STATE_IN | STATE_ENTER); }
     bool isOut() { return !(m_State & STATE_IN); }
 
     union {
@@ -294,8 +296,8 @@ public:
     int SeFadeOut(eSndId id, s16 a);
     int SeEndCk(eSndId id);
     cSeData *GetSeData(int no);
-    void SetSeHead(u32 *data);  /* the areas of the sounds of a room; 0: it has none */
-    void SetBgmHead(u32 *data); /* those of the music */
+    void SetSeHead();           /* the areas of the sounds of a room; 0: it has none */
+    void SetBgmHead();          /* those of the music */
     int SeDataLoad(eObjId id); /* the sounds of an enemy; returns their number for GetSeData, -1: none */
     void SeDataRelease(int no);
     int SeDataLoad(u32 *data);   /* GUESS: the names of these two */

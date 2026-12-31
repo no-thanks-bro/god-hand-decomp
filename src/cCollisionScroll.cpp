@@ -1160,10 +1160,10 @@ void cCollisionScroll::checkSphereSolid(cObj *pObj) {
         case cCollisionScrollSolid::TYPE_BOARD: {
             cCollisionScrollBoard *p = (cCollisionScrollBoard *)pSolid;
             AK_HIT_INFO *pInfo = &p->m_Attr;
-            if (!isInMask(pInfo)) {
+            if (!isInMask(pInfo->m_Kind)) {
                 break;
             }
-            if (isInNoMask(pInfo)) {
+            if (isInNoMask(pInfo->m_Flag)) {
                 break;
             }
             const cVec *pos[4] = { &p->m_Corner[s_BoardFace[0]], &p->m_Corner[s_BoardFace[1]], &p->m_Corner[s_BoardFace[2]], &p->m_Corner[s_BoardFace[3]] };
@@ -1202,10 +1202,10 @@ void cCollisionScroll::checkSphereSolid(cObj *pObj) {
             cCollisionScrollBox *p = (cCollisionScrollBox *)pSolid;
             for (u32 i = 0; i < cCollisionScrollBox::FACE_NUM; i++) {
                 AK_HIT_INFO *pInfo = &p->m_Attr[i];
-                if (!isInMask(pInfo)) {
+                if (!isInMask(pInfo->m_Kind)) {
                     continue;
                 }
-                if (isInNoMask(pInfo)) {
+                if (isInNoMask(pInfo->m_Flag)) {
                     continue;
                 }
                 const cVec *pos[4] = { &p->m_Corner[s_BoxFace[i][0]], &p->m_Corner[s_BoxFace[i][1]], &p->m_Corner[s_BoxFace[i][2]], &p->m_Corner[s_BoxFace[i][3]] };

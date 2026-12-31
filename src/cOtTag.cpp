@@ -117,46 +117,47 @@ int cActionButtonUnit::isActOk() {
 
 /* The name of the action. GUESS: the game removed this function; known are only its texts, not to which numbers they belong */
 const char *cActionButtonUnit::getActName() {
-    if (m_ActType == ACT_TYPE_0) {
+    eActType type = m_ActType;
+    if (type == ACT_TYPE_0) {
         return "DOOR";
     }
-    if (m_ActType == ACT_TYPE_1) {
+    if (type == ACT_TYPE_1) {
         return "ITEM";
     }
-    if (m_ActType == ACT_TYPE_2) {
+    if (type == ACT_TYPE_2) {
         return "CEHCK";
     }
-    if (m_ActType == ACT_TYPE_3) {
+    if (type == ACT_TYPE_3) {
         return "KICK";
     }
-    if (m_ActType == ACT_TYPE_4) {
+    if (type == ACT_TYPE_4) {
         return "STAMP";
     }
-    if (m_ActType == ACT_TYPE_5) {
+    if (type == ACT_TYPE_5) {
         return "AIR ATTACK";
     }
-    if (m_ActType == ACT_TYPE_6) {
+    if (type == ACT_TYPE_6) {
         return "PICK UP";
     }
-    if (m_ActType == ACT_TYPE_7) {
+    if (type == ACT_TYPE_7) {
         return "CARRY";
     }
-    if (m_ActType == ACT_TYPE_8) {
+    if (type == ACT_TYPE_8) {
         return "JUMP UP";
     }
-    if (m_ActType == ACT_TYPE_9) {
+    if (type == ACT_TYPE_9) {
         return "JUMP DOWN";
     }
-    if (m_ActType == ACT_TYPE_10) {
+    if (type == ACT_TYPE_10) {
         return "CLIMB UP";
     }
-    if (m_ActType == ACT_TYPE_11) {
+    if (type == ACT_TYPE_11) {
         return "CLIMB DOWN";
     }
-    if (m_ActType == ACT_TYPE_12) {
+    if (type == ACT_TYPE_12) {
         return "COUNTER";
     }
-    if (m_ActType == ACT_TYPE_13) {
+    if (type == ACT_TYPE_13) {
         return "CATCH";
     }
     return 0;

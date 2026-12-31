@@ -1,6 +1,7 @@
-/* InitAdx__4cSnd: 98.89%, with and without -mvu0-use-vf0-vf15. Order only: the addiu of SndFcache comes in front of the constants 0x20 and 0x668, in the game behind them.
-   The types and SndFcache that it needs stand in src/cSnd.cpp. Excluded: all 24 orders of the four stores to fcache, SndFcache as a struct, as u32, as a static of the function, through an inline function, 3 minutes of tools/permute.py.
-   Next: look at it again when InitRoom is solved (it lacks 14 to 18 constants in front of it, perhaps some are here). */
+/* InitAdx__4cSnd: 98.89%, with and without -mvu0-use-vf0-vf15. Order only: the addiu of SndFcache comes in front of the constants 0x20 and 0x668, in the game behind them (the only such place in the whole game).
+   The first scheduling prefers it because it ends the life of the register of the lui (weight 0, the constants 1); in the game its weight is 1 or its store waits for the other three.
+   Excluded: all 24 orders of the four stores, SndFcache as a struct, u32, static of the function, extern; getters and setters around the address or the struct; a pointer to the struct for any of the stores; the address in a variable that is set twice;
+   3 minutes of tools/permute.py. */
 void cSnd::InitAdx() {
     ADXPS2_SetOutputDebugLevel(2);
     printf("Setup HOST file system.\n");

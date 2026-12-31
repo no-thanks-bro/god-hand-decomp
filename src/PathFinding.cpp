@@ -96,7 +96,8 @@ f32 PathFinding::search(int *pPointNo, u32 max, int start, int goal, int depth) 
 int PathFinding::getNearPoint(const cVec &pos) {
     int nearNo = NO_POINT;
     f32 dist = 3.402823466e38f;
-    for (int i = 0; i < m_PointNum; i++) {
+    int num = m_PointNum;
+    for (int i = 0; i < num; i++) {
         f32 d = capVu0LengthAB(m_pPoint[i].m_Pos, pos);
         if (d < dist) {
             dist = d;
@@ -110,7 +111,8 @@ int PathFinding::getNearPoint(const cVec &pos) {
 int PathFinding::getNearPointXZ(const cVec &pos) {
     int nearNo = NO_POINT;
     f32 dist = 3.402823466e38f;
-    for (int i = 0; i < m_PointNum; i++) {
+    int num = m_PointNum;
+    for (int i = 0; i < num; i++) {
         f32 d = capVu0MagnitudeXZ(m_pPoint[i].m_Pos, pos);
         if (d < dist) {
             dist = d;

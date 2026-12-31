@@ -26,12 +26,12 @@
 #include "string.h"
 #include "Sys.h"
 
-inline void cSnd::SetSeHead(u32 *data) {
-    m_pSeHead = (SE_HEAD *)SearchData(data, "SEH", 0);
+inline void cSnd::SetSeHead() {
+    m_pSeHead = (SE_HEAD *)SearchData(Sys.m_pRoomData, "SEH", 0);
 }
 
-inline void cSnd::SetBgmHead(u32 *data) {
-    m_pBgmHead = (BGM_HEAD *)SearchData(data, "BMH", 0);
+inline void cSnd::SetBgmHead() {
+    m_pBgmHead = (BGM_HEAD *)SearchData(Sys.m_pRoomData, "BMH", 0);
 }
 
 /* a line of effects: one for each half of the sound processor */
@@ -450,7 +450,47 @@ int cSnd::IsRoomSilent() {
 void cSnd::InitStage() {
 }
 
-INCLUDE_ASM(InitRoom__4cSnd);
+void cSnd::InitRoom() {
+    int memSize = 0xC8000;
+    SetBgmHead();
+    SetSeHead();
+    int efxNo = 0;
+    if (m_pSeHead) {
+        if (m_pSeHead->m_Version == 1.1f) {
+            memSize = m_pSeHead->m_MemSize;
+            efxNo = m_pSeHead->m_EfxNo;
+        } else {
+            m_pSeHead = 0;
+        }
+    }
+    SetEfx(efxNo);
+    int size = 0xFFFC0;
+    if (SndEfxTbl[m_EfxNo][1].m_Type != 0) {
+        size = 0xDFFC0 - SdeEfxSizeGet(SndEfxTbl[m_EfxNo][1].m_Type);
+    } else {
+        size -= SdeEfxSizeGet(SndEfxTbl[m_EfxNo][0].m_Type);
+    }
+    SpuHeapHigh.Create(0x100000, size);
+    SpuHeapRoom.Create(&SpuHeapHigh, memSize);
+    if (!SeFileLoad(2, Sys.m_RoomNo)) {
+        SeFileLoad(2, 0x100);
+    }
+    while (!SeDataLoadCk(2)) {
+        taskSleep(1);
+    }
+    u32 *data = SearchData(Sys.m_pRoomData, "TS", 0);
+    m_pSescrData = data;
+    SetSescr(data);
+    m_DefVol = 1.0f;
+    m_DefVolAdd = this->GetBgmVolAdd();
+    for (int i = 0; i < VOL_NUM; i++) {
+        m_Vol[i] = m_VolEnd[i] = m_DefVol;
+        m_VolAdd[i] = m_DefVolAdd;
+    }
+    m_LevelBlk = -1;
+    m_LevelNo = -2;
+    m_Level = -1;
+}
 
 int cSnd::CheckSeArea(f32 *pos) {
     if (!m_pSeHead) {

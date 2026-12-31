@@ -136,13 +136,14 @@ int cMovie::Start(int no, bool a) {
 /* A film from memory. GUESS: the game removed this function; known is only its text */
 int cMovie::StartMemory(const void *pData, u32 size) {
     char path[256];
+    sprintf(path, "MFS:%08x.%08x", (u32)pData, size);
     int free = GetFreeNo();
     if (free < 0) {
         return 0;
     }
-    sprintf(path, "MFS:%08x.%08x", (u32)pData, size);
     MovieSet[MOVIE_CLOVER].path = path;
     m_pPlayer[free].Start(&MovieSet[MOVIE_CLOVER]);
+    TimerReset = 1;
     m_Id[free] = NewId();
     return m_Id[free];
 }

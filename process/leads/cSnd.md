@@ -9,18 +9,12 @@
 - `src/cSnd.cpp` defines the rows of enemy numbers and `Snd` with its four arrays, and `SndEfxTbl`, `SndEfxEnd`: its `.rodata` is the game's.
 - `cSe::IsPlay()` gives the 1 that a flag is compared with; a number changed by a test is one variable: `if (seId <= 0) seId = id;`.
 - `cSescr` (`include/cSescr.h`), `cSpuHeap` (0x2cd638 on, `include/cSpuHeap.h`, names are guesses), `SubScr` (0x3bd930, first member a pointer, `include/cSubScr.h`): only what this file proves.
-- `m_ListenerPos` is a `sceVu0FVECTOR`: 16 bytes are copied at once (`memcpy` gives lq, sq). Open: `InitAdx`, `InitRoom` (`process/parked/cSnd/`).
+- `m_ListenerPos` is a `sceVu0FVECTOR`: 16 bytes are copied at once (`memcpy` gives lq, sq). Open: `InitAdx` (`process/parked/cSnd/`).
 
 ## `cSnd_2` (0x2d0500 on)
 
-- Only `MoveBgmHit` (0x2d22f0, 98.29%) is open: parked. `BGM_HEAD`, `BGM_HIT` (the areas of the music) and `BGM_ROOM` (44 rooms, 0x3c3138) are written; `cSndTransferList` (`SndTransferList`, 0x603a40) stands in `cSndTransfer.h`.
+- `MoveBgmHit`, `InitRoom` match. Their registers hung on the number of instructions in front of the pass gcse (its table has the size `(n + 2) / 2`, made odd; `tools/gcse.py` prints it): calculate the size that gives the order of
+  the game, then look for inline functions (`bool` getter: about 4 more each) or parameters (1 less for each that goes) that bring it. `BGM_HEAD`, `BGM_HIT` (the areas of the music) and `BGM_ROOM` (44 rooms, 0x3c3138) are written; `cSndTransferList` (`SndTransferList`, 0x603a40) stands in `cSndTransfer.h`.
 - What solved it: `cBgm::Suspend(flag, time)` and `Resume(set, clear, time)` with the time last; `checkFlag(bgm, flag)`, not a method (the leftovers of `cBgm` have none), for two tests in a row that the compiler must not join; `int GetUser(no)`; `cSys::getStage()`; `!hit->isOut()` for `lbu; xori 1; andi 1; bnez`.
 - `cSnd::GetBgmVolAdd` (0x2d2cf0) is the default of `m_DefVolAdd`; `InitRoom` calls it.
 - For the end of the file: its "BMH" (0x44d100) stands in front of the table of `SetBgmTbl` (0x44d110), in ours behind it: a function further up or an inline one has the text first.
-
-## Labels of constants in front of "TS" (`InitRoom`), measured on small files with the flags of main
-
-- A label (`$LC..`) is taken only by what is also written to `.rodata`: strings and arrays or structs with values inside of a function (also of an unused inline one, also behind `if (0)`), `__FUNCTION__`, a pointer to a method.
-  No label: `double` and very large or small `float` numbers, 64 bit numbers, `sizeof("..")`, `strcmp` is not tried, an array of zeros, a default argument, `static const` tables that nobody uses, static arrays in a function.
-- The rows of enemy numbers: `(int *)(int[]){ .. }` and `&(int[]){ .. }` take 15 labels but lie in `.rodata`, at file scope and as a static of a function. Without the cast or `&` the compiler refuses them.
-- So no form is known yet that takes 14 to 18 labels without bytes in `.rodata`. Next: labels from $LC35 on (never tried above 23 more: $LC39), which another window of the same table could allow.

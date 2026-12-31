@@ -291,8 +291,8 @@ public:
     AKG_HIDE_MODEL *getHideModel(u16 no);
     int isOverlap(const cVec &minA, const cVec &maxA, const cVec &minB, const cVec &maxB);
     bool isInCheckArea(const cCollisionScrollSolid *pSolid) { return isOverlap(m_CheckMin, m_CheckMax, pSolid->m_Min, pSolid->m_Max); }
-    bool isInMask(const AK_HIT_INFO *pInfo) { return pInfo->m_Kind & m_Mask; }
-    bool isInNoMask(const AK_HIT_INFO *pInfo) { return pInfo->m_Flag & m_NoMask; }
+    bool isInMask(u32 kind) { return kind & m_Mask; }
+    bool isInNoMask(u32 flag) { return flag & m_NoMask; }
     void sortMinMax(cVec &min, cVec &max); /* each number of the smaller one into min */
 
     AKG_HEADER *m_pData;               /* 0x000 */

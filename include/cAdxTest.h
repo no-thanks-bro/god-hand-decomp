@@ -390,7 +390,6 @@ public:
 };
 
 extern cAdxTest *Sde_adx_test;
-extern short deciBelTbl[];
 extern const char *adxtStatName[];
 extern const char *pauseName[];
 extern const char *adxtErrorName[];
