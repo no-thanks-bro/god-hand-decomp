@@ -5,6 +5,7 @@
 #include "cCoreSave.h"
 #include "cIDBase.h"
 #include "cRoomSave.h"
+#include "cSaveLoad.h"
 #include "cMc.h"
 #include "cSaveManager.h"
 #include "string.h"

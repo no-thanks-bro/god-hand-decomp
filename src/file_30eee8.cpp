@@ -15,6 +15,7 @@
 #include "cObj.h"
 #include "cObjPtrArrayWrapper.h"
 #include "cRoomSave.h"
+#include "cSaveLoad.h"
 #include "cScenario.h"
 #include "cScrArray.h"
 #include "cSnd.h"

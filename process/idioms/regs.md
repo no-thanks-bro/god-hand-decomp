@@ -175,3 +175,5 @@ So ask for each wrong register: does the value live in one block or in the whole
   an inline function with one `const int &`: `isObjId((*p)->m_Id, OBJ_ID_X)` (r300 `taskMachines`). `cse` then loads twice, `gcse` makes the copy, and each path of `cse` picks its own register.
 - **One object in two saved registers (`daddu s0,s1` behind a test, both used later), ours keeps one** -> the pointer variable is set a second time further down to the same object (`pBomb = (cOm60 *)pObj;` again in front of its last use):
   `gcse` no longer puts one name in place of the other (`pl00::kickBomb`, 62% -> matches).
+- **A loaded member that is only read by a test has a register too late (`$a0` for `$v0`), as if it lived on behind the test** -> it is stored again unchanged behind it, and that store is removed after the registers are given:
+  a setter of the object with the old value as an argument, `p->set(p->m_pVec, p->m_Num + pNext->m_Num);` (`cEspVecPool::joinFree`). `p->a = p->a;` written out shows nothing: it is dropped at once.

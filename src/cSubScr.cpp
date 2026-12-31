@@ -6,6 +6,7 @@
 #include "cPlBase.h"
 #include "cCockpit.h"
 #include "cMessage.h"
+#include "cSaveLoad.h"
 #include "cScenario.h"
 #include "cSnd.h"
 #include "pad.h"

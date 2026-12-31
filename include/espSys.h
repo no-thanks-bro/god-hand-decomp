@@ -284,6 +284,7 @@ public:
     EFF_DATA_SLOT *getSlot(eEffDataType type); /* 0: it is not there */
     int addSlot(eEffDataType type, u32 *pFile); /* 0: there is no room */
     int releaseSlot(eEffDataType type, int isAll);
+    void dispSlot(s16 x, s16 y);
     void clearSst();
     void setSst(EFF_BLOCK *pFile);
     void setArea(EAR_FILE *pFile);
@@ -339,6 +340,11 @@ struct ESP_VEC_BLOCK
         m_Num = 0;
         m_pVec = 0;
         m_Frame = 0;
+    }
+
+    void set(cVec *pVec, int num) {
+        m_pVec = pVec;
+        m_Num = num;
     }
 };
 
@@ -414,6 +420,7 @@ public:
         FILE_NUM = 1250
     };
 
+    cEspModel() {} /* GUESS: its place in .bss shows a constructor, no code is left of it */
     void init();
     void clear();
     int addFile(int type, EMD_FILE *pFile);

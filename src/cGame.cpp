@@ -33,6 +33,7 @@
 #include "cPlBase.h"
 #include "cRelSys.h"
 #include "cRoomSave.h"
+#include "cSaveLoad.h"
 #include "cSaveManager.h"
 #include "cSceAtManager.h"
 #include "cScenario.h"

@@ -314,8 +314,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x2bdb78,cPadVib,guess,names,2,,
 0x2bdff8,iopload,path,block,2,,
 0x2be550,cRelSys,guess,init,2,,
-0x2be968,literals_44c188,guess,none,2,,
 0x2be968,cRoomSave,guess,init,2,,
+0x2bf130,cSaveLoad,guess,names,2,,0x2bf130-0x2bf130
 0x2bf878,cSaveManager,guess,init,2,,
 0x2c0a98,cSceAtManager,guess,init,2,,
 0x2c3280,cScenario,guess,names,2,,0x2c31d0-0x2c39b0

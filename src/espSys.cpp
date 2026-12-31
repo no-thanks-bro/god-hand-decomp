@@ -1,3 +1,4 @@
+#include <new>
 #include <stdio.h>
 #include <string.h>
 #include "espSys.h"
@@ -7,6 +8,7 @@
 #include "cPlBase.h"
 #include "cEmManage.h"
 #include "cIDManager.h"
+#include "moji.h"
 #include "Sys.h"
 #include "bit.h"
 #include "include_asm.h"
@@ -93,6 +95,11 @@ void espSys::effDataRelease(eEffDataType type) {
     releaseSlot(type, 0);
 }
 
+/* The name of an effect. GUESS: the game removed this function; known is only its text */
+void getEffIdString(char *pText, eEffId id) {
+    sprintf(pText, "Co_");
+}
+
 void espSys::clearSlot() {
     for (u32 i = 0; i < SLOT_NUM; i++) {
         m_Slot[i].clear();
@@ -167,6 +174,21 @@ int espSys::releaseSlot(eEffDataType type, int isAll) {
         }
     }
     return ret;
+}
+
+/* What lies in the slots and how many use it, on the screen. GUESS: the game removed this function; known are only its texts */
+void espSys::dispSlot(s16 x, s16 y) {
+    EFF_DATA_SLOT *pSlot = m_Slot;
+    for (u32 i = 0; i < SLOT_NUM; i++) {
+        if (pSlot->m_Type == eEffDataType_Invalid) {
+            DebugPrintf(x, y++, 0, "[NONE]");
+        } else {
+            char text[16];
+            getEffTypeString(text, pSlot->m_Type);
+            DebugPrintf(x, y++, 0, "[%s : %d]", text, pSlot->m_RefCnt);
+        }
+        pSlot++;
+    }
 }
 
 espSys::espSys() {
@@ -631,8 +653,7 @@ void cEspVecPool::init() {
         m_pUsed[i] = 0;
     }
     ESP_VEC_BLOCK *pBlock = getBlock();
-    pBlock->m_pVec = m_Vec;
-    pBlock->m_Num = VEC_NUM;
+    pBlock->set(m_Vec, VEC_NUM);
     ESP_VEC_BLOCK *pHead = &m_FreeHead;
     pHead->clear();
     pHead->m_pNext = pBlock;
@@ -711,7 +732,24 @@ void cEspVecPool::addFree(ESP_VEC_BLOCK *pBlock) {
     joinFree();
 }
 
-INCLUDE_ASM(joinFree__11cEspVecPool);
+void cEspVecPool::joinFree() {
+    ESP_VEC_BLOCK *p = &m_FreeHead;
+    if (p->m_pNext) {
+        do {
+            ESP_VEC_BLOCK *pNext = p->m_pNext;
+            if (p->m_pVec + p->m_Num == pNext->m_pVec) {
+                p->set(p->m_pVec, p->m_Num + pNext->m_Num);
+                if (pNext->m_pNext) {
+                    pNext->m_pNext->m_pPrev = pNext->m_pPrev;
+                }
+                p->m_pNext = pNext->m_pNext;
+                deleteBlock(pNext);
+                p = &m_FreeHead;
+            }
+            p = p->m_pNext;
+        } while (p && p->m_pNext);
+    }
+}
 
 int ESP_CONTROL::isValid() {
     if (m_Magic == 0xCDCDCDCD) {

@@ -10,6 +10,7 @@
 #include "cIDManager.h"
 #include "cMovie.h"
 #include "cRoomSave.h"
+#include "cSaveLoad.h"
 #include "cScenario.h"
 #include "cSnd.h"
 #include "cSubScr.h"

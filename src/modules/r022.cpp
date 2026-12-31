@@ -11,6 +11,7 @@
 #include "cIDBase.h"
 #include "cIDManager.h"
 #include "cRoomSave.h"
+#include "cSaveLoad.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
