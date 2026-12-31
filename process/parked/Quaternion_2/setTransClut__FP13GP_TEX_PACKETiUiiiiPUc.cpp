@@ -15,7 +15,8 @@
    (3 / 13 against 2 / 10 and 2 / 12). (2) A second equal store does not count: flow takes dead stores out before it counts; written first and last it gives the 99.21% with the two stores exchanged. (3) The
    constant returned (u64): both schedulings right, but the move into $2 lies between two stores and lengthens 0x50000006 past the row of BITBLTBUF (8 / 27 against 12 / 40), so the parameters move: 89.7%; 80 orders of
    the terms and places of the two values change nothing. (4) Excluded too: a class without members or with one or two, with or without constructor, returned; a value never set, returned; conditions behind the end whose arms
-   are dead (gone before the first scheduling); do { } while (0) around the start, the end or all (33 to 75%). */
+   are dead (gone before the first scheduling); do { } while (0) around the start, the end or all (33 to 75%).
+   Set at the top of the function (`u64 addr = SCE_GS_TEXFLUSH;` beside `line`, stored in front of the others, tag.dma last): the value gets no register, reload loads it into $v0 in front of its store: 99.21% too, all registers right, li last. */
 /* how many bytes a line of a picture has; 0: not known */
 #define TEX_LINE_SIZE(size, psm, w) \
     switch (psm) { \
