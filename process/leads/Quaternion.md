@@ -10,7 +10,7 @@
   First try in cOl0c: 73.14% (from 70.5%) with `parent.Inverse(); Quaternion local = parent * rot; MtxMulRotQuaternion(.., local);`, the inverse as four single statements; no other form of the inverse is better. Still open: y, z, w of the inverse are loaded again.
 - `process/tools/vasm.py FUNC` prints a function with the vector instructions as one operation each: 10 of 12 functions of `obb` were written straight from it.
 - `Quaternion_2`: 0x4a6e10 is its `.bss`: the two buffers of packets and the next free place. Done: the four packets without a texture (line, poly3, poly4, polyG4) and three of the six functions that write
-  the transfer of a texture into a packet. Open: `setTexPack`, `setTransImage`, `setTransClut` (parked) and, not begun, `Gp_draw_polyFT4`, `Gp_draw_fan`, the three `Gp_draw_sprite..`.
+  the transfer of a texture into a packet. Open: `setTransImage` (parked) and, not begun, `Gp_draw_polyFT4`, `Gp_draw_fan`, the three `Gp_draw_sprite..`.
   What brought the first four, and is in the open five too: the points are a class with `operator int *` (`cIVec`), not `int[4]`; the loops are written out in each function, no inline function;
   in the loop over places in the picture `p` goes down in a statement of its own (`*p` then `p--`), in the other one `*p--`; one `p` for both arms; colour, its register and the registers of a point are
   plain assignments (`pPacket->rgbaq.data = ..; pPacket->rgbaq.addr = ..;`), `f32 q = 1.0f;` once; the place in the list is written out in front of the first point (`getOtNo` as an inline function only in poly3), and `!(num & 1)` is written each time.
@@ -28,7 +28,7 @@
 - The three `Gp_draw_sprite..` are done: the loop reads `pos[i - 1]`, with no pointer of its own (the compiler makes the same walking pointer, but sets it up behind the shifts of the colour, where a
   `p = &pos[1];` comes in front of them). `Gp_draw_fan` is parked again (95.96% with `-mvu0-use-vf0-vf15`): the form that matched was fitted to the old threshold.
 - `MotionGetParam`: `motion` is declared inside `if (pMotion)`.
-- `setTransImage`, `setTransClut`: 99.2%, one `li` in another place; see the heads of the parked texts.
+- `setTransClut` matches as a function with a result of 64 bits (FAKE); `setTransImage` too, but its caller `setTexTim2` then does not: see the head of the parked text.
 - A local for the value in front of a sum (`f32 dist = sqrtf(..); f32 length = dist; .. length = x * dist + dist;`) turns the operands of `add.s` round (`bendTwoParts`).
 - `min()` of `range.h` (arguments by reference) in place of `?:` keeps an address on the stack in a register of its own (`LengthPositionToGivenLine`).
 - A value that is loaded again although it was just stored, and a `b` between two constants that would be one conditional: the whole piece stood in both arms of the `if` (`lookSubjective`).
@@ -37,7 +37,7 @@
 - `Quaternion` has its four numbers also as `v[4]`: `v[i]` gives `addu this, i * 4`, `operator f32 *` the other order.
 - An array inside a struct that is aligned to 16 (`MESH::VU_PACKET`): `m_Vu[frame].texMtx[0][0]` adds only `frame * size` to `this`, the rest stands in each store. Aligned to 4, the compiler adds the place to `this` first.
 - `Quaternion_2`: `setTexPack` is done (each register copied by itself, its change right behind the copy). A transfer is written with macros (`GP_TRANS_TAG`, `_IMAGE`, `_FLUSH`, `_SET`): a method of `GP_TRANS` gives the palette's
-  transfer an address of its own, the game counts from the packet. `setTransImage`, `setTransClut` are parked with one difference in the registers.
+  transfer an address of its own, the game counts from the packet. `setTransImage` is parked.
 - A test of `Sys.m_FrameRate` whose two registers are exchanged: an inline function that takes the `f32` and returns it (`getFrameNum`).
 - `hermiteTrack`: the factor of the speed at the start is a local; with it all three functions that use it match.
 - 31 December, with `-mvu0-use-vf0-vf15`: `Gp_draw_fan` 97.83% (two registers exchanged), `Cloth::calcForce` matches as it is parked (land it when the option is on main). No change by the option: `readMotionCurveKeys` 94.16%,

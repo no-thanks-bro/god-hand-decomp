@@ -1,4 +1,16 @@
-/* 99.2%: one row in another place. `h << 32` of the size (num << 32 in setTransClut) is worked out in front of the registers of BITBLTBUF: that brought it from 85%.
+/* 100% by itself (31 December 2026), but only with a result that its caller refutes: `u64`, returned at the end: SCE_GS_TEXFLUSH; not set for an unknown psm. setTransClut stands in src/ in this form, marked FAKE.
+   Why it cannot land: setTexTim2 matches only when this function is `void` (or f32) for it; with u64, s64 or int it falls to 82.64% (the call then sets $2; about 1,900 forms of setTexTim2 tried, none better than 0.83).
+   setTexTim2Fast does not tell, and setTexTim2 does not tell for setTransClut. No sign of a file boundary between setTexTim2Fast and this function (no filling in .text).
+   What the two changes do (found with 250 to 1000 forms per second, process/tools/mini_trans.py):
+   (1) `return 63` as u64 makes a second `li $2`, which reload turns into a USE of $2: the second user of the li that the readers looked for. With int the modes differ and the second li stays.
+   (2) That li lengthens the lives by one (0x50000006: 8 / 27 against 12 / 40 of the row of BITBLTBUF). `u64 mode` = the constant part of the image's GIF tag, set at the top beside `height`, puts its li in front
+       of the `lui` of 0x50000006: 8 / 26, right again. A local for the whole tag, or for the whole TRXREG, does not do it.
+   Still open: what gives in a void function a user of $2 behind the last store that takes no place in the first scheduling. void with `height` alone: 99.15% of the instructions, only the li late; void with `mode` too: 93%.
+   Tried in this round for void, about 49,000 forms: every access (member, pointer, reference, index, walking pointer, builder class, helpers by value and by reference, helpers that return the value), constants in locals of
+   u64 / u32 / int at every place, orders of the statements, loops that run once, the C compiler (cc1 of the same build: the same code, no difference for void).
+   To get past the default without setting $2 only `goto` works; a helper that returns bool, 0 or -1 and an unset local give other code.
+   The notes of the readers before this:
+99.2%: one row in another place. `h << 32` of the size (num << 32 in setTransClut) is worked out in front of the registers of BITBLTBUF: that brought it from 85%.
    Left: `li 0x3F` (SCE_GS_TEXFLUSH) stands right behind the two constants that are stored twice (0x11000000, 0xE), ours last. The scheduler puts a constant there when two instructions wait for it, or when it is
    set first in the text; with a variable set first its store comes in front of the first tag (the last statement of the text goes first, because pPacket ends there), in the game as the second one.
    Excluded: a function that returns int (with -fpermissive), return of the constant, loops that run once, every place of the variable and of the shift, a second equal store.
@@ -17,7 +29,7 @@
    the terms and places of the two values change nothing. (4) Excluded too: a class without members or with one or two, with or without constructor, returned; a value never set, returned; conditions behind the end whose arms
    are dead (gone before the first scheduling); do { } while (0) around the start, the end or all (33 to 75%).
    Set at the top of the function (`u64 addr = SCE_GS_TEXFLUSH;` beside `line`, stored in front of the others, tag.dma last): the value gets no register, reload loads it into $v0 in front of its store: 99.21% too, all registers right, li last. */
-/* how many bytes a line of a picture has; 0: not known */
+/* how many bytes a line of a picture has; of another kind: on to the end */
 #define TEX_LINE_SIZE(size, psm, w) \
     switch (psm) { \
     case SCE_GS_PSMCT32: \
@@ -42,47 +54,42 @@
         size = (w) / 2; \
         break; \
     default: \
-        return; \
+        goto end; \
     }
-void setTransImage(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage) {
+
+u64 setTransImage(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage) {
     int line;
     TEX_LINE_SIZE(line, psm, w);
-    u32 all = line * h;
-    u32 max = (0x80000 - line) / (u32)line * line;
-    u32 size;
-    u32 num;
-    if (all < max) {
-        num = (all + line - 1) / line;
-        size = all;
-    } else {
-        num = (max + line - 1) / line;
-        size = max;
+    {
+        u32 all = line * h;
+        u32 max = (0x80000 - line) / (u32)line * line;
+        u32 size;
+        u32 num;
+        if (all < max) {
+            num = (all + line - 1) / line;
+            size = all;
+        } else {
+            num = (max + line - 1) / line;
+            size = max;
+        }
+        u32 qwc = (size + 15) >> 4;
+        u64 height = (u64)h << 32;
+        u64 mode = SCE_GIF_SET_TAG(0, 0, 0, 0, SCE_GIF_IMAGE, 0);
+        GP_TRANS_TAG(pPacket->image);
+        pPacket->image.regs.gif.data = SCE_GIF_SET_TAG(4, 1, 0, 0, SCE_GIF_PACKED, 1);
+        pPacket->image.regs.gif.addr = SCE_GIF_PACKED_AD;
+        *(u64 *)&pPacket->image.regs.bitblt = SCE_GS_SET_BITBLTBUF(0, 0, 0, tbp, tbw, psm);
+        pPacket->image.regs.bitblt.addr = SCE_GS_BITBLTBUF;
+        pPacket->image.regs.trxPos.set(SCE_GS_SET_TRXPOS(0, 0, 0, 0, 0), SCE_GS_TRXPOS);
+        pPacket->image.regs.trxReg.data = w | height;
+        pPacket->image.regs.trxReg.addr = SCE_GS_TRXREG;
+        pPacket->image.regs.trxDir.set(0, SCE_GS_TRXDIR);
+        pPacket->image.regs.imageGif.data = SCE_GIF_SET_TAG(qwc, 1, 0, 0, 0, 0) | mode;
+        pPacket->image.regs.imageGif.addr = 0;
+        GP_TRANS_IMAGE(pPacket->image, pImage, qwc);
+        GP_TRANS_FLUSH(pPacket->image, VIF1_FLUSH);
+        return SCE_GS_TEXFLUSH;
     }
-    u32 qwc = (size + 15) >> 4;
-    pPacket->image.tag.dma = DMA_TAG_CNT | 6;
-    u64 hh = (u64)h << 32;
-    pPacket->image.tag.vif[0] = VIF1_FLUSH;
-    pPacket->image.tag.vif[1] = VIF1_DIRECT | 6;
-    pPacket->image.regs.gif.data = SCE_GIF_SET_TAG(4, 1, 0, 0, SCE_GIF_PACKED, 1);
-    pPacket->image.regs.gif.addr = SCE_GIF_PACKED_AD;
-    *(u64 *)&pPacket->image.regs.bitblt = SCE_GS_SET_BITBLTBUF(0, 0, 0, tbp, tbw, psm);
-    pPacket->image.regs.bitblt.addr = SCE_GS_BITBLTBUF;
-    pPacket->image.regs.trxPos.data = SCE_GS_SET_TRXPOS(0, 0, 0, 0, 0);
-    pPacket->image.regs.trxPos.addr = SCE_GS_TRXPOS;
-    pPacket->image.regs.trxReg.data = w | hh;
-    pPacket->image.regs.trxReg.addr = SCE_GS_TRXREG;
-    pPacket->image.regs.trxDir.data = 0;
-    pPacket->image.regs.trxDir.addr = SCE_GS_TRXDIR;
-    pPacket->image.regs.imageGif.data = SCE_GIF_SET_TAG(qwc, 1, 0, 0, SCE_GIF_IMAGE, 0);
-    pPacket->image.regs.imageGif.addr = 0;
-    pPacket->image.image.dma = DMA_TAG_REF | (qwc) | DMA_ADDR(pImage);
-    pPacket->image.image.vif[0] = VIF1_NOP;
-    pPacket->image.image.vif[1] = VIF1_DIRECT | (qwc);
-    pPacket->image.flushTag.dma = DMA_TAG_CNT | 2;
-    pPacket->image.flushTag.vif[0] = VIF1_FLUSH;
-    pPacket->image.flushTag.vif[1] = VIF1_DIRECT | 2;
-    pPacket->image.flushGif.data = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
-    pPacket->image.flushGif.addr = SCE_GIF_PACKED_AD;
-    pPacket->image.texFlush.data = 0xFF;
-    pPacket->image.texFlush.addr = SCE_GS_TEXFLUSH;
+end:;
 }
+

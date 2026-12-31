@@ -340,7 +340,7 @@ void setTexTim2(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *
 void setTexTim2Fast(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *pTex0);
 void setTransImage(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage);
 void setTransImageFast(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage);
-void setTransClut(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pClut);
+u64 setTransClut(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pClut);
 
 /* a point of a polygon with a texture */
 struct GP_TEX_POINT {
@@ -1226,7 +1226,71 @@ void setTransImageFast(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w,
     pPacket->setImage(pImage, qwc, tbp, w / 64, SCE_GS_PSMCT32, w, h);
 }
 
-INCLUDE_ASM(setTransClut__FP13GP_TEX_PACKETiUiiiiPUc);
+/* how many bytes a line of a picture has; of another kind: on to the end */
+#define TEX_LINE_SIZE(size, psm, w) \
+    switch (psm) { \
+    case SCE_GS_PSMCT32: \
+    case SCE_GS_PSMCT24: \
+    case SCE_GS_PSMZ32: \
+    case SCE_GS_PSMZ24: \
+        size = (w) * 4; \
+        break; \
+    case SCE_GS_PSMCT16: \
+    case SCE_GS_PSMCT16S: \
+    case SCE_GS_PSMZ16: \
+    case SCE_GS_PSMZ16S: \
+        size = (w) * 2; \
+        break; \
+    case SCE_GS_PSMT8: \
+    case SCE_GS_PSMT8H: \
+        size = w; \
+        break; \
+    case SCE_GS_PSMT4: \
+    case SCE_GS_PSMT4HL: \
+    case SCE_GS_PSMT4HH: \
+        size = (w) / 2; \
+        break; \
+    default: \
+        goto end; \
+    }
+
+/* FAKE: the result and the goto. The instructions are those of a function with a result of 64 bits, the number of the last register, which is not set for an unknown kind of picture.
+   Nobody asks for it, and the call of setTransImage, which is built in the same way, is one without a result: void is more likely. */
+u64 setTransClut(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pClut) {
+    int line;
+    TEX_LINE_SIZE(line, psm, w);
+    {
+        u32 all = line * h;
+        u32 max = (0x80000 - line) / (u32)line * line;
+        u32 size;
+        u32 num;
+        if (all < max) {
+            num = (all + line - 1) / line;
+            size = all;
+        } else {
+            num = (max + line - 1) / line;
+            size = max;
+        }
+        u32 qwc = (size + 15) >> 4;
+        u64 height = (u64)num << 32;
+        u64 mode = SCE_GIF_SET_TAG(0, 0, 0, 0, SCE_GIF_IMAGE, 0);
+        GP_TRANS_TAG(pPacket->clut);
+        pPacket->clut.regs.gif.data = SCE_GIF_SET_TAG(4, 1, 0, 0, SCE_GIF_PACKED, 1);
+        pPacket->clut.regs.gif.addr = SCE_GIF_PACKED_AD;
+        *(u64 *)&pPacket->clut.regs.bitblt = SCE_GS_SET_BITBLTBUF(0, 0, 0, tbp, tbw, psm);
+        pPacket->clut.regs.bitblt.addr = SCE_GS_BITBLTBUF;
+        pPacket->clut.regs.trxPos.set(SCE_GS_SET_TRXPOS(0, 0, 0, 0, 0), SCE_GS_TRXPOS);
+        pPacket->clut.regs.trxReg.data = w | height;
+        pPacket->clut.regs.trxReg.addr = SCE_GS_TRXREG;
+        pPacket->clut.regs.trxDir.set(0, SCE_GS_TRXDIR);
+        pPacket->clut.regs.imageGif.data = SCE_GIF_SET_TAG(qwc, 1, 0, 0, 0, 0) | mode;
+        pPacket->clut.regs.imageGif.addr = 0;
+        GP_TRANS_IMAGE(pPacket->clut, pClut, qwc);
+        GP_TRANS_FLUSH(pPacket->clut, VIF1_FLUSH);
+        return SCE_GS_TEXFLUSH;
+    }
+end:;
+}
 
 /* what never changes in the packet of a shadow; places and depth are filled in for each picture */
 void Gp_init_kage(GP_KAGE_WORK *p) {

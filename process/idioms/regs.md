@@ -181,3 +181,5 @@ So ask for each wrong register: does the value live in one block or in the whole
   prefers it and keeps both; a cast into a second variable alone gives one register (30 forms, `pl00::kickBomb`).
 - **A loaded member that is only read by a test has a register too late (`$a0` for `$v0`), as if it lived on behind the test** -> it is stored again unchanged behind it, and that store is removed after the registers are given:
   a setter of the object with the old value as an argument, `p->set(p->m_pVec, p->m_Num + pNext->m_Num);` (`cEspVecPool::joinFree`). `p->a = p->a;` written out shows nothing: it is dropped at once.
+- **Two `lui` / `li` of one cycle whose lives differ by one instruction decide who gets the lower register** (`sched.py --regs`: uses / length): the constant part of a 64 bit tag as a local at the top (`u64 mode = SCE_GIF_SET_TAG(0, .., SCE_GIF_IMAGE, 0);`)
+  puts its `li` in front of the other. A constant that stands too late behind the registers' dealing out has a second user of its register that is gone at the end: a returned constant of the same width (`setTransClut`). Then ask the callers whether they see a result.
