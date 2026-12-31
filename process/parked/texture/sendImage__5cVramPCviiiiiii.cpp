@@ -1,6 +1,7 @@
-/* 75.19%, 129 instructions for 128. The test for 0 (beql; break 7) shows a division by pitch whose result nobody reads.
-   Open: the product pitch * h lies in LO first (mult $0; mflo $a2), ours goes to $a2 at once, so one register is missing and $s0 is saved. In all other places of the
-   game LO is taken when the only use of a product is a copy to another register. Excluded too: 40 forms of product, quotient and size, also through helpers with const &. Next: what stands between the product and the shift. */
+/* 79.23%, 130 instructions for 128. The test for 0 (beql; break 7) shows a division by pitch whose result nobody reads.
+   Found: the product lies in LO (mult $0; mflo $a2) as soon as `size = pitch * h` stands in both arms of an `if` that is gone at the end (any condition: 13 tried). So size is worked out at two places in the source, which are joined later.
+   Open: only pImage ($s0, in the game $t4). this gets $t4 here and $t6 in the game, so something is dealt out in front of this (priority 285: 4 uses, length 28) and takes $t4; pImage has 41.7 (2 uses, length 48).
+   Next: pImage used in both arms too (its test, a copy), so that more uses count; which condition a person would write there (32-bit pictures, a picture of several transfers). */
 int cVram::sendImage(const void *pImage, int psm, int bp, int bw, int w, int h, int flag, int type) {
     if (flag >= 0 && bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_TEX)) {
         return -1;
@@ -24,9 +25,16 @@ int cVram::sendImage(const void *pImage, int psm, int bp, int bw, int w, int h, 
     default:
         return 0;
     }
-    u32 size = pitch * h;
-    u32 lines = size / pitch; /* not used */
-    u32 qwc = size / 16;
+    u32 size;
+    u32 lines;
+    u32 qwc;
+    if (type) {
+        size = pitch * h;
+    } else {
+        size = pitch * h;
+    }
+        lines = size / pitch;
+        qwc = size / 16;
     p->next.dma = DMA_TAG_NEXT | 6 | DMA_ADDR(&p->ref);
     p->next.vif[1] = VIF1_DIRECT | 6;
     p->head.bitbltbuf.data = SCE_GS_SET_BITBLTBUF(0, 0, 0, bp, bw, psm);
