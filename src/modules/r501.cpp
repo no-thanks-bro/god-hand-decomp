@@ -281,11 +281,27 @@ public:
     enum { PARTS_NUM = 8 };
 
     struct Ship {
+        void setScale(const f32 &scale) { m_Scale = scale; }
+        Ship() {
+            m_Center.set(4.33f, 0.0f, 200.5f);
+            m_Start = V0001;
+            m_Damage = 0;
+            m_Pos = V0001;
+            m_Alpha = 1.0f;
+            setScale(ShipSize);
+            m_IsEnd = 0;
+            m_Speed = 0.0f;
+            m_IsSunk = 0;
+            m_IsLeaving = 0;
+            m_Height = 0.0f;
+            m_IsTarget = 0;
+            m_Pos.x = -17.0f;
+        }
         cVec WorldPosition() const {
-            if (m_State == STATE_TO_PLAYER || m_State == STATE_END) {
-                return m_Pos;
+            if (m_State != STATE_TO_PLAYER && m_State != STATE_END) {
+                return m_Center + m_Pos + cVec(0.0f, m_Height, 0.0f);
             }
-            return m_Center + m_Pos + cVec(0.0f, m_Height, 0.0f);
+            return m_Pos;
         }
 
         /* where it goes next */
@@ -302,6 +318,7 @@ public:
             } else if (CoreSave.getGameLevel() < 2) {
                 m_Speed = frand(0.12f, 0.16f);
             }
+            m_Timer = 30;
         }
         /* beside the ship of the player */
         void setStartPos() {
@@ -340,6 +357,37 @@ public:
         UFO *m_pUFO;     /* 0x84 */
         /* size 0x90 */
     };
+
+    EnemyShip(UFO *ufo) {
+        memset(m_pParts, 0, sizeof(m_pParts));
+        int num = 0;
+        for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
+            if ((*p)->field_0x2fd == 0x50) {
+                m_pParts[num] = *p;
+                if (++num == PARTS_NUM) {
+                    break;
+                }
+            }
+        }
+        m_Ship.m_Start = *m_pParts[0]->m_pPos;
+        m_Ship.setNextTarget();
+        m_Ship.m_pUFO = ufo;
+    }
+    void move() {
+        const char *names[] = {"STARTWAIT", "GAMESTARTWAIT", "MOVE", "FIRE", "WAIT", "TOPLAYER", "END", "SINKING"};
+        Sce()->debugPrint("ShipState:%s", names[m_Ship.m_State]);
+        if (isInRange(m_Ship.m_State, 0, STATE_NUM)) {
+            StateFunctions[m_Ship.m_State](m_Ship);
+        }
+        for (int i = 0; i < PARTS_NUM && m_pParts[i]; i++) {
+            m_pParts[i]->m_ModelFlag &= ~2;
+            *m_pParts[i]->m_pPos = m_Ship.WorldPosition();
+            m_pParts[i]->m_Rot = m_Ship.m_Rot;
+            m_pParts[i]->m_Color.w = m_Ship.m_Alpha;
+            m_pParts[i]->m_Scale.set(m_Ship.m_Scale, m_Ship.m_Scale, m_Ship.m_Scale);
+            m_pParts[i]->calcParts();
+        }
+    }
 
     /* the cannon did not sink it */
     void leave() {
@@ -399,7 +447,6 @@ public:
             ship.m_MoveNum++;
             if (ship.m_MoveNum < 6) {
                 ship.setNextTarget();
-                ship.m_Timer = 30;
                 ship.m_State = STATE_MOVE;
                 ship.m_IsTarget = 1;
                 ship.m_Alpha = 0.0f;
@@ -1194,7 +1241,20 @@ cR501::cR501() {
     m_IsFadeOut = 0;
 }
 
-INCLUDE_ASM(EnemyShipTask__5cR501P5cR501);
+void cR501::EnemyShipTask(cR501 *room) {
+    EnemyShip ship(room->m_pUFO);
+    ship.m_Ship.m_State = EnemyShip::STATE_START_WAIT;
+    room->m_pShip = &ship;
+    EnemyShip *p = &ship;
+    while (1) {
+        p->move();
+        if (p->m_Ship.m_IsSunk) {
+            break;
+        }
+        Sce()->sleep(1);
+    }
+    Sce()->exit();
+}
 
 void cR501::UFOTask(cR501 *room) {
     UFO ufo(room->m_pUFOModel);

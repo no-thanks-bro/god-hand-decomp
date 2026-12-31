@@ -40,7 +40,7 @@ def report(source, name, flags):
             f.write(source)
         text = subprocess.run([sys.executable, 'tools/cc.py', os.path.join(d, 'x.cpp'), '-E'], cwd=ROOT, capture_output=True)
         with open(os.path.join(d, 'x.i'), 'wb') as f:
-            f.write(text.stdout)
+            f.write(re.sub(rb'(?m)^#pragma interface.*$', b'', text.stdout))      # else the functions inside of classes are left out
         r = subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
                            ['-G0', '-g', '-fno-exceptions', '-fbyte-bool', '-dG', '-ds', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'],
                            cwd=d, capture_output=True)

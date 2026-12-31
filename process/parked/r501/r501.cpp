@@ -1,24 +1,23 @@
 /* The whole room as a draft. Compile it with `tools/try.py process/parked/r501/r501.cpp --all --image r501`.
-   Everything that is whole is in src/modules/r501.cpp, EmControlTask since 31 December 2026. Left here: game, EnemyShipTask, BossControlTask, Move, MoveScroll.
-   Scores of 31 December 2026 (2).
-   CannonGame::game 94.5% (1177 instructions, the game 1181). What brought it from 36.4%, keep it:
-   - an inline function of the class must stand in front of the one that calls it, else it is called (checkHit in front of moveShell);
-   - the parts for the mark, the camera and the word are written out in game() itself, not in inline functions: only so the places on the stack are right (an inline function gets its stack as one block);
-   - what the game reads through m_pShip + 0x8C belongs to EnemyShip (isHit, sink), what it reads through m_pShip + 0x20 to Ship (addDamage, WorldPosition);
-   - the way of a shell comes from a function that returns a Flight (makeFlight): then m_Speed is stored through the pointer;
-   - m_pHitWork->m_X and m_Y are written through a reference: DISPLAY_H is loaded behind the store.
+   Everything that is whole is in src/modules/r501.cpp, EnemyShipTask since 31 December 2026 (3). Left here: game, BossControlTask, Move, MoveScroll.
+   CannonGame::game: 1181 instructions, as the game. The score is 94.0% only because eight places on the stack (0x1AC to 0x1C0) are turned round by one; the older draft with 96.4% was
+   further away. All that was unnatural is out. What brought it here, keep it:
+   - `cCamera &cam` stands at the top of the function: the address lives over the loop, gets no register and is loaded anew at each use (0xE20, 0xE88);
+   - the alpha of the word is minInt(128, 255), by value: the compiler sees 128 only behind the pass that takes constants out of loops. A plain 128 is joined with the 128 of Site::move and becomes -0x80;
+     with a function of references, or of f32, the copy `move $v1, $v0` of m_HitTimer is missing;
+   - DisplayW() and DisplayH() (references) in the first branch; m_HitTimer without a local;
+   - checkHit stands in front of moveShell; the parts for the mark, the camera and the word are written out; isHit, sink belong to EnemyShip, addDamage, WorldPosition to Ship; makeFlight returns a Flight.
    Left in game():
-   a) hideAll: the game has the three pointers in $a1, $a0, $a1 and &m_Panel in $a3, ours $a0, $v1, $a0 and $a2; hide(no) of the class loses &m_Panel. Tried: mixed forms, hideClear outside. Nothing changed.
-   b) 10.5f of isHit is taken out of the loop here ($f21), the game loads it anew. The loop is a few instructions short (tools/loops.py: savings * life against the number); do c) and d) first. The swap of $f23 and $f24 (2 PI, PI) probably goes with it.
-   c) getHitPos: the last branch of the loop has `lw $v1, 0x1B4($sp)` (the result) behind it, ours the first instruction of the loop. Tried: two breaks, return in place of break, while with a condition, for(;;) with the step in its head.
-   d) the alpha 128 of the word: the game has 0x80 in an int register, set in front of `lw 0x2C($a0)`; a plain 128 gives -0x80. Something that the compiler folds late: min(128.0f, 255.0f) (here now, not a natural form) gives the right number, only behind the branch, where the
-      game has `move $v1, $v0` (m_HitTimer). Next: a function that takes the alpha as a number from 0 to 1 and limits it.
-   EnemyShipTask 99.4% (331 instructions, as the game; setScale takes its number by reference: only so ShipSize is loaded behind m_Pos.x). Left, two stores:
-   a) m_Height = 0 in the constructor of Ship: `sw 0x60` stands in front of `sb 0x79`, in the game behind `sb 0x7B`. Six orders of the last five stores tried, all worse. With `f32 &height = m_Height; height = 0.0f;` in front of m_IsTarget = 0 every order is right and only that store is `0x80($sp)`, the game `0x60($v0)`;
-   b) the last store, m_State = STATE_START_WAIT, is `0x20($sp)` in the game and stands behind the store into m_pShip, ours `0x20($s2)`. Tried: a setter, a reference, in the task through ship, p and room->m_pShip.
+   a) hideAll: the game has the pointers in $a1, $a0, $a1 (ours $a0, $v1, $a0), the first value in $v1 (ours $v0) and &m_Panel in $a3 (ours $a2). All of it follows from one thing:
+      when registers are given inside the block, $v0 is taken near the first value. So one more value lives there, or one instruction less stands between the first two parts.
+   b) 10.5f of isHit leaves the loop over the shells here, the game loads it anew: the second run of the loop pass finds 390 instructions and 79 * 5 = 395 is enough. The loop of the game has at least 6 instructions
+      more at that time that are gone at the end (small functions, a local). Look for them in Shell::move, checkHit, isHit, damage. The swap of $f23 and $f24 and the places on the stack probably go with it.
+   c) getHitPos: the last branch of the loop (0xAE4) has `lw $v1, 0x1B4($sp)` from behind the loop, ours the first instruction of the loop. The pass that fills the places behind branches guesses "not taken" in the game.
+      Ten forms of the loop tried, all the same or worse (the test in a function of its own: worse).
+   d) from 0xE7C on the register for loaded addresses is one further than in the game ($v1, $a0, $v0 for $v0, $v1, $a0): one use more or less in front, probably c).
    BossControlTask (97.40%, 4 places): only the registers $s5 and $s6 of the addresses of g_CollScr and "High_WAL" are exchanged. The compiler sorts them by the number of the string: with 38 or 39 literals in front of
    "High_WAL" in the file it matches, the older draft had 19. So the text is right, and literals are missing in front of the constructor. Compile it again after game(); do not change its text.
-   Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed, and C++ around fpuFraction gives 95.3 and 97.0 at best (process/leads/asm_conv_review.md, second review): nothing left to try there.
+   Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed, and C++ around fpuFraction gives 95.3 and 97.0 at best (process/leads/asm_conv_review.md, second review). Not looked at again on 31 December 2026 (3).
    Not looked at again: the FAKE in EnemyShip::leave; the place of the inline jump tables in tools/deadstrip.py. */
 #include <new>
 #include <stl_algobase.h>
@@ -350,15 +349,15 @@ public:
             m_Start = V0001;
             m_Damage = 0;
             m_Pos = V0001;
-            m_Pos.x = -17.0f;
             m_Alpha = 1.0f;
             setScale(ShipSize);
             m_IsEnd = 0;
             m_Speed = 0.0f;
             m_IsSunk = 0;
             m_IsLeaving = 0;
-            m_IsTarget = 0;
             m_Height = 0.0f;
+            m_IsTarget = 0;
+            m_Pos.x = -17.0f;
         }
         cVec WorldPosition() const {
             if (m_State != STATE_TO_PLAYER && m_State != STATE_END) {
@@ -437,7 +436,6 @@ public:
         m_Ship.m_Start = *m_pParts[0]->m_pPos;
         m_Ship.setNextTarget();
         m_Ship.m_pUFO = ufo;
-        m_Ship.m_State = STATE_START_WAIT;
     }
     void move() {
         const char *names[] = {"STARTWAIT", "GAMESTARTWAIT", "MOVE", "FIRE", "WAIT", "TOPLAYER", "END", "SINKING"};
@@ -528,7 +526,6 @@ public:
             ship.m_MoveNum++;
             if (ship.m_MoveNum < 6) {
                 ship.setNextTarget();
-                ship.m_Timer = 30;
                 ship.m_State = STATE_MOVE;
                 ship.m_IsTarget = 1;
                 ship.m_Alpha = 0.0f;
@@ -1086,6 +1083,7 @@ public:
         cam.m_Rot = cam.calcRotation(cam.m_Pos, cam.m_Target);
     }
     void game() {
+        cCamera &cam = CamManager.m_SubScrCamera;
         m_Panel.hideAll();
         while (!m_pShip->m_Ship.m_IsEnd) {
             if (isInRange(m_Cannon.m_State, 0, STATE_NUM)) {
@@ -1108,21 +1106,18 @@ public:
             if (m_Cannon.m_ShakeCount) {
                 f32 x = capVu0Sin(getTurnAngle(m_Cannon.m_ShakeCount / 15.0f)) * (m_Cannon.m_ShakeCount / 15.0f) * 0.3f;
                 f32 y = capVu0Sin(getTurnAngle(m_Cannon.m_ShakeCount / 5.0f)) * (m_Cannon.m_ShakeCount / 15.0f) * 0.15f;
-                setCamPos(CamManager.m_SubScrCamera, CameraTranslation + cVec(x, y, 0.0f));
-                setCamTarget(CamManager.m_SubScrCamera, CameraTarget + cVec(x, y, 0.0f));
+                cam.m_Pos = CameraTranslation + cVec(x, y, 0.0f);
+                cam.m_Target = CameraTarget + cVec(x, y, 0.0f);
                 m_Cannon.m_ShakeCount++;
                 if (m_Cannon.m_ShakeCount >= 15) {
                     m_Cannon.m_ShakeCount = 0;
                 }
             }
-            int timer = m_HitTimer;
-            if (timer == 0) {
+            if (m_HitTimer == 0) {
                 m_pHitWork->showFamily();
-                m_pHitWork->m_Color.c.a = (int)min(128.0f, 255.0f);
-                f32 &x = m_pHitWork->m_X;
-                x = DISPLAY_W * 0.5f;
-                f32 &y = m_pHitWork->m_Y;
-                y = DISPLAY_H * 0.45f;
+                m_pHitWork->m_Color.c.a = minInt(128, 255);
+                m_pHitWork->m_X = DisplayW() * 0.5f;
+                m_pHitWork->m_Y = DisplayH() * 0.45f;
                 m_HitSpeed = -3.5f;
                 m_HitY = 0.0f;
                 m_HitTimer++;
@@ -1525,6 +1520,7 @@ cR501::cR501() {
 
 void cR501::EnemyShipTask(cR501 *room) {
     EnemyShip ship(room->m_pUFO);
+    ship.m_Ship.m_State = EnemyShip::STATE_START_WAIT;
     room->m_pShip = &ship;
     EnemyShip *p = &ship;
     while (1) {

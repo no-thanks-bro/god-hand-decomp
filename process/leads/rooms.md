@@ -272,6 +272,8 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - A constant of a call that is loaded only behind the branches of the statements before it: these statements stand in another function (`setStartPos(); goToPlayer(20.0f, 0.09f, 1.0f);`), not in one with the constants as parameters.
 - In since 31 December 2026, evening: func_00002C50, `StateMove`, `StateWait`, `StateNeutral`. Left: `EmControlTask` (matches in the draft, waits for the option in config/compiler.json), `BossControlTask`, `EnemyShipTask`, `game`, `Move`, `MoveScroll`; what is known stands at the top of the draft.
 - `EmControlTask` is in. `game` 94.5%, `EnemyShipTask` 99.4% in the draft; what is left and what was tried stands at its top.
+- `EnemyShipTask` is in. `game` has all 1181 instructions now; what is left stands at the top of the draft. The way there: `tools/loops.py`, `tools/gcse.py` and `tools/lreg.py` see functions inside of classes since 31 December 2026.
+- An address of a global object that is loaded anew at each use (`lui; addiu` twice, with the offset of the member added): a reference or pointer declared at the top of the function (r501 `game`, `cCamera &cam`).
 - An inline function in a class that the compiler calls although the game has it in place: it stands behind its caller in the class; put it in front (r501 `checkHit`: 36 to 71%).
 - An inline function gets its stack as one block when it is put in. Slots that are used again right behind each other in a big function: the text stands in the function itself, not in helpers (r501 `game`).
 - The first round of a search loop stands in front of the loop, with the store at index 0: `p[num] = x; if (++num == MAX) break;`, not `p[num++]` (r501 `EnemyShip`: 90.6 to 97.9%).
