@@ -64,7 +64,47 @@ void cEmSetParam::setEmData(void *data) {
     }
 }
 
-INCLUDE_ASM(setEmAll__11cEmSetParam);
+void cEmSetParam::setEmAll() {
+    if (m_Stop1Time == 1) {
+        m_Stop1Time = 0;
+        return;
+    }
+    SET_EM_DATA data;
+    int num = 0;
+    u32 i;
+    for (i = 0; i < g_RoomSave.getEmNum(); i++) {
+        EM_SAVE *pSave = g_RoomSave.getEm(i);
+        if (!pSave->isAlive()) continue;
+        if (!g_EmdManager.isLoaded((eObjId)(pSave->m_IdLow | OBJ_ID_EM))) {
+            g_EmdManager.loadWait((eObjId)(pSave->m_IdLow | OBJ_ID_EM), RoomHeap, true);
+        }
+        g_EmdManager.loadSeWait((eObjId)(pSave->m_IdLow | OBJ_ID_EM), (eObjId)(pSave->m_Kind | OBJ_ID_EM), pSave->field_0x0c);
+        int id = pSave->m_IdLow + OBJ_ID_EM;
+        if (id < OBJ_ID_DEVIL && id != 0x23B) {
+            num++;
+        }
+    }
+    if (setKeptEm() == true || num != 0) {
+        loadExtraEm();
+    }
+    for (i = 0; i < g_RoomSave.getEmNum(); i++) {
+        EM_SAVE *pSave = g_RoomSave.getEm(i);
+        if (!pSave->isAlive()) continue;
+        if (pSave->m_Flag & 0x80000000) continue;
+        data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
+        data.m_Pos = pSave->getPos();
+        data.m_AngY = pSave->m_AngY * (PI / 180.0f);
+        data.field_0x28 = pSave->m_Kind + OBJ_ID_EM;
+        data.m_Flag = pSave->m_Flag;
+        data.field_0x2c = pSave->field_0x0c;
+        data.field_0x30 = pSave->m_AppPattern;
+        data.m_No = pSave->m_No;
+        cEmBase *pEm = g_EmManage.EntryEm(&data, 0, 0);
+        if (pEm && pSave->m_Hp > 0) {
+            pEm->setHp(pSave->m_Hp);
+        }
+    }
+}
 
 void cEmSetParam::loadExtraEm() {
     if (Sys.m_RoomNo == 0x506) {
@@ -102,7 +142,18 @@ void cEmSetParam::loadExtraEm() {
     loadEm((eObjId)0x220);
 }
 
-INCLUDE_ASM(createEm__11cEmSetParamP7EM_SAVE);
+cEmBase *cEmSetParam::createEm(EM_SAVE *pSave) {
+    SET_EM_DATA data;
+    data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
+    data.m_Pos = pSave->getPos();
+    data.m_AngY = pSave->m_AngY * (PI / 180.0f);
+    data.field_0x28 = pSave->m_Kind + OBJ_ID_EM;
+    data.m_Flag = pSave->m_Flag;
+    data.field_0x2c = pSave->field_0x0c;
+    data.field_0x30 = pSave->m_AppPattern;
+    data.m_No = pSave->m_No;
+    return g_EmManage.EntryEm(&data, 0, 0);
+}
 
 int cEmSetParam::setEm(u8 no) {
     if (!(g_RoomSave.m_pSave->field_0x00 & 0x80000000)) {
@@ -124,9 +175,9 @@ int cEmSetParam::setEm(u8 no) {
 void cEmSetParam::updateSetDataPos(u32 no, const cVec &pos) {
     EM_SAVE *pSave = g_RoomSave.searchEm(no);
     if (pSave) {
-        pSave->m_Pos[0] = ftoi(pos.x * 20.0f);
-        pSave->m_Pos[1] = ftoi(pos.y * 20.0f);
-        pSave->m_Pos[2] = ftoi(pos.z * 20.0f);
+        pSave->m_Pos[0] = ftoi(pos.x * EM_POS_SCALE);
+        pSave->m_Pos[1] = ftoi(pos.y * EM_POS_SCALE);
+        pSave->m_Pos[2] = ftoi(pos.z * EM_POS_SCALE);
     }
 }
 
@@ -162,7 +213,13 @@ void cEmSetParam::updateSetDataHp(u32 no, int hp) {
     }
 }
 
-INCLUDE_ASM(getSetDataPos__11cEmSetParamUi);
+cVec cEmSetParam::getSetDataPos(u32 no) {
+    EM_SAVE *pSave = g_RoomSave.searchEm(no);
+    if (pSave) {
+        return pSave->getPos();
+    }
+    return ZeroVec;
+}
 
 void cEmSetParam::stopEmSet1Time() {
     m_Stop1Time = 1;
@@ -219,9 +276,9 @@ void cEmSetParam::keepEm(cEmBase *pEm) {
     pSave->field_0x0c = pSet->field_0x2c;
     pSave->m_AppPattern = 30;
     cVec *pPos = pEm->getPos();
-    pSave->m_Pos[0] = ftoi(pPos->x * 20.0f);
-    pSave->m_Pos[1] = ftoi(pPos->y * 20.0f);
-    pSave->m_Pos[2] = ftoi(pPos->z * 20.0f);
+    pSave->m_Pos[0] = ftoi(pPos->x * EM_POS_SCALE);
+    pSave->m_Pos[1] = ftoi(pPos->y * EM_POS_SCALE);
+    pSave->m_Pos[2] = ftoi(pPos->z * EM_POS_SCALE);
     pSave->m_AngY = (s16)(pEm->getRot()->y * (180.0f / PI));
     int hp = pEm->m_Hp;
     if (hp > 0) {

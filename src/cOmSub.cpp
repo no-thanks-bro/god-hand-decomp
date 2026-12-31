@@ -352,4 +352,11 @@ void cOmSub::setReverse(bool on) {
     }
 }
 
-INCLUDE_ASM(setVibration__6cOmSubUiUifff);
+void cOmSub::setVibration(u32 begin, u32 end, f32 rateBegin, f32 rate, f32 rateEnd) {
+    m_Flag |= FLAG_VIBRATION;
+    m_VibBegin = itof(begin);
+    m_VibEnd = itof(end);
+    m_VibRateBegin = rateBegin;
+    m_VibRate = rate;
+    m_VibRateEnd = rateEnd;
+}

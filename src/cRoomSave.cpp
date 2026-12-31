@@ -147,9 +147,9 @@ u32 cRoomSave::getEmNum() {
 
 /* GUESS: the name; an enemy as the file of the room has it */
 inline void setEm(EM_SAVE *pEm, const EM_SET *pSet) {
-    pEm->m_Pos[0] = ftoi(pSet->pos.x * 20.0f);
-    pEm->m_Pos[1] = ftoi(pSet->pos.y * 20.0f);
-    pEm->m_Pos[2] = ftoi(pSet->pos.z * 20.0f);
+    pEm->m_Pos[0] = ftoi(pSet->pos.x * EM_POS_SCALE);
+    pEm->m_Pos[1] = ftoi(pSet->pos.y * EM_POS_SCALE);
+    pEm->m_Pos[2] = ftoi(pSet->pos.z * EM_POS_SCALE);
     pEm->m_AngY = (s16)(pSet->ang.y * (180.0f / PI));
     pEm->m_Flag = pSet->field_0x20;
     pEm->field_0x0c = pSet->field_0x24;

@@ -33,6 +33,7 @@ struct ITEM_FLAG {
 };
 
 #define ITEM_POS_SCALE 10.0f /* in ITEM_SAVE */
+#define ITEM_POS_UNIT 0.1f    /* and back */
 
 /* an item that lies in a room that is remembered
    GUESS: the names of the three types of this file without functions, and of their members */
@@ -41,6 +42,10 @@ struct ITEM_SAVE {
     u16 getRoomNo() { return m_RoomNo; }
     u16 getObjId() { return m_ObjId; }
     u16 getDropItem() { return m_DropItem; }
+    f32 getPosX() { return itof(m_Pos[0]) * ITEM_POS_UNIT; }
+    f32 getPosY() { return itof(m_Pos[1]) * ITEM_POS_UNIT; }
+    f32 getPosZ() { return itof(m_Pos[2]) * ITEM_POS_UNIT; }
+    f32 getAngY() { return itof(m_AngY) * 2.0f * (PI / 180.0f); }
     void setNo(u16 no) { m_No = no; }
     void setRoomNo(u16 no) { m_RoomNo = no; }
     void setObjId(u16 id) { m_ObjId = id; }

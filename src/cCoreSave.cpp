@@ -958,9 +958,51 @@ void cCoreSave::deleteSaveItem(u16 no) {
     }
 }
 
-INCLUDE_ASM(createSaveItem__9cCoreSave);
+void cCoreSave::createSaveItem() {
+    if (Sys.getStage() == 0) {
+        return;
+    }
+    if (!m_pSave) {
+        return;
+    }
+    for (u32 i = 0; i < SAVE_ITEM_NUM; i++) {
+        if (m_pSave->m_Item[i].getRoomNo() != Sys.m_RoomNo) {
+            continue;
+        }
+        cOmItem *pItem = (cOmItem *)CreateObj((eObjId)m_pSave->m_Item[i].getObjId(), OBJ_ID_NONE);
+        if (!pItem) {
+            continue;
+        }
+        pItem->m_ItemNo = m_pSave->m_Item[i].getNo();
+        pItem->Initialize();
+        pItem->m_DropItem = m_pSave->m_Item[i].getDropItem();
+        pItem->m_pPos->x = m_pSave->m_Item[i].getPosX();
+        pItem->m_pPos->y = m_pSave->m_Item[i].getPosY();
+        pItem->m_pPos->z = m_pSave->m_Item[i].getPosZ();
+        pItem->m_Rot.y = m_pSave->m_Item[i].getAngY();
+        pItem->m_ItemFlag = m_pSave->m_Item[i].m_Flag;
+    }
+}
 
-INCLUDE_ASM(translateSaveItem__9cCoreSaveUsUsRC7cMatrix);
+void cCoreSave::translateSaveItem(u16 roomTo, u16 roomFrom, const cMatrix &mtx) {
+    if (Sys.getStage() == 0) {
+        return;
+    }
+    if (!m_pSave) {
+        return;
+    }
+    for (u32 i = 0; i < SAVE_ITEM_NUM; i++) {
+        if (m_pSave->m_Item[i].getRoomNo() == roomFrom) {
+            m_pSave->m_Item[i].setRoomNo(roomTo);
+            cVec pos(m_pSave->m_Item[i].getPosX(), m_pSave->m_Item[i].getPosY(),
+                     m_pSave->m_Item[i].getPosZ());
+            pos = mtx * pos;
+            m_pSave->m_Item[i].setPosX(pos.x);
+            m_pSave->m_Item[i].setPosY(pos.y);
+            m_pSave->m_Item[i].setPosZ(pos.z);
+        }
+    }
+}
 
 int cCoreSave::getCombo(u32 combo, u32 no) {
     if (!m_pSave) {

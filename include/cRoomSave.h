@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "bit.h"
+#include "fpu.h"
 #include "vec.h"
 #include "cIDBase.h"
 
@@ -55,8 +56,15 @@ struct EM_SET {
     u8 field_0x2c[0x14]; /* 0x2C */
 };
 
+#define EM_POS_SCALE 20.0f /* in EM_SAVE */
+#define EM_POS_UNIT 0.05f  /* and back */
+
 struct EM_SAVE {
     bool isAlive() { return m_Dead != 1; }
+    cVec getPos() {
+        cVec pos(itof(m_Pos[0]) * EM_POS_UNIT, itof(m_Pos[1]) * EM_POS_UNIT, itof(m_Pos[2]) * EM_POS_UNIT);
+        return pos;
+    }
 
     s16 m_Pos[3];   /* 0x00 in 1/20 */
     s16 m_AngY;     /* 0x06 in degrees */
