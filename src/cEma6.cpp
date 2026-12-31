@@ -1190,7 +1190,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         pos.x = -pos.x;
         rot.y = -rot.y;
     }
-    if (m_MotionMode & MOTION_MIRROR) {
+    if (isMirror()) {
         switch (m_EmKind) {
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
@@ -1503,131 +1503,125 @@ void cEma6::dispHands() {
     if (m_Set.m_Flag & 8) {
         m_SeqFlag |= 0x8000;
     }
-    {
-        u32 one = 1; /* FAKE: the constant itself gives sltu in place of movz */
-        if (m_MotionMode & MOTION_MIRROR) {
-            no = 0;
-            if (m_SeqFlag & 0x80) {
-                no = one;
-            }
-            if (m_SeqFlag & 0x8000) {
-                no = 2;
-            }
-            if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
-                no = 3;
-            }
-        } else {
-            no = 0;
-            if (m_SeqFlag & 0x40) {
-                no = one;
-            }
-            if (m_SeqFlag & 0x4000) {
-                no = 2;
-            }
-            if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
-                no = 3;
-            }
+    if (isMirror()) {
+        no = 0;
+        if (m_SeqFlag & 0x80) {
+            no = 1;
         }
-        switch (no) {
-        case 0:
-        default:
-            pHand = m_pHandR[0];
-            break;
-        case 1:
-            pHand = m_pHandR[1];
-            break;
-        case 2:
-            pHand = m_pHandR[2];
-            break;
-        case 3:
-            pHand = m_pHandR[3];
-            break;
+        if (m_SeqFlag & 0x8000) {
+            no = 2;
         }
-        if (pHand) {
-            pHand->m_Flag &= ~MESH::NO_DISP;
+        if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
+            no = 3;
         }
-        if (m_EmKind == OBJ_ID_EM52) {
-            switch (no) {
-            case 0:
-            default:
-                pMesh = getMeshPtr("RH_00a");
-                if (pMesh) {
-                    pMesh->m_Flag &= ~MESH::NO_DISP;
-                }
-                break;
-            case 1:
-                pMesh = getMeshPtr("RH_01a");
-                if (pMesh) {
-                    pMesh->m_Flag &= ~MESH::NO_DISP;
-                }
-                break;
-            case 2:
-            case 3:
-                break;
-            }
+    } else {
+        no = 0;
+        if (m_SeqFlag & 0x40) {
+            no = 1;
+        }
+        if (m_SeqFlag & 0x4000) {
+            no = 2;
+        }
+        if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
+            no = 3;
         }
     }
-    {
-        u32 one = 1; /* FAKE: the constant itself gives sltu in place of movz */
-        if (m_MotionMode & MOTION_MIRROR) {
-            no = 0;
-            if (m_SeqFlag & 0x40) {
-                no = one;
-            }
-            if (m_SeqFlag & 0x4000) {
-                no = 2;
-            }
-            if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
-                no = 3;
-            }
-        } else {
-            no = 0;
-            if (m_SeqFlag & 0x80) {
-                no = one;
-            }
-            if (m_SeqFlag & 0x8000) {
-                no = 2;
-            }
-            if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
-                no = 3;
-            }
-        }
+    switch (no) {
+    case 0:
+    default:
+        pHand = m_pHandR[0];
+        break;
+    case 1:
+        pHand = m_pHandR[1];
+        break;
+    case 2:
+        pHand = m_pHandR[2];
+        break;
+    case 3:
+        pHand = m_pHandR[3];
+        break;
+    }
+    if (pHand) {
+        pHand->m_Flag &= ~MESH::NO_DISP;
+    }
+    if (m_EmKind == OBJ_ID_EM52) {
         switch (no) {
         case 0:
         default:
-            pHand = m_pHandL[0];
+            pMesh = getMeshPtr("RH_00a");
+            if (pMesh) {
+                pMesh->m_Flag &= ~MESH::NO_DISP;
+            }
             break;
         case 1:
-            pHand = m_pHandL[1];
+            pMesh = getMeshPtr("RH_01a");
+            if (pMesh) {
+                pMesh->m_Flag &= ~MESH::NO_DISP;
+            }
             break;
         case 2:
-            pHand = m_pHandL[2];
-            break;
         case 3:
-            pHand = m_pHandL[3];
             break;
         }
-        if (pHand) {
-            pHand->m_Flag &= ~MESH::NO_DISP;
+    }
+    if (isMirror()) {
+        no = 0;
+        if (m_SeqFlag & 0x40) {
+            no = 1;
         }
-        if (m_EmKind == OBJ_ID_EM52) {
-            switch (no) {
-            case 0:
-            default:
-                pMesh = getMeshPtr("LH_00a");
-                if (pMesh) {
-                    pMesh->m_Flag &= ~MESH::NO_DISP;
-                }
-                break;
-            case 1:
-                pMesh = getMeshPtr("LH_01a");
-                if (pMesh) {
-                    pMesh->m_Flag &= ~MESH::NO_DISP;
-                }
-                break;
-            case 2:
-                break;
+        if (m_SeqFlag & 0x4000) {
+            no = 2;
+        }
+        if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
+            no = 3;
+        }
+    } else {
+        no = 0;
+        if (m_SeqFlag & 0x80) {
+            no = 1;
+        }
+        if (m_SeqFlag & 0x8000) {
+            no = 2;
+        }
+        if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
+            no = 3;
+        }
+    }
+    switch (no) {
+    case 0:
+    default:
+        pHand = m_pHandL[0];
+        break;
+    case 1:
+        pHand = m_pHandL[1];
+        break;
+    case 2:
+        pHand = m_pHandL[2];
+        break;
+    case 3:
+        pHand = m_pHandL[3];
+        break;
+    }
+    if (pHand) {
+        pHand->m_Flag &= ~MESH::NO_DISP;
+    }
+    if (m_EmKind == OBJ_ID_EM52) {
+        switch (no) {
+        case 0:
+        default:
+            pMesh = getMeshPtr("LH_00a");
+            if (pMesh) {
+                pMesh->m_Flag &= ~MESH::NO_DISP;
             }
+            break;
+        case 1:
+            pMesh = getMeshPtr("LH_01a");
+            if (pMesh) {
+                pMesh->m_Flag &= ~MESH::NO_DISP;
+            }
+            break;
+        case 2:
+            break;
         }
     }
 }

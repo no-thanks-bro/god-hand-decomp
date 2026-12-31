@@ -36,6 +36,12 @@ public:
     void setWeapon(cOmWeapon *pWeapon, eObjId id);
     void holdWeapon(cOmWeapon *pWeapon, int other);
     void attachWeapon(cOmWeapon *pWeapon, int place);
+    int isMirror() { /* GUESS: the name; the motion runs with left and right exchanged */
+        if (m_MotionMode & MOTION_MIRROR) {
+            return 1;
+        }
+        return 0;
+    }
     void dispHands();
 
     GP_KAGE_WORK m_KageWork[2]; /* 0x670 */

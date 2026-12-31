@@ -83,3 +83,5 @@
   Leftovers without a source, from removed functions: `27bd0070` behind `moveAlpha`, `27bd0010` behind `endGodHandEffect` (a frame of 0x10: the menu, if its six lines share no register), `a08002f6` behind `setEventWait` and `changePl03` (each a `setRno(..)` of its own),
   a `nop` behind `setPyramidIn`; behind the type function three inline ones of the class: `ac8215f4` (`m_PlFlag &= ~flag`), `00451024` (`return m_PlFlag & flag`: such a getter may be the cause where `m_PlFlag` is loaded late), `27bd0070`.
   `isPaper()` was not in the class: its leftover is not in the game.
+- `kickBomb`, the FAKE (31 December 2026): what decides is that `pBomb` is mentioned behind the last use of `pObj`, in the block of `setThrow`; `pBomb = 0;` as the last statement of the loop matches too and is no better. Excluded: `pObj` at `setThrow` alone, each place of
+  the cast, `pBomb` or `pObj` for the whole function, the type of `pObj`, inline functions that cast, test the kind or test the place, a choice between `pObj` and 0. Open: which call or test there named the bomb once more.
