@@ -249,3 +249,18 @@ Why C++ cannot give it:
 
 ### Decided (31 December 2026): `itof` is in `include/fpu.h`
 Six full matches in three independent files (`cCoreSave`, `cEmSetParam`, `esp31`) with one unchanged text; an empty block around the plain conversion misses three of them, so the conversion is inside. The `nop` is left out (the assembler adds it).
+
+## One helper for the fraction and the remainder? (31 December 2026, a third reader; 13 places, `UFOTask`, `CannonGame::game`, `UFO::move`, `Move`, `MoveScroll`)
+
+All 11 places of the fraction match with `fpuFraction` as it is (`game` stood at 99.9 here only because of `cVec::operator+=`, which is in since then). Tried as the one text for all, the division in front and the product behind it as plain C++, percent (a dash: matches):
+| the fraction | `Move` | `MoveScroll` | `UFOTask` | `game` | `UFO::move` |
+| --- | --- | --- | --- | --- | --- |
+| `fpuFraction`, called with `x / range`, by value or by reference | 84.1 | 95.5 | - | 99.9 | - |
+| result in a variable of `$f0`, where a function returns an f32, with and without `"memory"` | 84.1 | 86.9 | 97.8 | 98.3 | 94.4 |
+| the same with x in a variable of `$f1` | 80.4 | 88.4 | 94.8 | 98.3 | 93.9 |
+| the two forms above (result anywhere, result in `$f0`) as macros | 84.1; 84.1 | 95.5; 86.9 | -; 97.8 | 99.9; 98.3 | -; 94.4 |
+| the pair with its result in `$f0`, the subtraction in C++; in two blocks | 82.2; 82.2 | 94.0; 94.0 | 96.5; 96.1 | 99.2; 99.2 | 97.9; 96.8 |
+| the pair, result in any register that x does not have | 78.5 | 89.5 | 96.5 | 99.2 | 95.2 |
+
+**No single text gives all, and none can that is built like `fpuFraction`:** the 11 places need `$f0` as used up (x stays out of it although it is free), the two others have the difference in `$f0`, which such a block can never return.
+So the remainder is a second helper or nothing; the decision of 31 December stands.

@@ -57,6 +57,14 @@ enum {
     UFO_HIT_NUM = 2,
     SHELL_NUM = 15
 };
+/* layers of the scenery */
+enum {
+    LAYER_SEA = 1, /* the first one of ten */
+    LAYER_SKY = 15,
+    LAYER_HIGH_WALL = 20, /* shown together with the collision High_WAL */
+    LAYER_BOSS_SHIP = 65,
+    LAYER_ENEMY_SHIP = 80
+};
 
 /* an angle from -PI to PI for a part of a turn */
 inline f32 getTurnAngle(f32 turn) { return fpuFraction(turn) * (PI * 2.0f) - PI; }
@@ -393,7 +401,7 @@ public:
         memset(m_pParts, 0, sizeof(m_pParts));
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->m_Layer == 0x50) {
+            if ((*p)->m_Layer == LAYER_ENEMY_SHIP) {
                 m_pParts[num] = *p;
                 if (++num == PARTS_NUM) {
                     break;
@@ -1424,7 +1432,7 @@ cR501::cR501() {
     for (int i = 0; i < LAYER_NUM; i++) {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->m_Layer == i + 1) {
+            if ((*p)->m_Layer == i + LAYER_SEA) {
                 cObj *piece = *p;
                 piece->m_FadeFar = 3500;
                 piece->m_FadeWidth = 250;
@@ -1439,7 +1447,7 @@ cR501::cR501() {
     {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->m_Layer == 15) {
+            if ((*p)->m_Layer == LAYER_SKY) {
                 m_pSky[num++] = *p;
                 if (num == SKY_NUM) {
                     break;
@@ -1450,7 +1458,7 @@ cR501::cR501() {
     {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->m_Layer == 65) {
+            if ((*p)->m_Layer == LAYER_BOSS_SHIP) {
                 m_pBossShip[num++] = *p;
                 if (num == BOSS_SHIP_NUM) {
                     break;
@@ -1458,8 +1466,8 @@ cR501::cR501() {
             }
         }
     }
-    displayScrollLayer(65, false);
-    displayScrollLayer(20, false);
+    displayScrollLayer(LAYER_BOSS_SHIP, false);
+    displayScrollLayer(LAYER_HIGH_WALL, false);
     g_CollScr.SetCollEnable("High_WAL", false);
     Sce()->taskExec((void *)CannonTask, this, -1);
     g_CollScr.SetCollEnable("EmShWAL2", false);
@@ -1586,7 +1594,7 @@ void cR501::MakeBoss2() {
     em3.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
     ((pl00 *)Getplayer())->clearMotionCam(0, 1);
     g_CollScr.SetCollEnable("EmShWAL2", false);
-    displayScrollLayer(80, false);
+    displayScrollLayer(LAYER_ENEMY_SHIP, false);
 }
 
 /* GUESS: the name */
@@ -1724,7 +1732,7 @@ void cR501::EmControlTask(cR501 *room) {
 
 void cR501::BossControlTask() {
     cR501 *room = pRoom;
-    displayScrollLayer(20, true);
+    displayScrollLayer(LAYER_HIGH_WALL, true);
     g_CollScr.SetCollEnable("High_WAL", true);
     Snd.SetBgmState(BGM_STATE_1);
     int num;
@@ -1737,7 +1745,7 @@ void cR501::BossControlTask() {
     Event.playStart(91);
     bitOff(Sys.m_RoomWorkFlag, 31);
     bitOff(Sys.m_RoomWorkFlag, 30);
-    displayScrollLayer(20, false);
+    displayScrollLayer(LAYER_HIGH_WALL, false);
     g_CollScr.SetCollEnable("High_WAL", false);
     while (Event.isPlay()) {
         if (isEventRunning()) {

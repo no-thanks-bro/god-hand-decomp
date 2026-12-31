@@ -1,7 +1,5 @@
 /* The whole room as a draft. Compile it with `tools/try.py process/parked/r501/r501.cpp --all --image r501`.
-   Everything that is whole is in src/modules/r501.cpp. Left here: game, Move, MoveScroll.
-   CannonGame::game: MATCHES as soon as `cVec::operator+=` holds its four instructions itself (process/leads/cVec_add.md, the patch beside it has everything, checked with a whole build); without that 99.92%, one `sw` four places too early.
-     In the text: the test in getHitPos uses fpuAbs(), not fabsf(): the compiler does not look past it for the same load in front, so the load stands behind both exits, as in the game.
+   Everything that is whole is in src/modules/r501.cpp. Left here: Move, MoveScroll.
    Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed. With the helpers that there are it cannot work: the game has the difference in $f0 (`sub.s $f0, $f1, $f0`), fpuFraction uses $f0 up,
      so the compiler never puts its result there; ftoi() and itof() go through a general register. Only another form of a helper could give it, all of them were tried (process/leads/asm_conv_review.md).
    The FAKE in EnemyShip::leave: the end of a loop must stand between setStartPos() and goToPlayer(), only in leave(), not in arrive(). At 12 other places 74.8 to 98.6% (an odd `nop` in front of the second copy). Without it the 1 of m_IsLeaving
@@ -65,6 +63,14 @@ enum {
     DAMAGE_MAX = 15, /* so many hits sink the ship */
     UFO_HIT_NUM = 2,
     SHELL_NUM = 15
+};
+/* layers of the scenery */
+enum {
+    LAYER_SEA = 1, /* the first one of ten */
+    LAYER_SKY = 15,
+    LAYER_HIGH_WALL = 20, /* shown together with the collision High_WAL */
+    LAYER_BOSS_SHIP = 65,
+    LAYER_ENEMY_SHIP = 80
 };
 
 extern f32 V1110[4];
@@ -416,7 +422,7 @@ public:
         memset(m_pParts, 0, sizeof(m_pParts));
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->m_Layer == 0x50) {
+            if ((*p)->m_Layer == LAYER_ENEMY_SHIP) {
                 m_pParts[num] = *p;
                 if (++num == PARTS_NUM) {
                     break;
@@ -1447,7 +1453,7 @@ cR501::cR501() {
     for (int i = 0; i < LAYER_NUM; i++) {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->m_Layer == i + 1) {
+            if ((*p)->m_Layer == i + LAYER_SEA) {
                 cObj *piece = *p;
                 piece->m_FadeFar = 3500;
                 piece->m_FadeWidth = 250;
@@ -1462,7 +1468,7 @@ cR501::cR501() {
     {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->m_Layer == 15) {
+            if ((*p)->m_Layer == LAYER_SKY) {
                 m_pSky[num++] = *p;
                 if (num == SKY_NUM) {
                     break;
@@ -1473,7 +1479,7 @@ cR501::cR501() {
     {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->m_Layer == 65) {
+            if ((*p)->m_Layer == LAYER_BOSS_SHIP) {
                 m_pBossShip[num++] = *p;
                 if (num == BOSS_SHIP_NUM) {
                     break;
@@ -1481,8 +1487,8 @@ cR501::cR501() {
             }
         }
     }
-    displayScrollLayer(65, false);
-    displayScrollLayer(20, false);
+    displayScrollLayer(LAYER_BOSS_SHIP, false);
+    displayScrollLayer(LAYER_HIGH_WALL, false);
     g_CollScr.SetCollEnable("High_WAL", false);
     Sce()->taskExec((void *)CannonTask, this, -1);
     g_CollScr.SetCollEnable("EmShWAL2", false);
@@ -1633,7 +1639,7 @@ void cR501::MakeBoss2() {
     em3.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
     ((pl00 *)Getplayer())->clearMotionCam(0, 1);
     g_CollScr.SetCollEnable("EmShWAL2", false);
-    displayScrollLayer(80, false);
+    displayScrollLayer(LAYER_ENEMY_SHIP, false);
 }
 
 /* GUESS: the name */
@@ -1771,7 +1777,7 @@ void cR501::EmControlTask(cR501 *room) {
 
 void cR501::BossControlTask() {
     cR501 *room = pRoom;
-    displayScrollLayer(20, true);
+    displayScrollLayer(LAYER_HIGH_WALL, true);
     g_CollScr.SetCollEnable("High_WAL", true);
     Snd.SetBgmState(BGM_STATE_1);
     int num;
@@ -1784,7 +1790,7 @@ void cR501::BossControlTask() {
     Event.playStart(91);
     bitOff(Sys.m_RoomWorkFlag, 31);
     bitOff(Sys.m_RoomWorkFlag, 30);
-    displayScrollLayer(20, false);
+    displayScrollLayer(LAYER_HIGH_WALL, false);
     g_CollScr.SetCollEnable("High_WAL", false);
     while (Event.isPlay()) {
         if (isEventRunning()) {

@@ -272,7 +272,7 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - `min(max(0, x), 15)` of `range.h` (references) keeps the upper limit in the register of the result; `minInt`, `limitInt` or a written-out test give other code (r501 `result`).
 - A loop `for (..; T[no + i] != 0xFF; ..)` whose first test is `xori; beqz` and whose last one is `bne` with a saved register: an inline comparison with the constant as `const int &` (`isNotSame(T[no + i], 0xFF)`); by value it is `xori` in both places. 1,300 other forms do not give it.
 - A constant of a call that is loaded only behind the branches of the statements before it: these statements stand in another function (`setStartPos(); goToPlayer(20.0f, 0.09f, 1.0f);`), not in one with the constants as parameters.
-- r501 is in but for `game` (waits for `cVec::operator+=`), `Move` and `MoveScroll` (the remainder, asm_conv_review.md).
+- r501 is in but for `Move` and `MoveScroll` (the remainder, asm_conv_review.md).
 - `EmControlTask` is in. `game` 94.5%, `EnemyShipTask` 99.4% in the draft; what is left and what was tried stands at its top.
 - `EnemyShipTask` is in. `game` has all 1181 instructions now; what is left stands at the top of the draft. The way there: `tools/loops.py`, `tools/gcse.py` and `tools/lreg.py` see functions inside of classes since 31 December 2026.
 - An address of a global object that is loaded anew at each use (`lui; addiu` twice, with the offset of the member added): a reference or pointer declared at the top of the function (r501 `game`, `cCamera &cam`).
