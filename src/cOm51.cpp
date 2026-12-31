@@ -38,7 +38,7 @@ int cOm51::Initialize() {
         }
     }
     m_PieceStep = PIECE_INIT;
-    initHp(this, 40);
+    initHp(40);
     return 1;
 }
 

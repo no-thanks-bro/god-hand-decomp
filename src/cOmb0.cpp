@@ -38,7 +38,7 @@ int cOmb0::Initialize() {
         m_pDamage->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(*(const cVec *)V0001), 2.25f);
         bitOn(m_pDamage->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
     }
-    initHp(this, 1000);
+    initHp(1000);
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
     m_SpeedMax = 1.8f;
     m_BounceRate = 0.0f;

@@ -64,7 +64,7 @@ int cOm1f::Initialize() {
             m_pDamageTake->SetDamageCollActive(true);
         }
     }
-    initHp(this, 120);
+    initHp(120);
     f32 radius = size.x * 0.5f + 0.3f;
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIXED, 0.3f);
     g_CollSolidManage.CreateSphere(this, getParts(PARTS_PRESS)->m_Mtx, cVec(0.0f, 1.0f, 0.0f), radius);

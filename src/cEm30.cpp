@@ -50,7 +50,7 @@ int cEm30::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     calcWorldParts();
     g_CollSolidManage.SetActive(this, false);
     setRotationOrder(4);
-    initHp(this, 1);
+    initHp(1);
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM30) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);

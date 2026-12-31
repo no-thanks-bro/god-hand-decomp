@@ -56,7 +56,7 @@ int cOmb5::Initialize() {
             m_pDamageTake->SetDamageCollActive(true);
         }
     }
-    initHp(this, 10);
+    initHp(10);
     setMeshDispFromLayer(LAYER_WHOLE, true);
     setMeshDispFromLayer(LAYER_BROKEN, false);
     for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {

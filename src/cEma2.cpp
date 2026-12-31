@@ -156,7 +156,7 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         setMotionInfo(this, m_pData[72] + (u32)m_pData, m_pData[73] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case 8:
-        initHp(this, 200);
+        initHp(200);
         setRno(this, R0_MOVE, MOVE_SWITCH, 0, 0);
         setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         MESH *pMesh;

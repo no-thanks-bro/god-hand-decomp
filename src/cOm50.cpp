@@ -45,7 +45,7 @@ int cOm50::Initialize() {
         m_pDamageTake->m_Flag |= 1;
         m_pDamageTake->SetDamageCollActive(true);
     }
-    initHp(this, 20);
+    initHp(20);
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIXED, 0.3f);
     g_CollSolidManage.CreateSphere(this, getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 1.9f);
     setMeshTransFromLayer(LAYER_WHOLE, false);

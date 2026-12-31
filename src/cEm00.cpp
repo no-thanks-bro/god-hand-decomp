@@ -2112,7 +2112,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             motion = m_pData[3406] + (u32)m_pData;
             seq = m_pData[3408] + (u32)m_pData;
             setRno(this, 0, 139, 2, 0);
-            initHp(this, 50);
+            initHp(50);
             frame = 40.0f;
             g_CollSolidManage.SetActive(this, false);
             m_Flag2 |= 0x100002;
@@ -2122,7 +2122,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             motion = m_pData[3406] + (u32)m_pData;
             seq = m_pData[3408] + (u32)m_pData;
             setRno(this, 0, 139, 2, 1);
-            initHp(this, 50);
+            initHp(50);
             frame = 40.0f;
             g_CollSolidManage.SetActive(this, false);
             m_Flag2 |= 0x100002;
@@ -2132,7 +2132,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             motion = m_pData[3406] + (u32)m_pData;
             seq = m_pData[3408] + (u32)m_pData;
             setRno(this, 0, 139, 2, 2);
-            initHp(this, 50);
+            initHp(50);
             frame = 40.0f;
             g_CollSolidManage.SetActive(this, false);
             m_Flag2 |= 0x100002;
@@ -2142,7 +2142,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             motion = m_pData[3406] + (u32)m_pData;
             seq = m_pData[3408] + (u32)m_pData;
             setRno(this, 0, 139, 2, 3);
-            initHp(this, 50);
+            initHp(50);
             frame = 40.0f;
             g_CollSolidManage.SetActive(this, false);
             m_Flag2 |= 0x100002;
@@ -2152,7 +2152,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             motion = m_pData[3406] + (u32)m_pData;
             seq = m_pData[3408] + (u32)m_pData;
             setRno(this, 0, 139, 2, 4);
-            initHp(this, 50);
+            initHp(50);
             frame = 40.0f;
             g_CollSolidManage.SetActive(this, false);
             m_Flag2 |= 0x100002;
@@ -2233,7 +2233,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             g_CollSolidManage.SetActive(this, false);
             setRno(this, 0, 160, 0, 0);
             SetMotion(this, m_pData[1888] + (u32)m_pData, m_pData[1889] + (u32)m_pData, 0, 0.0f, 0, 0);
-            initHp(this, 100);
+            initHp(100);
         } else if (m_Set.m_AppPattern == 30) {
             setRno(this, 0, 0, 0, 0);
             SetMotion(this, m_pData[1776] + (u32)m_pData, m_pData[1777] + (u32)m_pData, 0, 0.0f, 0, 0);

@@ -17,7 +17,7 @@
   `cCollision...`, `cDamageUnit`, `cCamera`, `cHeap`, the rest of `classes.py --top`. `cIDBase.h`, `cDvd.h`, `cIDManager.h`, `Sys.h`, `cSubScr.h` are small beginnings: extend them, no second version.
 - Part H2b: `cManager.h` (with `cUnit`), `cCollisionUnit.h`, `cDamageUnit.h` are written (`cCollisionUnit.md`). Open: `cCockBase`, `cCamera`, `cCollisionScroll`, `cCollisionSolidManage`, the rest of `classes.py --top`, `classflow.py` (allocators). `cHeap` belongs to lane 1.
 - Part H2d: `check_headers.py` compares every class with virtual functions or says `NOT COMPARED`. What it still names, for the owners of the headers:
-  `cGameObj::initHp`, `cGameObj::setPosAng`, `cPlBase::setHp`: the compiler writes a copy of every inline function of these classes, the game has none known: either a nameless function in the game is it, or they are no members.
+  `cGameObj::setPosAng`, `cPlBase::setHp`: the compiler writes a copy of every inline function of these classes, the game has none known: either a nameless function in the game is it, or they are no members.
   `cDvd`: `config/classes.csv` says 0x88 as proven, the class of the matched file has 0x1114: the rule `cleared as a whole` takes a `memset` of the first 0x88 bytes for the size; it proves only "at least".
   `cOl00`: `classes.py` line 163 takes a function for an allocator (`K.news`) only when it feeds the constructors of three classes or more: look there first.
   `cOmItem`: entry 8 of its table is `Initialize` of its own, not of `cOmBase`; its destructor calls `cDamageManage::ReleaseDamageGive`. `cMc` and `classPAD_WORK` are smaller than the game uses them.

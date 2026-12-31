@@ -37,7 +37,7 @@ int cOm49::Initialize() {
         m_pDamageGive->SetDamageCollActive(false);
     }
 
-    initHp(this, 50);
+    initHp(50);
     m_pPiece = m_Piece;
     m_PieceNum = PIECE_NUM;
     m_DamageEffId = eEffId_1;

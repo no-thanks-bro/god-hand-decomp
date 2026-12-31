@@ -22,3 +22,5 @@
   (used once more by something that is gone later), or an instruction between that disappears. Also excluded: member of a larger object with an offset, element of an array, weak, volatile, a reference, an inline function with an index. `do { } while (0)` around any of the stores adds a `nop` (89%).
 - `MoveRoomBgm` matches, all functions of `cSnd_2` are written: the first loop had to have 93 to 95 instructions in the first pass (`2` goes out in the second one only, `8`, 50 and 30 never); the four reasons to suspend a piece as
   `if .. else if ..` with the same call in each bring 95. "BMH" stands in front of the table of `SetBgmTbl` because an inline function at the top of the file has it (`compareHeadName`).
+- `cSnd_2` has no wrong leftover (31 December 2026, `deadstrip.py -v` on the file). Seven places of the game hold the end of removed functions that the source does not have: behind `GetTblPtr` [27bd0040], `GetBgmRoomAttr` [27bd0030],
+  `SetBgmTblNo` [27bd0010], `GetBgmAttr` [2c420001] and `ClearBgmDefAttr` [2c420001 ac82005c ac830058] (two tests, a setter of 0x5C and one of 0x58), `BgmEvIsReady` [27bd0010], `SetBgmLevel` [27bd0050 27bd0030 27bd0050].

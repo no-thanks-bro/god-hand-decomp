@@ -52,7 +52,7 @@ int cOmb3::Initialize() {
         m_pDamageTake->AddDamageCollCylinder(getParts(0)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), size.y, size.x * 0.7f);
         m_pDamageTake->SetDamageCollActive(true);
     }
-    initHp(this, 75);
+    initHp(75);
     m_pDamageGive[0] = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
     if (m_pDamageGive[0]) {
         cVec ofs(0.0f, 0.0f, 0.0f);

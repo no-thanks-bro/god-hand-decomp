@@ -41,7 +41,7 @@ int cOm5e::Initialize() {
         m_pDamageTake->AddDamageCollSphere(getParts(0)->m_Mtx, ofs, 1.5f);
         m_pDamageTake->m_Flag |= 1;
     }
-    initHp(this, 1000);
+    initHp(1000);
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_1, 0.3f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 1.5f, 0.0f), 1.5f);
     m_EffTimer = 0;

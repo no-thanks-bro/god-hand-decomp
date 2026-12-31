@@ -36,6 +36,12 @@ The marks that are not named here were not tried in this round (`DogRace`, `IK`,
 - `cEventSeqPlayerCommon::checkNotMotion`: not tried; four searches with one way out.
 - `cEm00::Move` (`isCollision`): an empty loop at each of 52 places changes nothing; the address of `hit` is taken in front of `ChkHit`, so the compiler saw a test in front of it.
 
+## Fourth reader, 31 December 2026: `cSndTransferList::Move`, `ElectricTask`
+
+- `cSndTransferList::Move`: a search function `next()` that is inlined (result `int`, `bool` or the pointer, the 0 stored inside or outside; `do`, `for (;;)`, `continue`): 81 to 83%, the result is tested again behind the loop. `return Move();`
+  83%: the compiler keeps a call, a function without a value is not turned into a jump. `i` in front of the outer loop with `break` 80%, a flag 50%, the restart by `i = 0` in one loop 78%. The mark stays.
+- r505 `ElectricTask`: the test as the condition of the loop (`while`, `for`, 5 forms) 61%, the loop's own flag `isLoop` 81 to 89%, inline functions for the test (value, `const bool &`, `int`, `bool`) 88 to 89.6%, `== false`, `!= true`, the
+  tests exchanged, two `if`s 86 to 88%. Only a variable with 1 in front of the loop, compared in the first test and nowhere else, matches. The mark stays.
 ## Third round, 31 December 2026
 
 - **Solved: a `goto` to a piece behind several branches = an inline function with early `return`s.** `cTaskWork::move`: `resume()` with the `switch`, `default: return;`, the two common lines behind the `switch`, and `move()` asks `m_State` afterwards.

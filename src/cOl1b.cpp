@@ -34,7 +34,7 @@ int cOl1b::Initialize() {
             m_pDamageTake->m_Flag |= 1;
         }
     }
-    initHp(this, 120);
+    initHp(120);
     m_ModelFlag |= 0x10000;
     field_0x602 = 0;
     m_IsActive = 0;

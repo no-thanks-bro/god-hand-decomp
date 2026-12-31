@@ -100,7 +100,7 @@ int cOm59::Initialize() {
     bitOff(m_pObjColl[0]->m_Flag, cCollisionScrollSolid::FLAG_ACTIVE);
     bitOff(m_pObjColl[1]->m_Flag, cCollisionScrollSolid::FLAG_ACTIVE);
     bitOff(m_pObjColl[2]->m_Flag, cCollisionScrollSolid::FLAG_ACTIVE);
-    initHp(this, 200);
+    initHp(200);
     m_ModelFlag |= MODEL_CLIP_OFF;
     bitOff(m_OmFlag, OM_FLAG_NO_SUSPEND);
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);

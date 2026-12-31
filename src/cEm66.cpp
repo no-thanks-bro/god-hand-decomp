@@ -62,7 +62,7 @@ int cEm66::Initialize() {
     m_RaderMark = -1;
     g_CollSolidManage.SetActive(this, false);
     setRotationOrder(4);
-    initHp(this, 1);
+    initHp(1);
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM66) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);

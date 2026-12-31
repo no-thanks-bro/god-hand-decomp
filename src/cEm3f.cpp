@@ -41,7 +41,7 @@ int cEm3f::Initialize() {
     g_CollSolidManage.SetActive(this, false);
     setRotationOrder(4);
     m_LockOff = 0;
-    initHp(this, 1);
+    initHp(1);
     field_0x1568 = 0;
     field_0x1564 = 0.02f;
     return 1;

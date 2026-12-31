@@ -42,7 +42,7 @@ int cOm4f::Initialize() {
     if (m_pDamageTake) {
         m_pDamageTake->AddDamageCollSphere(m_Mtx, pos, 0.5f);
     }
-    initHp(this, 9999);
+    initHp(9999);
     m_HitCheckOfs = pos;
     setOpenCloseRot(PI / 3.0f, -PI / 3.0f);
     m_Lock = false;

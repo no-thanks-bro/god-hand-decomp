@@ -30,7 +30,7 @@
 - `src/cGameObj.cpp`: the net of ways (`PathFinding.h`: points, lines, `Game.m_Path`); `searchRoute` fills `m_RoutePointNo`, `m_RoutePos`, `m_RouteDirect`. Its three searches match.
   0x2a8a08 to 0x2a9300 are the eleven functions of the C++ library's `sort()` for `NEAR_POINT`: `process/leads/stl_sort.md`.
 - `CamManager` is declared as a `cCamera`; its real class is open.
-- `initHp` is a free inline function: as a member it leaves `sh $a1, 0x548($a0)` behind `getHitCheckPos`, where the game has `sltiu $v0, $v0, 1`, the end of a removed one-line test (something `== 0`); not written, nothing shows of what.
+- `initHp` is a member that calls `setHp`: the compiler's copy of it has an even number of instructions and leaves nothing. Behind `getHitCheckPos` the game has `sltiu $v0, $v0, 1`, the end of a removed one-line test (something `== 0`); not written, nothing shows of what.
 - `cModel` (`src/cModel.cpp`): the file of a model, its meshes and parts are types in `cModel.h`. `makePacketRate` matches (sizes added up in steps, `frame` set at the top, `do { } while (++frame != 2)`).
   Parked with their reasons in `process/parked/cModel/`: `makePacketScr` (98.73%), `selectLight` (88%).
   `makeTag` (0x14d0e8) and `makeTagRate` (0x14c7e8) hold the inline product of two matrices (`lqc2 x8; vmulax ...; sqc2 x4`, once in `makeTagRate` for each block, up to five times in `makeTag`), which is not allowed yet: they stay `INCLUDE_ASM`.

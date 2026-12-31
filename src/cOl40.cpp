@@ -116,7 +116,7 @@ int cOl40::Initialize() {
     m_OmFlag |= 0x1588;
     KageInit(m_Kage, Ol40ShadowList);
     m_BaseFlag |= BASE_SHADOW_PARTS;
-    initHp(this, PartHp[PART_ALL]);
+    initHp(PartHp[PART_ALL]);
     for (u32 i = 0; i < PART_NUM; i++) {
         setPartHp(i, PartHp[i]);
     }

@@ -56,6 +56,11 @@ public:
             m_Hp = hp;
         }
     }
+    /* GUESS: the name */
+    void initHp(int hp) {
+        m_HpMax = hp;
+        setHp(hp);
+    }
 
     s8 getRaderMark() { return m_RaderMark; } /* GUESS: the name */
 
@@ -92,17 +97,5 @@ public:
 void KillMotionEffect(cGameObj *obj);
 void SetMotion(cGameObj *obj, u32 no, u32 blend, u32 flag, f32 frame, u16 mode, u16 keepEffect);
 void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *parent);
-
-/* GUESS: the name */
-inline void initHp(cGameObj *obj, int hp) {
-    obj->m_HpMax = hp;
-    obj->setHp(hp);
-}
-
-/* GUESS: the name */
-inline void setPosAng(cGameObj *obj, const cVec &pos, f32 angY) {
-    obj->setPos(pos);
-    obj->setRot(cVec(0.0f, angY, 0.0f));
-}
 
 #endif

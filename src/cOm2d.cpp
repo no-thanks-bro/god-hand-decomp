@@ -37,7 +37,7 @@ int cOm2d::Initialize() {
             m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
         }
     }
-    initHp(this, 1);
+    initHp(1);
     setMeshDispFromLayer(GROUP_PART_0, true);
     setMeshDispFromLayer(GROUP_PART_1, true);
     setMeshDispFromLayer(GROUP_PART_0 | LAYER_PIECES, false);

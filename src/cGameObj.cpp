@@ -46,7 +46,7 @@ int cGameObj::Initialize() {
     m_MotionSpeed = 1.0f;
     m_SeqSpeedOld = 1.0f;
     m_GameObjFlag = 0;
-    initHp(this, 0);
+    initHp(0);
     m_MutekiTime = 0.0f;
     m_TransFlag |= TRANS_LIGHT;
     return 1;
