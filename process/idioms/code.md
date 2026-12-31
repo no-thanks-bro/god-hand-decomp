@@ -86,6 +86,9 @@ Conditional moves: flow.md. Constants in and out of loops: loops.md. Packets and
 
 - `nop; nop` in front of `div.s`, `sqrt.s`, `div` in the middle of a block -> a statement begins there: `x = a * PI; x /= 127.0f;`. One `nop`: the division is the second instruction of its line. None, but the game has them: a local or an inline function of its own is missing. Main only (`-g`).
 - `beql x,zero; break 7` without a `div` -> the division was worked out: `n = 2560 / (w * 64)` with `w` just set.
+- One `beql x,zero; break 7`, but earlier in the block than ours (one step of priority) and the registers around it shifted -> **two** divisions by x (`/` and `%`, or any two): the compiler
+  prints no second test when it depends on the first. x must be used behind both (the product), else the second test lengthens the life of its neighbours (`cVram::sendImage`).
+- `mult $0,a,b; mflo` in place of `mult d,a,b` -> the product was joined with a second insn by the combine pass: it stands in both arms of an `if`, or again in one, and that `if` is gone.
 - Order of the test against the load: order.md.
 - **`index << 2` (or another small expression of a variable) is computed again though it was computed before, ours keeps it in a saved register** -> somewhere the variable goes to an inline function by reference
   (`inline bool isNoHand(const int &hand)`): each use then has its own copy, and the pass that joins equal expressions misses it (`cEm00::createBomb`).

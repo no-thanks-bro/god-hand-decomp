@@ -2,7 +2,6 @@
 #include "Sys.h"
 #include "bit.h"
 #include "cOtManager.h"
-#include "include_asm.h"
 #include "moji.h"
 #include "mtx.h"
 #include "vec.h"
@@ -195,7 +194,52 @@ int cVram::sendPack(const TEX_PACK::TRANS *pTrans, int bp, int flag, int type) {
     return 0;
 }
 
-INCLUDE_ASM(sendImage__5cVramPCviiiiiii);
+int cVram::sendImage(const void *pImage, int psm, int bp, int bw, int w, int h, int flag, int type) {
+    if (flag >= 0 && bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_TEX)) {
+        return -1;
+    }
+    if (m_TransNum == TRANS_MAX) {
+        return -1;
+    }
+    IMAGE_TRANS *p = &m_Trans[m_TransNum][Sys.m_FrameNo & 1];
+    m_TransNum++;
+    int pitch;
+    switch (psm) {
+    case SCE_GS_PSMCT32:
+        pitch = w * 4;
+        break;
+    case SCE_GS_PSMT8:
+        pitch = w;
+        break;
+    case SCE_GS_PSMT4:
+        pitch = w / 2;
+        break;
+    default:
+        return 0;
+    }
+    u32 size = pitch * h;
+    u32 lines = size / pitch; /* not used */
+    /* FAKE: the game divides by pitch twice and uses neither result; that the second one stood in this test, and the size behind it, is a guess */
+    if (size % pitch) {
+        size = pitch * h;
+    }
+    u32 qwc = size / 16;
+    p->next.dma = DMA_TAG_NEXT | 6 | DMA_ADDR(&p->ref);
+    p->next.vif[1] = VIF1_DIRECT | 6;
+    p->head.bitbltbuf.data = SCE_GS_SET_BITBLTBUF(0, 0, 0, bp, bw, psm);
+    p->head.trxreg.data = SCE_GS_SET_TRXREG(w, h);
+    p->head.imagetag.data = SCE_GIF_SET_TAG(qwc, 1, 0, 0, SCE_GIF_IMAGE, 0);
+    p->ref.dma = DMA_TAG_REF | qwc | DMA_ADDR(pImage);
+    p->ref.vif[1] = VIF1_DIRECT | qwc;
+    if (type == TYPE_DEFAULT || type == TYPE_3) {
+        OtManager.add(OT_TYPE_1, 14, p, &p->end);
+    } else if (type == TYPE_COCKPIT) {
+        OtManager.add(OT_TYPE_6, 8, p, &p->end);
+    } else if (type == TYPE_ALPHA) {
+        OtManager.add(OT_TYPE_1, 2, p, &p->end);
+    }
+    return 0;
+}
 
 int cVram::sendImage32(const void *pImage, int psm, int bp, int bw, int w, int h, int flag, int type) {
     if (flag >= 0 && bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_TEX)) {
