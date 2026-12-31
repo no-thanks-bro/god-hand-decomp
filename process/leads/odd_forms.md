@@ -93,6 +93,22 @@ Tested means: the plainer form was compiled and every function of the file compa
 - r205 `taskOpenDoor`: 36 plain loops (`way` from 0, `door->m_pPos->z +=`): at most 82.6%, the loop is turned round.
 - Not reached: `ChkLine`, `checkLineSolid`, `DogRace::moveBet`, the statement without effect (`R1_arenaStand`, `checkPlCamera`: only read; a store that is removed after the registers are given).
 
+## Fifth round, 31 December 2026
+
+- **Solved: a jump back to the top that is no loop for the compiler = an inline function that ends with a call of itself** and has a result (`return moveNow();`): the compiler turns it into a jump, without the notes of a loop.
+  `cSndTransferList::Move`. Without a result (`void`) it stays a call.
+- `main`: matches in the same way: everything from `gameInit()` on as `inline int gameLoop()`, behind `softReset()` `return gameLoop();`, and `main` ends with `return gameLoop();`. Not taken: the `goto` says the same more plainly; for the main session.
+- `getTrackKey8`, `16`, `Float`: 886 more forms of `Float` (a test behind the loop on the same condition as the `break`, which the compiler could have joined; the search as a function that gives the key, the number or `bool`; a `switch`): at most 53% of the lines.
+  Cause: the end of the first loop runs into `return` of the last key and the found key goes past it. Without a jump only a test behind the loop can say which it was, and the compiler never follows a known value through the place where both ways meet.
+- The statement without effect (`R1_arenaStand`, `checkPlCamera`): what keeps the address has to be alive until the registers are given. Refuted (76 forms), because all of it is gone before: a reference to the member that is not used, an argument that is
+  not read, an empty debug function, a member read into a local, getters, `? :`, both arms equal (that leaves the test). Left are a store of the member to itself (also as setter with getter), and a result that nobody reads if it needs
+  more than one branch: `if (m_Mode == 1 || m_ModeOld == 1) ret = 1;`. The game does not show which.
+- `DogRace::moveBet`: any question for `m_Flag58c` behind `moveTestKey()` matches whose answer nobody uses: `bitCk`, `flagTest`, the line of the test keys of Slot1 and Slot2 (`if (bitCk(.., FLAG58C_TEST) && (Sys.m_Key.m_Onon & ..)) { }`) with nothing in it, a test switched off with `&& 0`. The game does not show which; without it 97.24%, the key asked through an inline function 96 to 97%.
+- `ChkLine`: two of the three empty loops are enough: in front of the `if`, and at the end of its `else`. A clamp function with a result, `min()`, `? :`, one real `do { .. break; .. } while (0)` or `while (1)` around the piece: at most 97.10%.
+- `checkLineSolid` (`isHit`): the search for the object as an inline function 88 to 89%, `(*pObjNum)++` for `= 1` 85%, setters 97.8%.
+- `cActionButton::move`: 30 more forms (the call in a function of its own with `g_Sce` or `Sce()`, the key and `m_Push` in one function, the function as a pointer or reference in a local): `g_Sce` 99.32%, `Sce()` 81%, a reference to `m_Push` 77%.
+- `checkNotMotion`: only read. Six values leave the four searches; in the game they are in registers or were moved to the stack by the compiler. A function would need references or a struct, and both put them on the stack.
+- `dbObj` has no mark any more.
 ## Second half of the audit, 31 December 2026: stopped early, what is done and what is left
 
 Every change was compiled by itself and the whole object (code, data, references, symbols) compared with the one before.
