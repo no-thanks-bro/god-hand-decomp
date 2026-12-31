@@ -16,6 +16,7 @@
 #include "espEmitter.h"
 #include "espSys.h"
 #include "espWork.h"
+#include "main.h"
 #include "memory.h"
 #include "mesh.h"
 #include "mt19937.h"
@@ -229,8 +230,6 @@ public:
         }
     }
 };
-
-extern int EffectTime; /* of the last MoveEffect. GUESS: the name */
 
 void MoveEffect() {
     EffectTime = *T1_COUNT;

@@ -1,6 +1,9 @@
 # `main` (0x30ac40, 27 functions, 14,664 bytes)
 
-Open: `setDispEnv` and `clearVram`, parked in `process/parked/main/`, each says what is stuck. All others are in `src/main.cpp`.
+The file is whole. `"MAIN"` (first literal behind "bad_alloc") is a mark for measuring the time as in `Move` (`markTime`, `main.h`); its place in `main` is a guess.
+`clearVram`: `(addr >> 8) + i * 4` with `s64 addr = 0` in front of the first loop: the sum with a number of 64 bits is no step that the loop pass takes together with the shift for the `short` parameter.
+`setDispEnv`: the plain order, one picture after the other (FFMD, colour, then dispfb, draw01, draw02 of 0 and the same of 1, then DX, DY of both). Found by a search over orders of whole groups, each group in the order of the structure.
+`goto restart` in `main`: 48 forms with an outer loop (`while`, `for`, `do`, an inline function for the inner one) all give 83.33%: the constants then leave the outer loop too (`lui` in front of `func_0030E538()`), in the game they are loaded behind `gameInit()`.
 `main`: a pointer `pSys` set behind `gameInit()`, used for the frame rate members, `m_Field` and `m_FrameNo`; plain `Sys` for the flags, `isType578()` and `m_Rand`.
 `drawScaledPicture`: the parked text matched as it stood once the option `-mvu0-use-vf0-vf15` was there.
 
@@ -15,6 +18,6 @@ What was learned:
 - `VSyncCount`, `DispPacketReady` and `TimerCount` are `volatile`: a store to one never goes into a delay slot, and `VSyncCount >= 0` (always true, it has no sign) leaves a load that nobody uses in `main` and `VSyncHandler`.
 - `setDispEnv`: `a.F = b.F = value` on bit fields of 32 bits gives a copy of the value for each (`andi; daddu; dsll32` twice), on fields of 64 bits one value for both; the fields of `sceGsDispfb` are 32 bits wide.
 - `sceGsDBuffDc` has bit fields now (`disp[0].display.DX += ..`), as `setDispEnv` shows.
-- .bss from 0x752AF0 to 0x752C00 has no user; 0x752D3C is only set to 0.
+- .bss begins at 0x752C00. The five pictures of `initDispTex` (0x752780) are the entries 250 to 254 of `TexWork`, which has 256 (`tim2`, up to 0x752BA0). The times (`FrameTime` ... `MoveTime`) all stand in main: variables declared in a header come first in .bss, in the order of their declarations.
 - `systemInit`: `cSys *sys = &Sys` for the first and the last use only, plain `Sys` between them. `checkSoftReset`: the mask in a local in front of an `if` that does not use it, so that its constant is loaded in the branch slot.
 - `sceGsDisplay` has u32 fields, the other registers u64.

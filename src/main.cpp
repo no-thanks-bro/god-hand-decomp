@@ -1,3 +1,4 @@
+#include <new>
 #include "main.h"
 #include "Sys.h"
 #include "bg_mode.h"
@@ -52,7 +53,8 @@ enum {
 };
 
 enum {
-    DISP_TEX_ADDR = 0xE00 /* where the picture that is drawn lies in the memory of the GS, as a texture */
+    DISP_TEX_ADDR = 0xE00, /* where the picture that is drawn lies in the memory of the GS, as a texture */
+    DISP_DEPTH_ADDR = 0x1F00 /* and its depths */
 };
 
 /* a value and the number of its register, p goes on behind them */
@@ -114,12 +116,22 @@ u32 FLICKER_OFS = 16;    /* the distance of the neighbours in sixteenths of a li
 volatile int TimerReset = 0; /* 1: the interrupt of the picture sets the counter of timer 0 to 0, once */
 u8 FIELD_OFS = 8;        /* how much lower the second half picture lies, in sixteenths of a line */
 
-static DISP_TEX DispTex[5];
-extern int D_00752D3C; /* only set to 0 */
 cTaskManager GlobalTask;
 u32 *PlFile[PL_FILE_NUM];
-int SyncTime; /* the time from the last one until the picture was ready, with the sign changed */
-u128 DispPacket[0x100]; /* draws the finished picture into the one that is shown */
+int SyncTime;
+int UnusedTime1[2];
+int FrameTime;
+int UnusedTime2;
+int ObjTime;
+int CollisionTime;
+int EffectTime;
+int UnusedTime3;
+u32 FilterTime;
+int UnusedTime4[11];
+int D_00752D3C;
+int UnusedTime5;
+int MoveTime;
+u128 DispPacket[0x100] __attribute__((aligned(128))); /* draws the finished picture into the one that is shown */
 volatile u32 VSyncCount;         /* pictures of the television since the last frame */
 volatile int DispPacketReady;    /* DispPacket waits to be sent */
 volatile u32 TimerCount;         /* the same as VSyncCount from timer 0 */
@@ -222,6 +234,7 @@ restart:
             pSys->m_Unknown560 = 2;
             pSys->m_Unknown564 = 1;
         }
+        markTime("MAIN"); /* GUESS: the place */
         Movie.Move();
         VSyncCount = 0;
         TimerCount = 0;
@@ -630,26 +643,65 @@ void swapDisplay() {
     setDispEnv();
 }
 
-INCLUDE_ASM(setDispEnv__Fv);
+void setDispEnv() {
+    sceGsDBuffDc *db = &Sys.m_DBuff;
+
+    sceGsSetDefDBuffDc(db, SCE_GS_PSMCT32, DISPLAY_W, DISPLAY_H, 2, SCE_GS_PSMZ16S, 1);
+    db->disp[0].smode2.FFMD = 0;
+    db->disp[1].smode2.FFMD = 0;
+    u64 rgbaq = SCE_GS_SET_RGBAQ(Sys.m_BgColor & 0xFF, (Sys.m_BgColor & 0xFF00) >> 8, (Sys.m_BgColor >> 16) & 0xFF, 0, PACKET_Q_ONE);
+    db->clear0.rgbaq.data = rgbaq;
+    db->clear1.rgbaq.data = rgbaq;
+    db->disp[0].dispfb.FBP = 0;
+    db->disp[0].dispfb.PSM = DISPLAY_PSM;
+    db->draw01.frame.FBP = DISP_TEX_ADDR / 32;
+    db->draw01.frame.PSM = SCE_GS_PSMCT32;
+    db->draw01.zbuf.ZBP = DISP_DEPTH_ADDR / 32;
+    db->draw02.frame.FBP = DISP_TEX_ADDR / 32;
+    db->draw02.frame.PSM = SCE_GS_PSMCT32;
+    db->draw02.zbuf.ZBP = DISP_DEPTH_ADDR / 32;
+
+    db->disp[1].dispfb.FBP = 0;
+    db->disp[1].dispfb.PSM = DISPLAY_PSM;
+    db->draw11.frame.FBP = DISP_TEX_ADDR / 32;
+    db->draw11.frame.PSM = SCE_GS_PSMCT32;
+    db->draw11.zbuf.ZBP = DISP_DEPTH_ADDR / 32;
+    db->draw12.frame.FBP = DISP_TEX_ADDR / 32;
+    db->draw12.frame.PSM = SCE_GS_PSMCT32;
+    db->draw12.zbuf.ZBP = DISP_DEPTH_ADDR / 32;
+
+    db->disp[0].display.DX += Sys.m_DispX;
+    db->disp[1].display.DX += Sys.m_DispX;
+    db->disp[0].display.DY += Sys.m_DispY;
+    db->disp[1].display.DY += Sys.m_DispY;
+    if (Sys.isType578()) {
+        db->disp[0].display.MAGH = db->disp[1].display.MAGH = 5;
+        db->disp[0].dispfb.FBW = db->disp[1].dispfb.FBW = DISPLAY_OUT_W / 64;
+        db->disp[0].display.DW = db->disp[1].display.DW = DISPLAY_OUT_W * 6 - 1;
+        db->disp[0].display.DH = db->disp[1].display.DH = DISPLAY_OUT_H - 1;
+        db->disp[0].display.DX -= 50;
+        db->disp[1].display.DX -= 50;
+    }
+}
 
 /* a picture of the GS memory in the list, as large as the picture on the screen */
 #define SET_DISP_TEX(p, addr, psm, th) \
-    (p)->m_On = 1; \
-    (p)->m_No = 0xFF; \
-    (p)->m_Unknown2 = 0; \
-    (p)->m_W = DisplayW(); \
-    (p)->m_H = DisplayH(); \
-    (p)->m_Unknown8 = 0; \
-    (p)->m_Tex0 = SCE_GS_SET_TEX0(addr, (DisplayW() + 63) / 64, psm, Tim2GetLog2(DisplayW()), th, 1, 0, 0, 0, 0, 0, 0); \
-    (p)->m_Tex1 = 0
+    (p)->used = 1; \
+    (p)->type = TEX_WORK::TYPE_NONE; \
+    (p)->clutNum = 0; \
+    (p)->w = DisplayW(); \
+    (p)->h = DisplayH(); \
+    (p)->pImage = NULL; \
+    *(u64 *)&(p)->tex0 = SCE_GS_SET_TEX0(addr, (DisplayW() + 63) / 64, psm, Tim2GetLog2(DisplayW()), th, 1, 0, 0, 0, 0, 0, 0); \
+    (p)->tex1 = 0
 
 void initDispTex() {
-    DISP_TEX *p = DispTex;
+    TEX_WORK *p = &TexWork[TEX_WORK_DISP];
     SET_DISP_TEX(p, 0, SCE_GS_PSMCT32, 8);
     p++;
     SET_DISP_TEX(p, DISP_TEX_ADDR, SCE_GS_PSMCT32, 8);
     p++;
-    SET_DISP_TEX(p, 0x1F00, SCE_GS_PSMCT16S, 4);
+    SET_DISP_TEX(p, DISP_DEPTH_ADDR, SCE_GS_PSMCT16S, 4);
     p++;
     SET_DISP_TEX(p, FILTER_ADDR, SCE_GS_PSMCT32, 8);
     p++;

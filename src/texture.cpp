@@ -149,7 +149,7 @@ int cVram::loadStatic(void *pFile, int kind) {
 }
 
 s16 cVram::findPack(const void *pPack) {
-    int num = 256;
+    int num = TEX_WORK_NUM;
     int no = 0;
     if (pPack == NULL) {
         return 0;

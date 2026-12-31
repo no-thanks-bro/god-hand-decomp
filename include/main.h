@@ -5,22 +5,6 @@
 #include "types.h"
 #include "objId.h"
 
-/* GUESS: the names; the picture on the screen as a texture for the filters */
-struct DISP_TEX {
-    u8 m_On;          /* 0x00 */
-    u8 m_No;          /* 0x01 0xFF: it is not in the list */
-    u8 m_Unknown2;    /* 0x02 */
-    u16 m_W;          /* 0x04 */
-    u16 m_H;          /* 0x06 */
-    int m_Unknown8;   /* 0x08 */
-    u8 m_UnknownC[0xC]; /* 0x0C */
-    u64 m_Tex0;       /* 0x18 */
-    u64 m_Tex1;       /* 0x20 */
-    u8 m_Unknown28[0x88]; /* 0x28 */
-
-    void set(u32 addr, u32 psm);
-};
-
 /* a file of the player: its object, and its place in PlFile */
 struct PL_FILE_TBL {
     eObjId m_Id;
@@ -35,7 +19,25 @@ enum {
 
 extern u32 *PlFile[PL_FILE_NUM];
 extern const PL_FILE_TBL *PlFileTbl;
-extern int FrameTime; /* GUESS: the name; how long the last frame took */
+
+/* How long the parts of a frame took, in counts of T1; most count with the sign changed. GUESS: the names */
+extern int SyncTime;       /* from the last picture until the next one was ready */
+extern int UnusedTime1[2]; /* nothing uses these in this version */
+extern int FrameTime;      /* the last frame */
+extern int UnusedTime2;
+extern int ObjTime;
+extern int CollisionTime;
+extern int EffectTime;     /* the last MoveEffect */
+extern int UnusedTime3;
+extern u32 FilterTime;
+extern int UnusedTime4[11];
+extern int D_00752D3C;     /* only set to 0 */
+extern int UnusedTime5;
+extern int MoveTime;
+
+/* Names the next part for measuring the time; it does nothing in this version. GUESS: known are only its texts */
+inline void markTime(const char *) {
+}
 
 void SetEventFrame(int frame);
 void loadPlayer(eObjId id);

@@ -12,14 +12,13 @@
 #include "libgraph.h"
 #include "libvu0.h"
 #include "moji.h"
+#include "main.h"
 #include "mtx.h"
 #include <new>
 #include "Sys.h"
 
 void ObjTrans();
 void Trans_Clipmatrix_set();
-
-extern u32 FilterTime; /* GUESS: the name; how long the filters take, in counts of T1 */
 
 void Draw_Line2(const cVec *pos, u32 num, u32 color, bool zTest) {
     if (bitCkTop(Sys.m_Flag58c, 1)) {

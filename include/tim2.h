@@ -116,7 +116,8 @@ struct TEX_FLUSH {
 struct TEX_WORK {
     enum {
         TYPE_TIM2 = 0,
-        TYPE_PACK = 1
+        TYPE_PACK = 1,
+        TYPE_NONE = 0xFF /* it was never loaded. GUESS: the name */
     };
 
     u8 used;            /* 0x00 */
@@ -138,7 +139,8 @@ struct TEX_WORK {
 } __attribute__((aligned(16)));
 
 enum {
-    TEX_WORK_NUM = 250
+    TEX_WORK_NUM = 256,
+    TEX_WORK_DISP = 250 /* from here on: the pictures that lie in the memory of the GS all the time (initDispTex) */
 };
 
 extern TEX_WORK TexWork[TEX_WORK_NUM];

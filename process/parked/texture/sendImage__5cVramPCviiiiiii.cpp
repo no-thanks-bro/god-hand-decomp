@@ -1,7 +1,11 @@
 /* 79.23%, 130 instructions for 128. The test for 0 (beql; break 7) shows a division by pitch whose result nobody reads.
    Found: the product lies in LO (mult $0; mflo $a2) as soon as `size = pitch * h` stands in both arms of an `if` that is gone at the end (any condition: 13 tried). So size is worked out at two places in the source, which are joined later.
    Open: only pImage ($s0, in the game $t4). this gets $t4 here and $t6 in the game, so something is dealt out in front of this (priority 285: 4 uses, length 28) and takes $t4; pImage has 41.7 (2 uses, length 48).
-   Next: pImage used in both arms too (its test, a copy), so that more uses count; which condition a person would write there (32-bit pictures, a picture of several transfers). */
+   Why pImage gets $t4 in the game (read from the lists of the allocator, 31 December): local allocation gives the value `pImage & 0xFFFFFFF` the register $t4, so pImage PREFERS $t4 and this, dealt out earlier,
+   leaves it free and takes $t6. Ours gives that value $t3 and there is no preference: one more value of the block must be alive in the first part of it (in ours bp shifted by 32 lies in $a3, in the game in $t1).
+   Proof: `u64 size = pitch * h; u32 qwc = (u32)size >> 4;` (127 instructions, no LO, no test for 0) has pImage in $t4, this and p in $t6 and nearly all values of the block in the game's registers.
+   No match in 15,000 texts of which each was compiled: types of pitch, size, lines, qwc; what is divided; parts of the work inside the `case`s; widening products (they give `mflo` with more instructions).
+   Next: what makes one more value live there without 64 bits (a second count or size that is folded late), together with the test for 0. */
 int cVram::sendImage(const void *pImage, int psm, int bp, int bw, int w, int h, int flag, int type) {
     if (flag >= 0 && bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_TEX)) {
         return -1;

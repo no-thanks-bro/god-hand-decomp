@@ -28,10 +28,6 @@
 #include "Sys.h"
 #include "worldLight.h"
 
-/* Names the next part for measuring the time; it does nothing in this version. GUESS: known are only its texts */
-inline void markTime(const char *) {
-}
-
 /* everything in the game moves by one frame */
 void Move() {
     markTime("");

@@ -75,6 +75,8 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
 
 ## Counters and pointers
 
+- A counter `x += 4` is set to 0 behind the constants that leave the loop (`lui; lui; daddu s1,zero`), next to a plain counter; its shift for a `short` parameter stays in the loop ->
+  `(addr >> 8) + i * 4` with `s64 addr = 0` at the top of the function: a start of 64 bits in the sum (`clearVram`, 95% to a match).
 - `mult` of 0 with a size in front of a loop -> the counter is set to 0 at its declaration at the top; the `for` has no first part.
 - `daddu a0,a1,zero` for the second of two zeros -> `u32 i = 0; u32 sum = 0; for (i = 0; ..)`.
 - A counter needs half its priority -> it was set to a zero that is known already: `int no = 0;` in front of the loop, `no = 0;` again before the inner one, and `no` is read somewhere.

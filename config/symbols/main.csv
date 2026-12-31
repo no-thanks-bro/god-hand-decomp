@@ -53,7 +53,6 @@ main,0x3c11a0,FILTER_HF,ours
 main,0x3c11a4,DISPLAY_OUT_W,ours
 main,0x3c11a8,DISPLAY_OUT_H,ours
 main,0x3c11c4,DISPLAY_FULL_H,ours
-main,0x752780,DispTex,ours
 main,0x752ce4,SyncTime,ours
 main,0x752d80,DispPacket,ours
 main,0x753d80,VSyncCount,ours
@@ -62,3 +61,4 @@ main,0x753d88,TimerCount,ours
 main,0x753dc0,ClearImage,ours
 main,0x30e568,__static_initialization_and_destruction_0$main,static
 main,0x30e598,_GLOBAL_$I$src_main.cpp,static
+main,0x4505d8,PlFileData,ours

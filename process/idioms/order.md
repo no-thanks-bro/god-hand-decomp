@@ -96,3 +96,5 @@ another statement was the last one: move one that needs a constant (a float) to 
 - A load from a table and the address of the next load the other way round -> the table is `const` (look whether it stands in `.rodata`): then its loads do not wait for stores (`SdePanVolGet`, 97% to a match).
 - The same load stands behind two branches that follow each other (`bne; lw v1` .. `bc1f; lw v1`), ours has it once -> ours found the second superfluous (`redundant_insn`): the search back ends at a label or after 10 entries,
   deleted instructions counted. So something that vanished late lies between the two tests. An `asm volatile` between them ends it too: `fpuAbs()` for `fabsf()` (r501 `game`).
+- Many stores to the fields of one structure, only the order open -> a search over the order of whole groups (each group plain, in the order of the structure; one part after the other against field by field),
+  many versions as functions of one file, compared word by word: 135 a second. The plain order came out in 3 minutes (`setDispEnv`), where a search over single statements gave an unnatural one of 95%.
