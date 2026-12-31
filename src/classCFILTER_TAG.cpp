@@ -1154,7 +1154,7 @@ void classCFILTER_TAG::addSmall(int from, int to, int x, int y, int alpha) {
 }
 
 void classCFILTER_TAG::Filter_main() {
-    if (isFlag(Sys.m_StopFlag2, 0x4000000)) {
+    if (isFlag(Sys.m_StopFlag2, cSys::STOPFLAG2_FILTER)) {
         return;
     }
     cSys *pSys = &Sys;
@@ -1200,10 +1200,10 @@ void classCFILTER_TAG::Filter_main() {
     if (m_Flag & FLAG_DEPTH_LEVEL) {
         drawDepthLevel();
     }
-    if ((m_Flag & FLAG_GRAY) || flagTest(Sys.m_Flag584, 5)) {
+    if ((m_Flag & FLAG_GRAY) || flagTest(Sys.m_Flag584, cSys::FLAG584_GRAY)) {
         drawGray();
     }
-    if ((m_Work.m_Flag & FILTER_WORK::FLAG_SEPIA) || (Sys.m_Flag584 & 0x20000) || (m_Work.m_Flag & FILTER_WORK::FLAG_MONO)) {
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_SEPIA) || (Sys.m_Flag584 & cSys::MASK584_SEPIA) || (m_Work.m_Flag & FILTER_WORK::FLAG_MONO)) {
         drawMonoClut();
     } else {
         m_MonoAlpha = 0;
@@ -1356,7 +1356,7 @@ void classCFILTER_TAG::drawMonoClut() {
     cSys *pSys = &Sys;
     u32 frame;
 
-    if ((m_Work.m_Flag & FILTER_WORK::FLAG_SEPIA) || (Sys.m_Flag584 & 0x20000)) {
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_SEPIA) || (Sys.m_Flag584 & cSys::MASK584_SEPIA)) {
         m_Work.m_MonoClut.m_ColorNum = 4;
         m_Work.m_MonoClut.m_ColorPos[0] = 0;
         m_Work.m_MonoClut.m_ColorPos[1] = 20;
@@ -1734,7 +1734,7 @@ void classCFILTER_TAG::drawDepthBlur2() {
     u32 disp;
     int half; /* GUESS: the name; moves the picture for the second half picture, now it never does */
 
-    if (!(pSys->m_Flag5e4[0] & 0x20000000)) {
+    if (!(pSys->m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         return;
     }
     if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */

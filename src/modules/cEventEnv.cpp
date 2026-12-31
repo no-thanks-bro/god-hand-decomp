@@ -290,7 +290,7 @@ void cEventEnv::setPlayable() {
     if (!debugIsToolMode()) {
         bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
         bitOff(Sys.m_StopFlag[0], cSys::STOP_KEY);
-        bitOn(Sys.m_StopFlag[0], 4);
+        bitOn(Sys.m_StopFlag[0], cSys::STOP_KEY_EVENT);
     }
 }
 
@@ -302,7 +302,7 @@ void cEventEnv::setUnplayable() {
     if (!debugIsToolMode()) {
         bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
         KeyStop();
-        bitOff(Sys.m_StopFlag[0], 4);
+        bitOff(Sys.m_StopFlag[0], cSys::STOP_KEY_EVENT);
     }
 }
 

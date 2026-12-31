@@ -89,7 +89,7 @@ void cR801::checkBattle() {
     displayScrollLayer(30, false);
     displayScrollLayer(31, false);
     CoreSave.setCostumeNo(0);
-    if (!bitCk(Sys.m_Flag58c, 0x35)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Sce()->beginRoomJump(0x23, *Getplayer()->getPos(), Getplayer()->getRot()->y, 0, 0, 1);
     }
     Sce()->exit();

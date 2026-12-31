@@ -37,7 +37,7 @@ enum {
     ROOM_FLAG_OPEN = 0, /* the way is open */
     ROOM_FLAG_CAM = 1   /* the view of the room was shown */
 };
-/* the bits of Sys.m_Flag5ec */
+/* the bits of Sys.m_RoomWorkFlag */
 enum {
     BIT_ARM_OPEN = 31,  /* the first lever was used last */
     BIT_ARM_CLOSE = 30, /* the second one */
@@ -107,9 +107,9 @@ void R604Init() {
 }
 
 void R604Move() {
-    if (!bitCk(&Sys.m_Flag5ec, BIT_ARM_FIRE) && getArmState() == cOl2b::STATE_OPEN && isFire()) {
+    if (!bitCk(&Sys.m_RoomWorkFlag, BIT_ARM_FIRE) && getArmState() == cOl2b::STATE_OPEN && isFire()) {
         if (++Room()->m_FireWait > 10) {
-            bitOn(Sys.m_Flag5ec, BIT_ARM_FIRE);
+            bitOn(Sys.m_RoomWorkFlag, BIT_ARM_FIRE);
             setArm(ARM_FIRE);
         }
     }
@@ -133,10 +133,10 @@ static void initRoom() {
         g_CollScr.SetCollEnable("EX_FLR01", false);
         g_CollScr.SetCollEnable("EX_WAL01", false);
         g_CollScr.SetCollEnable("ST_WAL01", true);
-        bitOff(Sys.m_Flag5ec, BIT_FIRE);
-        bitOff(Sys.m_Flag5ec, BIT_ARM_FIRE);
-        bitOff(Sys.m_Flag5ec, BIT_ARM_OPEN);
-        bitOff(Sys.m_Flag5ec, BIT_ARM_CLOSE);
+        bitOff(Sys.m_RoomWorkFlag, BIT_FIRE);
+        bitOff(Sys.m_RoomWorkFlag, BIT_ARM_FIRE);
+        bitOff(Sys.m_RoomWorkFlag, BIT_ARM_OPEN);
+        bitOff(Sys.m_RoomWorkFlag, BIT_ARM_CLOSE);
         Sce()->taskExec(taskOpen, -1);
         Sce()->taskExec(taskLever, -1);
         Sce()->taskExec(taskEm, -1);
@@ -287,7 +287,7 @@ static void taskCam() {
 /* the burning arm was turned to the other side: the way opens */
 static void taskOpen() {
     while (1) {
-        if (!bitCk(&Sys.m_Flag5ec, BIT_ARM_FIRE) || getArmState() != cOl2b::STATE_CLOSE) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_ARM_FIRE) || getArmState() != cOl2b::STATE_CLOSE) {
             Sce()->sleep(1);
         } else {
             break;
@@ -332,8 +332,8 @@ inline bool isArmState(int state) { return getArmState() == state; }
 /* each lever turns the arm to its side and lets the other one go back */
 static void taskLever() {
     while (1) {
-        if (!bitCk(&Sys.m_Flag5ec, BIT_FIRE) && isFireStart()) {
-            bitOn(Sys.m_Flag5ec, BIT_FIRE);
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_FIRE) && isFireStart()) {
+            bitOn(Sys.m_RoomWorkFlag, BIT_FIRE);
             Sce()->waitEventStartOk();
             showArm(ARM_CAM_FIRE);
         }
@@ -343,37 +343,37 @@ static void taskLever() {
             Sce()->sleep(1);
             continue;
         }
-        if (!bitCk(&Sys.m_Flag5ec, BIT_ARM_OPEN)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_ARM_OPEN)) {
             r6xx_setLever("Lever01", R6XX_OBJ_UNLOCK, R6XX_ROT_NONE, R6XX_ROT_NONE);
         }
-        if (!bitCk(&Sys.m_Flag5ec, BIT_ARM_CLOSE)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_ARM_CLOSE)) {
             r6xx_setLever("Lever02", R6XX_OBJ_UNLOCK, R6XX_ROT_NONE, R6XX_ROT_NONE);
         }
-        if (!bitCk(&Sys.m_Flag5ec, BIT_ARM_OPEN) && !isArmState(cOl2b::STATE_OPEN) && r6xx_isOpenLever("Lever01")) {
-            bitOn(Sys.m_Flag5ec, BIT_ARM_OPEN);
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_ARM_OPEN) && !isArmState(cOl2b::STATE_OPEN) && r6xx_isOpenLever("Lever01")) {
+            bitOn(Sys.m_RoomWorkFlag, BIT_ARM_OPEN);
             r6xx_setLever("Lever01", R6XX_OBJ_LOCK, R6XX_ROT_NONE, R6XX_ROT_NONE);
             r6xx_setLever("Lever02", R6XX_OBJ_UNLOCK, R6XX_ROT_NONE, R6XX_ROT_NONE);
             r6xx_setLever("Lever02", R6XX_OBJ_CLOSE, R6XX_ROT_NONE, R6XX_ROT_NONE);
             Sce()->waitEventStartOk();
             setArm(ARM_OPEN);
             showArm(ARM_CAM_OPEN);
-            bitOff(Sys.m_Flag5ec, BIT_ARM_CLOSE);
+            bitOff(Sys.m_RoomWorkFlag, BIT_ARM_CLOSE);
             Sce()->sleep(30);
             continue;
         }
-        if (!bitCk(&Sys.m_Flag5ec, BIT_ARM_CLOSE) && !isArmState(cOl2b::STATE_CLOSE) && r6xx_isOpenLever("Lever02")) {
-            bitOn(Sys.m_Flag5ec, BIT_ARM_CLOSE);
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_ARM_CLOSE) && !isArmState(cOl2b::STATE_CLOSE) && r6xx_isOpenLever("Lever02")) {
+            bitOn(Sys.m_RoomWorkFlag, BIT_ARM_CLOSE);
             r6xx_setLever("Lever02", R6XX_OBJ_LOCK, R6XX_ROT_NONE, R6XX_ROT_NONE);
             r6xx_setLever("Lever01", R6XX_OBJ_UNLOCK, R6XX_ROT_NONE, R6XX_ROT_NONE);
             r6xx_setLever("Lever01", R6XX_OBJ_CLOSE, R6XX_ROT_NONE, R6XX_ROT_NONE);
             Sce()->waitEventStartOk();
             setArm(ARM_CLOSE);
             showArm(ARM_CAM_CLOSE);
-            bitOff(Sys.m_Flag5ec, BIT_ARM_OPEN);
+            bitOff(Sys.m_RoomWorkFlag, BIT_ARM_OPEN);
             Sce()->sleep(30);
             continue;
         }
-        if (bitCk(&Sys.m_Flag5ec, BIT_ARM_FIRE) && getArmState() == cOl2b::STATE_CLOSE) {
+        if (bitCk(&Sys.m_RoomWorkFlag, BIT_ARM_FIRE) && getArmState() == cOl2b::STATE_CLOSE) {
             break;
         }
         if (g_RoomSave.ckFlag(ROOM_FLAG_OPEN)) {

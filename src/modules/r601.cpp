@@ -48,7 +48,7 @@ enum {
     ROOM_FLAG_EVENT = 0x80000000, /* the scene with the three people is over */
     ROOM_FLAG_GATE = 0x40000000   /* the gate behind the player is shut */
 };
-/* the bits of Sys.m_Flag5ec */
+/* the bits of Sys.m_RoomWorkFlag */
 enum {
     BIT_BATTLE = 31, /* the first scene was shown */
     BIT_HUMAN_0 = 30, /* that one is gone; the next two bits are for the others */
@@ -86,13 +86,13 @@ inline cR601 *&Room() { return pRoom; }
 /* GUESS: the names; the flags of the room that are not saved, counted from the highest one */
 inline u8 ckEventFlag(int no) {
     if (no < 64) {
-        return bitCkTop(&Sys.m_Flag5ec, no);
+        return bitCkTop(&Sys.m_RoomWorkFlag, no);
     }
     return false;
 }
 inline void onEventFlag(int no) {
     if (no < 64) {
-        bitOnTop(&Sys.m_Flag5ec, no);
+        bitOnTop(&Sys.m_RoomWorkFlag, no);
     }
 }
 
@@ -201,7 +201,7 @@ static void taskGate() {
 
 /* the enemies come in four groups, at last the two strong ones */
 static void taskEm() {
-    while (!bitCk(&Sys.m_Flag5ec, BIT_BATTLE)) {
+    while (!bitCk(&Sys.m_RoomWorkFlag, BIT_BATTLE)) {
         Sce()->sleep(1);
     }
     {
@@ -264,7 +264,7 @@ static void taskEm() {
     {
         cVec pos;
         g_SceAt.getCenterPos(AT_EM_GOAL, pos);
-        if (!bitCk(&Sys.m_Flag5ec, BIT_HUMAN_0) || !bitCk(&Sys.m_Flag5ec, BIT_HUMAN_1) || !bitCk(&Sys.m_Flag5ec, BIT_HUMAN_2)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_0) || !bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_1) || !bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_2)) {
             cEmWrap ems[] = {12, 13, 14};
             Sce()->waitEventStartOk();
             Sce()->startSoftEvent(SOFT_EVENT_0);
@@ -289,7 +289,7 @@ static void taskEm() {
                 Sce()->sleep(1);
             }
         }
-        if (!bitCk(&Sys.m_Flag5ec, BIT_HUMAN_0) || !bitCk(&Sys.m_Flag5ec, BIT_HUMAN_1) || !bitCk(&Sys.m_Flag5ec, BIT_HUMAN_2)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_0) || !bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_1) || !bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_2)) {
             cEmWrap ems[] = {19, 21, 20};
             Sce()->waitEventStartOk();
             Sce()->startSoftEvent(SOFT_EVENT_0);
@@ -322,12 +322,12 @@ static void taskEm() {
             ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, 999999.9f);
         }
     }
-    bitOn(Sys.m_Flag5ec, BIT_BOSS);
+    bitOn(Sys.m_RoomWorkFlag, BIT_BOSS);
     Sce()->exit();
 }
 
 static void initBattle() {
-    bitOff(Sys.m_Flag5ec, BIT_BATTLE);
+    bitOff(Sys.m_RoomWorkFlag, BIT_BATTLE);
     cOmBase *wheel = objbaseArray.SearchOM("Handcart");
     Room()->m_pWheel = wheel;
     setDoor(DOOR_MODE_CLOSE_FIX, 0);
@@ -335,10 +335,10 @@ static void initBattle() {
     Room()->m_HumanTime[0] = 7200.0f;
     Room()->m_HumanTime[1] = 10260.0f;
     Room()->m_HumanTime[2] = 14040.0f;
-    bitOff(Sys.m_Flag5ec, BIT_HUMAN_0);
-    bitOff(Sys.m_Flag5ec, BIT_HUMAN_1);
-    bitOff(Sys.m_Flag5ec, BIT_HUMAN_2);
-    bitOff(Sys.m_Flag5ec, BIT_BOSS);
+    bitOff(Sys.m_RoomWorkFlag, BIT_HUMAN_0);
+    bitOff(Sys.m_RoomWorkFlag, BIT_HUMAN_1);
+    bitOff(Sys.m_RoomWorkFlag, BIT_HUMAN_2);
+    bitOff(Sys.m_RoomWorkFlag, BIT_BOSS);
 }
 
 static void taskBattle() {
@@ -354,7 +354,7 @@ static void taskBattle() {
         bitOn(Room()->m_pWheel->m_OmFlag, 6);
     }
     Sce()->sleep(10);
-    bitOn(Sys.m_Flag5ec, BIT_BATTLE);
+    bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE);
     Room()->m_Time = 14400.0f;
     while (1) {
         int num = 0;
@@ -482,7 +482,7 @@ static void taskWheel() {
             Room()->m_WheelSe = (eSndId)Snd.SeCall(SE_BLK_2, 148, *Room()->m_pWheel, 0, 0, 0, 0);
         }
         if ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_EVENT)
-            || (bitCk(&Sys.m_Flag5ec, BIT_HUMAN_0) && bitCk(&Sys.m_Flag5ec, BIT_HUMAN_1) && bitCk(&Sys.m_Flag5ec, BIT_HUMAN_2))) {
+            || (bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_0) && bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_1) && bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_2))) {
             speed -= 0.01f;
             if (speed <= 0.0f) {
                 Snd.SeStop(Room()->m_WheelSe);

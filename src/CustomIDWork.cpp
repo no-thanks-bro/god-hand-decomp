@@ -566,7 +566,7 @@ bool isLightObj(int id) {
 
 
 void cWorldLight::Move() {
-    if (bitCk(Sys.m_StopFlag, cSys::STOP_LIGHT) || bitCk(Sys.m_StopFlag, 83)) {
+    if (bitCk(Sys.m_StopFlag, cSys::STOP_LIGHT) || bitCk(Sys.m_StopFlag, cSys::STOP_LIGHT2)) {
         return;
     }
     int i;

@@ -444,7 +444,7 @@ static void moveThief() {
     g_SceAt.getCenterPos(4, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
     while (g_SceAt.isHit(12, SCE_HIT_IN) != 1) {
-        if (!bitCk(&Sys.m_Flag5ec, 31)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, 31)) {
             Sce()->sleep(1);
         } else {
             break;
@@ -454,7 +454,7 @@ static void moveThief() {
     g_SceAt.getCenterPos(5, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
     while (g_SceAt.isHit(14, SCE_HIT_IN) != 1) {
-        if (!bitCk(&Sys.m_Flag5ec, 30)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, 30)) {
             Sce()->sleep(1);
         } else {
             break;
@@ -528,7 +528,7 @@ static void moveThief() {
 
 /* until the player has the medicine */
 static void taskMedicine() {
-    while (Sys.m_Unknown610 != OBJ_ID_OMBC) {
+    while (Sys.m_PickUpId != OBJ_ID_OMBC) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_THIEF_END;
@@ -590,7 +590,7 @@ static void taskFirst() {
     if (om) {
         om->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
-    if (!bitCk(Sys.m_Flag58c, 0x35)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Event.playStartWait(27);
     }
     om = objbaseArray.SearchOM("om099");

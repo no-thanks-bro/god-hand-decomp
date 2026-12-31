@@ -52,16 +52,16 @@ void cEventVib::movePlaySeqParam(cEventSeqVib *pSeq, cEventSeqVib *pNext) const 
             big = (int)(pSeq->m_Big * (1.0f - rate) + pNext->m_Big * rate);
             small = (int)(pSeq->m_Small * (1.0f - rate) + pNext->m_Small * rate);
         }
-        g_ps2.Pad_act_set(PAD_ACT_BIG | (big << 16), (1 << Sys.m_Unknown564) << 16);
+        g_ps2.Pad_act_set(PAD_ACT_BIG | (big << 16), (1 << Sys.m_FrameShift) << 16);
         m_SmallCount += small;
         if (m_SmallCount >= 0xFF) {
             m_SmallCount -= 0xFF;
-            g_ps2.Pad_act_set(PAD_ACT_SMALL, (1 << Sys.m_Unknown564) << 16);
+            g_ps2.Pad_act_set(PAD_ACT_SMALL, (1 << Sys.m_FrameShift) << 16);
         }
     } else if (EventEnv.isMove()) {
         if (pSeq == pNext) {
-            g_ps2.Pad_act_set(PAD_ACT_BIG | (pSeq->m_Big << 16), (pSeq->m_BigTime << Sys.m_Unknown564) << 16);
-            g_ps2.Pad_act_set(PAD_ACT_SMALL, (pSeq->m_SmallTime << Sys.m_Unknown564) << 16);
+            g_ps2.Pad_act_set(PAD_ACT_BIG | (pSeq->m_Big << 16), (pSeq->m_BigTime << Sys.m_FrameShift) << 16);
+            g_ps2.Pad_act_set(PAD_ACT_SMALL, (pSeq->m_SmallTime << Sys.m_FrameShift) << 16);
         }
     }
 }

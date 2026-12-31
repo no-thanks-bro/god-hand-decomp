@@ -47,18 +47,18 @@ enum {
     ROOM_FLAG_BOSS_DEAD = 1 << ROOM_BIT_BOSS_DEAD
 };
 
-/* bits in Sys.m_Flag5ec, only as long as the player is in the room */
+/* bits in Sys.m_RoomWorkFlag, only as long as the player is in the room */
 enum {
-    NO5EC_NO_ADD_EM = 31, /* taskAddEm ends */
-    NO5EC_NO_PILLAR = 30, /* taskPillar ends */
-    NO5EC_BOSS_END = 29,  /* R700Move sets the enemies of the room again */
-    NO5EC_BOSS_AGAIN = 28 /* the player comes back into the battle with the boss */
+    WORK_FLAG_NO_ADD_EM = 31, /* taskAddEm ends */
+    WORK_FLAG_NO_PILLAR = 30, /* taskPillar ends */
+    WORK_FLAG_BOSS_END = 29,  /* R700Move sets the enemies of the room again */
+    WORK_FLAG_BOSS_AGAIN = 28 /* the player comes back into the battle with the boss */
 };
 enum {
-    FLAG5EC_NO_ADD_EM = 1 << NO5EC_NO_ADD_EM,
-    FLAG5EC_NO_PILLAR = 1 << NO5EC_NO_PILLAR,
-    FLAG5EC_BOSS_END = 1 << NO5EC_BOSS_END,
-    FLAG5EC_BOSS_AGAIN = 1 << NO5EC_BOSS_AGAIN
+    WORK_MASK_NO_ADD_EM = 1 << WORK_FLAG_NO_ADD_EM,
+    WORK_MASK_NO_PILLAR = 1 << WORK_FLAG_NO_PILLAR,
+    WORK_MASK_BOSS_END = 1 << WORK_FLAG_BOSS_END,
+    WORK_MASK_BOSS_AGAIN = 1 << WORK_FLAG_BOSS_AGAIN
 };
 
 /* the free words of the room */
@@ -259,9 +259,9 @@ void R700Init() {
         SetEffect(eEffDataType_1, eEffId_1, 0, 0, -1, (cObj *)0xFFFFFFFF);
     }
     getCockpit()->m_MiddleBoss.m_Flag &= ~cCockMiddleBoss::FLAG_SHOW;
-    bitOff(Sys.m_Flag5ec, NO5EC_BOSS_AGAIN);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_AGAIN);
     if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_PILLAR_1) && !bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_BOSS_DEAD)) {
-        bitOn(Sys.m_Flag5ec, NO5EC_BOSS_AGAIN);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_AGAIN);
         Sce()->taskExec(taskBoss, -1);
     } else {
         Sce()->taskExec(taskAddEm, -1);
@@ -274,14 +274,14 @@ void R700Init() {
 }
 
 void R700Move() {
-    if (bitCk(&Sys.m_Flag5ec, NO5EC_BOSS_END)) {
+    if (bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_END)) {
         g_EmSet.setEmAll();
         startAddedEm();
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BOSS_DEAD;
         SaveManager()->setCheckPoint(false, 0, 0);
         Sce()->taskExec(taskAddEm, -1);
         Sce()->taskExec(taskPillar, -1);
-        bitOff(Sys.m_Flag5ec, NO5EC_BOSS_END);
+        bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_END);
     }
 }
 
@@ -296,7 +296,7 @@ static void taskAddEm() {
     g_RoomSave.getFree(FREE_ADD_ON) = 1;
     g_RoomSave.getFree(FREE_ADD_POS) = 0;
     while ((u32)g_RoomSave.getFree(FREE_ADD_NUM) < ADD_EM_NUM) {
-        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_Flag5ec, NO5EC_NO_ADD_EM)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM)) {
             break;
         }
         bool isFew = getEmNum() < 2;
@@ -352,7 +352,7 @@ static void taskPillar() {
     int no[2] = {g_RoomSave.getFree(FREE_PILLAR_1), g_RoomSave.getFree(FREE_PILLAR_2)};
     while (1) {
         flag = g_RoomSave.getFree(FREE_BROKEN_FLAG);
-        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_Flag5ec, NO5EC_NO_PILLAR)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR)) {
             break;
         }
         for (int i = 0; i < 2; i++) {
@@ -392,7 +392,7 @@ static void taskBoss() {
         Sce()->exit();
         return;
     }
-    if (!bitCk(&Sys.m_Flag5ec, NO5EC_BOSS_AGAIN)) {
+    if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_AGAIN)) {
         Sce()->waitEventStartOk();
         Event.playStartWait(123);
     } else {
@@ -401,8 +401,8 @@ static void taskBoss() {
             ReleaseObj(pillar);
         }
         step = 4;
-        bitOn(Sys.m_Flag5ec, NO5EC_NO_ADD_EM);
-        bitOn(Sys.m_Flag5ec, NO5EC_NO_PILLAR);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
         setBossScene(no);
         startBoss(no);
     }
@@ -418,8 +418,8 @@ static void taskBoss() {
             if (pillar) {
                 ReleaseObj(pillar);
             }
-            bitOn(Sys.m_Flag5ec, NO5EC_NO_ADD_EM);
-            bitOn(Sys.m_Flag5ec, NO5EC_NO_PILLAR);
+            bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
+            bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
             setBossScene(no);
             step++;
             break;
@@ -463,7 +463,7 @@ static void taskBoss() {
             step = 2;
             break;
         case 2:
-            if (!bitCk(&Sys.m_Flag5ec, NO5EC_BOSS_END)) {
+            if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_END)) {
                 Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 30);
                 isEnd = true;
             }
@@ -500,8 +500,8 @@ static void taskLight() {
                 if (pillar) {
                     ReleaseObj(pillar);
                 }
-                bitOn(Sys.m_Flag5ec, NO5EC_NO_ADD_EM);
-                bitOn(Sys.m_Flag5ec, NO5EC_NO_PILLAR);
+                bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
+                bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
                 for (int i = 0; i < num; i++) {
                     obj[i] = scrArray.SearchScroll(name[i]);
                 }
@@ -591,8 +591,8 @@ static void taskLight() {
     Getplayer()->setPos(pos);
     SaveManager()->setCheckPoint(false, 0, 0);
     Getplayer()->setPos(oldPos);
-    bitOff(Sys.m_Flag5ec, NO5EC_NO_ADD_EM);
-    bitOff(Sys.m_Flag5ec, NO5EC_NO_PILLAR);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
     Sce()->taskExec(taskAddEm, -1);
     Sce()->taskExec(taskPillar, -1);
     Sce()->exit();
@@ -712,7 +712,7 @@ static void startBoss(int no) {
     Getplayer()->m_Rot.y = plAng;
     ((pl00 *)Getplayer())->reset();
     getCockpit()->m_MiddleBoss.m_Flag |= cCockMiddleBoss::FLAG_SHOW;
-    if (!(Sys.m_Flag5ec & FLAG5EC_BOSS_AGAIN)) {
+    if (!(Sys.m_RoomWorkFlag & WORK_MASK_BOSS_AGAIN)) {
         SaveManager()->setCheckPoint(false, 0, 0);
     }
     g_EmSet.setEm(em.m_No);
@@ -728,10 +728,10 @@ static void endBoss(int no) {
     Getplayer()->m_Rot.y = 0.0f;
     getCockpit()->m_MiddleBoss.m_Flag &= ~cCockMiddleBoss::FLAG_SHOW;
     em.release();
-    bitOff(Sys.m_Flag5ec, NO5EC_NO_ADD_EM);
-    bitOff(Sys.m_Flag5ec, NO5EC_NO_PILLAR);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
     resetBossScene(no);
-    bitOn(Sys.m_Flag5ec, NO5EC_BOSS_END);
+    bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_END);
     Snd.SetBgmState(BGM_STATE_0);
 }
 

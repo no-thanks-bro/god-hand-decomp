@@ -110,14 +110,6 @@ enum {
     ROOM_EVENT = 2          /* where the scene is played */
 };
 
-/* What the end of the game opens: bits, counted from Sys.m_Flag584 on. GUESS: the names */
-enum {
-    BIT_OPEN_NORMAL = 53,
-    BIT_OPEN_HARD = 60,
-    BIT_OPEN_PAPER = 61, /* all the papers were found */
-    BIT_OPEN_CLEAR = 63
-};
-
 enum {
     SE_NO_LINE = 0x161, /* a line comes in */
     SE_NO_COUNT = 0x165
@@ -258,27 +250,27 @@ void cR022::move() {
         if (Fade.isEnd()) {
             Fin();
             CoreSave.setClearNum(CoreSave.getClearNum() + 1);
-            bitOn(&Sys.m_Flag584, BIT_OPEN_CLEAR);
+            bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR);
             if (CoreSave.ckPaper()) {
-                bitOn(&Sys.m_Flag584, BIT_OPEN_PAPER);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_ALL_PAPER);
             }
             if (CoreSave.getGameDifficulty() == DIFFICULTY_NORMAL) {
-                bitOn(&Sys.m_Flag584, BIT_OPEN_NORMAL);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL);
             }
             if (CoreSave.getGameDifficulty() == DIFFICULTY_HARD) {
-                bitOn(&Sys.m_Flag584, BIT_OPEN_HARD);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD);
             }
             if (CoreSave.getClearNum() >= 99u) {
-                bitOn(&Sys.m_Flag584, BIT_OPEN_CLEAR);
-                bitOn(&Sys.m_Flag584, BIT_OPEN_HARD);
-                bitOn(&Sys.m_Flag584, BIT_OPEN_PAPER);
-                bitOn(&Sys.m_Flag584, BIT_OPEN_HARD);
-                bitOn(&Sys.m_Flag584, BIT_OPEN_NORMAL);
-                bitOn(&Sys.m_Flag584, 59);
-                bitOn(&Sys.m_Flag584, 58);
-                bitOn(&Sys.m_Flag584, 57);
-                bitOn(&Sys.m_Flag584, 56);
-                bitOn(&Sys.m_Flag584, 54);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_ALL_PAPER);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_BONUS_MOVIE);
             }
             m_State = STATE_SAVE;
         }
@@ -690,7 +682,7 @@ int cR022::CuntGold(int *pGold, int goal) {
 }
 
 int cR022::move_Save() {
-    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE) || flagTest(Sys.m_Flag58c, 102) || flagTest(Sys.m_Flag584, cSys::FLAG584_LOAD_DATA)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE) || flagTest(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP) || flagTest(Sys.m_Flag584, cSys::FLAG584_LOAD_DATA)) {
         return 1;
     }
     switch (m_Step) {
@@ -709,7 +701,7 @@ int cR022::move_Save() {
 }
 
 void cR022::move_Get() {
-    if (bitCk(&Sys.m_Flag584, BIT_OPEN_CLEAR) && bitCk(&Sys.m_Flag584, BIT_OPEN_NORMAL)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR) && bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL)) {
         m_State = STATE_FADE_OUT;
         return;
     }
@@ -723,10 +715,10 @@ void cR022::move_Get() {
             m_pWork[WORK_GET_MESS]->m_Y += 50.0f;
             break;
         case DIFFICULTY_NORMAL:
-            if (!bitCk(&Sys.m_Flag584, BIT_OPEN_CLEAR) && !bitCk(&Sys.m_Flag584, BIT_OPEN_NORMAL)) {
+            if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL)) {
                 m_pWork[WORK_GET_MESS]->m_MessageNo = 0x1000;
                 m_pWork[WORK_GET_MESS2]->m_MessageNo = 0x1001;
-            } else if (!bitCk(&Sys.m_Flag584, BIT_OPEN_NORMAL)) {
+            } else if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL)) {
                 m_pWork[WORK_GET_MESS]->m_MessageNo = 0x1000;
                 m_pWork[WORK_GET_MESS2]->m_MessageNo = 0x1002;
                 m_pWork[WORK_GET_MESS]->m_Y += 50.0f;

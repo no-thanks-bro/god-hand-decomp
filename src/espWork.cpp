@@ -293,14 +293,14 @@ bool isEspUsed(espWork *pEsp) {
 }
 
 void MoveEsp() {
-    if (!bitCkTop(Sys.m_Flag5e4, 2) && !flagTest(Sys.m_Flag5e4[0], 6)) {
+    if (!bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EVENT) && !flagTest(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT)) {
         EspSys.checkArea();
-    } else if (bitCkTop(Sys.m_Flag5e4, 5)) {
+    } else if (bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EFFECT_MOVE)) {
         EspSys.checkArea();
     }
     int count = 0;
     EspVecPool.update();
-    bool isStop = bitCkTop(Sys.m_Flag5e4, 15);
+    bool isStop = bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EFFECT_STOP);
     for (int i = 0; i < ESP_NUM; i++) {
         if (bitCkTop(g_EspUsed, i)) {
             espBase *pEsp = getEsp(i);
@@ -323,7 +323,7 @@ void MoveEsp() {
                             if (!isObjMoving) {
                                 continue;
                             }
-                        } else if (!bitCkTop(Sys.m_Flag5e4, 5)) {
+                        } else if (!bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EFFECT_MOVE)) {
                             continue;
                         }
                     }
@@ -337,8 +337,8 @@ void MoveEsp() {
 }
 
 void TransEsp() {
-    bool isStop = bitCkTop(Sys.m_Flag5e4, 15);
-    if (stopCk(3) || bitCkTop(Sys.m_Flag58c, 21)) {
+    bool isStop = bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EFFECT_STOP);
+    if (stopCk(cSys::NOSTOP2_EFFECT) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_EFFECT)) {
         return;
     }
     for (int i = 0; i < ESP_NUM; i++) {
@@ -356,7 +356,7 @@ void TransEsp() {
                     if (!isObjMoving) {
                         continue;
                     }
-                } else if (!bitCkTop(Sys.m_Flag5e4, 5)) {
+                } else if (!bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EFFECT_MOVE)) {
                     continue;
                 }
             }

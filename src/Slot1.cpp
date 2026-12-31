@@ -248,7 +248,7 @@ void Slot1::moveStart() {
                 if (irand() % rate == 0) {
                     if (patts[i] == SlotReelBase::PATT_777 || patts[i] == SlotReelBase::PATT_TREASURE || patts[i] == SlotReelBase::PATT_BAR) {
                         m_NextPatt = patts[i];
-                        g_ps2.Pad_act_set(0x03FF0000, (10 << Sys.m_Unknown564) << 16);
+                        g_ps2.Pad_act_set(0x03FF0000, (10 << Sys.m_FrameShift) << 16);
                     } else {
                         m_NextPatt = patts[(irand() & 3) + 3];
                     }

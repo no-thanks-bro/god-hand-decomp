@@ -139,10 +139,10 @@ void cScenario::roomInit() {
     m_pSkipArg = 0;
     m_SkipOk = false;
     m_SoftEventNum = 0;
-    Sys.m_Unknown610 = 0xFFFF;
+    Sys.m_PickUpId = OBJ_ID_NONE;
     bitOff(m_Task.m_StopFlag, STOP_SOFT_EVENT);
     bitOff(m_Task.m_StopFlag, STOP_PLAYER_DEAD);
-    if (!bitCk(Sys.m_Flag58c, 32)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_FUNC)) {
         WorldTime.roomInitBegin();
         if (m_pRoom->pInitFunc) {
             m_pRoom->pInitFunc();
@@ -169,11 +169,11 @@ inline void checkPlayerDead(cScenario *sce) {
 
 void cScenario::moveBegin() {
     checkPlayerDead(this);
-    if (bitCk(Sys.m_Flag58c, 31) || bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) || flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) || bitCk(Sys.m_StopFlag, cSys::STOP_SCENARIO) ||
-        bitCk(Sys.m_Flag58c, 32)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_GAME) || bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) || flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) || bitCk(Sys.m_StopFlag, cSys::STOP_SCENARIO) ||
+        bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_FUNC)) {
         return;
     }
-    Sys.m_Unknown610 = 0xFFFF;
+    Sys.m_PickUpId = OBJ_ID_NONE;
     if (!bitTest(m_Task.m_StopFlag, STOP_PLAYER_DEAD)) {
         g_SceAt.moveBegin();
     }
@@ -185,8 +185,8 @@ void cScenario::moveBegin() {
 
 void cScenario::move() {
     checkPlayerDead(this);
-    if (bitCk(Sys.m_Flag58c, 31) || bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) || flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) || bitCk(Sys.m_StopFlag, cSys::STOP_SCENARIO) ||
-        bitCk(Sys.m_Flag58c, 32)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_GAME) || bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) || flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) || bitCk(Sys.m_StopFlag, cSys::STOP_SCENARIO) ||
+        bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_FUNC)) {
         return;
     }
     cSceTaskManager *task = &m_Task;
@@ -721,7 +721,7 @@ static void skipTask() {
         Sce()->sleep(1);
     }
     if (Sce()->m_SkipFlagNo >= 0 && Sce()->m_SkipFlagNo < 64) {
-        bitOnTop(&Sys.m_Flag5ec, Sce()->m_SkipFlagNo);
+        bitOnTop(&Sys.m_RoomWorkFlag, Sce()->m_SkipFlagNo);
     }
     Message->deleteAll();
     Snd.SeFadeOutScene();

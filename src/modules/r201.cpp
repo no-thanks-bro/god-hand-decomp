@@ -57,7 +57,7 @@ enum {
     ROOM_FLAG_FACE_DOOR = 7     /* the door with the face is closed */
 };
 
-/* the bits of Sys.m_Flag5ec */
+/* the bits of Sys.m_RoomWorkFlag */
 enum {
     BIT_KEY = 31, /* the last enemy has the key */
     BIT_AT = 30
@@ -416,7 +416,7 @@ static void taskFirst() {
                 if (last != -1) {
                     step = FIRST_END;
                     ems[last]->setDropItem(OBJ_ID_ITEM_KEY);
-                    bitOn(Sys.m_Flag5ec, BIT_KEY);
+                    bitOn(Sys.m_RoomWorkFlag, BIT_KEY);
                 }
             }
             break;
@@ -428,7 +428,7 @@ static void taskFirst() {
                     num++;
                 }
             }
-            if (num == 2 && !bitCk(&Sys.m_Flag5ec, BIT_KEY)) {
+            if (num == 2 && !bitCk(&Sys.m_RoomWorkFlag, BIT_KEY)) {
                 g_SceAt.getCenterPos(AT_KEY_POS, pos);
                 cOmItem *key = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
                 if (key) {
@@ -769,14 +769,14 @@ static void setBossKey() {
 }
 
 static void taskBitOn() {
-    bitOn(Sys.m_Flag5ec, BIT_AT);
+    bitOn(Sys.m_RoomWorkFlag, BIT_AT);
     g_SceAt.SetDisable(AT_BIT_ON);
     g_SceAt.SetEnable(AT_BIT_OFF);
     Sce()->exit();
 }
 
 static void taskBitOff() {
-    bitOff(Sys.m_Flag5ec, BIT_AT);
+    bitOff(Sys.m_RoomWorkFlag, BIT_AT);
     g_SceAt.SetDisable(AT_BIT_OFF);
     g_SceAt.SetEnable(AT_BIT_ON);
     Sce()->exit();

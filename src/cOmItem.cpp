@@ -239,7 +239,7 @@ void cOmItem::R0_wait() {
         if (pPlayer->m_Hp <= 0) {
             return;
         }
-        if (Sys.m_Unknown610 == OBJ_ID_NONE) {
+        if (Sys.m_PickUpId == OBJ_ID_NONE) {
             if (m_ActType == ACT_TYPE_NONE) {
                 if (isInReach() == 1) {
                     switch (m_Id) {
@@ -463,19 +463,19 @@ void cOmItem::R0_wait() {
             getItemSe(pPlayer, 0xD4);
             break;
         case OBJ_ID_OMCA:
-            bitOnTop(&Sys.m_Flag584, 36);
+            bitOnTop(&Sys.m_Flag584, cSys::NO584_JUKE_BOX_0);
             getItemSe(pPlayer, 0xDF);
             break;
         case OBJ_ID_OMCB:
-            bitOnTop(&Sys.m_Flag584, 37);
+            bitOnTop(&Sys.m_Flag584, cSys::NO584_JUKE_BOX_1);
             getItemSe(pPlayer, 0xDF);
             break;
         case OBJ_ID_OMCC:
-            bitOnTop(&Sys.m_Flag584, 38);
+            bitOnTop(&Sys.m_Flag584, cSys::NO584_JUKE_BOX_2);
             getItemSe(pPlayer, 0xDF);
             break;
         case OBJ_ID_OMCD:
-            bitOnTop(&Sys.m_Flag584, 39);
+            bitOnTop(&Sys.m_Flag584, cSys::NO584_JUKE_BOX_3);
             getItemSe(pPlayer, 0xDF);
             break;
         case OBJ_ID_OMEC:
@@ -494,7 +494,7 @@ void cOmItem::R0_wait() {
             Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
             break;
         }
-        Sys.m_Unknown610 = m_Id;
+        Sys.m_PickUpId = m_Id;
         m_StateTimer = 5;
         m_Rno2++;
     }

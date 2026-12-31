@@ -18,7 +18,7 @@ void cMcSys::Initialize() {
     field_0xd0 = 0;
     m_FrameRate = Sys.m_FrameRate;
     ClockTimeInit();
-    bitOn(Sys.m_Flag584, 14);
+    bitOn(Sys.m_Flag584, cSys::FLAG584_LOADING);
     if (Sys.m_Pad[0].m_StickToCross == 0) {
         Sys.m_Pad[0].m_StickToCross = 1;
         m_Flag |= FLAG_STICK;
@@ -31,7 +31,7 @@ void cMcSys::End() {
         Sys.m_Pad[0].m_StickToCross = 0;
     }
     ReleseIdData();
-    bitOff(Sys.m_Flag584, 14);
+    bitOff(Sys.m_Flag584, cSys::FLAG584_LOADING);
 }
 
 void cMcSys::SetDisp() {
@@ -648,85 +648,85 @@ void cMcSys::CheckOmakeFlag(int no) {
 
 void cMcSys::CheckOmakeFlag(GH_SAVE_WORK *pSave) {
     if (pSave->m_Core.m_ClearNum) {
-        bitOn(&Sys.m_Flag584, 63);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR);
     }
-    if (pSave->m_OmakeFlag & 0x1) {
-        bitOn(&Sys.m_Flag584, 63);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_CLEAR) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR);
     }
     if (pSave->m_OmakeFlag & 0x2) {
         bitOn(&Sys.m_Flag584, 62);
     }
-    if (pSave->m_OmakeFlag & 0x4) {
-        bitOn(&Sys.m_Flag584, 61);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_ALL_PAPER) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_ALL_PAPER);
     }
-    if (pSave->m_OmakeFlag & 0x200) {
-        bitOn(&Sys.m_Flag584, 53);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_CLEAR_NORMAL) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL);
     }
-    if (pSave->m_OmakeFlag & 0x8) {
-        bitOn(&Sys.m_Flag584, 60);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_CLEAR_HARD) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD);
     }
-    if (pSave->m_OmakeFlag & 0x10) {
-        bitOn(&Sys.m_Flag584, 59);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_JUKE_BOX_0) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0);
     }
-    if (pSave->m_OmakeFlag & 0x20) {
-        bitOn(&Sys.m_Flag584, 58);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_JUKE_BOX_1) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1);
     }
-    if (pSave->m_OmakeFlag & 0x40) {
-        bitOn(&Sys.m_Flag584, 57);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_JUKE_BOX_2) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2);
     }
-    if (pSave->m_OmakeFlag & 0x80) {
-        bitOn(&Sys.m_Flag584, 56);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_JUKE_BOX_3) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3);
     }
-    if (pSave->m_OmakeFlag & 0x100) {
-        bitOn(&Sys.m_Flag584, 54);
+    if (pSave->m_OmakeFlag & GH_SAVE_WORK::OMAKE_BONUS_MOVIE) {
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_BONUS_MOVIE);
     }
     if (pSave->m_Core.m_ClearNum >= 99) {
-        bitOn(&Sys.m_Flag584, 63);
-        bitOn(&Sys.m_Flag584, 60);
-        bitOn(&Sys.m_Flag584, 61);
-        bitOn(&Sys.m_Flag584, 60);
-        bitOn(&Sys.m_Flag584, 53);
-        bitOn(&Sys.m_Flag584, 59);
-        bitOn(&Sys.m_Flag584, 58);
-        bitOn(&Sys.m_Flag584, 57);
-        bitOn(&Sys.m_Flag584, 56);
-        bitOn(&Sys.m_Flag584, 54);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_ALL_PAPER);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_BONUS_MOVIE);
     }
 }
 
 void cMcSys::SetOmakeFlag(GH_SAVE_WORK *pSave) {
     if (pSave->m_Core.m_ClearNum) {
-        pSave->m_OmakeFlag |= 0x1;
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_CLEAR;
     }
-    if (bitCk(&Sys.m_Flag584, 63)) {
-        pSave->m_OmakeFlag |= 0x1;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_CLEAR;
     }
     if (bitCk(&Sys.m_Flag584, 62)) {
         pSave->m_OmakeFlag |= 0x2;
     }
-    if (bitCk(&Sys.m_Flag584, 61)) {
-        pSave->m_OmakeFlag |= 0x4;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_ALL_PAPER)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_ALL_PAPER;
     }
-    if (bitCk(&Sys.m_Flag584, 53)) {
-        pSave->m_OmakeFlag |= 0x200;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_CLEAR_NORMAL;
     }
-    if (bitCk(&Sys.m_Flag584, 60)) {
-        pSave->m_OmakeFlag |= 0x8;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_CLEAR_HARD;
     }
-    if (bitCk(&Sys.m_Flag584, 59)) {
-        pSave->m_OmakeFlag |= 0x10;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_JUKE_BOX_0;
     }
-    if (bitCk(&Sys.m_Flag584, 58)) {
-        pSave->m_OmakeFlag |= 0x20;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_JUKE_BOX_1;
     }
-    if (bitCk(&Sys.m_Flag584, 57)) {
-        pSave->m_OmakeFlag |= 0x40;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_JUKE_BOX_2;
     }
-    if (bitCk(&Sys.m_Flag584, 56)) {
-        pSave->m_OmakeFlag |= 0x80;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_JUKE_BOX_3;
     }
-    if (bitCk(&Sys.m_Flag584, 54)) {
-        pSave->m_OmakeFlag |= 0x100;
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_BONUS_MOVIE)) {
+        pSave->m_OmakeFlag |= GH_SAVE_WORK::OMAKE_BONUS_MOVIE;
     }
 }
 

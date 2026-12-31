@@ -588,7 +588,7 @@ void cMcLoad::complete() {
         Mc.m_CursorNo = m_CursorNo;
         m_Count = 90;
         setMess(MESS_LOAD_END);
-        bitOn(Sys.m_Flag584, 2);
+        bitOn(Sys.m_Flag584, cSys::FLAG584_MC_FILE);
         bitOff(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
         m_SubStep = 1;
     case 1:

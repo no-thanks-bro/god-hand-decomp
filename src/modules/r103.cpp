@@ -38,18 +38,18 @@ enum {
     ROOM_FLAG_CLEAR = 0x40000000
 };
 
-/* numbers of the bits of Sys.m_Flag5ec: the pair is in the battle; before that it cannot be hurt */
+/* numbers of the bits of Sys.m_RoomWorkFlag: the pair is in the battle; before that it cannot be hurt */
 enum {
-    NO5EC_VOICE = 26,  /* two are dead: the leaders speak */
-    NO5EC_PAIR_4 = 28, /* the enemies 0 and 1 */
-    NO5EC_PAIR_3 = 29, /* 4 and 5 */
-    NO5EC_PAIR_2 = 30, /* 6 and 7 */
-    NO5EC_PAIR_1 = 31  /* 2 and 3 */
+    WORK_FLAG_VOICE = 26,  /* two are dead: the leaders speak */
+    WORK_FLAG_PAIR_4 = 28, /* the enemies 0 and 1 */
+    WORK_FLAG_PAIR_3 = 29, /* 4 and 5 */
+    WORK_FLAG_PAIR_2 = 30, /* 6 and 7 */
+    WORK_FLAG_PAIR_1 = 31  /* 2 and 3 */
 };
 
 static cR103 *pRoom;
 inline cR103 *&Room() { return pRoom; }
-inline bool ckFlag5ec(int no) { return bitCk(&Sys.m_Flag5ec, no); }
+inline bool ckWorkFlag(int no) { return bitCk(&Sys.m_RoomWorkFlag, no); }
 
 static void taskVoice();
 static void taskOpening();
@@ -72,7 +72,7 @@ void R103Move() {
 /* the enemies who wait cannot be hurt */
 static void taskGuard() {
     while (1) {
-        if (!ckFlag5ec(NO5EC_PAIR_1)) {
+        if (!ckWorkFlag(WORK_FLAG_PAIR_1)) {
             cEmWrap em0(2);
             cEmWrap em1(3);
             em0.setMutekiTimer(20.0f);
@@ -80,7 +80,7 @@ static void taskGuard() {
             em0.setLockOff(true);
             em1.setLockOff(true);
         }
-        if (!ckFlag5ec(NO5EC_PAIR_2)) {
+        if (!ckWorkFlag(WORK_FLAG_PAIR_2)) {
             cEmWrap em0(6);
             cEmWrap em1(7);
             em0.setMutekiTimer(20.0f);
@@ -88,7 +88,7 @@ static void taskGuard() {
             em0.setLockOff(true);
             em1.setLockOff(true);
         }
-        if (!ckFlag5ec(NO5EC_PAIR_3)) {
+        if (!ckWorkFlag(WORK_FLAG_PAIR_3)) {
             cEmWrap em0(4);
             cEmWrap em1(5);
             em0.setMutekiTimer(20.0f);
@@ -96,7 +96,7 @@ static void taskGuard() {
             em0.setLockOff(true);
             em1.setLockOff(true);
         }
-        if (ckFlag5ec(NO5EC_PAIR_4)) {
+        if (ckWorkFlag(WORK_FLAG_PAIR_4)) {
             break;
         }
         cEmWrap em0(0);
@@ -129,7 +129,7 @@ static void taskVoice() {
 static void taskOpening() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
     Getplayer()->setPosAng(cVec(20.0f, 0.03f, -92.37f), -1.6f);
-    if (!bitCk(Sys.m_Flag58c, 0x35)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Event.playStartWait(0x1A);
     }
     SaveManager()->setCheckPoint(false, 0, 0);
@@ -153,7 +153,7 @@ static void taskBattle() {
         u32 time = 0;
         cEmWrap em2(2);
         cEmWrap em3(3);
-        bitOn(Sys.m_Flag5ec, NO5EC_PAIR_1);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_PAIR_1);
         em2.setGoto(pos0, EM00_GOTO_2, 0, 150.0f);
         em3.setGoto(pos1, EM00_GOTO_2, 0, 150.0f);
         em2.setLockOff(false);
@@ -170,7 +170,7 @@ static void taskBattle() {
         }
         cEmWrap em6(6);
         cEmWrap em7(7);
-        bitOn(Sys.m_Flag5ec, NO5EC_PAIR_2);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_PAIR_2);
         em6.setGoto(pos0, EM00_GOTO_2, 0, 150.0f);
         em7.setGoto(pos1, EM00_GOTO_2, 0, 150.0f);
         em6.setLockOff(false);
@@ -190,8 +190,8 @@ static void taskBattle() {
             if (em7.isDead() == 1) {
                 num++;
             }
-            if (!bitCk(&Sys.m_Flag5ec, NO5EC_VOICE) && num >= 2) {
-                bitOn(Sys.m_Flag5ec, NO5EC_VOICE);
+            if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_VOICE) && num >= 2) {
+                bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_VOICE);
                 Sce()->taskExec(taskVoice, -1);
             }
             if (num == 4) {
@@ -202,7 +202,7 @@ static void taskBattle() {
         }
         cEmWrap em4(4);
         cEmWrap em5(5);
-        bitOn(Sys.m_Flag5ec, NO5EC_PAIR_3);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_PAIR_3);
         em4.setGoto(pos0, EM00_GOTO_2, 0, 150.0f);
         em5.setGoto(pos1, EM00_GOTO_2, 0, 150.0f);
         em4.setLockOff(false);
@@ -263,7 +263,7 @@ static void taskBattle() {
             }
         }
         Snd.SetBgmState(BGM_STATE_1);
-        bitOn(Sys.m_Flag5ec, NO5EC_PAIR_4);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_PAIR_4);
         Sce()->startSoftEvent(SOFT_EVENT_0);
         Sce()->setCam("A03");
         em0.setDropItem(OBJ_ID_ITEM_3D1);

@@ -37,9 +37,9 @@ enum {
     ROOM_FLAG_BRIDGE = 0x40000000 /* the bridge goes down */
 };
 
-/* number of a bit of Sys.m_Flag5ec */
+/* number of a bit of Sys.m_RoomWorkFlag */
 enum {
-    NO5EC_WOMAN_DEAD = 31 /* the enemies know that she is dead */
+    WORK_FLAG_WOMAN_DEAD = 31 /* the enemies know that she is dead */
 };
 
 enum {
@@ -108,8 +108,8 @@ void cR408::checkEvent() {
     Sce()->taskExec(cR408::checkEventEmSet, -1);
     cEm00 *enemy = 0;
     while (1) {
-        if (!bitCk(&Sys.m_Flag5ec, NO5EC_WOMAN_DEAD) && woman.isDead() == 1) {
-            bitOn(Sys.m_Flag5ec, NO5EC_WOMAN_DEAD);
+        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_WOMAN_DEAD) && woman.isDead() == 1) {
+            bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_WOMAN_DEAD);
             for (u32 i = 0; i < EM_NUM; i++) {
                 cEmWrap em(EmNo[i]);
                 if (g_EmManage.GetEm(em.m_No) && !em.isDead() && em.GetVital() > 0) {

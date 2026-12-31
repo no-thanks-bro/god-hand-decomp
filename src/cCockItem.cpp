@@ -40,7 +40,7 @@ void cCockItem::move() {
     if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
-    if (flagTest(Sys.m_Flag58c[0], 31)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_NO_GAME)) {
         return;
     }
     if (!m_pWork[WORK_KEY_CARD]) {
@@ -81,7 +81,7 @@ void cCockItem::trans() {
     if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
-    if (flagTest(Sys.m_Flag58c[0], 31)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_NO_GAME)) {
         return;
     }
     if (Sys.m_Stage) {

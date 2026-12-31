@@ -186,10 +186,10 @@ void cSkillListManager::RenewList(u8 type) {
 
 int cSkillListManager::SkipList(PL_SKILL skill) {
     switch (skill) {
-    case 0x1A:
-    case 0x20:
-    case 0x5C:
-    case 0x5D:
+    case PL_SKILL_LOW_KICK_1:
+    case PL_SKILL_LEFT_ROUNDHOUSE:
+    case PL_SKILL_GRANNY_SMACKER:
+    case PL_SKILL_YES_MAN_KABLAAM:
         return 1;
     default:
         return 0;

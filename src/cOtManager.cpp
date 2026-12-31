@@ -59,7 +59,7 @@ void cOtManager::reset() {
     m_Ot6[no].clear();
     m_Ot7[no].clear();
     m_Ot8[no].clear();
-    if (!(Sys.m_Flag584 & cSys::FLAG584_NO_SCENE)) {
+    if (!(Sys.m_Flag584 & cSys::MASK584_NO_SCENE)) {
         m_Ot0[no].link(&m_Ot1[no]);
         m_Ot1[no].link(&m_Ot2[no]);
         m_Ot2[no].link(&m_Ot3[no]);
@@ -75,7 +75,7 @@ void cOtManager::reset() {
         m_Ot6[no].link(&m_Ot7[no]);
         m_Ot7[no].link(&m_Ot8[no]);
     }
-    if (Sys.isType578()) {
+    if (Sys.isPal()) {
         m_Ot9[no].clear();
         m_Ot8[no].link(&m_Ot9[no]);
     }
@@ -83,7 +83,7 @@ void cOtManager::reset() {
 
 void cOtManager::send() {
     int no = Sys.m_FrameNo & 1;
-    if (Sys.m_Flag584 & cSys::FLAG584_INTERRUPT) {
+    if (Sys.m_Flag584 & cSys::MASK584_INTERRUPT) {
         iFlushCache(WRITEBACK_DCACHE);
     } else {
         FlushCache(WRITEBACK_DCACHE);

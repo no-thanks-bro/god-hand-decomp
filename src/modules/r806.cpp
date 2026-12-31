@@ -119,7 +119,7 @@ void cR806::checkBattle() {
         CoreSave.setCostumeNo(7);
         break;
     }
-    if (!(bitCk(Sys.m_Flag58c, 0x35))) {
+    if (!(bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE))) {
         Sce()->beginRoomJump(0x801, cVec(0.23f, 2.72f, 5.35f), 3.1f, 1, 0, 1);
     }
     Sce()->exit();

@@ -23,11 +23,11 @@ void cPadVib::move() {
     }
     u8 large = getPower(m_pLarge, m_pSeq->m_LargeNum, m_Frame);
     u8 small = getPower(m_pSmall, m_pSeq->m_SmallNum, m_Frame);
-    g_ps2.Pad_act_set((large << 16) | (PAD_ACT::FLAG_LARGE << 24), (1 << Sys.m_Unknown564) << 16);
+    g_ps2.Pad_act_set((large << 16) | (PAD_ACT::FLAG_LARGE << 24), (1 << Sys.m_FrameShift) << 16);
     m_SmallSum += small;
     if (m_SmallSum >= 0xFF) {
         m_SmallSum -= 0xFF;
-        g_ps2.Pad_act_set(PAD_ACT::FLAG_SMALL << 24, (1 << Sys.m_Unknown564) << 16);
+        g_ps2.Pad_act_set(PAD_ACT::FLAG_SMALL << 24, (1 << Sys.m_FrameShift) << 16);
     }
     m_Frame += m_Speed;
     int last = getLastFrame();

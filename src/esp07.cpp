@@ -120,7 +120,7 @@ void esp07::Trans() {
         t[3] = -zoom + (f32)(gsToPixel(corner[3][1]) + DisplayH() / 2) * (DISPLAY_HF / (f32)DISPLAY_TEX_H / DISPLAY_HF) + 1.0f / 512.0f;
         s[4] = (f32)(gsToPixel(center[0]) + DisplayW() / 2) / DISPLAY_WF + 1.0f / 512.0f;
         t[4] = (f32)(gsToPixel(center[1]) + DisplayH() / 2) * (DISPLAY_HF / (f32)DISPLAY_TEX_H / DISPLAY_HF) + 1.0f / 512.0f;
-        if (Sys.isType578() && i == 0) {
+        if (Sys.isPal() && i == 0) {
             f32 rateX = (f32)DISPLAY_TEX_W / 512.0f;
             s[0] = zoom + (f32)(gsToPixel(corner[0][0]) + DisplayW() / 2) / DISPLAY_WF * rateX + 1.0f / 512.0f;
             t[0] = zoom + (f32)(gsToPixel(corner[0][1]) + DisplayH() / 2) / DISPLAY_HF + 1.0f / 512.0f;

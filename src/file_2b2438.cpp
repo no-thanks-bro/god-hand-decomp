@@ -973,7 +973,7 @@ cObj *MessScript::getSpeaker(const char *name) {
 }
 
 void MessScript::playSe(int blk, s16 no, cObj *obj) {
-    if (!flagTest(Sys.m_Flag58c[1], 1)) {
+    if (!flagTest(Sys.m_Flag58c, cSys::FLAG58C_NO_MESSAGE)) {
         if (obj != NULL) {
             Snd.SeCall((eSeBlk)blk, no, *obj, NULL, NULL, 0, 0);
         } else {

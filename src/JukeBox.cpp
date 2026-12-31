@@ -61,22 +61,22 @@ int JukeBox::Initialize() {
     m_IsFade = 0;
     m_BgmNo = BGM_REQ_ROOM;
     m_Wait = 10;
-    if (bitCk(&Sys.m_Flag584, 59)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0)) {
         m_IsOpen[0] = 1;
     } else {
         m_IsOpen[0] = 0;
     }
-    if (bitCk(&Sys.m_Flag584, 58)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1)) {
         m_IsOpen[1] = 1;
     } else {
         m_IsOpen[1] = 0;
     }
-    if (bitCk(&Sys.m_Flag584, 57)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2)) {
         m_IsOpen[2] = 1;
     } else {
         m_IsOpen[2] = 0;
     }
-    if (bitCk(&Sys.m_Flag584, 56)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3)) {
         m_IsOpen[3] = 1;
     } else {
         m_IsOpen[3] = 0;

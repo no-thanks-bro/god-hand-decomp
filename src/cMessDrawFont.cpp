@@ -952,7 +952,7 @@ void drawIcon(const u16 *code, f32 x, f32 y, f32 scale) {
 }
 
 void MessScript::draw() {
-    if (flagTest(Sys.m_Flag58c, 33)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_NO_MESSAGE)) {
         return;
     }
     if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {

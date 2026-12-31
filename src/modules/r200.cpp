@@ -25,29 +25,29 @@
 /* where a catapult shoots at, and what switches it */
 struct CATAPULT_DATA {
     cVec m_Pos;     /* 0x00 */
-    int m_OnFlag;   /* 0x10 the numbers of flags of the room, NO5EC_... */
+    int m_OnFlag;   /* 0x10 the numbers of flags of the room, WORK_FLAG_... */
     int m_OffFlag;  /* 0x14 */
     int m_Time;     /* 0x18 GUESS: the name; nothing of the room reads it */
 };
 
-/* bits of Sys.m_Flag5ec, counted from the highest one */
+/* bits of Sys.m_RoomWorkFlag, counted from the highest one */
 enum {
-    NO5EC_CATAPULT0_ON = 1,
-    NO5EC_CATAPULT1_ON = 2,
-    NO5EC_CATAPULT0_OFF = 3,
-    NO5EC_CATAPULT1_OFF = 4
+    WORK_FLAG_CATAPULT0_ON = 1,
+    WORK_FLAG_CATAPULT1_ON = 2,
+    WORK_FLAG_CATAPULT0_OFF = 3,
+    WORK_FLAG_CATAPULT1_OFF = 4
 };
 
 /* GUESS: the names of these four */
 inline bool roomFlagCk(int no) {
     if (no < cSceAtManager::FLAG_NUM) {
-        return bitCkTop(&Sys.m_Flag5ec, no);
+        return bitCkTop(&Sys.m_RoomWorkFlag, no);
     }
     return 0;
 }
 inline void roomFlagOff(int no) {
     if (no < cSceAtManager::FLAG_NUM) {
-        bitOffTop(&Sys.m_Flag5ec, no);
+        bitOffTop(&Sys.m_RoomWorkFlag, no);
     }
 }
 
@@ -134,8 +134,8 @@ enum {
 };
 
 CATAPULT_DATA catapult_data[cR200::CATAPULT_NUM] = {
-    {cVec(4.7f, -15.3f, 109.4f), NO5EC_CATAPULT0_ON, NO5EC_CATAPULT0_OFF, 10},
-    {cVec(-13.5f, -4.0f, 22.8f), NO5EC_CATAPULT1_ON, NO5EC_CATAPULT1_OFF, 10}
+    {cVec(4.7f, -15.3f, 109.4f), WORK_FLAG_CATAPULT0_ON, WORK_FLAG_CATAPULT0_OFF, 10},
+    {cVec(-13.5f, -4.0f, 22.8f), WORK_FLAG_CATAPULT1_ON, WORK_FLAG_CATAPULT1_OFF, 10}
 };
 
 static cR200 *pRoom;
@@ -213,10 +213,10 @@ static void taskOut(int isBack) {
     }
     g_SceAt.SetDisable(AT_IN_SECOND);
     g_SceAt.SetDisable(AT_IN_EM18);
-    bitOffTop(&Sys.m_Flag5ec, NO5EC_CATAPULT0_OFF);
-    bitOnTop(&Sys.m_Flag5ec, NO5EC_CATAPULT1_OFF);
+    bitOffTop(&Sys.m_RoomWorkFlag, WORK_FLAG_CATAPULT0_OFF);
+    bitOnTop(&Sys.m_RoomWorkFlag, WORK_FLAG_CATAPULT1_OFF);
     if (!isBack) {
-        bitOnTop(&Sys.m_Flag5ec, NO5EC_CATAPULT0_ON);
+        bitOnTop(&Sys.m_RoomWorkFlag, WORK_FLAG_CATAPULT0_ON);
         if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CATAPULT) {
             Room()->m_Catapult[0].init(catapult_data[0]);
         } else {
@@ -283,11 +283,11 @@ static void taskIn(int isBack) {
     g_SceAt.SetDisable(AT_IN_BACK);
     g_SceAt.SetDisable(AT_OUT_EM3);
     g_SceAt.SetDisable(AT_OUT_ROW);
-    bitOnTop(&Sys.m_Flag5ec, NO5EC_CATAPULT0_OFF);
-    bitOffTop(&Sys.m_Flag5ec, NO5EC_CATAPULT1_OFF);
+    bitOnTop(&Sys.m_RoomWorkFlag, WORK_FLAG_CATAPULT0_OFF);
+    bitOffTop(&Sys.m_RoomWorkFlag, WORK_FLAG_CATAPULT1_OFF);
     if (!isBack) {
         Room()->m_Catapult[1].init(catapult_data[1]);
-        bitOnTop(&Sys.m_Flag5ec, NO5EC_CATAPULT1_ON);
+        bitOnTop(&Sys.m_RoomWorkFlag, WORK_FLAG_CATAPULT1_ON);
     }
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_UNLOCK_2)) {

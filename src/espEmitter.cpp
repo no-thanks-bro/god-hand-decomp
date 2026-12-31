@@ -100,7 +100,7 @@ void PushEmitter(espEmitter *pEmitter) {
 
 void MoveEmitter() {
     int count = 0;
-    bool isStop = bitCkTop(Sys.m_Flag5e4, 15);
+    bool isStop = bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EFFECT_STOP);
     for (int i = 0; i < EMITTER_NUM; i++) {
         if (bitCkTop(g_EmitterUsed, i)) {
             espEmitter *pEmitter = getEmitter(i);
@@ -123,7 +123,7 @@ void MoveEmitter() {
                             if (!isObjMoving) {
                                 continue;
                             }
-                        } else if (!bitCkTop(Sys.m_Flag5e4, 5)) {
+                        } else if (!bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EFFECT_MOVE)) {
                             continue;
                         }
                     }

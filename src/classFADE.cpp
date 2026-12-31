@@ -11,7 +11,7 @@ void classFADE::start(u32 priority, u32 status, u32 blend, u32 from, u32 to, u32
     m_Priority = priority;
     m_Status = status | FADE_ON;
     m_Time = time;
-    m_Time <<= Sys.m_Unknown564;
+    m_Time <<= Sys.m_FrameShift;
     m_Count = 0;
     m_X = (0x800 - DISPLAY_W / 2) << 4;
     m_Y = DISPLAY_TOP << 4;

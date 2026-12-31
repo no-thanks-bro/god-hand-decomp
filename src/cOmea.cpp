@@ -85,14 +85,14 @@ void cOmea::R0_open() {
     case OPEN_ITEM: {
         Snd.SeCall(SE_BLK_0, 250, *this, 0, 0, 0, 0);
         eObjId item[] = {
-            (eObjId)(OBJ_ID_ITEM_SKILL + 0x2C),
-            (eObjId)(ITEM_REEL + 0),
-            (eObjId)(ITEM_REEL + 9),
-            (eObjId)(ITEM_REEL + 0x1E),
+            (eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_FLYING_TRIPLE),
+            (eObjId)(ITEM_REEL + COMMAND_GOD_CHARGE),
+            (eObjId)(ITEM_REEL + COMMAND_ENLIGHTENMENT),
+            (eObjId)(ITEM_REEL + COMMAND_SPIRIT_OF_GOD),
             OBJ_ID_ITEM_GOLD_2000,
             OBJ_ID_OME9,
             OBJ_ID_OMCB,
-            (eObjId)(OBJ_ID_ITEM_SKILL + 0x42),
+            (eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_PUNCH_RUSH),
             OBJ_ID_ITEM_GOLD_3D2
         };
         u32 r = irand() % 10;
@@ -106,8 +106,8 @@ void cOmea::R0_open() {
                 m_Item = item[7];
             } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && CoreSave.getSkill(skill0) < 0) {
                 m_Item = item[0];
-            } else if ((CoreSave.getClearNum() != 0 && !(Sys.m_Unknown588 & 0x4000000)) ||
-                       (CoreSave.ckClearStage(3) && CoreSave.getClearNum() == 0 && !(Sys.m_Unknown588 & 0x4000000))) {
+            } else if ((CoreSave.getClearNum() != 0 && !(Sys.m_Flag588 & cSys::MASK588_JUKE_BOX_1)) ||
+                       (CoreSave.ckClearStage(3) && CoreSave.getClearNum() == 0 && !(Sys.m_Flag588 & cSys::MASK588_JUKE_BOX_1))) {
                 m_Item = item[6];
             } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel(reel1)) {
                 m_Item = item[1];

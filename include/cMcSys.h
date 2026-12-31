@@ -23,6 +23,17 @@ struct GH_SAVE_WORK {
     enum {
         CHECK_SIZE = 0xB108 /* so much goes into m_CheckSum */
     };
+    enum { /* m_OmakeFlag: the FLAG584_ bits of cSys with the same names; 0x2 stands for the bit 62, which nothing asks for */
+        OMAKE_CLEAR = 0x1,
+        OMAKE_ALL_PAPER = 0x4,
+        OMAKE_CLEAR_HARD = 0x8,
+        OMAKE_JUKE_BOX_0 = 0x10,
+        OMAKE_JUKE_BOX_1 = 0x20,
+        OMAKE_JUKE_BOX_2 = 0x40,
+        OMAKE_JUKE_BOX_3 = 0x80,
+        OMAKE_BONUS_MOVIE = 0x100,
+        OMAKE_CLEAR_NORMAL = 0x200
+    };
 
     f32 m_Version;            /* 0x0000 0.1 */
     int m_SavePoint;          /* 0x0004 eSavePoint */

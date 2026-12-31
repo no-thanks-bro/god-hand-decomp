@@ -189,7 +189,7 @@ restart:
         DispPacketReady = 0;
         while (sceGsSyncPath(1, 0) != 0) {
         }
-        if (!Sys.isType578()) {
+        if (!Sys.isPal()) {
             DispPacketReady = 1;
             if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
                 while (VSyncCount < pSys->m_EventFrame) {
@@ -224,12 +224,12 @@ restart:
         pSys->m_FrameStep = 1.0f;
         pSys->m_Unknown560 = 4;
         pSys->m_FramesPerSec = 30;
-        pSys->m_Unknown564 = 0;
+        pSys->m_FrameShift = 0;
         if (pSys->m_FrameRate == 1) {
             pSys->m_FrameStep = 0.5f;
             pSys->m_FramesPerSec = 60;
             pSys->m_Unknown560 = 2;
-            pSys->m_Unknown564 = 1;
+            pSys->m_FrameShift = 1;
         }
         markTime("MAIN"); /* GUESS: the place */
         Movie.Move();
@@ -250,7 +250,7 @@ restart:
         cVram_work.beginFrame();
         PadVib.moveCk();
         g_ps2.update();
-        if (Sys.isType578() && !bitCkTop(Sys.m_StopFlag, 16)) {
+        if (Sys.isPal() && !bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_PICTURE)) {
             drawScaledPicture();
         }
         Font->move();
@@ -293,7 +293,7 @@ void checkSoftReset() {
 
 int VSyncHandler(int cause) {
     VSyncCount++;
-    if (!Sys.isType578()) {
+    if (!Sys.isPal()) {
         if (DispPacketReady && !sceDmaSync(SCE_DMA_GIF, 1, 0) && VSyncCount >= Sys.m_FrameRate) {
             sceDmaSend(SCE_DMA_GIF, DispPacket);
             DispPacketReady = 0;
@@ -323,9 +323,9 @@ void systemInit() {
     cSys *sys = &Sys;
     memset(sys, 0, sizeof(cSys));
     Sys.m_Language = cSys::LANGUAGE_US;
-    Sys.m_Unknown578 = 0;
+    Sys.m_IsPal = 0;
     bitOff(Sys.m_Flag58c, cSys::FLAG58C_RESET_OK);
-    if (!bitCk(Sys.m_Flag58c, 117) || bitCk(Sys.m_Flag58c, 152)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_START_ROOM) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_START_TITLE)) {
         Sys.m_RoomNo = ROOM_TITLE;
     } else {
         bitOn(&Sys.m_Flag584, cSys::FLAG584_FROM_TITLE);
@@ -335,14 +335,14 @@ void systemInit() {
     }
     Sys.m_DispX = 0;
     Sys.m_DispY = 0;
-    if (!Sys.isType578()) {
+    if (!Sys.isPal()) {
         FLICKER_RATE = 0x40;
     } else {
         FLICKER_RATE = 0x50;
     }
     g_ps2.systemInit();
     setDispEnv();
-    if (Sys.isType578()) {
+    if (Sys.isPal()) {
         sceGsResetGraph(0, 1, 3, 0);
         sceGsSyncV(0);
     }
@@ -371,7 +371,7 @@ void softReset() {
         sceGsSyncV(0);
     }
     Movie.Finish();
-    bitOff(&Sys.m_Flag584, 25);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_NO_SCENE);
     bitOff(&Sys.m_Flag584, cSys::FLAG584_LOAD_DATA);
     bitOff(&Sys.m_Flag584, cSys::FLAG584_GAME_OVER);
     bitOff(&Sys.m_Flag584, cSys::FLAG584_PL_DATA);
@@ -475,7 +475,7 @@ void makeDispPacket(int isHalf) {
         int h;
         int w;
         int num;
-        if (!Sys.isType578()) {
+        if (!Sys.isPal()) {
             w = DISPLAY_W;
             num = w / w;
             h = DISPLAY_H;
@@ -488,7 +488,7 @@ void makeDispPacket(int isHalf) {
         DISPLAY_PIC_H = h;
         u64 *pDma;
         u64 *pGif;
-        if (!bitCk(Sys.m_StopFlag, 15)) {
+        if (!bitCk(Sys.m_StopFlag, cSys::STOP_PICTURE)) {
             pDma = p++;
             *p++ = 0;
             pGif = p++;
@@ -501,7 +501,7 @@ void makeDispPacket(int isHalf) {
             PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_2);
             PUT_REG(p, SCE_GS_SET_TEX0(DISP_TEX_ADDR, w / 64, SCE_GS_PSMCT32, 9, 9, 1, 0, 0, 0, 0, 0, 0), SCE_GS_TEX0_2);
             PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
-            if (!Sys.isType578()) {
+            if (!Sys.isPal()) {
                 *p++ = SCE_GS_SET_RGBAQ(FLICKER_RATE, FLICKER_RATE, FLICKER_RATE, 0x80, 0);
             } else {
                 *p++ = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0);
@@ -515,7 +515,7 @@ void makeDispPacket(int isHalf) {
                 PUT_REG(p, SCE_GS_SET_UV((i + 1) * w * 16 + 8, h * 16 + 8), SCE_GS_UV);
                 PUT_REG(p, SCE_GS_SET_XYZ((0x800 - w / 2 + (i + 1) * w) * 16, (0x800 + h / 2) * 16, 0x100), SCE_GS_XYZF2);
             }
-            if (!Sys.isType578()) {
+            if (!Sys.isPal()) {
                 PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
                 PUT_REG(p, SCE_GS_SET_RGBAQ((0x80 - FLICKER_RATE) / 2, (0x80 - FLICKER_RATE) / 2, (0x80 - FLICKER_RATE) / 2, 0x80, 0), SCE_GS_RGBAQ);
                 for (int i = 0; i < num; i++) {
@@ -626,12 +626,12 @@ void makeDispPacket(int isHalf) {
 }
 
 void swapDisplay() {
-    if (bitCk(&Sys.m_Flag584, 28)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_HALF)) {
         makeDispPacket(1);
     } else {
         makeDispPacket(0);
     }
-    if (bitCk(&Sys.m_Flag584, 29)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_INTERRUPT)) {
         iFlushCache(WRITEBACK_DCACHE);
     } else {
         FlushCache(WRITEBACK_DCACHE);
@@ -671,7 +671,7 @@ void setDispEnv() {
     db->disp[1].display.DX += Sys.m_DispX;
     db->disp[0].display.DY += Sys.m_DispY;
     db->disp[1].display.DY += Sys.m_DispY;
-    if (Sys.isType578()) {
+    if (Sys.isPal()) {
         db->disp[0].display.MAGH = db->disp[1].display.MAGH = 5;
         db->disp[0].dispfb.FBW = db->disp[1].dispfb.FBW = DISPLAY_OUT_W / 64;
         db->disp[0].display.DW = db->disp[1].display.DW = DISPLAY_OUT_W * 6 - 1;
@@ -715,7 +715,7 @@ void SetEventFrame(int frame) {
 
 int TimerHandler(int cause) {
     TimerCount++;
-    if (Sys.isType578()) {
+    if (Sys.isPal()) {
         Snd.execIntr();
     }
     *T0_MODE |= 0x400;

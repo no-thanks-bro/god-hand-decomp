@@ -272,15 +272,15 @@ static void setBackPos() {
 /* as soon as one of the people is hurt the man at the door changes and the player must fight against him */
 static void taskFight() {
     cEmWrap ems[EM_NUM] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
-    bitOff(&Sys.m_Flag5ec, 31);
+    bitOff(&Sys.m_RoomWorkFlag, 31);
     while (1) {
         for (int i = 0; i < EM_NUM; i++) {
             if (ems[i].GetVital() != ems[i].GetVitalMax()) {
-                bitOn(&Sys.m_Flag5ec, 31);
+                bitOn(&Sys.m_RoomWorkFlag, 31);
                 break;
             }
         }
-        if (bitCk(&Sys.m_Flag5ec, 31)) {
+        if (bitCk(&Sys.m_RoomWorkFlag, 31)) {
             break;
         }
         Sce()->sleep(1);
@@ -345,19 +345,19 @@ static void taskHelp() {
     Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1005;
     g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_HELP], SCE_PRIORITY_1, 0, -1);
     while (1) {
-        if (CoreSave.getClearNum() == 0 && CoreSave.getSkill((PL_SKILL)0x42) < 0) {
+        if (CoreSave.getClearNum() == 0 && CoreSave.getSkill(PL_SKILL_PUNCH_RUSH) < 0) {
             Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1005;
-        } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && CoreSave.getSkill((PL_SKILL)0x2C) < 0) {
+        } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && CoreSave.getSkill(PL_SKILL_FLYING_TRIPLE) < 0) {
             Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x100A;
-        } else if ((CoreSave.getClearNum() && !bitCk(&Sys.m_Flag584, 0x3A)) || (CoreSave.ckClearStage(3) && CoreSave.getClearNum() == 0 && !bitCk(&Sys.m_Flag584, 0x3A))) {
+        } else if ((CoreSave.getClearNum() && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1)) || (CoreSave.ckClearStage(3) && CoreSave.getClearNum() == 0 && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1))) {
             Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1008;
-        } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel((eCommandNo)0)) {
+        } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel(COMMAND_GOD_CHARGE)) {
             Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1009;
-        } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel((eCommandNo)9)) {
+        } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel(COMMAND_ENLIGHTENMENT)) {
             Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1009;
-        } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel((eCommandNo)0x1E)) {
+        } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel(COMMAND_SPIRIT_OF_GOD)) {
             Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1009;
-        } else if ((CoreSave.getClearNum() == 0 && CoreSave.ckGodReel((eCommandNo)0x1E)) || (CoreSave.getClearNum() && bitCk(&Sys.m_Flag584, 0x3A))) {
+        } else if ((CoreSave.getClearNum() == 0 && CoreSave.ckGodReel(COMMAND_SPIRIT_OF_GOD)) || (CoreSave.getClearNum() && bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1))) {
             Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1007;
         } else {
             Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1006;

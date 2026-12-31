@@ -18,7 +18,7 @@ SCROLL_MESH ScrollMesh[SCROLL_MESH_NUM];
 u32 D_007559A8[SCROLL_MESH_NUM];
 
 void initScroll() {
-    Sys.m_Unknown600[0] = 0;
+    Sys.m_ScrollMeshNum = 0;
     for (u32 i = SCROLL_MESH_NUM; i > 0; i--) {
         ScrollMesh[i - 1].m_pData = 0;
         ScrollMesh[i - 1].m_pTex = 0;
@@ -44,9 +44,9 @@ void initScroll() {
 }
 
 void addScrollMesh(const MESH_DATA *pData, const void *pTex) {
-    ScrollMesh[Sys.m_Unknown600[0]].m_pData = pData;
-    ScrollMesh[Sys.m_Unknown600[0]].m_pTex = pTex;
-    Sys.m_Unknown600[0]++;
+    ScrollMesh[Sys.m_ScrollMeshNum].m_pData = pData;
+    ScrollMesh[Sys.m_ScrollMeshNum].m_pTex = pTex;
+    Sys.m_ScrollMeshNum++;
 }
 
 void setScrollMesh(objScroll *pScr, int no) {

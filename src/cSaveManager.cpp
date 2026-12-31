@@ -26,7 +26,7 @@ void cSaveManager::stageClear() {
 }
 
 void cSaveManager::roomInit() {
-    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && !(Sys.m_Flag584 & cSys::FLAG584_EXTRA_GAME)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && !(Sys.m_Flag584 & cSys::MASK584_BATTLE_GAME)) {
         setCheckPoint(false, 0, 0);
     }
 }

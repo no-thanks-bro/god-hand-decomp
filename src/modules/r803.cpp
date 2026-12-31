@@ -31,9 +31,9 @@ enum {
     ROOM_FLAG_OPENING = 0x40000000 /* the enemies were shown */
 };
 
-/* number of a bit of Sys.m_Flag5ec */
+/* number of a bit of Sys.m_RoomWorkFlag */
 enum {
-    NO5EC_LEADER_COMES = 31 /* one of the two others is dead: the leader goes to the player */
+    WORK_FLAG_LEADER_COMES = 31 /* one of the two others is dead: the leader goes to the player */
 };
 
 static cR803 *pRoom;
@@ -85,8 +85,8 @@ void cR803::checkBattle() {
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
     getCockpit()->m_MiddleBoss.roomInit();
     while (1) {
-        if (!bitCk(&Sys.m_Flag5ec, NO5EC_LEADER_COMES) && (em1.isDead() == 1 || em2.isDead() == 1)) {
-            bitOn(Sys.m_Flag5ec, NO5EC_LEADER_COMES);
+        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_LEADER_COMES) && (em1.isDead() == 1 || em2.isDead() == 1)) {
+            bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_LEADER_COMES);
             boss.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
         }
         if (!Room()->getEmNum()) {

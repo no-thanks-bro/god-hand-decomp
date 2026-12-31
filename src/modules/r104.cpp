@@ -39,7 +39,7 @@ static void taskClear();
 static void taskBattle();
 
 void R104PreInit() {
-    if (!(bitCk(Sys.m_Flag58c, 0x35)) && !(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
+    if (!(bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) && !(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
         g_EmSet.stopEmSet1Time();
     }
 }

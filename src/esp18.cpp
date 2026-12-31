@@ -173,7 +173,7 @@ void esp18::Trans() {
     t[3] = -m_Zoom + (f32)(gsToPixel(corner[3][1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
     s[4] = m_ShiftS + (f32)(gsToPixel(center[0]) + DISPLAY_W / 2) / DISPLAY_WF + 1.0f / 512.0f;
     t[4] = m_ShiftT + (f32)(gsToPixel(center[1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
-    if (Sys.isType578() && m_DrawType != 1) {
+    if (Sys.isPal() && m_DrawType != 1) {
         f32 rateX = (f32)DISPLAY_TEX_W / 512.0f;
         s[0] = m_Zoom + (f32)(gsToPixel(corner[0][0]) + DISPLAY_W / 2) / DISPLAY_WF * rateX + 1.0f / 512.0f;
         t[0] = m_Zoom + (f32)(gsToPixel(corner[0][1]) + DISPLAY_H / 2) / DISPLAY_HF + 1.0f / 512.0f;

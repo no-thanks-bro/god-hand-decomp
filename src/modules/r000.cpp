@@ -56,18 +56,7 @@ enum {
     AT_WARM_UP_END = 13
 };
 
-/* the bits from Sys.m_Flag584 on. GUESS: the names */
-enum {
-    BIT_ITEM_3CD = 56, /* it was taken; each of the four opens the jukebox */
-    BIT_ITEM_3CC = 57,
-    BIT_ITEM_58 = 58,
-    BIT_ITEM_3CA = 59,
-    BIT_BONUS_2 = 60, /* its item lies in the casino */
-    BIT_BONUS_1 = 61,
-    BIT_BONUS_0 = 63 /* the bonus room is open */
-};
-
-/* the bit of Sys.m_Flag5ec */
+/* the bit of Sys.m_RoomWorkFlag */
 enum {
     BIT_WARM_UP = 31 /* the player tries his blows */
 };
@@ -136,7 +125,7 @@ void R000Init() {
     g_SceAt.SetDisable(AT_WARM_UP_END);
     g_SceAt.SetEnable(AT_WARM_UP);
     g_SceAt.AtDataSet_exec(AT_WARM_UP, -1, (void *)taskWarmUp, 0, AREA_TRG_NONE);
-    if (!bitCk(&Sys.m_Flag584, BIT_BONUS_0)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR)) {
         displayScrollLayer(12, true);
         displayScrollLayer(13, false);
     } else {
@@ -149,7 +138,7 @@ void R000Init() {
     displayScrollLayer(11, false);
     g_SceAt.SetEnable(AT_JUKEBOX);
     g_SceAt.AtDataSet_exec(AT_JUKEBOX, -1, (void *)taskJukeBox, 0, AREA_TRG_NONE);
-    if (bitCk(&Sys.m_Flag584, BIT_BONUS_0) && !bitCk(&Sys.m_Flag584, BIT_ITEM_3CA)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0)) {
         g_DataManager.loadWait(OBJ_ID_OMCA, RoomHeap, true);
         cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DC, OBJ_ID_NONE);
         if (item) {
@@ -160,7 +149,7 @@ void R000Init() {
             item->m_Scale = cVec(3.0f, 3.0f, 3.0f);
         }
     }
-    if (bitCk(&Sys.m_Flag584, BIT_BONUS_1) && !bitCk(&Sys.m_Flag584, BIT_ITEM_3CC)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_ALL_PAPER) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2)) {
         g_DataManager.loadWait(OBJ_ID_OMCC, RoomHeap, true);
         cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
         if (item) {
@@ -171,7 +160,7 @@ void R000Init() {
             item->m_Scale = cVec(3.0f, 3.0f, 3.0f);
         }
     }
-    if (bitCk(&Sys.m_Flag584, BIT_BONUS_2) && !bitCk(&Sys.m_Flag584, BIT_ITEM_3CD)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_HARD) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3)) {
         g_DataManager.loadWait(OBJ_ID_OMCD, RoomHeap, true);
         cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_OMDD, OBJ_ID_NONE);
         if (item) {
@@ -182,7 +171,7 @@ void R000Init() {
             item->m_Scale = cVec(3.0f, 3.0f, 3.0f);
         }
     }
-    if (bitCk(&Sys.m_Flag584, BIT_BONUS_0)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR)) {
         cEmWrap em(5);
         g_EmSet.setEm(em.getNo());
         g_SceAt.SetEnable(AT_COSTUME);
@@ -312,7 +301,7 @@ static inline void endWarmUp() {
     getCockpit()->m_PlBar.initData();
     cEmWrap em(2);
     em.release();
-    bitOff(Sys.m_Flag5ec, BIT_WARM_UP);
+    bitOff(Sys.m_RoomWorkFlag, BIT_WARM_UP);
 }
 
 /* the list of the battles */
@@ -321,7 +310,7 @@ static void taskEmSelect() {
         Sce()->endSoftEvent();
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    if (bitCk(&Sys.m_Flag5ec, BIT_WARM_UP)) {
+    if (bitCk(&Sys.m_RoomWorkFlag, BIT_WARM_UP)) {
         endWarmUp();
     }
     if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM)) {
@@ -342,7 +331,7 @@ static void taskEmSelect() {
 
 /* the player tries his blows with an enemy; what he uses is given back at the end */
 static void taskWarmUp() {
-    bitOn(Sys.m_Flag5ec, BIT_WARM_UP);
+    bitOn(Sys.m_RoomWorkFlag, BIT_WARM_UP);
     if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_WARM_UP_MESS)) {
         Sce()->startSoftEvent(SOFT_EVENT_2);
         Sce()->execUpCut(0x102A, (const char *)0, false, 0, 1);
@@ -374,14 +363,14 @@ static void taskWarmUp() {
 }
 
 static void taskLeaveWarmUp() {
-    if (bitCk(&Sys.m_Flag5ec, BIT_WARM_UP)) {
+    if (bitCk(&Sys.m_RoomWorkFlag, BIT_WARM_UP)) {
         g_SkillList.SetData();
         g_SkillList.RenewList(cSkillListManager::LIST_COMBO_SET);
         g_CasinoWork.ResetWarmUpRoom();
         getCockpit()->m_PlBar.initData();
         Sce()->beginRoomJump(4, 1, 2, 0);
         cEmWrap em(2);
-        bitOff(Sys.m_Flag5ec, BIT_WARM_UP);
+        bitOff(Sys.m_RoomWorkFlag, BIT_WARM_UP);
         em.release();
         g_SceAt.AtDataReset(AT_WARM_UP_EXIT);
         g_SceAt.SetEnable(AT_WARM_UP);
@@ -391,7 +380,7 @@ static void taskLeaveWarmUp() {
 }
 
 static void taskAskWarmUpEnd() {
-    if (bitCk(&Sys.m_Flag5ec, BIT_WARM_UP)) {
+    if (bitCk(&Sys.m_RoomWorkFlag, BIT_WARM_UP)) {
         Sce()->execUpCut(0x1030, (const char *)0, false, 0, 1);
         switch (getMessage()->m_Answer) {
         case 0:
@@ -409,7 +398,7 @@ static void taskAskWarmUpEnd() {
 }
 
 static void taskBonus() {
-    if (!bitCk(&Sys.m_Flag584, BIT_BONUS_0)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR)) {
         Sce()->execUpCut(0x102C, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
@@ -423,8 +412,8 @@ static void taskBonus() {
 }
 
 static void taskJukeBox() {
-    if (!bitCk(&Sys.m_Flag584, BIT_ITEM_3CA) && !bitCk(&Sys.m_Flag584, BIT_ITEM_58)
-        && !bitCk(&Sys.m_Flag584, BIT_ITEM_3CC) && !bitCk(&Sys.m_Flag584, BIT_ITEM_3CD)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1)
+        && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3)) {
         Sce()->execUpCut(0x102D, (const char *)0, false, 0, 1);
         Sce()->exit();
     }

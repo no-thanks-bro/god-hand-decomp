@@ -45,9 +45,9 @@ enum {
     KEY_NUM = 2
 };
 
-/* the bits of Sys.m_Flag5ec */
+/* the bits of Sys.m_RoomWorkFlag */
 enum {
-    NO5EC_DOOR_OPEN = 27
+    WORK_FLAG_DOOR_OPEN = 27
 };
 
 enum {
@@ -206,7 +206,7 @@ static void taskLever() {
         Sce()->waitCam();
         Sce()->endSoftEvent();
     } else {
-        bitOn(Sys.m_Flag5ec, NO5EC_DOOR_OPEN);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_DOOR_OPEN);
         if (door) {
             bitOn(door->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
             ReleaseObj(door);
@@ -216,7 +216,7 @@ static void taskLever() {
             lever->setLock(true);
         }
     }
-    while (!bitCk(&Sys.m_Flag5ec, NO5EC_DOOR_OPEN)) {
+    while (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_DOOR_OPEN)) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LEVER;
@@ -254,7 +254,7 @@ static void taskOpenDoor() {
             pos = door->m_pPos;
             way += speed;
         }
-        bitOn(Sys.m_Flag5ec, NO5EC_DOOR_OPEN);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_DOOR_OPEN);
         bitOn(door->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
         ReleaseObj(door);
     }

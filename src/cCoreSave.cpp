@@ -151,13 +151,13 @@ void cCoreSave::countSave() {
 
 void cCoreSave::saveRoomNo() {
     m_pSave->m_RoomNo = Sys.m_RoomNo;
-    m_pSave->field_0x0e = Sys.m_Unknown5B6;
+    m_pSave->field_0x0e = Sys.m_LastRoomNo;
 }
 
 void cCoreSave::loadState(bool all) {
     if (all) {
         Sys.m_NextRoomNo = m_pSave->m_RoomNo;
-        Sys.m_Unknown5B6 = m_pSave->field_0x0e;
+        Sys.m_LastRoomNo = m_pSave->field_0x0e;
         loadCasinoJump();
         WorldTime.setGlobalTime(m_pSave->m_GlobalTime);
         WorldTime.setStageTime(m_pSave->m_StageTime);
@@ -714,7 +714,7 @@ int cCoreSave::getGodItemNum() {
 }
 
 void cCoreSave::useGodItem() {
-    if (!(Sys.m_Flag58c[0] & cSys::FLAG58C_KEEP_GOD_ITEM)) {
+    if (!(Sys.m_Flag58c[0] & cSys::MASK58C_KEEP_GOD_ITEM)) {
         for (u32 i = 0; i < REEL_ITEM_MAX - 1; i++) {
             m_pSave->m_GodItem[i] = m_pSave->m_GodItem[i + 1];
         }
@@ -1082,7 +1082,7 @@ int cCoreSave::ckGodReel(eCommandNo no) {
     if (no >= COMMAND_NO_NUM) {
         return 0;
     }
-    if (flagTest(Sys.m_Flag58c[2], 1)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_ALL_GOD_REEL)) {
         return 1;
     }
     if (m_pSave->m_GodReel & (1 << no)) {
@@ -1097,51 +1097,51 @@ void cCoreSave::initCombo() {
     }
     for (u32 i = 0; i < COMBO_NUM; i++) {
         for (u32 j = 0; j < COMBO_SKILL_NUM; j++) {
-            setCombo(i, j, (PL_SKILL)0, 0);
+            setCombo(i, j, PL_SKILL_LEFT_JAB_1, 0);
         }
         setComboMax(i, 0);
     }
     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
-        setCombo(0, 0, (PL_SKILL)0, 0);
-        setCombo(0, 1, (PL_SKILL)4, 0);
-        setCombo(0, 2, (PL_SKILL)0xD, 0);
-        setCombo(0, 3, (PL_SKILL)0x27, 0);
+        setCombo(0, 0, PL_SKILL_LEFT_JAB_1, 0);
+        setCombo(0, 1, PL_SKILL_STRAIGHT_1, 0);
+        setCombo(0, 2, PL_SKILL_UPPERCUT_1, 0);
+        setCombo(0, 3, PL_SKILL_HAYMAKER_1, 0);
         setComboMax(0, 4);
-        setCombo(1, 0, (PL_SKILL)0x1D, 0);
+        setCombo(1, 0, PL_SKILL_RIGHT_ROUNDHOUSE_1, 0);
         setComboMax(1, 1);
-        setCombo(2, 0, (PL_SKILL)0x25, 0);
+        setCombo(2, 0, PL_SKILL_HIGH_SIDE_KICK_1, 0);
         setComboMax(2, 1);
-        setCombo(3, 0, (PL_SKILL)0x54, 0);
+        setCombo(3, 0, PL_SKILL_GUARD_BREAKER_1, 0);
         setComboMax(3, 1);
-        setCombo(4, 0, (PL_SKILL)0x55, 0);
+        setCombo(4, 0, PL_SKILL_CHARGED_PUNCH_1, 0);
         setComboMax(4, 1);
-        setCombo(5, 0, (PL_SKILL)0x34, 0);
+        setCombo(5, 0, PL_SKILL_BARREL_ROLL_KICK, 0);
         setComboMax(5, 1);
     } else {
-        setCombo(0, 0, (PL_SKILL)0, 0);
-        setCombo(0, 1, (PL_SKILL)4, 0);
-        setCombo(0, 2, (PL_SKILL)0xA, 0);
-        setCombo(0, 3, (PL_SKILL)0xD, 0);
+        setCombo(0, 0, PL_SKILL_LEFT_JAB_1, 0);
+        setCombo(0, 1, PL_SKILL_STRAIGHT_1, 0);
+        setCombo(0, 2, PL_SKILL_LEFT_HOOK_1, 0);
+        setCombo(0, 3, PL_SKILL_UPPERCUT_1, 0);
         setComboMax(0, 4);
-        setCombo(1, 0, (PL_SKILL)0x1D, 0);
+        setCombo(1, 0, PL_SKILL_RIGHT_ROUNDHOUSE_1, 0);
         setComboMax(1, 1);
-        setCombo(2, 0, (PL_SKILL)0x25, 0);
+        setCombo(2, 0, PL_SKILL_HIGH_SIDE_KICK_1, 0);
         setComboMax(2, 1);
-        setCombo(3, 0, (PL_SKILL)0x54, 0);
+        setCombo(3, 0, PL_SKILL_GUARD_BREAKER_1, 0);
         setComboMax(3, 1);
-        setCombo(4, 0, (PL_SKILL)0x55, 0);
+        setCombo(4, 0, PL_SKILL_CHARGED_PUNCH_1, 0);
         setComboMax(4, 1);
-        setCombo(5, 0, (PL_SKILL)0x34, 0);
+        setCombo(5, 0, PL_SKILL_BARREL_ROLL_KICK, 0);
         setComboMax(5, 1);
     }
-    setGodReel((eCommandNo)1);
-    setGodReel((eCommandNo)2);
-    setGodReel((eCommandNo)3);
-    setGodReel((eCommandNo)7);
-    setGodReel((eCommandNo)11);
-    setGodReel((eCommandNo)14);
-    setGodReel((eCommandNo)15);
-    setGodReel((eCommandNo)23);
+    setGodReel(COMMAND_DIVINE_SMASH);
+    setGodReel(COMMAND_GOD_STOMP);
+    setGodReel(COMMAND_LA_BOMBA);
+    setGodReel(COMMAND_BALL_BUSTER);
+    setGodReel(COMMAND_DEAD_PAN);
+    setGodReel(COMMAND_SHOCKWAVE);
+    setGodReel(COMMAND_GROVEL);
+    setGodReel(COMMAND_WILD_PITCH);
 }
 
 void cCoreSave::setComboST(u8 num) {
@@ -1400,12 +1400,12 @@ void cCoreSave::initReelCommand() {
         for (u32 i = 0; i < 10; i++) {
             m_pSave->m_ReelCommand[i] = COMMAND_NO_NUM;
         }
-        setReelCommand(0, (eCommandNo)1);
-        setReelCommand(1, (eCommandNo)2);
-        setReelCommand(2, (eCommandNo)3);
-        setReelCommand(3, (eCommandNo)7);
-        setReelCommand(4, (eCommandNo)14);
-        setReelCommand(5, (eCommandNo)23);
+        setReelCommand(0, COMMAND_DIVINE_SMASH);
+        setReelCommand(1, COMMAND_GOD_STOMP);
+        setReelCommand(2, COMMAND_LA_BOMBA);
+        setReelCommand(3, COMMAND_BALL_BUSTER);
+        setReelCommand(4, COMMAND_SHOCKWAVE);
+        setReelCommand(5, COMMAND_WILD_PITCH);
     }
 }
 

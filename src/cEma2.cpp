@@ -1534,7 +1534,7 @@ int cEma2::ckCatchPlayer() {
     if (pPl->m_MutekiTime > 0.0f) {
         return 0;
     }
-    if (flagTest(Sys.m_Flag58c[0], 3)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_PL_NO_DAMAGE)) {
         return 0;
     }
     if (pPl->m_Hp > 0) {

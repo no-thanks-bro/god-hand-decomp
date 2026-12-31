@@ -56,7 +56,7 @@ void cR504::BossControlTask() {
             Sce()->sleep(1);
         }
         Sce()->waitEventStartOk();
-        if (!bitCk(Sys.m_Flag58c, 0x35)) {
+        if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
             Event.playStartWait(0x21);
         }
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;

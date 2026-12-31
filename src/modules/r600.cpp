@@ -40,7 +40,7 @@ enum {
     ROOM_FLAG_DOOR = 2,     /* the door is open */
     ROOM_FLAG_REEL = 3      /* the player has got the technique */
 };
-/* the bits of Sys.m_Flag5ec */
+/* the bits of Sys.m_RoomWorkFlag */
 enum {
     BIT_BATTLE_2_END = 31,
     BIT_LIFT_BEGIN = 30, /* the fight with the lift */
@@ -75,7 +75,6 @@ enum {
     SLIDE_CLOSE_FIX
 };
 
-#define COMMAND_REEL ((eCommandNo)28)
 
 static cR600 *pRoom;
 inline cR600 *&Room() { return pRoom; }
@@ -105,9 +104,9 @@ void R600Init() {
 }
 
 static void initRoom() {
-    if (!g_RoomSave.ckFlag(ROOM_FLAG_REEL) && !CoreSave.ckGodReel(COMMAND_REEL)) {
-        getCockpit()->m_Scroll.OnScroll(COMMAND_REEL, 0);
-        CoreSave.setGodReel(COMMAND_REEL);
+    if (!g_RoomSave.ckFlag(ROOM_FLAG_REEL) && !CoreSave.ckGodReel(COMMAND_LA_BOMBA_2)) {
+        getCockpit()->m_Scroll.OnScroll(COMMAND_LA_BOMBA_2, 0);
+        CoreSave.setGodReel(COMMAND_LA_BOMBA_2);
         g_RoomSave.onFlag(ROOM_FLAG_REEL);
         SaveManager()->setCheckPoint(false, 0, 0);
     }
@@ -130,8 +129,8 @@ static void initRoom() {
             setGate(GATE_OPEN_FIX);
         }
     }
-    bitOff(Sys.m_Flag5ec, BIT_LIFT_BEGIN);
-    bitOff(Sys.m_Flag5ec, BIT_LIFT_END);
+    bitOff(Sys.m_RoomWorkFlag, BIT_LIFT_BEGIN);
+    bitOff(Sys.m_RoomWorkFlag, BIT_LIFT_END);
     g_SceAt.AtDataSet_exec(AT_SLIDE, -1, (void *)taskSlide, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_CLIFF, -1, (void *)taskLookCliff, 0, AREA_TRG_NONE);
     Sce()->taskExec(taskCliffButton, -1);
@@ -300,7 +299,7 @@ static void taskBattle2() {
             ems[i].setLockOff(true);
         }
     }
-    bitOff(Sys.m_Flag5ec, BIT_BATTLE_2_END);
+    bitOff(Sys.m_RoomWorkFlag, BIT_BATTLE_2_END);
     Sce()->taskExec(taskStartLeader, -1);
     Sce()->taskExec(taskLastEm, -1);
     Sce()->sleep(60);
@@ -363,7 +362,7 @@ static void taskBattle2() {
         }
         Sce()->sleep(1);
     }
-    bitOn(Sys.m_Flag5ec, BIT_BATTLE_2_END);
+    bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE_2_END);
     Sce()->exit();
 }
 
@@ -371,7 +370,7 @@ static void taskStartLeader() {
     Sce()->sleep(1);
     cEmWrap em(17);
     while (1) {
-        if (em.CkActive() || bitCk(&Sys.m_Flag5ec, BIT_BATTLE_2_END) || g_SceAt.isHit(AT_LEADER, SCE_HIT_IN)) {
+        if (em.CkActive() || bitCk(&Sys.m_RoomWorkFlag, BIT_BATTLE_2_END) || g_SceAt.isHit(AT_LEADER, SCE_HIT_IN)) {
             if (!em.CkActive()) {
                 em.StartAction();
                 em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
@@ -463,7 +462,7 @@ static void taskLiftBattle() {
     }
     cEmWrap all[] = {20, 21, 22, 23, 24, 25, 27, 28, 29, 30};
     waitEmDead(all, 10);
-    bitOn(Sys.m_Flag5ec, BIT_LIFT_END);
+    bitOn(Sys.m_RoomWorkFlag, BIT_LIFT_END);
     Sce()->exit();
 }
 
@@ -474,11 +473,11 @@ static void taskSlide() {
     while (!isSlideOpen()) {
         Sce()->sleep(1);
     }
-    if (!bitCk(&Sys.m_Flag5ec, BIT_LIFT_END)) {
-        if (!bitCk(&Sys.m_Flag5ec, BIT_LIFT_BEGIN)) {
+    if (!bitCk(&Sys.m_RoomWorkFlag, BIT_LIFT_END)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, BIT_LIFT_BEGIN)) {
             Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
             Sce()->taskExec(taskLiftBattle, -1);
-            bitOn(Sys.m_Flag5ec, BIT_LIFT_BEGIN);
+            bitOn(Sys.m_RoomWorkFlag, BIT_LIFT_BEGIN);
         } else {
             Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
         }
@@ -494,7 +493,7 @@ static void taskSlide() {
         }
     }
     g_SceAt.SetEnable(AT_SLIDE);
-    if (!bitCk(&Sys.m_Flag5ec, BIT_LIFT_END)) {
+    if (!bitCk(&Sys.m_RoomWorkFlag, BIT_LIFT_END)) {
         Sce()->exit();
     }
     Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);

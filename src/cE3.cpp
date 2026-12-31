@@ -56,7 +56,7 @@ void cE3::movePlay() {
     if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE) && bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP)) {
         return;
     }
-    if (bitCk(Sys.m_Flag58c, 31)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_GAME)) {
         return;
     }
     if (m_TimeLimit > 0) {
@@ -67,7 +67,7 @@ void cE3::movePlay() {
         }
         g_Sce->debugPrint("limit=%d", m_TimeLimit * 1800 - WorldTime.m_GlobalTime);
     }
-    if (flagTest((const int &)Sys.m_Flag584, 3)) {
+    if (flagTest((const int &)Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         setEnding(true);
     }
 }

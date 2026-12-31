@@ -56,7 +56,7 @@ void classPAD_WORK::loadModules() {
     sceDmaReset(1);
     resetVif0();
     sceGsResetPath();
-    if (Sys.isType578()) {
+    if (Sys.isPal()) {
         sceGsResetGraph(0, 1, 3, 0);
     } else {
         sceGsResetGraph(0, 1, 2, 0);

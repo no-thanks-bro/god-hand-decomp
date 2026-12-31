@@ -52,120 +52,120 @@
 
 /* the damage of the blows, by the number of the skill */
 PL_SKILL_POWER pl_skill_power_tbl[PL_SKILL_NUM] = {
-    {{3}}, /* 0x00 */
-    {{6}}, /* 0x01 */
-    {{10}}, /* 0x02 */
-    {{3, 3, 3, 3, 3}}, /* 0x03 */
-    {{4}}, /* 0x04 */
-    {{8}}, /* 0x05 */
-    {{15}}, /* 0x06 */
-    {{8}}, /* 0x07 */
-    {{16}}, /* 0x08 */
-    {{24}}, /* 0x09 */
-    {{4}}, /* 0x0A */
-    {{9}}, /* 0x0B */
-    {{15}}, /* 0x0C */
-    {{6}}, /* 0x0D */
-    {{12}}, /* 0x0E */
-    {{20}}, /* 0x0F */
-    {{10}}, /* 0x10 */
-    {{4, 4}}, /* 0x11 */
-    {{8, 8}}, /* 0x12 */
-    {{12, 12}}, /* 0x13 */
-    {{10}}, /* 0x14 */
-    {{20}}, /* 0x15 */
-    {{30}}, /* 0x16 */
-    {{9}}, /* 0x17 */
-    {{18}}, /* 0x18 */
-    {{28}}, /* 0x19 */
-    {{6}}, /* 0x1A */
-    {{12}}, /* 0x1B */
-    {{20}}, /* 0x1C */
-    {{12}}, /* 0x1D */
-    {{20}}, /* 0x1E */
-    {{28}}, /* 0x1F */
-    {{18}}, /* 0x20 */
-    {{4}}, /* 0x21 */
-    {{8}}, /* 0x22 */
-    {{20, 20}}, /* 0x23 */
-    {{15}}, /* 0x24 */
-    {{10}}, /* 0x25 */
-    {{26}}, /* 0x26 */
-    {{18}}, /* 0x27 */
-    {{16}}, /* 0x28 */
-    {{9}}, /* 0x29 */
-    {{5, 5, 5}}, /* 0x2A */
-    {{6, 6, 6}}, /* 0x2B */
-    {{8, 8, 8}}, /* 0x2C */
-    {{25}}, /* 0x2D */
-    {{16}}, /* 0x2E */
-    {{6}}, /* 0x2F */
-    {{36}}, /* 0x30 */
-    {{18}}, /* 0x31 */
-    {{14}}, /* 0x32 */
-    {{16, 24}}, /* 0x33 */
-    {{25}}, /* 0x34 */
-    {{12}}, /* 0x35 */
-    {{20}}, /* 0x36 */
-    {{20}}, /* 0x37 */
-    {{28}}, /* 0x38 */
-    {{28}}, /* 0x39 */
-    {{6, 6, 10}}, /* 0x3A */
-    {{25}}, /* 0x3B */
-    {{60}}, /* 0x3C */
-    {{30}}, /* 0x3D */
-    {{5, 10}}, /* 0x3E */
-    {{5, 5, 7}}, /* 0x3F */
-    {{6, 6, 10}}, /* 0x40 */
-    {{8, 8, 10}}, /* 0x41 */
-    {{4, 4, 6}}, /* 0x42 */
-    {{3, 4}}, /* 0x43 */
-    {{100}}, /* 0x44 */
-    {{10}}, /* 0x45 */
-    {{18}}, /* 0x46 */
-    {{9}}, /* 0x47 */
-    {{10, 10, 10}}, /* 0x48 */
-    {{35}}, /* 0x49 */
-    {{25}}, /* 0x4A */
-    {{25}}, /* 0x4B */
-    {{8}}, /* 0x4C */
-    {{8}}, /* 0x4D */
-    {{23}}, /* 0x4E */
-    {{22}}, /* 0x4F */
-    {{19}}, /* 0x50 */
-    {{15}}, /* 0x51 */
-    {{12}}, /* 0x52 */
-    {{10, 15}}, /* 0x53 */
-    {{2}}, /* 0x54 */
-    {{6}}, /* 0x55 */
-    {{5}}, /* 0x56 */
-    {{10}}, /* 0x57 */
-    {{15}}, /* 0x58 */
-    {{5}}, /* 0x59 */
-    {{9}}, /* 0x5A */
-    {{14}}, /* 0x5B */
-    {{10}}, /* 0x5C */
-    {{10}}, /* 0x5D */
-    {{20}}, /* 0x5E */
-    {{25}}, /* 0x5F */
-    {{30}}, /* 0x60 */
-    {{35}}, /* 0x61 */
-    {{20}}, /* 0x62 */
-    {{40}}, /* 0x63 */
-    {{20}}, /* 0x64 */
-    {{30}}, /* 0x65 */
-    {{6, 6, 6, 6, 6}}, /* 0x66 */
-    {{50}}, /* 0x67 */
-    {{35}}, /* 0x68 */
-    {{50}}, /* 0x69 */
-    {{5}}, /* 0x6A */
-    {{25}}, /* 0x6B */
-    {{16}}, /* 0x6C */
-    {{18}}, /* 0x6D */
-    {{8}}, /* 0x6E */
-    {{12}}, /* 0x6F */
-    {{16}}, /* 0x70 */
-    {{30}} /* 0x71 */
+    {{3}}, /* PL_SKILL_LEFT_JAB_1 */
+    {{6}}, /* PL_SKILL_LEFT_JAB_2 */
+    {{10}}, /* PL_SKILL_LEFT_JAB_3 */
+    {{3, 3, 3, 3, 3}}, /* PL_SKILL_MACH_SPEED_JAB_1 */
+    {{4}}, /* PL_SKILL_STRAIGHT_1 */
+    {{8}}, /* PL_SKILL_STRAIGHT_2 */
+    {{15}}, /* PL_SKILL_STRAIGHT_3 */
+    {{8}}, /* PL_SKILL_LONG_STRAIGHT_1 */
+    {{16}}, /* PL_SKILL_LONG_STRAIGHT_2 */
+    {{24}}, /* PL_SKILL_LONG_STRAIGHT_3 */
+    {{4}}, /* PL_SKILL_LEFT_HOOK_1 */
+    {{9}}, /* PL_SKILL_LEFT_HOOK_2 */
+    {{15}}, /* PL_SKILL_LEFT_HOOK_3 */
+    {{6}}, /* PL_SKILL_UPPERCUT_1 */
+    {{12}}, /* PL_SKILL_UPPERCUT_2 */
+    {{20}}, /* PL_SKILL_UPPERCUT_3 */
+    {{10}}, /* PL_SKILL_CHOP */
+    {{4, 4}}, /* PL_SKILL_ELBOW_SPIN_1 */
+    {{8, 8}}, /* PL_SKILL_ELBOW_SPIN_2 */
+    {{12, 12}}, /* PL_SKILL_ELBOW_SPIN_3 */
+    {{10}}, /* PL_SKILL_PAY_UP */
+    {{20}}, /* PL_SKILL_REALLY_PAY_UP */
+    {{30}}, /* PL_SKILL_PAY_UP_NOW */
+    {{9}}, /* PL_SKILL_PIMP_HAND */
+    {{18}}, /* PL_SKILL_PIMP_SMACK */
+    {{28}}, /* PL_SKILL_GODLY_SMACK */
+    {{6}}, /* PL_SKILL_LOW_KICK_1 */
+    {{12}}, /* PL_SKILL_LOW_KICK_2 */
+    {{20}}, /* PL_SKILL_GODLY_LOW_KICK */
+    {{12}}, /* PL_SKILL_RIGHT_ROUNDHOUSE_1 */
+    {{20}}, /* PL_SKILL_RIGHT_ROUNDHOUSE_2 */
+    {{28}}, /* PL_SKILL_RIGHT_ROUNDHOUSE_3 */
+    {{18}}, /* PL_SKILL_LEFT_ROUNDHOUSE */
+    {{4}}, /* PL_SKILL_SPINNING_BACKFIST */
+    {{8}}, /* PL_SKILL_BACKFIST_STRIKE_1 */
+    {{20, 20}}, /* PL_SKILL_DOUBLE_SPIN_KICK */
+    {{15}}, /* PL_SKILL_MULE_KICK */
+    {{10}}, /* PL_SKILL_HIGH_SIDE_KICK_1 */
+    {{26}}, /* PL_SKILL_ROLLING_SOBAT */
+    {{18}}, /* PL_SKILL_HAYMAKER_1 */
+    {{16}}, /* PL_SKILL_HIGH_KICK */
+    {{9}}, /* PL_SKILL_KNEE_STRIKE */
+    {{5, 5, 5}}, /* PL_SKILL_HIGH_SNAP_KICK */
+    {{6, 6, 6}}, /* PL_SKILL_TRIPLE_SIDE_KICK */
+    {{8, 8, 8}}, /* PL_SKILL_FLYING_TRIPLE */
+    {{25}}, /* PL_SKILL_STEP_BACK_KICK */
+    {{16}}, /* PL_SKILL_FIST_OF_JUSTICE */
+    {{6}}, /* PL_SKILL_REVERSE_SWEEP */
+    {{36}}, /* PL_SKILL_BACK_ROUNDHOUSE */
+    {{18}}, /* PL_SKILL_SPINNING_SOBAT */
+    {{14}}, /* PL_SKILL_SOMERSAULT */
+    {{16, 24}}, /* PL_SKILL_ONE_TWO_PUNCH */
+    {{25}}, /* PL_SKILL_BARREL_ROLL_KICK */
+    {{12}}, /* PL_SKILL_EXPERT_SOBAT */
+    {{20}}, /* PL_SKILL_DASHING_SOBAT */
+    {{20}}, /* PL_SKILL_HAND_PLANT_KICK */
+    {{28}}, /* PL_SKILL_HIGH_CROSS_KICK */
+    {{28}}, /* PL_SKILL_FLYING_KNEE */
+    {{6, 6, 10}}, /* PL_SKILL_ELBOW_VORTEX */
+    {{25}}, /* PL_SKILL_FOREARM_SMASH_1 */
+    {{60}}, /* PL_SKILL_PALM_SMASH */
+    {{30}}, /* PL_SKILL_REVERSE_HELL_KICK */
+    {{5, 10}}, /* PL_SKILL_DOUBLE_SNAP_KICK */
+    {{5, 5, 7}}, /* PL_SKILL_SUGAR_GENE_COMBO */
+    {{6, 6, 10}}, /* PL_SKILL_FLOATING_BUTTERFLY */
+    {{8, 8, 10}}, /* PL_SKILL_STINGING_BEE */
+    {{4, 4, 6}}, /* PL_SKILL_PUNCH_RUSH */
+    {{3, 4}}, /* PL_SKILL_CHIN_MUSIC */
+    {{100}}, /* PL_SKILL_INVINCIBLE_FIST */
+    {{10}}, /* PL_SKILL_RIGHT_HIGH_KNEE */
+    {{18}}, /* PL_SKILL_DRUNKEN_TWIST */
+    {{9}}, /* PL_SKILL_DRUNKEN_FIST_1 */
+    {{10, 10, 10}}, /* PL_SKILL_DRUNKEN_SWEEP */
+    {{35}}, /* PL_SKILL_TOE_TOUCH_KICK */
+    {{25}}, /* PL_SKILL_DRUNKEN_FALL */
+    {{25}}, /* PL_SKILL_HEEL_DROP */
+    {{8}}, /* PL_SKILL_SIDE_SWIPE */
+    {{8}}, /* PL_SKILL_CHIN_ROCKER */
+    {{23}}, /* PL_SKILL_ROCKET_UPPERCUT */
+    {{22}}, /* PL_SKILL_OVERHEAD_BLOW */
+    {{19}}, /* PL_SKILL_STOMPING_FIST */
+    {{15}}, /* PL_SKILL_RIGHT_TWISTER */
+    {{12}}, /* PL_SKILL_LEFT_TWISTER */
+    {{10, 15}}, /* PL_SKILL_HALF_MOON_KICK */
+    {{2}}, /* PL_SKILL_GUARD_BREAKER_1 */
+    {{6}}, /* PL_SKILL_CHARGED_PUNCH_1 */
+    {{5}}, /* PL_SKILL_SHORT_UPPERCUT_1 */
+    {{10}}, /* PL_SKILL_SHORT_UPPERCUT_2 */
+    {{15}}, /* PL_SKILL_SHORT_UPPERCUT_3 */
+    {{5}}, /* PL_SKILL_RIGHT_HOOK_1 */
+    {{9}}, /* PL_SKILL_RIGHT_HOOK_2 */
+    {{14}}, /* PL_SKILL_RIGHT_HOOK_3 */
+    {{10}}, /* PL_SKILL_GRANNY_SMACKER */
+    {{10}}, /* PL_SKILL_YES_MAN_KABLAAM */
+    {{20}}, /* PL_SKILL_JAB_OF_GOD */
+    {{25}}, /* PL_SKILL_GODLY_STRAIGHT */
+    {{30}}, /* PL_SKILL_GOD_HOOK */
+    {{35}}, /* PL_SKILL_GOD_UPPERCUT */
+    {{20}}, /* PL_SKILL_GODLY_CHOP */
+    {{40}}, /* PL_SKILL_FIST_OF_GOD */
+    {{20}}, /* PL_SKILL_HIGH_SIDE_KICK_2 */
+    {{30}}, /* PL_SKILL_HIGH_SIDE_KICK_3 */
+    {{6, 6, 6, 6, 6}}, /* PL_SKILL_MACH_SPEED_JAB_2 */
+    {{50}}, /* PL_SKILL_FOREARM_SMASH_2 */
+    {{35}}, /* PL_SKILL_HAYMAKER_2 */
+    {{50}}, /* PL_SKILL_HAYMAKER_OF_GOD */
+    {{5}}, /* PL_SKILL_GUARD_BREAKER_2 */
+    {{25}}, /* PL_SKILL_GOD_BREAKER */
+    {{16}}, /* PL_SKILL_BACKFIST_STRIKE_2 */
+    {{18}}, /* PL_SKILL_DRUNKEN_FIST_2 */
+    {{8}}, /* PL_SKILL_CHARGED_PUNCH_2 */
+    {{12}}, /* PL_SKILL_CHARGED_PUNCH_3 */
+    {{16}}, /* PL_SKILL_CHARGED_PUNCH_4 */
+    {{30}} /* PL_SKILL_GOD_CHARGED_PUNCH */
 };
 
 /* m_Rno0 */
@@ -229,9 +229,20 @@ static f32 AlphaNear = 0.3f;  /* the same two in the mode 0 */
 static f32 AlphaFar = 2.1f;
 static f32 HeatSpeed = 0.4f;  /* how much the gauge runs down in a frame */
 /* the blows of the god reel by what they cost: 1 to 3 god items */
-static int ReelCost1[] = {1, 26, 2, 27, 3, 7, 18, 19, 20, 21, 22, 14, 29, 13, 16, 11, 0, 25, 4};
-static int ReelCost2[] = {12, 5, 23, 28, 10, 8, 17, 30};
-static int ReelCost3[] = {6, 9};
+static int ReelCost1[] = {
+    COMMAND_DIVINE_SMASH, COMMAND_DIVINE_SMASH_2, COMMAND_GOD_STOMP, COMMAND_GOD_STOMP_2,
+    COMMAND_LA_BOMBA, COMMAND_BALL_BUSTER, COMMAND_KUNG_FU_SAMBA, COMMAND_KUNG_FU_TANGO,
+    COMMAND_DISCOMBOBULATOR, COMMAND_FACE_RUNNER, COMMAND_TYPHOON_KICK, COMMAND_SHOCKWAVE,
+    COMMAND_SHOCKWAVE_2, COMMAND_HEAD_SLICER, COMMAND_ONE_INCH_PUNCH, COMMAND_DEAD_PAN,
+    COMMAND_GOD_CHARGE, COMMAND_CHAIN_YANKER, COMMAND_DAISY_CUTTER
+};
+static int ReelCost2[] = {
+    COMMAND_CRESCENT_KICK, COMMAND_DRAGON_KICK, COMMAND_WILD_PITCH, COMMAND_LA_BOMBA_2,
+    COMMAND_100_FISTS, COMMAND_ZEN_REVIVAL, COMMAND_HOME_RUN_GOD, COMMAND_SPIRIT_OF_GOD
+};
+static int ReelCost3[] = {
+    COMMAND_SHAOLIN_BLAST, COMMAND_ENLIGHTENMENT
+};
 
 pl00::pl00() {
     m_pClassName = "pl00";
@@ -453,8 +464,8 @@ int pl00::Initialize() {
     m_IK.InverseKinematics(this);
     calcWorldParts();
     g_HeatSys.SetHeatMode(0);
-    m_Skill = 0x72;
-    m_SkillOld = 0x72;
+    m_Skill = PL_SKILL_NUM;
+    m_SkillOld = PL_SKILL_NUM;
     m_PosOld = *m_pPos;
     m_PosOld2 = m_PosOld;
     if (CoreSave.ckPaper()) {
@@ -805,7 +816,7 @@ void pl00::Move() {
 }
 
 void pl00::checkDamage() {
-    if (flagTest(Sys.m_Flag58c[0], 3) || checkFallDamage()) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_PL_NO_DAMAGE) || checkFallDamage()) {
         return;
     }
     if (m_pDmgTake && flagTest(m_pDmgTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
@@ -2525,7 +2536,7 @@ void pl00::R1_combo() {
     f32 max;
 
     keepHp(1);
-    if (isAttackHit(0) && m_Skill == 0x5D) {
+    if (isAttackHit(0) && m_Skill == PL_SKILL_YES_MAN_KABLAAM) {
         Snd.SeCall((eSeBlk)0, 53, *this, 0, 0, 0, 0);
         g_HeatSys.AddHeatGage(16.0f, 0);
     }
@@ -2548,11 +2559,11 @@ void pl00::R1_combo() {
         }
         m_SkillOld = m_Skill;
         if (m_ComboCnt == 0) {
-            m_SkillOld = 0x72;
+            m_SkillOld = PL_SKILL_NUM;
         }
         m_Skill = setNextCombo();
         m_Rno3 = 0;
-        if (m_Skill == 0x2D) {
+        if (m_Skill == PL_SKILL_STEP_BACK_KICK) {
             m_Rno3 = 1;
             m_MutekiTime = 5.0f;
             m_WorkVec[0].z = 0.0f;
@@ -2566,14 +2577,14 @@ void pl00::R1_combo() {
         m_StateTimer = 999;
         m_SeTimer = 0;
         switch (m_Skill) {
-        case 0x55:
-        case 0x6E:
-        case 0x6F:
-        case 0x70:
-        case 0x71:
+        case PL_SKILL_CHARGED_PUNCH_1:
+        case PL_SKILL_CHARGED_PUNCH_2:
+        case PL_SKILL_CHARGED_PUNCH_3:
+        case PL_SKILL_CHARGED_PUNCH_4:
+        case PL_SKILL_GOD_CHARGED_PUNCH:
             SetMotionEffect(this, eEffDataType_0, (eEffId)0x26, 2, (eEspEraseMode)2, 0);
             break;
-        case 0x44:
+        case PL_SKILL_INVINCIBLE_FIST:
             m_SeTimer = 999;
             SetMotionEffect(this, eEffDataType_0, (eEffId)0x43, 2, (eEspEraseMode)2, 0);
             break;
@@ -2588,7 +2599,7 @@ void pl00::R1_combo() {
             m_SeTimer--;
             m_PlFlag |= PLFLAG_NO_FLINCH;
         }
-        if (m_Skill == 0x44) {
+        if (m_Skill == PL_SKILL_INVINCIBLE_FIST) {
             setPartsCam();
         }
         if (m_StateTimer) {
@@ -2603,18 +2614,18 @@ void pl00::R1_combo() {
             switch (m_Skill) {
             default:
                 break;
-            case 0x2E:
-            case 0x44:
-            case 0x63:
+            case PL_SKILL_FIST_OF_JUSTICE:
+            case PL_SKILL_INVINCIBLE_FIST:
+            case PL_SKILL_FIST_OF_GOD:
                 if (m_WorkF[1] <= 0.0f) {
                     m_WorkF[1] = 1.0f;
                 }
                 break;
-            case 0x55:
-            case 0x6E:
-            case 0x6F:
-            case 0x70:
-            case 0x71:
+            case PL_SKILL_CHARGED_PUNCH_1:
+            case PL_SKILL_CHARGED_PUNCH_2:
+            case PL_SKILL_CHARGED_PUNCH_3:
+            case PL_SKILL_CHARGED_PUNCH_4:
+            case PL_SKILL_GOD_CHARGED_PUNCH:
                 if (m_WorkF[1] <= 0.0f) {
                     m_WorkF[1] = 4.0f;
                 }
@@ -2625,11 +2636,11 @@ void pl00::R1_combo() {
             if (m_WorkI[1] == 0) {
                 m_WorkI[1] = 1;
                 switch (m_Skill) {
-                case 0x2E:
-                case 0x63:
+                case PL_SKILL_FIST_OF_JUSTICE:
+                case PL_SKILL_FIST_OF_GOD:
                     SetMotionEffect(this, eEffDataType_0, (eEffId)0x26, 2, (eEspEraseMode)2, 0);
                     break;
-                case 0x44:
+                case PL_SKILL_INVINCIBLE_FIST:
                     SetMotionEffect(this, eEffDataType_0, (eEffId)0x26, 2, (eEspEraseMode)2, 0);
                     break;
                 }
@@ -2637,20 +2648,20 @@ void pl00::R1_combo() {
             if (Sys.m_Pad[0].m_On & (PAD_TRIANGLE | PAD_CROSS | PAD_SQUARE)) {
                 switch (m_Skill) {
                 default:
-                case 0x2E:
-                case 0x63:
+                case PL_SKILL_FIST_OF_JUSTICE:
+                case PL_SKILL_FIST_OF_GOD:
                     field_0x5dc = m_MotionSpeed = 0.025f;
                     m_WorkF[1] -= 0.025f;
                     break;
-                case 0x44:
+                case PL_SKILL_INVINCIBLE_FIST:
                     field_0x5dc = m_MotionSpeed = 0.1f;
                     m_WorkF[1] -= 0.025f;
                     break;
-                case 0x55:
-                case 0x6E:
-                case 0x6F:
-                case 0x70:
-                case 0x71:
+                case PL_SKILL_CHARGED_PUNCH_1:
+                case PL_SKILL_CHARGED_PUNCH_2:
+                case PL_SKILL_CHARGED_PUNCH_3:
+                case PL_SKILL_CHARGED_PUNCH_4:
+                case PL_SKILL_GOD_CHARGED_PUNCH:
                     field_0x5dc = m_MotionSpeed = 0.1f;
                     m_WorkF[1] -= 0.1f;
                     break;
@@ -2679,20 +2690,20 @@ void pl00::R1_combo() {
                 m_WorkI[1] = 0;
                 if (m_WorkF[0] >= 2.5f) {
                     switch (m_Skill) {
-                    case 0x2E:
-                    case 0x55:
-                    case 0x63:
-                    case 0x6E:
-                    case 0x6F:
-                    case 0x70:
+                    case PL_SKILL_FIST_OF_JUSTICE:
+                    case PL_SKILL_CHARGED_PUNCH_1:
+                    case PL_SKILL_FIST_OF_GOD:
+                    case PL_SKILL_CHARGED_PUNCH_2:
+                    case PL_SKILL_CHARGED_PUNCH_3:
+                    case PL_SKILL_CHARGED_PUNCH_4:
                         KillEffect(Getplayer(), 2, (eEspEraseMode)2);
                         SetEffect(eEffDataType_0, (eEffId)0x27, this, 0, -1, (cObj *)-1);
                         break;
-                    case 0x71:
+                    case PL_SKILL_GOD_CHARGED_PUNCH:
                         KillEffect(Getplayer(), 2, (eEspEraseMode)2);
                         SetEffect(eEffDataType_0, (eEffId)0x65, this, 0, -1, (cObj *)-1);
                         break;
-                    case 0x44:
+                    case PL_SKILL_INVINCIBLE_FIST:
                         break;
                     }
                 }
@@ -2706,7 +2717,7 @@ void pl00::R1_combo() {
         }
         m_MotionPosDiff.z += m_WorkVec[0].z;
         m_WorkVec[0].z *= 0.9f;
-        if (m_Skill == 0x63 && (m_SeqFlag & 0x200)) {
+        if (m_Skill == PL_SKILL_FIST_OF_GOD && (m_SeqFlag & 0x200)) {
             m_MotionPosDiff.z += m_WorkVec[1].z;
             m_WorkVec[1].z *= 0.9f;
         }
@@ -2736,18 +2747,18 @@ void pl00::R1_combo() {
     switch (m_Skill) {
     default:
         break;
-    case 0x2E:
-    case 0x63:
+    case PL_SKILL_FIST_OF_JUSTICE:
+    case PL_SKILL_FIST_OF_GOD:
         if (m_WorkF[0] >= 2.5f) {
             setAttack1(m_AttackDamage[0], m_AttackPart[0], 13, 0, 291);
             setAttack2(m_AttackDamage[1], m_AttackPart[1], 13, 0, 291);
         }
         break;
-    case 0x55:
-    case 0x6E:
-    case 0x6F:
-    case 0x70:
-    case 0x71:
+    case PL_SKILL_CHARGED_PUNCH_1:
+    case PL_SKILL_CHARGED_PUNCH_2:
+    case PL_SKILL_CHARGED_PUNCH_3:
+    case PL_SKILL_CHARGED_PUNCH_4:
+    case PL_SKILL_GOD_CHARGED_PUNCH:
         setAttack1(m_AttackDamage[0], 10, 10, 0, 291);
         setAttack2(m_AttackDamage[1], 10, 10, 0, 291);
         if (m_DamageRate < 1.5f) {
@@ -10623,7 +10634,7 @@ void pl00::moveHeat() {
     if (m_Rno0 == R0_CANNON) {
         return;
     }
-    if (Sys.m_Flag58c[0] & cSys::FLAG58C_KEEP_GOD_ITEM) {
+    if (Sys.m_Flag58c[0] & cSys::MASK58C_KEEP_GOD_ITEM) {
         g_HeatSys.SetHeatGage(g_HeatSys.m_HeatGageMax);
         if (CoreSave.getGodItemNum() < 3u) {
             CoreSave.addGodItem(1);
@@ -11320,10 +11331,10 @@ cActionButtonUnit *pl00::moveGodReel() {
     for (i = 0; i < sizeof(ReelCost1) / sizeof(ReelCost1[0]); i++) {
         no = ReelCost1[i];
         int skill = no;
-        if (langR() != 0 && no == 11) {
+        if (langR() != 0 && no == COMMAND_DEAD_PAN) {
             continue;
         }
-        if (isCommand(no, 11) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, 19) ||
+        if (isCommand(no, COMMAND_DEAD_PAN) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
             flagTest(Sys.m_Flag58c, cSys::FLAG58C_ALL_GOD_REEL)) {
             list1[num1].m_Skill = skill;
             num1++;
@@ -11331,17 +11342,17 @@ cActionButtonUnit *pl00::moveGodReel() {
     }
     if (!CoreSave.isHard() && CoreSave.getGameLevel() >= 2 &&
         (Sys.m_Stage != 0 || (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM && bitTest(g_CasinoWork.m_Flag, 2)))) {
-        list1[num1].m_Skill = 15;
+        list1[num1].m_Skill = COMMAND_GROVEL;
         num1++;
     }
     u32 num2 = 0;
     for (i = 0; i < sizeof(ReelCost2) / sizeof(ReelCost2[0]); i++) {
         no = ReelCost2[i];
         int skill = no;
-        if (langR() != 0 && no == 11) {
+        if (langR() != 0 && no == COMMAND_DEAD_PAN) {
             continue;
         }
-        if (isCommand(no, 11) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, 19) ||
+        if (isCommand(no, COMMAND_DEAD_PAN) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
             flagTest(Sys.m_Flag58c, cSys::FLAG58C_ALL_GOD_REEL)) {
             list2[num2].m_Skill = skill;
             num2++;
@@ -11351,7 +11362,7 @@ cActionButtonUnit *pl00::moveGodReel() {
     for (i = 0; i < sizeof(ReelCost3) / sizeof(ReelCost3[0]); i++) {
         no = ReelCost3[i];
         int skill = no;
-        if (langR() != 0 && no == 11) {
+        if (langR() != 0 && no == COMMAND_DEAD_PAN) {
             continue;
         }
         switch (CoreSave.getCostumeNo()) {
@@ -11359,7 +11370,7 @@ cActionButtonUnit *pl00::moveGodReel() {
         case 3:
         case 5:
         case 7:
-            if (no == 6) {
+            if (no == COMMAND_SHAOLIN_BLAST) {
                 continue;
             }
             break;
@@ -11370,14 +11381,14 @@ cActionButtonUnit *pl00::moveGodReel() {
         default:
             break;
         }
-        if (isCommand(no, 11) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, 19) ||
+        if (isCommand(no, COMMAND_DEAD_PAN) || CoreSave.isReelCommand((eCommandNo)no) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM) ||
             flagTest(Sys.m_Flag58c, cSys::FLAG58C_ALL_GOD_REEL)) {
             list3[num3].m_Skill = skill;
             num3++;
         }
     }
     if (Sys.m_Language == cSys::LANGUAGE_JP && CoreSave.getGameLevel() >= 3) {
-        list3[num3].m_Skill = 11;
+        list3[num3].m_Skill = COMMAND_DEAD_PAN;
         num3++;
     }
     switch (CoreSave.getCostumeNo()) {
@@ -11385,7 +11396,7 @@ cActionButtonUnit *pl00::moveGodReel() {
     case 3:
     case 5:
     case 7:
-        list3[num3].m_Skill = 24;
+        list3[num3].m_Skill = COMMAND_DOUBLE_SHAOLIN;
         num3++;
         break;
     case 0:
@@ -11395,7 +11406,7 @@ cActionButtonUnit *pl00::moveGodReel() {
     default:
         break;
     }
-    if (!(bitCk(Sys.m_Flag58c, 19))) {
+    if (!(bitCk(Sys.m_Flag58c, cSys::FLAG58C_KEEP_GOD_ITEM))) {
         for (i = 0; i < 10; i++) {
             for (j = 0; j < num1; j++) {
                 no = irand() % num1;
@@ -11437,97 +11448,97 @@ cActionButtonUnit *pl00::moveGodReel() {
     for (i = 0; i < num; i++) {
         switch (list[i].m_Skill) {
         default:
-        case 0:
+        case COMMAND_GOD_CHARGE:
             list[i].m_pTex = (u32 *)SYS_DATA(1);
             break;
-        case 1:
+        case COMMAND_DIVINE_SMASH:
             list[i].m_pTex = (u32 *)SYS_DATA(3);
             break;
-        case 2:
+        case COMMAND_GOD_STOMP:
             list[i].m_pTex = (u32 *)SYS_DATA(4);
             break;
-        case 3:
+        case COMMAND_LA_BOMBA:
             list[i].m_pTex = (u32 *)SYS_DATA(5);
             break;
-        case 4:
+        case COMMAND_DAISY_CUTTER:
             list[i].m_pTex = (u32 *)SYS_DATA(6);
             break;
-        case 5:
+        case COMMAND_DRAGON_KICK:
             list[i].m_pTex = (u32 *)SYS_DATA(7);
             break;
-        case 6:
+        case COMMAND_SHAOLIN_BLAST:
             list[i].m_pTex = (u32 *)SYS_DATA(8);
             break;
-        case 7:
+        case COMMAND_BALL_BUSTER:
             list[i].m_pTex = (u32 *)SYS_DATA(9);
             break;
-        case 8:
+        case COMMAND_ZEN_REVIVAL:
             list[i].m_pTex = (u32 *)SYS_DATA(10);
             break;
-        case 9:
+        case COMMAND_ENLIGHTENMENT:
             list[i].m_pTex = (u32 *)SYS_DATA(11);
             break;
-        case 10:
+        case COMMAND_100_FISTS:
             list[i].m_pTex = (u32 *)SYS_DATA(12);
             break;
-        case 11:
+        case COMMAND_DEAD_PAN:
             list[i].m_pTex = (u32 *)SYS_DATA(13);
             break;
-        case 12:
+        case COMMAND_CRESCENT_KICK:
             list[i].m_pTex = (u32 *)SYS_DATA(14);
             break;
-        case 13:
+        case COMMAND_HEAD_SLICER:
             list[i].m_pTex = (u32 *)SYS_DATA(15);
             break;
-        case 14:
+        case COMMAND_SHOCKWAVE:
             list[i].m_pTex = (u32 *)SYS_DATA(16);
             break;
-        case 15:
+        case COMMAND_GROVEL:
             list[i].m_pTex = (u32 *)SYS_DATA(18);
             break;
-        case 16:
+        case COMMAND_ONE_INCH_PUNCH:
             list[i].m_pTex = (u32 *)SYS_DATA(17);
             break;
-        case 17:
+        case COMMAND_HOME_RUN_GOD:
             list[i].m_pTex = (u32 *)SYS_DATA(19);
             break;
-        case 18:
+        case COMMAND_KUNG_FU_SAMBA:
             list[i].m_pTex = (u32 *)SYS_DATA(21);
             break;
-        case 19:
+        case COMMAND_KUNG_FU_TANGO:
             list[i].m_pTex = (u32 *)SYS_DATA(22);
             break;
-        case 20:
+        case COMMAND_DISCOMBOBULATOR:
             list[i].m_pTex = (u32 *)SYS_DATA(23);
             break;
-        case 21:
+        case COMMAND_FACE_RUNNER:
             list[i].m_pTex = (u32 *)SYS_DATA(24);
             break;
-        case 22:
+        case COMMAND_TYPHOON_KICK:
             list[i].m_pTex = (u32 *)SYS_DATA(25);
             break;
-        case 23:
+        case COMMAND_WILD_PITCH:
             list[i].m_pTex = (u32 *)SYS_DATA(26);
             break;
-        case 24:
+        case COMMAND_DOUBLE_SHAOLIN:
             list[i].m_pTex = (u32 *)SYS_DATA(27);
             break;
-        case 25:
+        case COMMAND_CHAIN_YANKER:
             list[i].m_pTex = (u32 *)SYS_DATA(31);
             break;
-        case 26:
+        case COMMAND_DIVINE_SMASH_2:
             list[i].m_pTex = (u32 *)SYS_DATA(28);
             break;
-        case 27:
+        case COMMAND_GOD_STOMP_2:
             list[i].m_pTex = (u32 *)SYS_DATA(20);
             break;
-        case 28:
+        case COMMAND_LA_BOMBA_2:
             list[i].m_pTex = (u32 *)SYS_DATA(29);
             break;
-        case 29:
+        case COMMAND_SHOCKWAVE_2:
             list[i].m_pTex = (u32 *)SYS_DATA(30);
             break;
-        case 30:
+        case COMMAND_SPIRIT_OF_GOD:
             list[i].m_pTex = (u32 *)SYS_DATA(2);
             break;
         }
@@ -11540,25 +11551,25 @@ cActionButtonUnit *pl00::moveGodReel() {
         }
         switch (list[i].m_Skill) {
         default:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 7:
-        case 10:
-        case 12:
-        case 15:
-        case 16:
-        case 17:
-        case 18:
-        case 19:
-        case 20:
-        case 21:
-        case 22:
-        case 26:
-        case 27:
-        case 28:
+        case COMMAND_DIVINE_SMASH:
+        case COMMAND_GOD_STOMP:
+        case COMMAND_LA_BOMBA:
+        case COMMAND_DAISY_CUTTER:
+        case COMMAND_DRAGON_KICK:
+        case COMMAND_BALL_BUSTER:
+        case COMMAND_100_FISTS:
+        case COMMAND_CRESCENT_KICK:
+        case COMMAND_GROVEL:
+        case COMMAND_ONE_INCH_PUNCH:
+        case COMMAND_HOME_RUN_GOD:
+        case COMMAND_KUNG_FU_SAMBA:
+        case COMMAND_KUNG_FU_TANGO:
+        case COMMAND_DISCOMBOBULATOR:
+        case COMMAND_FACE_RUNNER:
+        case COMMAND_TYPHOON_KICK:
+        case COMMAND_DIVINE_SMASH_2:
+        case COMMAND_GOD_STOMP_2:
+        case COMMAND_LA_BOMBA_2:
         {
             f32 range = 25.0f;
             if (m_pTarget) {
@@ -11586,67 +11597,67 @@ cActionButtonUnit *pl00::moveGodReel() {
             }
             break;
         }
-        case 25:
+        case COMMAND_CHAIN_YANKER:
             if (!m_pTarget || m_pTarget->m_Hp <= 0) {
                 list[i].m_Used = 1;
             }
             break;
-        case 0:
-        case 6:
-        case 8:
-        case 9:
-        case 11:
-        case 13:
-        case 14:
-        case 23:
-        case 24:
-        case 29:
-        case 30:
+        case COMMAND_GOD_CHARGE:
+        case COMMAND_SHAOLIN_BLAST:
+        case COMMAND_ZEN_REVIVAL:
+        case COMMAND_ENLIGHTENMENT:
+        case COMMAND_DEAD_PAN:
+        case COMMAND_HEAD_SLICER:
+        case COMMAND_SHOCKWAVE:
+        case COMMAND_WILD_PITCH:
+        case COMMAND_DOUBLE_SHAOLIN:
+        case COMMAND_SHOCKWAVE_2:
+        case COMMAND_SPIRIT_OF_GOD:
             break;
         }
         switch (list[i].m_Skill) {
-        case 5:
-        case 8:
-        case 10:
-        case 12:
-        case 17:
-        case 23:
-        case 28:
-        case 30:
+        case COMMAND_DRAGON_KICK:
+        case COMMAND_ZEN_REVIVAL:
+        case COMMAND_100_FISTS:
+        case COMMAND_CRESCENT_KICK:
+        case COMMAND_HOME_RUN_GOD:
+        case COMMAND_WILD_PITCH:
+        case COMMAND_LA_BOMBA_2:
+        case COMMAND_SPIRIT_OF_GOD:
             if (CoreSave.getGodItemNum() < 2u) {
                 list[i].m_Used = 1;
             }
             break;
-        case 6:
-        case 9:
-        case 24:
+        case COMMAND_SHAOLIN_BLAST:
+        case COMMAND_ENLIGHTENMENT:
+        case COMMAND_DOUBLE_SHAOLIN:
             if (CoreSave.getGodItemNum() < 3u) {
                 list[i].m_Used = 1;
             }
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 7:
-        case 11:
-        case 13:
-        case 14:
-        case 15:
-        case 16:
-        case 18:
-        case 19:
-        case 20:
-        case 21:
-        case 22:
-        case 25:
-        case 26:
-        case 27:
-        case 29:
+        case COMMAND_GOD_CHARGE:
+        case COMMAND_DIVINE_SMASH:
+        case COMMAND_GOD_STOMP:
+        case COMMAND_LA_BOMBA:
+        case COMMAND_DAISY_CUTTER:
+        case COMMAND_BALL_BUSTER:
+        case COMMAND_DEAD_PAN:
+        case COMMAND_HEAD_SLICER:
+        case COMMAND_SHOCKWAVE:
+        case COMMAND_GROVEL:
+        case COMMAND_ONE_INCH_PUNCH:
+        case COMMAND_KUNG_FU_SAMBA:
+        case COMMAND_KUNG_FU_TANGO:
+        case COMMAND_DISCOMBOBULATOR:
+        case COMMAND_FACE_RUNNER:
+        case COMMAND_TYPHOON_KICK:
+        case COMMAND_CHAIN_YANKER:
+        case COMMAND_DIVINE_SMASH_2:
+        case COMMAND_GOD_STOMP_2:
+        case COMMAND_SHOCKWAVE_2:
             break;
         }
-        if (m_pTarget && list[i].m_Skill == 25) {
+        if (m_pTarget && list[i].m_Skill == COMMAND_CHAIN_YANKER) {
             cVec from;
             cVec to;
             from = *m_pPos;
@@ -11661,14 +11672,14 @@ cActionButtonUnit *pl00::moveGodReel() {
             }
         }
         switch (list[i].m_Skill) {
-        case 8:
-        case 9:
+        case COMMAND_ZEN_REVIVAL:
+        case COMMAND_ENLIGHTENMENT:
             if (m_Hp >= m_HpMax) {
                 list[i].m_Used = 1;
             }
             break;
-        case 0:
-        case 30:
+        case COMMAND_GOD_CHARGE:
+        case COMMAND_SPIRIT_OF_GOD:
             if (g_HeatSys.m_HeatGage >= g_HeatSys.m_HeatGageMax) {
                 list[i].m_Used = 1;
             }
@@ -11680,19 +11691,19 @@ cActionButtonUnit *pl00::moveGodReel() {
             case OBJ_ID_EM64:
             case OBJ_ID_EM65:
                 switch (list[i].m_Skill) {
-                case 2:
-                case 7:
-                case 27:
+                case COMMAND_GOD_STOMP:
+                case COMMAND_BALL_BUSTER:
+                case COMMAND_GOD_STOMP_2:
                     list[i].m_Used = 1;
                     break;
                 }
                 break;
             case OBJ_ID_EM6A:
                 switch (list[i].m_Skill) {
-                case 2:
-                case 7:
-                case 25:
-                case 27:
+                case COMMAND_GOD_STOMP:
+                case COMMAND_BALL_BUSTER:
+                case COMMAND_CHAIN_YANKER:
+                case COMMAND_GOD_STOMP_2:
                     list[i].m_Used = 1;
                     break;
                 }
@@ -11700,11 +11711,11 @@ cActionButtonUnit *pl00::moveGodReel() {
             }
             if (!isIdInRange(m_pTarget->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
                 switch (list[i].m_Skill) {
-                case 2:
-                case 4:
-                case 7:
-                case 25:
-                case 27:
+                case COMMAND_GOD_STOMP:
+                case COMMAND_DAISY_CUTTER:
+                case COMMAND_BALL_BUSTER:
+                case COMMAND_CHAIN_YANKER:
+                case COMMAND_GOD_STOMP_2:
                     list[i].m_Used = 1;
                     break;
                 }
@@ -11726,22 +11737,22 @@ void pl00::startSkill() {
     ofs.z = 2.5f;
     int no = m_pActionButton->m_Skill;
     switch (no) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 7:
-    case 10:
-    case 12:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22: {
+    case COMMAND_DIVINE_SMASH:
+    case COMMAND_GOD_STOMP:
+    case COMMAND_LA_BOMBA:
+    case COMMAND_DAISY_CUTTER:
+    case COMMAND_DRAGON_KICK:
+    case COMMAND_BALL_BUSTER:
+    case COMMAND_100_FISTS:
+    case COMMAND_CRESCENT_KICK:
+    case COMMAND_GROVEL:
+    case COMMAND_ONE_INCH_PUNCH:
+    case COMMAND_HOME_RUN_GOD:
+    case COMMAND_KUNG_FU_SAMBA:
+    case COMMAND_KUNG_FU_TANGO:
+    case COMMAND_DISCOMBOBULATOR:
+    case COMMAND_FACE_RUNNER:
+    case COMMAND_TYPHOON_KICK: {
         if (!m_pTarget) {
             return;
         }
@@ -11771,171 +11782,171 @@ void pl00::startSkill() {
         }
         break;
     }
-    case 0:
-    case 6:
-    case 8:
-    case 9:
-    case 11:
-    case 13:
-    case 14:
-    case 23:
-    case 24:
-    case 25:
-    case 26:
-    case 27:
-    case 28:
-    case 29:
-    case 30:
+    case COMMAND_GOD_CHARGE:
+    case COMMAND_SHAOLIN_BLAST:
+    case COMMAND_ZEN_REVIVAL:
+    case COMMAND_ENLIGHTENMENT:
+    case COMMAND_DEAD_PAN:
+    case COMMAND_HEAD_SLICER:
+    case COMMAND_SHOCKWAVE:
+    case COMMAND_WILD_PITCH:
+    case COMMAND_DOUBLE_SHAOLIN:
+    case COMMAND_CHAIN_YANKER:
+    case COMMAND_DIVINE_SMASH_2:
+    case COMMAND_GOD_STOMP_2:
+    case COMMAND_LA_BOMBA_2:
+    case COMMAND_SHOCKWAVE_2:
+    case COMMAND_SPIRIT_OF_GOD:
         break;
     case cActionButtonUnit::SKILL_NONE:
     default:
         return;
     }
     switch (no) {
-    case 0:
+    case COMMAND_GOD_CHARGE:
         m_pTarget = 0;
         setRno(this, R0_MOVE, R1_GOD_HEAT, 0, 0);
         stopAttackSe();
         break;
-    case 30:
+    case COMMAND_SPIRIT_OF_GOD:
         m_pTarget = 0;
         setRno(this, R0_MOVE, R1_GOD_HEAT, 0, 1);
         stopAttackSe();
         break;
-    case 1:
+    case COMMAND_DIVINE_SMASH:
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND24, 0, 0);
         break;
-    case 26:
+    case COMMAND_DIVINE_SMASH_2:
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND24, 0, 1);
         break;
-    case 2:
+    case COMMAND_GOD_STOMP:
         ofs.z = 3.3f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND29, 0, 0);
         break;
-    case 27:
+    case COMMAND_GOD_STOMP_2:
         ofs.z = 3.3f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND29, 0, 1);
         break;
-    case 3:
+    case COMMAND_LA_BOMBA:
         setRno(this, R0_MOVE, R1_GOD_HAND25, 0, 0);
         break;
-    case 28:
+    case COMMAND_LA_BOMBA_2:
         setRno(this, R0_MOVE, R1_GOD_HAND25, 0, 1);
         break;
-    case 4:
+    case COMMAND_DAISY_CUTTER:
         ofs.z = 4.5f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND28, 0, 0);
         break;
-    case 5:
+    case COMMAND_DRAGON_KICK:
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND26, 0, 0);
         break;
-    case 6:
-    case 24:
+    case COMMAND_SHAOLIN_BLAST:
+    case COMMAND_DOUBLE_SHAOLIN:
         setRno(this, R0_MOVE, R1_GOD_HAND30, 0, 0);
         break;
-    case 7:
+    case COMMAND_BALL_BUSTER:
         ofs.x = -0.14f;
         ofs.z = 1.34f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND32, 0, 0);
         break;
-    case 8:
+    case COMMAND_ZEN_REVIVAL:
         m_pTarget = 0;
         setRno(this, R0_MOVE, R1_GOD_HEAL, 0, 0);
         stopAttackSe();
         break;
-    case 9:
+    case COMMAND_ENLIGHTENMENT:
         m_pTarget = 0;
         setRno(this, R0_MOVE, R1_GOD_HEAL, 0, 1);
         stopAttackSe();
         break;
-    case 10:
+    case COMMAND_100_FISTS:
         ofs.z = 1.34f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND33, 0, 0);
         stopAttackSe();
         break;
-    case 11:
+    case COMMAND_DEAD_PAN:
         ofs.z = 1.34f;
         setRno(this, R0_MOVE, R1_GOD_HAND41, 0, 0);
         stopAttackSe();
         break;
-    case 12:
+    case COMMAND_CRESCENT_KICK:
         ofs.z = 1.34f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND36, 0, 0);
         stopAttackSe();
         break;
-    case 13:
+    case COMMAND_HEAD_SLICER:
         setRno(this, R0_MOVE, R1_GOD_HAND34, 0, 0);
         stopAttackSe();
         break;
-    case 14:
+    case COMMAND_SHOCKWAVE:
         setRno(this, R0_MOVE, R1_GOD_HAND35, 0, 0);
         stopAttackSe();
         break;
-    case 29:
+    case COMMAND_SHOCKWAVE_2:
         setRno(this, R0_MOVE, R1_GOD_HAND35, 0, 1);
         stopAttackSe();
         break;
-    case 15:
+    case COMMAND_GROVEL:
         ofs.z = 2.0f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_LEVEL, 0, 0);
         stopAttackSe();
         break;
-    case 16:
+    case COMMAND_ONE_INCH_PUNCH:
         ofs.z = 2.0f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND37, 0, 0);
         stopAttackSe();
         break;
-    case 17:
+    case COMMAND_HOME_RUN_GOD:
         ofs.z = 1.5f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND27, 0, 0);
         break;
-    case 18:
+    case COMMAND_KUNG_FU_SAMBA:
         ofs.z = 1.34f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND36, 0, 1);
         stopAttackSe();
         break;
-    case 19:
+    case COMMAND_KUNG_FU_TANGO:
         ofs.z = 1.34f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND36, 0, 2);
         stopAttackSe();
         break;
-    case 20:
+    case COMMAND_DISCOMBOBULATOR:
         ofs.z = 1.34f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND36, 0, 3);
         stopAttackSe();
         break;
-    case 21:
+    case COMMAND_FACE_RUNNER:
         ofs.z = 1.34f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND36, 0, 4);
         stopAttackSe();
         break;
-    case 22:
+    case COMMAND_TYPHOON_KICK:
         ofs.z = 1.34f;
         isTurn = true;
         setRno(this, R0_MOVE, R1_GOD_HAND36, 0, 5);
         stopAttackSe();
         break;
-    case 23:
+    case COMMAND_WILD_PITCH:
         setRno(this, R0_MOVE, R1_GOD_HAND31, 0, 0);
         stopAttackSe();
         break;
-    case 25:
+    case COMMAND_CHAIN_YANKER:
         if (!m_pTarget || strcmp("cEm00", m_pTarget->m_pClassName)) {
             return;
         }
@@ -12060,9 +12071,9 @@ void pl00::setSkill(int no, int isSubScreen) {
     m_IsAttackStart = 0;
     switch (no) {
     default:
-    case 0x0:
-    case 0x1:
-    case 0x2:
+    case PL_SKILL_LEFT_JAB_1:
+    case PL_SKILL_LEFT_JAB_2:
+    case PL_SKILL_LEFT_JAB_3:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12082,7 +12093,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x5E:
+    case PL_SKILL_JAB_OF_GOD:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12102,8 +12113,8 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x3:
-    case 0x66:
+    case PL_SKILL_MACH_SPEED_JAB_1:
+    case PL_SKILL_MACH_SPEED_JAB_2:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
         switch (level) {
@@ -12123,9 +12134,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x4:
-    case 0x5:
-    case 0x6:
+    case PL_SKILL_STRAIGHT_1:
+    case PL_SKILL_STRAIGHT_2:
+    case PL_SKILL_STRAIGHT_3:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12145,7 +12156,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x5F:
+    case PL_SKILL_GODLY_STRAIGHT:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12165,9 +12176,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x7:
-    case 0x8:
-    case 0x9:
+    case PL_SKILL_LONG_STRAIGHT_1:
+    case PL_SKILL_LONG_STRAIGHT_2:
+    case PL_SKILL_LONG_STRAIGHT_3:
         setAttack1(m_AttackDamage[0], 0, 2, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
         switch (level) {
@@ -12187,9 +12198,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x56:
-    case 0x57:
-    case 0x58:
+    case PL_SKILL_SHORT_UPPERCUT_1:
+    case PL_SKILL_SHORT_UPPERCUT_2:
+    case PL_SKILL_SHORT_UPPERCUT_3:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         frame = 1.0f;
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
@@ -12210,9 +12221,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x59:
-    case 0x5A:
-    case 0x5B:
+    case PL_SKILL_RIGHT_HOOK_1:
+    case PL_SKILL_RIGHT_HOOK_2:
+    case PL_SKILL_RIGHT_HOOK_3:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12232,9 +12243,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0xA:
-    case 0xB:
-    case 0xC:
+    case PL_SKILL_LEFT_HOOK_1:
+    case PL_SKILL_LEFT_HOOK_2:
+    case PL_SKILL_LEFT_HOOK_3:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12254,7 +12265,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x60:
+    case PL_SKILL_GOD_HOOK:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 10);
         switch (level) {
@@ -12274,9 +12285,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0xD:
-    case 0xE:
-    case 0xF:
+    case PL_SKILL_UPPERCUT_1:
+    case PL_SKILL_UPPERCUT_2:
+    case PL_SKILL_UPPERCUT_3:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         frame = 1.0f;
         setAttack2(m_AttackDamage[1], 0, 7, 0, 10);
@@ -12297,7 +12308,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x61:
+    case PL_SKILL_GOD_UPPERCUT:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         frame = 1.0f;
         setAttack2(m_AttackDamage[1], 0, 7, 0, 10);
@@ -12318,7 +12329,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x10:
+    case PL_SKILL_CHOP:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12338,7 +12349,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x62:
+    case PL_SKILL_GODLY_CHOP:
         setAttack1(m_AttackDamage[0], 0, 45, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 45, 0, 100);
         switch (level) {
@@ -12358,9 +12369,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x11:
-    case 0x12:
-    case 0x13:
+    case PL_SKILL_ELBOW_SPIN_1:
+    case PL_SKILL_ELBOW_SPIN_2:
+    case PL_SKILL_ELBOW_SPIN_3:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12380,8 +12391,8 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x14:
-    case 0x15:
+    case PL_SKILL_PAY_UP:
+    case PL_SKILL_REALLY_PAY_UP:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 10);
         switch (level) {
@@ -12401,7 +12412,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x16:
+    case PL_SKILL_PAY_UP_NOW:
         setAttack1(m_AttackDamage[0], 0, 1, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 1, 0, 10);
         switch (level) {
@@ -12421,8 +12432,8 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x17:
-    case 0x18:
+    case PL_SKILL_PIMP_HAND:
+    case PL_SKILL_PIMP_SMACK:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 10);
         switch (level) {
@@ -12442,7 +12453,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x19:
+    case PL_SKILL_GODLY_SMACK:
         setAttack1(m_AttackDamage[0], 0, 45, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 45, 0, 10);
         switch (level) {
@@ -12462,8 +12473,8 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x1A:
-    case 0x1B:
+    case PL_SKILL_LOW_KICK_1:
+    case PL_SKILL_LOW_KICK_2:
         setAttack1(m_AttackDamage[0], 3, 21, 0, 10);
         setAttack2(m_AttackDamage[1], 3, 21, 0, 10);
         switch (level) {
@@ -12483,7 +12494,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x1C:
+    case PL_SKILL_GODLY_LOW_KICK:
         setAttack1(m_AttackDamage[0], 3, 23, 0, 10);
         setAttack2(m_AttackDamage[1], 3, 23, 0, 10);
         switch (level) {
@@ -12503,9 +12514,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x1D:
-    case 0x1E:
-    case 0x1F:
+    case PL_SKILL_RIGHT_ROUNDHOUSE_1:
+    case PL_SKILL_RIGHT_ROUNDHOUSE_2:
+    case PL_SKILL_RIGHT_ROUNDHOUSE_3:
         setAttack1(m_AttackDamage[0], 1, 18, 0, 10);
         frame = 5.0f;
         setAttack2(m_AttackDamage[1], 1, 18, 0, 10);
@@ -12526,7 +12537,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x30:
+    case PL_SKILL_BACK_ROUNDHOUSE:
         setAttack1(m_AttackDamage[0], 1, 17, 0, 10);
         setAttack2(m_AttackDamage[1], 1, 17, 0, 10);
         switch (level) {
@@ -12546,7 +12557,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x20:
+    case PL_SKILL_LEFT_ROUNDHOUSE:
         setAttack1(m_AttackDamage[0], 1, 17, 0, 10);
         frame = 5.0f;
         setAttack2(m_AttackDamage[1], 1, 17, 0, 10);
@@ -12567,7 +12578,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x2F:
+    case PL_SKILL_REVERSE_SWEEP:
         setAttack1(m_AttackDamage[0], 2, 23, 0, 10);
         frame = 3.0f;
         setAttack2(m_AttackDamage[1], 2, 23, 0, 10);
@@ -12589,8 +12600,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 20;
         break;
-    case 0x22:
-    case 0x6C:
+    case PL_SKILL_BACKFIST_STRIKE_1:
+    case PL_SKILL_BACKFIST_STRIKE_2:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 100);
         switch (level) {
@@ -12610,7 +12621,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x21:
+    case PL_SKILL_SPINNING_BACKFIST:
         setAttack1(m_AttackDamage[0], 0, 45, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 45, 0, 10);
         switch (level) {
@@ -12630,9 +12641,9 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x25:
-    case 0x64:
-    case 0x65:
+    case PL_SKILL_HIGH_SIDE_KICK_1:
+    case PL_SKILL_HIGH_SIDE_KICK_2:
+    case PL_SKILL_HIGH_SIDE_KICK_3:
         setAttack1(m_AttackDamage[0], 7, 25, 0, 10);
         setAttack2(m_AttackDamage[1], 7, 25, 0, 10);
         switch (level) {
@@ -12652,7 +12663,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x24:
+    case PL_SKILL_MULE_KICK:
         setAttack1(m_AttackDamage[0], 11, 10, 0, 10);
         frame = 3.0f;
         setAttack2(m_AttackDamage[1], 11, 10, 0, 10);
@@ -12674,7 +12685,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x37:
+    case PL_SKILL_HAND_PLANT_KICK:
         setAttack1(m_AttackDamage[0], 11, 10, 0, 10);
         frame = 2.0f;
         setAttack2(m_AttackDamage[1], 11, 10, 0, 10);
@@ -12697,7 +12708,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 28;
         break;
-    case 0x32:
+    case PL_SKILL_SOMERSAULT:
         setAttack1(m_AttackDamage[0], 11, 10, 0, 10);
         setAttack2(m_AttackDamage[1], 11, 10, 0, 10);
         switch (level) {
@@ -12717,7 +12728,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x26:
+    case PL_SKILL_ROLLING_SOBAT:
         setAttack1(m_AttackDamage[0], 6, 1, 0, 10);
         setAttack2(m_AttackDamage[1], 6, 1, 0, 10);
         switch (level) {
@@ -12740,7 +12751,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x31:
+    case PL_SKILL_SPINNING_SOBAT:
         setAttack1(m_AttackDamage[0], 6, 45, 0, 10);
         frame = 2.0f;
         setAttack2(m_AttackDamage[1], 6, 45, 0, 10);
@@ -12761,7 +12772,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x35:
+    case PL_SKILL_EXPERT_SOBAT:
         frame = 3.0f;
         if (Sys.m_Language == cSys::LANGUAGE_JP) {
             setAttack1(m_AttackDamage[0], 6, 45, 0, 10);
@@ -12787,7 +12798,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x3D:
+    case PL_SKILL_REVERSE_HELL_KICK:
         setAttack1(m_AttackDamage[0], 6, 1, 0, 10);
         frame = 2.0f;
         setAttack2(m_AttackDamage[1], 6, 1, 0, 10);
@@ -12808,7 +12819,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x39:
+    case PL_SKILL_FLYING_KNEE:
         setAttack1(m_AttackDamage[0], 12, 10, 0, 10);
         frame = 3.0f;
         setAttack2(m_AttackDamage[1], 12, 10, 0, 10);
@@ -12829,7 +12840,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x36:
+    case PL_SKILL_DASHING_SOBAT:
         setAttack1(m_AttackDamage[0], 6, 1, 0, 10);
         setAttack2(m_AttackDamage[1], 6, 1, 0, 10);
         switch (level) {
@@ -12849,7 +12860,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x34:
+    case PL_SKILL_BARREL_ROLL_KICK:
         setAttack1(m_AttackDamage[0], 6, 15, 0, 10);
         setAttack2(m_AttackDamage[1], 6, 15, 0, 10);
         switch (level) {
@@ -12869,7 +12880,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x27:
+    case PL_SKILL_HAYMAKER_1:
         setAttack1(m_AttackDamage[0], 4, 45, 0, 10);
         setAttack2(m_AttackDamage[1], 4, 45, 0, 10);
         switch (level) {
@@ -12889,7 +12900,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x68:
+    case PL_SKILL_HAYMAKER_2:
         setAttack1(m_AttackDamage[0], 4, 1, 0, 10);
         setAttack2(m_AttackDamage[1], 4, 1, 0, 10);
         switch (level) {
@@ -12909,7 +12920,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x69:
+    case PL_SKILL_HAYMAKER_OF_GOD:
         setAttack1(m_AttackDamage[0], 4, 13, 0, 10);
         setAttack2(m_AttackDamage[1], 4, 13, 0, 10);
         switch (level) {
@@ -12929,8 +12940,8 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x3B:
-    case 0x67:
+    case PL_SKILL_FOREARM_SMASH_1:
+    case PL_SKILL_FOREARM_SMASH_2:
         setAttack1(m_AttackDamage[0], 4, 12, 0, 291);
         setAttack2(m_AttackDamage[1], 4, 12, 0, 291);
         switch (level) {
@@ -12950,7 +12961,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x3C:
+    case PL_SKILL_PALM_SMASH:
         setAttack1(m_AttackDamage[0], 4, 13, 0, 291);
         setAttack2(m_AttackDamage[1], 4, 13, 0, 291);
         switch (level) {
@@ -12970,7 +12981,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x44:
+    case PL_SKILL_INVINCIBLE_FIST:
         setAttack1(m_AttackDamage[0], 4, 29, 0, 291);
         setAttack2(m_AttackDamage[1], 4, 29, 0, 291);
         switch (level) {
@@ -12990,7 +13001,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x3A:
+    case PL_SKILL_ELBOW_VORTEX:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
         switch (level) {
@@ -13010,7 +13021,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x23:
+    case PL_SKILL_DOUBLE_SPIN_KICK:
         setAttack1(m_AttackDamage[0], 10, 45, 0, 10);
         frame = 7.0f;
         setAttack2(m_AttackDamage[1], 4, 1, 0, 10);
@@ -13031,7 +13042,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x3E:
+    case PL_SKILL_DOUBLE_SNAP_KICK:
         setAttack1(m_AttackDamage[0], 10, 8, 0, 10);
         setAttack2(m_AttackDamage[1], 10, 8, 0, 10);
         switch (level) {
@@ -13051,7 +13062,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x33:
+    case PL_SKILL_ONE_TWO_PUNCH:
         setAttack1(m_AttackDamage[0], 12, 10, 0, 10);
         setAttack2(m_AttackDamage[1], 4, 1, 0, 10);
         switch (level) {
@@ -13072,7 +13083,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x3F:
+    case PL_SKILL_SUGAR_GENE_COMBO:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
         switch (level) {
@@ -13092,7 +13103,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x40:
+    case PL_SKILL_FLOATING_BUTTERFLY:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
         switch (level) {
@@ -13112,7 +13123,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x41:
+    case PL_SKILL_STINGING_BEE:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
         switch (level) {
@@ -13132,7 +13143,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x42:
+    case PL_SKILL_PUNCH_RUSH:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
         switch (level) {
@@ -13152,7 +13163,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x43:
+    case PL_SKILL_CHIN_MUSIC:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
         switch (level) {
@@ -13172,7 +13183,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x28:
+    case PL_SKILL_HIGH_KICK:
         setAttack1(m_AttackDamage[0], 7, 25, 0, 10);
         setAttack2(m_AttackDamage[1], 7, 25, 0, 10);
         switch (level) {
@@ -13192,7 +13203,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x38:
+    case PL_SKILL_HIGH_CROSS_KICK:
         setAttack1(m_AttackDamage[0], 7, 25, 0, 10);
         setAttack2(m_AttackDamage[1], 7, 25, 0, 10);
         switch (level) {
@@ -13212,7 +13223,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x29:
+    case PL_SKILL_KNEE_STRIKE:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 10);
         switch (level) {
@@ -13232,7 +13243,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x45:
+    case PL_SKILL_RIGHT_HIGH_KNEE:
         setAttack1(m_AttackDamage[0], 0, 45, 0, 10);
         frame = 4.0f;
         setAttack2(m_AttackDamage[1], 0, 45, 0, 10);
@@ -13253,7 +13264,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x2C:
+    case PL_SKILL_FLYING_TRIPLE:
         setAttack1(m_AttackDamage[0], 7, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 7, 8, 0, 10);
         switch (level) {
@@ -13273,7 +13284,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x2B:
+    case PL_SKILL_TRIPLE_SIDE_KICK:
         setAttack1(m_AttackDamage[0], 7, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 7, 7, 0, 10);
         switch (level) {
@@ -13293,7 +13304,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x2A:
+    case PL_SKILL_HIGH_SNAP_KICK:
         setAttack1(m_AttackDamage[0], 7, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 7, 7, 0, 10);
         switch (level) {
@@ -13313,7 +13324,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x2D:
+    case PL_SKILL_STEP_BACK_KICK:
         setAttack1(m_AttackDamage[0], 7, 1, 0, 10);
         setAttack2(m_AttackDamage[1], 7, 1, 0, 10);
         switch (level) {
@@ -13334,7 +13345,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_MutekiTime = 5.0f;
         break;
-    case 0x2E:
+    case PL_SKILL_FIST_OF_JUSTICE:
         setAttack1(m_AttackDamage[0], 0, 2, 0, 10);
         blend = 5.0f;
         setAttack2(m_AttackDamage[1], 0, 2, 0, 10);
@@ -13355,7 +13366,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x63:
+    case PL_SKILL_FIST_OF_GOD:
         setAttack1(m_AttackDamage[0], 0, 14, 0, 10);
         blend = 5.0f;
         setAttack2(m_AttackDamage[1], 0, 14, 0, 10);
@@ -13376,7 +13387,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x46:
+    case PL_SKILL_DRUNKEN_TWIST:
         setAttack1(m_AttackDamage[0], 0, 5, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 5, 0, 10);
         switch (level) {
@@ -13397,8 +13408,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 23;
         break;
-    case 0x47:
-    case 0x6D:
+    case PL_SKILL_DRUNKEN_FIST_1:
+    case PL_SKILL_DRUNKEN_FIST_2:
         setAttack1(m_AttackDamage[0], 0, 5, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 5, 0, 10);
         switch (level) {
@@ -13418,7 +13429,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x4C:
+    case PL_SKILL_SIDE_SWIPE:
         setAttack1(m_AttackDamage[0], 0, 45, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 45, 0, 10);
         switch (level) {
@@ -13438,7 +13449,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x4D:
+    case PL_SKILL_CHIN_ROCKER:
         setAttack1(m_AttackDamage[0], 0, 7, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 7, 0, 10);
         switch (level) {
@@ -13459,7 +13470,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 14;
         break;
-    case 0x4E:
+    case PL_SKILL_ROCKET_UPPERCUT:
         setAttack1(m_AttackDamage[0], 10, 10, 0, 10);
         setAttack2(m_AttackDamage[1], 10, 10, 0, 10);
         switch (level) {
@@ -13479,7 +13490,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x48:
+    case PL_SKILL_DRUNKEN_SWEEP:
         setAttack1(m_AttackDamage[0], 3, 22, 0, 10);
         setAttack2(m_AttackDamage[1], 3, 22, 0, 10);
         switch (level) {
@@ -13500,7 +13511,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 55;
         break;
-    case 0x49:
+    case PL_SKILL_TOE_TOUCH_KICK:
         setAttack1(m_AttackDamage[0], 6, 6, 0, 10);
         setAttack2(m_AttackDamage[1], 6, 6, 0, 10);
         switch (level) {
@@ -13520,7 +13531,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x4A:
+    case PL_SKILL_DRUNKEN_FALL:
         setAttack1(m_AttackDamage[0], 0, 6, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 6, 0, 10);
         switch (level) {
@@ -13541,7 +13552,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 50;
         break;
-    case 0x4B:
+    case PL_SKILL_HEEL_DROP:
         setAttack1(m_AttackDamage[0], 3, 19, 0, 10);
         setAttack2(m_AttackDamage[1], 3, 19, 0, 10);
         switch (level) {
@@ -13561,7 +13572,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x4F:
+    case PL_SKILL_OVERHEAD_BLOW:
         setAttack1(m_AttackDamage[0], 0, 5, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 5, 0, 10);
         switch (level) {
@@ -13581,7 +13592,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x50:
+    case PL_SKILL_STOMPING_FIST:
         setAttack1(m_AttackDamage[0], 8, 19, 0, 10);
         setAttack2(m_AttackDamage[1], 8, 19, 0, 10);
         switch (level) {
@@ -13601,7 +13612,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x51:
+    case PL_SKILL_RIGHT_TWISTER:
         setAttack1(m_AttackDamage[0], 0, 5, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 5, 0, 10);
         switch (level) {
@@ -13622,7 +13633,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 11;
         break;
-    case 0x52:
+    case PL_SKILL_LEFT_TWISTER:
         setAttack1(m_AttackDamage[0], 0, 5, 0, 10);
         setAttack2(m_AttackDamage[1], 0, 5, 0, 10);
         switch (level) {
@@ -13643,7 +13654,7 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 16;
         break;
-    case 0x53:
+    case PL_SKILL_HALF_MOON_KICK:
         setAttack1(m_AttackDamage[0], 3, 18, 0, 10);
         setAttack2(m_AttackDamage[1], 10, 10, 0, 10);
         switch (level) {
@@ -13664,8 +13675,8 @@ void pl00::setSkill(int no, int isSubScreen) {
         }
         m_SkillNoHitTime = 28;
         break;
-    case 0x54:
-    case 0x6A:
+    case PL_SKILL_GUARD_BREAKER_1:
+    case PL_SKILL_GUARD_BREAKER_2:
         setAttack1(m_AttackDamage[0], 0, 45, 0, 10);
         frame = 4.0f;
         setAttack2(m_AttackDamage[1], 0, 45, 0, 10);
@@ -13686,7 +13697,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x6B:
+    case PL_SKILL_GOD_BREAKER:
         setAttack1(m_AttackDamage[0], 0, 45, 0, 10);
         frame = 4.0f;
         setAttack2(m_AttackDamage[1], 0, 45, 0, 10);
@@ -13707,11 +13718,11 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x55:
-    case 0x6E:
-    case 0x6F:
-    case 0x70:
-    case 0x71:
+    case PL_SKILL_CHARGED_PUNCH_1:
+    case PL_SKILL_CHARGED_PUNCH_2:
+    case PL_SKILL_CHARGED_PUNCH_3:
+    case PL_SKILL_CHARGED_PUNCH_4:
+    case PL_SKILL_GOD_CHARGED_PUNCH:
         setAttack1(m_AttackDamage[0], 10, 8, 0, 10);
         setAttack2(m_AttackDamage[1], 10, 8, 0, 10);
         switch (level) {
@@ -13731,7 +13742,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x5C:
+    case PL_SKILL_GRANNY_SMACKER:
         setAttack1(m_AttackDamage[0], 0, 3, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 3, 0, 100);
         switch (level) {
@@ -13751,7 +13762,7 @@ void pl00::setSkill(int no, int isSubScreen) {
             break;
         }
         break;
-    case 0x5D:
+    case PL_SKILL_YES_MAN_KABLAAM:
         setAttack1(m_AttackDamage[0], 0, 4, 0, 100);
         setAttack2(m_AttackDamage[1], 0, 4, 0, 100);
         switch (level) {
@@ -14838,19 +14849,19 @@ void pl00::setVib(u32 no) {
     switch (no) {
     default:
     case 0:
-        g_ps2.Pad_act_set(0x3FF0000, 0x40000 << Sys.m_Unknown564);
+        g_ps2.Pad_act_set(0x3FF0000, 0x40000 << Sys.m_FrameShift);
         break;
     case 1:
-        g_ps2.Pad_act_set(0x3FF0000, 0x60000 << Sys.m_Unknown564);
+        g_ps2.Pad_act_set(0x3FF0000, 0x60000 << Sys.m_FrameShift);
         break;
     case 2:
-        g_ps2.Pad_act_set(0x3FF0000, 0xA0000 << Sys.m_Unknown564);
+        g_ps2.Pad_act_set(0x3FF0000, 0xA0000 << Sys.m_FrameShift);
         break;
     case 3:
-        g_ps2.Pad_act_set(0x3FF0000, 0xE0000 << Sys.m_Unknown564);
+        g_ps2.Pad_act_set(0x3FF0000, 0xE0000 << Sys.m_FrameShift);
         break;
     case 4:
-        g_ps2.Pad_act_set(0x3280000, 0x20000 << Sys.m_Unknown564);
+        g_ps2.Pad_act_set(0x3280000, 0x20000 << Sys.m_FrameShift);
         break;
     }
 }
@@ -15029,7 +15040,7 @@ int pl00::checkFallDamage() {
     if (m_MutekiTime > 0.0f) {
         return 0;
     }
-    if (flagTest(Sys.m_Flag58c[0], 3)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_PL_NO_DAMAGE)) {
         return 0;
     }
     if (g_SceAt.isHitFall(*m_pPos, &m_FallPos) == 1) {

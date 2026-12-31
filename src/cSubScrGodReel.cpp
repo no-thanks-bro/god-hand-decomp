@@ -20,10 +20,10 @@ extern const f32 SubScrItemScale[7][10] = {
 
 /* the blows in the order of the list */
 static eCommandNo CommandTable[cSubScrGodReel::COMMAND_NUM] = {
-    (eCommandNo)0, (eCommandNo)1, (eCommandNo)2, (eCommandNo)3, (eCommandNo)4, (eCommandNo)5, (eCommandNo)6,
-    (eCommandNo)7, (eCommandNo)8, (eCommandNo)9, (eCommandNo)10, (eCommandNo)12, (eCommandNo)13, (eCommandNo)14,
-    (eCommandNo)16, (eCommandNo)17, (eCommandNo)18, (eCommandNo)19, (eCommandNo)20, (eCommandNo)21, (eCommandNo)22,
-    (eCommandNo)23, (eCommandNo)25, (eCommandNo)26, (eCommandNo)27, (eCommandNo)28, (eCommandNo)29, (eCommandNo)30,
+    COMMAND_GOD_CHARGE, COMMAND_DIVINE_SMASH, COMMAND_GOD_STOMP, COMMAND_LA_BOMBA, COMMAND_DAISY_CUTTER, COMMAND_DRAGON_KICK, COMMAND_SHAOLIN_BLAST,
+    COMMAND_BALL_BUSTER, COMMAND_ZEN_REVIVAL, COMMAND_ENLIGHTENMENT, COMMAND_100_FISTS, COMMAND_CRESCENT_KICK, COMMAND_HEAD_SLICER, COMMAND_SHOCKWAVE,
+    COMMAND_ONE_INCH_PUNCH, COMMAND_HOME_RUN_GOD, COMMAND_KUNG_FU_SAMBA, COMMAND_KUNG_FU_TANGO, COMMAND_DISCOMBOBULATOR, COMMAND_FACE_RUNNER, COMMAND_TYPHOON_KICK,
+    COMMAND_WILD_PITCH, COMMAND_CHAIN_YANKER, COMMAND_DIVINE_SMASH_2, COMMAND_GOD_STOMP_2, COMMAND_LA_BOMBA_2, COMMAND_SHOCKWAVE_2, COMMAND_SPIRIT_OF_GOD,
 };
 
 /* the places of the cursors in the picture */

@@ -281,7 +281,7 @@ static void taskStart() {
 }
 
 static void taskBattle() {
-    bitOff(Sys.m_Flag5ec, 31);
+    bitOff(Sys.m_RoomWorkFlag, 31);
     switch (Stage()) {
     case STAGE_R105:
         Sce()->taskExec(taskStage0, -1);

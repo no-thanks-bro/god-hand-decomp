@@ -184,7 +184,7 @@ void R301Init() {
     g_SceAt.AtDataSet_exec(AT_MESSAGE_0, -1, (void *)taskMessage, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_MESSAGE_1, -1, (void *)taskMessage, 0, AREA_TRG_NONE);
     getCockpit()->m_MiddleBoss.roomInit();
-    bitOff(Sys.m_Flag5ec, 31);
+    bitOff(Sys.m_RoomWorkFlag, 31);
 }
 
 void R301Move() {

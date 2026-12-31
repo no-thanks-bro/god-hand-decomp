@@ -293,7 +293,7 @@ public:
     enum { FLAG_NUM = 64 };
     /* cSceAtUnit::m_FlagData */
     enum {
-        FLAG_KIND_ROOM, /* Sys.m_Flag5ec */
+        FLAG_KIND_ROOM, /* Sys.m_RoomWorkFlag */
         FLAG_KIND_1,
         FLAG_KIND_SAVE  /* the flags of the saved game */
     };

@@ -15,9 +15,11 @@ class pl01;
 class cSys {
 public:
     enum {
-        FLAG584_NO_SCENE = 0x2000000,   /* the lists of the scene are not drawn */
-        FLAG584_EXTRA_GAME = 0x8000000, /* GUESS: an extra game or a battle of the casino is on; the rooms are no check points */
-        FLAG584_INTERRUPT = 0x20000000, /* GUESS: runs inside an interrupt */
+        MASK584_SEPIA = 0x20000,        /* m_Flag584 by its value, as below by the number */
+        MASK584_NO_SCENE = 0x2000000,
+        MASK584_BATTLE_GAME = 0x8000000,
+        MASK584_INTERRUPT = 0x20000000,
+        MASK588_JUKE_BOX_1 = 0x4000000, /* m_Flag588: FLAG584_JUKE_BOX_1 */
         FLAG58C_HOST_DLL = 0x400,  /* m_Flag58c[1]: the modules come from the PC of the developer */
         FLAG594_NO_OBJ = 0x10000,  /* m_Flag58c[2]: newObj makes none */
         FLAG594_NO_EM = 0x100000,  /* m_Flag58c[2]: the same for the objects in RoomHeap, first of all the enemies */
@@ -25,7 +27,7 @@ public:
         FLAG594_NO_MESH = 0x40000,  /* m_Flag58c[2]: the same for the meshes of the models */
         FLAG594_NO_ALLOC = 0x80000, /* m_Flag58c[2]: no heap gives out memory */
         /* these make cCoreSave give another value than the saved one */
-        FLAG58C_KEEP_GOD_ITEM = 0x80000, /* m_Flag58c[0]: a god item is not used up */
+        MASK58C_KEEP_GOD_ITEM = 0x80000, /* m_Flag58c[0]: FLAG58C_KEEP_GOD_ITEM */
         FLAG594_COMBO_ST_MAX = 0x1000000, /* m_Flag58c[2] */
         FLAG594_ALL_SKILL = 0x800000,    /* m_Flag58c[2]: the player has every skill */
         FLAG594_GOLD_MAX = 0x2000000,    /* m_Flag58c[2] */
@@ -39,10 +41,36 @@ public:
         FLAG584_ERR_PACKET = 21, /* cModel::setupModel failed: no memory for the packets, no mesh or no part was left */
         FLAG584_ERR_MESH = 22,
         FLAG584_ERR_PARTS = 23,
+        FLAG584_GRAY = 5,        /* GUESS: this and the next: the picture has no colours */
+        FLAG584_SEPIA = 17,      /* the picture is brown; r110 for the scene that was reserved */
+        FLAG584_KEEP_LOADING = 8, /* GUESS: a jump leaves the messages open and the loading picture on */
+        FLAG584_NO_SCENE = 25,   /* the lists of the scene are not drawn */
+        FLAG584_HALF = 28,       /* GUESS: the picture has half the height, see makeDispPacket */
+        FLAG584_INTERRUPT = 29,  /* GUESS: runs inside an interrupt */
+        /* what the saved games have opened, see cMcSys::CheckOmakeFlag; 62 is kept, too, but never asked for */
+        FLAG584_CLEAR = 63,      /* the game was finished: the bonus room is open */
+        FLAG584_ALL_PAPER = 61,  /* all the papers were found */
+        FLAG584_CLEAR_HARD = 60,
+        FLAG584_CLEAR_NORMAL = 53, /* hard can be chosen */
+        FLAG584_JUKE_BOX_0 = 59, /* the pages of the JukeBox; OBJ_ID_OMCA to OBJ_ID_OMCD open them */
+        FLAG584_JUKE_BOX_1 = 58,
+        FLAG584_JUKE_BOX_2 = 57,
+        FLAG584_JUKE_BOX_3 = 56,
         FLAG584_BONUS_MOVIE = 54 /* GUESS: all films of cSubScrBonus can be seen, else the first only */
     };
     /* numbers of the bits of m_Flag58c */
     enum {
+        /* GUESS: the names; the game only asks for these */
+        FLAG58C_PL_NO_DAMAGE = 3, /* the player is not hurt, caught and does not fall */
+        FLAG58C_KEEP_GOD_ITEM = 19, /* the reel holds every blow in its order, and a god item is not used up */
+        FLAG58C_NO_SESCR = 24,   /* cSescr is silent */
+        FLAG58C_NO_GAME = 31,    /* no scenario, no cockpit and no sub screen */
+        FLAG58C_NO_ROOM_FUNC = 32, /* the functions of the room are not called */
+        FLAG58C_NO_MESSAGE = 33, /* MessScript draws nothing and makes no sound */
+        FLAG58C_NO_ROOM_SCENE = 53, /* the rooms leave out the scene at their beginning */
+        FLAG58C_START_ROOM = 117, /* the game begins in m_RoomNo in place of the title */
+        FLAG58C_START_TITLE = 152, /* it begins with the title all the same */
+        FLAG58C_FORCE_JUMP = 102, /* behind the game over: the jump asks nothing, and nothing is saved */
         FLAG58C_ALL_GOD_REEL = 65,
         FLAG58C_DRAW_COLL = 91, /* draws the collision of the scenery */
         FLAG58C_NO_TEX = 11, /* no textures are sent */
@@ -68,6 +96,10 @@ public:
         STOPFLAG2_EM_DISP = 0x40000000, /* m_StopFlag2: it is not drawn */
         STOPFLAG2_PL01_DISP = 0x200000, /* m_StopFlag2: the hair of the player is not drawn */
 
+        STOP_PICTURE = 15,       /* GUESS: the finished picture is not brought to the screen */
+        STOP_SE = 6,             /* GUESS: the volume and the place of the sounds that play stay as they are */
+        STOP_LIGHT2 = 83,        /* bit 19 of m_StopFlag2: cWorldLight, as STOP_LIGHT */
+        NOSTOP_PICTURE = 16,     /* for bitCkTop(): STOP_PICTURE */
         STOP_KEY_EVENT = 4,      /* number of a bit of m_StopFlag: only the buttons of the system count */
         STOP_REPLAY = 5,         /* number of a bit: a record is played in place of the controller */
         STOP_PAD2 = 24,          /* GUESS: number of a bit: the second controller gives nothing; now it never does */
@@ -79,6 +111,11 @@ public:
         NOSTOP_ACT_BTN = 9,   /* m_StopFlag: the action button stays as it is */
         NOSTOP2_ACT_BTN = 11, /* m_StopFlag2: there is no action button */
         NO584_INTERRUPT = 2,  /* m_Flag584: FLAG584_INTERRUPT */
+        NO584_SEPIA = 14,
+        NO584_JUKE_BOX_0 = 36,
+        NO584_JUKE_BOX_1 = 37,
+        NO584_JUKE_BOX_2 = 38,
+        NO584_JUKE_BOX_3 = 39,
         NO58C_NO_VIB = 4,     /* m_Flag58c: no vibration */
         NO58C_NO_FOG = 12,    /* m_Flag58c */
         NO598_NO_LIGHT = 107, /* m_Flag58c: the scenery is as bright as its own colours */
@@ -155,12 +192,14 @@ public:
     enum { /* m_StopFlag2 by its value */
         STOPFLAG2_HP_BAR = 0x40000, /* the bars over the enemies */
         STOPFLAG2_MODEL = 0x800000,
+        STOPFLAG2_FILTER = 0x4000000,
         STOPFLAG2_OM = 0x20000000
     };
     enum { /* m_Flag5e4 by the number of the bit */
         FLAG5E4_EVENT_MOVE = 0, /* from cEvent::movePlayInit to movePlayQuit */
         FLAG5E4_SKIP = 4, /* a scene is skipped, until skipTask is done */
         FLAG5E4_SOFT_EVENT = 6, /* cScenario::startSoftEvent, until endSoftEvent */
+        FLAG5E4_NO_SESCR = 11, /* GUESS: cSescr is silent, until the next cSnd::SetSescr */
         FLAG5E4_TITLE = 14, /* the title, r020 */
         FLAG5E4_ROOM_JUMP = 15, /* from cDoor::jump until the player is placed in the next room */
         FLAG5E4_EFFECT_STOP = 16, /* the effects stand still and are not drawn */
@@ -173,10 +212,14 @@ public:
         FLAG5E4_UNPLAYABLE = 30 /* cEventEnv::setUnplayable: the player has no control */
     };
     enum { /* m_Flag5e4 counted from the highest bit */
+        NO5E4_UNPLAYABLE = 1,
         NO5E4_EVENT = 2,
         NO5E4_SUB_SCR = 4,
+        NO5E4_EFFECT_MOVE = 5,
+        NO5E4_SUSPEND = 7,
         NO5E4_NO_SUB_SCR = 10,
         NO5E4_EFFECT_STOP = 15,
+        NO5E4_SOFT_EVENT = 25,
         NO5E4_SAVE_LOAD = 33
     };
     enum { /* m_Flag5e4 by its value */
@@ -188,7 +231,7 @@ public:
         MASK5E4_EVENT = 0x20000000,
         MASK5E4_UNPLAYABLE = 0x40000000
     };
-    enum { /* m_Flag584 by the number of the bit */
+    enum { /* m_Flag584 by the number of the bit; from 32 on it is in m_Flag588 */
         FLAG584_LOAD_DATA = 1, /* cMcLoad::setLoadData, until the first room */
         FLAG584_GAME_INIT = 4, /* from cGame::gameInit until the first room: no loading picture */
         FLAG584_LOADED = 6, /* a saved game was loaded, until its room is ready */
@@ -205,7 +248,7 @@ public:
         FLAG584_CORE_FILE = 19, /* LoadCoreTask is done */
         FLAG584_EXTRA_GAME_END = 24, /* the player comes back from an extra game, until the room is ready */
         FLAG584_CONTINUE = 26, /* he goes on behind the game over, until the room is ready */
-        FLAG584_BATTLE_GAME = 27, /* an extra game or a battle of the casino, as FLAG584_EXTRA_GAME */
+        FLAG584_BATTLE_GAME = 27, /* an extra game or a battle of the casino, the rooms are no check points */
         FLAG584_GAME_TASK = 31, /* gameTask runs */
         FLAG584_AFTER_RESET = 55 /* from a soft reset until the first room is ready */
     };
@@ -228,6 +271,14 @@ public:
         FLAG58C_RESET_OK = 148 /* the soft reset is allowed */
     };
     enum { /* m_Flag58c counted from the highest bit */
+        /* GUESS: the names of the next eight */
+        NO58C_NO_GAME = 0,      /* FLAG58C_NO_GAME */
+        NO58C_NO_SCROLL = 5,    /* the scenery is not drawn */
+        NO58C_NO_SCR_CLIP = 16, /* the scenery is drawn outside of the picture, too */
+        NO58C_NO_EFFECT = 21,   /* the effects are not drawn */
+        NO58C_SCR_NEAR = 24,    /* all pieces of the scenery are drawn as near ones */
+        NO58C_EM50_TEST = 144,  /* both: OBJ_ID_EM50 in the room 0x45 has the energy of DebugParam and does not guard */
+        NO58C_EM50_TEST2 = 145,
         NO58C_NO_LINE = 1, /* Draw_Line2 draws nothing */
         NO58C_NO_EM_DISP = 9, /* the enemies are not drawn */
         NO58C_DRAW_HIT = 26, /* draws the cylinders of hitCkCylinder */
@@ -251,7 +302,7 @@ public:
         LANGUAGE_SP = 6
     };
 
-    bool isType578() const { return m_Unknown578 == 1; }
+    bool isPal() const { return m_IsPal == 1; } /* GUESS: the name */
     u8 getStage() const { return m_Stage; } /* GUESS: the name */
     u16 getRoomNo() const { return m_RoomNo; } /* GUESS: the name */
 
@@ -268,20 +319,19 @@ public:
     u32 *m_pSysData;                  /* 0x558 GUESS: the name; the file of what is always there, for SearchData */
     f32 m_FrameStep;                  /* 0x55C GUESS: a speed for each frame is multiplied by it */
     int m_Unknown560;                 /* 0x560 4, or 2 with 60 frames in a second */
-    int m_Unknown564;                 /* 0x564 classFADE::start shifts the number of frames to the left by it */
+    int m_FrameShift;                 /* 0x564 1 with 60 frames in a second, else 0: a time in frames is shifted to the left by it */
     u8 m_FramesPerSec;                /* 0x568 30 or 60 */
     u8 m_FrameRate;                   /* 0x569 GUESS: 1: 60 frames in a second, else 30 */
     u8 m_Unknown56a[0x2];             /* 0x56A */
     int m_Language;                   /* 0x56C LANGUAGE_..., also the arrangement of the buttons: the first one for LANGUAGE_JP */
     u32 m_EventFrame;                 /* 0x570 how long a frame of a scene lasts, see SetEventFrame */
     f32 m_SpeedRate;                  /* 0x574 GUESS: how fast the game runs, 1: as usual; 0.1 after the battle of r406 */
-    int m_Unknown578;                 /* 0x578 */
+    int m_IsPal;                 /* 0x578 1: the picture for PAL, see sceGsResetGraph; here never */
     int m_DispX;                      /* 0x57C GUESS: the names; moves the picture on the screen */
     int m_DispY;                      /* 0x580 */
-    u32 m_Flag584;                    /* 0x584 bit 17: r110 plays the scene that was reserved */
-    unsigned int m_Unknown588;        /* 0x588 goes on with the bits of m_Flag584 */
-    /* 0x58C asked for by the number of the bit: 0x35 in r104 and r806, 0x4B: r104 calls cE3::setEnding after its first scene */
-    u32 m_Flag58c[5];
+    u32 m_Flag584;                    /* 0x584 FLAG584_... */
+    unsigned int m_Flag588;        /* 0x588 goes on with the bits of m_Flag584 */
+    u32 m_Flag58c[5];                 /* 0x58C FLAG58C_...: tests of the developers; empty at the start of every frame */
     int m_SoftResetTime;              /* 0x5A0 frames for which its buttons are held */
     u32 *m_pRoomJumpTbl;              /* 0x5A4 where the player can appear in each room, see cRoomJump */
     unsigned char m_Unknown5A8[0x4];  /* 0x5A8 */
@@ -296,34 +346,35 @@ public:
     unsigned char m_Unknown5B2[0x2];  /* 0x5B2 */
     u16 m_NextRoomNo;                 /* 0x5B4 */
     union {
-        u16 m_Unknown5B6;                 /* 0x5B6 goes into the saved game with m_NextRoomNo */
+        u16 m_LastRoomNo;                 /* 0x5B6 the room before this one; goes into the saved game */
         struct {
-            u8 m_LastRoom;            /* 0x5B6 GUESS: the names; the room before this one */
+            u8 m_LastRoom;            /* 0x5B6 */
             u8 m_LastStage;           /* 0x5B7 */
         };
     };
-    u8 m_Unknown5B8;                  /* 0x5B8 */
-    u8 m_Unknown5B9;                  /* 0x5B9 like m_RoomNo: 0x5BA is the next one, 0x5BB the last */
-    u8 m_Unknown5BA;                  /* 0x5BA */
-    u8 m_Unknown5BB;                  /* 0x5BB */
+    u8 m_JumpKind;                  /* 0x5B8 GUESS: the name; DOOR_JUMP::m_Kind of the way that led here */
+    u8 m_DoorNo;                  /* 0x5B9 the door at which the player came in, 0xFF: none; DOOR_JUMP::m_DoorNo */
+    u8 m_NextDoorNo;                  /* 0x5BA the same for m_NextRoomNo */
+    u8 m_LastDoorNo;                  /* 0x5BB the same for m_LastRoomNo */
     unsigned char m_Unknown5BC[0x4];  /* 0x5BC */
     cVec m_NextPos;                   /* 0x5C0 where the player appears in the next room */
     f32 m_NextAngY;                   /* 0x5D0 */
-    u16 m_Unknown5D4;                 /* 0x5D4 20 at the start of a room; how near a piece of the scenery is to be drawn as a near one */
+    u16 m_ScrNearDist;                 /* 0x5D4 how near a piece of the scenery is to be drawn as a near one; 20 at the start of a room */
     unsigned char m_Unknown5D6[0x2];  /* 0x5D6 */
     u32 m_StopFlag[2];                /* 0x5D8 GUESS: the bits that a sub screen sets while the game waits behind it */
     u32 m_StopFlag2;                  /* 0x5E0 GUESS: like m_StopFlag */
     u32 m_Flag5e4[2];                 /* 0x5E4 asked for by the number of the bit, FLAG5E4_... */
-    u32 m_Flag5ec;                    /* 0x5EC 0x40000000: the enemy of r704 has come apart */
-    unsigned char m_Unknown5F0[0x4];  /* 0x5F0 */
+    u32 m_RoomWorkFlag;               /* 0x5EC the bits belong to the room that is played, which begins with none; the saved ones are in cRoomSave */
+    unsigned char m_Unknown5F0[0x4];  /* 0x5F0 cleared with m_RoomWorkFlag */
     pl00 *m_pPlayer;                  /* 0x5F4 */
     pl01 *m_pHair;                    /* 0x5F8 GUESS: the name; the hair of the player */
     const void *m_pExtraTex;          /* 0x5FC GUESS: textures that the meshes get in place of their own ones */
-    unsigned char m_Unknown600[0x4];  /* 0x600 */
+    u8 m_ScrollMeshNum;               /* 0x600 how many of ScrollMesh are used */
+    u8 m_Unknown601[0x3];             /* 0x601 */
     f32 m_Rand;                       /* 0x604 a new number from -1 to 1 for each frame */
     u32 *m_pEnv;                      /* 0x608 GUESS: the name; the part "ENV" of the file of the room */
     u32 m_BgColor;                    /* 0x60C 0x00BBGGRR, for BG_MODE_COLOR */
-    u32 m_Unknown610;                 /* 0x610 */
+    u32 m_PickUpId;                 /* 0x610 GUESS: the name; the object that the player has just picked up, for one frame, else OBJ_ID_NONE */
 };
 
 extern cSys Sys;

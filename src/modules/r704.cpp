@@ -76,13 +76,13 @@ static void taskBattle() {
     int vitalMax = boss.GetVitalMax();
     int vital;
     while (1) {
-        if (!bitCk(&Sys.m_Flag5ec, 30) && (vital = boss.GetVital()) > 0 && vital * 2 <= vitalMax) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, 30) && (vital = boss.GetVital()) > 0 && vital * 2 <= vitalMax) {
             Sce()->waitEventStartOk();
             if (boss.GetVital() > 0) {
                 Sce()->startSoftEvent(SOFT_EVENT_0);
                 boss.setSuspend(false);
                 g_EmManage.GetEm(boss.m_No)->setEm65Separate();
-                bitOn(Sys.m_Flag5ec, 30);
+                bitOn(Sys.m_RoomWorkFlag, 30);
                 Sce()->sleep(191);
                 Sce()->endSoftEvent();
             }

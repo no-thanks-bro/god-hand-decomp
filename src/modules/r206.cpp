@@ -41,9 +41,9 @@ enum {
     ROOM_FLAG_GATE = 1 << ROOM_BIT_GATE
 };
 
-/* the bits of Sys.m_Flag5ec */
+/* the bits of Sys.m_RoomWorkFlag */
 enum {
-    NO5EC_EM_COME = 31 /* the player is where new enemies come */
+    WORK_FLAG_EM_COME = 31 /* the player is where new enemies come */
 };
 
 /* the free words of the room */
@@ -161,7 +161,7 @@ static void taskAddEm() {
         if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_EM_END)) {
             break;
         }
-        if (bitCk(&Sys.m_Flag5ec, NO5EC_EM_COME) && getEmNum() < EM_MAX) {
+        if (bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_EM_COME) && getEmNum() < EM_MAX) {
             if (timer-- < 0) {
                 timer = 360;
                 Sce()->taskExec(taskSetEm, -1);
@@ -385,17 +385,17 @@ static int isStatueAt(u32 no, cVec pos, f32 radius) {
 }
 
 static void taskEmOn() {
-    bitOn(Sys.m_Flag5ec, NO5EC_EM_COME);
+    bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_EM_COME);
     Sce()->exit();
 }
 
 static void taskEmOff() {
-    bitOff(Sys.m_Flag5ec, NO5EC_EM_COME);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_EM_COME);
     Sce()->exit();
 }
 
 static void taskEmEnd() {
-    bitOff(Sys.m_Flag5ec, NO5EC_EM_COME);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_EM_COME);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EM_END;
     setEmEnd();
     g_SceAt.SetDisable(AT_EM_END);

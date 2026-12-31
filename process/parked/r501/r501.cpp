@@ -1433,8 +1433,8 @@ cR501::cR501() {
     m_pShip = 0;
     m_IsCannonEnd = 0;
     m_ScrollZ = 0.0f;
-    bitOn(Sys.m_Flag5ec, 31);
-    bitOn(Sys.m_Flag5ec, 30);
+    bitOn(Sys.m_RoomWorkFlag, 31);
+    bitOn(Sys.m_RoomWorkFlag, 30);
     {
         char path[64];
         void *pFile;
@@ -1567,7 +1567,7 @@ void cR501::CannonTask(cR501 *room) {
 }
 
 void cR501::Move() {
-    if (bitCk(&Sys.m_Flag5ec, 31)) {
+    if (bitCk(&Sys.m_RoomWorkFlag, 31)) {
         f32 rate = Sys.m_SpeedRate * scrArray.m_SpeedRate;
         m_Pitch = fpuFraction(m_Pitch + rate * ShipPitchSpeed);
         m_ScrollZ = fpuRemainder(m_ScrollZ - rate * ShipSpeed, 550.0f);
@@ -1593,10 +1593,10 @@ void cR501::Move() {
 }
 
 void cR501::EventTask(cR501 *room) {
-    if (!bitCk(Sys.m_Flag58c, 0x35)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Sce()->startSoftEvent(SOFT_EVENT_PLAY);
-        bitOff(Sys.m_Flag5ec, 31);
-        bitOff(Sys.m_Flag5ec, 30);
+        bitOff(Sys.m_RoomWorkFlag, 31);
+        bitOff(Sys.m_RoomWorkFlag, 30);
         Event.playStart(90);
         while (Event.isPlay()) {
             if (isEventRunning()) {
@@ -1604,8 +1604,8 @@ void cR501::EventTask(cR501 *room) {
             }
             Sce()->sleep(1);
         }
-        bitOn(Sys.m_Flag5ec, 31);
-        bitOn(Sys.m_Flag5ec, 30);
+        bitOn(Sys.m_RoomWorkFlag, 31);
+        bitOn(Sys.m_RoomWorkFlag, 30);
         Sce()->endSoftEvent();
     }
     Sce()->taskExec(BossControlTask, -1);
@@ -1782,8 +1782,8 @@ void cR501::BossControlTask() {
     Sce()->sleep(45);
     Sce()->startSoftEvent(SOFT_EVENT_PLAY);
     Event.playStart(91);
-    bitOff(Sys.m_Flag5ec, 31);
-    bitOff(Sys.m_Flag5ec, 30);
+    bitOff(Sys.m_RoomWorkFlag, 31);
+    bitOff(Sys.m_RoomWorkFlag, 30);
     displayScrollLayer(20, false);
     g_CollScr.SetCollEnable("High_WAL", false);
     while (Event.isPlay()) {
@@ -1878,7 +1878,7 @@ void cR501::MoveScroll() {
         for (int j = 0; j < LAYER_PIECE_NUM && m_pLayer[i][j]; j++) {
             cObj *piece = m_pLayer[i][j];
             piece->m_pPos->z = z;
-            if (bitCk(&Sys.m_Flag5ec, 30)) {
+            if (bitCk(&Sys.m_RoomWorkFlag, 30)) {
                 piece->m_pPos->y = y;
             } else {
                 piece->m_pPos->y = 0.0f;

@@ -21,7 +21,7 @@ extern int FILTER_TH;       /* the same as a power of two */
 extern f32 DISPLAY_TEX_HF;
 extern f32 FILTER_HF;
 extern int DISPLAY_FULL_H;  /* GUESS: the height of a whole picture; the half pictures leave it as it is */
-extern int DISPLAY_OUT_W;   /* the size on the screen for cSys::isType578() */
+extern int DISPLAY_OUT_W;   /* the size on the screen for cSys::isPal() */
 extern int DISPLAY_OUT_H;
 extern u8 DISPLAY_PAGE;     /* where the picture lies in the memory of the GS, in units of 2048 words */
 extern u8 DISPLAY_PSM;      /* the kind of its pixels */

@@ -1133,7 +1133,7 @@ void cMcSave::complete() {
         clearLastNo();
         m_Count = 90;
         setMess(MESS_SAVE_END);
-        bitOn(Sys.m_Flag584, 2);
+        bitOn(Sys.m_Flag584, cSys::FLAG584_MC_FILE);
         m_SubStep = 1;
     case 1:
         if (m_Count == 0 || (m_Count < 80 && (Sys.m_Key.m_Push & (0x8000000000 | KEY_MENU_DECIDE | KEY_MENU_CANCEL)))) {

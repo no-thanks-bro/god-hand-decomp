@@ -122,7 +122,7 @@ public:
     void setAng(f32 &ang, f32 value) { ang = value; }
     void setIdScale(int no, f32 scale) { m_Id.getIDWork(no)->m_ScaleX = scale; }
     void setIdAlpha(int no, u8 alpha) { m_Id.getIDWork(no)->setAlpha(alpha); }
-    bool isHardOpen() { return bitCk(&Sys.m_Flag584, 53); }
+    bool isHardOpen() { return bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL); }
 
     u8 m_Rno0;              /* 0x00 */
     u8 m_Rno1;              /* 0x01 */

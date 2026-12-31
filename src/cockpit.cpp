@@ -75,7 +75,7 @@ void cCockpit::roomInit() {
 }
 
 void cCockpit::move() {
-    if (flagTest(Sys.m_Flag58c[0], 31)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_NO_GAME)) {
         return;
     }
     if (!bitCk(Sys.m_StopFlag, cSys::STOP_COCKPIT)) {
@@ -102,7 +102,7 @@ void cCockpit::move() {
     } else if (isLastBossBar()) {
         m_Scroll.setFlag2();
     }
-    if (bitCk(&Sys.m_Flag584, 17)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_SEPIA)) {
         ScrDraw->clearZ((eOtType)6, 5);
     }
 }
@@ -122,7 +122,7 @@ inline void stopGame() {
 }
 
 void cCockpit::trans() {
-    if (flagTest(Sys.m_Flag58c[0], 31)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_NO_GAME)) {
         return;
     }
     if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) && !(Sys.m_Flag58c[2] & cSys::FLAG594_E3)) {
@@ -171,7 +171,7 @@ void cCockpit::trans() {
             } else {
                 jump.setNextPos(0x20, 0, 0);
             }
-            bitOn(Sys.m_Flag58c, 102);
+            bitOn(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP);
             bitOff(Sys.m_Flag584, cSys::FLAG584_GAME_OVER);
             m_Step = STEP_GAME_OVER;
             break;

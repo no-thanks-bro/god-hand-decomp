@@ -133,7 +133,7 @@ public:
     void *m_pSkipArg;       /* 0x100 */
     void (*m_pMoveFunc)();  /* 0x104: called in each frame, may be 0 */
     bool m_SkipOk;          /* 0x108 the scene can be skipped */
-    s8 m_SkipFlagNo;        /* 0x109 GUESS: the bit of Sys.m_Flag5ec that is set then, -1: none */
+    s8 m_SkipFlagNo;        /* 0x109 GUESS: the bit of Sys.m_RoomWorkFlag that is set then, -1: none */
     int m_SkipTaskNo;       /* 0x10C the task of the scene */
     u8 m_SkipFadeIn;        /* 0x110 */
     u8 m_CamSet;            /* 0x111 a camera of the room is on */

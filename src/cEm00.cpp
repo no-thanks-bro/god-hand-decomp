@@ -947,7 +947,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         if (Sys.m_Stage == 0) {
             hp = 3000;
         }
-        if ((bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) && Sys.m_RoomNo == 0x45) {
+        if ((bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST2)) && Sys.m_RoomNo == 0x45) {
             hp = DebugParam.m_Em50Hp;
         }
         break;
@@ -3830,7 +3830,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             m_AttackRate = 1.0f;
             break;
         }
-        if ((bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) && Sys.m_RoomNo == 0x45 && m_EmKind == OBJ_ID_EM50) {
+        if ((bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST2)) && Sys.m_RoomNo == 0x45 && m_EmKind == OBJ_ID_EM50) {
             m_AttackRate = 1.0f;
         }
     }
@@ -4390,7 +4390,7 @@ void cEm00::Release() {
 }
 
 void cEm00::Move() {
-    if (bitCkTop(Sys.m_StopFlag, 1)) {
+    if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_EM)) {
         return;
     }
     if (g_DmgManage.CkHitStop()) {
@@ -7397,7 +7397,7 @@ int cEm00::ckJumpOut() {
     if (pPl->isPowerUp()) {
         return 0;
     }
-    if (bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST2)) {
         if (Sys.m_RoomNo == 0x45 && m_EmKind == OBJ_ID_EM50) {
             return 0;
         }
@@ -42801,7 +42801,7 @@ void cEm00::R1_damageLaunch() {
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                if ((bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) && Sys.m_RoomNo == 0x45) {
+                if ((bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST2)) && Sys.m_RoomNo == 0x45) {
                     switch (m_Rno3) {
                     case 2:
                     case 3:
@@ -44060,7 +44060,7 @@ void cEm00::R1_damageSlam() {
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            if ((bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) && Sys.m_RoomNo == 0x45) {
+            if ((bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_EM50_TEST2)) && Sys.m_RoomNo == 0x45) {
                 m_WorkVec[0].y = 0.1092f;
             }
         case OBJ_ID_EM0A:
@@ -50432,7 +50432,7 @@ int cEm00::setNextAttack() {
     if (Getplayer()->m_Hp <= 0) {
         return 0;
     }
-    if (bitCkTop(Sys.m_Flag5e4, 7)) {
+    if (bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_SUSPEND)) {
         return 0;
     }
     if (g_EmManage.m_IsNoAttack) {
@@ -52927,13 +52927,13 @@ int cEm00::ckR700FloorAction() {
 }
 
 bool cEm00::isClip() const {
-    if (stopCk(1)) {
+    if (stopCk(cSys::NOSTOP2_EM)) {
         return true;
     }
     if (cGameObj::isClip()) {
         return true;
     }
-    return bitCkTop(Sys.m_Flag58c, 9);
+    return bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_EM_DISP);
 }
 
 void cEm00::vfunc_20() {
@@ -56235,7 +56235,7 @@ int cEm00::ckCatchPlayer() {
     if (pPl->m_MutekiTime > 0.0f) {
         return 0;
     }
-    if (flagTest(Sys.m_Flag58c[0], 3)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_PL_NO_DAMAGE)) {
         return 0;
     }
     if (pPl->m_Hp <= 0) {
@@ -58873,7 +58873,7 @@ int cEm00::getMotionFlag() {
 
 void cEm00::fadeEm6a() {
     if (isKind(OBJ_ID_EM6A)) {
-        if (!bitCkTop(Sys.m_Flag5e4, 2) && !bitCkTop(Sys.m_Flag5e4, 1) && !bitCkTop(Sys.m_Flag5e4, 25)) {
+        if (!bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EVENT) && !bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_UNPLAYABLE) && !bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_SOFT_EVENT)) {
             if (CamWork() == 0) {
                 return;
             }

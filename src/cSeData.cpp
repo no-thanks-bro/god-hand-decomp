@@ -99,7 +99,7 @@ void cSe::Move() {
             }
             break;
         case SDE_ISS_STAT_PLAY:
-            if (flagTest(Sys.m_StopFlag[0], 6)) {
+            if (flagTest(Sys.m_StopFlag[0], cSys::STOP_SE)) {
                 return;
             }
             if (!SetParam(&tbl)) {

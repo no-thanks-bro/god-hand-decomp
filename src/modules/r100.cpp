@@ -53,16 +53,11 @@ enum {
     ROOM_FLAG_ROOF = 0x00800000,  /* two came through the roof */
     ROOM_FLAG_EXIT = 0x00400000   /* the scene at the way out was shown */
 };
-/* the bits of Sys.m_Flag5ec */
+/* the bits of Sys.m_RoomWorkFlag */
 enum {
     BIT_GUARD = 31,     /* the enemy at the gate may begin */
     BIT_GUARD_CAM = 30, /* the camera shows him */
     BIT_DEVIL = 29      /* a devil appears */
-};
-/* the bits from Sys.m_Flag58c on */
-enum {
-    NO58C_NEXT_ROOM = 53,
-    NO58C_BACK = 75 /* the player comes here a second time */
 };
 /* the free words of the room */
 enum {
@@ -99,14 +94,14 @@ static void taskDevil();
 static void taskRoofColl();
 
 void R100PreInit() {
-    if (!bitCk(Sys.m_Flag58c, NO58C_NEXT_ROOM) && !(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_START) && !bitCk(Sys.m_Flag58c, NO58C_BACK)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE) && !(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_START) && !bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
         g_EmSet.stopEmSet1Time();
     }
 }
 
 void R100Init() {
     Room() = new cR100;
-    if (!bitCk(Sys.m_Flag58c, NO58C_BACK)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
         g_SceAt.SetEnable(g_SceAt.getJumpPointAt(0));
         g_SceAt.SetDisable(g_SceAt.getJumpPointAt(3));
         displayScrollLayer(1, false);
@@ -155,7 +150,7 @@ void R100Init() {
         wall->m_BreakEffId = eEffId_5;
     }
     Room()->field_0x4 = 0;
-    if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_START) && !bitCk(Sys.m_Flag58c, NO58C_BACK)) {
+    if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_START) && !bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
         Sce()->taskExec(taskStart, -1);
     } else {
         startBattle();
@@ -361,13 +356,13 @@ static void taskGuard() {
             break;
         }
         if (g_SceAt.isHit(20, SCE_HIT_IN) == true) {
-            if (bitCk(&Sys.m_Flag5ec, BIT_GUARD)) {
+            if (bitCk(&Sys.m_RoomWorkFlag, BIT_GUARD)) {
                 em.StartAction();
                 Sce()->startSoftEvent(SOFT_EVENT_5);
-                bitOn(Sys.m_Flag5ec, BIT_GUARD_CAM);
+                bitOn(Sys.m_RoomWorkFlag, BIT_GUARD_CAM);
                 Sce()->setCam("A04");
                 while (Sce()->isCamEnd() != true && ((pl00 *)Getplayer())->ckMotionCam() != true) {
-                    if (bitCk(&Sys.m_Flag5ec, BIT_DEVIL)) {
+                    if (bitCk(&Sys.m_RoomWorkFlag, BIT_DEVIL)) {
                         break;
                     }
                     cEm00 *devil = getDevil();
@@ -377,7 +372,7 @@ static void taskGuard() {
                     Sce()->sleep(1);
                 }
                 Sce()->resetCam();
-                bitOff(Sys.m_Flag5ec, BIT_GUARD_CAM);
+                bitOff(Sys.m_RoomWorkFlag, BIT_GUARD_CAM);
                 Sce()->endSoftEvent();
             }
             break;
@@ -465,7 +460,7 @@ static void taskEscape() {
 
 /* the gate opens when enough enemies are dead */
 static void taskGate() {
-    u32 num = bitCk(Sys.m_Flag58c, NO58C_BACK) ? 9 : 12;
+    u32 num = bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) ? 9 : 12;
     while (1) {
         if ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GATE) || ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DEVIL) && !Room()->m_HasDevil && Sce()->isEventStartOk() == true &&
             g_SceAt.isHit(10, SCE_HIT_IN) == true && g_RoomSave.getFree(FREE_DEAD_NUM) >= num)) {
@@ -748,8 +743,8 @@ static void taskDevil() {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DEVIL;
-    bitOn(Sys.m_Flag5ec, BIT_DEVIL);
-    while (bitCk(&Sys.m_Flag5ec, BIT_GUARD_CAM)) {
+    bitOn(Sys.m_RoomWorkFlag, BIT_DEVIL);
+    while (bitCk(&Sys.m_RoomWorkFlag, BIT_GUARD_CAM)) {
         Sce()->sleep(1);
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
@@ -766,7 +761,7 @@ static void taskDevil() {
         Sce()->sleep(1);
     }
     Sce()->endSoftEvent();
-    bitOff(Sys.m_Flag5ec, BIT_DEVIL);
+    bitOff(Sys.m_RoomWorkFlag, BIT_DEVIL);
     Sce()->taskExec(taskRoof, -1);
     Sce()->exit();
 }

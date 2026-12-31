@@ -192,7 +192,7 @@ void cGame::allocObj(u16) {
 void cGame::roomInit() {
     memset(Sys.m_StopFlag, 0, sizeof(Sys.m_StopFlag));
     memset(&Sys.m_StopFlag2, 0, sizeof(Sys.m_StopFlag2));
-    memset(&Sys.m_Flag5ec, 0, 8);
+    memset(&Sys.m_RoomWorkFlag, 0, 8);
     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && bitCk(&Sys.m_Flag584, cSys::FLAG584_FROM_TITLE)) {
         Cockpit->m_Loading.m_MessNo = 0x3101;
     }
@@ -278,10 +278,10 @@ void cGame::roomInit() {
     g_CollScr.setData();
     HideModelMgr::g_Singleton.roomInit();
     createPlayer();
-    bitOff(Sys.m_Flag58c, 102);
+    bitOff(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP);
     bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_ROOM_JUMP);
     g_SaveManager->roomInit();
-    Sys.m_Unknown5D4 = 20;
+    Sys.m_ScrNearDist = 20;
     cVram_work.loadStatic((void *)(Sys.m_pRoomHead[4] + (u32)Sys.m_pRoomHead), 1);
     SubScr->clearHistory();
     cFilter_tag.onRoomInit();
@@ -315,11 +315,11 @@ void cGame::roomInit() {
     m_PathHeight = 0.5f;
     Sys.m_FrameRate = 2;
     m_Step = STEP_LOOP;
-    if (!flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_INIT) && !bitCk(&Sys.m_Flag584, 8)) {
+    if (!flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_INIT) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_KEEP_LOADING)) {
         NowLoading->exitTask();
     }
     bitOff(&Sys.m_Flag584, cSys::FLAG584_GAME_INIT);
-    bitOff(&Sys.m_Flag584, 8);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_KEEP_LOADING);
     World_light_work.Light_curent_set(0);
     Snd.ChangeRoomBgm();
     m_NoSubScrTime = 15;
@@ -418,17 +418,17 @@ void cGame::roomExit() {
         g_CollisionManager.releaseAll();
         g_CollisionManager.free();
         World_light_work.roomExit();
-        Sys.m_Unknown5B6 = Sys.m_RoomNo;
-        u8 old = Sys.m_Unknown5B9;
-        Sys.m_Unknown5B9 = Sys.m_Unknown5BA;
-        Sys.m_Unknown5BB = old;
+        Sys.m_LastRoomNo = Sys.m_RoomNo;
+        u8 old = Sys.m_DoorNo;
+        Sys.m_DoorNo = Sys.m_NextDoorNo;
+        Sys.m_LastDoorNo = old;
         Sys.m_RoomNo = Sys.m_NextRoomNo;
         if ((CoreSave.m_pSave->m_Flag & 0x4000000) && Sys.m_RoomNo == 0) {
             setStep(STEP_ROOM_INIT);
         } else if (Sys.m_RoomNo == 0x20) {
             bitOn(&Sys.m_Flag584, cSys::FLAG584_SOFT_RESET);
             break;
-        } else if (flagTest(Sys.m_Flag58c[3], 6) && Sys.m_LastStage != Sys.m_Stage && Sys.m_LastStage != 0 && Sys.m_Stage != 0) {
+        } else if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP) && Sys.m_LastStage != Sys.m_Stage && Sys.m_LastStage != 0 && Sys.m_Stage != 0) {
             setStep(STEP_STAGE_INIT);
         } else {
             if (flagTest(CoreSave.m_pSave->field_0xb8c.m_Flag, 0) == true) {

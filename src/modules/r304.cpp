@@ -43,11 +43,11 @@ enum {
     ROOM_FLAG_DOORS = 1 << ROOM_BIT_DOORS /* the enemies behind the doors came */
 };
 
-/* the bits of Sys.m_Flag5ec: where the player came in */
+/* the bits of Sys.m_RoomWorkFlag: where the player came in */
 enum {
-    NO5EC_START = 31,
-    NO5EC_CHECK_POINT = 30,
-    NO5EC_BACK = 29 /* from the next room */
+    WORK_FLAG_START = 31,
+    WORK_FLAG_CHECK_POINT = 30,
+    WORK_FLAG_BACK = 29 /* from the next room */
 };
 
 /* the free words of the room */
@@ -148,17 +148,17 @@ static void taskCheckStart() {
     g_SceAt.SetEnable(AT_BACK);
     while (1) {
         if (g_SceAt.isHit(AT_START, SCE_HIT_IN)) {
-            bitOn(&Sys.m_Flag5ec, NO5EC_START);
+            bitOn(&Sys.m_RoomWorkFlag, WORK_FLAG_START);
             Sce()->taskExec(taskStart, -1);
             break;
         }
         if (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_IN)) {
-            bitOn(&Sys.m_Flag5ec, NO5EC_CHECK_POINT);
+            bitOn(&Sys.m_RoomWorkFlag, WORK_FLAG_CHECK_POINT);
             Sce()->taskExec(taskCheckPoint, -1);
             break;
         }
         if (g_SceAt.isHit(AT_BACK, SCE_HIT_IN)) {
-            bitOn(&Sys.m_Flag5ec, NO5EC_BACK);
+            bitOn(&Sys.m_RoomWorkFlag, WORK_FLAG_BACK);
             g_SceAt.SetDisable(AT_1);
             Sce()->taskExec(taskBack, -1);
             break;
@@ -283,7 +283,7 @@ static void taskLift() {
 }
 
 static void taskDoors() {
-    if (!bitCk(&Sys.m_Flag5ec, NO5EC_CHECK_POINT)) {
+    if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_CHECK_POINT)) {
         while (g_RoomSave.getFree(FREE_DEAD_NUM) < DOORS_DEAD_NUM) {
             Sce()->sleep(1);
         }
@@ -437,7 +437,7 @@ static void taskLever() {
     if (!lever || !door) {
         Sce()->exit();
     }
-    if (bitCk(&Sys.m_Flag5ec, NO5EC_BACK)) {
+    if (bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_BACK)) {
         lever->setLock(false);
         lever->setOpenFix();
         lever->setLock(true);

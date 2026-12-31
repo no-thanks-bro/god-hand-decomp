@@ -41,7 +41,7 @@ void cRoomJump::setNextPos(u16 room, u8 no, cVec *pos) {
         pos->set(Sys.m_NextPos.x, Sys.m_NextPos.y, Sys.m_NextPos.z, Sys.m_NextAngY);
     }
     Sys.m_NextRoomNo = room;
-    Sys.m_Unknown5BA = 0;
+    Sys.m_NextDoorNo = 0;
 }
 
 ROOM_JUMP_ROOM *cRoomJump::getRoom(u16 room) {

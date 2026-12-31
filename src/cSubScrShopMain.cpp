@@ -1012,13 +1012,13 @@ void cSubScrShopMain::controlList(u32 num) {
                             break;
                         case 16:
                             CoreSave.addComboST(ShopItemTbl[m_LineNo[m_Line]].m_Num);
-                            g_SkillList.AddSkill((PL_SKILL)0x1A, cSkillListManager::SKILL_NEW);
-                            CoreSave.setCombo(0, 4, (PL_SKILL)0x1A, 0);
+                            g_SkillList.AddSkill(PL_SKILL_LOW_KICK_1, cSkillListManager::SKILL_NEW);
+                            CoreSave.setCombo(0, 4, PL_SKILL_LOW_KICK_1, 0);
                             break;
                         case 17:
                             CoreSave.addComboST(ShopItemTbl[m_LineNo[m_Line]].m_Num);
-                            g_SkillList.AddSkill((PL_SKILL)0x20, cSkillListManager::SKILL_NEW);
-                            CoreSave.setCombo(0, 5, (PL_SKILL)0x20, 0);
+                            g_SkillList.AddSkill(PL_SKILL_LEFT_ROUNDHOUSE, cSkillListManager::SKILL_NEW);
+                            CoreSave.setCombo(0, 5, PL_SKILL_LEFT_ROUNDHOUSE, 0);
                             break;
                         }
                         break;

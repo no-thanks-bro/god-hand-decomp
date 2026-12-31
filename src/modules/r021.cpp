@@ -908,7 +908,7 @@ int cR021::CuntGold(int *pGold, int goal) {
 }
 
 int cR021::move_Save() {
-    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE) || flagTest(Sys.m_Flag58c, 102) || flagTest(Sys.m_Flag584, cSys::FLAG584_LOAD_DATA)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE) || flagTest(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP) || flagTest(Sys.m_Flag584, cSys::FLAG584_LOAD_DATA)) {
         return 1;
     }
     switch (m_Step) {

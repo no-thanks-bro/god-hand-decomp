@@ -61,7 +61,7 @@ void cR023::ending() {
     Fade.start(0, 10, 0, 0, 0xFF000000, 0);
     Sce()->sleep(2);
     Movie.Stop(movie);
-    if (!bitCk(Sys.m_Flag58c, 0x35)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
         Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
         Fade.start(0, 10, 0, 0, 0xFF000000, 0);

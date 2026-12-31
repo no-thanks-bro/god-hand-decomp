@@ -599,12 +599,12 @@ static int execFlag(cSceAtUnit *unit, u32 trg) {
         if (flag->m_On == 1) {
             int no = flag->m_No;
             if (no < cSceAtManager::FLAG_NUM) {
-                bitOnTop(&Sys.m_Flag5ec, no);
+                bitOnTop(&Sys.m_RoomWorkFlag, no);
             }
         } else {
             int no = flag->m_No;
             if (no < cSceAtManager::FLAG_NUM) {
-                bitOffTop(&Sys.m_Flag5ec, no);
+                bitOffTop(&Sys.m_RoomWorkFlag, no);
             }
         }
         break;

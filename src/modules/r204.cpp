@@ -48,7 +48,7 @@ enum {
     ROOM_FLAG_DOOR = 0x40000000,   /* the door is unlocked */
     ROOM_FLAG_EM = 0x20000000      /* two more enemies are in the second part */
 };
-/* the bits of Sys.m_Flag5ec */
+/* the bits of Sys.m_RoomWorkFlag */
 enum {
     BIT_BATTLE_START = 31, /* the first scene is over */
     BIT_BATTLE_END = 30
@@ -213,7 +213,7 @@ static void taskPartBox(void *arg) {
     Sce()->exit();
 }
 
-inline bool ckFlag5ec(int no) { return bitCk(&Sys.m_Flag5ec, no); }
+inline bool ckWorkFlag(int no) { return bitCk(&Sys.m_RoomWorkFlag, no); }
 
 /* the states of taskBattle */
 enum {
@@ -243,7 +243,7 @@ static void taskBattle() {
     cEmWrap *second[] = {&em4, &em5, &em6};
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BATTLE;
     while (1) {
-        if (Room()->m_Part != PART_BOMB || ckFlag5ec(BIT_BATTLE_END)) {
+        if (Room()->m_Part != PART_BOMB || ckWorkFlag(BIT_BATTLE_END)) {
             Snd.SetBgmState(BGM_STATE_0);
             break;
         }
@@ -261,7 +261,7 @@ static void taskBattle() {
             state = BATTLE_START;
             break;
         case BATTLE_START:
-            if (ckFlag5ec(BIT_BATTLE_START)) {
+            if (ckWorkFlag(BIT_BATTLE_START)) {
                 for (u32 i = 0; i < 3; i++) {
                     g_EmSet.setEm(first[i]->m_No);
                     first[i]->SetRaderType(4);
@@ -370,7 +370,7 @@ static void taskStartEvent() {
     if (body) {
         body->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
     }
-    bitOn(Sys.m_Flag5ec, BIT_BATTLE_START);
+    bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE_START);
     Sce()->exit();
 }
 
@@ -401,7 +401,7 @@ static void taskWonEvent() {
         item->setGetRangeLong(true);
         item->m_DropItem = 0x904;
     }
-    bitOn(Sys.m_Flag5ec, BIT_BATTLE_END);
+    bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE_END);
     cVec keyPos;
     g_SceAt.getCenterPos(AT_KEY, keyPos);
     cOmItem *key = (cOmItem *)CreateObj(OBJ_ID_ITEM_KEY, OBJ_ID_NONE);
@@ -431,7 +431,7 @@ static void taskLostEvent() {
         }
     }
     Event.playStartWait(46);
-    bitOn(Sys.m_Flag5ec, BIT_BATTLE_END);
+    bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE_END);
     em.release();
     startAllEm();
     cVec keyPos;

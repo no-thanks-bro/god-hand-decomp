@@ -73,8 +73,8 @@ void cDoor::setDoorJump() {
     if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP)) {
         return;
     }
-    if (bitCk(&Sys.m_Flag584, 8)) {
-        bitOff(&Sys.m_Flag584, 8);
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_KEEP_LOADING)) {
+        bitOff(&Sys.m_Flag584, cSys::FLAG584_KEEP_LOADING);
     } else {
         Message->closeAll();
     }
@@ -123,8 +123,8 @@ void cDoor::jump() {
             ((pl00 *)Getplayer())->reset();
             Sce()->resetCam();
             m_Wait = 5;
-            Sys.m_Unknown5BB = Sys.m_Unknown5B9;
-            Sys.m_Unknown5B9 = Sys.m_Unknown5BA = m_Jump.m_DoorNo;
+            Sys.m_LastDoorNo = Sys.m_DoorNo;
+            Sys.m_DoorNo = Sys.m_NextDoorNo = m_Jump.m_DoorNo;
             Sce()->execDoorExitFunc();
             if (Fade.m_Status && !(m_Jump.m_Flag & DOOR_NO_FADE_IN)) {
                 if (m_Jump.m_Flag & DOOR_FADE_WHITE) {
@@ -144,10 +144,10 @@ void cDoor::jump() {
     } else {
         Game.setStep(cGame::STEP_ROOM_EXIT);
         Sys.m_NextRoomNo = getRoomNo(m_Jump.m_RoomNo);
-        Sys.m_Unknown5B8 = m_Jump.m_Kind;
+        Sys.m_JumpKind = m_Jump.m_Kind;
         Sys.m_NextPos.set(m_Jump.m_Pos[0], m_Jump.m_Pos[1], m_Jump.m_Pos[2]);
         Sys.m_NextAngY = m_Jump.m_AngY;
-        Sys.m_Unknown5BA = m_Jump.m_DoorNo;
+        Sys.m_NextDoorNo = m_Jump.m_DoorNo;
         bitOn(Sys.m_Flag5e4, cSys::FLAG5E4_ROOM_JUMP);
         bitOff(Sys.m_StopFlag, cSys::STOP_ACT_BTN);
         bitOff(Sys.m_StopFlag, cSys::STOP_SCE_AT);
@@ -213,7 +213,7 @@ u16 cDoor::getRoomNo(u16 room) {
 }
 
 int cDoor::isJumpOk() {
-    if (flagTest(Sys.m_Flag58c, 102)) {
+    if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP)) {
         return 1;
     }
     if (m_IsNoMap) {

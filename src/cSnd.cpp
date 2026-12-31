@@ -552,7 +552,7 @@ void cSnd::ClearRoomData() {
 }
 
 void cSnd::SetSescr(u32 *data) {
-    bitOff(Sys.m_Flag5e4[0], 11);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_NO_SESCR);
     m_pSescrTop = 0;
     if (!data) {
         return;
@@ -596,13 +596,13 @@ void cSnd::MoveSescr() {
 }
 
 int cSnd::IsSescrStop() {
-    if (bitCk(Sys.m_Flag5e4, 11) || bitCk(Sys.m_Flag5e4, 29) || flagTest(Sys.m_Flag5e4[0], 7)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SESCR) || bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || flagTest(Sys.m_Flag5e4[0], 7)) {
         return 1;
     }
-    if (flagTest(Sys.m_Flag584, 3)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return 1;
     }
-    return bitCk(Sys.m_Flag58c, 24);
+    return bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SESCR);
 }
 
 void cSnd::endMove() { /* does nothing */
@@ -945,7 +945,7 @@ int cSnd::SearchDataNo(u32 *data) {
 }
 
 void cSnd::MoveListener() {
-    if (bitCk(Sys.m_Flag5e4, 29) || bitCk(Sys.m_Flag5e4, 19) || flagTest(Sys.m_Flag5e4[0], 6)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SOFT_EVENT_PLAY) || flagTest(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT)) {
         m_ListenerKind = LISTENER_CAMERA;
     } else {
         m_ListenerKind = LISTENER_PLAYER;

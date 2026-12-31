@@ -93,14 +93,14 @@ void objScroll::Move() {
     if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_SCROLL)) {
         m_Alpha = 0xFF;
         setMeshRefTag(14);
-        u16 dist = Sys.m_Unknown5D4;
+        u16 dist = Sys.m_ScrNearDist;
         cPlBase *player = Getplayer();
         if (!bitCkTop(m_ScrollFlag, FLAG_FAR)) {
             if (isNearBox(m_Box, m_Mtx, CamWork()->m_Pos, dist, dist, dist) || isNearBox(m_Box, m_Mtx, *player->m_pPos, dist, dist, dist)) {
                 setMeshRefTag(10);
             }
         }
-        if (bitCkTop(Sys.m_Flag58c, 24) || bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_NEAR)) {
+        if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_SCR_NEAR) || bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_NEAR)) {
             setMeshRefTag(10);
         }
         return;
@@ -163,14 +163,14 @@ void objScroll::Move() {
         getMeshPtr(0)->setBlend(m_pInfo->getBlend() & 0xF);
     }
     m_PrgNo = 14;
-    u16 dist = Sys.m_Unknown5D4;
+    u16 dist = Sys.m_ScrNearDist;
     cPlBase *player = Getplayer();
     if (!bitCkTop(m_ScrollFlag, FLAG_FAR)) {
         if (isNearBox(m_Box, m_Mtx, CamWork()->m_Pos, dist, dist, dist) || isNearBox(m_Box, m_Mtx, *player->m_pPos, dist, dist, dist)) {
             m_PrgNo = 10;
         }
     }
-    if (bitCkTop(Sys.m_Flag58c, 24) || bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_NEAR)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_SCR_NEAR) || bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_NEAR)) {
         m_PrgNo = 10;
     }
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_ROT_TEX)) {
@@ -231,7 +231,7 @@ bool objScroll::isClip() const {
     if (stopCk(cSys::NOSTOP2_SCROLL)) {
         return true;
     }
-    if (bitCkTop(Sys.m_Flag58c, 16)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_SCR_CLIP)) {
         return false;
     }
     if (scrArray.m_IsDark) {
@@ -261,7 +261,7 @@ bool objScroll::isClip() const {
     if (!m_Box.isInView(m_Mtx)) {
         return true;
     }
-    return bitCkTop(Sys.m_Flag58c, 5);
+    return bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_SCROLL);
 }
 
 void objScroll::moveExtra1() {}

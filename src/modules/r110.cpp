@@ -23,9 +23,9 @@ void R110Move() {
 }
 
 static void taskEvent() {
-    bitOn(Sys.m_Flag584, 17);
+    bitOn(Sys.m_Flag584, cSys::FLAG584_SEPIA);
     Event.playStartWait(Event.m_pReserve->m_EventNo);
-    bitOff(Sys.m_Flag584, 17);
+    bitOff(Sys.m_Flag584, cSys::FLAG584_SEPIA);
     Event.beginReserveJump();
     Sce()->exit();
 }

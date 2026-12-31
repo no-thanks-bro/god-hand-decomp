@@ -478,7 +478,7 @@ int SetEffect(eEffDataType type, eEffId id, cObj *pObj, tagEFF_PARAM *pParam, in
     if (pParam == 0) {
         pParam = &param;
     }
-    if (flagTest(Sys.m_Flag5e4[0], 6) && type != eEffDataType_Sst) {
+    if (flagTest(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT) && type != eEffDataType_Sst) {
         pParam->m_Flag |= tagEFF_PARAM::FLAG_EVENT;
     }
     return createEmitters(pHead->m_Num, (EST_DATA *)pFile, pObj, pOwner, pParam, type, ownerId, id);

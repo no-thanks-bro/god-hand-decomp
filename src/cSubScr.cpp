@@ -153,7 +153,7 @@ void cSubScr::SubScrOn(eSubScrId id, u8 mode, u8 flag) {
 }
 
 void cSubScr::move() {
-    if (bitCkTop(Sys.m_Flag58c, 0)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_GAME)) {
         return;
     }
     cSubScrBase *pScr = getScreen();
@@ -448,13 +448,13 @@ void cSubScr::move() {
         break;
     }
     moveFade();
-    if (bitCkTop(&Sys.m_Flag584, 14)) {
+    if (bitCkTop(&Sys.m_Flag584, cSys::NO584_SEPIA)) {
         ScrDraw->clearZ(OT_TYPE_6, 5);
     }
 }
 
 void cSubScr::trans() {
-    if (bitCkTop(Sys.m_Flag58c, 0)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_GAME)) {
         return;
     }
     if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_SUB_SCR)) {
@@ -517,7 +517,7 @@ void cSubScr::transFade() {
 }
 
 bool cSubScr::moveSave() {
-    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_E3) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_SAVE) || flagTest(Sys.m_Flag58c[3], 6)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_E3) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_SAVE) || flagTest(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP)) {
         return true;
     }
     switch (m_SubStep) {
@@ -536,7 +536,7 @@ bool cSubScr::moveSave() {
 }
 
 bool cSubScr::moveLoad() {
-    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_E3) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_SAVE) || flagTest(Sys.m_Flag58c[3], 6)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_E3) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_SAVE) || flagTest(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP)) {
         return true;
     }
     switch (m_SubStep) {

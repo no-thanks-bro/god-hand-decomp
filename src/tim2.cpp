@@ -133,7 +133,7 @@ int Tim2LoadClut(TIM2_PICTUREHEADER *ph, int no) {
         for (i = 0; i < ph->ClutColors; i += 256) {
             int h = ph->ClutColors - i < 256 ? (ph->ClutColors - i) / 16 : 16;
             sceGsSetDefLoadImage(&image, GetClutAddr(no), 1, psm, 0, 0, 16, h);
-            if (!isFlag(Sys.m_Flag584, 0x20000000)) {
+            if (!isFlag(Sys.m_Flag584, cSys::MASK584_INTERRUPT)) {
                 FlushCache(0);
             } else {
                 iFlushCache(0);
