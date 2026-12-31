@@ -1,7 +1,7 @@
 # order: the same operations in another order
 
 GCC schedules twice: before the registers are given (within a block, over blocks only in small loops) and after. What decides: the rank of an
-instruction (the longest chain behind it), then its place in the source. `cc.py`'s compiler with `-da -fsched-verbose=5` prints the table (`x.i.sched`).
+instruction (the longest chain behind it), before the registers are given its weight (registers that begin minus those that end), then the number of instructions that depend on it, then its place in the source. `cc.py`'s compiler with `-da -fsched-verbose=5` prints the table (`x.i.sched`).
 
 ## Statements
 
@@ -28,6 +28,9 @@ instruction (the longest chain behind it), then its place in the source. `cc.py`
 - **An argument (`ori a1`) or argument copy (`daddu a0,s0`) stands before the stores in front of a call, ours has it behind them or in the slot (or the other way round) ->
   the return type.** The callee returns a value that nobody reads (`int`, not `void`), or the function itself is `return f(..);`. The end of the callee tells
   (`daddu v0,zero,zero` = returns 0); `abi.py FUNC`.
+- **Two instructions of equal rank stand the other way round in a block in front of a call (an `addiu` of an address against constants), 20 forms of the statements change nothing -> the return type of a function called
+  there (`int`, nobody reads it).** The scheduler's last test but one is the number of later instructions that depend on each: a call that returns a value sets `$v0`, so what goes into `$v0` before it has one fewer and comes
+  later. `-fsched-verbose=5` with `-da`: the lists behind `:` in `.sched2` (`cSnd::InitAdx`, 98.89% to a match after 8,500 forms). In the same way a register that is set again soon has fewer. Try `int` and `void` for every callee in the block first.
 - The address of a global (`lui s0`) is made before the call whose result goes into it -> the types differ, a conversion stands between: `static u32 size; size = getSize();`
   with an `int` function, or a cast on the call, `icon = (u8 *)allocate(n);`. With equal types it comes behind the call.
 - `lw s0,ptr` before a call whose result goes into `ptr->x`, ours loads after it -> an inline getter on the left side: `getWork()->m_Ang = atan2f(x, z);`.

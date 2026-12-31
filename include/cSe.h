@@ -2,6 +2,7 @@
 #ifndef CSE_H
 #define CSE_H
 
+#include "libvu0.h"
 #include "string.h"
 #include "types.h"
 #include "cObj.h"
@@ -120,7 +121,7 @@ public:
     s16 field_0x36;        /* 0x36 */
     cObj *m_pObj;          /* 0x38 */
     cParts *m_pParts;      /* 0x3C */
-    f32 m_Pos[4];          /* 0x40 */
+    sceVu0FVECTOR m_Pos;   /* 0x40 */
 };
 
 #endif

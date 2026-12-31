@@ -103,18 +103,25 @@ static int *SeIdTbl[SE_ID_ROW_MAX] = {
 
 /* the list of the files on the disc */
 enum {
-    FCACHE_FILE_MAX = 32,
-    FCACHE_SIZE = 0x668
+    FCACHE_DIR_MAX = 40,
+    FCACHE_FILE_MAX = 32, /* in one directory */
+    FCACHE_SIZE = FCACHE_DIR_MAX * (FCACHE_FILE_MAX + 9)
 };
-static u8 SndFcache[FCACHE_SIZE] __attribute__((aligned(64)));
+static u8 SndFcache[FCACHE_SIZE] __attribute__((aligned(128)));
 
-/* what the start of the ADX library takes. GUESS: the names of the members */
+/* what the start of the ADX library takes. GUESS: the names of the members, after the functions of the library that get them */
 struct ADX_HOST_PRM {
-    const char *m_pRoot;  /* 0x0 */
-    int m_Unknown4[3];    /* 0x4 */
+    const char *m_pRootDir; /* 0x0 */
+    int m_OpenMode;         /* 0x4 */
+    int m_Is64Bit;          /* 0x8 */
+    int m_IsLock;           /* 0xC */
 };
 struct ADX_DVD_PRM {
-    int m_Unknown0[5];    /* 0x0 */
+    const char *m_pRootDir; /* 0x0 */
+    int m_IsSync;           /* 0x4: 1: a read waits for the drive */
+    int m_TryCount;         /* 0x8: these three are the mode of sceCdRead */
+    int m_SpindleCtrl;      /* 0xC */
+    int m_DataPattern;      /* 0x10 */
 };
 struct ADX_FCACHE_PRM {
     const char *m_pName;  /* 0x0 */
@@ -124,7 +131,10 @@ struct ADX_FCACHE_PRM {
 };
 /* the priorities of its threads */
 struct ADX_THRD_PRM {
-    int m_Prio[6];        /* 0x0 */
+    int m_Lock;           /* 0x00: of the one that has the lock */
+    int m_Thread[3];      /* 0x04 */
+    int m_Main;           /* 0x10: of the one that calls */
+    int m_Idle;           /* 0x14 */
 };
 
 /* GUESS: the names of _SetupHostFs, ADXPS2_SetupVoice and both _Init, by their use */
@@ -132,7 +142,7 @@ extern "C" {
 void ADXPS2_SetOutputDebugLevel(int level);
 void ADXPS2_SetupHostFs(ADX_HOST_PRM *pPrm);
 void ADXPS2_SetupDvdFs(ADX_DVD_PRM *pPrm);
-void ADXPS2_LoadFcacheDvd(ADX_FCACHE_PRM *pPrm);
+int ADXPS2_LoadFcacheDvd(ADX_FCACHE_PRM *pPrm);
 void ADXM_SetupThrd(ADX_THRD_PRM *pPrm);
 void ADXPS2_SetupVoice(int a, int b);
 void ADXT_Init();
@@ -262,7 +272,48 @@ void cSnd::InitData() {
     }
 }
 
-INCLUDE_ASM(InitAdx__4cSnd);
+void cSnd::InitAdx() {
+    ADXPS2_SetOutputDebugLevel(2);
+    printf("Setup HOST file system.\n");
+    ADX_HOST_PRM host;
+    memset(&host, 0, sizeof(host));
+    host.m_pRootDir = "d:/GodHand/data";
+    host.m_OpenMode = 0;
+    ADXPS2_SetupHostFs(&host);
+    ADX_DVD_PRM dvd;
+    memset(&dvd, 0, sizeof(dvd));
+    dvd.m_pRootDir = 0;
+    dvd.m_IsSync = 0;
+    dvd.m_TryCount = 0;
+    dvd.m_SpindleCtrl = 0;
+    dvd.m_DataPattern = 0;
+    ADXPS2_SetupDvdFs(&dvd);
+    ADX_FCACHE_PRM fcache;
+    memset(&fcache, 0, sizeof(fcache));
+    fcache.m_pName = "0flistdv.dir";
+    fcache.m_FileMax = FCACHE_FILE_MAX;
+    fcache.m_WorkSize = FCACHE_SIZE;
+    fcache.m_pWork = SndFcache;
+    ADXPS2_LoadFcacheDvd(&fcache);
+    ADX_THRD_PRM thrd;
+    memset(&thrd, 0, sizeof(thrd));
+    thrd.m_Lock = 1;
+    thrd.m_Thread[0] = 8;
+    thrd.m_Thread[1] = 0x10;
+    thrd.m_Thread[2] = 0x12;
+    thrd.m_Main = 0x18;
+    thrd.m_Idle = 0x60;
+    ADXM_SetupThrd(&thrd);
+    ADXPS2_SetupVoice(10, 0);
+    ADXT_Init();
+    AIXP_Init();
+    func_00329260(1);
+    ADXT_SetKeyString("karaage");
+    func_00329278(1);
+    if (SdeSystemOutModeGet() == 0) {
+        ADXT_SetOutputMono(1);
+    }
+}
 
 void cSnd::SetEfx(int no) {
     if (m_EfxNo == no) {
