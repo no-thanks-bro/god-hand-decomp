@@ -1,5 +1,4 @@
 #include "tim2.h"
-#include "include_asm.h"
 #include "eekernel.h"
 #include "libdma.h"
 #include "libgraph.h"
@@ -317,7 +316,125 @@ int Tim2GetLog2(int n) {
     return i;
 }
 
-INCLUDE_ASM(TexPackLoad__FiP8TEX_PACKUiii);
+/* what a transfer begins with behind its giftag: the register BITBLTBUF */
+union TRANS_REG {
+    struct {
+        u32 src;
+        u32 dbp; /* the place, and the width and kind of pixels above it */
+    } word;
+    struct {
+        u16 sbp;
+        u16 sbw;
+        u16 dbp;
+        u16 dbw;
+    } half;
+};
+
+/* mode 1, 2: the palette is loaded when it is not in the buffer 0, 1 already */
+static inline void setClutLoad(sceGsTex0 &tex0, int mode) {
+    switch (mode) {
+    case 1:
+        tex0.CLD = 4;
+        break;
+    case 2:
+        tex0.CLD = 5;
+        break;
+    }
+}
+
+void TexPackLoad(int no, TEX_PACK *pPack, u32 tbp, int clutNo, int option) {
+    TEX_WORK *pFirst = &TexWork[no + pPack->tex[0].no];
+    TEX_PACK::TRANS *pImage = (TEX_PACK::TRANS *)((u8 *)pPack + pPack->ofsImage);
+    TEX_PACK::TRANS *pClut = (TEX_PACK::TRANS *)((u8 *)pPack + pPack->ofsClut);
+    u32 num = pPack->num & ~TEX_PACK::READY;
+    TEX_PACK::TEX *pTex = pPack->tex;
+    u32 i;
+    for (i = 0; i < num; i++) {
+        TEX_WORK *p = &TexWork[no + pTex->no];
+        p->used = 1;
+        p->type = TEX_WORK::TYPE_PACK;
+        sceGsTex0 tex0;
+        tex0 = pTex->tex0;
+        if (pTex->clutNum != 0) {
+            switch (tex0.PSM) {
+            case SCE_GS_PSMT8:
+                p->clutNum = pTex->clutNum;
+                break;
+            case SCE_GS_PSMT4:
+                p->clutNum = pTex->clutNum;
+                break;
+            default:
+                p->clutNum = 0;
+                break;
+            }
+        }
+        p->size = pPack->w * pPack->h / 64;
+        p->w = 1 << tex0.TW;
+        p->h = 1 << tex0.TH;
+        tex0.TBP0 += tbp;
+        p->clutNo = tex0.CBP + clutNo;
+        p->num = num;
+        p->pImage = pImage;
+        p->pClut = pClut;
+        p->pPack = pPack;
+        tex0.CBP = GetClutAddr(clutNo + tex0.CBP);
+        setClutLoad(tex0, option == 1);
+        tex0.TCC = 1;
+        p->tex0 = tex0;
+        p->tex1 = pTex->tex1;
+        pTex++;
+    }
+    if (!(pPack->num & TEX_PACK::READY)) {
+        TRANS_REG *pReg;
+        u8 *pBase;
+        pFirst->image.next.tag = DMA_ADDR(pImage) | DMA_TAG_NEXT;
+        pFirst->image.next.vif[0] = 0;
+        pFirst->image.next.vif[1] = 0;
+        pBase = (u8 *)pImage;
+        for (i = 0; i < pPack->imageNum; i++) {
+            pImage->addr += (u32)pBase;
+            pImage->vif[0] = VIF1_FLUSH;
+            pImage->vif[1] = pImage->qwc | VIF1_DIRECT;
+            pReg = (TRANS_REG *)(pImage->addr + 0x10);
+            pReg->word.dbp += tbp;
+            pImage++;
+        }
+        ((DMA_TAG *)pImage)->tag = DMA_ADDR(&pFirst->image.tag) | DMA_TAG_NEXT;
+        ((DMA_TAG *)pImage)->vif[0] = 0;
+        ((DMA_TAG *)pImage)->vif[1] = 0;
+        pFirst->image.tag.tag = DMA_TAG_END | 2;
+        pFirst->image.tag.vif[0] = 0;
+        pFirst->image.tag.vif[1] = VIF1_DIRECT | 2;
+        pFirst->image.giftag[0] = GIF_TAG(1, 1, 0, 1);
+        pFirst->image.giftag[1] = GIF_AD;
+        pFirst->image.data = 0xFF;
+        pFirst->image.addr = SCE_GS_TEXFLUSH;
+        pBase = (u8 *)pClut;
+        pFirst->clut.next.tag = DMA_ADDR(pClut) | DMA_TAG_NEXT;
+        pFirst->clut.next.vif[0] = 0;
+        pFirst->clut.next.vif[1] = 0;
+        for (i = 0; i < pPack->clutNum; i++) {
+            pClut->addr += (u32)pBase;
+            pClut->vif[0] = VIF1_FLUSH;
+            pClut->vif[1] = pClut->qwc | VIF1_DIRECT;
+            pReg = (TRANS_REG *)(pClut->addr + 0x10);
+            pReg->half.dbp = GetClutAddr(clutNo + pReg->half.dbp);
+            pClut++;
+        }
+        ((DMA_TAG *)pClut)->tag = DMA_ADDR(&pFirst->clut.tag) | DMA_TAG_NEXT;
+        ((DMA_TAG *)pClut)->vif[0] = 0;
+        ((DMA_TAG *)pClut)->vif[1] = 0;
+        pFirst->clut.tag.tag = DMA_TAG_END | 2;
+        pFirst->clut.tag.vif[0] = 0;
+        pFirst->clut.tag.vif[1] = VIF1_DIRECT | 2;
+        pFirst->clut.giftag[0] = GIF_TAG(1, 1, 0, 1);
+        pFirst->clut.giftag[1] = GIF_AD;
+        pFirst->clut.data = 0xFF;
+        pFirst->clut.addr = SCE_GS_TEXFLUSH;
+        pPack->num |= TEX_PACK::READY;
+    }
+    FlushCache(0);
+}
 
 void TexPackSend(int no) {
     TEX_WORK *p = &TexWork[no];
