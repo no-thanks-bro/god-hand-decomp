@@ -220,10 +220,10 @@ void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
         if (cloth->m_ppParts) {
             pParts = cloth->m_ppParts[*parts];
         } else {
-            pParts = obj->getParts(*parts);
-            p = &pen[*parts];
+            cParts *pOwn = obj->getParts(*parts);
+            pParts = pOwn;
         }
-        p = &pen[*parts]; /* FAKE: the same once more behind the if */
+        p = &pen[*parts];
         p->m_IsHit = 0;
     }
     if (!(cloth->m_Flag & CLOTH_INFO::NO_FOLLOW)) {
@@ -240,10 +240,10 @@ void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
             if (cloth->m_ppParts) {
                 pParts = cloth->m_ppParts[*parts];
             } else {
-                pParts = obj->getParts(*parts);
-                p = &pen[*parts];
+                cParts *pOwn = obj->getParts(*parts);
+                pParts = pOwn;
             }
-            p = &pen[*parts]; /* FAKE: the same once more behind the if */
+            p = &pen[*parts];
             vu0AddVectorXYZ(p->m_Pos.v, dir.v); /* FAKE: += gives another place for the address of dir */
             p->m_PosOld = p->m_Pos;
             if (cloth->m_pGravity) {
@@ -317,9 +317,8 @@ void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
             } else {
                 cParts *pOwn = obj->getParts(*parts);
                 pParts = pOwn;
-                p = &pen[*parts];
             }
-            p = &pen[*parts]; /* FAKE: the same once more behind the if */
+            p = &pen[*parts];
             if (p->m_Fix & PEN_INFO::FIX) {
                 continue;
             }
@@ -370,9 +369,8 @@ void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                 } else {
                     cParts *pOwn = obj->getParts(*parts);
                     pParts = pOwn;
-                    p = &pen[*parts];
                 }
-                p = &pen[*parts]; /* FAKE: the same once more behind the if */
+                p = &pen[*parts];
                 if (!(cloth->m_Flag & CLOTH_INFO::NO_LINK)) {
                     if (cloth->m_pLink[2] && (no = cloth->m_pLink[2][i]) < 0xFF) {
                         if (cloth->m_ppParts) {
@@ -610,9 +608,7 @@ CLOTH_HIT_LIST *ClothMakeHitList(cObj *obj, CLOTH_COLLISION *collision, u32 num)
         cParts *pPartsB = obj->getParts(noB);
         posA = pPartsA->m_Mtx * collision->m_OfsA;
         posB = pPartsB->m_Mtx * collision->m_OfsB;
-        if (posA.x == posB.x && posA.y == posB.y && posA.z == posB.z) {
-            /* FAKE: the game compares the two places and does not use the result; what stood here is not known */
-        }
+        bool isPoint = posA.x == posB.x && posA.y == posB.y && posA.z == posB.z; /* not used. GUESS: the name */
         switch (collision->m_Type) {
         default:
         case CLOTH_COLLISION::BALL:
@@ -964,8 +960,8 @@ void ClothReset(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
         if (cloth->m_ppParts) {
             pParts = cloth->m_ppParts[*parts];
         } else {
-            pParts = obj->getParts(*parts);
-            p = &pen[*parts]; /* FAKE: the same once more behind the if */
+            cParts *pOwn = obj->getParts(*parts);
+            pParts = pOwn;
         }
         p = &pen[*parts];
         p->m_Pos = pParts->m_Mtx * p->m_Ofs;

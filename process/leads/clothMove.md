@@ -17,4 +17,7 @@ The movement of hair and cloth that `emCloth.h` declares; `pl01`, the small enem
   `while (num--)` with `hit++` first for the lists; an empty `if` that compares the two places leaves one `c.eq.s`.
 - What decided the others: variables declared once at the top (`i`, `no`, `p`, `ang`) for all loops and arms; sums written `x = a; x += b; x += c;` (`ClothHitLink`); a test of a member that was just set to 0
   (`push.y == 0.0f`) leaves no code but ends the block for `cse`; `setPos(m * v)` in place of `=`; `.v` / `.m` as arguments keep an address of a local out of the loop.
-- `ClothReset`: without the doubled `p = &pen[*parts];` it falls from a match to 64 to 72% (four forms tried): it stays FAKE.
+- The doubled `p = &pen[*parts];` was never there: `cParts *pOwn = obj->getParts(*parts); pParts = pOwn;` in the arm (or a small function around `getParts`) and one `p = ..` behind the `if` match in all six places.
+  Cause: the copy gives the end of `getParts` a block of its own; `gcse` puts the second load of `*parts` there once, else once into each of its two ends, with one more move in the other arm.
+- The one `c.eq.s` in `ClothMakeHitList` is a comparison whose result is not used (`bool isPoint = ..;`).
+- The last FAKE (`vu0AddVectorXYZ` in place of `+=`) goes with `cVec_add.md`.
