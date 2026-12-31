@@ -1058,14 +1058,11 @@ cSndTransferList SndTransferList;
 cSndTransferList::cSndTransferList() : m_pNow(0), m_LastId(1) {
 }
 
-void cSndTransferList::Move() {
-    if (!m_pNow) {
-        return;
-    }
-next: /* FAKE: a jump back out of the inner loop; with break or a loop around it the test of the counter is done twice */
+/* works on m_pNow; when that is done, on the next one that waits. 1: something is still on its way */
+inline int cSndTransferList::moveNow() {
     m_pNow->move();
     if (m_pNow->isUse()) {
-        return;
+        return 1;
     }
     for (int i = 1; i < TRANSFER_MAX; i++) {
         m_pNow++;
@@ -1073,10 +1070,18 @@ next: /* FAKE: a jump back out of the inner loop; with break or a loop around it
             m_pNow = m_Transfer;
         }
         if (m_pNow->isUse() == 1) {
-            goto next;
+            return moveNow();
         }
     }
     m_pNow = 0;
+    return 0;
+}
+
+void cSndTransferList::Move() {
+    if (!m_pNow) {
+        return;
+    }
+    moveNow();
 }
 
 int cSndTransferList::IsEnd(int id) {

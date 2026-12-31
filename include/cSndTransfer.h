@@ -69,6 +69,7 @@ public:
 
     cSndTransferList();
     void Move();
+    int moveNow(); /* GUESS: the name */
     int IsEnd(int id); /* id: what the functions below returned */
     /* all return the number of the order, 0: no room */
     int Send(int mode, u8 *pSrc, u32 dst, u32 size);
