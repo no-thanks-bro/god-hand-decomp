@@ -13,9 +13,9 @@
    c) getHitPos: the last branch of the loop has `lw $v1, 0x1B4($sp)` (the result) behind it, ours the first instruction of the loop. Tried: two breaks, return in place of break, while with a condition, for(;;) with the step in its head.
    d) the alpha 128 of the word: the game has 0x80 in an int register, set in front of `lw 0x2C($a0)`; a plain 128 gives -0x80. Something that the compiler folds late: min(128.0f, 255.0f) (here now, not a natural form) gives the right number, only behind the branch, where the
       game has `move $v1, $v0` (m_HitTimer). Next: a function that takes the alpha as a number from 0 to 1 and limits it.
-   EnemyShipTask 98.5% (331 instructions, as the game). Left, all in the constructors:
-   a) EnemyShip::ShipSize is loaded before the first stores of m_Pos, in the game behind m_Pos.x. Every order of the stores of numbers was tried (no change, or worse); m_Scale through a reference 95.2;
-   b) the last store, m_State = STATE_START_WAIT, is `0x20($sp)` in the game, `0x20($s2)` here; written in the task behind the constructor it is 0x20($s2) too.
+   EnemyShipTask 99.4% (331 instructions, as the game; setScale takes its number by reference: only so ShipSize is loaded behind m_Pos.x). Left, two stores:
+   a) m_Height = 0 in the constructor of Ship: `sw 0x60` stands in front of `sb 0x79`, in the game behind `sb 0x7B`. Six orders of the last five stores tried, all worse. With `f32 &height = m_Height; height = 0.0f;` in front of m_IsTarget = 0 every order is right and only that store is `0x80($sp)`, the game `0x60($v0)`;
+   b) the last store, m_State = STATE_START_WAIT, is `0x20($sp)` in the game and stands behind the store into m_pShip, ours `0x20($s2)`. Tried: a setter, a reference, in the task through ship, p and room->m_pShip.
    BossControlTask (97.40%, 4 places): only the registers $s5 and $s6 of the addresses of g_CollScr and "High_WAL" are exchanged. The compiler sorts them by the number of the string: with 38 or 39 literals in front of
    "High_WAL" in the file it matches, the older draft had 19. So the text is right, and literals are missing in front of the constructor. Compile it again after game(); do not change its text.
    Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed, and C++ around fpuFraction gives 95.3 and 97.0 at best (process/leads/asm_conv_review.md, second review): nothing left to try there.
@@ -344,6 +344,7 @@ public:
     enum { PARTS_NUM = 8 };
 
     struct Ship {
+        void setScale(const f32 &scale) { m_Scale = scale; }
         Ship() {
             m_Center.set(4.33f, 0.0f, 200.5f);
             m_Start = V0001;
@@ -351,7 +352,7 @@ public:
             m_Pos = V0001;
             m_Pos.x = -17.0f;
             m_Alpha = 1.0f;
-            m_Scale = ShipSize;
+            setScale(ShipSize);
             m_IsEnd = 0;
             m_Speed = 0.0f;
             m_IsSunk = 0;
