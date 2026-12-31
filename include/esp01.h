@@ -17,7 +17,6 @@ public:
 
     f32 m_CornerRate[4]; /* 0x2B0 the colour of each corner */
     int m_IsCornerAlpha; /* 0x2C0 1: the same for the alpha */
-    u8 field_0x2c4[0xC]; /* 0x2C4 */
     /* size 0x2D0 */
 };
 

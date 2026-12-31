@@ -19,7 +19,6 @@ public:
     inline cVec getHalfWay();
 
     int m_PartsNo; /* 0x2B0 the second part; the first is EST_DATA::m_PartsNo */
-    u8 field_0x2b4[0xC]; /* 0x2B4 */
     /* size 0x2C0 */
 };
 

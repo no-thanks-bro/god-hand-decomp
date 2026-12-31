@@ -18,7 +18,6 @@ public:
     s16 m_TimeX;   /* 0x2B2 */
     u8 field_0x2b4[0x4]; /* 0x2B4 */
     f32 m_Range;   /* 0x2B8 0: everywhere */
-    u8 field_0x2bc[0x4]; /* 0x2BC */
     /* size 0x2C0 */
 };
 

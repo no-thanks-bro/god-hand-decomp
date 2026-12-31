@@ -19,8 +19,8 @@ esp03::esp03() {
     m_pBallShape = 0;
     m_pArmPacket[0] = 0;
     m_pArmPacket[1] = 0;
-    field_0x338 = 0;
-    field_0x33c = 0;
+    m_pSpareBuffer[0] = 0;
+    m_pSpareBuffer[1] = 0;
 }
 
 esp03::~esp03() {
@@ -30,11 +30,11 @@ esp03::~esp03() {
     if (m_pArmPacket[1]) {
         cHeap::owner(m_pArmPacket[1])->free(m_pArmPacket[1]);
     }
-    if (field_0x338) {
-        cHeap::owner(field_0x338)->free(field_0x338);
+    if (m_pSpareBuffer[0]) {
+        cHeap::owner(m_pSpareBuffer[0])->free(m_pSpareBuffer[0]);
     }
-    if (field_0x33c) {
-        cHeap::owner(field_0x33c)->free(field_0x33c);
+    if (m_pSpareBuffer[1]) {
+        cHeap::owner(m_pSpareBuffer[1])->free(m_pSpareBuffer[1]);
     }
     if (m_pBallShape) {
         cHeap::owner(m_pBallShape)->free(m_pBallShape);

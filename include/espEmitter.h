@@ -119,7 +119,6 @@ public:
     s16 m_DataType;       /* 0x18C eEffDataType */
     u16 m_EffId;          /* 0x18E eEffId */
     u8 m_Id;              /* 0x190 EST_DATA::m_EmitterId */
-    u8 field_0x191[0xF];  /* 0x191 */
     tagEFF_PARAM m_Param; /* 0x1A0 handed to each effect it makes */
     u32 m_RandSeed;       /* 0x220 */
     u16 m_EndFrame;       /* 0x224 0: no end */
@@ -177,7 +176,6 @@ public:
     f32 m_RadiusKeep;    /* 0x24C */
     f32 m_Scale;         /* 0x250 of the effects it makes now */
     u8 m_Axis;           /* 0x254 eAxis */
-    u8 field_0x255[0xB]; /* 0x255 */
     /* size 0x260 */
 };
 

@@ -51,11 +51,10 @@ public:
     u32 m_HitType;       /* 0x2C8 eHitType */
     u32 m_State;         /* 0x2CC eState */
     f32 m_GroundY;       /* 0x2D0 */
-    u8 field_0x2d4;      /* 0x2D4 ? with another value than 0 it is not made */
+    u8 m_IsOff;          /* 0x2D4 GUESS: the name; with another value than 0 it is not made */
     u8 m_LieFrame;       /* 0x2D5 frames in which it vanishes, 0: 30 */
     u8 m_GroundGroup;    /* 0x2D6 tagEFF_PARAM::m_Group of the effect on the ground */
     u8 m_WallGroup;      /* 0x2D7 */
-    u8 field_0x2d8[0x8]; /* 0x2D8 */
     /* size 0x2E0 */
 };
 

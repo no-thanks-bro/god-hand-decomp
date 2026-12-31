@@ -14,7 +14,6 @@ public:
 
     cVec m_StartPos;    /* 0x2B0 */
     f32 m_Rate;         /* 0x2C0 1: it stays at the same distance from the camera */
-    u8 field_0x2c4[0xC]; /* 0x2C4 */
     /* size 0x2D0 */
 };
 

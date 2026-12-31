@@ -30,15 +30,14 @@ public:
     u8 m_IsPicture;        /* 0x2CB */
     u8 m_TurnSpeed;        /* 0x2CC degrees in a frame */
     u8 m_IsMoving;         /* 0x2CD it moves with the effect */
-    u8 field_0x2ce;        /* 0x2CE field_0x2cf is 0 or more */
-    s8 field_0x2cf;        /* 0x2CF ? */
+    u8 m_IsAnim;           /* 0x2CE the light has a movement of its own, m_AnimType */
+    s8 m_AnimType;         /* 0x2CF -1: none. GUESS: the name, only the sign is read */
     f32 field_0x2d0;       /* 0x2D0 LIGHT_DATA_TBL::field_0x5e */
     f32 field_0x2d4;       /* 0x2D4 LIGHT_DATA_TBL::field_0x5c */
     f32 field_0x2d8;       /* 0x2D8 LIGHT_DATA_TBL::field_0x61 */
     f32 field_0x2dc;       /* 0x2DC LIGHT_DATA_TBL::field_0x62 */
-    u32 field_0x2e0;       /* 0x2E0 LIGHT_DATA_TBL::field_0x4c */
+    u32 m_LightAreaNo;     /* 0x2E0 LIGHT_DATA_TBL::field_0x4c[0]: only objects with this cModel::m_LightAreaNo, if the next one is 0 */
     u32 field_0x2e4;       /* 0x2E4 */
-    u8 field_0x2e8[0x8];   /* 0x2E8 */
     cVec m_Offset;         /* 0x2F0 from the part, before it is turned */
     cVec m_Turn;           /* 0x300 */
     cMatrix m_TurnMtx;     /* 0x310 */

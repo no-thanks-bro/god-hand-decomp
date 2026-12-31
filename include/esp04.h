@@ -47,7 +47,6 @@ public:
 
     cObjTestSet *m_pModel; /* 0x2B0 */
     int m_ModelNo;       /* 0x2B4 for cEspModel::getModel */
-    u8 field_0x2b8[0x8]; /* 0x2B8 */
     cVec m_Bounce;       /* 0x2C0 x: what is left of the speed along the ground, y: upwards */
     s8 m_GroundEffType;  /* 0x2D0 eEffDataType of the effect on the ground, -1: m_GroundGroup counts */
     u8 m_GroundEffNo;    /* 0x2D1 */
@@ -57,7 +56,7 @@ public:
     u32 m_HitType;       /* 0x2D8 eHitType */
     u32 m_State;         /* 0x2DC eState */
     f32 m_GroundY;       /* 0x2E0 */
-    u8 field_0x2e4;      /* 0x2E4 ? with another value than 0 it is not made */
+    u8 m_IsOff;          /* 0x2E4 GUESS: the name; with another value than 0 it is not made */
     u8 m_LieFrame;       /* 0x2E5 frames in which it vanishes, 0: 30 */
     u8 m_GroundGroup;    /* 0x2E6 tagEFF_PARAM::m_Group of the effect on the ground */
     u8 m_WallGroup;      /* 0x2E7 */

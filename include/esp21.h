@@ -28,13 +28,10 @@ public:
     int m_Type;          /* 0x2B0 eType */
     int m_Axis;          /* 0x2B4 eAxis, the one of the circle */
     u32 m_Num;           /* 0x2B8 how often it is drawn */
-    u8 field_0x2bc[0x4]; /* 0x2BC */
     cVec m_StartPos;     /* 0x2C0 the center of the circle */
     bool m_IsRandom;     /* 0x2D0 random angles, not the same steps */
-    u8 field_0x2d1[0x3]; /* 0x2D1 */
     u32 m_Seed;          /* 0x2D4 the same places in each frame */
     f32 m_Range;         /* 0x2D8 how far the single ones are above and below the circle */
-    u8 field_0x2dc[0x4]; /* 0x2DC */
     cVec m_HalfLine;     /* 0x2E0 from the middle of the line to its end */
     /* size 0x2F0 */
 };

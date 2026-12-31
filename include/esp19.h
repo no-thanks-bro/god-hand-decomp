@@ -16,7 +16,6 @@ public:
 
     int m_EffType;       /* 0x2B0 the effect that it makes, eEffDataType */
     int m_EffNo;         /* 0x2B4 */
-    u8 field_0x2b8[0x8]; /* 0x2B8 */
     /* size 0x2C0 or more */
 };
 

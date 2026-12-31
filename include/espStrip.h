@@ -120,7 +120,6 @@ public:
     f32 m_ScrollSpeed;              /* 0x2DC */
     int m_StripFlag;                /* 0x2E0 eStripFlag */
     int m_DivNum;                   /* 0x2E4 places from one point to the next, 1: straight lines */
-    u8 field_0x2e8[0x8];            /* 0x2E8 */
     /* size 0x2F0 or more */
 };
 

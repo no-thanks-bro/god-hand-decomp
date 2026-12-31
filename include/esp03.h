@@ -45,11 +45,9 @@ public:
     u32 m_BallNum;           /* 0x320 */
     cVec *m_pBallShape;      /* 0x324 the points of the balls around 0, 0, 0 */
     bool field_0x328;        /* 0x328 ? */
-    u8 field_0x329[0x3];     /* 0x329 */
     int m_ArmNo;             /* 0x32C 1: the parts 13, 14, 16, else 7, 8, 10 */
     ESP_STRIP_PACKET *m_pArmPacket[2]; /* 0x330 one for each frame buffer */
-    void *field_0x338;       /* 0x338 ? */
-    void *field_0x33c;       /* 0x33C ? */
+    void *m_pSpareBuffer[2]; /* 0x338 given back at the end, but nothing makes them. GUESS: the name */
     /* size 0x340 or more */
 };
 

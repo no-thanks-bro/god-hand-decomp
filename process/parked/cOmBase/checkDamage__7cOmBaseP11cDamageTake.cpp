@@ -12,7 +12,14 @@
    Next: a second use of the address of m_HeatMode (or of another constant) in a block in front, which the compiler has removed.
    31 December 2026, 489 more texts, not every combination (forms of the three tests, of the doubling and of the limit; labels by goto, do { } while (0), while, switch; helpers with several returns): 93.4% at best, always the same two places.
    Reading of the two places (not proved): both want one label more at `lw $s0, 0x4C($s2)` or between the load of m_HeatMode and `sll`. A label there keeps $v0 "in use" for the delay slot (beql) and ends the block,
-   so that the doubled damage may follow in $v0. It has to survive until the delay slots are filled; none of the forms above keeps one. Next: tools/lreg.py on that block. */
+   so that the doubled damage may follow in $v0. It has to survive until the delay slots are filled; none of the forms above keeps one. Next: tools/lreg.py on that block.
+   31 December 2026, written anew from the game's code: the same text, the same two places; about 260 more forms (sisters' style, 160 of them with the tests in an inline function: a to j x bool/int x sense x == 1).
+   The `beql` is EXPLAINED now (dumps of the pass that fills the delay slots, `-da`: dbr, sched2): the pass takes $v0 for in use behind a branch unless the branch carries the note "$v0 dies here" and a label
+   follows (ours: the new label behind `lw $s0, 0x4C`). In the game that note is missing on the test of m_DamageFlag bit 0. So the value of that test was used once more behind the branch (a second question about it),
+   and this use was taken away late, after the lives were counted, by the combine pass. Proof: `bool b = bitTest(m_DamageFlag, 0); if (!b) return 0; if (b != true) return 0;` gives the `beql` (and one `bnez` too many).
+   The same cause fits the other place: a second question about m_HeatMode between its load and `sll` ends the block there, then the doubled damage may use $v0 again.
+   Excluded as second question: >0, <0, == 2, switch with 0 / 1 / default (stay in the code or are answered too early), a dead store behind it (removed too early, or its branch stays).
+   Next: a second question that only the combine pass can answer (it knows that `x & 1` has one bit, cse does not), in a form that a person would write. */
 #include "cOmBase.h"
 #include "cDamageUnit.h"
 #include "cHeatSys.h"

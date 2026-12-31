@@ -13,14 +13,14 @@ static inline f32 dot(cVec a, cVec b) { return a.x * b.x + a.y * b.y + a.z * b.z
 int esp02::setup(tagEFF_PARAM *pParam) {
     m_Type = m_pEst->m_ParamI[0];
     m_HitType = m_pEst->m_ParamI[1];
-    field_0x2d4 = m_pEst->m_ParamI[2];
+    m_IsOff = m_pEst->m_ParamI[2];
     if (m_Type >= TYPE_NUM) {
         return 0;
     }
     if (m_HitType >= HIT_TYPE_NUM) {
         return 0;
     }
-    if (field_0x2d4) {
+    if (m_IsOff) {
         return 0;
     }
     m_Bounce.set(m_pEst->m_ParamF[0], m_pEst->m_ParamF[1], 0.0f, 1.0f);

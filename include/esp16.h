@@ -27,7 +27,6 @@ public:
     u8 m_IsOnGround;  /* 0x2BF */
     u8 m_IsKeepScale; /* 0x2C0 its own scale is not handed on */
     f32 m_ParamScale; /* 0x2C4 tagEFF_PARAM::field_0x40 */
-    u8 field_0x2c8[0x8]; /* 0x2C8 */
     /* size 0x2D0 */
 };
 

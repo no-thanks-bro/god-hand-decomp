@@ -14,8 +14,8 @@ esp37::esp37() {
     m_pShape = 0;
     m_pTubePacket[0] = 0;
     m_pTubePacket[1] = 0;
-    field_0x36c = 0;
-    field_0x370 = 0;
+    m_pSpareBuffer[0] = 0;
+    m_pSpareBuffer[1] = 0;
 }
 
 esp37::~esp37() {
@@ -25,11 +25,11 @@ esp37::~esp37() {
     if (m_pTubePacket[1]) {
         cHeap::owner(m_pTubePacket[1])->free(m_pTubePacket[1]);
     }
-    if (field_0x36c) {
-        cHeap::owner(field_0x36c)->free(field_0x36c);
+    if (m_pSpareBuffer[0]) {
+        cHeap::owner(m_pSpareBuffer[0])->free(m_pSpareBuffer[0]);
     }
-    if (field_0x370) {
-        cHeap::owner(field_0x370)->free(field_0x370);
+    if (m_pSpareBuffer[1]) {
+        cHeap::owner(m_pSpareBuffer[1])->free(m_pSpareBuffer[1]);
     }
     if (m_pShape) {
         cHeap::owner(m_pShape)->free(m_pShape);

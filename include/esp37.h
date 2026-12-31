@@ -40,8 +40,7 @@ public:
     cVec m_Target;           /* 0x350 */
     cVec *m_pShape;          /* 0x360 the points of the rings before they are turned */
     ESP_STRIP_PACKET *m_pTubePacket[2]; /* 0x364 one for each frame buffer */
-    void *field_0x36c;       /* 0x36C ? */
-    void *field_0x370;       /* 0x370 ? */
+    void *m_pSpareBuffer[2]; /* 0x36C given back at the end, but nothing makes them. GUESS: the name */
     /* size 0x380 or more */
 };
 

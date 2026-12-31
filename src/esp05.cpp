@@ -13,7 +13,7 @@ int esp05::setup(tagEFF_PARAM *pParam) {
 
     m_LightType = m_pEst->m_ParamI[0];
     m_DelCode = m_pEst->m_ParamI[1];
-    field_0x2e0 = m_pEst->m_ParamI[2];
+    m_LightAreaNo = m_pEst->m_ParamI[2];
     field_0x2e4 = m_pEst->m_ParamI[3];
     field_0x2b8 = m_pEst->m_ParamF[0];
     field_0x2d0 = m_pEst->m_ParamF[1];
@@ -28,7 +28,7 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     m_IsOffset = m_pEst->m_ParamB[5];
     m_IsTurning = m_pEst->m_ParamB[6];
     m_IsMoving = m_pEst->m_ParamB[7];
-    field_0x2cf = m_pEst->m_ParamB[8] - 1;
+    m_AnimType = m_pEst->m_ParamB[8] - 1;
     m_TurnSpeed = m_pEst->m_ParamB[10];
     m_IsPicture = m_pEst->m_ParamB[11];
     if (!m_IsFlag80000000 && !m_IsFlag40000000 && !m_IsFlag20000000 && !m_IsFlag10000000 && !m_IsTurning && !m_IsMoving) {
@@ -38,10 +38,10 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     if (m_pEst->m_ParamB[9]) {
         m_DelCode = World_light_work.getFreeDelCode();
     }
-    if (field_0x2cf >= 0) {
-        field_0x2ce = 1;
+    if (m_AnimType >= 0) {
+        m_IsAnim = 1;
     } else {
-        field_0x2ce = 0;
+        m_IsAnim = 0;
     }
     if (m_DelCode == 0) {
         printEffErr(this, "esp05: DelCode is invalid.");
@@ -88,7 +88,7 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     if (m_IsOffset) {
         light.m_Pos = cVec(m_pEst->m_Trans[0], m_pEst->m_Trans[1], m_pEst->m_Trans[2]);
     }
-    light.field_0x4c[0] = field_0x2e0;
+    light.field_0x4c[0] = m_LightAreaNo;
     light.field_0x4c[1] = field_0x2e4;
     light.field_0x5e = (s16)(field_0x2d0 * 100.0f);
     light.field_0x5c = F32toF16(field_0x2d4);
@@ -133,7 +133,7 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     } else {
         light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_CAMERA;
     }
-    if (field_0x2ce) {
+    if (m_IsAnim) {
         light.m_Flag |= LIGHT_DATA_TBL::FLAG_ANIM;
     } else {
         light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_ANIM;
