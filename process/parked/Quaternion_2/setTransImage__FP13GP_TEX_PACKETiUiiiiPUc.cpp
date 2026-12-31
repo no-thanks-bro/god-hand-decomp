@@ -1,3 +1,17 @@
+/* Fourth look (31 December 2026), at the callers and not at more forms. The contradiction has a cause on each side:
+   (1) setTexTim2 shows a call that does not set $2, at two places. The first variable loaded behind the call (`ld $v0, 0($s3)`) lies in $2; when the call sets $2, local-alloc gives it $3 and the constants $2 (read in the
+       .lreg dumps of both forms; probable reason: it lets a life begin one instruction early while it deals out the registers). And `daddu $a3, $v0` (tbw) stands first among the arguments; with a result it comes third (probable
+       reason, not traced: without a result the next write of $2 behind the call is one more instruction that waits for it). So setTexTim2 is not fitted to void.
+   (2) setTexTim2Fast DOES tell for setTransImageFast: with u64 or int it falls from MATCH to 82.14%, at the same places. (That it does not tell, further down, is about setTransImage, which it does not call.)
+   (3) setTransImageFast itself: MATCH as void and as a u64 or int function without a return, 96.30% with the returned constant. It has the same packet macros, and its li 0x3F is the last one, as void gives it. So the macros are right;
+       what setTransImage and setTransClut have more comes from what differs: the switch in front, the label behind the packet that `default` jumps to, and the rest of a loop over pieces (num is worked out and not used here).
+   Next steps, neither of them tried:
+   (a) for void: a condition behind the packet whose arm changes something used before (`if (..) { h -= num; pImage += size; }`, what a loop over pieces leaves). Such an arm should be dead only for flow, and the jump over nothing
+       should stay until the last jump pass, behind the second scheduling, which takes it out with the instruction that sets its condition. If that one writes $2 it is the second user of the li. The "conditions whose arms are dead"
+       below were gone before the first scheduling; use arms that change a parameter or a local that is read earlier. In the game only pPacket ($t8) and constants still lie in a register at the end, so the condition can hold little else.
+   (b) a file border at 0x15e510, with the function declared void in the file before and defined with a result: .rodata neither shows nor excludes it (0x41ee9c, filled up to 0x41eea0, needed for the jump table anyway), and .text of
+       the units is aligned to 8 only, so it shows nothing either. No evidence for it: do not split the file for this alone.
+   The notes before: */
 /* 100% by itself (31 December 2026), but only with a result that its caller refutes: `u64`, returned at the end: SCE_GS_TEXFLUSH; not set for an unknown psm. setTransClut stands in src/ in this form, marked FAKE.
    Why it cannot land: setTexTim2 matches only when this function is `void` (or f32) for it; with u64, s64 or int it falls to 82.64% (the call then sets $2; about 1,900 forms of setTexTim2 tried, none better than 0.83).
    setTexTim2Fast does not tell, and setTexTim2 does not tell for setTransClut. No sign of a file boundary between setTexTim2Fast and this function (no filling in .text).
