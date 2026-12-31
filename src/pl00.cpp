@@ -4773,7 +4773,7 @@ void pl00::R1_godHand38() {
                 if (!strcmp("cEm3f", pObj->m_pClassName)) {
                     pObj = ((cEm3f *)m_pTarget)->getParent();
                 }
-                setRno(pObj, 1, 6, 0, 0);
+                setRno(pObj, cEm00::R0_DAMAGE, cEm00::R1_DAMAGE_PULLED, 0, 0);
             }
         }
         addNullSpeed_Rotation(1.0f);
@@ -8602,7 +8602,7 @@ void pl00::R1_catched07() {
             ofs *= mtx;
             *pPartner->m_pPos = *m_pPos + ofs;
             pPartner->m_Rot.y = m_Rot.y + PI / 2.0f;
-            setRno(pPartner, 0, 82, 2, 0);
+            setRno(pPartner, cEm00::R0_ACT, cEm00::R1_CATCH07, 2, 0);
             em->GetPlMotion((EM00_PLMOT_TYPE)17, 0.0f, 0.0f);
             m_Rno3 = 1;
         } else {

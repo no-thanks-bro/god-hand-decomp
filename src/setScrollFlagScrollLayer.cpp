@@ -628,7 +628,7 @@ void SetActionCatched22(cEm00 *pEm) {
 static void actCatched22(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pEm, 0, 93, 2, 0);
+        setRno(pEm, cEm00::R0_ACT, cEm00::R1_CATCH21, 2, 0);
         ((pl00 *)pl)->setCatched(pEm, 22);
     }
 }
@@ -643,7 +643,7 @@ void SetActionCatched39(cObj *pObj) {
 static void actCatched39(cObj *pObj) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pObj, 1, 28, 0, 0);
+        setRno(pObj, cEm00::R0_DAMAGE, cEm00::R1_CATCHED28, 0, 0);
         ((pl00 *)pl)->setCatched((cEm00 *)pObj, 39);
     }
 }
@@ -966,7 +966,7 @@ void actCatched29(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 29, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED29, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 29);
     }
@@ -976,7 +976,7 @@ void actCatched30(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 30, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED30, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 30);
     }
@@ -986,7 +986,7 @@ void actCatched31(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 31, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED31, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 31);
     }
@@ -996,7 +996,7 @@ void actCatched32(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 32, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED32, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 32);
     }
@@ -1006,7 +1006,7 @@ void actCatched33(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 33, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED33, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 33);
     }
@@ -1019,7 +1019,7 @@ void actCatched34(cEm00 *pEm) {
         if (pEm->m_DeathTime > 0.0f && pEm->m_DeathTime < 10.0f) {
             pEm->m_DeathTime = 10.0f;
         }
-        setRno(pEm, 1, 34, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED34, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 34);
     }
@@ -1029,7 +1029,7 @@ void actCatched35(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 36, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED36, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 35);
     }
@@ -1039,7 +1039,7 @@ void actCatched36(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 37, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED37, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 36);
     }
@@ -1049,7 +1049,7 @@ void actCatched37(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 38, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED38, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 37);
     }
@@ -1059,7 +1059,7 @@ void actCatched38(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         pEm->m_MutekiTime = 30.0f;
-        setRno(pEm, 1, 39, 0, 0);
+        setRno(pEm, cEm00::R0_DAMAGE, cEm00::R1_CATCHED39, 0, 0);
         g_CollSolidManage.SetActive(pEm, false);
         ((pl00 *)pl)->setCatched(pEm, 38);
     }

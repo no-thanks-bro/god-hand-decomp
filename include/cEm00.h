@@ -57,6 +57,7 @@ public:
         FLAG_DEVIL = 0x200, /* GUESS: the name; setDevilFlag sets it together with FLAG2_DEVIL */
         FLAG_LOOK_PLAYER = 0x400,      /* turns its head to the player */
         FLAG_GUARD = 0x2000,           /* it blocks blows */
+        FLAG_BOMB_PROOF = 0x4000,      /* GUESS: the name; a bomb takes no energy */
         FLAG_SEE_PLAYER = 0x200000,    /* ckSeePlayer */
         FLAG_NOSE_DISP = 0x400000,     /* the other nose is drawn */
         FLAG_ARMOR = 0x800000,         /* GUESS: the name; blows do not interrupt it */
@@ -94,16 +95,235 @@ public:
         SEQ_BLOW = SEQ_BLOW1 | SEQ_BLOW2,
         SEQ_NEXT = 0x10 /* the next attack may begin */
     };
-    /* m_Rno1 while it acts (m_Rno0 0) */
-    enum {
-        ACT_PAIR_SWING = 0x3B,     /* he swings his partner around */
-        ACT_PAIR_SWUNG = 0x3C,     /* the partner */
-        ACT_R608_EVENT_END = 0x68, /* setR608EventEnd */
-        ACT_GUARD = 0x69,          /* setGuard */
-        ACT_GUARD_HIT = 0x6F,      /* it has blocked a blow */
-        ACT_SUNGLASS = 0x8D,       /* offSunglass */
-        ACT_R302_SWITCH = 0x8F,    /* setR302Switch */
-        ACT_EM65_SEPARATE = 0x9A   /* setEm65Separate */
+    enum { /* m_Rno0, by the functions with these names (GUESS, as they are); 3 is the same as R0_ACT */
+        R0_ACT = 0,
+        R0_DAMAGE = 1,
+        R0_DIE = 2,
+        R0_SCENARIO = 4
+    };
+    enum { /* m_Rno1 of R0_ACT, by the functions with these names */
+        R1_STAND = 0,
+        R1_WAIT = 1,
+        R1_WAIT_ACTION = 2,
+        R1_WAIT_TURN = 3,
+        R1_APPEAR = 4,
+        R1_WALK = 5,
+        R1_RUN = 6,
+        R1_WALK_BACK = 7,
+        R1_TURN = 8,
+        R1_WALK_SIDE = 9,
+        R1_DODGE_BACK = 10,
+        R1_DASH = 11,
+        R1_JUMP_THROW = 12,
+        R1_DASH_BLOW = 13,
+        R1_THROW_BOOMERANG = 14,
+        R1_THROW_MOHAWK = 15,
+        R1_PUT_ON_MOHAWK = 16,
+        R1_STEP_SIDE = 17,
+        R1_VANISH = 18,
+        R1_GOTO = 19,
+        R1_WAIT_AFTER_GOTO = 20,
+        R1_ATTACK = 21,
+        R1_ATTACK_COMBO = 22,
+        R1_ATTACK_FAR = 23,
+        R1_KICK_GROUND = 24,
+        R1_RUSH = 25,
+        R1_RUSH_TURN = 26,
+        R1_RUSH_CATCH = 27,
+        R1_RUSH_BOUNCE = 28,
+        R1_EAT_ITEM = 29,
+        R1_AREA_BLOW = 30,
+        R1_BLOW_AND_SHOOT = 31,
+        R1_ARMOR_BLOW = 32,
+        R1_SCREEN_BLOW = 33,
+        R1_HEAVY_BLOW = 34,
+        R1_SHOOT = 35,
+        R1_SHOOT_ROW = 36,
+        R1_AIM_SHOOT = 37,
+        R1_WAIT_RANGE = 38,
+        R1_SHOOT_BY_DISTANCE = 39,
+        R1_COUNTER = 40,
+        R1_KNOCK_DOWN_BLOW = 41,
+        R1_REPEAT_BLOW = 42,
+        R1_DOUBLE_BLOW = 43,
+        R1_FOLLOW_UP_BLOW = 44,
+        R1_SCREEN_BLOW_EM08 = 45,
+        R1_RUSH_SWELL = 46,
+        R1_JUMP_BLOW = 47,
+        R1_RUSH_TO_WALL = 48,
+        R1_THROW_OM7E = 49,
+        R1_SPIN_UNTIL_DIZZY = 50,
+        R1_LOOP_BLOW = 51,
+        R1_THROW_BOMB_PAIR = 52,
+        R1_THROW_BOMBS = 53,
+        R1_CARRY_BOMB = 54,
+        R1_NEAR_BLOW = 55,
+        R1_SHOOT_STREAM = 56,
+        R1_SHOOT_HOMING = 57,
+        R1_SHOOT_HOMING2 = 58,
+        R1_PAIR_SWING = 59,
+        R1_PAIR_SWUNG = 60,
+        R1_PAIR270_LEAD = 61,
+        R1_PAIR270_FOLLOW = 62,
+        R1_PAIR270_JUMP = 63,
+        R1_PAIR_RUSH = 64,
+        R1_PAIR270_JUMP_WAIT = 65,
+        R1_CALL_PARTNER = 66,
+        R1_WAIT_PLAYER_NEAR = 67,
+        R1_TURN_BLOW = 68,
+        R1_SINGLE_BLOW = 69,
+        R1_EVADE_ATTACK = 70,
+        R1_SWING_WEAPON = 71,
+        R1_ATTACK_OM66 = 72,
+        R1_SHOOT_SPREAD = 73,
+        R1_TAKE_OM62 = 74,
+        R1_REACH_FOR_PLAYER = 75,
+        R1_CATCH00 = 76,
+        R1_CATCH02 = 77,
+        R1_CATCH03 = 78,
+        R1_CATCH04 = 79,
+        R1_CATCH05 = 80,
+        R1_CATCH06 = 81,
+        R1_CATCH07 = 82,
+        R1_CATCH08 = 83,
+        R1_CATCH12 = 84,
+        R1_CATCH13 = 85,
+        R1_CATCH14 = 86,
+        R1_CATCH15 = 87,
+        R1_CATCH16 = 88,
+        R1_CATCH17 = 89,
+        R1_CATCH19 = 90,
+        R1_CATCH20 = 91,
+        R1_CATCH22 = 92,
+        R1_CATCH21 = 93,
+        R1_CATCH23 = 94,
+        R1_CATCH24 = 95,
+        R1_CATCH25 = 96,
+        R1_CATCH26 = 97,
+        R1_CATCH27 = 98,
+        R1_JUMP_BEHIND = 99,
+        R1_CATCH09 = 100,
+        R1_PARTNER_START = 101,
+        R1_AREA_BLOW2 = 102,
+        R1_REST = 103,
+        R1_R608_EVENT_END = 104,
+        R1_GUARD = 105,
+        R1_START_ANGER = 106,
+        R1_TAUNT = 107,
+        R1_TAUNT_FAR = 108,
+        R1_BRACE_BOMB = 109,
+        R1_BRACE_BOMB_END = 110,
+        R1_GUARD_HIT = 111,
+        R1_STRIKE_BACK = 112,
+        R1_ATTACK_EMA2 = 113,
+        R1_STAND_UP = 114,
+        R1_PICK_WEAPON = 115,
+        R1_JUMP_TO_PLACE = 116,
+        R1_LAND_TO_PLACE = 117,
+        R1_LAND_TO_KEEP_POS = 118,
+        R1_WAIT_OTHERS = 119,
+        R1_WAIT_PARTNER = 120,
+        R1_WAIT_PARTNERS = 121,
+        R1_JUMP_TO_PARTNERS = 122,
+        R1_LAND_ITEM = 123,
+        R1_THROW_OM65 = 124,
+        R1_WAIT_ACTION_LOOP = 125,
+        R1_START_FLOAT = 126,
+        R1_FLOAT_TO_PLACE = 127,
+        R1_FLOAT_SHOOT = 128,
+        R1_FLOAT_RAPID_SHOOT = 129,
+        R1_FLOAT_CATCH = 130,
+        R1_FLOAT_FALL = 131,
+        R1_CREATE_CHILDREN = 132,
+        R1_FIRE_OMBB = 133,
+        R1_BURROW = 134,
+        R1_WAIT_BURROWED = 135,
+        R1_TOTTER_AT_EDGE = 136,
+        R1_RETURN_FROM_FALL = 137,
+        R1_CHANGE_FORM = 138,
+        R1_CREATE_EM1F = 139,
+        R1_CALL_EM0F = 140,
+        R1_TAKE_OFF_SUNGLASS = 141,
+        R1_PUT_ON_SUNGLASS = 142,
+        R1_R302_SWITCH = 143,
+        R1_WATCH_EMA2 = 144,
+        R1_ACTION_TWICE = 145,
+        R1_START_DIZZY = 146,
+        R1_STAND_WEAPON = 147,
+        R1_APPEAR_CLIP_OFF = 148,
+        R1_WAIT_START = 149,
+        R1_STAND_NO_HIT = 150,
+        R1_APPEAR_CAMERA = 151,
+        R1_APPEAR_NO_HIT = 152,
+        R1_SIT_CHAIR = 153,
+        R1_EM65_SEPARATE = 154,
+        R1_LOSE_EM66 = 155,
+        R1_WAIT_AND_STEP = 156,
+        R1_STEP = 157,
+        R1_JUMP_BACK = 158,
+        R1_DIZZY = 159,
+        R1_FLOAT_TO_CENTER = 160,
+        R1_ARENA_STAND = 161,
+        R1_ARENA_MOVE = 162,
+        R1_ARENA_BLOW = 163,
+        R1_ARENA_MOVE_TO_PLAYER = 164,
+        R1_ARENA_DOWN = 165,
+        R1_ARENA_SHOOT = 166,
+        R1_ARENA_CATCH = 168,
+        R1_ARENA_CHANGE_SIDE = 169,
+        R1_ARENA_GROUND_BLOW = 170,
+        R1_ARENA_TURN_BLOW = 171,
+        R1_CALL_EM20 = 172,
+        R1_FOUR_MOTIONS = 173
+    };
+    enum { /* m_Rno1 of R0_DAMAGE, by the functions with these names */
+        R1_DAMAGE_LIGHT = 0,
+        R1_DAMAGE_HEAVY = 1,
+        R1_DAMAGE_SIDE = 2,
+        R1_DAMAGE_BLOW_BACK = 3,
+        R1_DAMAGE_BLOW_FAR = 4,
+        R1_DAMAGE_BLOW_AWAY = 5,
+        R1_DAMAGE_PULLED = 6,
+        R1_DAMAGE_DOWN = 7,
+        R1_DAMAGE_LAUNCH = 8,
+        R1_DAMAGE_JUMP_OUT = 9,
+        R1_DAMAGE_SLAM = 10,
+        R1_DAMAGE_FLOAT = 11,
+        R1_DAMAGE_HEAD = 12,
+        R1_DAMAGE_STAND_UP = 13,
+        R1_DAMAGE_LIE = 14,
+        R1_DAMAGE_DIZZY = 15,
+        R1_DAMAGE_BRACED = 16,
+        R1_DAMAGE_ANGER = 17,
+        R1_DAMAGE_TURN = 18,
+        R1_DAMAGE_FLAT = 19,
+        R1_DAMAGE_RECOVER = 20,
+        R1_DAMAGE_ESCAPED = 21,
+        R1_DAMAGE_LIE_LONG = 22,
+        R1_DAMAGE_WALL = 23,
+        R1_DAMAGE_FLY_AWAY = 24,
+        R1_DAMAGE_EM75 = 25,
+        R1_DAMAGE_EM6A = 26,
+        R1_DAMAGE_EM6A_DIR = 27,
+        R1_CATCHED28 = 28,
+        R1_CATCHED29 = 29,
+        R1_CATCHED30 = 30,
+        R1_CATCHED31 = 31,
+        R1_CATCHED32 = 32,
+        R1_CATCHED33 = 33,
+        R1_CATCHED34 = 34,
+        R1_DAMAGE_THROWN = 35,
+        R1_CATCHED36 = 36,
+        R1_CATCHED37 = 37,
+        R1_CATCHED38 = 38,
+        R1_CATCHED39 = 39
+    };
+    enum { /* m_Rno1 of R0_DIE, by the functions with these names */
+        R1_DIE = 0,
+        R1_DIE_LYING = 1,
+        R1_DIE_VANISH = 2,
+        R1_DIE_DEVIL_EVENT = 3,
+        R1_DIE_CATCHED = 4
     };
     /* its effects: the numbers for SetEffect and KillEffect */
     enum {
@@ -190,41 +410,41 @@ public:
     void R1_stepSide();
     void R1_vanish(); /* GUESS: the names of these two; OBJ_ID_EM20 to OBJ_ID_EM22: vanishes and appears behind the player or beside him */
     void R1_goto(); /* goes to m_GotoPos until he is there or m_GotoTime has run out */
-    void func_0021A218();
+    void R1_waitAfterGoto(); /* GUESS: the name; 20, behind EM00_GOTO_11: until FLAG_START_ACTION or the next place to go to */
     void R1_attack();
     void R1_attackCombo(); /* several blows */
-    void func_00223470();
+    void R1_kickGround(); /* GUESS: the name; 24, the player loses no energy, but staggers and an effect covers the picture; only on some kinds of ground */
     void R1_rush();
     void R1_rushTurn(); /* follows the player while it runs */
     void R1_rushCatch();
     void R1_rushBounce();
-    void func_002256C8();
+    void R1_areaBlow(); /* GUESS: the name; 30, a blow with setAreaBlow */
     void R1_eatItem(); /* gives it 300 energy */
-    void func_00225E30();
-    void func_002261C8();
-    void func_00226450();
-    void func_002266F0();
+    void R1_blowAndShoot(); /* GUESS: the name; 31 */
+    void R1_armorBlow(); /* GUESS: the name; 32, FLAG_ARMOR for its first 50 frames */
+    void R1_screenBlow(); /* GUESS: the name; 33, OBJ_ID_EM50 and OBJ_ID_EM51: as R1_kickGround, on any ground */
+    void R1_heavyBlow(); /* GUESS: the name; 34, as R1_armorBlow, but harder; another attack may follow */
     void R1_shoot();
     void R1_shootRow();
     void R1_aimShoot();
     void R1_waitRange();
-    void func_00227CA8();
+    void R1_shootByDistance(); /* GUESS: the name; 39, OBJ_ID_EM0E: one of three shots, m_Rno3: 0 from far, 1 from near, 2 now and then */
     void R1_counter();
-    void func_002282B8();
+    void R1_knockDownBlow(); /* GUESS: the name; 41 */
     void R1_repeatBlow();
     void R1_doubleBlow();
-    void func_00228E18();
-    void func_00229268();
+    void R1_followUpBlow(); /* GUESS: the name; 44, a second blow if the player is still near */
+    void R1_screenBlowEm08(); /* GUESS: the name; 45, OBJ_ID_EM08: as R1_screenBlow; when it hits he goes to the side of the player */
     void R1_rushSwell();
     void R1_jumpBlow();
     void R1_rushToWall();
     void R1_throwOm7e();
     void R1_spinUntilDizzy();
-    void func_0022A8D0();
+    void R1_loopBlow(); /* GUESS: the name; 51, the motion in the middle runs as often as the level says */
     void R1_throwBombPair();
     void R1_throwBombs();
     void R1_carryBomb();
-    void func_0022B790();
+    void R1_nearBlow(); /* GUESS: the name; 55, behind R1_waitPlayerNear */
     void R1_shootStream();
     void R1_shootHoming();
     void R1_shootHoming2();
@@ -273,16 +493,16 @@ public:
     void R1_catch27();
     void R1_jumpBehind();
     void R1_catch09();
-    void func_0023A138();
-    void func_0023A950();
+    void R1_fourMotions(); /* GUESS: the name; 173, one after the other; nothing begins it */
+    void R1_areaBlow2(); /* GUESS: the name; 102, the large kinds: with setAreaBlow, at the end of a walk or a rush */
     void R1_rest();
-    void func_0023ADB8();
+    void R1_r608EventEnd(); /* 104, setR608EventEnd */
     void R1_guard();
     void R1_startAnger();
     void R1_taunt();
     void R1_tauntFar();
-    void func_0023D410();
-    void func_0023D568();
+    void R1_braceBomb(); /* GUESS: the name; 109, the large kinds near a bomb: they do not run away, FLAG_BOMB_PROOF */
+    void R1_braceBombEnd(); /* GUESS: the name; 110, what follows R1_braceBomb and R1_damageBraced */
     void R1_guardHit();
     void R1_strikeBack();
     void R1_attackEma2();
@@ -297,7 +517,7 @@ public:
     void R1_jumpToPartners();
     void R1_landItem();
     void R1_throwOm65();
-    void func_002426A0();
+    void R1_waitActionLoop(); /* GUESS: the name; 125, a motion with each FLAG_START_ACTION */
     void R1_startFloat();
     void R1_floatToPlace();
     void R1_floatShoot();
@@ -317,18 +537,18 @@ public:
     void R1_putOnSunglass();
     void R1_r302Switch();
     void R1_watchEma2();
-    void func_00246D18();
-    void func_00246F40();
-    void func_00247050();
-    void func_00247218();
+    void R1_actionTwice(); /* GUESS: the name; 145, one motion with the first FLAG_START_ACTION, the other with each one after it */
+    void R1_startDizzy(); /* GUESS: the name; 146, dizzy from the beginning */
+    void R1_standWeapon(); /* GUESS: the name; 147, stands and moves the weapon now and then */
+    void R1_appearClipOff(); /* GUESS: the name; 148, m_IsNoClipOut in his first frames */
     void R1_waitStart();
-    void func_00247588();
-    void func_00247708();
-    void func_002477F0();
+    void R1_appearCamera(); /* GUESS: the name; 151, with the camera of his motion */
+    void R1_appearNoHit(); /* GUESS: the name; 152 */
+    void R1_standNoHit(); /* GUESS: the name; 150 */
     static void endSit(cEm00 *pEm); /* GUESS: the name; the player has pressed the button beside him */
     void R1_sitChair();
     void R1_em65Separate();
-    void func_00247E60();
+    void R1_loseEm66(); /* GUESS: the name; 155, OBJ_ID_EM65: m_pEm66 goes off when half of his energy is lost */
     void R1_waitAndStep();
     void R1_step();
     void R1_jumpBack();
@@ -346,7 +566,7 @@ public:
     void func_0024AA68();
     void R1_arenaCatch();
     void R1_arenaChangeSide();
-    void func_0024B218();
+    void R1_arenaGroundBlow(); /* GUESS: the name; 170, createGroundBlow */
     void R1_arenaTurnBlow();
     void R1_callEm20();
     int ckClimbWall();
@@ -360,7 +580,7 @@ public:
     void R1_damageBlowFar(); /* GUESS: the name; the same with a hard blow; he sweeps others with him */
     void R1_damageBlowAway(); /* flies out of the picture */
     void R1_damagePulled(); /* to a place in front of the player */
-    void func_00253DE8();
+    void R1_damageDown(); /* GUESS: the name; 7, turned to who has hit him and thrown to the ground, m_Rno3 1: the other way round */
     void R1_damageLaunch(); /* GUESS: the name; thrown up into the air; m_Rno3: how high */
     void R1_damageJumpOut(); /* ckJumpOut: out of a row of blows, becomes angry */
     void R1_damageSlam(); /* GUESS: the name; struck down to the ground, he bounces and goes on in R1_damageLaunch */
@@ -369,7 +589,7 @@ public:
     void R1_damageStandUp(); /* 13 */
     void R1_damageLie(); /* 14, OBJ_ID_EM20 to OBJ_ID_EM22: lies for a while, stands up */
     void R1_damageDizzy(); /* 15, setDizzy */
-    void func_00258C40();
+    void R1_damageBraced(); /* GUESS: the name; 16, a bomb hit him while he had FLAG_BOMB_PROOF */
     void R1_damageAnger(); /* 17, turns to who has hit him and becomes angry */
     void R1_damageTurn(); /* 18, turns to who has hit him */
     void R1_damageFlat(); /* 19, m_Rno3: pressed flat */
@@ -414,7 +634,7 @@ public:
     void setCounterBlow(); /* a blow around him after FLAG2_COUNTER_HIT */
     int ckAttackHit(); /* GUESS: the names of this one and the next ones; sets m_IsAttackHit */
     int setNextAttack(); /* 1: a new attack has begun */
-    int func_00268068(int a);
+    int ckTurnOrBlow(int a); /* GUESS: the name; 1: he turns to the player close to him, jumps back or strikes; a 0: only if the player is not in front of him */
     int ckR700FloorAction(); /* GUESS: the name; the state 134 on some kinds of ground in the room r700 */
     void moveDizzyEffect();
     void moveDarkEffect(); /* it glows in the dark world */
@@ -484,7 +704,7 @@ public:
     void moveLostHead(); /* it falls and jumps up from the ground */
     void func_00273230();
     void func_00273630();
-    void func_00273748();
+    void moveBoomerang(); /* GUESS: the name; it comes back into his hand or lies on his back */
     int setGotoPlayerSide(f32 distance); /* to a free place in front of the player or beside him */
     int isBackFree(); /* 6 m behind it */
     void dropItem();
@@ -495,7 +715,7 @@ public:
     cOmItem *searchItem3D1();
     int canGetWeapon(); /* its hands are free and it is of a kind that takes weapons */
     int checkFall(); /* 1: it fell down (SCE_AT_FALL, rooms r200 and r204); m_ReturnPos is the place where it comes back */
-    void setGuard(u8 a); /* GUESS: the name; begins ACT_GUARD; m_GuardTime is set by the kind and the level of the game */
+    void setGuard(u8 a); /* GUESS: the name; begins R1_guard; m_GuardTime is set by the kind and the level of the game */
     void callVoice(); /* GUESS: the name; one of the voices of his kind */
     void turnPartsToPlayer(); /* GUESS: the name; the part 31 of the kind OBJ_ID_EM0D */
     int ckR700Area(); /* GUESS: the name; 1: he stands in an area of the kind 12 in the room r700 and goes to its middle */

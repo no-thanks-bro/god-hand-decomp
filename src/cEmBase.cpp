@@ -112,15 +112,15 @@ void cEmBase::Trans_Extra() {
     pos.z = getWorldTranslation().z;
     if ((m_HpBarFlag & HPBAR_POS_SET) == 0) {
         switch (m_EmKind) {
-        case 0x223:
+        case OBJ_ID_EM23:
             m_pHpBar = &Cockpit->m_EmBar.m_Em23ID;
             break;
-        case 0x209:
+        case OBJ_ID_EM09:
             m_pHpBar = &Cockpit->m_EmBar.m_Em09ID;
             break;
-        case 0x220:
-        case 0x221:
-        case 0x222:
+        case OBJ_ID_EM20:
+        case OBJ_ID_EM21:
+        case OBJ_ID_EM22:
             m_pHpBar = &Cockpit->m_EmBar.m_ID;
             break;
         }
@@ -185,7 +185,7 @@ void cEmBase::drawHpBar(cVec pos) {
         pWork[2]->m_ScaleX = m_HpBarRate;
         m_HpBarRate -= (m_HpBarRate - hpRate) * 0.07f;
         m_pHpBar->setOtNo(m_OtNo);
-        if (m_EmKind == 0x209) {
+        if (m_EmKind == OBJ_ID_EM09) {
             m_pHpBar->m_Scale = 0.00724635f;
             m_pHpBar->setOffset(cVec(-0.35f, 0.2f, 0.0f));
         } else {
@@ -253,11 +253,11 @@ void cEmBase::drawHpBar2(cVec pos) {
         m_HpBarRate -= (m_HpBarRate - hpRate) * 0.07f;
         m_pHpBar->setOtNo(m_OtNo);
         switch (m_EmKind) {
-        case 0x223:
+        case OBJ_ID_EM23:
             m_pHpBar->m_Scale = 0.0096956f;
             m_pHpBar->setOffset(cVec(0.6f, 0.55f, 0.0f));
             break;
-        case 0x209:
+        case OBJ_ID_EM09:
             m_pHpBar->m_Scale = 0.0144927f;
             m_pHpBar->setOffset(cVec(-0.3f, -0.3f, 0.0f));
             break;
@@ -345,7 +345,7 @@ int cEmBase::decHp(int damage, cObjBase *pFrom, int stageRate, int noHeat) {
     if (m_Hp <= 0) {
         m_Hp = 0;
     }
-    if (m_EmKind == 0x21F && m_IsBoss == 0) {
+    if (m_EmKind == OBJ_ID_EM1F && m_IsBoss == 0) {
         cEm00 *pEm = g_EmManage.m_pEm1f;
         if (pEm != 0) {
             pEm->m_Hp -= value / 2;
@@ -354,7 +354,7 @@ int cEmBase::decHp(int damage, cObjBase *pFrom, int stageRate, int noHeat) {
             }
         }
     }
-    if (m_EmKind == 0x23B) {
+    if (m_EmKind == OBJ_ID_EM3B) {
         m_Hp = m_HpMax;
     }
     return m_Hp;
