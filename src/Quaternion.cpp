@@ -94,7 +94,7 @@ void readMotionCurveKeys(MOTION_CURVE *curve);
 
 
 /* t: 0 to 1; from the key behind a value to the next one */
-inline f32 hermite(f32 t, f32 from, f32 to, f32 fromSpeed, f32 toSpeed) {
+inline f32 hermite(f32 t, const f32 &from, const f32 &to, const f32 &fromSpeed, const f32 &toSpeed) {
     f32 t2 = t * t;
     f32 t3 = t2 * t;
     return from * (2.0f * t3 - 3.0f * t2 + 1.0f) + to * (-(2.0f * t3) + 3.0f * t2) + fromSpeed * (t3 - t2 - t2 + t) + toSpeed * (t3 - t2);
@@ -865,7 +865,47 @@ void initMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track) {
 
 INCLUDE_ASM(getMotionCurve__FP12MOTION_CURVEPvP12MOTION_TRACKf);
 
-INCLUDE_ASM(readMotionCurveKeys__FP12MOTION_CURVE);
+/* the values of the two keys around the present frame */
+void readMotionCurveKeys(MOTION_CURVE *curve) {
+    switch (curve->m_Type) {
+    case TRACK_CONST:
+        break;
+    case TRACK_KEY_8: {
+        f32 base = unpackF16(((TRACK_KEY8_HEAD *)curve->m_pHead)->m_Base);
+        f32 scale = unpackF16(((TRACK_KEY8_HEAD *)curve->m_pHead)->m_Scale);
+        TRACK_KEY8_HEAD *head = (TRACK_KEY8_HEAD *)curve->m_pHead;
+        F32X4 half = { { head->m_SpeedInBase, head->m_SpeedInScale, head->m_SpeedOutBase, head->m_SpeedOutScale } };
+        F32X4 speed;
+        unpackF16x4(speed, half);
+        TRACK_KEY8 *key = (TRACK_KEY8 *)curve->m_pKey;
+        TRACK_KEY8 *before = key - 1;
+        curve->m_To = key->m_Value * scale + base;
+        curve->m_SpeedTo = key->m_SpeedIn * speed.f[1] + speed.f[0];
+        curve->m_From = before->m_Value * scale + base;
+        curve->m_SpeedFrom = before->m_SpeedOut * speed.f[3] + speed.f[2];
+        break;
+    }
+    case TRACK_KEY_16: {
+        TRACK_KEY16 *key = (TRACK_KEY16 *)curve->m_pKey;
+        TRACK_KEY16_HEAD *head = (TRACK_KEY16_HEAD *)curve->m_pHead;
+        TRACK_KEY16 *before = key - 1;
+        curve->m_To = key->m_Value * head->m_Scale + head->m_Base;
+        curve->m_SpeedTo = key->m_SpeedIn * head->m_SpeedInScale + head->m_SpeedInBase;
+        curve->m_From = before->m_Value * head->m_Scale + head->m_Base;
+        curve->m_SpeedFrom = before->m_SpeedOut * head->m_SpeedOutScale + head->m_SpeedOutBase;
+        break;
+    }
+    case TRACK_KEY_F: {
+        TRACK_KEY_FLOAT *key = (TRACK_KEY_FLOAT *)curve->m_pKey;
+        TRACK_KEY_FLOAT *before = key - 1;
+        curve->m_From = before->m_Value;
+        curve->m_To = key->m_Value;
+        curve->m_SpeedFrom = before->m_SpeedOut;
+        curve->m_SpeedTo = key->m_SpeedIn;
+        break;
+    }
+    }
+}
 
 void Quaternion::SetRotationAxis(const cVec &axis, f32 ang) {
     ang *= 0.5f;

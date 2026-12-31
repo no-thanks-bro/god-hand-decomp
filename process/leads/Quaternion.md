@@ -1,7 +1,7 @@
 # Quaternion (0x157568 to 0x15a3e4)
 
 - Two files, probably: the motions (0x157568 to 0x159fc3) and the class Quaternion (0x159fc8 on, its rest is at the head of `Quaternion_2`). The packets `Gp_...` of `Quaternion_2` would then be a third one. Not tested.
-- All 25 functions are written; those that do not match are in `process/parked/Quaternion/`. Done on 31 December: `calcMotion`, `resetMotionPose`, `getTrackKeyFloat`, `getTrackKey16`, `SetRotationMatrix`; also `setMotionInfo`, `getTrackKey8`, `moveMotion`; also `MotionGetParam`; open: `readMotionCurveKeys`, `getMotionCurve`.
+- All 25 functions are written; those that do not match are in `process/parked/Quaternion/`. Done on 31 December: `calcMotion`, `resetMotionPose`, `getTrackKeyFloat`, `getTrackKey16`, `SetRotationMatrix`; also `setMotionInfo`, `getTrackKey8`, `moveMotion`; also `MotionGetParam`; `readMotionCurveKeys`; open: `getMotionCurve` (complete but for one block, `asm_ceil.md`).
 - The functions of the table `MotionTrackFunc` (0x3bd910, seven entries, .data of this file) and all helpers are `static` in the end; they stand without it as long as their users are assembly (table `ours`, not `static`).
 - Members of `cObjBase` that this file explains, their names are free to give (56 users of 0x434, so in one step, when no lane has open work on it):
   0x310/0x320/0x330 the way of the motion now, before, difference; 0x340/0x350/0x360 the same for its angles (0x340 and 0x350 have a copy by four numbers, 0x360 is a cVec); 0x370/0x380/0x390 for its size;
@@ -30,7 +30,7 @@
 - `cPlCamera` and `motion_math` are complete, but for `unpackF16`, `unpackF16x4`, `RoundFloat` (written in assembly, see `mtx.md`).
 - The three `Gp_draw_sprite..` are done: the loop reads `pos[i - 1]`, with no pointer of its own (the compiler makes the same walking pointer, but sets it up behind the shifts of the colour, where a
   `p = &pos[1];` comes in front of them). `Gp_draw_fan` is parked again (95.96% with `-mvu0-use-vf0-vf15`): the form that matched was fitted to the old threshold.
-- `MotionGetParam`: `motion` is declared inside `if (pMotion)`; `readMotionCurveKeys` (94.2%) was not touched.
+- `MotionGetParam`: `motion` is declared inside `if (pMotion)`.
 - `setTransImage`, `setTransClut`: 99.2%, one `li` in another place; see the heads of the parked texts.
 - A local for the value in front of a sum (`f32 dist = sqrtf(..); f32 length = dist; .. length = x * dist + dist;`) turns the operands of `add.s` round (`bendTwoParts`).
 - `min()` of `range.h` (arguments by reference) in place of `?:` keeps an address on the stack in a register of its own (`LengthPositionToGivenLine`).
@@ -46,3 +46,5 @@
 - 31 December, with `-mvu0-use-vf0-vf15`: `Gp_draw_fan` 97.83% (two registers exchanged), `Cloth::calcForce` matches as it is parked (land it when the option is on main). No change by the option: `readMotionCurveKeys` 94.16%,
   `getMotionCurve` 80.45%, `setTransImage`, `setTransClut`, `PathFinding::search` 93.81%, `KageDraw` 73.6%. Worse: `cModel::makePacketScr` 98.73 -> 75.00%, so its form is fitted to 64: take it back to the plain one.
   Not compared, the parked text does not compile as it stands: `drawText` (`s_Color`, `MOJI_MAX`), `selectLight` and `searchNearLine` (`FLT_MAX`), `searchNearPoint` and `MESH::setTexture` (a label twice), `ElectricTask` (`fpuFraction` twice).
+- `readMotionCurveKeys`: `F32X4` is a `union` without constructors and the four numbers stand in braces, `F32X4 half = { { a, b, c, d } };` (see `idioms/regs.md`). `getTrackKey8` matches only with four plain statements and a copy, or with an
+  inline function that returns the four; no text was found that fits both.

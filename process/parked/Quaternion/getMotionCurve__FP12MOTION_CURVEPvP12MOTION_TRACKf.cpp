@@ -1,4 +1,7 @@
-/* 80%, 177 of 179. Only the number rounded up differs: cvt.w.s f0,x; cvt.s.w f1,f0; mfc1 s1,f0; c.eq.s; C++ always goes through mfc1; mtc1 (asm_trunc.md, asm_conv_review.md: one place, no helper allowed). */
+/* 94.4%: the plain C++ text; with the block of asm_ceil.md in place of the three lines behind `no = 0` it matches completely (tried, 31 December 2026).
+   Left: the number rounded up. The game: cvt.w.s f0,x; cvt.s.w f1,f0; mfc1 s1,f0; c.eq.s f1,x; nop; bc1tl +2 with a nop in its slot; addiu s1,1.
+   A branch of the kind "likely" with an empty slot stands once in the game (996 others have it filled): no text gives it. The rest of the function is right:
+   hermite() gets its four values by reference, so they are loaded behind the factors. */
 f32 getMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track, f32 frame) {
     if (curve->m_Type == TRACK_CONST) {
         return curve->m_From;

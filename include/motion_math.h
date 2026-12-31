@@ -21,19 +21,9 @@ cVec getFootOnLine(const cVec &start, const cVec &end, const cVec &pos, const cV
 u16 F32toF16(f32 x);
 f32 F16toF32(u16 half);
 f32 unpackF16(u32 half); /* the same without a branch. GUESS: the names of the next three */
-struct F32X4 {
-    F32X4() {}
-    F32X4(u32 a, u32 b, u32 c, u32 d) {
-        bits[0] = a;
-        bits[1] = b;
-        bits[2] = c;
-        bits[3] = d;
-    }
-
-    union {
-        u32 bits[4]; /* numbers of 16 bits */
-        f32 f[4];
-    };
+union F32X4 {
+    u32 bits[4]; /* numbers of 16 bits */
+    f32 f[4];
 };
 void unpackF16x4(F32X4 &dst, const F32X4 &src);
 
