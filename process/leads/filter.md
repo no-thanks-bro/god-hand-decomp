@@ -18,9 +18,11 @@
 - 0x2a2ed0 (`CLUT_COLOR_SET_WORK *`, `u32 *pClut`, mode, colour) makes a palette from the points, `sortPoint` first; the places are raised to a power when mode is 1.
 - Parked: see `process/parked/classCFILTER_TAG/`. The pattern for the others: 0x29e2c0, 0x29ce70 in the source.
 - **`-mvu0-use-vf0-vf15`** is set for all C++ files now (`vu0_option.md`): `clearSmall`, `drawCrossBlur` and a new `Fil_clut_set` match.
-- Open: `drawDepthBlur` (99.2%) and `drawDepthBlur2` (97.1%), both with the right number of instructions, only order and registers; `makeClut`, `loadClutAlpha`: the heads of the files in `process/parked/classCFILTER_TAG/`.
+- Open: `makeClut`, `loadClutAlpha`: the heads of the files in `process/parked/classCFILTER_TAG/`.
+- **`drawDepthBlur`, `drawDepthBlur2` (solved):** `sw $zero, 0x400($sp)` that nobody reads was `if (pSys->m_Field) { half = 0; } else { half = 0; }`, added to the XYOFFSET of the fourth pass: two equal sets of a constant,
+  the uses vanish (the compiler knows the bits of the value), the set stays.
 - The palette by the distance (`Fil_clut_set`, 100%): the game calculates a number from the unsigned `alpha` in floats and does not use it. The conversion leaves the branch on `alpha`, the dead rest lengthens the loop: 74 to 76
-  instructions in the second pass, without `128.0f` in it (it would be loaded there). `drawDepthBlur` accepts the same formula.
+  instructions in the second pass, without `128.0f` in it (it would be loaded there). `drawDepthBlur` has the same formula.
 - 0x1ee9a0 was not looked at.
 - Constants of calls stand in registers only when they are written as arguments (`powf(0.95f, 4.0f)`), not behind the parameter of an inline function: then a macro.
 - `f32 q = 1.0f;` can stand at the top of the function (0x29ac10, 0x29bab8).

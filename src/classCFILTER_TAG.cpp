@@ -5,6 +5,7 @@
 #include "cOtManager.h"
 #include "display.h"
 #include "eekernel.h"
+#include "fpu.h"
 #include "include_asm.h"
 #include "moji.h"
 #include "packet.h"
@@ -819,7 +820,134 @@ void classCFILTER_TAG::drawAlphaClut() {
     }
 }
 
-INCLUDE_ASM(drawDepthBlur__16classCFILTER_TAG);
+/* GUESS: the name. The distance from the camera that belongs to a depth of the Z buffer */
+static inline f32 calcDepthDist(const cCamera *pCam, int z) {
+    f32 zMax = 2031585.0f / (2.0f * pCam->m_Fov) * 2.0f;
+    f32 zMin = 1.0f;
+    f32 a = -(zMax * 0.1f - zMin * 600.0f) / (600.0f - 0.1f);
+    f32 b = (zMax - zMin) * 600.0f * 0.1f / (600.0f - 0.1f);
+    return b / (z - a);
+}
+
+/* GUESS: the name. A number below zero gives 0 */
+static inline u32 ftou(f32 x) {
+    return x < 0.0f ? 0 : ftoi(x);
+}
+
+void classCFILTER_TAG::drawDepthBlur() {
+    u32 clut[256];
+    cSys *pSys = &Sys;
+    u32 frame;
+    u32 disp;
+    int half; /* GUESS: the name; moves the picture for the second half picture, now it never does */
+
+    if (pSys->m_FrameNo & 1) {
+        frame = 0xE00;
+        disp = 0;
+    } else {
+        frame = 0xE00;
+        disp = 0;
+    }
+    if (pSys->m_Field) {
+        half = 0;
+    } else {
+        half = 0;
+    }
+    for (int i = 256; i; i--) {
+        u32 alpha = (FilClutDepth[i - 1] >> 24) / 2;
+        f32 rate;
+        /* FAKE: the game calculates a number from alpha here and does not use it; the formula is not known */
+        rate = 1.0f - alpha / 255.0f;
+        alpha = (u32)((1.0f - rate * rate * rate) * 255.0f);
+        alpha = 0;
+        f32 dist = calcDepthDist(CamWork(), (0xE0 - (FilClutDepth[i - 1] >> 24)) << 5);
+        f32 nearDist = m_Work.field_0x008;
+        f32 farDist = m_Work.field_0x00c;
+        if (nearDist < dist) {
+            alpha = ftou((dist - nearDist) * (128.0f / (farDist - nearDist))) + 1;
+            if (alpha > 0x80) {
+                alpha = 0x80;
+            }
+        }
+        clut[i - 1] = (FilClutDepth[i - 1] & 0xFFFFFF) | alpha << 24;
+    }
+    endGif();
+    loadClut(0x1C04, clut);
+    beginGif(0, SCE_GIF_PACKED_AD);
+    addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(1, 1, 0x3F0, 0, 0x3F0, 0));
+    addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0xFFFFFF));
+    addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
+    addReg(SCE_GS_TEX1_2, 0);
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    for (int i = 0; i < DISPLAY_W / 128; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, FILTER_H - 1));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_TEX_W * 16 + 8, DISPLAY_PIC_H * 16 + 8));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0x800 * 16, (DISPLAY_TOP + FILTER_H) * 16, 0xFFFF));
+    }
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0xFF000000));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    for (int i = 0; i < DISPLAY_W / 64; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
+        addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 8, DISPLAY_H * 16 + 8));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0x800 * 16, (DISPLAY_TOP + FILTER_H) * 16, 0xFFFF));
+    }
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    for (int i = 0; i < DISPLAY_W / 64; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
+        addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(0, 0));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W / 2 * 16, FILTER_H * 16));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0x800 * 16, (DISPLAY_TOP + FILTER_H) * 16, 0xFFFF));
+    }
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16 + half));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    for (int i = 0; i < DISPLAY_W / 64; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
+        addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(0, 0));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W / 2 * 16, FILTER_H * 16));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0x800 * 16, (DISPLAY_TOP + FILTER_H) * 16, 0xFFFF));
+    }
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
+    addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0x1C04, 0, 0, 0, 1));
+    for (int i = 0; i < DISPLAY_W / 32; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, DISPLAY_H - 1));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(16, 16));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W / 2 * 16 + 16, FILTER_H * 16 + 16));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
+    }
+}
 
 void classCFILTER_TAG::drawAfterImage() {
     cSys *pSys = &Sys;
@@ -1313,15 +1441,6 @@ static void sortPoint(s16 *pPos, u32 *pColor, int left, int right) {
 
 INCLUDE_ASM(makeClut__FP19CLUT_COLOR_SET_WORKPUiiUi);
 
-/* GUESS: the name. The distance from the camera that belongs to a depth of the Z buffer */
-static inline f32 calcDepthDist(const cCamera *pCam, int z) {
-    f32 zMax = 2031585.0f / (2.0f * pCam->m_Fov) * 2.0f;
-    f32 zMin = 1.0f;
-    f32 a = -(zMax * 0.1f - zMin * 600.0f) / (600.0f - 0.1f);
-    f32 b = (zMax - zMin) * 600.0f * 0.1f / (600.0f - 0.1f);
-    return b / (z - a);
-}
-
 void Fil_clut_set(u32 type) {
     switch (type) {
     case FIL_CLUT_0:
@@ -1419,7 +1538,123 @@ u32 ApplyMatrixClipNext(f32 *dst, const f32 *src) {
     return flag;
 }
 
-INCLUDE_ASM(drawDepthBlur2__16classCFILTER_TAG);
+void classCFILTER_TAG::drawDepthBlur2() {
+    u32 clut[256];
+    cSys *pSys = &Sys;
+    u32 frame;
+    u32 disp;
+    int half; /* GUESS: the name; moves the picture for the second half picture, now it never does */
+
+    if (!(pSys->m_Flag5e4[0] & 0x20000000)) {
+        return;
+    }
+    if (pSys->m_FrameNo & 1) {
+        frame = 0xE00;
+        disp = 0;
+    } else {
+        frame = 0xE00;
+        disp = 0;
+    }
+    if (pSys->m_Field) {
+        half = 0;
+    } else {
+        half = 0;
+    }
+    for (int i = 256; i; i--) {
+        u32 alpha = (FilClutDepth[i - 1] >> 24) / 2;
+        f32 rate;
+        /* FAKE: the game calculates a number from alpha here and does not use it; the formula is not known */
+        rate = 1.0f - alpha / 255.0f;
+        alpha = (u32)((1.0f - rate * rate * rate) * 255.0f);
+        alpha = 0;
+        f32 dist = calcDepthDist(CamWork(), (0xE0 - (FilClutDepth[i - 1] >> 24)) << 5);
+        f32 nearDist = m_Work.field_0x26e / 100.0f;
+        f32 farDist = m_Work.field_0x270 / 100.0f;
+        if (nearDist < dist) {
+            alpha = ftou((dist - nearDist) * (128.0f / (farDist - nearDist))) + 1;
+            if (alpha > 0x80) {
+                alpha = 0x80;
+            }
+        }
+        if (farDist < dist) {
+            alpha = 0;
+        }
+        clut[i - 1] = (FilClutDepth[i - 1] & 0xFFFFFF) | alpha << 24;
+    }
+    endGif();
+    loadClut(0x1C04, clut);
+    beginGif(0, SCE_GIF_PACKED_AD);
+    addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(1, 1, 0x3F0, 0, 0x3F0, 0));
+    addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0xFFFFFF));
+    addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
+    addReg(SCE_GS_TEX1_2, 0);
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    for (int i = 0; i < DISPLAY_W / 128; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, FILTER_H - 1));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_TEX_W * 16 + 8, DISPLAY_PIC_H * 16 + 8));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0x800 * 16, (DISPLAY_TOP + FILTER_H) * 16, 0xFFFF));
+    }
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0xFF000000));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    for (int i = 0; i < DISPLAY_W / 64; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
+        addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 8, DISPLAY_H * 16 + 8));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0x800 * 16, (DISPLAY_TOP + FILTER_H) * 16, 0xFFFF));
+    }
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    for (int i = 0; i < DISPLAY_W / 64; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
+        addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(0, 0));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W / 2 * 16, FILTER_H * 16));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0x800 * 16, (DISPLAY_TOP + FILTER_H) * 16, 0xFFFF));
+    }
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16 + half));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    for (int i = 0; i < DISPLAY_W / 64; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
+        addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(0, 0));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W / 2 * 16, FILTER_H * 16));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0x800 * 16, (DISPLAY_TOP + FILTER_H) * 16, 0xFFFF));
+    }
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
+    addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0x1C04, 0, 0, 0, 1));
+    for (int i = 0; i < DISPLAY_W / 32; i++) {
+        addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, DISPLAY_H - 1));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(16, 16));
+        addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W / 2 * 16 + 16, FILTER_H * 16 + 16));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
+    }
+}
 
 int DISPLAY_TOP = 0x800 - DISPLAY_H / 2;
 f32 DISPLAY_TOPF = 2048.0f - DISPLAY_HF * 0.5f;

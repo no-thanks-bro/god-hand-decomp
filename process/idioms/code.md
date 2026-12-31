@@ -98,3 +98,6 @@ Conditional moves: flow.md. Constants in and out of loops: loops.md. Packets and
 - `sltu v0,0,v0; daddu a1,v0; xori v0,1; and` : flags tested as `a & !b & c`, each kept as 0 or 1 and copied for the next `else if` -> a `bool` inline that calls another `bool` inline
   (`ckRoomFlag(no) { return bitCk(&.., no); }`); one level only, or `&&`, gives other code (r301 `R301Init`, 92% to a match).
 - One number in a register in front of a loop over the enemies (`xor` in place of `xori`) -> `isSameKind(em->field_0x564, OBJ_ID_EM01)`, an inline comparison with `const int &` (r607 `getEmNum`).
+
+- **A value 0 is stored on the stack (`sw $zero, x($sp)`) or set and never read; the address of an object is in a register though only one member is read:** a variable set to the same constant in both arms of an `if` on another member
+  (`if (p->m_Field) { half = 0; } else { half = 0; }`), used further down in a sum. The place of the use shows only in the order of the instructions there: try every sum (`drawDepthBlur`).
