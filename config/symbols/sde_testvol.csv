@@ -1,0 +1,13 @@
+image,addr,name,from
+main,0x37ac68,SdeTestVol,ours
+main,0x37aca0,SdeTestVolMove,ours
+main,0x37ad08,SdeTestVolItemMove,ours
+main,0x37ad88,SdeTestVolEdit,ours
+main,0x37aec0,SdeTestVolDisp,ours
+main,0x37b0e0,SdeTestInfoDisp,ours
+main,0x37b338,SdeTestIssStatDisp,ours
+main,0x37b3f0,SdeTestStrStatDisp,ours
+main,0x37b518,SdeTestSsqStatDisp,ours
+main,0x3f2638,Sde_test_item_vol,ours
+main,0x3f26c8,Sde_test_kind_name,ours
+main,0x3f26d8,Sde_test_stat_disp,ours

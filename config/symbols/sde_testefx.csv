@@ -1,0 +1,13 @@
+image,addr,name,from
+main,0x37b5e0,SdeTestEfxInit,ours
+main,0x37b620,SdeTestEfx,ours
+main,0x37b660,SdeTestEfxMove,ours
+main,0x37b720,SdeTestEfxSet,ours
+main,0x37b768,SdeTestEfxOff,ours
+main,0x37b798,SdeTestEfxItemMove,ours
+main,0x37b808,SdeTestEfxEdit,ours
+main,0x37b918,SdeTestEfxDisp,ours
+main,0x37bc90,SdeTestEfxItemDisp,ours
+main,0x3f26e8,Sde_test_item_efx,ours
+main,0x3f27d8,Sde_test_efx_name,ours
+main,0x3f2800,Sde_test_efx_frame,ours
