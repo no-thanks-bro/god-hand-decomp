@@ -63,7 +63,7 @@ What solved the rest: a local that is passed as a `short` place is an `int` in t
 the effect values in `SDE_EFX` are signed, their test is `x < 0 || x > MAX`. For the end of the file: its literals begin with `bad_alloc` (`<string>`) and have `out of memory`, `%02d` behind those of `SdeTestMenuDisp`: nothing here uses them.
 
 **`sde_system`**: complete; `#include <new>` first gives "bad_alloc", its `.data` begins with `deciBelTbl` (0x3f2060), its `.bss` with `Sde_player` (0x76a600), that of `sde_ssq` with `Sde_voice_out` (0x76a9c0). The methods of `ADX_WORK` and `AIX_WORK` (`include/cAdx.h`) do the work of `cAdx`.
-`sde_ssq` (0x375860, should be called `sde_ssq`: the entry in `config/compiler.json` has to change with it; `include/sde_ssq.h`): calls of the IOP, the sequences, the inner half of the streams, the start of all work, the curves of the distance and the table of the pan. Open and parked: `SdeStrTrkPlay` (91.8%), `SdeRnd` (86.4%), `SdePanVolGet` (97.0%), only registers or one place in the order.
+`sde_ssq` (0x375860, should be called `sde_ssq`: the entry in `config/compiler.json` has to change with it; `include/sde_ssq.h`): calls of the IOP, the sequences, the inner half of the streams, the start of all work, the curves of the distance and the table of the pan. `SdeStrTrkPlay` wanted a local for the value of `m_Attr` in front of the test before it. Open and parked: `SdeRnd` (86.4%), `SdePanVolGet` (97.0%), only registers or one place in the order.
 A sequence is a list of commands of 0x10 bytes (`SDE_SSQ_CMD`, functions in `Sde_ssq_cmd`); `m_OwnerId`, `m_OwnerNo`, `m_OwnerTrk` of a request or voice
 name the sequence or stream it belongs to. `func_00378540` is `SdeTestMenuInit`.
 

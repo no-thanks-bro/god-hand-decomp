@@ -1,6 +1,6 @@
 /* 97.73%. The pointer of the loop for the lowest priority is &Sde_channel[no].m_Prio (0x1E added in front of the loop, lb 0(p));
    ours is &Sde_channel[no] with lb 0x1E(p). Excluded: index, pointer or reference to the channel, ? : both ways, a local copy, an inline minimum (int, short, signed char, both orders), an inline function for the priority of channel no;
-   a pointer to the member gives lb 0(p), but 0x1E inside of the address of Sde_channel (96.59%). Next: that pointer made in two steps. */
+   a pointer to the member gives lb 0(p), but 0x1E inside of the address of Sde_channel (96.59%). a local for the table (inside of the loop the same 97.73%, in front of it 84%), for the number, for the value; `continue`; a pointer that is counted up (61%). */
 #include "math.h"
 #include "sde_iss.h"
 #include "cAdx.h"
