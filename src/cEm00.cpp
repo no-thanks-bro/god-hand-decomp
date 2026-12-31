@@ -53168,29 +53168,11 @@ void cEm00::moveAngerEffect() {
 }
 
 /* which mesh of each hand is hidden: one of four, as the motion marks it, and what lies in the hands */
-inline int isRightHandFree(cEm00 *p) {
-    int isDisp = isFlagClear(p->m_Flag2, 0x80);
-    if (p->m_Flag2 & 0x100) {
-        isDisp = 0;
-    }
-    if (p->m_Flag2 & 0x10000) {
-        isDisp = 0;
-    }
-    if (!isDisp) {
-        return 0;
-    }
-    return 1;
-}
-inline int isLeftHandFree(cEm00 *p) {
-    if (p->m_Flag2 & 0x200) {
-        return 0;
-    }
-    return 1;
-}
 void cEm00::dispHands() {
     tagEFF_PARAM param;
     MESH *pMesh;
     u32 no;
+    int isDisp;
 
     param.m_SizeRate = m_Scale.y;
     switch (m_EmKind) {
@@ -53467,8 +53449,17 @@ void cEm00::dispHands() {
         }
         break;
     }
-    no = 1; /* FAKE: this value is never read; without it the test of the bit is made in another way */
-    if (isRightHandFree(this)) {
+    isDisp = 1;
+    if (m_Flag2 & 0x80) {
+        isDisp = 0;
+    }
+    if (m_Flag2 & 0x100) {
+        isDisp = 0;
+    }
+    if (m_Flag2 & 0x10000) {
+        isDisp = 0;
+    }
+    if (isDisp) {
         if (m_IsMirror) {
             no = 0;
             if (m_SeqFlag & 0x80) {
@@ -53531,7 +53522,11 @@ void cEm00::dispHands() {
             }
         }
     }
-    if (isLeftHandFree(this)) {
+    isDisp = 1;
+    if (m_Flag2 & 0x200) {
+        isDisp = 0;
+    }
+    if (isDisp) {
         if (m_IsMirror) {
             no = 0;
             if (m_SeqFlag & 0x40) {

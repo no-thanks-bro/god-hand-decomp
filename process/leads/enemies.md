@@ -764,6 +764,5 @@ address, size in bytes, what is visible
 - Open in `cEm00` now: `setup`, `ckDamage`, 0x252070, 0x268dc8, `offSunglass`.
 - What decided the large ones (27 December 2026): `Move` a constant condition around ChkHit and all behind it; 0x214de0 `flag |= 0x40;` as a statement; 0x21fd50 the default body first and `case OBJ_ID_OM68:` with the same body again; `ckHitWall` (0x271eb0)
   the full `setRno(this, 1, 3, 2, 1)` in the `if` in place of `m_Rno2 = 2` alone; `createBomb` a test that takes the hand by reference.
-- 31 December 2026: `dispHands` (0x268dc8) matches with a first value `no = 1;` in front of `if (isRightHandFree(this))` that nobody reads.
-  `cEma6::dispHands` has a FAKE at the same kind of place (a local 1): try the same there, one cause for both would be better.
+- `dispHands` (0x268dc8) without a FAKE: one `int isDisp` for the whole function, set to 1 in front of the tests of each hand, `if (isDisp)`; in `cEma6::dispHands` `isMirror()`, an inline function that gives 1 or 0. The cause of both is the 1 that is still in a register.
 - **`cEm00.cpp` is whole (31 December 2026)**, code and data. Its `.data`: the four tables of the states, then a 30 and a 0 that nothing uses (`UnusedTime`, `UnusedNo`; the compiler writes unused `static` variables of the file). One leftover without a source: `27bd0050` behind `createEm1F`.
