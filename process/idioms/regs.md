@@ -161,4 +161,7 @@ So ask for each wrong register: does the value live in one block or in the whole
   show where, the order does (`cModel::calcLight`, `selectLight` 99.6% to a match).
 - `addiu $a0, $sp, N` straight in the slot of a call and the same address made anew behind it, ours keeps it in a saved register -> the array of the vector is the argument: `capVu0Length((to - from).v)` in place of `capVu0Length(to - from)` (`ChkLine`, 86 to 96%).
 - `lui %hi(g_X)` leaves a loop in ours -> only a memory reference without a register for the address stays (life 1 in `loops.py`); a getter with a reference has at least 2.
+- **A `li 4` (8, 12) that is stored or compared has the register of a longer life, or is loaded one block too early** -> it is the index of a flag word (`bitCk(Sys.m_Flag58c, 59)`: word 1 = offset 4), and `cse` uses it again behind the test.
+  Ask through an inline function around `bitCk`: `isFlag58c(59)`, `isFlag5e4(62)` of `Sys.h`; the path of `cse` ends there. `cGame::roomInit` 99.2% and `waitPad` 91% -> match.
+- `lui %hi(Sys+0x5E0)` for a plain store, ours takes the pointer of `Sys` that is there -> the store goes through an inline function with a reference: `setFlag(Sys.m_StopFlag2, stop)` (`waitPad` 70% -> 91%).
 - **`li 1` for a `bool` store gets the next register of the round, the game takes `$v0`:** the constant was joined with the 1 of an `int` in the same loop (`loops.py`: `savings ?`). A variable set in two places of the loop stays apart: `m_IsHit = isHit = true` (FAKE; `checkLineSolid`).

@@ -32,7 +32,9 @@ inline T *__copy_aux(T *first, T *last, T *result, __true_type) {
 
 template <class T>
 inline T *__copy_aux(T *first, T *last, T *result, __false_type) {
-    return __copy(first, last, result, __iterator_category(first), __distance_type(first));
+    typedef typename iterator_traits<T *>::iterator_category category;
+    typedef typename iterator_traits<T *>::difference_type distance;
+    return __copy(first, last, result, category(), (distance *)0);
 }
 
 template <class T>
@@ -64,7 +66,9 @@ inline T *__copy_backward_aux(T *first, T *last, T *result, __true_type) {
 
 template <class T>
 inline T *__copy_backward_aux(T *first, T *last, T *result, __false_type) {
-    return __copy_backward(first, last, result, __iterator_category(first), __distance_type(first));
+    typedef typename iterator_traits<T *>::iterator_category category;
+    typedef typename iterator_traits<T *>::difference_type distance;
+    return __copy_backward(first, last, result, category(), (distance *)0);
 }
 
 template <class T>

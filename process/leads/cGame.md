@@ -5,7 +5,7 @@
 - `roomInit` and `roomExit` need `cSubScr` (`init`, `clearHistory`, `finish`) and `classCFILTER_TAG::initialize` from their owner (lane 8).
 - 0x31cc48 (loads the file of the room) is called with the room as second argument and nothing in `$a0`: a method of an object without a value.
 - Sys: 0x5B6 / 0x5BB the last room, 0x5B9 / 0x5BA like room and next room. 0x588 are the bits 32 to 63 of `m_Flag584`.
-- Open: `roomInit` (99.2%, two registers) and `waitPad` (the end of its loop), `process/parked/cGame/`. `cGame.cpp` has all headers now.
+- All functions match. `roomInit` and `waitPad` needed the flag test in two inline functions, one in the other (`isFlag58c(no)` of `Sys.h`, which calls `bitCk`); left (`INCLUDE_DATA`) are the literals of removed functions.
 - `cOmSetParam() { clear(); }` with `clear()` written behind it in the class: the call stays, `clear` stands once in the text (`cCollisionUserData::Entry` is the same).
 - The four corners of the dark picture are written out in `waitDisc` and `waitPad`: `a = b = 0.0f` in an inline function gives `sw $zero`, written in place `mtc1 $zero`.
 - `Move` and the times: `file_30eee8.h`; `Trans`: `cSubScr.h`.

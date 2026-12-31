@@ -6,6 +6,10 @@
    Next: tools/lreg.py on the pseudo of `damage * 2`.
    Seen since: in the game the doubled damage is in $v0 right behind `lui $v0, %hi(g_HeatSys)`. Two temporaries of one block never follow each other in one register (the compiler lengthens
    their lives), so one of the two is not local to the block. 30 forms more excluded: getter for the damage by value and by reference, isHeat(), limit functions, flat returns, a result variable, ?: for the factor.
+   31 December 2026, 35 forms more, all 93.4% or worse: g_HeatSys or its member by reference or pointer from above the tests (82 to 87%), the tests of the flags in one inline function (85 to 90%), as nested ifs, with ||, isFlag();
+   damage as s16, u32, twice in a local, calculated in an inline function; the limit in inline functions with + and -, minimum by value and by reference.
+   What is known: `beql` means that $v0 counts as in use at the start of the block of the damage; `lui $v0, %hi(g_HeatSys + 0x10)` then stands for a value that was made in an earlier block and is made again at its use.
+   Next: a second use of the address of m_HeatMode (or of another constant) in a block in front, which the compiler has removed.
    31 December 2026, 489 more texts, not every combination (forms of the three tests, of the doubling and of the limit; labels by goto, do { } while (0), while, switch; helpers with several returns): 93.4% at best, always the same two places.
    Reading of the two places (not proved): both want one label more at `lw $s0, 0x4C($s2)` or between the load of m_HeatMode and `sll`. A label there keeps $v0 "in use" for the delay slot (beql) and ends the block,
    so that the doubled damage may follow in $v0. It has to survive until the delay slots are filled; none of the forms above keeps one. Next: tools/lreg.py on that block. */

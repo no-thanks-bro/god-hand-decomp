@@ -177,4 +177,8 @@ inline cSys *getSys() { return &Sys; } /* GUESS: the name */
 /* GUESS: the name; 14: classFADE stands still */
 inline bool stopCk(u32 no) { return bitCkTop(&Sys.m_StopFlag2, no); }
 
+/* one of the flags by its number. GUESS: the names */
+inline bool isFlag58c(int no) { return bitCk(Sys.m_Flag58c, no); }
+inline bool isFlag5e4(int no) { return bitCk(Sys.m_Flag5e4, no); }
+
 #endif

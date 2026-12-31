@@ -27,8 +27,8 @@
 - `cMatrix * cVec` is `return cVec(v) *= m;` (`mtx.h`): the result is copied behind the call. A result variable in the operator needs one saved register more.
 - `cObj`: `setId` (0x14e690) sets `m_IdFlag` by the group of the number: 0x80000000 player, 0x40000000 enemy, 0x20000000 `cOm` and `cOl`, 0x10000000 0x500, 0x800000 0x600; each test is the open inline range check, as in
   `cObjBaseArray::SearchOM`. The destructor releases the number in `g_EmdManager` if it `isLoaded` there (== 1), else in `g_DataManager`. 0x14e818: turns `m_Rot.y` to a place, at most by the given angle. 0x14e778: 0x155d60 for each mesh, with 0 and 1.
-- `src/cGameObj.cpp`: the net of ways (`PathFinding.h`: points, lines, `Game.m_Path`); `searchRoute` fills `m_RoutePointNo`, `m_RoutePos`, `m_RouteDirect`. Its three searches are parked, each with its reason.
-  0x2a8a08 to 0x2a9300 are the eleven functions of the C++ library's `sort()` for `NEAR_POINT` (`stl_algo.h`, nine match); they stay assembly until `searchNearPoint` matches, because only that call makes them.
+- `src/cGameObj.cpp`: the net of ways (`PathFinding.h`: points, lines, `Game.m_Path`); `searchRoute` fills `m_RoutePointNo`, `m_RoutePos`, `m_RouteDirect`. Its three searches match.
+  0x2a8a08 to 0x2a9300 are the eleven functions of the C++ library's `sort()` for `NEAR_POINT`: `process/leads/stl_sort.md`.
 - `CamManager` is declared as a `cCamera`; its real class is open.
 - `initHp` is a free inline function: as a member it leaves `sh $a1, 0x548($a0)` behind `getHitCheckPos`, where the game has `sltiu $v0, $v0, 1`, the end of a removed one-line test (something `== 0`); not written, nothing shows of what.
 - `cModel` (`src/cModel.cpp`): the file of a model, its meshes and parts are types in `cModel.h`. `makePacketRate` matches (sizes added up in steps, `frame` set at the top, `do { } while (++frame != 2)`).
@@ -40,10 +40,9 @@
   `V1110`, `V0000`, `V1111` (four floats each) stand in `vec.h`; `vu->mtx[0] = V1110;` (array assignment) is the loop `li 3; lwc1; swc1; bne -1`.
   `m_IdFlag` and the 16 bytes at 0x2D4 are members of `cModel` (`selectLight` and `setMeshMaterial` read them); `cObj` begins at 0x2F0.
 - `cObj` is complete. The frame of the packets in `addOtMeshScr` is `flagTest(Sys.m_FrameNo, 0)`, written twice; with an `int` in a local the two addresses become one. The other functions of `cModel` match with the `int`.
-- `searchRoute` and `searchNearLine` match (three arms with `if (!ChkLine(..)) continue;` and the two stores once behind them); `searchNearPoint` (97.7%) waits for `sort()`: `process/parked/cGameObj/`.
+- `searchRoute` and `searchNearLine` match (three arms with `if (!ChkLine(..)) continue;` and the two stores once behind them). `searchNearPoint` too.
 - `cObjBase::KageDraw` matches: the test at its top is `a && b ? 1 : 0` in an `int`; `x = ...; x = limit2(x, 0.0f, 128.0f);`; the order alpha, `pos.y`, size; `alpha` and `size` declared apart. `KageDir` (0x61a920) belongs to another file.
 - The copy constructor of `cVec` calls `vu0CopyVector()`, one inline function inside another. With `-g` each inline function adds two notes that the loop pass counts as distance, so the address of a temporary vector
   leaves a loop that keeps it in the game. With the same block written in the constructor itself `cEmManage` 0x291010 matches. The change concerns the whole build: for the main session.
   Tried: `tools/check_rules.py` refuses the block there ("a second asm statement in cVec"), so it is not in the header and the whole build was not compared with it.
-- `cGame::roomInit`: the parked text compiles only as a version for `src/cGame.cpp` (`cOmSetParam::clear` is defined twice when the text is put into a copy of the file and compiled elsewhere); not tried again.
 - `cObjBase.cpp`: all functions are written. Left (`INCLUDE_DATA`): the literals "MD", "TM3", "T32" of a removed function, behind the switch table of `R0_scenario` (like `SearchData(m_pData, "TM3", no)` in `cEm00`).

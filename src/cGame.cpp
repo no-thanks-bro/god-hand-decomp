@@ -175,7 +175,154 @@ void cGame::allocObj(u16) {
     initMeshPool(pTbl->m_MeshNum);
 }
 
-INCLUDE_ASM(roomInit__5cGame);
+void cGame::roomInit() {
+    memset(Sys.m_StopFlag, 0, sizeof(Sys.m_StopFlag));
+    memset(&Sys.m_StopFlag2, 0, sizeof(Sys.m_StopFlag2));
+    memset(&Sys.m_Flag5ec, 0, 8);
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && bitCk(&Sys.m_Flag584, 9)) {
+        Cockpit->m_Loading.m_MessNo = 0x3101;
+    }
+    if (!bitCk(&Sys.m_Flag584, 26)) {
+        m_ContinueNum = 0;
+    }
+    if (Sys.m_RoomNo != 0x20 && !flagTest(Sys.m_Flag584, 7)) {
+        while (!bitCk(&Sys.m_Flag584, 10)) {
+            GlobalTask.sleep(1);
+        }
+        g_DataManager.setData(OBJ_ID_PL00, PlFile[0]);
+        g_DataManager.setData(OBJ_ID_PL01, PlFile[1]);
+        const PL_FILE_TBL *pTbl = PlFileTbl;
+        for (int i = 1; pTbl->m_Id != OBJ_ID_NONE; i++) {
+            g_DataManager.setData(pTbl->m_Id, PlFile[pTbl->m_No]);
+            pTbl = &PlFileTbl[i];
+        }
+        bitOn(&Sys.m_Flag584, 7);
+    }
+    if (!flagTest(Sys.m_Flag584, 4)) {
+        NowLoading->executeTask();
+    }
+    u8 costume = CoreSave.getCostumeNo();
+    if (costume != CoreSave.getCostumeNoOld() || bitCk(&Sys.m_Flag584, 55) || flagTest(Sys.m_Flag584, 6)) {
+        switch (costume) {
+        default:
+        case 0:
+            loadPlayer((eObjId)0x100);
+            break;
+        case 1:
+            loadPlayer((eObjId)0x102);
+            break;
+        case 2:
+            loadPlayer((eObjId)0x105);
+            break;
+        case 3:
+            loadPlayer((eObjId)0x10F);
+            break;
+        case 4:
+            loadPlayer((eObjId)0x107);
+            break;
+        case 5:
+            loadPlayer((eObjId)0x110);
+            break;
+        case 6:
+            loadPlayer((eObjId)0x10E);
+            break;
+        case 7:
+            loadPlayer((eObjId)0x111);
+            break;
+        }
+        CoreSave.initCostumeNo(costume);
+    }
+    Sys.m_pPlayer = 0;
+    Sys.m_pHair = 0;
+    WorldTime.roomInit();
+    g_Sce->setRoom();
+    pCamWork->init();
+    Snd.StartRoom();
+    SaveLoad->init();
+    while (!Movie.MoveEndCk()) {
+        GlobalTask.sleep(1);
+    }
+    InitEspWork();
+    InitEmitterWork();
+    clearWork();
+    RoomHeap.clear();
+    loadRoomFile();
+    allocObj(Sys.m_RoomNo);
+    RelSys.loadRoom(Sys.m_RoomNo);
+    g_Sce->roomLoad();
+    Snd.InitRoom();
+    g_CollisionManager.setup();
+    EspSys.roomInit();
+    cFilter_tag.roomInit();
+    World_light_work.roomInit();
+    cVram_work.roomInit();
+    Cockpit->roomInit();
+    g_DmgManage.init();
+    g_CollSolidManage.init();
+    searchEnvData();
+    initScroll();
+    g_CollScr.setData();
+    HideModelMgr::g_Singleton.roomInit();
+    createPlayer();
+    bitOff(Sys.m_Flag58c, 102);
+    bitOff(Sys.m_Flag5e4, 15);
+    g_SaveManager->roomInit();
+    Sys.m_Unknown5D4 = 20;
+    cVram_work.loadStatic((void *)(Sys.m_pRoomHead[4] + (u32)Sys.m_pRoomHead), 1);
+    SubScr->clearHistory();
+    cFilter_tag.func_00299860();
+    Font->roomInit();
+    Message->roomInit();
+    g_SceAt.roomInit();
+    g_ActBtn.roomInit();
+    Door.roomInit();
+    if (Sys.m_RoomNo != 0x20) {
+        g_EmManage.roomInit();
+    }
+    CoreSave.createSaveItem();
+    if (!isFlag58c(60)) {
+        g_EmSet.roomInit();
+        u32 no = 0;
+        if ((CoreSave.m_pSave->m_Flag & 0x4000000) && (Sys.m_RoomNo == 0x4E || Sys.m_RoomNo == 0x4F)) {
+            no = g_CasinoWork.getEntry().m_No + 8;
+        }
+        g_EmSet.setEmData(SearchData(Sys.m_pRoomData, "EMS", no));
+    }
+    if (!isFlag58c(59)) {
+        cOmSetParam omSet;
+        omSet.setOmData(SearchData(Sys.m_pRoomData, "OMS", 0));
+    }
+    CamManager.setAreaData((u32)SearchData(Sys.m_pRoomData, "ACD", 0));
+    g_Sce->roomInit();
+    m_Path.init();
+    if (!isFlag58c(115)) {
+        m_Path.setData(SearchData(Sys.m_pRoomData, "PFD", 0));
+    }
+    m_PathHeight = 0.5f;
+    Sys.m_FrameRate = 2;
+    m_Step = STEP_LOOP;
+    if (!flagTest(Sys.m_Flag584, 4) && !bitCk(&Sys.m_Flag584, 8)) {
+        NowLoading->exitTask();
+    }
+    bitOff(&Sys.m_Flag584, 4);
+    bitOff(&Sys.m_Flag584, 8);
+    World_light_work.Light_curent_set(0);
+    Snd.ChangeRoomBgm();
+    m_NoSubScrTime = 15;
+    if (Sys.m_RoomNo != 0x20) {
+        Getplayer()->m_MutekiTime = 30.0f;
+    }
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && bitCk(&Sys.m_Flag584, 9)) {
+        Cockpit->m_Loading.m_MessNo = cCockLoading::MESS_NONE;
+    }
+    bitOff(&Sys.m_Flag584, 9);
+    bitOff(&Sys.m_Flag584, 6);
+    bitOff(&Sys.m_Flag584, 26);
+    bitOff(&Sys.m_Flag584, 1);
+    bitOff(&Sys.m_Flag584, 55);
+    bitOff(&Sys.m_Flag584, 24);
+    bitOff(&Sys.m_StopFlag2, 25);
+}
 
 void cGame::gameLoop() {
     FrameTime = *T1_COUNT;
@@ -324,7 +471,51 @@ void cGame::waitDisc() {
     }
 }
 
-INCLUDE_ASM(waitPad__5cGame);
+/* GUESS: the name */
+inline void setFlag(u32 &flag, u32 value) { flag = value; }
+
+void cGame::waitPad() {
+    if (flagTest(Sys.m_Flag584, 3) || isFlag5e4(27) || isFlag5e4(29) || isFlag5e4(30) ||
+        isFlag5e4(25) || isFlag5e4(62)) {
+        return;
+    }
+    if (Sys.m_RoomNo == 0x20 || Game.m_Step != STEP_LOOP || Sys.m_Pad[0].m_Connected) {
+        return;
+    }
+    u32 stop = Sys.m_StopFlag2;
+    Cockpit->m_Mess.SetMessNo(0x3007, 256.0f, 220.0f, 0);
+    bitOn(&Sys.m_StopFlag2, 25);
+    bitOn(&Sys.m_StopFlag2, 17);
+    while (1) {
+        if (Sys.m_Language == cSys::LANGUAGE_JP) {
+            if (Sys.m_Pad[0].m_Push & 0x20) {
+                break;
+            }
+        } else {
+            if (Sys.m_Pad[0].m_Push & 0x40) {
+                break;
+            }
+        }
+        Cockpit->move();
+        Cockpit->trans();
+        f32 pos[4][4];
+        GP_INFO info;
+        memset(&info, 0, sizeof(info));
+        info.m_Flag |= GP_INFO::TEST;
+        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+        pos[0][0] = pos[1][0] = 0.0f;
+        pos[0][1] = pos[2][1] = 0.0f;
+        pos[2][0] = pos[3][0] = DISPLAY_WF;
+        pos[1][1] = pos[3][1] = DISPLAY_HF;
+        pos[0][2] = pos[1][2] = pos[2][2] = pos[3][2] = 65535.0f;
+        pos[0][3] = pos[1][3] = pos[2][3] = pos[3][3] = 1.0f;
+        Gp_draw_poly4(pos, 0x80000000, 1, &info, OT_TYPE_6, 5);
+        GlobalTask.sleep(1);
+    }
+    setFlag(Sys.m_StopFlag2, stop);
+    Cockpit->m_Mess.m_MessNo = cCockMess::MESS_NONE;
+    GlobalTask.sleep(1);
+}
 
 void cGame::checkPath() {
     if (bitCk(Sys.m_Flag58c, 115)) {
@@ -352,4 +543,4 @@ void searchEnvData() {
     Sys.m_pEnv = SearchData(Sys.m_pRoomData, "ENV", 0);
 }
 
-INCLUDE_INLINE(clear__11cOmSetParam, 12);
+INCLUDE_DATA

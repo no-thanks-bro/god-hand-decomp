@@ -11,6 +11,8 @@
 #include "motion_math.h"
 #include "range.h"
 #include "seqData.h"
+#include <stl_algo.h>
+#include <stl_function.h>
 
 /* The point and the line of the net of ways that are nearest to pos; 0: none. check: nothing of the scenery stands between. GUESS: the names */
 PATH_POINT *searchNearPoint(const cVec &pos, int check);
@@ -158,7 +160,99 @@ u8 cGameObj::getRoutePos(cVec &pos) {
     return m_RouteDirect;
 }
 
-INCLUDE_ASM(searchNearPoint__FRC4cVeci);
+/* a point of the net of ways and how far away it is, squared */
+struct NEAR_POINT {
+    PATH_POINT *m_pPoint;
+    f32 m_Dist;
+};
+inline bool operator<(const NEAR_POINT &a, const NEAR_POINT &b) { return a.m_Dist < b.m_Dist; }
+struct NEAR_POINT_LESS : public binary_function<NEAR_POINT, NEAR_POINT, bool> {
+    bool operator()(const NEAR_POINT &a, const NEAR_POINT &b) const { return a < b; }
+};
+
+/* of sort() for these points, not written in C++ yet */
+template <>
+void __adjust_heap(NEAR_POINT *first, int holeIndex, int len, NEAR_POINT value, NEAR_POINT_LESS comp);
+template <>
+void __make_heap(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT_LESS comp, NEAR_POINT *, int *);
+template <>
+void sort_heap(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT_LESS comp);
+template <>
+void __partial_sort(NEAR_POINT *first, NEAR_POINT *middle, NEAR_POINT *last, NEAR_POINT *, NEAR_POINT_LESS comp);
+template <>
+void __introsort_loop(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT *, int depthLimit, NEAR_POINT_LESS comp);
+template <>
+void __insertion_sort(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT_LESS comp);
+template <>
+void __unguarded_insertion_sort_aux(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT *, NEAR_POINT_LESS comp);
+
+/* what these seven call */
+template void __push_heap(NEAR_POINT *first, int holeIndex, int topIndex, NEAR_POINT value, NEAR_POINT_LESS comp);
+template NEAR_POINT *__unguarded_partition(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT pivot, NEAR_POINT_LESS comp);
+template void __unguarded_linear_insert(NEAR_POINT *last, NEAR_POINT value, NEAR_POINT_LESS comp);
+
+/* whether something of the scenery stands between two places */
+inline int isBlocked(const cVec &from, const cVec &to) {
+    return ChkLine(from, to, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true);
+}
+
+/* The nearest point of the net of ways on the height of pos. check: nothing stands between the two. */
+PATH_POINT *searchNearPoint(const cVec &pos, int check) {
+    PathFinding *path = Game.getPath();
+    NEAR_POINT list[8];
+    int farthest = 0;
+    for (int i = 0; i < 8; i++) {
+        list[i].m_pPoint = NULL;
+        list[i].m_Dist = 600.0f * 600.0f;
+    }
+    for (int i = 0; i < path->m_PointNum; i++) {
+        PATH_POINT *point = path->getPoint(i);
+        f32 dist = capVu0LengthSq(point->m_Pos - pos);
+        f32 height = fpuAbs(point->m_Pos.y - pos.y);
+        if (dist < list[farthest].m_Dist && height < 1.0f) {
+            list[farthest].m_pPoint = point;
+            list[farthest].m_Dist = dist;
+            farthest = 0;
+            for (int j = 1; j < 8; j++) {
+                if (list[farthest].m_Dist < list[j].m_Dist) {
+                    farthest = j;
+                }
+            }
+        }
+    }
+    sort(list, list + 8, NEAR_POINT_LESS());
+    if (check) {
+        for (int i = 0; i < 4; i++) {
+            if (list[i].m_pPoint && isBlocked(pos, list[i].m_pPoint->m_Pos)) {
+                list[i].m_pPoint = NULL;
+            }
+        }
+    }
+    bool found = false;
+    for (int i = 0; i < 4; i++) {
+        if (list[i].m_pPoint) {
+            found = true;
+        }
+    }
+    if (!found) {
+        for (int i = 4; i < 8; i++) {
+            if (list[i].m_pPoint && isBlocked(pos, list[i].m_pPoint->m_Pos)) {
+                list[i].m_pPoint = NULL;
+            }
+        }
+    } else {
+        for (int i = 4; i < 8; i++) {
+            list[i].m_pPoint = NULL;
+        }
+    }
+    for (int i = 0; i < 8; i++) {
+        if (list[i].m_pPoint) {
+            return list[i].m_pPoint;
+        }
+    }
+    return NULL;
+}
+
 
 PATH_LINE *searchNearLine(const cVec &pos, int check) {
     PathFinding *path = Game.getPath();
@@ -327,24 +421,16 @@ void cGameObj::fadeNearCamera(const cVec *pPos) {
     }
 }
 
-INCLUDE_ASM(__push_heap__H4ZP10NEAR_POINTZiZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X11X11X21X31_v);
+INCLUDE_INLINE(__adjust_heap__H4ZP10NEAR_POINTZiZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X11X11X21X31_v, 232);
 
-INCLUDE_ASM(__adjust_heap__H4ZP10NEAR_POINTZiZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X11X11X21X31_v);
+INCLUDE_INLINE(__make_heap__H4ZP10NEAR_POINTZ15NEAR_POINT_LESSZ10NEAR_POINTZi_X01X01X11PX21PX31_v, 180);
 
-INCLUDE_ASM(__make_heap__H4ZP10NEAR_POINTZ15NEAR_POINT_LESSZ10NEAR_POINTZi_X01X01X11PX21PX31_v);
+INCLUDE_INLINE(sort_heap__H2ZP10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X11_v, 228);
 
-INCLUDE_ASM(sort_heap__H2ZP10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X11_v);
+INCLUDE_INLINE(__partial_sort__H3ZP10NEAR_POINTZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X01PX11X21_v, 280);
 
-INCLUDE_ASM(__partial_sort__H3ZP10NEAR_POINTZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X01PX11X21_v);
+INCLUDE_INLINE(__introsort_loop__H4ZP10NEAR_POINTZ10NEAR_POINTZiZ15NEAR_POINT_LESS_X01X01PX11X21X31_v, 420);
 
-INCLUDE_ASM(__unguarded_partition__H3ZP10NEAR_POINTZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X11X21_X01);
+INCLUDE_INLINE(__insertion_sort__H2ZP10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X11_v, 268);
 
-INCLUDE_ASM(__introsort_loop__H4ZP10NEAR_POINTZ10NEAR_POINTZiZ15NEAR_POINT_LESS_X01X01PX11X21X31_v);
-
-INCLUDE_ASM(__unguarded_linear_insert__H3ZP10NEAR_POINTZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X11X21_v);
-
-INCLUDE_ASM(__insertion_sort__H2ZP10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X11_v);
-
-INCLUDE_ASM(__unguarded_insertion_sort_aux__H3ZP10NEAR_POINTZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X01PX11X21_v);
-
-INCLUDE_ASM(__final_insertion_sort__H2ZP10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X11_v);
+INCLUDE_INLINE(__unguarded_insertion_sort_aux__H3ZP10NEAR_POINTZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X01PX11X21_v, 120);

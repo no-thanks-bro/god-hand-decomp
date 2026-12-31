@@ -20,8 +20,8 @@ class cOmSetParam {
 public:
     cOmSetParam() { clear(); }
     void clear() {
-        m_pSet = 0;
         m_pFile = 0;
+        m_pSet = 0;
     }
     int checkData(void *pData);
     int setOmData(void *pData);
