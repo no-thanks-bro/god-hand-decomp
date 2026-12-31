@@ -1,3 +1,4 @@
+#include <new>
 #include "cAdx.h"
 #include "aixp.h"
 #include "cSnd.h"
@@ -8,13 +9,12 @@
 #include "sde_system.h"
 #include "sde_str.h"
 #include "sde_ssq.h"
-#include "include_asm.h"
 #include "stageData.h"
 #include <string.h>
 
 cAdx Sde_player[SDE_VOICE_LONG];
 SDE_SYSTEM_WORK Sde_system;
-SDE_RPC Sde_rpc;
+SDE_RPC Sde_rpc __attribute__((aligned(64)));
 
 short deciBelTbl[128] = {
     -960, -421, -361, -325, -300, -281, -265, -252, -240, -230, -221, -212, -205, -198, -192, -186,
@@ -1075,7 +1075,33 @@ int SdeIssIsUse() {
     return Sde_system.m_VoiceNum[SDE_SYSTEM_WORK::NUM_ISS] != 0;
 }
 
-INCLUDE_ASM(SdeIssDistSet);
+int SdeIssDistSet(SDE_ISS_TBL *tbl, short dist) {
+    short val;
+    int ret;
+
+    SDE_ISS_HED *iss = &Sde_iss_hed[tbl->m_BlkNo];
+    if (iss->m_pCurve == 0) {
+        return 0;
+    }
+    if (tbl->m_Attr & SDE_ISS_TBL::ATTR_NO_DIST) {
+        return 0;
+    }
+    ret = SdeCurveVolGet(dist, tbl, &val);
+    if (ret == -1) {
+        return -1;
+    }
+    if (ret == 0) {
+        tbl->m_SrdVol = tbl->m_SteVol = tbl->m_SteVol * val / 127;
+    }
+    ret = SdeCurvePitchGet(dist, tbl, &val);
+    if (ret == -1) {
+        return -1;
+    }
+    if (ret == 0) {
+        tbl->m_PitchAdd = val;
+    }
+    return 0;
+}
 
 
 int SdeIssDirSet(SDE_ISS_TBL *tbl, short ang) {

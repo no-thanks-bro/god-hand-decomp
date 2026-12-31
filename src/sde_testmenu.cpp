@@ -1,8 +1,8 @@
 #include "sde_testmenu.h"
 #include "cAdxTest.h"
 #include "cAdx.h"
-#include "include_asm.h"
 #include <string.h>
+#include "include_asm.h"
 
 cAdxTest *Sde_adx_test = 0;
 
@@ -466,7 +466,60 @@ void SdeTestCursorDisp(sdeTestMenu *menu) {
     DebugPrintf(46, y, 12, "<");
 }
 
-INCLUDE_ASM(SdeTestItemDisp);
+void SdeTestItemDisp(sdeTestMenu *menu) {
+    SDE_TEST_ITEM *item = 0;
+    short val16 = 0;
+    signed char val8 = 0;
+    int x = 3;
+    int y = 15;
+
+    switch (menu->m_Kind) {
+    case sdeTestMenu::KIND_ISS:
+        item = &Sde_test_item_iss[menu->m_Item];
+        break;
+    case sdeTestMenu::KIND_STR:
+        item = &Sde_test_item_str[menu->m_Item];
+        break;
+    case sdeTestMenu::KIND_SSQ:
+        item = &Sde_test_item_ssq[menu->m_Item];
+        break;
+    }
+    DebugPrintf(x, y, 13, "-- TABLE PARAMETER --");
+    switch (item->m_Edit) {
+    case SDE_TEST_ITEM::EDIT_NONE:
+        DebugPrintf(x, 17, 8, "NO-OPERATION");
+        break;
+    case SDE_TEST_ITEM::EDIT_VAL:
+        if (item->m_Type == SDE_TEST_ITEM::TYPE_CHAR) {
+            val8 = *(signed char *)item->m_pVal;
+        } else {
+            val16 = *(short *)item->m_pVal;
+        }
+        if (item->m_Type == SDE_TEST_ITEM::TYPE_CHAR) {
+            DebugPrintf(x, 17, 8, "NOW    : %5d(%04XH)", val8, val8);
+        } else {
+            DebugPrintf(x, 17, 8, "NOW    : %5d(%04XH)", val16, val16);
+        }
+        DebugPrintf(x, 19, 8, "MIN    : %5d(%04XH)", item->m_Min, item->m_Min);
+        DebugPrintf(x, 20, 8, "MAX    : %5d(%04XH)", item->m_Max, item->m_Max);
+        DebugPrintf(x, 22, 13, "----- CONTROLER -----");
+        DebugPrintf(x, 24, 8, "LR     : %5d(%04XH)", item->m_Step, item->m_Step);
+        DebugPrintf(x, 25, 8, "LR + R1: %5d(%04XH)", item->m_StepFast, item->m_StepFast);
+        DebugPrintf(x, 26, 8, "LR + { :   MIN / MAX");
+        break;
+    case SDE_TEST_ITEM::EDIT_FLAG:
+        switch (item->m_Type) {
+        case SDE_TEST_ITEM::TYPE_STR_TYPE:
+        case SDE_TEST_ITEM::TYPE_SSQ_TYPE:
+            DebugPrintf(x, 17, 8, "FLAG   :         %02XH", *(unsigned char *)item->m_pVal);
+            break;
+        default:
+            DebugPrintf(x, 17, 8, "FLAG   :       %04XH", *(unsigned short *)item->m_pVal);
+            break;
+        }
+        break;
+    }
+}
 
 void SdeTestStrWorkDisp(sdeTestMenu *menu) {
     SDE_STR_WORK *work = &Sde_str_work[0];
@@ -563,7 +616,43 @@ int SdeTestBlkNoMove(sdeTestMenu *menu) {
     return 0;
 }
 
-INCLUDE_ASM(SdeTestBlkSearch);
+short SdeTestBlkSearch(sdeTestMenu *menu, short blk, short add) {
+    short max = menu->m_BlkMax[menu->m_Kind];
+    SDE_ISS_HED *iss;
+    SDE_STR_HED *str;
+    SDE_SSQ_HED *ssq;
+
+    for (short i = 0; i < max; i++) {
+        if (blk < 0) {
+            blk = max - 1;
+        }
+        if (blk >= max) {
+            blk = 0;
+        }
+        switch (menu->m_Kind) {
+        case sdeTestMenu::KIND_ISS:
+            iss = &Sde_iss_hed[blk];
+            if (iss->m_TblMax) {
+                return blk;
+            }
+            break;
+        case sdeTestMenu::KIND_STR:
+            str = &Sde_str_hed[blk];
+            if (str->m_TblMax) {
+                return blk;
+            }
+            break;
+        case sdeTestMenu::KIND_SSQ:
+            ssq = &Sde_ssq_hed[blk];
+            if (ssq->m_TblMax) {
+                return blk;
+            }
+            break;
+        }
+        blk += add;
+    }
+    return -1;
+}
 
 void SdeTestTblGet(sdeTestMenu *menu) {
     short blk = menu->m_BlkNo[menu->m_Kind];
@@ -1028,7 +1117,46 @@ void SdeTestVolDisp(sdeTestMenu *menu) {
 const char *Sde_test_kind_name[] = {"I.S.S.", "STREAM", "S.SEQ "};
 void (*Sde_test_stat_disp[])(sdeTestMenu *) = {SdeTestIssStatDisp, SdeTestStrStatDisp, SdeTestSsqStatDisp};
 
-INCLUDE_ASM(SdeTestInfoDisp);
+void SdeTestInfoDisp(sdeTestMenu *menu) {
+    short blk;
+    short req;
+    short max;
+    SDE_SYSTEM_WORK *sys = &Sde_system;
+    int x = 3;
+
+    DebugPrintf(x, 3, 8, "TABLE  : %s", Sde_test_kind_name[menu->m_Kind]);
+    Sde_test_stat_disp[menu->m_Kind](menu);
+    max = 0;
+    blk = menu->m_BlkNo[menu->m_Kind];
+    req = menu->m_ReqNo[menu->m_Kind];
+    switch (menu->m_Kind) {
+    case sdeTestMenu::KIND_ISS:
+        max = Sde_iss_hed[blk].m_TblMax - 1;
+        break;
+    case sdeTestMenu::KIND_STR:
+        max = Sde_str_hed[blk].m_TblMax - 1;
+        break;
+    case sdeTestMenu::KIND_SSQ:
+        max = Sde_ssq_hed[blk].m_TblMax - 1;
+        break;
+    }
+    DebugPrintf(x, 6, 8, "BLK_NO : %4d", blk);
+    DebugPrintf(x, 7, 8, "REQ_NO : %4d / %4d", req, max);
+    DebugPrintf(x, 8, 8, "SND_ID :   %08XH", menu->m_SndId);
+    DebugPrintf(x, 10, 13, "--  SYSTEM VOLUME  --");
+    DebugPrintf(x, 12, 8, "MASTER : %4d / %4d", sys->m_Vol.m_MasterBgm, sys->m_Vol.m_MasterSe);
+    switch (menu->m_Kind) {
+    case sdeTestMenu::KIND_ISS:
+        DebugPrintf(x, 13, 8, "I.S.S. : %4d / %4d", sys->m_Vol.field_0x04, sys->m_Vol.m_AdjIssSe);
+        break;
+    case sdeTestMenu::KIND_STR:
+        DebugPrintf(x, 13, 8, "STREAM : %4d / %4d", sys->m_Vol.m_AdjStrBgm, sys->m_Vol.m_AdjStrSe);
+        break;
+    case sdeTestMenu::KIND_SSQ:
+        DebugPrintf(x, 13, 8, "S.SEQ  : %4d / %4d", sys->m_Vol.m_AdjSsqBgm, sys->m_Vol.m_AdjSsqSe);
+        break;
+    }
+}
 
 void SdeTestIssStatDisp(sdeTestMenu *menu) {
     int stat;
@@ -1164,12 +1292,7 @@ void SdeTestEfxSet(sdeTestMenu *menu) {
     }
 }
 
-void SdeTestEfxOff(sdeTestMenu *menu) {
-    SDE_EFX *efx = &menu->m_Efx[menu->m_Core];
-
-    efx->m_Type = 0;
-    SdeEfxSet(menu->m_Core, efx);
-}
+INCLUDE_ASM(SdeTestEfxOff);
 
 int SdeTestEfxItemMove(sdeTestMenu *menu) {
     signed char old = menu->m_EfxItem;
@@ -1227,7 +1350,70 @@ int SdeTestEfxEdit(sdeTestMenu *menu) {
     return 0;
 }
 
-INCLUDE_ASM(SdeTestEfxDisp);
+/* the effects that take a delay */
+inline int SdeEfxDelayCheck(unsigned short type) {
+    return type == SDE_EFX::TYPE_ECHO || type == SDE_EFX::TYPE_DELAY;
+}
+
+void SdeTestEfxDisp(sdeTestMenu *menu) {
+    SDE_EFX *efx = &menu->m_Efx[0];
+    SDE_TEST_ITEM *item;
+    int x = 29;
+    int y = 3;
+
+    for (int i = 0; i < SDE_SYSTEM_WORK::CORE_MAX; i++, efx++) {
+        int color;
+        int color2;
+        int top;
+
+        color = menu->m_Core == i ? 13 : 8;
+        DebugPrintf(x, y, color, "CORE %d   : %s", i, Sde_test_efx_name[efx->m_Type]);
+        color = menu->m_Core == i ? 8 : 15;
+        DebugPrintf(x, y + 2, color, "EFX TYPE : %3d", efx->m_Type);
+        DebugPrintf(x, y + 3, color, "EFX FLAG : %3d", efx->m_Flag);
+        DebugPrintf(x, y + 4, color, "DEPTH L  : %3d", efx->m_DepthL);
+        DebugPrintf(x, y + 5, color, "DEPTH R  : %3d", efx->m_DepthR);
+        color2 = color;
+        if (color == 8 && !SdeEfxDelayCheck(efx->m_Type)) {
+            color2 = 15;
+        }
+        DebugPrintf(x, y + 6, color2, "DELAY    : %3d", efx->m_Delay);
+        DebugPrintf(x, y + 7, color2, "FEEDBACK : %3d", efx->m_FeedBack);
+        if (efx->m_Size == 0) {
+            top = efx->m_EndAdrs;
+        } else {
+            top = efx->m_EndAdrs - efx->m_Size + 1;
+        }
+        DebugPrintf(x, y + 8, color, "EFX SIZE : %08XH", efx->m_Size);
+        DebugPrintf(x, y + 9, color, "TOP ADRS : %08XH", top);
+        DebugPrintf(x, y + 10, color, "END ADRS : %08XH", efx->m_EndAdrs);
+        y += 12;
+    }
+    item = &Sde_test_item_efx[menu->m_Core][menu->m_EfxItem];
+    int line = menu->m_Core * 12 + 3;
+    DebugPrintf(27, item->m_Y + line, 12, ">");
+    DebugPrintf(44, item->m_Y + line, 12, "<");
+    y = (line + item->m_Y) * 8;
+    Sde_test_efx_frame[0][0] = 224;
+    Sde_test_efx_frame[0][1] = y;
+    Sde_test_efx_frame[1][0] = 352;
+    Sde_test_efx_frame[1][1] = y;
+    Sde_test_efx_frame[2][0] = 224;
+    Sde_test_efx_frame[2][1] = y + 8;
+    Sde_test_efx_frame[3][0] = 352;
+    Sde_test_efx_frame[3][1] = y + 8;
+    DrawRect(Sde_test_efx_frame, 0x80006060, 0);
+    y = line * 8;
+    Sde_test_efx_frame[0][0] = 212;
+    Sde_test_efx_frame[0][1] = y - 4;
+    Sde_test_efx_frame[1][0] = 404;
+    Sde_test_efx_frame[1][1] = y - 4;
+    Sde_test_efx_frame[2][0] = 212;
+    Sde_test_efx_frame[2][1] = y + 92;
+    Sde_test_efx_frame[3][0] = 404;
+    Sde_test_efx_frame[3][1] = y + 92;
+    DrawRect(Sde_test_efx_frame, 0x80006000, 0);
+}
 
 void SdeTestEfxItemDisp(sdeTestMenu *menu) {
     SDE_EFX *efx = &menu->m_Efx[menu->m_Core];

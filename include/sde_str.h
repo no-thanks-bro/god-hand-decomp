@@ -64,7 +64,7 @@ struct SDE_STR_PCM {
 };
 
 struct SDE_STR_HED {
-    short m_TblMax;               /* 0x00 */
+    int m_TblMax;                 /* 0x00 */
     SDE_STR_TBL *m_pTbl;          /* 0x04 */
     int field_0x08;               /* 0x08 */
     SDE_STR_PCM *m_pPcm;          /* 0x0C */

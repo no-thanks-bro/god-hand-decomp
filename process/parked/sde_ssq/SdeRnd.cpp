@@ -1,5 +1,7 @@
-/* 86.4%, only registers: rnd needs $v0 and ret $a0, ours has them the other way round (3 places). The three loads of m_Rnd (lh, lhu, lhu) are right: (short), a 16 bit sum, and the test.
-   The value in the `if` has to be made in two steps, else the compiler writes movz in place of the branch. Excluded: types and order of ret and rnd, 4 minutes of tools/permute.py. Next: another return type of the function. */
+/* 86.4%, only registers: rnd needs $v0 and ret $a0, ours has them the other way round (3 places).
+   Cause: ret is only used for the return value, so it prefers $v0 and rnd keeps away from it (global.c, regs_someone_prefers); and cse makes ret, which lives longer, the first of the two copies (`ret = expr; rnd = ret`).
+   Nearest: ret set in both arms with rnd as unsigned short (86.96%): rnd gets $v0, but one andi 0xFFFF too many and ret in $v1.
+   Excluded: about 1500 combinations of the types of rnd, ret and a third copy, m_Rnd++ in one arm and the store in the other, an inline function around it, 4 minutes of tools/permute.py. */
 unsigned char SdeRnd() {
     SDE_SYSTEM_WORK *sys = &Sde_system;
     short x = (short)sys->m_Rnd * 3;

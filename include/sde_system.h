@@ -29,6 +29,8 @@ struct SDE_SYSTEM_NOW {
 /* the effect of one half of the sound processor */
 struct SDE_EFX {
     enum {
+        TYPE_ECHO = 7,
+        TYPE_DELAY = 8,
         TYPE_MAX = 10,
         DEPTH_MAX = 128,
         PARAM_MAX = 127

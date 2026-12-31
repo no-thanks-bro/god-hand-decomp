@@ -24,7 +24,7 @@ void SdeIssVolReset() {
 int SdeStrTblGet(short blk, short req, SDE_STR_TBL *tbl) {
     SDE_STR_HED *hed = &Sde_str_hed[blk];
 
-    if (req >= hed->m_TblMax) {
+    if (req >= (short)hed->m_TblMax) {
         SdeStrTblClear(blk, req, tbl);
         return -1;
     }

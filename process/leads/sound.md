@@ -57,20 +57,27 @@ without the `nop; nop`, six of them right behind other calculations (0x372cb0, 0
 **Open.** `aixpCheckEnd` compares with 5, the end of an ADX sound, which an AIX sound (3) never reaches. The `goto vol` in the four `...EditVol` (`adxEditVol` is the shortest to try on) stays. Why: the shared call stands directly behind the second arm and the first arm jumps to it; when the first arm has a call of its own, the compiler joins the two stores in front of that call first (94%). So the call must stand once in the source, between the arms for the stick and those for the keys.
 Excluded, besides the forms above: inline test of a key, for both pairs or the first one, with `int` or `bool` or on a local copy of the keys (78 to 88%, the common test stays); an inline function per pair that returns whether it changed something (63%); an inline setter for the volume (94%); the pairs nested under one condition (88%). Left: only a macro with a jump in it. The meaning of `SDE_RESET_PAN`, `BE_END` and `BE_ERROR` is a guess: the code of the voices (0x37bf10 on) and 0x3774a8 decide it.
 
-**`sde_testmenu`** (written; 48 of 52 match; open and parked: `SdeTestEfxDisp`, `SdeTestInfoDisp`, `SdeTestBlkSearch`, `SdeTestItemDisp`). `include/sde_testmenu.h` has all members of `sdeTestMenu` (`Sde_test_menu`) and the names of the 52 functions. A list of `SDE_TEST_ITEM` gives the value, line, type and range of every line of a page.
+**`sde_testmenu`** (every function matches; `SdeTestEfxDisp` asked for the corners stored one after the other, one `color` for title and lines, and `color2 = color` right in front of its test). `include/sde_testmenu.h` has all members of `sdeTestMenu` (`Sde_test_menu`) and the names of the 52 functions. A list of `SDE_TEST_ITEM` gives the value, line, type and range of every line of a page.
+`m_TblMax` of `SDE_STR_HED` is an `int`. `int x = 3; int y = 15;` at the top (one call with `y`) and `max = 0;` behind the call through a table, not at the declaration, gave the last two.
 What solved the rest: a local that is passed as a `short` place is an `int` in the source (`int x = 27;`: the compiler then shifts it at each call behind a branch);
 the effect values in `SDE_EFX` are signed, their test is `x < 0 || x > MAX`. For the end of the file: its literals begin with `bad_alloc` (`<string>`) and have `out of memory`, `%02d` behind those of `SdeTestMenuDisp`: nothing here uses them.
 
-**`sde_system`**: every function matches; `SdeIssDistSet` is parked until the literals of the file fit (its head comment says what is left). The methods of `ADX_WORK` and `AIX_WORK` (`include/cAdx.h`) do the work of `cAdx`.
+**`sde_system`**: complete; `#include <new>` first gives "bad_alloc", its `.data` begins with `deciBelTbl` (0x3f2060), its `.bss` with `Sde_player` (0x76a600), that of `sde_ssq` with `Sde_voice_out` (0x76a9c0). The methods of `ADX_WORK` and `AIX_WORK` (`include/cAdx.h`) do the work of `cAdx`.
 `sde_ssq` (0x375860, should be called `sde_ssq`: the entry in `config/compiler.json` has to change with it; `include/sde_ssq.h`): calls of the IOP, the sequences, the inner half of the streams, the start of all work, the curves of the distance and the table of the pan. Open and parked: `SdeStrTrkPlay` (91.8%), `SdeRnd` (86.4%), `SdePanVolGet` (97.0%), only registers or one place in the order.
 A sequence is a list of commands of 0x10 bytes (`SDE_SSQ_CMD`, functions in `Sde_ssq_cmd`); `m_OwnerId`, `m_OwnerNo`, `m_OwnerTrk` of a request or voice
 name the sequence or stream it belongs to. `func_00378540` is `SdeTestMenuInit`.
 
 **What solved `sde_ssq` and `sde_system`.** Loops as for the voices (`&X[i]` inside, no counted pointer). A table through a local for its head (`iss = &Sde_iss_hed[blk]; iss->m_pCurve`) and for its entry (`tbl = &iss->m_pTbl[req]; *tbl = ...`).
-The four bytes `m_Free` are cleared in the order 1, 0, 3, 2. `SdeCurveVolGet` / `SdeCurvePitchGet` have one `return 0` for three ways (`goto end`, FAKE).
+The four bytes `m_Free` are cleared in the order 1, 0, 3, 2. `SdeCurveVolGet` / `SdeCurvePitchGet` have one `return 0` for three ways (`goto end`, FAKE). The way out must be joined before the registers are given (a `return 0` of its own puts `$v0 = 0` in front of the calculation: 65.7%).
+Excluded: a result variable, the test of the end inside of the loop or behind it, `if / else if / else continue` with one `return 0` in the loop, an inline function for the search or the calculation.
 Not begun with the four bytes `bool`: the `goto vol` of the four `...EditVol`, the `goto end` of `SdeCurveVolGet` / `SdeCurvePitchGet`; then `searchNearPoint` of `cGameObj`.
 
 **`-mvu0-use-vf0-vf15` is not set for the sound files** (compared with and without it, all ten): `SdeVoiceStatGet` (match -> 69.7%) and `SdeVoiceMain` (match -> 63.4%) of `sde_adx`, plain loops without a FAKE, match only without it,
 and the parked `SdeTestEfxDisp` falls from 75.8 to 21.1%. So their loops ask for T = 64, not 79. Nothing gets better with it; in the other nine files no function that matches changes, so these do not tell.
 
 **`.bss` of the pages.** The buffers `name` of the functions that open a file: 0x77be80 `sde_adx`, 0x77bf80 `sde_aix` (complete), the C++ library goes on at 0x77c080. What lies in front (0x76a600 on, the work of the driver) still belongs to `lib` in `config/sections.csv`.
+
+**`sde_testmenu` is three files** (not split yet; until then `SdeTestEfxOff` is parked, though it matches). Its `.rodata` (0x45b160 to 0x45c028) shows it: "%02d" and "out of memory" stand behind the texts of `SdeTestMenuDisp`;
+"out of memory" comes from a template of `<string>`, which the compiler writes at the end of a file. So the first file ends with `SdeTestMenuDisp`, the second begins with `SdeTestIss`, without `<string>` in it.
+`SdeTestEfxItemDisp` has its own copies of six texts that `SdeTestItemDisp` and `SdeTestIssStatDisp` have too ("-- TABLE PARAMETER --", "STOP"): the compiler joins equal texts of one file, so a third file begins at it or
+at an earlier function of the effect page (`SdeTestEfxInit`). "%02d": a removed function of the first file.
