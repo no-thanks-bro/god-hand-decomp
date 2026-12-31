@@ -1282,7 +1282,138 @@ void cR501::MakeBoss2() {
     displayScrollLayer(80, false);
 }
 
-INCLUDE_ASM(EmControlTask__5cR501P5cR501);
+/* GUESS: the name */
+inline bool isNotSame(const int &a, const int &b) { return a != b; }
+
+void cR501::EmControlTask(cR501 *room) {
+    /* the enemies that come one group after the other; the better the hits, the later it begins */
+    static const int EmNo[] = {1, 2, 0, NO_GROUP_END, 4, 5, 3, NO_GROUP_END, 7, 8, 6, NO_GROUP_END,
+                               10, 11, 9, NO_GROUP_END, 13, 14, 12, NO_GROUP_END, NO_END};
+
+    while (1) {
+        if (room->m_pShip && room->m_IsCannonEnd == 1) {
+            EnemyShip::Ship &ship = room->m_pShip->m_Ship;
+            if (ship.m_IsLeaving) {
+                break;
+            }
+            if (ship.m_IsSunk) {
+                break;
+            }
+        }
+        Sce()->sleep(1);
+    }
+    room->m_IsVillager = 0;
+    if (!room->m_pShip->m_Ship.m_IsLost) {
+        Snd.SetBgmState(BGM_STATE_2);
+        Sce()->startSoftEvent(SOFT_EVENT_0);
+        Sce()->setCam("A01");
+        if (room->m_pShip) {
+            SetEffectParts((eEffDataType)1, (eEffId)1, room->m_pShip->m_pParts[0], -2, -room->m_pShip->m_Ship.m_Start.x,
+                           -room->m_pShip->m_Ship.m_Start.y, -room->m_pShip->m_Ship.m_Start.z, 1.0f, -1);
+        }
+        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        Sce()->sleep(30);
+        Sce()->waitCam();
+        Sce()->endSoftEvent();
+        int no = 0;
+        int group = 0;
+        int rest = 0;
+        int damage = room->m_pShip->m_Ship.m_Damage;
+        if (damage >= 15) {
+            group = 5;
+            rest = damage - 15;
+        } else if (damage >= 12) {
+            group = 4;
+            rest = damage - 12;
+        } else if (damage >= 9) {
+            group = 3;
+            rest = damage - 9;
+        } else if (damage >= 6) {
+            group = 2;
+            rest = damage - 6;
+        } else if (damage >= 3) {
+            group = 1;
+            rest = damage - 3;
+        } else if (damage > 0) {
+            group = 0;
+            rest = damage;
+        }
+        for (int i = 0; i < group; i++) {
+            while (isNotSame(EmNo[no], NO_GROUP_END)) {
+                no++;
+            }
+            no++;
+        }
+        no += rest;
+        room->m_pShip->arrive();
+        Sce()->startSoftEvent(SOFT_EVENT_0);
+        cVec pos[3];
+        for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {
+            cEmWrap em(EmNo[no + i]);
+            g_EmSet.setEm(em.m_No);
+            pos[i] = em.getPos();
+        }
+        Sce()->setCam("A02");
+        if (room->m_pShip) {
+            KillEffect((eEffDataType)1, (eEffId)1, (eEspEraseMode)2);
+        }
+        while (!Sce()->isCamEnd()) {
+            for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {
+                cEmWrap wrap(EmNo[no + i]);
+                cEmBase *em = g_EmManage.GetEm(wrap.m_No);
+                cVec place(pos[i]);
+                place.z += room->m_pShip->m_Ship.m_Pos.z;
+                if (em) {
+                    *em->m_pPos = place;
+                }
+            }
+            Sce()->sleep(1);
+        }
+        Sce()->endSoftEvent();
+        for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {
+            cEmWrap em(EmNo[no + i]);
+            g_EmSet.setEm(em.m_No);
+            em.release();
+        }
+        if (room->m_pShip) {
+            room->m_pShip->stop();
+        }
+        while (EmNo[no] != NO_END) {
+            Sce()->waitEventStartOk();
+            g_CollScr.SetCollEnable("EmShWAL2", false);
+            Sce()->startSoftEvent(SOFT_EVENT_0);
+            for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {
+                cEmWrap em(EmNo[no + i]);
+                g_EmSet.setEm(em.m_No);
+                em.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
+            }
+            Sce()->setCam("A00");
+            Sce()->waitCam();
+            Sce()->endSoftEvent();
+            for (; isNotSame(EmNo[no], NO_GROUP_END); no++) {
+                cEmWrap em(EmNo[no]);
+                em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+            }
+            g_CollScr.SetCollEnable("EmShWAL2", true);
+            no++;
+            int num;
+            while ((num = NumberEm()) > 0) {
+                Sce()->debugPrint("EmCtrl:wait em(%d)", num);
+                Sce()->sleep(1);
+            }
+        }
+        Sce()->sleep(30);
+    }
+    if (NumberNpc() > 0) {
+        CoreSave.m_pSave->m_Flag &= ~0x20000000;
+    } else {
+        CoreSave.m_pSave->m_Flag |= 0x20000000;
+    }
+    room->m_State = STATE_JUMP;
+    g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BOSS;
+    SaveManager()->setCheckPoint(true, &BossRoomPos, &BossRoomAng);
+    Sce()->exit();
+}
 
 INCLUDE_ASM(BossControlTask__5cR501);
 
