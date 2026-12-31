@@ -280,7 +280,7 @@ void pl03::R1_turn() {
         SetMotion(this, DATA(9), DATA(9), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
-        pl->field_0x15f0 = TurnCamRate;
+        pl->m_CamRate = TurnCamRate;
         if (moveMotion(this)) {
             setRno(this, R0_MOVE, R1_WAIT, 0, 0);
         }

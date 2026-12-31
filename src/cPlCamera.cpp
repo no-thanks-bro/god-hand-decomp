@@ -80,7 +80,7 @@ void cPlCamera::SetNormalZoomOutMode(SET_PL_CAM_ZOOM_OUT_PARAM *param, bool keep
 }
 
 void cPlCamera::moveNormal() {
-    if (((pl00 *)Getplayer())->field_0x5d8 != 4) {
+    if (((pl00 *)Getplayer())->m_MoveType != 4) {
         calcNormal();
     } else {
         calcFixedAngle();
@@ -150,7 +150,7 @@ void cPlCamera::calcNormal() {
     if (field_0x518) {
         field_0x518--;
     }
-    f32 rate = ((pl00 *)Getplayer())->field_0x15f0;
+    f32 rate = ((pl00 *)Getplayer())->m_CamRate;
     cVec target;
     MtxInitRotVec(mtx, m_Now.m_pObj->m_Rot, 0);
     mtx.m[3][0] = m_Now.m_pObj->m_pPos->x;
@@ -413,7 +413,7 @@ void cPlCamera::calcFixedAngle() {
     if (field_0x518) {
         field_0x518--;
     }
-    f32 rate = ((pl00 *)Getplayer())->field_0x15f0;
+    f32 rate = ((pl00 *)Getplayer())->m_CamRate;
     cVec target;
     MtxInitRotVec(mtx, m_Now.m_pObj->m_Rot, 0);
     mtx.m[3][0] = m_Now.m_pObj->m_pPos->x;

@@ -41,6 +41,9 @@ public:
         PLFLAG_NO_GROUND = 0x80,  /* a jump */
         PLFLAG_PL03 = 0x1000,     /* the other figure is there */
         PLFLAG_NO_WALL = 0x2000,
+        PLFLAG_RUN_ATTACK = 0x8000,       /* the next blow is R1_runAttack */
+        PLFLAG_WEAVE_ATTACK = 0x10000,    /* R1_weaveAttack */
+        PLFLAG_DOWN_BLOW_NEXT = 0x20000,  /* R1_downBlowNext */
         PLFLAG_THROW = 0x100000,  /* throws a weapon or another thing */
         PLFLAG_GOD_REEL = 0x800000 /* setGodReelEffect in this frame */
     };
@@ -85,19 +88,19 @@ public:
     void R1_walk(); /* 1, walks */
     void R1_run(); /* 2 */
     void R1_walkBack(); /* 3 */
-    void func_0010CB10(); /* 4 */
-    void func_0010CC58(); /* 5 */
+    void R1_turnBack(); /* 4 */
+    void R1_turnToTarget(); /* 5, nothing starts it */
     void R1_dodge(); /* 6, m_Rno3: 0 back, else to a side or down */
-    void func_0010D0E0(); /* 7 */
+    void R1_weave(); /* 7, bends out of the way of blows */
     void R1_heatStart(); /* 8 */
     void R1_heatEnd(); /* 9 */
     void R1_taunt(); /* 10 */
     void R1_combo(); /* 11, the blows of the square button */
-    void func_0010DE70(); /* 12 */
-    void func_0010E230(); /* 13 */
-    void func_0010E5B8(); /* 14 */
-    void func_0010EBF8(); /* 15 */
-    void func_0010F4B8(); /* 16 */
+    void R1_runAttack(); /* 12, a blow out of the run; m_Rno3: the button */
+    void R1_weaveAttack(); /* 13, triangle out of R1_weave */
+    void R1_downBlow(); /* 14, triangle at somebody who lies there */
+    void R1_downBlowNext(); /* 15, the second one */
+    void R1_airAttack(); /* 16, at somebody who is high above him */
     void R1_downAttack(); /* 17, kicks somebody who lies there, as long as the buttons are pressed */
     void R1_kickBomb(); /* 18 */
     void R1_clearFire(); /* 19, kicks out the fire of a cOmbb */
@@ -122,16 +125,16 @@ public:
     void R1_godHand38(); /* 38 */
     void R1_godHeat(); /* 39 */
     void R1_godHeal(); /* 40 */
-    void func_00113CF8(); /* 41 */
+    void R1_godHand41(); /* 41 */
     void R1_godLevel(); /* 42 */
-    void R1_godReel(); /* 43 */
+    void R1_godReel(); /* 43, the wheel of the god blows */
     void R1_goto(); /* 44 */
     void R1_takeWeapon(); /* 45 */
     void R1_createWeapon(); /* 46 */
     void R1_takeNextWeapon(); /* 47 */
     void R1_takeThrowObj(); /* 48 */
-    void func_001156D8(); /* 49 */
-    void func_001158E8(); /* 50 */
+    void R1_jumpUp(); /* 49, up an edge */
+    void R1_jumpDown(); /* 50, over an edge */
     void R1_jump(); /* 51 */
     void R1_ignition(); /* 52 */
     void R1_lookCliff(); /* 53 */
@@ -160,7 +163,7 @@ public:
     void R1_damageStandUp(); /* 4 */
     void func_0011B3E8(); /* 5 */
     void R1_damageDizzy(); /* 6 */
-    void func_0011B900(); /* 7 */
+    void R1_fall(); /* 7, into a hole */
     void R1_catched00(); /* 8 */
     void R1_catched01(); /* 9 */
     void R1_catched02(); /* 10 */
@@ -206,7 +209,7 @@ public:
     int isWaitOrTaunt();
     bool isWalkBack();
     bool isDownAttack();
-    bool func_0010B670();
+    bool isWeave();
     bool func_0010B698();
     void clearTarget();
     void turnTarget(f32 speed);
@@ -248,7 +251,7 @@ public:
             m_Hp = min;
         }
     }
-    void func_00129430();
+    void addDodge(); /* he dodged a blow: the gauge and the level of the game rise. GUESS: the name */
     void setOmBF(); /* makes an object 0x3BF in front of him */
     void throwObj(); /* what he holds, at the target. GUESS: the names of these two */
     /* a bomb that lies in front of him (cOm60). GUESS: the names of all these */
@@ -275,7 +278,7 @@ public:
     int checkFallDamage(); /* 1: he has fallen into a hole */
     void endGodReelEffect();
     bool ckSucked(); /* he comes into the area of r700 that draws him to its middle, R1_sucked. GUESS: the names */
-    int func_0012C4F0();
+    int isDizzy();
     void setPowerUp();
     bool isPowerUp();
     bool isThrow();
@@ -300,18 +303,18 @@ public:
     };
 
     DMG_GIVE m_DmgGive[DMG_GIVE_NUM]; /* 0x05B0 */
-    int field_0x5d8;         /* 0x05D8 4 = he moves slower */
+    int m_MoveType;          /* 0x05D8: 4: he moves slower, to where the stick points; nothing here sets it. GUESS: the name */
     f32 field_0x5dc;         /* 0x05DC GUESS: m_MotionSpeed as it was */
     u16 m_ComboCnt;          /* 0x05E0 the blow of the combination, cCoreSave::getCombo */
     u16 m_ComboNo;           /* 0x05E2 the combination */
-    u16 field_0x5e4;         /* 0x05E4 */
-    u16 field_0x5e6;         /* 0x05E6 */
+    u16 m_AttackCnt;         /* 0x05E4: which hit of a blow with several ones, for PL_SKILL_POWER */
+    u16 m_IsAttackMark;      /* 0x05E6: SEQ_ATTACK was set in the frame before */
     u32 m_Skill;             /* 0x05E8 GUESS: the names of these two; the number of the blow in pl_skill_power_tbl, 0x72 = none */
     u32 m_SkillOld;          /* 0x05EC the one before */
-    s16 field_0x5f0;         /* 0x05F0 */
-    u16 field_0x5f2;         /* 0x05F2 */
-    int field_0x5f4;         /* 0x05F4 0 when field_0x5f8 has run down */
-    int field_0x5f8;         /* 0x05F8 */
+    s16 m_ComboWait;         /* 0x05F0: frames in which the combination can still go on */
+    u16 m_HandEffNo;         /* 0x05F2: the light of his arm that is on: 0 none, 1 weak, 3 the God Hand. GUESS: the name */
+    int m_DizzyPoint;        /* 0x05F4: by the blows at him, at 130 he is dizzy; 0 when m_DizzyTime has run down */
+    int m_DizzyTime;         /* 0x05F8: frames */
     int m_PowerUpTime;       /* 0x05FC frames; as long as it runs his blows are stronger and no enemy can block. GUESS: the name */
     f32 m_AttackRate;        /* 0x0600 GUESS: the name; the damage of a blow is multiplied by it */
     f32 m_StickAngL;         /* 0x0604 the direction of the left stick against the camera, 0 = away from it */
@@ -333,24 +336,24 @@ public:
     s8 m_PushAction;         /* 0x0626 triangle, in the Japanese version cross */
     s8 m_DoublePush;         /* 0x0627 GUESS: the left stick was pushed forward twice */
     s8 m_DoublePushWait;     /* 0x0628 frames in which the second push counts */
-    cVec field_0x630;        /* 0x0630 the place before the last one */
+    cVec m_PosOld2;          /* 0x0630: the place before m_PosOld */
     cGameObj *m_pTarget;     /* 0x0640 turnTarget */
     cGameObj *m_pGodReelEm;  /* 0x0644 GUESS: the name; the enemy with the effect of setGodReelEffect */
-    s8 field_0x648;          /* 0x0648 */
+    s8 m_TargetTime;         /* 0x0648: frames until clearTarget() */
     u8 m_IsAttackHit;        /* 0x0649 1: this blow has hit already */
-    cVec field_0x650;        /* 0x0650 */
-    cVec field_0x660;        /* 0x0660 */
-    f32 field_0x670;         /* 0x0670 */
-    f32 field_0x674;         /* 0x0674 */
+    cVec m_FloorMove;        /* 0x0650: setFloorMove, for his hair */
+    cVec m_ActionPos;        /* 0x0660: where the states 49, 50, 52 and 53 put him */
+    f32 m_ActionAngY;        /* 0x0670: the same, his direction; also of state 51 */
+    f32 m_WindPow;           /* 0x0674: how much his hair flies */
     cDamageTake *m_pDmgTake; /* 0x0678 */
-    int m_DmgColl[4];        /* 0x067C the numbers of its shapes; off while field_0x1603 is not 0 */
+    int m_DmgColl[4];        /* 0x067C the numbers of its shapes; off while m_DmgCollOffTime is not 0 */
     pl01 *m_pHair;           /* 0x068C */
     cEmBase *m_pNearEm;      /* 0x0690 the nearest enemy, first of those in front of him */
     cEm00 *m_pCatchEm;       /* 0x0694 the enemy that holds him */
     cOmWeapon *m_pWeapon;    /* 0x0698 what he holds, 0 = nothing */
     cOmWeapon *m_pNextWeapon; /* 0x069C GUESS: the name; state 47 takes it into his hand */
     cOmThrow *m_pThrowObj;   /* 0x06A0 */
-    cOmThrow *field_0x6a4;   /* 0x06A4 takeThrowObj takes this one when it is there */
+    cOmThrow *m_pNextThrowObj; /* 0x06A4: takeThrowObj takes this one when it is there */
     /* GUESS: the name; 1: it holds a paper */
     int isPaper() {
         if (m_pPaper) {
@@ -370,22 +373,22 @@ public:
     int m_WorkI[4];          /* 0x15B0 */
     f32 m_WorkF[4];          /* 0x15C0 */
     f32 m_WorkTime;          /* 0x15D0 counts down in each frame */
-    cVec field_0x15e0;       /* 0x15E0 */
-    f32 field_0x15f0;        /* 0x15F0 0.88f, 0.7f or 0.5f, new in each frame */
+    cVec m_FallPos;          /* 0x15E0: from cSceAtManager::isHitFall */
+    f32 m_CamRate;           /* 0x15F0: how slowly the camera follows him, 0.88f, 0.7f or 0.5f, new in each frame */
     int m_PlFlag;            /* 0x15F4 */
     f32 m_CamDir;            /* 0x15F8 the direction of the camera */
     f32 m_JoyDir;            /* 0x15FC that of the left stick, seen from the camera */
-    s8 field_0x1600;         /* 0x1600 these four count down in each frame */
-    s8 field_0x1601;         /* 0x1601 */
-    s8 field_0x1602;         /* 0x1602 */
-    s8 field_0x1603;         /* 0x1603 */
+    s8 m_StickOffTime;       /* 0x1600: this and the next three count down in each frame; 2 while he stands without the stick */
+    s8 m_WalkTime;           /* 0x1601: 2 while he walks */
+    s8 m_RunTime;            /* 0x1602: 2 while he runs */
+    s8 m_DmgCollOffTime;     /* 0x1603: m_DmgColl is off */
     f32 m_Gravity;           /* 0x1604 */
     f32 m_SpeedY;            /* 0x1608 of a fall */
-    int field_0x160c;        /* 0x160C */
+    int m_DownDamage;        /* 0x160C: what is left of the damage for the moment in which he hits the ground */
     f32 m_DamageRate;        /* 0x1610 the damage of a blow is multiplied by it */
-    u8 field_0x1614;         /* 0x1614 */
-    s8 field_0x1615;         /* 0x1615 */
-    s16 field_0x1616;        /* 0x1616 counts down in each frame */
+    u8 m_WeaveNo;            /* 0x1614: which of its three motions R1_weave takes next */
+    s8 m_DodgeCnt;           /* 0x1615: blows that R1_weave dodged one after the other */
+    s16 m_DodgeTime;         /* 0x1616: frames in which the next one counts for m_DodgeCnt */
     s16 field_0x1618;        /* 0x1618 the same */
     eSndId m_AttackSe;       /* 0x161C the sound that ends with the blow. GUESS: the names of these two */
     eSndId m_LoopSe;         /* 0x1620 */

@@ -525,7 +525,7 @@ static void actStamp(cGameObj *obj) {
     if (IS_ACT_ENABLE(pl)) {
         ((pl00 *)pl)->m_pTarget = obj;
         setRno(pl, pl00::R0_MOVE, 17, 0, 0);
-        ((pl00 *)pl)->field_0x648 = 20;
+        ((pl00 *)pl)->m_TargetTime = 20;
         ((pl00 *)pl)->clearMotionCam(0, 0);
     }
 }
@@ -701,8 +701,8 @@ void SetActionJumpUp() {
         if (diff > 75.0f * (PI / 180.0f)) {
             return;
         }
-        ((pl00 *)pl)->field_0x660 = to;
-        ((pl00 *)pl)->field_0x670 = ang;
+        ((pl00 *)pl)->m_ActionPos = to;
+        ((pl00 *)pl)->m_ActionAngY = ang;
         g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_8, ACT_BTN_TYPE_0, (void *)actJumpUp, NULL, ACT_FUNC_CALL);
     }
 }
@@ -741,8 +741,8 @@ void SetActionJumpDown() {
             pos *= mtx;
             pos += hit;
             pos.y = pl->m_pPos->y;
-            ((pl00 *)pl)->field_0x660 = pos;
-            ((pl00 *)pl)->field_0x670 = ang;
+            ((pl00 *)pl)->m_ActionPos = pos;
+            ((pl00 *)pl)->m_ActionAngY = ang;
             g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_9, ACT_BTN_TYPE_0, (void *)actJumpDown, NULL, ACT_FUNC_CALL);
         }
     }
@@ -956,7 +956,7 @@ void actCatched28(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (pEm && IS_ACT_ENABLE(pl)) {
         ((pl00 *)pl)->m_pTarget = pEm;
-        ((pl00 *)pl)->field_0x648 = 20;
+        ((pl00 *)pl)->m_TargetTime = 20;
         ((pl00 *)pl)->setCatched(pEm, 28);
     }
 }

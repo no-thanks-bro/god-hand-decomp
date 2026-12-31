@@ -16330,7 +16330,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM41:
             {
             u32 type = irand() % 3;
-            if (pPl->func_0012C4F0()) {
+            if (pPl->isDizzy()) {
                 type = 2;
             }
             switch (type) {
@@ -50786,7 +50786,7 @@ int cEm00::setNextAttack() {
             field_0x16e4 = 900.0f;
             return 1;
         }
-        if (pPl->func_0012C4F0() && field_0x564 == OBJ_ID_EM15 && m_TgtDistSq > 6.25f && isSameHeight()) {
+        if (pPl->isDizzy() && field_0x564 == OBJ_ID_EM15 && m_TgtDistSq > 6.25f && isSameHeight()) {
             setRno(this, 0, 75, 0, 0);
             setAttackWait(100, 30);
             return 1;
@@ -51219,7 +51219,7 @@ int cEm00::setNextAttack() {
                 field_0x16e0 = 300;
                 return 1;
             }
-            if ((!(irand() & 7) || pPl->func_0012C4F0() || (pPl->func_0010B670() && (irand() & 1))) && isSameHeight()) {
+            if ((!(irand() & 7) || pPl->isDizzy() || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
                 setRno(this, 0, 75, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -51340,7 +51340,7 @@ int cEm00::setNextAttack() {
             range = 6.25f;
         }
         if (m_TgtDistSq < range) {
-            if ((!(irand() & 7) || pPl->func_0012C4F0() || (pPl->func_0010B670() && (irand() & 1))) && isSameHeight()) {
+            if ((!(irand() & 7) || pPl->isDizzy() || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
                 setRno(this, 0, 75, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -51408,7 +51408,7 @@ int cEm00::setNextAttack() {
             range = 6.25f;
         }
         if (m_TgtDistSq < range) {
-            if ((irand() % 3 == 0 || pPl->func_0012C4F0() || (pPl->func_0010B670() && (irand() & 1))) && isSameHeight()) {
+            if ((irand() % 3 == 0 || pPl->isDizzy() || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
                 setRno(this, 0, 75, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -51434,7 +51434,7 @@ int cEm00::setNextAttack() {
             range = 6.25f;
         }
         if (m_TgtDistSq < range) {
-            if ((irand() % 6 == 0 || pPl->func_0012C4F0() || (pPl->func_0010B670() && (irand() & 1))) && isSameHeight()) {
+            if ((irand() % 6 == 0 || pPl->isDizzy() || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
                 setRno(this, 0, 75, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -51586,7 +51586,7 @@ int cEm00::setNextAttack() {
                     return 1;
                 }
             default:
-                if ((!(irand() & 7) || pPl->func_0012C4F0() || (pPl->func_0010B670() && (irand() & 1))) && isSameHeight()) {
+                if ((!(irand() & 7) || pPl->isDizzy() || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
                     setRno(this, 0, 75, 0, 0);
                     setAttackWait(100, 30);
                     return 1;
@@ -51670,7 +51670,7 @@ int cEm00::setNextAttack() {
                 setRno(this, 0, 21, 0, 0);
                 return 1;
             }
-            if ((!(irand() & 7) || pPl->func_0012C4F0() || (pPl->func_0010B670() && (irand() & 1))) && isSameHeight()) {
+            if ((!(irand() & 7) || pPl->isDizzy() || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
                 setRno(this, 0, 75, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -51759,7 +51759,7 @@ int cEm00::setNextAttack() {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
-            if ((!(irand() & 3) || (pPl->func_0010B670() && (irand() & 1))) && isSameHeight()) {
+            if ((!(irand() & 3) || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
                 setRno(this, 0, 75, 0, 0);
                 return 1;
             }
@@ -51989,7 +51989,7 @@ int cEm00::setNextAttack() {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
-            if ((!(irand() & 3) || pPl->func_0012C4F0() || (pPl->func_0010B670() && (irand() & 1))) && isSameHeight()) {
+            if ((!(irand() & 3) || pPl->isDizzy() || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
                 setRno(this, 0, 75, 0, 0);
                 return 1;
             }
@@ -56025,7 +56025,7 @@ void cEm00::setNextAfterAttack() {
         break;
     case OBJ_ID_EM65:
         if (m_Flag2 & 0x20000000) {
-            if (pPl->func_0012C4F0() && setNextAttack()) {
+            if (pPl->isDizzy() && setNextAttack()) {
                 return;
             }
             if (m_IsAttackHit) {
@@ -56051,7 +56051,7 @@ void cEm00::setNextAfterAttack() {
         m_IsAttackHit = 0;
         switch (field_0x564) {
         default:
-            if (!pPl->func_0012C4F0()) {
+            if (!pPl->isDizzy()) {
                 setRno(this, 0, 108, 0, 0);
                 return;
             }
@@ -56064,7 +56064,7 @@ void cEm00::setNextAfterAttack() {
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
             if (m_TgtDistSq < 9.0f) {
-                if ((irand() & 1) || pPl->func_0012C4F0()) {
+                if ((irand() & 1) || pPl->isDizzy()) {
                     if (setGotoPlayerSide(6.0f)) {
                         return;
                     }
@@ -56095,7 +56095,7 @@ void cEm00::setNextAfterAttack() {
         case OBJ_ID_EM4E:
         case OBJ_ID_EM52:
         case OBJ_ID_EM5A:
-            if (!pPl->func_0012C4F0()) {
+            if (!pPl->isDizzy()) {
                 if (m_TgtDistSq < 9.0f && (irand() & 1)) {
                     setRno(this, 0, 10, 0, 1);
                 } else {
@@ -56107,21 +56107,21 @@ void cEm00::setNextAfterAttack() {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            if (!pPl->func_0012C4F0()) {
+            if (!pPl->isDizzy()) {
                 setRno(this, 0, 18, 0, 1);
                 return;
             }
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            if (pPl->func_0012C4F0()) {
+            if (pPl->isDizzy()) {
                 setRno(this, 0, 75, 0, 0);
                 break;
             }
             setRno(this, 0, 108, 0, 0);
             return;
         case OBJ_ID_EM23:
-            if (!pPl->func_0012C4F0()) {
+            if (!pPl->isDizzy()) {
                 if (m_TgtDistSq < 9.0f && (irand() & 1)) {
                     setRno(this, 0, 10, 0, 1);
                     return;

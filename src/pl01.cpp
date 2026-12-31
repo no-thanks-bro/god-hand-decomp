@@ -310,9 +310,9 @@ void pl01::Move() {
     moveCloth();
     if (m_Id == OBJ_ID_PL01) {
         pl00 *pl = (pl00 *)Getplayer();
-        pl->field_0x650.x = 0.0f;
-        pl->field_0x650.y = 0.0f;
-        pl->field_0x650.z = 0.0f;
+        pl->m_FloorMove.x = 0.0f;
+        pl->m_FloorMove.y = 0.0f;
+        pl->m_FloorMove.z = 0.0f;
     }
 }
 }

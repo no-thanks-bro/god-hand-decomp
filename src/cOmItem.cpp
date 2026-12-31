@@ -314,7 +314,7 @@ void cOmItem::R0_wait() {
                 hp = getPlayerHpMax();
             }
             Getplayer()->setHp(hp);
-            ((pl00 *)Getplayer())->field_0x5f4 = 0;
+            ((pl00 *)Getplayer())->m_DizzyPoint = 0;
             getItemSe(pPlayer, 0xDC);
             break;
         }
@@ -331,7 +331,7 @@ void cOmItem::R0_wait() {
                 hp = getPlayerHpMax();
             }
             Getplayer()->setHp(hp);
-            ((pl00 *)Getplayer())->field_0x5f4 = 0;
+            ((pl00 *)Getplayer())->m_DizzyPoint = 0;
             getItemSe(pPlayer, 0xDF);
             break;
         }
@@ -348,7 +348,7 @@ void cOmItem::R0_wait() {
                 hp = getPlayerHpMax();
             }
             Getplayer()->setHp(hp);
-            ((pl00 *)Getplayer())->field_0x5f4 = 0;
+            ((pl00 *)Getplayer())->m_DizzyPoint = 0;
             getItemSe(pPlayer, 0xD2);
             break;
         }
@@ -365,7 +365,7 @@ void cOmItem::R0_wait() {
                 hp = getPlayerHpMax();
             }
             Getplayer()->setHp(hp);
-            ((pl00 *)Getplayer())->field_0x5f4 = 0;
+            ((pl00 *)Getplayer())->m_DizzyPoint = 0;
             getItemSe(pPlayer, 0xD3);
             break;
         }

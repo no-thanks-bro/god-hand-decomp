@@ -27,6 +27,7 @@
 
 - `tools/dk.sh python3 process/tools/em_draft.py --class pl00 0x111750 ...` writes `scratch/d/111750.c`, for the small states often the final text (`func_00111010`, `R1_godLevel` matched as they came). The first run takes
   about 5 s for each, then m2c's text is kept in `scratch/d/*.raw`: change the tool, run it again (delete the .raw after a rename). `m_pData[n] + (u32)m_pData` is `DATA(n)`.
+  Compile many at once with `try.py src/pl00.cpp -f R1_god04__4pl00 --variants FILE`, six at a time by `xargs -P 6` in one container call.
   Compile many at once with `try.py src/pl00.cpp -f R1_godHand28__4pl00 --variants FILE`, six at a time by `xargs -P 6` in one container call.
 - By hand after the tool: `m_ComboCnt = 0; m_ComboNo = 0;`, then `setAttack1/2`; `field_0x3ac |= 0x800; field_0x674 = 0.05f;` in this order; `if (checkCommand(1)) { ...; return; }` in front of these two.
 - Tables: `m_Rno0` -> `R0Table` (0 move, 1 damage, 2 die, 4 event, 5 sub screen, 6 cannon game); `m_Rno1` -> `R1MoveTable` (71), `R1DamageTable` (38), `R1DieTable` (2). The numbers stand behind the names in `pl00.h`.
@@ -75,6 +76,9 @@
   the kinds 0x260, 0x264, 0x265, 144 for 0x26A); a second one, 31 cases, sets the state `m_Rno1`, `m_Rno3` for number 18 to 22, the distance `ofs.z` and `turn`; most stop `m_AttackSe`. Then `m_StateTimer`, both turn
   to each other, and he is put at `ofs` from the enemy.
 - The end of `src/pl00.cpp`: the linker has left the ends of three inline functions of the class there: `m_PlFlag &= ~x` (ac8215f4), `return m_PlFlag & x` (00451024) and one with a frame of 0x70, in this order.
+- 31 December, names: `process/notes/pl00_names.txt` is the list of the members (`tools/members.py --rename -f ... --done` brings an older text up). Without a name, because not understood: `func_00111010` (23, two blows by `SetAction23Front` and `Back`), `func_0011A2C0` (68),
+  `func_0011AC80` and `func_0011B3E8` (states 2 and 5 of the damage, by the blows 0x49 and 0x4E); also 0x5DC (written like `m_MotionSpeed`, never read) and 0x1618.
+  Not begun: the members `field_`/`unk` of `worldLight.h`, `classCFILTER_TAG.h`, `cRoomSave.h`, `messScript.h`, `cCamera.h`.
 - **`pl00.cpp`: every function is written; what is left is its data (31 December 2026).** `R0_toMove` (8 bytes) stays an `INCLUDE_ASM` only so that the file is not taken as whole yet. Without it `.rodata` has 0x1A60 bytes, 0x1AE0 in the game:
   at 0x41cd90 the texts of a removed function are missing, between those of `endGodHandEffect` and `setCatched`: `%s`, `>`, `%d:%s`, `Small`, `Middle`, `Big`, `Under Small`, `Under Middle`, `Under Big`, `Change <-L1 - R1->` (and 8 bytes, a text without letters or the gap
   in front of the table of `setCatched`): a menu to choose a size. All other words are equal. Its `.data` was not compared yet.

@@ -230,11 +230,11 @@ void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
         dir.set(0.0f, 0.0f, 0.0f);
         cObj *body = cloth->m_pBody ? cloth->m_pBody : obj;
         if (isIdInRange(body->m_Id, 0x100, 0x1FF) && strcmp("pl00", ((cObjBase *)body)->m_pClassName) == 0) {
-            dir = ((pl00 *)body)->field_0x650;
+            dir = ((pl00 *)body)->m_FloorMove;
         }
         if (isIdInRange(body->m_Id, 0x100, 0x1FF) && strcmp("pl00", ((cObjBase *)body)->m_pClassName) == 0) {
             center = *body->m_pPos;
-            blow = ((pl00 *)body)->field_0x674;
+            blow = ((pl00 *)body)->m_WindPow;
         }
         for (i = 0, parts = cloth->m_pParts; i < cloth->m_Num; i++, parts++) {
             if (cloth->m_ppParts) {
