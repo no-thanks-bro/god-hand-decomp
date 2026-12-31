@@ -716,7 +716,7 @@ INCLUDE_ASM(joinFree__11cEspVecPool);
 int ESP_CONTROL::isValid() {
     if (m_Magic == 0xCDCDCDCD) {
         return 1;
-    } else if (m_Magic != 0xCDCDCDCD) {
+    } else if (m_Magic != 0xCDCDCDCD) { /* FAKE: the second test is always true; without it the comparison is returned without a branch */
         return 0;
     }
     return 0;
