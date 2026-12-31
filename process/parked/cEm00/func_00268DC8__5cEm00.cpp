@@ -4,7 +4,7 @@
    permute.py (6 minutes), 48 more (`no = 1` first, `? :`, else arms, inline marks, per arm). In the game the 1 dies at `no = 1` of the right hand (its register holds the mask 0x8080 behind it). Next: isRightHandFree() with another form of its three tests; name: dispHands. 
    Also excluded: 60 forms (one variable for no or one per hand, the arms turned round, no as `!= 0`, five forms of isRightHandFree).
    Read from the dumps: in the game the copy no = 1 stands in front of the mask 0x8080 as an instruction of its own and movz then takes no itself (`no = 1; if (!bit) no = 0;` made late); written so, the first pass makes sltu of it.
-   Also excluded: 21 forms with an inline function for the test of the bit, no = isRightHandFree() with six forms, bool or int. */
+   Also excluded: 21 forms with an inline function for the test of the bit, no = isRightHandFree() with six forms, bool or int; the three tests of a hand as one inline function (77), with no by reference (94.3), no = 1 in front of the if over field_0x17c3 (98.2). */
 inline int isRightHandFree(cEm00 *p) {
     int isDisp = isFlagClear(p->m_Flag2, 0x80);
     if (p->m_Flag2 & 0x100) {

@@ -1,6 +1,8 @@
 /* 94%, 137 of 137. $v0 and $v1 are exchanged in the four copies into speed.half. Excluded: a constructor, reference, pointer or by value parameter, the head loaded anew.
    98.5% in a test only: unpackF16x4(speed, speed) behind `half = speed` (wrong argument, but the right registers), and curve->m_To of the 16 bit keys as
-   head->m_Base + key->m_Value * head->m_Scale. So the copy has no variable of its own: next, a parameter by value that the caller copies. */
+   head->m_Base + key->m_Value * head->m_Scale. So the copy has no variable of its own: next, a parameter by value that the caller copies. 
+   Tried with the new option (31 December 2026): the four numbers by ten ways (constructor, inline functions with head, with values, with references, a walking pointer), the copy by seven: 94.2 at best with 137 instructions.
+   97.1 (138): an inline function that gets `&head->m_SpeedInBase` as `const u16 *p` and reads p[0] to p[3]; the registers are right then, only the `addiu` of p is too much. */
 /* the values of the two keys around the present frame */
 void readMotionCurveKeys(MOTION_CURVE *curve) {
     switch (curve->m_Type) {

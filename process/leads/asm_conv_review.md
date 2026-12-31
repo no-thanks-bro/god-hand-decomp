@@ -213,3 +213,36 @@ With the proposed text (`volatile`, clobber `"memory"`) and nothing else changed
 | 4 nothing more inside | with the `lh` inside it is worse; the conversion outside, with an empty block, 92.5 and 91.1 |
 
 Next: the best forms of (a) with the accessors, the 75 versions that did not compile, (c), the count of files.
+
+### Second review of `itof`, finished (31 December 2026, a fresh agent that tried to refute it): NOT REFUTED
+
+**Five full matches in two files with one and the same text** (`volatile`, clobber `"memory"`, `-mvu0-use-vf0-vf15`), 16 places: `createSaveItem` (4), `translateSaveItem` (3) of `cCoreSave`; `getSetDataPos` (3), `createEm` (3, 0x2951b0), `setEmAll` (3) of `cEmSetParam`.
+What was open in the last two (stack places) was no matter of `itof`: the position comes from an inline getter that returns a `cVec` by a local (`EM_SAVE::getPos()`). Ready texts: `process/parked/cEmSetParam/`, `process/parked/cCoreSave/`.
+
+Best without the helper, about 60 ways to convert, in all five functions, now with the same accessors as the matching texts:
+| | `getSetDataPos` | `createEm` | `setEmAll` | `createSaveItem` | `translateSaveItem` |
+| --- | --- | --- | --- | --- | --- |
+| **`itof`** | MATCH | MATCH | MATCH | MATCH | MATCH |
+| plain conversion, casts, pointers, `long long`, `switch`, `goto`, unused parts, equal arms of an `if` | 61.7 | 50.7 | 93.9 | 86.8 | 83.7 (85.4 with a `volatile` read of `m_pSave`) |
+| a loop that runs once behind the conversion (`do`, `while`, `for`) | 97.9 | 74.7 | 99.5 | 73.6 | 87.8 |
+| plain conversion, empty `__asm__` with or without `"memory"` | 83.0 | 70.4 | 98.3 | 95.3 | 90.2 |
+
+Why C++ cannot give it:
+- The game's scheduler moves nothing across a conversion. In this compiler only a call, a volatile `__asm__`, the marks of an exception region (`-fno-exceptions`: there are none) or the marks of a loop do that.
+- **The marks of a loop are out**: the compiler aligns the next label behind them to 8 bytes; that label is at 0x2955ac in `getSetDataPos` and at 0x1fb61c in `translateSaveItem`, both not aligned. In the two functions of `cCoreSave` such a mark also makes the compiler count `i * 16` up in a register; the game shifts anew.
+- `translateSaveItem` loads `m_pSave` anew twice without a store between. A store that is deleted later is no explanation: to force the load it must be able to touch `m_pSave`, and then the load behind it keeps it alive.
+  A `volatile` member is out: with it 115 of the 140 finished functions of `cCoreSave` no longer match. So the memory is given up between two conversions, which is the clobber.
+
+| text | `getSetDataPos` | `createEm` | `setEmAll` | `createSaveItem` | `translateSaveItem` |
+| --- | --- | --- | --- | --- | --- |
+| **volatile, `"memory"`**, with or without the `nop` (the assembler adds it) | MATCH | MATCH | MATCH | MATCH | MATCH |
+| without `"memory"` | MATCH | MATCH | MATCH | MATCH | 90.2 |
+| not volatile | 91.5 | 78.9 | 97.2 | 96.2 | MATCH |
+| only the `mtc1`, or only an empty block around a plain conversion (best of the two) | 85.1 | 90.1 | MATCH | MATCH | 93.5 |
+
+| condition | result |
+| --- | --- |
+| 1 the game shows it | **holds, with one reserve**: the three words are the compiler's own; what it never makes is the wall around them, 16 places, 5 functions, 2 files. The sister helper `ftoi` (same clobber, words the compiler never makes) stands in the same functions' counterparts (`updateSetDataPos`, `setPosX`) |
+| 2 C++ was tried | **holds** |
+| 3 a second agent | **not refuted** |
+| 4 nothing more inside | **holds by compiling**: less than the two instructions with both marks misses at least three of the five. The `nop` can be left out |

@@ -155,7 +155,7 @@ public:
     }
     void setAlphaReg(u64 alpha, int context); /* the register ALPHA of the drawing hardware, for all meshes */
     void selectLight(cWorldLight *pWork); /* the lights that reach the model go into pWork. GUESS: the names of these two */
-    void calcLight(const LIGHT_DATA_TBL *pLight, const LIGHT_ANIM *pAnim, const cVec &pos, cVec &dir, cVec &color, cWorldLight *pWork, f32 power);
+    void calcLight(const LIGHT_DATA_TBL *pLight, const LIGHT_ANIM *pAnim, const cVec &pos, f32 power, cVec &dir, cVec &color, cWorldLight *pWork);
     virtual void Trans_Extra();
     void ScrollTexture(f32);
 
@@ -240,6 +240,7 @@ void updateMeshPacket(cModel *pModel, MESH *pMesh);
 void updateMeshPacketSkin(cModel *pModel, MESH *pMesh);
 extern cMatrix CamClipMtx; /* cCamera::m_ClipMtx of this frame */
 extern cMatrix ScreenMtx; /* from the view volume to the coordinates of the drawing hardware */
+extern cMatrix LightCameraMtx; /* GUESS: the name; turns a light with the camera, in cModel::selectLight */
 
 /* like MESH::setRefTag, for the packet of the model. GUESS: the name */
 void setModelRefTag(cModel *pModel, int no, int frame);

@@ -1,5 +1,15 @@
-/* setEmAll__11cEmSetParam: 95.6%, [regs], with itof: only stack places differ, as in func_002951B0.
-   The helpers itof and ftoi stand in process/leads/asm_itof.md; they wait for the decision there. */
+/* MATCH with itof() (volatile, "memory") and -mvu0-use-vf0-vf15, together with createEm, setEmAll and getSetDataPos.
+   Waits only for the decision on itof() (process/leads/asm_conv_review.md). Then: itof() into include/fpu.h, getPos() as a member of EM_SAVE. */
+static inline f32 itof(int x) {
+    f32 r;
+    __asm__ __volatile__("mtc1 %1, %0\nnop\ncvt.s.w %0, %0" : "=f"(r) : "r"(x) : "memory");
+    return r;
+}
+static inline cVec getPos(EM_SAVE *pSave) {
+    cVec pos(itof(pSave->m_Pos[0]) * 0.05f, itof(pSave->m_Pos[1]) * 0.05f, itof(pSave->m_Pos[2]) * 0.05f);
+    return pos;
+}
+
 void cEmSetParam::setEmAll() {
     if (m_Stop1Time == 1) {
         m_Stop1Time = 0;
@@ -28,8 +38,7 @@ void cEmSetParam::setEmAll() {
         if (!pSave->isAlive()) continue;
         if (pSave->m_Flag & 0x80000000) continue;
         data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
-        cVec pos(itof(pSave->m_Pos[0]) * 0.05f, itof(pSave->m_Pos[1]) * 0.05f, itof(pSave->m_Pos[2]) * 0.05f);
-        data.m_Pos = cVec(pos);
+        data.m_Pos = getPos(pSave);
         data.m_AngY = pSave->m_AngY * (PI / 180.0f);
         data.field_0x28 = pSave->m_Kind + OBJ_ID_EM;
         data.m_Flag = pSave->m_Flag;

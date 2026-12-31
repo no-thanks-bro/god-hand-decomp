@@ -136,5 +136,7 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
   (r103 `taskGuard`, uniform and plain with T = 79; the mixed tests that matched with 64 were wrong).
 - The game loads the bound (`p->num`) again in each round though nothing in the loop writes, ours keeps it in a register -> the test in front of the loop reads it through another variable than the loop: the typed pointer is
   declared inside the test of the parameter, `if (pMotion) { MOTION_DATA *motion = (MOTION_DATA *)pMotion; for (..)`, not above it (`MotionGetParam`: 71 to 100%).
+- Two loops with the same body, only in one of them `this + offset` is taken out -> it has 3 or 4 instructions too few in the first pass: a getter for a member of 8 bits (`s8 getClutOfs()`) or a setter
+  with a parameter of another type adds them, and they are gone at the end (`MESH::setTexture`). A constant that leaves the loop although the game loads it at each use -> the test is `isFlag(flag, CONST)`.
 - **All operations right, but one or two constants leave the loop that stay in the game's** (order and registers wrong everywhere): the loop is one to three instructions short. A group of lines that stands in several functions
   is an inline function with the values as parameters: each parameter is an instruction more that is gone at the end (`setTex0` in `texture.cpp`). Or a pointer that goes on behind the last use too (`Tim2LoadTexture`).

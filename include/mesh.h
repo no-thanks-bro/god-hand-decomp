@@ -204,6 +204,7 @@ struct MESH {
         PACKET_TAG next; /* 0x30 goes on with the next part */
 
         void setTex0(int texNo); /* GUESS: the name; texNo: of cVram_work */
+        void setFunc(u32 func) { tex0Bits.TFX = func; } /* GUESS: the name; func: how the texture is mixed with the colour */
     };
 
     struct COLOR {
@@ -221,6 +222,10 @@ struct MESH {
 
     MESH();
     ~MESH();
+    /* GUESS: the names of these three; the last two: number texNo of m_pTexFile, with palette no, into cVram_work */
+    s8 getClutOfs() { return m_ClutOfs; }
+    int loadPackedTex(u32 texNo, int no);
+    int loadArchivedTex(u32 texNo, int no);
     bool setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cBoundingBox *pBox, cHeap *pHeap);
     u8 *setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cBoundingBox *pBox, u8 *pBuf); /* the packets stand in pBuf; gives the end of them */
     void setTexture(int no, const u8 *pExchange, int func); /* pExchange: another number for each texture, or NULL */

@@ -58210,7 +58210,36 @@ void cEm00::setLockOff(bool on) {
     }
 }
 
-INCLUDE_ASM(offSunglass__5cEm00b);
+void cEm00::offSunglass(bool a) {
+    if (isKind(OBJ_ID_EM56)) {
+        MESH *pMesh = getMeshPtr("z_05");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        m_Flag2 |= FLAG2_SUNGLASS_OFF;
+        field_0x174c = 0.0f;
+        field_0x1750 = 300.0f;
+        switch (CoreSave.getGameLevel()) {
+        case 1:
+        default:
+            field_0x1750 = 300.0f;
+            break;
+        case 2:
+            field_0x1750 = 450.0f;
+            break;
+        case 3:
+            field_0x1750 = 600.0f;
+            break;
+        case 4:
+            field_0x1750 = 600.0f;
+            break;
+        case 5:
+            field_0x1750 = 600.0f;
+            break;
+        }
+        setRno(this, 0, ACT_SUNGLASS, 0, 0);
+    }
+}
 
 void cEm00::setR608EventEnd() {
     m_Rno0 = 0;

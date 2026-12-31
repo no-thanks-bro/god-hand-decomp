@@ -5,6 +5,7 @@
 #include "cObjBaseArray.h"
 #include "cOtManager.h"
 #include "display.h"
+#include "float.h"
 #include "fpu.h"
 #include "gp.h"
 #include "include_asm.h"
@@ -15,6 +16,11 @@
 #include "Sys.h"
 #include "texture.h"
 #include "worldLight.h"
+
+f32 V1110[4] = {1.0f, 1.0f, 1.0f, 0.0f};
+f32 V0000[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+f32 V0001[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+f32 V1111[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 
 /* GUESS: the name; a number without its fraction, never below 0 */
 inline int toCount(f32 x) {
@@ -161,7 +167,7 @@ int cModel::setTextureExchange(const u32 *pTex, const void *pExchange, int no) {
     if (!pTex || !data) {
         return 0;
     }
-    if (data->m_Magic != *(const int *)"TXE") {
+    if (data->m_Magic != *(const int *)"TXE\0") {
         return 0;
     }
     if (no >= data->m_Num) {
@@ -944,7 +950,73 @@ int cModel::makePacketRate() {
     return 1;
 }
 
-INCLUDE_ASM(makePacketScr__6cModel);
+int cModel::makePacketScr() {
+    int frame = 0;
+    u32 size = sizeof(PACKET) * 2 + sizeof(MTX_PACKET) * 2 + m_PartsNum * sizeof(cParts *);
+    u8 *p = (u8 *)allocFrom(size, 64, m_pHeap);
+    if (!p) {
+        return 0;
+    }
+    m_pPacketMem = p;
+    m_pPacket[0] = (PACKET *)p;
+    p += sizeof(PACKET);
+    m_pPacket[1] = (PACKET *)p;
+    p += sizeof(PACKET);
+    m_pMtxPacket[0] = (MTX_PACKET *)p;
+    p += sizeof(MTX_PACKET);
+    m_pMtxPacket[1] = (MTX_PACKET *)p;
+    p += sizeof(MTX_PACKET);
+    m_ppParts = (cParts **)p;
+    cParts *parts = m_pNext;
+    int i = 0;
+    do {
+        if (i >= m_PartsNum) {
+            break;
+        }
+        m_ppParts[i] = parts;
+        parts = parts->m_pNext;
+        i++;
+    } while (parts);
+    do {
+        PACKET *packet = m_pPacket[frame];
+        MTX_PACKET *mtx = m_pMtxPacket[frame];
+        if (!packet || !mtx) {
+            return 0;
+        }
+        packet->m_Mtx.dma = DMA_ADDR(mtx) | DMA_TAG_REF | 21;
+        packet->m_Mtx.vif[0] = VIF1_NOP;
+        packet->m_Mtx.vif[1] = VIF1_NOP;
+        mtx->vif[0] = VIF1_NOP;
+        mtx->vif[1] = VIF1_NOP;
+        mtx->vif[2] = VIF1_STCYCL | VIF1_CYCLE(4, 4);
+        mtx->vif[3] = VIF1_UNPACK_V4_32 | 20 << 16;
+        packet->m_Direct.dma = DMA_TAG_CNT | 2;
+        packet->m_Direct.vif[0] = VIF1_FLUSH;
+        packet->m_Direct.vif[1] = VIF1_DIRECT | 2;
+        packet->m_Gif = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+        packet->m_GifRegs[0] = SCE_GIF_PACKED_AD;
+        packet->m_GifRegs[1] = 0;
+        packet->m_FogCol = SCE_GS_SET_FOGCOL(World_light_work.m_R1, World_light_work.m_G1, World_light_work.m_B1);
+        packet->m_FogColAddr = SCE_GS_FOGCOL;
+        packet->m_Skin.dma = DMA_TAG_CNT;
+        packet->m_Skin.vif[0] = VIF1_NOP;
+        packet->m_Skin.vif[1] = VIF1_NOP;
+        packet->m_Prg[0].dma = DMA_TAG_CNT;
+        packet->m_Prg[0].vif[0] = VIF1_NOP;
+        packet->m_Prg[0].vif[1] = VIF1_NOP;
+        packet->m_Prg[1].dma = DMA_TAG_CNT;
+        packet->m_Prg[1].vif[0] = VIF1_NOP;
+        packet->m_Prg[1].vif[1] = VIF1_NOP;
+        setModelRefTag(this, 4, frame);
+        for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
+            setMeshRefTag(mesh, 0x80000004, frame);
+        }
+        packet->m_Last.dma = DMA_TAG_END;
+        packet->m_Last.vif[0] = VIF1_NOP;
+        packet->m_Last.vif[1] = VIF1_FLUSH;
+    } while (++frame != 2);
+    return 1;
+}
 
 void cModel::addOtRate(s16 no) {
     int frame = Sys.m_FrameNo & 1;
@@ -1178,9 +1250,145 @@ void cModel::setPrgNo() {
     }
 }
 
-INCLUDE_ASM(selectLight__6cModelP11cWorldLight);
+void cModel::selectLight(cWorldLight *pWork) {
+    if (m_ModelFlag & MODEL_NO_CLIP_OUT) {
+        return;
+    }
+    for (int i = 0; i < 3; i++) {
+        m_LightNo[i] = 0xFF;
+    }
+    int num = pWork->getLightNum();
+    f32 powers[3] = {0.0f, 0.0f, 0.0f};
+    cVec poses[3];
+    f32 minPower = -1.0f;
+    LIGHT_DATA_TBL *highlight = NULL;
+    LIGHT_ANIM *highlightAnim = NULL;
+    f32 highlightPower = -1.0f;
+    LIGHT_DATA_TBL *shadow = NULL;
+    LIGHT_ANIM *shadowAnim = NULL;
+    f32 shadowPower = -1.0f;
+    int minNo = 0;
+    for (int i = 0; i < num; i++) {
+        LIGHT_DATA_TBL *light = pWork->getLight(i);
+        if (light->m_Type == LIGHT_DATA_TBL::TYPE_NONE) {
+            break;
+        }
+        if (!light->field_0x4c[1] && light->field_0x4c[0] != m_LightAreaNo) {
+            continue;
+        }
+        if (!(light->m_Flag & LIGHT_DATA_TBL::FLAG_PARTS)) {
+            if (!(light->m_Flag & m_IdFlag)) {
+                continue;
+            }
+        } else if (light->m_pObj != this) {
+            continue;
+        }
+        cVec pos(light->m_Pos);
+        if (light->m_Flag & LIGHT_DATA_TBL::FLAG_OFFSET) {
+            cParts *parts = getParts(0);
+            if (light->m_Flag & LIGHT_DATA_TBL::FLAG_CAMERA) {
+                cVec rot(pCamWork->m_Rot);
+                cVec trans(parts ? (const cVec &)parts->getWorldTranslation() : *(const cVec *)V0001);
+                MtxInitRotVec(LightCameraMtx, rot, 0);
+                pos *= LightCameraMtx;
+                vu0AddVectorXYZ(pos.v, trans.v);
+            } else {
+                pos *= parts->m_Mtx;
+            }
+        }
+        f32 power = 0.0f;
+        switch (light->m_Type) {
+        case LIGHT_DATA_TBL::TYPE_DIR:
+        case LIGHT_DATA_TBL::TYPE_POINT: {
+            f32 sq = (*m_pPos - pos).magnitudeSq();
+            power = 1.0f / (light->field_0x40 * sq + light->field_0x44 * fpuSqrt(sq)) + light->field_0x48;
+            break;
+        }
+        case LIGHT_DATA_TBL::TYPE_SUN:
+            power = FLT_MAX;
+            break;
+        case LIGHT_DATA_TBL::TYPE_OFF:
+            break;
+        default:
+            power = 0.0f;
+            break;
+        }
+        if (light->m_Flag & LIGHT_DATA_TBL::FLAG_ALWAYS) {
+            power = FLT_MAX;
+        }
+        if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_HIGHLIGHT) == true) {
+            if ((m_TransFlag & TRANS_HIGHLIGHT) && highlightPower < power) {
+                highlightPower = power;
+                pWork->m_HighlightDir = pos;
+                highlight = light;
+                if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
+                    highlightAnim = pWork->getAnim(i);
+                }
+            }
+        } else if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_SHADOW) == true) {
+            if (shadowPower < power) {
+                shadowPower = power;
+                pWork->m_ShadowDir = pos;
+                shadow = light;
+                if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
+                    shadowAnim = pWork->getAnim(i);
+                }
+            }
+        } else if (minPower < power) {
+            powers[minNo] = power;
+            m_LightNo[minNo] = i;
+            poses[minNo] = pos;
+            minPower = power;
+            for (int j = 0; j < 3; j++) {
+                if (m_LightNo[j] == 0xFF || powers[j] < minPower) {
+                    minPower = powers[j];
+                    minNo = j;
+                }
+            }
+        }
+    }
+    int count = 0;
+    for (int i = 0; i < 3; i++) {
+        if (m_LightNo[i] != 0xFF) {
+            LIGHT_DATA_TBL *light = pWork->getLight(m_LightNo[i]);
+            LIGHT_ANIM *anim = NULL;
+            if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
+                anim = pWork->getAnim(m_LightNo[i]);
+            }
+            calcLight(light, anim, poses[i], powers[i], pWork->m_LightDir[count], pWork->m_LightColor[count], pWork);
+            count++;
+        }
+    }
+    for (int i = count; i < 3; i++) {
+        pWork->m_LightColor[i].set(0.0f, 0.0f, 0.0f);
+    }
+    if (m_TransFlag & TRANS_HIGHLIGHT) {
+        if (highlight) {
+            calcLight(highlight, highlightAnim, pWork->m_HighlightDir, highlightPower, pWork->m_HighlightDir, pWork->m_HighlightColor, pWork);
+        } else {
+            f32 maxPower = -1.0f;
+            int maxNo = 0;
+            for (int i = 0; i < 3; i++) {
+                if (maxPower < powers[i]) {
+                    maxPower = powers[i];
+                    maxNo = i;
+                }
+            }
+            if (m_LightNo[maxNo] != 0xFF) {
+                highlightAnim = pWork->getAnim(m_LightNo[maxNo]);
+            }
+            calcLight(pWork->getLight(m_LightNo[maxNo]), highlightAnim, poses[maxNo], powers[maxNo], pWork->m_HighlightDir, pWork->m_HighlightColor, pWork);
+        }
+    }
+    if (shadow) {
+        calcLight(shadow, shadowAnim, pWork->m_ShadowDir, shadowPower, pWork->m_ShadowDir, pWork->m_ShadowColor, pWork);
+    } else {
+        pWork->m_ShadowDir.set(-0.16f, -0.95f, -0.26f);
+        pWork->m_ShadowColor.set(0.5f, 0.5f, 0.5f, 1.0f);
+    }
+}
 
-void cModel::calcLight(const LIGHT_DATA_TBL *pLight, const LIGHT_ANIM *pAnim, const cVec &pos, cVec &dir, cVec &color, cWorldLight *pWork, f32 power) {
+void cModel::calcLight(const LIGHT_DATA_TBL *pLight, const LIGHT_ANIM *pAnim, const cVec &pos, f32 power, cVec &dir, cVec &color, cWorldLight *pWork) {
     cVec dark(*(const cVec *)V0001);
     if (pLight->m_Flag & LIGHT_DATA_TBL::FLAG_ANIM) {
         f32 rate = 0.0f;
