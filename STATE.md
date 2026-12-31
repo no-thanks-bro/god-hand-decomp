@@ -1,18 +1,28 @@
 # State
 
-**Where we are: 99.28% (31 December 2026, 14:35 UTC), 12 lanes at work.** 6,301 of 6,329 functions in C++, 2,520,504 of 2,538,808 bytes; 28 functions are open (`grep -rn "INCLUDE_ASM(\|INCLUDE_INLINE(" src`).
+**Where we are: 99.864% (31 December 2026, 15:50 UTC). The user stopped here and goes on in a new chat; no lane has unlanded work.** 6,319 of 6,329 functions in C++, 2,535,352 of 2,538,808 bytes; 10 functions are open.
 18 functions that are as a whole assembly are counted apart (1,380 bytes, in neither side of the number).
 
-**Next steps**
-1. "continue": `tools/lane.sh status`, wake or relaunch the lanes, supply them from `process/queue.md` (what each lane has stands there).
-2. **To decide by the main session, together**: `genrand_real` (`dbObj`, 52 bytes; `process/leads/asm_genrand.md`: reviewed twice, not refuted, but one place only) and the round-up block of `getMotionCurve` (`asm_ceil.md`; lane 2 tries to refute it).
-   Until then both stay `INCLUDE_ASM`.
-3. The operators of `cVec` (`process/leads/cVec_add.md`): lane 7 tries to refute that they hold their instructions themselves, as the copy constructor does since today; if it cannot, its patch (`scratch/cVec_ops.patch` in lane 7) is landed by the main session with `ALLOW_PROTECTED=1`.
-4. About 41 FAKE places (`tools/check_rules.py --list`). A form that is only as odd as the marked one does not take a mark away (`process/leads/odd_forms.md`).
-5. About 8 wrong leftovers (`process/leads/leftovers.md`, lane 5); they do not touch the hashes.
-6. Before the end: names that are only an address, `unk`/`field_` members, the last `INCLUDE_DATA`, the last review of every FAKE, `tools/verify.sh --clean`.
+**The open functions**
 
-**Speed**: 93.09 to 99.28% in the first 90 minutes of this session (much had only waited for the option `-mvu0-use-vf0-vf15`). What is left are single hard functions.
+| function | why it is open | read |
+| --- | --- | --- |
+| seven functions of `sort()` (`cGameObj.cpp`, 1,728 bytes) | cannot be written for build 1.36: two agents, no form, all options; a copy of the compiler with two bytes changed gives all seven | `stl_sort.md`, `compiler_differences.md` |
+| r501 `Move`, `MoveScroll` | a remainder in fixed registers in two places of one file; the helper `fpuRemainder` was refused (condition 1 of `CLAUDE.md` §4), one helper for all places does not exist | `asm_conv_review.md` |
+| `setTransImage` (`Quaternion_2.cpp`) | something uses `$2` behind the last store; matches with a `u64` result, but its callers show `void` | head of its parked file |
+
+**Asked, not answered: the compiler.** The user was told on 31 December 2026 about `sort()` and asked whether the compiler stays the original one (my recommendation: yes, the seven stay assembly and the end is about 99.93% at most) or a changed copy is allowed for all C++ files.
+The terms of `CLAUDE.md` §4 are not met (one file), so without their yes it stays unchanged. Remind them once, in the first report of the next session.
+
+**Next steps**
+1. "continue": `tools/lane.sh status`, relaunch the lanes from `process/queue.md`. Little matching is left: about 4 to 6 lanes are enough.
+2. Main session: `dbObj` is really two files. `git apply -p1 process/parked/dbObj/split_mt19937.diff`, move `randToFloat` to `src/mt19937.cpp` in `tools/check_rules.py` and `README.md`, land with `ALLOW_PROTECTED=1`: then `dbObj` is whole, the last `INCLUDE_DATA` goes (reasons: `leftovers.md`).
+3. `Move`, `MoveScroll`, `setTransImage`, each once more to a fresh reader with the next step that its note names; `process/tools/callee_types.py` (another result type of a called function solved `InitAdx`) and `member_variants.py` (looks at single wrong places, solved `checkDamage`) were not used on them as far as the reports say.
+4. The audit of odd forms (about 50 FAKE places, `odd_forms.md`): the rest of the list, then the last review of every mark.
+5. Names (`process/queue.md`). The 2 wrong leftovers (`ColiseumBattle`, `Quaternion_2`) probably come from the linker: `process/leads/leftovers.patch` (`tools/deadstrip.py`, `tools/split.py`) teaches the note this rule. Tried on five files only, two cases are few for a rule: try it on a whole build, then the main session decides.
+6. The finish: `process/leads/finish.md` (steps, a recommendation for each tool, `finish.patch`; a build from a fresh copy without the working files passed, 82 of 82 files; not tried: the download of the compiler, `dk.sh --build`, Linux, a push), `process/playbook.md` §7.
+
+**Speed**: 93.09 to 99.86% from 13:00 to 15:50 UTC on 31 December 2026, with 12 lanes.
 
 ## What is known (measured during the set-up)
 
@@ -50,7 +60,7 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed by the user on the strict terms of `CLAUDE.md` §4; **not in use, decided again 31 December 2026** after a study (`process/leads/late_loads.md`): the original compiler probably lacked one rule (159 functions match with plain variables only without it), but the unchanged build gives the game's code too, through references, and only two of 225 stuck drafts would match at once |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h` (`vu0MulMatrix` since 31 December 2026; `vu0Atan`, `vu0Inverse`, `vu0ClampMatrix` the same day), the constructor (27 December 2026, by the user), the copy constructor (31 December 2026, two agents tried to refute it) and `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi`, `fpuTruncate`, `fpuFraction` and `fpuAbs` of `include/fpu.h`, `ExitHandler()` of `include/eekernel.h`; each reviewed twice (`process/leads/asm_*.md`, `mtx.md`). 18 whole functions apart: `README.md`. `itof` since 31 December 2026 (six full matches in three files with one text, second review could not refute it). Not allowed: `fpuRemainder` (two places in one file, partly ordinary instructions): r501 `Move` and `MoveScroll` stay open |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h` (`vu0MulMatrix` since 31 December 2026; `vu0Atan`, `vu0Inverse`, `vu0ClampMatrix` the same day), the constructor (27 December 2026, by the user), the copy constructor and `operator+=` with a vector (31 December 2026, each with a second agent that tried to refute it) and `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi`, `fpuTruncate`, `fpuFraction` and `fpuAbs` of `include/fpu.h`, `ExitHandler()` of `include/eekernel.h`; each reviewed twice (`process/leads/asm_*.md`, `mtx.md`). 18 whole functions apart: `README.md`. `itof` since 31 December 2026 (six full matches in three files with one text, second review could not refute it). `fpuCeil` (`getMotionCurve`) and `randToFloat` (`genrand_real`) since 31 December 2026: one place each, but instructions that the compiler never makes, two reviews each (`asm_ceil.md`, `asm_genrand.md`). Not allowed: `fpuRemainder` (two places in one file, partly ordinary instructions): r501 `Move` and `MoveScroll` stay open |
 
 ## Progress log (one line per checkpoint)
 
@@ -67,3 +77,4 @@
 - 2026-12-31: 89.20%, 6,029 functions; product of two matrices, fraction and the end of an interrupt handler decided after two reviews, 18 whole functions apart; headers of the C++ string; the sound code has a `bool` of four bytes (`-fno-byte-bool`); cloth, dog race, `IK`, `cScenario`, `obb`, r020 complete; compiler stays unchanged.
 - 2026-12-31: 93.09%, 6,177 functions; the option `-mvu0-use-vf0-vf15` found and set (16 functions gained, 16 fitted ones taken back); inline functions of the sound files compared in sections of their own; slot machines, cockpit roulette, `esp01`, `esp08`, `esp18`, `sde_aix`, more rooms complete.
 - 2026-12-31: 99.28%, 6,301 functions; `itof` and the copy constructor of `cVec` decided after reviews, compiler stays unchanged; the test menu of the sound is four files; `cEm00` and `pl00` written but for one function each, effects, cloth, menus, rooms r020, r300, r505, r700 complete.
+- 2026-12-31: 99.86%, 6,319 functions; `operator+=`, `fpuCeil`, `randToFloat` decided after two reviews each; `cEm00`, `pl00`, `main`, `texture`, `cSnd`, `cOmBase`, `McPort` whole; states and flags of player and enemies as enumerators; an audit marked 19 odd places that had no mark; a build from a fresh copy without the working files was tried.
