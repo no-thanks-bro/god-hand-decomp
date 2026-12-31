@@ -701,7 +701,101 @@ void *Gp_draw_polyFT4(const f32 (*pos)[4], u32 color, u32 isScreen, u32 *pTex, u
     return pPacket;
 }
 
-INCLUDE_ASM(Gp_draw_fan__FPA3_CfPCfT1UiUiiPUiUiUiPC7GP_INFO7eOtTypeUi);
+GP_FAN_WORK *Gp_draw_fan(const f32 (*pos)[4], const f32 *s, const f32 *t, u32 num, u32 color, int isScreen, u32 *pTex, u32 texAddr, u32 clutAddr,
+                         const GP_INFO *info, eOtType otType, u32 otNo) {
+    if (num < 3) {
+        return NULL;
+    }
+    u32 size = num * sizeof(GP_TEX_POINT);
+    GP_FAN_PACKET *pPacket = (GP_FAN_PACKET *)Gp_alloc(size + sizeof(GP_FAN_PACKET) + sizeof(PACKET_TAG));
+    if (pPacket == NULL) {
+        return NULL;
+    }
+    cMatrix mtx;
+    cIVec point;
+    GP_TEX_POINT *pPoint = (GP_TEX_POINT *)(pPacket + 1);
+    PACKET_TAG *pEnd = (PACKET_TAG *)((u8 *)pPoint + size);
+    sceGsTex0 tex0;
+    switch (getTexFileKind(pTex)) {
+    case TEX_FILE_TIM2:
+        setTexTim2(pPacket, pTex, texAddr, clutAddr, &tex0);
+        break;
+    case TEX_FILE_TIM2_32:
+        setTexTim2Fast(pPacket, pTex, texAddr, clutAddr, &tex0);
+        break;
+    case TEX_FILE_PACK:
+        setTexPack(pPacket, pTex, texAddr, clutAddr, &tex0);
+        tex0.TBP0 += texAddr;
+        tex0.CBP = clutAddr;
+        tex0.TCC = 1;
+        break;
+    case TEX_FILE_SET:
+        return NULL;
+    }
+    pPacket->head.dma = DMA_TAG_CNT | (size / 16 + 9);
+    pPacket->head.vif[0] = VIF1_FLUSH;
+    pPacket->head.vif[1] = VIF1_DIRECT | (size / 16 + 9);
+    pPacket->head.gif = SCE_GIF_SET_TAG(6, 0, 0, 0, SCE_GIF_PACKED, 1);
+    pPacket->head.gifRegs = SCE_GIF_PACKED_AD;
+    pPacket->texFlush.set(0xFF, SCE_GS_TEXFLUSH);
+    pPacket->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
+    pPacket->test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+    pPacket->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
+    pPacket->tex0.set(*(u64 *)&tex0, SCE_GS_TEX0_1);
+    pPacket->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
+    pPacket->setGif(SCE_GIF_SET_TAG(size / 16 + 1, 1, 1, SCE_GS_PRIM_TRIFAN | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
+    f32 q = 1.0f;
+    pPacket->rgbaq.data = SCE_GS_SET_RGBAQ(color & 0xFF, (color >> 8) & 0xFF, (color >> 16) & 0xFF, (color >> 24) & 0xFF, *(u32 *)&q);
+    pPacket->rgbaq.addr = SCE_GS_RGBAQ;
+    int no = ((0x400 - (point.z >> 8)) & 0xFFF) + 50;
+    if (no >= 0x400) {
+        no = 0x3FF;
+    }
+    for (u32 i = 0; i < num; i++) {
+        if (!isScreen) {
+            sceVu0CopyMatrix(mtx, pCamWork->m_ScreenMtx);
+            sceVu0RotTransPers(point, mtx.m, pos[i], 0);
+        } else {
+            sceVu0FTOI4Vector(point, pos[i]);
+            point.x += (0x800 - DISPLAY_W / 2) * 16;
+            point.y += DISPLAY_TOP * 16;
+        }
+        if (i != 0) {
+            pPoint[i].xyz.data = SCE_GS_SET_XYZ(point.x, point.y, point.z >> 4);
+            pPoint[i].xyz.addr = SCE_GS_XYZ2;
+        } else {
+            pPoint[0].xyz.data = SCE_GS_SET_XYZ(point.x, point.y, point.z >> 4);
+            pPoint[0].xyz.addr = SCE_GS_XYZ3;
+        }
+        pPoint[i].st.s = s[i];
+        pPoint[i].st.t = t[i];
+        pPoint[i].st.addr = SCE_GS_ST;
+    }
+    pEnd->dma = DMA_TAG_END;
+    pEnd->vif[0] = VIF1_FLUSH;
+    pEnd->vif[1] = VIF1_NOP;
+    if (info != NULL) {
+        if (info->m_Flag & GP_INFO::TEST) {
+            pPacket->test.data = info->m_Test;
+        }
+        if (info->m_Flag & GP_INFO::CLAMP) {
+            pPacket->clamp.data = info->m_Clamp;
+            pPacket->clamp.addr = SCE_GS_CLAMP_1;
+        }
+    }
+    if (!isScreen) {
+        if (no > 0) {
+            if (otType == OT_TYPE_2) {
+                OtManager.add(otType, no, pPacket, pEnd);
+            } else {
+                OtManager.add(otType, otNo, pPacket, pEnd);
+            }
+        }
+    } else {
+        OtManager.add(otType, otNo, pPacket, pEnd);
+    }
+    return (GP_FAN_WORK *)pPacket;
+}
 
 void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const GP_INFO *info, eOtType otType, u32 otNo, u32 corner) {
     cVec pos[4];

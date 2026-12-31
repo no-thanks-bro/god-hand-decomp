@@ -45,6 +45,8 @@ asm gives a window for the number of instructions at that time, and instructions
   (then the outer loop leaves it alone: it does not touch what the inner one has just made).
 
 - the `%hi` of global objects (`g_X.f()`) taken out of a loop, or `lui v0; addiu a0,v0` for `lui a0; addiu a0,a0` at each call -> `inline cX &X() { return g_X; }` in the header, used as `X().f()` (`cOmSetParam::setOmData`).
+- The game moves other constants out of a loop than ours -> `loops.py`: calculate how many instructions the loop must have, then look for the plainest form with that number: a matrix given to a function as itself
+  (`sceVu0CopyMatrix(mtx, pCamWork->m_ScreenMtx)`, a conversion of `cMatrix`) in place of `.m` counts one more, a global pointer in place of its getter lives shorter (`Gp_draw_fan`, 97.8% -> matches).
 - Constants and addresses of globals leave a long loop (they are then made anew at each use, in a register that goes round: `lui t2`, `lui v0`, `li a3`), ours keeps them -> count with 79 (`process/leads/vu0_option.md`)
   before the text is changed: with it the plain form was right in `espStrip::Trans`, `PullEmitter`, `Cloth::calcForce`.
 - The address of one vector (`addiu a0,sp,0x70; jal; daddu a1,a0`) is made anew at each call in a loop, ours keeps it in a saved register -> every call stands in an inline function with `f32 (&)[4]`,

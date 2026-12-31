@@ -36,6 +36,7 @@
 - `if (a || b) X;` and a global is loaded again at X -> the test stood the other way round with something in the first arm that is gone:
   `if (!(a || b)) { ... } else { X; }`. A label with two jumps ends what the compiler knows.
 - `xori; andi; bnez` over the whole body -> `bool off = !(flag & BIT); if (!off)`, no early return.
+- `bnel` to the one arm in the game, `beql` to the other in ours, a value from one of two places -> `if ((flag & 1) == 0) { x = b; } else { x = a; }`; `!(flag & 1)` is not the same (`cMcSave::makeSaveData`).
 - `sltiu x,1` / `xori 1` for bit 0: `!(flag & 1)` gives `xori v0,v0,1; andi`, `(flag & 1) == 0` the plain branch.
 - Both arms of an `if` jump to one A and one B -> `if (a ? x > 1.0f : x > 0.0f) A else B`.
 - `li v0,1; bnez v0` (a test whose result is known) -> a variable that only ever gets 1 (`int ok = 1;` at the top, tested later): it gets no register, its stores vanish.

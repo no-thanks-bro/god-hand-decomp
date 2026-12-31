@@ -10,6 +10,10 @@
    (4 instructions more in front of gcse). The same kind is wanted here: 8 to 11 or 28 to 31 instructions more that are joined later (now 746 with the i as in this version).
    Measured: hide() for bitOn(.., HIDE_NO) 92.6%; the two tests for the mark "new" as one `||` 729 instructions, 91.0%; the block at the end (SubscreenMotSet) in two arms 790, 96.9%;
    DataSort_SortNo() in each case 751, 96.9%; without effect: the place of `if (pData)`, `continue` or else, --x in the test, int j. */
+/* Nearest way (calculated): both counters at the top, that of the second loop declared first (r118, r119; 98.09%), and 754 to 757 (+8 to +11) or 734 to 737 (-9 to -12) instructions in front of gcse:
+   table 379 or 369, then the order is the game's: &m_pListWork, i2 + 5, i1 + 5, &m_PowerTime. With an i in each loop it needs +113 to +145 register numbers in front of the first loop, no form comes near.
+   Measured, no change of code and number: hide() / show() as setHide(), setFlag(), onFlag(), bitOn(), bitOff() (up to +28 numbers); int, bool, u8, s16 for isSet; the test for "new" as an inline function
+   gives 735 to 743, but 91%. */
 void cSubScrShopMain::moveSkill() {
     SKILL_DATA *pData;
     u16 i;

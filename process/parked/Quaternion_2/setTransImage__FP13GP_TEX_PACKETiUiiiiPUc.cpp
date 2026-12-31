@@ -4,7 +4,9 @@
    Excluded: a function that returns int (with -fpermissive), return of the constant, loops that run once, every place of the variable and of the shift, a second equal store.
    From the dumps: ours is right up to the first scheduling. In the second one (after the registers are dealt out) the li has one instruction that depends on it, the game needs two and the same priority: an instruction
    behind the store that sets, clobbers or uses $2 and leaves no code (a copy of a register to itself, a CLOBBER, a USE). Refuted too: return type int, u64, f32, bool, pointer, class without a value; a returned constant;
-   a local struct of bit fields or of two numbers, used or not; loops around the end or the whole; empty loops behind the end. */
+   a local struct of bit fields or of two numbers, used or not; loops around the end or the whole; empty loops behind the end.
+   31 December: int / u64 / pointer / f32 without a return value measured again (also `return;` with -fpermissive): the compiler leaves no USE and no CLOBBER of $2 behind, same 99.2%. `return` of the constant as u64 puts
+   the li in the right place, but the parameters then get other registers (94%). texFlush written as the second statement: 71 to 75%. */
 /* how many bytes a line of a picture has; 0: not known */
 #define TEX_LINE_SIZE(size, psm, w) \
     switch (psm) { \

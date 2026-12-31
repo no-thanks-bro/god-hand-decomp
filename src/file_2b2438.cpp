@@ -1,3 +1,4 @@
+#include <new>
 #include "include_asm.h"
 #include "cCamera.h"
 #include "cEvent.h"
@@ -16,6 +17,7 @@
 
 static int WaitKeyCount = 0;
 static cCamera SaveCam; /* the camera of the game while the message has its own */
+MessScript MessScriptEmpty; /* what a script is set to before its use */
 
 void MessScript::move() {
     switch (m_State) {
@@ -732,7 +734,44 @@ int MessScript::codeBgm() {
     return CODE_NEXT;
 }
 
-INCLUDE_ASM(moveWaitKey__10MessScript);
+/* how long the text has waited for the player */
+static inline int &waitKeyCount() { return WaitKeyCount; }
+
+void MessScript::moveWaitKey() {
+    switch (m_Step) {
+    case 0:
+        if (m_Wait != 0) {
+            break;
+        }
+        m_Flag |= FLAG_WAIT_KEY;
+        m_WaitCount = 0;
+        m_Step++;
+    case 1:
+        m_WaitCount++;
+        waitKeyCount()++;
+        if (bitCk(Sys.m_Flag5e4, 4)) {
+            break;
+        }
+        if (m_KeyMode == 1) {
+            if (waitKeyCount() < 90) {
+                break;
+            }
+        } else {
+            if (!(Sys.m_Key.m_On & KeyMask2) && !(Sys.m_Key.m_Push & 0x10000000)) {
+                break;
+            }
+        }
+        waitKeyCount() = 0;
+        m_Flag &= ~FLAG_WAIT_KEY;
+        m_Flag &= ~FLAG_SKIP;
+        nextCode(&m_ScriptTime, &m_pScript);
+        setState(STATE_TEXT);
+        if (bitCk(Sys.m_Flag5e4, 29)) {
+            Event.clearCutSync();
+        }
+        break;
+    }
+}
 
 void MessScript::moveSelect() {
     if (bitCk(Sys.m_Flag5e4, 27)) {
