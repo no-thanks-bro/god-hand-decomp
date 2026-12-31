@@ -1902,7 +1902,7 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         and with every one that the list has."""
         sample = {"HALF": ("include/vu0x.h", 'asm("lwc1 $f4, 0(%1)\\n"\n "mul.s $f4, $f4, $f4\\n"\n "swc1 $f4, 4(%0)" : : "r"(a), "r"(b) : "$f4", "memory")')}
         real, R.ORDINARY = R.ORDINARY, {**sample, **R.ORDINARY}
-        for name, (rel, stmt) in sorted(R.ORDINARY.items()):
+        for name, rel, stmt in sorted((n, e[0], x) for n, e in R.ORDINARY.items() for x in e[1:]):
             made = "#define %s(x) %s\n" if name in R.MACROS else "inline void %s(int p)\n{\n    %s;\n}\n"
             text = made % (name, stmt)
             other = "include/y.h"                             # not vu0*.h: there every vector helper is allowed
@@ -1917,7 +1917,8 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
                 cases = [c for c in cases if c[0] not in ("one changed operand", "other constraints")]
             if name not in R.MACROS:
                 cases += [("not inline", rel, text.replace("inline ", ""), "not an inline"),
-                          ("a second statement", rel, text.replace(";\n}", ";\n    %s;\n}" % stmt), "a second asm")]
+                          ("a second statement", rel, text.replace(";\n}", ";\n    %s;\n}" % stmt), "a second asm"),
+                          ("one function of the name too many", rel, text * len(R.ORDINARY[name]), "a second asm")]
             else:
                 cases += [("a macro with more", rel, re.sub(r"\(x\) (?=(?:__)?asm)", "(x) y; ", text), "outside"),
                           ("a macro with more behind", rel, text.replace("\n", "; y\n"), "outside")]

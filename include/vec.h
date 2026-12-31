@@ -36,7 +36,14 @@ public:
         z = vz;
         w = vw;
     }
-    cVec(const cVec &o) { vu0CopyVector(v, o.v); } /* with w */
+    /* with w */
+    cVec(const cVec &o) {
+        __asm__ __volatile__(
+            "lqc2 $vf4, 0(%1)\n"
+            "sqc2 $vf4, %0"
+            : "=m"(v)
+            : "r"(o.v));
+    }
 
     void set(f32 vx, f32 vy, f32 vz) {
         x = vx;

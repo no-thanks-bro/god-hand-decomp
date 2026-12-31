@@ -11,7 +11,7 @@ FAIL (nothing lands):
       listed there. It is for system control instructions, which the compiler cannot produce (sync, sync.p, ei,
       bc0t / bc0f, the state of the vector unit 1). The list is empty so far;
       in the helpers of ORDINARY below, which hold ordinary instructions because the game's programmers
-      wrote them that way (the compiler never makes this code), in the macro of an interrupt handler's end, and in the constructor and operator- of cVec: each by its name, in its
+      wrote them that way (the compiler never makes this code), in the macro of an interrupt handler's end, and in two constructors and operator- of cVec: each by its name, in its
       file, with exactly the statement listed there, operands included. No others;
       in a function of config/vector_functions.csv: a function that is as a whole one block of vector
       code. It has one asm statement and no control flow, and in the game at least 85% of its
@@ -75,7 +75,7 @@ OPERAND = re.compile(r"(?:%\d|-?(?:0x[0-9a-fA-F]+|\d+)|\$?(?:vf|vi)\d+[xyzw]*|\$
                      r"|(?:-?(?:0x[0-9a-fA-F]+|\d+))?\((?:%\d|\$\d+)\))$")
 CONTROL_FILE = "include/eectrl.h"
 CONTROL = {}
-# name: (file, the whole statement; every string is one line)
+# name: (file, the whole statement; every string is one line); functions of one name have a statement each
 ORDINARY = {
     "fpuSqrt": ("include/fpu.h", '__asm__ __volatile__("sqrt.s %0, %1" : "=f"(r) : "f"(x))'),
     "fpuAbs": ("include/fpu.h", '__asm__ __volatile__("abs.s %0, %1" : "=f"(r) : "f"(x))'),
@@ -86,7 +86,8 @@ ORDINARY = {
     # the macro of the console's development kit for the end of an interrupt handler
     "ExitHandler": ("include/eekernel.h", '__asm__ __volatile__("sync\\n ei")'),
     # vector instructions, but in the member itself: a helper that it calls gives other code
-    "cVec": ("include/vec.h", '__asm__ __volatile__("sqc2 $vf0, %0" : "=m"(v))'),
+    "cVec": ("include/vec.h", '__asm__ __volatile__("sqc2 $vf0, %0" : "=m"(v))',
+             '__asm__ __volatile__("lqc2 $vf4, 0(%1)\\n"\n "sqc2 $vf4, %0" : "=m"(v) : "r"(o.v))'),
     "operator-": ("include/vec.h", '__asm__ __volatile__("lqc2 $vf4, 0(%1)\\n"\n "lqc2 $vf5, 0(%2)\\n"\n "vsub.xyz $vf4, $vf4, $vf5\\n"\n "sqc2 $vf4, %0" '
                   ': "=m"(r.v) : "r"(v), "r"(o.v))'),
 }
@@ -269,10 +270,10 @@ def macro(code, m):
 
 
 def ordinary_bad(text, code, m, name):
-    """The same for a helper of ORDINARY: the whole statement must be the one of the list."""
+    """The same for a helper of ORDINARY: the whole statement must be one of the list."""
     k = code.find("(", m.end())
     got = blank(text[m.start():closing(code, k) + 1], False) if k >= 0 else ""
-    return "" if re.sub(r"\s+", "", got) == re.sub(r"\s+", "", ORDINARY[name][1]) else "%s has another text than its entry in ORDINARY" % name
+    return "" if re.sub(r"\s+", "", got) in [re.sub(r"\s+", "", s) for s in ORDINARY[name][1:]] else "%s has another text than its entry in ORDINARY" % name
 
 
 def statement_hash(text, code, m):
@@ -425,7 +426,8 @@ def check_asm(rel, text, listed):
         name = f[0] if f else macro(code, m)
         if name in ORDINARY and ORDINARY[name][0] == rel and (name in MACROS) == (f is None):
             seen[name] = seen.get(name, 0) + 1
-            w = "a second asm statement in %s" % name if seen[name] > 1 else ordinary_bad(text, code, m, name)
+            seen[f] = seen.get(f, 0) + 1
+            w = "a second asm statement in %s" % name if seen[name] >= len(ORDINARY[name]) or f and seen[f] > 1 else ordinary_bad(text, code, m, name)
             if f and f[1] not in members and not re.search(r"\binline\b", code[f[1]:f[2]]):
                 w = "asm in %s, which is not an inline function" % name
             if w:

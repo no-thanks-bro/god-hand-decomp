@@ -26,3 +26,6 @@ Made to refute the proposal, by an agent that had no part in it. The complete ch
 - **Why only the proposal fits:** `ClothHitLink` has two such addresses in one loop of 358 instructions. The one in `normalize()` stays in the loop (life at most 4), the one in `operator*(cMatrix, cVec)`, one function deeper, leaves it (life at least 5).
   Helper: 5 and 7. Extra pointer: 3 and 3. Block in the constructor: 3 and 5. Three functions of three files with three different callers (`operator-`, `operator-`, `normalize()`) need it, and none of the finished ones is against it.
 - To land: `scratch/cVec_copy.patch` of lane 3 (`git apply`; headers, `check_rules.py`, `README.md`, the three functions, their parked texts away). Name for `func_00291010`: the target nearest to a direction, like `GetTargetNear` above it, with more kinds (`type` 0 to 4).
+
+### Decided (31 December 2026): in
+Two agents tried to refute it; it is only a move of two instructions that were allowed before, no finished function is lost and three match (`cCockRader::move`, `ClothHitLink`, `cEmManage::func_00291010`). `vu0CopyVector` is gone.
