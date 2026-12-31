@@ -37,3 +37,5 @@ GCC joins equal ends of blocks after registers are given (cross jumping). It joi
   An address or argument that is computed before a condition which is itself an argument: `u32 isLow = y + 10.0f < to.y; f(this, &to, isLow);`.
 - `F(m, 'y', G(..))` against `ang = G(..); F(m, 'y', ang);`: both occur; the registers of the addresses tell.
 - **The game has one call for two arms of a `switch`, ours has two**: a statement behind the `switch` stood in each arm (`m_Flag |= x;`); only the longer equal end is joined.
+- `x = list[*no]` in one arm, `x = obj->getParts(*no)` in the other, `*no` read once more behind: ours has one `daddu` more in the first arm and the load twice at the end of `getParts` -> a local for the result in the arm: 
+  `cParts *pOwn = obj->getParts(*no); x = pOwn;` (`clothMove`, six places; before that a doubled statement).

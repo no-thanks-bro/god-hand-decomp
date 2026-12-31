@@ -19,6 +19,8 @@ instruction (the longest chain behind it), then its place in the source. `cc.py`
 - `addiu a0,a0,1` before the `addu` of the second part in `tbl[id] + (n - 1) * 2 + 1` -> brackets: `tbl[id] + ((n - 1) * 2 + 1)`.
 - `and x,7` before `srl x,3` in `flag[no >> 3] &= ~(1 << (no & 7))` -> `u32 idx = no >> 3;` in front of the bit.
 - `a + b % 6 + c % 6` with a constant added to the second rest -> the constant first: `20 + rnd() % 6 + rnd() % 6`.
+- Constants and addresses of the statements in front of a loop come one step too early, behind the loop all is equal -> a division in the head of the loop (`i < w / 16`) was a local far in front of it: `int num = w / 16;`
+  (a division by a power of two has a branch at first, so it ends the block there; `cMoviePlayer::InitPacket`, 95.0% to a match after 150 other forms).
 - `x++` on a parameter stands after the load next to it, the game has it before -> a local that starts with the parameter, all counting in the local.
 
 ## Around a call
