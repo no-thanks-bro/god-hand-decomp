@@ -24,11 +24,11 @@ public:
         R1_THROW,      /* setThrow: burns and blows up */
         R1_BOOMERANG,  /* flies away and back to m_pTarget */
         R1_THROW_PL,   /* thrown by the player */
-        R1_ACT_A,      /* a weapon with motions of its own, one for each action of its owner (cEm00::field_0x6f0) */
-        R1_ACT_B,      /* another one (cEm00::m_pHandWeapon) */
+        R1_ACT_A,      /* a weapon with motions of its own, one for each action of its owner (cEm00::m_pActAWeapon) */
+        R1_ACT_B,      /* another one (cEm00::m_pActBWeapon) */
         R1_LOOP,       /* one motion again and again */
         R1_ONCE,       /* one motion once, then R1_PARENT */
-        R1_WING,       /* cEm00::field_0x6f4 */
+        R1_WING,       /* cEm00::m_pEm23Weapon */
         R1_BREAK,      /* flies apart */
         R1_ORBIT,      /* rises, then goes around m_pCenter */
         R1_SHOT,       /* flies straight on */

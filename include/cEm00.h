@@ -509,16 +509,16 @@ public:
     int getMotionFlag(); /* GUESS: the name; for the start of a motion */
     void fadeEm6a(); /* transparent while parts of him are near the camera */
 
-    cDamageGive *field_0x670;     /* 0x670 */
-    int field_0x674;              /* 0x674 */
-    cDamageGive *field_0x678;     /* 0x678 */
-    int field_0x67c;              /* 0x67C */
-    cDamageGive *field_0x680;     /* 0x680 */
-    int field_0x684;              /* 0x684 */
-    cDamageGive *field_0x688;     /* 0x688 */
-    int field_0x68c;              /* 0x68C */
-    cDamageGive *field_0x690;     /* 0x690 */
-    int field_0x694;              /* 0x694 */
+    cDamageGive *m_pBlowSphere;     /* 0x670: what strikes the player: a ball in front of him, see moveAttack */
+    int m_BlowSphereColl;              /* 0x674 */
+    cDamageGive *m_pBlowCylinder;     /* 0x678: the same as a cylinder */
+    int m_BlowCylinderColl;              /* 0x67C */
+    cDamageGive *m_pBlowAround;     /* 0x680: the same as a ball around him */
+    int m_BlowAroundColl;              /* 0x684 */
+    cDamageGive *m_pBlowBox;     /* 0x688: the same as a box */
+    int m_BlowBoxColl;              /* 0x68C */
+    cDamageGive *m_pAreaBlow;     /* 0x690: GUESS: the name; a box around him, see setAreaBlow */
+    int m_AreaBlowColl;              /* 0x694 */
     cDamageTake *m_pDamageTake;   /* 0x698 */
     int m_DamageTakeColl[5];      /* 0x69C the collisions of m_pDamageTake, -1: none */
     u8 field_0x6b0[0x4];          /* 0x6B0 */
@@ -529,19 +529,19 @@ public:
     f32 m_PlaceAng;              /* 0x6E0 */
     cOm60 *m_pBomb[2];        /* 0x6E4 */
     cOmWeapon *m_pHandWeapon;       /* 0x6EC */
-    cOmWeapon *field_0x6f0;       /* 0x6F0 */
-    cOmWeapon *field_0x6f4;       /* 0x6F4 */
-    cOmWeapon *field_0x6f8;        /* 0x6F8 */
-    cOmWeapon *field_0x6fc;        /* 0x6FC */
-    cOmWeapon *field_0x700;       /* 0x700 */
-    cOmWeapon *field_0x704;       /* 0x704 */
-    cOmWeapon *field_0x708;       /* 0x708 */
+    cOmWeapon *m_pActAWeapon;       /* 0x6F0: OBJ_ID_OM66: has motions of its own, cOmWeapon::R1_ACT_A */
+    cOmWeapon *m_pEm23Weapon;       /* 0x6F4: OBJ_ID_OM6D of OBJ_ID_EM23; it can lose it */
+    cOmWeapon *m_pHoldWeapon;        /* 0x6F8: one in each hand: holdWeapon */
+    cOmWeapon *m_pHoldWeapon2;        /* 0x6FC: the other hand */
+    cOmWeapon *m_pAttachWeapon;       /* 0x700: belongs to his kind: attachWeapon */
+    cOmWeapon *m_pEffectWeapon;       /* 0x704: GUESS: the name; OBJ_ID_OM75, OBJ_ID_OM77, OBJ_ID_OM78: the effects of his blows hang on it */
+    cOmWeapon *m_pActBWeapon;       /* 0x708: OBJ_ID_OM6F, OBJ_ID_OM7A: cOmWeapon::R1_ACT_B */
     cOmItem *m_pEatItem;         /* 0x70C */
     cOmWeapon *m_pBall[8];    /* 0x710 */
     cOmWeapon *m_pFollowBall;       /* 0x730 */
-    cOmWeapon *field_0x734;        /* 0x734 */
-    cOmWeapon *field_0x738;       /* 0x738 */
-    cObj *field_0x73c;            /* 0x73C */
+    cOmWeapon *m_pLoopWeapon;        /* 0x734: OBJ_ID_OM69 of OBJ_ID_EM52: cOmWeapon::R1_LOOP */
+    cOmWeapon *m_pJumpWeapon;       /* 0x738: OBJ_ID_OMB1, which jumps to a cEma2: cOmWeapon::R1_JUMP */
+    cObj *m_pPl03;            /* 0x73C: OBJ_ID_PL03 of OBJ_ID_EM52 */
     cEm63 *m_pEm63;                /* 0x740: these hang on it */
     cEm66 *m_pEm66;                /* 0x744 */
     cEm6b *m_pEm6b;                /* 0x748 */
@@ -552,7 +552,7 @@ public:
     f32 m_PlayerAngAbs;           /* 0x760: the same without the sign */
     f32 m_BackAng;                /* 0x764: how far the player would have to turn to it */
     f32 m_BackAngAbs;             /* 0x768: the same without the sign */
-    f32 field_0x76c;              /* 0x76C */
+    f32 m_AttackRate;              /* 0x76C: how strong his blows are, by his kind */
     f32 m_DeathTime;              /* 0x770 when it ends he dies */
     u8 field_0x774[0xC];          /* 0x774 */
     GP_KAGE_WORK m_KageWork[2];   /* 0x780 */
@@ -572,7 +572,7 @@ public:
     u32 m_Flag2;                  /* 0x16D4 */
     u32 m_NearerNum;             /* 0x16D8 how many of the others are nearer to the player */
     int m_AttackWait;             /* 0x16DC: frames until it may attack again: setAttackWait */
-    int field_0x16e0;             /* 0x16E0 */
+    int m_FarAttackWait;             /* 0x16E0: frames until the next attack from far away */
     f32 m_SpecialWait;             /* 0x16E4 GUESS: the name; until its special attacks begin again */
     int m_Anger;             /* 0x16E8 */
     int m_AngerTime;              /* 0x16EC: it is angry as long as this is above 0 */
@@ -610,16 +610,16 @@ public:
     f32 field_0x1768;             /* 0x1768 */
     f32 m_ArenaDownTime;             /* 0x176C */
     f32 m_NoHitTime;             /* 0x1770 */
-    MESH *field_0x1774[3];        /* 0x1774 */
-    MESH *field_0x1780[3];        /* 0x1780 */
-    MESH *field_0x178c[3];        /* 0x178C */
-    MESH *field_0x1798;           /* 0x1798 */
+    MESH *m_pRightHandMesh[3];        /* 0x1774: RH_00 to RH_02 */
+    MESH *m_pLeftHandMesh[3];        /* 0x1780: LH_00 to LH_02 */
+    MESH *m_pHeadMesh[3];        /* 0x178C: HD_00, HD_00_mip, HD_01 */
+    MESH *m_pBodyMesh;           /* 0x1798: body or niku, by his kind */
     MESH *m_pNoseMesh;            /* 0x179C */
     cGameObj *m_pPartner;       /* 0x17A0 */
-    int field_0x17a4;             /* 0x17A4 */
+    int m_DamageSum;             /* 0x17A4: all damage that he took */
     int m_FormDamage;             /* 0x17A8 OBJ_ID_EM75, OBJ_ID_EM76: since R1_changeForm */
     int m_HpOld;                  /* 0x17AC: the energy before the last blow; a blow that is blocked gives it back */
-    u8 field_0x17b0;              /* 0x17B0 */
+    u8 m_DamageTexTime;              /* 0x17B0: after a blow another texture flickers */
     u8 m_OmbbNo;              /* 0x17B1 */
     u8 field_0x17b2[0x2];         /* 0x17B2 */
     int m_LastDamage;             /* 0x17B4 */
@@ -633,7 +633,7 @@ public:
     u8 m_HitCount;                /* 0x17BF: blows since it blocked the last time: ckGuardByHits */
     u8 field_0x17c0;              /* 0x17C0 */
     u8 m_IsStrong;              /* 0x17C1 GUESS: the name; 0: some blows kill it at once */
-    u8 field_0x17c2;              /* 0x17C2 */
+    u8 m_IsSplashed;              /* 0x17C2: ckWaterSplash was there already */
     u8 m_IsMirror;              /* 0x17C3 its motions run mirrored: getMotionFlag */
     int m_DamageSeBlk;             /* 0x17C4 */
     s16 m_DamageSeNo;             /* 0x17C8 */
@@ -666,7 +666,7 @@ public:
     int field_0x1890;             /* 0x1890 */
     s16 field_0x1894;             /* 0x1894 */
     u8 field_0x1896[0xA];         /* 0x1896 */
-    cVec field_0x18a0[4][2];      /* 0x18A0 */
+    cVec m_LimbPosOld[4][2];      /* 0x18A0: the end and the start of arms and legs in the last frame, for swingPart */
     f32 field_0x1920[8];          /* 0x1920 */
     f32 field_0x1940;             /* 0x1940 */
     u8 field_0x1944[0xC];         /* 0x1944 */

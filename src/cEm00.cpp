@@ -293,14 +293,14 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_Stage = g_EmManage.m_LevelStage;
     }
     m_pHandWeapon = 0;
-    field_0x6f0 = 0;
-    field_0x6f8 = 0;
-    field_0x6fc = 0;
-    field_0x700 = 0;
-    field_0x704 = 0;
-    field_0x708 = 0;
-    field_0x734 = 0;
-    field_0x6f4 = 0;
+    m_pActAWeapon = 0;
+    m_pHoldWeapon = 0;
+    m_pHoldWeapon2 = 0;
+    m_pAttachWeapon = 0;
+    m_pEffectWeapon = 0;
+    m_pActBWeapon = 0;
+    m_pLoopWeapon = 0;
+    m_pEm23Weapon = 0;
     m_pEatItem = 0;
     m_pEm12 = 0;
     m_pEm53 = 0;
@@ -2642,26 +2642,26 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
         break;
     }
-    field_0x1774[0] = getMeshPtr("RH_00");
-    field_0x1774[1] = getMeshPtr("RH_01");
-    field_0x1774[2] = getMeshPtr("RH_02");
-    field_0x1780[0] = getMeshPtr("LH_00");
-    field_0x1780[1] = getMeshPtr("LH_01");
-    field_0x1780[2] = getMeshPtr("LH_02");
-    field_0x178c[0] = getMeshPtr("HD_00");
-    field_0x178c[1] = getMeshPtr("HD_00_mip");
-    field_0x178c[2] = getMeshPtr("HD_01");
-    if (field_0x178c[2]) {
-        field_0x178c[2]->m_Flag |= MESH::NO_DISP;
+    m_pRightHandMesh[0] = getMeshPtr("RH_00");
+    m_pRightHandMesh[1] = getMeshPtr("RH_01");
+    m_pRightHandMesh[2] = getMeshPtr("RH_02");
+    m_pLeftHandMesh[0] = getMeshPtr("LH_00");
+    m_pLeftHandMesh[1] = getMeshPtr("LH_01");
+    m_pLeftHandMesh[2] = getMeshPtr("LH_02");
+    m_pHeadMesh[0] = getMeshPtr("HD_00");
+    m_pHeadMesh[1] = getMeshPtr("HD_00_mip");
+    m_pHeadMesh[2] = getMeshPtr("HD_01");
+    if (m_pHeadMesh[2]) {
+        m_pHeadMesh[2]->m_Flag |= MESH::NO_DISP;
     }
-    field_0x1798 = 0;
+    m_pBodyMesh = 0;
     switch (m_EmKind) {
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
-        field_0x1798 = getMeshPtr("body");
+        m_pBodyMesh = getMeshPtr("body");
         break;
     case OBJ_ID_EM0B:
-        field_0x1798 = getMeshPtr("niku");
+        m_pBodyMesh = getMeshPtr("niku");
         break;
     }
     switch (m_EmKind) {
@@ -2823,7 +2823,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     if ((m_Set.m_Flag & 0x20) && m_pHandWeapon == 0) {
         setWeapon(createWeapon(OBJ_ID_OMB7), OBJ_ID_OMB7);
     }
-    if ((m_Set.m_Flag & 0x8) && field_0x6f0 == 0) {
+    if ((m_Set.m_Flag & 0x8) && m_pActAWeapon == 0) {
         setWeapon(createWeapon(OBJ_ID_OM66), OBJ_ID_OM66);
     }
     if ((m_Set.m_Flag & 0x40) && m_pHandWeapon == 0) {
@@ -2832,90 +2832,90 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     if ((m_Set.m_Flag & 0x80) && m_pHandWeapon == 0) {
         setWeapon(createWeapon(OBJ_ID_OM80), OBJ_ID_OM80);
     }
-    field_0x6f8 = 0;
-    field_0x6fc = 0;
-    field_0x700 = 0;
-    field_0x708 = 0;
-    field_0x704 = 0;
-    field_0x738 = 0;
+    m_pHoldWeapon = 0;
+    m_pHoldWeapon2 = 0;
+    m_pAttachWeapon = 0;
+    m_pActBWeapon = 0;
+    m_pEffectWeapon = 0;
+    m_pJumpWeapon = 0;
     switch (m_EmKind) {
     case OBJ_ID_EM05:
     case OBJ_ID_EM07:
     case OBJ_ID_EM24:
-        field_0x6f8 = createWeapon(OBJ_ID_OM65);
-        holdWeapon(field_0x6f8, 0);
-        field_0x6fc = createWeapon(OBJ_ID_OM65);
-        holdWeapon(field_0x6fc, 1);
+        m_pHoldWeapon = createWeapon(OBJ_ID_OM65);
+        holdWeapon(m_pHoldWeapon, 0);
+        m_pHoldWeapon2 = createWeapon(OBJ_ID_OM65);
+        holdWeapon(m_pHoldWeapon2, 1);
         break;
     case OBJ_ID_EM25:
     case OBJ_ID_EM4D:
-        field_0x6f8 = createWeapon(OBJ_ID_OM7D);
-        holdWeapon(field_0x6f8, 0);
-        field_0x6fc = createWeapon(OBJ_ID_OM7D);
-        holdWeapon(field_0x6fc, 1);
+        m_pHoldWeapon = createWeapon(OBJ_ID_OM7D);
+        holdWeapon(m_pHoldWeapon, 0);
+        m_pHoldWeapon2 = createWeapon(OBJ_ID_OM7D);
+        holdWeapon(m_pHoldWeapon2, 1);
         break;
     case OBJ_ID_EM08:
-        field_0x700 = createWeapon(OBJ_ID_OM67);
-        attachWeapon(field_0x700, 0);
+        m_pAttachWeapon = createWeapon(OBJ_ID_OM67);
+        attachWeapon(m_pAttachWeapon, 0);
         break;
     case OBJ_ID_EM1E:
-        field_0x700 = createWeapon(OBJ_ID_OM6C);
-        attachWeapon(field_0x700, 2);
+        m_pAttachWeapon = createWeapon(OBJ_ID_OM6C);
+        attachWeapon(m_pAttachWeapon, 2);
         break;
     case OBJ_ID_EM2F:
-        field_0x700 = createWeapon(OBJ_ID_OM70);
-        attachWeapon(field_0x700, 2);
+        m_pAttachWeapon = createWeapon(OBJ_ID_OM70);
+        attachWeapon(m_pAttachWeapon, 2);
         break;
     case OBJ_ID_EM1B:
     case OBJ_ID_EM2D:
-        if (field_0x6f0 == 0) {
-            field_0x700 = createWeapon(OBJ_ID_OM7F);
-            attachWeapon(field_0x700, 10);
+        if (m_pActAWeapon == 0) {
+            m_pAttachWeapon = createWeapon(OBJ_ID_OM7F);
+            attachWeapon(m_pAttachWeapon, 10);
         }
         break;
     case OBJ_ID_EM76:
-        field_0x700 = createWeapon(OBJ_ID_OM6E);
-        attachWeapon(field_0x700, 4);
+        m_pAttachWeapon = createWeapon(OBJ_ID_OM6E);
+        attachWeapon(m_pAttachWeapon, 4);
         break;
     case OBJ_ID_EM17:
-        field_0x708 = createWeapon(OBJ_ID_OM6F);
-        attachWeapon(field_0x708, 5);
-        if (field_0x708) {
-            field_0x708->setActB0();
+        m_pActBWeapon = createWeapon(OBJ_ID_OM6F);
+        attachWeapon(m_pActBWeapon, 5);
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         break;
     case OBJ_ID_EM13:
-        field_0x708 = createWeapon(OBJ_ID_OM7A);
-        attachWeapon(field_0x708, 5);
-        if (field_0x708) {
-            field_0x708->setActB0();
+        m_pActBWeapon = createWeapon(OBJ_ID_OM7A);
+        attachWeapon(m_pActBWeapon, 5);
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         break;
     case OBJ_ID_EM60:
-        field_0x700 = createWeapon(OBJ_ID_OM74);
-        attachWeapon(field_0x700, 7);
-        if (field_0x700) {
-            field_0x700->setWing();
+        m_pAttachWeapon = createWeapon(OBJ_ID_OM74);
+        attachWeapon(m_pAttachWeapon, 7);
+        if (m_pAttachWeapon) {
+            m_pAttachWeapon->setWing();
         }
         break;
     }
     if (m_EmKind == OBJ_ID_EM24) {
-        field_0x704 = createWeapon(OBJ_ID_OM75);
-        attachWeapon(field_0x704, 8);
+        m_pEffectWeapon = createWeapon(OBJ_ID_OM75);
+        attachWeapon(m_pEffectWeapon, 8);
     }
     if (m_EmKind == OBJ_ID_EM09) {
-        field_0x704 = createWeapon(OBJ_ID_OM77);
-        setWeapon(field_0x704, OBJ_ID_OM77);
+        m_pEffectWeapon = createWeapon(OBJ_ID_OM77);
+        setWeapon(m_pEffectWeapon, OBJ_ID_OM77);
     }
     if (m_EmKind == OBJ_ID_EM1F) {
-        field_0x704 = createWeapon(OBJ_ID_OM78);
-        setWeapon(field_0x704, OBJ_ID_OM78);
+        m_pEffectWeapon = createWeapon(OBJ_ID_OM78);
+        setWeapon(m_pEffectWeapon, OBJ_ID_OM78);
     }
-    field_0x734 = 0;
+    m_pLoopWeapon = 0;
     if (m_EmKind == OBJ_ID_EM52) {
         setWeapon(createWeapon(OBJ_ID_OM69), OBJ_ID_OM69);
     }
-    field_0x6f4 = 0;
+    m_pEm23Weapon = 0;
     if (m_EmKind == OBJ_ID_EM23) {
         setWeapon(createWeapon(OBJ_ID_OM6D), OBJ_ID_OM6D);
     }
@@ -2953,10 +2953,10 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 m_pEm53 = 0;
             }
         }
-        field_0x73c = 0;
-        field_0x73c = CreateObj(OBJ_ID_PL03, OBJ_ID_NONE);
-        if (field_0x73c) {
-            field_0x73c->Initialize();
+        m_pPl03 = 0;
+        m_pPl03 = CreateObj(OBJ_ID_PL03, OBJ_ID_NONE);
+        if (m_pPl03) {
+            m_pPl03->Initialize();
         }
     }
     m_pEm63 = 0;
@@ -3463,313 +3463,313 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     isRate = 0;
-    field_0x76c = 1.0f;
+    m_AttackRate = 1.0f;
     switch (m_EmKind) {
     case OBJ_ID_EM00:
     default:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM02:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM03:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM0A:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM0F:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM27:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM29:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM14:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM15:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM01:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM05:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM06:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM1A:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM0C:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM28:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM08:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM0B:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM1C:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM1E:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM45:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM2B:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM2C:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM2F:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM07:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM0D:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM1D:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM40:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM49:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM2E:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM4A:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM41:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM16:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM1B:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM42:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM4C:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM48:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM46:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM2A:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM2D:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM43:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM4B:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM10:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM25:
-        field_0x76c = 1.65f;
+        m_AttackRate = 1.65f;
         isRate = 1;
         break;
     case OBJ_ID_EM4D:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM24:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM26:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM3A:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM04:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM44:
-        field_0x76c = 4.0f;
+        m_AttackRate = 4.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM47:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM4F:
-        field_0x76c = 4.0f;
+        m_AttackRate = 4.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM0E:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM13:
-        field_0x76c = 3.0f;
+        m_AttackRate = 3.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM17:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM20:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM21:
-        field_0x76c = 1.25f;
+        m_AttackRate = 1.25f;
         isRate = 1;
         break;
     case OBJ_ID_EM22:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM23:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM70:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM71:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM72:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM73:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM74:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         isRate = 1;
         break;
     case OBJ_ID_EM11:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         break;
     case OBJ_ID_EM09:
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
         break;
     case OBJ_ID_EM50:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         break;
     case OBJ_ID_EM51:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         break;
     case OBJ_ID_EM52:
-        field_0x76c = 2.5f;
+        m_AttackRate = 2.5f;
         isRate = 1;
         break;
     case OBJ_ID_EM56:
-        field_0x76c = 0.8f;
+        m_AttackRate = 0.8f;
         break;
     case OBJ_ID_EM60:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         break;
     case OBJ_ID_EM64:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         break;
     case OBJ_ID_EM65:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         break;
     case OBJ_ID_EM6A:
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
         break;
     case OBJ_ID_EM75:
-        field_0x76c = 1.2f;
+        m_AttackRate = 1.2f;
         break;
     case OBJ_ID_EM76:
-        field_0x76c = 1.8f;
+        m_AttackRate = 1.8f;
         break;
     case OBJ_ID_EM79:
-        field_0x76c = 4.0f;
+        m_AttackRate = 4.0f;
         break;
     case OBJ_ID_EM18:
-        field_0x76c = 6.0f;
+        m_AttackRate = 6.0f;
         break;
     case OBJ_ID_EM3B:
-        field_0x76c = 0.0f;
+        m_AttackRate = 0.0f;
         break;
     case OBJ_ID_EM1F:
     case OBJ_ID_EM5A:
     case OBJ_ID_EM5B:
     case OBJ_ID_EM78:
     case OBJ_ID_EM7E:
-        field_0x76c = 2.0f;
+        m_AttackRate = 2.0f;
         break;
     }
     if (isRate) {
@@ -3778,60 +3778,60 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         default:
             break;
         case 2:
-            field_0x76c *= 1.2f;
+            m_AttackRate *= 1.2f;
             break;
         case 3:
-            field_0x76c *= 1.4f;
+            m_AttackRate *= 1.4f;
             break;
         case 4:
-            field_0x76c *= 1.6f;
+            m_AttackRate *= 1.6f;
             break;
         case 5:
-            field_0x76c *= 1.9f;
+            m_AttackRate *= 1.9f;
             break;
         case 6:
-            field_0x76c *= 2.1f;
+            m_AttackRate *= 2.1f;
             break;
         case 7:
-            field_0x76c *= 2.3f;
+            m_AttackRate *= 2.3f;
             break;
         case 8:
-            field_0x76c *= 2.5f;
+            m_AttackRate *= 2.5f;
             break;
         }
     }
     if (m_EmKind == OBJ_ID_EM56 && m_Stage == 8) {
-        field_0x76c = 1.5f;
+        m_AttackRate = 1.5f;
     }
     if (Sys.m_RoomNo == 0x801) {
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
     }
     if (m_EmKind == OBJ_ID_EM1F && (m_Flag2 & 0x100000)) {
-        field_0x76c = 1.0f;
+        m_AttackRate = 1.0f;
     }
     if (Sys.m_Stage == 0) {
         switch (m_EmKind) {
         case OBJ_ID_EM50:
-            field_0x76c = 2.3f;
+            m_AttackRate = 2.3f;
             break;
         case OBJ_ID_EM51:
-            field_0x76c = 2.3f;
+            m_AttackRate = 2.3f;
             break;
         case OBJ_ID_EM52:
-            field_0x76c = 5.7f;
+            m_AttackRate = 5.7f;
             break;
         case OBJ_ID_EM60:
-            field_0x76c = 1.2f;
+            m_AttackRate = 1.2f;
             break;
         case OBJ_ID_EM64:
-            field_0x76c = 1.1f;
+            m_AttackRate = 1.1f;
             break;
         case OBJ_ID_EM65:
-            field_0x76c = 1.0f;
+            m_AttackRate = 1.0f;
             break;
         }
         if ((bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) && Sys.m_RoomNo == 0x45 && m_EmKind == OBJ_ID_EM50) {
-            field_0x76c = 1.0f;
+            m_AttackRate = 1.0f;
         }
     }
     switch (m_EmKind) {
@@ -3941,21 +3941,21 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             break;
         }
     }
-    field_0x670 = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
-    field_0x674 = field_0x670->AddDamageCollSphere(m_Mtx, cVec(0.0f, 1.3f, 0.75f), 0.5f);
-    field_0x670->SetDamageCollActive(false);
-    field_0x678 = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
-    field_0x67c = field_0x678->AddDamageCollCylinder(m_Mtx, cVec(0.0f, 1.3f, 0.75f), cVec(PI / 2.0f, 0.0f, 0.0f), 2.0f, 0.5f);
-    field_0x678->SetDamageCollActive(false);
-    field_0x680 = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
-    field_0x684 = field_0x680->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 1.2f);
-    field_0x680->SetDamageCollActive(false);
-    field_0x688 = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
-    field_0x68c = field_0x688->AddDamageCollBox(m_Mtx, cVec(0.0f, 1.3f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(1.0f, 0.5f, 1.0f));
-    field_0x688->SetDamageCollActive(false);
-    field_0x690 = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
-    field_0x694 = field_0x690->AddDamageCollBox(m_Mtx, cVec(0.0f, 0.0f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(1.0f, 0.5f, 1.0f));
-    field_0x690->SetDamageCollActive(false);
+    m_pBlowSphere = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_BlowSphereColl = m_pBlowSphere->AddDamageCollSphere(m_Mtx, cVec(0.0f, 1.3f, 0.75f), 0.5f);
+    m_pBlowSphere->SetDamageCollActive(false);
+    m_pBlowCylinder = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_BlowCylinderColl = m_pBlowCylinder->AddDamageCollCylinder(m_Mtx, cVec(0.0f, 1.3f, 0.75f), cVec(PI / 2.0f, 0.0f, 0.0f), 2.0f, 0.5f);
+    m_pBlowCylinder->SetDamageCollActive(false);
+    m_pBlowAround = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_BlowAroundColl = m_pBlowAround->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 1.2f);
+    m_pBlowAround->SetDamageCollActive(false);
+    m_pBlowBox = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_BlowBoxColl = m_pBlowBox->AddDamageCollBox(m_Mtx, cVec(0.0f, 1.3f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(1.0f, 0.5f, 1.0f));
+    m_pBlowBox->SetDamageCollActive(false);
+    m_pAreaBlow = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_AreaBlowColl = m_pAreaBlow->AddDamageCollBox(m_Mtx, cVec(0.0f, 0.0f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(1.0f, 0.5f, 1.0f));
+    m_pAreaBlow->SetDamageCollActive(false);
     m_FallSpeed = 0.0f;
     m_Gravity = 0.02f;
     for (int i = 0; i < 2; i++) {
@@ -3964,7 +3964,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     createFollowBall();
     m_DropItem = OBJ_ID_NONE;
     m_CallWait = 0.0f;
-    field_0x17a4 = 0;
+    m_DamageSum = 0;
     m_FormDamage = 0;
     m_Form = 0;
     field_0x624 = 0;
@@ -4005,7 +4005,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     m_KeepLength = 30.0f;
     m_FloatWait = 0.0f;
     m_FloatTime = 450.0f;
-    field_0x17c2 = 0;
+    m_IsSplashed = 0;
     m_SunglassWait = 300.0f;
     m_SunglassOffTime = 0.0f;
     field_0x1754 = 0.0f;
@@ -4016,9 +4016,9 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     field_0x17c0 = 0;
     m_SeparateWait = 0.0f;
     field_0x1768 = 0.0f;
-    field_0x16e0 = 0;
+    m_FarAttackWait = 0;
     if (m_EmKind == OBJ_ID_EM6A) {
-        field_0x16e0 = 300;
+        m_FarAttackWait = 300;
         m_SpecialWait = 2700.0f;
     }
     return 1;
@@ -4264,61 +4264,61 @@ void cEm00::Release() {
             m_DamageTakeColl[i] = -1;
         }
     }
-    if (g_DmgManage.ReleaseDamageGive(field_0x670)) {
-        field_0x670 = 0;
-        field_0x674 = -1;
+    if (g_DmgManage.ReleaseDamageGive(m_pBlowSphere)) {
+        m_pBlowSphere = 0;
+        m_BlowSphereColl = -1;
     }
-    if (g_DmgManage.ReleaseDamageGive(field_0x678)) {
-        field_0x678 = 0;
-        field_0x67c = -1;
+    if (g_DmgManage.ReleaseDamageGive(m_pBlowCylinder)) {
+        m_pBlowCylinder = 0;
+        m_BlowCylinderColl = -1;
     }
-    if (g_DmgManage.ReleaseDamageGive(field_0x680)) {
-        field_0x680 = 0;
-        field_0x684 = -1;
+    if (g_DmgManage.ReleaseDamageGive(m_pBlowAround)) {
+        m_pBlowAround = 0;
+        m_BlowAroundColl = -1;
     }
-    if (g_DmgManage.ReleaseDamageGive(field_0x688)) {
-        field_0x688 = 0;
-        field_0x68c = -1;
+    if (g_DmgManage.ReleaseDamageGive(m_pBlowBox)) {
+        m_pBlowBox = 0;
+        m_BlowBoxColl = -1;
     }
-    if (g_DmgManage.ReleaseDamageGive(field_0x690)) {
-        field_0x690 = 0;
-        field_0x694 = -1;
+    if (g_DmgManage.ReleaseDamageGive(m_pAreaBlow)) {
+        m_pAreaBlow = 0;
+        m_AreaBlowColl = -1;
     }
     if (m_pHandWeapon) {
         m_pHandWeapon->dieCommon();
         m_pHandWeapon = 0;
     }
-    if (field_0x6f0) {
-        field_0x6f0->dieCommon();
-        field_0x6f0 = 0;
+    if (m_pActAWeapon) {
+        m_pActAWeapon->dieCommon();
+        m_pActAWeapon = 0;
     }
-    if (field_0x6f8) {
-        field_0x6f8->dieCommon();
-        field_0x6f8 = 0;
+    if (m_pHoldWeapon) {
+        m_pHoldWeapon->dieCommon();
+        m_pHoldWeapon = 0;
     }
-    if (field_0x6fc) {
-        field_0x6fc->dieCommon();
-        field_0x6fc = 0;
+    if (m_pHoldWeapon2) {
+        m_pHoldWeapon2->dieCommon();
+        m_pHoldWeapon2 = 0;
     }
-    if (field_0x700) {
-        field_0x700->dieCommon();
-        field_0x700 = 0;
+    if (m_pAttachWeapon) {
+        m_pAttachWeapon->dieCommon();
+        m_pAttachWeapon = 0;
     }
-    if (field_0x704) {
-        field_0x704->dieCommon();
-        field_0x704 = 0;
+    if (m_pEffectWeapon) {
+        m_pEffectWeapon->dieCommon();
+        m_pEffectWeapon = 0;
     }
-    if (field_0x708) {
-        field_0x708->dieCommon();
-        field_0x708 = 0;
+    if (m_pActBWeapon) {
+        m_pActBWeapon->dieCommon();
+        m_pActBWeapon = 0;
     }
-    if (field_0x734) {
-        field_0x734->dieCommon();
-        field_0x734 = 0;
+    if (m_pLoopWeapon) {
+        m_pLoopWeapon->dieCommon();
+        m_pLoopWeapon = 0;
     }
-    if (field_0x6f4) {
-        field_0x6f4->dieCommon();
-        field_0x6f4 = 0;
+    if (m_pEm23Weapon) {
+        m_pEm23Weapon->dieCommon();
+        m_pEm23Weapon = 0;
     }
     if (m_pEatItem) {
         m_pEatItem->dieCommon();
@@ -4328,9 +4328,9 @@ void cEm00::Release() {
         m_pFollowBall->dieCommon();
         m_pFollowBall = 0;
     }
-    if (field_0x738) {
-        field_0x738->dieCommon();
-        field_0x738 = 0;
+    if (m_pJumpWeapon) {
+        m_pJumpWeapon->dieCommon();
+        m_pJumpWeapon = 0;
     }
     if (m_pEm12) {
         ReleaseObj(m_pEm12);
@@ -4356,9 +4356,9 @@ void cEm00::Release() {
         ReleaseObj(m_pEm53);
         m_pEm53 = 0;
     }
-    if (field_0x73c) {
-        ReleaseObj(field_0x73c);
-        field_0x73c = 0;
+    if (m_pPl03) {
+        ReleaseObj(m_pPl03);
+        m_pPl03 = 0;
     }
     if (m_pEm63) {
         ReleaseObj(m_pEm63);
@@ -4407,7 +4407,7 @@ void cEm00::Move() {
     m_DamageSeNo = 0;
     m_Flag2 &= ~FLAG2_COUNTER_HIT;
     if (ckDamage()) {
-        field_0x17b0 = 15;
+        m_DamageTexTime = 15;
         if (m_GotoType == 6) {
             m_GotoTime = 0.0f;
         }
@@ -4653,8 +4653,8 @@ void cEm00::Move() {
     if (m_AttackWait) {
         m_AttackWait--;
     }
-    if (field_0x16e0) {
-        field_0x16e0--;
+    if (m_FarAttackWait) {
+        m_FarAttackWait--;
     }
     if (m_AngerTime) {
         m_AngerTime--;
@@ -4687,8 +4687,8 @@ void cEm00::Move() {
     if (m_CallWait > 0.0f) {
         m_CallWait -= m_MotionSpeed;
     }
-    if (field_0x17b0) {
-        field_0x17b0--;
+    if (m_DamageTexTime) {
+        m_DamageTexTime--;
     }
     if (m_FloatTime > 0.0f) {
         m_FloatTime -= m_MotionSpeed;
@@ -4738,8 +4738,8 @@ void cEm00::Move() {
         field_0x1754 -= m_MotionSpeed;
     }
     if (m_EmKind == OBJ_ID_EM24) {
-        if (field_0x704) {
-            attachWeapon(field_0x704, 8);
+        if (m_pEffectWeapon) {
+            attachWeapon(m_pEffectWeapon, 8);
         }
     }
     if (m_GotoTime > 0.0f && m_GotoTime != 999999.9f) {
@@ -5281,7 +5281,7 @@ int cEm00::ckDamage()
         break;
     }
     decHp(damage, pHitObj, 0, noHeat);
-    field_0x17a4 += damage;
+    m_DamageSum += damage;
     m_FormDamage += damage;
     m_LastDamage = damage;
     if (m_EmKind == OBJ_ID_EM18 && Sys.m_RoomNo == 1 && m_Hp <= 0) {
@@ -5575,7 +5575,7 @@ int cEm00::ckDamage()
     }
     if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
         m_MutekiTime = 3.0f;
-        field_0x17a4 = 0;
+        m_DamageSum = 0;
         switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -7590,7 +7590,7 @@ int cEm00::ckDamageEm75() {
         return 1;
     }
     if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
-        field_0x17a4 = 0;
+        m_DamageSum = 0;
         m_MutekiTime = 3.0f;
         if (irand() % 2) {
             setRno(this, 1, 0, 0, 1);
@@ -7705,7 +7705,7 @@ int cEm00::ckDamageEm75() {
         setRno(this, 1, 0, 0, 0);
         return 1;
     case 44:
-        field_0x17a4 = 0;
+        m_DamageSum = 0;
         if (irand() % 2) {
             setRno(this, 1, 0, 0, 1);
         } else {
@@ -7751,7 +7751,7 @@ int cEm00::ckDamageEm75() {
     case 54:
     case 82:
     case 83:
-        field_0x17a4 = 0;
+        m_DamageSum = 0;
         setRno(this, 1, 1, 0, 0);
         return 1;
     }
@@ -7841,7 +7841,7 @@ int cEm00::ckDamageEm23() {
         return 1;
     }
     if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
-        field_0x17a4 = 0;
+        m_DamageSum = 0;
         m_MutekiTime = 3.0f;
         if (irand() % 2) {
             setRno(this, 1, 0, 0, 1);
@@ -7997,7 +7997,7 @@ int cEm00::ckDamageEm23() {
         setRno(this, 1, 0, 0, 0);
         return 1;
     case 44:
-        field_0x17a4 = 0;
+        m_DamageSum = 0;
         if (irand() % 2) {
             setRno(this, 1, 0, 0, 1);
         } else {
@@ -8036,7 +8036,7 @@ int cEm00::ckDamageEm23() {
     case 28:
     case 48:
     case 82:
-        field_0x17a4 = 0;
+        m_DamageSum = 0;
         setRno(this, 1, 8, 0, 2);
         return 1;
     case 20:
@@ -8050,7 +8050,7 @@ int cEm00::ckDamageEm23() {
     case 50:
     case 52:
     case 54:
-        field_0x17a4 = 0;
+        m_DamageSum = 0;
         setRno(this, 1, 1, 0, 0);
         return 1;
     case 51:
@@ -8299,21 +8299,21 @@ int cEm00::ckDamageEm6a() {
 }
 
 void cEm00::clearBlows() {
-    field_0x670->setDamageNo(0);
-    field_0x670->m_Damage = 0;
-    field_0x670->SetDamageCollActive(false);
-    field_0x678->setDamageNo(0);
-    field_0x678->m_Damage = 0;
-    field_0x678->SetDamageCollActive(false);
-    field_0x680->setDamageNo(0);
-    field_0x680->m_Damage = 0;
-    field_0x680->SetDamageCollActive(false);
-    field_0x688->setDamageNo(0);
-    field_0x688->m_Damage = 0;
-    field_0x688->SetDamageCollActive(false);
-    field_0x690->setDamageNo(0);
-    field_0x690->m_Damage = 0;
-    field_0x690->SetDamageCollActive(false);
+    m_pBlowSphere->setDamageNo(0);
+    m_pBlowSphere->m_Damage = 0;
+    m_pBlowSphere->SetDamageCollActive(false);
+    m_pBlowCylinder->setDamageNo(0);
+    m_pBlowCylinder->m_Damage = 0;
+    m_pBlowCylinder->SetDamageCollActive(false);
+    m_pBlowAround->setDamageNo(0);
+    m_pBlowAround->m_Damage = 0;
+    m_pBlowAround->SetDamageCollActive(false);
+    m_pBlowBox->setDamageNo(0);
+    m_pBlowBox->m_Damage = 0;
+    m_pBlowBox->SetDamageCollActive(false);
+    m_pAreaBlow->setDamageNo(0);
+    m_pAreaBlow->m_Damage = 0;
+    m_pAreaBlow->SetDamageCollActive(false);
 }
 
 void cEm00::R0_act() {
@@ -11419,8 +11419,8 @@ void cEm00::R1_appear() {
         SetMotion(this, m_pData[3001] + (u32)m_pData, m_pData[3002] + (u32)m_pData, 0, 0.0f, flag, 0);
         SetEffect((eEffDataType)0x7B, (eEffId)185, this, 0, -1, (cObj *)-1);
         m_HpBarOff = 1;
-        if (field_0x6f4) {
-            field_0x6f4->setOnce();
+        if (m_pEm23Weapon) {
+            m_pEm23Weapon->setOnce();
         }
         m_Rno2++;
     case 5:
@@ -12931,11 +12931,11 @@ void cEm00::R1_dodgeBack() {
     case 0:
         dropBomb(0, 0);
         dropBomb(1, 0);
-        if (field_0x6f0) {
-            field_0x6f0->setActA0();
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA0();
         }
-        if (field_0x708) {
-            field_0x708->setActB0();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         start = 0.0f;
         flag = getMotionFlag();
@@ -13123,7 +13123,7 @@ void cEm00::R1_dodgeBack() {
         }
         flag |= 0x40;
         SetMotion(this, motion, seq, 3, start, flag, 0);
-        field_0x16e0 = 0;
+        m_FarAttackWait = 0;
         m_Rno2++;
     case 1:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
@@ -13219,7 +13219,7 @@ void cEm00::R1_dodgeBack() {
                     setRno(this, 0, 22, 0, 0);
                 } else if (irand() & 1) {
                     m_AttackWait = 0;
-                    field_0x16e0 = 0;
+                    m_FarAttackWait = 0;
                     if (setNextAttack() == 0) {
                         setNextAfterAttack();
                     }
@@ -13236,13 +13236,13 @@ void cEm00::R1_dodgeBack() {
                 if (m_TgtDistSq < 9.0f && (irand() & 1) && setGotoPlayerSide(6.0f)) {
                     return;
                 }
-                if (m_TgtDistSq > 9.0f && field_0x700 && !field_0x700->isBoomerang()) {
+                if (m_TgtDistSq > 9.0f && m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
                     setRno(this, 0, 14, 0, 0);
-                } else if (m_TgtDistSq < 6.25f && (irand() & 1) && field_0x700 && !field_0x700->isBoomerang()) {
+                } else if (m_TgtDistSq < 6.25f && (irand() & 1) && m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
                     setRno(this, 0, 22, 0, 0);
                 } else if (irand() & 1) {
                     m_AttackWait = 0;
-                    field_0x16e0 = 0;
+                    m_FarAttackWait = 0;
                     if (setNextAttack() == 0) {
                         setNextAfterAttack();
                     }
@@ -13265,7 +13265,7 @@ void cEm00::R1_dodgeBack() {
                     break;
                 }
                 m_AttackWait = 0;
-                field_0x16e0 = 0;
+                m_FarAttackWait = 0;
                 if (setNextAttack()) {
                     break;
                 }
@@ -13306,7 +13306,7 @@ void cEm00::R1_dodgeBack() {
             case OBJ_ID_EM4E:
             case OBJ_ID_EM52:
                 if (irand() & 1) {
-                    if (field_0x6f0) {
+                    if (m_pActAWeapon) {
                         if (m_TgtDistSq < 16.0f) {
                             setRno(this, 0, 22, 0, 0);
                             break;
@@ -13323,12 +13323,12 @@ void cEm00::R1_dodgeBack() {
                 }
                 break;
             case OBJ_ID_EM2F:
-                if (m_TgtDistSq > 9.0f && field_0x700 && !field_0x700->isBoomerang()) {
+                if (m_TgtDistSq > 9.0f && m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
                     setRno(this, 0, 14, 0, 0);
                     break;
                 }
                 if (irand() & 1) {
-                    if (field_0x6f0) {
+                    if (m_pActAWeapon) {
                         if (m_TgtDistSq < 16.0f) {
                             setRno(this, 0, 22, 0, 0);
                             break;
@@ -13836,7 +13836,7 @@ void cEm00::R1_throwBoomerang() {
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if ((field_0x700 != 0) && (capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 2.25f)) {
+        if ((m_pAttachWeapon != 0) && (capVu0MagnitudeSqXZ(*m_pAttachWeapon->m_pPos, *m_pPos) < 2.25f)) {
             m_Rno2++;
         } else {
             setNextAttack();
@@ -13850,13 +13850,13 @@ void cEm00::R1_throwBoomerang() {
             m_MutekiTime = 10.0f;
             motion = m_pData[1385] + (u32)m_pData;
             seq = m_pData[1386] + (u32)m_pData;
-            attachWeapon(field_0x700, 1);
+            attachWeapon(m_pAttachWeapon, 1);
             break;
         case OBJ_ID_EM1E:
         case OBJ_ID_EM2F:
             motion = m_pData[1353] + (u32)m_pData;
             seq = m_pData[1354] + (u32)m_pData;
-            attachWeapon(field_0x700, 3);
+            attachWeapon(m_pAttachWeapon, 3);
             break;
         }
         m_Flag |= 0x80000000;
@@ -13879,11 +13879,11 @@ void cEm00::R1_throwBoomerang() {
             switch (m_EmKind) {
             case OBJ_ID_EM00:
             default:
-                attachWeapon(field_0x700, 0);
+                attachWeapon(m_pAttachWeapon, 0);
                 break;
             case OBJ_ID_EM1E:
             case OBJ_ID_EM2F:
-                attachWeapon(field_0x700, 2);
+                attachWeapon(m_pAttachWeapon, 2);
                 break;
             }
             setNextAfterAttack();
@@ -16084,12 +16084,12 @@ void cEm00::R1_attack() {
             seq = m_pData[3033] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3034] + (u32)m_pData;
-                if (field_0x708) {
-                    field_0x708->setActB12(1);
+                if (m_pActBWeapon) {
+                    m_pActBWeapon->setActB12(1);
                 }
             } else {
-                if (field_0x708) {
-                    field_0x708->setActB12(0);
+                if (m_pActBWeapon) {
+                    m_pActBWeapon->setActB12(0);
                 }
             }
             break;
@@ -16190,7 +16190,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            if ((irand() & 3) == 0 && field_0x6f0 == 0) {
+            if ((irand() & 3) == 0 && m_pActAWeapon == 0) {
                 setAttack(20, 0, 55, -1, 0);
                 motion = m_pData[1101] + (u32)m_pData;
                 seq = m_pData[1102] + (u32)m_pData;
@@ -16240,7 +16240,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM1B:
         case OBJ_ID_EM2D:
-            if ((irand() & 1) && field_0x6f0 == 0) {
+            if ((irand() & 1) && m_pActAWeapon == 0) {
                 setAttack(20, 0, 55, -1, 0);
                 motion = m_pData[1345] + (u32)m_pData;
                 seq = m_pData[1346] + (u32)m_pData;
@@ -16312,7 +16312,7 @@ void cEm00::R1_attack() {
             switch (irand() & 3) {
             case 0:
             default:
-                pParent = field_0x734;
+                pParent = m_pLoopWeapon;
                 effectType = (eEffDataType)170;
                 erase = eEspEraseMode_2;
                 setAttack1(20, 0, 55, -1, 0);
@@ -16327,7 +16327,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 50;
                 break;
             case 1:
-                pParent = field_0x734;
+                pParent = m_pLoopWeapon;
                 effectType = (eEffDataType)170;
                 erase = eEspEraseMode_2;
                 setAttack1(20, 0, 55, -1, 0);
@@ -16516,7 +16516,7 @@ void cEm00::R1_attack() {
             }
             break;
         case OBJ_ID_EM09:
-            pParent = field_0x704;
+            pParent = m_pEffectWeapon;
             effectType = (eEffDataType)97;
             erase = eEspEraseMode_2;
             switch (irand() % 5) {
@@ -16589,7 +16589,7 @@ void cEm00::R1_attack() {
             effectType = (eEffDataType)119;
             effectId = (eEffId)3;
             erase = eEspEraseMode_2;
-            pParent = field_0x704;
+            pParent = m_pEffectWeapon;
             if (m_Flag2 & 0x100000) {
                 setAttack(20, 26, 55, 0, 240);
                 motion = m_pData[3435] + (u32)m_pData;
@@ -16661,7 +16661,7 @@ void cEm00::R1_attack() {
             motion = m_pData[1399] + (u32)m_pData;
             seq = m_pData[1400] + (u32)m_pData;
             m_WorkI[0] = 15;
-            if (field_0x700 && field_0x700->isBoomerang() == 0) {
+            if (m_pAttachWeapon && m_pAttachWeapon->isBoomerang() == 0) {
                 setAttack(20, 0, 55, 0, 240);
                 motion = m_pData[1948] + (u32)m_pData;
                 seq = m_pData[1949] + (u32)m_pData;
@@ -16669,7 +16669,7 @@ void cEm00::R1_attack() {
                 if (CoreSave.getGameLevel() == 5) {
                     seq = m_pData[1950] + (u32)m_pData;
                 }
-                attachWeapon(field_0x700, 1);
+                attachWeapon(m_pAttachWeapon, 1);
             }
             m_WorkI[0] = 15;
             break;
@@ -17468,7 +17468,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM23:
             m_WorkTime[1] = 30.0f;
-            if ((irand() & 1) && field_0x6f4) {
+            if ((irand() & 1) && m_pEm23Weapon) {
                 switch (irand() % 3) {
                 case 0:
                 default:
@@ -17970,15 +17970,15 @@ void cEm00::R1_attack() {
             break;
         }
     }
-    if (m_EmKind == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
+    if (m_EmKind == OBJ_ID_EM08 && m_pAttachWeapon && m_pAttachWeapon->isBoomerang() == 0) {
         m_Flag |= 0x80000000;
     }
     if (m_EmKind == OBJ_ID_EM24) {
-        if (field_0x704) {
+        if (m_pEffectWeapon) {
             if (m_SeqFlag & SEQ_BLOW2) {
-                attachWeapon(field_0x704, 9);
+                attachWeapon(m_pEffectWeapon, 9);
             } else {
-                attachWeapon(field_0x704, 8);
+                attachWeapon(m_pEffectWeapon, 8);
             }
             if ((m_SeqFlag & SEQ_NEXT) && (irand() & 1) && CoreSave.getGameLevel() >= 2) {
                 m_Rno2 = 0;
@@ -18051,7 +18051,7 @@ void cEm00::R1_attackCombo() {
         }
         break;
     case OBJ_ID_EM23:
-        if (m_Rno2 == 0 && field_0x6f4 == 0) {
+        if (m_Rno2 == 0 && m_pEm23Weapon == 0) {
             m_Rno2 = 2;
         }
         break;
@@ -18259,12 +18259,12 @@ void cEm00::R1_attackCombo() {
             seq = m_pData[3022] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3023] + (u32)m_pData;
-                if (field_0x708) {
-                    field_0x708->setActB26(1);
+                if (m_pActBWeapon) {
+                    m_pActBWeapon->setActB26(1);
                 }
             } else {
-                if (field_0x708) {
-                    field_0x708->setActB26(0);
+                if (m_pActBWeapon) {
+                    m_pActBWeapon->setActB26(0);
                 }
             }
             m_WorkI[0] = 50;
@@ -18285,11 +18285,11 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            if (field_0x6f0 && (m_TgtDistSq > 4.0f || (m_EmKind == OBJ_ID_EM1C && CoreSave.getGameLevel() >= 3))) {
+            if (m_pActAWeapon && (m_TgtDistSq > 4.0f || (m_EmKind == OBJ_ID_EM1C && CoreSave.getGameLevel() >= 3))) {
                 if (CoreSave.getGameLevel() == 5) {
-                    field_0x6f0->setActA4(1);
+                    m_pActAWeapon->setActA4(1);
                 } else {
-                    field_0x6f0->setActA4(0);
+                    m_pActAWeapon->setActA4(0);
                 }
                 motion = m_pData[1119] + (u32)m_pData;
                 seq = m_pData[1120] + (u32)m_pData;
@@ -18511,7 +18511,7 @@ void cEm00::R1_attackCombo() {
             setAttack2(10, 0, 62, 0, 240);
             break;
         case OBJ_ID_EM09:
-            pParent = field_0x704;
+            pParent = m_pEffectWeapon;
             effectType = (eEffDataType)97;
             effectId = (eEffId)16;
             erase = eEspEraseMode_2;
@@ -18541,7 +18541,7 @@ void cEm00::R1_attackCombo() {
             }
             break;
         case OBJ_ID_EM1F:
-            pParent = field_0x704;
+            pParent = m_pEffectWeapon;
             effectType = (eEffDataType)119;
             effectId = (eEffId)13;
             erase = eEspEraseMode_2;
@@ -18701,7 +18701,7 @@ void cEm00::R1_attackCombo() {
             m_Flag |= FLAG_ARMOR;
             m_WorkTime[1] -= m_MotionSpeed;
         }
-        if (m_EmKind == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
+        if (m_EmKind == OBJ_ID_EM08 && m_pAttachWeapon && m_pAttachWeapon->isBoomerang() == 0) {
             m_Flag |= 0x80000000;
         }
         if (m_WorkI[0]) {
@@ -18985,7 +18985,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM1F:
                 motion = m_pData[3426] + (u32)m_pData;
                 seq = m_pData[3427] + (u32)m_pData;
-                pParent = field_0x704;
+                pParent = m_pEffectWeapon;
                 effectType = (eEffDataType)119;
                 effectId = (eEffId)20;
                 erase = eEspEraseMode_2;
@@ -19234,7 +19234,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM1F:
                 motion = m_pData[3429] + (u32)m_pData;
                 seq = m_pData[3430] + (u32)m_pData;
-                pParent = field_0x704;
+                pParent = m_pEffectWeapon;
                 effectType = (eEffDataType)119;
                 effectId = (eEffId)22;
                 erase = eEspEraseMode_2;
@@ -19765,7 +19765,7 @@ void cEm00::R1_rush() {
         m_MotionPosDiff = m_WorkVec[0] * m_MotionSpeed;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (field_0x670->m_pHitObj) {
+        if (m_pBlowSphere->m_pHitObj) {
             switch (m_EmKind) {
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
@@ -19802,7 +19802,7 @@ void cEm00::R1_rush() {
             setNextAfterDamage();
             return;
         }
-        if (field_0x670->m_pHitObj) {
+        if (m_pBlowSphere->m_pHitObj) {
             m_Rno2 = 6;
         }
         m_WorkVec[0].z *= 0.95f;
@@ -20021,7 +20021,7 @@ void cEm00::R1_rushTurn() {
         if ((m_TgtDistSq < 16.0f) && (m_WorkI[0] >= 3)) {
             m_WorkI[0] = 2;
         }
-        if (field_0x670->m_pHitObj) {
+        if (m_pBlowSphere->m_pHitObj) {
             m_Rno2 = 4;
         }
         if (g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()) {
@@ -21908,7 +21908,7 @@ void cEm00::R1_rushSwell() {
         m_MotionPosDiff = m_WorkVec[0] * m_MotionSpeed;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (field_0x670->m_pHitObj) {
+        if (m_pBlowSphere->m_pHitObj) {
             m_Rno2 = 6;
         }
         if (m_IsAttackHit) {
@@ -22478,7 +22478,7 @@ void cEm00::R1_throwBombPair() {
         m_Rno2++;
     case 1:
         m_AttackWait = 100;
-        field_0x16e0 = 150;
+        m_FarAttackWait = 150;
         if (m_WorkI[0]) {
             m_WorkI[0]--;
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
@@ -22623,7 +22623,7 @@ void cEm00::R1_carryBomb() {
         m_Rno2++;
     case 1:
         m_AttackWait = 100;
-        field_0x16e0 = 150;
+        m_FarAttackWait = 150;
         SetTgtTurn(m_GoalPos, m_MotionSpeed * (PI / 32.0f));
         if (moveMotion(this)) {
             m_Rno2++;
@@ -22670,7 +22670,7 @@ void cEm00::R1_carryBomb() {
         m_Rno2++;
     case 3:
         m_AttackWait = 100;
-        field_0x16e0 = 150;
+        m_FarAttackWait = 150;
         m_Flag |= FLAG_LOOK_PLAYER;
         SetTgtTurn(m_GoalPos, m_MotionSpeed * (PI / 32.0f));
         moveMotion(this);
@@ -22712,7 +22712,7 @@ void cEm00::R1_carryBomb() {
         m_Rno2++;
     case 5:
         m_AttackWait = 100;
-        field_0x16e0 = 150;
+        m_FarAttackWait = 150;
         m_Flag |= FLAG_LOOK_PLAYER;
         SetTgtTurn(m_GoalPos, m_MotionSpeed * (PI / 32.0f));
         moveMotion(this);
@@ -24421,7 +24421,7 @@ void cEm00::R1_attackFar() {
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            pWeapon = field_0x704;
+            pWeapon = m_pEffectWeapon;
             setAttack(50, 24, 62, -1, 0);
             erase = eEspEraseMode_2;
             effectType = (eEffDataType)97;
@@ -24701,8 +24701,8 @@ void cEm00::R1_callPartner() {
         } else {
             motion = m_pData[3035] + (u32)m_pData;
             seq = m_pData[3036] + (u32)m_pData;
-            if (field_0x708) {
-                field_0x708->setActB22();
+            if (m_pActBWeapon) {
+                m_pActBWeapon->setActB22();
             }
         }
         SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
@@ -25002,7 +25002,7 @@ void cEm00::R1_waitPlayerNear() {
         }
         m_Rno2++;
         case 5:
-        if (field_0x670->m_pHitObj) {
+        if (m_pBlowSphere->m_pHitObj) {
             m_WorkI[1] = 1;
         }
         if (m_WorkI[0]) {
@@ -25173,9 +25173,9 @@ void cEm00::R1_turnBlow() {
             seq = m_pData[3387] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3388] + (u32)m_pData;
-                SetMotionEffect(this, (eEffDataType)0x61, (eEffId)0x14, 0, (eEspEraseMode)2, field_0x704);
+                SetMotionEffect(this, (eEffDataType)0x61, (eEffId)0x14, 0, (eEspEraseMode)2, m_pEffectWeapon);
             } else {
-                SetMotionEffect(this, (eEffDataType)0x61, (eEffId)0x13, 0, (eEspEraseMode)2, field_0x704);
+                SetMotionEffect(this, (eEffDataType)0x61, (eEffId)0x13, 0, (eEspEraseMode)2, m_pEffectWeapon);
             }
             m_WorkTime[2] = 16.0f;
             if (CoreSave.getGameLevel() == 5) {
@@ -25302,9 +25302,9 @@ void cEm00::R1_turnBlow() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         if (CoreSave.getGameLevel() == 5) {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)0x18, 0, (eEspEraseMode)2, field_0x704);
+            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)0x18, 0, (eEspEraseMode)2, m_pEffectWeapon);
         } else {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)0x17, 0, (eEspEraseMode)2, field_0x704);
+            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)0x17, 0, (eEspEraseMode)2, m_pEffectWeapon);
         }
         m_WorkI[0] = 30;
         scaleTurnTime(this);
@@ -25406,7 +25406,7 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM4D:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            if ((irand() & 1) && field_0x6f0 == NULL) {
+            if ((irand() & 1) && m_pActAWeapon == NULL) {
                 setAttack(20, 0, 55, -1, 0);
                 motion = m_pData[1101] + (u32)m_pData;
                 seq = m_pData[1102] + (u32)m_pData;
@@ -25446,7 +25446,7 @@ void cEm00::R1_singleBlow() {
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            pWeapon = field_0x704;
+            pWeapon = m_pEffectWeapon;
             setAttack(50, 25, 62, -1, 0);
             effectType = (eEffDataType)97;
             effectId = (eEffId)12;
@@ -25465,14 +25465,14 @@ void cEm00::R1_singleBlow() {
             motion = m_pData[1399] + (u32)m_pData;
             seq = m_pData[1400] + (u32)m_pData;
             m_WorkI[0] = 15;
-            if (field_0x700 && !field_0x700->isBoomerang()) {
+            if (m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
                 setAttack(20, 0, 55, -1, 0);
                 motion = m_pData[1948] + (u32)m_pData;
                 seq = m_pData[1949] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
                     seq = m_pData[1950] + (u32)m_pData;
                 }
-                attachWeapon(field_0x700, 1);
+                attachWeapon(m_pAttachWeapon, 1);
             }
             m_WorkI[0] = 15;
             break;
@@ -25675,7 +25675,7 @@ void cEm00::R1_singleBlow() {
         m_SwellTime = 2;
         m_SwellMax = 6.0f;
     }
-    if (m_EmKind == OBJ_ID_EM08 && field_0x700 && !field_0x700->isBoomerang()) {
+    if (m_EmKind == OBJ_ID_EM08 && m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
         m_Flag |= 0x80000000;
     }
     moveAttack();
@@ -25743,11 +25743,11 @@ void cEm00::R1_evadeAttack() {
         }
         scaleTurnTime(this);
         SetMotion(this, motion, seq, 5, frame, flag, 0);
-        if (field_0x6f0) {
-            field_0x6f0->setActA0();
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA0();
         }
-        if (field_0x708) {
-            field_0x708->setActB0();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         m_MutekiTime = 5.0f;
         m_WorkTime[0] = m_Rot.y;
@@ -25781,7 +25781,7 @@ void cEm00::R1_evadeAttack() {
         m_SwellTime = 2;
         m_SwellMax = 6.0f;
     }
-    if (m_EmKind == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
+    if (m_EmKind == OBJ_ID_EM08 && m_pAttachWeapon && m_pAttachWeapon->isBoomerang() == 0) {
         m_Flag |= 0x80000000;
     }
     moveAttack();
@@ -25964,11 +25964,11 @@ void cEm00::R1_attackOm66() {
                 seq = m_pData[1118] + (u32)m_pData;
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
-            if (field_0x6f0) {
+            if (m_pActAWeapon) {
                 if (CoreSave.getGameLevel() == 5) {
-                    field_0x6f0->setActA2(1);
+                    m_pActAWeapon->setActA2(1);
                 } else {
-                    field_0x6f0->setActA2(0);
+                    m_pActAWeapon->setActA2(0);
                 }
             }
             m_WorkI[0] = 40;
@@ -25981,11 +25981,11 @@ void cEm00::R1_attackOm66() {
                 seq = m_pData[1124] + (u32)m_pData;
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
-            if (field_0x6f0) {
+            if (m_pActAWeapon) {
                 if (CoreSave.getGameLevel() == 5) {
-                    field_0x6f0->setActA6(1);
+                    m_pActAWeapon->setActA6(1);
                 } else {
-                    field_0x6f0->setActA6(0);
+                    m_pActAWeapon->setActA6(0);
                 }
             }
             m_WorkI[0] = 25;
@@ -25998,11 +25998,11 @@ void cEm00::R1_attackOm66() {
                 seq = m_pData[1132] + (u32)m_pData;
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
-            if (field_0x6f0) {
+            if (m_pActAWeapon) {
                 if (CoreSave.getGameLevel() == 5) {
-                    field_0x6f0->setActA14(1);
+                    m_pActAWeapon->setActA14(1);
                 } else {
-                    field_0x6f0->setActA14(0);
+                    m_pActAWeapon->setActA14(0);
                 }
             }
             m_WorkI[0] = 40;
@@ -26015,11 +26015,11 @@ void cEm00::R1_attackOm66() {
                 seq = m_pData[1127] + (u32)m_pData;
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
-            if (field_0x6f0) {
+            if (m_pActAWeapon) {
                 if (CoreSave.getGameLevel() == 5) {
-                    field_0x6f0->setActA12(1);
+                    m_pActAWeapon->setActA12(1);
                 } else {
-                    field_0x6f0->setActA12(0);
+                    m_pActAWeapon->setActA12(0);
                 }
             }
             m_WorkI[0] = 25;
@@ -26077,8 +26077,8 @@ void cEm00::R1_shootSpread() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3017] + (u32)m_pData, m_pData[3018] + (u32)m_pData, 10, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB2();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB2();
         }
         m_WorkI[1] = 1;
         m_Rno2++;
@@ -26099,8 +26099,8 @@ void cEm00::R1_shootSpread() {
         case 0:
             motion = m_pData[3027] + (u32)m_pData;
             seq = m_pData[3028] + (u32)m_pData;
-            if (field_0x708) {
-                field_0x708->setActB6();
+            if (m_pActBWeapon) {
+                m_pActBWeapon->setActB6();
             }
             break;
         case 1:
@@ -26108,12 +26108,12 @@ void cEm00::R1_shootSpread() {
             seq = m_pData[3030] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3031] + (u32)m_pData;
-                if (field_0x708) {
-                    field_0x708->setActB10(1);
+                if (m_pActBWeapon) {
+                    m_pActBWeapon->setActB10(1);
                 }
             } else {
-                if (field_0x708) {
-                    field_0x708->setActB10(0);
+                if (m_pActBWeapon) {
+                    m_pActBWeapon->setActB10(0);
                 }
             }
             break;
@@ -26167,8 +26167,8 @@ void cEm00::R1_shootSpread() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3019] + (u32)m_pData, m_pData[3020] + (u32)m_pData, 3, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB4();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB4();
         }
         m_Rno2++;
         case 5:
@@ -26177,8 +26177,8 @@ void cEm00::R1_shootSpread() {
             addNullSpeed_Rotation(1.0f);
             addNullSpeed(1.0f);
             setNextAfterAttack();
-            if (field_0x708) {
-                field_0x708->setActB0();
+            if (m_pActBWeapon) {
+                m_pActBWeapon->setActB0();
             }
         } else {
             addNullSpeed_Rotation(1.0f);
@@ -26189,8 +26189,8 @@ void cEm00::R1_shootSpread() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3047] + (u32)m_pData, m_pData[3048] + (u32)m_pData, 3, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB8();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB8();
         }
         m_WorkI[0] = 1;
         m_Rno2++;
@@ -26210,8 +26210,8 @@ void cEm00::R1_shootSpread() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3024] + (u32)m_pData, m_pData[3025] + (u32)m_pData, 10, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB24();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB24();
         }
         m_WorkI[1] = 1;
         m_Rno2++;
@@ -26532,11 +26532,11 @@ void cEm00::R1_reachForPlayer() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[1363] + (u32)m_pData;
             }
-            if (field_0x6f0) {
+            if (m_pActAWeapon) {
                 if (CoreSave.getGameLevel() == 5) {
-                    field_0x6f0->setActA8(1);
+                    m_pActAWeapon->setActA8(1);
                 } else {
-                    field_0x6f0->setActA8(0);
+                    m_pActAWeapon->setActA8(0);
                 }
             }
             break;
@@ -27767,8 +27767,8 @@ void cEm00::R1_catch15() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[1364] + (u32)m_pData, m_pData[1365] + (u32)m_pData, 0, 0.0f, 0, 0);
-        if (field_0x6f0) {
-            field_0x6f0->setActA10();
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA10();
         }
         m_Rno2++;
     case 1:
@@ -29365,11 +29365,11 @@ void cEm00::R1_guard() {
         if (m_Rno3) {
             m_WorkTime[1] = -0.3f;
         }
-        if (field_0x6f0) {
-            field_0x6f0->setActA0();
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA0();
         }
-        if (field_0x708) {
-            field_0x708->setActB0();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         m_WorkI[0] = 5;
         m_WorkTime[0] = 15.0f;
@@ -29664,11 +29664,11 @@ void cEm00::R1_startAnger() {
         }
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
-        if (field_0x6f0) {
-            field_0x6f0->setActA0();
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA0();
         }
-        if (field_0x708) {
-            field_0x708->setActB0();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         m_Anger += 999;
         startAnger(0);
@@ -30194,8 +30194,8 @@ void cEm00::R1_taunt() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3017] + (u32)m_pData, m_pData[3018] + (u32)m_pData, 10, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB2();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB2();
         }
         m_WorkI[1] = 1;
         m_Rno2++;
@@ -30211,8 +30211,8 @@ void cEm00::R1_taunt() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3047] + (u32)m_pData, m_pData[3048] + (u32)m_pData, 3, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB8();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB8();
         }
         m_Rno2++;
         case 5:
@@ -30227,8 +30227,8 @@ void cEm00::R1_taunt() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3019] + (u32)m_pData, m_pData[3020] + (u32)m_pData, 3, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB4();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB4();
         }
         m_Rno2++;
         case 7:
@@ -30237,8 +30237,8 @@ void cEm00::R1_taunt() {
             addNullSpeed_Rotation(1.0f);
             addNullSpeed(1.0f);
             setNextAfterAttack();
-            if (field_0x708) {
-                field_0x708->setActB0();
+            if (m_pActBWeapon) {
+                m_pActBWeapon->setActB0();
             }
             return;
         }
@@ -30794,8 +30794,8 @@ void cEm00::R1_tauntFar() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3017] + (u32)m_pData, m_pData[3018] + (u32)m_pData, 10, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB2();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB2();
         }
         m_WorkI[1] = 1;
         m_Rno2++;
@@ -30811,8 +30811,8 @@ void cEm00::R1_tauntFar() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3047] + (u32)m_pData, m_pData[3048] + (u32)m_pData, 3, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB8();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB8();
         }
         m_Rno2++;
         case 5:
@@ -30827,8 +30827,8 @@ void cEm00::R1_tauntFar() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[3019] + (u32)m_pData, m_pData[3020] + (u32)m_pData, 3, 0.0f, flag, 0);
-        if (field_0x708) {
-            field_0x708->setActB4();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB4();
         }
         m_Rno2++;
         case 7:
@@ -30837,8 +30837,8 @@ void cEm00::R1_tauntFar() {
             addNullSpeed_Rotation(1.0f);
             addNullSpeed(1.0f);
             setNextAfterAttack();
-            if (field_0x708) {
-                field_0x708->setActB0();
+            if (m_pActBWeapon) {
+                m_pActBWeapon->setActB0();
             }
             return;
         }
@@ -31100,7 +31100,7 @@ void cEm00::R1_guardHit() {
             setAttack(20, 26, 55, 0, 240);
             effectId = (eEffId)14;
             erase = eEspEraseMode_2;
-            pWeapon = field_0x704;
+            pWeapon = m_pEffectWeapon;
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
@@ -31140,11 +31140,11 @@ void cEm00::R1_guardHit() {
         }
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 1, 0.0f, flag, 0);
-        if (field_0x6f0) {
-            field_0x6f0->setActA0();
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA0();
         }
-        if (field_0x708) {
-            field_0x708->setActB0();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         pParts = getParts(4);
         if (pParts) {
@@ -31156,11 +31156,11 @@ void cEm00::R1_guardHit() {
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM24:
-            if (field_0x6f8) {
-                field_0x6f8->setSwingTime(20.0f);
+            if (m_pHoldWeapon) {
+                m_pHoldWeapon->setSwingTime(20.0f);
             }
-            if (field_0x6fc) {
-                field_0x6fc->setSwingTime(20.0f);
+            if (m_pHoldWeapon2) {
+                m_pHoldWeapon2->setSwingTime(20.0f);
             }
             break;
         }
@@ -31399,7 +31399,7 @@ void cEm00::R1_guardHit() {
                     return;
                 }
                 m_AttackWait = 0;
-                field_0x16e0 = 0;
+                m_FarAttackWait = 0;
                 if (setNextAttack() == 0) {
                     setNextAfterAttack();
                 }
@@ -31410,7 +31410,7 @@ void cEm00::R1_guardHit() {
                     m_SpecialWait = 300.0f;
                     return;
                 }
-                if ((irand() & 1) && field_0x700 && !field_0x700->isBoomerang()) {
+                if ((irand() & 1) && m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
                     setRno(this, 0, 22, 0, 0);
                     return;
                 }
@@ -31419,7 +31419,7 @@ void cEm00::R1_guardHit() {
                     return;
                 }
                 m_AttackWait = 0;
-                field_0x16e0 = 0;
+                m_FarAttackWait = 0;
                 if (setNextAttack() == 0) {
                     setNextAfterAttack();
                 }
@@ -31432,7 +31432,7 @@ void cEm00::R1_guardHit() {
                 }
                 if (irand() & 1) {
                     m_AttackWait = 0;
-                    field_0x16e0 = 0;
+                    m_FarAttackWait = 0;
                     if (setNextAttack() == 0) {
                         setNextAfterAttack();
                     }
@@ -31745,7 +31745,7 @@ void cEm00::R1_strikeBack() {
             }
             break;
         case OBJ_ID_EM1F:
-            pWeapon = field_0x704;
+            pWeapon = m_pEffectWeapon;
             effectType = (eEffDataType)119;
             setAttack(20, 22, 55, -1, 0);
             effectId = (eEffId)27;
@@ -31767,11 +31767,11 @@ void cEm00::R1_strikeBack() {
         if (hasEffect) {
             SetMotionEffect(this, effectType, effectId, 0, erase, pWeapon);
         }
-        if (field_0x6f0) {
-            field_0x6f0->setActA0();
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA0();
         }
-        if (field_0x708) {
-            field_0x708->setActB0();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         m_WorkI[0] = 0;
         if (m_pDamageTake) {
@@ -34974,7 +34974,7 @@ void cEm00::R1_createEm1F() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[3406] + (u32)m_pData, m_pData[3407] + (u32)m_pData, 3, 0.0f, 0, 0);
-        SetMotionEffect(this, (eEffDataType)0x77, (eEffId)8, 0, (eEspEraseMode)2, field_0x704);
+        SetMotionEffect(this, (eEffDataType)0x77, (eEffId)8, 0, (eEspEraseMode)2, m_pEffectWeapon);
         m_WorkTime[0] = 15.0f;
         m_Rno2++;
     case 1:
@@ -35055,7 +35055,7 @@ void cEm00::R1_createEm1F() {
             break;
         }
         if (m_Flag2 & 0x100000) {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)9, 0, (eEspEraseMode)2, field_0x704);
+            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)9, 0, (eEspEraseMode)2, m_pEffectWeapon);
         }
         m_WorkTime[1] = 30.0f;
         m_Rno2++;
@@ -35081,9 +35081,9 @@ void cEm00::R1_createEm1F() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
         if (CoreSave.getGameLevel() == 5) {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, field_0x704);
+            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, m_pEffectWeapon);
         } else {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, field_0x704);
+            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, m_pEffectWeapon);
         }
         m_WorkI[0] = 15;
         scaleTurnTime(this);
@@ -35476,37 +35476,37 @@ void cEm00::R1_watchEma2() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (m_SeqFlag & SEQ_BLOW1) {
-            if (field_0x738 == 0) {
-                field_0x738 = (cOmWeapon *)CreateObj(OBJ_ID_OMB1, (eObjId)0xFFFF);
-                if (field_0x738) {
+            if (m_pJumpWeapon == 0) {
+                m_pJumpWeapon = (cOmWeapon *)CreateObj(OBJ_ID_OMB1, (eObjId)0xFFFF);
+                if (m_pJumpWeapon) {
                     cVec pos;
                     cVec rot;
-                    field_0x738->Initialize();
-                    *field_0x738->m_pPos = *m_pPos;
-                    field_0x738->m_PosOld = *m_pPos;
-                    field_0x738->m_Rot.set(0.0f, 0.0f, 0.0f);
+                    m_pJumpWeapon->Initialize();
+                    *m_pJumpWeapon->m_pPos = *m_pPos;
+                    m_pJumpWeapon->m_PosOld = *m_pPos;
+                    m_pJumpWeapon->m_Rot.set(0.0f, 0.0f, 0.0f);
                     pos.x = 0.0f;
                     pos.y = -0.3f;
                     pos.z = 0.1f;
                     rot.x = 1.3f;
                     rot.y = 0.0f;
                     rot.z = 0.0f;
-                    field_0x738->setParent(this, 10, pos, rot);
+                    m_pJumpWeapon->setParent(this, 10, pos, rot);
                 }
             }
         }
         if (m_SeqFlag & SEQ_BLOW2) {
-            if (field_0x738) {
-                field_0x738->setJump();
-                field_0x738 = 0;
+            if (m_pJumpWeapon) {
+                m_pJumpWeapon->setJump();
+                m_pJumpWeapon = 0;
             }
         }
         break;
     }
     if (!g_EmManage.SearchEma2(*m_pPos, 10.0f)) {
-        if (field_0x738) {
-            field_0x738->setVanish();
-            field_0x738 = 0;
+        if (m_pJumpWeapon) {
+            m_pJumpWeapon->setVanish();
+            m_pJumpWeapon = 0;
         }
         setNextAfterAttack();
     } else {
@@ -35623,8 +35623,8 @@ void cEm00::func_00247050() {
     case 2:
         flag = getMotionFlag();
         SetMotion(this, m_pData[1130] + (u32)m_pData, m_pData[1133] + (u32)m_pData, 10, 0.0f, flag, 0);
-        if (field_0x6f0) {
-            field_0x6f0->setActA14(0);
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA14(0);
         }
         m_Rno2++;
     case 3:
@@ -35750,7 +35750,7 @@ void cEm00::func_00247588() {
     case 0:
         flag = getMotionFlag();
         SetMotion(this, m_pData[3053] + (u32)m_pData, m_pData[3054] + (u32)m_pData, 0, 0.0f, flag, 0);
-        field_0x708->setActB28();
+        m_pActBWeapon->setActB28();
         m_Rno2++;
     case 1:
         CamManager.setPartsCamera(0);
@@ -37467,26 +37467,26 @@ void cEm00::R0_damage() {
             m_pFollowBall = 0;
         }
         breakBalls();
-        if (field_0x738) {
-            field_0x738->setVanish();
-            field_0x738 = 0;
+        if (m_pJumpWeapon) {
+            m_pJumpWeapon->setVanish();
+            m_pJumpWeapon = 0;
         }
         if (m_Flag2 & FLAG2_CLOTH_WIND) {
             KillEffect(this, 1, eEspEraseMode_2);
             m_Flag2 &= ~FLAG2_CLOTH_WIND;
         }
-        if (field_0x738) {
-            field_0x738->setVanish();
-            field_0x738 = 0;
+        if (m_pJumpWeapon) {
+            m_pJumpWeapon->setVanish();
+            m_pJumpWeapon = 0;
         }
         if (m_Rno1 != 8) {
             field_0x1867 = 0;
         }
-        if (field_0x6f0) {
-            field_0x6f0->setActA0();
+        if (m_pActAWeapon) {
+            m_pActAWeapon->setActA0();
         }
-        if (field_0x708) {
-            field_0x708->setActB0();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB0();
         }
         if (m_EmKind == OBJ_ID_EM79) {
             dropWeapon();
@@ -40802,10 +40802,10 @@ void cEm00::R1_damageBlowFar() {
                 break;
             }
         }
-        if (field_0x6f4) {
+        if (m_pEm23Weapon) {
             if (m_Hp <= m_HpMax / 2 && (irand() & 1)) {
-                field_0x6f4->setFall();
-                field_0x6f4 = 0;
+                m_pEm23Weapon->setFall();
+                m_pEm23Weapon = 0;
             }
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -41923,7 +41923,7 @@ void cEm00::R1_damagePulled() {
     switch (m_Rno2) {
     case 0:
         dropWeapon();
-        field_0x17c2 = 0;
+        m_IsSplashed = 0;
         m_FallSpeed = 0.0f;
         if (m_pDamageTake) {
             cGameObj *pHit = m_pDamageTake->m_pHitObj;
@@ -46624,14 +46624,14 @@ void cEm00::R1_damageRecover() {
         if (m_SeqFlag & 0x200) {
             motion = m_pData[3037] + (u32)m_pData;
             seq = m_pData[3038] + (u32)m_pData;
-            if (field_0x708) {
-                field_0x708->setActB14(1);
+            if (m_pActBWeapon) {
+                m_pActBWeapon->setActB14(1);
             }
         } else {
             motion = m_pData[3039] + (u32)m_pData;
             seq = m_pData[3040] + (u32)m_pData;
-            if (field_0x708) {
-                field_0x708->setActB14(0);
+            if (m_pActBWeapon) {
+                m_pActBWeapon->setActB14(0);
             }
         }
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
@@ -46646,8 +46646,8 @@ void cEm00::R1_damageRecover() {
         break;
     case 10:
         SetMotion(this, m_pData[3045] + (u32)m_pData, m_pData[3046] + (u32)m_pData, 3, 0.0f, 0, 0);
-        if (field_0x708) {
-            field_0x708->setActB20();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB20();
         }
         m_Rno2++;
     case 11:
@@ -46661,8 +46661,8 @@ void cEm00::R1_damageRecover() {
     case 12:
         SetMotion(this, m_pData[3041] + (u32)m_pData, m_pData[3042] + (u32)m_pData, 3, 0.0f, 0, 0);
         m_StateTimer = 5;
-        if (field_0x708) {
-            field_0x708->setActB16();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB16();
         }
         m_WorkTime[0] = 3.0f;
         switch (CoreSave.getGameLevel()) {
@@ -46700,8 +46700,8 @@ void cEm00::R1_damageRecover() {
         break;
     case 14:
         SetMotion(this, m_pData[3043] + (u32)m_pData, m_pData[3044] + (u32)m_pData, 3, 0.0f, 0, 0);
-        if (field_0x708) {
-            field_0x708->setActB18();
+        if (m_pActBWeapon) {
+            m_pActBWeapon->setActB18();
         }
         m_Rno2++;
     case 15:
@@ -48355,15 +48355,15 @@ void cEm00::R0_die() {
         m_pFollowBall = 0;
     }
     breakBalls();
-    if (field_0x738) {
-        field_0x738->setVanish();
-        field_0x738 = 0;
+    if (m_pJumpWeapon) {
+        m_pJumpWeapon->setVanish();
+        m_pJumpWeapon = 0;
     }
-    if (field_0x6f0) {
-        field_0x6f0->setActA0();
+    if (m_pActAWeapon) {
+        m_pActAWeapon->setActA0();
     }
-    if (field_0x708) {
-        field_0x708->setActB0();
+    if (m_pActBWeapon) {
+        m_pActBWeapon->setActB0();
     }
     if (m_Flag2 & FLAG2_CLOTH_WIND) {
         KillEffect(this, 1, eEspEraseMode_2);
@@ -48804,14 +48804,14 @@ void cEm00::R1_dieVanish() {
                     }
                 }
             }
-            if (field_0x6f4) {
-                field_0x6f4->setFall();
-                field_0x6f4 = 0;
+            if (m_pEm23Weapon) {
+                m_pEm23Weapon->setFall();
+                m_pEm23Weapon = 0;
             }
             if (!isKind(OBJ_ID_EM1F)) {
-                if (field_0x704) {
-                    field_0x704->setFall();
-                    field_0x704 = 0;
+                if (m_pEffectWeapon) {
+                    m_pEffectWeapon->setFall();
+                    m_pEffectWeapon = 0;
                 }
             }
         }
@@ -49443,27 +49443,27 @@ void cEm00::moveAttack() {
         if (m_AngerTime) {
             damage += damage / 2;
         }
-        damage = (int)(damage * field_0x76c);
+        damage = (int)(damage * m_AttackRate);
         if (Sys.m_Flag58c[2] & 0x800) {
             damage = (int)(damage * 0.8f);
         }
         pos.x = 0.0f;
         pos.y = 1.3f;
         pos.z = 0.0f;
-        field_0x688->SetDamageCollOffset(pos);
+        m_pBlowBox->SetDamageCollOffset(pos);
         pos.x = 0.0f;
         pos.y = 1.3f;
         pos.z = 0.75f;
-        field_0x670->SetDamageCollOffset(pos);
+        m_pBlowSphere->SetDamageCollOffset(pos);
         pos.x = 0.0f;
         pos.y = 1.3f;
         pos.z = 0.75f;
-        field_0x678->SetDamageCollOffset(pos);
+        m_pBlowCylinder->SetDamageCollOffset(pos);
         m_Flag |= 0x100000;
-        field_0x670->setHandOn(d, e);
-        field_0x678->setHandOn(d, e);
-        field_0x680->setHandOn(d, e);
-        field_0x688->setHandOn(d, e);
+        m_pBlowSphere->setHandOn(d, e);
+        m_pBlowCylinder->setHandOn(d, e);
+        m_pBlowAround->setHandOn(d, e);
+        m_pBlowBox->setHandOn(d, e);
         switch (part) {
         case 4:
             if (m_IsMirror) {
@@ -49502,153 +49502,153 @@ void cEm00::moveAttack() {
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 0.7f;
             size.y = 1.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 4:
             getPartsLocalPos(14, &pos);
             pos.y = 1.0f / m_Scale.y;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 5:
             getPartsLocalPos(8, &pos);
             pos.y = 1.0f / m_Scale.y;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 8:
             getPartsLocalPos(24, &pos);
             pos.y = 1.0f / m_Scale.y;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 9:
             getPartsLocalPos(20, &pos);
             pos.y = 1.0f / m_Scale.y;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 1:
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 1.0f;
             size.y = 0.5f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 12:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y * 0.6f;
             pos.z = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 1.0f;
             size.y = 0.5f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 2:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y * 0.7f;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 0.7f;
             size.y = 1.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 3:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 0.5f;
             size.y = 1.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 7:
             getPartsLocalPos(20, &pos);
             pos.y = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
         case 6:
             getPartsLocalPos(24, &pos);
             pos.y = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 10:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
             rot = m_Rot;
             if (irand() & 1) {
                 rot.y += PI / 12.0f;
@@ -49656,11 +49656,11 @@ void cEm00::moveAttack() {
                 rot.y -= PI / 12.0f;
             }
             rot.y = Adjust_theta(rot.y);
-            field_0x688->SetDmgGiveHitVecDir(rot);
+            m_pBlowBox->SetDmgGiveHitVecDir(rot);
             size.x = 0.7f;
             size.y = 2.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 11:
             if (m_IsMirror) {
@@ -49674,10 +49674,10 @@ void cEm00::moveAttack() {
             if (pParts) {
                 pos.y = pParts->m_pPos->y - m_pPos->y - 1.0f;
             }
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
             rot = m_Rot;
             if (irand() & 1) {
                 rot.y += PI / 12.0f;
@@ -49685,475 +49685,475 @@ void cEm00::moveAttack() {
                 rot.y -= PI / 12.0f;
             }
             rot.y = Adjust_theta(rot.y);
-            field_0x688->SetDmgGiveHitVecDir(rot);
+            m_pBlowBox->SetDmgGiveHitVecDir(rot);
             size.x = 1.0f;
             size.y = 1.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 13:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 2.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 0.5f;
             size.y = 1.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 15:
             pos.x = 0.0f;
             pos.y = 0.3f;
             pos.z = 0.75f;
-            field_0x678->SetDamageCollOffset(pos);
-            field_0x678->setDamageNo(type);
-            field_0x678->SetDamageCollRadius(field_0x67c, 0.7f);
-            field_0x678->m_Damage = 0;
-            field_0x678->SetDamageCollActive(true);
-            field_0x678->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowCylinder->SetDamageCollOffset(pos);
+            m_pBlowCylinder->setDamageNo(type);
+            m_pBlowCylinder->SetDamageCollRadius(m_BlowCylinderColl, 0.7f);
+            m_pBlowCylinder->m_Damage = 0;
+            m_pBlowCylinder->SetDamageCollActive(true);
+            m_pBlowCylinder->SetDmgGiveHitVecDir(m_Rot);
             break;
         case 16:
             pos.x = 0.0f;
             pos.y = 0.3f;
             pos.z = 0.75f;
-            field_0x678->SetDamageCollOffset(pos);
-            field_0x678->setDamageNo(type);
-            field_0x678->SetDamageCollRadius(field_0x67c, 1.0f);
-            field_0x678->m_Damage = 0;
-            field_0x678->SetDamageCollActive(true);
-            field_0x678->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowCylinder->SetDamageCollOffset(pos);
+            m_pBlowCylinder->setDamageNo(type);
+            m_pBlowCylinder->SetDamageCollRadius(m_BlowCylinderColl, 1.0f);
+            m_pBlowCylinder->m_Damage = 0;
+            m_pBlowCylinder->SetDamageCollActive(true);
+            m_pBlowCylinder->SetDmgGiveHitVecDir(m_Rot);
             break;
         case 30:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 1.5f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 2.0f;
             size.z = 3.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 31:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.9f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 2.0f;
             size.z = 0.9f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 32:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 1.3f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 2.0f;
             size.z = 1.3f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 33:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 4.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 4.0f;
             size.y = 2.0f;
             size.z = 4.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 17:
             pos.x = 0.0f;
             pos.y = 0.3f;
             pos.z = 0.75f;
-            field_0x670->SetDamageCollOffset(pos);
-            field_0x670->setDamageNo(type);
-            field_0x670->SetDamageCollRadius(field_0x674, 0.5f);
-            field_0x670->m_Damage = damage;
-            field_0x670->SetDamageCollActive(true);
-            field_0x670->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowSphere->SetDamageCollOffset(pos);
+            m_pBlowSphere->setDamageNo(type);
+            m_pBlowSphere->SetDamageCollRadius(m_BlowSphereColl, 0.5f);
+            m_pBlowSphere->m_Damage = damage;
+            m_pBlowSphere->SetDamageCollActive(true);
+            m_pBlowSphere->SetDmgGiveHitVecDir(m_Rot);
             break;
         case 18:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y * 0.5f;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 0.3f;
             size.y = 1.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 19:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 0.3f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 20:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y * 0.0f;
             pos.z = 1.5f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 0.5f;
             size.y = 2.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 21:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y * 0.5f;
             pos.z = 2.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.5f;
             size.y = 0.5f;
             size.z = 2.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 22:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 1.5f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 1.0f;
             size.z = 2.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 23:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y * 0.5f;
             pos.z = 1.5f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 1.0f;
             size.z = 2.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 24:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 2.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 0.5f;
             size.y = 1.0f;
             size.z = 4.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 25:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 3.5f;
             size.y = 1.0f;
             size.z = 3.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 26:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 1.5f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 0.5f;
             size.y = 2.0f;
             size.z = 2.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 27:
-            field_0x680->setDamageNo(type);
-            field_0x680->SetDamageCollRadius(field_0x684, 2.0f);
-            field_0x680->m_Damage = damage;
-            field_0x680->SetDamageCollActive(true);
-            field_0x680->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowAround->setDamageNo(type);
+            m_pBlowAround->SetDamageCollRadius(m_BlowAroundColl, 2.0f);
+            m_pBlowAround->m_Damage = damage;
+            m_pBlowAround->SetDamageCollActive(true);
+            m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
             break;
         case 28:
-            field_0x680->setDamageNo(type);
-            field_0x680->SetDamageCollRadius(field_0x684, 1.5f);
-            field_0x680->m_Damage = damage;
-            field_0x680->SetDamageCollActive(true);
-            field_0x680->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowAround->setDamageNo(type);
+            m_pBlowAround->SetDamageCollRadius(m_BlowAroundColl, 1.5f);
+            m_pBlowAround->m_Damage = damage;
+            m_pBlowAround->SetDamageCollActive(true);
+            m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
             break;
         case 29:
-            field_0x680->setDamageNo(type);
-            field_0x680->SetDamageCollRadius(field_0x684, 3.0f);
-            field_0x680->m_Damage = damage;
-            field_0x680->SetDamageCollActive(true);
-            field_0x680->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowAround->setDamageNo(type);
+            m_pBlowAround->SetDamageCollRadius(m_BlowAroundColl, 3.0f);
+            m_pBlowAround->m_Damage = damage;
+            m_pBlowAround->SetDamageCollActive(true);
+            m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
             break;
         case 34:
-            field_0x680->setDamageNo(type);
-            field_0x680->SetDamageCollRadius(field_0x684, 1.5f);
-            field_0x680->m_Damage = damage;
-            field_0x680->SetDamageCollActive(true);
-            field_0x680->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowAround->setDamageNo(type);
+            m_pBlowAround->SetDamageCollRadius(m_BlowAroundColl, 1.5f);
+            m_pBlowAround->m_Damage = damage;
+            m_pBlowAround->SetDamageCollActive(true);
+            m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
             break;
         case 35:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 2.0f;
             size.y = 1.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 36:
             pos.x = 0.0f;
             pos.y = 0.5f;
             pos.z = -1.0f;
-            field_0x670->SetDamageCollOffset(pos);
-            field_0x670->setDamageNo(type);
-            field_0x670->SetDamageCollRadius(field_0x674, 0.7f);
-            field_0x670->m_Damage = damage;
-            field_0x670->SetDamageCollActive(true);
-            field_0x670->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowSphere->SetDamageCollOffset(pos);
+            m_pBlowSphere->setDamageNo(type);
+            m_pBlowSphere->SetDamageCollRadius(m_BlowSphereColl, 0.7f);
+            m_pBlowSphere->m_Damage = damage;
+            m_pBlowSphere->SetDamageCollActive(true);
+            m_pBlowSphere->SetDmgGiveHitVecDir(m_Rot);
             break;
         case 37:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y * 0.8f;
             pos.z = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 1.5f;
             size.y = 0.8f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 38:
             pos.x = 0.5f;
             pos.y = 0.0f;
             pos.z = 1.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 0.5f;
             size.y = 2.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 39:
             pos.x = -0.5f;
             pos.y = 0.0f;
             pos.z = 1.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 0.5f;
             size.y = 2.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 40:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 1.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 1.0f;
             size.y = 2.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 41:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 2.2f;
             size.y = 1.0f;
             size.z = 2.2f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 42:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVec(ZeroVec);
             size.x = 2.2f;
             size.y = 2.0f;
             size.z = 2.2f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 43:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 1.5f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.0f;
             size.y = 1.0f;
             size.z = 3.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 44:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 2.5f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.0f;
             size.y = 1.0f;
             size.z = 4.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 45:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 2.5f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.0f;
             size.y = 1.0f;
             size.z = 4.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 46:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 3.0f;
             size.y = 0.3f;
             size.z = 3.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 47:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 1.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 48:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 49:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 50:
             rot = m_Rot;
@@ -50166,118 +50166,118 @@ void cEm00::moveAttack() {
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.75f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(rot);
             size.x = 1.5f;
             size.y = 1.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 52:
             getPartsLocalPos(5, &pos);
             pos.y = 1.0f / m_Scale.y;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 2.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 53:
             getPartsLocalPos(5, &pos);
             pos.y = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 2.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 54:
             pos.x = 1.0f;
             pos.y = 0.0f;
             pos.z = 1.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.0f;
             size.y = 2.0f;
             size.z = 1.5f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 55:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 3.0f;
             size.y = 2.0f;
             size.z = 3.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 51:
         case 56:
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 2.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 1.0f;
             size.y = 2.0f;
             size.z = 1.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 57:
             pos.x = 0.0f;
             pos.y = 1.0f / m_Scale.y;
             pos.z = 2.0f;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 4.0f;
             size.y = 2.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         case 58:
-            field_0x680->setDamageNo(type);
-            field_0x680->SetDamageCollRadius(field_0x684, 3.5f);
-            field_0x680->m_Damage = damage;
-            field_0x680->SetDamageCollActive(true);
-            field_0x680->SetDmgGiveHitVec(ZeroVec);
+            m_pBlowAround->setDamageNo(type);
+            m_pBlowAround->SetDamageCollRadius(m_BlowAroundColl, 3.5f);
+            m_pBlowAround->m_Damage = damage;
+            m_pBlowAround->SetDamageCollActive(true);
+            m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
             break;
         case 59:
             getPartsLocalPos(16, &pos);
             pos *= 1.0f / m_Scale.y;
-            field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setDamageNo(type);
-            field_0x688->m_Damage = damage;
-            field_0x688->SetDamageCollActive(true);
-            field_0x688->SetDmgGiveHitVecDir(m_Rot);
+            m_pBlowBox->SetDamageCollOffset(pos);
+            m_pBlowBox->setDamageNo(type);
+            m_pBlowBox->m_Damage = damage;
+            m_pBlowBox->SetDamageCollActive(true);
+            m_pBlowBox->SetDmgGiveHitVecDir(m_Rot);
             size.x = 2.0f;
             size.y = 2.0f;
             size.z = 2.0f;
-            field_0x688->SetDamageCollSize(size);
+            m_pBlowBox->SetDamageCollSize(size);
             break;
         }
     }
@@ -50293,67 +50293,67 @@ void cEm00::setAreaBlow(u32 type) {
     switch (type) {
     case 0:
     default:
-        field_0x690->setDamageNo(0x2E);
-        field_0x690->m_Damage = 10;
-        field_0x690->SetDamageCollActive(true);
+        m_pAreaBlow->setDamageNo(0x2E);
+        m_pAreaBlow->m_Damage = 10;
+        m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
         size.x = 2.0f;
         size.y = 2.0f;
         size.z = 2.0f;
         break;
     case 1:
-        field_0x690->setDamageNo(0x2F);
-        field_0x690->m_Damage = 20;
-        field_0x690->SetDamageCollActive(true);
+        m_pAreaBlow->setDamageNo(0x2F);
+        m_pAreaBlow->m_Damage = 20;
+        m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
         size.x = 2.0f;
         size.y = 2.0f;
         size.z = 2.0f;
         break;
     case 2:
-        field_0x690->setDamageNo(0x2E);
-        field_0x690->m_Damage = 1;
-        field_0x690->SetDamageCollActive(true);
+        m_pAreaBlow->setDamageNo(0x2E);
+        m_pAreaBlow->m_Damage = 1;
+        m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, -2.0f, 0.0f);
         size.x = 0.3f;
         size.y = 1.0f;
         size.z = 0.3f;
         break;
     case 3:
-        field_0x690->setDamageNo(0x2F);
-        field_0x690->m_Damage = 20;
-        field_0x690->SetDamageCollActive(true);
+        m_pAreaBlow->setDamageNo(0x2F);
+        m_pAreaBlow->m_Damage = 20;
+        m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
         size.x = 2.5f;
         size.y = 2.5f;
         size.z = 2.5f;
         break;
     case 4:
-        field_0x690->setDamageNo(0x2E);
-        field_0x690->m_Damage = 1;
-        field_0x690->SetDamageCollActive(true);
+        m_pAreaBlow->setDamageNo(0x2E);
+        m_pAreaBlow->m_Damage = 1;
+        m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, -0.5f, 0.0f);
         size.x = 1.0f;
         size.y = 1.5f;
         size.z = 1.0f;
         break;
     }
-    field_0x690->SetDamageCollOffset(pos);
-    field_0x690->SetDamageCollSize(size);
+    m_pAreaBlow->SetDamageCollOffset(pos);
+    m_pAreaBlow->SetDamageCollSize(size);
     cVec vec;
     vec = *m_pPos - m_PosOld;
-    field_0x690->SetDmgGiveHitVec(vec);
-    field_0x690->setHandOn(-1, 0);
+    m_pAreaBlow->SetDmgGiveHitVec(vec);
+    m_pAreaBlow->setHandOn(-1, 0);
 }
 
 /* GUESS: the name */
 static inline void setCounterBlowRadius(cEm00 *em, f32 radius) {
-    em->field_0x680->setDamageNo(0x49);
-    em->field_0x680->SetDamageCollRadius(em->field_0x684, radius);
-    em->field_0x680->m_Damage = 0;
-    em->field_0x680->SetDamageCollActive(true);
-    em->field_0x680->SetDmgGiveHitVec(ZeroVec);
-    em->field_0x680->setHandOn(-1, 0);
+    em->m_pBlowAround->setDamageNo(0x49);
+    em->m_pBlowAround->SetDamageCollRadius(em->m_BlowAroundColl, radius);
+    em->m_pBlowAround->m_Damage = 0;
+    em->m_pBlowAround->SetDamageCollActive(true);
+    em->m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
+    em->m_pBlowAround->setHandOn(-1, 0);
 }
 
 void cEm00::setCounterBlow() {
@@ -50365,19 +50365,19 @@ void cEm00::setCounterBlow() {
 }
 
 int cEm00::ckAttackHit() {
-    if (field_0x670->m_pHitObj && field_0x670->m_pHitObj->m_Id == OBJ_ID_PL) {
+    if (m_pBlowSphere->m_pHitObj && m_pBlowSphere->m_pHitObj->m_Id == OBJ_ID_PL) {
         m_IsAttackHit = 1;
         return 1;
     }
-    if (field_0x678->m_pHitObj && field_0x678->m_pHitObj->m_Id == OBJ_ID_PL) {
+    if (m_pBlowCylinder->m_pHitObj && m_pBlowCylinder->m_pHitObj->m_Id == OBJ_ID_PL) {
         m_IsAttackHit = 1;
         return 1;
     }
-    if (field_0x680->m_pHitObj && field_0x680->m_pHitObj->m_Id == OBJ_ID_PL) {
+    if (m_pBlowAround->m_pHitObj && m_pBlowAround->m_pHitObj->m_Id == OBJ_ID_PL) {
         m_IsAttackHit = 1;
         return 1;
     }
-    if (field_0x688->m_pHitObj && field_0x688->m_pHitObj->m_Id == OBJ_ID_PL) {
+    if (m_pBlowBox->m_pHitObj && m_pBlowBox->m_pHitObj->m_Id == OBJ_ID_PL) {
         m_IsAttackHit = 1;
         return 1;
     }
@@ -50387,7 +50387,7 @@ int cEm00::ckAttackHit() {
 /* ---- the reaction to a blow ---- */
 
 /* The choice of the next attack by the kind of enemy, the distance and the level: first what comes before every attack (a weapon, a
-   change of its state, the player behind it), then the blows from near, then those from far away, for which field_0x16e0 must have run
+   change of its state, the player behind it), then the blows from near, then those from far away, for which m_FarAttackWait must have run
    out. 1: a new state has begun. */
 int cEm00::setNextAttack() {
     pl00 *pPl = (pl00 *)Getplayer();
@@ -50462,7 +50462,7 @@ int cEm00::setNextAttack() {
         setDizzy();
         return 1;
     }
-    if ((m_EmKind == OBJ_ID_EM08 || m_EmKind == OBJ_ID_EM2F) && field_0x700 && field_0x700->isBoomerang() && capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.8f * 0.8f) {
+    if ((m_EmKind == OBJ_ID_EM08 || m_EmKind == OBJ_ID_EM2F) && m_pAttachWeapon && m_pAttachWeapon->isBoomerang() && capVu0MagnitudeSqXZ(*m_pAttachWeapon->m_pPos, *m_pPos) < 0.8f * 0.8f) {
         setRno(this, 0, 14, 4, 0);
         return 1;
     }
@@ -50791,7 +50791,7 @@ int cEm00::setNextAttack() {
                 m_Flag |= 0x80000;
                 setRno(this, 0, 67, 0, 0);
                 setAttackWait(0, 30);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
         }
@@ -50858,7 +50858,7 @@ int cEm00::setNextAttack() {
         case 3:
         case 4:
         case 5:
-            if (m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && field_0x16e0 == 0) {
+            if (m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && m_FarAttackWait == 0) {
                 cVec dir;
                 dir = *Getplayer()->m_pPos - *m_pPos;
                 f32 z = dir.z;
@@ -50885,7 +50885,7 @@ int cEm00::setNextAttack() {
                     case OBJ_ID_EM74:
                         break;
                     default:
-                        field_0x16e0 = 300;
+                        m_FarAttackWait = 300;
                         setRno(this, 0, 66, 0, 0);
                         setAttackWait(0, 30);
                         return 1;
@@ -50917,27 +50917,27 @@ int cEm00::setNextAttack() {
                 case OBJ_ID_EM3A:
                     if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
                         setRno(this, 0, 23, 0, 0);
-                        field_0x16e0 = 300;
+                        m_FarAttackWait = 300;
                         return 1;
                     }
                     break;
                 case OBJ_ID_EM4A:
                     if (m_TgtDistSq > 16.0f && m_TgtDistSq < 25.0f) {
                         setRno(this, 0, 23, 0, 0);
-                        field_0x16e0 = 300;
+                        m_FarAttackWait = 300;
                         return 1;
                     }
                     break;
                 case OBJ_ID_EM28:
-                    if (field_0x16e0 == 0) {
+                    if (m_FarAttackWait == 0) {
                         if (irand() & 1) {
                             if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
                                 setRno(this, 0, 23, 0, 0);
-                                field_0x16e0 = 300;
+                                m_FarAttackWait = 300;
                                 return 1;
                             }
                         } else {
-                            field_0x16e0 = 30;
+                            m_FarAttackWait = 30;
                         }
                     }
                     break;
@@ -51007,7 +51007,7 @@ int cEm00::setNextAttack() {
             }
             if (m_BackAngAbs < angRange && m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
                 setRno(this, 0, 23, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
         }
@@ -51074,7 +51074,7 @@ int cEm00::setNextAttack() {
         case 3:
         case 4:
         case 5:
-            if (m_TgtDistSq < 4.0f && field_0x16e0 == 0 && (irand() & 1) == 0) {
+            if (m_TgtDistSq < 4.0f && m_FarAttackWait == 0 && (irand() & 1) == 0) {
                 switch ((u32)m_FloorAttr) {
                 case 1:
                 case 5:
@@ -51082,7 +51082,7 @@ int cEm00::setNextAttack() {
                 case 9:
                     setRno(this, 0, 24, 0, 0);
                     setAttackWait(0, 30);
-                    field_0x16e0 = 300;
+                    m_FarAttackWait = 300;
                     return 1;
                 }
             }
@@ -51162,7 +51162,7 @@ int cEm00::setNextAttack() {
         case 3:
         case 4:
         case 5:
-            if (m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && field_0x16e0 == 0) {
+            if (m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && m_FarAttackWait == 0) {
                 cVec dir;
                 dir = *Getplayer()->m_pPos - *m_pPos;
                 f32 z = dir.z;
@@ -51189,7 +51189,7 @@ int cEm00::setNextAttack() {
                     case OBJ_ID_EM74:
                         break;
                     default:
-                        field_0x16e0 = 300;
+                        m_FarAttackWait = 300;
                         setRno(this, 0, 66, 0, 0);
                         setAttackWait(0, 30);
                         return 1;
@@ -51269,14 +51269,14 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
         if (m_TgtDistSq < 9.0f) {
-            if (irand() % 3 == 0 && field_0x16e0 == 0 && (irand() & 1)) {
+            if (irand() % 3 == 0 && m_FarAttackWait == 0 && (irand() & 1)) {
                 if (m_EmKind == OBJ_ID_EM51 && (irand() & 3)) {
                     setRno(this, 0, 34, 0, 0);
                     return 1;
                 }
                 setRno(this, 0, 33, 0, 0);
                 setAttackWait(100, 30);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
             if ((!(irand() & 7) || pPl->isDizzy() || (pPl->isWeave() && (irand() & 1))) && isSameHeight()) {
@@ -51709,7 +51709,7 @@ int cEm00::setNextAttack() {
                 setAttackWait(100, 30);
                 return 1;
             }
-            if (field_0x6f0 && irand() % 3 == 0) {
+            if (m_pActAWeapon && irand() % 3 == 0) {
                 setRno(this, 0, 75, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -51787,7 +51787,7 @@ int cEm00::setNextAttack() {
                 setRno(this, 0, 10, 0, 1);
                 return 1;
             }
-            if (field_0x700 && field_0x700->isBoomerang()) {
+            if (m_pAttachWeapon && m_pAttachWeapon->isBoomerang()) {
                 setRno(this, 0, 43, 0, 0);
                 return 1;
             }
@@ -52009,7 +52009,7 @@ int cEm00::setNextAttack() {
         break;
     case OBJ_ID_EM23: {
         range = 9.0f;
-        if (field_0x6f4 == 0) {
+        if (m_pEm23Weapon == 0) {
             range = 2.25f;
         }
         if (m_TgtDistSq < range) {
@@ -52017,11 +52017,11 @@ int cEm00::setNextAttack() {
                 setRno(this, 0, 75, 0, 0);
                 return 1;
             }
-            if (field_0x6f4 == 0 && irand() % 3 == 0 && isSameHeight()) {
+            if (m_pEm23Weapon == 0 && irand() % 3 == 0 && isSameHeight()) {
                 setRno(this, 0, 75, 0, 0);
                 return 1;
             }
-            if (field_0x6f4) {
+            if (m_pEm23Weapon) {
                 setRno(this, 0, 22, 0, 0);
             } else if (irand() & 1) {
                 setRno(this, 0, 22, 0, 0);
@@ -52031,10 +52031,10 @@ int cEm00::setNextAttack() {
             setAttackWait(100, 30);
             return 1;
         }
-        if (field_0x6f4 && m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
-            if ((irand() & 1) && field_0x16e0 <= 0) {
+        if (m_pEm23Weapon && m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
+            if ((irand() & 1) && m_FarAttackWait <= 0) {
                 setRno(this, 0, 36, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
             } else {
                 setRno(this, 0, 23, 0, 0);
             }
@@ -52091,13 +52091,13 @@ int cEm00::setNextAttack() {
             }
         }
         f32 dist = capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, ArenaCenter);
-        if (field_0x16e0 <= 0 && dist > 64.0f) {
+        if (m_FarAttackWait <= 0 && dist > 64.0f) {
             if (m_TgtDistSq > 100.0f && (irand() & 1)) {
                 setRno(this, 0, 162, 0, 0);
                 return 1;
             }
             setRno(this, 0, 169, 0, 0);
-            field_0x16e0 = 600;
+            m_FarAttackWait = 600;
             return 1;
         }
         if (m_TgtDistSq < 36.0f) {
@@ -52147,7 +52147,7 @@ int cEm00::setNextAttack() {
         break;
     }
     }
-    if (field_0x16e0 != 0) {
+    if (m_FarAttackWait != 0) {
         return 0;
     }
     switch (m_EmKind) {
@@ -52156,10 +52156,10 @@ int cEm00::setNextAttack() {
         if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f && CoreSave.getGameLevel() >= 2) {
             if (!(irand() & 1)) {
                 setRno(this, 0, 23, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM28:
@@ -52169,7 +52169,7 @@ int cEm00::setNextAttack() {
             } else {
                 setRno(this, 0, 15, 0, 0);
             }
-            field_0x16e0 = 300;
+            m_FarAttackWait = 300;
             return 1;
         }
         break;
@@ -52184,7 +52184,7 @@ int cEm00::setNextAttack() {
         case 5:
             if (m_TgtDistSq > 12.25f && m_TgtDistSq < 225.0f) {
                 if (irand() % 3 == 0 || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
-                    field_0x16e0 = 300;
+                    m_FarAttackWait = 300;
                     m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                     if (m_TgtDistSq > 12.25f && m_TgtDistSq < 20.25f && irand() % 3 == 0) {
                         setRno(this, 0, 30, 0, 0);
@@ -52201,7 +52201,7 @@ int cEm00::setNextAttack() {
                     }
                     return 1;
                 }
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
             }
             break;
         }
@@ -52242,10 +52242,10 @@ int cEm00::setNextAttack() {
                     }
                     break;
                 }
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM45:
@@ -52253,16 +52253,16 @@ int cEm00::setNextAttack() {
             if (irand() % 3 == 0 || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 setRno(this, 0, 28, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM60:
         if (m_TgtDistSq > 12.25f && m_TgtDistSq < 225.0f) {
             if (irand() % 3 == 0 || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 if (m_TgtDistSq < 25.0f && (irand() & 1)) {
                     setRno(this, 0, 22, 0, 0);
@@ -52275,7 +52275,7 @@ int cEm00::setNextAttack() {
                 }
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM64:
@@ -52289,11 +52289,11 @@ int cEm00::setNextAttack() {
                     setRno(this, 0, 69, 0, 0);
                     return 1;
                 }
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 setRno(this, 0, 26, 0, 0);
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM65:
@@ -52325,10 +52325,10 @@ int cEm00::setNextAttack() {
                     } else {
                         setRno(this, 0, 49, 0, 0);
                     }
-                    field_0x16e0 = 900;
+                    m_FarAttackWait = 900;
                     return 1;
                 }
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
             }
         } else if (m_TgtDistSq > 25.0f && m_TgtDistSq < 49.0f) {
             if (irand() % 5 == 3) {
@@ -52337,10 +52337,10 @@ int cEm00::setNextAttack() {
                 } else {
                     setRno(this, 0, 23, 0, 0);
                 }
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM78:
@@ -52355,10 +52355,10 @@ int cEm00::setNextAttack() {
             if (irand() % 3 == 0 || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 setRno(this, 0, 25, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM0D:
@@ -52366,10 +52366,10 @@ int cEm00::setNextAttack() {
             if (irand() % 3 == 0 || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 setRno(this, 0, 37, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM0E:
@@ -52378,10 +52378,10 @@ int cEm00::setNextAttack() {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 g_EmManage.m_FarAttackWait = -106;
                 setRno(this, 0, 39, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM13:
@@ -52391,10 +52391,10 @@ int cEm00::setNextAttack() {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 g_EmManage.m_FarAttackWait = -106;
                 setRno(this, 0, 73, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM0B:
@@ -52405,10 +52405,10 @@ int cEm00::setNextAttack() {
                 } else {
                     setRno(this, 0, 27, 0, 0);
                 }
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM0F:
@@ -52418,7 +52418,7 @@ int cEm00::setNextAttack() {
                 return 1;
             }
             if ((irand() & 1) && !(m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
                 return 1;
             }
             m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
@@ -52429,7 +52429,7 @@ int cEm00::setNextAttack() {
             }
             setAttackWait(100, 30);
             return 1;
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
             return 1;
         }
         break;
@@ -52442,7 +52442,7 @@ int cEm00::setNextAttack() {
                 setAttackWait(100, 30);
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
             return 1;
         }
         break;
@@ -52466,7 +52466,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM24:
         if (m_TgtDistSq > 6.25f && m_TgtDistSq < 225.0f) {
             if ((irand() & 1) && !(m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
                 break;
             }
             m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
@@ -52492,23 +52492,23 @@ int cEm00::setNextAttack() {
                 setAttackWait(100, 30);
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM41:
         if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
             if (irand() & 1) {
                 setRno(this, 0, 23, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM06:
         if (pPl->m_pNearEm == this && m_TgtDistSq > 16.0f && m_TgtDistSq < 36.0f) {
             if ((irand() & 1) && !(m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
                 break;
             }
             m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
@@ -52519,17 +52519,17 @@ int cEm00::setNextAttack() {
             }
             setAttackWait(100, 30);
             return 1;
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM08:
         if (m_TgtDistSq > 6.25f && m_TgtDistSq < 225.0f) {
             if ((irand() & 1) && !(m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
                 break;
             }
             m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
-            if ((irand() & 3) && m_TgtDistSq > 16.0f && plAngAbs < PI / 6.0f && field_0x700 && !field_0x700->isBoomerang()) {
+            if ((irand() & 3) && m_TgtDistSq > 16.0f && plAngAbs < PI / 6.0f && m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
                 setRno(this, 0, 14, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -52539,7 +52539,7 @@ int cEm00::setNextAttack() {
                 setAttackWait(100, 30);
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM20:
@@ -52558,7 +52558,7 @@ int cEm00::setNextAttack() {
                     return 1;
                 }
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM21:
@@ -52578,15 +52578,15 @@ int cEm00::setNextAttack() {
                     return 1;
                 }
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM23:
         if (m_TgtDistSq > 9.0f && m_TgtDistSq < 36.0f) {
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
             if (irand() % 5 == 3) {
                 setRno(this, 0, 36, 0, 0);
-                field_0x16e0 = 300;
+                m_FarAttackWait = 300;
                 return 1;
             }
         }
@@ -52607,32 +52607,32 @@ int cEm00::setNextAttack() {
             setRno(this, 0, 23, 0, 0);
             return 1;
         }
-        if (field_0x6f0) {
+        if (m_pActAWeapon) {
             if (m_TgtDistSq < 25.0f) {
                 setRno(this, 0, 72, 0, 0);
                 setAttackWait(100, 30);
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
                 return 1;
             }
         } else if (m_Stage >= 4 && m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && m_EmKind != OBJ_ID_EM1B && m_EmKind != OBJ_ID_EM2D) {
             if (!(irand() & 3)) {
                 if (isSameHeight()) {
                     setRno(this, 0, 75, 0, 0);
-                    field_0x16e0 = 300;
+                    m_FarAttackWait = 300;
                     return 1;
                 }
                 return 0;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM49:
     case OBJ_ID_EM4E:
-        if (field_0x6f0) {
+        if (m_pActAWeapon) {
             if (m_TgtDistSq < 25.0f) {
                 setRno(this, 0, 72, 0, 0);
                 setAttackWait(100, 30);
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
                 return 1;
             }
         } else if (!(m_Flag & FLAG_DEVIL) && m_TgtDistSq > 16.0f && m_TgtDistSq < 36.0f && m_Hp < m_HpMax / 3) {
@@ -52646,32 +52646,32 @@ int cEm00::setNextAttack() {
                 setRno(this, 0, 54, 0, 0);
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM2F:
-        if (m_TgtDistSq < 25.0f && field_0x6f0) {
+        if (m_TgtDistSq < 25.0f && m_pActAWeapon) {
             setRno(this, 0, 72, 0, 0);
             setAttackWait(100, 30);
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
             return 1;
         }
         if (m_TgtDistSq > 6.25f && m_TgtDistSq < 225.0f) {
             if ((irand() & 1) && !(m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
-                field_0x16e0 = 30;
+                m_FarAttackWait = 30;
                 break;
             }
             m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
-            if ((irand() & 3) && m_TgtDistSq > 16.0f && plAngAbs < PI / 6.0f && field_0x700 && !field_0x700->isBoomerang()) {
+            if ((irand() & 3) && m_TgtDistSq > 16.0f && plAngAbs < PI / 6.0f && m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
                 setRno(this, 0, 14, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
             }
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
         }
         break;
     case OBJ_ID_EM1C:
-        if (m_TgtDistSq < 20.25f && field_0x6f0) {
+        if (m_TgtDistSq < 20.25f && m_pActAWeapon) {
             if (irand() % 3 == 0 && m_Hp < m_HpMax / 2) {
                 setRno(this, 0, 22, 0, 0);
                 setAttackWait(100, 30);
@@ -52684,7 +52684,7 @@ int cEm00::setNextAttack() {
             }
             setRno(this, 0, 72, 0, 0);
             setAttackWait(100, 30);
-            field_0x16e0 = 30;
+            m_FarAttackWait = 30;
             return 1;
         }
         break;
@@ -52716,7 +52716,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM7E:
         if (!(m_Flag2 & FLAG2_SUNGLASS_OFF) && m_TgtDistSq > 16.0f) {
             setRno(this, 0, 35, 0, 0);
-            field_0x16e0 = 450;
+            m_FarAttackWait = 450;
             return 1;
         }
         break;
@@ -52740,7 +52740,7 @@ int cEm00::setNextAttack() {
             }
             if (m_BackAngAbs < angRange) {
                 setRno(this, 0, 23, 0, 0);
-                field_0x16e0 = 150;
+                m_FarAttackWait = 150;
                 return 1;
             }
         }
@@ -52769,7 +52769,7 @@ int cEm00::setNextAttack() {
             }
             if (m_BackAngAbs < angRange && m_TgtDistSq > 12.25f && m_TgtDistSq < 16.0f) {
                 setRno(this, 0, 23, 0, 0);
-                field_0x16e0 = 150;
+                m_FarAttackWait = 150;
                 return 1;
             }
         }
@@ -53109,7 +53109,7 @@ void cEm00::moveAngerEffect() {
     MESH *pMesh;
     u32 i;
     for (i = 0; i < 3; i++) {
-        pMesh = field_0x178c[i];
+        pMesh = m_pHeadMesh[i];
         if (pMesh) {
             setAngerColor(pMesh);
             if (m_Flag & 0x40000) {
@@ -53121,13 +53121,13 @@ void cEm00::moveAngerEffect() {
     }
     if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
         for (i = 0; i < 3; i++) {
-            pMesh = field_0x1774[i];
+            pMesh = m_pRightHandMesh[i];
             if (pMesh) {
                 setAngerColor(pMesh);
             }
         }
         for (i = 0; i < 3; i++) {
-            pMesh = field_0x1780[i];
+            pMesh = m_pLeftHandMesh[i];
             if (pMesh) {
                 setAngerColor(pMesh);
             }
@@ -53137,7 +53137,7 @@ void cEm00::moveAngerEffect() {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
-        pMesh = field_0x1798;
+        pMesh = m_pBodyMesh;
         if (pMesh) {
             setAngerColor(pMesh);
         }
@@ -53217,23 +53217,23 @@ void cEm00::dispHands() {
         }
         break;
     }
-    if (field_0x1774[0]) {
-        field_0x1774[0]->m_Flag |= 1;
+    if (m_pRightHandMesh[0]) {
+        m_pRightHandMesh[0]->m_Flag |= 1;
     }
-    if (field_0x1774[1]) {
-        field_0x1774[1]->m_Flag |= 1;
+    if (m_pRightHandMesh[1]) {
+        m_pRightHandMesh[1]->m_Flag |= 1;
     }
-    if (field_0x1774[2]) {
-        field_0x1774[2]->m_Flag |= 1;
+    if (m_pRightHandMesh[2]) {
+        m_pRightHandMesh[2]->m_Flag |= 1;
     }
-    if (field_0x1780[0]) {
-        field_0x1780[0]->m_Flag |= 1;
+    if (m_pLeftHandMesh[0]) {
+        m_pLeftHandMesh[0]->m_Flag |= 1;
     }
-    if (field_0x1780[1]) {
-        field_0x1780[1]->m_Flag |= 1;
+    if (m_pLeftHandMesh[1]) {
+        m_pLeftHandMesh[1]->m_Flag |= 1;
     }
-    if (field_0x1780[2]) {
-        field_0x1780[2]->m_Flag |= 1;
+    if (m_pLeftHandMesh[2]) {
+        m_pLeftHandMesh[2]->m_Flag |= 1;
     }
     switch (m_EmKind) {
     case OBJ_ID_EM76:
@@ -53412,11 +53412,11 @@ void cEm00::dispHands() {
     case OBJ_ID_EM42:
     case OBJ_ID_EM43:
     case OBJ_ID_EM44:
-        if (field_0x1774[1]) {
-            field_0x1774[1]->m_Flag &= ~1;
+        if (m_pRightHandMesh[1]) {
+            m_pRightHandMesh[1]->m_Flag &= ~1;
         }
-        if (field_0x1780[1]) {
-            field_0x1780[1]->m_Flag &= ~1;
+        if (m_pLeftHandMesh[1]) {
+            m_pLeftHandMesh[1]->m_Flag &= ~1;
         }
         return;
     case OBJ_ID_EM52:
@@ -53486,13 +53486,13 @@ void cEm00::dispHands() {
         switch (no) {
         case 0:
         default:
-            pMesh = field_0x1774[0];
+            pMesh = m_pRightHandMesh[0];
             break;
         case 1:
-            pMesh = field_0x1774[1];
+            pMesh = m_pRightHandMesh[1];
             break;
         case 2:
-            pMesh = field_0x1774[2];
+            pMesh = m_pRightHandMesh[2];
             break;
         case 3:
             pMesh = getMeshPtr("RH_03");
@@ -53553,13 +53553,13 @@ void cEm00::dispHands() {
         switch (no) {
         case 0:
         default:
-            pMesh = field_0x1780[0];
+            pMesh = m_pLeftHandMesh[0];
             break;
         case 1:
-            pMesh = field_0x1780[1];
+            pMesh = m_pLeftHandMesh[1];
             break;
         case 2:
-            pMesh = field_0x1780[2];
+            pMesh = m_pLeftHandMesh[2];
             break;
         case 3:
             pMesh = getMeshPtr("LH_03");
@@ -53830,7 +53830,7 @@ void cEm00::moveEm51Texture() {
                 setEyeOff();
             } else {
                 setTextureExchange((const u32 *)m_TexFile, (const void *)(m_pData[24] + (u32)m_pData), 0);
-                if (field_0x17b0 && ((field_0x17b0 & 1) || field_0x17b0 >= 8)) {
+                if (m_DamageTexTime && ((m_DamageTexTime & 1) || m_DamageTexTime >= 8)) {
                     m_TransFlag |= TRANS_TEX_EXCHANGE;
                 } else {
                     m_TransFlag &= ~TRANS_TEX_EXCHANGE;
@@ -54061,19 +54061,19 @@ void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     case OBJ_ID_OM66:
         pWeapon->setActA0();
-        field_0x6f0 = pWeapon;
+        m_pActAWeapon = pWeapon;
         break;
     case OBJ_ID_OM69:
         pWeapon->setLoop();
-        field_0x734 = pWeapon;
+        m_pLoopWeapon = pWeapon;
         break;
     case OBJ_ID_OM6D:
-        field_0x6f4 = pWeapon;
+        m_pEm23Weapon = pWeapon;
         break;
     case OBJ_ID_OM75:
     case OBJ_ID_OM77:
     case OBJ_ID_OM78:
-        field_0x704 = pWeapon;
+        m_pEffectWeapon = pWeapon;
         break;
     }
 }
@@ -54247,7 +54247,7 @@ void cEm00::throwWeapon(cOmWeapon *pWeapon, eObjId id, int parts) {
 }
 
 void cEm00::throwBoomerang() {
-    cOmWeapon *pWeapon = field_0x700;
+    cOmWeapon *pWeapon = m_pAttachWeapon;
     if (pWeapon == 0) {
         return;
     }
@@ -54629,8 +54629,8 @@ void cEm00::shoot(int type, u32 no) {
                 pos.y = 1.3f;
                 pos.z = 0.3f;
                 pos *= m_Mtx;
-                if (field_0x734) {
-                    cParts *pParts = field_0x734->getParts(0);
+                if (m_pLoopWeapon) {
+                    cParts *pParts = m_pLoopWeapon->getParts(0);
                     if (pParts) {
                         pos.x = 0.0f;
                         pos.y = 0.0f;
@@ -54813,8 +54813,8 @@ void cEm00::shoot(int type, u32 no) {
                 pos.y = 1.3f;
                 pos.z = 0.3f;
                 pos *= m_Mtx;
-                if (field_0x734) {
-                    cParts *pParts = field_0x734->getParts(0);
+                if (m_pLoopWeapon) {
+                    cParts *pParts = m_pLoopWeapon->getParts(0);
                     if (pParts) {
                         pos.x = 0.0f;
                         pos.y = 0.0f;
@@ -55453,9 +55453,9 @@ void cEm00::setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b) {
         m_HpMax = 1;
         m_Hp = 1;
     }
-    if (field_0x738) {
-        field_0x738->setVanish();
-        field_0x738 = 0;
+    if (m_pJumpWeapon) {
+        m_pJumpWeapon->setVanish();
+        m_pJumpWeapon = 0;
     }
 }
 
@@ -55783,11 +55783,11 @@ void cEm00::moveSwing() {
 
                 dir = pTo->getWorldTranslation() - pFrom->getWorldTranslation();
                 swing = capVu0Sin(-capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z))) * 0.03f;
-                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), field_0x18a0[0][0]);
-                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), field_0x18a0[0][1]);
+                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), m_LimbPosOld[0][0]);
+                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), m_LimbPosOld[0][1]);
                 cVec move;
-                dir = field_0x18a0[0][0] - field_0x18a0[0][1];
-                move = pTo->getWorldTranslation() - field_0x18a0[0][0];
+                dir = m_LimbPosOld[0][0] - m_LimbPosOld[0][1];
+                move = pTo->getWorldTranslation() - m_LimbPosOld[0][0];
                 f32 rate = dir.dot(move);
                 rate -= 0.5f;
                 rate *= 2.0f;
@@ -55798,8 +55798,8 @@ void cEm00::moveSwing() {
                     rate = -1.0f;
                 }
                 pull = -rate * (length[0] * 0.1f);
-                field_0x18a0[0][0] = pTo->getWorldTranslation();
-                field_0x18a0[0][1] = pFrom->getWorldTranslation();
+                m_LimbPosOld[0][0] = pTo->getWorldTranslation();
+                m_LimbPosOld[0][1] = pFrom->getWorldTranslation();
             }
             swingPart(0, swing, pull);
             swingPart(1, swing, pull);
@@ -55814,11 +55814,11 @@ void cEm00::moveSwing() {
 
                 dir = pTo->getWorldTranslation() - pFrom->getWorldTranslation();
                 swing = capVu0Sin(-capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z))) * 0.03f;
-                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), field_0x18a0[1][0]);
-                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), field_0x18a0[1][1]);
+                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), m_LimbPosOld[1][0]);
+                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), m_LimbPosOld[1][1]);
                 cVec move;
-                dir = field_0x18a0[1][0] - field_0x18a0[1][1];
-                move = pTo->getWorldTranslation() - field_0x18a0[1][0];
+                dir = m_LimbPosOld[1][0] - m_LimbPosOld[1][1];
+                move = pTo->getWorldTranslation() - m_LimbPosOld[1][0];
                 f32 rate = dir.dot(move);
                 rate -= 0.5f;
                 rate *= 2.0f;
@@ -55829,8 +55829,8 @@ void cEm00::moveSwing() {
                     rate = -1.0f;
                 }
                 pull = -rate * (length[0] * 0.1f);
-                field_0x18a0[1][0] = pTo->getWorldTranslation();
-                field_0x18a0[1][1] = pFrom->getWorldTranslation();
+                m_LimbPosOld[1][0] = pTo->getWorldTranslation();
+                m_LimbPosOld[1][1] = pFrom->getWorldTranslation();
             }
             swingPart(3, swing, pull);
             swingPart(4, swing, pull);
@@ -55845,11 +55845,11 @@ void cEm00::moveSwing() {
 
                 dir = pTo->getWorldTranslation() - pFrom->getWorldTranslation();
                 swing = capVu0Sin(-capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z))) * 0.03f;
-                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), field_0x18a0[2][0]);
-                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), field_0x18a0[2][1]);
+                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), m_LimbPosOld[2][0]);
+                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), m_LimbPosOld[2][1]);
                 cVec move;
-                dir = field_0x18a0[2][0] - field_0x18a0[2][1];
-                move = pTo->getWorldTranslation() - field_0x18a0[2][0];
+                dir = m_LimbPosOld[2][0] - m_LimbPosOld[2][1];
+                move = pTo->getWorldTranslation() - m_LimbPosOld[2][0];
                 f32 rate = dir.dot(move);
                 rate -= 0.5f;
                 rate *= 2.0f;
@@ -55860,8 +55860,8 @@ void cEm00::moveSwing() {
                     rate = -1.0f;
                 }
                 pull = -rate * (length[0] * 0.1f);
-                field_0x18a0[2][0] = pTo->getWorldTranslation();
-                field_0x18a0[2][1] = pFrom->getWorldTranslation();
+                m_LimbPosOld[2][0] = pTo->getWorldTranslation();
+                m_LimbPosOld[2][1] = pFrom->getWorldTranslation();
             }
             swingPart(6, swing, pull);
         }
@@ -55874,11 +55874,11 @@ void cEm00::moveSwing() {
 
                 dir = pTo->getWorldTranslation() - pFrom->getWorldTranslation();
                 swing = capVu0Sin(-capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z))) * 0.03f;
-                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), field_0x18a0[3][0]);
-                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), field_0x18a0[3][1]);
+                length[0] = capVu0MagnitudeXZ(pTo->getWorldTranslation(), m_LimbPosOld[3][0]);
+                length[1] = capVu0MagnitudeXZ(pFrom->getWorldTranslation(), m_LimbPosOld[3][1]);
                 cVec move;
-                dir = field_0x18a0[3][0] - field_0x18a0[3][1];
-                move = pTo->getWorldTranslation() - field_0x18a0[3][0];
+                dir = m_LimbPosOld[3][0] - m_LimbPosOld[3][1];
+                move = pTo->getWorldTranslation() - m_LimbPosOld[3][0];
                 f32 rate = dir.dot(move);
                 rate -= 0.5f;
                 rate *= 2.0f;
@@ -55889,8 +55889,8 @@ void cEm00::moveSwing() {
                     rate = -1.0f;
                 }
                 pull = -rate * (length[0] * 0.1f);
-                field_0x18a0[3][0] = pTo->getWorldTranslation();
-                field_0x18a0[3][1] = pFrom->getWorldTranslation();
+                m_LimbPosOld[3][0] = pTo->getWorldTranslation();
+                m_LimbPosOld[3][1] = pFrom->getWorldTranslation();
             }
             swingPart(7, swing, pull);
         }
@@ -56005,9 +56005,9 @@ void cEm00::moveHang() {
 void cEm00::setNextAfterAttack() {
     pl00 *pPl = (pl00 *)Getplayer();
 
-    if (field_0x738) {
-        field_0x738->setVanish();
-        field_0x738 = 0;
+    if (m_pJumpWeapon) {
+        m_pJumpWeapon->setVanish();
+        m_pJumpWeapon = 0;
     }
     if (m_EmKind == OBJ_ID_EM79) {
         dropWeapon();
@@ -56289,7 +56289,7 @@ int cEm00::ckCatchPlayer() {
         size.z = 4.0f;
         break;
     case OBJ_ID_EM1C:
-        if (field_0x6f0) {
+        if (m_pActAWeapon) {
             size.x = 1.5f;
             size.y = 0.5f;
             size.z = 2.5f;
@@ -56751,7 +56751,7 @@ int cEm00::setGotoWeapon() {
     if (m_pHandWeapon) {
         return 0;
     }
-    if (field_0x6f0) {
+    if (m_pActAWeapon) {
         return 0;
     }
     switch (m_EmKind) {
@@ -56895,14 +56895,14 @@ void cEm00::setLostHead() {
     m_RotAdd.x = -PI / 6.0f;
     m_RotAdd.y = 0.0f;
     m_RotAdd.z = 0.0f;
-    if (field_0x178c[0]) {
-        field_0x178c[0]->m_Flag |= MESH::NO_DISP;
+    if (m_pHeadMesh[0]) {
+        m_pHeadMesh[0]->m_Flag |= MESH::NO_DISP;
     }
-    if (field_0x178c[1]) {
-        field_0x178c[1]->m_Flag |= MESH::NO_DISP;
+    if (m_pHeadMesh[1]) {
+        m_pHeadMesh[1]->m_Flag |= MESH::NO_DISP;
     }
-    if (field_0x178c[2]) {
-        field_0x178c[2]->m_Flag &= ~MESH::NO_DISP;
+    if (m_pHeadMesh[2]) {
+        m_pHeadMesh[2]->m_Flag &= ~MESH::NO_DISP;
     }
     MESH *pMesh;
     switch (m_EmKind) {
@@ -57063,8 +57063,8 @@ void cEm00::setLostHead() {
         if (pMesh) {
             pMesh->m_Flag |= MESH::NO_DISP;
         }
-        if (field_0x178c[2]) {
-            field_0x178c[2]->m_Flag |= MESH::NO_DISP;
+        if (m_pHeadMesh[2]) {
+            m_pHeadMesh[2]->m_Flag |= MESH::NO_DISP;
         }
         break;
     }
@@ -57161,8 +57161,8 @@ void cEm00::moveLostHead() {
     MtxMulRotVec(pHead->m_Mtx, pHead->m_Mtx, pHead->m_Rot, 0);
     if (m_pPos->y + 3.0f < pHead->m_pPos->y) {
         MESH *pMesh;
-        if (m_EmKind != OBJ_ID_EM44 && field_0x178c[2]) {
-            field_0x178c[2]->m_Flag |= MESH::NO_DISP;
+        if (m_EmKind != OBJ_ID_EM44 && m_pHeadMesh[2]) {
+            m_pHeadMesh[2]->m_Flag |= MESH::NO_DISP;
         }
         if (m_EmKind == OBJ_ID_EM04) {
             pMesh = getMeshPtr("eyeP2");
@@ -57548,39 +57548,39 @@ void cEm00::clearNoMove() {
 }
 
 void cEm00::func_00273748() {
-    if (field_0x700 == 0) {
+    if (m_pAttachWeapon == 0) {
         return;
     }
     switch (m_EmKind) {
     case OBJ_ID_EM08:
-        if (field_0x700->isBoomerang()) {
+        if (m_pAttachWeapon->isBoomerang()) {
             if (m_Rno0 == 0 && m_Rno1 == 14) {
                 return;
             }
-            if (capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.6f * 0.6f) {
-                attachWeapon(field_0x700, 0);
+            if (capVu0MagnitudeSqXZ(*m_pAttachWeapon->m_pPos, *m_pPos) < 0.6f * 0.6f) {
+                attachWeapon(m_pAttachWeapon, 0);
             }
         } else if (m_Flag & 0x80000000) {
-            attachWeapon(field_0x700, 1);
+            attachWeapon(m_pAttachWeapon, 1);
         } else {
-            attachWeapon(field_0x700, 0);
+            attachWeapon(m_pAttachWeapon, 0);
         }
         break;
     case OBJ_ID_EM2F: {
         int big = 1;
-        if (field_0x700->isBoomerang()) {
+        if (m_pAttachWeapon->isBoomerang()) {
             if (!(m_Rno0 == 0 && m_Rno1 == 14)) {
-                if (capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.6f * 0.6f) {
-                    attachWeapon(field_0x700, 2);
+                if (capVu0MagnitudeSqXZ(*m_pAttachWeapon->m_pPos, *m_pPos) < 0.6f * 0.6f) {
+                    attachWeapon(m_pAttachWeapon, 2);
                 }
             }
         } else if (m_Flag & 0x80000000) {
-            attachWeapon(field_0x700, 3);
+            attachWeapon(m_pAttachWeapon, 3);
         } else {
             big = 0;
-            attachWeapon(field_0x700, 2);
+            attachWeapon(m_pAttachWeapon, 2);
         }
-        cParts *pParts = field_0x700->getParts(1);
+        cParts *pParts = m_pAttachWeapon->getParts(1);
         if (pParts) {
             f32 scale = 1.0f;
             if (big) {
@@ -57591,7 +57591,7 @@ void cEm00::func_00273748() {
             pParts->m_Scale.x = now;
             pParts->m_Scale.y = now;
             pParts->m_Scale.z = now;
-            field_0x700->m_ModelFlag |= MODEL_40000;
+            m_pAttachWeapon->m_ModelFlag |= MODEL_40000;
         }
         break;
     }
@@ -57615,7 +57615,7 @@ int cEm00::setGotoPlayerSide(f32 distance) {
     to *= mtx;
     to += *Getplayer()->m_pPos;
     if (!ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
-        field_0x16e0 = 0;
+        m_FarAttackWait = 0;
         m_Flag2 |= FLAG2_GOTO_PL_SIDE;
         setGoto(to, EM00_GOTO_PL_SIDE, 1, 120.0f);
         return 1;
@@ -57632,7 +57632,7 @@ int cEm00::setGotoPlayerSide(f32 distance) {
     to *= mtx;
     to += *Getplayer()->m_pPos;
     if (!ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
-        field_0x16e0 = 0;
+        m_FarAttackWait = 0;
         m_Flag2 |= FLAG2_GOTO_PL_SIDE;
         setGoto(to, EM00_GOTO_PL_SIDE, 1, 120.0f);
         return 1;
@@ -57649,7 +57649,7 @@ int cEm00::setGotoPlayerSide(f32 distance) {
     to *= mtx;
     to += *Getplayer()->m_pPos;
     if (!ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
-        field_0x16e0 = 0;
+        m_FarAttackWait = 0;
         m_Flag2 |= FLAG2_GOTO_PL_SIDE;
         setGoto(to, EM00_GOTO_PL_SIDE, 1, 120.0f);
         return 1;
@@ -57800,7 +57800,7 @@ cOmItem *cEm00::searchItem3D1() {
 }
 
 int cEm00::canGetWeapon() {
-    if (m_pHandWeapon || field_0x6f0 || field_0x700 || field_0x704) {
+    if (m_pHandWeapon || m_pActAWeapon || m_pAttachWeapon || m_pEffectWeapon) {
         return 0;
     }
     switch (m_EmKind) {
@@ -58420,14 +58420,14 @@ void cEm00::setR302Switch() {
 }
 
 void cEm00::ckWaterSplash() {
-    if (!field_0x17c2 && !(m_PosOld.y <= m_pPos->y) && ((m_SeqFlag & 4) || m_FallSpeed < 0.0f)) {
+    if (!m_IsSplashed && !(m_PosOld.y <= m_pPos->y) && ((m_SeqFlag & 4) || m_FallSpeed < 0.0f)) {
         cVec hit;
         AK_HIT_INFO *pInfo;
         if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
             if (pInfo->m_Flag & 0x400) {
                 SetEffectPos((eEffDataType)0, (eEffId)0x55, 0, hit, 1.0f, -1);
                 Snd.SeCall(SE_BLK_2, 80, *m_pPos, 0, 0);
-                field_0x17c2 = 1;
+                m_IsSplashed = 1;
             }
         }
     }
@@ -58438,29 +58438,29 @@ void cEm00::setSuspend(bool suspend) {
     if (m_pHandWeapon) {
         m_pHandWeapon->setSuspend(suspend);
     }
-    if (field_0x6f0) {
-        field_0x6f0->setSuspend(suspend);
+    if (m_pActAWeapon) {
+        m_pActAWeapon->setSuspend(suspend);
     }
-    if (field_0x6f8) {
-        field_0x6f8->setSuspend(suspend);
+    if (m_pHoldWeapon) {
+        m_pHoldWeapon->setSuspend(suspend);
     }
-    if (field_0x6fc) {
-        field_0x6fc->setSuspend(suspend);
+    if (m_pHoldWeapon2) {
+        m_pHoldWeapon2->setSuspend(suspend);
     }
-    if (field_0x700) {
-        field_0x700->setSuspend(suspend);
+    if (m_pAttachWeapon) {
+        m_pAttachWeapon->setSuspend(suspend);
     }
-    if (field_0x704) {
-        field_0x704->setSuspend(suspend);
+    if (m_pEffectWeapon) {
+        m_pEffectWeapon->setSuspend(suspend);
     }
-    if (field_0x708) {
-        field_0x708->setSuspend(suspend);
+    if (m_pActBWeapon) {
+        m_pActBWeapon->setSuspend(suspend);
     }
-    if (field_0x734) {
-        field_0x734->setSuspend(suspend);
+    if (m_pLoopWeapon) {
+        m_pLoopWeapon->setSuspend(suspend);
     }
-    if (field_0x6f4) {
-        field_0x6f4->setSuspend(suspend);
+    if (m_pEm23Weapon) {
+        m_pEm23Weapon->setSuspend(suspend);
     }
     if (m_pEatItem) {
         m_pEatItem->setSuspend(suspend);
@@ -58806,37 +58806,37 @@ void cEm00::setPos(const cVec &pos) {
         m_pHandWeapon->calcParentPos();
         m_pHandWeapon->calcParts();
     }
-    if (field_0x6f0) {
-        field_0x6f0->calcParentPos();
-        field_0x6f0->calcParts();
+    if (m_pActAWeapon) {
+        m_pActAWeapon->calcParentPos();
+        m_pActAWeapon->calcParts();
     }
-    if (field_0x6f8) {
-        field_0x6f8->calcParentPos();
-        field_0x6f8->calcParts();
+    if (m_pHoldWeapon) {
+        m_pHoldWeapon->calcParentPos();
+        m_pHoldWeapon->calcParts();
     }
-    if (field_0x6fc) {
-        field_0x6fc->calcParentPos();
-        field_0x6fc->calcParts();
+    if (m_pHoldWeapon2) {
+        m_pHoldWeapon2->calcParentPos();
+        m_pHoldWeapon2->calcParts();
     }
-    if (field_0x700) {
-        field_0x700->calcParentPos();
-        field_0x700->calcParts();
+    if (m_pAttachWeapon) {
+        m_pAttachWeapon->calcParentPos();
+        m_pAttachWeapon->calcParts();
     }
-    if (field_0x704) {
-        field_0x704->calcParentPos();
-        field_0x704->calcParts();
+    if (m_pEffectWeapon) {
+        m_pEffectWeapon->calcParentPos();
+        m_pEffectWeapon->calcParts();
     }
-    if (field_0x708) {
-        field_0x708->calcParentPos();
-        field_0x708->calcParts();
+    if (m_pActBWeapon) {
+        m_pActBWeapon->calcParentPos();
+        m_pActBWeapon->calcParts();
     }
-    if (field_0x734) {
-        field_0x734->calcParentPos();
-        field_0x734->calcParts();
+    if (m_pLoopWeapon) {
+        m_pLoopWeapon->calcParentPos();
+        m_pLoopWeapon->calcParts();
     }
-    if (field_0x6f4) {
-        field_0x6f4->calcParentPos();
-        field_0x6f4->calcParts();
+    if (m_pEm23Weapon) {
+        m_pEm23Weapon->calcParentPos();
+        m_pEm23Weapon->calcParts();
     }
     if (m_pEatItem) {
         m_pEatItem->moveParent();

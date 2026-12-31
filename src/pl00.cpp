@@ -8054,7 +8054,7 @@ void pl00::R1_catched00() {
             if (m_WorkI[0] == 0) {
                 CoreSave.addGameLevelPoint(-320);
                 if (em) {
-                    addDamage(em->field_0x76c * 30.0f);
+                    addDamage(em->m_AttackRate * 30.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -8139,7 +8139,7 @@ void pl00::R1_catched01() {
             if (m_WorkI[0] == 0) {
                 CoreSave.addGameLevelPoint(-320);
                 if (em) {
-                    addDamage(em->field_0x76c * 50.0f);
+                    addDamage(em->m_AttackRate * 50.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -8210,7 +8210,7 @@ void pl00::R1_catched02() {
             m_WorkI[0] = 0;
             if (em->m_EmKind != OBJ_ID_EM3B) {
                 if (em) {
-                    addDamage(em->field_0x76c * 50.0f);
+                    addDamage(em->m_AttackRate * 50.0f);
                 }
                 CoreSave.addGameLevelPoint(-320);
             }
@@ -8271,7 +8271,7 @@ void pl00::R1_catched03() {
             m_WorkI[0]--;
             if (m_WorkI[0] == 0) {
                 if (em) {
-                    addDamage(em->field_0x76c * 10.0f);
+                    addDamage(em->m_AttackRate * 10.0f);
                 }
                 setVib(0);
             }
@@ -8383,7 +8383,7 @@ void pl00::R1_catched04() {
         } else {
             m_WorkI[0] = 10;
             if (em) {
-                addDamage(2.0f * em->field_0x76c);
+                addDamage(2.0f * em->m_AttackRate);
             }
             if (m_Hp <= 0) {
                 m_Hp = 1;
@@ -8458,7 +8458,7 @@ void pl00::R1_catched05() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             if (em) {
-                addDamage(em->field_0x76c * 50.0f);
+                addDamage(em->m_AttackRate * 50.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -8513,7 +8513,7 @@ void pl00::R1_catched06() {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
                 if (em) {
-                    addDamage(em->field_0x76c * 8.0f);
+                    addDamage(em->m_AttackRate * 8.0f);
                 }
                 setVib(0);
             }
@@ -8524,7 +8524,7 @@ void pl00::R1_catched06() {
             if (m_WorkI[1]) {
                 m_WorkI[1] = 0;
                 if (em) {
-                    addDamage(em->field_0x76c * 16.0f);
+                    addDamage(em->m_AttackRate * 16.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -8628,9 +8628,9 @@ void pl00::R1_catched07() {
             m_WorkI[0] = 0;
             if (em) {
                 if (m_Rno3) {
-                    addDamage(em->field_0x76c * 40.0f);
+                    addDamage(em->m_AttackRate * 40.0f);
                 } else {
-                    addDamage(em->field_0x76c * 25.0f);
+                    addDamage(em->m_AttackRate * 25.0f);
                 }
             }
             if (m_Hp <= 0) {
@@ -8666,7 +8666,7 @@ void pl00::R1_catched08() {
         m_StateCount = 15;
         CoreSave.addGameLevelPoint(-320);
         if (em) {
-            addDamage(em->field_0x76c * 50.0f);
+            addDamage(em->m_AttackRate * 50.0f);
             if (m_Hp <= 0) {
                 m_Hp = 1;
             }
@@ -8694,7 +8694,7 @@ void pl00::R1_catched08() {
                 m_WorkI[0] = 0;
                 CoreSave.addGameLevelPoint(-320);
                 if (em) {
-                    addDamage(em->field_0x76c * 50.0f);
+                    addDamage(em->m_AttackRate * 50.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -8775,7 +8775,7 @@ void pl00::R1_catched12() {
         if ((m_SeqFlag & SEQ_ATTACK1) && (m_WorkI[1] <= 0)) {
             m_WorkI[1] = 5;
             if (em) {
-                addDamage(em->field_0x76c * 10.0f);
+                addDamage(em->m_AttackRate * 10.0f);
                 if (m_Hp < 2) {
                     m_Hp = 1;
                 }
@@ -8786,7 +8786,7 @@ void pl00::R1_catched12() {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
             if (em) {
-                addDamage(em->field_0x76c * 20.0f);
+                addDamage(em->m_AttackRate * 20.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -8881,7 +8881,7 @@ void pl00::R1_catched13() {
             m_WorkI[1] = 1;
             CoreSave.addGameLevelPoint(-160);
             if (em) {
-                addDamage(em->field_0x76c * 5.0f);
+                addDamage(em->m_AttackRate * 5.0f);
             }
             setVib(2);
         }
@@ -8909,7 +8909,7 @@ void pl00::R1_catched13() {
             m_WorkI[1] = 1;
             CoreSave.addGameLevelPoint(-320);
             if (em) {
-                addDamage(em->field_0x76c * 25.0f);
+                addDamage(em->m_AttackRate * 25.0f);
             }
             setVib(2);
             if (m_Hp <= 0) {
@@ -8991,7 +8991,7 @@ void pl00::R1_catched14() {
             m_WorkI[1] = 1;
             CoreSave.addGameLevelPoint(-160);
             if (em) {
-                addDamage(em->field_0x76c * 5.0f);
+                addDamage(em->m_AttackRate * 5.0f);
             }
             setVib(2);
         }
@@ -9019,7 +9019,7 @@ void pl00::R1_catched14() {
             m_WorkI[1] = 1;
             CoreSave.addGameLevelPoint(-320);
             if (em) {
-                addDamage(em->field_0x76c * 50.0f);
+                addDamage(em->m_AttackRate * 50.0f);
             }
             setVib(2);
             if (m_Hp <= 0) {
@@ -9104,14 +9104,14 @@ void pl00::R1_catched15() {
         if ((m_SeqFlag & SEQ_ATTACK1) && (m_WorkI[1] <= 0)) {
             m_WorkI[1] = 5;
             if (em) {
-                addDamage(em->field_0x76c * 12.0f);
+                addDamage(em->m_AttackRate * 12.0f);
             }
             setVib(2);
         }
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             if (em) {
-                addDamage(em->field_0x76c * 12.0f);
+                addDamage(em->m_AttackRate * 12.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -9157,7 +9157,7 @@ void pl00::R1_catched16() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[1]) {
             m_WorkI[1] = 0;
             if (em) {
-                addDamage(em->field_0x76c * 3.0f);
+                addDamage(em->m_AttackRate * 3.0f);
             }
             setVib(2);
         } else {
@@ -9166,7 +9166,7 @@ void pl00::R1_catched16() {
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             if (em) {
-                addDamage(em->field_0x76c * 8.0f);
+                addDamage(em->m_AttackRate * 8.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 1;
@@ -9215,7 +9215,7 @@ void pl00::R1_catched17() {
         dropThrowObj();
         CoreSave.addGameLevelPoint(-320);
         if (em) {
-            addDamage(em->field_0x76c * 20.0f);
+            addDamage(em->m_AttackRate * 20.0f);
         }
         if (m_Hp <= 0) {
             m_Hp = 1;
@@ -9244,7 +9244,7 @@ void pl00::R1_catched17() {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
             if (em) {
-                addDamage(em->field_0x76c * 50.0f);
+                addDamage(em->m_AttackRate * 50.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -9344,7 +9344,7 @@ void pl00::R1_catched18() {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
             if (em) {
-                addDamage(em->field_0x76c * 100.0f);
+                addDamage(em->m_AttackRate * 100.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -9446,7 +9446,7 @@ void pl00::R1_catched19() {
         if (m_SeTimer <= 0) {
             m_SeTimer = 10;
             if (em) {
-                addDamage(em->field_0x76c * 12.0f);
+                addDamage(em->m_AttackRate * 12.0f);
             }
         }
         break;
@@ -9633,7 +9633,7 @@ void pl00::R1_catched20() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[1]) {
             m_WorkI[1] = 0;
             if (em) {
-                addDamage(em->field_0x76c * 5.0f);
+                addDamage(em->m_AttackRate * 5.0f);
             }
             setVib(2);
         } else {
@@ -9642,7 +9642,7 @@ void pl00::R1_catched20() {
         if ((m_SeqFlag & SEQ_ATTACK2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
             if (em) {
-                addDamage(em->field_0x76c * 10.0f);
+                addDamage(em->m_AttackRate * 10.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 1;
@@ -9700,7 +9700,7 @@ void pl00::R1_catched09() {
         dropWeapon();
         dropThrowObj();
         if (em) {
-            addDamage(em->field_0x76c * 50.0f);
+            addDamage(em->m_AttackRate * 50.0f);
         }
         CoreSave.addGameLevelPoint(-320);
         setCatchPos(em, cVec(0.0631f, 0.0f, 1.1214f), 0, PI);
@@ -9744,7 +9744,7 @@ void pl00::R1_catched10() {
         dropWeapon();
         dropThrowObj();
         if (em) {
-            addDamage(em->field_0x76c * 30.0f);
+            addDamage(em->m_AttackRate * 30.0f);
         }
         CoreSave.addGameLevelPoint(-320);
         setCatchPos(em, cVec(0.0273f, 0.0f, 1.369f), 0, 0.0f);
@@ -9786,7 +9786,7 @@ void pl00::R1_catched11() {
     case 0:
         Snd.SeCall(SE_BLK_0, 0xCF, *this, 0, 0, 0, 0);
         if (em) {
-            addDamage(em->field_0x76c * 30.0f);
+            addDamage(em->m_AttackRate * 30.0f);
         }
         setCatchPos(em, cVec(-0.07f, 0.0f, 1.0074f), 0, 0.0f);
         em->GetPlMotion((EM00_PLMOT_TYPE)40, 0.0f, 0.0f);
@@ -9820,7 +9820,7 @@ void pl00::R1_catched11() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[1]) {
             m_WorkI[1] = 0;
             if (em) {
-                addDamage(em->field_0x76c * 30.0f);
+                addDamage(em->m_AttackRate * 30.0f);
             }
         } else {
             m_WorkI[1] = 1;
@@ -9885,7 +9885,7 @@ void pl00::R1_catched21() {
         m_WorkI[1] = 1;
         m_StateCount = 15;
         if (em) {
-            addDamage(em->field_0x76c * 15.0f);
+            addDamage(em->m_AttackRate * 15.0f);
         }
         setVib(2);
         CoreSave.addGameLevelPoint(-320);
@@ -9910,7 +9910,7 @@ void pl00::R1_catched21() {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
                 if (em) {
-                    addDamage(em->field_0x76c * 15.0f);
+                    addDamage(em->m_AttackRate * 15.0f);
                 }
                 setVib(2);
             }
@@ -9921,7 +9921,7 @@ void pl00::R1_catched21() {
             if (m_WorkI[1]) {
                 m_WorkI[1] = 0;
                 if (em) {
-                    addDamage(em->field_0x76c * 20.0f);
+                    addDamage(em->m_AttackRate * 20.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -10014,7 +10014,7 @@ void pl00::R1_catched23() {
                 m_WorkI[0] = 0;
                 CoreSave.addGameLevelPoint(-320);
                 if (em) {
-                    addDamage(em->field_0x76c * 100.0f);
+                    addDamage(em->m_AttackRate * 100.0f);
                 }
                 if (m_Hp <= 0) {
                     m_Hp = 0;
@@ -10081,7 +10081,7 @@ void pl00::R1_catched24() {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
             if (em) {
-                addDamage(em->field_0x76c * 30.0f);
+                addDamage(em->m_AttackRate * 30.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -10151,7 +10151,7 @@ void pl00::R1_catched25() {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
             if (em) {
-                addDamage(em->field_0x76c * 30.0f);
+                addDamage(em->m_AttackRate * 30.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -10204,7 +10204,7 @@ void pl00::R1_catched26() {
             m_WorkI[0] = 0;
             CoreSave.addGameLevelPoint(-320);
             if (em) {
-                addDamage(em->field_0x76c * 30.0f);
+                addDamage(em->m_AttackRate * 30.0f);
             }
             if (m_Hp <= 0) {
                 m_Hp = 0;
@@ -10263,7 +10263,7 @@ void pl00::R1_catched27() {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
                 if (em) {
-                    addDamage(em->field_0x76c * 30.0f);
+                    addDamage(em->m_AttackRate * 30.0f);
                 }
                 setVib(0);
             }
