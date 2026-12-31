@@ -14,3 +14,4 @@ main,0x2a53a8,draw__5cFontUsfff,ours
 main,0x2a58a0,setOtType__5cFont7eOtType,ours
 main,0x2a58d8,setOtNo__5cFontUi,ours
 main,0x2a5930,endPacket__5cFont,ours
+main,0x5a0c00,TheFont,static

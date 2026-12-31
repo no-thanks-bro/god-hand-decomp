@@ -41,6 +41,10 @@ main,0x3c1f00,FilClutFlag2,ours
 main,0x4a5f00,FilClutLevel,ours
 main,0x4a6500,FilClutLow,ours
 main,0x5a0780,FilClutMade,ours
-main,0x3c0550,EventConfigTbl,ours
 main,0x2a48a8,__static_initialization_and_destruction_0$classCFILTER_TAG,static
 main,0x2a4950,_GLOBAL_$I$src_classCFILTER_TAG.cpp,static
+main,0x3c1600,FilUnused0,ours
+main,0x3c1a80,FilUnused1,ours
+main,0x3c2300,FilUnused2,ours
+main,0x3c2308,FilNetStrip,ours
+main,0x5a06e0,FilNetPoint,ours

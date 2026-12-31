@@ -6,6 +6,9 @@
 #include "stageData.h"
 #include "Sys.h"
 
+static cFont TheFont;
+cFont *Font = &TheFont;
+
 void cFont::systemInit() {
     switch (Sys.m_Language) {
     case cSys::LANGUAGE_JP:

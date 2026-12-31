@@ -1,0 +1,4 @@
+image,addr,name,from
+main,0x1f6e68,ttyOpen,ours
+main,0x1f6e98,ttyWrite,ours
+main,0x1f6ed8,ttyClose,ours

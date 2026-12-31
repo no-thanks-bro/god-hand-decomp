@@ -147,6 +147,9 @@ So ask for each wrong register: does the value live in one block or in the whole
   is taken away after the registers are dealt out, its use counts (`cSubScrGodReel::control`).
 - `lreg.py` shows twice the length that a variable really has -> its first value is a constant (the note `REG_EQUAL`): its priority is halved. A value that is no constant counts in full. Code that stands twice in the
   source and is joined later counts with all its uses.
+
+- **Temporaries of a sum in a loop have fixed registers of their own (`mfc1 $t0; sll $t0; andi $t0`) that are also used in front of the loop:** one variable for both (`int g = to - from; ... g = (int)(..); g <<= 8; g &= 0xFF00;`), changed in place by
+  statements of their own (`makeClut`: 85% to 100%).
 - **Behind a call whose result nobody uses, `$v0` and `$v1` (or all short-lived registers) are exchanged up to the end of the block**: the called function gives nothing (`void`), our header says `int`, or the other way round (`scePrintf` in `bg_mode.cpp`).
 - The variable that a `switch` sets gets too low a priority (`$t1` for `$t0`), the blocks stand 0, 1, 2 -> a body for every `case` in the order of the numbers (1, 2, 0, 1, 2); the first copies vanish
   behind the later ones (`cSubScrWaza::move`). In the same way a timer: `if (t == 0) { ... } else { t--; }`, not `if (t) { t--; break; }` (`cCockGameOver::moveColiseum`).

@@ -1,10 +1,7 @@
-#include <new>
-
 #include "cEventFilter.h"
 #include "cEventConfig.h"
 #include "cEventEnv.h"
 #include "string.h"
-#include "include_asm.h"
 
 void cEventFilter::initPlay() {
     mappingSeq("FILTER");
@@ -107,6 +104,41 @@ void cEventFilter::copyFromOrigin(cEventSeqFilter *pSeq) {
     pSeq->m_Filter = m_Origin.m_Filter;
 }
 
-INCLUDE_ASM(ClutColorSetWorkInterpolate__FP19CLUT_COLOR_SET_WORKPC19CLUT_COLOR_SET_WORKT1f);
+void ClutColorSetWorkInterpolate(CLUT_COLOR_SET_WORK *pWork, const CLUT_COLOR_SET_WORK *pFrom, const CLUT_COLOR_SET_WORK *pTo, f32 rate) {
+    if (pTo == 0 || rate == 0.0f) {
+        *pWork = *pFrom;
+        return;
+    }
+    if (rate == 1.0f) {
+        *pWork = *pTo;
+        return;
+    }
+    if (pFrom->m_ColorNum != pTo->m_ColorNum || pFrom->m_AlphaNum != pTo->m_AlphaNum) {
+        *pWork = *pFrom;
+        return;
+    }
+
+    f32 rest = 1.0f - rate;
+
+    *pWork = *pFrom;
+    for (int i = 0; i < pFrom->m_ColorNum; i++) {
+        f32 r0 = (u8)pFrom->m_Color[i].rgba;
+        f32 g0 = (u8)(pFrom->m_Color[i].rgba >> 8);
+        f32 b0 = (u8)(pFrom->m_Color[i].rgba >> 16);
+        f32 r1 = (u8)pTo->m_Color[i].rgba;
+        f32 g1 = (u8)(pTo->m_Color[i].rgba >> 8);
+        f32 b1 = (u8)(pTo->m_Color[i].rgba >> 16);
+        pWork->m_Color[i].rgba = (u8)(r0 * rest + r1 * rate) | ((u8)(g0 * rest + g1 * rate) << 8) | ((u8)(b0 * rest + b1 * rate) << 16);
+        pWork->m_ColorPos[i] = (int)EventInterpolateFloat(pFrom->m_ColorPos[i], pTo->m_ColorPos[i], rate);
+    }
+    pWork->m_ColorPos[pFrom->m_ColorNum - 1] = CLUT_COLOR_SET_WORK::POS_LAST;
+    for (int i = 0; i < pFrom->m_AlphaNum; i++) {
+        f32 a0 = (u8)(pFrom->m_Alpha[i].rgba >> 24);
+        f32 a1 = (u8)(pTo->m_Alpha[i].rgba >> 24);
+        pWork->m_Alpha[i].rgba = (int)(a0 * rest + a1 * rate) << 24;
+        pWork->m_AlphaPos[i] = (int)EventInterpolateFloat(pFrom->m_AlphaPos[i], rest + pTo->m_AlphaPos[i], rate);
+    }
+    pWork->m_AlphaPos[pFrom->m_AlphaNum - 1] = CLUT_COLOR_SET_WORK::POS_LAST;
+}
 
 cEventFilter EventFilter;

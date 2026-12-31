@@ -136,6 +136,9 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
   (r103 `taskGuard`, uniform and plain with T = 79; the mixed tests that matched with 64 were wrong).
 - The game loads the bound (`p->num`) again in each round though nothing in the loop writes, ours keeps it in a register -> the test in front of the loop reads it through another variable than the loop: the typed pointer is
   declared inside the test of the parameter, `if (pMotion) { MOTION_DATA *motion = (MOTION_DATA *)pMotion; for (..)`, not above it (`MotionGetParam`: 71 to 100%).
+
+- **In a loop over an array the pointer stays at the element and a byte is read with an offset (`lbu $v0, 0x3($s1)`), ours has moved the offset into the pointer:** the byte was cut out of a whole word, `(u8)(x[i].rgba >> 24)`;
+  the compiler makes the `lbu` only behind the loop pass (`ClutColorSetWorkInterpolate`).
 - Two loops with the same body, only in one of them `this + offset` is taken out -> it has 3 or 4 instructions too few in the first pass: a getter for a member of 8 bits (`s8 getClutOfs()`) or a setter
   with a parameter of another type adds them, and they are gone at the end (`MESH::setTexture`). A constant that leaves the loop although the game loads it at each use -> the test is `isFlag(flag, CONST)`.
 - **All operations right, but one or two constants leave the loop that stay in the game's** (order and registers wrong everywhere): the loop is one to three instructions short. A group of lines that stands in several functions

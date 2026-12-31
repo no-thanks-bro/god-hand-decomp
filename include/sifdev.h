@@ -4,6 +4,7 @@
 
 enum {
     SCE_RDONLY = 1,        /* flags of sceOpen */
+    SCE_WRONLY = 2,
     SCE_SEEK_SET = 0,      /* whence of sceLseek */
     SCE_SEEK_END = 2,
     SCE_STM_F_DIR = 0x1000 /* st_mode: a directory */
@@ -31,6 +32,7 @@ extern "C" {
 int sceOpen(const char *filename, int flag, ...);
 int sceClose(int fd);
 int sceRead(int fd, void *buf, int nbyte);
+int sceWrite(int fd, const void *buf, int nbyte);
 int sceLseek(int fd, int offset, int whence);
 int sceDopen(const char *dirname);
 int sceDclose(int fd);

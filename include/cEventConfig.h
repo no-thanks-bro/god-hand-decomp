@@ -39,4 +39,19 @@ public:
 
 extern cEventConfig EventConfig;
 
+/* m_pInit of the scenes, by their numbers */
+void event01Init();
+void event02Init();
+void event03Init();
+void event21Init();
+void event32Init();
+void event33Init();
+void event34Init();
+void event4cInit();
+void event5eInit();
+void event60Init();
+void event61Init();
+void event7bInit();
+void event8aInit();
+
 #endif

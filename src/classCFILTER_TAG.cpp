@@ -1,12 +1,11 @@
 #include "classCFILTER_TAG.h"
 #include "bit.h"
 #include "cCamera.h"
-#include "cEventConfig.h"
 #include "cOtManager.h"
 #include "display.h"
 #include "eekernel.h"
 #include "fpu.h"
-#include "include_asm.h"
+#include "gp.h"
 #include "moji.h"
 #include "packet.h"
 #include "stageData.h"
@@ -15,25 +14,78 @@
 /* GUESS: the names */
 extern u8 ClutCsmTbl[256]; /* the order of the colours of a palette in the memory of the GS */
 extern u32 FilClutCsm[256] __attribute__((aligned(16))); /* a palette in that order */
-/* GUESS: the names of the next five */
-extern u32 FilClutMade[256] __attribute__((aligned(16))); /* the palette that makeClut fills for the filters */
-extern u32 FilClutFlag1[256]; /* those of the filters of m_Flag */
-extern u32 FilClutFlag2[256];
-extern u32 FilClutFlag4[256];
-extern u32 FilClutDepth[256]; /* the one behind the strength by the distance */
-extern u8 FilClutLevel[256];  /* 0 to 255 without the multiples of 8 */
-extern u8 FilClutWork[256];   /* the place of each number in FilClutLevel */
-extern u32 FilClut[256];      /* the palette that Fil_clut_set fills */
+extern u8 FilClutLevel[256]; /* 0 to 255 without the multiples of 8 */
+extern u8 FilClutWork[256];  /* the place of each number in FilClutLevel */
+extern u32 FilClut[256];     /* the palette that Fil_clut_set fills */
 extern u32 FilClutLow[256];
 
-extern EVENT_CONFIG EventConfigTbl[]; /* GUESS: the name; the settings of the scenes, by their numbers */
+/* one colour of a palette with the four parts n; eight and 64 of them in a row */
+#define CLUT_LEVEL(n) ((n) * 0x01010101u)
+#define CLUT_LEVEL_8(n) \
+    CLUT_LEVEL(n), CLUT_LEVEL((n) + 1), CLUT_LEVEL((n) + 2), CLUT_LEVEL((n) + 3), \
+    CLUT_LEVEL((n) + 4), CLUT_LEVEL((n) + 5), CLUT_LEVEL((n) + 6), CLUT_LEVEL((n) + 7)
+#define CLUT_LEVEL_64(n) \
+    CLUT_LEVEL_8(n), CLUT_LEVEL_8((n) + 8), CLUT_LEVEL_8((n) + 16), CLUT_LEVEL_8((n) + 24), \
+    CLUT_LEVEL_8((n) + 32), CLUT_LEVEL_8((n) + 40), CLUT_LEVEL_8((n) + 48), CLUT_LEVEL_8((n) + 56)
+/* the same with every eighth place left out; row n of eight colours, eight rows */
+#define CLUT_SKIP_8(n) \
+    0, CLUT_LEVEL((n) * 7 + 1), CLUT_LEVEL((n) * 7 + 2), CLUT_LEVEL((n) * 7 + 3), \
+    CLUT_LEVEL((n) * 7 + 4), CLUT_LEVEL((n) * 7 + 5), CLUT_LEVEL((n) * 7 + 6), CLUT_LEVEL((n) * 7 + 7)
+#define CLUT_SKIP_64(n) \
+    CLUT_SKIP_8(n), CLUT_SKIP_8((n) + 1), CLUT_SKIP_8((n) + 2), CLUT_SKIP_8((n) + 3), \
+    CLUT_SKIP_8((n) + 4), CLUT_SKIP_8((n) + 5), CLUT_SKIP_8((n) + 6), CLUT_SKIP_8((n) + 7)
+
+int DISPLAY_W = 512;
+f32 DISPLAY_WF = 512.0f;
+int DISPLAY_TEX_W = 512;
+int DISPLAY_H = 448;
+f32 DISPLAY_HF = 448.0f;
+int DISPLAY_PIC_H = 448;
+int DISPLAY_TEX_H = 512;
+f32 DISPLAY_TEX_HF = 512.0f;
+f32 FILTER_HF = 256.0f;
+int DISPLAY_OUT_W = 448;
+int DISPLAY_OUT_H = 512;
+u32 FILTER_ADDR = 0x2800;
+u32 STENCIL_COCKPIT_ADDR = 0x3800;
+int FILTER_H = 256;
+int DISPLAY_TEX_TW = 9;
+int FILTER_TH = 8;
+int DISPLAY_TEX_TH = 9;
+int DISPLAY_FULL_H = 448;
+u32 FILTER_SIZE = 0x400;
+
+/* GUESS: the names. The palettes of the filters of m_Flag */
+u32 FilClutFlag4[256] __attribute__((aligned(128))) = {
+    CLUT_LEVEL_64(0), CLUT_LEVEL_64(64), CLUT_LEVEL_64(128), CLUT_LEVEL_64(192)
+};
+int FilUnused0 = 0; /* GUESS: the names of this one and of the others that nothing uses: FilUnused1, FilUnused2, FilNetStrip, FilNetPoint */
+/* the palette behind the strength by the distance */
+u32 FilClutDepth[256] __attribute__((aligned(128))) = {
+    CLUT_SKIP_64(0), CLUT_SKIP_64(8), CLUT_SKIP_64(16), CLUT_SKIP_64(24)
+};
+f32 FilUnused1 = 3.0f;
+u32 FilClutFlag1[256] __attribute__((aligned(128))) = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    CLUT_LEVEL_64(128), CLUT_LEVEL_64(192)
+};
+u32 FilClutFlag2[256] __attribute__((aligned(128))) = {
+    CLUT_SKIP_64(0), CLUT_SKIP_64(8), CLUT_SKIP_64(16), CLUT_SKIP_64(24)
+};
+int FilUnused2 = 0x40;
+/* a net of 5 x 5 points in one strip of triangles; 0x80: no triangle ends at this point */
+u8 FilNetStrip[40] = {
+    0, 5, 1, 6, 2, 7, 3, 8, 4, 9, 0x80 | 8, 14, 13, 19, 18, 24, 23, 0x80 | 18, 22, 17,
+    21, 16, 20, 15, 0x80 | 16, 10, 11, 5, 6, 0x80 | 11, 7, 12, 8, 13, 0x80 | 12, 18, 17, 0x80 | 12, 16, 11
+};
+
+f32 FilNetPoint[25]; /* GUESS: nothing uses it; for the net of FilNetStrip */
+u32 FilClutMade[256] __attribute__((aligned(128))); /* the palette that makeClut fills for the filters */
 
 void makeClut(CLUT_COLOR_SET_WORK *pSet, u32 *pClut, int mode, u32 color);
-
-void cEventConfig::setEventNo(int no) {
-    m_pConfig = &EventConfigTbl[no];
-    m_Flag = m_pConfig->m_Flag;
-}
 
 void classCFILTER_TAG::clear() {
     m_Work.field_0x000 = 0;
@@ -288,7 +340,52 @@ void classCFILTER_TAG::loadClut(int addr, u32 *pClut) {
     endGif();
 }
 
-INCLUDE_ASM(loadClutAlpha__16classCFILTER_TAGiPUii);
+/* color: the one of red, green and blue that becomes the strength */
+void classCFILTER_TAG::loadClutAlpha(int addr, u32 *pClut, int color) {
+    int num = 256;
+    for (int i = 0; num; i++, num--) {
+        FilClutCsm[i] = pClut[ClutCsmTbl[i]];
+    }
+    if (color == 0) {
+        num = 256;
+        for (int i = 0; num; i++, num--) {
+            u32 rgb = FilClutCsm[i] & 0xFFFFFF;
+            FilClutCsm[i] = rgb | (rgb & 0xFF) << 24;
+        }
+    }
+    if (color == 1) {
+        num = 256;
+        for (int i = 0; num; i++, num--) {
+            u32 rgb = FilClutCsm[i] & 0xFFFFFF;
+            FilClutCsm[i] = rgb | (rgb & 0xFF00) << 16;
+        }
+    }
+    if (color == 2) {
+        num = 256;
+        for (int i = 0; num; i++, num--) {
+            u32 rgb = FilClutCsm[i] & 0xFFFFFF;
+            FilClutCsm[i] = rgb | (rgb & 0xFF0000) << 8;
+        }
+    }
+    beginGif(0, SCE_GIF_PACKED_AD);
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    addReg(SCE_GS_BITBLTBUF, SCE_GS_SET_BITBLTBUF(0, 0, 0, (u32)addr, 1, 0));
+    addReg(SCE_GS_TRXPOS, 0);
+    addReg(SCE_GS_TRXREG, SCE_GS_SET_TRXREG(16, 16));
+    addReg(SCE_GS_TRXDIR, 0);
+    endGif();
+    m_pPacket[0] = SCE_GIF_SET_TAG(64, 0, 0, 0, SCE_GIF_IMAGE, 0);
+    m_pPacket[1] = 0;
+    m_pPacket += 2;
+    num = 128;
+    for (int j = 0; num; j++, num--) {
+        *m_pPacket = ((u64 *)FilClutCsm)[j];
+        m_pPacket++;
+    }
+    beginGif(0, SCE_GIF_PACKED_AD);
+    addReg(SCE_GS_TEXFLUSH, 0xFF);
+    endGif();
+}
 
 void classCFILTER_TAG::drawDepthAlpha() {
     cSys *pSys = &Sys;
@@ -1406,6 +1503,13 @@ ROOM_FILTER_DATA *classCFILTER_TAG::setRoomFilter(int no) {
     return pData;
 }
 
+/* Shows the number of a size of a texture on the screen. GUESS: the game removed this function; known are only its text and the size of its frame */
+void dispMip(int x, int y, int mip) {
+    char text[0xA0]; /* not used */
+
+    DebugPrintf(x, y, 0, "MIP %d", mip);
+}
+
 /* sorts the points of a palette by their place */
 static void sortPoint(s16 *pPos, u32 *pColor, int left, int right) {
     int i = left;
@@ -1439,7 +1543,94 @@ static void sortPoint(s16 *pPos, u32 *pColor, int left, int right) {
     }
 }
 
-INCLUDE_ASM(makeClut__FP19CLUT_COLOR_SET_WORKPUiiUi);
+/* Fills the 256 colours of pClut with the runs between the points of pSet. mode: every 8th place gets color, and with 1 the places follow the angle of the camera */
+void makeClut(CLUT_COLOR_SET_WORK *pSet, u32 *pClut, int mode, u32 color) {
+    int colorNum = pSet->m_ColorNum;
+    int alphaNum = pSet->m_AlphaNum;
+    int i = 0;
+    CLUT_COLOR_SET_WORK set = *pSet;
+    f32 power = 1.0f;
+
+    if (mode == 1) {
+        f32 fov = CamWork()->m_Fov;
+        power = 31.0f / (2.0f * fov) * 2.0f;
+    }
+    for (int j = 255; j >= 0; j--) {
+        pClut[j] = 0x80FFFFFF;
+    }
+    if (colorNum) {
+        sortPoint((s16 *)set.m_ColorPos, &set.m_Color[0].rgba, 0, colorNum - 1);
+        colorNum--;
+        do {
+            u32 num = (u32)(powf(set.m_ColorPos[i + 1] / 255.0f, power) * 255.0f) - (u32)(powf(set.m_ColorPos[i] / 255.0f, power) * 255.0f) + 1;
+            u32 j = 0;
+            u32 pos = (u32)(powf(set.m_ColorPos[i] / 255.0f, power) * 255.0f);
+            u32 from = set.m_Color[i].rgba;
+            u32 to = set.m_Color[i + 1].rgba;
+            if (mode) {
+                num -= num >> 3;
+            }
+            f32 numFloat = num;
+            int r = (to & 0xFF) - (from & 0xFF);
+            int g = ((to & 0xFF00) >> 8) - ((from & 0xFF00) >> 8);
+            int b = ((to & 0xFF0000) >> 16) - ((from & 0xFF0000) >> 16);
+            f32 stepR = r / numFloat;
+            f32 stepG = g / numFloat;
+            f32 stepB = b / numFloat;
+            do {
+                if (mode && !(pos & 7)) {
+                    pClut[pos] = color;
+                    pos++;
+                }
+                r = (int)((f32)(from & 0xFF) + stepR * (f32)j);
+                g = (int)((f32)((from & 0xFF00) >> 8) + stepG * (f32)j);
+                b = (int)((f32)((from & 0xFF0000) >> 16) + stepB * (f32)j);
+                g <<= 8;
+                b <<= 16;
+                r &= 0xFF;
+                g &= 0xFF00;
+                b &= 0xFF0000;
+                pClut[pos] = r | g | b | 0x80000000;
+                j++;
+                pos++;
+                num--;
+            } while (num);
+            i++;
+            colorNum--;
+        } while (colorNum);
+    }
+    i = 0;
+    if (alphaNum) {
+        sortPoint((s16 *)set.m_AlphaPos, &set.m_Alpha[0].rgba, 0, alphaNum - 1);
+        alphaNum--;
+        do {
+            u32 pos = set.m_AlphaPos[i];
+            u32 num = set.m_AlphaPos[i + 1] - pos + 1;
+            u32 j = 0;
+            u32 from = set.m_Alpha[i].rgba;
+            u32 to = set.m_Alpha[i + 1].rgba;
+            if (mode) {
+                num -= num >> 3;
+            }
+            f32 numFloat = num;
+            int a = ((to & 0xFF000000) >> 24) - ((from & 0xFF000000) >> 24);
+            f32 step = a / numFloat;
+            do {
+                if (mode && !(pos & 7)) {
+                    pClut[pos] = color;
+                    pos++;
+                }
+                a = (int)((f32)((from & 0xFF000000) >> 24) + step * (f32)j);
+                pClut[pos] = (pClut[pos] & 0xFFFFFF) | a << 24;
+                j++;
+                pos++;
+                num--;
+            } while (num);
+            i++;
+            alphaNum--;
+        } while (alphaNum);
+    }
+}
 
 void Fil_clut_set(u32 type) {
     switch (type) {
@@ -1659,4 +1850,4 @@ void classCFILTER_TAG::drawDepthBlur2() {
 int DISPLAY_TOP = 0x800 - DISPLAY_H / 2;
 f32 DISPLAY_TOPF = 2048.0f - DISPLAY_HF * 0.5f;
 f32 DISPLAY_SCALE_Y = DISPLAY_H / 480.0f;
-classCFILTER_TAG cFilter_tag;
+classCFILTER_TAG cFilter_tag __attribute__((aligned(128)));
