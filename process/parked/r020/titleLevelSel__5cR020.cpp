@@ -1,5 +1,7 @@
-/* without -mvu0-use-vf0-vf15 this text matches, with it 96.5%. It was fitted to the shorter loops that the compiler takes without the option
-   (tools/loops.py: the threshold is 79 now, it was 64), so an odd form in it may be wrong. Earlier texts: git log -p of the source file. */
+/* 98.27% with -mvu0-use-vf0-vf15, 578 of 578, only 10 registers: in the loop of `m_LevelOld != m_Level` the running pointer (this + 0x58) gets $s2 and the copy of &m_Id $s1, in the game the other way round.
+   The 0.72f has to stay in that loop: with a life of 1 it needs 80 instructions or more in front of the second pass (tools/loops.py); all indices as [0][i * LINE_NUM + n], m_ScaleX written directly and setIdAlpha() give that.
+   Excluded: 128 mixtures of [i][n] and [0][i * LINE_NUM + n] in this loop, 81 of setIdAlpha / getIDWork()->setAlpha / getWork() and setIdScale / m_ScaleX.
+   Next: tools/lreg.py for the two priorities; one use less of m_Id or one more of the pointer (setDispId of this loop through another form). */
 void cR020::titleLevelSel() {
     int i;
 
@@ -74,11 +76,11 @@ void cR020::titleLevelSel() {
                 setDispId(m_LevelId[0][i * LINE_NUM + LINE_LIGHT], false);
                 setDispId(m_LevelId[0][i * LINE_NUM + LINE_MOVE], true);
                 if (i == m_LevelOld) {
-                    m_Id.getIDWork(m_LevelId[i][LINE_MOVE])->setAlpha(80);
-                    setIdScale(m_LevelId[i][LINE_MOVE], 1.0f);
+                    setIdAlpha(m_LevelId[0][i * LINE_NUM + LINE_MOVE], 80);
+                    m_Id.getIDWork(m_LevelId[0][i * LINE_NUM + LINE_MOVE])->m_ScaleX = 1.0f;
                 } else {
-                    m_Id.getIDWork(m_LevelId[i][LINE_MOVE])->setAlpha(48);
-                    m_Id.getIDWork(m_LevelId[i][LINE_MOVE])->m_ScaleX = 0.72f;
+                    setIdAlpha(m_LevelId[0][i * LINE_NUM + LINE_MOVE], 48);
+                    m_Id.getIDWork(m_LevelId[0][i * LINE_NUM + LINE_MOVE])->m_ScaleX = 0.72f;
                 }
             }
             if (m_Id.getIDWork(m_LevelId[m_Level][LINE_NORMAL])->m_X < m_Id.getIDWork(m_LevelId[m_LevelOld][LINE_NORMAL])->m_X) {
@@ -141,3 +143,5 @@ void cR020::titleLevelSel() {
         setDispId(40, false);
     }
 }
+
+
