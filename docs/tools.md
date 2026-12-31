@@ -18,20 +18,20 @@ build of its own, and all share one store of finished results.
 | `heavy.py` | shares out 6 GB of memory between the tools that need much of it, over all working copies, so that together they do not take more; without arguments it shows who has some now (`test_heavy.py` tests it) |
 | `split.py`, `modsplit.py` | main executable and modules -> assembly |
 | `cc.py` | the one place that runs the compiler; with `late_loads.py` (a changed copy, see `docs/compiler.md`) and `ps2as.py` (its assembler) |
-| `deadstrip.py` | a compiled file before it is linked: is it the game's; and the game's code in the place of functions that are not written yet (`INCLUDE_ASM`). What the linker removed from the main executable is not handled yet |
+| `deadstrip.py` | a compiled file before it is linked: is it the game's; and the game's code in the place of functions that are not written yet (`INCLUDE_ASM`). It also takes out what the linker removed from the main executable, and `--notes` names what it left differently |
 | `modbuild.py`, `mkrel.py` | the modules: link, and write the `.rel` file |
 | `check_files.py`, `progress.py`, `check_rules.py` | hashes of the 82 files; every function against the original; rules for the source |
 | `joinlines.py` | joins two versions of a file line by line where git calls it a conflict: changes in neighbouring lines, new rows of a table |
 | `progress_svg.py` | the progress display in `README.md` |
 | `link.py` | links the main program; when that fails it names every function and variable that nobody defines, the file that uses it, and the line for `config/symbols/` or the name the address has already (`test_link.py` tests it). `try.py` says the same before the build |
-| `selftest.py` | tests of the tools themselves, in groups that run side by side (about 40 s); it runs `test_*.py` too. What changes `tools/` lands only with it |
+| `selftest.py` | tests of the tools themselves, in groups that run side by side (about 40 s); it runs `test_*.py` too |
 
 ## Look something up
 
 | tool | what it shows |
 | --- | --- |
 | `card.py FUNC` | everything about one function: declaration, callers, callees, data, similar functions, assembly. Start here |
-| `funcasm.py FUNC` | its assembly with names, or a first C draft by m2c |
+| `funcasm.py FUNC` | its assembly with names, or a first C draft by m2c (`switches.py` shows it the `switch`es) |
 | `refs.py X` | who calls, reads or points to something |
 | `classes.py NAME` | a class: size, bases, virtual functions, members, who uses them (`classflow.py` does the reading) |
 | `typeinfo.py CLASS` | the virtual table of a class of the main executable, read from the type information; which class a function without a symbol belongs to, and why |

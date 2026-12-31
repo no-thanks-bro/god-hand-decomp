@@ -42,6 +42,7 @@ main,0x1fb2d8,deleteSaveItem__9cCoreSaveUs,ours
 main,0x1fb330,createSaveItem__9cCoreSave,ours
 main,0x1fb980,initCombo__9cCoreSave,ours
 main,0x1fbd00,setComboST__9cCoreSaveUc,ours
+main,0x1fbda0,setField0x88__9cCoreSaves,ours
 main,0x1fbf18,addContinueNum__9cCoreSave,ours
 main,0x1fbf78,setContinueNum__9cCoreSaveUs,ours
 main,0x1fc020,getNextStage__9cCoreSave,ours

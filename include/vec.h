@@ -7,6 +7,7 @@
 #include "vu0.h"
 
 #define PI 3.1415927f
+#define RAD(deg) ((deg) * (PI / 180.0f)) /* an angle in degrees */
 
 class cMatrix;
 

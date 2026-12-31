@@ -30,4 +30,4 @@ main,0x289328,isSeePlayer__5cEma2,ours
 main,0x289418,isFire__5cEma2,ours
 main,0x2894b8,ckCatchPlayer__5cEma2,ours
 main,0x289610,GetPlMotion__5cEma2iff,ours
-main,0x2896b0,func_002896B0__5cEma2,ours
+main,0x2896b0,hitByWeapon__5cEma2,ours

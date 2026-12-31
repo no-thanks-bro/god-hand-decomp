@@ -9,3 +9,6 @@
 - Done 31 December 2026: all others, only the two files above are left. What helped: a removed function with an even number of instructions leaves nothing, so change its form by one natural line (`if (!model) return 0;`);
   a getter `return m_Flag & flag;` leaves a word, `bool` with `!= 0` none; a removed function of a file with "bad_alloc" in front of the allocator: a `vector` of the library gives the game's order of the static members (`file_31d6e8`).
   `espBase` in the game has more small inline functions behind `setRotSpeed` (`deadstrip.py -v`): two getters with two results, three more setters of `m_Flag`, seven `bool` getters.
+- Looked at again 31 December 2026, `ColiseumBattle` and `Quaternion_2`: both call `cVec::normalize` from functions that stay, so its copy and that of `magnitude` were in the original object; ours stand last and `magnitude` ends the section.
+  Excluded: the borders of the files (no word `27bd0010` in the next file either, up to its end), the place of the end of the section (4 modulo 16: `obb` and `cCockTutorial` have the same and keep the word), an odd last function in front.
+  The word itself is harmless: `deadstrip.py` puts what the game has.

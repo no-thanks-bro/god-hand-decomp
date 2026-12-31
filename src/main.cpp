@@ -156,28 +156,25 @@ void drawScaledPicture();
 void initMoji();
 void gameTask();
 
-extern "C" {
-void func_0030AC38();
-void func_00306D10();
-void func_0030E538();
-void func_0030E540();
-void func_0030E548();
-void func_0030E550();
-void func_0030E558();
-}
+void swapDisplayEnd(); /* GUESS: the name; it does nothing */
+/* GUESS: the names of the five; they do nothing */
+void bootStep1();
+void bootStep2();
+void bootStep3();
+void bootStep4();
+void bootStep5();
 void execFilter();
 void checkEsp19Light();
 bool isEsp19Used();
-void func_0031C348();
 
 int main() {
     cSys *pSys;
 
-    func_0030E538();
-    func_0030E540();
-    func_0030E548();
-    func_0030E550();
-    func_0030E558();
+    bootStep1();
+    bootStep2();
+    bootStep3();
+    bootStep4();
+    bootStep5();
     systemInit();
     *GS_CSR |= 8;
     *T1_MODE = 0x8B;
@@ -239,11 +236,11 @@ restart:
         VSyncCount = 0;
         TimerCount = 0;
         swapDisplay();
-        func_0030AC38();
+        swapDisplayEnd();
         OtManager.send();
         pSys->m_FrameNo++;
         Gp_reset();
-        func_00306D10();
+        resetEspPacket();
         OtManager.reset();
         checkSoftReset();
         if (bitCk(&Sys.m_Flag584, cSys::FLAG584_SOFT_RESET) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_LOADING)) {
@@ -426,13 +423,13 @@ void gameInit() {
     Sys.m_SpeedRate = 1.0f;
     cFilter_tag.clear();
     OtManager.reset();
-    func_00306D10();
+    resetEspPacket();
     initDispTex();
     Fade.init();
     SubScr->init();
     CoreSave.systemInit();
     g_RoomSave.systemInit();
-    func_0031C348();
+    initStageData();
     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
         g_E3.init();
     }
@@ -976,17 +973,17 @@ void drawScaledPicture() {
     OtManager.add((eOtType)9, 1, pPacket);
 }
 
-extern "C" void func_0030E538() {
+void bootStep1() {
 }
 
-extern "C" void func_0030E540() {
+void bootStep2() {
 }
 
-extern "C" void func_0030E548() {
+void bootStep3() {
 }
 
-extern "C" void func_0030E550() {
+void bootStep4() {
 }
 
-extern "C" void func_0030E558() {
+void bootStep5() {
 }

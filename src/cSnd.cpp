@@ -61,12 +61,11 @@ static cBgm SndBgm[cSnd::BGM_MAX];
 
 extern "C" {
 int sceSdRemoteInit();
-void func_00325DD8();
-void func_0032D250();
+void ADXM_ExecMain();
+void AIXP_Finish();
 void ADXT_Finish();
 void ADXM_ShutdownThrd();
-void func_002CB200(cSnd *pSnd);
-void func_00325DC0(int a);
+void ADXM_ExecVint(int a);
 }
 
 /* the blocks of cSnd for the enemies */
@@ -129,15 +128,15 @@ struct ADX_THRD_PRM {
 
 extern "C" {
 void ADXPS2_SetOutputDebugLevel(int level);
-void func_003292D8(ADX_HOST_PRM *pPrm);
+void ADXPS2_SetupHostFs(ADX_HOST_PRM *pPrm);
 void ADXPS2_SetupDvdFs(ADX_DVD_PRM *pPrm);
 void ADXPS2_LoadFcacheDvd(ADX_FCACHE_PRM *pPrm);
 void ADXM_SetupThrd(ADX_THRD_PRM *pPrm);
-void func_00326148(int a, int b);
+void ADXPS2_SetupVoice(int a, int b);
 void ADXT_Init();
-void func_0032D1A0();
+void AIXP_Init();
 void func_00329260(int a);
-void func_0032BAF0(const char *key);
+void ADXT_SetKeyString(const char *key);
 void func_00329278(int a);
 }
 
@@ -238,7 +237,7 @@ void cSnd::End() {
     SpuHeapRoom.Release();
     SpuHeapHigh.Release();
     SpuHeap.Release();
-    func_0032D250();
+    AIXP_Finish();
     ADXT_Finish();
     ADXM_ShutdownThrd();
 }
@@ -287,7 +286,7 @@ void cSnd::SetEfx(int no) {
 void cSnd::MoveDriver() {
     MoveVol();
     BgmControl();
-    func_00325DD8();
+    ADXM_ExecMain();
     MoveSe();
     SdeSystemMain();
     SdeSystemSend();
@@ -305,7 +304,7 @@ void cSnd::Move() {
     MoveListener();
     MoveBgmHit();
     MoveSescr();
-    func_002CB200(this);
+    endMove();
 }
 
 void cSnd::MoveData() {
@@ -335,7 +334,7 @@ void cSnd::MoveSe() {
 }
 
 void cSnd::execIntr() {
-    func_00325DC0(0);
+    ADXM_ExecVint(0);
 }
 
 void cSnd::SeFadeOutScene() {
@@ -604,7 +603,7 @@ int cSnd::IsSescrStop() {
     return bitCk(Sys.m_Flag58c, 24);
 }
 
-void func_002CB200(cSnd *) {
+void cSnd::endMove() { /* does nothing */
 }
 
 void cSnd::EmDataRelease() {

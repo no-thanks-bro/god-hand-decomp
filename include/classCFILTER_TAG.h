@@ -126,7 +126,7 @@ public:
     void clear();
     void initialize();
     void roomInit();
-    void func_00299860(); /* does nothing */
+    void onRoomInit(); /* does nothing. GUESS: the name */
 
     /* the packet of a frame: registers of the GS behind a tag that beginGif starts and endGif completes */
     void addReg(int no, u64 data);

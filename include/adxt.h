@@ -39,7 +39,7 @@ void ADXT_StartMemIdx(ADXT adxt, void *acx, int no);
 int ADXT_GetErrCode(ADXT adxt);
 void ADXT_ClearErrCode(ADXT adxt);
 void ADXT_Pause(ADXT adxt, int sw);
-void func_0032ABE8(ADXT adxt, float time, int nch, int sfreq); /* seconds left in the buffer when it reads again */
+void ADXT_SetReloadTime(ADXT adxt, float time, int nch, int sfreq); /* seconds left in the buffer when it reads again */
 float ADXT_GetIbufRemainTime(ADXT adxt);
 int ADXT_GetStatRead(ADXT adxt);
 int ADXT_GetNumSctIbuf(ADXT adxt);

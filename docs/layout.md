@@ -1,7 +1,7 @@
 # What is where
 
 The game's code is in 82 files: the main executable `SLUS_215.03` (`main` in the tables and tools) and 81 modules, which the game loads when it needs them:
-`Event`, `McPort` and 79 rooms, `r000` to `r806`. The original consists of source files ("units" in the tables). The source here is to be divided in the same way.
+`Event`, `McPort` and 79 rooms, `r000` to `r806`. The original consists of source files ("units" in the tables). The source here is divided in the same way.
 The borders of the files inside of the main executable are read from its code and literals; `config/units.csv` says for each one how it is known, and which are guesses.
 
 ## The main executable
@@ -48,6 +48,7 @@ The libraries of Sony and CRI and the runtime library of the compiler are not pa
   of which only a text is left.
 - `INCLUDE_ASM(name);`: a function that is not written yet; the build puts the game's own code there.
 - `INCLUDE_INLINE(name, size);`: the same in main for an inline function that the compiler wrote out behind the ordinary ones; its place and size are those of the game.
+- `INCLUDE_DATA`: stands once in a file whose functions are all written, but whose variables, tables or literals are not yet all the game's.
 
 `python3 tools/check_rules.py --list` shows every `FAKE` and `GUESS`.
 

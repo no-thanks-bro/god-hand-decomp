@@ -1561,7 +1561,7 @@ int cEma2::ckKiss() {
     return !isFlagClear(m_EmaFlag, EMA_KISS);
 }
 
-void cEma2::func_002896B0() {
+void cEma2::hitByWeapon() {
     if (m_Rno0 == R0_MOVE) {
         if (m_Rno1 == MOVE_08) {
             m_Rno2 = 2;

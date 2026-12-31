@@ -1227,7 +1227,7 @@ void MessScript::end() {
         } else {
             getMessage()->clearField0xbf0();
         }
-        func_002B45E8();
+        onPageEnd();
         m_Flag &= ~FLAG_USED;
         m_State = STATE_END;
         m_Step = 0;

@@ -649,9 +649,9 @@ int ADX_WORK::getStat() {
 void ADX_WORK::setReloadTime(float time) {
     if (m_Handle) {
         if (time == 0.0f) {
-            func_0032ABE8(m_Handle, 2.0f, m_ChNum, m_SmpRate);
+            ADXT_SetReloadTime(m_Handle, 2.0f, m_ChNum, m_SmpRate);
         } else {
-            func_0032ABE8(m_Handle, time, m_ChNum, m_SmpRate);
+            ADXT_SetReloadTime(m_Handle, time, m_ChNum, m_SmpRate);
         }
     }
 }

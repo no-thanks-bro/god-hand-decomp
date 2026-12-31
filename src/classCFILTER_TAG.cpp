@@ -260,7 +260,7 @@ void classCFILTER_TAG::roomInit() {
     saveFilter(&m_File.m_DefaultFilter, &m_Work);
 }
 
-void classCFILTER_TAG::func_00299860() {
+void classCFILTER_TAG::onRoomInit() {
 }
 
 void classCFILTER_TAG::addReg(int no, u64 data) {

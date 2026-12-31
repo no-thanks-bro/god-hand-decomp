@@ -19,7 +19,6 @@
 #include "Sys.h"
 #include "worldLight.h"
 
-#define DEG_TO_RAD(deg) ((deg) * 0.017453292f)
 
 CustomIDWork::CustomIDWork() {
     field_0x00 = 0;
@@ -79,10 +78,10 @@ void CustomIDWork::Main() {
                 m_OffsetCount -= SIN_END;
             }
             if (bitTest(m_OffsetFlag, OFFSET_X_SIN)) {
-                m_pWork->m_OffsetX = capVu0Sin(DEG_TO_RAD(m_OffsetCount)) * m_OffsetSwingX;
+                m_pWork->m_OffsetX = capVu0Sin(RAD(m_OffsetCount)) * m_OffsetSwingX;
             }
             if (bitTest(m_OffsetFlag, OFFSET_Y_SIN)) {
-                m_pWork->m_OffsetY = capVu0Sin(DEG_TO_RAD(m_OffsetCount)) * m_OffsetSwingY;
+                m_pWork->m_OffsetY = capVu0Sin(RAD(m_OffsetCount)) * m_OffsetSwingY;
             }
         }
     }
@@ -102,10 +101,10 @@ void CustomIDWork::Main() {
             if (m_ColorCount >= SIN_END) {
                 m_ColorCount -= SIN_END;
             }
-            m_pWork->m_Color.c.r = (u8)(capVu0Sin(DEG_TO_RAD(m_ColorCount)) * (m_ColorTo.r - m_ColorFrom.r) + m_ColorFrom.r);
-            m_pWork->m_Color.c.g = (u8)(capVu0Sin(DEG_TO_RAD(m_ColorCount)) * (m_ColorTo.g - m_ColorFrom.g) + m_ColorFrom.g);
-            m_pWork->m_Color.c.b = (u8)(capVu0Sin(DEG_TO_RAD(m_ColorCount)) * (m_ColorTo.b - m_ColorFrom.b) + m_ColorFrom.b);
-            m_pWork->m_Color.c.a = (u8)(capVu0Sin(DEG_TO_RAD(m_ColorCount)) * (m_ColorTo.a - m_ColorFrom.a) + m_ColorFrom.a);
+            m_pWork->m_Color.c.r = (u8)(capVu0Sin(RAD(m_ColorCount)) * (m_ColorTo.r - m_ColorFrom.r) + m_ColorFrom.r);
+            m_pWork->m_Color.c.g = (u8)(capVu0Sin(RAD(m_ColorCount)) * (m_ColorTo.g - m_ColorFrom.g) + m_ColorFrom.g);
+            m_pWork->m_Color.c.b = (u8)(capVu0Sin(RAD(m_ColorCount)) * (m_ColorTo.b - m_ColorFrom.b) + m_ColorFrom.b);
+            m_pWork->m_Color.c.a = (u8)(capVu0Sin(RAD(m_ColorCount)) * (m_ColorTo.a - m_ColorFrom.a) + m_ColorFrom.a);
         }
     }
     if (bitTest(m_ScaleFlag, ANIM_ON)) {
@@ -122,8 +121,8 @@ void CustomIDWork::Main() {
             if (m_ScaleCount >= SIN_END) {
                 m_ScaleCount -= SIN_END;
             }
-            m_pWork->m_ScaleX = capVu0Sin(DEG_TO_RAD(m_ScaleCount)) * (m_ScaleToX - m_ScaleFromX) + m_ScaleFromX;
-            m_pWork->m_ScaleY = capVu0Sin(DEG_TO_RAD(m_ScaleCount)) * (m_ScaleToY - m_ScaleFromY) + m_ScaleFromY;
+            m_pWork->m_ScaleX = capVu0Sin(RAD(m_ScaleCount)) * (m_ScaleToX - m_ScaleFromX) + m_ScaleFromX;
+            m_pWork->m_ScaleY = capVu0Sin(RAD(m_ScaleCount)) * (m_ScaleToY - m_ScaleFromY) + m_ScaleFromY;
         }
     }
 }
@@ -693,7 +692,7 @@ void cWorldLight::Move() {
                 pAnim->m_Dark = pLight->m_AnimDark / 100.0f;
                 break;
             }
-            pAnim->m_Turn += (int)((DEG_TO_RAD(pAnim->m_Ang) - PI + PI) / (2.0f * PI) * 256.0f);
+            pAnim->m_Turn += (int)((RAD(pAnim->m_Ang) - PI + PI) / (2.0f * PI) * 256.0f);
         }
     }
 }

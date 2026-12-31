@@ -1,7 +1,7 @@
 image,addr,name,from
 main,0x299348,clear__16classCFILTER_TAG,ours
 main,0x2993a0,roomInit__16classCFILTER_TAG,ours
-main,0x299860,func_00299860__16classCFILTER_TAG,ours
+main,0x299860,onRoomInit__16classCFILTER_TAG,ours
 main,0x299868,addReg__16classCFILTER_TAGiUl,ours
 main,0x2998a0,addSt__16classCFILTER_TAGiff,ours
 main,0x2998d8,beginGif__16classCFILTER_TAGUcUl,ours

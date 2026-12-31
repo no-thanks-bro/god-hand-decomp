@@ -6,7 +6,6 @@
 #include "espSys.h"
 #include "math.h"
 
-#define RAD(deg) ((deg) * (PI / 180.0f))
 
 /* the angles of the joints before it was used */
 static const cVec InitAng[] = {

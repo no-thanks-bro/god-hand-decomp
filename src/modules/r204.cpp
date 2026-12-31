@@ -82,7 +82,7 @@ static void startAllEm();
 static int getFirstEmNum();
 static int getDeadEmNum();
 static int getBoxDeadNum();
-extern "C" void func_00001BD8(void);
+static void startPart(); /* GUESS: the name; it does nothing */
 
 void R204Init() {
     Room() = new cR204;
@@ -138,7 +138,7 @@ static void taskPartBomb(void *arg) {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOOR)) {
         g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskDoor, 0, AREA_TRG_NONE);
     }
-    func_00001BD8();
+    startPart();
     char name[10];
     memset(name, 0, sizeof(name));
     for (int i = 15; i < 29; i++) {
@@ -196,7 +196,7 @@ static void taskPartBox(void *arg) {
     g_SceAt.SetDisable(AT_TO_BOX_BACK2);
     g_SceAt.SetEnable(AT_TO_BOMB);
     g_SceAt.SetEnable(AT_TO_BOMB_BACK);
-    func_00001BD8();
+    startPart();
     char name[10];
     memset(name, 0, sizeof(name));
     for (int i = 15; i < 29; i++) {
@@ -534,5 +534,5 @@ static int getBoxDeadNum() {
     return num;
 }
 
-void func_00001BD8() {
+static void startPart() {
 }

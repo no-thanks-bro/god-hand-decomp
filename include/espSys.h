@@ -443,6 +443,7 @@ void KillEffect(const cObj *, int, eEspEraseMode);
 void KillEffectOfType(eEffDataType type, int mode); /* mode: eEspEraseMode */
 void KillEffectOfFlag(int flag, int mode); /* of tagEFF_PARAM::m_Flag */
 void KillScenarioEffect();
+void resetEspPacket(); /* GUESS: the name */
 void VanishEffect(cObj *pOwner, int ownerId, int mode, u8 frame);
 void VanishEffect(eEffDataType, eEffId, eEspEraseMode, u8, bool);
 int SetEffect(eEffDataType, eEffId, cObj *, tagEFF_PARAM *, int, cObj *);

@@ -1516,6 +1516,7 @@ main,0x30a700,sceVu0RotMatrixX,ours
 main,0x30a978,sceVu0NormalLightMatrix,ours
 main,0x30ab48,sceVu0RotTransPers,ours
 main,0x30aba0,sceVu0ScaleVectorXYZ,ours
+main,0x30abd8,resetVif0,ours
 main,0x30f550,__builtin_new,module
 main,0x30f578,__builtin_vec_new,module
 main,0x30f5a0,__builtin_delete,module
@@ -1714,6 +1715,8 @@ main,0x325100,adxm_mwidle_proc,library
 main,0x325638,ADXM_SetupThrd,library
 main,0x325818,ADXM_ShutdownThrd,library
 main,0x325c98,ADXPS2_ExecVint,library
+main,0x325dc0,ADXM_ExecVint,ours
+main,0x325dd8,ADXM_ExecMain,ours
 main,0x325df0,ADXPS2_ResumeIdleThrd,library
 main,0x325e78,ADXPS2_WakeupMainThrd,library
 main,0x325ef8,ADXPS2_SleepMainThrd,library
@@ -1721,6 +1724,7 @@ main,0x325f20,ADXM_WaitVsync,library
 main,0x326020,ADXPS2_SetOutputDebugLevel,library
 main,0x326050,ADXPS2_PrintfWarn,library
 main,0x3260c8,ADXPS2_PrintfErr,library
+main,0x326148,ADXPS2_SetupVoice,ours
 main,0x326160,ADXPS2_GetNumDataSjtmp,library
 main,0x3261a8,ADXPS2_GetNumDataSjiop,library
 main,0x3262d8,ADXRNA_Destroy,library
@@ -1753,6 +1757,7 @@ main,0x328e78,ADXSTM_SetSj,library
 main,0x328fa0,ADXSTM_OpenCvfs,library
 main,0x3290b8,ADXPS2_SetupDvdFs,library
 main,0x3291b8,ADXPS2_LoadFcacheDvd,library
+main,0x3292d8,ADXPS2_SetupHostFs,ours
 main,0x329438,ADXT_Create,library
 main,0x3297a8,ADXT_Create3D,library
 main,0x3297f0,adxt_Create3D,ours
@@ -1778,7 +1783,8 @@ main,0x32aaa0,ADXT_GetOutVol,library
 main,0x32aad8,adxt_GetOutVol,library
 main,0x32ab70,ADXT_SetSvrFreq,library
 main,0x32abb0,adxt_SetSvrFreq,library
-main,0x32ac48,ADXT_SetReloadTime,library
+main,0x32abe8,ADXT_SetReloadTime,ours
+main,0x32ac48,adxt_SetReloadTime,library
 main,0x32ad10,ADXT_GetNumSctIbuf,library
 main,0x32ad48,adxt_GetNumSctIbuf,library
 main,0x32ada8,ADXT_GetNumSmplObuf,library
@@ -1799,6 +1805,7 @@ main,0x32b6e0,ADXT_GetDecNumSmpl,ours
 main,0x32b758,ADXT_IsHeader,library
 main,0x32b7f0,ADXT_IsEndcode,library
 main,0x32b888,ADXT_InsertSilence,library
+main,0x32baf0,ADXT_SetKeyString,ours
 main,0x32bb48,ADXT_StartAfs,library
 main,0x32bb98,adxt_StartAfs,library
 main,0x32bc98,ADXT_StartFnameRange,library
@@ -1816,10 +1823,13 @@ main,0x32cfc8,ADXT_ExecHndl,library
 main,0x32cff8,adxt_ExecHndl,library
 main,0x32d0c0,ADXT_GetStatRead,library
 main,0x32d0f8,adxt_GetStatRead,ours
+main,0x32d1a0,AIXP_Init,ours
+main,0x32d250,AIXP_Finish,ours
 main,0x32d340,AIXP_Create,library
 main,0x32d3a8,aixp_Create,ours
 main,0x32d6f0,AIXP_Destroy,ours
-main,0x32da08,AIXP_StartFname,library
+main,0x32d9b8,AIXP_StartFname,ours
+main,0x32da08,aixp_StartFname,ours
 main,0x32da28,AIXP_StartAfs,ours
 main,0x32db70,AIXP_Stop,ours
 main,0x32dc58,AIXP_GetStat,ours
@@ -2100,6 +2110,7 @@ main,0x345598,MWSFD_GetUsePicUsr,library
 main,0x3455b8,MWSFD_GetPauseBdr,library
 main,0x345610,mwPlyFinishSfdFx,ours
 main,0x345750,MWSFLIB_SetErrCode,library
+main,0x345b88,mwPlyIsPause,ours
 main,0x345ec8,mwPlyStop,ours
 main,0x345f48,mwPlyPause,ours
 main,0x346078,mwPlyStartAfs,ours
@@ -2111,6 +2122,7 @@ main,0x346848,mwPlyGetStat,ours
 main,0x346a48,mwPlySetOutVol,ours
 main,0x346b78,mwPlySetTimerCh,library
 main,0x346bb8,MWSFSFX_Init,library
+main,0x3471f0,mwPlyFxSetOutBufPitchHeight,ours
 main,0x3472e8,MWSFTAG_IsUseAinfSj,library
 main,0x347700,mwPlyFxSetLumiPrm,library
 main,0x3477a8,mwPlyEntryFname,library

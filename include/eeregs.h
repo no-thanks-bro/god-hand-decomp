@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+#define SPR 0x70000000 /* the scratchpad */
+
 #define D1_CHCR ((volatile unsigned int *)0x10009000)
 #define D1_MADR ((volatile unsigned int *)0x10009010)
 #define D1_QWC  ((volatile unsigned int *)0x10009020)

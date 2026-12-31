@@ -12,8 +12,6 @@
 #include "scroll_set.h"
 #include "setScrollFlagScrollLayer.h"
 
-#define PI 3.1415927f
-#define DEG_TO_RAD(deg) ((deg) * 0.017453292f)
 
 /* GUESS: the names; the pieces that were moved in this frame */
 extern int g_ScrollMoveNum;
@@ -63,7 +61,7 @@ int objScroll::Initialize() {
     m_FadeWidth = m_FadeFar * 15 / 100;
     m_TransFlag |= TRANS_FADE_NEAR;
     m_FadeNear = F16toF32(m_pInfo->m_FadeNear);
-    setRotSpeed(cVec(DEG_TO_RAD(m_pInfo->m_RotSpeed[0]), DEG_TO_RAD(m_pInfo->m_RotSpeed[1]), DEG_TO_RAD(m_pInfo->m_RotSpeed[2])));
+    setRotSpeed(cVec(RAD(m_pInfo->m_RotSpeed[0]), RAD(m_pInfo->m_RotSpeed[1]), RAD(m_pInfo->m_RotSpeed[2])));
     m_BaseColor = (const f32 *)V1111;
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_NO_DISP)) {
         getMeshPtr(0)->m_Flag |= MESH::NO_DISP;
@@ -288,7 +286,7 @@ inline void stepScroll(f32 &pos, f32 step, f32 speed) {
 }
 
 /* GUESS: the name; to and fro, time in degrees */
-inline f32 swingScroll(u32 time, f32 step) { return capVu0Cos(Adjust_theta(DEG_TO_RAD((f32)time) * step)) * 0.5f; }
+inline f32 swingScroll(u32 time, f32 step) { return capVu0Cos(Adjust_theta(RAD((f32)time) * step)) * 0.5f; }
 
 void objScroll::scrollTexture() {
     if (isNotZero(m_ScrollU, m_ScrollV)) {

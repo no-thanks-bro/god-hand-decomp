@@ -284,7 +284,7 @@ void cGame::roomInit() {
     Sys.m_Unknown5D4 = 20;
     cVram_work.loadStatic((void *)(Sys.m_pRoomHead[4] + (u32)Sys.m_pRoomHead), 1);
     SubScr->clearHistory();
-    cFilter_tag.func_00299860();
+    cFilter_tag.onRoomInit();
     Font->roomInit();
     Message->roomInit();
     g_SceAt.roomInit();
@@ -382,7 +382,7 @@ void cGame::roomExit() {
         g_CollScr.clearData();
         bitOff(Sys.m_Flag58c, 121);
         CamManager.setPlCamera(0);
-        func_00141620(Cockpit);
+        Cockpit->beginRoomExit();
         Cockpit->roomExit();
         SubScr->finish();
         g_SceAt.roomExit();

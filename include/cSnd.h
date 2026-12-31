@@ -249,6 +249,7 @@ public:
     void SetEfx(int no); /* a line of SndEfxTbl */
     void MoveDriver();
     void Move();
+    void endMove(); /* does nothing. GUESS: the name */
     void MoveData();
     void MoveSe();
     void execIntr(); /* in the interrupt of the picture or of the timer */

@@ -86,7 +86,7 @@ No division of the main program stands within two instructions of a visible labe
 | 0x2ba878 (`sqrtf` in an inline function) | 21 | 90.5% | **match** |
 | 0x2a9c98, 0x2b2f38 | 11, 11 | match | match |
 
-`-g1` writes no labels for lines and gives none of the padding. `-g`, `-g3`, `-gstabs` and `-gstabs+` give the same code in a test with four divisions. The 133 functions that matched before still do. The setting is `main` in `config/compiler.json`.
+`-g1` writes no labels for lines and gives none of the padding. `-g`, `-g3`, `-gstabs` and `-gstabs+` give the same code in a test with four divisions. The setting is `main` in `config/compiler.json`.
 
 What it means for the source: where a line begins changes the code. A division gets its padding when it is a statement, or comes from an inline function, on a line of its own.
 
@@ -173,7 +173,7 @@ one less than the unchanged compiler with the first form (0x10f8 of `r100`). The
 
 1. Late loads: the rule above. This one alone gives these results.
 2. One constant of two widths: inside a loop, build 1.36 may use one register for a constant that is stored into a byte and compared with an `int`. The copy uses two.
-   No sample has shown a difference yet. `cWorldLight::Light_curent_set2` and `Del_LightData` are the places to look at: the game has 0xFF in two registers there.
+   No function needs it: `cWorldLight::Light_curent_set2` and `Del_LightData`, where the game has 0xFF in two registers, match with the unchanged compiler.
 
 ## How to compare
 

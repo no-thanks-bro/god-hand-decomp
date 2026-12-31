@@ -65,7 +65,7 @@ void cMoviePlayer::Move() {
             case MWPLY_COMPO_OPAQUE:
                 if (m_Flag & MOVIE_SET::FLAG_CONVERT) {
                     if (m_BufFmt == MWPLY_BUF_LINE) {
-                        func_003471F0(m_Ply, m_pFrame->width * 4, m_pFrame->height);
+                        mwPlyFxSetOutBufPitchHeight(m_Ply, m_pFrame->width * 4, m_pFrame->height);
                         func_00349960(m_Ply, m_pFrame, m_pPicture);
                     } else {
                         CopyPicture(m_pFrame->bufadr, m_pFrame->width, m_pFrame->height, m_pPicture, m_pFrame->width * 4, m_pFrame->height);
@@ -337,7 +337,7 @@ void cMoviePlayer::Stop() {
 }
 
 void cMoviePlayer::PauseOff() {
-    if (m_Ply && func_00345B88(m_Ply)) {
+    if (m_Ply && mwPlyIsPause(m_Ply)) {
         mwPlyPause(m_Ply, 0);
     }
 }
@@ -484,7 +484,7 @@ void cMoviePlayer::CopyBlock(u8 *pDst, u8 *pSrc, int w) {
     *D_STAT = 0x200;
     *D9_MADR = (u32)pSrc;
     *D9_QWC = 16 * 16 * 4 / 16;
-    *D9_SADR = 0x70000000;
+    *D9_SADR = SPR;
     *D_PCR |= 0x200;
     *D9_CHCR = 0x101;
     WaitDma();
@@ -493,7 +493,7 @@ void cMoviePlayer::CopyBlock(u8 *pDst, u8 *pSrc, int w) {
         *D_STAT = 0x100;
         *D8_MADR = (u32)(pDst + i * (w * 4));
         *D8_QWC = 16 * 4 / 16;
-        *D8_SADR = 0x70000000 + i * 16 * 4;
+        *D8_SADR = SPR + i * 16 * 4;
         *D_PCR |= 0x100;
         *D8_CHCR = 0x100;
         WaitDma();

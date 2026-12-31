@@ -17,7 +17,6 @@
 #include "stdio.h"
 #include "string.h"
 
-#define DEG_TO_RAD (PI / 180.0f)
 
 cSceAtManager g_SceAt;
 
@@ -453,7 +452,7 @@ int cSceAtManager::hitCheckAll() {
 
 int cSceAtManager::hitCheckUnit(cSceAtUnit *unit, const cVec &front, const cVec &pos) {
     cPlBase *pl = Getplayer();
-    f32 dir = unit->m_Dir * 2 * DEG_TO_RAD;
+    f32 dir = RAD(unit->m_Dir * 2);
     cArea area;
     getWorldArea(area, unit);
     if (unit->m_pObj) {
@@ -467,7 +466,7 @@ int cSceAtManager::hitCheckUnit(cSceAtUnit *unit, const cVec &front, const cVec 
             dir = adjustAngle(dir + angY);
         }
         if (unit->m_Flag & cSceAtUnit::FLAG_DIR) {
-            dir = adjustAngle(dir + unit->m_ObjDir * 2 * DEG_TO_RAD);
+            dir = adjustAngle(dir + RAD(unit->m_ObjDir * 2));
         }
     }
     int isHit;
@@ -481,7 +480,7 @@ int cSceAtManager::hitCheckUnit(cSceAtUnit *unit, const cVec &front, const cVec 
         if (diff > PI) {
             diff = 2.0f * PI - diff;
         }
-        if (diff > unit->m_DirRange * 2 * DEG_TO_RAD) {
+        if (diff > RAD(unit->m_DirRange * 2)) {
             isHit = 0;
         }
     }
@@ -518,7 +517,7 @@ void cSceAtManager::getWorldArea(cArea &area, const cSceAtUnit *unit) {
         mtx.m[3][1] = world.m[3][1];
         mtx.m[3][2] = world.m[3][2];
     } else if (unit->m_Flag & cSceAtUnit::FLAG_DIR) {
-        f32 ang = adjustAngle(unit->m_pObj->m_Rot.y + unit->m_ObjDir * 2 * DEG_TO_RAD);
+        f32 ang = adjustAngle(unit->m_pObj->m_Rot.y + RAD(unit->m_ObjDir * 2));
         MtxInitRotY(mtx, ang);
         mtx.m[3][0] = world.m[3][0];
         mtx.m[3][1] = world.m[3][1];
@@ -913,7 +912,7 @@ int cSceAtManager::getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY) {
         SCE_JUMP_POINT *point = &file->m_Point[unit->m_Jump.m_JumpNo];
         if (point->m_RoomNo == Sys.m_RoomNo) {
             to->set(point->m_Pos[0] * 0.01f, point->m_Pos[1] * 0.01f, point->m_Pos[2] * 0.01f);
-            f32 rate = DEG_TO_RAD;
+            f32 rate = RAD(1.0f);
             *angY = point->m_AngY * rate;
             return 1;
         }

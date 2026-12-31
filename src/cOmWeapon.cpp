@@ -1932,7 +1932,7 @@ void cOmWeapon::R1_jump() {
         if (m_LifeTime <= 0.0f) {
             cEma2 *pEm = (cEma2 *)g_EmManage.SearchEma2(*m_pPos, 10.0f);
             if (pEm) {
-                pEm->func_002896B0();
+                pEm->hitByWeapon();
             }
             setRno(this, R0_DIE, 0, 0, 0);
         }

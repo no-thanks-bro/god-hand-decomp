@@ -639,7 +639,8 @@ int cEspModel::getMotion(int no, int motionNo, MOTION_DATA **ppMotion) {
     return m_pModel[no]->getMotion(motionNo, ppMotion) != 0;
 }
 
-extern "C" void func_00306D10() {
+/* does nothing; called for each frame, with the reset of the lists of packets */
+void resetEspPacket() {
 }
 
 void cEspVecPool::init() {

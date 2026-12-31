@@ -104,7 +104,7 @@ public:
     void R1_move_poison();
     void R1_move_fire();   /* near the two cOmbb */
     void R1_move_switch(); /* r408: to m_SwitchPos, then back to the player */
-    void R1_move_08();     /* she sinks when she is dead; func_002896B0 takes energy from her */
+    void R1_move_08();     /* she sinks when she is dead; hitByWeapon takes energy from her */
     void R1_move_09();
     void R1_move_10();     /* StartEscape kills her */
     void R1_move_11();
@@ -132,7 +132,7 @@ public:
     int ckCatchPlayer(); /* 1: she can hold the player. GUESS: the name */
     void GetPlMotion(int type, f32 a, f32 b); /* GUESS: the name, after cEm00; type is not used. The motion of the player that goes with hers */
     int ckKiss(); /* 1: she has kissed the player */
-    void func_002896B0(); /* in R1_move_08: the next step */
+    void hitByWeapon(); /* a thrown weapon arrives; only R1_move_08 looks at it. GUESS: the name */
 
     cDamageTake *m_pDamageTake; /* 0x670 */
     int m_DamageTakeColl[4];    /* 0x674 */

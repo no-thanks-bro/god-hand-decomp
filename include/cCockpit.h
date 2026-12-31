@@ -52,6 +52,9 @@ public:
     void trans();                        /* and the steps after a lost game */
     void startSlide(int isOut);          /* of all parts */
     void roomExit();
+    /* GUESS: the names of both, from the place of their only call; they do nothing */
+    void beginMove();
+    void beginRoomExit();
     bool isBossBar() const {
         if (m_BossBar.getEm() && (m_BossBar.m_Flag & cCockBossBar::FLAG_SHOW)) {
             return true;
@@ -95,7 +98,6 @@ public:
 
 extern cCockpit *Cockpit;
 
-extern "C" void func_00141620(cCockpit *); /* does nothing */
 inline cCockpit *&getCockpit() { return Cockpit; }
 
 #endif

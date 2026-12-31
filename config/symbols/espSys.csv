@@ -31,6 +31,7 @@ main,0x306af0,addFile__9cEspModeliP8EMD_FILE,ours
 main,0x306bb0,removeFile__9cEspModeli,ours
 main,0x306c78,getModel__9cEspModeliPPC10SCR_HEADERPUi,ours
 main,0x306cc8,getMotion__9cEspModeliiPP11MOTION_DATA,ours
+main,0x306d10,resetEspPacket__Fv,ours
 main,0x306d18,init__11cEspVecPool,ours
 main,0x306e38,update__11cEspVecPool,ours
 main,0x306ed8,addRef__11cEspVecPooli,ours
@@ -40,7 +41,7 @@ main,0x306fc0,deleteBlock__11cEspVecPoolP13ESP_VEC_BLOCK,ours
 main,0x306ff8,addFree__11cEspVecPoolP13ESP_VEC_BLOCK,ours
 main,0x307060,joinFree__11cEspVecPool,ours
 main,0x307118,isValid__11ESP_CONTROL,ours
-main,0x741dc8,EspModel,ours
-main,0x743250,EspVecPool,ours
 main,0x307140,__static_initialization_and_destruction_0$espSys,static
 main,0x3071e8,_GLOBAL_$I$src_espSys.cpp,static
+main,0x741dc8,EspModel,ours
+main,0x743250,EspVecPool,ours

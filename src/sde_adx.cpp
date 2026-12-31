@@ -1109,7 +1109,7 @@ void cAdxTest::fileOpenAix() {
     }
     strcpy(name, "HST:host0:");
     strcat(name, m_AixName.c_str());
-    func_0032D9B8(play->m_Aixp, name, 0);
+    AIXP_StartFname(play->m_Aixp, name, 0);
     m_Step = FILE_STEP_AIX_INFO;
 }
 

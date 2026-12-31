@@ -34,7 +34,7 @@ in the game's order. The library writes `rep`, `dat`, `nilRep` (0x3bb168). What 
 - `<string>` brings `lexicographical_compare...` (removed by the linker here); `stl_vector.h` must not: `stl_copy.h` has the copies.
 
 **The pages** `acxDisp`, `adxPlay`, `adxDisp`, `aixPlay`, `aixDisp`, `afsDisp` match. What decided: the error code in a local (`error = ADXT_GetErrCode(..)`) in front of `DebugPrintf`; the kind of a file by `if / else` into `name`, not `? :`; `std::string name = "HST:host0:"`.
-0x32d9b8 starts an AIX file by its name, 0x3229d0 reads the table of an AFS file by its name; the names `AIXP_StartFname` and `ADXF_LoadPartitionNw` belong to other functions.
+0x32d9b8 starts an AIX file by its name, 0x3229d0 reads the table of an AFS file by its name; the first is `AIXP_StartFname` (the inner one `aixp_StartFname`); `ADXF_LoadPartitionNw` belongs to another function.
 
 **Library.** `ADXT_...` (`include/adxt.h`): the outer function locks (`func_0033E6A8`), calls the inner one, `adxt_...` in its texts, and unlocks. A few inner ones are named in no text: `adxt_` is ours there.
 

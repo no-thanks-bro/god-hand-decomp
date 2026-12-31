@@ -18,13 +18,10 @@
 #include "sde_iss.h"
 #include "sde_ssq.h"
 #include "sde_system.h"
+#include "sif.h"
 #include "stdio.h"
 #include "string.h"
 #include "Sys.h"
-
-extern "C" {
-void func_003B5A50(void *p);
-}
 
 /* the beginnings of the names of the files */
 static const char *SeName[] = { "core", "em", "r", "pl", "fs", "wp", "eb" };
@@ -623,7 +620,7 @@ void cSeData::Release() {
         SdeSsqDataClear(m_No);
     }
     if (m_pIop) {
-        func_003B5A50(m_pIop);
+        sceSifFreeIopHeap(m_pIop);
     }
     if (m_SpuAdrs) {
         SpuFree(m_SpuAdrs);

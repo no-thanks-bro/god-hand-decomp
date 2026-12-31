@@ -309,12 +309,11 @@ public:
     int isBossBar();
     void SetOliviaCostumeNo(u32 no);
     int GetOliviaCostumeNo();
+    void setField0x88(s16 value); /* only 0 to 999 */
 
     CORE_SAVE *m_pSave; /* 0x0 */
 };
 
 extern cCoreSave CoreSave;
-
-extern "C" void func_001FBDA0(cCoreSave *pCoreSave, s16 value); /* into field_0x88, when it is below 1000 */
 
 #endif

@@ -1,5 +1,5 @@
 image,addr,name,from
-main,0x31c348,func_0031C348__Fv,ours
+main,0x31c348,initStageData__Fv,ours
 main,0x31c350,saveCheckPoint__FPC4cVecT0,ours
 main,0x31c438,loadCheckPoint__Fv,ours
 main,0x31c4e0,createPlayer__Fv,ours

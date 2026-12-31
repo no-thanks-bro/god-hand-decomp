@@ -144,12 +144,13 @@ struct MessScript {
     void stopCameraMove();
     void stopCamera();
     void startCamera();
-    void func_002B45C8();
-    void func_002B45D0();
-    void func_002B45D8();
-    void func_002B45E0(int no);
-    void func_002B45E8();
-    void func_002B45F0();
+    /* they do nothing. GUESS: the names of the six, by the places of their calls */
+    void onOpen();
+    void onTextStart();
+    void onTextMove();
+    void execD300(int no);
+    void onPageEnd();
+    void onClose();
     int isCodeAhead(const u16 *script, u16 code); /* in this message */
     cObj *getSpeaker(const char *name);
     void playSe(int blk, s16 no, cObj *obj);

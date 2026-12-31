@@ -14,7 +14,6 @@
 #include "Sys.h"
 
 
-extern "C" void func_001415E0(cCockpit *);
 
 static cCockpit CockpitWork;
 cCockpit *Cockpit = &CockpitWork;
@@ -81,7 +80,7 @@ void cCockpit::move() {
     }
     if (!bitCk(Sys.m_StopFlag, cSys::STOP_COCKPIT)) {
         if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_TITLE)) {
-            func_001415E0(this);
+            beginMove();
         }
         m_BossBar.move();
         m_MiddleBoss.move();
@@ -215,7 +214,7 @@ void cCockpit::trans() {
     }
 }
 
-extern "C" void func_001415E0(cCockpit *) { /* does nothing */
+void cCockpit::beginMove() { /* does nothing */
 }
 
 void cCockpit::startSlide(int isOut) {
@@ -228,7 +227,7 @@ void cCockpit::startSlide(int isOut) {
     }
 }
 
-extern "C" void func_00141620(cCockpit *) { /* does nothing */
+void cCockpit::beginRoomExit() { /* does nothing */
 }
 
 void cCockpit::roomExit() {

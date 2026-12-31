@@ -55,7 +55,7 @@ void cCoreSave::gameInit() {
     calcVitalMax();
     setVital(getVitalMax());
     initCombo();
-    func_001FBDA0(this, 128);
+    setField0x88(128);
     setComboST(4);
     setKeyItemNum(0, 0);
     setKeyItemNum(1, 0);
@@ -1171,9 +1171,9 @@ int cCoreSave::getComboST() {
     return m_pSave->m_ComboST;
 }
 
-void func_001FBDA0(cCoreSave *pCoreSave, s16 value) {
+void cCoreSave::setField0x88(s16 value) {
     if ((u16)value < 1000) {
-        pCoreSave->m_pSave->field_0x88 = value;
+        m_pSave->field_0x88 = value;
     }
 }
 

@@ -19,7 +19,6 @@ enum {
     VIF1_FQC = 0x1F000000     /* quadwords that wait in VIF1 */
 };
 
-#define SPR 0x70000000 /* the scratchpad */
 #define ALIGN_8 0xFFFFFFF8
 #define UNCACHED(p) ((u32)(p) | 0x20000000)
 

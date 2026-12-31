@@ -335,7 +335,7 @@ int MessScript::codeE200() {
 }
 
 int MessScript::codeD300() {
-    func_002B45E0(m_pScript[1]);
+    execD300(m_pScript[1]);
     return CODE_NEXT;
 }
 
@@ -427,7 +427,7 @@ void MessScript::initOpen() {
     m_ScaleX = 0.0f;
     m_ScaleY = 0.0f;
     m_Rate = 0.0f;
-    func_002B45C8();
+    onOpen();
 }
 
 int MessScript::open() {
@@ -452,10 +452,10 @@ void MessScript::endOpen() {
 void MessScript::moveText() {
     switch (m_Step) {
     case 0:
-        func_002B45D0();
+        onTextStart();
         m_Step++;
     case 1:
-        func_002B45D8();
+        onTextMove();
         break;
     }
     int time = (s16)(Message->m_Speed * m_Speed);
@@ -638,7 +638,7 @@ int MessScript::codeNewPage() {
     m_Flag &= ~FLAG_SPEAK;
     m_Flag &= ~FLAG_NO_VOICE;
     clearCamera();
-    func_002B45E8();
+    onPageEnd();
     return CODE_NEXT;
 }
 
@@ -680,7 +680,7 @@ int MessScript::codeEnd() {
     if (!Message->isField0xbf0() || !isCodeAhead(m_pScript, 0x8000)) {
         clearCamera();
     }
-    func_002B45E8();
+    onPageEnd();
     setState(STATE_CLOSE);
     return CODE_BREAK;
 }
@@ -840,7 +840,7 @@ void MessScript::moveClose() {
 }
 
 void MessScript::initClose() {
-    func_002B45F0();
+    onClose();
     m_Frame = 0;
     m_Flag &= ~FLAG_OPENED;
 }
@@ -929,22 +929,22 @@ void MessScript::startCamera() {
     }
 }
 
-void MessScript::func_002B45C8() {
+void MessScript::onOpen() {
 }
 
-void MessScript::func_002B45D0() {
+void MessScript::onTextStart() {
 }
 
-void MessScript::func_002B45D8() {
+void MessScript::onTextMove() {
 }
 
-void MessScript::func_002B45E0(int no) {
+void MessScript::execD300(int no) {
 }
 
-void MessScript::func_002B45E8() {
+void MessScript::onPageEnd() {
 }
 
-void MessScript::func_002B45F0() {
+void MessScript::onClose() {
 }
 
 int MessScript::isCodeAhead(const u16 *script, u16 code) {

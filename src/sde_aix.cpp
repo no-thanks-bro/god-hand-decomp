@@ -94,7 +94,7 @@ int cAdxTest::aixPlay(AIX_WRK *aix) {
     aixSetPan(aix);
     strcpy(name, "HST:host0:");
     strcat(name, m_AixName.c_str());
-    func_0032D9B8(play->m_Aixp, name, 0);
+    AIXP_StartFname(play->m_Aixp, name, 0);
     aix->m_Pause = 0;
     AIXP_Pause(play->m_Aixp, 0);
     return 0;

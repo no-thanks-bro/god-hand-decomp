@@ -30,10 +30,6 @@ struct VU_PRG {
     u32 m_Num;  /* 0x4 quadwords */
 };
 
-/* GUESS: the names of these two */
-extern cMatrix CamClipMtx; /* cCamera::m_ClipMtx */
-extern cMatrix ScreenMtx;  /* from there to the coordinates of the drawing hardware */
-
 struct FOG_COLOR {
     u8 r;
     u8 g;

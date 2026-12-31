@@ -33,6 +33,7 @@ struct ROOM_FILE {
 
 extern ROOM_FILE RoomFile;
 
+void initStageData(); /* for a new game. GUESS: the name */
 void loadRoomFile(); /* also to cSys::m_pRoomData. GUESS: the name */
 
 void saveCheckPoint(const cVec *pos, const cVec *ang); /* 0: those of the player */

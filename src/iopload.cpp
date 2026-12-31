@@ -18,7 +18,7 @@
 #include "include_asm.h"
 
 extern "C" void exit(int code);
-extern "C" void func_0030ABD8();
+extern "C" void resetVif0(); /* GUESS: the name; also the vector unit VU0 */
 
 classPAD_WORK g_ps2;
 
@@ -54,7 +54,7 @@ void classPAD_WORK::loadModules() {
     while (loadModule("cdrom0:\\MODULES\\PADMAN.IRX;1", 0, 0) < 0) {
     }
     sceDmaReset(1);
-    func_0030ABD8();
+    resetVif0();
     sceGsResetPath();
     if (Sys.isType578()) {
         sceGsResetGraph(0, 1, 3, 0);

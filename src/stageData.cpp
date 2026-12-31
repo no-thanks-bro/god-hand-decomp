@@ -20,7 +20,9 @@
 CHECK_POINT CheckPoint;
 ROOM_FILE RoomFile;
 
-void func_0031C348() {}
+/* does nothing */
+void initStageData() {
+}
 
 void saveCheckPoint(const cVec *pos, const cVec *ang) {
     cPlBase *pl = Getplayer();

@@ -20,6 +20,7 @@
 #include "cWorldTime.h"
 #include "classFADE.h"
 #include "effEvent.h"
+#include "espSys.h"
 #include "include_asm.h"
 #include "objId.h"
 #include "pad.h"
@@ -28,7 +29,6 @@
 #include "stdio.h"
 #include "string.h"
 
-extern "C" void func_00306140();
 
 enum {
     ROOM_NONE = 0xFFFF,
@@ -725,7 +725,7 @@ static void skipTask() {
     }
     Message->deleteAll();
     Snd.SeFadeOutScene();
-    func_00306140();
+    KillScenarioEffect();
     if (Sce()->m_pSkipFunc) {
         Sce()->taskExec(Sce()->m_pSkipFunc, Sce()->m_pSkipArg, Sce()->m_SkipTaskNo);
     }

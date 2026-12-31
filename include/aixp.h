@@ -18,7 +18,7 @@ enum {
 extern "C" {
 AIXP AIXP_Create(int maxntr, int maxnch, void *work, int size);   /* makes a player */
 void AIXP_Destroy(AIXP aixp);                                     /* removes it */
-void func_0032D9B8(AIXP aixp, const char *fname, void *atr);      /* starts a file */
+void AIXP_StartFname(AIXP aixp, const char *fname, void *atr);      /* starts a file */
 void AIXP_StartAfs(AIXP aixp, int patid, int fid);                /* starts a file of an open AFS file */
 void AIXP_Stop(AIXP aixp);                                        /* stops it */
 int AIXP_GetStat(AIXP aixp);                                      /* the state, AIXP_STAT_... */

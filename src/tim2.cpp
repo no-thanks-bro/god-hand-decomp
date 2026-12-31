@@ -1,4 +1,5 @@
 #include "tim2.h"
+#include "eeregs.h"
 #include "eekernel.h"
 #include "libdma.h"
 #include "libgraph.h"
@@ -174,7 +175,6 @@ int Tim2LoadClut(TIM2_PICTUREHEADER *ph, int no) {
 }
 
 /* GUESS: the name. The part of the scratchpad that holds the packet */
-#define SPR 0x70000000
 #define GIF_TAG(nloop, eop, flg, nreg) ((u64)(nloop) | (u64)(eop) << 15 | (u64)(flg) << 58 | (u64)(nreg) << 60)
 #define GIF_AD 0xE /* the register that takes data with the number of a register */
 

@@ -27,6 +27,7 @@ main,0x2cb070,ClearRoomData__4cSnd,ours
 main,0x2cb080,SetSescr__4cSndPUi,ours
 main,0x2cb128,MoveSescr__4cSnd,ours
 main,0x2cb198,IsSescrStop__4cSnd,ours
+main,0x2cb200,endMove__4cSnd,ours
 main,0x2cb208,EmDataRelease__4cSnd,ours
 main,0x2cb278,SeDataLoad__4cSnd6eObjId,ours
 main,0x2cb340,SeDataRelease__4cSndi,ours

@@ -9,7 +9,7 @@ void cSnd::InitAdx() {
     memset(&host, 0, sizeof(host));
     host.m_pRoot = "d:/GodHand/data";
     host.m_Unknown4[0] = 0;
-    func_003292D8(&host);
+    ADXPS2_SetupHostFs(&host);
     ADX_DVD_PRM dvd;
     memset(&dvd, 0, sizeof(dvd));
     dvd.m_Unknown0[0] = 0;
@@ -34,11 +34,11 @@ void cSnd::InitAdx() {
     thrd.m_Prio[4] = 0x18;
     thrd.m_Prio[5] = 0x60;
     ADXM_SetupThrd(&thrd);
-    func_00326148(10, 0);
+    ADXPS2_SetupVoice(10, 0);
     ADXT_Init();
-    func_0032D1A0();
+    AIXP_Init();
     func_00329260(1);
-    func_0032BAF0("karaage");
+    ADXT_SetKeyString("karaage");
     func_00329278(1);
     if (SdeSystemOutModeGet() == 0) {
         ADXT_SetOutputMono(1);

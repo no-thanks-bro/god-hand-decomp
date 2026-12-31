@@ -7,7 +7,6 @@
 #include "cEmWrap.h"
 #include "cSnd.h"
 
-#define RAD(deg) ((deg) * (PI / 180.0f))
 
 static void (cOm53::*R0_func[])() = {
     &cOm53::R0_wait,

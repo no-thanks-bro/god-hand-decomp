@@ -24,7 +24,6 @@
 #include "mtx.h"
 #include "turn.h"
 
-#define RAD(deg) ((deg) * (PI / 180.0f))
 
 static void (cOmItem::*R0_func[])() = {
     &cOmItem::R0_wait,
