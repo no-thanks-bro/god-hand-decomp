@@ -1,19 +1,17 @@
 # State
 
-**Where we are: 93.09% (31 December 2026, 13:00 UTC). Stopped at the user's wish; no agent is running, every lane is empty and landed.** 6,177 of 6,329 functions in C++, 2,363,288 of 2,538,808 bytes; 152 functions with 175 KB are open.
+**Where we are: 96.83% (31 December 2026, 13:50 UTC), 12 lanes at work.** 6,250 of 6,329 functions in C++, 2,458,340 of 2,538,808 bytes; 79 functions are open.
 18 functions that are as a whole assembly are counted apart (1,380 bytes, in neither side of the number).
 
 **Next steps**
-1. "continue": 12 lanes (`process/playbook.md` §3), `tools/lane.sh sync N` for each, supplied from `process/queue.md`. Begin with its part "First": about 22 KB that match since the new option and only have to be put in.
-2. Then the 16 functions that went back to `INCLUDE_ASM` with the option (`process/leads/vu0_option.md`), and `tools/retry_parked.py` once over all drafts.
-3. Finish the review of `itof` (half done, `process/leads/asm_conv_review.md`); until then it is refused.
-4. 42 FAKE places (29 this morning). To look at again: six in `clothMove.cpp` (one cause), two in `cEma6.cpp` (one cause), `cScrSpriteDraw.cpp`, six `goto` in `sde_ssq`, `beginPage`, `cScenario::execUpCut`, `EnemyShip::leave` (r501), `moveCreateObj` (`cEventActor`),
-   a member stored to itself in `cEm00::func_00249960` and `pl00::checkPlCamera` (new; not reviewed by the main session).
-5. 8 wrong leftovers in 7 files (`process/leads/leftovers.md`); they do not touch the hashes.
+1. "continue": `tools/lane.sh status`, wake or relaunch the lanes, supply them from `process/queue.md` (what each lane has stands there).
+2. **To decide**: the copy constructor of `cVec` holds its two instructions itself (`process/leads/cVec_copy.md`); `cCockRader::move`, `ClothHitLink`, `cEmManage` 0x291010 wait for it. Lane 3 tries to refute it; if it cannot, its patch
+   (`scratch/cVec_copy.patch` in lane 3) is landed by the main session with `ALLOW_PROTECTED=1`.
+3. 49 FAKE places (`tools/check_rules.py --list`), lane 8 takes them out where a natural form exists.
+4. About 12 wrong leftovers (`process/leads/leftovers.md`, lane 11); they do not touch the hashes.
+5. Before the end: 240 names that are only an address (lane 5 has begun), 1,066 `unk`/`field_` members, `INCLUDE_DATA` in 9 files, the last review of every FAKE.
 
-**Checked** at 3a52d21b: `tools/verify.sh --clean` passes, 82 of 82 files identical, built from nothing.
-
-**Speed**: 84.40 to 93.30% in about 3 hours with 12 lanes, then 93.09% because 16 functions that had been fitted to the wrong compiler setting were taken back. What is left are mostly single hard functions, so the pace drops.
+**Speed**: 93.09 to 96.83% in the first 45 minutes of this session (much had only waited for the option `-mvu0-use-vf0-vf15`). What is left are single hard functions.
 
 ## What is known (measured during the set-up)
 
@@ -51,7 +49,7 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed by the user on the strict terms of `CLAUDE.md` §4; **not in use, decided again 31 December 2026** after a study (`process/leads/late_loads.md`): the original compiler probably lacked one rule (159 functions match with plain variables only without it), but the unchanged build gives the game's code too, through references, and only two of 225 stuck drafts would match at once |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h` (`vu0MulMatrix` since 31 December 2026; `vu0Atan`, `vu0Inverse`, `vu0ClampMatrix` the same day), the constructor (27 December 2026, by the user) and `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi`, `fpuTruncate`, `fpuFraction` and `fpuAbs` of `include/fpu.h`, `ExitHandler()` of `include/eekernel.h`; each reviewed twice (`process/leads/asm_*.md`, `mtx.md`). 18 whole functions apart: `README.md`. Not allowed: `itof` (same words as the compiler's own; a new review of two more functions is half done), `fpuRemainder` (two places in one file, partly ordinary instructions): r501 `Move` and `MoveScroll` stay open |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h` (`vu0MulMatrix` since 31 December 2026; `vu0Atan`, `vu0Inverse`, `vu0ClampMatrix` the same day), the constructor (27 December 2026, by the user) and `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi`, `fpuTruncate`, `fpuFraction` and `fpuAbs` of `include/fpu.h`, `ExitHandler()` of `include/eekernel.h`; each reviewed twice (`process/leads/asm_*.md`, `mtx.md`). 18 whole functions apart: `README.md`. `itof` since 31 December 2026 (six full matches in three files with one text, second review could not refute it). Not allowed: `fpuRemainder` (two places in one file, partly ordinary instructions): r501 `Move` and `MoveScroll` stay open |
 
 ## Progress log (one line per checkpoint)
 
