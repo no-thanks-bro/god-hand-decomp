@@ -184,7 +184,10 @@ void cSaveManager::endKurohukuBattle() {
     int vibration = CoreSave.getVibration();
     int option = CoreSave.getOption();
     pl00 *pPl = (pl00 *)Getplayer();
-    bool isPaper = pPl->isPaper();
+    bool isPaper = false;
+    if (pPl->m_pPaper) {
+        isPaper = true;
+    }
     cVec pos(*pPl->m_pPos);
     cVec posOld(pPl->m_PosOld);
     cVec rot(pPl->m_Rot);

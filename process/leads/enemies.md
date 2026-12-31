@@ -766,6 +766,4 @@ address, size in bytes, what is visible
   the full `setRno(this, 1, 3, 2, 1)` in the `if` in place of `m_Rno2 = 2` alone; `createBomb` a test that takes the hand by reference.
 - 31 December 2026: `dispHands` (0x268dc8) matches with a first value `no = 1;` in front of `if (isRightHandFree(this))` that nobody reads.
   `cEma6::dispHands` has a FAKE at the same kind of place (a local 1): try the same there, one cause for both would be better.
-- **`cEm00.cpp`: every function is written; what is left is its data (31 December 2026).** `func_00208260` (8 bytes) stays an `INCLUDE_ASM` only so that the file is not taken as whole yet. `deadstrip.py OBJ --unit cEm00 -v -o OUT` on the
-  object without it: `.rodata` has the right size now (the name `UP_AFRO` behind a `break` of the setup, `canAttackAtLevel` as a `static inline` function, because a method writes its `switch` table out);
-  next: `.data of the file has 0xB0 bytes, 0x7B8 in the game`: the tables that are still `extern`, then `process/parked/cEm00/static_init.cpp`.
+- **`cEm00.cpp` is whole (31 December 2026)**, code and data. Its `.data`: the four tables of the states, then a 30 and a 0 that nothing uses (`UnusedTime`, `UnusedNo`; the compiler writes unused `static` variables of the file). One leftover without a source: `27bd0050` behind `createEm1F`.

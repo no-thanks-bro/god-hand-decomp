@@ -220,6 +220,7 @@ public:
     void dropWeapon();
     void dropThrowObj();
     void damageWeapon(int damage);
+    void selectSize(); /* GUESS: the name */
     void setCatched(cEm00 *em, int no); /* the state in which this enemy holds him */
     void setCatchPos(cEm00 *em, const cVec &ofs, int mode, f32 angY);
     /* GUESS: the name */
@@ -354,13 +355,6 @@ public:
     cOmWeapon *m_pNextWeapon; /* 0x069C GUESS: the name; state 47 takes it into his hand */
     cOmThrow *m_pThrowObj;   /* 0x06A0 */
     cOmThrow *m_pNextThrowObj; /* 0x06A4: takeThrowObj takes this one when it is there */
-    /* GUESS: the name; 1: it holds a paper */
-    int isPaper() {
-        if (m_pPaper) {
-            return 1;
-        }
-        return 0;
-    }
     cOmWeapon *m_pPaper;     /* 0x06A8 GUESS: the name; the model that setPaper gives him, 0 = none */
     GP_KAGE_WORK m_Kage[2];  /* 0x06B0 */
     MESH *m_pMeshGodHand;    /* 0x1550 "GH_00"; 0 in the costumes that hide it */

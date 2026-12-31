@@ -50,6 +50,124 @@
 #define DATA(no) (m_pData[no] + (u32)m_pData)
 #define SYS_DATA(no) (Sys.m_pSysData[no] + (u32)Sys.m_pSysData)
 
+/* the damage of the blows, by the number of the skill */
+PL_SKILL_POWER pl_skill_power_tbl[PL_SKILL_NUM] = {
+    {{3}}, /* 0x00 */
+    {{6}}, /* 0x01 */
+    {{10}}, /* 0x02 */
+    {{3, 3, 3, 3, 3}}, /* 0x03 */
+    {{4}}, /* 0x04 */
+    {{8}}, /* 0x05 */
+    {{15}}, /* 0x06 */
+    {{8}}, /* 0x07 */
+    {{16}}, /* 0x08 */
+    {{24}}, /* 0x09 */
+    {{4}}, /* 0x0A */
+    {{9}}, /* 0x0B */
+    {{15}}, /* 0x0C */
+    {{6}}, /* 0x0D */
+    {{12}}, /* 0x0E */
+    {{20}}, /* 0x0F */
+    {{10}}, /* 0x10 */
+    {{4, 4}}, /* 0x11 */
+    {{8, 8}}, /* 0x12 */
+    {{12, 12}}, /* 0x13 */
+    {{10}}, /* 0x14 */
+    {{20}}, /* 0x15 */
+    {{30}}, /* 0x16 */
+    {{9}}, /* 0x17 */
+    {{18}}, /* 0x18 */
+    {{28}}, /* 0x19 */
+    {{6}}, /* 0x1A */
+    {{12}}, /* 0x1B */
+    {{20}}, /* 0x1C */
+    {{12}}, /* 0x1D */
+    {{20}}, /* 0x1E */
+    {{28}}, /* 0x1F */
+    {{18}}, /* 0x20 */
+    {{4}}, /* 0x21 */
+    {{8}}, /* 0x22 */
+    {{20, 20}}, /* 0x23 */
+    {{15}}, /* 0x24 */
+    {{10}}, /* 0x25 */
+    {{26}}, /* 0x26 */
+    {{18}}, /* 0x27 */
+    {{16}}, /* 0x28 */
+    {{9}}, /* 0x29 */
+    {{5, 5, 5}}, /* 0x2A */
+    {{6, 6, 6}}, /* 0x2B */
+    {{8, 8, 8}}, /* 0x2C */
+    {{25}}, /* 0x2D */
+    {{16}}, /* 0x2E */
+    {{6}}, /* 0x2F */
+    {{36}}, /* 0x30 */
+    {{18}}, /* 0x31 */
+    {{14}}, /* 0x32 */
+    {{16, 24}}, /* 0x33 */
+    {{25}}, /* 0x34 */
+    {{12}}, /* 0x35 */
+    {{20}}, /* 0x36 */
+    {{20}}, /* 0x37 */
+    {{28}}, /* 0x38 */
+    {{28}}, /* 0x39 */
+    {{6, 6, 10}}, /* 0x3A */
+    {{25}}, /* 0x3B */
+    {{60}}, /* 0x3C */
+    {{30}}, /* 0x3D */
+    {{5, 10}}, /* 0x3E */
+    {{5, 5, 7}}, /* 0x3F */
+    {{6, 6, 10}}, /* 0x40 */
+    {{8, 8, 10}}, /* 0x41 */
+    {{4, 4, 6}}, /* 0x42 */
+    {{3, 4}}, /* 0x43 */
+    {{100}}, /* 0x44 */
+    {{10}}, /* 0x45 */
+    {{18}}, /* 0x46 */
+    {{9}}, /* 0x47 */
+    {{10, 10, 10}}, /* 0x48 */
+    {{35}}, /* 0x49 */
+    {{25}}, /* 0x4A */
+    {{25}}, /* 0x4B */
+    {{8}}, /* 0x4C */
+    {{8}}, /* 0x4D */
+    {{23}}, /* 0x4E */
+    {{22}}, /* 0x4F */
+    {{19}}, /* 0x50 */
+    {{15}}, /* 0x51 */
+    {{12}}, /* 0x52 */
+    {{10, 15}}, /* 0x53 */
+    {{2}}, /* 0x54 */
+    {{6}}, /* 0x55 */
+    {{5}}, /* 0x56 */
+    {{10}}, /* 0x57 */
+    {{15}}, /* 0x58 */
+    {{5}}, /* 0x59 */
+    {{9}}, /* 0x5A */
+    {{14}}, /* 0x5B */
+    {{10}}, /* 0x5C */
+    {{10}}, /* 0x5D */
+    {{20}}, /* 0x5E */
+    {{25}}, /* 0x5F */
+    {{30}}, /* 0x60 */
+    {{35}}, /* 0x61 */
+    {{20}}, /* 0x62 */
+    {{40}}, /* 0x63 */
+    {{20}}, /* 0x64 */
+    {{30}}, /* 0x65 */
+    {{6, 6, 6, 6, 6}}, /* 0x66 */
+    {{50}}, /* 0x67 */
+    {{35}}, /* 0x68 */
+    {{50}}, /* 0x69 */
+    {{5}}, /* 0x6A */
+    {{25}}, /* 0x6B */
+    {{16}}, /* 0x6C */
+    {{18}}, /* 0x6D */
+    {{8}}, /* 0x6E */
+    {{12}}, /* 0x6F */
+    {{16}}, /* 0x70 */
+    {{30}} /* 0x71 */
+};
+
 /* m_Rno0 */
 static void (pl00::*R0Table[])() = {
     &pl00::R0_move, &pl00::R0_damage, &pl00::R0_die, &pl00::R0_toMove, &pl00::R0_event, &pl00::R0_subScreen, &pl00::R0_cannon
@@ -1800,7 +1918,9 @@ void pl00::SetCannonDamage() {
     }
 }
 
-INCLUDE_ASM(R0_toMove__4pl00);
+void pl00::R0_toMove() {
+    m_Rno0 = R0_MOVE;
+}
 
 void pl00::R1_wait() {
     u32 motion;
@@ -13726,6 +13846,26 @@ void pl00::endGodHandEffect() {
     }
     Snd.m_SuspendFlag2 &= ~cSnd::SUSPEND_START;
     Snd.m_SuspendFlag &= ~cSnd::SUSPEND_START;
+}
+
+/* Chooses one of six sizes with L1 and R1. GUESS: the game removed this function; known are only its texts, not what the sizes are for */
+void pl00::selectSize() {
+    static int param[4] = {0, 0, 0, 0}; /* the first is the size. GUESS: that these 16 bytes, the last of the file's variables, belong here */
+
+    if (Sys.m_Pad[0].m_Push & PAD_L1) {
+        param[0]--;
+    }
+    if (Sys.m_Pad[0].m_Push & PAD_R1) {
+        param[0]++;
+    }
+    DebugPrintf(0, param[0], 0, "%s", ">");
+    DebugPrintf(1, 0, 0, "%d:%s", 0, "Small");
+    DebugPrintf(1, 1, 0, "%d:%s", 1, "Middle");
+    DebugPrintf(1, 2, 0, "%d:%s", 2, "Big");
+    DebugPrintf(1, 3, 0, "%d:%s", 3, "Under Small");
+    DebugPrintf(1, 4, 0, "%d:%s", 4, "Under Middle");
+    DebugPrintf(1, 5, 0, "%d:%s", 5, "Under Big");
+    DebugPrintf(1, 6, 0, "Change <-L1 - R1->");
 }
 
 void pl00::setCatched(cEm00 *em, int no) {

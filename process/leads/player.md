@@ -79,6 +79,7 @@
 - 31 December, names: `process/notes/pl00_names.txt` is the list of the members (`tools/members.py --rename -f ... --done` brings an older text up). Without a name, because not understood: `func_00111010` (23, two blows by `SetAction23Front` and `Back`), `func_0011A2C0` (68),
   `func_0011AC80` and `func_0011B3E8` (states 2 and 5 of the damage, by the blows 0x49 and 0x4E); also 0x5DC (written like `m_MotionSpeed`, never read) and 0x1618.
   Not begun: the members `field_`/`unk` of `worldLight.h`, `classCFILTER_TAG.h`, `cRoomSave.h`, `messScript.h`, `cCamera.h`.
-- **`pl00.cpp`: every function is written; what is left is its data (31 December 2026).** `R0_toMove` (8 bytes) stays an `INCLUDE_ASM` only so that the file is not taken as whole yet. Without it `.rodata` has 0x1A60 bytes, 0x1AE0 in the game:
-  at 0x41cd90 the texts of a removed function are missing, between those of `endGodHandEffect` and `setCatched`: `%s`, `>`, `%d:%s`, `Small`, `Middle`, `Big`, `Under Small`, `Under Middle`, `Under Big`, `Change <-L1 - R1->` (and 8 bytes, a text without letters or the gap
-  in front of the table of `setCatched`): a menu to choose a size. All other words are equal. Its `.data` was not compared yet.
+- **`pl00.cpp` is whole (31 December 2026)**, code and data. The texts of the removed menu are in `selectSize` (GUESS), with the 16 zero bytes at the end of `.data` (0x3bd520); `pl_skill_power_tbl` stands in front of the tables of the states.
+  Leftovers without a source, from removed functions: `27bd0070` behind `moveAlpha`, `27bd0010` behind `endGodHandEffect` (a frame of 0x10: the menu, if its six lines share no register), `a08002f6` behind `setEventWait` and `changePl03` (each a `setRno(..)` of its own),
+  a `nop` behind `setPyramidIn`; behind the type function three inline ones of the class: `ac8215f4` (`m_PlFlag &= ~flag`), `00451024` (`return m_PlFlag & flag`: such a getter may be the cause where `m_PlFlag` is loaded late), `27bd0070`.
+  `isPaper()` was not in the class: its leftover is not in the game.

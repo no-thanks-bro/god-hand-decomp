@@ -367,10 +367,12 @@ main,0x276478,fadeEm6a__5cEm00,ours
 main,0x276618,__static_initialization_and_destruction_0$cEm00,static
 main,0x2767e0,getDamageTake__5cEm00,ours
 main,0x2767e8,_GLOBAL_$I$src_cEm00.cpp,static
-main,0x3bf1a0,R0_em_func,ours
-main,0x3bf1c8,R1_act_func,ours
-main,0x3bf738,R1_damage_func,ours
-main,0x3bf878,R1_die_func,ours
+main,0x3bf1a0,R0_em_func,static
+main,0x3bf1c8,R1_act_func,static
+main,0x3bf738,R1_damage_func,static
+main,0x3bf878,R1_die_func,static
+main,0x3bf8a0,UnusedTime,static
+main,0x3bf8a4,UnusedNo,static
 main,0x3c3fb0,Em64ShadowList,ours
 main,0x585040,PlaceTbl,static
 main,0x5850b0,ArenaCenter,static

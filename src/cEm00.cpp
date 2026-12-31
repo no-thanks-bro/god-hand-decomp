@@ -56,6 +56,82 @@
 int GetEm00CharIndex(eObjId id, eObjId kind);
 void KillMotionEffectSub(cGameObj *pObj);
 
+/* m_Rno0 */
+static void (cEm00::*R0_em_func[])() = {
+    &cEm00::R0_act, &cEm00::R0_damage, &cEm00::R0_die, &cEm00::R0_act,
+    &cEm00::R0_scenario
+};
+
+/* m_Rno1; the number at the end of a line is that of the state it begins with */
+static void (cEm00::*R1_act_func[])() = {
+    &cEm00::R1_stand, &cEm00::R1_wait, &cEm00::R1_waitAction, &cEm00::R1_waitTurn, /* 0 */
+    &cEm00::R1_appear, &cEm00::R1_walk, &cEm00::R1_run, &cEm00::R1_walkBack, /* 4 */
+    &cEm00::R1_turn, &cEm00::R1_walkSide, &cEm00::R1_dodgeBack, &cEm00::R1_dash, /* 8 */
+    &cEm00::R1_jumpThrow, &cEm00::R1_dashBlow, &cEm00::R1_throwBoomerang, &cEm00::R1_throwMohawk, /* 12 */
+    &cEm00::R1_putOnMohawk, &cEm00::R1_stepSide, &cEm00::R1_vanish, &cEm00::R1_goto, /* 16 */
+    &cEm00::func_0021A218, &cEm00::R1_attack, &cEm00::R1_attackCombo, &cEm00::R1_attackFar, /* 20 */
+    &cEm00::func_00223470, &cEm00::R1_rush, &cEm00::R1_rushTurn, &cEm00::R1_rushCatch, /* 24 */
+    &cEm00::R1_rushBounce, &cEm00::R1_eatItem, &cEm00::func_002256C8, &cEm00::func_00225E30, /* 28 */
+    &cEm00::func_002261C8, &cEm00::func_00226450, &cEm00::func_002266F0, &cEm00::R1_shoot, /* 32 */
+    &cEm00::R1_shootRow, &cEm00::R1_aimShoot, &cEm00::R1_waitRange, &cEm00::func_00227CA8, /* 36 */
+    &cEm00::R1_counter, &cEm00::func_002282B8, &cEm00::R1_repeatBlow, &cEm00::R1_doubleBlow, /* 40 */
+    &cEm00::func_00228E18, &cEm00::func_00229268, &cEm00::R1_rushSwell, &cEm00::R1_jumpBlow, /* 44 */
+    &cEm00::R1_rushToWall, &cEm00::R1_throwOm7e, &cEm00::R1_spinUntilDizzy, &cEm00::func_0022A8D0, /* 48 */
+    &cEm00::R1_throwBombPair, &cEm00::R1_throwBombs, &cEm00::R1_carryBomb, &cEm00::func_0022B790, /* 52 */
+    &cEm00::R1_shootStream, &cEm00::R1_shootHoming, &cEm00::R1_shootHoming2, &cEm00::R1_pairSwing, /* 56 */
+    &cEm00::R1_pairSwung, &cEm00::R1_pair270Lead, &cEm00::R1_pair270Follow, &cEm00::R1_pair270Jump, /* 60 */
+    &cEm00::R1_pairRush, &cEm00::R1_pair270JumpWait, &cEm00::R1_callPartner, &cEm00::R1_waitPlayerNear, /* 64 */
+    &cEm00::R1_turnBlow, &cEm00::R1_singleBlow, &cEm00::R1_evadeAttack, &cEm00::R1_swingWeapon, /* 68 */
+    &cEm00::R1_attackOm66, &cEm00::R1_shootSpread, &cEm00::R1_takeOm62, &cEm00::R1_reachForPlayer, /* 72 */
+    &cEm00::R1_catch00, &cEm00::R1_catch02, &cEm00::R1_catch03, &cEm00::R1_catch04, /* 76 */
+    &cEm00::R1_catch05, &cEm00::R1_catch06, &cEm00::R1_catch07, &cEm00::R1_catch08, /* 80 */
+    &cEm00::R1_catch12, &cEm00::R1_catch13, &cEm00::R1_catch14, &cEm00::R1_catch15, /* 84 */
+    &cEm00::R1_catch16, &cEm00::R1_catch17, &cEm00::R1_catch19, &cEm00::R1_catch20, /* 88 */
+    &cEm00::R1_catch22, &cEm00::R1_catch21, &cEm00::R1_catch23, &cEm00::R1_catch24, /* 92 */
+    &cEm00::R1_catch25, &cEm00::R1_catch26, &cEm00::R1_catch27, &cEm00::R1_jumpBehind, /* 96 */
+    &cEm00::R1_catch09, &cEm00::R1_partnerStart, &cEm00::func_0023A950, &cEm00::R1_rest, /* 100 */
+    &cEm00::func_0023ADB8, &cEm00::R1_guard, &cEm00::R1_startAnger, &cEm00::R1_taunt, /* 104 */
+    &cEm00::R1_tauntFar, &cEm00::func_0023D410, &cEm00::func_0023D568, &cEm00::R1_guardHit, /* 108 */
+    &cEm00::R1_strikeBack, &cEm00::R1_attackEma2, &cEm00::R1_standUp, &cEm00::R1_pickWeapon, /* 112 */
+    &cEm00::R1_jumpToPlace, &cEm00::R1_landToPlace, &cEm00::R1_landToKeepPos, &cEm00::R1_waitOthers, /* 116 */
+    &cEm00::R1_waitPartner, &cEm00::R1_waitPartners, &cEm00::R1_jumpToPartners, &cEm00::R1_landItem, /* 120 */
+    &cEm00::R1_throwOm65, &cEm00::func_002426A0, &cEm00::R1_startFloat, &cEm00::R1_floatToPlace, /* 124 */
+    &cEm00::R1_floatShoot, &cEm00::R1_floatRapidShoot, &cEm00::R1_floatCatch, &cEm00::R1_floatFall, /* 128 */
+    &cEm00::R1_createChildren, &cEm00::R1_fireOmbb, &cEm00::R1_burrow, &cEm00::R1_waitBurrowed, /* 132 */
+    &cEm00::R1_totterAtEdge, &cEm00::R1_returnFromFall, &cEm00::R1_changeForm, &cEm00::R1_createEm1F, /* 136 */
+    &cEm00::R1_callEm0F, &cEm00::R1_takeOffSunglass, &cEm00::R1_putOnSunglass, &cEm00::R1_r302Switch, /* 140 */
+    &cEm00::R1_watchEma2, &cEm00::func_00246D18, &cEm00::func_00246F40, &cEm00::func_00247050, /* 144 */
+    &cEm00::func_00247218, &cEm00::R1_waitStart, &cEm00::func_002477F0, &cEm00::func_00247588, /* 148 */
+    &cEm00::func_00247708, &cEm00::R1_sitChair, &cEm00::R1_em65Separate, &cEm00::func_00247E60, /* 152 */
+    &cEm00::R1_waitAndStep, &cEm00::R1_step, &cEm00::R1_jumpBack, &cEm00::R1_dizzy, /* 156 */
+    &cEm00::R1_floatToCenter, &cEm00::R1_arenaStand, &cEm00::R1_arenaMove, &cEm00::R1_arenaBlow, /* 160 */
+    &cEm00::R1_arenaMoveToPlayer, &cEm00::R1_arenaDown, &cEm00::R1_arenaShoot, &cEm00::func_0024AA68, /* 164 */
+    &cEm00::R1_arenaCatch, &cEm00::R1_arenaChangeSide, &cEm00::func_0024B218, &cEm00::R1_arenaTurnBlow, /* 168 */
+    &cEm00::R1_callEm20, &cEm00::func_0023A138 /* 172 */
+};
+
+static void (cEm00::*R1_damage_func[])() = {
+    &cEm00::R1_damageLight, &cEm00::R1_damageHeavy, &cEm00::R1_damageSide, &cEm00::R1_damageBlowBack,
+    &cEm00::R1_damageBlowFar, &cEm00::R1_damageBlowAway, &cEm00::R1_damagePulled, &cEm00::func_00253DE8,
+    &cEm00::R1_damageLaunch, &cEm00::R1_damageJumpOut, &cEm00::R1_damageSlam, &cEm00::R1_damageFloat,
+    &cEm00::R1_damageHead, &cEm00::R1_damageStandUp, &cEm00::R1_damageLie, &cEm00::R1_damageDizzy,
+    &cEm00::func_00258C40, &cEm00::R1_damageAnger, &cEm00::R1_damageTurn, &cEm00::R1_damageFlat,
+    &cEm00::R1_damageRecover, &cEm00::R1_damageEscaped, &cEm00::R1_damageLieLong, &cEm00::R1_damageWall,
+    &cEm00::R1_damageFlyAway, &cEm00::R1_damageEm75, &cEm00::R1_damageEm6a, &cEm00::R1_damageEm6aDir,
+    &cEm00::R1_catched28, &cEm00::R1_catched29, &cEm00::R1_catched30, &cEm00::R1_catched31,
+    &cEm00::R1_catched32, &cEm00::R1_catched33, &cEm00::R1_catched34, &cEm00::R1_damageThrown,
+    &cEm00::R1_catched36, &cEm00::R1_catched37, &cEm00::R1_catched38, &cEm00::R1_catched39
+};
+
+static void (cEm00::*R1_die_func[])() = {
+    &cEm00::R1_die, &cEm00::R1_dieLying, &cEm00::R1_dieVanish, &cEm00::R1_dieDevilEvent,
+    &cEm00::R1_dieCatched
+};
+
+/* GUESS: the names and the type of the second; nothing in the game uses these two */
+static int UnusedTime = 30;
+static int UnusedNo = 0;
+
 /* seven places; the nearest one is taken. GUESS: the name */
 static cVec PlaceTbl[7] = {
     cVec(-1.157f, 0.0f, -21.0f),
@@ -4025,7 +4101,8 @@ void cEm00::entryPartsData() {
     }
 }
 
-INCLUDE_ASM(func_00208260__5cEm00);
+void cEm00::func_00208260() {
+}
 
 int cEm00::setupKindModel() {
     int no = GetEm00CharIndex((eObjId)m_Id, (eObjId)field_0x564);
@@ -4311,8 +4388,6 @@ void cEm00::Release() {
     }
     g_CollSolidManage.ReleaseUnit(this);
 }
-
-extern void (cEm00::*R0_em_func[])(); /* by m_Rno0 */
 
 void cEm00::Move() {
     if (bitCkTop(Sys.m_StopFlag, 1)) {
@@ -8240,10 +8315,6 @@ void cEm00::clearBlows() {
     field_0x690->m_Damage = 0;
     field_0x690->SetDamageCollActive(false);
 }
-
-extern void (cEm00::*R1_act_func[])();    /* by m_Rno1 */
-extern void (cEm00::*R1_damage_func[])(); /* by m_Rno1 */
-extern void (cEm00::*R1_die_func[])();    /* by m_Rno1 */
 
 void cEm00::R0_act() {
     m_NearerNum = g_EmManage.getNearRank(this);
