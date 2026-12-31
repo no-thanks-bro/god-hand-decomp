@@ -5,7 +5,13 @@
       In this version two uses come from `p` at `y += 1.2f` and in the last loop; exactly these are wrong: the game reads 0x34($sp) there and makes sp + 0x30 anew.
    So wanted: three more uses of pos (one inside the loop over the lines counts two) that leave no code, with `pos[0].y += 1.2f` and isHitLine(.., pos, ..).
    Excluded for that: getters, references, a wrapper of ChkLine, pairs, i + i or a local for the number of the point; p[1] to p[9] (78%).
-   31 December 2026: the option -mvu0-use-vf0-vf15 changes nothing; 48 mixtures of p and pos were compared with it, none is better than this one. */
+   31 December 2026: the option -mvu0-use-vf0-vf15 changes nothing; 48 mixtures of p and pos were compared with it, none is better than this one.
+   Later the same day: the use of pos in the last call is `pos` written directly (sp + 0x30 is made anew only then), so 29 uses are really all that the code shows. pos counts with its double length because
+   the second cse writes a REG_EQUAL note (sp + 48) at the copy behind the constructor (`addiu $v0; daddu $s6, $v0`); the temporary at 0xF0 ($s7, 16 uses, length 564) has no such note. Without the note pos has
+   4 * 29 / 557 = 208 and is first at once. So wanted: either three uses more, or a form in which this copy gets no note.
+   Without effect: do { } while (0) around both ChkLine blocks, the body, the loop, the first store (84 to 94%). permute.py from the form with pos in `y += 1.2f` and in the last call: 94.9 to 96.1% in 6 minutes.
+   Also without effect: `p = pos` in each arm, p only in front of the loop over the lines, lineNum set first or declared first; `cVec &start = pos[0]` 94.7%; pos in front of the first test 68%.
+   Not tried: a statement or a call that stands twice in both arms of an `if` (that was the cause in four other functions of this day). */
 static inline bool isHideOm(cOmBase *p) { return bitTest(p->m_OmFlag, cOmBase::OM_FLAG_HIDE); }
 static inline bool isHit(cGameObj *p, cVec *v, int n) { return p->m_Box.isHitLine(p->m_Mtx, v, n); }
 void HideModelMgr::move() {

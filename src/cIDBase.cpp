@@ -22,8 +22,8 @@
 #define SCREEN_CENTER_Y 224.0f
 
 /* what stands for a part that a group does not have */
-extern cIDParam DefaultParam;
-extern cIDWork DefaultWork;
+cIDParam DefaultParam;
+cIDWork DefaultWork;
 
 cIDBase::cIDBase() {
     clear();
@@ -901,14 +901,10 @@ int cIDBase::getPosLine(f32 *pX, f32 *pY, cIDWork *pWork, f32 rate) {
 
 INCLUDE_ASM(restartWorkAnim__7cIDBaseP7cIDWorkUs);
 
-INCLUDE_ASM(func_002ACBE8);
-
-void cMessDrawFont::setFlag(int flag, int on) {
+inline void cMessDrawFont::setFlag(int flag, int on) {
     if (on) {
         m_Flag |= flag;
     } else {
         m_Flag &= ~flag;
     }
 }
-
-INCLUDE_ASM(func_002ACC50);
