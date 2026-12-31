@@ -78,11 +78,6 @@ public:
     virtual void setPos(const cVec &pos);
     virtual void setRot(const cVec &rot);
     void setPickUpButton(f32 distance);
-    /* GUESS: the name; the sounds when it breaks and when it is hit, -1 = none */
-    void setSe(int breakSe, int damageSe) {
-        m_DamageSe = damageSe;
-        m_BreakSe = breakSe;
-    }
     bool isItem() const;
     virtual void setBreak() {}
     virtual bool isClip() const {
@@ -106,6 +101,12 @@ public:
     s16 m_BreakSe;                /* 0x5F6: -1 = none */
     /* size 0x600 */
 };
+
+/* GUESS: the name; the sounds when it breaks and when it is hit, -1 = none */
+inline void initSe(cOmBase *obj, int breakSe, int damageSe) {
+    obj->m_DamageSe = damageSe;
+    obj->m_BreakSe = breakSe;
+}
 
 /* a state of an object, in the table that its Move calls by m_Rno0. GUESS: the name */
 typedef void (cOmBase::*OM_FUNC)();

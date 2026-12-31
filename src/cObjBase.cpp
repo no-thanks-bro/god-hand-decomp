@@ -329,10 +329,12 @@ void cObjBase::SetSeqEffect() {
     }
 }
 
-
 /* Finds the picture and the shape of an object in its file. GUESS: the game removed this function; known are only its texts */
 int cObjBase::setupFileModel(int no) {
     const SCR_HEADER *model = (const SCR_HEADER *)SearchData(m_pData, "MD", no);
+    if (!model) {
+        return 0;
+    }
     u32 tex = (u32)SearchData(m_pData, "TM3", no);
     if (!tex) {
         tex = (u32)SearchData(m_pData, "T32", no);

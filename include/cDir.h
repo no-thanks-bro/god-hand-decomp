@@ -43,7 +43,8 @@ public:
     void *loadFile(const char *fname);
     void read(const char *path, void *buf);
     u32 getSize(ENTRY *p);
-    void readHost(const char *path, char *list); /* GUESS: the name; the game does not have it any more */
+    void readHost(const char *path); /* GUESS: the names of these two; the game does not have them any more */
+    void addHostFile(char *list, const char *path, const char *name);
 
 private:
     ENTRY *m_pEntry;    /* 0x00 */

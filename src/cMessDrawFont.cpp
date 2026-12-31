@@ -1246,7 +1246,7 @@ void MessScript::startClose() {
     }
 }
 
-/* The picture of the letters. GUESS: the game removed this function; known is only its text */
-u32 *getMessTexture() {
-    return SearchData(Sys.m_pSysData, "TM3", 0);
+/* Is there a picture for the texts? GUESS: the game removed this function; known is only its text */
+bool isMessTexture() {
+    return SearchData(Sys.m_pSysData, "TM3", 0) != 0;
 }

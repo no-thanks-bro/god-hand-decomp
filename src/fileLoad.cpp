@@ -49,24 +49,26 @@ int cDir::init(const char *path) {
     return 1;
 }
 
-/* Lists the files of a directory on the computer of the programmers; that of the modules becomes the one of the tools.
-   GUESS: the game removed this function; known are only its texts and about the size of its frame */
-void cDir::readHost(const char *path, char *list) {
+/* Reads an entry of a directory on the computer of the programmers.
+   GUESS: the game removed this function; known are only its text and the size of its frame */
+void cDir::readHost(const char *path) {
     sce_dirent entry;
-    int ret;
-    int fd = sceDopen(path);
-
-    while ((ret = sceDread(fd, &entry)) > 0) {
+    int ret = sceDread(sceDopen(path), &entry);
+    if (ret <= 0) {
+        printf("cDir::sceDread End code[%d]\n", ret);
     }
-    printf("cDir::sceDread End code[%d]\n", ret);
+}
+
+/* Adds a file to the list of a directory; that of the modules becomes the one of the tools.
+   GUESS: the game removed this function; known are only its texts */
+void cDir::addHostFile(char *list, const char *path, const char *name) {
     if (strcmp(path, "host0:d:/GodHand/data/dll") == 0) {
         path = "host0:d:/GodHand/data/dlltool";
     }
-    if (strcmp(entry.d_name, "data.afs") != 0) {
-        sprintf(list, "%s/%s", path, entry.d_name);
+    if (strcmp(name, "data.afs") != 0) {
+        sprintf(list, "%s/%s", path, name);
         strcat(list, "\\\n");
     }
-    sceDclose(fd);
 }
 
 int cDir::getFileNo(const char *path, u32 *pSize, char *) {

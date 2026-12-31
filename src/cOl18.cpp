@@ -31,7 +31,7 @@ int cOl18::Initialize() {
     m_DamageEffType = eEffDataType_0;
     m_DamageEffId = eEffId_0;
     m_BreakEffType = eEffDataType_0;
-    setSe(5, -1);
+    initSe(this, 5, -1);
     bitOn(m_OmFlag, OM_FLAG_HARD);
     cOmScrfix::Initialize();
     return 1;

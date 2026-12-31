@@ -3,6 +3,7 @@
 #include "Sys.h"
 #include "bit.h"
 #include "dbClass.h"
+#include "sifdev.h"
 #include "stdio.h"
 #include "string.h"
 
@@ -122,13 +123,16 @@ void dbClass::getDataPath(char *path, const char *name) {
     }
 }
 
-/* The name of a file on the computer of the programmers. GUESS: the game removed this function; known are only its texts */
-void dbClass::getHostPath(char *path, const char *name) {
+/* Opens a file on the computer of the programmers.
+   GUESS: the game removed this function; known are only its texts and the size of its frame */
+int dbClass::openHostFile(const char *name) {
+    char path[256];
     if (strncmp(name, "//Express5800/share", 19) == 0) {
         sprintf(path, "host0:%s", name);
     } else {
         sprintf(path, "host0:d:%s", name);
     }
+    return sceOpen(path, SCE_RDONLY);
 }
 
 /* The place of the same file on the disc. GUESS: the game removed this function; known are only its texts */
