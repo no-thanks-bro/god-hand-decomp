@@ -1,4 +1,5 @@
 #include "sde_testmenu.h"
+#include "sde_work.h"
 
 SDE_TEST_ITEM Sde_test_item_vol[] = {
     {&Sde_test_menu.m_Vol.m_MasterBgm, 0, 2, SDE_TEST_ITEM::TYPE_SHORT, SDE_TEST_ITEM::EDIT_VAL, 0, 127, 1, 10},

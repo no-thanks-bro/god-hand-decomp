@@ -63,7 +63,7 @@ What solved the rest: a local that is passed as a `short` place is an `int` in t
 the effect values in `SDE_EFX` are signed, their test is `x < 0 || x > MAX`. For the end of the file: its literals begin with `bad_alloc` (`<string>`) and have `out of memory`, `%02d` behind those of `SdeTestMenuDisp`: nothing here uses them.
 
 **`sde_system`**: complete; `#include <new>` first gives "bad_alloc", its `.data` begins with `deciBelTbl` (0x3f2060), its `.bss` with `Sde_player` (0x76a600), that of `sde_ssq` with `Sde_voice_out` (0x76a9c0). The methods of `ADX_WORK` and `AIX_WORK` (`include/cAdx.h`) do the work of `cAdx`.
-`sde_ssq` (0x375860, should be called `sde_ssq`: the entry in `config/compiler.json` has to change with it; `include/sde_ssq.h`): calls of the IOP, the sequences, the inner half of the streams, the start of all work, the curves of the distance and the table of the pan. `SdeStrTrkPlay` wanted a local for the value of `m_Attr` in front of the test before it. Open and parked: `SdeRnd` (86.4%), `SdePanVolGet` (97.0%), only registers or one place in the order.
+`sde_ssq` (0x375860, should be called `sde_ssq`: the entry in `config/compiler.json` has to change with it; `include/sde_ssq.h`): calls of the IOP, the sequences, the inner half of the streams, the start of all work, the curves of the distance and the table of the pan. `SdeStrTrkPlay` wanted a local for the value of `m_Attr` in front of the test before it. `SdeRnd` wanted a `union` for the number it returns; `SdePanVolGet` that its table is `const` (`.rodata`).
 A sequence is a list of commands of 0x10 bytes (`SDE_SSQ_CMD`, functions in `Sde_ssq_cmd`); `m_OwnerId`, `m_OwnerNo`, `m_OwnerTrk` of a request or voice
 name the sequence or stream it belongs to. `func_00378540` is `SdeTestMenuInit`.
 
@@ -79,3 +79,7 @@ and the parked `SdeTestEfxDisp` falls from 75.8 to 21.1%. So their loops ask for
 
 **The test menu is four files** (split and landed 31 December 2026). The files: `sde_testmenu` (the menu; ends with "%02d", "out of memory"), `sde_testsnd` (0x378aa8), `sde_testvol` (0x37ac68), `sde_testefx` (0x37b5e0). What showed the borders: equal texts twice (the compiler joins those of one file),
 "out of memory" (a template of `<string>`, written at the end of a file) and a string at a multiple of 16 behind a jump table that ends 8 bytes earlier (`.rodata` of a file begins at a multiple of 16, a string at one of 8).
+
+**Next for `SdeChannelGetPrio` and the `goto vol`:** `process/tools/mini_variants.py` compiles about 250 forms per second of a function that needs few declarations; both are small enough. A macro with `do { } while (0)` around the arms of `...EditVol` is not tried yet. For the lowest priority: `do { } while (0)`, a macro, templates and inline functions by reference around the comparison give 97.73% or less.
+
+**The work of the driver** (`.bss` of `sde_ssq`, complete): declared once, in the order of the memory, in `include/sde_work.h`; a source that uses it includes that. Two buffers of 0x800 for the sound processor (orders 0x76a9c0, states 0x76b1c0), then requests, channels, voices and the tables of headers.

@@ -5,9 +5,25 @@
 #include "sde_ssq.h"
 #include "sde_str.h"
 #include "sde_system.h"
+#include "sde_work.h"
 #include "sde_testmenu.h"
 #include "include_asm.h"
 
+SDE_VOICE_OUT Sde_voice_out[SDE_VOICE_HARD];
+SDE_STR_OUT Sde_str_out[SDE_STR_MAX];
+SDE_EFX Sde_efx_out[SDE_SYSTEM_WORK::CORE_MAX];
+int Sde_iop_order[SDE_IOP_ORDER_NUM];
+SDE_VOICE_STAT Sde_voice_stat[SDE_VOICE_HARD];
+SDE_STR_STAT Sde_str_stat[SDE_STR_MAX];
+SDE_EFX Sde_efx_stat[SDE_SYSTEM_WORK::CORE_MAX];
+int Sde_iop_stat[SDE_IOP_STAT_NUM];
+SDE_ISS_REQ Sde_iss_req[SDE_ISS_REQ_MAX];
+SDE_CHANNEL Sde_channel[SDE_VOICE_MAX];
+SDE_VOICE Sde_voice[SDE_VOICE_MAX];
+SDE_ISS_HED Sde_iss_hed[SDE_ISS_BLK_MAX];
+SDE_STR_HED Sde_str_hed[SDE_STR_BLK_MAX];
+SDE_STR_REQ Sde_str_req[SDE_STR_REQ_MAX];
+SDE_STR_WORK Sde_str_work[SDE_STR_MAX];
 SDE_SSQ_HED Sde_ssq_hed[SDE_SSQ_BLK_MAX];
 SDE_SSQ_REQ Sde_ssq_req[SDE_SSQ_REQ_MAX];
 SDE_SSQ_WORK Sde_ssq_work[SDE_SSQ_MAX];
@@ -1171,7 +1187,26 @@ void SdeVoiceWorkInit() {
     }
 }
 
-INCLUDE_ASM(SdeRnd);
+unsigned char SdeRnd() {
+    SDE_SYSTEM_WORK *sys = &Sde_system;
+    union {
+        unsigned short s;
+        unsigned char b[2];
+    } rnd;
+    short x = (short)sys->m_Rnd * 3;
+
+    x >>= 8;
+    rnd.s = sys->m_Rnd;
+    rnd.s += x;
+    int next = (rnd.s & 0xFF) | ((x & 0xFF) << 8);
+    rnd.s = next;
+    if (sys->m_Rnd == (short)next) {
+        next = sys->m_Rnd;
+        next++;
+    }
+    sys->m_Rnd = next;
+    return rnd.b[0];
+}
 
 int SdeSndIdGet() {
     SDE_SYSTEM_WORK *sys = &Sde_system;
@@ -1223,7 +1258,7 @@ short SdeVolMul(short vol, short adj) {
     return val * adj / SDE_FADE_VOL_MAX;
 }
 
-float Sde_pan_tbl[361][2] = {
+const float Sde_pan_tbl[361][2] = {
     {1.0f, 0.0f}, {0.9999619f, 0.008726535f}, {0.9998477f, 0.017452406f}, {0.99965733f, 0.026176948f},
     {0.99939084f, 0.034899496f}, {0.99904823f, 0.043619387f}, {0.9986295f, 0.052335955f}, {0.9981348f, 0.06104854f},
     {0.9975641f, 0.06975647f}, {0.9969173f, 0.0784591f}, {0.9961947f, 0.087155744f}, {0.9953962f, 0.09584575f},
@@ -1317,7 +1352,23 @@ float Sde_pan_tbl[361][2] = {
     {-1.0f, 0.0f},
 };
 
-INCLUDE_ASM(SdePanVolGet);
+void SdePanVolGet(unsigned short ang, float *left, float *right) {
+    int turn = ang / 360;
+    int no = ang % 360;
+
+    if (turn & 1) {
+        no = 360 - no;
+        float l = Sde_pan_tbl[no][0];
+        float r = -Sde_pan_tbl[no][1];
+        *left = l;
+        *right = r;
+    } else {
+        float l = Sde_pan_tbl[no][0];
+        float r = Sde_pan_tbl[no][1];
+        *left = l;
+        *right = r;
+    }
+}
 
 int SdeAngToPan(short ang, short *pan) {
     int val = ang;

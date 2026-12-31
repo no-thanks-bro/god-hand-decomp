@@ -135,11 +135,8 @@ enum {
 
 extern SDE_SYSTEM_WORK Sde_system;
 extern SDE_RPC Sde_rpc;
-extern float Sde_pan_tbl[361][2]; /* volume of the left and the right side, in steps of half a degree */
+extern const float Sde_pan_tbl[361][2]; /* volume of the left and the right side, in steps of half a degree */
 extern short deciBelTbl[128];      /* the volume 0 to 127 in tenths of a decibel */
-extern SDE_EFX Sde_efx_out[SDE_SYSTEM_WORK::CORE_MAX]; /* behind the orders for the voices */
-extern int Sde_iop_order;
-extern int Sde_iop_stat[SDE_SYSTEM_WORK::IOP_STAT_MAX];
 
 extern "C" {
 int SdeSndIdGet();

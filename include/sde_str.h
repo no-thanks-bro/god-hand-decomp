@@ -232,12 +232,6 @@ enum {
     SDE_STR_STAT_ERROR = 0x20 /* GUESS */
 };
 
-extern SDE_STR_HED Sde_str_hed[];
-extern SDE_STR_REQ Sde_str_req[];
-extern SDE_STR_WORK Sde_str_work[];
-extern SDE_STR_STAT Sde_str_stat[];
-extern SDE_STR_OUT Sde_str_out[];
-
 extern "C" {
 void SdeStrInit();
 void SdeStrMain();

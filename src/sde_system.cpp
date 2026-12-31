@@ -9,6 +9,7 @@
 #include "sde_system.h"
 #include "sde_str.h"
 #include "sde_ssq.h"
+#include "sde_work.h"
 #include "stageData.h"
 #include <string.h>
 
@@ -1181,7 +1182,7 @@ void SdeSystemStatGet(SDE_SYSTEM_WORK *sys) {
 }
 
 void SdeSystemOrderSet(SDE_SYSTEM_WORK *sys) {
-    Sde_iop_order = sys->m_IopOrder;
+    Sde_iop_order[0] = sys->m_IopOrder;
 }
 
 void SdeSystemSend() {

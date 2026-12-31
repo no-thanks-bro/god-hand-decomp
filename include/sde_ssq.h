@@ -175,10 +175,6 @@ enum {
     SDE_SSQ_STAT_FADE = 0x4
 };
 
-extern SDE_SSQ_HED Sde_ssq_hed[SDE_SSQ_BLK_MAX];
-extern SDE_SSQ_REQ Sde_ssq_req[SDE_SSQ_REQ_MAX];
-extern SDE_SSQ_WORK Sde_ssq_work[SDE_SSQ_MAX];
-
 extern "C" {
 void SdeSsqDataSet(short blk, SDE_ISS_FILE *file, int a, int b);
 void SdeSsqDataClear(short blk);

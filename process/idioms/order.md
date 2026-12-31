@@ -93,5 +93,6 @@ instruction (the longest chain behind it), then its place in the source. `cc.py`
 
 **One store of a row of equal ones stands in front of the others** (constructor, `sw $zero` / `sb $zero`): it was the last statement of ours, the pointer ends there, and the compiler takes such an instruction first. In the game
 another statement was the last one: move one that needs a constant (a float) to the end (r501 `EnemyShip::Ship`, `m_Pos.x = -17.0f`: 99.7% to MATCH). A last store as `0x20($sp)` in place of `0x20($s2)`: it stands in the caller, not in the constructor.
+- A load from a table and the address of the next load the other way round -> the table is `const` (look whether it stands in `.rodata`): then its loads do not wait for stores (`SdePanVolGet`, 97% to a match).
 - The same load stands behind two branches that follow each other (`bne; lw v1` .. `bc1f; lw v1`), ours has it once -> ours found the second superfluous (`redundant_insn`): the search back ends at a label or after 10 entries,
   deleted instructions counted. So something that vanished late lies between the two tests. An `asm volatile` between them ends it too: `fpuAbs()` for `fabsf()` (r501 `game`).

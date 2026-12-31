@@ -1,4 +1,5 @@
 #include "sde_testmenu.h"
+#include "sde_work.h"
 #include "cAdx.h"
 
 void SdeTestIss(sdeTestMenu *menu) {

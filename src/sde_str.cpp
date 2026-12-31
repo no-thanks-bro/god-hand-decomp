@@ -2,6 +2,7 @@
 
 #include "sde_str.h"
 #include "sde_system.h"
+#include "sde_work.h"
 
 void SdeIssMain() {
     SdeIssVolReset();

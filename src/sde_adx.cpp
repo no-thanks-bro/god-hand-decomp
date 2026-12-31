@@ -4,6 +4,7 @@
 #include "sde_iss.h"
 #include "cAdx.h"
 #include "sde_system.h"
+#include "sde_work.h"
 #include "sifdev.h"
 #include <stdio.h>
 #include <string.h>

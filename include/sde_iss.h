@@ -251,13 +251,6 @@ enum {
 
 struct SDE_LONG_HED;
 
-extern SDE_ISS_HED Sde_iss_hed[];
-extern SDE_ISS_REQ Sde_iss_req[SDE_ISS_REQ_MAX];
-extern SDE_CHANNEL Sde_channel[SDE_VOICE_MAX];
-extern SDE_VOICE Sde_voice[SDE_VOICE_MAX];
-extern SDE_VOICE_STAT Sde_voice_stat[SDE_VOICE_HARD];
-extern SDE_VOICE_OUT Sde_voice_out[SDE_VOICE_HARD];
-
 extern "C" {
 void SdeIssDataSet(short blk, SDE_ISS_FILE *file, int a, int b, SDE_LONG_HED *hed);
 int SdeIssTblGet(short blk, short req, SDE_ISS_TBL *tbl);
