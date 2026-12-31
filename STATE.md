@@ -1,15 +1,19 @@
 # State
 
-**Where we are: 89.20% (31 December 2026, 12:05 UTC), 12 lanes at work.** 6,029 of 6,329 functions in C++, 2,264,556 of 2,538,808 bytes; 300 functions with 274 KB are open.
-18 functions that are as a whole assembly are counted apart since today (1,380 bytes, in neither side of the number).
+**Where we are: 93.09% (31 December 2026, 13:00 UTC). Stopped at the user's wish; no agent is running, every lane is empty and landed.** 6,177 of 6,329 functions in C++, 2,363,288 of 2,538,808 bytes; 152 functions with 175 KB are open.
+18 functions that are as a whole assembly are counted apart (1,380 bytes, in neither side of the number).
 
 **Next steps**
-1. Keep the lanes supplied from `process/queue.md` ("Now in the lanes", then "Next"). After a restart: `tools/lane.sh status`, wake or launch again what was cut off.
-2. The 17 wrong leftovers (lane 11): they do not touch the hashes.
-3. FAKE places to look at again: six in `clothMove.cpp` (one cause), two in `cEma6.cpp` (one cause), `cScrSpriteDraw.cpp`, `texture.cpp` (lane 11).
+1. "continue": 12 lanes (`process/playbook.md` §3), `tools/lane.sh sync N` for each, supplied from `process/queue.md`. Begin with its part "First": about 22 KB that match since the new option and only have to be put in.
+2. Then the 16 functions that went back to `INCLUDE_ASM` with the option (`process/leads/vu0_option.md`), and `tools/retry_parked.py` once over all drafts.
+3. Finish the review of `itof` (half done, `process/leads/asm_conv_review.md`); until then it is refused.
+4. 42 FAKE places (29 this morning). To look at again: six in `clothMove.cpp` (one cause), two in `cEma6.cpp` (one cause), `cScrSpriteDraw.cpp`, six `goto` in `sde_ssq`, `beginPage`, `cScenario::execUpCut`, `EnemyShip::leave` (r501), `moveCreateObj` (`cEventActor`),
+   a member stored to itself in `cEm00::func_00249960` and `pl00::checkPlCamera` (new; not reviewed by the main session).
+5. 8 wrong leftovers in 7 files (`process/leads/leftovers.md`); they do not touch the hashes.
 
-**Speed**: 84.40 to 89.20% in 2 hours with 12 lanes (120 KB). Best: files nobody had begun and large functions above 95% with a fresh reader. Worst: one agent that spent its session on one or two stubborn functions
-(`espStrip`, the filters, the menus): since then the launch says "at most about 10 to 12 calls on one function before the others had their turn".
+**Checked** at 3a52d21b: `tools/verify.sh --clean` passes, 82 of 82 files identical, built from nothing.
+
+**Speed**: 84.40 to 93.30% in about 3 hours with 12 lanes, then 93.09% because 16 functions that had been fitted to the wrong compiler setting were taken back. What is left are mostly single hard functions, so the pace drops.
 
 ## What is known (measured during the set-up)
 
@@ -25,7 +29,7 @@
 - 855 library functions are named; 123 names are only likely (`process/notes/library_names.csv`).
 - 39 functions have more than 1,000 instructions (292 KB together), the largest 5,891.
 - Relocation order of the modules: solved (`tools/mkrel.py`, `nearest_lo`); all 81 are identical.
-- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions -fbyte-bool` for main, sound and modules, main also with `-g -fno-static-dtors`, its sound code with neither (that explains the `nop` in front of its divisions); `classFADE` is `-O0` (`docs/compiler.md`).
+- Compiler: **proven**: SN GCC 2.95.3 build 1.36, unchanged, `-O2 -G0 -fno-exceptions -fbyte-bool` for main, sound and modules, main and modules (not the sound code) with `-mvu0-use-vf0-vf15` (found 31 December 2026: 15 registers more, constants leave longer loops), main also with `-g -fno-static-dtors`, its sound code with neither (that explains the `nop` in front of its divisions); `classFADE` is `-O0` (`docs/compiler.md`).
   Globals that the game reads again after a store to a member (**decided** 25 December 2026, `docs/compiler.md`): the compiler stays unchanged, since every place has a natural form that gives the game's code. Pointers: `inline T *&X() { return g_X; }`, used as `X()->`.
   Numbers: members of one object where neighbours are used together, else an inline function that returns a reference. The changed copy would explain the same with plain variables; nothing in the game separates the two.
 
@@ -47,7 +51,7 @@
 | Compiler builds in `tools/compilers/` | there already, nothing to download |
 | Other builds of the same compiler from the public collection `decompme/compilers` (`tools/get_compilers.sh --candidates`) | allowed; all seven are there |
 | A changed copy of the compiler (`tools/late_loads.py`) | allowed by the user on the strict terms of `CLAUDE.md` §4; **not in use, decided again 31 December 2026** after a study (`process/leads/late_loads.md`): the original compiler probably lacked one rule (159 functions match with plain variables only without it), but the unchanged build gives the game's code too, through references, and only two of 225 stuck drafts would match at once |
-| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h` (`vu0MulMatrix` since 31 December 2026; `vu0Atan`, `vu0Inverse`, `vu0ClampMatrix` decided the same day, lane 1 lands them), the constructor (27 December 2026, by the user) and `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi`, `fpuTruncate`, `fpuFraction` and `fpuAbs` of `include/fpu.h`, `ExitHandler()` of `include/eekernel.h`; each reviewed twice (`process/leads/asm_*.md`, `mtx.md`). 18 whole functions apart: `README.md`. Not allowed: `itof`, `fpuRemainder` (two places in one file, partly ordinary instructions): r501 `Move` and `MoveScroll` stay open |
+| Small assembly helpers that the original programmers wrote themselves | allowed, only when certain: the four conditions of `CLAUDE.md` §4. In use: the operations of `include/vu0.h` (`vu0MulMatrix` since 31 December 2026; `vu0Atan`, `vu0Inverse`, `vu0ClampMatrix` the same day), the constructor (27 December 2026, by the user) and `operator-` of `include/vec.h`, `fpuSqrt`, `ftoi`, `fpuTruncate`, `fpuFraction` and `fpuAbs` of `include/fpu.h`, `ExitHandler()` of `include/eekernel.h`; each reviewed twice (`process/leads/asm_*.md`, `mtx.md`). 18 whole functions apart: `README.md`. Not allowed: `itof` (same words as the compiler's own; a new review of two more functions is half done), `fpuRemainder` (two places in one file, partly ordinary instructions): r501 `Move` and `MoveScroll` stay open |
 
 ## Progress log (one line per checkpoint)
 
@@ -62,3 +66,4 @@
 - 2026-12-27: 63.41%, 4,700 functions; `fpuAbs` and the constructor of `cVec` decided; `dbObj`, `ColiseumBattle`, the cameras, `cSubScrMap`, `cMcLoad`, 14 rooms and the largest functions of `cEm00` and `pl00` (22.5, 21.9 and 10.8 KB); the constant that held up the filters is explained.
 - 2026-12-27: 84.40%, 5,842 functions; poker and black jack, 14 more rooms, `cEm00` but for three functions, the cloth, the menus, texture memory, music scenes; `vu0.h` names what it reads; `retry_parked.py` knows `static` functions.
 - 2026-12-31: 89.20%, 6,029 functions; product of two matrices, fraction and the end of an interrupt handler decided after two reviews, 18 whole functions apart; headers of the C++ string; the sound code has a `bool` of four bytes (`-fno-byte-bool`); cloth, dog race, `IK`, `cScenario`, `obb`, r020 complete; compiler stays unchanged.
+- 2026-12-31: 93.09%, 6,177 functions; the option `-mvu0-use-vf0-vf15` found and set (16 functions gained, 16 fitted ones taken back); inline functions of the sound files compared in sections of their own; slot machines, cockpit roulette, `esp01`, `esp08`, `esp18`, `sde_aix`, more rooms complete.

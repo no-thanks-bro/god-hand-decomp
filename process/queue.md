@@ -3,33 +3,48 @@
 Written by the main session. A part is `open`, or `lane N` while an agent works on it. Delete done parts at each checkpoint. Notes of a part: `process/leads/<name>.md`; drafts that nearly match: `process/parked/<unit>/`.
 Numbers: open bytes (open functions), 27 December 2026.
 
-## Now in the lanes (31 December 2026, 12:05 UTC)
+## Now in the lanes
 
-| lane | part |
+Nothing: all agents were stopped on 31 December 2026, 13:00 UTC, at the user's wish. All lanes are empty but where `STATE.md` says otherwise. `tools/lane.sh sync N` first; every launch says "use the full path of your lane in every command"
+and "at most about 10 to 12 calls on one function before the others had their turn". "Excluded" in an old note is not reliable.
+
+## First: what matches since `-mvu0-use-vf0-vf15` is in the build
+
+The option is on main since 3a52d21b, for all C++ files but the ten `sde_*` (`process/leads/vu0_option.md`; the tools have it by default, `--add` is not needed any more). About 22 KB match with it, by the reports of the lanes, and are only to be put in (one or two agents):
+
+| where | what |
 | --- | --- |
-| 1 | three blocks (`capVu0Atan2`, `MtxInverse`, `setLightMatrix`), r501 19,048 (19), r505, `cModel::makePacketScr`, `selectLight` |
-| 2 | `HideModelMgr::move`, `StepDealCard`, `cCockRader`, `cSubScrGodReel`, `cSubScrWaza`, `cCockRoulette`, `cSubScrMenu` |
-| 3 | objects: `cOl40`, `KageDraw`, `cOm5a`, `cEm63`, `R0_break` of four (`cScrPiece::move`), `cOm59`, small ones |
-| 4 | `pl00`, `cEm00`, `slot_reel`, `Slot1`, `Poker`, `esp03` |
-| 5 | `espBase::init`, `espWork`, then part Q: `esp18`, `esp08`, `esp01`, `esp07`, `esp31`, `esp06::blur`, `esp36`, `esp21`, `espSys` |
-| 6 | `cGame`, `cEmManage`, `file_2b2438`, `cSceAtManager`, then `cMcSave`, `cMcBoot`, `cMcSys`, `cCoreSave`, `cSaveManager` |
-| 7 | constants in and out of loops: `espStrip` 14,304 (3), `Cloth::calcForce`, `PullEmitter` and others |
-| 8 | `Quaternion_2` 6,180 (7), the nearly right ones of `Quaternion` and `mesh` |
-| 9 | the rest of the sound code, `searchNearPoint`, `cSnd`, `MoveBgmHit` |
-| 10 | small system files (`bg_mode` to `dbObj`) |
-| 11 | wrong leftovers; `texture`, `main`, `setScrollFlagScrollLayer`, `tim2`, `cCollisionScroll` |
-| 12 | the rooms of part M |
+| `espStrip` | `Trans` and `TransSmooth` (14 KB; their three inline functions go once into `include/mtx.h`) |
+| `espWork` | `calcCorner`, `TransEsp` |
+| r501 | `EmControlTask` (2,000 bytes) |
+| `cSubScrShopMain`, `cIDBase` | `move`; `restartWorkAnim` (lane 2 has both as MATCH, lane 6 measured 99.2% before that landing) |
+| `cSubScr` | `Draw_Line_sc`; two functions move to `Quaternion_2.cpp` first, the steps stand in its head |
+| `cMcSave`, `cSceAtManager`, `cMovie` | `fileLoad`; `getJumpUpPoint`; `Move` |
+| r301CannonGame | `ChkCannonBallReflect`: comes back with `IsFlag` returning `bool` in `include/r301CannonBall.h` (`rooms.md`, last section) |
+
+Then `tools/retry_parked.py` over all parked drafts once, and the 16 functions that went back to `INCLUDE_ASM` because they had been fitted to the old limit (list in `vu0_option.md`): take their odd forms back first.
+`loadSet` and `loadTim2` probably have one cause.
 
 ## Next
 
-1. **Filters** (`classCFILTER_TAG`, about 15 KB): `drawDepthBlur` 71.7% and `drawDepthBlur2` 68.0% (an always-zero variable of unknown origin is missing: probably an inline function with a parameter that is 0), `drawCrossBlur` (95.6%), `makeClut`, `loadClutAlpha` 99.31%, `clearSmall` 91.38%, with the FAKE in `Fil_clut_set` (`filter.md`).
-2. **Shop**: `cSubScrShopMain::moveSkill` 98.53%, `move` 89.1% (only the third loop).
-3. **`cIDBase`**: four parked, 0x2acbe8 and 0x2acc50 not begun.
-4. What the lanes above give back, always to a fresh `decomp-wall` agent, several functions of different files per agent.
+1. **r501**: `game` (36.4%), then `BossControlTask` (97.4%, waits for its literals), `EnemyShipTask` (57.7%, causes noted), `Move` and `MoveScroll` with C++ around `fpuFraction`, the FAKE in `EnemyShip::leave`, a place for the inline jump tables in `tools/deadstrip.py`.
+2. **Filters** (`classCFILTER_TAG`, 15 KB): `drawDepthBlur` 99.2% and `drawDepthBlur2` 97.1% (both need `#include "fpu.h"` to compile), `makeClut`, `loadClutAlpha` (`filter.md`).
+3. **Effects**: `esp03::Trans` 99.70% (order of the first instructions of the FRAME lines), `esp03::setup` 99.02%, `espBase::init` 99.75%, `stepColor` 96.5%, `esp31`, `esp36`, `esp21`, `espSys` (8 small), `esp07::Trans` 84.7%, `esp06::blur`. Try on all of them the test of a corner
+   as two tests, `if (x..) {..} else if (y..) {..}` (`effects.md`).
+4. **Menus**: `cSubScrWaza::move` 97.23% and `moveSkill` 98.53% (try `if (A) { n++; } else if (B) { n++; }` in place of `||`, `cSubScrBase.md`), `cSubScrMenu::move` 97.18%, `HideModelMgr::move` 99.47%, `moveColiseum` 95.65%, `cIDBase::transBoard`, 0x2acbe8, 0x2acc50, `cActionButton::move` 99.32%, `JukeBox::DispBgm`.
+5. **Objects**: `cGameObj` (13 functions, both drafts need repair to compile), `cEmManage` 0x291010, `roomInit` and the rest of `cGame`, `cOl40::Initialize`, `KageDraw`, `cOmBase::checkDamage` 93.4%, `cOmTrump::Initialize`, `cOmSub::setVibration`, `ColiseumEmSelect::SetStatus` 99.17%, `cEventFilter` 96.45%, `cEventScrLayer`.
+6. **Saving**: `makeSaveData` 99.2%, `cMcBoot::fileLoad` 91.3%, `endKurohukuBattle` 95.5%, `continueGame` 81.6%, `waitPad`, `moveWaitKey`.
+7. **Pictures and motion**: `Gp_draw_fan` 97.83%, `setTransImage` and `setTransClut` 99.2%, `makePacketScr` (back to the plain form first), `readMotionCurveKeys`, `getMotionCurve`, `selectLight`, `searchNearLine`, `MESH::setTexture`, `drawText`, `PathFinding::search` 97.14%, r505 `ElectricTask`.
+8. **`texture`, `tim2`, `setScrollFlagScrollLayer`, `cCollisionScroll`, `main`, `scroll_set`** (many drafts do not compile as they stand).
+9. **Sound**: `MoveBgmHit` 95.21%, `InitRoom` 96.38%, `InitAdx` 98.89% (`cSnd.md`; where it says "from $LC35 on (never tried above ... $LC39)" read `$LC40`), `searchNearPoint`, the open ones of `sde_ssq` with its six `goto`, `sde_adxt`, `sde_acx`, `sde_adx`, `sde_system`, `sde_testmenu`.
+10. **Rooms**: r601 `taskBattle` 97.37%, r700 `taskLight` 98.4%, r300 `taskMachines` 46.6%, r000 `taskTicketDoor`; `cEm00` 0x268dc8 98.55%, `kickBomb` 97.37%, `offSunglass`.
+11. **Not begun**: `bg_mode`, `classFADE`, `getInitSeqPtr`, `getSize`, `dbEffErr`, `tty`, `hitCheckQuad`, `moveCreateObj` of `dbObj`.
+12. **Study**: finish the review of `itof` (`asm_conv_review.md`: what is not checked stands there). It is refused until then. Waiting for it: `createSaveItem`, `translateSaveItem`, `cEmSetParam` (3).
 
 ## Reserve
 
 1. In one step, when no lane has open work on it: the names of the motion members of `cObjBase` (list in `Quaternion.md`, 56 users).
+2. A line in `docs/compiler.md`: the original compiler probably lacked one rule about loads (`late_loads.md`).
 
 ## Tools
 
