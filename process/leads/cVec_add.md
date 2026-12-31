@@ -21,6 +21,15 @@ Nothing new is added: the statement of `vu0AddVectorXYZ` moves into the operator
   `func_001191A0`, `R1_catched07`, `13`, `14` of `pl00` then fail. Only the body in the operator fits all of them.
 - To land: the text above, `vu0AddVectorXYZ` out of `include/vu0.h` and `README.md`, `operator+=` into the list of `check_rules.py` beside `operator-`, `p->m_Pos += dir;` in `clothMove.cpp`, `pos += trans;` in `cModel.cpp`.
 
+## A third function needs it: `CannonGame::game` of r501 (31 December 2026, found without knowing this page)
+
+The complete change is `process/leads/cVec_add.patch` (`git apply`): `vec.h`, `vu0.h`, `check_rules.py`, `README.md`, `cModel.cpp`, `clothMove.cpp` (its FAKE goes), `r501.cpp` with `game`, `cCamManager::getSubScrCamera()`.
+
+- **Whole build with the patch**: 82 of 82 files identical, no function lost, one more: `CannonGame::game` (4,724 bytes, 1,181 instructions). With the helper it stays at 99.92%: one `sw` of an address stands four instructions too early.
+- Why, from the numbers of `loop.c`: `a + b` is `cVec(*this) += o`, and the address of the temporary (`m_pShip->m_Ship.WorldPosition()`) lives until the result is copied: 17 with the helper, 67 * 17 = 1139 against 999 instructions, so it leaves
+  the loop in the first run. In the game it leaves in the second run (its `sw` stands behind the constant pi / 180, which the first run takes out): the life is 12 to 14. With the body in the operator it is 13.
+- C++ around the helper, on the whole room: `operator+` that calls the helper itself, or with a local vector and `+=`: `game` 88.4%, and `UFO::move` and `UFO::WorldPosition`, which match now, are lost (99.5 and 89.4%).
+- So three functions of three files ask for it, for two different reasons (the operand's address in `ClothMove` and `selectLight`, the temporary of `operator+` here). Two agents came to the same text apart from each other; one whose task is to refute it has not looked yet.
 ## Second review (31 December 2026): not refuted
 
 Made to refute the proposal, by an agent that had no part in it, and to answer the same question for the other operators. The change was built and taken out again; it waits as a patch for the main session.

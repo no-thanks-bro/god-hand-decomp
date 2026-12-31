@@ -1,45 +1,15 @@
 /* The whole room as a draft. Compile it with `tools/try.py process/parked/r501/r501.cpp --all --image r501`.
    Everything that is whole is in src/modules/r501.cpp. Left here: game, BossControlTask, Move, MoveScroll.
-   CannonGame::game: 98.48% (1181 instructions, as the game), all places on the stack, all saved registers, hideAll and the loop over the shells are right. What brought it here, keep it:
-   - the getters Shell::isDead() (bool) and Shell::getPos(): 7 instructions more in front of gcse, so the table has 525 places in place of 521 (the game's order of the places needs 525 to 531) and
-     the loop over the shells 396 instructions in the second run of the loop pass (10.5f stays inside from 396 on);
-   - getSubCam(CamManager), a function that takes the manager: the first address and the sum share one register ($v0), so the first value of hideAll gets $v1;
-   - `cam` at the top of the function; minInt(128, 255) by value; DisplayW() and DisplayH() in the first branch; checkHit in front of moveShell; makeFlight returns a Flight.
-   Left in game(), two causes, each worked out from the passes of the compiler:
-   a) 0xE7C to 0xF34 and the two `sw` at 0xC0 and 0xE0: ONE thing. The address of CameraTarget must stay inside the loop (0xE4C, a register of the block), that of CameraTranslation goes out. Ours takes both out in the
-      second run of the loop pass: T * savings * life = 76 * 2 * 9 for Translation, 70 * 2 * 8 = 1120 for Target, against 935 instructions. So the life of Target is 6 or less there and that of Translation 7 or more (both two
-      instructions shorter than ours between the address and the copy), or T is 58 or less at Target, that is four more constants went out before it. The order of the two `sw` asks for one constant more (a whole number or an address)
-      that goes out of the outer loop between `&m_Cannon` and `sp + 0x80`; this may be one of the four. Tried without effect or worse: a local cVec for the sum, `+=` on a copy, a free function for the sum,
-      references to both constants at the top (91.8 to 98.5%).
-   b) getHitPos, 0xA60 to 0xAE8: the game has `lw $v1, 0x1B4($sp)` in the place behind both exits (`bne` 0xAD0, `bc1f` 0xAE4). Ours finds the second one superfluous, because it looks back from `bc1f` to the place
-      behind `bne` (redundant_insn of reorg.c) and deletes it. That search ends at a label or after 10 entries, deleted instructions counted: in the game a label or about 7 instructions that vanished in
-      flow or combine lie between the two tests. Not enough: inline functions around fabsf (0 left; from three on the loop is no longer turned, its test may have 30 instructions); the test as a function
-      of Flight (28 forms, all worse: the test does not come out as two plain branches); two `if`, two `return`, `for`, `while`.
-   BossControlTask (97.40%, 4 places): only the registers $s5 and $s6 of the addresses of g_CollScr and "High_WAL" are exchanged. The compiler sorts them by the number of the string: with 38 or 39 literals in front of
-   "High_WAL" in the file it matches. So the text is right, and literals are missing in front of the constructor. Compile it again after game(); do not change its text.
-   Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed, and C++ around fpuFraction gives 95.3 and 97.0 at best (process/leads/asm_conv_review.md, second review).
-   Not looked at again: Move and MoveScroll with itof(), the FAKE in EnemyShip::leave; the place of the inline jump tables in tools/deadstrip.py. */
-/* The whole room as a draft. Compile it with `tools/try.py process/parked/r501/r501.cpp --all --image r501`.
-   Everything that is whole is in src/modules/r501.cpp, EnemyShipTask since 31 December 2026 (3). Left here: game, BossControlTask, Move, MoveScroll.
-   CannonGame::game: 1181 instructions, as the game. The score is 94.0% only because eight places on the stack (0x1AC to 0x1C0) are turned round by one; the older draft with 96.4% was
-   further away. All that was unnatural is out. What brought it here, keep it:
-   - `cCamera &cam` stands at the top of the function: the address lives over the loop, gets no register and is loaded anew at each use (0xE20, 0xE88);
-   - the alpha of the word is minInt(128, 255), by value: the compiler sees 128 only behind the pass that takes constants out of loops. A plain 128 is joined with the 128 of Site::move and becomes -0x80;
-     with a function of references, or of f32, the copy `move $v1, $v0` of m_HitTimer is missing;
-   - DisplayW() and DisplayH() (references) in the first branch; m_HitTimer without a local;
-   - checkHit stands in front of moveShell; the parts for the mark, the camera and the word are written out; isHit, sink belong to EnemyShip, addDamage, WorldPosition to Ship; makeFlight returns a Flight.
-   Left in game():
-   a) hideAll: the game has the pointers in $a1, $a0, $a1 (ours $a0, $v1, $a0), the first value in $v1 (ours $v0) and &m_Panel in $a3 (ours $a2). All of it follows from one thing:
-      when registers are given inside the block, $v0 is taken near the first value. So one more value lives there, or one instruction less stands between the first two parts.
-   b) 10.5f of isHit leaves the loop over the shells here, the game loads it anew: the second run of the loop pass finds 390 instructions and 79 * 5 = 395 is enough. The loop of the game has at least 6 instructions
-      more at that time that are gone at the end (small functions, a local). Look for them in Shell::move, checkHit, isHit, damage. The swap of $f23 and $f24 and the places on the stack probably go with it.
-   c) getHitPos: the last branch of the loop (0xAE4) has `lw $v1, 0x1B4($sp)` from behind the loop, ours the first instruction of the loop. The pass that fills the places behind branches guesses "not taken" in the game.
-      Ten forms of the loop tried, all the same or worse (the test in a function of its own: worse).
-   d) from 0xE7C on the register for loaded addresses is one further than in the game ($v1, $a0, $v0 for $v0, $v1, $a0): one use more or less in front, probably c).
-   BossControlTask (97.40%, 4 places): only the registers $s5 and $s6 of the addresses of g_CollScr and "High_WAL" are exchanged. The compiler sorts them by the number of the string: with 38 or 39 literals in front of
-   "High_WAL" in the file it matches, the older draft had 19. So the text is right, and literals are missing in front of the constructor. Compile it again after game(); do not change its text.
-   Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed, and C++ around fpuFraction gives 95.3 and 97.0 at best (process/leads/asm_conv_review.md, second review). Not looked at again on 31 December 2026 (3).
-   Not looked at again: the FAKE in EnemyShip::leave; the place of the inline jump tables in tools/deadstrip.py. */
+   CannonGame::game: MATCHES as soon as `cVec::operator+=` holds its four instructions itself (process/leads/cVec_add.md, the patch beside it has everything, checked with a whole build); without that 99.92%, one `sw` four places too early.
+     In the text: the test in getHitPos uses fpuAbs(), not fabsf(): the compiler does not look past it for the same load in front, so the load stands behind both exits, as in the game.
+   BossControlTask (97.40%, 4 places): only the registers $s5 and $s6 of the addresses of g_CollScr and "High_WAL" are exchanged. The compiler sorts them by the number of the string. Tried with 0 to 149 more literals in front:
+     19, 20, 63, 64 and 121 match. game() does not change it: all literals that the game keeps are there. So 19 or 20 literals stood in inline functions that nobody calls (these get a number and leave nothing in the file).
+     Their text is not on the disc. One guess: the names of the 20 steps of result(), a getter with a `switch`, like the names of the states in EnemyShip::move (a table there counts as one more).
+   Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed. With the helpers that there are it cannot work: the game has the difference in $f0 (`sub.s $f0, $f1, $f0`), fpuFraction uses $f0 up,
+     so the compiler never puts its result there; ftoi() and itof() go through a general register. Only another form of a helper could give it, all of them were tried (process/leads/asm_conv_review.md).
+   The FAKE in EnemyShip::leave: the end of a loop must stand between setStartPos() and goToPlayer(), only in leave(), not in arrive(). At 12 other places 74.8 to 98.6% (an odd `nop` in front of the second copy). Without it the 1 of m_IsLeaving
+     is the one of the constructor (91.9%): seven forms of isLost(), six of the test in exec(), 1 as a parameter of seven types: the same. setLeaving(const bool &) loads it anew, but the store then goes one place too far to the front (98.6%).
+   The place of the inline jump tables in tools/deadstrip.py was not needed. */
 #include <new>
 #include <stl_algobase.h>
 #include "bit.h"
@@ -999,7 +969,7 @@ public:
         while (1) {
             bool isBehind = flight.m_Pos.z - z >= 0.0f;
             bool isBehindOld = flight.m_PosOld.z - z >= 0.0f;
-            if (isBehind != isBehindOld || fabsf(flight.m_Pos.z) >= 300.0f) {
+            if (isBehind != isBehindOld || fpuAbs(flight.m_Pos.z) >= 300.0f) {
                 break;
             }
             flight.m_PosOld = flight.m_Pos;
