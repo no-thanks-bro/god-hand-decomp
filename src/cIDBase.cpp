@@ -481,7 +481,7 @@ void cIDBase::transMessage(cIDWork *pWork) {
     }
     MessDrawFont.setZ(pWork->m_OtNo);
     MessDrawFont.setScale(pWork->m_DispScaleX, pWork->m_DispScaleY);
-    if (Sys.m_Language == cSys::LANGUAGE_JP) {
+    if (Sys.m_Language == cSys::LANGUAGE_JP) { /* both arms are equal, in the game too */
         MessDrawFont.setSpace(2.0f, -pWork->m_DispScaleY * 26.0f + 8.0f);
     } else {
         MessDrawFont.setSpace(2.0f, -pWork->m_DispScaleY * 26.0f + 8.0f);
@@ -510,7 +510,6 @@ void cIDBase::transMessageWindow(cIDWork *pWork) {
 }
 
 /* GUESS: the names of both */
-inline void VecApply(cVec &dst, const cMatrix &mtx, const cVec &src) { sceVu0ApplyMatrix(dst.v, mtx.m, src.v); }
 inline void getViewMtx(cMatrix &dst) { sceVu0CopyMatrix(dst.m, CamWork()->m_ViewMtx.m); }
 
 /* a part that stands in the world and always turns to the camera */
@@ -596,7 +595,7 @@ void cIDBase::transBoard(cIDWork *pWork) {
     view.m[3][2] = 0.0f;
     MtxInverse(inv, view);
     for (u16 i = 0; i < 4; i++) {
-        VecApply(pos[i], inv, pos[i]);
+        MtxApply(pos[i].v, inv.m, pos[i].v);
         sceVu0AddVector(pos[i], pos[i], m_WorldPos.v);
         pos[i].w = 1.0f;
     }
@@ -687,7 +686,7 @@ static inline f32 getDistance(const cIDPoint &a, const cIDPoint &b) {
 }
 
 /* an animation needs more than one key */
-static inline bool isAnim(const int &keyNum) {
+static inline bool isAnim(int keyNum) {
     return keyNum >= 2;
 }
 

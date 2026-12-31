@@ -146,7 +146,7 @@ void cEventSeqPlayerCommon::checkNotMotion(cEventSeq *pSeq) {
             }
         }
     found:
-        if (pSeq->m_ActorNo != actor) {
+        if (pSeq->m_ActorNo != actor) { /* both arms are equal, in the game too */
             char name[16];
 
             Sce()->getStrFromObjId(name, (eObjId)pSeq->m_ObjId);

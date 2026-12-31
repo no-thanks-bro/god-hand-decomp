@@ -156,7 +156,7 @@ void R607End() {
 static void checkEmStart() {
     for (int i = 0; i < 3; i++) {
         if (g_SceAt.isHit(i + AT_EM, SCE_HIT_IN)) {
-            for (int j = 0; j < 1; j++) {
+            for (int j = 0; j < 1; j++) { /* one enemy for each place; the loop is in the game */
                 cEmWrap em(i * 2 + j);
                 if (!em.CkActive()) {
                     em.StartAction();
@@ -479,6 +479,7 @@ static void setFlame(int no, int isOn, int isSlow) {
 }
 
 /* GUESS: the name */
+/* FAKE: a function for one comparison, with a reference; written out, the compiler puts the constant into the instruction, the game has it in a register */
 inline bool isSameKind(const int &a, const int &b) { return a == b; }
 
 /* how many enemies of the kind that brings a torch are there */

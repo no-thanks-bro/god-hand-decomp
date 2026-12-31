@@ -280,9 +280,6 @@ void LineGetNearestPos(const cVec &from1, const cVec &to1, const cVec &from2, co
 }
 
 /* one number of a row without its sign */
-inline f32 absElem(const f32 *x, int n) {
-    return x[n] < 0.0f ? -x[n] : x[n];
-}
 
 /* are two shadows on one axis apart, their centers dist from each other? */
 inline bool isApart(f32 a, f32 b, f32 dist) {
@@ -311,7 +308,7 @@ bool ObbCheckObb(const cObb &a, const cObb &b, f32 *pDist) {
             axis[0].set(a.m_Rot.m[i][0], a.m_Rot.m[i][1], a.m_Rot.m[i][2]);
             axis[1].set(b.m_Rot.m[j][0], b.m_Rot.m[j][1], b.m_Rot.m[j][2]);
             rot[i][j] = sceVu0InnerProduct(axis[0].normalize(), axis[1].normalize());
-            value = absElem(rot[i], j);
+            value = absF(rot[i][j]);
             margin = 0.001f; /* two axes that are nearly parallel */
             value += margin;
             size[i][j] = value;

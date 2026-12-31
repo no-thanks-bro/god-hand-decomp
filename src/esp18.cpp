@@ -202,7 +202,7 @@ void esp18::Trans() {
     pPacket->dma = DMA_TAG_CNT | 0x1C;
     pPacket->vif[1] = VIF1_DIRECT | 0x1C;
     pPacket->vif[0] = VIF1_NOP;
-    int tcc = 1;
+    int tcc = 1; /* FAKE: this and th as variables; with the numbers themselves two instructions are missing */
     int th = 9;
     g_pEspGifTag = 0;
     pReg = &pPacket->gif;

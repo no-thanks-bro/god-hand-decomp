@@ -235,6 +235,7 @@ static void setMachines() {
     Sce()->taskExec(taskMachines, -1);
 }
 
+/* FAKE: a function for one comparison, with a reference; written out, the code of the game is not the same */
 static inline bool isObjId(int id, const int &no) { return id == no; }
 
 /* remembers which machines the player broke */

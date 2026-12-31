@@ -5288,7 +5288,7 @@ void pl00::R1_goto() {
         }
         m_MotionPosDiff.x = 0.0f;
         m_MotionPosDiff.y = 0.0f;
-        m_MotionPosDiff.z = dist > 6.25f ? 2.0f : 1.0f;
+        m_MotionPosDiff.z = dist > 6.25f ? 2.0f : 1.0f; /* set again in the next line, in the game too */
         m_MotionPosDiff.z = 2.0f;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -11301,6 +11301,7 @@ bool pl00::isDownEm(cGameObj *obj) {
     return false;
 }
 
+/* FAKE: a function for one comparison, with a reference; written out, the code of the game is not the same */
 inline bool isCommand(const int &no, int command) { return no == command; }
 inline int &langR() { return Sys.m_Language; }
 

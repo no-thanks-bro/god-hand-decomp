@@ -615,14 +615,13 @@ cEmBase *cEmManage::SetEmAnger(cVec pos, f32 ang, f32 range, f32 angRange) {
     f32 nearest = range * range;
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        f32 limit = 2.0f;
         if (pEm == 0) continue;
         if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
         if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
         if (pEm->m_Hp <= 0) continue;
         f32 height = pos.y - pEm->m_pPos->y;
         height = absF(height);
-        if (height > limit) continue;
+        if (height > 2.0f) continue;
         f32 dist = capVu0MagnitudeSqXZ(pos, *pEm->m_pPos);
         if (dist > range * range) continue;
         diff = Turn_dest(pos, ang, *pEm->m_pPos, PI);
@@ -1181,7 +1180,7 @@ int cEmManage::startPair() {
     to *= mtx;
     to += pos;
     if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
-    pos2 = to - from;
+    pos2 = to - from; /* set again in the next line, in the game too */
     pos2 = pos.normalize();
     pos2 *= 1.8f;
     pos2 += pos;

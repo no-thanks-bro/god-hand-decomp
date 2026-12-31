@@ -564,8 +564,6 @@ bool isLightObj(int id) {
     return id == OBJ_ID_TEST_SET || id == OBJ_ID_DB;
 }
 
-/* GUESS: the name */
-inline int lesser(const int &a, const int &b) { return a < b ? a : b; }
 
 void cWorldLight::Move() {
     if (bitCk(Sys.m_StopFlag, cSys::STOP_LIGHT) || bitCk(Sys.m_StopFlag, 83)) {
@@ -670,7 +668,7 @@ void cWorldLight::Move() {
             m_Flag &= ~FLAG_CHANGE;
         }
     }
-    int num = lesser(getLightNum(), ANIM_NUM);
+    int num = min(getLightNum(), ANIM_NUM);
     for (int i = 0; i < num; i++) {
         LIGHT_DATA_TBL *pLight = getLight(i);
         LIGHT_ANIM *pAnim = getAnim(i);
@@ -854,7 +852,7 @@ ROOM_LIGHT_DATA *cWorldLight::Light_curent_set2(u32 no) {
         if (pRoom->m_pLight[i].m_Type == LIGHT_DATA_TBL::TYPE_NONE) {
             continue;
         }
-        if (pRoom->m_pLight[i].m_Area[LIGHT_DATA_TBL::AREA_ALL]) {
+        if (pRoom->m_pLight[i].m_Area[LIGHT_DATA_TBL::AREA_ALL]) { /* both arms are equal, in the game too */
             memcpy(&pWork->m_LightTbl[pWork->m_LightNum], &pRoom->m_pLight[i], sizeof(LIGHT_DATA_TBL));
         } else {
             memcpy(&pWork->m_LightTbl[pWork->m_LightNum], &pRoom->m_pLight[i], sizeof(LIGHT_DATA_TBL));

@@ -912,7 +912,7 @@ int cSceAtManager::getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY) {
         SCE_JUMP_POINT *point = &file->m_Point[unit->m_Jump.m_JumpNo];
         if (point->m_RoomNo == Sys.m_RoomNo) {
             to->set(point->m_Pos[0] * 0.01f, point->m_Pos[1] * 0.01f, point->m_Pos[2] * 0.01f);
-            f32 rate = RAD(1.0f);
+            f32 rate = RAD(1.0f); /* FAKE: the variable; with the constant itself three instructions are missing */
             *angY = point->m_AngY * rate;
             return 1;
         }

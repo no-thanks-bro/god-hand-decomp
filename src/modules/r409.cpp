@@ -544,7 +544,6 @@ void cR409::releaseBombWork() {
     }
 }
 
-inline f32 square(f32 x) { return x * x; } /* GUESS: the name */
 
 /* radius: how near the shot must come */
 void cR409::setBomb(cGameObj *pObj, f32 radius) {
@@ -559,7 +558,7 @@ void cR409::setBomb(cGameObj *pObj, f32 radius) {
     cVec hit;
     if (ChkLine(start, end, &hit, 0, 1, 0x24, 0, 0, 0, 0, 0, 0, true)) {
         cVec diff = hit - pos;
-        if (diff.magnitudeSq() <= square(radius + 0.1f)) {
+        if (diff.magnitudeSq() <= (radius + 0.1f) * (radius + 0.1f)) {
             cVec vec = start - pos;
             if (!(pObj->m_MutekiTime > 0.0f)) {
                 setBombWork(hit, vec);

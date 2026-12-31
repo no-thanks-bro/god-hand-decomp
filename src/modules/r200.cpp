@@ -39,8 +39,6 @@ enum {
 };
 
 /* GUESS: the names of these four */
-inline void flagAnd(u32 &flag, u32 mask) { flag &= mask; }
-inline void flagOff(u32 &flag, int no) { flagAnd(flag, ~(1 << no)); }
 inline bool roomFlagCk(int no) {
     if (no < cSceAtManager::FLAG_NUM) {
         return bitCkTop(&Sys.m_Flag5ec, no);
@@ -79,7 +77,7 @@ public:
                     roomFlagOff(m_OnFlag);
                 }
             } else if (roomFlagCk(m_OffFlag) && m_pObj->m_Rno1 < cOmbd::MOVE_FLY) {
-                flagOff(m_pObj->m_OmFlag, cOmBase::OM_FLAG_ACTIVE);
+                bitOff(m_pObj->m_OmFlag, cOmBase::OM_FLAG_ACTIVE);
                 roomFlagOff(m_OffFlag);
                 setRno(m_pObj, 3, 0, 0, 0);
                 m_pObj = 0;

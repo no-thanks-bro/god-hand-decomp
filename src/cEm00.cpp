@@ -2953,7 +2953,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 m_pEm53 = 0;
             }
         }
-        m_pPl03 = 0;
+        m_pPl03 = 0; /* set again in the next line, in the game too */
         m_pPl03 = CreateObj(OBJ_ID_PL03, OBJ_ID_NONE);
         if (m_pPl03) {
             m_pPl03->Initialize();
@@ -12788,7 +12788,7 @@ void cEm00::R1_walkSide() {
             }
             break;
         case OBJ_ID_EM64:
-            if (side) {
+            if (side) { /* both arms are equal, in the game too */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -12797,7 +12797,7 @@ void cEm00::R1_walkSide() {
             }
             break;
         case OBJ_ID_EM65:
-            if (side) {
+            if (side) { /* both arms are equal, in the game too */
                 motion = m_pData[3529] + (u32)m_pData;
                 seq = m_pData[3530] + (u32)m_pData;
             } else {
@@ -12834,7 +12834,7 @@ void cEm00::R1_walkSide() {
             }
             break;
         case OBJ_ID_EM23:
-            if (side) {
+            if (side) { /* both arms are equal, in the game too */
                 motion = m_pData[2894] + (u32)m_pData;
                 seq = m_pData[2895] + (u32)m_pData;
             } else {
@@ -13596,7 +13596,6 @@ void cEm00::R1_jumpThrow() {
         if (moveMotion(this)) {
             setNextAfterAttack();
         }
-        block_18:
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         break;
@@ -13611,7 +13610,7 @@ void cEm00::R1_jumpThrow() {
     case 7:
         if (m_SeqFlag & SEQ_NEXT) {
             m_pPos->y += m_WorkVec[0].y * m_MotionSpeed;
-            if (m_WorkVec[0].y <= 0.0f) {
+            if (m_WorkVec[0].y <= 0.0f) { /* both arms are equal, in the game too */
                 m_WorkVec[0].y -= m_MotionSpeed * 0.007f;
             } else {
                 m_WorkVec[0].y -= m_MotionSpeed * 0.007f;
@@ -32180,7 +32179,7 @@ void cEm00::R1_standUp() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -32189,7 +32188,7 @@ void cEm00::R1_standUp() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3529] + (u32)m_pData;
                 seq = m_pData[3530] + (u32)m_pData;
             } else {
@@ -32257,7 +32256,7 @@ void cEm00::R1_standUp() {
             }
             break;
         case OBJ_ID_EM23:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[2975] + (u32)m_pData;
                 seq = m_pData[2976] + (u32)m_pData;
             } else {
@@ -35080,7 +35079,7 @@ void cEm00::R1_createEm1F() {
             seq = m_pData[3411] + (u32)m_pData;
         }
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == 5) { /* both arms are equal, in the game too */
             SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, m_pEffectWeapon);
         } else {
             SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, m_pEffectWeapon);
@@ -42843,7 +42842,7 @@ void cEm00::R1_damageLaunch() {
         m_WorkI[1] = 0;
         switch (m_EmKind) {
         default:
-            if (irand() & 1) {
+            if (irand() & 1) { /* both arms are equal, in the game too */
                 motion = m_pData[366] + (u32)m_pData;
                 seq = m_pData[367] + (u32)m_pData;
             } else {
@@ -43072,7 +43071,7 @@ void cEm00::R1_damageLaunch() {
         m_WorkTime[0] = 1.0f;
         switch (m_EmKind) {
         default:
-            if (irand() & 1) {
+            if (irand() & 1) { /* both arms are equal, in the game too */
                 motion = m_pData[368] + (u32)m_pData;
                 seq = m_pData[369] + (u32)m_pData;
             } else {
@@ -44782,7 +44781,7 @@ void cEm00::R1_damageHead() {
             }
             break;
         case OBJ_ID_EM60:
-            if (irand() & 1) {
+            if (irand() & 1) { /* both arms are equal, in the game too */
                 motion = m_pData[3177] + (u32)m_pData;
                 seq = m_pData[3178] + (u32)m_pData;
             } else {
@@ -45023,7 +45022,7 @@ void cEm00::R1_damageStandUp() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -45032,7 +45031,7 @@ void cEm00::R1_damageStandUp() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3529] + (u32)m_pData;
                 seq = m_pData[3530] + (u32)m_pData;
             } else {
@@ -45101,7 +45100,7 @@ void cEm00::R1_damageStandUp() {
             }
             break;
         case OBJ_ID_EM23:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[2975] + (u32)m_pData;
                 seq = m_pData[2976] + (u32)m_pData;
             } else {
@@ -45832,7 +45831,7 @@ void cEm00::R1_damageAnger() {
             }
             break;
         case OBJ_ID_EM64:
-            if (irand() & 1) {
+            if (irand() & 1) { /* both arms are equal, in the game too */
                 motion = m_pData[3264] + (u32)m_pData;
                 seq = m_pData[3265] + (u32)m_pData;
             } else {
@@ -45841,7 +45840,7 @@ void cEm00::R1_damageAnger() {
             }
             break;
         case OBJ_ID_EM65:
-            if (irand() & 1) {
+            if (irand() & 1) { /* both arms are equal, in the game too */
                 motion = m_pData[3590] + (u32)m_pData;
                 seq = m_pData[3591] + (u32)m_pData;
             } else {
@@ -46193,7 +46192,7 @@ void cEm00::R1_damageFlat() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -46202,7 +46201,7 @@ void cEm00::R1_damageFlat() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3590] + (u32)m_pData;
                 seq = m_pData[3591] + (u32)m_pData;
             } else {
@@ -46264,7 +46263,7 @@ void cEm00::R1_damageFlat() {
             break;
         case OBJ_ID_EM23:
             if (m_SeqFlag & 8) {
-                if (m_SeqFlag & 0x200) {
+                if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                     motion = m_pData[2973] + (u32)m_pData;
                     seq = m_pData[2974] + (u32)m_pData;
                 } else {
@@ -46453,7 +46452,7 @@ void cEm00::R1_damageRecover() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -46462,7 +46461,7 @@ void cEm00::R1_damageRecover() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3590] + (u32)m_pData;
                 seq = m_pData[3591] + (u32)m_pData;
             } else {
@@ -46475,7 +46474,7 @@ void cEm00::R1_damageRecover() {
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[1514] + (u32)m_pData;
                 seq = m_pData[1515] + (u32)m_pData;
             } else {
@@ -46484,7 +46483,7 @@ void cEm00::R1_damageRecover() {
             }
             break;
         case OBJ_ID_EM41:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3771] + (u32)m_pData;
                 seq = m_pData[3772] + (u32)m_pData;
             } else {
@@ -46494,7 +46493,7 @@ void cEm00::R1_damageRecover() {
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[1514] + (u32)m_pData;
                 seq = m_pData[1515] + (u32)m_pData;
             } else {
@@ -46522,7 +46521,7 @@ void cEm00::R1_damageRecover() {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[390] + (u32)m_pData;
                 seq = m_pData[391] + (u32)m_pData;
             } else {
@@ -46531,7 +46530,7 @@ void cEm00::R1_damageRecover() {
             }
             break;
         case OBJ_ID_EM23:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[2975] + (u32)m_pData;
                 seq = m_pData[2976] + (u32)m_pData;
             } else {
@@ -48429,7 +48428,7 @@ void cEm00::R1_die() {
             Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 35), *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_EM60:
-            if (irand() & 1) {
+            if (irand() & 1) { /* both arms are equal, in the game too */
                 motion = m_pData[3177] + (u32)m_pData;
                 seq = m_pData[3178] + (u32)m_pData;
             } else {
@@ -48630,7 +48629,7 @@ void cEm00::R1_dieLying() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -48639,7 +48638,7 @@ void cEm00::R1_dieLying() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & 0x200) {
+            if (m_SeqFlag & 0x200) { /* both arms are equal, in the game too */
                 motion = m_pData[3590] + (u32)m_pData;
                 seq = m_pData[3591] + (u32)m_pData;
             } else {
@@ -53840,6 +53839,7 @@ void cEm00::moveEm51Texture() {
     }
 }
 
+/* FAKE: a function for one comparison, with a reference; written out, the code of the game is not the same */
 inline bool isNoHand(const int &hand) { return hand >= 2; }
 
 void cEm00::createBomb(int hand) {

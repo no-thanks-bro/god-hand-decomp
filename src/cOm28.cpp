@@ -25,7 +25,7 @@ int cOm28::Initialize() {
 
     initHp(1);
     m_pPiece = m_Piece;
-    int num = PIECE_NUM;
+    int num = PIECE_NUM; /* FAKE: the variable; with the constant itself there is one instruction more */
     m_PieceNum = num;
     m_BreakEffId = eEffId_7;
     m_DamageEffType = eEffDataType_0;

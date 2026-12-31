@@ -148,10 +148,6 @@ static inline void onFloor(PEN_INFO *p, PEN_INFO *pParent, f32 floor) {
     }
 }
 
-static inline void getDir(cVec &dir, PEN_INFO *p) {
-    dir = p->m_Dir;
-}
-
 static inline void fixPos(PEN_INFO *p) {
     if (p->m_Fix & PEN_INFO::FIX) {
         p->m_Pos = p->m_FixPos;
@@ -517,7 +513,7 @@ void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
         if (!(cloth->m_Flag & CLOTH_INFO::NO_LENGTH_FIX)) {
             diff = p->m_Pos - *pParts->m_pPos;
             if (diff.x == 0.0f && diff.y == 0.0f && diff.z == 0.0f) {
-                getDir(diff, p);
+                diff = p->m_Dir;
             } else {
                 diff = diff.normalize();
             }

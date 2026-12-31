@@ -53,6 +53,32 @@ The marks that are not named here were not tried in this round (`DogRace`, `IK`,
 - `checkNotMotion`: the four searches as an inline function with references or a struct for the place: the values stay on the stack (5%). Next: an inline that returns a number, the places in members or globals.
 - Not reached: `cEma6`, `cActionButton::move`, `main`, `isValid` (for `isValid` see `cEspVecPool::joinFree` in `idioms/regs.md`: a use that is gone after the registers are given can be a store of the same value).
 
+## The search for odd forms without a mark, 31 December 2026
+
+Two searches by script over `src/` and `include/`: one by patterns, one with the warnings of clang-tidy. "Hits" are what the scripts printed, wrong hits included; the other columns count the places that were changed in this round.
+Tested means: the plainer form was compiled and every function of the file compared with the present code. Left out: `cOmBase`, `cMcBoot`, `dbObj`, `Quaternion*`, `main`, `texture`, r501, `cSnd`.
+
+| kind | hits | made plainer | marked FAKE | comment "in the game too" |
+| --- | --- | --- | --- | --- |
+| `goto` | 34 | 0 | 0 | 0 |
+| `do { } while (0)` | 7 | 0 | 0 | 0 |
+| loop that runs once | 2 | 0 | 0 | 1 |
+| empty body of `if`, `while` | 20 | 0 | 0 | 0 |
+| `if` and `else` alike (75 with the texts blanked; 58 real ones tested, none can be joined) | 75 | 0 | 0 | 55 |
+| store to itself | 2 | 0 | 0 | 0 |
+| set twice in neighbouring lines | 9 | 0 | 0 | 3 |
+| label that nobody uses | 1 | 1 | 0 | 0 |
+| comma as a condition | 1 | 0 | 1 | 0 |
+| constant as a variable | 94 | 1 | 7 | 0 |
+| local reference | 8 | 0 | 3 | 0 |
+| `const int &`, `const f32 &` and the like | 105 | 3 | 8 | 0 |
+| inline function that can go or has a double | not counted by a script | 8 | 0 | 0 |
+
+- **Read, natural or marked before:** all hits of `goto`, `while (0)`, empty bodies, store to itself, `volatile` (8), `x + 0` (15), `x * 1` (14), casts of functions (8). The `goto next` of `cMcLoad` and `cMcSave` and the `goto disp` of the sde files were only listed, not tried.
+- **Listed, not judged one by one:** 145 unused parameters, 619 includes that clang calls unused, 155 local copies of a variable (the numbers among them were tested), 294 `== true` and the like, 292 `switch` with equal neighbours.
+- `getPrev()` / `getNext()` (4 files) and `getGroupEnd()` (11 files) need their `const int &` in most files; no mark, the same function stands in several files.
+- The three `isIdFrom()` / `isFrom()` / `isObjId()` compare a number with a constant that the game has in a register; `isInRange()` of `range.h` and `isIdInRange()` of `objId.h` do not give their code. One common function is still to be found.
+- Plainer forms that also match and were left as they are: `w2`, `h2` in `cScrSpriteDraw.cpp`, `time` in `cOmb3.cpp`, `val` in `sde_ssq.cpp`.
 ## Fourth round, 31 December 2026
 
 - **Solved.** `cEma6::dispHands`, `cEm00::dispHands`: two lanes found the same independently (`isMirror()`; the variable `isDisp` for both hands). `getInitSeqPtr`: the `if (m_CutType == 0) { continue; } else { continue; }` of its sisters. `cBgm` `isLevelSet`: `inline bool f() { return a == b && c == d; }`

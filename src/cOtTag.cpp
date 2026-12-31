@@ -276,7 +276,7 @@ void cActionButton::move() {
                 break;
             }
             break;
-        } while (next = tag->m_pNext, tag = (cOtTag *)next, next);
+        } while (next = tag->m_pNext, tag = (cOtTag *)next, next); /* FAKE: the three steps in the condition; a plain test of tag gives other code */
     }
     moveUnit();
 }

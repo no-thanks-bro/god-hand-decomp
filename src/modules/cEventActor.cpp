@@ -427,11 +427,12 @@ int cEventActor::allocateWork() {
 }
 
 /* GUESS: the names */
+/* FAKE: the reference; without it the compiler puts the constant into the instruction, the game has it in a register */
 static inline bool isIdFrom(int id, const int &min) {
     return id >= min;
 }
 
-static inline bool isIdOutside(int id, const int &min, int max) {
+static inline bool isIdOutside(int id, int min, int max) {
     return !isIdFrom(id, min) || id >= max;
 }
 

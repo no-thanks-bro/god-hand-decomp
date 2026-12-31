@@ -283,7 +283,7 @@ inline bool ckRnd(int num) { return Rnd() < num; }
 inline bool isGust() { return ckRnd(8); }
 
 void MoveFlag() {
-    const int &num = FLAG_NUM;
+    const int &num = FLAG_NUM; /* FAKE: the reference; the game turns the number into a float while it runs, with the constant itself the compiler has done it already */
     for (int i = 0; i < FLAG_NUM; i++) {
         cOl1c *flag = (cOl1c *)objbaseArray.SearchOM(FlagName[i]);
         if (flag) {

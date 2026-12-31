@@ -417,7 +417,7 @@ cR301CannonBall *cR301CannonGame::CreateCannonBall(u16 cannon) {
             cMatrix mtx;
             cVec move;
             MtxInitRotVec(mtx, rot, 0);
-            const cVec &dir = m_Move[cannon];
+            const cVec &dir = m_Move[cannon]; /* FAKE: the reference; without it the code has the same instructions, but not all at their place */
             sceVu0ApplyMatrix(move, mtx, dir);
             m_Ball[i].Create(*m_pCannon[cannon]->m_pPos, rot, 1.5f, move, m_Gravity, cannon);
             return &m_Ball[i];

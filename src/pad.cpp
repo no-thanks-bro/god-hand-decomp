@@ -315,7 +315,7 @@ void classPAD_WORK::move() {
     scePadRead(1, 0, m_Data2.m_Byte);
     m_Data2.m_Button = ~m_Data2.m_Button;
     m_Data2.m_Stick = ~m_Data2.m_Stick;
-    if (bitCk(Sys.m_StopFlag, cSys::STOP_PAD2)) {
+    if (bitCk(Sys.m_StopFlag, cSys::STOP_PAD2)) { /* both arms are equal, in the game too */
         setPad(&sys->m_Pad[1], 0);
     } else {
         setPad(&sys->m_Pad[1], 0);

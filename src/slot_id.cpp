@@ -30,7 +30,7 @@ void SlotId::initialize(eIdNo no) {
     for (i = 0; i < MESS_WORK_NUM; i++) {
         m_MessWork[i].Initialize(m_MessId.getIDWork(i));
     }
-    if (Sys.m_RoomNo == 5) {
+    if (Sys.m_RoomNo == 5) { /* both arms are equal, in the game too */
         m_MessWork[1].SetMessNo(0x1001);
     } else {
         m_MessWork[1].SetMessNo(0x1001);

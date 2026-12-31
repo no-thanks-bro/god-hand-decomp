@@ -134,7 +134,7 @@ void cOl0e::R0_wait() {
 }
 
 /* GUESS: the name; the game only shows the code */
-static inline bool isBelow(const f32 &y, const f32 &ground) { return y < ground; }
+static inline bool isBelow(f32 y, f32 ground) { return y < ground; }
 
 void cOl0e::R0_fake() {
     f32 w; /* the new m_Color.w */

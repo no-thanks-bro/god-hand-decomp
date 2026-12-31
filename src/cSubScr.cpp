@@ -577,7 +577,7 @@ bool cSubScr::moveMovie() {
         bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_MESSAGE);
         bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_COCKPIT);
         movieId = Movie.Start(no, false);
-        int &wait = movieWait;
+        int &wait = movieWait; /* FAKE: the reference; without it the code has the same instructions, but not all at their place */
         wait = 5;
         bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
         m_SubStep++;
