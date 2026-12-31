@@ -129,3 +129,4 @@
 - **Waiting loops of the rooms: each has one of three forms, try them for every loop on its own** (with `sleep(1)` inside): `do { if (c) { what follows; break; } sleep; } while (1);`, `while (1) { if (c) { what follows; break; } sleep; }`
   and `while (1) { if (!c) { sleep; } else { break; } }`; two reasons to stop can each have their own (`if (dead) { ..; break; } if (!won) { sleep; } else { break; }`). The statement behind the wait stood in the `if` in front of its `break`:
   sign: only the register of one address differs, a copy of it (`daddu s3,s0`) is used behind the loop, or a constant's `lui` stands in another place (r508 `checkBridge`, r500 `QuoitsEventHuman`, `QuoitsEventEnemy` 70% to a match).
+- `and` with 0x40000000 and `bltz` on the same flag word -> `bitCkTop(&flag, 1)`, `bitCkTop(&flag, 0)` of `bit.h`: a bare `flag & BIT` gives another order of the two tests (`PathFinding::search`).

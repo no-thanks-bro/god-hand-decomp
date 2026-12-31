@@ -1,7 +1,8 @@
 # `setScrollFlagScrollLayer` (0x2da038, 74 functions, 18,576 bytes)
 
-70 of 74 stand in `src/`; four are open (with parked versions in `process/parked/setScrollFlagScrollLayer/`). `hitCkCylinder` and `hitCkBox` matched with the vector (0, 0, z) in a local instead of a temporary.
-- An angle without its sign: `diff = f(..); diff = absV(diff);` with `const f32 &` and two `return`s. In `Turn_dest_dir` only a copy (`f32 a = ang; a = absAng(a);`) matches.
+All 74 functions stand in `src/`. `hitCkCylinder` and `hitCkBox` matched with the vector (0, 0, z) in a local instead of a temporary.
+- An angle held to a limit: `ang = MIN(max, ABS(ang)); ang *= sign;` with macros, the result in the angle itself (macro `LIMIT_ANG`); as an inline function, or into another variable, it differs.
+- `Turn_dest_Y`: one variable `ang` for both angles, written out; the second is `atanf(y / -length)` with the test on `length`.
 - `slti; xori; beqz` for a number in a range: an inline `id >= min` with `const int &` parameters and a `bool` result inside of the inline function (`isIdIn`), not `isIdInRange`.
 - A test for the player (`IS_ACT_ENABLE`) is a macro: an inline function keeps its result in a register.
 - `return 0` behind the good case (`if (dist < range) { ..; return 1; } return 0;`) gives the `bc1fl` with `$v0 = 0`.

@@ -28,6 +28,7 @@
 extern "C" f32 atanf(f32 x);
 
 #define ABS(x) ((x) > 0.0f ? (x) : -(x))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 /* GUESS: the names of the inline functions of this file */
 static inline bool isFrom(const int &id, const int &min) { return id >= min; }
 static inline bool isIdIn(int id, int min, int max) { return isFrom(id, min) && id < max; }
@@ -39,21 +40,15 @@ static inline f32 absV(const f32 &x) {
     return x;
 }
 
-static inline f32 absAng(const f32 &x) { return x > 0.0f ? x : -x; }
-
 /* an angle, at most max to each side */
-static inline f32 limitTurn(f32 ang, f32 max) {
-    f32 sign = -1.0f;
-    if (ang > 0.0f) {
-        sign = 1.0f;
+#define LIMIT_ANG(ang, max) { \
+        f32 sign = -1.0f; \
+        if (ang > 0.0f) { \
+            sign = 1.0f; \
+        } \
+        ang = MIN(max, ABS(ang)); \
+        ang *= sign; \
     }
-    if (!(max < ABS(ang))) {
-        f32 a = ang;
-        a = absAng(a);
-        max = a;
-    }
-    return max * sign;
-}
 
 /* the angle of a direction */
 static inline f32 getAng(f32 x, f32 z) {
@@ -78,17 +73,65 @@ static inline f32 getAng(f32 x, f32 z) {
         ang += PI * 2.0f; \
     }
 
-INCLUDE_ASM(Turn_dest__FPCffT0f);
+f32 Turn_dest(const f32 *pos, f32 ang, const f32 *dest, f32 max) {
+    f32 x = dest[0] - pos[0];
+    f32 z = dest[2] - pos[2];
+    if (x == 0.0f && z == 0.0f) {
+        return 0.0f;
+    }
+    f32 diff = getAng(x, z) - ang;
+    NORMALIZE_ANG(diff);
+    LIMIT_ANG(diff, max);
+    return diff;
+}
 
 f32 Turn_dest_dir(f32 ang, f32 dest, f32 max) {
     f32 diff = dest - ang;
     NORMALIZE_ANG(diff);
-    return limitTurn(diff, max);
+    LIMIT_ANG(diff, max);
+    return diff;
 }
 
-INCLUDE_ASM(Dest_ck__FPCffT0f);
+int Dest_ck(const f32 *pos, f32 ang, const f32 *dest, f32 max) {
+    f32 x = dest[0] - pos[0];
+    f32 z = dest[2] - pos[2];
+    f32 diff = getAng(x, z) - ang;
+    NORMALIZE_ANG(diff);
+    diff = MIN(max, ABS(diff));
+    return diff == max ? 0 : 1;
+}
 
-INCLUDE_ASM(Turn_dest_Y__FPCfffT0ffPfT6);
+void Turn_dest_Y(const f32 *from, f32 rotX, f32 rotY, const f32 *to, f32 maxX, f32 maxY, f32 *pRotX, f32 *pRotY) {
+    f32 x = to[0] - from[0];
+    f32 z = to[2] - from[2];
+    f32 y = to[1] - from[1];
+    f32 length = capVu0MagnitudeXZ(from, to);
+    f32 ang;
+    if (z != 0.0f) {
+        ang = atanf(x / z);
+        if (z < 0.0f) {
+            ang -= PI;
+        }
+    } else {
+        ang = x > 0.0f ? PI / 2.0f : -PI / 2.0f;
+    }
+    f32 diff = ang - rotX;
+    NORMALIZE_ANG(diff);
+    LIMIT_ANG(diff, maxX);
+    *pRotX = diff;
+    if (length != 0.0f) {
+        ang = atanf(y / -length);
+        if (length < 0.0f) {
+            ang -= PI;
+        }
+    } else {
+        ang = y > 0.0f ? PI / 2.0f : -PI / 2.0f;
+    }
+    diff = ang - rotY;
+    NORMALIZE_ANG(diff);
+    LIMIT_ANG(diff, maxY);
+    *pRotY = diff;
+}
 
 f32 getTurnAng(const f32 *pos, f32 ang, const f32 *dest) {
     f32 x = dest[0] - pos[0];

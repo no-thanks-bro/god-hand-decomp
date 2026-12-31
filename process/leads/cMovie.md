@@ -1,6 +1,6 @@
 # The films: `cMovie` (0x2b48a0), `cMoviePlayer` (0x2d36e8)
 
-- `src/cMovie.cpp` is written but for `cMovie::Move`, which matches with the option of `vu0_option.md` and waits for it (`process/parked/cMovie/`). `ALLOC::clear`, `Alloc` and `Free` are inline functions defined at the end of the file: they come behind the initialiser.
+- `src/cMovie.cpp` is whole. `ALLOC::clear`, `Alloc` and `Free` are inline functions defined at the end of the file: they come behind the initialiser.
 - `cMoviePlayer` (0xAC bytes, our name) has its own file since 27 December 2026, 0x2d36e8 to 0x2d4dc8; all but `InitPacket` (95%, parked) and `WaitDma` (`asm_waitdma.md`) match.
 - 0x2d3200 to 0x2d36e8 is `cSndTransfer` (our name, whole): one order of sound data to the I/O processor or the sound processor. Its users 0x2d2dc8 to 0x2d3190 (`cSnd_2`) are the queue:
   first the order that is running (0x0), 16 orders from 0x40 on, 0xC40 the next number. `include/cSndTransfer.h` is all they need. `cSpline` begins at 0x2d4dc8 and is whole.

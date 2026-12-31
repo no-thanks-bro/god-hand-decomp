@@ -3,6 +3,7 @@
 #define PATHFINDING_H
 
 #include "types.h"
+#include "bit.h"
 #include "range.h"
 #include "vec.h"
 
@@ -16,9 +17,10 @@ struct PATH_POINT {
 
 struct PATH_LINE {
     enum {
-        ONE_WAY = 0x20000000, /* in m_Flag: only from the first point to the second */
-        ENABLE = 0x40000000, /* in m_Flag: the line can be used in any case */
-        DISABLE = 0x80000000 /* in m_Flag */
+        /* bits of m_Flag, counted from the highest one: bitCkTop() */
+        DISABLE = 0,
+        ENABLE = 1, /* the line can be used in any case */
+        ONE_WAY = 2 /* only from the first point to the second */
     };
 
     /* the point at the other end */
@@ -61,6 +63,9 @@ public:
     /* The numbers of the points from start to goal go to pPointNo, at most max; gives the length of the way.
        depth: how many points the way can have. */
     f32 search(int *pPointNo, u32 max, int start, int goal, int depth);
+
+    int getNearPoint(const cVec &pos);
+    int getNearPointXZ(const cVec &pos);
 
     PATH_LINE *getLine(int no) {
         if (isInRange(no, 0, m_LineNum) == false) {

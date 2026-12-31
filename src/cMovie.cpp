@@ -1,4 +1,5 @@
 #include <new>
+#include <stdio.h>
 #include "cMovie.h"
 #include "Sys.h"
 #include "display.h"
@@ -66,7 +67,35 @@ void cMovie::Finish() {
     func_00345610();
 }
 
-INCLUDE_ASM(Move__6cMovie);
+void cMovie::Move() {
+    bool isMove = false;
+    m_IsMove = isMove;
+    cMoviePlayer *pPlayer = m_pPlayer;
+    for (int i = 0; i < PLAYER_NUM; i++, pPlayer++) {
+        if (!pPlayer->isUse()) {
+            if (m_Id[i]) {
+                m_Id[i] = 0;
+                if (m_StopGame) {
+                    m_StopGame &= ~(1 << i);
+                    if (m_StopGame == 0) {
+                        bitOffTop(&Sys.m_StopFlag2, 8);
+                        bitOffTop(&Sys.m_StopFlag2, 0);
+                        bitOffTop(&Sys.m_StopFlag2, 1);
+                        bitOffTop(&Sys.m_StopFlag2, 2);
+                        bitOffTop(&Sys.m_StopFlag2, 3);
+                        bitOffTop(&Sys.m_StopFlag2, 7);
+                        bitOffTop(&Sys.m_StopFlag2, 5);
+                        bitOffTop(&Sys.m_StopFlag2, 4);
+                    }
+                }
+            }
+        } else {
+            pPlayer->Move();
+            isMove = true;
+            m_IsMove = isMove;
+        }
+    }
+}
 
 void cMovie::ExecServer() {
     if (m_IsMove) {
@@ -101,6 +130,20 @@ int cMovie::Start(int no, bool a) {
     }
     TimerReset = 1;
     bitOnTop(&Sys.m_Flag5e4[0], cSys::FLAG5E4_MOVIE);
+    return m_Id[free];
+}
+
+/* A film from memory. GUESS: the game removed this function; known is only its text */
+int cMovie::StartMemory(const void *pData, u32 size) {
+    char path[256];
+    int free = GetFreeNo();
+    if (free < 0) {
+        return 0;
+    }
+    sprintf(path, "MFS:%08x.%08x", (u32)pData, size);
+    MovieSet[MOVIE_CLOVER].path = path;
+    m_pPlayer[free].Start(&MovieSet[MOVIE_CLOVER]);
+    m_Id[free] = NewId();
     return m_Id[free];
 }
 

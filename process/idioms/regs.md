@@ -147,3 +147,4 @@ So ask for each wrong register: does the value live in one block or in the whole
   is taken away after the registers are dealt out, its use counts (`cSubScrGodReel::control`).
 - `lreg.py` shows twice the length that a variable really has -> its first value is a constant (the note `REG_EQUAL`): its priority is halved. A value that is no constant counts in full. Code that stands twice in the
   source and is joined later counts with all its uses.
+- A copy too many, or `bc1fl` for `bc1t`, around a smaller value or an absolute value -> macros, and the result goes back into the variable that was asked: `x = MIN(max, ABS(x))` (`Turn_dest`).
