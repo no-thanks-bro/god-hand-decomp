@@ -9,7 +9,13 @@
    the li in the right place, but the parameters then get other registers (94%). texFlush written as the second statement: 71 to 75%.
    Second reader: `u64 flush = SCE_GS_TEXFLUSH;` in front of the first statement (or of qwc), stored by the last one, gives all places of the li and all registers right; only the first two stores are exchanged (99.24%).
    In the first scheduling the store that ends the life of two registers (pPacket and its value) goes first as soon as its value is ready. The game has the tag's store in front of it: either the li is the last one there
-   (then the second scheduling needs the second user described above), or pPacket does not end at that store. */
+   (then the second scheduling needs the second user described above), or pPacket does not end at that store.
+   Third reader (process/tools/sched.py prints both schedulings by cycles): (1) the game's order is reached whole, only $v0, $v1, $a3 exchanged between 0x3F, 0x10000006 and the GIF tag (91.3%), when texFlush.addr is
+   written as the first statement, `u64 dma = DMA_TAG_CNT | 6;` behind it and tag.dma = dma as the last: then both early stores end pPacket or a value. For the registers 0x3F needs a third use that flow still counts
+   (3 / 13 against 2 / 10 and 2 / 12). (2) A second equal store does not count: flow takes dead stores out before it counts; written first and last it gives the 99.21% with the two stores exchanged. (3) The
+   constant returned (u64): both schedulings right, but the move into $2 lies between two stores and lengthens 0x50000006 past the row of BITBLTBUF (8 / 27 against 12 / 40), so the parameters move: 89.7%; 80 orders of
+   the terms and places of the two values change nothing. (4) Excluded too: a class without members or with one or two, with or without constructor, returned; a value never set, returned; conditions behind the end whose arms
+   are dead (gone before the first scheduling); do { } while (0) around the start, the end or all (33 to 75%). */
 /* how many bytes a line of a picture has; 0: not known */
 #define TEX_LINE_SIZE(size, psm, w) \
     switch (psm) { \

@@ -39,7 +39,7 @@ By place, whatever the class says:
 14. **A setter or constructor with parameters versus plain assignments**: all constants are loaded first, or one by one.
 15. **`? :`, `if / else`, or a value first and an `if` behind it**: branch, `movn`, `movz` or `sltu`.
 
-Then, in this order: compile a parked draft again after its headers changed; calculate (`lreg.py`, `gcse.py`, `loops.py`); search (`permute.py`);
+Then, in this order: compile a parked draft again after its headers changed; calculate (`lreg.py`, `gcse.py`, `loops.py`, `process/tools/sched.py`: the schedule by cycles); search (`permute.py`);
 and only at the end a form marked `/* FAKE: why */`.
 
 New entries: symptom -> cause, 2 to 6 lines, a general fact about the compiler, in the file of its class (max 200 lines each). Merge instead of repeating.
