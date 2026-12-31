@@ -21,7 +21,7 @@ struct SET_EM_DATA {
     cVec m_Pos;          /* 0x10 */
     f32 m_AngY;          /* 0x20 */
     u32 m_Flag;          /* 0x24 */
-    int m_Kind;          /* 0x28: cGameObj::field_0x564, which of the kinds that share m_Id */
+    int m_Kind;          /* 0x28: cGameObj::m_EmKind, which of the kinds that share m_Id */
     int m_KindFlag;      /* 0x2C: 1, 2, 4: another look of the kind, with other textures */
     u8 m_AppPattern;     /* 0x30: what it does at the start */
     u8 m_No;             /* 0x31: cEmBase::m_DeadFlagNo, 0xFF = none */
@@ -101,7 +101,7 @@ public:
     /* the enemy or object nearest to the direction ang. type 0 and 2: only one that can be seen; 2: also at another height */
     cObj *GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, u32 type);
     cEmBase *SetEmAnger(cVec pos, f32 ang, f32 range, f32 angRange); /* the nearest one that took notice */
-    int getKindEmNum(int a, int kind); /* a is not used; kind: cGameObj::field_0x564 */
+    int getKindEmNum(int a, int kind); /* a is not used; kind: cGameObj::m_EmKind */
     bool ckNearEm(const cVec &pos, f32 range);
     bool ckNearActiveEm(const cVec &pos, cEmBase *pSelf, f32 range); /* another one than pSelf */
     bool DarkWorldCk();
@@ -142,7 +142,7 @@ public:
     void moveEnd(); /* the end of Main; empty */
     int getSerialNo();
     void setTimer53a();
-    /* GUESS: the names of both. Two enemies get places in front of the player (cGameObj::field_0x580) and the states to go there; 0: not now */
+    /* GUESS: the names of both. Two enemies get places in front of the player (cGameObj::m_StateVec) and the states to go there; 0: not now */
     int startPair();                /* m_pPairEm and m_pPairEm2 */
     int startPair270(cEm00 *pEm);   /* pEm and another one of the kinds 0x270 to 0x274 */
     /* all of the kinds 0x270 to 0x274 at once. type 0: the place by the kind, 1: by the order in m_pEm270 */

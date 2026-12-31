@@ -29,7 +29,7 @@ cGameObj::cGameObj()
     m_pClassName = "cGameObj";
     m_MotionSpeed = 1.0f;
     m_RoutePointNo[0] = PathFinding::NO_POINT;
-    field_0x531 = -1;
+    m_RaderMark = -1;
     m_RouteLength = 0.0f;
     m_SaveName = 0;
     m_ScrName = 0;

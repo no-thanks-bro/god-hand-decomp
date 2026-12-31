@@ -55,7 +55,7 @@ void cCockMiddleBoss::setObj(cObj *pObj) {
     if (Sys.m_Flag5e4[0] & 0x20000000) {
         return;
     }
-    if (pObj->field_0x2f0 & 0x1000) {
+    if (pObj->m_ObjFlag & cObj::OBJ_NO_HP_BAR) {
         return;
     }
     for (u8 i = m_EmNum; i < BAR_NUM; i++) {
@@ -90,7 +90,7 @@ void cCockMiddleBoss::move() {
             continue;
         }
         if (!flagCk(m_BarFlag[i], BAR_FLAG_START)) {
-            switch (m_pEm[i]->field_0x564) {
+            switch (m_pEm[i]->m_EmKind) {
             case OBJ_ID_EM0B:
                 m_pFaceTex[i] = IDSys->pManager->getTexAddr(ID_DATA_MIDDLE_BOSS, 4);
                 m_BarTex[i].u0 = 0.405f;
@@ -309,7 +309,7 @@ void cCockMiddleBoss::move() {
     m_EndX = m_ID.getIDWork(WORK_ROOT)->m_pParam->m_X;
     m_EndY = m_ID.getIDWork(WORK_ROOT)->m_pParam->m_Y;
     if (m_pEm[0]) {
-        switch (m_pEm[0]->field_0x564) {
+        switch (m_pEm[0]->m_EmKind) {
         case OBJ_ID_EM08:
         case OBJ_ID_EM09:
         case OBJ_ID_EM0B:

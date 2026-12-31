@@ -60,7 +60,7 @@ cEm6b::~cEm6b() {
 
 int cEm6b::Initialize() {
     SET_EM_DATA set;
-    field_0x564 = OBJ_ID_EM6B;
+    m_EmKind = OBJ_ID_EM6B;
     set.m_Pos.x = 0.0f;
     set.m_Pos.y = 0.0f;
     set.m_Pos.z = 0.0f;
@@ -83,12 +83,12 @@ int cEm6b::Initialize() {
     m_ModelFlag |= 0x10000;
     m_FadeFar = 6000;
     m_HpBarOff = 1;
-    field_0x531 = -1;
+    m_RaderMark = -1;
     g_CollSolidManage.SetActive(this, false);
     setRotationOrder(4);
     initHp(this, 1);
     m_pDamageTake = 0;
-    if (field_0x564 != OBJ_ID_EM6B) {
+    if (m_EmKind != OBJ_ID_EM6B) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
         m_DamageTakeColl = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
@@ -132,7 +132,7 @@ void cEm6b::Move() {
 }
 
 void cEm6b::checkDamage() {
-    if (field_0x564 == OBJ_ID_EM6B) {
+    if (m_EmKind == OBJ_ID_EM6B) {
         return;
     }
     if (m_Hp <= 0) {

@@ -325,8 +325,8 @@ void resetMotionPose(cObjBase *obj) {
             }
             const JOINT *joint = data.getJoint(no);
             if (!(parts->m_PartsFlag & (1 << cParts::PARTS_NO_MOTION_POS))) {
-                parts->field_0xe0.set(joint->m_Pos[0], joint->m_Pos[1], joint->m_Pos[2]);
-                *parts->m_pLocalPos = parts->field_0xe0;
+                parts->m_JointPos.set(joint->m_Pos[0], joint->m_Pos[1], joint->m_Pos[2]);
+                *parts->m_pLocalPos = parts->m_JointPos;
             }
             if (!isFlag(parts->m_PartsFlag, 1 << cParts::PARTS_NO_MOTION_ROT)) {
                 parts->m_Rot.x = parts->m_Rot.y = parts->m_Rot.z = 0.0f;
@@ -414,19 +414,19 @@ void calcMotion(cObjBase *obj) {
                 }
                 parts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             } else if (obj->m_BlendRate > 0.0f && !(parts->m_PartsFlag & (1 << cParts::PARTS_NO_BLEND))) {
-                parts->m_pLocalPos->x = parts->field_0xe0.x;
+                parts->m_pLocalPos->x = parts->m_JointPos.x;
             }
             if (track->m_PartsNo == i && track->m_No == TRACK_POS_Y) {
                 parts->m_pLocalPos->y = MotionTrackFunc[track->m_Type](motion, track++, frame);
                 parts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             } else if (obj->m_BlendRate > 0.0f && !(parts->m_PartsFlag & (1 << cParts::PARTS_NO_BLEND))) {
-                parts->m_pLocalPos->y = parts->field_0xe0.y;
+                parts->m_pLocalPos->y = parts->m_JointPos.y;
             }
             if (track->m_PartsNo == i && track->m_No == TRACK_POS_Z) {
                 parts->m_pLocalPos->z = MotionTrackFunc[track->m_Type](motion, track++, frame);
                 parts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             } else if (obj->m_BlendRate > 0.0f && !(parts->m_PartsFlag & (1 << cParts::PARTS_NO_BLEND))) {
-                parts->m_pLocalPos->z = parts->field_0xe0.z;
+                parts->m_pLocalPos->z = parts->m_JointPos.z;
             }
         } else {
             if (track->m_PartsNo == i && track->m_No == TRACK_POS_X) {

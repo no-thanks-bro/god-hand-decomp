@@ -45,7 +45,7 @@ cModel::cModel() : m_Color(1.0f, 1.0f, 1.0f), m_ModelFlag(0), m_pMesh(NULL) {
     m_PartsNum = 0;
     m_OtOffset = 0;
     m_TransFlag = 0;
-    field_0x258 = 0;
+    m_IKFlag = 0;
     m_pPacket[0] = NULL;
     m_pPacket[1] = NULL;
     m_pMtxPacket[0] = NULL;
@@ -68,7 +68,7 @@ cModel::cModel() : m_Color(1.0f, 1.0f, 1.0f), m_ModelFlag(0), m_pMesh(NULL) {
     m_FadeWidth = 200;
     m_FarMeshNo = 180;
     m_PrgNo = PRG_AUTO;
-    field_0x2bd = 0;
+    m_FogType = FOG_TYPE_ROOM;
 }
 
 cModel::~cModel() {

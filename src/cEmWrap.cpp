@@ -129,7 +129,7 @@ void cEmWrap::setScrCollEnable(bool on) {
 
 void cEmWrap::SetRaderType(s8 type) {
     if (searchEm()) {
-        m_pEm->field_0x531 = type;
+        m_pEm->m_RaderMark = type;
     }
 }
 

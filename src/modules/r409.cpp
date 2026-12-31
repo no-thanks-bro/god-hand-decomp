@@ -527,7 +527,7 @@ void cR409::createBombWork() {
         m_pBomb[i] = g_DmgManage.CreateDamageGive(DMG_KIND_3, 0);
         if (m_pBomb[i]) {
             m_pBomb[i]->AddDamageCollSphere(ZeroMat, cVec(0.0f, 0.0f, 0.0f), 1.0f);
-            m_pBomb[i]->field_0x46 = 0x55;
+            m_pBomb[i]->m_DamageNo = 0x55;
             m_pBomb[i]->m_Damage = 20;
             m_pBomb[i]->SetDamageCollActive(false);
             m_pBomb[i]->m_Flag |= 1;

@@ -21,6 +21,6 @@ s=re.sub(r'\n *if \(CoreSave.getGameLevel\(\) == 5\) \{\n *seq = m_pData\[(\d+)\
 s=re.sub(r'\n *if \(m_Flag2 & (?:0x04000000|FLAG2_SUNGLASS_OFF)\) \{\n *seq = m_pData\[(\d+)\] \+ \(u32\)m_pData; ?\}',r' F\1;',s)
 s=re.sub(r'\bm_WorkI\[0\] = (\d+);',r'W\1;',s); s=re.sub(r'\bsetAttack([12]?)\(',r'A\1(',s)
 s=re.sub(r'(\n *)ang = Turn_dest\(\*m_pPos, m_WorkTime\[0\], \*Getplayer\(\)->m_pPos, m_MotionSpeed \* \(PI / 32\.0f\)\);\s*m_WorkTime\[0\] \+= ang;\s*m_WorkTime\[0\] = Adjust_theta\(m_WorkTime\[0\]\);\s*m_Rot\.y \+= ang;\s*m_Rot\.y = Adjust_theta\(m_Rot\.y\);',r'\1TURN;',s)
-s=s.replace('field_0x564','KND')
+s=s.replace('m_EmKind','KND')
 L=s.split('\n'); a,b=(int(x) for x in sys.argv[2:4]) if len(sys.argv)>3 else (1,len(L))
 print('\n'.join(L[a-1:b])); print(len(L),'lines')

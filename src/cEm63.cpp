@@ -55,7 +55,7 @@ cEm63::~cEm63() {
 
 int cEm63::Initialize() {
     SET_EM_DATA set;
-    field_0x564 = OBJ_ID_EM63;
+    m_EmKind = OBJ_ID_EM63;
     set.m_Pos.x = 0.0f;
     set.m_Pos.y = 0.0f;
     set.m_Pos.z = 0.0f;
@@ -80,7 +80,7 @@ int cEm63::Initialize() {
     setRotationOrder(4);
     initHp(this, 1);
     m_pDamageTake = 0;
-    if (field_0x564 != OBJ_ID_EM63) {
+    if (m_EmKind != OBJ_ID_EM63) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
         m_DamageTakeColl = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
@@ -100,7 +100,7 @@ int cEm63::Initialize() {
         m_pWeapon->setParent(this, 18, pos, rot);
         m_pWeapon->setLoop();
     }
-    field_0x531 = -1;
+    m_RaderMark = -1;
     m_LockOff = 1;
     m_ShootWait = 0.0f;
     field_0x1568 = 0;
@@ -158,7 +158,7 @@ void cEm63::Move() {
 }
 
 void cEm63::checkDamage() {
-    if (field_0x564 == OBJ_ID_EM63) {
+    if (m_EmKind == OBJ_ID_EM63) {
         return;
     }
     if (m_Hp <= 0) {

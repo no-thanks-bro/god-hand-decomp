@@ -61,7 +61,7 @@ void cCockBossBar::move() {
     if (!(m_Flag & FLAG_START)) {
         m_Rate = (f32)m_pEm->m_Hp / (f32)m_pEm->m_HpMax;
         m_DamageStart = m_Rate;
-        switch (m_pEm->field_0x564) {
+        switch (m_pEm->m_EmKind) {
         case OBJ_ID_EM50:
             m_NameNo = 1;
             m_pWork[WORK_BAR]->m_U0 = 0.155f;
@@ -180,7 +180,7 @@ void cCockBossBar::move() {
         m_pWork[WORK_SLIDE_Y]->m_Y = -100.0f;
         m_pWork[WORK_SLIDE_X]->m_X = -100.0f;
     }
-    switch (m_pEm->field_0x564) {
+    switch (m_pEm->m_EmKind) {
     case OBJ_ID_EM50:
         break;
     case OBJ_ID_EM51:

@@ -100,9 +100,9 @@ void cDamageUnit::init() {
     m_pObj = 0;
     m_pSkipObj = 0;
     m_pColl = 0;
-    field_0x40 = -1;
-    field_0x44 = 0;
-    field_0x46 = 0;
+    m_SeBlk = -1;
+    m_SeNo = 0;
+    m_DamageNo = 0;
     setKind(DMG_KIND_NONE);
     m_Damage = 0;
 }
@@ -179,8 +179,8 @@ void cDamageGive::checkHit() {
             }
             bitOn(pTake->m_TakeFlag, 0);
             bitOn(pTake->m_TakeFlag, 1);
-            pTake->setNo46(field_0x46);
-            pTake->setHandOn(field_0x40, field_0x44);
+            pTake->setDamageNo(m_DamageNo);
+            pTake->setHandOn(m_SeBlk, m_SeNo);
             cVec vec = m_HitVec;
             if (vec.x == 0.0f && vec.y == 0.0f && vec.z == 0.0f) {
                 if (pObj) {
@@ -251,8 +251,8 @@ void cDamageTake::reset() {
     bitOff(m_TakeFlag, 8);
     bitOff(m_TakeFlag, 9);
     m_pHitObj = 0;
-    field_0x40 = -1;
-    field_0x44 = 0;
+    m_SeBlk = -1;
+    m_SeNo = 0;
     m_HitVec.set(0.0f, 0.0f, 0.0f);
     if (!bitCkTop(Sys.m_StopFlag, 0) && m_pObj && m_pObj->m_MutekiTime != 0.0f) {
         m_pObj->m_MutekiTime -= m_pObj->m_MotionSpeed * Sys.m_SpeedRate;

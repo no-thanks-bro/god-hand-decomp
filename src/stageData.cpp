@@ -122,7 +122,7 @@ void setPlayerPos(const cVec &pos, f32 angY) {
     pl->m_LocalMtx.m[3][1] = pos.y;
     pl->m_LocalMtx.m[3][2] = pos.z;
     if (pl->m_pHair) {
-        pl->m_pHair->field_0x2f0 |= cObj::CLOTH_RESET;
+        pl->m_pHair->m_ObjFlag |= cObj::CLOTH_RESET;
     }
 }
 

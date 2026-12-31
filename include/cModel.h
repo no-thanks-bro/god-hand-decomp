@@ -87,6 +87,17 @@ public:
         MODEL_800000 = 0x800000, /* a mesh with weights: only the colour of the light, one without: also its three directions */
         MODEL_1000000 = 0x1000000 /* the same camera further away, with m_LocalMtx in front of it */
     };
+    /* m_IKFlag */
+    enum {
+        IK_NO_LIFT = 0x40000000, /* GUESS: the feet are not lifted onto what is under them */
+        IK_OFF = 0x80000000      /* the legs stay as the motion has them */
+    };
+    /* m_FogType */
+    enum {
+        FOG_TYPE_ROOM,
+        FOG_TYPE_BLACK,
+        FOG_TYPE_WHITE
+    };
     /* m_IdFlag; the lights have the same bits in LIGHT_DATA_TBL::m_Flag */
     enum {
         ID_FLAG_EL = 0x800000,
@@ -209,7 +220,7 @@ public:
     cVec m_Color;            /* 0x240 GUESS: four factors, 1.0f at first */
     u32 m_ModelFlag;         /* 0x250 */
     u32 m_TransFlag;         /* 0x254 */
-    int field_0x258;         /* 0x258 */
+    int m_IKFlag;            /* 0x258: IK_... */
     MESH *m_pMesh;           /* 0x25C: the first one */
     cBoundingBox m_Box;      /* 0x260 */
     cParts **m_ppParts;      /* 0x278 */
@@ -230,7 +241,7 @@ public:
     u8 m_AlphaFar;           /* 0x2B7: by m_FadeFar */
     f32 m_FadeNear;          /* 0x2B8: how near to the camera the model begins to fade; 0 = never */
     u8 m_AlphaNear;          /* 0x2BC: by m_FadeNear */
-    u8 field_0x2bd;          /* 0x2BD */
+    u8 m_FogType;            /* 0x2BD: FOG_TYPE_... */
     u8 m_PrgNo;              /* 0x2BE: the program that draws the model */
     u8 field_0x2bf;          /* 0x2BF */
     int m_OtType;            /* 0x2C0: eOtType; OT_NUM: chosen by the mesh */

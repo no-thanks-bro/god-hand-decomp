@@ -80,7 +80,7 @@ def conv(t):
     def objid(m):
         n=int(m.group(2),16)
         return m.group(1)+('OBJ_ID_EM%02X'%(n-0x200) if 0x200<=n<0x280 else m.group(2))
-    t=re.sub(r'((?:field_0x564|m_Id|case) *(?:[=!]=|\^)? *)(0x2[0-7][0-9A-F])\b',objid,t)
+    t=re.sub(r'((?:m_EmKind|m_Id|case) *(?:[=!]=|\^)? *)(0x2[0-7][0-9A-F])\b',objid,t)
     return t
 def tidy(t):
     m=re.search(r'^(?:void|s32) func_(\w+)\(s32 this(?:, [^)]*)?\) \{\n',t,re.M)
@@ -203,11 +203,11 @@ def player(t):
     t=re.sub(r'GetPlMotion\(->unk694, (\w+), ([^,]+), ([^)]+)\);',lambda m:'m_pCatchEm->GetPlMotion((EM00_PLMOT_TYPE)%s, %s, %s);'%(num(m.group(1)),m.group(2).replace('sp4','0.0f'),m.group(3).replace('sp4','0.0f')),t)
     t=re.sub(r'^( *)(temp_\w+) = (m_pCatchEm->m_pPos);\n *if \(\2 != \*m_pPos\) \{\n(?:.*\n){3} *\}',r'\1*\3 = *m_pPos;',t,flags=re.M)
     err=r' *M2C_ERROR\(.*lqc2.*\n *M2C_ERROR\(.*lqc2.*\n *M2C_ERROR\(.*vadd\.xyz.*\n *M2C_ERROR\(.*sqc2.*\n'
-    t=re.sub(r'^( *)field_0x56e = \(u16\) field_0x56e - 1;\n'+err,r'\1field_0x56e--;\n\1*m_pPos += m_pCatchEm->field_0x550;\n',t,flags=re.M)
-    t=t.replace('D_00747A24 |= 8;','bitOn(&Sys.m_Flag584, cSys::FLAG584_GAME_OVER);').replace('->unk76C','->field_0x76c').replace('->unk564','->field_0x564').replace('->unk3AC','->field_0x3ac')
+    t=re.sub(r'^( *)m_StateCount = \(u16\) m_StateCount - 1;\n'+err,r'\1field_0x56e--;\n\1*m_pPos += m_pCatchEm->m_FramePosDiff;\n',t,flags=re.M)
+    t=t.replace('D_00747A24 |= 8;','bitOn(&Sys.m_Flag584, cSys::FLAG584_GAME_OVER);').replace('->unk76C','->field_0x76c').replace('->unk564','->m_EmKind').replace('->unk3AC','->field_0x3ac')
     t=re.sub(r'addDamage\(\((.*)\)\);',r'addDamage(\1);',t)
     t=re.sub(r'(addGameLevelPoint|SetSlotWait|setPartsCam)\((-?)(0x\w+)\)',lambda m:'%s(%s%d)'%(m.group(1),m.group(2),int(m.group(3),16)),t)
-    t=re.sub(r'(field_0x56e|field_0x56c|m_SeTimer|field_0x648) = (0x\w+?)U?;',lambda m:'%s = %d;'%(m.group(1),int(m.group(2),16)),t)
+    t=re.sub(r'(m_StateCount|m_StateWork|m_SeTimer|field_0x648) = (0x\w+?)U?;',lambda m:'%s = %d;'%(m.group(1),int(m.group(2),16)),t)
     t=re.sub(r'^( *)m_Rno3 = 0;\n *m_Rno0 = 0;\n *m_Rno1 = 0;\n *m_Rno2 = 0;',r'\1setRno(this, 0, 0, 0, 0);',t,flags=re.M)
     t=re.sub(r'setRno\(this, 1, (\d+)',r'setRno(this, R0_DAMAGE, \1',t)
     t=re.sub(r'^( *)(temp_\w+) = (m_WorkI\[\d\]);\n *(temp_\w+) = \2 - 1;\n *if \(\2 != 0\) \{\n( *)\3 = \4;\n( *)if \(\4 == 0\)',r'\1if (\3) {\n\5\3--;\n\5if (\3 == 0)',t,flags=re.M)
@@ -216,7 +216,7 @@ def player(t):
         t=re.sub(r'\bm_pCatchEm\b','em',t); t=t.replace('{\n','{\n    cEm00 *em = m_pCatchEm;\n',1)
     t=re.sub(r'^( *)if \(em == 0\) \{\n *\} else \{\n( *addDamage.*\n) *\}\n *var_a0->',r'\1if (em) {\n\2\1}\n\1CoreSave.',t,flags=re.M)
     t=re.sub(r'^( *)(temp_\w+) = (m_WorkI\[\d\]);\n( *if \()\2( >=? 0\) \{\n *)\3 = \2 - 1;',r'\4\3\5\3--;',t,flags=re.M)
-    t=re.sub(r'^( *m_WorkI\[1\] = 1;\n)( *field_0x56e = \d+;\n)?( *m_WorkI\[0\] = 1;\n)',lambda m:m.group(3)+m.group(1)+(m.group(2) or ''),t,flags=re.M)
+    t=re.sub(r'^( *m_WorkI\[1\] = 1;\n)( *m_StateCount = \d+;\n)?( *m_WorkI\[0\] = 1;\n)',lambda m:m.group(3)+m.group(1)+(m.group(2) or ''),t,flags=re.M)
     t=re.sub(r'^( *)(temp_f\w+) = (\w[^;]* \+ PI);\n *((?:em->)?m_Rot\.y) = \2;\n *\4 = Adjust_theta\(\2\);',r'\1\4 = \3;\n\1\4 = Adjust_theta(\4);',t,flags=re.M)
     def cases(m):
         b=re.findall(r'((?: *(?:default|case \d+):\n)+)((?:(?! *(?:default|case)\b).*\n)*)',m.group(3))
@@ -277,7 +277,7 @@ def late(t):
         K=lambda n:'OBJ_ID_EM%02X'%(int(n,16)-0x200) if n.startswith('0x') else n
         ind=lambda s:''.join('    '+l+'\n' for l in s.rstrip('\n').split('\n')) if s.strip() else ''
         return '%sswitch (%s) {\n%scase OBJ_ID_EM00:\n%sdefault:\n%s%s    break;\n%scase %s:\n%scase %s:\n%s%s    break;\n%s}\n'%(i,x,i,i,body,i,i,K(a),i,K(b),els or '',i,i)
-    t=re.sub(r'^( *)if \(\((field_0x564) != (\w+)\) && \(\(\2 < \w+\) \|\| \(\2 != (\w+)\)\)\) \{\n((?:\1 .*\n|\n)*?)\1\}(?: else \{\n((?:\1 .*\n|\n)*?)\1\})?\n',two,t,flags=re.M)
+    t=re.sub(r'^( *)if \(\((m_EmKind) != (\w+)\) && \(\(\2 < \w+\) \|\| \(\2 != (\w+)\)\)\) \{\n((?:\1 .*\n|\n)*?)\1\}(?: else \{\n((?:\1 .*\n|\n)*?)\1\})?\n',two,t,flags=re.M)
     # the numbers of a motion that are chosen before the call
     for a,b in re.findall(r'SetMotion\(this, (var_\w+), (var_\w+),',t):
         t=re.sub(r'\b%s\b'%a,'motion',t); t=re.sub(r'\b%s\b'%b,'seq',t)
@@ -340,7 +340,7 @@ def player(t):
     # how far the target is
     t=re.sub(r'^ *(temp_\w+) = m_pTarget->unk214;\n(.*)\1->unk6C\(m_pTarget \+ \1->unk68, m_pTarget\)',r'\2*m_pTarget->getLockOnPos()',t,flags=re.M)
     # vectors
-    t=re.sub(r'^( *)M2C_ERROR\(.* lqc2 \$vf4.*\n.*lqc2 \$vf5.*\n.*vadd\.xyz \$vf4, \$vf4, \$vf5.*\n.*sqc2 \$vf4.*\n',r'\1*m_pPos += m_pCatchEm->field_0x550;\n',t,flags=re.M)
+    t=re.sub(r'^( *)M2C_ERROR\(.* lqc2 \$vf4.*\n.*lqc2 \$vf5.*\n.*vadd\.xyz \$vf4, \$vf4, \$vf5.*\n.*sqc2 \$vf4.*\n',r'\1*m_pPos += m_pCatchEm->m_FramePosDiff;\n',t,flags=re.M)
     t=re.sub(r'^( *)temp_a0 = this \+ 0x490;\n((?:.*\n){0,3}?) *if \(temp_a0 != \*m_pPos\) \{\n(?:.*\n){3} *\}\n',r'\2\1m_PosOld = *m_pPos;\n',t,flags=re.M)
     t=re.sub(r'^( *)if \(&sp(\w+) != \*m_pPos\) \{\n(?:.*\n){3} *\}\n',r'\1sp\2 = *m_pPos;\n',t,flags=re.M)
     def catch(m):
@@ -355,7 +355,7 @@ def player(t):
     t=re.sub(r'= \((?:f32|u16)\) (m_\w+|field_\w+|\*?m_pPos)',r'= \1',t)
     t=re.sub(r'(m_\w+|field_\w+) = \1 - 1;',r'\1--;',t)
     t=t.replace('m_ModelFlag |= 0x10000','m_ModelFlag |= 0x10000').replace('(checkCommand(1) != 0)','(checkCommand(1))').replace('(checkCommand(0) != 0)','(checkCommand(0))').replace('(isAttackHit(0) != 0)','(isAttackHit(0))').replace('(isAttackHit(0) != 0','(isAttackHit(0)')
-    t=re.sub(r'(addGameLevelPoint\(|field_0x648 = |m_StateTimer = |field_0x56e = |SeCall\(\(eSeBlk\)\d, )0x([0-9A-F]+)\b',lambda m:m.group(1)+str(int(m.group(2),16)),t)
+    t=re.sub(r'(addGameLevelPoint\(|field_0x648 = |m_StateTimer = |m_StateCount = |SeCall\(\(eSeBlk\)\d, )0x([0-9A-F]+)\b',lambda m:m.group(1)+str(int(m.group(2),16)),t)
     t=re.sub(r'setAttack([12])\(\((m_AttackRate \* \S+)\),',r'setAttack\1((int)(\2),',t)
     t=re.sub(r'\((m_\w+(?:\[\d\])?|field_0x\w+|!m_\w+)\) (&&|\|\|) ',r'\1 \2 ',t); t=re.sub(r'(&&|\|\|) \((!?m_\w+(?:\[\d\])?|field_0x\w+)\)',r'\1 \2',t)
     t=re.sub(r' (field_0x3(?:30|b8)|m_WorkVec\[\d\])(\.\w)? = 0;',lambda m:' %s%s = 0.0f;'%(m.group(1),m.group(2) or '.x'),t)
@@ -547,7 +547,7 @@ def hurt(t):
     t=re.sub(r'^( *)(temp_\w+) = pPl->m_MotionSpeed;\n *m_MotionSpeed = \2;\n *SetMotionStep\(this, \2\);',r'\1m_MotionSpeed = pPl->m_MotionSpeed;\n\1SetMotionStep(this, m_MotionSpeed);',t,flags=re.M)
     t=t.replace('zbufEnd','m_pEm63').replace('(->unk740','(m_pEm63')
     # its place moves with the player
-    t=re.sub(r'^( *)M2C_ERROR\(/\* unknown instruction: lqc2 \$vf4, \((\$\w+)\) \*/\);\n.*lqc2 \$vf5, .*\n.*vadd\.xyz \$vf4, \$vf4, \$vf5.*\n.*sqc2 \$vf4, \(\2\) \*/\);',r'\1*m_pPos += pPl->field_0x550;',t,flags=re.M)
+    t=re.sub(r'^( *)M2C_ERROR\(/\* unknown instruction: lqc2 \$vf4, \((\$\w+)\) \*/\);\n.*lqc2 \$vf5, .*\n.*vadd\.xyz \$vf4, \$vf4, \$vf5.*\n.*sqc2 \$vf4, \(\2\) \*/\);',r'\1*m_pPos += pPl->m_FramePosDiff;',t,flags=re.M)
     d=names()
     t=re.sub(r'\bfunc_(00\w{6})\((m_pEm\w+|field_0x\w+|pPl|m_pDamageTake)(?:, )?',lambda m:'%s->%s('%(m.group(2),d.get(m.group(1),('func_'+m.group(1),))[0]),t)
     t=re.sub(r'\bfunc_(00\w{6})\(&(g_\w+|Snd|Sys|CoreSave)(?:, )?',lambda m:'%s.%s('%(m.group(2),d.get(m.group(1),('func_'+m.group(1),))[0]),t)

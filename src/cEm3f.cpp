@@ -22,7 +22,7 @@ cEm3f::~cEm3f() {
 
 int cEm3f::Initialize() {
     SET_EM_DATA set;
-    field_0x564 = OBJ_ID_EM3F;
+    m_EmKind = OBJ_ID_EM3F;
     set.m_Pos.x = 0.0f;
     set.m_Pos.y = 0.0f;
     set.m_Pos.z = 0.0f;
@@ -35,7 +35,7 @@ int cEm3f::Initialize() {
         m_IK.InverseKinematics(this);
         calcWorldParts();
         m_HpBarOff = 1;
-        field_0x531 = -1;
+        m_RaderMark = -1;
         g_CollSolidManage.SetActive(this, false);
         setRotationOrder(4);
         m_LockOff = 0;

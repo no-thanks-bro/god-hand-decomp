@@ -77,7 +77,7 @@ int cOmSetParam::setOmData(void *pData) {
                 if (m_pFile->version >= 2) {
                     pOm->m_SaveName = name;
                     pOm->m_ScrName = pSet->m_ScrName;
-                    pOm->field_0x2fd = pSet->field_0x2f;
+                    pOm->m_Layer = pSet->field_0x2f;
                 }
             }
         }

@@ -222,7 +222,7 @@ public:
     virtual void Move() {
         if (!(m_ModelFlag & 0x2)) {
             calcParts();
-            if (field_0x258 >= 0) {
+            if (m_IKFlag >= 0) {
                 m_IK.InverseKinematics(this);
                 calcWorldParts();
             }
@@ -366,7 +366,7 @@ void ObjTrans() {
             if (!(pObj->m_ModelFlag & cObj::MODEL_SUSPEND)) {
                 pObj->m_ModelFlag |= 0x200000;
                 if (!((*ppObj)->m_ModelFlag & 0x80000)) {
-                    if (g_SceAt.isDisp((*ppObj)->field_0x2fd)) {
+                    if (g_SceAt.isDisp((*ppObj)->m_Layer)) {
                         (*ppObj)->Trans();
                     }
                 } else {
@@ -1105,10 +1105,10 @@ cObj *newObjData(eObjId id, eObjId id2) {
     if (!pObj) {
         return NULL;
     }
-    pObj->field_0x2fc = ObjNo;
+    pObj->m_NewNo = ObjNo;
     ObjNo++;
     pObj->setId(id);
-    pObj->field_0x300 = id;
+    pObj->m_NewId = id;
     if (FileNoFromObjId(id) != -1) {
         pData = g_EmdManager.getDataAddress(id);
         if (pData) {
@@ -1217,10 +1217,10 @@ cObj *newEventObjData(eObjId id, eObjId id2) {
     if (!pObj) {
         return NULL;
     }
-    pObj->field_0x2fc = ObjNo;
+    pObj->m_NewNo = ObjNo;
     ObjNo++;
     pObj->setId(id);
-    pObj->field_0x300 = id;
+    pObj->m_NewId = id;
     if (FileNoFromObjId(id) != -1) {
         void *pData = g_EmdManager.getDataAddress(id);
         if (pData) {

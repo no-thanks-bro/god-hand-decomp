@@ -29,16 +29,16 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     MESH *pMesh;
 
     m_Set = *pSet;
-    field_0x564 = pSet->m_Kind;
+    m_EmKind = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }
     cEmBase::setup(pSet, pParent);
-    field_0x531 = 0;
+    m_RaderMark = 0;
     entryPartsData();
     initCloth();
     m_Scale.x = m_Scale.y = m_Scale.z = 1.04f;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
@@ -283,7 +283,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_pHead[2]->m_Flag |= MESH::NO_DISP;
     }
     m_pBody = getMeshPtr("body");
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM2B:
         pMesh = getMeshPtr("eyeP");
         if (pMesh) {
@@ -369,7 +369,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_pWeapon2[1] = 0;
     m_pWeaponBack = 0;
     m_pWeaponBody = 0;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM05:
     case OBJ_ID_EM07:
     case OBJ_ID_EM24:
@@ -422,7 +422,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         setWeapon(pWeapon, OBJ_ID_OM69);
     }
     m_pPl01 = 0;
-    if (field_0x564 == 0x2FF) {
+    if (m_EmKind == 0x2FF) {
         m_pPl01 = (pl01 *)CreateObj(OBJ_ID_PL01, OBJ_ID_NONE);
         if (m_pPl01) {
             if (m_pPl01->Initialize()) {
@@ -435,7 +435,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         }
     }
     m_pEm7a = 0;
-    if (field_0x564 == OBJ_ID_EM79) {
+    if (m_EmKind == OBJ_ID_EM79) {
         m_pEm7a = (cEm7a *)CreateObj(OBJ_ID_EM7A, OBJ_ID_NONE);
         if (m_pEm7a) {
             if (m_pEm7a->Initialize()) {
@@ -446,7 +446,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         }
     }
     m_pEm53 = 0;
-    if (field_0x564 == OBJ_ID_EM52) {
+    if (m_EmKind == OBJ_ID_EM52) {
         m_pEm53 = (cEm53 *)CreateObj(OBJ_ID_EM53, OBJ_ID_NONE);
         if (m_pEm53) {
             if (m_pEm53->Initialize()) {
@@ -457,7 +457,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         }
     }
     m_pEm57 = 0;
-    if (field_0x564 == OBJ_ID_EM56) {
+    if (m_EmKind == OBJ_ID_EM56) {
         if (m_Id == OBJ_ID_EM58) {
             m_pEm57 = (cEm57 *)CreateObj(OBJ_ID_EM59, OBJ_ID_NONE);
         } else {
@@ -652,7 +652,7 @@ int cEma6::initModel() {
     u32 pModel;
     u32 pTex;
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM04:
     default:
         pModel = m_pData[86] + (u32)m_pData;
@@ -807,110 +807,110 @@ int cEma6::initModel() {
         pTex = m_pData[133] + (u32)m_pData;
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[1] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM27;
+            m_EmKind = OBJ_ID_EM27;
         }
         break;
     case OBJ_ID_EM01:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[2] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM28;
+            m_EmKind = OBJ_ID_EM28;
         }
         break;
     case OBJ_ID_EM02:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[3] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM29;
+            m_EmKind = OBJ_ID_EM29;
         }
         break;
     case OBJ_ID_EM03:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[4] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2A;
+            m_EmKind = OBJ_ID_EM2A;
         }
         break;
     case OBJ_ID_EM04:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[5] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2B;
+            m_EmKind = OBJ_ID_EM2B;
         }
         break;
     case OBJ_ID_EM40:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[9] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4A;
+            m_EmKind = OBJ_ID_EM4A;
         }
         break;
     case OBJ_ID_EM1A:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[6] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2C;
+            m_EmKind = OBJ_ID_EM2C;
         }
         break;
     case OBJ_ID_EM1D:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[12] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2E;
+            m_EmKind = OBJ_ID_EM2E;
         }
         break;
     case OBJ_ID_EM1E:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[10] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2F;
+            m_EmKind = OBJ_ID_EM2F;
         }
         break;
     case OBJ_ID_EM48:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[13] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4C;
+            m_EmKind = OBJ_ID_EM4C;
         }
         break;
     case OBJ_ID_EM49:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[18] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4E;
+            m_EmKind = OBJ_ID_EM4E;
         }
         break;
     case OBJ_ID_EM16:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[11] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4B;
+            m_EmKind = OBJ_ID_EM4B;
         }
         break;
     case OBJ_ID_EM1B:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[14] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2D;
+            m_EmKind = OBJ_ID_EM2D;
         }
         break;
     case OBJ_ID_EM25:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[15] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4D;
+            m_EmKind = OBJ_ID_EM4D;
         }
         break;
     case OBJ_ID_EM42:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[16] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM43;
+            m_EmKind = OBJ_ID_EM43;
         }
         break;
     case OBJ_ID_EM70:
@@ -921,17 +921,17 @@ int cEma6::initModel() {
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[7] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM71;
+            m_EmKind = OBJ_ID_EM71;
         }
         if (m_Set.m_KindFlag & 2) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[7] + (u32)m_pData), 1);
-            field_0x564 = OBJ_ID_EM72;
+            m_EmKind = OBJ_ID_EM72;
         }
         if (m_Set.m_KindFlag & 4) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[7] + (u32)m_pData), 2);
-            field_0x564 = OBJ_ID_EM73;
+            m_EmKind = OBJ_ID_EM73;
         }
         break;
     }
@@ -942,7 +942,7 @@ int cEma6::initModel() {
 }
 
 void cEma6::moveHang() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM1A:
     case OBJ_ID_EM1B:
     case OBJ_ID_EM1C:
@@ -999,7 +999,7 @@ void cEma6::moveHang() {
 }
 
 void cEma6::initCloth() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM14:
     case OBJ_ID_EM15:
     case OBJ_ID_EM1C:
@@ -1017,7 +1017,7 @@ void cEma6::initCloth() {
     case OBJ_ID_EM74:
         m_pPen = new PEN_INFO[44];
         if (m_pPen) {
-            EmClothInit((eObjId)field_0x564, this, m_pPen, &m_Cloth);
+            EmClothInit((eObjId)m_EmKind, this, m_pPen, &m_Cloth);
         }
         break;
     }
@@ -1032,12 +1032,12 @@ void cEma6::releaseCloth() {
 
 void cEma6::moveCloth() {
     if (m_pPen) {
-        EmClothMove((eObjId)field_0x564, this, m_pPen, &m_Cloth);
+        EmClothMove((eObjId)m_EmKind, this, m_pPen, &m_Cloth);
     }
 }
 
 void cEma6::entryPartsData() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM08:
     case OBJ_ID_EM25:
     case OBJ_ID_EM4D:
@@ -1166,7 +1166,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         rot.z = 0.0f;
         break;
     case OBJ_ID_OM6D:
-        if (field_0x564 != OBJ_ID_EM23) {
+        if (m_EmKind != OBJ_ID_EM23) {
             parts = 16;
         } else {
             parts = 12;
@@ -1185,13 +1185,13 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         rot.z = 0.0f;
         break;
     }
-    if (field_0x564 == OBJ_ID_EM79) {
+    if (m_EmKind == OBJ_ID_EM79) {
         parts = 10;
         pos.x = -pos.x;
         rot.y = -rot.y;
     }
     if (m_MotionMode & MOTION_MIRROR) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
             break;
@@ -1231,7 +1231,7 @@ void cEma6::holdWeapon(cOmWeapon *pWeapon, int other) {
     cVec pos;
     cVec rot;
     int parts;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         parts = 10;
         pos.set(-0.28f, -0.035f, 0.185f);
@@ -1358,7 +1358,7 @@ void cEma6::dispHands() {
     u32 no;
 
     param.m_SizeRate = m_Scale.y;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM60:
     case OBJ_ID_EM64:
@@ -1384,7 +1384,7 @@ void cEma6::dispHands() {
     if (m_pHandL[2]) {
         m_pHandL[2]->m_Flag |= MESH::NO_DISP;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM76:
         pMesh = getMeshPtr("magic-h");
         if (pMesh) {
@@ -1546,7 +1546,7 @@ void cEma6::dispHands() {
         if (pHand) {
             pHand->m_Flag &= ~MESH::NO_DISP;
         }
-        if (field_0x564 == OBJ_ID_EM52) {
+        if (m_EmKind == OBJ_ID_EM52) {
             switch (no) {
             case 0:
             default:
@@ -1610,7 +1610,7 @@ void cEma6::dispHands() {
         if (pHand) {
             pHand->m_Flag &= ~MESH::NO_DISP;
         }
-        if (field_0x564 == OBJ_ID_EM52) {
+        if (m_EmKind == OBJ_ID_EM52) {
             switch (no) {
             case 0:
             default:

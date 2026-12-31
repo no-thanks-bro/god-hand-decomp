@@ -510,8 +510,8 @@ def finish(known, fn, t):
     def ident(m):
         v = int(m[2], 0)
         return m[1] + (ids.get(v) or ('OBJ_ID_EM%02X' % (v - 0x200) if 0x200 <= v < 0x280 else m[2]))
-    t = re.sub(r'(\b(?:m_Id|field_0x564) (?:[=!]=|[<>]=?) )(0x\w+|\d+)', ident, t)
-    t = re.sub(r'(?ms)^( *)switch \((?:[\w>.-]*(?:->|\.))?(?:m_Id|field_0x564)\) \{\n.*?^\1\}', lambda q: re.sub(r'(?m)^(%scase )(0x\w+|\d+)' % q[1], ident, q[0]), t)
+    t = re.sub(r'(\b(?:m_Id|m_EmKind) (?:[=!]=|[<>]=?) )(0x\w+|\d+)', ident, t)
+    t = re.sub(r'(?ms)^( *)switch \((?:[\w>.-]*(?:->|\.))?(?:m_Id|m_EmKind)\) \{\n.*?^\1\}', lambda q: re.sub(r'(?m)^(%scase )(0x\w+|\d+)' % q[1], ident, q[0]), t)
 
     def states(m):                                           # the four numbers of the state in their order
         x = re.findall(r'(?m)^.*$', m[0])

@@ -1,7 +1,7 @@
 # cEmManage, cEmSetParam
 
 - `EM_NODE` (0x14 bytes, 64 of them) and `EM_LIST` (top, last; `add`, `remove` inline) stand in `cEmManage.h`. The living enemies: `g_EmManage.m_List.m_pTop`, `m_pNext`, `m_pEm`. `cEmBase::setup`: its second argument is the third of `EntryEm`, a `cEmBase *` (its mangled name proves it), not a number; to be corrected in `cEmBase.h`; 24 = the enemy is made angry (0: it takes no notice).
-- `SET_EM_DATA` (0x40): kind 0x00, place 0x10, angle 0x20, flags 0x24, `cGameObj::field_0x564` 0x28, 0x2C goes to `loadSeWait`, pattern 0x30, number 0x31.
+- `SET_EM_DATA` (0x40): kind 0x00, place 0x10, angle 0x20, flags 0x24, `cGameObj::m_EmKind` 0x28, 0x2C goes to `loadSeWait`, pattern 0x30, number 0x31.
 - `cEmSetParam::m_Keep`: the enemies of the kinds 0x220 and 0x223 come along into the next room (`keepEm` when they are released; 0x295860 makes them again there).
 - Test of an object number: call `isIdInRange()` directly in the `if`. Through a second inline function that returns `bool` the `andi 0xff` is gone.
 - Open in cEmManage: only 0x291010 (parked). `startGroup270` and `startRow270`: one `cEm00 *pEm` for the whole function.

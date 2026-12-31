@@ -37,7 +37,7 @@ cEm30::~cEm30() {
 }
 
 int cEm30::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
-    field_0x564 = pSet->m_Kind;
+    m_EmKind = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }
@@ -52,7 +52,7 @@ int cEm30::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     setRotationOrder(4);
     initHp(this, 1);
     m_pDamageTake = 0;
-    if (field_0x564 != OBJ_ID_EM30) {
+    if (m_EmKind != OBJ_ID_EM30) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
         m_DamageTakeColl = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }

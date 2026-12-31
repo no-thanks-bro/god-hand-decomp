@@ -37,7 +37,7 @@ cEm66::~cEm66() {
 
 int cEm66::Initialize() {
     SET_EM_DATA set;
-    field_0x564 = OBJ_ID_EM66;
+    m_EmKind = OBJ_ID_EM66;
     set.m_Pos.x = 0.0f;
     set.m_Pos.y = 0.0f;
     set.m_Pos.z = 0.0f;
@@ -59,12 +59,12 @@ int cEm66::Initialize() {
     m_IK.InverseKinematics(this);
     calcWorldParts();
     m_HpBarOff = 1;
-    field_0x531 = -1;
+    m_RaderMark = -1;
     g_CollSolidManage.SetActive(this, false);
     setRotationOrder(4);
     initHp(this, 1);
     m_pDamageTake = 0;
-    if (field_0x564 != OBJ_ID_EM66) {
+    if (m_EmKind != OBJ_ID_EM66) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
         m_DamageTakeColl = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
@@ -101,7 +101,7 @@ void cEm66::Move() {
 }
 
 void cEm66::checkDamage() {
-    if (field_0x564 == OBJ_ID_EM66) {
+    if (m_EmKind == OBJ_ID_EM66) {
         return;
     }
     if (m_Hp <= 0) {
@@ -474,10 +474,10 @@ void cEm66::setMotion(int no) {
 }
 
 void cEm66::initCloth() {
-    EmClothInit((eObjId)field_0x564, this, m_Pen, &m_Cloth);
+    EmClothInit((eObjId)m_EmKind, this, m_Pen, &m_Cloth);
 }
 
 void cEm66::moveCloth() {
-    EmClothMove((eObjId)field_0x564, this, m_Pen, &m_Cloth);
+    EmClothMove((eObjId)m_EmKind, this, m_Pen, &m_Cloth);
 }
 

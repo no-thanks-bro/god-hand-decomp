@@ -21,7 +21,7 @@ int cOl15::Initialize() {
     m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
     if (m_pDamageGive) {
         m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 3.0f);
-        m_pDamageGive->field_0x46 = 0x2E;
+        m_pDamageGive->m_DamageNo = 0x2E;
         m_pDamageGive->m_Damage = 0;
         m_pDamageGive->SetDamageCollActive(false);
     }

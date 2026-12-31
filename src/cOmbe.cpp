@@ -41,15 +41,15 @@ int cOmbe::Initialize() {
     for (u32 i = 0; i < getMeshNum(); i++) {
         getMeshPtr(i)->m_Flag |= MESH::NO_DISP;
     }
-    field_0x580.x = 0.0f;
-    field_0x580.y = 0.0f;
-    field_0x580.z = 0.0f;
+    m_StateVec.x = 0.0f;
+    m_StateVec.y = 0.0f;
+    m_StateVec.z = 0.0f;
     m_SwingAng = fRand1_1() * 3.1415927f;
     m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
     if (m_pDamageGive) {
         m_DamageCollNo = m_pDamageGive->AddDamageCollBox(m_Mtx, cVec(0.0f, -0.5f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(0.5f, 1.0f, 0.5f));
         m_pDamageGive->SetDamageCollActive(false);
-        m_pDamageGive->setNo46(0x41);
+        m_pDamageGive->setDamageNo(0x41);
         m_pDamageGive->m_Damage = 20;
         m_pDamageGive->SetDmgGiveHitVec(ZeroVec);
         m_pDamageGive->clearHandOn();
@@ -58,7 +58,7 @@ int cOmbe::Initialize() {
     if (m_pDamageGiveOthers) {
         m_DamageCollNoOthers = m_pDamageGiveOthers->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.4f);
         m_pDamageGiveOthers->SetDamageCollActive(false);
-        m_pDamageGiveOthers->setNo46(0x2E);
+        m_pDamageGiveOthers->setDamageNo(0x2E);
         m_pDamageGiveOthers->m_Damage = 20;
         m_pDamageGiveOthers->SetDmgGiveHitVec(ZeroVec);
         m_pDamageGiveOthers->clearHandOn();
@@ -84,7 +84,7 @@ void cOmbe::Move() {
 
 void cOmbe::R0_move() {
     f32 rate = g_EmManage.GetSpeedRate();
-    field_0x531 = 2;
+    m_RaderMark = 2;
     if (m_pDamageGive && m_pDamageGive->m_pHitObj) {
         switch (m_Type) {
         default:
@@ -214,20 +214,20 @@ void cOmbe::R0_move() {
     case OMBE_TYPE_21:
     case OMBE_TYPE_22:
     case OMBE_TYPE_25:
-        *m_pPos += field_0x580 * rate;
+        *m_pPos += m_StateVec * rate;
         break;
     case OMBE_TYPE_30:
     case OMBE_TYPE_31:
     case OMBE_TYPE_32:
-        *m_pPos += field_0x580 * rate;
+        *m_pPos += m_StateVec * rate;
         isCheckWall = 0;
         break;
     case OMBE_TYPE_26: {
         if (m_HomingTime > 0.0f) {
             m_HomingTime -= rate;
-            field_0x580.z += rate * 0.005f;
-            if (field_0x580.z > 0.5f) {
-                field_0x580.z = 0.5f;
+            m_StateVec.z += rate * 0.005f;
+            if (m_StateVec.z > 0.5f) {
+                m_StateVec.z = 0.5f;
             }
             if (capVu0MagnitudeSqXZ(*m_pPos, *Getplayer()->m_pPos) > 16.0f && m_HomingTime > 30.0f) {
                 SetTgtTurn(*Getplayer()->m_pPos, rate * 0.09817477f);
@@ -237,7 +237,7 @@ void cOmbe::R0_move() {
             cMatrix mtx;
             cVec speed;
             MtxInitRotY(mtx, m_Rot.y);
-            speed = mtx * field_0x580;
+            speed = mtx * m_StateVec;
             *m_pPos += speed * rate;
             isCheckWall = 0;
         } else {
@@ -250,9 +250,9 @@ void cOmbe::R0_move() {
     case OMBE_TYPE_28: {
         if (m_HomingTime > 0.0f) {
             m_HomingTime -= rate;
-            field_0x580.z += rate * 0.005f;
-            if (field_0x580.z > 0.5f) {
-                field_0x580.z = 0.5f;
+            m_StateVec.z += rate * 0.005f;
+            if (m_StateVec.z > 0.5f) {
+                m_StateVec.z = 0.5f;
             }
             if (capVu0MagnitudeSqXZ(*m_pPos, *Getplayer()->m_pPos) > 16.0f && m_HomingTime > 30.0f) {
                 SetTgtTurn(*Getplayer()->m_pPos, rate * 0.024543693f);
@@ -262,7 +262,7 @@ void cOmbe::R0_move() {
             cMatrix mtx;
             cVec speed;
             MtxInitRotY(mtx, m_Rot.y);
-            speed = mtx * field_0x580;
+            speed = mtx * m_StateVec;
             *m_pPos += speed * rate;
             isCheckWall = 0;
         } else {
@@ -273,7 +273,7 @@ void cOmbe::R0_move() {
     }
     case OMBE_TYPE_12:
     case OMBE_TYPE_14:
-        *m_pPos += field_0x580 * rate;
+        *m_pPos += m_StateVec * rate;
         m_SwingAng += rate * 0.5235988f;
         m_SwingAng = Adjust_theta(m_SwingAng);
         m_pPos->y += capVu0Sin(m_SwingAng) * 0.02f * rate;
@@ -289,7 +289,7 @@ void cOmbe::R0_move() {
             cMatrix mtx;
             cVec speed;
             MtxInitRotY(mtx, m_Rot.y);
-            speed = mtx * field_0x580;
+            speed = mtx * m_StateVec;
             *m_pPos += speed * rate;
             m_SwingAng += rate * 0.2617994f;
             m_SwingAng = Adjust_theta(m_SwingAng);
@@ -306,10 +306,10 @@ void cOmbe::R0_move() {
     case OMBE_TYPE_43:
     case OMBE_TYPE_46:
     case OMBE_TYPE_47:
-        *m_pPos += field_0x580;
+        *m_pPos += m_StateVec;
         break;
     case OMBE_TYPE_4:
-        *m_pPos += field_0x580 * rate;
+        *m_pPos += m_StateVec * rate;
         m_EffTimer -= rate;
         if (m_EffTimer <= 0.0f) {
             if (m_EffNum) {
@@ -325,7 +325,7 @@ void cOmbe::R0_move() {
         }
         break;
     case OMBE_TYPE_16:
-        *m_pPos += field_0x580 * rate;
+        *m_pPos += m_StateVec * rate;
         m_EffTimer -= rate;
         if (m_EffTimer <= 0.0f) {
             if (m_EffNum) {
@@ -341,7 +341,7 @@ void cOmbe::R0_move() {
         }
         break;
     case OMBE_TYPE_24:
-        *m_pPos += field_0x580 * rate;
+        *m_pPos += m_StateVec * rate;
         m_EffTimer -= rate;
         if (m_EffTimer <= 0.0f) {
             if (m_EffNum) {
@@ -357,7 +357,7 @@ void cOmbe::R0_move() {
         }
         break;
     case OMBE_TYPE_23: {
-        *m_pPos += field_0x580 * rate;
+        *m_pPos += m_StateVec * rate;
         f32 height = getGroundHeight(*m_pPos) + 0.1f;
         if (m_pPos->y - 2.0f < height) {
             m_pPos->y = height;
@@ -373,15 +373,15 @@ void cOmbe::R0_move() {
         break;
     }
     case OMBE_TYPE_29:
-        *m_pPos += field_0x580 * rate;
+        *m_pPos += m_StateVec * rate;
         break;
     case OMBE_TYPE_17:
-        field_0x580.y -= m_Gravity * rate;
-        *m_pPos += field_0x580 * rate;
+        m_StateVec.y -= m_Gravity * rate;
+        *m_pPos += m_StateVec * rate;
         break;
     case OMBE_TYPE_44:
     case OMBE_TYPE_45:
-        *m_pPos += field_0x580;
+        *m_pPos += m_StateVec;
         m_EffTimer -= 1.0f;
         if (m_EffTimer <= 0.0f) {
             if (m_EffNum) {
@@ -398,9 +398,9 @@ void cOmbe::R0_move() {
     case OMBE_TYPE_1: {
         if (m_HomingTime > 0.0f) {
             m_HomingTime -= rate;
-            field_0x580.z += rate * 0.005f;
-            if (field_0x580.z > 0.2f) {
-                field_0x580.z = 0.2f;
+            m_StateVec.z += rate * 0.005f;
+            if (m_StateVec.z > 0.2f) {
+                m_StateVec.z = 0.2f;
             }
             if (capVu0MagnitudeSqXZ(*m_pPos, *Getplayer()->m_pPos) > 16.0f) {
                 SetTgtTurn(*Getplayer()->m_pPos, rate * 0.07853982f);
@@ -408,7 +408,7 @@ void cOmbe::R0_move() {
             cMatrix mtx;
             cVec speed;
             MtxInitRotY(mtx, m_Rot.y);
-            speed = mtx * field_0x580;
+            speed = mtx * m_StateVec;
             *m_pPos += speed * rate;
         } else {
             SetEffectPos((eEffDataType)0xA8, (eEffId)0x10, 0, *m_pPos, 1.0f, -1);
@@ -528,7 +528,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -543,7 +543,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 100;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -558,7 +558,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -573,7 +573,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 30;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -588,7 +588,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -597,7 +597,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x51);
+            m_pDamageGive->setDamageNo(0x51);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -606,19 +606,19 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             break;
         case OMBE_TYPE_14:
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x51);
+            m_pDamageGive->setDamageNo(0x51);
             break;
         case OMBE_TYPE_11:
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 0;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x50);
+            m_pDamageGive->setDamageNo(0x50);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -633,7 +633,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 80;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -642,7 +642,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             m_pDamageGive->setHandOn(0, 0xF0);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
@@ -658,7 +658,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 50;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -670,7 +670,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 50;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -679,7 +679,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             ofs.x = 0.0f;
             ofs.y = -0.3f;
             ofs.z = 0.0f;
@@ -695,7 +695,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             ofs.x = 0.0f;
             ofs.y = -0.3f;
             ofs.z = 0.0f;
@@ -707,7 +707,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 70;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             ofs.x = 0.0f;
             ofs.y = -0.3f;
             ofs.z = 0.2f;
@@ -719,7 +719,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -728,7 +728,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             ofs.x = 0.0f;
             ofs.y = -1.0f;
             ofs.z = 0.0f;
@@ -743,7 +743,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 100;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x37);
+            m_pDamageGive->setDamageNo(0x37);
             ofs.x = 0.0f;
             ofs.y = -1.0f;
             ofs.z = 0.0f;
@@ -758,7 +758,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 120;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             ofs.x = -0.3f;
             ofs.y = -1.0f;
             ofs.z = 0.0f;
@@ -773,7 +773,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 180;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             ofs.x = -0.3f;
             ofs.y = -1.0f;
             ofs.z = 0.0f;
@@ -788,7 +788,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 180;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             ofs.x = 0.3f;
             ofs.y = -1.0f;
             ofs.z = 0.0f;
@@ -801,7 +801,7 @@ void cOmbe::R0_move() {
             break;
         case OMBE_TYPE_41:
             m_pDamageGive->setKind(DMG_KIND_0);
-            m_pDamageGive->setNo46(0x1C);
+            m_pDamageGive->setDamageNo(0x1C);
             m_pDamageGive->m_Damage = 1500;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             rot = m_Rot;
@@ -822,7 +822,7 @@ void cOmbe::R0_move() {
         case OMBE_TYPE_42:
         case OMBE_TYPE_43:
             m_pDamageGive->setKind(DMG_KIND_0);
-            m_pDamageGive->setNo46(0x1C);
+            m_pDamageGive->setDamageNo(0x1C);
             m_pDamageGive->m_Damage = 2000;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             rot = m_Rot;
@@ -842,7 +842,7 @@ void cOmbe::R0_move() {
             break;
         case OMBE_TYPE_47:
             m_pDamageGive->setKind(DMG_KIND_0);
-            m_pDamageGive->setNo46(0x27);
+            m_pDamageGive->setDamageNo(0x27);
             m_pDamageGive->m_Damage = 280;
             rot = m_Rot;
             if (irand() & 1) {
@@ -861,7 +861,7 @@ void cOmbe::R0_move() {
             break;
         case OMBE_TYPE_44:
             m_pDamageGive->setKind(DMG_KIND_0);
-            m_pDamageGive->setNo46(0x27);
+            m_pDamageGive->setDamageNo(0x27);
             m_pDamageGive->m_Damage = 80;
             rot = m_Rot;
             if (irand() & 1) {
@@ -880,7 +880,7 @@ void cOmbe::R0_move() {
             break;
         case OMBE_TYPE_45:
             m_pDamageGive->setKind(DMG_KIND_0);
-            m_pDamageGive->setNo46(0x27);
+            m_pDamageGive->setDamageNo(0x27);
             m_pDamageGive->m_Damage = 200;
             rot = m_Rot;
             if (irand() & 1) {
@@ -899,7 +899,7 @@ void cOmbe::R0_move() {
             break;
         case OMBE_TYPE_46:
             m_pDamageGive->setKind(DMG_KIND_0);
-            m_pDamageGive->setNo46(0x27);
+            m_pDamageGive->setDamageNo(0x27);
             m_pDamageGive->m_Damage = 140;
             rot = m_Rot;
             m_pDamageGive->SetDmgGiveHitVecDir(rot);
@@ -914,7 +914,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x41);
+            m_pDamageGive->setDamageNo(0x41);
             ofs.x = 0.0f;
             ofs.y = -0.3f;
             ofs.z = 0.0f;
@@ -926,7 +926,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 100;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x37);
+            m_pDamageGive->setDamageNo(0x37);
             ofs.x = 0.0f;
             ofs.y = -0.3f;
             ofs.z = 0.0f;
@@ -938,7 +938,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x37);
+            m_pDamageGive->setDamageNo(0x37);
             if (m_pDamageGiveOthers) {
                 m_pDamageGiveOthers->SetDamageCollActive(true);
             }
@@ -950,7 +950,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 0;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x4D);
+            m_pDamageGive->setDamageNo(0x4D);
             size.x = 1.0f;
             size.y = 0.5f;
             size.z = 1.0f;
@@ -959,7 +959,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 200;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             ofs.x = 0.0f;
             ofs.y = 0.0f;
             ofs.z = 0.0f;
@@ -971,7 +971,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 200;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             ofs.x = 0.0f;
             ofs.y = 0.0f;
             ofs.z = 0.0f;
@@ -982,7 +982,7 @@ void cOmbe::R0_move() {
         case OMBE_TYPE_35:
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 120;
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             ofs.x = 0.0f;
             ofs.y = 0.0f;
             ofs.z = 0.0f;
@@ -994,7 +994,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 120;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             ofs.x = 4.0f;
             ofs.y = 0.0f;
             ofs.z = 0.0f;
@@ -1006,7 +1006,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 80;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             ofs.x = 0.0f;
             ofs.y = 0.0f;
             ofs.z = 0.0f;
@@ -1018,7 +1018,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 80;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             ofs.x = 1.0f;
             ofs.y = 1.0f;
             ofs.z = 0.0f;
@@ -1031,7 +1031,7 @@ void cOmbe::R0_move() {
             m_pDamageGive->setKind(DMG_KIND_1);
             m_pDamageGive->m_Damage = 100;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
-            m_pDamageGive->setNo46(0x3E);
+            m_pDamageGive->setDamageNo(0x3E);
             ofs.x = 0.0f;
             ofs.y = 0.0f;
             ofs.z = 0.0f;
@@ -1051,15 +1051,15 @@ void cOmbe::R0_move() {
 }
 
 void cOmbe::R0_die() {
-    field_0x531 = -1;
+    m_RaderMark = -1;
     KillEffect(this, 0, eEspEraseMode_2);
     dieCommon();
 }
 
 void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
-    field_0x580 = speed;
-    m_pDamageGive->SetDmgGiveHitVec(field_0x580);
-    m_pDamageGiveOthers->SetDmgGiveHitVec(field_0x580);
+    m_StateVec = speed;
+    m_pDamageGive->SetDmgGiveHitVec(m_StateVec);
+    m_pDamageGiveOthers->SetDmgGiveHitVec(m_StateVec);
     m_Rot.y = capVu0Atan2(speed.x, speed.z);
     m_pShooter = pShooter;
     calcParts();
@@ -1074,9 +1074,9 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
         break;
     case OMBE_TYPE_1:
         SetEffect((eEffDataType)0xA8, (eEffId)0x15, this, 0, 0, (cObj *)0xFFFFFFFF);
-        field_0x580.x = 0.0f;
-        field_0x580.y = 0.0f;
-        field_0x580.z = 0.05f;
+        m_StateVec.x = 0.0f;
+        m_StateVec.y = 0.0f;
+        m_StateVec.z = 0.05f;
         m_Rot.y += fRand1_1() * 0.5235988f;
         m_Rot.y = Adjust_theta(m_Rot.y);
         break;
@@ -1084,9 +1084,9 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
         SetEffect((eEffDataType)0x58, (eEffId)0x40, this, 0, 0, (cObj *)0xFFFFFFFF);
         break;
     case OMBE_TYPE_11:
-        field_0x580.x = 0.0f;
-        field_0x580.y = 0.0f;
-        field_0x580.z = 0.2f;
+        m_StateVec.x = 0.0f;
+        m_StateVec.y = 0.0f;
+        m_StateVec.z = 0.2f;
         SetEffect((eEffDataType)0xAA, (eEffId)1, this, 0, 0, (cObj *)0xFFFFFFFF);
         m_LifeTime = 300.0f;
         break;
@@ -1171,16 +1171,16 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
     case OMBE_TYPE_27:
         SetEffect((eEffDataType)0x0, (eEffId)0x3C, this, 0, 0, (cObj *)0xFFFFFFFF);
         m_LifeTime = 150.0f;
-        field_0x580.x = 0.0f;
-        field_0x580.y = 0.0f;
-        field_0x580.z = 0.3f;
+        m_StateVec.x = 0.0f;
+        m_StateVec.y = 0.0f;
+        m_StateVec.z = 0.3f;
         break;
     case OMBE_TYPE_28:
         SetEffect((eEffDataType)0x0, (eEffId)0x37, this, 0, 0, (cObj *)0xFFFFFFFF);
         m_LifeTime = 150.0f;
-        field_0x580.x = 0.0f;
-        field_0x580.y = 0.0f;
-        field_0x580.z = 0.3f;
+        m_StateVec.x = 0.0f;
+        m_StateVec.y = 0.0f;
+        m_StateVec.z = 0.3f;
         break;
     case OMBE_TYPE_33:
     case OMBE_TYPE_34:

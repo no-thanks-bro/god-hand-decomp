@@ -82,7 +82,7 @@ int cOmItem::Initialize() {
         m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_3, this);
         if (m_pDamageGive) {
             m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 2.5f);
-            m_pDamageGive->field_0x46 = DAMAGE_NO_BOMB2;
+            m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB2;
             m_pDamageGive->m_Damage = 80;
             m_pDamageGive->SetDamageCollActive(false);
         }
@@ -92,7 +92,7 @@ int cOmItem::Initialize() {
     case OBJ_ID_OMBC:
     case OBJ_ID_ITEM_KEY:
     case OBJ_ID_ITEM_KEY_CARD:
-        field_0x531 = 1;
+        m_RaderMark = 1;
         break;
     }
     setGetRangeLong(false);

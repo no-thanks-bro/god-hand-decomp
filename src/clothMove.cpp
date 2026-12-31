@@ -197,7 +197,7 @@ void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
             floor = hit.y + 0.03f;
         }
     }
-    if (obj->field_0x2f0 & 1) {
+    if (obj->m_ObjFlag & cObj::CLOTH_RESET) {
         ClothReset(obj, cloth, pen);
     }
     CLOTH_HIT_LIST *list = 0;

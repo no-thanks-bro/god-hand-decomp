@@ -69,17 +69,17 @@ cEma5::~cEma5() {
 
 int cEma5::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_Set = *pSet;
-    field_0x564 = pSet->m_Kind;
+    m_EmKind = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }
     cEmBase::setup(pSet, pParent);
     m_HpBarOff = 1;
     m_Scale.x = m_Scale.y = m_Scale.z = 1.1f;
-    field_0x531 = 0;
+    m_RaderMark = 0;
     initHp(this, 500);
     setRno(this, 0, 0, 0, 0);
-    if (field_0x564 != OBJ_ID_EMA7 && field_0x564 != OBJ_ID_EMAB) {
+    if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
         SetMotion(this, m_pData[20] + (u32)m_pData, m_pData[21] + (u32)m_pData, 0, 0.0f, 0, 0);
     } else {
         SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 0, 0.0f, 0, 0);
@@ -223,14 +223,14 @@ void cEma5::Move() {
             }
         }
     }
-    field_0x550 = *m_pPos - posOld;
+    m_FramePosDiff = *m_pPos - posOld;
     m_PosOld = *m_pPos;
 }
 
 void cEma5::checkDamage() {
     if (m_Hp > 0) {
         if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
-            if (m_pDamageTake->m_pHitObj && m_pDamageTake->m_pHitObj->m_Id == 0x100) {
+            if (m_pDamageTake->m_pHitObj && m_pDamageTake->m_pHitObj->m_Id == OBJ_ID_PL00) {
                 if (!g_EmManage.func_00291010(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
                     m_EmaFlag |= EMA_40;
                 }
@@ -267,7 +267,7 @@ void cEma5::R0_move() {
 void cEma5::R1_move_wait() {
     switch (m_Rno2) {
     case 0:
-        if (field_0x564 != OBJ_ID_EMA7 && field_0x564 != OBJ_ID_EMAB) {
+        if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
             SetMotion(this, m_pData[20] + (u32)m_pData, m_pData[21] + (u32)m_pData, 5, 0.0f, 0, 0);
         } else {
             SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 5, 0.0f, 0, 0);
@@ -301,7 +301,7 @@ void cEma5::R1_damage_motion() {
         u32 motion;
         u32 seq;
         /* the choice has no effect. GUESS: the numbers */
-        if (field_0x564 != OBJ_ID_EMA7 && field_0x564 != OBJ_ID_EMAB) {
+        if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
             if (Rnd() & 1) {
                 motion = m_pData[22] + (u32)m_pData;
                 seq = m_pData[23] + (u32)m_pData;
@@ -363,7 +363,7 @@ void cEma5::R1_die_motion() {
     case 0:
         setDeadFlag();
         CoreSave.addKillNpcNum();
-        if (field_0x564 != OBJ_ID_EMA7 && field_0x564 != OBJ_ID_EMAB) {
+        if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
             SetMotion(this, m_pData[28] + (u32)m_pData, m_pData[29] + (u32)m_pData, 5, 0.0f, 0, 0);
         }
         SetMotion(this, m_pData[38] + (u32)m_pData, m_pData[39] + (u32)m_pData, 5, 0.0f, 0, 0);
@@ -411,11 +411,11 @@ void cEma5::vfunc_20() {
 }
 
 int cEma5::initModel() {
-    int no = GetEm00CharIndex((eObjId)m_Id, (eObjId)field_0x564);
+    int no = GetEm00CharIndex((eObjId)m_Id, (eObjId)m_EmKind);
     SetSeqSEBase(this, 0);
     u32 *pModel = SearchData(m_pData, "MD", no);
     u32 *pTex = SearchData(m_pData, "TM3", no);
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EMA7:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
@@ -449,7 +449,7 @@ int cEma5::initModel() {
 static struct { f32 length; } Hang = { 0.015f };
 
 void cEma5::moveHang() {
-    if (field_0x564 == OBJ_ID_EMA7 || field_0x564 == OBJ_ID_EMAB) {
+    if (m_EmKind == OBJ_ID_EMA7 || m_EmKind == OBJ_ID_EMAB) {
         cParts *pParts = getParts(29);
         if (pParts) {
             cMatrix inv;

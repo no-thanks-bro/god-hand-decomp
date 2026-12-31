@@ -199,7 +199,7 @@ public:
     void R1_dieBlow(); /* 1 */
     void checkDamage(); /* what a blow at him does. GUESS: the name */
     void clearAttackColl();
-    /* the two blows of a motion, GUESS: the names; damage, the shape of the blow, cDamageUnit::field_0x46 and the sound */
+    /* the two blows of a motion, GUESS: the names; damage, the shape of the blow, cDamageUnit::m_DamageNo and the sound */
     void setAttack1(int damage, int part, int type, int seBlk, s16 seNo);
     void setAttack2(int damage, int part, int type, int seBlk, s16 seNo);
     void moveAttack(); /* switches the collisions of the blows on while the motion marks it */

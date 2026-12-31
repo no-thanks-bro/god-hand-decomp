@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The short form of a draft of em_tail.py: em_flat.py IN OUT
 
-K 02 03: = case OBJ_ID_EM02: ..   KND = field_0x564   DSQ = m_TgtDistSq   LEVEL = getGameLevel()   RND = irand()   EMM = g_EmManage   LV(a,b,c,d) = by level 1, 2, 3 and 4, 5
+K 02 03: = case OBJ_ID_EM02: ..   KND = m_EmKind   DSQ = m_TgtDistSq   LEVEL = getGameLevel()   RND = irand()   EMM = g_EmManage   LV(a,b,c,d) = by level 1, 2, 3 and 4, 5
 G19; = setRno(this, 0, 19, 0, 0); return 1;   G7,1; m_Rno3 = 1   S21; = the same with setAttackWait(100, 30)   T, U23,300; = with field_0x16e0 = 300   R0 UNLESS x = if (!x) return 0;
 """
 import re,sys
@@ -110,7 +110,7 @@ sub(r'return RR([01])\(\);',r'R\1;')
 sub(r'setRno\(this, 0, (\w+), 0, 0\);\n *R1;',r'G\1;'); sub(r'setRno\(this, 0, (\w+), 0, (\w+)\);\n *R1;',r'G\1,\2;')
 sub(r'\{\n *(\S[^\n{}]{0,60};)\n *\}$',r'{\1}')
 sub(r':\n *(\S[^\n{}]{0,40};)\n(?= *(?:K|case|default|\}))',r': \1\n')
-for a,b in (('m_TgtDistSq','DSQ'),('CoreSave.getGameLevel()','LEVEL'),('field_0x564','KND'),('g_EmManage','EMM'),('m_BackAngAbs','BANG'),('irand()','RND'),('field_0x16e0','F16e0'),('OBJ_ID_',''),('*Getplayer()->m_pPos','PLPOS'),('setAttackWait','SAW')): t=t.replace(a,b)
+for a,b in (('m_TgtDistSq','DSQ'),('CoreSave.getGameLevel()','LEVEL'),('m_EmKind','KND'),('g_EmManage','EMM'),('m_BackAngAbs','BANG'),('irand()','RND'),('field_0x16e0','F16e0'),('OBJ_ID_',''),('*Getplayer()->m_pPos','PLPOS'),('setAttackWait','SAW')): t=t.replace(a,b)
 sub(r' (?=\n)|^\s*\n',''); sub(r'0\.5235988f|PI / 6\.0f','PI6'); sub('0.7853982f|PI / 4.0f','PI4'); sub('1.0471976f|PI / 3.0f','PI3'); sub('2.3561945f','PI34'); sub('PI / 2.0f|1.5707964f','PI2')
 sub(r'^ *(temp_\w+) = (LEVEL|KND|RND.*);\n( *switch \()\1\)',r'\3\2)')
 sub(r'switch \(LEVEL\) \{\n *default:\n *(\w+) = (.*?);\n *break;\n *case 2:\n *\1 = (.*?);\n *break;\n *case 3:\n *\1 = (.*?);\n *break;\n *case 4:\n *\1 = (.*?);\n *break;\n *case 5:\n *\1 = (.*?);\n *break;\n *\}',r'\1 = LV5(\2, \3, \4, \5, \6);')

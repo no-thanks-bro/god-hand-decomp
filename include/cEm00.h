@@ -131,7 +131,7 @@ public:
     void offSunglass(bool a);
     void setEm65Separate();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
-    int isKind(eObjId id) { return field_0x564 == id; } /* GUESS: the name */
+    int isKind(eObjId id) { return m_EmKind == id; } /* GUESS: the name */
     int ckGoto();
     bool CkActive();
     void SetKeepPos(const cVec &pos);

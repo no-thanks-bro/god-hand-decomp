@@ -105,7 +105,7 @@ cR505::cR505() {
     g_SceAt.SetDisable(AT_FLOOR2);
     int num = 0;
     for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-        if ((*p)->field_0x2fd != 5) {
+        if ((*p)->m_Layer != 5) {
             continue;
         }
         m_pFloor[num++] = *p;

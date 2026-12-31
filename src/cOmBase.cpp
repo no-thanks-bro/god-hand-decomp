@@ -62,7 +62,7 @@ int cOmBase::Initialize() {
     m_MotionEffNo = -1;
     m_MotionEffErase = 2;
     m_SeqSpeedOld = 1.0f;
-    if (m_Id == 0x359) {
+    if (m_Id == OBJ_ID_OM59) {
         Cockpit->m_MiddleBoss.setObj(this);
     }
     return 1;
@@ -130,7 +130,7 @@ void cOmBase::setMeshTransFromLayer(u32 layer, bool trans) {
 INCLUDE_ASM(checkDamage__7cOmBaseP11cDamageTake);
 
 void cOmBase::setDamageFlag(cDamageTake *take) {
-    s16 type = take->field_0x46;
+    s16 type = take->m_DamageNo;
     switch (type) {
     case 0x2E:
     case 0x2F:

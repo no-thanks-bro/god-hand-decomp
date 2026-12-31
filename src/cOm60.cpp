@@ -76,7 +76,7 @@ void cOm60::Move() {
 }
 
 void cOm60::R0_move() {
-    field_0x531 = 2;
+    m_RaderMark = 2;
     f32 rate = g_EmManage.GetSpeedRate();
     if (m_Time > 0.0f && !m_pParent) {
         if (!g_EmManage.CkPlCatched() && g_EmManage.m_SlotWait <= 0) {
@@ -148,7 +148,7 @@ void cOm60::R0_break() {
 }
 
 void cOm60::R0_die() {
-    field_0x531 = -1;
+    m_RaderMark = -1;
     dieCommon();
 }
 
@@ -193,19 +193,19 @@ void cOm60::setThrow(const cVec &speed, f32 time) {
 }
 
 void cOm60::clearDamage() {
-    m_pDamage[0]->field_0x46 = 0;
+    m_pDamage[0]->m_DamageNo = 0;
     m_pDamage[0]->m_Damage = 0;
     m_pDamage[0]->SetDamageCollActive(false);
-    m_pDamage[1]->field_0x46 = 0;
+    m_pDamage[1]->m_DamageNo = 0;
     m_pDamage[1]->m_Damage = 0;
     m_pDamage[1]->SetDamageCollActive(false);
 }
 
 void cOm60::setDamage() {
-    m_pDamage[0]->field_0x46 = 0x30;
+    m_pDamage[0]->m_DamageNo = 0x30;
     m_pDamage[0]->m_Damage = 50;
     m_pDamage[0]->SetDamageCollActive(true);
-    m_pDamage[1]->field_0x46 = 0x48;
+    m_pDamage[1]->m_DamageNo = 0x48;
     m_pDamage[1]->m_Damage = 50;
     m_pDamage[1]->SetDamageCollActive(true);
 }

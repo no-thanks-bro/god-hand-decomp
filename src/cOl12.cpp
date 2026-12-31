@@ -39,7 +39,7 @@ int cOl12::Initialize() {
         m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
         if (m_pDamageGive) {
             m_pDamageGive->AddDamageCollBox(getParts(PartsGroup[GROUP_BOARD][0])->m_Mtx, boardOfs, cVec(0.0f, 0.0f, 0.0f), boardSize);
-            m_pDamageGive->field_0x46 = 0x53;
+            m_pDamageGive->m_DamageNo = 0x53;
             m_pDamageGive->m_Damage = 10;
             m_pDamageGive->SetDamageCollActive(false);
         }

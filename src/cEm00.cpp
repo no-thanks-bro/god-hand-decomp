@@ -159,7 +159,7 @@ cEm00::~cEm00() {
     case OBJ_ID_EM22:
         break;
     default:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
             EspSys.effDataRelease((eEffDataType)100);
@@ -286,7 +286,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     MESH *pMesh;
 
     m_Set = *pSet;
-    field_0x564 = m_Set.m_Kind;
+    m_EmKind = m_Set.m_Kind;
     tagEFF_PARAM param;
     m_Stage = Sys.m_Stage;
     if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) || g_Sce->m_IsExtraGame) {
@@ -317,7 +317,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM22:
         break;
     default:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
             EspSys.effDataRegist((eEffDataType)100, (void *)(m_pData[1962] + (u32)m_pData));
@@ -466,7 +466,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     if (m_Id == OBJ_ID_EM04) {
         m_Scale.x = m_Scale.y = m_Scale.z = 1.0f;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
@@ -597,7 +597,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     param.m_SizeRate = m_Scale.y;
     initCloth();
     m_HeatDamageType = 0;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
     default:
         switch (m_Stage) {
@@ -1316,7 +1316,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             hpItem = 100;
             break;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             add = 0;
             break;
@@ -1367,7 +1367,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     setHp(hp);
     m_MutekiTime = 5.0f;
     frame = 0.0f;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         motion = m_pData[38] + (u32)m_pData;
         seq = m_pData[39] + (u32)m_pData;
@@ -1508,7 +1508,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         seq = m_pData[2206] + (u32)m_pData;
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         switch (m_Set.m_AppPattern) {
         case 0:
@@ -1516,7 +1516,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, 0, 1, 0, 0);
             break;
         case 4:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
             case OBJ_ID_EM1A:
@@ -1632,7 +1632,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, 0, 1, 0, 1);
             break;
         case 1:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[255] + (u32)m_pData;
                 seq = m_pData[256] + (u32)m_pData;
@@ -1754,7 +1754,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, 0, 1, 0, 2);
             break;
         case 5:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[255] + (u32)m_pData;
                 seq = m_pData[256] + (u32)m_pData;
@@ -1887,7 +1887,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, 0, 103, 0, 0);
             break;
         case 6:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[38] + (u32)m_pData;
                 seq = m_pData[39] + (u32)m_pData;
@@ -2031,7 +2031,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, 0, 2, 0, 0);
             break;
         case 7:
-            if (field_0x564 == OBJ_ID_EM0D) {
+            if (m_EmKind == OBJ_ID_EM0D) {
                 motion = m_pData[1963] + (u32)m_pData;
                 seq = m_pData[1964] + (u32)m_pData;
                 setRno(this, 0, 38, 0, 0);
@@ -2056,7 +2056,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, 0, 119, 0, 0);
             break;
         case 12:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[38] + (u32)m_pData;
                 seq = m_pData[39] + (u32)m_pData;
@@ -2070,7 +2070,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 seq = m_pData[1369] + (u32)m_pData;
                 break;
             }
-            if (field_0x564 != OBJ_ID_EM08) {
+            if (m_EmKind != OBJ_ID_EM08) {
                 m_PlacePos.x = -2.47f;
                 m_PlacePos.y = 4.5f;
                 m_PlacePos.z = -10.0f;
@@ -2185,11 +2185,11 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             motion = m_pData[2012] + (u32)m_pData;
             seq = m_pData[2013] + (u32)m_pData;
             setRno(this, 0, 148, 0, 0);
-            field_0x623 = 1;
+            m_IsNoClipOut = 1;
             m_ModelFlag |= 2;
             break;
         case 35:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM2D:
             default:
                 motion = m_pData[3516] + (u32)m_pData;
@@ -2352,55 +2352,55 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     calcParts();
     m_IK.InverseKinematics(this);
     calcWorldParts();
-    if (field_0x564 != OBJ_ID_EM64) {
+    if (m_EmKind != OBJ_ID_EM64) {
         KageInit(m_KageWork, HUMAN_SHADOWLIST);
     } else {
         KageInit(m_KageWork, Em64ShadowList);
     }
-    if (field_0x564 == OBJ_ID_EM14) {
+    if (m_EmKind == OBJ_ID_EM14) {
         g_EmManage.m_pPairEm = this;
     }
-    if (field_0x564 == OBJ_ID_EM15) {
+    if (m_EmKind == OBJ_ID_EM15) {
         g_EmManage.m_pPairEm2 = this;
     }
-    if (field_0x564 == OBJ_ID_EM08) {
+    if (m_EmKind == OBJ_ID_EM08) {
         g_EmManage.m_pEm08 = this;
     }
-    if (field_0x564 == OBJ_ID_EM0B) {
+    if (m_EmKind == OBJ_ID_EM0B) {
         g_EmManage.m_pEm0b = this;
     }
-    if (field_0x564 == OBJ_ID_EM1C) {
+    if (m_EmKind == OBJ_ID_EM1C) {
         g_EmManage.m_pEm1c = this;
     }
-    if (field_0x564 == OBJ_ID_EM70) {
+    if (m_EmKind == OBJ_ID_EM70) {
         g_EmManage.entryEm270(this);
     }
-    if (field_0x564 == OBJ_ID_EM71) {
+    if (m_EmKind == OBJ_ID_EM71) {
         g_EmManage.entryEm270(this);
     }
-    if (field_0x564 == OBJ_ID_EM72) {
+    if (m_EmKind == OBJ_ID_EM72) {
         g_EmManage.entryEm270(this);
     }
-    if (field_0x564 == OBJ_ID_EM73) {
+    if (m_EmKind == OBJ_ID_EM73) {
         g_EmManage.entryEm270(this);
     }
-    if (field_0x564 == OBJ_ID_EM74) {
+    if (m_EmKind == OBJ_ID_EM74) {
         g_EmManage.entryEm270(this);
     }
-    if (field_0x564 == OBJ_ID_EM78) {
+    if (m_EmKind == OBJ_ID_EM78) {
         g_EmManage.m_pEm78 = this;
     }
-    if (field_0x564 == OBJ_ID_EM75) {
+    if (m_EmKind == OBJ_ID_EM75) {
         g_EmManage.m_pEm75 = this;
     }
-    if (field_0x564 == OBJ_ID_EM1F && !(m_Flag2 & 0x100000)) {
+    if (m_EmKind == OBJ_ID_EM1F && !(m_Flag2 & 0x100000)) {
         g_EmManage.m_pEm1f = this;
     }
-    if (field_0x564 == OBJ_ID_EM64) {
+    if (m_EmKind == OBJ_ID_EM64) {
         g_EmManage.m_pEm64 = this;
     }
     m_WallRadius = 0.4f;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
         g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
@@ -2463,7 +2463,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_WallRadius = 1.0f;
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         setAlphaMode(true);
         break;
@@ -2490,44 +2490,44 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     if (m_Set.m_Flag & 0x20000) {
         setAlphaMode(false);
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
         m_HpBarType = 1;
-        field_0x531 = 5;
+        m_RaderMark = 5;
         SetEffect((eEffDataType)88, (eEffId)3, this, &param, 1, (cObj *)-1);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM21:
         m_HpBarType = 1;
-        field_0x531 = 5;
+        m_RaderMark = 5;
         SetEffect((eEffDataType)88, (eEffId)60, this, &param, 1, (cObj *)-1);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM22:
         m_HpBarType = 1;
-        field_0x531 = 5;
+        m_RaderMark = 5;
         SetEffect((eEffDataType)88, (eEffId)59, this, &param, 1, (cObj *)-1);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
         SetEffect((eEffDataType)168, (eEffId)1, this, &param, 1, (cObj *)-1);
-        field_0x531 = 6;
+        m_RaderMark = 6;
         setAlphaMode(false);
         break;
     case OBJ_ID_EM64:
         SetEffect((eEffDataType)188, (eEffId)32, this, &param, 1, (cObj *)-1);
-        field_0x531 = 6;
+        m_RaderMark = 6;
         setAlphaMode(false);
         break;
     case OBJ_ID_EM23:
         m_HpBarType = 1;
-        field_0x531 = 5;
+        m_RaderMark = 5;
         setAlphaMode(false);
         break;
     case OBJ_ID_EM1F:
         m_IsBoss = 1;
-        field_0x531 = 6;
+        m_RaderMark = 6;
         setAlphaMode(false);
         if (m_Flag2 & 0x100000) {
             m_IsBoss = 0;
@@ -2535,7 +2535,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     case OBJ_ID_EM1C:
         if (Sys.m_Stage != 8) {
-            field_0x531 = 6;
+            m_RaderMark = 6;
             setAlphaMode(false);
         }
         break;
@@ -2563,7 +2563,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM78:
     case OBJ_ID_EM79:
     case OBJ_ID_EM7E:
-        field_0x531 = 6;
+        m_RaderMark = 6;
         setAlphaMode(false);
         break;
     case OBJ_ID_EM11:
@@ -2575,7 +2575,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     }
     m_AngerColorRate = 1.0f;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM08:
     case OBJ_ID_EM09:
     case OBJ_ID_EM0B:
@@ -2612,7 +2612,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM7E:
         break;
     default:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (g_EmManage.drawLot(32) || (m_Set.m_Flag & 0x8000000)) {
                 m_Flag |= FLAG_DEVIL;
@@ -2655,7 +2655,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         field_0x178c[2]->m_Flag |= MESH::NO_DISP;
     }
     field_0x1798 = 0;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
         field_0x1798 = getMeshPtr("body");
@@ -2664,7 +2664,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         field_0x1798 = getMeshPtr("niku");
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM2B:
         pMesh = getMeshPtr("eyeP");
         if (pMesh) {
@@ -2754,13 +2754,13 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     if (pMesh) {
         pMesh->m_Flag |= MESH::NO_DISP;
     }
-    if (field_0x564 == OBJ_ID_EM51) {
+    if (m_EmKind == OBJ_ID_EM51) {
         pMesh = getMeshPtr("eye");
         if (pMesh) {
             pMesh->m_Flag |= MESH::NO_DISP;
         }
     }
-    if (field_0x564 == OBJ_ID_EM65) {
+    if (m_EmKind == OBJ_ID_EM65) {
         pMesh = getMeshPtr("z_02");
         if (pMesh) {
             pMesh->m_Flag |= MESH::NO_DISP;
@@ -2771,7 +2771,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_IsMirror = 1;
         m_MotionMode |= MOTION_MIRROR;
     }
-    if (field_0x564 == OBJ_ID_EM21) {
+    if (m_EmKind == OBJ_ID_EM21) {
         if (irand() & 1) {
             pMesh = getMeshPtr("RB");
             if (pMesh) {
@@ -2797,7 +2797,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             m_MotionMode &= ~MOTION_MIRROR;
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM15:
     case OBJ_ID_EM42:
     case OBJ_ID_EM43:
@@ -2838,7 +2838,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     field_0x708 = 0;
     field_0x704 = 0;
     field_0x738 = 0;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM05:
     case OBJ_ID_EM07:
     case OBJ_ID_EM24:
@@ -2899,30 +2899,30 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
         break;
     }
-    if (field_0x564 == OBJ_ID_EM24) {
+    if (m_EmKind == OBJ_ID_EM24) {
         field_0x704 = createWeapon(OBJ_ID_OM75);
         attachWeapon(field_0x704, 8);
     }
-    if (field_0x564 == OBJ_ID_EM09) {
+    if (m_EmKind == OBJ_ID_EM09) {
         field_0x704 = createWeapon(OBJ_ID_OM77);
         setWeapon(field_0x704, OBJ_ID_OM77);
     }
-    if (field_0x564 == OBJ_ID_EM1F) {
+    if (m_EmKind == OBJ_ID_EM1F) {
         field_0x704 = createWeapon(OBJ_ID_OM78);
         setWeapon(field_0x704, OBJ_ID_OM78);
     }
     field_0x734 = 0;
-    if (field_0x564 == OBJ_ID_EM52) {
+    if (m_EmKind == OBJ_ID_EM52) {
         setWeapon(createWeapon(OBJ_ID_OM69), OBJ_ID_OM69);
     }
     field_0x6f4 = 0;
-    if (field_0x564 == OBJ_ID_EM23) {
+    if (m_EmKind == OBJ_ID_EM23) {
         setWeapon(createWeapon(OBJ_ID_OM6D), OBJ_ID_OM6D);
     }
     m_SwellMax = 4.0f;
     m_pEatItem = 0;
     m_pEm12 = 0;
-    if (field_0x564 == OBJ_ID_EM11) {
+    if (m_EmKind == OBJ_ID_EM11) {
         m_pEm12 = (cEm12 *)CreateObj(OBJ_ID_EM12, OBJ_ID_NONE);
         if (m_pEm12) {
             if (m_pEm12->Initialize()) {
@@ -2933,7 +2933,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm7a = 0;
-    if (field_0x564 == OBJ_ID_EM79) {
+    if (m_EmKind == OBJ_ID_EM79) {
         m_pEm7a = (cEm7a *)CreateObj(OBJ_ID_EM7A, OBJ_ID_NONE);
         if (m_pEm7a) {
             if (m_pEm7a->Initialize()) {
@@ -2944,7 +2944,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm53 = 0;
-    if (field_0x564 == OBJ_ID_EM52) {
+    if (m_EmKind == OBJ_ID_EM52) {
         m_pEm53 = (cEm53 *)CreateObj(OBJ_ID_EM53, OBJ_ID_NONE);
         if (m_pEm53) {
             if (m_pEm53->Initialize()) {
@@ -2960,7 +2960,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm63 = 0;
-    if (field_0x564 == OBJ_ID_EM64) {
+    if (m_EmKind == OBJ_ID_EM64) {
         m_pEm63 = (cEm63 *)CreateObj(OBJ_ID_EM63, OBJ_ID_NONE);
         if (m_pEm63) {
             if (m_pEm63->Initialize()) {
@@ -2979,7 +2979,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm66 = 0;
-    if (field_0x564 == OBJ_ID_EM65) {
+    if (m_EmKind == OBJ_ID_EM65) {
         m_pEm66 = (cEm66 *)CreateObj(OBJ_ID_EM66, OBJ_ID_NONE);
         if (m_pEm66) {
             if (m_pEm66->Initialize()) {
@@ -2998,7 +2998,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm6b = 0;
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         m_pEm6b = (cEm6b *)CreateObj(OBJ_ID_EM6B, OBJ_ID_NONE);
         if (m_pEm6b) {
             if (m_pEm6b->Initialize()) {
@@ -3017,7 +3017,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm6c = 0;
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         m_pEm6c = (cEm6c *)CreateObj(OBJ_ID_EM6C, OBJ_ID_NONE);
         if (m_pEm6c) {
             if (m_pEm6c->Initialize()) {
@@ -3036,7 +3036,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm6c2 = 0;
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         m_pEm6c2 = (cEm6c *)CreateObj(OBJ_ID_EM6C, OBJ_ID_NONE);
         if (m_pEm6c2) {
             if (m_pEm6c2->Initialize()) {
@@ -3056,7 +3056,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm57 = 0;
-    if (field_0x564 == OBJ_ID_EM56) {
+    if (m_EmKind == OBJ_ID_EM56) {
         if (m_Id == OBJ_ID_EM58) {
             m_pEm57 = (cEm57 *)CreateObj(OBJ_ID_EM59, OBJ_ID_NONE);
         } else {
@@ -3071,7 +3071,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
     }
     m_pEm7f = 0;
-    if (field_0x564 == OBJ_ID_EM7E) {
+    if (m_EmKind == OBJ_ID_EM7E) {
         m_pEm7f = (cEm7f *)CreateObj(OBJ_ID_EM7F, OBJ_ID_NONE);
         if (m_pEm7f) {
             if (m_pEm7f->Initialize()) {
@@ -3084,7 +3084,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     m_SpecialWait = fRand0_1() * 5.0f * 30.0f + 150.0f;
     m_PairPartnerWait = fRand0_1() * 5.0f * 30.0f + 150.0f;
     m_PairStartWait = fRand0_1() * 5.0f * 30.0f + 150.0f;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         m_HomingNum = 0;
         break;
@@ -3100,7 +3100,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_SpecialWait = 90.0f;
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         m_DodgeLevel = 1;
         break;
@@ -3185,7 +3185,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         m_JumpOutLevel = 1;
         break;
@@ -3254,7 +3254,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     }
     m_StrikeBackLevel = 0;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         m_StrikeBackLevel = 0;
         break;
@@ -3302,7 +3302,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     }
     field_0x17bd = 0;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         field_0x17bd = 1;
         break;
@@ -3358,7 +3358,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     }
     m_CanGuard = 1;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         m_CanGuard = 1;
         break;
@@ -3389,7 +3389,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     }
     m_EvadeLevel = 0;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
     case OBJ_ID_EM01:
     case OBJ_ID_EM02:
@@ -3420,14 +3420,14 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_EvadeLevel = 2;
         break;
     }
-    if (field_0x564 == OBJ_ID_EM18 && Sys.m_RoomNo == 1) {
+    if (m_EmKind == OBJ_ID_EM18 && Sys.m_RoomNo == 1) {
         m_DodgeLevel = 0;
         m_JumpOutLevel = 0;
         m_StrikeBackLevel = 0;
         m_CanGuard = 0;
         m_EvadeLevel = 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM08:
     case OBJ_ID_EM0B:
     case OBJ_ID_EM0E:
@@ -3464,7 +3464,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     }
     isRate = 0;
     field_0x76c = 1.0f;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
     default:
         field_0x76c = 1.0f;
@@ -3800,17 +3800,17 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             break;
         }
     }
-    if (field_0x564 == OBJ_ID_EM56 && m_Stage == 8) {
+    if (m_EmKind == OBJ_ID_EM56 && m_Stage == 8) {
         field_0x76c = 1.5f;
     }
     if (Sys.m_RoomNo == 0x801) {
         field_0x76c = 1.0f;
     }
-    if (field_0x564 == OBJ_ID_EM1F && (m_Flag2 & 0x100000)) {
+    if (m_EmKind == OBJ_ID_EM1F && (m_Flag2 & 0x100000)) {
         field_0x76c = 1.0f;
     }
     if (Sys.m_Stage == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM50:
             field_0x76c = 2.3f;
             break;
@@ -3830,11 +3830,11 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             field_0x76c = 1.0f;
             break;
         }
-        if ((bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) && Sys.m_RoomNo == 0x45 && field_0x564 == OBJ_ID_EM50) {
+        if ((bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) && Sys.m_RoomNo == 0x45 && m_EmKind == OBJ_ID_EM50) {
             field_0x76c = 1.0f;
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM08:
     case OBJ_ID_EM0B:
     case OBJ_ID_EM0E:
@@ -3898,7 +3898,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
     if (m_pDamageTake) {
         m_DamageTakeColl[4] = -1;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.4f);
             m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(3)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
@@ -3968,7 +3968,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     m_FormDamage = 0;
     m_Form = 0;
     field_0x624 = 0;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM04:
     case OBJ_ID_EM25:
     case OBJ_ID_EM27:
@@ -3995,7 +3995,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
         break;
     }
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         m_IdFlag &= ~ID_FLAG_EM;
         World_light_work.Init_SatanLight(this);
     }
@@ -4017,7 +4017,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     m_SeparateWait = 0.0f;
     field_0x1768 = 0.0f;
     field_0x16e0 = 0;
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         field_0x16e0 = 300;
         m_SpecialWait = 2700.0f;
     }
@@ -4027,7 +4027,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
 /* ---- clothes and model; Release, Move ---- */
 
 void cEm00::entryPartsData() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM11:
         g_EmdManager.setData(OBJ_ID_EM12, (void *)(m_pData[2318] + (u32)m_pData));
         g_EmdManager.setData(OBJ_ID_OMB8, (void *)(m_pData[2319] + (u32)m_pData));
@@ -4038,7 +4038,7 @@ void cEm00::entryPartsData() {
         g_EmdManager.setData(OBJ_ID_EM7A, (void *)(m_pData[2026] + (u32)m_pData));
     case OBJ_ID_EM52:
         g_EmdManager.setData(OBJ_ID_EM53, (void *)(m_pData[2359] + (u32)m_pData));
-        g_EmdManager.setData((eObjId)0x103, (void *)(m_pData[2360] + (u32)m_pData));
+        g_EmdManager.setData(OBJ_ID_PL03, (void *)(m_pData[2360] + (u32)m_pData));
         g_EmdManager.setData(OBJ_ID_OM69, (void *)(m_pData[2361] + (u32)m_pData));
         break;
     case OBJ_ID_EM64:
@@ -4088,7 +4088,7 @@ void cEm00::entryPartsData() {
         g_EmdManager.setData(OBJ_ID_OM7F, (void *)(m_pData[1344] + (u32)m_pData));
         break;
     case OBJ_ID_EM09:
-        g_EmdManager.setData((eObjId)0x42A, (void *)(m_pData[3333] + (u32)m_pData));
+        g_EmdManager.setData(OBJ_ID_OL2A, (void *)(m_pData[3333] + (u32)m_pData));
         break;
     case OBJ_ID_EM1F:
         g_EmdManager.setData(OBJ_ID_OM78, (void *)(m_pData[3394] + (u32)m_pData));
@@ -4105,114 +4105,114 @@ void cEm00::func_00208260() {
 }
 
 int cEm00::setupKindModel() {
-    int no = GetEm00CharIndex((eObjId)m_Id, (eObjId)field_0x564);
+    int no = GetEm00CharIndex((eObjId)m_Id, (eObjId)m_EmKind);
     u32 *pModel = SearchData(m_pData, "MD", no);
     u32 *pTex = SearchData(m_pData, "TM3", no);
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[17] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM27;
+            m_EmKind = OBJ_ID_EM27;
         }
         break;
     case OBJ_ID_EM01:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[18] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM28;
+            m_EmKind = OBJ_ID_EM28;
         }
         break;
     case OBJ_ID_EM02:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[19] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM29;
+            m_EmKind = OBJ_ID_EM29;
         }
         break;
     case OBJ_ID_EM03:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[20] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2A;
+            m_EmKind = OBJ_ID_EM2A;
         }
         break;
     case OBJ_ID_EM04:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[21] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2B;
+            m_EmKind = OBJ_ID_EM2B;
         }
         break;
     case OBJ_ID_EM40:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[25] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4A;
+            m_EmKind = OBJ_ID_EM4A;
         }
         break;
     case OBJ_ID_EM1A:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[22] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2C;
+            m_EmKind = OBJ_ID_EM2C;
         }
         break;
     case OBJ_ID_EM1D:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[28] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2E;
+            m_EmKind = OBJ_ID_EM2E;
         }
         break;
     case OBJ_ID_EM1E:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[26] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2F;
+            m_EmKind = OBJ_ID_EM2F;
         }
         break;
     case OBJ_ID_EM48:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[29] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4C;
+            m_EmKind = OBJ_ID_EM4C;
         }
         break;
     case OBJ_ID_EM49:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[34] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4E;
+            m_EmKind = OBJ_ID_EM4E;
         }
         break;
     case OBJ_ID_EM16:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[27] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4B;
+            m_EmKind = OBJ_ID_EM4B;
         }
         break;
     case OBJ_ID_EM1B:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[30] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM2D;
+            m_EmKind = OBJ_ID_EM2D;
         }
         break;
     case OBJ_ID_EM25:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[31] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM4D;
+            m_EmKind = OBJ_ID_EM4D;
         }
         break;
     case OBJ_ID_EM42:
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[32] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM43;
+            m_EmKind = OBJ_ID_EM43;
         }
         break;
     case OBJ_ID_EM70:
@@ -4223,17 +4223,17 @@ int cEm00::setupKindModel() {
         if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[23] + (u32)m_pData), 0);
-            field_0x564 = OBJ_ID_EM71;
+            m_EmKind = OBJ_ID_EM71;
         }
         if (m_Set.m_KindFlag & 2) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[23] + (u32)m_pData), 1);
-            field_0x564 = OBJ_ID_EM72;
+            m_EmKind = OBJ_ID_EM72;
         }
         if (m_Set.m_KindFlag & 4) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[23] + (u32)m_pData), 2);
-            field_0x564 = OBJ_ID_EM73;
+            m_EmKind = OBJ_ID_EM73;
         }
         break;
     case OBJ_ID_EM5A:
@@ -4396,7 +4396,7 @@ void cEm00::Move() {
     if (g_DmgManage.CkHitStop()) {
         return;
     }
-    if (field_0x564 == OBJ_ID_EM3B) {
+    if (m_EmKind == OBJ_ID_EM3B) {
         m_Hp = m_HpMax;
     }
     m_PlayerAng = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
@@ -4412,14 +4412,14 @@ void cEm00::Move() {
             m_GotoTime = 0.0f;
         }
         int isBlow = 1;
-        if (m_pDamageTake && m_pDamageTake->getNo46() == 44) {
+        if (m_pDamageTake && m_pDamageTake->getDamageNo() == 44) {
             isBlow = 0;
         }
         if (isBlow) {
             if (m_SeqFlag & 0x100) {
                 CoreSave.addGameLevelPoint(15);
             }
-            switch (m_pDamageTake->getNo46()) {
+            switch (m_pDamageTake->getDamageNo()) {
             case 7:
             case 14:
             case 43:
@@ -4444,13 +4444,13 @@ void cEm00::Move() {
         }
         if (m_pDamageTake) {
             int stun = 0;
-            switch (m_pDamageTake->getNo46()) {
+            switch (m_pDamageTake->getDamageNo()) {
             case 2:
             case 5:
             case 7:
             case 43:
                 stun = 10;
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM27:
                 case OBJ_ID_EM28:
                 case OBJ_ID_EM29:
@@ -4496,7 +4496,7 @@ void cEm00::Move() {
                 break;
             default:
                 stun = 15;
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM27:
                 case OBJ_ID_EM28:
                 case OBJ_ID_EM29:
@@ -4542,7 +4542,7 @@ void cEm00::Move() {
                 stun <<= irand() & 1;
                 break;
             case 3:
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 default:
                     stun = 30;
                     if (m_IsStrong) {
@@ -4616,8 +4616,8 @@ void cEm00::Move() {
         }
         setDamageEffect();
         if (m_pDamageTake) {
-            s16 no = m_pDamageTake->field_0x44;
-            int blk = m_pDamageTake->field_0x40;
+            s16 no = m_pDamageTake->m_SeNo;
+            int blk = m_pDamageTake->m_SeBlk;
             int hasSe = 1;
             if (blk == 0) {
                 if (~m_DamageSeBlk) {
@@ -4642,7 +4642,7 @@ void cEm00::Move() {
     if (m_Flag2 & FLAG2_LOCK_OFF) {
         m_LockOff = 1;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM60:
     case OBJ_ID_EM64:
     case OBJ_ID_EM65:
@@ -4737,7 +4737,7 @@ void cEm00::Move() {
     } else if (field_0x1754 > 0.0f) {
         field_0x1754 -= m_MotionSpeed;
     }
-    if (field_0x564 == OBJ_ID_EM24) {
+    if (m_EmKind == OBJ_ID_EM24) {
         if (field_0x704) {
             attachWeapon(field_0x704, 8);
         }
@@ -4746,7 +4746,7 @@ void cEm00::Move() {
         m_GotoTime -= m_MotionSpeed;
     }
     if (m_Hp > 0) {
-        if (field_0x564 == OBJ_ID_EM6A) {
+        if (m_EmKind == OBJ_ID_EM6A) {
             static f32 ang = 0.0f;
             f32 rate = 2.0f * (capVu0Sin(ang) * 0.5f + 1.0f) * m_MotionSpeed;
             ang += m_MotionSpeed * 10.0f * (PI / 180.0f);
@@ -4760,7 +4760,7 @@ void cEm00::Move() {
     }
     g_CollSolidManage.SetActive(this, true);
     m_ModelFlag &= ~MODEL_CLIP_OFF;
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         m_FadeFar = 6000;
         m_ModelFlag |= MODEL_CLIP_OFF;
     }
@@ -4771,7 +4771,7 @@ void cEm00::Move() {
     {
         cVec pos;
         cMatrix mtx;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             m_TgtDistSq = capVu0MagnitudeSqXZ(m_TgtPos, *m_pPos);
             break;
@@ -4799,12 +4799,12 @@ void cEm00::Move() {
             m_BackAngAbs = absF(m_BackAng);
             break;
         }
-        field_0x258 &= 0x7FFFFFFF;
+        m_IKFlag &= ~IK_OFF;
         if (m_SeqFlag & 0x424) {
-            field_0x258 |= 0x80000000;
+            m_IKFlag |= IK_OFF;
         }
         m_ModelFlag &= ~MODEL_40000;
-        if (field_0x564 == OBJ_ID_EM64) {
+        if (m_EmKind == OBJ_ID_EM64) {
             m_ModelFlag |= MODEL_40000;
         }
         (this->*R0_em_func[m_Rno0])();
@@ -4822,7 +4822,7 @@ void cEm00::Move() {
             m_Flag |= 0x1000;
         }
         if ((m_SeqFlag & 4) || (m_Flag & 0x20) || !isSeenOrMoving() || (m_Flag & 0x8000) || (m_Flag & 0x30000)) {
-            field_0x258 |= 0x80000000;
+            m_IKFlag |= IK_OFF;
         }
         if (!(m_Rno0 == 2 && m_Rno1 == 2)) {
             SetSeqEffect();
@@ -4862,7 +4862,7 @@ void cEm00::Move() {
                 }
             }
         }
-        if (field_0x623) {
+        if (m_IsNoClipOut) {
             m_ModelFlag |= MODEL_NO_CLIP_OUT;
         }
         int isCollision = 1; /* FAKE: always 1; without it the code in front of the collision is in another order */
@@ -4915,7 +4915,7 @@ void cEm00::Move() {
         m_GroundNormal.z = 0.0f;
         if (isCollision) {
             g_CollSolidManage.ChkHit(this);
-            if (field_0x564 != OBJ_ID_EM6A) {
+            if (m_EmKind != OBJ_ID_EM6A) {
                 if (!(m_Flag & 0x20000)) {
                     cVec hit;
                     AK_HIT_INFO *pInfo;
@@ -4951,7 +4951,7 @@ void cEm00::Move() {
                 }
             }
         }
-        field_0x550 = *m_pPos - posOld;
+        m_FramePosDiff = *m_pPos - posOld;
     }
     ckWaterSplash();
     m_PosOld = *m_pPos;
@@ -4971,7 +4971,7 @@ void cEm00::Move() {
         g_EmManage.setTimer53a();
     }
     if ((isDizzy() && m_Hp > 0 && !(m_SeqFlag & 12)) || (m_Flag & 0x40000)) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
@@ -5070,7 +5070,7 @@ void cEm00::Move() {
             break;
         }
     } else {
-        field_0x620 = 0;
+        m_IsActBtn = 0;
     }
     if (m_GotoType == 16 && m_GotoTime > 0.0f) {
         g_EmManage.m_Wait540 = 10;
@@ -5116,7 +5116,7 @@ int cEm00::ckDamage()
             return 1;
         }
     }
-    if (field_0x564 == OBJ_ID_EM1F && (m_Flag2 & 0x100000) && m_Hp > 0) {
+    if (m_EmKind == OBJ_ID_EM1F && (m_Flag2 & 0x100000) && m_Hp > 0) {
         if (g_EmManage.m_pEm1f && g_EmManage.m_pEm1f->m_Hp <= 0) {
             m_Hp = 0;
             m_MutekiTime = 30.0f;
@@ -5133,7 +5133,7 @@ int cEm00::ckDamage()
     if (m_MutekiTime > 0.0f) {
         return 0;
     }
-    if (!(m_SeqFlag & 8) && m_pDamageTake->getNo46() == 43) {
+    if (!(m_SeqFlag & 8) && m_pDamageTake->getDamageNo() == 43) {
         return 0;
     }
     if (field_0x17ca) {
@@ -5145,7 +5145,7 @@ int cEm00::ckDamage()
     }
     field_0x17ca = 10;
     cGameObj *pHitObj = m_pDamageTake->m_pHitObj;
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 46:
         if (m_Hp <= 0) {
             return 0;
@@ -5158,7 +5158,7 @@ int cEm00::ckDamage()
     }
     f32 heat;
     int isOn; /* first: gets angry; later: the hit is a strong one */
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 7:
     case 14:
         heat = 0.8f;
@@ -5223,11 +5223,11 @@ int cEm00::ckDamage()
     }
     m_HpOld = m_Hp;
     int damage = m_pDamageTake->m_Damage;
-    if (m_pDamageTake->getNo46() == 84) {
+    if (m_pDamageTake->getDamageNo() == 84) {
         m_Hp = 0;
     }
     if (m_SeqFlag & 0x100) {
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 28:
         case 29:
         case 30:
@@ -5256,7 +5256,7 @@ int cEm00::ckDamage()
         m_Flag &= ~FLAG_ARMOR;
     }
     int noHeat = 0;
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 28:
     case 29:
     case 30:
@@ -5284,10 +5284,10 @@ int cEm00::ckDamage()
     field_0x17a4 += damage;
     m_FormDamage += damage;
     m_LastDamage = damage;
-    if (field_0x564 == OBJ_ID_EM18 && Sys.m_RoomNo == 1 && m_Hp <= 0) {
+    if (m_EmKind == OBJ_ID_EM18 && Sys.m_RoomNo == 1 && m_Hp <= 0) {
         m_Hp = 1;
     }
-    if (m_pDamageTake->getNo46() == 44 || m_pDamageTake->getNo46() == 36) {
+    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
         if (m_Hp <= 0) {
             m_Hp = 1;
         }
@@ -5296,7 +5296,7 @@ int cEm00::ckDamage()
         m_FormDamage = 0;
     }
     field_0x1940 = -0.05f;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0A:
     case OBJ_ID_EM0B:
     case OBJ_ID_EM0C:
@@ -5317,7 +5317,7 @@ int cEm00::ckDamage()
         break;
     }
     m_MutekiTime = 3.0f;
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 13:
     case 15:
     case 26:
@@ -5337,7 +5337,7 @@ int cEm00::ckDamage()
     }
     setAttackWait(0, 0);
     if (m_HpOld > 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM70:
         case OBJ_ID_EM71:
         case OBJ_ID_EM72:
@@ -5377,7 +5377,7 @@ int cEm00::ckDamage()
         }
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM75:
     case OBJ_ID_EM76:
         return ckDamageEm75();
@@ -5386,7 +5386,7 @@ int cEm00::ckDamage()
     case OBJ_ID_EM6A:
         return ckDamageEm6a();
     }
-    if (m_pDamageTake->getNo46() == 30) {
+    if (m_pDamageTake->getDamageNo() == 30) {
         if ((m_Flag2 & 0x100000) && m_Hp <= 0) {
             setRno(this, 2, 2, 0, 0);
             return 1;
@@ -5394,11 +5394,11 @@ int cEm00::ckDamage()
         setRno(this, 1, 5, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 31) {
+    if (m_pDamageTake->getDamageNo() == 31) {
         setRno(this, 1, 11, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 33 || m_pDamageTake->getNo46() == 84) {
+    if (m_pDamageTake->getDamageNo() == 33 || m_pDamageTake->getDamageNo() == 84) {
         if (m_Rno0 == 1 && m_Rno1 == 22 && m_Rno2 < 4) {
             if (m_Hp <= 0) {
                 setRno(this, 2, 4, 0, 0);
@@ -5407,7 +5407,7 @@ int cEm00::ckDamage()
             }
             return 1;
         }
-        if (m_pDamageTake->getNo46() == 84) {
+        if (m_pDamageTake->getDamageNo() == 84) {
             m_Hp = 0;
             setRno(this, 1, 19, 0, 1);
             return 1;
@@ -5415,7 +5415,7 @@ int cEm00::ckDamage()
         setRno(this, 1, 19, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 32) {
+    if (m_pDamageTake->getDamageNo() == 32) {
         if (m_Rno0 == 1 && m_Rno1 == 22 && m_Rno2 < 4) {
             if (m_Hp <= 0) {
                 setRno(this, 2, 4, 0, 0);
@@ -5427,8 +5427,8 @@ int cEm00::ckDamage()
         setRno(this, 1, 11, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 34) {
-        switch (field_0x564) {
+    if (m_pDamageTake->getDamageNo() == 34) {
+        switch (m_EmKind) {
         case OBJ_ID_EM15:
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -5464,8 +5464,8 @@ int cEm00::ckDamage()
         setRno(this, 1, 21, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 35) {
-        switch (field_0x564) {
+    if (m_pDamageTake->getDamageNo() == 35) {
+        switch (m_EmKind) {
         default:
             if (m_Rno0 == 1 && m_Rno1 == 8) {
                 setRno(this, 1, 8, 0, 5);
@@ -5485,7 +5485,7 @@ int cEm00::ckDamage()
         }
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 37) {
+    if (m_pDamageTake->getDamageNo() == 37) {
         if (m_Rno0 == 1 && m_Rno1 == 22) {
             setHp(m_HpOld);
             m_MutekiTime = 5.0f;
@@ -5516,11 +5516,11 @@ int cEm00::ckDamage()
         setRno(this, 1, 3, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 38) {
+    if (m_pDamageTake->getDamageNo() == 38) {
         setRno(this, 1, 11, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 40) {
+    if (m_pDamageTake->getDamageNo() == 40) {
         addStun(999);
         if (m_Hp <= 0) {
             if (m_HpOld < 2) {
@@ -5529,7 +5529,7 @@ int cEm00::ckDamage()
             }
             m_Hp = 1;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -5551,13 +5551,13 @@ int cEm00::ckDamage()
             return 1;
         }
     }
-    if (m_pDamageTake->getNo46() == 28) {
+    if (m_pDamageTake->getDamageNo() == 28) {
         m_MutekiTime = 15.0f;
         if ((m_Flag2 & 0x100000) && m_Hp <= 0) {
             setRno(this, 2, 2, 0, 0);
             return 1;
         }
-        if (field_0x564 == OBJ_ID_EM65) {
+        if (m_EmKind == OBJ_ID_EM65) {
             m_MutekiTime = 45.0f;
             setRno(this, 1, 4, 0, 0);
             return 1;
@@ -5565,18 +5565,18 @@ int cEm00::ckDamage()
         setRno(this, 1, 8, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 29) {
+    if (m_pDamageTake->getDamageNo() == 29) {
         setRno(this, 1, 4, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 39) {
+    if (m_pDamageTake->getDamageNo() == 39) {
         setRno(this, 1, 3, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 44 || m_pDamageTake->getNo46() == 36) {
+    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
         m_MutekiTime = 3.0f;
         field_0x17a4 = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -5622,7 +5622,7 @@ int cEm00::ckDamage()
             setRno(this, 1, 18, 0, 0);
             return 1;
         }
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         default: {
             if (pHitObj) {
                 f32 ang = Turn_dest(*m_pPos, m_Rot.y, *pHitObj->m_pPos, PI);
@@ -5695,7 +5695,7 @@ int cEm00::ckDamage()
             }
         case 51:
         case 53:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 setRno(this, 1, 3, 0, 0);
                 return 1;
@@ -5718,7 +5718,7 @@ int cEm00::ckDamage()
         return 1;
     }
     if (m_Rno0 == 1 && m_Rno1 == 22 && m_Rno2 < 4) {
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 8:
         case 9:
         case 10:
@@ -5750,7 +5750,7 @@ int cEm00::ckDamage()
                 max = 5;
                 break;
             }
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM11:
             case OBJ_ID_EM70:
             case OBJ_ID_EM71:
@@ -5770,7 +5770,7 @@ int cEm00::ckDamage()
         }
         return 1;
     }
-    if ((m_SeqFlag & 8) || (m_pDamageTake->getNo46() == 43 && field_0x1754 > 0.0f)) {
+    if ((m_SeqFlag & 8) || (m_pDamageTake->getDamageNo() == 43 && field_0x1754 > 0.0f)) {
         int isRecover = 0;
         u32 max;
         switch (CoreSave.getGameLevel()) {
@@ -5789,7 +5789,7 @@ int cEm00::ckDamage()
             max = 3;
             break;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
@@ -5797,13 +5797,13 @@ int cEm00::ckDamage()
             max /= 2;
             break;
         }
-        if (m_pDamageTake->getNo46() == 43) {
+        if (m_pDamageTake->getDamageNo() == 43) {
             m_Stun = 0;
             if (field_0x1866 >= max) {
                 isRecover = irand() & 1;
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 isRecover = 0;
                 if ((irand() & 7) == 0) {
@@ -5883,7 +5883,7 @@ int cEm00::ckDamage()
             setRno(this, 2, 2, 0, 0);
             return 1;
         }
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 2:
         case 3:
         case 4:
@@ -5938,7 +5938,7 @@ int cEm00::ckDamage()
             return 1;
         case 8:
         case 10:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0B:
             case OBJ_ID_EM0C:
@@ -5987,7 +5987,7 @@ int cEm00::ckDamage()
     }
     if (m_Flag & 0x4000) {
         setHp(m_HpOld);
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 48:
         case 82:
             setRno(this, 1, 16, 0, 0);
@@ -6003,7 +6003,7 @@ int cEm00::ckDamage()
         return 1;
     }
     if ((m_SeqFlag & 0x24) || (m_Flag & 0x20)) {
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         default:
             if (ckJumpOut()) {
                 return 0;
@@ -6014,7 +6014,7 @@ int cEm00::ckDamage()
         case 82:
             break;
         }
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         default:
             setRno(this, 1, 8, 0, 1);
             return 1;
@@ -6082,7 +6082,7 @@ int cEm00::ckDamage()
         }
     }
     if (m_Hp <= 0 || m_HpOld <= 0) {
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 2:
         case 3:
         case 4:
@@ -6178,13 +6178,13 @@ int cEm00::ckDamage()
     if (ckGuardByHits()) {
         return 0;
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     default:
         if (ckHitBackWall()) {
             return 1;
         }
         if (isDizzy() || (m_SeqFlag & 0x100)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 setRno(this, 1, 1, 0, 0);
                 return 1;
@@ -6201,7 +6201,7 @@ int cEm00::ckDamage()
                 return 1;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -6214,7 +6214,7 @@ int cEm00::ckDamage()
             setRno(this, 1, 8, 0, 4);
             return 1;
         }
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 2:
         case 3:
         case 4:
@@ -6243,7 +6243,7 @@ int cEm00::ckDamage()
         if (isDizzy() || (m_SeqFlag & 0x100)) {
             isOn = 1;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -6262,7 +6262,7 @@ int cEm00::ckDamage()
             return 1;
         }
         if (isOn) {
-            switch (m_pDamageTake->getNo46()) {
+            switch (m_pDamageTake->getDamageNo()) {
             case 18:
             case 21:
             default:
@@ -6280,7 +6280,7 @@ int cEm00::ckDamage()
                 return 1;
             }
         }
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 21:
         default:
             setRno(this, 1, 2, 0, 0);
@@ -6304,7 +6304,7 @@ int cEm00::ckDamage()
         if (isDizzy() || (m_SeqFlag & 0x100)) {
             isOn = 1;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -6326,7 +6326,7 @@ int cEm00::ckDamage()
             isOn = 1;
         }
         if (isOn) {
-            switch (m_pDamageTake->getNo46()) {
+            switch (m_pDamageTake->getDamageNo()) {
             default:
                 if (m_Rno0 == 1 && m_Rno1 == 7 && (m_SeqFlag & 4)) {
                     return 1;
@@ -6341,7 +6341,7 @@ int cEm00::ckDamage()
                 return 1;
             }
         }
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 24:
         default:
             setRno(this, 1, 2, 0, 1);
@@ -6359,7 +6359,7 @@ int cEm00::ckDamage()
     case 25:
     case 26:
         if (isDizzy() || (m_SeqFlag & 0x100)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 setRno(this, 1, 3, 0, 0);
                 return 1;
@@ -6370,7 +6370,7 @@ int cEm00::ckDamage()
                 return 1;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -6385,7 +6385,7 @@ int cEm00::ckDamage()
         case OBJ_ID_EM60:
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
-            switch (m_pDamageTake->getNo46()) {
+            switch (m_pDamageTake->getDamageNo()) {
             case 6:
             case 25:
             case 26:
@@ -6405,9 +6405,9 @@ int cEm00::ckDamage()
         case 3:
         case 4:
         default:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
-                switch (m_pDamageTake->getNo46()) {
+                switch (m_pDamageTake->getDamageNo()) {
                 default:
                     if (m_IsStrong == 0 && CoreSave.getGameLevel() < 5) {
                         setRno(this, 1, 3, 0, 0);
@@ -6456,7 +6456,7 @@ int cEm00::ckDamage()
     case 12:
     case 15:
         if (isDizzy() || (m_SeqFlag & 0x100)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM60:
             case OBJ_ID_EM64:
             case OBJ_ID_EM65:
@@ -6467,7 +6467,7 @@ int cEm00::ckDamage()
                 return 1;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM60:
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
@@ -6479,7 +6479,7 @@ int cEm00::ckDamage()
         }
     case 13:
         if (isDizzy() || (m_SeqFlag & 0x100)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM60:
             case OBJ_ID_EM64:
             case OBJ_ID_EM65:
@@ -6490,7 +6490,7 @@ int cEm00::ckDamage()
                 return 1;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM60:
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
@@ -6501,7 +6501,7 @@ int cEm00::ckDamage()
             return 1;
         }
     case 8:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
             setRno(this, 1, 0, 0, 0);
@@ -6518,7 +6518,7 @@ int cEm00::ckDamage()
         if (ckJumpOut()) {
             return 0;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
         case OBJ_ID_EM0C:
@@ -6547,7 +6547,7 @@ int cEm00::ckDamage()
         }
     case 10:
     case 11:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
             setRno(this, 1, 0, 0, 0);
@@ -6575,7 +6575,7 @@ int cEm00::ckDamage()
         setRno(this, 1, 17, 0, 0);
         return 1;
     case 47:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
         case OBJ_ID_EM0C:
@@ -6605,7 +6605,7 @@ int cEm00::ckDamage()
         }
     case 19:
     case 20:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -6624,7 +6624,7 @@ int cEm00::ckDamage()
             return 1;
         }
         if (isDizzy() || (m_SeqFlag & 0x100)) {
-            if (m_pDamageTake->getNo46() == 20) {
+            if (m_pDamageTake->getDamageNo() == 20) {
                 setRno(this, 1, 10, 0, 1);
                 return 1;
             }
@@ -6638,7 +6638,7 @@ int cEm00::ckDamage()
         setRno(this, 1, 10, 0, 0);
         return 1;
     case 42:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setRno(this, 1, 1, 0, 0);
             return 1;
@@ -6655,7 +6655,7 @@ int cEm00::ckDamage()
             return 1;
         }
     case 49:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setRno(this, 1, 1, 0, 0);
             return 1;
@@ -6681,7 +6681,7 @@ int cEm00::ckDamage()
     case 50:
     case 52:
     case 54:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setRno(this, 1, 1, 0, 0);
             return 1;
@@ -6699,7 +6699,7 @@ int cEm00::ckDamage()
         }
     case 51:
     case 53:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setRno(this, 1, 3, 0, 0);
             return 1;
@@ -6767,7 +6767,7 @@ int cEm00::ckEvadeAttack(int a) {
     if (m_SeqFlag & 4) {
         return 0;
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 23:
     case 24:
     case 27:
@@ -6839,7 +6839,7 @@ int cEm00::ckDodge() {
     if (m_SeqFlag & 4) {
         return 0;
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 1:
     case 2:
     case 3:
@@ -6874,9 +6874,9 @@ int cEm00::ckDodge() {
     default:
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         default:
             switch (m_DodgeLevel) {
             case 0:
@@ -7056,7 +7056,7 @@ int cEm00::ckGuardByHits() {
     if (m_SeqFlag & 4) {
         return 0;
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 1:
     case 2:
     case 3:
@@ -7159,7 +7159,7 @@ int cEm00::ckStrikeBack() {
         return 0;
     }
     if (!(m_Flag2 & 0x40000)) {
-        if (field_0x564 == OBJ_ID_EM56 || field_0x564 == OBJ_ID_EM7E) {
+        if (m_EmKind == OBJ_ID_EM56 || m_EmKind == OBJ_ID_EM7E) {
             if (m_Rno0 == 0 && m_Rno1 == 0x70) {
                 return 0;
             }
@@ -7189,7 +7189,7 @@ int cEm00::ckStrikeBack() {
     if (m_Flag & FLAG_ARMOR) {
         return 0;
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 9:
     case 10:
     case 26:
@@ -7237,8 +7237,8 @@ int cEm00::ckStrikeBack() {
             return 0;
         }
         if (m_DodgeLevel >= 2) {
-            if ((m_pDamageTake->getNo46() == 45 && fRand0_1() < 0.2f) || fRand0_1() < 0.2f) {
-                switch (field_0x564) {
+            if ((m_pDamageTake->getDamageNo() == 45 && fRand0_1() < 0.2f) || fRand0_1() < 0.2f) {
+                switch (m_EmKind) {
                 default:
                     setHp(m_HpOld);
                     m_DamageSeBlk = -1;
@@ -7266,7 +7266,7 @@ int cEm00::ckStrikeBack() {
         } else {
             isOk = 0;
         }
-        if (m_pDamageTake->getNo46() == 45) {
+        if (m_pDamageTake->getDamageNo() == 45) {
             if (fRand0_1() < 0.2f) {
                 switch (m_DodgeLevel) {
                 case 0:
@@ -7274,7 +7274,7 @@ int cEm00::ckStrikeBack() {
                 case 1:
                 case 2:
                 case 3:
-                    switch (field_0x564) {
+                    switch (m_EmKind) {
                     default:
                         setHp(m_HpOld);
                         m_DamageSeBlk = -1;
@@ -7306,7 +7306,7 @@ int cEm00::ckStrikeBack() {
         } else {
             isOk = 0;
         }
-        if (m_pDamageTake->getNo46() == 45) {
+        if (m_pDamageTake->getDamageNo() == 45) {
             if (fRand0_1() < 0.2f) {
                 switch (m_DodgeLevel) {
                 case 0:
@@ -7314,7 +7314,7 @@ int cEm00::ckStrikeBack() {
                 case 1:
                 case 2:
                 case 3:
-                    switch (field_0x564) {
+                    switch (m_EmKind) {
                     default:
                         setHp(m_HpOld);
                         m_DamageSeBlk = -1;
@@ -7346,7 +7346,7 @@ int cEm00::ckStrikeBack() {
         if (irand() % 4 == 0) {
             isOk = 1;
         }
-        if (m_pDamageTake->getNo46() == 45) {
+        if (m_pDamageTake->getDamageNo() == 45) {
             isOk = 1;
             if (fRand0_1() < 0.25f) {
                 setRno(this, 0, 10, 0, 0);
@@ -7398,11 +7398,11 @@ int cEm00::ckJumpOut() {
         return 0;
     }
     if (bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) {
-        if (Sys.m_RoomNo == 0x45 && field_0x564 == OBJ_ID_EM50) {
+        if (Sys.m_RoomNo == 0x45 && m_EmKind == OBJ_ID_EM50) {
             return 0;
         }
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     case 1:
     case 2:
     case 3:
@@ -7511,7 +7511,7 @@ int cEm00::ckJumpOut() {
         m_DamageSeBlk = -1;
         m_DamageSeNo = 0;
         field_0x1867 = 0;
-        if (field_0x564 == OBJ_ID_EM60) {
+        if (m_EmKind == OBJ_ID_EM60) {
             setRno(this, 0, 10, 0, 0);
         } else {
             setRno(this, 1, 9, 0, 0);
@@ -7528,27 +7528,27 @@ int cEm00::ckDamageEm75() {
 
     ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
     ang = absF(ang);
-    if (m_pDamageTake->getNo46() == 30) {
+    if (m_pDamageTake->getDamageNo() == 30) {
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 31) {
+    if (m_pDamageTake->getDamageNo() == 31) {
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 33) {
+    if (m_pDamageTake->getDamageNo() == 33) {
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 32) {
+    if (m_pDamageTake->getDamageNo() == 32) {
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 34) {
+    if (m_pDamageTake->getDamageNo() == 34) {
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 35) {
+    if (m_pDamageTake->getDamageNo() == 35) {
         if (m_Hp <= 0) {
             setRno(this, 1, 25, 0, 0);
         } else {
@@ -7556,15 +7556,15 @@ int cEm00::ckDamageEm75() {
         }
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 37) {
+    if (m_pDamageTake->getDamageNo() == 37) {
         setRno(this, 1, 25, 0, 0);
         return 0;
     }
-    if (m_pDamageTake->getNo46() == 38) {
+    if (m_pDamageTake->getDamageNo() == 38) {
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 40) {
+    if (m_pDamageTake->getDamageNo() == 40) {
         addStun(999);
         if (m_Hp <= 0) {
             if (m_HpOld < 2) {
@@ -7576,20 +7576,20 @@ int cEm00::ckDamageEm75() {
         setRno(this, 1, 1, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 28) {
+    if (m_pDamageTake->getDamageNo() == 28) {
         m_MutekiTime = 15.0f;
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 29) {
+    if (m_pDamageTake->getDamageNo() == 29) {
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 39) {
+    if (m_pDamageTake->getDamageNo() == 39) {
         setRno(this, 1, 25, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 44 || m_pDamageTake->getNo46() == 36) {
+    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
         field_0x17a4 = 0;
         m_MutekiTime = 3.0f;
         if (irand() % 2) {
@@ -7600,7 +7600,7 @@ int cEm00::ckDamageEm75() {
         return 1;
     }
     if ((m_Flag & FLAG_GUARD) && !g_HeatSys.m_HeatMode) {
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         default:
             if (pHitObj) {
                 ang = Turn_dest(*m_pPos, m_Rot.y, *pHitObj->m_pPos, PI);
@@ -7700,7 +7700,7 @@ int cEm00::ckDamageEm75() {
     if (ckStrikeBack()) {
         return 0;
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     default:
         setRno(this, 1, 0, 0, 0);
         return 1;
@@ -7764,7 +7764,7 @@ int cEm00::ckDamageEm23() {
 
     ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
     ang = absF(ang);
-    if (m_pDamageTake->getNo46() == 30) {
+    if (m_pDamageTake->getDamageNo() == 30) {
         if (m_Hp > 0) {
             setRno(this, 1, 5, 0, 0);
         } else {
@@ -7772,26 +7772,26 @@ int cEm00::ckDamageEm23() {
         }
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 31) {
+    if (m_pDamageTake->getDamageNo() == 31) {
         setRno(this, 1, 11, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 33) {
+    if (m_pDamageTake->getDamageNo() == 33) {
         setRno(this, 1, 19, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 32) {
+    if (m_pDamageTake->getDamageNo() == 32) {
         setRno(this, 1, 11, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 34) {
+    if (m_pDamageTake->getDamageNo() == 34) {
         startShake();
         if (m_Hp <= 0) {
             m_Hp = 1;
         }
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 35) {
+    if (m_pDamageTake->getDamageNo() == 35) {
         if (irand() % 2) {
             setRno(this, 1, 0, 0, 1);
         } else {
@@ -7799,7 +7799,7 @@ int cEm00::ckDamageEm23() {
         }
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 37) {
+    if (m_pDamageTake->getDamageNo() == 37) {
         if (m_Hp > 0) {
             setRno(this, 1, 11, 0, 1);
             return 1;
@@ -7807,11 +7807,11 @@ int cEm00::ckDamageEm23() {
         setRno(this, 2, 2, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 38) {
+    if (m_pDamageTake->getDamageNo() == 38) {
         setRno(this, 1, 11, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 40) {
+    if (m_pDamageTake->getDamageNo() == 40) {
         addStun(999);
         if (m_Hp <= 0) {
             if (m_HpOld < 2) {
@@ -7823,7 +7823,7 @@ int cEm00::ckDamageEm23() {
         setRno(this, 1, 1, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 28) {
+    if (m_pDamageTake->getDamageNo() == 28) {
         m_MutekiTime = 15.0f;
         if (m_Hp <= 0) {
             setRno(this, 2, 2, 0, 0);
@@ -7832,15 +7832,15 @@ int cEm00::ckDamageEm23() {
         setRno(this, 1, 8, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 29) {
+    if (m_pDamageTake->getDamageNo() == 29) {
         setRno(this, 1, 4, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 39) {
+    if (m_pDamageTake->getDamageNo() == 39) {
         setRno(this, 1, 3, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 44 || m_pDamageTake->getNo46() == 36) {
+    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
         field_0x17a4 = 0;
         m_MutekiTime = 3.0f;
         if (irand() % 2) {
@@ -7891,7 +7891,7 @@ int cEm00::ckDamageEm23() {
             setRno(this, 1, 18, 0, 0);
             return 1;
         }
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         default:
             if (pHitObj) {
                 ang = Turn_dest(*m_pPos, m_Rot.y, *pHitObj->m_pPos, PI);
@@ -7955,7 +7955,7 @@ int cEm00::ckDamageEm23() {
         }
         case 51:
         case 53:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 setRno(this, 1, 3, 0, 0);
                 return 1;
@@ -7988,7 +7988,7 @@ int cEm00::ckDamageEm23() {
     if (ckStrikeBack()) {
         return 0;
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     default:
         if (g_HeatSys.m_HeatMode || isDizzy() || (m_SeqFlag & 0x100)) {
             setRno(this, 1, 1, 0, 0);
@@ -8070,7 +8070,7 @@ int cEm00::ckDamageEm6a() {
 
     ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
     ang = absF(ang);
-    if (m_pDamageTake->getNo46() == 30) {
+    if (m_pDamageTake->getDamageNo() == 30) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8078,7 +8078,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 31) {
+    if (m_pDamageTake->getDamageNo() == 31) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8086,7 +8086,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 33) {
+    if (m_pDamageTake->getDamageNo() == 33) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8094,7 +8094,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 32) {
+    if (m_pDamageTake->getDamageNo() == 32) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8102,7 +8102,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 34) {
+    if (m_pDamageTake->getDamageNo() == 34) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8110,7 +8110,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 35) {
+    if (m_pDamageTake->getDamageNo() == 35) {
         if (!(m_Flag & 0x1000000)) {
             if (m_pEm6b) {
                 m_pEm6b->setMove_11();
@@ -8120,7 +8120,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 37) {
+    if (m_pDamageTake->getDamageNo() == 37) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8128,7 +8128,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 38) {
+    if (m_pDamageTake->getDamageNo() == 38) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8136,7 +8136,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 40) {
+    if (m_pDamageTake->getDamageNo() == 40) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8144,7 +8144,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 28) {
+    if (m_pDamageTake->getDamageNo() == 28) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8152,7 +8152,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 29) {
+    if (m_pDamageTake->getDamageNo() == 29) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8160,7 +8160,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 39) {
+    if (m_pDamageTake->getDamageNo() == 39) {
         if (!(m_Flag & 0x1000000)) {
             setRno(this, 1, 26, 0, 0);
             return 1;
@@ -8168,7 +8168,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, 1, 27, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getNo46() == 44 || m_pDamageTake->getNo46() == 36) {
+    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
         return 1;
     }
     if ((m_Flag & FLAG_ARMOR) && m_Hp > 0 && !g_HeatSys.m_HeatMode) {
@@ -8185,7 +8185,7 @@ int cEm00::ckDamageEm6a() {
         return 1;
     }
     if (m_Flag & 0x1000000) {
-        switch (m_pDamageTake->getNo46()) {
+        switch (m_pDamageTake->getDamageNo()) {
         case 2:
         case 3:
         case 4:
@@ -8244,7 +8244,7 @@ int cEm00::ckDamageEm6a() {
             return 1;
         }
     }
-    switch (m_pDamageTake->getNo46()) {
+    switch (m_pDamageTake->getDamageNo()) {
     default:
         if (m_pEm6b) {
             m_pEm6b->setMove_11();
@@ -8299,26 +8299,26 @@ int cEm00::ckDamageEm6a() {
 }
 
 void cEm00::clearBlows() {
-    field_0x670->setNo46(0);
+    field_0x670->setDamageNo(0);
     field_0x670->m_Damage = 0;
     field_0x670->SetDamageCollActive(false);
-    field_0x678->setNo46(0);
+    field_0x678->setDamageNo(0);
     field_0x678->m_Damage = 0;
     field_0x678->SetDamageCollActive(false);
-    field_0x680->setNo46(0);
+    field_0x680->setDamageNo(0);
     field_0x680->m_Damage = 0;
     field_0x680->SetDamageCollActive(false);
-    field_0x688->setNo46(0);
+    field_0x688->setDamageNo(0);
     field_0x688->m_Damage = 0;
     field_0x688->SetDamageCollActive(false);
-    field_0x690->setNo46(0);
+    field_0x690->setDamageNo(0);
     field_0x690->m_Damage = 0;
     field_0x690->SetDamageCollActive(false);
 }
 
 void cEm00::R0_act() {
     m_NearerNum = g_EmManage.getNearRank(this);
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         if (g_EmManage.DarkWorldCk()) {
             m_NearerNum += 3;
@@ -8402,7 +8402,7 @@ void cEm00::R0_act() {
         if (((m_FrameSlot ^ Sys.m_FrameNo) & 7) == 0) {
             isSearch = 1;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM08:
         case OBJ_ID_EM09:
         case OBJ_ID_EM0B:
@@ -8531,7 +8531,7 @@ void cEm00::R0_act() {
             fadeNearCamera(0);
         }
     } else if (moveFadeIn() == 0) {
-        if (field_0x564 == OBJ_ID_EM6A) {
+        if (m_EmKind == OBJ_ID_EM6A) {
             fadeEm6a();
         } else {
             fadeNearCamera(0);
@@ -8562,7 +8562,7 @@ void cEm00::R1_wait() {
         switch (m_Set.m_AppPattern) {
         case 0:
         default:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[38] + (u32)m_pData;
                 seq = m_pData[39] + (u32)m_pData;
@@ -8748,7 +8748,7 @@ void cEm00::R1_wait() {
                 start = 0.0f;
                 break;
             }
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[253] + (u32)m_pData;
                 seq = m_pData[254] + (u32)m_pData;
@@ -8923,7 +8923,7 @@ void cEm00::R1_wait() {
                 start = 25.0f;
                 break;
             }
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[271] + (u32)m_pData;
                 seq = m_pData[272] + (u32)m_pData;
@@ -9056,7 +9056,7 @@ void cEm00::R1_wait() {
             }
             break;
         case 4:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[259] + (u32)m_pData;
                 seq = m_pData[260] + (u32)m_pData;
@@ -9179,7 +9179,7 @@ void cEm00::R1_wait() {
             }
             break;
         case 1:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[255] + (u32)m_pData;
                 seq = m_pData[256] + (u32)m_pData;
@@ -9301,7 +9301,7 @@ void cEm00::R1_wait() {
             }
             break;
         case 5:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[265] + (u32)m_pData;
                 seq = m_pData[266] + (u32)m_pData;
@@ -9548,7 +9548,7 @@ void cEm00::R1_wait() {
         switch (m_Set.m_AppPattern) {
         case 4:
         default:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[261] + (u32)m_pData;
                 seq = m_pData[262] + (u32)m_pData;
@@ -9669,7 +9669,7 @@ void cEm00::R1_wait() {
             }
             break;
         case 1:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[257] + (u32)m_pData;
                 seq = m_pData[258] + (u32)m_pData;
@@ -9788,7 +9788,7 @@ void cEm00::R1_wait() {
             }
             break;
         case 5:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[267] + (u32)m_pData;
                 seq = m_pData[268] + (u32)m_pData;
@@ -9940,7 +9940,7 @@ void cEm00::R1_waitAction() {
     case 0:
         flag = getMotionFlag();
         m_Flag |= 0x8000;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[38] + (u32)m_pData;
             seq = m_pData[39] + (u32)m_pData;
@@ -10125,7 +10125,7 @@ void cEm00::R1_waitTurn() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[38] + (u32)m_pData;
             seq = m_pData[39] + (u32)m_pData;
@@ -10298,7 +10298,7 @@ void cEm00::R1_waitTurn() {
     case 2:
         flag = getMotionFlag();
         if (Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI) < 0.0f) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[44] + (u32)m_pData;
                 seq = m_pData[45] + (u32)m_pData;
@@ -10441,7 +10441,7 @@ void cEm00::R1_waitTurn() {
                 break;
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[44] + (u32)m_pData;
                 seq = m_pData[45] + (u32)m_pData;
@@ -10641,7 +10641,7 @@ void cEm00::R1_stand() {
         m_Flag |= 2;
         m_Flag &= ~0x8000;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[38] + (u32)m_pData;
             seq = m_pData[39] + (u32)m_pData;
@@ -10711,7 +10711,7 @@ void cEm00::R1_stand() {
         case OBJ_ID_EM79:
             motion = m_pData[2028] + (u32)m_pData;
             seq = m_pData[2029] + (u32)m_pData;
-            if (field_0x564 == OBJ_ID_EM79) {
+            if (m_EmKind == OBJ_ID_EM79) {
                 dropWeapon();
             }
             break;
@@ -10818,7 +10818,7 @@ void cEm00::R1_stand() {
             if (Getplayer()->m_Hp <= 0) {
                 break;
             }
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM0A:
             case OBJ_ID_EM45:
                 if (irand() % 2 && !m_pHandWeapon) {
@@ -10846,7 +10846,7 @@ void cEm00::R1_stand() {
         }
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (field_0x564 != OBJ_ID_EM64 && field_0x564 != OBJ_ID_EM65) {
+        if (m_EmKind != OBJ_ID_EM64 && m_EmKind != OBJ_ID_EM65) {
             ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
             ang = absF(ang);
             if (ang > 20.0f * (PI / 180.0f)) {
@@ -10854,7 +10854,7 @@ void cEm00::R1_stand() {
                 break;
             }
         }
-        if (field_0x564 == OBJ_ID_EM0F && m_TgtDistSq < 16.0f) {
+        if (m_EmKind == OBJ_ID_EM0F && m_TgtDistSq < 16.0f) {
             setRno(this, 0, 7, 0, 1);
         }
         if (g_EmManage.CkPlSorry() && m_TgtDistSq > 9.0f) {
@@ -10868,7 +10868,7 @@ void cEm00::R1_stand() {
     case 2:
         flag = getMotionFlag();
         if (Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI) < 0.0f) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[44] + (u32)m_pData;
                 seq = m_pData[45] + (u32)m_pData;
@@ -11011,7 +11011,7 @@ void cEm00::R1_stand() {
                 break;
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[44] + (u32)m_pData;
                 seq = m_pData[45] + (u32)m_pData;
@@ -11182,7 +11182,7 @@ void cEm00::R1_stand() {
     if (setNextAttack()) {
         return;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         if ((m_Flag2 & 0x8000000) && m_NearerNum < 3 && m_TgtDistSq < 16.0f && m_BackAngAbs >= PI / 3.0f) {
             if (m_BackAng > 0.0f) {
@@ -11241,7 +11241,7 @@ void cEm00::R1_stand() {
             range = 0.0f;
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM64:
         range = 4.0f;
         if (m_PlayerAng < 20.0f * (PI / 180.0f)) {
@@ -11256,7 +11256,7 @@ void cEm00::R1_stand() {
         if (m_WorkI[1]) {
             m_WorkI[1]--;
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM11:
                 break;
             default: {
@@ -11266,7 +11266,7 @@ void cEm00::R1_stand() {
                     m_Flag2 |= 1;
                     setRno(this, 0, 8, 0, 0);
                 } else if (m_TgtDistSq > 36.0f || irand() % 2 || m_AngerTime > 0) {
-                    if ((field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) && m_TgtDistSq > 64.0f) {
+                    if ((m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) && m_TgtDistSq > 64.0f) {
                         setRno(this, 0, 11, 0, 0);
                     } else {
                         setRno(this, 0, 6, 0, 0);
@@ -11318,7 +11318,7 @@ void cEm00::R1_stand() {
         break;
     }
     if (m_TgtDistSq < range) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setRno(this, 0, 7, 0, 0);
             return;
@@ -11329,7 +11329,7 @@ void cEm00::R1_stand() {
             return;
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         if ((m_Flag2 & 0x8000000) && (Sys.m_FrameNo & 7) == (m_FrameSlot & 7)) {
             cVec front;
@@ -11355,7 +11355,7 @@ void cEm00::R1_stand() {
     case OBJ_ID_EM22:
         break;
     }
-    if (field_0x564 == OBJ_ID_EM11 && setGotoFarPlace()) {
+    if (m_EmKind == OBJ_ID_EM11 && setGotoFarPlace()) {
         return;
     }
     if (ckClimbWall()) {
@@ -11375,7 +11375,7 @@ void cEm00::R1_appear() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
@@ -11472,7 +11472,7 @@ void cEm00::R1_walk() {
     f32 distSq;
     int isNext = 1;
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0F:
     case OBJ_ID_EM10:
     case OBJ_ID_EM11:
@@ -11490,7 +11490,7 @@ void cEm00::R1_walk() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[44] + (u32)m_pData;
             seq = m_pData[45] + (u32)m_pData;
@@ -11657,7 +11657,7 @@ void cEm00::R1_walk() {
         }
         if (isNext) {
             distSq = 16.0f;
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM64:
                 distSq = 1.0f;
                 if (m_PlayerAng < 0.34906584f) {
@@ -11705,7 +11705,7 @@ void cEm00::R1_walk() {
             if (m_NearerNum >= 6) {
                 distSq = 121.0f;
             }
-            if (field_0x564 == OBJ_ID_EM64) {
+            if (m_EmKind == OBJ_ID_EM64) {
                 distSq = 64.0f;
             }
             if (m_TgtDistSq < distSq) {
@@ -11713,7 +11713,7 @@ void cEm00::R1_walk() {
                 return;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
@@ -11735,7 +11735,7 @@ void cEm00::R1_walk() {
         return;
     }
     if (m_AngerTime > 0) {
-        if (m_TgtDistSq > 64.0f && (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51)) {
+        if (m_TgtDistSq > 64.0f && (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51)) {
             setRno(this, 0, 11, 0, 0);
         } else {
             setRno(this, 0, 6, 0, 0);
@@ -11758,7 +11758,7 @@ void cEm00::R1_run() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[48] + (u32)m_pData;
             seq = m_pData[49] + (u32)m_pData;
@@ -11977,7 +11977,7 @@ void cEm00::R1_run() {
         if (m_NearerNum >= 6) {
             distSq = 121.0f;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM64:
             distSq = 1.0f;
             if (m_PlayerAng < 0.34906584f) {
@@ -11994,7 +11994,7 @@ void cEm00::R1_run() {
         if (m_WorkI[0]) {
             m_WorkI[0]--;
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM0A:
             case OBJ_ID_EM45:
             case OBJ_ID_EM50:
@@ -12004,7 +12004,7 @@ void cEm00::R1_run() {
                 break;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -12087,7 +12087,7 @@ void cEm00::R1_walkBack() {
     u32 seq;
     int isNext = 1;
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0F:
     case OBJ_ID_EM10:
     case OBJ_ID_EM11:
@@ -12105,7 +12105,7 @@ void cEm00::R1_walkBack() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[46] + (u32)m_pData;
             seq = m_pData[47] + (u32)m_pData;
@@ -12293,7 +12293,7 @@ void cEm00::R1_turn() {
         }
         m_WorkTime[0] = absF(ang) * (2.0f / PI);
         if (side) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM00:
             default:
                 motion = m_pData[57] + (u32)m_pData;
@@ -12437,7 +12437,7 @@ void cEm00::R1_turn() {
                 break;
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM00:
             default:
                 motion = m_pData[55] + (u32)m_pData;
@@ -12618,7 +12618,7 @@ void cEm00::R1_walkSide() {
             side ^= 1;
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (side) {
                 motion = m_pData[53] + (u32)m_pData;
@@ -12875,7 +12875,7 @@ void cEm00::R1_walkSide() {
         addNullSpeed(1.0f);
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         if (canAttackAtLevel(this)) {
             setNextAttack();
@@ -12940,7 +12940,7 @@ void cEm00::R1_dodgeBack() {
         start = 0.0f;
         flag = getMotionFlag();
         m_WorkTime[1] = 1.0f;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[59] + (u32)m_pData;
             seq = m_pData[60] + (u32)m_pData;
@@ -13058,7 +13058,7 @@ void cEm00::R1_dodgeBack() {
             motion = m_pData[2049] + (u32)m_pData;
             seq = m_pData[2050] + (u32)m_pData;
             start = 5.0f;
-            if (field_0x564 == OBJ_ID_EM79) {
+            if (m_EmKind == OBJ_ID_EM79) {
                 dropWeapon();
             }
             break;
@@ -13141,7 +13141,7 @@ void cEm00::R1_dodgeBack() {
             isEnd = 1;
         }
         if (isEnd) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM00:
             case OBJ_ID_EM01:
             case OBJ_ID_EM02:
@@ -13162,7 +13162,7 @@ void cEm00::R1_dodgeBack() {
             case OBJ_ID_EM4A:
             case OBJ_ID_EM4B:
             case OBJ_ID_EM5B:
-                if (field_0x564 == OBJ_ID_EM28 && m_TgtDistSq > 12.25f) {
+                if (m_EmKind == OBJ_ID_EM28 && m_TgtDistSq > 12.25f) {
                     if (m_Flag2 & 8) {
                         setRno(this, 0, 16, 0, 0);
                     } else {
@@ -13251,7 +13251,7 @@ void cEm00::R1_dodgeBack() {
                 }
                 break;
             case OBJ_ID_EM1F:
-                if (m_SpecialWait <= 0.0f && m_TgtDistSq > 9.0f && (u32)g_EmManage.getKindEmNum(m_Id, field_0x564) < 2) {
+                if (m_SpecialWait <= 0.0f && m_TgtDistSq > 9.0f && (u32)g_EmManage.getKindEmNum(m_Id, m_EmKind) < 2) {
                     setRno(this, 0, 139, 0, 0);
                     return;
                 }
@@ -13375,7 +13375,7 @@ void cEm00::R1_dodgeBack() {
                     return;
                 }
                 if (m_TgtDistSq < 25.0f) {
-                    if (field_0x564 == OBJ_ID_EM7E && (irand() & 1)) {
+                    if (m_EmKind == OBJ_ID_EM7E && (irand() & 1)) {
                         setRno(this, 0, 17, 0, 0);
                     } else {
                         setRno(this, 0, 23, 0, 0);
@@ -13449,7 +13449,7 @@ void cEm00::R1_dodgeBack() {
         addNullSpeed(m_WorkTime[1]);
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0F:
         if (m_BombWait <= 0.0f && (m_SeqFlag & SEQ_BLOW1)) {
             createBomb(0);
@@ -13776,7 +13776,7 @@ void cEm00::R1_throwBoomerang() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         default:
             motion = m_pData[1946] + (u32)m_pData;
@@ -13818,7 +13818,7 @@ void cEm00::R1_throwBoomerang() {
     case 2:
         m_FrameSlot = irand() % 5;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         default:
             motion = m_pData[1368] + (u32)m_pData;
@@ -13844,7 +13844,7 @@ void cEm00::R1_throwBoomerang() {
         break;
     case 4:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         default:
             m_MutekiTime = 10.0f;
@@ -13863,7 +13863,7 @@ void cEm00::R1_throwBoomerang() {
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Rno2++;
     case 5:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         default:
             m_Flag |= 0x80000000;
@@ -13876,7 +13876,7 @@ void cEm00::R1_throwBoomerang() {
             break;
         }
         if (moveMotion(this)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM00:
             default:
                 attachWeapon(field_0x700, 0);
@@ -13991,7 +13991,7 @@ void cEm00::R1_stepSide() {
     case 0:
         flag = getMotionFlag();
                 ang = Turn_dest(*Getplayer()->m_pPos, Getplayer()->m_Rot.y, *m_pPos, PI);
-        if (field_0x564 != OBJ_ID_EM56 && field_0x564 != OBJ_ID_EM7E) {
+        if (m_EmKind != OBJ_ID_EM56 && m_EmKind != OBJ_ID_EM7E) {
             if (ang > 0.0f) {
                 if (m_IsMirror) {
                     motion = m_pData[1436] + (u32)m_pData;
@@ -14039,7 +14039,7 @@ void cEm00::R1_stepSide() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (m_SeqFlag & SEQ_NEXT) {
-            if (field_0x564 != OBJ_ID_EM56 && field_0x564 != OBJ_ID_EM7E) {
+            if (m_EmKind != OBJ_ID_EM56 && m_EmKind != OBJ_ID_EM7E) {
                 ang = Turn_dest(*Getplayer()->m_pPos, Getplayer()->m_Rot.y, *m_pPos, PI);
                 if (absF(ang) < PI / 6.0f) {
                     m_Rno2 = 2;
@@ -14479,7 +14479,7 @@ void cEm00::R1_goto() {
     m_Flag |= FLAG_LOOK_PLAYER;
     m_Flag &= ~0x8000;
     if (m_Rno2 == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
@@ -14494,7 +14494,7 @@ void cEm00::R1_goto() {
         case 0:
         case 16:
         default:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[48] + (u32)m_pData;
                 seq = m_pData[49] + (u32)m_pData;
@@ -14690,7 +14690,7 @@ void cEm00::R1_goto() {
         case 1:
         case 3:
         case 5:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[44] + (u32)m_pData;
                 seq = m_pData[45] + (u32)m_pData;
@@ -14831,7 +14831,7 @@ void cEm00::R1_goto() {
             }
             break;
         case 7:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[69] + (u32)m_pData;
                 seq = m_pData[70] + (u32)m_pData;
@@ -15134,7 +15134,7 @@ void cEm00::R1_goto() {
         m_Flag |= 2;
         m_Flag &= ~0x8000;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[38] + (u32)m_pData;
             seq = m_pData[39] + (u32)m_pData;
@@ -15330,7 +15330,7 @@ void cEm00::R1_goto() {
             setNextAfterAttack();
             return;
         case 9:
-            if (field_0x564 == OBJ_ID_EM0A || field_0x564 == OBJ_ID_EM45) {
+            if (m_EmKind == OBJ_ID_EM0A || m_EmKind == OBJ_ID_EM45) {
                 setRno(this, 0, 102, 0, 2);
                 return;
             }
@@ -15340,7 +15340,7 @@ void cEm00::R1_goto() {
             setRno(this, 0, 19, 10, m_Rno3);
             return;
         case 10:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 setRno(this, 0, 19, 10, m_Rno3);
                 return;
@@ -15418,7 +15418,7 @@ void cEm00::func_0021A218() {
         m_Flag |= 2;
         m_Flag &= ~0x8000;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[38] + (u32)m_pData;
             seq = m_pData[39] + (u32)m_pData;
@@ -15601,7 +15601,7 @@ void cEm00::R1_attack() {
     m_TexTime = 2;
     m_Flag2 |= FLAG2_BEFORE_BLOW;
     ckAttackHit();
-    if (field_0x564 == OBJ_ID_EM3B) {
+    if (m_EmKind == OBJ_ID_EM3B) {
         m_SpecialWait = 60.0f;
     }
     switch (m_Rno2) {
@@ -15615,7 +15615,7 @@ void cEm00::R1_attack() {
         setAttack(20, 0, 55, -1, 0);
         m_WorkTime[1] = 0.0f;
         m_WorkTime[3] = 0.0f;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             switch (CoreSave.getGameLevel()) {
             case 1:
@@ -15672,7 +15672,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             }
-            if (field_0x564 == OBJ_ID_EM14 && (irand() & 1)) {
+            if (m_EmKind == OBJ_ID_EM14 && (irand() & 1)) {
                 setAttack(20, 17, 78, -1, 0);
                 motion = m_pData[1734] + (u32)m_pData;
                 seq = m_pData[1735] + (u32)m_pData;
@@ -15683,7 +15683,7 @@ void cEm00::R1_attack() {
             }
             if (irand() & 1) {
                 m_WorkI[0] = 30;
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM00:
                 case OBJ_ID_EM27:
                     if (m_Stage >= 5) {
@@ -15806,7 +15806,7 @@ void cEm00::R1_attack() {
                     }
                     m_WorkI[1] = 1;
                 }
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM27:
                     if (irand() & 1) {
                     motion = m_pData[430] + (u32)m_pData;
@@ -15998,7 +15998,7 @@ void cEm00::R1_attack() {
                     }
                     break;
                 }
-                if (field_0x564 == OBJ_ID_EM16 && (irand() & 1)) {
+                if (m_EmKind == OBJ_ID_EM16 && (irand() & 1)) {
                 motion = m_pData[436] + (u32)m_pData;
                 seq = m_pData[437] + (u32)m_pData;
 
@@ -17667,7 +17667,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 5:
-                if (field_0x564 == OBJ_ID_EM56) {
+                if (m_EmKind == OBJ_ID_EM56) {
                     setAttack1(40, 0, 55, -1, 0);
                     setAttack2(40, 0, 62, -1, 0);
                     motion = m_pData[2745] + (u32)m_pData;
@@ -17825,7 +17825,7 @@ void cEm00::R1_attack() {
         case 5:
             break;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
@@ -17836,7 +17836,7 @@ void cEm00::R1_attack() {
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         if (motion == m_pData[2182] + (u32)m_pData) {
             if (CoreSave.getGameLevel() == 5) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM70:
                     SetMotionEffect(this, (eEffDataType)200, (eEffId)16, 0, eEspEraseMode_2, 0);
                     break;
@@ -17854,7 +17854,7 @@ void cEm00::R1_attack() {
                     break;
                 }
             } else {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM70:
                     SetMotionEffect(this, (eEffDataType)200, (eEffId)15, 0, eEspEraseMode_2, 0);
                     break;
@@ -17907,13 +17907,13 @@ void cEm00::R1_attack() {
         addNullSpeed(1.0f);
         break;
     }
-    if (m_WorkI[1] == 0 && field_0x564 == OBJ_ID_EM22 && (m_SeqFlag & SEQ_BLOW2)) {
+    if (m_WorkI[1] == 0 && m_EmKind == OBJ_ID_EM22 && (m_SeqFlag & SEQ_BLOW2)) {
         m_SeqFlag &= ~SEQ_BLOW2;
         m_SwellTime = 2;
         m_SwellMax = 6.0f;
     }
     if (m_WorkI[1]) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
             setAttack(20, 0, 55, -1, 0);
@@ -17970,10 +17970,10 @@ void cEm00::R1_attack() {
             break;
         }
     }
-    if (field_0x564 == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
+    if (m_EmKind == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
         m_Flag |= 0x80000000;
     }
-    if (field_0x564 == OBJ_ID_EM24) {
+    if (m_EmKind == OBJ_ID_EM24) {
         if (field_0x704) {
             if (m_SeqFlag & SEQ_BLOW2) {
                 attachWeapon(field_0x704, 9);
@@ -17993,7 +17993,7 @@ void cEm00::R1_attack() {
             setRno(this, 0, 108, 0, 0);
             return;
         }
-        if (field_0x564 == OBJ_ID_EM5B) {
+        if (m_EmKind == OBJ_ID_EM5B) {
             m_IsAttackHit = 0;
         }
         if (m_IsAttackHit == 0 && setNextAttack()) {
@@ -18003,7 +18003,7 @@ void cEm00::R1_attack() {
     if (m_WorkI[3]) {
         m_Flag2 &= ~FLAG2_BEFORE_BLOW;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM60:
     case OBJ_ID_EM64:
     case OBJ_ID_EM65:
@@ -18029,7 +18029,7 @@ void cEm00::R1_attackCombo() {
 
     m_TexTime = 2;
     m_Flag2 |= FLAG2_BEFORE_BLOW;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
@@ -18069,14 +18069,14 @@ void cEm00::R1_attackCombo() {
     if (m_pHandWeapon && m_Rno2 == 0) {
         m_Rno2 = 2;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
         m_ModelFlag &= ~0x40000;
         break;
     }
-    if (field_0x564 == OBJ_ID_EM3B) {
+    if (m_EmKind == OBJ_ID_EM3B) {
         m_SpecialWait = 60.0f;
     }
     ckAttackHit();
@@ -18086,7 +18086,7 @@ void cEm00::R1_attackCombo() {
         m_WorkTime[1] = 0.0f;
         m_WorkI[1] = 1;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         default:
             motion = m_pData[78] + (u32)m_pData;
@@ -18285,7 +18285,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            if (field_0x6f0 && (m_TgtDistSq > 4.0f || (field_0x564 == OBJ_ID_EM1C && CoreSave.getGameLevel() >= 3))) {
+            if (field_0x6f0 && (m_TgtDistSq > 4.0f || (m_EmKind == OBJ_ID_EM1C && CoreSave.getGameLevel() >= 3))) {
                 if (CoreSave.getGameLevel() == 5) {
                     field_0x6f0->setActA4(1);
                 } else {
@@ -18300,7 +18300,7 @@ void cEm00::R1_attackCombo() {
                 setAttack1(10, 20, 61, 0, 245);
                 setAttack2(20, 20, 62, 0, 245);
             } else {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 default:
                     motion = m_pData[1104] + (u32)m_pData;
                     seq = m_pData[1105] + (u32)m_pData;
@@ -18607,7 +18607,7 @@ void cEm00::R1_attackCombo() {
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            if (field_0x564 == OBJ_ID_EM56 || (irand() & 1)) {
+            if (m_EmKind == OBJ_ID_EM56 || (irand() & 1)) {
                 motion = m_pData[2840] + (u32)m_pData;
                 seq = m_pData[2842] + (u32)m_pData;
                 m_WorkI[0] = 80;
@@ -18701,7 +18701,7 @@ void cEm00::R1_attackCombo() {
             m_Flag |= FLAG_ARMOR;
             m_WorkTime[1] -= m_MotionSpeed;
         }
-        if (field_0x564 == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
+        if (m_EmKind == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
             m_Flag |= 0x80000000;
         }
         if (m_WorkI[0]) {
@@ -18726,7 +18726,7 @@ void cEm00::R1_attackCombo() {
         m_WorkTime[1] = 0.0f;
         m_WorkI[1] = 1;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[1823] + (u32)m_pData;
             seq = m_pData[1824] + (u32)m_pData;
@@ -18931,7 +18931,7 @@ void cEm00::R1_attackCombo() {
                 SetMotionEffect(this, (eEffDataType)88, (eEffId)124, 0, eEspEraseMode_2, m_pHandWeapon);
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[1828] + (u32)m_pData;
                 seq = m_pData[1829] + (u32)m_pData;
@@ -19049,7 +19049,7 @@ void cEm00::R1_attackCombo() {
         if (CoreSave.getGameLevel() >= 3 && (irand() & 1)) {
             m_StateTimer = 2;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
         case OBJ_ID_EM1C:
@@ -19122,7 +19122,7 @@ void cEm00::R1_attackCombo() {
         m_Rot.y = Adjust_theta(m_Rot.y);
         if (moveMotion(this)) {
             m_StateTimer--;
-            if (field_0x564 != OBJ_ID_EM60) {
+            if (m_EmKind != OBJ_ID_EM60) {
                 if (m_StateTimer <= 0 || m_TgtDistSq > 16.0f) {
                     m_Rno2 = 6;
                 }
@@ -19136,14 +19136,14 @@ void cEm00::R1_attackCombo() {
                 m_Rno2 = 6;
             }
         }
-        if (field_0x564 == OBJ_ID_EM04) {
+        if (m_EmKind == OBJ_ID_EM04) {
             addNullSpeed_Rotation(1.0f);
             addNullSpeed(2.0f);
         } else {
             addNullSpeed_Rotation(1.0f);
             addNullSpeed(1.0f);
         }
-        if (field_0x564 == OBJ_ID_EM60) {
+        if (m_EmKind == OBJ_ID_EM60) {
             if ((m_SeqFlag & SEQ_BLOW1) && ckCatchPlayer()) {
                 ((pl00 *)Getplayer())->setCatched(this, 11);
                 setRno(this, 0, 92, 0, 0);
@@ -19183,7 +19183,7 @@ void cEm00::R1_attackCombo() {
                 break;
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[1833] + (u32)m_pData;
                 seq = m_pData[1834] + (u32)m_pData;
@@ -19307,7 +19307,7 @@ void cEm00::R1_attackCombo() {
             m_Rot.y = Adjust_theta(m_Rot.y);
         }
         if (moveMotion(this)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
@@ -19360,7 +19360,7 @@ void cEm00::R1_attackCombo() {
             }
             m_WorkI[0] = 50;
             setAttack(40, 0, 55, -1, 0);
-        } else if (field_0x564 == OBJ_ID_EM56 || (irand() & 1)) {
+        } else if (m_EmKind == OBJ_ID_EM56 || (irand() & 1)) {
             motion = m_pData[2708] + (u32)m_pData;
             seq = m_pData[2709] + (u32)m_pData;
             if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -19422,7 +19422,7 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[2760] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-        } else if (field_0x564 == OBJ_ID_EM56 || (irand() & 1)) {
+        } else if (m_EmKind == OBJ_ID_EM56 || (irand() & 1)) {
             setAttack(15, 0, 61, -1, 0);
             motion = m_pData[2711] + (u32)m_pData;
             seq = m_pData[2712] + (u32)m_pData;
@@ -19504,7 +19504,7 @@ void cEm00::R1_attackCombo() {
         addNullSpeed(1.0f);
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM75:
     case OBJ_ID_EM76:
         if (m_WorkI[2]) {
@@ -19605,7 +19605,7 @@ void cEm00::R1_rush() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[611] + (u32)m_pData;
             seq = m_pData[612] + (u32)m_pData;
@@ -19722,7 +19722,7 @@ void cEm00::R1_rush() {
         break;
     case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[614] + (u32)m_pData;
             seq = m_pData[615] + (u32)m_pData;
@@ -19749,7 +19749,7 @@ void cEm00::R1_rush() {
         if (moveMotion(this)) {
             m_WorkI[0]--;
             if (m_WorkI[0] <= 0) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM0C:
                 case OBJ_ID_EM4F:
                 case OBJ_ID_EM50:
@@ -19766,7 +19766,7 @@ void cEm00::R1_rush() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (field_0x670->m_pHitObj) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
                 break;
@@ -19783,7 +19783,7 @@ void cEm00::R1_rush() {
         }
         if (ckFrontWall(2.0f)) {
             m_Rno2 = 6;
-            if (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) {
+            if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
                 if ((CoreSave.getGameLevel() == 5) && (m_TgtDistSq > 64.0f) && (m_Rno3 == 0)) {
                     m_Rno3 = 1;
                     m_Rno2 = 8;
@@ -19812,7 +19812,7 @@ void cEm00::R1_rush() {
         break;
     case 6:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
         case OBJ_ID_EM50:
@@ -19830,7 +19830,7 @@ void cEm00::R1_rush() {
         m_Rno2++;
     case 7:
         if (moveMotion(this) || ((m_SeqFlag & SEQ_NEXT) && (CoreSave.getGameLevel() >= 2))) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
             case OBJ_ID_EM50:
@@ -19889,12 +19889,12 @@ void cEm00::R1_rushTurn() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setAttack(40, 10, 66, 0, 245);
             motion = m_pData[596] + (u32)m_pData;
             seq = m_pData[597] + (u32)m_pData;
-            if (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) {
+            if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
                 seq = m_pData[598] + (u32)m_pData;
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
@@ -19929,7 +19929,7 @@ void cEm00::R1_rushTurn() {
         break;
     case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             switch (CoreSave.getGameLevel()) {
             default:
@@ -19948,7 +19948,7 @@ void cEm00::R1_rushTurn() {
                 seq = m_pData[602] + (u32)m_pData;
                 break;
             }
-            if (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) {
+            if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
                 motion = m_pData[599] + (u32)m_pData;
                 seq = m_pData[602] + (u32)m_pData;
             }
@@ -19975,7 +19975,7 @@ void cEm00::R1_rushTurn() {
     case 3:
         ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
         ang = absF(ang);
-        if (field_0x564 != OBJ_ID_EM60) {
+        if (m_EmKind != OBJ_ID_EM60) {
             if (ang < PI / 6.0f) {
                 if (m_TgtDistSq > 16.0f) {
                     switch (CoreSave.getGameLevel()) {
@@ -20033,7 +20033,7 @@ void cEm00::R1_rushTurn() {
                 m_Rno2 = 4;
             }
             if (m_WorkI[0] < 4) {
-                if (field_0x564 == OBJ_ID_EM0A || field_0x564 == OBJ_ID_EM45) {
+                if (m_EmKind == OBJ_ID_EM0A || m_EmKind == OBJ_ID_EM45) {
                     if (irand() % 3 == 0) {
                         setRno(this, 0, 102, 0, 1);
                         return;
@@ -20041,7 +20041,7 @@ void cEm00::R1_rushTurn() {
                 }
             }
         }
-        if (field_0x564 == OBJ_ID_EM60) {
+        if (m_EmKind == OBJ_ID_EM60) {
             m_MotionPosDiff.z = m_MotionSpeed * 0.3f;
             if (CoreSave.getGameLevel() == 5) {
                 m_MotionPosDiff.z = m_MotionSpeed * 0.5f;
@@ -20049,7 +20049,7 @@ void cEm00::R1_rushTurn() {
         }
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             length = 2.0f;
             break;
@@ -20067,7 +20067,7 @@ void cEm00::R1_rushTurn() {
         break;
     case 4:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[603] + (u32)m_pData;
             seq = m_pData[604] + (u32)m_pData;
@@ -20288,26 +20288,26 @@ void cEm00::R1_rushBounce() {
     case 2:
         flag = getMotionFlag();
         SetMotion(this, m_pData[607] + (u32)m_pData, m_pData[608] + (u32)m_pData, 2, 0.0f, flag, 0);
-        field_0x580.x = 0.0f;
-        field_0x580.y = m_Gravity * 15.0f;
-        field_0x580.z = 0.2f;
+        m_StateVec.x = 0.0f;
+        m_StateVec.y = m_Gravity * 15.0f;
+        m_StateVec.z = 0.2f;
         m_WorkTime[0] = 0.0f;
         m_WorkI[0] = 4;
         m_Rno2++;
     case 3:
         m_Flag |= 0x10000;
         moveMotion(this);
-        m_MotionPosDiff = field_0x580 * m_MotionSpeed;
+        m_MotionPosDiff = m_StateVec * m_MotionSpeed;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (field_0x580.y <= 0.0f) {
+        if (m_StateVec.y <= 0.0f) {
             from.y += 0.5f;
             to.y = m_pPos->y - 10.0f;
             if (ChkLine(from, to, &ground, 0, 2, 0x400, 0, 0, 0, 0, 0, 0, true) == 1) {
                 if (m_pPos->y <= (ground.y + 0.01f)) {
                     m_pPos->y = ground.y;
                     m_WorkTime[0] = 3.0f;
-                    field_0x580.y = m_Gravity * 15.0f;
+                    m_StateVec.y = m_Gravity * 15.0f;
                     m_WorkI[0] -= 1;
                     if (m_WorkI[0] <= 0) {
                         m_Rno2 = 4;
@@ -20320,11 +20320,11 @@ void cEm00::R1_rushBounce() {
             if (ChkLine(from, to, &ceiling, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
                 if (ceiling.y - 1.5f < m_pPos->y) {
                     m_pPos->y = ceiling.y - 1.5f;
-                    field_0x580.y = 0.0f;
+                    m_StateVec.y = 0.0f;
                 }
             }
         }
-        field_0x580.y -= m_Gravity * m_MotionSpeed;
+        m_StateVec.y -= m_Gravity * m_MotionSpeed;
         if (m_WorkTime[0] > 0.0f) {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_TgtDistSq > 36.0f) {
@@ -20382,7 +20382,7 @@ void cEm00::func_002256C8() {
         motion = m_pData[825] + (u32)m_pData;
         seq = m_pData[826] + (u32)m_pData;
         m_WorkI[0] = 10;
-        if (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) {
+        if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
             seq = m_pData[827] + (u32)m_pData;
             m_WorkI[0] = 8;
         }
@@ -20754,7 +20754,7 @@ void cEm00::func_002266F0() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
         default:
@@ -20842,7 +20842,7 @@ void cEm00::R1_shoot() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         m_WorkI[1] = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
             if (m_Rno3) {
@@ -20905,7 +20905,7 @@ void cEm00::R1_shoot() {
             break;
         case OBJ_ID_EM56:
             if (m_Stage != 4 && (irand() & 1)) {
-                if (field_0x564 == OBJ_ID_EM56) {
+                if (m_EmKind == OBJ_ID_EM56) {
                     motion = m_pData[2531] + (u32)m_pData;
                     seq = m_pData[2532] + (u32)m_pData;
                     m_WorkI[0] = 80;
@@ -20934,7 +20934,7 @@ void cEm00::R1_shoot() {
             break;
         case OBJ_ID_EM7E:
             if (irand() % 3 == 0) {
-                if (field_0x564 == OBJ_ID_EM56) {
+                if (m_EmKind == OBJ_ID_EM56) {
                     motion = m_pData[2531] + (u32)m_pData;
                     seq = m_pData[2532] + (u32)m_pData;
                     m_WorkI[0] = 80;
@@ -21003,7 +21003,7 @@ void cEm00::R1_shoot() {
         m_WorkTime[1] = 0.0f;
         m_StateTimer = 0;
     case 1:
-        if (field_0x564 == OBJ_ID_EM56 || field_0x564 == OBJ_ID_EM7E) {
+        if (m_EmKind == OBJ_ID_EM56 || m_EmKind == OBJ_ID_EM7E) {
             m_Flag2 |= 0x400000;
         }
         if (m_WorkI[0]) {
@@ -21023,7 +21023,7 @@ void cEm00::R1_shoot() {
         }
         if (moveMotion(this)) {
             CoreSave.getGameLevel();
-            if (field_0x564 == OBJ_ID_EM65) {
+            if (m_EmKind == OBJ_ID_EM65) {
                 if (setNextAttack()) {
                     return;
                 }
@@ -21101,7 +21101,7 @@ void cEm00::R1_shoot() {
         if ((m_SeqFlag & SEQ_BLOW1) && m_WorkI[2]) {
             m_WorkI[2] = 0;
             shoot(14, 0);
-            if (field_0x564 == OBJ_ID_EM7E) {
+            if (m_EmKind == OBJ_ID_EM7E) {
                 shoot(14, 1);
                 shoot(14, 2);
             }
@@ -21853,7 +21853,7 @@ void cEm00::R1_rushSwell() {
         m_WorkVec[0].y = 0.0f;
         m_WorkVec[0].z = 0.5f;
         m_WorkVec[0].w = 1.0f;
-        if (field_0x564 != OBJ_ID_EM22) {
+        if (m_EmKind != OBJ_ID_EM22) {
             setAttack(50, 10, 65, -1, 0);
         } else {
             setAttack(60, 10, 65, -1, 0);
@@ -21887,7 +21887,7 @@ void cEm00::R1_rushSwell() {
     case 4:
         flag = getMotionFlag();
         SetMotion(this, m_pData[1816] + (u32)m_pData, m_pData[1817] + (u32)m_pData, 2, 0.0f, flag, 0);
-        if (field_0x564 == OBJ_ID_EM21) {
+        if (m_EmKind == OBJ_ID_EM21) {
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x38, 0, (eEspEraseMode)2, 0);
         }
         m_WorkI[1] = 0;
@@ -22593,7 +22593,7 @@ void cEm00::R1_carryBomb() {
     m_TexTime = 2;
     m_Flag2 |= FLAG2_BEFORE_BLOW;
     if (m_Rno2 == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
         case OBJ_ID_EM1C:
@@ -22640,7 +22640,7 @@ void cEm00::R1_carryBomb() {
         break;
     case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[889] + (u32)m_pData;
             seq = m_pData[890] + (u32)m_pData;
@@ -22682,7 +22682,7 @@ void cEm00::R1_carryBomb() {
         break;
     case 4:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[891] + (u32)m_pData;
             seq = m_pData[892] + (u32)m_pData;
@@ -23020,7 +23020,7 @@ void cEm00::R1_shootHoming2() {
     if (m_SeqFlag & SEQ_BLOW1) {
         if (m_WorkI[0]) {
             m_WorkI[0] = 0;
-            if (field_0x564 == OBJ_ID_EM76) {
+            if (m_EmKind == OBJ_ID_EM76) {
                 pWeapon = createWeapon(OBJ_ID_OM73);
             } else {
                 pWeapon = createWeapon(OBJ_ID_OM6B);
@@ -23048,7 +23048,7 @@ void cEm00::R1_pairSwing() {
     cEm00 *pPair;
 
     m_Flag2 |= 4;
-    if (field_0x564 == OBJ_ID_EM14) {
+    if (m_EmKind == OBJ_ID_EM14) {
         pPair = g_EmManage.m_pPairEm2;
     } else {
         pPair = g_EmManage.m_pPairEm;
@@ -23071,11 +23071,11 @@ void cEm00::R1_pairSwing() {
         m_WorkTime[0] = 150.0f;
         m_Rno2++;
     case 1:
-        SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 16.0f));
+        SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 16.0f));
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (capVu0MagnitudeSqXZ(field_0x580, *m_pPos) < 1.0f) {
+        if (capVu0MagnitudeSqXZ(m_StateVec, *m_pPos) < 1.0f) {
             m_Rno2++;
         }
         m_WorkTime[0] -= m_MotionSpeed;
@@ -23086,7 +23086,7 @@ void cEm00::R1_pairSwing() {
         break;
     case 2:
         SetMotion(this, m_pData[1702] + (u32)m_pData, m_pData[1703] + (u32)m_pData, 10, 0.0f, 0, 0);
-        if (field_0x564 == OBJ_ID_EM14) {
+        if (m_EmKind == OBJ_ID_EM14) {
             g_EmManage.setPairReady(1);
         } else {
             g_EmManage.setPairReady(2);
@@ -23133,7 +23133,7 @@ void cEm00::R1_pairSwing() {
         }
         break;
     case 6:
-        if (field_0x564 == OBJ_ID_EM14) {
+        if (m_EmKind == OBJ_ID_EM14) {
             g_EmManage.setPairReady2(1);
         } else {
             g_EmManage.setPairReady2(2);
@@ -23228,7 +23228,7 @@ void cEm00::R1_pairSwung() {
     f32 dir;
 
     m_Flag2 |= 4;
-    if (field_0x564 == OBJ_ID_EM14) {
+    if (m_EmKind == OBJ_ID_EM14) {
         pPair = g_EmManage.m_pPairEm2;
     } else {
         pPair = g_EmManage.m_pPairEm;
@@ -23252,11 +23252,11 @@ void cEm00::R1_pairSwung() {
         m_WorkTime[0] = 150.0f;
         m_Rno2++;
     case 1:
-        SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 16.0f));
+        SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 16.0f));
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (capVu0MagnitudeSqXZ(field_0x580, *m_pPos) < 1.0f) {
+        if (capVu0MagnitudeSqXZ(m_StateVec, *m_pPos) < 1.0f) {
             m_Rno2++;
         }
         m_WorkTime[0] -= m_MotionSpeed;
@@ -23267,7 +23267,7 @@ void cEm00::R1_pairSwung() {
         break;
     case 2:
         SetMotion(this, m_pData[1702] + (u32)m_pData, m_pData[1702] + (u32)m_pData, 10, 0.0f, 0, 0);
-        if (field_0x564 == OBJ_ID_EM14) {
+        if (m_EmKind == OBJ_ID_EM14) {
             g_EmManage.setPairReady(1);
         } else {
             g_EmManage.setPairReady(2);
@@ -23315,9 +23315,9 @@ void cEm00::R1_pairSwung() {
         break;
     case 6:
         SetMotion(this, m_pData[1706] + (u32)m_pData, m_pData[1707] + (u32)m_pData, 3, 0.0f, 0, 0);
-        field_0x590.x = 0.0f;
-        field_0x590.y = 0.0f;
-        field_0x590.z = 0.0f;
+        m_StateVec2.x = 0.0f;
+        m_StateVec2.y = 0.0f;
+        m_StateVec2.z = 0.0f;
         if (pPair) {
             MtxInitRotY(mtx, pPair->m_Rot.y);
             pos.x = m_Scale.x * 0.0902f;
@@ -23325,15 +23325,15 @@ void cEm00::R1_pairSwung() {
             pos.z = m_Scale.z * 1.8281f;
             sceVu0ApplyMatrix(pos, mtx, pos);
             pos = *pPair->m_pPos + pos;
-            field_0x590 = pos - *m_pPos;
-            field_0x590.y = 0.0f;
+            m_StateVec2 = pos - *m_pPos;
+            m_StateVec2.y = 0.0f;
             m_Rot.y = Adjust_theta(m_Rot.y);
         }
         m_Rno2++;
     case 7:
-        pos = field_0x590 * 0.1f * m_MotionSpeed;
+        pos = m_StateVec2 * 0.1f * m_MotionSpeed;
         *m_pPos += pos;
-        field_0x590 -= pos;
+        m_StateVec2 -= pos;
         if (moveMotion(this)) {
             setNextAfterAttack();
         }
@@ -23343,7 +23343,7 @@ void cEm00::R1_pairSwung() {
             m_LockOff = 1;
             m_Rno2++;
         } else if (m_SeqFlag & SEQ_BLOW1) {
-            if (field_0x564 == OBJ_ID_EM14) {
+            if (m_EmKind == OBJ_ID_EM14) {
                 g_EmManage.setPairReady2(1);
             } else {
                 g_EmManage.setPairReady2(2);
@@ -23433,14 +23433,14 @@ void cEm00::R1_pairSwung() {
             pos.z = 2.0f;
             break;
         }
-        field_0x590 = mtx * pos;
+        m_StateVec2 = mtx * pos;
         m_Rno2++;
         case 13:
         if (m_SeqFlag & SEQ_NEXT) {
             f32 ang = m_WorkTime[0] * 0.3f * m_MotionSpeed;
             m_Rot.y += ang;
             m_WorkTime[0] -= ang;
-            *m_pPos += field_0x590 * m_MotionSpeed;
+            *m_pPos += m_StateVec2 * m_MotionSpeed;
         }
         if (moveMotion(this)) {
             m_Rno2++;
@@ -23469,7 +23469,7 @@ void cEm00::R1_pairSwung() {
             f32 ang = m_WorkTime[0] * 0.3f * m_MotionSpeed;
             m_Rot.y += ang;
             m_WorkTime[0] -= ang;
-            *m_pPos += field_0x590 * m_MotionSpeed;
+            *m_pPos += m_StateVec2 * m_MotionSpeed;
             m_WorkTime[1] -= m_MotionSpeed;
             if (m_WorkTime[1] <= 0.0f) {
                 m_Rno2 = 16;
@@ -23514,21 +23514,21 @@ void cEm00::R1_pair270Lead() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2135] + (u32)m_pData, m_pData[2136] + (u32)m_pData, 3, 1.0f, 0, 0);
-        field_0x590 = field_0x580 - *m_pPos;
-        field_0x590 *= 0.04f;
+        m_StateVec2 = m_StateVec - *m_pPos;
+        m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
         m_Rno2++;
     case 1:
         m_MutekiTime = 2.0f;
         if (m_SeqFlag & 4) {
-            SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
-            *m_pPos += field_0x590 * m_MotionSpeed;
+            SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
+            *m_pPos += m_StateVec2 * m_MotionSpeed;
             m_WorkI[0] = 1;
         } else {
             if (m_WorkI[0] && pEm) {
                 SetTgtTurn(*pEm->m_pPos, m_MotionSpeed * (PI / 6.0f));
             } else {
-                SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
+                SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
             }
         }
         if (moveMotion(this)) {
@@ -23539,7 +23539,7 @@ void cEm00::R1_pair270Lead() {
         break;
     case 2:
         SetMotion(this, m_pData[2137] + (u32)m_pData, m_pData[2138] + (u32)m_pData, 3, 0.0f, 0, 0);
-        field_0x580 = *m_pPos;
+        m_StateVec = *m_pPos;
         if (pEm) {
             cMatrix mtx;
             cVec pos;
@@ -23552,7 +23552,7 @@ void cEm00::R1_pair270Lead() {
             pos.y = 0.0f;
             pos.z = 3.7202f;
             sceVu0ApplyMatrix(pos, mtx, pos);
-            field_0x580 = *m_pPos + pos;
+            m_StateVec = *m_pPos + pos;
         }
         m_Rno2++;
     case 3:
@@ -23641,21 +23641,21 @@ void cEm00::R1_pair270Follow() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2135] + (u32)m_pData, m_pData[2136] + (u32)m_pData, 3, 0.0f, 0, 0);
-        field_0x590 = field_0x580 - *m_pPos;
-        field_0x590 *= 0.04f;
+        m_StateVec2 = m_StateVec - *m_pPos;
+        m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
         m_Rno2++;
     case 1:
         m_MutekiTime = 2.0f;
         if (m_SeqFlag & 4) {
-            SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
-            *m_pPos += field_0x590 * m_MotionSpeed;
+            SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
+            *m_pPos += m_StateVec2 * m_MotionSpeed;
             m_WorkI[0] = 1;
         } else {
             if (m_WorkI[0] && pEm) {
                 SetTgtTurn(*pEm->m_pPos, m_MotionSpeed * (PI / 6.0f));
             } else {
-                SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
+                SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
             }
         }
         if (moveMotion(this)) {
@@ -23666,9 +23666,9 @@ void cEm00::R1_pair270Follow() {
         break;
     case 2:
         SetMotion(this, m_pData[2139] + (u32)m_pData, m_pData[2140] + (u32)m_pData, 3, 0.0f, 0, 0);
-        field_0x590.x = 0.0f;
-        field_0x590.y = 0.0f;
-        field_0x590.z = 0.0f;
+        m_StateVec2.x = 0.0f;
+        m_StateVec2.y = 0.0f;
+        m_StateVec2.z = 0.0f;
         if (pEm) {
             cMatrix mtx;
             MtxInitRotY(mtx, m_Rot.y);
@@ -23677,15 +23677,15 @@ void cEm00::R1_pair270Follow() {
             pos.z = 3.7202f;
             sceVu0ApplyMatrix(pos, mtx, pos);
             pos += *m_pPos;
-            field_0x590 = *pEm->m_pPos - pos;
+            m_StateVec2 = *pEm->m_pPos - pos;
         }
         m_Rno2++;
     case 3:
         m_MutekiTime = 2.0f;
         if (m_SeqFlag & 4) {
-            pos = field_0x590 * 0.1f * m_MotionSpeed;
+            pos = m_StateVec2 * 0.1f * m_MotionSpeed;
             *m_pPos += pos;
-            field_0x590 -= pos;
+            m_StateVec2 -= pos;
         }
         if (moveMotion(this)) {
             if (pEm) {
@@ -23761,15 +23761,15 @@ void cEm00::R1_pair270Jump() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2135] + (u32)m_pData, m_pData[2136] + (u32)m_pData, 3, 0.0f, 0, 0);
-        field_0x590 = field_0x580 - *m_pPos;
-        field_0x590 *= 0.04f;
+        m_StateVec2 = m_StateVec - *m_pPos;
+        m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
         m_Rno2++;
     case 1:
         m_MutekiTime = 2.0f;
         if (m_SeqFlag & 4) {
-            SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
-            *m_pPos += field_0x590 * m_MotionSpeed;
+            SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
+            *m_pPos += m_StateVec2 * m_MotionSpeed;
             m_WorkI[0] = 1;
         } else if (m_WorkI[0]) {
             cVec pos;
@@ -23781,7 +23781,7 @@ void cEm00::R1_pair270Jump() {
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.0f;
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM70:
                 pos.x = 4.0f;
                 break;
@@ -23801,7 +23801,7 @@ void cEm00::R1_pair270Jump() {
             pos += *Getplayer()->m_pPos;
             SetTgtTurn(pos, m_MotionSpeed * (PI / 6.0f));
         } else {
-            SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
+            SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
         }
         if (moveMotion(this)) {
             setRno(this, 0, 56, 0, 1);
@@ -23814,7 +23814,7 @@ void cEm00::R1_pair270Jump() {
 
 /* ---- acting: states 64 to 67, 23 and 101 ---- */
 
-/* 64: both of a pair. He jumps to the place in field_0x580; alone he then runs at the player for 180 frames and falls dizzy,
+/* 64: both of a pair. He jumps to the place in m_StateVec; alone he then runs at the player for 180 frames and falls dizzy,
    with a partner (m_Rno3: from where he comes) he stays on top of him until the partner has ended */
 void cEm00::R1_pairRush() {
     u32 motion;
@@ -23832,8 +23832,8 @@ void cEm00::R1_pairRush() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2135] + (u32)m_pData, m_pData[2136] + (u32)m_pData, 3, 1.0f, 0, 0);
-        field_0x590 = field_0x580 - *m_pPos;
-        field_0x590 *= 0.04f;
+        m_StateVec2 = m_StateVec - *m_pPos;
+        m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
         if (pEm == NULL) {
             m_Rno3 = 0;
@@ -23842,8 +23842,8 @@ void cEm00::R1_pairRush() {
     case 1:
         m_MutekiTime = 2.0f;
         if (m_SeqFlag & 4) {
-            SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
-            *m_pPos += field_0x590 * m_MotionSpeed;
+            SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
+            *m_pPos += m_StateVec2 * m_MotionSpeed;
             m_WorkI[0] = 1;
         } else if (m_WorkI[0]) {
             if (m_Rno3 == 0 || pEm == NULL) {
@@ -23885,25 +23885,25 @@ void cEm00::R1_pairRush() {
             break;
         }
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
-        field_0x580 = *m_pPos;
+        m_StateVec = *m_pPos;
         if (m_Rno3 && pEm) {
-            field_0x580 = *pEm->m_pPos;
+            m_StateVec = *pEm->m_pPos;
         }
-        field_0x590 = field_0x580 - *m_pPos;
+        m_StateVec2 = m_StateVec - *m_pPos;
         switch (m_Rno3) {
         case 0:
             break;
         case 1:
-            field_0x590 *= 1.0f / 11.0f;
+            m_StateVec2 *= 1.0f / 11.0f;
             break;
         case 2:
-            field_0x590 *= 1.0f / 14.0f;
+            m_StateVec2 *= 1.0f / 14.0f;
             break;
         case 3:
-            field_0x590 *= 1.0f / 17.0f;
+            m_StateVec2 *= 1.0f / 17.0f;
             break;
         case 4:
-            field_0x590 *= 1.0f / 19.0f;
+            m_StateVec2 *= 1.0f / 19.0f;
             break;
         }
         m_WorkI[0] = 0;
@@ -23917,7 +23917,7 @@ void cEm00::R1_pairRush() {
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 6.0f));
         }
         if (m_SeqFlag & 4) {
-            *m_pPos += field_0x590 * m_MotionSpeed;
+            *m_pPos += m_StateVec2 * m_MotionSpeed;
             m_WorkI[0] = 1;
         } else if (m_Rno3 && pEm) {
             if (m_WorkI[0]) {
@@ -23929,7 +23929,7 @@ void cEm00::R1_pairRush() {
                 pos *= m_MotionSpeed * 0.1f;
                 *m_pPos += pos;
             } else {
-                SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
+                SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
             }
         }
         if (moveMotion(this)) {
@@ -23983,9 +23983,9 @@ void cEm00::R1_pairRush() {
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
         m_WorkTime[0] = 180.0f;
         m_WorkTime[2] = m_Rot.y;
-        field_0x590.x = 0.0f;
-        field_0x590.y = 0.0f;
-        field_0x590.z = 0.15f;
+        m_StateVec2.x = 0.0f;
+        m_StateVec2.y = 0.0f;
+        m_StateVec2.z = 0.15f;
         m_WorkTime[3] = 0.0f;
         m_Rno2++;
     case 7:
@@ -24015,7 +24015,7 @@ void cEm00::R1_pairRush() {
             cMatrix mtx;
 
             MtxInitRotY(mtx, m_WorkTime[2]);
-            pos = mtx * field_0x590;
+            pos = mtx * m_StateVec2;
             pos *= m_MotionSpeed;
             *m_pPos += pos;
         }
@@ -24089,15 +24089,15 @@ void cEm00::R1_pair270JumpWait() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2135] + (u32)m_pData, m_pData[2136] + (u32)m_pData, 3, 0.0f, 0, 0);
-        field_0x590 = field_0x580 - *m_pPos;
-        field_0x590 *= 0.04f;
+        m_StateVec2 = m_StateVec - *m_pPos;
+        m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
         m_Rno2++;
     case 1:
         m_MutekiTime = 2.0f;
         if (m_SeqFlag & 4) {
-            SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
-            *m_pPos += field_0x590 * m_MotionSpeed;
+            SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
+            *m_pPos += m_StateVec2 * m_MotionSpeed;
             m_WorkI[0] = 1;
         } else if (m_WorkI[0]) {
             cVec pos;
@@ -24109,7 +24109,7 @@ void cEm00::R1_pair270JumpWait() {
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 0.0f;
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM70:
                 pos.x = 4.0f;
                 break;
@@ -24129,7 +24129,7 @@ void cEm00::R1_pair270JumpWait() {
             pos += *Getplayer()->m_pPos;
             SetTgtTurn(pos, m_MotionSpeed * (PI / 6.0f));
         } else {
-            SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 6.0f));
+            SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 6.0f));
         }
         if (moveMotion(this)) {
             m_Rno2++;
@@ -24178,7 +24178,7 @@ void cEm00::R1_attackFar() {
         flag = getMotionFlag();
         m_WorkTime[1] = 0.0f;
         m_WorkI[0] = 25;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
             if (m_Rno3 && fRand0_1() < 0.75f) {
@@ -24695,7 +24695,7 @@ void cEm00::R1_callPartner() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        if (field_0x564 != OBJ_ID_EM13 && field_0x564 != OBJ_ID_EM17) {
+        if (m_EmKind != OBJ_ID_EM13 && m_EmKind != OBJ_ID_EM17) {
             motion = m_pData[110] + (u32)m_pData;
             seq = m_pData[111] + (u32)m_pData;
         } else {
@@ -24758,7 +24758,7 @@ void cEm00::R1_partnerStart() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[112] + (u32)m_pData;
             seq = m_pData[113] + (u32)m_pData;
@@ -24823,7 +24823,7 @@ void cEm00::R1_waitPlayerNear() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[463] + (u32)m_pData;
             seq = m_pData[464] + (u32)m_pData;
@@ -24863,7 +24863,7 @@ void cEm00::R1_waitPlayerNear() {
         break;
         case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[465] + (u32)m_pData;
             seq = m_pData[466] + (u32)m_pData;
@@ -24897,7 +24897,7 @@ void cEm00::R1_waitPlayerNear() {
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
             if (m_TgtDistSq < 1.44f) {
@@ -24943,7 +24943,7 @@ void cEm00::R1_waitPlayerNear() {
         break;
         case 4:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[467] + (u32)m_pData;
             seq = m_pData[468] + (u32)m_pData;
@@ -25010,7 +25010,7 @@ void cEm00::R1_waitPlayerNear() {
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
         }
         if (moveMotion(this)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 if (m_WorkI[1]) {
                     m_Rno2 = 8;
@@ -25077,7 +25077,7 @@ void cEm00::R1_waitPlayerNear() {
         break;
         case 10:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[475] + (u32)m_pData;
             seq = m_pData[476] + (u32)m_pData;
@@ -25136,7 +25136,7 @@ void cEm00::R1_turnBlow() {
         m_WorkTime[0] = m_Rot.y + PI;
         m_WorkTime[0] = Adjust_theta(m_WorkTime[0]);
         m_WorkI[3] = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setAttack(20, 0, 62, -1, 0);
             motion = m_pData[575] + (u32)m_pData;
@@ -25285,7 +25285,7 @@ void cEm00::R1_turnBlow() {
         }
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (field_0x564 == OBJ_ID_EM1F) {
+        if (m_EmKind == OBJ_ID_EM1F) {
             m_WorkTime[2] -= m_MotionSpeed;
             if (m_WorkTime[2] <= 0.0f) {
                 m_Rno2 = 2;
@@ -25366,7 +25366,7 @@ void cEm00::R1_singleBlow() {
         setAttack(20, 0, 55, -1, 0);
         m_WorkTime[1] = 0.0f;
         m_WorkTime[3] = 0.0f;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setAttack(20, 1, 55, -1, 0);
             motion = m_pData[81] + (u32)m_pData;
@@ -25670,19 +25670,19 @@ void cEm00::R1_singleBlow() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
     }
-    if (field_0x564 == OBJ_ID_EM22 && (m_SeqFlag & SEQ_BLOW2)) {
+    if (m_EmKind == OBJ_ID_EM22 && (m_SeqFlag & SEQ_BLOW2)) {
         m_SeqFlag &= ~SEQ_BLOW2;
         m_SwellTime = 2;
         m_SwellMax = 6.0f;
     }
-    if (field_0x564 == OBJ_ID_EM08 && field_0x700 && !field_0x700->isBoomerang()) {
+    if (m_EmKind == OBJ_ID_EM08 && field_0x700 && !field_0x700->isBoomerang()) {
         m_Flag |= 0x80000000;
     }
     moveAttack();
     if (CoreSave.getGameLevel() >= 3 && !isDizzy() && (m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
         return;
     }
-    if (field_0x564 == OBJ_ID_EM64 && (m_SeqFlag & SEQ_BLOW1) && m_WorkI[2]) {
+    if (m_EmKind == OBJ_ID_EM64 && (m_SeqFlag & SEQ_BLOW1) && m_WorkI[2]) {
         m_WorkI[2] = 0;
         shoot(0x16, 0);
     }
@@ -25712,7 +25712,7 @@ void cEm00::R1_evadeAttack() {
         setAttack(20, 0, 55, -1, 0);
         m_WorkTime[1] = 0.0f;
         m_WorkTime[3] = 0.0f;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             setAttack(20, 3, 55, -1, 0);
             motion = m_pData[228] + (u32)m_pData;
@@ -25776,12 +25776,12 @@ void cEm00::R1_evadeAttack() {
         addNullSpeed(1.0f);
         break;
     }
-    if (field_0x564 == OBJ_ID_EM22 && (m_SeqFlag & SEQ_BLOW2)) {
+    if (m_EmKind == OBJ_ID_EM22 && (m_SeqFlag & SEQ_BLOW2)) {
         m_SeqFlag &= ~SEQ_BLOW2;
         m_SwellTime = 2;
         m_SwellMax = 6.0f;
     }
-    if (field_0x564 == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
+    if (m_EmKind == OBJ_ID_EM08 && field_0x700 && field_0x700->isBoomerang() == 0) {
         m_Flag |= 0x80000000;
     }
     moveAttack();
@@ -25844,10 +25844,10 @@ void cEm00::R1_swingWeapon() {
                     setAttack(40, 18, 58, 0, 320);
                     break;
                 case OBJ_ID_OM63:
-                case (eObjId)0x3B7:
+                case OBJ_ID_OMB7:
                     setAttack(40, 18, 58, 0, 322);
                     break;
-                case (eObjId)0x380:
+                case OBJ_ID_OM80:
                     setAttack(5, 18, 58, 0, 234);
                     break;
                 case OBJ_ID_OM79:
@@ -25879,10 +25879,10 @@ void cEm00::R1_swingWeapon() {
                     setAttack(60, 18, 59, 0, 320);
                     break;
                 case OBJ_ID_OM63:
-                case (eObjId)0x3B7:
+                case OBJ_ID_OMB7:
                     setAttack(60, 18, 59, 0, 322);
                     break;
-                case (eObjId)0x380:
+                case OBJ_ID_OM80:
                     setAttack(10, 18, 59, 0, 234);
                     break;
                 case OBJ_ID_OM79:
@@ -25944,7 +25944,7 @@ void cEm00::R1_attackOm66() {
         flag = getMotionFlag();
         m_WorkI[1] = 0;
         type = irand() & 1;
-        if (field_0x564 == OBJ_ID_EM1C) {
+        if (m_EmKind == OBJ_ID_EM1C) {
             if (type == 0) {
                 type = 2;
             }
@@ -26327,10 +26327,10 @@ void cEm00::R1_reachForPlayer() {
         flag = getMotionFlag();
         m_WorkI[0] = 15;
         m_WorkI[2] = 0;
-        field_0x580.x = 0.0f;
-        field_0x580.y = 0.0f;
-        field_0x580.z = 0.0f;
-        switch (field_0x564) {
+        m_StateVec.x = 0.0f;
+        m_StateVec.y = 0.0f;
+        m_StateVec.z = 0.0f;
+        switch (m_EmKind) {
         default:
             m_WorkI[0] = 20;
             m_WorkI[1] = 0;
@@ -26484,7 +26484,7 @@ void cEm00::R1_reachForPlayer() {
             pos = pos - *m_pPos;
             pos.y = 0.0f;
             if (sqrtf(pos.magnitudeSq()) < 1.5f) {
-                field_0x580 = pos;
+                m_StateVec = pos;
             }
             break;
         case OBJ_ID_EM23:
@@ -26640,9 +26640,9 @@ void cEm00::R1_reachForPlayer() {
         m_WorkI[3] = 0;
         m_Rno2++;
     case 1:
-        pos = field_0x580 * m_MotionSpeed * 0.1f;
+        pos = m_StateVec * m_MotionSpeed * 0.1f;
         *m_pPos += pos;
-        field_0x580 -= pos;
+        m_StateVec -= pos;
         if (m_WorkI[0]) {
             m_WorkI[0]--;
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 12.0f));
@@ -26652,7 +26652,7 @@ void cEm00::R1_reachForPlayer() {
             m_Flag |= FLAG_ARMOR;
         }
         if (moveMotion(this)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 setNextAfterAttack();
                 break;
@@ -26681,7 +26681,7 @@ void cEm00::R1_reachForPlayer() {
         if (ckCatchPlayer()) {
             pl00 *pPl = (pl00 *)Getplayer();
 
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 setRno(this, 0, 77, 0, 0);
                 pPl->setCatched(this, 2);
@@ -26838,7 +26838,7 @@ void cEm00::R1_reachForPlayer() {
             }
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         if (CoreSave.getGameLevel() >= 3 && !isDizzy() && (m_SeqFlag & SEQ_NEXT) && setNextAttack()) {
             return;
@@ -26872,7 +26872,7 @@ void cEm00::R1_catch00() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[794] + (u32)m_pData;
             seq = m_pData[795] + (u32)m_pData;
@@ -26903,14 +26903,14 @@ void cEm00::R1_catch00() {
         if (pPl->m_Hp < 2) {
             m_StateTimer = 60;
         }
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_SeTimer = 30;
         m_Rno2++;
     case 1:
         g_CollSolidManage.SetActive(this, 0);
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
@@ -26939,7 +26939,7 @@ void cEm00::R1_catch00() {
         break;
     case 2:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[796] + (u32)m_pData;
             seq = m_pData[797] + (u32)m_pData;
@@ -26963,7 +26963,7 @@ void cEm00::R1_catch00() {
         break;
     case 4:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[798] + (u32)m_pData;
             seq = m_pData[799] + (u32)m_pData;
@@ -27019,13 +27019,13 @@ void cEm00::R1_catch02() {
             break;
         }
         m_SeTimer = 4;
-        field_0x56e = 15;
-        field_0x56c = 1;
+        m_StateCount = 15;
+        m_StateWork = 1;
         m_Rno2++;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (Sys.m_Pad[0].m_Push & 0xF0) {
             m_StateTimer--;
@@ -27046,8 +27046,8 @@ void cEm00::R1_catch02() {
                     ((pl00 *)pPl)->setCatched(this, 29);
                 }
                 setEscapeActBtn();
-                field_0x56c = 0;
-            } else if (field_0x56c) {
+                m_StateWork = 0;
+            } else if (m_StateWork) {
                 setEscapeActBtn();
             }
         }
@@ -27082,13 +27082,13 @@ void cEm00::R1_catch03() {
             break;
         }
         m_SeTimer = 4;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
         setEscapeActBtn();
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (Sys.m_Pad[0].m_Push & 0xF0) {
             m_StateTimer--;
@@ -27196,10 +27196,10 @@ void cEm00::R1_catch04() {
             break;
         }
         m_SeTimer = 4;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
             m_Rno2 = 2;
@@ -27219,9 +27219,9 @@ void cEm00::R1_catch04() {
         SetMotion(this, m_pData[1021] + (u32)m_pData, m_pData[1022] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         setEscapeActBtn();
         if (Sys.m_Pad[0].m_Push & 0xF0) {
@@ -27308,13 +27308,13 @@ void cEm00::R1_catch05() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[1894] + (u32)m_pData, m_pData[1895] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
         m_ModelFlag |= 0x40000;
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             setRno(this, 0, 108, 0, 0);
@@ -27334,13 +27334,13 @@ void cEm00::R1_catch06() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[3006] + (u32)m_pData, m_pData[3007] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
         m_ModelFlag |= 0x40000;
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             setRno(this, 0, 108, 0, 0);
@@ -27390,7 +27390,7 @@ void cEm00::R1_catch08() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2307] + (u32)m_pData, m_pData[2308] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 60;
+        m_StateCount = 60;
         switch (CoreSave.getGameLevel()) {
         case 1:
         default:
@@ -27413,9 +27413,9 @@ void cEm00::R1_catch08() {
         m_SeTimer = 20;
         m_Rno2++;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             setRno(this, 0, 108, 0, 0);
@@ -27445,12 +27445,12 @@ void cEm00::R1_catch08() {
     case 2:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2312] + (u32)m_pData, m_pData[2313] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 3:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             setNextAfterAttack();
@@ -27476,7 +27476,7 @@ void cEm00::R1_catch12() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2102] + (u32)m_pData, m_pData[2103] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 60;
+        m_StateCount = 60;
         switch (CoreSave.getGameLevel()) {
         case 1:
         default:
@@ -27499,9 +27499,9 @@ void cEm00::R1_catch12() {
         m_SeTimer = 90;
         m_Rno2++;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             setRno(this, 0, 108, 0, 0);
@@ -27568,7 +27568,7 @@ void cEm00::R1_catch13() {
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2111] + (u32)m_pData, m_pData[2112] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_StateTimer = 0;
-        field_0x56e = 60;
+        m_StateCount = 60;
         switch (CoreSave.getGameLevel()) {
         case 1:
         default:
@@ -27587,7 +27587,7 @@ void cEm00::R1_catch13() {
             m_SeTimer = 72;
             break;
         }
-        field_0x56c = irand() & 3;
+        m_StateWork = irand() & 3;
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -27599,7 +27599,7 @@ void cEm00::R1_catch13() {
         if (m_SeTimer) {
             m_SeTimer--;
         } else if (pPl->m_Hp > 0 && m_StateTimer == 0) {
-            switch (field_0x56c) {
+            switch (m_StateWork) {
             case 0:
             default:
                 if (Sys.m_Pad[0].m_Push & 0xD0) {
@@ -27644,7 +27644,7 @@ void cEm00::R1_catch13() {
     case 2:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2113] + (u32)m_pData, m_pData[2114] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 60;
+        m_StateCount = 60;
         m_Rno2++;
     case 3:
         if (moveMotion(this)) {
@@ -27671,7 +27671,7 @@ void cEm00::R1_catch14() {
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2118] + (u32)m_pData, m_pData[2119] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_StateTimer = 0;
-        field_0x56e = 60;
+        m_StateCount = 60;
         switch (CoreSave.getGameLevel()) {
         case 1:
         default:
@@ -27690,7 +27690,7 @@ void cEm00::R1_catch14() {
             m_SeTimer = 72;
             break;
         }
-        field_0x56c = irand() & 3;
+        m_StateWork = irand() & 3;
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -27702,7 +27702,7 @@ void cEm00::R1_catch14() {
         if (m_SeTimer) {
             m_SeTimer--;
         } else if (pPl->m_Hp > 0 && m_StateTimer == 0) {
-            switch (field_0x56c) {
+            switch (m_StateWork) {
             case 0:
             default:
                 if (Sys.m_Pad[0].m_Push & 0xD0) {
@@ -27747,7 +27747,7 @@ void cEm00::R1_catch14() {
     case 2:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2120] + (u32)m_pData, m_pData[2121] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 60;
+        m_StateCount = 60;
         m_Rno2++;
     case 3:
         if (moveMotion(this)) {
@@ -27812,7 +27812,7 @@ void cEm00::R1_catch17() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[1320] + (u32)m_pData, m_pData[1321] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         switch (CoreSave.getGameLevel()) {
         case 1:
         default:
@@ -27835,9 +27835,9 @@ void cEm00::R1_catch17() {
         m_SeTimer = 0;
         m_Rno2++;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
@@ -27868,12 +27868,12 @@ void cEm00::R1_catch17() {
     case 2:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[1322] + (u32)m_pData, m_pData[1323] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 3:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
@@ -27908,7 +27908,7 @@ void cEm00::R1_catch19() {
         SetMotion(this, motion, seq, 0, 0.0f, flag, 0);
         setAttack(4, 0, 61, -1, 0);
         m_SeTimer = 0;
-        field_0x56c = 0;
+        m_StateWork = 0;
         m_StateTimer = 60;
         switch (CoreSave.getGameLevel()) {
         case 1:
@@ -27933,12 +27933,12 @@ void cEm00::R1_catch19() {
         if (num >= 36) {
             num = 35;
         }
-        field_0x56e = num;
+        m_StateCount = num;
         m_Rno2++;
     case 1:
         if (m_WorkI[0]) {
             m_WorkI[0]--;
-            *m_pPos += pPl->field_0x550;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 5.0f;
         if (m_Flag2 & 0x04000000) {
@@ -27953,10 +27953,10 @@ void cEm00::R1_catch19() {
         if (m_StateTimer <= 0) {
             m_Rno2 = 2;
             pPl->m_Rno2 = 4;
-            if (m_SeTimer >= field_0x56e) {
-                pPl->field_0x56c = 1;
+            if (m_SeTimer >= m_StateCount) {
+                pPl->m_StateWork = 1;
             } else {
-                field_0x56c = 1;
+                m_StateWork = 1;
             }
         } else if ((pPl->m_Hp > 0) && (Sys.m_Pad[0].m_Push & 0xF0)) {
             m_SeTimer++;
@@ -27983,9 +27983,9 @@ void cEm00::R1_catch19() {
     case 3:
         if (m_WorkI[0]) {
             m_WorkI[0]--;
-            *m_pPos += pPl->field_0x550;
+            *m_pPos += pPl->m_FramePosDiff;
         }
-        if (field_0x56c) {
+        if (m_StateWork) {
             m_MutekiTime = 5.0f;
         }
         if (moveMotion(this)) {
@@ -28039,13 +28039,13 @@ void cEm00::R1_catch22() {
             m_StateTimer = 45;
             break;
         }
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
         g_CollSolidManage.SetActive(this, 0);
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
@@ -28128,13 +28128,13 @@ void cEm00::R1_catch21() {
         if (m_pEm63) {
             m_pEm63->setMove_03();
         }
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
         m_MutekiTime = 3.0f;
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             setRno(this, 0, 108, 0, 0);
@@ -28145,7 +28145,7 @@ void cEm00::R1_catch21() {
     case 2:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[3317] + (u32)m_pData, m_pData[3318] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_MutekiTime = 5.0f;
         switch (CoreSave.getGameLevel()) {
         case 1:
@@ -28167,9 +28167,9 @@ void cEm00::R1_catch21() {
         }
         m_Rno2++;
     case 3:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             if (CoreSave.getGameLevel() < 3) {
@@ -28192,7 +28192,7 @@ void cEm00::R1_catch23() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[3703] + (u32)m_pData, m_pData[3704] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         switch (CoreSave.getGameLevel()) {
         case 1:
         default:
@@ -28243,7 +28243,7 @@ void cEm00::R1_catch23() {
         m_Flag2 &= ~0x20000000;
         KillEffect(this, 1, (eEspEraseMode)2);
         m_StateTimer = 1;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 3:
         if (moveMotion(this)) {
@@ -28296,13 +28296,13 @@ void cEm00::R1_catch24() {
             break;
         }
         m_SeTimer = 30;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
         g_CollSolidManage.SetActive(this, 0);
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
@@ -28362,12 +28362,12 @@ void cEm00::R1_catch25() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[3790] + (u32)m_pData, m_pData[3791] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
@@ -28387,12 +28387,12 @@ void cEm00::R1_catch26() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[1313] + (u32)m_pData, m_pData[1314] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
@@ -28429,12 +28429,12 @@ void cEm00::R1_catch27() {
             break;
         }
         m_SeTimer = 4;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
@@ -28536,16 +28536,16 @@ void cEm00::R1_jumpBehind() {
         vec.y = 0.0f;
         vec.z = -0.6f;
         vec *= Getplayer()->m_Mtx;
-        field_0x580 = vec;
-        field_0x590 = field_0x580 - *m_pPos;
-        field_0x590.y = 0.0f;
-        field_0x590 *= 1.0f / m_WorkTime[0];
-        SetTgtTurn(field_0x580, PI);
+        m_StateVec = vec;
+        m_StateVec2 = m_StateVec - *m_pPos;
+        m_StateVec2.y = 0.0f;
+        m_StateVec2 *= 1.0f / m_WorkTime[0];
+        SetTgtTurn(m_StateVec, PI);
         m_Rno2++;
     case 3:
         g_CollSolidManage.SetActive(this, 0);
         moveMotion(this);
-        vec = field_0x590 * m_MotionSpeed;
+        vec = m_StateVec2 * m_MotionSpeed;
         *m_pPos += vec;
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
@@ -28602,12 +28602,12 @@ void cEm00::R1_catch09() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[1045] + (u32)m_pData, m_pData[1046] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             setRno(this, 0, 108, 0, 0);
@@ -28657,7 +28657,7 @@ void cEm00::func_0023A138() {
     case 6:
         m_IsAttackHit = 0;
         SetMotion(this, m_pData[2857] + (u32)m_pData, m_pData[2858] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 7:
         if (moveMotion(this)) {
@@ -29221,7 +29221,7 @@ void cEm00::R1_guard() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[231] + (u32)m_pData;
             seq = m_pData[232] + (u32)m_pData;
@@ -29355,7 +29355,7 @@ void cEm00::R1_guard() {
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_WorkI[0] = irand() % 30 + 30;
-        if (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) {
+        if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
             m_WorkI[0] = 60;
         }
         if (irand() & 3) {
@@ -29399,7 +29399,7 @@ void cEm00::R1_guard() {
         }
         break;
         case 2:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[233] + (u32)m_pData;
             seq = m_pData[234] + (u32)m_pData;
@@ -29546,7 +29546,7 @@ void cEm00::R1_startAnger() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[231] + (u32)m_pData;
             seq = m_pData[232] + (u32)m_pData;
@@ -29692,7 +29692,7 @@ void cEm00::R1_taunt() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
         default:
@@ -30175,7 +30175,7 @@ void cEm00::R1_taunt() {
         m_WorkI[0] = 1;
         m_Rno2++;
         case 1:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
         case OBJ_ID_EM6A:
@@ -30263,7 +30263,7 @@ void cEm00::R1_tauntFar() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
         default:
@@ -30775,7 +30775,7 @@ void cEm00::R1_tauntFar() {
         m_WorkI[0] = 1;
         m_Rno2++;
         case 1:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
         case OBJ_ID_EM6A:
@@ -30862,7 +30862,7 @@ void cEm00::func_0023D410() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
         case OBJ_ID_EM0C:
@@ -30909,7 +30909,7 @@ void cEm00::func_0023D568() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
         case OBJ_ID_EM0C:
@@ -30946,7 +30946,7 @@ void cEm00::func_0023D568() {
         }
         break;
     case 2:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
         case OBJ_ID_EM0C:
@@ -31009,7 +31009,7 @@ void cEm00::R1_guardHit() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[239] + (u32)m_pData;
             seq = m_pData[240] + (u32)m_pData;
@@ -31151,7 +31151,7 @@ void cEm00::R1_guardHit() {
             SetEffectPos((eEffDataType)0x58, (eEffId)0x11, 0, *pParts->m_pPos, 1.0f, -1);
         }
         Snd.SeCall(SE_BLK_0, 0xF6, *this, 0, 0, 0, 0);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
@@ -31189,7 +31189,7 @@ void cEm00::R1_guardHit() {
             if ((irand() & 3) == 0 && func_00268068(1)) {
                 return;
             }
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM00:
             case OBJ_ID_EM01:
             case OBJ_ID_EM02:
@@ -31446,7 +31446,7 @@ void cEm00::R1_guardHit() {
                 case 1:
                 case 2:
                 default:
-                    if (field_0x564 == OBJ_ID_EM51 && (irand() & 3) == 0) {
+                    if (m_EmKind == OBJ_ID_EM51 && (irand() & 3) == 0) {
                         setRno(this, 0, 34, 0, 0);
                         return;
                     }
@@ -31466,7 +31466,7 @@ void cEm00::R1_guardHit() {
                 case 3:
                 case 4:
                 case 5:
-                    if (field_0x564 == OBJ_ID_EM51 && (irand() & 3) == 0) {
+                    if (m_EmKind == OBJ_ID_EM51 && (irand() & 3) == 0) {
                         setRno(this, 0, 34, 0, 0);
                         return;
                     }
@@ -31559,7 +31559,7 @@ void cEm00::R1_guardHit() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
     }
-    if (field_0x564 == OBJ_ID_EM1F) {
+    if (m_EmKind == OBJ_ID_EM1F) {
         moveAttack();
     }
 }
@@ -31589,7 +31589,7 @@ void cEm00::R1_strikeBack() {
         m_MutekiTime = 5.0f;
         start = 0.0f;
         setAttack(20, 0, 55, -1, 0);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (m_pHandWeapon || (irand() & 1) || CoreSave.getGameLevel() < 3) {
             motion = m_pData[235] + (u32)m_pData;
@@ -31790,7 +31790,7 @@ void cEm00::R1_strikeBack() {
         if (moveMotion(this) || (m_SeqFlag & SEQ_NEXT)) {
             field_0x17ca = 30;
             setAttackWait(0, 0);
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM00:
             case OBJ_ID_EM01:
             case OBJ_ID_EM02:
@@ -31930,7 +31930,7 @@ void cEm00::R1_attackEma2() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[263] + (u32)m_pData;
             seq = m_pData[264] + (u32)m_pData;
@@ -32109,7 +32109,7 @@ void cEm00::R1_standUp() {
         if (Sys.m_RoomNo == 0x102) {
             m_DropItem = 977;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (m_SeqFlag & 0x200) {
                 motion = m_pData[218] + (u32)m_pData;
@@ -32303,7 +32303,7 @@ void cEm00::R1_standUp() {
         addNullSpeed(1.0f);
         break;
     }
-    if ((field_0x564 == OBJ_ID_EM0F) && (m_SeqFlag & SEQ_BLOW1)) {
+    if ((m_EmKind == OBJ_ID_EM0F) && (m_SeqFlag & SEQ_BLOW1)) {
         dropBomb(0, 0);
     }
     moveAttack();
@@ -32348,7 +32348,7 @@ void cEm00::R1_jumpToPlace() {
         m_MutekiTime = 3.0f;
     }
     if (m_Rno2 == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
@@ -32359,7 +32359,7 @@ void cEm00::R1_jumpToPlace() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[61] + (u32)m_pData;
             seq = m_pData[62] + (u32)m_pData;
@@ -32451,7 +32451,7 @@ void cEm00::R1_jumpToPlace() {
         break;
         case 2: {
             flag = getMotionFlag();
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[63] + (u32)m_pData;
                 seq = m_pData[64] + (u32)m_pData;
@@ -32542,9 +32542,9 @@ void cEm00::R1_jumpToPlace() {
             pos.z = -1.2f;
             sceVu0ApplyMatrix(pos, mtx, pos);
             pos += m_PlacePos;
-            field_0x590 = pos - *m_pPos;
-            m_WorkTime[0] = (field_0x590.y + 0.5f) * (1.0f / 136.0f);
-            field_0x590.y = 0.0f;
+            m_StateVec2 = pos - *m_pPos;
+            m_WorkTime[0] = (m_StateVec2.y + 0.5f) * (1.0f / 136.0f);
+            m_StateVec2.y = 0.0f;
             m_Rot.y = m_PlaceAng;
             m_WorkTime[1] = m_WorkTime[0] * 16.0f;
             m_Rno2++;
@@ -32555,9 +32555,9 @@ void cEm00::R1_jumpToPlace() {
         moveMotion(this);
         m_pPos->y += m_WorkTime[1] * m_MotionSpeed;
         m_WorkTime[1] -= m_WorkTime[0] * m_MotionSpeed;
-        pos = field_0x590 * 0.1f * m_MotionSpeed;
+        pos = m_StateVec2 * 0.1f * m_MotionSpeed;
         *m_pPos += pos;
-        field_0x590 -= pos;
+        m_StateVec2 -= pos;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.2f);
         if (m_WorkTime[1] <= 0.0f) {
@@ -32584,7 +32584,7 @@ void cEm00::R1_jumpToPlace() {
         break;
         case 4:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[67] + (u32)m_pData;
             seq = m_pData[68] + (u32)m_pData;
@@ -32702,8 +32702,8 @@ void cEm00::R1_jumpToPlace() {
         m_ModelFlag |= 0x10;
         getMotionFlag();
         m_Rot.y = m_PlaceAng;
-        field_0x580 = m_PlacePos - *m_pPos;
-        field_0x580 *= 1.0f / 3.0f;
+        m_StateVec = m_PlacePos - *m_pPos;
+        m_StateVec *= 1.0f / 3.0f;
         m_WorkTime[0] = 3.0f;
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this) + 0x21, *this, 0, 0, 0, 0);
         m_Rno2++;
@@ -32713,7 +32713,7 @@ void cEm00::R1_jumpToPlace() {
         m_Flag |= 0x20000;
         m_Flag |= 0x10000;
         moveMotion(this);
-        pos = field_0x580 * m_MotionSpeed;
+        pos = m_StateVec * m_MotionSpeed;
         *m_pPos += pos;
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
@@ -32754,7 +32754,7 @@ void cEm00::R1_landToPlace() {
     u32 seq;
 
     if (m_Rno2 == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
@@ -32765,7 +32765,7 @@ void cEm00::R1_landToPlace() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[65] + (u32)m_pData;
             seq = m_pData[66] + (u32)m_pData;
@@ -32845,7 +32845,7 @@ void cEm00::R1_landToPlace() {
             seq = m_pData[2956] + (u32)m_pData;
             break;
         }
-        field_0x580 = m_PlacePos - *m_pPos;
+        m_StateVec = m_PlacePos - *m_pPos;
         m_Rot.y = m_PlaceAng;
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_WorkTime[0] = 30.0f;
@@ -32859,9 +32859,9 @@ void cEm00::R1_landToPlace() {
         }
         m_Flag |= 0x10000;
         m_Flag |= 0x20000;
-        pos = field_0x580 * 0.1f * m_MotionSpeed;
+        pos = m_StateVec * 0.1f * m_MotionSpeed;
         *m_pPos += pos;
-        field_0x580 -= pos;
+        m_StateVec -= pos;
         if (moveMotion(this)) {
             m_Rno2 = 2;
         }
@@ -32882,7 +32882,7 @@ void cEm00::R1_landToPlace() {
         break;
         case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[67] + (u32)m_pData;
             seq = m_pData[68] + (u32)m_pData;
@@ -32963,7 +32963,7 @@ void cEm00::R1_landToPlace() {
             break;
         }
         SetKeepPos(*m_pPos);
-        field_0x580 = m_PlacePos - *m_pPos;
+        m_StateVec = m_PlacePos - *m_pPos;
         m_Rot.y = m_PlaceAng;
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Rno2++;
@@ -33013,8 +33013,8 @@ void cEm00::R1_landToPlace() {
         m_ModelFlag |= 0x10;
         getMotionFlag();
         m_Rot.y = m_PlaceAng;
-        field_0x580 = m_PlacePos - *m_pPos;
-        field_0x580 *= 1.0f / 3.0f;
+        m_StateVec = m_PlacePos - *m_pPos;
+        m_StateVec *= 1.0f / 3.0f;
         m_WorkTime[0] = 3.0f;
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this) + 0x21, *this, 0, 0, 0, 0);
         m_Rno2++;
@@ -33024,7 +33024,7 @@ void cEm00::R1_landToPlace() {
         m_Flag |= 0x20000;
         m_Flag |= 0x10000;
         moveMotion(this);
-        pos = field_0x580 * m_MotionSpeed;
+        pos = m_StateVec * m_MotionSpeed;
         *m_pPos += pos;
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
@@ -33095,7 +33095,7 @@ void cEm00::R1_landToKeepPos() {
         motion = m_pData[67] + (u32)m_pData;
         seq = m_pData[68] + (u32)m_pData;
         SetKeepPos(*m_pPos);
-        field_0x580 = m_PlacePos - *m_pPos;
+        m_StateVec = m_PlacePos - *m_pPos;
         m_Rot.y = m_PlaceAng;
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Rno2++;
@@ -33166,7 +33166,7 @@ void cEm00::R1_waitPartner() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[38] + (u32)m_pData;
             seq = m_pData[39] + (u32)m_pData;
@@ -33324,7 +33324,7 @@ void cEm00::R1_waitPartner() {
         if (m_Flag & FLAG_START_ACTION) {
             isEnd = 1;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM08:
             pEm = g_EmManage.m_pEm0b;
             break;
@@ -33464,11 +33464,11 @@ void cEm00::R1_jumpToPartners() {
         m_PlacePos.y = 4.0f;
         m_PlacePos.z = -14.872f;
         m_PlaceAng = 0.0f;
-        field_0x580 = m_PlacePos - *m_pPos;
-        field_0x580.y = 0.0f;
+        m_StateVec = m_PlacePos - *m_pPos;
+        m_StateVec.y = 0.0f;
         m_WorkTime[0] = 22.0f;
-        field_0x590 = field_0x580 / m_WorkTime[0];
-        m_WorkTime[1] = capVu0Atan2(-field_0x580.x, -field_0x580.z);
+        m_StateVec2 = m_StateVec / m_WorkTime[0];
+        m_WorkTime[1] = capVu0Atan2(-m_StateVec.x, -m_StateVec.z);
         m_Rno2++;
     case 1:
         m_LockOff = 1;
@@ -33482,7 +33482,7 @@ void cEm00::R1_jumpToPartners() {
         if (m_SeqFlag & 4) {
             cVec speed;
 
-            speed = field_0x590 * m_MotionSpeed;
+            speed = m_StateVec2 * m_MotionSpeed;
             *m_pPos += speed;
         }
         addNullSpeed_Rotation(1.0f);
@@ -33557,7 +33557,7 @@ void cEm00::R1_landItem() {
         addNullSpeed(1.0f);
         if (m_SeqFlag & SEQ_BLOW1) {
             if (m_pEatItem == 0) {
-                m_pEatItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, (eObjId)0x3D1, 0);
+                m_pEatItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, OBJ_ID_ITEM_3D1, 0);
                 if (m_pEatItem) {
                     cVec pos;
                     cVec rot;
@@ -33691,7 +33691,7 @@ void cEm00::func_002426A0() {
         motion = m_pData[253] + (u32)m_pData;
         seq = m_pData[254] + (u32)m_pData;
         frame = 0.0f;
-        if (field_0x564 == OBJ_ID_EM15) {
+        if (m_EmKind == OBJ_ID_EM15) {
             frame = 25.0f;
         }
         SetMotion(this, motion, seq, 10, frame, flag, 0);
@@ -33789,11 +33789,11 @@ void cEm00::R1_floatToPlace() {
         minDist = 999999.9f * 999999.9f;
         flag = getMotionFlag();
         SetMotion(this, m_pData[2329] + (u32)m_pData, m_pData[2330] + (u32)m_pData, 3, 0.0f, flag, 0);
-        field_0x56e = 0;
+        m_StateCount = 0;
         for (i = 0; i < 7; i++) {
             dist = capVu0MagnitudeSqXZ(PlaceTbl[i], *m_pPos);
             if (!(minDist < dist)) {
-                field_0x56e = i;
+                m_StateCount = i;
                 minDist = dist;
             }
         }
@@ -33812,132 +33812,132 @@ void cEm00::R1_floatToPlace() {
         break;
     case 2:
         getMotionFlag();
-        switch (field_0x56e) {
+        switch (m_StateCount) {
         case 0:
         default:
-            field_0x56c = irand() % 6 + 1;
+            m_StateWork = irand() % 6 + 1;
             break;
         case 1:
             switch (irand() % 3) {
             case 0:
             default:
-                field_0x56c = 0;
+                m_StateWork = 0;
                 break;
             case 1:
-                field_0x56c = 2;
+                m_StateWork = 2;
                 break;
             case 2:
-                field_0x56c = 3;
+                m_StateWork = 3;
                 break;
             }
             if (irand() & 1) {
-                field_0x56c = 0;
+                m_StateWork = 0;
             }
             break;
             case 2:
             switch (irand() % 3) {
             case 0:
             default:
-                field_0x56c = 0;
+                m_StateWork = 0;
                 break;
             case 1:
-                field_0x56c = 1;
+                m_StateWork = 1;
                 break;
             case 2:
-                field_0x56c = 3;
+                m_StateWork = 3;
                 break;
             }
             if (irand() & 1) {
-                field_0x56c = 0;
+                m_StateWork = 0;
             }
             break;
             case 3:
             switch (irand() % 3) {
             case 0:
             default:
-                field_0x56c = 0;
+                m_StateWork = 0;
                 break;
             case 1:
-                field_0x56c = 1;
+                m_StateWork = 1;
                 break;
             case 2:
-                field_0x56c = 2;
+                m_StateWork = 2;
                 break;
             }
             if (irand() & 1) {
-                field_0x56c = 0;
+                m_StateWork = 0;
             }
             break;
             case 4:
             switch (irand() % 3) {
             case 0:
             default:
-                field_0x56c = 0;
+                m_StateWork = 0;
                 break;
             case 1:
-                field_0x56c = 5;
+                m_StateWork = 5;
                 break;
             case 2:
-                field_0x56c = 6;
+                m_StateWork = 6;
                 break;
             }
             if (irand() & 1) {
-                field_0x56c = 0;
+                m_StateWork = 0;
             }
             break;
             case 5:
             switch (irand() % 3) {
             case 0:
             default:
-                field_0x56c = 0;
+                m_StateWork = 0;
                 break;
             case 1:
-                field_0x56c = 4;
+                m_StateWork = 4;
                 break;
             case 2:
-                field_0x56c = 6;
+                m_StateWork = 6;
                 break;
             }
             if (irand() & 1) {
-                field_0x56c = 0;
+                m_StateWork = 0;
             }
             break;
             case 6:
             switch (irand() % 3) {
             case 0:
             default:
-                field_0x56c = 0;
+                m_StateWork = 0;
                 break;
             case 1:
-                field_0x56c = 4;
+                m_StateWork = 4;
                 break;
             case 2:
-                field_0x56c = 5;
+                m_StateWork = 5;
                 break;
             }
             if (irand() & 1) {
-                field_0x56c = 0;
+                m_StateWork = 0;
             }
             break;
         }
-        if (field_0x56c >= 7) {
-            field_0x56c = 6;
+        if (m_StateWork >= 7) {
+            m_StateWork = 6;
         }
-        field_0x580 = PlaceTbl[field_0x56c];
-        field_0x590 = field_0x580 - *m_pPos;
-        field_0x590.y = 0.0f;
-        field_0x590 = field_0x590.normalize();
-        field_0x590 *= 0.3f;
+        m_StateVec = PlaceTbl[m_StateWork];
+        m_StateVec2 = m_StateVec - *m_pPos;
+        m_StateVec2.y = 0.0f;
+        m_StateVec2 = m_StateVec2.normalize();
+        m_StateVec2 *= 0.3f;
         m_WorkTime[0] = 90.0f;
         Snd.SeCall(SE_BLK_EM, 0x20, *this, 0, 0, 0, 0);
         Snd.SeCall(SE_BLK_EM, 0x24, *this, 0, 0, 0, 0);
         m_Rno2++;
         case 3:
-        pos = field_0x590 * m_MotionSpeed;
+        pos = m_StateVec2 * m_MotionSpeed;
         *m_pPos += pos;
-        SetTgtTurn(field_0x580, m_MotionSpeed * (PI / 16.0f));
+        SetTgtTurn(m_StateVec, m_MotionSpeed * (PI / 16.0f));
         moveMotion(this);
-        if (capVu0MagnitudeSqXZ(field_0x580, *m_pPos) < 9.0f) {
+        if (capVu0MagnitudeSqXZ(m_StateVec, *m_pPos) < 9.0f) {
             m_Rno2 = 4;
         } else {
             m_WorkTime[0] -= m_MotionSpeed;
@@ -33954,10 +33954,10 @@ void cEm00::R1_floatToPlace() {
         m_Rno2++;
         case 5:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
-        pos = field_0x590 * m_MotionSpeed;
+        pos = m_StateVec2 * m_MotionSpeed;
         *m_pPos += pos;
-        field_0x590 *= 1.0f - m_MotionSpeed * 0.1f;
-        if (capVu0LengthSq(field_0x590) < 0.0004f) {
+        m_StateVec2 *= 1.0f - m_MotionSpeed * 0.1f;
+        if (capVu0LengthSq(m_StateVec2) < 0.0004f) {
             isAttack = 0;
             if ((irand() & 1) || m_Rno3) {
                 isAttack = 1;
@@ -34447,8 +34447,8 @@ void cEm00::R1_burrow() {
     case 3:
         m_MutekiTime = 2.0f;
         m_LockOff = 1;
-        field_0x623 = 1;
-        field_0x531 = -1;
+        m_IsNoClipOut = 1;
+        m_RaderMark = -1;
         SetTgtTurn(m_GoalPos, m_MotionSpeed * (PI / 32.0f));
         m_MotionMode |= MOTION_NO_LOOP;
         moveMotion(this);
@@ -34494,10 +34494,10 @@ void cEm00::R1_burrow() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_BurrowWait = 300.0f;
-        field_0x531 = 3;
+        m_RaderMark = 3;
         m_BaseFlag &= ~BASE_NO_SHADOW;
         m_MutekiTime = 5.0f;
-        field_0x623 = 0;
+        m_IsNoClipOut = 0;
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
@@ -34524,7 +34524,7 @@ void cEm00::R1_waitBurrowed() {
     case 1:
         m_MutekiTime = 2.0f;
         m_LockOff = 1;
-        field_0x531 = -1;
+        m_RaderMark = -1;
         if (!(m_Set.m_Flag & 0x10008000)) {
             if (m_Flag & 0x200000) {
                 if ((m_TgtDistSq < 64.0f) && ((Sys.m_FrameNo & 7) == (m_FrameSlot & 7))) {
@@ -34556,7 +34556,7 @@ void cEm00::R1_waitBurrowed() {
         flag = getMotionFlag();
         SetMotion(this, m_pData[862] + (u32)m_pData, m_pData[863] + (u32)m_pData, 0, 0.0f, flag, 0);
         m_BurrowWait = 300.0f;
-        field_0x531 = 3;
+        m_RaderMark = 3;
         m_BaseFlag &= ~BASE_NO_SHADOW;
         m_MutekiTime = 5.0f;
         m_Rno2++;
@@ -34579,7 +34579,7 @@ void cEm00::R1_totterAtEdge() {
     g_CollSolidManage.SetActive(this, 0);
     switch (m_Rno2) {
     case 0:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (m_SeqFlag & 0x200) {
                 motion = m_pData[864] + (u32)m_pData;
@@ -34629,7 +34629,7 @@ void cEm00::R1_totterAtEdge() {
         moveMotion(this);
         m_Rno2++;
     case 1:
-        m_Rot.y += Turn_dest(field_0x580, m_Rot.y, *m_pPos, m_MotionSpeed * (PI / 8.0f));
+        m_Rot.y += Turn_dest(m_StateVec, m_Rot.y, *m_pPos, m_MotionSpeed * (PI / 8.0f));
         m_Rot.y = Adjust_theta(m_Rot.y);
         if (moveMotion(this)) {
             m_Rno2++;
@@ -34639,7 +34639,7 @@ void cEm00::R1_totterAtEdge() {
         break;
     case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[868] + (u32)m_pData;
             seq = m_pData[869] + (u32)m_pData;
@@ -34677,25 +34677,25 @@ void cEm00::R1_totterAtEdge() {
         }
         m_Rno2++;
     case 3:
-        m_Rot.y += Turn_dest(field_0x580, m_Rot.y, *m_pPos, m_MotionSpeed * (PI / 8.0f));
+        m_Rot.y += Turn_dest(m_StateVec, m_Rot.y, *m_pPos, m_MotionSpeed * (PI / 8.0f));
         m_Rot.y = Adjust_theta(m_Rot.y);
         SetMotionStep(this, m_MotionSpeed * 1.5f);
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         m_MotionPosDiff.z = (m_WorkTime[0] * m_MotionSpeed);
         addNullSpeed(1.0f);
-        dist = capVu0MagnitudeSqXZ(*m_pPos, field_0x580);
+        dist = capVu0MagnitudeSqXZ(*m_pPos, m_StateVec);
         if (dist < 4.0f) {
             m_Rno2 = 4;
             break;
         }
-        if ((field_0x590.z * field_0x590.z) < dist) {
+        if ((m_StateVec2.z * m_StateVec2.z) < dist) {
             m_Rno2 = 6;
         }
         break;
     case 4:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[872] + (u32)m_pData;
             seq = m_pData[873] + (u32)m_pData;
@@ -34740,7 +34740,7 @@ void cEm00::R1_totterAtEdge() {
         break;
     case 6:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[870] + (u32)m_pData;
             seq = m_pData[871] + (u32)m_pData;
@@ -34793,7 +34793,7 @@ void cEm00::R1_returnFromFall() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[210] + (u32)m_pData;
             seq = m_pData[211] + (u32)m_pData;
@@ -34846,7 +34846,7 @@ void cEm00::R1_returnFromFall() {
         break;
     case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[212] + (u32)m_pData;
             seq = m_pData[213] + (u32)m_pData;
@@ -34928,13 +34928,13 @@ void cEm00::R1_changeForm() {
             break;
         case 1:
             m_Flag2 |= 0x80;
-            if (field_0x564 == OBJ_ID_EM76) {
+            if (m_EmKind == OBJ_ID_EM76) {
                 m_Flag2 |= 0x200;
             }
             break;
         case 2:
             m_Flag2 |= 0x100;
-            if (field_0x564 == OBJ_ID_EM76) {
+            if (m_EmKind == OBJ_ID_EM76) {
                 m_Flag2 |= 0x200;
             }
             break;
@@ -35163,7 +35163,7 @@ void cEm00::R1_takeOffSunglass() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        if (field_0x564 == OBJ_ID_EM56) {
+        if (m_EmKind == OBJ_ID_EM56) {
             motion = m_pData[2783] + (u32)m_pData;
             seq = m_pData[2784] + (u32)m_pData;
             m_WorkTime[0] = 45.0f;
@@ -35197,7 +35197,7 @@ void cEm00::R1_putOnSunglass() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        if (field_0x564 == OBJ_ID_EM56) {
+        if (m_EmKind == OBJ_ID_EM56) {
             motion = m_pData[2785] + (u32)m_pData;
             seq = m_pData[2786] + (u32)m_pData;
         } else {
@@ -35272,7 +35272,7 @@ void cEm00::R1_watchEma2() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[271] + (u32)m_pData;
             seq = m_pData[272] + (u32)m_pData;
@@ -35448,7 +35448,7 @@ void cEm00::R1_watchEma2() {
         break;
         case 2:
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[321] + (u32)m_pData;
             seq = m_pData[322] + (u32)m_pData;
@@ -35477,7 +35477,7 @@ void cEm00::R1_watchEma2() {
         addNullSpeed(1.0f);
         if (m_SeqFlag & SEQ_BLOW1) {
             if (field_0x738 == 0) {
-                field_0x738 = (cOmWeapon *)CreateObj((eObjId)0x3B1, (eObjId)0xFFFF);
+                field_0x738 = (cOmWeapon *)CreateObj(OBJ_ID_OMB1, (eObjId)0xFFFF);
                 if (field_0x738) {
                     cVec pos;
                     cVec rot;
@@ -35646,7 +35646,7 @@ void cEm00::func_00247218() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        if (field_0x564 == OBJ_ID_EM4F) {
+        if (m_EmKind == OBJ_ID_EM4F) {
             motion = m_pData[2012] + (u32)m_pData;
             seq = m_pData[2013] + (u32)m_pData;
         } else {
@@ -35655,7 +35655,7 @@ void cEm00::func_00247218() {
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_StateTimer = 10;
-        field_0x623 = 1;
+        m_IsNoClipOut = 1;
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -35667,7 +35667,7 @@ void cEm00::func_00247218() {
             m_StateTimer--;
             return;
         }
-        field_0x623 = 0;
+        m_IsNoClipOut = 0;
     }
 }
 
@@ -35681,7 +35681,7 @@ void cEm00::R1_waitStart() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM44:
         default:
             motion = m_pData[3516] + (u32)m_pData;
@@ -35700,7 +35700,7 @@ void cEm00::R1_waitStart() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            if (field_0x564 == OBJ_ID_EM44) {
+            if (m_EmKind == OBJ_ID_EM44) {
                 m_Rno2++;
             } else {
                 setNextAfterAttack();
@@ -35811,10 +35811,10 @@ void cEm00::R1_sitChair() {
     switch (m_Rno2) {
     case 0:
         m_Rno3 = 0;
-        field_0x580 = *m_pPos;
+        m_StateVec = *m_pPos;
         m_Rno2++;
     case 1:
-        *m_pPos = field_0x580;
+        *m_pPos = m_StateVec;
         m_LockOff = 1;
         m_MutekiTime = 3.0f;
         flag = getMotionFlag();
@@ -35997,7 +35997,7 @@ void cEm00::R1_waitAndStep() {
             step.z = 1.0f;
             step.y = 0;
             step *= mtx;
-            field_0x580 = step;
+            m_StateVec = step;
             m_Rno3 = 1;
             m_WorkTime[0] = 5.0f;
         } else {
@@ -36023,13 +36023,13 @@ void cEm00::R1_waitAndStep() {
             step.y = 0;
             step.z = dist * 0.2f;
             step *= mtx;
-            field_0x580 = step;
+            m_StateVec = step;
             m_Rno3 = 0;
             m_WorkTime[0] = 5.0f;
         }
         m_Rno2++;
     case 3:
-        *m_pPos += field_0x580 * m_MotionSpeed;
+        *m_pPos += m_StateVec * m_MotionSpeed;
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
             m_Rno2++;
@@ -36040,8 +36040,8 @@ void cEm00::R1_waitAndStep() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        field_0x580 = field_0x580.normalize();
-        field_0x580 *= 0.5f;
+        m_StateVec = m_StateVec.normalize();
+        m_StateVec *= 0.5f;
         m_WorkTime[0] = 10.0f;
         if (m_TgtDistSq < 12.25f) {
             switch (CoreSave.getGameLevel()) {
@@ -36065,8 +36065,8 @@ void cEm00::R1_waitAndStep() {
         }
         m_Rno2++;
     case 5:
-        *m_pPos += field_0x580 * m_MotionSpeed;
-        field_0x580 *= 1.0f - m_MotionSpeed * 0.15f;
+        *m_pPos += m_StateVec * m_MotionSpeed;
+        m_StateVec *= 1.0f - m_MotionSpeed * 0.15f;
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 8.0f));
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
@@ -36098,7 +36098,7 @@ void cEm00::R1_step() {
             step.z = 1.0f;
             step.y = 0;
             step *= mtx;
-            field_0x580 = step;
+            m_StateVec = step;
             m_Rno3 = 1;
             m_WorkTime[0] = 5.0f;
         } else {
@@ -36124,7 +36124,7 @@ void cEm00::R1_step() {
             step.y = 0;
             step.z = dist * 0.2f;
             step *= mtx;
-            field_0x580 = step;
+            m_StateVec = step;
             m_Rno3 = 0;
             m_WorkTime[0] = 5.0f;
         }
@@ -36132,7 +36132,7 @@ void cEm00::R1_step() {
         SetMotion(this, m_pData[3630] + (u32)m_pData, m_pData[3631] + (u32)m_pData, 10, 0.0f, flag, 0);
         m_Rno2++;
     case 1:
-        *m_pPos += field_0x580 * m_MotionSpeed;
+        *m_pPos += m_StateVec * m_MotionSpeed;
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
             m_Rno2++;
@@ -36143,8 +36143,8 @@ void cEm00::R1_step() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        field_0x580 = field_0x580.normalize();
-        field_0x580 *= 0.5f;
+        m_StateVec = m_StateVec.normalize();
+        m_StateVec *= 0.5f;
         m_WorkTime[0] = 10.0f;
         if (m_TgtDistSq < 12.25f) {
             switch (CoreSave.getGameLevel()) {
@@ -36168,8 +36168,8 @@ void cEm00::R1_step() {
         }
         m_Rno2++;
     case 3:
-        *m_pPos += field_0x580 * m_MotionSpeed;
-        field_0x580 *= 1.0f - m_MotionSpeed * 0.15f;
+        *m_pPos += m_StateVec * m_MotionSpeed;
+        m_StateVec *= 1.0f - m_MotionSpeed * 0.15f;
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 8.0f));
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
@@ -36326,12 +36326,12 @@ void cEm00::R1_floatToCenter() {
     case 0:
         flag = getMotionFlag();
         SetMotion(this, m_pData[1888] + (u32)m_pData, m_pData[1889] + (u32)m_pData, 0, 0.0f, flag, 0);
-        field_0x580.x = fRand1_1() * 5.0f + 0.0f;
-        field_0x580.y = 2.724f;
-        field_0x580.z = fRand1_1() * 5.0f + 0.0f;
+        m_StateVec.x = fRand1_1() * 5.0f + 0.0f;
+        m_StateVec.y = 2.724f;
+        m_StateVec.z = fRand1_1() * 5.0f + 0.0f;
         m_WorkTime[0] = 90.0f;
         m_WorkTime[1] = 30.0f;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         default:
             SetMotionEffect(this, (eEffDataType)0xC2, (eEffId)0x14, 0, (eEspEraseMode)2, 0);
@@ -36351,7 +36351,7 @@ void cEm00::R1_floatToCenter() {
             m_MutekiTime = 3.0f;
             m_WorkTime[1] -= m_MotionSpeed;
         } else {
-            speed = field_0x580 - *m_pPos;
+            speed = m_StateVec - *m_pPos;
             speed *= m_MotionSpeed * 0.05f;
             *m_pPos += speed;
             m_WorkTime[0] -= m_MotionSpeed;
@@ -36366,7 +36366,7 @@ void cEm00::R1_floatToCenter() {
     case 2:
         flag = getMotionFlag();
         SetMotion(this, m_pData[1890] + (u32)m_pData, m_pData[1891] + (u32)m_pData, 3, 0.0f, flag, 0);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         default:
             SetMotionEffect(this, (eEffDataType)0xC2, (eEffId)0x15, 0, (eEspEraseMode)2, 0);
@@ -36694,11 +36694,11 @@ void cEm00::R1_arenaMoveToPlayer() {
         }
         move = move.normalize();
         move *= dist;
-        field_0x580 = move;
+        m_StateVec = move;
         m_Rno2++;
     case 1:
-        move = field_0x580 * 0.1f * m_MotionSpeed;
-        field_0x580 -= move;
+        move = m_StateVec * 0.1f * m_MotionSpeed;
+        m_StateVec -= move;
         *m_pPos += move;
         switch (CoreSave.getGameLevel()) {
         case 1:
@@ -37285,7 +37285,7 @@ void cEm00::R1_callEm20() {
 
 /* 1: he climbs the wall in front of him */
 int cEm00::ckClimbWall() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
@@ -37339,7 +37339,7 @@ int cEm00::ckClimbWall() {
 
 /* 1: he jumps up to a higher place in front of him */
 int cEm00::ckJumpUp() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
@@ -37375,7 +37375,7 @@ int cEm00::ckJumpUp() {
 
 /* 1: a wall is behind him, he hits it */
 int cEm00::ckHitBackWall() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM08:
     case OBJ_ID_EM09:
     case OBJ_ID_EM0B:
@@ -37488,11 +37488,11 @@ void cEm00::R0_damage() {
         if (field_0x708) {
             field_0x708->setActB0();
         }
-        if (field_0x564 == OBJ_ID_EM79) {
+        if (m_EmKind == OBJ_ID_EM79) {
             dropWeapon();
         }
         if (m_Rno1 == 2) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM60:
             case OBJ_ID_EM64:
             case OBJ_ID_EM65:
@@ -37501,7 +37501,7 @@ void cEm00::R0_damage() {
                 break;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM60:
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
@@ -37516,7 +37516,7 @@ void cEm00::R0_damage() {
     }
     (this->*R1_damage_func[m_Rno1])();
     if (moveFadeIn() == 0) {
-        if (field_0x564 == OBJ_ID_EM6A) {
+        if (m_EmKind == OBJ_ID_EM6A) {
             fadeEm6a();
         } else {
             fadeNearCamera(0);
@@ -37534,7 +37534,7 @@ void cEm00::R1_damageLight() {
     f32 blend = 0.0f;
 
     if (m_Rno2 == 0) {
-        if (field_0x564 == OBJ_ID_EM41 && m_Rno3 == 0 && isDizzy() == 0 && irand() % 4 == 0) {
+        if (m_EmKind == OBJ_ID_EM41 && m_Rno3 == 0 && isDizzy() == 0 && irand() % 4 == 0) {
             m_Rno2 = 4;
         }
         if (m_pDamageTake) {
@@ -37551,7 +37551,7 @@ void cEm00::R1_damageLight() {
     switch (m_Rno2) {
     case 0:
         if (m_pHandWeapon) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM27:
             case OBJ_ID_EM28:
             case OBJ_ID_EM29:
@@ -37576,7 +37576,7 @@ void cEm00::R1_damageLight() {
                 dropWeapon();
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         case OBJ_ID_EM01:
         case OBJ_ID_EM04:
@@ -37921,7 +37921,7 @@ void cEm00::R1_damageLight() {
         m_WorkTime[2] = 20.0f;
         m_Rno2++;
     case 1:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
             break;
@@ -37944,7 +37944,7 @@ void cEm00::R1_damageLight() {
                 }
             }
         } else if (moveMotion(this)) {
-            if (((m_Flag2 & 0x10000000) && field_0x564 == OBJ_ID_EM64) || isDizzy()) {
+            if (((m_Flag2 & 0x10000000) && m_EmKind == OBJ_ID_EM64) || isDizzy()) {
                 setDizzy();
             } else {
                 setNextAfterAttack();
@@ -37953,7 +37953,7 @@ void cEm00::R1_damageLight() {
         } else if (isDizzy()) {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_WorkTime[0] <= 0.0f) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 default:
                     setDizzy();
                     break;
@@ -37971,7 +37971,7 @@ void cEm00::R1_damageLight() {
             if (m_WorkI[1]) {
                 m_WorkI[1]--;
             } else if (isDizzy() == 0) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM0E:
                     if (irand() % 4 == 0 && m_TgtDistSq < 9.0f && g_HeatSys.m_HeatMode == 0 && (irand() & 1)) {
                         setRno(this, 0, 40, 0, 0);
@@ -38000,7 +38000,7 @@ void cEm00::R1_damageLight() {
             if (m_WorkTime[1] <= 0.0f) {
                 int isOk = 0;
 
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM23:
                 case OBJ_ID_EM60:
                 case OBJ_ID_EM64:
@@ -38050,7 +38050,7 @@ void cEm00::R1_damageLight() {
     case 2:
         flag = getMotionFlag();
         m_WorkTime[2] = 0.0f;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         case OBJ_ID_EM01:
         case OBJ_ID_EM04:
@@ -38299,7 +38299,7 @@ void cEm00::R1_damageLight() {
             m_Flag |= FLAG_ARMOR;
         }
         if (moveMotion(this)) {
-            if ((m_Flag2 & 0x10000000) && field_0x564 == OBJ_ID_EM64) {
+            if ((m_Flag2 & 0x10000000) && m_EmKind == OBJ_ID_EM64) {
                 setDizzy();
                 return;
             }
@@ -38312,7 +38312,7 @@ void cEm00::R1_damageLight() {
         if (m_Rno3 == 0 && isDizzy()) {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_WorkTime[0] <= 0.0f) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 default:
                     setDizzy();
                     break;
@@ -38345,7 +38345,7 @@ void cEm00::R1_damageLight() {
             if (m_WorkTime[1] <= 0.0f) {
                 int isOk = 0;
 
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM23:
                 case OBJ_ID_EM60:
                 case OBJ_ID_EM64:
@@ -38432,7 +38432,7 @@ void cEm00::R1_damageHeavy() {
     f32 ang;
 
     if (m_Rno2 == 0) {
-        if (field_0x564 == OBJ_ID_EM41 && m_Rno3 == 0 && isDizzy() == 0 && irand() % 4 == 0) {
+        if (m_EmKind == OBJ_ID_EM41 && m_Rno3 == 0 && isDizzy() == 0 && irand() % 4 == 0) {
             m_Rno2 = 4;
         }
         if (m_pDamageTake) {
@@ -38449,7 +38449,7 @@ void cEm00::R1_damageHeavy() {
     switch (m_Rno2) {
     case 0:
         if (m_pHandWeapon) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM27:
             case OBJ_ID_EM28:
             case OBJ_ID_EM29:
@@ -38475,7 +38475,7 @@ void cEm00::R1_damageHeavy() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         case OBJ_ID_EM01:
         case OBJ_ID_EM04:
@@ -38744,7 +38744,7 @@ void cEm00::R1_damageHeavy() {
         m_WorkTime[1] = 2.0f;
         m_Rno2++;
     case 1:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
             break;
@@ -38756,7 +38756,7 @@ void cEm00::R1_damageHeavy() {
             break;
         }
         if (moveMotion(this)) {
-            if ((m_Flag2 & 0x10000000) && field_0x564 == OBJ_ID_EM64) {
+            if ((m_Flag2 & 0x10000000) && m_EmKind == OBJ_ID_EM64) {
                 setDizzy();
                 return;
             }
@@ -38769,7 +38769,7 @@ void cEm00::R1_damageHeavy() {
         if (m_Rno3 == 0 && isDizzy()) {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_WorkTime[0] <= 0.0f) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 default:
                     setDizzy();
                     break;
@@ -38785,7 +38785,7 @@ void cEm00::R1_damageHeavy() {
             m_WorkI[1]--;
         } else {
             if (m_CanGuard && m_NoGuardTime <= 0.0f && m_StateTimer) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM0E:
                     if (m_TgtDistSq < 9.0f && g_HeatSys.m_HeatMode == 0 && (irand() & 1)) {
                         setRno(this, 0, 40, 0, 0);
@@ -38828,7 +38828,7 @@ void cEm00::R1_damageHeavy() {
             if (m_WorkTime[1] <= 0.0f) {
                 int isOk = 0;
 
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM23:
                 case OBJ_ID_EM60:
                 case OBJ_ID_EM64:
@@ -38877,7 +38877,7 @@ void cEm00::R1_damageHeavy() {
         break;
     case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         case OBJ_ID_EM01:
         case OBJ_ID_EM04:
@@ -39085,7 +39085,7 @@ void cEm00::R1_damageHeavy() {
         m_Rno2++;
     case 3:
         if (moveMotion(this)) {
-            if ((m_Flag2 & 0x10000000) && field_0x564 == OBJ_ID_EM64) {
+            if ((m_Flag2 & 0x10000000) && m_EmKind == OBJ_ID_EM64) {
                 setDizzy();
                 return;
             }
@@ -39099,7 +39099,7 @@ void cEm00::R1_damageHeavy() {
             if (isDizzy()) {
                 m_WorkTime[0] -= m_MotionSpeed;
                 if (m_WorkTime[0] <= 0.0f) {
-                    switch (field_0x564) {
+                    switch (m_EmKind) {
                     default:
                         setDizzy();
                         break;
@@ -39132,7 +39132,7 @@ void cEm00::R1_damageHeavy() {
                 if (m_WorkTime[1] <= 0.0f) {
                     int isOk = 0;
 
-                    switch (field_0x564) {
+                    switch (m_EmKind) {
                     case OBJ_ID_EM23:
                     case OBJ_ID_EM60:
                     case OBJ_ID_EM64:
@@ -39230,7 +39230,7 @@ void cEm00::R1_damageSide() {
                 m_Rno3 = 1;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         case OBJ_ID_EM01:
         case OBJ_ID_EM04:
@@ -39440,7 +39440,7 @@ void cEm00::R1_damageSide() {
         }
         m_Rno2++;
     case 1:
-        if (field_0x564 != OBJ_ID_EM64) {
+        if (m_EmKind != OBJ_ID_EM64) {
             if (m_WorkI[0]) {
                 m_WorkI[0]--;
                 SetTgtTurn(m_WorkVec[1], m_MotionSpeed * (PI / 8.0f));
@@ -39490,7 +39490,7 @@ void cEm00::R1_damageBlowBack() {
     switch (m_Rno2) {
     case 0:
         if (m_pHandWeapon) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM27:
             case OBJ_ID_EM28:
             case OBJ_ID_EM29:
@@ -39536,7 +39536,7 @@ void cEm00::R1_damageBlowBack() {
             }
             g_EmManage.SetBigHitEff();
             setHitEffect();
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
                 Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
@@ -39563,7 +39563,7 @@ void cEm00::R1_damageBlowBack() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             switch (irand() % 3) {
             default:
@@ -39833,7 +39833,7 @@ void cEm00::R1_damageBlowBack() {
     case 1:
         m_MotionMode |= MOTION_NO_LOOP;
         if (moveMotion(this)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 m_Rno2 = 2;
                 if (ckR700Area()) {
@@ -39858,7 +39858,7 @@ void cEm00::R1_damageBlowBack() {
                 break;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             m_MotionPosDiff = m_WorkVec[0] * m_MotionSpeed;
             addNullSpeed_Rotation(1.0f);
@@ -39881,7 +39881,7 @@ void cEm00::R1_damageBlowBack() {
         break;
     case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             switch (irand() % 3) {
             default:
@@ -40108,7 +40108,7 @@ void cEm00::R1_damageBlowBack() {
     case 3:
         if (moveMotion(this)) {
             if (m_Hp <= 0) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM20:
                 case OBJ_ID_EM21:
                 case OBJ_ID_EM22:
@@ -40183,7 +40183,7 @@ void cEm00::R1_damageBlowFar() {
     switch (m_Rno2) {
     case 0:
         if (m_pHandWeapon) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM27:
             case OBJ_ID_EM28:
             case OBJ_ID_EM29:
@@ -40244,7 +40244,7 @@ void cEm00::R1_damageBlowFar() {
         switch (m_Rno3) {
         default:
         case 0:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
             default:
@@ -40360,7 +40360,7 @@ void cEm00::R1_damageBlowFar() {
             m_WorkVec[0].z = -m_WorkVec[0].z;
             break;
         case 1:
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
             default:
@@ -40484,7 +40484,7 @@ void cEm00::R1_damageBlowFar() {
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
         g_EmManage.SetBigHitEff();
         setHitEffect();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
             Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
@@ -40541,7 +40541,7 @@ void cEm00::R1_damageBlowFar() {
     case 2:
         flag = getMotionFlag();
         if (m_Rno3 == 0) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 if (Sys.m_RoomNo == 0x801 || Sys.m_RoomNo == 0x806) {
                 motion = m_pData[350] + (u32)m_pData;
@@ -40681,7 +40681,7 @@ void cEm00::R1_damageBlowFar() {
                 break;
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
             default:
@@ -40837,7 +40837,7 @@ void cEm00::R1_damageBlowFar() {
     case 4:
         flag = getMotionFlag();
         if (m_Rno3 == 0) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[353] + (u32)m_pData;
                 seq = m_pData[354] + (u32)m_pData;
@@ -40968,7 +40968,7 @@ void cEm00::R1_damageBlowFar() {
                 break;
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
             default:
@@ -41084,11 +41084,11 @@ void cEm00::R1_damageBlowFar() {
             }
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
-        field_0x56e = 1;
+        m_StateCount = 1;
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM64:
             case OBJ_ID_EM65:
                 if (m_Hp <= 0) {
@@ -41109,7 +41109,7 @@ void cEm00::R1_damageBlowFar() {
                         setRno(this, 2, 1, 0, 0);
                     }
                 } else {
-                    switch (field_0x564) {
+                    switch (m_EmKind) {
                     default:
                         if (ckR700Area()) {
                             break;
@@ -41147,7 +41147,7 @@ void cEm00::R1_damageBlowFar() {
                         setRno(this, 2, 1, 0, 0);
                     }
                 } else {
-                    switch (field_0x564) {
+                    switch (m_EmKind) {
                     case OBJ_ID_EM20:
                     case OBJ_ID_EM21:
                     case OBJ_ID_EM22:
@@ -41161,8 +41161,8 @@ void cEm00::R1_damageBlowFar() {
                     case OBJ_ID_EM7E:
                         break;
                     default:
-                        if (m_IsStrong && field_0x56e && isDizzy() == 0) {
-                            field_0x56e = 0;
+                        if (m_IsStrong && m_StateCount && isDizzy() == 0) {
+                            m_StateCount = 0;
                             if (m_TgtDistSq < 4.0f && ((irand() & 3) || CoreSave.getGameLevel() >= 3)) {
                                 setRno(this, 1, 20, 0, 0);
                                 m_MutekiTime = 5.0f;
@@ -41177,7 +41177,7 @@ void cEm00::R1_damageBlowFar() {
     case 6:
         flag = getMotionFlag();
         if (m_Rno3 == 0) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[355] + (u32)m_pData;
                 seq = m_pData[356] + (u32)m_pData;
@@ -41269,7 +41269,7 @@ void cEm00::R1_damageBlowFar() {
                 break;
             }
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[364] + (u32)m_pData;
                 seq = m_pData[365] + (u32)m_pData;
@@ -41432,7 +41432,7 @@ void cEm00::R1_damageBlowAway() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM7E:
         default:
             switch (irand() % 5) {
@@ -41805,7 +41805,7 @@ void cEm00::R1_damageBlowAway() {
         m_WorkVec[0].y = 0.75f;
         m_WorkI[0] = 40;
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
             Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
@@ -41826,7 +41826,7 @@ void cEm00::R1_damageBlowAway() {
         m_WorkVec[1] = *m_pPos;
         if (m_Hp <= 0 && !(m_Flag2 & FLAG2_NO_LOST)) {
             dropItem();
-            if (field_0x564 != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
+            if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
                 func_00273630();
                 if (checkDeadFlag() == 0 && m_DeadFlagNo != 0xFF) {
                     CoreSave.addKillEmNum();
@@ -41898,7 +41898,7 @@ void cEm00::R1_damageBlowAway() {
         m_WorkTime[0] -= 1.0f;
         if (m_WorkTime[0] <= 0.0f) {
             if (m_Hp <= 0) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM60:
                 case OBJ_ID_EM64:
                 case OBJ_ID_EM65:
@@ -41943,7 +41943,7 @@ void cEm00::R1_damagePulled() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM7E:
         default:
             switch (irand() % 5) {
@@ -42309,7 +42309,7 @@ void cEm00::R1_damagePulled() {
         m_WorkVec[0].y = 0.75f;
         m_WorkI[0] = 40;
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
             Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
@@ -42330,7 +42330,7 @@ void cEm00::R1_damagePulled() {
         m_WorkVec[1] = *m_pPos;
         if (m_Hp <= 0) {
             dropItem();
-            if (field_0x564 != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
+            if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
                 func_00273630();
                 if (checkDeadFlag() == 0 && m_DeadFlagNo != 0xFF) {
                     CoreSave.addKillEmNum();
@@ -42345,7 +42345,7 @@ void cEm00::R1_damagePulled() {
         SetTgtTurn(*Getplayer()->m_pPos, PI / 16.0f);
         m_Flag |= 0x10000;
         f32 z;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             z = 1.0f;
             break;
@@ -42416,7 +42416,7 @@ void cEm00::func_00253DE8() {
     switch (m_Rno2) {
     case 0:
         if (m_pHandWeapon) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM27:
             case OBJ_ID_EM28:
             case OBJ_ID_EM29:
@@ -42452,7 +42452,7 @@ void cEm00::func_00253DE8() {
         }
         flag = getMotionFlag();
         if (no == 0) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[376] + (u32)m_pData;
                 seq = m_pData[377] + (u32)m_pData;
@@ -42550,7 +42550,7 @@ void cEm00::func_00253DE8() {
             SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
             SetMotionEffect(this, eEffDataType_58, (eEffId)0x2F, 0, eEspEraseMode_2, 0);
         } else {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             default:
                 motion = m_pData[378] + (u32)m_pData;
                 seq = m_pData[379] + (u32)m_pData;
@@ -42730,7 +42730,7 @@ void cEm00::R1_damageLaunch() {
     u32 motion;
     u32 seq;
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM60:
     case OBJ_ID_EM64:
     case OBJ_ID_EM65:
@@ -42788,7 +42788,7 @@ void cEm00::R1_damageLaunch() {
             }
         }
         if (m_Rno3 != 5 && m_Rno3 != 6) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
             case OBJ_ID_EM11:
@@ -42841,7 +42841,7 @@ void cEm00::R1_damageLaunch() {
         }
         flag = getMotionFlag();
         m_WorkI[1] = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (irand() & 1) {
                 motion = m_pData[366] + (u32)m_pData;
@@ -42982,7 +42982,7 @@ void cEm00::R1_damageLaunch() {
                 if (m_pPos->y <= (ground.y + 0.01f)) {
                     m_pPos->y = ground.y;
                     m_Rno2 = 2;
-                    switch (field_0x564) {
+                    switch (m_EmKind) {
                     case OBJ_ID_EM0F:
                     case OBJ_ID_EM10:
                     case OBJ_ID_EM11:
@@ -43070,7 +43070,7 @@ void cEm00::R1_damageLaunch() {
         }
         flag = getMotionFlag();
         m_WorkTime[0] = 1.0f;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (irand() & 1) {
                 motion = m_pData[368] + (u32)m_pData;
@@ -43215,7 +43215,7 @@ void cEm00::R1_damageLaunch() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[370] + (u32)m_pData;
             seq = m_pData[371] + (u32)m_pData;
@@ -43315,7 +43315,7 @@ void cEm00::R1_damageLaunch() {
         break;
     case 6:
         if (m_pHandWeapon) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM27:
             case OBJ_ID_EM28:
             case OBJ_ID_EM29:
@@ -43338,7 +43338,7 @@ void cEm00::R1_damageLaunch() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM00:
         case OBJ_ID_EM01:
         case OBJ_ID_EM04:
@@ -43544,7 +43544,7 @@ void cEm00::R1_damageLaunch() {
             m_WorkI[1]--;
         } else {
             if (m_CanGuard && m_NoGuardTime <= 0.0f && m_Rno3) {
-                if (field_0x564 == OBJ_ID_EM0E && (irand() & 1)) {
+                if (m_EmKind == OBJ_ID_EM0E && (irand() & 1)) {
                     setRno(this, 0, 40, 0, 0);
                     break;
                 }
@@ -43593,7 +43593,7 @@ void cEm00::R1_damageJumpOut() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[372] + (u32)m_pData;
             seq = m_pData[373] + (u32)m_pData;
@@ -43739,7 +43739,7 @@ void cEm00::R1_damageJumpOut() {
         break;
     case 2:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[374] + (u32)m_pData;
             seq = m_pData[375] + (u32)m_pData;
@@ -43875,7 +43875,7 @@ void cEm00::R1_damageSlam() {
         break;
     case 0:
         if (m_pHandWeapon) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM27:
             case OBJ_ID_EM28:
             case OBJ_ID_EM29:
@@ -43907,7 +43907,7 @@ void cEm00::R1_damageSlam() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[394] + (u32)m_pData;
             seq = m_pData[395] + (u32)m_pData;
@@ -44047,7 +44047,7 @@ void cEm00::R1_damageSlam() {
         } else {
             m_WorkVec[0].y = 0.013f * 12.0f;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -44085,7 +44085,7 @@ void cEm00::R1_damageSlam() {
             break;
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[396] + (u32)m_pData;
             seq = m_pData[397] + (u32)m_pData;
@@ -44195,7 +44195,7 @@ void cEm00::R1_damageSlam() {
                     if (m_pPos->y <= (ground.y + 0.01f)) {
                         m_pPos->y = ground.y;
                         setRno(this, 1, 8, 2, 0);
-                        switch (field_0x564) {
+                        switch (m_EmKind) {
                         case OBJ_ID_EM0A:
                         case OBJ_ID_EM0B:
                         case OBJ_ID_EM0C:
@@ -44279,7 +44279,7 @@ void cEm00::R1_damageFloat() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM7E:
         default:
             switch (irand() % 5) {
@@ -44749,7 +44749,7 @@ void cEm00::R1_damageHead() {
     case 0:
         dropWeapon();
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (irand() & 1) {
                 motion = m_pData[208] + (u32)m_pData;
@@ -44921,7 +44921,7 @@ void cEm00::R1_damageStandUp() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (m_SeqFlag & 0x200) {
                 if (isDizzy()) {
@@ -45159,10 +45159,10 @@ void cEm00::R1_damageStandUp() {
         addNullSpeed(1.0f);
         break;
     }
-    if (field_0x564 == OBJ_ID_EM56 || field_0x564 == OBJ_ID_EM7E) {
+    if (m_EmKind == OBJ_ID_EM56 || m_EmKind == OBJ_ID_EM7E) {
         moveAttack();
     }
-    if ((m_SeqFlag & 8) && (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51 || field_0x564 == OBJ_ID_EM60)) {
+    if ((m_SeqFlag & 8) && (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51 || m_EmKind == OBJ_ID_EM60)) {
         m_Flag |= FLAG_ARMOR;
     }
     if (m_SeqFlag & SEQ_NEXT) {
@@ -45234,7 +45234,7 @@ void cEm00::R1_damageDizzy() {
     u32 seq;
 
     if (m_Rno2 == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM23:
         case OBJ_ID_EM41:
         case OBJ_ID_EM60:
@@ -45258,7 +45258,7 @@ void cEm00::R1_damageDizzy() {
     }
     switch (m_Rno2) {
     case 0:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[380] + (u32)m_pData;
             seq = m_pData[381] + (u32)m_pData;
@@ -45358,7 +45358,7 @@ void cEm00::R1_damageDizzy() {
         break;
     case 2:
         m_WorkTime[0] = 0.0f;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
         default:
@@ -45420,7 +45420,7 @@ void cEm00::R1_damageDizzy() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
         default:
@@ -45472,7 +45472,7 @@ void cEm00::R1_damageDizzy() {
         }
         break;
     case 6:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
         default:
@@ -45522,7 +45522,7 @@ void cEm00::R1_damageDizzy() {
             m_WorkTime[0] -= m_MotionSpeed;
         }
         if (moveMotion(this)) {
-            if (field_0x564 == OBJ_ID_EM6A) {
+            if (m_EmKind == OBJ_ID_EM6A) {
                 setNextAfterAttack();
                 break;
             }
@@ -45533,7 +45533,7 @@ void cEm00::R1_damageDizzy() {
         break;
     case 8:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[38] + (u32)m_pData;
             seq = m_pData[39] + (u32)m_pData;
@@ -45737,7 +45737,7 @@ void cEm00::func_00258C40() {
     m_Flag |= 0x4000;
     switch (m_Rno2) {
     case 0:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
         case OBJ_ID_EM0C:
@@ -45781,7 +45781,7 @@ void cEm00::R1_damageAnger() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (irand() & 1) {
                 motion = m_pData[382] + (u32)m_pData;
@@ -45961,7 +45961,7 @@ void cEm00::R1_damageAnger() {
             SetTgtTurn(m_WorkVec[1], m_MotionSpeed * (PI / 8.0f));
         }
         if (moveMotion(this)) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM0E:
             case OBJ_ID_EM13:
             case OBJ_ID_EM17:
@@ -45988,7 +45988,7 @@ void cEm00::R1_damageTurn() {
         if (m_Hp <= 0) {
             m_Hp = 1;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[400] + (u32)m_pData;
             seq = m_pData[401] + (u32)m_pData;
@@ -46142,7 +46142,7 @@ void cEm00::R1_damageFlat() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (m_SeqFlag & 0x200) {
                 motion = m_pData[386] + (u32)m_pData;
@@ -46362,7 +46362,7 @@ void cEm00::R1_damageRecover() {
     u32 motion;
     u32 seq;
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM1A:
     case OBJ_ID_EM1B:
     case OBJ_ID_EM1C:
@@ -46402,7 +46402,7 @@ void cEm00::R1_damageRecover() {
             }
         }
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (m_SeqFlag & 0x200) {
                 motion = m_pData[390] + (u32)m_pData;
@@ -46722,7 +46722,7 @@ void cEm00::R1_damageEscaped() {
     u32 seq;
 
     if (m_Rno2 == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
@@ -46747,7 +46747,7 @@ void cEm00::R1_damageEscaped() {
         }
         flag = getMotionFlag();
         dropWeapon();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
             motion = m_pData[2698] + (u32)m_pData;
@@ -46952,7 +46952,7 @@ void cEm00::R1_damageWall() {
     m_Flag2 |= 0x40;
     switch (m_Rno2) {
     case 0:
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
         case OBJ_ID_EM1A:
@@ -47028,7 +47028,7 @@ void cEm00::R1_damageWall() {
             break;
         }
         g_CollSolidManage.SetPriority(this, (cCollisionSolidManageUnit::ePRIORITY)0);
-        field_0x580 = m_PlacePos - *m_pPos;
+        m_StateVec = m_PlacePos - *m_pPos;
         m_Rot.y = m_PlaceAng;
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -47062,7 +47062,7 @@ void cEm00::R1_damageFlyAway() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             motion = m_pData[73] + (u32)m_pData;
             seq = m_pData[74] + (u32)m_pData;
@@ -47146,9 +47146,9 @@ void cEm00::R1_damageFlyAway() {
         setAreaBlow(4);
         m_Flag |= 0x10000;
         m_Flag |= 0x20000;
-        speed = field_0x580 * 0.1f * m_MotionSpeed;
+        speed = m_StateVec * 0.1f * m_MotionSpeed;
         *m_pPos += speed;
-        field_0x580 -= speed;
+        m_StateVec -= speed;
         if (moveMotion(this)) {
             m_Hp = 0;
             setRno(this, 2, 2, 0, 1);
@@ -47195,13 +47195,13 @@ void cEm00::R1_damageEm75() {
             break;
         case 1:
             m_Flag2 |= 0x80;
-            if (field_0x564 == OBJ_ID_EM76) {
+            if (m_EmKind == OBJ_ID_EM76) {
                 m_Flag2 |= 0x200;
             }
             break;
         case 2:
             m_Flag2 |= 0x100;
-            if (field_0x564 == OBJ_ID_EM76) {
+            if (m_EmKind == OBJ_ID_EM76) {
                 m_Flag2 |= 0x200;
             }
             break;
@@ -47233,15 +47233,15 @@ void cEm00::R1_damageEm75() {
             seq = m_pData[2273] + (u32)m_pData;
         }
         SetMotion(this, motion, seq, 0, 0.0f, 0, 0);
-        field_0x580.x = fRand1_1() * 0.2f;
-        field_0x580.y = 0.0f;
-        field_0x580.z = fRand1_1() * 0.2f;
+        m_StateVec.x = fRand1_1() * 0.2f;
+        m_StateVec.y = 0.0f;
+        m_StateVec.z = fRand1_1() * 0.2f;
         m_MutekiTime = 50.0f;
         m_Rno2++;
     case 3:
         if (m_MutekiTime > 0.0f) {
             m_LockOff = 1;
-            *m_pPos += field_0x580 * m_MotionSpeed;
+            *m_pPos += m_StateVec * m_MotionSpeed;
         }
         if (moveMotion(this)) {
             if (m_TgtDistSq < 6.25f) {
@@ -47494,7 +47494,7 @@ void cEm00::R1_catched29() {
         m_Hp = hp;
         m_WorkI[0] = 42;
         m_WorkI[1] = 1;
-        field_0x56e = 30;
+        m_StateCount = 30;
         m_SeTimer = 15;
         m_Rno2++;
         m_AngerTime = 0;
@@ -47504,9 +47504,9 @@ void cEm00::R1_catched29() {
             m_Flag |= 0x10000;
             m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
         }
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if ((m_SeqFlag & SEQ_BLOW2) && m_WorkI[1]) {
             m_WorkI[1] = 0;
@@ -47555,13 +47555,13 @@ void cEm00::R1_catched30() {
         dropWeapon();
         SetMotion(this, m_pData[1053] + (u32)m_pData, m_pData[1054] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkI[0] = 42;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
         m_AngerTime = 0;
     case 1:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (m_WorkI[0]) {
             m_WorkI[0]--;
@@ -47599,7 +47599,7 @@ void cEm00::R1_catched31() {
     case 1:
         m_Flag |= 0x10000;
         m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         if (moveMotion(this)) {
             m_Rno2++;
         }
@@ -47613,7 +47613,7 @@ void cEm00::R1_catched31() {
     case 3:
         m_Flag |= 0x10000;
         m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         if (moveMotion(this)) {
             decHp(8, pPl, 1, 0);
             g_HeatSys.AddHeatGage(0.5f, 0);
@@ -47626,16 +47626,16 @@ void cEm00::R1_catched31() {
         dropWeapon();
         SetMotion(this, m_pData[810] + (u32)m_pData, m_pData[811] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkI[0] = 1;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 5:
         if (!(m_SeqFlag & 8)) {
             m_Flag |= 0x10000;
             m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
         }
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if ((m_SeqFlag & SEQ_BLOW1) && m_WorkI[0]) {
             m_WorkI[0] = 0;
@@ -47666,7 +47666,7 @@ void cEm00::R1_catched32() {
         SetMotion(this, m_pData[3839] + (u32)m_pData, m_pData[3840] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkI[0] = 42;
         m_WorkI[1] = 1;
-        field_0x56e = 30;
+        m_StateCount = 30;
         m_Rno2++;
         m_AngerTime = 0;
     case 1:
@@ -47674,9 +47674,9 @@ void cEm00::R1_catched32() {
             m_Flag |= 0x10000;
             m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
         }
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if ((m_SeqFlag & SEQ_BLOW2) && m_WorkI[1]) {
             m_WorkI[1] = 0;
@@ -47719,7 +47719,7 @@ void cEm00::R1_catched33() {
         m_MutekiTime = 3.0f;
         m_Flag |= 0x10000;
         m_pPos->y = pPl->m_pPos->y;
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         if (moveMotion(this)) {
             m_Rno2++;
         }
@@ -47734,7 +47734,7 @@ void cEm00::R1_catched33() {
         m_MutekiTime = 3.0f;
         m_Flag |= 0x10000;
         m_pPos->y = pPl->m_pPos->y;
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         if (moveMotion(this)) {
             decHp(8, pPl, 1, 0);
             g_HeatSys.AddHeatGage(1.0f, 0);
@@ -47746,15 +47746,15 @@ void cEm00::R1_catched33() {
     case 4:
         SetMotion(this, m_pData[1550] + (u32)m_pData, m_pData[1551] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkI[0] = 1;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 5:
         m_MutekiTime = 3.0f;
         m_Flag |= 0x10000;
         m_pPos->y = pPl->m_pPos->y;
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             if (m_Hp <= 0) {
@@ -47778,13 +47778,13 @@ void cEm00::R1_catched33() {
         break;
     case 6:
         SetMotion(this, m_pData[1548] + (u32)m_pData, m_pData[1549] + (u32)m_pData, 0, 0.0f, 0, 0);
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_MutekiTime = 15.0f;
         m_Rno2++;
     case 7:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             if (m_Hp <= 0) {
@@ -47820,7 +47820,7 @@ void cEm00::R1_catched34() {
     case 1:
         m_Flag |= 0x10000;
         m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         if (moveMotion(this)) {
             m_Rno2++;
         }
@@ -47833,7 +47833,7 @@ void cEm00::R1_catched34() {
     case 3:
         m_Flag |= 0x10000;
         m_pPos->y = pPl->m_pPos->y - (m_Scale.y - 1.0f) * 0.1f;
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -47996,7 +47996,7 @@ void cEm00::R1_catched36() {
         m_SeTimer = 0;
         m_Rno2++;
     case 1:
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         if (moveMotion(this)) {
             m_Rno2++;
         }
@@ -48009,7 +48009,7 @@ void cEm00::R1_catched36() {
         m_WorkI[0] = 1;
         m_Rno2++;
     case 3:
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -48028,12 +48028,12 @@ void cEm00::R1_catched36() {
         dropWeapon();
         SetMotion(this, m_pData[3197] + (u32)m_pData, m_pData[3198] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkI[0] = 1;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 5:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if ((m_SeqFlag & SEQ_BLOW2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
@@ -48056,12 +48056,12 @@ void cEm00::R1_catched36() {
         dropWeapon();
         SetMotion(this, m_pData[3199] + (u32)m_pData, m_pData[3200] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkI[0] = 1;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 7:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if ((m_SeqFlag & SEQ_BLOW2) && m_WorkI[0]) {
             m_WorkI[0] = 0;
@@ -48109,7 +48109,7 @@ void cEm00::R1_catched37() {
         m_Rno2++;
     case 1:
         m_MutekiTime = 3.0f;
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -48122,7 +48122,7 @@ void cEm00::R1_catched37() {
         m_Rno2++;
     case 3:
         m_MutekiTime = 3.0f;
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -48132,13 +48132,13 @@ void cEm00::R1_catched37() {
         if (m_pEm63) {
             m_pEm63->setMove_08(2);
         }
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 5:
         m_MutekiTime = 3.0f;
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         moveMotion(this);
         if (m_Rno2 != pPl->m_Rno2) {
@@ -48157,12 +48157,12 @@ void cEm00::R1_catched37() {
         if (m_pEm63) {
             m_pEm63->setMove_08(3);
         }
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 7:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
             m_MutekiTime = 3.0f;
         }
         if (moveMotion(this)) {
@@ -48191,7 +48191,7 @@ void cEm00::R1_catched38() {
         m_SeTimer = 0;
         m_Rno2++;
     case 1:
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         if (moveMotion(this)) {
             m_Rno2++;
         }
@@ -48208,7 +48208,7 @@ void cEm00::R1_catched38() {
         m_WorkTime[0] = 0.0f;
         m_Rno2++;
     case 3:
-        *m_pPos += pPl->field_0x550;
+        *m_pPos += pPl->m_FramePosDiff;
         if (moveMotion(this)) {
             m_WorkTime[0] += 1.0f;
         }
@@ -48223,12 +48223,12 @@ void cEm00::R1_catched38() {
             m_pEm66->setMotion(0x1B);
         }
         m_WorkI[0] = 1;
-        field_0x56e = 15;
+        m_StateCount = 15;
         m_Rno2++;
     case 5:
-        if (field_0x56e) {
-            field_0x56e--;
-            *m_pPos += pPl->field_0x550;
+        if (m_StateCount) {
+            m_StateCount--;
+            *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
             cParts *pParts = getParts(4);
@@ -48387,7 +48387,7 @@ void cEm00::R1_die() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (irand() & 1) {
                 motion = m_pData[208] + (u32)m_pData;
@@ -48531,7 +48531,7 @@ void cEm00::R1_die() {
             }
         }
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 8), *this, 0, 0, 0, 0);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM07:
         case OBJ_ID_EM40:
         case OBJ_ID_EM49:
@@ -48569,7 +48569,7 @@ void cEm00::R1_dieLying() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (m_SeqFlag & 0x200) {
                 if (irand() & 1) {
@@ -48716,7 +48716,7 @@ void cEm00::R1_dieLying() {
         }
         SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 8), *this, 0, 0, 0, 0);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM07:
         case OBJ_ID_EM40:
         case OBJ_ID_EM49:
@@ -48766,7 +48766,7 @@ void cEm00::R1_dieVanish() {
             m_DeathTime = 0.0f;
             m_Flag2 |= 0x100000;
         }
-        field_0x531 = -1;
+        m_RaderMark = -1;
         m_WorkTime[0] = 0.0f;
         m_WorkTime[1] = 0.0f;
         if (m_Rno3 == 2) {
@@ -48782,7 +48782,7 @@ void cEm00::R1_dieVanish() {
                 m_WorkTime[1] = 18.0f;
             }
         }
-        if ((m_Flag2 & 0x100000) && (field_0x564 == OBJ_ID_EM49 || field_0x564 == OBJ_ID_EM4E)) {
+        if ((m_Flag2 & 0x100000) && (m_EmKind == OBJ_ID_EM49 || m_EmKind == OBJ_ID_EM4E)) {
             Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
             KillEffect(this, 11, eEspEraseMode_2);
             SetEffect(eEffDataType_58, (eEffId)0xB2, this, 0, -1, (cObj *)-1);
@@ -48797,7 +48797,7 @@ void cEm00::R1_dieVanish() {
         if (m_Rno3 == 0) {
             if (!(m_Flag2 & 0x100000)) {
                 dropItem();
-                if (field_0x564 != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
+                if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
                     if (!checkDeadFlag() && m_DeadFlagNo != DEAD_FLAG_NONE) {
                         CoreSave.addKillEmNum();
                         setDeadFlag();
@@ -48816,7 +48816,7 @@ void cEm00::R1_dieVanish() {
             }
         }
         if (m_DeadFlagNo == DEAD_FLAG_NONE) {
-            if (field_0x564 != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
+            if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
                 CoreSave.addKillEmNum();
             }
         }
@@ -48834,7 +48834,7 @@ void cEm00::R1_dieVanish() {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_WorkTime[0] <= 0.0f) {
                 if (m_Flag2 & 0x100000) {
-                    switch (field_0x564) {
+                    switch (m_EmKind) {
                     default:
                         SetEffect(eEffDataType_58, (eEffId)61, this, 0, -1, (cObj *)-1);
                         if (g_EmManage.startInterval()) {
@@ -48899,7 +48899,7 @@ void cEm00::R1_dieVanish() {
             if (m_Rno3 == 0 && (m_Flag2 & 0x100000)) {
                 dropItem();
             }
-            if (field_0x564 != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
+            if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
                 func_00273630();
                 if (!checkDeadFlag() && m_DeadFlagNo != DEAD_FLAG_NONE) {
                     CoreSave.addKillEmNum();
@@ -48917,14 +48917,14 @@ void cEm00::R1_dieVanish() {
         m_Hp = 0;
         m_WorkTime[2] = 0.0f;
         dropItem();
-        if (field_0x564 != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
+        if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & 0x100000)) {
             func_00273630();
             if (!checkDeadFlag() && m_DeadFlagNo != DEAD_FLAG_NONE) {
                 CoreSave.addKillEmNum();
                 setDeadFlag();
             }
         }
-        field_0x531 = -1;
+        m_RaderMark = -1;
         m_Rno2++;
         break;
     case 6:
@@ -48944,7 +48944,7 @@ void cEm00::R1_dieDevilEvent() {
     cDamageTake *pTake = getDamageTake();
     m_MutekiTime = 3.0f;
     if (m_Rno2 == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
         case OBJ_ID_EM1D:
@@ -49047,16 +49047,16 @@ int cEm00::createDevil(u32 setFlag, int isForced) {
             return 0;
         }
         if (isForced == 0) {
-            if (field_0x564 == OBJ_ID_EM20) {
+            if (m_EmKind == OBJ_ID_EM20) {
                 return 0;
             }
-            if (field_0x564 == OBJ_ID_EM21) {
+            if (m_EmKind == OBJ_ID_EM21) {
                 return 0;
             }
-            if (field_0x564 == OBJ_ID_EM22) {
+            if (m_EmKind == OBJ_ID_EM22) {
                 return 0;
             }
-            if (field_0x564 == OBJ_ID_EM23) {
+            if (m_EmKind == OBJ_ID_EM23) {
                 return 0;
             }
             if (!(m_Flag & FLAG_DEVIL)) {
@@ -49330,7 +49330,7 @@ void cEm00::createEm1F(int no) {
     data.m_Pos = pos;
     data.m_AngY = ang;
     data.m_Flag = 0x40C0000;
-    data.m_Kind = field_0x564;
+    data.m_Kind = m_EmKind;
     data.m_KindFlag = 0;
     data.m_No = 0xFF;
     switch (no) {
@@ -49426,7 +49426,7 @@ void cEm00::moveAttack() {
         if (isKind(OBJ_ID_EM3B)) {
             damage = 0;
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
             if (m_Flag2 & 0x10) {
@@ -49503,7 +49503,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49516,7 +49516,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(14, &pos);
             pos.y = 1.0f / m_Scale.y;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49529,7 +49529,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(8, &pos);
             pos.y = 1.0f / m_Scale.y;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49542,7 +49542,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(24, &pos);
             pos.y = 1.0f / m_Scale.y;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49555,7 +49555,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(20, &pos);
             pos.y = 1.0f / m_Scale.y;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49565,7 +49565,7 @@ void cEm00::moveAttack() {
             field_0x688->SetDamageCollSize(size);
             break;
         case 1:
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -49579,7 +49579,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y * 0.6f;
             pos.z = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -49593,7 +49593,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y * 0.7f;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49607,7 +49607,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49620,7 +49620,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(20, &pos);
             pos.y = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49632,7 +49632,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(24, &pos);
             pos.y = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49646,7 +49646,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             rot = m_Rot;
@@ -49675,7 +49675,7 @@ void cEm00::moveAttack() {
                 pos.y = pParts->m_pPos->y - m_pPos->y - 1.0f;
             }
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             rot = m_Rot;
@@ -49696,7 +49696,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 2.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49710,7 +49710,7 @@ void cEm00::moveAttack() {
             pos.y = 0.3f;
             pos.z = 0.75f;
             field_0x678->SetDamageCollOffset(pos);
-            field_0x678->setNo46(type);
+            field_0x678->setDamageNo(type);
             field_0x678->SetDamageCollRadius(field_0x67c, 0.7f);
             field_0x678->m_Damage = 0;
             field_0x678->SetDamageCollActive(true);
@@ -49721,7 +49721,7 @@ void cEm00::moveAttack() {
             pos.y = 0.3f;
             pos.z = 0.75f;
             field_0x678->SetDamageCollOffset(pos);
-            field_0x678->setNo46(type);
+            field_0x678->setDamageNo(type);
             field_0x678->SetDamageCollRadius(field_0x67c, 1.0f);
             field_0x678->m_Damage = 0;
             field_0x678->SetDamageCollActive(true);
@@ -49732,7 +49732,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 1.5f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49746,7 +49746,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 0.9f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49760,7 +49760,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 1.3f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49774,7 +49774,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 4.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49788,7 +49788,7 @@ void cEm00::moveAttack() {
             pos.y = 0.3f;
             pos.z = 0.75f;
             field_0x670->SetDamageCollOffset(pos);
-            field_0x670->setNo46(type);
+            field_0x670->setDamageNo(type);
             field_0x670->SetDamageCollRadius(field_0x674, 0.5f);
             field_0x670->m_Damage = damage;
             field_0x670->SetDamageCollActive(true);
@@ -49799,7 +49799,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y * 0.5f;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49813,7 +49813,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49827,7 +49827,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y * 0.0f;
             pos.z = 1.5f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49841,7 +49841,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y * 0.5f;
             pos.z = 2.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49855,7 +49855,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 1.5f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49869,7 +49869,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y * 0.5f;
             pos.z = 1.5f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49883,7 +49883,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 2.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49897,7 +49897,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49911,7 +49911,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 1.5f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -49921,28 +49921,28 @@ void cEm00::moveAttack() {
             field_0x688->SetDamageCollSize(size);
             break;
         case 27:
-            field_0x680->setNo46(type);
+            field_0x680->setDamageNo(type);
             field_0x680->SetDamageCollRadius(field_0x684, 2.0f);
             field_0x680->m_Damage = damage;
             field_0x680->SetDamageCollActive(true);
             field_0x680->SetDmgGiveHitVec(ZeroVec);
             break;
         case 28:
-            field_0x680->setNo46(type);
+            field_0x680->setDamageNo(type);
             field_0x680->SetDamageCollRadius(field_0x684, 1.5f);
             field_0x680->m_Damage = damage;
             field_0x680->SetDamageCollActive(true);
             field_0x680->SetDmgGiveHitVec(ZeroVec);
             break;
         case 29:
-            field_0x680->setNo46(type);
+            field_0x680->setDamageNo(type);
             field_0x680->SetDamageCollRadius(field_0x684, 3.0f);
             field_0x680->m_Damage = damage;
             field_0x680->SetDamageCollActive(true);
             field_0x680->SetDmgGiveHitVec(ZeroVec);
             break;
         case 34:
-            field_0x680->setNo46(type);
+            field_0x680->setDamageNo(type);
             field_0x680->SetDamageCollRadius(field_0x684, 1.5f);
             field_0x680->m_Damage = damage;
             field_0x680->SetDamageCollActive(true);
@@ -49953,7 +49953,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -49967,7 +49967,7 @@ void cEm00::moveAttack() {
             pos.y = 0.5f;
             pos.z = -1.0f;
             field_0x670->SetDamageCollOffset(pos);
-            field_0x670->setNo46(type);
+            field_0x670->setDamageNo(type);
             field_0x670->SetDamageCollRadius(field_0x674, 0.7f);
             field_0x670->m_Damage = damage;
             field_0x670->SetDamageCollActive(true);
@@ -49978,7 +49978,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y * 0.8f;
             pos.z = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -49992,7 +49992,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 1.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -50006,7 +50006,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 1.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -50020,7 +50020,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 1.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -50034,7 +50034,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -50048,7 +50048,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVec(ZeroVec);
@@ -50062,7 +50062,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 1.5f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50076,7 +50076,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 2.5f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50090,7 +50090,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 2.5f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50104,7 +50104,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50118,7 +50118,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 1.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50132,7 +50132,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50146,7 +50146,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50167,7 +50167,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 0.75f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(rot);
@@ -50180,7 +50180,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(5, &pos);
             pos.y = 1.0f / m_Scale.y;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50193,7 +50193,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(5, &pos);
             pos.y = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50207,7 +50207,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 1.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50221,7 +50221,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 0.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50236,7 +50236,7 @@ void cEm00::moveAttack() {
             pos.y = 0.0f;
             pos.z = 2.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50250,7 +50250,7 @@ void cEm00::moveAttack() {
             pos.y = 1.0f / m_Scale.y;
             pos.z = 2.0f;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50260,7 +50260,7 @@ void cEm00::moveAttack() {
             field_0x688->SetDamageCollSize(size);
             break;
         case 58:
-            field_0x680->setNo46(type);
+            field_0x680->setDamageNo(type);
             field_0x680->SetDamageCollRadius(field_0x684, 3.5f);
             field_0x680->m_Damage = damage;
             field_0x680->SetDamageCollActive(true);
@@ -50270,7 +50270,7 @@ void cEm00::moveAttack() {
             getPartsLocalPos(16, &pos);
             pos *= 1.0f / m_Scale.y;
             field_0x688->SetDamageCollOffset(pos);
-            field_0x688->setNo46(type);
+            field_0x688->setDamageNo(type);
             field_0x688->m_Damage = damage;
             field_0x688->SetDamageCollActive(true);
             field_0x688->SetDmgGiveHitVecDir(m_Rot);
@@ -50293,7 +50293,7 @@ void cEm00::setAreaBlow(u32 type) {
     switch (type) {
     case 0:
     default:
-        field_0x690->setNo46(0x2E);
+        field_0x690->setDamageNo(0x2E);
         field_0x690->m_Damage = 10;
         field_0x690->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
@@ -50302,7 +50302,7 @@ void cEm00::setAreaBlow(u32 type) {
         size.z = 2.0f;
         break;
     case 1:
-        field_0x690->setNo46(0x2F);
+        field_0x690->setDamageNo(0x2F);
         field_0x690->m_Damage = 20;
         field_0x690->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
@@ -50311,7 +50311,7 @@ void cEm00::setAreaBlow(u32 type) {
         size.z = 2.0f;
         break;
     case 2:
-        field_0x690->setNo46(0x2E);
+        field_0x690->setDamageNo(0x2E);
         field_0x690->m_Damage = 1;
         field_0x690->SetDamageCollActive(true);
         pos.set(0.0f, -2.0f, 0.0f);
@@ -50320,7 +50320,7 @@ void cEm00::setAreaBlow(u32 type) {
         size.z = 0.3f;
         break;
     case 3:
-        field_0x690->setNo46(0x2F);
+        field_0x690->setDamageNo(0x2F);
         field_0x690->m_Damage = 20;
         field_0x690->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
@@ -50329,7 +50329,7 @@ void cEm00::setAreaBlow(u32 type) {
         size.z = 2.5f;
         break;
     case 4:
-        field_0x690->setNo46(0x2E);
+        field_0x690->setDamageNo(0x2E);
         field_0x690->m_Damage = 1;
         field_0x690->SetDamageCollActive(true);
         pos.set(0.0f, -0.5f, 0.0f);
@@ -50348,7 +50348,7 @@ void cEm00::setAreaBlow(u32 type) {
 
 /* GUESS: the name */
 static inline void setCounterBlowRadius(cEm00 *em, f32 radius) {
-    em->field_0x680->setNo46(0x49);
+    em->field_0x680->setDamageNo(0x49);
     em->field_0x680->SetDamageCollRadius(em->field_0x684, radius);
     em->field_0x680->m_Damage = 0;
     em->field_0x680->SetDamageCollActive(true);
@@ -50357,7 +50357,7 @@ static inline void setCounterBlowRadius(cEm00 *em, f32 radius) {
 }
 
 void cEm00::setCounterBlow() {
-    if (field_0x564 != OBJ_ID_EM60) {
+    if (m_EmKind != OBJ_ID_EM60) {
         setCounterBlowRadius(this, 2.0f);
     } else {
         setCounterBlowRadius(this, 3.0f);
@@ -50396,7 +50396,7 @@ int cEm00::setNextAttack() {
     f32 angRange;
     f32 range;
 
-    if (field_0x564 == OBJ_ID_EM79) {
+    if (m_EmKind == OBJ_ID_EM79) {
         dropWeapon();
     }
     if (m_GotoTime > 0.0f) {
@@ -50440,7 +50440,7 @@ int cEm00::setNextAttack() {
         return 0;
     }
     if (g_EmManage.CkPlSorry()) {
-        if (field_0x564 == OBJ_ID_EM6A) {
+        if (m_EmKind == OBJ_ID_EM6A) {
             return 0;
         }
         if (m_TgtDistSq < 2.25f) {
@@ -50450,7 +50450,7 @@ int cEm00::setNextAttack() {
         setRno(this, 0, 108, 0, 0);
         return 1;
     }
-    if (field_0x564 != OBJ_ID_EM6A && pPl->m_pWeapon && m_TgtDistSq < 16.0f && !(m_Flag2 & 0x40000000) && pPl->m_pWeapon->m_Id == OBJ_ID_OM80) {
+    if (m_EmKind != OBJ_ID_EM6A && pPl->m_pWeapon && m_TgtDistSq < 16.0f && !(m_Flag2 & 0x40000000) && pPl->m_pWeapon->m_Id == OBJ_ID_OM80) {
         m_Flag2 |= 0x40000000;
         setRno(this, 0, 108, 0, 1);
         return 1;
@@ -50462,15 +50462,15 @@ int cEm00::setNextAttack() {
         setDizzy();
         return 1;
     }
-    if ((field_0x564 == OBJ_ID_EM08 || field_0x564 == OBJ_ID_EM2F) && field_0x700 && field_0x700->isBoomerang() && capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.8f * 0.8f) {
+    if ((m_EmKind == OBJ_ID_EM08 || m_EmKind == OBJ_ID_EM2F) && field_0x700 && field_0x700->isBoomerang() && capVu0MagnitudeSqXZ(*field_0x700->m_pPos, *m_pPos) < 0.8f * 0.8f) {
         setRno(this, 0, 14, 4, 0);
         return 1;
     }
-    if (field_0x564 == OBJ_ID_EM78 && searchItem3D1()) {
+    if (m_EmKind == OBJ_ID_EM78 && searchItem3D1()) {
         setRno(this, 0, 29, 0, 0);
         return 1;
     }
-    if (field_0x564 == OBJ_ID_EM11) {
+    if (m_EmKind == OBJ_ID_EM11) {
         if (m_FloatWait <= 0.0f) {
             m_MutekiTime = 3.0f;
             setRno(this, 0, 126, 0, 0);
@@ -50480,7 +50480,7 @@ int cEm00::setNextAttack() {
             return 1;
         }
     }
-    if ((field_0x564 == OBJ_ID_EM56 || field_0x564 == OBJ_ID_EM7E) && m_Stage != 4) {
+    if ((m_EmKind == OBJ_ID_EM56 || m_EmKind == OBJ_ID_EM7E) && m_Stage != 4) {
         if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
             if (m_SunglassOffTime <= 0.0f) {
                 m_Flag |= FLAG_ARMOR;
@@ -50508,7 +50508,7 @@ int cEm00::setNextAttack() {
                 setRno(this, 0, 142, 0, 0);
                 return 1;
             }
-        } else if (m_SunglassWait <= 0.0f && (m_Hp <= m_HpMax / 2 || field_0x564 == OBJ_ID_EM7E) && !(g_HeatSys.m_HeatMode && m_TgtDistSq < 16.0f)) {
+        } else if (m_SunglassWait <= 0.0f && (m_Hp <= m_HpMax / 2 || m_EmKind == OBJ_ID_EM7E) && !(g_HeatSys.m_HeatMode && m_TgtDistSq < 16.0f)) {
             m_Flag2 |= FLAG2_SUNGLASS_OFF;
             m_Flag |= FLAG_ARMOR;
             m_SunglassWait = 0.0f;
@@ -50535,7 +50535,7 @@ int cEm00::setNextAttack() {
             return 1;
         }
     }
-    if (field_0x564 == OBJ_ID_EM65 && m_Hp <= m_HpMax / 2 && m_pEm66 == 0 && !(m_Flag2 & 0x20000000) && m_SeparateWait <= 0.0f) {
+    if (m_EmKind == OBJ_ID_EM65 && m_Hp <= m_HpMax / 2 && m_pEm66 == 0 && !(m_Flag2 & 0x20000000) && m_SeparateWait <= 0.0f) {
         setRno(this, 0, 155, 0, 0);
         return 1;
     }
@@ -50549,7 +50549,7 @@ int cEm00::setNextAttack() {
         setRno(this, 0, 108, 0, 0);
         return 1;
     }
-    if (field_0x564 == OBJ_ID_EM3B && m_SpecialWait > 0.0f) {
+    if (m_EmKind == OBJ_ID_EM3B && m_SpecialWait > 0.0f) {
         return 0;
     }
     if (m_IsAttackHit) {
@@ -50576,7 +50576,7 @@ int cEm00::setNextAttack() {
     }
     angAbs = Turn_dest(*m_pPos, m_Rot.y, m_TgtPos, PI);
     angAbs = absF(angAbs);
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM09:
     case OBJ_ID_EM0A:
     case OBJ_ID_EM0B:
@@ -50646,7 +50646,7 @@ int cEm00::setNextAttack() {
     if (func_00268068(0)) {
         return 1;
     }
-    if (field_0x564 != OBJ_ID_EM6A) {
+    if (m_EmKind != OBJ_ID_EM6A) {
         switch (CoreSave.getGameLevel()) {
         case 1:
         default:
@@ -50671,7 +50671,7 @@ int cEm00::setNextAttack() {
     }
     plAngAbs = Turn_dest(*Getplayer()->m_pPos, Getplayer()->m_Rot.y, *m_pPos, PI);
     plAngAbs = absF(plAngAbs);
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default: {
         switch (CoreSave.getGameLevel()) {
         case 1:
@@ -50734,7 +50734,7 @@ int cEm00::setNextAttack() {
         break;
     }
     if (m_pHandWeapon) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM27:
         case OBJ_ID_EM28:
         case OBJ_ID_EM29:
@@ -50769,7 +50769,7 @@ int cEm00::setNextAttack() {
         }
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM02:
     case OBJ_ID_EM03:
     case OBJ_ID_EM16:
@@ -50797,7 +50797,7 @@ int cEm00::setNextAttack() {
         }
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
     case OBJ_ID_EM01:
     case OBJ_ID_EM04:
@@ -50810,7 +50810,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM3B:
     case OBJ_ID_EM40:
     case OBJ_ID_EM4A:
-        if (field_0x564 == OBJ_ID_EM15 && m_SpecialWait <= 0.0f) {
+        if (m_EmKind == OBJ_ID_EM15 && m_SpecialWait <= 0.0f) {
             m_SpecialWait = 900.0f;
             switch (CoreSave.getGameLevel()) {
             case 1:
@@ -50831,7 +50831,7 @@ int cEm00::setNextAttack() {
                 break;
             }
         }
-        if ((field_0x564 == OBJ_ID_EM14 || field_0x564 == OBJ_ID_EM15) && CoreSave.getGameLevel() >= 2 && g_EmManage.CkWaitTime()) {
+        if ((m_EmKind == OBJ_ID_EM14 || m_EmKind == OBJ_ID_EM15) && CoreSave.getGameLevel() >= 2 && g_EmManage.CkWaitTime()) {
             if (m_TgtDistSq < 9.0f) {
                 setRno(this, 0, 10, 0, 1);
                 return 1;
@@ -50842,11 +50842,11 @@ int cEm00::setNextAttack() {
             }
             return 0;
         }
-        if (field_0x564 == OBJ_ID_EM14 && m_SpecialWait <= 0.0f && g_EmManage.startPair()) {
+        if (m_EmKind == OBJ_ID_EM14 && m_SpecialWait <= 0.0f && g_EmManage.startPair()) {
             m_SpecialWait = 900.0f;
             return 1;
         }
-        if (pPl->isDizzy() && field_0x564 == OBJ_ID_EM15 && m_TgtDistSq > 6.25f && isSameHeight()) {
+        if (pPl->isDizzy() && m_EmKind == OBJ_ID_EM15 && m_TgtDistSq > 6.25f && isSameHeight()) {
             setRno(this, 0, 75, 0, 0);
             setAttackWait(100, 30);
             return 1;
@@ -50865,7 +50865,7 @@ int cEm00::setNextAttack() {
                 f32 ang = capVu0Atan2(dir.x, z);
                 m_pPartner = (cGameObj *)g_EmManage.func_00291010(*m_pPos, ang, 1.5f, PI / 6.0f, this, 0, 0);
                 if (m_pPartner && m_pPartner->m_Rno0 == 0 && m_pPartner->m_Id == m_Id) {
-                    switch (m_pPartner->field_0x564) {
+                    switch (m_pPartner->m_EmKind) {
                     case OBJ_ID_EM1F:
                     case OBJ_ID_EM05:
                     case OBJ_ID_EM06:
@@ -50912,7 +50912,7 @@ int cEm00::setNextAttack() {
                 break;
             }
             if (m_BackAngAbs < angRange) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM2B:
                 case OBJ_ID_EM3A:
                     if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
@@ -50955,7 +50955,7 @@ int cEm00::setNextAttack() {
                     setAttackWait(100, 30);
                     return 1;
                 }
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM04:
                 case OBJ_ID_EM27:
                 case OBJ_ID_EM28:
@@ -50970,12 +50970,12 @@ int cEm00::setNextAttack() {
                         return 1;
                     }
                 default:
-                    if (field_0x564 == OBJ_ID_EM14 && !(irand() & 3)) {
+                    if (m_EmKind == OBJ_ID_EM14 && !(irand() & 3)) {
                         setRno(this, 0, 22, 0, 0);
                         setAttackWait(100, 30);
                         return 1;
                     }
-                    if (field_0x564 == OBJ_ID_EM15 && !(irand() & 3) && isSameHeight()) {
+                    if (m_EmKind == OBJ_ID_EM15 && !(irand() & 3) && isSameHeight()) {
                         setRno(this, 0, 75, 0, 0);
                         setAttackWait(100, 30);
                         return 1;
@@ -51040,7 +51040,7 @@ int cEm00::setNextAttack() {
                 setAttackWait(100, 30);
                 return 1;
             }
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
                 if (!(irand() & 3) && isSameHeight()) {
@@ -51099,7 +51099,7 @@ int cEm00::setNextAttack() {
                     setAttackWait(100, 30);
                     return 1;
                 }
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM13:
                 case OBJ_ID_EM17:
                 case OBJ_ID_EM29:
@@ -51140,7 +51140,7 @@ int cEm00::setNextAttack() {
                 break;
             }
             if (m_BackAngAbs < angRange) {
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM29:
                 case OBJ_ID_EM2A:
                 case OBJ_ID_EM4B:
@@ -51169,7 +51169,7 @@ int cEm00::setNextAttack() {
                 f32 ang = capVu0Atan2(dir.x, z);
                 m_pPartner = (cGameObj *)g_EmManage.func_00291010(*m_pPos, ang, 1.5f, PI / 6.0f, this, 0, 0);
                 if (m_pPartner && m_pPartner->m_Rno0 == 0 && m_pPartner->m_Id == m_Id) {
-                    switch (m_pPartner->field_0x564) {
+                    switch (m_pPartner->m_EmKind) {
                     case OBJ_ID_EM1F:
                     case OBJ_ID_EM05:
                     case OBJ_ID_EM06:
@@ -51213,7 +51213,7 @@ int cEm00::setNextAttack() {
                 setAttackWait(100, 30);
                 return 1;
             }
-            if (field_0x564 == OBJ_ID_EM13 && (irand() & 1)) {
+            if (m_EmKind == OBJ_ID_EM13 && (irand() & 1)) {
                 setRno(this, 0, 22, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -51270,7 +51270,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM51:
         if (m_TgtDistSq < 9.0f) {
             if (irand() % 3 == 0 && field_0x16e0 == 0 && (irand() & 1)) {
-                if (field_0x564 == OBJ_ID_EM51 && (irand() & 3)) {
+                if (m_EmKind == OBJ_ID_EM51 && (irand() & 3)) {
                     setRno(this, 0, 34, 0, 0);
                     return 1;
                 }
@@ -51634,7 +51634,7 @@ int cEm00::setNextAttack() {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM2C:
             case OBJ_ID_EM2D:
             case OBJ_ID_EM2E:
@@ -51674,7 +51674,7 @@ int cEm00::setNextAttack() {
             setAttackWait(100, 30);
             return 1;
         }
-        if (field_0x564 == OBJ_ID_EM25) {
+        if (m_EmKind == OBJ_ID_EM25) {
             switch (CoreSave.getGameLevel()) {
             case 1:
             default:
@@ -51778,7 +51778,7 @@ int cEm00::setNextAttack() {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
-            if (field_0x564 == OBJ_ID_EM08 && m_SpecialWait <= 0.0f && !(irand() & 3)) {
+            if (m_EmKind == OBJ_ID_EM08 && m_SpecialWait <= 0.0f && !(irand() & 3)) {
                 setRno(this, 0, 45, 0, 0);
                 m_SpecialWait = 300.0f;
                 return 1;
@@ -52150,7 +52150,7 @@ int cEm00::setNextAttack() {
     if (field_0x16e0 != 0) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM14:
     case OBJ_ID_EM15:
         if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f && CoreSave.getGameLevel() >= 2) {
@@ -52191,7 +52191,7 @@ int cEm00::setNextAttack() {
                         return 1;
                     }
                     if (m_TgtDistSq > 49.0f || (irand() & 1)) {
-                        if (field_0x564 == OBJ_ID_EM51 && (irand() & 3)) {
+                        if (m_EmKind == OBJ_ID_EM51 && (irand() & 3)) {
                             setRno(this, 0, 35, 0, 1);
                         } else {
                             setRno(this, 0, 35, 0, 0);
@@ -52219,8 +52219,8 @@ int cEm00::setNextAttack() {
                     if (irand() & 3) {
                         setRno(this, 0, 26, 0, 0);
                     } else {
-                        if ((field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) && (irand() & 1)) {
-                            if (field_0x564 == OBJ_ID_EM51 && (irand() & 3)) {
+                        if ((m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) && (irand() & 1)) {
+                            if (m_EmKind == OBJ_ID_EM51 && (irand() & 3)) {
                                 setRno(this, 0, 35, 0, 1);
                             } else {
                                 setRno(this, 0, 35, 0, 0);
@@ -52231,8 +52231,8 @@ int cEm00::setNextAttack() {
                     }
                     break;
                 case 5:
-                    if ((field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) && (irand() & 1)) {
-                        if (field_0x564 == OBJ_ID_EM51 && (irand() & 3)) {
+                    if ((m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) && (irand() & 1)) {
+                        if (m_EmKind == OBJ_ID_EM51 && (irand() & 3)) {
                             setRno(this, 0, 35, 0, 1);
                         } else {
                             setRno(this, 0, 35, 0, 0);
@@ -52603,7 +52603,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM4C:
     case OBJ_ID_EM4D:
     case OBJ_ID_EM5A:
-        if ((field_0x564 == OBJ_ID_EM2C || field_0x564 == OBJ_ID_EM5A) && m_TgtDistSq > 6.25f && m_TgtDistSq < 12.25f && CoreSave.getGameLevel() >= 2) {
+        if ((m_EmKind == OBJ_ID_EM2C || m_EmKind == OBJ_ID_EM5A) && m_TgtDistSq > 6.25f && m_TgtDistSq < 12.25f && CoreSave.getGameLevel() >= 2) {
             setRno(this, 0, 23, 0, 0);
             return 1;
         }
@@ -52614,7 +52614,7 @@ int cEm00::setNextAttack() {
                 field_0x16e0 = 30;
                 return 1;
             }
-        } else if (m_Stage >= 4 && m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && field_0x564 != OBJ_ID_EM1B && field_0x564 != OBJ_ID_EM2D) {
+        } else if (m_Stage >= 4 && m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && m_EmKind != OBJ_ID_EM1B && m_EmKind != OBJ_ID_EM2D) {
             if (!(irand() & 3)) {
                 if (isSameHeight()) {
                     setRno(this, 0, 75, 0, 0);
@@ -52747,7 +52747,7 @@ int cEm00::setNextAttack() {
         break;
     case OBJ_ID_EM1F:
         if (!(m_Flag2 & 0x100000)) {
-            if (m_TgtDistSq > 9.0f && m_SpecialWait <= 0.0f && (u32)g_EmManage.getKindEmNum(m_Id, field_0x564) < 2) {
+            if (m_TgtDistSq > 9.0f && m_SpecialWait <= 0.0f && (u32)g_EmManage.getKindEmNum(m_Id, m_EmKind) < 2) {
                 setRno(this, 0, 139, 0, 0);
                 return 1;
             }
@@ -52781,7 +52781,7 @@ int cEm00::setNextAttack() {
 /* ---- effects of the body, the parts of the model, weapons in the hand ---- */
 
 int cEm00::func_00268068(int a) {
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         return 0;
     }
     if (a == 0 && m_PlayerAngAbs < 1.3089969f) {
@@ -52794,7 +52794,7 @@ int cEm00::func_00268068(int a) {
         return 0;
     }
     if (CoreSave.getGameLevel() < 5) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (m_PlayerAngAbs > 1.3089969f && (irand() & 1)) {
                 m_Flag2 |= 1;
@@ -52838,7 +52838,7 @@ int cEm00::func_00268068(int a) {
             if ((irand() & 3) == 1) {
                 isOk = 1;
             }
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM52:
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
@@ -52854,7 +52854,7 @@ int cEm00::func_00268068(int a) {
         }
         break;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         if (m_TgtDistSq > 4.0f) {
             return 0;
@@ -52869,7 +52869,7 @@ int cEm00::func_00268068(int a) {
     if (m_Flag2 & 0x10380) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM09:
     case OBJ_ID_EM0A:
     case OBJ_ID_EM0B:
@@ -52903,7 +52903,7 @@ int cEm00::func_00268068(int a) {
 }
 
 int cEm00::ckR700FloorAction() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0F:
     case OBJ_ID_EM10:
     case OBJ_ID_EM26:
@@ -52944,7 +52944,7 @@ void cEm00::moveDizzyEffect() {
     if (m_DizzyTime > 0.0f) {
         if (!(m_Flag & FLAG_DIZZY_EFFECT)) {
             m_Flag |= FLAG_DIZZY_EFFECT;
-            if (field_0x564 != OBJ_ID_EM23) {
+            if (m_EmKind != OBJ_ID_EM23) {
                 SetEffectParts(eEffDataType_0, eEffId_4, this, 4, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
             } else {
                 SetEffectParts(eEffDataType_0, eEffId_4, this, 6, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
@@ -52963,7 +52963,7 @@ void cEm00::moveDarkEffect() {
 
     param.m_SizeRate = m_Scale.y;
     bool always = false;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM14:
     case OBJ_ID_EM15:
         always = true;
@@ -52972,7 +52972,7 @@ void cEm00::moveDarkEffect() {
     if (g_EmManage.DarkWorldCk() || always) {
         if (!(m_Flag & FLAG_DARK_EFFECT)) {
             m_Flag |= FLAG_DARK_EFFECT;
-            switch (field_0x564) {
+            switch (m_EmKind) {
             case OBJ_ID_EM00:
             default:
                 SetEffect(eEffDataType_58, eEffId_0B, this, &param, 4, (cObj *)-1);
@@ -53099,7 +53099,7 @@ void cEm00::moveAngerEffect() {
             m_AngerColorRate = 1.0f;
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
@@ -53119,7 +53119,7 @@ void cEm00::moveAngerEffect() {
             }
         }
     }
-    if (field_0x564 == OBJ_ID_EM50 || field_0x564 == OBJ_ID_EM51) {
+    if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
         for (i = 0; i < 3; i++) {
             pMesh = field_0x1774[i];
             if (pMesh) {
@@ -53133,7 +53133,7 @@ void cEm00::moveAngerEffect() {
             }
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
@@ -53143,7 +53143,7 @@ void cEm00::moveAngerEffect() {
         }
         break;
     }
-    if (field_0x564 == OBJ_ID_EM52) {
+    if (m_EmKind == OBJ_ID_EM52) {
         pMesh = getMeshPtr("BY_00");
         if (pMesh) {
             setAngerColor(pMesh);
@@ -53193,7 +53193,7 @@ void cEm00::dispHands() {
     u32 no;
 
     param.m_SizeRate = m_Scale.y;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM60:
     case OBJ_ID_EM64:
@@ -53201,7 +53201,7 @@ void cEm00::dispHands() {
     case OBJ_ID_EM6A:
         return;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM56:
         if (m_Flag2 & 0x4400000) {
             m_TransFlag |= 0x10000000;
@@ -53253,7 +53253,7 @@ void cEm00::dispHands() {
     if (field_0x1780[2]) {
         field_0x1780[2]->m_Flag |= 1;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM76:
         pMesh = getMeshPtr("magic-h");
         if (pMesh) {
@@ -53510,7 +53510,7 @@ void cEm00::dispHands() {
         if (pMesh) {
             pMesh->m_Flag &= ~1;
         }
-        if (field_0x564 == OBJ_ID_EM52) {
+        if (m_EmKind == OBJ_ID_EM52) {
             switch (no) {
             case 0:
             default:
@@ -53573,7 +53573,7 @@ void cEm00::dispHands() {
         if (pMesh) {
             pMesh->m_Flag &= ~1;
         }
-        if (field_0x564 == OBJ_ID_EM52) {
+        if (m_EmKind == OBJ_ID_EM52) {
             switch (no) {
             case 0:
             default:
@@ -53616,7 +53616,7 @@ void cEm00::dispNose() {
 void cEm00::moveNeck() {
     cVec pos;
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM64:
     case OBJ_ID_EM65:
         return;
@@ -53624,7 +53624,7 @@ void cEm00::moveNeck() {
     pos = *m_pPos;
     f32 speed = PI / 16.0f;
     cParts *pParts;
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         pParts = getBodyParts(16);
         if (pParts) {
             pos = *pParts->m_pPos;
@@ -53642,7 +53642,7 @@ void cEm00::moveNeck() {
     if (m_Flag2 & FLAG2_NECK_OFF) {
         m_LookAng = 0.0f;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         pParts = getBodyParts(3);
         if (pParts) {
@@ -53659,7 +53659,7 @@ void cEm00::moveNeck() {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
             pParts->m_TurnY = 0.0f;
         }
-        if (field_0x564 == OBJ_ID_EM56 || field_0x564 == OBJ_ID_EM7E) {
+        if (m_EmKind == OBJ_ID_EM56 || m_EmKind == OBJ_ID_EM7E) {
             pParts = getBodyParts(29);
             if (pParts) {
                 bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
@@ -53767,7 +53767,7 @@ void cEm00::moveEm22Swell() {
 }
 
 void cEm00::startShake() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         if (m_ShakeCount & 1) {
             m_ShakeAng = PI / 12.0f;
@@ -53809,7 +53809,7 @@ void cEm00::moveShake() {
             bitOff(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         m_ShakeAng *= 0.6f;
         break;
@@ -54032,13 +54032,13 @@ void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         rot.z = 0.0f;
         break;
     }
-    if (field_0x564 == OBJ_ID_EM79) {
+    if (m_EmKind == OBJ_ID_EM79) {
         parts = 10;
         pos.x = -pos.x;
         rot.y = -rot.y;
     }
     if (m_IsMirror) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
             break;
@@ -54090,7 +54090,7 @@ void cEm00::holdWeapon(cOmWeapon *pWeapon, int other) {
     cVec pos;
     cVec rot;
     int parts;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         parts = 10;
         pos.set(-0.28f, -0.035f, 0.185f);
@@ -54212,7 +54212,7 @@ void cEm00::attachWeapon(cOmWeapon *pWeapon, int place) {
 
 void cEm00::dropWeapon() {
     if (m_pHandWeapon) {
-        if (field_0x564 == OBJ_ID_EM79) {
+        if (m_EmKind == OBJ_ID_EM79) {
             m_pHandWeapon->SetBreak();
             m_pHandWeapon = 0;
         } else {
@@ -54570,7 +54570,7 @@ void cEm00::shoot(int type, u32 no) {
                 ang = Adjust_theta(ang + m_Rot.y);
                 MtxInitRotY(mtx, ang);
                 speed *= mtx;
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM70:
                 default:
                     shot = OMBE_TYPE_6;
@@ -54608,7 +54608,7 @@ void cEm00::shoot(int type, u32 no) {
                 }
                 MtxInitRotY(mtx, m_Rot.y);
                 speed *= mtx;
-                switch (field_0x564) {
+                switch (m_EmKind) {
                 case OBJ_ID_EM70:
                 default:
                     shot = OMBE_TYPE_6;
@@ -55261,7 +55261,7 @@ int cEm00::setGotoAwayDanger() {
     if (length > 25.0f) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0A:
     case OBJ_ID_EM0B:
     case OBJ_ID_EM0C:
@@ -55339,7 +55339,7 @@ int cEm00::setGotoKeepPos() {
     if (m_Set.m_Flag & 0x40000000) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM08:
     case OBJ_ID_EM09:
     case OBJ_ID_EM0B:
@@ -55534,7 +55534,7 @@ bool cEm00::CkActive() {
 void cEm00::startAnger(int force) {
     int max;
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         max = 200;
         break;
@@ -55550,11 +55550,11 @@ void cEm00::startAnger(int force) {
         max = 150;
         break;
     }
-    if (field_0x564 == OBJ_ID_EM56 && Sys.m_RoomNo == 0x406) {
+    if (m_EmKind == OBJ_ID_EM56 && Sys.m_RoomNo == 0x406) {
         return;
     }
     if (m_Anger > max || force) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
@@ -55668,8 +55668,8 @@ int cEm00::ckStun() {
         m_Stun = 0;
         m_DizzyTime = 150.0f;
         Snd.SeCall(SE_BLK_0, 140, *this, 0, 0, 0, 0);
-        field_0x621 = 0;
-        switch (field_0x564) {
+        m_StunAct = 0;
+        switch (m_EmKind) {
         case OBJ_ID_EM27:
         case OBJ_ID_EM28:
         case OBJ_ID_EM29:
@@ -55680,7 +55680,7 @@ int cEm00::ckStun() {
         case OBJ_ID_EM4A:
         case OBJ_ID_EM4B:
             if (irand() & 1) {
-                field_0x621 = 1;
+                m_StunAct = 1;
             }
             break;
         }
@@ -55706,10 +55706,10 @@ int cEm00::setAnger() {
     if (m_Hp <= 0) {
         return 0;
     }
-    if (field_0x564 == OBJ_ID_EM56 && Sys.m_RoomNo == 0x406) {
+    if (m_EmKind == OBJ_ID_EM56 && Sys.m_RoomNo == 0x406) {
         return 0;
     }
-    if (field_0x564 == OBJ_ID_EM18 && Sys.m_RoomNo == 1) {
+    if (m_EmKind == OBJ_ID_EM18 && Sys.m_RoomNo == 1) {
         return 0;
     }
     startAnger(1);
@@ -55748,7 +55748,7 @@ int cEm00::isDeadHit() {
 }
 
 int cEm00::ckSeePlayer() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM60:
     case OBJ_ID_EM64:
     case OBJ_ID_EM65:
@@ -55776,7 +55776,7 @@ void cEm00::moveSwing() {
     f32 swing;
     f32 pull;
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
         {
@@ -55947,7 +55947,7 @@ void cEm00::swingPart(int no, f32 swing, f32 pull) {
 }
 
 void cEm00::moveHang() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM1A:
     case OBJ_ID_EM1B:
     case OBJ_ID_EM1C:
@@ -56014,10 +56014,10 @@ void cEm00::setNextAfterAttack() {
         field_0x738->setVanish();
         field_0x738 = 0;
     }
-    if (field_0x564 == OBJ_ID_EM79) {
+    if (m_EmKind == OBJ_ID_EM79) {
         dropWeapon();
     }
-    if (field_0x564 == OBJ_ID_EM6A) {
+    if (m_EmKind == OBJ_ID_EM6A) {
         if (m_Flag & 0x1000000) {
             setRno(this, 0, 165, 0, 0);
         } else {
@@ -56050,7 +56050,7 @@ void cEm00::setNextAfterAttack() {
             m_IsAttackHit = 0;
         }
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         break;
     case OBJ_ID_EM20:
@@ -56109,7 +56109,7 @@ void cEm00::setNextAfterAttack() {
     }
     if (m_IsAttackHit) {
         m_IsAttackHit = 0;
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             if (!pPl->isDizzy()) {
                 setRno(this, 0, 108, 0, 0);
@@ -56207,10 +56207,10 @@ void cEm00::setNextAfterAttack() {
 }
 
 void cEm00::setDizzy() {
-    if (field_0x564 == OBJ_ID_EM65 && (m_Flag2 & 0x20000000)) {
+    if (m_EmKind == OBJ_ID_EM65 && (m_Flag2 & 0x20000000)) {
         setRno(this, 0, 159, 0, 1);
     } else {
-        if (field_0x564 == OBJ_ID_EM79) {
+        if (m_EmKind == OBJ_ID_EM79) {
             dropWeapon();
         }
         setRno(this, 1, 15, 0, 0);
@@ -56220,7 +56220,7 @@ void cEm00::setDizzy() {
 int cEm00::isSameHeight() {
     cPlBase *pPl = Getplayer();
 
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM21:
     case OBJ_ID_EM42:
@@ -56252,7 +56252,7 @@ int cEm00::ckCatchPlayer() {
     cMatrix mtx;
     cMatrix inv;
     cVec size;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM75:
     case OBJ_ID_EM76:
         size.x = 0.4f;
@@ -56357,7 +56357,7 @@ void cEm00::setBackActBtn() {
         return;
     }
     if (m_TgtDistSq < 4.0f) {
-        if (field_0x564 != OBJ_ID_EM0F) {
+        if (m_EmKind != OBJ_ID_EM0F) {
             SetAction23Front(this);
         } else {
             SetAction23Back(this);
@@ -56396,7 +56396,7 @@ void cEm00::setFrontActBtn() {
 /* ---- clothes, neck, places, items; what events set ---- */
 
 void cEm00::initCloth() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM14:
     case OBJ_ID_EM15:
     case OBJ_ID_EM1C:
@@ -56414,7 +56414,7 @@ void cEm00::initCloth() {
     case OBJ_ID_EM74:
         m_pPen = new PEN_INFO[44];
         if (m_pPen) {
-            EmClothInit((eObjId)field_0x564, this, m_pPen, &m_Cloth);
+            EmClothInit((eObjId)m_EmKind, this, m_pPen, &m_Cloth);
         }
         break;
     }
@@ -56429,14 +56429,14 @@ void cEm00::releaseCloth() {
 
 void cEm00::moveCloth() {
     if (m_pPen) {
-        EmClothMove((eObjId)field_0x564, this, m_pPen, &m_Cloth);
+        EmClothMove((eObjId)m_EmKind, this, m_pPen, &m_Cloth);
     }
 }
 
 void cEm00::getHitPos(cVec *pOut) {
     cPlBase *pPl = Getplayer();
     f32 length;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         length = 0.4f;
         break;
@@ -56454,7 +56454,7 @@ void cEm00::getHitPos(cVec *pOut) {
         cMatrix mtx;
         cVec rel;
         *pOut = m_pDamageTake->getHitPos();
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default: {
             rel = *pOut - *m_pPos;
             MtxInitRotY(mtx, capVu0Atan2(rel.x, rel.z));
@@ -56478,7 +56478,7 @@ void cEm00::getHitPos(cVec *pOut) {
     } else {
         *pOut = *getParts(4)->m_pPos;
     }
-    if (m_pDamageTake->field_0x46 == 33 || m_pDamageTake->field_0x46 == 43) {
+    if (m_pDamageTake->m_DamageNo == 33 || m_pDamageTake->m_DamageNo == 43) {
         *pOut = *pPl->getParts(20)->m_pPos;
     }
 }
@@ -56495,12 +56495,12 @@ void cEm00::setDamageEffect() {
     cVec pos;
     tagEFF_PARAM param;
     param.m_SizeRate = m_Scale.y;
-    if (m_pDamageTake && m_pDamageTake->field_0x46 == 85) {
+    if (m_pDamageTake && m_pDamageTake->m_DamageNo == 85) {
         Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
-        if (m_pDamageTake && m_pDamageTake->field_0x46 < 54 && m_pDamageTake->field_0x46 >= 52) {
+        if (m_pDamageTake && m_pDamageTake->m_DamageNo < 54 && m_pDamageTake->m_DamageNo >= 52) {
             SetEffect(eEffDataType_58, (eEffId)0x9E, this, &param, -1, (cObj *)-1);
             Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
         }
@@ -56519,8 +56519,8 @@ void cEm00::setDamageEffect() {
         Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
         break;
     }
-    if (m_pDamageTake->field_0x46 == 35) {
-        switch (field_0x564) {
+    if (m_pDamageTake->m_DamageNo == 35) {
+        switch (m_EmKind) {
         default: {
             cParts *pParts;
             switch (irand() & 7) {
@@ -56628,7 +56628,7 @@ int cEm00::ckHitWall() {
     MtxInitRotY(mtx, ang);
     angAbs = Turn_dest_dir(m_Rot.y, ang, PI);
     angAbs = absF(angAbs);
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         length = 0.7f;
         break;
@@ -56660,7 +56660,7 @@ int cEm00::ckHitWall() {
             m_Rot.y = Adjust_theta(m_Rot.y);
             m_FallSpeed = 0.5f;
             setRno(this, 1, 3, 0, 1);
-            if (field_0x564 == OBJ_ID_EM23) {
+            if (m_EmKind == OBJ_ID_EM23) {
                 m_FallSpeed = 0.0f;
                 setRno(this, 1, 3, 2, 1);
             }
@@ -56708,7 +56708,7 @@ int cEm00::ckHitWall() {
             m_Rot.y = Adjust_theta(m_Rot.y);
             m_FallSpeed = 0.5f;
             setRno(this, 1, 3, 0, 1);
-            if (field_0x564 == OBJ_ID_EM23) {
+            if (m_EmKind == OBJ_ID_EM23) {
                 m_FallSpeed = 0.0f;
                 setRno(this, 1, 3, 2, 1);
             }
@@ -56759,7 +56759,7 @@ int cEm00::setGotoWeapon() {
     if (field_0x6f0) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
     case OBJ_ID_EM01:
     case OBJ_ID_EM02:
@@ -56799,7 +56799,7 @@ int cEm00::canLostHead() {
     if ((m_Flag2 & FLAG2_NO_LOST) && !isKind(OBJ_ID_EM44)) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         return 0;
     case OBJ_ID_EM00:
@@ -56844,7 +56844,7 @@ void cEm00::setLostHead() {
         return;
     }
     int no;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
     case OBJ_ID_EM01:
     case OBJ_ID_EM02:
@@ -56910,7 +56910,7 @@ void cEm00::setLostHead() {
         field_0x178c[2]->m_Flag &= ~MESH::NO_DISP;
     }
     MESH *pMesh;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM04:
         pMesh = getMeshPtr("eyeP");
         if (pMesh) {
@@ -57081,7 +57081,7 @@ void cEm00::moveLostHead() {
         return;
     }
     int no;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
     case OBJ_ID_EM01:
     case OBJ_ID_EM02:
@@ -57166,16 +57166,16 @@ void cEm00::moveLostHead() {
     MtxMulRotVec(pHead->m_Mtx, pHead->m_Mtx, pHead->m_Rot, 0);
     if (m_pPos->y + 3.0f < pHead->m_pPos->y) {
         MESH *pMesh;
-        if (field_0x564 != OBJ_ID_EM44 && field_0x178c[2]) {
+        if (m_EmKind != OBJ_ID_EM44 && field_0x178c[2]) {
             field_0x178c[2]->m_Flag |= MESH::NO_DISP;
         }
-        if (field_0x564 == OBJ_ID_EM04) {
+        if (m_EmKind == OBJ_ID_EM04) {
             pMesh = getMeshPtr("eyeP2");
             if (pMesh) {
                 pMesh->m_Flag |= MESH::NO_DISP;
             }
         }
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case OBJ_ID_EM01:
         case OBJ_ID_EM28:
             pMesh = getMeshPtr("MOHI_01");
@@ -57195,7 +57195,7 @@ void cEm00::moveLostHead() {
 
 void cEm00::func_00273230() {
     int value;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM00:
     case OBJ_ID_EM01:
     case OBJ_ID_EM02:
@@ -57556,7 +57556,7 @@ void cEm00::func_00273748() {
     if (field_0x700 == 0) {
         return;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM08:
         if (field_0x700->isBoomerang()) {
             if (m_Rno0 == 0 && m_Rno1 == 14) {
@@ -57665,7 +57665,7 @@ int cEm00::setGotoPlayerSide(f32 distance) {
 int cEm00::isBackFree() {
     cVec from;
     cVec to;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
@@ -57695,7 +57695,7 @@ void cEm00::dropItem() {
         return;
     }
     m_Flag2 |= FLAG2_ITEM_DROPPED;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM1F:
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
@@ -57808,7 +57808,7 @@ int cEm00::canGetWeapon() {
     if (m_pHandWeapon || field_0x6f0 || field_0x700 || field_0x704) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM09:
     case OBJ_ID_EM13:
     case OBJ_ID_EM17:
@@ -57840,7 +57840,7 @@ int cEm00::checkFall() {
     if (Sys.m_RoomNo != 0x200 && Sys.m_RoomNo != 0x204) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         break;
     case OBJ_ID_EM20:
@@ -57865,7 +57865,7 @@ int cEm00::checkFall() {
 
 void cEm00::setGuard(u8 a) {
     if (!(m_Flag & 0x2000)) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         default:
             switch (CoreSave.getGameLevel()) {
             case 1:
@@ -57996,7 +57996,7 @@ void cEm00::setGuard(u8 a) {
             break;
         }
     }
-    if (field_0x564 == OBJ_ID_EM79) {
+    if (m_EmKind == OBJ_ID_EM79) {
         dropWeapon();
     }
     m_Rno0 = 0;
@@ -58021,7 +58021,7 @@ bool cEm00::isClothWind() {
 /* ---- sounds, collision, position; what events set ---- */
 
 void cEm00::callVoice() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM02:
     default:
         if (irand() & 1) {
@@ -58302,7 +58302,7 @@ int cEm00::ckR700Area() {
     if (Sys.m_RoomNo != 0x700) {
         return 0;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
@@ -58312,8 +58312,8 @@ int cEm00::ckR700Area() {
     if (!g_SceAt.isHitAt12(*m_pPos, &pos, &radius)) {
         return 0;
     }
-    field_0x580 = pos;
-    field_0x590.z = radius;
+    m_StateVec = pos;
+    m_StateVec2.z = radius;
     m_Rno0 = 0;
     m_Rno1 = 0x88;
     m_Rno2 = 0;
@@ -58372,7 +58372,7 @@ void cEm00::setNextAfterDamage() {
         m_MutekiTime = 5.0f;
         return;
     }
-    switch (field_0x564) {
+    switch (m_EmKind) {
     default:
         if (m_IsStrong && !isDizzy() && m_TgtDistSq < 2.5f * 2.5f && (irand() & 3)) {
             m_Rno0 = 1;
@@ -58500,7 +58500,7 @@ void cEm00::setSuspend(bool suspend) {
 }
 
 void cEm00::setDevilFlag() {
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM08:
     case OBJ_ID_EM09:
     case OBJ_ID_EM0B:
@@ -58555,7 +58555,7 @@ int cEm00::ckBananaDance() {
 void cEm00::sinkOnSlope() {
     f32 rate = 0.5f;
     f32 max = 0.4f;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM05:
     case OBJ_ID_EM06:
     case OBJ_ID_EM07:
@@ -58636,7 +58636,7 @@ cVec *cEm00::getLockOnPos() {
     cVec pos;
     cParts *pParts;
     m_LockOnPos = *m_pPos;
-    switch (field_0x564) {
+    switch (m_EmKind) {
     case OBJ_ID_EM64: {
         pParts = getBodyParts(4);
         f32 distSq = m_TgtDistSq;
@@ -58705,7 +58705,7 @@ cVec *cEm00::getLockOnPos() {
 }
 
 int cEm00::isEm63Shooting() {
-    if (field_0x564 != OBJ_ID_EM64) {
+    if (m_EmKind != OBJ_ID_EM64) {
         return 0;
     }
     if (m_pEm63 == 0) {

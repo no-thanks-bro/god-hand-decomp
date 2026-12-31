@@ -60,10 +60,10 @@ public:
     u8 m_LockOff;          /* 0x617: GUESS: the player cannot aim at it */
     f32 m_TgtDistSq;       /* 0x618: the square of the distance to its target, without the height */
     u8 field_0x61c[0x4];   /* 0x61C */
-    u8 field_0x620;        /* 0x620 */
-    u8 field_0x621;        /* 0x621 ? */
+    u8 m_IsActBtn;         /* 0x620: its button was shown in the last frame: then it counts from farther away */
+    u8 m_StunAct;          /* 0x621: which of two buttons is shown when it is stunned */
     u8 m_HeatDamageType;   /* 0x622: how much more a blow takes while the gauge of the player is used up; 0: 2.0, 1: 1.5 */
-    u8 field_0x623;        /* 0x623 */
+    u8 m_IsNoClipOut;      /* 0x623: it moves and is drawn when it is out of the picture, too */
     int field_0x624;       /* 0x624: a number by the kind, up to 4000 */
     cEmBase *m_pParent;    /* 0x628: the third argument of cEmManage::EntryEm */
     u16 m_HpBarFlag;       /* 0x62C: eHpBarFlag */

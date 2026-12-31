@@ -152,7 +152,7 @@ int cOmWeapon::Initialize() {
     if (m_pDamageGive2) {
         m_DamageCollNo2 = m_pDamageGive2->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.4f);
         m_pDamageGive2->SetDamageCollActive(false);
-        m_pDamageGive2->setNo46(0x2F);
+        m_pDamageGive2->setDamageNo(0x2F);
         m_pDamageGive2->m_Damage = 50;
         m_pDamageGive2->SetDmgGiveHitVec(ZeroVec);
         m_pDamageGive2->clearHandOn();
@@ -238,12 +238,12 @@ int cOmWeapon::Initialize() {
 void cOmWeapon::Move() {
     if (moveBegin()) {
         if (m_pDamageGive) {
-            m_pDamageGive->setNo46(0);
+            m_pDamageGive->setDamageNo(0);
             m_pDamageGive->m_Damage = 0;
             m_pDamageGive->SetDamageCollActive(false);
         }
         if (m_pDamageGive2) {
-            m_pDamageGive2->setNo46(0);
+            m_pDamageGive2->setDamageNo(0);
             m_pDamageGive2->m_Damage = 0;
             m_pDamageGive2->SetDamageCollActive(false);
         }
@@ -281,7 +281,7 @@ void cOmWeapon::R1_fall() {
     cVec hit;
     switch (m_Rno2) {
     case 0:
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Timer = 450.0f;
         m_SeTimer = 0;
         m_Rno2++;
@@ -380,7 +380,7 @@ void cOmWeapon::R1_fall() {
         m_IsGetEnable = 1;
         break;
     case 4:
-        field_0x531 = -1;
+        m_RaderMark = -1;
         m_Timer = 15.0f;
         m_SeTimer = 0;
         m_Rno2++;
@@ -411,7 +411,7 @@ void cOmWeapon::R1_parent() {
         }
     }
     if (m_Rno2 == 0) {
-        field_0x531 = -1;
+        m_RaderMark = -1;
         if (m_Id != OBJ_ID_OMAE && m_Id != OBJ_ID_OMB7) {
             KillEffect(this, 8, eEspEraseMode_2);
         }
@@ -459,7 +459,7 @@ void cOmWeapon::R1_throw() {
         m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
         m_Rot.z = 0.0f;
         m_LifeTime = 90.0f;
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Rno2++;
     case 1:
         *m_pPos += m_Speed * rate;
@@ -469,7 +469,7 @@ void cOmWeapon::R1_throw() {
             m_Rno2 = 2;
         }
         m_pDamageGive->setKind(DMG_KIND_1);
-        m_pDamageGive->setNo46(0x37);
+        m_pDamageGive->setDamageNo(0x37);
         m_pDamageGive->m_Damage = 10;
         m_pDamageGive->SetDamageCollActive(true);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
@@ -509,7 +509,7 @@ void cOmWeapon::R1_boomerang() {
     case 0:
         m_Timer = 60.0f;
         m_Timer2 = 1.0f;
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Rot.x = 0.0f;
         m_Rot.y = 0.0f;
         m_Rot.z = 0.0f;
@@ -530,7 +530,7 @@ void cOmWeapon::R1_boomerang() {
         }
         *m_pPos += m_Speed * rate;
         m_pDamageGive->setKind(DMG_KIND_1);
-        m_pDamageGive->setNo46(0x3E);
+        m_pDamageGive->setDamageNo(0x3E);
         switch (m_Id) {
         case OBJ_ID_OM67:
         default:
@@ -602,7 +602,7 @@ void cOmWeapon::R1_boomerang() {
             }
         }
         m_pDamageGive->setKind(DMG_KIND_1);
-        m_pDamageGive->setNo46(0x3E);
+        m_pDamageGive->setDamageNo(0x3E);
         switch (m_Id) {
         case OBJ_ID_OM67:
         default:
@@ -647,7 +647,7 @@ void cOmWeapon::R1_boomerang() {
             }
         }
         m_pDamageGive->setKind(DMG_KIND_1);
-        m_pDamageGive->setNo46(0x44);
+        m_pDamageGive->setDamageNo(0x44);
         switch (m_Id) {
         case OBJ_ID_OM67:
         default:
@@ -1014,7 +1014,7 @@ void cOmWeapon::R1_throwPL() {
         }
         m_StateTimer = 1;
         m_LifeTime = 90.0f;
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Rno2++;
     }
     case 1:
@@ -1164,7 +1164,7 @@ void cOmWeapon::R1_throwPL() {
             return;
         }
         m_pDamageGive->setKind(DMG_KIND_0);
-        m_pDamageGive->setNo46(0x33);
+        m_pDamageGive->setDamageNo(0x33);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.8f);
         m_pDamageGive->SetDamageCollActive(true);
         m_pDamageGive->clearHandOn();
@@ -1224,12 +1224,12 @@ void cOmWeapon::R1_throwPL() {
             m_pDamageGive->setHandOn(0, 0x111);
             break;
         case OBJ_ID_OM79:
-            m_pDamageGive->setNo46(0x35);
+            m_pDamageGive->setDamageNo(0x35);
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
             m_pDamageGive->setHandOn(0, 0x12B);
             break;
         case OBJ_ID_OMAF:
-            m_pDamageGive->setNo46(0x32);
+            m_pDamageGive->setDamageNo(0x32);
             m_pDamageGive->m_Damage = 3;
             m_pDamageGive->setHandOn(0, 0x11D);
             break;
@@ -1248,7 +1248,7 @@ void cOmWeapon::R1_throwPL() {
         m_Rno2++;
     case 3:
         m_pDamageGive->setKind(DMG_KIND_0);
-        m_pDamageGive->setNo46(0x33);
+        m_pDamageGive->setDamageNo(0x33);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 8.0f);
         m_pDamageGive->SetDamageCollActive(true);
         m_pDamageGive->clearHandOn();
@@ -1352,7 +1352,7 @@ void cOmWeapon::R1_orbit() {
     cVec dir;
     switch (m_Rno2) {
     case 0:
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Timer = 300.0f;
         m_Timer2 = 0.005f;
         m_Rno2++;
@@ -1386,7 +1386,7 @@ void cOmWeapon::R1_orbit() {
             f32 lengthSq = ofs.x * ofs.x + ofs.z * ofs.z;
             m_CenterPos.z = sqrtf(lengthSq);
         }
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Timer = 300.0f;
         m_Timer2 = PI / 180.0f;
         m_Rno2++;
@@ -1429,7 +1429,7 @@ void cOmWeapon::R1_shot() {
         m_Rot.z = 0.0f;
         m_LifeTime = 150.0f;
         m_StateTimer = 1;
-        field_0x531 = 2;
+        m_RaderMark = 2;
         Snd.SeCall(SE_BLK_2, 0xA2, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
@@ -1449,15 +1449,15 @@ void cOmWeapon::R1_shot() {
             switch (m_Id) {
             case OBJ_ID_OMB8:
             default:
-                m_pDamageGive->setNo46(0x37);
+                m_pDamageGive->setDamageNo(0x37);
                 m_pDamageGive->m_Damage = 60;
                 break;
             case OBJ_ID_OMB9:
-                m_pDamageGive->setNo46(0x3E);
+                m_pDamageGive->setDamageNo(0x3E);
                 m_pDamageGive->m_Damage = 80;
                 break;
             case OBJ_ID_OMBA:
-                m_pDamageGive->setNo46(0x3E);
+                m_pDamageGive->setDamageNo(0x3E);
                 m_pDamageGive->m_Damage = 100;
                 break;
             }
@@ -1468,7 +1468,7 @@ void cOmWeapon::R1_shot() {
         }
         if (m_pDamageGive2) {
             m_pDamageGive2->setKind(DMG_KIND_0);
-            m_pDamageGive2->setNo46(0x2F);
+            m_pDamageGive2->setDamageNo(0x2F);
             m_pDamageGive2->m_Damage = 100;
             m_pDamageGive2->SetDamageCollActive(true);
             m_pDamageGive2->SetDamageCollRadius(m_DamageCollNo, 0.5f);
@@ -1502,7 +1502,7 @@ void cOmWeapon::R1_shotAbove() {
         m_LifeTime = 500.0f;
         m_Timer = 180.0f;
         m_StateTimer = 1;
-        field_0x531 = 2;
+        m_RaderMark = 2;
         Snd.SeCall(SE_BLK_2, 0xA2, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1: {
@@ -1553,15 +1553,15 @@ void cOmWeapon::R1_shotAbove() {
             switch (m_Id) {
             case OBJ_ID_OMB8:
             default:
-                m_pDamageGive->setNo46(0x37);
+                m_pDamageGive->setDamageNo(0x37);
                 m_pDamageGive->m_Damage = 60;
                 break;
             case OBJ_ID_OMB9:
-                m_pDamageGive->setNo46(0x3E);
+                m_pDamageGive->setDamageNo(0x3E);
                 m_pDamageGive->m_Damage = 80;
                 break;
             case OBJ_ID_OMBA:
-                m_pDamageGive->setNo46(0x3E);
+                m_pDamageGive->setDamageNo(0x3E);
                 m_pDamageGive->m_Damage = 100;
                 break;
             }
@@ -1572,7 +1572,7 @@ void cOmWeapon::R1_shotAbove() {
         }
         if (m_pDamageGive2) {
             m_pDamageGive2->setKind(DMG_KIND_0);
-            m_pDamageGive2->setNo46(0x2F);
+            m_pDamageGive2->setDamageNo(0x2F);
             m_pDamageGive2->m_Damage = 100;
             m_pDamageGive2->SetDamageCollActive(true);
             m_pDamageGive2->SetDamageCollRadius(m_DamageCollNo, 0.5f);
@@ -1646,7 +1646,7 @@ void cOmWeapon::R1_homing() {
         m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
         m_Rot.z = 0.0f;
         m_LifeTime = 300.0f;
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Timer = 20.0f;
         if (g_EmManage.getSerialNo() & 1) {
             m_Timer2 = PI / 180.0f;
@@ -1703,10 +1703,10 @@ void cOmWeapon::R1_homing() {
             break;
         }
         m_pDamageGive->setKind(DMG_KIND_1);
-        m_pDamageGive->setNo46(0x3E);
+        m_pDamageGive->setDamageNo(0x3E);
         m_pDamageGive->m_Damage = 60;
         if (m_pTarget) {
-            switch (m_pTarget->field_0x564) {
+            switch (m_pTarget->m_EmKind) {
             case OBJ_ID_EM75:
             default:
                 m_pDamageGive->m_Damage = 60;
@@ -1765,7 +1765,7 @@ void cOmWeapon::R1_homing2() {
         m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
         m_Rot.z = 0.0f;
         m_LifeTime = 300.0f;
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Timer = 30.0f;
         m_TurnSpeed = 0.0f;
         if (irand() & 1) {
@@ -1818,10 +1818,10 @@ void cOmWeapon::R1_homing2() {
             m_Rno2 = 2;
         }
         m_pDamageGive->setKind(DMG_KIND_1);
-        m_pDamageGive->setNo46(0x3E);
+        m_pDamageGive->setDamageNo(0x3E);
         m_pDamageGive->m_Damage = 60;
         if (m_pTarget) {
-            switch (m_pTarget->field_0x564) {
+            switch (m_pTarget->m_EmKind) {
             case OBJ_ID_EM75:
             default:
                 m_pDamageGive->m_Damage = 60;
@@ -1918,7 +1918,7 @@ void cOmWeapon::R1_jump() {
         m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
         m_Rot.z = 0.0f;
         m_StateTimer = 1;
-        field_0x531 = 2;
+        m_RaderMark = 2;
         m_Rno2++;
     }
     case 1:
@@ -2056,7 +2056,7 @@ void cOmWeapon::R1_leave() {
 }
 
 void cOmWeapon::R0_die() {
-    field_0x531 = -1;
+    m_RaderMark = -1;
     dieCommon();
 }
 
@@ -2081,10 +2081,10 @@ void cOmWeapon::setParent(cGameObj *pParent, u32 parts, const cVec &pos, const c
             calcParts();
             g_CollScr.SetCollEnable(m_ScrName, false);
             if (m_Id == OBJ_ID_OM69 && pParent) {
-                if (pParent->field_0x564 == OBJ_ID_EM52) {
+                if (pParent->m_EmKind == OBJ_ID_EM52) {
                     SetEffect((eEffDataType)0xAA, eEffId_0C, this, 0, 8, (cObj *)-1);
                 }
-                if (pParent->field_0x564 == OBJ_ID_EM63) {
+                if (pParent->m_EmKind == OBJ_ID_EM63) {
                     SetEffect((eEffDataType)0xBC, (eEffId)0x1D, this, 0, 8, (cObj *)-1);
                 }
             }

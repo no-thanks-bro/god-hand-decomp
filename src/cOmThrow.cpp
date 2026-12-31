@@ -43,7 +43,7 @@ int cOmThrow::Initialize() {
 void cOmThrow::Move() {
     if (moveBegin()) {
         if (m_pDamageGive) {
-            m_pDamageGive->setNo46(0);
+            m_pDamageGive->setDamageNo(0);
             m_pDamageGive->m_Damage = 0;
             m_pDamageGive->SetDamageCollActive(false);
         }
@@ -141,10 +141,10 @@ void cOmThrow::R1_throw() {
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 1.0f);
         m_pDamageGive->SetDamageCollActive(true);
         if (m_Id != OBJ_ID_OM10) {
-            m_pDamageGive->setNo46(0x36);
+            m_pDamageGive->setDamageNo(0x36);
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 30.0f);
         } else {
-            m_pDamageGive->setNo46(0x30);
+            m_pDamageGive->setDamageNo(0x30);
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 80.0f);
         }
         m_pDamageGive->clearHandOn();

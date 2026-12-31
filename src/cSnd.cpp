@@ -771,14 +771,14 @@ int cSnd::SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 
     if (dataNo == SE_BLK_EM) {
         int id;
         if (owner) {
-            id = GetSeId(((cGameObj *)owner)->field_0x564);
+            id = GetSeId(((cGameObj *)owner)->m_EmKind);
             if (id <= 0) {
-                id = owner->field_0x300;
+                id = owner->m_NewId;
             }
         } else {
-            id = GetSeId(((cGameObj &)obj).field_0x564);
+            id = GetSeId(((cGameObj &)obj).m_EmKind);
             if (id <= 0) {
-                id = obj.field_0x300;
+                id = obj.m_NewId;
             }
         }
         for (u32 i = 0; i < EM_DATA_MAX; i++) {

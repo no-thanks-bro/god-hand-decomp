@@ -57,7 +57,7 @@ int cOmb3::Initialize() {
     if (m_pDamageGive[0]) {
         cVec ofs(0.0f, 0.0f, 0.0f);
         m_pDamageGive[0]->AddDamageCollCylinder(getParts(0)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), size.y, size.x * 1.8f);
-        m_pDamageGive[0]->setNo46(0x3E);
+        m_pDamageGive[0]->setDamageNo(0x3E);
         m_pDamageGive[0]->m_Damage = 20;
         m_pDamageGive[0]->SetDamageCollActive(false);
         m_pDamageGive[0]->setHandOn(0, 0xF0);
@@ -66,7 +66,7 @@ int cOmb3::Initialize() {
     if (m_pDamageGive[1]) {
         cVec ofs(0.0f, 0.0f, 0.0f);
         m_pDamageGive[1]->AddDamageCollCylinder(getParts(0)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), size.y, size.x * 1.8f);
-        m_pDamageGive[1]->setNo46(0x2F);
+        m_pDamageGive[1]->setDamageNo(0x2F);
         m_pDamageGive[1]->m_Damage = 20;
         m_pDamageGive[1]->SetDamageCollActive(false);
         m_pDamageGive[1]->setHandOn(0, 0xF0);

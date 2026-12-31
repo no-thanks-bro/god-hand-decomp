@@ -10,7 +10,7 @@ class cPlBase;
 
 class cCockRader : public cCockBase {
 public:
-    /* a mark and an arrow at the edge; cGameObj::field_0x531 is the type that an object gets, -1: none */
+    /* a mark and an arrow at the edge; cGameObj::m_RaderMark is the type that an object gets, -1: none */
     enum {
         MARK_EM = 1,       /* GUESS: its size and colour go up and down */
         MARK_EM_NEXT = 3,  /* GUESS: drawn on a MARK_FLASH */

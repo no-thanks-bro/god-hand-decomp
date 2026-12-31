@@ -36,12 +36,12 @@ int cEmBase::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_PosOld = *m_pPos;
     m_Rot.y = pSet->m_AngY;
     m_pParent = pParent;
-    field_0x531 = 3;
+    m_RaderMark = 3;
     field_0x610 = 0;
     m_HpBarType = 0;
     m_IsBoss = 0;
     m_HpBarOff = 0;
-    field_0x623 = 0;
+    m_IsNoClipOut = 0;
     m_HpBarFlag = 0;
     m_LockOff = 0;
     m_HeatDamageType = 0;
@@ -111,7 +111,7 @@ void cEmBase::Trans_Extra() {
     pos.y = getParts(4)->getWorldTranslation().y;
     pos.z = getWorldTranslation().z;
     if ((m_HpBarFlag & HPBAR_POS_SET) == 0) {
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case 0x223:
             m_pHpBar = &Cockpit->m_EmBar.m_Em23ID;
             break;
@@ -185,7 +185,7 @@ void cEmBase::drawHpBar(cVec pos) {
         pWork[2]->m_ScaleX = m_HpBarRate;
         m_HpBarRate -= (m_HpBarRate - hpRate) * 0.07f;
         m_pHpBar->setOtNo(m_OtNo);
-        if (field_0x564 == 0x209) {
+        if (m_EmKind == 0x209) {
             m_pHpBar->m_Scale = 0.00724635f;
             m_pHpBar->setOffset(cVec(-0.35f, 0.2f, 0.0f));
         } else {
@@ -252,7 +252,7 @@ void cEmBase::drawHpBar2(cVec pos) {
         pWork[3]->m_Color.rgba = oldColor;
         m_HpBarRate -= (m_HpBarRate - hpRate) * 0.07f;
         m_pHpBar->setOtNo(m_OtNo);
-        switch (field_0x564) {
+        switch (m_EmKind) {
         case 0x223:
             m_pHpBar->m_Scale = 0.0096956f;
             m_pHpBar->setOffset(cVec(0.6f, 0.55f, 0.0f));
@@ -345,7 +345,7 @@ int cEmBase::decHp(int damage, cObjBase *pFrom, int stageRate, int noHeat) {
     if (m_Hp <= 0) {
         m_Hp = 0;
     }
-    if (field_0x564 == 0x21F && m_IsBoss == 0) {
+    if (m_EmKind == 0x21F && m_IsBoss == 0) {
         cEm00 *pEm = g_EmManage.m_pEm1f;
         if (pEm != 0) {
             pEm->m_Hp -= value / 2;
@@ -354,7 +354,7 @@ int cEmBase::decHp(int damage, cObjBase *pFrom, int stageRate, int noHeat) {
             }
         }
     }
-    if (field_0x564 == 0x23B) {
+    if (m_EmKind == 0x23B) {
         m_Hp = m_HpMax;
     }
     return m_Hp;

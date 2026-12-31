@@ -13,9 +13,11 @@ public:
         MODEL_RELEASED = 0x80000000 /* GUESS: the name; cEmManage forgets such an enemy */
     };
 
-    enum { /* in field_0x2f0; GUESS: the names, for cloth and hair that hang on another object */
+    enum { /* in m_ObjFlag; GUESS: the names, the first three for cloth and hair that hang on another object */
         CLOTH_RESET = 0x1, /* it begins again to swing */
-        CLOTH_FOLLOW = 0x2 /* it is moved to its parent as a whole */
+        CLOTH_FOLLOW = 0x2, /* it is moved to its parent as a whole */
+        CLOTH_READY = 0x40, /* its model is there */
+        OBJ_NO_HP_BAR = 0x1000 /* cCockMiddleBoss does not show it */
     };
 
     cObj();
@@ -44,16 +46,16 @@ public:
         return false;
     }
 
-    int field_0x2f0;       /* 0x2F0 */
+    int m_ObjFlag;         /* 0x2F0: CLOTH_..., OBJ_... */
     u8 m_Rno0;             /* 0x2F4: the state (R0_scenario); the next three are the steps in it */
     u8 m_Rno1;             /* 0x2F5 */
     u8 m_Rno2;             /* 0x2F6 */
     u8 m_Rno3;             /* 0x2F7 */
     int field_0x2f8;       /* 0x2F8 ? */
-    u8 field_0x2fc;        /* 0x2FC */
-    u8 field_0x2fd;        /* 0x2FD */
+    u8 m_NewNo;            /* 0x2FC: goes up by one with each new object */
+    u8 m_Layer;            /* 0x2FD: the part of the room it belongs to, see cSceAtManager::isDisp */
     u16 m_Id;              /* 0x2FE: eObjId */
-    u16 field_0x300;       /* 0x300 ? */
+    u16 m_NewId;           /* 0x300: eObjId with which it was made, setId can change m_Id */
     u8 field_0x302[0x2];   /* 0x302 */
     u32 *m_pData;          /* 0x304: the data file; it begins with the offsets of its parts */
     u8 field_0x308[0x8];   /* 0x308 */

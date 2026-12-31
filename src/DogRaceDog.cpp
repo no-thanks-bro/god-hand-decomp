@@ -10,7 +10,7 @@ DogRaceDog::DogRaceDog() {
 }
 
 bool DogRaceDog::initialize(u8 no, const DOG_PARAM &param) {
-    m_pObj = (cOm71 *)CreateObj((eObjId)0x371, OBJ_ID_NONE);
+    m_pObj = (cOm71 *)CreateObj(OBJ_ID_OM71, OBJ_ID_NONE);
     if (m_pObj == NULL) {
         return false;
     }

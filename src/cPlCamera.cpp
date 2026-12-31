@@ -295,7 +295,7 @@ void cPlCamera::calcNormal() {
         }
         cEm00 *em = (cEm00 *)((pl00 *)Getplayer())->m_pTarget;
         if (isIdInRange(em->m_Id, OBJ_ID_EM00, OBJ_ID_OM00)) {
-            switch (em->field_0x564) {
+            switch (em->m_EmKind) {
             case OBJ_ID_EM04:
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:

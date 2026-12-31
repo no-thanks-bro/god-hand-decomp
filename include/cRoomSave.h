@@ -75,7 +75,7 @@ struct EM_SAVE {
     u32 m_Flag;     /* 0x08 */
     int m_KindFlag; /* 0x0C SET_EM_DATA::m_KindFlag */
     u8 m_AppPattern; /* 0x10 */
-    u8 m_Kind;      /* 0x11 cGameObj::field_0x564 without OBJ_ID_EM */
+    u8 m_Kind;      /* 0x11 cGameObj::m_EmKind without OBJ_ID_EM */
     u8 m_IdLow;     /* 0x12 the eObjId without OBJ_ID_EM */
     u8 m_No;        /* 0x13 */
     u8 m_Dead;      /* 0x14 */

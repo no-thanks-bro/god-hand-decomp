@@ -105,7 +105,7 @@ def pre(t):
         t=re.sub(r'^( *)%s = ((?!%s)[^;\n]*\([^;\n]*);$'%(v,v),r'\1\2;',t,flags=re.M)
         t=re.sub(r'^ *%s = [\w.-]*;\n'%v,'',t,flags=re.M)
         t=re.sub(r'^( *)return %s;'%v,r'\1return;',t,flags=re.M)
-        t=re.sub(r'^( *)if \(%s != 0\) \{'%v,r'\1if (field_0x56c) {',t,flags=re.M) if 'field_0x56c' in t else t
+        t=re.sub(r'^( *)if \(%s != 0\) \{'%v,r'\1if (m_StateWork) {',t,flags=re.M) if 'm_StateWork' in t else t
     t=re.sub(r'^( *)return ((?!1;|0;)[^;\n]+\([^;\n]*);',r'\1\2;\n\1return;',t,flags=re.M)
     t=re.sub(r'^( *)return [01];',r'\1return;',t,flags=re.M)
     t=re.sub(r'^    default:\n        return;\n(?=    \})','',t,flags=re.M)
@@ -321,11 +321,11 @@ def fin(t):
     for _ in range(3): t=callnames(t)
     t=t.replace('->unk2FE','->m_Id').replace('->unkF0','->m_pPos').replace('pPl->setCatched(','((pl00 *)pPl)->setCatched(')
     t=re.sub(r'((?:->m_Id|m_Id) (?:[=!<>]=?) )(0x[23]\w\w)\b',lambda m:m.group(1)+nm(m.group(2)),t)
-    t=re.sub(r'(field_0x56e--;\n *)\*R\w+ \+= \*R\w+;',r'\1*m_pPos += pPl->field_0x550;',t)
+    t=re.sub(r'(m_StateCount--;\n *)\*R\w+ \+= \*R\w+;',r'\1*m_pPos += pPl->m_FramePosDiff;',t)
     t=re.sub(r'func_002A8608\(this, (0x\w+), (\w+), (\w+), (\w+), (\w+)\)',lambda m:'SetMotionEffect(this, (eEffDataType)%d, (eEffId)%s, %s, (eEspEraseMode)%s, %s)'%(int(m.group(1),0),m.group(2),m.group(3),m.group(4),m.group(5)),t)
     t=re.sub(r'func_0026AA30\((?:this, )?(0x\w+)\)',lambda m:'createWeapon(%s)'%nm(m.group(1)),t)
     t=re.sub(r'(func_0026B240\([^,]*, |func_0026AB20\([^,]*, )(0x\w+)',lambda m:m.group(1)+nm(m.group(2)),t)
-    t=re.sub(r'((?:field_0x564|m_Id|case) (?:(?:[=!]=) )?)(0x[23]\w\w)\b',lambda m:m.group(1)+nm(m.group(2)),t)
+    t=re.sub(r'((?:m_EmKind|m_Id|case) (?:(?:[=!]=) )?)(0x[23]\w\w)\b',lambda m:m.group(1)+nm(m.group(2)),t)
     t=re.sub(r'm_pData->unk([0-9A-F]+) \+ m_pData',lambda m:'m_pData[%d] + (u32)m_pData'%(int(m.group(1),16)//4),t)
     def rn(m):
         ls=[x.strip() for x in m.group(0).strip('\n').split('\n')]; d=dict(re.match(r'(m_Rno\d) = (.*);',x).groups() for x in ls)

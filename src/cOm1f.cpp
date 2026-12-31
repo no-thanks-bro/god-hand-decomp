@@ -52,7 +52,7 @@ int cOm1f::Initialize() {
         m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
         if (m_pDamageGive) {
             m_GiveCollNo = m_pDamageGive->AddDamageCollBox(getParts(PARTS_PRESS)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), giveSize);
-            m_pDamageGive->field_0x46 = 0x54;
+            m_pDamageGive->m_DamageNo = 0x54;
             m_pDamageGive->m_Damage = 9999;
             m_pDamageGive->m_Flag |= 1;
             m_pDamageGive->SetDamageCollActive(false);

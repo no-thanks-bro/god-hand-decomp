@@ -1,0 +1,21 @@
+# names of the members of all objects; `tools/members.py --rename -f process/notes/obj_names.txt --done` brings an older text up
+cGameObj field_0x531 m_RaderMark   # its mark on the map, see cCockRader; -1: none
+cGameObj field_0x550 m_FramePosDiff   # how far it moved in the last frame
+cGameObj field_0x564 m_EmKind   # eObjId of an enemy: many kinds share one m_Id
+cGameObj field_0x56c m_StateWork   # a number for the states, each uses it in its own way
+cGameObj field_0x56e m_StateCount   # another one, mostly the frames for which it still turns or moves with somebody
+cGameObj field_0x580 m_StateVec   # the same as a place, a direction or a speed
+cGameObj field_0x590 m_StateVec2
+cObj field_0x2f0 m_ObjFlag   # CLOTH_..., OBJ_...
+cObj field_0x2fc m_NewNo   # goes up by one with each new object
+cObj field_0x2fd m_Layer   # the part of the room it belongs to, see cSceAtManager::isDisp
+cObj field_0x300 m_NewId   # eObjId with which it was made, setId can change m_Id
+cModel field_0x258 m_IKFlag   # IK_...
+cModel field_0x2bd m_FogType   # FOG_TYPE_...
+cParts field_0xe0 m_JointPos   # the place that the model gives it
+cEmBase field_0x623 m_IsNoClipOut   # it moves and is drawn when it is out of the picture, too
+cEmBase field_0x621 m_StunAct   # which of two buttons is shown when it is stunned
+cEmBase field_0x620 m_IsActBtn   # its button was shown in the last frame: then it counts from farther away
+cDamageUnit field_0x40 m_SeBlk   # the sound of the blow, for cSnd::SeCall; -1: none. A blow hands it and the next two to the one it hits
+cDamageUnit field_0x44 m_SeNo
+cDamageUnit field_0x46 m_DamageNo   # eDamageNo

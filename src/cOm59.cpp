@@ -72,7 +72,7 @@ int cOm59::Initialize() {
     if (m_pDamageGive) {
         m_GiveCollNo = m_pDamageGive->AddDamageCollSphere(getParts(10)->m_Mtx, cVec(0.0f, 0.0f, 1.5f), 2.0f);
         m_GiveCollBoxNo = m_pDamageGive->AddDamageCollBox(getParts(4)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-        m_pDamageGive->field_0x46 = 0x52;
+        m_pDamageGive->m_DamageNo = 0x52;
         m_pDamageGive->m_Damage = 20;
         m_pDamageGive->m_Flag |= 1;
         m_pDamageGive->SetDamageCollActive(false);
@@ -108,7 +108,7 @@ int cOm59::Initialize() {
     bitOn(m_OmFlag, OM_FLAG_TARGET);
     bitOn(m_OmFlag, 10);
     bitOn(m_OmFlag, 12);
-    if (m_EffType != 0x4E2 && m_EffId != 0x101) {
+    if (m_EffType != 0x4E2 && m_EffId != OBJ_ID_PL01) {
         SetEffect(m_EffType, m_EffId, this, 0, 3, (cObj *)0xFFFFFFFF);
     }
     if (m_EffType2 != 0x4E2 && m_EffId2 != 0x101) {

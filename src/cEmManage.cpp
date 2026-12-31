@@ -291,7 +291,7 @@ void cEmManage::ReleaseEmAll() {
     }
     for (cObjBase **p = objbaseArray.begin(); p != objbaseArray.end(); p++) {
         cObj *pObj = (cObj *)*p;
-        if (pObj->m_Id == 0x364) {
+        if (pObj->m_Id == OBJ_ID_OM64) {
             ReleaseObj(pObj);
         }
     }
@@ -348,7 +348,7 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
             if (height > 1.5f) continue;
         }
         f32 size = 0.0f;
-        switch (pEm->field_0x564) {
+        switch (pEm->m_EmKind) {
         case 0x260:
         case 0x264:
         case 0x265:
@@ -362,7 +362,7 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
         diff = Turn_dest(pos, ang, *pEm->getLockOnPos(), PI);
         f32 absDiff = absF(diff);
         if (absDiff > angRange) continue;
-        switch (pEm->field_0x564) {
+        switch (pEm->m_EmKind) {
         case 0x260:
         case 0x264:
         case 0x265:
@@ -461,7 +461,7 @@ cObj *cEmManage::func_00291010(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
             if (height > 1.5f) continue;
         }
         f32 size = 0.0f;
-        switch (pEm->field_0x564) {
+        switch (pEm->m_EmKind) {
         case 0x260:
         case 0x264:
         case 0x265:
@@ -481,7 +481,7 @@ cObj *cEmManage::func_00291010(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
             if (diff > angRange) continue;
         }
         if (type == 4 && pEm->getLockOnPos()->x > 0.0f) continue;
-        switch (pEm->field_0x564) {
+        switch (pEm->m_EmKind) {
         case 0x260:
         case 0x264:
         case 0x265:
@@ -574,7 +574,7 @@ int cEmManage::getKindEmNum(int a, int kind) {
     int num = 0;
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm && pEm->field_0x564 == kind) {
+        if (pEm && pEm->m_EmKind == kind) {
             num++;
         }
     }
@@ -642,7 +642,7 @@ void cEmManage::moveDarkWorld() {
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
         if (pEm == 0) continue;
-        int kind = pEm->field_0x564;
+        int kind = pEm->m_EmKind;
         if ((kind >= 0x220 && kind <= 0x223) || kind == 0x209 || kind == 0x260 || kind == 0x263 || kind == 0x266) {
             on = 1;
             break;
@@ -724,19 +724,19 @@ eObjId cEmManage::getItemObjId(eObjId id) {
         return id;
     }
     if (id < 0x940) {
-        return (eObjId)0x3DA;
+        return OBJ_ID_ITEM_3DA;
     }
     if (id < 0xA00) {
         switch (id) {
         case 0x9C0:
             return (eObjId)0x9C0;
         case 0x9C2:
-            return (eObjId)0x3DC;
+            return OBJ_ID_ITEM_3DC;
         }
         return id;
     }
     if (id < 0xB00) {
-        return (eObjId)0x3DB;
+        return OBJ_ID_ITEM_3DB;
     }
     return OBJ_ID_NONE;
 }
@@ -1187,14 +1187,14 @@ int cEmManage::startPair() {
     pos2 += pos;
     pos2.y = Getplayer()->m_pPos->y;
     if (irand() & 1) {
-        m_pPairEm->field_0x580 = pos;
+        m_pPairEm->m_StateVec = pos;
         setRno(m_pPairEm, 0, 0x3B, 0, 0);
-        m_pPairEm2->field_0x580 = pos2;
+        m_pPairEm2->m_StateVec = pos2;
         setRno(m_pPairEm2, 0, 0x3C, 0, 0);
     } else {
-        m_pPairEm2->field_0x580 = pos;
+        m_pPairEm2->m_StateVec = pos;
         setRno(m_pPairEm2, 0, 0x3B, 0, 0);
-        m_pPairEm->field_0x580 = pos2;
+        m_pPairEm->m_StateVec = pos2;
         setRno(m_pPairEm, 0, 0x3C, 0, 0);
     }
     m_PairReady = 0;
@@ -1227,7 +1227,7 @@ void cEmManage::entryEm270(cEm00 *pEm) {
     if (pEm == 0) {
         return;
     }
-    switch (pEm->field_0x564) {
+    switch (pEm->m_EmKind) {
     case 0x270:
         m_pEm270[1] = pEm;
         break;
@@ -1275,7 +1275,7 @@ int cEmManage::startPair270(cEm00 *pEm) {
         pos.x = -2.0f;
         pos.y = 1.0f;
         pos.z = 12.0f;
-        switch (pEm->field_0x564) {
+        switch (pEm->m_EmKind) {
         case 0x270:
             break;
         case 0x271:
@@ -1310,12 +1310,12 @@ int cEmManage::startPair270(cEm00 *pEm) {
         pos2.z = 3.0f;
         pos2 *= mtx;
         pos2 += pos;
-        pEm->field_0x580 = pos;
+        pEm->m_StateVec = pos;
         setRno(pEm, 0, 0x3D, 0, 0);
         pEm->m_pPairEm = pEm2;
         pEm->m_PairPartnerWait = 300.0f;
         pEm->m_MutekiTime = 30.0f;
-        pEm2->field_0x580 = pos2;
+        pEm2->m_StateVec = pos2;
         setRno(pEm2, 0, 0x3E, 0, 0);
         pEm2->m_pPairEm = pEm;
         pEm2->m_PairPartnerWait = 300.0f;
@@ -1408,22 +1408,22 @@ int cEmManage::startGroup270(int type) {
             pEm = m_pEm270[i];
             if (pEm == 0) continue;
             if (pEm->m_Hp <= 0) continue;
-            switch (pEm->field_0x564) {
+            switch (pEm->m_EmKind) {
             case OBJ_ID_EM70:
             default:
-                pEm->field_0x580 = posLeft;
+                pEm->m_StateVec = posLeft;
                 break;
             case OBJ_ID_EM71:
-                pEm->field_0x580 = posRight;
+                pEm->m_StateVec = posRight;
                 break;
             case OBJ_ID_EM72:
-                pEm->field_0x580 = posLeft2;
+                pEm->m_StateVec = posLeft2;
                 break;
             case OBJ_ID_EM73:
-                pEm->field_0x580 = posRight2;
+                pEm->m_StateVec = posRight2;
                 break;
             case OBJ_ID_EM74:
-                pEm->field_0x580 = pos;
+                pEm->m_StateVec = pos;
                 break;
             }
             setRno(pEm, 0, 0x3F, 0, 0);
@@ -1442,28 +1442,28 @@ int cEmManage::startGroup270(int type) {
             switch (no) {
             case 0:
             default:
-                pEm->field_0x580 = pos;
+                pEm->m_StateVec = pos;
                 pFirst = pEm;
                 setRno(pEm, 0, 0x40, 0, 0);
                 pEm->m_pPairEm = 0;
                 break;
             case 1:
-                pEm->field_0x580 = posLeft;
+                pEm->m_StateVec = posLeft;
                 setRno(pEm, 0, 0x40, 0, 1);
                 pEm->m_pPairEm = pFirst;
                 break;
             case 2:
-                pEm->field_0x580 = posRight;
+                pEm->m_StateVec = posRight;
                 setRno(pEm, 0, 0x40, 0, 2);
                 pEm->m_pPairEm = pFirst;
                 break;
             case 3:
-                pEm->field_0x580 = posLeft2;
+                pEm->m_StateVec = posLeft2;
                 setRno(pEm, 0, 0x40, 0, 3);
                 pEm->m_pPairEm = pFirst;
                 break;
             case 4:
-                pEm->field_0x580 = posRight2;
+                pEm->m_StateVec = posRight2;
                 setRno(pEm, 0, 0x40, 0, 4);
                 pEm->m_pPairEm = pFirst;
                 break;
@@ -1538,22 +1538,22 @@ int cEmManage::startRow270() {
         pEm = m_pEm270[i];
         if (pEm == 0) continue;
         if (pEm->m_Hp <= 0) continue;
-        switch (pEm->field_0x564) {
+        switch (pEm->m_EmKind) {
         case OBJ_ID_EM70:
         default:
-            pEm->field_0x580 = pos2;
+            pEm->m_StateVec = pos2;
             break;
         case OBJ_ID_EM71:
-            pEm->field_0x580 = pos3;
+            pEm->m_StateVec = pos3;
             break;
         case OBJ_ID_EM72:
-            pEm->field_0x580 = pos4;
+            pEm->m_StateVec = pos4;
             break;
         case OBJ_ID_EM73:
-            pEm->field_0x580 = pos5;
+            pEm->m_StateVec = pos5;
             break;
         case OBJ_ID_EM74:
-            pEm->field_0x580 = pos;
+            pEm->m_StateVec = pos;
             break;
         }
         setRno(pEm, 0, 0x41, 0, 0);

@@ -621,7 +621,7 @@ void cWorldLight::Move() {
         if ((*p)->m_ModelFlag & 0x80000) {
             continue;
         }
-        if (!g_SceAt.isDisp((*p)->field_0x2fd)) {
+        if (!g_SceAt.isDisp((*p)->m_Layer)) {
             continue;
         }
         pos = (*p)->getWorldTranslation();

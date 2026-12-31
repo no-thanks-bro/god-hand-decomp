@@ -75,12 +75,12 @@ int cEm7f::Initialize() {
 
     if (setupModel(model, tex, false, false)) {
         ret = 1;
-        field_0x2f0 |= 0x40;
-        field_0x531 = -1;
+        m_ObjFlag |= CLOTH_READY;
+        m_RaderMark = -1;
         m_pParentObj = 0;
         m_ModelFlag |= 0x10000;
         if (getParts(0)) {
-            getParts(0)->field_0xe0 = V0001;
+            getParts(0)->m_JointPos = V0001;
             *getParts(0)->m_pLocalPos = V0001;
         }
         calcParts();
@@ -116,7 +116,7 @@ void cEm7f::Move() {
         R0_scenario();
         break;
     }
-    if (field_0x2f0 & 2) {
+    if (m_ObjFlag & CLOTH_FOLLOW) {
         if (m_pParentObj) {
             cVec diff;
             cParts *root = getParts(0);

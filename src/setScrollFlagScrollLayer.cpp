@@ -307,7 +307,7 @@ cObj *getNearestObj(int id, const cVec *pos, f32 distance) {
 
 void displayScrollLayer(u32 layer, bool on) {
     for (cObj **p = scrArray.begin(); p != scrArray.end(); p++) {
-        if (layer == (*p)->field_0x2fd) {
+        if (layer == (*p)->m_Layer) {
             if (on) {
                 (*p)->m_ModelFlag &= ~2;
             } else {
@@ -319,7 +319,7 @@ void displayScrollLayer(u32 layer, bool on) {
 
 void setAlphaScrollLayer(u32 layer, f32 alpha) {
     for (cObj **p = scrArray.begin(); p != scrArray.end(); p++) {
-        if (layer == (*p)->field_0x2fd) {
+        if (layer == (*p)->m_Layer) {
             (*p)->m_Color.w = alpha;
             ((objScroll *)*p)->m_BaseColor.w = alpha;
         }
@@ -328,7 +328,7 @@ void setAlphaScrollLayer(u32 layer, f32 alpha) {
 
 void setColorScrollLayer(u32 layer, f32 r, f32 g, f32 b) {
     for (cObj **p = scrArray.begin(); p != scrArray.end(); p++) {
-        if (layer == (*p)->field_0x2fd) {
+        if (layer == (*p)->m_Layer) {
             (*p)->m_Color.x = r;
             (*p)->m_Color.y = g;
             (*p)->m_Color.z = b;
@@ -341,7 +341,7 @@ void setColorScrollLayer(u32 layer, f32 r, f32 g, f32 b) {
 
 void setScrollFlagScrollLayer(u32 layer, objScroll::ScrollFlags flag, bool on) {
     for (cObj **p = scrArray.begin(); p != scrArray.end(); p++) {
-        if (layer == (*p)->field_0x2fd) {
+        if (layer == (*p)->m_Layer) {
             if (on == true) {
                 bitOnTop(((objScroll *)*p)->m_ScrollFlag, flag);
             } else {
@@ -354,7 +354,7 @@ void setScrollFlagScrollLayer(u32 layer, objScroll::ScrollFlags flag, bool on) {
 void displayOmLayer(u32 layer, bool on) {
     for (cObjBase **p = objbaseArray.begin(); p != objbaseArray.end(); p++) {
         if (isIdIn((*p)->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
-            if (layer == (*p)->field_0x2fd) {
+            if (layer == (*p)->m_Layer) {
                 if (on) {
                     (*p)->m_ModelFlag &= ~2;
                 } else {
@@ -368,7 +368,7 @@ void displayOmLayer(u32 layer, bool on) {
 void SetSuspendScrollLayerAll(const u32 *pBit) {
     for (cObj **p = scrArray.begin(); p != scrArray.end(); p++) {
         cObj *pObj = *p;
-        if (pBit[pObj->field_0x2fd >> 5] & (0x80000000 >> (pObj->field_0x2fd & 31))) {
+        if (pBit[pObj->m_Layer >> 5] & (0x80000000 >> (pObj->m_Layer & 31))) {
             pObj->m_ModelFlag |= cObj::MODEL_SUSPEND;
         } else {
             pObj->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
@@ -378,7 +378,7 @@ void SetSuspendScrollLayerAll(const u32 *pBit) {
 
 void GetViewScrollIdAll(u32 *pBit) {
     for (cObj **p = scrArray.begin(); p != scrArray.end(); p++) {
-        u32 layer = (*p)->field_0x2fd;
+        u32 layer = (*p)->m_Layer;
         if (layer < 256 && ((*p)->m_ModelFlag & 2)) {
             bitOnTop(pBit, layer);
         }
@@ -388,7 +388,7 @@ void GetViewScrollIdAll(u32 *pBit) {
 void SetViewScrollIdAll(const u32 *pBit) {
     for (cObj **p = scrArray.begin(); p != scrArray.end(); p++) {
         cObj *pObj = *p;
-        u32 layer = pObj->field_0x2fd;
+        u32 layer = pObj->m_Layer;
         if (layer < 256) {
             if (pBit[layer >> 5] & (0x80000000 >> (layer & 31))) {
                 pObj->m_ModelFlag |= 2;
@@ -774,23 +774,23 @@ void SetActionCatch(cEm00 *pEm) {
     }
     if (IS_ACT_ENABLE(pl)) {
         f32 range;
-        switch (pEm->field_0x564) {
+        switch (pEm->m_EmKind) {
         default:
             range = 4.0f;
-            if (pEm->field_0x620) {
+            if (pEm->m_IsActBtn) {
                 range = 9.0f;
             }
             break;
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
             range = 25.0f;
-            if (pEm->field_0x620) {
+            if (pEm->m_IsActBtn) {
                 range = 49.0f;
             }
             break;
         case OBJ_ID_EM6A:
             range = 100.0f;
-            if (pEm->field_0x620) {
+            if (pEm->m_IsActBtn) {
                 range = 144.0f;
             }
             break;
@@ -810,7 +810,7 @@ void SetActionCatch(cEm00 *pEm) {
         }
         cVec from;
         cVec to;
-        switch (pEm->field_0x564) {
+        switch (pEm->m_EmKind) {
         case OBJ_ID_EM60:
         case OBJ_ID_EM64:
         case OBJ_ID_EM65:
@@ -826,8 +826,8 @@ void SetActionCatch(cEm00 *pEm) {
             }
             break;
         }
-        pEm->field_0x620 = 1;
-        switch (pEm->field_0x564) {
+        pEm->m_IsActBtn = 1;
+        switch (pEm->m_EmKind) {
         default:
             g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_13, ACT_BTN_TYPE_0, (void *)actCatched29, pEm, ACT_FUNC_CALL);
             break;
@@ -853,7 +853,7 @@ void SetActionCatch(cEm00 *pEm) {
             g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_16, ACT_BTN_TYPE_0, (void *)actCatched31, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM46:
-            switch (pEm->field_0x621) {
+            switch (pEm->m_StunAct) {
             case 0:
             default:
                 g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_38, ACT_BTN_TYPE_0, (void *)actCatched32, pEm, ACT_FUNC_CALL);
@@ -919,7 +919,7 @@ void SetActionCatch(cEm00 *pEm) {
         case OBJ_ID_EM4A:
         case OBJ_ID_EM4B:
         case OBJ_ID_EM5B:
-            switch (pEm->field_0x621) {
+            switch (pEm->m_StunAct) {
             case 0:
             default:
                 g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_13, ACT_BTN_TYPE_0, (void *)actCatched29, pEm, ACT_FUNC_CALL);

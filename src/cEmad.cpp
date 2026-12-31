@@ -37,7 +37,7 @@ cEmad::~cEmad() {
 
 int cEmad::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_Set = *pSet;
-    field_0x564 = pSet->m_Kind;
+    m_EmKind = pSet->m_Kind;
     EspSys.effDataRegist((eEffDataType)EFF_DATA, (void *)(m_pData[4] + (u32)m_pData));
 
     /* it is gone from a room for good */
@@ -98,9 +98,9 @@ int cEmad::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     calcParts();
     m_IK.InverseKinematics(this);
     calcWorldParts();
-    field_0x258 |= 0x80000000;
+    m_IKFlag |= IK_OFF;
     setRotationOrder(4);
-    field_0x531 = 0;
+    m_RaderMark = 0;
     KageInit(m_KageWork, HUMAN_SHADOWLIST);
     SetEffect((eEffDataType)EFF_DATA, eEffId_1, this, 0, -1, (cObj *)0xFFFFFFFF);
     m_SeId = (eSndId)0;

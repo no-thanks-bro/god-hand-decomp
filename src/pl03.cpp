@@ -128,14 +128,14 @@ void pl03::checkDamage() {
             if (damage > 0) {
                 CoreSave.addGameLevelPoint(-320);
             }
-            int blk = m_pDmgTake->field_0x40;
-            s16 no = m_pDmgTake->field_0x44;
+            int blk = m_pDmgTake->m_SeBlk;
+            s16 no = m_pDmgTake->m_SeNo;
             if (blk != -1) {
                 Snd.SeCall((eSeBlk)blk, no, *this, 0, 0, 0, 0);
             } else {
                 Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
             }
-            switch (m_pDmgTake->field_0x46) {
+            switch (m_pDmgTake->m_DamageNo) {
             default: {
                 cParts *parts = getParts(4);
                 if (parts) {
@@ -164,7 +164,7 @@ void pl03::checkDamage() {
             }
             m_MutekiTime = 5.0f;
             pl->clearMotionCam(0, 0);
-            if (m_pDmgTake->field_0x46 == 0x48 || m_pDmgTake->field_0x46 == 0x52) {
+            if (m_pDmgTake->m_DamageNo == 0x48 || m_pDmgTake->m_DamageNo == 0x52) {
                 g_EmManage.SetPlBombHit();
             }
             if (pl->m_Hp > 0) {

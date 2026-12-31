@@ -125,7 +125,7 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `config/symbols/cEm00.csv` has all of them with their class and parameters (`R0_act__5cEm00`), and the `INCLUDE_ASM` lines use these names. A changed parameter type: change the line in the table, the header and
   the `INCLUDE_ASM` line together (`tools/rename_func.py` refuses names of the form `func_ADDRESS__...`; a real name goes through it).
   0x2022d0 is `setup`, 0x268500 `vfunc_20`, 0x26f200 `setAnger`, 0x26f2b8 `isDamage`, 0x26f2f0 `vfunc_26`, 0x26f318 `isDeadHit`, 0x2767e0 `getDamageTake` (inline).
-- A test of the kind with `xori; bnez` is `isKind(OBJ_ID_EM11)` (inline, `cEm00.h`); `field_0x564 == x` gives `li; bne`.
+- A test of the kind with `xori; bnez` is `isKind(OBJ_ID_EM11)` (inline, `cEm00.h`); `m_EmKind == x` gives `li; bne`.
 - `getParts(n)` whose result is copied once more (`lw v0; daddu a0,v0`), the last one of a row not: one variable `pParts` for all, filled by `getBodyParts(n)` (inline, `cEm00.h`).
 - `slti 0x216; beqz; slti 0x214` (the upper limit first) is a `switch` with the two kinds. `objId.h` has all kinds from `OBJ_ID_EM00` to `OBJ_ID_EM7E` and those of `cOmWeapon`.
 - A static number loaded again after each store to a member: an inline function with `const f32 &` parameters (`mixColor`).
@@ -177,7 +177,7 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - An absolute angle: `absF(ang)` (`turn.h`), in all states. The game negates into another register (`mov.s f3,f2; neg.s f3,f2`)? The variable is used once more behind the test: the next `Turn_dest` or a distance goes into the same variable (0x217560, 0x216760, 0x224a28).
 - `if (level == 5) x = m_MotionSpeed * 0.6f; else x = m_MotionSpeed * 0.3f;`: both arms whole. The arm with the `b` in front of the other stands first in the source.
 - `beq kind,0x21E; slti kind,0x21F; bnez default; beq 0x22F`: a `switch` with a third kind below that does the same as the default: `case OBJ_ID_EM00: default: .. case OBJ_ID_EM1E: case OBJ_ID_EM2F:` (0x216b58; which kind it is, nobody can see).
-- `field_0x330 = m_WorkVec[0] * m_MotionSpeed;` and `field_0x580 * m_MotionSpeed` are the speed of a run or jump. The start of a jump: `x = 0; y = ..; z = ..;` of `field_0x580` in this order, `m_WorkTime[0]` and `m_WorkI[0]` behind it.
+- `field_0x330 = m_WorkVec[0] * m_MotionSpeed;` and `m_StateVec * m_MotionSpeed` are the speed of a run or jump. The start of a jump: `x = 0; y = ..; z = ..;` of `m_StateVec` in this order, `m_WorkTime[0]` and `m_WorkI[0]` behind it.
 - `setAttack` (a call) between `getMotionFlag()` and `SetMotion`: the numbers of the motion stand in the call of `SetMotion`; only plain stores between want `motion = ..; seq = ..;` in front.
 - `tagEFF_PARAM param; param.field_0x40 = m_Scale.y;` is the group of stores at the top of 0x224a28 (the effects of a big enemy).
 - `canAttackAtLevel()` (inline) is the `switch` over the level with `sltiu m_NearerNum, 2 / 3 / 3 / 100`; before `setNextAttack()` in the waiting and turning states.
@@ -215,7 +215,7 @@ First 0x208be0, 0x20f3c0 and the small functions called by many (names and membe
 - `ArenaCenter` (0x5850b0) is `extern` until the destructor is C++; the definitions of it and of the seven places at 0x585040 wait in `process/parked/cEm00/static_init.cpp` (they match). The three `..ArenaEdge(ang)` keep him on the circle of 26 m around the middle.
 - Near: `ckJumpUp` (90%, one more `absF` in the other form, the second `return 0` in front of the good case), 0x249960 (94%: the game keeps the address of `g_HeatSys` in a register, `lbu 0x10`).
 - A static vector `= cVec(..)` and `(..)` differ in the initialisation: `sw $zero` for each 0 needs the first form.
-- `pPl->m_Rno2` and `m_Hp` are read in the states that hold the player (0x235db8 to 0x2397c0): `setEscapeActBtn()` shows the button, `m_Pad[0].m_Push` takes 1 (buttons) or 4 (sticks) from `m_StateTimer`, `field_0x56e` frames he is moved by `field_0x550` of the player.
+- `pPl->m_Rno2` and `m_Hp` are read in the states that hold the player (0x235db8 to 0x2397c0): `setEscapeActBtn()` shows the button, `m_Pad[0].m_Push` takes 1 (buttons) or 4 (sticks) from `m_StateTimer`, `m_StateCount` frames he is moved by `m_FramePosDiff` of the player.
 
 ## cEm00: functions
 address, size in bytes, what is visible
@@ -708,7 +708,7 @@ address, size in bytes, what is visible
   a flag that is set by several tests: `isEnd = 0; if (flag) { isEnd = 1; }`; a clamp `hp -= damage; if (hp <= 0) { hp = 0; } setHp(hp);` with `int hp`; the arms of a small `switch` in the order `case 4: .. case 5: .. default:` (0x2367c0).
 - Names of the states: `R1_catchNN` of `cEm00` holds the player while the player is in `R1_catchedNN` of `pl00` (0x234d30, state 75, chooses the pair by kind); `m_Rno1` is the place in the table 0x3bf1c8.
 - `process/tools/em_vec.py 0xADDR` prints the vector operations in words; `em_post.py` now writes counters of time, `normalize()`, matrices and pairs of motion and sequence.
-- `field_0x568` of `cEmManage` is the partner that `OBJ_ID_EM1C` waits for, `field_0x56c` that of `OBJ_ID_EM08` (0x241500: both wait until the other is dead, then state 117); 0x241908 is the third, it waits for both or for a time by level.
+- `field_0x568` of `cEmManage` is the partner that `OBJ_ID_EM1C` waits for, `m_StateWork` that of `OBJ_ID_EM08` (0x241500: both wait until the other is dead, then state 117); 0x241908 is the third, it waits for both or for a time by level.
 - What was left by hand in 11 of them (0x22d938 to 0x24b660), beside the list above: `c1 0x504` behind a distance is `dist = fpuSqrt(..); dist -= 3.0f;` (two statements); a matrix and a vector next to each other in one arm: `sceVu0ApplyMatrix(pos, mtx, pos)`;
   a row of `getKindEmNum`: `num = ..; num += ..;`; `motion = ..; seq = ..;` stand in front of a change of `m_Rot.y`; `lui 0xBF06` with `add.s` is `m_Rot.y += -PI / 6.0f`; a store that both arms end with stands in both when the game loads its number twice;
   vectors that only one arm uses are declared in it (else their `sqc2 $vf0` moves the first statements); `func_00248738` and `func_00248058` (now `R1_step`, `R1_waitAndStep`) repeat each other.
@@ -740,7 +740,7 @@ address, size in bytes, what is visible
 - `m_Rot.y += ang; m_WorkTime[0] -= ang;` in this order, `ang` declared in the block of each `case`.
 - `switch (irand() % n)`: `case 0: default:` with one body, first, then 1, 2, 3 (a draft shows the default behind them, or without `case 0`); `process/tools/em_norm.py` puts it right. Both states with 40 motions
   (`R1_taunt`, `R1_tauntFar`) matched by that alone. A table over the kinds that begins at 0x202: `case OBJ_ID_EM02: case OBJ_ID_EM03:` in front of the outer `default:`.
-- `field_0x580 = a - b` and a step: `pos = field_0x580 * 0.1f * m_MotionSpeed; *m_pPos += pos; field_0x580 -= pos;` with one `pos` for the function; `start`, `end`, `hit` of a `ChkLine` in the block of the `if`.
+- `m_StateVec = a - b` and a step: `pos = m_StateVec * 0.1f * m_MotionSpeed; *m_pPos += pos; m_StateVec -= pos;` with one `pos` for the function; `start`, `end`, `hit` of a `ChkLine` in the block of the `if`.
   Two vectors turned by one matrix: `start *= mtx; end *= mtx;` when the game makes their addresses anew, `sceVu0ApplyMatrix(pos, mtx, pos)` when it keeps them.
 - 0x5368d4a1 is `999999.9f * 999999.9f`; the factor 0.007352941 of a jump is `1.0f / 136.0f`.
 - An angle to one side and the other: `m_WorkTime[0] = m_Rot.y + PI / 4.0f;` and `m_Rot.y + -PI / 4.0f` (not `- PI / 4.0f`), then `Adjust_theta` in both arms (`R1_turnBlow`).

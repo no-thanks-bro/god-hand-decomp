@@ -74,7 +74,7 @@ void R608End();
 
 void R608Init() {
     Room() = new cR608;
-    g_DataManager.loadWait((eObjId)0x3AF, RoomHeap, true);
+    g_DataManager.loadWait(OBJ_ID_OMAF, RoomHeap, true);
     Sce()->taskExec(taskSave, -1);
     initBridge();
     initFloat();

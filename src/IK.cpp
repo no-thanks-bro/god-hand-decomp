@@ -45,7 +45,7 @@ f32 V1001[4] = {1.0f, 0.0f, 0.0f, 1.0f};
 f32 V0101[4] = {0.0f, 1.0f, 0.0f, 1.0f};
 f32 V0011[4] = {0.0f, 0.0f, 1.0f, 1.0f};
 
-/* the fog of a model with cModel::field_0x2bd: black for 1, white for 2 */
+/* the fog of a model with cModel::m_FogType: black for 1, white for 2 */
 extern f32 D_003C3D20; /* where it begins */
 extern f32 D_003C3D24; /* where it ends */
 extern FOG_COLOR D_003C3D28;
@@ -213,7 +213,7 @@ void IK::InverseKinematics(cObjBase *obj) {
                 drawLocator(obj->m_Mtx, 0.3f);
                 Circle_line2(target, 0.1f, 0x809314FF, true, 1);
             }
-            if (obj->field_0x258 >= 0) {
+            if (obj->m_IKFlag >= 0) {
                 int isHit;
                 {
                     cVec hit(target);
@@ -227,7 +227,7 @@ void IK::InverseKinematics(cObjBase *obj) {
                         Circle_line2(hit, 0.15f, 0x8000FFFF, true, 1);
                         drawArrow3D(hit, hit + cVec(0.0f, pEnd->m_pLocalPos->y, 0.0f), 0.0f, 0x8000FFFF);
                     }
-                    if (!(obj->field_0x258 & 0x40000000)) {
+                    if (!(obj->m_IKFlag & cModel::IK_NO_LIFT)) {
                         f32 lift = hit.y - target.y + pEnd->m_pLocalPos->y * obj->m_Scale.y;
                         lift -= pFirst->m_FootLift;
                         if (fpuAbs(move.y) <= 0.01f) {
@@ -429,7 +429,7 @@ void updateMeshPacket(cModel *pModel, MESH *pMesh) {
     if (pMesh->m_Flag & MESH::MESH_8000) {
         sceVu0UnitMatrix(pVu->mtx);
     }
-    if (pModel->field_0x2bd == 0) {
+    if (pModel->m_FogType == cModel::FOG_TYPE_ROOM) {
         if ((pMesh->m_Flag & MESH::FOG_OFF) || bitCk(Sys.m_Flag58c, cSys::NO58C_NO_FOG)) {
             setFogDepth(pVu, 3000000.0f, 4000000.0f);
         } else if (pMesh->m_Flag & MESH::FOG_4) {
@@ -460,12 +460,12 @@ void updateMeshPacket(cModel *pModel, MESH *pMesh) {
             World_light_work.getFogRate((cVec *)pVu->mtx, &pModel->m_pPacket[frame]->m_FogCol);
         }
     } else {
-        if (pModel->field_0x2bd == 1) {
+        if (pModel->m_FogType == cModel::FOG_TYPE_BLACK) {
             pModel->m_pPacket[frame]->m_FogCol = SCE_GS_SET_FOGCOL(D_003C3D28.r, D_003C3D28.g, D_003C3D28.b);
             pVu->mtx[0][3] = (testFogNear() / (testFogFar() - testFogNear()) + 1.0f) * 255.0f;
             pVu->mtx[1][3] = -255.0f / (testFogFar() - testFogNear());
         }
-        if (pModel->field_0x2bd == 2) {
+        if (pModel->m_FogType == cModel::FOG_TYPE_WHITE) {
             pModel->m_pPacket[frame]->m_FogCol = SCE_GS_SET_FOGCOL(D_003C3D30.r, D_003C3D30.g, D_003C3D30.b);
             pVu->mtx[0][3] = (testFogNear() / (testFogFar() - testFogNear()) + 1.0f) * 255.0f;
             pVu->mtx[1][3] = -255.0f / (testFogFar() - testFogNear());

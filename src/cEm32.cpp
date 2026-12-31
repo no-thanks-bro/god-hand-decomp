@@ -41,7 +41,7 @@ cEm32::~cEm32() {
 }
 
 int cEm32::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
-    field_0x564 = pSet->m_Kind;
+    m_EmKind = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }
@@ -49,7 +49,7 @@ int cEm32::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     setRno(this, 0, 0, 0, 0);
     m_pParent = 0;
     m_ParentParts = 0;
-    if (field_0x564 == OBJ_ID_EM32) {
+    if (m_EmKind == OBJ_ID_EM32) {
         sitDown();
     }
     SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 0, 0.0f, 0, 0);
@@ -58,12 +58,12 @@ int cEm32::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_IK.InverseKinematics(this);
     calcWorldParts();
     m_HpBarOff = 1;
-    field_0x531 = -1;
+    m_RaderMark = -1;
     g_CollSolidManage.SetActive(this, false);
     setRotationOrder(4);
     initHp(this, 1);
     m_pDamageTake = 0;
-    if (field_0x564 != OBJ_ID_EM32) {
+    if (m_EmKind != OBJ_ID_EM32) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
         m_DamageTakeColl = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
@@ -117,7 +117,7 @@ void cEm32::Move() {
 }
 
 void cEm32::checkDamage() {
-    if (field_0x564 != OBJ_ID_EM32 && m_Hp > 0) {
+    if (m_EmKind != OBJ_ID_EM32 && m_Hp > 0) {
         if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
             setRno(this, 0, 1, 0, 0);
         }
@@ -187,10 +187,10 @@ void cEm32::R1_move_flyAway() {
     case 0:
         SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkTime[0] = 1.0f;
-        field_0x580.x = 0.0f;
-        field_0x580.y = 0.1f;
-        field_0x580.z = 0.1f;
-        switch (field_0x2fc & 7) {
+        m_StateVec.x = 0.0f;
+        m_StateVec.y = 0.1f;
+        m_StateVec.z = 0.1f;
+        switch (m_NewNo & 7) {
         case 0:
         default:
             m_WorkTime[1] = 16.0f;
@@ -217,7 +217,7 @@ void cEm32::R1_move_flyAway() {
             m_WorkTime[1] = 15.0f;
             break;
         }
-        switch ((u8)(field_0x2fc % 3)) {
+        switch ((u8)(m_NewNo % 3)) {
         case 0:
         default:
             m_WorkTime[2] = PI / 256.0f;
@@ -237,11 +237,11 @@ void cEm32::R1_move_flyAway() {
         SetMotionStep(this, m_MotionSpeed * m_WorkTime[0]);
         moveMotion(this);
         if (m_pPos->y - Getplayer()->m_pPos->y > m_WorkTime[1]) {
-            field_0x580.y = 0.0f;
+            m_StateVec.y = 0.0f;
         } else {
-            field_0x580.y = 0.1f;
+            m_StateVec.y = 0.1f;
         }
-        m_MotionPosDiff = field_0x580 * (m_MotionSpeed * m_WorkTime[0]);
+        m_MotionPosDiff = m_StateVec * (m_MotionSpeed * m_WorkTime[0]);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         break;
@@ -305,9 +305,9 @@ void cEm32::R1_move_flyRound() {
     case 2:
         SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkTime[0] = 1.0f;
-        field_0x580.x = 0.0f;
-        field_0x580.y = 0.0f;
-        field_0x580.z = 0.1f;
+        m_StateVec.x = 0.0f;
+        m_StateVec.y = 0.0f;
+        m_StateVec.z = 0.1f;
         m_WorkTime[1] = 450.0f;
         m_Rno2++;
     case 3:
@@ -320,7 +320,7 @@ void cEm32::R1_move_flyRound() {
             }
         }
         moveMotion(this);
-        m_MotionPosDiff = field_0x580 * m_MotionSpeed;
+        m_MotionPosDiff = m_StateVec * m_MotionSpeed;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         m_WorkTime[1] -= m_MotionSpeed;
@@ -342,7 +342,7 @@ void cEm32::R1_move_flyRound() {
             }
         }
         moveMotion(this);
-        m_MotionPosDiff = field_0x580 * m_MotionSpeed;
+        m_MotionPosDiff = m_StateVec * m_MotionSpeed;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (dist < 0.25f) {

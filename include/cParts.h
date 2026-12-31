@@ -66,7 +66,7 @@ public:
     cMatrix m_Mtx;         /* 0x080 */
     cVec m_InvBasePos;     /* 0x0C0: translation of the inverse of m_Mtx in the pose of the data file */
     cVec *m_pLocalPos;     /* 0x0D0: the translation of m_LocalMtx */
-    cVec field_0xe0;       /* 0x0E0 */
+    cVec m_JointPos;       /* 0x0E0: the place that the model gives it */
     cVec *m_pPos;          /* 0x0F0: the translation of m_Mtx */
     cVec m_Rot;            /* 0x100 */
     cVec m_Scale;          /* 0x110 */

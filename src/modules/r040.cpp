@@ -765,7 +765,7 @@ static int getKindEmNum(int kind) {
 
     for (EM_NODE *p = g_EmManage.m_List.m_pTop; p; p = p->m_pNext) {
         cEmBase *em = p->m_pEm;
-        if (em && em->checkDeadFlag() != true && em->m_Hp > 0 && em->field_0x564 == kind) {
+        if (em && em->checkDeadFlag() != true && em->m_Hp > 0 && em->m_EmKind == kind) {
             num++;
         }
     }

@@ -104,7 +104,7 @@ void cOl40::checkPartDamage() {
             if (m_pDamageTake[i] && m_PartWait[i] == 0.0f && isTaken(m_pDamageTake[i])) {
                 subPartHp(i, m_Damage);
                 /* how long the part cannot be hit again, by the kind of the blow */
-                switch (m_pDamageTake[PART_ALL]->field_0x46) {
+                switch (m_pDamageTake[PART_ALL]->m_DamageNo) {
                 case 26:
                 case 27:
                 case 28:

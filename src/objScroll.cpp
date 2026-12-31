@@ -26,7 +26,7 @@ int objScroll::Initialize() {
     m_Rno2 = 0;
     m_Rno3 = 0;
     m_IsInit = 1;
-    field_0x2f0 |= 0x800;
+    m_ObjFlag |= 0x800;
     field_0x32e = 0xFF;
     field_0x330 = 0xFFFF;
     setMeshRefTag(10);

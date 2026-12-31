@@ -39,3 +39,4 @@
   - A function that returns 0 or 1 and is only tested says nothing between `bool` and `int`.
 - Open in the table: the 6 constructors with arguments, the named slots, the pointers whose class is not proven (`Getplayer`, `cEmManage::GetEm`, `cObjBaseArray::SearchOM`, `CreateObj`, `cModel::getMeshPtr`, `cRoomSave::getFree`), the plain
   setters of attack values of `pl00` (0x10a408, 0x10a420: 0x1660 to 0x1682) and `cEm00` (0x2609a8 both, 0x2609e0, 0x2609f8: 0x1870 to 0x1894; power, kind and three more).
+- Members of all objects (`cGameObj`, `cObj`, `cModel`, `cEmBase`, `cDamageUnit`): `process/notes/obj_names.txt`, for `tools/members.py --rename -f ... --done` on an older text.

@@ -207,28 +207,28 @@ void cGame::roomInit() {
         switch (costume) {
         default:
         case 0:
-            loadPlayer((eObjId)0x100);
+            loadPlayer(OBJ_ID_PL00);
             break;
         case 1:
-            loadPlayer((eObjId)0x102);
+            loadPlayer(OBJ_ID_PL02);
             break;
         case 2:
-            loadPlayer((eObjId)0x105);
+            loadPlayer(OBJ_ID_PL05);
             break;
         case 3:
-            loadPlayer((eObjId)0x10F);
+            loadPlayer(OBJ_ID_PL0F);
             break;
         case 4:
-            loadPlayer((eObjId)0x107);
+            loadPlayer(OBJ_ID_PL07);
             break;
         case 5:
-            loadPlayer((eObjId)0x110);
+            loadPlayer(OBJ_ID_PL10);
             break;
         case 6:
-            loadPlayer((eObjId)0x10E);
+            loadPlayer(OBJ_ID_PL0E);
             break;
         case 7:
-            loadPlayer((eObjId)0x111);
+            loadPlayer(OBJ_ID_PL11);
             break;
         }
         CoreSave.initCostumeNo(costume);

@@ -149,7 +149,7 @@ void cCockRader::move() {
             m_Mark[num].color = 0x80808080;
         }
         m_Mark[num].type = obj->getRaderMark();
-        if (obj->field_0x564 == OBJ_ID_EM6A) {
+        if (obj->m_EmKind == OBJ_ID_EM6A) {
             m_Mark[num].color = 0x80808080;
         }
         num++;

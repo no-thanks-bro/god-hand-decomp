@@ -174,7 +174,7 @@ int MessScript::startSpeakerNoSe() {
 void MessScript::setSpeaker() {
     setObj(getSpeaker((const char *)&m_pScript[1]));
     field_0x3c = 0;
-    if (m_pObj != NULL && m_pObj->m_Id == 0x102) {
+    if (m_pObj != NULL && m_pObj->m_Id == OBJ_ID_PL02) {
         m_Kind = KIND_NONE;
     }
 }

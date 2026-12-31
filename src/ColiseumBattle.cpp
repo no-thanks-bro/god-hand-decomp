@@ -632,7 +632,7 @@ void ColiseumBattle::InitFence() {
         m_pFenceDmg[i] = g_DmgManage.CreateDamageGive(DMG_KIND_3, 0);
         if (m_pFenceDmg[i]) {
             m_pFenceDmg[i]->AddDamageCollSphere(ZeroMat, cVec(0.0f, 0.0f, 0.0f), 1.0f);
-            m_pFenceDmg[i]->field_0x46 = 0x55;
+            m_pFenceDmg[i]->m_DamageNo = 0x55;
             m_pFenceDmg[i]->m_Damage = 100;
             m_pFenceDmg[i]->SetDamageCollActive(false);
             m_pFenceDmg[i]->m_Flag |= 1;

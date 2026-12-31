@@ -539,8 +539,8 @@ void cEventActor::moveCreateObj() {
         if (!isPack && !g_DataManager.seeDataAddress((eObjId)id)) {
             pWork->m_Flag |= cEventActorWork::FLAG_DATA;
         }
-        if (id == 0x500) {
-            pWork->m_pObj = (cObjSimple *)searchObj((eObjId)0x500);
+        if (id == OBJ_ID_EF) {
+            pWork->m_pObj = (cObjSimple *)searchObj(OBJ_ID_EF);
             if (pWork->m_pObj) {
                 continue;
             }
@@ -569,7 +569,7 @@ void cEventActor::moveCreateObj() {
         if (pObj) {
             pObj->m_pHeap = &RoomHeap;
             pWork->m_pObj->m_ModelFlag |= cObj::MODEL_SUSPEND;
-            pWork->m_pObj->field_0x2f0 |= 0x1000;
+            pWork->m_pObj->m_ObjFlag |= cObj::OBJ_NO_HP_BAR;
             if (!ExtraInitialize((eObjId)pWork->m_Id, i)) {
                 delObj(pWork->m_pObj);
                 pWork->m_pObj = 0;
@@ -593,7 +593,7 @@ void cEventActor::moveCreateObj() {
     if (pPaper && !(pPaper->m_ModelFlag & cObj::MODEL_SUSPEND)) {
         for (cObj **p = objArray.begin(); p != objArray.end(); p++) {
             cObj *pObj = *p;
-            if (pObj->m_Id == 0x376) {
+            if (pObj->m_Id == OBJ_ID_OM76) {
                 objArray.erase(p);
                 objArray.insert(objArray.end(), pObj);
                 break;
@@ -823,7 +823,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         pJacket->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
         pJacket->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         pJacket->SetParent(pWork->m_pObj, 17);
-        pJacket->field_0x2f0 |= cObj::CLOTH_RESET;
+        pJacket->m_ObjFlag |= cObj::CLOTH_RESET;
         pJacket->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         cOmWeapon *pPaper = (cOmWeapon *)((pl00 *)pPl)->m_pPaper;
         if (pPaper) {
@@ -884,7 +884,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         pJacket->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
         pJacket->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         pJacket->SetParent(pWork->m_pObj, 17);
-        pJacket->field_0x2f0 |= cObj::CLOTH_RESET;
+        pJacket->m_ObjFlag |= cObj::CLOTH_RESET;
         pJacket->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         pWork->m_ChildId = 0x102;
         pWork->m_pChild = pJacket;
@@ -971,7 +971,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
                 break;
             }
             ((cEm53 *)pChild)->SetParent(pWork->m_pObj, 2);
-            pChild->field_0x2f0 |= cObj::CLOTH_RESET;
+            pChild->m_ObjFlag |= cObj::CLOTH_RESET;
             pChild->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         }
         pWork->m_ChildId = OBJ_ID_EM53;
@@ -1003,13 +1003,13 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         ret = linkType1(getObjPtr(0x620, 0), pWork->m_pObj);
         break;
     case 0x625:
-        pChild = CreateEventObj((eObjId)0x628, OBJ_ID_NONE);
+        pChild = CreateEventObj(OBJ_ID_EL28, OBJ_ID_NONE);
         if (pChild) {
             if (!pChild->Initialize()) {
                 break;
             }
             ((cEm57 *)pChild)->SetParent(pWork->m_pObj, 17);
-            pChild->field_0x2f0 |= cObj::CLOTH_RESET;
+            pChild->m_ObjFlag |= cObj::CLOTH_RESET;
             pChild->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         }
         pWork->m_ChildId = OBJ_ID_EM57;
@@ -1063,7 +1063,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
                 break;
             }
             ((cEm12 *)pChild)->SetParent(pWork->m_pObj, 2);
-            pChild->field_0x2f0 |= cObj::CLOTH_RESET;
+            pChild->m_ObjFlag |= cObj::CLOTH_RESET;
             pChild->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         }
         pWork->m_ChildId = OBJ_ID_EM12;
@@ -1095,7 +1095,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         ret = 1;
         break;
     case OBJ_ID_EM60:
-        pChild = CreateEventObj((eObjId)0x374, OBJ_ID_NONE);
+        pChild = CreateEventObj(OBJ_ID_OM74, OBJ_ID_NONE);
         if (pChild) {
             if (!pChild->Initialize()) {
                 break;
@@ -1139,7 +1139,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         if (pWork->m_pObj) {
             pWork->m_pObj->setMeshDisplay("magic-h", false);
         }
-        pChild = CreateEventObj((eObjId)0x36E, OBJ_ID_NONE);
+        pChild = CreateEventObj(OBJ_ID_OM6E, OBJ_ID_NONE);
         if (pChild) {
             if (!pChild->Initialize()) {
                 break;
@@ -1228,7 +1228,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
 /* GUESS: the name */
 static inline void hangJacket(pl01 *pJacket, cObj *pParent) {
     pJacket->SetParent(pParent, 17);
-    pJacket->field_0x2f0 |= cObj::CLOTH_RESET;
+    pJacket->m_ObjFlag |= cObj::CLOTH_RESET;
 }
 
 void cEventActor::ExtraRelease(int no) {
@@ -1391,10 +1391,10 @@ void cEventActorWork::movePlayMotion() {
     if (pObj->m_pMesh) {
         if (EventEnv.m_CutFrame == 0.0f) {
             if (pObj->m_ModelFlag & cObj::MODEL_SUSPEND) {
-                pObj->field_0x2f0 |= cObj::CLOTH_RESET;
+                pObj->m_ObjFlag |= cObj::CLOTH_RESET;
             } else {
                 isFirst = true;
-                pObj->field_0x2f0 |= cObj::CLOTH_RESET;
+                pObj->m_ObjFlag |= cObj::CLOTH_RESET;
             }
         }
         pObj->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
@@ -1582,9 +1582,9 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         if (pChild && disp) {
             if (EventEnv.m_CutFrame == 0.0f) {
                 if (first) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_FOLLOW;
+                    pChild->m_ObjFlag |= cObj::CLOTH_FOLLOW;
                 } else if (!pMainOld) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_RESET;
+                    pChild->m_ObjFlag |= cObj::CLOTH_RESET;
                 }
             }
             showObj(pChild);
@@ -1605,9 +1605,9 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         if (pChild && disp) {
             if (EventEnv.m_CutFrame == 0.0f) {
                 if (first) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_FOLLOW;
+                    pChild->m_ObjFlag |= cObj::CLOTH_FOLLOW;
                 } else if (!pMainOld) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_RESET;
+                    pChild->m_ObjFlag |= cObj::CLOTH_RESET;
                 }
             }
             showObj(pChild);
@@ -1631,9 +1631,9 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         if (pChild) {
             if (disp) {
                 if (first) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_FOLLOW;
+                    pChild->m_ObjFlag |= cObj::CLOTH_FOLLOW;
                 } else if (pChild->m_ModelFlag & cObj::MODEL_SUSPEND) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_RESET;
+                    pChild->m_ObjFlag |= cObj::CLOTH_RESET;
                 }
                 showObj(pChild);
             } else {
@@ -1647,9 +1647,9 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         if (pChild) {
             if (disp) {
                 if (first) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_FOLLOW;
+                    pChild->m_ObjFlag |= cObj::CLOTH_FOLLOW;
                 } else if (pChild->m_ModelFlag & cObj::MODEL_SUSPEND) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_RESET;
+                    pChild->m_ObjFlag |= cObj::CLOTH_RESET;
                 }
                 showObj(pChild);
             } else {
@@ -1663,9 +1663,9 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         if (pChild) {
             if (disp) {
                 if (first) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_FOLLOW;
+                    pChild->m_ObjFlag |= cObj::CLOTH_FOLLOW;
                 } else if (pChild->m_ModelFlag & cObj::MODEL_SUSPEND) {
-                    pChild->field_0x2f0 |= cObj::CLOTH_RESET;
+                    pChild->m_ObjFlag |= cObj::CLOTH_RESET;
                 }
                 showObj(pChild);
             } else {
@@ -1688,7 +1688,7 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
     }
     }
 
-    if (EventEnv.m_CutFrame == 0.0f && m_Id == 0x603) {
+    if (EventEnv.m_CutFrame == 0.0f && m_Id == OBJ_ID_EL03) {
         cObjBase *pParent = 0;
         int index = EventActor.getObjIndex(0x600, 0);
         if (index != cEventActor::INDEX_NONE && EventActor.isHaveMainMotion(index, EventEnv.m_CutNo)) {

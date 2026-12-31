@@ -80,7 +80,7 @@ void cEmSetParam::setEmAll() {
         }
         g_EmdManager.loadSeWait((eObjId)(pSave->m_IdLow | OBJ_ID_EM), (eObjId)(pSave->m_Kind | OBJ_ID_EM), pSave->m_KindFlag);
         int id = pSave->m_IdLow + OBJ_ID_EM;
-        if (id < OBJ_ID_DEVIL && id != 0x23B) {
+        if (id < OBJ_ID_DEVIL && id != OBJ_ID_EM3B) {
             num++;
         }
     }
@@ -112,34 +112,34 @@ void cEmSetParam::loadExtraEm() {
     }
     switch (m_ExtraId) {
     case 0x209:
-        loadEm((eObjId)0x209);
+        loadEm(OBJ_ID_EM09);
         return;
     case 0x220:
-        loadEm((eObjId)0x220);
+        loadEm(OBJ_ID_EM20);
         return;
     case 0x223:
-        loadEm((eObjId)0x223);
+        loadEm(OBJ_ID_EM23);
         return;
     }
     switch (Sys.m_RoomNo) {
     case 0x801:
-        loadEm((eObjId)0x220);
+        loadEm(OBJ_ID_EM20);
         return;
     case 0x600:
     case 0x604:
     case 0x702:
-        loadEm((eObjId)0x209);
+        loadEm(OBJ_ID_EM09);
         return;
     case 0x409:
     case 0x802:
-        loadEm((eObjId)0x223);
+        loadEm(OBJ_ID_EM23);
         return;
     }
     if (Sys.m_Stage >= 5 && (Rnd() & 3) == 0 && CoreSave.getGameLevel() >= 3) {
-        loadEm((eObjId)0x223);
+        loadEm(OBJ_ID_EM23);
         return;
     }
-    loadEm((eObjId)0x220);
+    loadEm(OBJ_ID_EM20);
 }
 
 cEmBase *cEmSetParam::createEm(EM_SAVE *pSave) {
@@ -270,7 +270,7 @@ void cEmSetParam::keepEm(cEmBase *pEm) {
     SET_EM_DATA *pSet = &((cEm00 *)pEm)->m_Set;
     int id = pEm->m_Id;
     pSave->m_IdLow = id - OBJ_ID_EM;
-    int kind = pEm->field_0x564;
+    int kind = pEm->m_EmKind;
     pSave->m_Kind = kind - OBJ_ID_EM;
     pSave->m_Flag = pSet->m_Flag;
     pSave->m_KindFlag = pSet->m_KindFlag;

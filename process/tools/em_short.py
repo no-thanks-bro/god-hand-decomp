@@ -7,7 +7,7 @@
 
 The short form is what em_view.py prints, one space for each level:
 K 02 03: = case OBJ_ID_EM02: case OBJ_ID_EM03:   M38 = motion and seq from m_pData[38] and [39] (M48,50: the numbers of both)   BR = break
-P38,39 = both as arguments   aRN; = addNullSpeed_Rotation(1.0f); addNullSpeed(1.0f);   KND = field_0x564
+P38,39 = both as arguments   aRN; = addNullSpeed_Rotation(1.0f); addNullSpeed(1.0f);   KND = m_EmKind
 L80; = if (CoreSave.getGameLevel() == 5) { seq = .. m_pData[80] }   F80; = the same for FLAG2_SUNGLASS_OFF   W50; = m_WorkI[0] = 50;   A(..) A1(..) A2(..) = setAttack..
 E13,14,3379; = if (level 5) { seq = .. m_pData[3379]; effectId = 14; } else { effectId = 13; }
 TURN; = the five lines that turn m_WorkTime[0] and m_Rot.y to the player
@@ -42,7 +42,7 @@ def conv(t):
             b=b.replace('aRN;','addNullSpeed_Rotation(1.0f);\n'+ind+'addNullSpeed(1.0f);')
             b=re.sub(r'\bSM (\w+);',r'SetMotion(this, motion, seq, \1, 0.0f, flag, 0);',b)
             b=re.sub(r'\bSMf\((.*?), (\w+)\);',r'SetMotion(this, \1, \2, 0.0f, flag, 0);',b)
-            b=re.sub(r'\bKND\b','field_0x564',b)
+            b=re.sub(r'\bKND\b','m_EmKind',b)
             out.append(ind+('    ' if m else '')+b)
         for p in post: out.append(ind+('    ' if lab else '')+p)
     return '\n'.join(out)

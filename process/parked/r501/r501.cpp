@@ -419,7 +419,7 @@ public:
         memset(m_pParts, 0, sizeof(m_pParts));
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->field_0x2fd == 0x50) {
+            if ((*p)->m_Layer == 0x50) {
                 m_pParts[num] = *p;
                 if (++num == PARTS_NUM) {
                     break;
@@ -1449,7 +1449,7 @@ cR501::cR501() {
     for (int i = 0; i < LAYER_NUM; i++) {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->field_0x2fd == i + 1) {
+            if ((*p)->m_Layer == i + 1) {
                 cObj *piece = *p;
                 piece->m_FadeFar = 3500;
                 piece->m_FadeWidth = 250;
@@ -1464,7 +1464,7 @@ cR501::cR501() {
     {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->field_0x2fd == 15) {
+            if ((*p)->m_Layer == 15) {
                 m_pSky[num++] = *p;
                 if (num == SKY_NUM) {
                     break;
@@ -1475,7 +1475,7 @@ cR501::cR501() {
     {
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-            if ((*p)->field_0x2fd == 65) {
+            if ((*p)->m_Layer == 65) {
                 m_pBossShip[num++] = *p;
                 if (num == BOSS_SHIP_NUM) {
                     break;

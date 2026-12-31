@@ -308,7 +308,7 @@ void cObjSimple::moveBust() {
         ang *= 0.5f;
         pParts->m_Rot.x += ang;
         pParts->m_Rot.x += m_BustSpeed;
-        if (Event.getCutFrame() == 0.0f || (field_0x2f0 & CLOTH_RESET)) {
+        if (Event.getCutFrame() == 0.0f || (m_ObjFlag & CLOTH_RESET)) {
             pParts->m_Rot.x = 0.0f;
             m_BustSpeed = 0.0f;
         }
@@ -396,26 +396,26 @@ void cObjSimple::moveParent() {
     case 1:
         *getParts(0)->m_pLocalPos = V0001;
         *getParts(1)->m_pLocalPos = V0001;
-        getParts(0)->field_0xe0 = V0001;
-        getParts(1)->field_0xe0 = V0001;
+        getParts(0)->m_JointPos = V0001;
+        getParts(1)->m_JointPos = V0001;
         *getParts(17)->m_pLocalPos = V0001;
         *getParts(18)->m_pLocalPos = V0001;
-        getParts(17)->field_0xe0 = V0001;
-        getParts(18)->field_0xe0 = V0001;
+        getParts(17)->m_JointPos = V0001;
+        getParts(18)->m_JointPos = V0001;
         break;
     case 2:
         *getParts(0)->m_pLocalPos = V0001;
         *getParts(1)->m_pLocalPos = V0001;
         *getParts(2)->m_pLocalPos = V0001;
-        getParts(0)->field_0xe0 = V0001;
-        getParts(1)->field_0xe0 = V0001;
-        getParts(2)->field_0xe0 = V0001;
+        getParts(0)->m_JointPos = V0001;
+        getParts(1)->m_JointPos = V0001;
+        getParts(2)->m_JointPos = V0001;
         break;
     case 3:
         *getParts(0)->m_pLocalPos = V0001;
         *getParts(1)->m_pLocalPos = V0001;
-        getParts(0)->field_0xe0 = V0001;
-        getParts(1)->field_0xe0 = V0001;
+        getParts(0)->m_JointPos = V0001;
+        getParts(1)->m_JointPos = V0001;
         m_pParent->setMeshDisplay("RH_00", false);
         m_pParent->setMeshDisplay("RH_01", false);
         m_pParent->setMeshDisplay("RH_02", false);
@@ -428,13 +428,13 @@ void cObjSimple::moveParent() {
         *getParts(4)->m_pLocalPos = V0001;
         *getParts(5)->m_pLocalPos = V0001;
         *getParts(6)->m_pLocalPos = V0001;
-        getParts(0)->field_0xe0 = V0001;
-        getParts(1)->field_0xe0 = V0001;
-        getParts(2)->field_0xe0 = V0001;
-        getParts(3)->field_0xe0 = V0001;
-        getParts(4)->field_0xe0 = V0001;
-        getParts(5)->field_0xe0 = V0001;
-        getParts(6)->field_0xe0 = V0001;
+        getParts(0)->m_JointPos = V0001;
+        getParts(1)->m_JointPos = V0001;
+        getParts(2)->m_JointPos = V0001;
+        getParts(3)->m_JointPos = V0001;
+        getParts(4)->m_JointPos = V0001;
+        getParts(5)->m_JointPos = V0001;
+        getParts(6)->m_JointPos = V0001;
         break;
     case 5:
         break;
@@ -535,7 +535,7 @@ void cObjSimple::swingRing(int no, f32 swing, f32 pull) {
     if ((u32)no < 8) {
         cParts *pParts = getParts(RingPartsNo[no]);
         if (pParts) {
-            if (Event.getCutFrame() == 0.0f || (field_0x2f0 & CLOTH_RESET)) {
+            if (Event.getCutFrame() == 0.0f || (m_ObjFlag & CLOTH_RESET)) {
                 swing = 0.0f;
                 pull = 0.0f;
                 m_RingAdd = 0.0f;
