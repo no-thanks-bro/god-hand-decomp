@@ -140,7 +140,7 @@ void esp22::drawOne() {
     pReg[0] = 0;
     pReg[1] = SCE_GS_CLAMP_1;
     pReg += 2;
-    if (field_0x101 >= 3) {
+    if (m_Layer >= 3) {
         type = 2;
     }
     int texNo = cVram_work.load(m_pTim2, type);

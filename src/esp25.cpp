@@ -21,14 +21,14 @@ int esp25::createModel() {
         tagEFF_PARAM param;
         param.m_Flag = m_ParamFlag;
         param.m_Group = m_EffGroup;
-        param.field_0x40 = m_ParamScale;
+        param.m_SizeRate = m_ParamScale;
         SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, m_pModel, &param, -1, (cObj *)-1);
     }
     return 1;
 }
 
 int esp25::setup(tagEFF_PARAM *pParam) {
-    m_ParamScale = pParam->field_0x40;
+    m_ParamScale = pParam->m_SizeRate;
     m_ModelNo = m_pEst->m_Tim2No;
     m_MotionNo = m_pEst->m_ParamB[2];
     m_EffGroup = m_pEst->m_ParamB[3];

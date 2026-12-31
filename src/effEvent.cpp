@@ -11,14 +11,14 @@
 
 void EffEventDataRegist(void *pData) {
     if (pData) {
-        EspSys.field_0x41c = 1;
+        EspSys.m_IsEventData = 1;
         EspSys.effDataRegist(eEffDataType_6, pData);
     }
 }
 
 void EffEventDataRelease() {
-    if (EspSys.field_0x41c == 1) {
-        EspSys.field_0x41c = 0;
+    if (EspSys.m_IsEventData == 1) {
+        EspSys.m_IsEventData = 0;
         EspSys.effDataRelease(eEffDataType_6);
     }
 }

@@ -151,11 +151,11 @@ inline void setEm(EM_SAVE *pEm, const EM_SET *pSet) {
     pEm->m_Pos[1] = ftoi(pSet->pos.y * EM_POS_SCALE);
     pEm->m_Pos[2] = ftoi(pSet->pos.z * EM_POS_SCALE);
     pEm->m_AngY = (s16)(pSet->ang.y * (180.0f / PI));
-    pEm->m_Flag = pSet->field_0x20;
-    pEm->field_0x0c = pSet->field_0x24;
-    pEm->m_AppPattern = pSet->field_0x28;
-    pEm->m_Kind = pSet->field_0x29;
-    pEm->m_IdLow = pSet->field_0x2a;
+    pEm->m_Flag = pSet->flag;
+    pEm->m_KindFlag = pSet->kindFlag;
+    pEm->m_AppPattern = pSet->appPattern;
+    pEm->m_Kind = pSet->kind;
+    pEm->m_IdLow = pSet->idLow;
     pEm->m_No = pSet->no;
 }
 

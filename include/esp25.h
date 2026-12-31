@@ -27,7 +27,7 @@ public:
     f32 m_StartRange;      /* 0x2D4 m_MotionStart is changed at random by up to so much */
     f32 m_MotionPos;       /* 0x2D8 0 to 1: the whole motion */
     u8 m_EffGroup;         /* 0x2DC an effect that stays with the model, tagEFF_PARAM::m_Group, 0: none */
-    f32 m_ParamScale;      /* 0x2E0 tagEFF_PARAM::field_0x40 */
+    f32 m_ParamScale;      /* 0x2E0 tagEFF_PARAM::m_SizeRate */
     /* size 0x2F0 */
 };
 

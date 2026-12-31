@@ -166,7 +166,7 @@ void cIDBase::setParam(cIDParam *pParam, cIDWork *pWork) {
     pWork->m_TexNo = pParam->m_TexNo;
     pWork->m_OtType = pParam->m_OtType;
     pWork->m_OtNo = pParam->m_OtNo;
-    pWork->field_0x80 = pParam->field_0x60;
+    pWork->m_ScreenRate = pParam->m_ScreenRate;
     pWork->m_Layer = pParam->m_Layer;
     pWork->m_Digit = pParam->m_Digit;
     pWork->m_pPos = pParam->m_Pos;
@@ -278,8 +278,8 @@ void cIDBase::calcDisp() {
             pWork->m_DispY = pWork->m_LocalY;
             pWork->m_DispColor.rgba = pWork->m_Color.rgba;
             f32 offsetY;
-            f32 offsetX = pWork->field_0x30;
-            offsetY = pWork->field_0x34;
+            f32 offsetX = pWork->m_OffsetX;
+            offsetY = pWork->m_OffsetY;
             if (pWork->m_ParentNo >= 0) {
                 for (cIDWork *pParent = pWork->m_pParent; pParent; pParent = pParent->m_pParent) {
                     if (flagTest(pParent->m_Flag, cIDWork::NO_CHILD_TYPE)) {
@@ -287,8 +287,8 @@ void cIDBase::calcDisp() {
                     }
                     pWork->m_DispX += pParent->m_LocalX;
                     pWork->m_DispY += pParent->m_LocalY;
-                    offsetX += pParent->field_0x30;
-                    offsetY += pParent->field_0x34;
+                    offsetX += pParent->m_OffsetX;
+                    offsetY += pParent->m_OffsetY;
                     if (!(pParent->m_Flag & cIDWork::FLAG_OWN_COLOR) && !(pWork->m_Flag & cIDWork::FLAG_OWN_COLOR)) {
                         pWork->m_DispColor.c.r = (u8)(pWork->m_DispColor.c.r * pParent->m_Color.c.r / 128.0f);
                         pWork->m_DispColor.c.g = (u8)(pWork->m_DispColor.c.g * pParent->m_Color.c.g / 128.0f);
@@ -445,7 +445,7 @@ void cIDBase::transSprite(cScrSpriteDraw *pDraw, cIDWork *pWork) {
     }
     pDraw->m_OtNo = pWork->m_OtNo;
     pDraw->drawTexRot(pTex, pWork->m_DispX, pWork->m_DispY, pWork->getDispSize().x, pWork->getDispSize().y, pWork->m_DispRot, pWork->m_U0, pWork->m_V0,
-                      pWork->m_U1, pWork->m_V1, pWork->m_DispColor.rgba, pWork->field_0x80, (eSpriteRot)pWork->m_Align);
+                      pWork->m_U1, pWork->m_V1, pWork->m_DispColor.rgba, pWork->m_ScreenRate, (eSpriteRot)pWork->m_Align);
 }
 
 void cIDBase::transNumber(cScrSpriteDraw *pDraw, cIDWork *pWork) {

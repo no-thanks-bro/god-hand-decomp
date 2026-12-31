@@ -1,4 +1,4 @@
-/* A figure that looks like one of the enemies (m_Set.field_0x28) and plays one motion again and again; it neither fights nor is hit. */
+/* A figure that looks like one of the enemies (m_Set.m_Kind) and plays one motion again and again; it neither fights nor is hit. */
 #ifndef CEMA6_H
 #define CEMA6_H
 

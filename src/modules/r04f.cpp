@@ -33,7 +33,7 @@ void R04fInit() {
     getCockpit()->m_BossBar.roomInit();
     if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) {
         cR04f *room = Room();
-        g_EmManage.field_0x5b5 = 1;
+        g_EmManage.m_IsNoAttack = 1;
         room->PlCtrlOff(true);
         g_DataManager.loadWait(OBJ_ID_OMB3, RoomHeap, true);
         Sce()->taskExec(R04f_ExecColiseum, -1);

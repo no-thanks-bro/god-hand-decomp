@@ -252,7 +252,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     m_ParamFlag = paramFlag;
     m_EndFrame = endFrame;
     m_pEst = pEst;
-    field_0x101 = pEst->field_0x12a;
+    m_Layer = pEst->m_Layer;
     int tim2 = EspSys.getEffT32Addr((eEffDataType)pEst->m_Tim2Type, pEst->m_Tim2No);
     if (tim2 == 0) {
         tim2 = EspSys.getEffT32Addr(eEffDataType_0, 0xFF);
@@ -322,8 +322,8 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         m_PicNum = pEst->m_PatCols * pEst->m_PatRows;
     }
     s16 patNum;
-    if (pParam->field_0x44) {
-        patNum = pParam->field_0x44;
+    if (pParam->m_PatNum) {
+        patNum = pParam->m_PatNum;
     } else {
         patNum = pEst->m_PatNum;
     }
@@ -345,13 +345,13 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         m_ScaleSwing.swingSpeed[1] = pEst->m_ScaleSwing.swingSpeed[1];
         m_ScaleSwing.swingAng[0] = 0;
         m_ScaleSwing.swingAng[1] = 0;
-        if (pParam->field_0x40 != 1.0f) {
-            m_ScaleSwing.scale[0] *= pParam->field_0x40;
-            m_ScaleSwing.scale[1] *= pParam->field_0x40;
-            m_ScaleSwing.add[0] *= pParam->field_0x40;
-            m_ScaleSwing.add[1] *= pParam->field_0x40;
-            m_ScaleSwing.swing[0] = (int)(m_ScaleSwing.swing[0] * pParam->field_0x40);
-            m_ScaleSwing.swing[1] = (int)(m_ScaleSwing.swing[1] * pParam->field_0x40);
+        if (pParam->m_SizeRate != 1.0f) {
+            m_ScaleSwing.scale[0] *= pParam->m_SizeRate;
+            m_ScaleSwing.scale[1] *= pParam->m_SizeRate;
+            m_ScaleSwing.add[0] *= pParam->m_SizeRate;
+            m_ScaleSwing.add[1] *= pParam->m_SizeRate;
+            m_ScaleSwing.swing[0] = (int)(m_ScaleSwing.swing[0] * pParam->m_SizeRate);
+            m_ScaleSwing.swing[1] = (int)(m_ScaleSwing.swing[1] * pParam->m_SizeRate);
         }
         if (isFlagOn(pEst->m_Flag, EST_DATA::FLAG_SQUARE)) {
             m_ScaleSwing.scale[1] = m_ScaleSwing.scale[0];
@@ -370,7 +370,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
                 scale.y = scale.x;
             }
         } else {
-            scale *= pParam->field_0x40;
+            scale *= pParam->m_SizeRate;
             f32 addX = pEst->m_ScaleAdd[0] * scale.x;
             f32 limitX = pEst->m_ScaleLimit.limit[0] * scale.x;
             f32 addY;
@@ -400,8 +400,8 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
             m_ScaleKey.key[3] = pEst->m_ScaleKey[3];
             f32 randX = pEst->m_ScaleAdd[0] * fRand1_1(&m_RandSeed);
             f32 randY = pEst->m_ScaleAdd[1] * fRand1_1(&m_RandSeed);
-            m_ScaleKey.x = (pEst->m_Scale[0] + randX) * pParam->field_0x40;
-            m_ScaleKey.y = (pEst->m_Scale[1] + randY) * pParam->field_0x40;
+            m_ScaleKey.x = (pEst->m_Scale[0] + randX) * pParam->m_SizeRate;
+            m_ScaleKey.y = (pEst->m_Scale[1] + randY) * pParam->m_SizeRate;
             if (isFlagOn(pEst->m_Flag, EST_DATA::FLAG_SQUARE)) {
                 m_ScaleKey.y = m_ScaleKey.x;
             }
@@ -469,7 +469,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
             trans.x -= 256.0f;
             trans.y -= 224.0f;
         }
-        trans *= 1.0f / pParam->field_0x40;
+        trans *= 1.0f / pParam->m_SizeRate;
     }
     if (isFlagSet(pEst->m_Flag2, EST_DATA::FLAG2_ORBIT)) {
         m_OrbitAng[0] = m_OrbitAng[1] = m_OrbitAng[2] = (pEst->m_OrbitAng + pEst->m_OrbitAngRand * fRand1_1(&m_RandSeed)) * (PI / 100.0f);
@@ -477,9 +477,9 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         m_OrbitSpeedRate = pEst->m_OrbitSpeedRand * 0.0001f * fRand1_1(&m_RandSeed) + 0.01f;
         m_OrbitSpeedRate *= pEst->m_OrbitSpeedRate;
     }
-    if (pParam->field_0x40 != 1.0f) {
-        trans *= pParam->field_0x40;
-        m_OrbitScale *= pParam->field_0x40;
+    if (pParam->m_SizeRate != 1.0f) {
+        trans *= pParam->m_SizeRate;
+        m_OrbitScale *= pParam->m_SizeRate;
     }
     if (isMirror) {
         trans.x = -trans.x;
@@ -493,11 +493,11 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     setLocalTranslation(trans);
 
     cVec speed;
-    field_0x141 = pEst->m_SpeedType;
-    if (field_0x141 >= 2) {
-        field_0x141 = 0;
+    m_SpeedType = pEst->m_SpeedType;
+    if (m_SpeedType >= 2) {
+        m_SpeedType = 0;
     }
-    if (field_0x141 == 0) {
+    if (m_SpeedType == 0) {
         speed = cVec(pEst->m_SpeedDir.dir[0], pEst->m_SpeedDir.dir[1], pEst->m_SpeedDir.dir[2]);
         speed = speed.normalize();
         f32 dirRand = pEst->m_SpeedDir.dirRand;
@@ -510,32 +510,32 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         if (pEst->m_Flag & EST_DATA::FLAG_DIR_RAND_Z) {
             speed.z += fRand1_1(&m_RandSeed) * dirRand;
         }
-        speed = speed.normalize() * (pEst->m_SpeedDir.speed + pEst->m_SpeedDir.speedRand * fRand1_1(&m_RandSeed)) * pParam->field_0x40;
+        speed = speed.normalize() * (pEst->m_SpeedDir.speed + pEst->m_SpeedDir.speedRand * fRand1_1(&m_RandSeed)) * pParam->m_SizeRate;
         if (isMirror) {
             speed.x = -speed.x;
         }
         setSpeed(speed);
         m_SpeedKeep = pEst->m_SpeedDir.keep;
-        m_Accel[1] = pEst->m_SpeedDir.gravity * pParam->field_0x40;
-    } else if (field_0x141 == 1) {
+        m_Accel[1] = pEst->m_SpeedDir.gravity * pParam->m_SizeRate;
+    } else if (m_SpeedType == 1) {
         f32 randX = fRand1_1(&m_RandSeed);
         f32 randY = fRand1_1(&m_RandSeed);
         f32 randZ = fRand1_1(&m_RandSeed);
-        speed.set((pEst->m_SpeedAxis.speed[0] + pEst->m_SpeedAxis.randX * randX) * pParam->field_0x40,
-                   (pEst->m_SpeedAxis.speed[1] + pEst->m_SpeedAxis.randY * randY) * pParam->field_0x40,
-                   (pEst->m_SpeedAxis.speed[2] + pEst->m_SpeedAxis.randZ * randZ) * pParam->field_0x40);
+        speed.set((pEst->m_SpeedAxis.speed[0] + pEst->m_SpeedAxis.randX * randX) * pParam->m_SizeRate,
+                   (pEst->m_SpeedAxis.speed[1] + pEst->m_SpeedAxis.randY * randY) * pParam->m_SizeRate,
+                   (pEst->m_SpeedAxis.speed[2] + pEst->m_SpeedAxis.randZ * randZ) * pParam->m_SizeRate);
         if (isMirror) {
             speed.x = -speed.x;
         }
         setSpeed(speed);
         m_SpeedKeep = pEst->m_SpeedAxis.keep;
         if (!isMirror) {
-            m_Accel[0] = pEst->m_SpeedAxis.accel[0] * pParam->field_0x40;
+            m_Accel[0] = pEst->m_SpeedAxis.accel[0] * pParam->m_SizeRate;
         } else {
-            m_Accel[0] = -(pEst->m_SpeedAxis.accel[0] * pParam->field_0x40);
+            m_Accel[0] = -(pEst->m_SpeedAxis.accel[0] * pParam->m_SizeRate);
         }
-        m_Accel[1] = pEst->m_SpeedAxis.accel[1] * pParam->field_0x40;
-        m_Accel[2] = pEst->m_SpeedAxis.accel[2] * pParam->field_0x40;
+        m_Accel[1] = pEst->m_SpeedAxis.accel[1] * pParam->m_SizeRate;
+        m_Accel[2] = pEst->m_SpeedAxis.accel[2] * pParam->m_SizeRate;
     }
 
     m_ColorType = pEst->m_ColorType;
@@ -577,11 +577,11 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
             f32 b = fRand0_1(&m_RandSeed);
             ESP_COLOR other(r, g, b, color.a);
             color = other * rate + color * (1.0f - rate);
-            field_0x208 = rate;
+            m_ColorRand = rate;
             m_BaseColor = color;
             m_Color = color;
         } else {
-            field_0x208 = 0.0f;
+            m_ColorRand = 0.0f;
             m_Color = color;
         }
         switch (m_ColorType) {
@@ -1208,10 +1208,10 @@ void espEmitter02::Move() {
         }
         espBase *pEsp = (espBase *)PullEsp((eEspId)m_pEst->m_EspId);
         if (pEsp) {
-            f32 scale = m_Param.field_0x40;
-            m_Param.field_0x40 *= m_Scale;
+            f32 scale = m_Param.m_SizeRate;
+            m_Param.m_SizeRate *= m_Scale;
             initEsp(pEsp);
-            m_Param.field_0x40 = scale;
+            m_Param.m_SizeRate = scale;
             if (pEsp->setup(&m_Param) == 0) {
                 pEsp->kill();
             }

@@ -110,7 +110,7 @@ public:
     s8 m_PosAnimOff;              /* 0x05D */
     s8 m_ScaleAnimOff;            /* 0x05E */
     s8 m_RotAnimOff;              /* 0x05F */
-    f32 field_0x60;               /* 0x060 */
+    f32 m_ScreenRate;             /* 0x060 the picture is so much wider, seen from the middle of the screen */
     s8 m_ColorAnimOff;            /* 0x064 */
     s8 m_Digit;                   /* 0x065 */
     u8 m_Type;                    /* 0x066 eIdType */
@@ -240,8 +240,8 @@ struct cIDWork {
     s8 m_Id;                      /* 0x2A */
     s8 m_Layer;                   /* 0x2B -4 to 4, the highest is drawn first */
     u32 m_Flag;                   /* 0x2C */
-    f32 field_0x30;               /* 0x30 added to the place in the picture */
-    f32 field_0x34;               /* 0x34 */
+    f32 m_OffsetX;                /* 0x30 added to the place in the picture */
+    f32 m_OffsetY;                /* 0x34 */
     f32 m_X;                      /* 0x38 */
     f32 m_Y;                      /* 0x3C */
     f32 m_ScaleX;                 /* 0x40 */
@@ -260,7 +260,7 @@ struct cIDWork {
     f32 m_V0;                     /* 0x74 */
     f32 m_U1;                     /* 0x78 */
     f32 m_V1;                     /* 0x7C */
-    f32 field_0x80;               /* 0x80 */
+    f32 m_ScreenRate;             /* 0x80 */
     int m_Number;                 /* 0x84 GUESS: the number to show, 12345678 at first */
     u8 m_Type;                    /* 0x88 eIdType */
     u8 m_Align;                   /* 0x89 */

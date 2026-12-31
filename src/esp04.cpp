@@ -44,7 +44,7 @@ int esp04::createModel() {
 }
 
 int esp04::setup(tagEFF_PARAM *pParam) {
-    m_ParamScale = pParam->field_0x40;
+    m_ParamScale = pParam->m_SizeRate;
     m_ModelNo = m_pEst->m_Tim2No;
     m_Type = m_pEst->m_ParamI[0];
     m_HitType = m_pEst->m_ParamI[1];

@@ -139,7 +139,7 @@ struct ESP_COLOR
 struct tagEFF_PARAM
 {
     tagEFF_PARAM()
-        : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f, 1.0f), field_0x40(1.0f), field_0x44(0), m_Flag(0), m_PartsNo(-1), field_0x4d(0),
+        : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f, 1.0f), m_SizeRate(1.0f), m_PatNum(0), m_Flag(0), m_PartsNo(-1), field_0x4d(0),
           m_TargetPartsNo(0), field_0x4f(0xFF), m_pTarget(0), m_EndFrame(0), field_0x72(0), m_Group(0), m_pControl(0) {
     }
 
@@ -147,8 +147,8 @@ struct tagEFF_PARAM
     cVec m_Rot;         /* 0x10 */
     cVec m_Trans;       /* 0x20 */
     ESP_COLOR m_Color;  /* 0x30 */
-    f32 field_0x40;     /* 0x40 */
-    int field_0x44;     /* 0x44 */
+    f32 m_SizeRate;     /* 0x40 so much larger is all of it, also its ways and speeds */
+    int m_PatNum;       /* 0x44 in place of EST_DATA::m_PatNum, 0: that one */
     int m_Flag;         /* 0x48 eFlag */
     s8 m_PartsNo;       /* 0x4C -1: the one of the data, -4: no parent */
     u8 field_0x4d;      /* 0x4D */
@@ -308,7 +308,7 @@ public:
     int m_InArea;            /* 0x410 a bit for each area: the player is in it */
     int m_SstUsed;           /* 0x414 a bit for each effect of m_pSst: it is there */
     int m_IsInArea;          /* 0x418 the player is in the area for EST_DATA::FLAG2_ONLY_IN_AREA */
-    u8 field_0x41c;          /* 0x41C */
+    u8 m_IsEventData;        /* 0x41C the effects of an event are there */
     u8 field_0x41d[0x3];     /* 0x41D */
     f32 m_SpeedRate;         /* 0x420 how fast the effects move, 1: as usual */
     /* 0x424: virtual table */

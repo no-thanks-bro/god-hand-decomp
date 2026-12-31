@@ -195,7 +195,7 @@ void espStrip::Trans() {
         setAlphaReg(&pRegs->alpha);
         pRegs->clamp.data = 0;
         pRegs->clamp.addr = SCE_GS_CLAMP_1;
-        int type = field_0x101 >= 3 ? 2 : 1;
+        int type = m_Layer >= 3 ? 2 : 1;
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
@@ -402,7 +402,7 @@ void espStrip::Trans() {
         setAlphaReg(&pRegs->alpha);
         pRegs->clamp.data = 0;
         pRegs->clamp.addr = SCE_GS_CLAMP_1;
-        int type = field_0x101 >= 3 ? 2 : 1;
+        int type = m_Layer >= 3 ? 2 : 1;
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
@@ -634,7 +634,7 @@ void espStrip::TransSmooth() {
         setAlphaReg(&pRegs->alpha);
         pRegs->clamp.data = 0;
         pRegs->clamp.addr = SCE_GS_CLAMP_1;
-        int type = field_0x101 >= 3 ? 2 : 1;
+        int type = m_Layer >= 3 ? 2 : 1;
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
@@ -850,7 +850,7 @@ void espStrip::TransSmooth() {
         setAlphaReg(&pRegs->alpha);
         pRegs->clamp.data = 0;
         pRegs->clamp.addr = SCE_GS_CLAMP_1;
-        int type = field_0x101 >= 3 ? 2 : 1;
+        int type = m_Layer >= 3 ? 2 : 1;
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;

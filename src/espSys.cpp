@@ -177,7 +177,7 @@ espSys::~espSys() {
 }
 
 void espSys::roomInit() {
-    field_0x41c = 0;
+    m_IsEventData = 0;
     EmitterAllKill();
     EspAllKill();
     clearSlot();
@@ -488,7 +488,7 @@ int createEmitters(u32 num, EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PAR
 int SetEffectPos(eEffDataType type, eEffId id, cObj *pObj, const cVec &pos, f32 scale, int ownerId) {
     tagEFF_PARAM param;
     param.m_Trans = pos;
-    param.field_0x40 = scale;
+    param.m_SizeRate = scale;
     return SetEffect(type, id, pObj, &param, ownerId, (cObj *)-1);
 }
 
@@ -498,7 +498,7 @@ int SetEffectParts(eEffDataType type, eEffId id, cObj *pObj, int partsNo, f32 x,
     param.m_Trans.x = x;
     param.m_Trans.y = y;
     param.m_Trans.z = z;
-    param.field_0x40 = scale;
+    param.m_SizeRate = scale;
     return SetEffect(type, id, pObj, &param, ownerId, (cObj *)-1);
 }
 

@@ -69,7 +69,7 @@ cEma5::~cEma5() {
 
 int cEma5::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_Set = *pSet;
-    field_0x564 = pSet->field_0x28;
+    field_0x564 = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }
@@ -417,23 +417,23 @@ int cEma5::initModel() {
     u32 *pTex = SearchData(m_pData, "TM3", no);
     switch (field_0x564) {
     case OBJ_ID_EMA7:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)(m_pData[17] + (u32)m_pData), 0);
         }
         break;
     case OBJ_ID_EMA9:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)(m_pData[18] + (u32)m_pData), 0);
         }
         break;
     case OBJ_ID_EMAB:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)(m_pData[19] + (u32)m_pData), 0);
         }
-        if (m_Set.field_0x2c & 2) {
+        if (m_Set.m_KindFlag & 2) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)(m_pData[19] + (u32)m_pData), 1);
         }

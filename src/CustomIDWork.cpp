@@ -65,10 +65,10 @@ void CustomIDWork::Main() {
             m_OffsetCount++;
             f32 rate = (f32)m_OffsetCount / m_OffsetFrames;
             if (bitTest(m_OffsetFlag, OFFSET_X)) {
-                m_pWork->field_0x30 = m_OffsetFromX + (m_OffsetToX - m_OffsetFromX) * rate;
+                m_pWork->m_OffsetX = m_OffsetFromX + (m_OffsetToX - m_OffsetFromX) * rate;
             }
             if (bitTest(m_OffsetFlag, OFFSET_Y)) {
-                m_pWork->field_0x34 = m_OffsetFromY + (m_OffsetToY - m_OffsetFromY) * rate;
+                m_pWork->m_OffsetY = m_OffsetFromY + (m_OffsetToY - m_OffsetFromY) * rate;
             }
             if (m_OffsetFrames <= m_OffsetCount) {
                 m_OffsetFlag = 0;
@@ -79,10 +79,10 @@ void CustomIDWork::Main() {
                 m_OffsetCount -= SIN_END;
             }
             if (bitTest(m_OffsetFlag, OFFSET_X_SIN)) {
-                m_pWork->field_0x30 = capVu0Sin(DEG_TO_RAD(m_OffsetCount)) * m_OffsetSwingX;
+                m_pWork->m_OffsetX = capVu0Sin(DEG_TO_RAD(m_OffsetCount)) * m_OffsetSwingX;
             }
             if (bitTest(m_OffsetFlag, OFFSET_Y_SIN)) {
-                m_pWork->field_0x34 = capVu0Sin(DEG_TO_RAD(m_OffsetCount)) * m_OffsetSwingY;
+                m_pWork->m_OffsetY = capVu0Sin(DEG_TO_RAD(m_OffsetCount)) * m_OffsetSwingY;
             }
         }
     }
@@ -214,22 +214,22 @@ void CustomIDWork::SetLocalPosXY(int x, int y) {
 void CustomIDWork::SetOffsetPosX(int x) {
     if (m_pWork) {
         m_OffsetFlag = 0;
-        m_pWork->field_0x30 = x;
+        m_pWork->m_OffsetX = x;
     }
 }
 
 void CustomIDWork::SetOffsetPosY(int y) {
     if (m_pWork) {
         m_OffsetFlag = 0;
-        m_pWork->field_0x34 = y;
+        m_pWork->m_OffsetY = y;
     }
 }
 
 void CustomIDWork::SetOffsetPosXY(int x, int y) {
     if (m_pWork) {
         m_OffsetFlag = 0;
-        m_pWork->field_0x30 = x;
-        m_pWork->field_0x34 = y;
+        m_pWork->m_OffsetX = x;
+        m_pWork->m_OffsetY = y;
     }
 }
 
@@ -274,8 +274,8 @@ void CustomIDWork::SetMoveOffsetPosYSin(int to, u16 frames) {
 void CustomIDWork::ResetMoveOffsetPos() {
     if (m_pWork) {
         m_OffsetFlag = 0;
-        m_pWork->field_0x30 = 0.0f;
-        m_pWork->field_0x34 = 0.0f;
+        m_pWork->m_OffsetX = 0.0f;
+        m_pWork->m_OffsetY = 0.0f;
     }
 }
 

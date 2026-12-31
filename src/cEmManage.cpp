@@ -80,13 +80,13 @@ void cEmManage::init() {
     m_Wait541 = 0;
     m_pPairEm = 0;
     m_pPairEm2 = 0;
-    field_0x568 = 0;
-    field_0x56c = 0;
-    field_0x570 = 0;
-    field_0x588 = 0;
-    field_0x58c = 0;
-    field_0x590 = 0;
-    field_0x594 = 0;
+    m_pEm08 = 0;
+    m_pEm0b = 0;
+    m_pEm1c = 0;
+    m_pEm78 = 0;
+    m_pEm75 = 0;
+    m_pEm1f = 0;
+    m_pEm64 = 0;
     for (i = 0; i < 2; i++) {
         m_pOmbb[i] = 0;
     }
@@ -97,7 +97,7 @@ void cEmManage::init() {
     scrArray.m_IsDark = 0;
     scrArray.m_DarkTimeMax = 0;
     scrArray.m_DarkTime = 0;
-    field_0x5b5 = 0;
+    m_IsNoAttack = 0;
 }
 
 void cEmManage::roomInit() {
@@ -154,26 +154,26 @@ void cEmManage::Main() {
     if (m_pPairEm2 && (m_pPairEm2->m_ModelFlag & cObj::MODEL_RELEASED)) {
         m_pPairEm2 = 0;
     }
-    if (field_0x568 && (field_0x568->m_ModelFlag & cObj::MODEL_RELEASED)) {
-        field_0x568 = 0;
+    if (m_pEm08 && (m_pEm08->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pEm08 = 0;
     }
-    if (field_0x56c && (field_0x56c->m_ModelFlag & cObj::MODEL_RELEASED)) {
-        field_0x56c = 0;
+    if (m_pEm0b && (m_pEm0b->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pEm0b = 0;
     }
-    if (field_0x570 && (field_0x570->m_ModelFlag & cObj::MODEL_RELEASED)) {
-        field_0x570 = 0;
+    if (m_pEm1c && (m_pEm1c->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pEm1c = 0;
     }
-    if (field_0x588 && (field_0x588->m_ModelFlag & cObj::MODEL_RELEASED)) {
-        field_0x588 = 0;
+    if (m_pEm78 && (m_pEm78->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pEm78 = 0;
     }
-    if (field_0x58c && (field_0x58c->m_ModelFlag & cObj::MODEL_RELEASED)) {
-        field_0x58c = 0;
+    if (m_pEm75 && (m_pEm75->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pEm75 = 0;
     }
-    if (field_0x590 && (field_0x590->m_ModelFlag & cObj::MODEL_RELEASED)) {
-        field_0x590 = 0;
+    if (m_pEm1f && (m_pEm1f->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pEm1f = 0;
     }
-    if (field_0x594 && (field_0x594->m_ModelFlag & cObj::MODEL_RELEASED)) {
-        field_0x594 = 0;
+    if (m_pEm64 && (m_pEm64->m_ModelFlag & cObj::MODEL_RELEASED)) {
+        m_pEm64 = 0;
     }
     u32 i;
     for (i = 0; i < 5; i++) {
@@ -230,7 +230,7 @@ cEmBase *cEmManage::EntryEm(SET_EM_DATA *pData, int group, cEmBase *pParent) {
     if (!g_EmdManager.isLoaded(pData->m_Id)) {
         g_EmdManager.loadWait(pData->m_Id, RoomHeap, true);
     }
-    g_EmdManager.loadSeWait(pData->m_Id, (eObjId)pData->field_0x28, pData->field_0x2c);
+    g_EmdManager.loadSeWait(pData->m_Id, (eObjId)pData->m_Kind, pData->m_KindFlag);
     cEmBase *pEm = (cEmBase *)CreateObj(pData->m_Id, OBJ_ID_NONE);
     if (pEm == 0) {
         return 0;
@@ -979,7 +979,7 @@ int cEmManage::getItemEmId(SET_EM_DATA *pData) {
         case 0x278:
             if (pData) {
                 pData->m_Id = (eObjId)id;
-                pData->field_0x28 = 0x20F;
+                pData->m_Kind = 0x20F;
             }
             return 0x20F;
         case 0x207:
@@ -987,14 +987,14 @@ int cEmManage::getItemEmId(SET_EM_DATA *pData) {
         case 0x270:
             if (pData) {
                 pData->m_Id = (eObjId)id;
-                pData->field_0x28 = 0x210;
+                pData->m_Kind = 0x210;
             }
             return 0x210;
         case 0x21D:
         case 0x276:
             if (pData) {
                 pData->m_Id = (eObjId)id;
-                pData->field_0x28 = 0x226;
+                pData->m_Kind = 0x226;
             }
             return 0x226;
         }
@@ -1013,8 +1013,8 @@ cEmBase *cEmManage::EntryItemEm(const cVec &pos) {
     data.m_Pos = pos;
     data.m_AngY = ang;
     data.m_Flag = 0x44000000;
-    data.field_0x30 = 8;
-    data.field_0x2c = 0;
+    data.m_AppPattern = 8;
+    data.m_KindFlag = 0;
     return g_EmManage.EntryEm(&data, 0, 0);
 }
 
@@ -1094,11 +1094,11 @@ void cEmManage::setOutOfViewMark(const cVec &pos) {
         return;
     }
     if (absAng > PI * 3 / 4) {
-        field_0x550 = 2;
+        m_BackTime = 2;
     } else if (ang > 0.0f) {
-        field_0x554 = 2;
+        m_SideTime = 2;
     } else {
-        field_0x558 = 2;
+        m_SideTime2 = 2;
     }
 }
 

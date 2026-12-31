@@ -26,7 +26,7 @@ public:
     u8 m_Interval;    /* 0x2BE frames between two effects, 0: only one */
     u8 m_IsOnGround;  /* 0x2BF */
     u8 m_IsKeepScale; /* 0x2C0 its own scale is not handed on */
-    f32 m_ParamScale; /* 0x2C4 tagEFF_PARAM::field_0x40 */
+    f32 m_ParamScale; /* 0x2C4 tagEFF_PARAM::m_SizeRate */
     /* size 0x2D0 */
 };
 

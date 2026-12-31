@@ -67,7 +67,7 @@ int cOmSetParam::setOmData(void *pData) {
                     if (!g_EmdManager.isLoaded(em.m_Id)) {
                         g_EmdManager.loadWait(em.m_Id, RoomHeap, true);
                     }
-                    g_EmdManager.loadSeWait(em.m_Id, (eObjId)em.field_0x28, em.field_0x2c);
+                    g_EmdManager.loadSeWait(em.m_Id, (eObjId)em.m_Kind, em.m_KindFlag);
                 }
             }
             if (m_pFile->version != 0) {

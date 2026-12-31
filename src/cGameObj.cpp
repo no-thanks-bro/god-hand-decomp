@@ -349,12 +349,12 @@ void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEr
     if (!parent) {
         if (obj && (obj->m_MotionMode & cObjBase::MOTION_MIRROR)) {
             param.m_Flag |= 0x80;
-            param.field_0x40 = obj->m_Scale.y;
+            param.m_SizeRate = obj->m_Scale.y;
         }
         SetEffect(type, id, obj, &param, no, obj);
     } else {
         if (obj) {
-            param.field_0x40 = obj->m_Scale.y;
+            param.m_SizeRate = obj->m_Scale.y;
         }
         SetEffect(type, id, parent, &param, no, obj);
     }

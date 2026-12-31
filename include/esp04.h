@@ -60,7 +60,7 @@ public:
     u8 m_LieFrame;       /* 0x2E5 frames in which it vanishes, 0: 30 */
     u8 m_GroundGroup;    /* 0x2E6 tagEFF_PARAM::m_Group of the effect on the ground */
     u8 m_WallGroup;      /* 0x2E7 */
-    f32 m_ParamScale;    /* 0x2E8 tagEFF_PARAM::field_0x40 */
+    f32 m_ParamScale;    /* 0x2E8 tagEFF_PARAM::m_SizeRate */
     /* size 0x2F0 */
 };
 

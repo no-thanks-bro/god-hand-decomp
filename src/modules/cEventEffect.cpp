@@ -83,7 +83,7 @@ void cEventEffect::movePlaySeqSet(const cEventSeqEffect *pSeq) const {
 
             param.m_PartsNo = pSeq->m_PartsNo;
             param.m_Flag = tagEFF_PARAM::FLAG_EVENT;
-            param.field_0x40 = pSeq->m_Scale;
+            param.m_SizeRate = pSeq->m_Scale;
             param.m_Trans.x = pSeq->m_Pos[0];
             param.m_Trans.y = pSeq->m_Pos[1];
             param.m_Trans.z = pSeq->m_Pos[2];

@@ -457,7 +457,7 @@ void pl00::Move() {
     }
     int stage = Sys.m_Stage;
     if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) || g_Sce->m_IsExtraGame) {
-        stage = g_EmManage.field_0x5b4;
+        stage = g_EmManage.m_LevelStage;
     }
     m_AttackRate = 1.0f;
     switch (stage) {

@@ -730,7 +730,7 @@ void cEm6b::setParent(cEm00 *pParent, int parts, const cVec &pos, const cVec &ro
             m_ParentPos = pos;
             m_ParentRot = rot;
             m_Scale = pParent->m_Scale;
-            param.field_0x40 = m_Scale.y;
+            param.m_SizeRate = m_Scale.y;
             SetEffect((eEffDataType)0xC2, (eEffId)1, this, &param, 1, (cObj *)-1);
         }
     }

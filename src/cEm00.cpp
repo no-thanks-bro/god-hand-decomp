@@ -210,11 +210,11 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     MESH *pMesh;
 
     m_Set = *pSet;
-    field_0x564 = m_Set.field_0x28;
+    field_0x564 = m_Set.m_Kind;
     tagEFF_PARAM param;
     m_Stage = Sys.m_Stage;
     if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) || g_Sce->m_IsExtraGame) {
-        m_Stage = g_EmManage.field_0x5b4;
+        m_Stage = g_EmManage.m_LevelStage;
     }
     m_pHandWeapon = 0;
     field_0x6f0 = 0;
@@ -518,7 +518,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_Scale.x = m_Scale.y = m_Scale.z = 1.1f;
         break;
     }
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     initCloth();
     m_HeatDamageType = 0;
     switch (field_0x564) {
@@ -1434,7 +1434,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     }
     switch (field_0x564) {
     default:
-        switch (m_Set.field_0x30) {
+        switch (m_Set.m_AppPattern) {
         case 0:
         default:
             setRno(this, 0, 1, 0, 0);
@@ -2152,13 +2152,13 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
         m_Flag2 |= 0x100000;
-        if (m_Set.field_0x30 == 33) {
+        if (m_Set.m_AppPattern == 33) {
             m_Flag |= 0x30000;
             g_CollSolidManage.SetActive(this, false);
             setRno(this, 0, 160, 0, 0);
             SetMotion(this, m_pData[1888] + (u32)m_pData, m_pData[1889] + (u32)m_pData, 0, 0.0f, 0, 0);
             initHp(this, 100);
-        } else if (m_Set.field_0x30 == 30) {
+        } else if (m_Set.m_AppPattern == 30) {
             setRno(this, 0, 0, 0, 0);
             SetMotion(this, m_pData[1776] + (u32)m_pData, m_pData[1777] + (u32)m_pData, 0, 0.0f, 0, 0);
         } else {
@@ -2184,7 +2184,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     case OBJ_ID_EM23:
         m_Flag2 |= 0x100000;
-        if (m_Set.field_0x30 == 30) {
+        if (m_Set.m_AppPattern == 30) {
             setRno(this, 0, 0, 0, 0);
             SetMotion(this, m_pData[2894] + (u32)m_pData, m_pData[2895] + (u32)m_pData, 0, 0.0f, 0, 0);
         } else {
@@ -2215,7 +2215,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) {
             setRno(this, 0, 0, 0, 0);
             SetMotion(this, m_pData[3334] + (u32)m_pData, m_pData[3335] + (u32)m_pData, 0, 0.0f, 0, 0);
-        } else if (m_Set.field_0x30 == 30) {
+        } else if (m_Set.m_AppPattern == 30) {
             setRno(this, 0, 0, 0, 0);
             SetMotion(this, m_pData[3334] + (u32)m_pData, m_pData[3335] + (u32)m_pData, 0, 0.0f, 0, 0);
         } else {
@@ -2257,7 +2257,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         SetMotion(this, m_pData[175] + (u32)m_pData, m_pData[176] + (u32)m_pData, 0, 0.0f, 0, 0);
         break;
     case OBJ_ID_EM75:
-        if (m_Set.field_0x30 == 1) {
+        if (m_Set.m_AppPattern == 1) {
             setRno(this, 0, 150, 0, 0);
             SetMotion(this, m_pData[2302] + (u32)m_pData, m_pData[2303] + (u32)m_pData, 0, 0.0f, 0, 0);
         } else {
@@ -2288,13 +2288,13 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         g_EmManage.m_pPairEm2 = this;
     }
     if (field_0x564 == OBJ_ID_EM08) {
-        g_EmManage.field_0x568 = this;
+        g_EmManage.m_pEm08 = this;
     }
     if (field_0x564 == OBJ_ID_EM0B) {
-        g_EmManage.field_0x56c = this;
+        g_EmManage.m_pEm0b = this;
     }
     if (field_0x564 == OBJ_ID_EM1C) {
-        g_EmManage.field_0x570 = this;
+        g_EmManage.m_pEm1c = this;
     }
     if (field_0x564 == OBJ_ID_EM70) {
         g_EmManage.entryEm270(this);
@@ -2312,16 +2312,16 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         g_EmManage.entryEm270(this);
     }
     if (field_0x564 == OBJ_ID_EM78) {
-        g_EmManage.field_0x588 = this;
+        g_EmManage.m_pEm78 = this;
     }
     if (field_0x564 == OBJ_ID_EM75) {
-        g_EmManage.field_0x58c = this;
+        g_EmManage.m_pEm75 = this;
     }
     if (field_0x564 == OBJ_ID_EM1F && !(m_Flag2 & 0x100000)) {
-        g_EmManage.field_0x590 = this;
+        g_EmManage.m_pEm1f = this;
     }
     if (field_0x564 == OBJ_ID_EM64) {
-        g_EmManage.field_0x594 = this;
+        g_EmManage.m_pEm64 = this;
     }
     m_WallRadius = 0.4f;
     switch (field_0x564) {
@@ -4034,105 +4034,105 @@ int cEm00::setupKindModel() {
 
     switch (field_0x564) {
     case OBJ_ID_EM00:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[17] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM27;
         }
         break;
     case OBJ_ID_EM01:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[18] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM28;
         }
         break;
     case OBJ_ID_EM02:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[19] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM29;
         }
         break;
     case OBJ_ID_EM03:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[20] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2A;
         }
         break;
     case OBJ_ID_EM04:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[21] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2B;
         }
         break;
     case OBJ_ID_EM40:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[25] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4A;
         }
         break;
     case OBJ_ID_EM1A:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[22] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2C;
         }
         break;
     case OBJ_ID_EM1D:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[28] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2E;
         }
         break;
     case OBJ_ID_EM1E:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[26] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2F;
         }
         break;
     case OBJ_ID_EM48:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[29] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4C;
         }
         break;
     case OBJ_ID_EM49:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[34] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4E;
         }
         break;
     case OBJ_ID_EM16:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[27] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4B;
         }
         break;
     case OBJ_ID_EM1B:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[30] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2D;
         }
         break;
     case OBJ_ID_EM25:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[31] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4D;
         }
         break;
     case OBJ_ID_EM42:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[32] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM43;
@@ -4143,28 +4143,28 @@ int cEm00::setupKindModel() {
     case OBJ_ID_EM72:
     case OBJ_ID_EM73:
     case OBJ_ID_EM74:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[23] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM71;
         }
-        if (m_Set.field_0x2c & 2) {
+        if (m_Set.m_KindFlag & 2) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[23] + (u32)m_pData), 1);
             field_0x564 = OBJ_ID_EM72;
         }
-        if (m_Set.field_0x2c & 4) {
+        if (m_Set.m_KindFlag & 4) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[23] + (u32)m_pData), 2);
             field_0x564 = OBJ_ID_EM73;
         }
         break;
     case OBJ_ID_EM5A:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[37] + (u32)m_pData), 0);
         }
-        if (m_Set.field_0x2c & 2) {
+        if (m_Set.m_KindFlag & 2) {
                         m_TransFlag |= TRANS_TEX_EXCHANGE;
                         setTextureExchange(pTex, (void *)(m_pData[37] + (u32)m_pData), 1);
         }
@@ -5042,7 +5042,7 @@ int cEm00::ckDamage()
         }
     }
     if (field_0x564 == OBJ_ID_EM1F && (m_Flag2 & 0x100000) && m_Hp > 0) {
-        if (g_EmManage.field_0x590 && g_EmManage.field_0x590->m_Hp <= 0) {
+        if (g_EmManage.m_pEm1f && g_EmManage.m_pEm1f->m_Hp <= 0) {
             m_Hp = 0;
             m_MutekiTime = 30.0f;
             setRno(this, 2, 2, 0, 0);
@@ -8488,7 +8488,7 @@ void cEm00::R1_wait() {
     case 0:
         flag = getMotionFlag();
         m_Flag |= 0x8000;
-        switch (m_Set.field_0x30) {
+        switch (m_Set.m_AppPattern) {
         case 0:
         default:
             switch (field_0x564) {
@@ -9353,7 +9353,7 @@ void cEm00::R1_wait() {
             break;
         }
         if (m_pHandWeapon) {
-            if (m_Set.field_0x30 == 9) {
+            if (m_Set.m_AppPattern == 9) {
                 m_Rno3 = 0;
                 motion = m_pData[292] + (u32)m_pData;
                 seq = m_pData[293] + (u32)m_pData;
@@ -9372,7 +9372,7 @@ void cEm00::R1_wait() {
         m_WorkI[0] = 30;
         m_Rno2++;
     case 1:
-        if (m_Set.field_0x30 == 5) {
+        if (m_Set.m_AppPattern == 5) {
             m_Flag |= 0x20000;
         }
         if (m_Set.m_Flag & 0x100000) {
@@ -9394,7 +9394,7 @@ void cEm00::R1_wait() {
                 m_Flag |= 0x1000;
             }
             if (m_AngerTime) {
-                if (m_Set.field_0x30 == 9) {
+                if (m_Set.m_AppPattern == 9) {
                     m_Rno2 = 2;
                 }
                 if (m_Set.m_Flag & 0x8000) {
@@ -9440,7 +9440,7 @@ void cEm00::R1_wait() {
         }
         if (m_Rno2 == 2) {
             clearNoMove();
-            switch (m_Set.field_0x30) {
+            switch (m_Set.m_AppPattern) {
             case 0:
             case 25:
             default:
@@ -9474,7 +9474,7 @@ void cEm00::R1_wait() {
         }
         m_Flag &= ~0x8000;
         flag = getMotionFlag();
-        switch (m_Set.field_0x30) {
+        switch (m_Set.m_AppPattern) {
         case 4:
         default:
             switch (field_0x564) {
@@ -9842,7 +9842,7 @@ void cEm00::R1_wait() {
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_Rno2++;
     case 3:
-        if (m_Set.field_0x30 == 5) {
+        if (m_Set.m_AppPattern == 5) {
             m_Flag |= 0x20000;
         }
         if (moveMotion(this)) {
@@ -11102,7 +11102,7 @@ void cEm00::R1_stand() {
     if (Getplayer()->m_Hp <= 0) {
         return;
     }
-    if (g_EmManage.field_0x5b5) {
+    if (g_EmManage.m_IsNoAttack) {
         return;
     }
     if (g_EmManage.CkPlCatched()) {
@@ -11300,7 +11300,7 @@ void cEm00::R1_appear() {
     u16 flag;
     tagEFF_PARAM param;
 
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
@@ -11656,7 +11656,7 @@ void cEm00::R1_walk() {
         }
         break;
     }
-    if (Getplayer()->m_Hp <= 0 || g_EmManage.field_0x5b5 || g_EmManage.CkPlCatched()) {
+    if (Getplayer()->m_Hp <= 0 || g_EmManage.m_IsNoAttack || g_EmManage.CkPlCatched()) {
         setNextAfterAttack();
         return;
     }
@@ -11962,7 +11962,7 @@ void cEm00::R1_run() {
         }
         break;
     }
-    if (Getplayer()->m_Hp <= 0 || g_EmManage.field_0x5b5 || g_EmManage.CkPlCatched()) {
+    if (Getplayer()->m_Hp <= 0 || g_EmManage.m_IsNoAttack || g_EmManage.CkPlCatched()) {
         setNextAfterAttack();
         return;
     }
@@ -15283,7 +15283,7 @@ void cEm00::R1_goto() {
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
                 m_Flag &= ~FLAG_START_ACTION;
-                m_Set.field_0x30 = 4;
+                m_Set.m_AppPattern = 4;
                 setRno(this, 0, 1, 0, 0);
                 return;
             }
@@ -19811,7 +19811,7 @@ void cEm00::R1_rushTurn() {
     tagEFF_PARAM param;
 
     m_TexTime = 2;
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     m_Flag2 |= FLAG2_BEFORE_BLOW;
     ckAttackHit();
     switch (m_Rno2) {
@@ -20044,7 +20044,7 @@ void cEm00::R1_rushCatch() {
     f32 ang;
 
     m_TexTime = 2;
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     m_Flag2 |= FLAG2_BEFORE_BLOW;
     switch (m_Rno2) {
     case 0:
@@ -32604,7 +32604,7 @@ void cEm00::R1_jumpToPlace() {
             m_Flag |= 0x10000;
         }
         if (moveMotion(this)) {
-            if (m_Rno3 && m_Set.field_0x30 == 12) {
+            if (m_Rno3 && m_Set.m_AppPattern == 12) {
                 setRno(this, 0, 120, 0, 0);
                 return;
             }
@@ -33255,10 +33255,10 @@ void cEm00::R1_waitPartner() {
         }
         switch (field_0x564) {
         case OBJ_ID_EM08:
-            pEm = g_EmManage.field_0x56c;
+            pEm = g_EmManage.m_pEm0b;
             break;
         case OBJ_ID_EM1C:
-            pEm = g_EmManage.field_0x568;
+            pEm = g_EmManage.m_pEm08;
             break;
         }
         if (pEm) {
@@ -33334,15 +33334,15 @@ void cEm00::R1_waitPartners() {
         if (m_Flag & FLAG_START_ACTION) {
             isEnd = 1;
         }
-        if (g_EmManage.field_0x56c) {
-            if (g_EmManage.field_0x56c->m_Hp <= 0) {
+        if (g_EmManage.m_pEm0b) {
+            if (g_EmManage.m_pEm0b->m_Hp <= 0) {
                 isEnd = 1;
             }
         } else {
             isEnd = 1;
         }
-        if (g_EmManage.field_0x568) {
-            if (g_EmManage.field_0x568->m_Hp <= 0) {
+        if (g_EmManage.m_pEm08) {
+            if (g_EmManage.m_pEm08->m_Hp <= 0) {
                 isEnd = 1;
             }
         } else {
@@ -33425,7 +33425,7 @@ void cEm00::R1_landItem() {
     u32 seq;
     cEm00 *pEm;
 
-    pEm = g_EmManage.field_0x588;
+    pEm = g_EmManage.m_pEm78;
     if (m_pEatItem && ((m_pEatItem->m_ModelFlag & cObj::MODEL_RELEASED) || (m_pEatItem->m_ModelFlag & 0x8000))) {
         m_pEatItem = 0;
     }
@@ -33654,7 +33654,7 @@ void cEm00::func_002426A0() {
 void cEm00::R1_startFloat() {
     tagEFF_PARAM param;
 
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     m_MutekiTime = 3.0f;
     g_CollSolidManage.SetActive(this, 0);
     m_Flag |= 0x10000;
@@ -35815,7 +35815,7 @@ void cEm00::R1_em65Separate() {
                 setEm65Collision();
             }
             tagEFF_PARAM param;
-            param.field_0x40 = m_Scale.y;
+            param.m_SizeRate = m_Scale.y;
             SetEffect((eEffDataType)0xBD, (eEffId)25, this, &param, 1, (cObj *)-1);
             m_SeparateSeWait = 2;
             m_Flag2 |= 0x20000000;
@@ -35864,7 +35864,7 @@ void cEm00::func_00247E60() {
         {
             tagEFF_PARAM param;
 
-            param.field_0x40 = m_Scale.y;
+            param.m_SizeRate = m_Scale.y;
             SetEffect((eEffDataType)0xBD, (eEffId)0x19, this, &param, 1, (cObj *)-1);
         }
         pMesh = getMeshPtr("z_02");
@@ -48311,7 +48311,7 @@ void cEm00::R1_die() {
     u32 seq;
 
     tagEFF_PARAM param;
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     cDamageTake *pTake = getDamageTake();
     switch (m_Rno2) {
     case 0:
@@ -48494,7 +48494,7 @@ void cEm00::R1_dieLying() {
     u32 seq;
 
     tagEFF_PARAM param;
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
@@ -49020,24 +49020,24 @@ int cEm00::createDevil(u32 setFlag, int isForced) {
         data.m_AngY = m_Rot.y;
         data.m_Flag = setFlag;
         data.m_No = 0xFF;
-        data.field_0x2c = 0;
-        data.field_0x30 = 0;
+        data.m_KindFlag = 0;
+        data.m_AppPattern = 0;
         switch (irand() % 3) {
         case 0:
         default:
-            data.field_0x28 = id;
+            data.m_Kind = id;
             break;
         case 1:
-            data.field_0x28 = OBJ_ID_EM21;
+            data.m_Kind = OBJ_ID_EM21;
             break;
         case 2:
-            data.field_0x28 = OBJ_ID_EM22;
+            data.m_Kind = OBJ_ID_EM22;
             break;
         }
         switch (Sys.m_RoomNo) {
         default:
-            if (Sys.m_Stage <= 2 && data.field_0x28 == OBJ_ID_EM22) {
-                data.field_0x28 = OBJ_ID_EM21;
+            if (Sys.m_Stage <= 2 && data.m_Kind == OBJ_ID_EM22) {
+                data.m_Kind = OBJ_ID_EM21;
             }
             break;
         case 0x101:
@@ -49046,11 +49046,11 @@ int cEm00::createDevil(u32 setFlag, int isForced) {
         case 0x104:
         case 0x105:
             if (CoreSave.getGameLevel() == 5) {
-                data.field_0x28 = OBJ_ID_EM21;
+                data.m_Kind = OBJ_ID_EM21;
                 break;
             }
         case 0x100:
-            data.field_0x28 = OBJ_ID_EM20;
+            data.m_Kind = OBJ_ID_EM20;
             break;
         }
         break;
@@ -49059,10 +49059,10 @@ int cEm00::createDevil(u32 setFlag, int isForced) {
         data.m_Pos = *m_pPos;
         data.m_AngY = m_Rot.y;
         data.m_Flag = setFlag;
-        data.field_0x28 = id;
+        data.m_Kind = id;
         data.m_No = 0xFF;
-        data.field_0x2c = 0;
-        data.field_0x30 = 0;
+        data.m_KindFlag = 0;
+        data.m_AppPattern = 0;
         if (setFlag & 0x400000) {
             cVec pos;
 
@@ -49078,10 +49078,10 @@ int cEm00::createDevil(u32 setFlag, int isForced) {
         data.m_Pos = *m_pPos;
         data.m_AngY = m_Rot.y;
         data.m_Flag = setFlag;
-        data.field_0x28 = id;
+        data.m_Kind = id;
         data.m_No = 0xFF;
-        data.field_0x2c = 0;
-        data.field_0x30 = 0;
+        data.m_KindFlag = 0;
+        data.m_AppPattern = 0;
         break;
     default:
         return 0;
@@ -49125,19 +49125,19 @@ void cEm00::createEm20() {
         data.m_Pos = pos;
         data.m_AngY = m_Rot.y;
         data.m_Flag = 0;
-        data.field_0x2c = 0;
-        data.field_0x30 = 0x21;
+        data.m_KindFlag = 0;
+        data.m_AppPattern = 0x21;
         data.m_No = 0xFF;
         switch (irand() % 3) {
         case 0:
         default:
-            data.field_0x28 = id;
+            data.m_Kind = id;
             break;
         case 1:
-            data.field_0x28 = OBJ_ID_EM21;
+            data.m_Kind = OBJ_ID_EM21;
             break;
         case 2:
-            data.field_0x28 = OBJ_ID_EM22;
+            data.m_Kind = OBJ_ID_EM22;
             break;
         }
         g_EmManage.EntryEm(&data, 0, this);
@@ -49185,10 +49185,10 @@ void cEm00::createEm0F() {
     data.m_AngY = ang;
     data.m_AngY = Adjust_theta(data.m_AngY);
     data.m_Flag = 0x4000000;
-    data.field_0x30 = 0xD;
-    data.field_0x28 = OBJ_ID_EM0F;
+    data.m_AppPattern = 0xD;
+    data.m_Kind = OBJ_ID_EM0F;
     data.m_No = 0xFF;
-    data.field_0x2c = 0;
+    data.m_KindFlag = 0;
     g_EmManage.EntryEm(&data, 0, this);
 }
 
@@ -49232,16 +49232,16 @@ void cEm00::createChild(eObjId id) {
     data.m_Pos = pos;
     data.m_AngY = ang;
     data.m_Flag = 0x4080000;
-    data.field_0x28 = id;
-    data.field_0x30 = 0;
+    data.m_Kind = id;
+    data.m_AppPattern = 0;
     data.m_No = 0xFF;
-    data.field_0x2c = 0;
+    data.m_KindFlag = 0;
     if (CoreSave.getGameLevel() >= 2) {
         if (irand() % 4 == 0) {
-            data.field_0x2c = 1;
+            data.m_KindFlag = 1;
         }
         if (CoreSave.getGameLevel() >= 5) {
-            data.field_0x2c = 1;
+            data.m_KindFlag = 1;
         }
     }
     g_EmManage.EntryEm(&data, 0, this);
@@ -49259,25 +49259,25 @@ void cEm00::createEm1F(int no) {
     data.m_Pos = pos;
     data.m_AngY = ang;
     data.m_Flag = 0x40C0000;
-    data.field_0x28 = field_0x564;
-    data.field_0x2c = 0;
+    data.m_Kind = field_0x564;
+    data.m_KindFlag = 0;
     data.m_No = 0xFF;
     switch (no) {
     case 0:
     default:
-        data.field_0x30 = 0x12;
+        data.m_AppPattern = 0x12;
         break;
     case 1:
-        data.field_0x30 = 0x13;
+        data.m_AppPattern = 0x13;
         break;
     case 2:
-        data.field_0x30 = 0x14;
+        data.m_AppPattern = 0x14;
         break;
     case 3:
-        data.field_0x30 = 0x15;
+        data.m_AppPattern = 0x15;
         break;
     case 4:
-        data.field_0x30 = 0x16;
+        data.m_AppPattern = 0x16;
         break;
     }
     g_EmManage.EntryEm(&data, 0, this);
@@ -50365,7 +50365,7 @@ int cEm00::setNextAttack() {
     if (bitCkTop(Sys.m_Flag5e4, 7)) {
         return 0;
     }
-    if (g_EmManage.field_0x5b5) {
+    if (g_EmManage.m_IsNoAttack) {
         return 0;
     }
     if (g_EmManage.CkPlSorry()) {
@@ -52567,7 +52567,7 @@ int cEm00::setNextAttack() {
         } else if (!(m_Flag & FLAG_DEVIL) && m_TgtDistSq > 16.0f && m_TgtDistSq < 36.0f && m_Hp < m_HpMax / 3) {
             if (irand() & 1) {
                 tagEFF_PARAM param;
-                param.field_0x40 = m_Scale.y;
+                param.m_SizeRate = m_Scale.y;
                 SetEffect((eEffDataType)88, (eEffId)177, this, &param, 11, (cObj *)-1);
                 m_AngerTime = 999;
                 m_DeathTime = 90.0f;
@@ -52890,7 +52890,7 @@ void cEm00::moveDizzyEffect() {
 void cEm00::moveDarkEffect() {
     tagEFF_PARAM param;
 
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     bool always = false;
     switch (field_0x564) {
     case OBJ_ID_EM14:
@@ -53007,7 +53007,7 @@ inline void cEm00::setAngerColor(MESH *pMesh) {
 void cEm00::moveAngerEffect() {
     tagEFF_PARAM param;
 
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     if (m_AngerTime > 0) {
         if (!(m_Flag & FLAG_ANGER_EFFECT)) {
             m_Flag |= FLAG_ANGER_EFFECT;
@@ -53121,7 +53121,7 @@ void cEm00::dispHands() {
     MESH *pMesh;
     u32 no;
 
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     switch (field_0x564) {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM60:
@@ -56423,7 +56423,7 @@ void cEm00::setDamageEffect() {
     pl00 *pPl = (pl00 *)Getplayer();
     cVec pos;
     tagEFF_PARAM param;
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     if (m_pDamageTake && m_pDamageTake->field_0x46 == 85) {
         Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
     }
@@ -57468,7 +57468,7 @@ void cEm00::setSitChair(const cVec &pos, f32 ang) {
     m_PosOld = pos;
     *m_pPos = m_PosOld;
     m_Rot.y = ang;
-    m_Set.field_0x30 = 5;
+    m_Set.m_AppPattern = 5;
     m_Rno0 = 0;
     m_Rno1 = 1;
     m_Rno2 = 0;
@@ -58251,11 +58251,11 @@ int cEm00::ckR700Area() {
 }
 
 int cEm00::ckR403Pair() {
-    if (!isKind(OBJ_ID_EM1C) || Sys.m_RoomNo != 0x403 || field_0x1748 > 0.0f || g_EmManage.field_0x56c == 0 || g_EmManage.field_0x56c->m_Hp <= 0 ||
-        g_EmManage.field_0x568 == 0) {
+    if (!isKind(OBJ_ID_EM1C) || Sys.m_RoomNo != 0x403 || field_0x1748 > 0.0f || g_EmManage.m_pEm0b == 0 || g_EmManage.m_pEm0b->m_Hp <= 0 ||
+        g_EmManage.m_pEm08 == 0) {
         return 0;
     }
-    if (g_EmManage.field_0x568->m_Hp <= 0) {
+    if (g_EmManage.m_pEm08->m_Hp <= 0) {
         return 0;
     }
     m_Rno0 = 0;

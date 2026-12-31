@@ -183,7 +183,7 @@ void ColiseumEmSelect::MoveSelect() {
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (IsOpen(m_Entry.m_No, m_Entry.m_Stage)) {
                 CoreSave.SetFightingRingEmListNo(m_No);
-                g_EmManage.field_0x5b4 = m_Entry.field_0x06;
+                g_EmManage.m_LevelStage = m_Entry.m_LevelStage;
                 m_Id.SetCursorAnim(0);
                 StartFade(FADE_OUT);
                 Snd.SeCall((eSeBlk)0, 0x15E, -1, -1, 0, 0);

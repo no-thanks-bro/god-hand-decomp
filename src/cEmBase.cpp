@@ -346,7 +346,7 @@ int cEmBase::decHp(int damage, cObjBase *pFrom, int stageRate, int noHeat) {
         m_Hp = 0;
     }
     if (field_0x564 == 0x21F && m_IsBoss == 0) {
-        cEm00 *pEm = g_EmManage.field_0x590;
+        cEm00 *pEm = g_EmManage.m_pEm1f;
         if (pEm != 0) {
             pEm->m_Hp -= value / 2;
             if (pEm->m_Hp < 2) {

@@ -202,7 +202,7 @@ struct EST_DATA
     f32 m_ColorRand;         /* 0x124 this part of the colour is left to chance */
     u8 m_EmitterId;          /* 0x128 */
     u8 m_BlendId;            /* 0x129 */
-    u8 field_0x12a;          /* 0x12A */
+    u8 m_Layer;              /* 0x12A espBase::m_Layer */
     u8 field_0x12b;          /* 0x12B */
     u8 m_PatCols;            /* 0x12C */
     u8 m_PatRows;            /* 0x12D */
@@ -565,7 +565,7 @@ public:
         }
         int frame = (int)cnt;
         for (u32 i = 0; i < 3; i++) {
-            if (field_0x208 > 0.0f) {
+            if (m_ColorRand > 0.0f) {
                 return m_BaseColor;
             }
             f32 now;
@@ -608,7 +608,7 @@ public:
     }
 
     u8 field_0x100[0x1];  /* 0x100 */
-    s8 field_0x101;       /* 0x101 */
+    s8 m_Layer;           /* 0x101 -2 to 4: the place in the drawing list, the highest is drawn last; below 3 it counts only without FLAG_DEPTH */
     u8 m_EspId;           /* 0x102 eEspId */
     s8 m_DetachFrame;     /* 0x103 at this m_PatNo it leaves its parent, below 0: never */
     int m_ParamFlag;      /* 0x104 tagEFF_PARAM::m_Flag */
@@ -623,7 +623,7 @@ public:
     f32 m_SpeedKeep;      /* 0x130 m_Speed is multiplied by it in each frame */
     f32 m_Accel[3];       /* 0x134 added to m_Speed in each frame */
     u8 m_ScaleType;       /* 0x140 eScaleType */
-    u8 field_0x141;       /* 0x141 1: m_Accel turns with the parent, too */
+    u8 m_SpeedType;       /* 0x141 EST_DATA::m_SpeedType, 1: m_Accel turns with the parent, too */
     u8 field_0x142[0x2];  /* 0x142 */
     /* 0x144 how the size changes, x and y. GUESS: all names */
     union {
@@ -666,7 +666,7 @@ public:
         } m_ColorFade;          /* COLOR_TYPE_FADE */
     };
     ESP_COLOR m_BaseColor; /* 0x1F8 1 at first, like m_Color */
-    f32 field_0x208;      /* 0x208 above 0: m_BaseColor stays */
+    f32 m_ColorRand;      /* 0x208 above 0: m_BaseColor stays */
     u8 m_Tint[4];         /* 0x20C */
     f32 m_WidthRate;      /* 0x210 the picture is so much wider than high */
     f32 m_PivotX;         /* 0x214 the point of the picture that lies at the place of the effect */

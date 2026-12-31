@@ -57,7 +57,7 @@ void cOmGlass::R0_break() {
         tagEFF_PARAM param;
         param.m_Rot.y = ang;
         param.m_Trans = pos;
-        param.field_0x40 = 1.0f;
+        param.m_SizeRate = 1.0f;
         SetEffect(eEffDataType_0, eEffId_28, 0, &param, -1, (cObj *)-1);
         callBreakSe();
         hide();

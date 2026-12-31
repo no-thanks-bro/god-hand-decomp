@@ -145,7 +145,7 @@ void esp01::draw() {
         rate *= m_pControl->m_Alpha;
     }
     int type = 1;
-    if (field_0x101 >= 3) {
+    if (m_Layer >= 3) {
         type = 2;
     }
     int texNo = cVram_work.load(m_pTim2, type);
@@ -205,7 +205,7 @@ void esp01::draw() {
         putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000));
     }
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
-    if (m_Flag & 0x1000 || field_0x101 == 4) {
+    if (m_Flag & 0x1000 || m_Layer == 4) {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1));
     } else {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2));

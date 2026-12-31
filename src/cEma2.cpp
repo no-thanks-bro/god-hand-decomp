@@ -84,7 +84,7 @@ cEma2::~cEma2() {
 
 int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_Set = *pSet;
-    field_0x564 = pSet->field_0x28;
+    field_0x564 = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }
@@ -121,7 +121,7 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     }
     m_HpMax = hp;
     setHp(hp);
-    switch (m_Set.field_0x30) {
+    switch (m_Set.m_AppPattern) {
     case 0:
     default:
         setRno(this, R0_MOVE, MOVE_FEAR, 0, 0);
@@ -663,7 +663,7 @@ void cEma2::R1_move_fear() {
         calcNullPart();
         Add_nullspeed(this);
         if (!(m_EmaFlag & EMA_40)) {
-            if (m_Set.field_0x30 != 5) {
+            if (m_Set.m_AppPattern != 5) {
                 if (m_TgtDistSq < 16.0f && isSeePlayer()) {
                     m_Rno2 = 2;
                 }
@@ -684,7 +684,7 @@ void cEma2::R1_move_fear() {
         break;
     case 2:
         SetMotion(this, m_pData[12] + (u32)m_pData, m_pData[13] + (u32)m_pData, 10, 0.0f, 0, 0);
-        m_Set.field_0x30 = 0;
+        m_Set.m_AppPattern = 0;
         m_EmaFlag &= ~EMA_FAR_FADE;
         m_Rno2++;
     case 3:
@@ -751,7 +751,7 @@ void cEma2::R1_move_wait() {
             calcNullPart();
             Add_nullspeed(this);
         }
-        if ((m_Set.field_0x30 != 5 && ((m_TgtDistSq < 16.0f && isSeePlayer()) || !isEnemy)) || (m_EmaFlag & EMA_ESCAPE)) {
+        if ((m_Set.m_AppPattern != 5 && ((m_TgtDistSq < 16.0f && isSeePlayer()) || !isEnemy)) || (m_EmaFlag & EMA_ESCAPE)) {
             searchRoute(m_EscPos, 1);
             getRoutePos(m_NextPos);
             setRno(this, R0_MOVE, MOVE_ESCAPE, 0, 0);
@@ -1162,7 +1162,7 @@ void cEma2::R1_move_10() {
 void cEma2::R1_move_11() {
     switch (m_Rno2) {
     case 0:
-        m_Set.field_0x30 = 5;
+        m_Set.m_AppPattern = 5;
         SetMotion(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
@@ -1405,7 +1405,7 @@ int cEma2::initModel() {
     SetSeqSEBase(this, seNo);
     u32 *pModel = SearchData(m_pData, "MD", no);
     u32 *pTex = SearchData(m_pData, "TM3", no);
-    if (field_0x564 == OBJ_ID_EMA7 && (m_Set.field_0x2c & 1)) {
+    if (field_0x564 == OBJ_ID_EMA7 && (m_Set.m_KindFlag & 1)) {
         m_TransFlag |= TRANS_TEX_EXCHANGE;
         setTextureExchange(pTex, (void *)(m_pData[7] + (u32)m_pData), 0);
     }

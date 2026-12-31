@@ -41,7 +41,7 @@ cEm32::~cEm32() {
 }
 
 int cEm32::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
-    field_0x564 = pSet->field_0x28;
+    field_0x564 = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }
@@ -249,7 +249,7 @@ void cEm32::R1_move_flyAway() {
 }
 
 void cEm32::R1_move_sit() {
-    cEm00 *pSeat = g_EmManage.field_0x58c;
+    cEm00 *pSeat = g_EmManage.m_pEm75;
     switch (m_Rno2) {
     case 0: {
         f32 frame = 0.0f;
@@ -286,7 +286,7 @@ void cEm32::R1_move_sit() {
 
 void cEm32::R1_move_flyRound() {
     f32 dist = 1e16f;
-    cEm00 *pSeat = g_EmManage.field_0x58c;
+    cEm00 *pSeat = g_EmManage.m_pEm75;
     if (pSeat) {
         dist = capVu0MagnitudeSqXZ(*pSeat->m_pPos, *m_pPos);
     }
@@ -381,7 +381,7 @@ void cEm32::R1_move_flyRound() {
 }
 
 void cEm32::R1_move_land() {
-    cEm00 *pSeat = g_EmManage.field_0x58c;
+    cEm00 *pSeat = g_EmManage.m_pEm75;
     cVec target;
     cVec speed;
     target = *m_pPos;
@@ -493,7 +493,7 @@ void cEm32::sitDown() {
     cVec pos(-0.04f, 0.08f, 0.0f);
     cVec rot(0.0f, -0.2f, -0.2f);
     int no = SEAT_PARTS;
-    cEm00 *pSeat = g_EmManage.field_0x58c;
+    cEm00 *pSeat = g_EmManage.m_pEm75;
     cParts *pSeatParts = pSeat->getParts(no);
     if (pSeatParts) {
         cParts *pParts = getParts(0);

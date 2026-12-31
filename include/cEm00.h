@@ -169,7 +169,7 @@ public:
     int ckDamageEm6a();
     void clearBlows();
     void R0_act(); /* GUESS: the name; its rank, the way to the player, then the state R1_act_func[m_Rno1] */
-    void R1_wait(); /* GUESS: the name; stands, sits or lies at his place until something wakes him; m_Set.field_0x30: how */
+    void R1_wait(); /* GUESS: the name; stands, sits or lies at his place until something wakes him; m_Set.m_AppPattern: how */
     void R1_waitAction(); /* until FLAG_START_ACTION */
     void R1_waitTurn(); /* turns to the player until he comes near */
     /* GUESS: the names of the states that say nothing else */

@@ -1,4 +1,4 @@
-/* A woman of the town (OBJ_ID_EMA5 to EMAB). She stands at her place, can be hurt and dies; m_Set.field_0x28 chooses the kind. */
+/* A woman of the town (OBJ_ID_EMA5 to EMAB). She stands at her place, can be hurt and dies; m_Set.m_Kind chooses the kind. */
 #ifndef CEMA5_H
 #define CEMA5_H
 

@@ -37,7 +37,7 @@ cEmad::~cEmad() {
 
 int cEmad::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_Set = *pSet;
-    field_0x564 = pSet->field_0x28;
+    field_0x564 = pSet->m_Kind;
     EspSys.effDataRegist((eEffDataType)EFF_DATA, (void *)(m_pData[4] + (u32)m_pData));
 
     /* it is gone from a room for good */

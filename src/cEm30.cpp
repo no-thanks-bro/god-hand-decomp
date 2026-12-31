@@ -37,7 +37,7 @@ cEm30::~cEm30() {
 }
 
 int cEm30::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
-    field_0x564 = pSet->field_0x28;
+    field_0x564 = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }

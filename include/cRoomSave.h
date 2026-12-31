@@ -47,11 +47,11 @@ public:
 struct EM_SET {
     cVec pos;            /* 0x00 */
     cVec ang;            /* 0x10 */
-    int field_0x20;      /* 0x20 */
-    int field_0x24;      /* 0x24 */
-    u8 field_0x28;       /* 0x28 */
-    u8 field_0x29;       /* 0x29 */
-    u8 field_0x2a;       /* 0x2A */
+    int flag;            /* 0x20 */
+    int kindFlag;        /* 0x24 SET_EM_DATA::m_KindFlag */
+    u8 appPattern;       /* 0x28 */
+    u8 kind;             /* 0x29 without OBJ_ID_EM, like the next one */
+    u8 idLow;            /* 0x2A */
     u8 no;               /* 0x2B */
     u8 field_0x2c[0x14]; /* 0x2C */
 };
@@ -69,7 +69,7 @@ struct EM_SAVE {
     s16 m_Pos[3];   /* 0x00 in 1/20 */
     s16 m_AngY;     /* 0x06 in degrees */
     u32 m_Flag;     /* 0x08 */
-    int field_0x0c; /* 0x0C */
+    int m_KindFlag; /* 0x0C SET_EM_DATA::m_KindFlag */
     u8 m_AppPattern; /* 0x10 */
     u8 m_Kind;      /* 0x11 cGameObj::field_0x564 without OBJ_ID_EM */
     u8 m_IdLow;     /* 0x12 the eObjId without OBJ_ID_EM */

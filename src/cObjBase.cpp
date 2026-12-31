@@ -300,7 +300,7 @@ void cObjBase::addNullSpeedDir(f32 angY, f32 rate) {
 
 void cObjBase::SetSeqEffect() {
     tagEFF_PARAM param;
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     for (u32 i = 0; i < m_SeqEffNum; i++) {
         if ((m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_4) && m_MotionEndCnt) {
             continue;

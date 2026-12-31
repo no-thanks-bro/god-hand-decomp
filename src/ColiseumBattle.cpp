@@ -168,7 +168,7 @@ void ColiseumBattle::Initialize() {
     for (int i = 0; i < OBJ_NUM; i++) {
         m_pObj[i] = 0;
     }
-    g_EmManage.field_0x5b5 = 1;
+    g_EmManage.m_IsNoAttack = 1;
     IDManager->getLocalFileName(path, "idcolosseum", -1);
     Dvd.CheckWait(Dvd.ReadAlloc(path, &pFile, RoomHeap, DVD_ID_NONE, 0, 0, 0));
     IDSys->pManager->setIDData(ID_DATA_COLISEUM, (u32 *)pFile);
@@ -277,7 +277,7 @@ void ColiseumBattle::MoveBattle() {
                     }
                 } else {
                     PlCtrlOff(true);
-                    g_EmManage.field_0x5b5 = 1;
+                    g_EmManage.m_IsNoAttack = 1;
                     pPl->m_MutekiTime = 1800.0f;
                     m_Step += 2;
                 }
@@ -515,7 +515,7 @@ void ColiseumBattle::StartEm() {
         if (pEm->checkDeadFlag() == 1) continue;
         pEm->StartAction();
     }
-    g_EmManage.field_0x5b5 = 0;
+    g_EmManage.m_IsNoAttack = 0;
 }
 
 void ColiseumBattle::InitPlayer() {
@@ -728,7 +728,7 @@ void ColiseumBattle::MoveBattle04() {
     switch (m_BattleStep) {
     case 0:
         {
-            g_EmManage.field_0x5b5 = 0;
+            g_EmManage.m_IsNoAttack = 0;
             cEmWrap em0(0);
             em0.StartAction();
             cEmWrap em1(1);
@@ -836,7 +836,7 @@ void ColiseumBattle::MoveBattle10() {
         break;
     case 1:
         if (m_BattleTimer == 0) {
-            g_EmManage.field_0x5b5 = 0;
+            g_EmManage.m_IsNoAttack = 0;
             AppearEm(1);
             m_BattleTimer = 240;
             m_BattleStep++;
@@ -846,7 +846,7 @@ void ColiseumBattle::MoveBattle10() {
         break;
     case 2:
         if (m_BattleTimer == 0) {
-            g_EmManage.field_0x5b5 = 0;
+            g_EmManage.m_IsNoAttack = 0;
             AppearEm(2);
             m_BattleTimer = 240;
             m_BattleStep++;
@@ -856,7 +856,7 @@ void ColiseumBattle::MoveBattle10() {
         break;
     case 3:
         if (m_BattleTimer == 0) {
-            g_EmManage.field_0x5b5 = 0;
+            g_EmManage.m_IsNoAttack = 0;
             AppearEm(3);
             m_BattleTimer = 240;
             m_BattleStep++;
@@ -866,7 +866,7 @@ void ColiseumBattle::MoveBattle10() {
         break;
     case 4:
         if (m_BattleTimer == 0) {
-            g_EmManage.field_0x5b5 = 0;
+            g_EmManage.m_IsNoAttack = 0;
             AppearEm(4);
             m_BattleTimer = 240;
             m_BattleStep++;
@@ -876,7 +876,7 @@ void ColiseumBattle::MoveBattle10() {
         break;
     case 5:
         if (m_BattleTimer == 0) {
-            g_EmManage.field_0x5b5 = 0;
+            g_EmManage.m_IsNoAttack = 0;
             AppearEm(5);
             m_BattleTimer = 240;
             m_BattleStep++;
@@ -886,7 +886,7 @@ void ColiseumBattle::MoveBattle10() {
         break;
     case 6:
         if (m_BattleTimer == 0) {
-            g_EmManage.field_0x5b5 = 0;
+            g_EmManage.m_IsNoAttack = 0;
             AppearEm(6);
             m_BattleTimer = 240;
             m_BattleStep++;
@@ -896,7 +896,7 @@ void ColiseumBattle::MoveBattle10() {
         break;
     case 7:
         if (m_BattleTimer == 0) {
-            g_EmManage.field_0x5b5 = 0;
+            g_EmManage.m_IsNoAttack = 0;
             AppearEm(7);
             m_BattleTimer = 240;
             m_BattleStep++;

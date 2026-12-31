@@ -78,7 +78,7 @@ void cEmSetParam::setEmAll() {
         if (!g_EmdManager.isLoaded((eObjId)(pSave->m_IdLow | OBJ_ID_EM))) {
             g_EmdManager.loadWait((eObjId)(pSave->m_IdLow | OBJ_ID_EM), RoomHeap, true);
         }
-        g_EmdManager.loadSeWait((eObjId)(pSave->m_IdLow | OBJ_ID_EM), (eObjId)(pSave->m_Kind | OBJ_ID_EM), pSave->field_0x0c);
+        g_EmdManager.loadSeWait((eObjId)(pSave->m_IdLow | OBJ_ID_EM), (eObjId)(pSave->m_Kind | OBJ_ID_EM), pSave->m_KindFlag);
         int id = pSave->m_IdLow + OBJ_ID_EM;
         if (id < OBJ_ID_DEVIL && id != 0x23B) {
             num++;
@@ -94,10 +94,10 @@ void cEmSetParam::setEmAll() {
         data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
         data.m_Pos = pSave->getPos();
         data.m_AngY = pSave->m_AngY * (PI / 180.0f);
-        data.field_0x28 = pSave->m_Kind + OBJ_ID_EM;
+        data.m_Kind = pSave->m_Kind + OBJ_ID_EM;
         data.m_Flag = pSave->m_Flag;
-        data.field_0x2c = pSave->field_0x0c;
-        data.field_0x30 = pSave->m_AppPattern;
+        data.m_KindFlag = pSave->m_KindFlag;
+        data.m_AppPattern = pSave->m_AppPattern;
         data.m_No = pSave->m_No;
         cEmBase *pEm = g_EmManage.EntryEm(&data, 0, 0);
         if (pEm && pSave->m_Hp > 0) {
@@ -147,10 +147,10 @@ cEmBase *cEmSetParam::createEm(EM_SAVE *pSave) {
     data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
     data.m_Pos = pSave->getPos();
     data.m_AngY = pSave->m_AngY * (PI / 180.0f);
-    data.field_0x28 = pSave->m_Kind + OBJ_ID_EM;
+    data.m_Kind = pSave->m_Kind + OBJ_ID_EM;
     data.m_Flag = pSave->m_Flag;
-    data.field_0x2c = pSave->field_0x0c;
-    data.field_0x30 = pSave->m_AppPattern;
+    data.m_KindFlag = pSave->m_KindFlag;
+    data.m_AppPattern = pSave->m_AppPattern;
     data.m_No = pSave->m_No;
     return g_EmManage.EntryEm(&data, 0, 0);
 }
@@ -273,7 +273,7 @@ void cEmSetParam::keepEm(cEmBase *pEm) {
     int kind = pEm->field_0x564;
     pSave->m_Kind = kind - OBJ_ID_EM;
     pSave->m_Flag = pSet->m_Flag;
-    pSave->field_0x0c = pSet->field_0x2c;
+    pSave->m_KindFlag = pSet->m_KindFlag;
     pSave->m_AppPattern = 30;
     cVec *pPos = pEm->getPos();
     pSave->m_Pos[0] = ftoi(pPos->x * EM_POS_SCALE);

@@ -114,7 +114,7 @@ void R040PreInit() {
     if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) {
         COLISEUM_ENTRY entry = g_CasinoWork.getEntry();
         set = entry.m_No + EM_SET_COLISEUM;
-        type = entry.field_0x06;
+        type = entry.m_LevelStage;
     } else {
         switch (backRoom) {
         case 0x105:
@@ -164,7 +164,7 @@ void R040PreInit() {
         }
     }
     if (set) {
-        g_EmManage.field_0x5b4 = type;
+        g_EmManage.m_LevelStage = type;
         g_EmSet.rewriteDataSet(SearchData(Sys.m_pRoomData, "EMS", set));
     }
 }
@@ -254,9 +254,9 @@ void R040Init() {
     } else {
         getCockpit()->m_MiddleBoss.roomInit();
         getCockpit()->m_BossBar.roomInit();
-        g_EmManage.field_0x5b5 = 1;
+        g_EmManage.m_IsNoAttack = 1;
         Room()->m_Battle.PlCtrlOff(true);
-        g_EmManage.field_0x5b5 = 1;
+        g_EmManage.m_IsNoAttack = 1;
         Sce()->taskExec(taskColiseum, -1);
     }
 }
@@ -333,7 +333,7 @@ static void taskResult() {
     if (Sce()->m_IsExtraGame) {
         Getplayer()->m_MutekiTime = 60.0f;
         KeyStop();
-        g_EmManage.field_0x5b5 = 1;
+        g_EmManage.m_IsNoAttack = 1;
     }
     if (Room()->m_IsWin) {
         u32 unit = PRIZE_STEP;

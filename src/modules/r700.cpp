@@ -758,7 +758,7 @@ static void taskEnterPyramid() {
     cVec pos;
     g_SceAt.getCenterPos(AT_LIGHT, pos);
     Getplayer()->m_MutekiTime = 90.0f;
-    g_EmManage.field_0x5b5 = 1;
+    g_EmManage.m_IsNoAttack = 1;
     *Getplayer()->m_pPos = pos;
     cObjBase *jacket = GetJacket();
     if (jacket) {

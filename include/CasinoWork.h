@@ -9,7 +9,7 @@ struct COLISEUM_ENTRY {
     s16 m_No;          /* 0x00 from 1 on */
     u16 m_RoomNo;      /* 0x02 where it is fought: 0x40, 0x41, 0x42, 0x4E or 0x4F */
     u16 m_Stage;       /* 0x04 the stage that must be cleared before */
-    u8 field_0x06;     /* 0x06 cEmManage::field_0x5b4 */
+    u8 m_LevelStage;   /* 0x06 cEmManage::m_LevelStage */
     s16 m_Type;        /* 0x08 2, 3 or 5: its picture in the list */
     s16 m_EmNum;       /* 0x0A the number of enemies */
     int m_Time;        /* 0x0C seconds, 0: as long as it takes */

@@ -29,7 +29,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     MESH *pMesh;
 
     m_Set = *pSet;
-    field_0x564 = pSet->field_0x28;
+    field_0x564 = pSet->m_Kind;
     if (!initModel()) {
         return 0;
     }
@@ -160,7 +160,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_Scale.x = m_Scale.y = m_Scale.z = 1.1f;
         break;
     }
-    switch (m_Set.field_0x30) {
+    switch (m_Set.m_AppPattern) {
     case 0:
     default:
         SetMotion(this, m_pData[32] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
@@ -533,7 +533,7 @@ void cEma6::Move() {
             frame = 0.0f;
             break;
         }
-        switch (m_Set.field_0x30) {
+        switch (m_Set.m_AppPattern) {
         case 0:
         default:
             SetMotion(this, m_pData[32] + (u32)m_pData, 0, 0, frame, 0, 0);
@@ -809,105 +809,105 @@ int cEma6::initModel() {
     }
     switch (field_0x564) {
     case OBJ_ID_EM00:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[1] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM27;
         }
         break;
     case OBJ_ID_EM01:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[2] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM28;
         }
         break;
     case OBJ_ID_EM02:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[3] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM29;
         }
         break;
     case OBJ_ID_EM03:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[4] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2A;
         }
         break;
     case OBJ_ID_EM04:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[5] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2B;
         }
         break;
     case OBJ_ID_EM40:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[9] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4A;
         }
         break;
     case OBJ_ID_EM1A:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[6] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2C;
         }
         break;
     case OBJ_ID_EM1D:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[12] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2E;
         }
         break;
     case OBJ_ID_EM1E:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[10] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2F;
         }
         break;
     case OBJ_ID_EM48:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[13] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4C;
         }
         break;
     case OBJ_ID_EM49:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[18] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4E;
         }
         break;
     case OBJ_ID_EM16:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[11] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4B;
         }
         break;
     case OBJ_ID_EM1B:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[14] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM2D;
         }
         break;
     case OBJ_ID_EM25:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[15] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM4D;
         }
         break;
     case OBJ_ID_EM42:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[16] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM43;
@@ -918,17 +918,17 @@ int cEma6::initModel() {
     case OBJ_ID_EM72:
     case OBJ_ID_EM73:
     case OBJ_ID_EM74:
-        if (m_Set.field_0x2c & 1) {
+        if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[7] + (u32)m_pData), 0);
             field_0x564 = OBJ_ID_EM71;
         }
-        if (m_Set.field_0x2c & 2) {
+        if (m_Set.m_KindFlag & 2) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[7] + (u32)m_pData), 1);
             field_0x564 = OBJ_ID_EM72;
         }
-        if (m_Set.field_0x2c & 4) {
+        if (m_Set.m_KindFlag & 4) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)pTex, (const void *)(m_pData[7] + (u32)m_pData), 2);
             field_0x564 = OBJ_ID_EM73;
@@ -1357,7 +1357,7 @@ void cEma6::dispHands() {
     MESH *pHand;
     u32 no;
 
-    param.field_0x40 = m_Scale.y;
+    param.m_SizeRate = m_Scale.y;
     switch (field_0x564) {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM60:

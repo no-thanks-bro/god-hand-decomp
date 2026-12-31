@@ -6,7 +6,7 @@
 #include "mtx.h"
 
 int esp16::setup(tagEFF_PARAM *pParam) {
-    m_ParamScale = pParam->field_0x40;
+    m_ParamScale = pParam->m_SizeRate;
     m_EffType = m_pEst->m_ParamI[0];
     m_EffNo = (u8)m_pEst->m_ParamI[1];
     m_Space = m_pEst->m_ParamB[0];
@@ -58,7 +58,7 @@ void esp16::update() {
         param.m_EndFrame = m_EffEndFrame;
         cVec scale = getLocalScale();
         if (!m_IsKeepScale) {
-            param.field_0x40 = m_ParamScale * scale.x;
+            param.m_SizeRate = m_ParamScale * scale.x;
         }
         if (m_EffType == -1) {
             if (m_EffNo) {

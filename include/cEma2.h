@@ -1,5 +1,5 @@
 /* The woman of the room r408 who has to be saved, and other people who are in trouble (OBJ_ID_EMA2, OBJ_ID_EMA3).
-   m_Set.field_0x28 chooses the model, m_Set.field_0x30 what she does at the start. */
+   m_Set.m_Kind chooses the model, m_Set.m_AppPattern what she does at the start. */
 #ifndef CEMA2_H
 #define CEMA2_H
 

@@ -689,7 +689,7 @@ void espBase::leaveParent() {
             m_Speed[0] = pos.x;
             m_Speed[1] = pos.y;
             m_Speed[2] = pos.z;
-            if (field_0x141 == 1) {
+            if (m_SpeedType == 1) {
                 cVec speed(m_Accel[0], m_Accel[1], m_Accel[2]);
                 sceVu0ApplyMatrix(speed, mtx, speed);
                 m_Accel[0] = speed.x;
@@ -721,7 +721,7 @@ void espBase::detach() {
             m_Speed[0] = pos.x;
             m_Speed[1] = pos.y;
             m_Speed[2] = pos.z;
-            if (field_0x141 == 1) {
+            if (m_SpeedType == 1) {
                 cVec speed(m_Accel[0], m_Accel[1], m_Accel[2]);
                 sceVu0ApplyMatrix(speed, mtx, speed);
                 m_Accel[0] = speed.x;
@@ -1415,7 +1415,7 @@ void espBase::draw() {
         rate *= m_pControl->m_Alpha;
     }
     int type = 1;
-    if (field_0x101 >= 3) {
+    if (m_Layer >= 3) {
         type = 2;
     }
     int texNo = cVram_work.load(m_pTim2, type);
@@ -1473,7 +1473,7 @@ void espBase::draw() {
         putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000));
     }
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
-    if (m_Flag & 0x1000 || field_0x101 == 4) {
+    if (m_Flag & 0x1000 || m_Layer == 4) {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1));
     } else {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2));
@@ -1506,7 +1506,7 @@ void espBase::addOt(int z, void *pPacket, int unknown) {
     int type = 2;
     if (!(m_Flag & FLAG_DEPTH)) {
         type = 4;
-        switch (field_0x101) {
+        switch (m_Layer) {
         case -2:
             z = 12;
             break;
@@ -1551,11 +1551,11 @@ void espBase::addOt(int z, void *pPacket, int unknown) {
         type = 3;
         z = 5;
     }
-    if (field_0x101 >= 3) {
-        if (field_0x101 == 3) {
+    if (m_Layer >= 3) {
+        if (m_Layer == 3) {
             type = 6;
             z = 7;
-        } else if (field_0x101 == 4) {
+        } else if (m_Layer == 4) {
             type = 6;
             z = 3;
         }
@@ -1567,7 +1567,7 @@ void espBase::addOt(int z, void *pPacket, int unknown, int copy, int unknown2) {
     int type = 2;
     if (!(m_Flag & FLAG_DEPTH)) {
         type = 4;
-        switch (field_0x101) {
+        switch (m_Layer) {
         case -2:
             z = 12;
             break;
@@ -1612,11 +1612,11 @@ void espBase::addOt(int z, void *pPacket, int unknown, int copy, int unknown2) {
         type = 3;
         z = 5;
     }
-    if (field_0x101 >= 3) {
-        if (field_0x101 == 3) {
+    if (m_Layer >= 3) {
+        if (m_Layer == 3) {
             type = 6;
             z = 7;
-        } else if (field_0x101 == 4) {
+        } else if (m_Layer == 4) {
             type = 6;
             z = 3;
         }

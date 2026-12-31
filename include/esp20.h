@@ -45,7 +45,7 @@ public:
     f32 m_TexAng;          /* 0x2F4 */
     f32 m_TexAngSpeed;     /* 0x2F8 */
     u8 field_0x2fc[0x4];   /* 0x2FC */
-    f32 m_ParamScale;      /* 0x300 tagEFF_PARAM::field_0x40 */
+    f32 m_ParamScale;      /* 0x300 tagEFF_PARAM::m_SizeRate */
     /* size 0x310 */
 };
 

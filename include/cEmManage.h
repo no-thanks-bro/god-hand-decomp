@@ -21,9 +21,9 @@ struct SET_EM_DATA {
     cVec m_Pos;          /* 0x10 */
     f32 m_AngY;          /* 0x20 */
     u32 m_Flag;          /* 0x24 */
-    int field_0x28;      /* 0x28 */
-    int field_0x2c;      /* 0x2C */
-    u8 field_0x30;       /* 0x30 */
+    int m_Kind;          /* 0x28: cGameObj::field_0x564, which of the kinds that share m_Id */
+    int m_KindFlag;      /* 0x2C: 1, 2, 4: another look of the kind, with other textures */
+    u8 m_AppPattern;     /* 0x30: what it does at the start */
     u8 m_No;             /* 0x31: cEmBase::m_DeadFlagNo, 0xFF = none */
     /* size 0x40 */
 };
@@ -111,7 +111,7 @@ public:
     void SetSlotWait(int time);
     cGameObj *CreateItem(const cVec &pos, eObjId id, u32 a);
     eObjId getSkillItemObjId(); /* GUESS: the name; the scroll of a skill that can be found in this stage */
-    void setOutOfViewMark(const cVec &pos); /* something 1.8 to 5 m from the player that he does not look at: sets field_0x550, 0x554 or 0x558 */
+    void setOutOfViewMark(const cVec &pos); /* something 1.8 to 5 m from the player that he does not look at: sets m_BackTime, m_SideTime or m_SideTime2 */
     cObj *func_00291010(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, int a, int b);
     int getNearRank(cEmBase *pSelf); /* GUESS: the name; how many of the others are nearer to the player */
     /* an enemy in place of an item: the first loaded kind that can come out of one */
@@ -188,20 +188,20 @@ public:
     f32 m_WaitTime;         /* 0x544 */
     f32 m_SpeedRate;        /* 0x548 */
     u8 field_0x54c[0x4];    /* 0x54C */
-    int field_0x550;        /* 0x550: 2 frames: something is behind the player */
-    int field_0x554;        /* 0x554: the same, at one side */
-    int field_0x558;        /* 0x558: at the other side */
+    int m_BackTime;         /* 0x550: 2 frames: something is behind the player */
+    int m_SideTime;         /* 0x554: the same, at one side */
+    int m_SideTime2;        /* 0x558: at the other side */
     int m_SerialNo;         /* 0x55C */
     cEm00 *m_pPairEm;       /* 0x560: this and the others up to 0x594 are set to 0 when the enemy is taken away */
     cEm00 *m_pPairEm2;      /* 0x564 ? */
-    cEm00 *field_0x568;     /* 0x568 ? */
-    cEm00 *field_0x56c;     /* 0x56C ? */
-    cEm00 *field_0x570;     /* 0x570 ? */
+    cEm00 *m_pEm08;         /* 0x568: the enemy of the kind OBJ_ID_EM08, and so on */
+    cEm00 *m_pEm0b;         /* 0x56C */
+    cEm00 *m_pEm1c;         /* 0x570 */
     cEm00 *m_pEm270[5];     /* 0x574: the kinds 0x270 to 0x274, 0x274 first */
-    cEm00 *field_0x588;     /* 0x588 ? */
-    cEm00 *field_0x58c;     /* 0x58C ? */
-    cEm00 *field_0x590;     /* 0x590 ? */
-    cEm00 *field_0x594;     /* 0x594 ? */
+    cEm00 *m_pEm78;         /* 0x588 */
+    cEm00 *m_pEm75;         /* 0x58C */
+    cEm00 *m_pEm1f;         /* 0x590 */
+    cEm00 *m_pEm64;         /* 0x594 */
     pl03 *m_pPl03;          /* 0x598: the other figure of the player */
     f32 m_PairAng;          /* 0x59C: the direction in which the pair turns next */
     u8 m_PairStart;         /* 0x5A0 ? */
@@ -213,8 +213,8 @@ public:
     u8 field_0x5a6[0x2];    /* 0x5A6 */
     int m_LastItem;         /* 0x5A8: eObjId of the last item that came by chance */
     cOmBase *m_pOmbb[2];    /* 0x5AC */
-    u8 field_0x5b4;         /* 0x5B4 */
-    u8 field_0x5b5;         /* 0x5B5 */
+    u8 m_LevelStage;        /* 0x5B4: in the arena: the stage whose strength the enemies and their hits have */
+    u8 m_IsNoAttack;        /* 0x5B5: no enemy attacks, before and after a battle */
     u8 field_0x5b6[0xA];    /* 0x5B6 */
     /* size 0x5C0 */
 };
