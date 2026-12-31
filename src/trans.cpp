@@ -21,7 +21,7 @@ void ObjTrans();
 void Trans_Clipmatrix_set();
 
 void Draw_Line2(const cVec *pos, u32 num, u32 color, bool zTest) {
-    if (bitCkTop(Sys.m_Flag58c, 1)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_LINE)) {
         return;
     }
     GP_INFO info;
@@ -49,7 +49,7 @@ void Draw_Line2(const cVec *pos, u32 num, u32 color, bool zTest) {
 }
 
 void Draw_Line_sc(f32 (*pos)[4], u32 num, u32 color, bool zTest) {
-    if (bitCkTop(Sys.m_Flag58c, 1)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_LINE)) {
         return;
     }
     GP_INFO info;
@@ -186,7 +186,7 @@ void execFilter() {
         PathWait = sceGsSyncPath(1, 0);
     }
     FilterTime = *T1_COUNT;
-    if (!bitCkTop(Sys.m_Flag58c, 37)) {
+    if (!bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_FILTER)) {
         cFilter_tag.initialize();
         cFilter_tag.Filter_main();
     }

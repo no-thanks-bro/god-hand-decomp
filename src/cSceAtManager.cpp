@@ -267,7 +267,7 @@ void cSceAtManager::makeJumpUnit() {
 }
 
 void cSceAtManager::move() {
-    if (!bitCkTop(Sys.m_StopFlag, 11)) {
+    if (!bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_SCE_AT)) {
         m_pAt5 = 0;
         m_pDispFlag = 0;
         field_0x6c = 0;
@@ -399,7 +399,7 @@ int cSceAtManager::hitCheckAll() {
         if (unit->m_Id == SCE_AT_FUNC && !unit->m_pExecFunc) {
             continue;
         }
-        if (bitCk(Sys.m_Flag5e4, 30)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_UNPLAYABLE)) {
             switch (unit->m_Id) {
             case SCE_AT_DISP:
             case SCE_AT_8:
@@ -491,7 +491,7 @@ int cSceAtManager::hitCheckUnit(cSceAtUnit *unit, const cVec &front, const cVec 
 int cSceAtManager::isActBtnOk(cSceAtUnit *unit) {
     cPlBase *pl = Getplayer();
     cVec pos[2];
-    if (bitCkTop(Sys.m_StopFlag, 6)) {
+    if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_KEY)) {
         return 0;
     }
     pos[0] = *pl->m_pPos;
@@ -562,7 +562,7 @@ static int execNone(cSceAtUnit *unit, u32 trg) {
 
 static int execJump(cSceAtUnit *unit, u32 trg) {
     cSceAtUnit::Jump *jump = &unit->m_Jump;
-    if (!flagTest(Sys.m_Flag584, 3)) {
+    if (!flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         cDoor *door = &Door;
         if (!door->getJumpData(jump->m_JumpNo, jump->field_0x5e, 2, false, 0)) {
             return 0;

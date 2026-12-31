@@ -77,7 +77,7 @@ void R105Init() {
     Room() = new cR105;
     Sce()->taskExec(taskStart, -1);
     Sce()->taskExec(taskGate, -1);
-    if (!bitCk(&Sys.m_Flag584, 26)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CONTINUE)) {
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_PAPER)) {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_PAPER;
             ((pl00 *)Getplayer())->setPaper();

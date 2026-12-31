@@ -56,7 +56,7 @@ void HideModelMgr::roomInit() {
 }
 
 void HideModelMgr::move() {
-    if (Sys.m_StopFlag[0] & 0x200000) {
+    if (Sys.m_StopFlag[0] & cSys::STOPFLAG_HIDE_MODEL) {
         return;
     }
     showListed();

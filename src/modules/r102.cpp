@@ -175,7 +175,7 @@ void R102Move() {
 
 /* who leaves the room while the woman is poisoned has lost her */
 static void onRoomExit() {
-    if (Sys.m_Flag584 & 0x04000000) {
+    if (Sys.m_Flag584 & cSys::MASK584_CONTINUE) {
         return;
     }
     if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BATTLE) {

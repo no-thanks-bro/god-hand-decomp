@@ -165,8 +165,8 @@ void cOm51::actRead(cOm51 *pObj) {
 }
 
 void cOm51::taskRead(cOm51 *pObj) {
-    bitOff(Sys.m_StopFlag, 18);
-    bitOff(Sys.m_StopFlag2, 25);
+    bitOff(Sys.m_StopFlag, cSys::STOP_COCKPIT);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
     pObj->m_ModelFlag |= MODEL_CLIP_OFF;
     Sce()->execUpCut(0xFFFF, "A00", false, 1, 1);
     Sce()->sleep(10);

@@ -18,9 +18,9 @@ void cEventEffect::registEffData(void *pData) {
 
 void cEventEffect::initPlay() {
     mappingSeq("EFFECT");
-    bitOn(Sys.m_Flag5e4[0], 16);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_STOP);
     if (EventConfig.flagCk(cEventConfig::FLAG_0x200)) {
-        bitOn(Sys.m_Flag5e4[0], 26);
+        bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_MOVE);
     }
 }
 
@@ -106,7 +106,7 @@ void cEventEffect::movePlaySeqSet(const cEventSeqEffect *pSeq) const {
 void cEventEffect::quitPlay() {
     EffectEventEndProc();
     EffEventDataRelease();
-    bitOff(Sys.m_Flag5e4[0], 16);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_STOP);
 }
 
 cEventEffect EventEffect;

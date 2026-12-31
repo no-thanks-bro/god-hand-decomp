@@ -81,7 +81,7 @@ bool objCock::isClip() const {
     if (m_ModelFlag & 2) {
         return true;
     }
-    return bitCkTop(Sys.m_Flag58c, 9);
+    return bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_EM_DISP);
 }
 
 void objCock::copyParts(cModel *from) {

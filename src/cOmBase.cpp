@@ -154,7 +154,7 @@ void cOmBase::setScrSollEnable(bool enable) {
 }
 
 int cOmBase::moveBegin() {
-    if (Sys.m_StopFlag[0] & 0x20000000) {
+    if (Sys.m_StopFlag[0] & cSys::STOPFLAG_OM) {
         return 0;
     }
     m_DamageFlag = 0;
@@ -162,7 +162,7 @@ int cOmBase::moveBegin() {
 }
 
 void cOmBase::moveEnd() {
-    if (bitTest(m_OmStat, OM_STAT_BREAK) == true && !bitTest(m_OmFlag, 9) && !(Sys.m_Flag5e4[0] & 0x1000000)) {
+    if (bitTest(m_OmStat, OM_STAT_BREAK) == true && !bitTest(m_OmFlag, 9) && !(Sys.m_Flag5e4[0] & cSys::MASK5E4_SUSPEND)) {
         bitOff(m_OmFlag, 6);
     }
     ScrollTexture(1.0f);
@@ -178,7 +178,7 @@ void cOmBase::moveEnd() {
 }
 
 void cOmBase::breakCommon() {
-    if (!bitTest(m_OmFlag, 9) && !(Sys.m_Flag5e4[0] & 0x1000000)) {
+    if (!bitTest(m_OmFlag, 9) && !(Sys.m_Flag5e4[0] & cSys::MASK5E4_SUSPEND)) {
         bitOff(m_OmFlag, 6);
     }
     g_RoomSave.setOmBreak(m_SaveName);

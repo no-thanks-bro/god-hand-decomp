@@ -74,21 +74,21 @@ void cSubScr::clearHistory() {
 }
 
 void cSubScr::forceClose() {
-    if (bitCkTop(Sys.m_Flag5e4, 4)) {
+    if (bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_SUB_SCR)) {
         cSubScrBase *pScr = getScreen();
         if (pScr) {
             pScr->close();
         }
         m_Id = SUB_SCR_NONE;
-        u8 on = bitCkTop(&Sys.m_StopFlag2, 13);
+        u8 on = bitCkTop(&Sys.m_StopFlag2, cSys::NOSTOP2_HP_BAR);
         Sys.m_StopFlag[0] = m_StopFlag;
         Sys.m_StopFlag2 = m_StopFlag2;
         if (on) {
-            bitOnTop(&Sys.m_StopFlag2, 13);
+            bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_HP_BAR);
         } else {
-            bitOffTop(&Sys.m_StopFlag2, 13);
+            bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_HP_BAR);
         }
-        bitOffTop(Sys.m_Flag5e4, 4);
+        bitOffTop(Sys.m_Flag5e4, cSys::NO5E4_SUB_SCR);
         m_FadeStep = 0;
         m_Step = STEP_NONE;
         resetHistory();
@@ -96,8 +96,8 @@ void cSubScr::forceClose() {
 }
 
 void cSubScr::SubScrOn(eSubScrId id, u8 mode, u8 flag) {
-    if (bitCkTop(Sys.m_Flag5e4, 2) || bitCkTop(Sys.m_Flag5e4, 3) || flagTest(Sys.m_Flag5e4[0], 6) || flagTest(Sys.m_Flag584, 3)
-        || bitCkTop(Sys.m_Flag5e4, 10)) {
+    if (bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EVENT) || bitCkTop(Sys.m_Flag5e4, 3) || flagTest(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT) || flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)
+        || bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_NO_SUB_SCR)) {
         return;
     }
     if (m_Step != STEP_NONE) {
@@ -140,14 +140,14 @@ void cSubScr::SubScrOn(eSubScrId id, u8 mode, u8 flag) {
     }
     m_Step = STEP_START;
     Getplayer()->m_MutekiTime = 5.0f;
-    bitOnTop(Sys.m_StopFlag, 1);
-    bitOnTop(Sys.m_StopFlag, 0);
-    bitOnTop(Sys.m_StopFlag, 2);
-    bitOnTop(Sys.m_StopFlag, 3);
-    bitOnTop(Sys.m_StopFlag, 4);
-    bitOnTop(Sys.m_StopFlag, 13);
-    bitOnTop(&Sys.m_StopFlag2, 6);
-    bitOnTop(Sys.m_Flag5e4, 4);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_EM);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_PL);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_OM);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_EFFECT);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_SCROLL);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_COCKPIT);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
+    bitOnTop(Sys.m_Flag5e4, cSys::NO5E4_SUB_SCR);
     m_History[m_HistoryNum] = id;
     m_HistoryNum++;
 }
@@ -164,13 +164,13 @@ void cSubScr::move() {
     case STEP_NONE:
         break;
     case STEP_START:
-        bitOnTop(Sys.m_StopFlag, 1);
-        bitOnTop(Sys.m_StopFlag, 0);
-        bitOnTop(Sys.m_StopFlag, 2);
-        bitOnTop(Sys.m_StopFlag, 3);
-        bitOnTop(Sys.m_StopFlag, 4);
-        bitOnTop(Sys.m_StopFlag, 13);
-        bitOnTop(Sys.m_Flag5e4, 4);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_EM);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_PL);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_OM);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_EFFECT);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_SCROLL);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_COCKPIT);
+        bitOnTop(Sys.m_Flag5e4, cSys::NO5E4_SUB_SCR);
         for (int i = 0; i < SUB_SCR_NUM; i++) {
             cSubScrBase *p = m_Screen[i].pScr;
             if (p) {
@@ -198,7 +198,7 @@ void cSubScr::move() {
         if (pScr) {
             if (m_Id == SUB_SCR_WAZA || m_Id == SUB_SCR_SHOP_MAIN) {
                 ((pl00 *)Getplayer())->SubscreenMode(1);
-                bitOffTop(Sys.m_StopFlag, 0);
+                bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_PL);
             }
             pScr->open();
             pScr->move();
@@ -225,7 +225,7 @@ void cSubScr::move() {
         }
         break;
     case STEP_MAIN:
-        if (bitCkTop(Sys.m_StopFlag, 43)) {
+        if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_SUB_SCR)) {
             break;
         }
         if (pScr) {
@@ -291,7 +291,7 @@ void cSubScr::move() {
         break;
     case STEP_CHANGE_CLOSE:
         if (m_NextId == SUB_SCR_TITLE) {
-            bitOnTop(&Sys.m_Flag584, 16);
+            bitOnTop(&Sys.m_Flag584, cSys::NO584_SOFT_RESET);
         }
         if (pScr) {
             switch (m_Id) {
@@ -301,7 +301,7 @@ void cSubScr::move() {
                 m_Step = STEP_CHANGE_PL_WAIT;
                 break;
             case SUB_SCR_TITLE:
-                bitOnTop(&Sys.m_Flag584, 16);
+                bitOnTop(&Sys.m_Flag584, cSys::NO584_SOFT_RESET);
                 break;
             default:
                 m_Step = STEP_OPEN;
@@ -314,7 +314,7 @@ void cSubScr::move() {
     case STEP_CHANGE_PL_WAIT:
         if (Getplayer()->m_Rno2 < 2) {
             m_Step = STEP_OPEN;
-            bitOnTop(Sys.m_StopFlag, 0);
+            bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_PL);
         }
         break;
     case STEP_END:
@@ -346,7 +346,7 @@ void cSubScr::move() {
     case STEP_END_FADE_IN:
         if (m_Flag & FLAG_END_NO_FADE_IN) {
             m_Step = STEP_NONE;
-            bitOffTop(Sys.m_Flag5e4, 4);
+            bitOffTop(Sys.m_Flag5e4, cSys::NO5E4_SUB_SCR);
             Sys.m_StopFlag[0] = m_StopFlag;
             m_FadeStep = 0;
         } else {
@@ -356,7 +356,7 @@ void cSubScr::move() {
             }
             if (Fade.m_Status != 0) {
                 m_Step = STEP_NONE;
-                bitOffTop(Sys.m_Flag5e4, 4);
+                bitOffTop(Sys.m_Flag5e4, cSys::NO5E4_SUB_SCR);
                 Sys.m_StopFlag[0] = m_StopFlag;
                 m_FadeStep = 0;
             }
@@ -406,7 +406,7 @@ void cSubScr::move() {
         }
         break;
     case STEP_LOAD_END:
-        if (flagTest(Sys.m_Flag584, 6)) {
+        if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
             forceClose();
             SubScrOn(SUB_SCR_MAP, 3, FLAG_START_NO_FADE | FLAG_END_NO_FADE_IN);
         } else {
@@ -420,7 +420,7 @@ void cSubScr::move() {
             m_BgColor.rgba = Sys.m_BgColor;
             m_FadeStep++;
         }
-        bitOnTop(Sys.m_StopFlag, 17);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_LIGHT);
         Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
         if (Fade.m_Status != 0) {
             break;
@@ -433,7 +433,7 @@ void cSubScr::move() {
         m_Step = STEP_MOVIE_MAIN;
         /* fall through */
     case STEP_MOVIE_MAIN:
-        bitOnTop(Sys.m_StopFlag, 17);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_LIGHT);
         Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
         if (moveMovie()) {
             m_Step = STEP_MOVIE_END;
@@ -441,7 +441,7 @@ void cSubScr::move() {
         break;
     case STEP_MOVIE_END:
         Set_bg_mode(BG_MODE_COLOR, m_BgColor.c.r, m_BgColor.c.g, m_BgColor.c.b);
-        bitOffTop(Sys.m_StopFlag, 17);
+        bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_LIGHT);
         forceClose();
         SubScrOn(SUB_SCR_BONUS, 0, 0);
         m_Step = STEP_OPEN;
@@ -457,7 +457,7 @@ void cSubScr::trans() {
     if (bitCkTop(Sys.m_Flag58c, 0)) {
         return;
     }
-    if (bitCkTop(Sys.m_StopFlag, 43)) {
+    if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_SUB_SCR)) {
         return;
     }
     transFade();
@@ -517,7 +517,7 @@ void cSubScr::transFade() {
 }
 
 bool cSubScr::moveSave() {
-    if (bitCkTop(Sys.m_Flag58c, 84) || bitCkTop(Sys.m_Flag58c, 96) || flagTest(Sys.m_Flag58c[3], 6)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_E3) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_SAVE) || flagTest(Sys.m_Flag58c[3], 6)) {
         return true;
     }
     switch (m_SubStep) {
@@ -525,18 +525,18 @@ bool cSubScr::moveSave() {
         SaveLoad->openSave(SAVE_POINT_0);
         m_SubStep++;
     case 1:
-        if (bitCkTop(Sys.m_Flag5e4, 33)) {
+        if (bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_SAVE_LOAD)) {
             return false;
         }
         break;
     }
-    bitOffTop(&Sys.m_Flag584, 30);
+    bitOffTop(&Sys.m_Flag584, cSys::NO584_LOAD_DATA);
     m_SubStep = 0;
     return true;
 }
 
 bool cSubScr::moveLoad() {
-    if (bitCkTop(Sys.m_Flag58c, 84) || bitCkTop(Sys.m_Flag58c, 96) || flagTest(Sys.m_Flag58c[3], 6)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_E3) || bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_SAVE) || flagTest(Sys.m_Flag58c[3], 6)) {
         return true;
     }
     switch (m_SubStep) {
@@ -544,12 +544,12 @@ bool cSubScr::moveLoad() {
         SaveLoad->openLoad();
         m_SubStep++;
     case 1:
-        if (bitCkTop(Sys.m_Flag5e4, 33)) {
+        if (bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_SAVE_LOAD)) {
             return false;
         }
         break;
     }
-    bitOffTop(&Sys.m_Flag584, 30);
+    bitOffTop(&Sys.m_Flag584, cSys::NO584_LOAD_DATA);
     m_SubStep = 0;
     return true;
 }
@@ -562,24 +562,24 @@ bool cSubScr::moveMovie() {
         int no = m_Bonus.m_MovieNo + 2;
         KeyStop();
         Snd.BattleBgmAllPause(1.0f);
-        bitOnTop(&Sys.m_StopFlag2, 5);
-        bitOnTop(&Sys.m_StopFlag2, 6);
-        bitOnTop(&Sys.m_StopFlag2, 1);
-        bitOnTop(&Sys.m_StopFlag2, 0);
-        bitOnTop(&Sys.m_StopFlag2, 10);
-        bitOnTop(&Sys.m_StopFlag2, 2);
-        bitOnTop(&Sys.m_StopFlag2, 3);
-        bitOnTop(&Sys.m_StopFlag2, 4);
-        bitOnTop(Sys.m_StopFlag, 0);
-        bitOnTop(Sys.m_StopFlag, 1);
-        bitOnTop(Sys.m_StopFlag, 2);
-        bitOnTop(Sys.m_StopFlag, 3);
-        bitOnTop(Sys.m_StopFlag, 12);
-        bitOnTop(Sys.m_StopFlag, 13);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_OM);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_PL);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_EM);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_OM);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_EFFECT);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_MESSAGE);
+        bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_COCKPIT);
         movieId = Movie.Start(no, false);
         int &wait = movieWait;
         wait = 5;
-        bitOnTop(&Sys.m_StopFlag2, 6);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
         m_SubStep++;
     }
     case 1:
@@ -594,21 +594,21 @@ bool cSubScr::moveMovie() {
         }
         Movie.Stop(movieId);
         Snd.BattleBgmAllPauseOff(20.0f);
-        bitOffTop(&Sys.m_StopFlag2, 5);
-        bitOffTop(&Sys.m_StopFlag2, 6);
-        bitOffTop(&Sys.m_StopFlag2, 1);
-        bitOffTop(&Sys.m_StopFlag2, 0);
-        bitOffTop(&Sys.m_StopFlag2, 10);
-        bitOffTop(&Sys.m_StopFlag2, 2);
-        bitOffTop(&Sys.m_StopFlag2, 3);
-        bitOffTop(&Sys.m_StopFlag2, 4);
-        bitOffTop(Sys.m_StopFlag, 0);
-        bitOffTop(Sys.m_StopFlag, 1);
-        bitOffTop(Sys.m_StopFlag, 2);
-        bitOffTop(Sys.m_StopFlag, 3);
-        bitOffTop(Sys.m_StopFlag, 12);
-        bitOffTop(Sys.m_StopFlag, 13);
-        bitOffTop(Sys.m_StopFlag, 6);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_OM);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
+        bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_PL);
+        bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_EM);
+        bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_OM);
+        bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_EFFECT);
+        bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_MESSAGE);
+        bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_COCKPIT);
+        bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_KEY);
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 0);
         m_SubStep = 0;
         break;

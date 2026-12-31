@@ -152,7 +152,7 @@ void cEmad::checkEnter() {
 
 void enter(void *arg) {
     Sce()->startSoftEvent(SOFT_EVENT_2);
-    bitOffTop(Sys.m_Flag5e4, 15);
+    bitOffTop(Sys.m_Flag5e4, cSys::NO5E4_EFFECT_STOP);
     int no = Sce()->taskExec((void *)enterTask, arg, 1);
     Sce()->setTaskNoStop(no);
 }
@@ -176,13 +176,13 @@ static void enterTask(void *arg) {
 }
 
 bool cEmad::isClip() const {
-    if (stopCk(1)) {
+    if (stopCk(cSys::NOSTOP2_EM)) {
         return true;
     }
     if (cGameObj::isClip()) {
         return true;
     }
-    return bitCkTop(Sys.m_Flag58c, 9);
+    return bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_EM_DISP);
 }
 
 void cEmad::vfunc_20() {

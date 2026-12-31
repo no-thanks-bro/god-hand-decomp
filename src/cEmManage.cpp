@@ -676,7 +676,7 @@ void cEmManage::moveDarkWorld() {
             World_light_work.setCurrentColor(0);
             m_DarkWorld = 0;
         }
-    } else if (bitCkTop(Sys.m_Flag5e4, 2)) {
+    } else if (bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EVENT)) {
         m_DarkWorld = 0;
     } else if (m_DarkWorld) {
         if (on == 0) {

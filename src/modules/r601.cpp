@@ -478,7 +478,7 @@ static void taskWheel() {
         if (!Room()->m_pWheel) {
             break;
         }
-        if (Room()->m_WheelSe == SND_ID_0 && !bitCk(Sys.m_Flag5e4, 29) && !bitCk(Sys.m_Flag5e4, 19)) {
+        if (Room()->m_WheelSe == SND_ID_0 && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SOFT_EVENT_PLAY)) {
             Room()->m_WheelSe = (eSndId)Snd.SeCall(SE_BLK_2, 148, *Room()->m_pWheel, 0, 0, 0, 0);
         }
         if ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_EVENT)

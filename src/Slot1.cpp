@@ -53,7 +53,7 @@ int Slot1::startTask(Slot1 *pSlot) {
 
 void Slot1::mainTask(Slot1 *pSlot) {
     g_Sce->startSoftEvent(SOFT_EVENT_0);
-    bitOffTop(Sys.m_StopFlag, 6);
+    bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_KEY);
     Snd.BattleBgmAllPause(20.0f);
     Fade.start(0, 10, 0, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
@@ -139,7 +139,7 @@ void Slot1::move() {
     m_Id.setGold(CoreSave.getGold());
     m_Id.move();
     m_Id.trans();
-    if (Sys.m_Flag58c[0] & 0x200) {
+    if (Sys.m_Flag58c[0] & cSys::MASK58C_TEST) {
         moveTestMenu();
     }
 }
@@ -176,7 +176,7 @@ void Slot1::moveBet() {
         m_Reel[2].setStep(SlotReelBase::STEP_INIT);
         m_SubStep++;
     case BET_WAIT:
-        if (bitCk(Sys.m_Flag58c, 9) && (Sys.m_Key.m_Onon & 0x0000033000000000UL)) {
+        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & 0x0000033000000000UL)) {
             CoreSave.addGold(1000, false);
         }
         if (bitTest(m_Reel[0].m_Flag, SlotReelBase::FLAG_READY) && bitTest(m_Reel[1].m_Flag, SlotReelBase::FLAG_READY) &&

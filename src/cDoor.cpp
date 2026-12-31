@@ -88,11 +88,11 @@ void cDoor::setDoorJump() {
     m_MapStep = 0;
     bitOn(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP);
     KeyStop();
-    bitOn(Sys.m_StopFlag, 23);
-    bitOn(Sys.m_StopFlag, 26);
-    bitOn(Sys.m_StopFlag, 22);
-    bitOn(Sys.m_StopFlag, 20);
-    bitOn(&Sys.m_StopFlag2, 20);
+    bitOn(Sys.m_StopFlag, cSys::STOP_CAMERA);
+    bitOn(Sys.m_StopFlag, cSys::STOP_VIB);
+    bitOn(Sys.m_StopFlag, cSys::STOP_ACT_BTN);
+    bitOn(Sys.m_StopFlag, cSys::STOP_SCE_AT);
+    bitOn(&Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
     g_Sce->m_Task.m_StopFlag |= 1;
     if (Sys.m_RoomNo != 0x20) {
         pl00 *pl = (pl00 *)Getplayer();
@@ -106,7 +106,7 @@ void cDoor::jump() {
     if (Fade.m_Status && !Fade.isEnd()) {
         return;
     }
-    bitOn(Sys.m_StopFlag, 16);
+    bitOn(Sys.m_StopFlag, cSys::STOP_SCENARIO);
     if (!isJumpOk()) {
         return;
     }
@@ -147,10 +147,10 @@ void cDoor::jump() {
         Sys.m_NextPos.set(m_Jump.m_Pos[0], m_Jump.m_Pos[1], m_Jump.m_Pos[2]);
         Sys.m_NextAngY = m_Jump.m_AngY;
         Sys.m_Unknown5BA = m_Jump.field_0x12;
-        bitOn(Sys.m_Flag5e4, 15);
-        bitOff(Sys.m_StopFlag, 22);
-        bitOff(Sys.m_StopFlag, 20);
-        bitOff(&Sys.m_StopFlag2, 20);
+        bitOn(Sys.m_Flag5e4, cSys::FLAG5E4_ROOM_JUMP);
+        bitOff(Sys.m_StopFlag, cSys::STOP_ACT_BTN);
+        bitOff(Sys.m_StopFlag, cSys::STOP_SCE_AT);
+        bitOff(&Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
         switch (Sys.m_NextRoomNo) {
         case 0x100:
         case 0x200:
@@ -203,7 +203,7 @@ void cDoor::keyStop() {
 
 void cDoor::endJump() {
     memset(Sys.m_StopFlag, 0, sizeof(Sys.m_StopFlag));
-    bitOff(&Sys.m_StopFlag2, 20);
+    bitOff(&Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
     Getplayer()->m_MutekiTime = 30.0f;
 }
 
@@ -226,7 +226,7 @@ int cDoor::isJumpOk() {
     }
     switch (m_MapStep) {
     case 0:
-        if (!flagTest(&Sys.m_Flag584, 6) && Sys.m_RoomNo != 0 && Sys.m_RoomNo != 0x20) {
+        if (!flagTest(&Sys.m_Flag584, cSys::FLAG584_LOADED) && Sys.m_RoomNo != 0 && Sys.m_RoomNo != 0x20) {
             m_CasinoJump = m_Jump;
         }
         Snd.SetBgmState(BGM_STATE_0);
@@ -234,7 +234,7 @@ int cDoor::isJumpOk() {
         g_Sce->roomExit();
         m_MapStep++;
     case 1:
-        if (bitCk(Sys.m_Flag5e4, 27)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
             return 0;
         }
         break;
@@ -248,7 +248,7 @@ int cDoor::isJumpOk() {
         m_Jump.m_AngY = CasinoAng[no];
         m_Jump.m_RoomNo = 0;
         m_Jump.field_0x12 = 0xFF;
-    } else if (!flagTest(&Sys.m_Flag584, 6) && Sys.m_RoomNo == 0 && m_Jump.m_RoomNo == 0x100) {
+    } else if (!flagTest(&Sys.m_Flag584, cSys::FLAG584_LOADED) && Sys.m_RoomNo == 0 && m_Jump.m_RoomNo == 0x100) {
         m_Jump = m_CasinoJump;
     }
     return 1;

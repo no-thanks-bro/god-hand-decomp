@@ -36,7 +36,7 @@ void classFADE::move() {
     u8 r, g, b, a;
     u32 color;
 
-    if (stopCk(14)) {
+    if (stopCk(cSys::NOSTOP2_FADE)) {
         return;
     }
     if (!(m_Status & FADE_ON)) { 

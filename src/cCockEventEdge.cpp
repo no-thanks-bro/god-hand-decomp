@@ -21,7 +21,7 @@ void cCockEventEdge::move() {
     if (m_IsHold) {
         return;
     }
-    if (Sys.m_Flag5e4[0] & 0x40000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_UNPLAYABLE) {
         m_Count--;
     } else if (m_IsOn) {
         m_Count--;
@@ -32,7 +32,7 @@ void cCockEventEdge::move() {
 }
 
 void cCockEventEdge::trans() {
-    if (bitCk(Sys.m_Flag5e4, 27)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         return;
     }
     if (Sys.m_RoomNo == 0x20) {

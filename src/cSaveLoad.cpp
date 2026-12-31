@@ -34,7 +34,7 @@ void cSaveLoad::clear() {
 }
 
 int cSaveLoad::openSave(eSavePoint point) {
-    if (bitCk(Sys.m_Flag58c, 127) || bitCk(Sys.m_Flag58c, 75)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
         bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_SAVE_LOAD);
         return 1;
     }
@@ -110,7 +110,7 @@ void cSaveLoad::loadWait() {
     if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_MC_TASK)) {
         return;
     }
-    if (flagTest(Sys.m_Flag584, 6)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
         m_IsLoaded = 1;
         startMode(MODE_LOADED);
     } else {
@@ -158,11 +158,11 @@ void cSaveLoad::moveEnd() {
         resetStopFlag2();
         startMode(MODE_NONE);
         if (m_IsLoaded == 1) {
-            bitOn(Sys.m_Flag584, 6);
+            bitOn(Sys.m_Flag584, cSys::FLAG584_LOADED);
             Snd.BgmEventFade(BGM_REQ_0, 10.0f, 0.0f, -1.0f);
             bitOn(Snd.m_SuspendFlag2, 21);
             bitOn(Snd.m_SuspendFlag, 21);
-            bitOff(Sys.m_Flag5e4, 14);
+            bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE);
             if (Sys.m_NextRoomNo == 0x100) {
                 SaveManager()->restartGame();
                 Door.setJump(Sys.m_NextRoomNo, *Getplayer()->m_pPos, Getplayer()->m_Rot.y, 1, 0x80000000, 1);
@@ -179,18 +179,18 @@ int cSaveLoad::isOpenOk() {
 
 void cSaveLoad::setStopFlag2() {
     memcpy(&m_StopFlag2, &Sys.m_StopFlag2, sizeof(m_StopFlag2));
-    bitOn(Sys.m_StopFlag2, 31);
-    bitOn(Sys.m_StopFlag2, 30);
-    bitOn(Sys.m_StopFlag2, 29);
-    bitOn(Sys.m_StopFlag2, 28);
-    bitOn(Sys.m_StopFlag2, 27);
-    bitOn(Sys.m_StopFlag2, 26);
-    bitOn(Sys.m_StopFlag2, 25);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
     bitOn(Sys.m_StopFlag2, 24);
-    bitOn(Sys.m_StopFlag2, 23);
-    bitOn(Sys.m_StopFlag2, 22);
-    bitOn(Sys.m_StopFlag2, 21);
-    bitOn(Sys.m_StopFlag2, 20);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_MODEL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_SHADOW);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL01);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
 }
 
 void cSaveLoad::resetStopFlag2() {
@@ -199,16 +199,16 @@ void cSaveLoad::resetStopFlag2() {
 
 void cSaveLoad::setStopFlag() {
     memcpy(m_StopFlag, Sys.m_StopFlag, sizeof(m_StopFlag));
-    bitOff(Sys.m_StopFlag[0], 25);
-    bitOn(Sys.m_StopFlag[0], 31);
-    bitOn(Sys.m_StopFlag[0], 30);
-    bitOn(Sys.m_StopFlag[0], 31);
-    bitOn(Sys.m_StopFlag[0], 17);
-    bitOn(Sys.m_StopFlag[0], 28);
-    bitOn(Sys.m_StopFlag[0], 13);
-    bitOn(Sys.m_StopFlag[0], 18);
-    bitOn(Sys.m_StopFlag[0], 27);
-    bitOn(Sys.m_StopFlag[0], 23);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_KEY);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_OBJ);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_TIME);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_COCKPIT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_CAMERA);
 }
 
 void cSaveLoad::resetStopFlag() {

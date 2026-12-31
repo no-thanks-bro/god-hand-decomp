@@ -136,10 +136,10 @@ void cCockGameOver::moveFade() {
 }
 
 void cCockGameOver::trans() {
-    if (Sys.m_Flag5e4[0] & 0x8000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_SUB_SCR) {
         return;
     }
-    if (Sys.m_Flag5e4[0] & 0x2000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_DOOR_JUMP) {
         return;
     }
     if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) {

@@ -382,7 +382,7 @@ void KillMotionEffectSub(cGameObj *obj) {
 }
 
 void cGameObj::fadeNearCamera(const cVec *pPos) {
-    if (maskTest(Sys.m_Flag5e4[0], 0x20000000) || maskTest(Sys.m_Flag5e4[0], 0x40000000) || flagTest(Sys.m_Flag5e4[0], 6)) {
+    if (maskTest(Sys.m_Flag5e4[0], cSys::MASK5E4_EVENT) || maskTest(Sys.m_Flag5e4[0], cSys::MASK5E4_UNPLAYABLE) || flagTest(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT)) {
         m_Color.w = 1.0f;
         m_ModelFlag &= ~MODEL_FADE;
         return;

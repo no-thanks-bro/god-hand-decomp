@@ -569,7 +569,7 @@ bool isLightObj(int id) {
 inline int lesser(const int &a, const int &b) { return a < b ? a : b; }
 
 void cWorldLight::Move() {
-    if (bitCk(Sys.m_StopFlag, 14) || bitCk(Sys.m_StopFlag, 83)) {
+    if (bitCk(Sys.m_StopFlag, cSys::STOP_LIGHT) || bitCk(Sys.m_StopFlag, 83)) {
         return;
     }
     int i;
@@ -847,7 +847,7 @@ ROOM_LIGHT_DATA *cWorldLight::Light_curent_set2(u32 no) {
             num++;
         }
     }
-    if (bitCk(Sys.m_Flag5e4, 29)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
         return 0;
     }
     pWork->m_LightNum = num;
@@ -903,7 +903,7 @@ ROOM_LIGHT_DATA *cWorldLight::setCurrentColor(u32 no) {
             num++;
         }
     }
-    if (bitCk(Sys.m_Flag5e4, 29)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
         return 0;
     }
     return pRoom;
@@ -936,7 +936,7 @@ void cWorldLight::startChange(u32 no, s16 time) {
         return;
     }
     int frames = 0;
-    if (!(bitCk(Sys.m_Flag5e4, 29))) {
+    if (!(bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT))) {
         frames = time;
     }
     m_NextNo = no;
@@ -1013,7 +1013,7 @@ int cWorldLight::Set_LightData(LIGHT_DATA_TBL *pLight) {
     }
     memcpy(&m_LightTbl[m_LightNum], pLight, sizeof(LIGHT_DATA_TBL));
     m_LightNum++;
-    if (!bitCk(Sys.m_Flag5e4, 27)) {
+    if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         Light_curent_set2(m_CurrentNo);
     }
     return 1;

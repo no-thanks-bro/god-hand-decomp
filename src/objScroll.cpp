@@ -92,7 +92,7 @@ void objScroll::Move() {
     } else {
         Set_test(((u64)max((int)(m_Color.w * 128.0f) - 1, 0) << 4) | 0x5100D);
     }
-    if (bitCkTop(Sys.m_StopFlag, 4)) {
+    if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_SCROLL)) {
         m_Alpha = 0xFF;
         setMeshRefTag(14);
         u16 dist = Sys.m_Unknown5D4;
@@ -230,7 +230,7 @@ void objScroll::turnToCamera() {
 }
 
 bool objScroll::isClip() const {
-    if (stopCk(4)) {
+    if (stopCk(cSys::NOSTOP2_SCROLL)) {
         return true;
     }
     if (bitCkTop(Sys.m_Flag58c, 16)) {

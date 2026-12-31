@@ -231,7 +231,7 @@ int MessScript::startSelect2() {
 }
 
 int MessScript::startCut() {
-    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+    if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         return CODE_NEXT;
     }
     m_StartCut = m_pScript[1] == 0xFF ? Event.getCutNo() : m_pScript[1];
@@ -241,7 +241,7 @@ int MessScript::startCut() {
 }
 
 int MessScript::waitCutFrame() {
-    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+    if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         return CODE_NEXT;
     }
     if (Event.getCutFrame() >= m_pScript[1]) {
@@ -274,7 +274,7 @@ int MessScript::startWait() {
 }
 
 int MessScript::startCutFrame() {
-    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+    if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         return CODE_NEXT;
     }
     m_StartCut = m_pScript[1] == 0xFF ? Event.getCutNo() : m_pScript[1];
@@ -749,7 +749,7 @@ void MessScript::moveWaitKey() {
     case 1:
         m_WaitCount++;
         waitKeyCount()++;
-        if (bitCk(Sys.m_Flag5e4, 4)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SKIP)) {
             break;
         }
         if (m_KeyMode == 1) {
@@ -766,7 +766,7 @@ void MessScript::moveWaitKey() {
         m_Flag &= ~FLAG_SKIP;
         nextCode(&m_ScriptTime, &m_pScript);
         setState(STATE_TEXT);
-        if (bitCk(Sys.m_Flag5e4, 29)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
             Event.clearCutSync();
         }
         break;
@@ -774,7 +774,7 @@ void MessScript::moveWaitKey() {
 }
 
 void MessScript::moveSelect() {
-    if (bitCk(Sys.m_Flag5e4, 27)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         return;
     }
     m_Flag |= FLAG_SELECT;
@@ -889,7 +889,7 @@ int MessScript::setCamera(int kind, u32 *data) {
     if (m_CamKind == kind && m_pCamData == data) {
         return 0;
     }
-    if (Sys.m_Flag5e4[0] & 0x20000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT) {
         return 0;
     }
     if (kind == 0) {

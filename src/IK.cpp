@@ -209,7 +209,7 @@ void IK::InverseKinematics(cObjBase *obj) {
             } else {
                 target = (pFirst->m_PartsFlag & (1 << cParts::PARTS_IK_PLACE)) ? *pEnd->m_pNext->m_pPos : *pEnd->m_pPos;
             }
-            if (bitCk(Sys.m_Flag58c, 0)) {
+            if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
                 drawLocator(obj->m_Mtx, 0.3f);
                 Circle_line2(target, 0.1f, 0x809314FF, true, 1);
             }
@@ -223,7 +223,7 @@ void IK::InverseKinematics(cObjBase *obj) {
                     from.y += (pFirst->m_Length + pSecond->m_Length) * 0.6f;
                     to.y -= field_0x00 * pSecond->m_WorldScale.y + pEnd->m_pLocalPos->y * obj->m_Scale.y;
                     isHit = ChkLine(from, to, &hit, NULL, 2, 0, NULL, 0, NULL, NULL, 0, NULL, true);
-                    if (bitCk(Sys.m_Flag58c, 0)) {
+                    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
                         Circle_line2(hit, 0.15f, 0x8000FFFF, true, 1);
                         drawArrow3D(hit, hit + cVec(0.0f, pEnd->m_pLocalPos->y, 0.0f), 0.0f, 0x8000FFFF);
                     }
@@ -254,7 +254,7 @@ void IK::InverseKinematics(cObjBase *obj) {
                     }
                 }
             }
-            if (bitCk(Sys.m_Flag58c, 0)) {
+            if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
                 Circle_line2(target, 0.2f, 0x80FFBF00, true, 1);
             }
             if (pFirst->m_PartsFlag & (1 << cParts::PARTS_IK_PLACE)) {
@@ -306,7 +306,7 @@ sceVu0MulMatrix(pEnd->m_LocalMtx, inv, pEnd->m_Mtx);
 void bendTwoParts(cParts *pFirst, cParts *pSecond, cParts *pEnd) {
     f32 dist = sqrtf((*pFirst->m_pPos - *pEnd->m_pPos).magnitudeSq());
     f32 length = dist;
-    if (bitCk(Sys.m_Flag58c, 0)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
         length = -(Sys.m_Pad[1].m_RawLy - 128.0f) / 128.0f * dist + dist;
     }
     f32 angFirst = 0.0f;
@@ -324,13 +324,13 @@ void bendTwoParts(cParts *pFirst, cParts *pSecond, cParts *pEnd) {
         capVu0ApplyMatrixXYZ(dir, pFirst->m_Mtx, axis);
         dir = dir.normalize();
         cVec to = (*pEnd->m_pPos - *pFirst->m_pPos).normalize();
-        if (bitCk(Sys.m_Flag58c, 0)) {
+        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
             Circle_line2(*pFirst->m_pPos, 0.2f, 0x808CE6F0, true, 1);
             Circle_line2(*pSecond->m_pPos, 0.2f, 0x80998877, true, 1);
             Circle_line2(*pEnd->m_pPos, 0.2f, 0x80FACE87, true, 1);
         }
         rot.SetCoordinateRotationXZ(dir, to);
-        if (bitCk(Sys.m_Flag58c, 0)) {
+        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
             drawArrow(*pFirst->m_pPos, *pFirst->m_pPos + dir, 0x807FFF00);
             drawArrow(*pFirst->m_pPos, *pFirst->m_pPos + to, 0x807FFF00);
         }

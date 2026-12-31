@@ -60,10 +60,10 @@ void cR406::checkBattle() {
     while (boss.GetVital() > boss.GetVitalMax() / 2) {
         Sce()->sleep(1);
     }
-    bitOn(Sys.m_Flag5e4[0], 30);
-    bitOn(Sys.m_Flag5e4[0], 6);
-    bitOn(Sys.m_StopFlag[0], 22);
-    bitOn(Sys.m_StopFlag[0], 20);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_ACT_BTN);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_SCE_AT);
     Game.m_NoSubScrTime = 90;
     Getplayer()->m_MutekiTime = 90.0f;
     Sys.m_SpeedRate = 0.1f;

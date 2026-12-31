@@ -189,7 +189,7 @@ void cSnd::BgmControl() {
             BgmEventStop(false);
         }
     }
-    if (isFlag(Sys.m_Flag5e4[0], 0x20000000) || isFlag(Sys.m_Flag5e4[0], 0x80000)) {
+    if (isFlag(Sys.m_Flag5e4[0], cSys::MASK5E4_EVENT) || isFlag(Sys.m_Flag5e4[0], cSys::MASK5E4_SOFT_EVENT_PLAY)) {
         for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
             if (bgm->m_Step != cBgm::STEP_FADE_OUT && bgm->GetUser(4) && !bgm->isFadeOut()) {
                 bgm->FadeOut(30.0f);
@@ -199,7 +199,7 @@ void cSnd::BgmControl() {
         m_RoomBgmWait = 3;
     }
     if (isFlag(m_SuspendFlag, SUSPEND_ROOM_BGM) && !isFlag(m_SuspendFlag, SUSPEND_DIE)) {
-        if (!isFlag(Sys.m_Flag5e4[0], 0x20000000) && !isFlag(Sys.m_Flag5e4[0], 0x80000)) {
+        if (!isFlag(Sys.m_Flag5e4[0], cSys::MASK5E4_EVENT) && !isFlag(Sys.m_Flag5e4[0], cSys::MASK5E4_SOFT_EVENT_PLAY)) {
             MoveRoomBgm();
         }
     }
@@ -805,7 +805,7 @@ void cSnd::MoveBgmHit() {
         m_pBgmHead = 0;
         return;
     }
-    if (Sys.m_Flag5e4[0] & 0x20000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT) {
         return;
     }
     cPlBase *pl = Getplayer();

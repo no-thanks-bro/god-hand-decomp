@@ -53,7 +53,7 @@ int pl03::Initialize() {
 }
 
 bool pl03::isClip() const {
-    if (bitCkTop(&Sys.m_StopFlag2, 0)) {
+    if (bitCkTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL)) {
         return true;
     }
     if (cModel::isClip()) {
@@ -67,7 +67,7 @@ pl03::~pl03() {
 
 void pl03::Move() {
     cPlBase *pl = Getplayer();
-    if (bitCkTop(Sys.m_StopFlag, 0)) {
+    if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_PL)) {
         return;
     }
     if (m_ActiveTimer != 0) {
@@ -190,7 +190,7 @@ void pl03::R1_wait() {
         SetMotion(this, DATA(3), DATA(4), 10, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
-        if (!bitCkTop(Sys.m_StopFlag, 6) && pl->m_StickOnL) {
+        if (!bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_KEY) && pl->m_StickOnL) {
             f32 ang = pl->m_StickAngAbsL - 0.5235988f;
             if (ang < 0.0f) {
                 ang = 0.0f;
@@ -471,7 +471,7 @@ void pl03::R1_die() {
 
 int pl03::checkCommand() {
     pl00 *pl = (pl00 *)Getplayer();
-    if (!bitCkTop(Sys.m_StopFlag, 6)) {
+    if (!bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_KEY)) {
         if (pl->m_PushSquare) {
             setRno(this, R0_MOVE, R1_ATTACK, 0, 0);
             return 1;

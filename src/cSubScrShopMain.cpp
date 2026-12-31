@@ -115,16 +115,16 @@ void cSubScrShopMain::open() {
     cVec pos(*m_pPl->m_pPos);
     m_pCam->m_Target = pos + cVec(-1.42412f, 1.15232f, 1.27033f);
     m_pCam->m_Pos = m_pCam->m_Target + cVec(2.49258f, 0.35f, 6.215f);
-    bitOffTop(Sys.m_StopFlag, 0);
-    bitOnTop(&Sys.m_StopFlag2, 4);
-    bitOnTop(&Sys.m_StopFlag2, 5);
-    bitOnTop(&Sys.m_StopFlag2, 1);
-    bitOnTop(&Sys.m_StopFlag2, 3);
-    bitOnTop(&Sys.m_StopFlag2, 6);
-    bitOnTop(&Sys.m_StopFlag2, 1);
-    bitOnTop(&Sys.m_StopFlag2, 2);
-    bitOnTop(&Sys.m_StopFlag2, 3);
-    bitOnTop(&Sys.m_StopFlag2, 8);
+    bitOffTop(Sys.m_StopFlag, cSys::NOSTOP_PL);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_OM);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_MODEL);
     World_light_work.setSubScrLight();
     m_Bought = 0;
     m_Cursor = 0;
@@ -150,8 +150,8 @@ void cSubScrShopMain::close() {
 
 void cSubScrShopMain::move() {
     int i;
-    bitOnTop(&Sys.m_StopFlag2, 0);
-    bitOnTop(&Sys.m_StopFlag2, 10);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
     m_pWork[WORK_HELP]->m_MessageNo = MESS_NONE;
     m_pWork[WORK_HELP + 1]->m_MessageNo = MESS_NONE;
     bitOff(m_pWork[WORK_HELP]->m_Flag, WORK_NO_JP);
@@ -364,9 +364,9 @@ void cSubScrShopMain::moveSkill() {
     u16 no;
     u16 i;
     m_pPl->m_Rot = cVec(0.0f, 0.0f, 0.0f);
-    bitOffTop(&Sys.m_StopFlag2, 8);
-    bitOffTop(&Sys.m_StopFlag2, 0);
-    bitOffTop(&Sys.m_StopFlag2, 10);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_MODEL);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
     m_pWork[WORK_PICTURE_BACK]->hide();
     m_pWork[WORK_PICTURE]->hide();
     m_pWork[WORK_PICTURE_REEL]->hide();
@@ -434,9 +434,9 @@ void cSubScrShopMain::moveSkill() {
         if (m_Bought) {
             m_Cursor2 = LIST_STEP_EQUIP;
         } else {
-            bitOnTop(&Sys.m_StopFlag2, 8);
-            bitOnTop(&Sys.m_StopFlag2, 0);
-            bitOnTop(&Sys.m_StopFlag2, 10);
+            bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_MODEL);
+            bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+            bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
             m_pListWork[LIST_PL]->hide();
             m_pPl->SubscreenMode(1);
         }

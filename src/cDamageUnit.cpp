@@ -254,7 +254,7 @@ void cDamageTake::reset() {
     m_SeBlk = -1;
     m_SeNo = 0;
     m_HitVec.set(0.0f, 0.0f, 0.0f);
-    if (!bitCkTop(Sys.m_StopFlag, 0) && m_pObj && m_pObj->m_MutekiTime != 0.0f) {
+    if (!bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_PL) && m_pObj && m_pObj->m_MutekiTime != 0.0f) {
         m_pObj->m_MutekiTime -= m_pObj->m_MotionSpeed * Sys.m_SpeedRate;
         if (m_pObj->m_MutekiTime < 0.0f) {
             m_pObj->m_MutekiTime = 0.0f;

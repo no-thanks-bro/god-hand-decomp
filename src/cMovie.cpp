@@ -78,14 +78,14 @@ void cMovie::Move() {
                 if (m_StopGame) {
                     m_StopGame &= ~(1 << i);
                     if (m_StopGame == 0) {
-                        bitOffTop(&Sys.m_StopFlag2, 8);
-                        bitOffTop(&Sys.m_StopFlag2, 0);
-                        bitOffTop(&Sys.m_StopFlag2, 1);
-                        bitOffTop(&Sys.m_StopFlag2, 2);
-                        bitOffTop(&Sys.m_StopFlag2, 3);
+                        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_MODEL);
+                        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+                        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+                        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_OM);
+                        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
                         bitOffTop(&Sys.m_StopFlag2, 7);
-                        bitOffTop(&Sys.m_StopFlag2, 5);
-                        bitOffTop(&Sys.m_StopFlag2, 4);
+                        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+                        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
                     }
                 }
             }
@@ -119,14 +119,14 @@ int cMovie::Start(int no, bool a) {
     m_Id[free] = NewId();
     if (pSet->flag & MOVIE_SET::FLAG_STOP_GAME) {
         m_StopGame |= 1 << free;
-        bitOnTop(&Sys.m_StopFlag2, 8);
-        bitOnTop(&Sys.m_StopFlag2, 0);
-        bitOnTop(&Sys.m_StopFlag2, 1);
-        bitOnTop(&Sys.m_StopFlag2, 2);
-        bitOnTop(&Sys.m_StopFlag2, 3);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_MODEL);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_OM);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
         bitOnTop(&Sys.m_StopFlag2, 7);
-        bitOnTop(&Sys.m_StopFlag2, 5);
-        bitOnTop(&Sys.m_StopFlag2, 4);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
     }
     TimerReset = 1;
     bitOnTop(&Sys.m_Flag5e4[0], cSys::FLAG5E4_MOVIE);

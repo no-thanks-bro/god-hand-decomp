@@ -226,7 +226,7 @@ void BlackJack::StepBet() {
         m_SubStep++;
         /* fallthrough */
     case 1:
-        if (bitCk(Sys.m_Flag58c, 9)) {
+        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST)) {
             if (Sys.m_Key.m_Push & KEY_BLACK_JACK_TEST) {
                 if (bitTest(m_Flag, FLAG_TEST)) {
                     bitOff(m_Flag, FLAG_TEST);

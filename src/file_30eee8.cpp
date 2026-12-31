@@ -71,7 +71,7 @@ void Move() {
     Sce()->move();
     markTime("CAM  ");
     CamManager.move();
-    if (!bitCk(Sys.m_StopFlag, 17)) {
+    if (!bitCk(Sys.m_StopFlag, cSys::STOP_OBJ)) {
         scrMoveArray.turnToCamera();
     }
     markTime("HIDEM");
@@ -91,10 +91,10 @@ void Move() {
 
 void MoveObj() {
     ObjTime = *T1_COUNT;
-    if (!bitCk(Sys.m_StopFlag, 27)) {
+    if (!bitCk(Sys.m_StopFlag, cSys::STOP_SCROLL)) {
         scrArray.m_SpeedRate = 1.0f;
     }
-    if (!bitCk(Sys.m_StopFlag, 17)) {
+    if (!bitCk(Sys.m_StopFlag, cSys::STOP_OBJ)) {
         cObj **ppObj = objArray.begin();
         cObj **ppEnd = objArray.end();
         while (ppObj != ppEnd) {
@@ -105,7 +105,7 @@ void MoveObj() {
             }
         }
     }
-    if (!bitCk(Sys.m_StopFlag, 27)) {
+    if (!bitCk(Sys.m_StopFlag, cSys::STOP_SCROLL)) {
         scrArray.move();
     }
     ObjTime -= *T1_COUNT;

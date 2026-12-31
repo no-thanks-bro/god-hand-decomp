@@ -194,13 +194,13 @@ bool hitCkCylinder(const cVec *from, const cVec *to, const cVec *pos, f32 radius
                 cVec hit(0.0f, 0.0f, p.z);
                 *pHit = mtx * hit;
             }
-            if (bitCkTop(Sys.m_Flag58c, 26)) {
+            if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_DRAW_HIT)) {
                 drawCircleLine(from, to, radius + 1.0f, 0xFFFF0000);
             }
             return true;
         }
     }
-    if (bitCkTop(Sys.m_Flag58c, 26)) {
+    if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_DRAW_HIT)) {
         drawCircleLine(from, to, radius, 0xFFFFFFFF);
     }
     return false;

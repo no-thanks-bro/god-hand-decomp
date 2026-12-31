@@ -20,24 +20,24 @@ static cR023 *pRoom;
 
 void R023Init() {
     pRoom = new cR023;
-    bitOn(Sys.m_StopFlag[0], 31);
-    bitOn(Sys.m_StopFlag[0], 30);
-    bitOn(Sys.m_StopFlag[0], 29);
-    bitOn(Sys.m_StopFlag[0], 28);
-    bitOn(Sys.m_StopFlag[0], 19);
-    bitOn(Sys.m_StopFlag[0], 13);
-    bitOn(Sys.m_StopFlag[0], 18);
-    bitOn(Sys.m_StopFlag[0], 14);
-    bitOn(Sys.m_StopFlag2, 23);
-    bitOn(Sys.m_StopFlag2, 31);
-    bitOn(Sys.m_StopFlag2, 30);
-    bitOn(Sys.m_StopFlag2, 29);
-    bitOn(Sys.m_StopFlag2, 28);
-    bitOn(Sys.m_StopFlag2, 25);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_MESSAGE);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_TIME);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_COCKPIT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_LIGHT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_MODEL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
     bitOn(Sys.m_StopFlag2, 24);
-    bitOn(Sys.m_StopFlag2, 26);
-    bitOn(Sys.m_StopFlag2, 27);
-    bitOn(Sys.m_StopFlag2, 25);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
     KeyStop();
     Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
     Sce()->taskExec(cR023::ending, -1);
@@ -45,14 +45,14 @@ void R023Init() {
 
 void R023Move() {
     Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
-    bitOn(Sys.m_StopFlag[0], 14);
-    bitOn(Sys.m_StopFlag2, 31);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_LIGHT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
 }
 
 void cR023::ending() {
     int movie = Movie.Start(1, true);
     while (1) {
-        bitOn(Sys.m_StopFlag2, 25);
+        bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
         if (!Movie.GetStatus(movie)) {
             break;
         }
@@ -62,7 +62,7 @@ void cR023::ending() {
     Sce()->sleep(2);
     Movie.Stop(movie);
     if (!bitCk(Sys.m_Flag58c, 0x35)) {
-        bitOn(Sys.m_StopFlag2, 31);
+        bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
         Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
         Fade.start(0, 10, 0, 0, 0xFF000000, 0);
         Sce()->beginRoomJump(0x22, *Getplayer()->getPos(), Getplayer()->getRot()->y, 0, 0, 1);

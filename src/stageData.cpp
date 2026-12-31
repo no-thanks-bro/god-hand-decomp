@@ -63,7 +63,7 @@ void loadCheckPoint() {
 
 void createPlayer() {
     if (Sys.m_RoomNo != 0x20) {
-        while (!bitCkTop(&Sys.m_Flag584, 15)) {
+        while (!bitCkTop(&Sys.m_Flag584, cSys::NO584_PL_BODY)) {
             GlobalTask.m_pTask->sleep(1);
         }
         Sys.m_pPlayer = (pl00 *)CreateObj(OBJ_ID_PL00, OBJ_ID_NONE);

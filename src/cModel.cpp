@@ -444,7 +444,7 @@ void cModel::Trans() {
         if (no <= 0) {
             no = 1;
         }
-        if (no > m_FadeFar && !bitCk(Sys.m_Flag5e4, 29)) {
+        if (no > m_FadeFar && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
             no = m_FadeFar;
             if (!(mesh->m_Flag & MESH::NO_TRANS) && m_AlphaFar == 0) {
                 return;
@@ -453,7 +453,7 @@ void cModel::Trans() {
         if (no >= 0x3FF) {
             no = 0x3FE;
         }
-        if (bitCk(Sys.m_Flag5e4, 29)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
             m_AlphaFar = 0xFF;
         }
     } else {
@@ -668,7 +668,7 @@ void cModel::Tag_set_rate(int no, bool isFar) {
 }
 
 bool cModel::isClip() const {
-    if ((Sys.m_StopFlag2 & 0x800000) || (m_ModelFlag & MODEL_NO_CLIP_OUT)) {
+    if ((Sys.m_StopFlag2 & cSys::STOPFLAG2_MODEL) || (m_ModelFlag & MODEL_NO_CLIP_OUT)) {
         return true;
     }
     if (m_ModelFlag & MODEL_CLIP_OFF) {

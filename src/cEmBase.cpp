@@ -88,10 +88,10 @@ void cEmBase::decStun() {
 
 void cEmBase::Trans_Extra() {
     KageDraw();
-    if (flagTest(Sys.m_Flag584, 3)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
-    if (Sys.m_StopFlag2 & 0x40000) {
+    if (Sys.m_StopFlag2 & cSys::STOPFLAG2_HP_BAR) {
         return;
     }
     if (CoreSave.isBossBar()) {

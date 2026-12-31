@@ -259,7 +259,7 @@ pl01::~pl01() {
 
 void pl01::Move() {
     if ((m_Id != OBJ_ID_PL01 && !(Sys.m_StopFlag[0] & cSys::STOPFLAG_EM_MOVE)) ||
-        (m_Id == OBJ_ID_PL01 && !(bitCkTop(Sys.m_StopFlag, 0) && !bitCkTop(Sys.m_Flag5e4, 2)))) {
+        (m_Id == OBJ_ID_PL01 && !(bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_PL) && !bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EVENT)))) {
     switch (m_Rno0) {
     case 0:
     case 1:

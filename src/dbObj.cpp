@@ -234,7 +234,7 @@ public:
 void MoveEffect() {
     EffectTime = *T1_COUNT;
     g_iObjCnt = 0;
-    if (!(Sys.m_StopFlag[0] & 0x10000000)) {
+    if (!(Sys.m_StopFlag[0] & cSys::STOPFLAG_EFFECT)) {
         MoveEmitter();
         MoveEsp();
         EspSys.m_SpeedRate = 1.0f;

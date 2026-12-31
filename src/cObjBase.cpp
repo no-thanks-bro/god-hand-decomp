@@ -161,7 +161,7 @@ extern cVec KageDir;
 static inline cVec lerp(const cVec &a, const cVec &b, f32 rate) { return a + (b - a) * rate; }
 
 void cObjBase::KageDraw() {
-    if (stopCk(9)) {
+    if (stopCk(cSys::NOSTOP2_SHADOW)) {
         return;
     }
     if (m_BaseFlag < 0 || (m_ModelFlag & MODEL_NO_CLIP_OUT) || m_Color.w <= 0.3f || m_pShadowData == 0 || m_pKageWork == 0) {
@@ -264,7 +264,7 @@ void cObjBase::KageDraw() {
 }
 
 void cObjBase::addNullSpeed(f32 rate) {
-    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+    if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         cVec speed;
         speed.x = m_MotionPosDiff.x * m_Scale.x * rate;
         speed.y = m_MotionPosDiff.y * m_Scale.y * rate;
@@ -277,7 +277,7 @@ void cObjBase::addNullSpeed(f32 rate) {
 }
 
 void cObjBase::addNullSpeed_Rotation(f32 rate) {
-    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+    if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         m_Rot.x += m_MotionRotDiff.x * rate;
         m_Rot.y += m_MotionRotDiff.y * rate;
         m_Rot.z += m_MotionRotDiff.z * rate;
@@ -286,7 +286,7 @@ void cObjBase::addNullSpeed_Rotation(f32 rate) {
 }
 
 void cObjBase::addNullSpeedDir(f32 angY, f32 rate) {
-    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+    if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         cVec speed;
         speed.x = m_MotionPosDiff.x * m_Scale.x * rate;
         speed.y = m_MotionPosDiff.y * m_Scale.y * rate;

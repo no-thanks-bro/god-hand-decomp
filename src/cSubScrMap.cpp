@@ -193,7 +193,7 @@ void cSubScrMap::open() {
         openClear();
         break;
     case MODE_CASINO:
-        if (flagTest(Sys.m_Flag584, 6)) {
+        if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
             m_Select = SELECT_NEXT;
             getCockpit()->m_PlBar.initData();
         } else {
@@ -202,7 +202,7 @@ void cSubScrMap::open() {
         openCasino();
         break;
     case MODE_CASINO_SAVE:
-        if (flagTest(Sys.m_Flag584, 6)) {
+        if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
             m_Select = SELECT_NEXT;
             getCockpit()->m_PlBar.initData();
         } else {
@@ -587,7 +587,7 @@ void cSubScrMap::moveCasino() {
         m_pWork[WORK_PL]->m_X = 255.0f;
         m_pWork[WORK_PL]->m_Y = 283.0f;
     }
-    if (flagTest(Sys.m_Flag584, 6)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
         m_pWork[WORK_KEY_HELP]->hide();
     }
 }
@@ -672,7 +672,7 @@ void cSubScrMap::controlCasino() {
         Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
         m_Select++;
     }
-    if (flagTest(Sys.m_Flag584, 6)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
         m_Select = LOOP_NO(m_Select, 1, SELECT_NUM - 1);
     } else {
         m_Select = LOOP_NO(m_Select, 0, SELECT_NUM - 1);

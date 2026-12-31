@@ -12,7 +12,7 @@ int cObjTestSet::Initialize() {
 }
 
 void cObjTestSet::Move() {
-    if (!bitCk(Sys.m_StopFlag, 28)) {
+    if (!bitCk(Sys.m_StopFlag, cSys::STOP_EFFECT)) {
         if (m_pMotion && !m_IsMotionSet) {
             changeMotion(this, (u32)m_pMotion, 0, 0, 1.0f, 0.0f, 0);
         }

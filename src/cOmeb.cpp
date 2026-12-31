@@ -66,16 +66,16 @@ void cOmeb::R0_wait() {
 void cOmeb::startTutorial(void *arg) {
     cOmeb *om = (cOmeb *)arg;
     om->m_Rno1++;
-    bitOn(Sys.m_StopFlag[0], 31);
-    bitOn(Sys.m_StopFlag[0], 30);
-    bitOn(Sys.m_StopFlag[0], 29);
-    bitOn(Sys.m_StopFlag[0], 28);
-    bitOn(Sys.m_StopFlag[0], 27);
-    bitOn(Sys.m_StopFlag[0], 26);
-    bitOn(Sys.m_StopFlag[0], 23);
-    bitOn(Sys.m_StopFlag2, 20);
-    bitOn(Sys.m_StopFlag[0], 22);
-    bitOn(Sys.m_StopFlag[0], 20);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_VIB);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_CAMERA);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_ACT_BTN);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_SCE_AT);
     KeyStop();
     int no = Sce()->taskExec((void *)taskTutorial, om, 1);
     Sce()->setTaskNoStop(no);

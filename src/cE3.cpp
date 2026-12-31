@@ -18,7 +18,7 @@ void cE3::init() {
 }
 
 void cE3::menu() {
-    if (!bitCk(Sys.m_Flag58c, 75)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
         return;
     }
     if (!Sys.m_Pad[1].m_Connected) {
@@ -53,7 +53,7 @@ void cE3::movePlay() {
     if (Sys.m_RoomNo == 0x20) {
         return;
     }
-    if (!bitCk(Sys.m_Flag5e4, 14) && bitCk(Sys.m_Flag5e4, 25)) {
+    if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE) && bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP)) {
         return;
     }
     if (bitCk(Sys.m_Flag58c, 31)) {
@@ -83,34 +83,34 @@ void cE3::moveEnding() {
         m_Step++;
     case 1:
         if (Fade.isEnd()) {
-            bitOn(Sys.m_StopFlag[0], 31);
-            bitOn(Sys.m_StopFlag[0], 30);
-            bitOn(Sys.m_StopFlag[0], 29);
-            bitOn(Sys.m_StopFlag[0], 28);
-            bitOn(Sys.m_StopFlag[0], 27);
-            bitOn(Sys.m_StopFlag[0], 26);
-            bitOn(Sys.m_StopFlag[0], 23);
-            bitOn(Sys.m_StopFlag[0], 14);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_VIB);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_CAMERA);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_LIGHT);
             Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
             Fade.kill();
             m_Step++;
         }
         break;
     case 2:
-        bitOff(Sys.m_Flag584, 3);
-        bitOn(Sys.m_Flag584, 15);
+        bitOff(Sys.m_Flag584, cSys::FLAG584_GAME_OVER);
+        bitOn(Sys.m_Flag584, cSys::FLAG584_SOFT_RESET);
         break;
     }
 }
 
 void cE3::setEnding(bool fade) {
-    bitOn(Sys.m_Flag5e4[0], 30);
-    bitOn(Sys.m_Flag5e4[0], 6);
-    bitOn(Sys.m_StopFlag[0], 13);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_TIME);
     KeyStop();
-    bitOn(Sys.m_StopFlag[0], 22);
-    bitOn(Sys.m_StopFlag[0], 20);
-    bitOn(Sys.m_Flag584, 3);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_ACT_BTN);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_SCE_AT);
+    bitOn(Sys.m_Flag584, cSys::FLAG584_GAME_OVER);
     Getplayer()->m_MutekiTime = 100.0f;
     m_Fade = fade;
     m_Mode = MODE_ENDING;

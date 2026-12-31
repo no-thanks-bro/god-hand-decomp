@@ -93,9 +93,9 @@ void printNoLetter(int x, int y, int no, char letter) {
 }
 
 void gameTask() {
-    bitOn(&Sys.m_Flag584, 31);
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_GAME_TASK);
     Game.init();
-    while (bitCk(&Sys.m_Flag584, 31)) {
+    while (bitCk(&Sys.m_Flag584, cSys::FLAG584_GAME_TASK)) {
         Game.waitDisc();
         Game.waitPad();
         switch (Game.m_Step) {
@@ -135,7 +135,7 @@ void cGame::init() {
 
 void cGame::gameInit() {
     WorldTime.gameInit();
-    bitOn(&Sys.m_Flag584, 4);
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_GAME_INIT);
     CamManager.setPlCamera(0);
     m_Step = STEP_SYSTEM_INIT;
     g_EmManage.init();
@@ -147,7 +147,7 @@ void cGame::gameInit() {
 }
 
 void cGame::systemInit() {
-    while (!bitCk(&Sys.m_Flag584, 13)) {
+    while (!bitCk(&Sys.m_Flag584, cSys::FLAG584_TEX_FILE)) {
         GlobalTask.sleep(1);
     }
     cVram_work.loadStatic((void *)(Sys.m_pRoomHead[1] + (u32)Sys.m_pRoomHead), 1);
@@ -193,14 +193,14 @@ void cGame::roomInit() {
     memset(Sys.m_StopFlag, 0, sizeof(Sys.m_StopFlag));
     memset(&Sys.m_StopFlag2, 0, sizeof(Sys.m_StopFlag2));
     memset(&Sys.m_Flag5ec, 0, 8);
-    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && bitCk(&Sys.m_Flag584, 9)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && bitCk(&Sys.m_Flag584, cSys::FLAG584_FROM_TITLE)) {
         Cockpit->m_Loading.m_MessNo = 0x3101;
     }
-    if (!bitCk(&Sys.m_Flag584, 26)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CONTINUE)) {
         m_ContinueNum = 0;
     }
-    if (Sys.m_RoomNo != 0x20 && !flagTest(Sys.m_Flag584, 7)) {
-        while (!bitCk(&Sys.m_Flag584, 10)) {
+    if (Sys.m_RoomNo != 0x20 && !flagTest(Sys.m_Flag584, cSys::FLAG584_PL_DATA)) {
+        while (!bitCk(&Sys.m_Flag584, cSys::FLAG584_PL_FILE)) {
             GlobalTask.sleep(1);
         }
         g_DataManager.setData(OBJ_ID_PL00, PlFile[0]);
@@ -210,13 +210,13 @@ void cGame::roomInit() {
             g_DataManager.setData(pTbl->m_Id, PlFile[pTbl->m_No]);
             pTbl = &PlFileTbl[i];
         }
-        bitOn(&Sys.m_Flag584, 7);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_PL_DATA);
     }
-    if (!flagTest(Sys.m_Flag584, 4)) {
+    if (!flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_INIT)) {
         NowLoading->executeTask();
     }
     u8 costume = CoreSave.getCostumeNo();
-    if (costume != CoreSave.getCostumeNoOld() || bitCk(&Sys.m_Flag584, 55) || flagTest(Sys.m_Flag584, 6)) {
+    if (costume != CoreSave.getCostumeNoOld() || bitCk(&Sys.m_Flag584, cSys::FLAG584_AFTER_RESET) || flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
         switch (costume) {
         default:
         case 0:
@@ -279,7 +279,7 @@ void cGame::roomInit() {
     HideModelMgr::g_Singleton.roomInit();
     createPlayer();
     bitOff(Sys.m_Flag58c, 102);
-    bitOff(Sys.m_Flag5e4, 15);
+    bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_ROOM_JUMP);
     g_SaveManager->roomInit();
     Sys.m_Unknown5D4 = 20;
     cVram_work.loadStatic((void *)(Sys.m_pRoomHead[4] + (u32)Sys.m_pRoomHead), 1);
@@ -294,7 +294,7 @@ void cGame::roomInit() {
         g_EmManage.roomInit();
     }
     CoreSave.createSaveItem();
-    if (!isFlag58c(60)) {
+    if (!isFlag58c(cSys::FLAG58C_NO_EM_SET)) {
         g_EmSet.roomInit();
         u32 no = 0;
         if ((CoreSave.m_pSave->m_Flag & 0x4000000) && (Sys.m_RoomNo == 0x4E || Sys.m_RoomNo == 0x4F)) {
@@ -302,23 +302,23 @@ void cGame::roomInit() {
         }
         g_EmSet.setEmData(SearchData(Sys.m_pRoomData, "EMS", no));
     }
-    if (!isFlag58c(59)) {
+    if (!isFlag58c(cSys::FLAG58C_NO_OM_SET)) {
         cOmSetParam omSet;
         omSet.setOmData(SearchData(Sys.m_pRoomData, "OMS", 0));
     }
     CamManager.setAreaData((u32)SearchData(Sys.m_pRoomData, "ACD", 0));
     g_Sce->roomInit();
     m_Path.init();
-    if (!isFlag58c(115)) {
+    if (!isFlag58c(cSys::FLAG58C_NO_PATH)) {
         m_Path.setData(SearchData(Sys.m_pRoomData, "PFD", 0));
     }
     m_PathHeight = 0.5f;
     Sys.m_FrameRate = 2;
     m_Step = STEP_LOOP;
-    if (!flagTest(Sys.m_Flag584, 4) && !bitCk(&Sys.m_Flag584, 8)) {
+    if (!flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_INIT) && !bitCk(&Sys.m_Flag584, 8)) {
         NowLoading->exitTask();
     }
-    bitOff(&Sys.m_Flag584, 4);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_GAME_INIT);
     bitOff(&Sys.m_Flag584, 8);
     World_light_work.Light_curent_set(0);
     Snd.ChangeRoomBgm();
@@ -326,16 +326,16 @@ void cGame::roomInit() {
     if (Sys.m_RoomNo != 0x20) {
         Getplayer()->m_MutekiTime = 30.0f;
     }
-    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && bitCk(&Sys.m_Flag584, 9)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && bitCk(&Sys.m_Flag584, cSys::FLAG584_FROM_TITLE)) {
         Cockpit->m_Loading.m_MessNo = cCockLoading::MESS_NONE;
     }
-    bitOff(&Sys.m_Flag584, 9);
-    bitOff(&Sys.m_Flag584, 6);
-    bitOff(&Sys.m_Flag584, 26);
-    bitOff(&Sys.m_Flag584, 1);
-    bitOff(&Sys.m_Flag584, 55);
-    bitOff(&Sys.m_Flag584, 24);
-    bitOff(&Sys.m_StopFlag2, 25);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_FROM_TITLE);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_LOADED);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_CONTINUE);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_LOAD_DATA);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_AFTER_RESET);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_EXTRA_GAME_END);
+    bitOff(&Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
 }
 
 void cGame::gameLoop() {
@@ -344,8 +344,8 @@ void cGame::gameLoop() {
         g_E3.move();
     }
     checkPath();
-    if ((Sys.m_Key.m_Push & 0x200000) && canOpenSubScr() == true && !bitCk(Sys.m_Flag5e4, 21) && !bitCk(Sys.m_Flag5e4, 14) &&
-        !bitCk(Sys.m_Flag5e4, 25) && !bitCk(Sys.m_StopFlag, 25) && ((pl00 *)Getplayer())->CkSubScreen() == 1) {
+    if ((Sys.m_Key.m_Push & 0x200000) && canOpenSubScr() == true && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE) &&
+        !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP) && !bitCk(Sys.m_StopFlag, cSys::STOP_KEY) && ((pl00 *)Getplayer())->CkSubScreen() == 1) {
         SubScr->SubScrOn((eSubScrId)0, 0, 0);
     }
     if (m_NoSubScrTime != 0) {
@@ -364,7 +364,7 @@ void cGame::roomExit() {
         Game.m_ExitStep++;
         break;
     case 1:
-        bitOff(Sys.m_Flag5e4, 25);
+        bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP);
         Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
         Fade.kill();
         Movie.StopAll();
@@ -372,7 +372,7 @@ void cGame::roomExit() {
         g_Sce->roomExit();
         if ((CoreSave.m_pSave->m_Flag & 0x4000000) && ((Sys.m_RoomNo >= 0x40 && Sys.m_RoomNo <= 0x42) || Sys.m_RoomNo == 0x4E || Sys.m_RoomNo == 0x4F)) {
             g_SaveManager->endCasinoBattle();
-        } else if (bitCk(&Sys.m_Flag584, 26)) {
+        } else if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CONTINUE)) {
             g_SaveManager->continueGame();
         }
         Event.roomInit();
@@ -426,7 +426,7 @@ void cGame::roomExit() {
         if ((CoreSave.m_pSave->m_Flag & 0x4000000) && Sys.m_RoomNo == 0) {
             setStep(STEP_ROOM_INIT);
         } else if (Sys.m_RoomNo == 0x20) {
-            bitOn(&Sys.m_Flag584, 15);
+            bitOn(&Sys.m_Flag584, cSys::FLAG584_SOFT_RESET);
             break;
         } else if (flagTest(Sys.m_Flag58c[3], 6) && Sys.m_LastStage != Sys.m_Stage && Sys.m_LastStage != 0 && Sys.m_Stage != 0) {
             setStep(STEP_STAGE_INIT);
@@ -489,8 +489,8 @@ void cGame::waitDisc() {
 inline void setFlag(u32 &flag, u32 value) { flag = value; }
 
 void cGame::waitPad() {
-    if (flagTest(Sys.m_Flag584, 3) || isFlag5e4(27) || isFlag5e4(29) || isFlag5e4(30) ||
-        isFlag5e4(25) || isFlag5e4(62)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) || isFlag5e4(cSys::FLAG5E4_SUB_SCR) || isFlag5e4(cSys::FLAG5E4_EVENT) || isFlag5e4(cSys::FLAG5E4_UNPLAYABLE) ||
+        isFlag5e4(cSys::FLAG5E4_DOOR_JUMP) || isFlag5e4(cSys::FLAG5E4_SAVE_LOAD)) {
         return;
     }
     if (Sys.m_RoomNo == 0x20 || Game.m_Step != STEP_LOOP || Sys.m_Pad[0].m_Connected) {
@@ -498,8 +498,8 @@ void cGame::waitPad() {
     }
     u32 stop = Sys.m_StopFlag2;
     Cockpit->m_Mess.SetMessNo(0x3007, 256.0f, 220.0f, 0);
-    bitOn(&Sys.m_StopFlag2, 25);
-    bitOn(&Sys.m_StopFlag2, 17);
+    bitOn(&Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
+    bitOn(&Sys.m_StopFlag2, cSys::STOP2_FADE);
     while (1) {
         if (Sys.m_Language == cSys::LANGUAGE_JP) {
             if (Sys.m_Pad[0].m_Push & 0x20) {
@@ -532,7 +532,7 @@ void cGame::waitPad() {
 }
 
 void cGame::checkPath() {
-    if (bitCk(Sys.m_Flag58c, 115)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_PATH)) {
         return;
     }
     if (getPath()->m_LineNum <= 0) {

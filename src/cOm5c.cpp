@@ -77,7 +77,7 @@ void cOm5c::R1_attack() {
     if (g_EmManage.CkPlSorry() || g_EmManage.CkPlCatched()) {
         return;
     }
-    if (bitCk(Sys.m_Flag5e4, 24)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUSPEND)) {
         return;
     }
     if (isStop()) {

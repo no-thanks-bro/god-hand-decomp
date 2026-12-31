@@ -589,11 +589,11 @@ void cMcLoad::complete() {
         m_Count = 90;
         setMess(MESS_LOAD_END);
         bitOn(Sys.m_Flag584, 2);
-        bitOff(Sys.m_Flag584, 27);
+        bitOff(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
         m_SubStep = 1;
     case 1:
         if (m_Count == 0 || (m_Count < 80 && (Sys.m_Key.m_Push & (0x8000000000 | KEY_MENU_DECIDE | KEY_MENU_CANCEL)))) {
-            bitOn(Sys.m_Flag584, 6);
+            bitOn(Sys.m_Flag584, cSys::FLAG584_LOADED);
             setLoadData();
             setEnd(1);
         } else {
@@ -670,7 +670,7 @@ void cMcLoad::setLoadData() {
     *(SAVE_BLOCK<CORE_SAVE> *)&SaveManager()->m_Core = *(SAVE_BLOCK<CORE_SAVE> *)&m_pSave->m_Core;
     *(SAVE_BLOCK<ROOM_SAVE_WORK> *)&SaveManager()->m_Room = *(SAVE_BLOCK<ROOM_SAVE_WORK> *)&m_pSave->m_Room;
     *(SAVE_BLOCK<CHECK_POINT> *)&SaveManager()->m_CheckPoint = *(SAVE_BLOCK<CHECK_POINT> *)&m_pSave->m_CheckPoint;
-    bitOn(Sys.m_Flag584, 1);
+    bitOn(Sys.m_Flag584, cSys::FLAG584_LOAD_DATA);
     CheckOmakeFlag(m_pSave);
     SaveManager()->getCheckPoint(true);
 }

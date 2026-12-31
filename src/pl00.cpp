@@ -247,7 +247,7 @@ pl00::~pl00() {
 }
 
 bool pl00::isClip() const {
-    if (bitCkTop(&Sys.m_StopFlag2, 0)) {
+    if (bitCkTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL)) {
         return true;
     }
     if (cGameObj::isClip()) {
@@ -495,7 +495,7 @@ int pl00::Initialize() {
 }
 
 void pl00::Move() {
-    if (bitCkTop(Sys.m_StopFlag, 0)) {
+    if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_PL)) {
         return;
     }
     if (g_DmgManage.CkHitStop()) {
@@ -2029,7 +2029,7 @@ void pl00::R1_wait() {
         m_WorkI[0] = 90;
         m_Rno2++;
     case 1:
-        if (!(Sys.m_StopFlag[0] & 0x2000000) && m_MoveType != 4 && m_StickOnL) {
+        if (!(Sys.m_StopFlag[0] & cSys::STOPFLAG_KEY) && m_MoveType != 4 && m_StickOnL) {
             m_CamRate = WaitRate;
             if (m_TargetTime >= 11) {
                 m_TargetTime = 10;
@@ -10814,7 +10814,7 @@ int pl00::checkCommand(int a) {
         }
     }
     if (!a || m_SeqFlag & SEQ_CANCEL) {
-        if (Sys.m_StopFlag[0] & 0x2000000) {
+        if (Sys.m_StopFlag[0] & cSys::STOPFLAG_KEY) {
             if (m_Rno0 == R0_MOVE && m_Rno1 == R1_WAIT) {
                 return 0;
             }

@@ -186,7 +186,7 @@ void cMessage::clearField0xbf0() {
 }
 
 void cMessage::move() {
-    if (Sys.m_StopFlag[0] & 0x80000) {
+    if (Sys.m_StopFlag[0] & cSys::STOPFLAG_MESSAGE) {
         return;
     }
     MessScript *mess = m_pTop;

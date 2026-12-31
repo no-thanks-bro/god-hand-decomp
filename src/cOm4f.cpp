@@ -190,7 +190,7 @@ void cOm4f::actClose(cOm4f *pObj) {
 void cOm4f::startEvent() {
     if (m_EventMode) {
         Sce()->startSoftEvent(SOFT_EVENT_0);
-        bitOn(Sys.m_StopFlag, 16);
+        bitOn(Sys.m_StopFlag, cSys::STOP_SCENARIO);
         cVec target(*getPos());
         cVec pos(1.0f, 1.0f, 4.0f);
         pos = m_Mtx * pos;
@@ -204,7 +204,7 @@ void cOm4f::endEvent() {
     if (m_EventMode) {
         CamManager.setPlCamera(0);
         Sce()->endSoftEvent();
-        bitOff(Sys.m_StopFlag, 16);
+        bitOff(Sys.m_StopFlag, cSys::STOP_SCENARIO);
     }
 }
 

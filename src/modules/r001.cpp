@@ -186,7 +186,7 @@ void R001Init() {
 }
 
 void R001Move() {
-    if (bitCk(Sys.m_Flag58c, 9)) { /* GUESS: tickets for the developers */
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST)) { /* GUESS: tickets for the developers */
         CoreSave.addCasinoTicket(9);
         s16 num = CoreSave.getCasinoTicketNum();
         getCockpit()->m_Item.setTicketNum(num);

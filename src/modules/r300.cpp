@@ -116,7 +116,7 @@ void R300Init() {
         cVec pos(42.0f, 0.1f, 156.0f);
         runner->SetEscPos(pos);
     }
-    if (bitCk(&Sys.m_Flag584, 24)) {
+    if (bitCk(&Sys.m_Flag584, cSys::FLAG584_EXTRA_GAME_END)) {
         cEmWrap boss(0);
         boss.setDropItem(OBJ_ID_ITEM_KEY);
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LAST;

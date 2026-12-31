@@ -231,25 +231,25 @@ void DogRace::mainTask(DogRace *pRace) {
         g_Sce->sleep(1);
     }
     pRace->init();
-    bitOnTop(&Sys.m_StopFlag2, 5);
-    bitOnTop(&Sys.m_StopFlag2, 6);
-    bitOnTop(&Sys.m_StopFlag2, 1);
-    bitOnTop(&Sys.m_StopFlag2, 0);
-    bitOnTop(&Sys.m_StopFlag2, 10);
-    bitOnTop(&Sys.m_StopFlag2, 3);
-    bitOnTop(&Sys.m_StopFlag2, 4);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
     while (!bitTest(pRace->m_Flag, FLAG_END)) {
         pRace->move();
         g_Sce->sleep(1);
     }
-    bitOffTop(&Sys.m_StopFlag2, 5);
-    bitOffTop(&Sys.m_StopFlag2, 6);
-    bitOffTop(&Sys.m_StopFlag2, 1);
-    bitOffTop(&Sys.m_StopFlag2, 0);
-    bitOffTop(&Sys.m_StopFlag2, 10);
-    bitOffTop(&Sys.m_StopFlag2, 2);
-    bitOffTop(&Sys.m_StopFlag2, 3);
-    bitOffTop(&Sys.m_StopFlag2, 4);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_OM);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+    bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
     pRace->release();
     Fade.start(0, 10, 0, 0xFF000000, 0, 15);
     while (!Fade.isEnd()) {
@@ -382,10 +382,10 @@ void DogRace::moveBet() {
 void DogRace::moveRace() {
     switch (m_SubStep) {
     case RACE_INIT:
-        bitOffTop(&Sys.m_StopFlag2, 5);
-        bitOffTop(&Sys.m_StopFlag2, 2);
-        bitOffTop(&Sys.m_StopFlag2, 3);
-        bitOffTop(&Sys.m_StopFlag2, 4);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_OM);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+        bitOffTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
         for (int i = 0; i < DOG_NUM; i++) {
             if (m_pStart[i]) {
                 m_Dog[i].setPos(*m_pStart[i]->m_pPos);
@@ -507,13 +507,13 @@ void DogRace::moveRace() {
 void DogRace::moveResult() {
     switch (m_SubStep) {
     case RESULT_INIT:
-        bitOnTop(&Sys.m_StopFlag2, 5);
-        bitOnTop(&Sys.m_StopFlag2, 6);
-        bitOnTop(&Sys.m_StopFlag2, 1);
-        bitOnTop(&Sys.m_StopFlag2, 0);
-        bitOnTop(&Sys.m_StopFlag2, 10);
-        bitOnTop(&Sys.m_StopFlag2, 3);
-        bitOnTop(&Sys.m_StopFlag2, 4);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+        bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
         setCamera(BetCamPos, BetCamTarget);
         for (int i = 0; i < DOG_NUM; i++) {
             if (i == m_Select) {
@@ -878,7 +878,7 @@ void DogRace::checkSpurtSe() {
 }
 
 void DogRace::moveTestKey() {
-    if (bitCk(Sys.m_Flag58c, 9) && (Sys.m_Key.m_Onon & 0x0000033000000000UL)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & 0x0000033000000000UL)) {
         CoreSave.addGold(1000, false);
         m_BetId.setGold(CoreSave.getGold());
     }

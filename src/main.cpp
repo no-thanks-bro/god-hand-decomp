@@ -194,7 +194,7 @@ restart:
         }
         if (!Sys.isType578()) {
             DispPacketReady = 1;
-            if (bitCk(Sys.m_Flag5e4, 29)) {
+            if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
                 while (VSyncCount < pSys->m_EventFrame) {
                     Movie.ExecServer();
                 }
@@ -209,7 +209,7 @@ restart:
             }
         } else {
             DispPacketReady = 1;
-            if (bitCk(Sys.m_Flag5e4, 29)) {
+            if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
                 while (TimerCount < pSys->m_EventFrame) {
                     Movie.ExecServer();
                 }
@@ -246,7 +246,7 @@ restart:
         func_00306D10();
         OtManager.reset();
         checkSoftReset();
-        if (bitCk(&Sys.m_Flag584, 15) && !bitCk(&Sys.m_Flag584, 14)) {
+        if (bitCk(&Sys.m_Flag584, cSys::FLAG584_SOFT_RESET) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_LOADING)) {
             softReset();
             goto restart; /* FAKE: the jump out of two loops; the outer one written as a loop gives other code */
         }
@@ -275,20 +275,20 @@ restart:
 }
 
 void checkSoftReset() {
-    if (bitCk(Sys.m_Flag58c, 148) && !bitCk(&Sys.m_Flag584, 15)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_RESET_OK) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_SOFT_RESET)) {
         u32 keys = SOFT_RESET_KEYS;
-        if (bitCk(&Sys.m_Flag584, 14)) {
+        if (bitCk(&Sys.m_Flag584, cSys::FLAG584_LOADING)) {
             Sys.m_SoftResetTime = 0;
         }
         if ((Sys.m_Pad[0].m_On & keys) == keys) {
             Sys.m_SoftResetTime++;
-            if (Sys.m_SoftResetTime >= 15.0f && !bitCk(&Sys.m_Flag584, 12)) {
-                bitOn(&Sys.m_Flag584, 15);
+            if (Sys.m_SoftResetTime >= 15.0f && !bitCk(&Sys.m_Flag584, cSys::FLAG584_RESET_KEY)) {
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_SOFT_RESET);
                 Sys.m_SoftResetTime = 0;
-                bitOn(&Sys.m_Flag584, 12);
+                bitOn(&Sys.m_Flag584, cSys::FLAG584_RESET_KEY);
             }
         } else {
-            bitOff(&Sys.m_Flag584, 12);
+            bitOff(&Sys.m_Flag584, cSys::FLAG584_RESET_KEY);
             Sys.m_SoftResetTime = 0;
         }
     }
@@ -327,11 +327,11 @@ void systemInit() {
     memset(sys, 0, sizeof(cSys));
     Sys.m_Language = cSys::LANGUAGE_US;
     Sys.m_Unknown578 = 0;
-    bitOff(Sys.m_Flag58c, 148);
+    bitOff(Sys.m_Flag58c, cSys::FLAG58C_RESET_OK);
     if (!bitCk(Sys.m_Flag58c, 117) || bitCk(Sys.m_Flag58c, 152)) {
         Sys.m_RoomNo = ROOM_TITLE;
     } else {
-        bitOn(&Sys.m_Flag584, 9);
+        bitOn(&Sys.m_Flag584, cSys::FLAG584_FROM_TITLE);
     }
     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
         Sys.m_Language = cSys::LANGUAGE_US;
@@ -375,10 +375,10 @@ void softReset() {
     }
     Movie.Finish();
     bitOff(&Sys.m_Flag584, 25);
-    bitOff(&Sys.m_Flag584, 1);
-    bitOff(&Sys.m_Flag584, 3);
-    bitOff(&Sys.m_Flag584, 7);
-    bitOff(&Sys.m_Flag584, 27);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_LOAD_DATA);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_GAME_OVER);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_PL_DATA);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
     Fade.kill();
     Snd.End();
     Dvd.CancelAll();
@@ -401,15 +401,15 @@ void softReset() {
     MemoryInit(1);
     VSyncCount = 0;
     sceGsSyncV(0);
-    bitOff(&Sys.m_Flag584, 15);
-    bitOn(&Sys.m_Flag584, 55);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_SOFT_RESET);
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_AFTER_RESET);
     Sys.m_SoftResetTime = 0;
     Sys.m_RoomNo = ROOM_TITLE;
     g_ps2.update();
 }
 
 void taskInit() {
-    bitOn(&Sys.m_Flag584, 14);
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_LOADING);
     OtManager.init();
     Sce()->systemInit();
     GlobalTask.init(4, 0x3000, 32);
@@ -437,7 +437,7 @@ void gameInit() {
         g_E3.init();
     }
     printf("GAME START\n");
-    if (!bitCk(&Sys.m_Flag584, 19)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CORE_FILE)) {
         GlobalTask.execute(LoadCoreTask, 3);
     } else {
         GlobalTask.execute(gameTask, 0);
@@ -760,8 +760,8 @@ void clearVram() {
 void LoadCoreTask() {
     eDvdId id;
 
-    bitOn(&Sys.m_Flag584, 14);
-    bitOn(&Sys.m_Flag584, 18);
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_LOADING);
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_COMMON_SE);
     Snd.LoadCommon();
     id = Dvd.ReadAlloc(SysFileName[SYS_FILE_CORE], (void **)&getSys()->m_pTex, SystemHeap, DVD_ID_NONE, 0, 0, 0);
     Dvd.CheckSleep(id);
@@ -793,8 +793,8 @@ void LoadCoreTask() {
     Message->systemInit();
     IDSys->pManager = IDManager;
     IDManager->systemInit(SearchData(getSys()->m_pSysData, "IDD", 0));
-    bitOn(&Sys.m_Flag584, 19);
-        if (!bitCk(Sys.m_Flag58c, 127)) {
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_CORE_FILE);
+        if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE)) {
         GlobalTask.execute(BootTask, 2);
     } else {
         GlobalTask.execute(gameTask, 0);
@@ -808,20 +808,20 @@ void LoadPlayerTask() {
     char name[12];
     eDvdId id;
 
-    bitOn(&Sys.m_Flag584, 14);
-    if (!bitCk(&Sys.m_Flag584, 18)) {
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_LOADING);
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_COMMON_SE)) {
         Snd.LoadCommon();
     }
-    bitOff(&Sys.m_Flag584, 18);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_COMMON_SE);
     id = DVD_ID_NONE;
-    if (!bitCk(&Sys.m_Flag584, 13)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_TEX_FILE)) {
         id = Dvd.ReadAlloc(SysFileName[SYS_FILE_TEX], (void **)&Sys.m_pRoomHead, SystemHeap, id, 0, 0, 0);
         Dvd.CheckSleep(id);
         Dvd.CheckSleep(id);
         id = Dvd.ReadAlloc(SysFileName[SYS_FILE_ROOM_JUMP], (void **)&Sys.m_pRoomJumpTbl, SystemHeap, id, 0, 0, 0);
     }
-    bitOn(&Sys.m_Flag584, 13);
-    if (!bitCk(&Sys.m_Flag584, 10)) {
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_TEX_FILE);
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_PL_FILE)) {
         int i = 0;
         for (const PL_FILE_TBL *pTbl = PlFileTbl; pTbl->m_Id != OBJ_ID_NONE; pTbl = &PlFileTbl[i]) {
             i++;
@@ -831,7 +831,7 @@ void LoadPlayerTask() {
         }
         Dvd.CheckSleep(id);
     }
-    if (!bitCk(&Sys.m_Flag584, 16)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_PL_BODY)) {
         PlFile[PL_FILE_BODY] = (u32 *)_MemoryAlloc(0x1E6800, 64, SystemHeap);
         PlFile[PL_FILE_HAIR] = (u32 *)_MemoryAlloc(0x19800, 64, SystemHeap);
         switch (CoreSave.getCostumeNo()) {
@@ -862,9 +862,9 @@ void LoadPlayerTask() {
             break;
         }
     }
-    bitOn(&Sys.m_Flag584, 10);
-    bitOn(&Sys.m_Flag584, 16);
-    bitOff(&Sys.m_Flag584, 14);
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_PL_FILE);
+    bitOn(&Sys.m_Flag584, cSys::FLAG584_PL_BODY);
+    bitOff(&Sys.m_Flag584, cSys::FLAG584_LOADING);
     GlobalTask.m_pTask->exit();
 }
 

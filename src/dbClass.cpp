@@ -35,7 +35,7 @@ void cWorldTime::move() {
 }
 
 void cWorldTime::moveGlobalTime() {
-    if (bitCk(Sys.m_StopFlag, 13)) {
+    if (bitCk(Sys.m_StopFlag, cSys::STOP_TIME)) {
         return;
     }
     if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
@@ -47,7 +47,7 @@ void cWorldTime::moveGlobalTime() {
     if (Sys.m_RoomNo == ROOM_TITLE) {
         return;
     }
-    if ((Sys.m_Flag58c[2] & 0x800) && bitCk(Sys.m_Flag5e4, 27)) {
+    if ((Sys.m_Flag58c[2] & cSys::FLAG594_E3) && bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         return;
     }
     if (Sys.m_FrameRate != 1 || (Sys.m_FrameNo & 1)) {
@@ -56,7 +56,7 @@ void cWorldTime::moveGlobalTime() {
 }
 
 void cWorldTime::moveStageTime() {
-    if (bitCk(Sys.m_StopFlag, 13)) {
+    if (bitCk(Sys.m_StopFlag, cSys::STOP_TIME)) {
         return;
     }
     if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
@@ -68,7 +68,7 @@ void cWorldTime::moveStageTime() {
     if (Sys.m_RoomNo == ROOM_TITLE) {
         return;
     }
-    if ((Sys.m_Flag58c[2] & 0x800) && bitCk(Sys.m_Flag5e4, 27)) {
+    if ((Sys.m_Flag58c[2] & cSys::FLAG594_E3) && bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         return;
     }
     if (Sys.m_FrameRate != 1 || (Sys.m_FrameNo & 1)) {

@@ -955,7 +955,7 @@ void MessScript::draw() {
     if (flagTest(Sys.m_Flag58c, 33)) {
         return;
     }
-    if (bitCk(Sys.m_Flag5e4, 27)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         return;
     }
     switch (m_Kind) {

@@ -31,7 +31,7 @@ void cSkillListManager::AllRelease() {
 
 int cSkillListManager::SetData() {
     u8 *pData = (u8 *)(Sys.m_pTex[5] + (u32)Sys.m_pTex);
-    if ((Sys.m_Flag58c[2] & 0x800) || Sys.m_Language != 0) {
+    if ((Sys.m_Flag58c[2] & cSys::FLAG594_E3) || Sys.m_Language != 0) {
         pData = (u8 *)(Sys.m_pTex[6] + (u32)Sys.m_pTex);
     }
     if (pData) {

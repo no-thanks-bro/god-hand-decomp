@@ -61,13 +61,13 @@ void cEm3f::Move() {
 }
 
 bool cEm3f::isClip() const {
-    if (stopCk(1)) {
+    if (stopCk(cSys::NOSTOP2_EM)) {
         return true;
     }
     if (cGameObj::isClip()) {
         return true;
     }
-    return bitCkTop(Sys.m_Flag58c, 9);
+    return bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_EM_DISP);
 }
 
 void cEm3f::vfunc_20() {

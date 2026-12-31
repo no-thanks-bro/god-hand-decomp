@@ -52,7 +52,7 @@ void cCockMiddleBoss::roomExit() {
 }
 
 void cCockMiddleBoss::setObj(cObj *pObj) {
-    if (Sys.m_Flag5e4[0] & 0x20000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT) {
         return;
     }
     if (pObj->m_ObjFlag & cObj::OBJ_NO_HP_BAR) {
@@ -71,7 +71,7 @@ static inline int flagCk(const int &flag, int bit) { return flag & bit; }
 static inline void flagOn(int &flag, int bit) { flag |= bit; }
 
 void cCockMiddleBoss::move() {
-    if (flagTest(Sys.m_Flag584, 3)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
     if (flagTest(Sys.m_Flag58c[0], 31)) {
@@ -372,7 +372,7 @@ void cCockMiddleBoss::trans() {
     if (!m_pIDData) {
         return;
     }
-    if (flagTest(Sys.m_Flag584, 3)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
     if (Sys.m_Flag58c[0] & 0x80000000) {
@@ -417,13 +417,13 @@ void cCockMiddleBoss::removeDead() {
     for (u16 i = 0; i < m_EmNum; i++) {
         int isDead;
         if (getEmId(m_pEm[i]) >= 0x200 && getEmId(m_pEm[i]) < 0x300) {
-            if (m_pEm[i]->checkDeadFlag() || isFlag(Sys.m_Flag5e4[0], 0x20000000)) {
+            if (m_pEm[i]->checkDeadFlag() || isFlag(Sys.m_Flag5e4[0], cSys::MASK5E4_EVENT)) {
                 isDead = 1;
             } else {
                 continue;
             }
         } else {
-            if (bitTest(m_pEm[i]->field_0x5b0, 1) == true || isFlag(Sys.m_Flag5e4[0], 0x20000000)) {
+            if (bitTest(m_pEm[i]->field_0x5b0, 1) == true || isFlag(Sys.m_Flag5e4[0], cSys::MASK5E4_EVENT)) {
                 isDead = 1;
             } else {
                 continue;

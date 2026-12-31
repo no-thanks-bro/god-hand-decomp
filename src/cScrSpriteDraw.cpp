@@ -58,7 +58,7 @@ cObj *cScrArray::SearchScroll(unsigned long name) {
 }
 
 void cObjPtrArrayWrapper::turnToCamera() {
-    if (Sys.m_StopFlag[0] & 0x8000000) {
+    if (Sys.m_StopFlag[0] & cSys::STOPFLAG_SCROLL) {
         return;
     }
     for (cObj **ppObj = begin(); ppObj < end(); ppObj++) {

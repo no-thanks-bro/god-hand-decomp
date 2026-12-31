@@ -226,7 +226,7 @@ void cEmSetParam::stopEmSet1Time() {
 }
 
 void cEmSetParam::initSlot() {
-    if (!(Sys.m_Flag584 & 0x1000000) && g_Sce->m_IsExtraGame != 1) {
+    if (!(Sys.m_Flag584 & cSys::MASK584_EXTRA_GAME_END) && g_Sce->m_IsExtraGame != 1) {
         memset(m_Keep, 0, sizeof(m_Keep));
         m_ExtraId = 0xFFFF;
     }

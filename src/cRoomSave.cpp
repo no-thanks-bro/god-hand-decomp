@@ -84,7 +84,7 @@ void cRoomSave::setRoom(u16 room) {
         m_pSave = &RoomSaveWork.m_Room[pData->saveNo];
     }
     m_SaveNo = pData->saveNo;
-    if (m_SaveNo == 0 && !(Sys.m_Flag584 & 0x4000000)) {
+    if (m_SaveNo == 0 && !(Sys.m_Flag584 & cSys::MASK584_CONTINUE)) {
         memset(m_pSave, 0, sizeof(ROOM_SAVE));
     }
 }

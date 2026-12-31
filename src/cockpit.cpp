@@ -79,8 +79,8 @@ void cCockpit::move() {
     if (flagTest(Sys.m_Flag58c[0], 31)) {
         return;
     }
-    if (!bitCk(Sys.m_StopFlag, 18)) {
-        if (!(Sys.m_Flag5e4[0] & 0x4000)) {
+    if (!bitCk(Sys.m_StopFlag, cSys::STOP_COCKPIT)) {
+        if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_TITLE)) {
             func_001415E0(this);
         }
         m_BossBar.move();
@@ -92,7 +92,7 @@ void cCockpit::move() {
                 m_Entry[i].pPart->move();
             }
         }
-    } else if (bitCk(Sys.m_StopFlag, 18)) {
+    } else if (bitCk(Sys.m_StopFlag, cSys::STOP_COCKPIT)) {
         m_Mess.move();
     }
     if (isBossBar() || isMiddleBoss() || isLastBossBar()) {
@@ -110,11 +110,11 @@ void cCockpit::move() {
 
 /* GUESS: the name. The game stands still under the words for its end */
 inline void stopGame() {
-    bitOnTop(Sys.m_StopFlag, 0);
-    bitOnTop(Sys.m_StopFlag, 1);
-    bitOnTop(Sys.m_StopFlag, 2);
-    bitOnTop(Sys.m_StopFlag, 3);
-    bitOnTop(Sys.m_StopFlag, 14);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_PL);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_EM);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_OM);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_EFFECT);
+    bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_OBJ);
     bitOnTop(Sys.m_StopFlag, cSys::NOSTOP_VIB);
     g_ps2.Pad_act_all_stop();
     for (s16 blk = 0; blk < SE_BLK_NUM; blk++) {
@@ -126,7 +126,7 @@ void cCockpit::trans() {
     if (flagTest(Sys.m_Flag58c[0], 31)) {
         return;
     }
-    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) && !(Sys.m_Flag58c[2] & 0x800)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) && !(Sys.m_Flag58c[2] & cSys::FLAG594_E3)) {
         switch (m_Step) {
         case STEP_GAME_OVER:
             m_GameOver.roomInit();
@@ -162,7 +162,7 @@ void cCockpit::trans() {
             Game.field_0x003 = 0;
             cRoomJump jump(Sys.m_pRoomJumpTbl);
             if (m_GameOver.m_IsYes) {
-                Sys.m_Flag584 |= 0x4000000;
+                Sys.m_Flag584 |= cSys::MASK584_CONTINUE;
             } else if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) {
                 cVec pos = Sys.m_NextPos;
                 f32 angY = Sys.m_NextAngY;
@@ -200,7 +200,7 @@ void cCockpit::trans() {
         }
         return;
     }
-    if (!bitCk(&Sys.m_StopFlag2, 25)) {
+    if (!bitCk(&Sys.m_StopFlag2, cSys::STOP2_COCKPIT)) {
         m_BossBar.trans();
         m_MiddleBoss.trans();
         m_LastBossBar.trans();
@@ -210,7 +210,7 @@ void cCockpit::trans() {
                 m_Entry[i].pPart->trans();
             }
         }
-    } else if (bitCk(&Sys.m_StopFlag2, 25)) {
+    } else if (bitCk(&Sys.m_StopFlag2, cSys::STOP2_COCKPIT)) {
         m_Mess.trans();
     }
 }

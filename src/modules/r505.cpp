@@ -299,7 +299,7 @@ void cR505::HoleTask(cR505 *room) {
     if (!isReset) {
         ((pl00 *)Getplayer())->reset();
     }
-    bitOff(Sys.m_StopFlag[0], 25);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_KEY);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     while (!Fade.isEnd()) {
         Sce()->sleep(1);

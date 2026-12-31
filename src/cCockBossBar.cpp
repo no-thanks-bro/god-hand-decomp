@@ -45,7 +45,7 @@ void cCockBossBar::move() {
     if (!m_pEm) {
         return;
     }
-    if (flagTest(Sys.m_Flag584, 3)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
     if (flagTest(Sys.m_Flag58c[0], 31)) {
@@ -54,7 +54,7 @@ void cCockBossBar::move() {
     if (!m_pEm->m_HpMax) {
         return;
     }
-    if (Sys.m_Flag5e4[0] & 0x20000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT) {
         m_Flag &= ~FLAG_START;
         return;
     }
@@ -211,7 +211,7 @@ void cCockBossBar::trans() {
     if (!m_pEm) {
         return;
     }
-    if (flagTest(Sys.m_Flag584, 3)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
     if (flagTest(Sys.m_Flag58c[0], 31)) {

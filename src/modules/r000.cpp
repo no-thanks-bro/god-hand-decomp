@@ -119,7 +119,7 @@ void R000Init() {
         g_CasinoWork.setEntryNo(0);
         g_CasinoWork.setEntryTop(0);
         if (CoreSave.getClearNum() == 0) {
-            if (!CoreSave.ckClearStage(1) && !bitCk(Sys.m_Flag58c, 9)) {
+            if (!CoreSave.ckClearStage(1) && !bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST)) {
                 g_SceAt.AtDataSet_exec(AT_COLISEUM, -1, (void *)taskColiseumClosed, 0, AREA_TRG_NONE);
             } else {
                 g_SceAt.AtDataSet_exec(AT_COLISEUM, -1, (void *)taskColiseum, 0, AREA_TRG_NONE);
@@ -211,7 +211,7 @@ void R000Move() {
 }
 
 static void checkShop() {
-    if (!bitCk(Sys.m_Flag5e4, 21) && ((pl00 *)Getplayer())->CkSubScreen() && g_SceAt.isHit(AT_SHOP, SCE_HIT_0)) {
+    if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && ((pl00 *)Getplayer())->CkSubScreen() && g_SceAt.isHit(AT_SHOP, SCE_HIT_0)) {
         g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_29, ACT_BTN_TYPE_0, 0, 0, ACT_FUNC_CALL);
         if (Sys.m_Pad[0].m_Push & 0x20) {
             getSubScr()->SubScrOn(SUB_SCR_SHOP_ENTRANCE, 0, 51);
@@ -352,7 +352,7 @@ static void taskWarmUp() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Fade.start(0, 10, 0, 0, 0xFF000000, 20);
     Sce()->sleep(15);
-    bitOff(Sys.m_StopFlag[0], 23);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_CAMERA);
     pl00 *pl = (pl00 *)Getplayer();
     g_CasinoWork.SetWarmUpRoom(pl->m_Hp, g_HeatSys.getHeatGage(), CoreSave.getGameLevelPoint(), CoreSave.getGodItemNum());
     cVec pos(27.46f, 0.0f, -46.51f);
@@ -415,7 +415,7 @@ static void taskBonus() {
     }
     g_SceAt.SetDisable(AT_BONUS);
     getSubScr()->SubScrOn(SUB_SCR_BONUS, 0, 0);
-    while (bitCk(Sys.m_Flag5e4, 27)) {
+    while (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         Sce()->sleep(1);
     }
     g_SceAt.SetEnable(AT_BONUS);

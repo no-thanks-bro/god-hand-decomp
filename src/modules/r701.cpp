@@ -182,7 +182,7 @@ static void taskAddEm() {
     g_RoomSave.getFree(FREE_ADD_ON) = 1;
     g_RoomSave.getFree(FREE_ADD_POS) = 0;
     while ((u32)g_RoomSave.getFree(FREE_ADD_COUNT) < ADD_COUNT_MAX) {
-        if (bitCk(Sys.m_Flag5e4, 29) || bitCk(&Sys.m_Flag5ec, 31)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_Flag5ec, 31)) {
             break;
         }
         int num = getAddedEmNum();

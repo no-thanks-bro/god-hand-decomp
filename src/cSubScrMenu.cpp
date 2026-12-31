@@ -169,14 +169,14 @@ void cSubScrMenu::open() {
     m_PhotoShown = 0;
     m_pWork[WORK_PHOTO_NAME]->m_MessageNo = 0x2005;
     m_pWork[WORK_PHOTO_NO]->m_Number = 0;
-    bitOnTop(&Sys.m_StopFlag2, 5);
-    bitOnTop(&Sys.m_StopFlag2, 6);
-    bitOnTop(&Sys.m_StopFlag2, 1);
-    bitOnTop(&Sys.m_StopFlag2, 0);
-    bitOnTop(&Sys.m_StopFlag2, 10);
-    bitOnTop(&Sys.m_StopFlag2, 2);
-    bitOnTop(&Sys.m_StopFlag2, 3);
-    bitOnTop(&Sys.m_StopFlag2, 4);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EM);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_PL01);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_OM);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_EFFECT);
+    bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_SCROLL);
     g_SkillList.SetData();
 }
 

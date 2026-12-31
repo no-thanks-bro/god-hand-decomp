@@ -235,8 +235,8 @@ static void taskBattle() {
                 door->setBreak();
                 Snd.SeCall(SE_BLK_2, 12, -1, -1, 0, 0);
             }
-            bitOff(Sys.m_Flag5e4, 16);
-            bitOff(Sys.m_Flag5e4, 26);
+            bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_EFFECT_STOP);
+            bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_EFFECT_MOVE);
             Sce()->setCam("A01");
             g_EmSet.setEm(em8.m_No);
             em8.setSuspend(false);

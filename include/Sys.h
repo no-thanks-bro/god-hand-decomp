@@ -85,6 +85,161 @@ public:
         NO594_KEY_TYPE_2 = 20 /* m_Flag58c[2]: the second arrangement of the buttons, whatever m_Language says */
     };
 
+    enum { /* m_StopFlag by the number of the bit: what stands still. GUESS: the names of these and of all that follow */
+        STOP_TIME = 13, /* cWorldTime */
+        STOP_LIGHT = 14, /* cWorldLight */
+        STOP_SCENARIO = 16, /* cScenario: no tasks of the room */
+        STOP_OBJ = 17, /* everything that MoveObj moves but the scenery */
+        STOP_COCKPIT = 18, /* cCockpit, all but its message */
+        STOP_MESSAGE = 19, /* cMessage */
+        STOP_SCE_AT = 20, /* the units of cSceAtManager */
+        STOP_HIDE_MODEL = 21, /* HideModelMgr */
+        STOP_ACT_BTN = 22, /* the action button stays as it is */
+        STOP_CAMERA = 23, /* all cameras that move by themselves */
+        STOP_VIB = 26, /* the vibrations wait */
+        STOP_SCROLL = 27, /* the scenery */
+        STOP_EFFECT = 28, /* the effects, and no new ones */
+        STOP_OM = 29, /* the objects, cOmBase */
+        STOP_EM = 30, /* the enemies */
+        STOP_PL = 31 /* the player */
+    };
+    enum { /* m_StopFlag for bitCkTop(), counted from the highest bit */
+        NOSTOP_PL = 0,
+        NOSTOP_EM = 1,
+        NOSTOP_OM = 2,
+        NOSTOP_EFFECT = 3,
+        NOSTOP_SCROLL = 4,
+        NOSTOP_SCE_AT = 11,
+        NOSTOP_MESSAGE = 12,
+        NOSTOP_COCKPIT = 13,
+        NOSTOP_OBJ = 14,
+        NOSTOP_LIGHT = 17,
+        NOSTOP_SUB_SCR = 43 /* the sub screen */
+    };
+    enum { /* m_StopFlag[0] by its value */
+        STOPFLAG_MESSAGE = 0x80000,
+        STOPFLAG_HIDE_MODEL = 0x200000,
+        STOPFLAG_KEY = 0x2000000,
+        STOPFLAG_SCROLL = 0x8000000,
+        STOPFLAG_EFFECT = 0x10000000,
+        STOPFLAG_OM = 0x20000000
+    };
+    enum { /* m_StopFlag2 by the number of the bit: what is not drawn */
+        STOP2_FADE = 17, /* classFADE */
+        STOP2_ACT_BTN = 20, /* the action button */
+        STOP2_PL01 = 21, /* the hair of the player */
+        STOP2_SHADOW = 22, /* the shadows */
+        STOP2_MODEL = 23, /* the models */
+        STOP2_COCKPIT = 25, /* cCockpit, all but its message */
+        STOP2_FILTER = 26, /* the filters */
+        STOP2_SCROLL = 27, /* the scenery */
+        STOP2_EFFECT = 28, /* the effects */
+        STOP2_OM = 29, /* the objects */
+        STOP2_EM = 30, /* the enemies */
+        STOP2_PL = 31 /* the player */
+    };
+    enum { /* m_StopFlag2 for bitCkTop() and stopCk() */
+        NOSTOP2_PL = 0,
+        NOSTOP2_EM = 1,
+        NOSTOP2_OM = 2,
+        NOSTOP2_EFFECT = 3,
+        NOSTOP2_SCROLL = 4,
+        NOSTOP2_FILTER = 5,
+        NOSTOP2_COCKPIT = 6,
+        NOSTOP2_MODEL = 8,
+        NOSTOP2_SHADOW = 9,
+        NOSTOP2_PL01 = 10,
+        NOSTOP2_HP_BAR = 13, /* the bars over the enemies */
+        NOSTOP2_FADE = 14
+    };
+    enum { /* m_StopFlag2 by its value */
+        STOPFLAG2_HP_BAR = 0x40000, /* the bars over the enemies */
+        STOPFLAG2_MODEL = 0x800000,
+        STOPFLAG2_OM = 0x20000000
+    };
+    enum { /* m_Flag5e4 by the number of the bit */
+        FLAG5E4_EVENT_MOVE = 0, /* from cEvent::movePlayInit to movePlayQuit */
+        FLAG5E4_SKIP = 4, /* a scene is skipped, until skipTask is done */
+        FLAG5E4_SOFT_EVENT = 6, /* cScenario::startSoftEvent, until endSoftEvent */
+        FLAG5E4_TITLE = 14, /* the title, r020 */
+        FLAG5E4_ROOM_JUMP = 15, /* from cDoor::jump until the player is placed in the next room */
+        FLAG5E4_EFFECT_STOP = 16, /* the effects stand still and are not drawn */
+        FLAG5E4_SOFT_EVENT_PLAY = 19, /* the soft event is a scene, SOFT_EVENT_PLAY */
+        FLAG5E4_NO_SUB_SCR = 21, /* the sub screen and the shop cannot be opened */
+        FLAG5E4_SUSPEND = 24, /* the enemies and the objects are put away for a scene */
+        FLAG5E4_EFFECT_MOVE = 26, /* with FLAG5E4_EFFECT_STOP: those that belong to the scene go on */
+        FLAG5E4_SUB_SCR = 27, /* a sub screen is open */
+        FLAG5E4_EVENT = 29, /* a scene plays, from cEvent::playStart to quit */
+        FLAG5E4_UNPLAYABLE = 30 /* cEventEnv::setUnplayable: the player has no control */
+    };
+    enum { /* m_Flag5e4 counted from the highest bit */
+        NO5E4_EVENT = 2,
+        NO5E4_SUB_SCR = 4,
+        NO5E4_NO_SUB_SCR = 10,
+        NO5E4_EFFECT_STOP = 15,
+        NO5E4_SAVE_LOAD = 33
+    };
+    enum { /* m_Flag5e4 by its value */
+        MASK5E4_TITLE = 0x4000,
+        MASK5E4_SOFT_EVENT_PLAY = 0x80000,
+        MASK5E4_SUSPEND = 0x1000000,
+        MASK5E4_DOOR_JUMP = 0x2000000,
+        MASK5E4_SUB_SCR = 0x8000000,
+        MASK5E4_EVENT = 0x20000000,
+        MASK5E4_UNPLAYABLE = 0x40000000
+    };
+    enum { /* m_Flag584 by the number of the bit */
+        FLAG584_LOAD_DATA = 1, /* cMcLoad::setLoadData, until the first room */
+        FLAG584_GAME_INIT = 4, /* from cGame::gameInit until the first room: no loading picture */
+        FLAG584_LOADED = 6, /* a saved game was loaded, until its room is ready */
+        FLAG584_PL_DATA = 7, /* the files of the player are known to cDataManager */
+        FLAG584_FROM_TITLE = 9, /* until the first room behind the title is ready */
+        FLAG584_PL_FILE = 10, /* LoadPlayerTask has read the files of the player */
+        FLAG584_LOGO = 11, /* the logos were shown */
+        FLAG584_RESET_KEY = 12, /* the buttons of the soft reset are still held */
+        FLAG584_TEX_FILE = 13, /* LoadPlayerTask has read what every room needs */
+        FLAG584_LOADING = 14, /* one of the tasks of the start reads; the soft reset waits */
+        FLAG584_SOFT_RESET = 15, /* asked for */
+        FLAG584_PL_BODY = 16, /* the player in his clothes was read */
+        FLAG584_COMMON_SE = 18, /* LoadCoreTask has read the common sounds */
+        FLAG584_CORE_FILE = 19, /* LoadCoreTask is done */
+        FLAG584_EXTRA_GAME_END = 24, /* the player comes back from an extra game, until the room is ready */
+        FLAG584_CONTINUE = 26, /* he goes on behind the game over, until the room is ready */
+        FLAG584_BATTLE_GAME = 27, /* an extra game or a battle of the casino, as FLAG584_EXTRA_GAME */
+        FLAG584_GAME_TASK = 31, /* gameTask runs */
+        FLAG584_AFTER_RESET = 55 /* from a soft reset until the first room is ready */
+    };
+    enum { /* m_Flag584 counted from the highest bit */
+        NO584_PL_BODY = 15,
+        NO584_SOFT_RESET = 16,
+        NO584_LOAD_DATA = 30
+    };
+    enum { /* m_Flag584 by its value */
+        MASK584_EXTRA_GAME_END = 0x1000000,
+        MASK584_CONTINUE = 0x4000000
+    };
+    enum { /* m_Flag58c by the number of the bit */
+        FLAG58C_DRAW_IK = 0, /* draws the lines of IK */
+        FLAG58C_TEST = 9, /* the tests of the developers in the casino */
+        FLAG58C_NO_OM_SET = 59, /* the objects of the room are not made */
+        FLAG58C_NO_EM_SET = 60, /* the enemies of the room are not made */
+        FLAG58C_NO_PATH = 115, /* no PathFinding */
+        FLAG58C_NO_SAVE = 127, /* nothing is saved or loaded */
+        FLAG58C_RESET_OK = 148 /* the soft reset is allowed */
+    };
+    enum { /* m_Flag58c counted from the highest bit */
+        NO58C_NO_LINE = 1, /* Draw_Line2 draws nothing */
+        NO58C_NO_EM_DISP = 9, /* the enemies are not drawn */
+        NO58C_DRAW_HIT = 26, /* draws the cylinders of hitCkCylinder */
+        NO58C_NO_FILTER = 37, /* no filters */
+        NO58C_E3 = 84,
+        NO58C_NO_SAVE = 96
+    };
+    enum { /* m_Flag58c by its value */
+        MASK58C_TEST = 0x200,
+        FLAG594_E3 = 0x800
+    };
+
     /* m_Language */
     enum {
         LANGUAGE_JP = 0, /* GUESS: its files have no mark */

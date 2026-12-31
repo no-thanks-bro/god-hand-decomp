@@ -95,7 +95,7 @@ void cEventEnv::debugSetPlaymodeEdit1() {
 
 void cEventEnv::initPlay() {
     if (!debugIsToolMode()) {
-        bitOff(Sys.m_StopFlag[0], 30);
+        bitOff(Sys.m_StopFlag[0], cSys::STOP_EM);
     }
     m_NextCutNo = 0;
     m_NextCutFrame = 0.0f;
@@ -121,14 +121,14 @@ void cEventEnv::updateFrame() {
     }
     if (m_CutNo == m_NextCutNo && m_CutFrame == m_NextCutFrame) {
         if (debugIsEditMode() && !isNoCamera()) {
-            bitOn(Sys.m_StopFlag[0], 28);
-            bitOn(Sys.m_StopFlag[0], 27);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
         }
         flagSet(FLAG_MOVE, false);
     } else {
         if (debugIsEditMode() && !isNoCamera()) {
-            bitOff(Sys.m_StopFlag[0], 28);
-            bitOff(Sys.m_StopFlag[0], 27);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
         }
         flagSet(FLAG_MOVE, true);
     }
@@ -288,8 +288,8 @@ void cEventEnv::setNotSkip() {
 
 void cEventEnv::setPlayable() {
     if (!debugIsToolMode()) {
-        bitOff(Sys.m_Flag5e4[0], 30);
-        bitOff(Sys.m_StopFlag[0], 25);
+        bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
+        bitOff(Sys.m_StopFlag[0], cSys::STOP_KEY);
         bitOn(Sys.m_StopFlag[0], 4);
     }
 }
@@ -300,7 +300,7 @@ void cEventEnv::setPlayableNoStopMode(bool on) {
 
 void cEventEnv::setUnplayable() {
     if (!debugIsToolMode()) {
-        bitOn(Sys.m_Flag5e4[0], 30);
+        bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
         KeyStop();
         bitOff(Sys.m_StopFlag[0], 4);
     }
@@ -370,7 +370,7 @@ void cEventEnv::setQuitFadeIn() {
         EventConfig.flagCk(cEventConfig::START_BLACK)) {
         return;
     }
-    bitOff(Sys.m_StopFlag2, 25);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
     Fade.start(0, 8, 0, 0xFF000000, 0, 15);
     Game.m_NoSubScrTime = 15;
 }

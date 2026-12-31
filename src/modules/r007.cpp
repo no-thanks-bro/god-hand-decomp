@@ -57,21 +57,21 @@ void R007Init() {
 }
 
 void R007Move() {
-    if (bitCk(Sys.m_Flag58c, 9) && (Sys.m_Key.m_Onon & 0x33000000000)) { /* GUESS: gold for the developers */
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST) && (Sys.m_Key.m_Onon & 0x33000000000)) { /* GUESS: gold for the developers */
         CoreSave.addGold(1000, false);
     }
     Game.m_NoSubScrTime = 15;
 }
 
 static void taskPoker() {
-    bitOn(Sys.m_StopFlag2, 26);
-    bitOn(Sys.m_StopFlag2, 25);
-    bitOn(Sys.m_StopFlag2, 30);
-    bitOn(Sys.m_StopFlag2, 31);
-    bitOn(Sys.m_StopFlag2, 21);
-    bitOn(Sys.m_StopFlag2, 28);
-    bitOn(Sys.m_StopFlag2, 27);
-    bitOn(Sys.m_StopFlag[0], 31);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL01);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
     Poker *game = &Room()->m_Poker;
     game->SetDefaultDisp();
     cVec pos;
@@ -99,28 +99,28 @@ static void taskPoker() {
     game->ClearPokerCamera();
     game->Release();
     Sys.m_FrameRate = 2;
-    bitOff(Sys.m_StopFlag2, 26);
-    bitOff(Sys.m_StopFlag2, 25);
-    bitOff(Sys.m_StopFlag2, 30);
-    bitOff(Sys.m_StopFlag2, 31);
-    bitOff(Sys.m_StopFlag2, 21);
-    bitOff(Sys.m_StopFlag2, 29);
-    bitOff(Sys.m_StopFlag2, 28);
-    bitOff(Sys.m_StopFlag2, 27);
-    bitOff(Sys.m_StopFlag[0], 31);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_PL01);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_PL);
     Sce()->beginRoomJump(Sce()->m_BackRoomNo, Sce()->getPos(), Sce()->m_BackAngY, 0, 0, 1);
     Sce()->exit();
 }
 
 static void taskBlackJack() {
-    bitOn(Sys.m_StopFlag2, 26);
-    bitOn(Sys.m_StopFlag2, 25);
-    bitOn(Sys.m_StopFlag2, 30);
-    bitOn(Sys.m_StopFlag2, 31);
-    bitOn(Sys.m_StopFlag2, 21);
-    bitOn(Sys.m_StopFlag2, 28);
-    bitOn(Sys.m_StopFlag2, 27);
-    bitOn(Sys.m_StopFlag[0], 31);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL01);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
     BlackJack *game = &Room()->m_BlackJack;
     game->SetDefaultDisp();
     cVec pos;
@@ -148,15 +148,15 @@ static void taskBlackJack() {
     game->ClearBlackJackCamera();
     game->Release();
     Sys.m_FrameRate = 2;
-    bitOff(Sys.m_StopFlag2, 26);
-    bitOff(Sys.m_StopFlag2, 25);
-    bitOff(Sys.m_StopFlag2, 30);
-    bitOff(Sys.m_StopFlag2, 31);
-    bitOff(Sys.m_StopFlag2, 21);
-    bitOff(Sys.m_StopFlag2, 29);
-    bitOff(Sys.m_StopFlag2, 28);
-    bitOff(Sys.m_StopFlag2, 27);
-    bitOff(Sys.m_StopFlag[0], 31);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_PL01);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_PL);
     Sce()->beginRoomJump(Sce()->m_BackRoomNo, Sce()->getPos(), Sce()->m_BackAngY, 0, 0, 1);
     Sce()->exit();
 }

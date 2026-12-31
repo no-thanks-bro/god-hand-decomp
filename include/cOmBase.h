@@ -81,7 +81,7 @@ public:
     bool isItem() const;
     virtual void setBreak() {}
     virtual bool isClip() const {
-        if (Sys.m_StopFlag2 & 0x20000000) {
+        if (Sys.m_StopFlag2 & cSys::STOPFLAG2_OM) {
             return true;
         }
         return cGameObj::isClip() != 0;

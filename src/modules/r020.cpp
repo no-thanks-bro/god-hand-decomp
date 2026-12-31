@@ -173,24 +173,24 @@ void R020End() {
 }
 
 void cR020::Initialize() {
-    bitOn(Sys.m_Flag5e4[0], 14);
-    bitOn(Sys.m_StopFlag[0], 31);
-    bitOn(Sys.m_StopFlag[0], 30);
-    bitOn(Sys.m_StopFlag[0], 29);
-    bitOn(Sys.m_StopFlag[0], 28);
-    bitOn(Sys.m_StopFlag[0], 19);
-    bitOn(Sys.m_StopFlag[0], 13);
-    bitOn(Sys.m_StopFlag[0], 18);
-    bitOn(Sys.m_StopFlag[0], 14);
-    bitOn(Sys.m_StopFlag2, 23);
-    bitOn(Sys.m_StopFlag2, 31);
-    bitOn(Sys.m_StopFlag2, 30);
-    bitOn(Sys.m_StopFlag2, 29);
-    bitOn(Sys.m_StopFlag2, 28);
-    bitOn(Sys.m_StopFlag2, 25);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_TITLE);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_MESSAGE);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_TIME);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_COCKPIT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_LIGHT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_MODEL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
     bitOn(Sys.m_StopFlag2, 24);
-    bitOn(Sys.m_StopFlag2, 26);
-    bitOn(Sys.m_StopFlag2, 27);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     Sys.m_Pad[0].m_StickToCross = 1;
 
     char path[64];
@@ -232,24 +232,24 @@ void cR020::Initialize() {
     m_LoopKind = 2;
     m_JumpNo = 0;
     m_Jump.setTblAddr(Sys.m_pRoomJumpTbl);
-    if (!bitCk(&Sys.m_Flag584, 11)) {
+    if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_LOGO)) {
         setRno(MODE_LOGO, 0, 0, 0);
-        bitOn(Sys.m_Flag584, 11);
+        bitOn(Sys.m_Flag584, cSys::FLAG584_LOGO);
     } else {
         setRno(MODE_WAIT, 0, 0, 0);
     }
 }
 
 void cR020::Quit() {
-    bitOff(Sys.m_Flag5e4[0], 14);
-    bitOff(Sys.m_StopFlag2, 23);
-    bitOff(Sys.m_StopFlag2, 31);
-    bitOff(Sys.m_StopFlag2, 30);
-    bitOff(Sys.m_StopFlag2, 29);
-    bitOff(Sys.m_StopFlag2, 28);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_TITLE);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_MODEL);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
     bitOff(Sys.m_StopFlag2, 24);
-    bitOff(Sys.m_StopFlag2, 26);
-    bitOff(Sys.m_StopFlag2, 27);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     Sys.m_Pad[0].m_StickToCross = 0;
     m_Id.release();
     IDManager->releaseIDData((eIdData)2);
@@ -259,23 +259,23 @@ void cR020::Quit() {
 }
 
 void cR020::Move() {
-    bitOn(Sys.m_StopFlag[0], 31);
-    bitOn(Sys.m_StopFlag[0], 30);
-    bitOn(Sys.m_StopFlag[0], 29);
-    bitOn(Sys.m_StopFlag[0], 28);
-    bitOn(Sys.m_StopFlag[0], 19);
-    bitOn(Sys.m_StopFlag[0], 13);
-    bitOn(Sys.m_StopFlag[0], 18);
-    bitOn(Sys.m_StopFlag[0], 14);
-    bitOn(Sys.m_StopFlag2, 23);
-    bitOn(Sys.m_StopFlag2, 31);
-    bitOn(Sys.m_StopFlag2, 30);
-    bitOn(Sys.m_StopFlag2, 29);
-    bitOn(Sys.m_StopFlag2, 28);
-    bitOn(Sys.m_StopFlag2, 25);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_MESSAGE);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_TIME);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_COCKPIT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_LIGHT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_MODEL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
     bitOn(Sys.m_StopFlag2, 24);
-    bitOn(Sys.m_StopFlag2, 26);
-    bitOn(Sys.m_StopFlag2, 27);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     switch (m_Rno0) {
     case MODE_WAIT:
         MoveWait();
@@ -301,7 +301,7 @@ void cR020::Move() {
 }
 
 void cR020::MoveJump() {
-    while (!bitCk(&Sys.m_Flag584, 10)) {
+    while (!bitCk(&Sys.m_Flag584, cSys::FLAG584_PL_FILE)) {
         GlobalTask.sleep(1);
     }
     switch (m_Level) {
@@ -329,9 +329,9 @@ void cR020::MoveJump() {
 void cR020::MoveWait() {
     switch (m_Rno1) {
     case 0:
-        if (!bitCk(&Sys.m_Flag584, 11)) {
+        if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_LOGO)) {
             setRno(MODE_LOGO, 0, 0, 0);
-            bitOn(Sys.m_Flag584, 11);
+            bitOn(Sys.m_Flag584, cSys::FLAG584_LOGO);
             break;
         }
         m_Timer = 40;
@@ -667,7 +667,7 @@ void cR020::titleGameSel() {
         if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SAVE_LOAD)) {
             break;
         }
-        if (flagTest(&Sys.m_Flag584, 6)) {
+        if (flagTest(&Sys.m_Flag584, cSys::FLAG584_LOADED)) {
             setRno(MODE_END, 0, 0, 0);
             Sys.m_Pad[0].m_StickToCross = 0;
             break;
@@ -698,7 +698,7 @@ void cR020::titleGameSel() {
         getSubScr()->SubScrOn(SUB_SCR_OPTION_T, 0, 0);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
     case 32:
-        if (!bitCk(Sys.m_Flag5e4, 27) && (Fade.m_Status == 0 || Fade.isEnd())) {
+        if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) && (Fade.m_Status == 0 || Fade.isEnd())) {
             Sys.m_Pad[0].m_StickToCross = 1;
             setRno(m_Rno0, m_Rno1, 1, 0);
         }
@@ -892,7 +892,7 @@ void cR020::titleExit() {
         break;
     case 3:
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
-            bitOn(Sys.m_Flag584, 9);
+            bitOn(Sys.m_Flag584, cSys::FLAG584_FROM_TITLE);
             m_Id.setDispFamily(ID_TITLE, false);
             m_Id.setDispFamily(ID_PRESS, false);
             m_Id.setDispFamily(ID_LEVEL, false);

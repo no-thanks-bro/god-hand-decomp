@@ -296,7 +296,7 @@ static void taskAddEm() {
     g_RoomSave.getFree(FREE_ADD_ON) = 1;
     g_RoomSave.getFree(FREE_ADD_POS) = 0;
     while ((u32)g_RoomSave.getFree(FREE_ADD_NUM) < ADD_EM_NUM) {
-        if (bitCk(Sys.m_Flag5e4, 29) || bitCk(&Sys.m_Flag5ec, NO5EC_NO_ADD_EM)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_Flag5ec, NO5EC_NO_ADD_EM)) {
             break;
         }
         bool isFew = getEmNum() < 2;
@@ -352,7 +352,7 @@ static void taskPillar() {
     int no[2] = {g_RoomSave.getFree(FREE_PILLAR_1), g_RoomSave.getFree(FREE_PILLAR_2)};
     while (1) {
         flag = g_RoomSave.getFree(FREE_BROKEN_FLAG);
-        if (bitCk(Sys.m_Flag5e4, 29) || bitCk(&Sys.m_Flag5ec, NO5EC_NO_PILLAR)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_Flag5ec, NO5EC_NO_PILLAR)) {
             break;
         }
         for (int i = 0; i < 2; i++) {

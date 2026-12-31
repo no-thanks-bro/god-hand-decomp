@@ -222,7 +222,7 @@ void Poker::StepBet() {
         m_SubStep++;
         /* fallthrough */
     case 1:
-        if (bitCk(Sys.m_Flag58c, 9)) {
+        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST)) {
             if (Sys.m_Key.m_Push & KEY_POKER_TEST) {
                 if (bitTest(m_Flag, FLAG_TEST)) {
                     bitOff(m_Flag, FLAG_TEST);
@@ -443,7 +443,7 @@ void Poker::StepDealCard() {
         DrawCard(&m_pCard[2]);
         DrawCard(&m_pCard[3]);
         DrawCard(&m_pCard[4]);
-        if (bitCk(Sys.m_Flag58c, 9)) {
+        if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST)) {
             for (int i = 0; i < HAND_NUM; i++) {
                 if (m_TestCard[i] != TEST_CARD_NONE) {
                     m_pCard[i] = &m_Card[m_TestCard[i]];

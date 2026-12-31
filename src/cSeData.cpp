@@ -53,10 +53,10 @@ void cSe::Move() {
         return;
     }
     if (m_Wait > 0) {
-        if (bitCk(Sys.m_Flag5e4, 27)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
             return;
         }
-        if ((m_Flag & FLAG_WAIT_STOP) && bitCk(Sys.m_StopFlag, 27)) {
+        if ((m_Flag & FLAG_WAIT_STOP) && bitCk(Sys.m_StopFlag, cSys::STOP_SCROLL)) {
             return;
         }
         m_Wait--;
@@ -255,7 +255,7 @@ int cSe::Start(s16 blk, s16 no, u32 attr, int wait) {
     if ((u8)tbl.m_Free[0] & ATTR_REQUEST) {
         m_Flag |= FLAG_REQUEST;
     }
-    if (flagTest(Sys.m_Flag5e4[0], 6)) {
+    if (flagTest(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT)) {
         m_Flag |= FLAG_SCENE;
     }
     m_Blk = blk;
@@ -350,7 +350,7 @@ int cSe::Play(SDE_ISS_TBL *pTbl) {
             return 0;
         }
     }
-    if ((m_Attr & ATTR_AREA) && !bitCk(Sys.m_Flag5e4, 27)) {
+    if ((m_Attr & ATTR_AREA) && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         if (Snd.CheckSeArea(m_Pos) == 1) {
             pTbl->m_Flag |= SDE_ISS_TBL::FLAG_EFX;
             if (pTbl->m_LongNo != SDE_ISS_TBL::LONG_NONE) {
@@ -368,7 +368,7 @@ int cSe::Play(SDE_ISS_TBL *pTbl) {
             return 0;
         }
     }
-    if (bitCk(Sys.m_Flag5e4, 27) && m_pObj) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) && m_pObj) {
         pTbl->m_SteVol = (s16)(pTbl->m_SteVol * Snd.m_Vol[2]);
         pTbl->m_SrdVol = (s16)(pTbl->m_SrdVol * Snd.m_Vol[2]);
         limitVol(pTbl);

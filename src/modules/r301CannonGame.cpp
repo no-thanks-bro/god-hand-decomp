@@ -167,11 +167,11 @@ void cR301CannonGame::ExecStart() {
         break;
     case 6:
         if (m_HelpTimer == 0) {
-            bitOn(Sys.m_StopFlag[0], 31);
-            bitOn(Sys.m_StopFlag[0], 30);
-            bitOn(Sys.m_StopFlag[0], 29);
-            bitOn(Sys.m_StopFlag[0], 28);
-            bitOn(Sys.m_StopFlag[0], 27);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
             m_Id.ExplanationDisp(true);
             m_Step++;
         } else {
@@ -180,11 +180,11 @@ void cR301CannonGame::ExecStart() {
         break;
     case 7:
         if (Sys.m_Key.m_Push & (KEY_ACT_0 | KEY_ACT_1 | KEY_ACT_2 | KEY_ACT_3)) {
-            bitOff(Sys.m_StopFlag[0], 31);
-            bitOff(Sys.m_StopFlag[0], 30);
-            bitOff(Sys.m_StopFlag[0], 29);
-            bitOff(Sys.m_StopFlag[0], 28);
-            bitOff(Sys.m_StopFlag[0], 27);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_PL);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_EM);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_OM);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
             Snd.SetBgmState(BGM_STATE_2);
             m_Id.ExplanationDisp(false);
             m_Id.SetCountDownAnim(true);

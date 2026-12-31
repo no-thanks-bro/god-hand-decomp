@@ -100,7 +100,7 @@ void ColiseumEmSelect::Initialize() {
     SetLine(6, &g_ColiseumEntry[m_Top + 6], 1);
     SetStatus(1);
     m_Id.SetCursor(m_Line, 1);
-    if (Sys.m_Flag58c[0] & 0x200) {
+    if (Sys.m_Flag58c[0] & cSys::MASK58C_TEST) {
         CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_COLISEUM_LAST;
     }
     if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM_LAST) {
@@ -358,7 +358,7 @@ void ColiseumEmSelect::EndFade() {
 }
 
 int ColiseumEmSelect::IsOpen(int no, int stage) {
-    if (Sys.m_Flag58c[0] & 0x200) {
+    if (Sys.m_Flag58c[0] & cSys::MASK58C_TEST) {
         return 1;
     }
     if (CoreSave.getClearNum()) {

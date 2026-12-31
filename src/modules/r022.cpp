@@ -146,21 +146,21 @@ void R022Init() {
     pRoom = new cR022;
     pRoom->Init();
     Sce()->SetRoomExitFunc((void *)R022Fin, 0);
-    bitOn(Sys.m_StopFlag, 30);
-    bitOn(Sys.m_StopFlag, 31);
-    bitOn(Sys.m_StopFlag, 29);
-    bitOn(Sys.m_StopFlag, 28);
-    bitOn(Sys.m_StopFlag, 27);
-    bitOn(Sys.m_StopFlag, 18);
-    bitOn(Sys.m_StopFlag2, 26);
-    bitOn(Sys.m_StopFlag2, 25);
-    bitOn(Sys.m_StopFlag2, 30);
-    bitOn(Sys.m_StopFlag2, 31);
-    bitOn(Sys.m_StopFlag2, 21);
-    bitOn(Sys.m_StopFlag2, 29);
-    bitOn(Sys.m_StopFlag2, 28);
-    bitOn(Sys.m_StopFlag2, 27);
-    bitOn(Sys.m_StopFlag, 14);
+    bitOn(Sys.m_StopFlag, cSys::STOP_EM);
+    bitOn(Sys.m_StopFlag, cSys::STOP_PL);
+    bitOn(Sys.m_StopFlag, cSys::STOP_OM);
+    bitOn(Sys.m_StopFlag, cSys::STOP_EFFECT);
+    bitOn(Sys.m_StopFlag, cSys::STOP_SCROLL);
+    bitOn(Sys.m_StopFlag, cSys::STOP_COCKPIT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_PL01);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
+    bitOn(Sys.m_StopFlag, cSys::STOP_LIGHT);
     Set_bg_mode(1, 0, 0, 0);
     Set_bg_mode(1, 0, 0, 0);
     TestNo = 0;
@@ -173,20 +173,20 @@ void R022Move() {
 }
 
 void R022Fin() {
-    bitOff(Sys.m_StopFlag, 30);
-    bitOff(Sys.m_StopFlag, 31);
-    bitOff(Sys.m_StopFlag, 29);
-    bitOff(Sys.m_StopFlag, 28);
-    bitOff(Sys.m_StopFlag, 27);
-    bitOff(Sys.m_StopFlag, 18);
-    bitOff(Sys.m_StopFlag2, 26);
-    bitOff(Sys.m_StopFlag2, 25);
-    bitOff(Sys.m_StopFlag2, 30);
-    bitOff(Sys.m_StopFlag2, 31);
-    bitOff(Sys.m_StopFlag2, 21);
-    bitOff(Sys.m_StopFlag2, 29);
-    bitOff(Sys.m_StopFlag2, 28);
-    bitOff(Sys.m_StopFlag2, 27);
+    bitOff(Sys.m_StopFlag, cSys::STOP_EM);
+    bitOff(Sys.m_StopFlag, cSys::STOP_PL);
+    bitOff(Sys.m_StopFlag, cSys::STOP_OM);
+    bitOff(Sys.m_StopFlag, cSys::STOP_EFFECT);
+    bitOff(Sys.m_StopFlag, cSys::STOP_SCROLL);
+    bitOff(Sys.m_StopFlag, cSys::STOP_COCKPIT);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_FILTER);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_EM);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_PL);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_PL01);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_OM);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     pRoom->Fin();
     CoreSave.stageInit();
     RoomSave().systemInit();
@@ -297,7 +297,7 @@ void cR022::move() {
     case STATE_END:
         m_Timer--;
         if (Fade.isEnd() && m_Timer < 0) {
-            bitOn(Sys.m_Flag584, 15);
+            bitOn(Sys.m_Flag584, cSys::FLAG584_SOFT_RESET);
             bitOff(Sys.m_Flag5e4, BIT_EVENT_END);
         }
         break;
@@ -690,7 +690,7 @@ int cR022::CuntGold(int *pGold, int goal) {
 }
 
 int cR022::move_Save() {
-    if (bitCk(Sys.m_Flag58c, 75) || bitCk(Sys.m_Flag58c, 127) || flagTest(Sys.m_Flag58c, 102) || flagTest(Sys.m_Flag584, 1)) {
+    if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) || bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE) || flagTest(Sys.m_Flag58c, 102) || flagTest(Sys.m_Flag584, cSys::FLAG584_LOAD_DATA)) {
         return 1;
     }
     switch (m_Step) {
@@ -698,12 +698,12 @@ int cR022::move_Save() {
         SaveLoad->openSave(SAVE_POINT_1);
         m_Step++;
     case 1:
-        if (bitCk(Sys.m_Flag5e4, 62)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SAVE_LOAD)) {
             return 0;
         }
         break;
     }
-    bitOff(Sys.m_Flag584, 1);
+    bitOff(Sys.m_Flag584, cSys::FLAG584_LOAD_DATA);
     m_Step = 0;
     return 1;
 }

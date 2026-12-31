@@ -37,7 +37,7 @@ void cCockItem::LoadTicket() {
 }
 
 void cCockItem::move() {
-    if (flagTest(Sys.m_Flag584, 3)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
     if (flagTest(Sys.m_Flag58c[0], 31)) {
@@ -78,7 +78,7 @@ void cCockItem::move() {
 }
 
 void cCockItem::trans() {
-    if (flagTest(Sys.m_Flag584, 3)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
     if (flagTest(Sys.m_Flag58c[0], 31)) {

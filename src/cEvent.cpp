@@ -77,7 +77,7 @@ void cEvent::playStartWait(int no) {
     int fileNo = getFileNo(no);
     sprintf(path, "event/ev%02x.dat", fileNo);
     if (Dvd.FileExist(path)) {
-        while (flagTest(Sys.m_Flag5e4[0], 4)) {
+        while (flagTest(Sys.m_Flag5e4[0], cSys::FLAG5E4_SKIP)) {
             g_Sce->sleep(1);
         }
         g_Sce->startSoftEvent(SOFT_EVENT_PLAY);
@@ -91,7 +91,7 @@ void cEvent::playStartWait(int no) {
 
 void cEvent::playStart(int no) {
     initEnv(no);
-    bitOn(Sys.m_Flag5e4[0], 29);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_EVENT);
     m_Skipped = 0;
     m_Flag |= FLAG_PLAY;
     cPlBase *pPl = Getplayer();
@@ -141,15 +141,15 @@ int cEvent::moveFadeOut() {
         m_Step++;
     case 1:
         if (isEndFadeOut()) {
-            bitOn(Sys.m_StopFlag2, 25);
+            bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
             HideModelMgr::g_Singleton.ResetHiddenModels();
             HideModelMgr::g_Singleton.ClearHiddenModelList();
-            bitOn(Sys.m_StopFlag[0], 21);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_HIDE_MODEL);
             g_Sce->setOmSuspend(true);
-            bitOff(Sys.m_StopFlag[0], 29);
-            bitOff(Sys.m_StopFlag[0], 28);
-            bitOn(Sys.m_Flag5e4[0], 24);
-            bitOff(Sys.m_StopFlag[0], 26);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_OM);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+            bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SUSPEND);
+            bitOff(Sys.m_StopFlag[0], cSys::STOP_VIB);
             Fade.start(0, 8, 0, 0xFF000000, 0xFF000000, 0);
             NowLoading->executeTask();
             setState(STATE_RELEASE);
@@ -336,7 +336,7 @@ void cEvent::movePlayInit() {
     if (flagCk(FLAG_MOVE)) {
         return;
     }
-    bitOn(Sys.m_Flag5e4[0], 0);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_EVENT_MOVE);
     EventEnv.initPlay();
     EventEnv.callExtraPlayInit();
     EventCamera.initPlay();
@@ -407,7 +407,7 @@ void cEvent::movePlayQuit() {
     EventAdditionalLight.quitPlay();
     EventEnv.callExtraPlayQuit();
     m_Flag &= ~FLAG_MOVE;
-    bitOff(Sys.m_Flag5e4[0], 0);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_EVENT_MOVE);
 }
 
 void cEvent::moveQuit() {
@@ -453,9 +453,9 @@ void cEvent::quit() {
         pPl->m_pPaper->m_ModelFlag &= ~2;
     }
     g_Sce->moveObjPos(pPl, m_PlPos.x, m_PlPos.y, m_PlPos.z, m_PlAngY);
-    bitOff(Sys.m_Flag5e4[0], 29);
-    bitOn(Sys.m_StopFlag[0], 30);
-    bitOff(Sys.m_StopFlag[0], 21);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_EVENT);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_HIDE_MODEL);
     if (flagCk(FLAG_REL_LINKED)) {
         EventEnv.setQuitFadeIn();
         unlinkRel();
@@ -469,12 +469,12 @@ void cEvent::quit() {
         !EventConfig.flagCk(cEventConfig::KEEP_ROOM)) {
         g_EmSet.setEmAll();
         Set_bg_mode(1, World_light_work.m_BgR, World_light_work.m_BgG, World_light_work.m_BgB);
-        bitOff(Sys.m_StopFlag2, 25);
+        bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
         Fade.start(0, 8, 0, 0xFF000000, 0, 15);
         Game.m_NoSubScrTime = 15;
     }
     if (EventConfig.flagCk(cEventConfig::KEEP_ROOM)) {
-        bitOff(Sys.m_StopFlag2, 25);
+        bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
     }
     if (!EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE)) {
         NowLoading->exitTask();
@@ -655,7 +655,7 @@ void cEvent::clearCutSync() {
 }
 
 int cEvent::isPlaying() const {
-    if (!(Sys.m_Flag5e4[0] & 0x20000000)) {
+    if (!(Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         return 0;
     }
     return m_State == STATE_PLAY;

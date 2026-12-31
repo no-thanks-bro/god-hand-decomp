@@ -254,7 +254,7 @@ void ColiseumBattle::MoveBattle() {
         break;
     case 4: {
         m_DeadNum = m_EmTotal - GetEmNum();
-        if (flagTest(Sys.m_Flag5e4, 6)) {
+        if (flagTest(Sys.m_Flag5e4, cSys::FLAG5E4_SOFT_EVENT)) {
             m_Id.SetEmNum(m_Entry.m_EmNum - m_DeadNum, 0);
         } else {
             m_Id.SetEmNum(m_Entry.m_EmNum - m_DeadNum, 1);
@@ -458,7 +458,7 @@ void ColiseumBattle::MoveTimeOver() {
         break;
     case 1:
         if (isWaitEnd()) {
-            bitOn(Sys.m_Flag584, 3);
+            bitOn(Sys.m_Flag584, cSys::FLAG584_GAME_OVER);
             m_Step++;
         }
         break;
@@ -607,7 +607,7 @@ void ColiseumBattle::PlCtrlOff(bool off) {
         KeyStop();
         m_Flag |= FLAG_CTRL_OFF;
     } else {
-        bitOff(Sys.m_StopFlag[0], 25);
+        bitOff(Sys.m_StopFlag[0], cSys::STOP_KEY);
         bitOff(m_Flag, NO_CTRL_OFF);
     }
 }

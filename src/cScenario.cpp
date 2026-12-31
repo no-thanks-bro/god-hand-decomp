@@ -104,7 +104,7 @@ void cScenario::init() {
 
 void cScenario::setRoom() {
     m_Task.killAll();
-    bitOff(Sys.m_Flag5e4[0], 30);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
     for (u32 i = 0; i < TASK_NUM; i++) {
         m_Task.offStopMask(i, STOP_SOFT_EVENT);
     }
@@ -123,7 +123,7 @@ void cScenario::roomLoad() {
     if (m_pRoom->pLoadFunc) {
         m_pRoom->pLoadFunc();
     }
-    if (flagTest(Sys.m_Flag584, 6) || bitCk(&Sys.m_Flag584, 9)) {
+    if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED) || bitCk(&Sys.m_Flag584, cSys::FLAG584_FROM_TITLE)) {
         m_IsExtraGame = 0;
     }
 }
@@ -158,18 +158,18 @@ inline void checkPlayerDead(cScenario *sce) {
             if (Getplayer()->m_Hp <= 0) {
                 bitOn(sce->m_Task.m_StopFlag, STOP_PLAYER_DEAD);
                 Sce()->endMess();
-                bitOn(Sys.m_StopFlag2, 20);
+                bitOn(Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
             }
         } else if (Getplayer()->m_Hp > 0) {
             bitOff(sce->m_Task.m_StopFlag, STOP_PLAYER_DEAD);
-            bitOff(Sys.m_StopFlag2, 20);
+            bitOff(Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
         }
     }
 }
 
 void cScenario::moveBegin() {
     checkPlayerDead(this);
-    if (bitCk(Sys.m_Flag58c, 31) || bitCk(Sys.m_Flag5e4, 27) || flagTest(Sys.m_Flag584, 3) || bitCk(Sys.m_StopFlag, 16) ||
+    if (bitCk(Sys.m_Flag58c, 31) || bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) || flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) || bitCk(Sys.m_StopFlag, cSys::STOP_SCENARIO) ||
         bitCk(Sys.m_Flag58c, 32)) {
         return;
     }
@@ -185,7 +185,7 @@ void cScenario::moveBegin() {
 
 void cScenario::move() {
     checkPlayerDead(this);
-    if (bitCk(Sys.m_Flag58c, 31) || bitCk(Sys.m_Flag5e4, 27) || flagTest(Sys.m_Flag584, 3) || bitCk(Sys.m_StopFlag, 16) ||
+    if (bitCk(Sys.m_Flag58c, 31) || bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) || flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER) || bitCk(Sys.m_StopFlag, cSys::STOP_SCENARIO) ||
         bitCk(Sys.m_Flag58c, 32)) {
         return;
     }
@@ -253,46 +253,46 @@ void cScenario::startSoftEvent(eSoftEventType type) {
         HideModelMgr::g_Singleton.ResetHiddenModels();
         HideModelMgr::g_Singleton.ClearHiddenModelList();
     } else {
-        bitOn(Sys.m_Flag5e4[0], 30);
-        bitOn(Sys.m_Flag5e4[0], 6);
+        bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
+        bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT);
         KeyStop();
-        bitOn(Sys.m_StopFlag[0], 22);
-        bitOn(Sys.m_StopFlag[0], 20);
-        bitOn(Sys.m_StopFlag2, 20);
-        bitOn(Sys.m_StopFlag2, 25);
+        bitOn(Sys.m_StopFlag[0], cSys::STOP_ACT_BTN);
+        bitOn(Sys.m_StopFlag[0], cSys::STOP_SCE_AT);
+        bitOn(Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
+        bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
         ((pl00 *)Getplayer())->clearActionButton();
         switch (m_SoftEventType) {
         case SOFT_EVENT_0:
         case SOFT_EVENT_1:
         case SOFT_EVENT_3:
-            bitOn(Sys.m_StopFlag[0], 18);
-            bitOn(Sys.m_Flag5e4[0], 16);
-            bitOn(Sys.m_Flag5e4[0], 26);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_COCKPIT);
+            bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_STOP);
+            bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_MOVE);
             HideModelMgr::g_Singleton.ResetHiddenModels();
             HideModelMgr::g_Singleton.ClearHiddenModelList();
             g_EmManage.setSuspend(true);
             setOmSuspend(true);
             SuspendEffObj(true);
             Getplayer()->setSuspend(true);
-            bitOn(Sys.m_Flag5e4[0], 24);
+            bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SUSPEND);
             break;
         case SOFT_EVENT_2:
-            bitOn(Sys.m_StopFlag[0], 18);
-            bitOn(Sys.m_StopFlag[0], 31);
-            bitOn(Sys.m_StopFlag[0], 30);
-            bitOn(Sys.m_StopFlag[0], 29);
-            bitOn(Sys.m_StopFlag[0], 28);
-            bitOn(Sys.m_StopFlag[0], 27);
-            bitOn(Sys.m_StopFlag[0], 26);
-            bitOn(Sys.m_StopFlag[0], 23);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_COCKPIT);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_VIB);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_CAMERA);
             break;
         case SOFT_EVENT_PLAY:
-            bitOn(Sys.m_Flag5e4[0], 19);
-            bitOn(Sys.m_StopFlag[0], 30);
-            bitOn(Sys.m_StopFlag[0], 31);
-            bitOn(Sys.m_StopFlag[0], 29);
-            bitOn(Sys.m_StopFlag[0], 28);
-            bitOn(Sys.m_StopFlag[0], 26);
+            bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT_PLAY);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_OM);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+            bitOn(Sys.m_StopFlag[0], cSys::STOP_VIB);
             break;
         case SOFT_EVENT_5:
             break;
@@ -306,37 +306,37 @@ void cScenario::endSoftEvent() {
     if (m_SoftEventNum <= 0 || --m_SoftEventNum > 0) {
         return;
     }
-    bitOff(Sys.m_Flag5e4[0], 30);
-    bitOff(Sys.m_Flag5e4[0], 6);
-    bitOff(Sys.m_StopFlag[0], 25);
-    bitOff(Sys.m_StopFlag[0], 22);
-    bitOff(Sys.m_StopFlag[0], 20);
-    bitOff(Sys.m_StopFlag[0], 18);
-    bitOff(Sys.m_Flag5e4[0], 16);
-    bitOff(Sys.m_Flag5e4[0], 26);
-    bitOff(Sys.m_Flag5e4[0], 24);
-    bitOff(Sys.m_StopFlag2, 20);
-    bitOff(Sys.m_StopFlag[0], 31);
-    bitOff(Sys.m_StopFlag[0], 30);
-    bitOff(Sys.m_StopFlag[0], 29);
-    bitOff(Sys.m_StopFlag[0], 28);
-    bitOff(Sys.m_StopFlag[0], 27);
-    bitOff(Sys.m_StopFlag[0], 26);
-    bitOff(Sys.m_StopFlag[0], 23);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_UNPLAYABLE);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_KEY);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_ACT_BTN);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_SCE_AT);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_COCKPIT);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_STOP);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_MOVE);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_SUSPEND);
+    bitOff(Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_PL);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_EM);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_OM);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_SCROLL);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_VIB);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_CAMERA);
     switch (m_SoftEventType) {
     case SOFT_EVENT_0:
     case SOFT_EVENT_1:
     case SOFT_EVENT_3:
-        bitOff(Sys.m_StopFlag2, 25);
+        bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
         SuspendEffObj(false);
         resetCam();
         break;
     case SOFT_EVENT_2:
-        bitOff(Sys.m_StopFlag2, 25);
+        bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
         SuspendEffObj(false);
         break;
     case SOFT_EVENT_PLAY:
-        bitOff(Sys.m_Flag5e4[0], 19);
+        bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_SOFT_EVENT_PLAY);
         ((pl00 *)Getplayer())->reset();
         resetCam();
         break;
@@ -352,7 +352,7 @@ void cScenario::endSoftEvent() {
 }
 
 int cScenario::isEventStartOk() {
-    if (bitCk(Sys.m_Flag5e4, 30)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_UNPLAYABLE)) {
         return 0;
     }
     return ((pl00 *)Getplayer())->isEventStartOk() != 0;
@@ -372,7 +372,7 @@ int cScenario::setCam(u32 *data) {
     if (!data) {
         return 0;
     }
-    bitOn(Sys.m_StopFlag[0], 21);
+    bitOn(Sys.m_StopFlag[0], cSys::STOP_HIDE_MODEL);
     CamManager.setMotCamera(0);
     cMotCamera *cam = &CamManager.m_MotCamera;
     cam->setMotion((u32)data, 0, 0, 0.0f, 0, false);
@@ -383,7 +383,7 @@ int cScenario::setCam(u32 *data) {
 }
 
 void cScenario::resetCam() {
-    bitOff(Sys.m_StopFlag[0], 21);
+    bitOff(Sys.m_StopFlag[0], cSys::STOP_HIDE_MODEL);
     cPlCamera *cam = &CamManager.m_PlCamera;
     if (cam) {
         cam->setCamUpdate(0);
@@ -524,7 +524,7 @@ void cScenario::beginExtraGame(u16 room, const cVec &pos, f32 angY) {
     m_BackAngY = Getplayer()->getRot()->y;
     execRoomExitFunc();
     SaveManager()->setCheckPoint(false, 0, 0);
-    bitOn(Sys.m_Flag584, 27);
+    bitOn(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
     cVec jumpPos(pos);
     switch (Sys.m_RoomNo) {
     case 0x105:
@@ -589,8 +589,8 @@ void cScenario::endExtraGame() {
         } else {
             Sce()->beginRoomJump(room, pos, angY, 0, 0, 1);
         }
-        bitOn(Sys.m_Flag584, 24);
-        bitOff(Sys.m_Flag584, 27);
+        bitOn(Sys.m_Flag584, cSys::FLAG584_EXTRA_GAME_END);
+        bitOff(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
     }
 }
 
@@ -602,12 +602,12 @@ void cScenario::beginCasinoBattle() {
     Sce()->m_BackPos = pos;
     Sce()->m_BackAngY = rot.y;
     SaveManager()->setCheckPoint(false, 0, 0);
-    bitOn(Sys.m_Flag584, 27);
+    bitOn(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
 }
 
 void cScenario::endCasinoBattle() {
     SaveManager()->endCasinoBattle();
-    bitOff(Sys.m_Flag584, 27);
+    bitOff(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
     bitOff(CoreSave.m_pSave->m_Flag, 26);
 }
 
@@ -618,7 +618,7 @@ void cScenario::beginKurohukuBattle() {
     Sce()->m_BackPos = pos;
     Sce()->m_BackAngY = -1.5707964f;
     SaveManager()->setCheckPoint(false, 0, 0);
-    bitOn(Sys.m_Flag584, 27);
+    bitOn(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
     Sce()->beginRoomJump(0x4F, cVec(0.0f, 0.0f, 0.0f), 0.0f, 0, 0x80000000, 1);
 }
 
@@ -632,7 +632,7 @@ void cScenario::endKurohukuBattle() {
     } else {
         Sce()->beginRoomJump(room, pos, angY, 0, 0, 1);
     }
-    bitOff(Sys.m_Flag584, 27);
+    bitOff(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
     bitOff(g_CasinoWork.m_Flag, 3);
     bitOff(g_CasinoWork.m_Flag, 4);
 }
@@ -696,10 +696,10 @@ void cScenario::execDoorExitFunc() {
 }
 
 int cScenario::checkSkip() {
-    if (bitCk(Sys.m_Flag5e4, 29)) {
+    if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT)) {
         return 0;
     }
-    if (flagTest(Sys.m_Flag5e4[0], 4)) {
+    if (flagTest(Sys.m_Flag5e4[0], cSys::FLAG5E4_SKIP)) {
         return 1;
     }
     if (!m_SkipOk) {
@@ -708,7 +708,7 @@ int cScenario::checkSkip() {
     if (!(Sys.m_Key.m_Push & 0x800000)) {
         return 0;
     }
-    bitOn(Sys.m_Flag5e4[0], 4);
+    bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SKIP);
     Fade.start(0, 8, 0, 0, 0xFF000000, 15);
     taskExec(skipTask, 0);
     Sce()->m_Task.m_pWork[Sce()->m_SkipTaskNo].kill();
@@ -732,7 +732,7 @@ static void skipTask() {
     if (Sce()->m_SkipFadeIn) {
         Fade.start(0, 8, 0, 0xFF000000, 0, 15);
     }
-    bitOff(Sys.m_Flag5e4[0], 4);
+    bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_SKIP);
     Sce()->exit();
 }
 
