@@ -23,6 +23,9 @@ So ask for each wrong register: does the value live in one block or in the whole
 - `lw v0,X; lw v0,n(v0); sw a,m(v0)` several times, ours has `$v1` in the middle -> one pointer variable set anew each time.
 - `lui a0; sw zero,sym+0x1C(a0)` where ours uses `v0` -> the pointer variable of the other blocks is used here too.
 
+- Neighbouring short values (`lb; addiu; sw`, three times) have `v1, v0, v1` in place of `v0, v1, v0` -> the first one lived one instruction longer: a constant local at the top of the function
+  that is used only far below (divisor, limit of a loop), finds no register and is made again there (`REG_EQUIV`, not in "Register dispositions"). Two such locals of the same value count twice (`esp03::setup`).
+
 ## One variable or several
 
 - Try one variable at the top against one in each block, for `i`, `num`, `no`, `p`, `ang`, `len`. Put combinations into one `--variants` file: one change alone can look worse.

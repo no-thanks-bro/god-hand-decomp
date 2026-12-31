@@ -2,15 +2,16 @@
 #include "esp03.h"
 #include "cCamera.h"
 #include "cHeap.h"
+#include "capVu0.h"
 #include "cModel.h"
 #include "cObj.h"
 #include "display.h"
 #include "fpu.h"
 #include "libvu0.h"
+#include "memory.h"
 #include "mtx.h"
 #include "string.h"
 #include "texture.h"
-#include "include_asm.h"
 
 esp03::esp03() {
     m_pPoint = 0;
@@ -43,7 +44,124 @@ esp03::~esp03() {
     }
 }
 
-INCLUDE_ASM(setup__5esp03P12tagEFF_PARAM);
+int esp03::setup(tagEFF_PARAM *pParam) {
+    int layerNum = BALL_DIV_NUM; /* from below to the top */
+    int sideNum = BALL_DIV_NUM;  /* around */
+    m_RadiusX = m_pEst->m_ParamF[0];
+    m_RadiusY = m_pEst->m_ParamF[1];
+    m_RingPointNum = m_pEst->m_ParamB[0] + 1;
+    field_0x328 = m_pEst->m_ParamB[1] != 0;
+    m_ArmNo = m_pEst->m_ParamB[2];
+    m_TubeNum = TUBE_NUM;
+    m_BallNum = BALL_NUM;
+    m_RingPointNum = TUBE_POINT_NUM;
+    m_TriangleNum = SIDE_NUM * 2;
+    m_SideNum = SIDE_NUM;
+    u32 quadNum = layerNum * sideNum;
+    m_BallPointNum = quadNum * 4;
+    m_BallQuadNum = quadNum;
+    m_BallTriangleNum = quadNum * 2;
+    m_BallVertexNum = m_BallQuadNum * m_BallNum * 6;
+    m_TubeVertexNum = m_SideNum * m_TubeNum * 6;
+    u32 size = (m_TubeVertexNum + m_BallVertexNum) * sizeof(ESP_STRIP_PACKET::VERTEX) + 0xF0;
+    m_pArmPacket[0] = (ESP_STRIP_PACKET *)_MemoryAlloc(size, 16, EspHeap);
+    if (!m_pArmPacket[0]) {
+        return 0;
+    }
+    m_pArmPacket[1] = (ESP_STRIP_PACKET *)_MemoryAlloc(size, 16, EspHeap);
+    if (!m_pArmPacket[1]) {
+        return 0;
+    }
+    m_pPoint = (cVec *)_MemoryAlloc(m_RingPointNum * m_TubeNum * sizeof(cVec), 16, EspHeap);
+    if (!m_pPoint) {
+        return 0;
+    }
+    m_pShape = (cVec *)_MemoryAlloc((m_RingPointNum * 2 + m_BallNum) * sizeof(cVec), 16, EspHeap);
+    if (!m_pShape) {
+        return 0;
+    }
+    m_RadiusX = m_RadiusY = 0.1f;
+    m_pShape[0].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[1].set(-m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[2].set(0.0f, m_RadiusY, 0.0f, 1.0f);
+    m_pShape[3].set(m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[4].set(m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[5].set(m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[6].set(0.0f, -m_RadiusY, 0.0f, 1.0f);
+    m_pShape[7].set(-m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[8].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[9].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[10].set(-m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[11].set(0.0f, m_RadiusY, 0.0f, 1.0f);
+    m_pShape[12].set(m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[13].set(m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[14].set(m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[15].set(0.0f, -m_RadiusY, 0.0f, 1.0f);
+    m_pShape[16].set(-m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[17].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[18].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[19].set(-m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[20].set(0.0f, m_RadiusY, 0.0f, 1.0f);
+    m_pShape[21].set(m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[22].set(m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[23].set(m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[24].set(0.0f, -m_RadiusY, 0.0f, 1.0f);
+    m_pShape[25].set(-m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[26].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_RadiusX = m_RadiusY = 0.075f;
+    m_pShape[27].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[28].set(-m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[29].set(0.0f, m_RadiusY, 0.0f, 1.0f);
+    m_pShape[30].set(m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[31].set(m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[32].set(m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[33].set(0.0f, -m_RadiusY, 0.0f, 1.0f);
+    m_pShape[34].set(-m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
+    m_pShape[35].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    m_pShape[JOINT_NO].set(0.0f, 0.0f, 0.0f, 1.0f);
+    m_pShape[JOINT_NO + 1].set(0.0f, 0.0f, 0.0f, 1.0f);
+    m_pShape[JOINT_NO + 2].set(0.0f, 0.0f, 0.0f, 1.0f);
+    m_pBallShape = (cVec *)_MemoryAlloc(m_BallPointNum * (BALL_NUM * sizeof(cVec)), 16, EspHeap);
+    if (!m_pBallShape) {
+        return 0;
+    }
+    m_pPoint2 = (cVec *)_MemoryAlloc(m_BallVertexNum * sizeof(cVec), 16, EspHeap);
+    if (!m_pPoint2) {
+        return 0;
+    }
+    f32 radius[BALL_NUM] = {0.115f, 0.1f, 0.075f};
+    int no = 0;
+    for (u32 i = 0; i < BALL_NUM; i++) {
+        for (int j = -layerNum / 2 + 1; j < layerNum / 2 + 1; j++) {
+            f32 y0;
+            f32 ang0 = (j - 1) * PI / layerNum;
+            y0 = capVu0Sin(Adjust_theta(ang0)) * radius[i];
+            f32 ang1 = j * PI / layerNum;
+            f32 y1 = capVu0Sin(Adjust_theta(ang1)) * radius[i];
+            f32 radius0 = capVu0Cos(Adjust_theta(ang0)) * radius[i];
+            f32 radius1 = capVu0Cos(Adjust_theta(ang1)) * radius[i];
+            for (int k = 0; k < sideNum; k++) {
+                f32 angle0 = (k + 0.0f + (j & 1) * 0.5f) / sideNum * (PI * 2.0f) - PI;
+                f32 sin0 = capVu0Sin(Adjust_theta(angle0));
+                f32 cos0 = capVu0Cos(Adjust_theta(angle0));
+                f32 angle1 = (k + 0.5f + (j & 1) * 0.5f) / sideNum * (PI * 2.0f) - PI;
+                f32 sin1 = capVu0Sin(Adjust_theta(angle1));
+                f32 cos1 = capVu0Cos(Adjust_theta(angle1));
+                f32 angle2 = (k + 1.0f + (j & 1) * 0.5f) / sideNum * (PI * 2.0f) - PI;
+                f32 sin2 = capVu0Sin(Adjust_theta(angle2));
+                f32 cos2 = capVu0Cos(Adjust_theta(angle2));
+                f32 angle3 = (k + 1.5f + (j & 1) * 0.5f) / sideNum * (PI * 2.0f) - PI;
+                f32 sin3 = capVu0Sin(Adjust_theta(angle3));
+                f32 cos3 = capVu0Cos(Adjust_theta(angle3));
+                m_pBallShape[no++] = cVec(sin0 * radius1, y1, cos0 * radius1);
+                m_pBallShape[no++] = cVec(sin1 * radius0, y0, cos1 * radius0);
+                m_pBallShape[no++] = cVec(sin2 * radius1, y1, cos2 * radius1);
+                m_pBallShape[no++] = cVec(sin3 * radius0, y0, cos3 * radius0);
+            }
+        }
+    }
+    return 1;
+}
 
 void esp03::update() {
     espBase::update();

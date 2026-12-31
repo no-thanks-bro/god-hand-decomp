@@ -114,3 +114,4 @@
   `VecScale(pull.v, way.v, q)` / `MtxApply(place.v, mtx.m, radius.v)` of `mtx.h` (arrays by reference) in place of `sceVu0...`: the address on the stack is made anew for the call and not kept in a saved register over the loop;
   `checkFlag(FLAG_FLIP_S)` for the first of two tests and plain `m_Flag & FLAG_FLIP_T` for the second one: the constant keeps its own register;
   a table of places as plain `int *`: `pTable[no] ? pTable[no] + (int)pTable : 0`; `if ((!p && !a) || (p && p->a == a)) { body }` in place of two `continue`.
+- **`esp03` is whole** (31 December 2026): two variables at the top of `setup`, `layerNum` and `sideNum`, both `BALL_DIV_NUM`, one for the loop over the layers and one for the loop around. How it was found: next entry of `process/idioms/regs.md`.
