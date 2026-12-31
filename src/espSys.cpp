@@ -18,8 +18,8 @@ cEspModel EspModel;
 cEspVecPool EspVecPool;
 
 void EFF_DATA::set(u32 *pFile) {
-    m_pTex = (EFF_TABLE *)SearchData(pFile, "TBL", 0);
-    m_pEst = (EFF_TABLE *)SearchData(pFile, "TBL", 1);
+    m_pTex = (int *)SearchData(pFile, "TBL", 0);
+    m_pEst = (int *)SearchData(pFile, "TBL", 1);
 }
 
 void getEffTypeString(char *pText, eEffDataType type) {
@@ -136,7 +136,21 @@ EFF_DATA_SLOT *espSys::getSlot(eEffDataType type) {
     return 0;
 }
 
-INCLUDE_ASM(addSlot__6espSys12eEffDataTypePUi);
+int espSys::addSlot(eEffDataType type, u32 *pFile) {
+    EFF_DATA_SLOT *pSlot = getSlot(type);
+    if (pSlot) {
+        pSlot->m_RefCnt++;
+    } else {
+        for (u32 i = 0; i < SLOT_NUM; i++) {
+            if (m_Slot[i].m_Type == eEffDataType_Invalid) {
+                m_Slot[i].add(type, pFile);
+                return 1;
+            }
+        }
+        return 0;
+    }
+    return 1;
+}
 
 int espSys::releaseSlot(eEffDataType type, int isAll) {
     int ret;
@@ -287,9 +301,35 @@ EST_FILE *espSys::getSst(int no) {
     return 0;
 }
 
-INCLUDE_ASM(getEst__6espSysii);
+EST_FILE *espSys::getEst(int type, int no) {
+    if (type == eEffDataType_Sst) {
+        return getSst(no);
+    }
+    EFF_DATA_SLOT *pSlot = getSlot((eEffDataType)type);
+    if (pSlot == 0) {
+        return 0;
+    }
+    int *pTable = pSlot->m_Data.m_pEst;
+    if (pTable == 0 || no - 1 >= pTable[0]) {
+        return 0;
+    }
+    return pTable[no] ? (EST_FILE *)(pTable[no] + (int)pTable) : 0;
+}
 
-INCLUDE_ASM(getEffT32Addr__6espSys12eEffDataTypei);
+int espSys::getEffT32Addr(eEffDataType type, int no) {
+    if (type == eEffDataType_IdCommon) {
+        return (int)IDManager->getTexAddr(ID_DATA_COMMON, no);
+    }
+    EFF_DATA_SLOT *pSlot = getSlot(type);
+    if (pSlot == 0) {
+        return 0;
+    }
+    int *pTable = pSlot->m_Data.m_pTex;
+    if (pTable == 0 || no >= pTable[0]) {
+        return 0;
+    }
+    return pTable[no + 1] ? pTable[no + 1] + (int)pTable : 0;
+}
 
 void KillScenarioEffect() {
     KillEspOfFlag(0x20);
@@ -422,7 +462,28 @@ int SetEffect(eEffDataType type, eEffId id, cObj *pObj, tagEFF_PARAM *pParam, in
     return createEmitters(pHead->m_Num, (EST_DATA *)pFile, pObj, pOwner, pParam, type, ownerId, id);
 }
 
-INCLUDE_ASM(createEmitters__FUiP8EST_DATAP4cObjT2P12tagEFF_PARAMiiUs);
+int createEmitters(u32 num, EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PARAM *pParam, int type, int ownerId, u16 effId) {
+    for (; num--; pEst++) {
+        if ((!pParam && !pEst->m_Group) || (pParam && pParam->m_Group == pEst->m_Group)) {
+            cObj *pTarget = pObj;
+            if (pParam && (pParam->m_Flag & tagEFF_PARAM::FLAG_EVENT_OBJ)) {
+                pTarget = getEventObjPtr(pEst->m_EventObjId);
+            }
+            if (pTarget == 0 && pEst->m_PartsNo != -1 && pEst->m_PartsNo != -4) {
+                return 0;
+            }
+            espEmitter *pEmitter = PullEmitter(pEst->m_EmitterId);
+            if (pEmitter == 0) {
+                return 0;
+            }
+            if (!pEmitter->init(pEst, pTarget, pOwner, pParam, type, ownerId, effId) || !pEmitter->setup()) {
+                PushEmitter(pEmitter);
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 int SetEffectPos(eEffDataType type, eEffId id, cObj *pObj, const cVec &pos, f32 scale, int ownerId) {
     tagEFF_PARAM param;
@@ -431,7 +492,15 @@ int SetEffectPos(eEffDataType type, eEffId id, cObj *pObj, const cVec &pos, f32 
     return SetEffect(type, id, pObj, &param, ownerId, (cObj *)-1);
 }
 
-INCLUDE_ASM(SetEffectParts__F12eEffDataType6eEffIdP4cObjiffffi);
+int SetEffectParts(eEffDataType type, eEffId id, cObj *pObj, int partsNo, f32 x, f32 y, f32 z, f32 scale, int ownerId) {
+    tagEFF_PARAM param;
+    param.m_PartsNo = partsNo;
+    param.m_Trans.x = x;
+    param.m_Trans.y = y;
+    param.m_Trans.z = z;
+    param.field_0x40 = scale;
+    return SetEffect(type, id, pObj, &param, ownerId, (cObj *)-1);
+}
 
 int EMD_MOTION::get(int no, MOTION_DATA **ppMotion) {
     *ppMotion = 0;
@@ -618,8 +687,37 @@ void cEspVecPool::deleteBlock(ESP_VEC_BLOCK *pBlock) {
     }
 }
 
-INCLUDE_ASM(addFree__11cEspVecPoolP13ESP_VEC_BLOCK);
+void cEspVecPool::addFree(ESP_VEC_BLOCK *pBlock) {
+    ESP_VEC_BLOCK *p = &m_FreeHead;
+    if (p) {
+        do {
+            if (pBlock->m_pVec < p->m_pVec) {
+                ESP_VEC_BLOCK *pPrev = p->m_pPrev;
+                pBlock->m_pNext = p;
+                pBlock->m_pPrev = pPrev;
+                pPrev->m_pNext = pBlock;
+                p->m_pPrev = pBlock;
+                break;
+            }
+            if (p->m_pNext == 0) {
+                p->m_pNext = pBlock;
+                pBlock->m_pPrev = p;
+                pBlock->m_pNext = 0;
+                break;
+            }
+            p = p->m_pNext;
+        } while (1);
+    }
+    joinFree();
+}
 
 INCLUDE_ASM(joinFree__11cEspVecPool);
 
-INCLUDE_ASM(isValid__11ESP_CONTROL);
+int ESP_CONTROL::isValid() {
+    if (m_Magic == 0xCDCDCDCD) {
+        return 1;
+    } else if (m_Magic != 0xCDCDCDCD) {
+        return 0;
+    }
+    return 0;
+}

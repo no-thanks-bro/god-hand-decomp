@@ -105,3 +105,7 @@
 - **31 December 2026, stopped by the user.** `espBase::detach` matches (`MtxInvertRigid`, an inline of `mtx.h`: with it the address of the matrix is made again behind the call). `calcCorner` and `TransEsp` match too;
   `stepColor` 96.5% there with it.
   `espBase::init`: also excluded `const` for min and max, a pointer to the two, `switch` on `m_TransType`, one pair of variables for all arms. Not begun with the option: `esp31`, `esp36`, `esp21`, `espSys`, `esp07::Trans`, `esp06::blur`.
+- **31 December 2026, later:** whole now: `espStrip`, `esp21`, `esp36`; `esp31` but `setup` (matches with `itof`, `process/leads/asm_itof_esp31.md`), `espSys` but `joinFree`. What gave them:
+  `VecScale(pull.v, way.v, q)` / `MtxApply(place.v, mtx.m, radius.v)` of `mtx.h` (arrays by reference) in place of `sceVu0...`: the address on the stack is made anew for the call and not kept in a saved register over the loop;
+  `checkFlag(FLAG_FLIP_S)` for the first of two tests and plain `m_Flag & FLAG_FLIP_T` for the second one: the constant keeps its own register;
+  a table of places as plain `int *`: `pTable[no] ? pTable[no] + (int)pTable : 0`; `if ((!p && !a) || (p && p->a == a)) { body }` in place of two `continue`.

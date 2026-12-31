@@ -1,9 +1,5 @@
-/* 91.87%, 283 of 283 instructions. Only the stretch from m_SwingSize to m_SwingSpeed is open; the loop over the points behind it is complete
-   but for one nop of alignment, which follows from it.
-   The game loads m_pEst again for m_ParamB[4], and loads 0.03f, 0.01f and 1 / 128 late: the block ends behind each of the two conversions s8 -> f32
-   (0x2f58e8, 0x2f5914). Here it is one block, the constants are moved to its start.
-   Excluded: *= on the member, a local, the constant first, `? :`, m_SwingEnd before or behind m_SwingSize.
-   Next idea: an inline function with a branch that disappears (a parameter of EST_DATA with its unit); esp03, esp36, esp37 may show the same. */
+/* MATCH (283 instructions) with itof() of process/leads/asm_conv/fpu.h, volatile and with "memory"; without the helper 91.87% at best. Waits for the decision about it: process/leads/asm_itof_esp31.md.
+   Includes: memory.h, mtx.h, rnd.h, fpu.h */
 int esp31::setup(tagEFF_PARAM *pParam) {
     m_PointNum = m_pEst->m_ParamB[1];
     if (m_PointNum > POINT_NUM_MAX || m_PointNum == 0) {
@@ -27,8 +23,8 @@ int esp31::setup(tagEFF_PARAM *pParam) {
     m_Force.y = m_pEst->m_ParamF[4];
     m_Force.z = m_pEst->m_ParamF[5];
     m_SwingEnd = m_pEst->m_ParamB[2] + 2;
-    m_SwingSize = m_pEst->m_ParamB[3] * 0.03f;
-    m_SwingSpeed = m_pEst->m_ParamB[4] * 0.01f;
+    m_SwingSize = itof(m_pEst->m_ParamB[3]) * 0.03f;
+    m_SwingSpeed = itof(m_pEst->m_ParamB[4]) * 0.01f;
     m_AngY = (m_pEst->m_ParamB[5] + m_pEst->m_ParamB[7] * fRand1_1(&m_RandSeed)) * PI / 128.0f;
     m_AngZ = (m_pEst->m_ParamB[6] + m_pEst->m_ParamB[8] * fRand1_1(&m_RandSeed)) * PI / 128.0f;
     m_AngY = Adjust_theta(m_AngY);

@@ -187,24 +187,14 @@ struct EST_FILE
     /* 0x10: m_Num of EST_DATA */
 };
 
-/* Files behind each other, the places count from here, 0: there is none. GUESS: all names */
-struct EFF_TABLE
-{
-    void *get(int no) { return m_Offset[no] ? (void *)(m_Offset[no] + (u32)this) : 0; } /* no: from 1 on */
-
-    union {
-        int m_Num;
-        int m_Offset[1];
-    };
-};
-
-/* What a file with effects has: their data and their textures. GUESS: all names */
+/* What a file with effects has: their data and their textures. Each is a table: the number of files, then their places, which count
+   from the start of the table, 0: there is none. GUESS: all names */
 struct EFF_DATA
 {
     void set(u32 *pFile);
 
-    EFF_TABLE *m_pEst; /* 0x0 */
-    EFF_TABLE *m_pTex; /* 0x4 */
+    int *m_pEst; /* 0x0 */
+    int *m_pTex; /* 0x4 */
 };
 
 /* A file with effects that is there now. GUESS: all names */
