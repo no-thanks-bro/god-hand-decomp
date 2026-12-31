@@ -83,12 +83,12 @@
   (6 at 0x44e2ec) = a local set in front of the loops that is only used as `(f32)div` inside them; `f32 y0;` declared in front of the first division puts it before the divisor on the stack.
 - For `Trans` of `espStrip`, found in `esp03::Trans` (66 to 94% with them): a variable that lies on the stack and is only written in one loop is one variable for both loops; an index that the game multiplies in each pass
   (`madd`) is a local set at the top of the body (`u32 p = j * 6 + first;`); `do { } while (0)` around the two TEX0 lines ends a part of the schedule there. Each `getParts()` with its `getWorldTranslation()` written out in both arms.
-- **`espStrip::Trans` and `TransSmooth` match with `-mvu0-use-vf0-vf15`** (parked, ready for the option). What gave the last part: the test whether a corner is off the picture is two tests,
+- **`espStrip::Trans` and `TransSmooth` match.** What gave the last part: the test whether a corner is off the picture is two tests,
   `if (x < .. || x > ..) { outFlag |= 1; } else if (y < .. || y > ..) { outFlag |= 1; }` (more uses of outFlag, gone at the end; `esp03::Trans` 94.1 to 99.7% with it), and the alpha of `espBase::TransEsp`:
   `if (m_pObj) { if (!isFlag(FLAG_OWN_ALPHA)) { if (no clip out) .. else .. } else { a *= rate; } } else { a *= rate; }`, the last arm written twice. `TransSmooth` has no test of the model there.
 - `esp37`: `.rodata` 0x10 bytes short with everything matched = `#include <new>` first.
-- **`espWork.cpp`**: open are `addScreenCopy` (matches; macros in `espPacket.h`, which `esp06.cpp` uses too), `calcCorner` (98.59%), `TransEsp`, `stepColor`, `detach`
-  (all with a complete text in `process/parked/espWork/`; the three wrong leftovers are not begun).
+- **`espWork.cpp`**: open is `stepColor` (96.5%); macros for `addScreenCopy` in `espPacket.h`, which `esp06.cpp` uses too
+  (complete text in `process/parked/espWork/`; the three wrong leftovers are not begun).
 - **For the drawing functions of `esp18`, `esp08`, `esp07`, `esp01`** (found in `calcCorner` and `draw`, not carried over yet): `m_Flag` loaded again behind the turning of the pivots = the turning is an inline function;
   1.0f and 0.0f in saved registers during a loop = the argument of an inline function or a local; alpha: `if (m_pObj) { if (!isFlag(FLAG_OWN_ALPHA)) { .. } else { color.a *= rate; } } else { color.a *= rate; }`.
   **The end is solved** (`espBase::draw`, `esp01::draw`, `esp08::draw` match): `nextGifTag(p, tag)` (closes the tag before it and writes the next one, one helper) and `putGsReg(p, number, value)` (`espWork.h`):
@@ -102,6 +102,6 @@
 - `calcGs(pos, half)` with `DISPLAY_H / 2` as the argument (`addScreenCopy`) loads the constant behind the address of `DISPLAY_H`; `calcGsY(y)` with the division inside (`esp06`) in front of it.
 - Next in this group: `esp07::Trans` (84.7%, one cause, in the head of its draft), then `espBase::init` and `calcCorner` (not touched since `nextGifTag` and `gsToPixel` were found), `esp31`, `esp06::blur`, `esp36`, `esp21`, `espSys`.
   `esp06::blur` needs `calcGsX` / `calcGsY` as they are: `calcGs(pos, half)` makes it and `drawGlow` worse.
-- **31 December 2026, stopped by the user.** `espBase::detach` matches (`MtxInvertRigid`, an inline of `mtx.h`: with it the address of the matrix is made again behind the call). `calcCorner` and `TransEsp` match with `-mvu0-use-vf0-vf15`
-  and wait in `process/parked/espWork/` for the option (then all 86 functions of the file compared are right); `stepColor` 96.5% there with it.
+- **31 December 2026, stopped by the user.** `espBase::detach` matches (`MtxInvertRigid`, an inline of `mtx.h`: with it the address of the matrix is made again behind the call). `calcCorner` and `TransEsp` match too;
+  `stepColor` 96.5% there with it.
   `espBase::init`: also excluded `const` for min and max, a pointer to the two, `switch` on `m_TransType`, one pair of variables for all arms. Not begun with the option: `esp31`, `esp36`, `esp21`, `espSys`, `esp07::Trans`, `esp06::blur`.

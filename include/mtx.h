@@ -55,6 +55,10 @@ inline void MtxRotY(cMatrix &mtx, f32 ang) { sceVu0RotMatrixY(mtx.m, mtx.m, ang)
 inline void MtxCopyTrans(cMatrix &mtx, const cVec &trans) { sceVu0CopyVector(mtx.m[3], trans.v); }
 /* dst /= q. GUESS: the name */
 inline void VecDiv(f32 (&dst)[4], f32 q) { sceVu0DivVector(dst, dst, q); }
+/* the same for the cross product, for the length of 1 and for dst *= q. GUESS: the names */
+inline void VecCross(f32 (&dst)[4], const cVec &a, const cVec &b) { sceVu0OuterProduct(dst, a, b); }
+inline void VecNormalize(f32 (&dst)[4]) { sceVu0Normalize(dst, dst); }
+inline void VecScale(f32 (&dst)[4], f32 q) { sceVu0ScaleVector(dst, dst, q); }
 inline void MtxInvertRigid(cMatrix &dst, const cMatrix &src) { sceVu0InversMatrix(dst.m, src.m); } /* only for turned and moved, not scaled */
 inline void MtxMul(cMatrix &mtx, const cMatrix &o) { sceVu0MulMatrix(mtx.m, mtx.m, o.m); }
 
