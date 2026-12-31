@@ -506,7 +506,34 @@ void cR301CannonGame::ChkPlCannonBallHit() {
     }
 }
 
-INCLUDE_ASM(ChkCannonBallReflect__15cR301CannonGame);
+void cR301CannonGame::ChkCannonBallReflect() {
+    pl00 *pl = (pl00 *)Getplayer();
+    if (!pl) {
+        return;
+    }
+    for (int i = 0; i < BALL_NUM; i++) {
+        if (m_pBall[i] && m_pBall[i]->IsFlag(cR301CannonBall::BIT_KICK) && !m_pBall[i]->IsFlag(cR301CannonBall::BIT_LEG)) {
+            cVec pos;
+            m_pBall[i]->GetPos(pos);
+            if (getLengthXZ(pos - *pl->m_pPos) <= 2.0f) {
+                u8 kicks[] = {1, 2, 3, 0}; /* for each cannon */
+                pl->SetCannonReflect(kicks[m_pBall[i]->m_Cannon]);
+                bitOn(m_pBall[i]->m_Flag, cR301CannonBall::BIT_LEG);
+                break;
+            }
+        }
+    }
+    for (int i = 0; i < BALL_NUM; i++) {
+        if (m_pBall[i] && m_pBall[i]->IsFlag(cR301CannonBall::BIT_LEG) && !m_pBall[i]->IsFlag(cR301CannonBall::BIT_REFLECT)) {
+            cVec pos;
+            m_pBall[i]->GetPos(pos);
+            if (getLengthXZ(pos - *pl->m_pPos) <= 1.5f) {
+                m_pBall[i]->SetReflect();
+                break;
+            }
+        }
+    }
+}
 
 void cR301CannonGame::SetCannonGameCamera(cVec pos, cVec target) {
     CamManager.setSubScrCamera(0);

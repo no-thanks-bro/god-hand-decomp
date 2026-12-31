@@ -1,5 +1,4 @@
 #include "cSubScr.h"
-#include "include_asm.h"
 #include "cObjBase.h"
 #include "packet.h"
 #include "bg_mode.h"
@@ -8,255 +7,12 @@
 #include "cCockpit.h"
 #include "cMessage.h"
 #include "cScenario.h"
-#include "cScrSpriteDraw.h"
 #include "cSnd.h"
-#include "classCFILTER_TAG.h"
-#include "display.h"
-#include "eekernel.h"
-#include "espWork.h"
-#include "fpu.h"
-#include "libgraph.h"
-#include "libvu0.h"
-#include "mtx.h"
 #include "pad.h"
 #include "pl00.h"
 #include "string.h"
+#include <new>
 #include "Sys.h"
-
-void ObjTrans();
-void Trans_Clipmatrix_set();
-
-extern u32 FilterTime; /* GUESS: the name; how long the filters take, in counts of T1 */
-
-/* what never changes in the packet of a shadow; places and depth are filled in for each picture */
-void Gp_init_kage(GP_KAGE_WORK *p) {
-    f32 q = 1.0f;
-    p->head.setDma(sizeof(GP_KAGE_WORK) / 16 - 1);
-    p->head.setGif(SCE_GIF_SET_TAG(sizeof(GP_KAGE_WORK) / 16 - 2, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
-    p->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
-    p->test.set(SCE_GS_SET_TEST(0, 6, 0x40, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
-    p->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
-    p->zbuf.set(SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
-    p->tex0.set(SCE_GS_SET_TEX0(0x2600, 8, SCE_GS_PSMT4, 6, 6, 1, 0, 0x1C00, 0, 0, 0, 1), SCE_GS_TEX0_1);
-    p->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
-    for (int i = 0; i < GP_KAGE_WORK::QUAD_NUM; i++) {
-        GP_KAGE_WORK::QUAD &quad = p->quad[i];
-        quad.rgbaq.set(SCE_GS_SET_RGBAQ(0xFF, 0xFF, 0xFF, 0x80, *(u32 *)&q), SCE_GS_RGBAQ);
-        quad.vtx[0].st.s = 0.0f;
-        quad.vtx[0].st.t = 0.0f;
-        quad.vtx[0].st.addr = SCE_GS_ST;
-        quad.vtx[1].st.s = 0.0f;
-        quad.vtx[1].st.t = 1.0f;
-        quad.vtx[1].st.addr = SCE_GS_ST;
-        quad.vtx[2].st.s = 1.0f;
-        quad.vtx[2].st.t = 0.0f;
-        quad.vtx[2].st.addr = SCE_GS_ST;
-        quad.vtx[3].st.s = 1.0f;
-        quad.vtx[3].st.t = 1.0f;
-        quad.vtx[3].st.addr = SCE_GS_ST;
-        quad.vtx[0].xyz.addr = SCE_GS_XYZ3;
-        quad.vtx[1].xyz.addr = SCE_GS_XYZ3;
-        quad.vtx[2].xyz.addr = SCE_GS_XYZ2;
-        quad.vtx[3].xyz.addr = SCE_GS_XYZ2;
-    }
-    p->zbufEnd.set(SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0), SCE_GS_ZBUF_1);
-}
-
-/* the place in the picture. GUESS: the name */
-inline void getScreenPos(int *dst, const cMatrix &mtx, cVec pos) {
-    sceVu0RotTransPers(dst, mtx.m, pos.v, 1);
-}
-
-void setKageQuad(GP_KAGE_WORK::QUAD *pQuad, const cVec &pos, const Quaternion &rot, u8 alpha, f32 size) {
-    cMatrix mtx;
-    cVec scale(size, 1.0f, size);
-    MtxInitCoord(mtx, pos, rot, scale);
-    static cVec Corner[4] = {
-        cVec(1.0f, 0.0f, 1.0f),
-        cVec(1.0f, 0.0f, -1.0f),
-        cVec(-1.0f, 0.0f, 1.0f),
-        cVec(-1.0f, 0.0f, -1.0f),
-    };
-    u32 clip;
-    {
-        cMatrix clipMtx;
-        sceVu0FVECTOR v;
-        MtxMultiply(clipMtx, pCamWork->m_ClipMtxWide, mtx);
-        clip = ApplyMatrixClip(v, clipMtx, Corner[0]);
-        clip <<= 6;
-        clip |= ApplyMatrixClip(v, clipMtx, Corner[1]);
-        clip <<= 6;
-        clip |= ApplyMatrixClip(v, clipMtx, Corner[2]);
-        clip <<= 6;
-        clip |= ApplyMatrixClip(v, clipMtx, Corner[3]);
-    }
-    if ((clip & 0xFFFFFF) == 0) {
-        f32 q = 1.0f;
-        sceVu0IVECTOR xyz[4];
-        MtxMultiply(mtx, pCamWork->m_ScreenMtx, mtx);
-        for (int i = 0; i < 4; i++) {
-            getScreenPos(xyz[i], mtx, Corner[i]);
-        }
-        pQuad->vtx[0].xyz.data = SCE_GS_SET_XYZ(xyz[0][0], xyz[0][1], xyz[0][2]);
-        pQuad->vtx[1].xyz.data = SCE_GS_SET_XYZ(xyz[1][0], xyz[1][1], xyz[1][2]);
-        pQuad->vtx[2].xyz.data = SCE_GS_SET_XYZ(xyz[2][0], xyz[2][1], xyz[2][2]);
-        pQuad->vtx[3].xyz.data = SCE_GS_SET_XYZ(xyz[3][0], xyz[3][1], xyz[3][2]);
-        pQuad->rgbaq.data = SCE_GS_SET_RGBAQ(0xFF, 0xFF, 0xFF, alpha, *(u32 *)&q);
-    } else {
-        clearKageQuad(pQuad);
-    }
-}
-
-/* nothing is seen of it */
-void clearKageQuad(GP_KAGE_WORK::QUAD *pQuad) {
-    f32 q = 1.0f;
-    pQuad->rgbaq.data = SCE_GS_SET_RGBAQ(0, 0, 0, 0, *(u32 *)&q);
-    pQuad->vtx[3].xyz.data = 0;
-    pQuad->vtx[2].xyz.data = 0;
-    pQuad->vtx[1].xyz.data = 0;
-    pQuad->vtx[0].xyz.data = 0;
-}
-
-void Draw_Line2(const cVec *pos, u32 num, u32 color, bool zTest) {
-    if (bitCkTop(Sys.m_Flag58c, 1)) {
-        return;
-    }
-    GP_INFO info;
-    if (!zTest) {
-        info.m_Flag = GP_INFO::TEST;
-        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
-    }
-    u32 lastOut = 0;
-    for (u32 i = 0; i < num; i++) {
-        u32 out = 0;
-        cVec v;
-        MtxApply(v.v, pCamWork->m_ScreenMtx, pos[i]);
-        if (v.w < 0.1f) {
-            out = 0x80;
-        }
-        VecDiv(v.v, v.w);
-        if (v.x < 0.0f || v.x > 4095.9f || v.y < 0.0f || v.y > 4095.9f) {
-            out = 0x80;
-        }
-        if (i != 0 && out == 0 && lastOut == 0) {
-            Gp_draw_line((const f32 (*)[4])&pos[i - 1], color, 0, OT_TYPE_8, 2, &info);
-        }
-        lastOut = out;
-    }
-}
-
-INCLUDE_ASM(Draw_Line_sc__FPA3_fUiUib);
-
-void Circle_line2(const f32 *, f32, u32, bool, int) {
-}
-
-void Draw_Poly_sc(const f32 (*pos)[4], u32 color) {
-    Gp_draw_poly4(pos, color, 1, 0, OT_TYPE_8, 2);
-}
-
-void drawCircleLine(const cVec *pStart, const cVec *pEnd, f32 radius, u32 color) {
-    cVec line[5];
-    cVec dir = *pEnd - *pStart;
-    f32 lenXZ = fpuSqrt(dir.x * dir.x + dir.z * dir.z);
-    f32 len = fpuSqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-    cMatrix mtx;
-    mtx.setUnit();
-    MtxRotX(mtx, -capVu0Atan2(dir.y, lenXZ));
-    MtxRotY(mtx, capVu0Atan2(dir.x, dir.z));
-    MtxCopyTrans(mtx, *pStart);
-    cVec pos[18] = {
-        cVec(-radius, 0.0f, 0.0f),
-        cVec(-radius / 1.414f, radius / 1.414f, 0.0f),
-        cVec(0.0f, radius, 0.0f),
-        cVec(radius / 1.414f, radius / 1.414f, 0.0f),
-        cVec(radius, 0.0f, 0.0f),
-        cVec(radius / 1.414f, -radius / 1.414f, 0.0f),
-        cVec(0.0f, -radius, 0.0f),
-        cVec(-radius / 1.414f, -radius / 1.414f, 0.0f),
-        cVec(-radius, 0.0f, 0.0f),
-        cVec(-radius, 0.0f, len),
-        cVec(-radius / 1.414f, radius / 1.414f, len),
-        cVec(0.0f, radius, len),
-        cVec(radius / 1.414f, radius / 1.414f, len),
-        cVec(radius, 0.0f, len),
-        cVec(radius / 1.414f, -radius / 1.414f, len),
-        cVec(0.0f, -radius, len),
-        cVec(-radius / 1.414f, -radius / 1.414f, len),
-        cVec(-radius, 0.0f, len),
-    };
-    for (int i = 0; i < 18; i++) {
-        MtxApply(pos[i].v, mtx.m, pos[i].v);
-    }
-    Draw_Line2(&pos[0], 9, color, true);
-    Draw_Line2(&pos[9], 9, color, true);
-    int num = 8; /* the lines between the two circles */
-    for (int i = 0; num != 0; i++, num--) {
-        line[0].x = pos[i].x;
-        line[0].y = pos[i].y;
-        line[0].z = pos[i].z;
-        line[1].x = pos[i + 9].x;
-        line[1].y = pos[i + 9].y;
-        line[1].z = pos[i + 9].z;
-        Draw_Line2(line, 2, color, true);
-    }
-}
-
-/* the three axes of a matrix: x red, y green, z blue, grey below zero */
-void drawLocator(const cMatrix &mtx, f32 size) {
-    cVec line[2];
-    line[0] = mtx * cVec(-size, 0.0f, 0.0f);
-    line[1] = mtx * cVec(0.0f, 0.0f, 0.0f);
-    Draw_Line2(line, 2, 0xFFA0A0A0, true);
-    line[0] = mtx * cVec(0.0f, 0.0f, 0.0f);
-    line[1] = mtx * cVec(size, 0.0f, 0.0f);
-    Draw_Line2(line, 2, 0xFF0000FF, true);
-    line[0] = mtx * cVec(0.0f, -size, 0.0f);
-    line[1] = mtx * cVec(0.0f, 0.0f, 0.0f);
-    Draw_Line2(line, 2, 0xFFA0A0A0, true);
-    line[0] = mtx * cVec(0.0f, 0.0f, 0.0f);
-    line[1] = mtx * cVec(0.0f, size, 0.0f);
-    Draw_Line2(line, 2, 0xFF00FF00, true);
-    line[0] = mtx * cVec(0.0f, 0.0f, -size);
-    line[1] = mtx * cVec(0.0f, 0.0f, 0.0f);
-    Draw_Line2(line, 2, 0xFFA0A0A0, true);
-    line[0] = mtx * cVec(0.0f, 0.0f, 0.0f);
-    line[1] = mtx * cVec(0.0f, 0.0f, size);
-    Draw_Line2(line, 2, 0xFFFF0000, true);
-}
-
-void drawArrow(const cVec &, const cVec &, u32) {
-}
-
-void drawArrow3D(const cVec &, const cVec &, f32, u32) {
-}
-
-/* draws everything */
-void Trans() {
-    Trans_Clipmatrix_set();
-    ScrDraw->drawInit();
-    ObjTrans();
-    g_Sce->trans();
-    Message->draw();
-    TransEsp();
-    Cockpit->trans();
-    SubScr->trans();
-}
-
-static int PathWait;
-
-/* waits until the picture is drawn and puts the filters over it */
-void execFilter() {
-    PathWait = 1;
-    while (PathWait != 0) {
-        PathWait = sceGsSyncPath(1, 0);
-    }
-    FilterTime = *T1_COUNT;
-    if (!bitCkTop(Sys.m_Flag58c, 37)) {
-        cFilter_tag.initialize();
-        cFilter_tag.Filter_main();
-    }
-    FilterTime -= *T1_COUNT;
-}
 
 bool cSubScr::entry(cSubScrBase *pScr, eSubScrId id) {
     int no = getFreeNo();
@@ -797,12 +553,9 @@ bool cSubScr::moveLoad() {
     return true;
 }
 
-static u32 MovieId;
-static int MovieWait;
-
-inline int &getMovieWait() { return MovieWait; }
-
 bool cSubScr::moveMovie() {
+    static u32 movieId;
+    static int movieWait;
     switch (m_SubStep) {
     case 0: {
         int no = m_Bonus.m_MovieNo + 2;
@@ -822,22 +575,23 @@ bool cSubScr::moveMovie() {
         bitOnTop(Sys.m_StopFlag, 3);
         bitOnTop(Sys.m_StopFlag, 12);
         bitOnTop(Sys.m_StopFlag, 13);
-        MovieId = Movie.Start(no, false);
-        getMovieWait() = 5;
+        movieId = Movie.Start(no, false);
+        int &wait = movieWait;
+        wait = 5;
         bitOnTop(&Sys.m_StopFlag2, 6);
         m_SubStep++;
     }
     case 1:
-        if (--getMovieWait() > 0) {
+        if (--movieWait > 0) {
             return false;
         }
-        Movie.PauseOff(MovieId);
+        Movie.PauseOff(movieId);
         m_SubStep++;
     case 2:
-        if (Movie.GetStatus(MovieId) != cMovie::STATUS_NONE) {
+        if (Movie.GetStatus(movieId) != cMovie::STATUS_NONE) {
             return false;
         }
-        Movie.Stop(MovieId);
+        Movie.Stop(movieId);
         Snd.BattleBgmAllPauseOff(20.0f);
         bitOffTop(&Sys.m_StopFlag2, 5);
         bitOffTop(&Sys.m_StopFlag2, 6);

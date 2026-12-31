@@ -214,6 +214,10 @@ public:
     int getGodItemNum();
     void useGodItem();
     int getGodItem();
+    /* GUESS: the names of the three */
+    int getSoundOutMode() { return m_pSave->m_SoundOutMode; }
+    int getVibration() { return m_pSave->m_Vibration; }
+    u16 getOption() { return m_pSave->m_Option; }
     int getVital();
     int getVitalMax();
     void setVital(int vital);

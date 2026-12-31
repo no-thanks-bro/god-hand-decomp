@@ -1,4 +1,6 @@
 #include "cCamera.h"
+#include "cObjBase.h"
+#include "classCFILTER_TAG.h"
 #include "cOtManager.h"
 #include "display.h"
 #include "fpu.h"
@@ -1131,3 +1133,92 @@ void setTransImageFast(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w,
 }
 
 INCLUDE_ASM(setTransClut__FP13GP_TEX_PACKETiUiiiiPUc);
+
+/* what never changes in the packet of a shadow; places and depth are filled in for each picture */
+void Gp_init_kage(GP_KAGE_WORK *p) {
+    f32 q = 1.0f;
+    p->head.setDma(sizeof(GP_KAGE_WORK) / 16 - 1);
+    p->head.setGif(SCE_GIF_SET_TAG(sizeof(GP_KAGE_WORK) / 16 - 2, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
+    p->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
+    p->test.set(SCE_GS_SET_TEST(0, 6, 0x40, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+    p->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
+    p->zbuf.set(SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
+    p->tex0.set(SCE_GS_SET_TEX0(0x2600, 8, SCE_GS_PSMT4, 6, 6, 1, 0, 0x1C00, 0, 0, 0, 1), SCE_GS_TEX0_1);
+    p->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
+    for (int i = 0; i < GP_KAGE_WORK::QUAD_NUM; i++) {
+        GP_KAGE_WORK::QUAD &quad = p->quad[i];
+        quad.rgbaq.set(SCE_GS_SET_RGBAQ(0xFF, 0xFF, 0xFF, 0x80, *(u32 *)&q), SCE_GS_RGBAQ);
+        quad.vtx[0].st.s = 0.0f;
+        quad.vtx[0].st.t = 0.0f;
+        quad.vtx[0].st.addr = SCE_GS_ST;
+        quad.vtx[1].st.s = 0.0f;
+        quad.vtx[1].st.t = 1.0f;
+        quad.vtx[1].st.addr = SCE_GS_ST;
+        quad.vtx[2].st.s = 1.0f;
+        quad.vtx[2].st.t = 0.0f;
+        quad.vtx[2].st.addr = SCE_GS_ST;
+        quad.vtx[3].st.s = 1.0f;
+        quad.vtx[3].st.t = 1.0f;
+        quad.vtx[3].st.addr = SCE_GS_ST;
+        quad.vtx[0].xyz.addr = SCE_GS_XYZ3;
+        quad.vtx[1].xyz.addr = SCE_GS_XYZ3;
+        quad.vtx[2].xyz.addr = SCE_GS_XYZ2;
+        quad.vtx[3].xyz.addr = SCE_GS_XYZ2;
+    }
+    p->zbufEnd.set(SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0), SCE_GS_ZBUF_1);
+}
+
+/* the place in the picture. GUESS: the name */
+inline void getScreenPos(int *dst, const cMatrix &mtx, cVec pos) {
+    sceVu0RotTransPers(dst, mtx.m, pos.v, 1);
+}
+
+void setKageQuad(GP_KAGE_WORK::QUAD *pQuad, const cVec &pos, const Quaternion &rot, u8 alpha, f32 size) {
+    cMatrix mtx;
+    cVec scale(size, 1.0f, size);
+    MtxInitCoord(mtx, pos, rot, scale);
+    static cVec Corner[4] = {
+        cVec(1.0f, 0.0f, 1.0f),
+        cVec(1.0f, 0.0f, -1.0f),
+        cVec(-1.0f, 0.0f, 1.0f),
+        cVec(-1.0f, 0.0f, -1.0f),
+    };
+    u32 clip;
+    {
+        cMatrix clipMtx;
+        sceVu0FVECTOR v;
+        MtxMultiply(clipMtx, pCamWork->m_ClipMtxWide, mtx);
+        clip = ApplyMatrixClip(v, clipMtx, Corner[0]);
+        clip <<= 6;
+        clip |= ApplyMatrixClip(v, clipMtx, Corner[1]);
+        clip <<= 6;
+        clip |= ApplyMatrixClip(v, clipMtx, Corner[2]);
+        clip <<= 6;
+        clip |= ApplyMatrixClip(v, clipMtx, Corner[3]);
+    }
+    if ((clip & 0xFFFFFF) == 0) {
+        f32 q = 1.0f;
+        sceVu0IVECTOR xyz[4];
+        MtxMultiply(mtx, pCamWork->m_ScreenMtx, mtx);
+        for (int i = 0; i < 4; i++) {
+            getScreenPos(xyz[i], mtx, Corner[i]);
+        }
+        pQuad->vtx[0].xyz.data = SCE_GS_SET_XYZ(xyz[0][0], xyz[0][1], xyz[0][2]);
+        pQuad->vtx[1].xyz.data = SCE_GS_SET_XYZ(xyz[1][0], xyz[1][1], xyz[1][2]);
+        pQuad->vtx[2].xyz.data = SCE_GS_SET_XYZ(xyz[2][0], xyz[2][1], xyz[2][2]);
+        pQuad->vtx[3].xyz.data = SCE_GS_SET_XYZ(xyz[3][0], xyz[3][1], xyz[3][2]);
+        pQuad->rgbaq.data = SCE_GS_SET_RGBAQ(0xFF, 0xFF, 0xFF, alpha, *(u32 *)&q);
+    } else {
+        clearKageQuad(pQuad);
+    }
+}
+
+/* nothing is seen of it */
+void clearKageQuad(GP_KAGE_WORK::QUAD *pQuad) {
+    f32 q = 1.0f;
+    pQuad->rgbaq.data = SCE_GS_SET_RGBAQ(0, 0, 0, 0, *(u32 *)&q);
+    pQuad->vtx[3].xyz.data = 0;
+    pQuad->vtx[2].xyz.data = 0;
+    pQuad->vtx[1].xyz.data = 0;
+    pQuad->vtx[0].xyz.data = 0;
+}

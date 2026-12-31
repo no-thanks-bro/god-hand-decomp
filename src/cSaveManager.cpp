@@ -128,7 +128,40 @@ void cSaveManager::endCasinoBattle() {
     getCockpit()->m_PlBar.initData();
 }
 
-INCLUDE_ASM(endKurohukuBattle__12cSaveManager);
+void cSaveManager::endKurohukuBattle() {
+    COMBO_SAVE combo[6];
+    memcpy(combo, CoreSave.m_pSave->m_Combo, sizeof(combo));
+    s8 skill[128];
+    memcpy(skill, CoreSave.m_pSave->m_Skill, sizeof(skill));
+    u8 reelCommand[10];
+    memcpy(reelCommand, CoreSave.m_pSave->m_ReelCommand, sizeof(reelCommand));
+    int soundOutMode = CoreSave.getSoundOutMode();
+    int vibration = CoreSave.getVibration();
+    int option = CoreSave.getOption();
+    pl00 *pPl = (pl00 *)Getplayer();
+    bool isPaper = pPl->isPaper();
+    cVec pos(*pPl->m_pPos);
+    cVec posOld(pPl->m_PosOld);
+    cVec rot(pPl->m_Rot);
+
+    getCheckPoint(false);
+
+    memcpy(CoreSave.m_pSave->m_Combo, combo, sizeof(combo));
+    memcpy(CoreSave.m_pSave->m_Skill, skill, sizeof(skill));
+    memcpy(CoreSave.m_pSave->m_ReelCommand, reelCommand, sizeof(reelCommand));
+    CoreSave.m_pSave->m_SoundOutMode = soundOutMode;
+    CoreSave.m_pSave->m_Vibration = vibration;
+    CoreSave.m_pSave->m_Paper = isPaper;
+    CoreSave.m_pSave->m_Option = option;
+    if (!bitTest(g_CasinoWork.m_Flag, 4)) {
+        CoreSave.setVital(1);
+    }
+    Getplayer()->cGameObj::setHp(CoreSave.getVital());
+    *pPl->m_pPos = pos;
+    pPl->m_PosOld = posOld;
+    pPl->m_Rot = rot;
+    getCockpit()->m_PlBar.initData();
+}
 
 void cSaveManager::setCheckPoint(bool all, const cVec *pos, const cVec *ang) {
     CoreSave.saveState(all);

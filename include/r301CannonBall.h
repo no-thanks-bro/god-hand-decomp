@@ -32,7 +32,7 @@ public:
     void SetReflect();
 
     /* GUESS: the names of these three */
-    s64 IsFlag(int no) const { return ((s64)m_Flag >> no) & 1; }
+    bool IsFlag(int no) const { return ((s64)m_Flag >> no) & 1; }
     void GetPos(cVec &pos) const {
         if (m_pObj) {
             pos = *m_pObj->m_pPos;

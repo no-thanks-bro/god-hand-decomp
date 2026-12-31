@@ -37,3 +37,4 @@ place = (13258 + register number + constant) mod size, size = (instructions in f
 - Addresses kept over a loop lie on the stack or in `$s7` / `$fp` in a rotated order (the last one first) -> `gcse` numbers them by hash modulo (instructions / 2) | 1: calculate the size that gives the
   game's order, then look for that many more instructions that vanish later, such as a body of its own for each equal `case` of a `switch` (+3 each).
 - Three pointers from calls lie at 0, 4, 8($sp) and are loaded again at each use -> no register is missing: they are a local array (`cIDWork *pWork[3]`), and with it all other registers fall into place (`cCockMiddleBoss::move`, 49 to 99%).
+- Four places in a wrong order, everything else right -> `gcse.py` gives the size of the table; members read through small getters (`CoreSave.getOption()`, `pPl->isPaper()` with two `return`s, +1 to +2 each) brought 135 instructions to 140 and the order was right (`endKurohukuBattle`).

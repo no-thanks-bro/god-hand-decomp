@@ -10,3 +10,4 @@
 - `cOmBase` after `__tf7cOmBase`: one setter (`sh` to 0x5F4) too many.
 - Done: the seven sound files. They are compiled without `-g`, so their inline functions have sections of their own; `tools/cc.py` and `inline()` in `tools/deadstrip.py` treat them so. The game's are compared
   word by word, the others are named (`deadstrip.py --notes`: "taken out"), and one that is used is an error.
+- `literals_41f080` was no leftover file: `src/trans.cpp` (our name, 0x15ef10 to 0x15fcb8: lines, circles, `Trans`, `execFilter`) begins there; its `.bss` is 0x566e30, `cSubScr` has 0x566e40. Two small files show in the gap of 12 bytes behind `PathWait`.

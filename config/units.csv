@@ -49,8 +49,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x1563f0,motion_math,guess,init,2,,
 0x157568,Quaternion,guess,init,2,,
 0x15a3e8,Quaternion_2,guess,names,2,,0x15a3e8-0x15e0a0
-0x15eac8,literals_41f080,guess,none,2,,
-0x15eac8,cSubScr,guess,names,2,,0x15eac8-0x160020
+0x15ef10,trans,guess,names,2,,0x15eee0-0x15fc10
+0x15fcb8,cSubScr,guess,names,2,,0x15fcb8-0x160020
 0x1614d0,cSubScrBase,class,init,2,,
 0x161688,cSubScrBonus,class,block,2,,
 0x161bb0,cSubScrGodReel,class,block,2,,
