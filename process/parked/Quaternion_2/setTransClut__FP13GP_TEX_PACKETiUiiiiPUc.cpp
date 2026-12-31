@@ -6,7 +6,10 @@
    behind the store that sets, clobbers or uses $2 and leaves no code (a copy of a register to itself, a CLOBBER, a USE). Refuted too: return type int, u64, f32, bool, pointer, class without a value; a returned constant;
    a local struct of bit fields or of two numbers, used or not; loops around the end or the whole; empty loops behind the end.
    31 December: int / u64 / pointer / f32 without a return value measured again (also `return;` with -fpermissive): the compiler leaves no USE and no CLOBBER of $2 behind, same 99.2%. `return` of the constant as u64 puts
-   the li in the right place, but the parameters then get other registers (94%). texFlush written as the second statement: 71 to 75%. */
+   the li in the right place, but the parameters then get other registers (94%). texFlush written as the second statement: 71 to 75%.
+   Second reader: `u64 flush = SCE_GS_TEXFLUSH;` in front of the first statement (or of qwc), stored by the last one, gives all places of the li and all registers right; only the first two stores are exchanged (99.24%).
+   In the first scheduling the store that ends the life of two registers (pPacket and its value) goes first as soon as its value is ready. The game has the tag's store in front of it: either the li is the last one there
+   (then the second scheduling needs the second user described above), or pPacket does not end at that store. */
 /* how many bytes a line of a picture has; 0: not known */
 #define TEX_LINE_SIZE(size, psm, w) \
     switch (psm) { \

@@ -4,7 +4,7 @@
    in front of `addiu s0,s1,0x88`, in the game behind `lui s5`: so the game's 1 for m_IsEnd was taken out by the second run over the loop (or by the first behind Sys). In the first run combine_movables joins every
    constant of one byte with the 1 of the shift. Ways out that the source of the compiler leaves: (a) a constant 1 of 8 or 16 bits that stands in front of the first shift in the loop and is dead at the end takes the two
    of m_IsEnd as its partners, is itself joined with the shift, and they stay for the second run; (b) the register of the value was made by gcse. No text for either found. Without effect: seven types for the `bit` of isFile() at its three
-   possible places, nine setters that return the value, const &, do { } while (0), = in a chain. */
+   possible places, nine setters that return the value, const &, do { } while (0), = in a chain. Worse (79 to 90%): isFile() cut into two smaller functions, 36 forms. */
 void cMcBoot::fileLoad() {
     int ret;
 
