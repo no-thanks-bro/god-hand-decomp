@@ -2,6 +2,7 @@ image,addr,name,from
 r000,0x22b0,checkShop__Fv,static
 r000,0x2468,taskColiseumClosed__Fv,static
 r000,0x24b0,taskColiseum__Fv,static
+r000,0x2358,taskTicketDoor__Fv,static
 r000,0x25a8,taskTalk__Fv,static
 r000,0x2b28,taskEmSelect__Fv,static
 r000,0x2d00,taskWarmUp__Fv,static

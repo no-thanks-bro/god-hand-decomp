@@ -26,7 +26,6 @@
 #include "cSubScr.h"
 #include "dbObj.h"
 #include "DogRace.h"
-#include "include_asm.h"
 #include "JukeBox.h"
 #include "pl00.h"
 #include "setScrollFlagScrollLayer.h"
@@ -80,7 +79,7 @@ static cR000 *pRoom;
 inline cR000 *&Room() { return pRoom; }
 
 static void checkShop();
-extern "C" void func_00002358(void); /* the tickets are given back at the door */
+static void taskTicketDoor();
 static void taskColiseumClosed();
 static void taskColiseum();
 static void taskTalk();
@@ -130,8 +129,8 @@ void R000Init() {
         }
     }
     if (CoreSave.getCasinoTicketNum()) {
-        g_SceAt.AtDataSet_exec(g_SceAt.getUnit(AT_TICKET_0), -1, (void *)func_00002358, 0, AREA_TRG_NONE);
-        g_SceAt.AtDataSet_exec(g_SceAt.getUnit(AT_TICKET_1), -1, (void *)func_00002358, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getUnit(AT_TICKET_0), -1, (void *)taskTicketDoor, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getUnit(AT_TICKET_1), -1, (void *)taskTicketDoor, 0, AREA_TRG_NONE);
     }
     g_SceAt.AtDataSet_exec(AT_TALK, -1, (void *)taskTalk, 0, AREA_TRG_NONE);
     g_SceAt.SetDisable(AT_WARM_UP_END);
@@ -220,7 +219,26 @@ static void checkShop() {
     }
 }
 
-INCLUDE_ASM(func_00002358);
+/* the tickets are given back at the door */
+static void taskTicketDoor() {
+    Sce()->execUpCut(0x101C, (const char *)0, false, 0, 1);
+    switch (getMessage()->m_Answer) {
+    case 0: {
+        CoreSave.setCasinoTicketNum(0);
+        s16 num = CoreSave.getCasinoTicketNum();
+        getCockpit()->m_Item.setTicketNum(num);
+        g_SceAt.AtDataReset(g_SceAt.getUnit(AT_TICKET_0));
+        g_SceAt.AtDataReset(g_SceAt.getUnit(AT_TICKET_1));
+        Door.getJumpData(2, 0, 2, false, 0);
+        Door.setDoorJump();
+        Sce()->exit();
+        break;
+    }
+    case 1:
+        break;
+    }
+    Sce()->exit();
+}
 
 static void taskColiseumClosed() {
     Sce()->execUpCut(0x101D, (const char *)0, false, 0, 1);
