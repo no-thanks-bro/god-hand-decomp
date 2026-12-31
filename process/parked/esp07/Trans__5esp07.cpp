@@ -1,9 +1,11 @@
-/* 84.7%, 660 of 659 instructions (42% before). Includes: cObj, display, fpu, gp, texture. s_CenterQ (0x61b640) stands in front of s_IsReady (0x61b644) in .bss.
-   Open: 1.0f lies in two registers in the game: $f25, taken out of the loop, for pos[][3] and s_CenterQ, and $f23, made anew behind the loop over j, for g_EspCornerQ and `rate`. Ours has only one,
-   so pos[][3] loads its own 1.0f into $f0 inside of the loop; nearly all other differences of registers and places on the stack follow from it.
-   Excluded: rate in front of, between and behind g_EspCornerQ and the center; g_EspCornerQ, the corners and the center as inline functions (80.1, 58.4%); no variable for rate (74.4%).
-   Next: a second place that changes `rate` (then loop.c does not take it for a constant); the first `if` of the loop. Not the cause: u8 for r, g, b, a.
-   Found: the loop over j counts down; m_Zoom in a variable in front of the loop; gsToPixel(); the packet as in esp18::Trans; TEX0 with plain numbers. */
+/* 98.48% (91.81% before with the option), 659 of 659 instructions, all registers right. Includes: cObj, display, fpu, gp, texture. s_CenterQ (0x61b640) stands in front of s_IsReady (0x61b644) in .bss.
+   Left: 1. 1.0f / 512.0f ($f10): the game makes it directly behind the four stores to g_EspCornerQ (0x220), ours just in front of its first use (0x3AC). In the first schedule it is taken there in place of the load of DISPLAY_W (cycle 7),
+            so something longer hangs on it in the game, or the loads are not ready yet. As a local at any place, or set in the test below: no difference.
+         2. two places on the stack are exchanged: i - 1 (game 0xBC) and the address of t (0xB8). The order comes from the hash table of the global pass, which depends on the number of instructions: probably goes with 1.
+   The test on z between g_EspCornerQ and the center is a STAND-IN and must not land: it only shows what the game needs there. 1.0f lies in $f25 (taken out of the loop, pos[][3] and s_CenterQ) and in $f23 (rate, g_EspCornerQ):
+      for that a border must stand between them in the first pass and be gone before the schedule. Works: a test whose answer the compiler knows, with `else`, the tested variable set again in both arms. No `else`, or it not set: 79.97%.
+      `do { } while (0)` there: 64%. A variable for 1.0f at the top of the loop over i: 97.42%, 0.0f and 1.0f exchanged at the top. Next: which real statement does that (esp18::Trans has the fades and `z` at this place).
+   Found: DISPLAY_HF / (f32)DISPLAY_TEX_H / DISPLAY_HF written out in each line, no rateY; 0.0f in place of y0; center[3] and s_CenterQ in front of the others; the loop over j counts down; m_Zoom in a variable; gsToPixel(). */
 static f32 s_CenterQ; /* 1 / w of the center */
 /* the corners in the order of a fan */
 static int s_FanOrder[5] = {0, 1, 3, 2, 0};
@@ -25,14 +27,13 @@ void esp07::Trans() {
         {
             sceVu0FVECTOR pos[4];
             f32 x0 = 0.0f;
-            f32 y0 = 0.0f;
             f32 x1 = DISPLAY_WF;
             f32 y1 = DISPLAY_HF;
             pos[2][0] = x0;
             pos[0][0] = x0;
             pos[3][0] = x1;
-            pos[1][1] = y0;
-            pos[0][1] = y0;
+            pos[1][1] = 0.0f;
+            pos[0][1] = 0.0f;
             pos[1][0] = x1;
             pos[3][1] = y1;
             pos[2][1] = y1;
@@ -50,25 +51,30 @@ void esp07::Trans() {
         g_EspCornerQ[1] = 1.0f;
         g_EspCornerQ[2] = 1.0f;
         g_EspCornerQ[3] = 1.0f;
+        int z = 1;
+        if (z > 0) {
+            z = 1;
+        } else {
+            z = 2;
+        }
         sceVu0IVECTOR center;
-        center[0] = (int)(m_CenterX * 16.0f) + ((0x800 - DISPLAY_W / 2) << 4);
-        center[1] = (int)(m_CenterY * 16.0f) + (DISPLAY_TOP << 4);
-        center[2] = 0xFFF00;
         center[3] = 1;
         s_CenterQ = 1.0f;
+        center[2] = 0xFFF00;
+        center[1] = (int)(m_CenterY * 16.0f) + (DISPLAY_TOP << 4);
+        center[0] = (int)(m_CenterX * 16.0f) + ((0x800 - DISPLAY_W / 2) << 4);
         f32 s[5];
         f32 t[5];
-        f32 rateY = DISPLAY_HF / (f32)DISPLAY_TEX_H;
         s[0] = zoom + (f32)(gsToPixel(corner[0][0]) + DISPLAY_W / 2) / DISPLAY_WF + 1.0f / 512.0f;
-        t[0] = zoom + (f32)(gsToPixel(corner[0][1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
+        t[0] = zoom + (f32)(gsToPixel(corner[0][1]) + DISPLAY_H / 2) * (DISPLAY_HF / (f32)DISPLAY_TEX_H / DISPLAY_HF) + 1.0f / 512.0f;
         s[1] = -zoom + (f32)(gsToPixel(corner[1][0]) + DISPLAY_W / 2) / DISPLAY_WF + 1.0f / 512.0f;
-        t[1] = zoom + (f32)(gsToPixel(corner[1][1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
+        t[1] = zoom + (f32)(gsToPixel(corner[1][1]) + DISPLAY_H / 2) * (DISPLAY_HF / (f32)DISPLAY_TEX_H / DISPLAY_HF) + 1.0f / 512.0f;
         s[2] = zoom + (f32)(gsToPixel(corner[2][0]) + DISPLAY_W / 2) / DISPLAY_WF + 1.0f / 512.0f;
-        t[2] = -zoom + (f32)(gsToPixel(corner[2][1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
+        t[2] = -zoom + (f32)(gsToPixel(corner[2][1]) + DISPLAY_H / 2) * (DISPLAY_HF / (f32)DISPLAY_TEX_H / DISPLAY_HF) + 1.0f / 512.0f;
         s[3] = -zoom + (f32)(gsToPixel(corner[3][0]) + DISPLAY_W / 2) / DISPLAY_WF + 1.0f / 512.0f;
-        t[3] = -zoom + (f32)(gsToPixel(corner[3][1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
+        t[3] = -zoom + (f32)(gsToPixel(corner[3][1]) + DISPLAY_H / 2) * (DISPLAY_HF / (f32)DISPLAY_TEX_H / DISPLAY_HF) + 1.0f / 512.0f;
         s[4] = (f32)(gsToPixel(center[0]) + DISPLAY_W / 2) / DISPLAY_WF + 1.0f / 512.0f;
-        t[4] = (f32)(gsToPixel(center[1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
+        t[4] = (f32)(gsToPixel(center[1]) + DISPLAY_H / 2) * (DISPLAY_HF / (f32)DISPLAY_TEX_H / DISPLAY_HF) + 1.0f / 512.0f;
         if (Sys.isType578() && i == 0) {
             f32 rateX = (f32)DISPLAY_TEX_W / 512.0f;
             s[0] = zoom + (f32)(gsToPixel(corner[0][0]) + DISPLAY_W / 2) / DISPLAY_WF * rateX + 1.0f / 512.0f;

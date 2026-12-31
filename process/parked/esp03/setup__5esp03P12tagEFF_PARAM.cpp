@@ -7,7 +7,10 @@
       comes first and gets $v0. The game needs [1] first: one more use of it (a copy that combine leaves and the allocator joins) or a longer life of [0]. A store of a member to itself gives nothing here.
       Next, not run: `field_0x328 = m_ParamB[1] != 0` through an inline function with bool or int, an int local, `if` with a local, and [0] + 1 through a local.
    Found: 2. `k < div`: its test on entry keeps the address of the cVec ($s1) in front of the loop over k.
-      3. `(j & 1) * 0.5f` written out in each of the four angles, no local. */
+      3. `(j & 1) * 0.5f` written out in each of the four angles, no local. 
+   Also excluded, compiled 31 December 2026 (all the same 11 rows): 60 forms of the line of field_0x328 (inline functions with bool, int, s8, ?:, locals), 8 of [0] + 1, 3 of [2]; the heap as a reference or pointer;
+      8 forms of the size and of the counts; loads into locals in every possible order (252 versions). "Another order" does change the registers: m_RadiusX, [0], m_RadiusY, [1], [2] gives 99.63%, but the store of m_RadiusY is
+      behind [0] then. The three are dealt out by turns ($v0, $v1, $v0): the game has the first one in $v1, so one instruction more stood between the constants and [0], or inside of `lb; addiu; sw`, in the first schedule. */
 int esp03::setup(tagEFF_PARAM *pParam) {
     m_RadiusX = m_pEst->m_ParamF[0];
     m_RadiusY = m_pEst->m_ParamF[1];

@@ -1,7 +1,13 @@
-/* 87.7%, equal length, with TEXEL_UV(u, v) as SCE_GS_SET_UV(calcTexel(u), calcTexel(v)), an inline int of x * 16 + 8 (84.8% with the macro of the file, which copyScreen needs). In the first loop u0 and u1 have each other's register (the game: u0 $a3, u1 $t0), and the VIF code is in $a0 (ours $v0), so the tag and the
- * registers behind it move by one. Excluded: other order of the declarations and assignments of u0, u1; u16 for them (worse); p moved on behind the tag.
- * Proved: `scale` in front of Gp_alloc ($f20), pTop behind the test, one `i` for both loops (the second one counts up), x1 before the `if`.
- * Next: tools/permute.py on this text; PUT_QUAD writes the second half of the uv or the VIF code in another statement. */
+/* 91.74% (89.83% without the changed macro), 472 of 472, with the option -mvu0-use-vf0-vf15. The two inline lines below are part of it; before it can stand in src/esp06.cpp, see whether copyScreen and drawGlow match with calcTexel too.
+ * Left: only the order of the constants at the top of PUT_QUAD, and what follows from it. The game makes in the first loop: VIF code ($a0), tag ($v0), regs ($v1), prim ($a0), then stores tag, regs, prim, tex0;
+ * in the second loop: VIF code ($a0), regs ($v1), tag ($v0), prim ($a0), stores prim, regs, tag, tex0. Everything about u0, u1 is right now.
+ * Measured: the order of the four first statements of the quad decides: as written (tag, regs, prim, tex0) 89.83%; tex0, prim, tag, regs 91.74%; prim, tag, regs, tex0 91.31%; tag, prim, regs, tex0 91.10%. `p +=` further down: worse (86 to 40%).
+ * rgbaq or the uv lines further up: worse. Next: the VIF code and the 0 in front of it in another form (one macro for both), then the 24 orders again.
+ * Excluded: other order of the declarations and assignments of u0, u1; u16 for them.
+ * Proved: `scale` in front of Gp_alloc ($f20), pTop behind the test, one `i` for both loops (the second one counts up), x1 before the `if`. */
+inline int calcTexel(int x) { return x * 16 + 8; }
+#undef TEXEL_UV
+#define TEXEL_UV(u, v) SCE_GS_SET_UV(calcTexel(u), calcTexel(v))
 void esp06::blur(int no, u32 dst, u32 src, int isX, int isY) {
     int i;
     f32 scale = 256.0f;

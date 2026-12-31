@@ -78,8 +78,8 @@
 - `esp06` (glow: the small copy of the screen, blurred to the sides and up and down): all but `blur` (parked). A packet written with `*p++` in the text: macros, not inline functions (`p` by reference changes the first pass:
   84% for 56%). `p` that has an address on the stack shows the text: `*p = v; p++;` loads `p` again after each store, `*p++ = v` does not. The pointer to the quad is one variable of the function for all quads. `(x - DisplayW() / 2) * 16` in an
   inline function, else the constants are joined. Next to it: `cOm46`, `cOm47`, `cCollisionScroll` have the same quad (`A26A`).
-- `esp03` (a layer around an arm: two tubes with eight sides, a ball at each joint; the family of `esp37`): constructor, destructor and `update` match. `setup` (99.02%, three registers at the top) and `Trans` (94.1%, only registers and order) are written out completely in
-  `process/parked/esp03/`, each head says what is stuck. Found there: `cVec start; cVec end;`, not an array; a pointer from `getParts()` that is copied once more before its translation is read; a number in `.rodata` behind an array
+- `esp03` (a layer around an arm: two tubes with eight sides, a ball at each joint; the family of `esp37`): all but `setup` (99.02%, three registers at the top), which is written out completely in
+  `process/parked/esp03/`, its head says what is stuck. Found there: `cVec start; cVec end;`, not an array; a pointer from `getParts()` that is copied once more before its translation is read; a number in `.rodata` behind an array
   (6 at 0x44e2ec) = a local set in front of the loops that is only used as `(f32)div` inside them; `f32 y0;` declared in front of the first division puts it before the divisor on the stack.
 - For `Trans` of `espStrip`, found in `esp03::Trans` (66 to 94% with them): a variable that lies on the stack and is only written in one loop is one variable for both loops; an index that the game multiplies in each pass
   (`madd`) is a local set at the top of the body (`u32 p = j * 6 + first;`); `do { } while (0)` around the two TEX0 lines ends a part of the schedule there. Each `getParts()` with its `getWorldTranslation()` written out in both arms.
@@ -105,6 +105,11 @@
 - **31 December 2026, stopped by the user.** `espBase::detach` matches (`MtxInvertRigid`, an inline of `mtx.h`: with it the address of the matrix is made again behind the call). `calcCorner` and `TransEsp` match too;
   `stepColor` 96.5% there with it.
   `espBase::init`: also excluded `const` for min and max, a pointer to the two, `switch` on `m_TransType`, one pair of variables for all arms. Not begun with the option: `esp31`, `esp36`, `esp21`, `espSys`, `esp07::Trans`, `esp06::blur`.
+- **31 December 2026, with the option:** `esp03::Trans` matches: `DISPLAY_W` in the value of FRAME read through `DisplayW()` (`display.h`), `data` before `addr`, no `do { } while (0)`. Sign: the `lui` of `DISPLAY_W` stands two or three
+  places in front of its `lw`, with the number of the register between them. Try `DisplayW()` / `DisplayH()` wherever only the lines of a FRAME or XYZ are in another order.
+  `esp07::Trans` 98.48%, `esp06::blur` 91.74%, `esp03::setup` 99.02% (99.63% with another order): the heads of the drafts say what is measured. `esp06::blur`: the order of the first statements of `PUT_QUAD` decides.
+  A constant that lies in two registers (one out of the loop, one not) = a border between its two uses that is gone later: a test the compiler can answer, with `else`.
+  Not touched in this round: `espBase::init`, `stepColor`.
 - **31 December 2026, later:** whole now: `espStrip`, `esp21`, `esp36`; `esp31` but `setup` (matches with `itof`, `process/leads/asm_itof_esp31.md`), `espSys` but `joinFree`. What gave them:
   `VecScale(pull.v, way.v, q)` / `MtxApply(place.v, mtx.m, radius.v)` of `mtx.h` (arrays by reference) in place of `sceVu0...`: the address on the stack is made anew for the call and not kept in a saved register over the loop;
   `checkFlag(FLAG_FLIP_S)` for the first of two tests and plain `m_Flag & FLAG_FLIP_T` for the second one: the constant keeps its own register;
