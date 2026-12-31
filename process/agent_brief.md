@@ -62,7 +62,7 @@ only the file for the class of difference that `try.py` names.
    Before a landing read your own diff in `src/` and `include/`: no word about matching, drafts, tools or what was tried.
 8. Marks: `/* FAKE: why */` for a form nobody would write (first look for the missing helper, class or
    type; a `goto` is such a form). `/* GUESS: ... */` for what the game does not prove.
-   An unused local whose space is in the game's stack frame is no FAKE (the comment `not used` is enough); an unused variable that only steers the compiler is one.
+   An unused local whose space is in the game's stack frame is no FAKE (the comment `not used` is enough); an unused variable that only steers the compiler is one. So are an empty macro or `if`, a `switch` whose result nobody uses and a clamp that never acts, if we invented them: a mark goes only when a programmer would have written the form for what the function does.
 
 **The 15 causes behind most misses**
 1. A repeated group of instructions, or a value loaded twice: a small inline getter, setter or macro. Look for the existing one.

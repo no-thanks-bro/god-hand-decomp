@@ -4,7 +4,6 @@
 #include "cGameObj.h"
 #include "cPlBase.h"
 #include "cSubScr.h"
-#include "debugCode.h"
 #include "fpu.h"
 #include "gp.h"
 #include "include_asm.h"
@@ -1257,14 +1256,16 @@ int ChkLine(const cVec &from, const cVec &to, cVec *pHit, cVec *pNormal, u32 mas
         }
         /* piece by piece, so that few cells have to be searched */
         f32 step = 8.0f / length;
-        DEBUG_CODE();
+        /* FAKE: the three empty loops; the game's code is in the order that they give, as if a macro without contents stood there */
+        do { } while (0);
         if (step > 1.0f) {
             step = 1.0f;
         } else {
+            do { } while (0);
             if (step <= 0.0f) {
                 return 0;
             }
-            DEBUG_CODE();
+            do { } while (0);
         }
         f32 start = 0.0f;
         f32 end = step;

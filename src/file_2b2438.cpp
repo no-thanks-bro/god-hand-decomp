@@ -306,7 +306,7 @@ void MessScript::beginPage() {
         }
         m_pVoiceData = data;
     }
-    /* with an object or without: the game still asks it here, but the number is the same */
+    /* GUESS: with an object or without; the game still reads m_pObj here, but the number is the same */
     if (m_pObj != NULL) {
         field_0x88 = 0xFFFF;
     } else {

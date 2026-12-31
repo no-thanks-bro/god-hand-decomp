@@ -20,10 +20,8 @@ The marks that are not named here were not tried in this round (`DogRace`, `IK`,
 ## Second round, 31 December 2026: solved
 
 - `cModel::addOtMeshScr`: the inline `addOtPacket()` with `&m_Gs[frame]` and `&m_Gs[frame].last` as arguments.
-- `cEm00::func_00249960`, `pl00::checkPlCamera`: a `switch` on a member with three cases that set a local nobody uses. It keeps the address of the object in a register and is gone at the end (two cases are not enough).
-- `ChkLine` (2), `cBgm::UpdateLevel`, `cScenario::execUpCut`: an empty macro at a place where an output for tests could stand: `DEBUG_CODE()` of `include/debugCode.h` (GUESS).
-  The empty loop in `leave()` of r501 stands for the same.
-- `DogRace::moveBet`: `if (flag) { }` with an empty body; with an empty loop in it the address of the flag is gone.
+- **Taken back by the main session** (they only steer the compiler, under another name; the marks stand again): an unused `switch` with invented cases (`cEm00::func_00249960`, `pl00::checkPlCamera`), an invented empty macro `DEBUG_CODE()`
+  (`ChkLine`, `UpdateLevel`, `execUpCut`), an `if` with an empty body (`DogRace::moveBet`). A form is natural only when a programmer would have written it for what the function does.
 - Both arms equal, or a result thrown away, while the game still has the test or the load (`makeMeshVertexPacketSkin`, `beginPage`, the three depth filters): left over by the programmers, no FAKE.
 - `classFADE::move`: the file is not optimised, so the `goto` into the other branch is proven.
 

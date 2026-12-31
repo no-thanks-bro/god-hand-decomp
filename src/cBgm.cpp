@@ -3,7 +3,6 @@
 #include "cBgm.h"
 #include "cBgmData.h"
 #include "cSnd.h"
-#include "debugCode.h"
 #include "include_asm.h"
 #include "string.h"
 
@@ -215,7 +214,8 @@ int cBgm::UpdateLevel() {
         if (!m_pLevel) {
             return set;
         }
-        DEBUG_CODE();
+        do {
+        } while (0); /* FAKE: the last line of the game's function is aligned like one behind a loop, but there is no loop */
         m_Level = m_pLevel->m_Level;
     }
     return set;

@@ -300,9 +300,7 @@ void DogRace::moveBet() {
         break;
     case BET_SELECT:
         moveTestKey();
-        if (bitCkTop(Sys.m_Flag58c, 0)) {
-            /* GUESS: the test; the game still takes the address of the flags here, what was done with them is gone */
-        }
+        bitCkTop(Sys.m_Flag58c, 0); /* FAKE: the game takes the address of this flag here; what it asked for is gone */
         if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             if (Sys.m_Key.m_Onon & KEY_LIST_UP) {
                 m_Select--;
