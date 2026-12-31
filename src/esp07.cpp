@@ -94,7 +94,7 @@ void esp07::Trans() {
         g_EspCornerQ[1] = 1.0f;
         g_EspCornerQ[2] = 1.0f;
         g_EspCornerQ[3] = 1.0f;
-        /* what is left of the fade of the other effects. GUESS: this test; one with an `else` whose answer is always the same stood here */
+        /* FAKE: a limit for a number that is always 1; only the second register for 1.0f shows that a test with an `else` stood here */
         if (rate > 1.0f) {
             rate = 1.0f;
         } else if (rate < 0.0f) {

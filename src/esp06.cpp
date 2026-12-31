@@ -80,7 +80,10 @@ inline int calcGsY(int y) { return (y - DisplayH() / 2) * 16; }
         pQuad->regs = GLOW_QUAD_REGS;                                                                    \
         pQuad->prim = primitive;                                                                           \
         pQuad->tex0 = texture;                                                                             \
-        u64 rgbaq = SCE_GS_SET_RGBAQ((u8)(r), (u8)(g), (u8)(b), 0x80, PACKET_Q_ONE);                       \
+        u32 red = (u8)(r);                                                                                 \
+        u32 green = (u8)(g);                                                                               \
+        u32 blue = (u8)(b);                                                                                \
+        u64 rgbaq = SCE_GS_SET_RGBAQ(red, green, blue, 0x80, PACKET_Q_ONE);                                \
         pQuad->vertex[0].rgbaq = rgbaq;                                                                    \
         pQuad->vertex[1].rgbaq = rgbaq;                                                                    \
         pQuad->vertex[2].rgbaq = rgbaq;                                                                    \
@@ -168,6 +171,8 @@ void esp06::Trans() {
 void esp06::blur(int no, u32 dst, u32 src, int isX, int isY) {
     int i;
     f32 scale = 256.0f;
+    int w = GLOW_W;
+    int h = GLOW_H;
     u64 *p = (u64 *)Gp_alloc(0x1050);
     if (p == 0) {
         return;
@@ -180,30 +185,24 @@ void esp06::blur(int no, u32 dst, u32 src, int isX, int isY) {
     PUT_REG(p, SCE_GS_SET_ZBUF(GLOW_ZBUF, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
     PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_1);
     PUT_REG(p, SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80), SCE_GS_ALPHA_1);
-    /* FAKE: x1, u0, u1, y1 and v1 are worked out in more steps than anybody would write; only the constants in the loops show it */
     if (isX) {
         for (i = 0; i < WEIGHT_USUAL; i++) {
             int y0 = 0;
-            int y1 = GLOW_H;
+            int y1 = h;
             int v0 = 0;
-            int v1 = GLOW_H;
+            int v1 = h;
             int x0 = s_Offset[i];
-            int x1 = GLOW_W;
-            x1 += x0;
-            x1--;
+            int x1 = x0 + w - 1;
             int u0;
             int u1;
             if (x0 < 0) {
-                u0 = x0;
-                u0 = -u0;
-                u1 = GLOW_W - 1;
+                u0 = -x0;
+                u1 = w - 1;
                 x0 = 0;
             } else {
                 u0 = 0;
-                u1 = x0;
-                u1 = GLOW_W - 1 - u1;
-                x1 = GLOW_W;
-                x1--;
+                u1 = GLOW_W - 1 - x0;
+                x1 = w - 1;
             }
             PUT_QUAD(p, pQuad, pEnd, GLOW_PRIM, SCE_GS_SET_TEX0(src, GLOW_W / 64, SCE_GS_PSMCT32, 7, 7, 1, 0, 0, 0, 0, 0, 1), x0, y0, x1, y1, u0, v0, u1, v1,
                     s_Weight[i] * scale, s_Weight[i] * scale, s_Weight[i] * scale);
@@ -211,23 +210,21 @@ void esp06::blur(int no, u32 dst, u32 src, int isX, int isY) {
     } else if (isY) {
         for (i = 0; i < WEIGHT_USUAL; i++) {
             int x0 = 0;
-            int x1 = GLOW_W - 1;
+            int x1 = w - 1;
             int u0 = 0;
-            int u1 = GLOW_W - 1;
+            int u1 = w - 1;
             int y0 = s_Offset[i];
-            int y1 = GLOW_H;
-            y1 += y0;
+            int y1 = y0 + h;
             int v0;
             int v1;
             if (y0 < 0) {
                 v0 = -y0;
-                v1 = GLOW_H;
+                v1 = h;
                 y0 = 0;
             } else {
                 v0 = 0;
-                v1 = y0;
-                v1 = GLOW_H - v1;
-                y1 = GLOW_H;
+                v1 = GLOW_H - y0;
+                y1 = h;
             }
             PUT_QUAD(p, pQuad, pEnd, GLOW_PRIM, SCE_GS_SET_TEX0(src, GLOW_W / 64, SCE_GS_PSMCT32, 7, 7, 1, 0, 0, 0, 0, 0, 1), x0, y0, x1, y1, u0, v0, u1, v1,
                     s_Weight[i] * scale, s_Weight[i] * scale, s_Weight[i] * scale);
@@ -270,7 +267,7 @@ void esp06::drawGlow(eOtType type, int no, int isBlurred) {
         addr = isBlurred ? GLOW_ADDR_BLUR_XY : GLOW_ADDR;
         addr2 = 0;
     }
-    u8 color = (int)(m_Color.a * 128.0f);
+    u64 color = (u8)(m_Color.a * 128.0f);
     u64 *p = (u64 *)Gp_alloc(size * 16);
     u64 *pTop = p;
     if (p == 0) {
