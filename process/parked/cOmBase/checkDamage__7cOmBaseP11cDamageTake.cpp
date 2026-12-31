@@ -6,7 +6,7 @@
    Next: tools/lreg.py on the pseudo of `damage * 2`.
    Seen since: in the game the doubled damage is in $v0 right behind `lui $v0, %hi(g_HeatSys)`. Two temporaries of one block never follow each other in one register (the compiler lengthens
    their lives), so one of the two is not local to the block. 30 forms more excluded: getter for the damage by value and by reference, isHeat(), limit functions, flat returns, a result variable, ?: for the factor.
-   31 December 2026, 460 more forms (17 of the three tests x 20 of the doubling x 9 of the limit; labels by goto, do { } while (0), while, switch; helpers with several returns): 93.4% at best, always the same two places.
+   31 December 2026, 489 more texts, not every combination (forms of the three tests, of the doubling and of the limit; labels by goto, do { } while (0), while, switch; helpers with several returns): 93.4% at best, always the same two places.
    Reading of the two places (not proved): both want one label more at `lw $s0, 0x4C($s2)` or between the load of m_HeatMode and `sll`. A label there keeps $v0 "in use" for the delay slot (beql) and ends the block,
    so that the doubled damage may follow in $v0. It has to survive until the delay slots are filled; none of the forms above keeps one. Next: tools/lreg.py on that block. */
 #include "cOmBase.h"
