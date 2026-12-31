@@ -5,6 +5,8 @@
       against Ol40ShadowList (as in the game). So something (a label that goes away later) stands between initHp and the loop.
    Excluded: a getter with `int hp = 0` (all types of result, number, local; the counter goes away or the test stands twice), hp outside of the loop, a pointer to the table, switch, do, int i,
    the count in a local at the top (alone 94.6%, with the forms of hp 94.0 to 95.4%: the code stays the same), a getter with `return 0;` or `? :` (95.2%), a getter for initHp only, permute.py for 6 minutes (95.35%).
+   Also tried (31 December 2026, 160 mixtures): a getter for the value with `const u32 &` / `int` numbers, with the count as `const int &`, with `return 0;`, `? :`, a pointer; for the loop alone or for initHp too: 95.2 to 96.1%, the test then stands twice.
+   Next idea: what brought r300 taskMachines, an inline function with ONE `const int &` whose test is no part of the loop's own, or initHp in an own block of `cse`.
    Calculated: the game has one address of PartHp without a register of its own (made again at each use), so no second one is needed: it only has to lose against Ol40ShadowList. */
 int cOl40::Initialize() {
     cOmBase::Initialize();

@@ -17,4 +17,5 @@
   the game, then look for inline functions (`bool` getter: about 4 more each) or parameters (1 less for each that goes) that bring it. `BGM_HEAD`, `BGM_HIT` (the areas of the music) and `BGM_ROOM` (44 rooms, 0x3c3138) are written; `cSndTransferList` (`SndTransferList`, 0x603a40) stands in `cSndTransfer.h`.
 - What solved it: `cBgm::Suspend(flag, time)` and `Resume(set, clear, time)` with the time last; `checkFlag(bgm, flag)`, not a method (the leftovers of `cBgm` have none), for two tests in a row that the compiler must not join; `int GetUser(no)`; `cSys::getStage()`; `!hit->isOut()` for `lbu; xori 1; andi 1; bnez`.
 - `cSnd::GetBgmVolAdd` (0x2d2cf0) is the default of `m_DefVolAdd`; `InitRoom` calls it.
-- For the end of the file: its "BMH" (0x44d100) stands in front of the table of `SetBgmTbl` (0x44d110), in ours behind it: a function further up or an inline one has the text first.
+- `MoveRoomBgm` matches, all functions of `cSnd_2` are written: the first loop had to have 93 to 95 instructions in the first pass (`2` goes out in the second one only, `8`, 50 and 30 never); the four reasons to suspend a piece as
+  `if .. else if ..` with the same call in each bring 95. "BMH" stands in front of the table of `SetBgmTbl` because an inline function at the top of the file has it (`compareHeadName`).

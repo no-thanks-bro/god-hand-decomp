@@ -1,3 +1,4 @@
+#include <new>
 #include "Sys.h"
 #include "cBgm.h"
 #include "cBgmData.h"
@@ -34,6 +35,8 @@ struct BGM_ROOM {
     int m_BgmNo[BGM_STATE_NUM];
 };
 
+/* 0: the data is that of the music areas. GUESS: the name */
+inline int compareHeadName(const BGM_HEAD *pHead) { return strcmp(pHead->m_Name, "BMH"); }
 
 SDE_LONG_HED *cBgmData::GetHeadPtr() {
     if (!IsReady()) {
@@ -392,7 +395,130 @@ int cSnd::GetRoomBgmNo(u16 roomNo) {
 /* GUESS: the name */
 inline u32 checkFlag(const cBgm *bgm, u32 flag) { return bgm->m_Flag & flag; }
 
-INCLUDE_ASM(MoveRoomBgm__4cSnd);
+/* fades to the music that the room has now */
+void cSnd::MoveRoomBgm() {
+    cBgm *bgm;
+
+    m_RoomBgmWait--;
+    if (m_RoomBgmWait > 0) {
+        return;
+    }
+    m_RoomBgmWait = -1;
+    int no = GetRoomBgmNo(Sys.m_RoomNo);
+    if (no != BGM_REQ_ROOM && no != m_RoomBgmNo) {
+        for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
+            f32 time = 30.0f;
+            if (bgm->m_Step == cBgm::STEP_FADE_OUT || bgm->m_BgmNo == no) {
+                continue;
+            }
+            if (Sys.getStage() == 8 && no != BGM_NO_HEAT && no != BGM_NO_EM_1 && bgm->m_BgmNo != BGM_NO_EM_2E && no != BGM_NO_EM_1B) {
+                bgm->FadeOut(10.0f);
+                continue;
+            }
+            if (checkFlag(bgm, cBgm::FLAG_SUSPEND) || bgm->isFadeOut()) {
+                continue;
+            }
+            if (bgm->m_BgmNo == BGM_NO_EM_1 || bgm->m_BgmNo == BGM_NO_EM_2E) {
+                bgm->FadeOut(30.0f);
+                continue;
+            }
+            if (bgm->GetUser(3)) {
+                time = 70.0f;
+                m_ChangeWait = 50;
+            } else if (bgm->GetUser(5)) {
+                m_ChangeWait = 30;
+                bgm->FadeOut(40.0f);
+                continue;
+            } else {
+                m_ChangeWait = 0;
+            }
+            if (no == BGM_NO_HEAT) {
+                bgm->Suspend(cBgm::FLAG_SUSPEND_0, time);
+            } else if (no == BGM_NO_EM_1) {
+                bgm->Suspend(cBgm::FLAG_SUSPEND_0, time);
+            } else if (bgm->m_BgmNo == BGM_NO_EM_2E) {
+                bgm->Suspend(cBgm::FLAG_SUSPEND_0, time);
+            } else if (no == BGM_NO_EM_1B) {
+                bgm->Suspend(cBgm::FLAG_SUSPEND_0, time);
+            } else {
+                bgm->FadeOut(time);
+            }
+        }
+        m_ChangeWait--;
+        if (m_ChangeWait <= 0) {
+            int found = 0;
+            m_ChangeWait = 0;
+            m_RoomBgmNo = no;
+            for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
+                if (bgm->m_Step != cBgm::STEP_FADE_OUT && bgm->m_BgmNo == m_RoomBgmNo && !bgm->GetUser(5)) {
+                    if (bgm->m_Flag & cBgm::FLAG_SUSPEND) {
+                        found = 1;
+                        if (bgm->m_Flag & cBgm::FLAG_SUSPEND_1) {
+                            bgm->Resume(0x400000, cBgm::FLAG_SUSPEND_1, 15.0f);
+                        }
+                        if (bgm->m_Flag & cBgm::FLAG_SUSPEND_0) {
+                            bgm->Resume(0x200000, cBgm::FLAG_SUSPEND_0, 40.0f);
+                        }
+                    }
+                }
+            }
+            if (!found) {
+                bgm = GetFreeBgm();
+                if (bgm) {
+                    bgm->Start(0, m_RoomBgmNo, cBgm::KIND_EVENT, 0xFFFFFFFF, 0, 0);
+                    bgm->setOutVol(0.0f, -1);
+                    bgm->FadeIn(40.0f);
+                }
+            }
+        }
+    }
+    if (Sys.m_RoomNo != 0) {
+        if (!g_HeatSys.isHeatMode()) {
+            for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
+                if (bgm->m_Step != cBgm::STEP_FADE_OUT && bgm->m_BgmNo == BGM_NO_HEAT && !bgm->isFadeOut()) {
+                    bgm->FadeOut(60.0f);
+                }
+            }
+        }
+        if (GetEmBgmNo() == BGM_REQ_ROOM || (m_BgmState == BGM_STATE_1 && (Sys.m_RoomNo == 0x604 || Sys.m_RoomNo == 0x606))) {
+            for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
+                if (bgm->m_Step != cBgm::STEP_FADE_OUT && !bgm->isFadeOut()) {
+                    if (bgm->m_BgmNo == BGM_NO_EM_1 || bgm->m_BgmNo == BGM_NO_EM_2E || bgm->m_BgmNo == BGM_NO_EM_1B) {
+                        bgm->FadeOut(20.0f);
+                    }
+                }
+            }
+        }
+        if (m_BgmState != BGM_STATE_1 && (Sys.m_RoomNo == 0x604 || Sys.m_RoomNo == 0x606)) {
+            for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
+                if (bgm->m_Step != cBgm::STEP_FADE_OUT && !bgm->isFadeOut() && bgm->m_BgmNo == BGM_NO_BATTLE) {
+                    bgm->FadeOut(20.0f);
+                }
+            }
+        }
+    }
+    if (m_SuspendFlag & SUSPEND_START) {
+        for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
+            if (bgm->m_Step != cBgm::STEP_FADE_OUT && bgm->m_BgmNo == m_RoomBgmNo) {
+                if (!checkFlag(bgm, cBgm::FLAG_SUSPEND_0) && !checkFlag(bgm, 0x20000)) {
+                    bgm->Fade(0.2f, 10.0f);
+                    bgm->m_Flag |= 0x20000;
+                    bgm->ClearFlag(0x40000);
+                }
+            }
+        }
+    } else {
+        for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
+            if (bgm->m_Step != cBgm::STEP_FADE_OUT && bgm->m_BgmNo == m_RoomBgmNo) {
+                if (!checkFlag(bgm, cBgm::FLAG_SUSPEND_0) && !checkFlag(bgm, 0x40000)) {
+                    bgm->Fade(1.0f, 10.0f);
+                    bgm->m_Flag |= 0x40000;
+                    bgm->ClearFlag(0x20000);
+                }
+            }
+        }
+    }
+}
 
 void cSnd::BattleBgmAllPause(f32 a) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
@@ -671,7 +797,7 @@ void cSnd::MoveBgmHit() {
     if (!m_pBgmHead) {
         return;
     }
-    if (strcmp(m_pBgmHead->m_Name, "BMH") != 0) {
+    if (compareHeadName(m_pBgmHead) != 0) {
         m_pBgmHead = 0;
         return;
     }
@@ -887,7 +1013,7 @@ void cSnd::MoveBgmHit() {
 }
 
 void cSnd::BgmHitBeSet(bool on, u16 a) {
-    if (!m_pBgmHead || strcmp(m_pBgmHead->m_Name, "BMH") != 0 || m_pBgmHead->m_Version != 1.3f) {
+    if (!m_pBgmHead || compareHeadName(m_pBgmHead) != 0 || m_pBgmHead->m_Version != 1.3f) {
         return;
     }
     if (m_pBgmHead->m_HitNum == 0) {
@@ -906,7 +1032,7 @@ void cSnd::BgmHitBeSet(bool on, u16 a) {
 }
 
 f32 cSnd::GetBgmVolAdd() {
-    if (m_pBgmHead && strcmp(m_pBgmHead->m_Name, "BMH") == 0 && m_pBgmHead->m_Version == 1.3f) {
+    if (m_pBgmHead && compareHeadName(m_pBgmHead) == 0 && m_pBgmHead->m_Version == 1.3f) {
         return m_pBgmHead->m_VolAdd;
     }
     return 0.018f;
