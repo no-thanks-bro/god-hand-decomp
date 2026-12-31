@@ -1927,7 +1927,7 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
                     t = f.read()
                 k = t.find("#define %s(" % name) if name in R.MACROS else max(t.find("%s%s(" % (c, name)) for c in " &*")
                 cases += [("the header itself", rel, t, ""),
-                          ("a second one behind it in the header", rel, t.replace("\n#endif", "\ninline void f() {\n    asm(\"nop\");\n}\n\n#endif", 1), "")]
+                          ("a second one behind it in the header", rel, t.replace("\n#endif", "\ninline void f() {\n    asm(\"nop\");\n}\n\n#endif", 1) if rel.endswith(".h") else t + "\ninline void f() {\n    asm(\"nop\");\n}\n", "")]
                 check("check_rules.py: %s stands in %s" % (name, rel), k > 0)
             for what, r, t, want in cases:
                 got = list(R.check_asm(r, t, listed))

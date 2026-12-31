@@ -41,3 +41,5 @@ instruction into the slot of a likely branch. With `bc1t` the assembler writes `
 `"cvt.w.s $f0, %1; cvt.s.w $f1, $f0; mfc1 %0, $f0; c.eq.s $f1, %1; bc1tl 1f; addiu %0, %0, 1; 1:" : "=r"(n) : "f"(x) : "$f0", "$f1"`.
 $f0 for the whole number and one block for one conversion are the way of `fpuTruncate()` and `ftoi()`: the same family. For an x below zero it would be wrong (-1.5 gives 0), which is why the test stands in front of it.
 Advice: allow it as `fpuCeil()` in `include/fpu.h` (GUESS for the name), used here only.
+
+**Decided by the main session, 31 December 2026: allowed**, as the four conditions hold and two agents could not refute it; one place, and nothing else may use it. The name and the text are a GUESS.

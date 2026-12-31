@@ -83,6 +83,9 @@ ORDINARY = {
     "ftoi": ("include/fpu.h", '__asm__ __volatile__("cvt.w.s %0, %0\\n"\n "mfc1 %1, %0" : "=f"(x), "=r"(r) : "0"(x) : "memory")'),
     "fpuTruncate": ("include/fpu.h", '__asm__ __volatile__("cvt.w.s $f0, %1\\n"\n "cvt.s.w %0, $f0" : "=f"(r) : "f"(x) : "$f0", "memory")'),
     "fpuFraction": ("include/fpu.h", '__asm__ __volatile__("cvt.w.s $f0, %1\\n"\n "cvt.s.w $f0, $f0\\n"\n "sub.s %0, %1, $f0" : "=f"(r) : "f"(x) : "$f0", "memory")'),
+    "fpuCeil": ("include/fpu.h", '__asm__ __volatile__("cvt.w.s $f0, %1\\n"\n "cvt.s.w $f1, $f0\\n"\n "mfc1 %0, $f0\\n"\n "c.eq.s $f1, %1\\n"\n "bc1tl 1f\\n"\n "addiu %0, %0, 1\\n"\n "1:" '
+                ': "=r"(r) : "f"(x) : "$f0", "$f1")'),
+    "randToFloat": ("src/dbObj.cpp", '__asm__ __volatile__(".set noreorder\\n"\n "mtc1 %1, $f4\\n"\n "cvt.s.w %0, $f4\\n"\n ".set reorder" : "=f"(r) : "r"(x) : "$f4")'),
     # the macro of the console's development kit for the end of an interrupt handler
     "ExitHandler": ("include/eekernel.h", '__asm__ __volatile__("sync\\n ei")'),
     # vector instructions, but in the member itself: a helper that it calls gives other code

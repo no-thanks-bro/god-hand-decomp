@@ -290,7 +290,24 @@ u32 genrand_int32() {
     return y;
 }
 
-INCLUDE_ASM(genrand_real__Fv);
+/* GUESS: the name, and the text around the two instructions; no other place converts a number in this way */
+inline f32 randToFloat(int x) {
+    f32 r;
+    __asm__ __volatile__(
+        ".set noreorder\n"
+        "mtc1 %1, $f4\n"
+        "cvt.s.w %0, $f4\n"
+        ".set reorder"
+        : "=f"(r)
+        : "r"(x)
+        : "$f4");
+    return r;
+}
+
+/* a number from 0 to 1 */
+f32 genrand_real() {
+    return randToFloat(genrand_int32() >> 1) * (1.0f / 2147483648.0f);
+}
 
 void *operator new(size_t size) {
     return _MemoryAlloc(size, 16, *MemDefalutHeapPtr);
@@ -1267,3 +1284,5 @@ cObj *newEventObjData(eObjId id, eObjId id2) {
     }
     return pObj;
 }
+
+INCLUDE_DATA

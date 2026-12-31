@@ -12,7 +12,7 @@ byte-identical copy of the original code. Work in progress.
 </picture>
 
 <!-- progress:begin -->
-**99.76%** of the game's code is matching C: 6,313 of 6,329 functions, 2,532,700 of 2,538,808 bytes.
+**99.79%** of the game's code is matching C: 6,315 of 6,329 functions, 2,533,468 of 2,538,808 bytes.
 
 Not part of this number: 18 functions (1,380 bytes) that are written in assembly in the original game too, for the vector unit of the PS2, not in C++. 18 of them (1,380 bytes) are done.
 <!-- progress:end -->
@@ -42,6 +42,10 @@ everything around them is C++. The only other assembly in the source are the fun
   nothing moves past them and the memory is read again behind them, which no C++ form gives; `ftoi` does the same.
   `fpuAbs`: the size of a number without its sign. The compiler makes the same instruction from `fabsf`, but moves it among its
   neighbours; in five functions of five files, and in pieces of others, nothing in the game moves past it.
+  `fpuCeil`: a number rounded up, in `getMotionCurve` only. It ends with a jump of the kind "likely" whose slot is empty; the compiler
+  takes this jump only when it has an instruction for the slot, and the other 13,291 of the game have one.
+- [src/dbObj.cpp](src/dbObj.cpp), `randToFloat`: a whole number as `f32` through two registers without a pause between them, in
+  `genrand_real` only. The compiler always takes one register or adds a `nop`.
 - [include/eekernel.h](include/eekernel.h), `ExitHandler`: the macro of the console's development kit for the end of an interrupt
   handler, `sync` and `ei`. The compiler has neither; both handlers of the game end with it.
 

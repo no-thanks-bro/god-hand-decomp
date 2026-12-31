@@ -107,16 +107,6 @@ inline f32 hermiteTrack(f32 t, f32 from, f32 to, f32 fromSpeed, f32 toSpeed) {
     return (2.0f * t3 - 3.0f * t2) * from + from + to * (-(2.0f * t3) + 3.0f * t2) + fromSpeed * rate + toSpeed * (t3 - t2);
 }
 
-/* does it or a part above it turn by m_TurnY? */
-inline bool isPartsTurned(cParts *parts) {
-    for (; parts; parts = parts->m_pParentParts) {
-        if (parts->m_PartsFlag & (1 << cParts::PARTS_TURN_Y)) {
-            return true;
-        }
-    }
-    return false;
-}
-
 /* a time that is counted in frames of 1/30 second, in frames of the game. GUESS: the name */
 inline f32 getFrameNum(f32 time) {
     if (Sys.m_FrameRate == 1) {
@@ -863,7 +853,64 @@ void initMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track) {
     }
 }
 
-INCLUDE_ASM(getMotionCurve__FP12MOTION_CURVEPvP12MOTION_TRACKf);
+f32 getMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track, f32 frame) {
+    if (curve->m_Type == TRACK_CONST) {
+        return curve->m_From;
+    }
+    bool isNew = false;
+    u32 no = 0;
+    if (!(frame < 0.0f)) {
+        no = fpuCeil(frame);
+    }
+    if (frame < curve->m_FrameFrom) {
+        initMotionCurve(curve, pMotion, track);
+    }
+    switch (curve->m_Type) {
+    case TRACK_KEY_8:
+        while (curve->m_FrameTo < no) {
+            TRACK_KEY8 *key = (TRACK_KEY8 *)curve->m_pKey;
+            isNew = true;
+            curve->m_FrameFrom = curve->m_FrameTo;
+            curve->m_pKey = &key[1];
+            curve->m_FrameTo += key[1].m_Frame;
+        }
+        break;
+    case TRACK_KEY_16:
+        while (curve->m_FrameTo < no) {
+            TRACK_KEY16 *key = (TRACK_KEY16 *)curve->m_pKey;
+            isNew = true;
+            curve->m_pKey = &key[1];
+            curve->m_FrameFrom = curve->m_FrameTo;
+            curve->m_FrameTo = key[1].m_Frame;
+        }
+        break;
+    case TRACK_KEY_F:
+        while (curve->m_FrameTo < no) {
+            TRACK_KEY_FLOAT *key = (TRACK_KEY_FLOAT *)curve->m_pKey;
+            isNew = true;
+            curve->m_pKey = &key[1];
+            curve->m_FrameFrom = curve->m_FrameTo;
+            curve->m_FrameTo = key[1].m_Frame;
+        }
+        break;
+    }
+    if (isNew) {
+        readMotionCurveKeys(curve);
+    }
+    if (curve->m_FrameFrom == frame) {
+        return curve->m_From;
+    }
+    if (curve->m_FrameTo == frame) {
+        return curve->m_To;
+    }
+    switch (curve->m_Type) {
+    case TRACK_KEY_8:
+    case TRACK_KEY_16:
+    case TRACK_KEY_F:
+        return hermite((frame - curve->m_FrameFrom) / (curve->m_FrameTo - curve->m_FrameFrom), curve->m_From, curve->m_To, curve->m_SpeedFrom, curve->m_SpeedTo);
+    }
+    return curve->m_From;
+}
 
 /* the values of the two keys around the present frame */
 void readMotionCurveKeys(MOTION_CURVE *curve) {
@@ -959,3 +1006,5 @@ void Quaternion::SetRotationMatrix(const cMatrix &mtx) {
         v[k] = (mtx.m[i][k] + mtx.m[k][i]) * s;
     }
 }
+
+INCLUDE_DATA

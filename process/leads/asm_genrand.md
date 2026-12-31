@@ -35,3 +35,5 @@ Against it: one place only, so nothing independent confirms the text, and it is 
 Against the text: these match equally: `noreorder` with or without the clobber `"$f4"` or `"memory"`; the shift by 1 inside the block; written directly in the function; `mtc1 %1, $4; cvt.s.w %0, $f4` without `noreorder`. Not: with the product inside (80.0), a temporary chosen by the compiler (84.6: `$f0`),
 two statements (84.6), not `volatile` (69.2). The game's other hand-written `mtc1; cvt.s.w` (`Adjust_theta`) stands in `reorder` and has its `nop`.
 If it is accepted: only the pair, `volatile`, clobber `"$f4"`, marked `GUESS` for its text, used here and nowhere else; `itof()` stays as it is.
+
+**Decided by the main session, 31 December 2026: allowed**, as the four conditions hold and two agents could not refute it; one place, and nothing else may use it. The name and the text are a GUESS.

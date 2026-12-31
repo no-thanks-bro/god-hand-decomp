@@ -61,6 +61,23 @@ inline f32 fpuFraction(f32 x) {
     return r;
 }
 
+/* The next whole number that is not below x, for an x that is not below zero */
+inline int fpuCeil(f32 x) {
+    int r;
+    __asm__ __volatile__(
+        "cvt.w.s $f0, %1\n"
+        "cvt.s.w $f1, $f0\n"
+        "mfc1 %0, $f0\n"
+        "c.eq.s $f1, %1\n"
+        "bc1tl 1f\n"
+        "addiu %0, %0, 1\n"
+        "1:"
+        : "=r"(r)
+        : "f"(x)
+        : "$f0", "$f1");
+    return r;
+}
+
 /* The size of x without its sign; unlike fabsf() it stays at its place between the other instructions */
 inline f32 fpuAbs(f32 x) {
     f32 r;
