@@ -6,6 +6,7 @@
 
 /* the state of the GS */
 #define GS_CSR ((volatile u64 *)0x12001000)
+#define GS_BUSDIR ((volatile u64 *)0x12001040) /* 1: from the GS to the memory */
 
 struct sceGifTag {
     u64 NLOOP : 15;

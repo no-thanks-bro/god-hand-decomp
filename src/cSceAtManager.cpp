@@ -161,7 +161,7 @@ int cSceAtUnit::isHit(eScehitType type) {
     case SCE_HIT_2:
         return bitCkTop(flag, HIT_BIT_LEAVE);
     case SCE_HIT_3:
-        return bitCkTop(flag, HIT_BIT_ON) ^ bitCkTop(flag, HIT_BIT_OLD);
+        return bitCkTop(flag, HIT_BIT_ON) != bitCkTop(flag, HIT_BIT_OLD);
     case SCE_HIT_4:
         return bitCkTop(flag, HIT_BIT_PUSH);
     case SCE_HIT_5:

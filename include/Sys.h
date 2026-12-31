@@ -175,6 +175,6 @@ extern cSys Sys;
 inline cSys *getSys() { return &Sys; } /* GUESS: the name */
 
 /* GUESS: the name; 14: classFADE stands still */
-inline u8 stopCk(u32 no) { return bitCkTop(&Sys.m_StopFlag2, no); }
+inline bool stopCk(u32 no) { return bitCkTop(&Sys.m_StopFlag2, no); }
 
 #endif

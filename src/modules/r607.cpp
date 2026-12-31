@@ -93,8 +93,9 @@ inline cR607 *&Room() { return pRoom; }
 inline bool ckRoomFlag(int no) {
     if (no < 32) {
         return bitCkTop(&g_RoomSave.m_pSave->m_Flag, no);
+    } else {
+        return false;
     }
-    return false;
 }
 inline void onRoomFlag(int no) {
     if (no < 32) {

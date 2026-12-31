@@ -29,7 +29,57 @@ void classFADE::start(u32 priority, u32 status, u32 blend, u32 from, u32 to, u32
     setOt(OT_TYPE_7, 1);
 }
 
-INCLUDE_ASM(move__9classFADE);
+void classFADE::move() {
+    int d;
+    u8 r, g, b, a;
+    u32 color;
+
+    if (stopCk(14)) {
+        return;
+    }
+    if (!(m_Status & FADE_ON)) { 
+        return;
+    }
+    if (m_Time == m_Count) {
+        if (!(m_Status & FADE_KEEP)) {
+            m_Status = 0;
+        } else {
+            m_Status |= FADE_END;
+        }
+        r = m_To.c.r;
+        g = m_To.c.g;
+        b = m_To.c.b;
+        a = m_To.c.a;
+        goto draw; /* FAKE: a jump into the other branch; the code of this file is not optimised and shows it */
+    } else {
+        r = m_From.c.r;
+        d = m_To.c.r - r;
+        r += m_Count * d / m_Time;
+        g = m_From.c.g;
+        d = m_To.c.g - g;
+        g += m_Count * d / m_Time;
+        b = m_From.c.b;
+        d = m_To.c.b - b;
+        b += m_Count * d / m_Time;
+        a = m_From.c.a;
+        d = m_To.c.a - a;
+        a += m_Count * d / m_Time;
+        m_Count++;
+    draw:
+        GP_INFO info;
+        info.m_Flag = GP_INFO::TEST | GP_INFO::ALPHA;
+        if (m_Status & FADE_NO_ZTEST2) {
+            info.m_Test = 0x30000;
+        } else if (m_Status & FADE_NO_ZTEST) {
+            info.m_Test = 0x30000;
+        } else {
+            info.m_Test = 0x70000;
+        }
+        info.m_Alpha = m_Alpha;
+        color = (a << 24) | (b << 16) | (g << 8) | r;
+        Gp_draw_rect(m_X, m_Y, 0xFFFFL - m_Priority, m_W, m_H, color, 0.0f, &info, m_OtType, m_OtNo, 0);
+    }
+}
 
 void classFADE::kill() {
     m_Status = 0;
@@ -47,8 +97,3 @@ void classFADE::setOt(eOtType type, u32 no) {
 void classFADE::init() {
 }
 
-INCLUDE_ASM(stopCk__FUi);
-
-INCLUDE_ASM(__7GP_INFO);
-
-INCLUDE_ASM(bitCkTop__FPCUiUi);
