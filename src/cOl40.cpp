@@ -28,7 +28,119 @@ cOl40::~cOl40() {
     EspSys.effDataRelease(eEffDataType_Ol40);
 }
 
-INCLUDE_ASM(Initialize__5cOl40);
+int cOl40::Initialize() {
+    cOmBase::Initialize();
+
+    cVec size(2.2f, 1.8f, 5.0f);
+    {
+        cVec box(size.x, size.y, size.z);
+        cVec ofs(0.0f, 0.0f, 0.0f);
+
+        m_pDamageTake[PART_ALL] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        if (m_pDamageTake[PART_ALL]) {
+            m_pDamageTake[PART_ALL]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+            m_pDamageTake[PART_ALL]->m_Flag |= 1;
+        }
+    }
+    {
+        cVec box(size.x, size.y, 1.5f);
+        cVec ofs(0.0f, 0.0f, 1.75f);
+        m_pDamageTake[PART_FRONT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        if (m_pDamageTake[PART_FRONT]) {
+            m_pDamageTake[PART_FRONT]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+            m_pDamageTake[PART_FRONT]->m_Flag |= 1;
+        }
+    }
+    {
+        cVec box(size.x, size.y, 1.2f);
+        cVec ofs(0.0f, 0.0f, -1.9f);
+        m_pDamageTake[PART_BACK] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        if (m_pDamageTake[PART_BACK]) {
+            m_pDamageTake[PART_BACK]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+            m_pDamageTake[PART_BACK]->m_Flag |= 1;
+        }
+    }
+    {
+        cVec box(0.5f, size.y, 2.3f);
+        cVec ofs(-0.85f, 0.0f, -0.15f);
+        m_pDamageTake[PART_LEFT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        if (m_pDamageTake[PART_LEFT]) {
+            m_pDamageTake[PART_LEFT]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+            m_pDamageTake[PART_LEFT]->m_Flag |= 1;
+        }
+    }
+    {
+        cVec box(0.5f, size.y, 2.3f);
+        cVec ofs(0.85f, 0.0f, -0.15f);
+        m_pDamageTake[PART_RIGHT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        if (m_pDamageTake[PART_RIGHT]) {
+            m_pDamageTake[PART_RIGHT]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+            m_pDamageTake[PART_RIGHT]->m_Flag |= 1;
+        }
+    }
+    {
+        cVec box(size.x - 0.2f, 1.0f, 1.2f);
+        cVec ofs(0.0f, 1.0f, 0.9f);
+        m_pDamageTake[PART_TOP_FRONT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        if (m_pDamageTake[PART_TOP_FRONT]) {
+            m_pDamageTake[PART_TOP_FRONT]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+            m_pDamageTake[PART_TOP_FRONT]->m_Flag |= 1;
+        }
+    }
+    {
+        cVec box(size.x - 0.2f, 1.0f, 1.7f);
+        cVec ofs(0.0f, 1.0f, -0.5f);
+        m_pDamageTake[PART_TOP_BACK] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        if (m_pDamageTake[PART_TOP_BACK]) {
+            m_pDamageTake[PART_TOP_BACK]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+            m_pDamageTake[PART_TOP_BACK]->m_Flag |= 1;
+        }
+    }
+    {
+        cVec box(size.x, 20.0f, size.z);
+        box += 0.1f;
+        cVec ofs(0.0f, 10.0f, 0.0f);
+        cVec rot(0.0f, 0.0f, 0.0f);
+        AK_HIT_INFO attr[] = {
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_FLOOR, 0x10 },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_CEILING, 0x10 },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x10 },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x10 },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x10 },
+            { AK_HIT_INFO::MATERIAL_NONE, AK_HIT_INFO::KIND_WALL, 0x10 }
+        };
+        const cMatrix *mtx = &m_Mtx;
+        g_CollScr.createBox(this, mtx, ofs, rot, box, attr[0], attr[1], attr[2], attr[3], attr[4], attr[5]);
+    }
+    m_ModelFlag |= 0x10000;
+    m_OmFlag |= 0x1588;
+    KageInit(m_Kage, Ol40ShadowList);
+    m_BaseFlag |= BASE_SHADOW_PARTS;
+    initHp(this, PartHp[PART_ALL]);
+    for (u32 i = 0; i < PART_NUM; i++) {
+        setPartHp(i, PartHp[i]);
+    }
+    setBodyLook(LOOK_WHOLE);
+    setFrontLook(LOOK_WHOLE);
+    setBackLook(LOOK_WHOLE);
+    setLeftLook(LOOK_WHOLE);
+    setRightLook(LOOK_WHOLE);
+    setTopFrontLook(LOOK_WHOLE);
+    setBackGlassLook(LOOK_WHOLE);
+    setLeftGlassLook(LOOK_WHOLE);
+    setRightGlassLook(LOOK_WHOLE);
+    setTopBackLook(LOOK_WHOLE);
+    for (u32 i = 0; i < PART_NUM; i++) {
+        m_PartStep[i] = 0;
+        m_IsBroken[i] = 0;
+    }
+    EspSys.effDataRegist(eEffDataType_Ol40, (void *)(m_pData[3] + (u32)m_pData));
+    if (getParts(PARTS_BODY)) {
+        m_BodyPos = getParts(PARTS_BODY)->getLocalTranslation();
+        m_BodyRot = cVec(getParts(PARTS_BODY)->m_Rot);
+    }
+    return 1;
+}
 
 void cOl40::Move() {
     if (moveBegin()) {

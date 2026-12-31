@@ -94,9 +94,9 @@ void SetMotion(cGameObj *obj, u32 no, u32 blend, u32 flag, f32 frame, u16 mode, 
 void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *parent);
 
 /* GUESS: the name */
-inline void initHp(cGameObj *obj, s16 hp) {
+inline void initHp(cGameObj *obj, int hp) {
     obj->m_HpMax = hp;
-    obj->m_Hp = hp;
+    obj->setHp(hp);
 }
 
 /* GUESS: the name */

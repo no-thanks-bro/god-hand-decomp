@@ -27,24 +27,24 @@ int cEm3f::Initialize() {
     set.m_Pos.y = 0.0f;
     set.m_Pos.z = 0.0f;
     set.m_AngY = 0.0f;
-    if (initModel()) {
-        cEmBase::setup(&set, 0);
-        m_pParent = 0;
-        m_ParentParts = 0;
-        calcParts();
-        m_IK.InverseKinematics(this);
-        calcWorldParts();
-        m_HpBarOff = 1;
-        m_RaderMark = -1;
-        g_CollSolidManage.SetActive(this, false);
-        setRotationOrder(4);
-        m_LockOff = 0;
-        initHp(this, 1);
-        field_0x1568 = 0;
-        field_0x1564 = 0.02f;
-        return 1;
+    if (!initModel()) {
+        return 0;
     }
-    return 0;
+    cEmBase::setup(&set, 0);
+    m_pParent = 0;
+    m_ParentParts = 0;
+    calcParts();
+    m_IK.InverseKinematics(this);
+    calcWorldParts();
+    m_HpBarOff = 1;
+    m_RaderMark = -1;
+    g_CollSolidManage.SetActive(this, false);
+    setRotationOrder(4);
+    m_LockOff = 0;
+    initHp(this, 1);
+    field_0x1568 = 0;
+    field_0x1564 = 0.02f;
+    return 1;
 }
 
 void cEm3f::Release() {
