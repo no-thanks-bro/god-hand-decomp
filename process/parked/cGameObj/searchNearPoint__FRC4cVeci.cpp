@@ -1,4 +1,8 @@
-/* 93.09% with the test in PathFinding::getPoint() written `if (isInRange(no, 0, m_PointNum) == false) return 0;` (90.32% with `!isInRange(..)`; `if (isInRange(..)) return &..;` and ?: 91.24%).
+/* 97.70% now (fpuAbs() is allowed); only point 2 is left. Five of the eleven functions of sort() match.
+   The other six: the game loads a NEAR_POINT argument from the stack in two halves (lwu, lwu, dsll32, or), ours with one ld. Excluded on small tests: 60 forms of the type (packed, bit fields, base classes,
+   unions, nested, volatile, const members, operator=, conversion) and 30 options. In the compiler the 64 bits are read as one whenever the argument stands in memory; with a constructor or a base class
+   the type goes by address. The two halves come only where a function returns the type by value (cSescr, 0x2c7e30), so perhaps an inline function that returns it stands in between.
+   93.09% with the test in PathFinding::getPoint() written `if (isInRange(no, 0, m_PointNum) == false) return 0;` (90.32% with `!isInRange(..)`; `if (isInRange(..)) return &..;` and ?: 91.24%).
    Needs cGame.h, cCollisionScroll.h, PathFinding.h. Open:
    1. abs.s of the height stands in front of the load of list[farthest].m_Dist, ours behind the first branch: solved by the helper of process/leads/asm_abs.md
       in place of fabsf (90.32% -> 94.93% with `!isInRange(..)`).
@@ -38,7 +42,7 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
     for (int i = 0; i < path->m_PointNum; i++) {
         PATH_POINT *point = path->getPoint(i);
         f32 dist = capVu0LengthSq(point->m_Pos - pos);
-        f32 height = fabsf(point->m_Pos.y - pos.y);
+        f32 height = fpuAbs(point->m_Pos.y - pos.y);
         if (dist < list[farthest].m_Dist && height < 1.0f) {
             list[farthest].m_pPoint = point;
             list[farthest].m_Dist = dist;

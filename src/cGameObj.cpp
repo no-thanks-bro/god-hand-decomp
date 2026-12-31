@@ -16,6 +16,8 @@
 PATH_POINT *searchNearPoint(const cVec &pos, int check);
 PATH_LINE *searchNearLine(const cVec &pos, int check);
 
+static const f32 FLT_MAX = 3.4028235e+38f;
+
 f32 Turn_dest(const f32 *pos, f32 angY, const f32 *tgt, f32 speed);
 
 inline u32 maskTest(u32 flag, u32 mask) { return flag & mask; }
@@ -158,7 +160,65 @@ u8 cGameObj::getRoutePos(cVec &pos) {
 
 INCLUDE_ASM(searchNearPoint__FRC4cVeci);
 
-INCLUDE_ASM(searchNearLine__FRC4cVeci);
+PATH_LINE *searchNearLine(const cVec &pos, int check) {
+    PathFinding *path = Game.getPath();
+    f32 dist[4] = {FLT_MAX, FLT_MAX, FLT_MAX, FLT_MAX};
+    PATH_LINE *list[4];
+    int no = 0;
+    memset(list, 0, sizeof(list));
+    for (int i = 0; i < path->m_LineNum; i++) {
+        PATH_LINE *line = path->getLine(i);
+        if (!bitCkTop(&line->m_Flag, PATH_LINE::ENABLE) && bitCkTop(&line->m_Flag, PATH_LINE::DISABLE)) {
+            continue;
+        }
+        LenPosLineReslt result;
+        f32 d = LengthPositionToGivenLine(pos, path->getPoint(line->m_PointNo[0])->m_Pos, path->getPoint(line->m_PointNo[1])->m_Pos, &result);
+        if (d < dist[no]) {
+            dist[no] = d;
+            list[no] = line;
+            no = 0;
+            for (int j = 1; j < 4; j++) {
+                if (dist[no] < dist[j]) {
+                    no = j;
+                }
+            }
+        }
+    }
+    if (check) {
+        for (int i = 0; i < 4; i++) {
+            if (list[i]) {
+                PATH_POINT *start = path->getPoint(list[i]->m_PointNo[0]);
+                PATH_POINT *end = path->getPoint(list[i]->m_PointNo[1]);
+                LenPosLineReslt result;
+                LengthPositionToGivenLine(pos, start->m_Pos, end->m_Pos, &result);
+                if (result == LEN_POS_LINE_START) {
+                    if (!ChkLine(pos, start->m_Pos, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+                        continue;
+                    }
+                } else if (result == LEN_POS_LINE_END) {
+                    if (!ChkLine(pos, end->m_Pos, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+                        continue;
+                    }
+                } else {
+                    cVec foot = getLineNormal(start->m_Pos, end->m_Pos, pos);
+                    foot = getFootOnLine(start->m_Pos, end->m_Pos, pos, pos + foot);
+                    if (!ChkLine(pos, foot, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+                        continue;
+                    }
+                }
+                list[i] = NULL;
+                dist[i] = FLT_MAX;
+            }
+        }
+    }
+    no = 0;
+    for (int i = 1; i < 4; i++) {
+        if (dist[i] < dist[no]) {
+            no = i;
+        }
+    }
+    return list[no];
+}
 
 void KillMotionEffect(cGameObj *obj) {
     SEQ_DATA_HEADER_1 *seq = obj->field_0x42c;

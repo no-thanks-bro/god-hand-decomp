@@ -40,4 +40,10 @@
   `V1110`, `V0000`, `V1111` (four floats each) stand in `vec.h`; `vu->mtx[0] = V1110;` (array assignment) is the loop `li 3; lwc1; swc1; bne -1`.
   `m_IdFlag` and the 16 bytes at 0x2D4 are members of `cModel` (`selectLight` and `setMeshMaterial` read them); `cObj` begins at 0x2F0.
 - `cObj` is complete. The frame of the packets in `addOtMeshScr` is `flagTest(Sys.m_FrameNo, 0)`, written twice; with an `int` in a local the two addresses become one. The other functions of `cModel` match with the `int`.
-- `searchRoute` matches, `searchNearLine` has three registers left, `searchNearPoint` waits for `sort()` (`process/parked/cGameObj/`; its test in `getPoint()` is in the header now, and `fpuAbs` is allowed); the head of `searchNearPoint` has the form of the comparison for `sort()` and what is left.
+- `searchRoute` and `searchNearLine` match (three arms with `if (!ChkLine(..)) continue;` and the two stores once behind them); `searchNearPoint` (97.7%) waits for `sort()`: `process/parked/cGameObj/`.
+- `cObjBase::KageDraw` matches: the test at its top is `a && b ? 1 : 0` in an `int`; `x = ...; x = limit2(x, 0.0f, 128.0f);`; the order alpha, `pos.y`, size; `alpha` and `size` declared apart. `KageDir` (0x61a920) belongs to another file.
+- The copy constructor of `cVec` calls `vu0CopyVector()`, one inline function inside another. With `-g` each inline function adds two notes that the loop pass counts as distance, so the address of a temporary vector
+  leaves a loop that keeps it in the game. With the same block written in the constructor itself `cEmManage` 0x291010 matches. The change concerns the whole build: for the main session.
+  Tried: `tools/check_rules.py` refuses the block there ("a second asm statement in cVec"), so it is not in the header and the whole build was not compared with it.
+- `cGame::roomInit`: the parked text compiles only as a version for `src/cGame.cpp` (`cOmSetParam::clear` is defined twice when the text is put into a copy of the file and compiled elsewhere); not tried again.
+- `cObjBase.cpp`: all functions are written. Left (`INCLUDE_DATA`): the literals "MD", "TM3", "T32" of a removed function, behind the switch table of `R0_scenario` (like `SearchData(m_pData, "TM3", no)` in `cEm00`).
