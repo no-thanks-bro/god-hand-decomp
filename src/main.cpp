@@ -683,7 +683,26 @@ void initTimer() {
 }
 
 /* the whole memory of the GS, in blocks of 16 * 16 points */
-INCLUDE_ASM(clearVram__Fv);
+void clearVram() {
+    sceGsLoadImage image;
+    int i;
+    s64 addr = 0;
+    s64 size = 0x400000;
+
+    for (i = 0; i < (int)sizeof(ClearImage); i++) {
+        ClearImage[i] = 0;
+    }
+    int width = 4;
+    int w = 16;
+    int h = 16;
+    u8 *pImage = ClearImage;
+    for (i = 0; i < size >> 8; i++) {
+        sceGsSetDefLoadImage(&image, (addr >> 8) + i * 4, width, SCE_GS_PSMCT32, 0, 0, w, h);
+        FlushCache(WRITEBACK_DCACHE);
+        sceGsExecLoadImage(&image, (u128 *)pImage);
+        sceGsSyncPath(0, 0);
+    }
+}
 
 /* what every room needs */
 void LoadCoreTask() {
