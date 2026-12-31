@@ -110,7 +110,7 @@ void SdeVoiceInit(SDE_VOICE *voice, SDE_ISS_REQ *req) {
     voice->m_OwnerTrk = req->m_OwnerTrk;
     voice->m_BlkNo = req->m_Tbl.m_BlkNo;
     voice->m_ReqNo = req->m_Tbl.m_ReqNo;
-    voice->field_0x20 = req->m_Tbl.m_SmpNo;
+    voice->m_SmpNo = req->m_Tbl.m_SmpNo;
     voice->m_Flag = req->m_Tbl.m_Flag;
     voice->m_SsqFlag = req->m_SsqFlag;
 }
@@ -446,7 +446,7 @@ void SdeVoiceOutSet() {
             out->m_OwnerId = voice->m_OwnerId;
             out->m_BlkNo = voice->m_BlkNo;
             out->m_ReqNo = voice->m_ReqNo;
-            out->field_0x10 = voice->field_0x20;
+            out->m_SmpNo = voice->m_SmpNo;
             out->m_OwnerNo = voice->m_OwnerNo;
             out->m_OwnerTrk = voice->m_OwnerTrk;
             out->m_Flag = voice->m_Flag;

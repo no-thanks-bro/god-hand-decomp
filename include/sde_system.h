@@ -8,7 +8,7 @@
 struct SDE_SYSTEM_VOL {
     short m_MasterBgm;      /* 0x0 */
     short m_MasterSe;       /* 0x2 */
-    short field_0x04;       /* 0x4 */
+    short m_AdjIssBgm;      /* 0x4 */
     short m_AdjIssSe;       /* 0x6 */
     short m_AdjStrBgm;      /* 0x8 */
     short m_AdjStrSe;       /* 0xA */
@@ -18,7 +18,7 @@ struct SDE_SYSTEM_VOL {
 
 /* the volumes that count now */
 struct SDE_SYSTEM_NOW {
-    short field_0x00;       /* 0x0 */
+    short m_IssBgm;         /* 0x0 */
     short m_IssSe;          /* 0x2 */
     short m_StrBgm;         /* 0x4 */
     short m_StrSe;          /* 0x6 */

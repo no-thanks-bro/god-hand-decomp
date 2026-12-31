@@ -47,8 +47,8 @@ struct SDE_SSQ_TBL {
 struct SDE_SSQ_HED {
     int m_IssMax;                 /* 0x00 */
     SDE_ISS_TBL *m_pIss;          /* 0x04: the sounds that the sequences play */
-    int field_0x08;               /* 0x08 */
-    int field_0x0c;               /* 0x0C */
+    int m_IopAdrs;                /* 0x08: as in SDE_ISS_HED */
+    int m_SpuAdrs;                /* 0x0C */
     SDE_CURVE_HED *m_pCurve;      /* 0x10 */
     int m_TblMax;                 /* 0x14 */
     SDE_SSQ_TBL *m_pTbl;          /* 0x18 */
@@ -176,7 +176,7 @@ enum {
 };
 
 extern "C" {
-void SdeSsqDataSet(short blk, SDE_ISS_FILE *file, int a, int b);
+void SdeSsqDataSet(short blk, SDE_ISS_FILE *file, int iopAdrs, int spuAdrs);
 void SdeSsqDataClear(short blk);
 int SdeSsqTblGet(short blk, short req, SDE_SSQ_TBL *tbl);
 void SdeSsqTblClear(short blk, short req, SDE_SSQ_TBL *tbl);

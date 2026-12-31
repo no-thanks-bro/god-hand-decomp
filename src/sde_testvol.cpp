@@ -158,7 +158,7 @@ void SdeTestInfoDisp(sdeTestMenu *menu) {
     DebugPrintf(x, 12, 8, "MASTER : %4d / %4d", sys->m_Vol.m_MasterBgm, sys->m_Vol.m_MasterSe);
     switch (menu->m_Kind) {
     case sdeTestMenu::KIND_ISS:
-        DebugPrintf(x, 13, 8, "I.S.S. : %4d / %4d", sys->m_Vol.field_0x04, sys->m_Vol.m_AdjIssSe);
+        DebugPrintf(x, 13, 8, "I.S.S. : %4d / %4d", sys->m_Vol.m_AdjIssBgm, sys->m_Vol.m_AdjIssSe);
         break;
     case sdeTestMenu::KIND_STR:
         DebugPrintf(x, 13, 8, "STREAM : %4d / %4d", sys->m_Vol.m_AdjStrBgm, sys->m_Vol.m_AdjStrSe);

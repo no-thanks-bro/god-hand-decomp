@@ -81,35 +81,35 @@ int SdeRpcCall(int cmd) {
     return rpc->m_Recv[0];
 }
 
-void SdeSsqDataSet(short blk, SDE_ISS_FILE *file, int a, int b) {
+void SdeSsqDataSet(short blk, SDE_ISS_FILE *file, int iopAdrs, int spuAdrs) {
     SDE_SSQ_HED *hed = &Sde_ssq_hed[blk];
     SDE_RPC *rpc = &Sde_rpc;
 
     hed->m_IssMax = file->m_TblMax;
     hed->m_pIss = (SDE_ISS_TBL *)((char *)file + file->m_TblOfs);
-    hed->field_0x08 = a;
-    hed->field_0x0c = b;
+    hed->m_IopAdrs = iopAdrs;
+    hed->m_SpuAdrs = spuAdrs;
     if (file->m_CurveOfs == 0) {
         hed->m_pCurve = 0;
     } else {
         hed->m_pCurve = (SDE_CURVE_HED *)((char *)file + file->m_CurveOfs);
     }
-    hed->m_TblMax = file->field_0x14;
-    if (file->field_0x18 == 0) {
+    hed->m_TblMax = file->m_SsqMax;
+    if (file->m_SsqOfs == 0) {
         hed->m_pTbl = 0;
     } else {
-        hed->m_pTbl = (SDE_SSQ_TBL *)((char *)file + file->field_0x18);
+        hed->m_pTbl = (SDE_SSQ_TBL *)((char *)file + file->m_SsqOfs);
     }
-    if (file->field_0x1c == 0) {
+    if (file->m_SeqOfs == 0) {
         hed->m_pSeq = 0;
     } else {
-        hed->m_pSeq = (int *)((char *)file + file->field_0x1c);
+        hed->m_pSeq = (int *)((char *)file + file->m_SeqOfs);
     }
     rpc->m_Send[1] = blk;
     rpc->m_Send[2] = hed->m_IssMax;
     rpc->m_Send[3] = (int)hed->m_pIss;
-    rpc->m_Send[4] = hed->field_0x08;
-    rpc->m_Send[5] = hed->field_0x0c;
+    rpc->m_Send[4] = hed->m_IopAdrs;
+    rpc->m_Send[5] = hed->m_SpuAdrs;
     rpc->m_Send[6] = (int)hed->m_pCurve;
     rpc->m_Send[7] = hed->m_TblMax;
     rpc->m_Send[8] = (int)hed->m_pTbl;

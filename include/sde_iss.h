@@ -77,12 +77,12 @@ struct SDE_CURVE_POINT {
 struct SDE_ISS_HED {
     int m_TblMax;                 /* 0x00 */
     SDE_ISS_TBL *m_pTbl;          /* 0x04 */
-    int field_0x08;               /* 0x08 */
-    int field_0x0c;               /* 0x0C */
+    int m_IopAdrs;                /* 0x08: the head of the sounds in the memory of the IOP */
+    int m_SpuAdrs;                /* 0x0C: the sounds in the memory of the SPU */
     SDE_CURVE_HED *m_pCurve;      /* 0x10: how the distance changes volume and pitch */
-    int field_0x14;               /* 0x14 */
-    void *field_0x18;             /* 0x18 */
-    void *field_0x1c;             /* 0x1C */
+    int m_SsqMax;                 /* 0x14: the sequences of the file, as in SDE_SSQ_HED */
+    void *m_pSsq;                 /* 0x18 */
+    void *m_pSeq;                 /* 0x1C */
 };
 
 /* the same in the file: places are counted from its top */
@@ -91,9 +91,9 @@ struct SDE_ISS_FILE {
     int m_TblOfs;                 /* 0x04 */
     int field_0x08[2];            /* 0x08 */
     int m_CurveOfs;               /* 0x10 */
-    int field_0x14;               /* 0x14 */
-    int field_0x18;               /* 0x18 */
-    int field_0x1c;               /* 0x1C */
+    int m_SsqMax;                 /* 0x14: the sequences */
+    int m_SsqOfs;                 /* 0x18: of their SDE_SSQ_TBL */
+    int m_SeqOfs;                 /* 0x1C: of SDE_SSQ_HED::m_pSeq */
 };
 
 /* a request to the driver; it works on them once in a frame */
@@ -175,7 +175,7 @@ struct SDE_VOICE {
     unsigned short m_OwnerTrk;    /* 0x1A */
     unsigned short m_BlkNo;       /* 0x1C */
     unsigned short m_ReqNo;       /* 0x1E */
-    unsigned short field_0x20;    /* 0x20 */
+    unsigned short m_SmpNo;       /* 0x20 */
     unsigned short m_Flag;        /* 0x22 */
     unsigned short m_SsqFlag;     /* 0x24 */
     short m_ReqSteVol;            /* 0x26 */
@@ -221,7 +221,7 @@ struct SDE_VOICE_OUT {
     int m_OwnerId;                /* 0x08 */
     unsigned short m_BlkNo;       /* 0x0C */
     unsigned short m_ReqNo;       /* 0x0E */
-    unsigned short field_0x10;    /* 0x10 */
+    unsigned short m_SmpNo;       /* 0x10 */
     unsigned short m_OwnerNo;     /* 0x12 */
     unsigned short m_OwnerTrk;    /* 0x14 */
     unsigned short m_Flag;        /* 0x16 */
@@ -252,7 +252,7 @@ enum {
 struct SDE_LONG_HED;
 
 extern "C" {
-void SdeIssDataSet(short blk, SDE_ISS_FILE *file, int a, int b, SDE_LONG_HED *hed);
+void SdeIssDataSet(short blk, SDE_ISS_FILE *file, int iopAdrs, int spuAdrs, SDE_LONG_HED *hed);
 int SdeIssTblGet(short blk, short req, SDE_ISS_TBL *tbl);
 void SdeIssTblClear(short blk, short req, SDE_ISS_TBL *tbl);
 int SdeIssPlay(SDE_ISS_TBL *tbl, int id); /* id 0: a new number; returns the number, 0: no sound */

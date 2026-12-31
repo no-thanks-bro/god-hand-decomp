@@ -894,29 +894,29 @@ void SdeEfxOutSet() {
     }
 }
 
-void SdeIssDataSet(short blk, SDE_ISS_FILE *file, int a, int b, SDE_LONG_HED *hed) {
+void SdeIssDataSet(short blk, SDE_ISS_FILE *file, int iopAdrs, int spuAdrs, SDE_LONG_HED *hed) {
     SDE_ISS_HED *iss = &Sde_iss_hed[blk];
     SDE_RPC *rpc = &Sde_rpc;
 
     iss->m_TblMax = file->m_TblMax;
     iss->m_pTbl = (SDE_ISS_TBL *)((char *)file + file->m_TblOfs);
-    iss->field_0x08 = a;
-    iss->field_0x0c = b;
+    iss->m_IopAdrs = iopAdrs;
+    iss->m_SpuAdrs = spuAdrs;
     if (file->m_CurveOfs == 0) {
         iss->m_pCurve = 0;
     } else {
         iss->m_pCurve = (SDE_CURVE_HED *)((char *)file + file->m_CurveOfs);
     }
-    iss->field_0x14 = file->field_0x14;
-    if (file->field_0x18 == 0) {
-        iss->field_0x18 = 0;
+    iss->m_SsqMax = file->m_SsqMax;
+    if (file->m_SsqOfs == 0) {
+        iss->m_pSsq = 0;
     } else {
-        iss->field_0x18 = (char *)file + file->field_0x18;
+        iss->m_pSsq = (char *)file + file->m_SsqOfs;
     }
-    if (file->field_0x1c == 0) {
-        iss->field_0x1c = 0;
+    if (file->m_SeqOfs == 0) {
+        iss->m_pSeq = 0;
     } else {
-        iss->field_0x1c = (char *)file + file->field_0x1c;
+        iss->m_pSeq = (char *)file + file->m_SeqOfs;
     }
     Sde_long_hed[blk] = hed;
     if (hed) {
@@ -931,12 +931,12 @@ void SdeIssDataSet(short blk, SDE_ISS_FILE *file, int a, int b, SDE_LONG_HED *he
     rpc->m_Send[1] = blk;
     rpc->m_Send[2] = iss->m_TblMax;
     rpc->m_Send[3] = (int)iss->m_pTbl;
-    rpc->m_Send[4] = iss->field_0x08;
-    rpc->m_Send[5] = iss->field_0x0c;
+    rpc->m_Send[4] = iss->m_IopAdrs;
+    rpc->m_Send[5] = iss->m_SpuAdrs;
     rpc->m_Send[6] = (int)iss->m_pCurve;
-    rpc->m_Send[7] = iss->field_0x14;
-    rpc->m_Send[8] = (int)iss->field_0x18;
-    rpc->m_Send[9] = (int)iss->field_0x1c;
+    rpc->m_Send[7] = iss->m_SsqMax;
+    rpc->m_Send[8] = (int)iss->m_pSsq;
+    rpc->m_Send[9] = (int)iss->m_pSeq;
     SdeRpcCall(SDE_RPC::CMD_ISS_DATA);
 }
 
@@ -1224,7 +1224,7 @@ void SdeSystemVolSet(SDE_SYSTEM_VOL *vol) {
     SDE_SYSTEM_WORK *sys = &Sde_system;
 
     sys->m_Vol = *vol;
-    sys->m_VolNow.field_0x00 = 0;
+    sys->m_VolNow.m_IssBgm = 0;
     sys->m_VolNow.m_IssSe = (sys->m_Vol.m_MasterSe << 8) * sys->m_Vol.m_AdjIssSe / 127;
     sys->m_VolNow.m_StrBgm = (sys->m_Vol.m_MasterBgm << 8) * sys->m_Vol.m_AdjStrBgm / 127;
     sys->m_VolNow.m_StrSe = (sys->m_Vol.m_MasterSe << 8) * sys->m_Vol.m_AdjStrSe / 127;

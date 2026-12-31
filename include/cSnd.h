@@ -63,8 +63,7 @@ class cSe;
 class cSescr;
 
 /* GUESS: the names */
-struct SE_AREA {
-    u8 field_0x00[0x2C]; /* 0x00 */
+struct SE_AREA : public cSceHitArea {
     int m_In;            /* 0x2C: what counts inside of it */
     int field_0x30;      /* 0x30 */
     int m_Off;           /* 0x34: not looked at */

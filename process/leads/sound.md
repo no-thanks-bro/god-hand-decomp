@@ -70,7 +70,13 @@ name the sequence or stream it belongs to. `func_00378540` is `SdeTestMenuInit`.
 **What solved `sde_ssq` and `sde_system`.** Loops as for the voices (`&X[i]` inside, no counted pointer). A table through a local for its head (`iss = &Sde_iss_hed[blk]; iss->m_pCurve`) and for its entry (`tbl = &iss->m_pTbl[req]; *tbl = ...`).
 The four bytes `m_Free` are cleared in the order 1, 0, 3, 2. `SdeCurveVolGet` / `SdeCurvePitchGet` have one `return 0` for three ways (`goto end`, FAKE). The way out must be joined before the registers are given (a `return 0` of its own puts `$v0 = 0` in front of the calculation: 65.7%).
 Excluded: a result variable, the test of the end inside of the loop or behind it, `if / else if / else continue` with one `return 0` in the loop, an inline function for the search or the calculation.
-Not begun with the four bytes `bool`: the `goto vol` of the four `...EditVol`, the `goto end` of `SdeCurveVolGet` / `SdeCurvePitchGet`; then `searchNearPoint` of `cGameObj`.
+**The marked jumps, 31 December 2026** (forms compiled apart with `mini_variants.py` and compared with the text of the `goto` form; the marks stay).
+`goto vol`: the compiler joins the last store of the two inner arms of the first key as soon as anything but a jump follows them, so the call must not stand behind them in the source. Of 7,014 forms (13 of the first clamp, 6 of the second,
+macros, helpers, a flag, `||`, `do .. break`) and 64 with a function per key only two kinds give the text: statement expressions inside of the condition, and `if ((key & LEFT && volDown()) || (key & RIGHT && volUp()))` with functions
+that return 1 in both arms. A function that always says yes only to stand in a condition is as odd as the jump. The pages have `goto disp` besides, without a mark: the author did use `goto`.
+`goto end`: 10,318 forms (nine loops, the interpolation as a function in six ways, all behind the curve as one inline function, ten return types): only `goto` gives the text. `break` needs a second test of the counter or another shape of
+the loop. One way out with `end: return 0;` is common in C; the `-1` of the loop that finds nothing stands between.
+Left: `searchNearPoint` of `cGameObj`.
 
 **`-mvu0-use-vf0-vf15` is not set for the sound files** (compared with and without it, all ten): `SdeVoiceStatGet` (match -> 69.7%) and `SdeVoiceMain` (match -> 63.4%) of `sde_adx`, plain loops without a FAKE, match only without it,
 and the parked `SdeTestEfxDisp` falls from 75.8 to 21.1%. So their loops ask for T = 64, not 79. Nothing gets better with it; in the other nine files no function that matches changes, so these do not tell.

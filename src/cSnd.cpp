@@ -67,7 +67,6 @@ void ADXT_Finish();
 void ADXM_ShutdownThrd();
 void func_002CB200(cSnd *pSnd);
 void func_00325DC0(int a);
-int func_002C0A98(SE_AREA *pArea, cVec *pPos, int a);
 }
 
 /* the blocks of cSnd for the enemies */
@@ -172,7 +171,7 @@ void cSnd::InitDriver() {
     SdeSystemOutModeSet(1);
     vol.m_MasterBgm = 127;
     vol.m_MasterSe = 127;
-    vol.field_0x04 = 0;
+    vol.m_AdjIssBgm = 0;
     vol.m_AdjIssSe = 90;
     vol.m_AdjStrBgm = 90;
     vol.m_AdjStrSe = 127;
@@ -507,7 +506,7 @@ int cSnd::CheckSeArea(f32 *pos) {
     cVec v(pos[0], pos[1], pos[2]);
     SE_AREA *p = m_pSeHead->m_Area + m_pSeHead->m_AreaNum - 1;
     for (int i = 0; i < m_pSeHead->m_AreaNum; i++, p--) {
-        if (!p->m_Off && func_002C0A98(p, &v, 1)) {
+        if (!p->m_Off && p->HitCheck(v, 1)) {
             return p->m_In != 0;
         }
     }

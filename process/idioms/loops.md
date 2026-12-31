@@ -159,3 +159,5 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
   is an inline function with the values as parameters: each parameter is an instruction more that is gone at the end (`setTex0` in `texture.cpp`). Or a pointer that goes on behind the last use too (`Tim2LoadTexture`).
 - `&obj.m_Member` (or `i + n`) shared by the later calls of a block, but the first call of the block calculates it anew, in ours one register for all of them that also leaves the loop -> the test of a constant inside an inline
   function is solved only by the first `cse`: the value goes in changed, `setDisp(no, true)` with `getIDWork(no)->setHideFamily(!isDisp)`; with the constant itself the test is gone before (`JukeBox::DispBgm`, 67% to a match).
+- The offset of a member is added in front of the loop (`addiu v0,v0,0x1E; .. lb 0(p)`), ours keeps it in the load (`lb 0x1E(p)`) -> the local that is compared with the member has its narrow type (`signed char prio`), and the element
+  is a pointer in the loop (`SdeChannelGetPrio`).
