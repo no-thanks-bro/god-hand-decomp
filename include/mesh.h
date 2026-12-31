@@ -240,7 +240,7 @@ struct MESH {
     VU_PACKET m_Vu[2];          /* 0x160 */
     TEX_PACKET *m_pTex[2][16];  /* 0x300 one for each part */
     u32 m_Flag;                 /* 0x380 */
-    u8 field_0x384;             /* 0x384 */
+    u8 m_TexWorkTop;            /* 0x384: the place of its first texture in TexWork */
     u8 m_PartNum;               /* 0x385 */
     u8 m_Type;                  /* 0x386 */
     s8 m_ClutOfs;               /* 0x387 is added to the place of the palette */

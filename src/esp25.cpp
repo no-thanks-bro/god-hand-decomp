@@ -101,7 +101,7 @@ int esp25::setup(tagEFF_PARAM *pParam) {
             printEffErr(this, "esp25: motion setup failed.");
         }
         m_pModel->m_pMotion = pMotion;
-        m_pModel->field_0x4d4 = 1;
+        m_pModel->m_IsMotionSet = 1;
     }
     f32 rate = 1.0f;
     if (m_pModel->m_pMotion) {

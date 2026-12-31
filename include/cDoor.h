@@ -66,7 +66,7 @@ public:
     cRoomJump m_RoomJump;   /* 0x34 */
     s8 m_Step;              /* 0x38 of jump() inside the room */
     s8 m_MapStep;           /* 0x39 of isJumpOk() */
-    u8 field_0x3a;          /* 0x3A 1: no question for the map of the casino */
+    u8 m_IsNoMap;           /* 0x3A: it opens without the map */
 };
 
 extern cDoor Door;

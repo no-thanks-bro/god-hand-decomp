@@ -27,8 +27,8 @@ public:
     u8 m_IsStop;            /* 0x74 move() does nothing */
     u8 m_IsSlide;           /* 0x75 a slide is running */
     u8 m_IsSlideOut;        /* 0x76 the slide goes to its end, else back to its start */
-    u8 field_0x77;          /* 0x77 */
-    u8 field_0x78;          /* 0x78 */
+    u8 m_IsNoMove;          /* 0x77: cCockpit does not call move() */
+    u8 m_IsNoTrans;         /* 0x78: it is not drawn */
     s8 m_State;             /* 0x79 each derived class has its own */
     u8 field_0x7a;          /* 0x7A */
     u8 field_0x7b;          /* 0x7B */

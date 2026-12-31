@@ -63,7 +63,7 @@ public:
     u64 m_BlockObj;              /* 0x668 the name of an object; as long as it stands the item cannot be picked up */
     int m_ActType;               /* 0x670 eActType */
     u8 m_IsPickUp;               /* 0x674 the action button was pressed */
-    u8 field_0x675;              /* 0x675 1: it fades away */
+    u8 m_IsNoNearFade;           /* 0x675: it does not vanish in front of the camera */
     ITEM_FLAG m_ItemFlag;        /* 0x676 */
     ITEM_FLAG m_ItemFlagOld;     /* 0x677 what cCoreSave has */
     cOmBase *m_pContent;         /* 0x678 the scroll or the reel that comes out of a chest */

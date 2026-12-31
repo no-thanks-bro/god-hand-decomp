@@ -63,7 +63,7 @@ public:
     int m_PathNo;          /* 0x1A8 the line that checkPath looks at next */
     f32 m_PathHeight;      /* 0x1AC GUESS: the ways are looked for at this height above the ground */
     s16 m_NoSubScrTime;    /* 0x1B0 frames in which the button does not open the sub screen */
-    s16 field_0x1b2;       /* 0x1B2 */
+    s16 m_ReleaseWait;     /* 0x1B2: frames until isReleaseActiveHeap() says yes */
     /* size 0x1B4 or more */
 };
 

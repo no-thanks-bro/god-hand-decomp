@@ -5,7 +5,7 @@
 #include "motion.h"
 
 int cObjTestSet::Initialize() {
-    field_0x4d4 = 0;
+    m_IsMotionSet = 0;
     m_TransFlag |= TRANS_LIGHT;
     m_BaseFlag |= BASE_NO_LIGHT_AREA;
     return 1;
@@ -13,7 +13,7 @@ int cObjTestSet::Initialize() {
 
 void cObjTestSet::Move() {
     if (!bitCk(Sys.m_StopFlag, 28)) {
-        if (m_pMotion && !field_0x4d4) {
+        if (m_pMotion && !m_IsMotionSet) {
             changeMotion(this, (u32)m_pMotion, 0, 0, 1.0f, 0.0f, 0);
         }
         if (field_0x2f8 & 1) {

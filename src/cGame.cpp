@@ -434,12 +434,12 @@ void cGame::roomExit() {
 
 void cGame::setReleaseActiveHeap(int) {
     g_EmManage.ReleaseEmAll();
-    field_0x1b2 = 5;
+    m_ReleaseWait = 5;
 }
 
 int cGame::isReleaseActiveHeap() {
-    if (field_0x1b2 > 0) {
-        field_0x1b2--;
+    if (m_ReleaseWait > 0) {
+        m_ReleaseWait--;
         return 0;
     }
     return 1;

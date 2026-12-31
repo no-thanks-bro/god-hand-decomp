@@ -19,9 +19,9 @@ void cCockSkipIcon::roomInit() {
 
 void cCockSkipIcon::move() {
     if (m_IsShow) {
-        field_0x78 = 0;
+        m_IsNoTrans = 0;
     } else {
-        field_0x78 = 1;
+        m_IsNoTrans = 1;
     }
     m_IsShow = 0;
 }

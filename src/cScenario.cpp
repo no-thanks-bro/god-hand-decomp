@@ -130,7 +130,7 @@ void cScenario::roomLoad() {
 
 void cScenario::roomInit() {
     m_MessNo = cMessage::MESS_NONE;
-    field_0x104 = 0;
+    m_pMoveFunc = 0;
     m_pExitFunc = 0;
     m_pExitArg = 0;
     m_pDoorExitFunc = 0;
@@ -177,8 +177,8 @@ void cScenario::moveBegin() {
     if (!bitTest(m_Task.m_StopFlag, STOP_PLAYER_DEAD)) {
         g_SceAt.moveBegin();
     }
-    if (field_0x104) {
-        field_0x104();
+    if (m_pMoveFunc) {
+        m_pMoveFunc();
     }
     g_ActBtn.move();
 }

@@ -188,7 +188,7 @@ void ColiseumBattle::Initialize() {
         InitTime();
     }
     PlCtrlOff(true);
-    SetBgmTbl(Sys.m_RoomNo, (eBgmReqNo)m_Entry.field_0x24, BGM_STATE_1);
+    SetBgmTbl(Sys.m_RoomNo, (eBgmReqNo)m_Entry.m_BgmNo, BGM_STATE_1);
 }
 
 void ColiseumBattle::Release() {

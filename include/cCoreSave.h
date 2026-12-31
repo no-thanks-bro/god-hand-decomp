@@ -136,7 +136,7 @@ struct CORE_SAVE {
     f32 m_CasinoPosY;           /* 0x0160 */
     f32 m_CasinoPosZ;           /* 0x0164 */
     f32 m_CasinoAngY;           /* 0x0168 */
-    u32 field_0x16c;            /* 0x016C */
+    u32 m_CasinoFlag;           /* 0x016C: DOOR_JUMP::m_Flag */
     int m_SoundOutMode;         /* 0x0170 */
     int m_Vibration;            /* 0x0174 */
     int m_Language;             /* 0x0178 cSys::m_Language */

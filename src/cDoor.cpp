@@ -51,7 +51,7 @@ void cDoor::setRoomJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 flag, u8 
     m_Jump.field_0x12 = 0xFF;
     m_Jump.field_0x13 = a;
     m_Jump.m_Flag = flag;
-    field_0x3a = c;
+    m_IsNoMap = c;
     setDoorJump();
 }
 
@@ -64,7 +64,7 @@ void cDoor::setJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 flag, u8 c) {
     m_Jump.field_0x12 = 0xFF;
     m_Jump.field_0x13 = a;
     m_Jump.m_Flag = flag;
-    field_0x3a = c;
+    m_IsNoMap = c;
     setDoorJump();
 }
 
@@ -191,7 +191,7 @@ int cDoor::getJumpData(u8 no, u8 a, u8 flag, bool force, u8 c) {
         m_Jump.field_0x12 = pData->field_0x0a;
         m_Jump.field_0x13 = a;
         m_Jump.m_Flag = flag;
-        field_0x3a = c;
+        m_IsNoMap = c;
         result = 1;
     }
     return result;
@@ -215,7 +215,7 @@ int cDoor::isJumpOk() {
     if (flagTest(Sys.m_Flag58c, 102)) {
         return 1;
     }
-    if (field_0x3a) {
+    if (m_IsNoMap) {
         return 1;
     }
     if (m_Jump.m_RoomNo == ROOM_SAME) {

@@ -57,7 +57,7 @@ int cOmItem::Initialize() {
     m_IsTaken = 0;
     m_ActType = 0x31;
     m_IsPickUp = 0;
-    field_0x675 = 0;
+    m_IsNoNearFade = 0;
     switch (m_Id) {
     case OBJ_ID_OMBC:
         m_Scale.x = m_Scale.y = m_Scale.z = 4.0f;
@@ -109,7 +109,7 @@ int cOmItem::Initialize() {
 void cOmItem::Move() {
     if (moveBegin()) {
         (this->*R0_func[m_Rno0])();
-        if (!field_0x675) {
+        if (!m_IsNoNearFade) {
             fadeNearCamera(0);
         }
         updateSave();
@@ -299,7 +299,7 @@ void cOmItem::R0_wait() {
         int add;
         int hp;
                 m_StateTimer = 30;
-        field_0x675 = 1;
+        m_IsNoNearFade = 1;
         m_IsTaken = 1;
         switch (m_Id) {
         default: {
@@ -576,7 +576,7 @@ void cOmItem::R0_wait() {
     case 12:
         m_IsTaken = 1;
         setScrSollEnable(false);
-        field_0x675 = 1;
+        m_IsNoNearFade = 1;
         if (m_Color.w > 1.0f) {
             m_Color.w = 1.0f;
         }
@@ -631,7 +631,7 @@ void cOmItem::R0_wait() {
     case 22:
         m_IsTaken = 1;
         setScrSollEnable(false);
-        field_0x675 = 1;
+        m_IsNoNearFade = 1;
         if (m_Color.w > 1.0f) {
             m_Color.w = 1.0f;
         }

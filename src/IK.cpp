@@ -621,7 +621,7 @@ void *makeMeshTexPacketSkin(MESH *pMesh, void *pBuf, int part, int frame) {
     pTex->gifRegs[1] = 0;
     cMeshData data(pMesh->m_pData);
     cMeshPart meshPart(data.getPart(part));
-    pTex->tex0Bits = TexWork[pMesh->field_0x384 + meshPart.getTexNo()].tex0;
+    pTex->tex0Bits = TexWork[pMesh->m_TexWorkTop + meshPart.getTexNo()].tex0;
     pTex->tex0Addr = SCE_GS_TEX0_1;
     pBuf = pTex + 1;
     pTex->head.dma = DMA_ADDR(pBuf) | DMA_TAG_CALL | 2;
@@ -843,7 +843,7 @@ void *makeMeshTexPacket(MESH *pMesh, void *pBuf, int part, int frame) {
     pTex->gifRegs[1] = 0;
     cMeshData data(pMesh->m_pData);
     cMeshPart meshPart(data.getPart(part));
-    pTex->tex0Bits = TexWork[pMesh->field_0x384 + meshPart.getTexNo()].tex0;
+    pTex->tex0Bits = TexWork[pMesh->m_TexWorkTop + meshPart.getTexNo()].tex0;
     pTex->tex0Addr = SCE_GS_TEX0_1;
     if (pMesh->m_Flag & 0x800) {
         pTex->tex0 = SCE_GS_SET_TEX0(0x1400, 4, 0, 8, 8, 1, 0, 0x0, 0, 0, 0, 0);

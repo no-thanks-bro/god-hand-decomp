@@ -89,7 +89,7 @@ MESH::~MESH() {
 
 bool MESH::setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cBoundingBox *pBox, cHeap *pHeap) {
     m_pTexFile = pTexFile;
-    field_0x384 = 0;
+    m_TexWorkTop = 0;
     m_Flag = flag;
     m_Flag2 = 0;
     m_pData = pData;
@@ -135,7 +135,7 @@ bool MESH::setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cB
 
 u8 *MESH::setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cBoundingBox *pBox, u8 *pBuf) {
     m_pTexFile = pTexFile;
-    field_0x384 = 0;
+    m_TexWorkTop = 0;
     m_Flag = flag;
     m_Flag2 = 0;
     m_pData = pData;

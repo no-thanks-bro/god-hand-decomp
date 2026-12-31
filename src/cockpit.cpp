@@ -89,7 +89,7 @@ void cCockpit::move() {
         m_LastBossBar.move();
         m_Tutorial.move();
         for (int i = 0; i < ENTRY_NUM; i++) {
-            if (m_Entry[i].pPart && !m_Entry[i].pPart->field_0x77) {
+            if (m_Entry[i].pPart && !m_Entry[i].pPart->m_IsNoMove) {
                 m_Entry[i].pPart->move();
             }
         }
@@ -207,7 +207,7 @@ void cCockpit::trans() {
         m_LastBossBar.trans();
         m_Tutorial.trans();
         for (int i = 0; i < ENTRY_NUM; i++) {
-            if (m_Entry[i].pPart && !m_Entry[i].pPart->field_0x78) {
+            if (m_Entry[i].pPart && !m_Entry[i].pPart->m_IsNoTrans) {
                 m_Entry[i].pPart->trans();
             }
         }

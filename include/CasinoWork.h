@@ -20,7 +20,7 @@ struct COLISEUM_ENTRY {
     f32 m_HeatGage;    /* 0x1C per cent when m_TensionItem is -1 */
     s16 m_ReelItem;    /* 0x20 -1: his own ones */
     u8 m_ReelNum;      /* 0x22 so many of them are filled */
-    int field_0x24;    /* 0x24 */
+    int m_BgmNo;       /* 0x24: eBgmReqNo */
 };
 
 class CasinoWork {

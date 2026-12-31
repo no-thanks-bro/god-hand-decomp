@@ -14,7 +14,7 @@ public:
     virtual bool isClip() const { return stopCk(3); }
 
     MOTION_DATA *m_pMotion; /* 0x4D0 may be 0 */
-    u8 field_0x4d4;         /* 0x4D4 1 with a motion of an effect, for Move */
+    u8 m_IsMotionSet;       /* 0x4D4: m_pMotion has begun */
     /* size 0x4E0 */
 };
 

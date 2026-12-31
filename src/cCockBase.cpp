@@ -17,8 +17,8 @@ void cCockBase::systemInit() {
     m_IsStop = 0;
     m_IsSlide = 0;
     m_IsSlideOut = 0;
-    field_0x77 = 0;
-    field_0x78 = 0;
+    m_IsNoMove = 0;
+    m_IsNoTrans = 0;
     m_State = 0;
     field_0x7a = 0;
     field_0x7b = 0;
