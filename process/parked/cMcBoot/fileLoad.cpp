@@ -1,5 +1,10 @@
 /* 91.3%, one saved register short. The constant 1 stands in two registers in the game: $s4 for the shifts of isFile(), $s6 for the two m_IsEnd = 1; ours joins them
-   in the pass "loop" (tools/loops.py: r144 savings 4). Excluded: else in place of return, one m_IsEnd = 1 for both arms, a local, == true, permute.py 4 minutes. This text matches as it stands with a compiler that does not join constants of two widths (process/leads/compiler.md); a setter with `const u8 &` does not help here; nor the option -mvu0-use-vf0-vf15, isFile() with its new two locals, eight setters or locals for m_IsEnd (31 December). Same family as cMcSave/fileLoad.cpp (what leaves the loop). */
+   in the pass "loop" (tools/loops.py: r144 savings 4). Excluded: else in place of return, one m_IsEnd = 1 for both arms, a local, == true, permute.py 4 minutes. This text matches as it stands with a compiler that does not join constants of two widths (process/leads/compiler.md); a setter with `const u8 &` does not help here; nor the option -mvu0-use-vf0-vf15, isFile() with its new two locals, eight setters or locals for m_IsEnd (31 December). Same family as cMcSave/fileLoad.cpp (what leaves the loop).
+   31 December, second reader: nearest text 99.66%, all registers right: `u8 isEnd;` and `next: isEnd = 1;` in front of the loop, `m_IsEnd = isEnd;` in both arms (also `for (isEnd = 1;;)`); only `li s6,1` then stands
+   in front of `addiu s0,s1,0x88`, in the game behind `lui s5`: so the game's 1 for m_IsEnd was taken out by the second run over the loop (or by the first behind Sys). In the first run combine_movables joins every
+   constant of one byte with the 1 of the shift. Ways out that the source of the compiler leaves: (a) a constant 1 of 8 or 16 bits that stands in front of the first shift in the loop and is dead at the end takes the two
+   of m_IsEnd as its partners, is itself joined with the shift, and they stay for the second run; (b) the register of the value was made by gcse. No text for either found. Without effect: seven types for the `bit` of isFile() at its three
+   possible places, nine setters that return the value, const &, do { } while (0), = in a chain. */
 void cMcBoot::fileLoad() {
     int ret;
 

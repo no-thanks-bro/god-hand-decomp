@@ -1240,7 +1240,7 @@ void cCoreSave::addContinueNum() {
     }
 }
 
-int cCoreSave::getContinueNum() {
+u16 cCoreSave::getContinueNum() {
     if (!m_pSave) {
         return 0;
     }

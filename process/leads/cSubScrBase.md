@@ -26,7 +26,7 @@
 
 ## `cSubScrShopMain` and `cSubScrWaza`
 
-- `cSubScrShopMain`: 14 of 16 functions; open are `move` (one loop) and `moveSkill` (98.1%, stack places), `process/parked/cSubScrShopMain/`. The names of places, steps and lines are enums of the header.
+- `cSubScrShopMain`: all 16 functions match. The names of places, steps and lines are enums of the header.
   What brought `moveItem` and `moveCommand` from 38 and 74% to a match: each reason to leave out a line has its own `if (..) { i--; continue; }` (not one `||`); `bitOn(flag, HIDE_NO)` in the loop; `s16 count` used again for the slider;
   the text numbers of the tables are `u32` (a `u16` member joins the other addresses); `ShopItemTbl[no + 1].isNeed()` as a member function.
 - `cSubScrWaza` is complete. What brought `move` from 97 to 100%: every `case` with its own body in the order of the numbers (1, 2, 0, 1, 2), the equal ones not joined by hand: the compiler joins them after the registers are given (the first copies vanish).
@@ -54,4 +54,4 @@
   In `open` and `close` still without a name: 0x2d9778 and 0x2d98a0, two functions of `World_light_work` (the light of the sub screen on and off).
 - The drafts come with `process/tools/draft.py --unit cSubScrShopMain` once the members stand in the header.
 - `cSubScrShopMain::move` is ready in `process/parked/cSubScrShopMain/move.cpp`: MATCH with the option of `vu0_option.md` only, with the plain text of the third loop. Places on the stack that are exchanged come from the
-  table of gcse: `if (A) { n++; } else if (B) { n++; }` in place of `||` is joined later but counts 4 instructions there. Try that on `moveSkill`, `cSubScrMenu::move` (unchanged by the option alone).
+  table of gcse: `if (A) { n++; } else if (B) { n++; }` in place of `||` is joined later but counts 4 instructions there. A test through a `bool` inline (`isGameClear()`: `getClearNum() != 0`) counts 4 more at each use and leaves the same code: that solved `moveSkill`. Try both on `cSubScrMenu::move` (unchanged by the option alone).

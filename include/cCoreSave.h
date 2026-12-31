@@ -198,6 +198,7 @@ public:
     bool isHard() { return getGameDifficulty() == DIFFICULTY_HARD; } /* GUESS: the name */
     void setClearNum(u16 num);
     u16 getClearNum();
+    bool isGameClear() { return getClearNum() != 0; } /* GUESS: the name. The game was finished at least once */
     void setGold(int gold);
     int getGold();
     void addGold(int gold, bool a);
@@ -264,7 +265,7 @@ public:
     s16 getKillNpcNum();
     void addKillNpcNum();
     void addContinueNum();
-    int getContinueNum();
+    u16 getContinueNum();
     void initContinueNum();
     void setContinueNum(u16 num);
     void setClearStage(u16 stage);

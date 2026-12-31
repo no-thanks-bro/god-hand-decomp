@@ -12,6 +12,13 @@ inline bool isFlag(const u32 &flag, u32 bit) { return (flag & bit) != 0; } /* bi
 inline bool isFlagClear(int flag, int bit) { return (flag & bit) == 0; } /* bit: its value, not its number */
 inline void bitOn(u32 &flag, int no) { flag |= 1 << no; }
 inline void bitOff(u32 &flag, int no) { flag &= ~(1 << no); }
+inline void bitSet(u32 &flag, int no, bool on) {
+    if (on) {
+        bitOn(flag, no);
+    } else {
+        bitOff(flag, no);
+    }
+}
 /* the same for flags that fill several words */
 inline bool bitCk(const u32 *flag, int no) { return (flag[no >> 5] & (1 << (no & 31))) != 0; }
 inline u32 bitGet(const u32 *flag, int no) { return flag[no >> 5] & (1 << (no & 31)); } /* the bit where it stands, not 0 or 1 */
