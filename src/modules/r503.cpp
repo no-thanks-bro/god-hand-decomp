@@ -75,7 +75,7 @@ void cR503::Move() {
 }
 
 void cR503::NpcTask() {
-    if (!(CoreSave.m_pSave->m_Flag & 0x20000000)) {
+    if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_R501_NO_NPC)) {
         cEmWrap npc(22);
         g_EmSet.setEm(npc.m_No);
         npc.setDropItem(OBJ_ID_ITEM_LIFE_3D0);

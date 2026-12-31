@@ -21,6 +21,11 @@ enum {
     ROOM_FLAG_CLEAR = 0x40000000
 };
 
+/* numbers of the bits of Sys.m_RoomWorkFlag */
+enum {
+    WORK_FLAG_SEPARATED = 30
+};
+
 static cR704 *pRoom;
 
 static void taskOpening();
@@ -58,7 +63,7 @@ static void taskClear() {
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
     Event.playStartWait(0x30);
-    Sce()->beginRoomJump(0x21, ZeroVec, 0.0f, 0, 0, 1);
+    Sce()->beginRoomJump(ROOM_RESULT, ZeroVec, 0.0f, 0, 0, 1);
     Sce()->exit();
 }
 
@@ -74,13 +79,13 @@ static void taskBattle() {
     int vitalMax = boss.GetVitalMax();
     int vital;
     while (1) {
-        if (!bitCk(&Sys.m_RoomWorkFlag, 30) && (vital = boss.GetVital()) > 0 && vital * 2 <= vitalMax) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_SEPARATED) && (vital = boss.GetVital()) > 0 && vital * 2 <= vitalMax) {
             Sce()->waitEventStartOk();
             if (boss.GetVital() > 0) {
                 Sce()->startSoftEvent(SOFT_EVENT_0);
                 boss.setSuspend(false);
                 g_EmManage.GetEm(boss.m_No)->setEm65Separate();
-                bitOn(Sys.m_RoomWorkFlag, 30);
+                bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_SEPARATED);
                 Sce()->sleep(191);
                 Sce()->endSoftEvent();
             }

@@ -47,8 +47,7 @@
 #include "worldLight.h"
 
 enum {
-    SOFT_RESET_KEYS = 0x90F, /* L1, L2, R1, R2, START and SELECT together */
-    ROOM_TITLE = 0x20
+    SOFT_RESET_KEYS = 0x90F /* L1, L2, R1, R2, START and SELECT together */
 };
 
 enum {

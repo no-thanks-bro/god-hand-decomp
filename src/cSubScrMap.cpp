@@ -686,7 +686,7 @@ void cSubScrMap::controlCasino() {
             m_NextId = SUB_SCR_SAVE;
             break;
         case SELECT_NEXT:
-            if (Sys.m_RoomNo == 0x21) {
+            if (Sys.m_RoomNo == ROOM_RESULT) {
                 setNextStage();
             } else {
                 m_RoomNo = Door.m_Jump.m_RoomNo;

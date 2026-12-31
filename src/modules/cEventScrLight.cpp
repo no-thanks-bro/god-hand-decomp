@@ -93,7 +93,7 @@ void cEventScrLight::initPlay() {
             pSeq->m_Range3[1] = m_Origin.m_Range3[1];
         }
     }
-    CoreSave.m_pSave->m_Flag &= ~0x80000000;
+    CoreSave.m_pSave->m_Flag &= ~CORE_SAVE::FLAG_DARK_ON;
 }
 
 void cEventScrLight::movePlay() {
@@ -115,7 +115,7 @@ void cEventScrLight::movePlay() {
         movePlayDirect(pSeq);
     }
     if ((pSeq->m_Flag & cEventSeqScrLight::FLAG_COPY) && pSeq->m_CopyNo == 1) {
-        CoreSave.m_pSave->m_Flag |= 0x80000000;
+        CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_DARK_ON;
     }
 }
 
@@ -202,7 +202,7 @@ void cEventScrLight::movePlayInter(const cEventSeqScrLight *pSeq, const cEventSe
 }
 
 void cEventScrLight::quitPlay() {
-    CoreSave.m_pSave->m_Flag &= ~0x80000000;
+    CoreSave.m_pSave->m_Flag &= ~CORE_SAVE::FLAG_DARK_ON;
     if (!EventConfig.flagCk(cEventConfig::KEEP_FILTER)) {
         World_light_work.clearLight();
         World_light_work.Light_curent_set(0);

@@ -87,6 +87,11 @@ enum {
     DOOR_GOLD = 100000 /* so much the player must have to get through the door */
 };
 
+/* numbers of the bits of Sys.m_RoomWorkFlag */
+enum {
+    WORK_FLAG_FIGHT = 31
+};
+
 static cR001 *pRoom;
 inline cR001 *&Room() { return pRoom; }
 
@@ -272,15 +277,15 @@ static void setBackPos() {
 /* as soon as one of the people is hurt the man at the door changes and the player must fight against him */
 static void taskFight() {
     cEmWrap ems[EM_NUM] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
-    bitOff(&Sys.m_RoomWorkFlag, 31);
+    bitOff(&Sys.m_RoomWorkFlag, WORK_FLAG_FIGHT);
     while (1) {
         for (int i = 0; i < EM_NUM; i++) {
             if (ems[i].GetVital() != ems[i].GetVitalMax()) {
-                bitOn(&Sys.m_RoomWorkFlag, 31);
+                bitOn(&Sys.m_RoomWorkFlag, WORK_FLAG_FIGHT);
                 break;
             }
         }
-        if (bitCk(&Sys.m_RoomWorkFlag, 31)) {
+        if (bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_FIGHT)) {
             break;
         }
         Sce()->sleep(1);

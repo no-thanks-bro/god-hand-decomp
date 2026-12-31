@@ -155,7 +155,7 @@ void cMcSys::SetDisp() {
         SetIdDisp(MARK_ROW_CURSOR, true);
         CopyIdWorldPos(MARK_ROW_CURSOR, (eMcIdMarkNo)(m_CursorNo + MARK_ROW_POS));
         SetIdDisp(MARK_SMALL, true);
-        if (Sys.m_RoomNo == 0x22) {
+        if (Sys.m_RoomNo == ROOM_CLEAR) {
             SetIdWinMessSmall(0x20A7, 1);
         } else {
             SetIdWinMessSmall(0x201B, 1);

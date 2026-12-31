@@ -128,7 +128,6 @@ struct STAGE_GOLD {
 enum {
     ID_DATA_CLEAR = 16, /* the file of the screen, an eIdData */
     BIT_EVENT_END = 18, /* bit of Sys.m_Flag5e4: the scene that ends the stage was shown */
-    ROOM_RESULT = 0x21, /* this room */
     ROOM_EVENT = 2,     /* where the scene is played */
     ROOM_LAST = 0x806
 };

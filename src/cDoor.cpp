@@ -93,7 +93,7 @@ void cDoor::setDoorJump() {
     bitOn(Sys.m_StopFlag, cSys::STOP_SCE_AT);
     bitOn(&Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
     g_Sce->m_Task.m_StopFlag |= 1;
-    if (Sys.m_RoomNo != 0x20) {
+    if (Sys.m_RoomNo != ROOM_TITLE) {
         pl00 *pl = (pl00 *)Getplayer();
         pl->DiscardWeapon();
         pl->DiscardThrowObj();
@@ -225,7 +225,7 @@ int cDoor::isJumpOk() {
     }
     switch (m_MapStep) {
     case 0:
-        if (!flagTest(&Sys.m_Flag584, cSys::FLAG584_LOADED) && Sys.m_RoomNo != 0 && Sys.m_RoomNo != 0x20) {
+        if (!flagTest(&Sys.m_Flag584, cSys::FLAG584_LOADED) && Sys.m_RoomNo != 0 && Sys.m_RoomNo != ROOM_TITLE) {
             m_CasinoJump = m_Jump;
         }
         Snd.SetBgmState(BGM_STATE_0);

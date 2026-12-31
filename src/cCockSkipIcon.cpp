@@ -8,7 +8,7 @@ void cCockSkipIcon::systemInit() {
 
 void cCockSkipIcon::roomInit() {
     cCockBase::roomInit();
-    if (Sys.m_RoomNo == 0x20) {
+    if (Sys.m_RoomNo == ROOM_TITLE) {
         m_OffsetX = -130.0f;
         m_OffsetY = 5.0f;
     } else {

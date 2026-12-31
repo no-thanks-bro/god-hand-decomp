@@ -51,6 +51,6 @@ static void taskBattle() {
         Sce()->sleep(1);
     }
     Event.playStartWait(0x26);
-    Sce()->beginRoomJump(0x21, ZeroVec, 0.0f, 0, 0, 1);
+    Sce()->beginRoomJump(ROOM_RESULT, ZeroVec, 0.0f, 0, 0, 1);
     Sce()->exit();
 }

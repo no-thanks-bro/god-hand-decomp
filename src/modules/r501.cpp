@@ -235,7 +235,7 @@ public:
         }
     }
     void start() {
-        if (!(CoreSave.m_pSave->m_Flag & 0x10000000)) {
+        if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_UFO_END)) {
             m_Alpha = 0.0f;
             m_RotZ = 0.0f;
             m_IsRetire = 0;
@@ -259,7 +259,7 @@ public:
             m_AnimFrame = -1;
             m_Alpha = 1.0f;
             m_State = STATE_FALL;
-            CoreSave.m_pSave->m_Flag |= 0x10000000;
+            CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_UFO_END;
             Snd.SeCall(SE_BLK_2, 241, -1, -1, 0, 0);
         } else if (m_State == STATE_FLY) {
             m_State = STATE_LEAVE_START;
@@ -1720,9 +1720,9 @@ void cR501::EmControlTask(cR501 *room) {
         Sce()->sleep(30);
     }
     if (NumberNpc() > 0) {
-        CoreSave.m_pSave->m_Flag &= ~0x20000000;
+        CoreSave.m_pSave->m_Flag &= ~CORE_SAVE::FLAG_R501_NO_NPC;
     } else {
-        CoreSave.m_pSave->m_Flag |= 0x20000000;
+        CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_R501_NO_NPC;
     }
     room->m_State = STATE_JUMP;
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BOSS;

@@ -169,7 +169,7 @@ void cCockpit::trans() {
                 Sys.m_NextPos = pos;
                 Sys.m_NextAngY = angY;
             } else {
-                jump.setNextPos(0x20, 0, 0);
+                jump.setNextPos(ROOM_TITLE, 0, 0);
             }
             bitOn(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP);
             bitOff(Sys.m_Flag584, cSys::FLAG584_GAME_OVER);

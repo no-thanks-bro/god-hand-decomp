@@ -15,7 +15,7 @@ void cCockEventEdge::roomInit() {
 }
 
 void cCockEventEdge::move() {
-    if (Sys.m_RoomNo == 0x20) {
+    if (Sys.m_RoomNo == ROOM_TITLE) {
         return;
     }
     if (m_IsHold) {
@@ -35,7 +35,7 @@ void cCockEventEdge::trans() {
     if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
         return;
     }
-    if (Sys.m_RoomNo == 0x20) {
+    if (Sys.m_RoomNo == ROOM_TITLE) {
         return;
     }
     ScrDraw->drawInit();

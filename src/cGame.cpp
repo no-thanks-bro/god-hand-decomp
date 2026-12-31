@@ -198,7 +198,7 @@ void cGame::roomInit() {
     if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CONTINUE)) {
         m_ContinueNum = 0;
     }
-    if (Sys.m_RoomNo != 0x20 && !flagTest(Sys.m_Flag584, cSys::FLAG584_PL_DATA)) {
+    if (Sys.m_RoomNo != ROOM_TITLE && !flagTest(Sys.m_Flag584, cSys::FLAG584_PL_DATA)) {
         while (!bitCk(&Sys.m_Flag584, cSys::FLAG584_PL_FILE)) {
             GlobalTask.sleep(1);
         }
@@ -289,14 +289,14 @@ void cGame::roomInit() {
     g_SceAt.roomInit();
     g_ActBtn.roomInit();
     Door.roomInit();
-    if (Sys.m_RoomNo != 0x20) {
+    if (Sys.m_RoomNo != ROOM_TITLE) {
         g_EmManage.roomInit();
     }
     CoreSave.createSaveItem();
     if (!isFlag58c(cSys::FLAG58C_NO_EM_SET)) {
         g_EmSet.roomInit();
         u32 no = 0;
-        if ((CoreSave.m_pSave->m_Flag & 0x4000000) && (Sys.m_RoomNo == 0x4E || Sys.m_RoomNo == 0x4F)) {
+        if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) && (Sys.m_RoomNo == 0x4E || Sys.m_RoomNo == 0x4F)) {
             no = g_CasinoWork.getEntry().m_No + 8;
         }
         g_EmSet.setEmData(SearchData(Sys.m_pRoomData, "EMS", no));
@@ -322,7 +322,7 @@ void cGame::roomInit() {
     World_light_work.Light_curent_set(0);
     Snd.ChangeRoomBgm();
     m_NoSubScrTime = 15;
-    if (Sys.m_RoomNo != 0x20) {
+    if (Sys.m_RoomNo != ROOM_TITLE) {
         Getplayer()->m_MutekiTime = 30.0f;
     }
     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) && bitCk(&Sys.m_Flag584, cSys::FLAG584_FROM_TITLE)) {
@@ -369,7 +369,7 @@ void cGame::roomExit() {
         Movie.StopAll();
         EspSys.roomExit();
         g_Sce->roomExit();
-        if ((CoreSave.m_pSave->m_Flag & 0x4000000) && ((Sys.m_RoomNo >= 0x40 && Sys.m_RoomNo <= 0x42) || Sys.m_RoomNo == 0x4E || Sys.m_RoomNo == 0x4F)) {
+        if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) && ((Sys.m_RoomNo >= 0x40 && Sys.m_RoomNo <= 0x42) || Sys.m_RoomNo == 0x4E || Sys.m_RoomNo == 0x4F)) {
             g_SaveManager->endCasinoBattle();
         } else if (bitCk(&Sys.m_Flag584, cSys::FLAG584_CONTINUE)) {
             g_SaveManager->continueGame();
@@ -422,9 +422,9 @@ void cGame::roomExit() {
         Sys.m_DoorNo = Sys.m_NextDoorNo;
         Sys.m_LastDoorNo = old;
         Sys.m_RoomNo = Sys.m_NextRoomNo;
-        if ((CoreSave.m_pSave->m_Flag & 0x4000000) && Sys.m_RoomNo == 0) {
+        if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) && Sys.m_RoomNo == 0) {
             setStep(STEP_ROOM_INIT);
-        } else if (Sys.m_RoomNo == 0x20) {
+        } else if (Sys.m_RoomNo == ROOM_TITLE) {
             bitOn(&Sys.m_Flag584, cSys::FLAG584_SOFT_RESET);
             break;
         } else if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP) && Sys.m_LastStage != Sys.m_Stage && Sys.m_LastStage != 0 && Sys.m_Stage != 0) {
@@ -492,7 +492,7 @@ void cGame::waitPad() {
         isFlag5e4(cSys::FLAG5E4_DOOR_JUMP) || isFlag5e4(cSys::FLAG5E4_SAVE_LOAD)) {
         return;
     }
-    if (Sys.m_RoomNo == 0x20 || Game.m_Step != STEP_LOOP || Sys.m_Pad[0].m_Connected) {
+    if (Sys.m_RoomNo == ROOM_TITLE || Game.m_Step != STEP_LOOP || Sys.m_Pad[0].m_Connected) {
         return;
     }
     u32 stop = Sys.m_StopFlag2;

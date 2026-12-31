@@ -1219,7 +1219,7 @@ void cMcSave::makeSaveData() {
     const DOOR_JUMP *pJump;
 
     SaveManager()->setCheckPoint(true, 0, 0);
-    if (Sys.m_RoomNo == 0 || Sys.m_RoomNo == 0x21) {
+    if (Sys.m_RoomNo == 0 || Sys.m_RoomNo == ROOM_RESULT) {
         pJump = Door.getCasinoJump();
     } else {
         pJump = Door.getJump();
@@ -1229,7 +1229,7 @@ void cMcSave::makeSaveData() {
     SaveManager()->m_CheckPoint.m_Pos[2] = pJump->m_Pos[2];
     SaveManager()->m_CheckPoint.m_Ang[1] = pJump->m_AngY;
     SaveManager()->m_Core.m_RoomNo = pJump->m_RoomNo;
-    SaveManager()->m_Core.field_0x0e = Sys.m_RoomNo;
+    SaveManager()->m_Core.m_LastRoomNo = Sys.m_RoomNo;
     memset(m_pSave, 0, SAVE_SIZE);
     if (Mc.m_SavePoint == 1) {
         *(SAVE_BLOCK<CORE_SAVE> *)&m_pSave->m_Core = *(SAVE_BLOCK<CORE_SAVE> *)&SaveManager()->m_Core;

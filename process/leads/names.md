@@ -40,3 +40,10 @@
 - Open in the table: the 6 constructors with arguments, the named slots, the pointers whose class is not proven (`Getplayer`, `cEmManage::GetEm`, `cObjBaseArray::SearchOM`, `CreateObj`, `cModel::getMeshPtr`, `cRoomSave::getFree`), the plain
   setters of attack values of `pl00` (0x10a408, 0x10a420: 0x1660 to 0x1682) and `cEm00` (0x2609a8 both, 0x2609e0, 0x2609f8: 0x1870 to 0x1894; power, kind and three more).
 - Members of all objects (`cGameObj`, `cObj`, `cModel`, `cEmBase`, `cDamageUnit`): `process/notes/obj_names.txt`, for `tools/members.py --rename -f ... --done` on an older text.
+
+## Names out of the texts of the game
+- The texts of the menus are in `core_usa.bin` of the archive on the disc (`tools/extract.py` reads the archive: `Iso`, `afs`): the second part "MSD" holds the messages 0x3000 to 0x3101 (table of 8 bytes from +4: offset of the text).
+  Letters (u16): 0x35 space, 0x36 to 0x3F the digits, 0x40 to 0x59 A to Z, 0x5A to 0x73 a to z; from 0x8000 on a command (length in words = the lowest 4 bits), 0x8001 the end.
+- 0x304E + `SKILL_DATA::m_NameNo`: the blows (the table is the part "SLD" of `core.bin`), 0x30D1 + number: those of the god reel. Both are enumerators in `cCoreSave.h`.
+- Not named, because the game only sets or only asks for them: `m_StopFlag` 12, `m_StopFlag2` 24, `m_Flag5e4` 5, 7, 17, 28, `m_Flag584` 62, `m_Flag58c` 121; `cSubScrBase::m_Unknown5D`, `cCamera::field_0x1c0`,
+  `FILTER_WORK::field_0x26c` and `field_0x274` (kept and blended, but no filter reads them), the arrays from 0x16134 on in `cWorldLight`, `cSceAtManager::field_0x6c`.

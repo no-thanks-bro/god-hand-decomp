@@ -79,7 +79,7 @@ void cR504::BossControlTask() {
     Sce()->waitEventStartOk();
     Sce()->sleep(30);
     Event.playStartWait(0x22);
-    Sce()->beginRoomJump(0x21, cVec(*(const cVec *)V0001), 0.0f, 0, 0, 1);
+    Sce()->beginRoomJump(ROOM_RESULT, cVec(*(const cVec *)V0001), 0.0f, 0, 0, 1);
     Sce()->exit();
 }
 

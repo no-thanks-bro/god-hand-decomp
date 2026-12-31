@@ -86,6 +86,6 @@ void cR800::execGondola() {
         }
     }
     Sce()->endSoftEvent();
-    Sce()->beginRoomJump(0x21, ZeroVec, 0.0f, 0, 0, 1);
+    Sce()->beginRoomJump(ROOM_RESULT, ZeroVec, 0.0f, 0, 0, 1);
     Sce()->exit();
 }

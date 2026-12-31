@@ -103,7 +103,6 @@ enum {
     ID_DATA_ALL_CLEAR = 26, /* the file of the screen, an eIdData */
     ID_DATA_CLEAR = 16,     /* that of the result of a stage */
     BIT_EVENT_END = 18,     /* bit of Sys.m_Flag5e4 */
-    ROOM_RESULT = 0x22,     /* this room */
     ROOM_EVENT = 2          /* where the scene is played */
 };
 
@@ -593,27 +592,27 @@ void cR022::setEventJump() {
     CoreSave.setClearStage(Sys.m_LastStage);
     switch (Sys.m_LastStage) {
     case 1:
-        Event.setReserveEvent(7, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(7, ROOM_CLEAR, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 2:
-        Event.setReserveEvent(17, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(17, ROOM_CLEAR, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 3:
-        Event.setReserveEvent(21, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(21, ROOM_CLEAR, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 4:
-        Event.setReserveEvent(25, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(25, ROOM_CLEAR, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 5:
-        Event.setReserveEvent(35, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(35, ROOM_CLEAR, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 6:
-        Event.setReserveEvent(39, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(39, ROOM_CLEAR, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     default:

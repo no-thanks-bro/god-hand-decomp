@@ -65,6 +65,6 @@ void cR401::checkBattle() {
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
     Event.playStartWait(0x37);
-    Sce()->beginRoomJump(0x21, ZeroVec, 0.0f, 0, 0, 1);
+    Sce()->beginRoomJump(ROOM_RESULT, ZeroVec, 0.0f, 0, 0, 1);
     Sce()->exit();
 }

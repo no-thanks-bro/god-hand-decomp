@@ -8,7 +8,6 @@
 #include "string.h"
 
 enum {
-    ROOM_TITLE = 0x21, /* GUESS: the name */
     FRAMES_SECOND = 30,
     FRAMES_MINUTE = 60 * FRAMES_SECOND,
     FRAMES_HOUR = 60 * FRAMES_MINUTE
@@ -44,7 +43,7 @@ void cWorldTime::moveGlobalTime() {
     if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP)) {
         return;
     }
-    if (Sys.m_RoomNo == ROOM_TITLE) {
+    if (Sys.m_RoomNo == ROOM_RESULT) {
         return;
     }
     if ((Sys.m_Flag58c[2] & cSys::FLAG594_E3) && bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {
@@ -65,7 +64,7 @@ void cWorldTime::moveStageTime() {
     if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP)) {
         return;
     }
-    if (Sys.m_RoomNo == ROOM_TITLE) {
+    if (Sys.m_RoomNo == ROOM_RESULT) {
         return;
     }
     if ((Sys.m_Flag58c[2] & cSys::FLAG594_E3) && bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR)) {

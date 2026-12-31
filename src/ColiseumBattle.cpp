@@ -338,11 +338,11 @@ void ColiseumBattle::MoveClear() {
                         CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_COLISEUM_LAST;
                     }
                 } else if (CoreSave.CkFightingRingClearFlag(ColiseumEmSelect::ENTRY_NUM)) {
-                    if (!(CoreSave.m_pSave->m_Flag & 0x400000)) {
+                    if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM_ALL)) {
                         m_Flag |= FLAG_ALL_CLEAR;
                     }
-                    CoreSave.m_pSave->m_Flag |= 0x400000;
-                    bitOn(&Sys.m_Flag584, 32 + 22);
+                    CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_COLISEUM_ALL;
+                    bitOn(&Sys.m_Flag584, cSys::FLAG584_BONUS_MOVIE);
                 }
                 CoreSave.addGold(m_Entry.m_Prize, false);
             }
@@ -353,7 +353,7 @@ void ColiseumBattle::MoveClear() {
     case 2:
         if (isWaitEnd()) {
             int isBonus = 0;
-            if (CoreSave.getClearNum() == 0 && !(CoreSave.m_pSave->m_Flag & 0x20000)) {
+            if (CoreSave.getClearNum() == 0 && !(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM_BONUS)) {
                 isBonus = 1;
                 for (int i = 1; i < 41; i++) {
                     if (CoreSave.CkFightingRingClearFlag(i) == 0) {
@@ -364,7 +364,7 @@ void ColiseumBattle::MoveClear() {
             }
             if (isBonus) {
                 m_Bonus = BONUS_GOLD;
-                CoreSave.m_pSave->m_Flag |= 0x20000;
+                CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_COLISEUM_BONUS;
                 m_Id.SetClear(0);
                 m_Wait = 30;
                 m_Step++;

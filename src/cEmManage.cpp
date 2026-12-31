@@ -659,14 +659,14 @@ void cEmManage::moveDarkWorld() {
         on = 0;
         break;
     }
-    if (CoreSave.m_pSave->m_Flag & 0x80000000) {
+    if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_DARK_ON) {
         if (m_DarkWorld == 0) {
             SetEffect((eEffDataType)0, (eEffId)9, 0, 0, 1, (cObj *)0xFFFFFFFF);
             scrArray.setDarkWorld(1, 0);
             World_light_work.setCurrentColor(1);
             m_DarkWorld = 1;
         }
-    } else if (CoreSave.m_pSave->m_Flag & 0x40000000) {
+    } else if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_DARK_OFF) {
         if (m_DarkWorld) {
             SetEffect((eEffDataType)0, (eEffId)0xA, 0, 0, -1, (cObj *)0xFFFFFFFF);
             scrArray.setDarkWorld(0, 0);

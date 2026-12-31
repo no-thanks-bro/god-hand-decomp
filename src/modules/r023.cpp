@@ -63,7 +63,7 @@ void cR023::ending() {
         bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
         Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
         Fade.start(0, 10, 0, 0, 0xFF000000, 0);
-        Sce()->beginRoomJump(0x22, *Getplayer()->getPos(), Getplayer()->getRot()->y, 0, 0, 1);
+        Sce()->beginRoomJump(ROOM_CLEAR, *Getplayer()->getPos(), Getplayer()->getRot()->y, 0, 0, 1);
     }
     Sce()->exit();
 }

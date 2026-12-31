@@ -112,7 +112,7 @@ void cCoreSave::stageInit() {
     initContinueNum();
     initSaveItem();
     WorldTime.setStageTime(0);
-    if (Sys.m_RoomNo != 0x20) {
+    if (Sys.m_RoomNo != ROOM_TITLE) {
         setVital(getVitalMax());
     }
 }
@@ -150,13 +150,13 @@ void cCoreSave::countSave() {
 
 void cCoreSave::saveRoomNo() {
     m_pSave->m_RoomNo = Sys.m_RoomNo;
-    m_pSave->field_0x0e = Sys.m_LastRoomNo;
+    m_pSave->m_LastRoomNo = Sys.m_LastRoomNo;
 }
 
 void cCoreSave::loadState(bool all) {
     if (all) {
         Sys.m_NextRoomNo = m_pSave->m_RoomNo;
-        Sys.m_LastRoomNo = m_pSave->field_0x0e;
+        Sys.m_LastRoomNo = m_pSave->m_LastRoomNo;
         loadCasinoJump();
         WorldTime.setGlobalTime(m_pSave->m_GlobalTime);
         WorldTime.setStageTime(m_pSave->m_StageTime);

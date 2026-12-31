@@ -160,7 +160,7 @@ void cSnd::ChangeRoomBgm() {
             bgm->FadeOut(15.0f);
         }
     }
-    if (Sys.m_RoomNo != 0x20 && Sys.m_RoomNo != 0x23) {
+    if (Sys.m_RoomNo != ROOM_TITLE && Sys.m_RoomNo != ROOM_ENDING) {
         m_RoomBgmNo = BGM_REQ_ROOM;
         m_SuspendFlag2 |= SUSPEND_ROOM_BGM;
         m_SuspendFlag |= SUSPEND_ROOM_BGM;

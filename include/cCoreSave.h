@@ -233,6 +233,12 @@ struct CORE_SAVE {
         FLAG_WARM_UP_MESS = 0x1000000,  /* GUESS: the names; r000 has shown its text for the room to try blows */
         FLAG_COLISEUM_MESS = 0x2000000, /* and the one for the battles of the arena */
         FLAG_COLISEUM = 0x4000000,    /* GUESS: a battle of the arena is on */
+        FLAG_COLISEUM_BONUS = 0x20000, /* the gold for the first forty battles was given */
+        FLAG_COLISEUM_ALL = 0x400000, /* all battles of the arena were won */
+        FLAG_UFO_END = 0x10000000,    /* the UFO of r501 was shot down */
+        FLAG_R501_NO_NPC = 0x20000000, /* nobody was left at the end of r501: r503 has no one to help */
+        FLAG_DARK_OFF = 0x40000000,   /* cEmManage ends the dark world; GUESS: this name and the next */
+        FLAG_DARK_ON = 0x80000000,    /* and begins it; a scene asks for it */
         FLAG_CASINO_TICKET = 0x8000000 /* the first ticket was won, its text was shown */
     };
 
@@ -244,7 +250,7 @@ struct CORE_SAVE {
     u32 m_StageTime;            /* 0x0004 */
     u32 m_SaveCount;            /* 0x0008 999 at most */
     u16 m_RoomNo;               /* 0x000C */
-    u16 field_0x0e;             /* 0x000E Sys + 0x5b6 */
+    u16 m_LastRoomNo;           /* 0x000E Sys + 0x5b6 */
     u16 m_ClearNum;             /* 0x0010 99 at most */
     u16 m_ContinueNum;          /* 0x0012 */
     u32 m_Flag;                 /* 0x0014 eFlag */

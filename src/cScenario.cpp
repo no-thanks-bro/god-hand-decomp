@@ -151,7 +151,7 @@ void cScenario::roomInit() {
 
 /* the tasks of the room stand still while the player is dead */
 inline void checkPlayerDead(cScenario *sce) {
-    if (Sys.m_RoomNo != 0x20 && Getplayer()) {
+    if (Sys.m_RoomNo != ROOM_TITLE && Getplayer()) {
         if (!bitTest(sce->m_Task.m_StopFlag, STOP_PLAYER_DEAD)) {
             if (Getplayer()->m_Hp <= 0) {
                 bitOn(sce->m_Task.m_StopFlag, STOP_PLAYER_DEAD);

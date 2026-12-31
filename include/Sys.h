@@ -11,6 +11,14 @@
 class pl00;
 class pl01;
 
+/* rooms with their own place in the game, m_RoomNo. GUESS: the names */
+enum {
+    ROOM_TITLE = 0x20,
+    ROOM_RESULT = 0x21, /* the time and the gold at the end of a stage */
+    ROOM_CLEAR = 0x22,  /* what the end of the game opens, and saving */
+    ROOM_ENDING = 0x23  /* the film at the end, then ROOM_CLEAR */
+};
+
 /* GUESS: the name of this class; the game has none for it */
 class cSys {
 public:

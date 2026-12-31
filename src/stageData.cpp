@@ -63,7 +63,7 @@ void loadCheckPoint() {
 }
 
 void createPlayer() {
-    if (Sys.m_RoomNo != 0x20) {
+    if (Sys.m_RoomNo != ROOM_TITLE) {
         while (!bitCkTop(&Sys.m_Flag584, cSys::NO584_PL_BODY)) {
             GlobalTask.m_pTask->sleep(1);
         }
@@ -87,7 +87,7 @@ void placePlayer() {
     if (angY < -PI && angY > PI) {
         angY = 0.0f;
     }
-    if (Sys.m_RoomNo != 0x20) {
+    if (Sys.m_RoomNo != ROOM_TITLE) {
         cVec to(pos);
         to.y -= 5.0f;
         if (ChkLine(pos, to, &to, 0, 2, 0, 0, 0, 0, 0, 0, 0, true)) {

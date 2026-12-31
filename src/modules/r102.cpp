@@ -69,6 +69,12 @@ enum {
 
 enum { LAYER_GATE = 10 };
 
+/* numbers of the bits of Sys.m_RoomWorkFlag */
+enum {
+    WORK_FLAG_THIEF_GO_0 = 31,
+    WORK_FLAG_THIEF_GO_1 = 30
+};
+
 static cR102 *pRoom;
 inline cR102 *&Room() { return pRoom; }
 
@@ -442,7 +448,7 @@ static void moveThief() {
     g_SceAt.getCenterPos(4, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
     while (g_SceAt.isHit(12, SCE_HIT_IN) != 1) {
-        if (!bitCk(&Sys.m_RoomWorkFlag, 31)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_THIEF_GO_0)) {
             Sce()->sleep(1);
         } else {
             break;
@@ -452,7 +458,7 @@ static void moveThief() {
     g_SceAt.getCenterPos(5, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
     while (g_SceAt.isHit(14, SCE_HIT_IN) != 1) {
-        if (!bitCk(&Sys.m_RoomWorkFlag, 30)) {
+        if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_THIEF_GO_1)) {
             Sce()->sleep(1);
         } else {
             break;

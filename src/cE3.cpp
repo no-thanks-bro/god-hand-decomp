@@ -50,7 +50,7 @@ void cE3::move() {
 }
 
 void cE3::movePlay() {
-    if (Sys.m_RoomNo == 0x20) {
+    if (Sys.m_RoomNo == ROOM_TITLE) {
         return;
     }
     if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE) && bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP)) {
