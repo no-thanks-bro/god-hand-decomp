@@ -75,12 +75,6 @@ private:
     int IsWrongDisc();
     int IsDriveReady();
 
-    /* GUESS: that this is a function of its own */
-    static int IsUsed(REQUEST *pReq, int no) {
-        REQUEST *p = &pReq[no];
-        return p->used;
-    }
-
     REQUEST *m_pReading;            /* 0x0000 */
     REQUEST m_Request[REQUEST_NUM]; /* 0x0004 */
     int m_LastId;                   /* 0x1104 */

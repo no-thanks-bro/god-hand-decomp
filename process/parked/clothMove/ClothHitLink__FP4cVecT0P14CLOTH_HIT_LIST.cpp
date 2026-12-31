@@ -1,5 +1,4 @@
-/* without -mvu0-use-vf0-vf15 this text matches, with it 99.1%. It was fitted to the shorter loops that the compiler takes without the option
-   (tools/loops.py: the threshold is 79 now, it was 64), so an odd form in it may be wrong. Earlier texts: git log -p of the source file. */
+/* MATCH, as it stands, once the copy constructor of cVec holds its instructions itself (process/leads/cVec_copy.md: waits for the decision of the main session). Without that: 99.1%. */
 void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *list) {
     cVec from;
     cVec to;

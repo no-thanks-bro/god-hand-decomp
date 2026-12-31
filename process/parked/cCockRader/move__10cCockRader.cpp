@@ -1,5 +1,4 @@
-/* 90.3% with -mvu0-use-vf0-vf15; without it the text matched with an inline getFront(6.0f) for the vector,
-   which had been fitted to the shorter loops of that setting (tools/loops.py: the threshold is 79 now, it was 64). Earlier texts: git log -p of the source file. */
+/* MATCH, as it stands, once the copy constructor of cVec holds its instructions itself (process/leads/cVec_copy.md: waits for the decision of the main session). Without that: 90.3%. */
 void cCockRader::move() {
     int num = 0;
     cVec dir;

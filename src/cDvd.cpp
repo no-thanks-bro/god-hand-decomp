@@ -238,7 +238,44 @@ void cDvd::Idle() {
 }
 
 /* Moves the requests to the front, sorts them and begins with the first one. */
-INCLUDE_ASM(Start__4cDvd);
+void cDvd::Start() {
+    int i;
+    int j;
+    for (i = 0; i < REQUEST_NUM; i++) {
+        if (!m_Request[i].used) {
+            for (j = i + 1; j < REQUEST_NUM; j++) {
+                if (m_Request[j].used) {
+                    m_Request[i] = m_Request[j];
+                    Clear(&m_Request[j]);
+                    break;
+                }
+            }
+            if (j == REQUEST_NUM) {
+                break;
+            }
+        }
+    }
+    for (i = 0; i < REQUEST_NUM - 1 && m_Request[i].used; i++) {
+        REQUEST *p = &m_Request[i];
+        for (j = i + 1; j < REQUEST_NUM; j++) {
+            if (m_Request[j].used && p->priority < m_Request[j].priority) {
+                p = &m_Request[j];
+            }
+        }
+        if (&m_Request[i] != p) {
+            REQUEST tmp = m_Request[i];
+            m_Request[i] = *p;
+            *p = tmp;
+        }
+    }
+    if (m_Request[0].used) {
+        m_pReading = m_Request;
+        Open(m_Request);
+        m_Step = STEP_READ;
+    } else {
+        m_Step = STEP_IDLE;
+    }
+}
 
 void cDvd::Reading() {
     switch (GetStat()) {
