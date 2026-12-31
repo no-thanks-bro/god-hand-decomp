@@ -29,7 +29,7 @@
 - `cSubScrShopMain`: 14 of 16 functions; open are `move` (one loop) and `moveSkill` (98.1%, stack places), `process/parked/cSubScrShopMain/`. The names of places, steps and lines are enums of the header.
   What brought `moveItem` and `moveCommand` from 38 and 74% to a match: each reason to leave out a line has its own `if (..) { i--; continue; }` (not one `||`); `bitOn(flag, HIDE_NO)` in the loop; `s16 count` used again for the slider;
   the text numbers of the tables are `u32` (a `u16` member joins the other addresses); `ShopItemTbl[no + 1].isNeed()` as a member function.
-- `cSubScrWaza`: only `move` (95.8%) is open, in `process/parked/cSubScrWaza/`.
+- `cSubScrWaza` is complete. What brought `move` from 97 to 100%: every `case` with its own body in the order of the numbers (1, 2, 0, 1, 2), the equal ones not joined by hand: the compiler joins them after the registers are given (the first copies vanish).
 - What brought `cSubScrWaza` from 78 to 96%, for the `move...` of the shop, too: `SkillListManager.getNum()` (inline, u32) for every use of `m_Num`: with the member the compiler narrows `m_Num - 8` to a halfword;
   one `SKILL_DATA *pData` and one `u32 j` for the whole function or block, not one for each loop; `CoreSave.getComboMax(0) <= m_Select` with the call first; `m_Line >= getNum()` right after `m_Line = 7`
   (`sltu 7, num`), not `getNum() < 8`; a loop constant that is not taken out: `bitOn(flag, 27)` instead of `hide()` (`tools/loops.py` shows it).
@@ -54,4 +54,4 @@
   In `open` and `close` still without a name: 0x2d9778 and 0x2d98a0, two functions of `World_light_work` (the light of the sub screen on and off).
 - The drafts come with `process/tools/draft.py --unit cSubScrShopMain` once the members stand in the header.
 - `cSubScrShopMain::move` is ready in `process/parked/cSubScrShopMain/move.cpp`: MATCH with the option of `vu0_option.md` only, with the plain text of the third loop. Places on the stack that are exchanged come from the
-  table of gcse: `if (A) { n++; } else if (B) { n++; }` in place of `||` is joined later but counts 4 instructions there. Try that on `moveSkill`, `cSubScrWaza::move` and `cSubScrMenu::move` (both unchanged by the option alone).
+  table of gcse: `if (A) { n++; } else if (B) { n++; }` in place of `||` is joined later but counts 4 instructions there. Try that on `moveSkill`, `cSubScrMenu::move` (unchanged by the option alone).

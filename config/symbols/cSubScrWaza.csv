@@ -1,3 +1,7 @@
 image,addr,name,from
 main,0x16ede0,setNext__11cSubScrWaza,ours
 main,0x16ee10,setSkillKind__11cSubScrWazaUs,ours
+main,0x41ff80,LineY,static
+main,0x41ff98,ListX,static
+main,0x41ffa0,ButtonUv,static
+main,0x420000,CursorPos,static
