@@ -115,6 +115,8 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
 - `~2` on a `u32` gives `lui 0xFFFF; ori 0xFFFD`, `~(1 << no)` of `bitOff` gives `addiu -3`: the constant tells which one was written.
 - Two pointers of a loop have each other's register and `this + n` stands first -> a pointer to another member, used in a later loop, is declared in front of it (`DogRaceDog **ppGoal = m_pGoal;`).
 - One constant in two registers in a loop, for a compare as `int` and a store of two bytes; ours has one -> the store stands in an inline function with `const int &`: `setType(const int &type) { m_Type = type; }` (`cWorldLight::Light_curent_set2`).
+- One constant (`1` for `== true`) belongs in the game to all tests of a loop but not to a store `m_IsLive = true` in it, whose `li` has a register of its own; ours joins them all, in the first one of the loop -> the constant of the first
+  test is not made in the loop: it is compared with a variable set in front of it (r505 `ElectricTask`, 98.8% to a match). Every scratch register behind it that goes round (`v1`, `a0`, `a1`...) turns with one such use more or less.
 - A bit's mask is taken out of a long loop in the game, ours makes it at the test -> the test is an inline function: `bitGet(&p->m_Flag, 26)`, `isFlag(p->m_Flag, FLAG)` (`Light_curent_set`, `cWorldLight::Move`).
 - The address of a member array (`this + n`) kept over an outer loop, the elements read as `p[i]` from it, while single elements are read as `n(this)` -> the array is a small struct with an inline `operator[]` (or `get` / `set`):
   each use lives one instruction longer. A pointer in front of the loop gives the other operand order (`addu v0,v0,v1`) (`cCollisionScroll::checkSphereSolid`).

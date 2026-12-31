@@ -339,6 +339,4 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - r000 `taskTicketDoor`: the answer of a question is a `switch` with `case 0:` and an empty `case 1:`, not an `if`: the empty case leaves a copy of the address of `g_Sce` for the block behind it.
 - r700 `taskLight`: the count of the loop is a local, `int num = sizeof(name) / sizeof(name[0]);` (`idioms/loops.md`, "address of a local array").
 - r020 `titleLevelSel`: `m_LevelId` is one flat array (`[i * LINE_NUM + n]` everywhere). One arm writes the alpha itself, the other through `setAlpha()`: a constant that lives for one instruction only stays in the loop.
-- r300 `taskMachines`: tried in vain: the four tests as an inline function (with `cObj *` or `cOmb3 *`, for all four, for the first three, for each one with `bool` as result), `*p` in place of a local, `continue`, `onFlag(n)`, a cast at each test, `&&`.
-  Next: something that makes the last comparison (or the first three) start behind a label that is gone at the end, as the two causes above did (an empty `case`, a count in a local).
-- r505 `ElectricTask`: 90.3 to 98.84% with the option and the plain form; one test of `m_IsLive` is left, see the head of its text.
+- r300 and r505 are whole: `taskMachines` by an inline function with a `const int &` for the test of the id (`idioms/regs.md`, last entry), `ElectricTask` by a variable for the first `== true` (`idioms/loops.md`).
