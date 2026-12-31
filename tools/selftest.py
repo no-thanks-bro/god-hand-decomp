@@ -1925,7 +1925,7 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
             if name in real:
                 with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
                     t = f.read()
-                k = t.index("#define %s(" % name if name in R.MACROS else " %s(" % name)
+                k = t.find("#define %s(" % name) if name in R.MACROS else max(t.find("%s%s(" % (c, name)) for c in " &*")
                 cases += [("the header itself", rel, t, ""),
                           ("a second one behind it in the header", rel, t.replace("\n#endif", "\ninline void f() {\n    asm(\"nop\");\n}\n\n#endif", 1), "")]
                 check("check_rules.py: %s stands in %s" % (name, rel), k > 0)

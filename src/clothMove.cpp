@@ -244,7 +244,7 @@ void ClothMove(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                 pParts = pOwn;
             }
             p = &pen[*parts];
-            vu0AddVectorXYZ(p->m_Pos.v, dir.v); /* FAKE: += gives another place for the address of dir */
+            p->m_Pos += dir;
             p->m_PosOld = p->m_Pos;
             if (cloth->m_pGravity) {
                 p->m_Speed.y -= cloth->m_pGravity[i];

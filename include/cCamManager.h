@@ -38,6 +38,7 @@ public:
     void moveMotCamera(); /* GUESS: the name; it has its turn before the enemies */
     void move();
     int setAreaData(u32 data) { return m_Area.SetData(data); } /* GUESS: the name */
+    cCamera &getSubScrCamera() { return m_SubScrCamera; } /* GUESS: the name */
     cMotCamera *getMotCamera() { return &m_MotCamera; } /* GUESS: the name */
 
     cPlCamera m_PlCamera;       /* 0x000 */

@@ -88,6 +88,7 @@ ORDINARY = {
     # vector instructions, but in the member itself: a helper that it calls gives other code
     "cVec": ("include/vec.h", '__asm__ __volatile__("sqc2 $vf0, %0" : "=m"(v))',
              '__asm__ __volatile__("lqc2 $vf4, 0(%1)\\n"\n "sqc2 $vf4, %0" : "=m"(v) : "r"(o.v))'),
+    "operator+=": ("include/vec.h", '__asm__ __volatile__("lqc2 $vf4, %0\\n"\n "lqc2 $vf5, 0(%1)\\n"\n "vadd.xyz $vf4, $vf4, $vf5\\n"\n "sqc2 $vf4, %0" : "+m"(v) : "r"(o.v))'),
     "operator-": ("include/vec.h", '__asm__ __volatile__("lqc2 $vf4, 0(%1)\\n"\n "lqc2 $vf5, 0(%2)\\n"\n "vsub.xyz $vf4, $vf4, $vf5\\n"\n "sqc2 $vf4, %0" '
                   ': "=m"(r.v) : "r"(v), "r"(o.v))'),
 }

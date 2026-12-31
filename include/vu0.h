@@ -5,17 +5,6 @@
 
 #include "types.h"
 
-/* d += s; w stays */
-inline void vu0AddVectorXYZ(f32 (&d)[4], const f32 *s) {
-    __asm__ __volatile__(
-        "lqc2 $vf4, %0\n"
-        "lqc2 $vf5, 0(%1)\n"
-        "vadd.xyz $vf4, $vf4, $vf5\n"
-        "sqc2 $vf4, %0"
-        : "+m"(d)
-        : "r"(s));
-}
-
 /* d -= s; w stays */
 inline void vu0SubVectorXYZ(f32 (&d)[4], const f32 *s) {
     __asm__ __volatile__(

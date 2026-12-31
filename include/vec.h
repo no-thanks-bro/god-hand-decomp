@@ -77,7 +77,13 @@ public:
     bool operator!=(const cVec &o) const { return !(*this == o); }
     /* the operations change x, y and z only */
     cVec &operator+=(const cVec &o) {
-        vu0AddVectorXYZ(v, o.v);
+        __asm__ __volatile__(
+            "lqc2 $vf4, %0\n"
+            "lqc2 $vf5, 0(%1)\n"
+            "vadd.xyz $vf4, $vf4, $vf5\n"
+            "sqc2 $vf4, %0"
+            : "+m"(v)
+            : "r"(o.v));
         return *this;
     }
     cVec &operator-=(const cVec &o) {

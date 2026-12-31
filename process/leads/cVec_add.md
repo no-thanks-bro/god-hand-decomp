@@ -1,5 +1,7 @@
 # `operator+=` of `cVec` should hold its instructions itself
 
+**Decided by the main session on 31 December 2026, after the second review: `operator+=` with a vector holds its instructions itself; it is in, with `CannonGame::game`.** The other operators keep their helpers: the game shows nothing for or against moving them.
+
 **For the main session to decide**, together with `cVec_copy.md`: the same cause, the same step, and `tools/check_rules.py` refuses it today ("asm in operator+=").
 Nothing new is added: the statement of `vu0AddVectorXYZ` moves into the operator, as `operator-` has it already, and `vu0AddVectorXYZ` goes (its only other users are the two odd places below).
 
@@ -23,7 +25,7 @@ Nothing new is added: the statement of `vu0AddVectorXYZ` moves into the operator
 
 ## A third function needs it: `CannonGame::game` of r501 (31 December 2026, found without knowing this page)
 
-The complete change is `process/leads/cVec_add.patch` (`git apply`): `vec.h`, `vu0.h`, `check_rules.py`, `README.md`, `cModel.cpp`, `clothMove.cpp` (its FAKE goes), `r501.cpp` with `game`, `cCamManager::getSubScrCamera()`.
+The complete change: `vec.h`, `vu0.h`, `check_rules.py`, `README.md`, `cModel.cpp`, `clothMove.cpp` (its FAKE goes), `r501.cpp` with `game`, `cCamManager::getSubScrCamera()`.
 
 - **Whole build with the patch**: 82 of 82 files identical, no function lost, one more: `CannonGame::game` (4,724 bytes, 1,181 instructions). With the helper it stays at 99.92%: one `sw` of an address stands four instructions too early.
 - Why, from the numbers of `loop.c`: `a + b` is `cVec(*this) += o`, and the address of the temporary (`m_pShip->m_Ship.WorldPosition()`) lives until the result is copied: 17 with the helper, 67 * 17 = 1139 against 999 instructions, so it leaves

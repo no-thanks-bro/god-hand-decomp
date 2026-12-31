@@ -1,11 +1,11 @@
 #include <new>
 #include <stl_algobase.h>
 #include "bit.h"
-#include "capVu0.h"
 #include "cCamera.h"
 #include "cCamManager.h"
 #include "cCockpit.h"
 #include "cCollisionScroll.h"
+#include "cCollisionUnit.h"
 #include "cCoreSave.h"
 #include "cDataManager.h"
 #include "cDvd.h"
@@ -17,25 +17,29 @@
 #include "cHeap.h"
 #include "cIDBase.h"
 #include "cIDManager.h"
-#include "classFADE.h"
 #include "cObjBaseArray.h"
 #include "cOm4f.h"
 #include "cOmBase.h"
 #include "cPlBase.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
-#include "cSceAtManager.h"
 #include "cScenario.h"
+#include "cSceAtManager.h"
 #include "cScrArray.h"
 #include "cSnd.h"
+#include "capVu0.h"
+#include "classFADE.h"
 #include "dbObj.h"
+#include "display.h"
 #include "espSys.h"
 #include "fpu.h"
 #include "include_asm.h"
 #include "math.h"
+#include "mtx.h"
 #include "objId.h"
 #include "objScroll.h"
 #include "pl00.h"
+#include "Quaternion.h"
 #include "range.h"
 #include "rnd.h"
 #include "setScrollFlagScrollLayer.h"
@@ -57,12 +61,14 @@ enum {
 /* an angle from -PI to PI for a part of a turn */
 inline f32 getTurnAngle(f32 turn) { return fpuFraction(turn) * (PI * 2.0f) - PI; }
 
-inline cVec getScaleVector(const f32 &scale) { return cVec(scale, scale, scale); }
-
 inline int minInt(int a, int b) { return a < b ? a : b; }
 
 inline int getBetween(int a, int b, int rate, int max) { return (a * rate + b * (max - rate)) / max; }
 
+inline f32 getBetween(const f32 &a, const f32 &b, const f32 &rate) {
+    return a + (b - a) * rate;
+}
+inline cVec getScaleVector(const f32 &scale) { return cVec(scale, scale, scale); }
 class UFO {
 public:
     enum eState {
@@ -228,6 +234,29 @@ public:
             m_State = STATE_START;
         }
     }
+    bool isHit(const cVec &pos) {
+        if (m_Alpha <= 0.2f) {
+            return false;
+        }
+        cMatrix mtx;
+        cVec size;
+        size = cVec(40.0f, 40.0f, 40.0f) * Size;
+        MtxInitCoord(mtx, WorldPosition() - cVec(0.0f, size.y * 0.5f, 0.0f), cVec(*(const cVec *)V0001), cVec(*(const cVec *)V1110), 0);
+        return cCollisionUtils::checkRectboxPoint(mtx, size, pos);
+    }
+    void addDamage() { m_Damage++; }
+    void damage() {
+        if (m_Damage >= UFO_HIT_NUM) {
+            resetMesh();
+            m_AnimFrame = -1;
+            m_Alpha = 1.0f;
+            m_State = STATE_FALL;
+            CoreSave.m_pSave->m_Flag |= 0x10000000;
+            Snd.SeCall(SE_BLK_2, 241, -1, -1, 0, 0);
+        } else if (m_State == STATE_FLY) {
+            m_State = STATE_LEAVE_START;
+        }
+    }
 
     static const f32 Size;
     static const u8 EntryPattern[];
@@ -303,7 +332,6 @@ public:
             }
             return m_Pos;
         }
-
         /* where it goes next */
         void setNextTarget() {
             f32 z = frand(-35.0f, 35.0f);
@@ -335,6 +363,9 @@ public:
             m_Scale = 1.0f;
         }
         bool isLost() const { return m_IsLost; }
+        void addDamage() {
+            m_Damage = min(max(0, m_Damage + 1), DAMAGE_MAX);
+        }
 
         int m_State;     /* 0x00 eState */
         cVec m_Pos;      /* 0x10 */
@@ -388,7 +419,23 @@ public:
             m_pParts[i]->calcParts();
         }
     }
-
+    bool isHit(const cVec &pos) {
+        if (m_Ship.m_Alpha <= 0.2f) {
+            return false;
+        }
+        cMatrix mtx;
+        cVec size;
+        MtxInitCoord(mtx, m_Ship.WorldPosition(), m_Ship.m_Rot, cVec(*(const cVec *)V1110), 0);
+        size = cVec(10.5f, 9.0f, 33.0f) * ShipSize;
+        return cCollisionUtils::checkRectboxPoint(mtx, size, pos);
+    }
+    void sink() {
+        m_Ship.m_State = STATE_SINKING;
+        m_Ship.m_IsLost = 1;
+        m_Ship.m_Timer = 120;
+        m_Ship.m_Alpha = 1.0f;
+        m_Ship.m_IsTarget = 0;
+    }
     /* the cannon did not sink it */
     void leave() {
         m_Ship.setStartPos();
@@ -397,7 +444,6 @@ public:
         m_Ship.goToPlayer(110.0f, 0.9f, 0.0f);
         m_Ship.m_IsLeaving = 1;
     }
-
     /* the picture of the fight begins */
     void arrive() {
         m_Ship.setStartPos();
@@ -515,6 +561,25 @@ public:
             m_pWork[0]->hide();
         }
     }
+    void move(const cVec &pos, f32 rate) {
+        m_TargetScale = limit2((pos.z - 20.0f) / 30.0f + 0.6f, 0.1f, 1.0f) * rate;
+        Sce()->debugPrint("z:%1.3f", pos.z);
+        m_pWork[0]->m_X = pos.x;
+        m_pWork[0]->m_Y = pos.y;
+        m_pWork[0]->m_ScaleX = m_Scale;
+        m_pWork[0]->m_ScaleY = m_Scale;
+        m_Scale += m_ScaleSpeed;
+        if (m_Scale - m_TargetScale < -0.2f) {
+            m_ScaleSpeed = TargetScaleVector;
+        }
+        if (m_Scale - m_TargetScale >= 0.0f) {
+            m_ScaleSpeed = -TargetScaleVector;
+        }
+        int alpha = (int)(m_AlphaRate * m_Scale * 128.0f);
+        m_pWork[0]->m_Color.c.a = min(max(0, alpha), 128);
+        alpha = (int)(m_Scale * 128.0f);
+        m_pWork[1]->m_Color.c.a = m_pWork[2]->m_Color.c.a = min(max(0, alpha), 128);
+    }
 
     static const f32 TargetScaleVector;
 
@@ -630,6 +695,22 @@ public:
         m_pWork[no]->m_ScaleX = scale;
         m_pWork[no]->m_ScaleY = scale;
     }
+    void setDamage(int damage) {
+        if (damage < 10) {
+            m_pWork[WORK_DAMAGE1]->show();
+            m_pWork[WORK_DAMAGE2]->hide();
+            m_pWork[WORK_DAMAGE1]->m_Number = damage;
+        } else {
+            m_pWork[WORK_DAMAGE1]->hide();
+            m_pWork[WORK_DAMAGE2]->show();
+            m_pWork[WORK_DAMAGE2]->m_Number = damage;
+        }
+    }
+    void hideAll() {
+        m_pWork[WORK_DAMAGE_BACK]->hide();
+        m_pWork[WORK_DAMAGE_BACK2]->hide();
+        m_pWork[WORK_CLEAR]->hide();
+    }
 
     cIDWork *m_pWork[WORK_NUM]; /* 0x00 */
 };
@@ -713,11 +794,6 @@ public:
     /* size 0x3A0 */
 };
 
-const f32 cR501::ShipSpeed = 0.11f;
-const f32 cR501::ShipPitch1 = 0.9f;
-const f32 cR501::ShipPitch2 = 0.3f;
-const f32 cR501::ShipPitchSpeed = 0.002f;
-
 static cR501 *pRoom;
 inline cR501 *&Room() { return pRoom; }
 
@@ -741,6 +817,41 @@ public:
             m_Delay = 10;
             m_IsDead = 0;
             m_IsHit = 0;
+        }
+        void move() {
+            m_Speed.y += -0.02f;
+            if (m_pObj) {
+                *m_pObj->m_pPos += m_Speed;
+                if (m_Delay <= 0) {
+                    cVec hit;
+                    AK_HIT_INFO *info;
+                    if (ChkLine(m_pObj->m_PosOld, *m_pObj->m_pPos, &hit, 0, 7, 0, &info, 1, 0, 0, 0, 0, true)) {
+                        m_IsDead = 1;
+                        if (info->m_Flag & AK_HIT_INFO::FLAG_WATER) {
+                            SetEffectPos(eEffDataType_0, (eEffId)0x55, 0, hit, 1.0f, -1);
+                            Snd.SeCall(SE_BLK_2, 80, -1, -1, 0, 0);
+                        } else {
+                            SetEffectPos(eEffDataType_0, eEffId_12, 0, hit, 2.0f, -1);
+                            Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
+                        }
+                        *m_pObj->m_pPos = V0001;
+                    }
+                }
+            }
+            if (m_Delay > 0) {
+                m_Delay--;
+            }
+            if (--m_Life <= 0) {
+                m_IsDead = 1;
+            }
+        }
+        bool isDead() const { return m_IsDead; }
+        const cVec &getPos() const { return *m_pObj->m_pPos; }
+        void kill() {
+            if (m_pObj) {
+                *m_pObj->m_pPos = V0001;
+            }
+            m_IsDead = 1;
         }
 
         cOmBase *m_pObj; /* 0x00 */
@@ -790,6 +901,15 @@ public:
         /* size 0x5C */
     };
 
+    /* the way of a shell. GUESS: the name */
+    struct Flight {
+        Flight(const cVec &pos, const cVec &speed) : m_Pos(pos), m_Speed(speed) {}
+
+        cVec m_Pos;    /* 0x00 */
+        cVec m_Speed;  /* 0x10 */
+        cVec m_PosOld; /* 0x20 */
+    };
+
     CannonGame(EnemyShip *ship, UFO *ufo, cIDBase *id) : m_Site(id), m_Panel(id) {
         m_pCannon = scrArray.SearchScroll("Cannon");
         m_pBase = scrArray.SearchScroll("dai");
@@ -814,6 +934,62 @@ public:
             result();
             if (!m_pShip->m_Ship.isLost()) {
                 m_pShip->leave();
+            }
+        }
+    }
+    static Flight makeFlight(const cVec &speed) { return Flight(CannonPosition, speed); }
+    cVec getHitPos(const cVec &speed, f32 z) const {
+        Flight flight(makeFlight(speed));
+        while (1) {
+            bool isBehind = flight.m_Pos.z - z >= 0.0f;
+            bool isBehindOld = flight.m_PosOld.z - z >= 0.0f;
+            if (isBehind != isBehindOld || fpuAbs(flight.m_Pos.z) >= 300.0f) {
+                break;
+            }
+            flight.m_PosOld = flight.m_Pos;
+            flight.m_Speed.y += -0.02f;
+            flight.m_Pos += flight.m_Speed;
+        }
+        return flight.m_Pos;
+    }
+    /* the word that jumps up when something was hit */
+    void checkHit(Shell *shell) {
+        if (!shell->m_IsHit) {
+            if (m_pShip->isHit(shell->getPos())) {
+                SetEffectPos(eEffDataType_0, eEffId_12, 0, shell->getPos(), 2.0f, -1);
+                Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
+                m_pShip->m_Ship.addDamage();
+                if (m_pShip->m_Ship.m_Damage >= DAMAGE_MAX) {
+                    m_pShip->sink();
+                }
+                shell->m_IsHit = 1;
+                shell->kill();
+                m_HitTimer = 0;
+            }
+        }
+        if (!shell->m_IsHit) {
+            if (m_pUFO->isHit(shell->getPos())) {
+                SetEffectPos(eEffDataType_0, eEffId_12, 0, shell->getPos(), 2.0f, -1);
+                Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
+                m_pUFO->addDamage();
+                m_pUFO->damage();
+                shell->m_IsHit = 1;
+                shell->kill();
+                m_HitTimer = 0;
+            }
+        }
+    }
+    void moveShell() {
+        for (int i = 0; i < SHELL_NUM; i++) {
+            if (m_Cannon.m_pShell[i]) {
+                m_Cannon.m_pShell[i]->move();
+                Shell *shell = m_Cannon.m_pShell[i];
+                if (shell->isDead()) {
+                    delete shell;
+                    m_Cannon.m_pShell[i] = 0;
+                } else {
+                    checkHit(shell);
+                }
             }
         }
     }
@@ -875,7 +1051,72 @@ public:
         cam.m_Target = CameraTarget;
         cam.m_Rot = cam.calcRotation(cam.m_Pos, cam.m_Target);
     }
-    void game();
+    void game() {
+        cCamera &cam = CamManager.getSubScrCamera();
+        m_Panel.hideAll();
+        while (!m_pShip->m_Ship.m_IsEnd) {
+            if (isInRange(m_Cannon.m_State, 0, STATE_NUM)) {
+                StateFunctions[m_Cannon.m_State](m_Cannon);
+            }
+            m_pBase->m_Rot.y = Adjust_theta(m_Cannon.m_Yaw);
+            m_pCannon->m_Rot.y = Adjust_theta(m_Cannon.m_Yaw);
+            m_pCannon->m_Rot.x = Adjust_theta(m_Cannon.m_Pitch);
+            m_pBase->calcParts();
+            m_pCannon->calcParts();
+            moveShell();
+            {
+                cVec pos(getHitPos(m_Cannon.getShellSpeed(), m_pShip->m_Ship.WorldPosition().z));
+                pos *= CamWork()->m_ScreenMtx;
+                pos *= 1.0f / pos.w;
+                pos.x = pos.x - 2048.0f + DISPLAY_W / 2;
+                pos.y = pos.y - 2048.0f + DISPLAY_H / 2;
+                m_Site.move(pos, m_pShip->m_Ship.m_IsTarget ? 1.0f : 0.0f);
+            }
+            if (m_Cannon.m_ShakeCount) {
+                f32 x = capVu0Sin(getTurnAngle(m_Cannon.m_ShakeCount / 15.0f)) * (m_Cannon.m_ShakeCount / 15.0f) * 0.3f;
+                f32 y = capVu0Sin(getTurnAngle(m_Cannon.m_ShakeCount / 5.0f)) * (m_Cannon.m_ShakeCount / 15.0f) * 0.15f;
+                cam.m_Pos = CameraTranslation + cVec(x, y, 0.0f);
+                cam.m_Target = CameraTarget + cVec(x, y, 0.0f);
+                m_Cannon.m_ShakeCount++;
+                if (m_Cannon.m_ShakeCount >= 15) {
+                    m_Cannon.m_ShakeCount = 0;
+                }
+            }
+            if (m_HitTimer == 0) {
+                m_pHitWork->showFamily();
+                m_pHitWork->m_Color.c.a = minInt(128, 255);
+                m_pHitWork->m_X = DisplayW() * 0.5f;
+                m_pHitWork->m_Y = DisplayH() * 0.45f;
+                m_HitSpeed = -3.5f;
+                m_HitY = 0.0f;
+                m_HitTimer++;
+            } else if (m_HitTimer > 0) {
+                f32 size = max(0.0f, (30 - m_HitTimer) / 30.0f * 7.0f);
+                m_pHitWork->m_Color.c.a = (int)(getBetween(0.0f, m_pHitWork->m_Color.c.a * 0.0078125f, 0.78f) * 128.0f);
+                m_pHitWork->m_X = DISPLAY_W * 0.5f + capVu0Sin(Adjust_theta(m_HitTimer * 456 * (PI / 180.0f))) * size;
+                m_pHitWork->m_Y = DISPLAY_H * 0.45f + m_HitY + capVu0Cos(Adjust_theta(m_HitTimer * 234 * (PI / 180.0f))) * size;
+                m_HitY += m_HitSpeed;
+                m_HitSpeed = getBetween(0.0f, m_HitSpeed, 0.88f);
+                m_HitTimer++;
+                if (m_HitTimer >= 60) {
+                    m_HitTimer = -1;
+                    m_pHitWork->hideFamily();
+                }
+            }
+            m_Panel.setDamage(m_pShip->m_Ship.m_Damage);
+            m_pId->move();
+            m_pId->trans();
+            Sce()->sleep(1);
+        }
+        m_pUFO->m_IsRetire = 1;
+        for (int i = 0; i < SHELL_NUM; i++) {
+            if (m_Cannon.m_pShell[i]) {
+                m_Cannon.m_pShell[i]->kill();
+                delete m_Cannon.m_pShell[i];
+                m_Cannon.m_pShell[i] = 0;
+            }
+        }
+    }
     /* the panel with the gold for each hit, for the UFO and for the ship */
     void result() {
         enum {
@@ -1122,6 +1363,11 @@ const f32 CannonGame::CannonYawSpeedFriction5 = 0.92f;
 const cVec CannonGame::CameraTranslation = cVec(0.0f, 5.33f, 24.32f);
 const cVec CannonGame::CameraTarget = cVec(0.0f, 5.32f, 34.77f);
 const cVec CannonGame::CannonPosition = cVec(0.0f, 4.52f, 26.27f);
+
+const f32 cR501::ShipSpeed = 0.11f;
+const f32 cR501::ShipPitch1 = 0.9f;
+const f32 cR501::ShipPitch2 = 0.3f;
+const f32 cR501::ShipPitchSpeed = 0.002f;
 
 void R501Init() {
     pRoom = new cR501;
@@ -1477,6 +1723,11 @@ void cR501::EmControlTask(cR501 *room) {
 
 INCLUDE_ASM(BossControlTask__5cR501);
 
+inline bool isDevil(int id) {
+    bool isOver = id >= OBJ_ID_DEVIL;
+    return isOver && id < OBJ_ID_OM;
+}
+
 int cR501::NumberEm() {
     int num = 0;
 
@@ -1519,5 +1770,8 @@ void cR501::VillagerTask(cR501 *room) {
     g_SceAt.delUnitData(&unit);
     Sce()->exit();
 }
+
+/* does the camera look in this direction? GUESS: the name */
+inline bool isCameraAt(f32 ang) { return fabsf(Adjust_theta(CamWork()->m_Rot.y - ang)) < PI / 2.0f; }
 
 INCLUDE_ASM(MoveScroll__5cR501);

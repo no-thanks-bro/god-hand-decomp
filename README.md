@@ -12,7 +12,7 @@ byte-identical copy of the original code. Work in progress.
 </picture>
 
 <!-- progress:begin -->
-**99.45%** of the game's code is matching C: 6,308 of 6,329 functions, 2,524,828 of 2,538,808 bytes.
+**99.64%** of the game's code is matching C: 6,309 of 6,329 functions, 2,529,552 of 2,538,808 bytes.
 
 Not part of this number: 18 functions (1,380 bytes) that are written in assembly in the original game too, for the vector unit of the PS2, not in C++. 18 of them (1,380 bytes) are done.
 <!-- progress:end -->
@@ -29,10 +29,10 @@ The game's programmers wrote a few small operations by hand. Each is a small inl
 everything around them is C++. The only other assembly in the source are the functions at the end of this section.
 
 - [include/vu0.h](include/vu0.h), operations of the vector class: the compiler has no instructions for arithmetic on the
-  PlayStation 2's vector unit. `vu0AddVectorXYZ`, `vu0SubVectorXYZ`,
+  PlayStation 2's vector unit. `vu0SubVectorXYZ`,
   `vu0ScaleVectorXYZ`, `vu0AddScalarXYZ`, `vu0SubScalarXYZ`, `vu0MulVectorXYZ`, `vu0UnitMatrix`,
   `vu0CopyMatrix`, `vu0MulMatrix`, `vu0Inverse`, `vu0ClampMatrix`, `vu0Atan`; and in [include/vec.h](include/vec.h) the bodies of the two constructors
-  `cVec::cVec()` and `cVec::cVec(const cVec &)` and of `cVec::operator-`.
+  `cVec::cVec()` and `cVec::cVec(const cVec &)`, of `cVec::operator+=` and of `cVec::operator-`.
 - [include/fpu.h](include/fpu.h), `fpuSqrt`: the square root as one instruction. The compiler always adds a test for a
   negative number to its own; 101 of the game's 166 square roots have none, some in the same function as one with the test.
   `ftoi` and `fpuTruncate`: a number without its fraction, as `int` and as `f32`. The game converts it in one register (40 and 18

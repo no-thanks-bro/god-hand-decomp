@@ -1268,7 +1268,7 @@ void cModel::selectLight(cWorldLight *pWork) {
                 cVec trans(parts ? (const cVec &)parts->getWorldTranslation() : *(const cVec *)V0001);
                 MtxInitRotVec(LightCameraMtx, rot, 0);
                 pos *= LightCameraMtx;
-                vu0AddVectorXYZ(pos.v, trans.v);
+                pos += trans;
             } else {
                 pos *= parts->m_Mtx;
             }
