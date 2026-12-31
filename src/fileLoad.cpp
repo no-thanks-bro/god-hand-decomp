@@ -2,9 +2,10 @@
 #include "cDir.h"
 #include "adxf.h"
 #include "ctype.h"
-#include "include_asm.h"
 #include "libgraph.h"
 #include "memory.h"
+#include "sifdev.h"
+#include "stdio.h"
 #include "string.h"
 
 #define FILE_NUM 3072
@@ -46,6 +47,26 @@ int cDir::init(const char *path) {
         p->pName += (u32)m_pName;
     }
     return 1;
+}
+
+/* Lists the files of a directory on the computer of the programmers; that of the modules becomes the one of the tools.
+   GUESS: the game removed this function; known are only its texts and about the size of its frame */
+void cDir::readHost(const char *path, char *list) {
+    sce_dirent entry;
+    int ret;
+    int fd = sceDopen(path);
+
+    while ((ret = sceDread(fd, &entry)) > 0) {
+    }
+    printf("cDir::sceDread End code[%d]\n", ret);
+    if (strcmp(path, "host0:d:/GodHand/data/dll") == 0) {
+        path = "host0:d:/GodHand/data/dlltool";
+    }
+    if (strcmp(entry.d_name, "data.afs") != 0) {
+        sprintf(list, "%s/%s", path, entry.d_name);
+        strcat(list, "\\\n");
+    }
+    sceDclose(fd);
 }
 
 int cDir::getFileNo(const char *path, u32 *pSize, char *) {
@@ -138,5 +159,7 @@ void cDir::read(const char *path, void *buf) {
     }
 }
 
-INCLUDE_ASM(getSize__4cDirPQ24cDir5ENTRY);
+u32 cDir::getSize(ENTRY *p) {
+    return (p->sizeLow + (p->sizeHigh << 16)) * 16;
+}
 

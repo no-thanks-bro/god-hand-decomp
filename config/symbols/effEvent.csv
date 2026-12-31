@@ -2,4 +2,3 @@ image,addr,name,from
 main,0x2fa350,addFrameRate__FPf,ours
 main,0x2fa3e0,subFrameRate__FPf,ours
 main,0x2fa470,SuspendEffObj__Fb,ours
-main,0x2fa4f0,putAlphaReg__FRPUlUc,ours

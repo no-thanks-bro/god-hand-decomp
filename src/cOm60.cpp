@@ -127,7 +127,7 @@ void cOm60::R0_move() {
             m_Speed *= mtx;
             m_RotSpeed *= 0.8f;
         }
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         g_EmManage.SetDangerPos(*m_pPos, 2);
     }
     if (m_Time <= 0.0f) {

@@ -12,11 +12,11 @@
 #include "cPlBase.h"
 #include "cRoomSave.h"
 #include "libvu0.h"
+#include "pl00.h"
 #include "bit.h"
 #include "Sys.h"
 #include "include_asm.h"
 
-extern "C" int func_0012C748(cPlBase *pPl);     /* the blows of the player are stronger */
 
 cEmBase::cEmBase() : field_0x610(0) {
     m_pClassName = "cEmBase";
@@ -322,7 +322,7 @@ int cEmBase::decHp(int damage, cObjBase *pFrom, int stageRate, int noHeat) {
         }
     }
     if (pFrom != 0 && pFrom->m_Id == OBJ_ID_PL) {
-        if (func_0012C748(pPl)) {
+        if (((pl00 *)pPl)->isPowerUp()) {
             rate *= 1.5f;
         }
         if (!noHeat && g_HeatSys.m_HeatMode) {

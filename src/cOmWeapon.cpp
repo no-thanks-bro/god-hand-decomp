@@ -475,7 +475,7 @@ void cOmWeapon::R1_throw() {
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
         m_pDamageGive->setHandOn(0, 0xFF);
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
             m_Rno2 = 2;
@@ -545,7 +545,7 @@ void cOmWeapon::R1_boomerang() {
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.5f);
         m_pDamageGive->clearHandOn();
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         to = *m_pPos;
         if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
@@ -617,7 +617,7 @@ void cOmWeapon::R1_boomerang() {
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.5f);
         m_pDamageGive->setHandOn(0, 0xF0);
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         m_Timer -= rate;
         if (m_Timer <= 0.0f) {
             m_Rno2++;
@@ -662,7 +662,7 @@ void cOmWeapon::R1_boomerang() {
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.5f);
         m_pDamageGive->setHandOn(0, 0xF0);
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         break;
     }
     m_Timer2 -= rate;
@@ -1475,7 +1475,7 @@ void cOmWeapon::R1_shot() {
             m_pDamageGive2->clearHandOn();
             m_pDamageGive2->SetDmgGiveHitVec(m_Speed);
         }
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
             SetBreak();
@@ -1530,7 +1530,7 @@ void cOmWeapon::R1_shotAbove() {
         if (m_pPos->y > y) {
             m_pPos->y = y;
         }
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         break;
     }
     case 2:
@@ -1579,7 +1579,7 @@ void cOmWeapon::R1_shotAbove() {
             m_pDamageGive2->clearHandOn();
             m_pDamageGive2->SetDmgGiveHitVec(m_Speed);
         }
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
             SetBreak();
@@ -1720,7 +1720,7 @@ void cOmWeapon::R1_homing() {
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
         m_pDamageGive->setHandOn(0, 0x123);
         m_pDamageGive->SetDmgGiveHitVec(dir);
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         if (m_pDamageGive->m_pHitObj) {
             m_Rno2 = 2;
             break;
@@ -1835,7 +1835,7 @@ void cOmWeapon::R1_homing2() {
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
         m_pDamageGive->setHandOn(0, 0x111);
         m_pDamageGive->SetDmgGiveHitVec(dir);
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
             m_Rno2 = 2;
@@ -1927,7 +1927,7 @@ void cOmWeapon::R1_jump() {
         }
         *m_pPos += m_Speed * rate;
         m_Speed.y -= m_FallSpeed * rate;
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
             cEma2 *pEm = (cEma2 *)g_EmManage.SearchEma2(*m_pPos, 10.0f);

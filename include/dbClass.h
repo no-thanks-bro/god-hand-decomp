@@ -6,6 +6,10 @@ class dbClass {
 public:
     dbClass();
     virtual ~dbClass();
+    /* GUESS: the names of these three */
+    static void getDataPath(char *path, const char *name);
+    static void getHostPath(char *path, const char *name);
+    static void getDiscPath(char *path, const char *name);
     /* size 0x4 */
 };
 

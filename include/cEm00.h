@@ -508,7 +508,7 @@ public:
     void releaseCloth();
     void moveCloth();
     void getHitPos(cVec *pOut); /* GUESS: the name; the place for the effect of a blow */
-    void func_002717D0();
+    void setHitEffect();
     void setDamageEffect();
     int ckHitWall();
     int setGotoWeapon(); /* 1: it goes to a weapon on the ground */

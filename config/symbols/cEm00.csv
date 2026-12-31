@@ -328,7 +328,7 @@ main,0x271410,initCloth__5cEm00,ours
 main,0x2714b0,releaseCloth__5cEm00,ours
 main,0x2714e8,moveCloth__5cEm00,ours
 main,0x00271518,getHitPos__5cEm00P4cVec,ours
-main,0x002717d0,func_002717D0__5cEm00,ours
+main,0x2717d0,setHitEffect__5cEm00,ours
 main,0x271810,setDamageEffect__5cEm00,ours
 main,0x271eb0,ckHitWall__5cEm00,ours
 main,0x272588,setGotoWeapon__5cEm00,ours

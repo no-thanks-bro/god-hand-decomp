@@ -6,6 +6,7 @@
 
 class cWorldTime {
 public:
+    cWorldTime() {}
     void gameInit();
     void roomInit(); /* does nothing */
     void roomInitBegin(); /* before and after the init function of the room; do nothing. GUESS: the names of the two */

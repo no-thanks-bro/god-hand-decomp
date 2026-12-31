@@ -1,4 +1,4 @@
-#include "include_asm.h"
+#include <new>
 #include "cSpuHeap.h"
 #include "string.h"
 
@@ -116,4 +116,3 @@ cSpuHeap::BLOCK *cSpuHeap::searchRoom(int size) {
     return 0;
 }
 
-INCLUDE_DATA

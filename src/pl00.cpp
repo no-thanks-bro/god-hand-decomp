@@ -52,7 +52,7 @@
 
 /* m_Rno0 */
 static void (pl00::*R0Table[])() = {
-    &pl00::R0_move, &pl00::R0_damage, &pl00::R0_die, &pl00::func_0010BE10, &pl00::R0_event, &pl00::R0_subScreen, &pl00::R0_cannon
+    &pl00::R0_move, &pl00::R0_damage, &pl00::R0_die, &pl00::R0_toMove, &pl00::R0_event, &pl00::R0_subScreen, &pl00::R0_cannon
 };
 
 /* m_Rno1 */
@@ -61,24 +61,24 @@ static void (pl00::*R1MoveTable[])() = {
     &pl00::func_0010CB10, &pl00::func_0010CC58, &pl00::R1_dodge, &pl00::func_0010D0E0,
     &pl00::R1_heatStart, &pl00::R1_heatEnd, &pl00::R1_taunt, &pl00::R1_combo,
     &pl00::func_0010DE70, &pl00::func_0010E230, &pl00::func_0010E5B8, &pl00::func_0010EBF8,
-    &pl00::func_0010F4B8, &pl00::R1_downAttack, &pl00::func_0010FE18, &pl00::R1_clearFire,
+    &pl00::func_0010F4B8, &pl00::R1_downAttack, &pl00::R1_kickBomb, &pl00::R1_clearFire,
     &pl00::R1_weaponAttack, &pl00::R1_weaponThrow, &pl00::R1_throwObj, &pl00::func_00111010,
-    &pl00::func_0010EE80, &pl00::func_0010F1F0, &pl00::func_00111210, &pl00::func_001114B0,
-    &pl00::func_00111750, &pl00::func_00111A20, &pl00::func_00111DD8, &pl00::func_001120A8,
-    &pl00::func_00112318, &pl00::func_001125A0, &pl00::func_001127F8, &pl00::func_00112A48,
-    &pl00::func_00112CB8, &pl00::func_00113228, &pl00::func_001134C8, &pl00::R1_godHeat,
-    &pl00::R1_godHeal, &pl00::func_00113CF8, &pl00::R1_godLevel, &pl00::func_00114608,
+    &pl00::R1_godHand24, &pl00::R1_godHand25, &pl00::R1_godHand26, &pl00::R1_godHand27,
+    &pl00::R1_godHand28, &pl00::R1_godHand29, &pl00::R1_godHand30, &pl00::R1_godHand31,
+    &pl00::R1_godHand32, &pl00::R1_godHand33, &pl00::R1_godHand34, &pl00::R1_godHand35,
+    &pl00::R1_godHand36, &pl00::R1_godHand37, &pl00::R1_godHand38, &pl00::R1_godHeat,
+    &pl00::R1_godHeal, &pl00::func_00113CF8, &pl00::R1_godLevel, &pl00::R1_godReel,
     &pl00::R1_goto, &pl00::R1_takeWeapon, &pl00::R1_createWeapon, &pl00::R1_takeNextWeapon,
     &pl00::R1_takeThrowObj, &pl00::func_001156D8, &pl00::func_001158E8, &pl00::R1_jump,
     &pl00::R1_ignition, &pl00::R1_lookCliff, &pl00::R1_pyramidIn, &pl00::R1_sucked,
-    &pl00::R1_mashBlow, &pl00::func_00117600, &pl00::func_001177F8, &pl00::func_001179C8,
-    &pl00::func_00117F78, &pl00::func_00118158, &pl00::func_00118690, &pl00::func_00118B68,
-    &pl00::func_001191A0, &pl00::func_00119750, &pl00::func_00119BF0, &pl00::R1_catched39,
+    &pl00::R1_mashBlow, &pl00::R1_catched29, &pl00::R1_catched30, &pl00::R1_catched31,
+    &pl00::R1_catched32, &pl00::R1_catched33, &pl00::R1_catched34, &pl00::R1_catched35,
+    &pl00::R1_catched36, &pl00::R1_catched37, &pl00::R1_catched38, &pl00::R1_catched39,
     &pl00::func_0011A2C0, &pl00::R1_eventWait, &pl00::R1_changePl03
 };
 
 static void (pl00::*R1DamageTable[])() = {
-    &pl00::func_0011A8F8, &pl00::func_0011AAA0, &pl00::func_0011AC80, &pl00::R1_damageDown,
+    &pl00::R1_damageLight, &pl00::R1_damageHeavy, &pl00::func_0011AC80, &pl00::R1_damageDown,
     &pl00::R1_damageStandUp, &pl00::func_0011B3E8, &pl00::R1_damageDizzy, &pl00::func_0011B900,
     &pl00::R1_catched00, &pl00::R1_catched01, &pl00::R1_catched02, &pl00::R1_catched03,
     &pl00::R1_catched04, &pl00::R1_catched05, &pl00::R1_catched06, &pl00::R1_catched07,
@@ -325,7 +325,7 @@ int pl00::Initialize() {
     field_0x5f2 = 0;
     m_AttackSe = SND_ID_0;
     m_LoopSe = SND_ID_0;
-    field_0x5fc = 0;
+    m_PowerUpTime = 0;
     m_pTarget = 0;
     m_pGodReelEm = 0;
     setRno(this, 0, 0, 0, 0);
@@ -449,9 +449,9 @@ void pl00::Move() {
         m_WorkTime -= 1.0f;
     }
     field_0x674 = 0.0f;
-    if (field_0x5fc) {
-        field_0x5fc--;
-        if (field_0x5fc <= 0) {
+    if (m_PowerUpTime) {
+        m_PowerUpTime--;
+        if (m_PowerUpTime <= 0) {
             KillEffect(Getplayer(), 5, (eEspEraseMode)2);
         }
     }
@@ -1580,14 +1580,14 @@ bool pl00::isDamage() {
     return m_Rno0 == R0_DAMAGE;
 }
 
-bool pl00::func_0010B5C8() {
+bool pl00::isDodge() {
     if (m_Rno0 != R0_MOVE) {
         return false;
     }
     return m_Rno1 == 6;
 }
 
-int pl00::func_0010B5F0() {
+int pl00::isWaitOrTaunt() {
     if (m_Rno0 != R0_MOVE) {
         return 0;
     }
@@ -1597,14 +1597,14 @@ int pl00::func_0010B5F0() {
     return 1;
 }
 
-bool pl00::func_0010B620() {
+bool pl00::isWalkBack() {
     if (m_Rno0 != R0_MOVE) {
         return false;
     }
     return m_Rno1 == 3;
 }
 
-bool pl00::func_0010B648() {
+bool pl00::isDownAttack() {
     if (m_Rno0 != R0_MOVE) {
         return false;
     }
@@ -1800,7 +1800,7 @@ void pl00::SetCannonDamage() {
     }
 }
 
-void pl00::func_0010BE10() {
+void pl00::R0_toMove() {
     m_Rno0 = R0_MOVE;
 }
 
@@ -3007,7 +3007,7 @@ void pl00::func_0010EBF8() {
     }
 }
 
-void pl00::func_0010EE80() {
+void pl00::R1_godHand24() {
     u32 motion;
     u32 seq;
 
@@ -3077,7 +3077,7 @@ void pl00::func_0010EE80() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_0010F1F0() {
+void pl00::R1_godHand25() {
     u32 motion;
     u32 seq;
 
@@ -3224,7 +3224,7 @@ void pl00::R1_downAttack() {
         }
         turnTarget(PI / 24.0f);
         if (moveMotion(this)) {
-            if (m_pTarget && m_WorkI[2] > 0 && func_00124FD8(m_pTarget)) {
+            if (m_pTarget && m_WorkI[2] > 0 && isDownEm(m_pTarget)) {
                 m_Rno2 = 2;
             } else {
                 m_Rno2 = 4;
@@ -3334,7 +3334,7 @@ void pl00::R1_downAttack() {
                 m_Rno2 = 4;
             }
             if (m_pTarget) {
-                if (!func_00124FD8(m_pTarget)) {
+                if (!isDownEm(m_pTarget)) {
                     m_Rno2 = 4;
                 }
             } else {
@@ -3420,7 +3420,7 @@ void pl00::R1_downAttack() {
     }
 }
 
-void pl00::func_0010FE18() {
+void pl00::R1_kickBomb() {
     switch (m_Rno2) {
     case 0:
         m_ComboCnt = 0;
@@ -3733,7 +3733,7 @@ void pl00::R1_weaponThrow() {
     u32 motion;
     u32 seq;
 
-    m_PlFlag |= 0x100000;
+    m_PlFlag |= PLFLAG_THROW;
     switch (m_Rno2) {
     case 0:
         m_ComboCnt = 0;
@@ -3827,7 +3827,7 @@ void pl00::R1_weaponThrow() {
 }
 
 void pl00::R1_throwObj() {
-    m_PlFlag |= 0x100000;
+    m_PlFlag |= PLFLAG_THROW;
     switch (m_Rno2) {
     case 0:
         m_ComboCnt = 0;
@@ -3905,7 +3905,7 @@ void pl00::func_00111010() {
     }
 }
 
-void pl00::func_00111210() {
+void pl00::R1_godHand26() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -3955,7 +3955,7 @@ void pl00::func_00111210() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_001114B0() {
+void pl00::R1_godHand27() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -4005,7 +4005,7 @@ void pl00::func_001114B0() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_00111750() {
+void pl00::R1_godHand28() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -4059,7 +4059,7 @@ void pl00::func_00111750() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_00111A20() {
+void pl00::R1_godHand29() {
     u32 motion;
     u32 seq;
 
@@ -4136,7 +4136,7 @@ void pl00::func_00111A20() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_00111DD8() {
+void pl00::R1_godHand30() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -4201,7 +4201,7 @@ void pl00::func_00111DD8() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_001120A8() {
+void pl00::R1_godHand31() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -4250,7 +4250,7 @@ void pl00::func_001120A8() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_00112318() {
+void pl00::R1_godHand32() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetBigHitEffWait(2);
@@ -4298,7 +4298,7 @@ void pl00::func_00112318() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_001125A0() {
+void pl00::R1_godHand33() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -4345,7 +4345,7 @@ void pl00::func_001125A0() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_001127F8() {
+void pl00::R1_godHand34() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -4393,7 +4393,7 @@ void pl00::func_001127F8() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_00112A48() {
+void pl00::R1_godHand35() {
     u32 motion;
     u32 seq;
 
@@ -4454,7 +4454,7 @@ void pl00::func_00112A48() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_00112CB8() {
+void pl00::R1_godHand36() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -4570,7 +4570,7 @@ void pl00::func_00112CB8() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_00113228() {
+void pl00::R1_godHand37() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -4621,7 +4621,7 @@ void pl00::func_00113228() {
     field_0x674 = 0.05f;
 }
 
-void pl00::func_001134C8() {
+void pl00::R1_godHand38() {
     m_MutekiTime = 30.0f;
     g_EmManage.SetSlotWait(2);
     g_EmManage.SetPlCatched();
@@ -5010,7 +5010,7 @@ void pl00::R1_taunt() {
     checkCommand(1);
 }
 
-void pl00::func_00114608() {
+void pl00::R1_godReel() {
     u32 motion;
     u32 seq;
 
@@ -6055,7 +6055,7 @@ void pl00::R1_mashBlow() {
     }
 }
 
-void pl00::func_00117600() {
+void pl00::R1_catched29() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
@@ -6092,7 +6092,7 @@ void pl00::func_00117600() {
     }
 }
 
-void pl00::func_001177F8() {
+void pl00::R1_catched30() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
@@ -6126,7 +6126,7 @@ void pl00::func_001177F8() {
     }
 }
 
-void pl00::func_001179C8() {
+void pl00::R1_catched31() {
     int wait;
     cEm00 *em = m_pCatchEm;
 
@@ -6280,7 +6280,7 @@ void pl00::func_001179C8() {
     }
 }
 
-void pl00::func_00117F78() {
+void pl00::R1_catched32() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
@@ -6317,7 +6317,7 @@ void pl00::func_00117F78() {
     }
 }
 
-void pl00::func_00118158() {
+void pl00::R1_catched33() {
     int wait;
     cEm00 *em = m_pCatchEm;
 
@@ -6476,7 +6476,7 @@ void pl00::func_00118158() {
     }
 }
 
-void pl00::func_00118690() {
+void pl00::R1_catched34() {
     int wait;
     cEm00 *em = m_pCatchEm;
 
@@ -6623,7 +6623,7 @@ void pl00::func_00118690() {
     }
 }
 
-void pl00::func_00118B68() {
+void pl00::R1_catched35() {
     int wait;
     cEm00 *em = m_pCatchEm;
 
@@ -6789,7 +6789,7 @@ void pl00::func_00118B68() {
     }
 }
 
-void pl00::func_001191A0() {
+void pl00::R1_catched36() {
     int wait;
     cEm00 *em = m_pCatchEm;
     cMatrix mtx;
@@ -6960,7 +6960,7 @@ void pl00::func_001191A0() {
     }
 }
 
-void pl00::func_00119750() {
+void pl00::R1_catched37() {
     int wait;
     cEm00 *em = m_pCatchEm;
 
@@ -7105,7 +7105,7 @@ void pl00::func_00119750() {
     }
 }
 
-void pl00::func_00119BF0() {
+void pl00::R1_catched38() {
     int wait;
     cEm00 *em = m_pCatchEm;
 
@@ -7436,7 +7436,7 @@ void pl00::R0_damage() {
     (this->*R1DamageTable[m_Rno1])();
 }
 
-void pl00::func_0011A8F8() {
+void pl00::R1_damageLight() {
     u32 motion;
     u32 seq;
 
@@ -7481,7 +7481,7 @@ void pl00::func_0011A8F8() {
     checkCommand(1);
 }
 
-void pl00::func_0011AAA0() {
+void pl00::R1_damageHeavy() {
     u32 motion;
     u32 seq;
 
@@ -10740,7 +10740,7 @@ int pl00::checkCommand(int a) {
             if (obj) {
                 f32 diff = m_pPos->y - obj->getLockOnPos()->y;
                 diff = absF(diff);
-                if (func_00124FD8(obj) && diff < 0.5f) {
+                if (isDownEm(obj) && diff < 0.5f) {
                     if (m_PushTriangle && m_StickOnL && m_StickAngAbsL < PI / 4.0f) {
                         m_pTarget = obj;
                         field_0x648 = 60;
@@ -11176,7 +11176,7 @@ int pl00::ckMotionCam() {
     return ret;
 }
 
-bool pl00::func_00124FD8(cGameObj *obj) {
+bool pl00::isDownEm(cGameObj *obj) {
     if (isIdInRange(obj->m_Id, 0x200, 0x300) && !isIdInRange(obj->m_Id, 0x2A0, 0x300)) {
         return ((cEm00 *)obj)->ckDown() != 0;
     }
@@ -14760,13 +14760,13 @@ void pl00::changePl03(int on) {
     }
 }
 
-void pl00::func_0012C708() {
-    field_0x5fc = 600;
+void pl00::setPowerUp() {
+    m_PowerUpTime = 600;
     SetEffect(eEffDataType_0, (eEffId)0x4E, this, 0, 5, (cObj *)-1);
 }
 
-bool pl00::func_0012C748() {
-    return field_0x5fc != 0;
+bool pl00::isPowerUp() {
+    return m_PowerUpTime != 0;
 }
 
 int pl00::checkSceAt13() {
@@ -14833,9 +14833,9 @@ void pl00::setPaper() {
     }
 }
 
-bool pl00::func_0012CA48() {
+bool pl00::isThrow() {
     bool ret = false;
-    if (m_PlFlag & 0x100000) {
+    if (m_PlFlag & PLFLAG_THROW) {
         ret = true;
     }
     return ret;
@@ -14928,7 +14928,7 @@ void pl00::setPyramidIn() {
     setRno(this, R0_MOVE, 54, 0, 0);
 }
 
-void pl00::func_0012CDF0(const cVec &pos) {
+void pl00::setFloorMove(const cVec &pos) {
     field_0x650 = pos;
 }
 
@@ -14957,7 +14957,7 @@ bool pl00::func_0012CED8() {
     return ret;
 }
 
-bool pl00::func_0012CEF0() {
+bool pl00::isNoGround() {
     if (m_PlFlag & 0x80) {
         return true;
     }

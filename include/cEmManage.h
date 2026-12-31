@@ -111,7 +111,7 @@ public:
     void SetSlotWait(int time);
     cGameObj *CreateItem(const cVec &pos, eObjId id, u32 a);
     eObjId getSkillItemObjId(); /* GUESS: the name; the scroll of a skill that can be found in this stage */
-    void func_00292F70(const cVec &pos); /* something 1.8 to 5 m from the player that he does not look at: sets field_0x550, 0x554 or 0x558 */
+    void setOutOfViewMark(const cVec &pos); /* something 1.8 to 5 m from the player that he does not look at: sets field_0x550, 0x554 or 0x558 */
     cObj *func_00291010(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, int a, int b);
     int getNearRank(cEmBase *pSelf); /* GUESS: the name; how many of the others are nearer to the player */
     /* an enemy in place of an item: the first loaded kind that can come out of one */

@@ -7,12 +7,12 @@
 #include "cOtManager.h"
 #include "cParts.h"
 #include "espSys.h"
-#include "include_asm.h"
 #include "math.h"
 #include "motion.h"
 #include "mtx.h"
 #include "obb.h"
 #include "range.h"
+#include "stageData.h"
 #include "string.h"
 #include "Sys.h"
 #include "worldLight.h"
@@ -329,4 +329,13 @@ void cObjBase::SetSeqEffect() {
     }
 }
 
-INCLUDE_DATA
+
+/* Finds the picture and the shape of an object in its file. GUESS: the game removed this function; known are only its texts */
+int cObjBase::setupFileModel(int no) {
+    const SCR_HEADER *model = (const SCR_HEADER *)SearchData(m_pData, "MD", no);
+    u32 tex = (u32)SearchData(m_pData, "TM3", no);
+    if (!tex) {
+        tex = (u32)SearchData(m_pData, "T32", no);
+    }
+    return setupModel(model, tex, false, false);
+}

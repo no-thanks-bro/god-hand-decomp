@@ -4888,7 +4888,7 @@ void cEm00::Move() {
         }
     }
     if (m_SeqFlag & 0x800) {
-        g_EmManage.func_00292F70(*m_pPos);
+        g_EmManage.setOutOfViewMark(*m_pPos);
     }
     if (m_Flag & 2) {
         g_EmManage.setTimer53a();
@@ -5526,7 +5526,7 @@ int cEm00::ckDamage()
         return 1;
     }
     if (m_Flag & FLAG_GUARD) {
-        if (g_HeatSys.m_HeatMode || pPl->func_0012C748()) {
+        if (g_HeatSys.m_HeatMode || pPl->isPowerUp()) {
             Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             m_NoGuardTime = 60.0f;
             cParts *pParts = getParts(4);
@@ -6660,7 +6660,7 @@ int cEm00::func_0020CAC8(int a) {
     if (g_HeatSys.m_HeatMode) {
         return 0;
     }
-    if (pPl->func_0012C748()) {
+    if (pPl->isPowerUp()) {
         return 0;
     }
     if (isDizzy()) {
@@ -6731,7 +6731,7 @@ int cEm00::ckDodge() {
         if (g_HeatSys.m_HeatMode) {
             return 0;
         }
-        if (pPl->func_0012C748()) {
+        if (pPl->isPowerUp()) {
             return 0;
         }
     }
@@ -6964,7 +6964,7 @@ int cEm00::ckGuardByHits() {
     u32 num;
     int isOk;
 
-    if (((pl00 *)Getplayer())->func_0012C748()) {
+    if (((pl00 *)Getplayer())->isPowerUp()) {
         return 0;
     }
     if (m_NoGuardTime > 0.0f) {
@@ -7078,7 +7078,7 @@ int cEm00::func_0020D398() {
     if (m_NoGuardTime > 0.0f) {
         return 0;
     }
-    if (pPl->func_0012C748()) {
+    if (pPl->isPowerUp()) {
         return 0;
     }
     if (!(m_Flag2 & 0x40000)) {
@@ -7317,7 +7317,7 @@ int cEm00::func_0020DA18() {
     if (m_NoGuardTime > 0.0f) {
         return 0;
     }
-    if (pPl->func_0012C748()) {
+    if (pPl->isPowerUp()) {
         return 0;
     }
     if (bitCkTop(Sys.m_Flag58c, 144) || bitCkTop(Sys.m_Flag58c, 145)) {
@@ -7794,7 +7794,7 @@ int cEm00::ckDamageEm23() {
         return 1;
     }
     if (m_Flag & FLAG_GUARD) {
-        if (g_HeatSys.m_HeatMode || pPl->func_0012C748()) {
+        if (g_HeatSys.m_HeatMode || pPl->isPowerUp()) {
             Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             m_NoGuardTime = 60.0f;
             cParts *pParts = getParts(4);
@@ -39427,7 +39427,7 @@ void cEm00::R1_damageBlowBack() {
                 m_Rot.y = Adjust_theta(m_Rot.y);
             }
             g_EmManage.SetBigHitEff();
-            func_002717D0();
+            setHitEffect();
             switch (field_0x564) {
             default:
                 Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
@@ -40375,7 +40375,7 @@ void cEm00::R1_damageBlowFar() {
         m_WorkI[1] = 0;
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
         g_EmManage.SetBigHitEff();
-        func_002717D0();
+        setHitEffect();
         switch (field_0x564) {
         default:
             Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
@@ -42670,7 +42670,7 @@ void cEm00::R1_damageLaunch() {
         case 3:
         case 4:
             g_EmManage.SetBigHitEff();
-            func_002717D0();
+            setHitEffect();
             break;
         }
         if (m_Rno3 != 4) {
@@ -55949,7 +55949,7 @@ void cEm00::getHitPos(cVec *pOut) {
     }
 }
 
-void cEm00::func_002717D0() {
+void cEm00::setHitEffect() {
     cVec pos;
     getHitPos(&pos);
     SetEffectPos(eEffDataType_0, (eEffId)11, 0, pos, 1.0f, -1);
@@ -56041,7 +56041,7 @@ void cEm00::setDamageEffect() {
         getHitPos(&pos);
         if (g_EmManage.m_SlotWait > 0) {
             SetEffectPos(eEffDataType_0, (eEffId)12, 0, pos, 1.0f, -1);
-            if (g_HeatSys.m_HeatMode || pPl->func_0012C748()) {
+            if (g_HeatSys.m_HeatMode || pPl->isPowerUp()) {
                 Snd.SeCall(SE_BLK_0, 289, *this, 0, 0, 0, 0);
             }
         } else if (m_SeqFlag & 0x100) {
@@ -56053,7 +56053,7 @@ void cEm00::setDamageEffect() {
             }
             SetEffectPos(eEffDataType_0, (eEffId)0x40, 0, pos, 1.0f, -1);
             Snd.SeCall(SE_BLK_0, 289, *this, 0, 0, 0, 0);
-        } else if (g_HeatSys.m_HeatMode || pPl->func_0012C748()) {
+        } else if (g_HeatSys.m_HeatMode || pPl->isPowerUp()) {
             SetEffectPos(eEffDataType_0, (eEffId)0x40, 0, pos, 1.0f, -1);
             Snd.SeCall(SE_BLK_0, 289, *this, 0, 0, 0, 0);
         } else {

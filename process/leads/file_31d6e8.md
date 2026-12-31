@@ -5,3 +5,5 @@
 - `_S_chunk_alloc` with `p->_M_free_list_link = *list` gives 95.33% with build 1.36 and MATCH with the copy `ee-gcc2.95.3-136-late-loads`: `_S_start_free`, a plain static `char *`, is loaded again after a store to a member. Here `*(_Obj **)p = *list` (marked FAKE) matches with build 1.36.
   The header was written from memory, not from the published source, so it is no proof that the library's own line has the member; the published header of 2.95.3 would decide it (`docs/compiler.md`, "Late loads").
   Two functions of the C library (`atexit`, `printf`) show the same without this doubt: `process/leads/late_loads.md`.
+- Its literals are complete now (`printWords`). `INCLUDE_DATA` stands only for the order of the allocator's static members in `.data`: the game has `_S_free_list` first (0x3c4030), then the oom handler (0x3c4070),
+  `_S_start_free`, `_S_end_free`, `_S_heap_size`; ours has the handler first and the list last. Then set its `.bss` in `config/sections.csv` to 0x755bc0 (`DebugParam`).

@@ -1,9 +1,25 @@
 #include "objId.h"
 #include "Sys.h"
-#include "include_asm.h"
 
+/* GUESS: the name; by eSysFile */
+const char *SysFileName[] = {
+    0,
+    "etc/core.dat",
+    "etc/core.bin",
+    "etc/core_jpn.bin",
+    "etc/core_usa.bin",
+    "etc/core_eng.bin",
+    "etc/core_ger.bin",
+    "etc/core_fra.bin",
+    "etc/core_spa.bin",
+    "etc/core_ita.bin",
+    "etc/debugres/RoomJmpTbl.dat"
+};
 static const char *GroupName[] = { "scr", "pl", "em", "om", "ol", "ef", "el" };
 static char HexDigit[] = "0123456789abcdef";
+/* GUESS: the names; nothing in the game uses these two */
+char NullIdText[8] = "";
+char ObjIdText[] = "0-0000";
 
 static f32 UnitTable[4][4] = {
     { 1.0f, 0.0f, 0.0f, 0.0f },
@@ -15,8 +31,6 @@ static f32 UnitTable[4][4] = {
 cSys Sys;
 const cMatrix ZeroMat(UnitTable);
 const cVec ZeroVec(0.0f, 0.0f, 0.0f);
-
-INCLUDE_DATA
 
 int FileNoFromObjId(eObjId id) {
     int group = id & 0xFF00;

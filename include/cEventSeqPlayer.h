@@ -190,6 +190,31 @@ T *cEventSeqPlayer<T>::getPrevSeqPtr(int actor) const {
     return pRet;
 }
 
+/* the row that holds when the scene begins */
+template <class T>
+T *cEventSeqPlayer<T>::getInitSeqPtr(int actor) const {
+    int isMain = EventMotion.isHaveMainMotion(actor, 0);
+    T *pSeq = m_pSeq;
+    T *pRet = 0;
+
+    for (int i = 0; i < m_SeqNum; i++, pSeq++) {
+        if (pSeq->m_ActorNo != actor) {
+            continue;
+        }
+        if (pSeq->m_CutNo != 0) {
+            continue;
+        }
+        if (pSeq->m_CutType == 0 || !isMain) {
+            if (pSeq->m_Frame == 0) {
+                pRet = 0; /* FAKE: the game keeps a branch here, not a conditional move; one statement alone does not give it */
+                pRet = pSeq;
+            }
+        }
+    }
+    return pRet;
+}
+
+
 /* gives every row its actor and brings its moment into the scene */
 template <class T>
 void cEventSeqPlayer<T>::mappingSeq(char *name) {

@@ -444,7 +444,7 @@ void cOmItem::R0_wait() {
             getItemSe(pPlayer, 0xDC);
             break;
         case OBJ_ID_ITEM_3DF:
-            ((pl00 *)pPlayer)->func_0012C708();
+            ((pl00 *)pPlayer)->setPowerUp();
             getItemSe(pPlayer, 0xDF);
             Snd.SeCall(SE_BLK_0, 252, *this, 0, 0, 0, 0);
             break;

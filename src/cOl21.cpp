@@ -73,13 +73,13 @@ void cOl21::R0_move() {
         break;
     }
 
-    if (pl->func_0012CEF0()) {
+    if (pl->isNoGround()) {
         m_IsPlLand = 0;
     } else {
         if (isNear(*pl->m_pPos, 3.8f)) {
             *pl->m_pPos += move;
             pl->m_PosOld = *pl->m_pPos;
-            pl->func_0012CDF0(move);
+            pl->setFloorMove(move);
         }
         if (!m_IsPlLand) {
             if (isNear(*pl->m_pPos, 5.3f)) {

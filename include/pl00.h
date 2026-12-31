@@ -41,6 +41,7 @@ public:
         PLFLAG_NO_GROUND = 0x80,  /* a jump */
         PLFLAG_PL03 = 0x1000,     /* the other figure is there */
         PLFLAG_NO_WALL = 0x2000,
+        PLFLAG_THROW = 0x100000,  /* throws a weapon or another thing */
         PLFLAG_GOD_REEL = 0x800000 /* setGodReelEffect in this frame */
     };
     pl00();
@@ -75,7 +76,7 @@ public:
     void R0_move();
     void R0_damage();
     void R0_die();
-    void func_0010BE10(); /* back to R0_MOVE */
+    void R0_toMove(); /* back to R0_MOVE */
     void R0_event();
     void R0_subScreen();
     void R0_cannon();
@@ -98,32 +99,32 @@ public:
     void func_0010EBF8(); /* 15 */
     void func_0010F4B8(); /* 16 */
     void R1_downAttack(); /* 17, kicks somebody who lies there, as long as the buttons are pressed */
-    void func_0010FE18(); /* 18 */
+    void R1_kickBomb(); /* 18 */
     void R1_clearFire(); /* 19, kicks out the fire of a cOmbb */
     void R1_weaponAttack(); /* 20 */
     void R1_weaponThrow(); /* 21 */
     void R1_throwObj(); /* 22 */
     void func_00111010(); /* 23 */
-    void func_0010EE80(); /* 24 */
-    void func_0010F1F0(); /* 25 */
-    void func_00111210(); /* 26 */
-    void func_001114B0(); /* 27 */
-    void func_00111750(); /* 28 */
-    void func_00111A20(); /* 29 */
-    void func_00111DD8(); /* 30 */
-    void func_001120A8(); /* 31 */
-    void func_00112318(); /* 32 */
-    void func_001125A0(); /* 33 */
-    void func_001127F8(); /* 34 */
-    void func_00112A48(); /* 35 */
-    void func_00112CB8(); /* 36 */
-    void func_00113228(); /* 37 */
-    void func_001134C8(); /* 38 */
+    void R1_godHand24(); /* 24 */
+    void R1_godHand25(); /* 25 */
+    void R1_godHand26(); /* 26 */
+    void R1_godHand27(); /* 27 */
+    void R1_godHand28(); /* 28 */
+    void R1_godHand29(); /* 29 */
+    void R1_godHand30(); /* 30 */
+    void R1_godHand31(); /* 31 */
+    void R1_godHand32(); /* 32 */
+    void R1_godHand33(); /* 33 */
+    void R1_godHand34(); /* 34 */
+    void R1_godHand35(); /* 35 */
+    void R1_godHand36(); /* 36 */
+    void R1_godHand37(); /* 37 */
+    void R1_godHand38(); /* 38 */
     void R1_godHeat(); /* 39 */
     void R1_godHeal(); /* 40 */
     void func_00113CF8(); /* 41 */
     void R1_godLevel(); /* 42 */
-    void func_00114608(); /* 43 */
+    void R1_godReel(); /* 43 */
     void R1_goto(); /* 44 */
     void R1_takeWeapon(); /* 45 */
     void R1_createWeapon(); /* 46 */
@@ -137,23 +138,23 @@ public:
     void R1_pyramidIn(); /* 54 */
     void R1_sucked(); /* 55 */
     void R1_mashBlow(); /* 56 */
-    void func_00117600(); /* 57 */
-    void func_001177F8(); /* 58 */
-    void func_001179C8(); /* 59 */
-    void func_00117F78(); /* 60 */
-    void func_00118158(); /* 61 */
-    void func_00118690(); /* 62 */
-    void func_00118B68(); /* 63 */
-    void func_001191A0(); /* 64 */
-    void func_00119750(); /* 65 */
-    void func_00119BF0(); /* 66 */
+    void R1_catched29(); /* 57 */
+    void R1_catched30(); /* 58 */
+    void R1_catched31(); /* 59 */
+    void R1_catched32(); /* 60 */
+    void R1_catched33(); /* 61 */
+    void R1_catched34(); /* 62 */
+    void R1_catched35(); /* 63 */
+    void R1_catched36(); /* 64 */
+    void R1_catched37(); /* 65 */
+    void R1_catched38(); /* 66 */
     void R1_catched39(); /* 67 */
     void func_0011A2C0(); /* 68 */
     void R1_eventWait(); /* 69 */
     void R1_changePl03(); /* 70 */
     /* the same of R0_damage. GUESS: the names; R1_catched and the number: the state of setCatched(em, number) */
-    void func_0011A8F8(); /* 0 */
-    void func_0011AAA0(); /* 1 */
+    void R1_damageLight(); /* 0 */
+    void R1_damageHeavy(); /* 1 */
     void func_0011AC80(); /* 2 */
     void R1_damageDown(); /* 3 */
     void R1_damageStandUp(); /* 4 */
@@ -201,10 +202,10 @@ public:
     void moveAttack(); /* switches the collisions of the blows on while the motion marks it */
     int isAttackHit(int any); /* 1: a blow has hit an enemy; any: or something else */
     bool isDamage();
-    bool func_0010B5C8();
-    int func_0010B5F0();
-    bool func_0010B620();
-    bool func_0010B648();
+    bool isDodge();
+    int isWaitOrTaunt();
+    bool isWalkBack();
+    bool isDownAttack();
     bool func_0010B670();
     bool func_0010B698();
     void clearTarget();
@@ -239,7 +240,7 @@ public:
     void moveHeat();  /* the gauge runs down, the light of his arm */
     void checkPlCamera(); /* does nothing */
     void checkTarget(int isDistance); /* clearTarget() when it is dead, gone, or with isDistance behind him or more than 6 m away */
-    bool func_00124FD8(cGameObj *obj); /* an enemy that lies on the ground */
+    bool isDownEm(cGameObj *obj); /* an enemy that lies on the ground */
     int searchTarget(int type); /* m_pTarget: the nearest enemy, first in front of him; how far and how wide is chosen by type. GUESS: the name */
     /* the damage of his own blows does not kill him. GUESS: the name */
     void keepHp(int min) {
@@ -275,14 +276,14 @@ public:
     void endGodReelEffect();
     bool ckSucked(); /* he comes into the area of r700 that draws him to its middle, R1_sucked. GUESS: the names */
     int func_0012C4F0();
-    void func_0012C708();
-    bool func_0012C748();
-    bool func_0012CA48();
+    void setPowerUp();
+    bool isPowerUp();
+    bool isThrow();
     cActionButtonUnit *moveGodReel(); /* GUESS: the names of these two; the wheel of the god blows */
     void setGodReelEffect(); /* on the enemies that can be hit */
-    void func_0012CDF0(const cVec &pos);
+    void setFloorMove(const cVec &pos);
     bool func_0012CED8();
-    bool func_0012CEF0();
+    bool isNoGround();
     int addDamage(int damage);   /* by the level of the game */
 
     struct DMG_GIVE {
@@ -311,7 +312,7 @@ public:
     u16 field_0x5f2;         /* 0x05F2 */
     int field_0x5f4;         /* 0x05F4 0 when field_0x5f8 has run down */
     int field_0x5f8;         /* 0x05F8 */
-    int field_0x5fc;         /* 0x05FC frames */
+    int m_PowerUpTime;       /* 0x05FC frames; as long as it runs his blows are stronger and no enemy can block. GUESS: the name */
     f32 m_AttackRate;        /* 0x0600 GUESS: the name; the damage of a blow is multiplied by it */
     f32 m_StickAngL;         /* 0x0604 the direction of the left stick against the camera, 0 = away from it */
     f32 m_StickAngAbsL;      /* 0x0608 the same without its sign */

@@ -1,4 +1,4 @@
-#include "include_asm.h"
+#include <new>
 #include "cSescr.h"
 #include "cCollisionScroll.h"
 #include "cCoreSave.h"
@@ -612,4 +612,3 @@ int cSescr::At_ck(cVec *pPos, f32 radius, cVec *pHit) {
     return isHit;
 }
 
-INCLUDE_DATA

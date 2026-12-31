@@ -1,9 +1,7 @@
 #include "cEventScrLayer.h"
 #include "setScrollFlagScrollLayer.h"
 #include "string.h"
-#include "include_asm.h"
 
-INCLUDE_DATA
 
 void cEventScrLayer::initPlay() {
     mappingSeq("SCRLAYER");

@@ -147,8 +147,6 @@ void gameTask();
 extern "C" {
 void func_0030AC38();
 void func_00306D10();
-u8 func_002F1A90();
-void func_002F1758();
 void func_0030E538();
 void func_0030E540();
 void func_0030E548();
@@ -156,6 +154,8 @@ void func_0030E550();
 void func_0030E558();
 }
 void execFilter();
+void checkEsp19Light();
+bool isEsp19Used();
 void func_0031C348();
 
 int main() {
@@ -254,8 +254,8 @@ restart:
             Movie.ExecServer();
         }
         execFilter();
-        if (func_002F1A90()) {
-            func_002F1758();
+        if (isEsp19Used()) {
+            checkEsp19Light();
         }
     }
     return 0;

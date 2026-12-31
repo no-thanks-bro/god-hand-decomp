@@ -262,7 +262,7 @@ void cPlCamera::calcNormal() {
         add = 3.0f;
     }
     m_AddHeight = add;
-    if (((pl00 *)Getplayer())->func_0010B5C8() || ((pl00 *)Getplayer())->isDamage()) {
+    if (((pl00 *)Getplayer())->isDodge() || ((pl00 *)Getplayer())->isDamage()) {
         field_0x51c = 0;
         keep = 0.0f;
     }
@@ -284,10 +284,10 @@ void cPlCamera::calcNormal() {
         } else {
             CamKind() = 0;
         }
-        if (((pl00 *)Getplayer())->func_0010B648()) {
+        if (((pl00 *)Getplayer())->isDownAttack()) {
             CamKind() = 1;
         }
-        if (((pl00 *)Getplayer())->func_0010B648()) {
+        if (((pl00 *)Getplayer())->isDownAttack()) {
             CamKind() = 1;
         }
         if (m_AddHeight > 1.0f) {
@@ -361,7 +361,7 @@ void cPlCamera::calcNormal() {
             field_0x51c = 0;
         }
     }
-    if (pl->func_0012CA48()) {
+    if (pl->isThrow()) {
         CamKind() = 8;
         field_0x51c = 15;
     }
@@ -394,7 +394,7 @@ void cPlCamera::calcNormal() {
         blend(m_Now.m_Dist, m_Normal.m_Dist, keep);
                 f32 add = s_CamNoTurn;
         if (((pl00 *)Getplayer())->m_pNearEm != NULL) {
-            if (((pl00 *)Getplayer())->func_0010B5F0() || ((pl00 *)Getplayer())->func_0010B620() || ((pl00 *)Getplayer())->func_0010B5C8() ||
+            if (((pl00 *)Getplayer())->isWaitOrTaunt() || ((pl00 *)Getplayer())->isWalkBack() || ((pl00 *)Getplayer())->isDodge() ||
                 ((pl00 *)Getplayer())->isDamage()) {
                 add = s_CamNearTurn;
             }

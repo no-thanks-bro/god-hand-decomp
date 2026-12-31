@@ -1,4 +1,4 @@
-#include "include_asm.h"
+#include <new>
 #include "effEvent.h"
 #include "cEvent.h"
 #include "cObj.h"
@@ -7,7 +7,6 @@
 #include "espSys.h"
 #include "espWork.h"
 #include "fpu.h"
-#include "packet.h"
 #include "Sys.h"
 
 void EffEventDataRegist(void *pData) {
@@ -101,44 +100,3 @@ void SuspendEffObj(bool suspend) {
         }
     }
 }
-
-void putAlphaReg(u64 *&p, u8 mode) {
-    switch (mode) {
-    case 0:
-        *p++ = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
-        break;
-    case 1:
-        *p++ = SCE_GS_SET_ALPHA(0, 2, 0, 1, 0x80);
-        break;
-    case 2:
-        *p++ = SCE_GS_SET_ALPHA(1, 2, 2, 2, 0x80);
-        break;
-    case 3:
-        *p++ = SCE_GS_SET_ALPHA(1, 0, 0, 1, 0x80);
-        break;
-    case 4:
-        *p++ = SCE_GS_SET_ALPHA(1, 2, 0, 1, 0x80);
-        break;
-    case 5:
-        *p++ = SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80);
-        break;
-    case 6:
-        *p++ = SCE_GS_SET_ALPHA(1, 2, 0, 0, 0x80);
-        break;
-    case 7:
-        *p++ = SCE_GS_SET_ALPHA(2, 1, 0, 1, 0x80);
-        break;
-    case 8:
-        *p++ = SCE_GS_SET_ALPHA(0, 1, 2, 2, 0x80);
-        break;
-    case 9:
-        *p++ = SCE_GS_SET_ALPHA(2, 0, 0, 1, 0x80);
-        break;
-    case 10:
-        *p++ = SCE_GS_SET_ALPHA(2, 1, 0, 0, 0x80);
-        break;
-    }
-    *p++ = SCE_GS_ALPHA_1;
-}
-
-INCLUDE_DATA

@@ -27,7 +27,7 @@
 
 - `tools/dk.sh python3 process/tools/em_draft.py --class pl00 0x111750 ...` writes `scratch/d/111750.c`, for the small states often the final text (`func_00111010`, `R1_godLevel` matched as they came). The first run takes
   about 5 s for each, then m2c's text is kept in `scratch/d/*.raw`: change the tool, run it again (delete the .raw after a rename). `m_pData[n] + (u32)m_pData` is `DATA(n)`.
-  Compile many at once with `try.py src/pl00.cpp -f func_00111750__4pl00 --variants FILE`, six at a time by `xargs -P 6` in one container call.
+  Compile many at once with `try.py src/pl00.cpp -f R1_godHand28__4pl00 --variants FILE`, six at a time by `xargs -P 6` in one container call.
 - By hand after the tool: `m_ComboCnt = 0; m_ComboNo = 0;`, then `setAttack1/2`; `field_0x3ac |= 0x800; field_0x674 = 0.05f;` in this order; `if (checkCommand(1)) { ...; return; }` in front of these two.
 - Tables: `m_Rno0` -> `R0Table` (0 move, 1 damage, 2 die, 4 event, 5 sub screen, 6 cannon game); `m_Rno1` -> `R1MoveTable` (71), `R1DamageTable` (38), `R1DieTable` (2). The numbers stand behind the names in `pl00.h`.
 - States known by who sets them: 51 `setJump`, 52 `setIgnition`, 53 `lookCliff`, 54 `setPyramidIn`, 69 `setEventWait`, 56 to 67 and the damage states 8 to 37 `setCatched` (an enemy holds him, `m_pCatchEm`).

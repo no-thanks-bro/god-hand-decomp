@@ -301,6 +301,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x2ad238,Cloth,class,init,2,,
 0x2ae3d0,cMc,class,names,2,,0x2ae3d0-0x2ae3d0
 0x2ae990,cMessage,guess,init,2,,
+0x2af068,cMessDrawFont,guess,names,2,,0x2af068-0x2af218
 0x2b2438,file_2b2438,guess,names,2,,0x2b17a8-0x2b2438
 0x2b48a0,cMovie,class,init,2,,
 0x2b5c20,cNode,class,init,2,,
@@ -369,6 +370,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x2f7cd8,esp37,class,block,2,,
 0x2f9d30,esp38,class,block,2,,
 0x2fa0b0,effEvent,guess,names,2,,0x2fa0b0-0x2fa4f0
+0x2fa4f0,alphaReg,guess,block,2,,
 0x2fa620,espWork,class,names,2,,0x2fa620-0x2faca8
 0x3003f0,espEmitter,class,names,2,,0x3003f0-0x300628
 0x3052c0,espFF,class,block,2,,

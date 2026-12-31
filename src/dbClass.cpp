@@ -1,8 +1,10 @@
-#include "include_asm.h"
+#include <new>
 #include "cWorldTime.h"
 #include "Sys.h"
 #include "bit.h"
 #include "dbClass.h"
+#include "stdio.h"
+#include "string.h"
 
 enum {
     ROOM_TITLE = 0x21, /* GUESS: the name */
@@ -112,6 +114,34 @@ dbClass::dbClass() {
 dbClass::~dbClass() {
 }
 
-dbClass Debug;
+/* The place of a file of the game. GUESS: the game removed this function; known are only its texts */
+void dbClass::getDataPath(char *path, const char *name) {
+    sprintf(path, "/GodHand/data/%s", name);
+    if (strncmp(name, "host0:d:", 8) != 0) {
+        sprintf(path, "%s", name);
+    }
+}
 
-INCLUDE_DATA
+/* The name of a file on the computer of the programmers. GUESS: the game removed this function; known are only its texts */
+void dbClass::getHostPath(char *path, const char *name) {
+    if (strncmp(name, "//Express5800/share", 19) == 0) {
+        sprintf(path, "host0:%s", name);
+    } else {
+        sprintf(path, "host0:d:%s", name);
+    }
+}
+
+/* The place of the same file on the disc. GUESS: the game removed this function; known are only its texts */
+void dbClass::getDiscPath(char *path, const char *name) {
+    if (strncmp(name, "d:/GodHand", 10) == 0) {
+        name += 10;
+    } else if (strncmp(name, "/GodHand", 8) == 0) {
+        name += 8;
+    }
+    sprintf(path, "cdrom0:%s;1", name);
+    if (strncmp(name, "d:", 2) == 0) {
+        sprintf(path, "cdrom0:%s;1", name + 2);
+    }
+}
+
+dbClass Debug;

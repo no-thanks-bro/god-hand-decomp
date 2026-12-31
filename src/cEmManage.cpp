@@ -1083,7 +1083,7 @@ f32 cEmManage::GetSpeedRate() {
 void cEmManage::moveEnd() {
 }
 
-void cEmManage::func_00292F70(const cVec &pos) {
+void cEmManage::setOutOfViewMark(const cVec &pos) {
     f32 dist = capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, pos);
     if (dist < 1.8f * 1.8f || dist > 5.0f * 5.0f) {
         return;
