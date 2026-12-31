@@ -15,9 +15,9 @@ int esp35::setup(tagEFF_PARAM *pParam) {
     } else {
         center = CamWork()->m_Pos;
     }
-    f32 x = frand(&m_Seed, -m_Range, m_Range);
-    f32 y = frand(&m_Seed, -m_Range, m_Range);
-    f32 z = frand(&m_Seed, -m_Range, m_Range);
+    f32 x = frand(-m_Range, m_Range, &m_Seed);
+    f32 y = frand(-m_Range, m_Range, &m_Seed);
+    f32 z = frand(-m_Range, m_Range, &m_Seed);
     center.x += x;
     center.y += y;
     center.z += z;

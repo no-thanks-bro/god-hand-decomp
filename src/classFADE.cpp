@@ -3,6 +3,8 @@
 #include "display.h"
 #include "include_asm.h"
 
+classFADE Fade;
+
 void classFADE::start(u32 priority, u32 status, u32 blend, u32 from, u32 to, u32 time) {
     m_From.rgba = from;
     m_To.rgba = to;

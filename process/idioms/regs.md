@@ -161,3 +161,4 @@ So ask for each wrong register: does the value live in one block or in the whole
   show where, the order does (`cModel::calcLight`, `selectLight` 99.6% to a match).
 - `addiu $a0, $sp, N` straight in the slot of a call and the same address made anew behind it, ours keeps it in a saved register -> the array of the vector is the argument: `capVu0Length((to - from).v)` in place of `capVu0Length(to - from)` (`ChkLine`, 86 to 96%).
 - `lui %hi(g_X)` leaves a loop in ours -> only a memory reference without a register for the address stays (life 1 in `loops.py`); a getter with a reference has at least 2.
+- **`li 1` for a `bool` store gets the next register of the round, the game takes `$v0`:** the constant was joined with the 1 of an `int` in the same loop (`loops.py`: `savings ?`). A variable set in two places of the loop stays apart: `m_IsHit = isHit = true` (FAKE; `checkLineSolid`).

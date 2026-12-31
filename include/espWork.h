@@ -387,15 +387,9 @@ public:
         }
         return false;
     }
-    /* GUESS: the name */
-    void setSpeed(const cVec &speed) {
-        m_Speed[0] = speed.x;
-        m_Speed[1] = speed.y;
-        m_Speed[2] = speed.z;
-    }
     void setPat(u8 cols, u8 rows) {
-        m_PatRows = rows;
         m_PatCols = cols;
+        m_PatRows = rows;
     }
     void setPivot(f32 x, f32 y) {
         m_PivotX = x;
@@ -415,6 +409,11 @@ public:
     void setScaleLimit(f32 x, f32 y) {
         m_ScaleAdd[0].limit = x;
         m_ScaleAdd[1].limit = y;
+    }
+    void setSpeed(const cVec &speed) {
+        m_Speed[0] = speed.x;
+        m_Speed[1] = speed.y;
+        m_Speed[2] = speed.z;
     }
     void setRotSpeed(const cVec &speed) {
         m_RotSpeed[0] = speed.x;
@@ -554,6 +553,45 @@ public:
             if ((int)(m_ScaleKey.key[i + 1].time * m_PatNum) >= (int)m_PatCnt) {
                 f32 rate = (m_PatCnt / m_PatNum - m_ScaleKey.key[i].time) / (m_ScaleKey.key[i + 1].time - m_ScaleKey.key[i].time);
                 return m_ScaleKey.key[i].value * (1.0f - rate) + m_ScaleKey.key[i + 1].value * rate;
+            }
+        }
+        return 1.0f;
+    }
+    /* the color for a value of m_PatCnt, between two keys. GUESS: the names of all three */
+    s16 getPatNum() const { return m_PatNum; }
+    ESP_COLOR getKeyColor(f32 cnt) {
+        if (m_ColorKey.color[0].time == 1.0f) {
+            return ESP_COLOR(m_ColorKey.color[0].r, m_ColorKey.color[0].g, m_ColorKey.color[0].b, 1.0f);
+        }
+        int frame = (int)cnt;
+        for (u32 i = 0; i < 3; i++) {
+            if (field_0x208 > 0.0f) {
+                return m_BaseColor;
+            }
+            f32 now;
+            if (m_ColorStart) {
+                now = (frame + m_ColorStart) % getPatNum();
+            } else {
+                now = frame;
+            }
+            f32 end = (int)(m_ColorKey.color[i + 1].time * getPatNum() + 0.0001f);
+            if (now <= end) {
+                f32 rate = (cnt / getPatNum() - m_ColorKey.color[i].time) / (m_ColorKey.color[i + 1].time - m_ColorKey.color[i].time);
+                ESP_COLOR a(m_ColorKey.color[i].r, m_ColorKey.color[i].g, m_ColorKey.color[i].b, 1.0f);
+                ESP_COLOR b(m_ColorKey.color[i + 1].r, m_ColorKey.color[i + 1].g, m_ColorKey.color[i + 1].b, 1.0f);
+                return a * (1.0f - rate) + b * rate;
+            }
+        }
+        return ESP_COLOR(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+    f32 getKeyAlpha(f32 cnt) {
+        if (m_ColorKey.alpha[0].time == 1.0f) {
+            return m_ColorKey.alpha[0].value;
+        }
+        for (u32 i = 0; i < 3; i++) {
+            if ((int)(m_ColorKey.alpha[i + 1].time * getPatNum() + 0.0001f) >= (int)cnt) {
+                f32 rate = (cnt / getPatNum() - m_ColorKey.alpha[i].time) / (m_ColorKey.alpha[i + 1].time - m_ColorKey.alpha[i].time);
+                return m_ColorKey.alpha[i].value * (1.0f - rate) + m_ColorKey.alpha[i + 1].value * rate;
             }
         }
         return 1.0f;

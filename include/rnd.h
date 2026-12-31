@@ -24,6 +24,6 @@ f32 frand(f32 min, f32 max);
 u32 irand(u32 *seed);
 f32 fRand0_1(u32 *seed);
 f32 fRand1_1(u32 *seed);
-f32 frand(u32 *seed, f32 min, f32 max);
+f32 frand(f32 min, f32 max, u32 *seed);
 
 #endif

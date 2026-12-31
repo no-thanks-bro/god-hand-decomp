@@ -70,7 +70,7 @@ f32 fRand1_1(u32 *seed) {
     return *(f32 *)&bits * 2.0f - 2.0f - 1.0f;
 }
 
-f32 frand(u32 *seed, f32 min, f32 max) {
+f32 frand(f32 min, f32 max, u32 *seed) {
     f32 half = (max - min) * 0.5f;
     return half * fRand1_1(seed) + (min + half);
 }

@@ -551,7 +551,78 @@ void espBase::step() {
     m_OldPatNo = m_PatNo;
 }
 
-INCLUDE_ASM(stepColor__7espBase);
+int espBase::stepColor() {
+    switch (m_ColorType) {
+    case COLOR_TYPE_KEY:
+        if (getPatNum() < 0) {
+            return 0;
+        }
+        m_Color = getKeyColor(m_PatCnt);
+        m_Color.a = getKeyAlpha(m_PatCnt);
+        if (m_ColorFlag & 1) {
+            m_Color.r *= m_Tint[0] * (1.0f / 255.0f);
+            m_Color.g *= m_Tint[1] * (1.0f / 255.0f);
+            m_Color.b *= m_Tint[2] * (1.0f / 255.0f);
+            m_Color.a *= m_Tint[3] * (1.0f / 255.0f);
+        }
+        break;
+    case COLOR_TYPE_FADE:
+        if (m_PatNo > m_pEst->m_FadeStart) {
+            if (m_PatNo < m_pEst->m_FadeStart + m_pEst->m_FadeStay) {
+                return 0;
+            }
+            if (ESP_IS_SCALED) {
+                m_Color.r -= m_ColorFade.sub[0] * (EspSys.m_SpeedRate * Sys.m_SpeedRate);
+                m_Color.g -= m_ColorFade.sub[1] * (EspSys.m_SpeedRate * Sys.m_SpeedRate);
+                m_Color.b -= m_ColorFade.sub[2] * (EspSys.m_SpeedRate * Sys.m_SpeedRate);
+                m_Color.a -= m_ColorFade.sub[3] * (EspSys.m_SpeedRate * Sys.m_SpeedRate);
+            } else {
+                m_Color.r *= m_ColorFade.keep[0];
+                m_Color.g *= m_ColorFade.keep[1];
+                m_Color.b *= m_ColorFade.keep[2];
+                m_Color.a *= m_ColorFade.keep[3];
+            }
+            if (m_Color.r > 1.0f) {
+                m_Color.r = 1.0f;
+            }
+            if (m_Color.g > 1.0f) {
+                m_Color.g = 1.0f;
+            }
+            if (m_Color.b > 1.0f) {
+                m_Color.b = 1.0f;
+            }
+            if (m_Color.a > 1.0f) {
+                m_Color.a = 1.0f;
+            }
+            if (m_Color.a < 0.005f) {
+                kill();
+                return 1;
+            }
+            if (!(m_pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED)) {
+                ESP_COLOR next(m_Color.r * m_ColorFade.keep[0], m_Color.g * m_ColorFade.keep[1], m_Color.b * m_ColorFade.keep[2], m_Color.a * m_ColorFade.keep[3]);
+                m_ColorFade.sub[0] = m_Color.r - next.r;
+                m_ColorFade.sub[1] = m_Color.g - next.g;
+                m_ColorFade.sub[2] = m_Color.b - next.b;
+                m_ColorFade.sub[3] = m_Color.a - next.a;
+            }
+            return 0;
+        }
+        if (m_pEst->m_FadeStart) {
+            f32 rate = m_PatCnt / m_pEst->m_FadeStart;
+            if (rate > 1.0f) {
+                rate = 1.0f;
+            }
+            m_Color.a = m_ColorFade.color[3] * rate;
+        } else {
+            return 0;
+        }
+        break;
+    default:
+        printEffErr(this, "ESP_ID[%d] : m_col_type[%d] invalid.", m_EspId, m_ColorType);
+        break;
+    }
+    return 0;
+}
 
 int espBase::stepPattern() {
     if (m_PatNum <= 0) {
@@ -1558,3 +1629,5 @@ void espBase::addOt(int z, void *pPacket, int unknown, int copy, int unknown2) {
         addScreenCopy((eOtType)type, z, 0x3C00);
     }
 }
+
+INCLUDE_DATA

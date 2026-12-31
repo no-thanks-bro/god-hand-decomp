@@ -42,7 +42,35 @@ public:
     int getMakeNum(); /* how many effects it makes in this frame */
     void kill();
     void killOf(cObj *pOwner, int ownerId);
-    int checkFlag(int flag) { return m_Flag & flag; } /* flag: a value of eFlag. GUESS: the name */
+    void setSpeedRate() { m_Flag |= FLAG_SPEED_RATE; }
+    void clearSpeedRate() { m_Flag &= ~FLAG_SPEED_RATE; }
+    void setSpeed(const cVec &speed) {
+        m_SpeedX = speed.x;
+        m_SpeedY = speed.y;
+        m_SpeedZ = speed.z;
+    }
+    void setRotSpeed(const cVec &speed) {
+        m_RotSpeedX = speed.x;
+        m_RotSpeedY = speed.y;
+        m_RotSpeedZ = speed.z;
+    }
+    void setTransSpeed(const cVec &speed) {
+        m_TransSpeedX = speed.x;
+        m_TransSpeedY = speed.y;
+        m_TransSpeedZ = speed.z;
+    }
+    void setOffset(const cVec &offset) {
+        m_OffsetX = offset.x;
+        m_OffsetY = offset.y;
+        m_OffsetZ = offset.z;
+    }
+    void setTransAccel(const cVec &accel) {
+        m_TransAccelX = accel.x;
+        m_TransAccelY = accel.y;
+        m_TransAccelZ = accel.z;
+    }
+    void setPlaced() { m_Flag |= FLAG_PLACED; }
+    bool checkFlag(int flag) { return (m_Flag & flag) != 0; } /* flag: a value of eFlag. GUESS: the name */
     /* how much of its movement is over, 0 to 1 */
     f32 getMoveRate() {
         if (m_pEst->m_Emitter.m_Frame) {
@@ -177,7 +205,7 @@ inline bool isRno0(const cObj *pObj, int no) {
     return true;
 }
 
-extern int g_iEmitterNum[76]; /* 0x3C3BC0 ? */
+extern int g_iEmitterNum; /* 0x3C3BC0 those of the last frame */
 
 void InitEmitterWork();
 void MoveEmitter();

@@ -114,4 +114,8 @@
   `VecScale(pull.v, way.v, q)` / `MtxApply(place.v, mtx.m, radius.v)` of `mtx.h` (arrays by reference) in place of `sceVu0...`: the address on the stack is made anew for the call and not kept in a saved register over the loop;
   `checkFlag(FLAG_FLIP_S)` for the first of two tests and plain `m_Flag & FLAG_FLIP_T` for the second one: the constant keeps its own register;
   a table of places as plain `int *`: `pTable[no] ? pTable[no] + (int)pTable : 0`; `if ((!p && !a) || (p && p->a == a)) { body }` in place of two `continue`.
+- **31 December 2026, `espBase::init` and `stepColor` match; `espEmitter.cpp` is whole.** `init`: `frand(min, max, seed)`, the seed is the last parameter (our name had it first): the address of the seed is then set behind `$f12` and `$f13`.
+  `stepColor`: `m_PatNum` is read through a getter that returns `s16` everywhere (`getPatNum()`): `lh; sll 16; sra 16` is the sign of such a getter.
+  `espWork.cpp`: every function matches, `INCLUDE_DATA` is left for `.bss` only: the game has `s_Center`, `s_Origin`, `s_Place`, `s_Corner` in front of `g_pEspGifTag` and `g_EspCornerQ`; ours has these two first, because their `extern` stands in `espWork.h`.
+  To do: the statics in front of all globals (is that `extern` in another header?), then `int g_iObjCnt = 0; int g_EspMaxZ = 1000000;`. The leftovers of the setters of `espBase` still differ (`isFlag` tests with a constant of their own, `deadstrip.py --notes`).
 - **`esp03` is whole** (31 December 2026): two variables at the top of `setup`, `layerNum` and `sideNum`, both `BALL_DIV_NUM`, one for the loop over the layers and one for the loop around. How it was found: next entry of `process/idioms/regs.md`.

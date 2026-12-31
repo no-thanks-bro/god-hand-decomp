@@ -87,6 +87,7 @@ instruction (the longest chain behind it), then its place in the source. `cc.py`
   in front of a pointer one: `f(pos, radius, r2, &dist, &hit)`, not `f(pos, &dist, &hit, radius, r2)`. The registers are the same, so the callee alone never shows it.
 - `andi a2` of a narrow argument stands behind the copies of the float arguments, ours in front -> the callee has its parameters in another order: whole numbers and floats have registers of their own, so an unnamed function does not show it (`cArea::set`: the kind comes last).
 - One `ori` of a flag stands one place too late and a load too early in front of a call -> the flag so far is a variable of its own: `u32 texFlag = a ? X : 0; u32 flag = texFlag | Y;` in place of `flag |= Y` (`createScroll`).
+- **The address argument (`$a0`) is set behind `$f12`, `$f13`, in the slot of the `jal`, though the registers of the numbers live on:** the pointer is the last parameter of the called function (`frand(min, max, seed)`), not the first: numbers and pointers are counted apart. Change our own name of it.
 
 **One store of a row of equal ones stands in front of the others** (constructor, `sw $zero` / `sb $zero`): it was the last statement of ours, the pointer ends there, and the compiler takes such an instruction first. In the game
 another statement was the last one: move one that needs a constant (a float) to the end (r501 `EnemyShip::Ship`, `m_Pos.x = -17.0f`: 99.7% to MATCH). A last store as `0x20($sp)` in place of `0x20($s2)`: it stands in the caller, not in the constructor.
