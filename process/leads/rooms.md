@@ -211,7 +211,7 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - A task that gets `(void *)0` or `(void *)1` takes `void *arg` and copies it to an `int` first (r204 `taskPartBomb`).
 
 ## r102 (whole), r201 (lacks `taskMachine`, `process/parked/r201/`)
-## r601 (lacks `taskBattle`, `process/parked/r601/`), r600 (read, not written)
+## r601 (complete), r600 (read, not written)
 
 - **`cEmWrap::getNo()`** (new, inline): `g_EmSet.setEm(ems[i].getNo())` in a loop over an array decides two functions of r601. The sign: the loop has a second pointer to the array of its own (`addiu s1,sp,0x10` beside
   `daddu s0,s5`), or the array's address is not taken out in front of an earlier loop. With it r607 `taskFire` went from 64 to 90% (saved, nearly done); no change for r604 `taskLastEm`; not tried in r101 `taskEmAdd`, r204 `taskBattle`.
@@ -329,7 +329,7 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - r304 `taskDoors`: the enemy in a local first, `cEmBase *pEm = g_EmManage.GetEm(no); Snd.SeCall(.., *pEm, ..)`, with the usual `SaveManager()->`. The address of `g_EmManage` lives through the whole function otherwise and takes a saved register: look for it in every room that is left.
 - `ExecCountDownAnim`: the draft had the two alpha values the wrong way round (`from.a = 0`, `to.a = 0x80` in the first three steps). "Only registers and order" can be a wrong constant between two equal blocks. The same countdown stands in `DogRaceId`, `BlackJackId`.
 - The table of member functions in `Main` of a class of a room is not `const`: it lies in `.data`.
-- r601 `taskBattle`: 97.37% with the option and the plain text, only stack slots; the numbers are in the parked draft.
+- r601 `taskBattle` matches: `gcse` had to count 13 instructions more (its table orders the stack slots), brought by `bool` as the result of `bitCkTop()`.
 - Compared again with the option, unchanged: `cOmTrump::Initialize` 87.2%, `cOmBase::checkDamage` 93.4%, `cOmSub::setVibration` 73.3%, `ColiseumEmSelect::SetStatus` 99.17%, `ClutColorSetWorkInterpolate` 96.45%, `calcObjSync` 52.4%, `cEventMessage::initPlay` 92.7%.
   The three drafts of `cEmSetParam` do not compile any more: they call `itof`, which is gone.
 - `mkrel.py: ... no such symbol: __DTOR_LIST__` when a room becomes complete: the columns of `config/module_sections.csv` are one step off. The empty lists of the linker stand in `.sbss`, `pRoom` 0x80 behind them in `.bss` (r304: 0x1C00, 0x1C80; model: r003, r305).

@@ -100,7 +100,7 @@ static void taskOm50();
 static void taskGate();
 static void taskEm();
 static void initBattle();
-extern "C" void func_00000FB0(void);
+static void taskBattle();
 static void startEscape(cEmWrap *em);
 static void taskWheel();
 static void setDoor(int mode, int no);
@@ -129,7 +129,7 @@ void R601Init() {
             initBattle();
             Sce()->setTaskNoStop(Sce()->taskExec(taskWheel, -1));
             Sce()->taskExec(taskEm, -1);
-            g_SceAt.AtDataSet_exec(AT_BATTLE, -1, (void *)func_00000FB0, 0, AREA_TRG_NONE);
+            g_SceAt.AtDataSet_exec(AT_BATTLE, -1, (void *)taskBattle, 0, AREA_TRG_NONE);
             setGate(GATE_CLOSE_FIX);
             g_CollScr.SetCollEnable("EX_WAL01", true);
         } else {
@@ -341,7 +341,124 @@ static void initBattle() {
     bitOff(Sys.m_Flag5ec, BIT_BOSS);
 }
 
-INCLUDE_ASM(func_00000FB0);
+static void taskBattle() {
+    g_SceAt.SetDisable(AT_BATTLE);
+    Sce()->waitEventStartOk();
+    Snd.SeStop(Room()->m_WheelSe);
+    Room()->m_WheelSe = SND_ID_0;
+    if (Room()->m_pWheel) {
+        bitOff(Room()->m_pWheel->m_OmFlag, 6);
+    }
+    Event.playStartWait(0x60);
+    if (Room()->m_pWheel) {
+        bitOn(Room()->m_pWheel->m_OmFlag, 6);
+    }
+    Sce()->sleep(10);
+    bitOn(Sys.m_Flag5ec, BIT_BATTLE);
+    Room()->m_Time = 14400.0f;
+    while (1) {
+        int num = 0;
+        f32 rate = g_EmManage.GetSpeedRate();
+        cEmWrap ems[] = {0, 1};
+        cEmWrap humans[] = {2, 3, 4};
+        for (int i = 0; i < 2; i++) {
+            if (ems[i].isDead()) {
+                num++;
+            }
+            if (!ckEventFlag(4)) {
+                ems[i].setMutekiTimer(5.0f);
+            }
+        }
+        Room()->m_Time -= rate;
+        if (Room()->m_Time < 0.0f) {
+            break;
+        }
+        if (num >= 2) {
+            break;
+        }
+        if (ckEventFlag(1) && ckEventFlag(2) && ckEventFlag(3)) {
+            break;
+        }
+        if (!ckEventFlag(4)) {
+            for (int i = 0; i < cR601::HUMAN_NUM; i++) {
+                int no = i + 1;
+                Room()->m_HumanTime[i] -= rate;
+                if (Room()->m_HumanTime[i] <= 0.0f && !ckEventFlag(no) && !humans[i].isDead()) {
+                    humans[i].StartEscape();
+                    onEventFlag(no);
+                    startEscape(&humans[i]);
+                }
+            }
+        }
+        Sce()->sleep(1);
+    }
+    if (ckEventFlag(1) && ckEventFlag(2) && ckEventFlag(3)) {
+        cEmWrap ems[] = {0, 1};
+        for (u32 i = 0; i < 2; i++) {
+            if (!ems[i].CkActive()) {
+                ems[i].setGoto(ems[i].getPos(), EM00_GOTO_6, 0, 999999.9f);
+            }
+        }
+    }
+    {
+        cEmWrap ems[] = {0, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 19, 21, 20};
+        waitEmDead(ems, 15);
+    }
+    waitDevil();
+    bool alive[cR601::HUMAN_NUM] = {true, true, true};
+    for (int i = 0; i < cR601::HUMAN_NUM; i++) {
+        if (ckEventFlag(i + 1)) {
+            alive[i] = false;
+        }
+    }
+    if (alive[0] || alive[1] || alive[2]) {
+        Sce()->waitEventStartOk();
+        Snd.SeStop(Room()->m_WheelSe);
+        Room()->m_WheelSe = SND_ID_0;
+        if (Room()->m_pWheel) {
+            bitOff(Room()->m_pWheel->m_OmFlag, 6);
+        }
+        SetEv61HumanAlive(alive[0], alive[1], alive[2]);
+        Event.playStartWait(0x61);
+        if (Room()->m_pWheel) {
+            bitOn(Room()->m_pWheel->m_OmFlag, 6);
+        }
+        cEmWrap humans[] = {2, 3, 4};
+        for (int i = 0; i < cR601::HUMAN_NUM; i++) {
+            humans[i].release();
+        }
+        cVec itemPos[] = {
+            cVec(-65.85f, -152.32f, -4.35f),
+            cVec(-69.36f, -152.32f, -2.92f),
+            cVec(-68.27f, -152.32f, -4.51f)
+        };
+        u32 itemId[] = {0xA67, OBJ_ID_ITEM_GOLD_2000, OBJ_ID_ITEM_3D1};
+        for (int i = 0; i < cR601::HUMAN_NUM; i++) {
+            if (alive[i]) {
+                cOmItem *item = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
+                if (item) {
+                    item->Initialize();
+                    item->setPos(itemPos[i]);
+                    item->m_DropItem = itemId[i];
+                }
+            }
+        }
+        cVec pos(-71.91f, -152.68f, -8.72f);
+        setPlayerPos(pos, 0.72f);
+        ((pl00 *)Getplayer())->reset();
+        ((pl00 *)Getplayer())->clearMotionCam(0, 1);
+    }
+    cEmWrap ems[] = {15, 16, 17, 18};
+    for (u32 i = 0; i < 4; i++) {
+        g_EmSet.setEm(ems[i].getNo());
+    }
+    Sce()->sleep(1);
+    g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EVENT;
+    SaveManager()->setCheckPoint(false, 0, 0);
+    g_CollScr.SetCollEnable("EX_WAL01", false);
+    setGate(GATE_OPEN);
+    Sce()->exit();
+}
 
 static void startEscape(cEmWrap *em) {
 }
