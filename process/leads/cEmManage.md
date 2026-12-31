@@ -9,6 +9,6 @@
 - `cEm00::setRno(no)`: the state `no` from its first step. `cEm00::field_0x16d8` = `getNearRank`; `func_00273EE0`, `func_00273EB8`: the times 0x1724 and 0x1720 are over.
 - Names of 0x291d48 to 0x294ad8 in `cEmManage` are guesses from their code (marked in the header); their callers are all in `cEm00` and `cOmWeapon`: correct them there.
 - `SET_EM_DATA` has no members for the space of its alignment: the compiler would copy them.
-- Open in cEmSetParam: `setEmAll`, `createEm` (0x2951b0), `getSetDataPos`: the bare `mtc1; cvt.s.w` (`asm_itof.md`), drafts in `process/parked/cEmSetParam/`. A byte that is stored from a whole load (`lhu`, `lw`): the value goes through an `int` local first (`keepEm`).
+- cEmSetParam: all match, the positions through `EM_SAVE::getPos()` (`itof`). A byte that is stored from a whole load (`lhu`, `lw`): the value goes through an `int` local first (`keepEm`).
 - `cEm00` keeps a copy of its `SET_EM_DATA` at 0x1620 (`keepEm`). `cEmWrap`: all 28 functions are written.
 - `xori v0,1` or `xori v0,2` in front of a branch: the test is an inline function that returns `bool` (`isIdFrom`, `cCoreSave::isHard`). An absolute value with a branch, whose argument stays alive: `absF(const f32 &)`.
