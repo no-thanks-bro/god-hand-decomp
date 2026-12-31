@@ -1,6 +1,7 @@
 #include <new>
 #include "cDataManager.h"
 #include "cHeap.h"
+#include "cRoomSave.h"
 #include "cScenario.h"
 #include "cSnd.h"
 #include "Sys.h"
@@ -96,59 +97,59 @@ void cDataManager::loadSeWait(eObjId id, eObjId seId, u32 flag) {
     if (no < 0) {
         return;
     }
-    if (flag & 1) {
+    if (flag & EM_SAVE::KIND_FLAG_OTHER) {
         switch (seId) {
-        case 0x200:
-            seId = (eObjId)0x227;
+        case OBJ_ID_EM00:
+            seId = OBJ_ID_EM27;
             break;
-        case 0x203:
-            seId = (eObjId)0x22A;
+        case OBJ_ID_EM03:
+            seId = OBJ_ID_EM2A;
             break;
-        case 0x204:
-            seId = (eObjId)0x22B;
+        case OBJ_ID_EM04:
+            seId = OBJ_ID_EM2B;
             break;
-        case 0x21A:
-            seId = (eObjId)0x22C;
+        case OBJ_ID_EM1A:
+            seId = OBJ_ID_EM2C;
             break;
-        case 0x21D:
-            seId = (eObjId)0x22E;
+        case OBJ_ID_EM1D:
+            seId = OBJ_ID_EM2E;
             break;
-        case 0x21E:
-            seId = (eObjId)0x22F;
+        case OBJ_ID_EM1E:
+            seId = OBJ_ID_EM2F;
             break;
-        case 0x21B:
-            seId = (eObjId)0x22D;
+        case OBJ_ID_EM1B:
+            seId = OBJ_ID_EM2D;
             break;
-        case 0x225:
-            seId = (eObjId)0x24D;
+        case OBJ_ID_EM25:
+            seId = OBJ_ID_EM4D;
             break;
-        case 0x240:
-            seId = (eObjId)0x24A;
+        case OBJ_ID_EM40:
+            seId = OBJ_ID_EM4A;
             break;
-        case 0x242:
-            seId = (eObjId)0x243;
+        case OBJ_ID_EM42:
+            seId = OBJ_ID_EM43;
             break;
-        case 0x249:
-            seId = (eObjId)0x24E;
+        case OBJ_ID_EM49:
+            seId = OBJ_ID_EM4E;
             break;
         }
     }
-    if (Sys.m_RoomNo == 0x504 && (seId == 0x250 || seId == 0x251)) {
+    if (Sys.m_RoomNo == 0x504 && (seId == OBJ_ID_EM50 || seId == OBJ_ID_EM51)) {
         return;
     }
     m_pHolder[no].loadSe(seId);
     switch (id) {
-    case 0x264:
-        m_pHolder[no].loadSe((eObjId)0x263);
+    case OBJ_ID_EM64:
+        m_pHolder[no].loadSe(OBJ_ID_EM63);
         break;
-    case 0x278:
-        m_pHolder[no].loadSe((eObjId)0x20F);
+    case OBJ_ID_EM78:
+        m_pHolder[no].loadSe(OBJ_ID_EM0F);
         break;
-    case 0x211:
-        m_pHolder[no].loadSe((eObjId)0x200);
-        m_pHolder[no].loadSe((eObjId)0x203);
-        m_pHolder[no].loadSe((eObjId)0x227);
-        m_pHolder[no].loadSe((eObjId)0x22A);
+    case OBJ_ID_EM11:
+        m_pHolder[no].loadSe(OBJ_ID_EM00);
+        m_pHolder[no].loadSe(OBJ_ID_EM03);
+        m_pHolder[no].loadSe(OBJ_ID_EM27);
+        m_pHolder[no].loadSe(OBJ_ID_EM2A);
         break;
     }
     while (!m_pHolder[no].isLoaded()) {

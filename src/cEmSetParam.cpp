@@ -29,12 +29,12 @@ void cEmSetParam::roomInit() {
 }
 
 void cEmSetParam::rewriteDataSet(void *data) {
-    g_RoomSave.m_pSave->field_0x00 &= ~0x80000000;
+    g_RoomSave.m_pSave->m_State &= ~ROOM_SAVE::STATE_EM_SET;
     setData(data);
 }
 
 int cEmSetParam::setData(void *data) {
-    if (!(g_RoomSave.m_pSave->field_0x00 & 0x80000000)) {
+    if (!(g_RoomSave.m_pSave->m_State & ROOM_SAVE::STATE_EM_SET)) {
         if (data == 0) {
             return 0;
         }
@@ -46,14 +46,14 @@ int cEmSetParam::setData(void *data) {
         }
         if (pFile->num == 0) {
             g_RoomSave.setEmNum(0);
-            g_RoomSave.m_pSave->field_0x00 |= 0x80000000;
+            g_RoomSave.m_pSave->m_State |= ROOM_SAVE::STATE_EM_SET;
             m_pFile = 0;
             return 0;
         }
         m_pSet = pFile->getSet();
         g_RoomSave.initEm(pFile->num, m_pSet);
         initSlot();
-        g_RoomSave.m_pSave->field_0x00 |= 0x80000000;
+        g_RoomSave.m_pSave->m_State |= ROOM_SAVE::STATE_EM_SET;
     }
     return 1;
 }
@@ -156,7 +156,7 @@ cEmBase *cEmSetParam::createEm(EM_SAVE *pSave) {
 }
 
 int cEmSetParam::setEm(u8 no) {
-    if (!(g_RoomSave.m_pSave->field_0x00 & 0x80000000)) {
+    if (!(g_RoomSave.m_pSave->m_State & ROOM_SAVE::STATE_EM_SET)) {
         return 0;
     }
     EM_SAVE *pSave = g_RoomSave.searchEm(no);

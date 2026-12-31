@@ -94,7 +94,7 @@ int cEm6b::Initialize() {
     }
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
-    m_IdFlag &= 0xBFFFFFFF;
+    m_IdFlag &= ~ID_FLAG_EM;
     World_light_work.Init_SatanLight(this);
     m_LockOff = 1;
     field_0x1564 = 0.02f;

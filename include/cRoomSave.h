@@ -66,6 +66,11 @@ struct EM_SAVE {
         return pos;
     }
 
+    /* m_KindFlag, that of SET_EM_DATA */
+    enum {
+        KIND_FLAG_OTHER = 1 /* the second look of its kind: OBJ_ID_EM27 for OBJ_ID_EM00 and so on */
+    };
+
     s16 m_Pos[3];   /* 0x00 in 1/20 */
     s16 m_AngY;     /* 0x06 in degrees */
     u32 m_Flag;     /* 0x08 */
@@ -84,7 +89,12 @@ struct OM_SAVE {
 };
 
 struct ROOM_SAVE {
-    u32 field_0x00;    /* 0x0000 */
+    /* m_State */
+    enum {
+        STATE_EM_SET = 0x80000000 /* the enemies of the file are in m_Em */
+    };
+
+    u32 m_State;       /* 0x0000: STATE_... */
     u32 m_Flag;        /* 0x0004 each room has its own */
     u8 m_EmNum;        /* 0x0008 */
     EM_SAVE m_Em[64];  /* 0x000C */

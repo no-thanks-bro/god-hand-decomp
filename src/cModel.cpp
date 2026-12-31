@@ -1250,7 +1250,7 @@ void cModel::selectLight(cWorldLight *pWork) {
         if (light->m_Type == LIGHT_DATA_TBL::TYPE_NONE) {
             break;
         }
-        if (!light->field_0x4c[1] && light->field_0x4c[0] != m_LightAreaNo) {
+        if (!light->m_Area[LIGHT_DATA_TBL::AREA_ALL] && light->m_Area[LIGHT_DATA_TBL::AREA_NO] != m_LightAreaNo) {
             continue;
         }
         if (!(light->m_Flag & LIGHT_DATA_TBL::FLAG_PARTS)) {
@@ -1278,7 +1278,7 @@ void cModel::selectLight(cWorldLight *pWork) {
         case LIGHT_DATA_TBL::TYPE_DIR:
         case LIGHT_DATA_TBL::TYPE_POINT: {
             f32 sq = (*m_pPos - pos).magnitudeSq();
-            power = 1.0f / (light->field_0x40 * sq + light->field_0x44 * fpuSqrt(sq)) + light->field_0x48;
+            power = 1.0f / (light->m_AttenSq * sq + light->m_Atten * fpuSqrt(sq)) + light->m_PowerAdd;
             break;
         }
         case LIGHT_DATA_TBL::TYPE_SUN:
@@ -1369,8 +1369,8 @@ void cModel::calcLight(const LIGHT_DATA_TBL *pLight, const LIGHT_ANIM *pAnim, co
     cVec dark(*(const cVec *)V0001);
     if (pLight->m_Flag & LIGHT_DATA_TBL::FLAG_ANIM) {
         f32 rate = 0.0f;
-        if (pAnim->field_0x0c != 0.0f) {
-            rate = (capVu0Sin(pAnim->m_Turn * (1.0f / 256.0f) * (2.0f * PI) - PI) * 0.5f + 0.5f) * pAnim->field_0x0c;
+        if (pAnim->m_Dark != 0.0f) {
+            rate = (capVu0Sin(pAnim->m_Turn * (1.0f / 256.0f) * (2.0f * PI) - PI) * 0.5f + 0.5f) * pAnim->m_Dark;
         }
         dark.set(rate, rate, rate);
     }

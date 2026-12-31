@@ -56,7 +56,7 @@ int DISPLAY_FULL_H = 448;
 u32 FILTER_SIZE = 0x400;
 
 /* GUESS: the names. The palettes of the filters of m_Flag */
-u32 FilClutFlag4[256] __attribute__((aligned(128))) = {
+u32 FilClutGray[256] __attribute__((aligned(128))) = {
     CLUT_LEVEL_64(0), CLUT_LEVEL_64(64), CLUT_LEVEL_64(128), CLUT_LEVEL_64(192)
 };
 int FilUnused0 = 0; /* GUESS: the names of this one and of the others that nothing uses: FilUnused1, FilUnused2, FilNetStrip, FilNetPoint */
@@ -65,14 +65,14 @@ u32 FilClutDepth[256] __attribute__((aligned(128))) = {
     CLUT_SKIP_64(0), CLUT_SKIP_64(8), CLUT_SKIP_64(16), CLUT_SKIP_64(24)
 };
 f32 FilUnused1 = 3.0f;
-u32 FilClutFlag1[256] __attribute__((aligned(128))) = {
+u32 FilClutAlphaLevel[256] __attribute__((aligned(128))) = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     CLUT_LEVEL_64(128), CLUT_LEVEL_64(192)
 };
-u32 FilClutFlag2[256] __attribute__((aligned(128))) = {
+u32 FilClutDepthLevel[256] __attribute__((aligned(128))) = {
     CLUT_SKIP_64(0), CLUT_SKIP_64(8), CLUT_SKIP_64(16), CLUT_SKIP_64(24)
 };
 int FilUnused2 = 0x40;
@@ -88,7 +88,7 @@ u32 FilClutMade[256] __attribute__((aligned(128))); /* the palette that makeClut
 void makeClut(CLUT_COLOR_SET_WORK *pSet, u32 *pClut, int mode, u32 color);
 
 void classCFILTER_TAG::clear() {
-    m_Work.field_0x000 = 0;
+    m_Work.m_Flag = 0;
     field_0x140a8 = 0;
     field_0x140ac = 0;
     field_0x140b0 = 0;
@@ -110,142 +110,142 @@ void classCFILTER_TAG::roomInit() {
     if (pFile) {
         m_File = *pFile;
         setRoomFilter(0);
-        m_Work.field_0x208.m_ColorNum = 4;
-        m_Work.field_0x208.m_Color[0].rgba = 0x10101010;
-        m_Work.field_0x208.m_Color[1].rgba = 0x30303030;
-        m_Work.field_0x208.m_Color[2].rgba = 0x40404040;
-        m_Work.field_0x208.m_Color[3].rgba = 0xA0A0A0A0;
-        m_Work.field_0x208.m_ColorPos[0] = 0;
-        m_Work.field_0x208.m_ColorPos[1] = 80;
-        m_Work.field_0x208.m_ColorPos[2] = 110;
-        m_Work.field_0x208.m_ColorPos[3] = 255;
-        m_Work.field_0x208.m_AlphaNum = 4;
-        m_Work.field_0x208.m_Alpha[0].rgba = 0x80808080;
-        m_Work.field_0x208.m_Alpha[1].rgba = 0x80808080;
-        m_Work.field_0x208.m_Alpha[2].rgba = 0x80808080;
-        m_Work.field_0x208.m_Alpha[3].rgba = 0x80808080;
-        m_Work.field_0x208.m_AlphaPos[0] = 0;
-        m_Work.field_0x208.m_AlphaPos[1] = 20;
-        m_Work.field_0x208.m_AlphaPos[2] = 200;
-        m_Work.field_0x208.m_AlphaPos[3] = 255;
+        m_Work.m_MonoClut.m_ColorNum = 4;
+        m_Work.m_MonoClut.m_Color[0].rgba = 0x10101010;
+        m_Work.m_MonoClut.m_Color[1].rgba = 0x30303030;
+        m_Work.m_MonoClut.m_Color[2].rgba = 0x40404040;
+        m_Work.m_MonoClut.m_Color[3].rgba = 0xA0A0A0A0;
+        m_Work.m_MonoClut.m_ColorPos[0] = 0;
+        m_Work.m_MonoClut.m_ColorPos[1] = 80;
+        m_Work.m_MonoClut.m_ColorPos[2] = 110;
+        m_Work.m_MonoClut.m_ColorPos[3] = 255;
+        m_Work.m_MonoClut.m_AlphaNum = 4;
+        m_Work.m_MonoClut.m_Alpha[0].rgba = 0x80808080;
+        m_Work.m_MonoClut.m_Alpha[1].rgba = 0x80808080;
+        m_Work.m_MonoClut.m_Alpha[2].rgba = 0x80808080;
+        m_Work.m_MonoClut.m_Alpha[3].rgba = 0x80808080;
+        m_Work.m_MonoClut.m_AlphaPos[0] = 0;
+        m_Work.m_MonoClut.m_AlphaPos[1] = 20;
+        m_Work.m_MonoClut.m_AlphaPos[2] = 200;
+        m_Work.m_MonoClut.m_AlphaPos[3] = 255;
         return;
     }
-    m_Flag |= 8;
-    m_Work.field_0x010 = 0x10;
+    m_Flag |= FLAG_NO_FILE;
+    m_Work.m_AfterImageAlpha = 0x10;
     m_Work.field_0x011 = 0x20;
     m_Work.field_0x012 = 0x18;
-    m_Work.field_0x008 = -2100.0f;
-    m_Work.field_0x00c = 3000.0f;
-    m_Work.field_0x014.m_ColorNum = 3;
-    m_Work.field_0x014.m_Color[0].rgba = 0;
-    m_Work.field_0x014.m_Color[1].rgba = 0;
-    m_Work.field_0x014.m_Color[2].rgba = 0x90909090;
-    m_Work.field_0x014.m_ColorPos[0] = 0;
-    m_Work.field_0x014.m_ColorPos[1] = 120;
-    m_Work.field_0x014.m_ColorPos[2] = 255;
-    m_Work.field_0x014.m_AlphaNum = 3;
-    m_Work.field_0x014.m_Alpha[0].rgba = 0;
-    m_Work.field_0x014.m_Alpha[1].rgba = 0;
-    m_Work.field_0x014.m_Alpha[2].rgba = 0x90909090;
-    m_Work.field_0x014.m_AlphaPos[0] = 0;
-    m_Work.field_0x014.m_AlphaPos[1] = 120;
-    m_Work.field_0x014.m_AlphaPos[2] = 255;
-    m_Work.field_0x078[0].m_ColorNum = 3;
-    m_Work.field_0x078[0].m_Color[0].rgba = 0x80808080;
-    m_Work.field_0x078[0].m_Color[1].rgba = 0x80808080;
-    m_Work.field_0x078[0].m_Color[2].rgba = 0x80808080;
-    m_Work.field_0x078[0].m_ColorPos[0] = 0;
-    m_Work.field_0x078[0].m_ColorPos[1] = 100;
-    m_Work.field_0x078[0].m_ColorPos[2] = 255;
-    m_Work.field_0x078[0].m_AlphaNum = 3;
-    m_Work.field_0x078[0].m_Alpha[0].rgba = 0;
-    m_Work.field_0x078[0].m_Alpha[1].rgba = 0;
-    m_Work.field_0x078[0].m_Alpha[2].rgba = 0x60606060;
-    m_Work.field_0x078[0].m_AlphaPos[0] = 0;
-    m_Work.field_0x078[0].m_AlphaPos[1] = 100;
-    m_Work.field_0x078[0].m_AlphaPos[2] = 255;
-    m_Work.field_0x078[1].m_ColorNum = 5;
-    m_Work.field_0x078[1].m_Color[0].rgba = 0x80808080;
-    m_Work.field_0x078[1].m_Color[4].rgba = 0x80808080;
-    m_Work.field_0x078[1].m_Color[2].rgba = 0x8080F080;
-    m_Work.field_0x078[1].m_Color[3].rgba = 0x80808080;
-    m_Work.field_0x078[1].m_Color[1].rgba = 0x808080F0;
-    m_Work.field_0x078[1].m_ColorPos[0] = 0;
-    m_Work.field_0x078[1].m_ColorPos[4] = 100;
-    m_Work.field_0x078[1].m_ColorPos[2] = 150;
-    m_Work.field_0x078[1].m_ColorPos[3] = 200;
-    m_Work.field_0x078[1].m_ColorPos[1] = 255;
-    m_Work.field_0x078[1].m_AlphaNum = 4;
-    m_Work.field_0x078[1].m_Alpha[0].rgba = 0;
-    m_Work.field_0x078[1].m_Alpha[1].rgba = 0xFFFFFFFF;
-    m_Work.field_0x078[1].m_Alpha[2].rgba = 0x80808080;
-    m_Work.field_0x078[1].m_Alpha[3].rgba = 0xC0C0C0C0;
-    m_Work.field_0x078[1].m_AlphaPos[0] = 0;
-    m_Work.field_0x078[1].m_AlphaPos[1] = 50;
-    m_Work.field_0x078[1].m_AlphaPos[2] = 150;
-    m_Work.field_0x078[1].m_AlphaPos[3] = 255;
-    m_Work.field_0x078[2].m_ColorNum = 5;
-    m_Work.field_0x078[2].m_Color[0].rgba = 0x80808080;
-    m_Work.field_0x078[2].m_Color[1].rgba = 0x80808080;
-    m_Work.field_0x078[2].m_Color[2].rgba = 0x8080F080;
-    m_Work.field_0x078[2].m_Color[3].rgba = 0x80808080;
-    m_Work.field_0x078[2].m_Color[4].rgba = 0x80F08000;
-    m_Work.field_0x078[2].m_ColorPos[0] = 0;
-    m_Work.field_0x078[2].m_ColorPos[1] = 100;
-    m_Work.field_0x078[2].m_ColorPos[2] = 150;
-    m_Work.field_0x078[2].m_ColorPos[3] = 200;
-    m_Work.field_0x078[2].m_ColorPos[4] = 255;
-    m_Work.field_0x078[2].m_AlphaNum = 4;
-    m_Work.field_0x078[2].m_Alpha[0].rgba = 0;
-    m_Work.field_0x078[2].m_Alpha[1].rgba = 0xFFFFFFFF;
-    m_Work.field_0x078[2].m_Alpha[2].rgba = 0x80808080;
-    m_Work.field_0x078[2].m_Alpha[3].rgba = 0xC0C0C0C0;
-    m_Work.field_0x078[2].m_AlphaPos[0] = 0;
-    m_Work.field_0x078[2].m_AlphaPos[1] = 50;
-    m_Work.field_0x078[2].m_AlphaPos[2] = 150;
-    m_Work.field_0x078[2].m_AlphaPos[3] = 255;
-    m_Work.field_0x000 |= 0xC00;
-    m_Work.field_0x078[3].m_ColorNum = 4;
-    m_Work.field_0x078[3].m_Color[0].rgba = 0xFFFFFFFF;
-    m_Work.field_0x078[3].m_Color[1].rgba = 0xFFFFFFFF;
-    m_Work.field_0x078[3].m_Color[2].rgba = 0;
-    m_Work.field_0x078[3].m_Color[3].rgba = 0;
-    m_Work.field_0x078[3].m_ColorPos[0] = 0;
-    m_Work.field_0x078[3].m_ColorPos[1] = 7;
-    m_Work.field_0x078[3].m_ColorPos[2] = 25;
-    m_Work.field_0x078[3].m_ColorPos[3] = 255;
-    m_Work.field_0x078[3].m_AlphaNum = 4;
-    m_Work.field_0x078[3].m_Alpha[0].rgba = 0xFFFFFFFF;
-    m_Work.field_0x078[3].m_Alpha[1].rgba = 0xFFFFFFFF;
-    m_Work.field_0x078[3].m_Alpha[2].rgba = 0;
-    m_Work.field_0x078[3].m_Alpha[3].rgba = 0;
-    m_Work.field_0x078[3].m_AlphaPos[0] = 0;
-    m_Work.field_0x078[3].m_AlphaPos[1] = 7;
-    m_Work.field_0x078[3].m_AlphaPos[2] = 25;
-    m_Work.field_0x078[3].m_AlphaPos[3] = 255;
-    m_Work.field_0x208.m_ColorNum = 4;
-    m_Work.field_0x208.m_Color[0].rgba = 0x20202B2B;
-    m_Work.field_0x208.m_Color[1].rgba = 0x30203240;
-    m_Work.field_0x208.m_Color[2].rgba = 0x806080A0;
-    m_Work.field_0x208.m_Color[3].rgba = 0xFF608098;
-    m_Work.field_0x208.m_ColorPos[0] = 0;
-    m_Work.field_0x208.m_ColorPos[1] = 20;
-    m_Work.field_0x208.m_ColorPos[2] = 200;
-    m_Work.field_0x208.m_ColorPos[3] = 255;
-    m_Work.field_0x208.m_AlphaNum = 4;
-    m_Work.field_0x208.m_Alpha[0].rgba = 0x80808080;
-    m_Work.field_0x208.m_Alpha[1].rgba = 0x80808080;
-    m_Work.field_0x208.m_Alpha[2].rgba = 0x80808080;
-    m_Work.field_0x208.m_Alpha[3].rgba = 0x80808080;
-    m_Work.field_0x208.m_AlphaPos[0] = 0;
-    m_Work.field_0x208.m_AlphaPos[1] = 20;
-    m_Work.field_0x208.m_AlphaPos[2] = 200;
-    m_Work.field_0x208.m_AlphaPos[3] = 255;
+    m_Work.m_DepthBlurNear = -2100.0f;
+    m_Work.m_DepthBlurFar = 3000.0f;
+    m_Work.m_BlurClut.m_ColorNum = 3;
+    m_Work.m_BlurClut.m_Color[0].rgba = 0;
+    m_Work.m_BlurClut.m_Color[1].rgba = 0;
+    m_Work.m_BlurClut.m_Color[2].rgba = 0x90909090;
+    m_Work.m_BlurClut.m_ColorPos[0] = 0;
+    m_Work.m_BlurClut.m_ColorPos[1] = 120;
+    m_Work.m_BlurClut.m_ColorPos[2] = 255;
+    m_Work.m_BlurClut.m_AlphaNum = 3;
+    m_Work.m_BlurClut.m_Alpha[0].rgba = 0;
+    m_Work.m_BlurClut.m_Alpha[1].rgba = 0;
+    m_Work.m_BlurClut.m_Alpha[2].rgba = 0x90909090;
+    m_Work.m_BlurClut.m_AlphaPos[0] = 0;
+    m_Work.m_BlurClut.m_AlphaPos[1] = 120;
+    m_Work.m_BlurClut.m_AlphaPos[2] = 255;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_ColorNum = 3;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_Color[0].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_Color[1].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_Color[2].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_ColorPos[0] = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_ColorPos[1] = 100;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_ColorPos[2] = 255;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_AlphaNum = 3;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_Alpha[0].rgba = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_Alpha[1].rgba = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_Alpha[2].rgba = 0x60606060;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_AlphaPos[0] = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_AlphaPos[1] = 100;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG].m_AlphaPos[2] = 255;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_ColorNum = 5;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Color[0].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Color[4].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Color[2].rgba = 0x8080F080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Color[3].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Color[1].rgba = 0x808080F0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_ColorPos[0] = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_ColorPos[4] = 100;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_ColorPos[2] = 150;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_ColorPos[3] = 200;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_ColorPos[1] = 255;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_AlphaNum = 4;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Alpha[0].rgba = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Alpha[1].rgba = 0xFFFFFFFF;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Alpha[2].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_Alpha[3].rgba = 0xC0C0C0C0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_AlphaPos[0] = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_AlphaPos[1] = 50;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_AlphaPos[2] = 150;
+    m_Work.m_Clut[FILTER_WORK::CLUT_COLOR].m_AlphaPos[3] = 255;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_ColorNum = 5;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Color[0].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Color[1].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Color[2].rgba = 0x8080F080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Color[3].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Color[4].rgba = 0x80F08000;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_ColorPos[0] = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_ColorPos[1] = 100;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_ColorPos[2] = 150;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_ColorPos[3] = 200;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_ColorPos[4] = 255;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_AlphaNum = 4;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Alpha[0].rgba = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Alpha[1].rgba = 0xFFFFFFFF;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Alpha[2].rgba = 0x80808080;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_Alpha[3].rgba = 0xC0C0C0C0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_AlphaPos[0] = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_AlphaPos[1] = 50;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_AlphaPos[2] = 150;
+    m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR].m_AlphaPos[3] = 255;
+    m_Work.m_Flag |= FILTER_WORK::FLAG_SEPIA | FILTER_WORK::FLAG_0x800;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_ColorNum = 4;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_Color[0].rgba = 0xFFFFFFFF;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_Color[1].rgba = 0xFFFFFFFF;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_Color[2].rgba = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_Color[3].rgba = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_ColorPos[0] = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_ColorPos[1] = 7;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_ColorPos[2] = 25;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_ColorPos[3] = 255;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_AlphaNum = 4;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_Alpha[0].rgba = 0xFFFFFFFF;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_Alpha[1].rgba = 0xFFFFFFFF;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_Alpha[2].rgba = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_Alpha[3].rgba = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_AlphaPos[0] = 0;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_AlphaPos[1] = 7;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_AlphaPos[2] = 25;
+    m_Work.m_Clut[FILTER_WORK::CLUT_3].m_AlphaPos[3] = 255;
+    m_Work.m_MonoClut.m_ColorNum = 4;
+    m_Work.m_MonoClut.m_Color[0].rgba = 0x20202B2B;
+    m_Work.m_MonoClut.m_Color[1].rgba = 0x30203240;
+    m_Work.m_MonoClut.m_Color[2].rgba = 0x806080A0;
+    m_Work.m_MonoClut.m_Color[3].rgba = 0xFF608098;
+    m_Work.m_MonoClut.m_ColorPos[0] = 0;
+    m_Work.m_MonoClut.m_ColorPos[1] = 20;
+    m_Work.m_MonoClut.m_ColorPos[2] = 200;
+    m_Work.m_MonoClut.m_ColorPos[3] = 255;
+    m_Work.m_MonoClut.m_AlphaNum = 4;
+    m_Work.m_MonoClut.m_Alpha[0].rgba = 0x80808080;
+    m_Work.m_MonoClut.m_Alpha[1].rgba = 0x80808080;
+    m_Work.m_MonoClut.m_Alpha[2].rgba = 0x80808080;
+    m_Work.m_MonoClut.m_Alpha[3].rgba = 0x80808080;
+    m_Work.m_MonoClut.m_AlphaPos[0] = 0;
+    m_Work.m_MonoClut.m_AlphaPos[1] = 20;
+    m_Work.m_MonoClut.m_AlphaPos[2] = 200;
+    m_Work.m_MonoClut.m_AlphaPos[3] = 255;
     m_Work.field_0x26c = 0x40;
-    m_Work.field_0x26e = 0;
-    m_Work.field_0x270 = 0;
-    m_Work.field_0x26d = 0;
-    m_Work.field_0x272 = 8;
+    m_Work.m_DepthBlur2Near = 0;
+    m_Work.m_DepthBlur2Far = 0;
+    m_Work.m_BlurNum = 0;
+    m_Work.m_BlurDist = 8;
     m_Work.field_0x274.m_ColorNum = 0;
     m_Work.field_0x274.m_AlphaNum = 3;
     m_Work.field_0x274.m_Alpha[0].rgba = 0x00FFFFFF;
@@ -532,7 +532,7 @@ void classCFILTER_TAG::drawBlur() {
         addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W / 2 * 16 + 9, FILTER_H * 2 * 16 + 9));
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 + 8) * 16, (DISPLAY_TOP + FILTER_H + FILTER_H) * 16, 0xFFFF));
     }
-    makeClut(&m_Work.field_0x014, FilClutMade, 0, 0x80808080);
+    makeClut(&m_Work.m_BlurClut, FilClutMade, 0, 0x80808080);
     endGif();
     loadClut(0x1C04, FilClutMade);
     beginGif(0, SCE_GIF_PACKED_AD);
@@ -552,7 +552,7 @@ void classCFILTER_TAG::drawBlur() {
     }
     m_IsLarge ^= 1;
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 1, DisplayW() / 2 - 1, 1, DisplayH() / 2 - 1));
-    u16 dist = m_Work.field_0x272;
+    u16 dist = m_Work.m_BlurDist;
     copySmall(0, 2);
     clearSmall(1);
     copySmall(2, 1, dist, dist);
@@ -562,7 +562,7 @@ void classCFILTER_TAG::drawBlur() {
     blendSmall(2, 1, -dist, -dist, 0x30);
     m_IsLarge ^= 1;
     blendSmall(2, 1, dist, -dist, 0x20);
-    u32 num = m_Work.field_0x26d;
+    u32 num = m_Work.m_BlurNum;
     while (num--) {
         dist *= 2;
         copySmall(1, 2);
@@ -747,7 +747,7 @@ void classCFILTER_TAG::drawColorClut() {
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W + 8) * 16, (DISPLAY_TOP + DISPLAY_H + DISPLAY_H) * 16, 0xFFFF));
     }
     m_IsLarge ^= 1;
-    makeClut(&m_Work.field_0x078[1], FilClutMade, 0, 0x80808080);
+    makeClut(&m_Work.m_Clut[FILTER_WORK::CLUT_COLOR], FilClutMade, 0, 0x80808080);
     endGif();
     loadClutAlpha(0x1C04, FilClutMade, 0);
     beginGif(0, SCE_GIF_PACKED_AD);
@@ -816,7 +816,7 @@ void classCFILTER_TAG::drawColorClut2() {
     }
     m_IsLarge = 0;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    makeClut(&m_Work.field_0x078[2], FilClutMade, 1, 0x80808080);
+    makeClut(&m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR], FilClutMade, 1, 0x80808080);
     endGif();
     loadClutAlpha(0x1C04, FilClutMade, 0);
     beginGif(0, SCE_GIF_PACKED_AD);
@@ -896,7 +896,7 @@ void classCFILTER_TAG::drawAlphaClut() {
         addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_TEX_W * 16 + 9, DISPLAY_PIC_H * 16 + 9));
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     }
-    makeClut(&m_Work.field_0x078[0], FilClutMade, 1, 0);
+    makeClut(&m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG], FilClutMade, 1, 0);
     endGif();
     loadClut(0x1C04, FilClutMade);
     beginGif(0, SCE_GIF_PACKED_AD);
@@ -958,8 +958,8 @@ void classCFILTER_TAG::drawDepthBlur() {
         alpha = (u32)((1.0f - rate * rate * rate) * 255.0f);
         alpha = 0;
         f32 dist = calcDepthDist(CamWork(), (0xE0 - (FilClutDepth[i - 1] >> 24)) << 5);
-        f32 nearDist = m_Work.field_0x008;
-        f32 farDist = m_Work.field_0x00c;
+        f32 nearDist = m_Work.m_DepthBlurNear;
+        f32 farDist = m_Work.m_DepthBlurFar;
         if (nearDist < dist) {
             alpha = ftou((dist - nearDist) * (128.0f / (farDist - nearDist))) + 1;
             if (alpha > 0x80) {
@@ -1058,7 +1058,7 @@ void classCFILTER_TAG::drawAfterImage() {
 
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
-    addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 2, 1, m_Work.field_0x010));
+    addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 2, 1, m_Work.m_AfterImageAlpha));
     addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(DISPLAY_PAGE, DISPLAY_TEX_W / 64, DISPLAY_PSM, 9, DISPLAY_TEX_TH, 0, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_TEX_W - 1, 0, DISPLAY_PIC_H - 1));
@@ -1169,47 +1169,48 @@ void classCFILTER_TAG::Filter_main() {
     }
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
-    if (!(m_Work.field_0x000 & 0x1000) && ((m_Work.field_0x000 & 0x80) || (m_Flag & 2) || (m_Work.field_0x000 & 0x4018))) {
+    if (!(m_Work.m_Flag & FILTER_WORK::FLAG_MONO) && ((m_Work.m_Flag & FILTER_WORK::FLAG_DEPTH_COLOR) || (m_Flag & FLAG_DEPTH_LEVEL) ||
+        (m_Work.m_Flag & (FILTER_WORK::FLAG_DEPTH_BLUR2 | FILTER_WORK::FLAG_DEPTH_FOG | FILTER_WORK::FLAG_DEPTH_BLUR)))) {
         drawDepthAlpha();
     }
-    if (m_Work.field_0x000 & 0x100) {
+    if (m_Work.m_Flag & FILTER_WORK::FLAG_AFTER_IMAGE) {
         drawAfterImage();
     }
-    if (m_Work.field_0x000 & 2) {
+    if (m_Work.m_Flag & FILTER_WORK::FLAG_BLUR) {
         drawBlur();
     }
-    if (m_Work.field_0x000 & 0x20) {
+    if (m_Work.m_Flag & FILTER_WORK::FLAG_CROSS_BLUR) {
         drawCrossBlur();
     }
-    if ((m_Work.field_0x000 & 0x40) && !(m_Work.field_0x000 & 0x1000)) {
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_COLOR) && !(m_Work.m_Flag & FILTER_WORK::FLAG_MONO)) {
         drawColorClut();
     }
-    if ((m_Work.field_0x000 & 0x80) && !(m_Work.field_0x000 & 0x1000)) {
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_DEPTH_COLOR) && !(m_Work.m_Flag & FILTER_WORK::FLAG_MONO)) {
         drawColorClut2();
     }
-    if ((m_Work.field_0x000 & 8) && !(m_Work.field_0x000 & 0x1000)) {
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_DEPTH_BLUR) && !(m_Work.m_Flag & FILTER_WORK::FLAG_MONO)) {
         drawDepthBlur();
     }
-    if ((m_Work.field_0x000 & 0x4000) && !(m_Work.field_0x000 & 0x1000)) {
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_DEPTH_BLUR2) && !(m_Work.m_Flag & FILTER_WORK::FLAG_MONO)) {
         drawDepthBlur2();
     }
-    if ((m_Work.field_0x000 & 0x10) && !(m_Work.field_0x000 & 0x1000)) {
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_DEPTH_FOG) && !(m_Work.m_Flag & FILTER_WORK::FLAG_MONO)) {
         drawAlphaClut();
     }
-    if (m_Flag & 1) {
-        func_002A0C60();
+    if (m_Flag & FLAG_ALPHA_LEVEL) {
+        drawAlphaLevel();
     }
-    if (m_Flag & 2) {
-        func_002A10E8();
+    if (m_Flag & FLAG_DEPTH_LEVEL) {
+        drawDepthLevel();
     }
-    if ((m_Flag & 4) || flagTest(Sys.m_Flag584, 5)) {
-        func_002A1640();
+    if ((m_Flag & FLAG_GRAY) || flagTest(Sys.m_Flag584, 5)) {
+        drawGray();
     }
-    if ((m_Work.field_0x000 & 0x400) || (Sys.m_Flag584 & 0x20000) || (m_Work.field_0x000 & 0x1000)) {
-        func_002A1BF8();
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_SEPIA) || (Sys.m_Flag584 & 0x20000) || (m_Work.m_Flag & FILTER_WORK::FLAG_MONO)) {
+        drawMonoClut();
     } else {
-        field_0x19ad8 = 0;
-        field_0x19ada = 0;
+        m_MonoAlpha = 0;
+        m_MonoW = 0;
     }
     endGif();
     beginGif(1, SCE_GIF_PACKED_AD);
@@ -1223,7 +1224,7 @@ void classCFILTER_TAG::Filter_main() {
     flush();
 }
 
-void classCFILTER_TAG::func_002A0C60() {
+void classCFILTER_TAG::drawAlphaLevel() {
     cSys *pSys = &Sys;
     u32 frame;
 
@@ -1248,7 +1249,7 @@ void classCFILTER_TAG::func_002A0C60() {
     addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 9, DISPLAY_H * 16 + 9));
     addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     endGif();
-    loadClut(0x1C04, FilClutFlag1);
+    loadClut(0x1C04, FilClutAlphaLevel);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
@@ -1262,7 +1263,7 @@ void classCFILTER_TAG::func_002A0C60() {
     addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
 }
 
-void classCFILTER_TAG::func_002A10E8() {
+void classCFILTER_TAG::drawDepthLevel() {
     u32 clut[256]; /* made, but not used */
     cSys *pSys = &Sys;
     u32 frame;
@@ -1291,12 +1292,12 @@ void classCFILTER_TAG::func_002A10E8() {
     addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_TEX_W * 16 + 9, DISPLAY_PIC_H * 16 + 9));
     addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     for (int i = 256; i; i--) {
-        u32 color = FilClutFlag2[i - 1];
+        u32 color = FilClutDepthLevel[i - 1];
         u32 alpha = (color >> 24) / 2;
         clut[i - 1] = (color & 0xFFFFFF) | alpha << 24;
     }
     endGif();
-    loadClut(0x1C04, FilClutFlag2);
+    loadClut(0x1C04, FilClutDepthLevel);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
@@ -1311,7 +1312,7 @@ void classCFILTER_TAG::func_002A10E8() {
     addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
 }
 
-void classCFILTER_TAG::func_002A1640() {
+void classCFILTER_TAG::drawGray() {
     cSys *pSys = &Sys;
     u32 frame;
 
@@ -1337,7 +1338,7 @@ void classCFILTER_TAG::func_002A1640() {
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W + 8) * 16, (DISPLAY_TOP + DISPLAY_H + DISPLAY_H) * 16, 0xFFFF));
     }
     endGif();
-    loadClut(0x1C04, FilClutFlag4);
+    loadClut(0x1C04, FilClutGray);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
@@ -1354,49 +1355,49 @@ void classCFILTER_TAG::func_002A1640() {
     }
 }
 
-void classCFILTER_TAG::func_002A1BF8() {
+void classCFILTER_TAG::drawMonoClut() {
     cSys *pSys = &Sys;
     u32 frame;
 
-    if ((m_Work.field_0x000 & 0x400) || (Sys.m_Flag584 & 0x20000)) {
-        m_Work.field_0x208.m_ColorNum = 4;
-        m_Work.field_0x208.m_ColorPos[0] = 0;
-        m_Work.field_0x208.m_ColorPos[1] = 20;
-        m_Work.field_0x208.m_ColorPos[2] = 200;
-        m_Work.field_0x208.m_ColorPos[3] = 255;
-        m_Work.field_0x208.m_Color[0].rgba = 0x20202B2B;
-        m_Work.field_0x208.m_Color[1].rgba = 0x30203240;
-        m_Work.field_0x208.m_Color[2].rgba = 0x806080A0;
-        m_Work.field_0x208.m_Color[3].rgba = 0xFF608098;
-        m_Work.field_0x208.m_AlphaNum = 4;
-        m_Work.field_0x208.m_Alpha[0].rgba = 0x60606060;
-        m_Work.field_0x208.m_Alpha[1].rgba = 0x60606060;
-        m_Work.field_0x208.m_Alpha[2].rgba = 0x60606060;
-        m_Work.field_0x208.m_Alpha[3].rgba = 0x60606060;
-        m_Work.field_0x208.m_AlphaPos[0] = 0;
-        m_Work.field_0x208.m_AlphaPos[1] = 20;
-        m_Work.field_0x208.m_AlphaPos[2] = 200;
-        m_Work.field_0x208.m_AlphaPos[3] = 255;
+    if ((m_Work.m_Flag & FILTER_WORK::FLAG_SEPIA) || (Sys.m_Flag584 & 0x20000)) {
+        m_Work.m_MonoClut.m_ColorNum = 4;
+        m_Work.m_MonoClut.m_ColorPos[0] = 0;
+        m_Work.m_MonoClut.m_ColorPos[1] = 20;
+        m_Work.m_MonoClut.m_ColorPos[2] = 200;
+        m_Work.m_MonoClut.m_ColorPos[3] = 255;
+        m_Work.m_MonoClut.m_Color[0].rgba = 0x20202B2B;
+        m_Work.m_MonoClut.m_Color[1].rgba = 0x30203240;
+        m_Work.m_MonoClut.m_Color[2].rgba = 0x806080A0;
+        m_Work.m_MonoClut.m_Color[3].rgba = 0xFF608098;
+        m_Work.m_MonoClut.m_AlphaNum = 4;
+        m_Work.m_MonoClut.m_Alpha[0].rgba = 0x60606060;
+        m_Work.m_MonoClut.m_Alpha[1].rgba = 0x60606060;
+        m_Work.m_MonoClut.m_Alpha[2].rgba = 0x60606060;
+        m_Work.m_MonoClut.m_Alpha[3].rgba = 0x60606060;
+        m_Work.m_MonoClut.m_AlphaPos[0] = 0;
+        m_Work.m_MonoClut.m_AlphaPos[1] = 20;
+        m_Work.m_MonoClut.m_AlphaPos[2] = 200;
+        m_Work.m_MonoClut.m_AlphaPos[3] = 255;
     }
-    if (m_Work.field_0x000 & 0x1000) {
-        m_Work.field_0x208.m_ColorNum = 4;
-        m_Work.field_0x208.m_ColorPos[0] = 0;
-        m_Work.field_0x208.m_ColorPos[1] = 80;
-        m_Work.field_0x208.m_ColorPos[2] = 110;
-        m_Work.field_0x208.m_ColorPos[3] = 255;
-        m_Work.field_0x208.m_Color[0].rgba = 0x10101010;
-        m_Work.field_0x208.m_Color[1].rgba = 0x30303030;
-        m_Work.field_0x208.m_Color[2].rgba = 0x40404040;
-        m_Work.field_0x208.m_Color[3].rgba = 0xA0A0A0A0;
-        m_Work.field_0x208.m_AlphaNum = 4;
-        m_Work.field_0x208.m_Alpha[0].rgba = 0x80808080;
-        m_Work.field_0x208.m_Alpha[1].rgba = 0x80808080;
-        m_Work.field_0x208.m_Alpha[2].rgba = 0x80808080;
-        m_Work.field_0x208.m_Alpha[3].rgba = 0x80808080;
-        m_Work.field_0x208.m_AlphaPos[0] = 0;
-        m_Work.field_0x208.m_AlphaPos[1] = 80;
-        m_Work.field_0x208.m_AlphaPos[2] = 110;
-        m_Work.field_0x208.m_AlphaPos[3] = 255;
+    if (m_Work.m_Flag & FILTER_WORK::FLAG_MONO) {
+        m_Work.m_MonoClut.m_ColorNum = 4;
+        m_Work.m_MonoClut.m_ColorPos[0] = 0;
+        m_Work.m_MonoClut.m_ColorPos[1] = 80;
+        m_Work.m_MonoClut.m_ColorPos[2] = 110;
+        m_Work.m_MonoClut.m_ColorPos[3] = 255;
+        m_Work.m_MonoClut.m_Color[0].rgba = 0x10101010;
+        m_Work.m_MonoClut.m_Color[1].rgba = 0x30303030;
+        m_Work.m_MonoClut.m_Color[2].rgba = 0x40404040;
+        m_Work.m_MonoClut.m_Color[3].rgba = 0xA0A0A0A0;
+        m_Work.m_MonoClut.m_AlphaNum = 4;
+        m_Work.m_MonoClut.m_Alpha[0].rgba = 0x80808080;
+        m_Work.m_MonoClut.m_Alpha[1].rgba = 0x80808080;
+        m_Work.m_MonoClut.m_Alpha[2].rgba = 0x80808080;
+        m_Work.m_MonoClut.m_Alpha[3].rgba = 0x80808080;
+        m_Work.m_MonoClut.m_AlphaPos[0] = 0;
+        m_Work.m_MonoClut.m_AlphaPos[1] = 80;
+        m_Work.m_MonoClut.m_AlphaPos[2] = 110;
+        m_Work.m_MonoClut.m_AlphaPos[3] = 255;
     }
     if (pSys->m_FrameNo & 1) {
         frame = 0xE00;
@@ -1419,7 +1420,7 @@ void classCFILTER_TAG::func_002A1BF8() {
         addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 9, DISPLAY_H * 2 * 16 + 9));
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W + 8) * 16, (DISPLAY_TOP + DISPLAY_H + DISPLAY_H) * 16, 0xFFFF));
     }
-    makeClut(&m_Work.field_0x208, FilClutMade, 0, 0x80808080);
+    makeClut(&m_Work.m_MonoClut, FilClutMade, 0, 0x80808080);
     endGif();
     loadClut(0x1C04, FilClutMade);
     beginGif(0, SCE_GIF_PACKED_AD);
@@ -1428,36 +1429,36 @@ void classCFILTER_TAG::func_002A1BF8() {
     addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
-    addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, field_0x19ad8));
-    field_0x19ad8 = 0x80;
-    field_0x19ada = DISPLAY_W;
+    addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, m_MonoAlpha));
+    m_MonoAlpha = 0x80;
+    m_MonoW = DISPLAY_W;
     addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FilterAddr(), DisplayW() / 64, 0x1B, 9, DisplayTexTw(), 1, 1, 0x1C04, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
         addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
-        addReg(SCE_GS_UV, SCE_GS_SET_UV(field_0x19ada * 16 + 9, DISPLAY_H * 16 + 9));
-        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + field_0x19ada) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
+        addReg(SCE_GS_UV, SCE_GS_SET_UV(m_MonoW * 16 + 9, DISPLAY_H * 16 + 9));
+        addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + m_MonoW) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     }
 }
 
 void classCFILTER_TAG::saveFilter(ROOM_FILTER_DATA *pData, const FILTER_WORK *pWork) {
-    pData->field_0x000 = pWork->field_0x000;
-    pData->field_0x078[0] = pWork->field_0x078[0];
-    pData->field_0x078[1] = pWork->field_0x078[1];
-    pData->field_0x078[2] = pWork->field_0x078[2];
-    pData->field_0x078[3] = pWork->field_0x078[3];
-    pData->field_0x014 = pWork->field_0x014;
+    pData->m_Flag = pWork->m_Flag;
+    pData->m_Clut[FILTER_WORK::CLUT_DEPTH_FOG] = pWork->m_Clut[FILTER_WORK::CLUT_DEPTH_FOG];
+    pData->m_Clut[FILTER_WORK::CLUT_COLOR] = pWork->m_Clut[FILTER_WORK::CLUT_COLOR];
+    pData->m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR] = pWork->m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR];
+    pData->m_Clut[FILTER_WORK::CLUT_3] = pWork->m_Clut[FILTER_WORK::CLUT_3];
+    pData->m_BlurClut = pWork->m_BlurClut;
     pData->field_0x274 = pWork->field_0x274;
-    pData->field_0x008 = 0.0f;
-    pData->field_0x00c = 255.0f;
+    pData->m_DepthBlurNear = 0.0f;
+    pData->m_DepthBlurFar = 255.0f;
     pData->field_0x26c = pWork->field_0x26c;
-    pData->field_0x26d = pWork->field_0x26d;
-    pData->field_0x010 = pWork->field_0x010;
+    pData->m_BlurNum = pWork->m_BlurNum;
+    pData->m_AfterImageAlpha = pWork->m_AfterImageAlpha;
     pData->field_0x26b = 0;
-    pData->field_0x26e = pWork->field_0x26e;
-    pData->field_0x270 = pWork->field_0x270;
-    pData->field_0x272 = pWork->field_0x272;
+    pData->m_DepthBlur2Near = pWork->m_DepthBlur2Near;
+    pData->m_DepthBlur2Far = pWork->m_DepthBlur2Far;
+    pData->m_BlurDist = pWork->m_BlurDist;
     pData->field_0x272b = 0;
 }
 
@@ -1485,21 +1486,21 @@ ROOM_FILTER_DATA *classCFILTER_TAG::setRoomFilter(int no) {
         pData = &cFilter_tag.m_File.m_DefaultFilter;
         break;
     }
-    pWork->field_0x000 = pData->field_0x000;
-    pWork->field_0x078[0] = pData->field_0x078[0];
-    pWork->field_0x078[1] = pData->field_0x078[1];
-    pWork->field_0x078[2] = pData->field_0x078[2];
-    pWork->field_0x078[3] = pData->field_0x078[3];
+    pWork->m_Flag = pData->m_Flag;
+    pWork->m_Clut[FILTER_WORK::CLUT_DEPTH_FOG] = pData->m_Clut[FILTER_WORK::CLUT_DEPTH_FOG];
+    pWork->m_Clut[FILTER_WORK::CLUT_COLOR] = pData->m_Clut[FILTER_WORK::CLUT_COLOR];
+    pWork->m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR] = pData->m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR];
+    pWork->m_Clut[FILTER_WORK::CLUT_3] = pData->m_Clut[FILTER_WORK::CLUT_3];
     pWork->field_0x274 = pData->field_0x274;
-    pWork->field_0x014 = pData->field_0x014;
+    pWork->m_BlurClut = pData->m_BlurClut;
     pWork->field_0x26c = pData->field_0x26c;
-    pWork->field_0x010 = pData->field_0x010;
-    pWork->field_0x26d = pData->field_0x26d;
-    pWork->field_0x008 = pData->field_0x008;
-    pWork->field_0x00c = pData->field_0x00c;
-    pWork->field_0x26e = pData->field_0x26e;
-    pWork->field_0x270 = pData->field_0x270;
-    pWork->field_0x272 = pData->field_0x272;
+    pWork->m_AfterImageAlpha = pData->m_AfterImageAlpha;
+    pWork->m_BlurNum = pData->m_BlurNum;
+    pWork->m_DepthBlurNear = pData->m_DepthBlurNear;
+    pWork->m_DepthBlurFar = pData->m_DepthBlurFar;
+    pWork->m_DepthBlur2Near = pData->m_DepthBlur2Near;
+    pWork->m_DepthBlur2Far = pData->m_DepthBlur2Far;
+    pWork->m_BlurDist = pData->m_BlurDist;
     return pData;
 }
 
@@ -1634,25 +1635,25 @@ void makeClut(CLUT_COLOR_SET_WORK *pSet, u32 *pClut, int mode, u32 color) {
 
 void Fil_clut_set(u32 type) {
     switch (type) {
-    case FIL_CLUT_0:
-        makeClut(&cFilter_tag.m_Work.field_0x014, FilClut, 0, 0x80808080);
+    case FIL_CLUT_BLUR:
+        makeClut(&cFilter_tag.m_Work.m_BlurClut, FilClut, 0, 0x80808080);
         break;
-    case FIL_CLUT_1:
-        makeClut(&cFilter_tag.m_Work.field_0x078[1], FilClut, 0, 0x80808080);
+    case FIL_CLUT_COLOR:
+        makeClut(&cFilter_tag.m_Work.m_Clut[FILTER_WORK::CLUT_COLOR], FilClut, 0, 0x80808080);
         break;
-    case FIL_CLUT_2:
-        makeClut(&cFilter_tag.m_Work.field_0x078[2], FilClut, 1, 0x80808080);
+    case FIL_CLUT_DEPTH_COLOR:
+        makeClut(&cFilter_tag.m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR], FilClut, 1, 0x80808080);
         break;
-    case FIL_CLUT_4:
-        makeClut(&cFilter_tag.m_Work.field_0x078[0], FilClut, 1, 0);
+    case FIL_CLUT_DEPTH_FOG:
+        makeClut(&cFilter_tag.m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG], FilClut, 1, 0);
         break;
     case FIL_CLUT_5:
-        makeClut(&cFilter_tag.m_Work.field_0x078[3], FilClut, 0, 0x80808080);
+        makeClut(&cFilter_tag.m_Work.m_Clut[FILTER_WORK::CLUT_3], FilClut, 0, 0x80808080);
         break;
-    case FIL_CLUT_6:
-        makeClut(&cFilter_tag.m_Work.field_0x208, FilClut, 0, 0x80808080);
+    case FIL_CLUT_MONO:
+        makeClut(&cFilter_tag.m_Work.m_MonoClut, FilClut, 0, 0x80808080);
         break;
-    case FIL_CLUT_DEPTH: {
+    case FIL_CLUT_DEPTH_BLUR: {
         cCamera *pCam = CamWork();
         for (int i = 256; i; i--) {
             u32 alpha = (FilClutDepth[i - 1] >> 24) / 2;
@@ -1662,8 +1663,8 @@ void Fil_clut_set(u32 type) {
             alpha = (u32)((1.0f - rate * rate * rate) * 255.0f);
             alpha = 0;
             f32 dist = calcDepthDist(pCam, (0xE0 - (FilClutDepth[i - 1] >> 24)) << 5);
-            f32 nearDist = cFilter_tag.m_Work.field_0x008;
-            f32 farDist = cFilter_tag.m_Work.field_0x00c;
+            f32 nearDist = cFilter_tag.m_Work.m_DepthBlurNear;
+            f32 farDist = cFilter_tag.m_Work.m_DepthBlurFar;
             if (nearDist < dist) {
                 rate = (dist - nearDist) * (128.0f / (farDist - nearDist));
                 alpha = (u32)rate;
@@ -1759,8 +1760,8 @@ void classCFILTER_TAG::drawDepthBlur2() {
         alpha = (u32)((1.0f - rate * rate * rate) * 255.0f);
         alpha = 0;
         f32 dist = calcDepthDist(CamWork(), (0xE0 - (FilClutDepth[i - 1] >> 24)) << 5);
-        f32 nearDist = m_Work.field_0x26e / 100.0f;
-        f32 farDist = m_Work.field_0x270 / 100.0f;
+        f32 nearDist = m_Work.m_DepthBlur2Near / 100.0f;
+        f32 farDist = m_Work.m_DepthBlur2Far / 100.0f;
         if (nearDist < dist) {
             alpha = ftou((dist - nearDist) * (128.0f / (farDist - nearDist))) + 1;
             if (alpha > 0x80) {

@@ -14,12 +14,12 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     m_LightType = m_pEst->m_ParamI[0];
     m_DelCode = m_pEst->m_ParamI[1];
     m_LightAreaNo = m_pEst->m_ParamI[2];
-    field_0x2e4 = m_pEst->m_ParamI[3];
-    field_0x2b8 = m_pEst->m_ParamF[0];
-    field_0x2d0 = m_pEst->m_ParamF[1];
-    field_0x2d4 = m_pEst->m_ParamF[2];
-    field_0x2d8 = m_pEst->m_ParamF[6];
-    field_0x2dc = m_pEst->m_ParamF[7];
+    m_IsAllAreas = m_pEst->m_ParamI[3];
+    m_AttenSq = m_pEst->m_ParamF[0];
+    m_AnimDark = m_pEst->m_ParamF[1];
+    m_AnimAng = m_pEst->m_ParamF[2];
+    m_AnimDarkRand = m_pEst->m_ParamF[6];
+    m_AnimAngRand = m_pEst->m_ParamF[7];
     m_IsFlag80000000 = m_pEst->m_ParamB[0];
     m_IsFlag40000000 = m_pEst->m_ParamB[1];
     m_IsFlag20000000 = m_pEst->m_ParamB[2];
@@ -55,14 +55,14 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     m_pLightObj = pObj;
     light.m_Type = m_LightType;
     light.m_DelCode = m_DelCode;
-    light.field_0x40 = field_0x2b8;
+    light.m_AttenSq = m_AttenSq;
     light.m_Color.x = m_Color.r;
     light.m_Color.y = m_Color.g;
     light.m_Color.z = m_Color.b;
     light.m_Time = 0;
     light.m_pObj = pObj;
-    light.field_0x44 = 0.0f;
-    light.field_0x48 = 0.0f;
+    light.m_Atten = 0.0f;
+    light.m_PowerAdd = 0.0f;
     light.m_Pos = getLocalTranslation();
     light.m_Dir.x = m_pEst->m_ParamF[3];
     light.m_Dir.y = m_pEst->m_ParamF[4];
@@ -88,30 +88,30 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     if (m_IsOffset) {
         light.m_Pos = cVec(m_pEst->m_Trans[0], m_pEst->m_Trans[1], m_pEst->m_Trans[2]);
     }
-    light.field_0x4c[0] = m_LightAreaNo;
-    light.field_0x4c[1] = field_0x2e4;
-    light.field_0x5e = (s16)(field_0x2d0 * 100.0f);
-    light.field_0x5c = F32toF16(field_0x2d4);
-    light.field_0x61 = (s8)(field_0x2d8 * 100.0f);
-    light.field_0x62 = F32toF16(field_0x2dc);
+    light.m_Area[LIGHT_DATA_TBL::AREA_NO] = m_LightAreaNo;
+    light.m_Area[LIGHT_DATA_TBL::AREA_ALL] = m_IsAllAreas;
+    light.m_AnimDark = (s16)(m_AnimDark * 100.0f);
+    light.m_AnimAng = F32toF16(m_AnimAng);
+    light.m_AnimDarkRand = (s8)(m_AnimDarkRand * 100.0f);
+    light.m_AnimAngRand = F32toF16(m_AnimAngRand);
     light.m_Flag = 0;
     if (m_IsFlag80000000) {
-        light.m_Flag |= LIGHT_DATA_TBL::FLAG_0x80000000;
+        light.m_Flag |= LIGHT_DATA_TBL::FLAG_PL;
     }
     if (m_IsFlag40000000) {
-        light.m_Flag |= LIGHT_DATA_TBL::FLAG_0x40000000;
+        light.m_Flag |= LIGHT_DATA_TBL::FLAG_EM;
     } else {
-        light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_0x40000000;
+        light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_EM;
     }
     if (m_IsFlag20000000) {
-        light.m_Flag |= LIGHT_DATA_TBL::FLAG_0x20000000;
+        light.m_Flag |= LIGHT_DATA_TBL::FLAG_OM;
     } else {
-        light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_0x20000000;
+        light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_OM;
     }
     if (m_IsFlag10000000) {
-        light.m_Flag |= LIGHT_DATA_TBL::FLAG_0x10000000;
+        light.m_Flag |= LIGHT_DATA_TBL::FLAG_EF;
     } else {
-        light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_0x10000000;
+        light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_EF;
     }
     if (m_IsFlag08000000) {
         light.m_Flag |= LIGHT_DATA_TBL::FLAG_ALWAYS;

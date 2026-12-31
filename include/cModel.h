@@ -87,6 +87,14 @@ public:
         MODEL_800000 = 0x800000, /* a mesh with weights: only the colour of the light, one without: also its three directions */
         MODEL_1000000 = 0x1000000 /* the same camera further away, with m_LocalMtx in front of it */
     };
+    /* m_IdFlag; the lights have the same bits in LIGHT_DATA_TBL::m_Flag */
+    enum {
+        ID_FLAG_EL = 0x800000,
+        ID_FLAG_EF = 0x10000000,
+        ID_FLAG_OM = 0x20000000,
+        ID_FLAG_EM = 0x40000000,
+        ID_FLAG_PL = 0x80000000
+    };
     enum { /* in m_TransFlag */
         TRANS_LIGHT = 0x8000000,         /* GUESS: the lights of the room count */
         TRANS_TEX_EXCHANGE = 0x10000000, /* setTextureExchange was called */

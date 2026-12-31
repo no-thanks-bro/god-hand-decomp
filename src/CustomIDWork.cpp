@@ -502,8 +502,8 @@ void cWorldLight::roomInit() {
         for (int i = 0; i < ANIM_NUM; i++) {
             m_Anim[i].m_AngTo = 0.0f;
             m_Anim[i].m_Ang = 0.0f;
-            m_Anim[i].field_0x08 = 0.0f;
-            m_Anim[i].field_0x0c = 0.0f;
+            m_Anim[i].m_DarkTo = 0.0f;
+            m_Anim[i].m_Dark = 0.0f;
             m_Anim[i].m_Turn = 0;
             m_Anim[i].field_0x11 = 0;
             m_Anim[i].m_Time = 0;
@@ -679,18 +679,18 @@ void cWorldLight::Move() {
             switch (pLight->m_AnimType) {
             case LIGHT_DATA_TBL::ANIM_FLICKER:
                 pAnim->m_Ang += (pAnim->m_AngTo - pAnim->m_Ang) * 0.05f;
-                pAnim->field_0x0c += (pAnim->field_0x08 - pAnim->field_0x0c) * 0.05f;
+                pAnim->m_Dark += (pAnim->m_DarkTo - pAnim->m_Dark) * 0.05f;
                 pAnim->m_Time--;
                 if (pAnim->m_Time == 0) {
-                    pAnim->m_AngTo = F16toF32(pLight->field_0x5c) + fRand1_1() * F16toF32(pLight->field_0x62);
-                    pAnim->field_0x08 = (pLight->field_0x5e + fRand1_1() * pLight->field_0x61) / 100.0f;
+                    pAnim->m_AngTo = F16toF32(pLight->m_AnimAng) + fRand1_1() * F16toF32(pLight->m_AnimAngRand);
+                    pAnim->m_DarkTo = (pLight->m_AnimDark + fRand1_1() * pLight->m_AnimDarkRand) / 100.0f;
                     pAnim->m_Time = 20;
                 }
                 break;
             case LIGHT_DATA_TBL::ANIM_STEADY:
             default:
-                pAnim->m_Ang = F16toF32(pLight->field_0x5c);
-                pAnim->field_0x0c = pLight->field_0x5e / 100.0f;
+                pAnim->m_Ang = F16toF32(pLight->m_AnimAng);
+                pAnim->m_Dark = pLight->m_AnimDark / 100.0f;
                 break;
             }
             pAnim->m_Turn += (int)((DEG_TO_RAD(pAnim->m_Ang) - PI + PI) / (2.0f * PI) * 256.0f);
@@ -813,14 +813,14 @@ ROOM_LIGHT_DATA *cWorldLight::Light_curent_set(u32 no) {
         if (pRoom->m_pLight[i].m_Type == LIGHT_DATA_TBL::TYPE_NONE) {
             continue;
         }
-        if (pRoom->m_pLight[i].field_0x4c[1]) {
+        if (pRoom->m_pLight[i].m_Area[LIGHT_DATA_TBL::AREA_ALL]) {
             memcpy(&pWork->m_LightTbl[pWork->m_LightNum], &pRoom->m_pLight[i], sizeof(LIGHT_DATA_TBL));
             if (bitGet(&pWork->m_LightTbl[pWork->m_LightNum].m_Flag, LIGHT_DATA_TBL::BIT_OFFSET)) {
                 pWork->m_LightTbl[pWork->m_LightNum].m_Pos.w = 1.0f;
-                if ((u32)pWork->m_LightTbl[pWork->m_LightNum].field_0x4c[0] > Getplayer()->getPartsNum()) {
+                if ((u32)pWork->m_LightTbl[pWork->m_LightNum].m_Area[LIGHT_DATA_TBL::AREA_NO] > Getplayer()->getPartsNum()) {
                     pWork->m_LightTbl[pWork->m_LightNum].m_pObj = Getplayer()->getParts(0);
                 } else {
-                    pWork->m_LightTbl[pWork->m_LightNum].m_pObj = Getplayer()->getParts(pWork->m_LightTbl[pWork->m_LightNum].field_0x4c[0]);
+                    pWork->m_LightTbl[pWork->m_LightNum].m_pObj = Getplayer()->getParts(pWork->m_LightTbl[pWork->m_LightNum].m_Area[LIGHT_DATA_TBL::AREA_NO]);
                 }
             }
         } else {
@@ -855,7 +855,7 @@ ROOM_LIGHT_DATA *cWorldLight::Light_curent_set2(u32 no) {
         if (pRoom->m_pLight[i].m_Type == LIGHT_DATA_TBL::TYPE_NONE) {
             continue;
         }
-        if (pRoom->m_pLight[i].field_0x4c[1]) {
+        if (pRoom->m_pLight[i].m_Area[LIGHT_DATA_TBL::AREA_ALL]) {
             memcpy(&pWork->m_LightTbl[pWork->m_LightNum], &pRoom->m_pLight[i], sizeof(LIGHT_DATA_TBL));
         } else {
             memcpy(&pWork->m_LightTbl[pWork->m_LightNum], &pRoom->m_pLight[i], sizeof(LIGHT_DATA_TBL));
@@ -1127,12 +1127,12 @@ void cWorldLight::setSubScrLight() {
     light.m_DelCode = 1;
     light.m_Pos.set(0.0f, 0.4f, 3.5f, 1.0f);
     light.m_Color.set(0.5f, 0.5f, 0.5f, 1.0f);
-    light.field_0x40 = 0.01f;
-    light.field_0x44 = 0.0f;
-    light.field_0x48 = 0.0f;
-    light.field_0x4c[0] = 0;
-    light.field_0x4c[1] = 1;
-    light.m_Flag = LIGHT_DATA_TBL::FLAG_0x80000000 | 0x7000000;
+    light.m_AttenSq = 0.01f;
+    light.m_Atten = 0.0f;
+    light.m_PowerAdd = 0.0f;
+    light.m_Area[LIGHT_DATA_TBL::AREA_NO] = 0;
+    light.m_Area[LIGHT_DATA_TBL::AREA_ALL] = 1;
+    light.m_Flag = LIGHT_DATA_TBL::FLAG_PL | LIGHT_DATA_TBL::FLAG_OFFSET | LIGHT_DATA_TBL::FLAG_AREA | LIGHT_DATA_TBL::FLAG_CAMERA;
     Set_LightData(&light);
 }
 
@@ -1149,11 +1149,11 @@ void cWorldLight::Init_SatanLight(cObj *pObj) {
     light.m_DelCode = 1;
     light.m_Pos.set(-2.389968f, 1.700025f, 0.09998f, 1.0f);
     light.m_Color.set(0.08f, 0.07f, 0.08f, 1.0f);
-    light.field_0x40 = 0.0f;
-    light.field_0x44 = 0.8f;
-    light.field_0x48 = 0.0f;
-    light.field_0x4c[0] = 0;
-    light.field_0x4c[1] = 1;
+    light.m_AttenSq = 0.0f;
+    light.m_Atten = 0.8f;
+    light.m_PowerAdd = 0.0f;
+    light.m_Area[LIGHT_DATA_TBL::AREA_NO] = 0;
+    light.m_Area[LIGHT_DATA_TBL::AREA_ALL] = 1;
     light.m_Flag = LIGHT_DATA_TBL::FLAG_OFFSET | LIGHT_DATA_TBL::FLAG_CAMERA | LIGHT_DATA_TBL::FLAG_PARTS;
     Set_LightData(&light);
 
@@ -1163,17 +1163,17 @@ void cWorldLight::Init_SatanLight(cObj *pObj) {
     light.m_DelCode = 2;
     light.m_Pos.set(-1.000152f, -12.299838f, -12.899819f, 1.0f);
     light.m_Color.set(0.6f, 0.02f, 0.02f, 1.0f);
-    light.field_0x40 = 0.0f;
-    light.field_0x44 = 0.1f;
-    light.field_0x48 = 0.0f;
-    light.field_0x4c[0] = 0;
-    light.field_0x4c[1] = 1;
+    light.m_AttenSq = 0.0f;
+    light.m_Atten = 0.1f;
+    light.m_PowerAdd = 0.0f;
+    light.m_Area[LIGHT_DATA_TBL::AREA_NO] = 0;
+    light.m_Area[LIGHT_DATA_TBL::AREA_ALL] = 1;
     light.m_Flag = LIGHT_DATA_TBL::FLAG_OFFSET | LIGHT_DATA_TBL::FLAG_PARTS;
     light.m_AnimType = LIGHT_DATA_TBL::ANIM_FLICKER;
-    light.field_0x5e = 30;
-    light.field_0x5c = 0x5100; /* 40.0f */
-    light.field_0x61 = 50;
-    light.field_0x62 = 0x3667; /* 0.4f */
+    light.m_AnimDark = 30;
+    light.m_AnimAng = 0x5100; /* 40.0f */
+    light.m_AnimDarkRand = 50;
+    light.m_AnimAngRand = 0x3667; /* 0.4f */
     light.m_Flag |= LIGHT_DATA_TBL::FLAG_ANIM;
     Set_LightData(&light);
 
@@ -1183,11 +1183,11 @@ void cWorldLight::Init_SatanLight(cObj *pObj) {
     light.m_DelCode = 2;
     light.m_Pos.set(-21.199732f, -5.809957f, -6.899814f, 1.0f);
     light.m_Color.set(0.0f, 0.53f, 0.0f, 1.0f);
-    light.field_0x40 = 0.0f;
-    light.field_0x44 = 0.1f;
-    light.field_0x48 = 0.0f;
-    light.field_0x4c[0] = 0;
-    light.field_0x4c[1] = 1;
+    light.m_AttenSq = 0.0f;
+    light.m_Atten = 0.1f;
+    light.m_PowerAdd = 0.0f;
+    light.m_Area[LIGHT_DATA_TBL::AREA_NO] = 0;
+    light.m_Area[LIGHT_DATA_TBL::AREA_ALL] = 1;
     light.m_Flag = LIGHT_DATA_TBL::FLAG_OFFSET | LIGHT_DATA_TBL::FLAG_PARTS;
     Set_LightData(&light);
 }

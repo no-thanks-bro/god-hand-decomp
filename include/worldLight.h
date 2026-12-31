@@ -16,15 +16,15 @@ struct LIGHT_DATA_TBL {
         FLAG_ANIM = 0x100000,        /* m_AnimType counts */
         FLAG_SHADOW = 0x200000,      /* GUESS: only for m_ShadowDir */
         FLAG_HIGHLIGHT = 0x400000,   /* GUESS: only for m_HighlightDir */
-        FLAG_0x00800000 = 0x800000,
+        FLAG_EL = 0x800000,          /* it shines on the objects with this cModel::m_IdFlag, so do the last four */
         FLAG_CAMERA = 0x1000000,     /* with the next one: m_Pos turns with the camera */
         FLAG_AREA = 0x2000000,       /* weaker by cWorldLight::getAreaRate */
         FLAG_OFFSET = 0x4000000,     /* GUESS: m_Pos counts from m_pObj */
         FLAG_ALWAYS = 0x8000000,     /* comes before all others */
-        FLAG_0x10000000 = 0x10000000,
-        FLAG_0x20000000 = 0x20000000,
-        FLAG_0x40000000 = 0x40000000,
-        FLAG_0x80000000 = 0x80000000
+        FLAG_EF = 0x10000000,
+        FLAG_OM = 0x20000000,
+        FLAG_EM = 0x40000000,
+        FLAG_PL = 0x80000000
     };
 
     /* GUESS: the names */
@@ -33,14 +33,33 @@ struct LIGHT_DATA_TBL {
         ANIM_FLICKER = 1
     };
 
-    enum { BIT_EVENT = 19, BIT_OFFSET = 26 }; /* the numbers of FLAG_EVENT and FLAG_OFFSET */
+    /* the numbers of these bits */
+    enum {
+        BIT_EVENT = 19,
+        BIT_ANIM = 20,
+        BIT_SHADOW = 21,
+        BIT_HIGHLIGHT = 22,
+        BIT_EL = 23,
+        BIT_OFFSET = 26,
+        BIT_EF = 28,
+        BIT_OM = 29,
+        BIT_EM = 30,
+        BIT_PL = 31
+    };
 
     enum {
-        TYPE_DIR = 0,    /* field_0x20 is the direction, but the distance counts */
+        TYPE_DIR = 0,    /* m_Dir is the direction, but the distance counts */
         TYPE_POINT = 1,
         TYPE_SUN = 2,    /* the same everywhere */
         TYPE_OFF = 3,    /* GUESS: it is there and does not shine */
         TYPE_NONE = 0xFF
+    };
+
+    /* m_Area */
+    enum {
+        AREA_NO,  /* only for objects with this cModel::m_LightAreaNo; with FLAG_OFFSET the part of the player that it hangs on */
+        AREA_ALL, /* not 0: AREA_NO does not count */
+        AREA_NUM
     };
 
     void setType(const int &type) { m_Type = type; } /* GUESS: the name, and where it is used */
@@ -51,17 +70,17 @@ struct LIGHT_DATA_TBL {
     cVec m_Pos;         /* 0x10 */
     cVec m_Dir;         /* 0x20 TYPE_DIR, TYPE_SUN */
     cVec m_Color;       /* 0x30 1.0f is the full colour */
-    f32 field_0x40;     /* 0x40 power: 1 / (square of the distance * field_0x40 + distance * field_0x44) + field_0x48 */
-    f32 field_0x44;     /* 0x44 */
-    f32 field_0x48;     /* 0x48 */
-    int field_0x4c[2];  /* 0x4C [1] is 0: only for objects with this [0] in cModel::m_LightAreaNo */
+    f32 m_AttenSq;      /* 0x40 power: 1 / (square of the distance * m_AttenSq + distance * m_Atten) + m_PowerAdd */
+    f32 m_Atten;        /* 0x44 */
+    f32 m_PowerAdd;     /* 0x48 */
+    int m_Area[AREA_NUM]; /* 0x4C AREA_... */
     cParts *m_pObj;     /* 0x54 the object it belongs to, or one of its parts, may be 0 */
     u32 m_Flag;         /* 0x58 eFlag */
-    u16 field_0x5c;     /* 0x5C from F32toF16 */
-    u16 field_0x5e;     /* 0x5E in hundredths */
+    u16 m_AnimAng;      /* 0x5C LIGHT_ANIM::m_Ang, from F32toF16 */
+    u16 m_AnimDark;     /* 0x5E LIGHT_ANIM::m_Dark in hundredths */
     u8 m_AnimType;      /* 0x60 eAnimType */
-    u8 field_0x61;      /* 0x61 in hundredths, with FLICKER added at random to field_0x5e */
-    u16 field_0x62;     /* 0x62 from F32toF16, the same for field_0x5c */
+    u8 m_AnimDarkRand;  /* 0x61 ANIM_FLICKER: in hundredths, so much is added to m_AnimDark at random */
+    u16 m_AnimAngRand;  /* 0x62 ANIM_FLICKER: from F32toF16, the same for m_AnimAng */
     /* size 0x70 */
 };
 
@@ -69,8 +88,8 @@ struct LIGHT_DATA_TBL {
 struct LIGHT_ANIM {
     f32 m_AngTo;    /* 0x00 GUESS: an angle in degrees */
     f32 m_Ang;      /* 0x04 */
-    f32 field_0x08; /* 0x08 ? the same for the next one */
-    f32 field_0x0c; /* 0x0C how much darker the light gets with each turn */
+    f32 m_DarkTo;   /* 0x08 ANIM_FLICKER: m_Dark goes towards it */
+    f32 m_Dark;     /* 0x0C how much darker the light gets with each turn */
     u8 m_Turn;      /* 0x10 it goes on by m_Ang in each frame, 256 is a full turn */
     u8 field_0x11;  /* 0x11 */
     u8 m_Time;      /* 0x12 frames until the next change at random */

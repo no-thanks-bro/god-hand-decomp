@@ -3996,7 +3996,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     }
     if (field_0x564 == OBJ_ID_EM6A) {
-        m_IdFlag &= ~0x40000000;
+        m_IdFlag &= ~ID_FLAG_EM;
         World_light_work.Init_SatanLight(this);
     }
     m_KeepPos = *m_pPos;

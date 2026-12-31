@@ -31,7 +31,7 @@ void cEventFilter::movePlay() {
 
 void cEventFilter::movePlayDirect(const cEventSeqFilter *pSeq) const {
     cFilter_tag.m_Work = pSeq->m_Filter;
-    cFilter_tag.m_Work.field_0x208 = m_Origin.m_Filter.field_0x208;
+    cFilter_tag.m_Work.m_MonoClut = m_Origin.m_Filter.m_MonoClut;
 }
 
 void cEventFilter::movePlayInter(const cEventSeqFilter *pSeq, const cEventSeqFilter *pNext) const {
@@ -43,19 +43,19 @@ void cEventFilter::movePlayInter(const cEventSeqFilter *pSeq, const cEventSeqFil
     const FILTER_WORK *pTo = &pNext->m_Filter;
     FILTER_WORK *pWork = &m_Inter.m_Filter;
 
-    pWork->field_0x008 = EventInterpolateFloat(pFrom->field_0x008, pTo->field_0x008, rate);
-    pWork->field_0x00c = EventInterpolateFloat(pFrom->field_0x00c, pTo->field_0x00c, rate);
-    pWork->field_0x010 = (int)EventInterpolateFloat(pFrom->field_0x010, pTo->field_0x010, rate);
+    pWork->m_DepthBlurNear = EventInterpolateFloat(pFrom->m_DepthBlurNear, pTo->m_DepthBlurNear, rate);
+    pWork->m_DepthBlurFar = EventInterpolateFloat(pFrom->m_DepthBlurFar, pTo->m_DepthBlurFar, rate);
+    pWork->m_AfterImageAlpha = (int)EventInterpolateFloat(pFrom->m_AfterImageAlpha, pTo->m_AfterImageAlpha, rate);
     pWork->field_0x26c = (int)EventInterpolateFloat(pFrom->field_0x26c, pTo->field_0x26c, rate);
-    pWork->field_0x26d = (int)EventInterpolateFloat(pFrom->field_0x26d, pTo->field_0x26d, rate);
-    pWork->field_0x26e = (int)EventInterpolateFloat(pFrom->field_0x26e, pTo->field_0x26e, rate);
-    pWork->field_0x270 = (int)EventInterpolateFloat(pFrom->field_0x270, pTo->field_0x270, rate);
-    pWork->field_0x272 = (int)EventInterpolateFloat(pFrom->field_0x272, pTo->field_0x272, rate);
-    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.field_0x014, &pSeq->m_Filter.field_0x014, &pNext->m_Filter.field_0x014, rate);
-    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.field_0x078[0], &pSeq->m_Filter.field_0x078[0], &pNext->m_Filter.field_0x078[0], rate);
-    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.field_0x078[1], &pSeq->m_Filter.field_0x078[1], &pNext->m_Filter.field_0x078[1], rate);
-    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.field_0x078[2], &pSeq->m_Filter.field_0x078[2], &pNext->m_Filter.field_0x078[2], rate);
-    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.field_0x078[3], &pSeq->m_Filter.field_0x078[3], &pNext->m_Filter.field_0x078[3], rate);
+    pWork->m_BlurNum = (int)EventInterpolateFloat(pFrom->m_BlurNum, pTo->m_BlurNum, rate);
+    pWork->m_DepthBlur2Near = (int)EventInterpolateFloat(pFrom->m_DepthBlur2Near, pTo->m_DepthBlur2Near, rate);
+    pWork->m_DepthBlur2Far = (int)EventInterpolateFloat(pFrom->m_DepthBlur2Far, pTo->m_DepthBlur2Far, rate);
+    pWork->m_BlurDist = (int)EventInterpolateFloat(pFrom->m_BlurDist, pTo->m_BlurDist, rate);
+    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.m_BlurClut, &pSeq->m_Filter.m_BlurClut, &pNext->m_Filter.m_BlurClut, rate);
+    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG], &pSeq->m_Filter.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG], &pNext->m_Filter.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG], rate);
+    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.m_Clut[FILTER_WORK::CLUT_COLOR], &pSeq->m_Filter.m_Clut[FILTER_WORK::CLUT_COLOR], &pNext->m_Filter.m_Clut[FILTER_WORK::CLUT_COLOR], rate);
+    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR], &pSeq->m_Filter.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR], &pNext->m_Filter.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR], rate);
+    ClutColorSetWorkInterpolate(&m_Inter.m_Filter.m_Clut[FILTER_WORK::CLUT_3], &pSeq->m_Filter.m_Clut[FILTER_WORK::CLUT_3], &pNext->m_Filter.m_Clut[FILTER_WORK::CLUT_3], rate);
     ClutColorSetWorkInterpolate(&m_Inter.m_Filter.field_0x274, &pSeq->m_Filter.field_0x274, &pNext->m_Filter.field_0x274, rate);
     movePlayDirect(&m_Inter);
 }
@@ -83,20 +83,20 @@ void cEventFilter::copyFromRoomData(cEventSeqFilter *pSeq, int no) {
         pRoom = &cFilter_tag.m_File.m_RoomFilter[no];
     }
 
-    pSeq->m_Filter.field_0x000 = pRoom->field_0x000;
-    pSeq->m_Filter.field_0x008 = pRoom->field_0x008;
-    pSeq->m_Filter.field_0x00c = pRoom->field_0x00c;
-    pSeq->m_Filter.field_0x010 = pRoom->field_0x010;
-    pSeq->m_Filter.field_0x014 = pRoom->field_0x014;
-    pSeq->m_Filter.field_0x078[0] = pRoom->field_0x078[0];
-    pSeq->m_Filter.field_0x078[1] = pRoom->field_0x078[1];
-    pSeq->m_Filter.field_0x078[2] = pRoom->field_0x078[2];
-    pSeq->m_Filter.field_0x078[3] = pRoom->field_0x078[3];
+    pSeq->m_Filter.m_Flag = pRoom->m_Flag;
+    pSeq->m_Filter.m_DepthBlurNear = pRoom->m_DepthBlurNear;
+    pSeq->m_Filter.m_DepthBlurFar = pRoom->m_DepthBlurFar;
+    pSeq->m_Filter.m_AfterImageAlpha = pRoom->m_AfterImageAlpha;
+    pSeq->m_Filter.m_BlurClut = pRoom->m_BlurClut;
+    pSeq->m_Filter.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG] = pRoom->m_Clut[FILTER_WORK::CLUT_DEPTH_FOG];
+    pSeq->m_Filter.m_Clut[FILTER_WORK::CLUT_COLOR] = pRoom->m_Clut[FILTER_WORK::CLUT_COLOR];
+    pSeq->m_Filter.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR] = pRoom->m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR];
+    pSeq->m_Filter.m_Clut[FILTER_WORK::CLUT_3] = pRoom->m_Clut[FILTER_WORK::CLUT_3];
     pSeq->m_Filter.field_0x26c = pRoom->field_0x26c;
-    pSeq->m_Filter.field_0x26d = pRoom->field_0x26d;
-    pSeq->m_Filter.field_0x26e = pRoom->field_0x26e;
-    pSeq->m_Filter.field_0x270 = pRoom->field_0x270;
-    pSeq->m_Filter.field_0x272 = pRoom->field_0x272;
+    pSeq->m_Filter.m_BlurNum = pRoom->m_BlurNum;
+    pSeq->m_Filter.m_DepthBlur2Near = pRoom->m_DepthBlur2Near;
+    pSeq->m_Filter.m_DepthBlur2Far = pRoom->m_DepthBlur2Far;
+    pSeq->m_Filter.m_BlurDist = pRoom->m_BlurDist;
     pSeq->m_Filter.field_0x274 = pRoom->field_0x274;
 }
 

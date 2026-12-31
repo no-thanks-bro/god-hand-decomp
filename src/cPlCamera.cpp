@@ -67,7 +67,7 @@ void cPlCamera::SetNormalZoomOutMode(SET_PL_CAM_ZOOM_OUT_PARAM *param, bool keep
         m_Normal.m_Dist = 4.0f;
     }
     m_Now = m_Normal;
-    field_0x51c = 0;
+    m_KindTime = 0;
     m_ModeOld = m_Mode;
     m_Mode = MODE_NORMAL;
     m_PlFlag = 0;
@@ -263,18 +263,18 @@ void cPlCamera::calcNormal() {
     }
     m_AddHeight = add;
     if (((pl00 *)Getplayer())->isDodge() || ((pl00 *)Getplayer())->isDamage()) {
-        field_0x51c = 0;
+        m_KindTime = 0;
         keep = 0.0f;
     }
     if (field_0x518) {
-        field_0x51c = 0;
+        m_KindTime = 0;
         keep = 0.0f;
     }
     if (pl->m_pTarget != NULL && isInScene(pl->m_pTarget) == true) {
-        if (field_0x51c == 0) {
+        if (m_KindTime == 0) {
             CamKind() = Rnd() & 1;
         }
-        field_0x51c = 15;
+        m_KindTime = 15;
         if (pl->m_pNearEm != NULL) {
             if (g_EmManage.func_00291010(*pl->m_pPos, pl->m_Rot.y, 8.0f, PI, pl->m_pNearEm, 0, 0)) {
                 if (CamKind() == 0) {
@@ -358,26 +358,26 @@ void cPlCamera::calcNormal() {
         }
         if (pl->isLow()) {
             CamKind() = 9;
-            field_0x51c = 0;
+            m_KindTime = 0;
         }
     }
     if (pl->isThrow()) {
         CamKind() = 8;
-        field_0x51c = 15;
+        m_KindTime = 15;
     }
     if (pl->func_0012CED8()) {
         CamKind() = 13;
-        field_0x51c = 15;
+        m_KindTime = 15;
     }
     if (pl->isPl03()) {
-        field_0x51c = 1;
+        m_KindTime = 1;
         CamKind() = 4;
     }
     if (CamKind() >= 14) {
         CamKind() = 0;
     }
-    if (field_0x51c) {
-        field_0x51c--;
+    if (m_KindTime) {
+        m_KindTime--;
         blend(m_Now.m_Offset.x, s_CamOffset[CamKind()][0], keep);
         blend(m_Now.m_Offset.y, s_CamOffset[CamKind()][1], keep);
         blend(m_Now.m_Offset.z, s_CamOffset[CamKind()][2], keep);
@@ -616,7 +616,7 @@ void cPlCamera::setCamUpdate(u32 keep) {
     if (!CamWork()) {
         return;
     }
-    field_0x51c = 0;
+    m_KindTime = 0;
     if (keep) {
         m_Pos = CamWork()->m_Pos;
         m_Target = CamWork()->m_Target;

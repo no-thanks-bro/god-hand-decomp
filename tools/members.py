@@ -770,6 +770,8 @@ def rename(texts, types, uses, lost, jobs, say, done, dry):
         t, out, at, shift = texts[p], [], 0, []
         for a, (old, new) in sorted(es.items()):
             assert t.startswith(old, a), (p, a, old)
+            if a < at:                  # stands in a comment that has just been written anew
+                continue
             out += [t[at:a], new]
             at, end = a + len(old), t.find("\n", a)
             shift.append((a, len(new) - len(old)))

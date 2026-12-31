@@ -962,7 +962,7 @@ void MessScript::draw() {
     case KIND_NORMAL:
         drawNormal();
         break;
-    case 1:
+    case KIND_NONE:
         break;
     case KIND_FREE:
         drawFree();
@@ -1169,7 +1169,7 @@ void MessScript::setMessage(u16 no) {
     m_Select = 0;
     field_0x88 = 0xFFFF;
     m_Flag |= FLAG_SPEAK;
-    field_0x70 = 0;
+    m_VoiceKind = VOICE_OBJ;
     m_Kind = KIND_NORMAL;
     m_KeyMode = 0;
     for (u32 i = 0; i < VOICE_NUM; i++) {

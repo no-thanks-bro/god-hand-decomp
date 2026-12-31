@@ -48,6 +48,7 @@ struct MessScript {
     /* how it is drawn. GUESS: the names */
     enum {
         KIND_NORMAL = 0,  /* at the lower edge of the screen */
+        KIND_NONE = 1,    /* GUESS: not at all; when the speaker is the object 0x102 */
         KIND_FREE = 2,    /* at m_PosX, m_PosY */
         KIND_BALLOON = 3, /* the same with a window */
         KIND_HIGH = 4,
@@ -60,6 +61,13 @@ struct MessScript {
         ARROW_RIGHT_TOP = 2,
         ARROW_LEFT_BOTTOM = 3,
         ARROW_RIGHT_BOTTOM = 4
+    };
+
+    /* m_VoiceKind. GUESS: the names */
+    enum {
+        VOICE_OBJ,    /* the speaker makes the sound */
+        VOICE_NO_OBJ, /* there is a speaker, but the sound comes from nowhere */
+        VOICE_FREE    /* no speaker */
     };
 
     enum {
@@ -232,7 +240,7 @@ struct MessScript {
     u8 field_0x66[0x2];     /* 0x66 */
     int m_Time;             /* 0x68 */
     f32 m_Speed;            /* 0x6C factor for cMessage::m_Speed */
-    u8 field_0x70;          /* 0x70 0: the speaker makes the sound of the voice */
+    u8 m_VoiceKind;         /* 0x70: VOICE_... */
     u8 field_0x71[0x3];     /* 0x71 */
     const u16 *m_pText;     /* 0x74 */
     const u16 *m_pRuby;     /* 0x78 */

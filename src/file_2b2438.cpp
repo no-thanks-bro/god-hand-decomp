@@ -158,15 +158,15 @@ int MessScript::runStartCode() {
 }
 
 int MessScript::startSpeaker() {
-    field_0x70 = 0;
-    m_Kind = 0;
+    m_VoiceKind = VOICE_OBJ;
+    m_Kind = KIND_NORMAL;
     setSpeaker();
     return CODE_NEXT;
 }
 
 int MessScript::startSpeakerNoSe() {
-    field_0x70 = 1;
-    m_Kind = 0;
+    m_VoiceKind = VOICE_NO_OBJ;
+    m_Kind = KIND_NORMAL;
     setSpeaker();
     return CODE_NEXT;
 }
@@ -175,21 +175,21 @@ void MessScript::setSpeaker() {
     setObj(getSpeaker((const char *)&m_pScript[1]));
     field_0x3c = 0;
     if (m_pObj != NULL && m_pObj->m_Id == 0x102) {
-        m_Kind = 1;
+        m_Kind = KIND_NONE;
     }
 }
 
 int MessScript::startKind2() {
-    field_0x70 = 2;
+    m_VoiceKind = VOICE_FREE;
     m_pObj = NULL;
-    m_Kind = 2;
+    m_Kind = KIND_FREE;
     field_0x3c = 0;
     return CODE_NEXT;
 }
 
 int MessScript::startPos() {
-    field_0x70 = 2;
-    m_Kind = 3;
+    m_VoiceKind = VOICE_FREE;
+    m_Kind = KIND_BALLOON;
     m_pObj = NULL;
     field_0x3c = 0;
     if (m_pScript[1] != 0xFFFF) {
@@ -211,9 +211,9 @@ int MessScript::startPos() {
 }
 
 int MessScript::startSelect() {
-    field_0x70 = 2;
+    m_VoiceKind = VOICE_FREE;
     m_pObj = NULL;
-    m_Kind = 4;
+    m_Kind = KIND_HIGH;
     m_Select = m_pScript[1];
     m_SelectNum = 0;
     field_0x3c = 0;
@@ -221,9 +221,9 @@ int MessScript::startSelect() {
 }
 
 int MessScript::startSelect2() {
-    field_0x70 = 2;
+    m_VoiceKind = VOICE_FREE;
     m_pObj = NULL;
-    m_Kind = 5;
+    m_Kind = KIND_HIGHER;
     m_Select = m_pScript[1];
     m_SelectNum = 0;
     field_0x3c = 0;
@@ -395,15 +395,15 @@ void MessScript::moveOpen() {
     case 0:
         initOpen();
         switch (m_Kind) {
-        case 3:
+        case KIND_BALLOON:
             m_Step = 1;
             break;
-        case 1:
+        case KIND_NONE:
             break;
-        case 0:
-        case 2:
-        case 4:
-        case 5:
+        case KIND_NORMAL:
+        case KIND_FREE:
+        case KIND_HIGH:
+        case KIND_HIGHER:
             m_Step = 2;
             break;
         }
@@ -505,7 +505,7 @@ inline void pushVoice(MessScript *mess, int no) {
 void MessScript::playVoice() {
     cObj *obj = NULL;
     int id = m_VoiceId;
-    if (field_0x70 == 0) {
+    if (m_VoiceKind == VOICE_OBJ) {
         obj = m_pObj;
     }
     playSe(id, 0, obj);
@@ -644,23 +644,23 @@ int MessScript::codeNewPage() {
 
 int MessScript::codeWait() {
     switch (m_Kind) {
-    case 0:
+    case KIND_NORMAL:
     default:
         setState(STATE_WAIT_KEY);
         break;
-    case 1:
+    case KIND_NONE:
         setState(STATE_WAIT_KEY);
         break;
-    case 2:
+    case KIND_FREE:
         setState(STATE_WAIT_KEY);
         break;
-    case 3:
+    case KIND_BALLOON:
         setState(STATE_WAIT_KEY);
         break;
-    case 4:
+    case KIND_HIGH:
         setState(STATE_SELECT);
         break;
-    case 5:
+    case KIND_HIGHER:
         setState(STATE_SELECT2);
         break;
     }

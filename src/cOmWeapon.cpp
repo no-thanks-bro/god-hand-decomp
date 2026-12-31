@@ -229,8 +229,8 @@ int cOmWeapon::Initialize() {
         }
     }
     if (m_Id == OBJ_ID_OM76) {
-        m_IdFlag &= ~0x20000000;
-        m_IdFlag |= 0x80000000;
+        m_IdFlag &= ~ID_FLAG_OM;
+        m_IdFlag |= ID_FLAG_PL;
     }
     return 1;
 }

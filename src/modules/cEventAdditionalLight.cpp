@@ -54,9 +54,9 @@ static void moveLight(const cEventSeqAdditionalLight *pSeq, const cEventSeqAddit
     pLight->m_Pos.x = EventInterpolateFloat(pSeq->m_Pos[0], pNext->m_Pos[0], rate);
     pLight->m_Pos.y = EventInterpolateFloat(pSeq->m_Pos[1], pNext->m_Pos[1], rate);
     pLight->m_Pos.z = EventInterpolateFloat(pSeq->m_Pos[2], pNext->m_Pos[2], rate);
-    pLight->m_Dir.x = EventInterpolateFloat(pSeq->field_0x20[0], pNext->field_0x20[0], rate);
-    pLight->m_Dir.y = EventInterpolateFloat(pSeq->field_0x20[1], pNext->field_0x20[1], rate);
-    pLight->m_Dir.z = EventInterpolateFloat(pSeq->field_0x20[2], pNext->field_0x20[2], rate);
+    pLight->m_Dir.x = EventInterpolateFloat(pSeq->m_Dir[0], pNext->m_Dir[0], rate);
+    pLight->m_Dir.y = EventInterpolateFloat(pSeq->m_Dir[1], pNext->m_Dir[1], rate);
+    pLight->m_Dir.z = EventInterpolateFloat(pSeq->m_Dir[2], pNext->m_Dir[2], rate);
     pLight->m_Color.x = EventInterpolateFloat(pSeq->m_Color[0], pNext->m_Color[0], rate);
     pLight->m_Color.y = EventInterpolateFloat(pSeq->m_Color[1], pNext->m_Color[1], rate);
     pLight->m_Color.z = EventInterpolateFloat(pSeq->m_Color[2], pNext->m_Color[2], rate);
@@ -127,51 +127,51 @@ void cEventAdditionalLight::movePlaySeqSet(const cEventSeqAdditionalLight *pSeq)
         s_Light.m_Type = pSeq->m_Type;
         s_Light.m_DelCode = pSeq->m_DelCode;
         s_Light.m_Pos.set(pSeq->m_Pos[0], pSeq->m_Pos[1], pSeq->m_Pos[2], 1.0f);
-        s_Light.m_Dir.set(pSeq->field_0x20[0], pSeq->field_0x20[1], pSeq->field_0x20[2], 1.0f);
+        s_Light.m_Dir.set(pSeq->m_Dir[0], pSeq->m_Dir[1], pSeq->m_Dir[2], 1.0f);
         s_Light.m_Color.set(pSeq->m_Color[0], pSeq->m_Color[1], pSeq->m_Color[2], 1.0f);
-        s_Light.field_0x40 = pSeq->field_0x38;
-        s_Light.field_0x5e = pSeq->field_0x40;
-        s_Light.field_0x5c = pSeq->field_0x42;
-        s_Light.m_AnimType = pSeq->field_0x3c;
-        s_Light.field_0x61 = pSeq->field_0x3d;
-        s_Light.field_0x62 = pSeq->field_0x3e;
-        s_Light.field_0x4c[1] = 1;
-        s_Light.field_0x4c[0] = 0;
+        s_Light.m_AttenSq = pSeq->m_AttenSq;
+        s_Light.m_AnimDark = pSeq->m_AnimDark;
+        s_Light.m_AnimAng = pSeq->m_AnimAng;
+        s_Light.m_AnimType = pSeq->m_AnimType;
+        s_Light.m_AnimDarkRand = pSeq->m_AnimDarkRand;
+        s_Light.m_AnimAngRand = pSeq->m_AnimAngRand;
+        s_Light.m_Area[LIGHT_DATA_TBL::AREA_ALL] = 1;
+        s_Light.m_Area[LIGHT_DATA_TBL::AREA_NO] = 0;
         s_Light.m_Flag = 0;
         switch (pSeq->m_Target) {
-        case 0:
+        case cEventSeqAdditionalLight::TARGET_ALL:
         default:
-            bitOn(s_Light.m_Flag, 31);
-            bitOn(s_Light.m_Flag, 30);
-            bitOn(s_Light.m_Flag, 29);
-            bitOn(s_Light.m_Flag, 28);
-            bitOn(s_Light.m_Flag, 23);
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_PL);
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_EM);
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_OM);
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_EF);
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_EL);
             break;
-        case 1:
-            bitOn(s_Light.m_Flag, 31);
-            bitOn(s_Light.m_Flag, 23);
+        case cEventSeqAdditionalLight::TARGET_PL:
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_PL);
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_EL);
             break;
-        case 2:
-            bitOn(s_Light.m_Flag, 30);
+        case cEventSeqAdditionalLight::TARGET_EM:
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_EM);
             break;
-        case 3:
-            bitOn(s_Light.m_Flag, 29);
+        case cEventSeqAdditionalLight::TARGET_OM:
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_OM);
             break;
-        case 4:
-            bitOn(s_Light.m_Flag, 28);
+        case cEventSeqAdditionalLight::TARGET_EF:
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_EF);
             break;
         }
-        if (pSeq->m_Flag & cEventSeqAdditionalLight::FLAG_0x02) {
-            bitOn(s_Light.m_Flag, 22);
+        if (pSeq->m_Flag & cEventSeqAdditionalLight::FLAG_HIGHLIGHT) {
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_HIGHLIGHT);
         }
-        if (pSeq->m_Flag & cEventSeqAdditionalLight::FLAG_0x08) {
-            bitOn(s_Light.m_Flag, 21);
+        if (pSeq->m_Flag & cEventSeqAdditionalLight::FLAG_SHADOW) {
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_SHADOW);
         }
         if (pSeq->m_Flag & cEventSeqAdditionalLight::FLAG_CUT) {
             bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_EVENT);
         }
-        if (pSeq->m_Flag & cEventSeqAdditionalLight::FLAG_0x10) {
-            bitOn(s_Light.m_Flag, 20);
+        if (pSeq->m_Flag & cEventSeqAdditionalLight::FLAG_ANIM) {
+            bitOn(s_Light.m_Flag, LIGHT_DATA_TBL::BIT_ANIM);
         }
         World_light_work.Del_LightData(s_Light.m_DelCode, (u32)s_Light.m_pObj);
         World_light_work.Set_LightData(&s_Light);

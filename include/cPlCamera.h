@@ -58,7 +58,7 @@ public:
     f32 m_AddHeight;                        /* 0x510 */
     f32 m_AddHeightWall;                    /* 0x514 */
     int field_0x518;                        /* 0x518 */
-    int field_0x51c;                        /* 0x51C */
+    int m_KindTime;                         /* 0x51C: frames for which the row of the tables counts; at 0 the camera goes back to m_Normal */
     int m_Mode;                             /* 0x520 */
     int m_ModeOld;                          /* 0x524 */
     int m_PlFlag;                           /* 0x528 */

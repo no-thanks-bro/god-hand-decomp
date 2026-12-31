@@ -427,8 +427,8 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         if (m_pPl01) {
             if (m_pPl01->Initialize()) {
                 m_pPl01->SetParent(this, 17);
-                m_pPl01->m_IdFlag &= ~0x80000000;
-                m_pPl01->m_IdFlag |= 0x40000000;
+                m_pPl01->m_IdFlag &= ~ID_FLAG_PL;
+                m_pPl01->m_IdFlag |= ID_FLAG_EM;
             } else {
                 m_pPl01 = 0;
             }
