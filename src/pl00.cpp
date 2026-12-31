@@ -371,7 +371,7 @@ int pl00::Initialize() {
     case 0:
         mesh = getMeshPtr("cort");
         if (mesh) {
-            mesh->m_Flag2 |= 0x40000000;
+            mesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
             m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
@@ -392,7 +392,7 @@ int pl00::Initialize() {
     case 2:
         mesh = getMeshPtr("L_arm");
         if (mesh) {
-            mesh->m_Flag2 |= 0x40000000;
+            mesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
             m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
@@ -411,7 +411,7 @@ int pl00::Initialize() {
     case 6:
         mesh = getMeshPtr("GHA_01");
         if (mesh) {
-            mesh->m_Flag2 |= 0x40000000;
+            mesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
             m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
@@ -11339,7 +11339,7 @@ cActionButtonUnit *pl00::moveGodReel() {
         }
     }
     if (!CoreSave.isHard() && CoreSave.getGameLevel() >= 2 &&
-        (Sys.m_Stage != 0 || (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM && bitTest(g_CasinoWork.m_Flag, 2)))) {
+        (Sys.m_Stage != 0 || (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM && bitTest(g_CasinoWork.m_Flag, CasinoWork::BIT_LAST_BATTLE)))) {
         list1[num1].m_Skill = COMMAND_GROVEL;
         num1++;
     }

@@ -317,7 +317,7 @@ void cCoreSave::lowerGameLevel() {
     if (getGameDifficulty() == DIFFICULTY_HARD) {
         return;
     }
-    if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) && !bitTest(g_CasinoWork.m_Flag, 1)) {
+    if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) && !bitTest(g_CasinoWork.m_Flag, CasinoWork::BIT_LEVEL)) {
         return;
     }
     switch (getGameLevel()) {
@@ -348,7 +348,7 @@ void cCoreSave::addGameLevelPoint(int point) {
     if (getGameDifficulty() == DIFFICULTY_HARD) {
         return;
     }
-    if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) && !bitTest(g_CasinoWork.m_Flag, 1)) {
+    if ((CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) && !bitTest(g_CasinoWork.m_Flag, CasinoWork::BIT_LEVEL)) {
         return;
     }
     int level = getGameLevel();

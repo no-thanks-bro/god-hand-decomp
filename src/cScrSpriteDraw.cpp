@@ -26,7 +26,7 @@ static inline u32 toColor(f32 x) {
 cScrArray::cScrArray() {
     m_SpeedRate = 1.0f;
     m_IsDark = 0;
-    field_0x05 = 0;
+    m_DispSet = 0;
 }
 
 void cScrArray::move() {

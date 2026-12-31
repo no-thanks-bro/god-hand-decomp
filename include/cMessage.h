@@ -34,7 +34,7 @@ public:
     void systemInit();
     void roomInit();
     int getWorkNum(u8 group); /* GUESS: the name; the messages with this number at 0x2C */
-    u8 isField0xbf0();
+    u8 isCamKeep();
 
     const u16 *getMessageAddr(u16 no) const;
     const u16 *getRubyAddr(u16 no) const; /* 0: it has none; only the Japanese texts do */
@@ -53,7 +53,7 @@ public:
     void closeGroup(u8 group);
     MessScript *newWork(s16 priority);          /* 0: all are in use */
     MessScript *deleteWork(MessScript *mess);   /* the one behind it */
-    void clearField0xbf0();
+    void clearCamKeep();
     void move();
     void draw();
 
@@ -75,7 +75,7 @@ public:
     int m_Number[4];       /* 0xBDC GUESS: the name; numbers that stand in a text (code 0x9300) */
     s16 m_Answer;          /* 0xBEC: GUESS: what the player chose; 0: yes */
     u16 m_ScrollMessNo;    /* 0xBEE: the line that cCockScroll shows */
-    u8 field_0xbf0;        /* 0xBF0 */
+    u8 m_IsCamKeep;        /* 0xBF0: GUESS: the camera of a message stays when the message ends, once */
 };
 
 enum eMessDrawFontPosAttr {

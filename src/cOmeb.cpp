@@ -86,7 +86,7 @@ void cOmeb::taskTutorial(void *arg) {
     cOmeb *om = (cOmeb *)arg;
     getCockpit()->m_Tutorial.TutorialON(0x2000 + om->m_TutorialNo);
     Sce()->sleep(10);
-    while (!(Sys.m_Key.m_Push & 0x30000000)) {
+    while (!(Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL))) {
         Sce()->sleep(1);
     }
     getCockpit()->m_Tutorial.TutorialOFF();

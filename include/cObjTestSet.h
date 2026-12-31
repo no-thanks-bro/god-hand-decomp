@@ -9,6 +9,8 @@
 /* An object that only shows a model and perhaps a motion: OBJ_ID_EF. */
 class cObjTestSet : public cObjBase {
 public:
+    enum { ARG_BILLBOARD = 1 }; /* m_Arg: it turns to the camera. GUESS: the name */
+
     virtual int Initialize();
     virtual void Move();
     virtual bool isClip() const { return stopCk(cSys::NOSTOP2_EFFECT); }

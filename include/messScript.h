@@ -6,6 +6,47 @@
 
 class cObj;
 
+/* The codes in a text: the high byte of a word from 0x8000 on, the arguments follow it. GUESS: the names; the others are only passed over */
+enum eMessCode {
+    MESS_CODE_MASK = 0xFF00,
+    MESS_CODE_END = 0x8000, /* the end of the message */
+    MESS_CODE_SPEAKER = 0x8100, /* the next ones begin the part of a speaker: his name follows */
+    MESS_CODE_SPEAKER_NO_SE = 0x8200, /* the same without his voice */
+    MESS_CODE_FREE = 0x8300, /* a text without a window */
+    MESS_CODE_BALLOON = 0x8500, /* at a place of its own */
+    MESS_CODE_WAIT_KEY = 0x8700, /* so long until a button counts */
+    MESS_CODE_END2 = 0x8900, /* ends like END */
+    MESS_CODE_NO_KEY = 0x8A00, /* it goes on by itself */
+    MESS_CODE_NEXT_MESS = 0x9000, /* goes on with another message */
+    MESS_CODE_NUMBER = 0x9300, /* cMessage::m_Number */
+    MESS_CODE_SCROLL_MESS = 0x9400, /* the message cMessage::m_ScrollMessNo */
+    MESS_CODE_LINE = 0xA000, /* the end of a line */
+    MESS_CODE_NEW_PAGE = 0xA100,
+    MESS_CODE_SPEED = 0xA200, /* in hundredths */
+    MESS_CODE_WAIT_BUTTON = 0xA300,
+    MESS_CODE_WAIT_TIME = 0xA400,
+    MESS_CODE_SELECT = 0xA600,
+    MESS_CODE_SELECT2 = 0xA700,
+    MESS_CODE_ANSWER = 0xA800, /* one of the answers of a question */
+    MESS_CODE_WAIT_TIME2 = 0xA900, /* as long as WAIT_KEY said */
+    MESS_CODE_STOP = 0xAB00,
+    MESS_CODE_WAIT = 0xAD00,
+    MESS_CODE_FONT_SCALE = 0xB000, /* in hundredths */
+    MESS_CODE_FONT_COLOR = 0xB200,
+    MESS_CODE_FONT_COLOR_OFF = 0xB300, /* the usual colour of the font */
+    MESS_CODE_FONT_PALETTE = 0xB600,
+    MESS_CODE_FONT_BOLD = 0xB700,
+    MESS_CODE_FONT_BOLD_OFF = 0xB800,
+    MESS_CODE_SE = 0xD000,
+    MESS_CODE_EFFECT = 0xD100,
+    MESS_CODE_BGM = 0xD400,
+    MESS_CODE_CAMERA = 0xDA00,
+    MESS_CODE_CUT = 0xE400,
+    MESS_CODE_WAIT_CUT_FRAME = 0xE500,
+    MESS_CODE_CUT_FRAME = 0xE700,
+    MESS_CODE_WAIT_CUT_FRAME2 = 0xE800
+};
+
 /* GUESS: the name; the game shows no class for it.
    A word without the highest bit is a letter. The others are codes: the high byte says which, the low 4 bits are the length in words. */
 struct MessScript {

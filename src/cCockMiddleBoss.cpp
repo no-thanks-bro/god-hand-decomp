@@ -3,6 +3,7 @@
 #include "bit.h"
 #include "cCoreSave.h"
 #include "cEmBase.h"
+#include "cOmBase.h"
 #include "memory.h"
 #include "Sys.h"
 
@@ -423,7 +424,7 @@ void cCockMiddleBoss::removeDead() {
                 continue;
             }
         } else {
-            if (bitTest(m_pEm[i]->field_0x5b0, 1) == true || isFlag(Sys.m_Flag5e4[0], cSys::MASK5E4_EVENT)) {
+            if (bitTest(((cOmBase *)m_pEm[i])->m_OmStat, cOmBase::OM_STAT_NO_BREAK) == true || isFlag(Sys.m_Flag5e4[0], cSys::MASK5E4_EVENT)) {
                 isDead = 1;
             } else {
                 continue;

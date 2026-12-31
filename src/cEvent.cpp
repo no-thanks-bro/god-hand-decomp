@@ -438,7 +438,7 @@ void cEvent::quit() {
     if (m_pData) {
         cHeap::owner(m_pData)->free(m_pData);
     }
-    bitOff(CoreSave.m_pSave->m_Flag, 30);
+    bitOff(CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_DARK_OFF);
     pl00 *pPl = (pl00 *)Getplayer();
     cObjBase *pJacket = GetJacket();
     pPl->m_ModelFlag &= ~0x8000;

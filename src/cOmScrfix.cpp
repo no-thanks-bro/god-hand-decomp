@@ -22,7 +22,7 @@ cOmScrfix::~cOmScrfix() {
 }
 
 int cOmScrfix::Initialize() {
-    field_0x610 = 30;
+    m_StartTime = 30;
     setMeshDispFromLayer(0, true);
     setMeshDispFromLayer(LAYER_PIECES, false);
     for (int i = 1; i < m_PieceNum && i < m_PartsNum; i++) {
@@ -34,8 +34,8 @@ int cOmScrfix::Initialize() {
 
 void cOmScrfix::Move() {
     if (moveBegin()) {
-        if (field_0x610 != 0) {
-            field_0x610--;
+        if (m_StartTime != 0) {
+            m_StartTime--;
         }
         OM_FUNC R0_func[] = {
             (OM_FUNC)&cOmScrfix::R0_wait,

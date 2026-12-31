@@ -12,7 +12,7 @@ struct OM_SET_FILE {
     u32 magic;         /* 0x0 */
     u32 num;           /* 0x4 */
     u32 version;       /* 0x8: below 2 the objects have no names and begin at 0xC, else behind this */
-    u8 field_0x0c[4];  /* 0xC */
+    u8 oldSet[4];      /* 0xC: OM_SET_DATA of a file below version 2 */
     /* size 0x10 */
 };
 

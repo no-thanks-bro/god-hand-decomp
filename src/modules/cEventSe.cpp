@@ -30,22 +30,22 @@ void cEventSe::movePlaySeq(const cEventSeqSe *pSeq) const {
     u32 flag = (pSeq->m_Flag & cEventSeqSe::FLAG_2) ? 0x40000 : 0;
 
     if (pSeq->m_ObjId == 0xFFFF) {
-        if (pSeq->field_0x14 > 0) {
+        if (pSeq->m_IsPos > 0) {
             f32 pos[4];
             Snd.SeCall((eSeBlk)pSeq->m_Blk, pSeq->m_No, pos, 0, 0);
         } else {
-            Snd.SeCall((eSeBlk)pSeq->m_Blk, pSeq->m_No, pSeq->field_0x10, pSeq->field_0x12, flag, 0);
+            Snd.SeCall((eSeBlk)pSeq->m_Blk, pSeq->m_No, pSeq->m_Vol, pSeq->m_Pan, flag, 0);
         }
     } else if (pSeq->m_Flag & cEventSeqSe::FLAG_OBJ) {
         cObjBase *pObj = EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo);
         if (pObj) {
             Snd.SeCall((eSeBlk)pSeq->m_Blk, pSeq->m_No, *pObj, 0, 0, flag, 0);
         }
-    } else if (pSeq->field_0x14 > 0) {
+    } else if (pSeq->m_IsPos > 0) {
         f32 pos[4];
         Snd.SeCall((eSeBlk)pSeq->m_Blk, pSeq->m_No, pos, 0, 0);
     } else {
-        Snd.SeCall((eSeBlk)pSeq->m_Blk, pSeq->m_No, pSeq->field_0x10, pSeq->field_0x12, flag, 0);
+        Snd.SeCall((eSeBlk)pSeq->m_Blk, pSeq->m_No, pSeq->m_Vol, pSeq->m_Pan, flag, 0);
     }
 }
 

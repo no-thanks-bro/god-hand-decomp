@@ -75,15 +75,15 @@ void mwPlyStartAfsLp(MWPLY ply, int no, int file); /* the same with FLAG_LOOP */
 int mwPlyGetFrm(MWPLY ply, int *no, MWPLY_FRAME *frame); /* the picture of now; 1: there is one */
 void mwPlyRelFrm(MWPLY ply, int no); /* gives a picture back */
 void mwPlyFxSetOutBufPitchHeight(MWPLY ply, int pitch, int height); /* the size of the place that a picture is converted to. GUESS: the name */
-void func_003498E8(MWPLY ply, MWPLY_FRAME *frame, void *dst); /* converts a picture */
-void func_00349960(MWPLY ply, MWPLY_FRAME *frame, void *dst);
-unsigned int func_003481D8(); /* the bytes for func_00342870 */
-void func_00342870(MWPLY ply, void *work, unsigned int size);
-void func_00342888(MWPLY ply);
+void mwPlyFxCnvFrmStrip(MWPLY ply, MWPLY_FRAME *frame, void *dst); /* converts a picture. GUESS: the names of the next five; its result lies in strips of 16 points */
+void mwPlyFxCnvFrmLine(MWPLY ply, MWPLY_FRAME *frame, void *dst); /* its result lies in lines */
+unsigned int mwPlyCalcWorkSst(); /* the bytes for mwPlyAttachSst */
+void mwPlyAttachSst(MWPLY ply, void *work, unsigned int size);
+void mwPlyDetachSst(MWPLY ply);
 void func_003261F0(); /* before the piece of memory of FLAG_WORK */
 void func_00326208(); /* after it */
 void mwPlyFinishSfdFx(); /* the counterpart of mwPlyInitSfdFx */
-void func_003466A8(); /* the work that the main program does for the library in each frame */
+void mwPlyExecServer(); /* the work that the main program does for the library in each frame. GUESS: the name */
 }
 
 #endif

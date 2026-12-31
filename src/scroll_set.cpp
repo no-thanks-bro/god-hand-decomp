@@ -80,7 +80,7 @@ void createScroll(const MESH_INFO *pInfo, const MESH_DATA *pData, int no, u8 isT
     if (scr->m_pInfo->m_Flag & 0x400000) {
         addScrollMesh(pData, 0);
     }
-    scr->field_0x2f8 = no;
+    scr->m_Arg = no;
     scr->m_Layer = layer;
     scr->m_ModelFlag |= cModel::MODEL_NO_FAR_MESH;
     scr->m_Scale = cVec(pInfo->m_Scale[0], pInfo->m_Scale[1], pInfo->m_Scale[2]);

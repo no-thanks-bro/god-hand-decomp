@@ -80,7 +80,7 @@ public:
         return &m_pPoint[no];
     }
 
-    u8 field_0x00;        /* 0x00: not 0: the data is copied to lists that are there */
+    u8 m_IsCopy;          /* 0x00: GUESS: 1: setData copies the lists into memory of its own, else they stay in the data */
     PATH_LINE *m_pLine;   /* 0x04 */
     int m_LineNum;        /* 0x08 */
     PATH_POINT *m_pPoint; /* 0x0C */

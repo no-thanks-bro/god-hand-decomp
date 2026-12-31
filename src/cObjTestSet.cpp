@@ -16,7 +16,7 @@ void cObjTestSet::Move() {
         if (m_pMotion && !m_IsMotionSet) {
             changeMotion(this, (u32)m_pMotion, 0, 0, 1.0f, 0.0f, 0);
         }
-        if (field_0x2f8 & 1) {
+        if (m_Arg & ARG_BILLBOARD) {
             m_Rot = CamWork()->m_Rot;
             setRotationOrder(4);
         }

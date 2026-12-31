@@ -10,7 +10,7 @@ void cMessage::systemInit() {
     getMessage()->m_pData[DATA_SYSTEM] = (MESS_DATA *)SearchData(Sys.m_pSysData, "MSD", 0);
     getMessage()->m_pData[DATA_SYSTEM2] = (MESS_DATA *)SearchData(Sys.m_pSysData, "MSD", 1);
     m_Speed = 900;
-    field_0xbf0 = 0;
+    m_IsCamKeep = 0;
 }
 
 /* two more `daddu` in the original in front of the loop: the zero arguments of link() */
@@ -177,12 +177,12 @@ MessScript *cMessage::deleteWork(MessScript *mess) {
     return next;
 }
 
-u8 cMessage::isField0xbf0() {
-    return field_0xbf0;
+u8 cMessage::isCamKeep() {
+    return m_IsCamKeep;
 }
 
-void cMessage::clearField0xbf0() {
-    field_0xbf0 = 0;
+void cMessage::clearCamKeep() {
+    m_IsCamKeep = 0;
 }
 
 void cMessage::move() {

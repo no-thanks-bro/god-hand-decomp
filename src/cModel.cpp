@@ -39,7 +39,7 @@ inline void *allocFrom(u32 size, u32 align, cHeap *pHeap) {
 
 cModel::cModel() : m_Color(1.0f, 1.0f, 1.0f), m_ModelFlag(0), m_pMesh(NULL) {
     m_OtType = OT_NUM;
-    field_0x2c4 = 3;
+    m_TexType = cVram::TYPE_3;
     m_MeshNum = 0;
     m_PartsNum = 0;
     m_OtOffset = 0;
@@ -83,7 +83,7 @@ int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool arg3, bool isArchiv
     bitOff(Sys.m_Flag584, cSys::FLAG584_ERR_PARTS);
     bitOff(Sys.m_Flag584, cSys::FLAG584_ERR_MESH);
     bitOff(Sys.m_Flag584, cSys::FLAG584_ERR_PACKET);
-    field_0x2c4 = 1;
+    m_TexType = cVram::TYPE_ALPHA;
     if (!data) {
         return 0;
     }
@@ -123,11 +123,11 @@ int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool arg3, bool isArchiv
             mesh->m_Flag |= MESH::ENV_MAP;
         }
         mesh->m_Layer = info->m_LayerNo;
-        if (isFlag(info->m_Flag, 0x100000)) {
-            mesh->m_Flag |= 0x800000;
+        if (isFlag(info->m_Flag, MESH_INFO::NO_LIGHT)) {
+            mesh->m_Flag |= MESH::NO_LIGHT;
         }
-        if (flagTest(info->m_Flag, 3)) {
-            mesh->m_Flag2 |= 0x20000000;
+        if (flagTest(info->m_Flag, MESH_INFO::BIT_SCR_LIGHT)) {
+            mesh->m_Flag2 |= MESH::SCR_LIGHT;
         }
         addMesh(mesh, box);
     }
@@ -154,7 +154,7 @@ int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool arg3, bool isArchiv
         }
     }
     for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-        if (flagTest(mesh->m_pInfo->m_Flag, 4)) {
+        if (flagTest(mesh->m_pInfo->m_Flag, MESH_INFO::BIT_NO_DISP)) {
             mesh->m_Flag |= MESH::NO_DISP;
         }
     }
@@ -582,15 +582,15 @@ void cModel::Tag_set_rate(int no, bool isFar) {
         if (!(m_ModelFlag & MODEL_NO_FAR_MESH) && isFar != isFlag(mesh->m_pInfo->m_Flag, MESH_INFO::FAR_MESH)) {
             continue;
         }
-        if (!(mesh->m_Flag & 0x200000)) {
+        if (!(mesh->m_Flag & MESH::FOG_OFF)) {
             f32 dist = World_light_work.m_Far1;
-            if (mesh->m_Flag & 0x20000) {
+            if (mesh->m_Flag & MESH::FOG_4) {
                 dist = World_light_work.m_Far4;
             }
-            if (mesh->m_Flag & 0x2) {
+            if (mesh->m_Flag & MESH::FOG_2) {
                 dist = World_light_work.m_Far2;
             }
-            if (mesh->m_Flag & 0x40000) {
+            if (mesh->m_Flag & MESH::FOG_3) {
                 dist = World_light_work.m_Far3;
             }
             if (!m_Box.isNear(m_Mtx, dist)) {
@@ -682,19 +682,19 @@ void cModel::setMeshMaterial(MESH *pMesh) {
         func = 3;
     }
     if ((pMesh->m_Flag & MESH::ENV_MAP) && Sys.m_pEnv) {
-        pMesh->setTexture(field_0x2c4, (const void *)Sys.m_pEnv, func);
+        pMesh->setTexture(m_TexType, (const void *)Sys.m_pEnv, func);
     } else if (m_TransFlag & TRANS_TEX_EXCHANGE) {
-        pMesh->setTexture(field_0x2c4, m_TexExchange, func);
+        pMesh->setTexture(m_TexType, m_TexExchange, func);
     } else {
-        pMesh->setTexture(field_0x2c4, (const u8 *)NULL, func);
+        pMesh->setTexture(m_TexType, (const u8 *)NULL, func);
     }
 }
 
 void cModel::setMeshMaterial2(MESH *pMesh) {
     if ((pMesh->m_pInfo->m_Flag & MESH_INFO::EXTRA_ENV_MAP) && Sys.m_pEnv) {
-        pMesh->setTexture(field_0x2c4, (const void *)Sys.m_pEnv, 0);
+        pMesh->setTexture(m_TexType, (const void *)Sys.m_pEnv, 0);
     } else {
-        pMesh->setExtraTexture(field_0x2c4);
+        pMesh->setExtraTexture(m_TexType);
     }
 }
 

@@ -58,7 +58,7 @@ void R04f_ChkSpDie() {
     KeyStop();
     Sce()->sleep(150);
     if (Getplayer()->m_Hp > 0) {
-        g_CasinoWork.m_Flag |= 0x10;
+        g_CasinoWork.m_Flag |= 1 << CasinoWork::BIT_KUROHUKU_WIN;
         Sce()->endKurohukuBattle();
     }
     Sce()->exit();

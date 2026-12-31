@@ -22,7 +22,7 @@ public:
     }
 
     u8 m_IsDark;     /* 0x04 */
-    u8 field_0x05;   /* 0x05 one of two sets of pieces, see objScroll::field_0x32d */
+    u8 m_DispSet;    /* 0x05: GUESS: which of two sets of pieces is shown, see objScroll::m_SetNo; 0: the first, 1: the second, else both */
     int m_DarkTimeMax; /* 0x08 */
     int m_DarkTime;  /* 0x0C */
     f32 m_SpeedRate; /* 0x10 cEmManage::SetSpeedRate */

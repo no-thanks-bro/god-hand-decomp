@@ -162,8 +162,8 @@ void ColiseumBattle::Initialize() {
     void *pFile;
     m_Entry = g_ColiseumEntry[CoreSave.GetFightingRingEmListNo()];
     m_BattleStep = 0;
-    bitOff(g_CasinoWork.m_Flag, 1);
-    bitOff(g_CasinoWork.m_Flag, 2);
+    bitOff(g_CasinoWork.m_Flag, CasinoWork::BIT_LEVEL);
+    bitOff(g_CasinoWork.m_Flag, CasinoWork::BIT_LAST_BATTLE);
     for (int i = 0; i < OBJ_NUM; i++) {
         m_pObj[i] = 0;
     }
@@ -1359,7 +1359,7 @@ void ColiseumBattle::MoveBattle40() {
     switch (m_BattleStep) {
     case 0:
         StartEm();
-        g_CasinoWork.m_Flag |= 6;
+        g_CasinoWork.m_Flag |= 1 << CasinoWork::BIT_LEVEL | 1 << CasinoWork::BIT_LAST_BATTLE;
         m_BattleTimer = 45;
         m_BattleStep++;
         break;

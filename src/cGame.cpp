@@ -343,7 +343,7 @@ void cGame::gameLoop() {
         g_E3.move();
     }
     checkPath();
-    if ((Sys.m_Key.m_Push & 0x200000) && canOpenSubScr() == true && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE) &&
+    if ((Sys.m_Key.m_Push & KEY_MENU_START) && canOpenSubScr() == true && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE) &&
         !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP) && !bitCk(Sys.m_StopFlag, cSys::STOP_KEY) && ((pl00 *)Getplayer())->CkSubScreen() == 1) {
         SubScr->SubScrOn((eSubScrId)0, 0, 0);
     }
@@ -430,9 +430,9 @@ void cGame::roomExit() {
         } else if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP) && Sys.m_LastStage != Sys.m_Stage && Sys.m_LastStage != 0 && Sys.m_Stage != 0) {
             setStep(STEP_STAGE_INIT);
         } else {
-            if (flagTest(CoreSave.m_pSave->field_0xb8c.m_Flag, 0) == true) {
+            if (flagTest(CoreSave.m_pSave->m_StartFlag.m_Flag, CORE_SAVE_FLAG::START_STAGE_INIT) == true) {
                 m_Step = STEP_STAGE_INIT;
-                bitOff(CoreSave.m_pSave->field_0xb8c.m_Flag, 0);
+                bitOff(CoreSave.m_pSave->m_StartFlag.m_Flag, CORE_SAVE_FLAG::START_STAGE_INIT);
             } else {
                 m_Step = STEP_ROOM_INIT;
             }
@@ -501,11 +501,11 @@ void cGame::waitPad() {
     bitOn(&Sys.m_StopFlag2, cSys::STOP2_FADE);
     while (1) {
         if (Sys.m_Language == cSys::LANGUAGE_JP) {
-            if (Sys.m_Pad[0].m_Push & 0x20) {
+            if (Sys.m_Pad[0].m_Push & PAD_CIRCLE) {
                 break;
             }
         } else {
-            if (Sys.m_Pad[0].m_Push & 0x40) {
+            if (Sys.m_Pad[0].m_Push & PAD_CROSS) {
                 break;
             }
         }

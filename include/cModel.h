@@ -245,7 +245,7 @@ public:
     u8 m_PrgNo;              /* 0x2BE: the program that draws the model */
     u8 field_0x2bf;          /* 0x2BF */
     int m_OtType;            /* 0x2C0: eOtType; OT_NUM: chosen by the mesh */
-    int field_0x2c4;         /* 0x2C4 */
+    int m_TexType;           /* 0x2C4: cVram::TYPE_...: when its textures are loaded into the memory of the drawing hardware */
     cHeap *m_pHeap;          /* 0x2C8 */
     u8 m_LightAreaNo;        /* 0x2CC */
     u8 m_LightNo[3];         /* 0x2CD: the strongest lights in this frame, 0xFF: none */

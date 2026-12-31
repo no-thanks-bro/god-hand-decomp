@@ -10,6 +10,7 @@
 #include "mtx.h"
 #include "scroll_set.h"
 #include "setScrollFlagScrollLayer.h"
+#include "texture.h"
 
 
 /* GUESS: the names; the pieces that were moved in this frame */
@@ -17,7 +18,7 @@ extern int g_ScrollMoveNum;
 inline int &ScrollMoveNum() { return g_ScrollMoveNum; }
 
 int objScroll::Initialize() {
-    field_0x32d = 0;
+    m_SetNo = 0;
     m_Rno0 = 0;
     m_Rno1 = 0;
     m_Rno2 = 0;
@@ -40,18 +41,18 @@ int objScroll::Initialize() {
     }
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_SORT)) {
         getMeshPtr(0)->m_Flag |= 0x4000;
-        field_0x2c4 = 1;
+        m_TexType = cVram::TYPE_ALPHA;
     }
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_EFFECT)) {
         setOt(3, 4);
-        field_0x2c4 = 1;
+        m_TexType = cVram::TYPE_ALPHA;
     }
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_OT_3)) {
         setOt(3, 3);
-        field_0x2c4 = 1;
+        m_TexType = cVram::TYPE_ALPHA;
     }
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_800000)) {
-        getMeshPtr(0)->m_Flag |= 0x800000;
+        getMeshPtr(0)->m_Flag |= MESH::NO_LIGHT;
     }
     m_ScrollU = F16toF32(m_pInfo->m_ScrollU);
     m_ScrollV = F16toF32(m_pInfo->m_ScrollV);
@@ -177,7 +178,7 @@ void objScroll::Move() {
         cMatrix rot;
         cMatrix trans;
         MESH *mesh = getMeshPtr(0);
-        mesh->m_Flag |= 0x10000;
+        mesh->m_Flag |= MESH::NO_TEX_SCROLL;
         MtxInitTrans2D(mtx, -0.5f, 0.5f);
         MtxInitRot2D(rot, mesh->m_ScrollU);
         mesh->m_ScrollU = Adjust_theta(mesh->m_ScrollU);
@@ -242,12 +243,12 @@ bool objScroll::isClip() const {
             return true;
         }
     }
-    if (field_0x32d) {
-        if (scrArray.field_0x05 == 0) {
+    if (m_SetNo) {
+        if (scrArray.m_DispSet == 0) {
             return true;
         }
     } else {
-        if (scrArray.field_0x05 == 1) {
+        if (scrArray.m_DispSet == 1) {
             return true;
         }
     }
@@ -336,34 +337,34 @@ void objScroll::Set_test(u64 test) {
 void objScroll::setMeshKind() {
     int num = getMeshNum();
     switch (m_pInfo->getKind() & 0xF) {
-    case 2:
+    case MESH_INFO::KIND_FOG_4:
         for (int i = 0; i < num; i++) {
-            getMeshPtr(i)->m_Flag |= 0x20000;
+            getMeshPtr(i)->m_Flag |= MESH::FOG_4;
         }
         break;
-    case 3:
+    case MESH_INFO::KIND_FOG_2:
         for (int i = 0; i < num; i++) {
-            getMeshPtr(i)->m_Flag |= 2;
+            getMeshPtr(i)->m_Flag |= MESH::FOG_2;
         }
         break;
-    case 4:
+    case MESH_INFO::KIND_FOG_3:
         for (int i = 0; i < num; i++) {
-            getMeshPtr(i)->m_Flag |= 0x40000;
+            getMeshPtr(i)->m_Flag |= MESH::FOG_3;
         }
         break;
-    case 5:
+    case MESH_INFO::KIND_FOG_5:
         for (int i = 0; i < num; i++) {
-            getMeshPtr(i)->m_Flag |= 0x10000000;
+            getMeshPtr(i)->m_Flag |= MESH::FOG_5;
         }
         break;
-    case 0:
+    case MESH_INFO::KIND_FOG_OFF:
         for (int i = 0; i < num; i++) {
-            getMeshPtr(i)->m_Flag |= 0x200000;
+            getMeshPtr(i)->m_Flag |= MESH::FOG_OFF;
         }
         break;
     default:
         for (int i = 0; i < num; i++) {
-            getMeshPtr(i)->m_Flag &= ~0x10260002;
+            getMeshPtr(i)->m_Flag &= ~(MESH::FOG_2 | MESH::FOG_3 | MESH::FOG_4 | MESH::FOG_5 | MESH::FOG_OFF);
         }
         break;
     }

@@ -35,7 +35,7 @@ int cOl1b::Initialize() {
     }
     initHp(120);
     m_ModelFlag |= 0x10000;
-    field_0x602 = 0;
+    m_IsDisabled = 0;
     m_IsActive = 0;
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
     setOpenFix();
@@ -80,7 +80,7 @@ void cOl1b::moveShake() {
 }
 
 void cOl1b::R0_wait() {
-    if (field_0x602 == 0 && isOpen() == 1) {
+    if (m_IsDisabled == 0 && isOpen() == 1) {
         if (checkDamage(m_pDamageTake) == 1) {
             m_MutekiTime = 3.0f;
             if (m_Hp <= 0) {
@@ -211,7 +211,7 @@ cVec *cOl1b::getLockOnPos() {
 }
 
 void cOl1b::setOpenFix() {
-    if (field_0x602 != 1 && m_IsOpen == 0) {
+    if (m_IsDisabled != 1 && m_IsOpen == 0) {
         if (getParts(0)) {
             getParts(0)->m_Rot.set(-80.0f * (PI / 180.0f), 0.0f, 0.0f);
         }

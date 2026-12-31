@@ -181,7 +181,7 @@ void cOm51::taskRead(cOm51 *pObj) {
             getCockpit()->m_GetPoint.setData(*pObj->m_pPos, gold, pObj->m_OtNo);
         }
     }
-    while (!(Sys.m_Key.m_Push & 0x30000000)) {
+    while (!(Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL))) {
         Sce()->sleep(1);
     }
     pObj->m_PieceStep = PIECE_LIE;

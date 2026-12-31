@@ -1319,7 +1319,7 @@ cObj *newEventObjData(eObjId id, eObjId id2) {
     }
     if (pObj) {
         for (int i = 0; i < pObj->getMeshNum(); i++) {
-            pObj->getMeshPtr(i++)->m_Flag |= 0x2000;
+            pObj->getMeshPtr(i++)->m_Flag |= MESH::NO_TRANS;
         }
         pObj->m_ModelFlag |= 0x10000;
     }

@@ -7,8 +7,8 @@ main,0x2aedc0,getWorkNum__8cMessageUc,ours
 main,0x2aedf0,closeGroup__8cMessageUc,ours
 main,0x2aee40,newWork__8cMessages,ours
 main,0x2aef10,deleteWork__8cMessageP10MessScript,ours
-main,0x2aef90,isField0xbf0__8cMessage,ours
-main,0x2aef98,clearField0xbf0__8cMessage,ours
+main,0x2aef90,isCamKeep__8cMessage,ours
+main,0x2aef98,clearCamKeep__8cMessage,ours
 main,0x2aefa8,move__8cMessage,ours
 main,0x2af028,draw__8cMessage,ours
 main,0x5e6918,MessageWork,static

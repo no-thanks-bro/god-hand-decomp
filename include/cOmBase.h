@@ -12,6 +12,8 @@ class cDamageTake;
 /* One object in the data of a room (cOmSetParam::setOmData).
    GUESS: the names of this type and of its members */
 struct OM_SET_DATA {
+    enum { GROUP_400 = 0x80 }; /* m_GroupFlag: the object is of the group 0x400 of eObjId, not 0x300 */
+
     cVec m_Pos;          /* 0x00 */
     cVec m_Rot;          /* 0x10 */
     u32 m_DropItem;      /* 0x20: 0 = none; else a number that gives an eObjId (cOmBase::setOmData) */
@@ -20,8 +22,8 @@ struct OM_SET_DATA {
     f32 m_FadeFar;       /* 0x28: not above 0.001 = the object keeps its own */
     u8 m_SizeNo;         /* 0x2C: which of its sizes the object has (cOm24) */
     u8 m_TexNo;          /* 0x2D: 0 = the texture of the model, else one more than the number for setTexChange */
-    u8 field_0x2e;       /* 0x2E: 0x80 = the object is of the group 0x400, not 0x300 */
-    u8 field_0x2f;       /* 0x2F */
+    u8 m_GroupFlag;      /* 0x2E: GROUP_... */
+    u8 m_Layer;          /* 0x2F: cObj::m_Layer */
     u64 m_SaveName;      /* 0x30: eight characters */
     u64 m_ScrName;       /* 0x38: eight characters */
     /* size 0x40 */

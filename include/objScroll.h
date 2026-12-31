@@ -45,7 +45,7 @@ public:
     f32 m_ScrollU;        /* 0x324 how far the texture moves in each frame */
     f32 m_ScrollV;        /* 0x328 */
     u8 m_IsInit;          /* 0x32C Initialize was called. GUESS: the name */
-    u8 field_0x32d;       /* 0x32D it is shown only while cScrArray::field_0x05 is not 0 (1: only while that is not 1) */
+    u8 m_SetNo;           /* 0x32D: GUESS: 0: a piece of the first set, else of the second one (cScrArray::m_DispSet) */
     u8 field_0x32e;       /* 0x32E */
     u16 field_0x330;      /* 0x330 */
     u8 field_0x332[0xE];  /* 0x332 */

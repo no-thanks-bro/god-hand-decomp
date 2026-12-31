@@ -24,7 +24,7 @@ int cOmSetParam::checkData(void *pData) {
         return 0;
     }
     if (pFile->version < 2) {
-        m_pSet = (OM_SET_DATA *)pFile->field_0x0c;
+        m_pSet = (OM_SET_DATA *)pFile->oldSet;
     } else {
         m_pSet = (OM_SET_DATA *)(pFile + 1);
     }
@@ -46,7 +46,7 @@ int cOmSetParam::setOmData(void *pData) {
                 continue;
             }
             group = 0x300;
-            if (pSet->field_0x2e & 0x80) {
+            if (pSet->m_GroupFlag & OM_SET_DATA::GROUP_400) {
                 group = 0x400;
             }
         } else {
@@ -77,7 +77,7 @@ int cOmSetParam::setOmData(void *pData) {
                 if (m_pFile->version >= 2) {
                     pOm->m_SaveName = name;
                     pOm->m_ScrName = pSet->m_ScrName;
-                    pOm->m_Layer = pSet->field_0x2f;
+                    pOm->m_Layer = pSet->m_Layer;
                 }
             }
         }

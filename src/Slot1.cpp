@@ -1113,18 +1113,18 @@ void Slot1::resetCamera() {
 }
 
 void Slot1::moveTestMenu() {
-    if (Sys.m_Key.m_Onon & 0x0001100001000000UL) {
+    if (Sys.m_Key.m_Onon & KEY_LIST_UP) {
         if (--m_TestLine < 0) {
             m_TestLine = 1;
         }
-    } else if (Sys.m_Key.m_Onon & 0x0002200002000000UL) {
+    } else if (Sys.m_Key.m_Onon & KEY_LIST_DOWN) {
         if (++m_TestLine >= 2) {
             m_TestLine = 0;
         }
     }
     switch (m_TestLine) {
     case 0:
-        if (Sys.m_Key.m_Onon & 0x000CC0000C000000UL) {
+        if (Sys.m_Key.m_Onon & (KEY_LIST_LEFT | KEY_LIST_RIGHT)) {
             if (bitTest(m_Flag, FLAG_SLOW)) {
                 bitOff(m_Flag, FLAG_SLOW);
             } else {
@@ -1133,11 +1133,11 @@ void Slot1::moveTestMenu() {
         }
         break;
     case 1:
-        if (Sys.m_Key.m_Onon & 0x0004400008000000UL) {
+        if (Sys.m_Key.m_Onon & KEY_LIST_LEFT) {
             if (--m_TestPatt < 0) {
                 m_TestPatt = 7;
             }
-        } else if (Sys.m_Key.m_Onon & 0x0008800004000000UL) {
+        } else if (Sys.m_Key.m_Onon & KEY_LIST_RIGHT) {
             if (++m_TestPatt >= 8) {
                 m_TestPatt = 0;
             }

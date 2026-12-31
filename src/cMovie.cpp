@@ -98,7 +98,7 @@ void cMovie::Move() {
 
 void cMovie::ExecServer() {
     if (m_IsMove) {
-        func_003466A8();
+        mwPlyExecServer();
     }
 }
 

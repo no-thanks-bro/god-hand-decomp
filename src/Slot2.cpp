@@ -763,11 +763,11 @@ void Slot2::resetCamera() {
 }
 
 void Slot2::moveTestMenu() {
-    if (Sys.m_Key.m_Onon & 0x0004400008000000UL) {
+    if (Sys.m_Key.m_Onon & KEY_LIST_LEFT) {
         if (--m_TestPatt < 0) {
             m_TestPatt = 7;
         }
-    } else if (Sys.m_Key.m_Onon & 0x0008800004000000UL) {
+    } else if (Sys.m_Key.m_Onon & KEY_LIST_RIGHT) {
         if (++m_TestPatt >= 8) {
             m_TestPatt = 0;
         }

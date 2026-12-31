@@ -41,47 +41,47 @@ int cEmad::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     /* it is gone from a room for good */
     switch (Sys.m_RoomNo) {
     case 0x105:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 14)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R105)) {
             return 0;
         }
         break;
     case 0x102:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 13)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R102)) {
             return 0;
         }
         break;
     case 0x204:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 12)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R204)) {
             return 0;
         }
         break;
     case 0x300:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 11)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R300)) {
             return 0;
         }
         break;
     case 0x404:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 10)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R404)) {
             return 0;
         }
         break;
     case 0x503:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 9)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R503)) {
             return 0;
         }
         break;
     case 0x607:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 8)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R607)) {
             return 0;
         }
         break;
     case 0x701:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 7)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R701)) {
             return 0;
         }
         break;
     case 0x802:
-        if (bitCk(&CoreSave.m_pSave->m_Flag, 6)) {
+        if (bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_EMAD_R802)) {
             return 0;
         }
         break;

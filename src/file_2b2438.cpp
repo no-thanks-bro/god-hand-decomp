@@ -90,29 +90,29 @@ int MessScript::readStart() {
 }
 
 int MessScript::runStartCode() {
-    switch (*m_pScript & 0xFF00) {
+    switch (*m_pScript & MESS_CODE_MASK) {
     default:
         return CODE_BREAK;
-    case 0x8100:
+    case MESS_CODE_SPEAKER:
         return startSpeaker();
-    case 0x8200:
+    case MESS_CODE_SPEAKER_NO_SE:
         return startSpeakerNoSe();
-    case 0x8300:
+    case MESS_CODE_FREE:
         return startKind2();
-    case 0x8500:
+    case MESS_CODE_BALLOON:
         return startPos();
-    case 0xA600:
+    case MESS_CODE_SELECT:
         return startSelect();
-    case 0xA700:
+    case MESS_CODE_SELECT2:
         return startSelect2();
-    case 0x8700:
+    case MESS_CODE_WAIT_KEY:
         return startWaitKey();
-    case 0x8A00:
+    case MESS_CODE_NO_KEY:
         return startNoKey();
-    case 0xA100:
+    case MESS_CODE_NEW_PAGE:
     case 0xA500:
         return CODE_NEXT;
-    case 0xA200:
+    case MESS_CODE_SPEED:
         return codeSpeed();
     case 0xE100:
         return codeE100();
@@ -120,9 +120,9 @@ int MessScript::runStartCode() {
         return codeE000();
     case 0xE200:
         return codeE200();
-    case 0xE400:
+    case MESS_CODE_CUT:
         return startCut();
-    case 0xE500:
+    case MESS_CODE_WAIT_CUT_FRAME:
         return waitCutFrame();
     case 0xD300:
         return codeD300();
@@ -144,13 +144,13 @@ int MessScript::runStartCode() {
         return code8C00();
     case 0x8E00:
         return code8E00();
-    case 0xAD00:
+    case MESS_CODE_WAIT:
         return startWait();
     case 0x8F00:
         return code8F00();
-    case 0xDA00:
+    case MESS_CODE_CAMERA:
         return codeCamera();
-    case 0xE700:
+    case MESS_CODE_CUT_FRAME:
         return startCutFrame();
     }
 }
@@ -457,7 +457,7 @@ void MessScript::moveText() {
         break;
     }
     int time = (s16)(Message->m_Speed * m_Speed);
-    if (Sys.m_Key.m_Push & 0x10000000) {
+    if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         m_Flag |= FLAG_SKIP;
     }
     if (m_KeyMode == 0) {
@@ -513,45 +513,45 @@ void MessScript::playVoice() {
 
 /* not 0: the text stops here for this frame */
 int MessScript::runCode() {
-    switch (*m_pScript & 0xFF00) {
+    switch (*m_pScript & MESS_CODE_MASK) {
     default:
         return CODE_NEXT;
-    case 0x8000:
+    case MESS_CODE_END:
         return codeEnd();
-    case 0x8100:
+    case MESS_CODE_SPEAKER:
         return codeEnd();
-    case 0x8200:
+    case MESS_CODE_SPEAKER_NO_SE:
         return codeEnd();
-    case 0x8300:
+    case MESS_CODE_FREE:
         return codeEnd();
-    case 0x8500:
+    case MESS_CODE_BALLOON:
         return codeEnd();
-    case 0xA600:
+    case MESS_CODE_SELECT:
         return codeEnd();
-    case 0xA700:
+    case MESS_CODE_SELECT2:
         return codeEnd();
-    case 0x8900:
+    case MESS_CODE_END2:
         return codeEnd();
-    case 0x9000:
+    case MESS_CODE_NEXT_MESS:
         return codeEnd();
-    case 0xE700:
+    case MESS_CODE_CUT_FRAME:
         return codeEnd();
-    case 0xA100:
+    case MESS_CODE_NEW_PAGE:
         return codeNewPage();
-    case 0xA200:
+    case MESS_CODE_SPEED:
         return codeSpeed();
-    case 0xA300:
+    case MESS_CODE_WAIT_BUTTON:
         return codeWait();
-    case 0xA400:
-    case 0xA900:
+    case MESS_CODE_WAIT_TIME:
+    case MESS_CODE_WAIT_TIME2:
         return CODE_NEXT;
     case 0xAA00:
         return CODE_WAIT;
-    case 0xAB00:
+    case MESS_CODE_STOP:
         return codeStop();
     case 0xA500:
         return codeEnd();
-    case 0xD000:
+    case MESS_CODE_SE:
         return codeSe();
     case 0xE100:
         return codeE100();
@@ -559,17 +559,17 @@ int MessScript::runCode() {
         return codeE000();
     case 0xE200:
         return codeE200();
-    case 0xE400:
+    case MESS_CODE_CUT:
         return codeEnd();
-    case 0xE500:
+    case MESS_CODE_WAIT_CUT_FRAME:
         return codeEnd();
-    case 0xA800:
+    case MESS_CODE_ANSWER:
         return codeSelect();
-    case 0xD100:
+    case MESS_CODE_EFFECT:
         return codeEffect();
     case 0xD300:
         return codeD300();
-    case 0xD400:
+    case MESS_CODE_BGM:
         return codeBgm();
     case 0x8800:
         return code8800();
@@ -591,9 +591,9 @@ int MessScript::runCode() {
         return code8E00();
     case 0x8F00:
         return code8F00();
-    case 0xDA00:
+    case MESS_CODE_CAMERA:
         return codeCamera();
-    case 0xE800:
+    case MESS_CODE_WAIT_CUT_FRAME2:
         return codeWaitCutFrame();
     }
 }
@@ -675,7 +675,7 @@ int MessScript::codeSelect() {
 }
 
 int MessScript::codeEnd() {
-    if (!Message->isField0xbf0() || !isCodeAhead(m_pScript, 0x8000)) {
+    if (!Message->isCamKeep() || !isCodeAhead(m_pScript, MESS_CODE_END)) {
         clearCamera();
     }
     onPageEnd();
@@ -755,7 +755,7 @@ void MessScript::moveWaitKey() {
                 break;
             }
         } else {
-            if (!(Sys.m_Key.m_On & KeyMask2) && !(Sys.m_Key.m_Push & 0x10000000)) {
+            if (!(Sys.m_Key.m_On & KeyMask2) && !(Sys.m_Key.m_Push & KEY_MENU_DECIDE)) {
                 break;
             }
         }
@@ -787,7 +787,7 @@ void MessScript::moveSelect() {
     if (m_Select != old) {
         playSe(0, 0x15F, NULL);
     }
-    if (Sys.m_Key.m_Push & 0x10000000) {
+    if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         int answer = m_Select;
         Message->m_Answer = answer;
         playSe(0, 0x15E, NULL);
@@ -813,7 +813,7 @@ void MessScript::moveSelect2() {
     }
     /* behind the last answer comes the first */
     m_Select = LOOP_NO(m_Select, 0, m_SelectNum - 1);
-    if (Sys.m_Key.m_Push & 0x10000000) {
+    if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         Message->m_Answer = m_Select;
         playSe(0, 0x15E, NULL);
         m_Flag &= ~FLAG_SKIP;
@@ -859,11 +859,11 @@ void MessScript::endClose() {
         setState(STATE_END);
         return;
     }
-    switch (*m_pScript & 0xFF00) {
-    case 0x8000:
+    switch (*m_pScript & MESS_CODE_MASK) {
+    case MESS_CODE_END:
         setState(STATE_END);
         break;
-    case 0x9000:
+    case MESS_CODE_NEXT_MESS:
         setMessage(m_pScript[1]);
         setState(STATE_START);
         break;
@@ -878,7 +878,7 @@ void MessScript::pauseCamera() {
 }
 
 void MessScript::clearCamera() {
-    if (!isCodeAhead(m_pScript, 0xD200) && !isCodeAhead(m_pScript, 0xD900) && !isCodeAhead(m_pScript, 0xDA00)) {
+    if (!isCodeAhead(m_pScript, 0xD200) && !isCodeAhead(m_pScript, 0xD900) && !isCodeAhead(m_pScript, MESS_CODE_CAMERA)) {
         setCamera(0, NULL);
     }
 }
@@ -949,10 +949,10 @@ int MessScript::isCodeAhead(const u16 *script, u16 code) {
     while (cMessCommon::getCodeTime(script) == 0) {
         u16 word = *script;
         if (word >> 15) {
-            if ((word & 0xFF00) == code) {
+            if ((word & MESS_CODE_MASK) == code) {
                 return 1;
             }
-            if ((word & 0xFF00) == 0x8000) {
+            if ((word & MESS_CODE_MASK) == MESS_CODE_END) {
                 return 0;
             }
         }

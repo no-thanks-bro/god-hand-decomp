@@ -12,6 +12,7 @@
 #include "espSys.h"
 #include "motion.h"
 #include "rnd.h"
+#include "texture.h"
 
 void VanishEffect(cObj *obj, int no, int mode, u8 time);
 
@@ -55,7 +56,7 @@ int cOm59::Initialize() {
     cVec box(size.x, size.y, size.z);
     cVec ofs(0.0f, -2.5f, box.z * 0.5f);
     m_OtType = 1;
-    field_0x2c4 = 0;
+    m_TexType = cVram::TYPE_DEFAULT;
     m_OtNo = 13;
     m_pParent = 0;
     m_ParentPartsNo = 0;

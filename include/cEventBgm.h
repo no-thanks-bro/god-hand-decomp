@@ -29,8 +29,8 @@ struct cEventSeqBgm : public cEventSeq {
     u8 field_0x0b[0x1]; /* 0x0B */
     u16 m_ReqNo;        /* 0x0C eBgmReqNo */
     u16 m_Param;        /* 0x0E table, or blow, or level */
-    f32 field_0x10;     /* 0x10 */
-    f32 field_0x14;     /* 0x14 */
+    f32 m_VolRate;      /* 0x10: factor for the volume before it fades; below 0: it stays */
+    f32 m_FadeVol;      /* 0x14: what it fades to */
     s16 m_Time;         /* 0x18 GUESS: the name */
     u8 field_0x1a[0x2]; /* 0x1A */
 };

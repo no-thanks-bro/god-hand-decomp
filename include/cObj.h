@@ -51,7 +51,7 @@ public:
     u8 m_Rno1;             /* 0x2F5 */
     u8 m_Rno2;             /* 0x2F6 */
     u8 m_Rno3;             /* 0x2F7 */
-    int field_0x2f8;       /* 0x2F8 ? */
+    int m_Arg;             /* 0x2F8: GUESS: what the one who makes it wants of it: the number of the piece (createScroll), ARG_... (cObjTestSet) */
     u8 m_NewNo;            /* 0x2FC: goes up by one with each new object */
     u8 m_Layer;            /* 0x2FD: the part of the room it belongs to, see cSceAtManager::isDisp */
     u16 m_Id;              /* 0x2FE: eObjId */

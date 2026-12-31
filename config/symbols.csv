@@ -2092,6 +2092,8 @@ main,0x341f00,ADX_DecodeMono4,library
 main,0x3420e0,ADX_DecodeSte4AsMono,library
 main,0x3424a8,ADX_DecodeSte4AsSte,library
 main,0x3427f0,ADX_DecodeSte4,library
+main,0x342870,mwPlyAttachSst,ours
+main,0x342888,mwPlyDetachSst,ours
 main,0x342f40,mwPlyCalcWorkCompo,library
 main,0x342f98,mwPlyCalcWorkCprmSfd,library
 main,0x342ff8,MWSFCRE_SetSupplySj,library
@@ -2118,6 +2120,7 @@ main,0x3462d8,MWRSC_SaveRsc,library
 main,0x346368,MWRSC_RestoreRsc,library
 main,0x346410,MWSFD_ExecSetSprCbFn,library
 main,0x346660,MWDMA_WaitEnd,library
+main,0x3466a8,mwPlyExecServer,ours
 main,0x346848,mwPlyGetStat,ours
 main,0x346a48,mwPlySetOutVol,ours
 main,0x346b78,mwPlySetTimerCh,library
@@ -2130,6 +2133,7 @@ main,0x347af8,mwPlyEntryAfs,library
 main,0x347bc0,mwPlyStartAfsLp,ours
 main,0x347c80,mwPlyEntryFnameRange,library
 main,0x347df8,MWSFLSC_IsFsStatErr,library
+main,0x3481d8,mwPlyCalcWorkSst,ours
 main,0x3489b0,MWSFSVM_Init,library
 main,0x348a50,MWSFSVM_DeleteVfunc,library
 main,0x348aa8,MWSFSVM_DeleteIdleFunc,library
@@ -2141,6 +2145,8 @@ main,0x3492e8,MWSFSVR_GetDecSvrFromIprm,library
 main,0x3496f0,MWSFSVR_SetMwsfdSvrFlg,library
 main,0x349778,MWSFD_GetReqSvrBdrLib,library
 main,0x3497a0,mwlSfdSleepDecSvr,library
+main,0x3498e8,mwPlyFxCnvFrmStrip,ours
+main,0x349960,mwPlyFxCnvFrmLine,ours
 main,0x349a40,MWSTM_IsFsStatErr,library
 main,0x349a68,MWSTM_SetFlowLimit,library
 main,0x349ce0,SFD_SetAdxtPara,library

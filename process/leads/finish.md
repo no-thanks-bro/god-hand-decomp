@@ -55,6 +55,6 @@ Tried in the copy: `VERIFY PASS - files: 82 of 82 identical`, `selftest.py`: 773
 In the patch `dk.sh` calls the container of a worktree `tree-N` in place of `lane-N`: remove the old containers and volumes with `lane.sh drop` first (step 1).
 
 ## Names that are still only an address (`grep -rhoE "\bfunc_[0-9A-F]{8}" src include | sort | uniq -c`)
-- The library: `func_003229D0`, `func_00329298`, `func_00329278`, `func_00329260`, `func_0032DEF8`, `func_0032DF70`, `func_003481D8`, `func_00342870`, `func_00342888`, `func_003261F0`, `func_00326208`, `func_003498E8`, `func_00349960`, `func_003466A8`:
-  no text of the library names them. `func_003466A8` calls only `ADXM_WaitVsync`; `func_00329260` and `func_00329278` set one number.
+- The library: `func_003229D0`, `func_00329298`, `func_00329278`, `func_00329260`, `func_0032DEF8`, `func_0032DF70`, `mwPlyCalcWorkSst`, `mwPlyAttachSst`, `mwPlyDetachSst`, `func_003261F0`, `func_00326208`, `mwPlyFxCnvFrmStrip`, `mwPlyFxCnvFrmLine`, `mwPlyExecServer`:
+  no text of the library names them. `mwPlyExecServer` calls only `ADXM_WaitVsync`; `func_00329260` and `func_00329278` set one number.
 - `pl00`: `func_0010B698` (bit 0x400000 of `m_PlFlag`: the end of a motion where the next blow can follow), `func_0012CED8` (bit 0x1000000: set in the state that throws the weapon, chooses camera 13).

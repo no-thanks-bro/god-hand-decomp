@@ -35,7 +35,7 @@ void cSaveManager::continueGame() {
     int gold = CoreSave.getGold();
     u16 continueNum = CoreSave.getContinueNum();
     int allContinueNum = CoreSave.getAllContinueNum();
-    bool flag28 = bitCk(&CoreSave.m_pSave->m_Flag, 28);
+    bool isUfo = bitCk(&CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_UFO_END);
     u32 godReel = CoreSave.m_pSave->m_GodReel;
     COMBO_SAVE combo[6];
     memcpy(combo, CoreSave.m_pSave->m_Combo, sizeof(combo));
@@ -62,7 +62,7 @@ void cSaveManager::continueGame() {
     CoreSave.setContinueNum(continueNum);
     CoreSave.m_pSave->m_AllContinueNum = allContinueNum;
     CoreSave.m_pSave->m_GodReel = godReel;
-    bitSet(CoreSave.m_pSave->m_Flag, 28, flag28);
+    bitSet(CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_UFO_END, isUfo);
     if (CoreSave.getGodItemNum() == 0) {
         CoreSave.addGodItem(1);
     }
@@ -200,7 +200,7 @@ void cSaveManager::endKurohukuBattle() {
     CoreSave.m_pSave->m_Vibration = vibration;
     CoreSave.m_pSave->m_Paper = isPaper;
     CoreSave.m_pSave->m_Option = option;
-    if (!bitTest(g_CasinoWork.m_Flag, 4)) {
+    if (!bitTest(g_CasinoWork.m_Flag, CasinoWork::BIT_KUROHUKU_WIN)) {
         CoreSave.setVital(1);
     }
     Getplayer()->cGameObj::setHp(CoreSave.getVital());
@@ -246,7 +246,7 @@ void cSaveManager::restartGame() {
     CoreSave.setGameDifficulty((eDifficulty)save.m_Difficulty);
     CoreSave.gameInit();
     WorldTime.gameInit();
-    CoreSave.m_pSave->field_0xb8c.m_Flag |= 1;
+    CoreSave.m_pSave->m_StartFlag.m_Flag |= 1 << CORE_SAVE_FLAG::START_STAGE_INIT;
     setCheckPoint(false, 0, 0);
     g_HeatSys.Initialize();
     m_Core.m_RoomNo = 0x100;

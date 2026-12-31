@@ -221,12 +221,33 @@ struct COMBO_SAVE {
 
 /* GUESS: the names of the type and of the member */
 struct CORE_SAVE_FLAG {
+    /* the numbers of the bits */
+    enum {
+        START_STAGE_INIT = 0 /* the next room begins with cGame::STEP_STAGE_INIT, once */
+    };
+
     CORE_SAVE_FLAG() { m_Flag = 0; }
 
     u32 m_Flag; /* 0x0 */
 };
 
 struct CORE_SAVE {
+    /* the numbers of some bits of m_Flag */
+    enum {
+        /* cEmad is gone from this room for good */
+        BIT_EMAD_R802 = 6,
+        BIT_EMAD_R701 = 7,
+        BIT_EMAD_R607 = 8,
+        BIT_EMAD_R503 = 9,
+        BIT_EMAD_R404 = 10,
+        BIT_EMAD_R300 = 11,
+        BIT_EMAD_R204 = 12,
+        BIT_EMAD_R102 = 13,
+        BIT_EMAD_R105 = 14,
+        BIT_COLISEUM = 26,
+        BIT_UFO_END = 28,
+        BIT_DARK_OFF = 30
+    };
     enum eFlag {
         FLAG_R806_OPENING = 0x10000, /* the first scene of r806 was shown */
         FLAG_COLISEUM_LAST = 0x800000, /* GUESS: the last battle of the arena is in its list */
@@ -250,7 +271,7 @@ struct CORE_SAVE {
     u32 m_StageTime;            /* 0x0004 */
     u32 m_SaveCount;            /* 0x0008 999 at most */
     u16 m_RoomNo;               /* 0x000C */
-    u16 m_LastRoomNo;           /* 0x000E Sys + 0x5b6 */
+    u16 m_LastRoomNo;           /* 0x000E the room before m_RoomNo */
     u16 m_ClearNum;             /* 0x0010 99 at most */
     u16 m_ContinueNum;          /* 0x0012 */
     u32 m_Flag;                 /* 0x0014 eFlag */
@@ -299,7 +320,7 @@ struct CORE_SAVE {
     u16 m_ItemNo;               /* 0x0288 m_No of the next item */
     ITEM_SAVE m_Item[128];      /* 0x028A */
     u8 field_0xa8a[0x102];      /* 0x0A8A */
-    CORE_SAVE_FLAG field_0xb8c; /* 0x0B8C */
+    CORE_SAVE_FLAG m_StartFlag; /* 0x0B8C: GUESS: START_... */
     u32 m_MenuFlag;             /* 0x0B90 one bit for each number */
     int m_CasinoTicketNum;      /* 0x0B94 0 to 9 */
     u32 m_FightingRingClear[4]; /* 0x0B98 one bit for each battle of the arena */

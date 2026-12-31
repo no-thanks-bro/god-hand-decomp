@@ -40,6 +40,12 @@
 - Open in the table: the 6 constructors with arguments, the named slots, the pointers whose class is not proven (`Getplayer`, `cEmManage::GetEm`, `cObjBaseArray::SearchOM`, `CreateObj`, `cModel::getMeshPtr`, `cRoomSave::getFree`), the plain
   setters of attack values of `pl00` (0x10a408, 0x10a420: 0x1660 to 0x1682) and `cEm00` (0x2609a8 both, 0x2609e0, 0x2609f8: 0x1870 to 0x1894; power, kind and three more).
 - Members of all objects (`cGameObj`, `cObj`, `cModel`, `cEmBase`, `cDamageUnit`): `process/notes/obj_names.txt`, for `tools/members.py --rename -f ... --done` on an older text.
+- **Smaller files, read on 31 December:** every used `field_0x..` of the headers outside of `cEm00`, `esp*`, `sde_*`, `cSnd`, `worldLight`, `classCFILTER_TAG`, `cSceAtManager` was looked at. What is left there is only
+  written or never used (`CLOTH_INFO` 0x50, `cFont` 0x2a074 on, `cSaveLoad` 0x04 on, `cMcSys` 0xbc on, `cGame` 2 and 3, `MessScript` 0x31, 0x38, 0x3c, 0x88, `cEmBase` 0x610, 0x624, `cEmManage` 0x53a, `CORE_SAVE` 0x88): no name.
+- Bare numbers, not begun:
+  `m_Align` 0 to 4 and the fonts 2 to 9 in `cIDBase.cpp`; the bits of `cSys::m_Flag58c` that are still numbers; the programs of the vector unit (`m_PrgNo` 10, 14, 0x16, 0x18, 28, 34, `VuPrgTbl` in `IK.cpp`);
+  `0xF0`, `0xF00000`, `0xD0` .. of `m_Pad[0].m_Push` in `cEm00.cpp` are `PAD_ACTION`, `PAD_LSTICK` and `PAD_ACTION` without one button. In `Slot1`, `Slot2`, `DogRace`, `r007`: 0x33000000000 gives gold in the test mode.
+- Filler that only the alignment leaves still stands in many small headers (`u8 field_0x..[0x4]` in front of a vector); not begun outside of the landing of the doors.
 
 ## Names out of the texts of the game
 - The texts of the menus are in `core_usa.bin` of the archive on the disc (`tools/extract.py` reads the archive: `Iso`, `afs`): the second part "MSD" holds the messages 0x3000 to 0x3101 (table of 8 bytes from +4: offset of the text).

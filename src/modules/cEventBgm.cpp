@@ -59,7 +59,7 @@ void cEventBgm::movePlaySeq(const cEventSeqBgm *pSeq) const {
             Snd.BgmEvStart((eBgmPt)pSeq->m_Pt, (eBgmReqNo)pSeq->m_ReqNo, 0);
         }
         if (pSeq->m_Flag & cEventSeqBgm::FLAG_FADE) {
-            Snd.BgmEvFadeSet((eBgmPt)pSeq->m_Pt, (eBgmReqNo)pSeq->m_ReqNo, pSeq->field_0x14, pSeq->m_Time, pSeq->field_0x10);
+            Snd.BgmEvFadeSet((eBgmPt)pSeq->m_Pt, (eBgmReqNo)pSeq->m_ReqNo, pSeq->m_FadeVol, pSeq->m_Time, pSeq->m_VolRate);
         }
     }
 }

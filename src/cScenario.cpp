@@ -593,7 +593,7 @@ void cScenario::endExtraGame() {
 }
 
 void cScenario::beginCasinoBattle() {
-    bitOn(CoreSave.m_pSave->m_Flag, 26);
+    bitOn(CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_COLISEUM);
     cVec pos(*Getplayer()->getPos());
     cVec rot(*Getplayer()->getRot());
     Sce()->m_BackRoomNo = 0;
@@ -606,11 +606,11 @@ void cScenario::beginCasinoBattle() {
 void cScenario::endCasinoBattle() {
     SaveManager()->endCasinoBattle();
     bitOff(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
-    bitOff(CoreSave.m_pSave->m_Flag, 26);
+    bitOff(CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_COLISEUM);
 }
 
 void cScenario::beginKurohukuBattle() {
-    bitOn(g_CasinoWork.m_Flag, 3);
+    bitOn(g_CasinoWork.m_Flag, CasinoWork::BIT_KUROHUKU);
     cVec pos(4.2f, 0.0f, -44.2f);
     Sce()->m_BackRoomNo = 0;
     Sce()->m_BackPos = pos;
@@ -625,14 +625,14 @@ void cScenario::endKurohukuBattle() {
     cVec pos(m_BackPos);
     f32 angY = m_BackAngY;
     SaveManager()->endKurohukuBattle();
-    if (bitTest(g_CasinoWork.m_Flag, 4)) {
+    if (bitTest(g_CasinoWork.m_Flag, CasinoWork::BIT_KUROHUKU_WIN)) {
         Sce()->beginRoomJump(room, pos, angY, 0, 2, 1);
     } else {
         Sce()->beginRoomJump(room, pos, angY, 0, 0, 1);
     }
     bitOff(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
-    bitOff(g_CasinoWork.m_Flag, 3);
-    bitOff(g_CasinoWork.m_Flag, 4);
+    bitOff(g_CasinoWork.m_Flag, CasinoWork::BIT_KUROHUKU);
+    bitOff(g_CasinoWork.m_Flag, CasinoWork::BIT_KUROHUKU_WIN);
 }
 
 int cScenario::getObjIdFromStr(const char *name) {
@@ -703,7 +703,7 @@ int cScenario::checkSkip() {
     if (!m_SkipOk) {
         return 0;
     }
-    if (!(Sys.m_Key.m_Push & 0x800000)) {
+    if (!(Sys.m_Key.m_Push & KEY_EVENT_SKIP)) {
         return 0;
     }
     bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SKIP);

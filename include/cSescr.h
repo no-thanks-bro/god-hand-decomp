@@ -65,7 +65,7 @@ public:
     u8 m_PointNum;        /* 0x0E */
     u8 field_0x0f;        /* 0x0F */
     u16 m_Dist;           /* 0x10: from the player */
-    u8 field_0x12;        /* 0x12 */
+    u8 m_IsPause;         /* 0x12: GUESS: not 0: moveSound is not called */
     u8 m_State;           /* 0x13: eState */
     int m_SeId;           /* 0x14: eSndId; 0: it does not play */
     u8 field_0x18[0x8];   /* 0x18 */

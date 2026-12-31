@@ -186,7 +186,7 @@ void R000Init() {
 
 void R000Move() {
     if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM)) {
-        if (flagTest(g_CasinoWork.m_Flag, 0)) {
+        if (flagTest(g_CasinoWork.m_Flag, CasinoWork::BIT_WARM_UP)) {
             for (int i = 0; i < CoreSave.getReelItem(); i++) {
                 CoreSave.addGodItem(1);
             }
@@ -202,7 +202,7 @@ void R000Move() {
 static void checkShop() {
     if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && ((pl00 *)Getplayer())->CkSubScreen() && g_SceAt.isHit(AT_SHOP, SCE_HIT_IN)) {
         g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_SHOP, ACT_BTN_TYPE_0, 0, 0, ACT_FUNC_CALL);
-        if (Sys.m_Pad[0].m_Push & 0x20) {
+        if (Sys.m_Pad[0].m_Push & PAD_CIRCLE) {
             getSubScr()->SubScrOn(SUB_SCR_SHOP_ENTRANCE, 0, 51);
         }
     }

@@ -4,7 +4,7 @@
 #include "PathFinding.h"
 
 PathFinding::PathFinding() {
-    field_0x00 = 0;
+    m_IsCopy = 0;
     m_pLine = 0;
     m_pPoint = 0;
 }
@@ -130,7 +130,7 @@ void PathFinding::setData(void *pData) {
 }
 
 void PathFinding::setData(HEAD *pHead, u8 *pData) {
-    if (!field_0x00) {
+    if (!m_IsCopy) {
         m_pPoint = (PATH_POINT *)(pData + pHead->ofsPoint);
         m_pLine = (PATH_LINE *)(pData + pHead->ofsLine);
         m_pLineNo = (u16 *)(pData + pHead->ofsLineNo);

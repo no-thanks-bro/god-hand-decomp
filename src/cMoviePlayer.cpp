@@ -37,7 +37,7 @@ void cMoviePlayer::Move() {
     if (!isUse()) {
         return;
     }
-    if ((m_Flag & MOVIE_SET::FLAG_CAN_SKIP) && GetFrameNo() > FRAME_SKIP && (Sys.m_Key.m_Push & 0x800000)) {
+    if ((m_Flag & MOVIE_SET::FLAG_CAN_SKIP) && GetFrameNo() > FRAME_SKIP && (Sys.m_Key.m_Push & KEY_EVENT_SKIP)) {
         Stop();
     }
     m_Stat = mwPlyGetStat(m_Ply);
@@ -66,7 +66,7 @@ void cMoviePlayer::Move() {
                 if (m_Flag & MOVIE_SET::FLAG_CONVERT) {
                     if (m_BufFmt == MWPLY_BUF_LINE) {
                         mwPlyFxSetOutBufPitchHeight(m_Ply, m_pFrame->width * 4, m_pFrame->height);
-                        func_00349960(m_Ply, m_pFrame, m_pPicture);
+                        mwPlyFxCnvFrmLine(m_Ply, m_pFrame, m_pPicture);
                     } else {
                         CopyPicture(m_pFrame->bufadr, m_pFrame->width, m_pFrame->height, m_pPicture, m_pFrame->width * 4, m_pFrame->height);
                     }
@@ -76,9 +76,9 @@ void cMoviePlayer::Move() {
                 break;
             case MWPLY_COMPO_ALPHA:
                 if (m_Flag & MOVIE_SET::FLAG_CONVERT) {
-                    func_00349960(m_Ply, m_pFrame, m_pPicture);
+                    mwPlyFxCnvFrmLine(m_Ply, m_pFrame, m_pPicture);
                 } else {
-                    func_003498E8(m_Ply, m_pFrame, m_pPicture);
+                    mwPlyFxCnvFrmStrip(m_Ply, m_pFrame, m_pPicture);
                     u8 *pSrc = m_pFrame->bufadr;
                     u8 *pDst = (u8 *)((u32)m_pPicture | 0x30000000);
                     for (int i = 0; i < m_W / STRIP_W; i++) {
@@ -91,9 +91,9 @@ void cMoviePlayer::Move() {
             case MWPLY_COMPO_LUMI:
             case MWPLY_COMPO_41:
                 if (m_Flag & MOVIE_SET::FLAG_CONVERT) {
-                    func_00349960(m_Ply, m_pFrame, m_pPicture);
+                    mwPlyFxCnvFrmLine(m_Ply, m_pFrame, m_pPicture);
                 } else {
-                    func_003498E8(m_Ply, m_pFrame, m_pPicture);
+                    mwPlyFxCnvFrmStrip(m_Ply, m_pFrame, m_pPicture);
                 }
                 break;
             case MWPLY_COMPO_101:
@@ -249,12 +249,12 @@ int cMoviePlayer::Create() {
     }
     if (m_Flag & MOVIE_SET::FLAG_WORK) {
         func_003261F0();
-        u32 size = func_003481D8();
+        u32 size = mwPlyCalcWorkSst();
         m_pWork2 = _MemoryAlloc(size, 128, *DefalutHeap());
         if (m_pWork2 == 0) {
             return 1;
         }
-        func_00342870(m_Ply, m_pWork2, size);
+        mwPlyAttachSst(m_Ply, m_pWork2, size);
     }
     return 1;
 }
@@ -262,7 +262,7 @@ int cMoviePlayer::Create() {
 void cMoviePlayer::Free() {
     if (m_Flag & MOVIE_SET::FLAG_WORK) {
         if (m_Ply) {
-            func_00342888(m_Ply);
+            mwPlyDetachSst(m_Ply);
         }
         if (m_pWork2) {
             cHeap::owner(m_pWork2)->free(m_pWork2);

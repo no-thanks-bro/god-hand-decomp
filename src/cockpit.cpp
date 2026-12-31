@@ -135,7 +135,7 @@ void cCockpit::trans() {
                 Fade.start(0, 10, 0, 0, 0xFF000000, 30);
                 m_Timer = 30;
                 m_Step = STEP_EXTRA_GAME;
-            } else if (bitTest(g_CasinoWork.m_Flag, 3)) {
+            } else if (bitTest(g_CasinoWork.m_Flag, CasinoWork::BIT_KUROHUKU)) {
                 Fade.start(0, 10, 0, 0, 0xFF000000, 30);
                 m_Timer = 30;
                 m_Step = STEP_KUROHUKU;

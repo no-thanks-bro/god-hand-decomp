@@ -101,7 +101,7 @@ void placeHand(cObjBase *pObj, cParts *pHand, const cVec &pos);
 /* the parts that the motion steers, from its first tracks: MOTION_TRACK::m_Axis */
 void IK::setMotion(cObjBase *obj, MOTION_DATA *motion) {
     MOTION_TRACK *pTrack = motion->m_Track;
-    field_0x00 = 1.0f;
+    m_GroundReach = 1.0f;
     obj->m_ModelFlag &= ~cModel::MODEL_BLEND_WORLD;
     for (int i = 0; i < obj->getPartsNum(); i++) {
         cParts *pParts = obj->getParts(i);
@@ -215,7 +215,7 @@ void IK::InverseKinematics(cObjBase *obj) {
                     cVec to(target);
                     from.y = to.y = obj->m_pPos->y;
                     from.y += (pFirst->m_Length + pSecond->m_Length) * 0.6f;
-                    to.y -= field_0x00 * pSecond->m_WorldScale.y + pEnd->m_pLocalPos->y * obj->m_Scale.y;
+                    to.y -= m_GroundReach * pSecond->m_WorldScale.y + pEnd->m_pLocalPos->y * obj->m_Scale.y;
                     isHit = ChkLine(from, to, &hit, NULL, 2, 0, NULL, 0, NULL, NULL, 0, NULL, true);
                     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
                         Circle_line2(hit, 0.15f, 0x8000FFFF, true, 1);
@@ -842,7 +842,7 @@ void *makeMeshTexPacket(MESH *pMesh, void *pBuf, int part, int frame) {
     if (pMesh->m_Flag & 0x800) {
         pTex->tex0 = SCE_GS_SET_TEX0(0x1400, 4, 0, 8, 8, 1, 0, 0x0, 0, 0, 0, 0);
     }
-    if (pMesh->m_Flag & 0x8000) {
+    if (pMesh->m_Flag & MESH::MESH_8000) {
         pTex->tex0 = SCE_GS_SET_TEX0(0x3B20, 8, 20, 9, 9, 1, 0, 0x1DC0, 0, 0, 0, 1);
     }
     pBuf = pTex + 1;

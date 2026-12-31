@@ -25,6 +25,15 @@ struct COLISEUM_ENTRY {
 
 class CasinoWork {
 public:
+    /* the numbers of the bits of m_Flag. GUESS: the names */
+    enum {
+        BIT_WARM_UP = 0,      /* SetWarmUpRoom was called */
+        BIT_LEVEL = 1,        /* the level of the game goes up and down in a battle of the arena, too */
+        BIT_LAST_BATTLE = 2,  /* set together with it, in the battle 40 */
+        BIT_KUROHUKU = 3,     /* cScenario::beginKurohukuBattle */
+        BIT_KUROHUKU_WIN = 4
+    };
+
     CasinoWork();
     COLISEUM_ENTRY getEntry() { return m_Entry; } /* GUESS: the names of these six */
     void setEntry(const COLISEUM_ENTRY &entry) { m_Entry = entry; }
@@ -36,7 +45,7 @@ public:
     void SetWarmUpRoom(int vital, f32 heatGage, s16 levelPoint, u16 godItem); /* what ResetWarmUpRoom gives back */
     void ResetWarmUpRoom();
 
-    u32 m_Flag;       /* 0x00 1: SetWarmUpRoom was called; 2, 4: cleared before a battle of the arena */
+    u32 m_Flag;       /* 0x00 BIT_... */
     int m_Vital;      /* 0x04 */
     f32 m_HeatGage;   /* 0x08 */
     s16 m_LevelPoint; /* 0x0C */

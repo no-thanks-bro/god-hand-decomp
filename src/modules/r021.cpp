@@ -367,7 +367,7 @@ void cR021::move() {
     case STATE_EVENT:
         if (Fade.isEnd()) {
             SaveManager()->stageClear();
-            CoreSave.m_pSave->field_0xb8c.m_Flag |= 1;
+            CoreSave.m_pSave->m_StartFlag.m_Flag |= 1 << CORE_SAVE_FLAG::START_STAGE_INIT;
             Fin();
             setEventJump();
         }

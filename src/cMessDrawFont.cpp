@@ -57,31 +57,31 @@ int cMessCommon::isSpaceCode(u16 code) {
     if (isPageEndCode(code)) {
         return 1;
     }
-    return (code & 0xFF00) == 0xA000;
+    return (code & MESS_CODE_MASK) == MESS_CODE_LINE;
 }
 
 int cMessCommon::isPageEndCode(u16 code) {
     if ((code >> 15) == 0) {
         return 0;
     }
-    switch (code & 0xFF00) {
-    case 0x8000:
-    case 0x8100:
-    case 0x8200:
-    case 0x8300:
-    case 0x8900:
-    case 0x9000:
-    case 0xA100:
+    switch (code & MESS_CODE_MASK) {
+    case MESS_CODE_END:
+    case MESS_CODE_SPEAKER:
+    case MESS_CODE_SPEAKER_NO_SE:
+    case MESS_CODE_FREE:
+    case MESS_CODE_END2:
+    case MESS_CODE_NEXT_MESS:
+    case MESS_CODE_NEW_PAGE:
     case 0xA500:
-    case 0xA600:
-    case 0xA700:
+    case MESS_CODE_SELECT:
+    case MESS_CODE_SELECT2:
     case 0xD200:
     case 0xD900:
-    case 0xDA00:
+    case MESS_CODE_CAMERA:
     case 0xE200:
-    case 0xE400:
-    case 0xE500:
-    case 0xE700:
+    case MESS_CODE_CUT:
+    case MESS_CODE_WAIT_CUT_FRAME:
+    case MESS_CODE_CUT_FRAME:
         return 1;
     }
     return 0;
@@ -96,25 +96,25 @@ int cMessCommon::getCodeSize(u16 code) {
 
 u16 cMessCommon::getCodeTime(const u16 *code) {
     if ((*code >> 15) != 0) {
-        switch (*code & 0xFF00) {
-        case 0xA400:
+        switch (*code & MESS_CODE_MASK) {
+        case MESS_CODE_WAIT_TIME:
             return code[1] * 900;
-        case 0xA900:
+        case MESS_CODE_WAIT_TIME2:
             return MessWaitTime * 900;
-        case 0x8000:
-        case 0xA000:
-        case 0xA300:
+        case MESS_CODE_END:
+        case MESS_CODE_LINE:
+        case MESS_CODE_WAIT_BUTTON:
         case 0xA500:
             return 0;
-        case 0xA100:
+        case MESS_CODE_NEW_PAGE:
             return 0;
         default:
             return 0;
-        case 0x9300:
+        case MESS_CODE_NUMBER:
             return getDigitNum(getMessage()->m_Number[code[1]]) * MESS_LETTER_TIME;
-        case 0x9400:
+        case MESS_CODE_SCROLL_MESS:
             return getLetterNum(getMessage()->m_ScrollMessNo) * MESS_LETTER_TIME;
-        case 0x8700:
+        case MESS_CODE_WAIT_KEY:
             MessWaitTime = code[1];
             return 0;
         }
@@ -137,7 +137,7 @@ int cMessCommon::getLetterNum(u16 no) {
 
     while (1) {
         if ((*code >> 15) != 0) {
-            if ((*code & 0xFF00) == 0x8000) {
+            if ((*code & MESS_CODE_MASK) == MESS_CODE_END) {
                 break;
             }
         } else {
@@ -290,7 +290,7 @@ void cMessDrawFont::draw(f32 *pW, f32 *pH) {
     getFont()->setOtNo(m_OtNo);
     getLineScale(m_pCode, &env, &lineScale);
     f32 y = m_Y;
-    while (m_Time <= m_To && (!m_pEnd || m_pCode <= m_pEnd) && (*m_pCode & 0xFF00) != 0x8000) {
+    while (m_Time <= m_To && (!m_pEnd || m_pCode <= m_pEnd) && (*m_pCode & MESS_CODE_MASK) != MESS_CODE_END) {
         if (isLineTop) {
             MESS_FONT_ENV lineEnv = env;
             getLineSize(m_pCode, &lineEnv, &m_LineWidth, &m_LineHeight);
@@ -409,7 +409,7 @@ void cMessDrawFont::drawMessage(u16 no, MESS_FONT_ENV *env, f32 x, f32 y, int ti
 
     while (now <= time) {
         if ((*code >> 15) != 0) {
-            if ((*code & 0xFF00) == 0x8000) {
+            if ((*code & MESS_CODE_MASK) == MESS_CODE_END) {
                 break;
             }
         } else {
@@ -425,14 +425,14 @@ void cMessDrawFont::drawMessage(u16 no, MESS_FONT_ENV *env, f32 x, f32 y, int ti
 }
 
 void cMessDrawFont::drawCode(MESS_FONT_ENV *env) {
-    switch (*m_pCode & 0xFF00) {
-    case 0xA800:
+    switch (*m_pCode & MESS_CODE_MASK) {
+    case MESS_CODE_ANSWER:
         drawSelect();
         break;
-    case 0x9300:
+    case MESS_CODE_NUMBER:
         drawNumber(env);
         break;
-    case 0x9400:
+    case MESS_CODE_SCROLL_MESS:
         drawScrollMess(env);
         break;
     }
@@ -525,23 +525,23 @@ int cMessDrawFont::setEnvCode(const u16 *code, MESS_FONT_ENV *env) {
     if ((*code >> 15) == 0) {
         return 0;
     }
-    switch (*code & 0xFF00) {
-    case 0xB000:
+    switch (*code & MESS_CODE_MASK) {
+    case MESS_CODE_FONT_SCALE:
         env->m_Scale = code[1] / 100.0f;
         return 1;
-    case 0xB200:
+    case MESS_CODE_FONT_COLOR:
         env->m_Color = (code[1] << 16) | code[2];
         return 1;
-    case 0xB300:
+    case MESS_CODE_FONT_COLOR_OFF:
         env->m_Color = MessFontColor[m_FontKind][m_Palette];
         return 1;
-    case 0xB600:
+    case MESS_CODE_FONT_PALETTE:
         env->m_Color = MessFontColor[m_FontKind][code[1]];
         return 1;
-    case 0xB700:
+    case MESS_CODE_FONT_BOLD:
         env->m_Flag |= MESS_FONT_ENV::FLAG_BOLD;
         return 1;
-    case 0xB800:
+    case MESS_CODE_FONT_BOLD_OFF:
         env->m_Flag &= ~MESS_FONT_ENV::FLAG_BOLD;
         return 1;
     }
@@ -621,14 +621,14 @@ f32 cMessDrawFont::getCodeWidth(const u16 *code, MESS_FONT_ENV *env) {
     f32 width;
 
     if ((*code >> 15) != 0) {
-        switch (*code & 0xFF00) {
-        case 0xA800:
+        switch (*code & MESS_CODE_MASK) {
+        case MESS_CODE_ANSWER:
             width = getScaleX(env) * 40.0f;
             break;
-        case 0x9300:
+        case MESS_CODE_NUMBER:
             width = getNumberWidth(getNumber(code), env);
             break;
-        case 0x9400:
+        case MESS_CODE_SCROLL_MESS:
             width = getMessageWidth(getScrollMessNo(), env);
             break;
         default:
@@ -649,14 +649,14 @@ f32 cMessDrawFont::getCodeHeight(const u16 *code, MESS_FONT_ENV *env) {
     f32 height;
 
     if ((*code >> 15) != 0) {
-        switch (*code & 0xFF00) {
-        case 0xA800:
+        switch (*code & MESS_CODE_MASK) {
+        case MESS_CODE_ANSWER:
             height = getScaleY(env) * 26.0f;
             break;
-        case 0x9300:
+        case MESS_CODE_NUMBER:
             height = getNumberHeight(getNumber(code), env);
             break;
-        case 0x9400:
+        case MESS_CODE_SCROLL_MESS:
             height = getMessageHeight(getScrollMessNo(), env);
             break;
         default:
@@ -683,14 +683,14 @@ f32 cMessDrawFont::getCodeLetterHeight(const u16 *code, MESS_FONT_ENV *env) {
     f32 height;
 
     if ((*code >> 15) != 0) {
-        switch (*code & 0xFF00) {
-        case 0xA800:
+        switch (*code & MESS_CODE_MASK) {
+        case MESS_CODE_ANSWER:
             height = getScaleY(env) * 26.0f;
             break;
-        case 0x9300:
+        case MESS_CODE_NUMBER:
             height = getNumberHeight(getNumber(code), env);
             break;
-        case 0x9400:
+        case MESS_CODE_SCROLL_MESS:
             height = getMessageHeight(getScrollMessNo(), env);
             break;
         default:
@@ -772,7 +772,7 @@ f32 cMessDrawFont::getMessageWidth(u16 no, MESS_FONT_ENV *env) {
 
     while (1) {
         if ((*code >> 15) != 0) {
-            if ((*code & 0xFF00) == 0x8000) {
+            if ((*code & MESS_CODE_MASK) == MESS_CODE_END) {
                 break;
             }
         } else {
@@ -789,7 +789,7 @@ f32 cMessDrawFont::getMessageHeight(u16 no, MESS_FONT_ENV *env) {
 
     while (1) {
         if ((*code >> 15) != 0) {
-            if ((*code & 0xFF00) == 0x8000) {
+            if ((*code & MESS_CODE_MASK) == MESS_CODE_END) {
                 break;
             }
         } else {
@@ -1222,10 +1222,10 @@ void MessScript::end() {
         }
         m_pVoiceData = 0;
         m_VoiceId = -1;
-        if (!getMessage()->isField0xbf0()) {
+        if (!getMessage()->isCamKeep()) {
             setCamera(0, 0);
         } else {
-            getMessage()->clearField0xbf0();
+            getMessage()->clearCamKeep();
         }
         onPageEnd();
         m_Flag &= ~FLAG_USED;

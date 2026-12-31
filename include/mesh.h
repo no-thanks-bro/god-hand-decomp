@@ -96,8 +96,24 @@ struct MESH_INFO {
     /* values of the bits of m_Flag for the meshes of a model. GUESS: the names */
     enum {
         ENV_MAP = 0x2000,          /* MESH::ENV_MAP */
+        NO_LIGHT = 0x100000,       /* MESH::NO_LIGHT */
         EXTRA_ENV_MAP = 0x200000,  /* the same, with cModel::MODEL_EXTRA_TEX */
         FAR_MESH = 0x1000000       /* drawn behind cModel::m_FarMeshNo, the others before it */
+    };
+
+    /* getKind(): the fog of a piece of the scenery, else MESH::FOG_... do not stand. GUESS: the names */
+    enum {
+        KIND_FOG_OFF = 0,
+        KIND_FOG_4 = 2,
+        KIND_FOG_2 = 3,
+        KIND_FOG_3 = 4,
+        KIND_FOG_5 = 5
+    };
+
+    /* the numbers of two more. GUESS: the names */
+    enum {
+        BIT_SCR_LIGHT = 3, /* MESH::SCR_LIGHT */
+        BIT_NO_DISP = 4    /* MESH::NO_DISP at first */
     };
 
     /* the numbers of 4 bits in m_Attr. GUESS: the name */

@@ -532,7 +532,7 @@ void cSescr::Move() {
             }
             m_SeId = 0;
         }
-    } else if (field_0x12 == 0) {
+    } else if (m_IsPause == 0) {
         moveSound();
     }
 }
