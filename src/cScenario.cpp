@@ -501,16 +501,16 @@ void cScenario::moveObjPos(cGameObj *obj, f32 x, f32 y, f32 z, f32 angY) {
     }
 }
 
-void cScenario::beginRoomJump(u8 a, u8 b, u32 c, u8 d) {
-    Door.setDoorJump(a, b, c, d);
+void cScenario::beginRoomJump(u8 no, u8 kind, u32 flag, u8 isNoMap) {
+    Door.setDoorJump(no, kind, flag, isNoMap);
 }
 
-void cScenario::beginRoomJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 b, u8 c) {
-    Door.setRoomJump(room, pos, angY, a, b, c);
+void cScenario::beginRoomJump(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap) {
+    Door.setRoomJump(room, pos, angY, kind, flag, isNoMap);
 }
 
-void cScenario::beginRoomJumpForce(u16 room, const cVec &pos, f32 angY, u8 a, u32 b, u8 c) {
-    Door.setJump(room, pos, angY, a, b, c);
+void cScenario::beginRoomJumpForce(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap) {
+    Door.setJump(room, pos, angY, kind, flag, isNoMap);
 }
 
 void cScenario::beginExtraGame(u16 room, const cVec &pos, f32 angY) {

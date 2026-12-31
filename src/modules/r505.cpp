@@ -136,7 +136,7 @@ void cR505::Move() {
         center -= front2 * 2.25f;
         int result = chack_point_line(center + side2, center - side2, pos);
         Sce()->debugPrint("cpl:%d", result);
-        if (g_SceAt.isHit(AT_ROOM, SCE_HIT_0) && result >= 0) {
+        if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) && result >= 0) {
             cVec point;
             GetPointCalcPointLine(center + side2, center - side2, pos, &point);
             player->m_pPos->x = point.x;
@@ -151,7 +151,7 @@ void cR505::Move() {
 
 /* shows the floor when the player comes near it */
 void cR505::ElectricDemoTask(cR505 *room) {
-    while (g_SceAt.isHit(AT_DEMO, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(AT_DEMO, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -200,7 +200,7 @@ void cR505::ElectricTask(cR505 *room) {
                 g_SceAt.SetEnable(AT_FLOOR0);
                 g_SceAt.SetEnable(AT_FLOOR1);
                 g_SceAt.SetEnable(AT_FLOOR2);
-                if (g_SceAt.isHit(AT_ROOM, SCE_HIT_0) || room->m_IsDemo) {
+                if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
                     Snd.SeCall(SE_BLK_2, 210, -1, -1, 0, 0);
                     Snd.SeCall(SE_BLK_2, 211, -1, -1, 0, 0);
                 }
@@ -258,13 +258,13 @@ void cR505::ElectricTask(cR505 *room) {
         if (room->m_BeepTime > 0.0f) {
             room->m_BeepTimer -= 1.0f;
             if (room->m_BeepTimer <= 0.0f) {
-                if (g_SceAt.isHit(AT_ROOM, SCE_HIT_0) || room->m_IsDemo) {
+                if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
                     Snd.SeCall(SE_BLK_2, 114, -1, -1, 0, 0);
                 }
                 room->m_BeepTimer = room->m_BeepTime;
             }
         } else if (room->m_BeepTime == -1.0f) {
-            if (g_SceAt.isHit(AT_ROOM, SCE_HIT_0) || room->m_IsDemo) {
+            if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
                 Snd.SeCall(SE_BLK_2, 116, -1, -1, 0, 0);
             }
             room->m_BeepTime = 0.0f;

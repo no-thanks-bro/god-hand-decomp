@@ -223,8 +223,8 @@ void cCoreSave::saveCasinoJump() {
         m_pSave->m_CasinoPosY = pJump->m_Pos[1];
         m_pSave->m_CasinoPosZ = pJump->m_Pos[2];
         m_pSave->m_CasinoAngY = pJump->m_AngY;
-        m_pSave->field_0x158 = pJump->field_0x12;
-        m_pSave->field_0x159 = pJump->field_0x13;
+        m_pSave->m_CasinoDoorNo = pJump->m_DoorNo;
+        m_pSave->m_CasinoKind = pJump->m_Kind;
         m_pSave->m_CasinoFlag = pJump->m_Flag;
     }
 }
@@ -237,8 +237,8 @@ void cCoreSave::loadCasinoJump() {
         jump.m_Pos[1] = m_pSave->m_CasinoPosY;
         jump.m_Pos[2] = m_pSave->m_CasinoPosZ;
         jump.m_AngY = m_pSave->m_CasinoAngY;
-        jump.field_0x12 = m_pSave->field_0x158;
-        jump.field_0x13 = m_pSave->field_0x159;
+        jump.m_DoorNo = m_pSave->m_CasinoDoorNo;
+        jump.m_Kind = m_pSave->m_CasinoKind;
         jump.m_Flag = m_pSave->m_CasinoFlag;
         Door.setCasinoJump(&jump);
     }

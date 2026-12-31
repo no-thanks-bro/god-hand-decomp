@@ -322,7 +322,7 @@ void cOmBase::setPickUpButton(f32 distance) {
         cVec d = *Getplayer()->getPos() - *getLockOnPos();
         if (d.magnitudeSq() < distance * distance) {
             if (Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getLockOnPos(), 75.0f * (PI / 180.0f))) {
-                g_ActBtn.set(SCE_PRIORITY_3, ACT_TYPE_PICK_UP, ACT_BTN_LEFT, 0, 0, ACT_FUNC_CALL);
+                g_ActBtn.set(SCE_PRIORITY_3, ACT_TYPE_PICK_UP_OBJ, ACT_BTN_LEFT, 0, 0, ACT_FUNC_CALL);
             }
         }
     }

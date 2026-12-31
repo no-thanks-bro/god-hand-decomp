@@ -165,7 +165,6 @@ public:
     cOmWeapon *m_pSubWeapon;     /* 0x68C: the arrow (OBJ_ID_OM7C) of OBJ_ID_OM7B and OM90 */
     cGameObj *m_pCenter;         /* 0x690: R1_ORBIT */
     f32 m_CenterAng;             /* 0x694 */
-    u8 field_0x698[0x8];         /* 0x698 */
     cVec m_CenterPos;            /* 0x6A0: its place against m_pCenter: the height in y, how far away it is in z */
     PIECE m_Piece[PIECE_NUM];    /* 0x6B0 */
     /* size 0x790 */

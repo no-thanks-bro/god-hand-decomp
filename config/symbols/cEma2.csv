@@ -10,10 +10,10 @@ main,0x286d10,R1_move_escape__5cEma2,ours
 main,0x287090,R1_move_poison__5cEma2,ours
 main,0x287268,R1_move_fire__5cEma2,ours
 main,0x2873b8,R1_move_switch__5cEma2,ours
-main,0x287e50,R1_move_08__5cEma2,ours
+main,0x287e50,R1_move_sink__5cEma2,ours
 main,0x2880c8,R1_move_09__5cEma2,ours
-main,0x288178,R1_move_10__5cEma2,ours
-main,0x288350,R1_move_11__5cEma2,ours
+main,0x288178,R1_move_escapeDie__5cEma2,ours
+main,0x288350,R1_move_waitEnemy__5cEma2,ours
 main,0x2884e0,R1_move_12__5cEma2,ours
 main,0x288570,R0_damage__5cEma2,ours
 main,0x288660,R1_damage_motion__5cEma2,ours

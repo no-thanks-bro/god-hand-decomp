@@ -4,6 +4,7 @@
 #include "cGame.h"
 #include "cMessage.h"
 #include "classFADE.h"
+#include "cSceAtManager.h"
 #include "cScenario.h"
 #include "cSnd.h"
 #include "cSubScr.h"
@@ -36,35 +37,35 @@ void cDoor::move() {
     }
 }
 
-void cDoor::setDoorJump(u8 no, u8 a, u32 flag, u8 c) {
-    if (getJumpData(no, a, flag, false, c) == 1) {
+void cDoor::setDoorJump(u8 no, u8 kind, u32 flag, u8 isNoMap) {
+    if (getJumpData(no, kind, flag, false, isNoMap) == 1) {
         setDoorJump();
     }
 }
 
-void cDoor::setRoomJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 flag, u8 c) {
+void cDoor::setRoomJump(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap) {
     m_Jump.m_RoomNo = room == Sys.m_RoomNo ? ROOM_SAME : room;
     m_Jump.m_Pos[0] = pos.x;
     m_Jump.m_Pos[1] = pos.y;
     m_Jump.m_Pos[2] = pos.z;
     m_Jump.m_AngY = angY;
-    m_Jump.field_0x12 = 0xFF;
-    m_Jump.field_0x13 = a;
+    m_Jump.m_DoorNo = 0xFF;
+    m_Jump.m_Kind = kind;
     m_Jump.m_Flag = flag;
-    m_IsNoMap = c;
+    m_IsNoMap = isNoMap;
     setDoorJump();
 }
 
-void cDoor::setJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 flag, u8 c) {
+void cDoor::setJump(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap) {
     m_Jump.m_RoomNo = room;
     m_Jump.m_Pos[0] = pos.x;
     m_Jump.m_Pos[1] = pos.y;
     m_Jump.m_Pos[2] = pos.z;
     m_Jump.m_AngY = angY;
-    m_Jump.field_0x12 = 0xFF;
-    m_Jump.field_0x13 = a;
+    m_Jump.m_DoorNo = 0xFF;
+    m_Jump.m_Kind = kind;
     m_Jump.m_Flag = flag;
-    m_IsNoMap = c;
+    m_IsNoMap = isNoMap;
     setDoorJump();
 }
 
@@ -123,7 +124,7 @@ void cDoor::jump() {
             Sce()->resetCam();
             m_Wait = 5;
             Sys.m_Unknown5BB = Sys.m_Unknown5B9;
-            Sys.m_Unknown5B9 = Sys.m_Unknown5BA = m_Jump.field_0x12;
+            Sys.m_Unknown5B9 = Sys.m_Unknown5BA = m_Jump.m_DoorNo;
             Sce()->execDoorExitFunc();
             if (Fade.m_Status && !(m_Jump.m_Flag & DOOR_NO_FADE_IN)) {
                 if (m_Jump.m_Flag & DOOR_FADE_WHITE) {
@@ -143,10 +144,10 @@ void cDoor::jump() {
     } else {
         Game.setStep(cGame::STEP_ROOM_EXIT);
         Sys.m_NextRoomNo = getRoomNo(m_Jump.m_RoomNo);
-        Sys.m_Unknown5B8 = m_Jump.field_0x13;
+        Sys.m_Unknown5B8 = m_Jump.m_Kind;
         Sys.m_NextPos.set(m_Jump.m_Pos[0], m_Jump.m_Pos[1], m_Jump.m_Pos[2]);
         Sys.m_NextAngY = m_Jump.m_AngY;
-        Sys.m_Unknown5BA = m_Jump.field_0x12;
+        Sys.m_Unknown5BA = m_Jump.m_DoorNo;
         bitOn(Sys.m_Flag5e4, cSys::FLAG5E4_ROOM_JUMP);
         bitOff(Sys.m_StopFlag, cSys::STOP_ACT_BTN);
         bitOff(Sys.m_StopFlag, cSys::STOP_SCE_AT);
@@ -174,24 +175,24 @@ void cDoor::jump() {
     }
 }
 
-int cDoor::getJumpData(u8 no, u8 a, u8 flag, bool force, u8 c) {
-    DOOR_DATA_HEAD *pHead = (DOOR_DATA_HEAD *)SearchData(Sys.m_pRoomData, "JMP", 0);
+int cDoor::getJumpData(u8 no, u8 kind, u8 flag, bool force, u8 isNoMap) {
+    SCE_JUMP_FILE *pFile = (SCE_JUMP_FILE *)SearchData(Sys.m_pRoomData, "JMP", 0);
     int result = 0;
-    if (pHead && no < pHead->m_Num) {
-        DOOR_DATA *pData = &pHead->m_Data[no];
+    if (pFile && no < pFile->m_Num) {
+        SCE_JUMP_POINT *pPoint = &pFile->m_Point[no];
         if (force == true) {
-            m_Jump.m_RoomNo = pData->m_RoomNo;
+            m_Jump.m_RoomNo = pPoint->m_RoomNo;
         } else {
-            m_Jump.m_RoomNo = pData->m_RoomNo == Sys.m_RoomNo ? ROOM_SAME : pData->m_RoomNo;
+            m_Jump.m_RoomNo = pPoint->m_RoomNo == Sys.m_RoomNo ? ROOM_SAME : pPoint->m_RoomNo;
         }
-        m_Jump.m_Pos[0] = pData->m_Pos[0] * 0.01f;
-        m_Jump.m_Pos[1] = pData->m_Pos[1] * 0.01f;
-        m_Jump.m_Pos[2] = pData->m_Pos[2] * 0.01f;
-        m_Jump.m_AngY = pData->m_AngY * 0.017453292f;
-        m_Jump.field_0x12 = pData->field_0x0a;
-        m_Jump.field_0x13 = a;
+        m_Jump.m_Pos[0] = pPoint->m_Pos[0] * 0.01f;
+        m_Jump.m_Pos[1] = pPoint->m_Pos[1] * 0.01f;
+        m_Jump.m_Pos[2] = pPoint->m_Pos[2] * 0.01f;
+        m_Jump.m_AngY = pPoint->m_AngY * 0.017453292f;
+        m_Jump.m_DoorNo = pPoint->m_No;
+        m_Jump.m_Kind = kind;
         m_Jump.m_Flag = flag;
-        m_IsNoMap = c;
+        m_IsNoMap = isNoMap;
         result = 1;
     }
     return result;
@@ -221,7 +222,7 @@ int cDoor::isJumpOk() {
     if (m_Jump.m_RoomNo == ROOM_SAME) {
         return 1;
     }
-    if (m_Jump.field_0x13 == 1) {
+    if (m_Jump.m_Kind == DOOR_JUMP::KIND_DIRECT) {
         return 1;
     }
     switch (m_MapStep) {
@@ -247,7 +248,7 @@ int cDoor::isJumpOk() {
         m_Jump.m_Pos[2] = CasinoPos[no].z;
         m_Jump.m_AngY = CasinoAng[no];
         m_Jump.m_RoomNo = 0;
-        m_Jump.field_0x12 = 0xFF;
+        m_Jump.m_DoorNo = 0xFF;
     } else if (!flagTest(&Sys.m_Flag584, cSys::FLAG584_LOADED) && Sys.m_RoomNo == 0 && m_Jump.m_RoomNo == 0x100) {
         m_Jump = m_CasinoJump;
     }
@@ -273,7 +274,7 @@ void cDoor::setCasinoJumpPoint(u16 room, u8 no) {
         m_CasinoJump.m_AngY = 0.0f;
     }
     m_CasinoJump.m_RoomNo = room;
-    m_CasinoJump.field_0x12 = 0xFF;
+    m_CasinoJump.m_DoorNo = 0xFF;
 }
 
 void cDoor::setCasinoJump(const DOOR_JUMP *pJump) {

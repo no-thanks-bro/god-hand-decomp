@@ -147,17 +147,17 @@ static void taskCheckStart() {
     g_SceAt.SetEnable(AT_CHECK_POINT);
     g_SceAt.SetEnable(AT_BACK);
     while (1) {
-        if (g_SceAt.isHit(AT_START, SCE_HIT_0)) {
+        if (g_SceAt.isHit(AT_START, SCE_HIT_IN)) {
             bitOn(&Sys.m_Flag5ec, NO5EC_START);
             Sce()->taskExec(taskStart, -1);
             break;
         }
-        if (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_0)) {
+        if (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_IN)) {
             bitOn(&Sys.m_Flag5ec, NO5EC_CHECK_POINT);
             Sce()->taskExec(taskCheckPoint, -1);
             break;
         }
-        if (g_SceAt.isHit(AT_BACK, SCE_HIT_0)) {
+        if (g_SceAt.isHit(AT_BACK, SCE_HIT_IN)) {
             bitOn(&Sys.m_Flag5ec, NO5EC_BACK);
             g_SceAt.SetDisable(AT_1);
             Sce()->taskExec(taskBack, -1);
@@ -259,7 +259,7 @@ static void taskLift() {
     Room()->m_pLift->m_pPos->set(19.7f, 10.0f, -100.0f);
     Room()->m_pLift->m_Rot.set(0.0f, PI * 1.5f, 0.0f);
     while (1) {
-        if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_DOORS) && (u32)getEmNum() < LIFT_EM_NUM && g_SceAt.isHit(AT_LIFT, SCE_HIT_0)) {
+        if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_DOORS) && (u32)getEmNum() < LIFT_EM_NUM && g_SceAt.isHit(AT_LIFT, SCE_HIT_IN)) {
             break;
         }
         Sce()->sleep(1);
@@ -365,7 +365,7 @@ static void taskSetBackEm() {
 
 /* two more enemies behind the door that the lever opened */
 static void taskNextEm() {
-    while (!g_SceAt.isHit(AT_NEXT_EM, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_NEXT_EM, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     cEmWrap em0(4);

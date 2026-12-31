@@ -55,7 +55,7 @@ void R806Move() {
 }
 
 void cR806::checkEvent32() {
-    while (g_SceAt.isHit(0, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     displayScrollLayer(30, false);

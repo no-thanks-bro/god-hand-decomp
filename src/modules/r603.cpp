@@ -74,8 +74,8 @@ static void taskBattle() {
     g_EmManage.CreateItem(em[last].getPos(), OBJ_ID_ITEM_KEY, 0);
     for (u32 i = 0; i < EM_NUM; i++) {
         cVec pos = em[i].getPos();
-        Room()->m_Mess[i].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
-        Room()->m_Mess[i].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Mess[i].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+        Room()->m_Mess[i].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         Room()->m_Mess[i].m_Mess.m_MessNo = 0x1002 + i;
         g_SceAt.addUnitData(&Room()->m_Mess[i], SCE_PRIORITY_1, 0, -1);
     }
@@ -105,7 +105,7 @@ static void taskGate() {
 }
 
 static void taskExit() {
-    while (!g_SceAt.isHit(0, SCE_HIT_0) && !g_SceAt.isHit(2, SCE_HIT_0) && !g_SceAt.isHit(3, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(0, SCE_HIT_IN) && !g_SceAt.isHit(2, SCE_HIT_IN) && !g_SceAt.isHit(3, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     g_SceAt.SetDisable((u16)0);

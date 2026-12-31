@@ -54,7 +54,7 @@ int cOmItem::Initialize() {
     m_pParent = 0;
     m_ParentPartsNo = 0;
     m_IsTaken = 0;
-    m_ActType = 0x31;
+    m_ActType = ACT_TYPE_NONE;
     m_IsPickUp = 0;
     m_IsNoNearFade = 0;
     switch (m_Id) {
@@ -74,7 +74,7 @@ int cOmItem::Initialize() {
     case OBJ_ID_ITEM_3DC:
     case 0x3DD:
         m_Scale.x = m_Scale.y = m_Scale.z = 1.5f;
-        m_ActType = 0;
+        m_ActType = ACT_TYPE_OPEN;
         bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
         break;
     case 0x3ED:

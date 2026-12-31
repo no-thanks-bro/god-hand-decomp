@@ -155,8 +155,8 @@ void setHmMess(_R600_MESS_HIT *hit) {
     cEmWrap em(hit->m_EmNo);
     cVec pos(ZeroVec);
 
-    hit->m_Unit.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-    hit->m_Unit.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+    hit->m_Unit.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+    hit->m_Unit.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
     hit->m_Unit.m_Mess.m_MessNo = hit->m_MessNo;
     g_SceAt.addUnitData(&hit->m_Unit, SCE_PRIORITY_1, g_EmManage.GetEm(em.m_No), -1);
     Sce()->taskExec((void *)taskHmMess, hit, -1);

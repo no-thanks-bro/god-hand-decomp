@@ -146,7 +146,7 @@ void cEmad::checkEnter() {
     if (fpuAbs(Getplayer()->getPos()->y - getPos()->y) < 2.0f && capVu0LengthSq(dist) < 3.0f * 3.0f
         && Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getPos(), 110.0f * PI / 180.0f)
         && !ChkLine(*Getplayer()->getPos(), *getPos(), 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_14, ACT_BTN_TYPE_0, (void *)enter, this, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_TALK, ACT_BTN_TYPE_0, (void *)enter, this, ACT_FUNC_CALL);
     }
 }
 

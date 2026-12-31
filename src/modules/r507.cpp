@@ -91,7 +91,7 @@ void cR507::Move() {
 
 void cR507::TrigRoom1Task() {
     cR507 *room = Room();
-    while (g_SceAt.isHit(0, SCE_HIT_0) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    while (g_SceAt.isHit(0, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -120,7 +120,7 @@ void cR507::TrigRoom1Task() {
 
 void cR507::TrigRoom2Task() {
     cR507 *room = Room();
-    while (g_SceAt.isHit(2, SCE_HIT_0) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    while (g_SceAt.isHit(2, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -149,7 +149,7 @@ void cR507::TrigRoom2Task() {
 
 void cR507::TrigRoad1Task() {
     cR507 *room = Room();
-    while (g_SceAt.isHit(3, SCE_HIT_0) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    while (g_SceAt.isHit(3, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -184,7 +184,7 @@ int cR507::NumberEm() {
 }
 
 void cR507::Trig4Task() {
-    while (g_SceAt.isHit(4, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(4, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em0(12);
@@ -197,7 +197,7 @@ void cR507::Trig4Task() {
 }
 
 void cR507::Trig5Task() {
-    while (g_SceAt.isHit(5, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(5, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em0(6);

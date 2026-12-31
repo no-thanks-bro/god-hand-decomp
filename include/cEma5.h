@@ -18,7 +18,7 @@ public:
     enum {
         EMA_FAR_FADE = 1,         /* it fades out when it is far away */
         EMA_NO_WALL = 0x20,       /* no check of the walls in this frame */
-        EMA_40 = 0x40,
+        EMA_NO_THANK = 0x40,
         EMA_NO_GROUND = 0x10000   /* no check of the ground in this frame */
     };
     /* m_Rno0 */
@@ -54,7 +54,6 @@ public:
 
     cDamageTake *m_pDamageTake; /* 0x670 */
     int m_DamageTakeColl[4];    /* 0x674 */
-    u8 field_0x684[0xC];        /* 0x684 */
     GP_KAGE_WORK m_KageWork[2]; /* 0x690 */
     SET_EM_DATA m_Set;          /* 0x1530 */
     cVec field_0x1570;          /* 0x1570 */

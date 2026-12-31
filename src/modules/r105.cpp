@@ -198,7 +198,7 @@ static void taskGate() {
             if (!em1.isDead()) {
                 num++;
             }
-            if (num < 2 && !g_SceAt.isHit(AT_GATE, SCE_HIT_0) && Sce()->isEventStartOk() == 1) {
+            if (num < 2 && !g_SceAt.isHit(AT_GATE, SCE_HIT_IN) && Sce()->isEventStartOk() == 1) {
                 break;
             }
             Sce()->sleep(1);
@@ -251,7 +251,7 @@ static void taskGate() {
 /* the first two run to the player when he comes in */
 static void taskStart() {
     Sce()->sleep(1);
-    while (g_SceAt.isHit(AT_START, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(AT_START, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em0(3);

@@ -114,14 +114,14 @@ static void taskGuard() {
 
 static void taskSave() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOOR)) {
-        while (!g_SceAt.isHit(AT_DOOR, SCE_HIT_0)) {
+        while (!g_SceAt.isHit(AT_DOOR, SCE_HIT_IN)) {
             Sce()->sleep(1);
         }
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DOOR;
         SaveManager()->setCheckPoint(false, 0, 0);
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BRIDGE)) {
-        while (!g_SceAt.isHit(AT_BRIDGE, SCE_HIT_0)) {
+        while (!g_SceAt.isHit(AT_BRIDGE, SCE_HIT_IN)) {
             Sce()->sleep(1);
         }
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BRIDGE;
@@ -169,7 +169,7 @@ static void initBridge() {
 
 /* the enemy 1 runs to the lever, then the bridge comes down */
 static void taskBridge() {
-    while (!g_SceAt.isHit(AT_LEVER, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_LEVER, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     cEmWrap em0(0);

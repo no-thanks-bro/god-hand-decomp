@@ -168,7 +168,7 @@ void R600End() {
 /* the enemies on the way, one after the other */
 static void taskStartEm() {
     while (1) {
-        if (g_SceAt.isHit(AT_START_0, SCE_HIT_0)) {
+        if (g_SceAt.isHit(AT_START_0, SCE_HIT_IN)) {
             cEmWrap em(61);
             em.StartAction();
             cEm00 *obj = EmManage().GetEm(em.getNo());
@@ -178,7 +178,7 @@ static void taskStartEm() {
         Sce()->sleep(1);
     }
     while (1) {
-        if (g_SceAt.isHit(AT_START_1, SCE_HIT_0)) {
+        if (g_SceAt.isHit(AT_START_1, SCE_HIT_IN)) {
             cEmWrap ems[] = {59, 60, 62, 63};
             for (int i = 0; i < 4; i++) {
                 ems[i].StartAction();
@@ -193,7 +193,7 @@ static void taskStartEm() {
 }
 
 static void taskBattle1() {
-    while (!g_SceAt.isHit(AT_BATTLE_1, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_BATTLE_1, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     g_SceAt.SetDisable(AT_BATTLE_1);
@@ -213,7 +213,7 @@ static void taskBattle1() {
                 num++;
             }
         }
-        if (num >= 2 || g_SceAt.isHit(AT_DOOR, SCE_HIT_0)) {
+        if (num >= 2 || g_SceAt.isHit(AT_DOOR, SCE_HIT_IN)) {
             break;
         }
         Sce()->sleep(1);
@@ -275,7 +275,7 @@ static void taskBattle1() {
 }
 
 static void taskCheckBattle2() {
-    while (!g_SceAt.isHit(AT_BATTLE_2, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_BATTLE_2, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     g_SceAt.SetDisable(AT_BATTLE_2);
@@ -371,7 +371,7 @@ static void taskStartLeader() {
     Sce()->sleep(1);
     cEmWrap em(17);
     while (1) {
-        if (em.CkActive() || bitCk(&Sys.m_Flag5ec, BIT_BATTLE_2_END) || g_SceAt.isHit(AT_LEADER, SCE_HIT_0)) {
+        if (em.CkActive() || bitCk(&Sys.m_Flag5ec, BIT_BATTLE_2_END) || g_SceAt.isHit(AT_LEADER, SCE_HIT_IN)) {
             if (!em.CkActive()) {
                 em.StartAction();
                 em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
@@ -410,7 +410,7 @@ static void taskLastEm() {
 }
 
 static void taskCheckEnd() {
-    while (!g_SceAt.isHit(AT_END, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_END, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     g_SceAt.SetDisable(AT_END);

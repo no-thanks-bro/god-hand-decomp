@@ -84,9 +84,9 @@ public:
     void endMess();
     void waitMess();
     void moveObjPos(cGameObj *obj, f32 a, f32 b, f32 c, f32 d);
-    void beginRoomJump(u8 a, u8 b, u32 c, u8 d);
-    void beginRoomJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 b, u8 c);
-    void beginRoomJumpForce(u16 room, const cVec &pos, f32 angY, u8 a, u32 b, u8 c);
+    void beginRoomJump(u8 no, u8 kind, u32 flag, u8 isNoMap); /* as those of cDoor */
+    void beginRoomJump(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap);
+    void beginRoomJumpForce(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap);
     void beginExtraGame(u16 room, const cVec &pos, f32 angY); /* a room inside this one; the player comes back */
     void endExtraGame();
     void beginCasinoBattle();

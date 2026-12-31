@@ -148,7 +148,7 @@ void cOm51::movePiece() {
     case PIECE_LIE: {
         cVec vec = *Getplayer()->getPos() - *getPos();
         if (vec.magnitudeSq() < 9.0f) {
-            g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_2, ACT_BTN_TYPE_0, (void *)actRead, this, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_CHECK, ACT_BTN_TYPE_0, (void *)actRead, this, ACT_FUNC_CALL);
         }
         break;
     }

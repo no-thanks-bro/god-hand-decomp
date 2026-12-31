@@ -73,9 +73,9 @@ void cOm4f::R0_wait() {
         if (height < 2.0f && vec.magnitudeSq() < 1.5f * 1.5f) {
             if (Dest_ck(posPl, Getplayer()->getRot()->y, pos, 75.0f * (PI / 180.0f))) {
                 if (!isOpen()) {
-                    g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_30, ACT_BTN_TYPE_0, (void *)actOpen, this, ACT_FUNC_CALL);
+                    g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_SWITCH_ON, ACT_BTN_TYPE_0, (void *)actOpen, this, ACT_FUNC_CALL);
                 } else {
-                    g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_31, ACT_BTN_TYPE_0, (void *)actClose, this, ACT_FUNC_CALL);
+                    g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_SWITCH_OFF, ACT_BTN_TYPE_0, (void *)actClose, this, ACT_FUNC_CALL);
                 }
             }
         }

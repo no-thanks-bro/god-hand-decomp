@@ -68,7 +68,7 @@ void cR500::QuoitsEventTask() {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_GOLD;
         SaveManager()->setCheckPoint(false, 0, 0);
     }
-    while (!g_SceAt.isHit(0, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(0, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -131,7 +131,7 @@ void cR500::QuoitsEventEnemy() {
     em1.StartAction();
     em2.StartAction();
     while (1) {
-        if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_FAILED) && !g_SceAt.isHit(2, SCE_HIT_0)) {
+        if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_FAILED) && !g_SceAt.isHit(2, SCE_HIT_IN)) {
             Sce()->sleep(1);
         } else {
             break;

@@ -30,82 +30,83 @@ enum eSceAt_id {
 
 /* bits */
 enum eAreaHitType {
-    AREA_HIT_0,
-    AREA_HIT_1,     /* the point in front of the player counts, not the player's own place */
-    AREA_HIT_ANGLE, /* the player must look in the direction of the area */
+    AREA_HIT_PLAYER, /* the own place of the player counts */
+    AREA_HIT_FRONT,  /* the point in front of the player counts, not the player's own place */
+    AREA_HIT_ANGLE,  /* the player must look in the direction of the area */
     AREA_HIT_FRONT_ANGLE
 };
 
 /* bits: when the unit does something */
 enum eAreaTrgType {
-    AREA_TRG_NONE = 0,    /* AtDataSet_exec: stays as it is */
-    AREA_TRG_IN = 0x1,    /* the player is in the area */
-    AREA_TRG_PUSH = 0x2,  /* and pushes the button */
-    AREA_TRG_HOLD = 0x4,  /* and holds it */
-    AREA_TRG_8 = 0x8,     /* the action button is shown and does it */
+    AREA_TRG_NONE = 0,      /* AtDataSet_exec: stays as it is */
+    AREA_TRG_IN = 0x1,      /* the player is in the area */
+    AREA_TRG_PUSH = 0x2,    /* and pushes the button */
+    AREA_TRG_HOLD = 0x4,    /* and holds it */
+    AREA_TRG_ACT_BTN = 0x8, /* the action button is shown and does it */
     AREA_TRG_ENTER = 0x10,
     AREA_TRG_LEAVE = 0x20,
-    AREA_TRG_40 = 0x40,   /* HIT_BIT_5 is on */
-    AREA_TRG_ONCE = 0x80  /* the unit is switched off then */
+    AREA_TRG_40 = 0x40,     /* HIT_BIT_5 is on */
+    AREA_TRG_ONCE = 0x80    /* the unit is switched off then */
 };
 
+/* what the action button does. Its text is the message cCockActButton::MESS_ACT_TYPE and this number; the names are those texts */
 enum eActType {
-    ACT_TYPE_0,
-    ACT_TYPE_1,
-    ACT_TYPE_2,
-    ACT_TYPE_3,
-    ACT_TYPE_4,
-    ACT_TYPE_5,
-    ACT_TYPE_6,
-    ACT_TYPE_7,
-    ACT_TYPE_8,
-    ACT_TYPE_9,
-    ACT_TYPE_10,
-    ACT_TYPE_11,
-    ACT_TYPE_12,
-    ACT_TYPE_13,
-    ACT_TYPE_14,
-    ACT_TYPE_15,
-    ACT_TYPE_16,
-    ACT_TYPE_17,
-    ACT_TYPE_18,
-    ACT_TYPE_19,
-    ACT_TYPE_20,
-    ACT_TYPE_21,
-    ACT_TYPE_22,
-    ACT_TYPE_23,
-    ACT_TYPE_24,
-    ACT_TYPE_25,
-    ACT_TYPE_26,
-    ACT_TYPE_PICK_UP, /* an object, cOmBase::setPickUpButton */
-    ACT_TYPE_28,
-    ACT_TYPE_29,
-    ACT_TYPE_30,
-    ACT_TYPE_31,
-    ACT_TYPE_JUMP,    /* a door */
-    ACT_TYPE_33,
-    ACT_TYPE_34,
-    ACT_TYPE_35,
-    ACT_TYPE_36,
-    ACT_TYPE_37, /* a throw of an enemy that the player answers */
-    ACT_TYPE_38,
-    ACT_TYPE_39,
+    ACT_TYPE_OPEN,
+    ACT_TYPE_PICK_UP_ITEM,
+    ACT_TYPE_CHECK,
+    ACT_TYPE_KICK,
+    ACT_TYPE_STOMP,
+    ACT_TYPE_AIR_ATTACK,
+    ACT_TYPE_PICK_UP,
+    ACT_TYPE_CARRY,
+    ACT_TYPE_JUMP_UP,
+    ACT_TYPE_JUMP_DOWN,
+    ACT_TYPE_GO_UP,
+    ACT_TYPE_GO_DOWN,
+    ACT_TYPE_COUNTER,
+    ACT_TYPE_SUPLEX,
+    ACT_TYPE_TALK,
+    ACT_TYPE_STAKE_DRIVER,
+    ACT_TYPE_STINGER,
+    ACT_TYPE_POKE_OF_GOD, /* a weak enemy, actCatchWeak */
+    ACT_TYPE_PUMMEL,
+    ACT_TYPE_ESCAPE, /* this, the next one and ACT_TYPE_PICK_UP_OBJ have a picture and no text. GUESS: the names */
+    ACT_TYPE_MASH,
+    ACT_TYPE_SLOT_MACHINE,
+    ACT_TYPE_COBRA_TWIST,
+    ACT_TYPE_PULL_OUT,
+    ACT_TYPE_DOG_RACE,
+    ACT_TYPE_POKER,
+    ACT_TYPE_SPANKING,
+    ACT_TYPE_PICK_UP_OBJ, /* an object, cOmBase::setPickUpButton */
+    ACT_TYPE_BLACKJACK,
+    ACT_TYPE_SHOP,
+    ACT_TYPE_SWITCH_ON,
+    ACT_TYPE_SWITCH_OFF,
+    ACT_TYPE_NEXT_AREA, /* a door */
+    ACT_TYPE_AVOID,
+    ACT_TYPE_JUMP,
+    ACT_TYPE_IGNITE,
+    ACT_TYPE_FIGHTING_RING,
+    ACT_TYPE_AVOID_THROW, /* the same text as ACT_TYPE_AVOID: a throw of an enemy that the player answers */
+    ACT_TYPE_GORILLA_SUPLEX,
+    ACT_TYPE_EXIT_CASINO,
     ACT_TYPE_TUTORIAL, /* a text at a sign, cOmeb */
-    ACT_TYPE_41,
-    ACT_TYPE_42, /* an enemy that sits, cEm00::R1_sitChair */
-    ACT_TYPE_43,
-    ACT_TYPE_44,
-    ACT_TYPE_45,
-    ACT_TYPE_46,
-    ACT_TYPE_47,
+    ACT_TYPE_RADIO,
+    ACT_TYPE_SPARRING, /* an enemy that sits, cEm00::R1_sitChair */
+    ACT_TYPE_PRACTICE,
+    ACT_TYPE_EXIT_PRACTICE,
+    ACT_TYPE_TELEVISION,
+    ACT_TYPE_JUKEBOX,
+    ACT_TYPE_CHANGE_COSTUME,
     ACT_TYPE_48,
     ACT_TYPE_NONE,
     ACT_TYPE_REEL /* GUESS: the name; the wheel of the god blows */
 };
 
 enum eAreaType {
-    AREA_TYPE_0,
-    AREA_TYPE_1
+    AREA_TYPE_NONE,
+    AREA_TYPE_QUAD
 };
 
 /* which list of cSceAtManager a unit is in */
@@ -124,14 +125,14 @@ enum eScePriority {
 
 /* what cSceAtUnit::isHit asks for */
 enum eScehitType {
-    SCE_HIT_0, /* the player is in the area */
-    SCE_HIT_1, /* came in */
-    SCE_HIT_2, /* went out */
-    SCE_HIT_3, /* came in or went out */
-    SCE_HIT_4, /* pushed the button in it */
-    SCE_HIT_5, /* the same, and is in it now */
+    SCE_HIT_IN,          /* the player is in the area */
+    SCE_HIT_ENTER,       /* came in */
+    SCE_HIT_LEAVE,       /* went out */
+    SCE_HIT_ENTER_LEAVE, /* came in or went out */
+    SCE_HIT_PUSH,        /* pushed the button in it */
+    SCE_HIT_PUSH_IN,     /* the same, and is in it now */
     SCE_HIT_6,
-    SCE_HIT_7  /* the unit did something */
+    SCE_HIT_EXEC         /* the unit did something */
 };
 
 /* GUESS: the name of this class; an area of the sounds: a shape with four corners, a circle or a sphere */
@@ -216,7 +217,6 @@ public:
     cObj *m_pObj;         /* 0x48 the object it moves with */
     s16 m_PartsNo;        /* 0x4C the part of the object, -1: the object itself */
     u8 m_TrgTypeOld;      /* 0x4E given back by AtDataReset */
-    u8 field_0x4f;        /* 0x4F */
     u32 m_HitFlag;        /* 0x50 */
     u8 m_ActType2;        /* 0x54 eActType */
     u8 field_0x55[0x7];   /* 0x55 */
@@ -224,7 +224,7 @@ public:
     union {
         struct Jump {
             u8 field_0x5c[0x2];   /* 0x5C */
-            u8 field_0x5e;        /* 0x5E */
+            u8 m_DoorKind;        /* 0x5E DOOR_JUMP::m_Kind */
             u8 field_0x5f[0x11];  /* 0x5F */
             void *m_pDoorArg;     /* 0x70 SetDoorFunc */
             void *m_pDoorFunc;    /* 0x74 */
@@ -278,8 +278,7 @@ struct SCE_JUMP_POINT {
     s16 m_Pos[3];    /* 0x00 where the player comes out */
     s16 m_AngY;      /* 0x06 in degrees */
     s16 m_RoomNo;    /* 0x08 */
-    s8 m_No;         /* 0x0A */
-    u8 field_0x0b;   /* 0x0B */
+    s8 m_No;         /* 0x0A the door of that room */
     s16 m_DoorPos[3]; /* 0x0C */
     u16 m_DoorAngY;  /* 0x12 */
 };
@@ -353,7 +352,7 @@ public:
     cSceAtUnit *m_pSclUnit;    /* 0x01C */
     u32 m_Ot[SCE_PRIORITY_NUM]; /* 0x020 */
     cSceAtUnit *m_pAt5;        /* 0x060 */
-    u8 field_0x64;             /* 0x064 */
+    u8 m_At8Value;             /* 0x064: m_Enter or m_Leave of the unit of the kind SCE_AT_8 that the player came into or left */
     u32 *m_pDispFlag;          /* 0x068 0: everything is shown */
     u32 *field_0x6c;           /* 0x06C */
     void *m_pAt8;              /* 0x070 */

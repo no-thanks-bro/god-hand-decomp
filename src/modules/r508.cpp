@@ -82,7 +82,7 @@ void cR508::checkBridge() {
 }
 
 void cR508::ShipCheckTask() {
-    while (!g_SceAt.isHit(0, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(0, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();

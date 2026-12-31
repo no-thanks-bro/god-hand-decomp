@@ -1831,14 +1831,14 @@ void cR501::VillagerTask(cR501 *room) {
     cSceAtUnit unit;
     {
         cVec pos(em.getPos());
-        unit.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        unit.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        unit.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        unit.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
     }
     unit.m_Mess.m_MessNo = 0x1005;
     g_SceAt.addUnitData(&unit, SCE_PRIORITY_1, 0, -1);
     while (!em.isDead() && room->m_IsVillager) {
         cVec pos(em.getPos());
-        unit.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        unit.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         Sce()->sleep(1);
     }
     g_SceAt.delUnitData(&unit);

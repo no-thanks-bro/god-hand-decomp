@@ -294,15 +294,15 @@ static void taskBattle() {
     Snd.SetBgmState(BGM_STATE_0);
     {
         cVec pos(em0.getPos());
-        Room()->m_Mess[0].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
-        Room()->m_Mess[0].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Mess[0].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+        Room()->m_Mess[0].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         Room()->m_Mess[0].m_Mess.m_MessNo = 0x1000;
         g_SceAt.addUnitData(&Room()->m_Mess[0], SCE_PRIORITY_1, 0, -1);
     }
     {
         cVec pos(em1.getPos());
-        Room()->m_Mess[1].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
-        Room()->m_Mess[1].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Mess[1].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+        Room()->m_Mess[1].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         Room()->m_Mess[1].m_Mess.m_MessNo = 0x1001;
         g_SceAt.addUnitData(&Room()->m_Mess[1], SCE_PRIORITY_1, 0, -1);
     }

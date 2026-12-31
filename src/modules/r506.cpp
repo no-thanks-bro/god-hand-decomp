@@ -96,16 +96,16 @@ void cR506::DropTask(cR506 *room) {
     SaveManager()->setCheckPoint(false, 0, 0);
     {
         cVec pos = em0.getPos();
-        room->m_Mess0.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
-        room->m_Mess0.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        room->m_Mess0.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+        room->m_Mess0.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         room->m_Mess0.m_Mess.m_MessNo = 0x1003;
         g_SceAt.addUnitData(&room->m_Mess0, SCE_PRIORITY_1, 0, -1);
         g_SceAt.AtDataSet_exec(&room->m_Mess0, -1, (void *)BrotherTask, room, AREA_TRG_NONE);
     }
     {
         cVec pos = em1.getPos();
-        room->m_Mess1.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
-        room->m_Mess1.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        room->m_Mess1.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+        room->m_Mess1.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         room->m_Mess1.m_Mess.m_MessNo = 0x1004;
         g_SceAt.addUnitData(&room->m_Mess1, SCE_PRIORITY_1, 0, -1);
     }
@@ -164,8 +164,8 @@ void cR506::BrotherEventTask(cR506 *room) {
 
 void cR506::SetRavelBrosMessage(const cVec &emPos) {
     cVec pos = emPos;
-    m_MessBrother.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
-    m_MessBrother.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+    m_MessBrother.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+    m_MessBrother.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
     m_MessBrother.m_Mess.m_MessNo = 0x1005;
     g_SceAt.addUnitData(&m_MessBrother, SCE_PRIORITY_1, 0, -1);
 }

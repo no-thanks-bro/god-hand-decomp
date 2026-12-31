@@ -42,7 +42,7 @@ void R403Move() {
 void cR403::checkBattle() {
     displayScrollLayer(3, false);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
-        while (g_SceAt.isHit(0, SCE_HIT_0) != 1) {
+        while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
             Sce()->sleep(1);
         }
         while (!Sce()->isEventStartOk()) {

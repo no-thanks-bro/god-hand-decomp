@@ -153,21 +153,21 @@ void cSceAtUnit::getCenterPos(cVec &pos) {
 int cSceAtUnit::isHit(eScehitType type) {
     u32 *flag = &m_HitFlag;
     switch (type) {
-    case SCE_HIT_0:
+    case SCE_HIT_IN:
         return bitCkTop(flag, HIT_BIT_ON);
-    case SCE_HIT_1:
+    case SCE_HIT_ENTER:
         return bitCkTop(flag, HIT_BIT_ENTER);
-    case SCE_HIT_2:
+    case SCE_HIT_LEAVE:
         return bitCkTop(flag, HIT_BIT_LEAVE);
-    case SCE_HIT_3:
+    case SCE_HIT_ENTER_LEAVE:
         return bitCkTop(flag, HIT_BIT_ON) != bitCkTop(flag, HIT_BIT_OLD);
-    case SCE_HIT_4:
+    case SCE_HIT_PUSH:
         return bitCkTop(flag, HIT_BIT_PUSH);
-    case SCE_HIT_5:
+    case SCE_HIT_PUSH_IN:
         return bitCkTop(flag, HIT_BIT_ON) && bitCkTop(flag, HIT_BIT_PUSH);
     case SCE_HIT_6:
         return bitCkTop(flag, HIT_BIT_5);
-    case SCE_HIT_7:
+    case SCE_HIT_EXEC:
         return bitCkTop(flag, HIT_BIT_EXEC);
     }
     return 0;
@@ -214,7 +214,7 @@ void cSceAtManager::roomInit() {
     m_pDispFlag = 0;
     field_0x6c = 0;
     m_pAt8 = 0;
-    field_0x64 = 0;
+    m_At8Value = 0;
 }
 
 void cSceAtManager::roomExit() {
@@ -258,7 +258,7 @@ void cSceAtManager::makeJumpUnit() {
         m_pJumpUnit[num]->m_Dir = ang / 2;
         m_pJumpUnit[num]->m_DirRange = 40;
         cVec pos(point->m_DoorPos[0] * 0.01f, point->m_DoorPos[1] * 0.01f, point->m_DoorPos[2] * 0.01f);
-        m_pJumpUnit[num]->AreaSet(pos, 3.0f, 3.0f, AREA_TYPE_1);
+        m_pJumpUnit[num]->AreaSet(pos, 3.0f, 3.0f, AREA_TYPE_QUAD);
         m_pJumpUnit[num]->m_Jump.m_JumpNo = i;
         addOt(&m_Ot[SCE_PRIORITY_4], m_pJumpUnit[num]);
         num++;
@@ -271,7 +271,7 @@ void cSceAtManager::move() {
         m_pDispFlag = 0;
         field_0x6c = 0;
         m_pAt8 = 0;
-        field_0x64 = 0;
+        m_At8Value = 0;
         hitCheckAll();
     }
 }
@@ -408,7 +408,7 @@ int cSceAtManager::hitCheckAll() {
             }
         }
         int id = unit->m_pExecFunc ? SCE_AT_FUNC : unit->m_Id;
-        if (unit->m_TrgType & AREA_TRG_8) {
+        if (unit->m_TrgType & AREA_TRG_ACT_BTN) {
             if (isActBtnOk(unit) == 1) {
                 if (id == SCE_AT_BUTTON) {
                     g_ActBtn.set((eScePriority)unit->m_Priority, (eActType)unit->m_ActType, ACT_BTN_TYPE_0, unit->m_Button.m_pFunc,
@@ -470,7 +470,7 @@ int cSceAtManager::hitCheckUnit(cSceAtUnit *unit, const cVec &front, const cVec 
         }
     }
     int isHit;
-    if (unit->m_HitType != AREA_HIT_0) {
+    if (unit->m_HitType != AREA_HIT_PLAYER) {
         isHit = area.HitCheck(front);
     } else {
         isHit = area.HitCheck(pos);
@@ -563,7 +563,7 @@ static int execJump(cSceAtUnit *unit, u32 trg) {
     cSceAtUnit::Jump *jump = &unit->m_Jump;
     if (!flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         cDoor *door = &Door;
-        if (!door->getJumpData(jump->m_JumpNo, jump->field_0x5e, 2, false, 0)) {
+        if (!door->getJumpData(jump->m_JumpNo, jump->m_DoorKind, 2, false, 0)) {
             return 0;
         }
         switch (jump->m_Kind) {
@@ -668,9 +668,9 @@ static int exec8(cSceAtUnit *unit, u32 trg) {
     if (!g_SceAt.m_pAt8) {
         if (trg & AREA_TRG_ENTER) {
             g_SceAt.m_pAt8 = &unit->m_At8;
-            g_SceAt.field_0x64 = unit->m_At8.m_Enter;
+            g_SceAt.m_At8Value = unit->m_At8.m_Enter;
         } else if (trg & AREA_TRG_LEAVE) {
-            g_SceAt.field_0x64 = unit->m_At8.m_Leave;
+            g_SceAt.m_At8Value = unit->m_At8.m_Leave;
         } else {
             g_SceAt.m_pAt8 = &unit->m_At8;
         }
@@ -926,9 +926,9 @@ void cSceAtManager::initUnit() {
     while ((unit = getNext(unit)) != 0) {
         switch (unit->m_Id) {
         case SCE_AT_MESS:
-            if (!(unit->m_TrgType & AREA_TRG_8)) {
-                unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_8;
-                unit->m_ActType = ACT_TYPE_2;
+            if (!(unit->m_TrgType & AREA_TRG_ACT_BTN)) {
+                unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
+                unit->m_ActType = ACT_TYPE_CHECK;
                 unit->m_Priority = SCE_PRIORITY_1;
                 if (unit->m_Mess.m_CamNo) {
                     char name[16];
@@ -943,12 +943,12 @@ void cSceAtManager::initUnit() {
             unit->m_TrgType = AREA_TRG_IN;
             break;
         case SCE_AT_JUMP:
-            if (!(unit->m_TrgType & AREA_TRG_8)) {
+            if (!(unit->m_TrgType & AREA_TRG_ACT_BTN)) {
                 switch (unit->m_Jump.m_Kind) {
                 case 0:
                 default:
-                    unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_8;
-                    unit->m_ActType = ACT_TYPE_JUMP;
+                    unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
+                    unit->m_ActType = ACT_TYPE_NEXT_AREA;
                     unit->m_Priority = SCE_PRIORITY_4;
                     break;
                 case cSceAtUnit::JUMP_KIND_UP:
@@ -967,9 +967,9 @@ void cSceAtManager::initUnit() {
             initAt9(unit);
             break;
         case SCE_AT_10:
-            if (!(unit->m_TrgType & AREA_TRG_8)) {
-                unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_8;
-                unit->m_ActType = ACT_TYPE_2;
+            if (!(unit->m_TrgType & AREA_TRG_ACT_BTN)) {
+                unit->m_TrgType = (unit->m_TrgType & AREA_TRG_ONCE) | AREA_TRG_ACT_BTN;
+                unit->m_ActType = ACT_TYPE_CHECK;
                 unit->m_Priority = SCE_PRIORITY_4;
             }
             break;

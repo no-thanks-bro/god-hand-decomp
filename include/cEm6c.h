@@ -11,6 +11,36 @@ class cEm00;
 
 class cEm6c : public cEmBase {
 public:
+    /* m_Rno0 */
+    enum {
+        R0_MOVE,
+        R0_DAMAGE,
+        R0_DIE
+    };
+    /* m_Rno1 in R0_move. GUESS: the names, after the states of m_pParent (cEm00::R1_...) that begin them */
+    enum {
+        MOVE_STAND,
+        MOVE_TAUNT,
+        MOVE_BLOW,
+        MOVE_MOVE_TO_PLAYER,
+        MOVE_PARENT_SHOOT,
+        MOVE_CATCH,
+        MOVE_CHANGE_SIDE,
+        MOVE_BLOW2,
+        MOVE_TURN_BLOW,
+        MOVE_CALL_EM20,
+        MOVE_DAMAGE_PARENT,
+        MOVE_DAMAGE_DIR,
+        MOVE_CATCHED28,
+        MOVE_DIZZY,
+        MOVE_CATCHED39
+    };
+    /* m_Rno1 in R0_die. GUESS: the names, as in cEm32 */
+    enum {
+        DIE_MOTION,
+        DIE_FADE
+    };
+
     cEm6c();
     virtual ~cEm6c();
     virtual int Initialize();
@@ -18,59 +48,58 @@ public:
     virtual void Move();
     void checkDamage();
     void R0_move();
-    void R1_move_00();
-    void R1_move_01();
-    void R1_move_02();
-    void R1_move_03();
-    void R1_move_04();
-    void R1_move_05();
-    void R1_move_06();
-    void R1_move_07();
-    void R1_move_08();
-    void R1_move_09();
-    void R1_move_10();
-    void R1_move_11();
-    void R1_move_12();
-    void R1_move_13();
-    void R1_move_14();
+    void R1_move_stand();
+    void R1_move_taunt();
+    void R1_move_blow();
+    void R1_move_moveToPlayer();
+    void R1_move_parentShoot();
+    void R1_move_catch();
+    void R1_move_changeSide();
+    void R1_move_blow2();
+    void R1_move_turnBlow();
+    void R1_move_callEm20();
+    void R1_move_damageParent();
+    void R1_move_damageDir();
+    void R1_move_catched28();
+    void R1_move_dizzy();
+    void R1_move_catched39();
     void R0_damage();
     void R0_die();
-    void R1_die_00();
-    void R1_die_01();
+    void R1_die_motion();
+    void R1_die_fade();
     virtual bool isClip() const;
     virtual void vfunc_20();
     int initModel();
     /* hangs it on the joint parts of pParent; pos and rot are measured from there */
     void setParent(cEm00 *pParent, int parts, const cVec &pos, const cVec &rot);
     void calcParentPos(); /* place, angle and transparency from m_pParent */
-    /* each begins the state R1_move_.. of its number. step: with which of its motions it begins */
-    void setMove_00();
-    void setMove_01(u8 type);
+    /* each begins the state R1_move_... of its name. step: with which of its motions it begins */
+    void setMoveStand();
+    void setMoveTaunt(u8 type);
     void setMirror(); /* GUESS: the name; the one on the other side */
-    void setMove_02(u8 type);
-    void setMove_03(u32 step, u8 type);
-    void setMove_04();
-    void setMove_05();
-    void setMove_07(u8 type);
-    void setMove_08(u8 type);
-    void setMove_06(u32 step);
-    void setMove_09(u32 step);
-    void setMove_11(u8 type);
-    void setMove_12(u8 step);
-    void setMove_10(u8 type);
-    void setMove_13(u8 step);
-    void setMove_14(u8 step);
+    void setMoveBlow(u8 type);
+    void setMoveToPlayer(u32 step, u8 type);
+    void setMoveParentShoot();
+    void setMoveCatch();
+    void setMoveBlow2(u8 type);
+    void setMoveTurnBlow(u8 type);
+    void setMoveChangeSide(u32 step);
+    void setMoveCallEm20(u32 step);
+    void setMoveDamageDir(u8 type);
+    void setMoveCatched28(u8 step);
+    void setMoveDamageParent(u8 type);
+    void setMoveDizzy(u8 step);
+    void setMoveCatched39(u8 step);
 
     cDamageTake *m_pDamageTake; /* 0x670 */
-    int m_DamageTakeColl;       /* 0x674 */
-    u8 field_0x678[0x18];       /* 0x678 */
+    int m_DamageTakeColl[4];    /* 0x674: only the first is used. GUESS: four, as in cEma2 */
     GP_KAGE_WORK m_KageWork[2]; /* 0x690: GUESS: nothing uses it */
     cVec field_0x1530;          /* 0x1530 */
     cVec field_0x1540;          /* 0x1540 */
     cVec field_0x1550;          /* 0x1550 */
     u32 m_Flag;                 /* 0x1560: not used here */
-    f32 field_0x1564;           /* 0x1564: 0.02f, stored only */
-    int field_0x1568;           /* 0x1568: 0, stored only */
+    f32 m_Gravity;              /* 0x1564: as in cEm30; nothing reads it */
+    int m_FallSpeed;            /* 0x1568 */
     u8 field_0x156c[0x14];      /* 0x156C */
     cEm00 *m_pParent;           /* 0x1580: it hangs on this one */
     int m_ParentParts;          /* 0x1584: the number of the joint */

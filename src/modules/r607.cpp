@@ -155,7 +155,7 @@ void R607End() {
 
 static void checkEmStart() {
     for (int i = 0; i < 3; i++) {
-        if (g_SceAt.isHit(i + AT_EM, SCE_HIT_0)) {
+        if (g_SceAt.isHit(i + AT_EM, SCE_HIT_IN)) {
             for (int j = 0; j < 1; j++) {
                 cEmWrap em(i * 2 + j);
                 if (!em.CkActive()) {
@@ -216,9 +216,9 @@ static void taskFire() {
         for (int i = 0; i < cR607::FIRE_NUM; i++) {
             cSceAtUnit *unit = g_SceAt.getUnit(i + AT_FIRE);
             if (hasTorch()) {
-                unit->ActTypeSet(ACT_TYPE_35, ACT_TYPE_NONE);
+                unit->ActTypeSet(ACT_TYPE_IGNITE, ACT_TYPE_NONE);
             } else {
-                unit->ActTypeSet(ACT_TYPE_2, ACT_TYPE_NONE);
+                unit->ActTypeSet(ACT_TYPE_CHECK, ACT_TYPE_NONE);
             }
             if (ckRoomFlag(i)) {
                 if (Room()->m_FireTime[i] == 2700.0f) {

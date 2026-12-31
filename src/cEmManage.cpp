@@ -76,8 +76,8 @@ void cEmManage::init() {
     m_SpeedRate = 1.0f;
     m_LotCount = irand() % 5;
     m_Count = 0;
-    m_Wait540 = 0;
-    m_Wait541 = 0;
+    m_Ema2AttackWait = 0;
+    m_FarAttackWait = 0;
     m_pPairEm = 0;
     m_pPairEm2 = 0;
     m_pEm08 = 0;
@@ -139,11 +139,11 @@ void cEmManage::Main() {
     if (m_WaitTime > 0.0f) {
         m_WaitTime -= m_SpeedRate;
     }
-    if (m_Wait540) {
-        m_Wait540--;
+    if (m_Ema2AttackWait) {
+        m_Ema2AttackWait--;
     }
-    if (m_Wait541) {
-        m_Wait541--;
+    if (m_FarAttackWait) {
+        m_FarAttackWait--;
     }
     if (m_SeWait) {
         m_SeWait--;
@@ -1623,12 +1623,12 @@ bool cEmManage::drawLot(u32 num) {
     return false;
 }
 
-bool cEmManage::CkWait540() {
-    return m_Wait540 != 0;
+bool cEmManage::CkEma2AttackWait() {
+    return m_Ema2AttackWait != 0;
 }
 
-bool cEmManage::CkWait541() {
-    return m_Wait541 != 0;
+bool cEmManage::CkFarAttackWait() {
+    return m_FarAttackWait != 0;
 }
 
 void cEmManage::callSe() {

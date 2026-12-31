@@ -101,7 +101,7 @@ static void setEnemies() {
 }
 
 static void taskEm3() {
-    while (!g_SceAt.isHit(AT_EM3, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_EM3, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     cEmWrap em(3);
@@ -158,7 +158,7 @@ static void taskEscape() {
 /* the enemies 7 to 9 cannot be hurt until they are shown */
 static void taskRunaway() {
     cEmWrap em[3] = {7, 8, 9};
-    while (!g_SceAt.isHit(AT_ESCAPE, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_ESCAPE, SCE_HIT_IN)) {
         for (u32 i = 0; i < 3; i++) {
             em[i].setMutekiTimer(60.0f);
             em[i].setLockOff(true);
@@ -181,7 +181,7 @@ static void taskRunaway() {
 }
 
 static void taskAmbush() {
-    while (!g_SceAt.isHit(AT_AMBUSH, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_AMBUSH, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     cEmWrap em(13);
@@ -190,7 +190,7 @@ static void taskAmbush() {
     em.clearNoMove();
     g_EmManage.GetEm(em.m_No)->setNoLost();
     em.setDropItem((eObjId)0xA52);
-    while (!g_SceAt.isHit(AT_AMBUSH_CAM, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_AMBUSH_CAM, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     g_SceAt.SetDisable(AT_AMBUSH_CAM);
@@ -209,8 +209,8 @@ static void taskAmbush() {
         Sce()->sleep(1);
     }
     cVec pos = em.getPos();
-    Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
-    Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+    Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+    Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
     Room()->m_Mess.m_Mess.m_MessNo = 0x1006;
     g_SceAt.addUnitData(&Room()->m_Mess, SCE_PRIORITY_1, 0, -1);
     Snd.SetBgmState(BGM_STATE_0);
@@ -219,7 +219,7 @@ static void taskAmbush() {
 
 /* the enemies 16 and 17 come to the player */
 static void taskBack() {
-    while (!g_SceAt.isHit(AT_BACK, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_BACK, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->sleep(30);
@@ -236,7 +236,7 @@ static void taskBack() {
                 dead++;
             }
         }
-        if (!g_SceAt.isHit(AT_BACK, SCE_HIT_0)) {
+        if (!g_SceAt.isHit(AT_BACK, SCE_HIT_IN)) {
             Sce()->exit();
         }
         if (dead > 0) {

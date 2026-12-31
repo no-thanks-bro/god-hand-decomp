@@ -228,7 +228,7 @@ void cR409::initFence() {
 }
 
 void cR409::checkFence0() {
-    while (g_SceAt.isHit(AT_FENCE0, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(AT_FENCE0, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_FENCE0;
@@ -415,7 +415,7 @@ void cR409::checkFence0() {
 }
 
 void cR409::checkFence1() {
-    while (g_SceAt.isHit(AT_FENCE1, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(AT_FENCE1, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_FENCE1;

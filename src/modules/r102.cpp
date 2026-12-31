@@ -192,7 +192,7 @@ static void onRoomExit() {
 
 static void taskStartEm() {
     Sce()->sleep(1);
-    while (g_SceAt.isHit(27, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(27, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em(10);
@@ -260,7 +260,7 @@ static void taskGate() {
         if (!guard1.isDead()) {
             num++;
         }
-        if (g_RoomSave.getFree(FREE_DEAD_NUM) >= GATE_DEAD_NUM && num < 2 && Sce()->isEventStartOk() == 1 && g_SceAt.isHit(15, SCE_HIT_0) == 1) {
+        if (g_RoomSave.getFree(FREE_DEAD_NUM) >= GATE_DEAD_NUM && num < 2 && Sce()->isEventStartOk() == 1 && g_SceAt.isHit(15, SCE_HIT_IN) == 1) {
             break;
         }
         Sce()->sleep(1);
@@ -421,11 +421,11 @@ static void taskThiefBack() {
 inline int waitWay() {
     int way;
     while (1) {
-        if (g_SceAt.isHit(18, SCE_HIT_0) == 1) {
+        if (g_SceAt.isHit(18, SCE_HIT_IN) == 1) {
             way = 0;
             break;
         }
-        if (g_SceAt.isHit(17, SCE_HIT_0) == 1) {
+        if (g_SceAt.isHit(17, SCE_HIT_IN) == 1) {
             way = 1;
             break;
         }
@@ -443,7 +443,7 @@ static void moveThief() {
     cVec pos;
     g_SceAt.getCenterPos(4, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
-    while (g_SceAt.isHit(12, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(12, SCE_HIT_IN) != 1) {
         if (!bitCk(&Sys.m_Flag5ec, 31)) {
             Sce()->sleep(1);
         } else {
@@ -453,7 +453,7 @@ static void moveThief() {
     em.setScrCollEnable(true);
     g_SceAt.getCenterPos(5, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
-    while (g_SceAt.isHit(14, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(14, SCE_HIT_IN) != 1) {
         if (!bitCk(&Sys.m_Flag5ec, 30)) {
             Sce()->sleep(1);
         } else {
@@ -500,7 +500,7 @@ static void moveThief() {
     while (!em.ckGoto()) {
         Sce()->sleep(1);
     }
-    while (g_SceAt.isHit(19, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(19, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_SceAt.getCenterPos(10, pos);
@@ -567,7 +567,7 @@ static void taskFirst() {
     int muteki2 = Sce()->taskExec((void *)taskMuteki, (void *)EM_EMA, -1);
     int muteki3 = Sce()->taskExec((void *)taskMuteki, (void *)EM_THIEF, -1);
     while (1) {
-        if (g_SceAt.isHit(0, SCE_HIT_0) == 1) {
+        if (g_SceAt.isHit(0, SCE_HIT_IN) == 1) {
             break;
         }
         cVec emPos(guard0.getPos());
@@ -619,7 +619,7 @@ static void taskAmbushBack() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_AMBUSH)) {
         Sce()->exit();
     }
-    while (g_SceAt.isHit(11, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(11, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_AMBUSH;
@@ -642,7 +642,7 @@ static void taskAmbush() {
         cEmWrap em(7);
         em.setLockOff(true);
     }
-    while (g_SceAt.isHit(11, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(11, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_AMBUSH;
@@ -663,7 +663,7 @@ static void taskAmbush() {
 
 static void taskEmAdd() {
     while (1) {
-        if (g_SceAt.isHit(20, SCE_HIT_0) == 1 && bitCk(&g_RoomSave.m_pSave->m_Flag, 31)) {
+        if (g_SceAt.isHit(20, SCE_HIT_IN) == 1 && bitCk(&g_RoomSave.m_pSave->m_Flag, 31)) {
             break;
         }
         Sce()->sleep(1);
@@ -681,7 +681,7 @@ static void taskEmAdd() {
 
 static void taskLift() {
     while (1) {
-        if (bitCk(&g_RoomSave.m_pSave->m_Flag, 28) && g_SceAt.isHit(21, SCE_HIT_0) == 1) {
+        if (bitCk(&g_RoomSave.m_pSave->m_Flag, 28) && g_SceAt.isHit(21, SCE_HIT_IN) == 1) {
             break;
         }
         Sce()->sleep(1);

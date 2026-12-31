@@ -17,6 +17,32 @@ public:
         FLAG_TURN = 2   /* it turns to the player, else back to the front */
     };
 
+    /* m_Rno0 */
+    enum {
+        R0_MOVE,
+        R0_DAMAGE,
+        R0_DIE
+    };
+    /* m_Rno1 in R0_move. GUESS: the names, after the states of m_pParent (cEm00::R1_...) that begin them */
+    enum {
+        MOVE_STAND,
+        MOVE_SHOOT,
+        MOVE_TAUNT,
+        MOVE_CATCH21,
+        MOVE_DAMAGE,
+        MOVE_DAMAGE_BLOW_BACK,
+        MOVE_DAMAGE_BLOW_FAR,
+        MOVE_DIZZY,
+        MOVE_CATCHED37,
+        MOVE_DAMAGE_FLOAT,
+        MOVE_DAMAGE_DOWN
+    };
+    /* m_Rno1 in R0_die. GUESS: the names, as in cEm32 */
+    enum {
+        DIE_MOTION,
+        DIE_FADE
+    };
+
     cEm63();
     virtual ~cEm63();
     virtual int Initialize();
@@ -24,21 +50,21 @@ public:
     virtual void Move();
     void checkDamage();
     void R0_move();
-    void R1_move_00();
-    void R1_move_01();
-    void R1_move_02();
-    void R1_move_03();
-    void R1_move_04();
-    void R1_move_05();
-    void R1_move_06();
-    void R1_move_07();
-    void R1_move_08();
-    void R1_move_09();
-    void R1_move_10();
+    void R1_move_stand();
+    void R1_move_shoot();
+    void R1_move_taunt();
+    void R1_move_catch21();
+    void R1_move_damage();
+    void R1_move_damageBlowBack();
+    void R1_move_damageBlowFar();
+    void R1_move_dizzy();
+    void R1_move_catched37();
+    void R1_move_damageFloat();
+    void R1_move_damageDown();
     void R0_damage();
     void R0_die();
-    void R1_die_00();
-    void R1_die_01();
+    void R1_die_motion();
+    void R1_die_fade();
     virtual bool isClip() const;
     virtual void vfunc_20();
     int initModel();
@@ -47,29 +73,28 @@ public:
     void calcParentPos(); /* place, angle and transparency from m_pParent */
     void moveSwing(); /* GUESS: the name; the joint 19 swings behind the movement */
     void shoot(int type, int no); /* a cOmbe to the player. type 1: weaker and not exact; no is not used */
-    /* each begins the state R1_move_.. of its number. step: with which of its motions it begins */
-    void setMove_02();
-    void setMove_04();
-    void setMove_05(u32 type);
-    void setMove_06(u32 step);
-    void setMove_07(u32 step);
-    void setMove_08(u32 step);
-    void setMove_09(u8 type);
-    void setMove_10(u8 type);
-    void setMove_03();
+    /* each begins the state R1_move_... of its name. step: with which of its motions it begins */
+    void setMoveTaunt();
+    void setMoveDamage();
+    void setMoveDamageBlowBack(u32 type);
+    void setMoveDamageBlowFar(u32 step);
+    void setMoveDizzy(u32 step);
+    void setMoveCatched37(u32 step);
+    void setMoveDamageFloat(u8 type);
+    void setMoveDamageDown(u8 type);
+    void setMoveCatch21();
     u32 isShoot();
     void setShootWait(f32 time);
 
     cDamageTake *m_pDamageTake; /* 0x670 */
-    int m_DamageTakeColl;       /* 0x674 */
-    u8 field_0x678[0x18];       /* 0x678 */
+    int m_DamageTakeColl[4];    /* 0x674: only the first is used. GUESS: four, as in cEma2 */
     GP_KAGE_WORK m_KageWork[2]; /* 0x690: GUESS: nothing uses it */
     cVec field_0x1530;          /* 0x1530 */
     cVec field_0x1540;          /* 0x1540 */
     cVec field_0x1550;          /* 0x1550 */
     u32 m_Flag;                 /* 0x1560: eFlag */
-    f32 field_0x1564;           /* 0x1564: 0.02f, stored only */
-    int field_0x1568;           /* 0x1568: 0, stored only */
+    f32 m_Gravity;              /* 0x1564: as in cEm30; nothing reads it */
+    int m_FallSpeed;            /* 0x1568 */
     u8 field_0x156c[0x14];      /* 0x156C */
     cEm00 *m_pParent;           /* 0x1580: it hangs on this one */
     int m_ParentParts;          /* 0x1584: the number of the joint */

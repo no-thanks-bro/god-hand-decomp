@@ -219,7 +219,7 @@ static void taskOpening() {
     if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING) {
         Sce()->exit();
     }
-    while (!g_SceAt.isHit(AT_OPENING, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_OPENING, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     while (!Sce()->isEventStartOk()) {
@@ -373,7 +373,7 @@ static void taskGetKey() {
 static void taskCabin() {
     Sce()->sleep(1);
     while (1) {
-        if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_KEY) && g_SceAt.isHit(AT_CABIN, SCE_HIT_0)) {
+        if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_KEY) && g_SceAt.isHit(AT_CABIN, SCE_HIT_IN)) {
             break;
         }
         Sce()->sleep(1);
@@ -552,7 +552,7 @@ static void moveLever() {
 
 static void taskCloseCabin() {
     Sce()->sleep(1);
-    while (!g_SceAt.isHit(AT_CLOSE_CABIN, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_CLOSE_CABIN, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);

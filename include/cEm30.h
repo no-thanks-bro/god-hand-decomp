@@ -33,8 +33,7 @@ public:
     void setEvent(); /* it stands at a fixed place of the room for a second and goes away for good */
 
     cDamageTake *m_pDamageTake; /* 0x670 */
-    int m_DamageTakeColl;       /* 0x674 */
-    u8 field_0x678[0x18];       /* 0x678 */
+    int m_DamageTakeColl[4];    /* 0x674: only the first is used. GUESS: four, as in cEma2 */
     GP_KAGE_WORK m_KageWork[2]; /* 0x690: GUESS: nothing uses it */
     cVec field_0x1530;          /* 0x1530 */
     cVec field_0x1540;          /* 0x1540 */

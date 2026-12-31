@@ -59,105 +59,105 @@ int cActionButtonUnit::isPush() {
 
 int cActionButtonUnit::isActOk() {
     switch (m_ActType) {
-    case ACT_TYPE_0:
-    case ACT_TYPE_1:
-    case ACT_TYPE_2:
-    case ACT_TYPE_6:
-    case ACT_TYPE_8:
-    case ACT_TYPE_9:
-    case ACT_TYPE_10:
-    case ACT_TYPE_11:
-    case ACT_TYPE_14:
-    case ACT_TYPE_21:
-    case ACT_TYPE_23:
-    case ACT_TYPE_24:
-    case ACT_TYPE_25:
-    case ACT_TYPE_28:
-    case ACT_TYPE_29:
-    case ACT_TYPE_30:
-    case ACT_TYPE_31:
-    case ACT_TYPE_JUMP:
-    case ACT_TYPE_34:
-    case ACT_TYPE_35:
-    case ACT_TYPE_36:
-    case ACT_TYPE_39:
-    case ACT_TYPE_TUTORIAL:
-    case ACT_TYPE_41:
-    case ACT_TYPE_42:
-    case ACT_TYPE_43:
-    case ACT_TYPE_44:
-    case ACT_TYPE_45:
-    case ACT_TYPE_46:
-    case ACT_TYPE_47:
-        return ((pl00 *)Getplayer())->CkSubScreen();
-    case ACT_TYPE_3:
-    case ACT_TYPE_4:
-    case ACT_TYPE_5:
-    case ACT_TYPE_7:
-    case ACT_TYPE_12:
-    case ACT_TYPE_13:
-    case ACT_TYPE_15:
-    case ACT_TYPE_16:
-    case ACT_TYPE_17:
-    case ACT_TYPE_18:
-    case ACT_TYPE_22:
-    case ACT_TYPE_26:
-    case ACT_TYPE_33:
-    case ACT_TYPE_38:
-        return ((pl00 *)Getplayer())->ckAtkActBtnEnable();
-    case ACT_TYPE_19:
-    case ACT_TYPE_20:
+    case ACT_TYPE_OPEN:
+    case ACT_TYPE_PICK_UP_ITEM:
+    case ACT_TYPE_CHECK:
     case ACT_TYPE_PICK_UP:
-    case ACT_TYPE_37:
+    case ACT_TYPE_JUMP_UP:
+    case ACT_TYPE_JUMP_DOWN:
+    case ACT_TYPE_GO_UP:
+    case ACT_TYPE_GO_DOWN:
+    case ACT_TYPE_TALK:
+    case ACT_TYPE_SLOT_MACHINE:
+    case ACT_TYPE_PULL_OUT:
+    case ACT_TYPE_DOG_RACE:
+    case ACT_TYPE_POKER:
+    case ACT_TYPE_BLACKJACK:
+    case ACT_TYPE_SHOP:
+    case ACT_TYPE_SWITCH_ON:
+    case ACT_TYPE_SWITCH_OFF:
+    case ACT_TYPE_NEXT_AREA:
+    case ACT_TYPE_JUMP:
+    case ACT_TYPE_IGNITE:
+    case ACT_TYPE_FIGHTING_RING:
+    case ACT_TYPE_EXIT_CASINO:
+    case ACT_TYPE_TUTORIAL:
+    case ACT_TYPE_RADIO:
+    case ACT_TYPE_SPARRING:
+    case ACT_TYPE_PRACTICE:
+    case ACT_TYPE_EXIT_PRACTICE:
+    case ACT_TYPE_TELEVISION:
+    case ACT_TYPE_JUKEBOX:
+    case ACT_TYPE_CHANGE_COSTUME:
+        return ((pl00 *)Getplayer())->CkSubScreen();
+    case ACT_TYPE_KICK:
+    case ACT_TYPE_STOMP:
+    case ACT_TYPE_AIR_ATTACK:
+    case ACT_TYPE_CARRY:
+    case ACT_TYPE_COUNTER:
+    case ACT_TYPE_SUPLEX:
+    case ACT_TYPE_STAKE_DRIVER:
+    case ACT_TYPE_STINGER:
+    case ACT_TYPE_POKE_OF_GOD:
+    case ACT_TYPE_PUMMEL:
+    case ACT_TYPE_COBRA_TWIST:
+    case ACT_TYPE_SPANKING:
+    case ACT_TYPE_AVOID:
+    case ACT_TYPE_GORILLA_SUPLEX:
+        return ((pl00 *)Getplayer())->ckAtkActBtnEnable();
+    case ACT_TYPE_ESCAPE:
+    case ACT_TYPE_MASH:
+    case ACT_TYPE_PICK_UP_OBJ:
+    case ACT_TYPE_AVOID_THROW:
     case ACT_TYPE_REEL:
         return 1;
     }
     return 0;
 }
 
-/* The name of the action. GUESS: the game removed this function; known are only its texts, not to which numbers they belong */
+/* The name of the action. GUESS: the game removed this function; known are only its texts. Their order is that of the numbers */
 const char *cActionButtonUnit::getActName() {
     eActType type = m_ActType;
-    if (type == ACT_TYPE_0) {
+    if (type == ACT_TYPE_OPEN) {
         return "DOOR";
     }
-    if (type == ACT_TYPE_1) {
+    if (type == ACT_TYPE_PICK_UP_ITEM) {
         return "ITEM";
     }
-    if (type == ACT_TYPE_2) {
+    if (type == ACT_TYPE_CHECK) {
         return "CEHCK";
     }
-    if (type == ACT_TYPE_3) {
+    if (type == ACT_TYPE_KICK) {
         return "KICK";
     }
-    if (type == ACT_TYPE_4) {
+    if (type == ACT_TYPE_STOMP) {
         return "STAMP";
     }
-    if (type == ACT_TYPE_5) {
+    if (type == ACT_TYPE_AIR_ATTACK) {
         return "AIR ATTACK";
     }
-    if (type == ACT_TYPE_6) {
+    if (type == ACT_TYPE_PICK_UP) {
         return "PICK UP";
     }
-    if (type == ACT_TYPE_7) {
+    if (type == ACT_TYPE_CARRY) {
         return "CARRY";
     }
-    if (type == ACT_TYPE_8) {
+    if (type == ACT_TYPE_JUMP_UP) {
         return "JUMP UP";
     }
-    if (type == ACT_TYPE_9) {
+    if (type == ACT_TYPE_JUMP_DOWN) {
         return "JUMP DOWN";
     }
-    if (type == ACT_TYPE_10) {
+    if (type == ACT_TYPE_GO_UP) {
         return "CLIMB UP";
     }
-    if (type == ACT_TYPE_11) {
+    if (type == ACT_TYPE_GO_DOWN) {
         return "CLIMB DOWN";
     }
-    if (type == ACT_TYPE_12) {
+    if (type == ACT_TYPE_COUNTER) {
         return "COUNTER";
     }
-    if (type == ACT_TYPE_13) {
+    if (type == ACT_TYPE_SUPLEX) {
         return "CATCH";
     }
     return 0;
@@ -266,7 +266,7 @@ void cActionButton::move() {
                     cSceAtUnit *at = (cSceAtUnit *)unit->m_pArg;
                     bitOnTop(&at->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
                     ((void (*)(void *))unit->m_pFunc)(unit->m_pArg);
-                    if (at->m_TrgType & 0x80) {
+                    if (at->m_TrgType & AREA_TRG_ONCE) {
                         g_SceAt.SetDisable(at->m_No);
                     }
                 }

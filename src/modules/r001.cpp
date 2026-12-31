@@ -191,37 +191,37 @@ void R001Move() {
         s16 num = CoreSave.getCasinoTicketNum();
         getCockpit()->m_Item.setTicketNum(num);
     }
-    if (g_SceAt.isHit(AT_POKER_0, SCE_HIT_0)) {
+    if (g_SceAt.isHit(AT_POKER_0, SCE_HIT_IN)) {
         Room()->m_PokerType = 0;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_25, ACT_BTN_TYPE_0, (void *)startPoker, 0, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_POKER, ACT_BTN_TYPE_0, (void *)startPoker, 0, ACT_FUNC_CALL);
     }
-    if (g_SceAt.isHit(AT_POKER_1, SCE_HIT_0)) {
+    if (g_SceAt.isHit(AT_POKER_1, SCE_HIT_IN)) {
         Room()->m_PokerType = 1;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_25, ACT_BTN_TYPE_0, (void *)startPoker, 0, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_POKER, ACT_BTN_TYPE_0, (void *)startPoker, 0, ACT_FUNC_CALL);
     }
-    if (g_SceAt.isHit(AT_POKER_2, SCE_HIT_0)) {
+    if (g_SceAt.isHit(AT_POKER_2, SCE_HIT_IN)) {
         Room()->m_PokerType = 2;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_25, ACT_BTN_TYPE_0, (void *)startPoker, 0, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_POKER, ACT_BTN_TYPE_0, (void *)startPoker, 0, ACT_FUNC_CALL);
     }
-    if (g_SceAt.isHit(AT_POKER_3, SCE_HIT_0)) {
+    if (g_SceAt.isHit(AT_POKER_3, SCE_HIT_IN)) {
         Room()->m_PokerType = 3;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_25, ACT_BTN_TYPE_0, (void *)startPoker, 0, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_POKER, ACT_BTN_TYPE_0, (void *)startPoker, 0, ACT_FUNC_CALL);
     }
-    if (g_SceAt.isHit(AT_BLACK_JACK_0, SCE_HIT_0)) {
+    if (g_SceAt.isHit(AT_BLACK_JACK_0, SCE_HIT_IN)) {
         Room()->m_BlackJackType = 0;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_28, ACT_BTN_TYPE_0, (void *)startBlackJack, 0, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_BLACKJACK, ACT_BTN_TYPE_0, (void *)startBlackJack, 0, ACT_FUNC_CALL);
     }
-    if (g_SceAt.isHit(AT_BLACK_JACK_1, SCE_HIT_0)) {
+    if (g_SceAt.isHit(AT_BLACK_JACK_1, SCE_HIT_IN)) {
         Room()->m_BlackJackType = 1;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_28, ACT_BTN_TYPE_0, (void *)startBlackJack, 0, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_BLACKJACK, ACT_BTN_TYPE_0, (void *)startBlackJack, 0, ACT_FUNC_CALL);
     }
-    if (g_SceAt.isHit(AT_BLACK_JACK_2, SCE_HIT_0)) {
+    if (g_SceAt.isHit(AT_BLACK_JACK_2, SCE_HIT_IN)) {
         Room()->m_BlackJackType = 2;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_28, ACT_BTN_TYPE_0, (void *)startBlackJack, 0, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_BLACKJACK, ACT_BTN_TYPE_0, (void *)startBlackJack, 0, ACT_FUNC_CALL);
     }
-    if (g_SceAt.isHit(AT_BLACK_JACK_3, SCE_HIT_0)) {
+    if (g_SceAt.isHit(AT_BLACK_JACK_3, SCE_HIT_IN)) {
         Room()->m_BlackJackType = 3;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_28, ACT_BTN_TYPE_0, (void *)startBlackJack, 0, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_BLACKJACK, ACT_BTN_TYPE_0, (void *)startBlackJack, 0, ACT_FUNC_CALL);
     }
     if (Room()->m_pItem0) {
         ((cOmea *)Room()->m_pItem0)->ChkTreasureBox();
@@ -340,8 +340,8 @@ static void taskHelp() {
     cEmWrap em(EM_HELP);
     g_CollSolidManage.SetPriority(g_EmManage.GetEm(em.m_No), cCollisionSolidManageUnit::PRIORITY_FIXED);
     cVec pos(em.getPos());
-    Room()->m_Talk[cR001::TALK_HELP].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-    Room()->m_Talk[cR001::TALK_HELP].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+    Room()->m_Talk[cR001::TALK_HELP].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+    Room()->m_Talk[cR001::TALK_HELP].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
     Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1005;
     g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_HELP], SCE_PRIORITY_1, 0, -1);
     while (1) {
@@ -371,8 +371,8 @@ static void taskTalk() {
     cEmWrap em3(3);
     if (!em3.isDead()) {
         cVec pos(em3.getPos());
-        Room()->m_Talk[cR001::TALK_EM_3].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_EM_3].AreaSet(pos, 5.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_EM_3].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_EM_3].AreaSet(pos, 5.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_3], SCE_PRIORITY_1, 0, -1);
         if (CoreSave.getClearNum()) {
             Room()->m_Talk[cR001::TALK_EM_3].m_Mess.m_MessNo = 0x100C;
@@ -384,8 +384,8 @@ static void taskTalk() {
     if (!em2.isDead()) {
         g_CollSolidManage.SetPriority(g_EmManage.GetEm(em2.m_No), cCollisionSolidManageUnit::PRIORITY_FIXED);
         cVec pos(em2.getPos());
-        Room()->m_Talk[cR001::TALK_EM_2].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_EM_2].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_EM_2].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_EM_2].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_2], SCE_PRIORITY_5, 0, -1);
         if (CoreSave.getClearNum()) {
             Room()->m_Talk[cR001::TALK_EM_2].m_Mess.m_MessNo = 0x100E;
@@ -397,8 +397,8 @@ static void taskTalk() {
     if (!em9.isDead()) {
         g_CollSolidManage.SetPriority(g_EmManage.GetEm(em9.m_No), cCollisionSolidManageUnit::PRIORITY_FIXED);
         cVec pos(em9.getPos());
-        Room()->m_Talk[cR001::TALK_EM_9].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_EM_9].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_EM_9].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_EM_9].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_9], SCE_PRIORITY_5, 0, -1);
         if (CoreSave.getClearNum()) {
             Room()->m_Talk[cR001::TALK_EM_9].m_Mess.m_MessNo = 0x1010;
@@ -410,8 +410,8 @@ static void taskTalk() {
     if (!em11.isDead()) {
         g_CollSolidManage.SetPriority(g_EmManage.GetEm(em11.m_No), cCollisionSolidManageUnit::PRIORITY_FIXED);
         cVec pos(em11.getPos());
-        Room()->m_Talk[cR001::TALK_EM_11].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_EM_11].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_EM_11].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_EM_11].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_11], SCE_PRIORITY_5, 0, -1);
         if (CoreSave.getClearNum()) {
             Room()->m_Talk[cR001::TALK_EM_11].m_Mess.m_MessNo = 0x1012;
@@ -422,8 +422,8 @@ static void taskTalk() {
     cEmWrap em0(0);
     if (!em0.isDead()) {
         cVec pos(em0.getPos());
-        Room()->m_Talk[cR001::TALK_EM_0].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_EM_0].AreaSet(pos, 4.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_EM_0].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_EM_0].AreaSet(pos, 4.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_0], SCE_PRIORITY_1, 0, -1);
         if (CoreSave.getClearNum()) {
             Room()->m_Talk[cR001::TALK_EM_0].m_Mess.m_MessNo = 0x1014;
@@ -435,8 +435,8 @@ static void taskTalk() {
     if (!em7.isDead()) {
         g_CollSolidManage.SetPriority(g_EmManage.GetEm(em7.m_No), cCollisionSolidManageUnit::PRIORITY_FIXED);
         cVec pos(em7.getPos());
-        Room()->m_Talk[cR001::TALK_EM_7].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_EM_7].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_EM_7].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_EM_7].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_7], SCE_PRIORITY_1, 0, -1);
         if (CoreSave.getClearNum()) {
             Room()->m_Talk[cR001::TALK_EM_7].m_Mess.m_MessNo = 0x1016;
@@ -448,8 +448,8 @@ static void taskTalk() {
     if (!em8.isDead()) {
         g_CollSolidManage.SetPriority(g_EmManage.GetEm(em8.m_No), cCollisionSolidManageUnit::PRIORITY_FIXED);
         cVec pos(em8.getPos());
-        Room()->m_Talk[cR001::TALK_EM_8].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_EM_8].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_EM_8].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_EM_8].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_8], SCE_PRIORITY_1, 0, -1);
         if (CoreSave.getClearNum()) {
             Room()->m_Talk[cR001::TALK_EM_8].m_Mess.m_MessNo = 0x1018;
@@ -461,8 +461,8 @@ static void taskTalk() {
     if (!em10.isDead()) {
         g_CollSolidManage.SetPriority(g_EmManage.GetEm(em10.m_No), cCollisionSolidManageUnit::PRIORITY_FIXED);
         cVec pos(em10.getPos());
-        Room()->m_Talk[cR001::TALK_EM_10].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_EM_10].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_EM_10].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_EM_10].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_10], SCE_PRIORITY_5, 0, -1);
         if (CoreSave.getClearNum()) {
             Room()->m_Talk[cR001::TALK_EM_10].m_Mess.m_MessNo = 0x101A;
@@ -473,8 +473,8 @@ static void taskTalk() {
     cEmWrap door(EM_DOOR);
     if (!door.isDead()) {
         cVec pos(door.getPos());
-        Room()->m_Talk[cR001::TALK_DOOR].AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_Talk[cR001::TALK_DOOR].AreaSet(pos, 4.5f, 2.0f, AREA_TYPE_1);
+        Room()->m_Talk[cR001::TALK_DOOR].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_Talk[cR001::TALK_DOOR].AreaSet(pos, 4.5f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_DOOR], SCE_PRIORITY_1, 0, -1);
         Room()->m_Talk[cR001::TALK_DOOR].m_Mess.m_MessNo = 0x1002;
     }

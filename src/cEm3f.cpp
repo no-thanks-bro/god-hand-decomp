@@ -42,8 +42,8 @@ int cEm3f::Initialize() {
     setRotationOrder(4);
     m_LockOff = 0;
     initHp(1);
-    field_0x1568 = 0;
-    field_0x1564 = 0.02f;
+    m_FallSpeed = 0;
+    m_Gravity = 0.02f;
     return 1;
 }
 

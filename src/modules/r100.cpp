@@ -309,7 +309,7 @@ static void taskRoof() {
     cEmWrap old0(10);
     cEmWrap old1(11);
     while (1) {
-        if (g_SceAt.isHit(22, SCE_HIT_0) == true && !Room()->m_HasDevil && old0.isDead() == true && old1.isDead() == true &&
+        if (g_SceAt.isHit(22, SCE_HIT_IN) == true && !Room()->m_HasDevil && old0.isDead() == true && old1.isDead() == true &&
             Sce()->isEventStartOk() == true) {
             break;
         }
@@ -360,7 +360,7 @@ static void taskGuard() {
         if (em.isDead() == true || em.CkActive() == true) {
             break;
         }
-        if (g_SceAt.isHit(20, SCE_HIT_0) == true) {
+        if (g_SceAt.isHit(20, SCE_HIT_IN) == true) {
             if (bitCk(&Sys.m_Flag5ec, BIT_GUARD)) {
                 em.StartAction();
                 Sce()->startSoftEvent(SOFT_EVENT_5);
@@ -382,7 +382,7 @@ static void taskGuard() {
             }
             break;
         }
-        if (g_SceAt.isHit(23, SCE_HIT_0) == true) {
+        if (g_SceAt.isHit(23, SCE_HIT_IN) == true) {
             em.clearNoMove();
             break;
         }
@@ -399,7 +399,7 @@ static void taskEscape() {
     cEmWrap runner(14);
     runner.SetEscPos(escPos);
     cEmWrap em(13);
-    while (g_SceAt.isHit(11, SCE_HIT_0) != true) {
+    while (g_SceAt.isHit(11, SCE_HIT_IN) != true) {
         if (em.CkActive() == true) {
             isActive = 1;
         }
@@ -468,7 +468,7 @@ static void taskGate() {
     u32 num = bitCk(Sys.m_Flag58c, NO58C_BACK) ? 9 : 12;
     while (1) {
         if ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GATE) || ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DEVIL) && !Room()->m_HasDevil && Sce()->isEventStartOk() == true &&
-            g_SceAt.isHit(10, SCE_HIT_0) == true && g_RoomSave.getFree(FREE_DEAD_NUM) >= num)) {
+            g_SceAt.isHit(10, SCE_HIT_IN) == true && g_RoomSave.getFree(FREE_DEAD_NUM) >= num)) {
             break;
         }
         Sce()->sleep(1);
@@ -546,7 +546,7 @@ static void taskGate() {
 static void taskRunner() {
     Sce()->sleep(1);
     while (1) {
-        if (Sce()->isEventStartOk() == true && (g_SceAt.isHit(8, SCE_HIT_0) == true || g_SceAt.isHit(9, SCE_HIT_0) == true)) {
+        if (Sce()->isEventStartOk() == true && (g_SceAt.isHit(8, SCE_HIT_IN) == true || g_SceAt.isHit(9, SCE_HIT_IN) == true)) {
             break;
         }
         Sce()->sleep(1);
@@ -561,7 +561,7 @@ static void taskRunner() {
 static void taskPair() {
     Sce()->sleep(1);
     while (1) {
-        if (Sce()->isEventStartOk() == true && (g_SceAt.isHit(7, SCE_HIT_0) == true || g_SceAt.isHit(9, SCE_HIT_0) == true)) {
+        if (Sce()->isEventStartOk() == true && (g_SceAt.isHit(7, SCE_HIT_IN) == true || g_SceAt.isHit(9, SCE_HIT_IN) == true)) {
             break;
         }
         Sce()->sleep(1);
@@ -596,7 +596,7 @@ static void taskPair() {
 /* two more enemies when five are dead */
 static void taskAddEm() {
     Sce()->sleep(1);
-    while (g_SceAt.isHit(3, SCE_HIT_0) != true || g_RoomSave.getFree(FREE_DEAD_NUM) < 5) {
+    while (g_SceAt.isHit(3, SCE_HIT_IN) != true || g_RoomSave.getFree(FREE_DEAD_NUM) < 5) {
         Sce()->sleep(1);
     }
     cEmWrap em0(31);
@@ -639,7 +639,7 @@ static void taskHouse() {
         if (!old2.isDead()) {
             num++;
         }
-        if (g_SceAt.isHit(2, SCE_HIT_0) == true && num < 2 && Sce()->isEventStartOk() == true) {
+        if (g_SceAt.isHit(2, SCE_HIT_IN) == true && num < 2 && Sce()->isEventStartOk() == true) {
             break;
         }
         Sce()->sleep(1);
@@ -685,7 +685,7 @@ static void taskAmbush() {
         if (!old1.isDead()) {
             num++;
         }
-        if (g_SceAt.isHit(1, SCE_HIT_0) == true && num == 0 && Sce()->isEventStartOk() == true) {
+        if (g_SceAt.isHit(1, SCE_HIT_IN) == true && num == 0 && Sce()->isEventStartOk() == true) {
             cVec emPos = em.getPos();
             cVec plPos = *Getplayer()->getPos();
             emPos.y += 1.0f;

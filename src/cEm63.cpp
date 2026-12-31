@@ -30,17 +30,17 @@ static void (cEm63::*R0_tbl[])() = {
 };
 
 static void (cEm63::*R1_move_func[])() = {
-    &cEm63::R1_move_00,
-    &cEm63::R1_move_01,
-    &cEm63::R1_move_02,
-    &cEm63::R1_move_03,
-    &cEm63::R1_move_04,
-    &cEm63::R1_move_05,
-    &cEm63::R1_move_06,
-    &cEm63::R1_move_07,
-    &cEm63::R1_move_08,
-    &cEm63::R1_move_09,
-    &cEm63::R1_move_10
+    &cEm63::R1_move_stand,
+    &cEm63::R1_move_shoot,
+    &cEm63::R1_move_taunt,
+    &cEm63::R1_move_catch21,
+    &cEm63::R1_move_damage,
+    &cEm63::R1_move_damageBlowBack,
+    &cEm63::R1_move_damageBlowFar,
+    &cEm63::R1_move_dizzy,
+    &cEm63::R1_move_catched37,
+    &cEm63::R1_move_damageFloat,
+    &cEm63::R1_move_damageDown
 };
 
 
@@ -64,8 +64,8 @@ int cEm63::Initialize() {
         return 0;
     }
     cEmBase::setup(&set, 0);
-    m_Rno0 = 0;
-    m_Rno1 = 0;
+    m_Rno0 = R0_MOVE;
+    m_Rno1 = MOVE_STAND;
     m_Rno2 = 0;
     m_Rno3 = 0;
     m_pParent = 0;
@@ -82,7 +82,7 @@ int cEm63::Initialize() {
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM63) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
-        m_DamageTakeColl = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
@@ -103,8 +103,8 @@ int cEm63::Initialize() {
     m_RaderMark = -1;
     m_LockOff = 1;
     m_ShootWait = 0.0f;
-    field_0x1568 = 0;
-    field_0x1564 = 0.02f;
+    m_FallSpeed = 0;
+    m_Gravity = 0.02f;
     m_TurnAng = 0.0f;
     return 1;
 }
@@ -180,8 +180,8 @@ void cEm63::checkDamage() {
     }
     m_MutekiTime = 3.0f;
     setHp(0);
-    m_Rno0 = 2;
-    m_Rno1 = 0;
+    m_Rno0 = R0_DIE;
+    m_Rno1 = DIE_MOTION;
     m_Rno2 = 0;
     m_Rno3 = 0;
 }
@@ -193,7 +193,7 @@ void cEm63::R0_move() {
     (this->*R1_move_func[m_Rno1])();
 }
 
-void cEm63::R1_move_00() {
+void cEm63::R1_move_stand() {
     cPlBase *pPl = Getplayer();
     cEm00 *pEm = m_pParent;
     m_Flag |= FLAG_TURN;
@@ -239,9 +239,9 @@ void cEm63::R1_move_00() {
                     turn = absF(turn);
                     if (turn < PI / 6.0f) {
                         if ((pEm->m_TgtDistSq > 100.0f && (irand() & 1) && CoreSave.getGameLevel() < 3) || CoreSave.getGameLevel() == 1) {
-                            setRno(this, 0, 2, 0, 0);
+                            setRno(this, R0_MOVE, MOVE_TAUNT, 0, 0);
                         } else {
-                            setRno(this, 0, 1, 0, 0);
+                            setRno(this, R0_MOVE, MOVE_SHOOT, 0, 0);
                             m_ShootWait = 450.0f;
                         }
                     }
@@ -252,7 +252,7 @@ void cEm63::R1_move_00() {
     }
 }
 
-void cEm63::R1_move_01() {
+void cEm63::R1_move_shoot() {
     m_Flag |= FLAG_SHOOT | FLAG_TURN;
     switch (m_Rno2) {
     case 0:
@@ -269,8 +269,8 @@ void cEm63::R1_move_01() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -294,7 +294,7 @@ void cEm63::R1_move_01() {
     }
 }
 
-void cEm63::R1_move_02() {
+void cEm63::R1_move_taunt() {
     m_Flag |= FLAG_SHOOT | FLAG_TURN;
     switch (m_Rno2) {
     case 0:
@@ -303,8 +303,8 @@ void cEm63::R1_move_02() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -335,7 +335,7 @@ void cEm63::R1_move_02() {
     }
 }
 
-void cEm63::R1_move_03() {
+void cEm63::R1_move_catch21() {
     switch (m_Rno2) {
     case 0:
         SetMotion(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 5, 0.0f, 0, 0);
@@ -343,8 +343,8 @@ void cEm63::R1_move_03() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -352,7 +352,7 @@ void cEm63::R1_move_03() {
     }
 }
 
-void cEm63::R1_move_04() {
+void cEm63::R1_move_damage() {
     switch (m_Rno2) {
     case 0:
         Snd.SeCall(SE_BLK_EM, 0, *this, 0, 0, 0, 0);
@@ -360,8 +360,8 @@ void cEm63::R1_move_04() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -369,7 +369,7 @@ void cEm63::R1_move_04() {
     }
 }
 
-void cEm63::R1_move_05() {
+void cEm63::R1_move_damageBlowBack() {
     switch (m_Rno2) {
     case 0:
         Snd.SeCall(SE_BLK_EM, 12, *this, 0, 0, 0, 0);
@@ -381,8 +381,8 @@ void cEm63::R1_move_05() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -390,7 +390,7 @@ void cEm63::R1_move_05() {
     }
 }
 
-void cEm63::R1_move_06() {
+void cEm63::R1_move_damageBlowFar() {
     switch (m_Rno2) {
     case 0:
         Snd.SeCall(SE_BLK_EM, 12, *this, 0, 0, 0, 0);
@@ -422,8 +422,8 @@ void cEm63::R1_move_06() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -431,7 +431,7 @@ void cEm63::R1_move_06() {
     }
 }
 
-void cEm63::R1_move_07() {
+void cEm63::R1_move_dizzy() {
     switch (m_Rno2) {
     case 0:
         SetMotion(this, m_pData[36] + (u32)m_pData, m_pData[37] + (u32)m_pData, 5, 0.0f, 0, 0);
@@ -450,8 +450,8 @@ void cEm63::R1_move_07() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -459,7 +459,7 @@ void cEm63::R1_move_07() {
     }
 }
 
-void cEm63::R1_move_08() {
+void cEm63::R1_move_catched37() {
     cEm00 *pEm = m_pParent;
     switch (m_Rno2) {
     case 0:
@@ -480,8 +480,8 @@ void cEm63::R1_move_08() {
         m_Rno2++;
     case 5:
         if (moveMotion(this) && pEm && pEm->m_Hp > 0) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -491,8 +491,8 @@ void cEm63::R1_move_08() {
         m_Rno2++;
     case 7:
         if (moveMotion(this)) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
+            m_Rno0 = R0_MOVE;
+            m_Rno1 = MOVE_STAND;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
@@ -527,7 +527,7 @@ void cEm63::R1_move_08() {
     }
 }
 
-void cEm63::R1_move_09() {
+void cEm63::R1_move_damageFloat() {
     switch (m_Rno2) {
     case 0:
         switch (m_Rno3) {
@@ -550,7 +550,7 @@ void cEm63::R1_move_09() {
     }
 }
 
-void cEm63::R1_move_10() {
+void cEm63::R1_move_damageDown() {
     switch (m_Rno2) {
     case 0:
         if (m_Rno3) {
@@ -570,8 +570,8 @@ void cEm63::R0_damage() {
 
 void cEm63::R0_die() {
     EM_FUNC R1_die_func[] = {
-        (EM_FUNC)&cEm63::R1_die_00,
-        (EM_FUNC)&cEm63::R1_die_01
+        (EM_FUNC)&cEm63::R1_die_motion,
+        (EM_FUNC)&cEm63::R1_die_fade
     };
     if (m_Rno1 >= sizeof(R1_die_func) / sizeof(R1_die_func[0])) {
         m_Rno1 = 0;
@@ -579,10 +579,10 @@ void cEm63::R0_die() {
     (this->*R1_die_func[m_Rno1])();
 }
 
-void cEm63::R1_die_00() {
+void cEm63::R1_die_motion() {
 }
 
-void cEm63::R1_die_01() {
+void cEm63::R1_die_fade() {
 }
 
 bool cEm63::isClip() const {
@@ -755,93 +755,93 @@ void cEm63::shoot(int type, int no) {
     }
 }
 
-void cEm63::setMove_02() {
-    setRno(this, 0, 2, 0, 0);
+void cEm63::setMoveTaunt() {
+    setRno(this, R0_MOVE, MOVE_TAUNT, 0, 0);
 }
 
-void cEm63::setMove_04() {
-    setRno(this, 0, 4, 0, 0);
+void cEm63::setMoveDamage() {
+    setRno(this, R0_MOVE, MOVE_DAMAGE, 0, 0);
 }
 
-void cEm63::setMove_05(u32 type) {
+void cEm63::setMoveDamageBlowBack(u32 type) {
     switch (type) {
     case 0:
     default:
-        setRno(this, 0, 5, 0, 0);
+        setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_BACK, 0, 0);
         break;
     case 1:
-        setRno(this, 0, 5, 0, 1);
+        setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_BACK, 0, 1);
         break;
     }
 }
 
-void cEm63::setMove_06(u32 step) {
+void cEm63::setMoveDamageBlowFar(u32 step) {
     switch (step) {
     case 0:
     default:
-        setRno(this, 0, 6, 0, 0);
+        setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 0, 0);
         break;
     case 1:
-        setRno(this, 0, 6, 2, 0);
+        setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 2, 0);
         break;
     case 2:
-        setRno(this, 0, 6, 4, 0);
+        setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 4, 0);
         break;
     case 3:
-        setRno(this, 0, 6, 0, 1);
+        setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 0, 1);
         break;
     case 4:
-        setRno(this, 0, 6, 2, 1);
+        setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 2, 1);
         break;
     case 5:
-        setRno(this, 0, 6, 4, 1);
+        setRno(this, R0_MOVE, MOVE_DAMAGE_BLOW_FAR, 4, 1);
         break;
     }
 }
 
-void cEm63::setMove_07(u32 step) {
+void cEm63::setMoveDizzy(u32 step) {
     switch (step) {
     case 0:
     default:
-        setRno(this, 0, 7, 0, 0);
+        setRno(this, R0_MOVE, MOVE_DIZZY, 0, 0);
         break;
     case 1:
-        setRno(this, 0, 7, 2, 0);
+        setRno(this, R0_MOVE, MOVE_DIZZY, 2, 0);
         break;
     case 2:
-        setRno(this, 0, 7, 4, 0);
+        setRno(this, R0_MOVE, MOVE_DIZZY, 4, 0);
         break;
     }
 }
 
-void cEm63::setMove_08(u32 step) {
+void cEm63::setMoveCatched37(u32 step) {
     switch (step) {
     case 0:
     default:
-        setRno(this, 0, 8, 0, 0);
+        setRno(this, R0_MOVE, MOVE_CATCHED37, 0, 0);
         break;
     case 1:
-        setRno(this, 0, 8, 2, 0);
+        setRno(this, R0_MOVE, MOVE_CATCHED37, 2, 0);
         break;
     case 2:
-        setRno(this, 0, 8, 4, 0);
+        setRno(this, R0_MOVE, MOVE_CATCHED37, 4, 0);
         break;
     case 3:
-        setRno(this, 0, 8, 6, 0);
+        setRno(this, R0_MOVE, MOVE_CATCHED37, 6, 0);
         break;
     }
 }
 
-void cEm63::setMove_09(u8 type) {
-    setRno(this, 0, 9, 0, type);
+void cEm63::setMoveDamageFloat(u8 type) {
+    setRno(this, R0_MOVE, MOVE_DAMAGE_FLOAT, 0, type);
 }
 
-void cEm63::setMove_10(u8 type) {
-    setRno(this, 0, 10, 0, type);
+void cEm63::setMoveDamageDown(u8 type) {
+    setRno(this, R0_MOVE, MOVE_DAMAGE_DOWN, 0, type);
 }
 
-void cEm63::setMove_03() {
-    setRno(this, 0, 3, 0, 0);
+void cEm63::setMoveCatch21() {
+    setRno(this, R0_MOVE, MOVE_CATCH21, 0, 0);
 }
 
 u32 cEm63::isShoot() {

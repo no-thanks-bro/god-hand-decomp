@@ -125,7 +125,7 @@ static void startEvent14() {
 }
 
 static void checkTrap() {
-    while (g_SceAt.isHit(0, SCE_HIT_0) != 1 || g_EmManage.CkPlCatched() || g_EmManage.m_SlotWait > 0) {
+    while (g_SceAt.isHit(0, SCE_HIT_IN) != 1 || g_EmManage.CkPlCatched() || g_EmManage.m_SlotWait > 0) {
         Sce()->sleep(1);
     }
     cEmWrap em0(0); /* not used */

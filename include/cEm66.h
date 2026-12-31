@@ -32,8 +32,8 @@ public:
     void R1_move_fall();
     void R0_damage();
     void R0_die();
-    void R1_die_00();
-    void R1_die_01();
+    void R1_die_motion();
+    void R1_die_fade();
     virtual bool isClip() const;
     virtual void vfunc_20();
     int initModel();
@@ -46,15 +46,14 @@ public:
     void moveCloth();
 
     cDamageTake *m_pDamageTake; /* 0x670 */
-    int m_DamageTakeColl;       /* 0x674 */
-    u8 field_0x678[0x18];       /* 0x678 */
+    int m_DamageTakeColl[4];    /* 0x674: only the first is used. GUESS: four, as in cEma2 */
     GP_KAGE_WORK m_KageWork[2]; /* 0x690: GUESS: nothing uses it */
     cVec field_0x1530;          /* 0x1530 */
     cVec field_0x1540;          /* 0x1540 */
     cVec field_0x1550;          /* 0x1550 */
     u32 m_Flag;                 /* 0x1560: not used here */
-    f32 field_0x1564;           /* 0x1564: 0.02f, stored only */
-    int field_0x1568;           /* 0x1568: 0, stored only */
+    f32 m_Gravity;              /* 0x1564: as in cEm30; nothing reads it */
+    int m_FallSpeed;            /* 0x1568 */
     u8 field_0x156c[0x14];      /* 0x156C */
     cEm00 *m_pParent;           /* 0x1580: it hangs on this one */
     int m_ParentParts;          /* 0x1584: the number of the joint */

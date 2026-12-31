@@ -38,10 +38,10 @@ static void (cEma2::*R1_move_func[])() = {
     &cEma2::R1_move_poison,
     &cEma2::R1_move_fire,
     &cEma2::R1_move_switch,
-    &cEma2::R1_move_08,
+    &cEma2::R1_move_sink,
     &cEma2::R1_move_09,
-    &cEma2::R1_move_10,
-    &cEma2::R1_move_11,
+    &cEma2::R1_move_escapeDie,
+    &cEma2::R1_move_waitEnemy,
     &cEma2::R1_move_12
 };
 
@@ -122,40 +122,40 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_HpMax = hp;
     setHp(hp);
     switch (m_Set.m_AppPattern) {
-    case 0:
+    case APP_FEAR:
     default:
         setRno(this, R0_MOVE, MOVE_FEAR, 0, 0);
         setMotionInfo(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
-    case 1:
+    case APP_WAIT:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 0);
         setMotionInfo(this, m_pData[48] + (u32)m_pData, m_pData[49] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
-    case 2:
+    case APP_WAIT + 1:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 1);
         setMotionInfo(this, m_pData[50] + (u32)m_pData, m_pData[51] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
-    case 3:
+    case APP_WAIT + 2:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 2);
         setMotionInfo(this, m_pData[52] + (u32)m_pData, m_pData[53] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
-    case 4:
+    case APP_WAIT + 3:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 3);
         setMotionInfo(this, m_pData[54] + (u32)m_pData, m_pData[55] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
-    case 5:
+    case APP_FEAR_STAY:
         setRno(this, R0_MOVE, MOVE_FEAR, 0, 1);
         setMotionInfo(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
-    case 6:
+    case APP_POISON:
         setRno(this, R0_MOVE, MOVE_POISON, 0, 0);
         setMotionInfo(this, m_pData[68] + (u32)m_pData, m_pData[69] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
-    case 7:
+    case APP_FIRE:
         setRno(this, R0_MOVE, MOVE_FIRE, 0, 0);
         setMotionInfo(this, m_pData[72] + (u32)m_pData, m_pData[73] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
-    case 8:
+    case APP_SWITCH:
         initHp(200);
         setRno(this, R0_MOVE, MOVE_SWITCH, 0, 0);
         setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
@@ -169,9 +169,9 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
             pMesh->m_Flag |= MESH::NO_DISP;
         }
         break;
-    case 9:
+    case APP_SINK:
         m_WorkTime[1] = m_WorkTime[0] = 30.0f;
-        setRno(this, R0_MOVE, MOVE_08, 0, 0);
+        setRno(this, R0_MOVE, MOVE_SINK, 0, 0);
         setMotionInfo(this, m_pData[90] + (u32)m_pData, m_pData[91] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         m_pWeapon = (cOmWeapon *)CreateObj(OBJ_ID_OMB1, OBJ_ID_NONE);
         if (m_pWeapon) {
@@ -191,28 +191,28 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         }
         SetEffect(eEffDataType_1, eEffId_2, this, 0, -1, (cObj *)-1);
         break;
-    case 10:
+    case APP_WAIT_4:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 4);
         setMotionInfo(this, m_pData[82] + (u32)m_pData, m_pData[83] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
-    case 11:
+    case APP_09:
         setRno(this, R0_MOVE, MOVE_09, 0, 0);
         setMotionInfo(this, m_pData[90] + (u32)m_pData, m_pData[91] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
-    case 12:
-        setRno(this, R0_MOVE, MOVE_10, 0, 0);
+    case APP_ESCAPE_DIE:
+        setRno(this, R0_MOVE, MOVE_ESCAPE_DIE, 0, 0);
         setMotionInfo(this, m_pData[96] + (u32)m_pData, m_pData[97] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
-    case 13:
+    case APP_STAND:
         setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
-    case 14:
-        setRno(this, R0_MOVE, MOVE_11, 0, 0);
+    case APP_WAIT_ENEMY:
+        setRno(this, R0_MOVE, MOVE_WAIT_ENEMY, 0, 0);
         setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
-        m_EmaFlag |= EMA_40;
+        m_EmaFlag |= EMA_NO_THANK;
         break;
-    case 15:
+    case APP_12:
         setRno(this, R0_MOVE, MOVE_12, 0, 0);
         setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
@@ -289,7 +289,7 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_DropItem = OBJ_ID_ITEM_GOLD_2000;
     }
     if (m_Set.m_Flag & 0x10000000) {
-        m_EmaFlag |= EMA_40;
+        m_EmaFlag |= EMA_NO_THANK;
     }
     m_EnemyTime = 150.0f;
     return 1;
@@ -448,7 +448,7 @@ void cEma2::checkDamage() {
                 break;
             }
             if (m_EnemyTime <= 0.0f && isPlayer) {
-                m_EmaFlag |= EMA_40;
+                m_EmaFlag |= EMA_NO_THANK;
             }
             int hp = m_Hp;
             hp -= m_pDamageTake->m_Damage * 5;
@@ -490,7 +490,7 @@ void cEma2::R0_move() {
 }
 
 void cEma2::R1_move_thank() {
-    if (m_Rno2 == THANK_SIT && !(m_EmaFlag & EMA_40) && m_TgtDistSq < 100.0f) {
+    if (m_Rno2 == THANK_SIT && !(m_EmaFlag & EMA_NO_THANK) && m_TgtDistSq < 100.0f) {
         if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
             if (m_EmaFlag & EMA_ITEM_GIVEN) {
                 m_Rno2 = THANK_LOOK;
@@ -524,7 +524,7 @@ void cEma2::R1_move_thank() {
             calcNullPart();
             Add_nullspeed(this);
         }
-        if (!(m_EmaFlag & EMA_40) && (Sys.m_FrameNo & 7) == (m_NewNo & 7) && m_TgtDistSq < 100.0f) {
+        if (!(m_EmaFlag & EMA_NO_THANK) && (Sys.m_FrameNo & 7) == (m_NewNo & 7) && m_TgtDistSq < 100.0f) {
             if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
                 m_Rno2++;
             }
@@ -662,8 +662,8 @@ void cEma2::R1_move_fear() {
         moveMotion(this);
         calcNullPart();
         Add_nullspeed(this);
-        if (!(m_EmaFlag & EMA_40)) {
-            if (m_Set.m_AppPattern != 5) {
+        if (!(m_EmaFlag & EMA_NO_THANK)) {
+            if (m_Set.m_AppPattern != APP_FEAR_STAY) {
                 if (m_TgtDistSq < 16.0f && isSeePlayer()) {
                     m_Rno2 = 2;
                 }
@@ -684,7 +684,7 @@ void cEma2::R1_move_fear() {
         break;
     case 2:
         SetMotion(this, m_pData[12] + (u32)m_pData, m_pData[13] + (u32)m_pData, 10, 0.0f, 0, 0);
-        m_Set.m_AppPattern = 0;
+        m_Set.m_AppPattern = APP_FEAR;
         m_EmaFlag &= ~EMA_FAR_FADE;
         m_Rno2++;
     case 3:
@@ -751,7 +751,7 @@ void cEma2::R1_move_wait() {
             calcNullPart();
             Add_nullspeed(this);
         }
-        if ((m_Set.m_AppPattern != 5 && ((m_TgtDistSq < 16.0f && isSeePlayer()) || !isEnemy)) || (m_EmaFlag & EMA_ESCAPE)) {
+        if ((m_Set.m_AppPattern != APP_FEAR_STAY && ((m_TgtDistSq < 16.0f && isSeePlayer()) || !isEnemy)) || (m_EmaFlag & EMA_ESCAPE)) {
             searchRoute(m_EscPos, 1);
             getRoutePos(m_NextPos);
             setRno(this, R0_MOVE, MOVE_ESCAPE, 0, 0);
@@ -1071,7 +1071,7 @@ void cEma2::R1_move_switch() {
     }
 }
 
-void cEma2::R1_move_08() {
+void cEma2::R1_move_sink() {
     m_MutekiTime = 3.0f;
     m_EmaFlag |= EMA_NO_GROUND;
     g_CollSolidManage.SetActive(this, false);
@@ -1125,7 +1125,7 @@ void cEma2::R1_move_09() {
     }
 }
 
-void cEma2::R1_move_10() {
+void cEma2::R1_move_escapeDie() {
     m_MutekiTime = 3.0f;
     m_EmaFlag |= EMA_NO_WALL | EMA_NO_GROUND;
     g_CollSolidManage.SetActive(this, false);
@@ -1159,10 +1159,10 @@ void cEma2::R1_move_10() {
     }
 }
 
-void cEma2::R1_move_11() {
+void cEma2::R1_move_waitEnemy() {
     switch (m_Rno2) {
     case 0:
-        m_Set.m_AppPattern = 5;
+        m_Set.m_AppPattern = APP_FEAR_STAY;
         SetMotion(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
@@ -1563,7 +1563,7 @@ int cEma2::ckKiss() {
 
 void cEma2::hitByWeapon() {
     if (m_Rno0 == R0_MOVE) {
-        if (m_Rno1 == MOVE_08) {
+        if (m_Rno1 == MOVE_SINK) {
             m_Rno2 = 2;
         }
     }

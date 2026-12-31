@@ -66,13 +66,13 @@ int cEm66::Initialize() {
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM66) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
-        m_DamageTakeColl = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
     m_LockOff = 1;
-    field_0x1564 = 0.02f;
-    field_0x1568 = 0;
+    m_Gravity = 0.02f;
+    m_FallSpeed = 0;
     return 1;
 }
 
@@ -164,8 +164,8 @@ void cEm66::R0_damage() {
 
 void cEm66::R0_die() {
     EM_FUNC R1_die_func[] = {
-        (EM_FUNC)&cEm66::R1_die_00,
-        (EM_FUNC)&cEm66::R1_die_01
+        (EM_FUNC)&cEm66::R1_die_motion,
+        (EM_FUNC)&cEm66::R1_die_fade
     };
     if (m_Rno1 >= sizeof(R1_die_func) / sizeof(R1_die_func[0])) {
         m_Rno1 = 0;
@@ -173,10 +173,10 @@ void cEm66::R0_die() {
     (this->*R1_die_func[m_Rno1])();
 }
 
-void cEm66::R1_die_00() {
+void cEm66::R1_die_motion() {
 }
 
-void cEm66::R1_die_01() {
+void cEm66::R1_die_fade() {
 }
 
 bool cEm66::isClip() const {

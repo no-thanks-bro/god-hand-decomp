@@ -47,15 +47,15 @@ public:
     void setMode(s8 mode, s8 step) {
         m_Mode = mode;
         m_Step = step;
-        field_0x02 = 0;
-        field_0x03 = 0;
+        m_StepSub = 0;
+        m_StepSub2 = 0;
     }
     void startMode(const int &mode) { setMode(mode, 0); } /* GUESS: the name; from its first step on */
 
     s8 m_Mode;           /* 0x00 eMode */
     s8 m_Step;           /* 0x01 */
-    s8 field_0x02;       /* 0x02 */
-    s8 field_0x03;       /* 0x03 */
+    s8 m_StepSub;        /* 0x02: GUESS: the names of these two; setMode() clears them, nothing uses them */
+    s8 m_StepSub2;       /* 0x03 */
     u16 field_0x04;      /* 0x04 */
     u8 field_0x06;       /* 0x06 */
     u8 field_0x07;       /* 0x07 */
@@ -66,7 +66,7 @@ public:
     u8 m_IsLoaded;       /* 0x0C a game was loaded: the player goes through the door into it */
     u8 field_0x0d;       /* 0x0D */
     u8 field_0x0e[0x12]; /* 0x0E */
-    cIDBase field_0x20;  /* 0x20 */
+    cIDBase m_Id;        /* 0x20 */
     u32 m_StopFlag2;     /* 0x70 what Sys had before the screen */
     u32 m_StopFlag[2];   /* 0x74 */
 };

@@ -52,7 +52,7 @@ void cR504::Move() {
 void cR504::BossControlTask() {
     cR504 *room = Room();
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
-        while (g_SceAt.isHit(0, SCE_HIT_0) != 1) {
+        while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
             Sce()->sleep(1);
         }
         Sce()->waitEventStartOk();

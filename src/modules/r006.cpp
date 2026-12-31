@@ -47,8 +47,8 @@ void R006Init() {
         em.SetVital(10000);
         g_CollSolidManage.SetPriority(g_EmManage.GetEm(em.m_No), cCollisionSolidManageUnit::PRIORITY_FIXED);
         cVec pos = em.getPos();
-        Room()->m_KeeperMess.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_KeeperMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_KeeperMess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_KeeperMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         Room()->m_KeeperMess.m_Mess.m_MessNo = 0x1002;
         g_SceAt.addUnitData(&Room()->m_KeeperMess, SCE_PRIORITY_1, 0, -1);
         initSlot1();
@@ -64,12 +64,12 @@ void R006Move() {
         cEmWrap em(0);
         em.setMutekiTimer(100.0f);
         cVec pos = em.getPos();
-        Room()->m_KeeperMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
-        if ((u8)g_SceAt.isHit(Room()->m_Slot1.m_AtNo, SCE_HIT_0)) {
+        Room()->m_KeeperMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
+        if ((u8)g_SceAt.isHit(Room()->m_Slot1.m_AtNo, SCE_HIT_IN)) {
             Room()->m_Slot1.SetActBtn();
         }
     } else {
-        if ((u8)g_SceAt.isHit(Room()->m_Slot2.m_AtNo, SCE_HIT_0)) {
+        if ((u8)g_SceAt.isHit(Room()->m_Slot2.m_AtNo, SCE_HIT_IN)) {
             Room()->m_Slot2.SetActBtn();
         }
     }

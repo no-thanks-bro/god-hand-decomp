@@ -129,8 +129,8 @@ struct CORE_SAVE {
     u8 m_TensionItem;           /* 0x0155 0 to 5 */
     u8 m_ReelItem;              /* 0x0156 so many of m_GodItem can be used */
     u8 m_Paper;                 /* 0x0157 */
-    u8 field_0x158;             /* 0x0158 this and the next six: cDoor::m_CasinoJump */
-    u8 field_0x159;             /* 0x0159 */
+    u8 m_CasinoDoorNo;          /* 0x0158: this and the next six: cDoor::m_CasinoJump */
+    u8 m_CasinoKind;            /* 0x0159: DOOR_JUMP::m_Kind */
     u16 m_CasinoRoomNo;         /* 0x015A */
     f32 m_CasinoPosX;           /* 0x015C */
     f32 m_CasinoPosY;           /* 0x0160 */

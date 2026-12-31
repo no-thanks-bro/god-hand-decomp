@@ -178,7 +178,7 @@ static void taskOm50() {
 }
 
 static void taskGate() {
-    while (!g_SceAt.isHit(AT_GATE, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_GATE, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -219,7 +219,7 @@ static void taskEm() {
     }
     {
         cEmWrap ems[] = {8, 9, 10, 11};
-        if (!g_SceAt.isHit(AT_DOOR_0, SCE_HIT_0)) {
+        if (!g_SceAt.isHit(AT_DOOR_0, SCE_HIT_IN)) {
             Sce()->waitEventStartOk();
             Sce()->startSoftEvent(SOFT_EVENT_0);
             Sce()->setCam("A00");
@@ -256,7 +256,7 @@ static void taskEm() {
     setDoor(DOOR_MODE_OPEN, 1);
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    while (!g_SceAt.isHit(AT_DOOR_1, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_DOOR_1, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     g_SceAt.SetDisable(AT_DOOR_1);

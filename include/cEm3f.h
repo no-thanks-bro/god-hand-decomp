@@ -26,8 +26,8 @@ public:
     cVec field_0x1540;          /* 0x1540 */
     cVec field_0x1550;          /* 0x1550 */
     u8 field_0x1560[0x4];       /* 0x1560 */
-    f32 field_0x1564;           /* 0x1564: 0.02f, stored only */
-    int field_0x1568;           /* 0x1568: 0, stored only */
+    f32 m_Gravity;              /* 0x1564: as in cEm30; nothing reads it */
+    int m_FallSpeed;            /* 0x1568 */
     u8 field_0x156c[0x14];      /* 0x156C */
     cGameObj *m_pParent;        /* 0x1580: it hangs on this one */
     int m_ParentParts;          /* 0x1584: the number of the joint */

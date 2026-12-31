@@ -16,26 +16,14 @@ enum {
 /* a place in a room to which the player goes
    GUESS: the name of the type */
 struct DOOR_JUMP {
+    enum { KIND_DIRECT = 1 }; /* m_Kind: without the question for the map of the casino */
+
     f32 m_Pos[3];   /* 0x00 */
     f32 m_AngY;     /* 0x0C */
     u16 m_RoomNo;   /* 0x10 */
-    u8 field_0x12;  /* 0x12 goes to Sys.m_Unknown5BA */
-    u8 field_0x13;  /* 0x13 goes to Sys.m_Unknown5B8; 1: no question for the map of the casino */
+    u8 m_DoorNo;    /* 0x12: the door of the next room at which the player comes out, 0xFF: none */
+    u8 m_Kind;      /* 0x13: GUESS: the name; KIND_... */
     u32 m_Flag;     /* 0x14 DOOR_... */
-};
-
-/* a door in the file of the room */
-struct DOOR_DATA {
-    s16 m_Pos[3];         /* 0x0 in 1/100 */
-    s16 m_AngY;           /* 0x6 in degrees */
-    s16 m_RoomNo;         /* 0x8 */
-    u8 field_0x0a;        /* 0xA DOOR_JUMP::field_0x12 */
-    u8 field_0x0b[0x9];   /* 0xB */
-};
-
-struct DOOR_DATA_HEAD {
-    u32 m_Num;            /* 0x0 */
-    DOOR_DATA m_Data[1];  /* 0x4 m_Num of them */
 };
 
 class cDoor {
@@ -45,12 +33,12 @@ public:
     void systemInit(); /* does nothing */
     void roomInit();
     void move();
-    void setDoorJump(u8 no, u8 a, u32 flag, u8 c); /* through the door no of the room */
-    void setRoomJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 flag, u8 c);
-    void setJump(u16 room, const cVec &pos, f32 angY, u8 a, u32 flag, u8 c); /* loads the room also when it is this one */
+    void setDoorJump(u8 no, u8 kind, u32 flag, u8 isNoMap); /* through the door no of the room */
+    void setRoomJump(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap);
+    void setJump(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap); /* loads the room also when it is this one */
     void setDoorJump(); /* begins the way to m_Jump */
     void jump();
-    int getJumpData(u8 no, u8 a, u8 flag, bool force, u8 c); /* 0: the room has no such door */
+    int getJumpData(u8 no, u8 kind, u8 flag, bool force, u8 isNoMap); /* 0: the room has no such door */
     void keyStop();
     void endJump();
     static u16 getRoomNo(u16 room); /* GUESS: the name; gives the same number */

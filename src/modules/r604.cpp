@@ -164,7 +164,7 @@ static void initRoom() {
 }
 
 static void taskEm() {
-    while (!g_SceAt.isHit(AT_EM, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_EM, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     eSndId se = (eSndId)Snd.SeCall(SE_BLK_2, 190, -1, -1, 0, 0);
@@ -194,7 +194,7 @@ static void taskLastEm() {
     g_EmSet.setEm(em.m_No);
     em.setDropItem((eObjId)0xA23);
     g_EmManage.GetEm(em.m_No)->setNoLost();
-    while (!g_SceAt.isHit(AT_LAST_EM, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_LAST_EM, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -226,8 +226,8 @@ static void taskLastEm() {
         Sce()->sleep(1);
     }
     cVec pos(em.getPos());
-    Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_2);
-    Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+    Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
+    Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
     if (isGodUsed) {
         Room()->m_Mess.m_Mess.m_MessNo = 0x1001;
     } else {
@@ -240,7 +240,7 @@ static void taskLastEm() {
 
 /* three more enemies come when the first three are dead */
 static void taskAddEm() {
-    while (!g_SceAt.isHit(AT_ADD_EM, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_ADD_EM, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     {
@@ -272,7 +272,7 @@ static void taskAddEm() {
 }
 
 static void taskCam() {
-    while (!g_SceAt.isHit(AT_CAM, SCE_HIT_0)) {
+    while (!g_SceAt.isHit(AT_CAM, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();

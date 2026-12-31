@@ -75,7 +75,7 @@ void cR408::roomExitFunc() {
 void cR408::checkEvent() {
     g_CollScr.SetCollEnable("crenpas", false);
     g_CollScr.SetCollEnable("hg_la3", true);
-    while (g_SceAt.isHit(0, SCE_HIT_0) != 1) {
+    while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     while (!Sce()->isEventStartOk()) {

@@ -147,8 +147,8 @@ void cPlCamera::calcNormal() {
     pl00 *pl = (pl00 *)Getplayer();
     cMatrix mtx;
     cVec hit;
-    if (field_0x518) {
-        field_0x518--;
+    if (m_KindOffTime) {
+        m_KindOffTime--;
     }
     f32 rate = ((pl00 *)Getplayer())->m_CamRate;
     cVec target;
@@ -266,7 +266,7 @@ void cPlCamera::calcNormal() {
         m_KindTime = 0;
         keep = 0.0f;
     }
-    if (field_0x518) {
+    if (m_KindOffTime) {
         m_KindTime = 0;
         keep = 0.0f;
     }
@@ -410,8 +410,8 @@ inline f32 &FixedAngle() { return s_CamFixedAngle; }
 void cPlCamera::calcFixedAngle() {
     cMatrix mtx;
     cVec hit;
-    if (field_0x518) {
-        field_0x518--;
+    if (m_KindOffTime) {
+        m_KindOffTime--;
     }
     f32 rate = ((pl00 *)Getplayer())->m_CamRate;
     cVec target;

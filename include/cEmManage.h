@@ -160,8 +160,8 @@ public:
     bool useCount(); /* false: nothing is left */
     void decCount();
     bool drawLot(u32 num); /* one time in about num true, at the latest the num-th time */
-    bool CkWait540();
-    bool CkWait541();
+    bool CkEma2AttackWait();
+    bool CkFarAttackWait();
     void callSe(); /* a sound, not more often than every 150 frames */
     void moveBegin(); /* the beginning of Main; empty */
 
@@ -172,7 +172,6 @@ public:
     int m_EmWait;           /* 0x510 */
     int m_SlotWait;         /* 0x514 */
     u8 m_DarkWorld;         /* 0x518 */
-    u8 field_0x519[0x7];    /* 0x519 */
     cVec m_DangerPos;       /* 0x520 */
     int m_DangerTime;       /* 0x530 */
     int m_NoItemNum;        /* 0x534: how often no item came out, one after the other */
@@ -184,8 +183,8 @@ public:
     s8 m_PlSorry;           /* 0x53D */
     s8 m_Count;             /* 0x53E */
     s8 m_LotCount;          /* 0x53F */
-    s8 m_Wait540;           /* 0x540 */
-    s8 m_Wait541;           /* 0x541 */
+    s8 m_Ema2AttackWait;    /* 0x540: GUESS: the name; an enemy goes to the woman (cEma2) or hits her: the others leave her alone */
+    s8 m_FarAttackWait;     /* 0x541: GUESS: the name; until the next enemy attacks from far away */
     s16 m_SeWait;           /* 0x542 */
     f32 m_WaitTime;         /* 0x544 */
     f32 m_SpeedRate;        /* 0x548 */
@@ -212,12 +211,10 @@ public:
     u8 m_PairReady;         /* 0x5A3 */
     u8 m_PairReady2;        /* 0x5A4 */
     u8 m_PairFlag;          /* 0x5A5 */
-    u8 field_0x5a6[0x2];    /* 0x5A6 */
     int m_LastItem;         /* 0x5A8: eObjId of the last item that came by chance */
     cOmBase *m_pOmbb[2];    /* 0x5AC */
     u8 m_LevelStage;        /* 0x5B4: in the arena: the stage whose strength the enemies and their hits have */
     u8 m_IsNoAttack;        /* 0x5B5: no enemy attacks, before and after a battle */
-    u8 field_0x5b6[0xA];    /* 0x5B6 */
     /* size 0x5C0 */
 };
 

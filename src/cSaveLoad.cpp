@@ -165,9 +165,9 @@ void cSaveLoad::moveEnd() {
             bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE);
             if (Sys.m_NextRoomNo == 0x100) {
                 SaveManager()->restartGame();
-                Door.setJump(Sys.m_NextRoomNo, *Getplayer()->m_pPos, Getplayer()->m_Rot.y, 1, 0x80000000, 1);
+                Door.setJump(Sys.m_NextRoomNo, *Getplayer()->m_pPos, Getplayer()->m_Rot.y, DOOR_JUMP::KIND_DIRECT, DOOR_NO_FADE_IN, 1);
             } else {
-                Door.setJump(Sys.m_NextRoomNo, *Getplayer()->m_pPos, Getplayer()->m_Rot.y, 0, 0x80000000, 0);
+                Door.setJump(Sys.m_NextRoomNo, *Getplayer()->m_pPos, Getplayer()->m_Rot.y, 0, DOOR_NO_FADE_IN, 0);
             }
         }
     }

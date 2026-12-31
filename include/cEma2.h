@@ -24,11 +24,27 @@ public:
         EMA_ESCAPE = 8,           /* StartEscape */
         EMA_NO_FADE = 0x10,       /* she is always seen, and does not touch the walls */
         EMA_NO_WALL = 0x20,       /* no check of the walls in this frame */
-        EMA_40 = 0x40,            /* the player has hit her while no enemy was near: she gives nothing */
+        EMA_NO_THANK = 0x40,            /* the player has hit her while no enemy was near: she gives nothing */
         EMA_SWITCH = 0x80,        /* gotoSwitch */
         EMA_KISS = 0x100,         /* ckKiss */
         EMA_STUMBLED = 0x200,     /* she stumbles only once on her way */
         EMA_NO_GROUND = 0x10000   /* no check of the ground in this frame */
+    };
+    /* m_Set.m_AppPattern: what she does at the start. GUESS: the names */
+    enum {
+        APP_FEAR = 0,
+        APP_WAIT = 1,          /* this and the next three: MOVE_WAIT with m_Rno3 0 to 3 */
+        APP_FEAR_STAY = 5,     /* she stays afraid when the player comes */
+        APP_POISON = 6,
+        APP_FIRE = 7,
+        APP_SWITCH = 8,
+        APP_SINK = 9,
+        APP_WAIT_4 = 10,
+        APP_09 = 11,
+        APP_ESCAPE_DIE = 12,
+        APP_STAND = 13,
+        APP_WAIT_ENEMY = 14,
+        APP_12 = 15
     };
     /* m_Rno0 */
     enum {
@@ -46,10 +62,10 @@ public:
         MOVE_POISON = 5,
         MOVE_FIRE = 6,
         MOVE_SWITCH = 7,
-        MOVE_08 = 8,
+        MOVE_SINK = 8,        /* a weapon that jumps at her takes energy from her, without it she sinks */
         MOVE_09 = 9,
-        MOVE_10 = 10,
-        MOVE_11 = 11,
+        MOVE_ESCAPE_DIE = 10, /* StartEscape kills her */
+        MOVE_WAIT_ENEMY = 11, /* then MOVE_FEAR */
         MOVE_12 = 12
     };
     /* m_Rno2 in R1_move_thank */
@@ -104,10 +120,10 @@ public:
     void R1_move_poison();
     void R1_move_fire();   /* near the two cOmbb */
     void R1_move_switch(); /* r408: to m_SwitchPos, then back to the player */
-    void R1_move_08();     /* she sinks when she is dead; hitByWeapon takes energy from her */
+    void R1_move_sink();   /* she sinks when she is dead; hitByWeapon takes energy from her */
     void R1_move_09();
-    void R1_move_10();     /* StartEscape kills her */
-    void R1_move_11();
+    void R1_move_escapeDie();     /* StartEscape kills her */
+    void R1_move_waitEnemy();
     void R1_move_12();
     void R0_damage();
     void R1_damage_motion();
@@ -132,11 +148,10 @@ public:
     int ckCatchPlayer(); /* 1: she can hold the player. GUESS: the name */
     void GetPlMotion(int type, f32 a, f32 b); /* GUESS: the name, after cEm00; type is not used. The motion of the player that goes with hers */
     int ckKiss(); /* 1: she has kissed the player */
-    void hitByWeapon(); /* a thrown weapon arrives; only R1_move_08 looks at it. GUESS: the name */
+    void hitByWeapon(); /* a thrown weapon arrives; only R1_move_sink looks at it. GUESS: the name */
 
     cDamageTake *m_pDamageTake; /* 0x670 */
     int m_DamageTakeColl[4];    /* 0x674 */
-    u8 field_0x684[0xC];        /* 0x684 */
     GP_KAGE_WORK m_KageWork[2]; /* 0x690 */
     SET_EM_DATA m_Set;          /* 0x1530 */
     cVec m_NextPos;             /* 0x1570: the next point of her way */

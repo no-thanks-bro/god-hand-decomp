@@ -187,8 +187,8 @@ static void taskLever() {
             g_EmSet.setEm(em->m_No);
         }
         cVec pos = ZeroVec;
-        Room()->m_KeyMess.AtInit(SCE_AT_MESS, AREA_HIT_1, AREA_TRG_8, ACT_TYPE_14);
-        Room()->m_KeyMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_1);
+        Room()->m_KeyMess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
+        Room()->m_KeyMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         Room()->m_KeyMess.m_Mess.m_MessNo = 0x1002;
         g_SceAt.addUnitData(&Room()->m_KeyMess, SCE_PRIORITY_1, g_EmManage.GetEm(keyEm.m_No), -1);
         Sce()->taskExec(taskKeyEnemy, -1);

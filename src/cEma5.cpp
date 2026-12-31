@@ -156,7 +156,7 @@ int cEma5::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_DropItem = OBJ_ID_ITEM_GOLD_2000;
     }
     if (m_Set.m_Flag & 0x10000000) {
-        m_EmaFlag |= EMA_40;
+        m_EmaFlag |= EMA_NO_THANK;
     }
     return 1;
 }
@@ -232,7 +232,7 @@ void cEma5::checkDamage() {
         if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
             if (m_pDamageTake->m_pHitObj && m_pDamageTake->m_pHitObj->m_Id == OBJ_ID_PL00) {
                 if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
-                    m_EmaFlag |= EMA_40;
+                    m_EmaFlag |= EMA_NO_THANK;
                 }
             }
             int hp = m_Hp;

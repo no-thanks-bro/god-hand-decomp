@@ -280,7 +280,7 @@ static void taskLockedDoor() {
 
 static void taskRun() {
     Sce()->sleep(1);
-    while (!(g_SceAt.isHit(AT_RUN, SCE_HIT_0) == true)) {
+    while (!(g_SceAt.isHit(AT_RUN, SCE_HIT_IN) == true)) {
         Sce()->sleep(1);
     }
     cEmWrap em0(12);
@@ -334,7 +334,7 @@ static void setLastEm() {
 
 static void taskLast() {
     Sce()->sleep(1);
-    while (!(g_SceAt.isHit(AT_LAST, SCE_HIT_0) == true)) {
+    while (!(g_SceAt.isHit(AT_LAST, SCE_HIT_IN) == true)) {
         Sce()->sleep(1);
     }
     setMachines();

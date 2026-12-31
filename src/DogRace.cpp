@@ -215,7 +215,7 @@ void DogRace::release() {
 }
 
 void DogRace::SetActBtn() {
-    g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_24, ACT_BTN_TYPE_0, (void *)startTask, this, ACT_FUNC_CALL);
+    g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_DOG_RACE, ACT_BTN_TYPE_0, (void *)startTask, this, ACT_FUNC_CALL);
 }
 
 int DogRace::startTask(DogRace *pRace) {

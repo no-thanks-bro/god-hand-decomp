@@ -420,11 +420,11 @@ f32 getFloorHeight(const cVec &pos) {
 }
 
 void setEscapeActBtn() {
-    g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_19, ACT_BTN_TURN, NULL, NULL, ACT_FUNC_CALL);
+    g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_ESCAPE, ACT_BTN_TURN, NULL, NULL, ACT_FUNC_CALL);
 }
 
 void setMashActBtn() {
-    g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_20, ACT_BTN_DOWN, NULL, NULL, ACT_FUNC_CALL);
+    g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_MASH, ACT_BTN_DOWN, NULL, NULL, ACT_FUNC_CALL);
 }
 
 /* the player stands at the place, or he looks at it from near */
@@ -469,9 +469,9 @@ void SetActionPickUpItem(cOmItem *pItem) {
     cPlBase *pl = Getplayer();
     if (IS_FREE(pl) && pItem) {
         if (isPlayerAt(*pItem->m_pPos)) {
-            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_6, ACT_BTN_TYPE_0, (void *)actPickUpItem, pItem, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actPickUpItem, pItem, ACT_FUNC_CALL);
         } else {
-            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_6, ACT_BTN_TYPE_0, (void *)actPickUpItem, pItem, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actPickUpItem, pItem, ACT_FUNC_CALL);
         }
     }
 }
@@ -488,7 +488,7 @@ static void actPickUpItem(cOmItem *pItem) {
 void SetActionKickBomb() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_3, ACT_BTN_TYPE_0, (void *)actKickBomb, NULL, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_KICK, ACT_BTN_TYPE_0, (void *)actKickBomb, NULL, ACT_FUNC_CALL);
     }
 }
 
@@ -502,7 +502,7 @@ static void actKickBomb() {
 void SetActionClearFire() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_4, ACT_BTN_TYPE_0, (void *)actClearFire, NULL, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_STOMP, ACT_BTN_TYPE_0, (void *)actClearFire, NULL, ACT_FUNC_CALL);
     }
 }
 
@@ -516,7 +516,7 @@ static void actClearFire() {
 void SetActionStamp(void *obj) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_4, ACT_BTN_TYPE_0, (void *)actStamp, obj, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_STOMP, ACT_BTN_TYPE_0, (void *)actStamp, obj, ACT_FUNC_CALL);
     }
 }
 
@@ -534,9 +534,9 @@ void SetActionTakeWeapon(const cVec &pos) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         if (isPlayerAt(pos)) {
-            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_6, ACT_BTN_TYPE_0, (void *)actTakeWeapon, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actTakeWeapon, NULL, ACT_FUNC_CALL);
         } else {
-            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_6, ACT_BTN_TYPE_0, (void *)actTakeWeapon, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actTakeWeapon, NULL, ACT_FUNC_CALL);
         }
     }
 }
@@ -552,7 +552,7 @@ static void actTakeWeapon() {
 void SetActionCreateWeapon() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_6, ACT_BTN_TYPE_0, (void *)actCreateWeapon, NULL, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actCreateWeapon, NULL, ACT_FUNC_CALL);
     }
 }
 
@@ -568,9 +568,9 @@ void SetActionTakeNextWeapon(const cVec &pos) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         if (isPlayerAt(pos)) {
-            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_23, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PULL_OUT, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, NULL, ACT_FUNC_CALL);
         } else {
-            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_23, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PULL_OUT, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, NULL, ACT_FUNC_CALL);
         }
     }
 }
@@ -587,9 +587,9 @@ void SetActionTakeThrowObj(const cVec &pos) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         if (isPlayerAt(pos)) {
-            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_7, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_CARRY, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, NULL, ACT_FUNC_CALL);
         } else {
-            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_7, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_CARRY, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, NULL, ACT_FUNC_CALL);
         }
     }
 }
@@ -605,7 +605,7 @@ static void actTakeThrowObj() {
 void SetActionBackAttack(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_12, ACT_BTN_TYPE_0, (void *)actBackAttack, pEm, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_COUNTER, ACT_BTN_TYPE_0, (void *)actBackAttack, pEm, ACT_FUNC_CALL);
     }
 }
 
@@ -620,7 +620,7 @@ static void actBackAttack(cEm00 *pEm) {
 void SetActionCatched22(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_33, ACT_BTN_TYPE_0, (void *)actCatched22, pEm, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_AVOID, ACT_BTN_TYPE_0, (void *)actCatched22, pEm, ACT_FUNC_CALL);
     }
 }
 
@@ -635,7 +635,7 @@ static void actCatched22(cEm00 *pEm) {
 void SetActionCatched39(cObj *pObj) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_12, ACT_BTN_TYPE_0, (void *)actCatched39, pObj, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_COUNTER, ACT_BTN_TYPE_0, (void *)actCatched39, pObj, ACT_FUNC_CALL);
     }
 }
 
@@ -650,7 +650,7 @@ static void actCatched39(cObj *pObj) {
 void SetActionBackAttackTurn(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_12, ACT_BTN_TYPE_0, (void *)actBackAttackTurn, pEm, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_COUNTER, ACT_BTN_TYPE_0, (void *)actBackAttackTurn, pEm, ACT_FUNC_CALL);
     }
 }
 
@@ -679,7 +679,7 @@ void SetActionCatchWeak(cEm00 *pEm) {
         if (diff > PI / 4.0f) {
             return;
         }
-        g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_17, ACT_BTN_TYPE_0, (void *)actCatchWeak, pEm, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_POKE_OF_GOD, ACT_BTN_TYPE_0, (void *)actCatchWeak, pEm, ACT_FUNC_CALL);
     }
 }
 
@@ -703,7 +703,7 @@ void SetActionJumpUp() {
         }
         ((pl00 *)pl)->m_ActionPos = to;
         ((pl00 *)pl)->m_ActionAngY = ang;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_8, ACT_BTN_TYPE_0, (void *)actJumpUp, NULL, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_JUMP_UP, ACT_BTN_TYPE_0, (void *)actJumpUp, NULL, ACT_FUNC_CALL);
     }
 }
 
@@ -743,7 +743,7 @@ void SetActionJumpDown() {
             pos.y = pl->m_pPos->y;
             ((pl00 *)pl)->m_ActionPos = pos;
             ((pl00 *)pl)->m_ActionAngY = ang;
-            g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_9, ACT_BTN_TYPE_0, (void *)actJumpDown, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_JUMP_DOWN, ACT_BTN_TYPE_0, (void *)actJumpDown, NULL, ACT_FUNC_CALL);
         }
     }
 }
@@ -829,7 +829,7 @@ void SetActionCatch(cEm00 *pEm) {
         pEm->m_IsActBtn = 1;
         switch (pEm->m_EmKind) {
         default:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_13, ACT_BTN_TYPE_0, (void *)actCatched29, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_SUPLEX, ACT_BTN_TYPE_0, (void *)actCatched29, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -840,7 +840,7 @@ void SetActionCatch(cEm00 *pEm) {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_15, ACT_BTN_TYPE_0, (void *)actCatched30, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_STAKE_DRIVER, ACT_BTN_TYPE_0, (void *)actCatched30, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -850,25 +850,25 @@ void SetActionCatch(cEm00 *pEm) {
         case OBJ_ID_EM45:
         case OBJ_ID_EM47:
         case OBJ_ID_EM4F:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_16, ACT_BTN_TYPE_0, (void *)actCatched31, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_STINGER, ACT_BTN_TYPE_0, (void *)actCatched31, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM46:
             switch (pEm->m_StunAct) {
             case 0:
             default:
-                g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_38, ACT_BTN_TYPE_0, (void *)actCatched32, pEm, ACT_FUNC_CALL);
+                g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_GORILLA_SUPLEX, ACT_BTN_TYPE_0, (void *)actCatched32, pEm, ACT_FUNC_CALL);
                 break;
             case 1:
-                g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_18, ACT_BTN_TYPE_0, (void *)actCatched28, pEm, ACT_FUNC_CALL);
+                g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_PUMMEL, ACT_BTN_TYPE_0, (void *)actCatched28, pEm, ACT_FUNC_CALL);
                 break;
             }
             /* no break here: it is set once more */
         case OBJ_ID_EM18:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_18, ACT_BTN_TYPE_0, (void *)actCatched28, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_PUMMEL, ACT_BTN_TYPE_0, (void *)actCatched28, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_38, ACT_BTN_TYPE_0, (void *)actCatched32, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_GORILLA_SUPLEX, ACT_BTN_TYPE_0, (void *)actCatched32, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -887,7 +887,7 @@ void SetActionCatch(cEm00 *pEm) {
         case OBJ_ID_EM4E:
         case OBJ_ID_EM52:
         case OBJ_ID_EM5A:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_26, ACT_BTN_TYPE_0, (void *)actCatched34, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_SPANKING, ACT_BTN_TYPE_0, (void *)actCatched34, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM13:
@@ -906,7 +906,7 @@ void SetActionCatch(cEm00 *pEm) {
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
         case OBJ_ID_EM7E:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_18, ACT_BTN_TYPE_0, (void *)actCatched28, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_PUMMEL, ACT_BTN_TYPE_0, (void *)actCatched28, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM27:
         case OBJ_ID_EM28:
@@ -922,31 +922,31 @@ void SetActionCatch(cEm00 *pEm) {
             switch (pEm->m_StunAct) {
             case 0:
             default:
-                g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_13, ACT_BTN_TYPE_0, (void *)actCatched29, pEm, ACT_FUNC_CALL);
+                g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_SUPLEX, ACT_BTN_TYPE_0, (void *)actCatched29, pEm, ACT_FUNC_CALL);
                 break;
             case 1:
-                g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_18, ACT_BTN_TYPE_0, (void *)actCatched28, pEm, ACT_FUNC_CALL);
+                g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_PUMMEL, ACT_BTN_TYPE_0, (void *)actCatched28, pEm, ACT_FUNC_CALL);
                 break;
             }
             break;
         case OBJ_ID_EM60:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_18, ACT_BTN_TYPE_0, (void *)actCatched35, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_PUMMEL, ACT_BTN_TYPE_0, (void *)actCatched35, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM64:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_18, ACT_BTN_TYPE_0, (void *)actCatched36, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_PUMMEL, ACT_BTN_TYPE_0, (void *)actCatched36, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM65:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_18, ACT_BTN_TYPE_0, (void *)actCatched37, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_PUMMEL, ACT_BTN_TYPE_0, (void *)actCatched37, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM6A:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_18, ACT_BTN_TYPE_0, (void *)actCatched38, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_PUMMEL, ACT_BTN_TYPE_0, (void *)actCatched38, pEm, ACT_FUNC_CALL);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_22, ACT_BTN_TYPE_0, (void *)actCatched33, pEm, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_COBRA_TWIST, ACT_BTN_TYPE_0, (void *)actCatched33, pEm, ACT_FUNC_CALL);
             break;
         }
     }

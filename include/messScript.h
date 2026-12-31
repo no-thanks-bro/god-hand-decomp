@@ -217,39 +217,31 @@ struct MessScript {
     u16 m_Wait;             /* 0x2E frames until a button counts */
     s8 m_Page;              /* 0x30 */
     u8 field_0x31;          /* 0x31 */
-    u8 field_0x32[0x2];     /* 0x32 */
     int m_KeyMode;          /* 0x34 1: the text goes on by itself */
     s16 field_0x38;         /* 0x38 */
     u16 m_WaitTime;         /* 0x3A */
     u8 field_0x3c;          /* 0x3C */
-    u8 field_0x3d[0x3];     /* 0x3D */
     u32 *m_pCamData;        /* 0x40 */
     u8 m_StartCut;          /* 0x44 the cut of the scene in which it begins */
-    u8 field_0x45[0x3];     /* 0x45 */
     int m_StartFrame;       /* 0x48 */
     u8 m_EndCut;            /* 0x4C */
-    u8 field_0x4d[0x3];     /* 0x4D */
     int m_EndFrame;         /* 0x50 */
     f32 m_FontScaleX;       /* 0x54 */
     f32 m_FontScaleY;       /* 0x58 */
     s16 m_SpaceX;           /* 0x5C between the letters */
     s16 m_SpaceY;           /* 0x5E between the lines */
     s8 m_FontKind;          /* 0x60 */
-    u8 field_0x61;          /* 0x61 */
     u16 m_Arrow;            /* 0x62 ARROW_... */
     u16 m_No;               /* 0x64 the number of the message */
-    u8 field_0x66[0x2];     /* 0x66 */
     int m_Time;             /* 0x68 */
     f32 m_Speed;            /* 0x6C factor for cMessage::m_Speed */
     u8 m_VoiceKind;         /* 0x70: VOICE_... */
-    u8 field_0x71[0x3];     /* 0x71 */
     const u16 *m_pText;     /* 0x74 */
     const u16 *m_pRuby;     /* 0x78 */
     const u16 *m_pPage;     /* 0x7C where the page begins */
     const u16 *m_pPageRuby; /* 0x80 the first of this page */
     int m_PageTime;         /* 0x84 */
     u16 field_0x88;         /* 0x88 */
-    u8 field_0x8a[0x2];     /* 0x8A */
     const u16 *m_pScript;         /* 0x8C the word that is next; the arguments of a code follow it */
     int m_ScriptTime;       /* 0x90 when it is reached */
     s16 m_Select;           /* 0x94 */
@@ -258,7 +250,6 @@ struct MessScript {
     f32 m_ScaleY;           /* 0x9C */
     f32 m_Rate;             /* 0xA0 */
     u8 m_Kind;              /* 0xA4 */
-    u8 field_0xa5;          /* 0xA5 */
     s16 m_PosX;             /* 0xA6 */
     s16 m_PosY;             /* 0xA8 */
     s16 m_Width;            /* 0xAA GUESS */
@@ -266,7 +257,6 @@ struct MessScript {
     s16 m_TextX;            /* 0xAE */
     s16 m_TextY;            /* 0xB0 */
     u8 m_WaitCount;         /* 0xB2 */
-    u8 field_0xb3;          /* 0xB3 */
     int m_CamKind;          /* 0xB4 1: a camera of its own */
     int m_CamStop;          /* 0xB8 */
 };

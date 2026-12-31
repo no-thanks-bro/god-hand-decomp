@@ -203,7 +203,7 @@ void R000Move() {
             }
         }
     }
-    u8 isHit = g_SceAt.isHit(Room()->m_AtNo, SCE_HIT_0);
+    u8 isHit = g_SceAt.isHit(Room()->m_AtNo, SCE_HIT_IN);
     if (isHit) {
         Room()->SetActBtn();
     }
@@ -211,8 +211,8 @@ void R000Move() {
 }
 
 static void checkShop() {
-    if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && ((pl00 *)Getplayer())->CkSubScreen() && g_SceAt.isHit(AT_SHOP, SCE_HIT_0)) {
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_29, ACT_BTN_TYPE_0, 0, 0, ACT_FUNC_CALL);
+    if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && ((pl00 *)Getplayer())->CkSubScreen() && g_SceAt.isHit(AT_SHOP, SCE_HIT_IN)) {
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_SHOP, ACT_BTN_TYPE_0, 0, 0, ACT_FUNC_CALL);
         if (Sys.m_Pad[0].m_Push & 0x20) {
             getSubScr()->SubScrOn(SUB_SCR_SHOP_ENTRANCE, 0, 51);
         }

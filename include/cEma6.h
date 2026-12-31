@@ -52,10 +52,8 @@ public:
     u8 field_0x157c[0x4];       /* 0x157C */
     MESH *m_pBody;              /* 0x1580 */
     MESH *m_pNoseMesh;          /* 0x1584 */
-    u8 field_0x1588[0x8];       /* 0x1588 */
     cVec m_HangPos;             /* 0x1590: where the end of the loose part is */
     f32 m_HangSpeed;            /* 0x15A0 */
-    u8 field_0x15a4[0xC];       /* 0x15A4 */
     CLOTH_INFO m_Cloth;         /* 0x15B0 */
     PEN_INFO *m_pPen;           /* 0x1630: 44, by the number of the joint; 0 for a kind without cloth */
     cOmWeapon *m_pWeapon;       /* 0x1634: in the hand */

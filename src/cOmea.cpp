@@ -57,7 +57,7 @@ void cOmea::ChkTreasureBox() {
     if (!bitTest(m_BoxFlag, BOX_OPEN)) {
         cVec vec = *Getplayer()->getPos() - *getPos();
         if (vec.magnitudeSq() < 1.0f && CoreSave.getCasinoTicketNum()) {
-            g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_0, ACT_BTN_TYPE_0, (void *)actOpen, this, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_OPEN, ACT_BTN_TYPE_0, (void *)actOpen, this, ACT_FUNC_CALL);
         }
     }
 }
