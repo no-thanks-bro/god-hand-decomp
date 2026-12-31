@@ -131,3 +131,5 @@
   and `while (1) { if (!c) { sleep; } else { break; } }`; two reasons to stop can each have their own (`if (dead) { ..; break; } if (!won) { sleep; } else { break; }`). The statement behind the wait stood in the `if` in front of its `break`:
   sign: only the register of one address differs, a copy of it (`daddu s3,s0`) is used behind the loop, or a constant's `lui` stands in another place (r508 `checkBridge`, r500 `QuoitsEventHuman`, `QuoitsEventEnemy` 70% to a match).
 - `and` with 0x40000000 and `bltz` on the same flag word -> `bitCkTop(&flag, 1)`, `bitCkTop(&flag, 0)` of `bit.h`: a bare `flag & BIT` gives another order of the two tests (`PathFinding::search`).
+- An address of a global is copied (`daddu s2,s1` in the slot of the branch) and only the block behind the branch uses the copy, all else the first one -> the `if` is a `switch` with a second, empty case: `switch (answer) { case 0: ..; break; case 1: break; }`
+  (r000 `taskTicketDoor`, 82% to a match).

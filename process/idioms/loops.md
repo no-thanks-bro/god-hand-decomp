@@ -70,6 +70,9 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
 - A loop's member pointer is loaded again at the top though the bottom has just loaded it -> it is read through a getter: `getGroup()->info[i]`.
 - The part behind the last pass of an inner loop belongs into it: `while (1) { ..; j++; if (j >= 3) { ..; return; } }`; constants then stay where the game has them.
 
+- The address of a local array (or `%hi` of a table) is made just in front of its loop in the game, ours makes it earlier, at the start of the block, and keeps it -> the count is a local, `int num = sizeof(list) / sizeof(list[0]);`,
+  set at the top of the function: the test in front of the loop is then not solved before `gcse`, so the address may not go up past it, and `loop.c` takes it out later (r700 `taskLight`, 98.4% to a match).
+
 ## Counters and pointers
 
 - `mult` of 0 with a size in front of a loop -> the counter is set to 0 at its declaration at the top; the `for` has no first part.

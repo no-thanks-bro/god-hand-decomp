@@ -3,7 +3,9 @@
    1. a dead `li $a0, 0` in the register of the value: the value has a 0 from outside of the loop and still lives into it when the registers are given;
    2. a second `lui %hi(PartHp)`: in ours the pass cse2 joins the one of the loop with the one of initHp, so the pseudo has 4 references and gets $s6. With 3 it would lose
       against Ol40ShadowList (as in the game). So something (a label that goes away later) stands between initHp and the loop.
-   Excluded: a getter with `int hp = 0` (all types of result, number, local; the counter goes away or the test stands twice), hp outside of the loop, a pointer to the table, switch, do, int i. */
+   Excluded: a getter with `int hp = 0` (all types of result, number, local; the counter goes away or the test stands twice), hp outside of the loop, a pointer to the table, switch, do, int i,
+   the count in a local at the top (alone 94.6%, with the forms of hp 94.0 to 95.4%: the code stays the same), a getter with `return 0;` or `? :` (95.2%), a getter for initHp only, permute.py for 6 minutes (95.35%).
+   Calculated: the game has one address of PartHp without a register of its own (made again at each use), so no second one is needed: it only has to lose against Ol40ShadowList. */
 int cOl40::Initialize() {
     cOmBase::Initialize();
 

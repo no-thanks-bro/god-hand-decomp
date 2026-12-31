@@ -15,8 +15,7 @@ Then a getter of the class or a `bool` function that a person would write brings
 - `cCockRader::move`, `ClothHitLink`: match as soon as the copy constructor of `cVec` holds its instructions itself (`cVec_copy.md`, waits for the main session).
 
 **Left to do:**
-1. `titleLevelSel` 98.3%, ten registers (head of its text).
-   `MoveRoomBgm` 88.8% with `bgm->FadeOut(40.0f);` in front of `m_ChangeWait = 30;`: in the first loop (80 instructions) the game keeps 2 and 0x180000 in saved registers and makes 50 and 30 anew, ours the other way round (one call of `FadeOut` more is joined in ours too);
+1. `MoveRoomBgm` 88.8% with `bgm->FadeOut(40.0f);` in front of `m_ChangeWait = 30;`: in the first loop (80 instructions) the game keeps 2 and 0x180000 in saved registers and makes 50 and 30 anew, ours the other way round (one call of `FadeOut` more is joined in ours too);
    without effect: `checkFlag` plain, the place of `time = 30.0f`, the first tests as one `if` or two. Not begun: `loadSet`, `loadTim2` (alike, in one file: probably one cause).
 1. The 16 functions above. Tried with the option: `taskBattle` 31 mixtures of `Room()` / `pRoom`, `Sce()` / `g_Sce`, `state++` / the name of the state (88.2% at best); `cCockRader::move` with and without the getters (90.3%);
    `MoveFlag` with the plain constant (87.8%) or an inline `getDelay(const int &)` (93.2%).

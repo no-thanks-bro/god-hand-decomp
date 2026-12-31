@@ -1,23 +1,11 @@
-/* r505 0x898 cR505::ElectricTask, 433 of 431 instructions, 90.3%.
-   Stuck: the loop over the three sparks. The game moves the 1 and the 2 of its tests out of the loop into $fp and $s7 and leaves the upper halves of
-   Spark and ids in the loop (moved out too, but without a register: written again in place). Ours moves the two addresses and keeps the numbers inside.
-   tools/loops.py: our loop has 64 instructions in the first run, T is 64 there: with 58 or less the 1 would go out too, before the outer loop takes all its 1
-   together. All other differences (lui registers, sb of m_IsLive) follow from that.
-   int *no = room->m_SparkNo in front of the loop: 62 instructions and 431 of 431 (89.1%, $fp has Spark, $s7 the 2).
-   Excluded: cmd as a local, a switch, one tail for all three, continue, references or pointers for the two counters, u32 i.
-   The fraction is fpuFraction(), see process/leads/asm_conv_review.md: with it these instructions are equal. */
-inline f32 fpuFraction(f32 x) {
-    f32 r;
-    __asm__ __volatile__(
-        "cvt.w.s $f0, %1\n"
-        "cvt.s.w $f0, $f0\n"
-        "sub.s %0, %1, $f0"
-        : "=f"(r)
-        : "f"(x)
-        : "$f0", "memory");
-    return r;
-}
-
+/* r505 0x898 cR505::ElectricTask, 429 of 431 instructions, 98.84% with -mvu0-use-vf0-vf15 (the loop of the sparks is right now, in its plain form).
+   Stuck: two places with the same cause. The game tests `m_IsLive` with `li $a0, 1; bne $v0, $a0` where the floor goes off (ours has the plain test, beqz), and
+   `m_IsLive = true` (li $a1, 1) is stored two instructions later. With `== true` there (431 instructions, 87.9%) all its 1 are one value (4 uses, tools/loops.py: r119), which
+   goes out of the outer loop, and all scratch registers behind it turn. So one of the places with a 1 has to get it in another way.
+   Tried: 125 mixtures of `!x`, `== false`, `== true`, `x` and small bool functions (also with const bool &) for the three tests of m_IsLive; m_IsLive = true at each place
+   between the counters (behind the third: 90.5% with `== true`); setLive(); m_IsEnd without `== true` is worse. Next: the same for m_IsEnd and isHit() || m_IsDemo together with these,
+   m_IsLive = true through a function, permute.py from here.
+   The fraction is fpuFraction() of fpu.h, see process/leads/asm_conv_review.md: with it these instructions are equal. */
 /* the floor blinks faster and faster until it is live for a second */
 void cR505::ElectricTask(cR505 *room) {
     while (1) {
@@ -59,7 +47,7 @@ void cR505::ElectricTask(cR505 *room) {
         } else {
             room->m_Time = 0.0f;
             room->m_BeepTime = 0.0f;
-            if (room->m_IsLive == true) {
+            if (room->m_IsLive) {
                 room->m_IsLive = false;
                 g_SceAt.SetDisable(AT_FLOOR0);
                 g_SceAt.SetDisable(AT_FLOOR1);
@@ -74,23 +62,21 @@ void cR505::ElectricTask(cR505 *room) {
             static const u8 Spark[] = {
                 SPARK_ON, 4, SPARK_OFF, 2, SPARK_ON, 2, SPARK_OFF, 8, SPARK_ON, 16, SPARK_OFF, 8, SPARK_ON, 16, SPARK_WAIT, 60
             };
-            int *no = room->m_SparkNo;
-            int *timer = room->m_SparkTimer;
             for (int i = 0; i < SPARK_NUM; i++) {
-                if (timer[i] > 0) {
-                    timer[i]--;
+                if (room->m_SparkTimer[i] > 0) {
+                    room->m_SparkTimer[i]--;
                 } else {
                     eEffId ids[SPARK_NUM] = {eEffId_1, eEffId_2, eEffId_3};
                     if (Spark[room->m_SparkNo[i]] == SPARK_ON) {
                         SetEffect(eEffDataType_1, ids[i], 0, 0, -1, (cObj *)-1);
-                        timer[i] = Spark[room->m_SparkNo[i] + 1];
+                        room->m_SparkTimer[i] = Spark[room->m_SparkNo[i] + 1];
                         room->m_SparkNo[i] += 2;
                     } else if (Spark[room->m_SparkNo[i]] == SPARK_OFF) {
                         KillEffect(eEffDataType_1, ids[i], eEspEraseMode_2);
-                        timer[i] = Spark[room->m_SparkNo[i] + 1];
+                        room->m_SparkTimer[i] = Spark[room->m_SparkNo[i] + 1];
                         room->m_SparkNo[i] += 2;
                     } else if (Spark[room->m_SparkNo[i]] == SPARK_WAIT) {
-                        timer[i] = Spark[room->m_SparkNo[i] + 1];
+                        room->m_SparkTimer[i] = Spark[room->m_SparkNo[i] + 1];
                         room->m_SparkNo[i] += 2;
                     }
                 }
@@ -129,4 +115,3 @@ void cR505::ElectricTask(cR505 *room) {
     }
     Sce()->exit();
 }
-

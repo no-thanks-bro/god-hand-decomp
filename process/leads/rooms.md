@@ -321,8 +321,6 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - **Lands together with the option, not before**: r607 `taskFire` (`process/parked/r607/`, matches as it stands) and r103 `taskGuard` (`process/parked/r103/`): the form in `src/modules/r103.cpp` was fitted to 64 and is lost with the option.
 - Compared again with the option, open: r300 `taskMachines` 46.6%, r301 `ExecCountDownAnim` 78.4%, r304 `taskDoors` 99.2%, r000 `taskTicketDoor` 82.1%, r700 `taskLight` 98.4% (all unchanged), r601 `taskBattle` 91.7% (its stand-in `e6()`
   only made the loop longer for T = 64: take it out first, `ckEventFlag(n)` alone, then count again). r101 is whole: `ems[i]->getNo()` in `taskEmAdd` (92 to 100%).
-- r000 `taskTicketDoor`: 36 places of a `do { } while (0)` around its statements give no copy of the address. Next: the forms of the waits and the first `exit()` as in `idioms/flow.md`, last entry of the waiting loops.
-- r700 `taskLight`: the address of `obj` is made for the loop only; try its six loops and `case 0` again with `loops.py` and the option.
 
 ## r304 and r301CannonGameId: whole; r305, r301CannonGame: ready for `-mvu0-use-vf0-vf15` (31 December 2026)
 
@@ -335,3 +333,12 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - Compared again with the option, unchanged: `cOmTrump::Initialize` 87.2%, `cOmBase::checkDamage` 93.4%, `cOmSub::setVibration` 73.3%, `ColiseumEmSelect::SetStatus` 99.17%, `ClutColorSetWorkInterpolate` 96.45%, `calcObjSync` 52.4%, `cEventMessage::initPlay` 92.7%.
   The three drafts of `cEmSetParam` do not compile any more: they call `itof`, which is gone.
 - `mkrel.py: ... no such symbol: __DTOR_LIST__` when a room becomes complete: the columns of `config/module_sections.csv` are one step off. The empty lists of the linker stand in `.sbss`, `pRoom` 0x80 behind them in `.bss` (r304: 0x1C00, 0x1C80; model: r003, r305).
+
+## r000, r700, r020: whole (31 December 2026)
+
+- r000 `taskTicketDoor`: the answer of a question is a `switch` with `case 0:` and an empty `case 1:`, not an `if`: the empty case leaves a copy of the address of `g_Sce` for the block behind it.
+- r700 `taskLight`: the count of the loop is a local, `int num = sizeof(name) / sizeof(name[0]);` (`idioms/loops.md`, "address of a local array").
+- r020 `titleLevelSel`: `m_LevelId` is one flat array (`[i * LINE_NUM + n]` everywhere). One arm writes the alpha itself, the other through `setAlpha()`: a constant that lives for one instruction only stays in the loop.
+- r300 `taskMachines`: tried in vain: the four tests as an inline function (with `cObj *` or `cOmb3 *`, for all four, for the first three, for each one with `bool` as result), `*p` in place of a local, `continue`, `onFlag(n)`, a cast at each test, `&&`.
+  Next: something that makes the last comparison (or the first three) start behind a label that is gone at the end, as the two causes above did (an empty `case`, a count in a local).
+- r505 `ElectricTask`: 90.3 to 98.84% with the option and the plain form; one test of `m_IsLive` is left, see the head of its text.
