@@ -19,6 +19,7 @@
 #include "cSnd.h"
 #include "cWorldTime.h"
 #include "classFADE.h"
+#include "debugCode.h"
 #include "effEvent.h"
 #include "include_asm.h"
 #include "objId.h"
@@ -420,9 +421,8 @@ void cScenario::execUpCut(u16 mess, u32 *cam, bool asTask, u8 noWait, int no) {
     m_UpCutTask = asTask;
     m_UpCutNoWait = noWait;
     if (asTask == true) {
-        do { /* FAKE: the loop that runs once; the number stays in the variable of the parameter */
-            no = taskExec(upCutTask, no);
-        } while (0);
+        no = taskExec(upCutTask, no);
+        DEBUG_CODE();
         m_Task.onStopMask(no, STOP_SOFT_EVENT);
     } else {
         upCutTask();

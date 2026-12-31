@@ -10662,8 +10662,19 @@ void pl00::setHandMesh() {
 
 void pl00::checkPlCamera() {
     if (CamManager.isCk_CamClass(cCamManager::CAM_CLASS_PL)) {
-        /* FAKE: a statement without effect; the game keeps the address of the object as if one stood here, which member it names is not known */
-        CamManager.m_PlCamera.m_Mode = CamManager.m_PlCamera.m_Mode;
+        /* GUESS: the member, the numbers and what they are chosen for; the result is not used */
+        int no = 0;
+        switch (CamManager.m_PlCamera.m_Mode) {
+        case 0:
+            no = 1;
+            break;
+        case 1:
+            no = 2;
+            break;
+        case 2:
+            no = 3;
+            break;
+        }
     }
 }
 

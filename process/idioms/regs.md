@@ -161,6 +161,7 @@ So ask for each wrong register: does the value live in one block or in the whole
   show where, the order does (`cModel::calcLight`, `selectLight` 99.6% to a match).
 - `addiu $a0, $sp, N` straight in the slot of a call and the same address made anew behind it, ours keeps it in a saved register -> the array of the vector is the argument: `capVu0Length((to - from).v)` in place of `capVu0Length(to - from)` (`ChkLine`, 86 to 96%).
 - `lui %hi(g_X)` leaves a loop in ours -> only a memory reference without a register for the address stays (life 1 in `loops.py`); a getter with a reference has at least 2.
+- The address of a global stays in a saved register over a call and nothing uses it (a store of a member to itself matches) -> a `switch` on a member behind the call with three cases that set a local nobody reads (`pl00::checkPlCamera`).
 - A temporary at the top of a function is `$v1` where ours has `$v0`, and the address of a global is taken in front -> the address goes through an inline function that takes the object (`getX(Mgr)` or a method in place of
   `Mgr.m_X`): address and sum share one register with more uses, which is given first (r501 `game`).
 - The register of reloaded addresses goes round (`$v0, $v1, $a0`) and is one further from some point on -> one constant address in front of it was taken out of the loop in ours and stayed in the game, or the other way round (`loops.py`).

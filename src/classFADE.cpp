@@ -52,7 +52,7 @@ void classFADE::move() {
         g = m_To.c.g;
         b = m_To.c.b;
         a = m_To.c.a;
-        goto draw; /* FAKE: a jump into the other branch; the code of this file is not optimised and shows it */
+        goto draw; /* this file is compiled without optimisation: the jump into the other branch is the one of the source */
     } else {
         r = m_From.c.r;
         d = m_To.c.r - r;

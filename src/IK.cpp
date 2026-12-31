@@ -660,7 +660,7 @@ void *makeMeshVertexPacketSkin(MESH *pMesh, void *pBuf, int part, int frame) {
         }
         p->set(DMA_TAG_CNT | 2, VIF1_STCYCL | VIF1_CYCLE(4, 4), VIF1_UNPACK_V4_32 | 2 << 16 | VIF1_UNPACK_TOPS);
         p++;
-        /* FAKE: the game tests this, and both ways are the same there */
+        /* the last part or not: the game still asks it here, but both have the same tag */
         if (rest <= 26) {
             p->dma = getVertexGif(num, SCE_GIF_SET_TAG(0, 0, 1, 0x7C, SCE_GIF_PACKED, 3));
         } else {

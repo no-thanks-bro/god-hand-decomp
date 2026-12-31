@@ -754,20 +754,8 @@ void cModel::removeMesh() {
 }
 
 void cModel::addOtMeshScr(MESH *pMesh, s16 no) {
-    u32 flag = pMesh->m_Flag;
-    MESH::GS_PACKET *packet = &pMesh->m_Gs[flagTest(Sys.m_FrameNo, 0)];
-    /* FAKE: &m_Gs[..].last in one expression gives other code */
-    u8 *last = (u8 *)&pMesh->m_Gs[flagTest(Sys.m_FrameNo, 0)];
-    last += sizeof(MESH::GS_PACKET) - sizeof(packet->last);
-    if (m_OtType == OT_NUM) {
-        if (flag & MESH::SORT) {
-            ADD_OT(OT_TYPE_2, no, packet, last)
-        } else {
-            ADD_OT(OT_TYPE_1, 13, packet, last)
-        }
-    } else {
-        ADD_OT(m_OtType, m_OtNo, packet, last)
-    }
+    int frame = Sys.m_FrameNo & 1;
+    addOtPacket(this, pMesh->m_Flag, &pMesh->m_Gs[frame], &pMesh->m_Gs[frame].last, no);
 }
 
 void cModel::addOtMeshScreen(MESH *pMesh, s16 no) {
@@ -1020,18 +1008,7 @@ int cModel::makePacketScr() {
 
 void cModel::addOtRate(s16 no) {
     int frame = Sys.m_FrameNo & 1;
-    u32 flag = getMeshPtr(0)->m_Flag;
-    PACKET *packet = m_pPacket[frame];
-    void *last = &packet->m_Last;
-    if (m_OtType == OT_NUM) {
-        if (flag & MESH::SORT) {
-            ADD_OT(OT_TYPE_2, no, packet, last)
-        } else {
-            ADD_OT(OT_TYPE_1, 13, packet, last)
-        }
-    } else {
-        ADD_OT(m_OtType, m_OtNo, packet, last)
-    }
+    addOtPacket(this, getMeshPtr(0)->m_Flag, m_pPacket[frame], &m_pPacket[frame]->m_Last, no);
 }
 
 void cModel::addOtScr(s16 no) {

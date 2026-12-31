@@ -36368,8 +36368,19 @@ void cEm00::func_00249960() {
         break;
     }
     if (!g_HeatSys.m_HeatMode) {
-        /* FAKE: a statement without effect; the game keeps the address of the object as if one stood here, which member it names is not known */
-        g_HeatSys.m_HeatMode = g_HeatSys.m_HeatMode;
+        /* GUESS: the member, the numbers and what they are chosen for; the result is not used */
+        int no = 0;
+        switch (g_HeatSys.m_HeatMode) {
+        case 0:
+            no = 1;
+            break;
+        case 1:
+            no = 2;
+            break;
+        case 2:
+            no = 3;
+            break;
+        }
         setNextAttack();
     }
 }

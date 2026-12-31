@@ -306,7 +306,7 @@ void MessScript::beginPage() {
         }
         m_pVoiceData = data;
     }
-    /* FAKE: both arms do the same; the game reads m_pObj here and does not use it */
+    /* with an object or without: the game still asks it here, but the number is the same */
     if (m_pObj != NULL) {
         field_0x88 = 0xFFFF;
     } else {

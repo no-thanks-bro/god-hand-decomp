@@ -953,7 +953,7 @@ void classCFILTER_TAG::drawDepthBlur() {
     for (int i = 256; i; i--) {
         u32 alpha = (FilClutDepth[i - 1] >> 24) / 2;
         f32 rate;
-        /* FAKE: the game calculates a number from alpha here and does not use it; the formula is not known */
+        /* GUESS: the formula; the game still reads alpha for it, but the result is thrown away */
         rate = 1.0f - alpha / 255.0f;
         alpha = (u32)((1.0f - rate * rate * rate) * 255.0f);
         alpha = 0;
@@ -1657,7 +1657,7 @@ void Fil_clut_set(u32 type) {
         for (int i = 256; i; i--) {
             u32 alpha = (FilClutDepth[i - 1] >> 24) / 2;
             f32 rate;
-            /* FAKE: the game calculates a number from alpha here and does not use it; the formula is not known */
+            /* GUESS: the formula; the game still reads alpha for it, but the result is thrown away */
             rate = 1.0f - alpha / 255.0f;
             alpha = (u32)((1.0f - rate * rate * rate) * 255.0f);
             alpha = 0;
@@ -1754,7 +1754,7 @@ void classCFILTER_TAG::drawDepthBlur2() {
     for (int i = 256; i; i--) {
         u32 alpha = (FilClutDepth[i - 1] >> 24) / 2;
         f32 rate;
-        /* FAKE: the game calculates a number from alpha here and does not use it; the formula is not known */
+        /* GUESS: the formula; the game still reads alpha for it, but the result is thrown away */
         rate = 1.0f - alpha / 255.0f;
         alpha = (u32)((1.0f - rate * rate * rate) * 255.0f);
         alpha = 0;
