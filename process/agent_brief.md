@@ -91,7 +91,9 @@ Files and commit messages speak only about God Hand.
   The product of two matrices in place (28 instructions, `vmulax.xyzw` ...) is `vu0MulMatrix(d, a, b)`, called by its name: an operation of `cMatrix` around it gives other code. Do not call the other `vu0...` yourself. An interrupt handler ends with `ExitHandler();` (`eekernel.h`).
   Functions that are as a whole assembly stand in `README.md`, each as one block: change nothing in them.
   Not allowed: the remainder (`div.s; cvt.w.s; cvt.s.w; sub.s; mul.s` in one block: `Move` and `MoveScroll` of r501),
-  and a bare `mtc1; cvt.s.w` pair that C++ does not give (`process/leads/asm_conv_review.md`): park with that reason.
+  and a bare `cvt.w.s; cvt.s.w` pair that none of these gives (`process/leads/asm_conv_review.md`): park with that reason.
+  `itof()` (`mtc1; cvt.s.w`, allowed since 31 December 2026) is the counterpart of `ftoi()`: use it only where the plain conversion was tried and the game loads the same member again behind the
+  conversion without a store between, or moves nothing past several of them. Never as a means to shift instructions: a use without that sign is a FAKE.
 - **`bool` has one byte** (`-fbyte-bool`): `slti; copy; andi 0xff` is a function or variable of type `bool` (`isInRange` of `range.h`, `isIdInRange` of `objId.h`, `bitTest`, `flagTest`). A pair `slt` / `sltu` in a loop limit: the getter returns `u8`.
 
 You think that the original programmers wrote a piece in assembly? Do not add it; landing refuses it. Leave the `INCLUDE_ASM` line, write the evidence into

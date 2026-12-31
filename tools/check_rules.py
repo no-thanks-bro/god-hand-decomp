@@ -79,6 +79,7 @@ CONTROL = {}
 ORDINARY = {
     "fpuSqrt": ("include/fpu.h", '__asm__ __volatile__("sqrt.s %0, %1" : "=f"(r) : "f"(x))'),
     "fpuAbs": ("include/fpu.h", '__asm__ __volatile__("abs.s %0, %1" : "=f"(r) : "f"(x))'),
+    "itof": ("include/fpu.h", '__asm__ __volatile__("mtc1 %1, %0\\n"\n "cvt.s.w %0, %0" : "=f"(r) : "r"(x) : "memory")'),
     "ftoi": ("include/fpu.h", '__asm__ __volatile__("cvt.w.s %0, %0\\n"\n "mfc1 %1, %0" : "=f"(x), "=r"(r) : "0"(x) : "memory")'),
     "fpuTruncate": ("include/fpu.h", '__asm__ __volatile__("cvt.w.s $f0, %1\\n"\n "cvt.s.w %0, $f0" : "=f"(r) : "f"(x) : "$f0", "memory")'),
     "fpuFraction": ("include/fpu.h", '__asm__ __volatile__("cvt.w.s $f0, %1\\n"\n "cvt.s.w $f0, $f0\\n"\n "sub.s %0, %1, $f0" : "=f"(r) : "f"(x) : "$f0", "memory")'),

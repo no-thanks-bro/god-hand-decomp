@@ -246,3 +246,6 @@ Why C++ cannot give it:
 | 2 C++ was tried | **holds** |
 | 3 a second agent | **not refuted** |
 | 4 nothing more inside | **holds by compiling**: less than the two instructions with both marks misses at least three of the five. The `nop` can be left out |
+
+### Decided (31 December 2026): `itof` is in `include/fpu.h`
+Six full matches in three independent files (`cCoreSave`, `cEmSetParam`, `esp31`) with one unchanged text; an empty block around the plain conversion misses three of them, so the conversion is inside. The `nop` is left out (the assembler adds it).

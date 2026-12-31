@@ -12,6 +12,18 @@ inline f32 fpuSqrt(f32 x) {
     return r;
 }
 
+/* A whole number as f32; the memory is read again behind it */
+inline f32 itof(int x) {
+    f32 r;
+    __asm__ __volatile__(
+        "mtc1 %1, %0\n"
+        "cvt.s.w %0, %0"
+        : "=f"(r)
+        : "r"(x)
+        : "memory");
+    return r;
+}
+
 /* x without its fraction, as a whole number; the memory is read again behind it */
 inline int ftoi(f32 x) {
     int r;

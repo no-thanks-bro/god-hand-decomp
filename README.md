@@ -37,6 +37,8 @@ everything around them is C++. The only other assembly in the source are the fun
   `ftoi` and `fpuTruncate`: a number without its fraction, as `int` and as `f32`. The game converts it in one register (40 and 18
   places); the compiler cannot keep a whole number in a register of the FPU and always takes a second one.
   `fpuFraction`: what `fpuTruncate` takes away, in 11 places of three files.
+  `itof`: the way back, a whole number as `f32`. Its two instructions are also the compiler's own, but in six functions of three files
+  nothing moves past them and the memory is read again behind them, which no C++ form gives; `ftoi` does the same.
   `fpuAbs`: the size of a number without its sign. The compiler makes the same instruction from `fabsf`, but moves it among its
   neighbours; in five functions of five files, and in pieces of others, nothing in the game moves past it.
 - [include/eekernel.h](include/eekernel.h), `ExitHandler`: the macro of the console's development kit for the end of an interrupt
