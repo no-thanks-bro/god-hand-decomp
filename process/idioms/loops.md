@@ -8,6 +8,8 @@ Classes `flow`, `code`, `regs` and `order`, when the difference is in or right i
 - An endless loop not turned round in the game -> before any `goto` try `for (;;)`, `while (1)` and `do { } while (1)` with `break` (they differ), then the test the other way round:
   `if (go on) { ...; wait(1); } else { break; }`, then the result in a variable first: `bool active = p->isActive(); if (!active) break;`.
 - Entered by `b` to its bottom, where the step, the exit test and the exit's own code stand -> `for (;;) { step; if (end) { ...; break; } ... }`, the exit first.
+- Entered by `b` to the test at its bottom, ours has the test twice (copied in front) -> what comes behind the loop stands inside, in front of the `break`: `while (1) { if (isEnd()) { kill(); break; } ...; }`
+  (`Slot1::mainTask`, `taskResult` of r040; the wrong forms had a second test or an inline function that did nothing).
 - `b` into the middle, increments and the wait at the top -> `for (;; speed += a, wait(1)) { ...; if (end) break; }`.
 - `b` back to the top with the exit in the middle -> `sel = 0; while (sel == 0) { ...; if (end) { sel = 1; break; } wait(1); }`.
 - A search loop: `do { if (found) break; if (end) return; i++; } while (1);`, or `do { p = next(p); if (p == NULL) break; if (ok) return p; } while (1); return NULL;`,

@@ -550,23 +550,21 @@ void cEventActor::moveCreateObj() {
         if (isPack) {
             pObj->SetPackIndex(packNo);
         }
-        if (pObj) {
-            if (pObj->Initialize()) {
+        if (pObj && pObj->Initialize()) {
                 setObjPos(pObj, zero);
                 setObjRot(pObj, zero);
                 pObj->m_Scale.x = pObj->m_Scale.y = pObj->m_Scale.z = 1.0f;
                 pObj->R0_Init();
                 pObj->calcParts();
-                goto created; /* FAKE: the two ways that fail share the lines in front of the label */
-            } else {
-                delObj(pObj);
-            }
         } else {
+            if (pObj) {
+                delObj(pObj);
+            } else {
             pWork->m_Flag &= ~cEventActorWork::FLAG_DATA;
+            }
+            m_Flag |= FLAG_ERROR;
+            pObj = 0;
         }
-        m_Flag |= FLAG_ERROR;
-        pObj = 0;
-    created:
         pWork->m_pObj = pObj;
         if (pObj) {
             pObj->m_pHeap = &RoomHeap;

@@ -95,10 +95,9 @@ public:
             if (m_pParts) {
                 vecAdd(*m_pPos, move, *m_pPos);
                 for (u32 i = 0; i < 8; i++) {
-                    int yes = 1; /* FAKE: the 1 of the comparison is a variable that lives over the whole round */
                     if (m_pChild[i]) {
                         vecAdd(*m_pChild[i]->m_pPos, move, *m_pChild[i]->m_pPos);
-                        if (isGameObj(m_pChild[i]) == yes) {
+                        if (isGameObj(m_pChild[i]) == 1) {
                             ((cGameObj *)m_pChild[i])->setPos(*m_pChild[i]->m_pPos);
                         }
                     }

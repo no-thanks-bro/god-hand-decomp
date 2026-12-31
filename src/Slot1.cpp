@@ -79,12 +79,15 @@ void Slot1::mainTask(Slot1 *pSlot) {
     pSlot->setDisp(true);
     pSlot->setCamera(cVec(1.5f, 133.4301f, 505.6223f), cVec(1.5f, 133.4301f, 90.8088f));
     Fade.start(0, 10, 0, 0xFF000000, 0, 15);
-    while (!Fade.isEnd() && !Fade.isEnd()) { /* FAKE: one of them was enough; the loop is not copied like the others */
+    while (1) {
+        if (Fade.isEnd()) {
+            Fade.kill();
+            break;
+        }
         pSlot->m_Id.move();
         pSlot->m_Id.trans();
         g_Sce->sleep(1);
     }
-    Fade.kill();
     while (!bitTest(pSlot->m_Flag, FLAG_END)) {
         pSlot->move();
         g_Sce->sleep(1);

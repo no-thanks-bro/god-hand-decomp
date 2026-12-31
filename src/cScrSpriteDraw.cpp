@@ -614,33 +614,26 @@ void cScrSpriteDraw::drawNumber(u32 digitNum, int num, f32 x, f32 y, f32 w, f32 
         d2 = num % 100 / 10;
         d1 = num % 10;
         if (isZero == 0) {
-            len = 9;
-            if (d9 == 0) {
+            if (d9 != 0) {
+                len = 9;
+            } else if (d8 != 0) {
                 len = 8;
-                if (d8 == 0) {
-                    len = 7;
-                    if (d7 == 0) {
-                        len = 6;
-                        if (d6 == 0) {
-                            len = 5;
-                            if (d5 == 0) {
-                                len = 4;
-                                if (d4 == 0) {
-                                    len = 3;
-                                    if (d3 == 0) {
-                                        len = 2;
-                                        if (d2 == 0) {
-                                            len = 1;
-                                            if (d1 == 0) { /* FAKE: changes nothing; the branch of the game stays only with it */
-                                                len = 1;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+            } else if (d7 != 0) {
+                len = 7;
+            } else if (d6 != 0) {
+                len = 6;
+            } else if (d5 != 0) {
+                len = 5;
+            } else if (d4 != 0) {
+                len = 4;
+            } else if (d3 != 0) {
+                len = 3;
+            } else if (d2 != 0) {
+                len = 2;
+            } else if (d1 != 0) {
+                len = 1;
+            } else {
+                len = 1;
             }
         } else {
             len = maxLen;

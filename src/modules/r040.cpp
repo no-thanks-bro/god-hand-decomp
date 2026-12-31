@@ -328,10 +328,6 @@ static void taskBattle() {
     Sce()->exit();
 }
 
-inline bool isZero(const u32 &num) { return num == 0; }
-/* FAKE: the second function and its `== true`: the test of the loop is longer with them and is not copied in front of it */
-inline bool isCountEnd(const u32 &num) { return isZero(num) == true; }
-
 /* the word for the end and the prize, then back to the room with the door */
 static void taskResult() {
     if (Sce()->m_IsExtraGame) {
@@ -349,7 +345,12 @@ static void taskResult() {
         u32 num = prize / unit;
         Room()->m_Id.PrizeDisp(true, prize);
         Sce()->sleep(60);
-        while (!isCountEnd(num) && !(Sys.m_Key.m_Push & KEY_NEXT)) {
+        while (1) {
+            if (num == 0 || (Sys.m_Key.m_Push & KEY_NEXT)) {
+                Room()->m_Id.PrizeDisp(true, 0);
+                CoreSave.setGold(CoreSave.getGold() + num * unit);
+                break;
+            }
             Snd.SeCall(SE_BLK_0, 357, -1, -1, 0, 0);
             prize -= PRIZE_STEP;
             num--;
@@ -357,8 +358,6 @@ static void taskResult() {
             CoreSave.setGold(CoreSave.getGold() + PRIZE_STEP);
             Sce()->sleep(1);
         }
-        Room()->m_Id.PrizeDisp(true, 0);
-        CoreSave.setGold(CoreSave.getGold() + num * unit);
         Sce()->sleep(30);
         Room()->m_Id.PrizeDisp(false, 0);
         Sce()->sleep(30);
