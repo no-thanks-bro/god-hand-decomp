@@ -72,6 +72,7 @@ public:
     void Interpolate(const Quaternion &a, const Quaternion &b, f32 rate); /* rate 0 gives a, 1 gives b */
     cVec Rotate(const cVec &v) const; /* v turned by this rotation */
     void SetRotationMatrix(const cMatrix &mtx);
+    void GetRange(f32 &min, f32 &max) const;
 
     union {
         struct {

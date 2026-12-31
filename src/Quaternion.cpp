@@ -1,4 +1,5 @@
 /* The motions of the models, and rotations as four numbers. */
+#include <new>
 #include "Quaternion.h"
 #include "ESLib.h"
 #include "IK.h"
@@ -6,8 +7,8 @@
 #include "bit.h"
 #include "cGameObj.h"
 #include "cObjBase.h"
+#include "float.h"
 #include "fpu.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "memory.h"
@@ -660,6 +661,17 @@ f32 getTrackNone6(void *pMotion, MOTION_TRACK *track, f32 frame) {
     return 0.0f;
 }
 
+/* by MOTION_TRACK::m_Type */
+f32 (*MotionTrackFunc[])(void *pMotion, MOTION_TRACK *track, f32 frame) = {
+    getTrackConst,    /* TRACK_CONST */
+    getTrackKey8,     /* TRACK_KEY_8 */
+    getTrackNone2,
+    getTrackKey16,    /* TRACK_KEY_16 */
+    getTrackFrame16,  /* TRACK_FRAME_16 */
+    getTrackKeyFloat, /* TRACK_KEY_F */
+    getTrackNone6
+};
+
 int MotionIsHaveParam(void *pMotion, int partsNo, int no) {
     MOTION_DATA *motion = (MOTION_DATA *)pMotion;
     if (!motion) {
@@ -1007,4 +1019,18 @@ void Quaternion::SetRotationMatrix(const cMatrix &mtx) {
     }
 }
 
-INCLUDE_DATA
+/* The smallest and the largest size of the four numbers. GUESS: the game removed this function; known is only what it begins with, the largest f32 and 0 */
+void Quaternion::GetRange(f32 &min, f32 &max) const {
+    f32 range[2] = {FLT_MAX, 0.0f};
+    for (int i = 0; i < 4; i++) {
+        f32 size = v[i] < 0.0f ? -v[i] : v[i];
+        if (size < range[0]) {
+            range[0] = size;
+        }
+        if (size > range[1]) {
+            range[1] = size;
+        }
+    }
+    min = range[0];
+    max = range[1];
+}

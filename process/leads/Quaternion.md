@@ -1,7 +1,7 @@
 # Quaternion (0x157568 to 0x15a3e4)
 
 - Two files, probably: the motions (0x157568 to 0x159fc3) and the class Quaternion (0x159fc8 on, its rest is at the head of `Quaternion_2`). The packets `Gp_...` of `Quaternion_2` would then be a third one. Not tested.
-- All 25 functions are written; those that do not match are in `process/parked/Quaternion/`. Done on 31 December: `calcMotion`, `resetMotionPose`, `getTrackKeyFloat`, `getTrackKey16`, `SetRotationMatrix`; also `setMotionInfo`, `getTrackKey8`, `moveMotion`; also `MotionGetParam`; `readMotionCurveKeys`; open: `getMotionCurve` (complete but for one block, `asm_ceil.md`).
+- All 25 functions match, and the file is whole. `getMotionCurve` rounds up with `fpuCeil` (`asm_ceil.md`).
 - The functions of the table `MotionTrackFunc` (0x3bd910, seven entries, .data of this file) and all helpers are `static` in the end; they stand without it as long as their users are assembly (table `ours`, not `static`).
 - The motion members of `cObjBase` have their names (31 December): `m_MotionPos`, `m_MotionRot`, `m_MotionScale` with `Old` and `Diff`, `m_pMotionData`, `m_pSeq`, `m_MotionFrame`, `m_MotionMode` (`MOTION_...`), `m_SeqFlag` (was 0x3AC), `m_SeqSpeed`; an older text is brought up with `tools/members.py --rename -f process/notes/cObjBase_names.txt --done`.
 - `swap` in `initMotionCurves`: `int swap = 0; if (a && b) { swap = isFlagClear(flag, bit); } if (swap)` where `a && b && !(flag & bit)` gives 88%.
@@ -45,3 +45,5 @@
   Not compared, the parked text does not compile as it stands: `drawText` (`s_Color`, `MOJI_MAX`), `selectLight` and `searchNearLine` (`FLT_MAX`), `searchNearPoint` and `MESH::setTexture` (a label twice), `ElectricTask` (`fpuFraction` twice).
 - `readMotionCurveKeys`: `F32X4` is a `union` without constructors and the four numbers stand in braces, `F32X4 half = { { a, b, c, d } };` (see `idioms/regs.md`). `getTrackKey8` matches only with four plain statements and a copy, or with an
   inline function that returns the four; no text was found that fits both.
+- Data: `.rodata` is "bad_alloc" (`<new>`), "mtb3" (`setMotionInfo`), `Next`, then { FLT_MAX, 0 } of `GetRange`, which stands for a removed function. A bare FLT_MAX would lie 4 bytes further in front:
+  the pool of numbers is aligned to 4, only an array or struct to 8.

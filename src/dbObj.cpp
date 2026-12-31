@@ -7,6 +7,7 @@
 #include "include_asm.h"
 #include "Sys.h"
 #include "cDataManager.h"
+#include "cIDParam.h"
 #include "cObjBaseArray.h"
 #include "cObjPtrArrayWrapper.h"
 #include "cSceAtManager.h"
@@ -16,6 +17,7 @@
 #include "espEmitter.h"
 #include "espSys.h"
 #include "espWork.h"
+#include "gp.h"
 #include "main.h"
 #include "memory.h"
 #include "mesh.h"
@@ -259,6 +261,36 @@ void init_genrand(u32 s) {
     }
 }
 
+/* The same from a row of numbers. GUESS: the game removed this function; known is only its last instruction */
+void init_by_array(u32 init_key[], u32 key_length) {
+    int i, j, k;
+    init_genrand(19650218);
+    i = 1;
+    j = 0;
+    k = (N > key_length ? N : key_length);
+    for (; k; k--) {
+        mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + init_key[j] + j;
+        i++;
+        j++;
+        if (i >= N) {
+            mt[0] = mt[N - 1];
+            i = 1;
+        }
+        if (j >= key_length) {
+            j = 0;
+        }
+    }
+    for (k = N - 1; k; k--) {
+        mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i;
+        i++;
+        if (i >= N) {
+            mt[0] = mt[N - 1];
+            i = 1;
+        }
+    }
+    mt[0] = 0x80000000;
+}
+
 u32 genrand_int32() {
     u32 y;
     static u32 mag01[2] = {0x0, MATRIX_A};
@@ -336,7 +368,7 @@ cScrArray scrArray;
 cObjPtrArrayWrapper scrMoveArray;
 cObjBaseArray objbaseArray;
 
-u8 ObjNo;
+u8 ObjNo = 0;
 
 void releaseObjAll() {
     objArray.release();
@@ -466,6 +498,16 @@ int addObj(cObj *pObj) {
         }
     }
     return 0;
+}
+
+/* Shows two numbers of objects as a bar, those there are and those there is room for. GUESS: the game removed this function; known are only its place, its colours and
+   its last instruction */
+void drawObjNum(u32 num, u32 max) {
+    static cIDPoint pos = {0.0f, 150.0f};
+    static cIDColor back = {0x80000000};
+    static cIDColor bar = {0x80FFFFFF};
+    Gp_draw_rect(pos.x * 16.0f, pos.y * 16.0f, 0.0f, max * 16, 128.0f, back.rgba, 0.0f, NULL, OT_TYPE_8, 1, 1);
+    Gp_draw_rect(pos.x * 16.0f, pos.y * 16.0f, 1.0f, num * 16, 128.0f, bar.rgba, 0.0f, NULL, OT_TYPE_8, 1, 1);
 }
 
 template <class T>
