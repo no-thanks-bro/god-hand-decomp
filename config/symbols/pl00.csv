@@ -11,7 +11,7 @@ main,0x10b5f0,isWaitOrTaunt__4pl00,ours
 main,0x10b620,isWalkBack__4pl00,ours
 main,0x10b648,isDownAttack__4pl00,ours
 main,0x10b670,isWeave__4pl00,ours
-main,0x10b698,func_0010B698__4pl00,ours
+main,0x10b698,isGodReelEnd__4pl00,ours
 main,0x10b6b0,R0_move__4pl00,ours
 main,0x10b760,R0_event__4pl00,ours
 main,0x10b780,R0_subScreen__4pl00,ours
@@ -39,7 +39,7 @@ main,0x10ff80,R1_clearFire__4pl00,ours
 main,0x1101a8,R1_weaponAttack__4pl00,ours
 main,0x110b20,R1_weaponThrow__4pl00,ours
 main,0x110e98,R1_throwObj__4pl00,ours
-main,0x111010,func_00111010__4pl00,ours
+main,0x111010,R1_backAttack__4pl00,ours
 main,0x111210,R1_godHand26__4pl00,ours
 main,0x1114b0,R1_godHand27__4pl00,ours
 main,0x111750,R1_godHand28__4pl00,ours
@@ -86,16 +86,16 @@ main,0x1191a0,R1_catched36__4pl00,ours
 main,0x119750,R1_catched37__4pl00,ours
 main,0x119bf0,R1_catched38__4pl00,ours
 main,0x11a060,R1_catched39__4pl00,ours
-main,0x11a2c0,func_0011A2C0__4pl00,ours
+main,0x11a2c0,R1_catchWeak__4pl00,ours
 main,0x11a530,R1_eventWait__4pl00,ours
 main,0x11a660,R1_changePl03__4pl00,ours
 main,0x11a820,R0_damage__4pl00,ours
 main,0x11a8f8,R1_damageLight__4pl00,ours
 main,0x11aaa0,R1_damageHeavy__4pl00,ours
-main,0x11ac80,func_0011AC80__4pl00,ours
+main,0x11ac80,R1_damageDrop__4pl00,ours
 main,0x11add8,R1_damageDown__4pl00,ours
 main,0x11b280,R1_damageStandUp__4pl00,ours
-main,0x11b3e8,func_0011B3E8__4pl00,ours
+main,0x11b3e8,R1_damageTurn__4pl00,ours
 main,0x11b5f8,R1_damageDizzy__4pl00,ours
 main,0x11b900,R1_fall__4pl00,ours
 main,0x11baf8,R1_catched00__4pl00,ours
@@ -192,5 +192,5 @@ main,0x12cae0,checkFallDamage__4pl00,ours
 main,0x12cc00,endGodReelEffect__4pl00,ours
 main,0x12cc70,setGodReelEffect__4pl00,ours
 main,0x12cdf0,setFloorMove__4pl00RC4cVec,ours
-main,0x12ced8,func_0012CED8__4pl00,ours
+main,0x12ced8,isThrowSubWeapon__4pl00,ours
 main,0x12cef0,isNoGround__4pl00,ours

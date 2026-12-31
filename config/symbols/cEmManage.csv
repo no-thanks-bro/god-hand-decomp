@@ -7,7 +7,7 @@ main,0x290110,init__9cEmManage,ours
 main,0x290230,roomInit__9cEmManage,ours
 main,0x290958,getFreeNode__9cEmManage,ours
 main,0x290988,getGroupEmNum__9cEmManagei,ours
-main,0x291010,func_00291010__9cEmManageG4cVecfffP4cObjii,ours
+main,0x291010,searchNearTarget__9cEmManageG4cVecfffP4cObjii,ours
 main,0x2917f8,getNearRank__9cEmManageP7cEmBase,ours
 main,0x2919c0,getKindEmNum__9cEmManageii,ours
 main,0x2919f8,ckNearEm__9cEmManageRC4cVecf,ours

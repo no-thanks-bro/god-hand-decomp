@@ -7,7 +7,7 @@ All 74 functions stand in `src/`. `hitCkCylinder` and `hitCkBox` matched with th
 - A test for the player (`IS_ACT_ENABLE`) is a macro: an inline function keeps its result in a register.
 - `return 0` behind the good case (`if (dist < range) { ..; return 1; } return 0;`) gives the `bc1fl` with `$v0 = 0`.
 - `getFloorHeight` never looks at `pos` for the line: `from` and `to` stay {0, 0, 0, 1}. That is the game's own mistake.
-- Names with a number (`actCatched28`, `SetAction68`): the state of the player or of `pl00::setCatched`; better ones when these states are understood.
+- Names with a number (`actCatched28`, `SetActionCatchWeak`): the state of the player or of `pl00::setCatched`; better ones when these states are understood.
 - Whether it is one file is open: angles, layers of the scenery, buttons and enemies follow each other.
 
 # What `objScroll` showed

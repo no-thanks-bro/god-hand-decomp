@@ -423,7 +423,7 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
     return pNear;
 }
 
-cObj *cEmManage::func_00291010(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, int type, int a) {
+cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, int type, int isAlive) {
     cObj *pNear = 0;
     f32 diff;
     f32 dist;
@@ -441,7 +441,7 @@ cObj *cEmManage::func_00291010(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
         if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
         if (pEm->m_LockOff) continue;
         if (pEm->m_Hp <= 0) {
-            if (a & 1) continue;
+            if (isAlive & 1) continue;
             if (pEm->isDeadHit() == 0) continue;
         }
         f32 height;
@@ -921,7 +921,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 a) {
             if (r >= 0.95f) newId = OBJ_ID_ITEM_3DE;
         }
         if (newId == OBJ_ID_ITEM_3DF) {
-            if (func_00291010(pos, 0.0f, 25.0f, PI, 0, 1, 0) == 0) {
+            if (searchNearTarget(pos, 0.0f, 25.0f, PI, 0, 1, 0) == 0) {
                 newId = (irand() & 1) ? OBJ_ID_ITEM_3E0 : OBJ_ID_ITEM_LIFE_3C8;
             }
         }

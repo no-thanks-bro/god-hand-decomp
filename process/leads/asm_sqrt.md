@@ -55,7 +55,7 @@ So in the game a local or an inline function stands between the root and a call:
 - `cEm00`: throwBomb, cEm00::turnPartsToPlayer, func_0026A018, setGotoAwayDanger, moveHang, R1_arenaMoveToPlayer, R1_step, R1_waitAndStep, moveSwing (4), R1_damagePulled
 - `cEm00`: throwBomb, func_00274D18, cEm00::moveEm64Look, setGotoAwayDanger, moveHang, R1_arenaMoveToPlayer, R1_step, R1_waitAndStep, moveSwing (4), R1_damagePulled
 - `cEm63`: cEm63::moveSwing
-- `cEmManage`: func_00291010
+- `cEmManage`: searchNearTarget
 - `cEma2`: cEma2::moveHang
 - `cEma5`: cEma5::moveHang
 - `cEma6`: cEma6::moveHang

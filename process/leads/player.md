@@ -25,7 +25,7 @@
 
 ## `pl00`, the states: how to write one
 
-- `tools/dk.sh python3 process/tools/em_draft.py --class pl00 0x111750 ...` writes `scratch/d/111750.c`, for the small states often the final text (`func_00111010`, `R1_godLevel` matched as they came). The first run takes
+- `tools/dk.sh python3 process/tools/em_draft.py --class pl00 0x111750 ...` writes `scratch/d/111750.c`, for the small states often the final text (`R1_backAttack`, `R1_godLevel` matched as they came). The first run takes
   about 5 s for each, then m2c's text is kept in `scratch/d/*.raw`: change the tool, run it again (delete the .raw after a rename). `m_pData[n] + (u32)m_pData` is `DATA(n)`.
   Compile many at once with `try.py src/pl00.cpp -f R1_god04__4pl00 --variants FILE`, six at a time by `xargs -P 6` in one container call.
   Compile many at once with `try.py src/pl00.cpp -f R1_godHand28__4pl00 --variants FILE`, six at a time by `xargs -P 6` in one container call.
@@ -76,8 +76,8 @@
   the kinds 0x260, 0x264, 0x265, 144 for 0x26A); a second one, 31 cases, sets the state `m_Rno1`, `m_Rno3` for number 18 to 22, the distance `ofs.z` and `turn`; most stop `m_AttackSe`. Then `m_StateTimer`, both turn
   to each other, and he is put at `ofs` from the enemy.
 - The end of `src/pl00.cpp`: the linker has left the ends of three inline functions of the class there: `m_PlFlag &= ~x` (ac8215f4), `return m_PlFlag & x` (00451024) and one with a frame of 0x70, in this order.
-- 31 December, names: `process/notes/pl00_names.txt` is the list of the members (`tools/members.py --rename -f ... --done` brings an older text up). Without a name, because not understood: `func_00111010` (23, two blows by `SetAction23Front` and `Back`), `func_0011A2C0` (68),
-  `func_0011AC80` and `func_0011B3E8` (states 2 and 5 of the damage, by the blows 0x49 and 0x4E); also 0x5DC (written like `m_MotionSpeed`, never read) and 0x1618.
+- 31 December, names: `process/notes/pl00_names.txt` is the list of the members (`tools/members.py --rename -f ... --done` brings an older text up). Without a name, because not understood: `R1_backAttack` (23, two blows by `SetActionBackAttack` and `Back`), `R1_catchWeak` (68),
+  `R1_damageDrop` and `R1_damageTurn` (states 2 and 5 of the damage, by the blows 0x49 and 0x4E); also 0x5DC (written like `m_MotionSpeed`, never read) and 0x1618.
   Not begun: the members `field_`/`unk` of `worldLight.h`, `classCFILTER_TAG.h`, `cRoomSave.h`, `messScript.h`, `cCamera.h`.
 - **`pl00.cpp` is whole (31 December 2026)**, code and data. The texts of the removed menu are in `selectSize` (GUESS), with the 16 zero bytes at the end of `.data` (0x3bd520); `pl_skill_power_tbl` stands in front of the tables of the states.
   Leftovers without a source, from removed functions: `27bd0070` behind `moveAlpha`, `27bd0010` behind `endGodHandEffect` (a frame of 0x10: the menu, if its six lines share no register), `a08002f6` behind `setEventWait` and `changePl03` (each a `setRno(..)` of its own),

@@ -20,5 +20,5 @@ The text stands in `process/parked/<unit>/`. MATCH = put it in as it is, then re
 | espSys | `createEmitters` | 68.9 | 86.7 |
 | r601 | `taskBattle` | 84.2 | MATCH since `bitCkTop()` returns `bool`, in the source |
 
-Do not compile as they stand (a missing include or an old name; `tools/retry_parked.py PATH` gives the first error): checkLineSolid, func_00291010, the three of cEmSetParam, cGame::roomInit, searchNearLine, searchNearPoint
+Do not compile as they stand (a missing include or an old name; `tools/retry_parked.py PATH` gives the first error): checkLineSolid, searchNearTarget, the three of cEmSetParam, cGame::roomInit, searchNearLine, searchNearPoint
 (`FLT_MAX`), selectLight (`FLT_MAX`), cOmTrump::Initialize, both drawDepthBlur (`ftoi`), esp03, esp07 (`Gp_alloc`), esp31, esp36 (`MtxCopy`), espStrip, SetEffectParts, addSlot, MESH::setTexture, drawText, createScroll (`MODEL_NO_SCREEN`), TexPackLoad (`VIF_FLUSH`).

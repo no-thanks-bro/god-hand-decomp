@@ -231,7 +231,7 @@ void cEma5::checkDamage() {
     if (m_Hp > 0) {
         if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
             if (m_pDamageTake->m_pHitObj && m_pDamageTake->m_pHitObj->m_Id == OBJ_ID_PL00) {
-                if (!g_EmManage.func_00291010(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
+                if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
                     m_EmaFlag |= EMA_40;
                 }
             }

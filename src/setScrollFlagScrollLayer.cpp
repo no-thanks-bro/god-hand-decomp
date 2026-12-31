@@ -446,7 +446,7 @@ static bool isPlayerAt(const cVec &pos) {
 }
 
 /* he lives, and nothing else goes on. GUESS: the names of both */
-#define IS_FREE(pl) ((pl)->m_Hp > 0 && !((pl00 *)(pl))->func_0010B698() && g_EmManage.m_SlotWait <= 0)
+#define IS_FREE(pl) ((pl)->m_Hp > 0 && !((pl00 *)(pl))->isGodReelEnd() && g_EmManage.m_SlotWait <= 0)
 #define IS_ACT_ENABLE(pl) (IS_FREE(pl) && !g_EmManage.CkPlCatched())
 
 static void actPickUpItem(cOmItem *pItem);
@@ -457,11 +457,11 @@ static void actTakeWeapon();
 static void actCreateWeapon();
 static void actTakeNextWeapon();
 static void actTakeThrowObj();
-static void act23Front(cEm00 *pEm);
+static void actBackAttack(cEm00 *pEm);
 static void actCatched22(cEm00 *pEm);
 static void actCatched39(cObj *pObj);
-static void act23Back(cEm00 *pEm);
-static void act68(cEm00 *pEm);
+static void actBackAttackTurn(cEm00 *pEm);
+static void actCatchWeak(cEm00 *pEm);
 static void actJumpUp();
 static void actJumpDown();
 
@@ -495,7 +495,7 @@ void SetActionKickBomb() {
 static void actKickBomb() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 18, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_KICK_BOMB, 0, 0);
     }
 }
 
@@ -509,7 +509,7 @@ void SetActionClearFire() {
 static void actClearFire() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 19, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_CLEAR_FIRE, 0, 0);
     }
 }
 
@@ -524,7 +524,7 @@ static void actStamp(cGameObj *obj) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         ((pl00 *)pl)->m_pTarget = obj;
-        setRno(pl, pl00::R0_MOVE, 17, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_DOWN_ATTACK, 0, 0);
         ((pl00 *)pl)->m_TargetTime = 20;
         ((pl00 *)pl)->clearMotionCam(0, 0);
     }
@@ -544,7 +544,7 @@ void SetActionTakeWeapon(const cVec &pos) {
 static void actTakeWeapon() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 45, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_TAKE_WEAPON, 0, 0);
         ((pl00 *)pl)->clearMotionCam(0, 0);
     }
 }
@@ -559,7 +559,7 @@ void SetActionCreateWeapon() {
 static void actCreateWeapon() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 46, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_CREATE_WEAPON, 0, 0);
         ((pl00 *)pl)->clearMotionCam(0, 0);
     }
 }
@@ -578,7 +578,7 @@ void SetActionTakeNextWeapon(const cVec &pos) {
 static void actTakeNextWeapon() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 47, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_TAKE_NEXT_WEAPON, 0, 0);
         ((pl00 *)pl)->clearMotionCam(0, 0);
     }
 }
@@ -597,22 +597,22 @@ void SetActionTakeThrowObj(const cVec &pos) {
 static void actTakeThrowObj() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 48, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_TAKE_THROW_OBJ, 0, 0);
         ((pl00 *)pl)->clearMotionCam(0, 0);
     }
 }
 
-void SetAction23Front(cEm00 *pEm) {
+void SetActionBackAttack(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_12, ACT_BTN_TYPE_0, (void *)act23Front, pEm, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_12, ACT_BTN_TYPE_0, (void *)actBackAttack, pEm, ACT_FUNC_CALL);
     }
 }
 
-static void act23Front(cEm00 *pEm) {
+static void actBackAttack(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 23, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_BACK_ATTACK, 0, 0);
         Turn_dest(*pl->m_pPos, pl->m_Rot.y, *pEm->m_pPos, PI);
     }
 }
@@ -647,23 +647,23 @@ static void actCatched39(cObj *pObj) {
     }
 }
 
-void SetAction23Back(cEm00 *pEm) {
+void SetActionBackAttackTurn(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_12, ACT_BTN_TYPE_0, (void *)act23Back, pEm, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_12, ACT_BTN_TYPE_0, (void *)actBackAttackTurn, pEm, ACT_FUNC_CALL);
     }
 }
 
-static void act23Back(cEm00 *pEm) {
+static void actBackAttackTurn(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 23, 0, 1);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_BACK_ATTACK, 0, 1);
         pl->m_Rot.y += Turn_dest(*pl->m_pPos, pl->m_Rot.y, *pEm->m_pPos, PI) + PI;
         pl->m_Rot.y = Adjust_theta(pl->m_Rot.y);
     }
 }
 
-void SetAction68(cEm00 *pEm) {
+void SetActionCatchWeak(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         if (capVu0MagnitudeSqXZ(*pEm->m_pPos, *pl->m_pPos) > 4.0f) {
@@ -679,15 +679,15 @@ void SetAction68(cEm00 *pEm) {
         if (diff > PI / 4.0f) {
             return;
         }
-        g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_17, ACT_BTN_TYPE_0, (void *)act68, pEm, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_10, ACT_TYPE_17, ACT_BTN_TYPE_0, (void *)actCatchWeak, pEm, ACT_FUNC_CALL);
     }
 }
 
-static void act68(cEm00 *pEm) {
+static void actCatchWeak(cEm00 *pEm) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         ((pl00 *)pl)->m_pCatchEm = pEm;
-        setRno(pl, pl00::R0_MOVE, 68, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_CATCH_WEAK, 0, 0);
     }
 }
 
@@ -710,7 +710,7 @@ void SetActionJumpUp() {
 static void actJumpUp() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 49, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_JUMP_UP, 0, 0);
     }
 }
 
@@ -751,7 +751,7 @@ void SetActionJumpDown() {
 static void actJumpDown() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        setRno(pl, pl00::R0_MOVE, 50, 0, 0);
+        setRno(pl, pl00::R0_MOVE, pl00::R1_JUMP_DOWN, 0, 0);
     }
 }
 

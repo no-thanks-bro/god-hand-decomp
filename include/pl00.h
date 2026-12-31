@@ -26,27 +26,164 @@ public:
         R0_SUB_SCREEN = 5,
         R0_CANNON = 6
     };
+    enum { /* m_Rno1 of R0_MOVE, by the functions with these names */
+        R1_WAIT = 0,
+        R1_WALK = 1,
+        R1_RUN = 2,
+        R1_WALK_BACK = 3,
+        R1_TURN_BACK = 4,
+        R1_TURN_TO_TARGET = 5,
+        R1_DODGE = 6,
+        R1_WEAVE = 7,
+        R1_HEAT_START = 8,
+        R1_HEAT_END = 9,
+        R1_TAUNT = 10,
+        R1_COMBO = 11,
+        R1_RUN_ATTACK = 12,
+        R1_WEAVE_ATTACK = 13,
+        R1_DOWN_BLOW = 14,
+        R1_DOWN_BLOW_NEXT = 15,
+        R1_AIR_ATTACK = 16,
+        R1_DOWN_ATTACK = 17,
+        R1_KICK_BOMB = 18,
+        R1_CLEAR_FIRE = 19,
+        R1_WEAPON_ATTACK = 20,
+        R1_WEAPON_THROW = 21,
+        R1_THROW_OBJ = 22,
+        R1_BACK_ATTACK = 23,
+        R1_GOD_HAND24 = 24,
+        R1_GOD_HAND25 = 25,
+        R1_GOD_HAND26 = 26,
+        R1_GOD_HAND27 = 27,
+        R1_GOD_HAND28 = 28,
+        R1_GOD_HAND29 = 29,
+        R1_GOD_HAND30 = 30,
+        R1_GOD_HAND31 = 31,
+        R1_GOD_HAND32 = 32,
+        R1_GOD_HAND33 = 33,
+        R1_GOD_HAND34 = 34,
+        R1_GOD_HAND35 = 35,
+        R1_GOD_HAND36 = 36,
+        R1_GOD_HAND37 = 37,
+        R1_GOD_HAND38 = 38,
+        R1_GOD_HEAT = 39,
+        R1_GOD_HEAL = 40,
+        R1_GOD_HAND41 = 41,
+        R1_GOD_LEVEL = 42,
+        R1_GOD_REEL = 43,
+        R1_GOTO = 44,
+        R1_TAKE_WEAPON = 45,
+        R1_CREATE_WEAPON = 46,
+        R1_TAKE_NEXT_WEAPON = 47,
+        R1_TAKE_THROW_OBJ = 48,
+        R1_JUMP_UP = 49,
+        R1_JUMP_DOWN = 50,
+        R1_JUMP = 51,
+        R1_IGNITION = 52,
+        R1_LOOK_CLIFF = 53,
+        R1_PYRAMID_IN = 54,
+        R1_SUCKED = 55,
+        R1_MASH_BLOW = 56,
+        R1_CATCHED29 = 57,
+        R1_CATCHED30 = 58,
+        R1_CATCHED31 = 59,
+        R1_CATCHED32 = 60,
+        R1_CATCHED33 = 61,
+        R1_CATCHED34 = 62,
+        R1_CATCHED35 = 63,
+        R1_CATCHED36 = 64,
+        R1_CATCHED37 = 65,
+        R1_CATCHED38 = 66,
+        R1_CATCHED39 = 67,
+        R1_CATCH_WEAK = 68,
+        R1_EVENT_WAIT = 69,
+        R1_CHANGE_PL03 = 70
+    };
+    enum { /* m_Rno1 of R0_DAMAGE, by the functions with these names */
+        R1_DAMAGE_LIGHT = 0,
+        R1_DAMAGE_HEAVY = 1,
+        R1_DAMAGE_DROP = 2,
+        R1_DAMAGE_DOWN = 3,
+        R1_DAMAGE_STAND_UP = 4,
+        R1_DAMAGE_TURN = 5,
+        R1_DAMAGE_DIZZY = 6,
+        R1_FALL = 7,
+        R1_CATCHED00 = 8,
+        R1_CATCHED01 = 9,
+        R1_CATCHED02 = 10,
+        R1_CATCHED03 = 11,
+        R1_CATCHED04 = 12,
+        R1_CATCHED05 = 13,
+        R1_CATCHED06 = 14,
+        R1_CATCHED07 = 15,
+        R1_CATCHED08 = 16,
+        R1_CATCHED12 = 17,
+        R1_CATCHED13 = 18,
+        R1_CATCHED14 = 19,
+        R1_CATCHED15 = 20,
+        R1_CATCHED16 = 21,
+        R1_CATCHED17 = 22,
+        R1_CATCHED18 = 23,
+        R1_CATCHED19 = 24,
+        R1_CATCHED20 = 25,
+        R1_CATCHED09 = 26,
+        R1_CATCHED10 = 27,
+        R1_CATCHED11 = 28,
+        R1_CATCHED21 = 29,
+        R1_CATCHED22 = 30,
+        R1_CATCHED23 = 31,
+        R1_CATCHED24 = 32,
+        R1_CATCHED25 = 33,
+        R1_CATCHED26 = 34,
+        R1_CATCHED27 = 35,
+        R1_CATCHED40 = 36,
+        R1_CATCHED41 = 37
+    };
+    enum { /* m_Rno1 of R0_DIE, by the functions with these names */
+        R1_DIE = 0,
+        R1_DIE_BLOW = 1
+    };
     enum { /* what a motion marks in m_SeqFlag. GUESS: the names */
         SEQ_ATTACK1 = 0x1, /* the blow of setAttack1 can hit now */
         SEQ_ATTACK2 = 0x2,
         SEQ_ATTACK = SEQ_ATTACK1 | SEQ_ATTACK2,
         SEQ_NEXT = 0x10,    /* the next blow of the combination can follow */
         SEQ_MOVE = 0x20,    /* he can walk again */
-        SEQ_CANCEL = 0x40   /* he can dodge */
+        SEQ_CANCEL = 0x40,  /* he can dodge */
+        SEQ_CHARGE = 0x80,  /* here the blow waits as long as its button is held */
+        SEQ_SLOW = 0x100,   /* the enemies move slower, for the moment of a hit */
+        SEQ_NO_IK = 0x400,  /* the feet do not follow the ground */
+        SEQ_WIND = 0x800,   /* his hair flies, pl01::moveCloth */
+        SEQ_HAND_R2 = 0x1000, /* these four choose the meshes of his hands, setHandMesh: 1 and 2 of a side together are the number */
+        SEQ_HAND_L2 = 0x2000,
+        SEQ_HAND_R1 = 0x4000,
+        SEQ_HAND_L1 = 0x8000
     };
     enum { /* m_PlFlag. GUESS: the names */
+        PLFLAG_PARTS_CAM = 0x2,   /* setPartsCam: the camera of the motion is on, until clearMotionCam */
         PLFLAG_HEAT = 0x10,       /* R1_heatStart sets it, R1_heatEnd takes it away and sets the next one */
         PLFLAG_HEAT_END = 0x20,
         PLFLAG_DIZZY = 0x40,      /* the effect of moveDizzyEffect is on */
         PLFLAG_NO_GROUND = 0x80,  /* a jump */
+        PLFLAG_ACT_BTN = 0x100,   /* ckAtkActBtnEnable */
+        PLFLAG_HEAT_STOP = 0x200, /* the gauge does not run down and R1_heatEnd waits */
+        PLFLAG_EVENT_OK = 0x400,  /* isEventStartOk */
+        PLFLAG_NO_FLINCH = 0x800, /* a blow at him does not end what he does */
         PLFLAG_PL03 = 0x1000,     /* the other figure is there */
         PLFLAG_NO_WALL = 0x2000,
+        PLFLAG_DODGE_RUN = 0x4000,        /* the next R1_run follows the dodge 0 */
         PLFLAG_RUN_ATTACK = 0x8000,       /* the next blow is R1_runAttack */
         PLFLAG_WEAVE_ATTACK = 0x10000,    /* R1_weaveAttack */
         PLFLAG_DOWN_BLOW_NEXT = 0x20000,  /* R1_downBlowNext */
+        PLFLAG_NO_LIFT = 0x40000,  /* IK_NO_LIFT */
+        PLFLAG_HEAT_SLOW = 0x80000, /* the gauge runs down with a quarter of its speed and R1_heatEnd waits */
         PLFLAG_THROW = 0x100000,  /* throws a weapon or another thing */
-        PLFLAG_GOD_REEL = 0x800000 /* setGodReelEffect in this frame */
+        PLFLAG_LOW = 0x200000,    /* isLow; nothing sets it */
+        PLFLAG_GOD_REEL_END = 0x400000, /* isGodReelEnd */
+        PLFLAG_GOD_REEL = 0x800000, /* setGodReelEffect in this frame */
+        PLFLAG_THROW_SUB_WEAPON = 0x1000000 /* isThrowSubWeapon */
     };
+    enum { PLFLAG_LAST = 0xFE000076 }; /* the ones that stay; Move() takes the others away before each frame */
     pl00();
     virtual ~pl00();
     virtual int Initialize();
@@ -107,7 +244,7 @@ public:
     void R1_weaponAttack(); /* 20 */
     void R1_weaponThrow(); /* 21 */
     void R1_throwObj(); /* 22 */
-    void func_00111010(); /* 23 */
+    void R1_backAttack(); /* 23, a blow at an enemy close behind him; m_Rno3 1: he has turned his back to it */
     void R1_godHand24(); /* 24 */
     void R1_godHand25(); /* 25 */
     void R1_godHand26(); /* 26 */
@@ -152,16 +289,16 @@ public:
     void R1_catched37(); /* 65 */
     void R1_catched38(); /* 66 */
     void R1_catched39(); /* 67 */
-    void func_0011A2C0(); /* 68 */
+    void R1_catchWeak(); /* 68, holds a dizzy enemy that has hardly any life left */
     void R1_eventWait(); /* 69 */
     void R1_changePl03(); /* 70 */
     /* the same of R0_damage. GUESS: the names; R1_catched and the number: the state of setCatched(em, number) */
     void R1_damageLight(); /* 0 */
     void R1_damageHeavy(); /* 1 */
-    void func_0011AC80(); /* 2 */
+    void R1_damageDrop(); /* 2, a light one; every second time he drops what he holds */
     void R1_damageDown(); /* 3 */
     void R1_damageStandUp(); /* 4 */
-    void func_0011B3E8(); /* 5 */
+    void R1_damageTurn(); /* 5, he is turned to the one that hit him and drops what he holds */
     void R1_damageDizzy(); /* 6 */
     void R1_fall(); /* 7, into a hole */
     void R1_catched00(); /* 8 */
@@ -210,7 +347,7 @@ public:
     bool isWalkBack();
     bool isDownAttack();
     bool isWeave();
-    bool func_0010B698();
+    bool isGodReelEnd(); /* R1_godReel is so far that another blow can follow */
     void clearTarget();
     void turnTarget(f32 speed);
     void setGodHandEffect(); /* the light of his arm; GUESS: the names of these two */
@@ -286,7 +423,7 @@ public:
     cActionButtonUnit *moveGodReel(); /* GUESS: the names of these two; the wheel of the god blows */
     void setGodReelEffect(); /* on the enemies that can be hit */
     void setFloorMove(const cVec &pos);
-    bool func_0012CED8();
+    bool isThrowSubWeapon(); /* R1_weaponThrow sends off what the weapon holds, like an arrow */
     bool isNoGround();
     int addDamage(int damage);   /* by the level of the game */
 
@@ -305,7 +442,7 @@ public:
 
     DMG_GIVE m_DmgGive[DMG_GIVE_NUM]; /* 0x05B0 */
     int m_MoveType;          /* 0x05D8: 4: he moves slower, to where the stick points; nothing here sets it. GUESS: the name */
-    f32 field_0x5dc;         /* 0x05DC GUESS: m_MotionSpeed as it was */
+    f32 field_0x5dc;         /* 0x05DC written together with m_MotionSpeed, nothing reads it */
     u16 m_ComboCnt;          /* 0x05E0 the blow of the combination, cCoreSave::getCombo */
     u16 m_ComboNo;           /* 0x05E2 the combination */
     u16 m_AttackCnt;         /* 0x05E4: which hit of a blow with several ones, for PL_SKILL_POWER */
@@ -383,7 +520,7 @@ public:
     u8 m_WeaveNo;            /* 0x1614: which of its three motions R1_weave takes next */
     s8 m_DodgeCnt;           /* 0x1615: blows that R1_weave dodged one after the other */
     s16 m_DodgeTime;         /* 0x1616: frames in which the next one counts for m_DodgeCnt */
-    s16 field_0x1618;        /* 0x1618 the same */
+    s16 m_SkillNoHitTime;    /* 0x1618: frames in which no blow hits him during R1_combo, by the skill. GUESS: the name */
     eSndId m_AttackSe;       /* 0x161C the sound that ends with the blow. GUESS: the names of these two */
     eSndId m_LoopSe;         /* 0x1620 */
     u8 field_0x1624[0x20];   /* 0x1624 */

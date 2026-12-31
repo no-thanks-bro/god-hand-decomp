@@ -112,7 +112,9 @@ public:
     cGameObj *CreateItem(const cVec &pos, eObjId id, u32 a);
     eObjId getSkillItemObjId(); /* GUESS: the name; the scroll of a skill that can be found in this stage */
     void setOutOfViewMark(const cVec &pos); /* something 1.8 to 5 m from the player that he does not look at: sets m_BackTime, m_SideTime or m_SideTime2 */
-    cObj *func_00291010(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, int a, int b);
+    /* GUESS: the name; like GetTargetNear, but only what is about as high as pos. type 2: also higher or lower ones, by the angle;
+       3 and 4: any one in range, 4 only with x below 0; else the one that is most in front. isAlive 1: no dead ones */
+    cObj *searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, int type, int isAlive);
     int getNearRank(cEmBase *pSelf); /* GUESS: the name; how many of the others are nearer to the player */
     /* an enemy in place of an item: the first loaded kind that can come out of one */
     eObjId getItemObjId(eObjId id);

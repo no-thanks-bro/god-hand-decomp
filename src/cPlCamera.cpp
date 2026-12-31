@@ -276,7 +276,7 @@ void cPlCamera::calcNormal() {
         }
         m_KindTime = 15;
         if (pl->m_pNearEm != NULL) {
-            if (g_EmManage.func_00291010(*pl->m_pPos, pl->m_Rot.y, 8.0f, PI, pl->m_pNearEm, 0, 0)) {
+            if (g_EmManage.searchNearTarget(*pl->m_pPos, pl->m_Rot.y, 8.0f, PI, pl->m_pNearEm, 0, 0)) {
                 if (CamKind() == 0) {
                     CamKind() = 1;
                 }
@@ -365,7 +365,7 @@ void cPlCamera::calcNormal() {
         CamKind() = 8;
         m_KindTime = 15;
     }
-    if (pl->func_0012CED8()) {
+    if (pl->isThrowSubWeapon()) {
         CamKind() = 13;
         m_KindTime = 15;
     }
@@ -536,9 +536,9 @@ void cPlCamera::lookSubjective() {
         return;
     }
     cMatrix mtx;
-    if (pl->m_Rno0 != 0 || pl->m_Rno1 != 0) {
+    if (pl->m_Rno0 != pl00::R0_MOVE || pl->m_Rno1 != pl00::R1_WAIT) {
         cVec pos(*m_Subjective.m_pObj->m_pPos);
-        if (pl->m_Rno0 != 0 || pl->m_Rno1 != 2) {
+        if (pl->m_Rno0 != pl00::R0_MOVE || pl->m_Rno1 != pl00::R1_RUN) {
             m_Subjective.m_Dist += PI / 10.0f;
             if (m_Subjective.m_Dist > PI) {
                 m_Subjective.m_Dist -= PI;

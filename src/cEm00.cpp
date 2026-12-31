@@ -4976,7 +4976,7 @@ void cEm00::Move() {
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
             if (m_Hp < 6) {
-                SetAction68(this);
+                SetActionCatchWeak(this);
             } else {
                 SetActionCatch(this);
             }
@@ -11339,7 +11339,7 @@ void cEm00::R1_stand() {
             front.y = 0.0f;
             front.z = 0.1f;
             front *= m_Mtx;
-            pEm = (cEmBase *)g_EmManage.func_00291010(front, m_Rot.y, 1.5f, PI / 3.0f, 0, 0, 0);
+            pEm = (cEmBase *)g_EmManage.searchNearTarget(front, m_Rot.y, 1.5f, PI / 3.0f, 0, 0, 0);
             if (pEm) {
                 if (Turn_dest(*m_pPos, m_Rot.y, *pEm->getLockOnPos(), PI) < 0.0f) {
                     setRno(this, 0, 9, 0, 1);
@@ -33138,7 +33138,7 @@ void cEm00::R1_waitOthers() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (!(m_Flag & FLAG_START_ACTION)) {
-            if (g_EmManage.func_00291010(*m_pPos, m_Rot.y, 100.0f, PI, this, 2, 0) == 0) {
+            if (g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 100.0f, PI, this, 2, 0) == 0) {
                 m_StateTimer--;
                 if (m_StateTimer <= 0) {
                     m_PlacePos = *m_pPos;
@@ -50787,7 +50787,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM5A:
         if (!(m_Flag & 0x80000) && m_AngerTime <= 0) {
             int hp = m_Hp;
-            if (hp < m_HpMax / 3 && m_TgtDistSq > 16.0f && m_TgtDistSq < 64.0f && g_EmManage.func_00291010(*m_pPos, m_Rot.y, 8.0f, PI, this, 0, 0) == 0) {
+            if (hp < m_HpMax / 3 && m_TgtDistSq > 16.0f && m_TgtDistSq < 64.0f && g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 8.0f, PI, this, 0, 0) == 0) {
                 m_Flag |= 0x80000;
                 setRno(this, 0, 67, 0, 0);
                 setAttackWait(0, 30);
@@ -50863,7 +50863,7 @@ int cEm00::setNextAttack() {
                 dir = *Getplayer()->m_pPos - *m_pPos;
                 f32 z = dir.z;
                 f32 ang = capVu0Atan2(dir.x, z);
-                m_pPartner = (cGameObj *)g_EmManage.func_00291010(*m_pPos, ang, 1.5f, PI / 6.0f, this, 0, 0);
+                m_pPartner = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, ang, 1.5f, PI / 6.0f, this, 0, 0);
                 if (m_pPartner && m_pPartner->m_Rno0 == 0 && m_pPartner->m_Id == m_Id) {
                     switch (m_pPartner->m_EmKind) {
                     case OBJ_ID_EM1F:
@@ -51167,7 +51167,7 @@ int cEm00::setNextAttack() {
                 dir = *Getplayer()->m_pPos - *m_pPos;
                 f32 z = dir.z;
                 f32 ang = capVu0Atan2(dir.x, z);
-                m_pPartner = (cGameObj *)g_EmManage.func_00291010(*m_pPos, ang, 1.5f, PI / 6.0f, this, 0, 0);
+                m_pPartner = (cGameObj *)g_EmManage.searchNearTarget(*m_pPos, ang, 1.5f, PI / 6.0f, this, 0, 0);
                 if (m_pPartner && m_pPartner->m_Rno0 == 0 && m_pPartner->m_Id == m_Id) {
                     switch (m_pPartner->m_EmKind) {
                     case OBJ_ID_EM1F:
@@ -56353,9 +56353,9 @@ void cEm00::setBackActBtn() {
     }
     if (m_TgtDistSq < 4.0f) {
         if (m_EmKind != OBJ_ID_EM0F) {
-            SetAction23Front(this);
+            SetActionBackAttack(this);
         } else {
-            SetAction23Back(this);
+            SetActionBackAttackTurn(this);
         }
     }
 }

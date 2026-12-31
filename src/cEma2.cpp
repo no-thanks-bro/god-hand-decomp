@@ -317,7 +317,7 @@ void cEma2::Move() {
     if (m_EnemyTime > 0.0f) {
         m_EnemyTime -= m_MotionSpeed;
     }
-    if (g_EmManage.func_00291010(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
+    if (g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
         m_EnemyTime = 150.0f;
     }
     m_IKFlag &= ~IK_OFF;
@@ -491,7 +491,7 @@ void cEma2::R0_move() {
 
 void cEma2::R1_move_thank() {
     if (m_Rno2 == THANK_SIT && !(m_EmaFlag & EMA_40) && m_TgtDistSq < 100.0f) {
-        if (!g_EmManage.func_00291010(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
+        if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
             if (m_EmaFlag & EMA_ITEM_GIVEN) {
                 m_Rno2 = THANK_LOOK;
             } else {
@@ -525,7 +525,7 @@ void cEma2::R1_move_thank() {
             Add_nullspeed(this);
         }
         if (!(m_EmaFlag & EMA_40) && (Sys.m_FrameNo & 7) == (m_NewNo & 7) && m_TgtDistSq < 100.0f) {
-            if (!g_EmManage.func_00291010(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
+            if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
                 m_Rno2++;
             }
         }
@@ -645,7 +645,7 @@ void cEma2::R1_move_stand() {
 
 void cEma2::R1_move_fear() {
     int isEnemy = 1;
-    if (!g_EmManage.func_00291010(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
+    if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
         isEnemy = 0;
     }
     g_CollSolidManage.SetActive(this, false);
@@ -709,7 +709,7 @@ void cEma2::R1_move_fear() {
 
 void cEma2::R1_move_wait() {
     int isEnemy = 1;
-    if (!g_EmManage.func_00291010(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
+    if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
         isEnemy = 0;
     }
     switch (m_Rno2) {
@@ -920,7 +920,7 @@ void cEma2::R1_move_switch() {
             }
         }
         {
-            cObj *pEm = g_EmManage.func_00291010(*m_pPos, m_Rot.y, 100.0f, PI, 0, 4, 0);
+            cObj *pEm = g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 100.0f, PI, 0, 4, 0);
             if (pEm && pEm->m_pPos->x > 0.0f) {
                 pEm = 0;
             }
@@ -1040,7 +1040,7 @@ void cEma2::R1_move_switch() {
         calcNullPart();
         Add_nullspeed(this);
         {
-            cObj *pEm = g_EmManage.func_00291010(*m_pPos, m_Rot.y, 100.0f, PI, 0, 4, 0);
+            cObj *pEm = g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 100.0f, PI, 0, 4, 0);
             if (pEm && pEm->m_pPos->x > 0.0f) {
                 pEm = 0;
             }
@@ -1169,7 +1169,7 @@ void cEma2::R1_move_11() {
         moveMotion(this);
         calcNullPart();
         Add_nullspeed(this);
-        if (g_EmManage.func_00291010(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
+        if (g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
             m_Rno2++;
         }
         break;

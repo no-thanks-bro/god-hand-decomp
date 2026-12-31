@@ -36,9 +36,9 @@ void SetActionTakeThrowObj(const cVec &pos);
 void SetActionCreateWeapon(); /* the state 46 of pl00, only in r608 */
 void SetActionPickUpItem(cOmItem *pItem);
 /* GUESS: the names of the rest; what the player does with an enemy, by the number of his state or of pl00::setCatched */
-void SetAction23Front(cEm00 *pEm);
-void SetAction23Back(cEm00 *pEm); /* he turns his back to it */
-void SetAction68(cEm00 *pEm);
+void SetActionBackAttack(cEm00 *pEm); /* GUESS: the names of these three; the states R1_BACK_ATTACK and R1_CATCH_WEAK of pl00 */
+void SetActionBackAttackTurn(cEm00 *pEm); /* he turns his back to it */
+void SetActionCatchWeak(cEm00 *pEm);
 void SetActionCatched22(cEm00 *pEm);
 void SetActionCatched39(cObj *pObj);
 void SetActionCatch(cEm00 *pEm); /* the throw that belongs to the kind of the enemy */
