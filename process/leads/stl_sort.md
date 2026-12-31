@@ -9,7 +9,7 @@
 - No other place of the game decides it: over main and all modules no function passes such a structure with `ld` from a copy on the stack, and only these seven pass it in two halves.
 - Tried on a small function (`f(1, P(*i), 2)`, `P t = *i; f(1, t, 2)`, through an inline function): 31 forms of the type (constructor, copy constructor, base class and private member: goes by address; operators, template, nested,
   packed, union, bit field, array, const, volatile members: `ld`); a `volatile` object: `memcpy`; every word of the compiler's program as `-f`, `-fno-`, `-m`, `-mno-` alone (9,004): none gives the halves; the eight builds at hand: all `ld`.
-- **The way the halves are made is found; no source form can give them with build 1.36** (31 December 2026, read from the program of the compiler itself, addresses of `cc1plus.exe`).
+- **The way the halves are made is found; no structure passed by value can give them with build 1.36** (31 December 2026, read from the program of the compiler itself, addresses of `cc1plus.exe`).
   - The argument goes through `store_unaligned_arguments_into_pseudos()`: `operand_subword_force()` always gives a memory reference with a valid address and 8 bytes, whatever the source looked like. `extract_bit_field()` (0x4b4e82 on) then
     takes the pattern `extzv` unless (a) bit 0x1000000 of `target_flags` is set (`-mips16`), (b) more than 64 bits are wanted, (c) the operand is no valid memory reference, (d) `gen_extzv` (0x50ed20) refuses; and that refuses only when the bits do not begin
     at a byte, for a size that is not 32 or 64, or for something that is no memory. None of these can hold for a structure of 8 bytes in memory. The halves are `extract_split_bit_field()`, the way behind all of them.
@@ -21,3 +21,7 @@
   - **All files with this one change: all 8,626 finished functions still match, 8,626 of 8,626** (main and modules, no text of `src/` changed). So no finished function needs the pattern either; that alone proves little, because none was found that would use it.
     Together with both rules of `tools/late_loads.py` 8,625; the one is `R021Init`, as before. The seven match when the lines marked "not written in C++ yet" and the `INCLUDE_INLINE` lines of `src/cGameObj.cpp` are taken out.
   - Limits: seven functions, but one source file and one cause; no original build at hand behaves so (the eight all give `ld`). For the main session: rule 4 of the project on a changed compiler asks for many functions of different files.
+- **Second reader, 31 December 2026: not refuted** (`compiler_differences.md`: 80 types in 44 ways of passing, 7,285 combinations of options, the program read again). Two additions to the above:
+  - Build 1.36 can make halves of a number: a `volatile double` (or `long` by a `typedef` aligned to 4) in memory aligned to 4 goes through `extv`, whose test for the operand refuses volatile memory; `extzv`, the way of a structure passed by value, allows it.
+    It is no way out: the value is a number and not `NEAR_POINT`, and the lower half is `lw; dsll; dsrl`, where the game has `lwu`.
+  - An inline function that returns the structure by value joins two halves too, but for its result, with masks and shifts around it; the argument itself is still `ld`.
