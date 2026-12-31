@@ -5,6 +5,10 @@ Tried on 31 December 2026 in a fresh `git clone` without the four, after `README
 - Not tried, because nothing was to be downloaded: `tools/get_compilers.sh` (the compiler was copied into its place; it said "already there") and `tools/dk.sh --build` (the image that is here was used).
 - **The local git hooks stop the last commit**: they refuse every commit and every push when `tools/check_personal.sh` is missing. Step 2 takes care of it.
 
+**Done:** the trial above, the repair of `docs/building.md`, the patch and its test in the copy, the moved check of step 2 (there for commits; a push was not tried). The copy, its container and volumes are removed.
+**Not done:** none of the steps below has been carried out in the project itself. Open besides: the two downloads (step 8); a trial on Linux (this one was on Windows with Git Bash);
+`leftovers.patch` (`leftovers.md`), which the main session decides; the names that are only an address (last section).
+
 ## Steps, in the main folder
 
 1. No lane has open work (`tools/lane.sh status`), every lane is dropped (`tools/lane.sh drop N`), `main` is pushed.
