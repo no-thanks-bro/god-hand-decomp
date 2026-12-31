@@ -44,7 +44,7 @@ Every arm that ends in a call has the call written out; pointers to the four pla
 **AIXP and ADXF** (`include/aixp.h`, `include/adxf.h`): the outer function locks and has the name `AIXP_...` / `ADXF_...`, the inner one the same with small letters. `_StartAfs`, `_GetStat`, `_Pause`, `_SetOutVol`, `_Destroy`, `_Stop` of AIXP are named by use only (`ours`). Unknown: 0x32def8 sets the byte 0x1B1 of the handle, 0x32df70 a start and an end (0x1C4, 0x1C8); no text names them.
 
 **Voices** (`include/sde_iss.h`, first part of `sde_adx`): requests at 0x76b9c0 (48), channels at 0x76c8c0 (51 of 0x20 bytes), voices at 0x76cf20 (51 of 0x50 bytes: 48 of the hardware, 3 players for long sounds, bit 8 of the kind, objects of 0x84 bytes at 0x76a600), state and orders of the sound processor at 0x76b1c0 and 0x76a9c0.
-All functions up to the class (0x37da28) are written but `SdeChannelGetPrio` (97.73%, parked) and `SdeVoiceLongPan` (matches without `-g`, parked complete). What solved them: loops over requests, channels and voices are
+All functions up to the class (0x37da28) are written; `SdeVoiceLongPan` (matches without `-g`, parked complete). What solved them: loops over requests, channels and voices are
 `for (int i = 0; i < MAX; i++)` with `&Sde_voice[i]` inside, not a pointer that is counted up (the compiler makes the pointer and its signed `slt` itself); the store the game shows first (`m_pVoice`, `m_pChannel`) is the last in the source;
 `if (kind & 1) return;` instead of `!(kind & 1)`, which gives an `xori`; the four stores of an error written out at each exit.
 
@@ -80,6 +80,6 @@ and the parked `SdeTestEfxDisp` falls from 75.8 to 21.1%. So their loops ask for
 **The test menu is four files** (split and landed 31 December 2026). The files: `sde_testmenu` (the menu; ends with "%02d", "out of memory"), `sde_testsnd` (0x378aa8), `sde_testvol` (0x37ac68), `sde_testefx` (0x37b5e0). What showed the borders: equal texts twice (the compiler joins those of one file),
 "out of memory" (a template of `<string>`, written at the end of a file) and a string at a multiple of 16 behind a jump table that ends 8 bytes earlier (`.rodata` of a file begins at a multiple of 16, a string at one of 8).
 
-**Next for `SdeChannelGetPrio` and the `goto vol`:** `process/tools/mini_variants.py` compiles about 250 forms per second of a function that needs few declarations; both are small enough. A macro with `do { } while (0)` around the arms of `...EditVol` is not tried yet. For the lowest priority: `do { } while (0)`, a macro, templates and inline functions by reference around the comparison give 97.73% or less.
+**`SdeChannelGetPrio`** wanted its local `prio` as `signed char`, together with a pointer `ch` in the loop: with an `int` the offset of `m_Prio` stays in the load, with the narrow one it goes into the pointer in front of the loop. The declaration of the data (11 forms) and of the member (7) made no difference.
 
 **The work of the driver** (`.bss` of `sde_ssq`, complete): declared once, in the order of the memory, in `include/sde_work.h`; a source that uses it includes that. Two buffers of 0x800 for the sound processor (orders 0x76a9c0, states 0x76b1c0), then requests, channels, voices and the tables of headers.

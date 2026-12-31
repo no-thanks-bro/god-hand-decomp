@@ -1,6 +1,5 @@
 #include "cAdxTest.h"
 #include "math.h"
-#include "include_asm.h"
 #include "sde_iss.h"
 #include "cAdx.h"
 #include "sde_system.h"
@@ -467,7 +466,49 @@ SDE_CHANNEL *SdeChannelGet(SDE_ISS_TBL *tbl) {
     return ch;
 }
 
-INCLUDE_ASM(SdeChannelGetPrio);
+SDE_CHANNEL *SdeChannelGetPrio(SDE_ISS_TBL *tbl) {
+    int i;
+    SDE_CHANNEL *ch;
+    signed char prio;
+    SDE_CHANNEL *old;
+    unsigned int cnt;
+
+    for (i = 0; i <= tbl->m_ChMax; i++) {
+        ch = &Sde_channel[tbl->m_ChNo + i];
+
+        if (ch->m_BeFlag == 0) {
+            return ch;
+        }
+    }
+    prio = 0x7F;
+    for (i = 0; i <= tbl->m_ChMax; i++) {
+        ch = &Sde_channel[tbl->m_ChNo + i];
+
+        if (ch->m_Prio <= prio) {
+            prio = ch->m_Prio;
+        }
+    }
+    if (prio > tbl->m_Prio) {
+        return 0;
+    }
+    if (prio != tbl->m_Prio || (tbl->m_Attr & SDE_ISS_TBL::ATTR_CHANGE)) {
+        old = 0;
+        cnt = 0;
+        for (i = 0; i <= tbl->m_ChMax; i++) {
+            ch = &Sde_channel[tbl->m_ChNo + i];
+
+            if (ch->m_Prio == prio && ch->m_FrameCnt >= cnt) {
+                old = ch;
+                cnt = ch->m_FrameCnt;
+            }
+        }
+        if (old) {
+            SdeVoiceFadeOut(old->m_pVoice, -1);
+            return old;
+        }
+    }
+    return 0;
+}
 
 SDE_CHANNEL *SdeChannelSearchId(int id) {
     SDE_CHANNEL *ch = Sde_channel;
@@ -778,6 +819,12 @@ void SdeVoiceReset(unsigned char kind, unsigned short type) {
     }
 }
 
+/* the states of the library: ADXT_STAT_..., AIXP_STAT_... */
+const char *adxtStatName[] = {"STOP", "DECINFO", "PREP", "PLAYING", "DECEND", "PLAYEND", "ERROR"};
+const char *pauseName[] = {"", "PAUSE"};
+const char *adxtErrorName[] = {"Memory allocating error!!", "Can't create ADXT handle!!", "Read error!!", "Sound block error!!"};
+const char *aixpStatName[] = {"STOP", "PREP", "PLAYING", "PLAYEND", "ERROR"};
+const char *muteName[] = {"OFF", "ON"};
 const char *fileExt[] = {"adx", "aix", "afs", "acx"};
 
 cAdxTest::cAdxTest() {
@@ -837,6 +884,8 @@ void cAdxTest::move(sdeTestMenu *menu) {
         menu->m_End = 1;
     }
 }
+
+const char *modeName[] = {"FILE SELECT", "ADX PLAY MODE", "AIX PLAY MODE", "AFS PLAY MODE", "ACX PLAY MODE"};
 
 int cAdxTest::selectMode(sdeTestMenu *menu) {
     if (menu->m_KeyTrg & sdeTestMenu::KEY_CROSS) {
@@ -1283,6 +1332,10 @@ void cAdxTest::fileGetAcxInfo() {
     }
 }
 
+/* by the number of the error; the texts for ERROR_HANDLE depend on the kind of file */
+const char *fileErrorName[] = {"Memory allocating error!!", NULL, "Can't open file!!"};
+const char *handleErrorName[] = {"Can't create ADXT handle!!", "Can't create AIXP handle!!", "Can't create AFS handle!!", "Can't create ACX handle!!"};
+
 void cAdxTest::fileDispError(sdeTestMenu *menu, unsigned char step) {
     unsigned char *error;
 
@@ -1307,6 +1360,8 @@ void cAdxTest::fileDispError(sdeTestMenu *menu, unsigned char step) {
     }
     DebugPrintf(3, 21, 10, "Press \x02 key.");
 }
+
+const char *dirErrorName[] = {"Can't open directory!!", "Can't read directory!!"};
 
 void cAdxTest::fileDispDirError(sdeTestMenu *menu) {
     if (menu->m_KeyTrg & sdeTestMenu::KEY_CROSS) {
