@@ -2662,6 +2662,9 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             pMesh->m_Flag |= MESH::NO_DISP;
         }
         break;
+        /* GUESS: nothing comes here; the game has the name of the mesh at this place among its texts, but no code for it */
+        pMesh = getMeshPtr("UP_AFRO");
+        break;
     case OBJ_ID_EM6A:
     case OBJ_ID_EM7E:
     default:
@@ -4022,8 +4025,7 @@ void cEm00::entryPartsData() {
     }
 }
 
-void cEm00::func_00208260() {
-}
+INCLUDE_ASM(func_00208260__5cEm00);
 
 int cEm00::setupKindModel() {
     int no = GetEm00CharIndex((eObjId)m_Id, (eObjId)field_0x564);
@@ -4799,7 +4801,7 @@ void cEm00::Move() {
             }
             moveDizzyEffect();
             moveDarkEffect();
-            func_00268DC8();
+            dispHands();
             dispNose();
             moveNeck();
             moveEm64Look();
@@ -4819,7 +4821,7 @@ void cEm00::Move() {
             moveDizzyEffect();
             moveDarkEffect();
             moveAngerEffect();
-            func_00268DC8();
+            dispHands();
             dispNose();
             moveNeck();
             moveEm64Look();
@@ -11973,6 +11975,41 @@ void cEm00::func_00213710() {
     ckJumpUp();
 }
 
+/* GUESS: the name; the game only shows its code. The higher the level, the larger field_0x16d8 may be */
+static inline int canAttackAtLevel(const cEm00 *em) {
+    int ret = 1;
+
+    switch (CoreSave.getGameLevel()) {
+    case 1:
+    default:
+        if (em->field_0x16d8 >= 1) {
+            ret = 0;
+        }
+        break;
+    case 2:
+        if (em->field_0x16d8 >= 2) {
+            ret = 0;
+        }
+        break;
+    case 3:
+        if (em->field_0x16d8 >= 3) {
+            ret = 0;
+        }
+        break;
+    case 4:
+        if (em->field_0x16d8 >= 3) {
+            ret = 0;
+        }
+        break;
+    case 5:
+        if (em->field_0x16d8 >= 100) {
+            ret = 0;
+        }
+        break;
+    }
+    return ret;
+}
+
 void cEm00::func_00213EA8() {
     u16 flag;
     u32 motion;
@@ -12159,7 +12196,7 @@ void cEm00::func_00213EA8() {
             setNextAfterAttack();
             return;
         }
-        if (canAttackAtLevel()) {
+        if (canAttackAtLevel(this)) {
             setNextAttack();
         }
     }
@@ -12487,7 +12524,7 @@ void cEm00::func_00214298() {
         addNullSpeed(1.0f);
         break;
     }
-    if (m_Rno3 == 0 && canAttackAtLevel()) {
+    if (m_Rno3 == 0 && canAttackAtLevel(this)) {
         setNextAttack();
     }
 }
@@ -12769,7 +12806,7 @@ void cEm00::func_002147D0() {
     }
     switch (field_0x564) {
     default:
-        if (canAttackAtLevel()) {
+        if (canAttackAtLevel(this)) {
             setNextAttack();
         }
         break;
@@ -53070,7 +53107,433 @@ void cEm00::moveAngerEffect() {
     }
 }
 
-INCLUDE_ASM(func_00268DC8__5cEm00);
+/* which mesh of each hand is hidden: one of four, as the motion marks it, and what lies in the hands */
+inline int isRightHandFree(cEm00 *p) {
+    int isDisp = isFlagClear(p->m_Flag2, 0x80);
+    if (p->m_Flag2 & 0x100) {
+        isDisp = 0;
+    }
+    if (p->m_Flag2 & 0x10000) {
+        isDisp = 0;
+    }
+    if (!isDisp) {
+        return 0;
+    }
+    return 1;
+}
+inline int isLeftHandFree(cEm00 *p) {
+    if (p->m_Flag2 & 0x200) {
+        return 0;
+    }
+    return 1;
+}
+void cEm00::dispHands() {
+    tagEFF_PARAM param;
+    MESH *pMesh;
+    u32 no;
+
+    param.field_0x40 = m_Scale.y;
+    switch (field_0x564) {
+    case OBJ_ID_EM0B:
+    case OBJ_ID_EM60:
+    case OBJ_ID_EM64:
+    case OBJ_ID_EM65:
+    case OBJ_ID_EM6A:
+        return;
+    }
+    switch (field_0x564) {
+    case OBJ_ID_EM56:
+        if (m_Flag2 & 0x4400000) {
+            m_TransFlag |= 0x10000000;
+            setTextureExchange((u32 *)m_TexFile, (void *)(m_pData[33] + (u32)m_pData), 0);
+            if (!(m_Flag2 & 0x800000)) {
+                m_Flag2 |= 0x800000;
+                SetEffect((eEffDataType)0xAE, eEffId_1, this, &param, 1, (cObj *)-1);
+            }
+        } else {
+            m_TransFlag &= ~0x10000000;
+            if (m_Flag2 & 0x800000) {
+                m_Flag2 &= ~0x800000;
+                KillEffect(this, 1, (eEspEraseMode)2);
+            }
+        }
+        break;
+    case OBJ_ID_EM7E:
+        if (m_Flag2 & 0x4400000) {
+            m_TransFlag |= 0x10000000;
+            setTextureExchange((u32 *)m_TexFile, (void *)(m_pData[36] + (u32)m_pData), 0);
+            if (!(m_Flag2 & 0x800000)) {
+                m_Flag2 |= 0x800000;
+                SetEffect((eEffDataType)0, (eEffId)0x72, this, &param, 1, (cObj *)-1);
+            }
+        } else {
+            m_TransFlag &= ~0x10000000;
+            if (m_Flag2 & 0x800000) {
+                m_Flag2 &= ~0x800000;
+                KillEffect(this, 1, (eEspEraseMode)2);
+            }
+        }
+        break;
+    }
+    if (field_0x1774[0]) {
+        field_0x1774[0]->m_Flag |= 1;
+    }
+    if (field_0x1774[1]) {
+        field_0x1774[1]->m_Flag |= 1;
+    }
+    if (field_0x1774[2]) {
+        field_0x1774[2]->m_Flag |= 1;
+    }
+    if (field_0x1780[0]) {
+        field_0x1780[0]->m_Flag |= 1;
+    }
+    if (field_0x1780[1]) {
+        field_0x1780[1]->m_Flag |= 1;
+    }
+    if (field_0x1780[2]) {
+        field_0x1780[2]->m_Flag |= 1;
+    }
+    switch (field_0x564) {
+    case OBJ_ID_EM76:
+        pMesh = getMeshPtr("magic-h");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+    case OBJ_ID_EM75:
+        pMesh = getMeshPtr("misso_h");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("misso_1");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("misso_2");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("misso_3");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("misso_4");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("dolil1");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("dolil2");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("Z_te_DR");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("A_te_DR");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("Z_te_DL");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("A_te_DL");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        if (m_Flag2 & 0x200) {
+            pMesh = getMeshPtr("magic-h");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+            pMesh = getMeshPtr("Z_te_DR");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+            pMesh = getMeshPtr("A_te_DR");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+        }
+        if (m_Flag2 & 0x80) {
+            pMesh = getMeshPtr("dolil1");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+            pMesh = getMeshPtr("dolil2");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+            pMesh = getMeshPtr("Z_te_DL");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+            pMesh = getMeshPtr("A_te_DL");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+        } else if (m_Flag2 & 0x100) {
+            pMesh = getMeshPtr("misso_h");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+            if (field_0x1869 > 0) {
+                pMesh = getMeshPtr("misso_1");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+            }
+            if (field_0x1869 > 1) {
+                pMesh = getMeshPtr("misso_2");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+            }
+            if (field_0x1869 > 2) {
+                pMesh = getMeshPtr("misso_3");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+            }
+            if (field_0x1869 > 3) {
+                pMesh = getMeshPtr("misso_4");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+            }
+            pMesh = getMeshPtr("Z_te_DL");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+            pMesh = getMeshPtr("A_te_DL");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+        } else {
+            if (!(m_Flag2 & 0x10000)) {
+                pMesh = getMeshPtr("Z_te_DR");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+                pMesh = getMeshPtr("A_te_DR");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+            }
+            pMesh = getMeshPtr("Z_te_DL");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+            pMesh = getMeshPtr("A_te_DL");
+            if (pMesh) {
+                pMesh->m_Flag &= ~1;
+            }
+        }
+        break;
+    case OBJ_ID_EM23:
+        pMesh = getMeshPtr("RH_00_1");
+        if (pMesh) {
+            pMesh->m_Flag &= ~1;
+        }
+        pMesh = getMeshPtr("RH_01_1");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("RH_00_2");
+        if (pMesh) {
+            pMesh->m_Flag &= ~1;
+        }
+        pMesh = getMeshPtr("RH_01_2");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("LH_00_1");
+        if (pMesh) {
+            pMesh->m_Flag &= ~1;
+        }
+        pMesh = getMeshPtr("LH_01_1");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("LH_00_2");
+        if (pMesh) {
+            pMesh->m_Flag &= ~1;
+        }
+        pMesh = getMeshPtr("LH_01_2");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        return;
+    case OBJ_ID_EM42:
+    case OBJ_ID_EM43:
+    case OBJ_ID_EM44:
+        if (field_0x1774[1]) {
+            field_0x1774[1]->m_Flag &= ~1;
+        }
+        if (field_0x1780[1]) {
+            field_0x1780[1]->m_Flag &= ~1;
+        }
+        return;
+    case OBJ_ID_EM52:
+        pMesh = getMeshPtr("RH_00a");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("RH_01a");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("LH_00a");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("LH_01a");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        break;
+    case OBJ_ID_EM56:
+    case OBJ_ID_EM7E:
+        pMesh = getMeshPtr("RH_03");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        pMesh = getMeshPtr("LH_03");
+        if (pMesh) {
+            pMesh->m_Flag |= 1;
+        }
+        break;
+    }
+    no = 1; /* FAKE: this value is never read; without it the test of the bit is made in another way */
+    if (isRightHandFree(this)) {
+        if (field_0x17c3) {
+            no = 0;
+            if (m_SeqFlag & 0x80) {
+                no = 1;
+            }
+            if (m_SeqFlag & 0x8000) {
+                no = 2;
+            }
+            if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
+                no = 3;
+            }
+        } else {
+            no = 0;
+            if (m_SeqFlag & 0x40) {
+                no = 1;
+            }
+            if (m_SeqFlag & 0x4000) {
+                no = 2;
+            }
+            if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
+                no = 3;
+            }
+        }
+        switch (no) {
+        case 0:
+        default:
+            pMesh = field_0x1774[0];
+            break;
+        case 1:
+            pMesh = field_0x1774[1];
+            break;
+        case 2:
+            pMesh = field_0x1774[2];
+            break;
+        case 3:
+            pMesh = getMeshPtr("RH_03");
+            break;
+        }
+        if (pMesh) {
+            pMesh->m_Flag &= ~1;
+        }
+        if (field_0x564 == OBJ_ID_EM52) {
+            switch (no) {
+            case 0:
+            default:
+                pMesh = getMeshPtr("RH_00a");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+                break;
+            case 1:
+                pMesh = getMeshPtr("RH_01a");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+                break;
+            case 2:
+            case 3:
+                break;
+            }
+        }
+    }
+    if (isLeftHandFree(this)) {
+        if (field_0x17c3) {
+            no = 0;
+            if (m_SeqFlag & 0x40) {
+                no = 1;
+            }
+            if (m_SeqFlag & 0x4000) {
+                no = 2;
+            }
+            if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
+                no = 3;
+            }
+        } else {
+            no = 0;
+            if (m_SeqFlag & 0x80) {
+                no = 1;
+            }
+            if (m_SeqFlag & 0x8000) {
+                no = 2;
+            }
+            if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
+                no = 3;
+            }
+        }
+        switch (no) {
+        case 0:
+        default:
+            pMesh = field_0x1780[0];
+            break;
+        case 1:
+            pMesh = field_0x1780[1];
+            break;
+        case 2:
+            pMesh = field_0x1780[2];
+            break;
+        case 3:
+            pMesh = getMeshPtr("LH_03");
+            break;
+        }
+        if (pMesh) {
+            pMesh->m_Flag &= ~1;
+        }
+        if (field_0x564 == OBJ_ID_EM52) {
+            switch (no) {
+            case 0:
+            default:
+                pMesh = getMeshPtr("LH_00a");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+                break;
+            case 1:
+                pMesh = getMeshPtr("LH_01a");
+                if (pMesh) {
+                    pMesh->m_Flag &= ~1;
+                }
+                break;
+            case 2:
+                break;
+            }
+        }
+    }
+}
 
 void cEm00::dispNose() {
     if (m_pNoseMesh) {

@@ -15,7 +15,7 @@
 - `slot_reel` is whole, `Slot1` but for `moveStart` (matches as parked with `-mvu0-use-vf0-vf15`).
 - Not touched on 31 December 2026: `offSunglass` of `cEm00`, `esp03::setup` and `esp03::Trans`, whose drafts need `cVram.h` and `EspHeap` again.
 - Measured with `-mvu0-use-vf0-vf15`, no other text: `esp03::setup` 99.02% (without its FAKE), `esp03::Trans` 94.09%, `pl00::kickBomb` 97.37%, 0x249960 94.05%: the option does not solve these four. 0x268dc8 does not compile with today's headers (`isRightHandFree`).
-- 31 December 2026, second look, all with `-mvu0-use-vf0-vf15`, texts unchanged: `func_00268DC8` compiles again, 98.55% (one `movz` missing at 0xA50, the 1 sits in `$a3`, needs `$a2`); `pl00::kickBomb` 97.37%; `clearVram` 95.31%;
+- 31 December 2026, second look, all with `-mvu0-use-vf0-vf15`, texts unchanged: `dispHands` compiles again, 98.55% (one `movz` missing at 0xA50, the 1 sits in `$a3`, needs `$a2`); `pl00::kickBomb` 97.37%; `clearVram` 95.31%;
   `loadModule` 95.49%; `InitPacket` 95.01%: the option changes none of them. `main`, `drawScaledPicture`, `Trans` and `createScroll` did not compile as variants (an `enum` of the file twice, headers missing): no number.
   Not begun: 0x30e660 (`bg_mode`), new forms for `kickBomb`, 0x268dc8, `esp03::Trans` and the four of `main`.
 - `cEm00::func_00249960` and `pl00::checkPlCamera` match with a store without effect (FAKE, `process/idioms/referent.md`).

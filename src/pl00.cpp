@@ -1800,9 +1800,7 @@ void pl00::SetCannonDamage() {
     }
 }
 
-void pl00::R0_toMove() {
-    m_Rno0 = R0_MOVE;
-}
+INCLUDE_ASM(R0_toMove__4pl00);
 
 void pl00::R1_wait() {
     u32 motion;
@@ -13959,7 +13957,38 @@ int pl00::checkKickBomb() {
     return 0;
 }
 
-INCLUDE_ASM(kickBomb__4pl00);
+/* FAKE: pBomb is set twice to the same object; set once, the compiler keeps one pointer where the game has two */
+void pl00::kickBomb() {
+    cVec pos;
+    cVec speed;
+    cObjBase **pEnd = objbaseArray.end();
+    for (cObjBase **p = objbaseArray.begin(); p != pEnd;) {
+        cObjBase **pNow = p++;
+        cObj *pObj = (cObj *)*pNow;
+        if (pObj->m_ModelFlag & MODEL_SUSPEND) continue;
+        if (pObj->m_ModelFlag & MODEL_RELEASED) continue;
+        if (!isIdInRange(pObj->m_Id, OBJ_ID_OM, OBJ_ID_EF)) continue;
+        if (!pObj->isId(OBJ_ID_OM64)) continue;
+        cOm60 *pBomb = (cOm60 *)pObj;
+        if (pBomb->ckParent()) continue;
+        cMatrix inv;
+        MtxInverse(inv, m_Mtx);
+        pos = inv * *pBomb->m_pPos;
+        if (pos.x < -0.8f) continue;
+        if (pos.x > 0.8f) continue;
+        if (pos.z < -0.8f) continue;
+        if (pos.z > 2.5f) continue;
+        if (pos.y < -0.7f) continue;
+        if (pos.y > 2.0f) continue;
+        speed.x = 0.0f;
+        speed.y = 0.3f;
+        speed.z = 0.3f;
+        capVu0ApplyMatrixXYZ(speed, m_Mtx, speed);
+        pBomb = (cOm60 *)pObj;
+        pBomb->setThrow(speed, 0.0f);
+        Snd.SeCall(SE_BLK_0, 0x119, *this, 0, 0, 0, 0);
+    }
+}
 
 void pl00::checkClearFire() {
     if (m_pThrowObj) {

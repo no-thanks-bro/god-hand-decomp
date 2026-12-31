@@ -764,3 +764,8 @@ address, size in bytes, what is visible
 - Open in `cEm00` now: `setup`, `ckDamage`, 0x252070, 0x268dc8, `offSunglass`.
 - What decided the large ones (27 December 2026): `Move` a constant condition around ChkHit and all behind it; 0x214de0 `flag |= 0x40;` as a statement; 0x21fd50 the default body first and `case OBJ_ID_OM68:` with the same body again; `ckHitWall` (0x271eb0)
   the full `setRno(this, 1, 3, 2, 1)` in the `if` in place of `m_Rno2 = 2` alone; `createBomb` a test that takes the hand by reference.
+- 31 December 2026: `dispHands` (0x268dc8) matches with a first value `no = 1;` in front of `if (isRightHandFree(this))` that nobody reads.
+  `cEma6::dispHands` has a FAKE at the same kind of place (a local 1): try the same there, one cause for both would be better.
+- **`cEm00.cpp`: every function is written; what is left is its data (31 December 2026).** `func_00208260` (8 bytes) stays an `INCLUDE_ASM` only so that the file is not taken as whole yet. `deadstrip.py OBJ --unit cEm00 -v -o OUT` on the
+  object without it: `.rodata` has the right size now (the name `UP_AFRO` behind a `break` of the setup, `canAttackAtLevel` as a `static inline` function, because a method writes its `switch` table out);
+  next: `.data of the file has 0xB0 bytes, 0x7B8 in the game`: the tables that are still `extern`, then `process/parked/cEm00/static_init.cpp`.

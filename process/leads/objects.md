@@ -89,7 +89,7 @@
   a matrix written column by column with the shared products in locals first; `Cockpit->` in place of `getCockpit()->` when the pointer is loaded behind the call for the argument.
 - `cEma6` (a figure that looks like an enemy and plays one motion) and `cOm51` (a sign that falls down and can be read) are complete. `cEma6` came from `cEm00` and its parked files by a script, 15 of 19 functions at once. What decided:
   a `switch` that is a table in the game and comparisons here lacks empty cases: count them until range <= 10 * number (the last entry of the table is the highest one);
-  `li 1; movz` where the flag forms (`if`, `?:`, inline functions) give `sltu`: the 1 is a local variable in the block (`dispHands`, marked FAKE); in the sister `func_00268DC8` of `cEm00` the same does not help (98.55%);
+  `li 1; movz` where the flag forms (`if`, `?:`, inline functions) give `sltu`: the 1 is a local variable in the block (`dispHands`, marked FAKE); in the sister `dispHands` of `cEm00` the same does not help (98.55%);
   a comparison of a member that is returned by value: `m_Piece.getPos().y <= getPos()->y` written directly, no inline function around it. `cScrPiece::setPosRot` (new) lays a piece down.
 - `cOm5c` (a machine with two arms `cOm59`), `cOm53` (a lift), `cOm52` (a band between two posts), `cOm5e` (a statue that slides) are complete. What decided:
   an angle without its sign as `mov.s; neg.s` with two registers: the number is one variable of the whole function, set again in several places (`ang`, `len`, `rightWidth`), not a local of the block;

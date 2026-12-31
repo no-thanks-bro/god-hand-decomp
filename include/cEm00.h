@@ -131,40 +131,6 @@ public:
     void offSunglass(bool a);
     void setEm65Separate();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
-    /* GUESS: the name; the game only shows its code. The higher the level, the larger field_0x16d8 may be */
-    int canAttackAtLevel() {
-        int ret = 1;
-
-        switch (CoreSave.getGameLevel()) {
-        case 1:
-        default:
-            if (field_0x16d8 >= 1) {
-                ret = 0;
-            }
-            break;
-        case 2:
-            if (field_0x16d8 >= 2) {
-                ret = 0;
-            }
-            break;
-        case 3:
-            if (field_0x16d8 >= 3) {
-                ret = 0;
-            }
-            break;
-        case 4:
-            if (field_0x16d8 >= 3) {
-                ret = 0;
-            }
-            break;
-        case 5:
-            if (field_0x16d8 >= 100) {
-                ret = 0;
-            }
-            break;
-        }
-        return ret;
-    }
     int isKind(eObjId id) { return field_0x564 == id; } /* GUESS: the name */
     int ckGoto();
     bool CkActive();
@@ -453,7 +419,7 @@ public:
     void moveDarkEffect(); /* it glows in the dark world */
     void setAngerColor(MESH *pMesh);
     void moveAngerEffect();
-    void func_00268DC8();
+    void dispHands();
     void dispNose();
     void moveNeck();
     void moveEm64Look();

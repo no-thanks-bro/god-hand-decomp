@@ -62,7 +62,7 @@
 - `cVec pos; pos.x = ; pos.y = ; pos.z = ;` one by one, not `set()`. `*m_pPos = mtx * ofs + pos;` has two places of 16 bytes more than `ofs *= mtx; *m_pPos = pos + ofs;`.
 - `if (m_pThrowObj) { ... m_Rno3 = 3; }`: `motion` and `seq` first, then `m_Rno3`.
 - The small functions behind `checkCommand` (weapons, bombs, throwing, damage, vibration, the other figure) are written. `setSkill` is done. Left: 0x125F38 (called by `cEmManage::Main`);
-  parked with a cause: `kickBomb` (97%), `checkClearFire` (78%), `checkPlCamera`.
+  parked with a cause: `checkClearFire` (78%), `checkPlCamera`.
 - `isComboEnd(no)`, `checkSceAt13` and the `SetAction...()` of `setScrollFlagScrollLayer.h` are what `checkCommand` asks. `diff = absF(diff)` with the same variable; a flag of `Sys` by its number: `bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_VIB)`;
   vectors by single members, not `set()`; the place of an enemy: `const cVec *lock = m_pTarget->getLockOnPos(); to.x = lock->x; ...`.
 - `checkCommand` and `searchTarget` (0x124540, by a type 0 to 5) are done. Forms that held there: `m_MutekiTime` and `field_0x1603` in front of `setRno`; angles as `70.0f * (PI / 180.0f)`;
@@ -75,3 +75,6 @@
   the kinds 0x260, 0x264, 0x265, 144 for 0x26A); a second one, 31 cases, sets the state `m_Rno1`, `m_Rno3` for number 18 to 22, the distance `ofs.z` and `turn`; most stop `m_AttackSe`. Then `m_StateTimer`, both turn
   to each other, and he is put at `ofs` from the enemy.
 - The end of `src/pl00.cpp`: the linker has left the ends of three inline functions of the class there: `m_PlFlag &= ~x` (ac8215f4), `return m_PlFlag & x` (00451024) and one with a frame of 0x70, in this order.
+- **`pl00.cpp`: every function is written; what is left is its data (31 December 2026).** `R0_toMove` (8 bytes) stays an `INCLUDE_ASM` only so that the file is not taken as whole yet. Without it `.rodata` has 0x1A60 bytes, 0x1AE0 in the game:
+  at 0x41cd90 the texts of a removed function are missing, between those of `endGodHandEffect` and `setCatched`: `%s`, `>`, `%d:%s`, `Small`, `Middle`, `Big`, `Under Small`, `Under Middle`, `Under Big`, `Change <-L1 - R1->` (and 8 bytes, a text without letters or the gap
+  in front of the table of `setCatched`): a menu to choose a size. All other words are equal. Its `.data` was not compared yet.

@@ -171,3 +171,5 @@ So ask for each wrong register: does the value live in one block or in the whole
   Ask through an inline function around `bitCk`: `isFlag58c(59)`, `isFlag5e4(62)` of `Sys.h`; the path of `cse` ends there. `cGame::roomInit` 99.2% and `waitPad` 91% -> match.
 - `lui %hi(Sys+0x5E0)` for a plain store, ours takes the pointer of `Sys` that is there -> the store goes through an inline function with a reference: `setFlag(Sys.m_StopFlag2, stop)` (`waitPad` 70% -> 91%).
 - **`li 1` for a `bool` store gets the next register of the round, the game takes `$v0`:** the constant was joined with the 1 of an `int` in the same loop (`loops.py`: `savings ?`). A variable set in two places of the loop stays apart: `m_IsHit = isHit = true` (FAKE; `checkLineSolid`).
+- **One object in two saved registers (`daddu s0,s1` behind a test, both used later), ours keeps one** -> the pointer variable is set a second time further down to the same object (`pBomb = (cOm60 *)pObj;` again in front of its last use):
+  `gcse` no longer puts one name in place of the other (`pl00::kickBomb`, 62% -> matches).
