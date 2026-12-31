@@ -1701,6 +1701,8 @@ main,0x3244c8,ADXF_GetStat,library
 main,0x324500,adxf_GetStat,ours
 main,0x324530,adxf_ChkPrmGfr,library
 main,0x324858,ADXF_CALC_BYTE2SCT,library
+main,0x324950,ADXT_Init,ours
+main,0x324ac8,ADXT_Finish,ours
 main,0x324c90,adxm_lock,library
 main,0x324d18,adxm_unlock,library
 main,0x324d88,adxm_goto_svr_border,library
@@ -2087,16 +2089,20 @@ main,0x343bd0,MWSFCRE_DestroySfd,library
 main,0x343e28,mwPlyCreateSofdec,ours
 main,0x3443c8,mwPlyDestroy,ours
 main,0x344520,mwPlySetMallocFn,library
+main,0x3447a8,mwPlyGetFrm,ours
 main,0x344bf0,mwl_convBufFmtFromSFD,library
 main,0x344c30,mwl_convPtypeFromSFD,library
 main,0x344e18,mwPlyCalcYccPlane,library
 main,0x344e58,mwl_convYccPlaneFromSFD,library
+main,0x344e88,mwPlyRelFrm,ours
 main,0x3452d8,mwPlyInitSfdFx,library
 main,0x345598,MWSFD_GetUsePicUsr,library
 main,0x3455b8,MWSFD_GetPauseBdr,library
+main,0x345610,mwPlyFinishSfdFx,ours
 main,0x345750,MWSFLIB_SetErrCode,library
 main,0x345ec8,mwPlyStop,ours
 main,0x345f48,mwPlyPause,ours
+main,0x346078,mwPlyStartAfs,ours
 main,0x3462d8,MWRSC_SaveRsc,library
 main,0x346368,MWRSC_RestoreRsc,library
 main,0x346410,MWSFD_ExecSetSprCbFn,library
@@ -2109,6 +2115,7 @@ main,0x3472e8,MWSFTAG_IsUseAinfSj,library
 main,0x347700,mwPlyFxSetLumiPrm,library
 main,0x3477a8,mwPlyEntryFname,library
 main,0x347af8,mwPlyEntryAfs,library
+main,0x347bc0,mwPlyStartAfsLp,ours
 main,0x347c80,mwPlyEntryFnameRange,library
 main,0x347df8,MWSFLSC_IsFsStatErr,library
 main,0x3489b0,MWSFSVM_Init,library
@@ -2398,6 +2405,7 @@ main,0x39eb90,_sceMpegPeepBit,library
 main,0x39ec20,_sceMpegFlushBuf,library
 main,0x39fe78,_sceMpegSliceA0,library
 main,0x3a0e28,_sceMpegNextHeader,library
+main,0x3a11f8,sceSdRemoteInit,ours
 main,0x3a12b8,sceSdRemote,ours
 main,0x3a1ae8,tanf,library
 main,0x3a1b78,asinf,ours

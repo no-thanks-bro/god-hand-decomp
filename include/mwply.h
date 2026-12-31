@@ -70,10 +70,10 @@ int mwPlyGetStat(MWPLY ply);
 void mwPlySetOutVol(MWPLY ply, int vol);
 void mwPlyFxSetLumiPrm(MWPLY ply, int a, int b, int sw);
 int func_00345B88(MWPLY ply); /* it stands still */
-void func_00346078(MWPLY ply, int no, int file); /* plays a file of the archive */
-void func_00347BC0(MWPLY ply, int no, int file); /* the same with FLAG_LOOP */
-int func_003447A8(MWPLY ply, int *no, MWPLY_FRAME *frame); /* the picture of now; 1: there is one */
-void func_00344E88(MWPLY ply, int no); /* gives a picture back */
+void mwPlyStartAfs(MWPLY ply, int no, int file); /* plays a file of the archive */
+void mwPlyStartAfsLp(MWPLY ply, int no, int file); /* the same with FLAG_LOOP */
+int mwPlyGetFrm(MWPLY ply, int *no, MWPLY_FRAME *frame); /* the picture of now; 1: there is one */
+void mwPlyRelFrm(MWPLY ply, int no); /* gives a picture back */
 void func_003471F0(MWPLY ply, int pitch, int height); /* the size of the place that a picture is converted to */
 void func_003498E8(MWPLY ply, MWPLY_FRAME *frame, void *dst); /* converts a picture */
 void func_00349960(MWPLY ply, MWPLY_FRAME *frame, void *dst);
@@ -82,7 +82,7 @@ void func_00342870(MWPLY ply, void *work, unsigned int size);
 void func_00342888(MWPLY ply);
 void func_003261F0(); /* before the piece of memory of FLAG_WORK */
 void func_00326208(); /* after it */
-void func_00345610(); /* the counterpart of mwPlyInitSfdFx */
+void mwPlyFinishSfdFx(); /* the counterpart of mwPlyInitSfdFx */
 void func_003466A8(); /* the work that the main program does for the library in each frame */
 }
 

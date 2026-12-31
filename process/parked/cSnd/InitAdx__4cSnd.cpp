@@ -35,7 +35,7 @@ void cSnd::InitAdx() {
     thrd.m_Prio[5] = 0x60;
     ADXM_SetupThrd(&thrd);
     func_00326148(10, 0);
-    func_00324950();
+    ADXT_Init();
     func_0032D1A0();
     func_00329260(1);
     func_0032BAF0("karaage");

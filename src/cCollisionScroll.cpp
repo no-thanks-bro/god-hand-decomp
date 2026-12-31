@@ -6,8 +6,8 @@
 #include "cSubScr.h"
 #include "fpu.h"
 #include "gp.h"
-#include "include_asm.h"
 #include "libvu0.h"
+#include "moji.h"
 #include "mtx.h"
 #include "obb.h"
 #include "stageData.h"
@@ -30,6 +30,14 @@ static cVec s_BoxCorner[cCollisionScrollBox::CORNER_NUM] = {
 static const int s_BoardFace[cCollisionScrollBoard::CORNER_NUM] = { 0, 3, 2, 1 };
 static const int s_BoxFace[cCollisionScrollBox::FACE_NUM][4] = {
     { 0, 3, 2, 1 }, { 4, 7, 6, 5 }, { 3, 7, 6, 2 }, { 2, 6, 5, 1 }, { 1, 5, 4, 0 }, { 0, 4, 7, 3 }
+};
+/* the same faces as triangles, and as squares with the corners in the order of drawFace() */
+static const int s_BoxTriangle[cCollisionScrollBox::FACE_NUM * 2][3] = {
+    { 0, 3, 1 }, { 1, 3, 2 }, { 7, 4, 6 }, { 6, 4, 5 }, { 3, 7, 2 }, { 2, 7, 6 },
+    { 2, 6, 1 }, { 1, 6, 5 }, { 1, 5, 0 }, { 0, 5, 4 }, { 0, 4, 3 }, { 3, 4, 7 }
+};
+static const int s_BoxSquare[cCollisionScrollBox::FACE_NUM][4] = {
+    { 0, 3, 2, 1 }, { 4, 5, 6, 7 }, { 3, 7, 6, 2 }, { 2, 6, 5, 1 }, { 1, 5, 4, 0 }, { 0, 4, 7, 3 }
 };
 
 inline f32 getAbs(f32 x) {
@@ -593,6 +601,18 @@ void cCollisionScroll::move() {
         for (cCollisionScrollSolid *p = m_pSolid; p; p = p->m_pNext) {
             p->draw(cCollisionScrollSolid::DRAW_KIND, cCollisionScrollSolid::DRAW_LINE);
         }
+    }
+}
+
+/* Shows the number and the material of a face on the screen. GUESS: the game removed this function; known are only its texts */
+void printMaterial(int x, int y, int no, const AK_HIT_INFO &info) {
+    printf(x, y, 0, 4, "%d", no);
+    static const char *const names[] = {
+        "NONE", "SAND", "WOOD", "IRON", "STONE_TILE", "ROCK", "CARPET", "WATER", "PLANT", "DESERT", "10",
+        "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"
+    };
+    if (info.m_Material < sizeof(names) / sizeof(names[0])) {
+        printf(x, y + 16, 0, 4, "%s:%d", names[info.m_Material], info.m_Material);
     }
 }
 
@@ -1557,6 +1577,29 @@ AKG_HIDE_MODEL *cCollisionScroll::getHideModel(u16 no) {
     return &m_pHideModel[no];
 }
 
+/* Draws a box from its corners, as squares. GUESS: the game removed this function; known is only its table */
+void drawBoxSquare(const cVec *pCorner, u32 color) {
+    cVec pos[4];
+    for (int i = 0; i < cCollisionScrollBox::FACE_NUM; i++) {
+        for (int j = 0; j < 4; j++) {
+            pos[j] = pCorner[s_BoxSquare[i][j]];
+        }
+        drawFace(pos, 1, color);
+    }
+}
+
+/* The same as triangles. GUESS: the game removed this function; known is only its table */
+void drawBoxTriangle(const cVec *pCorner, u32 color) {
+    cVec pos[3];
+    for (int i = 0; i < cCollisionScrollBox::FACE_NUM * 2; i++) {
+        const int *pNo = s_BoxTriangle[i];
+        for (int j = 0; j < 3; j++) {
+            pos[j] = pCorner[pNo[j]];
+        }
+        drawFace(pos, 0, color);
+    }
+}
+
 int cCollisionScroll::isOverlap(const cVec &minA, const cVec &maxA, const cVec &minB, const cVec &maxB) {
     if (maxA.x < minB.x || minA.x > maxB.x) {
         return 0;
@@ -1616,5 +1659,3 @@ inline void cCollisionScroll::sortMinMax(cVec &min, cVec &max) {
         :
         : "r"(&min), "r"(&max));
 }
-
-INCLUDE_DATA

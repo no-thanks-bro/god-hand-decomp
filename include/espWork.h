@@ -377,12 +377,10 @@ public:
     /* GUESS: the names of both */
     bool isControlled() {
         if (m_pControl) {
-            if (!(m_pControl->m_pObj->m_ModelFlag & 0x80000000)) {
-                if (m_pControl->isValid() == 1) {
-                    return true;
-                }
-            } else {
+            if (m_pControl->m_pObj->m_ModelFlag & 0x80000000) {
                 m_pControl = 0;
+            } else if (m_pControl->isValid() == 1) {
+                return true;
             }
         }
         return false;
@@ -540,7 +538,7 @@ public:
         }
     }
     bool isFlag(int no) { return bitTest(m_Flag, no); } /* GUESS: the name */
-    int checkFlag(int flag) { return m_Flag & flag; } /* flag: a value of eFlag. GUESS: the name */
+    bool checkFlag(int flag) { return (m_Flag & flag) != 0; } /* flag: a value of eFlag. GUESS: the name */
     /* a speed in the units of the usual speed -> the one of this frame. GUESS: the name */
     void scaleSpeed(cVec &speed) {
         if (ESP_IS_SCALED) {

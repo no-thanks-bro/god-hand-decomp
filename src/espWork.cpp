@@ -36,7 +36,6 @@
 #include "esp38.h"
 #include "fpu.h"
 #include "gp.h"
-#include "include_asm.h"
 #include "mtx.h"
 #include "texture.h"
 
@@ -54,6 +53,9 @@ extern ESP_BUF g_EspBuf[ESP_NUM];
 extern u32 g_EspUsed[ESP_NUM / 32];
 extern u32 g_EspKill[ESP_NUM / 32];
 extern u32 g_EspKillOld[ESP_NUM / 32];
+
+int g_iObjCnt = 0;
+int g_EspMaxZ = 1000000;
 
 inline int getBit(int flag, int no) { return (flag >> no) & 1; }
 
@@ -1629,5 +1631,3 @@ void espBase::addOt(int z, void *pPacket, int unknown, int copy, int unknown2) {
         addScreenCopy((eOtType)type, z, 0x3C00);
     }
 }
-
-INCLUDE_DATA

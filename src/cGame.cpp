@@ -1,5 +1,4 @@
 #include "cGame.h"
-#include "include_asm.h"
 #include "bg_mode.h"
 #include "cActionButton.h"
 #include "CasinoWork.h"
@@ -55,6 +54,7 @@
 #include "main.h"
 #include "memory.h"
 #include "mesh.h"
+#include "moji.h"
 #include "pl00.h"
 #include "scroll_set.h"
 #include "stageData.h"
@@ -75,9 +75,22 @@ struct ROOM_HEAP_TBL {
 
 void searchEnvData();
 
+cCamera *pCamWork;
 int D_005CAFF4; /* set to 0 before each Trans, never read */
 cGame Game;
 cCollisionScroll g_CollScr;
+
+/* Shows a number and a letter behind it, a star for a space. GUESS: the game removed this function; known are only its texts */
+void printNoLetter(int x, int y, int no, char letter) {
+    printf(x, y, 0, 4, "%d", no);
+    if (letter == ' ') {
+        printf(x + 32, y, 0, 4, "*");
+    } else if (letter != 0) {
+        printf(x + 32, y, 0, 4, "%c", letter);
+    } else {
+        printf(x + 32, y, 0, 4, "");
+    }
+}
 
 void gameTask() {
     bitOn(&Sys.m_Flag584, 31);
@@ -540,8 +553,11 @@ void cGame::checkPath() {
     }
 }
 
+/* GUESS: the game removed this function; known is only its text */
+void printPathCheck() {
+    printf(100, 100, 0, 4, "PATHCHECK");
+}
+
 void searchEnvData() {
     Sys.m_pEnv = SearchData(Sys.m_pRoomData, "ENV", 0);
 }
-
-INCLUDE_DATA

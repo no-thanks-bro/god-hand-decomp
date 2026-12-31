@@ -60,10 +60,10 @@ static cSe SndSe[cSnd::SE_MAX];
 static cBgm SndBgm[cSnd::BGM_MAX];
 
 extern "C" {
-int func_003A11F8();
+int sceSdRemoteInit();
 void func_00325DD8();
 void func_0032D250();
-void func_00324AC8();
+void ADXT_Finish();
 void ADXM_ShutdownThrd();
 void func_002CB200(cSnd *pSnd);
 void func_00325DC0(int a);
@@ -135,7 +135,7 @@ void ADXPS2_SetupDvdFs(ADX_DVD_PRM *pPrm);
 void ADXPS2_LoadFcacheDvd(ADX_FCACHE_PRM *pPrm);
 void ADXM_SetupThrd(ADX_THRD_PRM *pPrm);
 void func_00326148(int a, int b);
-void func_00324950();
+void ADXT_Init();
 void func_0032D1A0();
 void func_00329260(int a);
 void func_0032BAF0(const char *key);
@@ -162,7 +162,7 @@ void cSnd::LoadModule() {
     while (g_ps2.loadModule("cdrom0:\\MODULES\\SNDDRV.IRX;1", 7, "dmach=0") < 0) {
     }
     SdeSystemInit();
-    func_003A11F8();
+    sceSdRemoteInit();
     while (g_ps2.loadModule("cdrom0:\\MODULES\\CRI_ADXI.IRX;1", 0x13, "sdinit=0\0spucore=1") < 0) {
     }
 }
@@ -240,7 +240,7 @@ void cSnd::End() {
     SpuHeapHigh.Release();
     SpuHeap.Release();
     func_0032D250();
-    func_00324AC8();
+    ADXT_Finish();
     ADXM_ShutdownThrd();
 }
 

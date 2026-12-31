@@ -13,7 +13,6 @@
 #include "string.h"
 #include "Sys.h"
 
-extern "C" void func_002C7850(cScrSpriteDraw *, int, int); /* the whole screen in one colour */
 
 extern "C" void func_001415E0(cCockpit *);
 
@@ -105,7 +104,7 @@ void cCockpit::move() {
         m_Scroll.setFlag2();
     }
     if (bitCk(&Sys.m_Flag584, 17)) {
-        func_002C7850(ScrDraw, 6, 5);
+        ScrDraw->clearZ((eOtType)6, 5);
     }
 }
 

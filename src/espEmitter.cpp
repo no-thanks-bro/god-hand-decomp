@@ -201,9 +201,10 @@ void KillEmitter(eEffDataType type, eEffId id) {
 
 /* Does the object have the part that an emitter is to follow? GUESS: the game removed this function; known is only its text */
 bool checkPartsNo(const cObj *pObj, int partsNo) {
-    bool isOk = partsNo < pObj->getPartsNum();
-    if (!isOk) {
+    bool isOk = true;
+    if (partsNo >= pObj->getPartsNum()) {
         printf(100, 100, 0, 4, "PartsNo is too Large");
+        isOk = false;
     }
     return isOk;
 }

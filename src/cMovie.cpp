@@ -64,7 +64,7 @@ void cMovie::Init() {
 }
 
 void cMovie::Finish() {
-    func_00345610();
+    mwPlyFinishSfdFx();
 }
 
 void cMovie::Move() {

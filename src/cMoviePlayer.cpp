@@ -139,9 +139,9 @@ int cMoviePlayer::Start(const MOVIE_SET *set) {
     }
     int file = Dir.getFileNo(m_Path, 0, 0);
     if (m_Flag & MOVIE_SET::FLAG_LOOP) {
-        func_00347BC0(m_Ply, 0, file);
+        mwPlyStartAfsLp(m_Ply, 0, file);
     } else {
-        func_00346078(m_Ply, 0, file);
+        mwPlyStartAfs(m_Ply, 0, file);
     }
     return 1;
 }
@@ -311,10 +311,10 @@ int cMoviePlayer::GetStat() {
 }
 
 int cMoviePlayer::GetFrame() {
-    if (func_003447A8(m_Ply, &m_FrameNo, m_pFrame) == 1) {
+    if (mwPlyGetFrm(m_Ply, &m_FrameNo, m_pFrame) == 1) {
         if (m_FrameNo != m_LastFrameNo) {
             if (m_LastFrameNo >= 0) {
-                func_00344E88(m_Ply, m_LastFrameNo);
+                mwPlyRelFrm(m_Ply, m_LastFrameNo);
             }
             m_LastFrameNo = m_FrameNo;
         }

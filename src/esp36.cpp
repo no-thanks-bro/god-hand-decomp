@@ -61,7 +61,7 @@ int esp36::setup(tagEFF_PARAM *pParam) {
         m_pColorPacket[1]->regs.rgbaq.data = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE);
         m_pColorPacket[1]->regs.rgbaq.addr = SCE_GS_RGBAQ;
         f32 s = 1.0f;
-        if (checkFlag(FLAG_FLIP_S)) {
+        if (checkFlag(FLAG_FLIP_S) == true) {
             s = -1.0f;
         }
         f32 t = 1.0f;

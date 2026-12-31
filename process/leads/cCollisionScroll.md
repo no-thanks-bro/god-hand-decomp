@@ -1,8 +1,7 @@
-# `cCollisionScroll` (0x12cf70): all functions are in the build; `INCLUDE_DATA` is left for `.rodata` (next point but one)
+# `cCollisionScroll` (0x12cf70): complete with its data
 
 - The open functions stand in `process/parked/cCollisionScroll/`, each with its score and the next idea.
 - 0x133948 `sortMinMax(cVec &, cVec &)` (`lqc2; lqc2; vmini.xyzw; vmax.xyzw; sqc2; sqc2`, `asm_minmax.md`) is an inline member that the compiler wrote out: since 31 December 2026 it stands in the source as one block, counted apart (as a whole assembly).
-- Then missing for `.rodata`: a removed function behind `setData` with "%d", the names of the materials (`AK_HIT_INFO::eMaterial`), "%s:%d" and two tables of the corners behind `s_BoxFace` (12 triangles; 6 squares {0,3,2,1}, {4,5,6,7}, ...).
 - `AK_HIT_INFO` is the kind of one face, in the file of the room and in a shape. Flag words of a face are cleared with `~(u32)FLAG`: `lui; ori` for the mask.
 - What brought the last seven: separate bodies for equal cases of a `switch` (the drawing of the shapes), `from = to = x` as one statement, `getName` with an index, the distance as the second statement of `checkLine`. Try these in the open ones too.
 - Written: `checkLineFace` (`getDistSq` takes plain `const f32 *`: the address then stays in a register), `checkSphereFace` (differences of vectors are arguments of `sceVu0OuterProduct`, `push` is a plain `f32[4]`, a pointer
