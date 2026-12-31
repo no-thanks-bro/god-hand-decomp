@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Why two values that are kept over a loop lie on each other's place on the stack (-O2 only).
 
-  gcse.py SRC FUNC [--variants FILE] [--flags "-O2 -mvu0-use-vf0-vf15"]
+  gcse.py SRC FUNC [--variants FILE] [--sizes] [--flags "-O2 -mvu0-use-vf0-vf15"]
 
 The pass "gcse" gives each expression it keeps (an address, x + 1, a + b) a register, in the order of its hash table;
 those that find no register get their place on the stack in that order. Prints for the function (or for each version of
@@ -9,7 +9,10 @@ it, the format of try.py --variants): instructions in front of the pass, size of
 
   size of the table = (instructions + 2) / 2, made odd (a little more when labels are counted)
   place of `register r + number c`:  (13258 + r + c) mod size      frame address: r = 1; the first parameter: r = 116
+  address of a name: (7933 + hash of the name) mod size, name + number c: (14337 + hash + c) mod size; a string is `*$LC` + its number in the file,
+                     and only strings, constant tables and f32 numbers from 1e38 on (FLT_MAX) or -0.0f have such a number
   place of `float register a + b`:   (13906 + a + b) mod size
+With --sizes: the order of the addresses for other sizes of the table; two addresses in exchanged saved registers ask for one of these.
 So the order changes with the number of instructions and with the numbers of the registers, that is with the variables
 declared in front: also with those that are declared at the top of the function instead of in their block.
 """
@@ -34,7 +37,28 @@ def section(text, name):
     sys.exit('gcse.py: no function "%s"' % name)
 
 
-def report(source, name, flags):
+def name_hash(name):
+    h = 0
+    for c in name.encode():
+        h = (h * 129 + c) & 0xffffffff
+    return h
+
+
+def sizes(size, exprs):
+    """Lines with the order of the addresses in exprs [(place, text)] in tables of other sizes."""
+    raw, out = [], []
+    for place, text in exprs:
+        m = re.search(r'\(symbol_ref:SI \("([^"]+)"\)\)(?: (-?\d+))?', text)
+        if m:
+            value = (14337 + int(m[2]) if m[2] else 7933) + name_hash(m[1]) & 0xffffffff
+            if value % size == place:
+                raw.append((value, m[1] + ('+' + m[2] if m[2] else '')))
+    for n in range(max(size - 14, 11), size + 15, 2):
+        out.append('  table of %3d (%d to %d instructions): %s' % (n, 2 * n - 4, 2 * n - 1, ' '.join(x for _, x in sorted((v % n, x) for v, x in raw))))
+    return out
+
+
+def report(source, name, flags, others=False):
     with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'build')) as d:
         with open(os.path.join(d, 'x.cpp'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(source)
@@ -61,6 +85,8 @@ def report(source, name, flags):
         if e not in seen:
             seen.append(e)
     lines = ['%s instructions, table of %s' % (count, m[1])]
+    if others:
+        return '\n'.join(lines + sizes(int(m[1]), [(int(exprs[e][0]), exprs[e][1]) for e in seen]))
     for e in seen:
         h, t = exprs[e]
         t = re.sub(r'\(reg[^ ]* (\d+)(?: \w+)?\)', r'r\1', t)
@@ -73,13 +99,14 @@ def main():
     p.add_argument('src')
     p.add_argument('func', help='mangled name')
     p.add_argument('--variants')
+    p.add_argument('--sizes', action='store_true')
     p.add_argument('--flags', default='-O2 -mvu0-use-vf0-vf15')
     a = p.parse_args()
     with open(a.src, encoding='utf-8') as f:
         source = f.read()
     name = a.func.split('__')[0]
     if not a.variants:
-        print(report(source, name, a.flags))
+        print(report(source, name, a.flags, a.sizes))
         return
     with open(a.variants, encoding='utf-8') as f:
         parts = re.split(r'^//== (\S+)\n', f.read(), flags=re.M)

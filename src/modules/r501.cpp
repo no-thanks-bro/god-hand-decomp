@@ -755,6 +755,7 @@ public:
     static int NumberNpc(); /* the others that live */
     static void VillagerTask(cR501 *room);
     void MoveScroll();
+    static bool isEventRunning() { return Event.isPlaying(); } /* GUESS: the name */
     /* the scenery follows the ship of the scene. GUESS: the name */
     void moveScrollEvent() {
         cObjBase *ship = Event.getObjPtr(OBJ_ID_EM17, 1);
@@ -1551,7 +1552,7 @@ void cR501::EventTask(cR501 *room) {
         bitOff(Sys.m_Flag5ec, 30);
         Event.playStart(90);
         while (Event.isPlay()) {
-            if (Event.isPlaying()) {
+            if (isEventRunning()) {
                 room->moveScrollEvent();
             }
             Sce()->sleep(1);
@@ -1721,7 +1722,33 @@ void cR501::EmControlTask(cR501 *room) {
     Sce()->exit();
 }
 
-INCLUDE_ASM(BossControlTask__5cR501);
+void cR501::BossControlTask() {
+    cR501 *room = pRoom;
+    displayScrollLayer(20, true);
+    g_CollScr.SetCollEnable("High_WAL", true);
+    Snd.SetBgmState(BGM_STATE_1);
+    int num;
+    while ((num = NumberEm()) > 0) {
+        Sce()->debugPrint("EmCtrl:wait em(%d)", num);
+        Sce()->sleep(1);
+    }
+    Sce()->sleep(45);
+    Sce()->startSoftEvent(SOFT_EVENT_PLAY);
+    Event.playStart(91);
+    bitOff(Sys.m_Flag5ec, 31);
+    bitOff(Sys.m_Flag5ec, 30);
+    displayScrollLayer(20, false);
+    g_CollScr.SetCollEnable("High_WAL", false);
+    while (Event.isPlay()) {
+        if (isEventRunning()) {
+            room->moveScrollEvent();
+        }
+        Sce()->sleep(1);
+    }
+    Sce()->endSoftEvent();
+    Sce()->beginRoomJump(0x503, cVec(-20.34f, 1.37f, -85.45f), -0.99483764f, 0, 0, 0);
+    Sce()->exit();
+}
 
 inline bool isDevil(int id) {
     bool isOver = id >= OBJ_ID_DEVIL;

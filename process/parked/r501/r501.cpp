@@ -1,10 +1,7 @@
 /* The whole room as a draft. Compile it with `tools/try.py process/parked/r501/r501.cpp --all --image r501`.
-   Everything that is whole is in src/modules/r501.cpp. Left here: game, BossControlTask, Move, MoveScroll.
+   Everything that is whole is in src/modules/r501.cpp. Left here: game, Move, MoveScroll.
    CannonGame::game: MATCHES as soon as `cVec::operator+=` holds its four instructions itself (process/leads/cVec_add.md, the patch beside it has everything, checked with a whole build); without that 99.92%, one `sw` four places too early.
      In the text: the test in getHitPos uses fpuAbs(), not fabsf(): the compiler does not look past it for the same load in front, so the load stands behind both exits, as in the game.
-   BossControlTask (97.40%, 4 places): only the registers $s5 and $s6 of the addresses of g_CollScr and "High_WAL" are exchanged. The compiler sorts them by the number of the string. Tried with 0 to 149 more literals in front:
-     19, 20, 63, 64 and 121 match. game() does not change it: all literals that the game keeps are there. So 19 or 20 literals stood in inline functions that nobody calls (these get a number and leave nothing in the file).
-     Their text is not on the disc. One guess: the names of the 20 steps of result(), a getter with a `switch`, like the names of the states in EnemyShip::move (a table there counts as one more).
    Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed. With the helpers that there are it cannot work: the game has the difference in $f0 (`sub.s $f0, $f1, $f0`), fpuFraction uses $f0 up,
      so the compiler never puts its result there; ftoi() and itof() go through a general register. Only another form of a helper could give it, all of them were tried (process/leads/asm_conv_review.md).
    The FAKE in EnemyShip::leave: the end of a loop must stand between setStartPos() and goToPlayer(), only in leave(), not in arrive(). At 12 other places 74.8 to 98.6% (an odd `nop` in front of the second copy). Without it the 1 of m_IsLeaving
@@ -781,6 +778,7 @@ public:
     static int NumberNpc(); /* the others that live */
     static void VillagerTask(cR501 *room);
     void MoveScroll();
+    static bool isEventRunning() { return Event.isPlaying(); } /* GUESS: the name */
     /* the scenery follows the ship of the scene. GUESS: the name */
     void moveScrollEvent() {
         cObjBase *ship = Event.getObjPtr(OBJ_ID_EM17, 1);
@@ -1601,7 +1599,7 @@ void cR501::EventTask(cR501 *room) {
         bitOff(Sys.m_Flag5ec, 30);
         Event.playStart(90);
         while (Event.isPlay()) {
-            if (Event.isPlaying()) {
+            if (isEventRunning()) {
                 room->moveScrollEvent();
             }
             Sce()->sleep(1);
@@ -1789,7 +1787,7 @@ void cR501::BossControlTask() {
     displayScrollLayer(20, false);
     g_CollScr.SetCollEnable("High_WAL", false);
     while (Event.isPlay()) {
-        if (Event.isPlaying()) {
+        if (isEventRunning()) {
             room->moveScrollEvent();
         }
         Sce()->sleep(1);
