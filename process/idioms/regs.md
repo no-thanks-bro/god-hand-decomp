@@ -26,6 +26,10 @@ So ask for each wrong register: does the value live in one block or in the whole
 - Neighbouring short values (`lb; addiu; sw`, three times) have `v1, v0, v1` in place of `v0, v1, v0` -> the first one lived one instruction longer: a constant local at the top of the function
   that is used only far below (divisor, limit of a loop), finds no register and is made again there (`REG_EQUIV`, not in "Register dispositions"). Two such locals of the same value count twice (`esp03::setup`).
 
+- `$v0` / `$v1` swapped over a calculation and a `beqz` in front of it that is a `beql` in the game, both together -> a member is read into a local before the calculation:
+  `int hp = m_Hp; if (..) damage *= 2; hp -= damage;`, not `m_Hp - damage` behind it (`cOmBase::checkDamage`). The load moves in the first pass of the scheduler and the second one hides it: the order in the game does not show it.
+  Always the same two places wrong: search by these places, not by the percentage (`process/tools/member_variants.py`, `traits`).
+
 ## One variable or several
 
 - Try one variable at the top against one in each block, for `i`, `num`, `no`, `p`, `ang`, `len`. Put combinations into one `--variants` file: one change alone can look worse.

@@ -5,13 +5,14 @@
 #include "cCollisionSolidManage.h"
 #include "cDamageUnit.h"
 #include "cEmManage.h"
+#include "cHeatSys.h"
 #include "cPlBase.h"
 #include "cRoomSave.h"
 #include "dbObj.h"
 #include "fpu.h"
 #include "stageData.h"
 #include "turn.h"
-#include "include_asm.h"
+#include <new>
 
 cOmBase::cOmBase() : m_OmStat(0), m_DamageFlag(0), m_OmFlag(0) {
     m_DropItem = 0xFFFF;
@@ -127,7 +128,36 @@ void cOmBase::setMeshTransFromLayer(u32 layer, bool trans) {
     }
 }
 
-INCLUDE_ASM(checkDamage__7cOmBaseP11cDamageTake);
+int cOmBase::checkDamage(cDamageTake *take) {
+    if (bitTest(m_OmFlag, OM_FLAG_NO_DAMAGE) == true) {
+        return 0;
+    }
+    if (!take) {
+        return 0;
+    }
+    if (bitTest(take->m_TakeFlag, 0)) {
+        setDamageFlag(take);
+        if (bitTest(m_OmFlag, OM_FLAG_HARD) == true && !bitTest(m_DamageFlag, 1) && !bitTest(m_DamageFlag, 0)) {
+            return 0;
+        }
+        int damage = take->m_Damage;
+        int hp = m_Hp;
+        if (g_HeatSys.m_HeatMode) {
+            damage *= 2;
+        }
+        hp -= damage;
+        setHp(hp);
+        m_MutekiTime = 3.0f;
+        cVec dir = take->m_HitVec;
+        dir = dir.normalize();
+        if (damage > 60) {
+            damage = 60;
+        }
+        m_BreakSpeed = dir * (f32)damage;
+        return 1;
+    }
+    return 0;
+}
 
 void cOmBase::setDamageFlag(cDamageTake *take) {
     s16 type = take->m_DamageNo;
