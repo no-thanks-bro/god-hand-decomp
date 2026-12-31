@@ -1,4 +1,25 @@
 /* The whole room as a draft. Compile it with `tools/try.py process/parked/r501/r501.cpp --all --image r501`.
+   Everything that is whole is in src/modules/r501.cpp. Left here: game, BossControlTask, Move, MoveScroll.
+   CannonGame::game: 98.48% (1181 instructions, as the game), all places on the stack, all saved registers, hideAll and the loop over the shells are right. What brought it here, keep it:
+   - the getters Shell::isDead() (bool) and Shell::getPos(): 7 instructions more in front of gcse, so the table has 525 places in place of 521 (the game's order of the places needs 525 to 531) and
+     the loop over the shells 396 instructions in the second run of the loop pass (10.5f stays inside from 396 on);
+   - getSubCam(CamManager), a function that takes the manager: the first address and the sum share one register ($v0), so the first value of hideAll gets $v1;
+   - `cam` at the top of the function; minInt(128, 255) by value; DisplayW() and DisplayH() in the first branch; checkHit in front of moveShell; makeFlight returns a Flight.
+   Left in game(), two causes, each worked out from the passes of the compiler:
+   a) 0xE7C to 0xF34 and the two `sw` at 0xC0 and 0xE0: ONE thing. The address of CameraTarget must stay inside the loop (0xE4C, a register of the block), that of CameraTranslation goes out. Ours takes both out in the
+      second run of the loop pass: T * savings * life = 76 * 2 * 9 for Translation, 70 * 2 * 8 = 1120 for Target, against 935 instructions. So the life of Target is 6 or less there and that of Translation 7 or more (both two
+      instructions shorter than ours between the address and the copy), or T is 58 or less at Target, that is four more constants went out before it. The order of the two `sw` asks for one constant more (a whole number or an address)
+      that goes out of the outer loop between `&m_Cannon` and `sp + 0x80`; this may be one of the four. Tried without effect or worse: a local cVec for the sum, `+=` on a copy, a free function for the sum,
+      references to both constants at the top (91.8 to 98.5%).
+   b) getHitPos, 0xA60 to 0xAE8: the game has `lw $v1, 0x1B4($sp)` in the place behind both exits (`bne` 0xAD0, `bc1f` 0xAE4). Ours finds the second one superfluous, because it looks back from `bc1f` to the place
+      behind `bne` (redundant_insn of reorg.c) and deletes it. That search ends at a label or after 10 entries, deleted instructions counted: in the game a label or about 7 instructions that vanished in
+      flow or combine lie between the two tests. Not enough: inline functions around fabsf (0 left; from three on the loop is no longer turned, its test may have 30 instructions); the test as a function
+      of Flight (28 forms, all worse: the test does not come out as two plain branches); two `if`, two `return`, `for`, `while`.
+   BossControlTask (97.40%, 4 places): only the registers $s5 and $s6 of the addresses of g_CollScr and "High_WAL" are exchanged. The compiler sorts them by the number of the string: with 38 or 39 literals in front of
+   "High_WAL" in the file it matches. So the text is right, and literals are missing in front of the constructor. Compile it again after game(); do not change its text.
+   Move and MoveScroll match with fpuFraction and fpuRemainder; fpuRemainder is not allowed, and C++ around fpuFraction gives 95.3 and 97.0 at best (process/leads/asm_conv_review.md, second review).
+   Not looked at again: Move and MoveScroll with itof(), the FAKE in EnemyShip::leave; the place of the inline jump tables in tools/deadstrip.py. */
+/* The whole room as a draft. Compile it with `tools/try.py process/parked/r501/r501.cpp --all --image r501`.
    Everything that is whole is in src/modules/r501.cpp, EnemyShipTask since 31 December 2026 (3). Left here: game, BossControlTask, Move, MoveScroll.
    CannonGame::game: 1181 instructions, as the game. The score is 94.0% only because eight places on the stack (0x1AC to 0x1C0) are turned round by one; the older draft with 96.4% was
    further away. All that was unnatural is out. What brought it here, keep it:
@@ -90,6 +111,8 @@ inline f32 fpuRemainder(f32 x, f32 range) {
     return r;
 }
 
+/* belongs into cCamManager as a method when game() is whole: cCamera *getSubScrCamera() { return &m_SubScrCamera; } */
+inline cCamera &getSubCam(cCamManager &m) { return m.m_SubScrCamera; }
 inline int minInt(int a, int b) { return a < b ? a : b; }
 
 inline int getBetween(int a, int b, int rate, int max) { return (a * rate + b * (max - rate)) / max; }
@@ -878,6 +901,8 @@ public:
                 m_IsDead = 1;
             }
         }
+        bool isDead() const { return m_IsDead; }
+        const cVec &getPos() const { return *m_pObj->m_pPos; }
         void kill() {
             if (m_pObj) {
                 *m_pObj->m_pPos = V0001;
@@ -986,8 +1011,8 @@ public:
     /* the word that jumps up when something was hit */
     void checkHit(Shell *shell) {
         if (!shell->m_IsHit) {
-            if (m_pShip->isHit(*shell->m_pObj->m_pPos)) {
-                SetEffectPos(eEffDataType_0, eEffId_12, 0, *shell->m_pObj->m_pPos, 2.0f, -1);
+            if (m_pShip->isHit(shell->getPos())) {
+                SetEffectPos(eEffDataType_0, eEffId_12, 0, shell->getPos(), 2.0f, -1);
                 Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
                 m_pShip->m_Ship.addDamage();
                 if (m_pShip->m_Ship.m_Damage >= DAMAGE_MAX) {
@@ -999,8 +1024,8 @@ public:
             }
         }
         if (!shell->m_IsHit) {
-            if (m_pUFO->isHit(*shell->m_pObj->m_pPos)) {
-                SetEffectPos(eEffDataType_0, eEffId_12, 0, *shell->m_pObj->m_pPos, 2.0f, -1);
+            if (m_pUFO->isHit(shell->getPos())) {
+                SetEffectPos(eEffDataType_0, eEffId_12, 0, shell->getPos(), 2.0f, -1);
                 Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
                 m_pUFO->addDamage();
                 m_pUFO->damage();
@@ -1015,7 +1040,7 @@ public:
             if (m_Cannon.m_pShell[i]) {
                 m_Cannon.m_pShell[i]->move();
                 Shell *shell = m_Cannon.m_pShell[i];
-                if (shell->m_IsDead) {
+                if (shell->isDead()) {
                     delete shell;
                     m_Cannon.m_pShell[i] = 0;
                 } else {
@@ -1083,7 +1108,7 @@ public:
         cam.m_Rot = cam.calcRotation(cam.m_Pos, cam.m_Target);
     }
     void game() {
-        cCamera &cam = CamManager.m_SubScrCamera;
+        cCamera &cam = getSubCam(CamManager);
         m_Panel.hideAll();
         while (!m_pShip->m_Ship.m_IsEnd) {
             if (isInRange(m_Cannon.m_State, 0, STATE_NUM)) {

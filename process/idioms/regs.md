@@ -161,6 +161,9 @@ So ask for each wrong register: does the value live in one block or in the whole
   show where, the order does (`cModel::calcLight`, `selectLight` 99.6% to a match).
 - `addiu $a0, $sp, N` straight in the slot of a call and the same address made anew behind it, ours keeps it in a saved register -> the array of the vector is the argument: `capVu0Length((to - from).v)` in place of `capVu0Length(to - from)` (`ChkLine`, 86 to 96%).
 - `lui %hi(g_X)` leaves a loop in ours -> only a memory reference without a register for the address stays (life 1 in `loops.py`); a getter with a reference has at least 2.
+- A temporary at the top of a function is `$v1` where ours has `$v0`, and the address of a global is taken in front -> the address goes through an inline function that takes the object (`getX(Mgr)` or a method in place of
+  `Mgr.m_X`): address and sum share one register with more uses, which is given first (r501 `game`).
+- The register of reloaded addresses goes round (`$v0, $v1, $a0`) and is one further from some point on -> one constant address in front of it was taken out of the loop in ours and stayed in the game, or the other way round (`loops.py`).
 - **Four stores in a row whose `$v0` / `$v1` alternate the other way round, and a struct or union copied behind them** -> `T x = { { a, b, c, d } };` on a union: the compiler fills a temporary object, copies it, and gives its place to the next
   local. It writes a `clobber` in front of the stores, which takes a slot of the first scheduler and leaves no code (`readMotionCurveKeys`). A class or struct with braces calls `memset` instead.
 - **A `li 4` (8, 12) that is stored or compared has the register of a longer life, or is loaded one block too early** -> it is the index of a flag word (`bitCk(Sys.m_Flag58c, 59)`: word 1 = offset 4), and `cse` uses it again behind the test.
