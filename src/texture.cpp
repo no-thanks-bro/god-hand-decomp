@@ -318,7 +318,57 @@ int getTexFileKind(const void *pFile) {
     return TEX_FILE_PACK;
 }
 
-INCLUDE_ASM(loadPack__5cVramP8TEX_PACKPiT2i);
+/* the place of a palette in the memory of the drawing hardware */
+static inline u64 clutAddr(u64 no, const u32 &size) {
+    return no * size;
+}
+
+void cVram::loadPack(TEX_PACK *pPack, int *pTbp, int *pCbp, int type) {
+    u32 tbp = *pTbp;
+    u32 cbp = *pCbp;
+    TEX_PACK::TEX *pTex = pPack->tex;
+    TEX_PACK::TRANS *pImage = (TEX_PACK::TRANS *)((u8 *)pPack + pPack->ofsImage);
+    TEX_PACK::TRANS *pClut = (TEX_PACK::TRANS *)((u8 *)pPack + pPack->ofsClut);
+    u32 num = pPack->num & ~TEX_PACK::READY;
+    *pTbp += pPack->w * pPack->h / 64;
+    *pCbp += num * 4;
+    int frame = Sys.m_FrameNo & 1;
+    for (u32 i = 0; i < num; i++) {
+        sceGsTex0 tex0 = pTex->tex0;
+        tex0.TBP0 += tbp;
+        tex0.CBP = clutAddr(tex0.CBP, 4) + cbp;
+        tex0.TCC = 1;
+        m_Tex0[m_TexNum][frame].m_Data = *(u64 *)&tex0;
+        m_TexNum++;
+        pTex++;
+    }
+    if (!(pPack->num & TEX_PACK::READY)) {
+        u32 base = (u32)pImage;
+        for (u32 i = 0; i < pPack->imageNum; i++) {
+            pImage->addr += base;
+            pImage++;
+        }
+        base = (u32)pClut;
+        for (u32 i = 0; i < pPack->clutNum; i++) {
+            pClut->addr += base;
+            pClut++;
+        }
+        pPack->num |= TEX_PACK::READY;
+    }
+    pImage = (TEX_PACK::TRANS *)((u8 *)pPack + pPack->ofsImage);
+    pClut = (TEX_PACK::TRANS *)((u8 *)pPack + pPack->ofsClut);
+    for (u32 i = 0; i < pPack->imageNum; i++) {
+        sendPack(pImage, tbp, 0, type);
+        m_ImageNum++;
+        pImage++;
+    }
+    for (u32 i = 0; i < pPack->clutNum; i++) {
+        sendPack(pClut, cbp, SEND_CLUT, type);
+        cbp += 4;
+        m_ClutNum++;
+        pClut++;
+    }
+}
 
 /* The register of a texture whose palette is the first of its place and is loaded anew. GUESS: the name */
 static inline void setTex0(sceGsTex0 &tex0, int tbp, int tbw, int cbp) {
