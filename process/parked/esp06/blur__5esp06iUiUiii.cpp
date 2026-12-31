@@ -1,4 +1,4 @@
-/* 91.74% (89.83% without the changed macro), 472 of 472, with the option -mvu0-use-vf0-vf15. The two inline lines below are part of it; before it can stand in src/esp06.cpp, see whether copyScreen and drawGlow match with calcTexel too.
+/* This text gives 89.83%, 91.74% with the four first statements of PUT_QUAD in the order tex0, prim, tag, regs; 472 of 472, with the option -mvu0-use-vf0-vf15. The two inline lines below are part of it; before it can stand in src/esp06.cpp, see whether copyScreen and drawGlow match with calcTexel too.
  * Left: only the order of the constants at the top of PUT_QUAD, and what follows from it. The game makes in the first loop: VIF code ($a0), tag ($v0), regs ($v1), prim ($a0), then stores tag, regs, prim, tex0;
  * in the second loop: VIF code ($a0), regs ($v1), tag ($v0), prim ($a0), stores prim, regs, tag, tex0. Everything about u0, u1 is right now.
  * Measured: the order of the four first statements of the quad decides: as written (tag, regs, prim, tex0) 89.83%; tex0, prim, tag, regs 91.74%; prim, tag, regs, tex0 91.31%; tag, prim, regs, tex0 91.10%. `p +=` further down: worse (86 to 40%).
