@@ -164,24 +164,30 @@ void cTaskWork::allocStack() {
     m_pStack = _MemoryAlloc(m_StackSize, 16, SystemHeap);
 }
 
-void cTaskWork::move() {
+/* Starts it or wakes it up when it is its turn, and waits until it sleeps or ends */
+inline void cTaskWork::resume() {
     switch (m_State) {
     case TASK_START:
         m_ThreadId = CreateThread(&m_ThreadParam);
         StartThread(m_ThreadId, this);
-        goto run; /* FAKE: the two lines at run written here again are not joined with them */
+        break;
     case TASK_SLEEP:
         if (--m_Sleep != 0) {
-            break;
+            return;
         }
         WakeupThread(m_ThreadId);
-        /* no break */
-    case TASK_RESUME:
-    run:
-        m_State = TASK_RUN;
-        WaitSema(m_pManager->m_SemaId);
         break;
+    case TASK_RESUME:
+        break;
+    default:
+        return;
     }
+    m_State = TASK_RUN;
+    WaitSema(m_pManager->m_SemaId);
+}
+
+void cTaskWork::move() {
+    resume();
     if (m_State == TASK_RUN) {
         kill();
     }

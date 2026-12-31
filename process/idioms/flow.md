@@ -134,3 +134,4 @@
 - `li 1; copy; movz x, zero, bit` in both arms where ours shares one `movz`, or gives `sltu` -> the variable has a first value in front of the `if` around it (`no = 1; if (isFree()) { no = 0; if (bit) no = 1; .. }`): `cEm00::dispHands`.
 - An address of a global is copied (`daddu s2,s1` in the slot of the branch) and only the block behind the branch uses the copy, all else the first one -> the `if` is a `switch` with a second, empty case: `switch (answer) { case 0: ..; break; case 1: break; }`
   (r000 `taskTicketDoor`, 82% to a match).
+- **Two branches go on in one piece that others jump over (a `goto` into an `else`, or into another `case`)** -> an inline function: the others `return` early, the piece stands at its end (`cTaskWork::resume`, `setObjData`).

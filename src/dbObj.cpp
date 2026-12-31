@@ -488,9 +488,50 @@ T *newEm() {
 
 inline bool isIdGiven(eObjId id) { return id != OBJ_ID_NONE; }
 
+/* Gives an object its data file, that of id2 when there is none for id. Returns the object, or NULL when it was deleted for want of a file */
+inline cObj *setObjData(cObj *pObj, eObjId id, eObjId id2) {
+    void *pData;
+
+    if (FileNoFromObjId(id) != -1) {
+        pData = g_EmdManager.getDataAddress(id);
+        if (pData) {
+            pObj->m_pData = (u32 *)pData;
+            pObj->m_pHeap = &RoomHeap;
+            return pObj;
+        }
+        pObj->m_pData = (u32 *)g_DataManager.loadWait((eObjId)pObj->m_Id, RoomHeap, true);
+        pObj->m_pHeap = &RoomHeap;
+        pObj->m_ModelFlag |= 0x2000000;
+        if (pObj->m_pData) {
+            return pObj;
+        }
+    } else {
+        if (id == OBJ_ID_EF) {
+            pObj->m_pHeap = &EspHeap;
+            return pObj;
+        }
+        if (!isIdGiven(id2)) {
+            return pObj;
+        }
+        pData = g_EmdManager.getDataAddress(id2);
+        if (pData) {
+            pObj->m_pData = (u32 *)pData;
+            pObj->m_pHeap = &RoomHeap;
+            return pObj;
+        }
+    }
+    pObj->m_pData = (u32 *)g_DataManager.loadWait(id2, RoomHeap, true);
+    pObj->m_pHeap = &RoomHeap;
+    pObj->m_ModelFlag |= 0x2000000;
+    if (!pObj->m_pData) {
+        delObj(pObj);
+        return NULL;
+    }
+    return pObj;
+}
+
 cObj *newObjData(eObjId id, eObjId id2) {
     cObj *pObj;
-    void *pData;
 
     switch (id) {
         case OBJ_ID_SCROLL: pObj = newScr<objScroll>(); break;
@@ -1109,38 +1150,7 @@ cObj *newObjData(eObjId id, eObjId id2) {
     ObjNo++;
     pObj->setId(id);
     pObj->m_NewId = id;
-    if (FileNoFromObjId(id) != -1) {
-        pData = g_EmdManager.getDataAddress(id);
-        if (pData) {
-            pObj->m_pData = (u32 *)pData;
-            pObj->m_pHeap = &RoomHeap;
-        } else {
-            pObj->m_pData = (u32 *)g_DataManager.loadWait((eObjId)pObj->m_Id, RoomHeap, true);
-            pObj->m_pHeap = &RoomHeap;
-            pObj->m_ModelFlag |= 0x2000000;
-            if (pObj->m_pData) {
-                return pObj;
-            }
-            goto load; /* FAKE: the game has this piece only once, and nothing asks again whether id2 is given */
-        }
-    } else if (id == OBJ_ID_EF) {
-        pObj->m_pHeap = &EspHeap;
-    } else if (isIdGiven(id2)) {
-        pData = g_EmdManager.getDataAddress(id2);
-        if (pData) {
-            pObj->m_pData = (u32 *)pData;
-            pObj->m_pHeap = &RoomHeap;
-        } else {
-        load:
-            pObj->m_pData = (u32 *)g_DataManager.loadWait(id2, RoomHeap, true);
-            pObj->m_pHeap = &RoomHeap;
-            pObj->m_ModelFlag |= 0x2000000;
-            if (!pObj->m_pData) {
-                delObj(pObj);
-                pObj = NULL;
-            }
-        }
-    }
+    pObj = setObjData(pObj, id, id2);
     return pObj;
 }
 

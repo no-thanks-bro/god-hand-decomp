@@ -24,6 +24,7 @@ public:
     void setStackSize(int size);
     void allocStack();
     void move(); /* lets it run until it sleeps or ends */
+    void resume();
     void execute(void (&func)());
     void execute(void (&func)(void *), void *arg);
     void execute(void *func, void *arg);

@@ -8,7 +8,6 @@ The marks that are not named here were not tried in this round (`DogRace`, `IK`,
 - `cModel::addOtMeshScr`: the pointer has to be set in two statements; `PACKET_TAG *last = (PACKET_TAG *)&pMesh->m_Gs[..]; last += 10;` matches too. One expression (any cast, `offsetof`) or an inline function: 74%.
 - `MessScript::beginPage`: also with -1 and 0xFFFF in the two arms; `? :` gives 83%.
 - `cEm00::R1_arenaStand`, `pl00::checkPlCamera`: the address is kept in a register for something that is removed only after the registers are given; only a store to itself was found to do that.
-- `cTaskWork::move`: the two lines written in two or three of the cases are not joined (85%, 54 instructions for 49): the scheduler orders the copy behind `StartThread` in another way.
 - `cSndTransferList::Move`: the outer loop has no alignment `nop`, so it is no loop for the compiler; `for (;;)` around a `do` with the exit inside is the nearest (93%).
 - `getTrackKey8`, `getTrackKey16`, `getTrackKeyFloat`: second loop inside the first, `for (;;)` with the exit first, `while (1)`: 10 to 85%.
 - r205 `taskOpenDoor`: with the lines behind the loop in front of its `break` all instructions are right (89.5%); `g_Sce` and `Sys` have each other's register, and `li a1,1` stands one place too early.
@@ -31,10 +30,19 @@ The marks that are not named here were not tried in this round (`DogRace`, `IK`,
   (then the register allocator gives it the register of `this`), as by the second test. Not enough: a `switch`, a reference, a pointer, `bool` as result, an empty loop.
 - `cActionButton::move`: with `g_Sce->` only `li a3` and `lw a0` are exchanged (99.32%): the load has to depend on the store into `m_Push`. A store through a `u32 &` does that, but then other registers change (95%); `Sce()` lets the address
   leave the loop (life 3 in place of 1). About 120 forms with inline functions for `stopKey` and `m_Push`.
-- `cTaskWork::move`: also an inline function with the `switch` that returns whether it runs (70 to 75%), `flag`, `switch` behind each other (84%), an empty loop at each place.
-- `newObjData`: the last piece written twice, by itself or as an inline function: 86.9%, `loadWait` is there twice, because the second call takes `&g_DataManager` from a register.
 - `main`: every outer loop (13 forms, also the inside as an inline function) takes `lui Movie` and others out of it (83%); it was a `goto`, or something that is no loop for the compiler.
 - `taskOpenDoor` of r205: `while (1) { sleep(1); break; }` matches too. The address of `g_Sce` counts as used in an inner loop. 60 forms of the outer loop: at most 90.7%.
 - `getTrackKeyFloat`: search functions, a flag for "found", `break` with a test behind it, nested `if`s: 11 to 51%.
 - `cEventSeqPlayerCommon::checkNotMotion`: not tried; four searches with one way out.
 - `cEm00::Move` (`isCollision`): an empty loop at each of 52 places changes nothing; the address of `hit` is taken in front of `ChkHit`, so the compiler saw a test in front of it.
+
+## Third round, 31 December 2026
+
+- **Solved: a `goto` to a piece behind several branches = an inline function with early `return`s.** `cTaskWork::move`: `resume()` with the `switch`, `default: return;`, the two common lines behind the `switch`, and `move()` asks `m_State` afterwards.
+  `newObjData`: `pObj = setObjData(pObj, id, id2); return pObj;`, the inline returns `pObj` or NULL. `return setObjData(..)`, `return`s in the function itself (99.4%) or `pObj = NULL; return pObj;` inside are not the same.
+- r205 `taskOpenDoor`: `if (way < 10.0f) { pos = ..; way += speed; } else { break; }` is not turned round either and needs no loop (89.5%, all instructions): left are `g_Sce` / `Sys` exchanged and `li a1,1` one place too early.
+  A macro `do { Sce()->sleep(n); } while (0)` for all tasks is refuted: put into 12 rooms it changes 62 of 76 functions.
+- `getTrackKeyFloat`: the interpolation inside the second loop (35%), the second search as a function (28%), one search function used twice (19%), nested (11%). The game has the two early `return`s behind the last `return` in front of `between`,
+  so `between` is the end of the function and both loops leave towards it.
+- `checkNotMotion`: the four searches as an inline function with references or a struct for the place: the values stay on the stack (5%). Next: an inline that returns a number, the places in members or globals.
+- Not reached: `cEma6`, `cActionButton::move`, `main`, `isValid` (for `isValid` see `cEspVecPool::joinFree` in `idioms/regs.md`: a use that is gone after the registers are given can be a store of the same value).
