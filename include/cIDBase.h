@@ -61,6 +61,7 @@ public:
     }
     void showFamily(int no) { getIDWork(no)->showFamily(); }
     void hideFamily(int no) { getIDWork(no)->hideFamily(); }
+    void setDisp(int no, bool isDisp) { getIDWork(no)->setHideFamily(!isDisp); } /* GUESS: the name */
     void setWorldPos(cVec pos) { m_WorldPos = pos; }
     void setOffset(cVec offset) { m_Offset = offset; }
     void setOtNo(int no) { m_OtNo = no; }

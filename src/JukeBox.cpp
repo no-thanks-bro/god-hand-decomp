@@ -1,6 +1,5 @@
 #include <new>
 #include "JukeBox.h"
-#include "include_asm.h"
 #include "CasinoWork.h"
 #include "bg_mode.h"
 #include "cCoreSave.h"
@@ -277,25 +276,55 @@ void JukeBox::SelectEnd() {
 void JukeBox::DispPage() {
     for (int i = 0; i < PAGE_NUM; i++) {
         if (m_IsOpen[i]) {
-            m_ID.showFamily(i);
+            m_ID.setDisp(i, true);
         } else {
-            m_ID.hideFamily(i);
+            m_ID.setDisp(i, false);
         }
         if (i == m_Page) {
-            m_ID.showFamily(i + 4);
+            m_ID.setDisp(i + 4, true);
         } else {
-            m_ID.hideFamily(i + 4);
+            m_ID.setDisp(i + 4, false);
         }
     }
 }
 
-INCLUDE_ASM(DispBgm__7JukeBox);
+void JukeBox::DispBgm() {
+    for (int i = 0; i < PAGE_BGM_NUM; i++) {
+        if (i < BgmNumTbl[m_Page]) {
+            m_ID.setDisp(i + 0x10, true);
+            m_ID.setDisp(i + 0x30, true);
+            m_ID.getIDWork(i + 0x30)->m_MessageNo = BgmTbl[m_Page][i] + 0x2000;
+        } else {
+            m_ID.setDisp(i + 0x10, false);
+            m_ID.setDisp(i + 0x30, false);
+        }
+        if (i == m_Cursor && m_Rno1 == CURSOR_BGM) {
+            m_ID.setDisp(i + 0x1C, true);
+        } else {
+            m_ID.setDisp(i + 0x1C, false);
+        }
+    }
+    if (m_Rno1 == CURSOR_BGM) {
+        if (m_Cursor < LINE_NUM) {
+            m_ID.setDisp(8, true);
+            m_ID.setDisp(9, false);
+            m_ID.getIDWork(8)->m_Y = m_Cursor * 40.2f + 153.0f;
+        } else {
+            m_ID.setDisp(8, false);
+            m_ID.setDisp(9, true);
+            m_ID.getIDWork(9)->m_Y = (m_Cursor - LINE_NUM) * 40.2f + 153.0f;
+        }
+    } else {
+        m_ID.setDisp(8, false);
+        m_ID.setDisp(9, false);
+    }
+}
 
 void JukeBox::DispEnd() {
     if (m_Rno1 == CURSOR_END) {
-        m_ID.showFamily(10);
+        m_ID.setDisp(10, true);
     } else {
-        m_ID.hideFamily(10);
+        m_ID.setDisp(10, false);
     }
 }
 
