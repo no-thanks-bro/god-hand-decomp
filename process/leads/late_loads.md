@@ -46,6 +46,6 @@ If it is changed: `R021Init` gets `setState()`, the `FAKE` in `stl_alloc.h` goes
 ## Rule 2
 
 - Off: all 8,363 finished functions keep their code, none needs it and none speaks against it. Drafts: 2 nearer, 0 worse; `cMcBoot::fileLoad` MATCH (91.28%), `ElectricTask` 90.30 -> 90.99.
-- `fileLoad` is the only function without a form for build 1.36 (12 more tried here: setters by value, by reference to `int`, `u32` and `bool`, a pointer, an enumerator, a constant, `|=`, two orders of the `if`). `Light_curent_set2` and its two sisters have one (`setType(const int &)`).
+- `fileLoad` has only an unnatural form for build 1.36, `setEnd(const u64 &)`, marked FAKE (12 more tried here: setters by value, by reference to `int`, `u32` and `bool`, a pointer, an enumerator, a constant, `|=`, two orders of the `if`). `Light_curent_set2` and its two sisters have one (`setType(const int &)`).
 - `espStrip::Trans`, `TransSmooth` and `PullEmitter`: no change with rule 1, rule 2 or both off (77.68, 82.94, 57.89%). Constants that the game takes out of a loop are not a matter of these rules.
 - It has nothing to do with rule 1: another file of the compiler, no library function with published source shows it.

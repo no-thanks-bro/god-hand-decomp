@@ -291,6 +291,8 @@ public:
         Mc.m_TopNo = -1;
         Mc.m_CursorNo = -1;
     }
+    /* FAKE: the 64 bits for a flag of one byte. In cMcBoot::fileLoad the game keeps its 1 apart from the 1 of isFile(). GUESS: the name, and where it is used */
+    void setEnd(const u64 &isEnd) { m_IsEnd = isEnd; }
 
     u8 m_IsEnd;                 /* 0x00 */
     int m_CheckNo;              /* 0x04 the file that is looked for */

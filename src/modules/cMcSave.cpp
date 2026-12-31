@@ -44,7 +44,7 @@ void cMcSave::End() {
 void cMcSave::workInit() {
     m_Error = ERROR_NONE;
     m_IsYes = 0;
-    m_IsEnd = 0;
+    setEnd(0);
     field_0x0d = 0;
     m_SaveRetry = 0;
     m_Count = 0;
@@ -56,17 +56,17 @@ void cMcSave::workInit() {
     }
     m_pInfo = (u8 *)_MemoryAlloc(INFO_SIZE * FILE_NUM, 0x40, RoomHeap);
     if (!m_pInfo) {
-        m_IsEnd = 1;
+        setEnd(1);
         return;
     }
     m_pSave = (GH_SAVE_WORK *)_MemoryAlloc(SAVE_SIZE, 0x80, RoomHeap);
     if (!m_pSave) {
-        m_IsEnd = 1;
+        setEnd(1);
         return;
     }
     m_pCheck = (GH_SAVE_WORK *)_MemoryAlloc(SAVE_SIZE, 0x80, RoomHeap);
     if (!m_pCheck) {
-        m_IsEnd = 1;
+        setEnd(1);
         return;
     }
     clearInfo();
@@ -1137,7 +1137,7 @@ void cMcSave::complete() {
         m_SubStep = 1;
     case 1:
         if (m_Count == 0 || (m_Count < 80 && (Sys.m_Key.m_Push & (0x8000000000 | KEY_MENU_DECIDE | KEY_MENU_CANCEL)))) {
-            m_IsEnd = 1;
+            setEnd(1);
         } else {
             m_Count--;
         }
@@ -1202,7 +1202,7 @@ void cMcSave::errorProc() {
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_IsYes == 1) {
                 Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
-                m_IsEnd = 1;
+                setEnd(1);
             } else {
                 Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
                 m_SubStep = 3;

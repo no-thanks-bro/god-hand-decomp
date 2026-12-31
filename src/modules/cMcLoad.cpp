@@ -32,7 +32,7 @@ void cMcLoad::End() {
 void cMcLoad::workInit() {
     m_Error = ERROR_NONE;
     m_IsYes = 0;
-    m_IsEnd = 0;
+    setEnd(0);
     field_0x0d = 0;
     m_pInfo = 0;
     m_pSave = 0;
@@ -41,7 +41,7 @@ void cMcLoad::workInit() {
     setMess(MESS_CHECK);
     m_pInfo = (u8 *)_MemoryAlloc(INFO_SIZE * FILE_NUM, 0x40, RoomHeap);
     if (!m_pInfo) {
-        m_IsEnd = 1;
+        setEnd(1);
         return;
     }
     memset(m_pInfo, 0, INFO_SIZE * FILE_NUM);
@@ -50,7 +50,7 @@ void cMcLoad::workInit() {
     }
     m_pSave = (GH_SAVE_WORK *)_MemoryAlloc(SAVE_SIZE, 0x80, RoomHeap);
     if (!m_pSave) {
-        m_IsEnd = 1;
+        setEnd(1);
         return;
     }
     setStep(STEP_SLOT_CHECK);
@@ -595,7 +595,7 @@ void cMcLoad::complete() {
         if (m_Count == 0 || (m_Count < 80 && (Sys.m_Key.m_Push & (0x8000000000 | KEY_MENU_DECIDE | KEY_MENU_CANCEL)))) {
             bitOn(Sys.m_Flag584, 6);
             setLoadData();
-            m_IsEnd = 1;
+            setEnd(1);
         } else {
             m_Count--;
         }
@@ -649,7 +649,7 @@ void cMcLoad::errorProc() {
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_IsYes == 1) {
                 Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
-                m_IsEnd = 1;
+                setEnd(1);
             } else {
                 Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
                 m_SubStep = 3;
