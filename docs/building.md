@@ -6,7 +6,7 @@ for the PlayStation 2, USA, `SLUS-215.03`, as a disc image (`.iso`, 2048 bytes p
 ## What you need
 
 - Linux, or Windows with Git Bash; an x86-64 processor. All commands below are for Bash.
-- Git, and Python 3 without any packages. On Windows it is often called `python` instead of `python3`.
+- Git, and Python 3 without any packages. On Windows it is called `python`: write that in place of `python3` in step 4 (there `python3` often only opens the Microsoft Store).
 - Docker, running, with at least 3 GB of memory for a container. All other programs are in the image that is built in step 3.
 - An internet connection for steps 1 to 3, and a few GB of disk space.
 
@@ -48,7 +48,8 @@ The last line says what came out:
 `VERIFY PASS` means: the source keeps the rules of `tools/check_rules.py`, everything was compiled and linked, every function written in C or C++ is
 the game's, and the 82 files (the main executable and the modules) are the game's by their SHA-1. Everything else is an error and ends with `VERIFY FAIL` and the reason.
 
-The line `progress:` above it says how much of the game's code is C or C++. The rest is taken from your copy of the game while it is built.
+The line `progress:` above it says how much of the game's code is C or C++. The rest is taken from your copy of the game while it is built. The line `apart:` counts the functions
+that are assembly in the original too. Lines that begin with `leftovers:` are notes about functions that the original linker removed; they are no errors.
 
 The files are in `build/out/`. `build/` and `asm/` are Docker volumes, so they are seen only from inside the container. To look into them or to copy the
 result to the folder `scratch/`, which Git ignores:

@@ -20,6 +20,7 @@ enum {
 /* the bytes that the library needs for an AFS file with n files */
 #define ADXF_CALC_PTINFO_SIZE(n) ((((n) + 0x8E) / 2) * 4)
 
+/* GUESS: the names of the three that load a partition or stop that, by their use */
 extern "C" {
 int ADXF_LoadPartitionNw(int ptid, const char *fname, void *atr, void *ptinfo);
 int func_003229D0(int ptid, const char *fname, void *atr, void *ptinfo);

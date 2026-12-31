@@ -59,6 +59,7 @@ static cBgmData SndBgmData[cSnd::BGM_DATA_MAX];
 static cSe SndSe[cSnd::SE_MAX];
 static cBgm SndBgm[cSnd::BGM_MAX];
 
+/* GUESS: the names of _ExecMain, _ExecVint and both _Finish, by their use */
 extern "C" {
 int sceSdRemoteInit();
 void ADXM_ExecMain();
@@ -126,6 +127,7 @@ struct ADX_THRD_PRM {
     int m_Prio[6];        /* 0x0 */
 };
 
+/* GUESS: the names of _SetupHostFs, ADXPS2_SetupVoice and both _Init, by their use */
 extern "C" {
 void ADXPS2_SetOutputDebugLevel(int level);
 void ADXPS2_SetupHostFs(ADX_HOST_PRM *pPrm);

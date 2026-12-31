@@ -12,3 +12,11 @@
 - Looked at again 31 December 2026, `ColiseumBattle` and `Quaternion_2`: both call `cVec::normalize` from functions that stay, so its copy and that of `magnitude` were in the original object; ours stand last and `magnitude` ends the section.
   Excluded: the borders of the files (no word `27bd0010` in the next file either, up to its end), the place of the end of the section (4 modulo 16: `obb` and `cCockTutorial` have the same and keep the word), an odd last function in front.
   The word itself is harmless: `deadstrip.py` puts what the game has.
+- **Tried in the source, 31 December 2026** (11 changed texts for each of the two: the place of `<new>`, `<string>` in its place, the vector through an inline function by reference and by value, a named copy, unused functions
+  behind and in front, even, odd, inline, static): the word stays in every one that keeps the functions of the game right. It has to: `normalize` is called, so its copy is written, and that needs `magnitude` (7 instructions).
+- **What the two have in common**: `magnitude` ends the section, and nothing is left of the next file. For `ColiseumBattle` that is `literals_42bf20`. For `Quaternion_2` it was hidden: `trans.cpp` had `#include <new>` only for the text `bad_alloc`
+  at 0x41f080, it uses nothing of it, and its own first literal `TRANS` stands at 0x41f090, a multiple of 16. So 0x41f080 is a file of its own again (`literals_41f080`, landed; still a guess, nothing else in the game shows this file).
+  In all 14 other files that end with a removed function of odd length the next file has functions, and the word is there. So it is probably the linker, not the source: the padding behind the last function belongs to no function, and with nothing
+  behind it both are cut in one piece. Two cases are few for a rule.
+- `leftovers.patch` (beside this file; `git apply process/leads/leftovers.patch`) teaches `tools/deadstrip.py` this rule. With it the steps of `ColiseumBattle`, `Quaternion_2`, `obb`, `cArea`, `cCockTutorial` report nothing wrong; the whole build was not run with it.
+  It changes only the note, never the bytes. The main session decides: land it, or leave the two notes.

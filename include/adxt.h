@@ -14,6 +14,7 @@ enum {
     ADXT_STAT_ERROR = 6
 };
 
+/* GUESS: the names of _StartFname and _SetOutputMono, by their use */
 extern "C" {
 ADXT ADXT_Create(int maxnch, void *work, int size);
 ADXT ADXT_Create3D(void *work, int size); /* one channel with a place in the room */

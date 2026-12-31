@@ -14,7 +14,7 @@ enum {
     AIXP_STAT_ERROR = 4
 };
 
-/* GUESS: the names of _StartAfs, _GetStat, _Pause, _SetOutVol, _Destroy and _Stop, by their use */
+/* GUESS: the names of all but _Create, _GetAdxt, _GetNum... and _SetLpSw, by their use */
 extern "C" {
 AIXP AIXP_Create(int maxntr, int maxnch, void *work, int size);   /* makes a player */
 void AIXP_Destroy(AIXP aixp);                                     /* removes it */

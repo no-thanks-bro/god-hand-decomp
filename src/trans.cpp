@@ -14,7 +14,6 @@
 #include "moji.h"
 #include "main.h"
 #include "mtx.h"
-#include <new>
 #include "Sys.h"
 
 void ObjTrans();
