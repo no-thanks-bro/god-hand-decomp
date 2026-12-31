@@ -172,7 +172,7 @@ void esp07::Trans() {
         }
         putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0));
         putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DisplayW() / 64, 0, 0));
-        addOt(1, pPacket, 0, 1, 1);
+        addOt(1, pPacket, 0, COPY_BEFORE, 1);
     }
 }
 

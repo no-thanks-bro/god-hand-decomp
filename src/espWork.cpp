@@ -1072,7 +1072,7 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
     f32 pivotY = m_PivotY;
     flipPivot(m_Flag, pivotX, pivotY);
     cVec size(m_WidthRate, 1.0f, 0.0f);
-    if (m_Flag & FLAG_BIT_200) {
+    if (m_Flag & FLAG_SCREEN_SIZE) {
         s_Origin[0] = 0.0f;
         s_Origin[1] = 0.0f;
         s_Origin[2] = 0.0f;
@@ -1504,7 +1504,7 @@ void espBase::draw() {
     addOt(z, pPacket, 0);
 }
 
-void espBase::addOt(int z, void *pPacket, int unknown) {
+void espBase::addOt(int z, void *pPacket, void *pLast) {
     int type = 2;
     if (!(m_Flag & FLAG_DEPTH)) {
         type = 4;
@@ -1562,10 +1562,10 @@ void espBase::addOt(int z, void *pPacket, int unknown) {
             z = 3;
         }
     }
-    OtManager.add((eOtType)type, z, pPacket, (void *)unknown);
+    OtManager.add((eOtType)type, z, pPacket, pLast);
 }
 
-void espBase::addOt(int z, void *pPacket, int unknown, int copy, int unknown2) {
+void espBase::addOt(int z, void *pPacket, void *pLast, int copy, int notUsed) {
     int type = 2;
     if (!(m_Flag & FLAG_DEPTH)) {
         type = 4;
@@ -1623,11 +1623,11 @@ void espBase::addOt(int z, void *pPacket, int unknown, int copy, int unknown2) {
             z = 3;
         }
     }
-    if (copy == 2) {
+    if (copy == COPY_AFTER) {
         addScreenCopy((eOtType)type, z, 0x3C00);
     }
-    OtManager.add((eOtType)type, z, pPacket, (void *)unknown);
-    if (copy == 1) {
+    OtManager.add((eOtType)type, z, pPacket, pLast);
+    if (copy == COPY_BEFORE) {
         addScreenCopy((eOtType)type, z, 0x3C00);
     }
 }

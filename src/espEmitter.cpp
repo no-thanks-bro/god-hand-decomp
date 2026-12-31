@@ -282,7 +282,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     setBit1000(pEst->m_Flag & EST_DATA::FLAG_BIT_1000);
     setStayPat(pEst->m_Flag2 & EST_DATA::FLAG2_STAY_PAT);
     setLoopPat(pEst->m_Flag2 & EST_DATA::FLAG2_LOOP_PAT);
-    setBit200(pEst->m_Flag2 & EST_DATA::FLAG2_BIT_200);
+    setScreenSize(pEst->m_Flag2 & EST_DATA::FLAG2_SCREEN_SIZE);
     if (!(pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED)) {
         setSpeedRate(emitterFlag & espEmitter::FLAG_SPEED_RATE);
     }

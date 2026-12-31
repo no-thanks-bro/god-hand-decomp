@@ -20,18 +20,18 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     m_AnimAng = m_pEst->m_ParamF[2];
     m_AnimDarkRand = m_pEst->m_ParamF[6];
     m_AnimAngRand = m_pEst->m_ParamF[7];
-    m_IsFlag80000000 = m_pEst->m_ParamB[0];
-    m_IsFlag40000000 = m_pEst->m_ParamB[1];
-    m_IsFlag20000000 = m_pEst->m_ParamB[2];
-    m_IsFlag10000000 = m_pEst->m_ParamB[3];
-    m_IsFlag08000000 = m_pEst->m_ParamB[4];
+    m_IsForPl = m_pEst->m_ParamB[0];
+    m_IsForEm = m_pEst->m_ParamB[1];
+    m_IsForOm = m_pEst->m_ParamB[2];
+    m_IsForEf = m_pEst->m_ParamB[3];
+    m_IsAlways = m_pEst->m_ParamB[4];
     m_IsOffset = m_pEst->m_ParamB[5];
     m_IsTurning = m_pEst->m_ParamB[6];
     m_IsMoving = m_pEst->m_ParamB[7];
     m_AnimType = m_pEst->m_ParamB[8] - 1;
     m_TurnSpeed = m_pEst->m_ParamB[10];
     m_IsPicture = m_pEst->m_ParamB[11];
-    if (!m_IsFlag80000000 && !m_IsFlag40000000 && !m_IsFlag20000000 && !m_IsFlag10000000 && !m_IsTurning && !m_IsMoving) {
+    if (!m_IsForPl && !m_IsForEm && !m_IsForOm && !m_IsForEf && !m_IsTurning && !m_IsMoving) {
         printEffErr(this, "esp05: flag invalid.");
         return 0;
     }
@@ -95,25 +95,25 @@ int esp05::setup(tagEFF_PARAM *pParam) {
     light.m_AnimDarkRand = (s8)(m_AnimDarkRand * 100.0f);
     light.m_AnimAngRand = F32toF16(m_AnimAngRand);
     light.m_Flag = 0;
-    if (m_IsFlag80000000) {
+    if (m_IsForPl) {
         light.m_Flag |= LIGHT_DATA_TBL::FLAG_PL;
     }
-    if (m_IsFlag40000000) {
+    if (m_IsForEm) {
         light.m_Flag |= LIGHT_DATA_TBL::FLAG_EM;
     } else {
         light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_EM;
     }
-    if (m_IsFlag20000000) {
+    if (m_IsForOm) {
         light.m_Flag |= LIGHT_DATA_TBL::FLAG_OM;
     } else {
         light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_OM;
     }
-    if (m_IsFlag10000000) {
+    if (m_IsForEf) {
         light.m_Flag |= LIGHT_DATA_TBL::FLAG_EF;
     } else {
         light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_EF;
     }
-    if (m_IsFlag08000000) {
+    if (m_IsAlways) {
         light.m_Flag |= LIGHT_DATA_TBL::FLAG_ALWAYS;
     } else {
         light.m_Flag &= ~LIGHT_DATA_TBL::FLAG_ALWAYS;

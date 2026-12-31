@@ -20,11 +20,11 @@ public:
     cObj *m_pLightObj;     /* 0x2B4 */
     f32 m_AttenSq;         /* 0x2B8 LIGHT_DATA_TBL::m_AttenSq */
     u8 field_0x2bc[0x8];   /* 0x2BC */
-    u8 m_IsFlag80000000;   /* 0x2C4 what is set in LIGHT_DATA_TBL::m_Flag */
-    u8 m_IsFlag40000000;   /* 0x2C5 */
-    u8 m_IsFlag20000000;   /* 0x2C6 */
-    u8 m_IsFlag10000000;   /* 0x2C7 */
-    u8 m_IsFlag08000000;   /* 0x2C8 */
+    u8 m_IsForPl;          /* 0x2C4 this one and the next four: the flag of LIGHT_DATA_TBL with the same name */
+    u8 m_IsForEm;          /* 0x2C5 */
+    u8 m_IsForOm;          /* 0x2C6 */
+    u8 m_IsForEf;          /* 0x2C7 */
+    u8 m_IsAlways;         /* 0x2C8 */
     u8 m_IsOffset;         /* 0x2C9 */
     u8 m_IsTurning;        /* 0x2CA it goes round part 0 of the object */
     u8 m_IsPicture;        /* 0x2CB */
@@ -36,7 +36,7 @@ public:
     f32 m_AnimAng;         /* 0x2D4 LIGHT_DATA_TBL::m_AnimAng */
     f32 m_AnimDarkRand;    /* 0x2D8 LIGHT_DATA_TBL::m_AnimDarkRand */
     f32 m_AnimAngRand;     /* 0x2DC LIGHT_DATA_TBL::m_AnimAngRand */
-    u32 m_LightAreaNo;     /* 0x2E0 LIGHT_DATA_TBL::field_0x4c[0]: only objects with this cModel::m_LightAreaNo, if the next one is 0 */
+    u32 m_LightAreaNo;     /* 0x2E0 LIGHT_DATA_TBL::AREA_NO: only objects with this cModel::m_LightAreaNo, if the next one is 0 */
     u32 m_IsAllAreas;      /* 0x2E4: LIGHT_DATA_TBL::AREA_ALL */
     cVec m_Offset;         /* 0x2F0 from the part, before it is turned */
     cVec m_Turn;           /* 0x300 */

@@ -119,7 +119,7 @@ struct EST_DATA
         FLAG2_ORBIT = 0x200000,       /* it moves on a circle around its path */
         FLAG2_PARTS_POS = 0x400000,   /* only the place comes from the part, the rotation from the object */
         FLAG2_SCREEN_POS = 0x800000,  /* m_PartsNo -4: the place is one on the screen already */
-        FLAG2_BIT_200 = 0x1000000,    /* the bit 0x200 of espBase::m_Flag */
+        FLAG2_SCREEN_SIZE = 0x1000000, /* espBase::FLAG_SCREEN_SIZE */
         FLAG2_LOOP_PAT = 0x2000000,
         FLAG2_STAY_PAT = 0x4000000,
         FLAG2_SUB_TIM2 = 0x8000000,   /* the second picture has its own texture, m_Tim2SubNo */
@@ -302,7 +302,7 @@ public:
     enum eFlag
     {
         FLAG_SPEED_RATE = 0x100,   /* the bit FLAG_NO_SPEED_RATE */
-        FLAG_BIT_200 = 0x200,
+        FLAG_SCREEN_SIZE = 0x200,  /* its size is one on the screen, the same at each distance. GUESS: the name */
         FLAG_LOOP_PAT = 0x400,     /* m_PatNo begins again at 0 */
         FLAG_STAY_PAT = 0x800,     /* m_PatNo stays at the last one */
         FLAG_BIT_1000 = 0x1000,
@@ -362,9 +362,15 @@ public:
 
     int calcCorner(sceVu0IVECTOR *pCorner);     /* the four corners on the screen and g_EspCornerQ; returns the depth, below 0: not to be seen. GUESS: the names of both */
     int calcCornerFlat(sceVu0IVECTOR *pCorner); /* the same without the camera: the place is one on the screen */
-    void addOt(int z, void *pPacket, int unknown); /* puts a packet into the drawing list. GUESS: the name */
-    /* the same for a picture that changes what is drawn so far; copy: 1 or 2, addScreenCopy behind or in front of it in the list */
-    void addOt(int z, void *pPacket, int unknown, int copy, int unknown2);
+    /* when addScreenCopy runs, before the packet of addOt is drawn or after it (what is added later to a list is drawn first). GUESS: the names */
+    enum eCopy
+    {
+        COPY_BEFORE = 1,
+        COPY_AFTER = 2
+    };
+    void addOt(int z, void *pPacket, void *pLast); /* puts the packets up to pLast into the drawing list, 0: only the one. GUESS: the name */
+    /* the same for a picture that changes what is drawn so far; copy: eCopy */
+    void addOt(int z, void *pPacket, void *pLast, int copy, int notUsed);
     inline void setAlphaReg(PACKET_REG *pReg);            /* by m_BlendId */
     void step();      /* the work of one frame: the picture, the colour, the movement. GUESS: the name */
     int stepColor();  /* 1: it is gone now. GUESS: the name */
@@ -488,11 +494,11 @@ public:
             m_Flag &= ~FLAG_LOOP_PAT;
         }
     }
-    void setBit200(int on) {
+    void setScreenSize(int on) {
         if (on) {
-            m_Flag |= FLAG_BIT_200;
+            m_Flag |= FLAG_SCREEN_SIZE;
         } else {
-            m_Flag &= ~FLAG_BIT_200;
+            m_Flag &= ~FLAG_SCREEN_SIZE;
         }
     }
     void setSpeedRate(int on) {

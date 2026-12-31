@@ -241,10 +241,10 @@ void esp18::Trans() {
     putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0));
     switch (m_DrawType) {
     case 1:
-        addOt(z, pPacket, 0, 1, 0);
+        addOt(z, pPacket, 0, COPY_BEFORE, 0);
         break;
     case 2:
-        addOt(z, pPacket, 0, 2, 0);
+        addOt(z, pPacket, 0, COPY_AFTER, 0);
         break;
     default:
         addOt(z, pPacket, 0);
