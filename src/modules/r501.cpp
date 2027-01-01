@@ -49,6 +49,21 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_SCORE = 0x1002,
+    MESS_BONUS = 0x1003,
+    MESS_TOTAL = 0x1004,
+    MESS_MEDICINE = 0x1005
+};
+
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_SPLASH = 80,
+    SE_UFO_ENTER = 240,
+    SE_UFO_FALL = 241
+};
+
 /* The room is the deck of a ship. A lever starts a game with a cannon: the enemies' ship is to be hit, and something else that flies by.
    What is left of the enemies' ship decides how many enemies come over; then the bosses are there. */
 
@@ -174,7 +189,7 @@ public:
             }
             m_Alpha = 0.0f;
             m_Timer = m_IsStraight ? 8.0f : 30.0f;
-            Snd.SeCall(SE_BLK_2, 240, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_UFO_ENTER, -1, -1, 0, 0);
         case STATE_ENTER:
             m_Pos.y -= 0.125f;
             m_Alpha += (1.0f - m_Alpha) * 0.3f;
@@ -232,7 +247,7 @@ public:
             m_RotZ = fpuFraction(m_RotZ + 0.08726646f);
             if (m_Pos.y <= 0.0f) {
                 SetEffectPos(eEffDataType_Core, eEffId_55, 0, WorldPosition(), 2.0f, -1);
-                Snd.SeCall(SE_BLK_2, 80, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_SPLASH, -1, -1, 0, 0);
                 m_Alpha = 0.0f;
                 m_IsFallen = 1;
                 m_State = STATE_WAIT;
@@ -266,7 +281,7 @@ public:
             m_Alpha = 1.0f;
             m_State = STATE_FALL;
             CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_UFO_END;
-            Snd.SeCall(SE_BLK_2, 241, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_UFO_FALL, -1, -1, 0, 0);
         } else if (m_State == STATE_FLY) {
             m_State = STATE_LEAVE_START;
         }
@@ -641,12 +656,12 @@ public:
         m_pWork[WORK_CLEAR_GOLD] = id->getIDWork(26);
         m_pWork[WORK_TOTAL] = id->getIDWork(27);
         m_pWork[WORK_HIT_TEXT] = id->getIDWork(13);
-        m_pWork[WORK_HIT_TEXT]->m_MessageNo = 0x1002;
+        m_pWork[WORK_HIT_TEXT]->m_MessageNo = MESS_SCORE;
         m_pWork[WORK_UFO_TEXT] = id->getIDWork(32);
         m_pWork[WORK_CLEAR_TEXT] = id->getIDWork(11);
-        m_pWork[WORK_CLEAR_TEXT]->m_MessageNo = 0x1003;
+        m_pWork[WORK_CLEAR_TEXT]->m_MessageNo = MESS_BONUS;
         m_pWork[WORK_TOTAL_TEXT] = id->getIDWork(10);
-        m_pWork[WORK_TOTAL_TEXT]->m_MessageNo = 0x1004;
+        m_pWork[WORK_TOTAL_TEXT]->m_MessageNo = MESS_TOTAL;
         m_pWork[WORK_CLEAR] = id->getIDWork(8);
     }
     void show(int no) { m_pWork[no]->show(); }
@@ -844,10 +859,10 @@ public:
                         m_IsDead = 1;
                         if (info->m_Flag & AK_HIT_INFO::FLAG_WATER) {
                             SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
-                            Snd.SeCall(SE_BLK_2, 80, -1, -1, 0, 0);
+                            Snd.SeCall(SE_BLK_ROOM, SE_SPLASH, -1, -1, 0, 0);
                         } else {
                             SetEffectPos(eEffDataType_Core, eEffId_12, 0, hit, 2.0f, -1);
-                            Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
+                            Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, -1, -1, 0, 0);
                         }
                         *m_pObj->m_pPos = V0001;
                     }
@@ -972,7 +987,7 @@ public:
         if (!shell->m_IsHit) {
             if (m_pShip->isHit(shell->getPos())) {
                 SetEffectPos(eEffDataType_Core, eEffId_12, 0, shell->getPos(), 2.0f, -1);
-                Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, -1, -1, 0, 0);
                 m_pShip->m_Ship.addDamage();
                 if (m_pShip->m_Ship.m_Damage >= DAMAGE_MAX) {
                     m_pShip->sink();
@@ -985,7 +1000,7 @@ public:
         if (!shell->m_IsHit) {
             if (m_pUFO->isHit(shell->getPos())) {
                 SetEffectPos(eEffDataType_Core, eEffId_12, 0, shell->getPos(), 2.0f, -1);
-                Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, -1, -1, 0, 0);
                 m_pUFO->addDamage();
                 m_pUFO->damage();
                 shell->m_IsHit = 1;
@@ -1050,7 +1065,7 @@ public:
                 }
             }
             if (i < SHELL_NUM) {
-                Snd.SeCall(SE_BLK_0, 260, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_SHOT, -1, -1, 0, 0);
                 cannon.m_Wait = 1;
                 cannon.m_Reload = 35;
                 cannon.m_pShell[i] = new Shell(CannonPosition, cannon.getShellSpeed(), pRoom->m_pShell[i]);
@@ -1632,7 +1647,7 @@ void cR501::EmControlTask(cR501 *room) {
             SetEffectParts(eEffDataType_Room, eEffId_1, room->m_pShip->m_pParts[0], -2, -room->m_pShip->m_Ship.m_Start.x,
                            -room->m_pShip->m_Ship.m_Start.y, -room->m_pShip->m_Ship.m_Start.z, 1.0f, -1);
         }
-        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
         Sce()->sleep(30);
         Sce()->waitCam();
         Sce()->endSoftEvent();
@@ -1801,7 +1816,7 @@ void cR501::VillagerTask(cR501 *room) {
         unit.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
         unit.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
     }
-    unit.m_Mess.m_MessNo = 0x1005;
+    unit.m_Mess.m_MessNo = MESS_MEDICINE;
     g_SceAt.addUnitData(&unit, SCE_PRIORITY_1, 0, -1);
     while (!em.isDead() && room->m_IsVillager) {
         cVec pos(em.getPos());

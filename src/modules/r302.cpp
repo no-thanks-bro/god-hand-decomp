@@ -20,6 +20,12 @@
 #include "types.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_TRAP = 0,
+    AT_TRAP_BOSS = 1 /* where the boss stands then */
+};
+
 /* the boss opens the gates for two others; he fights on when they are dead */
 class cR302 {
 public:
@@ -125,7 +131,7 @@ static void startEvent14() {
 }
 
 static void checkTrap() {
-    while (g_SceAt.isHit(0, SCE_HIT_IN) != 1 || g_EmManage.CkPlCatched() || g_EmManage.m_SlotWait > 0) {
+    while (g_SceAt.isHit(AT_TRAP, SCE_HIT_IN) != 1 || g_EmManage.CkPlCatched() || g_EmManage.m_SlotWait > 0) {
         Sce()->sleep(1);
     }
     cEmWrap em0(0); /* not used */
@@ -146,7 +152,7 @@ static void checkTrap() {
         }
         boss.setSuspend(false);
         cVec pos;
-        g_SceAt.getCenterPos(1, pos);
+        g_SceAt.getCenterPos(AT_TRAP_BOSS, pos);
         boss.setPos(pos, -1.5707964f);
         bossEm->setR302Switch();
         Sce()->setCam("A00");
@@ -202,8 +208,8 @@ static void setDoor(u16 mode) {
         case DOOR_CLOSE:
             Room()->m_pDoor0->setClose();
             Room()->m_pDoor1->setClose();
-            Snd.SeCall(SE_BLK_2, 130, *Room()->m_pDoor0, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_2, 130, *Room()->m_pDoor1, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *Room()->m_pDoor0, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *Room()->m_pDoor1, 0, 0, 0, 0);
             break;
         case DOOR_OPEN_FIX:
             Room()->m_pDoor0->setOpenFix();
@@ -212,8 +218,8 @@ static void setDoor(u16 mode) {
         case DOOR_OPEN:
             Room()->m_pDoor0->setOpen();
             Room()->m_pDoor1->setOpen();
-            Snd.SeCall(SE_BLK_2, 132, *Room()->m_pDoor0, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_2, 132, *Room()->m_pDoor1, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *Room()->m_pDoor0, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *Room()->m_pDoor1, 0, 0, 0, 0);
             break;
         }
     }

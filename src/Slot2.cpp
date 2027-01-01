@@ -159,7 +159,7 @@ void Slot2::moveBet() {
         if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_READY) && bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_READY) &&
             bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_READY)) {
             if (m_BetNum == 0 && (Sys.m_Key.m_Push & KEY_SLOT2_CANCEL)) {
-                Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
                 setStep(STEP_END);
             } else if (Sys.m_Key.m_Push & KEY_SLOT_BET) {
                 if (m_BetNum < BET_MAX) {
@@ -167,7 +167,7 @@ void Slot2::moveBet() {
                         m_BetNum++;
                         CoreSave.subGold(m_Payout[PAYOUT_PRICE]);
                         dispBet();
-                        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
                     }
                 }
             } else if (Sys.m_Key.m_Push & KEY_SLOT2_CANCEL) {
@@ -175,14 +175,14 @@ void Slot2::moveBet() {
                     m_BetNum--;
                     CoreSave.addGold(m_Payout[PAYOUT_PRICE], false);
                     dispBet();
-                    Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
                 }
             } else if (m_BetNum != 0 && (Sys.m_Key.m_Push & KEY_SLOT2_START)) {
                 setStep(STEP_START);
             } else if (Sys.m_Key.m_Push & KEY_SLOT_HELP) {
                 m_Id.setLight(SlotId::LIGHT_ON);
                 m_Timer = 15;
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_SubStep++;
             }
         }
@@ -219,7 +219,7 @@ void Slot2::moveStart() {
         if (bitTest(m_Stick.m_Flag, SlotStick::FLAG_DOWN)) {
             cVec pos;
             m_Reel[REEL_L].getPos(pos);
-            m_RotSe = Snd.SeCall(SE_BLK_2, SE_ROT, pos.v, 0, 0);
+            m_RotSe = Snd.SeCall(SE_BLK_ROOM, SE_ROT, pos.v, 0, 0);
             if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_READY)) {
                 m_Reel[REEL_L].setStep(SlotReelBase::STEP_START);
             }
@@ -522,7 +522,7 @@ void Slot2::movePrize777() {
             m_AddNum = m_Payout[PAYOUT_777] / PAY_GOLD_LARGE;
             cVec pos;
             m_Reel[REEL_L].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
+            m_PrizeSe = Snd.SeCall(SE_BLK_ROOM, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
@@ -633,7 +633,7 @@ void Slot2::movePrizeBar() {
             m_AddNum = m_Payout[PAYOUT_BAR] / PAY_GOLD_LARGE;
             cVec pos;
             m_Reel[REEL_L].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
+            m_PrizeSe = Snd.SeCall(SE_BLK_ROOM, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;
@@ -680,7 +680,7 @@ void Slot2::movePrizeSmall() {
             }
             cVec pos;
             m_Reel[REEL_L].getPos(pos);
-            m_PrizeSe = Snd.SeCall(SE_BLK_2, SE_PRIZE, pos.v, 0, 0);
+            m_PrizeSe = Snd.SeCall(SE_BLK_ROOM, SE_PRIZE, pos.v, 0, 0);
             m_SubStep2++;
         }
         break;

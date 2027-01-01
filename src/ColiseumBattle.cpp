@@ -317,7 +317,7 @@ void ColiseumBattle::MoveBattle() {
 void ColiseumBattle::MoveClear() {
     switch (m_Step) {
     case CLEAR_INIT:
-        Snd.SeCall(SE_BLK_0, SE_NO_WIN, CamWork()->m_Pos, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_WIN, CamWork()->m_Pos, 0, 0);
         m_Id.SetClear(1);
         m_Wait = 60;
         m_Step++;
@@ -394,7 +394,7 @@ void ColiseumBattle::MoveClear() {
             m_Wait = 30;
             m_Step++;
         } else {
-            Snd.SeCall(SE_BLK_0, SE_NO_COUNT, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_COUNT, -1, -1, 0, 0);
             CoreSave.setGold(CoreSave.getGold() + BONUS_STEP);
             m_BonusCount--;
         }
@@ -632,8 +632,8 @@ void ColiseumBattle::SetFenceHit(const cVec &pos, const cVec &dir) {
         if (m_pFenceDmg[m_FenceDmgNum]) {
             SetEffectPos(eEffDataType_Core, eEffId_57, 0, pos, 1.0f, -1);
             cVec se = pos;
-            Snd.SeCall(SE_BLK_2, SE_NO_FENCE_1, se, 0, 0);
-            Snd.SeCall(SE_BLK_2, SE_NO_FENCE_2, se, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_NO_FENCE_1, se, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_NO_FENCE_2, se, 0, 0);
             m_pFenceDmg[m_FenceDmgNum]->SetDamageCollOffset(pos);
             m_pFenceDmg[m_FenceDmgNum]->SetDmgGiveHitVec(dir);
             m_pFenceDmg[m_FenceDmgNum]->SetDamageCollFlashActive(true, 1);
@@ -1721,7 +1721,7 @@ void ColiseumBattleId::MoveReady() {
                 m_Parts[ID_READY_LIGHT].SetColorAnimNormal(color, 10);
                 m_Parts[ID_READY].SetScaleAnimNormal(1.0f, 2.5f, 10);
                 m_Parts[ID_READY_LIGHT].SetScaleAnimNormal(1.0f, 2.0f, 10);
-                Snd.SeCall(SE_BLK_2, SE_NO_READY, CamWork()->m_Pos, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_NO_READY, CamWork()->m_Pos, 0, 0);
                 m_ReadyTimer = 10;
                 m_ReadyStep++;
             } else {

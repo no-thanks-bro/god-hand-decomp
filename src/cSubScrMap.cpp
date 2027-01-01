@@ -619,7 +619,7 @@ void cSubScrMap::controlMenu() {
         m_NextId = SUB_SCR_BACK;
     }
     if (Sys.m_Key.m_Push & KEY_MENU_START) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         m_NextId = SUB_SCR_NONE;
     }
 }
@@ -630,16 +630,16 @@ void cSubScrMap::controlClear() {
     }
     if (m_Cursor3 == PL_SELECT) {
         if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Select--;
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Select++;
         }
         m_Select = LOOP_NO(m_Select, 0, SELECT_NUM - 1);
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_NextId = SUB_SCR_NONE;
             switch (m_Select) {
             case SELECT_SAVE:
@@ -664,11 +664,11 @@ void cSubScrMap::controlClear() {
 
 void cSubScrMap::controlCasino() {
     if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         m_Select--;
     }
     if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         m_Select++;
     }
     if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
@@ -677,7 +677,7 @@ void cSubScrMap::controlCasino() {
         m_Select = LOOP_NO(m_Select, 0, SELECT_NUM - 1);
     }
     if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-        Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_NextId = SUB_SCR_NONE;
         switch (m_Select) {
         case SELECT_SAVE:

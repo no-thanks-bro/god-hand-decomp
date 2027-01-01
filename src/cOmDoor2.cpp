@@ -46,7 +46,7 @@ void cOmDoor2::R0_open() {
         } else {
             m_Sub.initMove3_y(this, -1, cVec(0.0f, 0.0f, 0.0f), -0.02f, -m_OpenHeight, 0.0f);
         }
-        Snd.SeCall(SE_BLK_2, 186, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 186, -1, -1, 0, 0);
         m_IsMove = 1;
         m_Rno1 = MOVE_WAIT;
         m_Rno2 = 0;

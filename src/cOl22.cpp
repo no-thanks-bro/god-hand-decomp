@@ -52,13 +52,13 @@ void cOl22::R0_open() {
             m_Rno1 = MOVE_TURN;
             m_Rno2 = 0;
             m_Rno3 = 0;
-            Snd.SeCall(SE_BLK_2, 31, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 31, -1, -1, 0, 0);
         }
         m_Timer--;
         break;
     case MOVE_TURN:
         if (!m_Sub.move()) {
-            Snd.SeCall(SE_BLK_2, 32, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 32, -1, -1, 0, 0);
             m_IsOpen = 1;
             m_IsMove = 0;
             m_Timer = 15;

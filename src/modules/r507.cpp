@@ -14,6 +14,15 @@
 #include "types.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_ROOM1 = 0,
+    AT_ROOM2 = 2,
+    AT_ROAD1 = 3,
+    AT_EM_SET = 4,
+    AT_EM_GOTO = 5
+};
+
 /* enemies who come out of two rooms and down the road; the wind moves the washing on the lines */
 class cR507 {
 public:
@@ -91,12 +100,12 @@ void cR507::Move() {
 
 void cR507::TrigRoom1Task() {
     cR507 *room = Room();
-    while (g_SceAt.isHit(0, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    while (g_SceAt.isHit(AT_ROOM1, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     cEmWrap em0(0);
     cEmWrap em1(1);
     g_EmSet.setEm(em0.m_No);
@@ -120,12 +129,12 @@ void cR507::TrigRoom1Task() {
 
 void cR507::TrigRoom2Task() {
     cR507 *room = Room();
-    while (g_SceAt.isHit(2, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    while (g_SceAt.isHit(AT_ROOM2, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     cEmWrap em0(10);
     cEmWrap em1(11);
     g_EmSet.setEm(em0.m_No);
@@ -149,7 +158,7 @@ void cR507::TrigRoom2Task() {
 
 void cR507::TrigRoad1Task() {
     cR507 *room = Room();
-    while (g_SceAt.isHit(3, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
+    while (g_SceAt.isHit(AT_ROAD1, SCE_HIT_IN) != 1 || room->m_IsRoom1 || room->m_IsRoom2 || room->m_IsRoad1) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -184,7 +193,7 @@ int cR507::NumberEm() {
 }
 
 void cR507::Trig4Task() {
-    while (g_SceAt.isHit(4, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EM_SET, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em0(12);
@@ -197,7 +206,7 @@ void cR507::Trig4Task() {
 }
 
 void cR507::Trig5Task() {
-    while (g_SceAt.isHit(5, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EM_GOTO, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em0(6);

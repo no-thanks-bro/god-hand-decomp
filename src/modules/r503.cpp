@@ -3,6 +3,7 @@
 #include "cCoreSave.h"
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
+#include "cMessage.h"
 #include "cObjBaseArray.h"
 #include "cPlBase.h"
 #include "cRoomSave.h"
@@ -15,6 +16,18 @@
 #include "stdio.h"
 #include "types.h"
 #include "vec.h"
+
+/* the areas of the room */
+enum {
+    AT_ENEMIES = 2,
+    AT_GOTO = 6,
+    AT_CHECK_POINT = 11
+};
+
+/* the ways out of the room */
+enum {
+    JUMP_DOOR = 2
+};
 
 /* the same place as the room r501, later: what was broken there stays broken */
 class cR503 {
@@ -66,7 +79,7 @@ cR503::cR503() {
     Sce()->taskExec(Trig2Task, -1);
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOOR_OPEN)) {
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(2), -1, (void *)DoorTask, this, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)DoorTask, this, AREA_TRG_NONE);
     }
     Sce()->taskExec(Trig6Task, -1);
 }
@@ -93,7 +106,7 @@ void cR503::Trig2Task() {
         cVec(-22.88f, 1.97f, -19.19f)
     };
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_ENEMIES)) {
-        while (g_SceAt.isHit(2, SCE_HIT_IN) != 1 || CoreSave.getKeyNum() <= 0) {
+        while (g_SceAt.isHit(AT_ENEMIES, SCE_HIT_IN) != 1 || CoreSave.getKeyNum() <= 0) {
             Sce()->sleep(1);
         }
         Sce()->waitEventStartOk();
@@ -102,7 +115,7 @@ void cR503::Trig2Task() {
         cEmWrap em4(4);
         cEmWrap em5(5);
         Sce()->setCam("A00");
-        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
         g_EmSet.setEm(em3.m_No);
         g_EmSet.setEm(em4.m_No);
         g_EmSet.setEm(em5.m_No);
@@ -135,17 +148,17 @@ void cR503::DoorTask(cR503 *room) {
     if (CoreSave.getKeyNum() > 0) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DOOR_OPEN;
         CoreSave.setKeyNum(0);
-        Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-        Sce()->execUpCut(0x300B, (const char *)0, false, 0, 1);
-        g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(2));
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+        Sce()->execUpCut(cMessage::TEXT_UNLOCKED, (const char *)0, false, 0, 1);
+        g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR));
     } else {
-        Sce()->execUpCut(0x300C, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(cMessage::TEXT_LOCKED, (const char *)0, false, 0, 1);
     }
     Sce()->exit();
 }
 
 void cR503::Trig6Task() {
-    while (g_SceAt.isHit(6, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_GOTO, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em0(0);
@@ -158,7 +171,7 @@ void cR503::Trig6Task() {
 }
 
 void cR503::KeyTask() {
-    while (g_SceAt.isHit(11, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CHECK_POINT;

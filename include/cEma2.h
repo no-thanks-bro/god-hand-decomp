@@ -155,7 +155,7 @@ public:
         DATA_ESCAPE_DIE = 96,
         DATA_ESCAPE_DIE_END = 98 /* replaced by DATA_DIE at once */
     };
-    /* GUESS: the names of the sounds. VOICE_...: of SE_BLK_EM, SE2_...: of SE_BLK_2, the others of SE_BLK_0 */
+    /* GUESS: the names of the sounds. VOICE_...: of SE_BLK_EM, SE2_...: of SE_BLK_ROOM, the others of SE_BLK_CORE */
     enum {
         SE_HIT = 10,
         SE_BLOW = 0x96,     /* setDamage */

@@ -25,6 +25,20 @@
 #include "types.h"
 #include "vec.h"
 
+/* layers of the scenery */
+enum {
+    LAYER_BOX = 2
+};
+
+/* the free words of the room */
+enum { FREE_FIRST_NUM = 3 }; /* how many of the first enemies fight already */
+
+/* the texts of the room */
+enum {
+    MESS_LOCKED = 0x1000,
+    MESS_UNLOCKED = 0x1001
+};
+
 /* A room with two parts; the enemies of a part are there only while the player is in it. In the first part he has to beat
    them before their two bombs go off. */
 class cR204 {
@@ -113,7 +127,7 @@ static void taskPartBomb(void *arg) {
     }
     cOmBase *body = objbaseArray.SearchOM("dy_30");
     if (mode == 0 && !(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BATTLE)) {
-        Fade.start(0, 10, 0, 0, 0xFF000000, 0);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 0);
         Sce()->taskExec(taskBattle, -1);
         if (body) {
             body->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
@@ -147,7 +161,7 @@ static void taskPartBomb(void *arg) {
             box->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
     }
-    displayScrollLayer(2, false);
+    displayScrollLayer(LAYER_BOX, false);
     if (mode == 0) {
         SaveManager()->setCheckPoint(false, 0, 0);
     }
@@ -205,7 +219,7 @@ static void taskPartBox(void *arg) {
             box->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         }
     }
-    displayScrollLayer(2, true);
+    displayScrollLayer(LAYER_BOX, true);
     if (mode == 0) {
         SaveManager()->setCheckPoint(false, 0, 0);
     }
@@ -264,14 +278,14 @@ static void taskBattle() {
                 for (u32 i = 0; i < 3; i++) {
                     g_EmSet.setEm(first[i]->m_No);
                     first[i]->SetRaderType(4);
-                    if (i == g_RoomSave.getFree(3)) {
+                    if (i == g_RoomSave.getFree(FREE_FIRST_NUM)) {
                         first[i]->StartAction();
                     }
                 }
                 for (u32 i = 0; i < 3; i++) {
                     g_EmSet.setEm(second[i]->m_No);
                 }
-                g_RoomSave.getFree(3)++;
+                g_RoomSave.getFree(FREE_FIRST_NUM)++;
                 Room()->m_pBomb[0]->setFire();
                 state++;
                 timer = 450;
@@ -281,14 +295,14 @@ static void taskBattle() {
             if (timer > 0) {
                 timer--;
             }
-            if (first[g_RoomSave.getFree(3)]->CkActive()) {
+            if (first[g_RoomSave.getFree(FREE_FIRST_NUM)]->CkActive()) {
                 timer = 0;
             }
             if (timer == 0) {
-                if (!first[g_RoomSave.getFree(3)]->CkActive()) {
-                    first[g_RoomSave.getFree(3)]->StartAction();
+                if (!first[g_RoomSave.getFree(FREE_FIRST_NUM)]->CkActive()) {
+                    first[g_RoomSave.getFree(FREE_FIRST_NUM)]->StartAction();
                 }
-                g_RoomSave.getFree(3)++;
+                g_RoomSave.getFree(FREE_FIRST_NUM)++;
                 state = BATTLE_MAIN;
             }
             break;
@@ -302,8 +316,8 @@ static void taskBattle() {
                 Sce()->taskExec(taskWonEvent, -1);
                 state++;
             } else {
-                if ((u32)g_RoomSave.getFree(3) < 3 && getFirstEmNum() < 2) {
-                    first[g_RoomSave.getFree(3)++]->StartAction();
+                if ((u32)g_RoomSave.getFree(FREE_FIRST_NUM) < 3 && getFirstEmNum() < 2) {
+                    first[g_RoomSave.getFree(FREE_FIRST_NUM)++]->StartAction();
                 }
                 if (num >= 4 && !isGoto) {
                     if (!em3.CkActive()) {
@@ -361,7 +375,7 @@ static void taskStartEvent() {
     while (!Sce()->isEventStartOk()) {
         Sce()->sleep(1);
     }
-    Fade.start(0, 10, 0, 0, 0, 0);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0, 0);
     Event.playStartWait(44);
     cEmWrap em(13);
     g_EmSet.setEm(em.m_No);
@@ -450,11 +464,11 @@ static void taskDoor() {
         return;
     }
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
     CoreSave.setKeyNum(0);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DOOR;
     g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR));

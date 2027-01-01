@@ -10,6 +10,14 @@
 #include "cSceAtManager.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_EM_0 = 7,
+    AT_EM_1 = 8,
+    AT_CHECK_POINT = 10,
+    AT_SCENE = 12
+};
+
 /* enemies who come when the player reaches certain places */
 class cR509 {
 public:
@@ -53,7 +61,7 @@ void cR509::Move() {
 
 void cR509::Trig7_8Task() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_SAVED)) {
-        while (g_SceAt.isHit(12, SCE_HIT_IN) != 1) {
+        while (g_SceAt.isHit(AT_SCENE, SCE_HIT_IN) != 1) {
             Sce()->sleep(1);
         }
         Sce()->waitEventStartOk();
@@ -66,7 +74,7 @@ void cR509::Trig7_8Task() {
         Sce()->waitCam();
         Sce()->endSoftEvent();
     }
-    while (g_SceAt.isHit(7, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EM_0, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     {
@@ -75,7 +83,7 @@ void cR509::Trig7_8Task() {
         em0.setGoto(cVec(-9.6f, 4.86f, 56.5f), EM00_GOTO_0, 0, 999999.9f);
         em1.setGoto(cVec(-9.6f, 4.86f, 54.5f), EM00_GOTO_0, 0, 999999.9f);
     }
-    while (g_SceAt.isHit(8, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EM_1, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em(17);
@@ -84,7 +92,7 @@ void cR509::Trig7_8Task() {
 }
 
 void cR509::Trig10Task() {
-    while (g_SceAt.isHit(10, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_CHECK_POINT, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_SAVED;

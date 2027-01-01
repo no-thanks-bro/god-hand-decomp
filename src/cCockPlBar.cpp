@@ -209,7 +209,7 @@ void cCockPlBar::move() {
     m_pWork[WORK_HEAT]->m_ScaleX = m_HeatRateDisp;
     if (m_HeatRate - m_HeatRateDisp >= 0.05f && !(m_Flag & FLAG_HEAT_SE)) {
         if (m_Flag & FLAG_HEAT_UP) {
-            m_HeatSe = Snd.SeCall(SE_BLK_0, 355, -1, -1, 0, 0);
+            m_HeatSe = Snd.SeCall(SE_BLK_CORE, 355, -1, -1, 0, 0);
             m_Flag |= FLAG_HEAT_SE;
         }
     }
@@ -281,10 +281,10 @@ void cCockPlBar::move() {
             m_pLevelWork[LEVEL_WORK_CHANGE]->show();
             LevelChangeCount++;
             if (level < m_Level) {
-                Snd.SeCall(SE_BLK_0, SE_NO_LOSE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_LOSE, -1, -1, 0, 0);
                 setLevelDown(true);
             } else if (level > m_Level) {
-                Snd.SeCall(SE_BLK_0, SE_NO_WIN, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_WIN, -1, -1, 0, 0);
                 setLevelDown(false);
             }
             m_Level = level;

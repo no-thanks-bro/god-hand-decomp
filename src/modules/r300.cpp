@@ -23,6 +23,17 @@
 #include "Sys.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_DOOR = 1
+};
+
+/* the texts of the room */
+enum {
+    MESS_LOCKED = 0x1000,
+    MESS_UNLOCKED = 0x1001
+};
+
 /* A yard with four spinning machines that go along rows of points. When enough enemies are dead a double door opens and
    more come out of it; one of the last ones has the key for the way out. */
 class cR300 {
@@ -103,9 +114,9 @@ void R300PreInit() {
 
 void R300Init() {
     Room() = new cR300;
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_DOOR));
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_KEY)) {
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)taskLockedDoor, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskLockedDoor, 0, AREA_TRG_NONE);
     }
     g_DataManager.loadWait(OBJ_ID_OMB3, RoomHeap, true);
     Sce()->taskExec(taskCountDead, -1);
@@ -263,13 +274,13 @@ static void taskMachines() {
 
 static void taskLockedDoor() {
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
     CoreSave.setKeyNum(0);
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
-    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(1));
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
+    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR));
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_KEY;
     Sce()->exit();
 }
@@ -443,7 +454,7 @@ static void setDoors(int isOpen, bool isFix) {
             doorR->setLock(true);
             if (!isFix) {
                 cVec pos(37.1f, 1.0f, 97.8f);
-                Snd.SeCall(SE_BLK_2, 50, &pos.x, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, 50, &pos.x, 0, 0);
             }
         } else {
             doorL->setLock(false);
@@ -454,7 +465,7 @@ static void setDoors(int isOpen, bool isFix) {
             doorR->setLock(true);
             if (!isFix) {
                 cVec pos(37.1f, 1.0f, 97.8f);
-                Snd.SeCall(SE_BLK_2, 50, &pos.x, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, 50, &pos.x, 0, 0);
             }
         }
     }

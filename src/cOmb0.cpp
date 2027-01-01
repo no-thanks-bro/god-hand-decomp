@@ -72,9 +72,9 @@ void cOmb0::R1_roll() {
         }
         f32 damage = m_pDamage->m_Damage;
         if (damage < 30.0f) {
-            Snd.SeCall(SE_BLK_2, 110, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 110, *this, 0, 0, 0, 0);
         } else {
-            Snd.SeCall(SE_BLK_2, 111, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 111, *this, 0, 0, 0, 0);
         }
         /* a strong blow counts more for each point */
         f32 power = 0.0f;
@@ -140,7 +140,7 @@ void cOmb0::R1_roll() {
         }
     } else {
         if (m_Speed.magnitudeSq() >= 0.1f * 0.1f) {
-            m_RollSeId = (eSndId)Snd.SeCall(SE_BLK_2, 113, *this, 0, 0, 0, 0);
+            m_RollSeId = (eSndId)Snd.SeCall(SE_BLK_ROOM, 113, *this, 0, 0, 0, 0);
             m_IsRollSe = 1;
         }
     }

@@ -20,7 +20,7 @@ enum {
     PAY_UNIT = 10 /* so much of a prize is paid in each frame */
 };
 
-/* the sounds, of SE_BLK_2 */
+/* the sounds, of SE_BLK_ROOM */
 enum {
     SE_CARD_MOVE = 0,
     SE_CARD_OPEN = 1

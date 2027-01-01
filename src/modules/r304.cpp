@@ -23,6 +23,17 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_DOOR = 1
+};
+
+/* the texts of the room */
+enum {
+    MESS_LOCKED = 0x1000,
+    MESS_UNLOCKED = 0x1001
+};
+
 /* A house with two double doors: enemies come out of them and later up with the lift. A lever opens the way to the
    next room. */
 class cR304 {
@@ -95,9 +106,9 @@ void R304Init() {
     Room() = new cR304;
     cOm53 *lift = (cOm53 *)CreateObj(OBJ_ID_OM53, OBJ_ID_NONE);
     Room()->m_pLift = lift;
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_DOOR));
     g_SceAt.SetEnable(g_SceAt.getJumpPointAt(2));
-    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)taskLockedDoor, 0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskLockedDoor, 0, AREA_TRG_NONE);
     Sce()->taskExec(taskCountDead, -1);
     Sce()->taskExec(taskCheckStart, -1);
     cOmBase *roof = objbaseArray.SearchOM("yane1");
@@ -312,7 +323,7 @@ static void taskDoors() {
         em1.SetKeepPos(pos);
         em1.setSuspend(false);
         cEmBase *pEm = g_EmManage.GetEm(em0.m_No);
-        Snd.SeCall(SE_BLK_2, 50, *pEm, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, *pEm, 0, 0, 0, 0);
         Sce()->setCam("A00");
         Sce()->waitCam();
     }
@@ -327,7 +338,7 @@ static void taskDoors() {
         em0.SetKeepPos(pos);
         em0.setSuspend(false);
         cEmBase *pEm = g_EmManage.GetEm(em0.m_No);
-        Snd.SeCall(SE_BLK_2, 52, *pEm, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 52, *pEm, 0, 0, 0, 0);
         Sce()->setCam("A01");
         Sce()->waitCam();
     }
@@ -390,7 +401,7 @@ static void setDoorA(int isOpen, int isScene) {
             doorR->setOpen(DOOR_OPEN_MINUS, !isScene);
             doorR->setLock(true);
             if (isScene) {
-                Snd.SeCall(SE_BLK_2, 13, *doorL, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, *doorL, 0, 0, 0, 0);
             }
         } else {
             doorL->setLock(false);
@@ -415,7 +426,7 @@ static void setDoorB(int isOpen, int isScene) {
             doorR->setOpen(DOOR_OPEN_MINUS, !isScene);
             doorR->setLock(true);
             if (isScene) {
-                Snd.SeCall(SE_BLK_2, 13, *doorR, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, *doorR, 0, 0, 0, 0);
             }
         } else {
             doorL->setLock(false);
@@ -464,13 +475,13 @@ static void taskLever() {
 
 static void taskLockedDoor() {
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
         Sce()->endSoftEvent();
         Sce()->exit();
     }
     CoreSave.setKeyNum(0);
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
-    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(1));
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
+    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR));
     Sce()->exit();
 }

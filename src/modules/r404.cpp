@@ -19,6 +19,13 @@
 #include "types.h"
 #include "vec.h"
 
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_LAMP = 184,
+    SE_DOOR = 185,
+    SE_SWITCH = 187
+};
+
 /* A hall with presses that follow the player. Three switches with a lamp each open the gate; the first two that are
    pushed bring enemies. */
 class cR404 {
@@ -199,9 +206,9 @@ static void taskCheckPoint() {
 
 /* the switch of the double door */
 static void taskDoor() {
-    Sce()->execUpCut(0x3006, (const char *)0, false, 0, 1);
-    if (getMessage()->m_Answer == 0) {
-        Snd.SeCall(SE_BLK_2, 187, -1, -1, 0, 0);
+    Sce()->execUpCut(cMessage::TEXT_ASK_SWITCH, (const char *)0, false, 0, 1);
+    if (getMessage()->m_Answer == cMessage::ANSWER_YES) {
+        Snd.SeCall(SE_BLK_ROOM, SE_SWITCH, -1, -1, 0, 0);
     } else {
         Sce()->exit();
     }
@@ -213,7 +220,7 @@ static void taskDoor() {
     g_SceAt.SetDisable(AT_DOOR);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
-    Snd.SeCall(SE_BLK_2, 185, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_DOOR, -1, -1, 0, 0);
     Sce()->sleep(15);
     setDoor(1, false);
     Sce()->waitCam();
@@ -276,15 +283,15 @@ static void setNextEm() {
 }
 
 static void taskLamp0() {
-    Sce()->execUpCut(0x3006, (const char *)0, false, 0, 1);
-    if (getMessage()->m_Answer != 0) {
+    Sce()->execUpCut(cMessage::TEXT_ASK_SWITCH, (const char *)0, false, 0, 1);
+    if (getMessage()->m_Answer != cMessage::ANSWER_YES) {
         Sce()->exit();
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LAMP_0;
     g_SceAt.SetDisable(AT_LAMP_0);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
-    Snd.SeCall(SE_BLK_2, 184, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_LAMP, -1, -1, 0, 0);
     Sce()->sleep(15);
     cObj *lamp = scrArray.SearchScroll("lamp0");
     if (lamp) {
@@ -298,15 +305,15 @@ static void taskLamp0() {
 }
 
 static void taskLamp1() {
-    Sce()->execUpCut(0x3006, (const char *)0, false, 0, 1);
-    if (getMessage()->m_Answer != 0) {
+    Sce()->execUpCut(cMessage::TEXT_ASK_SWITCH, (const char *)0, false, 0, 1);
+    if (getMessage()->m_Answer != cMessage::ANSWER_YES) {
         Sce()->exit();
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LAMP_1;
     g_SceAt.SetDisable(AT_LAMP_1);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
-    Snd.SeCall(SE_BLK_2, 184, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_LAMP, -1, -1, 0, 0);
     Sce()->sleep(15);
     cObj *lamp = scrArray.SearchScroll("lamp1");
     if (lamp) {
@@ -320,15 +327,15 @@ static void taskLamp1() {
 }
 
 static void taskLamp2() {
-    Sce()->execUpCut(0x3006, (const char *)0, false, 0, 1);
-    if (getMessage()->m_Answer != 0) {
+    Sce()->execUpCut(cMessage::TEXT_ASK_SWITCH, (const char *)0, false, 0, 1);
+    if (getMessage()->m_Answer != cMessage::ANSWER_YES) {
         Sce()->exit();
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LAMP_2;
     g_SceAt.SetDisable(AT_LAMP_2);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
-    Snd.SeCall(SE_BLK_2, 184, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_LAMP, -1, -1, 0, 0);
     Sce()->sleep(15);
     cObj *lamp = scrArray.SearchScroll("lamp2");
     if (lamp) {

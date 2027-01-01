@@ -553,13 +553,13 @@ void cSubScrWaza::control() {
     switch (m_Cursor) {
     case STEP_COMBO:
         if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Select++;
         } else if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Select--;
         } else if (Sys.m_Key.m_Push & (KEY_MENU_LEFT | KEY_MENU_RIGHT)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Page ^= 1;
         }
         if (m_Page == PAGE_COMBO) {
@@ -580,7 +580,7 @@ void cSubScrWaza::control() {
             }
         }
         if ((Sys.m_Key.m_Push & KEY_MENU_CLEAR) && m_Select >= 4 && m_Page == PAGE_COMBO) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             switch (m_Select) {
             case 4:
                 CoreSave.setComboMax(COMBO_SQUARE, 4);
@@ -594,7 +594,7 @@ void cSubScrWaza::control() {
         }
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_Select != SELECT_BACK) {
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 int skill;
                 if (m_Page == PAGE_KEY) {
                     skill = CoreSave.getCombo(m_Select + 1, 0);
@@ -625,12 +625,12 @@ void cSubScrWaza::control() {
                 }
                 m_Cursor = STEP_LIST;
             } else {
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_NextId = SUB_SCR_BACK;
                 m_Cursor = STEP_END;
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_NextId = SUB_SCR_BACK;
             m_Cursor = STEP_END;
         }
@@ -643,7 +643,7 @@ void cSubScrWaza::control() {
                 m_ListKind--;
             }
             m_ListKind = LOOP_NO(m_ListKind, 0, LIST_KIND_NUM - 1);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             switch (m_ListKind) {
             case 0:
                 g_SkillList.RenewList(cSkillListManager::LIST_HAVE);
@@ -706,7 +706,7 @@ void cSubScrWaza::control() {
             m_Top = 0;
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Line++;
             if (m_Line >= LINE_NUM || m_Line >= g_SkillList.getNum()) {
                 m_Line = LINE_NUM - 1;
@@ -718,7 +718,7 @@ void cSubScrWaza::control() {
             }
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Line--;
             if (m_Line < 0) {
                 m_Line = 0;
@@ -739,7 +739,7 @@ void cSubScrWaza::control() {
             }
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_RIGHT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Top += LINE_NUM;
             if (m_Top + LINE_NUM > g_SkillList.getNum() && m_Line != g_SkillList.getNum() - 1 && m_Line != LINE_NUM - 1
                 && m_Top - LINE_NUM != g_SkillList.getNum()) {
@@ -759,7 +759,7 @@ void cSubScrWaza::control() {
             }
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_LEFT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Top -= LINE_NUM;
             if (m_Top < 0) {
                 if (m_Line) {
@@ -782,10 +782,10 @@ void cSubScrWaza::control() {
         }
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_Page == PAGE_COMBO && CoreSave.getComboMax(COMBO_SQUARE) <= m_Select && m_pListWork[LIST_NAME + m_Line]->m_TexNo == TEX_NAME_SET) {
-                Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
                 break;
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             if (m_pListWork[LIST_NAME + m_Line]->m_TexNo == TEX_NAME_SET) {
                 int isFound = 0;
                 for (u32 i = 0; i < CoreSave.getComboMax(COMBO_SQUARE); i++) {
@@ -845,13 +845,13 @@ void cSubScrWaza::control() {
             g_SkillList.dropNewData(m_Top + m_Line);
         }
         if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Cursor = STEP_COMBO;
         }
         break;
     }
     if (Sys.m_Key.m_Push & KEY_MENU_START) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         setNext();
         m_Cursor = STEP_END;
     }

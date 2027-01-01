@@ -187,20 +187,20 @@ void cSubScrGodReel::control() {
     switch (m_Cursor) {
     case STATE_PLACE:
         if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Row--;
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Row++;
         }
         if ((Sys.m_Key.m_Onon & (KEY_MENU_LEFT | KEY_MENU_RIGHT)) && m_Row != ROW_BACK) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Column ^= 1;
         }
         m_Row = LOOP_NO(m_Row, ROW_BACK, ROW_NUM - 1);
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             if (m_Row != ROW_BACK) {
                 m_Cursor = STATE_COMMAND;
             } else {
@@ -208,13 +208,13 @@ void cSubScrGodReel::control() {
             }
         }
         if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             back();
         }
         break;
     case STATE_COMMAND:
         if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Line--;
             if (m_Line < 0) {
                 m_Line = 0;
@@ -230,7 +230,7 @@ void cSubScrGodReel::control() {
             }
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Line++;
             if (m_Line >= LINE_NUM) {
                 m_Line = LINE_NUM - 1;
@@ -243,20 +243,20 @@ void cSubScrGodReel::control() {
         }
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_pWork[WORK_LINE + m_Line]->m_TexNo == TEX_COMMAND) {
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 CoreSave.setReelCommand(m_Row + m_Column * ROW_NUM, CommandTable[m_Command[m_Line + m_LineTop]]);
             } else {
-                Snd.SeCall(SE_BLK_0, SE_NO_BEEP, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_BEEP, -1, -1, 0, 0);
             }
         }
         if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Cursor = STATE_PLACE;
         }
         break;
     }
     if (Sys.m_Key.m_Push & KEY_MENU_START) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         m_NextId = SUB_SCR_NONE;
     }
 }

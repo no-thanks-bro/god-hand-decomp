@@ -109,12 +109,12 @@ void cOmb3::Move() {
     if (moveBegin()) {
         if (checkDamage(m_pDamageTake)) {
             if (m_Hp <= 0) {
-                Snd.SeCall(SE_BLK_2, 137, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, 137, *this, 0, 0, 0, 0);
                 m_Rno0 = R0_BREAK;
                 m_Rno1 = 0;
                 bitOn(m_OmStat, OM_STAT_BREAK);
             } else {
-                Snd.SeCall(SE_BLK_2, 142, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, 142, *this, 0, 0, 0, 0);
             }
             startHit();
         }
@@ -204,7 +204,7 @@ void cOmb3::R0_spin() {
         m_SpinTime = m_SpinTimeMin + limitInt(Rnd(), 0, 6) * 10;
         m_Rno1 = SPIN_START;
         m_Rno2 = SPEED_UP;
-        m_SeId = Snd.SeCall(SE_BLK_2, 171, *this, 0, 0, 0, 0);
+        m_SeId = Snd.SeCall(SE_BLK_ROOM, 171, *this, 0, 0, 0, 0);
     }
     case SPIN_START:
         m_Speed += m_SpeedUp * g_EmManage.GetSpeedRate() * Sys.m_SpeedRate;
@@ -426,7 +426,7 @@ int cOmb3::moveToPoint() {
 }
 
 void cOmb3::startHit() {
-    Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
     setMeshColorFromLayer(LAYER_WHOLE, 1.0f, 0.0f, 0.0f);
     m_HitTime = 4;
     if (m_Rno0 == R0_WAIT) {

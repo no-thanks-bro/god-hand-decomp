@@ -41,7 +41,7 @@ void cOme9::R0_wait() {
 void cOme9::R0_swell() {
     switch (m_Rno1) {
     case SWELL_INIT:
-        Snd.SeCall(SE_BLK_2, 8, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 8, *this, 0, 0, 0, 0);
         SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
         m_Rno1 = SWELL_MOTION;
         m_Rno2 = 0;
@@ -72,7 +72,7 @@ void cOme9::R0_swell() {
 void cOme9::R0_break() {
     switch (m_Rno1) {
     case BREAK_INIT:
-        Snd.SeCall(SE_BLK_2, 9, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 9, *this, 0, 0, 0, 0);
         setAllPiece();
         breakCommon();
         m_Timer = 30;

@@ -262,7 +262,7 @@ void cOm5a::R0_wait() {
                 m_ShakeTimer = 8;
                 m_ShakePosY = m_pPos->y;
             }
-            Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
         }
     }
     updateMesh();
@@ -333,7 +333,7 @@ void cOm5a::R1_bite() {
         if (m_JawAng >= PI / 2.0f) {
             if (m_pDamageGive) {
                 m_pDamageGive->SetDamageCollFlashActive(true, 2);
-                Snd.SeCall(SE_BLK_0, 273, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, 273, *this, 0, 0, 0, 0);
             }
             m_Rno2 = 5;
             m_Rno3 = 0;
@@ -432,7 +432,7 @@ void cOm5a::R0_open() {
             m_Rno1 = 3;
             m_Rno2 = 0;
             m_Rno3 = 0;
-            Snd.SeCall(SE_BLK_2, 132, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 132, *this, 0, 0, 0, 0);
         }
         m_Timer--;
         break;
@@ -471,12 +471,12 @@ void cOm5a::R0_close() {
         m_Rno1 = 1;
         m_Rno2 = 0;
         m_Rno3 = 0;
-        Snd.SeCall(SE_BLK_2, 130, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 130, *this, 0, 0, 0, 0);
     case 1:
         if (!m_Sub.move()) {
             m_IsOpen = 0;
             m_IsActive = 0;
-            Snd.SeCall(SE_BLK_2, 131, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 131, *this, 0, 0, 0, 0);
             setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;

@@ -15,6 +15,11 @@
 #include "types.h"
 #include "vec.h"
 
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_GONDOLA = 0x10E
+};
+
 /* the gondola: the player leaves the stage in it */
 class cR800 {
 public:
@@ -49,7 +54,7 @@ void cR800::startEvent8B() {
 
 void cR800::execGondola() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 270, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_GONDOLA, -1, -1, 0, 0);
     Sce()->setCam("A00");
     ((pl00 *)Getplayer())->setEventWait();
     pl00 *pl = (pl00 *)Getplayer();
@@ -79,7 +84,7 @@ void cR800::execGondola() {
             sub.move();
             Sce()->sleep(1);
         }
-        Fade.start(0, 10, 0, 0, 0xFF000000, 30);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
         for (u32 i = 0; i < 30; i++) {
             sub.move();
             Sce()->sleep(1);

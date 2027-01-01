@@ -16,6 +16,16 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_HOSTAGE = 0x1000
+};
+
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_BARK = 200
+};
+
 /* one of the small dogs that run about in the room */
 class cR305_Chihuahua {
 public:
@@ -136,7 +146,7 @@ static void taskMess() {
         g_SceAt.AtDataReset(AT_MESS);
         Sce()->exit();
     }
-    Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_HOSTAGE, (const char *)0, false, 0, 1);
     Sce()->exit();
 }
 
@@ -245,7 +255,7 @@ void cR305_Chihuahua::Exec02() {
             m_Step = 1;
         } else {
             if (Rnd() % 7 == 0) {
-                Snd.SeCall(SE_BLK_2, 200, *m_pObj, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_BARK, *m_pObj, 0, 0, 0, 0);
             }
             m_pObj->SetMotionRun();
             m_Step = 2;
@@ -254,7 +264,7 @@ void cR305_Chihuahua::Exec02() {
     case 1:
         if (m_pObj->isMotionEnd()) {
             if (Rnd() % 7 == 0) {
-                Snd.SeCall(SE_BLK_2, 200, *m_pObj, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_BARK, *m_pObj, 0, 0, 0, 0);
             }
             m_pObj->SetMotionRun();
             m_Step++;

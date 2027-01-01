@@ -221,7 +221,7 @@ void Poker::StepBet() {
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_LEFT | KEY_LIST_RIGHT)) {
             m_Game.SetBetState(POKER_STATE_ON);
             m_Game.SetBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             if (m_Bet != 0) {
                 SetStep(STEP_DEAL);
             } else {
@@ -230,7 +230,7 @@ void Poker::StepBet() {
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             m_Game.SetBetState(POKER_STATE_ON);
             m_Game.SetBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_MAX_BET);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_Bet < m_MaxBet && CoreSave.getGold() >= BET_UNIT) {
@@ -247,7 +247,7 @@ void Poker::StepBet() {
                 }
                 bitOff(m_Flag, FLAG_MAX_BET);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             if (m_Bet > 0) {
                 CoreSave.addGold(BET_UNIT, false);
@@ -262,7 +262,7 @@ void Poker::StepBet() {
                 m_Game.SetBetBlink(false);
                 SetStep(STEP_EXIT);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         }
         break;
     }
@@ -280,12 +280,12 @@ void Poker::StepMaxBet() {
         if (Sys.m_Key.m_Onon & (KEY_LIST_LEFT | KEY_LIST_RIGHT)) {
             m_Game.SetMaxBetState(POKER_STATE_ON);
             m_Game.SetMaxBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_EXIT);
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             m_Game.SetMaxBetState(POKER_STATE_ON);
             m_Game.SetMaxBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_BET);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             while (m_Bet < m_MaxBet && CoreSave.getGold() >= BET_UNIT) {
@@ -301,7 +301,7 @@ void Poker::StepMaxBet() {
                 m_Game.SetPrizeOffDisp(false);
                 SetStep(STEP_DEAL);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             if (m_Bet > 0) {
                 CoreSave.addGold(BET_UNIT, false);
@@ -316,7 +316,7 @@ void Poker::StepMaxBet() {
                 m_Game.SetMaxBetBlink(false);
                 SetStep(STEP_EXIT);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         }
         break;
     }
@@ -337,11 +337,11 @@ void Poker::StepDeal() {
                 m_Game.SetDealBlink(false);
                 SetStep(STEP_BET);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             m_Game.SetDealState(POKER_STATE_ON);
             m_Game.SetDealBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_EXIT);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             m_Game.SetDealBlink(false);
@@ -349,7 +349,7 @@ void Poker::StepDeal() {
             m_Game.SetMaxBetState(POKER_STATE_OFF);
             m_Game.SetExitState(POKER_STATE_OFF);
             SetStep(STEP_DEAL_CARD);
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             CoreSave.addGold(BET_UNIT, false);
             m_Bet -= BET_UNIT;
@@ -361,7 +361,7 @@ void Poker::StepDeal() {
                 m_Game.SetPrizeOffDisp(true);
                 SetStep(STEP_BET);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         }
         break;
     }
@@ -382,7 +382,7 @@ void Poker::StepExit() {
                 m_Game.SetExitBlink(false);
                 SetStep(STEP_MAX_BET);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             m_Game.SetExitState(POKER_STATE_ON);
             m_Game.SetExitBlink(false);
@@ -391,13 +391,13 @@ void Poker::StepExit() {
             } else {
                 SetStep(STEP_BET);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             CoreSave.addGold(m_Bet, false);
             m_Bet = 0;
             m_Game.SetBet(0);
             SetStep(STEP_END);
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             if (m_Bet > 0) {
                 CoreSave.addGold(BET_UNIT, false);
@@ -412,7 +412,7 @@ void Poker::StepExit() {
             } else {
                 SetStep(STEP_END);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         }
         break;
     }
@@ -451,7 +451,7 @@ void Poker::StepDealCard() {
     case SUB_DEAL_START:
         m_pCard[0]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         m_Timer = HAND_MOVE_FRAMES;
-        Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
         m_SubStep++;
         break;
     case SUB_DEAL_MOVE_0: {
@@ -463,7 +463,7 @@ void Poker::StepDealCard() {
         if (m_Timer == 0) {
             m_pCard[1]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             m_Timer = HAND_MOVE_FRAMES;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
             m_SubStep++;
         } else {
             m_Timer--;
@@ -478,7 +478,7 @@ void Poker::StepDealCard() {
         m_pCard[1]->m_pObj->m_pPos->y = y;
         if (m_Timer == 0) {
             m_pCard[2]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[2]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[2]->m_pObj, 0, 0, 0, 0);
             m_Timer = HAND_MOVE_FRAMES;
             m_SubStep++;
         } else {
@@ -494,7 +494,7 @@ void Poker::StepDealCard() {
         m_pCard[2]->m_pObj->m_pPos->y = y;
         if (m_Timer == 0) {
             m_pCard[3]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[3]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[3]->m_pObj, 0, 0, 0, 0);
             m_Timer = HAND_MOVE_FRAMES;
             m_SubStep++;
         } else {
@@ -510,7 +510,7 @@ void Poker::StepDealCard() {
         m_pCard[3]->m_pObj->m_pPos->y = y;
         if (m_Timer == 0) {
             m_pCard[4]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[4]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[4]->m_pObj, 0, 0, 0, 0);
             m_Timer = HAND_MOVE_FRAMES;
             m_SubStep++;
         } else {
@@ -533,7 +533,7 @@ void Poker::StepDealCard() {
     }
     case SUB_DEAL_OPEN:
         for (int i = 0; i < HAND_CARD_NUM; i++) {
-            Snd.SeCall(SE_BLK_2, SE_CARD_OPEN, *m_pCard[i]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_OPEN, *m_pCard[i]->m_pObj, 0, 0, 0, 0);
             m_pCard[i]->Open(true);
         }
         m_SubStep++;
@@ -600,7 +600,7 @@ void Poker::StepHold() {
             }
             m_pCard[m_Cursor]->m_pObj->m_pPos->y = CardPos[m_Cursor].y + 0.01f;
             m_Game.SetCursorDisp(m_Cursor, true);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Onon & KEY_LIST_LEFT) {
             m_Cursor--;
             if (m_Cursor < 0) {
@@ -617,7 +617,7 @@ void Poker::StepHold() {
             }
             m_pCard[m_Cursor]->m_pObj->m_pPos->y = CardPos[m_Cursor].y + 0.01f;
             m_Game.SetCursorDisp(m_Cursor, true);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         }
         if (Sys.m_Key.m_Onon & KEY_LIST_DOWN) {
             for (int i = 0; i < HAND_CARD_NUM; i++) {
@@ -631,7 +631,7 @@ void Poker::StepHold() {
             m_Game.SetCursorDisp(m_Cursor, false);
             m_Game.SetDealState(POKER_STATE_LIGHT);
             m_Game.SetDealBlink(true);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_SubStep++;
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (bitTest(m_pCard[m_Cursor]->m_Flag, PokerCard::FLAG_HOLD)) {
@@ -641,7 +641,7 @@ void Poker::StepHold() {
                 bitOn(m_pCard[m_Cursor]->m_Flag, PokerCard::FLAG_HOLD);
                 m_Game.SetHoldState(m_Cursor, PokerGameId::HOLD_ON);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         }
         break;
     case SUB_HOLD_DEAL:
@@ -659,7 +659,7 @@ void Poker::StepHold() {
             m_pCard[m_Cursor]->m_pObj->m_pPos->y = CardPos[m_Cursor].y + 0.01f;
             m_Game.SetDealState(POKER_STATE_ON);
             m_Game.SetDealBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_SubStep--;
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             for (int i = 0; i < HAND_CARD_NUM; i++) {
@@ -685,7 +685,7 @@ void Poker::StepHold() {
             } else {
                 SetStep(STEP_CHANGE_CARD);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         }
         break;
     }
@@ -694,7 +694,7 @@ void Poker::StepHold() {
 void Poker::StepChangeCard() {
     switch (m_SubStep) {
     case SUB_CHANGE_INIT:
-        Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
         m_Timer = CARD_AWAY_FRAMES;
         m_SubStep++;
         break;
@@ -726,7 +726,7 @@ void Poker::StepChangeCard() {
     case SUB_CHANGE_START_0:
         if (!bitTest(m_pCard[0]->m_Flag, PokerCard::FLAG_HOLD)) {
             m_pCard[0]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
         }
         m_Timer = HAND_MOVE_FRAMES;
         m_SubStep++;
@@ -750,7 +750,7 @@ void Poker::StepChangeCard() {
     case SUB_CHANGE_START_1:
         if (!bitTest(m_pCard[1]->m_Flag, PokerCard::FLAG_HOLD)) {
             m_pCard[1]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
             m_Timer = HAND_MOVE_FRAMES;
         }
         m_SubStep++;
@@ -774,7 +774,7 @@ void Poker::StepChangeCard() {
     case SUB_CHANGE_START_2:
         if (!bitTest(m_pCard[2]->m_Flag, PokerCard::FLAG_HOLD)) {
             m_pCard[2]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[2]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[2]->m_pObj, 0, 0, 0, 0);
             m_Timer = HAND_MOVE_FRAMES;
         }
         m_SubStep++;
@@ -798,7 +798,7 @@ void Poker::StepChangeCard() {
     case SUB_CHANGE_START_3:
         if (!bitTest(m_pCard[3]->m_Flag, PokerCard::FLAG_HOLD)) {
             m_pCard[3]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[3]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[3]->m_pObj, 0, 0, 0, 0);
             m_Timer = HAND_MOVE_FRAMES;
         }
         m_SubStep++;
@@ -822,7 +822,7 @@ void Poker::StepChangeCard() {
     case SUB_CHANGE_START_4:
         if (!bitTest(m_pCard[4]->m_Flag, PokerCard::FLAG_HOLD)) {
             m_pCard[4]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[4]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[4]->m_pObj, 0, 0, 0, 0);
             m_Timer = HAND_MOVE_FRAMES;
         }
         m_SubStep++;
@@ -849,7 +849,7 @@ void Poker::StepChangeCard() {
             if (!bitTest(m_pCard[i]->m_Flag, PokerCard::FLAG_HOLD)) {
                 m_pCard[i]->Open(true);
             }
-            Snd.SeCall(SE_BLK_2, SE_CARD_OPEN, *m_pCard[i]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_OPEN, *m_pCard[i]->m_pObj, 0, 0, 0, 0);
         }
         m_SubStep++;
         break;
@@ -933,18 +933,18 @@ void Poker::StepWin() {
                 m_Select = SELECT_YES;
                 m_Double.SetAskCursor(true);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             m_Select = SELECT_NO;
             m_Double.SetAskCursor(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             m_Game.SetDealState(POKER_STATE_ON);
             m_Double.SetAskDisp(false);
             m_Double.SetAskCursor(false);
             m_Double.SetAskCursorMove(false);
             m_Game.SetResultMove(m_Hand, POKER_MOVE_AWAY);
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_Wait = 20;
             m_SubStep++;
         }
@@ -1021,7 +1021,7 @@ void Poker::StepClearCard() {
     case SUB_CLEAR_START:
         if (IsWaitEnd()) {
             for (int i = 0; i < HAND_CARD_NUM; i++) {
-                Snd.SeCall(SE_BLK_2, SE_CARD_OPEN, *m_pCard[i]->m_pObj, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_CARD_OPEN, *m_pCard[i]->m_pObj, 0, 0, 0, 0);
             }
             m_Timer = CARD_AWAY_FRAMES;
             m_SubStep++;
@@ -1117,7 +1117,7 @@ void Poker::StepDoubleCard() {
         break;
     case SUB_DOUBLE_CARD_START:
         m_pCard[0]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-        Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
         m_Game.SetOtType(OT_TYPE_BEHIND);
         m_Timer = HAND_MOVE_FRAMES;
         m_SubStep++;
@@ -1139,7 +1139,7 @@ void Poker::StepDoubleCard() {
     case SUB_DOUBLE_CARD_OPEN:
         if (IsWaitEnd()) {
             m_pCard[0]->Open(true);
-            Snd.SeCall(SE_BLK_2, SE_CARD_OPEN, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_OPEN, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
             m_SubStep++;
         }
         break;
@@ -1183,9 +1183,9 @@ void Poker::StepDoubleSelect() {
                 m_Double.SetLowState(PokerDoubleId::STATE_ON);
                 m_Double.SetLowBlink(false);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_Double.SetHighBlink(false);
             m_Double.SetLowBlink(false);
             m_SubStep++;
@@ -1226,7 +1226,7 @@ void Poker::StepDoubleOpen() {
         break;
     case SUB_DOUBLE_CARD_START:
         m_pCard[1]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-        Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
         m_Timer = HAND_MOVE_FRAMES;
         m_SubStep++;
         break;
@@ -1247,7 +1247,7 @@ void Poker::StepDoubleOpen() {
     case SUB_DOUBLE_CARD_OPEN:
         if (IsWaitEnd()) {
             m_pCard[1]->Open(true);
-            Snd.SeCall(SE_BLK_2, SE_CARD_OPEN, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_OPEN, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
             m_SubStep++;
         }
         break;
@@ -1348,11 +1348,11 @@ void Poker::StepDoubleWin() {
                 m_Select = SELECT_YES;
                 m_Double.SetAskCursor(true);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             m_Select = SELECT_NO;
             m_Double.SetAskCursor(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_Select == SELECT_YES) {
                 m_Double.SetResultMove(PokerDoubleId::RESULT_WIN, POKER_MOVE_AWAY);
@@ -1365,13 +1365,13 @@ void Poker::StepDoubleWin() {
             }
             m_Double.SetAskDisp(false);
             m_Double.SetAskCursorMove(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         }
         break;
     case SUB_DOUBLE_WIN_CARD_START:
         if (IsWaitEnd()) {
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
             m_Timer = CARD_AWAY_FRAMES;
             m_SubStep++;
         }
@@ -1472,11 +1472,11 @@ void Poker::StepDoubleDraw() {
                 m_Select = SELECT_YES;
                 m_Double.SetAskCursor(true);
             }
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             m_Select = SELECT_NO;
             m_Double.SetAskCursor(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_Select == SELECT_YES) {
                 m_Double.SetResultMove(PokerDoubleId::RESULT_DRAW, POKER_MOVE_AWAY);
@@ -1489,13 +1489,13 @@ void Poker::StepDoubleDraw() {
             }
             m_Double.SetAskDisp(false);
             m_Double.SetAskCursorMove(false);
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         }
         break;
     case SUB_DOUBLE_DRAW_CARD_START:
         if (IsWaitEnd()) {
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
             m_Timer = CARD_AWAY_FRAMES;
             m_SubStep++;
         }
@@ -1543,8 +1543,8 @@ void Poker::StepDoubleEnd() {
         break;
     case SUB_DOUBLE_END_CARD_START:
         if (IsWaitEnd()) {
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[0]->m_pObj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_CARD_MOVE, *m_pCard[1]->m_pObj, 0, 0, 0, 0);
             m_Timer = CARD_AWAY_FRAMES;
             m_SubStep++;
         }

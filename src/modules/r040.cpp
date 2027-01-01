@@ -351,7 +351,7 @@ static void taskResult() {
                 CoreSave.setGold(CoreSave.getGold() + num * unit);
                 break;
             }
-            Snd.SeCall(SE_BLK_0, 357, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_COUNT, -1, -1, 0, 0);
             prize -= PRIZE_STEP;
             num--;
             Room()->m_Id.PrizeDisp(true, prize);
@@ -655,7 +655,7 @@ static void taskStage7() {
                         Sce()->sleep(1);
                     }
                     wait = 300.0f;
-                    Snd.SeCall(SE_BLK_2, 260, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GROUP, -1, -1, 0, 0);
                     cEmWrap em(Room()->m_NextEm);
                     g_EmSet.setEm(em.m_No);
                     em.setAlphaMode(false);
@@ -819,7 +819,7 @@ static void setEm(cEmWrap **ems, const int *no, int num) {
         }
         Sce()->sleep(1);
     }
-    Snd.SeCall(SE_BLK_2, 260, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GROUP, -1, -1, 0, 0);
     for (i = 0; i < num; i++) {
         g_EmSet.setEm(ems[i]->m_No);
         ems[i]->setAlphaMode(false);
@@ -874,7 +874,7 @@ static void taskRule() {
 
 static void taskColiseum() {
     Room()->m_Battle.Initialize();
-    Fade.start(0, 10, 0, 0xFF000000, 0, 1);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 1);
     while (1) {
         Room()->m_Battle.Main();
         Sce()->sleep(1);

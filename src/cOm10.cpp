@@ -81,7 +81,7 @@ void cOm10::R0_wait() {
 void cOm10::R0_damage() {
     switch (m_Rno1) {
     case 0:
-        Snd.SeCall(SE_BLK_2, 7, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 7, *this, 0, 0, 0, 0);
         m_Speed = m_BreakSpeed;
         m_Speed = m_Speed.normalize();
         m_Speed *= 0.04f;
@@ -120,7 +120,7 @@ void cOm10::R0_break() {
         cVec pos;
         pos = *getPos();
         SetEffectPos(eEffDataType_Core, eEffId_12, 0, pos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
         setAllPiece();
         if (m_pDamageGive) {
             m_pDamageGive->SetDamageCollFlashActive(true, 2);

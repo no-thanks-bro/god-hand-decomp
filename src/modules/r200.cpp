@@ -20,6 +20,20 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_DOOR_2 = 2,
+    JUMP_DOOR_3 = 3
+};
+
+/* the texts of the room */
+enum {
+    MESS_LOCKED_3 = 0x1000, /* the door 3 */
+    MESS_UNLOCKED_3 = 0x1001,
+    MESS_LOCKED_2 = 0x1002,
+    MESS_UNLOCKED_2 = 0x1003
+};
+
 /* where a catapult shoots at, and what switches it */
 struct CATAPULT_DATA {
     cVec m_Pos;     /* 0x00 */
@@ -223,7 +237,7 @@ static void taskOut(int isBack) {
         }
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_UNLOCK_3)) {
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(3), -1, (void *)taskLockedDoor3, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR_3), -1, (void *)taskLockedDoor3, 0, AREA_TRG_NONE);
     }
     setKeyItem();
     Sce()->exit();
@@ -290,7 +304,7 @@ static void taskIn(int isBack) {
     }
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_UNLOCK_2)) {
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(2), -1, (void *)taskLockedDoor2, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR_2), -1, (void *)taskLockedDoor2, 0, AREA_TRG_NONE);
     }
     setKeyItem();
     Sce()->exit();
@@ -403,7 +417,7 @@ static void taskCatapult() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Room()->m_Catapult[0].init(catapult_data[0]);
     Sce()->setCam("A00");
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     cEmWrap em0(12);
     cEmWrap em1(13);
     em0.setAlphaMode(false);
@@ -422,31 +436,31 @@ static void taskCatapult() {
 
 static void taskLockedDoor3() {
     if (CoreSave.getKeyNum() < 2) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED_3, (const char *)0, false, 0, 1);
         Sce()->exit();
         return;
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED_3, (const char *)0, false, 0, 1);
     g_RoomSave.getFree(FREE_KEY_NUM_3) += CoreSave.getKeyNum();
     CoreSave.setKeyNum(0);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_UNLOCK_3;
-    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(3));
+    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR_3));
     Sce()->exit();
 }
 
 static void taskLockedDoor2() {
     if (CoreSave.getKeyNum() < 3) {
-        Sce()->execUpCut(0x1002, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED_2, (const char *)0, false, 0, 1);
         Sce()->exit();
         return;
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1003, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED_2, (const char *)0, false, 0, 1);
     g_RoomSave.getFree(FREE_KEY_NUM_2) += CoreSave.getKeyNum();
     CoreSave.setKeyNum(0);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_UNLOCK_2;
-    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(2));
+    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR_2));
     Sce()->exit();
 }
 

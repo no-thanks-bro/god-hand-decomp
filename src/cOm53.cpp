@@ -191,7 +191,7 @@ int cOm53::moveEmOff() {
     if (m_OffNum == 0) {
         return 0;
     }
-    Snd.SeCall(SE_BLK_2, 51, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
     int start = m_OffNo;
     int num = m_OffNum;
     u32 no = start;

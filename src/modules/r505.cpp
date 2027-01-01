@@ -24,6 +24,13 @@
 #include "types.h"
 #include "vec.h"
 
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_BALL_LAND = 112,
+    SE_BEEP = 114,
+    SE_BEEP_LAST = 116
+};
+
 /* The player rolls a big ball along a floor that is live from time to time, until it falls into a hole. */
 class cR505 {
 public:
@@ -200,8 +207,8 @@ void cR505::ElectricTask(cR505 *room) {
                 g_SceAt.SetEnable(AT_FLOOR1);
                 g_SceAt.SetEnable(AT_FLOOR2);
                 if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
-                    Snd.SeCall(SE_BLK_2, 210, -1, -1, 0, 0);
-                    Snd.SeCall(SE_BLK_2, 211, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SHOCK_1, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SHOCK_2, -1, -1, 0, 0);
                 }
             }
         } else {
@@ -258,13 +265,13 @@ void cR505::ElectricTask(cR505 *room) {
             room->m_BeepTimer -= 1.0f;
             if (room->m_BeepTimer <= 0.0f) {
                 if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
-                    Snd.SeCall(SE_BLK_2, 114, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_BEEP, -1, -1, 0, 0);
                 }
                 room->m_BeepTimer = room->m_BeepTime;
             }
         } else if (room->m_BeepTime == -1.0f) {
             if (g_SceAt.isHit(AT_ROOM, SCE_HIT_IN) || room->m_IsDemo) {
-                Snd.SeCall(SE_BLK_2, 116, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_BEEP_LAST, -1, -1, 0, 0);
             }
             room->m_BeepTime = 0.0f;
         } else {
@@ -314,7 +321,7 @@ void cR505::HoleTask(cR505 *room) {
     while (!Sce()->isCamEnd() && !(room->m_pBall->m_pPos->y <= 10.52f)) {
         Sce()->sleep(1);
     }
-    Snd.SeCall(SE_BLK_2, 112, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_BALL_LAND, -1, -1, 0, 0);
     room->m_pBall->m_Speed = cVec(*(const cVec *)V0001);
     Sce()->sleep(15);
     cOmb0 *ball = room->m_pBall;

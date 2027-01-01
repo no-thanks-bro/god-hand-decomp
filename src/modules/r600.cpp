@@ -23,6 +23,21 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_ENEMIES_COME = 0x1000,
+    MESS_TOLD_YOU = 0x1001,
+    MESS_THANKS = 0x1002,
+    MESS_DOOR_OPENED = 0x1003,
+    MESS_PUNISHED = 0x1004,
+    MESS_LOOK_ALIKE = 0x1005
+};
+
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_GATE = 185
+};
+
 /* The first room of stage 6: two fights, a gate that the last enemy opens, and a third fight with a lift for the one who
    goes to the sliding door. */
 class cR600 {
@@ -169,7 +184,7 @@ static void taskStartEm() {
             cEmWrap em(61);
             em.StartAction();
             cEm00 *obj = EmManage().GetEm(em.getNo());
-            Snd.SeCall(SE_BLK_2, 105, *obj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 105, *obj, 0, 0, 0, 0);
             break;
         }
         Sce()->sleep(1);
@@ -181,7 +196,7 @@ static void taskStartEm() {
                 ems[i].StartAction();
             }
             cEm00 *obj = EmManage().GetEm(ems[1].getNo());
-            Snd.SeCall(SE_BLK_2, 106, *obj, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 106, *obj, 0, 0, 0, 0);
             break;
         }
         Sce()->sleep(1);
@@ -220,7 +235,7 @@ static void taskBattle1() {
     }
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     Room()->m_pDoor->setOpen();
     g_RoomSave.onFlag(ROOM_FLAG_DOOR);
     for (u32 i = 0; i < 2; i++) {
@@ -253,7 +268,7 @@ static void taskBattle1() {
     if (!human0.isDead()) {
         human0.SetEscPos(human0.getPos());
         human0.StartEscape();
-        Room()->m_Mess[0].m_MessNo = 0x1004;
+        Room()->m_Mess[0].m_MessNo = MESS_PUNISHED;
         Room()->m_Mess[0].m_EmNo = 15;
         setHmMess(&Room()->m_Mess[0]);
     }
@@ -261,9 +276,9 @@ static void taskBattle1() {
         human1.SetEscPos(human1.getPos());
         human1.StartEscape();
         if (!human0.isDead()) {
-            Room()->m_Mess[1].m_MessNo = 0x1005;
+            Room()->m_Mess[1].m_MessNo = MESS_LOOK_ALIKE;
         } else {
-            Room()->m_Mess[1].m_MessNo = 0x1004;
+            Room()->m_Mess[1].m_MessNo = MESS_PUNISHED;
         }
         Room()->m_Mess[1].m_EmNo = 16;
         setHmMess(&Room()->m_Mess[1]);
@@ -384,15 +399,15 @@ static void taskStartLeader() {
 static void taskLastEm() {
     cEmWrap ems[] = {7, 8, 11, 12, 17};
     waitEmDead(ems, 5);
-    int se = Snd.SeCall(SE_BLK_2, 190, -1, -1, 0, 0);
+    int se = Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_CALL, -1, -1, 0, 0);
     while (!Snd.SeEndCk((eSndId)se)) {
         Sce()->sleep(1);
     }
     cEmWrap last(18);
     g_EmSet.setEm(last.getNo());
     last.setDropItem(OBJ_ID_ITEM_GOLD_1000);
-    Snd.SeCall(SE_BLK_2, 192, -1, -1, 0, 0);
-    Snd.SeCall(SE_BLK_2, 193, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_1, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_2, -1, -1, 0, 0);
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
     last.setSuspend(false);
@@ -421,7 +436,7 @@ static void taskLiftBattle() {
         cEmWrap ems[] = {20, 21, 22, 23, 24, 25};
         Sce()->waitEventStartOk();
         Sce()->startSoftEvent(SOFT_EVENT_0);
-        Snd.SeCall(SE_BLK_2, 52, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 52, -1, -1, 0, 0);
         for (u32 i = 0; i < 6; i++) {
             g_EmSet.setEm(ems[i].getNo());
             ems[i].setSuspend(false);
@@ -473,18 +488,18 @@ static void taskSlide() {
     }
     if (!bitCk(&Sys.m_RoomWorkFlag, BIT_LIFT_END)) {
         if (!bitCk(&Sys.m_RoomWorkFlag, BIT_LIFT_BEGIN)) {
-            Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+            Sce()->execUpCut(MESS_ENEMIES_COME, (const char *)0, false, 0, 1);
             Sce()->taskExec(taskLiftBattle, -1);
             bitOn(Sys.m_RoomWorkFlag, BIT_LIFT_BEGIN);
         } else {
-            Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+            Sce()->execUpCut(MESS_TOLD_YOU, (const char *)0, false, 0, 1);
         }
         setSlide(SLIDE_CLOSE);
         while (isSlideOpen()) {
             Sce()->sleep(1);
         }
     } else {
-        Sce()->execUpCut(0x1002, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_THANKS, (const char *)0, false, 0, 1);
         setSlide(SLIDE_CLOSE);
         while (isSlideOpen()) {
             Sce()->sleep(1);
@@ -494,8 +509,8 @@ static void taskSlide() {
     if (!bitCk(&Sys.m_RoomWorkFlag, BIT_LIFT_END)) {
         Sce()->exit();
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1003, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_DOOR_OPENED, (const char *)0, false, 0, 1);
     g_SceAt.AtDataReset(AT_SLIDE);
     Sce()->exit();
 }
@@ -506,7 +521,7 @@ static void setGate(int mode) {
     if (doorL && doorR) {
         switch (mode) {
         case GATE_OPEN:
-            Snd.SeCall(SE_BLK_2, 185, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_GATE, -1, -1, 0, 0);
             doorL->setLock(false);
             doorR->setLock(false);
             doorL->setOpen(DOOR_OPEN_PLUS, false);

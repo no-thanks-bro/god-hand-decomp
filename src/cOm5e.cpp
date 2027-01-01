@@ -93,8 +93,8 @@ void cOm5e::moveSlide() {
                     if (m_pDamageTake) {
                         m_pDamageTake->SetDamageCollActive(true);
                     }
-                    Snd.SeCall(SE_BLK_2, 145, -1, -1, 0, 0);
-                    Snd.SeCall(SE_BLK_2, 146, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, 145, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, 146, -1, -1, 0, 0);
                 }
             } else {
                 m_pPos->y = pos.y - 0.0f;
@@ -116,7 +116,7 @@ void cOm5e::R0_wait() {
     if (checkDamage(m_pDamageTake) == 1) {
         setHp(1000);
         m_MutekiTime = 5.0f;
-        Snd.SeCall(SE_BLK_2, 45, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 45, *this, 0, 0, 0, 0);
         m_Rno1 = R1_HIT;
         m_Rno2 = 0;
         m_Rno3 = 0;
@@ -146,7 +146,7 @@ void cOm5e::R1_hit() {
         }
         m_EffTimer = 0;
         m_IsMove = 1;
-        Snd.SeCall(SE_BLK_2, 48, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 48, *this, 0, 0, 0, 0);
         m_Rno2 = 1;
         m_Rno3 = 0;
     }

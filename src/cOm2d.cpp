@@ -106,7 +106,7 @@ void cOm2d::R0_break() {
         cVec pos;
         pos = *getPos();
         SetEffectPos(eEffDataType_Core, eEffId_CC, 0, pos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_2, 0, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 0, *this, 0, 0, 0, 0);
         if (m_BrokenNum == 0) {
             breakGroup(GROUP_PART_0, GROUP_PART_0_PIECES);
             g_EmManage.CreateItem(*m_pPos, OBJ_ID_NONE, 0);

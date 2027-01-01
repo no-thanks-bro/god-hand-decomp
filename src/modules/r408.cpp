@@ -154,7 +154,7 @@ void cR408::checkEvent() {
         enemy->setSuspend(false);
     }
     Sce()->setCam("A02");
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     cObj *bridge = scrArray.SearchScroll("brdge");
     cOmSub sub;
     sub.initMove1_pos(bridge, -1, 60, cVec(0.0f, -3.0f, 0.0f), 0.2f, 0.2f);

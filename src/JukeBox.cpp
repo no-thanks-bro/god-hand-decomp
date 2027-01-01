@@ -101,7 +101,7 @@ void JukeBox::Execute() {
     u32 bgColor = Sys.m_BgColor;
     Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
     Game.m_NoSubScrTime = 30;
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     g_Sce->sleep(15);
     ((pl00 *)Getplayer())->reset();
     SetDispStop(1);
@@ -116,7 +116,7 @@ void JukeBox::Execute() {
     Game.m_NoSubScrTime = 30;
     Snd.BattleBgmAllPauseOff(20.0f);
     SetDispStop(0);
-    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     g_Sce->sleep(15);
     Fade.kill();
     Set_bg_mode(BG_MODE_COLOR, bgColor, bgColor >> 8, bgColor >> 16);
@@ -133,7 +133,7 @@ void JukeBox::Move() {
 void JukeBox::MoveStart() {
     m_ID.restartAnim();
     setRno(1, 1, 0, 0);
-    Fade.start(0, 10, 0, 0xFF000000, 0, 10);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 10);
     g_Sce->sleep(10);
 }
 
@@ -160,7 +160,7 @@ void JukeBox::MoveMain() {
 }
 
 void JukeBox::MoveEnd() {
-    Fade.start(0, 10, 0, 0, 0xFF000000, 10);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 10);
     g_Sce->sleep(10);
     m_IsEnd = 1;
 }
@@ -168,23 +168,23 @@ void JukeBox::MoveEnd() {
 void JukeBox::SelectPage() {
     if (Sys.m_Key.m_Onon & KEY_CURSOR_LEFT) {
         PrevPage();
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_RIGHT) {
         NextPage();
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_DOWN) {
         m_Cursor = 0;
         setRno1(CURSOR_BGM);
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_UP) {
         setRno1(CURSOR_END);
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_PAGE_PREV) {
         PrevPage();
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_PAGE_NEXT) {
         NextPage();
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     }
 }
 
@@ -210,7 +210,7 @@ void JukeBox::SelectBgm() {
                 }
             }
         }
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_RIGHT) {
         if (BgmNumTbl[m_Page] > LINE_NUM) {
             if (m_Cursor >= LINE_NUM) {
@@ -222,54 +222,54 @@ void JukeBox::SelectBgm() {
                 }
             }
         }
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_DOWN) {
         m_Cursor++;
         if (m_Cursor == LINE_NUM || m_Cursor == BgmNumTbl[m_Page]) {
             m_Cursor--;
             setRno1(CURSOR_END);
         }
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_UP) {
         m_Cursor--;
         if (m_Cursor == -1 || m_Cursor == LINE_NUM - 1) {
             m_Cursor++;
             setRno1(CURSOR_END);
         }
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_PAGE_PREV) {
         PrevPage();
         if (m_Cursor > BgmNumTbl[m_Page] - 1) {
             m_Cursor = BgmNumTbl[m_Page] - 1;
         }
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_PAGE_NEXT) {
         NextPage();
         if (m_Cursor > BgmNumTbl[m_Page] - 1) {
             m_Cursor = BgmNumTbl[m_Page] - 1;
         }
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     }
 }
 
 void JukeBox::SelectEnd() {
     if (Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) {
         setRno(2, 0, 0, 0);
-        Snd.SeCall(SE_BLK_0, SE_NO_BEEP, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_BEEP, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_DOWN) {
         m_Cursor = 0;
         setRno1(CURSOR_BGM);
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_UP) {
         m_Cursor = LINE_NUM - 1;
         setRno1(CURSOR_BGM);
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_PAGE_PREV) {
         PrevPage();
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_PAGE_NEXT) {
         NextPage();
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
     }
 }
 

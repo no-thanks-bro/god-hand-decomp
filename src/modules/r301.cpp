@@ -85,7 +85,7 @@ enum {
 
 enum { ITEM_BOX_NUM = 6 };
 
-enum { MESS_LOCKED = 0x1005 }; /* GUESS: what it says */
+enum { MESS_PLASTIC = 0x1005 }; /* all of it is false */
 
 static cR301 *pRoom;
 inline cR301 *&Room() { return pRoom; }
@@ -463,7 +463,7 @@ static void setExitDoor(int isOpen, int isMove) {
             if (isMove) {
                 doorL->setOpen();
                 doorR->setOpen();
-                Snd.SeCall(SE_BLK_2, 132, *doorL, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *doorL, 0, 0, 0, 0);
             } else {
                 doorL->setOpenFix();
                 doorR->setOpenFix();
@@ -472,7 +472,7 @@ static void setExitDoor(int isOpen, int isMove) {
             if (isMove) {
                 doorL->setClose();
                 doorR->setClose();
-                Snd.SeCall(SE_BLK_2, 130, *doorL, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *doorL, 0, 0, 0, 0);
                 Sce()->taskExec(taskExitDoorSound, -1);
             } else {
                 doorL->setCloseFix();
@@ -487,7 +487,7 @@ static void taskExitDoorSound() {
     Sce()->sleep(20);
     cOmDoor2 *door = (cOmDoor2 *)objbaseArray.SearchOM("doorA");
     if (door) {
-        Snd.SeCall(SE_BLK_2, 131, *door, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE_END, *door, 0, 0, 0, 0);
     }
     Sce()->exit();
 }
@@ -500,7 +500,7 @@ static void setCabinDoor(int isOpen, int isMove) {
             if (isMove) {
                 doorL->setOpen();
                 doorR->setOpen();
-                Snd.SeCall(SE_BLK_2, 132, *doorL, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *doorL, 0, 0, 0, 0);
             } else {
                 doorL->setOpenFix();
                 doorR->setOpenFix();
@@ -509,7 +509,7 @@ static void setCabinDoor(int isOpen, int isMove) {
             if (isMove) {
                 doorL->setClose();
                 doorR->setClose();
-                Snd.SeCall(SE_BLK_2, 130, *doorL, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *doorL, 0, 0, 0, 0);
                 Sce()->taskExec(taskCabinDoorSound, -1);
             } else {
                 doorL->setCloseFix();
@@ -524,7 +524,7 @@ static void taskCabinDoorSound() {
     Sce()->sleep(20);
     cOmDoor2 *door = (cOmDoor2 *)objbaseArray.SearchOM("doorC");
     if (door) {
-        Snd.SeCall(SE_BLK_2, 131, *door, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE_END, *door, 0, 0, 0, 0);
     }
     Sce()->exit();
 }
@@ -571,6 +571,6 @@ static void removeOl16() {
 }
 
 static void taskMessage() {
-    Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_PLASTIC, (const char *)0, false, 0, 1);
     Sce()->exit();
 }

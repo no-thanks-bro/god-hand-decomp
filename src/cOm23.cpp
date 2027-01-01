@@ -132,7 +132,7 @@ void cOm23::R0_damage() {
 void cOm23::R0_break() {
     switch (m_Rno1) {
     case BREAK_POST: {
-        Snd.SeCall(SE_BLK_2, 4, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
         switch (m_BreakPost) {
         case 0:
             breakGroup(GROUP_POST, GROUP_POST_PIECES);
@@ -170,7 +170,7 @@ void cOm23::R0_break() {
         if (m_BreakEffId) {
             SetEffectPos(m_BreakEffType, m_BreakEffId, 0, cVec(), 1.0f, -1);
         }
-        Snd.SeCall(SE_BLK_2, 4, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
         m_BreakSpeed.set(0.0f, 12.0f, 0.0f);
         m_Timer = 18;
         if (m_pDamageGive) {

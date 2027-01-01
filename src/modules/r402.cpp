@@ -14,6 +14,11 @@
 #include "rnd.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_TRAPPED = 0x1000
+};
+
 /* The enemies come in groups: the number of the dead ones is kept in the save of the room.
    After two the next two go to the player, after four three more come through a door. */
 class cR402 {
@@ -52,7 +57,7 @@ void R402Move() {
 }
 
 static void taskMess() {
-    Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_TRAPPED, (const char *)0, false, 0, 1);
     Sce()->exit();
 }
 
@@ -73,7 +78,7 @@ void cR402::checkEmSetG0() {
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     cEmWrap em0(6);
     cEmWrap em1(7);
     cEmWrap em2(8);

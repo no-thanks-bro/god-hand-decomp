@@ -15,6 +15,13 @@
 #include "setScrollFlagScrollLayer.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_EVENT = 0,
+    AT_ENEMY = 2,
+    AT_ITEM = 4
+};
+
 /* the game of quoits: three enemies hold a man, he can be saved */
 class cR500 {
 public:
@@ -66,7 +73,7 @@ void cR500::QuoitsEventTask() {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_GOLD;
         SaveManager()->setCheckPoint(false, 0, 0);
     }
-    while (!g_SceAt.isHit(0, SCE_HIT_IN)) {
+    while (!g_SceAt.isHit(AT_EVENT, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();
@@ -129,7 +136,7 @@ void cR500::QuoitsEventEnemy() {
     em1.StartAction();
     em2.StartAction();
     while (1) {
-        if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_FAILED) && !g_SceAt.isHit(2, SCE_HIT_IN)) {
+        if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_FAILED) && !g_SceAt.isHit(AT_ENEMY, SCE_HIT_IN)) {
             Sce()->sleep(1);
         } else {
             break;
@@ -168,7 +175,7 @@ void cR500::QuoitsEventSuccess() {
     human.release();
     cVec pos;
     cGameObj *item = (cGameObj *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
-    g_SceAt.getCenterPos(4, pos);
+    g_SceAt.getCenterPos(AT_ITEM, pos);
     if (item) {
         item->Initialize();
         item->setPos(pos);

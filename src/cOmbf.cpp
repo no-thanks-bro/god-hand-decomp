@@ -42,7 +42,7 @@ void cOmbf::R0_move() {
     case MOVE_JUMP_INIT:
         m_StateTimer = 30;
         m_SeTimer = 15;
-        Snd.SeCall(SE_BLK_0, 272, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, 272, *this, 0, 0, 0, 0);
         m_MotionPosDiff.x = fRand1_1() * 0.2f;
         m_MotionPosDiff.y = 0.1f;
         m_MotionPosDiff.z = -0.1f;
@@ -61,7 +61,7 @@ void cOmbf::R0_move() {
             }
         }
         if (m_SeTimer != 0 && --m_SeTimer == 0) {
-            Snd.SeCall(SE_BLK_0, 50, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, 50, *this, 0, 0, 0, 0);
         }
         if (m_StateTimer != 0) {
             m_StateTimer--;

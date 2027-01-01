@@ -42,7 +42,7 @@ void cOm2f::Move() {
 
 void cOm2f::callBreakSe() {
     if (m_BreakSe >= 0) {
-        Snd.SeCall(SE_BLK_2, m_BreakSe, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, m_BreakSe, *this, 0, 0, 0, 0);
     }
-    Snd.SeCall(SE_BLK_2, 19, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 19, *this, 0, 0, 0, 0);
 }

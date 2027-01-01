@@ -706,7 +706,7 @@ int cScenario::checkSkip() {
         return 0;
     }
     bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SKIP);
-    Fade.start(0, 8, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     taskExec(skipTask, 0);
     Sce()->m_Task.m_pWork[Sce()->m_SkipTaskNo].kill();
     m_SkipOk = false;
@@ -727,7 +727,7 @@ static void skipTask() {
         Sce()->taskExec(Sce()->m_pSkipFunc, Sce()->m_pSkipArg, Sce()->m_SkipTaskNo);
     }
     if (Sce()->m_SkipFadeIn) {
-        Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+        Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     }
     bitOff(Sys.m_Flag5e4[0], cSys::FLAG5E4_SKIP);
     Sce()->exit();

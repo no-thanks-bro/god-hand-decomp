@@ -239,37 +239,37 @@ void cOl40::checkPartDamage() {
                 case PART_FRONT:
                     if (!m_IsBroken[PART_FRONT]) {
                         SetEffect(eEffDataType_Ol40, eEffId_0D, this, 0, -1, EFF_OWNER_SAME);
-                        Snd.SeCall(SE_BLK_2, SE_HIT, *this, 0, 0, 0, 0);
-                        Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_ROOM, SE_HIT, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
                     } else {
-                        Snd.SeCall(SE_BLK_2, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_ROOM, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
                     }
                     break;
                 case PART_BACK:
                     if (!m_IsBroken[PART_BACK]) {
                         SetEffect(eEffDataType_Ol40, eEffId_0E, this, 0, -1, EFF_OWNER_SAME);
-                        Snd.SeCall(SE_BLK_2, SE_HIT, *this, 0, 0, 0, 0);
-                        Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_ROOM, SE_HIT, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
                     } else {
-                        Snd.SeCall(SE_BLK_2, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_ROOM, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
                     }
                     break;
                 case PART_LEFT:
                     if (!m_IsBroken[PART_LEFT]) {
                         SetEffect(eEffDataType_Ol40, eEffId_10, this, 0, -1, EFF_OWNER_SAME);
-                        Snd.SeCall(SE_BLK_2, SE_HIT, *this, 0, 0, 0, 0);
-                        Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_ROOM, SE_HIT, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
                     } else {
-                        Snd.SeCall(SE_BLK_2, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_ROOM, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
                     }
                     break;
                 case PART_RIGHT:
                     if (!m_IsBroken[PART_RIGHT]) {
                         SetEffect(eEffDataType_Ol40, eEffId_0F, this, 0, -1, EFF_OWNER_SAME);
-                        Snd.SeCall(SE_BLK_2, SE_HIT, *this, 0, 0, 0, 0);
-                        Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_ROOM, SE_HIT, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
                     } else {
-                        Snd.SeCall(SE_BLK_2, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_ROOM, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
                     }
                     break;
                 }
@@ -513,8 +513,8 @@ void cOl40::setBodyLook(int look) {
         startPiece(19);
         setMeshDispFromLayer(LAYER_BODY_BROKEN, true);
         SetEffect(eEffDataType_Ol40, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_BODY_BREAK, *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_BODY_BREAK, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
         break;
     }
 }
@@ -533,18 +533,18 @@ void cOl40::setFrontLook(int look) {
         setMeshDispFromLayer(LAYER_FRONT_2, true);
         break;
     case LOOK_DAMAGE_1:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_1, true);
         setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_1, true);
         break;
     case LOOK_DAMAGE_2:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_2, true);
         setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_2, true);
         break;
     case LOOK_DAMAGE_3:
         SetEffect(eEffDataType_Ol40, eEffId_7, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_TEAR, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_3, true);
         setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_2, true);
         startPiece(0);
@@ -553,8 +553,8 @@ void cOl40::setFrontLook(int look) {
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_8, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_2, SE_FRONT_BREAK, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_TEAR, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_FRONT_BREAK, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_FRONT + LOOK_DAMAGE_3, true);
         setMeshDispFromLayer(LAYER_FRONT_2 + LOOK_DAMAGE_2, true);
         startPiece(3);
@@ -577,7 +577,7 @@ void cOl40::setBackGlassLook(int look) {
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_3, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_GLASS, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_GLASS, *this, 0, 0, 0, 0);
         break;
     }
 }
@@ -596,25 +596,25 @@ void cOl40::setBackLook(int look) {
         setMeshDispFromLayer(LAYER_BACK_2, true);
         break;
     case LOOK_DAMAGE_1:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_1, true);
         setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_1, true);
         break;
     case LOOK_DAMAGE_2:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_2, true);
         setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_2, true);
         break;
     case LOOK_DAMAGE_3:
         SetEffect(eEffDataType_Ol40, eEffId_9, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_TEAR, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_3, true);
         setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_2, true);
         startPiece(7);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_0A, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_TEAR, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_BACK + LOOK_DAMAGE_3, true);
         setMeshDispFromLayer(LAYER_BACK_2 + LOOK_DAMAGE_2, true);
         startPiece(8);
@@ -636,8 +636,8 @@ void cOl40::setLeftGlassLook(int look) {
         setMeshDispFromLayer(LAYER_LEFT_GLASS + LOOK_DAMAGE_1, true);
         break;
     case LOOK_BROKEN:
-        Snd.SeCall(SE_BLK_2, SE_LEFT_GLASS_BREAK, *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_2, SE_GLASS, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_LEFT_GLASS_BREAK, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_GLASS, *this, 0, 0, 0, 0);
         SetEffect(eEffDataType_Ol40, eEffId_5, this, 0, -1, EFF_OWNER_SAME);
         break;
     }
@@ -653,20 +653,20 @@ void cOl40::setLeftLook(int look) {
         setMeshDispFromLayer(LAYER_LEFT, true);
         break;
     case LOOK_DAMAGE_1:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_1, true);
         break;
     case LOOK_DAMAGE_2:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_2, true);
         break;
     case LOOK_DAMAGE_3:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_3, true);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_0C, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_TEAR, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_LEFT + LOOK_DAMAGE_3, true);
         startPiece(12);
         startPiece(13);
@@ -685,7 +685,7 @@ void cOl40::setRightGlassLook(int look) {
         setMeshDispFromLayer(LAYER_RIGHT_GLASS + LOOK_DAMAGE_1, true);
         break;
     case LOOK_BROKEN:
-        Snd.SeCall(SE_BLK_2, SE_GLASS, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_GLASS, *this, 0, 0, 0, 0);
         SetEffect(eEffDataType_Ol40, eEffId_4, this, 0, -1, EFF_OWNER_SAME);
         break;
     }
@@ -701,20 +701,20 @@ void cOl40::setRightLook(int look) {
         setMeshDispFromLayer(LAYER_RIGHT, true);
         break;
     case LOOK_DAMAGE_1:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_1, true);
         break;
     case LOOK_DAMAGE_2:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_2, true);
         break;
     case LOOK_DAMAGE_3:
-        Snd.SeCall(SE_BLK_2, SE_DENT, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DENT, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_3, true);
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_0B, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_TEAR, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_TEAR, *this, 0, 0, 0, 0);
         setMeshDispFromLayer(LAYER_RIGHT + LOOK_DAMAGE_3, true);
         startPiece(14);
         startPiece(15);
@@ -734,7 +734,7 @@ void cOl40::setTopFrontLook(int look) {
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_2, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_GLASS, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_GLASS, *this, 0, 0, 0, 0);
         break;
     }
 }
@@ -751,7 +751,7 @@ void cOl40::setTopBackLook(int look) {
         break;
     case LOOK_BROKEN:
         SetEffect(eEffDataType_Ol40, eEffId_6, this, 0, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_2, SE_GLASS, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_GLASS, *this, 0, 0, 0, 0);
         break;
     }
 }

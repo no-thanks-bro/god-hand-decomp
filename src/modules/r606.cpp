@@ -14,6 +14,17 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_LOCKED = 0x1000,
+    MESS_UNLOCKED = 0x1001,
+    MESS_GOD_HAND = 0x1002,
+    MESS_BIG_GUYS = 0x1003,
+    MESS_TOO_SMALL = 0x1004,
+    MESS_ELVIS = 0x1005,
+    MESS_ZIGZAG = 0x1006
+};
+
 /* enemies wait in several places; one of them has the key of the gate. Behind the gate the way back is guarded by two others */
 class cR606 {
 public:
@@ -93,7 +104,7 @@ static void setEnemies() {
         cEmWrap em(14);
         em.setDropItem(OBJ_ID_ITEM_LIFE_3D0);
         if (!em.isDead()) {
-            Room()->m_EmMess[0].m_MessNo = 0x1002;
+            Room()->m_EmMess[0].m_MessNo = MESS_GOD_HAND;
             Room()->m_EmMess[0].m_EmNo = 14;
             setHmMess(&Room()->m_EmMess[0]);
         }
@@ -138,17 +149,17 @@ static void taskEscape() {
         em[i].StartEscape();
     }
     if (!em[0].isDead()) {
-        Room()->m_EmMess[1].m_MessNo = 0x1005;
+        Room()->m_EmMess[1].m_MessNo = MESS_ELVIS;
         Room()->m_EmMess[1].m_EmNo = 10;
         setHmMess(&Room()->m_EmMess[1]);
     }
     if (!em[1].isDead()) {
-        Room()->m_EmMess[2].m_MessNo = 0x1004;
+        Room()->m_EmMess[2].m_MessNo = MESS_TOO_SMALL;
         Room()->m_EmMess[2].m_EmNo = 11;
         setHmMess(&Room()->m_EmMess[2]);
     }
     if (!em[2].isDead()) {
-        Room()->m_EmMess[3].m_MessNo = 0x1003;
+        Room()->m_EmMess[3].m_MessNo = MESS_BIG_GUYS;
         Room()->m_EmMess[3].m_EmNo = 12;
         setHmMess(&Room()->m_EmMess[3]);
     }
@@ -197,7 +208,7 @@ static void taskAmbush() {
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Snd.SetBgmState(BGM_STATE_1);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     {
         cEmWrap em(13);
         em.setSuspend(false);
@@ -211,7 +222,7 @@ static void taskAmbush() {
     cVec pos = em.getPos();
     Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
     Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-    Room()->m_Mess.m_Mess.m_MessNo = 0x1006;
+    Room()->m_Mess.m_Mess.m_MessNo = MESS_ZIGZAG;
     g_SceAt.addUnitData(&Room()->m_Mess, SCE_PRIORITY_1, 0, -1);
     Snd.SetBgmState(BGM_STATE_0);
     Sce()->exit();
@@ -253,11 +264,11 @@ static void taskGate() {
         return;
     }
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
     CoreSave.setKeyNum(CoreSave.getKeyNum() - 1);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_GATE;
     g_SceAt.AtDataReset(AT_GATE);

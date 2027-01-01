@@ -41,7 +41,7 @@ public:
         ID_BATTLE = 1,
         ID_MESS = 2
     };
-    enum { /* the sound, of SE_BLK_2 */
+    enum { /* the sound, of SE_BLK_ROOM */
         SE_NO_READY = 0x105
     };
     enum { /* the text after the last battle: "Check the shop" */
@@ -149,7 +149,7 @@ public:
         FADE_IN = 0,
         FADE_OUT = 1
     };
-    enum { /* the sounds of a wall that hurts, of SE_BLK_2 */
+    enum { /* the sounds of a wall that hurts, of SE_BLK_ROOM */
         SE_NO_FENCE_1 = 0xD2,
         SE_NO_FENCE_2 = 0xD3
     };

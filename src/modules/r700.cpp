@@ -28,6 +28,18 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_SYMBOL = 0x1000
+};
+
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_LIGHT = 255,
+    SE_LIGHT_END = 256,
+    SE_PYRAMID = 257
+};
+
 /* The outside of the pyramid with five pillars, three of them are fakes. Behind the first real one waits an enemy in a place of
    its own, the second one makes the light that takes the player into the pyramid. */
 class cR700 {
@@ -510,7 +522,7 @@ static void taskLight() {
         case 1:
             Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             Sce()->setCam("A00");
-            Snd.SeCall(SE_BLK_2, 255, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_LIGHT, -1, -1, 0, 0);
             step++;
             break;
         case 2:
@@ -574,7 +586,7 @@ static void taskLight() {
             KillEffect(eEffDataType_Room, eEffId_2, eEspEraseMode_2);
             SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
             displayScrollLayer(LAYER_LIGHT, true);
-            Snd.SeCall(SE_BLK_2, 256, &cVec(-7.0f, 0.5f, 49.35f).x, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_LIGHT_END, &cVec(-7.0f, 0.5f, 49.35f).x, 0, 0);
             break;
         }
         if (isEnd) {
@@ -747,7 +759,7 @@ static void startAddedEm() {
 /* the player is at the pyramid, the light is not there */
 static void taskMess() {
     Sce()->waitEventStartOk();
-    Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_SYMBOL, (const char *)0, false, 0, 1);
     Sce()->exit();
 }
 
@@ -763,7 +775,7 @@ static void taskEnterPyramid() {
         jacket->m_ObjFlag |= cObj::CLOTH_FOLLOW;
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 257, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_PYRAMID, -1, -1, 0, 0);
     SetEffect(eEffDataType_Room, eEffId_6, 0, 0, -1, EFF_OWNER_SAME);
     Getplayer()->setSuspend(false);
     GetJacket()->setSuspend(false);

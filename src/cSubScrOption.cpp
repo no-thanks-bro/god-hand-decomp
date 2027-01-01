@@ -180,13 +180,13 @@ void cSubScrOption::control() {
         switch (m_ItemNo) {
         case ITEM_KEY:
             if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_Cursor = STATE_KEY_IN;
             }
             break;
         case ITEM_BOSS_BAR:
             if (Sys.m_Key.m_Onon & (KEY_MENU_LEFT | KEY_MENU_RIGHT)) {
-                Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
                 if (CoreSave.isBossBar()) {
                     CoreSave.offBossBar();
                 } else {
@@ -196,7 +196,7 @@ void cSubScrOption::control() {
             break;
         case ITEM_SOUND:
             if (Sys.m_Key.m_Onon & KEY_MENU_LEFT) {
-                Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
                 switch (SdeSystemOutModeGet()) {
                 case SDE_SYSTEM_WORK::OUT_STEREO:
                     SdeSystemOutModeSet(SDE_SYSTEM_WORK::OUT_MONO);
@@ -210,7 +210,7 @@ void cSubScrOption::control() {
                 }
             }
             if (Sys.m_Key.m_Onon & KEY_MENU_RIGHT) {
-                Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
                 switch (SdeSystemOutModeGet()) {
                 case SDE_SYSTEM_WORK::OUT_STEREO:
                     SdeSystemOutModeSet(SDE_SYSTEM_WORK::OUT_SURROUND);
@@ -226,7 +226,7 @@ void cSubScrOption::control() {
             break;
         case ITEM_VIB:
             if (Sys.m_Key.m_Onon & (KEY_MENU_LEFT | KEY_MENU_RIGHT)) {
-                Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
                 if (g_ps2.m_ActOn) {
                     g_ps2.m_ActOn = 0;
                 } else {
@@ -236,13 +236,13 @@ void cSubScrOption::control() {
             break;
         case ITEM_LOAD:
             if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_NextId = SUB_SCR_LOAD;
             }
             break;
         case ITEM_QUIT:
             if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_pWork[WORK_QUIT]->m_MessageNo = TEXT_HELP_QUIT;
                 m_AnswerNo = ANSWER_NO;
                 m_Cursor = STATE_QUIT;
@@ -250,31 +250,31 @@ void cSubScrOption::control() {
             break;
         case ITEM_DEFAULT:
             if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 setDefault();
             }
             break;
         case ITEM_BACK:
             if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_NextId = SUB_SCR_BACK;
             }
             break;
         }
         if ((Sys.m_Key.m_Onon & KEY_MENU_UP) && !(Sys.m_Key.m_Push & KEY_MENU_DECIDE)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_ItemNo--;
         } else if ((Sys.m_Key.m_Onon & KEY_MENU_DOWN) && !(Sys.m_Key.m_Push & KEY_MENU_DECIDE)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_ItemNo++;
         }
         m_ItemNo = LOOP_NO(m_ItemNo, 0, ITEM_NUM - 1);
         if ((Sys.m_Key.m_Push & KEY_MENU_CANCEL) && !(Sys.m_Key.m_Push & KEY_MENU_DECIDE)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_NextId = SUB_SCR_BACK;
         }
         if ((Sys.m_Key.m_Push & KEY_MENU_START) && !(Sys.m_Key.m_Push & KEY_MENU_DECIDE)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_NextId = SUB_SCR_NONE;
         }
         break;
@@ -282,10 +282,10 @@ void cSubScrOption::control() {
         break;
     case STATE_KEY:
         if (Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Cursor = STATE_KEY_OUT;
         } else if (Sys.m_Key.m_Push & KEY_MENU_START) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_NextId = SUB_SCR_NONE;
         }
         break;
@@ -295,20 +295,20 @@ void cSubScrOption::control() {
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             switch (m_AnswerNo) {
             case ANSWER_YES:
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_NextId = SUB_SCR_TITLE;
                 break;
             case ANSWER_NO:
-                Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
                 m_Cursor = STATE_SELECT;
                 break;
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Cursor = STATE_SELECT;
         }
         if (Sys.m_Key.m_Onon & (KEY_MENU_LEFT | KEY_MENU_RIGHT)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_AnswerNo ^= 1;
         }
         break;

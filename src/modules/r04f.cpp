@@ -78,7 +78,7 @@ static int getEmNum() {
 
 void R04f_ExecColiseum() {
     Room()->Initialize();
-    Fade.start(0, 10, 0, 0xFF000000, 0, 1);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 1);
     while (1) {
         Room()->Main();
         Sce()->sleep(1);

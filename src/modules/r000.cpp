@@ -33,6 +33,22 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_ASK_TICKET = 0x101C, /* gets rid of the prize tickets */
+    MESS_COLISEUM_CLOSED = 0x101D,
+    MESS_ASK_COLISEUM = 0x101E,
+    MESS_NO_PRIZE = 0x101F, /* not for the same enemies again */
+    MESS_TALK = 0x1022, /* from here on without letters, while she speaks */
+    MESS_WARM_UP = 0x102A, /* the techniques of the shop can be tried */
+    MESS_NO_POWER = 0x102C,
+    MESS_NO_DISC = 0x102D,
+    MESS_ASK_COSTUME = 0x102E,
+    MESS_ASK_COSTUME_WOMAN = 0x102F,
+    MESS_ASK_WARM_UP_END = 0x1030,
+    MESS_WARM_UP_END = 0x1031
+};
+
 /* The casino: the dog race, the list of the battles of the arena, the jukebox, the shop, and a door to the room where the
    player tries his blows. */
 class cR000 : public DogRace {
@@ -203,14 +219,14 @@ static void checkShop() {
     if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && ((pl00 *)Getplayer())->CkSubScreen() && g_SceAt.isHit(AT_SHOP, SCE_HIT_IN)) {
         g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_SHOP, ACT_BTN_TYPE_0, 0, 0, ACT_FUNC_CALL);
         if (Sys.m_Pad[0].m_Push & PAD_CIRCLE) {
-            getSubScr()->SubScrOn(SUB_SCR_SHOP_ENTRANCE, 0, 51);
+            getSubScr()->SubScrOn(SUB_SCR_SHOP_ENTRANCE, 0, cSubScr::FLAG_START_NO_FADE | cSubScr::FLAG_OPEN_NO_FADE | cSubScr::FLAG_END_NO_FADE_IN | cSubScr::FLAG_END_NO_FADE);
         }
     }
 }
 
 /* the tickets are given back at the door */
 static void taskTicketDoor() {
-    Sce()->execUpCut(0x101C, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_ASK_TICKET, (const char *)0, false, 0, 1);
     switch (getMessage()->m_Answer) {
     case 0: {
         CoreSave.setCasinoTicketNum(0);
@@ -218,7 +234,7 @@ static void taskTicketDoor() {
         getCockpit()->m_Item.setTicketNum(num);
         g_SceAt.AtDataReset(g_SceAt.getUnit(AT_TICKET_0));
         g_SceAt.AtDataReset(g_SceAt.getUnit(AT_TICKET_1));
-        Door.getJumpData(2, 0, 2, false, 0);
+        Door.getJumpData(2, 0, DOOR_FADE_BLACK, false, 0);
         Door.setDoorJump();
         Sce()->exit();
         break;
@@ -230,16 +246,16 @@ static void taskTicketDoor() {
 }
 
 static void taskColiseumClosed() {
-    Sce()->execUpCut(0x101D, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_COLISEUM_CLOSED, (const char *)0, false, 0, 1);
     Sce()->exit();
 }
 
 static void taskColiseum() {
     Sce()->startSoftEvent(SOFT_EVENT_2);
-    Sce()->execUpCut(0x101E, (const char *)0, false, 0, 1);
-    if (getMessage()->m_Answer == 0) {
+    Sce()->execUpCut(MESS_ASK_COLISEUM, (const char *)0, false, 0, 1);
+    if (getMessage()->m_Answer == cMessage::ANSWER_YES) {
         if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM_MESS)) {
-            Sce()->execUpCut(0x101F, (const char *)0, false, 0, 1);
+            Sce()->execUpCut(MESS_NO_PRIZE, (const char *)0, false, 0, 1);
             CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_COLISEUM_MESS;
         }
         g_SceAt.SetDisable(AT_COLISEUM);
@@ -269,16 +285,16 @@ static inline void waitTalk(int se, u16 no, int time) {
 
 static void taskTalk() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    int se = Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    int se = Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     Sce()->sleep(5);
-    waitTalk(se, 0x1022, 53);
-    waitTalk(se, 0x1023, 212);
-    waitTalk(se, 0x1024, 244);
-    waitTalk(se, 0x1025, 260);
-    waitTalk(se, 0x1026, 223);
-    waitTalk(se, 0x1027, 326);
-    waitTalk(se, 0x1028, 46);
-    getCockpit()->m_Mess.SetMessNo(0x1029, 256.0f, 380.0f, 0);
+    waitTalk(se, MESS_TALK, 53);
+    waitTalk(se, MESS_TALK + 1, 212);
+    waitTalk(se, MESS_TALK + 2, 244);
+    waitTalk(se, MESS_TALK + 3, 260);
+    waitTalk(se, MESS_TALK + 4, 223);
+    waitTalk(se, MESS_TALK + 5, 326);
+    waitTalk(se, MESS_TALK + 6, 46);
+    getCockpit()->m_Mess.SetMessNo(MESS_TALK + 7, 256.0f, 380.0f, 0);
     while (!Snd.SeEndCk((eSndId)se)) {
         if (Sys.m_Key.m_Push & KEY_SKIP) {
             Snd.SeStop((eSndId)se);
@@ -315,7 +331,7 @@ static void taskEmSelect() {
     }
     if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM)) {
         Sce()->beginCasinoBattle();
-        Fade.start(0, 8, 0, 0, 0xFF000000, 15);
+        Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
         Sce()->sleep(15);
     }
     Room()->m_EmSelect.Initialize();
@@ -334,12 +350,12 @@ static void taskWarmUp() {
     bitOn(Sys.m_RoomWorkFlag, BIT_WARM_UP);
     if (!(CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_WARM_UP_MESS)) {
         Sce()->startSoftEvent(SOFT_EVENT_2);
-        Sce()->execUpCut(0x102A, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_WARM_UP, (const char *)0, false, 0, 1);
         CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_WARM_UP_MESS;
         Sce()->endSoftEvent();
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Fade.start(0, 10, 0, 0, 0xFF000000, 20);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 20);
     Sce()->sleep(15);
     bitOff(Sys.m_StopFlag[0], cSys::STOP_CAMERA);
     pl00 *pl = (pl00 *)Getplayer();
@@ -354,7 +370,7 @@ static void taskWarmUp() {
     Sce()->endSoftEvent();
     g_SkillList.SetData();
     g_SkillList.RenewList(cSkillListManager::LIST_COMBO_GET);
-    getSubScr()->SubScrOn(SUB_SCR_WAZA, 0, 1);
+    getSubScr()->SubScrOn(SUB_SCR_WAZA, 0, cSubScr::FLAG_START_NO_FADE);
     g_SceAt.AtDataSet_exec(AT_WARM_UP_EXIT, -1, (void *)taskLeaveWarmUp, 0, AREA_TRG_NONE);
     g_SceAt.SetEnable(AT_WARM_UP_END);
     g_SceAt.AtDataSet_exec(AT_WARM_UP_END, -1, (void *)taskAskWarmUpEnd, 0, AREA_TRG_NONE);
@@ -368,7 +384,7 @@ static void taskLeaveWarmUp() {
         g_SkillList.RenewList(cSkillListManager::LIST_COMBO_SET);
         g_CasinoWork.ResetWarmUpRoom();
         getCockpit()->m_PlBar.initData();
-        Sce()->beginRoomJump(4, 1, 2, 0);
+        Sce()->beginRoomJump(4, DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
         cEmWrap em(2);
         bitOff(Sys.m_RoomWorkFlag, BIT_WARM_UP);
         em.release();
@@ -381,11 +397,11 @@ static void taskLeaveWarmUp() {
 
 static void taskAskWarmUpEnd() {
     if (bitCk(&Sys.m_RoomWorkFlag, BIT_WARM_UP)) {
-        Sce()->execUpCut(0x1030, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_ASK_WARM_UP_END, (const char *)0, false, 0, 1);
         switch (getMessage()->m_Answer) {
         case 0:
         default:
-            Sce()->execUpCut(0x1031, (const char *)0, false, 0, 1);
+            Sce()->execUpCut(MESS_WARM_UP_END, (const char *)0, false, 0, 1);
             endWarmUp();
             Sce()->exit();
             break;
@@ -399,7 +415,7 @@ static void taskAskWarmUpEnd() {
 
 static void taskBonus() {
     if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR)) {
-        Sce()->execUpCut(0x102C, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_NO_POWER, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
     g_SceAt.SetDisable(AT_BONUS);
@@ -414,7 +430,7 @@ static void taskBonus() {
 static void taskJukeBox() {
     if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_0) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1)
         && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_2) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_3)) {
-        Sce()->execUpCut(0x102D, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_NO_DISC, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
     g_SceAt.SetDisable(AT_JUKEBOX);
@@ -428,7 +444,7 @@ static void taskCostume() {
     int costume;
     int olivia;
     Sce()->startSoftEvent(SOFT_EVENT_2);
-    Sce()->execUpCut(0x102E, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_ASK_COSTUME, (const char *)0, false, 0, 1);
     switch (getMessage()->m_Answer) {
     case 0:
     default:
@@ -444,7 +460,7 @@ static void taskCostume() {
         costume = 2;
         break;
     }
-    Sce()->execUpCut(0x102F, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_ASK_COSTUME_WOMAN, (const char *)0, false, 0, 1);
     switch (getMessage()->m_Answer) {
     case 0:
     default:
@@ -457,7 +473,7 @@ static void taskCostume() {
     Sce()->endSoftEvent();
     if (costume != CoreSave.getCostumeNo()) {
         CoreSave.setCostumeNo(costume);
-        Sce()->beginRoomJumpForce(0, cVec(-49.65f, 0.25f, -55.5f), -0.57595867f, 1, 2, 0);
+        Sce()->beginRoomJumpForce(0, cVec(-49.65f, 0.25f, -55.5f), -0.57595867f, DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
         g_SceAt.SetDisable(AT_COSTUME);
     }
     CoreSave.SetOliviaCostumeNo(olivia);

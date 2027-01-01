@@ -20,6 +20,17 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 0,
+    JUMP_EXIT_E3 = 1 /* in the version for the show */
+};
+
+/* layers of the scenery */
+enum {
+    LAYER_BATTLE = 3
+};
+
 class cR104 {
 public:
     int m_JumpPoint;
@@ -45,18 +56,18 @@ void R104PreInit() {
 void R104Init() {
     pRoom = new cR104;
     if (!(Sys.m_Flag58c[2] & cSys::FLAG594_E3)) {
-        g_SceAt.SetEnable(g_SceAt.getJumpPointAt(0));
-        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
-        pRoom->m_JumpPoint = 0;
+        g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
+        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT_E3));
+        pRoom->m_JumpPoint = JUMP_EXIT;
         displayScrollLayer(2, false);
         getCockpit()->m_BossBar.roomInit();
     } else {
-        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(0));
-        g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
-        pRoom->m_JumpPoint = 1;
+        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
+        g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT_E3));
+        pRoom->m_JumpPoint = JUMP_EXIT_E3;
     }
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(pRoom->m_JumpPoint));
-    displayScrollLayer(3, false);
+    displayScrollLayer(LAYER_BATTLE, false);
     displayScrollLayer(11, false);
     Snd.SetBgmState(BGM_STATE_1);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
@@ -100,14 +111,14 @@ static void taskBattle() {
     obj->m_ItemFlag.m_Flag |= 2;
     Getplayer()->setPosAng(cVec(-1.44f, 0.0f, 0.3f), -1.47f);
     Sce()->sleep(1);
-    displayScrollLayer(3, true);
+    displayScrollLayer(LAYER_BATTLE, true);
     f32 alpha = 0.1f;
     do {
         alpha += 0.04f;
-        setAlphaScrollLayer(3, alpha);
+        setAlphaScrollLayer(LAYER_BATTLE, alpha);
         Sce()->sleep(1);
     } while (alpha < 1.0f);
-    setAlphaScrollLayer(3, 1.0f);
+    setAlphaScrollLayer(LAYER_BATTLE, 1.0f);
     cEmWrap boss(0);
     while (boss.isDead() != 1) {
         Sce()->sleep(1);

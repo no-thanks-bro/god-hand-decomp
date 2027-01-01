@@ -163,8 +163,8 @@ void cOm5d::R0_wait() {
             bitOn(m_OmStat, OM_STAT_BREAK);
         } else {
             startShake(8);
-            Snd.SeCall(SE_BLK_2, 85, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 85, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
         }
     }
     setDamageLook();
@@ -223,7 +223,7 @@ void cOm5d::R1_hide() {
             bitOff(m_OmFlag, OM_FLAG_NO_TARGET);
             m_Rot.y += Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
             m_Rot.y = Adjust_theta(m_Rot.y);
-            m_MoveSe = Snd.SeCall(SE_BLK_0, 262, *this, 0, 0, 0, 0);
+            m_MoveSe = Snd.SeCall(SE_BLK_CORE, 262, *this, 0, 0, 0, 0);
             m_ShakeAng = getRot()->z;
             m_Rno2 = HIDE_RISE;
             m_Rno3 = 0;
@@ -278,7 +278,7 @@ void cOm5d::R1_sink() {
         m_Rno3 = 0;
         SetMotion(this, DATA(4), 0, 0, 0.0f, 0, 0);
         SetEffect(eEffDataType_Core, eEffId_50, this, 0, -1, EFF_OWNER_SAME);
-        m_MoveSe = Snd.SeCall(SE_BLK_0, 263, *this, 0, 0, 0, 0);
+        m_MoveSe = Snd.SeCall(SE_BLK_CORE, 263, *this, 0, 0, 0, 0);
         break;
     case SINK_MOVE:
         if (moveMotion(this)) {
@@ -314,7 +314,7 @@ void cOm5d::R0_break() {
             Snd.SeStop((eSndId)m_MoveSe);
             m_MoveSe = 0;
         }
-        Snd.SeCall(SE_BLK_2, 86, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 86, *this, 0, 0, 0, 0);
         setDropItem();
         setAllPiece();
         breakCommon();

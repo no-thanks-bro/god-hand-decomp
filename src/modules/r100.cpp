@@ -30,6 +30,36 @@
 #include "types.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_AMBUSH = 1,
+    AT_HOUSE = 2,
+    AT_ADD_EM = 3,
+    AT_AMBUSH_GOTO = 4, /* the _GOTO are where the enemies go to */
+    AT_ADD_EM_GOTO_0 = 5,
+    AT_ADD_EM_GOTO_1 = 6,
+    AT_PAIR = 7,
+    AT_RUNNER = 8,
+    AT_PAIR_RUNNER = 9, /* for both */
+    AT_GATE = 10,
+    AT_ESCAPE = 11,
+    AT_ESCAPE_GOTO_0 = 12,
+    AT_ESCAPE_GOTO_2 = 13,
+    AT_ESCAPE_GOTO_1 = 14,
+    AT_PAIR_GOTO = 15,
+    AT_HOUSE_GOTO = 16,
+    AT_GATE_GOTO = 17,
+    AT_GUARD = 20,
+    AT_ROOF = 22,
+    AT_GUARD_MOVE = 23 /* he does not stand still any more */
+};
+
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 0,
+    JUMP_EXIT_E3 = 3 /* in the version for the show */
+};
+
 /* The first room of stage 1: a village full of enemies. When enough of them are dead, more come through the big gate. */
 class cR100 {
 public:
@@ -100,16 +130,16 @@ void R100PreInit() {
 void R100Init() {
     Room() = new cR100;
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
-        g_SceAt.SetEnable(g_SceAt.getJumpPointAt(0));
-        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(3));
+        g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
+        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT_E3));
         displayScrollLayer(1, false);
     } else {
-        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(0));
-        g_SceAt.SetEnable(g_SceAt.getJumpPointAt(3));
+        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
+        g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT_E3));
         displayScrollLayer(1, true);
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_EXIT)) {
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(0), -1, (void *)taskExit, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_EXIT), -1, (void *)taskExit, 0, AREA_TRG_NONE);
     }
     cOmBase *roof0 = objbaseArray.SearchOM("rofF00");
     cOmBase *roof1 = objbaseArray.SearchOM("rofF01");
@@ -302,7 +332,7 @@ static void taskRoof() {
     cEmWrap old0(10);
     cEmWrap old1(11);
     while (1) {
-        if (g_SceAt.isHit(22, SCE_HIT_IN) == true && !Room()->m_HasDevil && old0.isDead() == true && old1.isDead() == true &&
+        if (g_SceAt.isHit(AT_ROOF, SCE_HIT_IN) == true && !Room()->m_HasDevil && old0.isDead() == true && old1.isDead() == true &&
             Sce()->isEventStartOk() == true) {
             break;
         }
@@ -333,7 +363,7 @@ static void taskRoof() {
         SetEffect(eEffDataType_Room, eEffId_7, 0, 0, -1, EFF_OWNER_SAME);
     }
     if (!Sce()->isOmBreak(roof0) || !Sce()->isOmBreak(roof1)) {
-        Snd.SeCall(SE_BLK_2, 12, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BREAK, -1, -1, 0, 0);
     }
     Sce()->waitCam();
     g_EmSet.updateSetDataPos(EM_ROOF_0, em0.getPos());
@@ -353,7 +383,7 @@ static void taskGuard() {
         if (em.isDead() == true || em.CkActive() == true) {
             break;
         }
-        if (g_SceAt.isHit(20, SCE_HIT_IN) == true) {
+        if (g_SceAt.isHit(AT_GUARD, SCE_HIT_IN) == true) {
             if (bitCk(&Sys.m_RoomWorkFlag, BIT_GUARD)) {
                 em.StartAction();
                 Sce()->startSoftEvent(SOFT_EVENT_5);
@@ -375,7 +405,7 @@ static void taskGuard() {
             }
             break;
         }
-        if (g_SceAt.isHit(23, SCE_HIT_IN) == true) {
+        if (g_SceAt.isHit(AT_GUARD_MOVE, SCE_HIT_IN) == true) {
             em.clearNoMove();
             break;
         }
@@ -392,7 +422,7 @@ static void taskEscape() {
     cEmWrap runner(14);
     runner.SetEscPos(escPos);
     cEmWrap em(13);
-    while (g_SceAt.isHit(11, SCE_HIT_IN) != true) {
+    while (g_SceAt.isHit(AT_ESCAPE, SCE_HIT_IN) != true) {
         if (em.CkActive() == true) {
             isActive = 1;
         }
@@ -403,7 +433,7 @@ static void taskEscape() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     if (!isActive && !em.isDead()) {
         Sce()->setCam("A05");
-        Snd.SeCall(SE_BLK_2, 53, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 53, -1, -1, 0, 0);
         em.StartAction();
         em.setSuspend(false);
         runner.setSuspend(false);
@@ -416,7 +446,7 @@ static void taskEscape() {
         runner.StartEscape();
     }
     Sce()->setCam("A06");
-    Snd.SeCall(SE_BLK_2, 54, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 54, -1, -1, 0, 0);
     {
         cEmWrap em0(23);
         cEmWrap em1(24);
@@ -429,21 +459,21 @@ static void taskEscape() {
         Room()->m_EmNum++;
         {
             cVec pos;
-            g_SceAt.getCenterPos(12, pos);
+            g_SceAt.getCenterPos(AT_ESCAPE_GOTO_0, pos);
             em0.StartAction();
             em0.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
             em0.setSuspend(false);
         }
         {
             cVec pos;
-            g_SceAt.getCenterPos(14, pos);
+            g_SceAt.getCenterPos(AT_ESCAPE_GOTO_1, pos);
             em1.StartAction();
             em1.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
             em1.setSuspend(false);
         }
         {
             cVec pos;
-            g_SceAt.getCenterPos(13, pos);
+            g_SceAt.getCenterPos(AT_ESCAPE_GOTO_2, pos);
             em2.StartAction();
             em2.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
             em2.setSuspend(false);
@@ -461,7 +491,7 @@ static void taskGate() {
     u32 num = bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3) ? 9 : 12;
     while (1) {
         if ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GATE) || ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DEVIL) && !Room()->m_HasDevil && Sce()->isEventStartOk() == true &&
-            g_SceAt.isHit(10, SCE_HIT_IN) == true && g_RoomSave.getFree(FREE_DEAD_NUM) >= num)) {
+            g_SceAt.isHit(AT_GATE, SCE_HIT_IN) == true && g_RoomSave.getFree(FREE_DEAD_NUM) >= num)) {
             break;
         }
         Sce()->sleep(1);
@@ -506,11 +536,11 @@ static void taskGate() {
         gate->setLock(true);
         gate->setObjCollision();
     }
-    Snd.SeCall(SE_BLK_2, 13, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, -1, -1, 0, 0);
     CollScr().SetCollEnable("H03_gt", false);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     cVec pos;
-    g_SceAt.getCenterPos(17, pos);
+    g_SceAt.getCenterPos(AT_GATE_GOTO, pos);
     em0.setSuspend(false);
     em0.StartAction();
     em0.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
@@ -539,7 +569,7 @@ static void taskGate() {
 static void taskRunner() {
     Sce()->sleep(1);
     while (1) {
-        if (Sce()->isEventStartOk() == true && (g_SceAt.isHit(8, SCE_HIT_IN) == true || g_SceAt.isHit(9, SCE_HIT_IN) == true)) {
+        if (Sce()->isEventStartOk() == true && (g_SceAt.isHit(AT_RUNNER, SCE_HIT_IN) == true || g_SceAt.isHit(AT_PAIR_RUNNER, SCE_HIT_IN) == true)) {
             break;
         }
         Sce()->sleep(1);
@@ -554,7 +584,7 @@ static void taskRunner() {
 static void taskPair() {
     Sce()->sleep(1);
     while (1) {
-        if (Sce()->isEventStartOk() == true && (g_SceAt.isHit(7, SCE_HIT_IN) == true || g_SceAt.isHit(9, SCE_HIT_IN) == true)) {
+        if (Sce()->isEventStartOk() == true && (g_SceAt.isHit(AT_PAIR, SCE_HIT_IN) == true || g_SceAt.isHit(AT_PAIR_RUNNER, SCE_HIT_IN) == true)) {
             break;
         }
         Sce()->sleep(1);
@@ -570,9 +600,9 @@ static void taskPair() {
     if (!em0.CkActive() && !em1.CkActive()) {
         Sce()->startSoftEvent(SOFT_EVENT_0);
         Sce()->setCam("A02");
-        Snd.SeCall(SE_BLK_2, 52, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 52, -1, -1, 0, 0);
         cVec pos;
-        g_SceAt.getCenterPos(15, pos);
+        g_SceAt.getCenterPos(AT_PAIR_GOTO, pos);
         em0.setSuspend(false);
         em1.setSuspend(false);
         em1.StartAction();
@@ -589,7 +619,7 @@ static void taskPair() {
 /* two more enemies when five are dead */
 static void taskAddEm() {
     Sce()->sleep(1);
-    while (g_SceAt.isHit(3, SCE_HIT_IN) != true || g_RoomSave.getFree(FREE_DEAD_NUM) < 5) {
+    while (g_SceAt.isHit(AT_ADD_EM, SCE_HIT_IN) != true || g_RoomSave.getFree(FREE_DEAD_NUM) < 5) {
         Sce()->sleep(1);
     }
     cEmWrap em0(31);
@@ -600,14 +630,14 @@ static void taskAddEm() {
     Room()->m_EmNum++;
     {
         cVec pos;
-        g_SceAt.getCenterPos(5, pos);
+        g_SceAt.getCenterPos(AT_ADD_EM_GOTO_0, pos);
         em0.StartAction();
         em0.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
         em0.setSuspend(false);
     }
     {
         cVec pos;
-        g_SceAt.getCenterPos(6, pos);
+        g_SceAt.getCenterPos(AT_ADD_EM_GOTO_1, pos);
         em1.StartAction();
         em1.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
         em1.setSuspend(false);
@@ -632,14 +662,14 @@ static void taskHouse() {
         if (!old2.isDead()) {
             num++;
         }
-        if (g_SceAt.isHit(2, SCE_HIT_IN) == true && num < 2 && Sce()->isEventStartOk() == true) {
+        if (g_SceAt.isHit(AT_HOUSE, SCE_HIT_IN) == true && num < 2 && Sce()->isEventStartOk() == true) {
             break;
         }
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_HOUSE;
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 51, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
     Sce()->setCam("A03");
     cEmWrap em0(29);
     cEmWrap em1(30);
@@ -648,7 +678,7 @@ static void taskHouse() {
     g_EmSet.setEm(em1.m_No);
     Room()->m_EmNum++;
     cVec pos;
-    g_SceAt.getCenterPos(16, pos);
+    g_SceAt.getCenterPos(AT_HOUSE_GOTO, pos);
     em0.setSuspend(false);
     em0.StartAction();
     em0.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
@@ -678,7 +708,7 @@ static void taskAmbush() {
         if (!old1.isDead()) {
             num++;
         }
-        if (g_SceAt.isHit(1, SCE_HIT_IN) == true && num == 0 && Sce()->isEventStartOk() == true) {
+        if (g_SceAt.isHit(AT_AMBUSH, SCE_HIT_IN) == true && num == 0 && Sce()->isEventStartOk() == true) {
             cVec emPos = em.getPos();
             cVec plPos = *Getplayer()->getPos();
             emPos.y += 1.0f;
@@ -693,19 +723,19 @@ static void taskAmbush() {
     if (!em.CkActive() && !em.isDead()) {
         Sce()->startSoftEvent(SOFT_EVENT_0);
         Sce()->setCam("A00");
-        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
         em.setSuspend(false);
         em.setPos(cVec(6.86f, 0.36f, 3.79f), -1.58f);
         cVec pos;
-        g_SceAt.getCenterPos(4, pos);
+        g_SceAt.getCenterPos(AT_AMBUSH_GOTO, pos);
         em.setGoto(pos, EM00_GOTO_9, 1, 999999.9f);
         cOmBase *door = objbaseArray.SearchOM("dor003");
         if (door) {
-            bitOn(door->m_OmFlag, 1);
+            bitOn(door->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);
         }
         Sce()->waitCam();
         if (door) {
-            bitOff(door->m_OmFlag, 1);
+            bitOff(door->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);
         }
         Sce()->endSoftEvent();
     }

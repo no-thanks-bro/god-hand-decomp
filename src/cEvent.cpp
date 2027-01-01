@@ -99,7 +99,7 @@ void cEvent::playStart(int no) {
     pPl->m_MutekiTime = 60.0f;
     setState(STATE_FADE_OUT);
     if (EventConfig.flagCk(cEventConfig::START_BLACK)) {
-        Fade.start(0, 10, 0, 0xFF000000, 0xFF000000, 0);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 0);
     }
 }
 
@@ -149,7 +149,7 @@ int cEvent::moveFadeOut() {
             bitOff(Sys.m_StopFlag[0], cSys::STOP_EFFECT);
             bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_SUSPEND);
             bitOff(Sys.m_StopFlag[0], cSys::STOP_VIB);
-            Fade.start(0, 8, 0, 0xFF000000, 0xFF000000, 0);
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 0);
             NowLoading->executeTask();
             setState(STATE_RELEASE);
             return 1;
@@ -172,7 +172,7 @@ void cEvent::startFadeOut() {
     if (EventConfig.flagCk(cEventConfig::START_BLACK)) {
         return;
     }
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
 }
 
 int cEvent::isEndFadeOut() {
@@ -417,7 +417,7 @@ void cEvent::moveQuit() {
     switch (m_Step) {
     case 0:
         if (!EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE)) {
-            Fade.start(0, 8, 0, 0xFF000000, 0xFF000000, 0);
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 0);
             Set_bg_mode(1, 0, 0, 0);
             NowLoading->executeTask();
         }
@@ -469,7 +469,7 @@ void cEvent::quit() {
         g_EmSet.setEmAll();
         Set_bg_mode(1, World_light_work.m_BgR, World_light_work.m_BgG, World_light_work.m_BgB);
         bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
-        Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+        Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         Game.m_NoSubScrTime = 15;
     }
     if (EventConfig.flagCk(cEventConfig::KEEP_ROOM)) {

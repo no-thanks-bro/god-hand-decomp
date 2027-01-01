@@ -68,10 +68,10 @@ void cSubScrBonus::trans() {
 
 void cSubScrBonus::control() {
     if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         m_MovieNo--;
     } else if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         m_MovieNo++;
     }
     if (bitCk(&Sys.m_Flag584, cSys::FLAG584_BONUS_MOVIE)) {
@@ -80,10 +80,10 @@ void cSubScrBonus::control() {
         m_MovieNo = LOOP_NO(m_MovieNo, 0, 0);
     }
     if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-        Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_NextId = SUB_SCR_BONUS_MOVIE;
     } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         back();
     }
 }

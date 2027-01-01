@@ -79,7 +79,7 @@ static void taskPoker() {
     pos.z += 1.0f;
     game->SetPokerCamera(pos, at);
     Sys.m_FrameRate = 1;
-    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     while (!Fade.isEnd()) {
         game->Move();
         game->Trans();
@@ -89,7 +89,7 @@ static void taskPoker() {
         game->Main();
         Sce()->sleep(1);
     }
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
         game->Move();
         game->Trans();
@@ -128,7 +128,7 @@ static void taskBlackJack() {
     pos.z += 1.0f;
     game->SetBlackJackCamera(pos, at);
     Sys.m_FrameRate = 1;
-    Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     while (!Fade.isEnd()) {
         game->Move();
         game->Trans();
@@ -138,7 +138,7 @@ static void taskBlackJack() {
         game->Main();
         Sce()->sleep(1);
     }
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
         game->Move();
         game->Trans();

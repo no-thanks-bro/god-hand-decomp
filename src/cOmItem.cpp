@@ -137,9 +137,9 @@ static inline int getPlayerHpMax() {
 
 static inline void getItemSe(cPlBase *pPlayer, s16 no) {
     if (((pl00 *)pPlayer)->isPl03()) {
-        Snd.SeCall(SE_BLK_2, 200, *pPlayer, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 200, *pPlayer, 0, 0, 0, 0);
     } else {
-        Snd.SeCall(SE_BLK_0, no, *pPlayer, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, no, *pPlayer, 0, 0, 0, 0);
     }
 }
 
@@ -276,7 +276,7 @@ void cOmItem::R0_wait() {
                     } else {
                         m_ActType = ACT_TYPE_NONE;
                     }
-                    Snd.SeCall(SE_BLK_0, 251, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_CORE, 251, *this, 0, 0, 0, 0);
                     m_pParent = 0;
                     if (!bitTest(m_OmStat, OM_STAT_FIX_POS)) {
                         CoreSave.deleteSaveItem(m_ItemNo);
@@ -443,7 +443,7 @@ void cOmItem::R0_wait() {
         case OBJ_ID_ITEM_3DF:
             ((pl00 *)pPlayer)->setPowerUp();
             getItemSe(pPlayer, 0xDF);
-            Snd.SeCall(SE_BLK_0, 252, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, 252, *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_OMBC:
             getItemSe(pPlayer, 0xD3);
@@ -478,18 +478,18 @@ void cOmItem::R0_wait() {
             break;
         case OBJ_ID_OMEC:
             if (irand() & 1) {
-                Snd.SeCall(SE_BLK_0, 248, *pPlayer, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, 248, *pPlayer, 0, 0, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_0, 249, *pPlayer, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, 249, *pPlayer, 0, 0, 0, 0);
             }
-            Snd.SeCall(SE_BLK_2, 264, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 264, *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_OMED:
             if (m_pDamageGive) {
                 m_pDamageGive->SetDamageCollFlashActive(true, 3);
             }
             SetEffectPos(eEffDataType_Core, eEffId_12, 0, *getPos(), 1.0f, -1);
-            Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
             break;
         }
         Sys.m_PickUpId = m_Id;
@@ -532,7 +532,7 @@ void cOmItem::R0_wait() {
         break;
     case 11: {
         cOmItem *pItem = 0;
-        Snd.SeCall(SE_BLK_0, 250, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, 250, *this, 0, 0, 0, 0);
         if (m_DropItem < OBJ_ID_ITEM_GOD_REEL) {
             pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, (eObjId)m_DropItem, 0);
             m_Rno2++;

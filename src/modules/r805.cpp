@@ -14,6 +14,21 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 1
+};
+
+/* layers of the scenery */
+enum {
+    LAYER_BATTLE = 3
+};
+
+/* the texts of the room */
+enum {
+    MESS_NINJA = 0x1000
+};
+
 /* a battle; when it is won, a message stands where the leader died and the door opens */
 class cR805 {
 public:
@@ -50,7 +65,7 @@ void cR805::checkBattle() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
         Sce()->startSoftEvent(SOFT_EVENT_0);
-        Snd.SeCall(SE_BLK_2, 60, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 60, -1, -1, 0, 0);
         Sce()->setCam("A00");
         Sce()->sleep(60);
         g_EmSet.setEm(boss.m_No);
@@ -73,7 +88,7 @@ void cR805::checkBattle() {
     em1.StartAction();
     em2.StartAction();
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
-    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     while (Room()->getEmNum()) {
         Sce()->sleep(1);
     }
@@ -81,17 +96,17 @@ void cR805::checkBattle() {
     cVec pos = boss.getPos();
     Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
     Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-    Room()->m_Mess.m_Mess.m_MessNo = 0x1000;
+    Room()->m_Mess.m_Mess.m_MessNo = MESS_NINJA;
     g_SceAt.addUnitData(&Room()->m_Mess, SCE_PRIORITY_1, 0, -1);
     Sce()->sleep(30);
     f32 alpha = 1.0f;
     do {
         alpha -= 0.02f;
-        setAlphaScrollLayer(3, alpha);
+        setAlphaScrollLayer(LAYER_BATTLE, alpha);
         Sce()->sleep(1);
     } while (alpha > 0.1f);
-    displayScrollLayer(3, false);
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
+    displayScrollLayer(LAYER_BATTLE, false);
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     Sce()->exit();
 }
 

@@ -72,7 +72,7 @@ void cOmScrfix::setDamageEffect() {
 
 void cOmScrfix::callDamageSe() {
     if (m_DamageSe >= 0) {
-        Snd.SeCall(SE_BLK_2, m_DamageSe, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, m_DamageSe, *this, 0, 0, 0, 0);
     }
 }
 
@@ -103,7 +103,7 @@ void cOmScrfix::setBreakEffect() {
 
 void cOmScrfix::callBreakSe() {
     if (m_BreakSe >= 0) {
-        Snd.SeCall(SE_BLK_2, m_BreakSe, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, m_BreakSe, *this, 0, 0, 0, 0);
     }
 }
 

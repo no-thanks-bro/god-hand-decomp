@@ -457,7 +457,7 @@ void cEma2::checkDamage() {
                 hp = 0;
             }
             setHp(hp);
-            Snd.SeCall(SE_BLK_0, SE_HIT, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_HIT, *this, 0, 0, 0, 0);
             cParts *pParts = getParts(MAN_HEAD);
             if (pParts) {
                 SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
@@ -839,7 +839,7 @@ void cEma2::R1_move_poison() {
         Add_nullspeed(this);
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
-            Snd.SeCall(SE_BLK_2, SE2_SUFFER, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE2_SUFFER, *this, 0, 0, 0, 0);
             m_WorkTime[0] = fRand0_1() * 60.0f + 90.0f;
         }
         break;
@@ -876,7 +876,7 @@ void cEma2::R1_move_fire() {
     if (isFire()) {
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
-            Snd.SeCall(SE_BLK_2, SE2_SUFFER, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE2_SUFFER, *this, 0, 0, 0, 0);
             m_WorkTime[0] = fRand0_1() * 30.0f + 60.0f;
         }
     } else {
@@ -982,7 +982,7 @@ void cEma2::R1_move_switch() {
         SetMotion(this, DATA(DATA_KISS), DATA(DATA_KISS + 1), 3, 0.0f, 0, 0);
         m_StateCount = 15;
         m_EmaFlag |= EMA_KISS;
-        Snd.SeCall(SE_BLK_2, SE2_KISS, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE2_KISS, *this, 0, 0, 0, 0);
         m_Rno2++;
     case SWITCH_KISS + 1:
         if (m_StateCount) {
@@ -1102,12 +1102,12 @@ void cEma2::R1_move_sink() {
     }
     m_WorkTime[0] -= m_MotionSpeed;
     if (m_WorkTime[0] <= 0.0f) {
-        Snd.SeCall(SE_BLK_2, SE2_SUFFER, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE2_SUFFER, *this, 0, 0, 0, 0);
         m_WorkTime[0] = fRand0_1() * 60.0f + 90.0f;
     }
     m_WorkTime[1] -= m_MotionSpeed;
     if (m_WorkTime[1] <= 0.0f) {
-        Snd.SeCall(SE_BLK_2, SE2_SINK, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE2_SINK, *this, 0, 0, 0, 0);
         m_WorkTime[1] = fRand0_1() * 4.0f + 8.0f;
     }
 }
@@ -1419,7 +1419,7 @@ int cEma2::initModel() {
 void cEma2::setDamage() {
     cPlBase *pPl = Getplayer();
     if (m_Hp > 0) {
-        Snd.SeCall(SE_BLK_0, SE_BLOW, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_BLOW, *this, 0, 0, 0, 0);
         if (Sys.m_RoomNo == 0x501) {
             m_Hp -= (int)(((pl00 *)pPl)->m_AttackRate * 10.0f);
         } else {

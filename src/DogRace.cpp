@@ -315,14 +315,14 @@ void DogRace::moveBet() {
                 m_Dog[i].setDisp(i == m_Select);
             }
             m_BetId.setSelect(m_Select);
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             m_BetId.setPage(DogRaceBetId::PAGE_BET);
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_SubStep += 2;
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_SubStep++;
         }
         break;
@@ -338,7 +338,7 @@ void DogRace::moveBet() {
                 m_Bet += BET_UNIT;
                 m_BetId.setBet(m_Bet);
                 m_BetId.setGold(CoreSave.getGold());
-                Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             }
         } else if (Sys.m_Key.m_Onon & KEY_LIST_DOWN) {
             if (m_Bet > 0) {
@@ -346,23 +346,23 @@ void DogRace::moveBet() {
                 m_Bet -= BET_UNIT;
                 m_BetId.setBet(m_Bet);
                 m_BetId.setGold(CoreSave.getGold());
-                Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_Bet > 0) {
                 Snd.BattleBgmAllPause(20.0f);
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
                 m_SubStep++;
             } else {
-                Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             CoreSave.addGold(m_Bet, false);
             m_Bet = 0;
             m_BetId.setBet(0);
             m_BetId.setGold(CoreSave.getGold());
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_BetId.setPage(DogRaceBetId::PAGE_SELECT);
             m_SubStep -= 2;
         }
@@ -394,7 +394,7 @@ void DogRace::moveRace() {
             SetMotionStep(m_Dog[i].m_pObj, 1.0f);
         }
         setCamera(RaceCamPos, RaceCamTarget);
-        m_Se[SE_NOISE] = Snd.SeCall(SE_BLK_2, SE_NO_NOISE, m_pCamera->m_Pos.v, 0, 0);
+        m_Se[SE_NOISE] = Snd.SeCall(SE_BLK_ROOM, SE_NO_NOISE, m_pCamera->m_Pos.v, 0, 0);
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         m_SubStep++;
         break;
@@ -412,7 +412,7 @@ void DogRace::moveRace() {
             openDoor(2, true);
             openDoor(3, true);
             openDoor(4, true);
-            m_Se[SE_START] = Snd.SeCall(SE_BLK_2, SE_NO_START, m_pCamera->m_Pos.v, 0, 0);
+            m_Se[SE_START] = Snd.SeCall(SE_BLK_ROOM, SE_NO_START, m_pCamera->m_Pos.v, 0, 0);
             m_SubStep++;
         }
         break;
@@ -558,10 +558,10 @@ void DogRace::moveResult() {
             if (m_pGoal[0]) {
                 if (m_pGoal[0]->m_No == m_Select) {
                     Snd.BgmEventStart(BGM_REQ_DOG_RACE_WIN, 0, 0);
-                    Snd.SeCall(SE_BLK_0, SE_NO_WIN, m_pCamera->m_Pos.v, 0, 0);
+                    Snd.SeCall(SE_BLK_CORE, SE_NO_WIN, m_pCamera->m_Pos.v, 0, 0);
                 } else {
                     Snd.BgmEventStart(BGM_REQ_DOG_RACE_LOSE, 0, 0);
-                    Snd.SeCall(SE_BLK_0, SE_NO_LOSE, m_pCamera->m_Pos.v, 0, 0);
+                    Snd.SeCall(SE_BLK_CORE, SE_NO_LOSE, m_pCamera->m_Pos.v, 0, 0);
                 }
             }
             m_Timer = 60;
@@ -772,7 +772,7 @@ void DogRace::moveDoor() {
                 if (endNum == 2) {
                     setFlag(open);
                     clearFlag(move);
-                    Snd.SeCall(SE_BLK_2, SE_NO_DOOR, m_pDoor[right]->m_Rot.v, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_NO_DOOR, m_pDoor[right]->m_Rot.v, 0, 0);
                 }
             } else {
                 u8 endNum = 0;
@@ -868,7 +868,7 @@ void DogRace::checkSpurtSe() {
     if (!bitTest(m_Flag, FLAG_SPURT_SE)) {
         DogRaceDog *pDog = getRank(0);
         if (pDog && bitTest(pDog->m_Flag, DogRaceDog::FLAG_SPURT)) {
-            m_Se[SE_SPURT] = Snd.SeCall(SE_BLK_2, SE_NO_SPURT, m_pCamera->m_Pos.v, 0, 0);
+            m_Se[SE_SPURT] = Snd.SeCall(SE_BLK_ROOM, SE_NO_SPURT, m_pCamera->m_Pos.v, 0, 0);
             m_Flag |= 1 << FLAG_SPURT_SE;
         }
     }

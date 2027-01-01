@@ -86,7 +86,7 @@ void cOmbb::setFire() {
         m_Rno2 = MOVE_FIRE_INIT;
         KillEffect(this, 0, eEspEraseMode_2);
         SetEffect(eEffDataType_Room, eEffId_1, this, 0, 0, EFF_OWNER_SAME);
-        m_SeId = (eSndId)Snd.SeCall(SE_BLK_2, 21, *this, 0, 0, 0, 0);
+        m_SeId = (eSndId)Snd.SeCall(SE_BLK_ROOM, 21, *this, 0, 0, 0, 0);
         m_IsFire = true;
     }
 }
@@ -98,7 +98,7 @@ void cOmbb::clearFire() {
         Snd.SeStop(m_SeId);
     }
     m_SeId = SND_ID_0;
-    Snd.SeCall(SE_BLK_2, 22, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 22, *this, 0, 0, 0, 0);
     switch (CoreSave.getGameLevel()) {
     case GAME_LEVEL_1:
     default:

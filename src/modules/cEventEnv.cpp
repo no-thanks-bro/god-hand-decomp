@@ -308,9 +308,9 @@ void cEventEnv::setUnplayable() {
 void cEventEnv::setStartFadeIn() {
     if (!debugIsToolMode()) {
         if (EventConfig.flagCk(cEventConfig::START_BLACK)) {
-            Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         } else if (!EventConfig.flagCk(cEventConfig::START_NO_FADE)) {
-            Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         }
     }
 }
@@ -325,12 +325,12 @@ void cEventEnv::setQuitFadeOut(bool isSkip) {
     /* the same with and without QUIT_KEEP_FADE */
     if (EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE)) {
         if (!EventConfig.flagCk(cEventConfig::QUIT_NO_FADE) || isSkip) {
-            Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+            Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             flagSet(FLAG_FADE_OUT, true);
         }
     } else {
         if (!EventConfig.flagCk(cEventConfig::QUIT_NO_FADE) || isSkip) {
-            Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+            Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             flagSet(FLAG_FADE_OUT, true);
         }
     }
@@ -370,7 +370,7 @@ void cEventEnv::setQuitFadeIn() {
         return;
     }
     bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
-    Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+    Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     Game.m_NoSubScrTime = 15;
 }
 
@@ -400,14 +400,14 @@ int cEventEnv::canSkip() const {
 
 void cEventEnv::setMidSkipFadeOut() {
     if (!flagCk(FLAG_MID_SKIP)) {
-        Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
         flagSet(FLAG_MID_SKIP, true);
     }
 }
 
 void cEventEnv::checkMidSkipFadeOut() {
     if (flagCk(FLAG_MID_SKIP) && Fade.m_Status == 0) {
-        Fade.start(0, 10, 0, 0xFF000000, 0, 15);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         skipToFrame(m_MidSkipCut, 0);
         EventMessage.deleteMessage(0xFFFF);
         flagSet(FLAG_MID_SKIP, false);

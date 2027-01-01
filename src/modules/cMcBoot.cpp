@@ -286,25 +286,25 @@ void cMcBoot::errorProc() {
             break;
         }
         if (Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) {
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
             m_SubStep = 2;
         }
         break;
     case 2:
         setMess(MESS_CANCEL_BOOT);
         if (Sys.m_Key.m_Onon & (KEY_CURSOR_LEFT | KEY_CURSOR_RIGHT)) {
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_CURSOR, -1, -1, 0, 0);
             m_IsYes = m_IsYes != 1;
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_IsYes == 1) {
-                Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
                 setEnd(1);
             } else {
-                Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
                 setStep(STEP_SLOT_CHECK);
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
             m_IsYes = 0;
             setStep(STEP_SLOT_CHECK);
         }

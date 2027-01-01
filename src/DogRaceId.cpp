@@ -298,7 +298,7 @@ void DogRaceStartId::moveCount() {
                 m_Step++;
             } else {
                 if (m_Timer == 15) {
-                    Snd.SeCall(SE_BLK_2, 176, pCamWork->m_Pos.v, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_COUNT_DOWN, pCamWork->m_Pos.v, 0, 0);
                 }
                 m_Timer--;
             }
@@ -323,7 +323,7 @@ void DogRaceStartId::moveCount() {
                 m_Step++;
             } else {
                 if (m_Timer == 15) {
-                    Snd.SeCall(SE_BLK_2, 176, pCamWork->m_Pos.v, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_COUNT_DOWN, pCamWork->m_Pos.v, 0, 0);
                 }
                 m_Timer--;
             }
@@ -336,7 +336,7 @@ void DogRaceStartId::moveCount() {
                 m_Step++;
             } else {
                 if (m_Timer == 15) {
-                    Snd.SeCall(SE_BLK_2, 176, pCamWork->m_Pos.v, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_COUNT_DOWN, pCamWork->m_Pos.v, 0, 0);
                 }
                 m_Timer--;
             }
@@ -358,7 +358,7 @@ void DogRaceStartId::moveCount() {
                 m_Step++;
             } else {
                 if (m_Timer == 20) {
-                    Snd.SeCall(SE_BLK_2, 177, pCamWork->m_Pos.v, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_COUNT_START, pCamWork->m_Pos.v, 0, 0);
                 }
                 m_Timer--;
             }

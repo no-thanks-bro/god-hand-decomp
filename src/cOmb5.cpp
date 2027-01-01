@@ -85,7 +85,7 @@ void cOmb5::R0_wait() {
             bitOn(m_OmStat, OM_STAT_BREAK);
             return;
         }
-        Snd.SeCall(SE_BLK_2, 140, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 140, *this, 0, 0, 0, 0);
     }
 
     cVec pos;
@@ -150,7 +150,7 @@ void cOmb5::R0_break() {
         cVec pos;
         pos = *getPos();
         SetEffectPos(eEffDataType_Core, eEffId_11, 0, pos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_2, 135, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 135, *this, 0, 0, 0, 0);
         setAllPiece();
         breakCommon();
         m_Timer = 30;

@@ -75,7 +75,7 @@ void cOmbd::R0_move() {
     case MOVE_WAIT:
         if (m_Timer <= 0) {
             if (bitTest(m_OmFlag, OM_FLAG_ACTIVE)) {
-                m_SeId = (eSndId)Snd.SeCall(SE_BLK_2, 26, *this, 0, 0, 0, 0);
+                m_SeId = (eSndId)Snd.SeCall(SE_BLK_ROOM, 26, *this, 0, 0, 0, 0);
                 cVec target(0.0f, 0.0f, 4.0f);
                 VecRotY(target, target, Getplayer()->m_Rot.y);
                 target += *Getplayer()->m_pPos;
@@ -123,8 +123,8 @@ void cOmbd::R0_move() {
                     m_pDamageGive->SetDamageCollOffset(hit);
                     m_pDamageGive->SetDamageCollActive(true);
                 }
-                Snd.SeCall(SE_BLK_0, 91, *getPos(), 0, 0);
-                Snd.SeCall(SE_BLK_2, 23, *getPos(), 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, *getPos(), 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, 23, *getPos(), 0, 0);
                 SetEffectPos(eEffDataType_Core, eEffId_14, 0, hit, 1.0f, -1);
                 if (m_pDamageTake) {
                     m_pDamageTake->SetDamageCollActive(false);

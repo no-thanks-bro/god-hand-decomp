@@ -817,11 +817,11 @@ void cSubScrShopMain::control() {
         break;
     case STEP_MENU:
         if ((Sys.m_Key.m_Push & KEY_MENU_RIGHT) && !(Sys.m_Key.m_Push & KEY_MENU_DECIDE)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Menu++;
         }
         if ((Sys.m_Key.m_Push & KEY_MENU_LEFT) && !(Sys.m_Key.m_Push & KEY_MENU_DECIDE)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Menu--;
         }
         switch (getSubScr()->m_ShopNo) {
@@ -833,7 +833,7 @@ void cSubScrShopMain::control() {
             break;
         }
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             if ((getSubScr()->m_ShopNo == SHOP_BUY && m_Menu != MENU_EXIT) || (getSubScr()->m_ShopNo == SHOP_SELL && m_Menu == 0)) {
                 m_Line = 0;
                 m_Top = 0;
@@ -843,7 +843,7 @@ void cSubScrShopMain::control() {
             }
         }
         if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Cursor = STEP_END;
         }
         break;
@@ -858,22 +858,22 @@ void cSubScrShopMain::control() {
         break;
     case STEP_END:
         if (Sys.m_Key.m_Onon & KEY_MENU_RIGHT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Answer ^= 1;
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_LEFT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Answer ^= 1;
         }
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_Cursor = STEP_START;
             m_NextId = SUB_SCR_BACK;
         }
         break;
     }
     if (Sys.m_Key.m_Push & KEY_MENU_START) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         m_Cursor = STEP_END;
     }
 }
@@ -882,7 +882,7 @@ void cSubScrShopMain::controlList(u32 num) {
     switch (m_Cursor2) {
     case LIST_STEP_LIST:
         if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Line++;
             if (m_Line >= LINE_NUM) {
                 m_Line = LINE_NUM - 1;
@@ -897,7 +897,7 @@ void cSubScrShopMain::controlList(u32 num) {
                 m_Top = 0;
             }
         } else if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Line--;
             if (m_Line < 0) {
                 m_Line = 0;
@@ -916,7 +916,7 @@ void cSubScrShopMain::controlList(u32 num) {
                 m_Top = 0;
             }
         } else if (Sys.m_Key.m_Onon & KEY_MENU_RIGHT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Top += LINE_NUM;
             if ((u32)(m_Top + LINE_NUM) > num) {
                 if (m_Line != LINE_NUM - 1 && m_Top != num - LINE_NUM) {
@@ -932,7 +932,7 @@ void cSubScrShopMain::controlList(u32 num) {
                 m_Top = 0;
             }
         } else if (Sys.m_Key.m_Onon & KEY_MENU_LEFT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Top -= LINE_NUM;
             if (m_Top < 0) {
                 if (m_Line) {
@@ -954,25 +954,25 @@ void cSubScrShopMain::controlList(u32 num) {
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_pListWork[LIST_NAME + m_Line]->m_TexNo == TEX_LINE) {
                 m_Cursor2 = LIST_STEP_ANSWER;
-                Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
                 m_Answer = 0;
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Cursor2 = LIST_STEP_END;
         }
         break;
     case LIST_STEP_ANSWER:
         if (Sys.m_Key.m_Onon & KEY_MENU_RIGHT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Answer ^= 1;
         }
         if (Sys.m_Key.m_Onon & KEY_MENU_LEFT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Answer ^= 1;
         }
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_Cursor2 = LIST_STEP_LIST;
             switch (getSubScr()->m_ShopNo) {
             case SHOP_BUY:
@@ -1062,21 +1062,21 @@ void cSubScrShopMain::controlList(u32 num) {
             }
         }
         if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Cursor2 = LIST_STEP_LIST;
         }
         break;
     case LIST_STEP_EQUIP:
         if (Sys.m_Key.m_Push & KEY_MENU_RIGHT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Answer ^= 1;
         }
         if (Sys.m_Key.m_Push & KEY_MENU_LEFT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Answer ^= 1;
         }
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_Bought = 0;
             if (m_Answer == 0) {
                 switch (m_Menu) {
@@ -1093,7 +1093,7 @@ void cSubScrShopMain::controlList(u32 num) {
                 m_Cursor2 = LIST_STEP_END;
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Bought = 0;
             if (m_Answer == 0) {
                 m_Answer ^= 1;

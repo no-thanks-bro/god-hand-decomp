@@ -99,19 +99,19 @@ void cSubScrShopEntrance::trans() {
 void cSubScrShopEntrance::control() {
     if (m_Cursor == STATE_SELECT) {
         if ((Sys.m_Key.m_Push & KEY_MENU_RIGHT) && m_Select != SELECT_EXIT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Select = SELECT_RIGHT;
         } else if ((Sys.m_Key.m_Push & KEY_MENU_LEFT) && m_Select != SELECT_EXIT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Select = SELECT_LEFT;
         } else if ((Sys.m_Key.m_Push & KEY_MENU_UP) && m_Select == SELECT_EXIT) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Select = SELECT_LEFT;
         } else if (Sys.m_Key.m_Push & KEY_MENU_DOWN) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
             m_Select = SELECT_EXIT;
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             switch (m_Select) {
             case SELECT_EXIT:
                 m_Cursor = STATE_OUT;
@@ -122,7 +122,7 @@ void cSubScrShopEntrance::control() {
                 break;
             }
         } else if (Sys.m_Key.m_Push & (KEY_MENU_CANCEL | KEY_MENU_START)) {
-            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
             m_Cursor = STATE_OUT;
         }
     }

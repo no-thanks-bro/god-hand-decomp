@@ -32,7 +32,7 @@ void R023Init() {
     bitOn(Sys.m_StopFlag2, cSys::STOP2_OM);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
-    bitOn(Sys.m_StopFlag2, 24);
+    bitOn(Sys.m_StopFlag2, cSys::STOP_PAD2);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
@@ -56,13 +56,13 @@ void cR023::ending() {
         }
         Sce()->sleep(1);
     }
-    Fade.start(0, 10, 0, 0, 0xFF000000, 0);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 0);
     Sce()->sleep(2);
     Movie.Stop(movie);
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         bitOn(Sys.m_StopFlag2, cSys::STOP2_PL);
         Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
-        Fade.start(0, 10, 0, 0, 0xFF000000, 0);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 0);
         Sce()->beginRoomJump(ROOM_CLEAR, *Getplayer()->getPos(), Getplayer()->getRot()->y, 0, 0, 1);
     }
     Sce()->exit();

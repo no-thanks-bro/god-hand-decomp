@@ -23,6 +23,11 @@
 #include "types.h"
 #include "vec.h"
 
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_LEVER = 186
+};
+
 /* Two statues must stand on two switches to open the gate. New enemies come from time to time until the player reaches
    the end of the room; a lever opens a door there. */
 class cR206 {
@@ -246,7 +251,7 @@ static void taskGate() {
         ems[i]->setSuspend(false);
         ems[i]->setAlphaMode(false);
     }
-    Snd.SeCall(SE_BLK_2, 14, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_SLIDE, -1, -1, 0, 0);
     Sce()->taskExec((void *)taskOpenGate, 0, -1);
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -280,7 +285,7 @@ static void taskLever() {
         Sce()->sleep(1);
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 186, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_LEVER, -1, -1, 0, 0);
     Sce()->setCam("A02");
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -304,9 +309,9 @@ static void taskSetEm() {
     g_EmSet.setEm(em.m_No);
     em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
     if ((u32)g_RoomSave.getFree(FREE_EM_NUM) % 2 == 0) {
-        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     } else {
-        Snd.SeCall(SE_BLK_2, 51, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
     }
     g_RoomSave.getFree(FREE_EM_NUM)++;
     Sce()->waitCam();
@@ -317,7 +322,7 @@ static void taskSetEm() {
 /* the two halves of the gate go apart */
 static void taskOpenGate() {
     cOmBase *gate = objbaseArray.SearchOM("gate_01");
-    Snd.SeCall(SE_BLK_2, 14, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_SLIDE, -1, -1, 0, 0);
     if (gate) {
         gate->setScrSollEnable(false);
         if (gate->getParts(0) && gate->getParts(1)) {

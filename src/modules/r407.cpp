@@ -12,6 +12,11 @@
 #include "types.h"
 #include "vec.h"
 
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_SHUTTER = 0xBA
+};
+
 /* when three of the five enemies are dead, the shutter opens and one more comes */
 class cR407 {
 public:
@@ -37,7 +42,7 @@ void cR407::openShutter() {
     }
     cVec move0(0.0f, 3.0f, 0.0f);
     cVec move1(0.0f, 1.5f, 0.0f);
-    Snd.SeCall(SE_BLK_2, 186, *shutter0, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_SHUTTER, *shutter0, 0, 0, 0, 0);
     cOmSub sub0;
     cOmSub sub1;
     sub0.initMove1_pos(shutter0, -1, 45, move0, 0.2f, 0.2f);

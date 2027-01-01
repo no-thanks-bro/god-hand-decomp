@@ -35,7 +35,7 @@ int cR301CannonBall::Create(const cVec &pos, const cVec &rot, f32 scale, const c
     eEffId effId[] = {eEffId_1, eEffId_3, eEffId_4, eEffId_2}; /* the fire of each cannon */
     m_Flag = 1 << BIT_USED;
     SetEffect(eEffDataType_Room, effId[m_Cannon], 0, 0, -1, EFF_OWNER_SAME);
-    Snd.SeCall(SE_BLK_0, 260, *m_pObj, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, SE_NO_SHOT, *m_pObj, 0, 0, 0, 0);
     return 1;
 }
 

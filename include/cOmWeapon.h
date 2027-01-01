@@ -118,7 +118,7 @@ public:
         ACT_B_COMBO = 26,      /* R1_attackCombo */
         ACT_B_APPEAR = 28      /* R1_appearCamera */
     };
-    /* the sounds of SE_BLK_0, SE2_...: those of SE_BLK_2. GUESS: all their names */
+    /* the sounds of SE_BLK_CORE, SE2_...: those of SE_BLK_ROOM. GUESS: all their names */
     enum {
         SE_BOMB = 2,
         SE_BOOMERANG = 0x82,

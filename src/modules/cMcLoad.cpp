@@ -429,16 +429,16 @@ void cMcLoad::loadMenu() {
     }
     if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         if (isFile(getFileNo()) == true) {
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
             m_SubStep = 4;
         } else {
-            Snd.SeCall(SE_BLK_0, SE_BEEP, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_BEEP, -1, -1, 0, 0);
         }
     } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-        Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         setError(ERROR_NONE);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_UP) {
-        Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_CURSOR, -1, -1, 0, 0);
         if (m_CursorNo > 0) {
             m_CursorNo--;
         } else {
@@ -450,7 +450,7 @@ void cMcLoad::loadMenu() {
             move = 1;
         }
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_DOWN) {
-        Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_CURSOR, -1, -1, 0, 0);
         if (m_CursorNo < ROW_NUM - 1) {
             m_CursorNo++;
         } else {
@@ -509,17 +509,17 @@ void cMcLoad::readChoise() {
         return;
     }
     if (Sys.m_Key.m_Onon & (KEY_CURSOR_LEFT | KEY_CURSOR_RIGHT)) {
-        Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_CURSOR, -1, -1, 0, 0);
         m_IsYes = m_IsYes != 1;
     } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         if (m_IsYes == 1) {
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
         } else {
-            Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         }
         m_SubStep = 4;
     } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
-        Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         m_IsYes = 0;
         m_SubStep = 4;
     }
@@ -645,14 +645,14 @@ void cMcLoad::errorProc() {
             setMess(MESS_CANCEL);
         }
         if (Sys.m_Key.m_Onon & (KEY_CURSOR_LEFT | KEY_CURSOR_RIGHT)) {
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_CURSOR, -1, -1, 0, 0);
             m_IsYes = m_IsYes != 1;
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_IsYes == 1) {
-                Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
                 setEnd(1);
             } else {
-                Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
                 m_SubStep = 3;
             }
         }

@@ -132,7 +132,7 @@ void pl03::checkDamage() {
             if (blk != -1) {
                 Snd.SeCall((eSeBlk)blk, no, *this, 0, 0, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
             }
             switch (m_pDmgTake->m_DamageNo) {
             default: {

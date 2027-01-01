@@ -17,6 +17,14 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 1
+};
+
+/* the free words of the room */
+enum { FREE_BATTLE = 0 }; /* the enemies were there once */
+
 /* the wind in the flag: it comes in gusts */
 class cR203 {
 public:
@@ -48,7 +56,7 @@ void R203PreInit() {
 void R203Init() {
     Room() = new cR203;
     getCockpit()->m_MiddleBoss.roomInit();
-    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     displayScrollLayer(1, false);
     displayScrollLayer(2, true);
     Snd.SetBgmState(BGM_STATE_1);
@@ -88,16 +96,16 @@ static void startEvent2B() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
     displayScrollLayer(1, true);
     displayScrollLayer(2, false);
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     Sce()->exit();
 }
 
 static void checkBattle() {
-    if (g_RoomSave.getFree(0) != 0) {
+    if (g_RoomSave.getFree(FREE_BATTLE) != 0) {
         Sce()->exit();
         return;
     }
-    g_RoomSave.getFree(0) = 1;
+    g_RoomSave.getFree(FREE_BATTLE) = 1;
     Sce()->sleep(1);
     cEmWrap em0(0);
     cEmWrap em1(1);

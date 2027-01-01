@@ -164,11 +164,11 @@ void cR409::closeFence(int no) {
     }
     cOmSub move;
     move.initMove3_y(fence, -1, ZeroVec, -0.02f, -4.0f, 0.2f);
-    Snd.SeCall(SE_BLK_2, 130, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, -1, -1, 0, 0);
     while (move.move() == 1) {
         Sce()->sleep(1);
     }
-    Snd.SeCall(SE_BLK_2, 131, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE_END, -1, -1, 0, 0);
     Sce()->exit();
 }
 
@@ -194,7 +194,7 @@ void cR409::openFence(int no) {
     cOmSub move;
     move.initMove1_pos(fence, -1, 90, cVec(0.0f, 4.0f, 0.0f), 0.2f, 0.2f);
     move.setVibration(8, 8, 2.0f, 0.5f, 2.0f);
-    Snd.SeCall(SE_BLK_2, 132, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, -1, -1, 0, 0);
     while (move.move() == 1) {
         Sce()->sleep(1);
     }
@@ -288,7 +288,7 @@ void cR409::checkFence0() {
     Room()->m_CageMove0.addChild(g_EmManage.GetEm(em1.m_No));
     Room()->m_CageMove0.addChild(g_EmManage.GetEm(em2.m_No));
     Room()->m_CageMove0.addChild(g_EmManage.GetEm(em3.m_No));
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     while (Room()->m_CageMove0.move() == 1) {
         Sce()->sleep(1);
     }
@@ -358,7 +358,7 @@ void cR409::checkFence0() {
     em1.setSuspend(true);
     em2.setSuspend(true);
     em3.setSuspend(true);
-    Snd.SeCall(SE_BLK_2, 51, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
     while (Room()->m_CageMove0.move() == 1) {
         Sce()->sleep(1);
     }
@@ -368,7 +368,7 @@ void cR409::checkFence0() {
     em2.setSuspend(false);
     em3.setSuspend(false);
     Room()->m_CageMove0.setReverse(true);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     while (Room()->m_CageMove0.move() == 1) {
         Sce()->sleep(1);
     }
@@ -439,7 +439,7 @@ void cR409::checkFence1() {
         }
         Room()->m_CageMove1.addChild(g_EmManage.GetEm(em0.m_No));
         Room()->m_CageMove1.addChild(g_EmManage.GetEm(em1.m_No));
-        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
         while (Room()->m_CageMove1.move() == 1) {
             Sce()->sleep(1);
         }
@@ -471,14 +471,14 @@ void cR409::checkFence1() {
     Room()->m_CageMove1.addChild(g_EmManage.GetEm(em0.m_No));
     Room()->m_CageMove1.setReverse(false);
     em0.setSuspend(true);
-    Snd.SeCall(SE_BLK_2, 51, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
     while (Room()->m_CageMove1.move() == 1) {
         Sce()->sleep(1);
     }
     Sce()->sleep(10);
     em0.setSuspend(false);
     Room()->m_CageMove1.setReverse(true);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     while (Room()->m_CageMove1.move() == 1) {
         Sce()->sleep(1);
     }
@@ -508,8 +508,8 @@ void cR409::setBombWork(const cVec &pos, const cVec &vec) {
         if (m_pBomb[m_BombNum]) {
             SetEffectPos(eEffDataType_Core, eEffId_57, 0, pos, 1.0f, -1);
             cVec sePos(pos);
-            Snd.SeCall(SE_BLK_2, 210, sePos, 0, 0);
-            Snd.SeCall(SE_BLK_2, 211, sePos, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SHOCK_1, sePos, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SHOCK_2, sePos, 0, 0);
             m_pBomb[m_BombNum]->SetDamageCollOffset(pos);
             m_pBomb[m_BombNum]->SetDmgGiveHitVec(vec);
             m_pBomb[m_BombNum]->SetDamageCollFlashActive(true, 1);

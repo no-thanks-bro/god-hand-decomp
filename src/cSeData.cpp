@@ -175,7 +175,7 @@ int cSe::Call(s16 blk, s16 no, s16 vol, s16 pan, u32 attr, int wait) {
 int cSe::Start(s16 blk, s16 no, u32 attr, int wait) {
     SDE_ISS_TBL tbl;
 
-    if (blk == SE_BLK_0) {
+    if (blk == SE_BLK_CORE) {
         if ((no >= 200 && no <= 232) || (no >= 238 && no <= 239) || (no >= 242 && no <= 243) || (no >= 248 && no <= 249) || no == 234 || no == 265 || no == 267) {
             blk = 3;
             no -= 200;

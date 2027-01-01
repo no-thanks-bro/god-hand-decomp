@@ -27,6 +27,46 @@
 #include "types.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_FIRST = 0,
+    AT_THIEF_GATE = 3, /* the stops of the enemy with the medicine: in front of the gate */
+    AT_THIEF_0 = 4, /* behind it */
+    AT_THIEF_1 = 5,
+    AT_THIEF_2 = 6,
+    AT_THIEF_3 = 7,
+    AT_THIEF_WAY_0 = 8, /* only when the player takes the way 0 */
+    AT_THIEF_WAY_1 = 9,
+    AT_THIEF_END = 10,
+    AT_AMBUSH = 11,
+    AT_THIEF_GO_0 = 12, /* here the player makes him go on */
+    AT_THIEF_BARREL = 13,
+    AT_THIEF_GO_1 = 14,
+    AT_GATE = 15,
+    AT_WAY_1 = 17,
+    AT_WAY_0 = 18,
+    AT_THIEF_GO_3 = 19,
+    AT_EM_ADD = 20,
+    AT_LIFT = 21,
+    AT_THIEF_DOOR = 23,
+    AT_AMBUSH_GOTO = 25,
+    AT_EMA = 26,
+    AT_START_EM = 27
+};
+
+/* the numbers of some of the bits of ROOM_FLAG_... */
+enum {
+    ROOM_BIT_EMA_HEALED = 26,
+    ROOM_BIT_THIEF_END = 28,
+    ROOM_BIT_BATTLE = 31
+};
+
+/* the texts of the room */
+enum {
+    MESS_POISONED = 0x1000,
+    MESS_DEAD = 0x1001
+};
+
 /* A woman is poisoned; an enemy that walks away through the whole room has what heals her. */
 class cR102 {
 public:
@@ -155,7 +195,7 @@ void R102Init() {
     Sce()->SetRoomExitFunc((void *)onRoomExit, 0);
     Sce()->taskExec(taskMedicine, -1);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_POISON_END)) {
-        g_SceAt.AtDataSet_exec(26, -1, (void *)taskEma, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(AT_EMA, -1, (void *)taskEma, 0, AREA_TRG_NONE);
     }
     getCockpit()->m_Item.LoadTicket();
     cEmWrap em0(14);
@@ -196,7 +236,7 @@ static void onRoomExit() {
 
 static void taskStartEm() {
     Sce()->sleep(1);
-    while (g_SceAt.isHit(27, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_START_EM, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em(10);
@@ -227,7 +267,7 @@ static void taskBarrel() {
 /* the two wings of the gate slide apart */
 static void taskOpenGate(void *) {
     cOmBase *gate = objbaseArray.SearchOM("om094");
-    Snd.SeCall(SE_BLK_2, 14, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_SLIDE, -1, -1, 0, 0);
     if (gate) {
         gate->setScrSollEnable(false);
         if (gate->getParts(0) && gate->getParts(1)) {
@@ -264,7 +304,7 @@ static void taskGate() {
         if (!guard1.isDead()) {
             num++;
         }
-        if (g_RoomSave.getFree(FREE_DEAD_NUM) >= GATE_DEAD_NUM && num < 2 && Sce()->isEventStartOk() == 1 && g_SceAt.isHit(15, SCE_HIT_IN) == 1) {
+        if (g_RoomSave.getFree(FREE_DEAD_NUM) >= GATE_DEAD_NUM && num < 2 && Sce()->isEventStartOk() == 1 && g_SceAt.isHit(AT_GATE, SCE_HIT_IN) == 1) {
             break;
         }
         Sce()->sleep(1);
@@ -275,7 +315,7 @@ static void taskGate() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
     Sce()->taskExec((void *)taskOpenGate, 0, -1);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     cEmWrap em0(25);
     cEmWrap em1(26);
     cEmWrap em2(10);
@@ -301,7 +341,7 @@ static void taskGate() {
 static void taskEma() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_EMA_DEAD)) {
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_MEDICINE)) {
-            Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+            Sce()->execUpCut(MESS_POISONED, (const char *)0, false, 0, 1);
         } else {
             Sce()->endMess();
             getCockpit()->m_Item.m_IsTicketNum2 = 0;
@@ -311,10 +351,10 @@ static void taskEma() {
             g_EmManage.CreateItem(ema.getPos(), (eObjId)(OBJ_ID_ITEM_GOD_REEL + COMMAND_DRAGON_KICK), 0);
             g_RoomSave.setEmDeadFlag(EM_EMA);
             ema.release();
-            g_SceAt.AtDataReset(26);
+            g_SceAt.AtDataReset(AT_EMA);
         }
     } else {
-        Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_DEAD, (const char *)0, false, 0, 1);
     }
     Sce()->exit();
 }
@@ -333,7 +373,7 @@ static void taskPoison() {
         if ((u32)g_RoomSave.getFree(FREE_POISON_TIME) < POISON_TIME) {
             f32 rate = (u32)(POISON_TIME - g_RoomSave.getFree(FREE_POISON_TIME)) / 12600.0f;
             ema.SetVital(ema.GetVitalMax() * rate);
-            if (bitCk(&g_RoomSave.m_pSave->m_Flag, 26)) {
+            if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_EMA_HEALED)) {
                 break;
             }
             Sce()->sleep(1);
@@ -391,14 +431,14 @@ static void taskThief() {
     g_EmSet.updateSetDataFlag(EM_THIEF, 0);
     int muteki = Sce()->taskExec((void *)taskMuteki, (void *)EM_THIEF, -1);
     cVec pos;
-    g_SceAt.getCenterPos(3, pos);
+    g_SceAt.getCenterPos(AT_THIEF_GATE, pos);
     em.setGoto(pos, EM00_GOTO_0, 1, 999999.9f);
     em.setScrCollEnable(false);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
     }
     Sce()->taskExec((void *)taskDoor, (void *)1, -1);
-    g_SceAt.getCenterPos(23, pos);
+    g_SceAt.getCenterPos(AT_THIEF_DOOR, pos);
     em.setGoto(pos, EM00_GOTO_12, 1, 30.0f);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
@@ -415,7 +455,7 @@ static void taskThiefBack() {
     cEmWrap em(EM_THIEF);
     em.setAlphaMode(false);
     cVec pos;
-    g_SceAt.getCenterPos(4, pos);
+    g_SceAt.getCenterPos(AT_THIEF_0, pos);
     em.setPos(pos);
     em.SetRaderType(4);
     moveThief();
@@ -425,11 +465,11 @@ static void taskThiefBack() {
 inline int waitWay() {
     int way;
     while (1) {
-        if (g_SceAt.isHit(18, SCE_HIT_IN) == 1) {
+        if (g_SceAt.isHit(AT_WAY_0, SCE_HIT_IN) == 1) {
             way = 0;
             break;
         }
-        if (g_SceAt.isHit(17, SCE_HIT_IN) == 1) {
+        if (g_SceAt.isHit(AT_WAY_1, SCE_HIT_IN) == 1) {
             way = 1;
             break;
         }
@@ -445,9 +485,9 @@ static void moveThief() {
     em.setDropItem(OBJ_ID_OMBC);
     g_EmSet.updateSetDataFlag(EM_THIEF, 0);
     cVec pos;
-    g_SceAt.getCenterPos(4, pos);
+    g_SceAt.getCenterPos(AT_THIEF_0, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
-    while (g_SceAt.isHit(12, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_THIEF_GO_0, SCE_HIT_IN) != 1) {
         if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_THIEF_GO_0)) {
             Sce()->sleep(1);
         } else {
@@ -455,21 +495,21 @@ static void moveThief() {
         }
     }
     em.setScrCollEnable(true);
-    g_SceAt.getCenterPos(5, pos);
+    g_SceAt.getCenterPos(AT_THIEF_1, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
-    while (g_SceAt.isHit(14, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_THIEF_GO_1, SCE_HIT_IN) != 1) {
         if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_THIEF_GO_1)) {
             Sce()->sleep(1);
         } else {
             break;
         }
     }
-    g_SceAt.getCenterPos(13, pos);
+    g_SceAt.getCenterPos(AT_THIEF_BARREL, pos);
     em.setGoto(pos, EM00_GOTO_0, 1, 999999.9f);
     while (!em.ckGoto() && Sce()->isOmBreak("om046") != 1) {
         Sce()->sleep(1);
     }
-    g_SceAt.getCenterPos(6, pos);
+    g_SceAt.getCenterPos(AT_THIEF_2, pos);
     em.setGoto(pos, EM00_GOTO_10, 1, 999999.9f);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
@@ -481,12 +521,12 @@ static void moveThief() {
         Room()->m_EmNum++;
         g_EmSet.setEm(em1.m_No);
         Room()->m_EmNum++;
-        g_SceAt.getCenterPos(8, pos);
+        g_SceAt.getCenterPos(AT_THIEF_WAY_0, pos);
         em.setGoto(pos, EM00_GOTO_0, 1, 999999.9f);
         while (!em.ckGoto()) {
             Sce()->sleep(1);
         }
-        g_SceAt.getCenterPos(9, pos);
+        g_SceAt.getCenterPos(AT_THIEF_WAY_1, pos);
         em.setGoto(pos, EM00_GOTO_0, 1, 999999.9f);
         while (!em.ckGoto()) {
             Sce()->sleep(1);
@@ -499,15 +539,15 @@ static void moveThief() {
         g_EmSet.setEm(em1.m_No);
         Room()->m_EmNum++;
     }
-    g_SceAt.getCenterPos(7, pos);
+    g_SceAt.getCenterPos(AT_THIEF_3, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
     }
-    while (g_SceAt.isHit(19, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_THIEF_GO_3, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
-    g_SceAt.getCenterPos(10, pos);
+    g_SceAt.getCenterPos(AT_THIEF_END, pos);
     em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
@@ -571,7 +611,7 @@ static void taskFirst() {
     int muteki2 = Sce()->taskExec((void *)taskMuteki, (void *)EM_EMA, -1);
     int muteki3 = Sce()->taskExec((void *)taskMuteki, (void *)EM_THIEF, -1);
     while (1) {
-        if (g_SceAt.isHit(0, SCE_HIT_IN) == 1) {
+        if (g_SceAt.isHit(AT_FIRST, SCE_HIT_IN) == 1) {
             break;
         }
         cVec emPos(guard0.getPos());
@@ -623,12 +663,12 @@ static void taskAmbushBack() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_AMBUSH)) {
         Sce()->exit();
     }
-    while (g_SceAt.isHit(11, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_AMBUSH, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_AMBUSH;
     cVec pos;
-    g_SceAt.getCenterPos(25, pos);
+    g_SceAt.getCenterPos(AT_AMBUSH_GOTO, pos);
     cEmWrap em0(23);
     em0.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
     cEmWrap em1(7);
@@ -646,12 +686,12 @@ static void taskAmbush() {
         cEmWrap em(7);
         em.setLockOff(true);
     }
-    while (g_SceAt.isHit(11, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_AMBUSH, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_AMBUSH;
     cVec pos;
-    g_SceAt.getCenterPos(25, pos);
+    g_SceAt.getCenterPos(AT_AMBUSH_GOTO, pos);
     cEmWrap em0(23);
     g_EmSet.setEm(em0.m_No);
     Room()->m_EmNum++;
@@ -667,7 +707,7 @@ static void taskAmbush() {
 
 static void taskEmAdd() {
     while (1) {
-        if (g_SceAt.isHit(20, SCE_HIT_IN) == 1 && bitCk(&g_RoomSave.m_pSave->m_Flag, 31)) {
+        if (g_SceAt.isHit(AT_EM_ADD, SCE_HIT_IN) == 1 && bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_BATTLE)) {
             break;
         }
         Sce()->sleep(1);
@@ -685,7 +725,7 @@ static void taskEmAdd() {
 
 static void taskLift() {
     while (1) {
-        if (bitCk(&g_RoomSave.m_pSave->m_Flag, 28) && g_SceAt.isHit(21, SCE_HIT_IN) == 1) {
+        if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_THIEF_END) && g_SceAt.isHit(AT_LIFT, SCE_HIT_IN) == 1) {
             break;
         }
         Sce()->sleep(1);

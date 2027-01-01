@@ -13,6 +13,22 @@
 #include "setScrollFlagScrollLayer.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_DOOR = 1
+};
+
+/* layers of the scenery */
+enum {
+    LAYER_CLEAR = 10
+};
+
+/* the texts of the room */
+enum {
+    MESS_STOPPED = 0x1000,
+    MESS_WRONG_GAME = 0x1001
+};
+
 /* a battle in the dark: when it is won, the lamp is on, a message stands where the enemy died and the door opens */
 class cR605 {
 public:
@@ -36,7 +52,7 @@ void R605Init() {
     Room() = new cR605;
     Snd.SetBgmState(BGM_STATE_1);
     getCockpit()->m_MiddleBoss.roomInit();
-    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)taskDoor, 0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskDoor, 0, AREA_TRG_NONE);
     Sce()->taskExec(taskBattle, -1);
     Sce()->SetRoomExitFunc((void *)R605End, 0);
 }
@@ -54,7 +70,7 @@ static void taskBattle() {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
         SaveManager()->setCheckPoint(false, 0, 0);
     }
-    displayScrollLayer(10, false);
+    displayScrollLayer(LAYER_CLEAR, false);
     cModel *lamp = (cModel *)scrArray.SearchScroll("EV_lamp");
     if (lamp) {
         lamp->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
@@ -66,18 +82,18 @@ static void taskBattle() {
         Sce()->sleep(1);
     }
     Snd.SetBgmState(BGM_STATE_0);
-    displayScrollLayer(10, true);
+    displayScrollLayer(LAYER_CLEAR, true);
     lamp = (cModel *)scrArray.SearchScroll("EV_lamp");
     if (lamp) {
         lamp->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
         lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
-    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(1));
+    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR));
     cVec pos = em.getPos();
     Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
     Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-    Room()->m_Mess.m_Mess.m_MessNo = 0x1001;
+    Room()->m_Mess.m_Mess.m_MessNo = MESS_WRONG_GAME;
     g_SceAt.addUnitData(&Room()->m_Mess, SCE_PRIORITY_1, 0, -1);
     Sce()->exit();
 }
@@ -85,7 +101,7 @@ static void taskBattle() {
 /* the door before the enemy is dead */
 static void taskDoor() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CLEAR)) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_STOPPED, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
     Sce()->exit();

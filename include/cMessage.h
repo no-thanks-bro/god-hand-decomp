@@ -34,6 +34,11 @@ public:
     /* texts of DATA_SYSTEM2, for all screens of the game */
     enum {
         TEXT_TEMPORARY = 0x3000, /* "It is a temporary message.": stands in a part without a text of its own */
+        TEXT_ROSARY = 0x3002,     /* the rosary opens a sealed door */
+        TEXT_SEALED = 0x3003,
+        TEXT_ASK_SWITCH = 0x3006, /* "Use the switch?" */
+        TEXT_UNLOCKED = 0x300B,
+        TEXT_LOCKED = 0x300C,
         TEXT_YES = 0x300D,
         TEXT_NO = 0x300E,
         TEXT_SKILL = 0x304E,     /* the names of the blows, SKILL_DATA::m_NameNo is added */
@@ -43,6 +48,12 @@ public:
         TEXT_GET = 0x30F0,       /* "... Acquired!" */
         TEXT_ROULETTE = 0x30F1,
         TEXT_ROULETTE_KEYS = 0x30F2 /* select, OK, cancel */
+    };
+
+    /* m_Answer, when the text asks for yes or no */
+    enum {
+        ANSWER_YES = 0,
+        ANSWER_NO = 1
     };
 
     void systemInit();

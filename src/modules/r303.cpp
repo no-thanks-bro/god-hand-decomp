@@ -14,6 +14,18 @@
 #include "cSnd.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_DOOR = 1
+};
+
+/* the texts of the room */
+enum {
+    MESS_LOCKED = 0x1000,
+    MESS_UNLOCKED = 0x1001,
+    MESS_ZIPPER = 0x1003 /* on the back of the boss */
+};
+
 /* the enemy who dances: when he is dead, his key opens the door */
 class cR303 {
 public:
@@ -35,8 +47,8 @@ static void checkBossDead();
 
 void R303Init() {
     Room() = new cR303;
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
-    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)openDoor, 0, AREA_TRG_NONE);
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_DOOR));
+    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)openDoor, 0, AREA_TRG_NONE);
     getCockpit()->m_MiddleBoss.roomInit();
     Snd.SetBgmState(BGM_STATE_1);
     Sce()->taskExec(startEvent3A, -1);
@@ -53,13 +65,13 @@ static void setKeyItem() {
 
 static void openDoor() {
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
     CoreSave.setKeyNum(0);
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
-    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(1));
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
+    g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR));
     Sce()->exit();
 }
 
@@ -122,7 +134,7 @@ static void checkBossDead() {
     cVec pos = boss.getPos();
     Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
     Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-    Room()->m_Mess.m_Mess.m_MessNo = 0x1003;
+    Room()->m_Mess.m_Mess.m_MessNo = MESS_ZIPPER;
     g_SceAt.addUnitData(&Room()->m_Mess, SCE_PRIORITY_1, 0, -1);
     Sce()->exit();
 }

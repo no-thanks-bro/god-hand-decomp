@@ -231,7 +231,7 @@ public:
         CHECK_NO_FORMAT = 4
     };
 
-    /* the sounds of the menus, of SE_BLK_0 */
+    /* the sounds of the menus, of SE_BLK_CORE */
     enum {
         SE_BEEP = 0x122,        /* that cannot be chosen */
         SE_CANCEL = 0x15E,

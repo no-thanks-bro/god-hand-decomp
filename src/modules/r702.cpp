@@ -146,7 +146,7 @@ static void taskBattle() {
                     step = STEP_FADE_OUT;
                     Sce()->sleep(30);
                 } else {
-                    int se = Snd.SeCall(SE_BLK_2, 190, -1, -1, 0, 0);
+                    int se = Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_CALL, -1, -1, 0, 0);
                     while (!Snd.SeEndCk((eSndId)se)) {
                         Sce()->sleep(1);
                     }
@@ -158,8 +158,8 @@ static void taskBattle() {
         case STEP_SET_BOSS:
             Sce()->waitEventStartOk();
             Sce()->startSoftEvent(SOFT_EVENT_0);
-            Snd.SeCall(SE_BLK_2, 192, -1, -1, 0, 0);
-            Snd.SeCall(SE_BLK_2, 193, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_1, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_2, -1, -1, 0, 0);
             g_EmSet.setEm(boss.m_No);
             boss.setSuspend(false);
             Sce()->setCam("A00");
@@ -181,12 +181,12 @@ static void taskBattle() {
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A01");
-    Snd.SeCall(SE_BLK_2, 262, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 262, -1, -1, 0, 0);
     SetEffect(eEffDataType_Room, eEffId_2, 0, 0, -1, EFF_OWNER_SAME);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     g_SceAt.SetEnable(AT_EXIT);
-    Snd.SeCall(SE_BLK_2, 256, cVec(0.0f, 0.0f, 0.0f), 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 256, cVec(0.0f, 0.0f, 0.0f), 0, 0);
     Sce()->exit();
 }
 
@@ -200,7 +200,7 @@ static void setGroup() {
     cEmWrap *group1[GROUP_1_EM_NUM] = {&em3, &em4, &em5};
     cEmWrap *group2[GROUP_2_EM_NUM] = {&em6, &em7, &em8, &em9, &em10};
     u32 i;
-    Snd.SeCall(SE_BLK_2, 260, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GROUP, -1, -1, 0, 0);
     switch (group) {
     case 0:
         for (i = 0; i < GROUP_0_EM_NUM; i++) {

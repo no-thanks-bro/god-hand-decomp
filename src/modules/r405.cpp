@@ -101,7 +101,7 @@ void cR405::checkGateOpen() {
     u32 ems[] = {8, 9, 10, 11, 13};
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
-    Snd.SeCall(SE_BLK_2, 51, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
     for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
         cEmWrap em(ems[i]);
         g_EmSet.setEm(em.m_No);
@@ -141,7 +141,7 @@ void cR405::checkGondola0Exec() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_GONDOLA0;
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
         cEmWrap em(ems[i]);
         em.setSuspend(false);
@@ -167,7 +167,7 @@ void cR405::checkGondola1Exec() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_GONDOLA1;
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A01");
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
         cEmWrap em(ems[i]);
         em.setSuspend(false);

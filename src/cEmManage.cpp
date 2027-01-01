@@ -1132,7 +1132,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
         pObj->m_Rot = Getplayer()->m_Rot;
     }
     pObj->calcParts();
-    Snd.SeCall(SE_BLK_0, 250, *pObj, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, 250, *pObj, 0, 0, 0, 0);
     return pObj;
 }
 
@@ -1932,7 +1932,7 @@ bool cEmManage::CkFarAttackWait() {
 void cEmManage::callSe() {
     if (m_SeWait == 0) {
         m_SeWait = 150;
-        Snd.SeCall(SE_BLK_2, 164, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 164, -1, -1, 0, 0);
     }
 }
 

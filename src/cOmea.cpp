@@ -82,7 +82,7 @@ void cOmea::R0_open() {
         }
         break;
     case OPEN_ITEM: {
-        Snd.SeCall(SE_BLK_0, 250, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, 250, *this, 0, 0, 0, 0);
         eObjId item[] = {
             (eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_FLYING_TRIPLE),
             (eObjId)(ITEM_REEL + COMMAND_GOD_CHARGE),

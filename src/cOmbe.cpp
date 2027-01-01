@@ -105,7 +105,7 @@ void cOmbe::R0_move() {
             SetEffectPos(eEffDataType_Em52, eEffId_2, 0, *m_pPos, 1.0f, -1);
             if (m_pShooter) {
                 Snd.SeCall(SE_BLK_EM, GetSeqSEBase(m_pShooter) + 0x2A, *this, m_pShooter, 0, 0, 0);
-                Snd.SeCall(SE_BLK_0, 307, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, 307, *this, 0, 0, 0, 0);
             }
             m_Rno0 = R0_DIE;
             return;
@@ -151,7 +151,7 @@ void cOmbe::R0_move() {
             return;
         case OMBE_TYPE_30:
             SetEffectPos(eEffDataType_Em6a, eEffId_4, 0, *m_pPos, 1.0f, -1);
-            Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_24:
@@ -159,7 +159,7 @@ void cOmbe::R0_move() {
             break;
         case OMBE_TYPE_31:
             SetEffectPos(eEffDataType_Em6a, eEffId_0E, 0, *m_pPos, 1.0f, -1);
-            Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
             break;
         case OMBE_TYPE_17:
             SetEffectPos(eEffDataType_Em65, eEffId_3, 0, *m_pPos, 1.0f, -1);

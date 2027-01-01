@@ -229,11 +229,11 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                                     no = 0x114;
                                     break;
                                 case OBJ_ID_OMB7:
-                                    blk = SE_BLK_2;
+                                    blk = SE_BLK_ROOM;
                                     no = 0x23;
                                     break;
                                 case OBJ_ID_OMAF:
-                                    blk = SE_BLK_2;
+                                    blk = SE_BLK_ROOM;
                                     no = 0xD5;
                                     break;
                                 case OBJ_ID_OM75:
@@ -386,7 +386,7 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                                     no = 0x114;
                                     break;
                                 case OBJ_ID_OMB7:
-                                    blk = SE_BLK_2;
+                                    blk = SE_BLK_ROOM;
                                     no = 0x23;
                                     break;
                                 }
@@ -454,7 +454,7 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                             cParts *p = obj->getParts(cEm00::PARTS_EM6A_HEAD);
                             pParts = p;
                         }
-                        if (blk == SE_BLK_0 || blk == SE_BLK_2) {
+                        if (blk == SE_BLK_CORE || blk == SE_BLK_ROOM) {
                             Snd.SeCall((eSeBlk)blk, no, *obj, 0, pParts, 0, 0);
                         } else {
                             int emBlk = Snd.EmSeCheck((eObjId)((cGameObj *)obj)->m_EmKind);

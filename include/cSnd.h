@@ -14,13 +14,15 @@ enum {
     SE_BLK_NUM = 52 /* GUESS */
 };
 enum eSeBlk {
-    SE_BLK_0,
-    SE_BLK_EM, /* that of the enemy who makes the sound */
-    SE_BLK_2
+    SE_BLK_CORE, /* always there */
+    SE_BLK_EM,   /* that of the enemy who makes the sound */
+    SE_BLK_ROOM  /* changes with the room */
 };
 
-/* sounds of SE_BLK_0 */
+/* sounds of SE_BLK_CORE */
 enum {
+    SE_NO_CRASH = 0x5B, /* GUESS: something heavy hits the ground or a wall */
+    SE_NO_SHOT = 0x104, /* of a cannon */
     SE_NO_WIN = 0x35,  /* GUESS: the names of these two; also when the level of the game goes up */
     SE_NO_LOSE = 0x38, /* also when it goes down */
     SE_NO_DECIDE = 0x15E,
@@ -29,6 +31,27 @@ enum {
     SE_NO_CANCEL = 0x161,
     SE_NO_PHOTO = 0x164, /* GUESS: the picture of a page changes */
     SE_NO_COUNT = 0x165  /* a number goes up */
+};
+
+/* sounds of SE_BLK_ROOM that are the same in several rooms; 50 to 60 are those of the scenes, different in each. GUESS: the names */
+enum {
+    SE_ROOM_BREAK = 12,      /* a door or a roof breaks */
+    SE_ROOM_GATE_TURN = 13,  /* two wings turn open */
+    SE_ROOM_GATE_SLIDE = 14, /* or go apart */
+    SE_ROOM_UNLOCK = 20,     /* with the keys */
+    SE_ROOM_CARD = 40,       /* one of the three cards at the sealed door */
+    SE_ROOM_CARD_LAST = 41,
+    SE_ROOM_CLOSE = 0x82, /* a door or a fence */
+    SE_ROOM_CLOSE_END = 0x83,
+    SE_ROOM_OPEN = 0x84,
+    SE_ROOM_COUNT_DOWN = 0xB0, /* 3, 2, 1 */
+    SE_ROOM_COUNT_START = 0xB1,
+    SE_ROOM_LAST_EM_CALL = 0xBE, /* all are dead, one more will come */
+    SE_ROOM_LAST_EM_1 = 0xC0,    /* there he is; both at once */
+    SE_ROOM_LAST_EM_2 = 0xC1,
+    SE_ROOM_SHOCK_1 = 0xD2, /* of the electric floor and fence; both at once */
+    SE_ROOM_SHOCK_2 = 0xD3,
+    SE_ROOM_GROUP = 0x104 /* the next group of enemies comes */
 };
 
 /* GUESS: a value only gives the type its size */

@@ -77,10 +77,10 @@ void cDoor::setDoorJump() {
         Message->closeAll();
     }
     if (m_Jump.m_Flag & DOOR_FADE_WHITE) {
-        Fade.start(0, 10, 0, 0xA0A0A0, 0x80A0A0A0, 30);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xA0A0A0, 0x80A0A0A0, 30);
         Game.m_NoSubScrTime = 30;
     } else if (m_Jump.m_Flag & DOOR_FADE_BLACK) {
-        Fade.start(0, 10, 0, 0, 0xFF000000, 30);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
         Game.m_NoSubScrTime = 30;
     }
     m_Step = 0;
@@ -126,9 +126,9 @@ void cDoor::jump() {
             Sce()->execDoorExitFunc();
             if (Fade.m_Status && !(m_Jump.m_Flag & DOOR_NO_FADE_IN)) {
                 if (m_Jump.m_Flag & DOOR_FADE_WHITE) {
-                    Fade.start(0, 8, 0, 0x80A0A0A0, 0xA0A0A0, 15);
+                    Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0x80A0A0A0, 0xA0A0A0, 15);
                 } else if (m_Jump.m_Flag & DOOR_FADE_BLACK) {
-                    Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+                    Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
                 }
             }
             m_Step++;
@@ -165,9 +165,9 @@ void cDoor::jump() {
         }
         if (Fade.m_Status && !(m_Jump.m_Flag & DOOR_NO_FADE_IN)) {
             if (m_Jump.m_Flag & DOOR_FADE_WHITE) {
-                Fade.start(0, 8, 0, 0x80A0A0A0, 0xA0A0A0, 15);
+                Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0x80A0A0A0, 0xA0A0A0, 15);
             } else if (m_Jump.m_Flag & DOOR_FADE_BLACK) {
-                Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+                Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             }
         }
     }

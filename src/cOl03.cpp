@@ -43,6 +43,6 @@ void cOl03::setBreakEffect() {
 }
 
 void cOl03::callBreakSe() {
-    Snd.SeCall(SE_BLK_2, 0, *this, 0, 0, 0, 0);
-    Snd.SeCall(SE_BLK_2, 2, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 0, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 2, *this, 0, 0, 0, 0);
 }

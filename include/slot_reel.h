@@ -275,7 +275,7 @@ public:
         BLINK_TIME = 8 /* frames until it changes */
     };
 
-    /* the sounds, of SE_BLK_2; SE_BLK_2 0 is that of the stick */
+    /* the sounds, of SE_BLK_ROOM; SE_BLK_ROOM 0 is that of the stick */
     enum {
         SE_ROT = 1,
         SE_PRIZE = 2

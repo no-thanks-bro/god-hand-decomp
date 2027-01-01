@@ -26,6 +26,14 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_LOCKED_FIRST = 0x1000,
+    MESS_UNLOCKED_FIRST = 0x1001,
+    MESS_LOCKED_MACHINE = 0x1002,
+    MESS_UNLOCKED_MACHINE = 0x1003
+};
+
 /* A room with two parts. In the second one stands a machine with two arms; the door behind it opens when both are broken. */
 class cR201 {
 public:
@@ -554,7 +562,7 @@ static void taskFirstStart() {
     for (u32 i = 0; i < 2; i++) {
         ems[i]->setSuspend(false);
     }
-    Snd.SeCall(SE_BLK_2, 150, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 150, -1, -1, 0, 0);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     g_RoomSave.onFlag(ROOM_FLAG_EM_FIRST);
@@ -596,7 +604,7 @@ static void taskMachineStart() {
     em1.setSuspend(false);
     appearArm(Room()->m_pArm[0]);
     appearArm(Room()->m_pArm[1]);
-    Snd.SeCall(SE_BLK_2, 151, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 151, -1, -1, 0, 0);
     Sce()->setCam("A01");
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -684,7 +692,7 @@ static void taskDoorOpen() {
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A04");
-    Snd.SeCall(SE_BLK_2, 13, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, -1, -1, 0, 0);
     if (Room()->m_pDoorLeft) {
         Room()->m_pDoorLeft->setLock(false);
         Room()->m_pDoorLeft->setOpen(DOOR_OPEN_MINUS, false);
@@ -704,11 +712,11 @@ static void taskDoorOpen() {
 /* the door of the first part needs a key */
 static void taskLockFirst() {
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED_FIRST, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED_FIRST, (const char *)0, false, 0, 1);
     CoreSave.setKeyNum(0);
     g_RoomSave.onFlag(ROOM_FLAG_LOCK_FIRST);
     g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_LOCK_FIRST));
@@ -718,11 +726,11 @@ static void taskLockFirst() {
 /* the same for that of the second part */
 static void taskLockMachine() {
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1002, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED_MACHINE, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1003, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED_MACHINE, (const char *)0, false, 0, 1);
     CoreSave.setKeyNum(0);
     g_RoomSave.onFlag(ROOM_FLAG_LOCK_MACHINE);
     g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_LOCK_MACHINE));

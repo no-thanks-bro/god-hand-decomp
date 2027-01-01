@@ -28,6 +28,12 @@
 #include "types.h"
 #include "vec.h"
 
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_GATE_CLOSE = 144,
+    SE_WHEEL = 148
+};
+
 /* The room in which three people are tied to a wheel that turns. Whoever is not saved in time is gone; the ones that are
    left give the player a present. Behind the room a gate shuts, and the object cOm50 comes again and again. */
 class cR601 {
@@ -186,7 +192,7 @@ static void taskGate() {
     Sce()->setCam("A03");
     setGate(GATE_CLOSE);
     Sce()->sleep(20);
-    Snd.SeCall(SE_BLK_2, 144, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_GATE_CLOSE, -1, -1, 0, 0);
     SetEffect(eEffDataType_Room, eEffId_4, 0, 0, -1, EFF_OWNER_SAME);
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -347,11 +353,11 @@ static void taskBattle() {
     Snd.SeStop(Room()->m_WheelSe);
     Room()->m_WheelSe = SND_ID_0;
     if (Room()->m_pWheel) {
-        bitOff(Room()->m_pWheel->m_OmFlag, 6);
+        bitOff(Room()->m_pWheel->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
     Event.playStartWait(0x60);
     if (Room()->m_pWheel) {
-        bitOn(Room()->m_pWheel->m_OmFlag, 6);
+        bitOn(Room()->m_pWheel->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
     Sce()->sleep(10);
     bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE);
@@ -416,12 +422,12 @@ static void taskBattle() {
         Snd.SeStop(Room()->m_WheelSe);
         Room()->m_WheelSe = SND_ID_0;
         if (Room()->m_pWheel) {
-            bitOff(Room()->m_pWheel->m_OmFlag, 6);
+            bitOff(Room()->m_pWheel->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
         }
         SetEv61HumanAlive(alive[0], alive[1], alive[2]);
         Event.playStartWait(0x61);
         if (Room()->m_pWheel) {
-            bitOn(Room()->m_pWheel->m_OmFlag, 6);
+            bitOn(Room()->m_pWheel->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
         }
         cEmWrap humans[] = {2, 3, 4};
         for (int i = 0; i < cR601::HUMAN_NUM; i++) {
@@ -479,7 +485,7 @@ static void taskWheel() {
             break;
         }
         if (Room()->m_WheelSe == SND_ID_0 && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SOFT_EVENT_PLAY)) {
-            Room()->m_WheelSe = (eSndId)Snd.SeCall(SE_BLK_2, 148, *Room()->m_pWheel, 0, 0, 0, 0);
+            Room()->m_WheelSe = (eSndId)Snd.SeCall(SE_BLK_ROOM, SE_WHEEL, *Room()->m_pWheel, 0, 0, 0, 0);
         }
         if ((g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_EVENT)
             || (bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_0) && bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_1) && bitCk(&Sys.m_RoomWorkFlag, BIT_HUMAN_2))) {
@@ -525,7 +531,7 @@ static void setDoor(int mode, int no) {
     if (doorL && doorR) {
         switch (mode) {
         case DOOR_MODE_OPEN:
-            Snd.SeCall(SE_BLK_2, 13, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, -1, -1, 0, 0);
             doorL->setLock(false);
             doorR->setLock(false);
             doorL->setOpen(DOOR_OPEN_PLUS, false);

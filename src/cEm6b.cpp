@@ -140,7 +140,7 @@ void cEm6b::checkDamage() {
     if (m_MutekiTime > 0.0f) {
         return;
     }
-    Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
     cParts *pParts = getParts(4);
     if (pParts) {
         SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);

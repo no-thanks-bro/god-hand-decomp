@@ -79,7 +79,7 @@ void cR806::checkBattle() {
     }
     Snd.SetBgmState(BGM_STATE_1);
     SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
-    int se = Snd.SeCall(SE_BLK_2, 265, -1, -1, 0, 0);
+    int se = Snd.SeCall(SE_BLK_ROOM, 265, -1, -1, 0, 0);
     cEmWrap boss(0);
     while (boss.GetVital() > boss.GetVitalMax() / 2) {
         Sce()->sleep(1);
@@ -90,7 +90,7 @@ void cR806::checkBattle() {
     }
     Event.playStartWait(0x8A);
     SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
-    Snd.SeCall(SE_BLK_2, 265, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 265, -1, -1, 0, 0);
     if (g_EmManage.GetEm(boss.m_No)) {
         g_EmManage.GetEm(boss.m_No)->offSunglass(true);
     }
@@ -100,7 +100,7 @@ void cR806::checkBattle() {
         Sce()->sleep(1);
     }
     Sce()->sleep(30);
-    Fade.start(0, 10, 0, 0, 0xFF000000, 30);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
     Sce()->sleep(30);
     switch (CoreSave.getCostumeNo()) {
     case 0:

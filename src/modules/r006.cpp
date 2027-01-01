@@ -16,6 +16,11 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_KEEPER = 0x1002
+};
+
 /* two slot machines of the casino, one of them is played: which one depends on the language of the game */
 class cR006 {
 public:
@@ -49,7 +54,7 @@ void R006Init() {
         cVec pos = em.getPos();
         Room()->m_KeeperMess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
         Room()->m_KeeperMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        Room()->m_KeeperMess.m_Mess.m_MessNo = 0x1002;
+        Room()->m_KeeperMess.m_Mess.m_MessNo = MESS_KEEPER;
         g_SceAt.addUnitData(&Room()->m_KeeperMess, SCE_PRIORITY_1, 0, -1);
         initSlot1();
     } else {

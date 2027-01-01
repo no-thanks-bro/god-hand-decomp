@@ -6,6 +6,7 @@
 #include "cEmWrap.h"
 #include "cEvent.h"
 #include "cGameObj.h"
+#include "cMessage.h"
 #include "cRoomSave.h"
 #include "cSaveManager.h"
 #include "cScenario.h"
@@ -14,6 +15,18 @@
 #include "dbObj.h"
 #include "objId.h"
 #include "vec.h"
+
+/* the ways out of the room */
+enum {
+    JUMP_DOOR = 1
+};
+
+/* the texts of the room */
+enum {
+    MESS_ENCORE = 0x1003,
+    MESS_MAN_BOOBS = 0x1004,
+    MESS_GUITARISTS = 0x1005
+};
 
 /* two enemies who leave the key of the door, and their brother; a message stands where each of them died */
 class cR506 {
@@ -59,7 +72,7 @@ cR506::cR506() {
         Sce()->taskExec((void *)BrotherEventTask, this, -1);
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOOR_OPEN)) {
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)CheckTask, this, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)CheckTask, this, AREA_TRG_NONE);
     }
 }
 
@@ -97,7 +110,7 @@ void cR506::DropTask(cR506 *room) {
         cVec pos = em0.getPos();
         room->m_Mess0.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
         room->m_Mess0.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        room->m_Mess0.m_Mess.m_MessNo = 0x1003;
+        room->m_Mess0.m_Mess.m_MessNo = MESS_ENCORE;
         g_SceAt.addUnitData(&room->m_Mess0, SCE_PRIORITY_1, 0, -1);
         g_SceAt.AtDataSet_exec(&room->m_Mess0, -1, (void *)BrotherTask, room, AREA_TRG_NONE);
     }
@@ -105,7 +118,7 @@ void cR506::DropTask(cR506 *room) {
         cVec pos = em1.getPos();
         room->m_Mess1.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
         room->m_Mess1.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        room->m_Mess1.m_Mess.m_MessNo = 0x1004;
+        room->m_Mess1.m_Mess.m_MessNo = MESS_MAN_BOOBS;
         g_SceAt.addUnitData(&room->m_Mess1, SCE_PRIORITY_1, 0, -1);
     }
     Snd.SetBgmState(BGM_STATE_0);
@@ -116,11 +129,11 @@ void cR506::CheckTask() {
     if (CoreSave.getKeyNum() > 0) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DOOR_OPEN;
         CoreSave.setKeyNum(0);
-        Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-        Sce()->execUpCut(0x300B, (const char *)0, false, 0, 1);
-        g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(1));
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+        Sce()->execUpCut(cMessage::TEXT_UNLOCKED, (const char *)0, false, 0, 1);
+        g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR));
     } else {
-        Sce()->execUpCut(0x300C, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(cMessage::TEXT_LOCKED, (const char *)0, false, 0, 1);
     }
     Sce()->exit();
 }
@@ -128,7 +141,7 @@ void cR506::CheckTask() {
 void cR506::BrotherTask(cR506 *room) {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BROTHER;
     SaveManager()->setCheckPoint(false, 0, 0);
-    Sce()->execUpCut(0x1003, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_ENCORE, (const char *)0, false, 0, 1);
     Sce()->waitEventStartOk();
     Snd.BgmFadeOutAll(10.0f, BGM_PT_0, BGM_REQ_NONE);
     cEmWrap brother(2);
@@ -165,6 +178,6 @@ void cR506::SetRavelBrosMessage(const cVec &emPos) {
     cVec pos = emPos;
     m_MessBrother.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
     m_MessBrother.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-    m_MessBrother.m_Mess.m_MessNo = 0x1005;
+    m_MessBrother.m_Mess.m_MessNo = MESS_GUITARISTS;
     g_SceAt.addUnitData(&m_MessBrother, SCE_PRIORITY_1, 0, -1);
 }

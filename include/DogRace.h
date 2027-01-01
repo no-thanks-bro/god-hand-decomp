@@ -83,7 +83,7 @@ public:
         SE_SPURT
     };
 
-    /* the sounds, of SE_BLK_2 */
+    /* the sounds, of SE_BLK_ROOM */
     enum {
         SE_NO_DOOR = 0,
         SE_NO_NOISE = 1,

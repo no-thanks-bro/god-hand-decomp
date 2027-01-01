@@ -163,7 +163,7 @@ static void enterTask(void *arg) {
     Sce()->execUpCut(0x3004, (const char *)0, false, 0, 1);
     Snd.SeFadeOut(se, 15);
     if (Message->m_Answer == 0) {
-        Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+        Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
         Sce()->sleep(15);
         Sce()->endSoftEvent();
         Sce()->beginExtraGame(cEmad::EXTRA_GAME_ROOM, cVec(2.0f, 1.61f, 0.0f), 0.0f);

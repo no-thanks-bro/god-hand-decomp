@@ -70,7 +70,7 @@ public:
         STEP_TOP_BROKEN = 2
     };
 
-    /* the sounds of its parts, of SE_BLK_2. GUESS: the names */
+    /* the sounds of its parts, of SE_BLK_ROOM. GUESS: the names */
     enum {
         SE_HIT = 0x10F,
         SE_DENT = 0x111,             /* LOOK_DAMAGE_1, LOOK_DAMAGE_2 */

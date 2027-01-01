@@ -23,6 +23,17 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_NO_HUMAN = 0x1000,
+    MESS_BE_HONEST = 0x1001
+};
+
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_ARM = 224
+};
+
 /* A room with a big arm that two levers turn. When the arm has stood in the fire it burns; turned to the other side it
    then opens the way. */
 class cR604 {
@@ -166,7 +177,7 @@ static void taskEm() {
     while (!g_SceAt.isHit(AT_EM, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
-    eSndId se = (eSndId)Snd.SeCall(SE_BLK_2, 190, -1, -1, 0, 0);
+    eSndId se = (eSndId)Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_CALL, -1, -1, 0, 0);
     while (!Snd.SeEndCk(se)) {
         Sce()->sleep(1);
     }
@@ -174,8 +185,8 @@ static void taskEm() {
     cEmWrap em(3);
     g_EmSet.setEm(em.m_No);
     em.setDropItem(OBJ_ID_ITEM_GOLD_1000);
-    Snd.SeCall(SE_BLK_2, 192, -1, -1, 0, 0);
-    Snd.SeCall(SE_BLK_2, 193, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_1, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_LAST_EM_2, -1, -1, 0, 0);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     em.setSuspend(false);
     Sce()->setCam("A06");
@@ -228,9 +239,9 @@ static void taskLastEm() {
     Room()->m_Mess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
     Room()->m_Mess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
     if (isGodUsed) {
-        Room()->m_Mess.m_Mess.m_MessNo = 0x1001;
+        Room()->m_Mess.m_Mess.m_MessNo = MESS_BE_HONEST;
     } else {
-        Room()->m_Mess.m_Mess.m_MessNo = 0x1000;
+        Room()->m_Mess.m_Mess.m_MessNo = MESS_NO_HUMAN;
     }
     g_SceAt.addUnitData(&Room()->m_Mess, SCE_PRIORITY_1, 0, -1);
     Snd.SetBgmState(BGM_STATE_0);
@@ -258,7 +269,7 @@ static void taskAddEm() {
     cVec pos(25.38f, -15.7f, -104.68f);
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     for (u32 i = 0; i < 3; i++) {
         g_EmSet.setEm(ems[i].m_No);
         ems[i].setSuspend(false);
@@ -298,7 +309,7 @@ static void taskOpen() {
     setArm(ARM_INIT);
     Sce()->sleep(20);
     SetEffect(eEffDataType_Room, eEffId_2, 0, 0, -1, EFF_OWNER_SAME);
-    Snd.SeCall(SE_BLK_2, 224, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ARM, -1, -1, 0, 0);
     Sce()->sleep(130);
     displayScrollLayer(LAYER_10, true);
     setAlphaScrollLayer(LAYER_10, 0.0f);

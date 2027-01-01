@@ -126,7 +126,7 @@ void cOm50::R0_break() {
         pos = *getPos();
         SetEffect(eEffDataType_Room, eEffId_3, this, 0, -1, EFF_OWNER_SAME);
         cParts *pParts = getParts(1);
-        Snd.SeCall(SE_BLK_2, 149, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 149, *this, 0, pParts, 0, 0);
         if (m_pDamageGive) {
             m_pDamageGive->SetDamageCollActive(false);
         }

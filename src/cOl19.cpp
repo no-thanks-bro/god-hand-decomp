@@ -68,7 +68,7 @@ void cOl19::R0_wait() {
 void cOl19::R0_damage() {
     switch (m_Rno1) {
     case 0:
-        Snd.SeCall(SE_BLK_2, 2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 2, *this, 0, 0, 0, 0);
         m_Timer = 15;
         m_Rno1 = 1;
         m_Rno2 = 0;
@@ -87,7 +87,7 @@ void cOl19::R0_break() {
         cVec pos;
         pos = *getPos();
         SetEffectPos(eEffDataType_Core, eEffId_CC, 0, pos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_2, 1, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 1, *this, 0, 0, 0, 0);
         setAllPiece();
         breakCommon();
         m_Timer = 30;

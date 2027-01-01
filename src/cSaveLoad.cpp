@@ -186,7 +186,7 @@ void cSaveLoad::setStopFlag2() {
     bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_FILTER);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
-    bitOn(Sys.m_StopFlag2, 24);
+    bitOn(Sys.m_StopFlag2, cSys::STOP_PAD2);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_MODEL);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_SHADOW);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_PL01);

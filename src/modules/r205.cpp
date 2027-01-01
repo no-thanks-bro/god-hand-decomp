@@ -26,6 +26,18 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_DOOR = 1
+};
+
+/* the texts of the room */
+enum {
+    MESS_LOCKED = 0x1000,
+    MESS_UNLOCKED = 0x1001,
+    MESS_KEY_ENEMY = 0x1002 /* what he says when he lies there */
+};
+
 /* a door that needs two keys, and a lever that lets four enemies out of a side room */
 class cR205 {
 public:
@@ -78,9 +90,9 @@ void R205Init() {
     g_SceAt.AtDataSet_exec(AT_ACTIVE_0, -1, (void *)taskActive0, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_ACTIVE_1, -1, (void *)taskActive1, 0, AREA_TRG_NONE);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_UNLOCKED)) {
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)taskLockedDoor, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskLockedDoor, 0, AREA_TRG_NONE);
     } else {
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)taskScene, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskScene, 0, AREA_TRG_NONE);
     }
     Sce()->taskExec(taskLever, -1);
     setKeyItem();
@@ -92,15 +104,15 @@ void R205Move() {
 
 static void taskLockedDoor() {
     if (CoreSave.getKeyNum() < KEY_NUM) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
     g_RoomSave.getFree(FREE_KEY_NUM) += CoreSave.getKeyNum();
     CoreSave.setKeyNum(0);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_UNLOCKED;
-    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)taskScene, 0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskScene, 0, AREA_TRG_NONE);
     Sce()->exit();
 }
 
@@ -189,7 +201,7 @@ static void taskLever() {
         cVec pos = ZeroVec;
         Room()->m_KeyMess.AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
         Room()->m_KeyMess.AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        Room()->m_KeyMess.m_Mess.m_MessNo = 0x1002;
+        Room()->m_KeyMess.m_Mess.m_MessNo = MESS_KEY_ENEMY;
         g_SceAt.addUnitData(&Room()->m_KeyMess, SCE_PRIORITY_1, g_EmManage.GetEm(keyEm.m_No), -1);
         Sce()->taskExec(taskKeyEnemy, -1);
         Sce()->startSoftEvent(SOFT_EVENT_0);
@@ -236,7 +248,7 @@ static void setKeyItem() {
 /* the door of the side room slides away */
 static void taskOpenDoor() {
     cOmBase *door = objbaseArray.SearchOM("dr_01");
-    Snd.SeCall(SE_BLK_2, 14, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_SLIDE, -1, -1, 0, 0);
     if (door) {
         door->setScrSollEnable(false);
         f32 speed = 0.1f;

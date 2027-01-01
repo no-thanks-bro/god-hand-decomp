@@ -23,6 +23,12 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_SCARY_PET = 0x1000,
+    MESS_PET_OF_SHANNON = 0x1001
+};
+
 /* a bridge that an enemy lets down with a lever, and platforms that float; the player jumps on them with the action button */
 class cR608 {
 public:
@@ -177,7 +183,7 @@ static void taskBridge() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     em0.setSuspend(false);
     em1.setSuspend(false);
-    Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     Sce()->setCam("A01");
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -189,7 +195,7 @@ static void taskBridge() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     em1.setSuspend(false);
     em0.setSuspend(false);
-    Snd.SeCall(SE_BLK_2, 52, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 52, -1, -1, 0, 0);
     Sce()->setCam("A00");
     ((cEm30 *)g_EmManage.GetEm(em1.m_No))->setEvent();
     Sce()->sleep(84);
@@ -312,11 +318,11 @@ static void taskDoor() {
 }
 
 static void taskMess1() {
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_PET_OF_SHANNON, (const char *)0, false, 0, 1);
     Sce()->exit();
 }
 
 static void taskMess0() {
-    Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_SCARY_PET, (const char *)0, false, 0, 1);
     Sce()->exit();
 }

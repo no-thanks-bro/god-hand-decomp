@@ -204,7 +204,7 @@ void SlotStick::move() {
         m_pObj->setRotSpeed(cVec(0.08726645f, 0.0f, 0.0f));
         m_Timer = FRAMES;
         setStep(STEP_DOWN_MOVE);
-        Snd.SeCall(SE_BLK_2, SE_DOWN, (f32 *)m_pObj->m_pPos, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_DOWN, (f32 *)m_pObj->m_pPos, 0, 0);
     case STEP_DOWN_MOVE:
         if (countDown()) {
             m_pObj->setRotSpeed(cVec(0.0f, 0.0f, 0.0f));

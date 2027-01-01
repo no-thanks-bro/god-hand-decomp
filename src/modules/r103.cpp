@@ -22,6 +22,12 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_COSTUME = 0x1000,
+    MESS_LOST_BALLS = 0x1001
+};
+
 /* a battle against enemies who come two at a time */
 class cR103 {
 public:
@@ -115,12 +121,12 @@ static void taskVoice() {
     Sce()->sleep(30);
     if (g_EmManage.GetEm(em0.m_No)) {
         cEm00 *em = g_EmManage.GetEm(em0.m_No);
-        Snd.SeCall(SE_BLK_2, 57, *em, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 57, *em, 0, 0, 0, 0);
     }
     Sce()->sleep(90);
     if (g_EmManage.GetEm(em1.m_No)) {
         cEm00 *em = g_EmManage.GetEm(em1.m_No);
-        Snd.SeCall(SE_BLK_2, 58, *em, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 58, *em, 0, 0, 0, 0);
     }
     Sce()->exit();
 }
@@ -157,7 +163,7 @@ static void taskBattle() {
         em3.setGoto(pos1, EM00_GOTO_2, 0, 150.0f);
         em2.setLockOff(false);
         em3.setLockOff(false);
-        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
         u32 i = 0;
         while (i < 1801) {
             if (em2.isDead() == 1 || em3.isDead() == 1) {
@@ -174,7 +180,7 @@ static void taskBattle() {
         em7.setGoto(pos1, EM00_GOTO_2, 0, 150.0f);
         em6.setLockOff(false);
         em7.setLockOff(false);
-        Snd.SeCall(SE_BLK_2, 51, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
         while (1) {
             u32 num = 0;
             if (em2.isDead() == 1) {
@@ -206,7 +212,7 @@ static void taskBattle() {
         em5.setGoto(pos1, EM00_GOTO_2, 0, 150.0f);
         em4.setLockOff(false);
         em5.setLockOff(false);
-        Snd.SeCall(SE_BLK_2, 52, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 52, -1, -1, 0, 0);
         while (1) {
             if (em2.isDead() == 1 && em3.isDead() == 1 && em6.isDead() == 1 && em7.isDead() == 1 && em4.isDead() == 1 && em5.isDead() == 1) {
                 break;
@@ -222,7 +228,7 @@ static void taskBattle() {
             Sce()->setCam("A00");
             em0.setSuspend(false);
             em1.setSuspend(false);
-            Snd.SeCall(SE_BLK_2, 55, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 55, -1, -1, 0, 0);
             em0.StartAction();
             Sce()->sleep(3);
             em1.StartAction();
@@ -232,25 +238,25 @@ static void taskBattle() {
             cOmBase *door = objbaseArray.SearchOM("om26");
             if (!Sce()->isOmBreak(door)) {
                 door->setBreak();
-                Snd.SeCall(SE_BLK_2, 12, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BREAK, -1, -1, 0, 0);
             }
             bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_EFFECT_STOP);
             bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_EFFECT_MOVE);
             Sce()->setCam("A01");
             g_EmSet.setEm(em8.m_No);
             em8.setSuspend(false);
-            Snd.SeCall(SE_BLK_2, 53, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 53, -1, -1, 0, 0);
             Sce()->waitCam();
             em8.setSuspend(true);
             door = objbaseArray.SearchOM("om25");
             if (!Sce()->isOmBreak(door)) {
                 door->setBreak();
-                Snd.SeCall(SE_BLK_2, 12, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BREAK, -1, -1, 0, 0);
             }
             Sce()->setCam("A02");
             g_EmSet.setEm(em9.m_No);
             em9.setSuspend(false);
-            Snd.SeCall(SE_BLK_2, 54, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 54, -1, -1, 0, 0);
             Sce()->waitCam();
             em9.setSuspend(true);
             Sce()->endSoftEvent();
@@ -277,7 +283,7 @@ static void taskBattle() {
         em1.setGoto(pos1, EM00_GOTO_3, 0, 150.0f);
         em0.setLockOff(false);
         em1.setLockOff(false);
-        Snd.SeCall(SE_BLK_2, 56, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 56, -1, -1, 0, 0);
         Sce()->waitCam();
     }
     Sce()->endSoftEvent();
@@ -295,14 +301,14 @@ static void taskBattle() {
         cVec pos(em0.getPos());
         Room()->m_Mess[0].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
         Room()->m_Mess[0].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        Room()->m_Mess[0].m_Mess.m_MessNo = 0x1000;
+        Room()->m_Mess[0].m_Mess.m_MessNo = MESS_COSTUME;
         g_SceAt.addUnitData(&Room()->m_Mess[0], SCE_PRIORITY_1, 0, -1);
     }
     {
         cVec pos(em1.getPos());
         Room()->m_Mess[1].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
         Room()->m_Mess[1].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        Room()->m_Mess[1].m_Mess.m_MessNo = 0x1001;
+        Room()->m_Mess[1].m_Mess.m_MessNo = MESS_LOST_BALLS;
         g_SceAt.addUnitData(&Room()->m_Mess[1], SCE_PRIORITY_1, 0, -1);
     }
     f32 alpha = 1.0f;

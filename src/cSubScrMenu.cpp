@@ -341,33 +341,33 @@ void cSubScrMenu::trans() {
 
 void cSubScrMenu::control() {
     if (Sys.m_Key.m_Onon & KEY_MENU_UP) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         m_Cursor--;
         if (m_Cursor < 0) {
             m_Cursor = ITEM_NUM - 1;
         }
     }
     if (Sys.m_Key.m_Onon & KEY_MENU_DOWN) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CURSOR, -1, -1, 0, 0);
         m_Cursor++;
         if (m_Cursor >= ITEM_NUM) {
             m_Cursor = 0;
         }
     }
     if ((Sys.m_Key.m_Onon & KEY_MENU_NEXT) && !(m_PhotoFlag & PHOTO_LOAD)) {
-        Snd.SeCall(SE_BLK_0, SE_NO_PHOTO, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_PHOTO, -1, -1, 0, 0);
         m_PhotoFlag &= ~PHOTO_LOAD;
         m_PhotoNo++;
         m_PhotoWait = PHOTO_WAIT;
     } else if ((Sys.m_Key.m_Onon & KEY_MENU_PREV) && !(m_PhotoFlag & PHOTO_LOAD)) {
-        Snd.SeCall(SE_BLK_0, SE_NO_PHOTO, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_PHOTO, -1, -1, 0, 0);
         m_PhotoFlag &= ~PHOTO_LOAD;
         m_PhotoNo--;
         m_PhotoWait = PHOTO_WAIT;
     }
     m_PhotoNo = LOOP_NO(m_PhotoNo, 0, m_PhotoNum);
     if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && !(m_PhotoFlag & PHOTO_CHANGE)) {
-        Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         switch (m_Cursor) {
         case ITEM_WAZA:
             m_NextId = SUB_SCR_WAZA;
@@ -387,7 +387,7 @@ void cSubScrMenu::control() {
         }
     }
     if (Sys.m_Key.m_Push & (KEY_MENU_CANCEL | KEY_MENU_START)) {
-        Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_CANCEL, -1, -1, 0, 0);
         m_NextId = SUB_SCR_NONE;
     }
 }

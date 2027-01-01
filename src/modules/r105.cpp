@@ -28,6 +28,22 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 1
+};
+
+/* the texts of the room */
+enum {
+    MESS_LOCKED = 0x1000
+};
+
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_GATE = 16,
+    SE_GATE_END = 17
+};
+
 /* The first enemies; when they are dead, two more open the gate from outside. The gate leads to the next room. */
 class cR105 {
 public:
@@ -114,7 +130,7 @@ static void taskMess() {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EVENT;
         Event.playStartWait(0x1F);
     } else {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
     }
     Sce()->exit();
 }
@@ -126,12 +142,12 @@ static void taskMoveGate(int isClose) {
     } else {
         Room()->m_Gate.setReverse(true);
     }
-    Snd.SeCall(SE_BLK_2, 16, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_GATE, -1, -1, 0, 0);
     while (Room()->m_Gate.move() == 1) {
         Sce()->sleep(1);
     }
     if (isClose == 1) {
-        Snd.SeCall(SE_BLK_2, 17, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_GATE_END, -1, -1, 0, 0);
         return;
     }
     Sce()->exit();
@@ -145,8 +161,8 @@ static void initGate() {
         Room()->m_Gate.setReverse(true);
         bitOn(gate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
         g_CollScr.SetCollEnable("aaa178", false);
-        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(1), -1, (void *)taskLeave, 0, AREA_TRG_NONE);
-        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+        g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_EXIT), -1, (void *)taskLeave, 0, AREA_TRG_NONE);
+        g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     }
 }
 
@@ -175,9 +191,9 @@ static void taskLeave() {
         Event.setReserveEventSaveEnable2();
         Event.beginReserveEventJump(2, 0);
     } else {
-        g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(1));
-        g_SceAt.AtExecute(g_SceAt.getJumpPointAt(1));
-        Snd.SeCall(SE_BLK_2, 17, -1, -1, 0, 0);
+        g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_EXIT));
+        g_SceAt.AtExecute(g_SceAt.getJumpPointAt(JUMP_EXIT));
+        Snd.SeCall(SE_BLK_ROOM, SE_GATE_END, -1, -1, 0, 0);
     }
     Sce()->exit();
 }
@@ -223,7 +239,7 @@ static void taskGate() {
         Room()->m_Gate.removeChild(g_EmManage.GetEm(em2.m_No));
         Room()->m_Gate.removeChild(g_EmManage.GetEm(em3.m_No));
         Sce()->sleep(15);
-        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
         cVec pos;
         g_SceAt.getCenterPos(AT_EM_KEEP, pos);
         em2.StartAction();
@@ -242,7 +258,7 @@ static void taskGate() {
         }
     }
     g_CollScr.SetCollEnable("aaa178", true);
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     Sce()->exit();
 }
 

@@ -7,6 +7,7 @@
 #include "cEmManage.h"
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
+#include "cMessage.h"
 #include "cObjBaseArray.h"
 #include "cOm5a.h"
 #include "cPlBase.h"
@@ -268,7 +269,7 @@ static int addEm(const cVec &pos) {
         }
         Sce()->sleep(1);
     }
-    Snd.SeCall(SE_BLK_2, 260, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GROUP, -1, -1, 0, 0);
     for (i = 0; i < num; i++) {
         u32 top = g_RoomSave.getFree(FREE_ADD_NUM) + ADD_EM_TOP;
         u32 no = i + top;
@@ -352,7 +353,7 @@ static void taskDoor() {
 static void taskCardDoor() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     if (CoreSave.getKeyCardNum() == 0) {
-        Sce()->execUpCut(0x3003, "A00", false, 0, 1);
+        Sce()->execUpCut(cMessage::TEXT_SEALED, "A00", false, 0, 1);
         Sce()->endSoftEvent();
         Sce()->exit();
     }
@@ -365,7 +366,7 @@ static void taskCardDoor() {
     setColorScrollLayer(LAYER_LAMP_1, 1.0f, 1.0f, 1.0f);
     setColorScrollLayer(LAYER_LAMP_2, 1.0f, 1.0f, 1.0f);
     setColorScrollLayer(LAYER_LAMP_3, 1.0f, 1.0f, 1.0f);
-    Sce()->execUpCut(0x3002, "A00", false, 0, 1);
+    Sce()->execUpCut(cMessage::TEXT_ROSARY, "A00", false, 0, 1);
     g_RoomSave.getFree(FREE_CARD_NUM) += CoreSave.getKeyCardNum();
     CoreSave.setKeyCardNum(0);
     Sce()->sleep(15);
@@ -377,9 +378,9 @@ static void taskCardDoor() {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CARD_3;
             if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_3) && bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_2) &&
                 bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_1)) {
-                Snd.SeCall(SE_BLK_2, 41, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD_LAST, -1, -1, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_2, 40, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD, -1, -1, 0, 0);
             }
             f32 alpha = 1.0f;
             do {
@@ -395,9 +396,9 @@ static void taskCardDoor() {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CARD_2;
             if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_3) && bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_2) &&
                 bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_1)) {
-                Snd.SeCall(SE_BLK_2, 41, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD_LAST, -1, -1, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_2, 40, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD, -1, -1, 0, 0);
             }
             f32 alpha = 1.0f;
             do {
@@ -412,9 +413,9 @@ static void taskCardDoor() {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CARD_1;
             if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_3) && bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_2) &&
                 bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_1)) {
-                Snd.SeCall(SE_BLK_2, 41, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD_LAST, -1, -1, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_2, 40, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD, -1, -1, 0, 0);
             }
             f32 alpha = 1.0f;
             do {

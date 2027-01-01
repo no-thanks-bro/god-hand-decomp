@@ -7,6 +7,7 @@
 #include "cCollisionSolidManage.h"
 #include "cCoreSave.h"
 #include "cDataManager.h"
+#include "cDoor.h"
 #include "cEm00.h"
 #include "cEmManage.h"
 #include "cEmSetParam.h"
@@ -22,6 +23,33 @@
 #include "Sys.h"
 #include "types.h"
 #include "vec.h"
+
+/* the texts of the room */
+enum {
+    MESS_TICKET = 0x1002, /* what a ticket is for */
+    MESS_PRIZE = 0x1005, /* what the slot machines give */
+    MESS_SOLD_OUT_WAIT = 0x1006,
+    MESS_SOLD_OUT = 0x1007,
+    MESS_NEW_DISC = 0x1008,
+    MESS_NEW_ROULETTE = 0x1009,
+    MESS_NEW_TECHNIQUE = 0x100A,
+    MESS_DRUNKEN_FIST = 0x100B,
+    MESS_KICK_ME = 0x100C,
+    MESS_BLACK_JACK = 0x100D,
+    MESS_NO_BLACK_JACK = 0x100E,
+    MESS_POKER = 0x100F,
+    MESS_SHOP_TECHNIQUE = 0x1010,
+    MESS_HIGH_LOW = 0x1011,
+    MESS_TV = 0x1012,
+    MESS_COLISEUM = 0x1013,
+    MESS_NEW_MISSION = 0x1014,
+    MESS_DOG_RACE = 0x1015,
+    MESS_DISC = 0x1016,
+    MESS_POISON_DOG = 0x1017,
+    MESS_FOUR_DISCS = 0x1018,
+    MESS_MENU = 0x1019,
+    MESS_CLOTHES = 0x101A
+};
 
 /* The casino: the tables for poker and black jack, for which more open as the game goes on, and the people to talk to.
    One who hits a guest has to fight. */
@@ -248,7 +276,7 @@ static void startPoker() {
         cVec(25.0f, 0.0f, 0.0f),
         cVec(35.0f, 0.0f, 0.0f)
     };
-    Sce()->beginRoomJump(ROOM_GAME, pos[Room()->m_PokerType], 0.0f, 0, 0x80000002, 1);
+    Sce()->beginRoomJump(ROOM_GAME, pos[Room()->m_PokerType], 0.0f, 0, DOOR_NO_FADE_IN | DOOR_FADE_BLACK, 1);
 }
 
 static void startBlackJack() {
@@ -259,7 +287,7 @@ static void startBlackJack() {
         cVec(-10.0f, 0.0f, 25.0f),
         cVec(-10.0f, 0.0f, 35.0f)
     };
-    Sce()->beginRoomJump(ROOM_GAME, pos[Room()->m_BlackJackType], 0.0f, 0, 0x80000002, 1);
+    Sce()->beginRoomJump(ROOM_GAME, pos[Room()->m_BlackJackType], 0.0f, 0, DOOR_NO_FADE_IN | DOOR_FADE_BLACK, 1);
 }
 
 static void setBackPos() {
@@ -307,7 +335,7 @@ static void taskFight() {
     ems[EM_FIGHT].setSuspend(false);
     Sce()->setCam("A00");
     Sce()->execUpCut(0x1003, (const char *)0, false, 0, 1);
-    Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+    Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     Sce()->sleep(15);
     Sce()->beginKurohukuBattle();
     Sce()->endSoftEvent();
@@ -336,7 +364,7 @@ static void taskDoor() {
         Sce()->endSoftEvent();
         Sce()->exit();
     }
-    Sce()->beginRoomJump(2, 1, 2, 0);
+    Sce()->beginRoomJump(2, DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
     Sce()->exit();
 }
 
@@ -347,25 +375,25 @@ static void taskHelp() {
     cVec pos(em.getPos());
     Room()->m_Talk[cR001::TALK_HELP].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
     Room()->m_Talk[cR001::TALK_HELP].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-    Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1005;
+    Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_PRIZE;
     g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_HELP], SCE_PRIORITY_1, 0, -1);
     while (1) {
         if (CoreSave.getClearNum() == 0 && CoreSave.getSkill(PL_SKILL_PUNCH_RUSH) < 0) {
-            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1005;
+            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_PRIZE;
         } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && CoreSave.getSkill(PL_SKILL_FLYING_TRIPLE) < 0) {
-            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x100A;
+            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_NEW_TECHNIQUE;
         } else if ((CoreSave.getClearNum() && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1)) || (CoreSave.ckClearStage(3) && CoreSave.getClearNum() == 0 && !bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1))) {
-            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1008;
+            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_NEW_DISC;
         } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel(COMMAND_GOD_CHARGE)) {
-            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1009;
+            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_NEW_ROULETTE;
         } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel(COMMAND_ENLIGHTENMENT)) {
-            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1009;
+            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_NEW_ROULETTE;
         } else if (CoreSave.getClearNum() == 0 && CoreSave.ckClearStage(3) && !CoreSave.ckGodReel(COMMAND_SPIRIT_OF_GOD)) {
-            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1009;
+            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_NEW_ROULETTE;
         } else if ((CoreSave.getClearNum() == 0 && CoreSave.ckGodReel(COMMAND_SPIRIT_OF_GOD)) || (CoreSave.getClearNum() && bitCk(&Sys.m_Flag584, cSys::FLAG584_JUKE_BOX_1))) {
-            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1007;
+            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_SOLD_OUT;
         } else {
-            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = 0x1006;
+            Room()->m_Talk[cR001::TALK_HELP].m_Mess.m_MessNo = MESS_SOLD_OUT_WAIT;
         }
         Sce()->sleep(1);
     }
@@ -380,9 +408,9 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_EM_3].AreaSet(pos, 5.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_3], SCE_PRIORITY_1, 0, -1);
         if (CoreSave.getClearNum()) {
-            Room()->m_Talk[cR001::TALK_EM_3].m_Mess.m_MessNo = 0x100C;
+            Room()->m_Talk[cR001::TALK_EM_3].m_Mess.m_MessNo = MESS_KICK_ME;
         } else {
-            Room()->m_Talk[cR001::TALK_EM_3].m_Mess.m_MessNo = 0x100B;
+            Room()->m_Talk[cR001::TALK_EM_3].m_Mess.m_MessNo = MESS_DRUNKEN_FIST;
         }
     }
     cEmWrap em2(2);
@@ -393,9 +421,9 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_EM_2].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_2], SCE_PRIORITY_5, 0, -1);
         if (CoreSave.getClearNum()) {
-            Room()->m_Talk[cR001::TALK_EM_2].m_Mess.m_MessNo = 0x100E;
+            Room()->m_Talk[cR001::TALK_EM_2].m_Mess.m_MessNo = MESS_NO_BLACK_JACK;
         } else {
-            Room()->m_Talk[cR001::TALK_EM_2].m_Mess.m_MessNo = 0x100D;
+            Room()->m_Talk[cR001::TALK_EM_2].m_Mess.m_MessNo = MESS_BLACK_JACK;
         }
     }
     cEmWrap em9(9);
@@ -406,9 +434,9 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_EM_9].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_9], SCE_PRIORITY_5, 0, -1);
         if (CoreSave.getClearNum()) {
-            Room()->m_Talk[cR001::TALK_EM_9].m_Mess.m_MessNo = 0x1010;
+            Room()->m_Talk[cR001::TALK_EM_9].m_Mess.m_MessNo = MESS_SHOP_TECHNIQUE;
         } else {
-            Room()->m_Talk[cR001::TALK_EM_9].m_Mess.m_MessNo = 0x100F;
+            Room()->m_Talk[cR001::TALK_EM_9].m_Mess.m_MessNo = MESS_POKER;
         }
     }
     cEmWrap em11(11);
@@ -419,9 +447,9 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_EM_11].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_11], SCE_PRIORITY_5, 0, -1);
         if (CoreSave.getClearNum()) {
-            Room()->m_Talk[cR001::TALK_EM_11].m_Mess.m_MessNo = 0x1012;
+            Room()->m_Talk[cR001::TALK_EM_11].m_Mess.m_MessNo = MESS_TV;
         } else {
-            Room()->m_Talk[cR001::TALK_EM_11].m_Mess.m_MessNo = 0x1011;
+            Room()->m_Talk[cR001::TALK_EM_11].m_Mess.m_MessNo = MESS_HIGH_LOW;
         }
     }
     cEmWrap em0(0);
@@ -431,9 +459,9 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_EM_0].AreaSet(pos, 4.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_0], SCE_PRIORITY_1, 0, -1);
         if (CoreSave.getClearNum()) {
-            Room()->m_Talk[cR001::TALK_EM_0].m_Mess.m_MessNo = 0x1014;
+            Room()->m_Talk[cR001::TALK_EM_0].m_Mess.m_MessNo = MESS_NEW_MISSION;
         } else {
-            Room()->m_Talk[cR001::TALK_EM_0].m_Mess.m_MessNo = 0x1013;
+            Room()->m_Talk[cR001::TALK_EM_0].m_Mess.m_MessNo = MESS_COLISEUM;
         }
     }
     cEmWrap em7(7);
@@ -444,9 +472,9 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_EM_7].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_7], SCE_PRIORITY_1, 0, -1);
         if (CoreSave.getClearNum()) {
-            Room()->m_Talk[cR001::TALK_EM_7].m_Mess.m_MessNo = 0x1016;
+            Room()->m_Talk[cR001::TALK_EM_7].m_Mess.m_MessNo = MESS_DISC;
         } else {
-            Room()->m_Talk[cR001::TALK_EM_7].m_Mess.m_MessNo = 0x1015;
+            Room()->m_Talk[cR001::TALK_EM_7].m_Mess.m_MessNo = MESS_DOG_RACE;
         }
     }
     cEmWrap em8(8);
@@ -457,9 +485,9 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_EM_8].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_8], SCE_PRIORITY_1, 0, -1);
         if (CoreSave.getClearNum()) {
-            Room()->m_Talk[cR001::TALK_EM_8].m_Mess.m_MessNo = 0x1018;
+            Room()->m_Talk[cR001::TALK_EM_8].m_Mess.m_MessNo = MESS_FOUR_DISCS;
         } else {
-            Room()->m_Talk[cR001::TALK_EM_8].m_Mess.m_MessNo = 0x1017;
+            Room()->m_Talk[cR001::TALK_EM_8].m_Mess.m_MessNo = MESS_POISON_DOG;
         }
     }
     cEmWrap em10(10);
@@ -470,9 +498,9 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_EM_10].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_EM_10], SCE_PRIORITY_5, 0, -1);
         if (CoreSave.getClearNum()) {
-            Room()->m_Talk[cR001::TALK_EM_10].m_Mess.m_MessNo = 0x101A;
+            Room()->m_Talk[cR001::TALK_EM_10].m_Mess.m_MessNo = MESS_CLOTHES;
         } else {
-            Room()->m_Talk[cR001::TALK_EM_10].m_Mess.m_MessNo = 0x1019;
+            Room()->m_Talk[cR001::TALK_EM_10].m_Mess.m_MessNo = MESS_MENU;
         }
     }
     cEmWrap door(EM_DOOR);
@@ -481,6 +509,6 @@ static void taskTalk() {
         Room()->m_Talk[cR001::TALK_DOOR].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_TALK);
         Room()->m_Talk[cR001::TALK_DOOR].AreaSet(pos, 4.5f, 2.0f, AREA_TYPE_QUAD);
         g_SceAt.addUnitData(&Room()->m_Talk[cR001::TALK_DOOR], SCE_PRIORITY_1, 0, -1);
-        Room()->m_Talk[cR001::TALK_DOOR].m_Mess.m_MessNo = 0x1002;
+        Room()->m_Talk[cR001::TALK_DOOR].m_Mess.m_MessNo = MESS_TICKET;
     }
 }

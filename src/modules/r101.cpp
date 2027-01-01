@@ -8,6 +8,7 @@
 #include "cEmManage.h"
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
+#include "cMessage.h"
 #include "cObjBaseArray.h"
 #include "cOmItem.h"
 #include "cRoomSave.h"
@@ -20,6 +21,25 @@
 #include "setScrollFlagScrollLayer.h"
 #include "types.h"
 #include "vec.h"
+
+/* layers of the scenery */
+enum {
+    LAYER_OUT_0 = 0,
+    LAYER_IN_0 = 1,
+    LAYER_OUT_1 = 2,
+    LAYER_IN_1 = 3
+};
+
+/* and of the objects */
+enum {
+    OM_LAYER_IN = 1,
+    OM_LAYER_OUT = 2
+};
+
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_DOOR = 3
+};
 
 /* Two parts, outside and inside of a house. A door opens with three key cards; inside several groups of enemies come one
    after the other. */
@@ -189,7 +209,7 @@ static void setKeyCard() {
 static void taskCardDoor() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     if (CoreSave.getKeyCardNum() == 0) {
-        Sce()->execUpCut(0x3003, "A01", false, 0, 1);
+        Sce()->execUpCut(cMessage::TEXT_SEALED, "A01", false, 0, 1);
         Sce()->endSoftEvent();
         Sce()->exit();
     }
@@ -215,7 +235,7 @@ static void taskCardDoor() {
     } else {
         displayScrollLayer(LAYER_LAMP_1, false);
     }
-    Sce()->execUpCut(0x3002, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(cMessage::TEXT_ROSARY, (const char *)0, false, 0, 1);
     g_RoomSave.getFree(FREE_CARD_NUM) += CoreSave.getKeyCardNum();
     CoreSave.setKeyCardNum(0);
     Sce()->sleep(15);
@@ -227,9 +247,9 @@ static void taskCardDoor() {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CARD_3;
             if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_3) && bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_2) &&
                 bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_1)) {
-                Snd.SeCall(SE_BLK_2, 41, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD_LAST, -1, -1, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_2, 40, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD, -1, -1, 0, 0);
             }
             f32 alpha = 1.0f;
             do {
@@ -245,9 +265,9 @@ static void taskCardDoor() {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CARD_2;
             if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_3) && bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_2) &&
                 bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_1)) {
-                Snd.SeCall(SE_BLK_2, 41, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD_LAST, -1, -1, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_2, 40, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD, -1, -1, 0, 0);
             }
             f32 alpha = 1.0f;
             do {
@@ -262,9 +282,9 @@ static void taskCardDoor() {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CARD_1;
             if (bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_3) && bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_2) &&
                 bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_CARD_1)) {
-                Snd.SeCall(SE_BLK_2, 41, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD_LAST, -1, -1, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_2, 40, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CARD, -1, -1, 0, 0);
             }
             f32 alpha = 1.0f;
             do {
@@ -440,7 +460,7 @@ static void taskBattle() {
 
 /* the player goes in or out */
 static void onDoor(int no) {
-    Snd.SeCall(SE_BLK_2, 3, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_DOOR, -1, -1, 0, 0);
     switch (no) {
     case JUMP_IN:
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_IN;
@@ -460,23 +480,23 @@ static void onDoor(int no) {
 /* shows the part of the room where the player is */
 static void setPlace() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_IN)) {
-        displayScrollLayer(0, true);
-        displayScrollLayer(1, false);
-        displayScrollLayer(2, true);
-        displayScrollLayer(3, false);
-        displayOmLayer(2, true);
-        displayOmLayer(1, false);
+        displayScrollLayer(LAYER_OUT_0, true);
+        displayScrollLayer(LAYER_IN_0, false);
+        displayScrollLayer(LAYER_OUT_1, true);
+        displayScrollLayer(LAYER_IN_1, false);
+        displayOmLayer(OM_LAYER_OUT, true);
+        displayOmLayer(OM_LAYER_IN, false);
     } else {
         g_EmManage.ReleaseEmAll();
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BATTLE)) {
             Sce()->taskExec(taskBattle, -1);
         }
-        displayScrollLayer(0, false);
-        displayScrollLayer(1, true);
-        displayScrollLayer(2, false);
-        displayScrollLayer(3, true);
-        displayOmLayer(2, false);
-        displayOmLayer(1, true);
+        displayScrollLayer(LAYER_OUT_0, false);
+        displayScrollLayer(LAYER_IN_0, true);
+        displayScrollLayer(LAYER_OUT_1, false);
+        displayScrollLayer(LAYER_IN_1, true);
+        displayOmLayer(OM_LAYER_OUT, false);
+        displayOmLayer(OM_LAYER_IN, true);
     }
     displayScrollLayer(LAYER_FENCE, false);
 }

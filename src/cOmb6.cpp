@@ -91,7 +91,7 @@ void cOmb6::R0_move() {
                 m_pDamageGive->SetDamageCollActive(true);
                 m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             }
-            Snd.SeCall(SE_BLK_2, 70, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 70, *this, 0, 0, 0, 0);
             m_Timer = 90;
             m_Rno1 = MOVE_FLY;
             m_Rno2 = 0;

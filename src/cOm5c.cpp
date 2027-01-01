@@ -134,7 +134,7 @@ void cOm5c::R1_attack() {
     }
     case ATTACK_TURN: {
         if (m_TurnSe == SND_ID_0) {
-            m_TurnSe = (eSndId)Snd.SeCall(SE_BLK_2, 125, *this, 0, 0, 0, 0);
+            m_TurnSe = (eSndId)Snd.SeCall(SE_BLK_ROOM, 125, *this, 0, 0, 0, 0);
         }
         armRot = m_pArm[m_ArmNo]->m_Rot;
         m_Rot.y = Adjust_theta(m_Rot.y + Turn_dest(m_pPos->v, armRot.y, *Getplayer()->m_pPos, getTurnSpeed()));

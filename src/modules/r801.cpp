@@ -16,6 +16,14 @@
 #include "Sys.h"
 #include "types.h"
 
+/* layers of the scenery */
+enum {
+    LAYER_BATTLE = 2,
+    LAYER_END = 3,
+    LAYER_OLIVIA_0 = 30, /* what she wears */
+    LAYER_OLIVIA_1 = 31
+};
+
 class cR801 {
 public:
     static void checkBattle();
@@ -50,8 +58,8 @@ void R801Move() {
 }
 
 void cR801::checkBattle() {
-    displayScrollLayer(30, false);
-    displayScrollLayer(31, false);
+    displayScrollLayer(LAYER_OLIVIA_0, false);
+    displayScrollLayer(LAYER_OLIVIA_1, false);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
         Event.playStartWait(0x33);
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
@@ -67,26 +75,26 @@ void cR801::checkBattle() {
         SaveManager()->setCheckPoint(false, 0, 0);
     }
     if (CoreSave.GetOliviaCostumeNo() == 0) {
-        displayScrollLayer(30, true);
-        displayScrollLayer(31, false);
+        displayScrollLayer(LAYER_OLIVIA_0, true);
+        displayScrollLayer(LAYER_OLIVIA_1, false);
     } else {
-        displayScrollLayer(30, false);
-        displayScrollLayer(31, true);
+        displayScrollLayer(LAYER_OLIVIA_0, false);
+        displayScrollLayer(LAYER_OLIVIA_1, true);
     }
     displayScrollLayer(1, false);
-    displayScrollLayer(3, false);
-    displayScrollLayer(2, true);
+    displayScrollLayer(LAYER_END, false);
+    displayScrollLayer(LAYER_BATTLE, true);
     cEmWrap boss(0);
     while (boss.GetVital() > 0) {
         Sce()->sleep(1);
     }
     CoreSave.addKillEmNum();
     displayScrollLayer(1, false);
-    displayScrollLayer(3, true);
-    displayScrollLayer(2, false);
+    displayScrollLayer(LAYER_END, true);
+    displayScrollLayer(LAYER_BATTLE, false);
     Event.playStartWait(0x34);
-    displayScrollLayer(30, false);
-    displayScrollLayer(31, false);
+    displayScrollLayer(LAYER_OLIVIA_0, false);
+    displayScrollLayer(LAYER_OLIVIA_1, false);
     CoreSave.setCostumeNo(0);
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Sce()->beginRoomJump(ROOM_ENDING, *Getplayer()->getPos(), Getplayer()->getRot()->y, 0, 0, 1);

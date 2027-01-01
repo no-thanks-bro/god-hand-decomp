@@ -130,11 +130,11 @@ void cCockpit::trans() {
             m_Step++;
             m_Timer = 150;
             if (g_Sce->m_IsExtraGame) {
-                Fade.start(0, 10, 0, 0, 0xFF000000, 30);
+                Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
                 m_Timer = 30;
                 m_Step = STEP_EXTRA_GAME;
             } else if (bitTest(g_CasinoWork.m_Flag, CasinoWork::BIT_KUROHUKU)) {
-                Fade.start(0, 10, 0, 0, 0xFF000000, 30);
+                Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
                 m_Timer = 30;
                 m_Step = STEP_KUROHUKU;
             }
@@ -149,7 +149,7 @@ void cCockpit::trans() {
             m_GameOver.trans();
             if (m_GameOver.isEnd()) {
                 m_Step++;
-                Fade.start(0, 10, 0, 0xFF000000, 0xFF000000, 1);
+                Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 1);
             }
             break;
         case STEP_CONTINUE: {

@@ -21,6 +21,13 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_HARD_MODE = 0x1000,
+    MESS_SHOP_BONUS = 0x1001,
+    MESS_EMPTY = 0x1002
+};
+
 /* The result of the whole game: the time, the continues, the dead and the level of the enemies.
    Then what the end of the game opens, and the save. */
 class cR022 {
@@ -147,8 +154,8 @@ void R022Init() {
     bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     bitOn(Sys.m_StopFlag, cSys::STOP_LIGHT);
-    Set_bg_mode(1, 0, 0, 0);
-    Set_bg_mode(1, 0, 0, 0);
+    Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
+    Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
     TestNo = 0;
     bitOn(Sys.m_Flag5e4, BIT_EVENT_END);
 }
@@ -271,7 +278,7 @@ void cR022::move() {
         break;
     case STATE_SAVE:
         if (move_Save()) {
-            Set_bg_mode(1, 0, 0, 0);
+            Set_bg_mode(BG_MODE_COLOR, 0, 0, 0);
             m_State = STATE_BGM_STOP;
         }
         break;
@@ -302,7 +309,7 @@ void cR022::Fin() {
 void cR022::move_Gold() {
     switch (m_Step) {
     case STEP_START:
-        Snd.SeCall(SE_BLK_0, SE_NO_LINE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_LINE, -1, -1, 0, 0);
         m_Step++;
     case STEP_IN:
         m_pWork[WORK_GOLD]->m_X -= 80.0f;
@@ -316,7 +323,7 @@ void cR022::move_Gold() {
         break;
     case STEP_COUNT_END:
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_Step++;
         }
         break;
@@ -337,7 +344,7 @@ void cR022::move_ClearTime() {
         m_pWork[WORK_SECOND]->m_Number = 0;
         m_pWork[WORK_MINUTE]->m_Number = 0;
         m_pWork[WORK_HOUR]->m_Number = 0;
-        Snd.SeCall(SE_BLK_0, SE_NO_LINE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_LINE, -1, -1, 0, 0);
         m_Step++;
     case STEP_IN:
         m_pWork[WORK_TIME]->m_X -= 80.0f;
@@ -376,7 +383,7 @@ void cR022::move_ClearTime() {
         break;
     }
     if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && m_Step != STEP_END && m_Step != STEP_START) {
-        Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         CoreSave.getAllStageTime((u32 *)&m_pWork[WORK_HOUR]->m_Number, (u32 *)&m_pWork[WORK_MINUTE]->m_Number,
                                  (u32 *)&m_pWork[WORK_SECOND]->m_Number);
         m_pWork[WORK_TIME]->m_X = m_pWork[WORK_TIME]->m_pParam->m_X;
@@ -396,7 +403,7 @@ void cR022::move_EM_LV() {
         m_pWork[WORK_EM_NUM + 2]->m_Number = 0;
         m_pWork[WORK_EM_NUM + 3]->m_Number = 0;
         m_pWork[WORK_EM_LV_NUM]->m_Number = 0;
-        Snd.SeCall(SE_BLK_0, SE_NO_LINE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_LINE, -1, -1, 0, 0);
         m_Step++;
     case STEP_IN:
         m_pWork[WORK_EM_LV]->m_X -= 80.0f;
@@ -445,7 +452,7 @@ void cR022::move_EM_LV() {
         break;
     }
     if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && m_Step != STEP_END && m_Step != STEP_START) {
-        Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_pWork[WORK_EM_NUM]->m_Number = CoreSave.getAllKillEmNum(1);
         m_pWork[WORK_EM_NUM + 1]->m_Number = CoreSave.getAllKillEmNum(2);
         m_pWork[WORK_EM_NUM + 2]->m_Number = CoreSave.getAllKillEmNum(3);
@@ -483,7 +490,7 @@ void cR022::move_Continue() {
     switch (m_Step) {
     case STEP_START:
         m_pWork[WORK_CONTINUE_NUM]->m_Number = 0;
-        Snd.SeCall(SE_BLK_0, SE_NO_LINE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_LINE, -1, -1, 0, 0);
         m_Step++;
     case STEP_IN:
         m_pWork[WORK_CONTINUE]->m_X -= 80.0f;
@@ -508,7 +515,7 @@ void cR022::move_Continue() {
         break;
     }
     if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && m_Step != STEP_END && m_Step != STEP_START) {
-        Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_pWork[WORK_CONTINUE]->m_X = m_pWork[WORK_CONTINUE]->m_pParam->m_X;
         m_pWork[WORK_CONTINUE_NUM]->m_Number = CoreSave.getAllContinueNum();
         m_Step = 0;
@@ -520,7 +527,7 @@ void cR022::move_Dead_man() {
     switch (m_Step) {
     case STEP_START:
         m_pWork[WORK_DEAD_MAN_NUM]->m_Number = 0;
-        Snd.SeCall(SE_BLK_0, SE_NO_LINE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_LINE, -1, -1, 0, 0);
         m_Step++;
     case STEP_IN:
         m_pWork[WORK_DEAD_MAN]->m_X -= 80.0f;
@@ -545,7 +552,7 @@ void cR022::move_Dead_man() {
         break;
     }
     if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && m_Step != STEP_END && m_Step != STEP_START) {
-        Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_pWork[WORK_DEAD_MAN]->m_X = m_pWork[WORK_DEAD_MAN]->m_pParam->m_X;
         m_pWork[WORK_DEAD_MAN_NUM]->m_Number = CoreSave.getAllKillNpcNum();
         m_Step = 0;
@@ -667,7 +674,7 @@ int cR022::CuntGold(int *pGold, int goal) {
     } else {
         *pGold += 1;
     }
-    Snd.SeCall(SE_BLK_0, SE_NO_COUNT, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, SE_NO_COUNT, -1, -1, 0, 0);
     if (*pGold > goal) {
         *pGold = goal;
         return 1;
@@ -704,24 +711,24 @@ void cR022::move_Get() {
         m_pWork[24]->m_Flag &= ~0x08000000;
         switch (CoreSave.getGameDifficulty()) {
         case DIFFICULTY_EASY:
-            m_pWork[WORK_GET_MESS]->m_MessageNo = 0x1001;
-            m_pWork[WORK_GET_MESS2]->m_MessageNo = 0x1002;
+            m_pWork[WORK_GET_MESS]->m_MessageNo = MESS_SHOP_BONUS;
+            m_pWork[WORK_GET_MESS2]->m_MessageNo = MESS_EMPTY;
             m_pWork[WORK_GET_MESS]->m_Y += 50.0f;
             break;
         case DIFFICULTY_NORMAL:
             if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR) && !bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL)) {
-                m_pWork[WORK_GET_MESS]->m_MessageNo = 0x1000;
-                m_pWork[WORK_GET_MESS2]->m_MessageNo = 0x1001;
+                m_pWork[WORK_GET_MESS]->m_MessageNo = MESS_HARD_MODE;
+                m_pWork[WORK_GET_MESS2]->m_MessageNo = MESS_SHOP_BONUS;
             } else if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL)) {
-                m_pWork[WORK_GET_MESS]->m_MessageNo = 0x1000;
-                m_pWork[WORK_GET_MESS2]->m_MessageNo = 0x1002;
+                m_pWork[WORK_GET_MESS]->m_MessageNo = MESS_HARD_MODE;
+                m_pWork[WORK_GET_MESS2]->m_MessageNo = MESS_EMPTY;
                 m_pWork[WORK_GET_MESS]->m_Y += 50.0f;
             }
             break;
         case DIFFICULTY_HARD:
             break;
         }
-        Snd.SeCall(SE_BLK_0, SE_NO_LINE, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_LINE, -1, -1, 0, 0);
         m_Step++;
     case 1:
         m_pWork[WORK_GET]->m_X -= 80.0f;
@@ -732,7 +739,7 @@ void cR022::move_Get() {
         break;
     case 2:
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             m_Step = 0;
             m_State = STATE_FADE_OUT;
         }

@@ -25,6 +25,21 @@
 #include "types.h"
 #include "vec.h"
 
+/* the texts of the room */
+enum {
+    MESS_SEALED = 0x1000,
+    MESS_IMPORTANT = 0x1001,
+    MESS_BRAZIER = 0x1002,
+    MESS_BRAZIER_LIT = 0x1004
+};
+
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_IGNITE = 33,
+    SE_FIRE = 34,
+    SE_FLAME = 42
+};
+
 /* The room with three braziers: the player lights them with a torch, and each goes out again after a while. When all three
    burn, a double door opens and the last enemies come. */
 class cR607 {
@@ -237,7 +252,7 @@ static void taskFire() {
                     }
                     Sce()->setCam("A00");
                     setFlame(i, 1, 1);
-                    Snd.SeCall(SE_BLK_2, 42, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_ROOM, SE_FLAME, -1, -1, 0, 0);
                     if (Room()->m_FireNum >= cR607::FIRE_NUM) {
                         Sce()->sleep(10);
                         setDoor(DOOR_MODE_OPEN);
@@ -311,8 +326,8 @@ static void taskIgnite(void *arg) {
         if (hasTorch()) {
             ((pl00 *)Getplayer())->setIgnition(pos[no], angY[no]);
             Sce()->sleep(25);
-            Snd.SeCall(SE_BLK_2, 33, &FirePos[no].x, 0, 0);
-            Room()->m_FireSe[no] = (eSndId)Snd.SeCall(SE_BLK_2, 34, &FirePos[no].x, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_IGNITE, &FirePos[no].x, 0, 0);
+            Room()->m_FireSe[no] = (eSndId)Snd.SeCall(SE_BLK_ROOM, SE_FIRE, &FirePos[no].x, 0, 0);
             setBrazier(no, 1);
             SetEffect(eEffDataType_Room, eff[no], 0, 0, -1, EFF_OWNER_SAME);
             Sce()->sleep(35);
@@ -321,14 +336,14 @@ static void taskIgnite(void *arg) {
             onRoomFlag(no);
         } else {
             if (Room()->m_NoTorchNum < 5) {
-                Sce()->execUpCut(0x1002, (const char *)0, false, 0, 1);
+                Sce()->execUpCut(MESS_BRAZIER, (const char *)0, false, 0, 1);
                 Room()->m_NoTorchNum++;
             } else {
-                Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+                Sce()->execUpCut(MESS_IMPORTANT, (const char *)0, false, 0, 1);
             }
         }
     } else {
-        Sce()->execUpCut(0x1004, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_BRAZIER_LIT, (const char *)0, false, 0, 1);
     }
     Sce()->exit();
 }
@@ -339,7 +354,7 @@ static void setDoor(int mode) {
     if (doorL && doorR) {
         switch (mode) {
         case DOOR_MODE_OPEN:
-            Snd.SeCall(SE_BLK_2, 13, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, -1, -1, 0, 0);
             doorL->setLock(false);
             doorR->setLock(false);
             doorL->setOpen(DOOR_OPEN_PLUS, false);
@@ -372,7 +387,7 @@ static void taskDoor() {
         Sce()->exit();
         return;
     }
-    Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_SEALED, (const char *)0, false, 0, 1);
     Sce()->exit();
 }
 

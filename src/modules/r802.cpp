@@ -84,7 +84,7 @@ void cR802::checkBattle1stArea() {
         if (!em0.CkActive() && !em0.isDead() && !em2.CkActive() && !em2.isDead() && !em3.CkActive() && !em3.isDead()) {
             Sce()->startSoftEvent(SOFT_EVENT_0);
             Sce()->setCam("A00");
-            Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
             em0.setSuspend(false);
             em2.setSuspend(false);
             em3.setSuspend(false);
@@ -101,7 +101,7 @@ void cR802::checkBattle1stArea() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR_1ST;
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A05");
-    Snd.SeCall(SE_BLK_2, 54, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 54, -1, -1, 0, 0);
     cObj *doorR = scrArray.SearchScroll("_23r");
     cObj *doorR1 = scrArray.SearchScroll("_23r1");
     cObj *doorL = scrArray.SearchScroll("_23l");
@@ -161,7 +161,7 @@ void cR802::checkBattle2ndArea() {
         cEmWrap em(emNo[i]);
         em.setSuspend(false);
     }
-    Snd.SeCall(SE_BLK_2, 52, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 52, -1, -1, 0, 0);
     Sce()->setCam("A01");
     Sce()->waitCam();
     Sce()->setCam("A02");
@@ -181,7 +181,7 @@ void cR802::checkBattle2ndArea() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR_2ND;
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A04");
-    Snd.SeCall(SE_BLK_2, 54, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, 54, -1, -1, 0, 0);
     cObj *doorR = scrArray.SearchScroll("_24r");
     cObj *doorR1 = scrArray.SearchScroll("_24r1");
     cObj *doorL = scrArray.SearchScroll("_24l");

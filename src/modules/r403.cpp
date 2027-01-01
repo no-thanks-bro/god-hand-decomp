@@ -14,6 +14,21 @@
 #include "setScrollFlagScrollLayer.h"
 #include "types.h"
 
+/* the areas of the room */
+enum {
+    AT_BATTLE = 0
+};
+
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 1
+};
+
+/* layers of the scenery */
+enum {
+    LAYER_BATTLE = 3
+};
+
 class cR403 {
 public:
     static void checkBattle();
@@ -39,9 +54,9 @@ void R403Move() {
 }
 
 void cR403::checkBattle() {
-    displayScrollLayer(3, false);
+    displayScrollLayer(LAYER_BATTLE, false);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
-        while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
+        while (g_SceAt.isHit(AT_BATTLE, SCE_HIT_IN) != 1) {
             Sce()->sleep(1);
         }
         while (!Sce()->isEventStartOk()) {
@@ -52,7 +67,7 @@ void cR403::checkBattle() {
         Getplayer()->setPosAng(cVec(-0.92f, 0.0f, 1.99f), 3.1f);
         SaveManager()->setCheckPoint(false, 0, 0);
     }
-    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     getCockpit()->m_MiddleBoss.m_Flag |= cCockMiddleBoss::FLAG_SHOW;
     Snd.SetBgmState(BGM_STATE_1);
     cEmWrap em0(0);
@@ -66,14 +81,14 @@ void cR403::checkBattle() {
     em2.setDropItem(OBJ_ID_ITEM_GOLD_1000);
     em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
     em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-    displayScrollLayer(3, true);
+    displayScrollLayer(LAYER_BATTLE, true);
     f32 alpha = 0.1f;
     do {
         alpha += 0.04f;
-        setAlphaScrollLayer(3, alpha);
+        setAlphaScrollLayer(LAYER_BATTLE, alpha);
         Sce()->sleep(1);
     } while (alpha < 1.0f);
-    setAlphaScrollLayer(3, 1.0f);
+    setAlphaScrollLayer(LAYER_BATTLE, 1.0f);
     while (!(em0.isDead() == 1 && em1.isDead() == 1 && em2.isDead() == 1 && Sce()->isEventStartOk() == 1)) {
         Sce()->sleep(1);
     }
@@ -83,10 +98,10 @@ void cR403::checkBattle() {
     f32 rest = 1.0f;
     do {
         rest -= 0.02f;
-        setAlphaScrollLayer(3, rest);
+        setAlphaScrollLayer(LAYER_BATTLE, rest);
         Sce()->sleep(1);
     } while (rest > 0.1f);
-    displayScrollLayer(3, false);
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
+    displayScrollLayer(LAYER_BATTLE, false);
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     Sce()->exit();
 }

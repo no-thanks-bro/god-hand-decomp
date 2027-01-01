@@ -76,9 +76,9 @@ void cE3::moveEnding() {
     switch (m_Step) {
     case 0:
         if (m_Fade) {
-            Fade.start(0, 10, 0, 0, 0xFF000000, 60);
+            Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 60);
         } else {
-            Fade.start(0, 10, 0, 0xFF000000, 0xFF000000, 60);
+            Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 60);
         }
         m_Step++;
     case 1:

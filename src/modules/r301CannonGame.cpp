@@ -19,6 +19,11 @@
 #include "types.h"
 #include "vec.h"
 
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_KEY_WRONG = 0xB2
+};
+
 /* the layers of the scenery */
 enum {
     LAYER_MAST = 1,
@@ -146,13 +151,13 @@ void cR301CannonGame::ExecStart() {
         break;
     case 3:
         if (bitTest(m_Flag, BIT_SCENE_END)) {
-            Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+            Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             m_Step++;
         }
         break;
     case 4:
         if (Fade.isEnd()) {
-            Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             SetCannonGameCamera(cVec(-5.43f, 6.18f, 32.2f), cVec(-6.09f, 6.15f, 28.55f));
             m_Step++;
         }
@@ -265,7 +270,7 @@ void cR301CannonGame::ExecGame() {
                 m_pBall[i]->SetColor(1.0f, 1.0f, 1.0f);
                 break;
             case KEY_INPUT_WRONG:
-                Snd.SeCall(SE_BLK_2, 178, pCamWork->m_Pos, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_KEY_WRONG, pCamWork->m_Pos, 0, 0);
             case KEY_INPUT_NEAR:
                 bitOn(m_pBall[i]->m_Flag, cR301CannonBall::BIT_MISS);
                 m_pBall[i]->SetColor(1.0f, 1.0f, 1.0f);
@@ -302,13 +307,13 @@ void cR301CannonGame::ExecMastBreakDown() {
         if (m_pMast->m_Rno0 == 0) {
             m_pMast->m_Rno0 = 1;
         }
-        Snd.SeCall(SE_BLK_2, 50, *m_pMast->m_pPos, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, 50, *m_pMast->m_pPos, 0, 0);
         m_BreakTimer = 30;
         m_Step++;
         break;
     case 1:
         if (bitTest(m_Flag, BIT_BREAK_END)) {
-            Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+            Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             m_Step++;
         }
         break;
@@ -322,7 +327,7 @@ void cR301CannonGame::ExecMastBreakDown() {
             bitOn(m_Flag, BIT_END);
             ClearCannonGameCamera();
             m_Id.Release();
-            Fade.start(0, 8, 0, 0xFF000000, 0, 15);
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             m_Step++;
         }
         break;
@@ -388,7 +393,7 @@ void cR301CannonGame::ChkMastCannonBallHit() {
                 cVec effPos = mastPos;
                 effPos.y = y;
                 SetEffectPos(eEffDataType_Room, eEffId_5, 0, effPos, 1.0f, -1);
-                Snd.SeCall(SE_BLK_0, 91, effPos, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, effPos, 0, 0);
                 m_MastHitNum++;
                 m_MastHitTimer = 10;
                 m_WaveHitNum++;

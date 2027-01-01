@@ -97,7 +97,7 @@ void cOm4f::R0_open() {
         m_Rno3 = 0;
     case MOVE_WAIT:
         if (m_Timer < 0) {
-            Snd.SeCall(SE_BLK_2, 133, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 133, -1, -1, 0, 0);
             m_Rno1 = MOVE_MOVE;
             m_Rno2 = 0;
             m_Rno3 = 0;
@@ -139,7 +139,7 @@ void cOm4f::R0_close() {
         m_Rno3 = 0;
     case MOVE_WAIT:
         if (m_Timer < 0) {
-            Snd.SeCall(SE_BLK_2, 133, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, 133, -1, -1, 0, 0);
             m_Rno1 = MOVE_MOVE;
             m_Rno2 = 0;
             m_Rno3 = 0;

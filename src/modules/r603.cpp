@@ -17,6 +17,21 @@
 #include "types.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_EXIT_0 = 0,
+    AT_GATE = 1,
+    AT_EXIT_1 = 2,
+    AT_EXIT_2 = 3
+};
+
+/* the texts of the room */
+enum {
+    MESS_LOCKED = 0x1000,
+    MESS_UNLOCKED = 0x1001,
+    MESS_BOSS = 0x1002 /* one for each of the five */
+};
+
 /* a battle with five enemies; the last one leaves the key of the gate, and each one a message */
 enum {
     EM_NUM = 5
@@ -45,7 +60,7 @@ void R603Init() {
     Room() = new cR603;
     Snd.SetBgmState(BGM_STATE_1);
     getCockpit()->m_MiddleBoss.roomInit();
-    g_SceAt.AtDataSet_exec(1, -1, (void *)taskGate, 0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(AT_GATE, -1, (void *)taskGate, 0, AREA_TRG_NONE);
     Sce()->taskExec(taskExit, -1);
     Sce()->taskExec(taskBattle, -1);
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
@@ -76,7 +91,7 @@ static void taskBattle() {
         cVec pos = em[i].getPos();
         Room()->m_Mess[i].AtInit(SCE_AT_MESS, AREA_HIT_FRONT, AREA_TRG_ACT_BTN, ACT_TYPE_CHECK);
         Room()->m_Mess[i].AreaSet(pos, 2.0f, 2.0f, AREA_TYPE_QUAD);
-        Room()->m_Mess[i].m_Mess.m_MessNo = 0x1002 + i;
+        Room()->m_Mess[i].m_Mess.m_MessNo = MESS_BOSS + i;
         g_SceAt.addUnitData(&Room()->m_Mess[i], SCE_PRIORITY_1, 0, -1);
     }
     Snd.SetBgmState(BGM_STATE_0);
@@ -86,11 +101,11 @@ static void taskBattle() {
 
 static void taskGate() {
     if (CoreSave.getKeyNum() <= 0) {
-        Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_LOCKED, (const char *)0, false, 0, 1);
         Sce()->exit();
     }
-    Snd.SeCall(SE_BLK_2, 20, -1, -1, 0, 0);
-    Sce()->execUpCut(0x1001, (const char *)0, false, 0, 1);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
+    Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
     CoreSave.setKeyNum(CoreSave.getKeyNum() - 1);
     g_SceAt.SetDisable(1);
     cOl26 *gate = (cOl26 *)objbaseArray.SearchOM("gate");
@@ -105,7 +120,7 @@ static void taskGate() {
 }
 
 static void taskExit() {
-    while (!g_SceAt.isHit(0, SCE_HIT_IN) && !g_SceAt.isHit(2, SCE_HIT_IN) && !g_SceAt.isHit(3, SCE_HIT_IN)) {
+    while (!g_SceAt.isHit(AT_EXIT_0, SCE_HIT_IN) && !g_SceAt.isHit(AT_EXIT_1, SCE_HIT_IN) && !g_SceAt.isHit(AT_EXIT_2, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     g_SceAt.SetDisable((u16)0);

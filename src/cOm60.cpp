@@ -112,7 +112,7 @@ void cOm60::R0_move() {
                     m_RotSpeed *= 0.8f;
                     if (!m_IsBounceSe) {
                         m_IsBounceSe = 1;
-                        Snd.SeCall(SE_BLK_0, 280, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, 280, *this, 0, 0, 0, 0);
                     }
                 }
             }
@@ -131,7 +131,7 @@ void cOm60::R0_move() {
     if (m_Time <= 0.0f) {
         Snd.SeStop(m_SeId);
         m_SeId = SND_ID_0;
-        Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
         SetEffectPos(eEffDataType_Em00, eEffId_6, 0, *m_pPos, 1.0f, -1);
         setDamage();
         KillEffect(this, EFFECT_FUSE, eEspEraseMode_2);

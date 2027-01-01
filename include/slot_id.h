@@ -58,7 +58,7 @@ public:
         STEP_UP_MOVE
     };
 
-    /* its sound, of SE_BLK_2 */
+    /* its sound, of SE_BLK_ROOM */
     enum {
         SE_DOWN = 0
     };
