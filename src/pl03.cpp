@@ -337,15 +337,15 @@ void pl03::R1_attack() {
         u32 seq;
         switch (m_Rno3) {
         default:
-        case 0:
+        case ATTACK_SQUARE:
             motion = DATA(13);
             seq = DATA(14);
             break;
-        case 1:
+        case ATTACK_TRIANGLE:
             motion = DATA(15);
             seq = DATA(16);
             break;
-        case 2:
+        case ATTACK_CROSS:
             motion = DATA(17);
             seq = DATA(18);
             break;
@@ -472,15 +472,15 @@ int pl03::checkCommand() {
     pl00 *pl = (pl00 *)Getplayer();
     if (!bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_KEY)) {
         if (pl->m_PushSquare) {
-            setRno(this, R0_MOVE, R1_ATTACK, 0, 0);
+            setRno(this, R0_MOVE, R1_ATTACK, 0, ATTACK_SQUARE);
             return 1;
         }
         if (pl->m_PushTriangle) {
-            setRno(this, R0_MOVE, R1_ATTACK, 0, 1);
+            setRno(this, R0_MOVE, R1_ATTACK, 0, ATTACK_TRIANGLE);
             return 1;
         }
         if (pl->m_PushCross) {
-            setRno(this, R0_MOVE, R1_ATTACK, 0, 2);
+            setRno(this, R0_MOVE, R1_ATTACK, 0, ATTACK_CROSS);
             return 1;
         }
         if (pl->m_StickPushR) {

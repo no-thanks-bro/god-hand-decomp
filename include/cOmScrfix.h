@@ -19,6 +19,12 @@ public:
         R0_BREAK = 2,  /* the pieces fly, then they fade */
         R0_DIE = 3
     };
+
+    /* values of m_Rno1 in R0_damage */
+    enum {
+        DAMAGE_INIT = 0,
+        DAMAGE_WAIT = 1
+    };
     /* values of m_Rno1 in R0_BREAK */
     enum {
         BREAK_INIT,

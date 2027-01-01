@@ -17,6 +17,11 @@ public:
         R0_INIT,
         R0_DIE
     };
+    /* values of m_Rno1 in R0_open, R0_close and R0_init */
+    enum {
+        TURN_INIT = 0,
+        TURN_MOVE = 1 /* until all joints have their angle */
+    };
     /* values of m_State */
     enum {
         STATE_INIT, /* neither open nor closed */

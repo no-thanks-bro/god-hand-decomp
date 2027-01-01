@@ -33,6 +33,12 @@ public:
         R0_DIE = 3
     };
 
+    /* values of m_Rno1 in R0_damage */
+    enum {
+        DAMAGE_INIT = 0,
+        DAMAGE_WAIT = 1
+    };
+
     /* values of m_Rno1 in R0_wait */
     enum {
         R1_IDLE = 0, /* waits for somebody who pushes it, or closes behind everybody */

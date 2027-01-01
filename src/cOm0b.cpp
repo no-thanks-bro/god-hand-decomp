@@ -69,12 +69,12 @@ void cOm0b::R0_wait() {
 
 void cOm0b::R0_damage() {
     switch (m_Rno1) {
-    case 0:
+    case DAMAGE_INIT:
         m_Timer = 15;
-        m_Rno1 = 1;
+        m_Rno1 = DAMAGE_WAIT;
         m_Rno2 = 0;
         m_Rno3 = 0;
-    case 1:
+    case DAMAGE_WAIT:
         if (--m_Timer <= 0) {
             setRno(this, R0_WAIT, 0, 0, 0);
         }

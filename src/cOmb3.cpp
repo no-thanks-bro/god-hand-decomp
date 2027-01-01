@@ -161,10 +161,10 @@ void cOmb3::Move() {
 
 void cOmb3::R0_wait() {
     switch (m_Rno1) {
-    case 0:
+    case WAIT_INIT:
         m_WaitTime = m_WaitTimeMax;
-        m_Rno1 = 1;
-    case 1:
+        m_Rno1 = WAIT_TIME;
+    case WAIT_TIME:
         if (m_WaitTime <= 0.0f) {
             m_Rno0 = R0_SHAKE;
             m_Rno1 = 0;
@@ -177,19 +177,19 @@ void cOmb3::R0_wait() {
 
 void cOmb3::R0_shake() {
     switch (m_Rno1) {
-    case 0:
+    case SHAKE_INIT:
         m_ShakeTime = 30;
         m_ShakeAng = m_Rot.y;
-        m_Rno1 = 1;
-    case 1:
+        m_Rno1 = SHAKE_MOVE;
+    case SHAKE_MOVE:
         if (m_ShakeTime) {
             m_Rot.y = m_ShakeAng + (f32)(u32)(m_ShakeTime & 1) * (PI / 45.0f);
             m_ShakeTime--;
         } else {
-            m_Rno1 = 2;
+            m_Rno1 = SHAKE_END;
         }
         break;
-    case 2:
+    case SHAKE_END:
         m_Rot.y = m_ShakeAng;
         m_Rno0 = R0_SPIN;
         m_Rno1 = 0;

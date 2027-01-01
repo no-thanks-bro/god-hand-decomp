@@ -216,7 +216,7 @@ void cOmea::R0_damage() {
 
 void cOmea::R0_close() {
     switch (m_Rno1) {
-    case 0:
+    case CLOSE_LID:
         if (getParts(1)) {
             getParts(1)->m_Rot.x += RAD(10.0f);
             if (getParts(1)->m_Rot.x > 0.0f) {
@@ -225,7 +225,7 @@ void cOmea::R0_close() {
             }
         }
         break;
-    case 1:
+    case CLOSE_END:
         bitOff(Sys.m_StopFlag, cSys::STOP_KEY);
         m_Rno0 = R0_WAIT;
         m_Rno1 = 0;

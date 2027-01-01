@@ -23,6 +23,11 @@ public:
         OPEN_WAIT,
         OPEN_END = 10
     };
+    /* values of m_Rno1 in R0_close */
+    enum {
+        CLOSE_LID,
+        CLOSE_END
+    };
     enum { BOX_OPEN = 0 }; /* number of the bit in m_BoxFlag: it cannot be opened now */
     enum {
         ITEM_REEL = 0x900, /* and the eCommandNo */

@@ -33,7 +33,7 @@ cOmThrow::cOmThrow() { bitOn(m_OmStat, OM_STAT_CARRY); }
 cOmThrow::~cOmThrow() {}
 
 int cOmThrow::Initialize() {
-    setRno(this, 0, 0, 0, 0);
+    setRno(this, R0_MOVE, R1_CARRY, 0, 0);
     bitOff(m_OmFlag, OM_FLAG_NO_SUSPEND);
     return 1;
 }
@@ -228,7 +228,7 @@ void cOmThrow::SetParent(cGameObj *pParent) {
     m_DamageCollNo = m_pDamageGive->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.5f);
     m_pDamageGive->SetDamageCollActive(false);
     m_pParent = pParent;
-    setRno(this, 0, 0, 0, 0);
+    setRno(this, R0_MOVE, R1_CARRY, 0, 0);
     cParts *pRoot = getParts(0);
     if (pRoot) {
         m_CarryPos = *pRoot->m_pLocalPos;
@@ -238,7 +238,7 @@ void cOmThrow::SetParent(cGameObj *pParent) {
 }
 
 void cOmThrow::SetThrow(const cVec &speed) {
-    setRno(this, 0, 1, 0, 0);
+    setRno(this, R0_MOVE, R1_THROW, 0, 0);
     m_ThrowSpeed = speed;
     m_pParent = 0;
     cParts *pRoot = getParts(0);
@@ -252,7 +252,7 @@ void cOmThrow::SetThrow(const cVec &speed) {
 }
 
 void cOmThrow::SetFall() {
-    setRno(this, 0, 2, 0, 0);
+    setRno(this, R0_MOVE, R1_FALL, 0, 0);
     m_ThrowSpeed.x = 0.0f;
     m_ThrowSpeed.y = 0.065f;
     m_ThrowSpeed.z = 0.0f;
@@ -267,7 +267,7 @@ void cOmThrow::SetFall() {
 }
 
 void cOmThrow::SetDiscard() {
-    setRno(this, 0, 3, 0, 0);
+    setRno(this, R0_MOVE, R1_DISCARD, 0, 0);
     m_ThrowSpeed.x = 0.0f;
     m_ThrowSpeed.y = 0.065f;
     m_ThrowSpeed.z = 0.0f;

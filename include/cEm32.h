@@ -11,6 +11,23 @@ class cDamageTake;
 
 class cEm32 : public cEmBase {
 public:
+    enum { /* m_Rno0 */
+        R0_MOVE = 0,
+        R0_DAMAGE = 1,
+        R0_DIE = 2
+    };
+    enum { /* m_Rno1 in R0_move */
+        MOVE_WAIT = 0,
+        MOVE_TAKE_OFF = 1,
+        MOVE_FLY_AWAY = 2,
+        MOVE_SIT = 3,
+        MOVE_LAND = 4,
+        MOVE_FLY_ROUND = 5
+    };
+    enum { /* m_Rno1 in R0_die */
+        DIE_MOTION = 0,
+        DIE_FADE = 1
+    };
     enum eFlag { /* in m_Flag */
         FLAG_START = 4 /* StartAction was called: it takes off */
     };

@@ -31,12 +31,12 @@ void objCock::Move() {
     case 2:
         if (--m_Timer == -1) {
             m_Rno0 = 3;
-            m_ModelFlag |= 2;
+            m_ModelFlag |= MODEL_NO_CLIP_OUT;
         }
         break;
     case 3:
         m_Rno0 = 4;
-        m_ModelFlag |= 2;
+        m_ModelFlag |= MODEL_NO_CLIP_OUT;
         break;
     case 4:
         break;

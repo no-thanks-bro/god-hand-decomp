@@ -7,6 +7,13 @@
 
 class cOl16 : public cOmBase {
 public:
+    /* values of m_Rno0 */
+    enum {
+        R0_WAIT = 0,
+        R0_FALL = 1,
+        R0_DIE = 2
+    };
+
     cOl16();
     virtual ~cOl16();
     virtual int Initialize();

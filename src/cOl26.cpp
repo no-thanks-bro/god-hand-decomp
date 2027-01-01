@@ -32,25 +32,25 @@ void cOl26::R0_open() {
     f32 rate = g_EmManage.GetSpeedRate();
 
     switch (m_Rno1) {
-    case 0:
+    case OPEN_INIT:
         if (m_IsOpen == 1) {
             break;
         }
         m_Timer = 7.0f;
-        m_Rno1 = 1;
+        m_Rno1 = OPEN_WAIT;
         m_Rno2 = 0;
         m_Rno3 = 0;
-    case 1:
+    case OPEN_WAIT:
         m_Timer -= rate;
         if (m_Timer < 0.0f) {
             m_Timer = 25.0f;
             m_OpenSpeed = 0.01f;
-            m_Rno1 = 2;
+            m_Rno1 = OPEN_FALL;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
         break;
-    case 2:
+    case OPEN_FALL:
         m_Rot.x -= m_OpenSpeed * rate * (PI / 180.0f);
         m_OpenSpeed += m_OpenSpeed * 0.16f * rate;
         m_Timer -= rate;
@@ -64,15 +64,15 @@ void cOl26::R0_open() {
             m_Rot.x = -PI / 2.0f;
             m_IsOpen = 1;
             m_Timer = 15.0f;
-            m_Rno1 = 3;
+            m_Rno1 = OPEN_END;
             m_Rno2 = 0;
             m_Rno3 = 0;
         }
         break;
-    case 3:
+    case OPEN_END:
         m_Timer -= rate;
         if (m_Timer <= 0.0f) {
-            setRno(this, 0, 0, 0, 0);
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -87,7 +87,7 @@ void cOl26::R0_die() {
 
 void cOl26::setOpen() {
     if (!m_IsOpen) {
-        setRno(this, 1, 0, 0, 0);
+        setRno(this, R0_OPEN, 0, 0, 0);
     }
 }
 

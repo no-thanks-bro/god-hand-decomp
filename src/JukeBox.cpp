@@ -82,7 +82,7 @@ int JukeBox::Initialize() {
         m_IsOpen[3] = 0;
     }
     PrevPage();
-    setRno(0, 0, 0, 0);
+    setRno(MOVE_START, CURSOR_PAGE, 0, 0);
     return 1;
 }
 
@@ -132,7 +132,7 @@ void JukeBox::Move() {
 
 void JukeBox::MoveStart() {
     m_ID.restartAnim();
-    setRno(1, 1, 0, 0);
+    setRno(MOVE_MAIN, CURSOR_BGM, 0, 0);
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 10);
     g_Sce->sleep(10);
 }
@@ -254,7 +254,7 @@ void JukeBox::SelectBgm() {
 
 void JukeBox::SelectEnd() {
     if (Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) {
-        setRno(2, 0, 0, 0);
+        setRno(MOVE_END, CURSOR_PAGE, 0, 0);
         Snd.SeCall(SE_BLK_CORE, SE_NO_BEEP, -1, -1, 0, 0);
     } else if (Sys.m_Key.m_Onon & KEY_CURSOR_DOWN) {
         m_Cursor = 0;

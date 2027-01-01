@@ -69,7 +69,7 @@ void cOm51::R0_wait() {
 
 void cOm51::R0_damage() {
     switch (m_Rno1) {
-    case 0:
+    case DAMAGE_INIT:
         Snd.SeCall(SE_BLK_ROOM, 150, *this, 0, 0, 0, 0);
         m_Speed = m_BreakSpeed;
         m_Speed = m_Speed.normalize();
@@ -79,10 +79,10 @@ void cOm51::R0_damage() {
         m_SwingSpeed.x = RAD(1.5f);
         m_SwingTimer = 2;
         m_SwingCount = 0;
-        m_Rno1 = 1;
+        m_Rno1 = DAMAGE_SWING;
         m_Rno2 = 0;
         m_Rno3 = 0;
-    case 1:
+    case DAMAGE_SWING:
         m_Rot.x = Adjust_theta(m_Rot.x + m_SwingSpeed.x);
         m_SwingSpeed.x *= 0.9f;
         m_SwingTimer--;
@@ -91,7 +91,7 @@ void cOm51::R0_damage() {
                 m_SwingSpeed.x = -m_SwingSpeed.x;
                 m_SwingCount++;
                 m_SwingTimer = 2;
-                m_Rno1 = 1;
+                m_Rno1 = DAMAGE_SWING;
                 m_Rno2 = 0;
                 m_Rno3 = 0;
             } else {

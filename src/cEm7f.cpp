@@ -112,7 +112,7 @@ void cEm7f::Move() {
     case 2:
     case 3:
         break;
-    case 4:
+    case R0_SCENARIO:
         R0_scenario();
         break;
     }

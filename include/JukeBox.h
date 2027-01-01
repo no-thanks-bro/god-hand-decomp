@@ -13,6 +13,12 @@ public:
         LINE_NUM = 6,      /* pieces of music in one of the two columns */
         PAGE_BGM_NUM = 12
     };
+    /* m_Rno0 */
+    enum {
+        MOVE_START = 0,
+        MOVE_MAIN = 1,
+        MOVE_END = 2
+    };
     /* m_Rno1: where the cursor is */
     enum {
         CURSOR_PAGE = 0,
@@ -51,7 +57,7 @@ public:
         m_Rno3 = 0;
     }
 
-    u8 m_Rno0;           /* 0x00 0 start, 1 main, 2 end */
+    u8 m_Rno0;           /* 0x00 MOVE_... */
     u8 m_Rno1;           /* 0x01 CURSOR_... */
     u8 m_Rno2;           /* 0x02 */
     u8 m_Rno3;           /* 0x03 */

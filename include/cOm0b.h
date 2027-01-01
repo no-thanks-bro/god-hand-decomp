@@ -20,6 +20,12 @@ public:
         R0_DIE = 3
     };
 
+    /* values of m_Rno1 in R0_damage */
+    enum {
+        DAMAGE_INIT = 0,
+        DAMAGE_WAIT = 1
+    };
+
     /* the layers of the model */
     enum eLayer {
         LAYER_WHOLE = 0,

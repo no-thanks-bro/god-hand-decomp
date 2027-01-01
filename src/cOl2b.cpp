@@ -65,7 +65,7 @@ void cOl2b::R0_die() {
 
 void cOl2b::R0_open() {
     switch (m_Rno1) {
-    case 0: {
+    case TURN_INIT: {
         if (m_State == STATE_OPEN) {
             break;
         }
@@ -79,11 +79,11 @@ void cOl2b::R0_open() {
         cParts *pParts = getParts(1);
         Snd.SeCall(SE_BLK_ROOM, 223, *this, 0, pParts, 0, 0);
         m_IsActive = 1;
-        m_Rno1 = 1;
+        m_Rno1 = TURN_MOVE;
         m_Rno2 = 0;
         m_Rno3 = 0;
     }
-    case 1: {
+    case TURN_MOVE: {
         int isMove = 0;
         for (int i = 0; i < JOINT_NUM; i++) {
             if (m_Sub[i].move()) {
@@ -102,7 +102,7 @@ void cOl2b::R0_open() {
 
 void cOl2b::R0_close() {
     switch (m_Rno1) {
-    case 0: {
+    case TURN_INIT: {
         if (m_State == STATE_CLOSE) {
             setRno(this, R0_WAIT, 0, 0, 0);
             break;
@@ -117,11 +117,11 @@ void cOl2b::R0_close() {
         cParts *pParts = getParts(1);
         Snd.SeCall(SE_BLK_ROOM, 223, *this, 0, pParts, 0, 0);
         m_IsActive = 1;
-        m_Rno1 = 1;
+        m_Rno1 = TURN_MOVE;
         m_Rno2 = 0;
         m_Rno3 = 0;
     }
-    case 1: {
+    case TURN_MOVE: {
         int isMove = 0;
         for (int i = 0; i < JOINT_NUM; i++) {
             if (m_Sub[i].move()) {
@@ -140,7 +140,7 @@ void cOl2b::R0_close() {
 
 void cOl2b::R0_init() {
     switch (m_Rno1) {
-    case 0: {
+    case TURN_INIT: {
         if (m_State == STATE_INIT) {
             setRno(this, R0_WAIT, 0, 0, 0);
             break;
@@ -155,11 +155,11 @@ void cOl2b::R0_init() {
         cParts *pParts = getParts(1);
         Snd.SeCall(SE_BLK_ROOM, 223, *this, 0, pParts, 0, 0);
         m_IsActive = 1;
-        m_Rno1 = 1;
+        m_Rno1 = TURN_MOVE;
         m_Rno2 = 0;
         m_Rno3 = 0;
     }
-    case 1: {
+    case TURN_MOVE: {
         int isMove = 0;
         for (int i = 0; i < JOINT_NUM; i++) {
             if (m_Sub[i].move()) {

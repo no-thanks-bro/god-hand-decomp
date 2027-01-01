@@ -41,7 +41,7 @@ int cEm30::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         return 0;
     }
     cEmBase::setup(pSet, pParent);
-    setRno(this, 0, 1, 0, 0);
+    setRno(this, R0_MOVE, MOVE_SLEEP, 0, 0);
     SetMotion(this, DATA(21), DATA(22), 0, 0.0f, 0, 0);
     moveMotion(this);
     calcParts();
@@ -135,7 +135,7 @@ void cEm30::R1_move_wait() {
         break;
     }
     if (searchWeapon(*m_pPos, 10.0f, 0)) {
-        setRno(this, 0, 2, 0, 0);
+        setRno(this, R0_MOVE, MOVE_GO_WEAPON, 0, 0);
     }
 }
 
@@ -151,7 +151,7 @@ void cEm30::R1_move_sleep() {
         break;
     }
     if (searchWeapon(*m_pPos, 10.0f, 0)) {
-        setRno(this, 0, 2, 0, 0);
+        setRno(this, R0_MOVE, MOVE_GO_WEAPON, 0, 0);
     }
 }
 
@@ -165,10 +165,10 @@ void cEm30::R1_move_goWeapon() {
         if (pWeapon) {
             SetTgtTurn(*pWeapon->m_pPos, m_MotionSpeed * (PI / 8.0f));
             if (capVu0MagnitudeSqXZ(*pWeapon->m_pPos, *m_pPos) < 0.25f) {
-                setRno(this, 0, 3, 0, 0);
+                setRno(this, R0_MOVE, MOVE_TAKE_WEAPON, 0, 0);
             }
         } else {
-            setRno(this, 0, 0, 0, 0);
+            setRno(this, R0_MOVE, MOVE_WAIT, 0, 0);
         }
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
@@ -188,7 +188,7 @@ void cEm30::R1_move_takeWeapon() {
             if (pWeapon) {
                 pWeapon->dieCommon();
             }
-            setRno(this, 0, 0, 0, 0);
+            setRno(this, R0_MOVE, MOVE_WAIT, 0, 0);
         }
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -260,5 +260,5 @@ int cEm30::initModel() {
 }
 
 void cEm30::setEvent() {
-    setRno(this, 0, 4, 0, 0);
+    setRno(this, R0_MOVE, MOVE_EVENT, 0, 0);
 }

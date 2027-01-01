@@ -10,6 +10,18 @@ class cDamageTake;
 
 class cEm30 : public cEmBase {
 public:
+    enum { /* m_Rno0 */
+        R0_MOVE = 0,
+        R0_DAMAGE = 1,
+        R0_DIE = 2
+    };
+    enum { /* m_Rno1 in R0_move */
+        MOVE_WAIT = 0,
+        MOVE_SLEEP = 1,
+        MOVE_GO_WEAPON = 2,
+        MOVE_TAKE_WEAPON = 3,
+        MOVE_EVENT = 4
+    };
     enum eFlag { /* in m_Flag, set anew in each frame */
         FLAG_NO_GROUND = 1 /* it does not fall and goes through walls */
     };

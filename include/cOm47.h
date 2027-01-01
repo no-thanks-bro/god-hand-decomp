@@ -22,6 +22,12 @@ public:
         R0_DIE = 3
     };
 
+    /* values of m_Rno1 in R0_damage */
+    enum {
+        DAMAGE_INIT = 0,
+        DAMAGE_WAIT = 1
+    };
+
     /* the steps of R0_BREAK, in m_Rno1 */
     enum {
         BREAK_POST = 0,  /* a post breaks, the board falls */

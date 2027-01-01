@@ -1288,7 +1288,7 @@ void cEventActorWork::movePlay(int cut, f32 frame) {
     movePlaySetMotionParam(cut, frame);
     movePlaySetColorParam(cut, frame);
     if (m_pMotion) {
-        setRno(m_pObj, 4, 0, 0, 0);
+        setRno(m_pObj, cObj::R0_SCENARIO, 0, 0, 0);
         movePlayMotion();
         movePlayColor();
         EventEnv.callExtraPlayMoveObj(m_pObj, m_ObjNo);

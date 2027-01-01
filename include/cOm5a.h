@@ -51,6 +51,27 @@ public:
         R1_BITE = 1
     };
 
+    /* values of m_Rno1 in R0_open and R0_close: the jaws fall open, then the whole thing moves away */
+    enum {
+        OPEN_INIT = 0,
+        OPEN_JAW = 1,
+        OPEN_WAIT = 2, /* until m_Timer is over */
+        OPEN_MOVE = 3,
+        CLOSE_INIT = 0,
+        CLOSE_MOVE = 1
+    };
+
+    /* values of m_Rno2 in R1_bite */
+    enum {
+        BITE_INIT = 0,
+        BITE_WAIT = 1,
+        BITE_SHAKE_OPEN = 2, /* the jaws tremble before it bites */
+        BITE_SHAKE_CLOSE = 3,
+        BITE_OPEN = 4,
+        BITE_CLOSE = 5,
+        BITE_END = 6
+    };
+
     cOm5a();
     virtual ~cOm5a();
     virtual int Initialize();

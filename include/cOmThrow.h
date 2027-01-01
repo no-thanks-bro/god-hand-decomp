@@ -10,6 +10,19 @@ class cDamageGive;
 
 class cOmThrow : public cOmBase {
 public:
+    /* the only value of m_Rno0 in Move of this class; what is made of it has states of its own */
+    enum {
+        R0_MOVE = 0
+    };
+
+    /* values of m_Rno1 in R0_move */
+    enum {
+        R1_CARRY = 0,
+        R1_THROW = 1,
+        R1_FALL = 2,
+        R1_DISCARD = 3
+    };
+
     cOmThrow();
     virtual ~cOmThrow();
     virtual int Initialize();

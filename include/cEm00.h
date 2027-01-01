@@ -206,8 +206,7 @@ public:
     enum { /* m_Rno0, by the functions with these names (GUESS, as they are); 3 is the same as R0_ACT */
         R0_ACT = 0,
         R0_DAMAGE = 1,
-        R0_DIE = 2,
-        R0_SCENARIO = 4
+        R0_DIE = 2
     };
     enum { /* m_Rno1 of R0_ACT, by the functions with these names */
         R1_STAND = 0,

@@ -78,14 +78,14 @@ void cOmScrfix::callDamageSe() {
 
 void cOmScrfix::R0_damage() {
     switch (m_Rno1) {
-    case 0:
+    case DAMAGE_INIT:
         setDamageEffect();
         callDamageSe();
         m_BreakTimer = 3;
-        m_Rno1 = 1;
+        m_Rno1 = DAMAGE_WAIT;
         m_Rno2 = 0;
         m_Rno3 = 0;
-    case 1:
+    case DAMAGE_WAIT:
         if (--m_BreakTimer <= 0) {
             setRno(this, R0_WAIT, 0, 0, 0);
         }

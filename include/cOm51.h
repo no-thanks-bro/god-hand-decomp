@@ -18,6 +18,12 @@ public:
         R0_BREAK = 2,
         R0_DIE = 3
     };
+
+    /* values of m_Rno1 in R0_damage */
+    enum {
+        DAMAGE_INIT = 0,
+        DAMAGE_SWING = 1 /* it swings to and fro three times */
+    };
     /* m_PieceStep */
     enum {
         PIECE_INIT = 0,

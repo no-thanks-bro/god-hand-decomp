@@ -45,7 +45,7 @@ int cEm32::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         return 0;
     }
     cEmBase::setup(pSet, pParent);
-    setRno(this, 0, 0, 0, 0);
+    setRno(this, R0_MOVE, MOVE_WAIT, 0, 0);
     m_pParent = 0;
     m_ParentParts = 0;
     if (m_EmKind == OBJ_ID_EM32) {
@@ -118,7 +118,7 @@ void cEm32::Move() {
 void cEm32::checkDamage() {
     if (m_EmKind != OBJ_ID_EM32 && m_Hp > 0) {
         if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
-            setRno(this, 0, 1, 0, 0);
+            setRno(this, R0_MOVE, MOVE_TAKE_OFF, 0, 0);
         }
     }
 }
@@ -160,7 +160,7 @@ void cEm32::R1_move_wait() {
         break;
     }
     if (m_TgtDistSq < 225.0f || (m_Flag & FLAG_START)) {
-        setRno(this, 0, 1, 0, 0);
+        setRno(this, R0_MOVE, MOVE_TAKE_OFF, 0, 0);
     }
 }
 
@@ -172,7 +172,7 @@ void cEm32::R1_move_takeOff() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            setRno(this, 0, 2, 0, 0);
+            setRno(this, R0_MOVE, MOVE_FLY_AWAY, 0, 0);
         }
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -277,9 +277,9 @@ void cEm32::R1_move_sit() {
         addNullSpeed(1.0f);
         break;
     }
-    if (pSeat && pSeat->m_Rno0 == 1) {
+    if (pSeat && pSeat->m_Rno0 == cEm00::R0_DAMAGE) {
         flyUp();
-        setRno(this, 0, 5, 0, 0);
+        setRno(this, R0_MOVE, MOVE_FLY_ROUND, 0, 0);
     }
 }
 
@@ -345,9 +345,9 @@ void cEm32::R1_move_flyRound() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (dist < 0.25f) {
-            setRno(this, 0, 4, 0, 0);
+            setRno(this, R0_MOVE, MOVE_LAND, 0, 0);
         }
-        if (pSeat && pSeat->m_Rno0 == 1) {
+        if (pSeat && pSeat->m_Rno0 == cEm00::R0_DAMAGE) {
             m_Rno2 = 2;
         }
         break;
@@ -411,8 +411,8 @@ void cEm32::R1_move_land() {
         break;
     }
     if (pSeat) {
-        if (pSeat->m_Rno0 == 1 || capVu0MagnitudeSqXZ(*m_pPos, target) > 1.0f) {
-            setRno(this, 0, 5, 0, 0);
+        if (pSeat->m_Rno0 == cEm00::R0_DAMAGE || capVu0MagnitudeSqXZ(*m_pPos, target) > 1.0f) {
+            setRno(this, R0_MOVE, MOVE_FLY_ROUND, 0, 0);
         }
     }
 }
@@ -440,7 +440,7 @@ void cEm32::R1_die_motion() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            setRno(this, 2, 1, 0, 0);
+            setRno(this, R0_DIE, DIE_FADE, 0, 0);
             return;
         }
         addNullSpeed_Rotation(1.0f);
@@ -507,7 +507,7 @@ void cEm32::sitDown() {
             m_ParentParts = no;
             m_ParentPos = pos;
             m_ParentRot = rot;
-            setRno(this, 0, 3, 0, 0);
+            setRno(this, R0_MOVE, MOVE_SIT, 0, 0);
         }
     }
 }

@@ -9,6 +9,14 @@ class cDamageTake;
 /* Its hit points come back while nobody hits it. When they are used up it opens and burns. */
 class cOl2c : public cOmBase {
 public:
+    /* values of m_Rno0 */
+    enum {
+        R0_WAIT = 0,
+        R0_OPEN = 1,
+        R0_END = 2,
+        R0_DIE = 3
+    };
+
     /* values of m_Rno1 in R0_open */
     enum {
         OPEN_INIT = 0,

@@ -37,6 +37,15 @@ public:
         R0_DIE = 4
     };
 
+    /* values of m_Rno1 in R0_wait and R0_shake */
+    enum {
+        WAIT_INIT = 0,
+        WAIT_TIME = 1, /* until m_WaitTime is over */
+        SHAKE_INIT = 0,
+        SHAKE_MOVE = 1,
+        SHAKE_END = 2
+    };
+
     /* values of m_Rno1 in R0_spin */
     enum {
         SPIN_INIT = 0,

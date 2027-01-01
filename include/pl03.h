@@ -13,8 +13,7 @@ public:
         R0_MOVE = 0,
         R0_DAMAGE = 1,
         R0_DIE = 2,
-        R0_DAMAGE2 = 3, /* the same as R0_DAMAGE */
-        R0_SCENARIO = 4
+        R0_DAMAGE2 = 3 /* the same as R0_DAMAGE */
     };
     enum { /* m_Rno1 of R0_MOVE */
         R1_WAIT = 0,
@@ -25,6 +24,11 @@ public:
         R1_ATTACK = 5, /* m_Rno3: 0 square, 1 triangle, 2 cross */
         R1_HIDDEN = 6,
         R1_APPEAR = 7
+    };
+    enum { /* m_Rno3 of R1_ATTACK, by the button. GUESS: the names */
+        ATTACK_SQUARE = 0,
+        ATTACK_TRIANGLE = 1,
+        ATTACK_CROSS = 2
     };
     enum eEscape {
         ESCAPE_FRONT = 0,

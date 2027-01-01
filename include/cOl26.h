@@ -7,6 +7,21 @@
 
 class cOl26 : public cOmBase {
 public:
+    /* values of m_Rno0 */
+    enum {
+        R0_WAIT = 0,
+        R0_OPEN = 1,
+        R0_DIE = 2
+    };
+
+    /* values of m_Rno1 in R0_open */
+    enum {
+        OPEN_INIT = 0,
+        OPEN_WAIT = 1, /* until m_Timer is over */
+        OPEN_FALL = 2,
+        OPEN_END = 3
+    };
+
     cOl26();
     virtual ~cOl26();
     virtual int Initialize();

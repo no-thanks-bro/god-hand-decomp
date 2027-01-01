@@ -22,10 +22,19 @@ public:
     enum {
         PEN_NUM = 44
     };
+    enum { /* m_Rno0 */
+        R0_MOVE = 0,
+        R0_DAMAGE = 1,
+        R0_DIE = 2
+    };
     /* GUESS: the names; the states R1_move_.. */
     enum eMove {
         MOVE_WAIT = 0,
         MOVE_FALL = 1
+    };
+    enum { /* m_Rno1 in R0_die */
+        DIE_MOTION = 0,
+        DIE_FADE = 1
     };
 
     cEm66();

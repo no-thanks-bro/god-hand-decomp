@@ -12,6 +12,7 @@
 #include "cEmSetParam.h"
 #include "cEmWrap.h"
 #include "cEvent.h"
+#include "cOl16.h"
 #include "cObjBaseArray.h"
 #include "cObjPtrArrayWrapper.h"
 #include "cOm4f.h"
@@ -565,7 +566,7 @@ static void removeOl16() {
     for (cObj **p = objArray.begin(); p != objArray.end(); p++) {
         cObj *pObj = *p;
         if (pObj->m_Id == OBJ_ID_OL16) {
-            pObj->m_Rno0 = 2; /* R0_die */
+            pObj->m_Rno0 = cOl16::R0_DIE;
         }
     }
 }

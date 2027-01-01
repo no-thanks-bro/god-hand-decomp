@@ -79,7 +79,7 @@ int cEma5::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_Scale.x = m_Scale.y = m_Scale.z = 1.1f;
     m_RaderMark = 0;
     initHp(500);
-    setRno(this, 0, 0, 0, 0);
+    setRno(this, R0_MOVE, 0, 0, 0);
     if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
         SetMotion(this, DATA(20), DATA(21), 0, 0.0f, 0, 0);
     } else {

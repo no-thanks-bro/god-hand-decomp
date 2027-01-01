@@ -24,6 +24,10 @@ public:
         OBJ_NO_HP_BAR = 0x1000 /* cCockMiddleBoss does not show it */
     };
 
+    enum {
+        R0_SCENARIO = 4 /* m_Rno0 while a scene moves it, in all classes of figures: R0_scenario */
+    };
+
     cObj();
     virtual ~cObj();
     void setId(eObjId id);
