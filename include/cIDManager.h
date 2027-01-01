@@ -8,6 +8,7 @@
 /* the files that can be loaded at the same time */
 enum eIdData {
     ID_DATA_COMMON = 1,  /* GUESS: it stays when a room ends */
+    ID_DATA_TITLE = 2,
     ID_DATA_BOSS_BAR = 3,
     ID_DATA_MENU = 4,
     ID_DATA_TICKET = 25,

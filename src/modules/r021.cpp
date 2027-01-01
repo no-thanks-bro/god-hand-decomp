@@ -54,6 +54,15 @@ public:
         STEP_COUNT_GOLD = 3,
         STEP_END = 4
     };
+    enum { /* m_Step of move_Result_Out */
+        OUT_MOVE,
+        OUT_WAIT,
+        OUT_END
+    };
+    enum { /* m_Step of move_Save */
+        SAVE_OPEN,
+        SAVE_WAIT
+    };
     /* places in m_pWork */
     enum {
         WORK_ALL = 0,
@@ -270,7 +279,7 @@ void R021Init() {
     bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     if (bitCk(Sys.m_Flag5e4, BIT_EVENT_END)) {
         pRoom->m_State = cR021::STATE_MAP;
-        pRoom->m_Step = 0;
+        pRoom->m_Step = cR021::STEP_START;
         pRoom->m_Count = 0;
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 0);
     }
@@ -331,8 +340,8 @@ void cR021::Init() {
             m_pWork[WORK_DIFFICULTY + 3]->m_Color.rgba = 0x802E2E2E;
         }
         m_pWork[WORK_GOLD_ALL]->m_Number = CoreSave.getGold();
-        m_State = 0;
-        m_Step = 0;
+        m_State = STATE_INIT;
+        m_Step = STEP_START;
     }
 }
 
@@ -479,7 +488,7 @@ void cR021::move_Gold() {
         }
         break;
     case STEP_END:
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
         break;
     }
@@ -537,7 +546,7 @@ void cR021::move_ClearTime() {
         nextStep(m_Step);
         break;
     case STEP_END:
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
         break;
     }
@@ -553,7 +562,7 @@ void cR021::move_ClearTime() {
         }
         m_pWork[WORK_GOLD_NUM]->m_Number = m_TimeGold;
         m_pWork[WORK_TIME]->m_X = m_pWork[WORK_TIME]->m_pParam->m_X;
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
     }
 }
@@ -584,24 +593,24 @@ void cR021::move_EM_LV() {
         break;
     case STEP_COUNT:
         m_pWork[WORK_EM_NUM]->m_Number += 5;
-        if (m_pWork[WORK_EM_NUM]->m_Number > CoreSave.getKillEmNum(1)) {
-            m_pWork[WORK_EM_NUM]->m_Number = CoreSave.getKillEmNum(1);
+        if (m_pWork[WORK_EM_NUM]->m_Number > CoreSave.getKillEmNum(GAME_LEVEL_1)) {
+            m_pWork[WORK_EM_NUM]->m_Number = CoreSave.getKillEmNum(GAME_LEVEL_1);
         }
         m_pWork[WORK_EM_NUM + 1]->m_Number += 5;
-        if (m_pWork[WORK_EM_NUM + 1]->m_Number > CoreSave.getKillEmNum(2)) {
-            m_pWork[WORK_EM_NUM + 1]->m_Number = CoreSave.getKillEmNum(2);
+        if (m_pWork[WORK_EM_NUM + 1]->m_Number > CoreSave.getKillEmNum(GAME_LEVEL_2)) {
+            m_pWork[WORK_EM_NUM + 1]->m_Number = CoreSave.getKillEmNum(GAME_LEVEL_2);
         }
         m_pWork[WORK_EM_NUM + 2]->m_Number += 5;
-        if (m_pWork[WORK_EM_NUM + 2]->m_Number > CoreSave.getKillEmNum(3)) {
-            m_pWork[WORK_EM_NUM + 2]->m_Number = CoreSave.getKillEmNum(3);
+        if (m_pWork[WORK_EM_NUM + 2]->m_Number > CoreSave.getKillEmNum(GAME_LEVEL_3)) {
+            m_pWork[WORK_EM_NUM + 2]->m_Number = CoreSave.getKillEmNum(GAME_LEVEL_3);
         }
         m_pWork[WORK_EM_NUM + 3]->m_Number += 5;
-        if (m_pWork[WORK_EM_NUM + 3]->m_Number > CoreSave.getKillEmNum(5)) {
-            m_pWork[WORK_EM_NUM + 3]->m_Number = CoreSave.getKillEmNum(5);
+        if (m_pWork[WORK_EM_NUM + 3]->m_Number > CoreSave.getKillEmNum(GAME_LEVEL_MAX)) {
+            m_pWork[WORK_EM_NUM + 3]->m_Number = CoreSave.getKillEmNum(GAME_LEVEL_MAX);
         }
-        if (m_pWork[WORK_EM_NUM]->m_Number == CoreSave.getKillEmNum(1) && m_pWork[WORK_EM_NUM + 1]->m_Number == CoreSave.getKillEmNum(2) &&
-            m_pWork[WORK_EM_NUM + 2]->m_Number == CoreSave.getKillEmNum(3) && m_pWork[WORK_EM_NUM + 3]->m_Number == CoreSave.getKillEmNum(5)) {
-            gold = CoreSave.getKillEmNum(1) * 100 * m_GoldRate + CoreSave.getKillEmNum(2) * 150 * m_GoldRate + CoreSave.getKillEmNum(3) * 200 * m_GoldRate + CoreSave.getKillEmNum(5) * 300 * m_GoldRate;
+        if (m_pWork[WORK_EM_NUM]->m_Number == CoreSave.getKillEmNum(GAME_LEVEL_1) && m_pWork[WORK_EM_NUM + 1]->m_Number == CoreSave.getKillEmNum(GAME_LEVEL_2) &&
+            m_pWork[WORK_EM_NUM + 2]->m_Number == CoreSave.getKillEmNum(GAME_LEVEL_3) && m_pWork[WORK_EM_NUM + 3]->m_Number == CoreSave.getKillEmNum(GAME_LEVEL_MAX)) {
+            gold = CoreSave.getKillEmNum(GAME_LEVEL_1) * 100 * m_GoldRate + CoreSave.getKillEmNum(GAME_LEVEL_2) * 150 * m_GoldRate + CoreSave.getKillEmNum(GAME_LEVEL_3) * 200 * m_GoldRate + CoreSave.getKillEmNum(GAME_LEVEL_MAX) * 300 * m_GoldRate;
             m_EmGold = gold;
             nextStep(m_Step);
         }
@@ -613,39 +622,39 @@ void cR021::move_EM_LV() {
         }
         break;
     case STEP_END:
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
         break;
     }
     if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && m_Step < STEP_END && m_Step != STEP_START) {
         Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_pWork[WORK_EM_LV]->m_X = m_pWork[WORK_EM_LV]->m_pParam->m_X;
-        gold = CoreSave.getKillEmNum(1) * 100 * m_GoldRate + CoreSave.getKillEmNum(2) * 150 * m_GoldRate + CoreSave.getKillEmNum(3) * 200 * m_GoldRate + CoreSave.getKillEmNum(5) * 300 * m_GoldRate;
+        gold = CoreSave.getKillEmNum(GAME_LEVEL_1) * 100 * m_GoldRate + CoreSave.getKillEmNum(GAME_LEVEL_2) * 150 * m_GoldRate + CoreSave.getKillEmNum(GAME_LEVEL_3) * 200 * m_GoldRate + CoreSave.getKillEmNum(GAME_LEVEL_MAX) * 300 * m_GoldRate;
         m_EmGold = gold;
-        m_pWork[WORK_EM_NUM]->m_Number = CoreSave.getKillEmNum(1);
-        m_pWork[WORK_EM_NUM + 1]->m_Number = CoreSave.getKillEmNum(2);
-        m_pWork[WORK_EM_NUM + 2]->m_Number = CoreSave.getKillEmNum(3);
-        m_pWork[WORK_EM_NUM + 3]->m_Number = CoreSave.getKillEmNum(5);
+        m_pWork[WORK_EM_NUM]->m_Number = CoreSave.getKillEmNum(GAME_LEVEL_1);
+        m_pWork[WORK_EM_NUM + 1]->m_Number = CoreSave.getKillEmNum(GAME_LEVEL_2);
+        m_pWork[WORK_EM_NUM + 2]->m_Number = CoreSave.getKillEmNum(GAME_LEVEL_3);
+        m_pWork[WORK_EM_NUM + 3]->m_Number = CoreSave.getKillEmNum(GAME_LEVEL_MAX);
         m_pWork[WORK_EM_GOLD]->m_Number = m_EmGold;
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
     }
 }
 
 void cR021::move_Result_Out() {
     switch (m_Step) {
-    case 0:
+    case OUT_MOVE:
         m_pWork[WORK_ALL]->m_X -= 80.0f;
         if (m_pWork[WORK_ALL]->m_X < -774.0f) {
             m_pWork[WORK_ALL]->m_X = -774.0f;
             nextStep(m_Step);
         }
         break;
-    case 1:
+    case OUT_WAIT:
         nextStep(m_Step);
         break;
-    case 2:
-        m_Step = 0;
+    case OUT_END:
+        m_Step = STEP_START;
         m_State++;
         break;
     }
@@ -685,7 +694,7 @@ void cR021::move_Continue() {
         }
         break;
     case STEP_END:
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
         break;
     }
@@ -700,7 +709,7 @@ void cR021::move_Continue() {
             }
         }
         m_pWork[WORK_CONTINUE_GOLD]->m_Number = m_ContinueGold;
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
     }
 }
@@ -734,7 +743,7 @@ void cR021::move_Dead_man() {
         }
         break;
     case STEP_END:
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
         break;
     }
@@ -744,7 +753,7 @@ void cR021::move_Dead_man() {
         m_pWork[WORK_DEAD_MAN_NUM]->m_Number = CoreSave.getKillNpcNum();
         m_DeadManGold = CoreSave.getKillNpcNum() * StageGold[Sys.m_LastStage].m_DeadMan;
         m_pWork[WORK_DEAD_MAN_GOLD]->m_Number = -m_DeadManGold;
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
     }
 }
@@ -772,14 +781,14 @@ void cR021::move_Get() {
         nextStep(m_Step);
         break;
     case 4:
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
         break;
     }
     if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && m_Step < 2) {
         Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_pWork[WORK_GET]->m_X = m_pWork[WORK_GET]->m_pParam->m_X;
-        m_Step = 0;
+        m_Step = STEP_START;
         m_State++;
     }
 }
@@ -914,10 +923,10 @@ int cR021::move_Save() {
         return 1;
     }
     switch (m_Step) {
-    case 0:
+    case SAVE_OPEN:
         SaveLoad->openSave(SAVE_POINT_0);
         nextStep(m_Step);
-    case 1:
+    case SAVE_WAIT:
         if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SAVE_LOAD)) {
             return 0;
         }

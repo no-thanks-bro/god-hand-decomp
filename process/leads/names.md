@@ -90,6 +90,5 @@
   the file with the number of the room, `SE_BLK_0` is `SE_BLK_CORE`, the file "core"), fades, flags of doors and sub screens. Areas `AT_...`, ways `JUMP_...`, layers `LAYER_...`, `COLL_LAYER_...`: all rooms.
   The data of a room says what they are (`rXXX.dat`): "SCA" the areas (16 bytes, then `cSceAtUnit`, 0x9C each), "JMP" the ways with room and door (`SCE_JUMP_FILE`), "SCP" / "SCR" the pieces of the scenery with name and layer
   (`MESH_INFO`), "AKT" / "AKG" the same for what one runs into (`AKG_FACE`, `AK_HIT_INFO`). Left as numbers, no piece has them: layers 10 and 11 of r000, 1 of r100; COLL 1 to 3 of r04f (pieces `_001_0` ..); 2 of `om095` in r102; the area 2 of r006 (only the Japanese version has it).
-  Open: the steps (`case` and `setRno`) of
-  r020 (title and logos: 10, 20, 30 begin a branch), r021 and r022, r305, r301CannonGame, r700, r701, r702; the flags 1 to 4 of r601; `setRno(.., 3, ..)` of `cOmbd` in r200 and `cOmbb` in r204;
+  Open: the steps (`case` and `setRno`; r020, r021, r022 are done but for the cases of `cR021::move_Get`) of r305, r301CannonGame, r700, r701, r702; the flags 1 to 4 of r601; `setRno(.., 3, ..)` of `cOmbd` in r200 and `cOmbb` in r204;
   `SetRaderType(3)`, `(4)` (`cCockRader::MARK_...`; does its header add functions to a room?); `OnScroll(0x18)` in r801; the objects 0x905, 0x911, 0x919, 0x9C2, 0xA5x of `setDropItem`. The sounds 50 to 60 are those of the scenes, in each room others: no names.

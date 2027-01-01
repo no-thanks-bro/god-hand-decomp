@@ -25,9 +25,17 @@
 
 /* sounds of SE_BLK_CORE: the title has others than the menus */
 enum {
+    SE_LOGO = 45,
     SE_TITLE_CANCEL = 0x15E, /* also what cannot be chosen */
     SE_TITLE_DECIDE = 0x160,
     SE_TITLE_CURSOR = 0x161
+};
+
+/* and of SE_BLK_ROOM */
+enum {
+    SE_TITLE_START = 0,
+    SE_TITLE_LEVEL = 10, /* one for each level */
+    SE_TITLE_LOAD = 15
 };
 
 /* the buttons that go on */
@@ -54,6 +62,78 @@ public:
         TITLE_LEVEL_SEL,
         TITLE_EXIT,
         TITLE_LOOP
+    };
+    enum { /* m_Rno1 in MODE_WAIT */
+        WAIT_INIT,
+        WAIT_TIME
+    };
+    enum { /* m_Rno1 in MODE_LOGO: three logos, each of them comes, stays and goes */
+        LOGO_INIT,
+        LOGO_INIT_FADE,
+        LOGO_0 = 10,
+        LOGO_0_IN,
+        LOGO_0_STAY,
+        LOGO_0_OUT,
+        LOGO_1 = 30,
+        LOGO_1_IN,
+        LOGO_1_STAY,
+        LOGO_1_OUT,
+        LOGO_2 = 40,
+        LOGO_2_IN,
+        LOGO_2_STAY,
+        LOGO_2_OUT
+    };
+    enum { /* m_Rno2 in TITLE_INIT */
+        INIT_START,
+        INIT_FADE
+    };
+    enum { /* m_Rno2 in TITLE_PRESS_WAIT */
+        PRESS_INIT,
+        PRESS_WAIT,
+        PRESS_FLASH,
+        PRESS_FLASH_WAIT,
+        PRESS_LEAVE
+    };
+    enum { /* m_Rno2 in TITLE_GAME_SEL */
+        GAME_SEL_INIT,
+        GAME_SEL_WAIT,
+        GAME_SEL_MOVE,
+        GAME_SEL_MOVE_END,
+        GAME_SEL_NEW = 10,
+        GAME_SEL_NEW_END,
+        GAME_SEL_LOAD = 20,
+        GAME_SEL_LOAD_FADE,
+        GAME_SEL_LOAD_OPEN,
+        GAME_SEL_LOAD_WAIT,
+        GAME_SEL_LOAD_BACK,
+        GAME_SEL_OPTION = 30,
+        GAME_SEL_OPTION_OPEN,
+        GAME_SEL_OPTION_WAIT
+    };
+    enum { /* m_Rno2 in TITLE_LEVEL_SEL */
+        LEVEL_SEL_INIT,
+        LEVEL_SEL_WAIT,
+        LEVEL_SEL_MOVE,
+        LEVEL_SEL_MOVE_END,
+        LEVEL_SEL_DECIDE = 5
+    };
+    enum { /* m_Rno2 in TITLE_EXIT */
+        EXIT_INIT,
+        EXIT_FLASH,
+        EXIT_FADE,
+        EXIT_END
+    };
+    enum { /* m_Rno2 in TITLE_LOOP */
+        LOOP_INIT,
+        LOOP_FADE
+    };
+    enum { /* m_Rno2 in PlayMovie */
+        MOVIE_START,
+        MOVIE_WAIT
+    };
+    enum { /* m_LoopKind */
+        LOOP_KIND_LOGO = 1,
+        LOOP_KIND_START = 2
     };
     /* m_Mode */
     enum {
@@ -92,12 +172,20 @@ public:
         ID_EXIT_AFTER = 7,
         ID_EXIT = 8,
         ID_E3 = 10,
+        ID_LEVEL_HARD_CLOSED = 11, /* each level has three parts, LINE_... */
         ID_LOGO = 16,
         ID_LOGO_FIRST = 17,
+        ID_LEVEL_EASY = 32,
+        ID_LEVEL_NORMAL = 35,
+        ID_LEVEL_HARD = 38,
         ID_MODE = 48,
         ID_MODE_LIGHT = 49, /* these three for each line of the menu */
         ID_MODE_NORMAL = 50,
         ID_MODE_MOVE = 51
+    };
+    enum { /* the textures of ID_LOGO */
+        TEX_LOGO_1 = 6,
+        TEX_LOGO_2 = 7
     };
 
     void Initialize();
@@ -138,7 +226,7 @@ public:
     u8 m_Rno3;              /* 0x03 */
     u32 m_TitleFlag;        /* 0x04 */
     int m_Timer;            /* 0x08 */
-    int m_LoopKind;         /* 0x0C GUESS: the name; 1: after the logos, 2: at the start */
+    int m_LoopKind;         /* 0x0C GUESS: the name; LOOP_KIND_... */
     int m_MovieNo;          /* 0x10 */
     int m_Mode;             /* 0x14 the line of the first menu */
     int m_ModeOld;          /* 0x18 */
@@ -204,8 +292,8 @@ void cR020::Initialize() {
     char path[64];
     IDManager->getLocalFileName(path, "idtitlecore", -1);
     Dvd.CheckWait(Dvd.ReadAlloc(path, (void **)&m_pIdFile, RoomHeap, DVD_ID_NONE, 0, 0, 0));
-    IDSys->pManager->setIDData((eIdData)2, m_pIdFile);
-    m_Id.initialize((eIdData)2, ID_NO_NONE);
+    IDSys->pManager->setIDData(ID_DATA_TITLE, m_pIdFile);
+    m_Id.initialize(ID_DATA_TITLE, ID_NO_NONE);
     m_Id.setDispFamily(ID_TITLE, false);
     m_Id.setDispFamily(ID_PRESS, false);
     m_Id.setDispFamily(ID_LEVEL, false);
@@ -220,24 +308,24 @@ void cR020::Initialize() {
         m_Mode = GAME_NEW;
     }
     m_ModeOld = m_Mode;
-    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_NORMAL] = 32;
-    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_LIGHT] = 33;
-    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_MOVE] = 34;
-    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_NORMAL] = 35;
-    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_LIGHT] = 36;
-    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_MOVE] = 37;
+    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_NORMAL] = ID_LEVEL_EASY + LINE_NORMAL;
+    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_LIGHT] = ID_LEVEL_EASY + LINE_LIGHT;
+    m_LevelId[LEVEL_EASY * LINE_NUM + LINE_MOVE] = ID_LEVEL_EASY + LINE_MOVE;
+    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_NORMAL] = ID_LEVEL_NORMAL + LINE_NORMAL;
+    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_LIGHT] = ID_LEVEL_NORMAL + LINE_LIGHT;
+    m_LevelId[LEVEL_NORMAL * LINE_NUM + LINE_MOVE] = ID_LEVEL_NORMAL + LINE_MOVE;
     if (isHardOpen()) {
-        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_NORMAL] = 38;
-        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_LIGHT] = 39;
-        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_MOVE] = 40;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_NORMAL] = ID_LEVEL_HARD + LINE_NORMAL;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_LIGHT] = ID_LEVEL_HARD + LINE_LIGHT;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_MOVE] = ID_LEVEL_HARD + LINE_MOVE;
     } else {
-        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_NORMAL] = 11;
-        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_LIGHT] = 12;
-        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_MOVE] = 13;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_NORMAL] = ID_LEVEL_HARD_CLOSED + LINE_NORMAL;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_LIGHT] = ID_LEVEL_HARD_CLOSED + LINE_LIGHT;
+        m_LevelId[LEVEL_HARD * LINE_NUM + LINE_MOVE] = ID_LEVEL_HARD_CLOSED + LINE_MOVE;
     }
     Snd.BgmEventSet(BGM_REQ_0, 0, 0);
     m_JumpRoom = 0x100;
-    m_LoopKind = 2;
+    m_LoopKind = LOOP_KIND_START;
     m_JumpNo = 0;
     m_Jump.setTblAddr(Sys.m_pRoomJumpTbl);
     if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_LOGO)) {
@@ -260,7 +348,7 @@ void cR020::Quit() {
     bitOff(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     Sys.m_Pad[0].m_StickToCross = 0;
     m_Id.release();
-    IDManager->releaseIDData((eIdData)2);
+    IDManager->releaseIDData(ID_DATA_TITLE);
     if (m_pIdFile) {
         cHeap::owner(m_pIdFile)->free(m_pIdFile);
     }
@@ -336,7 +424,7 @@ void cR020::MoveJump() {
 
 void cR020::MoveWait() {
     switch (m_Rno1) {
-    case 0:
+    case WAIT_INIT:
         if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_LOGO)) {
             setRno(MODE_LOGO, 0, 0, 0);
             bitOn(Sys.m_Flag584, cSys::FLAG584_LOGO);
@@ -344,7 +432,7 @@ void cR020::MoveWait() {
         }
         m_Timer = 40;
         setRno(m_Rno0, m_Rno1 + 1, 0, 0);
-    case 1:
+    case WAIT_TIME:
         if (--m_Timer < 0) {
             setRno(MODE_TITLE, TITLE_INIT, 0, 0);
         }
@@ -391,10 +479,10 @@ void cR020::TitleID() {
     m_Id.getIDWork(ID_EXIT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 96.0f);
     m_Id.getIDWork(ID_PRESS_LIGHT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 192.0f);
     m_Id.getIDWork(ID_EXIT_AFTER)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 160.0f);
-    m_Id.getIDWork(33)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_EASY])) * 128.0f);
-    m_Id.getIDWork(36)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_NORMAL])) * 128.0f);
-    m_Id.getIDWork(39)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_HARD])) * 128.0f);
-    m_Id.getIDWork(12)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_HARD])) * 128.0f);
+    m_Id.getIDWork(ID_LEVEL_EASY + LINE_LIGHT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_EASY])) * 128.0f);
+    m_Id.getIDWork(ID_LEVEL_NORMAL + LINE_LIGHT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_NORMAL])) * 128.0f);
+    m_Id.getIDWork(ID_LEVEL_HARD + LINE_LIGHT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_HARD])) * 128.0f);
+    m_Id.getIDWork(ID_LEVEL_HARD_CLOSED + LINE_LIGHT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_HARD])) * 128.0f);
     m_Id.getIDWork(ID_MODE_LIGHT + GAME_NEW * 3)->m_Color.c.a = (int)(capVu0Sin(RAD(m_ModeAng[GAME_NEW])) * 128.0f);
     m_Id.getIDWork(ID_MODE_LIGHT + GAME_LOAD * 3)->m_Color.c.a = (int)(capVu0Sin(RAD(m_ModeAng[GAME_LOAD])) * 128.0f);
     m_Id.getIDWork(ID_MODE_LIGHT + GAME_OPTION * 3)->m_Color.c.a = (int)(capVu0Sin(RAD(m_ModeAng[GAME_OPTION])) * 128.0f);
@@ -411,7 +499,7 @@ void cR020::TitleID() {
 
 void cR020::titleInit() {
     switch (m_Rno2) {
-    case 0:
+    case INIT_START:
         m_Timer = 0;
         m_PressAng = 0.0f;
         m_TitleAng = 0.0f;
@@ -432,9 +520,9 @@ void cR020::titleInit() {
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0x80808080, 0, 15);
         setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         m_TitleFlag = 0;
-    case 1:
+    case INIT_FADE:
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
-            setRno(m_Rno0, m_Rno1, 1, 0);
+            setRno(m_Rno0, m_Rno1, INIT_FADE, 0);
         }
         break;
     }
@@ -442,7 +530,7 @@ void cR020::titleInit() {
 
 void cR020::titlePressWait() {
     switch (m_Rno2) {
-    case 0:
+    case PRESS_INIT:
         m_Id.setDispFamily(ID_TITLE, true);
         m_Id.setDispFamily(ID_PRESS, true);
         m_Id.setDispFamily(ID_LEVEL, false);
@@ -461,7 +549,7 @@ void cR020::titlePressWait() {
         m_Id.getIDWork(ID_EXIT_AFTER)->m_Layer = 0;
         m_TitleFlag |= TITLE_FLAG_PRESS_BLINK;
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 1:
+    case PRESS_WAIT:
         if (Sys.m_Key.m_On) {
             m_Timer = 0;
         }
@@ -469,7 +557,7 @@ void cR020::titlePressWait() {
             setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
         }
         break;
-    case 2:
+    case PRESS_FLASH:
         m_Timer = 0;
         m_PressAng = 140.0f;
         m_Id.getIDWork(ID_PRESS_LIGHT)->m_Y = 150.0f;
@@ -481,7 +569,7 @@ void cR020::titlePressWait() {
         m_TitleFlag |= TITLE_FLAG_PRESS_FLASH;
         Snd.SeCall(SE_BLK_CORE, SE_TITLE_DECIDE, -1, -1, 0, 0);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 3:
+    case PRESS_FLASH_WAIT:
         if (++m_Timer > 5) {
             m_PressAng = 140.0f;
             setDispId(ID_PRESS_LIGHT, true);
@@ -490,7 +578,7 @@ void cR020::titlePressWait() {
             setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
         }
         break;
-    case 4:
+    case PRESS_LEAVE:
         m_Id.getIDWork(ID_PRESS_LIGHT)->m_Y -= 20.0f;
         m_PressAng += 15.0f;
         if (m_PressAng >= 180.0f) {
@@ -507,7 +595,7 @@ void cR020::titleGameSel() {
     int i;
 
     switch (m_Rno2) {
-    case 0:
+    case GAME_SEL_INIT:
         SetPos_ModeID(m_Mode);
         m_Id.setDispFamily(ID_MODE, true);
         for (i = 0; i < GAME_NUM; i++) {
@@ -522,7 +610,7 @@ void cR020::titleGameSel() {
         }
         m_Timer = 0;
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 1:
+    case GAME_SEL_WAIT:
         m_ModeOld = m_Mode;
         for (i = 0; i < GAME_NUM; i++) {
             if (m_Mode == i) {
@@ -552,11 +640,11 @@ void cR020::titleGameSel() {
         } else {
             if (++m_Timer > 3 && (Sys.m_Key.m_Push & KEY_TITLE_DECIDE)) {
                 if (m_Mode == GAME_NEW) {
-                    setRno(m_Rno0, m_Rno1, 10, 0);
+                    setRno(m_Rno0, m_Rno1, GAME_SEL_NEW, 0);
                 } else if (m_Mode == GAME_LOAD) {
-                    setRno(m_Rno0, m_Rno1, 20, 0);
+                    setRno(m_Rno0, m_Rno1, GAME_SEL_LOAD, 0);
                 } else {
-                    setRno(m_Rno0, m_Rno1, 30, 0);
+                    setRno(m_Rno0, m_Rno1, GAME_SEL_OPTION, 0);
                 }
                 Snd.SeCall(SE_BLK_CORE, SE_TITLE_DECIDE, -1, -1, 0, 0);
                 break;
@@ -589,7 +677,7 @@ void cR020::titleGameSel() {
             setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
         }
         break;
-    case 2:
+    case GAME_SEL_MOVE:
         for (i = 0; i < GAME_NUM; i++) {
             if (i != m_ModeOld) {
                 m_Id.getIDWork(ID_MODE_MOVE + i * 3)->m_X += m_MoveX;
@@ -611,7 +699,7 @@ void cR020::titleGameSel() {
             setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
         }
         break;
-    case 3:
+    case GAME_SEL_MOVE_END:
         m_Id.getIDWork(ID_MODE_MOVE + m_Mode * 3)->m_ScaleX -= 0.15f;
         if (m_Id.getIDWork(ID_MODE_MOVE + m_Mode * 3)->m_ScaleX < 1.0f) {
             setDispId(ID_MODE_LIGHT + m_Mode * 3, true);
@@ -619,10 +707,10 @@ void cR020::titleGameSel() {
             for (i = 0; i < GAME_NUM; i++) {
                 setIdScale(ID_MODE_MOVE + i * 3, 1.0f);
             }
-            setRno(m_Rno0, m_Rno1, 1, 0);
+            setRno(m_Rno0, m_Rno1, GAME_SEL_WAIT, 0);
         }
         break;
-    case 10: {
+    case GAME_SEL_NEW: {
         int num = 0;
         for (i = 0; i < GAME_NUM; i++) {
             if (m_ModeAng[i] > 90.0f) {
@@ -645,7 +733,7 @@ void cR020::titleGameSel() {
         m_Timer = 0;
         break;
     }
-    case 11:
+    case GAME_SEL_NEW_END:
         if (++m_Timer > 2) {
             m_Id.setDispFamily(ID_MODE, false);
             for (i = 0; i < GAME_NUM; i++) {
@@ -656,11 +744,11 @@ void cR020::titleGameSel() {
             setRno(m_Rno0, TITLE_LEVEL_SEL, 0, 0);
         }
         break;
-    case 20:
-        Snd.SeCall(SE_BLK_ROOM, 15, -1, -1, 0, 0);
+    case GAME_SEL_LOAD:
+        Snd.SeCall(SE_BLK_ROOM, SE_TITLE_LOAD, -1, -1, 0, 0);
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 21:
+    case GAME_SEL_LOAD_FADE:
         if (Fade.m_Status != 0 && !Fade.isEnd()) {
             break;
         }
@@ -668,10 +756,10 @@ void cR020::titleGameSel() {
         m_Id.setDispFamily(ID_MODE, false);
         m_Id.setDispFamily(ID_MODE, false);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 22:
+    case GAME_SEL_LOAD_OPEN:
         SaveLoad->openLoad();
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 23:
+    case GAME_SEL_LOAD_WAIT:
         if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SAVE_LOAD)) {
             break;
         }
@@ -690,25 +778,25 @@ void cR020::titleGameSel() {
         }
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 20);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 24:
+    case GAME_SEL_LOAD_BACK:
         if (Fade.m_Status == 0 || Fade.isEnd()) {
-            setRno(m_Rno0, m_Rno1, 1, 0);
+            setRno(m_Rno0, m_Rno1, GAME_SEL_WAIT, 0);
         }
         break;
-    case 30:
+    case GAME_SEL_OPTION:
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 31:
+    case GAME_SEL_OPTION_OPEN:
         if (Fade.m_Status != 0 && !Fade.isEnd()) {
             break;
         }
         Sys.m_Pad[0].m_StickToCross = 0;
         getSubScr()->SubScrOn(SUB_SCR_OPTION_T, 0, 0);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 32:
+    case GAME_SEL_OPTION_WAIT:
         if (!bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_SUB_SCR) && (Fade.m_Status == 0 || Fade.isEnd())) {
             Sys.m_Pad[0].m_StickToCross = 1;
-            setRno(m_Rno0, m_Rno1, 1, 0);
+            setRno(m_Rno0, m_Rno1, GAME_SEL_WAIT, 0);
         }
         break;
     }
@@ -718,7 +806,7 @@ void cR020::titleLevelSel() {
     int i;
 
     switch (m_Rno2) {
-    case 0:
+    case LEVEL_SEL_INIT:
         SetPos_LevelID(m_Level);
         m_Id.setDispFamily(ID_LEVEL, true);
         for (i = 0; i < LEVEL_NUM; i++) {
@@ -733,7 +821,7 @@ void cR020::titleLevelSel() {
         }
         m_Timer = 0;
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 1:
+    case LEVEL_SEL_WAIT:
         m_LevelOld = m_Level;
         for (i = 0; i < LEVEL_NUM; i++) {
             if (!isHardOpen() && m_Level == LEVEL_HARD) {
@@ -771,7 +859,7 @@ void cR020::titleLevelSel() {
                     Snd.SeCall(SE_BLK_CORE, SE_TITLE_CANCEL, -1, -1, 0, 0);
                 } else {
                     m_LevelAng[m_Level] = 90.0f;
-                    setRno(m_Rno0, m_Rno1, 5, 0);
+                    setRno(m_Rno0, m_Rno1, LEVEL_SEL_DECIDE, 0);
                 }
                 break;
             }
@@ -803,7 +891,7 @@ void cR020::titleLevelSel() {
             setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
         }
         break;
-    case 2:
+    case LEVEL_SEL_MOVE:
         for (i = 0; i < LEVEL_NUM; i++) {
             if (i != m_LevelOld) {
                 m_Id.getIDWork(m_LevelId[i * LINE_NUM + LINE_MOVE])->m_X += m_MoveX;
@@ -827,7 +915,7 @@ void cR020::titleLevelSel() {
             setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
         }
         break;
-    case 3:
+    case LEVEL_SEL_MOVE_END:
         m_Id.getIDWork(m_LevelId[m_Level * LINE_NUM + LINE_MOVE])->m_ScaleX -= 0.15f;
         if (m_Id.getIDWork(m_LevelId[m_Level * LINE_NUM + LINE_MOVE])->m_ScaleX < 1.0f) {
             setDispId(m_LevelId[m_Level * LINE_NUM + LINE_NORMAL], true);
@@ -836,29 +924,29 @@ void cR020::titleLevelSel() {
             for (i = 0; i < LEVEL_NUM; i++) {
                 setIdScale(m_LevelId[i * LINE_NUM + LINE_MOVE], 1.0f);
             }
-            setRno(m_Rno0, m_Rno1, 1, 0);
+            setRno(m_Rno0, m_Rno1, LEVEL_SEL_WAIT, 0);
         }
         break;
-    case 5:
+    case LEVEL_SEL_DECIDE:
         if (++m_Timer > 5) {
             setRno(m_Rno0, TITLE_EXIT, 0, 0);
         }
         break;
     }
     if (isHardOpen()) {
-        setDispId(11, false);
-        setDispId(12, false);
-        setDispId(13, false);
+        setDispId(ID_LEVEL_HARD_CLOSED + LINE_NORMAL, false);
+        setDispId(ID_LEVEL_HARD_CLOSED + LINE_LIGHT, false);
+        setDispId(ID_LEVEL_HARD_CLOSED + LINE_MOVE, false);
     } else {
-        setDispId(38, false);
-        setDispId(39, false);
-        setDispId(40, false);
+        setDispId(ID_LEVEL_HARD + LINE_NORMAL, false);
+        setDispId(ID_LEVEL_HARD + LINE_LIGHT, false);
+        setDispId(ID_LEVEL_HARD + LINE_MOVE, false);
     }
 }
 
 void cR020::titleExit() {
     switch (m_Rno2) {
-    case 0:
+    case EXIT_INIT:
         m_PressAng = 0.0f;
         m_TitleAng = 90.0f;
         setDispId(ID_PRESS_LIGHT, false);
@@ -872,10 +960,10 @@ void cR020::titleExit() {
         } else {
             m_Id.getIDWork(ID_E3)->m_Layer = 0;
         }
-        Snd.SeCall(SE_BLK_ROOM, 0, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_TITLE_START, -1, -1, 0, 0);
         Snd.BgmEventFade(BGM_REQ_0, 60.0f, 0.0f, -1.0f);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 1:
+    case EXIT_FLASH:
         m_PressAng += 15.0f;
         if (m_PressAng >= 180.0f) {
             m_IsFade = 0;
@@ -883,11 +971,11 @@ void cR020::titleExit() {
             setDispId(ID_EXIT, false);
             setDispId(ID_EXIT_AFTER, true);
             m_Id.getIDWork(ID_EXIT_AFTER)->m_Color.c.a = 0;
-            Snd.SeCall(SE_BLK_ROOM, m_Level + 10, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, m_Level + SE_TITLE_LEVEL, -1, -1, 0, 0);
             setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
         }
         break;
-    case 2:
+    case EXIT_FADE:
         m_PressAng += 0.5f;
         if (m_PressAng >= 40.0f && !m_IsFade) {
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 37);
@@ -898,7 +986,7 @@ void cR020::titleExit() {
             setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
         }
         break;
-    case 3:
+    case EXIT_END:
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
             bitOn(Sys.m_Flag584, cSys::FLAG584_FROM_TITLE);
             m_Id.setDispFamily(ID_TITLE, false);
@@ -914,16 +1002,16 @@ void cR020::titleExit() {
 
 void cR020::titleLoop() {
     switch (m_Rno2) {
-    case 0:
+    case LOOP_INIT:
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
         Snd.BgmEventFade(BGM_REQ_0, 15.0f, 0.0f, -1.0f);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 1:
+    case LOOP_FADE:
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
             m_Id.setDispFamily(ID_TITLE, false);
             m_Id.setDispFamily(ID_PRESS, false);
             if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
-                if (m_LoopKind == 2) {
+                if (m_LoopKind == LOOP_KIND_START) {
                     setRno(MODE_LOGO, 0, 0, 0);
                 } else {
                     setRno(MODE_DEMO, 0, 0, 0);
@@ -938,50 +1026,50 @@ void cR020::titleLoop() {
 
 void cR020::MoveLogo() {
     switch (m_Rno1) {
-    case 0:
+    case LOGO_INIT:
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 1);
         setRno(m_Rno0, m_Rno1 + 1, 0, 0);
-    case 1:
+    case LOGO_INIT_FADE:
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
-            setRno(m_Rno0, 10, 0, 0);
+            setRno(m_Rno0, LOGO_0, 0, 0);
         }
         break;
-    case 10:
+    case LOGO_0:
         m_IsSkip = 0;
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         setDispId(ID_LOGO_FIRST, true);
         setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         break;
-    case 11:
+    case LOGO_0_IN:
         if (Sys.m_Key.m_Push & KEY_LOGO_SKIP) {
             m_IsSkip = 1;
         }
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
-            Snd.SeCall(SE_BLK_CORE, 45, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_LOGO, -1, -1, 0, 0);
             m_Timer = 0;
             setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         }
         break;
-    case 12:
+    case LOGO_0_STAY:
         if (++m_Timer > 120 || (++m_Timer > 1 && ((Sys.m_Key.m_Push & KEY_LOGO_SKIP) || m_IsSkip))) {
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 25);
             setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         }
         break;
-    case 13:
+    case LOGO_0_OUT:
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
             setDispId(ID_LOGO_FIRST, false);
-            setRno(m_Rno0, 30, 0, 0);
+            setRno(m_Rno0, LOGO_1, 0, 0);
         }
         break;
-    case 30:
+    case LOGO_1:
         m_IsSkip = 0;
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
         setDispId(ID_LOGO, true);
-        m_Id.getIDWork(ID_LOGO)->m_TexNo = 6;
+        m_Id.getIDWork(ID_LOGO)->m_TexNo = TEX_LOGO_1;
         setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         break;
-    case 31:
+    case LOGO_1_IN:
         if (Sys.m_Key.m_Push & KEY_LOGO_SKIP) {
             m_IsSkip = 1;
         }
@@ -990,24 +1078,24 @@ void cR020::MoveLogo() {
             setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         }
         break;
-    case 32:
+    case LOGO_1_STAY:
         if (++m_Timer > 120 || (++m_Timer > 1 && ((Sys.m_Key.m_Push & KEY_LOGO_SKIP) || m_IsSkip))) {
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0x80808080, 15);
             setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         }
         break;
-    case 33:
+    case LOGO_1_OUT:
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
-            setRno(m_Rno0, 40, 0, 0);
+            setRno(m_Rno0, LOGO_2, 0, 0);
         }
         break;
-    case 40:
+    case LOGO_2:
         m_IsSkip = 0;
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0x80808080, 0, 15);
-        m_Id.getIDWork(ID_LOGO)->m_TexNo = 7;
+        m_Id.getIDWork(ID_LOGO)->m_TexNo = TEX_LOGO_2;
         setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         break;
-    case 41:
+    case LOGO_2_IN:
         if (Sys.m_Key.m_Push & KEY_LOGO_SKIP) {
             m_IsSkip = 1;
         }
@@ -1016,21 +1104,21 @@ void cR020::MoveLogo() {
             setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         }
         break;
-    case 42:
+    case LOGO_2_STAY:
         if (++m_Timer > 120 || (++m_Timer > 1 && ((Sys.m_Key.m_Push & KEY_LOGO_SKIP) || m_IsSkip))) {
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0x80808080, 15);
             setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         }
         break;
-    case 43:
+    case LOGO_2_OUT:
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
             setDispId(ID_LOGO, false);
             setRno(MODE_TITLE, TITLE_INIT, 0, 0);
-            m_LoopKind = 1;
+            m_LoopKind = LOOP_KIND_LOGO;
         }
         break;
     }
-    if (m_Rno1 != 1) {
+    if (m_Rno1 != LOGO_INIT_FADE) {
         m_Id.move();
         m_Id.trans();
     }
@@ -1041,10 +1129,10 @@ void cR020::MoveDemo() {
 
 int cR020::PlayMovie(int no) {
     switch (m_Rno2) {
-    case 0:
+    case MOVIE_START:
         m_MovieNo = Movie.Start(no, true);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
-    case 1:
+    case MOVIE_WAIT:
         if (Movie.GetStatus(m_MovieNo) == 0) {
             Movie.Stop(m_MovieNo);
             return 1;
