@@ -8,15 +8,15 @@
 | function | why it is open | read |
 | --- | --- | --- |
 | seven functions of `sort()` (`cGameObj.cpp`, 1,728 bytes) | cannot be written for build 1.36; a copy of the compiler with two bytes changed gives all seven. None of the five public builds is the game's: its assembler fills short loops to 6 instructions (395 loops, 145 files), that of 1.36 to 7. So a later package is likely; no public copy was found (searched 1 January 2027) | `stl_sort.md`, `compiler_differences.md` |
-| r501 `Move`, `MoveScroll` (1,224 bytes) | a remainder with a pair of instructions that the compiler never makes. The helper `fpuRemainder` is refused for good (1 January 2027: less assembly is enough in `MoveScroll`). Lane 2: with the division in C++ one store of `Move` is two places late | last section of `asm_conv_review.md` |
+| r501 `Move`, `MoveScroll` (1,224 bytes) | a remainder in five instructions; two of them never come from the compiler, so something was written by hand, but not that it was all five. With a helper of five both match. Refuted twice on conditions 1 and 4, about 50,000 versions tried, causes read in the compiler: no more search by spelling | last section of `asm_conv_review.md` |
 
 **The user, 1 January 2027:** "The only acceptable outcome is 100% matching decomp", as many agents and as much time as needed; the technical decisions are the main session's. They also asked whether assembly only to reach 100% would break the rule: yes, and it is not done. `CLAUDE.md` §4 holds as it is.
-The compiler stays the original one as long as its terms are not met (many functions of different files). Six marked places in six files now point to rules 1 and 2 (`odd_forms.md`), none outside of `cGameObj.cpp` to the one of `sort()`. **Asked on 1 January 2027, no answer yet: may the changed copy (E) be used for all C++ files, although its proof comes from one file only?** Until the user says yes the compiler stays 1.36.
+The compiler stays the original one as long as its terms are not met (many functions of different files). Six marked places in six files now point to rules 1 and 2 (`odd_forms.md`), none outside of `cGameObj.cpp` to the one of `sort()`. **The honest ways are used up for all nine (1 January 2027). Asked, no answer yet:** (1) may the changed copy of the compiler (E) be used for all C++ files although its proof comes from one file only, (2) may the helper of five instructions go into r501 although it is not certain that the block was all hand-written. 100% needs both, each bends a rule of `CLAUDE.md` §4. Until the user says yes nothing of it is done.
 `setTransImage` is in `src/` with its mark (`u64` result, a `void` declaration inside its caller): C++ without assembly, decided by the main session.
 
 **Next steps**
 1. "continue": `tools/lane.sh status`, then the parts of `process/queue.md`.
-2. The reports of lanes 2 and 7 decide about the nine functions. A new helper or another compiler only after a second agent has tried to refute it.
+2. The nine functions wait for the user's answer. If it is yes: `no_extzv.py` and `stl_sort.md` for the compiler, the parked files of r501 for the helper, `README.md` names both openly, then a check from scratch.
 3. Names and review go on beside it (`names.md`, `review.md`, `odd_forms.md`: about 40 marked places).
 4. The finish: `process/leads/finish.md` (tried again on 1 January in a fresh clone; not tried: the download of the compiler, `dk.sh --build`, Linux), `process/playbook.md` §7.
 

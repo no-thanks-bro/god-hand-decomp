@@ -8,13 +8,13 @@ Every launch says "use the full path of your lane in every command" and "at most
 
 | lane | part |
 | --- | --- |
-| 1 | F: the rooms not reached yet (`names.md`, "Rooms"), `Event`, `McPort` |
-| 2 | B: r501 `Move`: one store two places late with a smaller block; only a proposal, then a second agent |
+| 1 | E: kinds of damage, flags of `cDamageGive`, sizes of arrays in loops |
+| 2 | free |
 | 3 | C: the marked places that lane 3 left: `isValid`, `moveBet`, `R1_arenaStand`, `checkPlCamera`, `getTrackKey8/16`, `goto next`, `esp18` (`odd_forms.md`, eighth round) |
 | 4 | H: `cEm00.cpp` after the second round (22 `setRno`, 4 pointers, 12 angles), `== true` on `int` functions (`review.md`) |
-| 5, 6, 9 | free: a second agent for what lanes 2 and 7 find |
-| 7 | I: `sort()` from the start: options and types under which 1.36 does not use its `extzv` pattern; where the loops of 6 come from |
-| 8 | E: state numbers in rooms, `cOm`, `cOl`, small `cEm` files, then objects and effects |
+| 5, 6, 9 | free |
+| 7 | I: where the loops of 6 instructions come from; try to refute "the package is later than that of 1.36" |
+| 8 | E: kinds in `ChkLine`, joints of `cObjSimple`, `cOm53`, `cOm59`, motions of `cOmWeapon`, the effect files |
 
 ## Reserve
 
