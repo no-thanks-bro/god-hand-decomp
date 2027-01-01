@@ -6,7 +6,8 @@
        Also: conditions on the stored 63, on a variable with it, on a global; a loop left by break; the function as a method; inline helpers that return the register, a struct in a register or nothing (their result leaves no trace).
    What follows, if the reading of the compiler is right: the first scheduling of the plain void form is already the game's (tag, then texFlush.addr as the store that ends two registers). Only the second one differs, so the second user
        of $2 exists only behind the dealing out of registers and is gone in the text. The one thing found that does this is a result register. Then the function has a result and its caller was compiled with a
-       declaration that says void: two files, step (b). The result itself (63, and the local `mode`) is still unexplained, so this is a conclusion by exclusion and not a proof. Nothing else is left to try with more forms.
+       declaration that says void: two files, step (b). Looked into on the same day: both halves match, but the order of .bss speaks against
+       the border (process/leads/Quaternion.md, "Border at 0x15e510"). The result itself (63, and the local `mode`) is still unexplained, so this is a conclusion by exclusion and not a proof. Nothing else is left to try with more forms.
    Fourth look (31 December 2026), at the callers and not at more forms. The contradiction has a cause on each side:
    (1) setTexTim2 shows a call that does not set $2, at two places. The first variable loaded behind the call (`ld $v0, 0($s3)`) lies in $2; when the call sets $2, local-alloc gives it $3 and the constants $2 (read in the
        .lreg dumps of both forms; probable reason: it lets a life begin one instruction early while it deals out the registers). And `daddu $a3, $v0` (tbw) stands first among the arguments; with a result it comes third (probable

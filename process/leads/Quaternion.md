@@ -28,7 +28,12 @@
 - The three `Gp_draw_sprite..` are done: the loop reads `pos[i - 1]`, with no pointer of its own (the compiler makes the same walking pointer, but sets it up behind the shifts of the colour, where a
   `p = &pos[1];` comes in front of them). `Gp_draw_fan` is parked again (95.96% with `-mvu0-use-vf0-vf15`): the form that matched was fitted to the old threshold.
 - `MotionGetParam`: `motion` is declared inside `if (pMotion)`.
-- `setTransClut` matches as a function with a result of 64 bits (FAKE); `setTransImage` too, but its caller `setTexTim2` then does not: see the head of the parked text. Open question: a file border in front of it (0x15e510) would explain both; `.rodata` and `.text` neither show nor exclude it.
+- `setTransClut` matches as a function with a result of 64 bits (FAKE); `setTransImage` too, but its caller `setTexTim2` then does not: see the head of the parked text. A file border in front of it (0x15e510) would explain both, but `.bss` speaks against it, next entry.
+- **Border at 0x15e510: tried 1 January 2027, not made.** In the game `.bss` is `Corner` of `setKageQuad` (0x4a6dc0), its guard (0x4a6e00), `g_GpWork` (0x4a6e10), `g_pGpWork` (0x566e10). Only `Gp_reset` and `Gp_alloc` (0x15b0c0, 0x15b0f0)
+  use the last two. With any border between them and `setKageQuad` (0x15ec60) the buffers come in front of `Corner`, because the `.bss` of all 102 files that have one stand in the order of their code. As one file, with
+  `u8 g_GpWork[2][GP_WORK_SIZE] __attribute__((aligned(16)))`, all four lie exactly as in the game (wherever the two are defined in the text). Write them so when the file is whole; without the attribute they come 8 bytes too early.
+  Left as a way out: the buffers are defined behind the border and not in the file of the only functions that use them. Nothing in the game shows that, so it would be a second guess on top of the first.
+  Nothing else tells: cut there, both halves compile and match (26 of 26 in front, where all three functions are `void` for the callers; 6 of 6 behind, with the two results), `.rodata` fits as one or as two, no leftover stands near.
 - A local for the value in front of a sum (`f32 dist = sqrtf(..); f32 length = dist; .. length = x * dist + dist;`) turns the operands of `add.s` round (`bendTwoParts`).
 - `min()` of `range.h` (arguments by reference) in place of `?:` keeps an address on the stack in a register of its own (`LengthPositionToGivenLine`).
 - A value that is loaded again although it was just stored, and a `b` between two constants that would be one conditional: the whole piece stood in both arms of the `if` (`lookSubjective`).
