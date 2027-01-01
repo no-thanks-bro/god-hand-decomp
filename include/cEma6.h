@@ -27,6 +27,14 @@ public:
         SET_FLAG_OM7F = 0x100, /* with this weapon on the back */
         SET_FLAG_OM69 = 0x200  /* with this weapon */
     };
+    enum {
+        DATA_MOTION = 32 /* place in m_pData: the first of its 27 motions, m_Set.m_AppPattern is added */
+    };
+    /* the joints that hold a weapon. GUESS: the names; a mirrored motion uses the other one */
+    enum {
+        PARTS_HAND_L = 10,
+        PARTS_HAND_R = 16
+    };
     /* what a motion marks in m_SeqFlag, as in cEm00. GUESS: the names */
     enum {
         SEQ_HAND_R1 = 0x40, /* these four choose the meshes of its hands: 1 and 2 of a side together are the number */

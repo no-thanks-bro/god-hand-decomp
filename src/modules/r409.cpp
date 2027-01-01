@@ -329,13 +329,13 @@ void cR409::checkFence0() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
     switch (CoreSave.getGameLevel()) {
-    case 1:
-    case 2:
+    case GAME_LEVEL_1:
+    case GAME_LEVEL_2:
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         g_EmSet.setEm(em3.m_No);
-    case 3:
-    case 4:
+    case GAME_LEVEL_3:
+    case GAME_LEVEL_4:
         g_EmSet.setEm(em2.m_No);
         break;
     }

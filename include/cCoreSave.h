@@ -171,6 +171,25 @@ enum eDifficulty {
     DIFFICULTY_HARD
 };
 
+/* cCoreSave::getGameLevel. GUESS: the names; the screen shows 4 as 3, and 5 with a picture of its own. 4 never comes out of the points */
+enum eGameLevel {
+    GAME_LEVEL_1 = 1,
+    GAME_LEVEL_2 = 2,
+    GAME_LEVEL_3 = 3,
+    GAME_LEVEL_4 = 4,
+    GAME_LEVEL_MAX = 5
+};
+
+/* the series of blows by their button; with the stick away from the enemy: BACK. GUESS: the names */
+enum eComboNo {
+    COMBO_SQUARE = 0,
+    COMBO_TRIANGLE = 1,
+    COMBO_CROSS = 2,
+    COMBO_BACK_SQUARE = 3,
+    COMBO_BACK_TRIANGLE = 4,
+    COMBO_BACK_CROSS = 5
+};
+
 /* GUESS: the names of the type and of the member; cOmItem has two of them */
 struct ITEM_FLAG {
     ITEM_FLAG() { m_Flag = 0; }
@@ -232,6 +251,14 @@ struct CORE_SAVE_FLAG {
 };
 
 struct CORE_SAVE {
+    /* the sizes of the arrays */
+    enum {
+        ADD_GOLD_MAX = 16,
+        KEY_ITEM_NUM = 4,
+        REEL_COMMAND_NUM = 10,
+        SKILL_MAX = 128,
+        FIGHTING_RING_WORD_NUM = 4
+    };
     /* the numbers of some bits of m_Flag */
     enum {
         /* cEmad is gone from this room for good */
@@ -281,22 +308,22 @@ struct CORE_SAVE {
     s8 m_Difficulty;            /* 0x001F eDifficulty */
     int m_Gold;                 /* 0x0020 999999 at most */
     int m_AddGoldNum;           /* 0x0024 */
-    int m_AddGold[16];          /* 0x0028 the last amounts that addGold got */
+    int m_AddGold[ADD_GOLD_MAX];          /* 0x0028 the last amounts that addGold got */
     int m_KeyCardNum;           /* 0x0068 0 to 9 */
     int m_KeyNum;               /* 0x006C 0 to 9 */
-    int m_KeyItemNum[4];        /* 0x0070 each 0 to 9 */
+    int m_KeyItemNum[KEY_ITEM_NUM];        /* 0x0070 each 0 to 9 */
     int m_VitalMax;             /* 0x0080 */
     int m_Vital;                /* 0x0084 */
     s16 field_0x88;             /* 0x0088 */
     u8 m_ComboST;               /* 0x008A 1 to 6 */
     s16 m_KillEmNum[5];         /* 0x008C for each level of the game */
     s16 m_KillNpcNum;           /* 0x0096 */
-    u8 m_ReelCommand[10];       /* 0x0098 eCommandNo, 0x1F = none */
+    u8 m_ReelCommand[REEL_COMMAND_NUM];       /* 0x0098 eCommandNo, 0x1F = none */
     u32 m_ClearStage;           /* 0x00A4 one bit for each stage */
     u8 m_GodItem[6];            /* 0x00A8 */
     u8 m_CostumeNo;             /* 0x00AE */
     u8 m_CostumeNoOld;          /* 0x00AF */
-    s8 m_Skill[128];            /* 0x00B0 for each PL_SKILL */
+    s8 m_Skill[SKILL_MAX];            /* 0x00B0 for each PL_SKILL */
     u32 m_GodReel;              /* 0x0130 one bit for each eCommandNo */
     u8 m_ShopItem[32];          /* 0x0134 */
     u8 m_VitalItem;             /* 0x0154 0 to 13 */
@@ -316,14 +343,14 @@ struct CORE_SAVE {
     int m_Language;             /* 0x0178 cSys::m_Language */
     u8 field_0x17c[0x4];        /* 0x017C */
     EVENT_RESERVE m_EventReserve; /* 0x0180 */
-    COMBO_SAVE m_Combo[6];      /* 0x01B0 */
+    COMBO_SAVE m_Combo[6];      /* 0x01B0 eComboNo */
     u16 m_ItemNo;               /* 0x0288 m_No of the next item */
     ITEM_SAVE m_Item[128];      /* 0x028A */
     u8 field_0xa8a[0x102];      /* 0x0A8A */
     CORE_SAVE_FLAG m_StartFlag; /* 0x0B8C: GUESS: START_... */
     u32 m_MenuFlag;             /* 0x0B90 one bit for each number */
     int m_CasinoTicketNum;      /* 0x0B94 0 to 9 */
-    u32 m_FightingRingClear[4]; /* 0x0B98 one bit for each battle of the arena */
+    u32 m_FightingRingClear[FIGHTING_RING_WORD_NUM]; /* 0x0B98 one bit for each battle of the arena */
     int m_FightingRingEmListNo; /* 0x0BA8 the battle of the arena that was chosen */
     u16 m_AllKillEmNum[5];      /* 0x0BAC like m_KillEmNum, over all stages */
     u16 m_AllKillNpcNum;        /* 0x0BB6 */

@@ -352,11 +352,11 @@ public:
             m_Pos.z = z;
             m_Target.y = 0.0f;
             m_Target.x = (m_MoveNum & 1) ? -17.0f : 17.0f;
-            if (CoreSave.getGameLevel() >= 3) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                 m_Speed = frand(0.19f, 0.25f);
-            } else if (CoreSave.getGameLevel() == 2) {
+            } else if (CoreSave.getGameLevel() == GAME_LEVEL_2) {
                 m_Speed = frand(0.15f, 0.2f);
-            } else if (CoreSave.getGameLevel() < 2) {
+            } else if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
                 m_Speed = frand(0.12f, 0.16f);
             }
             m_Timer = 30;
@@ -1024,7 +1024,7 @@ public:
         if (cannon.m_Reload > 0) {
             cannon.m_Reload--;
         }
-        if (CoreSave.getGameLevel() < 4) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_4) {
             cannon.m_PitchSpeed -= y * CannonPitchSpeed;
             cannon.m_YawSpeed += x * CannonYawSpeed;
             cannon.m_Pitch += cannon.m_PitchSpeed;
@@ -1162,19 +1162,19 @@ public:
         m_Site.SetView(false);
         bool isUFO = m_pUFO->m_Damage >= UFO_HIT_NUM;
         int hitNum = min(max(0, m_pShip->m_Ship.m_Damage), DAMAGE_MAX);
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             hitGold = 100;
             ufoGold = 2000;
             shipGold = 1000;
-        } else if (CoreSave.getGameLevel() == 2) {
+        } else if (CoreSave.getGameLevel() == GAME_LEVEL_2) {
             hitGold = 100;
             ufoGold = 4000;
             shipGold = 2000;
-        } else if (CoreSave.getGameLevel() == 3) {
+        } else if (CoreSave.getGameLevel() == GAME_LEVEL_3) {
             hitGold = 100;
             ufoGold = 10000;
             shipGold = 5000;
-        } else if (CoreSave.getGameLevel() >= 4) {
+        } else if (CoreSave.getGameLevel() >= GAME_LEVEL_4) {
             hitGold = 300;
             ufoGold = 20000;
             shipGold = 10000;

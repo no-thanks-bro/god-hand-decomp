@@ -200,8 +200,8 @@ void cSubScrWaza::move() {
         } else {
             m_pWork[WORK_COMBO + i]->m_TexNo = TEX_NAME_DARK;
         }
-        if (i < CoreSave.getComboMax(0)) {
-            pData = g_SkillList.GetData(CoreSave.getCombo(0, i));
+        if (i < CoreSave.getComboMax(COMBO_SQUARE)) {
+            pData = g_SkillList.GetData(CoreSave.getCombo(COMBO_SQUARE, i));
             if (!pData) {
                 continue;
             }
@@ -216,7 +216,7 @@ void cSubScrWaza::move() {
                 m_pWork[WORK_COMBO_ARROW + i]->onFlag(cIDWork::HIDE);
             }
         }
-        if (CoreSave.getSkill((PL_SKILL)CoreSave.getCombo(0, i)) == cSkillListManager::SKILL_SHOP) {
+        if (CoreSave.getSkill((PL_SKILL)CoreSave.getCombo(COMBO_SQUARE, i)) == cSkillListManager::SKILL_SHOP) {
             m_pWork[WORK_COMBO_SHOP + i]->show();
         }
     }
@@ -277,7 +277,7 @@ void cSubScrWaza::move() {
     }
     if (m_Select != SELECT_BACK) {
         m_pWork[WORK_SHOP_HELP]->show();
-        if (m_Cursor == STEP_COMBO && m_Page == PAGE_COMBO && CoreSave.getSkill((PL_SKILL)CoreSave.getCombo(0, m_Select)) == cSkillListManager::SKILL_SHOP) {
+        if (m_Cursor == STEP_COMBO && m_Page == PAGE_COMBO && CoreSave.getSkill((PL_SKILL)CoreSave.getCombo(COMBO_SQUARE, m_Select)) == cSkillListManager::SKILL_SHOP) {
             m_pWork[WORK_SHOP_HELP]->m_X = m_pWork[WORK_COMBO_SHOP + m_Select]->m_DispX - 1.0f;
             m_pWork[WORK_SHOP_HELP]->m_Y = m_pWork[WORK_COMBO_SHOP + m_Select]->m_DispY - 22.0f;
         } else if (m_Cursor == STEP_COMBO && m_Page == PAGE_KEY && CoreSave.getSkill((PL_SKILL)CoreSave.getCombo(m_Select + 1, 0)) == cSkillListManager::SKILL_SHOP) {
@@ -296,10 +296,10 @@ void cSubScrWaza::move() {
                 m_pPl->SubscreenMode(1);
             }
         } else if (m_Page == PAGE_COMBO) {
-            if (CoreSave.getComboMax(0) > m_Select && g_SkillList.GetData(CoreSave.getCombo(0, m_Select))
-                && ((u8)m_pPl->m_Rno2 < 3 || m_SkillNo != CoreSave.getCombo(0, m_Select))) {
-                m_pPl->SubscreenMotSet(CoreSave.getCombo(0, m_Select));
-                m_SkillNo = CoreSave.getCombo(0, m_Select);
+            if (CoreSave.getComboMax(COMBO_SQUARE) > m_Select && g_SkillList.GetData(CoreSave.getCombo(COMBO_SQUARE, m_Select))
+                && ((u8)m_pPl->m_Rno2 < 3 || m_SkillNo != CoreSave.getCombo(COMBO_SQUARE, m_Select))) {
+                m_pPl->SubscreenMotSet(CoreSave.getCombo(COMBO_SQUARE, m_Select));
+                m_SkillNo = CoreSave.getCombo(COMBO_SQUARE, m_Select);
                 memset(m_PowerTime, 0, sizeof(m_PowerTime));
                 m_PowerNo = 0;
                 m_PlFlagOld = 0;
@@ -385,8 +385,8 @@ void cSubScrWaza::move() {
                 int isSet = 0;
                 m_pListWork[LIST_NO + i]->m_Number = pData->m_SortNo + 1;
                 m_pListWork[LIST_NAME + i]->m_MessageNo = pData->m_NameNo + MESS_SKILL_NAME;
-                for (j = 0; j < CoreSave.getComboMax(0); j++) {
-                    if (CoreSave.getCombo(0, j) == pData->m_SkillNo) {
+                for (j = 0; j < CoreSave.getComboMax(COMBO_SQUARE); j++) {
+                    if (CoreSave.getCombo(COMBO_SQUARE, j) == pData->m_SkillNo) {
                         isSet = 1;
                         break;
                     }
@@ -418,9 +418,9 @@ void cSubScrWaza::move() {
     m_pWork[WORK_USED]->hide();
     if (m_Cursor == STEP_LIST) {
         int isFound = 0;
-        for (u32 j = 0; j < CoreSave.getComboMax(0); j++) {
+        for (u32 j = 0; j < CoreSave.getComboMax(COMBO_SQUARE); j++) {
             pData = g_SkillList.GetSaveData(m_Top + m_Line);
-            if (pData && CoreSave.getCombo(0, j) == pData->m_SkillNo) {
+            if (pData && CoreSave.getCombo(COMBO_SQUARE, j) == pData->m_SkillNo) {
                 m_pWork[WORK_USED]->show();
                 m_pWork[WORK_USED]->m_MessageNo = MESS_USED;
                 m_pWork[WORK_USED + 1]->m_MessageNo = MESS_USED;
@@ -493,8 +493,8 @@ void cSubScrWaza::move() {
     switch (m_Cursor) {
     case STEP_COMBO:
         if (m_Page == PAGE_COMBO) {
-            if (CoreSave.getComboMax(0) > m_Select) {
-                setSkillKind(CoreSave.getCombo(0, m_Select));
+            if (CoreSave.getComboMax(COMBO_SQUARE) > m_Select) {
+                setSkillKind(CoreSave.getCombo(COMBO_SQUARE, m_Select));
             }
         } else {
             setSkillKind(CoreSave.getCombo(m_Select + 1, 0));
@@ -564,12 +564,12 @@ void cSubScrWaza::control() {
         }
         if (m_Page == PAGE_COMBO) {
             if (m_Select < SELECT_BACK) {
-                if (CoreSave.getComboMax(0) < m_ComboST) {
-                    m_Select = CoreSave.getComboMax(0);
+                if (CoreSave.getComboMax(COMBO_SQUARE) < m_ComboST) {
+                    m_Select = CoreSave.getComboMax(COMBO_SQUARE);
                 } else {
                     m_Select = m_ComboST - 1;
                 }
-            } else if (m_Select > m_ComboST - 1 || m_Select > CoreSave.getComboMax(0)) {
+            } else if (m_Select > m_ComboST - 1 || m_Select > CoreSave.getComboMax(COMBO_SQUARE)) {
                 m_Select = SELECT_BACK;
             }
         } else {
@@ -583,11 +583,11 @@ void cSubScrWaza::control() {
             Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
             switch (m_Select) {
             case 4:
-                CoreSave.setComboMax(0, 4);
+                CoreSave.setComboMax(COMBO_SQUARE, 4);
                 break;
             case 5:
-                if (CoreSave.getComboMax(0) != 4) {
-                    CoreSave.setComboMax(0, 5);
+                if (CoreSave.getComboMax(COMBO_SQUARE) != 4) {
+                    CoreSave.setComboMax(COMBO_SQUARE, 5);
                 }
                 break;
             }
@@ -599,7 +599,7 @@ void cSubScrWaza::control() {
                 if (m_Page == PAGE_KEY) {
                     skill = CoreSave.getCombo(m_Select + 1, 0);
                 } else {
-                    skill = CoreSave.getCombo(0, m_Select);
+                    skill = CoreSave.getCombo(COMBO_SQUARE, m_Select);
                 }
                 u32 i;
                 for (i = 0; i < g_SkillList.getNum(); i++) {
@@ -781,23 +781,23 @@ void cSubScrWaza::control() {
             }
         }
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
-            if (m_Page == PAGE_COMBO && CoreSave.getComboMax(0) <= m_Select && m_pListWork[LIST_NAME + m_Line]->m_TexNo == TEX_NAME_SET) {
+            if (m_Page == PAGE_COMBO && CoreSave.getComboMax(COMBO_SQUARE) <= m_Select && m_pListWork[LIST_NAME + m_Line]->m_TexNo == TEX_NAME_SET) {
                 Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
                 break;
             }
             Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
             if (m_pListWork[LIST_NAME + m_Line]->m_TexNo == TEX_NAME_SET) {
                 int isFound = 0;
-                for (u32 i = 0; i < CoreSave.getComboMax(0); i++) {
+                for (u32 i = 0; i < CoreSave.getComboMax(COMBO_SQUARE); i++) {
                     pData = g_SkillList.GetSaveData(m_Top + m_Line);
                     if (!pData) {
                         break;
                     }
-                    if (CoreSave.getCombo(0, i) == pData->m_SkillNo) {
+                    if (CoreSave.getCombo(COMBO_SQUARE, i) == pData->m_SkillNo) {
                         if (m_Page == PAGE_COMBO) {
-                            CoreSave.setCombo(0, i, (PL_SKILL)CoreSave.getCombo(0, m_Select), 0);
+                            CoreSave.setCombo(COMBO_SQUARE, i, (PL_SKILL)CoreSave.getCombo(COMBO_SQUARE, m_Select), 0);
                         } else {
-                            CoreSave.setCombo(0, i, (PL_SKILL)CoreSave.getCombo(m_Select + 1, 0), 0);
+                            CoreSave.setCombo(COMBO_SQUARE, i, (PL_SKILL)CoreSave.getCombo(m_Select + 1, 0), 0);
                         }
                         isFound = 1;
                         break;
@@ -811,7 +811,7 @@ void cSubScrWaza::control() {
                         }
                         if (CoreSave.getCombo(i, 0) == pData->m_SkillNo) {
                             if (m_Page == PAGE_COMBO) {
-                                CoreSave.setCombo(i, 0, (PL_SKILL)CoreSave.getCombo(0, m_Select), 0);
+                                CoreSave.setCombo(i, 0, (PL_SKILL)CoreSave.getCombo(COMBO_SQUARE, m_Select), 0);
                             } else {
                                 CoreSave.setCombo(i, 0, (PL_SKILL)CoreSave.getCombo(m_Select + 1, 0), 0);
                             }
@@ -825,10 +825,10 @@ void cSubScrWaza::control() {
                 if (!pData) {
                     break;
                 }
-                if (CoreSave.getComboMax(0) <= m_Select) {
-                    CoreSave.setComboMax(0, m_Select + 1);
+                if (CoreSave.getComboMax(COMBO_SQUARE) <= m_Select) {
+                    CoreSave.setComboMax(COMBO_SQUARE, m_Select + 1);
                 }
-                CoreSave.setCombo(0, m_Select, (PL_SKILL)pData->m_SkillNo, 0);
+                CoreSave.setCombo(COMBO_SQUARE, m_Select, (PL_SKILL)pData->m_SkillNo, 0);
                 m_Select++;
                 if (m_Select > m_ComboST - 1) {
                     m_Select = 0;

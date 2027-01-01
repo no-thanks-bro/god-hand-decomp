@@ -292,7 +292,7 @@ static void taskEm() {
             cEmWrap ems[] = {19, 21, 20};
             Sce()->waitEventStartOk();
             Sce()->startSoftEvent(SOFT_EVENT_0);
-            int emNum = CoreSave.getGameLevel() >= 2 ? 3 : 2;
+            int emNum = CoreSave.getGameLevel() >= GAME_LEVEL_2 ? 3 : 2;
             for (int i = 0; i < emNum; i++) {
                 g_EmSet.setEm(ems[i].getNo());
                 ems[i].setSuspend(false);

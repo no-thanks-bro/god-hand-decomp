@@ -134,7 +134,7 @@ void cEmSetParam::loadExtraEm() {
         loadEm(OBJ_ID_EM23);
         return;
     }
-    if (Sys.m_Stage >= 5 && (Rnd() & 3) == 0 && CoreSave.getGameLevel() >= 3) {
+    if (Sys.m_Stage >= 5 && (Rnd() & 3) == 0 && CoreSave.getGameLevel() >= GAME_LEVEL_3) {
         loadEm(OBJ_ID_EM23);
         return;
     }

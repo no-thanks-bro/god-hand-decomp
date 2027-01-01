@@ -224,7 +224,7 @@ static void taskFire() {
                     Sce()->startSoftEvent(SOFT_EVENT_0);
                     cEmWrap ems[] = {6, 7, 8, 10, 11, 12};
                     if (Room()->m_FireNum >= cR607::FIRE_NUM) {
-                        if (CoreSave.getGameLevel() >= 3) {
+                        if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                             ems[2].m_No = 9;
                             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_HARD;
                         }

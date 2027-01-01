@@ -170,6 +170,19 @@ union PAD_DATA {
 
 /* GUESS: the name. How far a controller has been set up */
 struct PAD_SETUP {
+    /* m_Step */
+    enum {
+        STEP_FIND = 0,
+        STEP_MODE_CHECK = 1,
+        STEP_MODE_SET = 2,    /* to ID_ANALOG, for good */
+        STEP_MODE_WAIT = 3,
+        STEP_ALIGN_SET = 4,   /* which motor has which byte */
+        STEP_ALIGN_WAIT = 5,
+        STEP_PRESS_CHECK = 6,
+        STEP_PRESS_SET = 7,   /* how hard the buttons are pressed comes with the data */
+        STEP_PRESS_WAIT = 8,
+        STEP_END = 9
+    };
     enum {
         FLAG_READY = 0x1,
         FLAG_FOUND = 0x2,

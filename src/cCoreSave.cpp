@@ -22,6 +22,10 @@
 #define TENSION_ITEM_MAX 5
 #define REEL_ITEM_MAX 6
 #define COMBO_ST_MAX 6
+#define SHOP_ITEM_MAX 255
+#define VITAL_START 100
+#define VITAL_ADD 20 /* for each item */
+#define STAGE_NUM 8
 #define COMBO_NUM 6
 #define COMBO_SKILL_NUM 6
 #define GAME_LEVEL_NUM 5
@@ -40,7 +44,7 @@ void cCoreSave::systemInit() {
     memset(&CoreSaveWork, 0, sizeof(CoreSaveWork));
     CoreSave.m_pSave = &CoreSaveWork;
     initSaveItem();
-    for (u32 i = 0; i < 128; i++) {
+    for (u32 i = 0; i < CORE_SAVE::SKILL_MAX; i++) {
         m_pSave->m_Skill[i] = -1;
     }
     clearPaper();
@@ -50,7 +54,7 @@ void cCoreSave::systemInit() {
 void cCoreSave::gameInit() {
     clearGodItem();
     setGold(0);
-    setGameLevel(1);
+    setGameLevel(GAME_LEVEL_1);
     calcVitalMax();
     setVital(getVitalMax());
     initCombo();
@@ -95,15 +99,15 @@ void cCoreSave::gameInit() {
 
 void cCoreSave::gameInitEasy() {
     setReelItem(3);
-    setGameLevel(1);
+    setGameLevel(GAME_LEVEL_1);
 }
 
 void cCoreSave::gameInitNormal() {
-    setGameLevel(1);
+    setGameLevel(GAME_LEVEL_1);
 }
 
 void cCoreSave::gameInitHard() {
-    setGameLevel(5);
+    setGameLevel(GAME_LEVEL_MAX);
 }
 
 void cCoreSave::stageInit() {
@@ -321,19 +325,19 @@ void cCoreSave::lowerGameLevel() {
         return;
     }
     switch (getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
         m_pSave->m_GameLevelPoint = 0;
         break;
-    case 2:
-        setGameLevel(1);
+    case GAME_LEVEL_2:
+        setGameLevel(GAME_LEVEL_1);
         break;
-    case 3:
-    case 4:
-        setGameLevel(2);
+    case GAME_LEVEL_3:
+    case GAME_LEVEL_4:
+        setGameLevel(GAME_LEVEL_2);
         break;
-    case 5:
-        setGameLevel(3);
+    case GAME_LEVEL_MAX:
+        setGameLevel(GAME_LEVEL_3);
         break;
     }
 }
@@ -355,20 +359,20 @@ void cCoreSave::addGameLevelPoint(int point) {
     f32 rate;
     if (point > 0) {
         switch (getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             rate = 1.5f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             rate = 1.2f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             rate = 1.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             rate = 0.7f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             rate = 0.5f;
             break;
         }
@@ -377,20 +381,20 @@ void cCoreSave::addGameLevelPoint(int point) {
         }
     } else {
         switch (getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             rate = 1.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             rate = 1.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             rate = 1.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             rate = 1.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             rate = 1.0f;
             break;
         }
@@ -419,8 +423,8 @@ void cCoreSave::addGameLevelPoint(int point) {
     if (next < level - 1) {
         next = level - 1;
     }
-    if (next == 4) {
-        next = 3;
+    if (next == GAME_LEVEL_4) {
+        next = GAME_LEVEL_3;
     }
     if (next > level) {
         m_pSave->m_LevelKeep = 1;
@@ -445,20 +449,20 @@ void cCoreSave::GameLevelUp() {
         return;
     }
     switch (getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
-        setGameLevel(2);
+        setGameLevel(GAME_LEVEL_2);
         break;
-    case 2:
-        setGameLevel(3);
+    case GAME_LEVEL_2:
+        setGameLevel(GAME_LEVEL_3);
         break;
-    case 3:
-        setGameLevel(5);
+    case GAME_LEVEL_3:
+        setGameLevel(GAME_LEVEL_MAX);
         break;
-    case 4:
-        setGameLevel(5);
+    case GAME_LEVEL_4:
+        setGameLevel(GAME_LEVEL_MAX);
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         return;
     }
     m_pSave->m_LevelKeep = 2;
@@ -532,7 +536,7 @@ int cCoreSave::getGold() {
 
 void cCoreSave::addGold(int gold, bool clear) {
     if (m_pSave) {
-        if (m_pSave->m_AddGoldNum < 16) {
+        if (m_pSave->m_AddGoldNum < CORE_SAVE::ADD_GOLD_MAX) {
             m_pSave->m_AddGold[m_pSave->m_AddGoldNum] = gold;
             m_pSave->m_AddGoldNum++;
         }
@@ -658,7 +662,7 @@ void cCoreSave::addKey(int num) {
 
 void cCoreSave::setKeyItemNum(int no, int num) {
     if (m_pSave) {
-        if ((u32)no > 4) {
+        if ((u32)no > CORE_SAVE::KEY_ITEM_NUM) {
             no = 0;
         }
         if (num > KEY_NUM_MAX) {
@@ -673,7 +677,7 @@ void cCoreSave::setKeyItemNum(int no, int num) {
 
 void cCoreSave::addKeyItem(int no, int num) {
     if (m_pSave) {
-        if ((u32)no > 4) {
+        if ((u32)no > CORE_SAVE::KEY_ITEM_NUM) {
             no = 0;
         }
         m_pSave->m_KeyItemNum[no] += num;
@@ -727,14 +731,14 @@ int cCoreSave::getGodItem() {
 
 int cCoreSave::getVital() {
     if (!m_pSave) {
-        return 100;
+        return VITAL_START;
     }
     return m_pSave->m_Vital;
 }
 
 int cCoreSave::getVitalMax() {
     if (!m_pSave) {
-        return 100;
+        return VITAL_START;
     }
     return m_pSave->m_VitalMax;
 }
@@ -747,17 +751,17 @@ void cCoreSave::setVital(int vital) {
 
 void cCoreSave::calcVitalMax() {
     if (m_pSave) {
-        m_pSave->m_VitalMax = getVitalItem() * 20 + 100;
+        m_pSave->m_VitalMax = getVitalItem() * VITAL_ADD + VITAL_START;
     }
 }
 
 int cCoreSave::addShopItem(int no, int num) {
     u32 sum = m_pSave->m_ShopItem[no] + num;
-    if (sum <= 255) {
+    if (sum <= SHOP_ITEM_MAX) {
         m_pSave->m_ShopItem[no] = sum;
         return 1;
     }
-    m_pSave->m_ShopItem[no] = 255;
+    m_pSave->m_ShopItem[no] = SHOP_ITEM_MAX;
     return 0;
 }
 
@@ -848,7 +852,7 @@ s16 cCoreSave::getReelItem() {
 
 void cCoreSave::setSkill(PL_SKILL skill, s8 value) {
     if (m_pSave) {
-        if (skill >= 128) {
+        if (skill >= CORE_SAVE::SKILL_MAX) {
             return;
         }
         if (skill >= PL_SKILL_NUM) {
@@ -862,7 +866,7 @@ int cCoreSave::getSkill(PL_SKILL skill) {
     if (!m_pSave) {
         return -1;
     }
-    if (skill >= 128) {
+    if (skill >= CORE_SAVE::SKILL_MAX) {
         return -1;
     }
     if (skill >= PL_SKILL_NUM) {
@@ -1101,37 +1105,37 @@ void cCoreSave::initCombo() {
         setComboMax(i, 0);
     }
     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
-        setCombo(0, 0, PL_SKILL_LEFT_JAB_1, 0);
-        setCombo(0, 1, PL_SKILL_STRAIGHT_1, 0);
-        setCombo(0, 2, PL_SKILL_UPPERCUT_1, 0);
-        setCombo(0, 3, PL_SKILL_HAYMAKER_1, 0);
-        setComboMax(0, 4);
-        setCombo(1, 0, PL_SKILL_RIGHT_ROUNDHOUSE_1, 0);
-        setComboMax(1, 1);
-        setCombo(2, 0, PL_SKILL_HIGH_SIDE_KICK_1, 0);
-        setComboMax(2, 1);
-        setCombo(3, 0, PL_SKILL_GUARD_BREAKER_1, 0);
-        setComboMax(3, 1);
-        setCombo(4, 0, PL_SKILL_CHARGED_PUNCH_1, 0);
-        setComboMax(4, 1);
-        setCombo(5, 0, PL_SKILL_BARREL_ROLL_KICK, 0);
-        setComboMax(5, 1);
+        setCombo(COMBO_SQUARE, 0, PL_SKILL_LEFT_JAB_1, 0);
+        setCombo(COMBO_SQUARE, 1, PL_SKILL_STRAIGHT_1, 0);
+        setCombo(COMBO_SQUARE, 2, PL_SKILL_UPPERCUT_1, 0);
+        setCombo(COMBO_SQUARE, 3, PL_SKILL_HAYMAKER_1, 0);
+        setComboMax(COMBO_SQUARE, 4);
+        setCombo(COMBO_TRIANGLE, 0, PL_SKILL_RIGHT_ROUNDHOUSE_1, 0);
+        setComboMax(COMBO_TRIANGLE, 1);
+        setCombo(COMBO_CROSS, 0, PL_SKILL_HIGH_SIDE_KICK_1, 0);
+        setComboMax(COMBO_CROSS, 1);
+        setCombo(COMBO_BACK_SQUARE, 0, PL_SKILL_GUARD_BREAKER_1, 0);
+        setComboMax(COMBO_BACK_SQUARE, 1);
+        setCombo(COMBO_BACK_TRIANGLE, 0, PL_SKILL_CHARGED_PUNCH_1, 0);
+        setComboMax(COMBO_BACK_TRIANGLE, 1);
+        setCombo(COMBO_BACK_CROSS, 0, PL_SKILL_BARREL_ROLL_KICK, 0);
+        setComboMax(COMBO_BACK_CROSS, 1);
     } else {
-        setCombo(0, 0, PL_SKILL_LEFT_JAB_1, 0);
-        setCombo(0, 1, PL_SKILL_STRAIGHT_1, 0);
-        setCombo(0, 2, PL_SKILL_LEFT_HOOK_1, 0);
-        setCombo(0, 3, PL_SKILL_UPPERCUT_1, 0);
-        setComboMax(0, 4);
-        setCombo(1, 0, PL_SKILL_RIGHT_ROUNDHOUSE_1, 0);
-        setComboMax(1, 1);
-        setCombo(2, 0, PL_SKILL_HIGH_SIDE_KICK_1, 0);
-        setComboMax(2, 1);
-        setCombo(3, 0, PL_SKILL_GUARD_BREAKER_1, 0);
-        setComboMax(3, 1);
-        setCombo(4, 0, PL_SKILL_CHARGED_PUNCH_1, 0);
-        setComboMax(4, 1);
-        setCombo(5, 0, PL_SKILL_BARREL_ROLL_KICK, 0);
-        setComboMax(5, 1);
+        setCombo(COMBO_SQUARE, 0, PL_SKILL_LEFT_JAB_1, 0);
+        setCombo(COMBO_SQUARE, 1, PL_SKILL_STRAIGHT_1, 0);
+        setCombo(COMBO_SQUARE, 2, PL_SKILL_LEFT_HOOK_1, 0);
+        setCombo(COMBO_SQUARE, 3, PL_SKILL_UPPERCUT_1, 0);
+        setComboMax(COMBO_SQUARE, 4);
+        setCombo(COMBO_TRIANGLE, 0, PL_SKILL_RIGHT_ROUNDHOUSE_1, 0);
+        setComboMax(COMBO_TRIANGLE, 1);
+        setCombo(COMBO_CROSS, 0, PL_SKILL_HIGH_SIDE_KICK_1, 0);
+        setComboMax(COMBO_CROSS, 1);
+        setCombo(COMBO_BACK_SQUARE, 0, PL_SKILL_GUARD_BREAKER_1, 0);
+        setComboMax(COMBO_BACK_SQUARE, 1);
+        setCombo(COMBO_BACK_TRIANGLE, 0, PL_SKILL_CHARGED_PUNCH_1, 0);
+        setComboMax(COMBO_BACK_TRIANGLE, 1);
+        setCombo(COMBO_BACK_CROSS, 0, PL_SKILL_BARREL_ROLL_KICK, 0);
+        setComboMax(COMBO_BACK_CROSS, 1);
     }
     setGodReel(COMMAND_DIVINE_SMASH);
     setGodReel(COMMAND_GOD_STOMP);
@@ -1272,7 +1276,7 @@ int cCoreSave::ckClearStage(u16 stage) {
     if (!m_pSave) {
         return 0;
     }
-    if (stage > 8) {
+    if (stage > STAGE_NUM) {
         return 0;
     }
     if (Sys.m_Flag58c[4] & cSys::FLAG59C_CLEAR_STAGE) {
@@ -1289,7 +1293,7 @@ s8 cCoreSave::getNextStage() {
         return 0;
     }
     u8 stage;
-    for (stage = 1; stage < 8; stage++) {
+    for (stage = 1; stage < STAGE_NUM; stage++) {
         if (!CoreSave.ckClearStage(stage)) {
             break;
         }
@@ -1351,7 +1355,7 @@ int cCoreSave::ckPaper() {
 }
 
 void cCoreSave::setReelCommand(u8 no, eCommandNo command) {
-    if (m_pSave && no < 10) {
+    if (m_pSave && no < CORE_SAVE::REEL_COMMAND_NUM) {
         m_pSave->m_ReelCommand[no] = command;
     }
 }
@@ -1360,7 +1364,7 @@ int cCoreSave::getReelCommand(u8 no) {
     if (!m_pSave) {
         return COMMAND_NO_NUM;
     }
-    if (no >= 10) {
+    if (no >= CORE_SAVE::REEL_COMMAND_NUM) {
         return COMMAND_NO_NUM;
     }
     return m_pSave->m_ReelCommand[no];
@@ -1370,7 +1374,7 @@ int cCoreSave::isReelCommand(eCommandNo command) {
     if (!m_pSave) {
         return 0;
     }
-    for (u32 i = 0; i < 10; i++) {
+    for (u32 i = 0; i < CORE_SAVE::REEL_COMMAND_NUM; i++) {
         if (m_pSave->m_ReelCommand[i] == command) {
             return 1;
         }
@@ -1383,12 +1387,12 @@ int cCoreSave::getReelCommandFree() {
         return -1;
     }
     s8 i;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < CORE_SAVE::REEL_COMMAND_NUM; i++) {
         if (m_pSave->m_ReelCommand[i] == COMMAND_NO_NUM) {
             break;
         }
     }
-    if (i == 10) {
+    if (i == CORE_SAVE::REEL_COMMAND_NUM) {
         return -1;
     }
     return i;
@@ -1396,7 +1400,7 @@ int cCoreSave::getReelCommandFree() {
 
 void cCoreSave::initReelCommand() {
     if (m_pSave) {
-        for (u32 i = 0; i < 10; i++) {
+        for (u32 i = 0; i < CORE_SAVE::REEL_COMMAND_NUM; i++) {
             m_pSave->m_ReelCommand[i] = COMMAND_NO_NUM;
         }
         setReelCommand(0, COMMAND_DIVINE_SMASH);
@@ -1471,7 +1475,7 @@ void cCoreSave::SetFightingRingClearFlag(u32 no, bool clear) {
     if (m_pSave) {
         u32 word = no >> 5;
         u32 bit = no & 31;
-        if (word < 4) {
+        if (word < CORE_SAVE::FIGHTING_RING_WORD_NUM) {
             if (clear) {
                 m_pSave->m_FightingRingClear[word] |= 1 << bit;
             } else {
@@ -1487,7 +1491,7 @@ int cCoreSave::CkFightingRingClearFlag(u32 no) {
     }
     u32 word = no >> 5;
     u32 bit = no & 31;
-    if (word >= 4) {
+    if (word >= CORE_SAVE::FIGHTING_RING_WORD_NUM) {
         return 0;
     }
     return (m_pSave->m_FightingRingClear[word] & (1 << bit)) != 0;

@@ -285,31 +285,31 @@ void cOl40::R0_die() {
 void cOl40::moveFront() {
     f32 rate = (f32)m_PartHp[PART_FRONT] / (f32)m_PartHpMax[PART_FRONT];
     switch (m_PartStep[PART_FRONT]) {
-    case 0:
+    case LOOK_WHOLE:
         if (rate <= 0.75f) {
             setFrontLook(LOOK_DAMAGE_1);
             m_PartStep[PART_FRONT]++;
         }
         break;
-    case 1:
+    case LOOK_DAMAGE_1:
         if (rate <= 0.5f) {
             setFrontLook(LOOK_DAMAGE_2);
             m_PartStep[PART_FRONT]++;
         }
         break;
-    case 2:
+    case LOOK_DAMAGE_2:
         if (rate <= 0.25f) {
             setFrontLook(LOOK_DAMAGE_3);
             m_PartStep[PART_FRONT]++;
         }
         break;
-    case 3:
+    case LOOK_DAMAGE_3:
         if (rate <= 0.0f) {
             setFrontLook(LOOK_BROKEN);
             m_PartStep[PART_FRONT]++;
         }
         break;
-    case 4:
+    case LOOK_BROKEN:
         m_IsBroken[PART_FRONT] = 1;
         break;
     }
@@ -318,43 +318,43 @@ void cOl40::moveFront() {
 void cOl40::moveBack() {
     f32 rate = (f32)m_PartHp[PART_BACK] / (f32)m_PartHpMax[PART_BACK];
     switch (m_PartStep[PART_BACK]) {
-    case 0:
+    case STEP_GLASS_WHOLE:
         if (rate <= 0.95f) {
             setBackGlassLook(LOOK_DAMAGE_1);
             m_PartStep[PART_BACK]++;
         }
         break;
-    case 1:
+    case STEP_GLASS_DAMAGE:
         if (rate <= 0.9f) {
             setBackGlassLook(LOOK_BROKEN);
             m_PartStep[PART_BACK]++;
         }
         break;
-    case 2:
+    case STEP_WHOLE:
         if (rate <= 0.75f) {
             setBackLook(LOOK_DAMAGE_1);
             m_PartStep[PART_BACK]++;
         }
         break;
-    case 3:
+    case STEP_DAMAGE_1:
         if (rate <= 0.5f) {
             setBackLook(LOOK_DAMAGE_2);
             m_PartStep[PART_BACK]++;
         }
         break;
-    case 4:
+    case STEP_DAMAGE_2:
         if (rate <= 0.25f) {
             setBackLook(LOOK_DAMAGE_3);
             m_PartStep[PART_BACK]++;
         }
         break;
-    case 5:
+    case STEP_DAMAGE_3:
         if (rate <= 0.0f) {
             setBackLook(LOOK_BROKEN);
             m_PartStep[PART_BACK]++;
         }
         break;
-    case 6:
+    case STEP_BROKEN:
         m_IsBroken[PART_BACK] = 1;
         break;
     }
@@ -363,43 +363,43 @@ void cOl40::moveBack() {
 void cOl40::moveLeft() {
     f32 rate = (f32)m_PartHp[PART_LEFT] / (f32)m_PartHpMax[PART_LEFT];
     switch (m_PartStep[PART_LEFT]) {
-    case 0:
+    case STEP_GLASS_WHOLE:
         if (rate <= 0.95f) {
             setLeftGlassLook(LOOK_DAMAGE_1);
             m_PartStep[PART_LEFT]++;
         }
         break;
-    case 1:
+    case STEP_GLASS_DAMAGE:
         if (rate <= 0.9f) {
             setLeftGlassLook(LOOK_BROKEN);
             m_PartStep[PART_LEFT]++;
         }
         break;
-    case 2:
+    case STEP_WHOLE:
         if (rate <= 0.75f) {
             setLeftLook(LOOK_DAMAGE_1);
             m_PartStep[PART_LEFT]++;
         }
         break;
-    case 3:
+    case STEP_DAMAGE_1:
         if (rate <= 0.5f) {
             setLeftLook(LOOK_DAMAGE_2);
             m_PartStep[PART_LEFT]++;
         }
         break;
-    case 4:
+    case STEP_DAMAGE_2:
         if (rate <= 0.25f) {
             setLeftLook(LOOK_DAMAGE_3);
             m_PartStep[PART_LEFT]++;
         }
         break;
-    case 5:
+    case STEP_DAMAGE_3:
         if (rate <= 0.0f) {
             setLeftLook(LOOK_BROKEN);
             m_PartStep[PART_LEFT]++;
         }
         break;
-    case 6:
+    case STEP_BROKEN:
         m_IsBroken[PART_LEFT] = 1;
         break;
     }
@@ -408,43 +408,43 @@ void cOl40::moveLeft() {
 void cOl40::moveRight() {
     f32 rate = (f32)m_PartHp[PART_RIGHT] / (f32)m_PartHpMax[PART_RIGHT];
     switch (m_PartStep[PART_RIGHT]) {
-    case 0:
+    case STEP_GLASS_WHOLE:
         if (rate <= 0.95f) {
             setRightGlassLook(LOOK_DAMAGE_1);
             m_PartStep[PART_RIGHT]++;
         }
         break;
-    case 1:
+    case STEP_GLASS_DAMAGE:
         if (rate <= 0.9f) {
             setRightGlassLook(LOOK_BROKEN);
             m_PartStep[PART_RIGHT]++;
         }
         break;
-    case 2:
+    case STEP_WHOLE:
         if (rate <= 0.75f) {
             setRightLook(LOOK_DAMAGE_1);
             m_PartStep[PART_RIGHT]++;
         }
         break;
-    case 3:
+    case STEP_DAMAGE_1:
         if (rate <= 0.5f) {
             setRightLook(LOOK_DAMAGE_2);
             m_PartStep[PART_RIGHT]++;
         }
         break;
-    case 4:
+    case STEP_DAMAGE_2:
         if (rate <= 0.25f) {
             setRightLook(LOOK_DAMAGE_3);
             m_PartStep[PART_RIGHT]++;
         }
         break;
-    case 5:
+    case STEP_DAMAGE_3:
         if (rate <= 0.0f) {
             setRightLook(LOOK_BROKEN);
             m_PartStep[PART_RIGHT]++;
         }
         break;
-    case 6:
+    case STEP_BROKEN:
         m_IsBroken[PART_RIGHT] = 1;
         break;
     }
@@ -453,19 +453,19 @@ void cOl40::moveRight() {
 void cOl40::moveTopFront() {
     f32 rate = (f32)m_PartHp[PART_TOP_FRONT] / (f32)m_PartHpMax[PART_TOP_FRONT];
     switch (m_PartStep[PART_TOP_FRONT]) {
-    case 0:
+    case STEP_TOP_WHOLE:
         if (rate <= 0.5f) {
             setTopFrontLook(LOOK_DAMAGE_1);
             m_PartStep[PART_TOP_FRONT]++;
         }
         break;
-    case 1:
+    case STEP_TOP_DAMAGE:
         if (rate <= 0.0f) {
             setTopFrontLook(LOOK_BROKEN);
             m_PartStep[PART_TOP_FRONT]++;
         }
         break;
-    case 2:
+    case STEP_TOP_BROKEN:
         m_IsBroken[PART_TOP_FRONT] = 1;
         break;
     }
@@ -474,19 +474,19 @@ void cOl40::moveTopFront() {
 void cOl40::moveTopBack() {
     f32 rate = (f32)m_PartHp[PART_TOP_BACK] / (f32)m_PartHpMax[PART_TOP_BACK];
     switch (m_PartStep[PART_TOP_BACK]) {
-    case 0:
+    case STEP_TOP_WHOLE:
         if (rate <= 0.5f) {
             setTopBackLook(LOOK_DAMAGE_1);
             m_PartStep[PART_TOP_BACK]++;
         }
         break;
-    case 1:
+    case STEP_TOP_DAMAGE:
         if (rate <= 0.0f) {
             setTopBackLook(LOOK_BROKEN);
             m_PartStep[PART_TOP_BACK]++;
         }
         break;
-    case 2:
+    case STEP_TOP_BROKEN:
         m_IsBroken[PART_TOP_BACK] = 1;
         break;
     }

@@ -276,7 +276,7 @@ void cEm6b::R1_move_shoot() {
         }
         if (isWeak && (irand() & 1)) {
             SetMotion(this, m_pData[38] + (u32)m_pData, m_pData[39] + (u32)m_pData, 5, 0.0f, mode, 0);
-        } else if (CoreSave.getGameLevel() >= 3) {
+        } else if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
             SetMotion(this, m_pData[27] + (u32)m_pData, m_pData[29] + (u32)m_pData, 5, 0.0f, mode, 0);
         } else {
             SetMotion(this, m_pData[27] + (u32)m_pData, m_pData[28] + (u32)m_pData, 5, 0.0f, mode, 0);
@@ -792,7 +792,7 @@ void cEm6b::shoot(int type, int no) {
         }
         dir = target - pos;
         speed = dir.normalize();
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             speed *= 1.7f;
         } else {
             speed *= 1.5f;

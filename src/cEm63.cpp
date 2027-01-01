@@ -218,10 +218,10 @@ void cEm63::R1_move_stand() {
             if (pEm->m_PlayerAngAbs > PI / 6.0f) {
                 isShoot = 1;
             }
-            if (CoreSave.getGameLevel() >= 3 && pEm->m_Hp <= pEm->m_HpMax / 2) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && pEm->m_Hp <= pEm->m_HpMax / 2) {
                 isShoot = 1;
             }
-            if (CoreSave.getGameLevel() >= 5) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
                 isShoot = 1;
             }
             if (isShoot) {
@@ -237,7 +237,7 @@ void cEm63::R1_move_stand() {
                     f32 turn = Turn_dest(*pParts->m_pPos, ang, *Getplayer()->m_pPos, PI);
                     turn = absF(turn);
                     if (turn < PI / 6.0f) {
-                        if ((pEm->m_TgtDistSq > 100.0f && (irand() & 1) && CoreSave.getGameLevel() < 3) || CoreSave.getGameLevel() == 1) {
+                        if ((pEm->m_TgtDistSq > 100.0f && (irand() & 1) && CoreSave.getGameLevel() < GAME_LEVEL_3) || CoreSave.getGameLevel() == GAME_LEVEL_1) {
                             setRno(this, R0_MOVE, MOVE_TAUNT, 0, 0);
                         } else {
                             setRno(this, R0_MOVE, MOVE_SHOOT, 0, 0);
@@ -712,7 +712,7 @@ void cEm63::shoot(int type, int no) {
             }
             dir = target - pos;
             speed = dir.normalize();
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed *= 1.3f;
             } else {
                 speed *= 1.0f;
@@ -738,7 +738,7 @@ void cEm63::shoot(int type, int no) {
             target.z += fRand1_1();
             dir = target - pos;
             speed = dir.normalize();
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed *= 0.8f;
             } else {
                 speed *= 0.6f;

@@ -103,27 +103,27 @@ void cR301CannonGame::ExecStart() {
         m_MastHitTimer = 0;
         switch (CoreSave.getGameLevel()) {
         default:
-        case 1:
+        case GAME_LEVEL_1:
             m_BallInterval = 15;
             m_MastHitMax = 15;
             m_WaveMax = 3;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_BallInterval = 15;
             m_MastHitMax = 20;
             m_WaveMax = 3;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_BallInterval = 15;
             m_MastHitMax = 20;
             m_WaveMax = 4;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_BallInterval = 12;
             m_MastHitMax = 20;
             m_WaveMax = 4;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_BallInterval = 11;
             m_MastHitMax = 20;
             m_WaveMax = 5;
@@ -343,19 +343,19 @@ void cR301CannonGame::ExecGameEnd() {
     case 1:
         int level; /* GUESS: the game shows only the empty cases of the switch; what they set is gone */
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
             level = 1;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             level = 2;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             level = 3;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             level = 4;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             level = 5;
             break;
         }

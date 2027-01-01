@@ -59,6 +59,9 @@
 - The other groups of texts: `idsavecore` 0x2000 to 0x20A7, `idsubscrmap`, `idsubscrmenu`, `idsubscroptio` (two: `cSubScrOption`, `cSubScrOptionT`), `idsubscrgodre`, `idskillshop`, `idjukebox`.
   The archive cuts the names: the file behind it with four letters (`idsa`, `idsu`, `idsk`, `idju`) is the English one. `cIDBase::setPackedMessData` takes the part with "MSD" in it.
 - Done on 1 January 2027: `cMcSys`, `cIDBase`, `cFont`, `cIDParam`, `cCollisionScroll`, the programs of the vector unit (`cModel::PRG_...`, read from their code), texts, modes and steps of `cSubScr...`, sounds of `cOl40`.
-  Not begun: `cCoreSave` (the numbers 1 to 5 of the game level, the buttons 0 to 5 of `setCombo`), `cOmWeapon`, `cEma2`, `cEma6`, `Poker`, `BlackJack`, `Slot1`, `Slot2`, `pad.cpp`, the cases of `m_PartStep` and the layers in `cOl40`.
+  The second half, the same day: `GAME_LEVEL_1` to `GAME_LEVEL_MAX` and `COMBO_...` (`cCoreSave.h`, used everywhere but in `cEm00.cpp`: about 50 places `getGameLevel()` with a number are left there), steps, sounds and motions of
+  `cOmWeapon` and `cEma2`, `cEma6`, the steps and the table of `pad.cpp`, the steps of `cOl40`.
+  Not begun: `Poker`, `BlackJack`, `Slot1`, `Slot2`; the layers of `cOl40` (each part has a row of layers, one for each `LOOK_...`: back 21 to 24, its glass 30 and 31, left 11 to 14, glass 36 and 37, right 16 to 19, glass 40 and 41, top 46, 47, 50, 51);
+  the sign of a thing on the map (`m_RaderMark` 0, 2, 3 and `cCockRader::MARK_...`). `cOmWeapon::setActA2` and the like could be called after the steps (`ACT_A_...`); their callers are in `cEm00.cpp`.
 - `MESS_KIND` (0x30C6) + 0 to 9 in `cSubScrShopMain`, `cSubScrWaza` and `FLAG_KIND_1` to `10`, `LIST_KIND_1` to `10` of `cSkillListManager` are in the game's own words: Launch Enemy, Dizzy Enemy, Break Guard,
   Juggle Enemy, Incendiary Power, Resist Evasion, Charge Attack, Unblockable, Heat Up, Evade High Atk. Which flag goes with which text shows `setSkillKind`.

@@ -315,7 +315,7 @@ static void taskBattle() {
         Room()->m_EmNum++;
         em0.StartAction();
         em1.StartAction();
-        if (CoreSave.getGameLevel() >= 5) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
             g_EmSet.setEm(em2.m_No);
             Room()->m_EmNum++;
             em2.StartAction();
@@ -335,7 +335,7 @@ static void taskBattle() {
         g_EmSet.setEm(em0.m_No);
         Room()->m_EmNum++;
         em0.StartAction();
-        if (CoreSave.getGameLevel() >= 5) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
             g_EmSet.setEm(em5.m_No);
             Room()->m_EmNum++;
             g_EmSet.setEm(em6.m_No);
@@ -377,7 +377,7 @@ static void taskBattle() {
         em1.StartAction();
         em2.StartAction();
         em7.StartAction();
-        if (CoreSave.getGameLevel() >= 5) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
             g_EmSet.setEm(em8.m_No);
             Room()->m_EmNum++;
             g_EmSet.setEm(em9.m_No);
@@ -407,7 +407,7 @@ static void taskBattle() {
         Room()->m_EmNum++;
         em0.StartAction();
         em1.StartAction();
-        if (CoreSave.getGameLevel() >= 5) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
             g_EmSet.setEm(em2.m_No);
             Room()->m_EmNum++;
             em2.StartAction();

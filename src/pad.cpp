@@ -28,40 +28,40 @@ u64 KeyMask2 = 0;
 /* the buttons for each bit of KEY_INFO, for the two arrangements */
 u32 KeyTable[2][64] = {
     {
-        0x20, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x20, 0x800, 0x800, 0x800,
-        0x1000, 0x4000, 0x2000, 0x8000,
-        0x20, 0x40, 0x10, 0x80,
-        0x10, 0x40, 0x80, 0x20,
-        0x4, 0x1, 0x200, 0x800,
-        0x8, 0x2, 0x400, 0x100,
-        0x10000, 0x20000, 0x40000, 0x80000,
-        0x100000, 0x200000, 0x400000, 0x800000,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
+        PAD_CIRCLE, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        PAD_CIRCLE, PAD_START, PAD_START, PAD_START,
+        PAD_UP, PAD_DOWN, PAD_RIGHT, PAD_LEFT,
+        PAD_CIRCLE, PAD_CROSS, PAD_TRIANGLE, PAD_SQUARE,
+        PAD_TRIANGLE, PAD_CROSS, PAD_SQUARE, PAD_CIRCLE,
+        PAD_L1, PAD_L2, PAD_L3, PAD_START,
+        PAD_R1, PAD_R2, PAD_R3, PAD_SELECT,
+        PAD_RSTICK_UP, PAD_RSTICK_DOWN, PAD_RSTICK_LEFT, PAD_RSTICK_RIGHT,
+        PAD_LSTICK_UP, PAD_LSTICK_DOWN, PAD_LSTICK_LEFT, PAD_LSTICK_RIGHT,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
     },
     {
-        0x20, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x20, 0x800, 0x800, 0x800,
-        0x1000, 0x4000, 0x2000, 0x8000,
-        0x60, 0x10, 0x80, 0x20,
-        0x10, 0x40, 0x80, 0x20,
-        0x4, 0x1, 0x200, 0x800,
-        0x8, 0x2, 0x400, 0x100,
-        0x10000, 0x20000, 0x40000, 0x80000,
-        0x100000, 0x200000, 0x400000, 0x800000,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
-        0x0, 0x0, 0x0, 0x0,
+        PAD_CIRCLE, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        PAD_CIRCLE, PAD_START, PAD_START, PAD_START,
+        PAD_UP, PAD_DOWN, PAD_RIGHT, PAD_LEFT,
+        PAD_CIRCLE | PAD_CROSS, PAD_TRIANGLE, PAD_SQUARE, PAD_CIRCLE,
+        PAD_TRIANGLE, PAD_CROSS, PAD_SQUARE, PAD_CIRCLE,
+        PAD_L1, PAD_L2, PAD_L3, PAD_START,
+        PAD_R1, PAD_R2, PAD_R3, PAD_SELECT,
+        PAD_RSTICK_UP, PAD_RSTICK_DOWN, PAD_RSTICK_LEFT, PAD_RSTICK_RIGHT,
+        PAD_LSTICK_UP, PAD_LSTICK_DOWN, PAD_LSTICK_LEFT, PAD_LSTICK_RIGHT,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
+        0, 0, 0, 0,
     },
 };
 
@@ -75,7 +75,7 @@ void classPAD_WORK::init() {
     if (!scePadPortOpen(1, 0, m_Buffer2)) {
         printf("ERROR:scePadPortOpen2\n");
     }
-    m_Setup.m_Step = 0;
+    m_Setup.m_Step = PAD_SETUP::STEP_FIND;
     m_Setup.m_Flag = 0;
     m_Setup.m_Id = 0;
     m_Setup.m_Align[0] = 0;
@@ -105,89 +105,89 @@ void classPAD_WORK::move() {
         if (m_Setup.m_Flag & PAD_SETUP::FLAG_READY) {
             if (m_Setup.m_Id != scePadInfoMode(0, 0, InfoModeCurID, 0)) {
                 m_Setup.m_Flag = 0;
-                m_Setup.m_Step = 0;
+                m_Setup.m_Step = PAD_SETUP::STEP_FIND;
             }
             scePadRead(0, 0, m_Data.m_Byte);
         } else {
             switch (m_Setup.m_Step) {
-            case 0:
+            case PAD_SETUP::STEP_FIND:
                 id = scePadInfoMode(0, 0, InfoModeCurID, 0);
                 if (id == PAD_SETUP::ID_DIGITAL || id == PAD_SETUP::ID_ANALOG) {
-                    m_Setup.m_Step = 1;
+                    m_Setup.m_Step = PAD_SETUP::STEP_MODE_CHECK;
                     m_Setup.m_Flag |= PAD_SETUP::FLAG_FOUND;
                     if (id == PAD_SETUP::ID_ANALOG) {
                         m_Setup.m_Flag |= PAD_SETUP::FLAG_ANALOG;
                     }
                 }
                 break;
-            case 1:
+            case PAD_SETUP::STEP_MODE_CHECK:
                 if (scePadInfoMode(0, 0, InfoModeCurExID, 0) == 2) {
                     m_Setup.m_Flag |= PAD_SETUP::FLAG_MODE;
                 }
-                m_Setup.m_Step = 2;
+                m_Setup.m_Step = PAD_SETUP::STEP_MODE_SET;
                 break;
-            case 2:
+            case PAD_SETUP::STEP_MODE_SET:
                 if (scePadSetMainMode(0, 0, 1, 3) == 1) {
-                    m_Setup.m_Step = 3;
+                    m_Setup.m_Step = PAD_SETUP::STEP_MODE_WAIT;
                 }
                 break;
-            case 3:
+            case PAD_SETUP::STEP_MODE_WAIT:
                 switch (scePadGetReqState(0, 0)) {
                 case scePadReqStateFaild:
-                    m_Setup.m_Step = 2;
+                    m_Setup.m_Step = PAD_SETUP::STEP_MODE_SET;
                     break;
                 case scePadReqStateComplete:
-                    m_Setup.m_Step = 4;
+                    m_Setup.m_Step = PAD_SETUP::STEP_ALIGN_SET;
                     m_Setup.m_Flag |= PAD_SETUP::FLAG_MODE_SET;
                     break;
                 }
                 break;
-            case 4:
+            case PAD_SETUP::STEP_ALIGN_SET:
                 if (scePadSetActAlign(0, 0, m_Setup.m_Align)) {
-                    m_Setup.m_Step = 5;
+                    m_Setup.m_Step = PAD_SETUP::STEP_ALIGN_WAIT;
                 }
                 break;
-            case 5:
+            case PAD_SETUP::STEP_ALIGN_WAIT:
                 switch (scePadGetReqState(0, 0)) {
                 case scePadReqStateFaild:
-                    m_Setup.m_Step = 4;
+                    m_Setup.m_Step = PAD_SETUP::STEP_ALIGN_SET;
                     break;
                 case scePadReqStateComplete:
-                    m_Setup.m_Step = 6;
+                    m_Setup.m_Step = PAD_SETUP::STEP_PRESS_CHECK;
                     m_Setup.m_Flag |= PAD_SETUP::FLAG_ALIGN;
                     break;
                 }
                 break;
-            case 6:
+            case PAD_SETUP::STEP_PRESS_CHECK:
                 if (scePadInfoMode(0, 0, InfoModeCurID, 0) == PAD_SETUP::ID_ANALOG) {
                     m_Setup.m_Flag |= PAD_SETUP::FLAG_ANALOG;
                 }
-                m_Setup.m_Step = 7;
+                m_Setup.m_Step = PAD_SETUP::STEP_PRESS_SET;
                 break;
-            case 7:
+            case PAD_SETUP::STEP_PRESS_SET:
                 if (scePadInfoPressMode(0, 0)) {
                     if (scePadEnterPressMode(0, 0)) {
-                        m_Setup.m_Step = 8;
+                        m_Setup.m_Step = PAD_SETUP::STEP_PRESS_WAIT;
                         m_Setup.m_Flag |= PAD_SETUP::FLAG_PRESS;
                     }
                 } else {
-                    m_Setup.m_Step = 9;
+                    m_Setup.m_Step = PAD_SETUP::STEP_END;
                 }
                 break;
-            case 8:
+            case PAD_SETUP::STEP_PRESS_WAIT:
                 switch (scePadGetReqState(0, 0)) {
                 case scePadReqStateFaild:
-                    m_Setup.m_Step = 7;
+                    m_Setup.m_Step = PAD_SETUP::STEP_PRESS_SET;
                     break;
                 case scePadReqStateComplete:
-                    m_Setup.m_Step = 9;
+                    m_Setup.m_Step = PAD_SETUP::STEP_END;
                     break;
                 }
                 break;
-            case 9:
+            case PAD_SETUP::STEP_END:
                 m_Setup.m_Flag |= PAD_SETUP::FLAG_READY;
                 m_Setup.m_Id = scePadInfoMode(0, 0, InfoModeCurID, 0);
-                m_Setup.m_Step = 0;
+                m_Setup.m_Step = PAD_SETUP::STEP_FIND;
                 break;
             }
             m_Data.m_Button = 0xFFFF;
@@ -197,7 +197,7 @@ void classPAD_WORK::move() {
         m_Data.m_Stick = 0x80808080;
         if (m_State[0] == scePadStateDiscon) {
             m_Setup.m_Flag = 0;
-            m_Setup.m_Step = 0;
+            m_Setup.m_Step = PAD_SETUP::STEP_FIND;
         }
     }
     if (!(m_Setup.m_Flag & PAD_SETUP::FLAG_ANALOG)) {
@@ -212,89 +212,89 @@ void classPAD_WORK::move() {
         if (m_Setup2.m_Flag & PAD_SETUP::FLAG_READY) {
             if (m_Setup2.m_Id != scePadInfoMode(1, 0, InfoModeCurID, 0)) {
                 m_Setup2.m_Flag = 0;
-                m_Setup2.m_Step = 0;
+                m_Setup2.m_Step = PAD_SETUP::STEP_FIND;
             }
             scePadRead(1, 0, m_Data2.m_Byte);
         } else {
             switch (m_Setup2.m_Step) {
-            case 0:
+            case PAD_SETUP::STEP_FIND:
                 id = scePadInfoMode(1, 0, InfoModeCurID, 0);
                 if (id == PAD_SETUP::ID_DIGITAL || id == PAD_SETUP::ID_ANALOG) {
-                    m_Setup2.m_Step = 1;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_MODE_CHECK;
                     m_Setup2.m_Flag |= PAD_SETUP::FLAG_FOUND;
                     if (id == PAD_SETUP::ID_ANALOG) {
                         m_Setup2.m_Flag |= PAD_SETUP::FLAG_ANALOG;
                     }
                 }
                 break;
-            case 1:
+            case PAD_SETUP::STEP_MODE_CHECK:
                 if (scePadInfoMode(1, 0, InfoModeCurExID, 0) == 2) {
                     m_Setup2.m_Flag |= PAD_SETUP::FLAG_MODE;
                 }
-                m_Setup2.m_Step = 2;
+                m_Setup2.m_Step = PAD_SETUP::STEP_MODE_SET;
                 break;
-            case 2:
+            case PAD_SETUP::STEP_MODE_SET:
                 if (scePadSetMainMode(1, 0, 1, 3) == 1) {
-                    m_Setup2.m_Step = 3;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_MODE_WAIT;
                 }
                 break;
-            case 3:
+            case PAD_SETUP::STEP_MODE_WAIT:
                 switch (scePadGetReqState(1, 0)) {
                 case scePadReqStateFaild:
-                    m_Setup2.m_Step = 2;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_MODE_SET;
                     break;
                 case scePadReqStateComplete:
-                    m_Setup2.m_Step = 4;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_ALIGN_SET;
                     m_Setup2.m_Flag |= PAD_SETUP::FLAG_MODE_SET;
                     break;
                 }
                 break;
-            case 4:
+            case PAD_SETUP::STEP_ALIGN_SET:
                 if (scePadSetActAlign(1, 0, m_Setup2.m_Align)) {
-                    m_Setup2.m_Step = 5;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_ALIGN_WAIT;
                 }
                 break;
-            case 5:
+            case PAD_SETUP::STEP_ALIGN_WAIT:
                 switch (scePadGetReqState(1, 0)) {
                 case scePadReqStateFaild:
-                    m_Setup2.m_Step = 4;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_ALIGN_SET;
                     break;
                 case scePadReqStateComplete:
-                    m_Setup2.m_Step = 6;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_PRESS_CHECK;
                     m_Setup2.m_Flag |= PAD_SETUP::FLAG_ALIGN;
                     break;
                 }
                 break;
-            case 6:
+            case PAD_SETUP::STEP_PRESS_CHECK:
                 if (scePadInfoMode(1, 0, InfoModeCurID, 0) == PAD_SETUP::ID_ANALOG) {
                     m_Setup2.m_Flag |= PAD_SETUP::FLAG_ANALOG;
                 }
-                m_Setup2.m_Step = 7;
+                m_Setup2.m_Step = PAD_SETUP::STEP_PRESS_SET;
                 break;
-            case 7:
+            case PAD_SETUP::STEP_PRESS_SET:
                 if (scePadInfoPressMode(1, 0)) {
                     if (scePadEnterPressMode(1, 0)) {
-                        m_Setup2.m_Step = 8;
+                        m_Setup2.m_Step = PAD_SETUP::STEP_PRESS_WAIT;
                         m_Setup2.m_Flag |= PAD_SETUP::FLAG_PRESS;
                     }
                 } else {
-                    m_Setup2.m_Step = 9;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_END;
                 }
                 break;
-            case 8:
+            case PAD_SETUP::STEP_PRESS_WAIT:
                 switch (scePadGetReqState(1, 0)) {
                 case scePadReqStateFaild:
-                    m_Setup2.m_Step = 7;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_PRESS_SET;
                     break;
                 case scePadReqStateComplete:
-                    m_Setup2.m_Step = 9;
+                    m_Setup2.m_Step = PAD_SETUP::STEP_END;
                     break;
                 }
                 break;
-            case 9:
+            case PAD_SETUP::STEP_END:
                 m_Setup2.m_Flag |= PAD_SETUP::FLAG_READY;
                 m_Setup2.m_Id = scePadInfoMode(1, 0, InfoModeCurID, 0);
-                m_Setup2.m_Step = 0;
+                m_Setup2.m_Step = PAD_SETUP::STEP_FIND;
                 break;
             }
             m_Data2.m_Button = 0xFFFF;
@@ -304,7 +304,7 @@ void classPAD_WORK::move() {
         m_Data2.m_Stick = 0x80808080;
         if (m_State[1] == scePadStateDiscon) {
             m_Setup2.m_Flag = 0;
-            m_Setup2.m_Step = 0;
+            m_Setup2.m_Step = PAD_SETUP::STEP_FIND;
         }
     }
     if (!(m_Setup2.m_Flag & PAD_SETUP::FLAG_ANALOG)) {

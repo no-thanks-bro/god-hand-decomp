@@ -56,9 +56,9 @@ void cCockPlBar::roomInit() {
     m_LevelID.setAnim(0);
     m_LevelRate = 0.0f;
     m_Level = CoreSave.getGameLevel();
-    if (m_Level == 4) {
+    if (m_Level == GAME_LEVEL_4) {
         m_Level = 3;
-    } else if (m_Level == 5) {
+    } else if (m_Level == GAME_LEVEL_MAX) {
         m_Level = 4;
     }
     m_Level--;
@@ -259,9 +259,9 @@ void cCockPlBar::move() {
     }
     m_GodItemNum = CoreSave.getGodItemNum();
     u16 level = CoreSave.getGameLevel();
-    if (level == 4) {
+    if (level == GAME_LEVEL_4) {
         level = 3;
-    } else if (level == 5) {
+    } else if (level == GAME_LEVEL_MAX) {
         level = 4;
     }
     level--;

@@ -5124,7 +5124,7 @@ void pl00::R1_taunt() {
         if ((m_SeqFlag & SEQ_ATTACK1) && m_StateTimer) {
             m_StateTimer = 0;
             if (g_EmManage.SetEmAnger(*m_pPos, m_Rot.y, 15.0f, PI / 6.0f)) {
-                if (CoreSave.getGameLevel() != 5) {
+                if (CoreSave.getGameLevel() != GAME_LEVEL_MAX) {
                     g_HeatSys.AddHeatGage(12.0f, 0);
                     CoreSave.addGameLevelPoint(250);
                 } else {
@@ -8331,16 +8331,16 @@ void pl00::R1_catched04() {
         setCatchPos(em, cVec(-0.0822f, 0.0f, 0.0009f), 0, 0.0f);
         em->GetPlMotion((EM00_PLMOT_TYPE)11, 0.0f, 0.0f);
         switch (CoreSave.getGameLevel()) {
-        case 5:
+        case GAME_LEVEL_MAX:
             break;
         default:
-        case 1:
+        case GAME_LEVEL_1:
             m_WorkF[0] = 0.1f;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkF[0] = 0.2f;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkF[0] = 0.5f;
-        case 4:
+        case GAME_LEVEL_4:
             m_WorkF[0] = 0.5f;
             break;
         }
@@ -8362,16 +8362,16 @@ void pl00::R1_catched04() {
         setCatchPos(em, cVec(-0.0822f, 0.0f, 0.0009f), 0, 0.0f);
         em->GetPlMotion((EM00_PLMOT_TYPE)12, 0.0f, 0.0f);
         switch (CoreSave.getGameLevel()) {
-        case 5:
+        case GAME_LEVEL_MAX:
             break;
         default:
-        case 1:
+        case GAME_LEVEL_1:
             m_WorkF[0] = 0.1f;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkF[0] = 0.2f;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkF[0] = 0.5f;
-        case 4:
+        case GAME_LEVEL_4:
             m_WorkF[0] = 0.5f;
             break;
         }
@@ -10899,10 +10899,10 @@ int pl00::checkCommand(int isInAction) {
         checkClearFire();
         if (m_PushCross) {
             if (m_StickOnL && m_StickAngAbsL > 135.0f * (PI / 180.0f)) {
-                if (isComboEnd(5) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
+                if (isComboEnd(COMBO_BACK_CROSS) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                     return 0;
                 }
-                m_ComboNo = 5;
+                m_ComboNo = COMBO_BACK_CROSS;
                 m_ComboCnt = 0;
                 setRno(this, R0_MOVE, R1_COMBO, 0, 0);
                 return 1;
@@ -10911,20 +10911,20 @@ int pl00::checkCommand(int isInAction) {
                 setRno(this, R0_MOVE, R1_RUN_ATTACK, 0, 2);
                 return 1;
             }
-            if (isComboEnd(2) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
+            if (isComboEnd(COMBO_CROSS) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                 return 0;
             }
-            m_ComboNo = 2;
+            m_ComboNo = COMBO_CROSS;
             m_ComboCnt = 0;
             setRno(this, R0_MOVE, R1_COMBO, 0, 0);
             return 1;
         }
         if (m_PushTriangle) {
             if (m_StickOnL && m_StickAngAbsL > 135.0f * (PI / 180.0f)) {
-                if (isComboEnd(4) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
+                if (isComboEnd(COMBO_BACK_TRIANGLE) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                     return 0;
                 }
-                m_ComboNo = 4;
+                m_ComboNo = COMBO_BACK_TRIANGLE;
                 m_ComboCnt = 0;
                 setRno(this, R0_MOVE, R1_COMBO, 0, 0);
                 return 1;
@@ -10941,20 +10941,20 @@ int pl00::checkCommand(int isInAction) {
                 setRno(this, R0_MOVE, R1_DOWN_BLOW_NEXT, 0, 0);
                 return 1;
             }
-            if (isComboEnd(1) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
+            if (isComboEnd(COMBO_TRIANGLE) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                 return 0;
             }
-            m_ComboNo = 1;
+            m_ComboNo = COMBO_TRIANGLE;
             m_ComboCnt = 0;
             setRno(this, R0_MOVE, R1_COMBO, 0, 0);
             return 1;
         }
         if (m_PushSquare) {
             if (m_StickOnL && m_StickAngAbsL > 135.0f * (PI / 180.0f)) {
-                if (isComboEnd(3) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
+                if (isComboEnd(COMBO_BACK_SQUARE) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                     return 0;
                 }
-                m_ComboNo = 3;
+                m_ComboNo = COMBO_BACK_SQUARE;
                 m_ComboCnt = 0;
                 setRno(this, R0_MOVE, R1_COMBO, 0, 0);
                 return 1;
@@ -10963,11 +10963,11 @@ int pl00::checkCommand(int isInAction) {
                 setRno(this, R0_MOVE, R1_RUN_ATTACK, 0, 0);
                 return 1;
             }
-            if (isComboEnd(0) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
+            if (isComboEnd(COMBO_SQUARE) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                 return 0;
             }
-            if (m_ComboNo != 0) {
-                m_ComboNo = 0;
+            if (m_ComboNo != COMBO_SQUARE) {
+                m_ComboNo = COMBO_SQUARE;
                 m_ComboCnt = 0;
             }
             setRno(this, R0_MOVE, R1_COMBO, 0, 0);
@@ -11338,7 +11338,7 @@ cActionButtonUnit *pl00::moveGodReel() {
             num1++;
         }
     }
-    if (!CoreSave.isHard() && CoreSave.getGameLevel() >= 2 &&
+    if (!CoreSave.isHard() && CoreSave.getGameLevel() >= GAME_LEVEL_2 &&
         (Sys.m_Stage != 0 || (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM && bitTest(g_CasinoWork.m_Flag, CasinoWork::BIT_LAST_BATTLE)))) {
         list1[num1].m_Skill = COMMAND_GROVEL;
         num1++;
@@ -11385,7 +11385,7 @@ cActionButtonUnit *pl00::moveGodReel() {
             num3++;
         }
     }
-    if (Sys.m_Language == cSys::LANGUAGE_JP && CoreSave.getGameLevel() >= 3) {
+    if (Sys.m_Language == cSys::LANGUAGE_JP && CoreSave.getGameLevel() >= GAME_LEVEL_3) {
         list3[num3].m_Skill = COMMAND_DEAD_PAN;
         num3++;
     }
@@ -13803,7 +13803,7 @@ void pl00::addDodge() {
     if (m_DodgeCnt > 1) {
         gage = 0.5f;
     }
-    if (CoreSave.getGameLevel() == 5) {
+    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
         gage *= 0.5f;
     }
     g_HeatSys.AddHeatGage(gage, 0);
@@ -14746,32 +14746,32 @@ int pl00::isComboEnd(int no) {
         if (g_HeatSys.m_HeatMode) {
             return 0;
         }
-        if (m_ComboNo == 0 && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
+        if (m_ComboNo == COMBO_SQUARE && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
             return 1;
         }
         return 0;
     case 1:
-        if (m_ComboNo == 1 && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
+        if (m_ComboNo == COMBO_TRIANGLE && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
             return 1;
         }
         return 0;
     case 2:
-        if (m_ComboNo == 2 && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
+        if (m_ComboNo == COMBO_CROSS && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
             return 1;
         }
         return 0;
     case 3:
-        if (m_ComboNo == 3 && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
+        if (m_ComboNo == COMBO_BACK_SQUARE && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
             return 1;
         }
         return 0;
     case 4:
-        if (m_ComboNo == 4 && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
+        if (m_ComboNo == COMBO_BACK_TRIANGLE && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
             return 1;
         }
         return 0;
     case 5:
-        if (m_ComboNo == 5 && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
+        if (m_ComboNo == COMBO_BACK_CROSS && m_ComboCnt >= CoreSave.getComboMax(m_ComboNo)) {
             return 1;
         }
         return 0;
@@ -14788,17 +14788,17 @@ int pl00::addDamage(int damage) {
     f32 rate;
     switch (CoreSave.getGameLevel()) {
     default:
-    case 1:
+    case GAME_LEVEL_1:
         rate = 0.6f;
         break;
-    case 2:
+    case GAME_LEVEL_2:
         rate = 0.8f;
         break;
-    case 3:
-    case 4:
+    case GAME_LEVEL_3:
+    case GAME_LEVEL_4:
         rate = 1.0f;
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         rate = 1.2f;
         break;
     }

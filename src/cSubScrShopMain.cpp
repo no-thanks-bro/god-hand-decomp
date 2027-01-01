@@ -509,7 +509,7 @@ void cSubScrShopMain::moveSkill() {
             if (pData) {
                 int isSet = 0;
                 for (u16 j = 0; j < (u16)CoreSave.getComboST(); j++) {
-                    if (pData->m_SkillNo == CoreSave.getCombo(0, j)) {
+                    if (pData->m_SkillNo == CoreSave.getCombo(COMBO_SQUARE, j)) {
                         isSet = 1;
                     }
                 }
@@ -1026,12 +1026,12 @@ void cSubScrShopMain::controlList(u32 num) {
                         case 16:
                             CoreSave.addComboST(ShopItemTbl[m_LineNo[m_Line]].m_Num);
                             g_SkillList.AddSkill(PL_SKILL_LOW_KICK_1, cSkillListManager::SKILL_NEW);
-                            CoreSave.setCombo(0, 4, PL_SKILL_LOW_KICK_1, 0);
+                            CoreSave.setCombo(COMBO_SQUARE, 4, PL_SKILL_LOW_KICK_1, 0);
                             break;
                         case 17:
                             CoreSave.addComboST(ShopItemTbl[m_LineNo[m_Line]].m_Num);
                             g_SkillList.AddSkill(PL_SKILL_LEFT_ROUNDHOUSE, cSkillListManager::SKILL_NEW);
-                            CoreSave.setCombo(0, 5, PL_SKILL_LEFT_ROUNDHOUSE, 0);
+                            CoreSave.setCombo(COMBO_SQUARE, 5, PL_SKILL_LEFT_ROUNDHOUSE, 0);
                             break;
                         }
                         break;

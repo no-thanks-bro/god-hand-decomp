@@ -125,40 +125,40 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     case APP_FEAR:
     default:
         setRno(this, R0_MOVE, MOVE_FEAR, 0, 0);
-        setMotionInfo(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_FEAR] + (u32)m_pData, m_pData[DATA_FEAR + 1] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case APP_WAIT:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 0);
-        setMotionInfo(this, m_pData[48] + (u32)m_pData, m_pData[49] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_WAIT] + (u32)m_pData, m_pData[DATA_WAIT + 1] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case APP_WAIT + 1:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 1);
-        setMotionInfo(this, m_pData[50] + (u32)m_pData, m_pData[51] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_WAIT_1] + (u32)m_pData, m_pData[DATA_WAIT_1 + 1] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case APP_WAIT + 2:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 2);
-        setMotionInfo(this, m_pData[52] + (u32)m_pData, m_pData[53] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_WAIT_2] + (u32)m_pData, m_pData[DATA_WAIT_2 + 1] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case APP_WAIT + 3:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 3);
-        setMotionInfo(this, m_pData[54] + (u32)m_pData, m_pData[55] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_WAIT_3] + (u32)m_pData, m_pData[DATA_WAIT_3 + 1] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case APP_FEAR_STAY:
         setRno(this, R0_MOVE, MOVE_FEAR, 0, 1);
-        setMotionInfo(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_FEAR] + (u32)m_pData, m_pData[DATA_FEAR + 1] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case APP_POISON:
         setRno(this, R0_MOVE, MOVE_POISON, 0, 0);
-        setMotionInfo(this, m_pData[68] + (u32)m_pData, m_pData[69] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_POISON] + (u32)m_pData, m_pData[DATA_POISON + 1] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case APP_FIRE:
         setRno(this, R0_MOVE, MOVE_FIRE, 0, 0);
-        setMotionInfo(this, m_pData[72] + (u32)m_pData, m_pData[73] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_FIRE] + (u32)m_pData, m_pData[DATA_FIRE + 1] + (u32)m_pData, 0, 1.0f, 0.0f, 0);
         break;
     case APP_SWITCH:
         initHp(200);
         setRno(this, R0_MOVE, MOVE_SWITCH, 0, 0);
-        setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_STAND] + (u32)m_pData, m_pData[DATA_STAND + 1] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         MESH *pMesh;
         pMesh = getMeshPtr("z_mask00");
         if (pMesh) {
@@ -172,7 +172,7 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     case APP_SINK:
         m_WorkTime[1] = m_WorkTime[0] = 30.0f;
         setRno(this, R0_MOVE, MOVE_SINK, 0, 0);
-        setMotionInfo(this, m_pData[90] + (u32)m_pData, m_pData[91] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_SINK] + (u32)m_pData, m_pData[DATA_SINK + 1] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         m_pWeapon = (cOmWeapon *)CreateObj(OBJ_ID_OMB1, OBJ_ID_NONE);
         if (m_pWeapon) {
             cVec pos;
@@ -193,28 +193,28 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         break;
     case APP_WAIT_4:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 4);
-        setMotionInfo(this, m_pData[82] + (u32)m_pData, m_pData[83] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_WAIT_4] + (u32)m_pData, m_pData[DATA_WAIT_4 + 1] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
     case APP_09:
         setRno(this, R0_MOVE, MOVE_09, 0, 0);
-        setMotionInfo(this, m_pData[90] + (u32)m_pData, m_pData[91] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_SINK] + (u32)m_pData, m_pData[DATA_SINK + 1] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
     case APP_ESCAPE_DIE:
         setRno(this, R0_MOVE, MOVE_ESCAPE_DIE, 0, 0);
-        setMotionInfo(this, m_pData[96] + (u32)m_pData, m_pData[97] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_ESCAPE_DIE] + (u32)m_pData, m_pData[DATA_ESCAPE_DIE + 1] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
     case APP_STAND:
         setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
-        setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_STAND] + (u32)m_pData, m_pData[DATA_STAND + 1] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
     case APP_WAIT_ENEMY:
         setRno(this, R0_MOVE, MOVE_WAIT_ENEMY, 0, 0);
-        setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_STAND] + (u32)m_pData, m_pData[DATA_STAND + 1] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         m_EmaFlag |= EMA_NO_THANK;
         break;
     case APP_12:
         setRno(this, R0_MOVE, MOVE_12, 0, 0);
-        setMotionInfo(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, m_pData[DATA_STAND] + (u32)m_pData, m_pData[DATA_STAND + 1] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
         break;
     }
     moveMotion(this);
@@ -456,7 +456,7 @@ void cEma2::checkDamage() {
                 hp = 0;
             }
             setHp(hp);
-            Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_HIT, *this, 0, 0, 0, 0);
             cParts *pParts = getParts(4);
             if (pParts) {
                 SetEffectPos((eEffDataType)0x58, (eEffId)0x10, 0, *pParts->m_pPos, 1.0f, -1);
@@ -465,13 +465,13 @@ void cEma2::checkDamage() {
                 m_MutekiTime = 8.0f;
             }
             if (hp <= 0) {
-                if (m_SeqFlag & 2) {
+                if (m_SeqFlag & SEQ_SIT) {
                     setRno(this, R0_DIE, DIE_SIT, 0, 0);
                 } else {
                     setRno(this, R0_DIE, DIE_MOTION, 0, 0);
                 }
             } else {
-                if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & 2)) {
+                if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & SEQ_SIT)) {
                     setRno(this, R0_DAMAGE, DAMAGE_SIT, 0, 0);
                 } else {
                     setRno(this, R0_DAMAGE, DAMAGE_MOTION, 0, 0);
@@ -505,7 +505,7 @@ void cEma2::R1_move_thank() {
     }
     switch (m_Rno2) {
     case THANK_SIT:
-        SetMotion(this, m_pData[18] + (u32)m_pData, m_pData[19] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_SIT_DOWN] + (u32)m_pData, m_pData[DATA_SIT_DOWN + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case THANK_SIT + 1:
         if (moveMotion(this)) {
@@ -515,7 +515,7 @@ void cEma2::R1_move_thank() {
         Add_nullspeed(this);
         break;
     case THANK_FEAR:
-        SetMotion(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_FEAR] + (u32)m_pData, m_pData[DATA_FEAR + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case THANK_FEAR + 1:
         m_EmaFlag |= EMA_FAR_FADE;
@@ -531,10 +531,10 @@ void cEma2::R1_move_thank() {
         }
         break;
     case THANK_STAND_UP:
-        SetMotion(this, m_pData[12] + (u32)m_pData, m_pData[13] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_STAND_UP] + (u32)m_pData, m_pData[DATA_STAND_UP + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case THANK_STAND_UP + 1:
-        if (!(m_SeqFlag & 2)) {
+        if (!(m_SeqFlag & SEQ_SIT)) {
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
         }
         if (moveMotion(this)) {
@@ -553,19 +553,19 @@ void cEma2::R1_move_thank() {
             switch (irand() % 3) {
             case 0:
             default:
-                motion = m_pData[56] + (u32)m_pData;
+                motion = m_pData[DATA_THANK] + (u32)m_pData;
                 break;
             case 1:
-                motion = m_pData[58] + (u32)m_pData;
+                motion = m_pData[DATA_THANK_2] + (u32)m_pData;
                 break;
             case 2:
-                motion = m_pData[60] + (u32)m_pData;
+                motion = m_pData[DATA_THANK_3] + (u32)m_pData;
                 break;
             }
         } else {
-            motion = m_pData[56] + (u32)m_pData;
+            motion = m_pData[DATA_THANK] + (u32)m_pData;
         }
-        Snd.SeCall(SE_BLK_EM, 0x5D, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_THANK, *this, 0, 0, 0, 0);
         SetMotion(this, motion, motion, 10, 0.0f, 0, 0);
         m_Rno2++;
     case THANK_LOOK + 1:
@@ -579,7 +579,7 @@ void cEma2::R1_move_thank() {
         Add_nullspeed(this);
         break;
     case THANK_GIVE:
-        SetMotion(this, m_pData[62] + (u32)m_pData, m_pData[63] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_GIVE] + (u32)m_pData, m_pData[DATA_GIVE + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case THANK_GIVE + 1:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
@@ -588,7 +588,7 @@ void cEma2::R1_move_thank() {
         }
         calcNullPart();
         Add_nullspeed(this);
-        if ((m_SeqFlag & 1) && !m_pItem) {
+        if ((m_SeqFlag & SEQ_GIVE) && !m_pItem) {
             m_pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, (eObjId)m_DropItem, 0);
             if (m_pItem) {
                 cVec pos;
@@ -602,7 +602,7 @@ void cEma2::R1_move_thank() {
         }
         break;
     case THANK_HOLD:
-        SetMotion(this, m_pData[64] + (u32)m_pData, m_pData[65] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_HOLD] + (u32)m_pData, m_pData[DATA_HOLD + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case THANK_HOLD + 1:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
@@ -614,7 +614,7 @@ void cEma2::R1_move_thank() {
         }
         break;
     case THANK_END:
-        SetMotion(this, m_pData[66] + (u32)m_pData, m_pData[67] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_GIVE_END] + (u32)m_pData, m_pData[DATA_GIVE_END + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case THANK_END + 1:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
@@ -630,7 +630,7 @@ void cEma2::R1_move_thank() {
 void cEma2::R1_move_stand() {
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_STAND] + (u32)m_pData, m_pData[DATA_STAND + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_WorkVec[0] = *m_pPos;
         m_Rno2++;
     case 1:
@@ -650,12 +650,12 @@ void cEma2::R1_move_fear() {
     }
     g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
-    case 0:
+    case FEAR_SIT:
         m_EmaFlag &= ~EMA_FAR_FADE;
-        SetMotion(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_FEAR] + (u32)m_pData, m_pData[DATA_FEAR + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_WorkVec[0] = *m_pPos;
         m_Rno2++;
-    case 1:
+    case FEAR_SIT + 1:
         m_EmaFlag |= EMA_SIT;
         m_pPos->x = m_pPos->x * 0.99f + m_WorkVec[0].x * 0.01f;
         m_pPos->z = m_pPos->z * 0.99f + m_WorkVec[0].z * 0.01f;
@@ -665,29 +665,29 @@ void cEma2::R1_move_fear() {
         if (!(m_EmaFlag & EMA_NO_THANK)) {
             if (m_Set.m_AppPattern != APP_FEAR_STAY) {
                 if (m_TgtDistSq < 16.0f && isSeePlayer()) {
-                    m_Rno2 = 2;
+                    m_Rno2 = FEAR_STAND_UP;
                 }
                 if (!isEnemy) {
-                    m_Rno2 = 2;
+                    m_Rno2 = FEAR_STAND_UP;
                 }
             }
             if (m_EmaFlag & EMA_ESCAPE) {
-                m_Rno2 = 2;
+                m_Rno2 = FEAR_STAND_UP;
             }
             if (m_VoiceTime <= 0.0f) {
                 m_VoiceTime = fRand0_1() * 90.0f + 90.0f;
                 if (isEnemy) {
-                    Snd.SeCall(SE_BLK_EM, 0x5A, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_EM, VOICE_HELP, *this, 0, 0, 0, 0);
                 }
             }
         }
         break;
-    case 2:
-        SetMotion(this, m_pData[12] + (u32)m_pData, m_pData[13] + (u32)m_pData, 10, 0.0f, 0, 0);
+    case FEAR_STAND_UP:
+        SetMotion(this, m_pData[DATA_STAND_UP] + (u32)m_pData, m_pData[DATA_STAND_UP + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Set.m_AppPattern = APP_FEAR;
         m_EmaFlag &= ~EMA_FAR_FADE;
         m_Rno2++;
-    case 3:
+    case FEAR_STAND_UP + 1:
         if (moveMotion(this)) {
             if (capVu0MagnitudeSqXZ(m_EscPos, *m_pPos) < 1.0f) {
                 f32 height = m_EscPos.y - m_pPos->y;
@@ -720,24 +720,24 @@ void cEma2::R1_move_wait() {
         switch (m_Rno3) {
         case 0:
         default:
-            motion = m_pData[48] + (u32)m_pData;
-            seq = m_pData[49] + (u32)m_pData;
+            motion = m_pData[DATA_WAIT] + (u32)m_pData;
+            seq = m_pData[DATA_WAIT + 1] + (u32)m_pData;
             break;
         case 1:
-            motion = m_pData[50] + (u32)m_pData;
-            seq = m_pData[51] + (u32)m_pData;
+            motion = m_pData[DATA_WAIT_1] + (u32)m_pData;
+            seq = m_pData[DATA_WAIT_1 + 1] + (u32)m_pData;
             break;
         case 2:
-            motion = m_pData[52] + (u32)m_pData;
-            seq = m_pData[53] + (u32)m_pData;
+            motion = m_pData[DATA_WAIT_2] + (u32)m_pData;
+            seq = m_pData[DATA_WAIT_2 + 1] + (u32)m_pData;
             break;
         case 3:
-            motion = m_pData[54] + (u32)m_pData;
-            seq = m_pData[55] + (u32)m_pData;
+            motion = m_pData[DATA_WAIT_3] + (u32)m_pData;
+            seq = m_pData[DATA_WAIT_3 + 1] + (u32)m_pData;
             break;
         case 4:
-            motion = m_pData[82] + (u32)m_pData;
-            seq = m_pData[83] + (u32)m_pData;
+            motion = m_pData[DATA_WAIT_4] + (u32)m_pData;
+            seq = m_pData[DATA_WAIT_4 + 1] + (u32)m_pData;
             break;
         }
         SetMotion(this, motion, seq, 10, 0.0f, 0, 0);
@@ -764,18 +764,18 @@ void cEma2::R1_move_wait() {
 inline void setRunMotion(cEma2 *em) {
     if (em->m_Hp < em->m_HpMax) {
         if (em->m_EmKind != OBJ_ID_EMA7 && em->m_EmKind != OBJ_ID_EMAB) {
-            SetMotion(em, em->m_pData[46] + (u32)em->m_pData, em->m_pData[47] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+            SetMotion(em, em->m_pData[cEma2::DATA_RUN_HURT] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN_HURT + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
         } else {
-            SetMotion(em, em->m_pData[16] + (u32)em->m_pData, em->m_pData[17] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+            SetMotion(em, em->m_pData[cEma2::DATA_RUN_2] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN_2 + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
         }
     } else if (em->m_EmKind != OBJ_ID_EMA7 && em->m_EmKind != OBJ_ID_EMAB) {
         if (irand() & 1) {
-            SetMotion(em, em->m_pData[14] + (u32)em->m_pData, em->m_pData[15] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+            SetMotion(em, em->m_pData[cEma2::DATA_RUN] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
         } else {
-            SetMotion(em, em->m_pData[16] + (u32)em->m_pData, em->m_pData[17] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+            SetMotion(em, em->m_pData[cEma2::DATA_RUN_2] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN_2 + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
         }
     } else {
-        SetMotion(em, em->m_pData[14] + (u32)em->m_pData, em->m_pData[15] + (u32)em->m_pData, 10, 0.0f, 0, 0);
+        SetMotion(em, em->m_pData[cEma2::DATA_RUN] + (u32)em->m_pData, em->m_pData[cEma2::DATA_RUN + 1] + (u32)em->m_pData, 10, 0.0f, 0, 0);
     }
 }
 
@@ -787,15 +787,15 @@ void cEma2::R1_move_escape() {
         getRoutePos(m_NextPos);
     }
     switch (m_Rno2) {
-    case 0:
+    case ESCAPE_RUN:
         setRunMotion(this);
-        Snd.SeCall(SE_BLK_EM, 0x5A, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_HELP, *this, 0, 0, 0, 0);
         m_Rno2++;
-    case 1:
+    case ESCAPE_RUN + 1:
         SetTgtTurn(m_NextPos, PI / 32.0f);
         if (moveMotion(this) && !(m_EmaFlag & EMA_STUMBLED) && dist > 100.0f) {
             if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB && !(irand() & 7)) {
-                m_Rno2 = 2;
+                m_Rno2 = ESCAPE_STUMBLE;
                 m_EmaFlag |= EMA_STUMBLED;
             }
         }
@@ -809,14 +809,14 @@ void cEma2::R1_move_escape() {
             }
         }
         break;
-    case 2:
-        SetMotion(this, m_pData[94] + (u32)m_pData, m_pData[95] + (u32)m_pData, 10, 0.0f, 0, 0);
-        Snd.SeCall(SE_BLK_EM, 0x5C, *this, 0, 0, 0, 0);
+    case ESCAPE_STUMBLE:
+        SetMotion(this, m_pData[DATA_STUMBLE] + (u32)m_pData, m_pData[DATA_STUMBLE + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_PAIN, *this, 0, 0, 0, 0);
         m_Rno2++;
-    case 3:
+    case ESCAPE_STUMBLE + 1:
         SetTgtTurn(m_NextPos, PI / 32.0f);
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ESCAPE_RUN;
         }
         calcNullPart();
         Add_nullspeed(this);
@@ -827,29 +827,29 @@ void cEma2::R1_move_escape() {
 void cEma2::R1_move_poison() {
     g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
-    case 0:
+    case POISON_LIE:
         m_EmaFlag |= EMA_FAR_FADE;
-        SetMotion(this, m_pData[68] + (u32)m_pData, m_pData[69] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_POISON] + (u32)m_pData, m_pData[DATA_POISON + 1] + (u32)m_pData, 0, 0.0f, 0, 0);
         m_WorkTime[0] = 10.0f;
         m_Rno2++;
-    case 1:
+    case POISON_LIE + 1:
         moveMotion(this);
         calcNullPart();
         Add_nullspeed(this);
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
-            Snd.SeCall(SE_BLK_2, 0x60, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, SE2_SUFFER, *this, 0, 0, 0, 0);
             m_WorkTime[0] = fRand0_1() * 60.0f + 90.0f;
         }
         break;
-    case 2:
+    case POISON_DIE:
         m_Hp = 0;
-        SetMotion(this, m_pData[70] + (u32)m_pData, m_pData[71] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_POISON_DIE] + (u32)m_pData, m_pData[DATA_POISON_DIE + 1] + (u32)m_pData, 0, 0.0f, 0, 0);
         setDeadFlag();
         CoreSave.addKillNpcNum();
-        Snd.SeCall(SE_BLK_EM, 0x5F, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_DIE, *this, 0, 0, 0, 0);
         m_Rno2++;
-    case 3:
+    case POISON_DIE + 1:
         moveMotion(this);
         calcNullPart();
         Add_nullspeed(this);
@@ -862,7 +862,7 @@ void cEma2::R1_move_fire() {
     switch (m_Rno2) {
     case 0:
         m_EmaFlag |= EMA_NO_FADE;
-        SetMotion(this, m_pData[72] + (u32)m_pData, m_pData[73] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_FIRE] + (u32)m_pData, m_pData[DATA_FIRE + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_WorkTime[0] = 10.0f;
         m_Rno2++;
     case 1:
@@ -875,7 +875,7 @@ void cEma2::R1_move_fire() {
     if (isFire()) {
         m_WorkTime[0] -= m_MotionSpeed;
         if (m_WorkTime[0] <= 0.0f) {
-            Snd.SeCall(SE_BLK_2, 0x60, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, SE2_SUFFER, *this, 0, 0, 0, 0);
             m_WorkTime[0] = fRand0_1() * 30.0f + 60.0f;
         }
     } else {
@@ -890,7 +890,7 @@ void cEma2::R1_move_switch() {
     m_EscPos = *m_pPos;
     switch (m_Rno2) {
     case SWITCH_WAIT:
-        SetMotion(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_STAND] + (u32)m_pData, m_pData[DATA_STAND + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case SWITCH_WAIT + 1:
         moveMotion(this);
@@ -902,7 +902,7 @@ void cEma2::R1_move_switch() {
         break;
     case SWITCH_GO:
         setRunMotion(this);
-        Snd.SeCall(SE_BLK_EM, 0x5A, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_HELP, *this, 0, 0, 0, 0);
         m_VoiceTime = fRand0_1() * 90.0f + 90.0f;
         m_Rno2++;
     case SWITCH_GO + 1:
@@ -930,7 +930,7 @@ void cEma2::R1_move_switch() {
         }
         break;
     case SWITCH_PUSH:
-        SetMotion(this, m_pData[78] + (u32)m_pData, m_pData[79] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_PUSH] + (u32)m_pData, m_pData[DATA_PUSH + 1] + (u32)m_pData, 3, 0.0f, 0, 0);
         m_Rno2++;
     case SWITCH_PUSH + 1:
         m_WorkVec[0].x = -9.558f;
@@ -945,7 +945,7 @@ void cEma2::R1_move_switch() {
         Add_nullspeed(this);
         break;
     case SWITCH_LOOK:
-        SetMotion(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_STAND] + (u32)m_pData, m_pData[DATA_STAND + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_WorkTime[0] = 90.0f;
         m_Rno2++;
     case SWITCH_LOOK + 1:
@@ -959,7 +959,7 @@ void cEma2::R1_move_switch() {
         break;
     case SWITCH_RETURN:
         setRunMotion(this);
-        Snd.SeCall(SE_BLK_EM, 0x5A, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_HELP, *this, 0, 0, 0, 0);
         m_Rno2++;
     case SWITCH_RETURN + 1:
         searchRoute(*Getplayer()->m_pPos, 1);
@@ -978,10 +978,10 @@ void cEma2::R1_move_switch() {
         }
         break;
     case SWITCH_KISS:
-        SetMotion(this, m_pData[84] + (u32)m_pData, m_pData[85] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_KISS] + (u32)m_pData, m_pData[DATA_KISS + 1] + (u32)m_pData, 3, 0.0f, 0, 0);
         m_StateCount = 15;
         m_EmaFlag |= EMA_KISS;
-        Snd.SeCall(SE_BLK_2, 0x33, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, SE2_KISS, *this, 0, 0, 0, 0);
         m_Rno2++;
     case SWITCH_KISS + 1:
         if (m_StateCount) {
@@ -995,7 +995,7 @@ void cEma2::R1_move_switch() {
         Add_nullspeed(this);
         break;
     case SWITCH_KISS_END:
-        SetMotion(this, m_pData[86] + (u32)m_pData, m_pData[87] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_KISS_END] + (u32)m_pData, m_pData[DATA_KISS_END + 1] + (u32)m_pData, 3, 0.0f, 0, 0);
         m_Rno2++;
     case SWITCH_KISS_END + 1:
         if (moveMotion(this)) {
@@ -1005,7 +1005,7 @@ void cEma2::R1_move_switch() {
         Add_nullspeed(this);
         break;
     case SWITCH_END:
-        SetMotion(this, m_pData[56] + (u32)m_pData, m_pData[57] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_THANK] + (u32)m_pData, m_pData[DATA_THANK + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case SWITCH_END + 1:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
@@ -1015,7 +1015,7 @@ void cEma2::R1_move_switch() {
         Add_nullspeed(this);
         break;
     case SWITCH_SIT:
-        SetMotion(this, m_pData[18] + (u32)m_pData, m_pData[19] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_SIT_DOWN] + (u32)m_pData, m_pData[DATA_SIT_DOWN + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case SWITCH_SIT + 1:
         m_MutekiTime = 3.0f;
@@ -1027,11 +1027,11 @@ void cEma2::R1_move_switch() {
         Add_nullspeed(this);
         if (m_VoiceTime <= 0.0f) {
             m_VoiceTime = fRand0_1() * 90.0f + 90.0f;
-            Snd.SeCall(SE_BLK_EM, 0x5A, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_EM, VOICE_HELP, *this, 0, 0, 0, 0);
         }
         break;
     case SWITCH_FEAR:
-        SetMotion(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_FEAR] + (u32)m_pData, m_pData[DATA_FEAR + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_StateTimer = 15;
         m_Rno2++;
     case SWITCH_FEAR + 1:
@@ -1055,11 +1055,11 @@ void cEma2::R1_move_switch() {
         }
         if (m_VoiceTime <= 0.0f) {
             m_VoiceTime = fRand0_1() * 90.0f + 90.0f;
-            Snd.SeCall(SE_BLK_EM, 0x5A, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_EM, VOICE_HELP, *this, 0, 0, 0, 0);
         }
         break;
     case SWITCH_STAND_UP:
-        SetMotion(this, m_pData[12] + (u32)m_pData, m_pData[13] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_STAND_UP] + (u32)m_pData, m_pData[DATA_STAND_UP + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case SWITCH_STAND_UP + 1:
         if (moveMotion(this)) {
@@ -1077,19 +1077,19 @@ void cEma2::R1_move_sink() {
     g_CollSolidManage.SetActive(this, false);
     m_IKFlag |= IK_OFF;
     switch (m_Rno2) {
-    case 0:
-        SetMotion(this, m_pData[90] + (u32)m_pData, m_pData[91] + (u32)m_pData, 3, 0.0f, 0, 0);
+    case SINK_WAIT:
+        SetMotion(this, m_pData[DATA_SINK] + (u32)m_pData, m_pData[DATA_SINK + 1] + (u32)m_pData, 3, 0.0f, 0, 0);
         m_Rno2++;
-    case 1:
+    case SINK_WAIT + 1:
         moveMotion(this);
         break;
-    case 2:
-        SetMotion(this, m_pData[92] + (u32)m_pData, m_pData[93] + (u32)m_pData, 3, 0.0f, 0, 0);
+    case SINK_HIT:
+        SetMotion(this, m_pData[DATA_SINK_HIT] + (u32)m_pData, m_pData[DATA_SINK_HIT + 1] + (u32)m_pData, 3, 0.0f, 0, 0);
         m_Hp -= 50;
         m_Rno2++;
-    case 3:
+    case SINK_HIT + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = SINK_WAIT;
         }
         break;
     }
@@ -1101,12 +1101,12 @@ void cEma2::R1_move_sink() {
     }
     m_WorkTime[0] -= m_MotionSpeed;
     if (m_WorkTime[0] <= 0.0f) {
-        Snd.SeCall(SE_BLK_2, 0x60, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, SE2_SUFFER, *this, 0, 0, 0, 0);
         m_WorkTime[0] = fRand0_1() * 60.0f + 90.0f;
     }
     m_WorkTime[1] -= m_MotionSpeed;
     if (m_WorkTime[1] <= 0.0f) {
-        Snd.SeCall(SE_BLK_2, 0x51, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, SE2_SINK, *this, 0, 0, 0, 0);
         m_WorkTime[1] = fRand0_1() * 4.0f + 8.0f;
     }
 }
@@ -1117,7 +1117,7 @@ void cEma2::R1_move_09() {
     g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[90] + (u32)m_pData, m_pData[91] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_SINK] + (u32)m_pData, m_pData[DATA_SINK + 1] + (u32)m_pData, 3, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
@@ -1130,26 +1130,26 @@ void cEma2::R1_move_escapeDie() {
     m_EmaFlag |= EMA_NO_WALL | EMA_NO_GROUND;
     g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
-    case 0:
-        SetMotion(this, m_pData[96] + (u32)m_pData, m_pData[97] + (u32)m_pData, 3, 0.0f, 0, 0);
+    case ESCAPE_DIE_WAIT:
+        SetMotion(this, m_pData[DATA_ESCAPE_DIE] + (u32)m_pData, m_pData[DATA_ESCAPE_DIE + 1] + (u32)m_pData, 3, 0.0f, 0, 0);
         m_Rno2++;
-    case 1:
+    case ESCAPE_DIE_WAIT + 1:
         moveMotion(this);
         calcNullPart();
         Add_nullspeed(this);
         if (m_EmaFlag & EMA_ESCAPE) {
             m_Hp = 0;
-            m_Rno2 = 2;
+            m_Rno2 = ESCAPE_DIE_DIE;
         }
         break;
-    case 2:
-        SetMotion(this, m_pData[98] + (u32)m_pData, m_pData[99] + (u32)m_pData, 3, 0.0f, 0, 0);
+    case ESCAPE_DIE_DIE:
+        SetMotion(this, m_pData[DATA_ESCAPE_DIE_END] + (u32)m_pData, m_pData[DATA_ESCAPE_DIE_END + 1] + (u32)m_pData, 3, 0.0f, 0, 0);
         setDeadFlag();
         CoreSave.addKillNpcNum();
-        SetMotion(this, m_pData[36] + (u32)m_pData, m_pData[37] + (u32)m_pData, 5, 0.0f, 0, 0);
-        Snd.SeCall(SE_BLK_EM, 0x5F, *this, 0, 0, 0, 0);
+        SetMotion(this, m_pData[DATA_DIE] + (u32)m_pData, m_pData[DATA_DIE + 1] + (u32)m_pData, 5, 0.0f, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_DIE, *this, 0, 0, 0, 0);
         m_Rno2++;
-    case 3:
+    case ESCAPE_DIE_DIE + 1:
         if (moveMotion(this)) {
             setRno(this, R0_DIE, DIE_FADE, 0, 0);
         }
@@ -1161,11 +1161,11 @@ void cEma2::R1_move_escapeDie() {
 
 void cEma2::R1_move_waitEnemy() {
     switch (m_Rno2) {
-    case 0:
+    case WAIT_ENEMY_STAND:
         m_Set.m_AppPattern = APP_FEAR_STAY;
-        SetMotion(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_STAND] + (u32)m_pData, m_pData[DATA_STAND + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
-    case 1:
+    case WAIT_ENEMY_STAND + 1:
         moveMotion(this);
         calcNullPart();
         Add_nullspeed(this);
@@ -1173,11 +1173,11 @@ void cEma2::R1_move_waitEnemy() {
             m_Rno2++;
         }
         break;
-    case 2:
-        SetMotion(this, m_pData[18] + (u32)m_pData, m_pData[19] + (u32)m_pData, 10, 0.0f, 0, 0);
+    case WAIT_ENEMY_SIT:
+        SetMotion(this, m_pData[DATA_SIT_DOWN] + (u32)m_pData, m_pData[DATA_SIT_DOWN + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_EmaFlag |= EMA_SIT;
         m_Rno2++;
-    case 3:
+    case WAIT_ENEMY_SIT + 1:
         m_EmaFlag |= EMA_FAR_FADE;
         if (moveMotion(this)) {
             setRno(this, R0_MOVE, MOVE_FEAR, 0, 0);
@@ -1191,7 +1191,7 @@ void cEma2::R1_move_waitEnemy() {
 void cEma2::R1_move_12() {
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[54] + (u32)m_pData, m_pData[55] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_WAIT_3] + (u32)m_pData, m_pData[DATA_WAIT_3 + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
@@ -1219,13 +1219,13 @@ void cEma2::R1_damage_motion() {
         u32 motion;
         u32 seq;
         if (irand() & 1) {
-            motion = m_pData[20] + (u32)m_pData;
-            seq = m_pData[21] + (u32)m_pData;
+            motion = m_pData[DATA_DAMAGE] + (u32)m_pData;
+            seq = m_pData[DATA_DAMAGE + 1] + (u32)m_pData;
         } else {
-            motion = m_pData[22] + (u32)m_pData;
-            seq = m_pData[23] + (u32)m_pData;
+            motion = m_pData[DATA_DAMAGE_2] + (u32)m_pData;
+            seq = m_pData[DATA_DAMAGE_2 + 1] + (u32)m_pData;
         }
-        Snd.SeCall(SE_BLK_EM, 0x5C, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_PAIN, *this, 0, 0, 0, 0);
         SetMotion(this, motion, seq, 5, 0.0f, 0, 0);
         m_WorkI[0] = 10;
         m_Rno2++;
@@ -1255,12 +1255,12 @@ void cEma2::R1_damage_sit() {
     switch (m_Rno2) {
     case 0:
         if (irand() & 1) {
-            SetMotion(this, m_pData[42] + (u32)m_pData, m_pData[43] + (u32)m_pData, 10, 0.0f, 0, 0);
+            SetMotion(this, m_pData[DATA_DAMAGE_SIT] + (u32)m_pData, m_pData[DATA_DAMAGE_SIT + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[44] + (u32)m_pData, m_pData[45] + (u32)m_pData, 10, 0.0f, 0, 0);
+            SetMotion(this, m_pData[DATA_DAMAGE_SIT_2] + (u32)m_pData, m_pData[DATA_DAMAGE_SIT_2 + 1] + (u32)m_pData, 10, 0.0f, 0, 0);
         }
         if (m_Rno3 == 0) {
-            Snd.SeCall(SE_BLK_EM, 0x5C, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_EM, VOICE_PAIN, *this, 0, 0, 0, 0);
         }
         m_Rno2++;
     case 1:
@@ -1303,8 +1303,8 @@ void cEma2::R1_die_motion() {
     case 0:
         setDeadFlag();
         CoreSave.addKillNpcNum();
-        SetMotion(this, m_pData[36] + (u32)m_pData, m_pData[37] + (u32)m_pData, 5, 0.0f, 0, 0);
-        Snd.SeCall(SE_BLK_EM, 0x5F, *this, 0, 0, 0, 0);
+        SetMotion(this, m_pData[DATA_DIE] + (u32)m_pData, m_pData[DATA_DIE + 1] + (u32)m_pData, 5, 0.0f, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_DIE, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -1324,8 +1324,8 @@ void cEma2::R1_die_sit() {
     case 0:
         setDeadFlag();
         CoreSave.addKillNpcNum();
-        SetMotion(this, m_pData[76] + (u32)m_pData, m_pData[77] + (u32)m_pData, 5, 0.0f, 0, 0);
-        Snd.SeCall(SE_BLK_EM, 0x5F, *this, 0, 0, 0, 0);
+        SetMotion(this, m_pData[DATA_DIE_SIT] + (u32)m_pData, m_pData[DATA_DIE_SIT + 1] + (u32)m_pData, 5, 0.0f, 0, 0);
+        Snd.SeCall(SE_BLK_EM, VOICE_DIE, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -1418,20 +1418,20 @@ int cEma2::initModel() {
 void cEma2::setDamage() {
     cPlBase *pPl = Getplayer();
     if (m_Hp > 0) {
-        Snd.SeCall(SE_BLK_0, 0x96, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, SE_BLOW, *this, 0, 0, 0, 0);
         if (Sys.m_RoomNo == 0x501) {
             m_Hp -= (int)(((pl00 *)pPl)->m_AttackRate * 10.0f);
         } else {
             m_Hp--;
         }
         if (m_Hp <= 0) {
-            if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & 2)) {
+            if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & SEQ_SIT)) {
                 setRno(this, R0_DIE, DIE_SIT, 0, 0);
             } else {
                 setRno(this, R0_DIE, DIE_MOTION, 0, 0);
             }
         } else {
-            if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & 2)) {
+            if ((m_EmaFlag & EMA_SIT) || (m_SeqFlag & SEQ_SIT)) {
                 setRno(this, R0_DAMAGE, DAMAGE_SIT, 0, 1);
             } else {
                 setRno(this, R0_DAMAGE, DAMAGE_MOTION, 0, 0);
@@ -1453,7 +1453,7 @@ void cEma2::SetPoison() {
 }
 
 void cEma2::SetPoisonDie() {
-    setRno(this, R0_MOVE, MOVE_POISON, 2, 0);
+    setRno(this, R0_MOVE, MOVE_POISON, POISON_DIE, 0);
 }
 
 /* GUESS: that it is a structure */
@@ -1554,7 +1554,7 @@ int cEma2::ckCatchPlayer() {
 }
 
 void cEma2::GetPlMotion(int type, f32 blend, f32 frame) {
-    SetMotion(Getplayer(), m_pData[88] + (u32)m_pData, m_pData[89] + (u32)m_pData, (u32)blend, frame, 0, 0);
+    SetMotion(Getplayer(), m_pData[DATA_KISS_PL] + (u32)m_pData, m_pData[DATA_KISS_PL + 1] + (u32)m_pData, (u32)blend, frame, 0, 0);
 }
 
 int cEma2::ckKiss() {
@@ -1564,7 +1564,7 @@ int cEma2::ckKiss() {
 void cEma2::hitByWeapon() {
     if (m_Rno0 == R0_MOVE) {
         if (m_Rno1 == MOVE_SINK) {
-            m_Rno2 = 2;
+            m_Rno2 = SINK_HIT;
         }
     }
 }

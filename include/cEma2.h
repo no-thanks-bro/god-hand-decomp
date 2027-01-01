@@ -96,6 +96,77 @@ public:
         SWITCH_FEAR = 18,
         SWITCH_STAND_UP = 20
     };
+    /* m_Rno2 in the other ones, the number after each: the same step goes on */
+    enum {
+        FEAR_SIT = 0,
+        FEAR_STAND_UP = 2,
+        ESCAPE_RUN = 0,
+        ESCAPE_STUMBLE = 2,
+        POISON_LIE = 0,
+        POISON_DIE = 2,       /* SetPoisonDie */
+        SINK_WAIT = 0,
+        SINK_HIT = 2,         /* hitByWeapon */
+        ESCAPE_DIE_WAIT = 0,  /* for StartEscape */
+        ESCAPE_DIE_DIE = 2,
+        WAIT_ENEMY_STAND = 0,
+        WAIT_ENEMY_SIT = 2
+    };
+    /* what a motion marks in m_SeqFlag. GUESS: the names */
+    enum {
+        SEQ_GIVE = 1, /* the thing is in her hand from here on */
+        SEQ_SIT = 2   /* she sits */
+    };
+    /* places in m_pData: her motions, and behind each one what it marks. GUESS: the names */
+    enum {
+        DATA_FEAR = 10, /* she sits and is afraid */
+        DATA_STAND_UP = 12,
+        DATA_RUN = 14,
+        DATA_RUN_2 = 16,
+        DATA_SIT_DOWN = 18,
+        DATA_DAMAGE = 20,
+        DATA_DAMAGE_2 = 22,
+        DATA_DIE = 36,
+        DATA_DAMAGE_SIT = 42,
+        DATA_DAMAGE_SIT_2 = 44,
+        DATA_RUN_HURT = 46, /* her energy is not full */
+        DATA_WAIT = 48, /* these four: m_Rno3 of MOVE_WAIT */
+        DATA_WAIT_1 = 50,
+        DATA_WAIT_2 = 52,
+        DATA_WAIT_3 = 54,
+        DATA_THANK = 56, /* one of these three */
+        DATA_THANK_2 = 58,
+        DATA_THANK_3 = 60,
+        DATA_GIVE = 62,
+        DATA_HOLD = 64,
+        DATA_GIVE_END = 66,
+        DATA_POISON = 68,
+        DATA_POISON_DIE = 70,
+        DATA_FIRE = 72,
+        DATA_DIE_SIT = 76,
+        DATA_PUSH = 78, /* the switch */
+        DATA_STAND = 80,
+        DATA_WAIT_4 = 82,
+        DATA_KISS = 84,
+        DATA_KISS_END = 86,
+        DATA_KISS_PL = 88, /* the motion of the player that goes with DATA_KISS */
+        DATA_SINK = 90,
+        DATA_SINK_HIT = 92,
+        DATA_STUMBLE = 94,
+        DATA_ESCAPE_DIE = 96,
+        DATA_ESCAPE_DIE_END = 98 /* replaced by DATA_DIE at once */
+    };
+    /* GUESS: the names of the sounds. VOICE_...: of SE_BLK_EM, SE2_...: of SE_BLK_2, the others of SE_BLK_0 */
+    enum {
+        SE_HIT = 10,
+        SE_BLOW = 0x96,     /* setDamage */
+        VOICE_HELP = 0x5A,
+        VOICE_PAIN = 0x5C,
+        VOICE_THANK = 0x5D,
+        VOICE_DIE = 0x5F,
+        SE2_KISS = 0x33,
+        SE2_SINK = 0x51,
+        SE2_SUFFER = 0x60   /* poison, fire, MOVE_SINK */
+    };
     /* m_Rno1 in R0_damage */
     enum {
         DAMAGE_MOTION = 0,

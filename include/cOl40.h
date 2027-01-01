@@ -37,6 +37,22 @@ public:
         LOOK_BROKEN = 4
     };
 
+    /* m_PartStep: what was shown last. PART_FRONT: a eLook; the sides with a glass and the two at the top: */
+    enum {
+        STEP_GLASS_WHOLE = 0,
+        STEP_GLASS_DAMAGE = 1,
+        STEP_WHOLE = 2, /* the glass is gone */
+        STEP_DAMAGE_1 = 3,
+        STEP_DAMAGE_2 = 4,
+        STEP_DAMAGE_3 = 5,
+        STEP_BROKEN = 6
+    };
+    enum {
+        STEP_TOP_WHOLE = 0,
+        STEP_TOP_DAMAGE = 1,
+        STEP_TOP_BROKEN = 2
+    };
+
     /* the sounds of its parts, of SE_BLK_2. GUESS: the names */
     enum {
         SE_HIT = 0x10F,

@@ -214,7 +214,7 @@ static void taskBattle() {
             time++;
             Sce()->sleep(1);
         }
-        if ((time < 2851 && CoreSave.getGameLevel() >= 3) || CoreSave.getGameLevel() >= 5) {
+        if ((time < 2851 && CoreSave.getGameLevel() >= GAME_LEVEL_3) || CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
             cEmWrap em8(8);
             cEmWrap em9(9);
             Sce()->waitEventStartOk();

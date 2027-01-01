@@ -843,7 +843,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
         EntryItemEm(pos);
         return 0;
     }
-    if (itemId == OBJ_ID_ITEM_LIFE_3D0 && CoreSave.getGameLevel() >= 3) {
+    if (itemId == OBJ_ID_ITEM_LIFE_3D0 && CoreSave.getGameLevel() >= GAME_LEVEL_3) {
         if (irand() & 1) {
             itemId = OBJ_ID_ITEM_3D1;
         }
@@ -852,19 +852,19 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
         int rate = m_NoItemNum * 10;
         switch (CoreSave.getGameLevel()) {
         default:
-        case 1:
+        case GAME_LEVEL_1:
             rate = (int)(rate * 1.0f);
             break;
-        case 2:
+        case GAME_LEVEL_2:
             rate = (int)(rate * 0.9f);
             break;
-        case 3:
+        case GAME_LEVEL_3:
             rate = (int)(rate * 0.8f);
             break;
-        case 4:
+        case GAME_LEVEL_4:
             rate = (int)(rate * 0.8f);
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             rate = (int)(rate * 0.65f);
             break;
         }
@@ -904,7 +904,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
             if (r >= 0.55f) newId = OBJ_ID_ITEM_LIFE_3C8;
             if (r >= 0.85f) newId = OBJ_ID_ITEM_3D1;
             if (r >= 0.95f) newId = OBJ_ID_ITEM_LIFE_3D0;
-            if (newId == OBJ_ID_ITEM_LIFE_3D0 && CoreSave.getGameLevel() >= 3) {
+            if (newId == OBJ_ID_ITEM_LIFE_3D0 && CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                 if (irand() & 1) {
                     newId = OBJ_ID_ITEM_3D1;
                 }

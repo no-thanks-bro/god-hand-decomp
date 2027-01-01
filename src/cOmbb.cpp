@@ -100,20 +100,20 @@ void cOmbb::clearFire() {
     m_SeId = (eSndId)0;
     Snd.SeCall(SE_BLK_2, 0x16, *this, 0, 0, 0, 0);
     switch (CoreSave.getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
         m_WaitTime = 450.0f;
         break;
-    case 2:
+    case GAME_LEVEL_2:
         m_WaitTime = 350.0f;
         break;
-    case 3:
+    case GAME_LEVEL_3:
         m_WaitTime = 250.0f;
         break;
-    case 4:
+    case GAME_LEVEL_4:
         m_WaitTime = 250.0f;
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         m_WaitTime = 150.0f;
         break;
     }
@@ -132,20 +132,20 @@ bool cOmbb::isWait() {
 
 void cOmbb::setWait() {
     switch (CoreSave.getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
         m_WaitTime = 600.0f;
         break;
-    case 2:
+    case GAME_LEVEL_2:
         m_WaitTime = 500.0f;
         break;
-    case 3:
+    case GAME_LEVEL_3:
         m_WaitTime = 400.0f;
         break;
-    case 4:
+    case GAME_LEVEL_4:
         m_WaitTime = 400.0f;
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         m_WaitTime = 300.0f;
         break;
     }

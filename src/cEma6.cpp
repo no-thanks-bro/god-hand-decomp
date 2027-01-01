@@ -163,85 +163,85 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     switch (m_Set.m_AppPattern) {
     case 0:
     default:
-        SetMotion(this, m_pData[32] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 1:
-        SetMotion(this, m_pData[33] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 1] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 2:
-        SetMotion(this, m_pData[34] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 2] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 3:
-        SetMotion(this, m_pData[35] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 4:
-        SetMotion(this, m_pData[36] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 4] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 5:
-        SetMotion(this, m_pData[37] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 5] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 6:
-        SetMotion(this, m_pData[38] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 6] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 7:
-        SetMotion(this, m_pData[39] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 7] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 8:
-        SetMotion(this, m_pData[40] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 8] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 9:
-        SetMotion(this, m_pData[41] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 9] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 10:
-        SetMotion(this, m_pData[42] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 10] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 11:
-        SetMotion(this, m_pData[43] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 11] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 12:
-        SetMotion(this, m_pData[44] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 12] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 13:
-        SetMotion(this, m_pData[45] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 13] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 14:
-        SetMotion(this, m_pData[46] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 14] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 15:
-        SetMotion(this, m_pData[47] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 15] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 16:
-        SetMotion(this, m_pData[48] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 16] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 17:
-        SetMotion(this, m_pData[49] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 17] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 18:
-        SetMotion(this, m_pData[50] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 18] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 19:
-        SetMotion(this, m_pData[51] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 19] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 20:
-        SetMotion(this, m_pData[52] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 20] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 21:
-        SetMotion(this, m_pData[53] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 21] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 22:
-        SetMotion(this, m_pData[54] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 22] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 23:
-        SetMotion(this, m_pData[55] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 23] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 24:
-        SetMotion(this, m_pData[56] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 24] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 25:
-        SetMotion(this, m_pData[57] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 25] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     case 26:
-        SetMotion(this, m_pData[58] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, m_pData[DATA_MOTION + 26] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         break;
     }
     moveMotion(this);
@@ -536,85 +536,85 @@ void cEma6::Move() {
         switch (m_Set.m_AppPattern) {
         case 0:
         default:
-            SetMotion(this, m_pData[32] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 1:
-            SetMotion(this, m_pData[33] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 1] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 2:
-            SetMotion(this, m_pData[34] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 2] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 3:
-            SetMotion(this, m_pData[35] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 3] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 4:
-            SetMotion(this, m_pData[36] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 4] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 5:
-            SetMotion(this, m_pData[37] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 5] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 6:
-            SetMotion(this, m_pData[38] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 6] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 7:
-            SetMotion(this, m_pData[39] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 7] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 8:
-            SetMotion(this, m_pData[40] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 8] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 9:
-            SetMotion(this, m_pData[41] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 9] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 10:
-            SetMotion(this, m_pData[42] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 10] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 11:
-            SetMotion(this, m_pData[43] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 11] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 12:
-            SetMotion(this, m_pData[44] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 12] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 13:
-            SetMotion(this, m_pData[45] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 13] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 14:
-            SetMotion(this, m_pData[46] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 14] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 15:
-            SetMotion(this, m_pData[47] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 15] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 16:
-            SetMotion(this, m_pData[48] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 16] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 17:
-            SetMotion(this, m_pData[49] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 17] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 18:
-            SetMotion(this, m_pData[50] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 18] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 19:
-            SetMotion(this, m_pData[51] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 19] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 20:
-            SetMotion(this, m_pData[52] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 20] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 21:
-            SetMotion(this, m_pData[53] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 21] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 22:
-            SetMotion(this, m_pData[54] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 22] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 23:
-            SetMotion(this, m_pData[55] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 23] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 24:
-            SetMotion(this, m_pData[56] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 24] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 25:
-            SetMotion(this, m_pData[57] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 25] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         case 26:
-            SetMotion(this, m_pData[58] + (u32)m_pData, 0, 0, frame, 0, 0);
+            SetMotion(this, m_pData[DATA_MOTION + 26] + (u32)m_pData, 0, 0, frame, 0, 0);
             break;
         }
         m_Rno2++;
@@ -1122,7 +1122,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
     }
     cVec pos;
     cVec rot;
-    int parts = 16;
+    int parts = PARTS_HAND_R;
     switch (id) {
     case OBJ_ID_OM61:
     case OBJ_ID_OM62:
@@ -1167,7 +1167,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     case OBJ_ID_OM6D:
         if (m_EmKind != OBJ_ID_EM23) {
-            parts = 16;
+            parts = PARTS_HAND_R;
         } else {
             parts = 12;
         }
@@ -1178,7 +1178,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     case OBJ_ID_OM77:
     case OBJ_ID_OM78:
-        parts = 16;
+        parts = PARTS_HAND_R;
         pos.set(0.57f, -0.04f, 0.47f);
         rot.x = 0.0f;
         rot.y = PI / 4.0f;
@@ -1186,7 +1186,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     }
     if (m_EmKind == OBJ_ID_EM79) {
-        parts = 10;
+        parts = PARTS_HAND_L;
         pos.x = -pos.x;
         rot.y = -rot.y;
     }
@@ -1201,12 +1201,12 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
             rot.y = -rot.y;
             break;
         case OBJ_ID_EM79:
-            parts = 16;
+            parts = PARTS_HAND_R;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
         default:
-            parts = 10;
+            parts = PARTS_HAND_L;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
@@ -1233,26 +1233,26 @@ void cEma6::holdWeapon(cOmWeapon *pWeapon, int other) {
     int parts;
     switch (m_EmKind) {
     default:
-        parts = 10;
+        parts = PARTS_HAND_L;
         pos.set(-0.28f, -0.035f, 0.185f);
         rot.x = 0.0f;
         rot.y = -PI / 4.0f;
         rot.z = 0.0f;
         if (other) {
-            parts = 16;
+            parts = PARTS_HAND_R;
             pos.x = 0.28f;
             rot.y = PI / 4.0f;
         }
         break;
     case OBJ_ID_EM25:
     case OBJ_ID_EM4D:
-        parts = 10;
+        parts = PARTS_HAND_L;
         pos.set(-0.08f, -0.03f, 0.0f);
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         if (other) {
-            parts = 16;
+            parts = PARTS_HAND_R;
             pos.x = 0.08f;
             rot.z = PI;
         }
@@ -1278,7 +1278,7 @@ void cEma6::attachWeapon(cOmWeapon *pWeapon, int place) {
         rot.z = 40.0f * (PI / 180.0f);
         break;
     case 1:
-        parts = 16;
+        parts = PARTS_HAND_R;
         pos.set(0.71f, -0.044f, -0.054f);
         rot.x = 0.0f;
         rot.y = -PI / 6.0f;
@@ -1292,7 +1292,7 @@ void cEma6::attachWeapon(cOmWeapon *pWeapon, int place) {
         rot.z = 0.0f;
         break;
     case 3:
-        parts = 16;
+        parts = PARTS_HAND_R;
         pos.set(0.18f, -0.05f, 0.12f);
         rot.x = -165.0f * (PI / 180.0f);
         rot.y = -54.0f * (PI / 180.0f);
@@ -1334,14 +1334,14 @@ void cEma6::attachWeapon(cOmWeapon *pWeapon, int place) {
         rot.z = 35.0f * (PI / 180.0f);
         break;
     case 9:
-        parts = 16;
+        parts = PARTS_HAND_R;
         pos.set(0.435f, -0.037f, 0.297f);
         rot.x = 0.0f;
         rot.y = -PI / 4.0f;
         rot.z = -PI;
         break;
     case 10:
-        parts = 16;
+        parts = PARTS_HAND_R;
         pos.set(0.1f, -0.027f, 0.01f);
         rot.x = 0.0f;
         rot.y = PI / 2.0f;

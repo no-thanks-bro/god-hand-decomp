@@ -43,6 +43,117 @@ public:
         R1_APPEAR,     /* OBJ_ID_OL2A: comes, waits and goes */
         R1_LEAVE       /* OBJ_ID_OM82: waits until the player is near, then goes away */
     };
+    /* m_Rno2, the steps of some of the states; the number after each one: the same step goes on */
+    enum {
+        FALL_AIR = 0,
+        FALL_GROUND = 2,  /* it can be picked up */
+        FALL_LAID = 3,    /* the same, for those that the room has laid down */
+        FALL_DISCARD = 4  /* setDiscard */
+    };
+    enum {
+        THROW_FLY = 0,
+        THROW_BURST = 2
+    };
+    enum {
+        BOOMERANG_FLY = 0,
+        BOOMERANG_AIM = 2, /* OBJ_ID_OM67: stays between m_pTarget and the player */
+        BOOMERANG_RETURN = 4
+    };
+    enum {
+        THROW_PL_FLY = 0,
+        THROW_PL_BURST = 2 /* only OBJ_ID_OM7C */
+    };
+    /* m_Rno3 in R1_THROW_PL */
+    enum {
+        THROW_PL_TUMBLE = 0,
+        THROW_PL_STRAIGHT = 1 /* the long ones, with the point first */
+    };
+    enum {
+        ORBIT_RISE = 0,
+        ORBIT_TURN = 2
+    };
+    enum {
+        SHOT_ABOVE_FOLLOW = 0,
+        SHOT_ABOVE_FALL = 2
+    };
+    enum {
+        HOMING_FLY = 0,
+        HOMING_BURST = 2
+    };
+    enum {
+        APPEAR_FADE_IN = 0,
+        APPEAR_MOVE = 2,
+        APPEAR_WAIT = 4,
+        APPEAR_FADE_OUT = 6
+    };
+    enum {
+        LEAVE_WAIT = 0,
+        LEAVE_GO = 2
+    };
+    /* R1_ACT_A and R1_ACT_B: what the owner does, a state of cEm00. m_Rno3: with two motions */
+    enum {
+        ACT_A_IDLE = 0,
+        ACT_A_ATTACK_0 = 2, /* R1_attackOm66, by its m_Rno3 */
+        ACT_A_COMBO = 4,    /* R1_attackCombo */
+        ACT_A_ATTACK_1 = 6,
+        ACT_A_REACH = 8,    /* R1_reachForPlayer */
+        ACT_A_CATCH = 10,   /* R1_catch15 */
+        ACT_A_ATTACK_3 = 12,
+        ACT_A_ATTACK_2 = 14 /* and R1_standWeapon */
+    };
+    enum {
+        ACT_B_IDLE = 0,
+        ACT_B_SHOOT_READY = 2, /* these six: R1_shootSpread and states like it */
+        ACT_B_SHOOT_END = 4,
+        ACT_B_SHOOT_0 = 6,
+        ACT_B_SHOOT_VOICE = 8, /* the player is far away */
+        ACT_B_SHOOT_1 = 10,
+        ACT_B_ATTACK = 12,     /* R1_attack */
+        ACT_B_DAMAGE = 14,     /* these four: R1_damageRecover */
+        ACT_B_RECOVER_SHOOT = 16,
+        ACT_B_RECOVER_END = 18,
+        ACT_B_RECOVER = 20,
+        ACT_B_CALL_PARTNER = 22, /* R1_callPartner */
+        ACT_B_TAUNT = 24,      /* R1_shootSpread: R1_TAUNT_FAR follows */
+        ACT_B_COMBO = 26,      /* R1_attackCombo */
+        ACT_B_APPEAR = 28      /* R1_appearCamera */
+    };
+    /* the sounds of SE_BLK_0, SE2_...: those of SE_BLK_2. GUESS: all their names */
+    enum {
+        SE_BOMB = 2,
+        SE_BOOMERANG = 0x82,
+        SE_GROUND_OM80 = 0xEA, /* SE_GROUND...: it falls to the ground or breaks; the kinds without a number have one of the first two */
+        SE_HAND_ON_STRONG = 0xF0, /* SE_HAND_ON...: it hits someone */
+        SE_HAND_ON_THROW = 0xFF,
+        SE_THROW_BURST = 0x101,
+        SE_HAND_ON = 0x111,
+        SE_HAND_ON_2 = 0x112,
+        SE_GROUND = 0x115,
+        SE_GROUND_2 = 0x116,
+        SE_SHOT_GONE = 0x11C,
+        SE_HAND_ON_BLADE = 0x11D,
+        SE_GROUND_OM63 = 0x11E,
+        SE_HAND_ON_BURST = 0x123,
+        SE_HAND_ON_OM79 = 0x12B,
+        SE_SPIN = 0x12F,       /* SE_SPIN...: in the air, thrown by the player */
+        SE_SPIN_2 = 0x130,
+        SE_SPIN_LONG = 0x132,
+        SE_BLADE_BREAK = 0x137
+    };
+    enum {
+        SE2_SPIN_OMB7 = 0x23,
+        SE2_GROUND_OMB7 = 0x27,
+        SE2_WATER = 0x50,
+        SE2_SHOT_HIT = 0xA0,
+        SE2_SHOT = 0xA2,
+        SE2_GROUND_OMAF = 0xD4,
+        SE2_SPIN_OMAF = 0xD5
+    };
+    /* the layers of its model */
+    enum {
+        LAYER_WHOLE = 0,
+        LAYER_BROKEN = 0x40
+    };
     enum {
         PIECE_NUM = 7
     };

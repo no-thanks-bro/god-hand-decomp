@@ -1213,20 +1213,20 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
         break;
     }
     switch (CoreSave.getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
         m_HomingTime = 150.0f;
         break;
-    case 2:
+    case GAME_LEVEL_2:
         m_HomingTime = 210.0f;
         break;
-    case 3:
+    case GAME_LEVEL_3:
         m_HomingTime = 270.0f;
         break;
-    case 4:
+    case GAME_LEVEL_4:
         m_HomingTime = 270.0f;
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         m_HomingTime = 360.0f;
         break;
     }

@@ -183,10 +183,10 @@ int cOmWeapon::Initialize() {
         SetEffect((eEffDataType)0x69, (eEffId)11, this, 0, -1, (cObj *)-1);
         break;
     }
-    setMeshDispFromLayer(0x40, false);
+    setMeshDispFromLayer(LAYER_BROKEN, false);
     switch (m_Id) {
     default:
-        setRno(this, R0_MOVE, R1_FALL, 2, 0);
+        setRno(this, R0_MOVE, R1_FALL, FALL_GROUND, 0);
         break;
     case OBJ_ID_OMA8:
     case OBJ_ID_OMA9:
@@ -195,16 +195,16 @@ int cOmWeapon::Initialize() {
     case OBJ_ID_OMAD:
     case OBJ_ID_OMAE:
     case OBJ_ID_OMB4:
-        setRno(this, R0_MOVE, R1_FALL, 3, 0);
+        setRno(this, R0_MOVE, R1_FALL, FALL_LAID, 0);
         break;
     case OBJ_ID_OM6A:
         m_Scale.x = m_Scale.y = m_Scale.z = 1.3f;
         break;
     case OBJ_ID_OM82:
-        setRno(this, R0_MOVE, R1_LEAVE, 0, 0);
+        setRno(this, R0_MOVE, R1_LEAVE, LEAVE_WAIT, 0);
         break;
     case OBJ_ID_OL2A:
-        setRno(this, R0_MOVE, R1_APPEAR, 0, 0);
+        setRno(this, R0_MOVE, R1_APPEAR, APPEAR_FADE_IN, 0);
         break;
     }
     if (m_Id == OBJ_ID_OL2A) {
@@ -280,12 +280,12 @@ void cOmWeapon::R1_fall() {
     cVec from = *m_pPos;
     cVec hit;
     switch (m_Rno2) {
-    case 0:
+    case FALL_AIR:
         m_RaderMark = 2;
         m_Timer = 450.0f;
         m_SeTimer = 0;
         m_Rno2++;
-    case 1:
+    case FALL_AIR + 1:
         if (pRoot) {
             pRoot->m_Rot.x += rate * (PI / 6.0f);
         }
@@ -306,7 +306,7 @@ void cOmWeapon::R1_fall() {
                 switch (m_Id) {
                 case OBJ_ID_OM61:
                 default:
-                    Snd.SeCall(SE_BLK_0, 0x115, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_0, SE_GROUND, *this, 0, 0, 0, 0);
                     break;
                 case OBJ_ID_OM62:
                 case OBJ_ID_OM6D:
@@ -320,19 +320,19 @@ void cOmWeapon::R1_fall() {
                 case OBJ_ID_OMAD:
                 case OBJ_ID_OMAE:
                 case OBJ_ID_OMB4:
-                    Snd.SeCall(SE_BLK_0, 0x116, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_0, SE_GROUND_2, *this, 0, 0, 0, 0);
                     break;
                 case OBJ_ID_OM63:
-                    Snd.SeCall(SE_BLK_0, 0x11E, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_0, SE_GROUND_OM63, *this, 0, 0, 0, 0);
                     break;
                 case OBJ_ID_OM80:
-                    Snd.SeCall(SE_BLK_0, 0xEA, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_0, SE_GROUND_OM80, *this, 0, 0, 0, 0);
                     break;
                 case OBJ_ID_OMB7:
-                    Snd.SeCall(SE_BLK_2, 0x27, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_2, SE2_GROUND_OMB7, *this, 0, 0, 0, 0);
                     break;
                 case OBJ_ID_OMAF:
-                    Snd.SeCall(SE_BLK_2, 0xD4, *this, 0, 0, 0, 0);
+                    Snd.SeCall(SE_BLK_2, SE2_GROUND_OMAF, *this, 0, 0, 0, 0);
                     break;
                 }
                 SetEffect(eEffDataType_0, (eEffId)0x2D, this, 0, -1, (cObj *)-1);
@@ -346,7 +346,7 @@ void cOmWeapon::R1_fall() {
         }
         ckWaterSplash();
         break;
-    case 2:
+    case FALL_GROUND:
         if (--m_SeTimer <= 0) {
             m_SeTimer = 60;
             SetEffectPos(eEffDataType_0, (eEffId)0x1B, 0, *m_pPos, 1.0f, -1);
@@ -375,16 +375,16 @@ void cOmWeapon::R1_fall() {
             }
         }
         break;
-    case 3:
+    case FALL_LAID:
         m_IsOnGround = 1;
         m_IsGetEnable = 1;
         break;
-    case 4:
+    case FALL_DISCARD:
         m_RaderMark = -1;
         m_Timer = 15.0f;
         m_SeTimer = 0;
         m_Rno2++;
-    case 5:
+    case FALL_DISCARD + 1:
         if (pRoot) {
             pRoot->m_Rot.x += rate * (PI / 6.0f);
         }
@@ -447,7 +447,7 @@ void cOmWeapon::R1_throw() {
     cVec from = *m_pPos;
     cVec hit;
     switch (m_Rno2) {
-    case 0:
+    case THROW_FLY:
         if (m_Id == OBJ_ID_OM7E) {
             SetEffect((eEffDataType)0xBD, (eEffId)0x1F, this, 0, 8, (cObj *)-1);
         } else {
@@ -460,35 +460,35 @@ void cOmWeapon::R1_throw() {
         m_LifeTime = 90.0f;
         m_RaderMark = 2;
         m_Rno2++;
-    case 1:
+    case THROW_FLY + 1:
         *m_pPos += m_Speed * rate;
         to = *m_pPos;
         if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
-            m_Rno2 = 2;
+            m_Rno2 = THROW_BURST;
         }
         m_pDamageGive->setKind(DMG_KIND_1);
         m_pDamageGive->setDamageNo(DAMAGE_NO_PL_HEAVY);
         m_pDamageGive->m_Damage = 10;
         m_pDamageGive->SetDamageCollActive(true);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
-        m_pDamageGive->setHandOn(0, 0xFF);
+        m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_THROW);
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
         g_EmManage.setOutOfViewMark(*m_pPos);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
-            m_Rno2 = 2;
+            m_Rno2 = THROW_BURST;
         }
         break;
-    case 2:
+    case THROW_BURST:
         if (m_Id != OBJ_ID_OMAE) {
             KillEffect(this, 8, eEspEraseMode_2);
         }
         SetEffectPos(eEffDataType_58, (eEffId)0x52, 0, *m_pPos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_0, 0x101, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, SE_THROW_BURST, *this, 0, 0, 0, 0);
         m_StateTimer = 30;
         m_Rno2++;
-    case 3:
+    case THROW_BURST + 1:
         if (--m_StateTimer <= 0) {
             setRno(this, R0_DIE, 0, 0, 0);
         }
@@ -505,7 +505,7 @@ void cOmWeapon::R1_boomerang() {
     cVec hit;
     cParts *pRoot = getParts(0);
     switch (m_Rno2) {
-    case 0:
+    case BOOMERANG_FLY:
         m_Timer = 60.0f;
         m_Timer2 = 1.0f;
         m_RaderMark = 2;
@@ -522,7 +522,7 @@ void cOmWeapon::R1_boomerang() {
             break;
         }
         m_Rno2++;
-    case 1:
+    case BOOMERANG_FLY + 1:
         if (pRoot) {
             pRoot->m_Rot.y += rate * (PI / 3.0f);
             pRoot->m_Rot.y = Adjust_theta(pRoot->m_Rot.y);
@@ -548,21 +548,21 @@ void cOmWeapon::R1_boomerang() {
         to = *m_pPos;
         if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
-            m_Rno2 = 2;
+            m_Rno2 = BOOMERANG_AIM;
         }
         m_Timer -= rate;
         if (m_Timer <= 0.0f) {
-            m_Rno2 = 2;
+            m_Rno2 = BOOMERANG_AIM;
         }
         break;
-    case 2:
+    case BOOMERANG_AIM:
         m_TargetDist = 0.0f;
         if (m_pTarget) {
             m_TargetDist = capVu0MagnitudeXZ(*m_pPos, *m_pTarget->m_pPos);
         }
         m_Timer = 25.0f;
         m_Rno2++;
-    case 3:
+    case BOOMERANG_AIM + 1:
         if (pRoot) {
             pRoot->m_Rot.y += rate * (PI / 3.0f);
             pRoot->m_Rot.y = Adjust_theta(pRoot->m_Rot.y);
@@ -576,18 +576,18 @@ void cOmWeapon::R1_boomerang() {
             goal.y = m_pTarget->m_pPos->y + 1.5f;
             f32 speed;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 speed = 0.2f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 speed = 0.3f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 speed = 0.4f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 speed = 0.5f;
                 break;
             }
@@ -614,7 +614,7 @@ void cOmWeapon::R1_boomerang() {
         }
         m_pDamageGive->SetDamageCollActive(true);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.5f);
-        m_pDamageGive->setHandOn(0, 0xF0);
+        m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_STRONG);
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
         g_EmManage.setOutOfViewMark(*m_pPos);
         m_Timer -= rate;
@@ -622,9 +622,9 @@ void cOmWeapon::R1_boomerang() {
             m_Rno2++;
         }
         break;
-    case 4:
+    case BOOMERANG_RETURN:
         m_Rno2++;
-    case 5:
+    case BOOMERANG_RETURN + 1:
         if (pRoot) {
             pRoot->m_Rot.y += rate * (PI / 3.0f);
             pRoot->m_Rot.y = Adjust_theta(pRoot->m_Rot.y);
@@ -659,7 +659,7 @@ void cOmWeapon::R1_boomerang() {
         }
         m_pDamageGive->SetDamageCollActive(true);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.5f);
-        m_pDamageGive->setHandOn(0, 0xF0);
+        m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_STRONG);
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
         g_EmManage.setOutOfViewMark(*m_pPos);
         break;
@@ -673,7 +673,7 @@ void cOmWeapon::R1_boomerang() {
             break;
         case OBJ_ID_OM6C:
         case OBJ_ID_OM70:
-            Snd.SeCall(SE_BLK_0, 0x82, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_BOOMERANG, *this, 0, 0, 0, 0);
             break;
         }
     }
@@ -687,14 +687,14 @@ void cOmWeapon::R1_actA() {
     m_MotionSpeed = speed;
     SetMotionStep(this, speed);
     switch (m_Rno2) {
-    case 0:
+    case ACT_A_IDLE:
         m_ModelFlag |= MODEL_40000;
         SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 1:
+    case ACT_A_IDLE + 1:
         moveMotion(this);
         break;
-    case 2:
+    case ACT_A_ATTACK_0:
         if (m_Rno3) {
             SetMotion(this, m_pData[5] + (u32)m_pData, m_pData[6] + (u32)m_pData, 0, 0.0f, 0, 0);
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x65, 0, eEspEraseMode_2, 0);
@@ -703,12 +703,12 @@ void cOmWeapon::R1_actA() {
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x64, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
-    case 3:
+    case ACT_A_ATTACK_0 + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_A_IDLE;
         }
         break;
-    case 4:
+    case ACT_A_COMBO:
         if (m_Rno3) {
             SetMotion(this, m_pData[7] + (u32)m_pData, m_pData[8] + (u32)m_pData, 0, 0.0f, 0, 0);
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x63, 0, eEspEraseMode_2, 0);
@@ -717,12 +717,12 @@ void cOmWeapon::R1_actA() {
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x62, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
-    case 5:
+    case ACT_A_COMBO + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_A_IDLE;
         }
         break;
-    case 6:
+    case ACT_A_ATTACK_1:
         if (m_Rno3) {
             SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 0, 0.0f, 0, 0);
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x78, 0, eEspEraseMode_2, 0);
@@ -731,44 +731,44 @@ void cOmWeapon::R1_actA() {
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x77, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
-    case 7:
+    case ACT_A_ATTACK_1 + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_A_IDLE;
         }
         break;
-    case 8:
+    case ACT_A_REACH:
         if (m_Rno3) {
             SetMotion(this, m_pData[13] + (u32)m_pData, m_pData[14] + (u32)m_pData, 0, 0.0f, 0, 0);
         } else {
             SetMotion(this, m_pData[13] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         }
         m_Rno2++;
-    case 9:
+    case ACT_A_REACH + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_A_IDLE;
         }
         break;
-    case 10:
+    case ACT_A_CATCH:
         SetMotion(this, m_pData[15] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 11:
+    case ACT_A_CATCH + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_A_IDLE;
         }
         break;
-    case 12:
+    case ACT_A_ATTACK_3:
         if (m_Rno3) {
             SetMotion(this, m_pData[11] + (u32)m_pData, m_pData[12] + (u32)m_pData, 0, 0.0f, 0, 0);
         } else {
             SetMotion(this, m_pData[11] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         }
         m_Rno2++;
-    case 13:
+    case ACT_A_ATTACK_3 + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_A_IDLE;
         }
         break;
-    case 14:
+    case ACT_A_ATTACK_2:
         if (m_Rno3) {
             SetMotion(this, m_pData[16] + (u32)m_pData, m_pData[17] + (u32)m_pData, 0, 0.0f, 0, 0);
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x94, 0, eEspEraseMode_2, 0);
@@ -777,9 +777,9 @@ void cOmWeapon::R1_actA() {
             SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x93, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
-    case 15:
+    case ACT_A_ATTACK_2 + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_A_IDLE;
         }
         break;
     }
@@ -793,50 +793,50 @@ void cOmWeapon::R1_actB() {
     m_MotionSpeed = speed;
     SetMotionStep(this, speed);
     switch (m_Rno2) {
-    case 0:
+    case ACT_B_IDLE:
         SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 1:
+    case ACT_B_IDLE + 1:
         moveMotion(this);
         break;
-    case 2:
+    case ACT_B_SHOOT_READY:
         SetMotion(this, m_pData[4] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 3:
+    case ACT_B_SHOOT_READY + 1:
         moveMotion(this);
         break;
-    case 4:
+    case ACT_B_SHOOT_END:
         SetMotion(this, m_pData[5] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 5:
+    case ACT_B_SHOOT_END + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_B_IDLE;
         }
         break;
-    case 6:
+    case ACT_B_SHOOT_0:
         SetMotion(this, m_pData[6] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 7:
+    case ACT_B_SHOOT_0 + 1:
         moveMotion(this);
         break;
-    case 8:
+    case ACT_B_SHOOT_VOICE:
         SetMotion(this, m_pData[17] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         SetMotionEffect(this, (eEffDataType)0x6F, (eEffId)12, 0, eEspEraseMode_2, 0);
         m_Rno2++;
-    case 9:
+    case ACT_B_SHOOT_VOICE + 1:
         moveMotion(this);
         break;
-    case 10:
+    case ACT_B_SHOOT_1:
         if (m_Rno3) {
             SetMotion(this, m_pData[7] + (u32)m_pData, m_pData[8] + (u32)m_pData, 0, 0.0f, 0, 0);
         } else {
             SetMotion(this, m_pData[7] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         }
         m_Rno2++;
-    case 11:
+    case ACT_B_SHOOT_1 + 1:
         moveMotion(this);
         break;
-    case 12:
+    case ACT_B_ATTACK:
         if (m_Rno3) {
             SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 0, 0.0f, 0, 0);
             SetMotionEffect(this, (eEffDataType)0x6F, (eEffId)11, 0, eEspEraseMode_2, 0);
@@ -845,60 +845,60 @@ void cOmWeapon::R1_actB() {
             SetMotionEffect(this, (eEffDataType)0x6F, (eEffId)10, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
-    case 13:
+    case ACT_B_ATTACK + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_B_IDLE;
         }
         break;
-    case 14:
+    case ACT_B_DAMAGE:
         if (m_Rno3) {
             SetMotion(this, m_pData[12] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         } else {
             SetMotion(this, m_pData[13] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         }
         m_Rno2++;
-    case 15:
+    case ACT_B_DAMAGE + 1:
         moveMotion(this);
         break;
-    case 16:
+    case ACT_B_RECOVER_SHOOT:
         SetMotion(this, m_pData[14] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 17:
+    case ACT_B_RECOVER_SHOOT + 1:
         moveMotion(this);
         break;
-    case 18:
+    case ACT_B_RECOVER_END:
         SetMotion(this, m_pData[15] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 19:
+    case ACT_B_RECOVER_END + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 2;
+            m_Rno2 = ACT_B_SHOOT_READY;
         }
         break;
-    case 20:
+    case ACT_B_RECOVER:
         SetMotion(this, m_pData[16] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 21:
+    case ACT_B_RECOVER + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_B_IDLE;
         }
         break;
-    case 22:
+    case ACT_B_CALL_PARTNER:
         SetMotion(this, m_pData[11] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 23:
+    case ACT_B_CALL_PARTNER + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_B_IDLE;
         }
         break;
-    case 24:
+    case ACT_B_TAUNT:
         SetMotion(this, m_pData[20] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 25:
+    case ACT_B_TAUNT + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_B_IDLE;
         }
         break;
-    case 26:
+    case ACT_B_COMBO:
         if (m_Rno3) {
             SetMotion(this, m_pData[18] + (u32)m_pData, m_pData[19] + (u32)m_pData, 0, 0.0f, 0, 0);
             SetMotionEffect(this, (eEffDataType)0x6F, (eEffId)15, 0, eEspEraseMode_2, 0);
@@ -907,17 +907,17 @@ void cOmWeapon::R1_actB() {
             SetMotionEffect(this, (eEffDataType)0x6F, (eEffId)14, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
-    case 27:
+    case ACT_B_COMBO + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_B_IDLE;
         }
         break;
-    case 28:
+    case ACT_B_APPEAR:
         SetMotion(this, m_pData[22] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Rno2++;
-    case 29:
+    case ACT_B_APPEAR + 1:
         if (moveMotion(this)) {
-            m_Rno2 = 0;
+            m_Rno2 = ACT_B_IDLE;
         }
         break;
     }
@@ -977,7 +977,7 @@ void cOmWeapon::R1_throwPL() {
     cParts *pRoot = getParts(0);
     cVec dir;
     switch (m_Rno2) {
-    case 0: {
+    case THROW_PL_FLY: {
         m_Timer = 10.0f;
         if (m_Id == OBJ_ID_OMAF) {
             m_Timer = 0.0f;
@@ -988,7 +988,7 @@ void cOmWeapon::R1_throwPL() {
             m_Rot.x = 0.0f;
             m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
             m_Rot.z = 0.0f;
-            m_Rno3 = 0;
+            m_Rno3 = THROW_PL_TUMBLE;
             break;
         case OBJ_ID_OM6D:
         case OBJ_ID_OM77:
@@ -999,14 +999,14 @@ void cOmWeapon::R1_throwPL() {
             m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
             m_Rot.z = 0.0f;
             m_Speed *= 1.5f;
-            m_Rno3 = 1;
+            m_Rno3 = THROW_PL_STRAIGHT;
             m_Timer = 999.0f;
             break;
         case OBJ_ID_OM7C:
             m_Rot.x = -capVu0Atan2(m_Speed.y, length);
             m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
             m_Rot.z = 0.0f;
-            m_Rno3 = 1;
+            m_Rno3 = THROW_PL_STRAIGHT;
             m_Timer = 999.0f;
             SetEffect(eEffDataType_0, (eEffId)0x68, this, 0, 8, (cObj *)-1);
             break;
@@ -1016,11 +1016,11 @@ void cOmWeapon::R1_throwPL() {
         m_RaderMark = 2;
         m_Rno2++;
     }
-    case 1:
+    case THROW_PL_FLY + 1:
         if (m_StateTimer > 0) {
             m_StateTimer--;
         } else {
-            if (m_Rno3 == 0) {
+            if (m_Rno3 == THROW_PL_TUMBLE) {
                 m_StateTimer = 4;
             } else {
                 m_StateTimer = 9999;
@@ -1028,7 +1028,7 @@ void cOmWeapon::R1_throwPL() {
             switch (m_Id) {
             case OBJ_ID_OM61:
             default:
-                Snd.SeCall(SE_BLK_0, 0x12F, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_SPIN, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OM62:
             case OBJ_ID_OM75:
@@ -1037,25 +1037,25 @@ void cOmWeapon::R1_throwPL() {
             case OBJ_ID_OMAD:
             case OBJ_ID_OMAE:
             case OBJ_ID_OMB4:
-                Snd.SeCall(SE_BLK_0, 0x130, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_SPIN_2, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OMB7:
-                Snd.SeCall(SE_BLK_2, 0x23, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_2, SE2_SPIN_OMB7, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OMAF:
-                Snd.SeCall(SE_BLK_2, 0xD5, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_2, SE2_SPIN_OMAF, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OM6D:
             case OBJ_ID_OM77:
             case OBJ_ID_OM78:
             case OBJ_ID_OMAA:
             case OBJ_ID_OMAB:
-                Snd.SeCall(SE_BLK_0, 0x12F, *this, 0, 0, 0, 0);
-                Snd.SeCall(SE_BLK_0, 0x132, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_SPIN, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_SPIN_LONG, *this, 0, 0, 0, 0);
                 break;
             }
         }
-        if (m_Rno3 == 0) {
+        if (m_Rno3 == THROW_PL_TUMBLE) {
             if (pRoot) {
                 pRoot->m_Rot.x += rate * (50.0f * PI / 180.0f);
                 pRoot->m_Rot.x = Adjust_theta(pRoot->m_Rot.x);
@@ -1103,7 +1103,7 @@ void cOmWeapon::R1_throwPL() {
             switch (m_Id) {
             case OBJ_ID_OM61:
             default:
-                Snd.SeCall(SE_BLK_0, 0x115, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_GROUND, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OM62:
             case OBJ_ID_OM6D:
@@ -1117,23 +1117,23 @@ void cOmWeapon::R1_throwPL() {
             case OBJ_ID_OMAD:
             case OBJ_ID_OMAE:
             case OBJ_ID_OMB4:
-                Snd.SeCall(SE_BLK_0, 0x116, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_GROUND_2, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OM63:
-                Snd.SeCall(SE_BLK_0, 0x11E, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_GROUND_OM63, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OM80:
-                Snd.SeCall(SE_BLK_0, 0xEA, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_GROUND_OM80, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OMAF:
-                Snd.SeCall(SE_BLK_2, 0xD4, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_2, SE2_GROUND_OMAF, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OMB7:
-                Snd.SeCall(SE_BLK_2, 0x27, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_2, SE2_GROUND_OMB7, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OM7C:
-                Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
-                m_Rno2 = 2;
+                Snd.SeCall(SE_BLK_0, SE_BOMB, *this, 0, 0, 0, 0);
+                m_Rno2 = THROW_PL_BURST;
                 SetEffectPos(eEffDataType_0, eEffId_12, 0, *m_pPos, 1.0f, -1);
                 return;
             }
@@ -1151,14 +1151,14 @@ void cOmWeapon::R1_throwPL() {
         }
         if (m_pDamageGive->m_pHitObj) {
             if (m_Id == OBJ_ID_OM63 || m_Id == OBJ_ID_OMB7) {
-                Snd.SeCall(SE_BLK_0, 0x137, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_BLADE_BREAK, *this, 0, 0, 0, 0);
             }
             if (m_Id != OBJ_ID_OM7C) {
                 SetBreak();
                 return;
             }
-            Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
-            m_Rno2 = 2;
+            Snd.SeCall(SE_BLK_0, SE_BOMB, *this, 0, 0, 0, 0);
+            m_Rno2 = THROW_PL_BURST;
             SetEffectPos(eEffDataType_0, eEffId_12, 0, *m_pPos, 1.0f, -1);
             return;
         }
@@ -1172,69 +1172,69 @@ void cOmWeapon::R1_throwPL() {
         case OBJ_ID_OM61:
         default:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 70.0f);
-            m_pDamageGive->setHandOn(0, 0x111);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON);
             break;
         case OBJ_ID_OM62:
         case OBJ_ID_OM7B:
         case OBJ_ID_OM90:
         case OBJ_ID_OMA9:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 53.0f);
-            m_pDamageGive->setHandOn(0, 0x112);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_2);
             break;
         case OBJ_ID_OMA8:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
-            m_pDamageGive->setHandOn(0, 0x112);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_2);
             break;
         case OBJ_ID_OMAD:
         case OBJ_ID_OMAE:
         case OBJ_ID_OMB4:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
-            m_pDamageGive->setHandOn(0, 0x112);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_2);
             break;
         case OBJ_ID_OMAA:
         case OBJ_ID_OMAB:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 70.0f);
-            m_pDamageGive->setHandOn(0, 0xF0);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_STRONG);
             break;
         case OBJ_ID_OM6D:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 175.0f);
-            m_pDamageGive->setHandOn(0, 0xF0);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_STRONG);
             break;
         case OBJ_ID_OM75:
         case OBJ_ID_OM77:
         case OBJ_ID_OM78:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 175.0f);
-            m_pDamageGive->setHandOn(0, 0xF0);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_STRONG);
             break;
         case OBJ_ID_OM63:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 88.0f);
-            m_pDamageGive->setHandOn(0, 0x11D);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_BLADE);
             break;
         case OBJ_ID_OMB7:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 70.0f);
-            m_pDamageGive->setHandOn(0, 0x11D);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_BLADE);
             break;
         case OBJ_ID_OM80:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 14.0f);
-            m_pDamageGive->setHandOn(0, 0x11D);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_BLADE);
             break;
         case OBJ_ID_OM68:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
-            m_pDamageGive->setHandOn(0, 0x111);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON);
             break;
         case OBJ_ID_OM79:
-            m_pDamageGive->setDamageNo(0x35);
+            m_pDamageGive->setDamageNo(53);
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 105.0f);
-            m_pDamageGive->setHandOn(0, 0x12B);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_OM79);
             break;
         case OBJ_ID_OMAF:
             m_pDamageGive->setDamageNo(DAMAGE_NO_WEAPON1);
             m_pDamageGive->m_Damage = 3;
-            m_pDamageGive->setHandOn(0, 0x11D);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_BLADE);
             break;
         case OBJ_ID_OM7C:
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 500.0f);
-            m_pDamageGive->setHandOn(0, 0x123);
+            m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_BURST);
             break;
         }
         m_LifeTime -= rate;
@@ -1242,10 +1242,10 @@ void cOmWeapon::R1_throwPL() {
             setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
-    case 2:
+    case THROW_PL_BURST:
         m_LifeTime = 2.0f;
         m_Rno2++;
-    case 3:
+    case THROW_PL_BURST + 1:
         m_pDamageGive->setKind(DMG_KIND_0);
         m_pDamageGive->setDamageNo(DAMAGE_NO_WEAPON2);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 8.0f);
@@ -1253,7 +1253,7 @@ void cOmWeapon::R1_throwPL() {
         m_pDamageGive->clearHandOn();
         m_pDamageGive->SetDmgGiveHitVec(m_Speed);
         m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 80.0f);
-        m_pDamageGive->setHandOn(0, 0x123);
+        m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_BURST);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
             setRno(this, R0_DIE, 0, 0, 0);
@@ -1350,12 +1350,12 @@ void cOmWeapon::R1_orbit() {
     cVec goal;
     cVec dir;
     switch (m_Rno2) {
-    case 0:
+    case ORBIT_RISE:
         m_RaderMark = 2;
         m_Timer = 300.0f;
         m_Timer2 = 0.005f;
         m_Rno2++;
-    case 1:
+    case ORBIT_RISE + 1:
         if (pCenter) {
             m_pPos->y += m_Timer2 * rate;
             if (m_pPos->y > pCenter->m_pPos->y + 2.0f) {
@@ -1375,7 +1375,7 @@ void cOmWeapon::R1_orbit() {
             SetBreak();
         }
         break;
-    case 2:
+    case ORBIT_TURN:
         if (pCenter) {
             cVec ofs;
             ofs = *m_pPos - *pCenter->m_pPos;
@@ -1389,7 +1389,7 @@ void cOmWeapon::R1_orbit() {
         m_Timer = 300.0f;
         m_Timer2 = PI / 180.0f;
         m_Rno2++;
-    case 3: {
+    case ORBIT_TURN + 1: {
         g_EmManage.callSe();
         MtxInitRotY(mtx, m_CenterAng);
         if (pCenter) {
@@ -1429,7 +1429,7 @@ void cOmWeapon::R1_shot() {
         m_LifeTime = 150.0f;
         m_StateTimer = 1;
         m_RaderMark = 2;
-        Snd.SeCall(SE_BLK_2, 0xA2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, SE2_SHOT, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
         if (pRoot) {
@@ -1439,7 +1439,7 @@ void cOmWeapon::R1_shot() {
         to = *m_pPos;
         if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
-            Snd.SeCall(SE_BLK_2, 0xA0, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, SE2_SHOT_HIT, *this, 0, 0, 0, 0);
             SetEffectPos((eEffDataType)0x69, eEffId_0C, 0, *m_pPos, 1.0f, -1);
             SetBreak();
         }
@@ -1493,7 +1493,7 @@ void cOmWeapon::R1_shotAbove() {
     cParts *pRoot = getParts(0);
     cVec dir;
     switch (m_Rno2) {
-    case 0:
+    case SHOT_ABOVE_FOLLOW:
         fpuSqrt(m_Speed.x * m_Speed.x + m_Speed.z * m_Speed.z); /* not used */
         m_Rot.x = 0.0f;
         m_Rot.y = capVu0Atan2(m_Speed.x, m_Speed.z);
@@ -1502,9 +1502,9 @@ void cOmWeapon::R1_shotAbove() {
         m_Timer = 180.0f;
         m_StateTimer = 1;
         m_RaderMark = 2;
-        Snd.SeCall(SE_BLK_2, 0xA2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, SE2_SHOT, *this, 0, 0, 0, 0);
         m_Rno2++;
-    case 1: {
+    case SHOT_ABOVE_FOLLOW + 1: {
         if (pRoot) {
             pRoot->m_Rot.x += rate * (50.0f * PI / 180.0f);
         }
@@ -1532,10 +1532,10 @@ void cOmWeapon::R1_shotAbove() {
         g_EmManage.setOutOfViewMark(*m_pPos);
         break;
     }
-    case 2:
-        Snd.SeCall(SE_BLK_2, 0xA2, *this, 0, 0, 0, 0);
+    case SHOT_ABOVE_FALL:
+        Snd.SeCall(SE_BLK_2, SE2_SHOT, *this, 0, 0, 0, 0);
         m_Rno2++;
-    case 3:
+    case SHOT_ABOVE_FALL + 1:
         if (pRoot) {
             pRoot->m_Rot.x += rate * (50.0f * PI / 180.0f);
         }
@@ -1543,7 +1543,7 @@ void cOmWeapon::R1_shotAbove() {
         to = *m_pPos;
         if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
-            Snd.SeCall(SE_BLK_2, 0xA0, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, SE2_SHOT_HIT, *this, 0, 0, 0, 0);
             SetEffectPos((eEffDataType)0x69, eEffId_0C, 0, *m_pPos, 1.0f, -1);
             SetBreak();
         }
@@ -1638,7 +1638,7 @@ void cOmWeapon::R1_homing() {
     f32 dist = capVu0MagnitudeSqXZ(*m_pPos, *pl->m_pPos);
     f32 length;
     switch (m_Rno2) {
-    case 0:
+    case HOMING_FLY:
         SetEffect((eEffDataType)0xCD, (eEffId)0x19, this, 0, 8, (cObj *)-1);
         length = fpuSqrt(m_Speed.x * m_Speed.x + m_Speed.z * m_Speed.z);
         m_Rot.x = -capVu0Atan2(m_Speed.y, length);
@@ -1657,7 +1657,7 @@ void cOmWeapon::R1_homing() {
         m_Speed.y = 0.0f;
         m_Speed.z = 0.3f;
         m_Rno2++;
-    case 1: {
+    case HOMING_FLY + 1: {
         if (m_Timer > 0.0f) {
             m_Timer -= rate;
             if (m_Timer <= 13.0f) {
@@ -1682,7 +1682,7 @@ void cOmWeapon::R1_homing() {
                 m_Rot.x = Adjust_theta(m_Rot.x);
             }
             m_Speed.z += rate * 0.005f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 if (m_Speed.z > 1.0f) {
                     m_Speed.z = 1.0f;
                 }
@@ -1698,7 +1698,7 @@ void cOmWeapon::R1_homing() {
         to = *m_pPos;
         if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
-            m_Rno2 = 2;
+            m_Rno2 = HOMING_BURST;
             break;
         }
         m_pDamageGive->setKind(DMG_KIND_1);
@@ -1717,26 +1717,26 @@ void cOmWeapon::R1_homing() {
         }
         m_pDamageGive->SetDamageCollActive(true);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
-        m_pDamageGive->setHandOn(0, 0x123);
+        m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON_BURST);
         m_pDamageGive->SetDmgGiveHitVec(dir);
         g_EmManage.setOutOfViewMark(*m_pPos);
         if (m_pDamageGive->m_pHitObj) {
-            m_Rno2 = 2;
+            m_Rno2 = HOMING_BURST;
             break;
         }
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
-            m_Rno2 = 2;
+            m_Rno2 = HOMING_BURST;
         }
         break;
     }
-    case 2:
+    case HOMING_BURST:
         KillEffect(this, 8, eEspEraseMode_2);
         SetEffectPos((eEffDataType)0xCD, (eEffId)0x13, 0, *m_pPos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, SE_BOMB, *this, 0, 0, 0, 0);
         m_StateTimer = 2;
         m_Rno2++;
-    case 3:
+    case HOMING_BURST + 1:
         if (--m_StateTimer <= 0) {
             setRno(this, R0_DIE, 0, 0, 0);
         }
@@ -1757,7 +1757,7 @@ void cOmWeapon::R1_homing2() {
     goal.y += 1.8f;
     f32 length;
     switch (m_Rno2) {
-    case 0:
+    case HOMING_FLY:
         SetEffect((eEffDataType)0xCD, (eEffId)0x1A, this, 0, 8, (cObj *)-1);
         length = fpuSqrt(m_Speed.x * m_Speed.x + m_Speed.z * m_Speed.z);
         m_Rot.x = -capVu0Atan2(m_Speed.y, length);
@@ -1776,7 +1776,7 @@ void cOmWeapon::R1_homing2() {
         m_Speed.y = 0.0f;
         m_Speed.z = 0.05f;
         m_Rno2++;
-    case 1: {
+    case HOMING_FLY + 1: {
         dir.x = capVu0Cos(m_TurnSpeed) * rate * 0.1f;
         dir.y = capVu0Sin(m_TurnSpeed) * rate * 0.1f;
         dir.z = 0.0f;
@@ -1794,7 +1794,7 @@ void cOmWeapon::R1_homing2() {
             m_Rot.x = Adjust_theta(m_Rot.x);
         } else {
             m_Speed.z += rate * 0.25f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 if (m_Speed.z > 2.0f) {
                     m_Speed.z = 2.0f;
                 }
@@ -1814,7 +1814,7 @@ void cOmWeapon::R1_homing2() {
         to = *m_pPos;
         if (ChkLine(from, to, &hit, 0, 7, 0x534, 0, 0, 0, 0, 0, 0, true)) {
             *m_pPos = hit;
-            m_Rno2 = 2;
+            m_Rno2 = HOMING_BURST;
         }
         m_pDamageGive->setKind(DMG_KIND_1);
         m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
@@ -1832,22 +1832,22 @@ void cOmWeapon::R1_homing2() {
         }
         m_pDamageGive->SetDamageCollActive(true);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.3f);
-        m_pDamageGive->setHandOn(0, 0x111);
+        m_pDamageGive->setHandOn(SE_BLK_0, SE_HAND_ON);
         m_pDamageGive->SetDmgGiveHitVec(dir);
         g_EmManage.setOutOfViewMark(*m_pPos);
         m_LifeTime -= rate;
         if (m_LifeTime <= 0.0f) {
-            m_Rno2 = 2;
+            m_Rno2 = HOMING_BURST;
         }
         break;
     }
-    case 2:
+    case HOMING_BURST:
         KillEffect(this, 8, eEspEraseMode_2);
         SetEffectPos((eEffDataType)0xCD, (eEffId)0x13, 0, *m_pPos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, SE_BOMB, *this, 0, 0, 0, 0);
         m_StateTimer = 2;
         m_Rno2++;
-    case 3:
+    case HOMING_BURST + 1:
         if (--m_StateTimer <= 0) {
             setRno(this, R0_DIE, 0, 0, 0);
         }
@@ -1962,11 +1962,11 @@ void cOmWeapon::R1_appear() {
     f32 rate = g_EmManage.GetSpeedRate();
     cParts *pParts = getParts(1);
     switch (m_Rno2) {
-    case 0:
+    case APPEAR_FADE_IN:
         m_SeTimer = 0;
         m_Color.w = 0.0f;
         m_Rno2++;
-    case 1:
+    case APPEAR_FADE_IN + 1:
         m_Color.w += rate * 0.1f;
         m_ModelFlag |= MODEL_FADE;
         if (m_Color.w > 1.0f) {
@@ -1975,10 +1975,10 @@ void cOmWeapon::R1_appear() {
             m_Rno2++;
         }
         break;
-    case 2:
+    case APPEAR_MOVE:
         m_Timer = 30.0f;
         m_Rno2++;
-    case 3:
+    case APPEAR_MOVE + 1:
         if (pParts) {
             pParts->m_pLocalPos->x += rate * 0.05f;
             m_Timer -= rate;
@@ -1989,18 +1989,18 @@ void cOmWeapon::R1_appear() {
             m_Rno2++;
         }
         break;
-    case 4:
+    case APPEAR_WAIT:
         m_Timer = 60.0f;
         m_Rno2++;
-    case 5:
+    case APPEAR_WAIT + 1:
         m_Timer -= rate;
         if (m_Timer <= 0.0f) {
             m_Rno2++;
         }
         break;
-    case 6:
+    case APPEAR_FADE_OUT:
         m_Rno2++;
-    case 7:
+    case APPEAR_FADE_OUT + 1:
         m_ModelFlag |= MODEL_FADE;
         m_Color.w -= rate * 0.1f;
         if (m_Color.w < 0.0f) {
@@ -2016,12 +2016,12 @@ void cOmWeapon::R1_leave() {
     m_MotionSpeed = rate;
     SetMotionStep(this, rate);
     switch (m_Rno2) {
-    case 0:
+    case LEAVE_WAIT:
         SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_StateTimer = 0;
         m_Timer = 150.0f;
         m_Rno2++;
-    case 1:
+    case LEAVE_WAIT + 1:
         moveMotion(this);
         if (capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, *m_pPos) < 2.0f * 2.0f) {
             m_StateTimer = 1;
@@ -2033,11 +2033,11 @@ void cOmWeapon::R1_leave() {
             }
         }
         break;
-    case 2:
+    case LEAVE_GO:
         SetMotion(this, m_pData[4] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
         m_Timer = 90.0f;
         m_Rno2++;
-    case 3:
+    case LEAVE_GO + 1:
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -2152,7 +2152,7 @@ void cOmWeapon::setFall() {
         pRoot->m_Rot.y = 0.0f;
         pRoot->m_Rot.z = 0.0f;
         calcParts();
-        setRno(this, R0_MOVE, R1_FALL, 0, 0);
+        setRno(this, R0_MOVE, R1_FALL, FALL_AIR, 0);
     }
 }
 
@@ -2216,7 +2216,7 @@ void cOmWeapon::setDiscard() {
         pRoot->m_Rot.y = 0.0f;
         pRoot->m_Rot.z = 0.0f;
         calcParts();
-        setRno(this, R0_MOVE, R1_FALL, 4, 0);
+        setRno(this, R0_MOVE, R1_FALL, FALL_DISCARD, 0);
     }
 }
 
@@ -2237,7 +2237,7 @@ void cOmWeapon::setThrow(const cVec &speed, cGameObj *pTarget) {
         calcParts();
         m_Speed = speed;
         m_pTarget = pTarget;
-        setRno(this, R0_MOVE, R1_THROW, 0, 0);
+        setRno(this, R0_MOVE, R1_THROW, THROW_FLY, 0);
     }
 }
 
@@ -2261,7 +2261,7 @@ void cOmWeapon::setBoomerang(const cVec &speed, cGameObj *pTarget) {
         calcParts();
         m_Speed = speed;
         m_pTarget = pTarget;
-        setRno(this, R0_MOVE, R1_BOOMERANG, 0, 0);
+        setRno(this, R0_MOVE, R1_BOOMERANG, BOOMERANG_FLY, 0);
     }
 }
 
@@ -2281,7 +2281,7 @@ void cOmWeapon::setThrowPL(const cVec &speed) {
         pRoot->m_Rot.z = fRand1_1() * (PI / 6.0f) + PI / 6.0f;
         calcParts();
         m_Speed = speed;
-        setRno(this, R0_MOVE, R1_THROW_PL, 0, 0);
+        setRno(this, R0_MOVE, R1_THROW_PL, THROW_PL_FLY, 0);
     }
 }
 
@@ -2305,7 +2305,7 @@ void cOmWeapon::setOrbit(cGameObj *pCenter) {
         m_CenterPos.y = fRand0_1() * 2.0f + 2.0f;
         m_CenterPos.z = fRand0_1() * 2.0f + 7.0f;
         m_CenterAng = fRand1_1() * PI;
-        setRno(this, R0_MOVE, R1_ORBIT, 0, 0);
+        setRno(this, R0_MOVE, R1_ORBIT, ORBIT_RISE, 0);
     }
 }
 
@@ -2333,7 +2333,7 @@ void cOmWeapon::setShot(int isAbove) {
         if (!isAbove) {
             setRno(this, R0_MOVE, R1_SHOT, 0, 0);
         } else {
-            setRno(this, R0_MOVE, R1_SHOT_ABOVE, 0, 0);
+            setRno(this, R0_MOVE, R1_SHOT_ABOVE, SHOT_ABOVE_FOLLOW, 0);
         }
     }
 }
@@ -2373,7 +2373,7 @@ void cOmWeapon::setHoming(const cVec &speed, cGameObj *pTarget) {
         calcParts();
         m_pTarget = pTarget;
         m_Speed = speed;
-        setRno(this, R0_MOVE, R1_HOMING, 0, 0);
+        setRno(this, R0_MOVE, R1_HOMING, HOMING_FLY, 0);
     }
 }
 
@@ -2394,7 +2394,7 @@ void cOmWeapon::setHoming2(const cVec &speed, cGameObj *pTarget) {
         calcParts();
         m_pTarget = pTarget;
         m_Speed = speed;
-        setRno(this, R0_MOVE, R1_HOMING_2, 0, 0);
+        setRno(this, R0_MOVE, R1_HOMING_2, HOMING_FLY, 0);
     }
 }
 
@@ -2438,51 +2438,51 @@ void cOmWeapon::setVanish() {
     }
 }
 
-void cOmWeapon::setActA0() { setRno(this, R0_MOVE, R1_ACT_A, 0, 0); }
+void cOmWeapon::setActA0() { setRno(this, R0_MOVE, R1_ACT_A, ACT_A_IDLE, 0); }
 
-void cOmWeapon::setActA2(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 2, isBlend); }
+void cOmWeapon::setActA2(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, ACT_A_ATTACK_0, isBlend); }
 
-void cOmWeapon::setActA4(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 4, isBlend); }
+void cOmWeapon::setActA4(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, ACT_A_COMBO, isBlend); }
 
-void cOmWeapon::setActA6(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 6, isBlend); }
+void cOmWeapon::setActA6(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, ACT_A_ATTACK_1, isBlend); }
 
-void cOmWeapon::setActA12(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 12, isBlend); }
+void cOmWeapon::setActA12(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, ACT_A_ATTACK_3, isBlend); }
 
-void cOmWeapon::setActA8(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 8, isBlend); }
+void cOmWeapon::setActA8(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, ACT_A_REACH, isBlend); }
 
-void cOmWeapon::setActA10() { setRno(this, R0_MOVE, R1_ACT_A, 10, 0); }
+void cOmWeapon::setActA10() { setRno(this, R0_MOVE, R1_ACT_A, ACT_A_CATCH, 0); }
 
-void cOmWeapon::setActA14(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, 14, isBlend); }
+void cOmWeapon::setActA14(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_A, ACT_A_ATTACK_2, isBlend); }
 
-void cOmWeapon::setActB0() { setRno(this, R0_MOVE, R1_ACT_B, 0, 0); }
+void cOmWeapon::setActB0() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_IDLE, 0); }
 
-void cOmWeapon::setActB2() { setRno(this, R0_MOVE, R1_ACT_B, 2, 0); }
+void cOmWeapon::setActB2() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_SHOOT_READY, 0); }
 
-void cOmWeapon::setActB4() { setRno(this, R0_MOVE, R1_ACT_B, 4, 0); }
+void cOmWeapon::setActB4() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_SHOOT_END, 0); }
 
-void cOmWeapon::setActB6() { setRno(this, R0_MOVE, R1_ACT_B, 6, 0); }
+void cOmWeapon::setActB6() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_SHOOT_0, 0); }
 
-void cOmWeapon::setActB8() { setRno(this, R0_MOVE, R1_ACT_B, 8, 0); }
+void cOmWeapon::setActB8() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_SHOOT_VOICE, 0); }
 
-void cOmWeapon::setActB10(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, 10, isBlend); }
+void cOmWeapon::setActB10(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_SHOOT_1, isBlend); }
 
-void cOmWeapon::setActB12(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, 12, isBlend); }
+void cOmWeapon::setActB12(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_ATTACK, isBlend); }
 
-void cOmWeapon::setActB14(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, 14, isBlend); }
+void cOmWeapon::setActB14(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_DAMAGE, isBlend); }
 
-void cOmWeapon::setActB16() { setRno(this, R0_MOVE, R1_ACT_B, 16, 0); }
+void cOmWeapon::setActB16() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_RECOVER_SHOOT, 0); }
 
-void cOmWeapon::setActB18() { setRno(this, R0_MOVE, R1_ACT_B, 18, 0); }
+void cOmWeapon::setActB18() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_RECOVER_END, 0); }
 
-void cOmWeapon::setActB20() { setRno(this, R0_MOVE, R1_ACT_B, 20, 0); }
+void cOmWeapon::setActB20() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_RECOVER, 0); }
 
-void cOmWeapon::setActB22() { setRno(this, R0_MOVE, R1_ACT_B, 22, 0); }
+void cOmWeapon::setActB22() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_CALL_PARTNER, 0); }
 
-void cOmWeapon::setActB24() { setRno(this, R0_MOVE, R1_ACT_B, 24, 0); }
+void cOmWeapon::setActB24() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_TAUNT, 0); }
 
-void cOmWeapon::setActB26(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, 26, isBlend); }
+void cOmWeapon::setActB26(u8 isBlend) { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_COMBO, isBlend); }
 
-void cOmWeapon::setActB28() { setRno(this, R0_MOVE, R1_ACT_B, 28, 0); }
+void cOmWeapon::setActB28() { setRno(this, R0_MOVE, R1_ACT_B, ACT_B_APPEAR, 0); }
 
 void cOmWeapon::setLoop() { setRno(this, R0_MOVE, R1_LOOP, 0, 0); }
 
@@ -2519,12 +2519,12 @@ void cOmWeapon::SetBreak() {
         pRoot->m_Rot.z = 0.0f;
         calcParts();
         setRno(this, R0_MOVE, R1_BREAK, 0, 0);
-        setMeshDispFromLayer(0, false);
-        setMeshDispFromLayer(0x40, true);
+        setMeshDispFromLayer(LAYER_WHOLE, false);
+        setMeshDispFromLayer(LAYER_BROKEN, true);
         switch (m_Id) {
         case OBJ_ID_OM61:
         default:
-            Snd.SeCall(SE_BLK_0, 0x115, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_GROUND, *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_OM62:
         case OBJ_ID_OM6D:
@@ -2538,19 +2538,19 @@ void cOmWeapon::SetBreak() {
         case OBJ_ID_OMAD:
         case OBJ_ID_OMAE:
         case OBJ_ID_OMB4:
-            Snd.SeCall(SE_BLK_0, 0x116, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_GROUND_2, *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_OM63:
         case OBJ_ID_OM80:
         case OBJ_ID_OMB7:
-            Snd.SeCall(SE_BLK_0, 0x11D, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_HAND_ON_BLADE, *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_OMAF:
-            Snd.SeCall(SE_BLK_2, 0xD4, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, SE2_GROUND_OMAF, *this, 0, 0, 0, 0);
         case OBJ_ID_OMB8:
         case OBJ_ID_OMB9:
         case OBJ_ID_OMBA:
-            Snd.SeCall(SE_BLK_0, 0x11C, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_SHOT_GONE, *this, 0, 0, 0, 0);
             break;
         }
         for (u32 i = 0; i < PIECE_NUM; i++) {
@@ -2593,7 +2593,7 @@ void cOmWeapon::ckWaterSplash() {
         if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
             if (pInfo->m_Flag & 0x400) {
                 SetEffectPos(eEffDataType_0, (eEffId)0x55, 0, hit, 1.0f, -1);
-                Snd.SeCall(SE_BLK_2, 80, *m_pPos, 0, 0);
+                Snd.SeCall(SE_BLK_2, SE2_WATER, *m_pPos, 0, 0);
                 m_IsSplash = 1;
             }
         }

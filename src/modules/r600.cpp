@@ -324,19 +324,19 @@ static void taskBattle2() {
             ems[i].setLockOff(false);
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
             timer = 390;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             timer = 390;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             timer = 390;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             timer = 390;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             timer = 390;
             break;
         default:
