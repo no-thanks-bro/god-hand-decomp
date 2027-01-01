@@ -14,7 +14,6 @@ struct CLOTH_POINT {
     f32 m_Mass;           /* 0x40 */
     f32 m_InvMass;        /* 0x44: 1 / m_Mass */
     u8 m_IsFix;           /* 0x48: 1 = it hangs on the object and does not move by itself */
-    u8 field_0x49[0x7];   /* 0x49 */
     /* size 0x50 */
 };
 

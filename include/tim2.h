@@ -99,7 +99,6 @@ struct TEX_PACK {
     int ofsClut;   /* 0x0C */
     u16 imageNum;  /* 0x10 transfers */
     u16 clutNum;   /* 0x12 */
-    u8 field_0x14[4]; /* 0x14 */
     TEX tex[0];    /* 0x18 */
 };
 

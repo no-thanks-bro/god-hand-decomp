@@ -135,7 +135,6 @@ struct EST_DATA
     int m_Flag2;             /* 0x004 */
     f32 m_WidthRate;         /* 0x008 */
     s16 m_PatNum;            /* 0x00C 0: no end */
-    u8 field_0x0e[0x2];      /* 0x00E */
     f32 m_PivotX;            /* 0x010 */
     f32 m_PivotY;            /* 0x014 */
     /* the size, by m_ScaleType. GUESS: the names of this and of all below up to m_ColorRand */
@@ -245,7 +244,6 @@ struct EST_DATA
     s8 m_OrbitAngRand;       /* 0x2B8 */
     s8 m_OrbitScaleRand;     /* 0x2B9 */
     s8 m_OrbitSpeedRand;     /* 0x2BA */
-    u8 field_0x2bb;          /* 0x2BB */
     f32 m_OrbitSpeedRate;    /* 0x2BC */
     u32 m_FadeStart;         /* 0x2C0 COLOR_TYPE_FADE: until this picture it comes, */
     u32 m_FadeStay;          /* 0x2C4 so long it stays, then it goes */
@@ -628,7 +626,6 @@ public:
     f32 m_Accel[3];       /* 0x134 added to m_Speed in each frame */
     u8 m_ScaleType;       /* 0x140 eScaleType */
     u8 m_SpeedType;       /* 0x141 EST_DATA::m_SpeedType, 1: m_Accel turns with the parent, too */
-    u8 field_0x142[0x2];  /* 0x142 */
     /* 0x144 how the size changes, x and y. GUESS: all names */
     union {
         struct {
@@ -678,12 +675,10 @@ public:
     u8 field_0x21c[0x4];  /* 0x21C */
     u32 m_RandSeed;       /* 0x220 */
     u16 m_Frame;          /* 0x224 whole part of m_FrameCnt */
-    u8 field_0x226[0x2];  /* 0x226 */
     f32 m_FrameCnt;       /* 0x228 */
     u16 m_EndFrame;       /* 0x22C 0: no end */
     s16 m_PatNo;          /* 0x22E picture that is shown, whole part of m_PatCnt */
     s16 m_OldPatNo;       /* 0x230 */
-    u8 field_0x232[0x2];  /* 0x232 */
     f32 m_PatCnt;         /* 0x234 */
     s16 m_PatNum;         /* 0x238 0 or less: no end */
     s16 m_DataType;       /* 0x23A eEffDataType */
@@ -701,7 +696,6 @@ public:
     u8 m_FadeWidth;       /* 0x24B so far before m_NearFade and m_FarFade it gets fainter */
     u8 m_VanishFrame;     /* 0x24C 0: does not vanish */
     u8 m_VanishCnt;       /* 0x24D whole part of m_VanishTimer */
-    u8 field_0x24e[0x2];  /* 0x24E */
     f32 m_VanishTimer;    /* 0x250 */
     f32 m_DepthOffset;    /* 0x254 so far behind its place it is drawn */
     f32 m_SubFlickAng;    /* 0x258 */
@@ -713,7 +707,6 @@ public:
     u8 m_StartRno0;       /* 0x274 cObj::m_Rno0 and m_Rno1 at the start, FLAG2_END_WITH_STATE */
     u8 m_StartRno1;       /* 0x275 */
     u16 m_FarFade;        /* 0x276 farther than this it is not drawn, 0: always */
-    u8 field_0x278[0x8];  /* 0x278 */
     cVec m_OrbitStep;     /* 0x280 how far it moves on the circle in one picture */
     cVec m_OrbitPos;      /* 0x290 the way on the circle since then */
     s8 m_PicNum;          /* 0x2A0 */

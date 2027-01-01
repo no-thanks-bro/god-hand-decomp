@@ -62,7 +62,6 @@ public:
 
     cDamageTake *m_pDamageTake[POST_NUM]; /* 0x600 */
     cDamageGive *m_pDamageGive;           /* 0x604: the falling board */
-    u8 field_0x608[0x8];                  /* 0x608 */
     cScrPiece m_Piece[PIECE_NUM];         /* 0x610 */
     u32 m_BrokenFlag[1];                  /* 0x9D0: a bit for the post and the board */
     s16 m_Timer;                          /* 0x9D4: frames */

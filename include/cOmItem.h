@@ -49,7 +49,6 @@ public:
     void setTaken(); /* GUESS: the name; the state after an enemy has picked it up */
 
     f32 m_Gravity;               /* 0x600 */
-    u8 field_0x604[0xC];         /* 0x604 */
     cVec m_Speed;                /* 0x610 */
     f32 m_StartPosY;             /* 0x620 */
     u8 field_0x624[0xC];         /* 0x624 */
@@ -58,7 +57,6 @@ public:
     cVec m_ParentPos;            /* 0x640 */
     cVec m_ParentRot;            /* 0x650 */
     u8 m_IsTaken;                /* 0x660 */
-    u8 field_0x661;              /* 0x661 */
     s16 m_ItemNo;                /* 0x662 ITEM_SAVE::m_No, 0: cCoreSave does not remember it */
     u64 m_BlockObj;              /* 0x668 the name of an object; as long as it stands the item cannot be picked up */
     int m_ActType;               /* 0x670 eActType */

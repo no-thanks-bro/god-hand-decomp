@@ -192,7 +192,6 @@ public:
     f32 m_Time2;         /* 0x038 evenly */
     f32 m_Time3;         /* 0x03C getting slower */
     cVec *m_pPos;        /* 0x040 the position that is changed */
-    u8 field_0x44[0xC];  /* 0x044 */
     cVec m_SpeedPos;     /* 0x050 */
     cVec m_SpeedAng;     /* 0x060 */
     cVec m_BasePos;      /* 0x070 where it stood */
@@ -217,7 +216,6 @@ public:
     f32 m_VibRate;       /* 0x14C between them */
     f32 m_VibRateEnd;    /* 0x150 in the last m_VibEnd frames */
     f32 m_BounceRate;    /* 0x154 how much of its speed it keeps when it hits the ground */
-    u8 field_0x158[0x8]; /* 0x158 */
     /* size 0x160: two of them lie side by side on the stack in r406 and r407 */
 };
 

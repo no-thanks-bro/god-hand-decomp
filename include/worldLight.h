@@ -145,7 +145,6 @@ struct LIGHT_FOG {
     u8 m_R;      /* 0x0 */
     u8 m_G;      /* 0x1 */
     u8 m_B;      /* 0x2 */
-    u8 field_0x3; /* 0x3 */
     f32 m_Near;  /* 0x4 */
     f32 m_Far;   /* 0x8 */
     u32 m_AreaNo; /* 0xC LIGHT_AREA::m_No of the areas with it */
@@ -161,7 +160,6 @@ struct LIGHT_FOG_TBL {
 struct LIGHT_AREA {
     u8 field_0x00[2];    /* 0x00 */
     u8 m_No;             /* 0x02 never 0 */
-    u8 field_0x03;       /* 0x03 */
     f32 m_Rate;          /* 0x04 */
     u8 field_0x08[0x18]; /* 0x08 */
     cArea m_Area;        /* 0x20 */

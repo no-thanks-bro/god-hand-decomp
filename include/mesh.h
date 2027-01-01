@@ -121,7 +121,6 @@ struct MESH_INFO {
     u8 getBlend() const { return m_Attr >> 36; }
 
     u32 m_Offset;          /* 0x00 of MESH_DATA */
-    u8 field_0x04[0x4];
     u64 m_Name;            /* 0x08 eight characters */
     f32 m_Scale[3];        /* 0x10 */
     f32 m_Rot[3];          /* 0x1C */

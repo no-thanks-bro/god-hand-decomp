@@ -35,7 +35,6 @@ public:
     void R1_stay();
 
     cDamageTake *m_pDamage; /* 0x600 */
-    u8 field_0x604[0xC];    /* 0x604 */
     cVec m_Speed;           /* 0x610 */
     f32 m_SpeedMax;         /* 0x620 */
     f32 m_BounceRate;       /* 0x624: how much of its speed it keeps when it hits a wall */

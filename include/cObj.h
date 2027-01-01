@@ -56,9 +56,7 @@ public:
     u8 m_Layer;            /* 0x2FD: the part of the room it belongs to, see cSceAtManager::isDisp */
     u16 m_Id;              /* 0x2FE: eObjId */
     u16 m_NewId;           /* 0x300: eObjId with which it was made, setId can change m_Id */
-    u8 field_0x302[0x2];   /* 0x302 */
     u32 *m_pData;          /* 0x304: the data file; it begins with the offsets of its parts */
-    u8 field_0x308[0x8];   /* 0x308 */
     /* size 0x310 */
 };
 

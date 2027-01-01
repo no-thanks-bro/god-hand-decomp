@@ -38,7 +38,6 @@ public:
 
     cMotCamera *m_pCamera;       /* 0x000 */
     s8 m_CutType;                /* 0x004 */
-    u8 field_0x05[0x1];          /* 0x005 */
     s16 m_CutNo;                 /* 0x006 */
     int m_LoopTimes;             /* 0x008 */
     f32 m_Frame;                 /* 0x00C */

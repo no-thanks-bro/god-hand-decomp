@@ -53,10 +53,8 @@ public:
     cDamageGive *m_pDamageGive; /* 0x604 */
     cScrPiece *m_pPiece;        /* 0x608: in the derived class */
     s8 m_PieceNum;              /* 0x60C */
-    u8 field_0x60d;             /* 0x60D */
     s16 m_BreakTimer;           /* 0x60E: frames */
     s16 m_StartTime;            /* 0x610: 30 at the start, counts down to 0 */
-    u8 field_0x612[0xE];        /* 0x612 */
     /* size 0x620 */
 };
 

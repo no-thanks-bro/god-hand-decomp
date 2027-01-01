@@ -53,7 +53,7 @@ cModel::cModel() : m_Color(1.0f, 1.0f, 1.0f), m_ModelFlag(0), m_pMesh(NULL) {
     m_pSkinPacket[1] = NULL;
     m_pPacketMem = NULL;
     m_pHeap = NULL;
-    field_0x288 = 0;
+    m_pMeshBuf = NULL;
     for (u8 i = 2; i > 0; i--) {
         m_pExtraPacket[i - 1][0] = NULL;
         m_pExtraPacket[i - 1][1] = NULL;

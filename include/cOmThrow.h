@@ -30,7 +30,6 @@ public:
 
     cDamageGive *m_pDamageGive; /* 0x600: hits what the object flies against */
     int m_DamageCollNo;         /* 0x604: of m_pDamageGive, -1 = none */
-    u8 field_0x608[0x8];        /* 0x608 */
     cVec m_ThrowSpeed;          /* 0x610 */
     f32 m_LifeTime;             /* 0x620: how long it still flies */
     f32 m_CarryRate;            /* 0x624: from 0 to 1 while it is lifted into its place in the hands */

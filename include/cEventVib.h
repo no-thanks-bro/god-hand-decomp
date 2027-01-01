@@ -15,7 +15,6 @@ struct cEventSeqVib : public cEventSeq {
 
     u8 m_Flag;          /* 0x08 */
     u8 m_SeqNo;         /* 0x09 for cPadVib */
-    u8 field_0x0a[0x2]; /* 0x0A */
     f32 m_Power;        /* 0x0C GUESS: the name; for cPadVib */
     u8 field_0x10[0x4]; /* 0x10 */
     u8 m_Big;           /* 0x14 strength of the large motor */

@@ -118,7 +118,6 @@ public:
     s16 m_StePan;          /* 0x30 */
     s16 m_SrdDir;          /* 0x32 */
     s16 m_Dist;            /* 0x34 */
-    s16 field_0x36;        /* 0x36 */
     cObj *m_pObj;          /* 0x38 */
     cParts *m_pParts;      /* 0x3C */
     sceVu0FVECTOR m_Pos;   /* 0x40 */

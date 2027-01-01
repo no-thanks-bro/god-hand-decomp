@@ -56,7 +56,7 @@ void setScrollMesh(objScroll *pScr, int no) {
     MESH *mesh = newMesh();
     cBoundingBox box;
     mesh->setup(data, tex, 0x1001000, 1, &box, (cHeap *)0);
-    mesh->setup(data, tex, 0x1001000, 1, &box, (u8 *)pScr->field_0x288);
+    mesh->setup(data, tex, 0x1001000, 1, &box, pScr->m_pMeshBuf);
     pScr->addMesh(mesh, box);
 }
 

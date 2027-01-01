@@ -15,7 +15,6 @@ struct cEventSeqObjLight : public cEventSeq {
 
     u8 m_Flag;          /* 0x08 */
     u8 m_CopyNo;        /* 0x09 */
-    u8 field_0x0a[0x2]; /* 0x0A */
     f32 m_Color[4];     /* 0x0C only three are used */
 };
 

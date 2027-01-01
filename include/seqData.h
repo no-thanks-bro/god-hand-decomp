@@ -61,7 +61,6 @@ struct SEQ_EFFECT {
     u8 m_Id;        /* 0x8: eEffId */
     u8 m_PartsNo;   /* 0x9 */
     u8 m_Flag;      /* 0xA: OBJ_SEQ_EFFECT::FLAG_...; 2: ends in another way */
-    u8 field_0xb;   /* 0xB */
 };
 
 SEQ_SPD_DATA Motion_seq_readSpdData(void *pData, u8 version);

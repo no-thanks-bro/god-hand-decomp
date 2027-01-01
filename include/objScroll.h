@@ -48,7 +48,6 @@ public:
     u8 m_SetNo;           /* 0x32D: GUESS: 0: a piece of the first set, else of the second one (cScrArray::m_DispSet) */
     u8 field_0x32e;       /* 0x32E */
     u16 field_0x330;      /* 0x330 */
-    u8 field_0x332[0xE];  /* 0x332 */
     cVec m_RotSpeed;      /* 0x340 for each frame. GUESS: the names of the members */
     u32 m_ScrollFlag[4];  /* 0x350 */
     /* size 0x360 */

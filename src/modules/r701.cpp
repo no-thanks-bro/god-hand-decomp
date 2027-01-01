@@ -43,6 +43,11 @@ enum {
     ROOM_FLAG_DOOR = 1 << ROOM_BIT_DOOR
 };
 
+/* the bits of Sys.m_RoomWorkFlag */
+enum {
+    WORK_FLAG_ADD_STOP = 31 /* no more new enemies come */
+};
+
 /* the free words of the room */
 enum {
     FREE_ADD_NUM = 0,  /* how many new enemies came */
@@ -180,7 +185,7 @@ static void taskAddEm() {
     g_RoomSave.getFree(FREE_ADD_ON) = 1;
     g_RoomSave.getFree(FREE_ADD_POS) = 0;
     while ((u32)g_RoomSave.getFree(FREE_ADD_COUNT) < ADD_COUNT_MAX) {
-        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_RoomWorkFlag, 31)) {
+        if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_ADD_STOP)) {
             break;
         }
         int num = getAddedEmNum();

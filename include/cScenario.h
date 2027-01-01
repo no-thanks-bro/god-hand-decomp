@@ -29,7 +29,6 @@ struct SCE_ROOM_DATA {
     void (*pInitFunc)(); /* 0x08 RxxxInit */
     void (*pMoveFunc)(); /* 0x0C RxxxMove */
     u8 hasModule;      /* 0x10 */
-    u8 field_0x11[3];  /* 0x11 */
 };
 
 extern SCE_ROOM_DATA SceRoomTable[];

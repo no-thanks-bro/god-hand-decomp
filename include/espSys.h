@@ -255,7 +255,6 @@ struct EAR_AREA
 
     u8 field_0x00[0x2];  /* 0x00 */
     u8 m_No;             /* 0x02 */
-    u8 field_0x03;       /* 0x03 */
     int m_Flag;          /* 0x04 eFlag */
     u8 field_0x08[0x18]; /* 0x08 */
     cArea m_Area;        /* 0x20 */
@@ -310,7 +309,6 @@ public:
     int m_SstUsed;           /* 0x414 a bit for each effect of m_pSst: it is there */
     int m_IsInArea;          /* 0x418 the player is in the area for EST_DATA::FLAG2_ONLY_IN_AREA */
     u8 m_IsEventData;        /* 0x41C the effects of an event are there */
-    u8 field_0x41d[0x3];     /* 0x41D */
     f32 m_SpeedRate;         /* 0x420 how fast the effects move, 1: as usual */
     /* 0x424: virtual table */
     /* size 0x428 */

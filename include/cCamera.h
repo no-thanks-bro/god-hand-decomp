@@ -39,7 +39,6 @@ public:
     cMatrix m_ViewMtx;      /* 0x140 */
     cMatrix m_ParentMtx;    /* 0x180 for m_Pos and m_Target */
     int field_0x1c0;        /* 0x1C0 */
-    u8 field_0x1c4[0xC];    /* 0x1C4 */
     cVec field_0x1d0;       /* 0x1D0 */
     cVec field_0x1e0;       /* 0x1E0 */
     u8 field_0x1f0[0x10];   /* 0x1F0 */
@@ -60,7 +59,6 @@ public:
     f32 m_VibAngleY;        /* 0x274 */
     u8 m_VibTimeY;          /* 0x278 */
     s16 m_InterpTime;       /* 0x27A frames in which cMotCamera comes from the last picture to its motion */
-    u8 field_0x27c[0x4];    /* 0x27C */
     cVec field_0x280;       /* 0x280 */
     cVec field_0x290;       /* 0x290 */
     cVec field_0x2a0;       /* 0x2A0 */

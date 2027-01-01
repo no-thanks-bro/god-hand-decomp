@@ -17,7 +17,6 @@ public:
     cModel *m_pParent;   /* 0x4D0 GUESS: the name; the model whose pose it takes */
     int field_0x4d4;     /* 0x4D4 ? */
     s16 m_Timer;         /* 0x4D8 */
-    u8 field_0x4da[0x6]; /* 0x4DA */
     /* size 0x4E0 */
 };
 

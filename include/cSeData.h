@@ -15,7 +15,6 @@ struct SES_FILE {
     f32 m_Version;          /* 0x04 */
     int m_Id;               /* 0x08 */
     u8 m_SetFlag;           /* 0x0C: the places are pointers already */
-    u8 field_0x0d[3];       /* 0x0D */
     SDE_ISS_FILE *m_pIss;   /* 0x10 */
     int field_0x14;         /* 0x14 */
     SDE_LONG_HED *m_pLong;  /* 0x18: 0: no long sounds */

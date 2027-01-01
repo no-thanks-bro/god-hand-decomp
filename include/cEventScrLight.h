@@ -15,7 +15,6 @@ struct cEventSeqScrLight : public cEventSeq {
 
     u8 m_Flag;          /* 0x08 */
     u8 m_CopyNo;        /* 0x09 */
-    u8 field_0x0a[0x2]; /* 0x0A */
     f32 m_ScrColor[4];  /* 0x0C those of cWorldLight with the same names */
     f32 m_AddColor[4];  /* 0x1C */
     u8 m_BgColor[4];    /* 0x2C */

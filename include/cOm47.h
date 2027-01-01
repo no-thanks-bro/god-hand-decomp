@@ -62,7 +62,6 @@ public:
     void breakGroup(u32 no, int group);
 
     cDamageTake *m_pDamageTake[POST_NUM]; /* 0x600 */
-    u8 field_0x608[0x8];                  /* 0x608 */
     cScrPiece m_Piece[PIECE_NUM];         /* 0x610 */
     u32 m_BrokenFlag[1];                  /* 0xD90: a bit for each post and the board */
     int m_BrokenNum;                      /* 0xD94: broken posts */

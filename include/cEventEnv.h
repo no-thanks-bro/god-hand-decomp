@@ -29,7 +29,6 @@ struct EVENT_CUT_WORK {
     u16 m_ObjId;        /* 0x2 */
     u8 m_ObjNo;         /* 0x4 */
     u8 m_Flag;          /* 0x5 */
-    u8 field_0x06[0x2]; /* 0x6 */
     f32 m_Length;       /* 0x8 frames */
     f32 m_Start;        /* 0xC its first frame, counted from the start of the scene */
 };

@@ -75,7 +75,6 @@ struct SE_HEAD {
     f32 m_Version;  /* 0x04 */
     u8 m_AreaNum;   /* 0x08 */
     s8 m_AreaOut;   /* 0x09: what counts outside of all areas */
-    u8 field_0x0a[2]; /* 0x0A */
     int m_MemSize;  /* 0x0C */
     int m_EfxNo;    /* 0x10: cSnd::SetEfx */
     u8 field_0x14[0xC]; /* 0x14 */
@@ -149,7 +148,6 @@ struct BGM_HEAD {
     char m_Name[4];         /* 0x00 */
     f32 m_Version;          /* 0x04 */
     u16 m_HitNum;           /* 0x08 */
-    u8 field_0x0a[2];       /* 0x0A */
     f32 m_VolAdd;           /* 0x0C: cSnd::m_DefVolAdd */
     BGM_HIT m_Hit[1];       /* 0x10: m_HitNum of them */
 };
@@ -395,7 +393,6 @@ public:
     int field_0x0a8;       /* 0x0A8 */
     u32 m_SuspendFlag;     /* 0x0AC SUSPEND_... */
     u32 m_SuspendFlag2;    /* 0x0B0 GUESS: the same for the next frame */
-    u8 field_0x0b4[0xC];   /* 0x0B4 */
     sceVu0FVECTOR m_ListenerPos; /* 0x0C0 */
     f32 m_ListenerMtx[4][4]; /* 0x0D0 */
     int m_ListenerKind;    /* 0x110 */

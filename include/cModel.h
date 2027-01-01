@@ -244,7 +244,7 @@ public:
     f32 m_BlendRate;         /* 0x27C: how much of m_BlendMtx counts, 0 = nothing */
     const SCR_HEADER *m_pScrHeader; /* 0x280 */
     u32 m_TexFile;           /* 0x284 the file of the textures */
-    int field_0x288;         /* 0x288 */
+    u8 *m_pMeshBuf;          /* 0x288 setScrollMesh() builds the packets of a mesh in it */
     void *m_pExtraPacket[2][2]; /* 0x28C: [no][frame], more packets for the drawing lists, 0 = none */
     int field_0x29c[2][2];   /* 0x29C */
     s16 m_OtNo;              /* 0x2AC: the entry of the list, by the distance to the camera */
@@ -260,7 +260,6 @@ public:
     u8 m_AlphaNear;          /* 0x2BC: by m_FadeNear */
     u8 m_FogType;            /* 0x2BD: FOG_TYPE_... */
     u8 m_PrgNo;              /* 0x2BE: the program that draws the model */
-    u8 field_0x2bf;          /* 0x2BF */
     int m_OtType;            /* 0x2C0: eOtType; OT_NUM: chosen by the mesh */
     int m_TexType;           /* 0x2C4: cVram::TYPE_...: when its textures are loaded into the memory of the drawing hardware */
     cHeap *m_pHeap;          /* 0x2C8 */

@@ -57,7 +57,6 @@ struct EVENT_DATA {
     u8 field_0x00;           /* 0x00 */
     u8 m_CutNum;             /* 0x01 */
     u8 m_ActorNum;           /* 0x02 */
-    u8 field_0x03;           /* 0x03 */
     u32 m_Offset[TABLE_MAX]; /* 0x04 from the start of the file */
 };
 

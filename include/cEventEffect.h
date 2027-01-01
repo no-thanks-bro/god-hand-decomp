@@ -35,7 +35,6 @@ struct cEventSeqEffect : public cEventSeq {
     f32 m_Scale;        /* 0x20 */
     u8 field_0x24[0x4]; /* 0x24 */
     u8 m_VanishTime;    /* 0x28 GUESS: the name */
-    u8 field_0x29[0x3]; /* 0x29 */
 };
 
 class cEventEffect : public cEventSeqPlayer<cEventSeqEffect> {

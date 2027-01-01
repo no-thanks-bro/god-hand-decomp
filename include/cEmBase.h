@@ -48,7 +48,6 @@ public:
     u32 field_0x5b0;       /* 0x5B0 */
     int m_Stun;            /* 0x5B4: 0 to STUN_MAX; cEm00 is stunned from 200 on */
     f32 m_StunTime;        /* 0x5B8: until m_Stun gets smaller */
-    u8 field_0x5bc[0x4];   /* 0x5BC */
     cVec m_WorkVec[2];     /* 0x5C0: these four are free for the states, each uses them in its own way */
     f32 m_WorkF[4];        /* 0x5E0 */
     int m_WorkI[4];        /* 0x5F0 */
@@ -73,9 +72,7 @@ public:
     f32 m_HpBarOldRate;    /* 0x638: the end of the second part of the bar */
     f32 m_HpBarOldAlpha;   /* 0x63C */
     u16 m_DeadFlagNo;      /* 0x640: the number of its flag in g_RoomSave */
-    u8 field_0x642[0x2];   /* 0x642 */
     f32 m_HpBarAlpha;      /* 0x644 */
-    u8 field_0x648[0x8];   /* 0x648 */
     cVec m_HpBarPos;       /* 0x650 */
     cIDBase *m_pHpBar;     /* 0x660: one of cCockEmBar */
     /* size 0x670 */

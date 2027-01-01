@@ -25,7 +25,6 @@ public:
     u8 field_0x2cc;      /* 0x2CC ? m_ParamI[0] */
     u8 field_0x2cd;      /* 0x2CD ? */
     s8 m_Num;            /* 0x2CE how many times */
-    u8 field_0x2cf;      /* 0x2CF ? */
     f32 field_0x2d0;     /* 0x2D0 ? m_ParamF[1] */
     /* size 0x2E0 */
 };

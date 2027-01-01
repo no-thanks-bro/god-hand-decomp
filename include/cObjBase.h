@@ -20,7 +20,6 @@ struct _COBJBASE_SHADOWDATA {
     u8 m_PartsNo;  /* 0x4 PARTS_END: the list ends here */
     u8 m_Num;      /* 0x5 so many pictures up to the next part */
     u8 m_Alpha;    /* 0x6 */
-    u8 field_0x7;  /* 0x7 */
 };
 
 /* the packets of a shadow; an object has two, one for each of the two pictures */
@@ -65,11 +64,9 @@ struct OBJ_SEQ_EFFECT {
 
     u8 m_DataType;    /* 0x0 eEffDataType */
     u8 m_Id;          /* 0x1 eEffId */
-    u8 field_0x2[2];  /* 0x2 */
     int m_No;         /* 0x4 */
     u8 m_PartsNo;     /* 0x8 0xFF: none */
     u8 m_Flag;        /* 0x9 FLAG_... */
-    u8 field_0xa[2];  /* 0xA */
     /* size 0xC */
 };
 
@@ -158,11 +155,9 @@ public:
     IK m_IK;                             /* 0x448 */
     _COBJBASE_SHADOWDATA *m_pShadowData; /* 0x44C */
     GP_KAGE_WORK *m_pKageWork;           /* 0x450: two of them */
-    u8 field_0x454[0xC];                 /* 0x454 */
     cVec m_KageNormal;                   /* 0x460: the ground under the simple shadow */
     f32 m_KageY;                         /* 0x470: the height of the simple shadow */
     int m_FloorAttr;                     /* 0x474 GUESS: the kind of the ground on which it stands, 0 = none */
-    u8 field_0x478[0x8];                 /* 0x478 */
     cVec m_GroundNormal;                 /* 0x480: of the ground on which it stands */
     cVec m_PosOld;                       /* 0x490 GUESS: cGameObj::setPos sets it together with *m_pPos */
     int field_0x4a0;                     /* 0x4A0 */
@@ -172,7 +167,6 @@ public:
     int field_0x4b0;                     /* 0x4B0 */
     int field_0x4b4;                     /* 0x4B4 */
     f32 m_ScenarioTurn;                  /* 0x4B8 how fast it turns to m_ScenarioPos */
-    u8 field_0x4bc[0x4];                 /* 0x4BC */
     cVec m_ScenarioPos;                  /* 0x4C0 */
     /* size 0x4D0 */
 };

@@ -330,7 +330,6 @@ public:
     int m_FrameShift;                 /* 0x564 1 with 60 frames in a second, else 0: a time in frames is shifted to the left by it */
     u8 m_FramesPerSec;                /* 0x568 30 or 60 */
     u8 m_FrameRate;                   /* 0x569 GUESS: 1: 60 frames in a second, else 30 */
-    u8 m_Unknown56a[0x2];             /* 0x56A */
     int m_Language;                   /* 0x56C LANGUAGE_..., also the arrangement of the buttons: the first one for LANGUAGE_JP */
     u32 m_EventFrame;                 /* 0x570 how long a frame of a scene lasts, see SetEventFrame */
     f32 m_SpeedRate;                  /* 0x574 GUESS: how fast the game runs, 1: as usual; 0.1 after the battle of r406 */
@@ -378,7 +377,6 @@ public:
     pl01 *m_pHair;                    /* 0x5F8 GUESS: the name; the hair of the player */
     const void *m_pExtraTex;          /* 0x5FC GUESS: textures that the meshes get in place of their own ones */
     u8 m_ScrollMeshNum;               /* 0x600 how many of ScrollMesh are used */
-    u8 m_Unknown601[0x3];             /* 0x601 */
     f32 m_Rand;                       /* 0x604 a new number from -1 to 1 for each frame */
     u32 *m_pEnv;                      /* 0x608 GUESS: the name; the part "ENV" of the file of the room */
     u32 m_BgColor;                    /* 0x60C 0x00BBGGRR, for BG_MODE_COLOR */

@@ -69,7 +69,6 @@ public:
     cVec m_RoutePos;      /* 0x520: the next place on the way to the goal */
     u8 m_RouteDirect;     /* 0x530: 1: nothing stands between the object and the goal */
     s8 m_RaderMark;       /* 0x531: its mark on the map, see cCockRader; -1: none */
-    u8 field_0x532[0x6];  /* 0x532 */
     u64 m_SaveName;       /* 0x538: eight characters, the name in g_RoomSave; 0 = none */
     u64 m_ScrName;        /* 0x540: eight characters, the name of its part of the scenery in g_CollScr; 0 = none */
     s16 m_HpMax;          /* 0x548 */
@@ -84,7 +83,6 @@ public:
     s16 m_StateCount;     /* 0x56E: another one, mostly the frames for which it still turns or moves with somebody */
     s16 m_MotionEffNo;    /* 0x570: the effect of SetMotionEffect, -1 = none */
     int m_MotionEffErase; /* 0x574: eEspEraseMode, how it ends */
-    u8 field_0x578[0x8];  /* 0x578 */
     cVec m_StateVec;      /* 0x580: the same as a place, a direction or a speed */
     cVec m_StateVec2;     /* 0x590 */
     u32 m_GameObjFlag;    /* 0x5A0: eGameObjFlag */

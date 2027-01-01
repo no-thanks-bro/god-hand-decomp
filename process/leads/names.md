@@ -45,7 +45,10 @@
 - Bare numbers, not begun:
   `m_Align` 0 to 4 and the fonts 2 to 9 in `cIDBase.cpp`; the bits of `cSys::m_Flag58c` that are still numbers; the programs of the vector unit (`m_PrgNo` 10, 14, 0x16, 0x18, 28, 34, `VuPrgTbl` in `IK.cpp`);
   `0xF0`, `0xF00000`, `0xD0` .. of `m_Pad[0].m_Push` in `cEm00.cpp` are `PAD_ACTION`, `PAD_LSTICK` and `PAD_ACTION` without one button. In `Slot1`, `Slot2`, `DogRace`, `r007`: 0x33000000000 gives gold in the test mode.
-- Filler that only the alignment leaves still stands in many small headers (`u8 field_0x..[0x4]` in front of a vector); not begun outside of the landing of the doors.
+- Filler that only the alignment leaves (`u8 field_0x..[0x4]` in front of a vector) is out of all headers (1 January 2027: 70 places, sizes and places of all members compared before and after; `tagEFF_PARAM` 0x75 and 0x76 and `cEventConfig` 0x02 are real: the game copies or sets them; `cCamera` 0x350 keeps the virtual table in its place), but not
+  of `cEm00`, `cIDBase`, `cFont`, `cMcSys`, `cIDParam`, `cCollisionScroll`, `cCoreSave`, `cSubScr...`, `Poker`, `BlackJack`, `Slot1`, `Slot2` and `pad`, which others had open. What still stands there, `field_`, `unk`, `m_Unknown`, is needed for the place of the next member, and no code of the game reads it: no name. Checked with
+  `members.py --top`, then each class: the only ones that are read at all are copied or count down for nobody (`cEmManage::field_0x53a`, `LIGHT_DATA` 0x7440, `cWorldLight` 0x16134, `Disp::field_0x7c`).
+- `Sys.m_RoomWorkFlag` bit 31 in r040 and r301: only cleared; the data of an area (`execFlag`) or a skipped scene could set it. No name.
 
 ## Names out of the texts of the game
 - The texts of the menus are in `core_usa.bin` of the archive on the disc (`tools/extract.py` reads the archive: `Iso`, `afs`): the second part "MSD" holds the messages 0x3000 to 0x3101 (table of 8 bytes from +4: offset of the text).

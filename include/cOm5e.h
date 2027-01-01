@@ -38,7 +38,6 @@ public:
 
     cDamageTake *m_pDamageTake; /* 0x600 */
     cDamageGive *m_pDamageGive; /* 0x604 */
-    u8 field_0x608[0x8];        /* 0x608 */
     cVec m_Speed;               /* 0x610 */
     s16 field_0x620;            /* 0x620 */
     s16 m_EffTimer;             /* 0x622 frames until the next dust */

@@ -63,7 +63,6 @@ public:
     u8 m_Flag;            /* 0x0C: eFlag */
     u8 m_Shape;           /* 0x0D: eShape */
     u8 m_PointNum;        /* 0x0E */
-    u8 field_0x0f;        /* 0x0F */
     u16 m_Dist;           /* 0x10: from the player */
     u8 m_IsPause;         /* 0x12: GUESS: not 0: moveSound is not called */
     u8 m_State;           /* 0x13: eState */

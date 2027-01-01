@@ -24,7 +24,6 @@ public:
     f32 m_Uv[8];    /* 0x04 */
     f32 m_RateX;    /* 0x24 */
     f32 m_RateY;    /* 0x28 */
-    u32 m_Unknown2C; /* 0x2C */
     u64 m_Test;     /* 0x30 TEST register of the GS */
     u64 m_Alpha;    /* 0x38 ALPHA register of the GS */
     u64 m_Clamp;    /* 0x40 CLAMP register of the GS */
