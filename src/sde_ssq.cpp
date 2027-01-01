@@ -1248,10 +1248,12 @@ void SdeFadeStep(SDE_FADE *fade) {
 }
 
 short SdeVolMul(short vol, short adj) {
-    int val = vol << 8;
+    int val;
 
     if (vol == 128) {
         val = 0x7FFF;
+    } else {
+        val = vol << 8;
     }
 
     return val * adj / SDE_FADE_VOL_MAX;
@@ -1370,14 +1372,12 @@ void SdePanVolGet(unsigned short ang, float *left, float *right) {
 }
 
 int SdeAngToPan(short ang, short *pan) {
-    int val = ang;
-    val %= 360;
+    ang %= 360;
 
-    if (val >= 180) {
-        ang = 360 - val;
-        val = ang;
+    if (ang >= 180) {
+        ang = 360 - ang;
     }
-    *pan = val * 127.0f / 180.0f + 0.5f;
+    *pan = ang * 127.0f / 180.0f + 0.5f;
     return 0;
 }
 

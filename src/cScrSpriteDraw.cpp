@@ -418,12 +418,10 @@ void cScrSpriteDraw::drawRectLine(f32 x, f32 y, f32 w, f32 h, f32 ang, u32 color
     y += m_OfsY;
     f32 c = capVu0Cos(ang);
     f32 s = capVu0Sin(ang);
-    f32 w2 = w;
-    f32 h2 = h;
-    f32 wx = w2 * c;
-    f32 wy = -w2 * s;
-    f32 hx = h2 * s;
-    f32 hy = h2 * c;
+    f32 wx = w * c;
+    f32 wy = -w * s;
+    f32 hx = h * s;
+    f32 hy = h * c;
     switch (rotType) {
     case SPRITE_ROT_CENTER:
         wx *= 0.5f;
@@ -744,12 +742,10 @@ void drawTexRot(u32 *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, f32 u0, f32 v0, 
     f32 pos[4][4];
     f32 c = capVu0Cos(ang);
     f32 s = capVu0Sin(ang);
-    f32 w2 = w;
-    f32 h2 = h;
-    f32 wx = w2 * c;
-    f32 wy = -w2 * s;
-    f32 hx = h2 * s;
-    f32 hy = h2 * c;
+    f32 wx = w * c;
+    f32 wy = -w * s;
+    f32 hx = h * s;
+    f32 hy = h * c;
     switch (rotType) {
     case SPRITE_ROT_CENTER:
         wx *= 0.5f;

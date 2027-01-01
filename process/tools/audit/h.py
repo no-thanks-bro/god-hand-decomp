@@ -22,6 +22,7 @@ def images(src):
     out={}
     for i in l: out.setdefault(str(cc.settings(src,None,None,i)[2]),i)
     return list(out.values())
+def nn(x): return re.sub(r'\.\d+$','.N',x) if x else x
 def sig(p):
     o=objcmp.Obj(p); s={}
     for i,sec in enumerate(o.secs):
@@ -31,12 +32,12 @@ def sig(p):
             if cuts and sec[2]&4:
                 for v,nm,z in cuts:
                     d=o.data[i][v:v+z]
-                    s[nm]=(i if 0 else n,bytes(d),tuple((k-v,r.type,r.sym,r.off if r.sym else (o.names[r.sec] if r.sec else None)) for k,r in sorted(rf.items()) if v<=k<v+z),
+                    s[nm]=(i if 0 else n,bytes(d),tuple((k-v,r.type,nn(r.sym),r.off if r.sym else (o.names[r.sec] if r.sec else None)) for k,r in sorted(rf.items()) if v<=k<v+z),
                            )
                 s['ORDER '+n]=tuple((v,nm) for v,nm,z in cuts)
-                s['ALL '+n]=(bytes(o.data[i]),tuple((k,)+tuple(r) for k,r in sorted(rf.items())))
-            else: s['DATA %s'%n]=(bytes(o.data[i]) if i not in o.bss else len(o.data[i]),tuple((k,r.type,r.sym,r.off) for k,r in sorted(rf.items())))
-    s['SYMS']=tuple(sorted(str((a,b,c,d,e)) for a,b,c,d,e,f in o.syms if a and not re.match(r'[.$]L',a) and d in (0,1,2)))
+                s['ALL '+n]=(bytes(o.data[i]),tuple((k,r.type,nn(r.sym),r.sec,r.off) for k,r in sorted(rf.items())))
+            else: s['DATA %s'%n]=(bytes(o.data[i]) if i not in o.bss else len(o.data[i]),tuple((k,r.type,nn(r.sym),r.off) for k,r in sorted(rf.items())))
+    s['SYMS']=tuple(sorted(str((nn(a),b,c,d,e)) for a,b,c,d,e,f in o.syms if a and not re.match(r'[.$]L',a) and d in (0,1,2)))
     return s
 def comp(src):
     r=[]

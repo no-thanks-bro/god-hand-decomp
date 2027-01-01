@@ -5,19 +5,8 @@
 #include "cDamageUnit.h"
 #include "cEmManage.h"
 #include "cSnd.h"
+#include "range.h"
 #include "rnd.h"
-
-/* GUESS: the name */
-inline int clampTime(int x, int min, int max) {
-    int time = min;
-    if (x >= min) {
-        time = x;
-    }
-    if (time >= max) {
-        time = max;
-    }
-    return time;
-}
 
 static void (cOmb3::*R0_tbl[])() = {
     &cOmb3::R0_wait,
@@ -212,8 +201,7 @@ void cOmb3::R0_spin() {
     switch (m_Rno1) {
     case SPIN_INIT: {
         m_Speed = 0.0f;
-        int time = clampTime(Rnd(), 0, 6);
-        m_SpinTime = m_SpinTimeMin + time * 10;
+        m_SpinTime = m_SpinTimeMin + limitInt(Rnd(), 0, 6) * 10;
         m_Rno1 = SPIN_START;
         m_Rno2 = SPEED_UP;
         m_SeId = Snd.SeCall(SE_BLK_2, 0xAB, *this, 0, 0, 0, 0);

@@ -116,9 +116,9 @@ Every change was compiled by itself and the whole object (code, data, references
 - **Done: the includes.** Of the 619 that clang calls unused 255 are out. 4 more can go in the files that were left out (`Quaternion_2`, `texture`, `cSnd`, r501). The others change something:
   mostly `<new>` (its table and text are in the object) and `<stl_algobase.h>`, some give a compile error (`moji.h` in 10 files). Do not try them again.
 - **Done: `goto disp`** of `sde_acx`, `sde_adxt`, `sde_afs`, `sde_aix`: the drawing and the `return` written out at the place of the jump give the same object.
-- **Open: `goto next`** of `cMcLoad` and `cMcSave`, no mark yet. `fileCheck` without the jump: the block written out at each place or as an inline function 73 to 79%, a call of itself 87 to 92%, with `m_SubStep = 0` in front 86 to 91%.
-  Not tried: `fileLoad`; a loop around the `switch`. The jumps of `cMcBoot` have no mark either.
+- **Done: `goto next`** of `cMcLoad`, `cMcSave`, `cMcBoot` (`fileCheck`, `fileLoad`): marked FAKE. The game jumps straight to the block of step 0 and does not set or read `m_SubStep` again (only `cMcBoot::fileCheck` stores a 1),
+  so nothing that goes through the `switch` again can be it. Compiled: a loop around the `switch` with and without `m_SubStep = 0` 17 to 37%, a call of itself 82 to 91%, the block written out at each jump 27 to 79%, a loop in step 1 that step 2 enters (`cMcBoot`) 58%.
 - **Open: `isFrom`, `isIdFrom`, `isObjId`, `isSameKind`**: only read, nothing compiled. The five definitions: `cEmManage.cpp` (`int`, no reference, no mark), `cEventActor.cpp` and `r300.cpp` (only the constant by reference), `r607.cpp` and
   `setScrollFlagScrollLayer.cpp` (both by reference); `isNotSame` of r501 also has both by reference. Next: both by reference in all of them, then a small class for the id with its own comparisons.
-- **Open: the plainer forms** of `cScrSpriteDraw.cpp` (`w2`, `h2` stand like this in 2 functions), `cOmb3.cpp` (`clampTime` with `time = x` in front is not it: `R0_spin` 92.8%), `sde_ssq.cpp`.
+- **Done: the plainer forms.** `w`, `h` used directly in `drawRectLine` and `drawTexRot`; `limitInt()` of `range.h` for `clampTime` of `cOmb3`; `SdeVolMul` and `SdeAngToPan` of `sde_ssq` without the second variable.
 - **Not begun:** 155 local copies, 294 `== true`, 292 `switch` with equal neighbours, 145 unused parameters.

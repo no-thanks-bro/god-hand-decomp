@@ -133,6 +133,7 @@ void cMcBoot::fileCheck() {
         m_SubStep = 1;
         m_CheckNo = 0;
     case 1:
+    /* FAKE: the jumps to this place, for the next file in the same frame; with a loop, or with the block in a function, the code of the game is not the same */
     next:
         McPort.SetDirName(m_CheckNo);
         ret = McPort.SearchFile("icon.sys", false);
@@ -168,6 +169,7 @@ void cMcBoot::fileLoad() {
 
     switch (m_SubStep) {
     case 0:
+    /* FAKE: the jumps to this place, for the next file in the same frame; with a loop, or with the block in a function, the code of the game is not the same */
     next:
         for (;;) {
             if (m_LoadNo >= FILE_NUM) {
