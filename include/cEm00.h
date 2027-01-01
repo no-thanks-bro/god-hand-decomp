@@ -514,8 +514,8 @@ public:
         PLACE_HAND,
         PLACE_OM7F_HAND
     };
-    /* where a blow can hit, the second parameter of setAttack; moveAttack sets the place and the size. The numbers that are not here are
-       boxes in front of it or around it that differ only in their size. GUESS: the names */
+    /* where a blow can hit, the second parameter of setAttack; moveAttack sets the place and the size. ..._GROUND: down to the ground;
+       a number in the name: its length in SetDamageCollSize, in tenths. The numbers that are not here are boxes that one blow has for itself. GUESS: the names */
     enum {
         BLOW_FRONT = 0, /* a box in front of it */
         BLOW_BODY = 1, /* a box around its body, 1.3 meters high */
@@ -530,15 +530,38 @@ public:
         BLOW_FRONT_SLANT = 10, /* turned to one of the sides at random */
         BLOW_SIDE_SLANT = 11, /* the same beside it */
         BLOW_BODY_LOW = 12,
+        BLOW_FRONT_LONG = 13,
+        BLOW_FRONT_SCREEN = 16, /* it does no damage; for DAMAGE_NO_PL_SCREEN2 and 3 */
+        BLOW_FRONT_TURN = 17, /* a small ball near the ground, for DAMAGE_NO_PL_TURN */
+        BLOW_FRONT_UPRIGHT = 18, /* thin and high, a stroke from above */
+        BLOW_FRONT_FLAT = 19, /* thin and wide, a stroke from the side */
+        BLOW_FRONT_UPRIGHT_GROUND = 20,
+        BLOW_FRONT_WIDE_GROUND = 21,
+        BLOW_FRONT_WIDE = 22,
+        BLOW_FRONT_WIDE_LOW = 23,
+        BLOW_FRONT_LONG_40 = 24,
+        BLOW_FRONT_UPRIGHT_GROUND_25 = 26,
         BLOW_AROUND_20 = 27, /* these four: all around it, 2, 1.5, 3 and 3.5 meters */
         BLOW_AROUND_15 = 28,
         BLOW_AROUND_30 = 29,
+        BLOW_BODY_20 = 35,
         BLOW_BEHIND = 36,
         BLOW_FRONT_HALF_L = 38,
         BLOW_FRONT_HALF_R = 39,
+        BLOW_FRONT_SQUARE_GROUND_10 = 40,
+        BLOW_BODY_22 = 41,
+        BLOW_BODY_22_GROUND = 42,
+        BLOW_FRONT_LONG_30 = 43,
+        BLOW_FRONT_LONG_45_GROUND = 45,
+        BLOW_FRONT_FLAT_30 = 46,
+        BLOW_FRONT_LONG_20_GROUND = 47,
+        BLOW_FRONT_SQUARE_15 = 48,
+        BLOW_FRONT_SQUARE_15_GROUND = 49,
         BLOW_FRONT_WIDE_SLANT = 50,
         BLOW_EM64_HEAD = 52, /* around this joint */
         BLOW_EM64_HEAD_GROUND = 53,
+        BLOW_FRONT_FAR_GROUND = 56, /* farther away */
+        BLOW_FRONT_FAR_WIDE = 57,
         BLOW_AROUND_35 = 58,
         BLOW_EM6A_HEAD = 59
     };
@@ -596,6 +619,37 @@ public:
         DATA_OM7D = 3873,
         DATA_EM6B = 3914,
         DATA_EM6C = 3915
+    };
+    /* what shoot makes, its first parameter: from where the shot comes and how it flies (cOmbe, OMBE_TYPE). GUESS: the names */
+    enum {
+        SHOT_FRONT = 0, /* straight on */
+        SHOT_HOMING = 1, /* slow at first, turns to the player */
+        SHOT_HAND_R = 2,
+        SHOT_HAND_L = 3,
+        SHOT_GROUND = 4, /* runs along the ground */
+        SHOT_HAND_EM70 = 5, /* OBJ_ID_EM70 to OBJ_ID_EM74, each has its own; not used */
+        SHOT_HEAD_EM70 = 6,
+        SHOT_WEAPON_SPREAD = 7, /* no: one of 5 directions */
+        SHOT_HEAD = 8, /* the mohawk */
+        SHOT_GUN_EM0D = 9, /* exactly at the player */
+        SHOT_DISTANCE_1 = 10, /* these three: R1_SHOOT_BY_DISTANCE */
+        SHOT_DISTANCE_2 = 11,
+        SHOT_DISTANCE_SCATTER = 12, /* in a direction at random */
+        SHOT_GROUND_SCATTER = 13,
+        SHOT_GROUND_ROW_EM56 = 14, /* no: in the middle or 1 meter beside it */
+        SHOT_FRONT_EM56 = 15,
+        SHOT_WEAPON_SCATTER = 16, /* near the player, not exactly at him */
+        SHOT_HOMING_SPREAD = 17, /* no: one of 3 directions */
+        SHOT_GROUND_SCATTER_WIDE = 18,
+        SHOT_GROUND_FAN = 19, /* no: one of 5 directions */
+        SHOT_FRONT_EM60 = 20,
+        SHOT_HEAD_FAN_EM23 = 21, /* no: one of 6 directions, down to the ground */
+        SHOT_GROUND_EM64 = 22,
+        SHOT_HOMING_EM56 = 23,
+        SHOT_FRONT_EM65 = 24, /* falls down */
+        SHOT_GROUND_FAN_EM6A = 25, /* no: 0 to 3 to one side, 4 to 7 to the other, 5 degrees apart */
+        SHOT_FAN_EM6A = 26, /* the same, 10 degrees apart; not used */
+        SHOT_HOMING_PAIR_EM7E = 27 /* no: on which side */
     };
     /* places in m_pData: the motions that several states use, DATA_SEQ_... the marks of each (SEQ_DATA_HEADER_1). The kinds of people share their
        motions in groups, a name without a kind is for most of them, one with a kind for that one and those that stand beside it in the
@@ -1133,7 +1187,7 @@ public:
     void breakBalls();
     void shootHoming(cOmWeapon *pWeapon);
     void shootHoming2(cOmWeapon *pWeapon);
-    void shoot(int type, u32 no); /* makes the object of a shot */
+    void shoot(int type, u32 no); /* makes the object of a shot; type: SHOT_... */
     void createGroundBlow(int part, int isOther); /* GUESS: the name; OBJ_ID_EM6A: a cOmbe on the ground below one of his parts */
     int setGotoAwayDanger();
     int setGotoOmbb();
