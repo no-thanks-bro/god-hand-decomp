@@ -221,28 +221,28 @@ void cGame::roomInit() {
     if (costume != CoreSave.getCostumeNoOld() || bitCk(&Sys.m_Flag584, cSys::FLAG584_AFTER_RESET) || flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
         switch (costume) {
         default:
-        case 0:
+        case COSTUME_ORIGINAL:
             loadPlayer(OBJ_ID_PL00);
             break;
-        case 1:
+        case COSTUME_ORIGINAL_END:
             loadPlayer(OBJ_ID_PL02);
             break;
-        case 2:
+        case COSTUME_DEVIL_HAND:
             loadPlayer(OBJ_ID_PL05);
             break;
-        case 3:
+        case COSTUME_DEVIL_HAND_END:
             loadPlayer(OBJ_ID_PL0F);
             break;
-        case 4:
+        case COSTUME_KARATE:
             loadPlayer(OBJ_ID_PL07);
             break;
-        case 5:
+        case COSTUME_KARATE_END:
             loadPlayer(OBJ_ID_PL10);
             break;
-        case 6:
+        case COSTUME_CARNIVAL:
             loadPlayer(OBJ_ID_PL0E);
             break;
-        case 7:
+        case COSTUME_CARNIVAL_END:
             loadPlayer(OBJ_ID_PL11);
             break;
         }

@@ -21,11 +21,11 @@ public:
         START_NO_FADE2 = 1 << 2,
         START_BLACK = 1 << 3,    /* it begins with a black picture */
         QUIT_NO_FADE = 1 << 4,   /* it only fades out when it is skipped */
-        FLAG_0x20 = 1 << 5,      /* the scene stays dark at the end, like START_BLACK */
+        QUIT_NO_FADE_IN = 1 << 5, /* the room stays dark behind the scene */
         QUIT_KEEP_FADE = 1 << 6, /* the picture stays as it is behind the scene, no sign of loading */
         QUIT_KEEP_CAMERA = 1 << 7, /* GUESS: the camera stays where the scene left it */
         KEEP_FILTER = 1 << 8,    /* the filter of the picture stays as the scene left it */
-        FLAG_0x200 = 1 << 9,     /* sets bit 26 of cSystem::m_Flag5e4 */
+        EFFECT_MOVE = 1 << 9,    /* cSys::FLAG5E4_EFFECT_MOVE: the effects of the scene move */
         KEEP_EM_DATA = 1 << 10,  /* the data of the enemies stays */
         QUIT_NO_ENEMY = 1 << 11  /* the enemies do not come back */
     };

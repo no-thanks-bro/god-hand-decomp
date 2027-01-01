@@ -20,7 +20,7 @@ struct cEventSeqEffect : public cEventSeq {
     enum {
         FLAG_POS = 0x01,        /* place, part and size are given */
         FLAG_FIRST_LOOP = 0x02, /* only when the motion runs for the first time */
-        FLAG_4 = 0x04
+        FLAG_CUT = 0x04         /* goes when the next cut begins */
     };
 
     u16 m_SrcObjId;     /* 0x08 the object that it belongs to */

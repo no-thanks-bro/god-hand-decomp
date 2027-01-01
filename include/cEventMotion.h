@@ -6,6 +6,13 @@
 
 class cObjBase;
 
+/* which of the two motions of a cut runs: the main one first, then the other again and again */
+enum eMotionType {
+    MOTION_NONE = -1,
+    MOTION_MAIN = 0,
+    MOTION_LOOP = 1
+};
+
 class cEventMotion {
 public:
     s8 getObjIndex(u16 id, u8 no) const;

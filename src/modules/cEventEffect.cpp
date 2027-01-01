@@ -19,7 +19,7 @@ void cEventEffect::registEffData(void *pData) {
 void cEventEffect::initPlay() {
     mappingSeq("EFFECT");
     bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_STOP);
-    if (EventConfig.flagCk(cEventConfig::FLAG_0x200)) {
+    if (EventConfig.flagCk(cEventConfig::EFFECT_MOVE)) {
         bitOn(Sys.m_Flag5e4[0], cSys::FLAG5E4_EFFECT_MOVE);
     }
 }
@@ -88,15 +88,15 @@ void cEventEffect::movePlaySeqSet(const cEventSeqEffect *pSeq) const {
             param.m_Trans.y = pSeq->m_Pos[1];
             param.m_Trans.z = pSeq->m_Pos[2];
             SetEffect(type, (eEffId)pSeq->m_EffId, pObj, &param, pSeq->m_OwnerId, EFF_OWNER_SAME);
-            if (pSeq->m_Flag & cEventSeqEffect::FLAG_4) {
-                param.m_Flag |= 4;
+            if (pSeq->m_Flag & cEventSeqEffect::FLAG_CUT) {
+                param.m_Flag |= tagEFF_PARAM::FLAG_EVENT_CUT;
             }
         } else {
             tagEFF_PARAM param;
 
             param.m_Flag = tagEFF_PARAM::FLAG_EVENT;
-            if (pSeq->m_Flag & cEventSeqEffect::FLAG_4) {
-                param.m_Flag |= 4;
+            if (pSeq->m_Flag & cEventSeqEffect::FLAG_CUT) {
+                param.m_Flag |= tagEFF_PARAM::FLAG_EVENT_CUT;
             }
             SetEffect(type, (eEffId)pSeq->m_EffId, pObj, &param, pSeq->m_OwnerId, EFF_OWNER_SAME);
         }

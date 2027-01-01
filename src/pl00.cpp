@@ -338,16 +338,16 @@ int pl00::Initialize() {
     m_pMeshGodHand = 0;
     switch (CoreSave.getCostumeNo()) {
     default:
-    case 0:
-    case 2:
-    case 4:
-    case 6:
+    case COSTUME_ORIGINAL:
+    case COSTUME_DEVIL_HAND:
+    case COSTUME_KARATE:
+    case COSTUME_CARNIVAL:
         m_pMeshGodHand = getMeshPtr("GH_00");
         break;
-    case 1:
-    case 3:
-    case 5:
-    case 7:
+    case COSTUME_ORIGINAL_END:
+    case COSTUME_DEVIL_HAND_END:
+    case COSTUME_KARATE_END:
+    case COSTUME_CARNIVAL_END:
         m_pMeshGodHand = getMeshPtr("GH_00");
         if (m_pMeshGodHand) {
             m_pMeshGodHand->m_Flag |= MESH::NO_DISP;
@@ -368,7 +368,7 @@ int pl00::Initialize() {
     MESH *pMesh;
     switch (CoreSave.getCostumeNo()) {
     default:
-    case 0:
+    case COSTUME_ORIGINAL:
         pMesh = getMeshPtr("cort");
         if (pMesh) {
             pMesh->m_Flag2 |= MESH::TEX_KEEP;
@@ -386,10 +386,10 @@ int pl00::Initialize() {
             m_pMeshHandL[3]->m_Flag2 |= MESH::TEX_KEEP;
         }
         break;
-    case 1:
-    case 3:
+    case COSTUME_ORIGINAL_END:
+    case COSTUME_DEVIL_HAND_END:
         break;
-    case 2:
+    case COSTUME_DEVIL_HAND:
         pMesh = getMeshPtr("L_arm");
         if (pMesh) {
             pMesh->m_Flag2 |= MESH::TEX_KEEP;
@@ -407,8 +407,8 @@ int pl00::Initialize() {
             m_pMeshHandL[3]->m_Flag2 |= MESH::TEX_KEEP;
         }
         break;
-    case 4:
-    case 6:
+    case COSTUME_KARATE:
+    case COSTUME_CARNIVAL:
         pMesh = getMeshPtr("GHA_01");
         if (pMesh) {
             pMesh->m_Flag2 |= MESH::TEX_KEEP;
@@ -430,8 +430,8 @@ int pl00::Initialize() {
             pMesh->m_Flag |= MESH::NO_DISP;
         }
         break;
-    case 5:
-    case 7:
+    case COSTUME_KARATE_END:
+    case COSTUME_CARNIVAL_END:
         pMesh = getMeshPtr("ZglabR");
         if (pMesh) {
             pMesh->m_Flag |= MESH::NO_DISP;
@@ -806,8 +806,8 @@ void pl00::Move() {
         Cockpit->m_PrintData.setFlag1();
     }
     switch (CoreSave.getCostumeNo()) {
-    case 4:
-    case 5:
+    case COSTUME_KARATE:
+    case COSTUME_KARATE_END:
         m_WindPow = 0.0f;
         break;
     }
@@ -4296,16 +4296,16 @@ void pl00::R1_godHand30() {
         m_WorkI[0] = 0;
         switch (CoreSave.getCostumeNo()) {
         default:
-        case 0:
-        case 2:
-        case 4:
-        case 6:
+        case COSTUME_ORIGINAL:
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_KARATE:
+        case COSTUME_CARNIVAL:
             setOmBE(0x29, 0);
             break;
-        case 1:
-        case 3:
-        case 5:
-        case 7:
+        case COSTUME_ORIGINAL_END:
+        case COSTUME_DEVIL_HAND_END:
+        case COSTUME_KARATE_END:
+        case COSTUME_CARNIVAL_END:
             setOmBE(0x2A, 0);
             setOmBE(0x2B, 0);
             break;
@@ -5196,16 +5196,16 @@ void pl00::R1_godReel() {
                         if (m_PlFlag & PLFLAG_HEAT_END) {
                             switch (CoreSave.getCostumeNo()) {
                             default:
-                            case 0:
-                            case 2:
-                            case 4:
-                            case 6:
+                            case COSTUME_ORIGINAL:
+                            case COSTUME_DEVIL_HAND:
+                            case COSTUME_KARATE:
+                            case COSTUME_CARNIVAL:
                                 SetEffect(eEffDataType_Core, eEffId_0E, this, 0, -1, EFF_OWNER_SAME);
                                 break;
-                            case 1:
-                            case 3:
-                            case 5:
-                            case 7:
+                            case COSTUME_ORIGINAL_END:
+                            case COSTUME_DEVIL_HAND_END:
+                            case COSTUME_KARATE_END:
+                            case COSTUME_CARNIVAL_END:
                                 break;
                             }
                         }
@@ -10640,16 +10640,16 @@ void pl00::moveHeat() {
             m_HandEffNo = 1;
             switch (CoreSave.getCostumeNo()) {
             default:
-            case 0:
-            case 2:
-            case 4:
-            case 6:
+            case COSTUME_ORIGINAL:
+            case COSTUME_DEVIL_HAND:
+            case COSTUME_KARATE:
+            case COSTUME_CARNIVAL:
                 SetEffect(eEffDataType_Core, eEffId_25, Getplayer(), 0, 3, EFF_OWNER_SAME);
                 break;
-            case 1:
-            case 3:
-            case 5:
-            case 7:
+            case COSTUME_ORIGINAL_END:
+            case COSTUME_DEVIL_HAND_END:
+            case COSTUME_KARATE_END:
+            case COSTUME_CARNIVAL_END:
                 SetEffect(eEffDataType_Core, eEffId_73, Getplayer(), 0, 3, EFF_OWNER_SAME);
                 break;
             }
@@ -10659,16 +10659,16 @@ void pl00::moveHeat() {
             m_HandEffNo = 3;
             switch (CoreSave.getCostumeNo()) {
             default:
-            case 0:
-            case 2:
-            case 4:
-            case 6:
+            case COSTUME_ORIGINAL:
+            case COSTUME_DEVIL_HAND:
+            case COSTUME_KARATE:
+            case COSTUME_CARNIVAL:
                 SetEffect(eEffDataType_Core, eEffId_21, this, 0, 3, EFF_OWNER_SAME);
                 break;
-            case 1:
-            case 3:
-            case 5:
-            case 7:
+            case COSTUME_ORIGINAL_END:
+            case COSTUME_DEVIL_HAND_END:
+            case COSTUME_KARATE_END:
+            case COSTUME_CARNIVAL_END:
                 SetEffect(eEffDataType_Core, eEffId_72, Getplayer(), 0, 3, EFF_OWNER_SAME);
                 break;
             }
@@ -10689,19 +10689,19 @@ void pl00::setHandMesh() {
     } else {
         switch (CoreSave.getCostumeNo()) {
         default:
-        case 0:
-        case 1:
-        case 2:
-        case 4:
-        case 6:
+        case COSTUME_ORIGINAL:
+        case COSTUME_ORIGINAL_END:
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_KARATE:
+        case COSTUME_CARNIVAL:
             m_TransFlag &= ~TRANS_TEX_EXCHANGE;
             if (m_pMeshGodHand) {
                 m_pMeshGodHand->m_Flag &= ~1;
             }
             break;
-        case 3:
-        case 5:
-        case 7:
+        case COSTUME_DEVIL_HAND_END:
+        case COSTUME_KARATE_END:
+        case COSTUME_CARNIVAL_END:
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)m_TexFile, (const void *)DATA(3), 1);
             if (m_pMeshGodHand) {
@@ -11346,18 +11346,18 @@ cActionButtonUnit *pl00::moveGodReel() {
             continue;
         }
         switch (CoreSave.getCostumeNo()) {
-        case 1:
-        case 3:
-        case 5:
-        case 7:
+        case COSTUME_ORIGINAL_END:
+        case COSTUME_DEVIL_HAND_END:
+        case COSTUME_KARATE_END:
+        case COSTUME_CARNIVAL_END:
             if (no == COMMAND_SHAOLIN_BLAST) {
                 continue;
             }
             break;
-        case 0:
-        case 2:
-        case 4:
-        case 6:
+        case COSTUME_ORIGINAL:
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_KARATE:
+        case COSTUME_CARNIVAL:
         default:
             break;
         }
@@ -11372,17 +11372,17 @@ cActionButtonUnit *pl00::moveGodReel() {
         num3++;
     }
     switch (CoreSave.getCostumeNo()) {
-    case 1:
-    case 3:
-    case 5:
-    case 7:
+    case COSTUME_ORIGINAL_END:
+    case COSTUME_DEVIL_HAND_END:
+    case COSTUME_KARATE_END:
+    case COSTUME_CARNIVAL_END:
         list3[num3].m_Skill = COMMAND_DOUBLE_SHAOLIN;
         num3++;
         break;
-    case 0:
-    case 2:
-    case 4:
-    case 6:
+    case COSTUME_ORIGINAL:
+    case COSTUME_DEVIL_HAND:
+    case COSTUME_KARATE:
+    case COSTUME_CARNIVAL:
     default:
         break;
     }
@@ -13799,16 +13799,16 @@ void pl00::setGodHandEffect() {
         m_PlFlag &= ~PLFLAG_HEAT_END;
         switch (CoreSave.getCostumeNo()) {
         default:
-        case 0:
-        case 2:
-        case 4:
-        case 6:
+        case COSTUME_ORIGINAL:
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_KARATE:
+        case COSTUME_CARNIVAL:
             SetEffect(eEffDataType_Core, eEffId_19, this, 0, -1, EFF_OWNER_SAME);
             break;
-        case 1:
-        case 3:
-        case 5:
-        case 7:
+        case COSTUME_ORIGINAL_END:
+        case COSTUME_DEVIL_HAND_END:
+        case COSTUME_KARATE_END:
+        case COSTUME_CARNIVAL_END:
             SetEffect(eEffDataType_Core, eEffId_75, this, 0, -1, EFF_OWNER_SAME);
             break;
         }
@@ -13821,16 +13821,16 @@ void pl00::endGodHandEffect() {
         m_PlFlag |= PLFLAG_HEAT_END;
         switch (CoreSave.getCostumeNo()) {
         default:
-        case 0:
-        case 2:
-        case 4:
-        case 6:
+        case COSTUME_ORIGINAL:
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_KARATE:
+        case COSTUME_CARNIVAL:
             SetEffect(eEffDataType_Core, eEffId_2E, this, 0, -1, EFF_OWNER_SAME);
             break;
-        case 1:
-        case 3:
-        case 5:
-        case 7:
+        case COSTUME_ORIGINAL_END:
+        case COSTUME_DEVIL_HAND_END:
+        case COSTUME_KARATE_END:
+        case COSTUME_CARNIVAL_END:
             SetEffect(eEffDataType_Core, eEffId_74, this, 0, -1, EFF_OWNER_SAME);
             break;
         }
@@ -15093,15 +15093,15 @@ void pl00::setPaper() {
             cVec rot;
             pos.set(0.0f, 0.047f, -0.14f);
             switch (CoreSave.getCostumeNo()) {
-            case 0:
-            case 1:
-            case 6:
-            case 7:
+            case COSTUME_ORIGINAL:
+            case COSTUME_ORIGINAL_END:
+            case COSTUME_CARNIVAL:
+            case COSTUME_CARNIVAL_END:
                 break;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
+            case COSTUME_DEVIL_HAND:
+            case COSTUME_DEVIL_HAND_END:
+            case COSTUME_KARATE:
+            case COSTUME_KARATE_END:
                 pos.z = -0.155f;
                 break;
             }

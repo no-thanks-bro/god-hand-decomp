@@ -363,6 +363,24 @@ struct CORE_SAVE {
 };
 
 /* what the game remembers of the player: written to the memory card */
+/* the clothes of the player, CORE_SAVE::m_CostumeNo; ..._END: without the Godhand, after the last battle */
+enum eCostume {
+    COSTUME_ORIGINAL,
+    COSTUME_ORIGINAL_END,
+    COSTUME_DEVIL_HAND,
+    COSTUME_DEVIL_HAND_END,
+    COSTUME_KARATE,
+    COSTUME_KARATE_END,
+    COSTUME_CARNIVAL,
+    COSTUME_CARNIVAL_END
+};
+
+/* those of the woman, m_OliviaCostumeNo */
+enum eOliviaCostume {
+    OLIVIA_COSTUME_ORIGINAL,
+    OLIVIA_COSTUME_BUNNY
+};
+
 class cCoreSave {
 public:
     void systemInit();

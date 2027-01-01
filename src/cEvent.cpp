@@ -135,10 +135,10 @@ void cEvent::move() {
 
 int cEvent::moveFadeOut() {
     switch (m_Step) {
-    case 0:
+    case FADE_OUT_START:
         startFadeOut();
         m_Step++;
-    case 1:
+    case FADE_OUT_WAIT:
         if (isEndFadeOut()) {
             bitOn(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
             HideModelMgr::g_Singleton.ResetHiddenModels();
@@ -198,11 +198,11 @@ int cEvent::moveRelease() {
         return 1;
     }
     switch (m_Step) {
-    case 0:
+    case RELEASE_EM:
         g_EmManage.ReleaseEmAll();
         m_Step++;
         break;
-    case 6:
+    case RELEASE_CHECK_DATA:
         if (EventConfig.flagCk(cEventConfig::KEEP_EM_DATA)) {
             setState(STATE_LOAD);
             return 1;
@@ -215,7 +215,7 @@ int cEvent::moveRelease() {
     case 7:
         m_Step++;
         break;
-    case 8:
+    case RELEASE_DATA:
         g_EmdManager.clear();
         cDataHolder *pHolder = g_EmdManager.m_pHolder;
         int i = g_EmdManager.m_Num;
@@ -232,8 +232,8 @@ int cEvent::moveRelease() {
 
 int cEvent::moveLoad() {
     switch (m_Step) {
-    case 0:
-        for (s16 i = 0; i < 0x34; i++) {
+    case LOAD_REL:
+        for (s16 i = 0; i < SE_BLK_NUM; i++) {
             Snd.SeFadeOutBlk(i, 0);
         }
         startLoadRel();
@@ -244,7 +244,7 @@ int cEvent::moveLoad() {
             m_pBgmInitFunc = 0;
         }
         m_Step++;
-    case 1:
+    case LOAD_REL_WAIT:
         if (!isEndLoadRel()) {
             return 0;
         }
@@ -255,10 +255,10 @@ int cEvent::moveLoad() {
         linkRel();
         clearSystem(m_EventNo);
         m_Step++;
-    case 2:
+    case LOAD_DATA:
         startLoadData();
         m_Step++;
-    case 3:
+    case LOAD_BGM_WAIT:
         if (flagCk(FLAG_DATA)) {
             if (!Snd.BgmEvDataCheck()) {
                 break;
@@ -266,7 +266,7 @@ int cEvent::moveLoad() {
             Snd.BgmEvCutSet(-1);
         }
         m_Step++;
-    case 4:
+    case LOAD_DATA_WAIT:
         if (!isEndLoadData()) {
             return 0;
         }
@@ -285,7 +285,7 @@ int cEvent::moveLoad() {
             setState(STATE_QUIT);
             return 0;
         }
-    case 5:
+    case LOAD_CREATE_WAIT:
         if (!isEndCreateWork()) {
             break;
         }
@@ -301,7 +301,7 @@ int cEvent::moveLoad() {
             return 1;
         }
         m_Step++;
-    case 6:
+    case LOAD_START_WAIT:
         if (flagCk(FLAG_START)) {
             setState(STATE_PLAY);
             NowLoading->exitTask();
@@ -314,10 +314,10 @@ int cEvent::moveLoad() {
 
 int cEvent::movePlay() {
     switch (m_Step) {
-    case 0:
+    case PLAY_INIT:
         movePlayInit();
         m_Step++;
-    case 1:
+    case PLAY_MAIN:
         if (movePlayMain()) {
             movePlayQuit();
             setState(STATE_QUIT);
@@ -415,7 +415,7 @@ void cEvent::moveQuit() {
         return;
     }
     switch (m_Step) {
-    case 0:
+    case QUIT_START:
         if (!EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE)) {
             Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0xFF000000, 0);
             Set_bg_mode(1, 0, 0, 0);
@@ -425,7 +425,7 @@ void cEvent::moveQuit() {
     default:
         m_Step++;
         break;
-    case 8:
+    case QUIT_END:
         if (isEndReleaseObj()) {
             quit();
         }

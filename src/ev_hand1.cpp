@@ -18,7 +18,7 @@ static void event01MoveObj(cObj *pObj, u8 no, int cut, f32 frame) {
     if (pObj) {
         u16 id = pObj->m_Id;
         int costume = CoreSave.getCostumeNo();
-        if (id == OBJ_ID_EL67 && costume != 0) {
+        if (id == OBJ_ID_EL67 && costume != COSTUME_ORIGINAL) {
             pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
     }

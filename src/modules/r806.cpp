@@ -51,7 +51,7 @@ void R806Init() {
     } else {
         Sce()->taskExec(cR806::checkBattle, -1);
     }
-    if (CoreSave.GetOliviaCostumeNo() == 0) {
+    if (CoreSave.GetOliviaCostumeNo() == OLIVIA_COSTUME_ORIGINAL) {
         displayScrollLayer(LAYER_OLIVIA_0, true);
         displayScrollLayer(LAYER_OLIVIA_1, false);
     } else {
@@ -81,7 +81,7 @@ void cR806::checkEvent32() {
 }
 
 void cR806::checkBattle() {
-    if (CoreSave.GetOliviaCostumeNo() == 0) {
+    if (CoreSave.GetOliviaCostumeNo() == OLIVIA_COSTUME_ORIGINAL) {
         displayScrollLayer(LAYER_OLIVIA_0, true);
         displayScrollLayer(LAYER_OLIVIA_1, false);
     } else {
@@ -114,18 +114,18 @@ void cR806::checkBattle() {
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
     Sce()->sleep(30);
     switch (CoreSave.getCostumeNo()) {
-    case 0:
+    case COSTUME_ORIGINAL:
     default:
-        CoreSave.setCostumeNo(1);
+        CoreSave.setCostumeNo(COSTUME_ORIGINAL_END);
         break;
-    case 2:
-        CoreSave.setCostumeNo(3);
+    case COSTUME_DEVIL_HAND:
+        CoreSave.setCostumeNo(COSTUME_DEVIL_HAND_END);
         break;
-    case 4:
-        CoreSave.setCostumeNo(5);
+    case COSTUME_KARATE:
+        CoreSave.setCostumeNo(COSTUME_KARATE_END);
         break;
-    case 6:
-        CoreSave.setCostumeNo(7);
+    case COSTUME_CARNIVAL:
+        CoreSave.setCostumeNo(COSTUME_CARNIVAL_END);
         break;
     }
     if (!(bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE))) {

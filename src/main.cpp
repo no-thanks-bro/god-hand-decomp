@@ -828,29 +828,29 @@ void LoadPlayerTask() {
         PlFile[PL_FILE_BODY] = (u32 *)_MemoryAlloc(0x1E6800, 64, SystemHeap);
         PlFile[PL_FILE_HAIR] = (u32 *)_MemoryAlloc(0x19800, 64, SystemHeap);
         switch (CoreSave.getCostumeNo()) {
-        case 0:
+        case COSTUME_ORIGINAL:
         default:
             loadPlayer(OBJ_ID_PL00);
             break;
-        case 1:
+        case COSTUME_ORIGINAL_END:
             loadPlayer(OBJ_ID_PL02);
             break;
-        case 2:
+        case COSTUME_DEVIL_HAND:
             loadPlayer(OBJ_ID_PL05);
             break;
-        case 3:
+        case COSTUME_DEVIL_HAND_END:
             loadPlayer(OBJ_ID_PL0F);
             break;
-        case 4:
+        case COSTUME_KARATE:
             loadPlayer(OBJ_ID_PL07);
             break;
-        case 5:
+        case COSTUME_KARATE_END:
             loadPlayer(OBJ_ID_PL10);
             break;
-        case 6:
+        case COSTUME_CARNIVAL:
             loadPlayer(OBJ_ID_PL0E);
             break;
-        case 7:
+        case COSTUME_CARNIVAL_END:
             loadPlayer(OBJ_ID_PL11);
             break;
         }

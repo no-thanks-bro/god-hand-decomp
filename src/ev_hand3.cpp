@@ -23,14 +23,14 @@ void event21Init() {
     Event.setExtraPlayMoveObj(event21MoveObj);
 }
 
-inline bool isOtherClothes(u8 costume) { return costume == 4 || costume == 5; } /* GUESS: the name */
+inline bool isKarateClothes(u8 costume) { return costume == COSTUME_KARATE || costume == COSTUME_KARATE_END; } /* GUESS: the name */
 
-/* one thing is not there with two of the player's clothes */
+/* one thing is not there with the karate clothes of the player */
 static void event21MoveObj(cObj *pObj, u8 no, int cut, f32 frame) {
     if (pObj) {
         u16 id = pObj->m_Id;
         int costume = CoreSave.getCostumeNo();
-        if (id == OBJ_ID_EL03 && isOtherClothes(costume)) {
+        if (id == OBJ_ID_EL03 && isKarateClothes(costume)) {
             pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
     }

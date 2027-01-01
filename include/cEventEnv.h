@@ -40,7 +40,7 @@ public:
         FLAG_QUIT = 0x02, /* GUESS: the scene ends */
         FLAG_FADE_OUT = 0x04,     /* the picture gets dark at the end */
         FLAG_NO_SKIP = 0x08,      /* for this frame */
-        FLAG_0x10 = 0x10,
+        FLAG_NO_STOP = 0x10,      /* setPlayableNoStopMode */
         FLAG_SKIP = 0x20,         /* the player skips the scene */
         FLAG_JUMP = 0x40,         /* the next frame is given by skipToFrame */
         FLAG_MID_SKIP = 0x80,     /* a part of the scene is skipped, dark meanwhile */

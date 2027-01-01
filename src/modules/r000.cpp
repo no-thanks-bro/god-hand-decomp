@@ -460,26 +460,26 @@ static void taskCostume() {
     switch (getMessage()->m_Answer) {
     case 0:
     default:
-        costume = 0;
+        costume = COSTUME_ORIGINAL;
         break;
     case 1:
-        costume = 4;
+        costume = COSTUME_KARATE;
         break;
     case 2:
-        costume = 6;
+        costume = COSTUME_CARNIVAL;
         break;
     case 3:
-        costume = 2;
+        costume = COSTUME_DEVIL_HAND;
         break;
     }
     Sce()->execUpCut(MESS_ASK_COSTUME_WOMAN, (const char *)0, false, 0, 1);
     switch (getMessage()->m_Answer) {
     case 0:
     default:
-        olivia = 0;
+        olivia = OLIVIA_COSTUME_ORIGINAL;
         break;
     case 1:
-        olivia = 1;
+        olivia = OLIVIA_COSTUME_BUNNY;
         break;
     }
     Sce()->endSoftEvent();

@@ -320,8 +320,8 @@ void pl01::Move() {
 void pl01::initCloth() {
     switch (CoreSave.getCostumeNo()) {
     default:
-    case 0:
-    case 1:
+    case COSTUME_ORIGINAL:
+    case COSTUME_ORIGINAL_END:
         m_Cloth.m_Num = sizeof(Cloth0Parts) / sizeof(Cloth0Parts[0]);
         m_Cloth.m_pParts = Cloth0Parts;
         m_Cloth.m_pLink[0] = Cloth0Link;
@@ -350,8 +350,8 @@ void pl01::initCloth() {
         m_Cloth.m_WindAngSpeed = PI / 3.0f;
         ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
         break;
-    case 2:
-    case 3:
+    case COSTUME_DEVIL_HAND:
+    case COSTUME_DEVIL_HAND_END:
         m_Cloth.m_Num = sizeof(Cloth2Parts) / sizeof(Cloth2Parts[0]);
         m_Cloth.m_pParts = Cloth2Parts;
         m_Cloth.m_pLink[0] = Cloth2Link;
@@ -380,8 +380,8 @@ void pl01::initCloth() {
         m_Cloth.m_WindAngSpeed = PI / 3.0f;
         ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
         break;
-    case 4:
-    case 5:
+    case COSTUME_KARATE:
+    case COSTUME_KARATE_END:
         m_Cloth.m_Num = sizeof(Cloth4Parts) / sizeof(Cloth4Parts[0]);
         m_Cloth.m_pParts = Cloth4Parts;
         m_Cloth.m_pLink[0] = Cloth4Link;
@@ -410,8 +410,8 @@ void pl01::initCloth() {
         m_Cloth.m_WindAngSpeed = PI / 3.0f;
         ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
         break;
-    case 6:
-    case 7:
+    case COSTUME_CARNIVAL:
+    case COSTUME_CARNIVAL_END:
         m_Cloth.m_Num = sizeof(Cloth6Parts) / sizeof(Cloth6Parts[0]);
         m_Cloth.m_pParts = Cloth6Parts;
         m_Cloth.m_pLink[0] = Cloth6Link;
@@ -481,20 +481,20 @@ void pl01::SetParent(cObj *pParent, u32 partsNo) {
                 m_Cloth.m_pBody = pParent;
                 switch (CoreSave.getCostumeNo()) {
                 default:
-                case 0:
-                case 1:
+                case COSTUME_ORIGINAL:
+                case COSTUME_ORIGINAL_END:
                     m_Cloth.m_CollisionNum = sizeof(Cloth0Collision) / sizeof(Cloth0Collision[0]);
                     break;
-                case 2:
-                case 3:
+                case COSTUME_DEVIL_HAND:
+                case COSTUME_DEVIL_HAND_END:
                     m_Cloth.m_CollisionNum = sizeof(Cloth2Collision) / sizeof(Cloth2Collision[0]);
                     break;
-                case 4:
-                case 5:
+                case COSTUME_KARATE:
+                case COSTUME_KARATE_END:
                     m_Cloth.m_CollisionNum = sizeof(Cloth4Collision) / sizeof(Cloth4Collision[0]);
                     break;
-                case 6:
-                case 7:
+                case COSTUME_CARNIVAL:
+                case COSTUME_CARNIVAL_END:
                     m_Cloth.m_CollisionNum = sizeof(Cloth6Collision) / sizeof(Cloth6Collision[0]);
                     break;
                 }

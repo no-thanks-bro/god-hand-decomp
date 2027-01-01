@@ -3,6 +3,7 @@
 #define CEVENTCAMERA_H
 
 #include "types.h"
+#include "cEventMotion.h"
 #include "motion.h"
 
 class cMotCamera;
@@ -37,7 +38,7 @@ public:
     }
 
     cMotCamera *m_pCamera;       /* 0x000 */
-    s8 m_CutType;                /* 0x004 */
+    s8 m_CutType;                /* 0x004 eMotionType */
     s16 m_CutNo;                 /* 0x006 */
     int m_LoopTimes;             /* 0x008 */
     f32 m_Frame;                 /* 0x00C */

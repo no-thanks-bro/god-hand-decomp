@@ -56560,16 +56560,16 @@ void cEm00::setDamageEffect() {
             Snd.SeCall(SE_BLK_CORE, SE_NO_HIT_STRONG, *this, 0, 0, 0, 0);
         } else {
             switch (CoreSave.getCostumeNo()) {
-            case 1:
-            case 3:
-            case 5:
-            case 7:
+            case COSTUME_ORIGINAL_END:
+            case COSTUME_DEVIL_HAND_END:
+            case COSTUME_KARATE_END:
+            case COSTUME_CARNIVAL_END:
                 SetEffectPos(eEffDataType_Core, eEffId_40, 0, pos, 1.0f, -1);
                 break;
-            case 0:
-            case 2:
-            case 4:
-            case 6:
+            case COSTUME_ORIGINAL:
+            case COSTUME_DEVIL_HAND:
+            case COSTUME_KARATE:
+            case COSTUME_CARNIVAL:
             default:
                 SetEffectPos(eEffDataType_Em00, eEffId_10, 0, pos, 1.0f, -1);
                 break;

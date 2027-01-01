@@ -27,10 +27,10 @@ int EffEventIsCutDataExist(u32 cut) {
 }
 
 void SetEventCutEffect(u32 cut) {
-    KillEffectOfFlag(4, 2);
+    KillEffectOfFlag(tagEFF_PARAM::FLAG_EVENT_CUT, eEspEraseMode_2);
     if (EffEventIsCutDataExist(cut) == 1) {
         tagEFF_PARAM param;
-        param.m_Flag |= tagEFF_PARAM::FLAG_EVENT | 4 | tagEFF_PARAM::FLAG_EVENT_OBJ;
+        param.m_Flag |= tagEFF_PARAM::FLAG_EVENT | tagEFF_PARAM::FLAG_EVENT_CUT | tagEFF_PARAM::FLAG_EVENT_OBJ;
         SetEffect(eEffDataType_Event, (eEffId)(cut + 1), 0, &param, cut + 0x2500, EFF_OWNER_SAME);
     }
 }
@@ -52,7 +52,7 @@ cObj *getEventObjPtr(u32 id) {
         u8 no = id;
         cObj *pObj = (cObj *)Event.getObjPtr(OBJ_ID_ITEM_GOLD_3D6, no);
         if (pObj == 0) {
-            pObj = (cObj *)Event.getObjPtr((eObjId)0x668, no);
+            pObj = (cObj *)Event.getObjPtr(OBJ_ID_EL68, no);
         }
         return pObj;
     }

@@ -83,6 +83,33 @@ public:
         STATE_PLAY = 3,
         STATE_QUIT = 4
     };
+    /* m_Step of each state */
+    enum { /* STATE_FADE_OUT */
+        FADE_OUT_START,
+        FADE_OUT_WAIT
+    };
+    enum { /* STATE_RELEASE; the steps between them only let a frame go by */
+        RELEASE_EM = 0,
+        RELEASE_CHECK_DATA = 6, /* the files of the enemies may stay */
+        RELEASE_DATA = 8
+    };
+    enum { /* STATE_LOAD */
+        LOAD_REL,
+        LOAD_REL_WAIT,
+        LOAD_DATA,
+        LOAD_BGM_WAIT,
+        LOAD_DATA_WAIT,
+        LOAD_CREATE_WAIT,
+        LOAD_START_WAIT /* until FLAG_START is set */
+    };
+    enum { /* STATE_PLAY */
+        PLAY_INIT,
+        PLAY_MAIN
+    };
+    enum { /* STATE_QUIT; the steps between them only let a frame go by */
+        QUIT_START = 0,
+        QUIT_END = 8
+    };
 
     void systemInit();
     void release();

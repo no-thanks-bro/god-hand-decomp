@@ -223,10 +223,10 @@ int cEventEnv::calcObjSync() {
         s16 mainLength = EventActor.getMainMotionLength(index, m_CutNo);
         s16 loopLength = EventActor.getLoopMotionLength(index, m_CutNo);
         int type = EventActor.m_pWork[index].m_MotionType;
-        if (type == cEventActorWork::MOTION_NONE) {
+        if (type == MOTION_NONE) {
             return 1;
         }
-        if (loopLength && type != cEventActorWork::MOTION_LOOP) {
+        if (loopLength && type != MOTION_LOOP) {
             return 0;
         }
         length = loopLength ? loopLength : mainLength;
@@ -294,7 +294,7 @@ void cEventEnv::setPlayable() {
 }
 
 void cEventEnv::setPlayableNoStopMode(bool on) {
-    flagSet(FLAG_0x10, on);
+    flagSet(FLAG_NO_STOP, on);
 }
 
 void cEventEnv::setUnplayable() {
@@ -365,7 +365,7 @@ void cEventEnv::setQuitFadeIn() {
     if (debugIsToolMode() || !flagCk(FLAG_FADE_OUT)) {
         return;
     }
-    if (EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE) || EventConfig.flagCk(cEventConfig::FLAG_0x20) ||
+    if (EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE) || EventConfig.flagCk(cEventConfig::QUIT_NO_FADE_IN) ||
         EventConfig.flagCk(cEventConfig::START_BLACK)) {
         return;
     }

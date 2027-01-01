@@ -70,7 +70,7 @@ void cCoreSave::gameInit() {
     initAddGold();
     initContinueNum();
     clearClearStage();
-    initCostumeNo(0);
+    initCostumeNo(COSTUME_ORIGINAL);
     clearEventReserve();
     initReelCommand();
     clearMenuFlag();

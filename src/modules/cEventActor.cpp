@@ -59,7 +59,7 @@ static int linkType2(cObjBase *pParent, cObjSimple *pObj) {
     if (!pObj || !pParent) {
         return 0;
     }
-    if (linkParts(pParent, 2, pObj, 0) && linkParts(pParent, 3, pObj, 1) && linkParts(pParent, 4, pObj, 2)) {
+    if (linkParts(pParent, MAN_CHEST, pObj, 0) && linkParts(pParent, MAN_NECK, pObj, 1) && linkParts(pParent, MAN_HEAD, pObj, 2)) {
         pObj->SetParentInfo(pParent, -1, ZeroVec, ZeroVec);
         pObj->m_ParentType = PARENT_TYPE_2;
         return 1;
@@ -71,8 +71,8 @@ static int linkType1(cObjBase *pParent, cObjSimple *pObj) {
     if (!pObj || !pParent) {
         return 0;
     }
-    if (linkParts(pParent, 15, pObj, 0) && linkParts(pParent, 16, pObj, 1) && linkParts(pParent, 9, pObj, 17) &&
-        linkParts(pParent, 10, pObj, 18)) {
+    if (linkParts(pParent, MAN_FOREARM_L, pObj, 0) && linkParts(pParent, MAN_HAND_L, pObj, 1) && linkParts(pParent, MAN_FOREARM_R, pObj, 17) &&
+        linkParts(pParent, MAN_HAND_R, pObj, 18)) {
         pObj->SetParentInfo(pParent, -1, ZeroVec, ZeroVec);
         pObj->m_ParentType = PARENT_TYPE_1;
         return 1;
@@ -84,7 +84,7 @@ static int linkType3(cObjBase *pParent, cObjSimple *pObj) {
     if (!pObj || !pParent) {
         return 0;
     }
-    if (linkParts(pParent, 9, pObj, 0) && linkParts(pParent, 10, pObj, 1)) {
+    if (linkParts(pParent, MAN_FOREARM_R, pObj, 0) && linkParts(pParent, MAN_HAND_R, pObj, 1)) {
         pObj->SetParentInfo(pParent, -1, ZeroVec, ZeroVec);
         pObj->m_ParentType = PARENT_TYPE_3;
         return 1;
@@ -129,139 +129,139 @@ static int getCostumeModelId(int id) {
     case OBJ_ID_EL00:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
-        case 0:
-        case 1:
+        case COSTUME_ORIGINAL:
+        case COSTUME_ORIGINAL_END:
             break;
-        case 2:
-        case 3:
-            model = 0x6F0;
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_DEVIL_HAND_END:
+            model = OBJ_ID_ELF0;
             break;
-        case 4:
-        case 5:
-            model = 0x6F2;
+        case COSTUME_KARATE:
+        case COSTUME_KARATE_END:
+            model = OBJ_ID_ELF2;
             break;
-        case 6:
-        case 7:
-            model = 0x6F6;
+        case COSTUME_CARNIVAL:
+        case COSTUME_CARNIVAL_END:
+            model = OBJ_ID_ELF6;
             break;
         }
         break;
     case OBJ_ID_EL02:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
-        case 0:
-        case 1:
+        case COSTUME_ORIGINAL:
+        case COSTUME_ORIGINAL_END:
             break;
-        case 2:
-        case 3:
-            model = 0x6F1;
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_DEVIL_HAND_END:
+            model = OBJ_ID_ELF1;
             break;
-        case 4:
-        case 5:
-            model = 0x6F3;
+        case COSTUME_KARATE:
+        case COSTUME_KARATE_END:
+            model = OBJ_ID_ELF3;
             break;
-        case 6:
-        case 7:
-            model = 0x6F7;
+        case COSTUME_CARNIVAL:
+        case COSTUME_CARNIVAL_END:
+            model = OBJ_ID_ELF7;
             break;
         }
         break;
     case OBJ_ID_EL03:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
-        case 0:
-        case 1:
+        case COSTUME_ORIGINAL:
+        case COSTUME_ORIGINAL_END:
             break;
-        case 2:
-        case 3:
-            model = 0x69A;
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_DEVIL_HAND_END:
+            model = OBJ_ID_EL9A;
             break;
-        case 4:
-        case 5:
-            model = 0x69B;
+        case COSTUME_KARATE:
+        case COSTUME_KARATE_END:
+            model = OBJ_ID_EL9B;
             break;
-        case 6:
-        case 7:
-            model = 0x69C;
+        case COSTUME_CARNIVAL:
+        case COSTUME_CARNIVAL_END:
+            model = OBJ_ID_EL9C;
             break;
         }
         break;
     case OBJ_ID_EL05:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
-        case 0:
-        case 1:
+        case COSTUME_ORIGINAL:
+        case COSTUME_ORIGINAL_END:
             break;
-        case 2:
-        case 3:
-            model = 0x690;
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_DEVIL_HAND_END:
+            model = OBJ_ID_EL90;
             break;
-        case 4:
-        case 5:
-            model = 0x693;
+        case COSTUME_KARATE:
+        case COSTUME_KARATE_END:
+            model = OBJ_ID_EL93;
             break;
-        case 6:
-        case 7:
-            model = 0x696;
+        case COSTUME_CARNIVAL:
+        case COSTUME_CARNIVAL_END:
+            model = OBJ_ID_EL96;
             break;
         }
         break;
     case OBJ_ID_EL07:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
-        case 0:
-        case 1:
+        case COSTUME_ORIGINAL:
+        case COSTUME_ORIGINAL_END:
             break;
-        case 2:
-        case 3:
-            model = 0x691;
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_DEVIL_HAND_END:
+            model = OBJ_ID_EL91;
             break;
-        case 4:
-        case 5:
-            model = 0x694;
+        case COSTUME_KARATE:
+        case COSTUME_KARATE_END:
+            model = OBJ_ID_EL94;
             break;
-        case 6:
-        case 7:
-            model = 0x697;
+        case COSTUME_CARNIVAL:
+        case COSTUME_CARNIVAL_END:
+            model = OBJ_ID_EL97;
             break;
         }
         break;
-    case 0x60A:
+    case OBJ_ID_EL0A:
         if (event == 0x24) {
-            model = 0x609;
+            model = OBJ_ID_EL09;
         } else {
             costume = (u8)CoreSave.GetOliviaCostumeNo();
             switch (costume) {
-            case 0:
+            case OLIVIA_COSTUME_ORIGINAL:
                 break;
-            case 1:
-                model = 0x6F4;
+            case OLIVIA_COSTUME_BUNNY:
+                model = OBJ_ID_ELF4;
                 break;
             }
         }
         break;
     case OBJ_ID_EL25:
         if (event == 0x34) {
-            model = 0x62B;
+            model = OBJ_ID_EL2B;
         }
         break;
-    case 0x652:
+    case OBJ_ID_EL52:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
-        case 0:
-        case 1:
+        case COSTUME_ORIGINAL:
+        case COSTUME_ORIGINAL_END:
             break;
-        case 2:
-        case 3:
-            model = 0x692;
+        case COSTUME_DEVIL_HAND:
+        case COSTUME_DEVIL_HAND_END:
+            model = OBJ_ID_EL92;
             break;
-        case 4:
-        case 5:
-            model = 0x695;
+        case COSTUME_KARATE:
+        case COSTUME_KARATE_END:
+            model = OBJ_ID_EL95;
             break;
-        case 6:
-        case 7:
-            model = 0x698;
+        case COSTUME_CARNIVAL:
+        case COSTUME_CARNIVAL_END:
+            model = OBJ_ID_EL98;
             break;
         }
         break;
@@ -271,7 +271,7 @@ static int getCostumeModelId(int id) {
         }
         break;
     case OBJ_ID_EM76:
-        model = 0x64D;
+        model = OBJ_ID_EL4D;
         break;
     }
     return model;
@@ -759,9 +759,9 @@ void cEventActor::setSoftColor(u16 id, u8 no) {
 
 s16 cEventActor::debugGetMotionLength(s8 actor, u8 cut, u8 type) const {
     switch (type) {
-    case cEventActorWork::MOTION_MAIN:
+    case MOTION_MAIN:
         return getMainMotionLength(actor, cut);
-    case cEventActorWork::MOTION_LOOP:
+    case MOTION_LOOP:
         return getLoopMotionLengthNoRepeat(actor, cut);
     }
     return 0;
@@ -796,7 +796,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         isNoMesh = 1;
         isOneBody = 0;
     }
-    if (isIdBetween(id, 0x630, 0x640)) {
+    if (isIdBetween(id, OBJ_ID_EL30, OBJ_ID_EL40)) {
         isOneBody = 1;
     }
     if (isIdUsed(id)) {
@@ -822,10 +822,10 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
             pos.x = 0.0f;
             pos.y = 0.047f;
             switch (CoreSave.getCostumeNo()) {
-            case 2:
-            case 3:
-            case 4:
-            case 5:
+            case COSTUME_DEVIL_HAND:
+            case COSTUME_DEVIL_HAND_END:
+            case COSTUME_KARATE:
+            case COSTUME_KARATE_END:
                 pos.z = -0.155f;
                 break;
             default:
@@ -833,7 +833,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
                 break;
             }
             rot.set(0.0f, 0.0f, 0.0f);
-            pPaper->setParent((cGameObj *)(cObj *)pWork->m_pObj, 2, pos, rot);
+            pPaper->setParent((cGameObj *)(cObj *)pWork->m_pObj, MAN_CHEST, pos, rot);
         }
         pWork->m_ChildId = OBJ_ID_PL01;
         pWork->m_pChild = pJacket;
@@ -847,25 +847,25 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         ret = 1;
         break;
     }
-    case 0x601:
-        ret = linkType2(getObjPtr(0x600, 0), pWork->m_pObj);
+    case OBJ_ID_EL01:
+        ret = linkType2(getObjPtr(OBJ_ID_EL00, 0), pWork->m_pObj);
         break;
-    case 0x602:
+    case OBJ_ID_EL02:
         if (!pWork->m_pObj) {
             break;
         }
         pWork->m_pObj->setMeshDisplay("RH_01", false);
         pWork->m_pObj->setMeshDisplay("LH_01", false);
         pWork->m_pObj->setMeshDisplay("LH_02", false);
-        ret = linkType1(getObjPtr(0x600, 0), pWork->m_pObj);
+        ret = linkType1(getObjPtr(OBJ_ID_EL00, 0), pWork->m_pObj);
         break;
-    case 0x603:
-        if (CoreSave.getCostumeNo() != 4 && CoreSave.getCostumeNo() != 5) {
+    case OBJ_ID_EL03:
+        if (CoreSave.getCostumeNo() != COSTUME_KARATE && CoreSave.getCostumeNo() != COSTUME_KARATE_END) {
             pWork->m_pHide = GetJacket();
         }
         ret = 1;
         break;
-    case 0x605: {
+    case OBJ_ID_EL05: {
         pPl = Getplayer();
         pl01 *pJacket = (pl01 *)GetJacket();
         if (!pJacket) {
@@ -876,7 +876,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         pJacket->SetParent(pWork->m_pObj, MAN_WAIST);
         pJacket->m_ObjFlag |= cObj::CLOTH_RESET;
         pJacket->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
-        pWork->m_ChildId = 0x102;
+        pWork->m_ChildId = OBJ_ID_PL02;
         pWork->m_pChild = pJacket;
         pWork->m_pChildParent = pPl;
         if (pWork->m_pObj) {
@@ -885,42 +885,42 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         ret = 1;
         break;
     }
-    case 0x606:
-        ret = linkType2(getObjPtr(0x605, 0), pWork->m_pObj);
+    case OBJ_ID_EL06:
+        ret = linkType2(getObjPtr(OBJ_ID_EL05, 0), pWork->m_pObj);
         break;
-    case 0x607:
-        ret = linkType1(getObjPtr(0x605, 0), pWork->m_pObj);
+    case OBJ_ID_EL07:
+        ret = linkType1(getObjPtr(OBJ_ID_EL05, 0), pWork->m_pObj);
         break;
-    case 0x60A:
+    case OBJ_ID_EL0A:
         if (pWork->m_ModelId == id) {
-            pChild = CreateEventObj((eObjId)0x60D, OBJ_ID_NONE);
+            pChild = CreateEventObj(OBJ_ID_EL0D, OBJ_ID_NONE);
             if (pChild) {
                 if (pChild->Initialize()) {
-                    if (!linkParts(pWork->m_pObj, 2, (cObjBase *)pChild, 0)) {
+                    if (!linkParts(pWork->m_pObj, MAN_CHEST, (cObjBase *)pChild, 0)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, 5, (cObjBase *)pChild, 1)) {
+                    if (!linkParts(pWork->m_pObj, MAN_COLLAR_R, (cObjBase *)pChild, 1)) {
                         break;
                     }
                     if (!linkParts(pWork->m_pObj, 6, (cObjBase *)pChild, 2)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, 7, (cObjBase *)pChild, 3)) {
+                    if (!linkParts(pWork->m_pObj, MAN_SHOULDER_R, (cObjBase *)pChild, 3)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, 11, (cObjBase *)pChild, 4)) {
+                    if (!linkParts(pWork->m_pObj, MAN_COLLAR_L, (cObjBase *)pChild, 4)) {
                         break;
                     }
                     if (!linkParts(pWork->m_pObj, 12, (cObjBase *)pChild, 5)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, 13, (cObjBase *)pChild, 6)) {
+                    if (!linkParts(pWork->m_pObj, MAN_SHOULDER_L, (cObjBase *)pChild, 6)) {
                         break;
                     }
                     ((cObjSimple *)pChild)->SetParentInfo(pWork->m_pObj, -1, ZeroVec, ZeroVec);
                     ((cObjSimple *)pChild)->m_ParentType = PARENT_TYPE_4;
                     pChild->m_OtOffset = -3;
-                    pWork->m_ChildId = 0x60D;
+                    pWork->m_ChildId = OBJ_ID_EL0D;
                     pWork->m_pChild = pChild;
                 }
             }
@@ -929,32 +929,32 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         isBust = 1;
         ret = 1;
         break;
-    case 0x60B:
+    case OBJ_ID_EL0B:
         otOffset = event != 0x24 ? -2 : 2;
-        pParent = getObjPtr(0x60A, 0);
+        pParent = getObjPtr(OBJ_ID_EL0A, 0);
         ret = linkType2((cObjBase *)pParent, pWork->m_pObj);
         pWork->m_PendulumId = OBJ_ID_EMA0;
         break;
-    case 0x60C:
+    case OBJ_ID_EL0C:
         otOffset = event == 0x24 ? 4 : 0;
-        ret = linkType1(getObjPtr(0x60A, 0), pWork->m_pObj);
+        ret = linkType1(getObjPtr(OBJ_ID_EL0A, 0), pWork->m_pObj);
         break;
-    case 0x610:
+    case OBJ_ID_EL10:
         pWork->m_PendulumId = OBJ_ID_EM50;
         if (event != 0x22) {
             pWork->m_pObj->SetRingFlag(true);
         }
         ret = 1;
         break;
-    case 0x611:
-        ret = linkType2(getObjPtr(0x610, 0), pWork->m_pObj);
+    case OBJ_ID_EL11:
+        ret = linkType2(getObjPtr(OBJ_ID_EL10, 0), pWork->m_pObj);
         break;
-    case 0x612:
-        ret = linkType1(getObjPtr(0x610, 0), pWork->m_pObj);
+    case OBJ_ID_EL12:
+        ret = linkType1(getObjPtr(OBJ_ID_EL10, 0), pWork->m_pObj);
         break;
-    case 0x61A:
+    case OBJ_ID_EL1A:
         isOneBody = 1;
-    case 0x615:
+    case OBJ_ID_EL15:
         pChild = CreateEventObj(OBJ_ID_EM53, OBJ_ID_NONE);
         if (pChild) {
             if (!pChild->Initialize()) {
@@ -969,30 +969,30 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         isBust = 1;
         ret = 1;
         break;
-    case 0x616:
+    case OBJ_ID_EL16:
         otOffset = -2;
         pWork->m_PendulumId = OBJ_ID_EM52;
-        pParent = getObjPtr(0x615, 0);
+        pParent = getObjPtr(OBJ_ID_EL15, 0);
         ret = linkType2((cObjBase *)pParent, pWork->m_pObj);
         break;
-    case 0x617:
-        ret = linkType1(getObjPtr(0x615, 0), pWork->m_pObj);
+    case OBJ_ID_EL17:
+        ret = linkType1(getObjPtr(OBJ_ID_EL15, 0), pWork->m_pObj);
         break;
-    case 0x618: {
-        int index = getObjIndex(0x615, 0);
+    case OBJ_ID_EL18: {
+        int index = getObjIndex(OBJ_ID_EL15, 0);
         if (index != INDEX_NONE) {
             pWork->m_pHide = m_pWork[index].m_pChild;
             ret = 1;
         }
         break;
     }
-    case 0x621:
-        ret = linkType2(getObjPtr(0x620, 0), pWork->m_pObj);
+    case OBJ_ID_EL21:
+        ret = linkType2(getObjPtr(OBJ_ID_EL20, 0), pWork->m_pObj);
         break;
-    case 0x622:
-        ret = linkType1(getObjPtr(0x620, 0), pWork->m_pObj);
+    case OBJ_ID_EL22:
+        ret = linkType1(getObjPtr(OBJ_ID_EL20, 0), pWork->m_pObj);
         break;
-    case 0x625:
+    case OBJ_ID_EL25:
         pChild = CreateEventObj(OBJ_ID_EL28, OBJ_ID_NONE);
         if (pChild) {
             if (!pChild->Initialize()) {
@@ -1010,41 +1010,41 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         }
         ret = 1;
         break;
-    case 0x626:
+    case OBJ_ID_EL26:
         otOffset = -2;
         pWork->m_PendulumId = OBJ_ID_EM56;
-        pParent = getObjPtr(0x625, 0);
+        pParent = getObjPtr(OBJ_ID_EL25, 0);
         ret = linkType2((cObjBase *)pParent, pWork->m_pObj);
         if (pWork->m_pObj) {
             pWork->m_pObj->setMeshDisplay("z_10", false);
         }
         break;
-    case 0x627:
+    case OBJ_ID_EL27:
         if (!pWork->m_pObj) {
             break;
         }
         pWork->m_pObj->setMeshDisplay("LH_01", false);
-        ret = linkType1(getObjPtr(0x625, 0), pWork->m_pObj);
+        ret = linkType1(getObjPtr(OBJ_ID_EL25, 0), pWork->m_pObj);
         break;
-    case 0x642:
-        ret = linkType1(getObjPtr(0x641, 0), pWork->m_pObj);
+    case OBJ_ID_EL42:
+        ret = linkType1(getObjPtr(OBJ_ID_EL41, 0), pWork->m_pObj);
         break;
-    case 0x647:
-        ret = linkType1(getObjPtr(0x646, 0), pWork->m_pObj);
+    case OBJ_ID_EL47:
+        ret = linkType1(getObjPtr(OBJ_ID_EL46, 0), pWork->m_pObj);
         break;
-    case 0x64A:
+    case OBJ_ID_EL4A:
         pWork->m_PendulumId = OBJ_ID_EM1C;
         isOneBody = 1;
         isBust = 1;
         ret = 1;
         break;
-    case 0x650:
-    case 0x676:
+    case OBJ_ID_EL50:
+    case OBJ_ID_EL76:
         otOffset = -10;
         ret = 1;
         break;
-    case 0x66E:
-        ret = linkType3(getObjPtr(0x634, pWork->m_ObjNo), pWork->m_pObj);
+    case OBJ_ID_EL6E:
+        ret = linkType3(getObjPtr(OBJ_ID_EL34, pWork->m_ObjNo), pWork->m_pObj);
         break;
     case OBJ_ID_EM11:
         pChild = CreateEventObj(OBJ_ID_EM12, OBJ_ID_NONE);
@@ -1093,11 +1093,11 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
             pos.set(0.0f, 0.0f, 0.0f);
             rot.set(0.0f, 0.0f, 0.0f);
             if (pWork->m_pObj) {
-                ((cOmWeapon *)pChild)->setParent((cGameObj *)(cObj *)pWork->m_pObj, 2, pos, rot);
+                ((cOmWeapon *)pChild)->setParent((cGameObj *)(cObj *)pWork->m_pObj, MAN_CHEST, pos, rot);
             }
             ((cOmWeapon *)pChild)->setWing();
         }
-        pWork->m_ChildId = 0x374;
+        pWork->m_ChildId = OBJ_ID_OM74;
         pWork->m_pChild = pChild;
     case OBJ_ID_EM65:
     case OBJ_ID_EM66:
@@ -1137,10 +1137,10 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
             pos.set(0.0f, 0.0f, 0.0f);
             rot.set(0.0f, 0.0f, 0.0f);
             if (pWork->m_pObj) {
-                ((cOmWeapon *)pChild)->setParent((cGameObj *)(cObj *)pWork->m_pObj, 4, pos, rot);
+                ((cOmWeapon *)pChild)->setParent((cGameObj *)(cObj *)pWork->m_pObj, MAN_HEAD, pos, rot);
             }
         }
-        pWork->m_ChildId = 0x36E;
+        pWork->m_ChildId = OBJ_ID_OM6E;
         pWork->m_pChild = pChild;
     case OBJ_ID_EM75:
         if (pWork->m_pObj) {
@@ -1163,7 +1163,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         isBust = 1;
         ret = 1;
         break;
-    case 0x366:
+    case OBJ_ID_OM66:
         pWork->m_pObj->m_ModelFlag |= cModel::MODEL_40000;
         ret = 1;
         break;
@@ -1172,9 +1172,9 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         isOneBody = 0;
         ret = 1;
         break;
-    case 0x3B8:
-    case 0x3B9:
-    case 0x3BA:
+    case OBJ_ID_OMB8:
+    case OBJ_ID_OMB9:
+    case OBJ_ID_OMBA:
         isNoMesh = 0;
         ret = 1;
         break;
@@ -1240,10 +1240,10 @@ void cEventActor::ExtraRelease(int no) {
             pos.x = 0.0f;
             pos.y = 0.047f;
             switch (CoreSave.getCostumeNo()) {
-            case 2:
-            case 3:
-            case 4:
-            case 5:
+            case COSTUME_DEVIL_HAND:
+            case COSTUME_DEVIL_HAND_END:
+            case COSTUME_KARATE:
+            case COSTUME_KARATE_END:
                 pos.z = -0.155f;
                 break;
             default:
@@ -1251,7 +1251,7 @@ void cEventActor::ExtraRelease(int no) {
                 break;
             }
             rot.set(0.0f, 0.0f, 0.0f);
-            pPaper->setParent((cGameObj *)pWork->m_pChildParent, 2, pos, rot);
+            pPaper->setParent((cGameObj *)pWork->m_pChildParent, MAN_CHEST, pos, rot);
         }
         break;
     case OBJ_ID_EL05:
@@ -1262,9 +1262,9 @@ void cEventActor::ExtraRelease(int no) {
         break;
     case OBJ_ID_EM11:
     case OBJ_ID_EM60:
-    case 0x60A:
-    case 0x615:
-    case 0x61A:
+    case OBJ_ID_EL0A:
+    case OBJ_ID_EL15:
+    case OBJ_ID_EL1A:
     case OBJ_ID_EL25:
         if (pWork->m_pChild) {
             ReleaseObj(pWork->m_pChild);
@@ -1398,7 +1398,7 @@ void cEventActorWork::movePlayMotion() {
     pObj->m_Scale = cVec(1.0f, 1.0f, 1.0f);
     for (int i = 0; i < pObj->getPartsNum(); i++) {
         cParts *pParts = pObj->getParts(i);
-        if (!(i == 29 && (m_Flag & FLAG_BUST))) {
+        if (!(i == MAN_BUST && (m_Flag & FLAG_BUST))) {
             pParts->m_Rot.x = 0.0f;
             pParts->m_Rot.y = 0.0f;
             pParts->m_Rot.z = 0.0f;
@@ -1590,7 +1590,7 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         }
         break;
     }
-    case 0x102: {
+    case OBJ_ID_PL02: {
         cObj *pChild = m_pChild;
         if (pChild && disp) {
             if (EventEnv.m_CutFrame == 0.0f) {
@@ -1605,7 +1605,7 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         }
         break;
     }
-    case 0x60D: {
+    case OBJ_ID_EL0D: {
         cObj *pChild = m_pChild;
         if (pChild) {
             if (disp) {
@@ -1664,8 +1664,8 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         }
         break;
     }
-    case 0x36E:
-    case 0x374: {
+    case OBJ_ID_OM6E:
+    case OBJ_ID_OM74: {
         cObj *pChild = m_pChild;
         if (pChild) {
             if (disp) {
@@ -1680,13 +1680,13 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
 
     if (EventEnv.m_CutFrame == 0.0f && m_Id == OBJ_ID_EL03) {
         cObjBase *pParent = 0;
-        int index = EventActor.getObjIndex(0x600, 0);
+        int index = EventActor.getObjIndex(OBJ_ID_EL00, 0);
         if (index != cEventActor::INDEX_NONE && EventActor.isHaveMainMotion(index, EventEnv.m_CutNo)) {
-            pParent = EventActor.getObjPtr(0x600, 0);
+            pParent = EventActor.getObjPtr(OBJ_ID_EL00, 0);
         }
-        index = EventActor.getObjIndex(0x605, 0);
+        index = EventActor.getObjIndex(OBJ_ID_EL05, 0);
         if (index != cEventActor::INDEX_NONE && EventActor.isHaveMainMotion(index, EventEnv.m_CutNo)) {
-            pParent = EventActor.getObjPtr(0x605, 0);
+            pParent = EventActor.getObjPtr(OBJ_ID_EL05, 0);
         }
         if (pParent) {
             cParts *pParts[2];

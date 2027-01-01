@@ -75,7 +75,7 @@ void cR801::checkBattle() {
         CoreSave.addGodItem(1);
         SaveManager()->setCheckPoint(false, 0, 0);
     }
-    if (CoreSave.GetOliviaCostumeNo() == 0) {
+    if (CoreSave.GetOliviaCostumeNo() == OLIVIA_COSTUME_ORIGINAL) {
         displayScrollLayer(LAYER_OLIVIA_0, true);
         displayScrollLayer(LAYER_OLIVIA_1, false);
     } else {
@@ -96,7 +96,7 @@ void cR801::checkBattle() {
     Event.playStartWait(0x34);
     displayScrollLayer(LAYER_OLIVIA_0, false);
     displayScrollLayer(LAYER_OLIVIA_1, false);
-    CoreSave.setCostumeNo(0);
+    CoreSave.setCostumeNo(COSTUME_ORIGINAL);
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Sce()->beginRoomJump(ROOM_ENDING, *Getplayer()->getPos(), Getplayer()->getRot()->y, 0, 0, 1);
     }

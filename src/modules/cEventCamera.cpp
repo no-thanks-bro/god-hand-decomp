@@ -37,7 +37,7 @@ void cEventCamera::movePlay() {
     if (pMain) {
         f32 last = (s16)pMain->m_FrameNum - 1;
         m_CutNo = cut;
-        m_CutType = 0;
+        m_CutType = MOTION_MAIN;
         m_LoopTimes = 0;
         if (frame <= last) {
             m_Frame = frame;
@@ -48,7 +48,7 @@ void cEventCamera::movePlay() {
     } else {
         int num = (s16)pLoop->m_FrameNum;
         m_CutNo = cut;
-        m_CutType = 1;
+        m_CutType = MOTION_LOOP;
         int times = (int)frame / num;
         m_LoopTimes = times;
         m_Frame = frame - (f32)(num * times);
@@ -88,7 +88,7 @@ int cEventCamera::getCutLength(int cut) const {
 }
 
 int cEventCamera::getCutType(int cut) const {
-    return isLoopCut(cut) ? 1 : 0;
+    return isLoopCut(cut) ? MOTION_LOOP : MOTION_MAIN;
 }
 
 int cEventCamera::getMainCutLength(int cut) const {

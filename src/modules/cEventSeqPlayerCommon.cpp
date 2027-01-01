@@ -45,7 +45,7 @@ void cEventSeqPlayerCommon::checkOverCut(cEventSeq *pSeq) {
             if (length != 0) {
                 break;
             }
-            if (type == 1) {
+            if (type == MOTION_LOOP) {
                 type = 0;
             } else {
                 cut--;
@@ -83,7 +83,7 @@ void cEventSeqPlayerCommon::checkNotMotion(cEventSeq *pSeq) {
                 frame--;
                 goto found;
             }
-            if (type == 1) {
+            if (type == MOTION_LOOP) {
                 type = 0;
             } else {
                 cut--;
@@ -101,7 +101,7 @@ void cEventSeqPlayerCommon::checkNotMotion(cEventSeq *pSeq) {
                 frame = 0;
                 goto found;
             }
-            if (type == 1) {
+            if (type == MOTION_LOOP) {
                 cut++;
                 type = 0;
             } else {
@@ -119,7 +119,7 @@ void cEventSeqPlayerCommon::checkNotMotion(cEventSeq *pSeq) {
                 frame--;
                 goto found;
             }
-            if (type == 1) {
+            if (type == MOTION_LOOP) {
                 type = 0;
             } else {
                 cut--;
@@ -138,7 +138,7 @@ void cEventSeqPlayerCommon::checkNotMotion(cEventSeq *pSeq) {
                 frame = 0;
                 goto found;
             }
-            if (type == 1) {
+            if (type == MOTION_LOOP) {
                 type = 0;
             } else {
                 cut--;

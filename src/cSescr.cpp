@@ -157,8 +157,8 @@ void Motion_seq_ctr(cObjBase *pObj, SEQ_DATA_HEADER_1 *pSeq) {
                             break;
                         }
                         costume = CoreSave.getCostumeNo();
-                        if (costume < 6) {
-                            if (costume >= 4) {
+                        if (costume < COSTUME_CARNIVAL) {
+                            if (costume >= COSTUME_KARATE) {
                                 no = 0x109;
                             }
                         }
@@ -181,8 +181,8 @@ void Motion_seq_ctr(cObjBase *pObj, SEQ_DATA_HEADER_1 *pSeq) {
                             break;
                         }
                         costume = CoreSave.getCostumeNo();
-                        if (costume < 6) {
-                            if (costume >= 4) {
+                        if (costume < COSTUME_CARNIVAL) {
+                            if (costume >= COSTUME_KARATE) {
                                 no = 0x10B;
                             }
                         }

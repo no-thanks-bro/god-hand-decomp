@@ -12,7 +12,7 @@ struct cEventSeq {
     u16 m_ObjId;    /* 0x00 0xFFFF: no object */
     u8 m_ObjNo;     /* 0x02 */
     u8 m_CutNo;     /* 0x03 */
-    u8 m_CutType;   /* 0x04 1: the main motion of the cut, 0: the one before it */
+    u8 m_CutType;   /* 0x04 eMotionType */
     s8 m_ActorNo;   /* 0x05 -1: the camera, -2: the parent object */
     s16 m_Frame;    /* 0x06 */
 };
@@ -89,7 +89,7 @@ T *cEventSeqPlayer<T>::getNextSeqPtr(int actor) const {
     T *pRet = 0;
     T *pSeq = m_pSeq;
 
-    if (type == -1) {
+    if (type == MOTION_NONE) {
         return 0;
     }
     for (int i = 0; i < m_SeqNum; i++, pSeq++) {
@@ -100,14 +100,14 @@ T *cEventSeqPlayer<T>::getNextSeqPtr(int actor) const {
             continue;
         }
         if (pSeq->m_CutNo == cut) {
-            if (pSeq->m_CutType == 0) {
-                if (type == 1) {
+            if (pSeq->m_CutType == MOTION_MAIN) {
+                if (type == MOTION_LOOP) {
                     continue;
                 }
                 if (pSeq->m_Frame < frame) {
                     continue;
                 }
-            } else if (type == 1 && pSeq->m_Frame < frame) {
+            } else if (type == MOTION_LOOP && pSeq->m_Frame < frame) {
                 continue;
             }
         }
@@ -116,12 +116,12 @@ T *cEventSeqPlayer<T>::getNextSeqPtr(int actor) const {
                 continue;
             }
             if (pSeq->m_CutNo == pRet->m_CutNo) {
-                if (pSeq->m_CutType == 0) {
-                    if (pRet->m_CutType == 0 && pSeq->m_Frame > pRet->m_Frame) {
+                if (pSeq->m_CutType == MOTION_MAIN) {
+                    if (pRet->m_CutType == MOTION_MAIN && pSeq->m_Frame > pRet->m_Frame) {
                         continue;
                     }
                 } else {
-                    if (pRet->m_CutType == 0) {
+                    if (pRet->m_CutType == MOTION_MAIN) {
                         continue;
                     }
                     if (pSeq->m_Frame > pRet->m_Frame) {
@@ -144,7 +144,7 @@ T *cEventSeqPlayer<T>::getPrevSeqPtr(int actor) const {
     T *pRet = 0;
     T *pSeq = m_pSeq;
 
-    if (type == -1) {
+    if (type == MOTION_NONE) {
         return 0;
     }
     for (int i = 0; i < m_SeqNum; i++, pSeq++) {
@@ -155,12 +155,12 @@ T *cEventSeqPlayer<T>::getPrevSeqPtr(int actor) const {
             continue;
         }
         if (pSeq->m_CutNo == cut) {
-            if (pSeq->m_CutType == 0) {
-                if (type == 0 && pSeq->m_Frame > frame) {
+            if (pSeq->m_CutType == MOTION_MAIN) {
+                if (type == MOTION_MAIN && pSeq->m_Frame > frame) {
                     continue;
                 }
             } else {
-                if (type == 0) {
+                if (type == MOTION_MAIN) {
                     continue;
                 }
                 if (pSeq->m_Frame > frame) {
@@ -173,14 +173,14 @@ T *cEventSeqPlayer<T>::getPrevSeqPtr(int actor) const {
                 continue;
             }
             if (pSeq->m_CutNo == pRet->m_CutNo) {
-                if (pSeq->m_CutType == 0) {
-                    if (pRet->m_CutType == 1) {
+                if (pSeq->m_CutType == MOTION_MAIN) {
+                    if (pRet->m_CutType == MOTION_LOOP) {
                         continue;
                     }
                     if (pSeq->m_Frame < pRet->m_Frame) {
                         continue;
                     }
-                } else if (pRet->m_CutType == 1 && pSeq->m_Frame < pRet->m_Frame) {
+                } else if (pRet->m_CutType == MOTION_LOOP && pSeq->m_Frame < pRet->m_Frame) {
                     continue;
                 }
             }
@@ -204,7 +204,7 @@ T *cEventSeqPlayer<T>::getInitSeqPtr(int actor) const {
         if (pSeq->m_CutNo != 0) {
             continue;
         }
-        if (pSeq->m_CutType == 0) {
+        if (pSeq->m_CutType == MOTION_MAIN) {
             if (pSeq->m_Frame != 0) {
                 continue;
             }

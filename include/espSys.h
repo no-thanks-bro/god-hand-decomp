@@ -276,6 +276,7 @@ struct tagEFF_PARAM {
     enum eFlag
     {
         FLAG_EVENT = 2,    /* made in an event, KillEventEsp removes it */
+        FLAG_EVENT_CUT = 4, /* goes when the next cut of the event begins */
         FLAG_EVENT_OBJ = 8, /* the object is looked for by EST_DATA::m_EventObjId */
         FLAG_NO_SPEED_RATE = 0x40, /* moves as fast as usual, whatever espSys::m_SpeedRate says */
         FLAG_LINKED_PARTS = 0x80 /* a strip ends at cParts::m_pLinked */

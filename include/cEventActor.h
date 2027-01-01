@@ -3,6 +3,7 @@
 #define CEVENTACTOR_H
 
 #include "types.h"
+#include "cEventMotion.h"
 #include "cObjSimple.h"
 #include "motion.h"
 #include "objId.h"
@@ -69,7 +70,6 @@ public:
         FLAG_DATA = 0x4,       /* its file was loaded for the scene */
         FLAG_BUST = 0x8        /* cObjSimple::SetBustFlag */
     };
-    enum { MOTION_NONE = -1, MOTION_MAIN = 0, MOTION_LOOP = 1 }; /* m_MotionType */
 
     void initPlay();
     void movePlay(int cut, f32 frame);
@@ -93,7 +93,7 @@ public:
     cObjSimple *m_pObj;          /* 0x00 */
     int m_Id;                    /* 0x04 eObjId */
     u8 m_ObjNo;                  /* 0x08 */
-    s8 m_MotionType;             /* 0x09 */
+    s8 m_MotionType;             /* 0x09 eMotionType */
     s16 m_MotionNo;              /* 0x0A the cut of the motion */
     int m_LoopTimes;             /* 0x0C */
     f32 m_MotionFrame;           /* 0x10 */
