@@ -1,5 +1,26 @@
 # The places marked FAKE: what was tried
 
+## Ninth round, 1 January 2027: the places that nobody had touched
+
+No mark went; one got smaller. Numbers are from `tools/try.py`, where "small" is said from single functions compiled without the headers of the game.
+
+- **`esp18::Trans`, half solved:** `th` is a plain variable that each arm sets (9 and 8, like the sizes of its two pictures), no mark needed. Left is one 1 that is in a register in front of `setAlphaReg()`. Any one of these as an `int` variable matches: `cld` in both arms
+  (now in the source), `eop`, `pre` or `nreg` of the GIF tag, `COPY_BEFORE` in the test of `m_DrawType`, `psm` or `tcc` of the small picture alone. Not: `zte` 99.79%, `psm` in both arms 99.57% (98.83% with `th`), `tcc` in both 98.94%,
+  `tw` and `th` as variables 98.83%, no variable 90.97%, inline functions for TEX0, TEST or the GIF tag with numbers as arguments 89.4 to 91.0% (the number is put in, no register). About 75 forms.
+- **`R1_arenaStand`, `checkPlCamera`:** no store is needed. Small, about 470 statements, the same list for both: what matches is a question about a member of the object whose answer does nothing, if it has **two parts** (`a || b`, `f > 0.0f && f < 1.0f`, a range) or is a comparison of
+  floats in an inline function; in `checkPlCamera` also as `if (..) return;` at the end. Also a bit that a `u8` cannot have (`bitTest(m_Byte, 8)`), and `m_F *= 1.0f`. A question with one part is gone too early. Plain 94.05% and 33.33%. So a question stood there whose
+  body is gone; which one the game does not show. The marks stay.
+- **`moveBet`:** 10 forms. Any question for a bit of `Sys.m_Flag58c` behind `moveTestKey()` matches, one part is enough (`bool isTest = bitCk(..)`, an empty `if`, a key read only in the test mode into a local nobody reads); the address or the first word in a local 97.24%,
+  in front of `moveTestKey()` 95.23%. Same kind as the two above.
+- **`isValid`:** 13,800 small forms (8 types of the member, 12 of the result, about 70 bodies) and 30 more. Only a second question about `m_Magic` with the answer 0 on both ways matches: another value (1, 5, 0x8000, 0xABABABAB ..), a half of it, `< 0`, `> 0xCDCDCDCD`; not the
+  value 0, not another member, not a question without a `return`. So probably a second known value stood there. Nothing in the game sets or asks for one.
+- **`getTrackKey16`** (21 forms): nested with everything inside 14.18%; only `between` inside the second loop 22.7%; the exit test inside the loop (`do`, `while (1)`, `for (;;)`) 9.9 to 58.9%; `break` and a test behind the loop 30 to 32%;
+  `if (i < num) { while (1) { .. if (++i < num) { continue; } return last; } }` for the second loop 72.5%. Why a jump is left: `loop.c` moves only pieces without a jump or a loop of their own out of a loop, to the last barrier of the function. The game has
+  `return last`, second loop, `return no`, the two equal keys, `between`: so `between` is the last text of the source, and the second loop stands behind `return last`, out of the first loop.
+  **`getTrackKey8`** has the same two jumps, only 3 forms: `break` and a test 66.84%, `between` inside the second loop 63.78%, nested 41.62%.
+- **`goto next`** (`cMcLoad::fileCheck`, compiled now; the other five not by themselves): a call of itself 95.54% (the call stays, the function has no result), a loop inside `case 0` that the other steps enter 76.47%, a flag and the block again behind the `switch` 72.5%, the block as an
+  inline function with a result 71.6%, `while` in place of `if` at `CheckCommand` 62.9%, the step in a local with a loop around the `switch` 27.3%, `do .. while (isNext)` 24.1%. The `goto` is the only form that matches.
+
 ## Eighth round, 1 January 2027
 
 - **Solved: `createBomb`, `moveGodReel`, and the helpers `isSameId`, `isNotSame`.** `range.h` has two general comparisons: `isFrom(const int &, const int &)` (`createBomb`, `cEventActor`, `setScrollFlagScrollLayer`) and
@@ -20,7 +41,6 @@
 - `goto next` (`cMcLoad`, `cMcSave`, `cMcBoot`): only thought through. The jumps go from one `case` into another and `m_SubStep` is not set again, so neither a loop around the `switch` nor a call of itself can give them; in `fileLoad` they come from two different `case`s.
 - `checkNotMotion`: the four searches with `break` and a test of `cut` behind each (nested, or in `do { .. break; .. } while (0)`): 24 to 44.7%, the best without `goto` so far. `getTrackKeyFloat` in the same way 49.2%.
 - `cEm00::Move` (`isCollision`): plain 99.71%, whichever of the two rules of the compiler is off.
-- `isValid`, `moveBet`, `R1_arenaStand`, `checkPlCamera`, `getTrackKey8`, `getTrackKey16`: not touched in this round.
 
 ## Seventh round, 1 January 2027: the marks by cause (start here)
 

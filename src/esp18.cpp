@@ -200,8 +200,8 @@ void esp18::Trans() {
     pPacket->dma = DMA_TAG_CNT | 0x1C;
     pPacket->vif[1] = VIF1_DIRECT | 0x1C;
     pPacket->vif[0] = VIF1_NOP;
-    int tcc = 1; /* FAKE: this and th as variables; with the numbers themselves two instructions are missing */
-    int th = 9;
+    int cld = 1; /* FAKE: this 1 as a variable; the game has it in a register already here, which of its numbers was one is not known */
+    int th;
     g_pEspGifTag = 0;
     pReg = &pPacket->gif;
     putGifTag(pReg, SCE_GIF_SET_TAG(27, 1, 1, SCE_GS_PRIM_TRIFAN | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
@@ -214,9 +214,11 @@ void esp18::Trans() {
     setAlphaReg((PACKET_REG *)pReg);
     pReg += 2;
     if (m_DrawType != COPY_BEFORE) {
-        putGsReg(pReg, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(0, DISPLAY_TEX_W / 64, SCE_GS_PSMCT24, 9, th, 1, 0, 0, 0, 0, 0, 1));
+        th = 9;
+        putGsReg(pReg, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(0, DISPLAY_TEX_W / 64, SCE_GS_PSMCT24, 9, th, 1, 0, 0, 0, 0, 0, cld));
     } else {
-        putGsReg(pReg, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(DISP_HALF_ADDR, 4, SCE_GS_PSMCT24, 8, 8, tcc, 0, 0, 0, 0, 0, 1));
+        th = 8;
+        putGsReg(pReg, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(DISP_HALF_ADDR, 4, SCE_GS_PSMCT24, 8, th, 1, 0, 0, 0, 0, 0, cld));
     }
     putPacketSt(pReg, s[4] * s_CenterQ, t[4] * s_CenterQ);
     if (m_AlphaType != ALPHA_TYPE_CENTER) {
