@@ -5060,7 +5060,7 @@ void cEm00::Move() {
     } else {
         m_IsActBtn = 0;
     }
-    if (m_GotoType == EM00_GOTO_16 && m_GotoTime > 0.0f) {
+    if (m_GotoType == EM00_GOTO_EMA2 && m_GotoTime > 0.0f) {
         g_EmManage.m_Ema2AttackWait = 10;
     }
     if ((m_Flag2 & FLAG2_SEPARATED) && m_Hp > 0) {
@@ -55358,7 +55358,7 @@ int cEm00::setGotoEma2() {
         cEmBase *pEm = g_EmManage.SearchEma2(*m_pPos, 10.0f);
         if (pEm && !g_EmManage.CkEma2AttackWait()) {
             g_EmManage.m_Ema2AttackWait = 10;
-            setGoto(*pEm->m_pPos, (EM00_GOTO_TYPE)16, 0, 300.0f);
+            setGoto(*pEm->m_pPos, EM00_GOTO_EMA2, 0, 300.0f);
             setRno(this, R0_ACT, R1_GOTO, 0, 0);
             return 1;
         }

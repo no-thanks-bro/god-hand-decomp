@@ -41,7 +41,7 @@ enum EM00_GOTO_TYPE {
     EM00_GOTO_OMBB = 13,  /* to a cOmbb, to light it */
     EM00_GOTO_PL_SIDE = 14, /* a place beside or in front of the player */
     EM00_GOTO_15 = 15,
-    EM00_GOTO_16 = 16 /* asked, but nothing sets it */
+    EM00_GOTO_EMA2 = 16 /* setGotoEma2 */
 };
 #define EM00_GOTO_NO_LIMIT 999999.9f /* the time of setGoto: until it is there */
 
