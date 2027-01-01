@@ -36,6 +36,9 @@ Sample: `random.seed(20270101)`, 24 files of `src/`, 16 of `src/modules/`, one f
 | `== 1`, `== 0` on functions that return `bool`: `== true` where the game compares, else `f()` / `!f()` | about 150 |
 | a header included twice in one file | 8 |
 | `cEm00.cpp`, `pl00.cpp`, by lists of numbers and comments, not line by line: where a blow of the player hits (`pl00::BLOW_...`), blocks and most sounds of `setAttack`, `setAreaBlow`, buttons, arguments called `a` | about 1,000 |
+| `cEm00.cpp`, `pl00.cpp`, 20 functions of each read: what a blow does (`DAMAGE_NO_...`, also as `case` and in comparisons), sounds 245 to 247, 299, 320 to 322, the last places of `setAttack`, `searchTarget` (`SEARCH_...`), `setVib` (`VIB_...`), `setMove...` of `cEm63`, `cEm6b`, `cEm6c` where the numbers have a meaning | about 900 |
+| the same two: the motions of the player in the hands of an enemy (`(EM00_PLMOT_TYPE)n`): enumerators | 176 |
+| the same two: brackets without use (`x = (a * b);`, `&& (a < b)`), `f() == 0` of a question: `!f()`, `0` for a `f32` | 165 |
 
 ## Not done
 
@@ -46,7 +49,7 @@ Sample: `random.seed(20270101)`, 24 files of `src/`, 16 of `src/modules/`, one f
 | flags as bare numbers (`m_Flag & 0x8`, `bitOn(x, 7)`) | 580 | another lane has the masks |
 | `(eIdNo)1`: groups of a picture's file without a name | 24 | each needs a look at the picture |
 | `unsigned char`, `short`, `float` in the sound code and the libraries | 760 | one style inside of these files |
-| `cEm00.cpp`, `pl00.cpp` read from top to bottom | 74,000 lines | too long for one session. Seen as still bare: the numbers of damage 1 to 6, 10 to 18, 25, 45 and the sounds 234, 245, 246, 320 to 322 in `setAttack`, the types of `searchTarget` (0 to 5) and `setVib`, the modes 0 to 2 of several `setMove...` of `cEm00` |
+| `cEm00.cpp`, `pl00.cpp` read from top to bottom | 74,000 lines | too long for one session. Seen as still bare: 20 numbers of sounds of `SE_BLK_CORE` in `SeCall` (44, 45, 50, 110, 218, 263, 274 ...), those of `SE_BLK_EM`, the numbers of `setCatched`, `m_Flag & 2` of a collision and `&= ~1` of `cCockLastBossBar`; the steps (0 to 3) of `setMoveDizzy`, `setMoveCatched..`, `setMoveChangeSide`, `setMoveCallEm20` are only the order of the motions; `m_DamageNo` 16, 41, 49: no blow has them |
 | members `field_0x..` | 800 | their use is not known |
 | `dst`, `ang` in the prototypes of `capVu0.h`, `d`, `x` in the definitions | 7 | the definitions are assembly, which is not touched; the prototypes say more |
 | `(const char *)0` of `execUpCut`, `(void *)0` | 67 | needed: two functions of that name |
