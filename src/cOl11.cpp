@@ -23,7 +23,7 @@ int cOl11::Initialize() {
     {
         cVec box(size.x, size.y, size.z);
         cVec ofs(0.0f, 0.0f, 0.0f);
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
         if (m_pDamageTake) {
             m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
         }

@@ -39,10 +39,10 @@ int cOm60::Initialize() {
     m_pParent = 0;
     m_ParentParts = 0;
     m_Time = OM60_BURN_TIME;
-    m_pDamage[0] = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_pDamage[0] = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     m_DamageCollNo[0] = m_pDamage[0]->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 3.0f);
     m_pDamage[0]->SetDamageCollActive(false);
-    m_pDamage[1] = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_pDamage[1] = g_DmgManage.CreateDamageGive(DMG_KIND_ENEMY, this);
     m_DamageCollNo[1] = m_pDamage[1]->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 3.0f);
     m_pDamage[1]->SetDamageCollActive(false);
     m_RotSpeed.x = 0.0f;

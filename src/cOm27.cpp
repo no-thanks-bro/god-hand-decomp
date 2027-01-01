@@ -18,7 +18,7 @@ int cOm27::Initialize() {
     cVec size(3.6f, 3.5f, 3.6f);
     cVec box(size.x, size.y, size.z);
     cVec ofs(0.0f, 0.0f, 0.0f);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
     if (m_pDamageTake) {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }

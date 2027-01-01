@@ -48,10 +48,10 @@ int cOl0e::Initialize() {
         cVec box(2.1f, 2.5f, 2.1f);
         cVec ofs(0.0f, 0.0f, 0.0f);
         m_pDamageGive = 0;
-        m_pDamageTake[0] = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        m_pDamageTake[0] = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
         if (m_pDamageTake[0]) {
             m_pDamageTake[0]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-            m_pDamageTake[0]->m_Flag |= 1;
+            bitOn(m_pDamageTake[0]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     m_FootHp[0] = 200;

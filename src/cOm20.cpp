@@ -18,10 +18,10 @@ int cOm20::Initialize() {
     cVec size(5.2f, 0.8f, 2.4f);
     cVec box(size.x, size.y, size.z);
     cVec ofs(0.0f, -0.4f, 0.0f);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
     if (m_pDamageTake) {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-        m_pDamageTake->m_Flag |= 1;
+        bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
     }
 
     initHp(1);

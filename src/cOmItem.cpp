@@ -76,7 +76,7 @@ int cOmItem::Initialize() {
         bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
         break;
     case OBJ_ID_OMED:
-        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_3, this);
+        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_ALL, this);
         if (m_pDamageGive) {
             m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 2.5f);
             m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB2;

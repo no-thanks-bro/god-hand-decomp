@@ -38,7 +38,7 @@ cOm4f::~cOm4f() {
 int cOm4f::Initialize() {
     cOmBase::Initialize();
     cVec pos(0.0f, 0.0f, 0.7f);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
     if (m_pDamageTake) {
         m_pDamageTake->AddDamageCollSphere(m_Mtx, pos, 0.5f);
     }

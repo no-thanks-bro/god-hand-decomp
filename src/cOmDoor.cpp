@@ -35,7 +35,7 @@ int cOmDoor::Initialize() {
     }
     bitOn(m_OmFlag, OM_FLAG_HIDE);
     if (m_pDamageTake) {
-        m_pDamageTake->m_Flag |= 1;
+        bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
     }
     return 1;
 }

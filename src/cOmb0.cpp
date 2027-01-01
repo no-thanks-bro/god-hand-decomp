@@ -32,7 +32,7 @@ cOmb0::~cOmb0() {
 
 int cOmb0::Initialize() {
     cOmBase::Initialize();
-    m_pDamage = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+    m_pDamage = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
     if (m_pDamage) {
         m_pDamage->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(*(const cVec *)V0001), 2.25f);
         bitOn(m_pDamage->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);

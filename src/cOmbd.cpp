@@ -34,15 +34,15 @@ cOmbd::~cOmbd() {
 int cOmbd::Initialize() {
     cOmBase::Initialize();
 
-    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_3, this);
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_ALL, this);
     if (m_pDamageGive) {
         m_pDamageGive->AddDamageCollSphere(ZeroMat, cVec(0.0f, 0.0f, 0.0f), 2.5f);
         m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB2;
         m_pDamageGive->m_Damage = 20;
         m_pDamageGive->SetDamageCollActive(false);
-        m_pDamageGive->m_Flag |= 1;
+        bitOn(m_pDamageGive->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
     }
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
     if (m_pDamageTake) {
         m_pDamageTake->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 3.0f), 1.5f);
         m_pDamageTake->SetDamageCollActive(false);

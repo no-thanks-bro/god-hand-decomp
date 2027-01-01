@@ -644,13 +644,13 @@ void ColiseumBattle::SetFenceHit(const cVec &pos, const cVec &dir) {
 
 void ColiseumBattle::InitFence() {
     for (u32 i = 0; i < FENCE_NUM; i++) {
-        m_pFenceDmg[i] = g_DmgManage.CreateDamageGive(DMG_KIND_3, 0);
+        m_pFenceDmg[i] = g_DmgManage.CreateDamageGive(DMG_KIND_ALL, 0);
         if (m_pFenceDmg[i]) {
             m_pFenceDmg[i]->AddDamageCollSphere(ZeroMat, cVec(0.0f, 0.0f, 0.0f), 1.0f);
             m_pFenceDmg[i]->m_DamageNo = DAMAGE_NO_BOMB3;
             m_pFenceDmg[i]->m_Damage = 100;
             m_pFenceDmg[i]->SetDamageCollActive(false);
-            m_pFenceDmg[i]->m_Flag |= 1;
+            bitOn(m_pFenceDmg[i]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
 }

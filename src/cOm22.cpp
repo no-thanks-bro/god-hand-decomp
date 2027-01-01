@@ -36,7 +36,7 @@ int cOm22::Initialize() {
     {
         cVec boardSize(2.25f, 0.5f, 5.8f);
         cVec boardOfs(0.0f, 0.0f, 0.0f);
-        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
+        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_OBJECT, this);
         if (m_pDamageGive) {
             m_pDamageGive->AddDamageCollBox(getParts(PartsGroup[GROUP_BOARD][0])->m_Mtx, boardOfs, cVec(0.0f, 0.0f, 0.0f), boardSize);
             m_pDamageGive->m_DamageNo = DAMAGE_NO_FALLING;
@@ -46,10 +46,10 @@ int cOm22::Initialize() {
 
         cVec postSize(0.4f, 3.4f, 0.4f);
         cVec postOfs(-2.0f, 0.0f, -2.5f);
-        m_pDamageTake[0] = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        m_pDamageTake[0] = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
         if (m_pDamageTake[0]) {
             m_pDamageTake[0]->AddDamageCollBox(m_Mtx, postOfs, cVec(0.0f, 0.0f, 0.0f), postSize);
-            m_pDamageTake[0]->m_Flag |= 1;
+            bitOn(m_pDamageTake[0]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     m_PostHp[0] = 1;

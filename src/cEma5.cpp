@@ -93,7 +93,7 @@ int cEma5::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_StartPos = *m_pPos;
     setRotationOrder(4);
     KageInit(m_KageWork, HUMAN_SHADOWLIST);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
     m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_R)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
@@ -230,7 +230,7 @@ void cEma5::Move() {
 
 void cEma5::checkDamage() {
     if (m_Hp > 0) {
-        if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
+        if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, cDamageTake::TAKE_HIT) && !(m_MutekiTime > 0.0f)) {
             if (m_pDamageTake->m_pHitObj && m_pDamageTake->m_pHitObj->m_Id == OBJ_ID_PL00) {
                 if (!g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 1, 0)) {
                     m_EmaFlag |= EMA_NO_THANK;

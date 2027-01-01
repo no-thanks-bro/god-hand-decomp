@@ -312,26 +312,26 @@ int pl00::Initialize() {
     m_HpMax = CoreSave.getVitalMax();
     setHp(CoreSave.getVital());
 
-    m_pDmgTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_0);
+    m_pDmgTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_PLAYER);
     if (m_pDmgTake) {
         m_DmgColl[0] = m_pDmgTake->AddDamageCollSphere(getParts(MAN_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
         m_DmgColl[1] = m_pDmgTake->AddDamageCollSphere(getParts(MAN_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
         m_DmgColl[2] = m_pDmgTake->AddDamageCollSphere(getParts(MAN_KNEE_R)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
         m_DmgColl[3] = m_pDmgTake->AddDamageCollSphere(getParts(MAN_KNEE_L)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
-    m_DmgGive[0].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_DmgGive[0].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     m_DmgGive[0].m_Coll = m_DmgGive[0].m_pGive->AddDamageCollCylinder(m_Mtx, cVec(0.0f, 0.5f, 0.0f), cVec(0.0f, 0.0f, 0.0f), 1.0f, 1.0f);
     m_DmgGive[0].m_pGive->SetDamageCollActive(false);
-    m_DmgGive[1].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_DmgGive[1].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     m_DmgGive[1].m_Coll = m_DmgGive[1].m_pGive->AddDamageCollCylinder(m_Mtx, cVec(0.0f, 1.3f, 0.2f), cVec(PI / 2, 0.0f, 0.0f), 0.5f, 0.2f);
     m_DmgGive[1].m_pGive->SetDamageCollActive(false);
-    m_DmgGive[2].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_DmgGive[2].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     m_DmgGive[2].m_Coll = m_DmgGive[2].m_pGive->AddDamageCollCylinder(m_Mtx, cVec(0.0f, 0.8f, 0.2f), cVec(PI / 2, 0.0f, 0.0f), 0.5f, 0.2f);
     m_DmgGive[2].m_pGive->SetDamageCollActive(false);
-    m_DmgGive[3].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_DmgGive[3].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     m_DmgGive[3].m_Coll = m_DmgGive[3].m_pGive->AddDamageCollCylinder(m_Mtx, cVec(0.0f, 1.0f, -0.2f), cVec(-PI / 2, 0.0f, 0.0f), 5.0f, 0.3f);
     m_DmgGive[3].m_pGive->SetDamageCollActive(false);
-    m_DmgGive[4].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_DmgGive[4].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     m_DmgGive[4].m_Coll = m_DmgGive[4].m_pGive->AddDamageCollBox(m_Mtx, cVec(0.0f, 1.3f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(1.0f, 0.5f, 1.0f));
     m_DmgGive[4].m_pGive->SetDamageCollActive(false);
 
@@ -817,7 +817,7 @@ void pl00::checkDamage() {
     if (flagTest(Sys.m_Flag58c, cSys::FLAG58C_PL_NO_DAMAGE) || checkFallDamage()) {
         return;
     }
-    if (m_pDmgTake && flagTest(m_pDmgTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
+    if (m_pDmgTake && flagTest(m_pDmgTake->m_TakeFlag, cDamageTake::TAKE_HIT) && !(m_MutekiTime > 0.0f)) {
         cGameObj *pEm = m_pDmgTake->m_pHitObj;
         m_DodgeTime = 0;
         int damage = m_pDmgTake->m_Damage;
@@ -2508,7 +2508,7 @@ void pl00::R1_weave() {
             if (m_WorkI[0] == 0) {
                 cVec pos = *m_pPos;
                 pos.y += 1.0f;
-                if (g_CollisionManager.checkNearCollision(COLLISION_LAYER_TAKE_0, pos, 1.5f)) {
+                if (g_CollisionManager.checkNearCollision(COLLISION_LAYER_TAKE_PLAYER, pos, 1.5f)) {
                     m_WorkI[0] = 1;
                 }
             }

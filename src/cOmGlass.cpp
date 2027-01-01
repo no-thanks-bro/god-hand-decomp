@@ -13,7 +13,7 @@ cOmGlass::~cOmGlass() {
 int cOmGlass::Initialize() {
     getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
     if (m_pDamageTake) {
-        m_pDamageTake->m_Flag |= 1;
+        bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
     }
     return 1;
 }

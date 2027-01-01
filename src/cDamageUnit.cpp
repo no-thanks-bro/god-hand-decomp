@@ -178,7 +178,7 @@ void cDamageGive::checkHit() {
                     }
                 }
             }
-            bitOn(pTake->m_TakeFlag, 0);
+            bitOn(pTake->m_TakeFlag, cDamageTake::TAKE_HIT);
             bitOn(pTake->m_TakeFlag, 1);
             pTake->setDamageNo(m_DamageNo);
             pTake->setHandOn(m_SeBlk, m_SeNo);
@@ -242,7 +242,7 @@ cDamageTake::~cDamageTake() {
 }
 
 void cDamageTake::reset() {
-    bitOff(m_TakeFlag, 0);
+    bitOff(m_TakeFlag, TAKE_HIT);
     bitOff(m_TakeFlag, 1);
     bitOff(m_TakeFlag, 2);
     bitOff(m_TakeFlag, 3);
@@ -368,26 +368,26 @@ cCollisionUnit *cDamageUnit::getCollUnit(int no) {
 
 eCollisionLayer cDamageUnit::getLayer() {
     switch (m_Kind) {
-    case DMG_KIND_0:
+    case DMG_KIND_PLAYER:
         if (m_Type == TYPE_GIVE) {
-            return COLLISION_LAYER_GIVE_0;
+            return COLLISION_LAYER_GIVE_PLAYER;
         }
-        return COLLISION_LAYER_TAKE_0;
-    case DMG_KIND_1:
+        return COLLISION_LAYER_TAKE_PLAYER;
+    case DMG_KIND_ENEMY:
         if (m_Type == TYPE_GIVE) {
-            return COLLISION_LAYER_GIVE_1;
+            return COLLISION_LAYER_GIVE_ENEMY;
         }
-        return COLLISION_LAYER_TAKE_1;
-    case DMG_KIND_2:
+        return COLLISION_LAYER_TAKE_ENEMY;
+    case DMG_KIND_OBJECT:
         if (m_Type == TYPE_GIVE) {
-            return COLLISION_LAYER_GIVE_2;
+            return COLLISION_LAYER_GIVE_OBJECT;
         }
-        return COLLISION_LAYER_TAKE_2;
-    case DMG_KIND_3:
+        return COLLISION_LAYER_TAKE_OBJECT;
+    case DMG_KIND_ALL:
         if (m_Type == TYPE_GIVE) {
-            return COLLISION_LAYER_GIVE_3;
+            return COLLISION_LAYER_GIVE_ALL;
         }
-        return COLLISION_LAYER_TAKE_3;
+        return COLLISION_LAYER_TAKE_ALL;
     case DMG_KIND_NONE:
         break;
     }

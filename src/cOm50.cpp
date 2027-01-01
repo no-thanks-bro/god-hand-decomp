@@ -31,17 +31,17 @@ cOm50::~cOm50() {
 
 int cOm50::Initialize() {
     cOmBase::Initialize();
-    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_OBJECT, this);
     if (m_pDamageGive) {
         m_pDamageGive->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 2.0f);
         m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB3;
         m_pDamageGive->m_Damage = 100;
         m_pDamageGive->SetDamageCollActive(false);
     }
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
     if (m_pDamageTake) {
         m_pDamageTake->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 2.5f);
-        m_pDamageTake->m_Flag |= 1;
+        bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         m_pDamageTake->SetDamageCollActive(true);
     }
     initHp(20);

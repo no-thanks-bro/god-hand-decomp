@@ -49,16 +49,16 @@ int cOm1f::Initialize() {
     {
         cVec giveSize(size.x - 0.1f, size.y, size.z - 0.1f);
         cVec ofs(0.0f, 0.0f, 0.0f);
-        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
+        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_OBJECT, this);
         if (m_pDamageGive) {
             m_GiveCollNo = m_pDamageGive->AddDamageCollBox(getParts(PARTS_PRESS)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), giveSize);
             m_pDamageGive->m_DamageNo = DAMAGE_NO_KILL;
             m_pDamageGive->m_Damage = 9999;
-            m_pDamageGive->m_Flag |= 1;
+            bitOn(m_pDamageGive->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
             m_pDamageGive->SetDamageCollActive(false);
         }
         cVec takeSize(size.x, size.y, size.z);
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
         if (m_pDamageTake) {
             m_TakeCollNo = m_pDamageTake->AddDamageCollBox(getParts(PARTS_PRESS)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), takeSize);
             m_pDamageTake->SetDamageCollActive(true);

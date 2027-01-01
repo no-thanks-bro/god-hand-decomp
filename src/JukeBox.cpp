@@ -416,7 +416,7 @@ void CasinoWork::SetWarmUpRoom(int vital, f32 heatGage, s16 levelPoint, u16 godI
     m_HeatGage = heatGage;
     m_LevelPoint = levelPoint;
     m_GodItem = godItem;
-    m_Flag |= 1;
+    bitOn(&m_Flag, BIT_WARM_UP);
 }
 
 void CasinoWork::ResetWarmUpRoom() {
@@ -434,5 +434,5 @@ void CasinoWork::ResetWarmUpRoom() {
     for (int i = 0; i < m_GodItem; i++) {
         CoreSave.addGodItem(1);
     }
-    bitOff(&m_Flag, 0);
+    bitOff(&m_Flag, BIT_WARM_UP);
 }

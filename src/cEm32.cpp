@@ -63,7 +63,7 @@ int cEm32::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     initHp(1);
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM32) {
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIGURE, 0.2f);
@@ -117,7 +117,7 @@ void cEm32::Move() {
 
 void cEm32::checkDamage() {
     if (m_EmKind != OBJ_ID_EM32 && m_Hp > 0) {
-        if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
+        if (m_pDamageTake && flagTest(m_pDamageTake->m_TakeFlag, cDamageTake::TAKE_HIT) && !(m_MutekiTime > 0.0f)) {
             setRno(this, R0_MOVE, MOVE_TAKE_OFF, 0, 0);
         }
     }

@@ -40,10 +40,10 @@ int cOm5a::Initialize() {
     cVec size(5.0f, 3.0f, 0.6f);
     {
         cVec ofs(0.0f, 0.5f, 0.0f);
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake) {
             m_pDamageTake->AddDamageCollSphere(getParts(0)->m_Mtx, ofs, 0.7f);
-            m_pDamageTake->m_Flag |= 1;
+            bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
             m_pDamageTake->SetDamageCollActive(false);
         }
 
@@ -81,7 +81,7 @@ int cOm5a::Initialize() {
 
         cVec giveSize(2.3f, 0.4f, 1.4f);
         cVec giveOfs(0.0f, 0.4f, 0.7f);
-        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
+        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_OBJECT, this);
         if (m_pDamageGive) {
             m_pDamageGive->AddDamageCollBox(getParts(0)->m_Mtx, giveOfs, cVec(0.0f, 0.0f, 0.0f), giveSize);
             m_pDamageGive->m_DamageNo = DAMAGE_NO_PL_HEAVY;
@@ -249,7 +249,7 @@ void cOm5a::R0_wait() {
         setHp(m_Hp + 1);
     }
     if (!m_IsOpen) {
-        if (m_pDamageTake && bitTest(m_pDamageTake->m_TakeFlag, 0)) {
+        if (m_pDamageTake && bitTest(m_pDamageTake->m_TakeFlag, cDamageTake::TAKE_HIT)) {
             int damage = m_pDamageTake->m_Damage;
             int hp = m_Hp;
             hp -= damage;

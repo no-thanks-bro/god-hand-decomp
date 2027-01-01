@@ -34,8 +34,8 @@ int cOm47::Initialize() {
         cVec postSize(2.2f, 3.5f, 2.8f);
         cVec postOfs0(-1.109f, 0.0f, 0.0f);
         cVec postOfs1(1.082f, 0.0f, 0.0f);
-        m_pDamageTake[0] = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
-        m_pDamageTake[1] = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        m_pDamageTake[0] = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
+        m_pDamageTake[1] = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
         if (m_pDamageTake[0]) {
             m_pDamageTake[0]->AddDamageCollBox(m_Mtx, postOfs0, cVec(0.0f, 0.0f, 0.0f), postSize);
         }

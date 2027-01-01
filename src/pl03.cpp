@@ -36,7 +36,7 @@ int pl03::Initialize() {
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
     m_HpMax = CoreSave.getVitalMax();
     setHp(CoreSave.getVital());
-    m_pDmgTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_0);
+    m_pDmgTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_PLAYER);
     if (m_pDmgTake) {
         m_DmgColl = m_pDmgTake->AddDamageCollSphere(getParts(MAN_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
@@ -120,7 +120,7 @@ void pl03::checkDamage() {
             m_MutekiTime = 5.0f;
             return;
         }
-        if (flagTest(m_Pl03Flag, PL03_ACTIVE) && m_pDmgTake && flagTest(m_pDmgTake->m_TakeFlag, 0) && !(m_MutekiTime > 0.0f)) {
+        if (flagTest(m_Pl03Flag, PL03_ACTIVE) && m_pDmgTake && flagTest(m_pDmgTake->m_TakeFlag, cDamageTake::TAKE_HIT) && !(m_MutekiTime > 0.0f)) {
             int damage = m_pDmgTake->m_Damage;
             cGameObj *pEm = m_pDmgTake->m_pHitObj;
             pl->addDamage(damage);

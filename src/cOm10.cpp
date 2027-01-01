@@ -28,7 +28,7 @@ int cOm10::Initialize() {
     {
         cVec box(size.x, size.y, size.z);
         cVec ofs(0.0f, 0.0f, 0.0f);
-        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_3, this);
+        m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_ALL, this);
         if (m_pDamageGive) {
             pl00 *pl = (pl00 *)Getplayer();
             m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 2.5f);
@@ -36,7 +36,7 @@ int cOm10::Initialize() {
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 80.0f);
             m_pDamageGive->SetDamageCollActive(false);
         }
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
         if (m_pDamageTake) {
             m_pDamageTake->AddDamageCollCylinder(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box.y, box.x * 0.5f);
         }

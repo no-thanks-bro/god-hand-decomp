@@ -135,7 +135,7 @@ int cOmBase::checkDamage(cDamageTake *pTake) {
     if (!pTake) {
         return 0;
     }
-    if (bitTest(pTake->m_TakeFlag, 0)) {
+    if (bitTest(pTake->m_TakeFlag, cDamageTake::TAKE_HIT)) {
         setDamageFlag(pTake);
         if (bitTest(m_OmFlag, OM_FLAG_HARD) == true && !bitTest(m_DamageFlag, 1) && !bitTest(m_DamageFlag, 0)) {
             return 0;

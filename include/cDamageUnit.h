@@ -9,12 +9,12 @@
 class cGameObj;
 class cDamageUnit;
 
-/* A blow of one kind hits what takes another kind; who has which kind is not known. */
+/* Whose side a blow or its taker is on: a blow hits the takers of the other kinds, never its own (cCollisionManager). */
 enum DMG_KIND {
-    DMG_KIND_0,
-    DMG_KIND_1,
-    DMG_KIND_2,
-    DMG_KIND_3,
+    DMG_KIND_PLAYER, /* also things that he throws and what falls on enemies */
+    DMG_KIND_ENEMY, /* also objects that enemies cannot break */
+    DMG_KIND_OBJECT,
+    DMG_KIND_ALL, /* explosions: they hit everybody; nobody takes it */
     DMG_KIND_NONE
 };
 
@@ -208,6 +208,10 @@ public:
 
 class cDamageTake : public cDamageUnit {
 public:
+    enum eTakeFlag {
+        TAKE_HIT = 0 /* number of the bit: hit in this frame */
+    };
+
     cDamageTake();
     virtual ~cDamageTake();
     virtual cDamageColl *getFreeColl() {
@@ -224,7 +228,7 @@ public:
     void move();
     int setup(cGameObj *pObj, DMG_KIND kind);
 
-    u32 m_TakeFlag; /* 0x60 read as single bits; 1: hit in this frame, 2 is set with it */
+    u32 m_TakeFlag; /* 0x60 eTakeFlag; number 1 is set with TAKE_HIT, nobody sets the others */
     /* size 0x70 */
 };
 

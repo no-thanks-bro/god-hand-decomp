@@ -3892,7 +3892,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     }
     }
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
     if (m_pDamageTake) {
         m_DamageTakeColl[4] = -1;
         switch (m_EmKind) {
@@ -3934,23 +3934,23 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM6A_HEAD)->m_Mtx, cVec(0.0f, 0.2f, -0.12f), m_Scale.z * 0.14f);
             m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM6A_HAND_R)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), m_Scale.z * 0.15f);
             m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM6A_HAND_L)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), m_Scale.z * 0.15f);
-            m_pDamageTake->m_Flag |= 1;
+            bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
             break;
         }
     }
-    m_pBlowSphere = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_pBlowSphere = g_DmgManage.CreateDamageGive(DMG_KIND_ENEMY, this);
     m_BlowSphereColl = m_pBlowSphere->AddDamageCollSphere(m_Mtx, cVec(0.0f, 1.3f, 0.75f), 0.5f);
     m_pBlowSphere->SetDamageCollActive(false);
-    m_pBlowCylinder = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_pBlowCylinder = g_DmgManage.CreateDamageGive(DMG_KIND_ENEMY, this);
     m_BlowCylinderColl = m_pBlowCylinder->AddDamageCollCylinder(m_Mtx, cVec(0.0f, 1.3f, 0.75f), cVec(PI / 2.0f, 0.0f, 0.0f), 2.0f, 0.5f);
     m_pBlowCylinder->SetDamageCollActive(false);
-    m_pBlowAround = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_pBlowAround = g_DmgManage.CreateDamageGive(DMG_KIND_ENEMY, this);
     m_BlowAroundColl = m_pBlowAround->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 1.2f);
     m_pBlowAround->SetDamageCollActive(false);
-    m_pBlowBox = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_pBlowBox = g_DmgManage.CreateDamageGive(DMG_KIND_ENEMY, this);
     m_BlowBoxColl = m_pBlowBox->AddDamageCollBox(m_Mtx, cVec(0.0f, 1.3f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(1.0f, 0.5f, 1.0f));
     m_pBlowBox->SetDamageCollActive(false);
-    m_pAreaBlow = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_pAreaBlow = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     m_AreaBlowColl = m_pAreaBlow->AddDamageCollBox(m_Mtx, cVec(0.0f, 0.0f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(1.0f, 0.5f, 1.0f));
     m_pAreaBlow->SetDamageCollActive(false);
     m_FallSpeed = 0.0f;
@@ -5123,7 +5123,7 @@ int cEm00::ckDamage()
     if (!m_pDamageTake) {
         return 0;
     }
-    if (!flagTest(m_pDamageTake->m_TakeFlag, 0)) {
+    if (!flagTest(m_pDamageTake->m_TakeFlag, cDamageTake::TAKE_HIT)) {
         return 0;
     }
     if (m_MutekiTime > 0.0f) {
@@ -58703,7 +58703,7 @@ void cEm00::setEm65Collision() {
         g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 1.8f);
         g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, -0.8f), 1.0f);
         g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, -1.4f), 1.0f);
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_FRONT)->m_Mtx, cVec(0.0f, -0.3f, 0.0f), m_Scale.z * 0.7f);
         m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_TAIL_1)->m_Mtx, cVec(0.0f, -0.3f, 0.4f), m_Scale.z * 0.8f);
         m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_TAIL_3)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.7f);

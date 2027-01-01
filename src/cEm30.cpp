@@ -52,7 +52,7 @@ int cEm30::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     initHp(1);
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM30) {
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIGURE, 0.2f);

@@ -78,10 +78,10 @@ int cOm5d::Initialize() {
     f32 radius = 0.5f;
     {
         cVec ofs(0.0f, -1.0f, 0.0f);
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake) {
             m_pDamageTake->AddDamageCollCylinder(getParts(0)->m_Mtx, ofs, ZeroVec, 2.2f - radius, 0.5f);
-            m_pDamageTake->m_Flag |= 1;
+            bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
             m_pDamageTake->SetDamageCollActive(false);
         }
         int hp = (u32)(getStageRate() * 140.0f);

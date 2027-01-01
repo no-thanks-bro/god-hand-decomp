@@ -60,19 +60,19 @@ int cOm59::Initialize() {
     m_pParent = 0;
     m_ParentPartsNo = 0;
     cVec rot(0.0f, 0.0f, 0.0f);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
     if (m_pDamageTake) {
         m_TakeCollNo = m_pDamageTake->AddDamageCollBox(getParts(4)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-        m_pDamageTake->m_Flag |= 1;
+        bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         m_pDamageTake->SetDamageCollActive(false);
     }
-    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_OBJECT, this);
     if (m_pDamageGive) {
         m_GiveCollNo = m_pDamageGive->AddDamageCollSphere(getParts(10)->m_Mtx, cVec(0.0f, 0.0f, 1.5f), 2.0f);
         m_GiveCollBoxNo = m_pDamageGive->AddDamageCollBox(getParts(4)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
         m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB2;
         m_pDamageGive->m_Damage = 20;
-        m_pDamageGive->m_Flag |= 1;
+        bitOn(m_pDamageGive->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         m_pDamageGive->SetDamageCollActive(false);
     }
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIXED, 1.0f);

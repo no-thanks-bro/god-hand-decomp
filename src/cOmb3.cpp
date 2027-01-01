@@ -33,14 +33,14 @@ int cOmb3::Initialize() {
     cOmBase::Initialize();
 
     cVec size(0.8f, 2.2f, 0.8f);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
     if (m_pDamageTake) {
         cVec ofs(0.0f, 0.0f, 0.0f);
         m_pDamageTake->AddDamageCollCylinder(getParts(0)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), size.y, size.x * 0.7f);
         m_pDamageTake->SetDamageCollActive(true);
     }
     initHp(75);
-    m_pDamageGive[0] = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_pDamageGive[0] = g_DmgManage.CreateDamageGive(DMG_KIND_ENEMY, this);
     if (m_pDamageGive[0]) {
         cVec ofs(0.0f, 0.0f, 0.0f);
         m_pDamageGive[0]->AddDamageCollCylinder(getParts(0)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), size.y, size.x * 1.8f);
@@ -49,7 +49,7 @@ int cOmb3::Initialize() {
         m_pDamageGive[0]->SetDamageCollActive(false);
         m_pDamageGive[0]->setHandOn(0, 0xF0);
     }
-    m_pDamageGive[1] = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_pDamageGive[1] = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     if (m_pDamageGive[1]) {
         cVec ofs(0.0f, 0.0f, 0.0f);
         m_pDamageGive[1]->AddDamageCollCylinder(getParts(0)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), size.y, size.x * 1.8f);

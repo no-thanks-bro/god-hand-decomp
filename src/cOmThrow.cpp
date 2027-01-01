@@ -224,7 +224,7 @@ void cOmThrow::R1_discard() {
 void cOmThrow::SetParent(cGameObj *pParent) {
     setCarry();
     g_CollScr.SetCollEnable(m_ScrName, false);
-    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     m_DamageCollNo = m_pDamageGive->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.5f);
     m_pDamageGive->SetDamageCollActive(false);
     m_pParent = pParent;

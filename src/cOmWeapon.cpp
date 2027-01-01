@@ -145,10 +145,10 @@ int cOmWeapon::Initialize() {
         m_Durability = 999;
         break;
     }
-    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_ENEMY, this);
     m_DamageCollNo = m_pDamageGive->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.3f);
     m_pDamageGive->SetDamageCollActive(false);
-    m_pDamageGive2 = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_pDamageGive2 = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     if (m_pDamageGive2) {
         m_DamageCollNo2 = m_pDamageGive2->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.4f);
         m_pDamageGive2->SetDamageCollActive(false);
@@ -467,7 +467,7 @@ void cOmWeapon::R1_throw() {
             *m_pPos = hit;
             m_Rno2 = THROW_BURST;
         }
-        m_pDamageGive->setKind(DMG_KIND_1);
+        m_pDamageGive->setKind(DMG_KIND_ENEMY);
         m_pDamageGive->setDamageNo(DAMAGE_NO_PL_HEAVY);
         m_pDamageGive->m_Damage = 10;
         m_pDamageGive->SetDamageCollActive(true);
@@ -528,7 +528,7 @@ void cOmWeapon::R1_boomerang() {
             pRoot->m_Rot.y = Adjust_theta(pRoot->m_Rot.y);
         }
         *m_pPos += m_Speed * rate;
-        m_pDamageGive->setKind(DMG_KIND_1);
+        m_pDamageGive->setKind(DMG_KIND_ENEMY);
         m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
         switch (m_Id) {
         case OBJ_ID_OM67:
@@ -600,7 +600,7 @@ void cOmWeapon::R1_boomerang() {
                 *m_pPos = goal;
             }
         }
-        m_pDamageGive->setKind(DMG_KIND_1);
+        m_pDamageGive->setKind(DMG_KIND_ENEMY);
         m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
         switch (m_Id) {
         case OBJ_ID_OM67:
@@ -645,7 +645,7 @@ void cOmWeapon::R1_boomerang() {
                 *m_pPos = goal;
             }
         }
-        m_pDamageGive->setKind(DMG_KIND_1);
+        m_pDamageGive->setKind(DMG_KIND_ENEMY);
         m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN4);
         switch (m_Id) {
         case OBJ_ID_OM67:
@@ -1162,7 +1162,7 @@ void cOmWeapon::R1_throwPL() {
             SetEffectPos(eEffDataType_Core, eEffId_12, 0, *m_pPos, 1.0f, -1);
             return;
         }
-        m_pDamageGive->setKind(DMG_KIND_0);
+        m_pDamageGive->setKind(DMG_KIND_PLAYER);
         m_pDamageGive->setDamageNo(DAMAGE_NO_WEAPON2);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 0.8f);
         m_pDamageGive->SetDamageCollActive(true);
@@ -1246,7 +1246,7 @@ void cOmWeapon::R1_throwPL() {
         m_LifeTime = 2.0f;
         m_Rno2++;
     case THROW_PL_BURST + 1:
-        m_pDamageGive->setKind(DMG_KIND_0);
+        m_pDamageGive->setKind(DMG_KIND_PLAYER);
         m_pDamageGive->setDamageNo(DAMAGE_NO_WEAPON2);
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 8.0f);
         m_pDamageGive->SetDamageCollActive(true);
@@ -1443,7 +1443,7 @@ void cOmWeapon::R1_shot() {
             SetBreak();
         }
         if (m_pDamageGive) {
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             switch (m_Id) {
             case OBJ_ID_OMB8:
             default:
@@ -1465,7 +1465,7 @@ void cOmWeapon::R1_shot() {
             m_pDamageGive->SetDmgGiveHitVec(m_Speed);
         }
         if (m_pDamageGive2) {
-            m_pDamageGive2->setKind(DMG_KIND_0);
+            m_pDamageGive2->setKind(DMG_KIND_PLAYER);
             m_pDamageGive2->setDamageNo(DAMAGE_NO_OBJ);
             m_pDamageGive2->m_Damage = 100;
             m_pDamageGive2->SetDamageCollActive(true);
@@ -1547,7 +1547,7 @@ void cOmWeapon::R1_shotAbove() {
             SetBreak();
         }
         if (m_pDamageGive) {
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             switch (m_Id) {
             case OBJ_ID_OMB8:
             default:
@@ -1569,7 +1569,7 @@ void cOmWeapon::R1_shotAbove() {
             m_pDamageGive->SetDmgGiveHitVec(m_Speed);
         }
         if (m_pDamageGive2) {
-            m_pDamageGive2->setKind(DMG_KIND_0);
+            m_pDamageGive2->setKind(DMG_KIND_PLAYER);
             m_pDamageGive2->setDamageNo(DAMAGE_NO_OBJ);
             m_pDamageGive2->m_Damage = 100;
             m_pDamageGive2->SetDamageCollActive(true);
@@ -1700,7 +1700,7 @@ void cOmWeapon::R1_homing() {
             m_Rno2 = HOMING_BURST;
             break;
         }
-        m_pDamageGive->setKind(DMG_KIND_1);
+        m_pDamageGive->setKind(DMG_KIND_ENEMY);
         m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
         m_pDamageGive->m_Damage = 60;
         if (m_pTarget) {
@@ -1815,7 +1815,7 @@ void cOmWeapon::R1_homing2() {
             *m_pPos = hit;
             m_Rno2 = HOMING_BURST;
         }
-        m_pDamageGive->setKind(DMG_KIND_1);
+        m_pDamageGive->setKind(DMG_KIND_ENEMY);
         m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
         m_pDamageGive->m_Damage = 60;
         if (m_pTarget) {

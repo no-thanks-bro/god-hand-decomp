@@ -38,13 +38,13 @@ int cOmb6::Initialize() {
         cVec(0.0f, 0.0f, -0.5f)
     };
     cVec dir(0.0f, 0.0f, 1.0f);
-    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_OBJECT, this);
     if (m_pDamageGive) {
         m_pDamageGive->AddDamageCollSphere(m_Mtx, ofs[0], 0.25f);
         m_pDamageGive->AddDamageCollSphere(m_Mtx, ofs[1], 0.25f);
         m_pDamageGive->AddDamageCollSphere(m_Mtx, ofs[2], 0.25f);
         m_pDamageGive->SetDamageCollActive(false);
-        m_pDamageGive->m_Flag |= 1;
+        bitOn(m_pDamageGive->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         m_pDamageGive->m_DamageNo = DAMAGE_NO_PL_DOWN1;
         m_pDamageGive->m_Damage = 20;
         m_pDamageGive->setHandOn(0, 240);

@@ -43,7 +43,7 @@ int cOmbe::Initialize() {
     m_StateVec.y = 0.0f;
     m_StateVec.z = 0.0f;
     m_SwingAng = fRand1_1() * PI;
-    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_ENEMY, this);
     if (m_pDamageGive) {
         m_DamageCollNo = m_pDamageGive->AddDamageCollBox(m_Mtx, cVec(0.0f, -0.5f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(0.5f, 1.0f, 0.5f));
         m_pDamageGive->SetDamageCollActive(false);
@@ -52,7 +52,7 @@ int cOmbe::Initialize() {
         m_pDamageGive->SetDmgGiveHitVec(ZeroVec);
         m_pDamageGive->clearHandOn();
     }
-    m_pDamageGiveOthers = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_pDamageGiveOthers = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     if (m_pDamageGiveOthers) {
         m_DamageCollNoOthers = m_pDamageGiveOthers->AddDamageCollSphere(getParts(0)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.4f);
         m_pDamageGiveOthers->SetDamageCollActive(false);
@@ -523,7 +523,7 @@ void cOmbe::R0_move() {
         switch (m_Type) {
         default:
         case OMBE_TYPE_0:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -538,7 +538,7 @@ void cOmbe::R0_move() {
             size.z = 1.0f;
             break;
         case OMBE_TYPE_2:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 100;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -553,7 +553,7 @@ void cOmbe::R0_move() {
             size.z = 1.0f;
             break;
         case OMBE_TYPE_1:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -568,7 +568,7 @@ void cOmbe::R0_move() {
             size.z = 1.0f;
             break;
         case OMBE_TYPE_3:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 30;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -583,7 +583,7 @@ void cOmbe::R0_move() {
             size.z = 0.3f;
             break;
         case OMBE_TYPE_13:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
@@ -592,7 +592,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_12:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_DIZZY);
@@ -601,19 +601,19 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_15:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
             break;
         case OMBE_TYPE_14:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_DIZZY);
             break;
         case OMBE_TYPE_11:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 0;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL03);
@@ -628,7 +628,7 @@ void cOmbe::R0_move() {
             size.z = 2.0f;
             break;
         case OMBE_TYPE_16:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 80;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -637,7 +637,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_18:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -653,7 +653,7 @@ void cOmbe::R0_move() {
             size.z = 0.3f;
             break;
         case OMBE_TYPE_19:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 50;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -665,7 +665,7 @@ void cOmbe::R0_move() {
         case OMBE_TYPE_21:
         case OMBE_TYPE_22:
         case OMBE_TYPE_23:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 50;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -674,7 +674,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_5:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -690,7 +690,7 @@ void cOmbe::R0_move() {
         case OMBE_TYPE_8:
         case OMBE_TYPE_9:
         case OMBE_TYPE_10:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -702,7 +702,7 @@ void cOmbe::R0_move() {
             size.z = 0.3f;
             break;
         case OMBE_TYPE_30:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 70;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -714,7 +714,7 @@ void cOmbe::R0_move() {
             size.z = 0.6f;
             break;
         case OMBE_TYPE_4:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -723,7 +723,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_24:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -738,7 +738,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_31:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 100;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_HEAVY);
@@ -753,7 +753,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_26:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 120;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -768,7 +768,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_27:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 180;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -783,7 +783,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_28:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 180;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -798,7 +798,7 @@ void cOmbe::R0_move() {
             }
             break;
         case OMBE_TYPE_41:
-            m_pDamageGive->setKind(DMG_KIND_0);
+            m_pDamageGive->setKind(DMG_KIND_PLAYER);
             m_pDamageGive->setDamageNo(DAMAGE_NO_LAUNCH_GOD);
             m_pDamageGive->m_Damage = 1500;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
@@ -819,7 +819,7 @@ void cOmbe::R0_move() {
             break;
         case OMBE_TYPE_42:
         case OMBE_TYPE_43:
-            m_pDamageGive->setKind(DMG_KIND_0);
+            m_pDamageGive->setKind(DMG_KIND_PLAYER);
             m_pDamageGive->setDamageNo(DAMAGE_NO_LAUNCH_GOD);
             m_pDamageGive->m_Damage = 2000;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
@@ -839,7 +839,7 @@ void cOmbe::R0_move() {
             size.z = 2.0f;
             break;
         case OMBE_TYPE_47:
-            m_pDamageGive->setKind(DMG_KIND_0);
+            m_pDamageGive->setKind(DMG_KIND_PLAYER);
             m_pDamageGive->setDamageNo(DAMAGE_NO_BLOW_BACK_GOD);
             m_pDamageGive->m_Damage = 280;
             rot = m_Rot;
@@ -858,7 +858,7 @@ void cOmbe::R0_move() {
             size.z = 2.0f;
             break;
         case OMBE_TYPE_44:
-            m_pDamageGive->setKind(DMG_KIND_0);
+            m_pDamageGive->setKind(DMG_KIND_PLAYER);
             m_pDamageGive->setDamageNo(DAMAGE_NO_BLOW_BACK_GOD);
             m_pDamageGive->m_Damage = 80;
             rot = m_Rot;
@@ -877,7 +877,7 @@ void cOmbe::R0_move() {
             size.z = 2.0f;
             break;
         case OMBE_TYPE_45:
-            m_pDamageGive->setKind(DMG_KIND_0);
+            m_pDamageGive->setKind(DMG_KIND_PLAYER);
             m_pDamageGive->setDamageNo(DAMAGE_NO_BLOW_BACK_GOD);
             m_pDamageGive->m_Damage = 200;
             rot = m_Rot;
@@ -896,7 +896,7 @@ void cOmbe::R0_move() {
             size.z = 2.0f;
             break;
         case OMBE_TYPE_46:
-            m_pDamageGive->setKind(DMG_KIND_0);
+            m_pDamageGive->setKind(DMG_KIND_PLAYER);
             m_pDamageGive->setDamageNo(DAMAGE_NO_BLOW_BACK_GOD);
             m_pDamageGive->m_Damage = 140;
             rot = m_Rot;
@@ -909,7 +909,7 @@ void cOmbe::R0_move() {
             size.z = 2.0f;
             break;
         case OMBE_TYPE_25:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 60;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN1);
@@ -921,7 +921,7 @@ void cOmbe::R0_move() {
             size.z = 1.0f;
             break;
         case OMBE_TYPE_32:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 100;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_HEAVY);
@@ -933,7 +933,7 @@ void cOmbe::R0_move() {
             size.z = 1.0f;
             break;
         case OMBE_TYPE_29:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 40;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_HEAVY);
@@ -945,7 +945,7 @@ void cOmbe::R0_move() {
             size.z = 0.5f;
             break;
         case OMBE_TYPE_17:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 0;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_SCREEN4);
@@ -954,7 +954,7 @@ void cOmbe::R0_move() {
             size.z = 1.0f;
             break;
         case OMBE_TYPE_33:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 200;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
@@ -966,7 +966,7 @@ void cOmbe::R0_move() {
             size.z = 25.0f;
             break;
         case OMBE_TYPE_34:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 200;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
@@ -978,7 +978,7 @@ void cOmbe::R0_move() {
             size.z = 55.0f;
             break;
         case OMBE_TYPE_35:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 120;
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
             ofs.x = 0.0f;
@@ -989,7 +989,7 @@ void cOmbe::R0_move() {
             size.z = 5.0f;
             break;
         case OMBE_TYPE_36:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 120;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
@@ -1001,7 +1001,7 @@ void cOmbe::R0_move() {
             size.z = 8.0f;
             break;
         case OMBE_TYPE_37:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 80;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
@@ -1013,7 +1013,7 @@ void cOmbe::R0_move() {
             size.z = 3.0f;
             break;
         case OMBE_TYPE_38:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 80;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);
@@ -1026,7 +1026,7 @@ void cOmbe::R0_move() {
             break;
         case OMBE_TYPE_39:
         case OMBE_TYPE_40:
-            m_pDamageGive->setKind(DMG_KIND_1);
+            m_pDamageGive->setKind(DMG_KIND_ENEMY);
             m_pDamageGive->m_Damage = 100;
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             m_pDamageGive->setDamageNo(DAMAGE_NO_PL_DOWN);

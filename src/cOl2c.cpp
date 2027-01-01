@@ -33,10 +33,10 @@ int cOl2c::Initialize() {
     cVec size(2.0f, 3.5f, 1.6f);
     {
         cVec ofs(0.0f, 1.5f, 0.5f);
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake) {
             m_pDamageTake->AddDamageCollSphere(getParts(0)->m_Mtx, ofs, 0.7f);
-            m_pDamageTake->m_Flag |= 1;
+            bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
             m_pDamageTake->SetDamageCollActive(true);
         }
     }
@@ -141,7 +141,7 @@ void cOl2c::R0_wait() {
         m_HealTimer = 4;
         setHp(m_Hp + 1);
     }
-    if (m_pDamageTake && bitTest(m_pDamageTake->m_TakeFlag, 0)) {
+    if (m_pDamageTake && bitTest(m_pDamageTake->m_TakeFlag, cDamageTake::TAKE_HIT)) {
         int hp = m_Hp;
         hp -= m_pDamageTake->m_Damage;
         m_MutekiTime = 3.0f;

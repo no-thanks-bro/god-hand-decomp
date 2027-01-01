@@ -14,11 +14,11 @@ int cOl14::Initialize() {
     cVec size(0.6f, 1.5f, 0.6f);
     cVec box(size.x, size.y, size.z);
     cVec ofs(0.0f, 0.0f, 0.0f);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
     if (m_pDamageTake) {
         m_pDamageTake->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
     }
-    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
+    m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_PLAYER, this);
     if (m_pDamageGive) {
         m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 1.0f);
         m_pDamageGive->m_DamageNo = DAMAGE_NO_OBJ_WEAK;

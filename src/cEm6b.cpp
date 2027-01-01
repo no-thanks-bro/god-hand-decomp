@@ -82,7 +82,7 @@ int cEm6b::Initialize() {
     initHp(1);
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM6B) {
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIGURE, 0.2f);
@@ -134,7 +134,7 @@ void cEm6b::checkDamage() {
     if (m_pDamageTake == 0) {
         return;
     }
-    if (!flagTest(m_pDamageTake->m_TakeFlag, 0)) {
+    if (!flagTest(m_pDamageTake->m_TakeFlag, cDamageTake::TAKE_HIT)) {
         return;
     }
     if (m_MutekiTime > 0.0f) {

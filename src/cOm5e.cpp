@@ -36,10 +36,10 @@ cOm5e::~cOm5e() {
 int cOm5e::Initialize() {
     cOmBase::Initialize();
     cVec ofs(0.0f, 0.0f, 0.0f);
-    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+    m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
     if (m_pDamageTake) {
         m_pDamageTake->AddDamageCollSphere(getParts(0)->m_Mtx, ofs, 1.5f);
-        m_pDamageTake->m_Flag |= 1;
+        bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
     }
     initHp(1000);
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_1, 0.3f);

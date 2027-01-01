@@ -34,64 +34,64 @@ int cOl40::Initialize() {
         cVec box(size.x, size.y, size.z);
         cVec ofs(0.0f, 0.0f, 0.0f);
 
-        m_pDamageTake[PART_ALL] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake[PART_ALL] = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake[PART_ALL]) {
             m_pDamageTake[PART_ALL]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-            m_pDamageTake[PART_ALL]->m_Flag |= 1;
+            bitOn(m_pDamageTake[PART_ALL]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     {
         cVec box(size.x, size.y, 1.5f);
         cVec ofs(0.0f, 0.0f, 1.75f);
-        m_pDamageTake[PART_FRONT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake[PART_FRONT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake[PART_FRONT]) {
             m_pDamageTake[PART_FRONT]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-            m_pDamageTake[PART_FRONT]->m_Flag |= 1;
+            bitOn(m_pDamageTake[PART_FRONT]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     {
         cVec box(size.x, size.y, 1.2f);
         cVec ofs(0.0f, 0.0f, -1.9f);
-        m_pDamageTake[PART_BACK] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake[PART_BACK] = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake[PART_BACK]) {
             m_pDamageTake[PART_BACK]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-            m_pDamageTake[PART_BACK]->m_Flag |= 1;
+            bitOn(m_pDamageTake[PART_BACK]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     {
         cVec box(0.5f, size.y, 2.3f);
         cVec ofs(-0.85f, 0.0f, -0.15f);
-        m_pDamageTake[PART_LEFT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake[PART_LEFT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake[PART_LEFT]) {
             m_pDamageTake[PART_LEFT]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-            m_pDamageTake[PART_LEFT]->m_Flag |= 1;
+            bitOn(m_pDamageTake[PART_LEFT]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     {
         cVec box(0.5f, size.y, 2.3f);
         cVec ofs(0.85f, 0.0f, -0.15f);
-        m_pDamageTake[PART_RIGHT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake[PART_RIGHT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake[PART_RIGHT]) {
             m_pDamageTake[PART_RIGHT]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-            m_pDamageTake[PART_RIGHT]->m_Flag |= 1;
+            bitOn(m_pDamageTake[PART_RIGHT]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     {
         cVec box(size.x - 0.2f, 1.0f, 1.2f);
         cVec ofs(0.0f, 1.0f, 0.9f);
-        m_pDamageTake[PART_TOP_FRONT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake[PART_TOP_FRONT] = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake[PART_TOP_FRONT]) {
             m_pDamageTake[PART_TOP_FRONT]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-            m_pDamageTake[PART_TOP_FRONT]->m_Flag |= 1;
+            bitOn(m_pDamageTake[PART_TOP_FRONT]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     {
         cVec box(size.x - 0.2f, 1.0f, 1.7f);
         cVec ofs(0.0f, 1.0f, -0.5f);
-        m_pDamageTake[PART_TOP_BACK] = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
+        m_pDamageTake[PART_TOP_BACK] = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
         if (m_pDamageTake[PART_TOP_BACK]) {
             m_pDamageTake[PART_TOP_BACK]->AddDamageCollBox(m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-            m_pDamageTake[PART_TOP_BACK]->m_Flag |= 1;
+            bitOn(m_pDamageTake[PART_TOP_BACK]->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         }
     }
     {
@@ -190,7 +190,7 @@ void cOl40::R0_wait() {
 }
 
 /* GUESS: the name */
-inline bool isTaken(cDamageTake *p) { return bitTest(p->m_TakeFlag, 0); }
+inline bool isTaken(cDamageTake *p) { return bitTest(p->m_TakeFlag, cDamageTake::TAKE_HIT); }
 
 void cOl40::checkPartDamage() {
     for (u32 i = PART_FRONT; i < PART_NUM; i++) {

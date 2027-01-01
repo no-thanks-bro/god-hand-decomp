@@ -21,7 +21,7 @@ int cOl19::Initialize() {
 
     {
         cVec ofs(0.0f, 0.5f, 0.0f);
-        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_2);
+        m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_OBJECT);
         if (m_pDamageTake) {
             m_pDamageTake->AddDamageCollSphere(m_Mtx, ofs, 0.5f);
         }
