@@ -8,20 +8,15 @@ Every launch says "use the full path of your lane in every command" and "at most
 
 | lane | part |
 | --- | --- |
-| 1 | A: `Quaternion_2.cpp` is split in front of `setTransImage` (result `u64`, its caller sees `void`), if no fact excludes the border |
-| 2 | B: review of `fpuRemainder` (r501 `Move`, `MoveScroll`) against the four conditions; the allowed helpers cannot give it (`asm_conv_review.md`) |
-| 3 | C: the marked places (`odd_forms.md`) |
-| 4 | D: audit of odd forms: one function for `isFrom`, `isIdFrom`, `isObjId`; local copies, `== true`, `switch`, unused parameters |
-| 5 | H: the source read as a stranger (`review.md`); the last five `func_...` of `cEm00` |
-| 6 | F: `extern` lines to their owners, bit masks by name |
-| 7 | G: `leftovers.patch`, a trial of `finish.md` |
-| 8 | F: numbers in `cCoreSave`, `cOmWeapon`, `cEma2`, `cEma6`, `Poker`, `BlackJack`, `Slot1`, `Slot2`, `pad`, `cOl40` |
-
-## Open parts
-
-| part | kind | what |
-| --- | --- | --- |
-| E | worker | `cEm00`: numbers of the motions (`m_pData[N]`) and of the effects (`enemies.md`); only where the use says something |
+| 1 | F: the rooms not reached yet (`names.md`, "Rooms"), `Event`, `McPort` |
+| 2 | B: r501 `Move`: one store two places late with a smaller block; only a proposal, then a second agent |
+| 3 | C: marked places that nobody tried (`odd_forms.md`) |
+| 4 | free: kept for what lanes 2, 7, 9 find |
+| 5 | H: the source read as a stranger, second round (`review.md`) |
+| 6 | F: shadow tables and other data without a source file, the rest of the bare masks |
+| 7 | I: original builds 1.07 and 2.74, evidence for and against the three differences of the compiler |
+| 8 | E: the 150 motion numbers of `cEm00` used in five places or more, joints of cEm63 to cEm6c, `m_Rno` numbers |
+| 9 | A: `setTransImage`, read from the compiler |
 
 ## Reserve
 

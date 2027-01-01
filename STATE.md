@@ -1,26 +1,24 @@
 # State
 
-**Where we are: 99.864% (31 December 2026, 15:50 UTC). The user stopped here and goes on in a new chat; no lane has unlanded work.** 6,319 of 6,329 functions in C++, 2,535,352 of 2,538,808 bytes; 10 functions are open.
+**Where we are: 99.864% (1 January 2027, 07:45 UTC), lanes running (`process/queue.md`).** 6,319 of 6,329 functions in C++, 2,535,352 of 2,538,808 bytes; 10 functions are open.
 18 functions that are as a whole assembly are counted apart (1,380 bytes, in neither side of the number).
 
 **The open functions**
 
 | function | why it is open | read |
 | --- | --- | --- |
-| seven functions of `sort()` (`cGameObj.cpp`, 1,728 bytes) | cannot be written for build 1.36: two agents, no form, all options; a copy of the compiler with two bytes changed gives all seven | `stl_sort.md`, `compiler_differences.md` |
-| r501 `Move`, `MoveScroll` | a remainder in fixed registers in two places of one file; the helper `fpuRemainder` was refused (condition 1 of `CLAUDE.md` §4), one helper for all places does not exist | `asm_conv_review.md` |
-| `setTransImage` (`Quaternion_2.cpp`) | something uses `$2` behind the last store; matches with a `u64` result, but its callers show `void` | head of its parked file |
+| seven functions of `sort()` (`cGameObj.cpp`, 1,728 bytes) | cannot be written for build 1.36; a copy of the compiler with two bytes changed gives all seven. Lane 7 tests the two builds of the public collection that were missing and looks for evidence in other files | `stl_sort.md`, `compiler_differences.md` |
+| r501 `Move`, `MoveScroll` (1,224 bytes) | a remainder with a pair of instructions that the compiler never makes. The helper `fpuRemainder` is refused for good (1 January 2027: less assembly is enough in `MoveScroll`). Lane 2: with the division in C++ one store of `Move` is two places late | last section of `asm_conv_review.md` |
+| `setTransImage` (`Quaternion_2.cpp`, 504 bytes) | matches with a `u64` result, but its caller needs `void`; a file border between them is excluded (`.bss`). Lane 9 reads the compiler | head of its parked file, `Quaternion.md` |
 
-**Decided 1 January 2027: the compiler stays the original one.** The user left it to the main session ("make the technical decisions, do what you recommend; the goal stays a matching decompilation").
-The terms of `CLAUDE.md` §4 for a changed copy are not met (one file). So the seven of `sort()` stay `INCLUDE_INLINE`, count as not done, and are open for a new idea in C++. Do not ask the user about this again.
+**The user, 1 January 2027:** "The only acceptable outcome is 100% matching decomp", as many agents and as much time as needed; the technical decisions are the main session's. They also asked whether assembly only to reach 100% would break the rule: yes, and it is not done. `CLAUDE.md` §4 holds as it is.
+The compiler stays the original one as long as its terms are not met (many functions of different files). Six marked places in six files now point to rules 1 and 2 (`odd_forms.md`), none outside of `cGameObj.cpp` to the one of `sort()`. If the honest ways are used up, tell the user plainly that the rest cannot be done within the rules; the decision to change a rule is theirs.
 
 **Next steps**
-1. "continue": `tools/lane.sh status`, relaunch the lanes from `process/queue.md`. Little matching is left: about 4 to 6 lanes are enough.
-2. Main session: `dbObj` is really two files. `git apply -p1 process/parked/dbObj/split_mt19937.diff`, move `randToFloat` to `src/mt19937.cpp` in `tools/check_rules.py` and `README.md`, land with `ALLOW_PROTECTED=1`: then `dbObj` is whole, the last `INCLUDE_DATA` goes (reasons: `leftovers.md`).
-3. `Move`, `MoveScroll`, `setTransImage`, each once more to a fresh reader with the next step that its note names; `process/tools/callee_types.py` (another result type of a called function solved `InitAdx`) and `member_variants.py` (looks at single wrong places, solved `checkDamage`) were not used on them as far as the reports say.
-4. The audit of odd forms (about 50 FAKE places, `odd_forms.md`): the rest of the list, then the last review of every mark.
-5. Names (`process/queue.md`). The 2 wrong leftovers (`ColiseumBattle`, `Quaternion_2`) probably come from the linker: `process/leads/leftovers.patch` (`tools/deadstrip.py`, `tools/split.py`) teaches the note this rule. Tried on five files only, two cases are few for a rule: try it on a whole build, then the main session decides.
-6. The finish: `process/leads/finish.md` (steps, a recommendation for each tool, `finish.patch`; a build from a fresh copy without the working files passed, 82 of 82 files; not tried: the download of the compiler, `dk.sh --build`, Linux, a push), `process/playbook.md` §7.
+1. "continue": `tools/lane.sh status`, then the parts of `process/queue.md`.
+2. The reports of lanes 2, 7 and 9 decide about the ten functions. A new helper or another compiler only after a second agent has tried to refute it.
+3. Names and review go on beside it (`names.md`, `review.md`, `odd_forms.md`: 39 to 42 marked places).
+4. The finish: `process/leads/finish.md` (tried again on 1 January in a fresh clone; not tried: the download of the compiler, `dk.sh --build`, Linux), `process/playbook.md` §7.
 
 **Speed**: 93.09 to 99.86% from 13:00 to 15:50 UTC on 31 December 2026, with 12 lanes.
 
@@ -78,3 +76,4 @@ The terms of `CLAUDE.md` §4 for a changed copy are not met (one file). So the s
 - 2026-12-31: 93.09%, 6,177 functions; the option `-mvu0-use-vf0-vf15` found and set (16 functions gained, 16 fitted ones taken back); inline functions of the sound files compared in sections of their own; slot machines, cockpit roulette, `esp01`, `esp08`, `esp18`, `sde_aix`, more rooms complete.
 - 2026-12-31: 99.28%, 6,301 functions; `itof` and the copy constructor of `cVec` decided after reviews, compiler stays unchanged; the test menu of the sound is four files; `cEm00` and `pl00` written but for one function each, effects, cloth, menus, rooms r020, r300, r505, r700 complete.
 - 2026-12-31: 99.86%, 6,319 functions; `operator+=`, `fpuCeil`, `randToFloat` decided after two reviews each; `cEm00`, `pl00`, `main`, `texture`, `cSnd`, `cOmBase`, `McPort` whole; states and flags of player and enemies as enumerators; an audit marked 19 odd places that had no mark; a build from a fresh copy without the working files was tried.
+- 2027-01-01: 99.86%, 6,319 functions; `dbObj` is two files (`mt19937`), no wrong leftover is left; flags, steps, texts, sounds and joints by name in the enemies, menus, games and about 30 rooms; the source read as a stranger (7,400 address sums, 800 numbers); `fpuRemainder` refused for good.
