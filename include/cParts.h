@@ -53,6 +53,7 @@ public:
     cParts();
     virtual ~cParts();
     void setRotationOrder(u8 order);
+    void setRot(const cVec &rot) { m_Rot = rot; } /* GUESS: the name */
     void calcLocalMtx();
     void getSkinMtx(cMatrix &mtx) const; /* from the pose of the data file to the present one */
     void calcWorldMtx(u32 modelFlag); /* m_Mtx from m_LocalMtx and the matrix of the parent */

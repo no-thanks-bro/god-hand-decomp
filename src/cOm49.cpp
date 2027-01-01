@@ -38,8 +38,7 @@ int cOm49::Initialize() {
     }
 
     initHp(50);
-    m_pPiece = m_Piece;
-    m_PieceNum = PIECE_NUM;
+    setPieceList(m_Piece, PIECE_NUM);
     m_DamageEffId = eEffId_1;
     m_BreakEffId = eEffId_2;
     m_DamageEffType = eEffDataType_0;

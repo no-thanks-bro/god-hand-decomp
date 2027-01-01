@@ -27,8 +27,7 @@ int cOm1b::Initialize() {
     }
 
     initHp(1);
-    m_pPiece = m_Piece;
-    m_PieceNum = PIECE_NUM;
+    setPieceList(m_Piece, PIECE_NUM);
     m_BreakEffId = eEffId_7;
     m_DamageEffType = eEffDataType_0;
     m_DamageEffId = eEffId_0;

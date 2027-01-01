@@ -26,8 +26,7 @@ int cOl00::Initialize() {
     }
 
     initHp(1);
-    m_pPiece = m_Piece;
-    m_PieceNum = PIECE_NUM;
+    setPieceList(m_Piece, PIECE_NUM);
     m_DamageEffType = eEffDataType_Ol00;
     m_DamageEffId = eEffId_0;
     m_BreakEffType = eEffDataType_Ol00;

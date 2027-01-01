@@ -75,6 +75,8 @@ public:
         m_Flag = 0;
     }
 
+    const cVec &getMove(u16 cannon) const { return m_Move[cannon]; } /* GUESS: the name */
+
     cObj *m_pCannon[CANNON_NUM];     /* 0x000 */
     cR301CannonBall m_Ball[BALL_NUM]; /* 0x010 */
     cR301CannonBall *m_pBall[BALL_NUM]; /* 0x04C those of this wave, in the order in which they came */

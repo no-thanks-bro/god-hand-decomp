@@ -24,9 +24,7 @@ int cOm2b::Initialize() {
     }
 
     initHp(1);
-    m_pPiece = m_Piece;
-    int num = PIECE_NUM; /* FAKE: the variable; with the constant itself there is one instruction more */
-    m_PieceNum = num;
+    setPieceList(m_Piece, PIECE_NUM);
     m_BreakEffId = eEffId_7;
     m_DamageEffType = eEffDataType_0;
     m_DamageEffId = eEffId_0;

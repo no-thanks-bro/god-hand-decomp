@@ -48,6 +48,11 @@ public:
     void R0_die();
     void setPiece(int no, const cVec &speed, const cVec &rotSpeed); /* one piece starts to fly */
     void setAllPiece();
+    /* the pieces of the derived class. GUESS: the name */
+    void setPieceList(cScrPiece *pPiece, int num) {
+        m_pPiece = pPiece;
+        m_PieceNum = num;
+    }
 
     cDamageTake *m_pDamageTake; /* 0x600 */
     cDamageGive *m_pDamageGive; /* 0x604 */

@@ -122,3 +122,21 @@ Every change was compiled by itself and the whole object (code, data, references
   `isIdInRange()` cannot be built on `isIdFrom()` (`cObj::setId` 49%), and `setScrollFlagScrollLayer.cpp` needs its own `isIdIn()`. `isNotSame` of r501 was not tried.
 - **Done: the plainer forms.** `w`, `h` used directly in `drawRectLine` and `drawTexRot`; `limitInt()` of `range.h` for `clampTime` of `cOmb3`; `SdeVolMul` and `SdeAngToPan` of `sde_ssq` without the second variable.
 - **Not begun:** 155 local copies, 294 `== true`, 292 `switch` with equal neighbours, 145 unused parameters.
+
+## Sixth round, 1 January 2027: the marks that nobody had tried
+
+- **Solved.** `cOm27` to `cOm2c` (the number of the pieces): a setter of the base class for the list and its number, `setPieceList(m_Piece, PIECE_NUM)`; it matches in all 53 files of the family, also in those without a mark.
+  `cOmWeapon::R1_parent`: `pRoot->setRot(..)`. `CreateCannonBall`: a getter with a result by reference, `getMove(cannon)`. `getJumpUpPoint`: one function for all numbers of the file, `toFloat(value, unit)`, so that the unit is an argument.
+  `cActionButton::move`, the loop: nested `if`s in place of `continue`, and `next = ..; tag = next; } while (next);` at the end of the body.
+  What they have in common: **a constant or an address in a register of its own = an argument or a result of a small inline function.**
+- `cSubScr::moveMovie`: only a function that gets `movieWait` by reference or pointer; that is the reference under another name. `callee_types.py --pairs` finds nothing here, nor for the two marks of `esp07::Trans`.
+- r003, r105 `MoveFlag`: the game **reads `FLAG_NUM` from memory** through an address that was taken in front of the loop (no register was left for it, so it is made anew). An inline function with `const int &` for the delay, for the rest of the body from five
+  different places, or for the whole loop: at most 96.9%; by value the compiler works the product out.
+- `esp18::Trans`: 90 forms. In `TEX0_1` of the whole screen only `th` may be a variable (also one declared in that arm); in the other arm one of `psm`, `tcc`, `cld`. All sizes as variables: 98.6 to 99.0%.
+- `acxEditVol` (and its three sisters, `goto vol`): written twice 93.8%, in four places, with a setter, both keys in one `if`, an inline function that says whether a key was down: 78 to 90%. The game's two arms jump to the common piece each by itself.
+- `SdeCurveVolGet` (`goto end`): `return 0` everywhere 65.7%, a shared inline function for both curves 80%, `break`, `else`, the test turned round: 45 to 61%.
+- `cVram::sendImage`: `lines++` in the test, `rest` as a variable, the product written again, a last line: 45 to 72%.
+- `cMcBoot::fileLoad` (`setEnd`): setters by value of eleven types, by reference of four (`s64`, `long` match like `u64`), seven forms of the last line of `isFile()`: 71 to 91%. `loop.c` joins two constants that leave the loop unless one is 64 bits wide
+  or both are used behind the loop.
+- `pl00::moveGodReel` (`isCommand`): the address of `no` was taken. `no == COMMAND_DEAD_PAN` in a function by value, the call of `isReelCommand` in a function with `const int &`, without the copy `skill`, matches too; all by value 95.8%. 55 forms. Not taken.
+- `cActionButton::move`, the load of `g_Sce`: again 99.32% with the nested `if`s (9 forms).

@@ -225,6 +225,9 @@ void cSceAtManager::roomExit() {
     }
 }
 
+/* a number of a file, which is counted in units: centimetres, degrees. GUESS: the name */
+inline f32 toFloat(int value, f32 unit) { return value * unit; }
+
 void cSceAtManager::makeJumpUnit() {
     for (u32 i = 0; i < JUMP_UNIT_NUM; i++) {
         m_pJumpUnit[i] = 0;
@@ -256,7 +259,7 @@ void cSceAtManager::makeJumpUnit() {
         }
         m_pJumpUnit[num]->m_Dir = ang / 2;
         m_pJumpUnit[num]->m_DirRange = 40;
-        cVec pos(point->m_DoorPos[0] * 0.01f, point->m_DoorPos[1] * 0.01f, point->m_DoorPos[2] * 0.01f);
+        cVec pos(toFloat(point->m_DoorPos[0], 0.01f), toFloat(point->m_DoorPos[1], 0.01f), toFloat(point->m_DoorPos[2], 0.01f));
         m_pJumpUnit[num]->AreaSet(pos, 3.0f, 3.0f, AREA_TYPE_QUAD);
         m_pJumpUnit[num]->m_Jump.m_JumpNo = i;
         addOt(&m_Ot[SCE_PRIORITY_4], m_pJumpUnit[num]);
@@ -910,9 +913,8 @@ int cSceAtManager::getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY) {
         }
         SCE_JUMP_POINT *point = &file->m_Point[unit->m_Jump.m_JumpNo];
         if (point->m_RoomNo == Sys.m_RoomNo) {
-            to->set(point->m_Pos[0] * 0.01f, point->m_Pos[1] * 0.01f, point->m_Pos[2] * 0.01f);
-            f32 rate = RAD(1.0f); /* FAKE: the variable; with the constant itself three instructions are missing */
-            *angY = point->m_AngY * rate;
+            to->set(toFloat(point->m_Pos[0], 0.01f), toFloat(point->m_Pos[1], 0.01f), toFloat(point->m_Pos[2], 0.01f));
+            *angY = toFloat(point->m_AngY, RAD(1.0f));
             return 1;
         }
         break;

@@ -232,50 +232,47 @@ void cActionButton::move() {
     if (tag) {
         cUnit *next;
         do {
-            if (tag->m_Kind != cOtTag::KIND_UNIT) {
-                continue;
-            }
-            cActionButtonUnit *unit = (cActionButtonUnit *)tag;
-            if (unit->m_ActType == ACT_TYPE_NONE) {
-                continue;
-            }
-            if (!unit->isActOk()) {
-                continue;
-            }
-            switch (unit->m_FuncType) {
-            case ACT_FUNC_CALL:
-                show(unit);
-                if (unit->isPush() == 1 && unit->m_pFunc) {
-                    ((void (*)(void *))unit->m_pFunc)(unit->m_pArg);
-                }
-                break;
-            case ACT_FUNC_TASK:
-                show(unit);
-                if (unit->isPush() == 1 && unit->m_pFunc) {
-                    g_ps2.stopKey(&Sys.m_Key);
-                    Sys.m_Pad[0].m_Push = 0;
-                    ((SCENARIO_PTR *)&g_Sce)->p->taskExec(*(void (*)(void *))unit->m_pFunc, unit->m_pArg, -1);
-                }
-                break;
-            case ACT_FUNC_SCE_AT:
-                show(unit);
-                if (unit->isPush() == 1 && unit->m_pFunc) {
-                    g_ps2.stopKey(&Sys.m_Key);
-                    Sys.m_Pad[0].m_Push = 0;
-                    cSceAtUnit *at = (cSceAtUnit *)unit->m_pArg;
-                    bitOnTop(&at->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
-                    ((void (*)(void *))unit->m_pFunc)(unit->m_pArg);
-                    if (at->m_TrgType & AREA_TRG_ONCE) {
-                        g_SceAt.SetDisable(at->m_No);
+            if (tag->m_Kind == cOtTag::KIND_UNIT) {
+                cActionButtonUnit *unit = (cActionButtonUnit *)tag;
+                if (unit->m_ActType != ACT_TYPE_NONE && unit->isActOk()) {
+                    switch (unit->m_FuncType) {
+                    case ACT_FUNC_CALL:
+                        show(unit);
+                        if (unit->isPush() == 1 && unit->m_pFunc) {
+                            ((void (*)(void *))unit->m_pFunc)(unit->m_pArg);
+                        }
+                        break;
+                    case ACT_FUNC_TASK:
+                        show(unit);
+                        if (unit->isPush() == 1 && unit->m_pFunc) {
+                            g_ps2.stopKey(&Sys.m_Key);
+                            Sys.m_Pad[0].m_Push = 0;
+                            ((SCENARIO_PTR *)&g_Sce)->p->taskExec(*(void (*)(void *))unit->m_pFunc, unit->m_pArg, -1);
+                        }
+                        break;
+                    case ACT_FUNC_SCE_AT:
+                        show(unit);
+                        if (unit->isPush() == 1 && unit->m_pFunc) {
+                            g_ps2.stopKey(&Sys.m_Key);
+                            Sys.m_Pad[0].m_Push = 0;
+                            cSceAtUnit *at = (cSceAtUnit *)unit->m_pArg;
+                            bitOnTop(&at->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
+                            ((void (*)(void *))unit->m_pFunc)(unit->m_pArg);
+                            if (at->m_TrgType & AREA_TRG_ONCE) {
+                                g_SceAt.SetDisable(at->m_No);
+                            }
+                        }
+                        break;
+                    case ACT_FUNC_COMMAND:
+                        unit->moveReel();
+                        break;
                     }
+                    break;
                 }
-                break;
-            case ACT_FUNC_COMMAND:
-                unit->moveReel();
-                break;
             }
-            break;
-        } while (next = tag->m_pNext, tag = (cOtTag *)next, next); /* FAKE: the three steps in the condition; a plain test of tag gives other code */
+            next = tag->m_pNext;
+            tag = (cOtTag *)next;
+        } while (next);
     }
     moveUnit();
 }

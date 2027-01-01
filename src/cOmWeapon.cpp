@@ -425,8 +425,7 @@ void cOmWeapon::R1_parent() {
                 pRoot->m_Rot.y += rate * (PI / 6.0f);
                 pRoot->m_Rot.y = Adjust_theta(pRoot->m_Rot.y);
             } else {
-                const cVec &rot = m_ParentRot; /* FAKE: the reference; without it the code has the same instructions, but not all at their place */
-                pRoot->m_Rot = rot;
+                pRoot->setRot(m_ParentRot);
             }
         }
     }
