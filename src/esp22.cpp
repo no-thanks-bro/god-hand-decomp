@@ -123,7 +123,7 @@ void esp22::drawOne() {
     ((u32 *)pReg)[2] = SCE_GIF_PACKED_AD;
     ((u32 *)pReg)[3] = 0;
     pReg += 2;
-    if (m_Flag & 0x1000) {
+    if (m_Flag & FLAG_NO_DEPTH_TEST) {
         pReg[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
     } else {
         pReg[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);

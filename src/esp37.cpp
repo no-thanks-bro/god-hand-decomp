@@ -255,7 +255,7 @@ void esp37::Trans() {
     pRegs->gif = SCE_GIF_SET_TAG(7, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
     pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
     pRegs->gifRegs[1] = 0;
-    if (m_Flag & 0x1000) {
+    if (m_Flag & FLAG_NO_DEPTH_TEST) {
         pRegs->test.data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 1);
     } else {
         pRegs->test.data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 2);
@@ -267,7 +267,7 @@ void esp37::Trans() {
     int texNo = cVram_work.load(m_pTim2, 1);
     pRegs->tex0.data = cVram_work.getTex0(texNo);
     pRegs->tex0.addr = SCE_GS_TEX0_1;
-    if (m_pEst->m_Flag2 & 0x1000) {
+    if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
         pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
     } else {
         pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);

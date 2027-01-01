@@ -298,13 +298,13 @@ int pl00::Initialize() {
     KageInit(m_Kage, HUMAN_SHADOWLIST);
     cParts *pParts = getParts(MAN_CAMERA_EYE);
     if (pParts) {
-        pParts->m_PartsFlag |= 0x100000;
-        pParts->m_PartsFlag |= 0x1000000;
+        pParts->m_PartsFlag |= 1 << cParts::PARTS_NO_BLEND;
+        pParts->m_PartsFlag |= 1 << cParts::PARTS_CAMERA_EYE;
     }
     pParts = getParts(MAN_CAMERA_TARGET);
     if (pParts) {
-        pParts->m_PartsFlag |= 0x100000;
-        pParts->m_PartsFlag |= 0x2000000;
+        pParts->m_PartsFlag |= 1 << cParts::PARTS_NO_BLEND;
+        pParts->m_PartsFlag |= 1 << cParts::PARTS_CAMERA_TARGET;
     }
 
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
@@ -350,7 +350,7 @@ int pl00::Initialize() {
     case 7:
         m_pMeshGodHand = getMeshPtr("GH_00");
         if (m_pMeshGodHand) {
-            m_pMeshGodHand->m_Flag |= 1;
+            m_pMeshGodHand->m_Flag |= MESH::NO_DISP;
             m_pMeshGodHand = 0;
         }
         break;
@@ -374,16 +374,16 @@ int pl00::Initialize() {
             pMesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
-            m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[0]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[1]) {
-            m_pMeshHandL[1]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[1]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[2]) {
-            m_pMeshHandL[2]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[2]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[3]) {
-            m_pMeshHandL[3]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[3]->m_Flag2 |= MESH::TEX_KEEP;
         }
         break;
     case 1:
@@ -395,16 +395,16 @@ int pl00::Initialize() {
             pMesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
-            m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[0]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[1]) {
-            m_pMeshHandL[1]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[1]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[2]) {
-            m_pMeshHandL[2]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[2]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[3]) {
-            m_pMeshHandL[3]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[3]->m_Flag2 |= MESH::TEX_KEEP;
         }
         break;
     case 4:
@@ -414,31 +414,31 @@ int pl00::Initialize() {
             pMesh->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[0]) {
-            m_pMeshHandL[0]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[0]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[1]) {
-            m_pMeshHandL[1]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[1]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[2]) {
-            m_pMeshHandL[2]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[2]->m_Flag2 |= MESH::TEX_KEEP;
         }
         if (m_pMeshHandL[3]) {
-            m_pMeshHandL[3]->m_Flag2 |= 0x40000000;
+            m_pMeshHandL[3]->m_Flag2 |= MESH::TEX_KEEP;
         }
         pMesh = getMeshPtr("ZglabR");
         if (pMesh) {
-            pMesh->m_Flag |= 1;
+            pMesh->m_Flag |= MESH::NO_DISP;
         }
         break;
     case 5:
     case 7:
         pMesh = getMeshPtr("ZglabR");
         if (pMesh) {
-            pMesh->m_Flag |= 1;
+            pMesh->m_Flag |= MESH::NO_DISP;
         }
         pMesh = getMeshPtr("ZglabL");
         if (pMesh) {
-            pMesh->m_Flag |= 1;
+            pMesh->m_Flag |= MESH::NO_DISP;
         }
         break;
     }
@@ -767,7 +767,7 @@ void pl00::Move() {
     }
     SetSeqEffect();
     m_IKFlag &= ~IK_OFF;
-    if ((m_SeqFlag & 0x404) || (m_PlFlag & PLFLAG_NO_GROUND)) {
+    if ((m_SeqFlag & (SEQ_AIR | SEQ_NO_IK)) || (m_PlFlag & PLFLAG_NO_GROUND)) {
         m_IKFlag |= IK_OFF;
     }
     m_IKFlag &= ~IK_NO_LIFT;
@@ -781,7 +781,7 @@ void pl00::Move() {
         if (sink > 0.06f) {
             sink = 0.06f;
         }
-        if (m_SeqFlag & 0xC) {
+        if (m_SeqFlag & (SEQ_AIR | SEQ_DOWN)) {
             sink = 0.0f;
         }
         SlopeSink = SlopeSink * 0.85f + sink * 0.15f;
@@ -1785,7 +1785,7 @@ void pl00::R0_subScreen() {
         }
         break;
     }
-    m_SeqFlag |= 0x404;
+    m_SeqFlag |= SEQ_AIR | SEQ_NO_IK;
 }
 
 void pl00::SubscreenMode(u32 mode) {
@@ -2715,7 +2715,7 @@ void pl00::R1_combo() {
         }
         m_MotionPosDiff.z += m_WorkVec[0].z;
         m_WorkVec[0].z *= 0.9f;
-        if (m_Skill == PL_SKILL_FIST_OF_GOD && (m_SeqFlag & 0x200)) {
+        if (m_Skill == PL_SKILL_FIST_OF_GOD && (m_SeqFlag & SEQ_MOMENT)) {
             m_MotionPosDiff.z += m_WorkVec[1].z;
             m_WorkVec[1].z *= 0.9f;
         }
@@ -2859,7 +2859,7 @@ void pl00::R1_runAttack() {
                 m_MotionPosDiff.z = 0.0f;
             }
         }
-        if (m_SeqFlag & 0x200) {
+        if (m_SeqFlag & SEQ_MOMENT) {
             m_MotionPosDiff.z *= 1.5f;
         }
         addNullSpeed_Rotation(1.0f);
@@ -3597,7 +3597,7 @@ void pl00::R1_clearFire() {
             setRno(this, R0_MOVE, R1_WAIT, 0, 0);
         }
         addNullSpeed_Rotation(1.0f);
-        if (!(m_SeqFlag & 4)) {
+        if (!(m_SeqFlag & SEQ_AIR)) {
             addNullSpeed(1.0f);
         }
         break;
@@ -3605,7 +3605,7 @@ void pl00::R1_clearFire() {
     if (m_SeqFlag & SEQ_ATTACK1) {
         clearFire();
     }
-    m_SeqFlag |= 0x200;
+    m_SeqFlag |= SEQ_MOMENT;
     checkCommand(1);
 }
 
@@ -4774,7 +4774,7 @@ void pl00::R1_godHand38() {
             clearMotionCam(1, 0);
             setRno(this, R0_MOVE, R1_WAIT, 0, 0);
         }
-        if (m_SeqFlag & 0x200) {
+        if (m_SeqFlag & SEQ_MOMENT) {
             if (m_pTarget) {
                 cGameObj *pObj = m_pTarget;
                 if (!strcmp("cEm3f", pObj->m_pClassName)) {
@@ -5001,7 +5001,7 @@ void pl00::R1_godLevel() {
         m_Rno2++;
     case 1:
         setPartsCam();
-        if (m_SeqFlag & 0x200) {
+        if (m_SeqFlag & SEQ_MOMENT) {
             g_EmManage.SetPlSorry();
         }
         if (moveMotion(this)) {
@@ -9169,7 +9169,7 @@ void pl00::R1_catched16() {
             }
             setVib(2);
         }
-        if ((m_SeqFlag & 0x200) && (m_Hp < 9)) {
+        if ((m_SeqFlag & SEQ_MOMENT) && (m_Hp < 9)) {
             m_Rno2 = 2;
             return;
         }
@@ -9645,7 +9645,7 @@ void pl00::R1_catched20() {
             }
             setVib(2);
         }
-        if ((m_SeqFlag & 0x200) && (m_Hp < 11)) {
+        if ((m_SeqFlag & SEQ_MOMENT) && (m_Hp < 11)) {
             m_Rno2 = 2;
             return;
         }
@@ -10684,7 +10684,7 @@ void pl00::setHandMesh() {
         m_TransFlag |= TRANS_TEX_EXCHANGE;
         setTextureExchange((const u32 *)m_TexFile, (const void *)DATA(3), 0);
         if (m_pMeshGodHand) {
-            m_pMeshGodHand->m_Flag |= 1;
+            m_pMeshGodHand->m_Flag |= MESH::NO_DISP;
         }
     } else {
         switch (CoreSave.getCostumeNo()) {
@@ -10705,17 +10705,17 @@ void pl00::setHandMesh() {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange((const u32 *)m_TexFile, (const void *)DATA(3), 1);
             if (m_pMeshGodHand) {
-                m_pMeshGodHand->m_Flag |= 1;
+                m_pMeshGodHand->m_Flag |= MESH::NO_DISP;
             }
             break;
         }
     }
     for (u32 i = 0; i < 4; i++) {
         if (m_pMeshHandR[i]) {
-            m_pMeshHandR[i]->m_Flag |= 1;
+            m_pMeshHandR[i]->m_Flag |= MESH::NO_DISP;
         }
         if (m_pMeshHandL[i]) {
-            m_pMeshHandL[i]->m_Flag |= 1;
+            m_pMeshHandL[i]->m_Flag |= MESH::NO_DISP;
         }
     }
     MESH *pMesh;
@@ -10788,7 +10788,7 @@ int pl00::checkCommand(int isInAction) {
             isDec = false;
         }
         if (g_HeatSys.SubHeatGage(0.0f, 1) && isDec && !(m_Rno0 == R0_MOVE && m_Rno1 == R1_HEAT_END) &&
-            (!isInAction || m_SeqFlag & (SEQ_CANCEL | SEQ_MOVE | SEQ_NEXT)) && !(m_SeqFlag & 0xC)) {
+            (!isInAction || m_SeqFlag & (SEQ_CANCEL | SEQ_MOVE | SEQ_NEXT)) && !(m_SeqFlag & (SEQ_AIR | SEQ_DOWN))) {
             g_HeatSys.SetHeatMode(0);
             m_MutekiTime = 3.0f;
             setRno(this, R0_MOVE, R1_HEAT_END, 0, 0);

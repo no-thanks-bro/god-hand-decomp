@@ -83,7 +83,7 @@ void placePlayer() {
     pos.y = Sys.m_NextPos.y + 0.2f;
     pos.z = Sys.m_NextPos.z;
     bitOff(Sys.m_Flag58c, cSys::FLAG58C_FORCE_JUMP);
-    Sys.m_Flag5e4[0] &= ~0x8000;
+    Sys.m_Flag5e4[0] &= ~cSys::MASK5E4_ROOM_JUMP;
     if (angY < -PI && angY > PI) {
         angY = 0.0f;
     }

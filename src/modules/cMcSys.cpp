@@ -166,7 +166,7 @@ void cMcSys::SetDisp() {
         SetIdDisp(MARK_ROW_CURSOR, true);
         CopyIdWorldPos(MARK_ROW_CURSOR, (eMcIdMarkNo)(m_CursorNo + MARK_ROW_POS));
         SetIdDisp(MARK_SMALL, true);
-        if (Sys.m_Flag5e4[0] & 0x4000) {
+        if (Sys.m_Flag5e4[0] & cSys::MASK5E4_TITLE) {
             SetIdWinMessSmall(TEXT_CANCEL_LOAD_TITLE, 2);
         } else {
             SetIdWinMessSmall(TEXT_CANCEL_LOAD, 2);

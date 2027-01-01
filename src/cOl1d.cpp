@@ -15,7 +15,7 @@ int cOl1d::Initialize() {
     setObjCollision();
     cOmDoor2::Initialize();
     setOpenHeight(4.0f);
-    m_GameObjFlag |= 0x10;
+    m_GameObjFlag |= 1 << GAMEOBJ_HIDE;
     return 1;
 }
 

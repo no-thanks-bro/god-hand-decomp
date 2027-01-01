@@ -115,7 +115,7 @@ void cCockGameOver::moveSelect() {
             m_pWork[WORK_NO]->hide();
         }
         m_pWork[WORK_ALL]->show();
-        m_pWork[WORK_END]->m_Flag &= ~0x10000000;
+        m_pWork[WORK_END]->m_Flag &= ~cIDWork::FLAG_OWN_COLOR;
         m_ID.restartWorkAnim(m_pWork[WORK_END], 0);
         m_ID.restartWorkAnim(m_pWork[WORK_ALL], 0);
         m_ID.move();

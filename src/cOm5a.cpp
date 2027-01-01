@@ -125,7 +125,7 @@ int cOm5a::Initialize() {
     }
     m_IsActive = 0;
     m_ShakeTimer = 0;
-    bitOn(m_GameObjFlag, 4);
+    bitOn(m_GameObjFlag, GAMEOBJ_HIDE);
     return 1;
 }
 

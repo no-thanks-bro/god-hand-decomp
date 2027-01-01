@@ -84,8 +84,15 @@
 - Declarations of other files that are left in a `.cpp`: two lines at the top of `cEm00.cpp` (`GetEm00CharIndex` is in `setScrollFlagScrollLayer.h`, `KillMotionEffectSub` in `cGameObj.h`). The `extern const` in front of a table with its values
   (`cSnd`, `cSubScrGodReel`, `motion_math`, `tex0`) belongs there: without it the table is local.
 - Bare masks: `m_ModelFlag` is done but for `cEm00.cpp` (`cObj::MODEL_RELEASE_ANY` = 0xE0000000, `MODEL_SUSPEND`, `cModel::MODEL_CLIP_OFF` ...: the numbers there are the same) and bit 0x2000000, which `dbObj` only sets.
-  Next: bits of `cSys::m_Flag58c` as numbers in `cSeData` (the highest bit is number 0: `cSys::NO58C_...`), `m_Flag` 0x1000, 0x2000, 0x4000 of `espBase` in `espWork` and `espStrip`, `m_SetFlag` 0xB in `cSeData`, `KEY_INFO` in `cCockRoulette`,
-  then `pl00`, `cSnd`. The list: `grep -rnE '(&|\|=|&=|\|) ?~?\(?0x[0-9A-Fa-f]+' src include` without the masks that only cut a number.
+  Done on 1 January 2027 (second round): `pl00`, `cSnd`, `cSeData`, `cBgm::FLAG_OFF_...`, `espBase::FLAG_NO_DEPTH_TEST`, `FLAG_OT_2`, `FLAG_OT_5`, `cCockRoulette`, bits of `cSys`, `cParts::PARTS_CAMERA_...`, `GAMEOBJ_HIDE`.
+  Open, with what was found (all small):
+  `cParts.cpp` 0x40004 = `MODEL_40000` and `MODEL_BLEND` (the scale of the parent is taken out again: a name for `MODEL_40000`); `IK.cpp` mesh flag 0x800 (the texture is the picture at 0x1400 in the memory of the GS) and 0x1000, 0x1080 in `cModel`, `scroll_set`
+  (0x80 is `MESH::SORT_ALPHA`, 0x1000 is not asked); `objScroll` 0x4000 (the other half of `MESH::SORT`), 0x800 of `m_ObjFlag` and 0x80 in `pl01` (only set); `scroll_set` 0x400000 (number 9 from the top, beside `SCR_EXTRA_MESH`; calls `addScrollMesh`) and
+  0x20000000 (`objScroll::FLAG_GLOW` with `bitCkTop`); `objScroll` 0x5100D, 0x5000D: `SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2)`; `cSescr` 0x80 of `m_SeqEffState`; `m_OmFlag` 7, 9, 10, 12 as numbers (`cEmManage`, `cOl0e`, `cOm1f`, 0x1588 in `cOl40`);
+  0x8000 of `CORE_SAVE::m_Flag` (r409, while its battle lasts, only set); r022 0x08000000 = `cIDWork::HIDE`; r020 `KEY_TITLE_DECIDE` can use `KEY_MENU_DECIDE2`; `espWork.h` 0x80000000 = `cObj::MODEL_RELEASED`; `cEventScrLayer` ~0x80000000 = layer 0, `bitOffTop`;
+  the addresses 0x20000000 and 0x30000000 (not through the cache: one macro in `eeregs.h` for `bg_mode`, `cOt`, `classCFILTER_TAG`, `cMoviePlayer`); bits of `D_PCR`, `T0_MODE`, IMR (0x200 end of a picture, 0x400 line); the tag of `cSceAtManager::addOt`;
+  `CHANGE_...` of `SDE_ISS_TBL` is the same in `sde_ssq`, `sde_str` and where `sde_*` has 1, 2, 4, 8. Only set, no name: `m_PartsFlag` 0x20, 0x40 (`movePlayPendulum`), `cSnd::m_SuspendFlag` 0x80000.
+  The list: `grep -rnE '(&|\|=|&=|\|) ?~?\(?0x[0-9A-Fa-f]+' src include` without the masks that only cut a number.
 - **Rooms** (1 January 2027). Done for all rooms: the texts (`MESS_...`, read from the second part "MSD" of `rXXX.dat`), those of the system (`cMessage::TEXT_...`), the sounds (`SE_ROOM_...` in `cSnd.h`; `SE_BLK_2` is `SE_BLK_ROOM`,
   the file with the number of the room, `SE_BLK_0` is `SE_BLK_CORE`, the file "core"), fades, flags of doors and sub screens. Areas `AT_...`, ways `JUMP_...`, layers `LAYER_...`, `COLL_LAYER_...`: all rooms.
   The data of a room says what they are (`rXXX.dat`): "SCA" the areas (16 bytes, then `cSceAtUnit`, 0x9C each), "JMP" the ways with room and door (`SCE_JUMP_FILE`), "SCP" / "SCR" the pieces of the scenery with name and layer

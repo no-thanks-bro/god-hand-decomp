@@ -102,7 +102,7 @@ void MoveObj() {
             cObj *&pObj = *ppObj++;
             if (!isFlag(pObj->m_ModelFlag, cObj::MODEL_SUSPEND) && !(pObj->m_ModelFlag & cObj::MODEL_RELEASED)) {
                 pObj->Move();
-                pObj->m_ObjFlag &= 0xFFFFFFFC; /* not CLOTH_RESET, not CLOTH_FOLLOW */
+                pObj->m_ObjFlag &= ~(u32)(cObj::CLOTH_RESET | cObj::CLOTH_FOLLOW);
             }
         }
     }

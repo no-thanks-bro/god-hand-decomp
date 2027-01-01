@@ -62,7 +62,7 @@ int cOl2c::Initialize() {
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
     bitOn(m_OmFlag, 7);
     bitOn(m_OmFlag, OM_FLAG_TARGET);
-    bitOn(m_GameObjFlag, 4);
+    bitOn(m_GameObjFlag, GAMEOBJ_HIDE);
     return 1;
 }
 

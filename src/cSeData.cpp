@@ -382,7 +382,7 @@ int cSe::Play(SDE_ISS_TBL *pTbl) {
             pTbl->m_SrdVol = (s16)(pTbl->m_SrdVol * 0.3f);
         }
     }
-    if (!(Sys.m_Flag58c[0] & 0x80000000)) {
+    if (!(Sys.m_Flag58c[0] & cSys::MASK58C_NO_GAME)) {
         if (m_pObj && ((cGameObj *)m_pObj)->m_MotionSpeed < 1.0f && (m_SlowAttr & SLOW_ON)) {
             m_Attr |= ATTR_SLOW;
         }
@@ -444,7 +444,7 @@ int cSe::SetParam(SDE_ISS_TBL *pTbl) {
             return 0;
         }
         m_Flag |= FLAG_CHANGE;
-        pTbl->m_SetFlag = 0xF;
+        pTbl->m_SetFlag = SDE_ISS_TBL::CHANGE_STE_VOL | SDE_ISS_TBL::CHANGE_SRD_VOL | SDE_ISS_TBL::CHANGE_PAN | SDE_ISS_TBL::CHANGE_PITCH;
         break;
     case KIND_DIR:
         GetDistDir(m_Pos, 0, &dir);
@@ -455,19 +455,19 @@ int cSe::SetParam(SDE_ISS_TBL *pTbl) {
             return 0;
         }
         m_Flag |= FLAG_CHANGE;
-        pTbl->m_SetFlag = 0xF;
+        pTbl->m_SetFlag = SDE_ISS_TBL::CHANGE_STE_VOL | SDE_ISS_TBL::CHANGE_SRD_VOL | SDE_ISS_TBL::CHANGE_PAN | SDE_ISS_TBL::CHANGE_PITCH;
         break;
     }
     if (m_AttrBit.m_Vol1 && !m_AttrBit.m_Vol2) {
         pTbl->m_SteVol = (s16)(pTbl->m_SteVol * Snd.m_Vol[1]);
         pTbl->m_SrdVol = (s16)(pTbl->m_SrdVol * Snd.m_Vol[1]);
-        pTbl->m_SetFlag |= 0xB;
+        pTbl->m_SetFlag |= SDE_ISS_TBL::CHANGE_STE_VOL | SDE_ISS_TBL::CHANGE_SRD_VOL | SDE_ISS_TBL::CHANGE_PITCH;
         m_Flag |= FLAG_CHANGE;
     }
     if (m_Attr & ATTR_VOL_4) {
         pTbl->m_SteVol = (s16)(pTbl->m_SteVol * Snd.m_Vol[4]);
         pTbl->m_SrdVol = (s16)(pTbl->m_SrdVol * Snd.m_Vol[4]);
-        pTbl->m_SetFlag |= 0xB;
+        pTbl->m_SetFlag |= SDE_ISS_TBL::CHANGE_STE_VOL | SDE_ISS_TBL::CHANGE_SRD_VOL | SDE_ISS_TBL::CHANGE_PITCH;
         m_Flag |= FLAG_CHANGE;
     }
     if (m_Attr & ATTR_SLOW) {
@@ -480,11 +480,11 @@ int cSe::SetParam(SDE_ISS_TBL *pTbl) {
             m_SteVol = pTbl->m_SteVol = 0;
             m_SrdVol = pTbl->m_SrdVol = 0;
         }
-        pTbl->m_SetFlag |= 0xB;
+        pTbl->m_SetFlag |= SDE_ISS_TBL::CHANGE_STE_VOL | SDE_ISS_TBL::CHANGE_SRD_VOL | SDE_ISS_TBL::CHANGE_PITCH;
         m_Flag |= FLAG_CHANGE;
     } else if (m_AttrBit.m_Loud || m_AttrBit.m_Silent) {
         if (m_SteVol != pTbl->m_SteVol || m_SrdVol != pTbl->m_SrdVol) {
-            pTbl->m_SetFlag |= 0xB;
+            pTbl->m_SetFlag |= SDE_ISS_TBL::CHANGE_STE_VOL | SDE_ISS_TBL::CHANGE_SRD_VOL | SDE_ISS_TBL::CHANGE_PITCH;
             m_Flag |= FLAG_CHANGE;
         }
     }
@@ -492,10 +492,10 @@ int cSe::SetParam(SDE_ISS_TBL *pTbl) {
         if (HideModelMgr::g_Singleton.isHitHidden(cVec(*(cVec *)m_Pos), cVec(*(cVec *)Snd.getListenerPos()))) {
             m_SteVol = pTbl->m_SteVol = (s16)(pTbl->m_SteVol * 0.3f);
             m_SrdVol = pTbl->m_SrdVol = (s16)(pTbl->m_SrdVol * 0.3f);
-            pTbl->m_SetFlag |= 0xB;
+            pTbl->m_SetFlag |= SDE_ISS_TBL::CHANGE_STE_VOL | SDE_ISS_TBL::CHANGE_SRD_VOL | SDE_ISS_TBL::CHANGE_PITCH;
             m_Flag |= FLAG_CHANGE;
         } else if (m_SteVol != pTbl->m_SteVol || m_SrdVol != pTbl->m_SrdVol) {
-            pTbl->m_SetFlag |= 0xB;
+            pTbl->m_SetFlag |= SDE_ISS_TBL::CHANGE_STE_VOL | SDE_ISS_TBL::CHANGE_SRD_VOL | SDE_ISS_TBL::CHANGE_PITCH;
             m_Flag |= FLAG_CHANGE;
         }
     }
@@ -686,7 +686,7 @@ int cSeData::Load(int no, char *name) {
     char path[64];
 
     if (m_State != STATE_FREE) {
-        if (!(Sys.m_Flag58c[0] & 0x80000000)) {
+        if (!(Sys.m_Flag58c[0] & cSys::MASK58C_NO_GAME)) {
             return 0;
         }
         Release();
@@ -775,7 +775,7 @@ int cSeData::SendSpu() {
         if (!m_SpuAdrs) {
             return 0;
         }
-        if (Sys.m_Flag58c[2] & 0x10000000) {
+        if (Sys.m_Flag58c[2] & cSys::FLAG594_PRINT_SPU) {
             printf("spu2Trans() alloc [ID = %04x] [blk = %d] [size = 0x%08X]\n", m_Id, m_No, m_pData->m_SpuSize);
         }
         m_SpuSendId = SndTransferList.SendSpu(pSpu, m_SpuAdrs, m_pData->m_SpuSize);

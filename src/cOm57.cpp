@@ -52,7 +52,7 @@ int cOm57::Initialize() {
             }
         }
     }
-    bitOn(m_GameObjFlag, 4);
+    bitOn(m_GameObjFlag, GAMEOBJ_HIDE);
     return 1;
 }
 

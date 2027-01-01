@@ -319,7 +319,7 @@ void esp03::Trans() {
     pRegs->gif = SCE_GIF_SET_TAG(7, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
     pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
     pRegs->gifRegs[1] = 0;
-    if (m_Flag & 0x1000) {
+    if (m_Flag & FLAG_NO_DEPTH_TEST) {
         pRegs->test.data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 1);
     } else {
         pRegs->test.data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 2);

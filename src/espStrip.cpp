@@ -186,7 +186,7 @@ void espStrip::Trans() {
         pRegs->gif = SCE_GIF_SET_TAG(7, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
         pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pRegs->gifRegs[1] = 0;
-        if (m_Flag & 0x1000) {
+        if (m_Flag & FLAG_NO_DEPTH_TEST) {
             pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
         } else {
             pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
@@ -199,7 +199,7 @@ void espStrip::Trans() {
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
-        if (m_pEst->m_Flag2 & 0x1000) {
+        if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
             pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
         } else {
             pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
@@ -214,7 +214,7 @@ void espStrip::Trans() {
         }
         pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
         pRegs->rgbaq.addr = SCE_GS_RGBAQ;
-        bool isMasked = isFlagClear(m_Flag, 0x80000);
+        bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
         pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_COLOR_PACKET::POINTS *pPoints = &pPacket->points;
@@ -393,7 +393,7 @@ void espStrip::Trans() {
         pRegs->gif = SCE_GIF_SET_TAG(7, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
         pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pRegs->gifRegs[1] = 0;
-        if (m_Flag & 0x1000) {
+        if (m_Flag & FLAG_NO_DEPTH_TEST) {
             pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
         } else {
             pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
@@ -406,7 +406,7 @@ void espStrip::Trans() {
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
-        if (m_pEst->m_Flag2 & 0x1000) {
+        if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
             pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
         } else {
             pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
@@ -429,7 +429,7 @@ void espStrip::Trans() {
         }
         pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
         pRegs->rgbaq.addr = SCE_GS_RGBAQ;
-        bool isMasked = isFlagClear(m_Flag, 0x80000);
+        bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
         pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_PACKET::POINTS *pPoints = &pPacket->points;
@@ -625,7 +625,7 @@ void espStrip::TransSmooth() {
         pRegs->gif = SCE_GIF_SET_TAG(7, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
         pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pRegs->gifRegs[1] = 0;
-        if (m_Flag & 0x1000) {
+        if (m_Flag & FLAG_NO_DEPTH_TEST) {
             pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
         } else {
             pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
@@ -640,7 +640,7 @@ void espStrip::TransSmooth() {
         pRegs->tex0.addr = SCE_GS_TEX0_1;
         ESP_COLOR color = m_Color * 128.0f;
         color.clamp(0.0f, 255.0f);
-        if (m_pEst->m_Flag2 & 0x1000) {
+        if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
             pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
         } else {
             pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
@@ -653,7 +653,7 @@ void espStrip::TransSmooth() {
         }
         pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
         pRegs->rgbaq.addr = SCE_GS_RGBAQ;
-        bool isMasked = isFlagClear(m_Flag, 0x80000);
+        bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
         pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_COLOR_PACKET::POINTS *pPoints = &pPacket->points;
@@ -841,7 +841,7 @@ void espStrip::TransSmooth() {
         pRegs->gif = SCE_GIF_SET_TAG(7, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
         pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pRegs->gifRegs[1] = 0;
-        if (m_Flag & 0x1000) {
+        if (m_Flag & FLAG_NO_DEPTH_TEST) {
             pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
         } else {
             pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
@@ -856,7 +856,7 @@ void espStrip::TransSmooth() {
         pRegs->tex0.addr = SCE_GS_TEX0_1;
         ESP_COLOR color = m_Color * 128.0f;
         color.clamp(0.0f, 255.0f);
-        if (m_pEst->m_Flag2 & 0x1000) {
+        if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
             pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
         } else {
             pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
@@ -869,7 +869,7 @@ void espStrip::TransSmooth() {
         }
         pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
         pRegs->rgbaq.addr = SCE_GS_RGBAQ;
-        bool isMasked = isFlagClear(m_Flag, 0x80000);
+        bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
         pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_PACKET::POINTS *pPoints = &pPacket->points;

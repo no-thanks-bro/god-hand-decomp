@@ -349,7 +349,7 @@ void cSnd::SeFadeOutScene() {
 
 void cSnd::DieDemoStart() {
     for (cBgm *p = m_pBgmTop; p; p = p->m_pNext) {
-        p->m_Flag |= 0x10000;
+        p->m_Flag |= cBgm::FLAG_OFF_DIE;
         p->FadeOut(180.0f);
     }
     m_SuspendFlag2 |= SUSPEND_DIE;
@@ -406,8 +406,8 @@ void cSnd::EndRoom() {
 void cSnd::FadeOutRoom() {
     m_SuspendFlag2 |= SUSPEND_FADE_OUT;
     m_SuspendFlag |= SUSPEND_FADE_OUT;
-    m_SuspendFlag2 &= ~0x200000;
-    m_SuspendFlag &= ~0x200000;
+    m_SuspendFlag2 &= ~SUSPEND_ROOM_BGM;
+    m_SuspendFlag &= ~SUSPEND_ROOM_BGM;
     m_SuspendFlag2 &= ~SUSPEND_DIE;
     m_SuspendFlag &= ~SUSPEND_DIE;
     m_SuspendFlag2 &= ~0x80000;
@@ -422,7 +422,7 @@ void cSnd::FadeOutRoom() {
         p->Stop();
     }
     for (cBgm *p = m_pBgmTop; p; p = p->m_pNext) {
-        if (p->GetUser(3) || p->GetUser(5) || (p->m_Flag & 0x10000)) {
+        if (p->GetUser(3) || p->GetUser(5) || (p->m_Flag & cBgm::FLAG_OFF_DIE)) {
             p->FadeOut(20.0f);
             p->m_Flag |= cBgm::FLAG_STOP;
         } else {
@@ -515,7 +515,7 @@ int cSnd::CheckSeArea(f32 *pos) {
 }
 
 void cSnd::MoveVol() {
-    if (Sys.m_Flag5e4[0] & 0x8000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_SUB_SCR) {
         SetVol(1, 0.0f, 0.1f);
         SetVol(2, 0.45f, 0.1f);
         if (getSubScr()->isFirst()) {
@@ -582,7 +582,7 @@ void cSnd::SetSescr(u32 *data) {
 }
 
 void cSnd::MoveSescr() {
-    if (Sys.m_Flag58c[0] & 0x80000000) {
+    if (Sys.m_Flag58c[0] & cSys::MASK58C_NO_GAME) {
         return;
     }
     if (!m_pSescrData || !m_pSescrTop || !Getplayer()) {
@@ -616,7 +616,7 @@ void cSnd::EmDataRelease() {
 }
 
 int cSnd::SeDataLoad(eObjId id) {
-    if (Sys.m_Flag5e4[0] & 0x20000000) {
+    if (Sys.m_Flag5e4[0] & cSys::MASK5E4_EVENT) {
         return -1;
     }
     if ((u32)(id - 0x200) < 0xFF) {

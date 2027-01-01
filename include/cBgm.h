@@ -47,8 +47,17 @@ public:
         FLAG_OUT_TIME = 0x4,      /* m_OutTime counts, for this frame */
         FLAG_LEVEL_SET = 0x8,     /* the level is that of cSnd::SetBgmLevel */
         FLAG_STOP = 0x100,
+        /* it was made silent, and may go on when the cause is over. GUESS: the names of the next eight */
+        FLAG_OFF_ALL = 0x800,     /* cSnd::BgmEvAllSuspend */
+        FLAG_OFF_EVENT = 0x1000,  /* a scene has its own music */
+        FLAG_OFF_AREA = 0x4000,   /* an area has its own music, BGM_HIT::m_IsAlone */
+        FLAG_OFF_DIE = 0x10000,   /* the player has died */
+        FLAG_LOW = 0x20000,       /* the music of the room is quieter, cSnd::SUSPEND_START */
+        FLAG_LOW_END = 0x40000,   /* and as loud as before */
         FLAG_SUSPEND_0 = 0x80000,
         FLAG_SUSPEND_1 = 0x100000,
+        FLAG_RESUME_0 = 0x200000, /* goes on after FLAG_SUSPEND_0; nothing asks for it and the next one */
+        FLAG_RESUME_1 = 0x400000,
         FLAG_SUSPEND = FLAG_SUSPEND_0 | FLAG_SUSPEND_1,
         FLAG_HOLD = 0x1FF00       /* with one of these it does not begin */
     };

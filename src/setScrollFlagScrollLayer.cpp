@@ -727,7 +727,7 @@ void SetActionJumpDown() {
         from *= pPl->m_Mtx;
         to *= pPl->m_Mtx;
         AK_HIT_INFO *pInfo;
-        if (ChkLine(from, to, &hit, &normal, 1, 0, &pInfo, 1, 0, 0, 0, 0, true) && (pInfo->m_Flag & 0x20)) {
+        if (ChkLine(from, to, &hit, &normal, 1, 0, &pInfo, 1, 0, 0, 0, 0, true) && (pInfo->m_Flag & AK_HIT_INFO::FLAG_CLIMB)) {
             cMatrix mtx;
             cVec pos;
             f32 ang = capVu0Atan2(-normal.x, -normal.z);

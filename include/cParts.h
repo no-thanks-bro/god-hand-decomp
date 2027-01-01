@@ -39,6 +39,8 @@ public:
         PARTS_IK_LOCAL = 21,     /* IK: the place counts from the model */
         PARTS_IK_ON = 22,        /* IK works in this frame */
         PARTS_NO_BLEND = 20,     /* m_BlendMtx does not count */
+        PARTS_CAMERA_EYE = 24,   /* of a camera: a mirrored motion does not turn it. GUESS: the names of this one and the next */
+        PARTS_CAMERA_TARGET = 25,
         PARTS_NO_MIRROR = 23     /* m_pLinked is not used for a mirrored motion */
     };
 

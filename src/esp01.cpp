@@ -199,18 +199,18 @@ void esp01::draw() {
     g_pEspGifTag = 0;
     u64 *pReg = &pPacket->gif;
     putGifTag(pReg, SCE_GIF_SET_TAG(6, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
-    if (m_pEst->m_Flag2 & EST_DATA::FLAG2_1000) {
+    if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
         putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0));
     } else {
         putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000));
     }
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
-    if (m_Flag & 0x1000 || m_Layer == 4) {
+    if (m_Flag & FLAG_NO_DEPTH_TEST || m_Layer == 4) {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1));
     } else {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2));
     }
-    bool isMasked = isFlagClear(m_Flag, 0x80000);
+    bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
     putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked));
     setAlphaReg((PACKET_REG *)pReg);
     pReg += 2;

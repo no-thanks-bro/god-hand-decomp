@@ -133,13 +133,13 @@ int esp20::setup(tagEFF_PARAM *pParam) {
     if (m_Flag & FLAG_NO_DEPTH_WRITE) {
         m_pModel->setTestReg(SCE_GS_SET_TEST(1, 0, 1, 1, 0, 0, 1, 2));
     }
-    if (m_Flag & 0x2000) {
-        if (m_Flag & 0x4000) {
+    if (m_Flag & FLAG_OT_2) {
+        if (m_Flag & FLAG_OT_5) {
             m_pModel->setOt(3, 1);
         } else {
             m_pModel->setOt(3, 2);
         }
-    } else if (m_Flag & 0x4000) {
+    } else if (m_Flag & FLAG_OT_5) {
         m_pModel->setOt(3, 5);
     }
     if (m_MotionNo) {

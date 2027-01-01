@@ -28,7 +28,7 @@ cOm53::~cOm53() {
 
 int cOm53::Initialize() {
     cOmBase::Initialize();
-    bitOn(m_GameObjFlag, 0);
+    bitOn(m_GameObjFlag, GAMEOBJ_CLIP_0);
     setRiseWaitTime(450);
     setDownPos(0.0f);
     m_DoorStep = DOOR_CLOSED;
@@ -64,7 +64,7 @@ void cOm53::R1_ride() {
     switch (m_Rno2) {
     case RIDE_INIT:
         m_UpPos = m_pPos->y;
-        bitOff(m_GameObjFlag, 0);
+        bitOff(m_GameObjFlag, GAMEOBJ_CLIP_0);
         if (m_DownPos == 0.0f) {
             cVec to = *m_pPos;
             cVec hit;
@@ -102,7 +102,7 @@ void cOm53::R1_ride() {
     case RIDE_UP:
         m_pPos->y += 0.1f;
         if (m_pPos->y >= m_UpPos) {
-            bitOn(m_GameObjFlag, 0);
+            bitOn(m_GameObjFlag, GAMEOBJ_CLIP_0);
             m_Rno1 = R1_STAY;
             m_Rno2 = 0;
             m_Rno3 = 0;

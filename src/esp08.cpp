@@ -143,7 +143,7 @@ void esp08::draw() {
     if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(FLAG_OWN_ALPHA)) {
         return;
     }
-    if (m_Flag & 0x200) {
+    if (m_Flag & FLAG_SCREEN_SIZE) {
         return;
     }
     int z = 0;
@@ -278,12 +278,12 @@ void esp08::draw() {
     g_pEspGifTag = 0;
     putGifTag(pReg, SCE_GIF_SET_TAG(5, 0, 1, (u64)isShaded << 3 | SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
-    if (m_Flag & 0x1000) {
+    if (m_Flag & FLAG_NO_DEPTH_TEST) {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1));
     } else {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2));
     }
-    bool isMasked = isFlagClear(m_Flag, 0x80000);
+    bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
     putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked));
     setAlphaReg((PACKET_REG *)pReg);
     pReg += 2;

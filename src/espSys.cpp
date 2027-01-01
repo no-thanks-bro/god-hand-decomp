@@ -456,7 +456,7 @@ void VanishEffect(eEffDataType type, eEffId id, eEspEraseMode mode, u8 frame, bo
 int createEmitters(u32 num, EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PARAM *pParam, int type, int ownerId, u16 effId);
 
 int SetEffect(eEffDataType type, eEffId id, cObj *pObj, tagEFF_PARAM *pParam, int ownerId, cObj *pOwner) {
-    if ((Sys.m_StopFlag[0] & 0x10000000) || (id == eEffId_0 && type != eEffDataType_Sst)) {
+    if ((Sys.m_StopFlag[0] & cSys::STOPFLAG_EFFECT) || (id == eEffId_0 && type != eEffDataType_Sst)) {
         return 1;
     }
     if (pOwner == EFF_OWNER_SAME) {

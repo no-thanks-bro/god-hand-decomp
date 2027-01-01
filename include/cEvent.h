@@ -164,7 +164,7 @@ public:
 
     /* after the scene that was reserved: goes to the room or the point that belongs to it */
     void beginReserveJump() {
-        m_pReserve->m_Flag &= 0xFFFFFFFE;
+        m_pReserve->m_Flag &= ~(u32)(1 << EVENT_RESERVE::RESERVE_ON);
         if (isSetReserveEventPosition()) {
             if (Sys.m_RoomNo != m_pReserve->m_RoomNo) {
                 if (isSetReserveEventSaveEnable2()) {

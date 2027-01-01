@@ -101,7 +101,8 @@ void IK::setMotion(cObjBase *pObj, MOTION_DATA *pMotion) {
     for (int i = 0; i < pObj->getPartsNum(); i++) {
         cParts *pParts = pObj->getParts(i);
         pParts->m_Length = 0.0f;
-        pParts->m_PartsFlag &= ~0x4FE008; /* all that belongs to IK, and PARTS_NO_CALC_LOCAL */
+        pParts->m_PartsFlag &= ~(1 << cParts::PARTS_NO_CALC_LOCAL | 1 << cParts::PARTS_IK | 1 << cParts::PARTS_IK_PLACE | 1 << cParts::PARTS_RESET_ROT |
+                                  cParts::PARTS_LINE_MASK | 1 << cParts::PARTS_IK_ON);
     }
     for (int i = 0; i < pObj->getPartsNum(); i++) {
         cParts *pFirst = pObj->getParts(i);

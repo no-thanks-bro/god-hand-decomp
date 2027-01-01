@@ -1224,7 +1224,7 @@ cEmBase *cEmManage::SearchEma2(const cVec &pos, f32 range) {
 }
 
 void cEmManage::SetBigHitEff() {
-    if (Sys.m_Flag58c[1] & 0x800) {
+    if (Sys.m_Flag58c[1] & cSys::FLAG590_NO_BIG_HIT) {
         return;
     }
     if (CkBigHitEffWait()) {

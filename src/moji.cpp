@@ -212,7 +212,7 @@ void initMoji() {
     s_Work.m_Width = MOJI_SIZE;
     s_Work.m_Height = MOJI_SIZE;
     s_Work.m_pTim2 = _MemoryAlloc(0x1000, 0x40, SystemHeap);
-    if (!(Sys.m_Flag58c[2] & 0x4000)) {
+    if (!(Sys.m_Flag58c[2] & cSys::FLAG594_MOJI_2)) {
         Dir.read("/etc/moji8.tm2", s_Work.m_pTim2);
     } else {
         Dir.read("/etc/moji81.tm2", s_Work.m_pTim2);

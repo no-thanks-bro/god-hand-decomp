@@ -453,10 +453,10 @@ void cSnd::MoveRoomBgm() {
                     if (bgm->m_Flag & cBgm::FLAG_SUSPEND) {
                         found = 1;
                         if (bgm->m_Flag & cBgm::FLAG_SUSPEND_1) {
-                            bgm->Resume(0x400000, cBgm::FLAG_SUSPEND_1, 15.0f);
+                            bgm->Resume(cBgm::FLAG_RESUME_1, cBgm::FLAG_SUSPEND_1, 15.0f);
                         }
                         if (bgm->m_Flag & cBgm::FLAG_SUSPEND_0) {
-                            bgm->Resume(0x200000, cBgm::FLAG_SUSPEND_0, 40.0f);
+                            bgm->Resume(cBgm::FLAG_RESUME_0, cBgm::FLAG_SUSPEND_0, 40.0f);
                         }
                     }
                 }
@@ -499,20 +499,20 @@ void cSnd::MoveRoomBgm() {
     if (m_SuspendFlag & SUSPEND_START) {
         for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
             if (bgm->m_Step != cBgm::STEP_FADE_OUT && bgm->m_BgmNo == m_RoomBgmNo) {
-                if (!checkFlag(bgm, cBgm::FLAG_SUSPEND_0) && !checkFlag(bgm, 0x20000)) {
+                if (!checkFlag(bgm, cBgm::FLAG_SUSPEND_0) && !checkFlag(bgm, cBgm::FLAG_LOW)) {
                     bgm->Fade(0.2f, 10.0f);
-                    bgm->m_Flag |= 0x20000;
-                    bgm->ClearFlag(0x40000);
+                    bgm->m_Flag |= cBgm::FLAG_LOW;
+                    bgm->ClearFlag(cBgm::FLAG_LOW_END);
                 }
             }
         }
     } else {
         for (bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
             if (bgm->m_Step != cBgm::STEP_FADE_OUT && bgm->m_BgmNo == m_RoomBgmNo) {
-                if (!checkFlag(bgm, cBgm::FLAG_SUSPEND_0) && !checkFlag(bgm, 0x40000)) {
+                if (!checkFlag(bgm, cBgm::FLAG_SUSPEND_0) && !checkFlag(bgm, cBgm::FLAG_LOW_END)) {
                     bgm->Fade(1.0f, 10.0f);
-                    bgm->m_Flag |= 0x40000;
-                    bgm->ClearFlag(0x20000);
+                    bgm->m_Flag |= cBgm::FLAG_LOW_END;
+                    bgm->ClearFlag(cBgm::FLAG_LOW);
                 }
             }
         }
@@ -530,7 +530,7 @@ void cSnd::BattleBgmAllPause(f32 time) {
 void cSnd::BattleBgmAllPauseOff(f32 time) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         if (bgm->m_Step != cBgm::STEP_FADE_OUT && (bgm->m_Flag & cBgm::FLAG_SUSPEND_1)) {
-            bgm->Resume(0x400000, cBgm::FLAG_SUSPEND_1, time);
+            bgm->Resume(cBgm::FLAG_RESUME_1, cBgm::FLAG_SUSPEND_1, time);
         }
     }
 }
@@ -566,7 +566,7 @@ void cSnd::BgmEventStart(eBgmReqNo no, int prm0, int prm1) {
                 continue;
             }
             if (p != bgm && checkFlag(p, cBgm::FLAG_STANDBY) != 1) {
-                p->m_Flag |= 0x1000;
+                p->m_Flag |= cBgm::FLAG_OFF_EVENT;
                 if (p->m_Step != cBgm::STEP_FADE_OUT) {
                     p->FadeOut(10.0f);
                 }
@@ -593,8 +593,8 @@ void cSnd::BgmEventStop(bool isKeepEvent) {
             if (isKeepEvent != true) {
                 bgm->FadeOut(0.0f);
             }
-        } else if (bgm->m_Flag & 0x1000) {
-            bgm->ClearFlag(0x1000);
+        } else if (bgm->m_Flag & cBgm::FLAG_OFF_EVENT) {
+            bgm->ClearFlag(cBgm::FLAG_OFF_EVENT);
             if (!(bgm->m_Flag & cBgm::FLAG_HOLD) && bgm->m_Step != cBgm::STEP_FADE_OUT) {
                 bgm->FadeIn(15.0f);
             }
@@ -740,15 +740,15 @@ void cSnd::BgmEvFadeSet(eBgmPt pt, eBgmReqNo no, f32 vol, f32 time, f32 outRate)
 
 void cSnd::BgmEvAllSuspend(f32 time) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
-        bgm->m_Flag |= 0x800;
+        bgm->m_Flag |= cBgm::FLAG_OFF_ALL;
         bgm->FadeOut(time);
     }
 }
 
 void cSnd::BgmEvAllSignal(f32 time) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
-        if (bgm->m_Flag & 0x800) {
-            bgm->ClearFlag(0x800);
+        if (bgm->m_Flag & cBgm::FLAG_OFF_ALL) {
+            bgm->ClearFlag(cBgm::FLAG_OFF_ALL);
             if (!(bgm->m_Flag & cBgm::FLAG_HOLD) && bgm->m_Step != cBgm::STEP_FADE_OUT) {
                 bgm->FadeIn(time);
             }
@@ -908,7 +908,7 @@ void cSnd::MoveBgmHit() {
                     if (pHit->m_IsAlone) {
                         for (cBgm *p = m_pBgmTop; p; p = p->m_pNext) {
                             if (p != bgm) {
-                                p->m_Flag |= 0x4000;
+                                p->m_Flag |= cBgm::FLAG_OFF_AREA;
                                 if (p->m_Step != cBgm::STEP_FADE_OUT) {
                                     p->FadeOut(pHit->m_FadeTime);
                                 }
@@ -983,8 +983,8 @@ void cSnd::MoveBgmHit() {
                 }
                 if (pHit->m_IsAlone) {
                     for (cBgm *p = m_pBgmTop; p; p = p->m_pNext) {
-                        if (p != bgm && (p->m_Flag & 0x4000)) {
-                            p->ClearFlag(0x4000);
+                        if (p != bgm && (p->m_Flag & cBgm::FLAG_OFF_AREA)) {
+                            p->ClearFlag(cBgm::FLAG_OFF_AREA);
                             if (!(p->m_Flag & cBgm::FLAG_HOLD) && p->m_Step != cBgm::STEP_FADE_OUT) {
                                 p->FadeIn(pHit->m_FadeTime);
                             }
@@ -992,7 +992,7 @@ void cSnd::MoveBgmHit() {
                     }
                 }
                 if (bgm) {
-                    bgm->clearFlag(8);
+                    bgm->clearFlag(cBgm::FLAG_LEVEL_SET);
                     bgm->FadeOut(pHit->m_FadeTime);
                 }
             }

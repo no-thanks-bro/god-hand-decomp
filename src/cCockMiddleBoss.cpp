@@ -376,7 +376,7 @@ void cCockMiddleBoss::trans() {
     if (flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
         return;
     }
-    if (Sys.m_Flag58c[0] & 0x80000000) {
+    if (Sys.m_Flag58c[0] & cSys::MASK58C_NO_GAME) {
         return;
     }
     if (!(m_Flag & FLAG_SHOW)) {

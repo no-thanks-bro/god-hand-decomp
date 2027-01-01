@@ -379,8 +379,8 @@ void calcMotion(cObjBase *pObj) {
             swap = isFlagClear(pParts->m_PartsFlag, 1 << cParts::PARTS_NO_MIRROR);
         }
         int turn = 0;
-        if (mirror && pOwn->m_pLinked && isFlagClear(pOwn->m_PartsFlag, 1 << cParts::PARTS_NO_MIRROR) && isFlagClear(pOwn->m_PartsFlag, 0x2000000)) {
-            turn = isFlagClear(pOwn->m_PartsFlag, 0x1000000);
+        if (mirror && pOwn->m_pLinked && isFlagClear(pOwn->m_PartsFlag, 1 << cParts::PARTS_NO_MIRROR) && isFlagClear(pOwn->m_PartsFlag, 1 << cParts::PARTS_CAMERA_TARGET)) {
+            turn = isFlagClear(pOwn->m_PartsFlag, 1 << cParts::PARTS_CAMERA_EYE);
         }
         if (swap) {
             pParts = pOwn->m_pLinked;
@@ -754,7 +754,7 @@ void initMotionCurves(cObjBase *pObj) {
         cParts *pParts = pOwn;
         int swap = 0;
         if (mirror && pParts->m_pLinked) {
-            swap = isFlagClear(pParts->m_PartsFlag, 0x800000);
+            swap = isFlagClear(pParts->m_PartsFlag, 1 << cParts::PARTS_NO_MIRROR);
         }
         if (swap) {
             pParts = pOwn->m_pLinked;

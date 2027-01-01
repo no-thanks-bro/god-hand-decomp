@@ -40,7 +40,7 @@ void cHeatSys::AddHeatGage(f32 value, u32 force) {
         value *= 1.25f;
     }
     if (value >= 120.0f) {
-        Cockpit->m_PlBar.m_Flag |= 0x1000000;
+        Cockpit->m_PlBar.m_Flag |= cCockPlBar::FLAG_HEAT_UP;
     }
     if (Sys.m_RoomNo == 0x801) {
         value *= 1.25f;

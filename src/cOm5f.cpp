@@ -15,7 +15,7 @@ int cOm5f::Initialize() {
     setObjCollision();
     cOmDoor2::Initialize();
     setOpenHeight(2.5f);
-    m_GameObjFlag |= 0x10;
+    m_GameObjFlag |= 1 << GAMEOBJ_HIDE;
     return 1;
 }
 

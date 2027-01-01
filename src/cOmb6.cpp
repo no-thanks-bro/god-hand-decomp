@@ -63,8 +63,8 @@ void cOmb6::Move() {
 }
 
 void cOmb6::R0_move() {
-    if (!(m_ShotFlag & 0x80000000)) {
-        m_ModelFlag &= ~2;
+    if (!(m_ShotFlag & (1 << SHOT_FLAG_HIDE))) {
+        m_ModelFlag &= ~MODEL_NO_CLIP_OUT;
     }
     switch (m_Rno1) {
     case MOVE_INIT:
@@ -75,8 +75,8 @@ void cOmb6::R0_move() {
         m_Rno3 = 0;
     case MOVE_WAIT:
         if (!bitTest(m_OmFlag, OM_FLAG_ACTIVE)) {
-            if (m_ShotFlag & 0x80000000) {
-                m_ModelFlag |= 2;
+            if (m_ShotFlag & (1 << SHOT_FLAG_HIDE)) {
+                m_ModelFlag |= MODEL_NO_CLIP_OUT;
             }
             break;
         }
@@ -148,12 +148,12 @@ void cOmb6::R0_move() {
         }
         break;
     case MOVE_HIT:
-        m_ModelFlag |= 2;
+        m_ModelFlag |= MODEL_NO_CLIP_OUT;
         if (--m_Timer < 0) {
             m_Rno1 = MOVE_INIT;
             m_Rno2 = 0;
             m_Rno3 = 0;
-            m_ModelFlag &= ~2;
+            m_ModelFlag &= ~MODEL_NO_CLIP_OUT;
         }
         break;
     }

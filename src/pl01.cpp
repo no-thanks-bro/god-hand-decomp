@@ -448,7 +448,7 @@ void pl01::moveCloth() {
         m_Cloth.m_Flag &= ~CLOTH_INFO::OWN_WIND;
         if (m_pParentObj && m_pParentObj->m_Id == OBJ_ID_PL00) {
             cPlBase *pPl = Getplayer();
-            if (pPl->m_SeqFlag & 0x800) {
+            if (pPl->m_SeqFlag & pl00::SEQ_WIND) {
                 cMatrix mtx;
                 cVec wind;
                 MtxInitRotY(mtx, pPl->m_Rot.y);

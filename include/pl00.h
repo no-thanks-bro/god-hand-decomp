@@ -147,11 +147,14 @@ public:
         SEQ_ATTACK1 = 0x1, /* the blow of setAttack1 can hit now */
         SEQ_ATTACK2 = 0x2,
         SEQ_ATTACK = SEQ_ATTACK1 | SEQ_ATTACK2,
+        SEQ_AIR = 0x4,      /* his feet are not on the ground */
+        SEQ_DOWN = 0x8,     /* he lies */
         SEQ_NEXT = 0x10,    /* the next blow of the combination can follow */
         SEQ_MOVE = 0x20,    /* he can walk again */
         SEQ_CANCEL = 0x40,  /* he can dodge */
         SEQ_CHARGE = 0x80,  /* here the blow waits as long as its button is held */
         SEQ_SLOW = 0x100,   /* the enemies move slower, for the moment of a hit */
+        SEQ_MOMENT = 0x200, /* the moment for what belongs to the motion: he goes on faster, speaks, dies */
         SEQ_NO_IK = 0x400,  /* the feet do not follow the ground */
         SEQ_WIND = 0x800,   /* his hair flies, pl01::moveCloth */
         SEQ_HAND_R2 = 0x1000, /* these four choose the meshes of his hands, setHandMesh: 1 and 2 of a side together are the number */

@@ -232,6 +232,7 @@ public:
     };
     enum { /* m_Flag5e4 by its value */
         MASK5E4_TITLE = 0x4000,
+        MASK5E4_ROOM_JUMP = 0x8000,
         MASK5E4_SOFT_EVENT_PLAY = 0x80000,
         MASK5E4_SUSPEND = 0x1000000,
         MASK5E4_DOOR_JUMP = 0x2000000,
@@ -296,6 +297,10 @@ public:
     };
     enum { /* m_Flag58c by its value */
         MASK58C_TEST = 0x200,
+        MASK58C_NO_GAME = 0x80000000,  /* m_Flag58c[0]: FLAG58C_NO_GAME */
+        FLAG590_NO_BIG_HIT = 0x800,    /* m_Flag58c[1]: no effect of cEmManage::SetBigHitEff. GUESS: the names of these three */
+        FLAG594_MOJI_2 = 0x4000,       /* m_Flag58c[2]: the other picture with the letters of moji.cpp */
+        FLAG594_PRINT_SPU = 0x10000000, /* m_Flag58c[2]: cSeData tells where the sounds go */
         FLAG594_E3 = 0x800
     };
 

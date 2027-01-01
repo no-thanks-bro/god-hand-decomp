@@ -35,7 +35,7 @@ int cOl02::Initialize() {
     m_BreakSe = 0;
     cOmScrfix::Initialize();
     EspSys.effDataRegist(eEffDataType_Ol02, (void *)DATA(3));
-    m_GameObjFlag |= 0x10;
+    m_GameObjFlag |= 1 << GAMEOBJ_HIDE;
     return 1;
 }
 

@@ -207,7 +207,7 @@ void esp18::Trans() {
     putGifTag(pReg, SCE_GIF_SET_TAG(27, 1, 1, SCE_GS_PRIM_TRIFAN | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
     putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 2));
-    bool isMasked = isFlagClear(m_Flag, 0x80000);
+    bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
     putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked));
     putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000));
     putGsReg(pReg, SCE_GS_TEXA, SCE_GS_SET_TEXA(0x80, 0, 0));

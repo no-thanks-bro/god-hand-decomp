@@ -593,7 +593,7 @@ void cMcLoad::complete() {
         bitOff(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
         m_SubStep = 1;
     case 1:
-        if (m_Count == 0 || (m_Count < 80 && (Sys.m_Key.m_Push & (0x8000000000 | KEY_MENU_DECIDE | KEY_MENU_CANCEL)))) {
+        if (m_Count == 0 || (m_Count < 80 && (Sys.m_Key.m_Push & (KEY_MENU_DECIDE2 | KEY_MENU_DECIDE | KEY_MENU_CANCEL)))) {
             bitOn(Sys.m_Flag584, cSys::FLAG584_LOADED);
             setLoadData();
             setEnd(1);

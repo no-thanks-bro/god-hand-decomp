@@ -71,7 +71,7 @@ struct EST_EMITTER {
 struct EST_DATA {
     enum eFlag
     {
-        FLAG_BIT_1000 = 1,            /* the bit 0x1000 of espBase::m_Flag */
+        FLAG_NO_DEPTH_TEST = 1,            /* espBase::FLAG_NO_DEPTH_TEST */
         FLAG_NO_DEPTH_WRITE = 8,      /* GUESS: the name */
         FLAG_ROT_RAND_Z = 0x10,
         FLAG_ROT_RAND_Y = 0x20,
@@ -105,7 +105,7 @@ struct EST_DATA {
     {
         FLAG2_NOT_IN_AREA = 0x400,    /* only drawn while the player is not in the area for it, espSys::m_IsInArea */
         FLAG2_ONLY_IN_AREA = 0x800,   /* only drawn while the player is in it */
-        FLAG2_1000 = 0x1000,          /* GUESS: also the alpha of the picture is drawn */
+        FLAG2_WRITE_ALPHA = 0x1000,          /* GUESS: also the alpha of the picture is drawn */
         FLAG2_OWN_SPEED = 0x2000,     /* espSys::m_SpeedRate does not count */
         FLAG2_COLOR_START_RAND = 0x4000,
         FLAG2_END_WITH_STATE = 0x8000, /* like the next one. GUESS: how they differ is open */
@@ -295,7 +295,9 @@ public:
         FLAG_SCREEN_SIZE = 0x200,  /* its size is one on the screen, the same at each distance. GUESS: the name */
         FLAG_LOOP_PAT = 0x400,     /* m_PatNo begins again at 0 */
         FLAG_STAY_PAT = 0x800,     /* m_PatNo stays at the last one */
-        FLAG_BIT_1000 = 0x1000,
+        FLAG_NO_DEPTH_TEST = 0x1000, /* also what stands in front does not hide it. GUESS: the names of these three */
+        FLAG_OT_2 = 0x2000,        /* drawn at the place 2 of the list OT_TYPE_3, with the next one at 1 */
+        FLAG_OT_5 = 0x4000,        /* at the place 5 */
         FLAG_DETACHED = 0x8000,    /* has left its parent */
         FLAG_DETACHED_POS = 0x100000, /* GUESS: the name; m_Speed is not turned when it leaves its parent */
         FLAG_NO_DEPTH_WRITE = 0x80000, /* GUESS: the name */
@@ -463,11 +465,11 @@ public:
             m_Flag &= ~FLAG_NO_DEPTH_WRITE;
         }
     }
-    void setBit1000(int on) {
+    void setNoDepthTest(int on) {
         if (on) {
-            m_Flag |= FLAG_BIT_1000;
+            m_Flag |= FLAG_NO_DEPTH_TEST;
         } else {
-            m_Flag &= ~FLAG_BIT_1000;
+            m_Flag &= ~FLAG_NO_DEPTH_TEST;
         }
     }
     void setStayPat(int on) {

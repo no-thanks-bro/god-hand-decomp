@@ -20,6 +20,13 @@ struct SDE_ISS_TBL {
     enum {
         LONG_NONE = 0xFFFF /* m_LongNo */
     };
+    /* bits of m_SetFlag: what a request changes. GUESS: the names */
+    enum {
+        CHANGE_STE_VOL = 0x1,
+        CHANGE_SRD_VOL = 0x2,
+        CHANGE_PAN = 0x4,
+        CHANGE_PITCH = 0x8
+    };
 
     short m_BlkNo;                /* 0x00 */
     short m_ReqNo;                /* 0x02 */
@@ -28,7 +35,7 @@ struct SDE_ISS_TBL {
     signed char m_ChMax;          /* 0x07: the last one, counted from the first */
     signed char m_Prio;           /* 0x08 */
     signed char m_SrdType;        /* 0x09 */
-    unsigned short m_SetFlag;     /* 0x0A: what a request changes: 1 volume, 2 surround volume, 4 pan, 8 pitch */
+    unsigned short m_SetFlag;     /* 0x0A: CHANGE_... */
     unsigned short m_Flag;        /* 0x0C */
     unsigned short m_Attr;        /* 0x0E */
     short m_SteVol;               /* 0x10 */

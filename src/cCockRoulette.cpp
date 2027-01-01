@@ -283,7 +283,7 @@ void cCockRoulette::moveSelect() {
     if (m_ScrollY < 1.0f) {
         m_pWork[4][WORK_BASE]->m_Flag |= 1 << cIDWork::NO_3;
     }
-    if (Sys.m_Key.m_Push & 0x0003010000000000UL) {
+    if (Sys.m_Key.m_Push & KEY_REEL_NEXT) {
         m_Rate = 1.0f;
         m_ScrollY = 32.0f;
         m_pWork[4][WORK_BASE]->offFlag(1 << cIDWork::NO_3);
@@ -353,7 +353,7 @@ void cCockRoulette::moveSelect() {
     if (next >= m_SkillNum) {
         next = 0;
     }
-    if ((Sys.m_Language == cSys::LANGUAGE_JP ? (Sys.m_Key.m_Push & 0x0000000800000000UL) : (Sys.m_Key.m_Push & 0x0000000A00000000UL)) || (m_Flag & FLAG_DECIDE)) {
+    if ((Sys.m_Language == cSys::LANGUAGE_JP ? (Sys.m_Key.m_Push & KEY_ACT_0) : (Sys.m_Key.m_Push & (KEY_ACT_0 | KEY_ACT_2))) || (m_Flag & FLAG_DECIDE)) {
         if (!(m_Used[next] & 1)) {
             m_Mode++;
             m_Step = 0;
