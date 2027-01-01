@@ -200,7 +200,7 @@ void cScrSpriteDraw::drawSprite(int no, u32 color, eSpriteRot rotType, f32 x, f3
     color = a << 24 | b << 16 | g << 8 | r;
     GP_FT4_WORK *p = (GP_FT4_WORK *)Gp_draw_polyFT4(pos, color, 1, (u32 *)(m_pTex[pData->m_TexNo] + (u32)m_pTex), STENCIL_COCKPIT_ADDR, 0x1CF0, &info, (eOtType)m_OtType, m_OtNo);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
 }
 
@@ -237,7 +237,7 @@ void cScrSpriteDraw::drawTex(u32 tex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0
         p = Gp_draw_spriteFT4(pos, color, 0, (u32 *)tex, STENCIL_COCKPIT_ADDR, 0x1CF0, &info, (eOtType)m_OtType, m_OtNo);
     }
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
 }
 
@@ -368,7 +368,7 @@ void cScrSpriteDraw::drawTexRot(u32 *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, 
     color = a << 24 | b << 16 | g << 8 | r;
     GP_FT4_WORK *p = (GP_FT4_WORK *)Gp_draw_polyFT4(pos, color, 1, pTex, STENCIL_COCKPIT_ADDR, 0x1CF0, &info, (eOtType)m_OtType, m_OtNo);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
 }
 
@@ -408,7 +408,7 @@ void cScrSpriteDraw::drawPolyF(f32 x, f32 y, f32 w, f32 h, u32 color) {
     colors[0] = colors[1] = colors[2] = colors[3] = color;
     GP_G4_WORK *p = (GP_G4_WORK *)Gp_draw_polyG4(pos, colors, 1, (eOtType)m_OtType, m_OtNo);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
 }
 
@@ -717,7 +717,7 @@ void cScrSpriteDraw::drawNumber(u32 digitNum, int num, f32 x, f32 y, f32 w, f32 
 void cScrSpriteDraw::clearZ(eOtType type, u32 no) {
     GP_INFO info;
     info.m_Flag = GP_INFO::TEST;
-    info.m_Test = SCE_GS_SET_TEST(1, 0, 0, 2, 0, 0, 1, 1);
+    info.m_Test = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_NEVER, 0, 2, 0, 0, 1, SCE_GS_ZALWAYS);
     f32 pos[4][4];
     pos[0][0] = 0.0f;
     pos[0][1] = 0.0f;
@@ -853,6 +853,6 @@ void drawTexRot(u32 *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, f32 u0, f32 v0, 
     info.m_Uv[3] = v1;
     GP_FT4_WORK *p = (GP_FT4_WORK *)Gp_draw_polyFT4(pos, color, 1, pTex, STENCIL_COCKPIT_ADDR, 0x1CF0, &info, otType, otNo);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
 }

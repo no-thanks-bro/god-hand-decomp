@@ -475,7 +475,7 @@ void cGame::waitDisc() {
         GP_INFO info;
         memset(&info, 0, sizeof(info));
         info.m_Flag |= GP_INFO::TEST;
-        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
         pos[0][0] = pos[1][0] = 0.0f;
         pos[0][1] = pos[2][1] = 0.0f;
         pos[2][0] = pos[3][0] = DISPLAY_WF;
@@ -518,7 +518,7 @@ void cGame::waitPad() {
         GP_INFO info;
         memset(&info, 0, sizeof(info));
         info.m_Flag |= GP_INFO::TEST;
-        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
         pos[0][0] = pos[1][0] = 0.0f;
         pos[0][1] = pos[2][1] = 0.0f;
         pos[2][0] = pos[3][0] = DISPLAY_WF;

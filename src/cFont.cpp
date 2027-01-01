@@ -229,7 +229,7 @@ void cFont::setTexture(u32 kind) {
     pPacket->head.gifRegs = SCE_GIF_PACKED_AD;
     pPacket->texflush.set(0xFF, SCE_GS_TEXFLUSH);
     pPacket->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
-    pPacket->test.set(SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1), SCE_GS_TEST_1);
+    pPacket->test.set(SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
     pPacket->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
     pPacket->tex0.set(*(u64 *)&tex0, SCE_GS_TEX0_1);
     pPacket->tex1.set(SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0), SCE_GS_TEX1_1);

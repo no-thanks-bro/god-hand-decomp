@@ -507,7 +507,7 @@ void cSubScr::transFade() {
     pos[3].set(513.0f, 449.0f, 0.0f, 1.0f);
     GP_POLY4_WORK *p = Gp_draw_poly4((const f32 (*)[4])pos, m_FadeColor.rgba, 1, &info, OT_TYPE_6, 5);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
     getScrDraw()->drawInit();
     getScrDraw()->m_OtType = OT_TYPE_7;

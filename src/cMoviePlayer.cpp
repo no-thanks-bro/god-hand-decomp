@@ -433,7 +433,7 @@ void cMoviePlayer::InitPacket(int no) {
     p++;
     p->set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0), SCE_GS_ALPHA_1);
     p++;
-    p->set(SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_1);
+    p->set(SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
     p++;
     p->set(SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0), SCE_GS_CLAMP_1);
     p++;

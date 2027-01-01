@@ -13,6 +13,10 @@
 #include "Sys.h"
 #include "texture.h"
 
+enum {
+    FILTER_CLUT_ADDR = 0x1C04 /* where the palettes of the filters lie in the memory of the GS. GUESS: the name */
+};
+
 /* one colour of a palette with the four parts n; eight and 64 of them in a row */
 #define CLUT_LEVEL(n) ((n) * 0x01010101u)
 #define CLUT_LEVEL_8(n) \
@@ -387,22 +391,22 @@ void classCFILTER_TAG::drawDepthAlpha() {
     u32 disp;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_COLCLAMP, 1);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(2, 2, 2, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(0x1F00, DISPLAY_W / 64, 0x3A, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 0, 0, 0));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(DISP_DEPTH_ADDR, DISPLAY_W / 64, SCE_GS_PSMZ16S, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 0, 0, 0));
     addReg(SCE_GS_TEX1_2, 0);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     for (int i = 0; i < DISPLAY_W / 64; i++) {
@@ -412,9 +416,9 @@ void classCFILTER_TAG::drawDepthAlpha() {
         addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 9, DISPLAY_H * 16 + 9));
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     }
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 2, 0x3FFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT16, 0x3FFF));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H * 2));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 2, 9, DISPLAY_TEX_TW + 1, 1, 1, 0, 0, 0, 0, 0));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMCT16, 9, DISPLAY_TEX_TW + 1, 1, 1, 0, 0, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H * 2));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -438,13 +442,13 @@ void classCFILTER_TAG::drawDepthAlpha() {
         printf(8, 8, i / 32 * 0x70 + 0x20, (i % 32 + 5) * 8, 2, 0x80FFFFFF, "%02x:%08x", i, FilClut);
     }
     endGif();
-    loadClut(0x1C04, FilClut);
+    loadClut(FILTER_CLUT_ADDR, FilClut);
     beginGif(0, SCE_GIF_PACKED_AD);
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 0, 0xFFFFFF));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFFFFFF));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -456,9 +460,9 @@ void classCFILTER_TAG::drawDepthAlpha() {
         FilClutLow[i] = FilClutLevel[(FilClutWork[i] + 0x20) & 0xFF] << 24;
     }
     endGif();
-    loadClut(0x1C04, FilClutLow);
+    loadClut(FILTER_CLUT_ADDR, FilClutLow);
     beginGif(0, SCE_GIF_PACKED_AD);
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int j = 1; j < 7; j++) {
         for (int i = 0; i < DISPLAY_W / 64; i++) {
             addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
@@ -468,9 +472,9 @@ void classCFILTER_TAG::drawDepthAlpha() {
             addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, j * 0x400 - 1));
         }
     }
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(disp / 32, DISPLAY_TEX_W / 64, 0, 0xFFFFFF));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 0, 0, 1));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(disp / 32, DISPLAY_TEX_W / 64, SCE_GS_PSMCT32, 0xFFFFFF));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 0, 0, 1));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_TEX_W / 2) * 16, (0x800 - DISPLAY_PIC_H / 2) * 16));
     for (int i = 0; i < DISPLAY_TEX_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_PIC_H - 1));
@@ -487,20 +491,20 @@ void classCFILTER_TAG::drawBlur() {
     u32 frame;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     }
     f32 q = 1.0f;
     m_IsLarge = 0;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(2, 2, 2, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 1, DISPLAY_H - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     addReg(SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(0, 0, 0, 0, *(u32 *)&q));
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
@@ -513,11 +517,11 @@ void classCFILTER_TAG::drawBlur() {
     }
     m_IsLarge ^= 1;
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, 2, 0x3FFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, SCE_GS_PSMCT16, 0x3FFF));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, 0x1FF, 0, 0x1FE));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H * 2));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 2, 8, FILTER_TH + 1, 1, 1, 0, 0, 0, 0, 0));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, SCE_GS_PSMCT16, 8, FILTER_TH + 1, 1, 1, 0, 0, 0, 0, 0));
     addReg(SCE_GS_TEX1_2, 0);
     for (int i = 0; i < DISPLAY_W / 128; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, FILTER_H * 2 - 1));
@@ -528,14 +532,14 @@ void classCFILTER_TAG::drawBlur() {
     }
     makeClut(&m_Work.m_BlurClut, FilClutMade, 0, 0x80808080);
     endGif();
-    loadClut(0x1C04, FilClutMade);
+    loadClut(FILTER_CLUT_ADDR, FilClutMade);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W / 2 - 1, 0, FILTER_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(1, 2, 0, 2, 0));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W / 2 - 1, 0, DISPLAY_H / 2 - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, 0x1B, 8, FILTER_TH, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, SCE_GS_PSMT8H, 8, FILTER_TH, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -571,11 +575,11 @@ void classCFILTER_TAG::drawBlur() {
     }
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, 0, 8, FILTER_TH, 0, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 0, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 32; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, DISPLAY_H - 1));
@@ -600,20 +604,20 @@ void classCFILTER_TAG::drawCrossBlur() {
     u32 frame;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     }
     f32 q = 1.0f;
     m_IsLarge = 0;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(2, 2, 2, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 1, DISPLAY_H - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     addReg(SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(0, 0, 0, 0, *(u32 *)&q));
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
@@ -627,11 +631,11 @@ void classCFILTER_TAG::drawCrossBlur() {
     m_IsLarge ^= 1;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, 2, 0x3FFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, SCE_GS_PSMCT16, 0x3FFF));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, 0x1FF, 0, 0x1FE));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H * 2));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 2, 8, FILTER_TH + 1, 1, 1, 0, 0, 0, 0, 0));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, SCE_GS_PSMCT16, 8, FILTER_TH + 1, 1, 1, 0, 0, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H * 2 - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -655,14 +659,14 @@ void classCFILTER_TAG::drawCrossBlur() {
     set.m_AlphaPos[2] = 255;
     makeClut(&set, FilClutMade, 0, 0x80808080);
     endGif();
-    loadClut(0x1C04, FilClutMade);
+    loadClut(FILTER_CLUT_ADDR, FilClutMade);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W / 2 - 1, 0, FILTER_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(1, 2, 0, 2, 0));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W / 2 - 1, 0, DISPLAY_H / 2 - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, 0x1B, 8, FILTER_TH, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, SCE_GS_PSMT8H, 8, FILTER_TH, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 128; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, FILTER_H - 1));
@@ -700,11 +704,11 @@ void classCFILTER_TAG::drawCrossBlur() {
     addSmall(2, 3, 0, 0, 0x80);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * 3, DISPLAY_W / 128, 0, 8, 8, 0, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * 3, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, 8, 0, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
@@ -721,18 +725,18 @@ void classCFILTER_TAG::drawColorClut() {
     u32 frame;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     }
     m_IsLarge = 0;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 2, 0x3FFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT16, 0x3FFF));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H * 2));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 2, 9, DISPLAY_TEX_TW + 1, 1, 1, 0, 0, 1, 0, 2));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0x3A, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, SCE_GS_PSMCT16, 9, DISPLAY_TEX_TW + 1, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 1));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H * 2 - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -743,14 +747,14 @@ void classCFILTER_TAG::drawColorClut() {
     m_IsLarge ^= 1;
     makeClut(&m_Work.m_Clut[FILTER_WORK::CLUT_COLOR], FilClutMade, 0, 0x80808080);
     endGif();
-    loadClutAlpha(0x1C04, FilClutMade, 0);
+    loadClutAlpha(FILTER_CLUT_ADDR, FilClutMade, 0);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFFFFFF00));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFFFFFF00));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(1, 2, 0, 2, 0));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
@@ -760,14 +764,14 @@ void classCFILTER_TAG::drawColorClut() {
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     }
     endGif();
-    loadClutAlpha(0x1C04, FilClutMade, 1);
+    loadClutAlpha(FILTER_CLUT_ADDR, FilClutMade, 1);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFFFF00FF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFFFF00FF));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(1, 2, 0, 2, 0));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
@@ -777,14 +781,14 @@ void classCFILTER_TAG::drawColorClut() {
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     }
     endGif();
-    loadClutAlpha(0x1C04, FilClutMade, 2);
+    loadClutAlpha(FILTER_CLUT_ADDR, FilClutMade, 2);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF00FFFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF00FFFF));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(1, 2, 0, 2, 0));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
@@ -802,27 +806,27 @@ void classCFILTER_TAG::drawColorClut2() {
     u32 disp;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     }
     m_IsLarge = 0;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     makeClut(&m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_COLOR], FilClutMade, 1, 0x80808080);
     endGif();
-    loadClutAlpha(0x1C04, FilClutMade, 0);
+    loadClutAlpha(FILTER_CLUT_ADDR, FilClutMade, 0);
     beginGif(0, SCE_GIF_PACKED_AD);
     f32 q = 1.0f;
     addReg(SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, *(u32 *)&q));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFFFFFF00));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFFFFFF00));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(1, 2, 0, 2, 0));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     addReg(SCE_GS_TEX1_2, 0);
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
@@ -832,11 +836,11 @@ void classCFILTER_TAG::drawColorClut2() {
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     }
     endGif();
-    loadClutAlpha(0x1C04, FilClutMade, 1);
+    loadClutAlpha(FILTER_CLUT_ADDR, FilClutMade, 1);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFFFF00FF));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFFFF00FF));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -845,11 +849,11 @@ void classCFILTER_TAG::drawColorClut2() {
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     }
     endGif();
-    loadClutAlpha(0x1C04, FilClutMade, 2);
+    loadClutAlpha(FILTER_CLUT_ADDR, FilClutMade, 2);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF00FFFF));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF00FFFF));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -866,21 +870,21 @@ void classCFILTER_TAG::drawAlphaClut() {
     u32 disp;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(2, 2, 2, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(0, 0, 0x3F0, 0, 0x3F0, 0));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, 0);
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
@@ -892,16 +896,16 @@ void classCFILTER_TAG::drawAlphaClut() {
     }
     makeClut(&m_Work.m_Clut[FILTER_WORK::CLUT_DEPTH_FOG], FilClutMade, 1, 0);
     endGif();
-    loadClut(0x1C04, FilClutMade);
+    loadClut(FILTER_CLUT_ADDR, FilClutMade);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 32; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(0, 0));
@@ -933,10 +937,10 @@ void classCFILTER_TAG::drawDepthBlur() {
     int half; /* GUESS: the name; moves the picture for the second half picture, now it never does */
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     }
     if (pSys->m_Field) { /* both branches do the same */
@@ -963,16 +967,16 @@ void classCFILTER_TAG::drawDepthBlur() {
         clut[i - 1] = (FilClutDepth[i - 1] & 0xFFFFFF) | alpha << 24;
     }
     endGif();
-    loadClut(0x1C04, clut);
+    loadClut(FILTER_CLUT_ADDR, clut);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(1, 1, 0x3F0, 0, 0x3F0, 0));
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0xFFFFFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0xFFFFFF));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
     addReg(SCE_GS_TEX1_2, 0);
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 128; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, FILTER_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -982,10 +986,10 @@ void classCFILTER_TAG::drawDepthBlur() {
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0xFF000000));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0xFF000000));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -997,10 +1001,10 @@ void classCFILTER_TAG::drawDepthBlur() {
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -1012,10 +1016,10 @@ void classCFILTER_TAG::drawDepthBlur() {
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16 + half));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -1028,9 +1032,9 @@ void classCFILTER_TAG::drawDepthBlur() {
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 32; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(16, 16));
@@ -1045,19 +1049,19 @@ void classCFILTER_TAG::drawAfterImage() {
     u32 frame;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     }
 
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 2, 1, m_Work.m_AfterImageAlpha));
     addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(DISPLAY_PAGE, DISPLAY_TEX_W / 64, DISPLAY_PSM, 9, DISPLAY_TEX_TH, 0, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_TEX_W - 1, 0, DISPLAY_PIC_H - 1));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     for (int i = 0; i < DISPLAY_W / 32; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(0, 0));
@@ -1070,8 +1074,8 @@ void classCFILTER_TAG::drawAfterImage() {
 void classCFILTER_TAG::copySmall(int from, int to) {
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, 0, 0));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * from, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * from, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -1086,7 +1090,7 @@ void classCFILTER_TAG::copySmall(int from, int to) {
 void classCFILTER_TAG::clearSmall(int to) {
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
         addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
@@ -1098,8 +1102,8 @@ void classCFILTER_TAG::copySmall(int from, int to, int x, int y) {
     y >>= 1;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, 0, 0));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * from, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * from, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 128; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, FILTER_H - 1));
@@ -1115,9 +1119,9 @@ void classCFILTER_TAG::blendSmall(int from, int to, int x, int y, int alpha) {
     y >>= 1;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 2, 1, alpha));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * from, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * from, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -1133,9 +1137,9 @@ void classCFILTER_TAG::addSmall(int from, int to, int x, int y, int alpha) {
     y >>= 1;
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE * to) / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 2, 2, 1, alpha));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * from, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE * from, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 128; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, FILTER_H - 1));
@@ -1154,9 +1158,9 @@ void classCFILTER_TAG::Filter_main() {
     cSys *pSys = &Sys;
     u32 frame;
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     }
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
@@ -1207,10 +1211,10 @@ void classCFILTER_TAG::Filter_main() {
     beginGif(1, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, *(u64 *)&pSys->m_DBuff.draw12.xyoffset);
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 0));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 0));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0));
     endGif();
     flush();
 }
@@ -1220,19 +1224,19 @@ void classCFILTER_TAG::drawAlphaLevel() {
     u32 frame;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(2, 2, 2, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(0, 0, 0x3F0, 0, 0x3F0, 0));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, 0);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -1240,14 +1244,14 @@ void classCFILTER_TAG::drawAlphaLevel() {
     addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 9, DISPLAY_H * 16 + 9));
     addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0xFFFF));
     endGif();
-    loadClut(0x1C04, FilClutAlphaLevel);
+    loadClut(FILTER_CLUT_ADDR, FilClutAlphaLevel);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 0, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 0, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
     addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
     addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 9, DISPLAY_H * 16 + 9));
@@ -1261,21 +1265,21 @@ void classCFILTER_TAG::drawDepthLevel() {
     u32 disp;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 0, 0));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(2, 2, 2, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(0, 0, 0x3F0, 0, 0x3F0, 0));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, 0);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -1288,15 +1292,15 @@ void classCFILTER_TAG::drawDepthLevel() {
         clut[i - 1] = (color & 0xFFFFFF) | alpha << 24;
     }
     endGif();
-    loadClut(0x1C04, FilClutDepthLevel);
+    loadClut(FILTER_CLUT_ADDR, FilClutDepthLevel);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
     addReg(SCE_GS_XYZ3, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2) * 16, DISPLAY_TOP * 16, 0xFFFF));
     addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 9, DISPLAY_H * 16 + 9));
@@ -1308,19 +1312,19 @@ void classCFILTER_TAG::drawGray() {
     u32 frame;
 
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 2, 0x3FFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT16, 0x3FFF));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, 0x1FF, 0, 0x1FE));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H * 2));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 2, 9, DISPLAY_TEX_TW + 1, 1, 1, 0, 0, 0, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg2(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, SCE_GS_PSMCT16, 9, DISPLAY_TEX_TW + 1, 1, 1, 0, 0, 0, 0, 0));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg2(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H * 2 - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -1329,14 +1333,14 @@ void classCFILTER_TAG::drawGray() {
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W + 8) * 16, (DISPLAY_TOP + DISPLAY_H + DISPLAY_H) * 16, 0xFFFF));
     }
     endGif();
-    loadClut(0x1C04, FilClutGray);
+    loadClut(FILTER_CLUT_ADDR, FilClutGray);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 0, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 0, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -1391,19 +1395,19 @@ void classCFILTER_TAG::drawMonoClut() {
         m_Work.m_MonoClut.m_AlphaPos[3] = 255;
     }
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, 2, 0x3FFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 64, SCE_GS_PSMCT16, 0x3FFF));
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, 0x1FF, 0, 0x1FE));
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(2, 2, 0, DISPLAY_W - 1, 0, DISPLAY_H * 2));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 2, 9, DISPLAY_TEX_TW + 1, 1, 1, 0, 0, 0, 0, 0));
-    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(0xF8, 0xA, 1));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, SCE_GS_PSMCT16, 9, DISPLAY_TEX_TW + 1, 1, 1, 0, 0, 0, 0, 0));
+    addReg(SCE_GS_ZBUF_2, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H * 2 - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -1413,17 +1417,17 @@ void classCFILTER_TAG::drawMonoClut() {
     }
     makeClut(&m_Work.m_MonoClut, FilClutMade, 0, 0x80808080);
     endGif();
-    loadClut(0x1C04, FilClutMade);
+    loadClut(FILTER_CLUT_ADDR, FilClutMade);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(0, DISPLAY_W - 1, 0, DISPLAY_H - 1));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, m_MonoAlpha));
     m_MonoAlpha = 0x80;
     m_MonoW = DISPLAY_W;
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FilterAddr(), DisplayW() / 64, 0x1B, 9, DisplayTexTw(), 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FilterAddr(), DisplayW() / 64, SCE_GS_PSMT8H, 9, DisplayTexTw(), 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -1732,10 +1736,10 @@ void classCFILTER_TAG::drawDepthBlur2() {
         return;
     }
     if (pSys->m_FrameNo & 1) { /* both branches do the same */
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     } else {
-        frame = 0xE00;
+        frame = DISP_TEX_ADDR;
         disp = 0;
     }
     if (pSys->m_Field) { /* both branches do the same */
@@ -1765,16 +1769,16 @@ void classCFILTER_TAG::drawDepthBlur2() {
         clut[i - 1] = (FilClutDepth[i - 1] & 0xFFFFFF) | alpha << 24;
     }
     endGif();
-    loadClut(0x1C04, clut);
+    loadClut(FILTER_CLUT_ADDR, clut);
     beginGif(0, SCE_GIF_PACKED_AD);
     addReg(SCE_GS_CLAMP_2, SCE_GS_SET_CLAMP(1, 1, 0x3F0, 0, 0x3F0, 0));
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0xFFFFFF));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0xFFFFFF));
     addReg(SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
     addReg(SCE_GS_TEX1_2, 0);
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, 0x1B, 9, DISPLAY_TEX_TW, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(disp, DISPLAY_TEX_W / 64, SCE_GS_PSMT8H, 9, DISPLAY_TEX_TW, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 128; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 64, i * 64 + 63, 0, FILTER_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(8, 8));
@@ -1784,9 +1788,9 @@ void classCFILTER_TAG::drawDepthBlur2() {
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0xFF000000));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, 0, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0xFF000000));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(frame, DISPLAY_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -1798,9 +1802,9 @@ void classCFILTER_TAG::drawDepthBlur2() {
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, 0, 0));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME((FILTER_ADDR + FILTER_SIZE) / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -1812,9 +1816,9 @@ void classCFILTER_TAG::drawDepthBlur2() {
     }
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16 + half));
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, 0, 0));
-    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_W / 128, SCE_GS_PSMCT32, 0));
+    addReg(SCE_GS_TEST_2, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR + FILTER_SIZE, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, 0, 0, 1, 0, 2));
     addReg(SCE_GS_TEX1_2, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
     for (int i = 0; i < DISPLAY_W / 64; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, FILTER_H - 1));
@@ -1827,9 +1831,9 @@ void classCFILTER_TAG::drawDepthBlur2() {
     addReg(SCE_GS_TEXFLUSH, 0xFF);
     addReg(SCE_GS_XYOFFSET_2, SCE_GS_SET_XYOFFSET((0x800 - DISPLAY_W / 2) * 16, (0x800 - DISPLAY_H / 2) * 16));
     addReg(SCE_GS_PRIM, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2);
-    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, 0, 0xFF000000));
+    addReg(SCE_GS_FRAME_2, SCE_GS_SET_FRAME(frame / 32, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     addReg(SCE_GS_ALPHA_2, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80));
-    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, 0, 8, FILTER_TH, 1, 1, 0x1C04, 0, 0, 0, 1));
+    addReg(SCE_GS_TEX0_2, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_W / 128, SCE_GS_PSMCT32, 8, FILTER_TH, 1, 1, FILTER_CLUT_ADDR, 0, 0, 0, 1));
     for (int i = 0; i < DISPLAY_W / 32; i++) {
         addReg(SCE_GS_SCISSOR_2, SCE_GS_SET_SCISSOR(i * 32, i * 32 + 31, 0, DISPLAY_H - 1));
         addReg(SCE_GS_UV, SCE_GS_SET_UV(16, 16));

@@ -91,7 +91,7 @@ void addScreenCopy(eOtType type, u32 no, u32 addr) {
     u64 *pTop = p;
     PUT_START(p, 4);
     PUT_REG(p, SCE_GS_SET_FRAME(addr >> 5, DISPLAY_W / 128, SCE_GS_PSMCT32, 0xFF000000), SCE_GS_FRAME_1);
-    PUT_REG(p, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
+    PUT_REG(p, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
     PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
     PUT_REG(p, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
     PUT(p, 0);
@@ -104,7 +104,7 @@ void addScreenCopy(eOtType type, u32 no, u32 addr) {
         pSprite[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_REGLIST, 7);
         pSprite[1] = COPY_SPRITE_REGS;
         pSprite[2] = SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST;
-        pSprite[3] = SCE_GS_SET_TEX0(0xE00, 8, SCE_GS_PSMCT32, 9, 9, 1, 0, 0, 0, 0, 0, 1);
+        pSprite[3] = SCE_GS_SET_TEX0(DISP_TEX_ADDR, 8, SCE_GS_PSMCT32, 9, 9, 1, 0, 0, 0, 0, 0, 1);
         pSprite[4] = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, PACKET_Q_ONE);
         pSprite[6] = SCE_GS_SET_XYZ(calcGs((s16)x + 0x800, DISPLAY_W / 2), calcGs(0x800, DISPLAY_H / 2), 0xFFFF);
         pSprite[8] = SCE_GS_SET_XYZ(calcGs((s16)(x + 32) + 0x800, DISPLAY_W / 2), calcGs((s16)(DISPLAY_H / 2) + 0x800, DISPLAY_H / 2), 0xFFFF);
@@ -1473,9 +1473,9 @@ void espBase::draw() {
     u64 *pReg = &pPacket->gif;
     putGifTag(pReg, SCE_GIF_SET_TAG(6, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
     if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
-        putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0));
+        putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0));
     } else {
-        putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000));
+        putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000));
     }
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
     if (m_Flag & FLAG_NO_DEPTH_TEST || m_Layer == LAYER_COCKPIT_TOP) {
@@ -1484,7 +1484,7 @@ void espBase::draw() {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL));
     }
     bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
-    putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked));
+    putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, isMasked));
     setAlphaReg((PACKET_REG *)pReg);
     pReg += 2;
     putGsReg(pReg, SCE_GS_TEX0_1, cVram_work.getTex0(texNo));
@@ -1502,8 +1502,8 @@ void espBase::draw() {
     putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, a, *(u32 *)&g_EspCornerQ[3]));
     putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(g_EspCorner[3][0], g_EspCorner[3][1], g_EspCorner[3][2] >> 4));
     nextGifTag(pReg, SCE_GIF_SET_TAG(2, 1, 0, 0, SCE_GIF_PACKED, 1));
-    putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0));
-    putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0));
+    putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 0));
+    putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0));
     addOt(z, pPacket, 0);
 }
 
@@ -1627,10 +1627,10 @@ void espBase::addOt(int z, void *pPacket, void *pLast, int copy, int notUsed) {
         }
     }
     if (copy == COPY_AFTER) {
-        addScreenCopy((eOtType)type, z, 0x3C00);
+        addScreenCopy((eOtType)type, z, DISP_HALF_ADDR);
     }
     OtManager.add((eOtType)type, z, pPacket, pLast);
     if (copy == COPY_BEFORE) {
-        addScreenCopy((eOtType)type, z, 0x3C00);
+        addScreenCopy((eOtType)type, z, DISP_HALF_ADDR);
     }
 }

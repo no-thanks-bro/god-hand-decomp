@@ -284,7 +284,7 @@ void esp08::draw() {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL));
     }
     bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
-    putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked));
+    putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, isMasked));
     setAlphaReg((PACKET_REG *)pReg);
     pReg += 2;
     putGsReg(pReg, SCE_GS_TEX0_1, cVram_work.getTex0(texNo));
@@ -326,6 +326,6 @@ void esp08::draw() {
         }
     }
     nextGifTag(pReg, SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1));
-    putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0));
+    putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 0));
     addOt(z, pPacket, 0);
 }

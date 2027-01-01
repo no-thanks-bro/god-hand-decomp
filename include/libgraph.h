@@ -153,6 +153,7 @@ enum {
 
 /* the tests of the alpha and of the depth in SCE_GS_SET_TEST */
 enum {
+    SCE_GS_ALPHA_NEVER = 0,
     SCE_GS_ALPHA_ALWAYS = 1,
     SCE_GS_ALPHA_GEQUAL = 5,
     SCE_GS_ALPHA_GREATER = 6

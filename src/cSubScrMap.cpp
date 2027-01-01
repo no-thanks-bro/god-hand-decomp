@@ -534,7 +534,7 @@ void cSubScrMap::transClear() {
     pos[3].set(m_Line.x, m_Line.y + m_pWork[WORK_STAGE - 1 + m_Stage]->m_H * m_Line.z, 0.0f, 1.0f);
     GP_FT4_WORK *p = (GP_FT4_WORK *)Gp_draw_polyFT4((const f32 (*)[4])pos, ID_COLOR_DEFAULT, 1, pTex, 0x3800, 0x1CF0, &info, OT_TYPE_6, 5);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
     info.m_Uv[0] = 0.0f;
     info.m_Uv[1] = 0.0f;
@@ -547,7 +547,7 @@ void cSubScrMap::transClear() {
     pos[3].set(m_Line2.x + m_pWork[WORK_STAGE - 1 + m_Stage]->m_W * m_Line2.z, m_Line2.y + m_pWork[WORK_STAGE - 1 + m_Stage]->m_H * m_Line2.z, 0.0f, 1.0f);
     p = (GP_FT4_WORK *)Gp_draw_polyFT4((const f32 (*)[4])pos, ID_COLOR_DEFAULT, 1, pTex, 0x3800, 0x1CF0, &info, OT_TYPE_6, 5);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
 }
 

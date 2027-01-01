@@ -554,14 +554,14 @@ void cModel::Tag_set_rate(int no, bool isFar) {
     int frame = Sys.m_FrameNo & 1;
     int alpha = max((int)(getAlpha() * 128.0f) - 1, 0);
     if (m_ModelFlag & MODEL_FADE) {
-        setTestReg(SCE_GS_SET_TEST(1, 6, alpha, 0, 0, 0, 1, 2), frame);
+        setTestReg(SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, alpha, 0, 0, 0, 1, SCE_GS_ZGEQUAL), frame);
     } else {
         bool isSort = flagTest(getMeshPtr(0)->m_Flag, 7);
         for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
             if (isSort) { /* both branches do the same */
-                setMeshTestReg(pMesh, SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2), frame);
+                setMeshTestReg(pMesh, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, alpha, 1, 0, 0, 1, SCE_GS_ZGEQUAL), frame);
             } else {
-                setMeshTestReg(pMesh, SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2), frame);
+                setMeshTestReg(pMesh, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, alpha, 1, 0, 0, 1, SCE_GS_ZGEQUAL), frame);
             }
         }
     }
@@ -626,7 +626,7 @@ void cModel::Tag_set_rate(int no, bool isFar) {
             p++;
             p->set(SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, 0);
             p++;
-            ((PACKET_REG *)p)->set(SCE_GS_SET_FRAME(0x70, DisplayW() / 64, 0, 0), SCE_GS_FRAME_1);
+            ((PACKET_REG *)p)->set(SCE_GS_SET_FRAME(DISP_TEX_PAGE, DisplayW() / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
             p++;
             addOtExtra(this, getMeshPtr(0)->m_Flag, pTop, no);
         }
@@ -648,11 +648,11 @@ void cModel::Tag_set_rate(int no, bool isFar) {
             p++;
             p->set(SCE_GIF_SET_TAG(4, 1, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, 0);
             p++;
-            ((PACKET_REG *)p)->set(SCE_GS_SET_FRAME(0x70, DisplayW() / 64, 0, 0xFFFFFFFF), SCE_GS_FRAME_1);
+            ((PACKET_REG *)p)->set(SCE_GS_SET_FRAME(DISP_TEX_PAGE, DisplayW() / 64, SCE_GS_PSMCT32, 0xFFFFFFFF), SCE_GS_FRAME_1);
             p++;
             ((PACKET_REG *)p)->set(SCE_GS_SET_TEX1(0, 0, 1, 5, 1, 0, -200), SCE_GS_TEX1_1);
             p++;
-            ((PACKET_REG *)p)->set(SCE_GS_SET_TEST(1, 6, 0x7F, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+            ((PACKET_REG *)p)->set(SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0x7F, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_1);
             p++;
             ((PACKET_REG *)p)->set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 128), SCE_GS_ALPHA_1);
             p++;

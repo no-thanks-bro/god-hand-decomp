@@ -28,9 +28,9 @@
         *p++ = VIF1_PAIR(VIF1_NOP, VIF1_DIRECT | 4);                                                       \
         *p++ = SCE_GIF_SET_TAG(3, 1, 0, 0, SCE_GIF_PACKED, 1);                                             \
         *p++ = SCE_GIF_PACKED_AD;                                                                          \
-        *p++ = SCE_GS_SET_FRAME(0x70, DisplayW() / 64, SCE_GS_PSMCT32, 0);                                 \
+        *p++ = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DisplayW() / 64, SCE_GS_PSMCT32, 0);                        \
         *p++ = SCE_GS_FRAME_1;                                                                             \
-        *p++ = SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0);                                                   \
+        *p++ = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 0);                                        \
         *p++ = SCE_GS_ZBUF_1;                                                                              \
         *p++ = 0;                                                                                          \
         *p++ = SCE_GS_TEXFLUSH;                                                                            \

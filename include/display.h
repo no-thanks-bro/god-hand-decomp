@@ -2,7 +2,19 @@
 #ifndef DISPLAY_H_
 #define DISPLAY_H_
 
+#include "libgraph.h"
 #include "types.h"
+
+/* Where the pictures lie in the memory of the GS. A texture begins at an address in units of 64 words; the registers FRAME and
+   ZBUF count in pages of 2048 words. GUESS: the names */
+enum {
+    DISP_TEX_ADDR = 0xE00,        /* the picture that is being drawn */
+    DISP_DEPTH_ADDR = 0x1F00,     /* its depths */
+    DISP_HALF_ADDR = 0x3C00,      /* the copy in half the size that effects use as a texture (addScreenCopy) */
+    DISP_TEX_PAGE = DISP_TEX_ADDR / 32,
+    DISP_DEPTH_PAGE = DISP_DEPTH_ADDR / 32,
+    DISP_ZBUF_PSM = SCE_GS_PSMZ16S & 0xF /* the kind of the depths as the register ZBUF holds it, in four bits */
+};
 
 extern int DISPLAY_W;
 extern int DISPLAY_H;

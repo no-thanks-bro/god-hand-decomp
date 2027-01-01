@@ -204,7 +204,7 @@ struct GP_PACKET {
         head.setGif(SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 3), SCE_GIF_PACKED_AD * 0x111);
         texFlush.set(0xFF, SCE_GS_TEXFLUSH);
         alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
-        test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+        test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_1);
     }
     void setGif(u64 tag) {
         gif = tag;
@@ -596,7 +596,7 @@ void *Gp_draw_polyFT4(const f32 (*pos)[4], u32 color, u32 isScreen, u32 *pTex, u
     pPacket->head.gifRegs = SCE_GIF_PACKED_AD;
     pPacket->texFlush.set(0xFF, SCE_GS_TEXFLUSH);
     pPacket->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
-    pPacket->test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+    pPacket->test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_1);
     pPacket->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
     pPacket->tex0.set(*(u64 *)&tex0, SCE_GS_TEX0_1);
     pPacket->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
@@ -742,7 +742,7 @@ GP_FAN_WORK *Gp_draw_fan(const f32 (*pos)[4], const f32 *s, const f32 *t, u32 nu
     pPacket->head.gifRegs = SCE_GIF_PACKED_AD;
     pPacket->texFlush.set(0xFF, SCE_GS_TEXFLUSH);
     pPacket->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
-    pPacket->test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+    pPacket->test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_1);
     pPacket->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
     pPacket->tex0.set(*(u64 *)&tex0, SCE_GS_TEX0_1);
     pPacket->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
@@ -926,7 +926,7 @@ GP_FT4_WORK *Gp_draw_spriteFT4(const f32 (*pos)[4], u32 color, u32 num, u32 *pTe
     pPacket->head.gifRegs = SCE_GIF_PACKED_AD;
     pPacket->texFlush.set(0xFF, SCE_GS_TEXFLUSH);
     pPacket->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
-    pPacket->test.set(SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+    pPacket->test.set(SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_1);
     pPacket->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
     pPacket->tex0.set(*(u64 *)&tex0, SCE_GS_TEX0_1);
     pPacket->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
@@ -1003,7 +1003,7 @@ GP_FT4_WORK *Gp_draw_spriteTim2(const f32 (*pos)[4], u32 color, u32 num, u32 *pT
         pPacket->head.gifRegs = SCE_GIF_PACKED_AD;
         pPacket->texFlush.set(0xFF, SCE_GS_TEXFLUSH);
         pPacket->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
-        pPacket->test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+        pPacket->test.set(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_1);
         pPacket->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
         pPacket->tex0.set(*(u64 *)&tex0, SCE_GS_TEX0_1);
         pPacket->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
@@ -1072,7 +1072,7 @@ void *Gp_draw_sprite(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *pIn
     pPacket->head.vif[1] = VIF1_DIRECT | 8;
     pPacket->head.gif = SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
     pPacket->head.gifRegs = SCE_GIF_PACKED_AD;
-    pPacket->test.set(SCE_GS_SET_TEST(1, 5, 0x80, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+    pPacket->test.set(SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GEQUAL, 0x80, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_1);
     for (int i = ARRAY_NUM(point); i != 0; i--) {
         sceVu0FTOI4Vector(point[i - 1], pos[i - 1]);
         point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
@@ -1338,9 +1338,9 @@ void Gp_init_kage(GP_KAGE_WORK *p) {
     p->head.setDma(sizeof(GP_KAGE_WORK) / 16 - 1);
     p->head.setGif(SCE_GIF_SET_TAG(sizeof(GP_KAGE_WORK) / 16 - 2, 1, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD);
     p->alpha.set(SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
-    p->test.set(SCE_GS_SET_TEST(0, 6, 0x40, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
+    p->test.set(SCE_GS_SET_TEST(0, SCE_GS_ALPHA_GREATER, 0x40, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_1);
     p->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
-    p->zbuf.set(SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
+    p->zbuf.set(SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
     p->tex0.set(SCE_GS_SET_TEX0(0x2600, 8, SCE_GS_PSMT4, 6, 6, 1, 0, 0x1C00, 0, 0, 0, 1), SCE_GS_TEX0_1);
     p->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
     for (int i = 0; i < GP_KAGE_WORK::QUAD_NUM; i++) {
@@ -1363,7 +1363,7 @@ void Gp_init_kage(GP_KAGE_WORK *p) {
         quad.vtx[2].xyz.addr = SCE_GS_XYZ2;
         quad.vtx[3].xyz.addr = SCE_GS_XYZ2;
     }
-    p->zbufEnd.set(SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0), SCE_GS_ZBUF_1);
+    p->zbufEnd.set(SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 0), SCE_GS_ZBUF_1);
 }
 
 /* the place in the picture. GUESS: the name */

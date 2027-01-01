@@ -25,7 +25,7 @@ void Draw_Line2(const cVec *pos, u32 num, u32 color, bool zTest) {
     GP_INFO info;
     if (!zTest) {
         info.m_Flag = GP_INFO::TEST;
-        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
     u32 lastOut = 0;
     for (u32 i = 0; i < num; i++) {
@@ -53,7 +53,7 @@ void Draw_Line_sc(f32 (*pos)[4], u32 num, u32 color, bool zTest) {
     GP_INFO info;
     if (!zTest) {
         info.m_Flag = GP_INFO::TEST;
-        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+        info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
     num++;
     u32 lastOut = 0;

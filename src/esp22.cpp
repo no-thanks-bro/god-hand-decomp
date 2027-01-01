@@ -1,6 +1,7 @@
 #include "esp22.h"
 #include "cCamera.h"
 #include "cObj.h"
+#include "display.h"
 #include "fpu.h"
 #include "gp.h"
 #include "packet.h"
@@ -132,7 +133,7 @@ void esp22::drawOne() {
     pReg += 2;
     int type = 1;
     bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
-    pReg[0] = SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked);
+    pReg[0] = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, isMasked);
     pReg[1] = SCE_GS_ZBUF_1;
     pReg += 2;
     setAlphaReg((PACKET_REG *)pReg);
@@ -214,7 +215,7 @@ void esp22::drawOne() {
     pReg[0] = SCE_GS_SET_XYZ(s_Corner[3][0], s_Corner[3][1], s_Corner[3][2] >> 4);
     pReg[1] = SCE_GS_XYZ2;
     pReg += 2;
-    pReg[0] = SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0);
+    pReg[0] = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 0);
     pReg[1] = SCE_GS_ZBUF_1;
     pReg += 2;
     addOt(z, pPacket, 0);

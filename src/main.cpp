@@ -53,11 +53,6 @@ enum {
     SOFT_RESET_KEYS = 0x90F /* L1, L2, R1, R2, START and SELECT together */
 };
 
-enum {
-    DISP_TEX_ADDR = 0xE00, /* where the picture that is drawn lies in the memory of the GS, as a texture */
-    DISP_DEPTH_ADDR = 0x1F00 /* and its depths */
-};
-
 /* a value and the number of its register, p goes on behind them */
 #define PUT_REG(p, value, no) \
     *(p)++ = (value); \
@@ -494,7 +489,7 @@ void makeDispPacket(int isHalf) {
             PUT_REG(p, 0, SCE_GS_TEX1_2);
             PUT_REG(p, 0, SCE_GS_PABE);
             PUT_REG(p, SCE_GS_SET_ALPHA(1, 2, 2, 0, 0x80), SCE_GS_ALPHA_2);
-            PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_2);
+            PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_2);
             PUT_REG(p, SCE_GS_SET_TEX0(DISP_TEX_ADDR, w / 64, SCE_GS_PSMCT32, 9, 9, 1, 0, 0, 0, 0, 0, 0), SCE_GS_TEX0_2);
             PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
             if (!Sys.isPal()) {
@@ -539,7 +534,7 @@ void makeDispPacket(int isHalf) {
             PUT_REG(p, 0, SCE_GS_TEX1_2);
             PUT_REG(p, 0, SCE_GS_PABE);
             PUT_REG(p, SCE_GS_SET_ALPHA(1, 2, 2, 0, 0x80), SCE_GS_ALPHA_2);
-            PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_2);
+            PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_2);
             PUT_REG(p, SCE_GS_SET_TEX0(DISP_TEX_ADDR, w / 64, SCE_GS_PSMCT32, 9, 9, 1, 0, 0, 0, 0, 0, 0), SCE_GS_TEX0_2);
             PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
             PUT_REG(p, SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0), SCE_GS_RGBAQ);
@@ -551,7 +546,7 @@ void makeDispPacket(int isHalf) {
                 PUT_REG(p, SCE_GS_SET_XYZ((0x800 - w / 2 + (i + 1) * w) * 16, (0x800 + h / 2) * 16, 0x100), SCE_GS_XYZF2);
             }
         }
-        PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2), SCE_GS_TEST_2);
+        PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_2);
         int qwc = ((u32)p - (u32)pDma) / 16;
         *pDma = DMA_TAG_END | qwc;
         *pGif = SCE_GIF_SET_TAG(qwc - 1, 1, 0, 0, SCE_GIF_PACKED, 1);
@@ -586,7 +581,7 @@ void makeDispPacket(int isHalf) {
         PUT_REG(p, 0, SCE_GS_TEX1_2);
         PUT_REG(p, 0, SCE_GS_PABE);
         PUT_REG(p, SCE_GS_SET_ALPHA(1, 2, 2, 0, 0x80), SCE_GS_ALPHA_2);
-        PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_2);
+        PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_2);
         PUT_REG(p, SCE_GS_SET_TEX0(DISP_TEX_ADDR, DISPLAY_W / 64, SCE_GS_PSMCT32, 9, 8, 1, 0, 0, 0, 0, 0, 0), SCE_GS_TEX0_2);
         PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
         PUT_REG(p, SCE_GS_SET_RGBAQ(FLICKER_RATE, FLICKER_RATE, FLICKER_RATE, 0x80, 0), SCE_GS_RGBAQ);
@@ -617,7 +612,7 @@ void makeDispPacket(int isHalf) {
             PUT_REG(p, SCE_GS_SET_UV(DISPLAY_W * 16 | 8, (DISPLAY_H + 1) * 8 + FIELD_OFS * field + 8), SCE_GS_UV);
             PUT_REG(p, SCE_GS_SET_XYZ((0x800 + DISPLAY_W / 2) * 16, (0x870 + DISPLAY_H / 2) * 16 + FLICKER_OFS, 0x100), SCE_GS_XYZF2);
         }
-        PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2), SCE_GS_TEST_2);
+        PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL), SCE_GS_TEST_2);
     }
 }
 
@@ -647,21 +642,21 @@ void setDispEnv() {
     db->clear1.rgbaq.data = rgbaq;
     db->disp[0].dispfb.FBP = 0;
     db->disp[0].dispfb.PSM = DISPLAY_PSM;
-    db->draw01.frame.FBP = DISP_TEX_ADDR / 32;
+    db->draw01.frame.FBP = DISP_TEX_PAGE;
     db->draw01.frame.PSM = SCE_GS_PSMCT32;
-    db->draw01.zbuf.ZBP = DISP_DEPTH_ADDR / 32;
-    db->draw02.frame.FBP = DISP_TEX_ADDR / 32;
+    db->draw01.zbuf.ZBP = DISP_DEPTH_PAGE;
+    db->draw02.frame.FBP = DISP_TEX_PAGE;
     db->draw02.frame.PSM = SCE_GS_PSMCT32;
-    db->draw02.zbuf.ZBP = DISP_DEPTH_ADDR / 32;
+    db->draw02.zbuf.ZBP = DISP_DEPTH_PAGE;
 
     db->disp[1].dispfb.FBP = 0;
     db->disp[1].dispfb.PSM = DISPLAY_PSM;
-    db->draw11.frame.FBP = DISP_TEX_ADDR / 32;
+    db->draw11.frame.FBP = DISP_TEX_PAGE;
     db->draw11.frame.PSM = SCE_GS_PSMCT32;
-    db->draw11.zbuf.ZBP = DISP_DEPTH_ADDR / 32;
-    db->draw12.frame.FBP = DISP_TEX_ADDR / 32;
+    db->draw11.zbuf.ZBP = DISP_DEPTH_PAGE;
+    db->draw12.frame.FBP = DISP_TEX_PAGE;
     db->draw12.frame.PSM = SCE_GS_PSMCT32;
-    db->draw12.zbuf.ZBP = DISP_DEPTH_ADDR / 32;
+    db->draw12.zbuf.ZBP = DISP_DEPTH_PAGE;
 
     db->disp[0].display.DX += Sys.m_DispX;
     db->disp[1].display.DX += Sys.m_DispX;
@@ -919,7 +914,7 @@ void drawScaledPicture() {
     *p++ = (u64)(VIF1_DIRECT | 0xA0) << 32;
     *p++ = SCE_GIF_SET_TAG(0x9F, 1, 0, 0, SCE_GIF_PACKED, 1);
     *p++ = SCE_GIF_PACKED_AD;
-    PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_2);
+    PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_2);
     PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
     PUT_REG(p, 0xFF, SCE_GS_TEXFLUSH);
     PUT_REG(p, SCE_GS_SET_FRAME(FILTER_ADDR / 32, DISPLAY_OUT_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_2);
@@ -937,7 +932,7 @@ void drawScaledPicture() {
     }
     PUT_REG(p, SCE_GS_PRIM_SPRITE | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST | SCE_GS_PRIM_CTXT2, SCE_GS_PRIM);
     PUT_REG(p, 0xFF, SCE_GS_TEXFLUSH);
-    PUT_REG(p, SCE_GS_SET_FRAME(DISP_TEX_ADDR / 32, DISPLAY_OUT_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_2);
+    PUT_REG(p, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_OUT_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_2);
     PUT_REG(p, SCE_GS_SET_TEX0(FILTER_ADDR, DISPLAY_OUT_W / 64, SCE_GS_PSMCT32, 9, DISPLAY_TEX_TW, 0, 0, 0, 0, 1, 0, 2), SCE_GS_TEX0_2);
     PUT_REG(p, 0, SCE_GS_TEX1_2);
     PUT_REG(p, SCE_GS_SET_CLAMP(2, 2, 1, DISPLAY_OUT_W - 1, 0, DISPLAY_OUT_H - 1), SCE_GS_CLAMP_2);

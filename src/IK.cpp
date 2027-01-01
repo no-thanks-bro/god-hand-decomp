@@ -553,9 +553,9 @@ void *makeMeshPacketSkin(MESH *pMesh, void *pBuf, cHeap *pHeap) {
         pGs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pGs->gifRegs[1] = 0;
         if (pMesh->m_Flag & MESH::SORT_ALPHA) {
-            pGs->test = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+            pGs->test = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
         } else {
-            pGs->test = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 2);
+            pGs->test = SCE_GS_SET_TEST(0, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
         }
         pGs->testAddr = SCE_GS_TEST_1;
         pGs->tex1 = SCE_GS_SET_TEX1(0, 0, 1, 5, 1, 0, -200);
@@ -777,11 +777,11 @@ void *makeMeshPacket(MESH *pMesh, void *pBuf, cHeap *pHeap) {
         pGs->gifRegs[1] = 0;
         int ztst = (pMesh->m_Flag & MESH::TEST_ALWAYS) ? 1 : 2;
         if (pMesh->m_Flag & MESH::SORT_ALPHA) {
-            pGs->test = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, ztst);
+            pGs->test = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, ztst);
         } else if (!(pMesh->m_Flag & MESH::TEST_OFF)) {
-            pGs->test = SCE_GS_SET_TEST(1, 6, 127, 0, 0, 0, 1, ztst);
+            pGs->test = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 127, 0, 0, 0, 1, ztst);
         } else {
-            pGs->test = SCE_GS_SET_TEST(0, 6, 1, 0, 0, 0, 1, ztst);
+            pGs->test = SCE_GS_SET_TEST(0, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, ztst);
         }
         pGs->testAddr = SCE_GS_TEST_1;
         pGs->tex1 = SCE_GS_SET_TEX1(0, 0, 1, 5, 1, 0, -200);
@@ -836,7 +836,7 @@ void *makeMeshTexPacket(MESH *pMesh, void *pBuf, int part, int frame) {
     pTex->tex0Bits = TexWork[pMesh->m_TexWorkTop + meshPart.getTexNo()].tex0;
     pTex->tex0Addr = SCE_GS_TEX0_1;
     if (pMesh->m_Flag & 0x800) {
-        pTex->tex0 = SCE_GS_SET_TEX0(0x1400, 4, 0, 8, 8, 1, 0, 0x0, 0, 0, 0, 0);
+        pTex->tex0 = SCE_GS_SET_TEX0(0x1400, 4, SCE_GS_PSMCT32, 8, 8, 1, 0, 0x0, 0, 0, 0, 0);
     }
     if (pMesh->m_Flag & MESH::MESH_8000) {
         pTex->tex0 = SCE_GS_SET_TEX0(0x3B20, 8, 20, 9, 9, 1, 0, 0x1DC0, 0, 0, 0, 1);

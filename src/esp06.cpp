@@ -12,7 +12,6 @@ enum {
     GLOW_ADDR = 0x3900,
     GLOW_ADDR_BLUR_X = 0x3A00,
     GLOW_ADDR_BLUR_XY = 0x3B00,
-    GLOW_ZBUF = 0xF8,
     GLOW_PRIM = SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE | SCE_GS_PRIM_FST
 };
 
@@ -181,7 +180,7 @@ void esp06::blur(int no, u32 dst, u32 src, int isX, int isY) {
     GLOW_END *pEnd;
     PUT_START(p, 4);
     PUT_REG(p, SCE_GS_SET_FRAME(dst >> 5, GLOW_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
-    PUT_REG(p, SCE_GS_SET_ZBUF(GLOW_ZBUF, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
+    PUT_REG(p, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
     PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
     PUT_REG(p, SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80), SCE_GS_ALPHA_1);
     if (isX) {
@@ -244,10 +243,10 @@ void esp06::copyScreen(eOtType type, int no) {
     GLOW_END *pEnd;
     PUT_START(p, 4);
     PUT_REG(p, SCE_GS_SET_FRAME(GLOW_ADDR >> 5, GLOW_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
-    PUT_REG(p, SCE_GS_SET_ZBUF(GLOW_ZBUF, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
+    PUT_REG(p, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
     PUT_REG(p, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0x80, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
     PUT_REG(p, SCE_GS_SET_ALPHA(0, 2, 0, 1, 0x80), SCE_GS_ALPHA_1);
-    PUT_QUAD(p, pQuad, pEnd, GLOW_PRIM, SCE_GS_SET_TEX0(0xE00, 8, SCE_GS_PSMCT32, 9, 9, 1, 0, 0, 0, 0, 0, 1), 0, 0, GLOW_W - 1, GLOW_H, 0, 0, DisplayW(), DisplayH(), 0x80, 0x80,
+    PUT_QUAD(p, pQuad, pEnd, GLOW_PRIM, SCE_GS_SET_TEX0(DISP_TEX_ADDR, 8, SCE_GS_PSMCT32, 9, 9, 1, 0, 0, 0, 0, 0, 1), 0, 0, GLOW_W - 1, GLOW_H, 0, 0, DisplayW(), DisplayH(), 0x80, 0x80,
             0x80);
     PUT_RESTORE(p);
     *(u16 *)pTop = (((int)p - (int)pTop) >> 4) - 1;
@@ -275,9 +274,9 @@ void esp06::drawGlow(eOtType type, int no, int isBlurred) {
     GLOW_QUAD *pQuad;
     GLOW_END *pEnd;
     PUT_START(p, 4);
-    *p++ = SCE_GS_SET_FRAME(0x70, DisplayW() / 64, SCE_GS_PSMCT32, 0xFF000000);
+    *p++ = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DisplayW() / 64, SCE_GS_PSMCT32, 0xFF000000);
     PUT(p, SCE_GS_FRAME_1);
-    PUT_REG(p, SCE_GS_SET_ZBUF(GLOW_ZBUF, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
+    PUT_REG(p, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
     PUT_REG(p, SCE_GS_SET_TEST(0, SCE_GS_ALPHA_GEQUAL, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
     putAlphaReg(p, 5);
     if (m_IsCompare == 0) {
@@ -325,7 +324,7 @@ void esp06::clearBuffer(eOtType type, int no, int buffer) {
     GLOW_END *pEnd;
     PUT_START(p, 4);
     PUT_REG(p, SCE_GS_SET_FRAME((addr >> 5), GLOW_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
-    PUT_REG(p, SCE_GS_SET_ZBUF(GLOW_ZBUF, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
+    PUT_REG(p, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
     PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
     PUT_REG(p, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
     PUT(p, 0);

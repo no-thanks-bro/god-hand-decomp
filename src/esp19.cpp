@@ -148,7 +148,7 @@ void checkEsp19Light() {
         memset(s_DepthBuf, 0, sizeof(s_DepthBuf));
         int middle = DEPTH_NUM / 2;
         middle -= cut;
-        sceGsSetDefStoreImage(&image, 0x1F00, DISPLAY_W / 64, SCE_GS_PSMZ16S, x, y, DEPTH_NUM - cut, 1);
+        sceGsSetDefStoreImage(&image, DISP_DEPTH_ADDR, DISPLAY_W / 64, SCE_GS_PSMZ16S, x, y, DEPTH_NUM - cut, 1);
         FlushCache(WRITEBACK_DCACHE);
         u32 mask = sceGsPutIMR(sceGsGetIMR() | 0x400);
         int result = sceGsExecStoreImage(&image, (u128 *)s_DepthBuf);

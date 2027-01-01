@@ -268,9 +268,9 @@ void esp37::Trans() {
     pRegs->tex0.data = cVram_work.getTex0(texNo);
     pRegs->tex0.addr = SCE_GS_TEX0_1;
     if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
-        pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
+        pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0);
     } else {
-        pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
+        pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000);
     }
     pRegs->frame.addr = SCE_GS_FRAME_1;
     ESP_COLOR color = m_Color * 128.0f;
@@ -282,7 +282,7 @@ void esp37::Trans() {
     }
     pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
     pRegs->rgbaq.addr = SCE_GS_RGBAQ;
-    pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, 1);
+    pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 1);
     pRegs->zbuf.addr = SCE_GS_ZBUF_1;
     int w;
     int h;
@@ -449,7 +449,7 @@ void esp37::Trans() {
         }
     }
     u64 *pReg = (u64 *)&pPacket->points.point[no];
-    putPacketReg(pReg, SCE_GS_SET_ZBUF(0xF8, 0xA, 0), SCE_GS_ZBUF_1);
-    putPacketReg(pReg, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0), SCE_GS_FRAME_1);
+    putPacketReg(pReg, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 0), SCE_GS_ZBUF_1);
+    putPacketReg(pReg, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
     addOt(z, pPacket, 0);
 }

@@ -605,7 +605,7 @@ void cIDBase::transBoard(cIDWork *pWork) {
     info.m_Uv[3] = pWork->m_V0;
     GP_FT4_WORK *p = (GP_FT4_WORK *)Gp_draw_polyFT4((const f32 (*)[4])pos, pWork->m_DispColor.rgba, 0, pTex, STENCIL_COCKPIT_ADDR, 0x1CF0, &info, OT_TYPE_6, m_OtNo);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
     }
 }
 

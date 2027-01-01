@@ -440,7 +440,7 @@ void cSubScrMenu::transParts() {
     GP_FAN_WORK *p = Gp_draw_fan((const f32 (*)[4])pos, s, t, LEVEL_POINT_NUM, 0x80808080, 1, pTex, STENCIL_COCKPIT_ADDR, cFont::CLUT_ADDR, &info,
                                  OT_TYPE_6, 5);
     if (p) {
-        p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
+        p->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 1, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     }
     m_PlId.trans();
     m_GodItemId.trans();

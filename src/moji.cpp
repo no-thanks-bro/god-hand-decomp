@@ -180,7 +180,7 @@ void drawText(const char *pText, int x, int y, u32 color, u32 z) {
                 info.m_Flag = GP_INFO::UV_RECT;
                 if (isDepth) {
                     info.m_Flag = GP_INFO::UV_RECT | GP_INFO::TEST;
-                    info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 2);
+                    info.m_Test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
                 }
                 Gp_draw_sprite(pos, color, 0, &info, OT_TYPE_8, 1);
                 s_Work.m_Count++;

@@ -200,9 +200,9 @@ void espStrip::Trans() {
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
         if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
-            pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
+            pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0);
         } else {
-            pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
+            pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000);
         }
         pRegs->frame.addr = SCE_GS_FRAME_1;
         ESP_COLOR color = m_Color * 128.0f;
@@ -215,7 +215,7 @@ void espStrip::Trans() {
         pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
         pRegs->rgbaq.addr = SCE_GS_RGBAQ;
         bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
-        pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, isMasked);
+        pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_COLOR_PACKET::POINTS *pPoints = &pPacket->points;
         pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
@@ -373,8 +373,8 @@ void espStrip::Trans() {
             }
         }
         u64 *pReg = (u64 *)&pPacket->points.point[m_PointNum];
-        putPacketReg(pReg, SCE_GS_SET_ZBUF(0xF8, 0xA, 0), SCE_GS_ZBUF_1);
-        putPacketReg(pReg, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0), SCE_GS_FRAME_1);
+        putPacketReg(pReg, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 0), SCE_GS_ZBUF_1);
+        putPacketReg(pReg, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
         addOt(z, pPacket, 0);
     } else {
         u32 pointSize = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + 0x30;
@@ -407,9 +407,9 @@ void espStrip::Trans() {
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
         if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
-            pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
+            pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0);
         } else {
-            pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
+            pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000);
         }
         pRegs->frame.addr = SCE_GS_FRAME_1;
         ESP_COLOR color = m_Color * 128.0f;
@@ -430,7 +430,7 @@ void espStrip::Trans() {
         pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
         pRegs->rgbaq.addr = SCE_GS_RGBAQ;
         bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
-        pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, isMasked);
+        pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_PACKET::POINTS *pPoints = &pPacket->points;
         pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
@@ -588,8 +588,8 @@ void espStrip::Trans() {
             }
         }
         u64 *pReg = (u64 *)&pPacket->points.point[m_PointNum];
-        putPacketReg(pReg, SCE_GS_SET_ZBUF(0xF8, 0xA, 0), SCE_GS_ZBUF_1);
-        putPacketReg(pReg, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0), SCE_GS_FRAME_1);
+        putPacketReg(pReg, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 0), SCE_GS_ZBUF_1);
+        putPacketReg(pReg, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
         addOt(z, pPacket, 0);
     }
 }
@@ -641,9 +641,9 @@ void espStrip::TransSmooth() {
         ESP_COLOR color = m_Color * 128.0f;
         color.clamp(0.0f, 255.0f);
         if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
-            pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
+            pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0);
         } else {
-            pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
+            pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000);
         }
         pRegs->frame.addr = SCE_GS_FRAME_1;
         if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
@@ -654,7 +654,7 @@ void espStrip::TransSmooth() {
         pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
         pRegs->rgbaq.addr = SCE_GS_RGBAQ;
         bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
-        pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, isMasked);
+        pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_COLOR_PACKET::POINTS *pPoints = &pPacket->points;
         pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
@@ -821,8 +821,8 @@ void espStrip::TransSmooth() {
             }
         }
         u64 *pReg = (u64 *)&pPacket->points.point[m_PointNum];
-        putPacketReg(pReg, SCE_GS_SET_ZBUF(0xF8, 0xA, 0), SCE_GS_ZBUF_1);
-        putPacketReg(pReg, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0), SCE_GS_FRAME_1);
+        putPacketReg(pReg, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 0), SCE_GS_ZBUF_1);
+        putPacketReg(pReg, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
         addOt(z, pPacket, 0);
     } else {
         u32 pointSize = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + 0x30;
@@ -857,9 +857,9 @@ void espStrip::TransSmooth() {
         ESP_COLOR color = m_Color * 128.0f;
         color.clamp(0.0f, 255.0f);
         if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
-            pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0);
+            pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0);
         } else {
-            pRegs->frame.data = SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000);
+            pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000);
         }
         pRegs->frame.addr = SCE_GS_FRAME_1;
         if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
@@ -870,7 +870,7 @@ void espStrip::TransSmooth() {
         pRegs->rgbaq.data = SCE_GS_SET_RGBAQ((u8)color.r, (u8)color.g, (u8)color.b, (u8)color.a, PACKET_Q_ONE);
         pRegs->rgbaq.addr = SCE_GS_RGBAQ;
         bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
-        pRegs->zbuf.data = SCE_GS_SET_ZBUF(0xF8, 0xA, isMasked);
+        pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_PACKET::POINTS *pPoints = &pPacket->points;
         pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
@@ -1037,8 +1037,8 @@ void espStrip::TransSmooth() {
             }
         }
         u64 *pReg = (u64 *)&pPacket->points.point[m_PointNum];
-        putPacketReg(pReg, SCE_GS_SET_ZBUF(0xF8, 0xA, 0), SCE_GS_ZBUF_1);
-        putPacketReg(pReg, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0), SCE_GS_FRAME_1);
+        putPacketReg(pReg, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, 0), SCE_GS_ZBUF_1);
+        putPacketReg(pReg, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
         addOt(z, pPacket, 0);
     }
 }
