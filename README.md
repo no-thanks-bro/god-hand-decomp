@@ -44,7 +44,7 @@ everything around them is C++. The only other assembly in the source are the fun
   neighbours; in five functions of five files, and in pieces of others, nothing in the game moves past it.
   `fpuCeil`: a number rounded up, in `getMotionCurve` only. It ends with a jump of the kind "likely" whose slot is empty; the compiler
   takes this jump only when it has an instruction for the slot, and the other 13,291 of the game have one.
-- [src/dbObj.cpp](src/dbObj.cpp), `randToFloat`: a whole number as `f32` through two registers without a pause between them, in
+- [src/mt19937.cpp](src/mt19937.cpp), `randToFloat`: a whole number as `f32` through two registers without a pause between them, in
   `genrand_real` only. The compiler always takes one register or adds a `nop`.
 - [include/eekernel.h](include/eekernel.h), `ExitHandler`: the macro of the console's development kit for the end of an interrupt
   handler, `sync` and `ei`. The compiler has neither; both handlers of the game end with it.

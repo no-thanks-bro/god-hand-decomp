@@ -20,6 +20,9 @@
 #include "cSubScr.h"
 #include "cWorldTime.h"
 #include "eekernel.h"
+#include "espEmitter.h"
+#include "espSys.h"
+#include "espWork.h"
 #include "HideModelMgr.h"
 #include "main.h"
 #include "moji.h"
@@ -110,3 +113,13 @@ void MoveObj() {
     printf(100, 124, 0, 4, "obj     %d", objArray.size());
 }
 
+void MoveEffect() {
+    EffectTime = *T1_COUNT;
+    g_iObjCnt = 0;
+    if (!(Sys.m_StopFlag[0] & cSys::STOPFLAG_EFFECT)) {
+        MoveEmitter();
+        MoveEsp();
+        EspSys.m_SpeedRate = 1.0f;
+    }
+    EffectTime = EffectTime - *T1_COUNT;
+}

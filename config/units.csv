@@ -385,8 +385,8 @@ start,unit,name_from,start_from,opt,inline,between
 0x30e5b8,bg_mode,guess,init,2,,
 0x30ecf8,memory,guess,names,2,,0x30ecf8-0x30ecf8
 0x30eee8,file_30eee8,guess,init,2,,
-0x30f228,literals_450b08,guess,none,2,,
-0x30f228,dbObj,class,names,2,,0x30f228-0x312e88
+0x30f2b0,mt19937,guess,names,2,,0x30f228-0x30f2b0
+0x30f5f0,dbObj,class,names,2,,0x30f518-0x30f5f0
 0x3184e0,objCock,class,init,2,,
 0x3187d8,objScroll,class,block,2,,
 0x31a0e8,cOtManager,guess,names,2,,0x31a088-0x31a338

@@ -1,7 +1,4 @@
 image,addr,name,from
-main,0x30f2b0,init_genrand__FUi,ours
-main,0x30f348,genrand_int32__Fv,ours
-main,0x30f518,genrand_real__Fv,ours
 main,0x30f5f0,releaseObjAll__Fv,ours
 main,0x30f8b0,execReleaseObj__Fv,ours
 main,0x30fac8,makeObj__F6eObjIdT0,ours
@@ -15,8 +12,6 @@ main,0x3129d0,push_back__19cObjPtrArrayWrapperP4cObj,ours
 main,0x312ab0,makeEventObj__F6eObjIdT0,ours
 main,0x312b00,newEventObjData__F6eObjIdT0,ours
 main,0x752d00,EffectTime,ours
-main,0x3c3d08,mti,ours
-main,0x754250,mt,ours
 main,0x3c3d18,ObjNo,ours
 main,0x754c50,scrMoveArray,ours
 main,0x312db8,__find__H2ZPP4cObjZP4cObj_X01X01RCX11G26random_access_iterator_tag_X01,ours

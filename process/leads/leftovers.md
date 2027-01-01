@@ -17,8 +17,7 @@
 - **`dbObj` is two files.** `mt` stands in front of the lists in `.bss` (0x754250); within one file it always comes behind them, whether static, global or with a value, because objects with a constructor go first.
   The second "bad_alloc" (0x450b08, `literals_450b08`) is the first text of the file in front: `mt19937` (0x30f2b0 to 0x30f5ef: the random numbers, `operator new` and `delete`; `.data` 0x3c3d08, `.bss` 0x754250).
   `dbObj` begins at 0x30f5f0 with `releaseObjAll`; `MoveEffect` goes to `file_30eee8`, whose header has it. GUESS: that `operator new` and `delete` belong to the first (they need `<new>`, the random numbers do not).
-  Tested as a whole: 82 of 82 files identical, 6316 of 6329 functions. Ready as `process/parked/dbObj/split_mt19937.diff` (`git apply -p1`). Not landed: it moves `randToFloat` to `src/mt19937.cpp`, and its
-  place stands in the list of allowed assembly (`tools/check_rules.py`) and in `README.md`; both lines are for the main session. Until then `INCLUDE_DATA` stays in `src/dbObj.cpp`.
+  Landed 1 January 2027.
 - **Tried in the source, 31 December 2026** (11 changed texts for each of the two: the place of `<new>`, `<string>` in its place, the vector through an inline function by reference and by value, a named copy, unused functions
   behind and in front, even, odd, inline, static): the word stays in every one that keeps the functions of the game right. It has to: `normalize` is called, so its copy is written, and that needs `magnitude` (7 instructions).
 - **What the two have in common**: `magnitude` ends the section, and nothing is left of the next file. For `ColiseumBattle` that is `literals_42bf20`. For `Quaternion_2` it was hidden: `trans.cpp` had `#include <new>` only for the text `bad_alloc`
