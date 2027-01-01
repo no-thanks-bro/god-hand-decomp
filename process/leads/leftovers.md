@@ -26,3 +26,6 @@
   behind it both are cut in one piece. Two cases are few for a rule.
 - Landed 1 January 2027: `tools/deadstrip.py` knows this rule (`empty_after`, from `tools/split.py`). Over the whole build the notes of all 397 files (`-v`) are the same as before except for these two lines, which are gone: `leftovers: 0 wrong`.
   19 files of main stand in front of one without functions; only these two end with a removed function of odd length, so nothing speaks against the rule and only two cases speak for it. The bytes never depended on it.
+- 1 January 2027, `cParts` (the landing d0a6a702 gave the class an inline `setRot`; found by compiling `cParts.cpp` against each state): an inline function of a class leaves its word in the file with the virtual table, at its place in the class,
+  also when only other files use it. `setRot` ends with a `nop`, so it leaves an empty word; the game has one behind those of `getWorldTranslation` and `getLocalTranslation`, so it is declared behind them. Look at `deadstrip.py --notes` after every new inline function of a class with virtual functions.
+  The last line of a landing names new wrong leftovers (`NEW WRONG LEFTOVERS`); it does not refuse them. In `cParts` the game has more small functions: one that gives `x != 0` (in front of `getWorldTranslation`), one that stores `m_InvBasePos.z` last, one that stores `m_PartsFlag`.

@@ -53,7 +53,6 @@ public:
     cParts();
     virtual ~cParts();
     void setRotationOrder(u8 order);
-    void setRot(const cVec &rot) { m_Rot = rot; } /* GUESS: the name */
     void calcLocalMtx();
     void getSkinMtx(cMatrix &mtx) const; /* from the pose of the data file to the present one */
     void calcWorldMtx(u32 modelFlag); /* m_Mtx from m_LocalMtx and the matrix of the parent */
@@ -61,6 +60,7 @@ public:
     cVec getWorldTranslation() const { return cVec(m_Mtx.m[3][0], m_Mtx.m[3][1], m_Mtx.m[3][2]); }
     /* GUESS: the name; the translation of m_LocalMtx */
     cVec getLocalTranslation() const { return cVec(m_LocalMtx.m[3][0], m_LocalMtx.m[3][1], m_LocalMtx.m[3][2]); }
+    void setRot(const cVec &rot) { m_Rot = rot; } /* GUESS: the name */
 
     cMatrix m_LocalMtx;    /* 0x000: against the parent */
     cMatrix m_BlendMtx;    /* 0x040: m_LocalMtx at the start of a change of motion, cModel::m_BlendRate */

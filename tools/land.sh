@@ -310,6 +310,16 @@ named() {
         END {exit !hit}'
 }
 
+# The wrong leftovers (tools/deadstrip.py) that main did not have before this landing -> MORE, for the last line. They are no reason to refuse:
+# the files are the game's all the same. .git/land.leftovers has those of main.
+leftovers() {
+    local now new list="$MAIN/.git/land.leftovers"
+    now="$(echo "$out" | sed -n 's/^leftovers: \(.*: WRONG after .*\): the source gives .*/\1/p' | sort -u)"
+    new="$(echo "$now" | grep -vxF -f <(cat "$list" 2>/dev/null; echo) | paste -sd';' -)"
+    MORE="${new:+ | NEW WRONG LEFTOVERS, please repair: $new}"
+    echo "$now" > "$list"
+}
+
 together() {   # together ENTRY...: join them, check the last state, land them; or find out which one is wrong
     local e f i base state half said from work of p u try
     local -a take news they rest
@@ -351,10 +361,11 @@ together() {   # together ENTRY...: join them, check the last state, land them; 
         for i in "${!take[@]}"; do echo "${news[i]}" > "${take[i]}/plan"; done
         git -C "$MAIN" merge -q --ff-only "$LAND" || f="main could not take the commit (uncommitted changes in the main folder touch the same files?)"
     fi
+    [ -n "$f" ] || leftovers
     for i in "${!take[@]}"; do
         if [ -n "$f" ]; then refuse "${take[i]}" "" "$f"; continue; fi
         grep -E '^(leftovers|timing|store):' "$MINE/text" >> "${take[i]}/text"
-        answer "${take[i]}" "LANDED ${news[i]}" "${prog#progress: }${apart:+ | $apart}"
+        answer "${take[i]}" "LANDED ${news[i]}" "${prog#progress: }${apart:+ | $apart}$MORE"
     done
     [ -n "$f" ] || PUSH=1
 }

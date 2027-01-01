@@ -5,9 +5,13 @@ Tried on 31 December 2026 in a fresh `git clone` without the four, after `README
 - Not tried, because nothing was to be downloaded: `tools/get_compilers.sh` (the compiler was copied into its place; it said "already there") and `tools/dk.sh --build` (the image that is here was used).
 - **The local git hooks stop the last commit**: they refuse every commit and every push when `tools/check_personal.sh` is missing. Step 2 takes care of it.
 
-**Done:** the trial above, the repair of `docs/building.md`, the patch and its test in the copy, the moved check of step 2 (there for commits; a push was not tried). The copy, its container and volumes are removed.
-**Not done:** none of the steps below has been carried out in the project itself. Open besides: the two downloads (step 8); a trial on Linux (this one was on Windows with Git Bash);
-`leftovers.patch` (`leftovers.md`), which the main session decides; the names that are only an address (last section).
+**Tried again on 1 January 2027** in a new clone of main (227cfe76), steps 2, 3, 4, 7, 8 and 9, the push to a bare copy beside it: the patch still fitted without a conflict; it was renewed with two more words about landing (`similar.py`, `check_rules.py`).
+`verify.sh --clean`: `VERIFY PASS - files: 82 of 82 identical`; `selftest.py`: 799 checks, 0 failed; `git status` clean after both; `progress_svg.py` of step 9 works; a commit and a push go through the moved check, a commit with an e-mail address in a file or in the message and a push of one are refused.
+Also right: the commands of `docs/building.md` (a second `verify.sh`, `ninja`, `cp -r build/out scratch/`, `try.py`), a `git worktree` of the clone with its own container. In step 7 only the lines named there are left, and "agents" in `README.md`, which is meant.
+The images and volumes of such a trial: give the image a second name (`docker tag`) in place of a build, at the end `dk.sh --reset --wipe`, `docker volume rm <prefix>-cache`, `docker rmi` of the second name.
+
+**Done:** the trial above, the repair of `docs/building.md`, the patch and its test in the copy, the moved check of step 2 (commits and a push, the good and the refused one). The copy, its container and volumes are removed.
+**Not done:** none of the steps below has been carried out in the project itself. Open besides: the two downloads (step 8); a trial on Linux (this one was on Windows with Git Bash); the names that are only an address (last section).
 
 ## Steps, in the main folder
 
@@ -19,11 +23,15 @@ Tried on 31 December 2026 in a fresh `git clone` without the four, after `README
        printf '/local/\n/CLAUDE.local.md\n/.lanes/\n/.claude/\n' >> .git/info/exclude
 
    The last line comes before step 3: the patch takes these names out of `.gitignore`, and the private notes would show up as new files.
-3. The patch for the tools, first as a trial. It was made on the state of 31 December; where a tool has changed since, `-3` leaves conflict marks:
+3. The patch for the tools, first as a trial. It was made on the state of 1 January 2027 (227cfe76); where a tool has changed since, `-3` leaves conflict marks:
 
        git rm -q tools/{land,lane,push,check_personal}.sh tools/{propagate,quick,joinlines,retry_parked,late_loads,test_propagate,test_quick,test_retry_parked}.py
-       git apply --check process/leads/finish.patch
-       git apply -3 process/leads/finish.patch
+       git -c core.autocrlf=false apply --check process/leads/finish.patch
+       git -c core.autocrlf=false apply -3 process/leads/finish.patch
+       git ls-files --eol | grep w/crlf
+
+   The last line has to print nothing. Without `-c core.autocrlf=false` Git for Windows now and then (1 of 12 tries) writes the patched files with CRLF, because `.gitattributes` is itself in the patch;
+   then `verify.sh` ends with `syntax error near unexpected token`.
 
 4. `git rm -r process CLAUDE.md STATE.md .claude`. A copy of `process/` stays outside of the repository if somebody wants it.
 5. `README.md`: the sentence "Until a function is written in C++ ..." when the last one is; "How it is made" as the user wants it. The user sees it before it is published.

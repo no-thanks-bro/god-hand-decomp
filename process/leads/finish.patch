@@ -113,7 +113,7 @@ index 8bbd898d..73256d55 100644
      if '--modules' in sys.argv:
          write('build/modules.ninja', '\n'.join([RULES, needs] + modbuild.ninja(write, [])) + '\n')
 diff --git a/docs/compiler.md b/docs/compiler.md
-index f31052a3..14643925 100644
+index 2f362aeb..ef3166df 100644
 --- a/docs/compiler.md
 +++ b/docs/compiler.md
 @@ -168,7 +168,7 @@ more through a pointer, and used again, with no call and no label in between:
@@ -302,9 +302,18 @@ index c4237c91..f2a84903 100644
              return "%s is not there" % rel(exe)
      return ""
 diff --git a/tools/check_rules.py b/tools/check_rules.py
-index e2e2c0f9..1ae6d95e 100644
+index 5101c2ef..6cf9c9c8 100644
 --- a/tools/check_rules.py
 +++ b/tools/check_rules.py
+@@ -3,7 +3,7 @@
+ 
+     python3 tools/check_rules.py [--list]
+ 
+-FAIL (nothing lands):
++FAIL:
+   - asm. `asm` stands only
+       in include/include_asm.h (the macros for functions that are not written yet);
+       in include/vu0*.h, inside an `inline` function;
 @@ -22,9 +22,8 @@ FAIL (nothing lands):
      Everywhere only instructions of the vector unit and the 128-bit ones, which the compiler cannot
      produce, with the moves to and from them (lq, sq, mfc1, mtc1) and a pointer moved on by quadwords; in the functions of the list also the
@@ -325,7 +334,7 @@ index e2e2c0f9..1ae6d95e 100644
  import os
  import re
  import sys
-@@ -398,17 +396,11 @@ def helper_names(text):
+@@ -401,17 +399,11 @@ def helper_names(text):
      return set(re.findall(r"^\s*(?:static\s+)?(?:__)?inline(?:__)?\s[^(;{]*?(\w+)\s*\(", text, re.M))
  
  
@@ -345,7 +354,7 @@ index e2e2c0f9..1ae6d95e 100644
  
  
  def check_asm(rel, text, listed):
-@@ -576,12 +568,12 @@ def main():
+@@ -579,12 +571,12 @@ def main():
      bad += check_list(rows)
      with open(os.path.join(ROOT, "config", "functions.csv"), newline="", encoding="utf-8") as f:
          bad += check_whole(list(csv.DictReader(f)))
@@ -728,7 +737,7 @@ index ac9b73d7..b5804b09 100644
  
  def main(args):
 diff --git a/tools/selftest.py b/tools/selftest.py
-index 0fa3edb5..6e6ac2f9 100644
+index cfb51c5f..ebd710d1 100644
 --- a/tools/selftest.py
 +++ b/tools/selftest.py
 @@ -1,13 +1,12 @@
@@ -1242,6 +1251,19 @@ index 0fa3edb5..6e6ac2f9 100644
          p = os.path.join(root, n)
          st = os.stat(p)
          os.utime(p)
+diff --git a/tools/similar.py b/tools/similar.py
+index ae7bf2da..8f0d279a 100644
+--- a/tools/similar.py
++++ b/tools/similar.py
+@@ -3,7 +3,7 @@
+ 
+   similar.py FUNC [-n 5]      the most similar distinct functions (FUNC: name, address of main, r001:0x100),
+                               finished ones marked with '*', and with '+' those that match in another working copy
+-                              and are not landed yet; --done-only lists only these two
++                              only; --done-only lists only these two
+   similar.py FUNC --text      the source text of the nearest one that is finished or matches in another working copy
+   similar.py --clusters [-n 20] [--min 0.85]   groups of siblings, largest gain first
+                               (gain = bytes that follow from the largest member once it is matched)
 diff --git a/tools/test_card.py b/tools/test_card.py
 index 9e6ad3d1..2b14dd94 100644
 --- a/tools/test_card.py

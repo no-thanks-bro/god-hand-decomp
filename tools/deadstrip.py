@@ -728,15 +728,16 @@ def partial(src):
 
 
 def notes():
-    """The wrong leftovers and the inline functions taken out of files without -g, as the steps of the last build have written them down."""
-    n = 0
+    """The wrong leftovers and the inline functions taken out of files without -g, as the steps of the last build have written them down.
+    The wrong ones and their number come last, so that the end of a long list has them."""
+    wrong = []
     for d, _, files in sorted(os.walk(os.path.join(ROOT, 'build', 'src'))):
         for x in sorted(x for x in files if x.endswith('.notes') and os.path.exists(os.path.join(ROOT, 'src', os.path.relpath(d, os.path.join(ROOT, 'build', 'src')), x[:-6] + '.cpp'))):
             with open(os.path.join(d, x), encoding='utf-8') as f:
                 rows = [r for r in f.read().split('\n') if r]
-            n += sum(': WRONG' in r for r in rows)
-            print(''.join('leftovers: %s\n' % r for r in rows), end='')
-    print('leftovers: %d wrong' % n)
+            wrong += [r for r in rows if ': WRONG' in r]
+            print(''.join('leftovers: %s\n' % r for r in rows if ': WRONG' not in r), end='')
+    print(''.join('leftovers: %s\n' % r for r in wrong) + 'leftovers: %d wrong' % len(wrong))
     return 0
 
 
