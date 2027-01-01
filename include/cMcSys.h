@@ -209,6 +209,42 @@ public:
         DISP_BOOT = 2           /* only the windows */
     };
 
+    /* m_SubStep of the steps that several screens have; ..._WAIT: until the card has answered */
+    enum { /* STEP_SLOT_CHECK */
+        SLOT_START,
+        SLOT_INFO,
+        SLOT_INFO_WAIT
+    };
+    enum { /* STEP_FILE_CHECK */
+        FILE_SEARCH,
+        FILE_SEARCH_WAIT,
+        FILE_SIZE_WAIT
+    };
+    enum { /* reads a file */
+        READ_OPEN,
+        READ_OPEN_WAIT,
+        READ_WAIT,
+        READ_CLOSE_WAIT
+    };
+    enum { /* a menu or a question; meanwhile it is asked again and again whether the card is still the same */
+        MENU_START,
+        MENU_CONNECT,
+        MENU_CONNECT_WAIT,
+        MENU_CARD_CHANGED,
+        MENU_DECIDED,
+        MENU_CANCELED
+    };
+    enum { /* STEP_COMPLETE */
+        COMPLETE_START,
+        COMPLETE_WAIT
+    };
+    enum { /* STEP_ERROR */
+        ASK_START,
+        ASK_TEXT,
+        ASK_ANSWER, /* whether to go on without the card */
+        ASK_RETRY,
+        ASK_RETRY_WAIT
+    };
     /* m_Error. GUESS: the names */
     enum {
         ERROR_NONE = -1,

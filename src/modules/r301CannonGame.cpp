@@ -96,7 +96,7 @@ void cR301CannonGame::ExecStart() {
         return;
     }
     switch (m_Step) {
-    case 0:
+    case START_INIT:
         m_Id.Initialize();
         m_WaveTimer = 0;
         m_BallTimer = 30;
@@ -137,7 +137,7 @@ void cR301CannonGame::ExecStart() {
         bitOn(m_Flag, BIT_ID);
         ((pl00 *)Getplayer())->CannonGameMode(1);
         m_Step++;
-    case 1: {
+    case START_PLAYER: {
         bitOn(m_Flag, BIT_READY);
         cVec pos;
         g_SceAt.getCenterPos(AT_PLAYER, pos);
@@ -146,27 +146,27 @@ void cR301CannonGame::ExecStart() {
         m_Step++;
         break;
     }
-    case 2:
+    case START_SCENE:
         m_Step++;
         break;
-    case 3:
+    case START_SCENE_WAIT:
         if (bitTest(m_Flag, BIT_SCENE_END)) {
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             m_Step++;
         }
         break;
-    case 4:
+    case START_FADE_OUT_WAIT:
         if (Fade.isEnd()) {
             Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             SetCannonGameCamera(cVec(-5.43f, 6.18f, 32.2f), cVec(-6.09f, 6.15f, 28.55f));
             m_Step++;
         }
         break;
-    case 5:
+    case START_FADE_IN:
         m_HelpTimer = 30;
         m_Step++;
         break;
-    case 6:
+    case START_HELP:
         if (m_HelpTimer == 0) {
             bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
             bitOn(Sys.m_StopFlag[0], cSys::STOP_EM);
@@ -179,7 +179,7 @@ void cR301CannonGame::ExecStart() {
             m_HelpTimer--;
         }
         break;
-    case 7:
+    case START_HELP_WAIT:
         if (Sys.m_Key.m_Push & (KEY_ACT_0 | KEY_ACT_1 | KEY_ACT_2 | KEY_ACT_3)) {
             bitOff(Sys.m_StopFlag[0], cSys::STOP_PL);
             bitOff(Sys.m_StopFlag[0], cSys::STOP_EM);
@@ -192,7 +192,7 @@ void cR301CannonGame::ExecStart() {
             m_Step++;
         }
         break;
-    case 8:
+    case START_COUNT_DOWN:
         if (m_Id.isCountDownEnd()) {
             SetMode(MODE_GAME);
         }
@@ -207,11 +207,11 @@ void cR301CannonGame::ExecGame() {
     }
     bitOff(m_Flag, BIT_PL_DAMAGE);
     switch (m_Step) {
-    case 0:
+    case GAME_START:
         field_0x450 = 0;
-        m_Step = 1;
+        m_Step = GAME_WAVE;
         break;
-    case 1:
+    case GAME_WAVE:
         if (m_WaveTimer) {
             m_WaveTimer--;
         } else {
@@ -225,7 +225,7 @@ void cR301CannonGame::ExecGame() {
             m_Step++;
         }
         break;
-    case 2:
+    case GAME_SHOOT:
         if (m_WaveBallCount < m_WaveBallNum) {
             if (m_BallTimer) {
                 m_BallTimer--;
@@ -239,7 +239,7 @@ void cR301CannonGame::ExecGame() {
             }
         }
         break;
-    case 3: {
+    case GAME_WAVE_END: {
         int isBall = 0;
         for (int i = 0; i < BALL_NUM; i++) {
             if (m_Ball[i].IsFlag(cR301CannonBall::BIT_USED)) {
@@ -250,7 +250,7 @@ void cR301CannonGame::ExecGame() {
             if (m_Wave < m_WaveMax - 1 && m_WaveHitNum == m_WaveBallNum) {
                 m_Wave++;
             }
-            m_Step = 0;
+            m_Step = GAME_START;
             m_WaveTimer = 75;
         }
         break;
@@ -302,7 +302,7 @@ void cR301CannonGame::ExecGame() {
 
 void cR301CannonGame::ExecMastBreakDown() {
     switch (m_Step) {
-    case 0:
+    case BREAK_START:
         bitOn(m_Flag, BIT_BREAK);
         if (m_pMast->m_Rno0 == 0) {
             m_pMast->m_Rno0 = 1;
@@ -311,13 +311,13 @@ void cR301CannonGame::ExecMastBreakDown() {
         m_BreakTimer = 30;
         m_Step++;
         break;
-    case 1:
+    case BREAK_SCENE_WAIT:
         if (bitTest(m_Flag, BIT_BREAK_END)) {
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             m_Step++;
         }
         break;
-    case 2:
+    case BREAK_FADE_OUT_WAIT:
         if (Fade.isEnd()) {
             m_pMast->m_Rno0 = 2;
             displayScrollLayer(LAYER_MAST, false);
@@ -331,10 +331,10 @@ void cR301CannonGame::ExecMastBreakDown() {
             m_Step++;
         }
         break;
-    case 3:
+    case BREAK_FADE_IN:
         m_Step++;
         break;
-    case 4:
+    case BREAK_END:
         SetMode(MODE_GAME_END);
         break;
     }
@@ -342,10 +342,10 @@ void cR301CannonGame::ExecMastBreakDown() {
 
 void cR301CannonGame::ExecGameEnd() {
     switch (m_Step) {
-    case 0:
-        m_Step = 1;
+    case END_START:
+        m_Step = END_PLAYER;
         break;
-    case 1:
+    case END_PLAYER:
         int level; /* GUESS: the game shows only the empty cases of the switch; what they set is gone */
         switch (CoreSave.getGameLevel()) {
         case GAME_LEVEL_1:
@@ -368,7 +368,7 @@ void cR301CannonGame::ExecGameEnd() {
         ((pl00 *)Getplayer())->CannonGameMode(0);
         m_Step++;
         break;
-    case 2:
+    case END_WAIT:
         break;
     }
 }

@@ -24,6 +24,12 @@ enum {
     FREE_GROUP = 0 /* number of the free word that holds the group that fights */
 };
 
+/* sounds of SE_BLK_ROOM. GUESS: the names */
+enum {
+    SE_EXIT = 256, /* goes on at the exit */
+    SE_EXIT_OPEN = 262
+};
+
 /* the steps of taskBattle */
 enum {
     STEP_FADE_OUT,
@@ -181,12 +187,12 @@ static void taskBattle() {
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A01");
-    Snd.SeCall(SE_BLK_ROOM, 262, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_EXIT_OPEN, -1, -1, 0, 0);
     SetEffect(eEffDataType_Room, eEffId_2, 0, 0, -1, EFF_OWNER_SAME);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     g_SceAt.SetEnable(AT_EXIT);
-    Snd.SeCall(SE_BLK_ROOM, 256, cVec(0.0f, 0.0f, 0.0f), 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_EXIT, cVec(0.0f, 0.0f, 0.0f), 0, 0);
     Sce()->exit();
 }
 

@@ -31,6 +31,36 @@ public:
         MODE_MAST_BREAK_DOWN,
         MODE_GAME_END
     };
+    /* m_Step of each mode */
+    enum { /* MODE_START */
+        START_INIT,
+        START_PLAYER, /* he goes to his place */
+        START_SCENE,
+        START_SCENE_WAIT,
+        START_FADE_OUT_WAIT,
+        START_FADE_IN,
+        START_HELP,
+        START_HELP_WAIT,
+        START_COUNT_DOWN
+    };
+    enum { /* MODE_GAME */
+        GAME_START,
+        GAME_WAVE,
+        GAME_SHOOT,
+        GAME_WAVE_END /* waits until all balls are gone */
+    };
+    enum { /* MODE_MAST_BREAK_DOWN */
+        BREAK_START,
+        BREAK_SCENE_WAIT,
+        BREAK_FADE_OUT_WAIT,
+        BREAK_FADE_IN,
+        BREAK_END
+    };
+    enum { /* MODE_GAME_END */
+        END_START,
+        END_PLAYER, /* he can move as usual again */
+        END_WAIT
+    };
     /* the numbers of the bits in m_Flag */
     enum {
         BIT_END = 0,         /* the mast is down */
@@ -95,7 +125,7 @@ public:
     u8 m_WaveMax;                    /* 0x08D */
     int m_BreakTimer;                /* 0x090 */
     int m_Mode;                      /* 0x094 */
-    int m_Step;                      /* 0x098 */
+    int m_Step;                      /* 0x098 of the mode, START_INIT ... */
     u32 m_Flag;                      /* 0x09C */
     int m_HelpTimer;                 /* 0x0A0 */
     cVec m_Move[CANNON_NUM];         /* 0x0B0 how a ball leaves each cannon */

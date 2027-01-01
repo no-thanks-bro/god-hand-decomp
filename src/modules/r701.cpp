@@ -81,6 +81,13 @@ enum {
     ADD_POS_NUM = 21
 };
 
+/* the steps of taskAddEm */
+enum {
+    ADD_STEP_WAIT, /* until there are none of the last ones left */
+    ADD_STEP_TIMER,
+    ADD_STEP_SET
+};
+
 /* where new enemies can come */
 static cVec AddPos[ADD_POS_NUM] = {
     cVec(-24.0f, 0.0f, 49.0f),
@@ -181,7 +188,7 @@ static void taskAddEm() {
         Sce()->exit();
         return;
     }
-    int step = 0;
+    int step = ADD_STEP_WAIT;
     int timer = 0;
     g_RoomSave.getFree(FREE_ADD_ON) = 1;
     g_RoomSave.getFree(FREE_ADD_POS) = 0;
@@ -190,23 +197,23 @@ static void taskAddEm() {
             break;
         }
         int num = getAddedEmNum();
-        if (step != 0 && num) {
-            step = 0;
+        if (step != ADD_STEP_WAIT && num) {
+            step = ADD_STEP_WAIT;
         }
         switch (step) {
-        case 0:
+        case ADD_STEP_WAIT:
             if (!num) {
                 timer = 450;
-                step = 1;
+                step = ADD_STEP_TIMER;
             }
             break;
-        case 1:
+        case ADD_STEP_TIMER:
             if (timer-- < 0) {
                 timer = 0;
-                step = 2;
+                step = ADD_STEP_SET;
             }
             break;
-        case 2: {
+        case ADD_STEP_SET: {
             f32 min = 65535.0f;
             int no = -1;
             for (u32 i = 0; i < ADD_POS_NUM; i++) {
@@ -218,7 +225,7 @@ static void taskAddEm() {
             }
             if (no != -1 && min <= 1000.0f) {
                 cVec pos(AddPos[no]);
-                step = 0;
+                step = ADD_STEP_WAIT;
                 addEm(pos);
                 g_RoomSave.getFree(FREE_ADD_POS) = no;
             }

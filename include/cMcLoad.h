@@ -68,7 +68,7 @@ public:
     }
 
     int m_Step;             /* 0xF0 STEP_... */
-    int m_SubStep;          /* 0xF4 */
+    int m_SubStep;          /* 0xF4 SLOT_START ... */
     GH_SAVE_WORK *m_pSave;  /* 0xF8 */
     int field_0xfc;         /* 0xFC */
     int m_Mode;             /* 0x100 MODE_... */

@@ -51,7 +51,9 @@ public:
         STEP_START = 0,
         STEP_IN = 1, /* the line comes in from the right */
         STEP_COUNT = 2,
+        STEP_GET_WAIT = 2, /* move_Get: until the button is pressed */
         STEP_COUNT_GOLD = 3,
+        STEP_GET_END = 3,
         STEP_END = 4
     };
     enum { /* m_Step of move_Result_Out */
@@ -760,32 +762,32 @@ void cR021::move_Dead_man() {
 
 void cR021::move_Get() {
     switch (m_Step) {
-    case 0:
+    case STEP_START:
         Snd.SeCall(SE_BLK_CORE, SE_NO_LINE, -1, -1, 0, 0);
         m_pWork[WORK_GET_MESS]->m_MessageNo = MESS_RANK_BONUS;
         nextStep(m_Step);
-    case 1:
+    case STEP_IN:
         m_pWork[WORK_GET]->m_X -= 80.0f;
         if (m_pWork[WORK_GET]->m_X < m_pWork[WORK_GET]->m_pParam->m_X) {
             m_pWork[WORK_GET]->m_X = m_pWork[WORK_GET]->m_pParam->m_X;
             nextStep(m_Step);
         }
         break;
-    case 2:
+    case STEP_GET_WAIT:
         if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
             nextStep(m_Step);
         }
         break;
-    case 3:
+    case STEP_GET_END:
         nextStep(m_Step);
         break;
-    case 4:
+    case STEP_END:
         m_Step = STEP_START;
         m_State++;
         break;
     }
-    if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && m_Step < 2) {
+    if ((Sys.m_Key.m_Push & KEY_MENU_DECIDE) && m_Step < STEP_GET_WAIT) {
         Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_pWork[WORK_GET]->m_X = m_pWork[WORK_GET]->m_pParam->m_X;
         m_Step = STEP_START;

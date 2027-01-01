@@ -14,6 +14,12 @@ public:
         STEP_ERROR = 3
     };
 
+    enum { /* m_SubStep of STEP_FILE_CHECK */
+        SEARCH_START,
+        SEARCH_FILE,
+        SEARCH_FILE_WAIT
+    };
+
     enum {
         CHECK_FRAMES = 30 /* the window of the check stays at least so long */
     };
@@ -40,7 +46,7 @@ public:
     /* GUESS: the names of the next three */
     void setStep(int step) {
         m_Step = step;
-        m_SubStep = 0;
+        m_SubStep = 0; /* the first one of each step */
         m_Count = 0;
     }
     void setError(int error) {
@@ -54,7 +60,7 @@ public:
     }
 
     int m_Step;    /* 0xF0 STEP_... */
-    int m_SubStep; /* 0xF4 */
+    int m_SubStep; /* 0xF4 SLOT_START ... */
     u8 m_IsFree;   /* 0xF8 there is place for a new saved game */
 };
 

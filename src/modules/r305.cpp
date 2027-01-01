@@ -39,6 +39,37 @@ public:
         MODE_SIT      /* GUESS: the name; the motion 010 */
     };
 
+    /* m_Step of each mode */
+    enum {
+        WAIT_START,
+        WAIT_WAIT,
+        WAIT_END
+    };
+    enum {
+        LOOK_START,
+        LOOK_TURN,
+        LOOK_STOP,
+        LOOK_END
+    };
+    enum { /* MODE_RUN and MODE_HOME */
+        RUN_START,
+        RUN_TURN, /* the way is behind the dog */
+        RUN_RUN,
+        RUN_REST,
+        RUN_END
+    };
+    enum {
+        THREAT_START,
+        THREAT_TURN,
+        THREAT_THREAT,
+        THREAT_END
+    };
+    enum {
+        SIT_START,
+        SIT_SIT,
+        SIT_END
+    };
+
     /* the numbers of the bits in m_Flag */
     enum {
         BIT_END = 0 /* the mode is over */
@@ -60,7 +91,7 @@ public:
     /* GUESS: the names of the inline functions */
     void setMode(int mode) {
         m_Mode = mode;
-        m_Step = 0;
+        m_Step = 0; /* ..._START of each */
     }
     f32 getTurnSpeed(f32 dot) {
         f32 frames = 16.0f;
@@ -77,7 +108,7 @@ public:
 
     cOm71 *m_pObj;   /* 0x00 */
     int m_Mode;      /* 0x04 */
-    int m_Step;      /* 0x08 of the mode */
+    int m_Step;      /* 0x08 of the mode, WAIT_START ... */
     int m_Timer;     /* 0x0C frames */
     f32 m_StopDist;  /* 0x10 how near to the player it stops */
     u32 m_Flag;      /* 0x14 */
@@ -162,7 +193,7 @@ static void taskMessEnd() {
 cR305_Chihuahua::cR305_Chihuahua() : m_Flag(0) {
     m_pObj = 0;
     m_Mode = MODE_WAIT;
-    m_Step = 0;
+    m_Step = WAIT_START;
 }
 
 cR305_Chihuahua::~cR305_Chihuahua() {
@@ -199,20 +230,20 @@ void cR305_Chihuahua::Main() {
 
 void cR305_Chihuahua::ExecNormalWait() {
     switch (m_Step) {
-    case 0:
+    case WAIT_START:
         m_pObj->SetMotionWait();
         m_Timer = (Rnd() % 3 + 1) * 20;
         m_Step++;
         break;
-    case 1:
+    case WAIT_WAIT:
         if (m_Timer == 0) {
             bitOn(m_Flag, BIT_END);
-            m_Step = 2;
+            m_Step = WAIT_END;
         } else {
             m_Timer--;
         }
         break;
-    case 2:
+    case WAIT_END:
         break;
     }
 }
@@ -221,12 +252,12 @@ void cR305_Chihuahua::ExecPlLookWait() {
     f32 speed;
 
     switch (m_Step) {
-    case 0:
+    case LOOK_START:
         m_Timer = (Rnd() % 2 + 2) * 20;
         m_pObj->SetMotionWait();
         m_Step++;
         break;
-    case 1:
+    case LOOK_TURN:
         if (m_Timer == 0) {
             m_pObj->SetMotionWait();
             m_Step++;
@@ -236,9 +267,9 @@ void cR305_Chihuahua::ExecPlLookWait() {
         speed = getTurnSpeed(m_PlDot);
         m_pObj->SetTgtTurn(m_PlPos, speed);
         break;
-    case 2:
+    case LOOK_STOP:
         bitOn(m_Flag, BIT_END);
-        m_Step = 3;
+        m_Step = LOOK_END;
         break;
     }
 }
@@ -247,21 +278,21 @@ void cR305_Chihuahua::Exec02() {
     f32 speed;
 
     switch (m_Step) {
-    case 0:
+    case RUN_START:
         m_StopDist = (int)(Rnd() % 6) * 0.1f + 1.0f;
         m_Timer = (Rnd() % 3 + 3) * 30;
         if (m_PlDot < capVu0Cos(RAD(140.0f))) {
             m_pObj->SetMotionTurn();
-            m_Step = 1;
+            m_Step = RUN_TURN;
         } else {
             if (Rnd() % 7 == 0) {
                 Snd.SeCall(SE_BLK_ROOM, SE_BARK, *m_pObj, 0, 0, 0, 0);
             }
             m_pObj->SetMotionRun();
-            m_Step = 2;
+            m_Step = RUN_RUN;
         }
         break;
-    case 1:
+    case RUN_TURN:
         if (m_pObj->isMotionEnd()) {
             if (Rnd() % 7 == 0) {
                 Snd.SeCall(SE_BLK_ROOM, SE_BARK, *m_pObj, 0, 0, 0, 0);
@@ -270,7 +301,7 @@ void cR305_Chihuahua::Exec02() {
             m_Step++;
         }
         break;
-    case 2:
+    case RUN_RUN:
         speed = getTurnSpeed(m_PlDot);
         m_pObj->SetTgtTurn(m_PlPos, speed);
         if (m_PlDist < m_StopDist || m_Timer == 0) {
@@ -281,7 +312,7 @@ void cR305_Chihuahua::Exec02() {
             m_Timer--;
         }
         break;
-    case 3:
+    case RUN_REST:
         if (m_Timer == 0) {
             bitOn(m_Flag, BIT_END);
             m_Step++;
@@ -289,7 +320,7 @@ void cR305_Chihuahua::Exec02() {
             m_Timer--;
         }
         break;
-    case 4:
+    case RUN_END:
         break;
     }
 }
@@ -298,22 +329,22 @@ void cR305_Chihuahua::Exec03() {
     f32 speed;
 
     switch (m_Step) {
-    case 0:
+    case RUN_START:
         if (m_HomeDot < capVu0Cos(RAD(140.0f))) {
             m_pObj->SetMotionTurn();
-            m_Step = 1;
+            m_Step = RUN_TURN;
         } else {
             m_pObj->SetMotionRun();
-            m_Step = 2;
+            m_Step = RUN_RUN;
         }
         break;
-    case 1:
+    case RUN_TURN:
         if (m_pObj->isMotionEnd()) {
             m_pObj->SetMotionRun();
             m_Step++;
         }
         break;
-    case 2:
+    case RUN_RUN:
         speed = getTurnSpeed(m_HomeDot);
         m_pObj->SetTgtTurn(m_HomePos, speed);
         if (m_HomeDist < 1.0f) {
@@ -322,7 +353,7 @@ void cR305_Chihuahua::Exec03() {
             m_Step++;
         }
         break;
-    case 3:
+    case RUN_REST:
         if (m_Timer == 0) {
             if (Rnd() == 0) {
                 bitOff(m_Flag, BIT_END);
@@ -335,7 +366,7 @@ void cR305_Chihuahua::Exec03() {
             m_Timer--;
         }
         break;
-    case 4:
+    case RUN_END:
         break;
     }
 }
@@ -344,23 +375,23 @@ void cR305_Chihuahua::Exec04() {
     f32 speed;
 
     switch (m_Step) {
-    case 0:
+    case THREAT_START:
         m_Timer = Rnd() % 2 + 2;
         if (m_PlDot < capVu0Cos(RAD(140.0f))) {
             m_pObj->SetMotionTurn();
-            m_Step = 1;
+            m_Step = THREAT_TURN;
         } else {
             m_pObj->SetMotion100();
-            m_Step = 2;
+            m_Step = THREAT_THREAT;
         }
         break;
-    case 1:
+    case THREAT_TURN:
         if (m_pObj->isMotionEnd()) {
             m_pObj->SetMotion100();
             m_Step++;
         }
         break;
-    case 2:
+    case THREAT_THREAT:
         speed = getTurnSpeed(m_PlDot);
         m_pObj->SetTgtTurn(m_PlPos, speed);
         if (m_pObj->isMotionEnd()) {
@@ -377,20 +408,20 @@ void cR305_Chihuahua::Exec04() {
 
 void cR305_Chihuahua::Exec05() {
     switch (m_Step) {
-    case 0:
+    case SIT_START:
         m_Timer = (Rnd() % 4 + 3) * 30;
         m_pObj->SetMotion010();
         m_Step++;
         break;
-    case 1:
+    case SIT_SIT:
         if (m_Timer == 0) {
             bitOn(m_Flag, BIT_END);
-            m_Step = 2;
+            m_Step = SIT_END;
         } else {
             m_Timer--;
         }
         break;
-    case 2:
+    case SIT_END:
         break;
     }
 }

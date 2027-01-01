@@ -61,6 +61,11 @@ enum {
     BIT_HUMAN_2 = 28,
     BIT_BOSS = 27 /* the last two enemies fight */
 };
+/* the same ones for ckEventFlag */
+enum {
+    EVENT_FLAG_HUMAN = 31 - BIT_HUMAN_0, /* one for each of the three */
+    EVENT_FLAG_BOSS = 31 - BIT_BOSS
+};
 
 enum {
     AT_BATTLE = 0,
@@ -371,7 +376,7 @@ static void taskBattle() {
             if (ems[i].isDead()) {
                 num++;
             }
-            if (!ckEventFlag(4)) {
+            if (!ckEventFlag(EVENT_FLAG_BOSS)) {
                 ems[i].setMutekiTimer(5.0f);
             }
         }
@@ -382,12 +387,12 @@ static void taskBattle() {
         if (num >= 2) {
             break;
         }
-        if (ckEventFlag(1) && ckEventFlag(2) && ckEventFlag(3)) {
+        if (ckEventFlag(EVENT_FLAG_HUMAN) && ckEventFlag(EVENT_FLAG_HUMAN + 1) && ckEventFlag(EVENT_FLAG_HUMAN + 2)) {
             break;
         }
-        if (!ckEventFlag(4)) {
+        if (!ckEventFlag(EVENT_FLAG_BOSS)) {
             for (int i = 0; i < cR601::HUMAN_NUM; i++) {
-                int no = i + 1;
+                int no = EVENT_FLAG_HUMAN + i;
                 Room()->m_HumanTime[i] -= rate;
                 if (Room()->m_HumanTime[i] <= 0.0f && !ckEventFlag(no) && !humans[i].isDead()) {
                     humans[i].StartEscape();
@@ -398,7 +403,7 @@ static void taskBattle() {
         }
         Sce()->sleep(1);
     }
-    if (ckEventFlag(1) && ckEventFlag(2) && ckEventFlag(3)) {
+    if (ckEventFlag(EVENT_FLAG_HUMAN) && ckEventFlag(EVENT_FLAG_HUMAN + 1) && ckEventFlag(EVENT_FLAG_HUMAN + 2)) {
         cEmWrap ems[] = {0, 1};
         for (u32 i = 0; i < 2; i++) {
             if (!ems[i].CkActive()) {
@@ -413,7 +418,7 @@ static void taskBattle() {
     waitDevil();
     bool alive[cR601::HUMAN_NUM] = {true, true, true};
     for (int i = 0; i < cR601::HUMAN_NUM; i++) {
-        if (ckEventFlag(i + 1)) {
+        if (ckEventFlag(EVENT_FLAG_HUMAN + i)) {
             alive[i] = false;
         }
     }

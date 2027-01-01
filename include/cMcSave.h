@@ -27,6 +27,38 @@ public:
         STEP_ERROR = 15
     };
 
+    /* m_SubStep of the steps that only this screen has */
+    enum { /* STEP_FORMAT_PROC */
+        FORMAT_START,
+        FORMAT_WAIT,
+        FORMAT_INFO_WAIT
+    };
+    enum { /* STEP_DELETE_FILE */
+        DELETE_START,
+        DELETE_WAIT
+    };
+    enum { /* STEP_WRITE_FILE */
+        WRITE_SEARCH,
+        WRITE_SEARCH_WAIT,
+        WRITE_DIR_WAIT,
+        WRITE_OPEN_WAIT,
+        WRITE_WAIT,
+        WRITE_CLOSE_WAIT
+    };
+    enum { /* STEP_WRITE_ICON_DATA */
+        ICON_DATA_START,
+        ICON_DATA_OPEN,
+        ICON_DATA_OPEN_WAIT,
+        ICON_DATA_WRITE_WAIT,
+        ICON_DATA_CLOSE_WAIT
+    };
+    enum { /* STEP_WRITE_ICON_SYS */
+        ICON_SYS_OPEN,
+        ICON_SYS_OPEN_WAIT,
+        ICON_SYS_WRITE_WAIT,
+        ICON_SYS_CLOSE_WAIT
+    };
+
     /* m_Mode */
     enum {
         MODE_INIT = 0,
@@ -100,7 +132,7 @@ public:
     }
 
     int m_Step;              /* 0xF0 STEP_... */
-    int m_SubStep;           /* 0xF4 */
+    int m_SubStep;           /* 0xF4 SLOT_START ... */
     GH_SAVE_WORK *m_pSave;   /* 0xF8 */
     GH_SAVE_WORK *m_pCheck;  /* 0xFC what was written, read again */
     u32 *m_pMcFile;          /* 0x100 etc/McFile.dat: a count, then the places of its parts */

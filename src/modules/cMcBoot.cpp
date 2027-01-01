@@ -75,21 +75,21 @@ void cMcBoot::slotCheck() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case SLOT_START:
         setMess(MESS_CHECK_BOOT);
         clearInfo();
         bitOff(Sys.m_Flag584, cSys::FLAG584_MC_FILE);
         m_IsFree = 0;
         m_Retry = 0;
-    case 1:
+    case SLOT_INFO:
         ret = McPort.GetInfo(false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 2;
+        m_SubStep = SLOT_INFO_WAIT;
         break;
-    case 2:
+    case SLOT_INFO_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (GetInfoCheck(ret)) {
             case CHECK_OK:
@@ -104,7 +104,7 @@ void cMcBoot::slotCheck() {
                         setEnd(1);
                         waitCheck();
                     } else {
-                        m_SubStep = 1;
+                        m_SubStep = SLOT_INFO;
                     }
                     return;
                 }
@@ -129,10 +129,10 @@ void cMcBoot::fileCheck() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
-        m_SubStep = 1;
+    case SEARCH_START:
+        m_SubStep = SEARCH_FILE;
         m_CheckNo = 0;
-    case 1:
+    case SEARCH_FILE:
     /* FAKE: the jumps to this place, for the next file in the same frame; with a loop, or with the block in a function, the code of the game is not the same */
     next:
         McPort.SetDirName(m_CheckNo);
@@ -141,8 +141,8 @@ void cMcBoot::fileCheck() {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 2;
-    case 2:
+        m_SubStep = SEARCH_FILE_WAIT;
+    case SEARCH_FILE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (SearchFileCheck(ret)) {
             case CHECK_OK:
@@ -153,7 +153,7 @@ void cMcBoot::fileCheck() {
                     setStep(STEP_FILE_LOAD);
                     break;
                 }
-                m_SubStep = 1;
+                m_SubStep = SEARCH_FILE;
                 goto next;
             default:
                 setStep(STEP_ERROR);
@@ -168,7 +168,7 @@ void cMcBoot::fileLoad() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case READ_OPEN:
     /* FAKE: the jumps to this place, for the next file in the same frame; with a loop, or with the block in a function, the code of the game is not the same */
     next:
         for (;;) {
@@ -201,9 +201,9 @@ void cMcBoot::fileLoad() {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 1;
+        m_SubStep = READ_OPEN_WAIT;
         break;
-    case 1:
+    case READ_OPEN_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (McBoot.ReadOpenCheck(ret)) {
             case CHECK_OK:
@@ -213,7 +213,7 @@ void cMcBoot::fileLoad() {
                     setStep(STEP_ERROR);
                     return;
                 }
-                m_SubStep = 2;
+                m_SubStep = READ_WAIT;
                 break;
             case CHECK_NO_FILE:
                 m_IsFile.off(m_LoadNo);
@@ -227,7 +227,7 @@ void cMcBoot::fileLoad() {
             }
         }
         break;
-    case 2:
+    case READ_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (McBoot.ReadFileCheck(ret)) {
             case CHECK_OK:
@@ -236,7 +236,7 @@ void cMcBoot::fileLoad() {
                     setStep(STEP_ERROR);
                     return;
                 }
-                m_SubStep = 3;
+                m_SubStep = READ_CLOSE_WAIT;
                 break;
             case CHECK_NO_FORMAT:
                 setStep(STEP_SLOT_CHECK);
@@ -247,7 +247,7 @@ void cMcBoot::fileLoad() {
             }
         }
         break;
-    case 3:
+    case READ_CLOSE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (ReadFileCloseCheck(ret)) {
             case CHECK_OK:
@@ -270,10 +270,10 @@ void cMcBoot::fileLoad() {
 
 void cMcBoot::errorProc() {
     switch (m_SubStep) {
-    case 0:
-        m_SubStep = 1;
+    case ASK_START:
+        m_SubStep = ASK_TEXT;
         m_IsYes = 0;
-    case 1:
+    case ASK_TEXT:
         switch (m_Error) {
         case ERROR_NO_CARD:
             setMess(MESS_NO_CARD_BOOT);
@@ -287,10 +287,10 @@ void cMcBoot::errorProc() {
         }
         if (Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) {
             Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
-            m_SubStep = 2;
+            m_SubStep = ASK_ANSWER;
         }
         break;
-    case 2:
+    case ASK_ANSWER:
         setMess(MESS_CANCEL_BOOT);
         if (Sys.m_Key.m_Onon & (KEY_CURSOR_LEFT | KEY_CURSOR_RIGHT)) {
             Snd.SeCall(SE_BLK_CORE, SE_CURSOR, -1, -1, 0, 0);

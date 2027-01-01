@@ -221,21 +221,21 @@ void cMcSave::slotCheck() {
 
     m_Count++;
     switch (m_SubStep) {
-    case 0:
+    case SLOT_START:
         setMess(MESS_CHECK);
         ClockTimeInit();
         clearInfo();
         m_Count = 0;
         m_SaveRetry = 0;
-    case 1:
+    case SLOT_INFO:
         ret = McPort.GetInfo(false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 2;
+        m_SubStep = SLOT_INFO_WAIT;
         break;
-    case 2:
+    case SLOT_INFO_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (GetInfoCheck(ret)) {
             case CHECK_OK:
@@ -250,7 +250,7 @@ void cMcSave::slotCheck() {
                         setStep(STEP_SAVE_MENU);
                         return;
                     }
-                    m_SubStep = 1;
+                    m_SubStep = SLOT_INFO;
                     return;
                 }
                 setStep(STEP_FILE_CHECK);
@@ -260,7 +260,7 @@ void cMcSave::slotCheck() {
                 if (m_SaveRetry >= RETRY_NUM) {
                     setStep(STEP_SAVE_MENU);
                 } else {
-                    m_SubStep = 1;
+                    m_SubStep = SLOT_INFO;
                 }
                 break;
             default:
@@ -276,7 +276,7 @@ void cMcSave::fileCheck() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case FILE_SEARCH:
     /* FAKE: the jumps to this place, for the next file in the same frame; with a loop, or with the block in a function, the code of the game is not the same */
     next:
         McPort.SetDirName(m_CheckNo);
@@ -285,8 +285,8 @@ void cMcSave::fileCheck() {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 1;
-    case 1:
+        m_SubStep = FILE_SEARCH_WAIT;
+    case FILE_SEARCH_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (SearchFileCheck(ret)) {
             case CHECK_OK:
@@ -295,7 +295,7 @@ void cMcSave::fileCheck() {
                     setStep(STEP_ERROR);
                     return;
                 }
-                m_SubStep = 2;
+                m_SubStep = FILE_SIZE_WAIT;
                 break;
             case CHECK_NO_FILE:
                 m_CheckNo++;
@@ -318,7 +318,7 @@ void cMcSave::fileCheck() {
             }
         }
         break;
-    case 2:
+    case FILE_SIZE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (SearchFileCheck(ret)) {
             case CHECK_OK:
@@ -353,7 +353,7 @@ void cMcSave::fileLoad() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case READ_OPEN:
     /* FAKE: the jumps to this place, for the next file in the same frame; with a loop, or with the block in a function, the code of the game is not the same */
     next:
         for (;;) {
@@ -388,9 +388,9 @@ void cMcSave::fileLoad() {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 1;
+        m_SubStep = READ_OPEN_WAIT;
         break;
-    case 1:
+    case READ_OPEN_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (McSave.ReadOpenCheck(ret)) {
             case CHECK_OK:
@@ -400,7 +400,7 @@ void cMcSave::fileLoad() {
                     setStep(STEP_ERROR);
                     return;
                 }
-                m_SubStep = 2;
+                m_SubStep = READ_WAIT;
                 break;
             case CHECK_NO_FILE:
                 m_IsFile.off(m_LoadNo);
@@ -414,7 +414,7 @@ void cMcSave::fileLoad() {
             }
         }
         break;
-    case 2:
+    case READ_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (McSave.ReadFileCheck(ret)) {
             case CHECK_OK:
@@ -423,7 +423,7 @@ void cMcSave::fileLoad() {
                     setStep(STEP_ERROR);
                     return;
                 }
-                m_SubStep = 3;
+                m_SubStep = READ_CLOSE_WAIT;
                 break;
             case CHECK_NO_FORMAT:
                 setStep(STEP_SLOT_CHECK);
@@ -434,7 +434,7 @@ void cMcSave::fileLoad() {
             }
         }
         break;
-    case 3:
+    case READ_CLOSE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (ReadFileCloseCheck(ret)) {
             case CHECK_OK:
@@ -456,47 +456,47 @@ void cMcSave::formatMenu() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case MENU_START:
         setMess(MESS_FORMAT_CHOICE);
-        m_SubStep = 1;
+        m_SubStep = MENU_CONNECT;
         m_IsYes = 0;
-    case 1:
+    case MENU_CONNECT:
         ret = McPort.GetConnect(false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 2;
-    case 2:
+        m_SubStep = MENU_CONNECT_WAIT;
+    case MENU_CONNECT_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (GetInfoCheck(ret)) {
             case CHECK_NO_FORMAT:
-                m_SubStep = 1;
+                m_SubStep = MENU_CONNECT;
                 break;
             case CHECK_OK:
                 if (!McPort.m_IsFormat) {
-                    m_SubStep = 1;
+                    m_SubStep = MENU_CONNECT;
                 } else {
-                    m_SubStep = 3;
+                    m_SubStep = MENU_CARD_CHANGED;
                 }
                 break;
             default:
-                m_SubStep = 3;
+                m_SubStep = MENU_CARD_CHANGED;
                 return;
             }
         }
         break;
-    case 3:
+    case MENU_CARD_CHANGED:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_ERROR);
         }
         return;
-    case 4:
+    case MENU_DECIDED:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_FORMAT_PROC);
         }
         return;
-    case 5:
+    case MENU_CANCELED:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_SAVE_MENU);
         }
@@ -508,15 +508,15 @@ void cMcSave::formatMenu() {
     } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         if (m_IsYes == 1) {
             Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
-            m_SubStep = 4;
+            m_SubStep = MENU_DECIDED;
         } else {
             Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
-            m_SubStep = 5;
+            m_SubStep = MENU_CANCELED;
         }
     } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
         Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         m_IsYes = 0;
-        m_SubStep = 5;
+        m_SubStep = MENU_CANCELED;
     }
 }
 
@@ -525,7 +525,7 @@ void cMcSave::formatProc() {
 
     m_Count++;
     switch (m_SubStep) {
-    case 0:
+    case FORMAT_START:
         setMess(MESS_FORMAT);
         clearInfo();
         ret = McPort.Format(false);
@@ -533,8 +533,8 @@ void cMcSave::formatProc() {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 1;
-    case 1:
+        m_SubStep = FORMAT_WAIT;
+    case FORMAT_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (FormatCheck(ret) == CHECK_OK) {
                 ret = McPort.GetInfo(false);
@@ -542,13 +542,13 @@ void cMcSave::formatProc() {
                     setStep(STEP_ERROR);
                     return;
                 }
-                m_SubStep = 2;
+                m_SubStep = FORMAT_INFO_WAIT;
             } else {
                 setStep(STEP_ERROR);
             }
         }
         break;
-    case 2:
+    case FORMAT_INFO_WAIT:
         if (m_Count < 160) {
             return;
         }
@@ -579,33 +579,33 @@ void cMcSave::formatComplete() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case MENU_START:
         setMess(MESS_FORMAT_END);
         m_Count = 90;
-        m_SubStep = 1;
-    case 1:
+        m_SubStep = MENU_CONNECT;
+    case MENU_CONNECT:
         ret = McPort.GetConnect(false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 2;
-    case 2:
+        m_SubStep = MENU_CONNECT_WAIT;
+    case MENU_CONNECT_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (GetInfoCheck(ret) == CHECK_OK) {
-                m_SubStep = 1;
+                m_SubStep = MENU_CONNECT;
             } else {
-                m_SubStep = 3;
+                m_SubStep = MENU_CARD_CHANGED;
                 return;
             }
         }
         break;
-    case 3:
+    case MENU_CARD_CHANGED:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_SLOT_CHECK);
         }
         return;
-    case 4:
+    case MENU_DECIDED:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_SAVE_MENU);
             m_TopNo = 0;
@@ -615,7 +615,7 @@ void cMcSave::formatComplete() {
     }
     if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Count == 0) {
         Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
-        m_SubStep = 4;
+        m_SubStep = MENU_DECIDED;
     } else {
         m_Count--;
     }
@@ -626,33 +626,33 @@ void cMcSave::saveMenu() {
     int move = 0;
 
     switch (m_SubStep) {
-    case 0:
+    case MENU_START:
         setMess(MESS_NONE);
         SetPrintSaveData(m_TopNo, 0);
-        m_SubStep = 1;
-    case 1:
+        m_SubStep = MENU_CONNECT;
+    case MENU_CONNECT:
         ret = McPort.GetConnect(false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 2;
-    case 2:
+        m_SubStep = MENU_CONNECT_WAIT;
+    case MENU_CONNECT_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (GetInfoCheck(ret) == CHECK_OK) {
-                m_SubStep = 1;
+                m_SubStep = MENU_CONNECT;
             } else {
-                m_SubStep = 3;
+                m_SubStep = MENU_CARD_CHANGED;
                 return;
             }
         }
         break;
-    case 3:
+    case MENU_CARD_CHANGED:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_SLOT_CHECK);
         }
         return;
-    case 4:
+    case MENU_DECIDED:
         if (McPort.CheckCommand(&ret) == true) {
             McPort.SetDirName(getFileNo());
             if (m_SaveRetry >= RETRY_NUM) {
@@ -669,7 +669,7 @@ void cMcSave::saveMenu() {
     }
     if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         Snd.SeCall(SE_BLK_CORE, SE_DECIDE, -1, -1, 0, 0);
-        m_SubStep = 4;
+        m_SubStep = MENU_DECIDED;
     } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
         Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         setError(ERROR_NONE);
@@ -707,33 +707,33 @@ void cMcSave::writeChoise() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case MENU_START:
         setMess(MESS_SAVE_CHOICE);
-        m_SubStep = 1;
+        m_SubStep = MENU_CONNECT;
         m_IsYes = 0;
-    case 1:
+    case MENU_CONNECT:
         ret = McPort.GetConnect(false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 2;
-    case 2:
+        m_SubStep = MENU_CONNECT_WAIT;
+    case MENU_CONNECT_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (GetInfoCheck(ret) == CHECK_OK) {
-                m_SubStep = 1;
+                m_SubStep = MENU_CONNECT;
             } else {
-                m_SubStep = 3;
+                m_SubStep = MENU_CARD_CHANGED;
                 return;
             }
         }
         break;
-    case 3:
+    case MENU_CARD_CHANGED:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_SLOT_CHECK);
         }
         return;
-    case 4:
+    case MENU_DECIDED:
         if (McPort.CheckCommand(&ret) == true) {
             if (m_IsYes == 1) {
                 setStep(STEP_WRITE_FILE);
@@ -744,7 +744,7 @@ void cMcSave::writeChoise() {
         }
         return;
     }
-    if (m_SubStep == 4) {
+    if (m_SubStep == MENU_DECIDED) {
         return;
     }
     if (Sys.m_Key.m_Onon & (KEY_CURSOR_LEFT | KEY_CURSOR_RIGHT)) {
@@ -756,11 +756,11 @@ void cMcSave::writeChoise() {
         } else {
             Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         }
-        m_SubStep = 4;
+        m_SubStep = MENU_DECIDED;
     } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
         Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         m_IsYes = 0;
-        m_SubStep = 4;
+        m_SubStep = MENU_DECIDED;
     }
 }
 
@@ -768,33 +768,33 @@ void cMcSave::overWriteChoise() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case MENU_START:
         setMess(MESS_OVER_WRITE_CHOICE);
-        m_SubStep = 1;
+        m_SubStep = MENU_CONNECT;
         m_IsYes = 0;
-    case 1:
+    case MENU_CONNECT:
         ret = McPort.GetConnect(false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 2;
-    case 2:
+        m_SubStep = MENU_CONNECT_WAIT;
+    case MENU_CONNECT_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (GetInfoCheck(ret) == CHECK_OK) {
-                m_SubStep = 1;
+                m_SubStep = MENU_CONNECT;
             } else {
-                m_SubStep = 3;
+                m_SubStep = MENU_CARD_CHANGED;
                 return;
             }
         }
         break;
-    case 3:
+    case MENU_CARD_CHANGED:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_SLOT_CHECK);
         }
         return;
-    case 4:
+    case MENU_DECIDED:
         if (McPort.CheckCommand(&ret) == true) {
             if (m_IsYes == 1) {
                 setStep(STEP_DELETE_FILE);
@@ -814,11 +814,11 @@ void cMcSave::overWriteChoise() {
         } else {
             Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         }
-        m_SubStep = 4;
+        m_SubStep = MENU_DECIDED;
     } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
         Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
         m_IsYes = 0;
-        m_SubStep = 4;
+        m_SubStep = MENU_DECIDED;
     }
 }
 
@@ -826,15 +826,15 @@ void cMcSave::deleteFile() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case DELETE_START:
         setMess(MESS_SAVE);
         ret = McPort.DeleteFile("icon.sys", false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 1;
-    case 1:
+        m_SubStep = DELETE_WAIT;
+    case DELETE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (DeleteFileCheck(ret) == CHECK_OK) {
                 setStep(STEP_WRITE_FILE);
@@ -850,15 +850,15 @@ void cMcSave::writeFile() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case WRITE_SEARCH:
         setMess(MESS_SAVE);
         ret = McPort.SearchDir(McPort.m_DirName, false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 1;
-    case 1:
+        m_SubStep = WRITE_SEARCH_WAIT;
+    case WRITE_SEARCH_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             switch (SearchFileCheck(ret)) {
             case CHECK_NO_FILE:
@@ -867,7 +867,7 @@ void cMcSave::writeFile() {
                     setStep(STEP_ERROR);
                     return;
                 }
-                m_SubStep = 2;
+                m_SubStep = WRITE_DIR_WAIT;
                 break;
             case CHECK_OK:
                 ret = McPort.WriteOpen(McPort.m_DirName, false);
@@ -875,7 +875,7 @@ void cMcSave::writeFile() {
                     setStep(STEP_ERROR);
                     return;
                 }
-                m_SubStep = 3;
+                m_SubStep = WRITE_OPEN_WAIT;
                 break;
             case CHECK_NO_FORMAT:
                 m_Error = ERROR_WRITE;
@@ -885,7 +885,7 @@ void cMcSave::writeFile() {
             }
         }
         break;
-    case 2:
+    case WRITE_DIR_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (MkdirCheck(ret) != CHECK_OK) {
                 setStep(STEP_ERROR);
@@ -896,10 +896,10 @@ void cMcSave::writeFile() {
                 setStep(STEP_ERROR);
                 return;
             }
-            m_SubStep = 3;
+            m_SubStep = WRITE_OPEN_WAIT;
         }
         break;
-    case 3:
+    case WRITE_OPEN_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteOpenCheck(ret) != CHECK_OK) {
                 setStep(STEP_ERROR);
@@ -912,10 +912,10 @@ void cMcSave::writeFile() {
                 setStep(STEP_ERROR);
                 return;
             }
-            m_SubStep = 4;
+            m_SubStep = WRITE_WAIT;
         }
         break;
-    case 4:
+    case WRITE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteFileCheck(ret) != CHECK_OK) {
                 setStep(STEP_ERROR);
@@ -926,10 +926,10 @@ void cMcSave::writeFile() {
                 setStep(STEP_ERROR);
                 return;
             }
-            m_SubStep = 5;
+            m_SubStep = WRITE_CLOSE_WAIT;
         }
         break;
-    case 5:
+    case WRITE_CLOSE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteFileCloseCheck(ret) != CHECK_OK) {
                 setStep(STEP_ERROR);
@@ -947,19 +947,19 @@ void cMcSave::writeIconData() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case ICON_DATA_START:
         m_IconNo = 0;
-    case 1:
+    case ICON_DATA_OPEN:
         sprintf(name, "%s%d.ico", "godh", m_IconNo);
         ret = McPort.WriteOpen(name, false);
         if (ASyncCommandCheck(ret)) {
-            m_SubStep = 2;
+            m_SubStep = ICON_DATA_OPEN_WAIT;
         } else {
             setStep(STEP_ERROR);
             return;
         }
         break;
-    case 2:
+    case ICON_DATA_OPEN_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteOpenCheck(ret) != CHECK_OK) {
                 setStep(STEP_ERROR);
@@ -968,14 +968,14 @@ void cMcSave::writeIconData() {
             m_Fd = ret;
             ret = McPort.WriteFile(m_Fd, m_pIcon[m_IconNo], m_IconSize[m_IconNo], false);
             if (ASyncCommandCheck(ret)) {
-                m_SubStep = 3;
+                m_SubStep = ICON_DATA_WRITE_WAIT;
             } else {
                 setStep(STEP_ERROR);
                 return;
             }
         }
         break;
-    case 3:
+    case ICON_DATA_WRITE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteFileCheck(ret) != CHECK_OK) {
                 setStep(STEP_ERROR);
@@ -983,14 +983,14 @@ void cMcSave::writeIconData() {
             }
             ret = McPort.FileClose(m_Fd, false);
             if (ASyncCommandCheck(ret)) {
-                m_SubStep = 4;
+                m_SubStep = ICON_DATA_CLOSE_WAIT;
             } else {
                 setStep(STEP_ERROR);
                 return;
             }
         }
         break;
-    case 4:
+    case ICON_DATA_CLOSE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteFileCloseCheck(ret) == CHECK_OK) {
                 m_IconNo++;
@@ -998,7 +998,7 @@ void cMcSave::writeIconData() {
                     setStep(STEP_WRITE_CHECK);
                     return;
                 }
-                m_SubStep = 1;
+                m_SubStep = ICON_DATA_OPEN;
             } else {
                 setStep(STEP_ERROR);
                 return;
@@ -1013,14 +1013,14 @@ void cMcSave::writeCheck() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case READ_OPEN:
         ret = McPort.ReadOpen(McPort.m_DirName, false);
         if (!ASyncCommandCheck(ret)) {
             setStep(STEP_ERROR);
             return;
         }
-        m_SubStep = 1;
-    case 1:
+        m_SubStep = READ_OPEN_WAIT;
+    case READ_OPEN_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (ReadOpenCheck(ret) != CHECK_OK) {
                 setError(ERROR_WRITE);
@@ -1032,10 +1032,10 @@ void cMcSave::writeCheck() {
                 setStep(STEP_ERROR);
                 return;
             }
-            m_SubStep = 2;
+            m_SubStep = READ_WAIT;
         }
         break;
-    case 2:
+    case READ_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (ReadFileCheck(ret) != CHECK_OK) {
                 setError(ERROR_WRITE);
@@ -1046,10 +1046,10 @@ void cMcSave::writeCheck() {
                 setStep(STEP_ERROR);
                 return;
             }
-            m_SubStep = 3;
+            m_SubStep = READ_CLOSE_WAIT;
         }
         break;
-    case 3:
+    case READ_CLOSE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (ReadFileCloseCheck(ret) != CHECK_OK) {
                 setError(ERROR_WRITE);
@@ -1071,16 +1071,16 @@ void cMcSave::writeIconSys() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case ICON_SYS_OPEN:
         ret = McPort.WriteOpen("icon.sys", false);
         if (ASyncCommandCheck(ret)) {
-            m_SubStep = 1;
+            m_SubStep = ICON_SYS_OPEN_WAIT;
         } else {
             setStep(STEP_ERROR);
             return;
         }
         break;
-    case 1:
+    case ICON_SYS_OPEN_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteOpenCheck(ret) != CHECK_OK) {
                 setStep(STEP_ERROR);
@@ -1089,14 +1089,14 @@ void cMcSave::writeIconSys() {
             m_Fd = ret;
             ret = McPort.WriteFile(m_Fd, m_pIconSys, ICON_SYS_SIZE, false);
             if (ASyncCommandCheck(ret)) {
-                m_SubStep = 2;
+                m_SubStep = ICON_SYS_WRITE_WAIT;
             } else {
                 setStep(STEP_ERROR);
                 return;
             }
         }
         break;
-    case 2:
+    case ICON_SYS_WRITE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteFileCheck(ret) != CHECK_OK) {
                 setStep(STEP_ERROR);
@@ -1104,14 +1104,14 @@ void cMcSave::writeIconSys() {
             }
             ret = McPort.FileClose(m_Fd, false);
             if (ASyncCommandCheck(ret)) {
-                m_SubStep = 3;
+                m_SubStep = ICON_SYS_CLOSE_WAIT;
             } else {
                 setStep(STEP_ERROR);
                 return;
             }
         }
         break;
-    case 3:
+    case ICON_SYS_CLOSE_WAIT:
         if (McPort.CheckCommand(&ret) == true) {
             if (WriteFileCloseCheck(ret) == CHECK_OK) {
                 setStep(STEP_COMPLETE);
@@ -1127,15 +1127,15 @@ void cMcSave::writeIconSys() {
 
 void cMcSave::complete() {
     switch (m_SubStep) {
-    case 0:
+    case COMPLETE_START:
         SetPrintSaveDataSub(m_CursorNo, getFileNo(), m_pSave->m_SavePoint, m_Hour, m_Minute, m_Second, m_pSave->m_GameLevel,
                             m_pSave->m_RoomNo, m_pSave->m_ClearNum);
         clearLastNo();
         m_Count = 90;
         setMess(MESS_SAVE_END);
         bitOn(Sys.m_Flag584, cSys::FLAG584_MC_FILE);
-        m_SubStep = 1;
-    case 1:
+        m_SubStep = COMPLETE_WAIT;
+    case COMPLETE_WAIT:
         if (m_Count == 0 || (m_Count < 80 && (Sys.m_Key.m_Push & (KEY_MENU_DECIDE2 | KEY_MENU_DECIDE | KEY_MENU_CANCEL)))) {
             setEnd(1);
         } else {
@@ -1149,14 +1149,14 @@ void cMcSave::errorProc() {
     int ret;
 
     switch (m_SubStep) {
-    case 0:
+    case ASK_START:
         m_IsYes = 0;
         if (m_Error != ERROR_NONE) {
             for (int i = 0; i < ROW_NUM; i++) {
                 SetIdDisp((eMcIdMarkNo)(i + MARK_ROW), false);
             }
         }
-        m_SubStep = 1;
+        m_SubStep = ASK_TEXT;
         switch (m_Error) {
         case ERROR_FULL:
             setMess(MESS_FULL);
@@ -1172,10 +1172,10 @@ void cMcSave::errorProc() {
             break;
         case ERROR_NO_CARD:
         default:
-            m_SubStep = 2;
+            m_SubStep = ASK_ANSWER;
             break;
         }
-    case 1:
+    case ASK_TEXT:
         if (Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) {
             m_IsYes = 0;
             switch (m_Error) {
@@ -1185,12 +1185,12 @@ void cMcSave::errorProc() {
                 setStep(STEP_SLOT_CHECK);
                 break;
             default:
-                m_SubStep = 2;
+                m_SubStep = ASK_ANSWER;
                 break;
             }
         }
         break;
-    case 2:
+    case ASK_ANSWER:
         if (m_Error == ERROR_NO_CARD) {
             setMess(MESS_NO_CARD_SAVE);
         } else {
@@ -1205,11 +1205,11 @@ void cMcSave::errorProc() {
                 setEnd(1);
             } else {
                 Snd.SeCall(SE_BLK_CORE, SE_CANCEL, -1, -1, 0, 0);
-                m_SubStep = 3;
+                m_SubStep = ASK_RETRY;
             }
         }
         break;
-    case 3:
+    case ASK_RETRY:
         if (McPort.CheckCommand(&ret) == true) {
             setStep(STEP_SLOT_CHECK);
         }

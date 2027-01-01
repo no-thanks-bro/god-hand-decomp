@@ -102,10 +102,43 @@ enum {
 
 enum {
     PILLAR_NUM = 5,
+    EM_BOSS = 0,
     ADD_EM_TOP = 11, /* the numbers of the new enemies */
     ADD_EM_END = 31,
     ADD_EM_NUM = 20,
     ADD_POS_NUM = 32
+};
+
+/* the steps of taskAddEm */
+enum {
+    ADD_STEP_WAIT, /* until there are less than two enemies */
+    ADD_STEP_TIMER,
+    ADD_STEP_SET
+};
+
+/* the steps of taskBoss: the battle, then its end */
+enum {
+    BOSS_START,
+    BOSS_SCENE,
+    BOSS_FADE_IN,
+    BOSS_FADE_IN_WAIT,
+    BOSS_BATTLE
+};
+enum {
+    BOSS_END_FADE_OUT,
+    BOSS_END_SCENE,
+    BOSS_END_FADE_IN
+};
+
+/* the steps of taskLight */
+enum {
+    LIGHT_FADE_OUT_WAIT,
+    LIGHT_CAMERA,
+    LIGHT_RISE, /* from the pillar up into the sky */
+    LIGHT_RISE_FADE_OUT,
+    LIGHT_RISE_FADE_OUT_WAIT,
+    LIGHT_FLY, /* to the pyramid */
+    LIGHT_ARRIVE
 };
 
 /* a layer for each pillar, the place around it */
@@ -301,7 +334,7 @@ static void taskAddEm() {
         Sce()->exit();
         return;
     }
-    int step = 0;
+    int step = ADD_STEP_WAIT;
     int timer = 0;
     g_RoomSave.getFree(FREE_ADD_ON) = 1;
     g_RoomSave.getFree(FREE_ADD_POS) = 0;
@@ -311,22 +344,22 @@ static void taskAddEm() {
         }
         bool isFew = getEmNum() < 2;
         if (!isFew) {
-            step = 0;
+            step = ADD_STEP_WAIT;
         }
         switch (step) {
-        case 0:
+        case ADD_STEP_WAIT:
             if (isFew) {
                 timer = 750;
-                step = 1;
+                step = ADD_STEP_TIMER;
             }
             break;
-        case 1:
+        case ADD_STEP_TIMER:
             if (timer-- < 0) {
                 timer = 0;
-                step = 2;
+                step = ADD_STEP_SET;
             }
             break;
-        case 2: {
+        case ADD_STEP_SET: {
             f32 min = 65535.0f;
             int no = -1;
             for (u32 i = 0; i < ADD_POS_NUM; i++) {
@@ -338,7 +371,7 @@ static void taskAddEm() {
             }
             if (no != -1) {
                 cVec pos(AddPos[no]);
-                step = 0;
+                step = ADD_STEP_WAIT;
                 addEm(pos);
                 g_RoomSave.getFree(FREE_ADD_POS) = no;
             }
@@ -393,9 +426,9 @@ static void taskPillar() {
 
 /* the battle with the boss at the first pillar */
 static void taskBoss() {
-    u8 step = 0;
+    u8 step = BOSS_START;
     bool isEnd = false;
-    cEmWrap em(0);
+    cEmWrap em(EM_BOSS);
     u8 no = g_RoomSave.getFree(FREE_PILLAR_NO);
     if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BOSS_DEAD) {
         endBoss(no);
@@ -410,7 +443,7 @@ static void taskBoss() {
         if (pPillar) {
             ReleaseObj(pPillar);
         }
-        step = 4;
+        step = BOSS_BATTLE;
         bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
         bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
         setBossScene(no);
@@ -418,12 +451,12 @@ static void taskBoss() {
     }
     while (1) {
         switch (step) {
-        case 0:
+        case BOSS_START:
             Sce()->startSoftEvent(SOFT_EVENT_0);
             Getplayer()->setSuspend(false);
             step++;
             break;
-        case 1: {
+        case BOSS_SCENE: {
             cOmBase *pPillar = objbaseArray.SearchOM(PillarName[no]);
             if (pPillar) {
                 ReleaseObj(pPillar);
@@ -434,18 +467,18 @@ static void taskBoss() {
             step++;
             break;
         }
-        case 2:
+        case BOSS_FADE_IN:
             startBoss(no);
             Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 30);
             step++;
             break;
-        case 3:
+        case BOSS_FADE_IN_WAIT:
             if (Fade.m_Status) {
                 Sce()->endSoftEvent();
                 step++;
             }
             break;
-        case 4:
+        case BOSS_BATTLE:
             if (em.isDead()) {
                 Sce()->sleep(30);
                 isEnd = true;
@@ -457,7 +490,7 @@ static void taskBoss() {
         }
         Sce()->sleep(1);
     }
-    step = 0;
+    step = BOSS_END_FADE_OUT;
     isEnd = false;
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
@@ -465,14 +498,14 @@ static void taskBoss() {
     Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
     while (1) {
         switch (step) {
-        case 0:
+        case BOSS_END_FADE_OUT:
             step = Fade.isEnd();
             break;
-        case 1:
+        case BOSS_END_SCENE:
             endBoss(no);
-            step = 2;
+            step = BOSS_END_FADE_IN;
             break;
-        case 2:
+        case BOSS_END_FADE_IN:
             if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_END)) {
                 Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 30);
                 isEnd = true;
@@ -492,7 +525,7 @@ static void taskLight() {
     const char *name[] = {"_p00", "_p01", "_p02", "_p03"};
     cObj *pObj[4];
     int num = sizeof(name) / sizeof(name[0]);
-    u8 step = 0;
+    u8 step = LIGHT_FADE_OUT_WAIT;
     u8 no = g_RoomSave.getFree(FREE_PILLAR_NO);
     cVec pos(PillarPos[no]);
     cVec oldPos;
@@ -504,7 +537,7 @@ static void taskLight() {
     Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 30);
     while (1) {
         switch (step) {
-        case 0:
+        case LIGHT_FADE_OUT_WAIT:
             if (Fade.isEnd()) {
                 cOmBase *pPillar = objbaseArray.SearchOM(PillarName[no]);
                 if (pPillar) {
@@ -519,13 +552,13 @@ static void taskLight() {
                 step++;
             }
             break;
-        case 1:
+        case LIGHT_CAMERA:
             Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             Sce()->setCam("A00");
             Snd.SeCall(SE_BLK_ROOM, SE_LIGHT, -1, -1, 0, 0);
             step++;
             break;
-        case 2:
+        case LIGHT_RISE:
             for (int i = 0; i < 4; i++) {
                 if (pObj[i]) {
                     *pObj[i]->m_pPos += move;
@@ -536,11 +569,11 @@ static void taskLight() {
                 step++;
             }
             break;
-        case 3:
+        case LIGHT_RISE_FADE_OUT:
             Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             step++;
             break;
-        case 4:
+        case LIGHT_RISE_FADE_OUT_WAIT:
             if (Fade.isEnd()) {
                 for (int i = 0; i < 4; i++) {
                     if (pObj[i]) {
@@ -560,7 +593,7 @@ static void taskLight() {
                 }
             }
             break;
-        case 5:
+        case LIGHT_FLY:
             for (int i = 0; i < 4; i++) {
                 if (pObj[i]) {
                     *pObj[i]->m_pPos += move;
@@ -572,7 +605,7 @@ static void taskLight() {
                 step++;
             }
             break;
-        case 6:
+        case LIGHT_ARRIVE:
             for (int i = 0; i < 4; i++) {
                 if (pObj[i]) {
                     *pObj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
@@ -708,7 +741,7 @@ static void taskEm() {
 
 /* the player and the boss stand at the pillar, all other enemies are gone */
 static void startBoss(int no) {
-    cEmWrap em(0);
+    cEmWrap em(EM_BOSS);
     cVec plPos(PillarPos[no]);
     f32 plAng = 0.0f;
     cVec emPos(PillarPos[no]);
@@ -716,8 +749,8 @@ static void startBoss(int no) {
     plPos.z -= 4.0f;
     emPos.z += 4.0f;
     g_EmManage.ReleaseEmAll();
-    g_EmSet.updateSetDataPos(0, emPos);
-    g_EmSet.updateSetDataRot(0, emAng);
+    g_EmSet.updateSetDataPos(EM_BOSS, emPos);
+    g_EmSet.updateSetDataRot(EM_BOSS, emAng);
     Getplayer()->setPos(plPos);
     Getplayer()->m_Rot.y = plAng;
     ((pl00 *)Getplayer())->reset();
@@ -732,7 +765,7 @@ static void startBoss(int no) {
 
 /* back to the field */
 static void endBoss(int no) {
-    cEmWrap em(0);
+    cEmWrap em(EM_BOSS);
     cVec pos(PillarPos[no]);
     *Getplayer()->m_pPos = pos;
     Getplayer()->m_Rot.y = 0.0f;
