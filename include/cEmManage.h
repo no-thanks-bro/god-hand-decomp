@@ -15,6 +15,10 @@ class pl03;
 
 /* what EntryEm needs to make an enemy; GUESS: the names of the members */
 struct SET_EM_DATA {
+    /* m_Flag: the other bits belong to the class of the enemy, cEm00::SET_FLAG_... */
+    enum {
+        FLAG_LATER = 0x80000000 /* GUESS: the name; not made when the room begins, only by cEmSetParam::ReqCreate */
+    };
     SET_EM_DATA() { m_No = 0xFF; }
 
     eObjId m_Id;         /* 0x00 */

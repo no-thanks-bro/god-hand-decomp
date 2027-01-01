@@ -30,6 +30,10 @@ public:
         EMA_STUMBLED = 0x200,     /* she stumbles only once on her way */
         EMA_NO_GROUND = 0x10000   /* no check of the ground in this frame */
     };
+    /* m_Set.m_Flag */
+    enum {
+        SET_FLAG_NO_THANK = 0x10000000 /* EMA_NO_THANK from the beginning */
+    };
     /* m_Set.m_AppPattern: what she does at the start. GUESS: the names */
     enum {
         APP_FEAR = 0,

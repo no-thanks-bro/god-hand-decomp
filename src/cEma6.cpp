@@ -412,12 +412,12 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         }
         break;
     }
-    if (m_Set.m_Flag & 0x100) {
+    if (m_Set.m_Flag & SET_FLAG_OM7F) {
         m_pWeaponBack = createWeapon(OBJ_ID_OM7F);
         attachWeapon(m_pWeaponBack, 10);
     }
     m_pWeaponLoop = 0;
-    if (m_Set.m_Flag & 0x200) {
+    if (m_Set.m_Flag & SET_FLAG_OM69) {
         cOmWeapon *pWeapon = createWeapon(OBJ_ID_OM69);
         setWeapon(pWeapon, OBJ_ID_OM69);
     }
@@ -1491,38 +1491,38 @@ void cEma6::dispHands() {
         }
         break;
     }
-    if (m_Set.m_Flag & 1) {
-        m_SeqFlag |= 0x40;
+    if (m_Set.m_Flag & SET_FLAG_HAND_R1) {
+        m_SeqFlag |= SEQ_HAND_R1;
     }
-    if (m_Set.m_Flag & 2) {
-        m_SeqFlag |= 0x4000;
+    if (m_Set.m_Flag & SET_FLAG_HAND_R2) {
+        m_SeqFlag |= SEQ_HAND_R2;
     }
-    if (m_Set.m_Flag & 4) {
-        m_SeqFlag |= 0x80;
+    if (m_Set.m_Flag & SET_FLAG_HAND_L1) {
+        m_SeqFlag |= SEQ_HAND_L1;
     }
-    if (m_Set.m_Flag & 8) {
-        m_SeqFlag |= 0x8000;
+    if (m_Set.m_Flag & SET_FLAG_HAND_L2) {
+        m_SeqFlag |= SEQ_HAND_L2;
     }
     if (isMirror()) {
         no = 0;
-        if (m_SeqFlag & 0x80) {
+        if (m_SeqFlag & SEQ_HAND_L1) {
             no = 1;
         }
-        if (m_SeqFlag & 0x8000) {
+        if (m_SeqFlag & SEQ_HAND_L2) {
             no = 2;
         }
-        if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
+        if ((m_SeqFlag & SEQ_HAND_L1) && (m_SeqFlag & SEQ_HAND_L2)) {
             no = 3;
         }
     } else {
         no = 0;
-        if (m_SeqFlag & 0x40) {
+        if (m_SeqFlag & SEQ_HAND_R1) {
             no = 1;
         }
-        if (m_SeqFlag & 0x4000) {
+        if (m_SeqFlag & SEQ_HAND_R2) {
             no = 2;
         }
-        if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
+        if ((m_SeqFlag & SEQ_HAND_R1) && (m_SeqFlag & SEQ_HAND_R2)) {
             no = 3;
         }
     }
@@ -1566,24 +1566,24 @@ void cEma6::dispHands() {
     }
     if (isMirror()) {
         no = 0;
-        if (m_SeqFlag & 0x40) {
+        if (m_SeqFlag & SEQ_HAND_R1) {
             no = 1;
         }
-        if (m_SeqFlag & 0x4000) {
+        if (m_SeqFlag & SEQ_HAND_R2) {
             no = 2;
         }
-        if ((m_SeqFlag & 0x40) && (m_SeqFlag & 0x4000)) {
+        if ((m_SeqFlag & SEQ_HAND_R1) && (m_SeqFlag & SEQ_HAND_R2)) {
             no = 3;
         }
     } else {
         no = 0;
-        if (m_SeqFlag & 0x80) {
+        if (m_SeqFlag & SEQ_HAND_L1) {
             no = 1;
         }
-        if (m_SeqFlag & 0x8000) {
+        if (m_SeqFlag & SEQ_HAND_L2) {
             no = 2;
         }
-        if ((m_SeqFlag & 0x80) && (m_SeqFlag & 0x8000)) {
+        if ((m_SeqFlag & SEQ_HAND_L1) && (m_SeqFlag & SEQ_HAND_L2)) {
             no = 3;
         }
     }

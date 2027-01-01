@@ -91,7 +91,7 @@ void cEm32::Move() {
     checkDamage();
     m_Flag &= ~2;
     (this->*R0_tbl[m_Rno0])();
-    if (m_SeqFlag & 0x8000) {
+    if (m_SeqFlag & SEQ_HAND) {
         if (m_pHand0) {
             m_pHand0->m_Flag &= ~MESH::NO_DISP;
         }

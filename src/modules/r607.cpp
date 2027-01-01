@@ -186,10 +186,10 @@ static void addEm() {
     data.m_Pos = pos;
     data.m_AngY = -1.2217305f;
     data.m_AngY = Adjust_theta(data.m_AngY);
-    data.m_Flag = 0x44000020;
+    data.m_Flag = cEm00::SET_FLAG_OMB7 | cEm00::SET_FLAG_NO_DEVIL | cEm00::SET_FLAG_NO_KEEP_POS;
     data.m_Kind = OBJ_ID_EM01;
     data.m_KindFlag = 0;
-    data.m_AppPattern = 0;
+    data.m_AppPattern = cEm00::APP_WAIT;
     data.m_No = 0xFF;
     Room()->m_pTorchEm = g_EmManage.EntryEm(&data, 0, 0);
     cEm00 *em = (cEm00 *)Room()->m_pTorchEm;

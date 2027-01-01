@@ -18,6 +18,22 @@ struct MESH;
 
 class cEma6 : public cEmBase {
 public:
+    /* m_Set.m_Flag */
+    enum {
+        SET_FLAG_HAND_R1 = 0x1, /* these four: SEQ_HAND_... from the beginning */
+        SET_FLAG_HAND_R2 = 0x2,
+        SET_FLAG_HAND_L1 = 0x4,
+        SET_FLAG_HAND_L2 = 0x8,
+        SET_FLAG_OM7F = 0x100, /* with this weapon on the back */
+        SET_FLAG_OM69 = 0x200  /* with this weapon */
+    };
+    /* what a motion marks in m_SeqFlag, as in cEm00. GUESS: the names */
+    enum {
+        SEQ_HAND_R1 = 0x40, /* these four choose the meshes of its hands: 1 and 2 of a side together are the number */
+        SEQ_HAND_L1 = 0x80,
+        SEQ_HAND_R2 = 0x4000,
+        SEQ_HAND_L2 = 0x8000
+    };
     cEma6();
     virtual ~cEma6();
     virtual int setup(const SET_EM_DATA *pSet, cEmBase *pParent);

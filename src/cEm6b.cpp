@@ -293,7 +293,7 @@ void cEm6b::R1_move_shoot() {
         }
         break;
     }
-    if (m_SeqFlag & 1) {
+    if (m_SeqFlag & SEQ_BLOW) {
         if (m_WorkI[0]) {
             m_WorkI[0] = 0;
             shoot(0, 0);

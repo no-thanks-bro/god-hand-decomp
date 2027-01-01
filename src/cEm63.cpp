@@ -275,7 +275,7 @@ void cEm63::R1_move_shoot() {
         }
         break;
     }
-    if (m_SeqFlag & 1) {
+    if (m_SeqFlag & SEQ_BLOW1) {
         if (m_Rno3) {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_WorkTime[0] <= 0.0f) {
@@ -497,7 +497,7 @@ void cEm63::R1_move_catched37() {
         }
         break;
     }
-    if (m_SeqFlag & 3) {
+    if (m_SeqFlag & SEQ_BLOW) {
         if (m_SeTimer) {
             cParts *pParts = getParts(6);
             if (pParts) {
@@ -511,11 +511,11 @@ void cEm63::R1_move_catched37() {
         }
         if (pEm) {
             cPlBase *pPl = Getplayer();
-            if (m_SeqFlag & 1) {
+            if (m_SeqFlag & SEQ_BLOW1) {
                 pEm->decHp(10, pPl, 0, 0);
                 g_HeatSys.AddHeatGage(0.5f, 0);
             }
-            if (m_SeqFlag & 2) {
+            if (m_SeqFlag & SEQ_BLOW2) {
                 pEm->decHp(30, pPl, 0, 0);
                 g_HeatSys.AddHeatGage(0.5f, 0);
             }

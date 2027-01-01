@@ -89,7 +89,7 @@ void cEmSetParam::setEmAll() {
     for (i = 0; i < g_RoomSave.getEmNum(); i++) {
         EM_SAVE *pSave = g_RoomSave.getEm(i);
         if (!pSave->isAlive()) continue;
-        if (pSave->m_Flag & 0x80000000) continue;
+        if (pSave->m_Flag & SET_EM_DATA::FLAG_LATER) continue;
         data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
         data.m_Pos = pSave->getPos();
         data.m_AngY = pSave->m_AngY * (PI / 180.0f);
@@ -165,8 +165,8 @@ int cEmSetParam::setEm(u8 no) {
     if (!pSave->isAlive() || g_EmManage.GetEm(pSave->m_No)) {
         return 0;
     }
-    if (pSave->m_Flag & 0x80000000) {
-        pSave->m_Flag &= ~0x80000000;
+    if (pSave->m_Flag & SET_EM_DATA::FLAG_LATER) {
+        pSave->m_Flag &= ~SET_EM_DATA::FLAG_LATER;
     }
     return (int)createEm(pSave);
 }
@@ -273,7 +273,7 @@ void cEmSetParam::keepEm(cEmBase *pEm) {
     pSave->m_Kind = kind - OBJ_ID_EM;
     pSave->m_Flag = pSet->m_Flag;
     pSave->m_KindFlag = pSet->m_KindFlag;
-    pSave->m_AppPattern = 30;
+    pSave->m_AppPattern = cEm00::APP_AGAIN;
     cVec *pPos = pEm->getPos();
     pSave->m_Pos[0] = ftoi(pPos->x * EM_POS_SCALE);
     pSave->m_Pos[1] = ftoi(pPos->y * EM_POS_SCALE);

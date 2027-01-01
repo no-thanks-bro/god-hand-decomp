@@ -1009,8 +1009,8 @@ cEmBase *cEmManage::EntryItemEm(const cVec &pos) {
     f32 ang = capVu0Atan2(dir.x, dir.z);
     data.m_Pos = pos;
     data.m_AngY = ang;
-    data.m_Flag = 0x44000000;
-    data.m_AppPattern = 8;
+    data.m_Flag = cEm00::SET_FLAG_NO_DEVIL | cEm00::SET_FLAG_NO_KEEP_POS;
+    data.m_AppPattern = cEm00::APP_STAND_UP;
     data.m_KindFlag = 0;
     return g_EmManage.EntryEm(&data, 0, 0);
 }
@@ -1144,8 +1144,8 @@ int cEmManage::startPair() {
     if (m_pPairEm2->m_Hp <= 0) return 0;
     if (m_pPairEm->m_Rno0 != cEm00::R0_ACT) return 0;
     if (m_pPairEm2->m_Rno0 != cEm00::R0_ACT) return 0;
-    if (m_pPairEm->m_SeqFlag & 0x90C) return 0;
-    if (m_pPairEm2->m_SeqFlag & 0x90C) return 0;
+    if (m_pPairEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) return 0;
+    if (m_pPairEm2->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) return 0;
     if (g_EmManage.CkPlCatched()) return 0;
     if (g_HeatSys.m_HeatMode) return 0;
     cVec pos;
@@ -1257,7 +1257,7 @@ int cEmManage::startPair270(cEm00 *pEm) {
         if (pEm2->m_DeadFlagNo <= pEm->m_DeadFlagNo) continue;
         if (pEm2->m_MutekiTime > 0.0f) continue;
         if (pEm2->m_Rno0 != cEm00::R0_ACT) continue;
-        if (pEm2->m_SeqFlag & 0x90C) continue;
+        if (pEm2->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) continue;
         cVec pos;
         cVec pos2;
         cVec from;
@@ -1334,7 +1334,7 @@ int cEmManage::startGroup270(int type) {
         if (pEm->m_Hp <= 0) continue;
         if (pEm->isPairAttack()) return 0;
         if (pEm->m_Rno0 != cEm00::R0_ACT) return 0;
-        if (pEm->m_SeqFlag & 0x90C) return 0;
+        if (pEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) return 0;
         if (pEm->m_MutekiTime > 0.0f) return 0;
         if (pEm->isPairAttack()) return 0;
         if (pEm->isPairStartReady() == 0) return 0;
@@ -1490,7 +1490,7 @@ int cEmManage::startRow270() {
         if (pEm->m_Hp <= 0) continue;
         if (pEm->isPairAttack()) return 0;
         if (pEm->m_Rno0 != cEm00::R0_ACT) return 0;
-        if (pEm->m_SeqFlag & 0x90C) return 0;
+        if (pEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) return 0;
         if (pEm->m_MutekiTime > 0.0f) return 0;
         if (pEm->isPairAttack()) return 0;
         if (pEm->isPairStartReady() == 0) return 0;

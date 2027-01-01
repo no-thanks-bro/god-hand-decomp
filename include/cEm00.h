@@ -52,48 +52,154 @@ class cEm00 : public cEmBase {
 public:
     /* m_Flag */
     enum {
-        FLAG_DIZZY_EFFECT = 0x80,      /* the effect of m_DizzyTime is there */
-        FLAG_DARK_EFFECT = 0x100,      /* the effect of moveDarkEffect is there */
+        FLAG_ACTIVE = 0x2, /* CkActive: it has noticed the player */
+        FLAG_NO_FLINCH = 0x20, /* GUESS: the name; as SEQ_JUMP: a blow only shakes it */
+        FLAG_DIZZY_EFFECT = 0x80, /* the effect of m_DizzyTime is there */
+        FLAG_DARK_EFFECT = 0x100, /* the effect of moveDarkEffect is there */
         FLAG_DEVIL = 0x200, /* GUESS: the name; setDevilFlag sets it together with FLAG2_DEVIL */
-        FLAG_LOOK_PLAYER = 0x400,      /* turns its head to the player */
-        FLAG_GUARD = 0x2000,           /* it blocks blows */
-        FLAG_BOMB_PROOF = 0x4000,      /* GUESS: the name; a bomb takes no energy */
-        FLAG_SEE_PLAYER = 0x200000,    /* ckSeePlayer */
-        FLAG_NOSE_DISP = 0x400000,     /* the other nose is drawn */
-        FLAG_ARMOR = 0x800000,         /* GUESS: the name; blows do not interrupt it */
-        FLAG_ANGER_EFFECT = 0x800,     /* the effect of the anger is there */
+        FLAG_LOOK_PLAYER = 0x400, /* turns its head to the player */
+        FLAG_ANGER_EFFECT = 0x800, /* the effect of the anger is there */
+        FLAG_NO_AREA_BLOW = 0x1000, /* the blow of setAreaBlow does not hit it */
+        FLAG_GUARD = 0x2000, /* it blocks blows */
+        FLAG_BOMB_PROOF = 0x4000, /* GUESS: the name; a bomb takes no energy */
+        FLAG_REST = 0x8000, /* it waits at its place and has not noticed the player; far away it is not drawn */
+        FLAG_NO_GROUND = 0x10000, /* it does not fall and is not put on the ground */
+        FLAG_NO_WALL = 0x20000, /* walls do not stop it */
+        FLAG_HELPLESS = 0x40000, /* GUESS: the name; every blow counts double, SEQ_WEAK, and it cannot become angry */
+        FLAG_WAITED_NEAR = 0x80000, /* R1_waitPlayerNear was there; only once */
+        FLAG_BLOW_ON = 0x100000, /* moveAttack: a blow can hit now */
+        FLAG_SEE_PLAYER = 0x200000, /* ckSeePlayer */
+        FLAG_NOSE_DISP = 0x400000, /* the other nose is drawn */
+        FLAG_ARMOR = 0x800000, /* GUESS: the name; blows do not interrupt it */
+        FLAG_ARENA_DOWN = 0x1000000, /* OBJ_ID_EM6A lies in R1_arenaDown */
+        FLAG_ARENA_DOWN2 = 0x2000000, /* GUESS: the name; nothing sets it; as FLAG_ARENA_DOWN, with another part to aim at */
+        FLAG_ON_GROUND = 0x4000000, /* it stands on the ground */
+        FLAG_OWN_ALPHA = 0x8000000, /* GUESS: the name; the state sets m_Color.w itself */
+        FLAG_LEFT_HANDED = 0x10000000, /* GUESS: the name; OBJ_ID_EM21: its weapon is in the other hand */
         FLAG_START_ACTION = 0x20000000, /* StartAction was called; a new place to sit takes it away */
-        FLAG_HEAD_LOST = 0x40000000,    /* its head is off and falls */
-        FLAG_FRAME = 0x88D7747D         /* these hold for one frame: Move takes them away before the state */
+        FLAG_HEAD_LOST = 0x40000000, /* its head is off and falls */
+        FLAG_BOOMERANG_HAND = 0x80000000, /* the boomerang is in its hand, not on its back */
+        FLAG_FRAME = 0x88D7747D /* these hold for one frame: Move takes them away before the state */
     };
     /* m_Flag2 */
     enum {
+        FLAG2_SEARCH = 0x1, /* look for the player and the way at once */
         FLAG2_ITEM_DROPPED = 0x2, /* dropItem was called */
-        FLAG2_EYE_OFF = 0x10,    /* setEyeOff */
+        FLAG2_PAIR_ATTACK = 0x4, /* isPairAttack */
+        FLAG2_MOHAWK_OFF = 0x8, /* OBJ_ID_EM28 has thrown its hair */
+        FLAG2_EYE_OFF = 0x10, /* setEyeOff */
         FLAG2_CLOTH_WIND = 0x20, /* isClothWind */
-        FLAG2_BEFORE_BLOW = 0x400,  /* GUESS: the name; an attack has begun and has not struck yet */
+        FLAG2_AT_WALL = 0x40, /* R1_damageWall: the next blow leads to R1_damageFlyAway */
+        FLAG2_FORM1 = 0x80, /* OBJ_ID_EM75 and OBJ_ID_EM76: m_Form 1 */
+        FLAG2_FORM2 = 0x100, /* m_Form 2 */
+        FLAG2_FORM_EM76 = 0x200, /* either of the two, OBJ_ID_EM76 only */
+        FLAG2_BEFORE_BLOW = 0x400, /* GUESS: the name; an attack has begun and has not struck yet */
         FLAG2_GOTO_PL_SIDE = 0x800, /* setGotoPlayerSide */
-        FLAG2_NO_LOST = 0x1000,  /* setNoLost */
-        FLAG2_COUNTER = 0x2000,         /* together with FLAG_GUARD: it answers the blow that it blocks */
-        FLAG2_COUNTER_HIT = 0x4000,     /* such a blow came */
-        FLAG2_TURN_PARTS = 0x20000,     /* turnPartsToPlayer: the part follows the player */
-        FLAG2_LOCK_OFF = 0x200000,      /* setLockOff */
-        FLAG2_DEVIL = 0x1000000,        /* setDevilFlag */
+        FLAG2_NO_LOST = 0x1000, /* setNoLost */
+        FLAG2_COUNTER = 0x2000, /* together with FLAG_GUARD: it answers the blow that it blocks */
+        FLAG2_COUNTER_HIT = 0x4000, /* such a blow came */
+        FLAG2_NO_WEAK_EFFECT = 0x8000, /* SEQ_WEAK without its effect */
+        FLAG2_HAND_SHOT = 0x10000, /* R1_shootHoming2 has shot off its hand */
+        FLAG2_TURN_PARTS = 0x20000, /* turnPartsToPlayer: the part follows the player */
+        FLAG2_STRIKE_BACK = 0x40000, /* it is in R1_strikeBack */
+        FLAG2_JUMP_UP = 0x80000, /* GUESS: the name; gets up in R1_damageRecover; a blow leads to R1_damageThrown */
+        FLAG2_DIE_VANISH = 0x100000, /* it dies in R1_dieVanish */
+        FLAG2_LOCK_OFF = 0x200000, /* setLockOff */
+        FLAG2_GLOW = 0x400000, /* OBJ_ID_EM56 and OBJ_ID_EM7E while they shoot: the other texture */
+        FLAG2_GLOW_EFFECT = 0x800000, /* the effect of it is there */
+        FLAG2_DEVIL = 0x1000000, /* setDevilFlag */
         FLAG2_BANANA_DANCE = 0x2000000, /* ckBananaDance */
         FLAG2_SUNGLASS_OFF = 0x4000000, /* offSunglass */
+        FLAG2_ROUTE = 0x8000000, /* a way to the goal was found */
+        FLAG2_DIZZY = 0x10000000, /* GUESS: the name; it has staggered in R1_damageDizzy, until m_DizzyTime ends */
+        FLAG2_SEPARATED = 0x20000000, /* OBJ_ID_EM65 without m_pEm66: other motions */
+        FLAG2_TAUNT_OM80 = 0x40000000, /* it has mocked the player for his weapon OBJ_ID_OM80 */
         FLAG2_NECK_OFF = 0x80000000, /* setNeckMoveOff */
+        FLAG2_FORM = FLAG2_FORM1 | FLAG2_FORM2 | FLAG2_FORM_EM76 | FLAG2_HAND_SHOT,
         FLAG2_FRAME = 0x004E2444 /* as FLAG_FRAME */
     };
     /* m_Set.m_Flag */
     enum {
-        SET_FLAG_DEVIL_EVENT = 0x800000 /* setDevilEventFlag */
+        SET_FLAG_OM61 = 0x1, /* it has this weapon from the beginning */
+        SET_FLAG_OM62 = 0x2,
+        SET_FLAG_OM63 = 0x4,
+        SET_FLAG_OM66 = 0x8,
+        SET_FLAG_OM68 = 0x10,
+        SET_FLAG_OMB7 = 0x20,
+        SET_FLAG_OM79 = 0x40,
+        SET_FLAG_OM80 = 0x80,
+        SET_FLAG_STAY = 0x8000, /* GUESS: the name; it stays until it is angry */
+        SET_FLAG_GOTO_EMA2 = 0x10000, /* setGotoEma2 */
+        SET_FLAG_NO_ALPHA = 0x20000, /* setAlphaMode(false) */
+        SET_FLAG_START_ACTION = 0x80000, /* StartAction at once */
+        SET_FLAG_NO_GROUND = 0x100000, /* FLAG_NO_GROUND while it waits */
+        SET_FLAG_WAIT_MOTION = 0x200000, /* GUESS: the name; OBJ_ID_EM0F and its like: another motion while it waits */
+        SET_FLAG_APPEAR = 0x400000, /* GUESS: the name; these three for a devil: how it appears. R1_appear with another motion */
+        SET_FLAG_DEVIL_EVENT = 0x800000, /* setDevilEventFlag */
+        SET_FLAG_LIE = 0x1000000, /* out of an enemy that lay */
+        SET_FLAG_LIE_TURNED = 0x2000000, /* the same with SEQ_LIE_TURNED */
+        SET_FLAG_NO_DEVIL = 0x4000000, /* never FLAG_DEVIL */
+        SET_FLAG_DEVIL = 0x8000000, /* always FLAG_DEVIL */
+        SET_FLAG_NO_MOVE = 0x10000000, /* clearNoMove */
+        SET_FLAG_MIRROR = 0x20000000, /* its motions run mirrored */
+        SET_FLAG_NO_KEEP_POS = 0x40000000 /* setGotoKeepPos does nothing */
+    };
+    /* m_Set.m_AppPattern: what it does at the start, by the state R1_... that it begins with. GUESS: the names */
+    enum {
+        APP_WAIT = 0, /* R1_wait, standing */
+        APP_WAIT_1 = 1, /* R1_wait with other motions; OBJ_ID_EM75: R1_standNoHit */
+        APP_ATTACK_EMA2 = 2,
+        APP_REST = 3,
+        APP_WAIT_4 = 4, /* as 1 */
+        APP_SIT = 5, /* setSitChair; the walls do not stop it */
+        APP_WAIT_ACTION = 6,
+        APP_THROW_BOMBS = 7, /* or R1_waitRange, by the kind */
+        APP_STAND_UP = 8,
+        APP_WAIT_STRIKE = 9, /* R1_wait; StartAction lets it strike at once */
+        APP_LAND_TO_KEEP_POS = 10,
+        APP_WAIT_OTHERS = 11,
+        APP_JUMP_TO_PLACE = 12, /* and then R1_waitPartner */
+        APP_LAND_ITEM = 13,
+        APP_THROW_OM65 = 14,
+        APP_WAIT_ACTION_LOOP = 15,
+        APP_WAIT_PARTNERS = 16,
+        APP_WAIT_BURROWED = 17,
+        APP_EM1F_0 = 18, /* these five: one of the OBJ_ID_EM1F of createEm1f */
+        APP_EM1F_1 = 19,
+        APP_EM1F_2 = 20,
+        APP_EM1F_3 = 21,
+        APP_EM1F_4 = 22,
+        APP_R608_EVENT_END = 23,
+        APP_WAIT_24 = 24, /* these two: R1_wait, the motion begins at a place that m_DeadFlagNo chooses */
+        APP_WAIT_25 = 25,
+        APP_WATCH_EMA2 = 26,
+        APP_ACTION_TWICE = 27,
+        APP_START_DIZZY = 28,
+        APP_STAND_WEAPON = 29,
+        APP_AGAIN = 30, /* it was there before and is made again: no entrance */
+        APP_APPEAR_CAMERA = 31,
+        APP_APPEAR_NO_HIT = 32,
+        APP_FLOAT_TO_CENTER = 33,
+        APP_APPEAR_CLIP_OFF = 34,
+        APP_WAIT_START = 35
     };
     /* what a motion marks in m_SeqFlag. GUESS: the names */
     enum {
         SEQ_BLOW1 = 0x1, /* the first of the two blows of setAttack1 and setAttack2 can hit now */
         SEQ_BLOW2 = 0x2, /* the second one */
-        SEQ_BLOW = SEQ_BLOW1 | SEQ_BLOW2,
-        SEQ_NEXT = 0x10 /* the next attack may begin */
+        SEQ_AIR = 0x4, /* GUESS: the name; a blow has thrown it, it does not touch the ground */
+        SEQ_DOWN = 0x8, /* it lies on the ground, ckDown */
+        SEQ_NEXT = 0x10, /* the next attack may begin */
+        SEQ_JUMP = 0x20, /* GUESS: the name; it jumps: a blow only shakes it */
+        SEQ_HAND_R1 = 0x40, /* these four choose the meshes of its hands: 1 and 2 of a side together are the number */
+        SEQ_HAND_L1 = 0x80,
+        SEQ_WEAK = 0x100, /* GUESS: the name; a blow that hits it now counts double */
+        SEQ_LIE_TURNED = 0x200, /* GUESS: the name; it lies the other way round, the motions that follow are others */
+        SEQ_NO_IK = 0x400, /* the feet do not follow the ground */
+        SEQ_MARK = 0x800, /* setOutOfViewMark: a mark shows where the blow will come from */
+        SEQ_HAND_R2 = 0x4000,
+        SEQ_HAND_L2 = 0x8000,
+        SEQ_BLOW = SEQ_BLOW1 | SEQ_BLOW2
     };
     enum { /* m_Rno0, by the functions with these names (GUESS, as they are); 3 is the same as R0_ACT */
         R0_ACT = 0,

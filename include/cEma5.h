@@ -21,6 +21,10 @@ public:
         EMA_NO_THANK = 0x40,
         EMA_NO_GROUND = 0x10000   /* no check of the ground in this frame */
     };
+    /* m_Set.m_Flag */
+    enum {
+        SET_FLAG_NO_THANK = 0x10000000 /* EMA_NO_THANK from the beginning */
+    };
     /* m_Rno0 */
     enum {
         R0_MOVE = 0,

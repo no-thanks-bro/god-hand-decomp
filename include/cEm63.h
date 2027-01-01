@@ -17,6 +17,13 @@ public:
         FLAG_TURN = 2   /* it turns to the player, else back to the front */
     };
 
+    /* what a motion marks in m_SeqFlag. GUESS: the names */
+    enum {
+        SEQ_BLOW1 = 0x1, /* it shoots; in MOVE_CATCH21: a blow hits */
+        SEQ_BLOW2 = 0x2, /* the stronger blow of MOVE_CATCH21 */
+        SEQ_BLOW = SEQ_BLOW1 | SEQ_BLOW2
+    };
+
     /* m_Rno0 */
     enum {
         R0_MOVE,

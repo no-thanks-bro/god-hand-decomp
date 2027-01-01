@@ -16,6 +16,11 @@ public:
         FLAG_AIM = 2    /* GUESS: the name; the shots of this state are not fired yet */
     };
 
+    /* what a motion marks in m_SeqFlag. GUESS: the name */
+    enum {
+        SEQ_BLOW = 0x1 /* it shoots now */
+    };
+
     /* m_Rno0 */
     enum {
         R0_MOVE,

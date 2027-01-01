@@ -155,7 +155,7 @@ int cEma5::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     if ((Rnd() & 7) == 0) {
         m_DropItem = OBJ_ID_ITEM_GOLD_2000;
     }
-    if (m_Set.m_Flag & 0x10000000) {
+    if (m_Set.m_Flag & SET_FLAG_NO_THANK) {
         m_EmaFlag |= EMA_NO_THANK;
     }
     return 1;

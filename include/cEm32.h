@@ -14,6 +14,9 @@ public:
     enum eFlag { /* in m_Flag */
         FLAG_START = 4 /* StartAction was called: it takes off */
     };
+    enum { /* what a motion marks in m_SeqFlag. GUESS: the name */
+        SEQ_HAND = 0x8000 /* m_pHand0 is drawn, else m_pHand1 */
+    };
     enum {
         SEAT_PARTS = 6 /* the joint of the other object it sits on */
     };
