@@ -2,21 +2,26 @@
 
 Written by the main session. A part is `open`, or `lane N` while an agent works on it. Delete done parts at each checkpoint. Notes of a part: `process/leads/<name>.md`; drafts that nearly match: `process/parked/<unit>/`.
 
-## Now in the lanes
+## Now in the lanes (1 January 2027)
 
-Nothing: all lanes were stopped on 31 December 2026 with their work landed. Every launch says "use the full path of your lane in every command" and "at most about 15 tries on one function before the others had their turn". "Excluded" in an old note is not reliable.
+Every launch says "use the full path of your lane in every command" and "at most about 15 tries on one function before the others had their turn". "Excluded" in an old note is not reliable.
+
+| lane | part |
+| --- | --- |
+| 1 | A: `Quaternion_2.cpp` is split in front of `setTransImage` (result `u64`, its caller sees `void`), if no fact excludes the border |
+| 2 | B: review of `fpuRemainder` (r501 `Move`, `MoveScroll`) against the four conditions; the allowed helpers cannot give it (`asm_conv_review.md`) |
+| 3 | C: the marked places (`odd_forms.md`) |
+| 4 | D: audit of odd forms: one function for `isFrom`, `isIdFrom`, `isObjId`; local copies, `== true`, `switch`, unused parameters |
+| 5 | H: the source read as a stranger (`review.md`); the last five `func_...` of `cEm00` |
+| 6 | F: `extern` lines to their owners, bit masks by name |
+| 7 | G: `leftovers.patch`, a trial of `finish.md` |
+| 8 | F: numbers in `cCoreSave`, `cOmWeapon`, `cEma2`, `cEma6`, `Poker`, `BlackJack`, `Slot1`, `Slot2`, `pad`, `cOl40` |
 
 ## Open parts
 
 | part | kind | what |
 | --- | --- | --- |
-| A | wall | `setTransImage` (and the FAKE form of its twin `setTransClut`): the head of the parked file names the next step |
-| B | wall | r501 `Move`, `MoveScroll`: `asm_conv_review.md` |
-| C | wall | marks: `esp07::Trans`, `isValid`, `kickBomb`, `isHit`, `taskOpenDoor`, `checkNotMotion`, `getTrackKey...`, `actionButton::move`, `cMcSys::setEnd`, `sendImage` (`odd_forms.md`); `process/tools/callee_types.py` was not run on `cSubScr::moveMovie`, `cR301CannonGame::CreateCannonBall`, `esp07::Trans`. Decided: `goto restart` in `main` keeps its mark, a loop that calls itself is no more natural |
-| D | worker | audit, the rest: one function for `isFrom`, `isIdFrom`, `isObjId`, `isSameKind`; `goto next` in `cMcLoad`, `cMcSave`, `cMcBoot` without a mark; plainer forms in `cScrSpriteDraw`, `cOmb3`, `sde_ssq`; local copies, `== true`, equal neighbours in a `switch`, unused parameters (scripts: `process/tools/audit/`) |
-| E | worker | flags of `cEm00`: `process/tools/cem00_flags.py` has names with reasons and replaced 709 places in a dry run, never compiled; write `m_Flag2 &= 0xFFFFFFF7` by hand as `~FLAG2_MOHAWK_OFF`. Then the steps `m_Rno2`, `m_Rno3` (474 lines), numbers of damages and motions, 112 uses of `field_0x...` |
-| F | worker | names: unnamed members in r021, r022, r040, r100, r501, r607; the room bits 30 and 31 in r040, r301, r501, r701; the other headers with `field_`, `unk`, `m_Unknown` (644 places in `include/`; a member that is only set or copied keeps its name); bare numbers in `cIDBase`, `cFont`, `cMcSys`, `cIDParam`, `cCollisionScroll`, `cCoreSave`, `cOmWeapon`, `cEma2`, `cEma6`, `Poker`, `BlackJack`, `Slot1`, `Slot2`, `cSubScr...`, `cOl40`, `pad.cpp`; the numbers of the vector programs (`m_PrgNo`, `VuPrgTbl` in `IK.cpp`). How the texts of the menus are read: `names.md` |
-| G | worker | `leftovers.patch` on a whole build (the last two wrong leftovers); what `finish.md` calls not done |
+| E | worker | `cEm00`: numbers of the motions (`m_pData[N]`) and of the effects (`enemies.md`); only where the use says something |
 
 ## Reserve
 
