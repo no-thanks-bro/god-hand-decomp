@@ -135,7 +135,7 @@ void cOm5e::R1_hit() {
         m_Speed = m_BreakSpeed;
         m_Speed *= 0.08f;
         bool isAir = bitTest(m_DamageFlag, 2);
-        if (isAir == 1) {
+        if (isAir == true) {
             m_Speed.y = sqrtf(m_Speed.magnitudeSq()) * 0.1f;
             m_Speed.x *= 0.1f;
             m_Speed.z *= 0.1f;

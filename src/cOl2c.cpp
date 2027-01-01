@@ -57,8 +57,8 @@ int cOl2c::Initialize() {
     const cMatrix *mtx = &m_Mtx;
     g_CollScr.createBox(this, mtx, ofs, rot, box, attr[0], attr[1], attr[2], attr[3], attr[4], attr[5]);
     m_ShakeTimer = 0;
-    m_IsFireStart = false;
-    m_IsFire = false;
+    m_IsFireStart = 0;
+    m_IsFire = 0;
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
     bitOn(m_OmFlag, 7);
     bitOn(m_OmFlag, OM_FLAG_TARGET);
@@ -168,7 +168,7 @@ void cOl2c::R0_open() {
     case OPEN_INIT:
         bitOff(m_OmFlag, OM_FLAG_TARGET);
         m_Timer = 10;
-        m_IsFireStart = true;
+        m_IsFireStart = 1;
         m_Rno1 = OPEN_WAIT;
         m_Rno2 = 0;
         m_Rno3 = 0;
@@ -210,7 +210,7 @@ void cOl2c::R0_open() {
         break;
     case OPEN_SECOND:
         if (!m_Sub.move()) {
-            m_IsFire = true;
+            m_IsFire = 1;
             m_Rno1 = OPEN_END;
             m_Rno2 = 0;
             m_Rno3 = 0;

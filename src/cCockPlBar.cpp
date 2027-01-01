@@ -13,7 +13,7 @@ static f32 VitalShake = 0.0f; /* how far WORK_VITAL_FRAME is from its place, 1 t
 static inline f32 &getVitalShake() { return VitalShake; }
 static u8 LevelChangeCount = 0; /* frames since the level changed */
 static u8 IsLevelDown = 1;
-static inline void setLevelDown(int isDown) { IsLevelDown = isDown; }
+static inline void setLevelDown(bool isDown) { IsLevelDown = isDown; }
 
 void cCockPlBar::systemInit() {
     m_ID.initialize(ID_DATA_COMMON, ID_NO_NONE);
@@ -282,10 +282,10 @@ void cCockPlBar::move() {
             LevelChangeCount++;
             if (level < m_Level) {
                 Snd.SeCall(SE_BLK_0, SE_NO_LOSE, -1, -1, 0, 0);
-                setLevelDown(1);
+                setLevelDown(true);
             } else if (level > m_Level) {
                 Snd.SeCall(SE_BLK_0, SE_NO_WIN, -1, -1, 0, 0);
-                setLevelDown(0);
+                setLevelDown(false);
             }
             m_Level = level;
             m_Flag &= ~FLAG_LEVEL_CHANGE;

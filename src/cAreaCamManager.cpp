@@ -40,7 +40,7 @@ int cAreaCamManager::search(const cVec &pos) {
     if (!m_pArea) {
         return 0;
     }
-    AREA_CAM *hit = 0;
+    AREA_CAM *hit = false;
     u8 priority = 0xFF;
     for (u32 i = 0; i < m_Head.m_Num; i++) {
         AREA_CAM *area = &m_pArea[i];

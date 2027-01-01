@@ -79,12 +79,12 @@ int cMcSave::iconDataLoad() {
         Sleep(1);
     }
     if (!m_pMcFile) {
-        return false;
+        return 0;
     }
     m_pIcon[0] = (u8 *)(m_pMcFile[1] + (u32)m_pMcFile);
     m_pIconSys = (u8 *)(m_pMcFile[2] + (u32)m_pMcFile);
     m_IconSize[0] = ICON_SIZE;
-    return true;
+    return 1;
 }
 
 void cMcSave::Main() {
@@ -1299,21 +1299,21 @@ int cMcSave::saveDataCheck(void *pData0, void *pData1, u32 size) {
     u32 *pWord1 = (u32 *)pData1;
     for (u32 i = 0; i < size / 4; i++) {
         if (*pWord0++ != *pWord1++) {
-            return false;
+            return 0;
         }
     }
     for (u32 i = 0; i < byteNum; i++) {
         if (*((u8 *)pWord0)++ != *((u8 *)pWord1)++) {
-            return false;
+            return 0;
         }
     }
-    return true;
+    return 1;
 }
 
 int cMcSave::ASyncCommandCheck(int ret) {
     m_Error = ERROR_NONE;
     if (ret == sceMcResSucceed) {
-        return true;
+        return 1;
     }
     switch (ret) {
     case -200:
@@ -1327,7 +1327,7 @@ int cMcSave::ASyncCommandCheck(int ret) {
         break;
     }
     clearLastNo();
-    return false;
+    return 0;
 }
 
 int cMcSave::GetInfoCheck(int ret) {

@@ -236,7 +236,7 @@ static void taskFire() {
                         }
                     }
                     Sce()->setCam("A00");
-                    setFlame(i, true, true);
+                    setFlame(i, 1, 1);
                     Snd.SeCall(SE_BLK_2, 42, -1, -1, 0, 0);
                     if (Room()->m_FireNum >= cR607::FIRE_NUM) {
                         Sce()->sleep(10);
@@ -256,8 +256,8 @@ static void taskFire() {
                     Snd.SeFadeOut(Room()->m_FireSe[i], 10);
                     SetEffect(eEffDataType_Room, eff[i], 0, 0, -1, EFF_OWNER_SAME);
                     KillEffect(eEffDataType_Room, (eEffId)(eff[i] - 3), eEspEraseMode_2);
-                    setBrazier(i, false);
-                    setFlame(i, false, true);
+                    setBrazier(i, 0);
+                    setFlame(i, 0, 1);
                     Room()->m_FireNum--;
                 }
                 Room()->m_FireTime[i] -= g_EmManage.GetSpeedRate();
@@ -287,7 +287,7 @@ static void initFire() {
         Room()->m_FireTime[i] = 0.0f;
         Room()->field_0x28[i] = 1;
         offRoomFlag(i);
-        setBrazier(i, false);
+        setBrazier(i, 0);
     }
     displayScrollLayer(LAYER_10, true);
     displayScrollLayer(LAYER_11, true);
@@ -313,7 +313,7 @@ static void taskIgnite(void *arg) {
             Sce()->sleep(25);
             Snd.SeCall(SE_BLK_2, 33, &FirePos[no].x, 0, 0);
             Room()->m_FireSe[no] = (eSndId)Snd.SeCall(SE_BLK_2, 34, &FirePos[no].x, 0, 0);
-            setBrazier(no, true);
+            setBrazier(no, 1);
             SetEffect(eEffDataType_Room, eff[no], 0, 0, -1, EFF_OWNER_SAME);
             Sce()->sleep(35);
             Room()->m_FireNum++;

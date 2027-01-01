@@ -17,7 +17,7 @@ cOl22::~cOl22() {
 
 int cOl22::Initialize() {
     cOmBase::Initialize();
-    m_IsMove = false;
+    m_IsMove = 0;
     m_ModelFlag |= MODEL_CLIP_OFF;
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
     return 1;
@@ -36,7 +36,7 @@ void cOl22::R0_wait() {
 void cOl22::R0_open() {
     switch (m_Rno1) {
     case MOVE_INIT: {
-        if (m_IsOpen == true) {
+        if (m_IsOpen == 1) {
             break;
         }
         cVec ang(RAD(-90.0f), 0.0f, 0.0f);
@@ -59,8 +59,8 @@ void cOl22::R0_open() {
     case MOVE_TURN:
         if (!m_Sub.move()) {
             Snd.SeCall(SE_BLK_2, 32, -1, -1, 0, 0);
-            m_IsOpen = true;
-            m_IsMove = false;
+            m_IsOpen = 1;
+            m_IsMove = 0;
             m_Timer = 15;
             m_Rno1 = MOVE_END;
             m_Rno2 = 0;
@@ -82,7 +82,7 @@ void cOl22::R0_open() {
 void cOl22::R0_close() {
     switch (m_Rno1) {
     case MOVE_INIT: {
-        if (m_IsOpen == false) {
+        if (m_IsOpen == 0) {
             m_Rno0 = R0_WAIT;
             m_Rno1 = 0;
             m_Rno2 = 0;
@@ -107,8 +107,8 @@ void cOl22::R0_close() {
         break;
     case MOVE_TURN:
         if (!m_Sub.move()) {
-            m_IsOpen = false;
-            m_IsMove = false;
+            m_IsOpen = 0;
+            m_IsMove = 0;
             m_Timer = 15;
             m_Rno1 = MOVE_END;
             m_Rno2 = 0;
@@ -132,8 +132,8 @@ void cOl22::R0_die() {
 }
 
 void cOl22::setOpen() {
-    if (m_IsOpen == false) {
-        m_IsMove = true;
+    if (m_IsOpen == 0) {
+        m_IsMove = 1;
         m_Rno0 = R0_OPEN;
         m_Rno1 = 0;
         m_Rno2 = 0;
@@ -142,12 +142,12 @@ void cOl22::setOpen() {
 }
 
 void cOl22::setOpenFix() {
-    if (m_IsOpen == false) {
+    if (m_IsOpen == 0) {
         if (getParts(0)) {
             getParts(0)->m_Rot.set(RAD(-90.0f), 0.0f, 0.0f);
         }
-        m_IsOpen = true;
-        m_IsMove = false;
+        m_IsOpen = 1;
+        m_IsMove = 0;
         m_Rno0 = R0_WAIT;
         m_Rno1 = 0;
         m_Rno2 = 0;
@@ -156,12 +156,12 @@ void cOl22::setOpenFix() {
 }
 
 void cOl22::setCloseFix() {
-    if (m_IsOpen == true) {
+    if (m_IsOpen == 1) {
         if (getParts(1)) {
             getParts(1)->m_Rot.set(RAD(90.0f), 0.0f, 0.0f);
         }
-        m_IsOpen = false;
-        m_IsMove = false;
+        m_IsOpen = 0;
+        m_IsMove = 0;
         m_Rno0 = R0_WAIT;
         m_Rno1 = 0;
         m_Rno2 = 0;

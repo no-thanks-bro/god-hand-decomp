@@ -127,7 +127,7 @@ void R300Init() {
         cEmWrap boss(0);
         boss.setDropItem(OBJ_ID_ITEM_KEY);
         Sce()->taskExec(taskBoss, -1);
-        setDoors(true, true);
+        setDoors(1, true);
     } else if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOORS)) {
         Sce()->taskExec(taskRun, -1);
         Sce()->taskExec(taskDoors, -1);
@@ -135,7 +135,7 @@ void R300Init() {
     } else {
         setDoorEm0();
         setDoorEm1();
-        setDoors(true, true);
+        setDoors(1, true);
         Sce()->taskExec(taskLast, -1);
     }
     cOmBase *roof = objbaseArray.SearchOM("roof2");
@@ -361,7 +361,7 @@ static void taskBoss() {
 /* the double door opens and four enemies come */
 static void taskDoors() {
     Sce()->sleep(1);
-    setDoors(false, true);
+    setDoors(0, true);
     displayScrollLayer(LAYER_DOORS, false);
     while (g_RoomSave.getFree(FREE_DEAD_NUM) < DOORS_DEAD_NUM) {
         Sce()->sleep(1);
@@ -384,7 +384,7 @@ static void taskDoors() {
     g_EmSet.setEm(em3.m_No);
     em3.StartAction();
     Room()->m_EmNum++;
-    setDoors(true, false);
+    setDoors(1, false);
     Sce()->sleep(5);
     displayScrollLayer(LAYER_DOORS, true);
     Sce()->startSoftEvent(SOFT_EVENT_0);

@@ -248,7 +248,7 @@ void R040Init() {
         }
         Room()->m_Id.SetTime(true, Room()->m_Time, true);
         SetBgmTbl(Sys.m_RoomNo, (eBgmReqNo)bgm, BGM_STATE_0);
-        Sce()->m_IsKeepState = false;
+        Sce()->m_IsKeepState = 0;
         Sce()->taskExec(taskStart, -1);
         KeyStop();
     } else {

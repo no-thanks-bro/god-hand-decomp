@@ -72,9 +72,9 @@ void R404Init() {
     Room() = new cR404;
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOOR)) {
         g_SceAt.AtDataSet_exec(AT_DOOR, -1, (void *)taskDoor, 0, AREA_TRG_NONE);
-        setDoor(false, true);
+        setDoor(0, true);
     } else {
-        setDoor(true, true);
+        setDoor(1, true);
     }
     Room()->m_LampNum = 0;
     if (!bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_LAMP_0) || !bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_LAMP_1) ||
@@ -115,9 +115,9 @@ void R404Init() {
                 lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             }
         }
-        setGate(false, true);
+        setGate(0, 1);
     } else {
-        setGate(true, true);
+        setGate(1, 1);
         cOmBase *gate = objbaseArray.SearchOM("evdor0");
         if (gate) {
             gate->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
@@ -215,7 +215,7 @@ static void taskDoor() {
     Sce()->setCam("A00");
     Snd.SeCall(SE_BLK_2, 185, -1, -1, 0, 0);
     Sce()->sleep(15);
-    setDoor(true, false);
+    setDoor(1, false);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     Sce()->exit();
@@ -226,7 +226,7 @@ static void setDoor(int isOpen, bool isFix) {
     cOmDoor *doorL = (cOmDoor *)objbaseArray.SearchOM("fndor0");
     cOmDoor *doorR = (cOmDoor *)objbaseArray.SearchOM("fndor1");
     if (doorL && doorR) {
-        if (isOpen == true) {
+        if (isOpen == 1) {
             doorL->setLock(false);
             doorR->setLock(false);
             doorL->setOpen(DOOR_OPEN_MINUS, isFix);
@@ -348,7 +348,7 @@ static void checkGate() {
         Sce()->startSoftEvent(SOFT_EVENT_0);
         Sce()->setCam("A01");
         Sce()->sleep(15);
-        setGate(true, false);
+        setGate(1, 0);
         Sce()->waitCam();
         Sce()->endSoftEvent();
         cOmBase *gate = objbaseArray.SearchOM("evdor0");
@@ -362,14 +362,14 @@ static void checkGate() {
 static void setGate(int isOpen, int isFix) {
     cOmDoor2 *gate = (cOmDoor2 *)objbaseArray.SearchOM("evdor0");
     if (gate) {
-        if (isOpen == true) {
-            if (isFix == true) {
+        if (isOpen == 1) {
+            if (isFix == 1) {
                 gate->setOpenFix();
             } else {
                 gate->setOpen();
             }
         } else {
-            if (isFix == true) {
+            if (isFix == 1) {
                 gate->setCloseFix();
             } else {
                 gate->setClose();

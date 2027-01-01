@@ -171,8 +171,8 @@ static void taskCheckStart() {
 
 static void taskStart() {
     Sce()->sleep(1);
-    setDoorA(false, false);
-    setDoorB(false, false);
+    setDoorA(0, 0);
+    setDoorB(0, 0);
     Sce()->taskExec(taskLift, -1);
     Sce()->taskExec(taskDoors, -1);
     Sce()->taskExec(taskLever, -1);
@@ -197,8 +197,8 @@ static void taskStart() {
 
 static void taskCheckPoint() {
     Sce()->sleep(1);
-    setDoorA(false, false);
-    setDoorB(false, false);
+    setDoorA(0, 0);
+    setDoorB(0, 0);
     Sce()->taskExec(taskLift, -1);
     Sce()->taskExec(taskDoors, -1);
     Sce()->taskExec(taskLever, -1);
@@ -220,8 +220,8 @@ static void taskCheckPoint() {
 
 static void taskBack() {
     Sce()->sleep(1);
-    setDoorA(true, false);
-    setDoorB(true, false);
+    setDoorA(1, 0);
+    setDoorB(1, 0);
     Sce()->taskExec(taskSetBackEm, -1);
     {
         cVec pos;
@@ -302,7 +302,7 @@ static void taskDoors() {
         cEmWrap em1(23);
         g_EmSet.setEm(em1.m_No);
         Room()->m_EmNum++;
-        setDoorA(true, true);
+        setDoorA(1, 1);
         cVec pos;
         g_SceAt.getCenterPos(AT_DOOR_A, pos);
         em0.setGoto(pos, EM00_GOTO_4, 0, 60.0f);
@@ -320,7 +320,7 @@ static void taskDoors() {
         cEmWrap em0(0);
         g_EmSet.setEm(em0.m_No);
         Room()->m_EmNum++;
-        setDoorB(true, true);
+        setDoorB(1, 1);
         cVec pos;
         g_SceAt.getCenterPos(AT_DOOR_B, pos);
         em0.setGoto(pos, EM00_GOTO_4, 0, 60.0f);

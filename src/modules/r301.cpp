@@ -120,20 +120,20 @@ void R301Init() {
     Room()->Initialize();
     if (!ckRoomFlag(ROOM_BIT_OPENING)) {
         displayScrollLayer(LAYER_3, false);
-        setExitDoor(true, false);
-        setCabinDoor(false, false);
+        setExitDoor(1, 0);
+        setCabinDoor(0, 0);
         Sce()->taskExec(taskOpening, -1);
         g_SceAt.SetEnable(AT_4);
     } else if (!ckRoomFlag(ROOM_BIT_BATTLE)) {
         displayScrollLayer(LAYER_3, false);
-        setExitDoor(false, false);
-        setCabinDoor(false, false);
+        setExitDoor(0, 0);
+        setCabinDoor(0, 0);
         Sce()->taskExec(taskBattle, -1);
         g_SceAt.SetEnable(AT_4);
     } else if (ckRoomFlag(ROOM_BIT_BATTLE) & !ckRoomFlag(ROOM_BIT_CANNON_GAME)) {
         displayScrollLayer(LAYER_3, true);
-        setExitDoor(false, false);
-        setCabinDoor(true, false);
+        setExitDoor(0, 0);
+        setCabinDoor(1, 0);
         Sce()->taskExec(taskCannonGame, -1);
         g_SceAt.SetEnable(AT_4);
         Sce()->taskExec(taskCloseCabin, -1);
@@ -143,8 +143,8 @@ void R301Init() {
         displayScrollLayer(LAYER_MAST_BROKEN, true);
         CollScr().SetLayerCollEnable(LAYER_MAST, false);
         CollScr().SetLayerCollEnable(LAYER_MAST_BROKEN, true);
-        setExitDoor(false, false);
-        setCabinDoor(false, false);
+        setExitDoor(0, 0);
+        setCabinDoor(0, 0);
         Sce()->taskExec(taskKeyEm, -1);
         g_SceAt.SetDisable(AT_4);
         removeOl16();
@@ -154,8 +154,8 @@ void R301Init() {
         displayScrollLayer(LAYER_MAST_BROKEN, true);
         CollScr().SetLayerCollEnable(LAYER_MAST, false);
         CollScr().SetLayerCollEnable(LAYER_MAST_BROKEN, true);
-        setExitDoor(false, false);
-        setCabinDoor(false, false);
+        setExitDoor(0, 0);
+        setCabinDoor(0, 0);
         Sce()->taskExec(taskCabin, -1);
         g_SceAt.SetDisable(AT_4);
         removeOl16();
@@ -168,7 +168,7 @@ void R301Init() {
             lever->setLock(false);
             lever->setCloseFix();
             if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_LEVER_SAVE) {
-                setCabinDoor(false, false);
+                setCabinDoor(0, 0);
                 g_SceAt.SetDisable(AT_CLOSE_CABIN);
             }
         } else {
@@ -256,7 +256,7 @@ static void taskBattle() {
     em4.setDropItem(OBJ_ID_ITEM_3C1);
     em4.StartAction();
     Room()->m_EmNum++;
-    setExitDoor(false, false);
+    setExitDoor(0, 0);
     while (!(em0.isDead() == true && em1.isDead() == true && em2.isDead() == true && em3.isDead() == true && em4.isDead() == true)) {
         Sce()->sleep(1);
     }
@@ -268,7 +268,7 @@ static void taskBattle() {
     Snd.SetBgmState(BGM_STATE_0);
     displayScrollLayer(LAYER_3, true);
     Sce()->taskExec(taskCloseCabin, -1);
-    setCabinDoor(true, true);
+    setCabinDoor(1, 1);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BATTLE;
     cVec pos(3.6f, 11.67f, 100.3f);
     cVec ang(0.0f, -3.106686f, 0.0f);
@@ -357,7 +357,7 @@ static void taskGetKey() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
     Sce()->sleep(10);
-    setCabinDoor(true, true);
+    setCabinDoor(1, 1);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_KEY;
@@ -388,7 +388,7 @@ static void taskCabin() {
     Sce()->setCam("A03");
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    setCabinDoor(false, true);
+    setCabinDoor(0, 1);
     while (!(em0.isDead() == true && em1.isDead() == true)) {
         Sce()->sleep(1);
     }
@@ -406,7 +406,7 @@ static void taskCabin() {
         Sce()->sleep(1);
     }
     Sce()->sleep(15);
-    setExitDoor(true, true);
+    setExitDoor(1, 1);
     g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_NEXT));
     Sce()->exit();
 }
@@ -554,7 +554,7 @@ static void taskCloseCabin() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
     Sce()->sleep(10);
-    setCabinDoor(false, true);
+    setCabinDoor(0, 1);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     Sce()->exit();

@@ -304,7 +304,7 @@ static void taskEma() {
             Sce()->execUpCut(0x1000, (const char *)0, false, 0, 1);
         } else {
             Sce()->endMess();
-            getCockpit()->m_Item.m_IsTicketNum2 = false;
+            getCockpit()->m_Item.m_IsTicketNum2 = 0;
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EMA_HEALED;
             Event.playStartWait(28);
             cEmWrap ema(EM_EMA);
@@ -537,7 +537,7 @@ static void taskMedicine() {
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_THIEF_END;
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_MEDICINE;
-    getCockpit()->m_Item.m_IsTicketNum2 = true;
+    getCockpit()->m_Item.m_IsTicketNum2 = 1;
     Sce()->exit();
 }
 

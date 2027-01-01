@@ -777,7 +777,7 @@ static void taskRoofColl() {
             CollScr().SetCollEnable("H03_Jfl3", true);
             isBreak1 = 1;
         }
-        if (isBreak0 == true && isBreak1 == true) {
+        if (isBreak0 == 1 && isBreak1 == 1) {
             break;
         }
         Sce()->sleep(1);

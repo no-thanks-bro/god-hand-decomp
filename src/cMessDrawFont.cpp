@@ -167,7 +167,7 @@ void cMessDrawFont::setEnvInit() {
         setScale(0.9f, 1.0f);
     }
     setFont(3, 0);
-    setRuby(true);
+    setRuby(1);
     setSelect(-1);
     setOt(6, 0xFFFFFFFF);
     setZ(65535.0f);
@@ -1096,16 +1096,16 @@ void MessScript::drawText() {
             MessDrawFont.setScale(0.9f, 1.1f);
         }
     }
-    MessDrawFont.setRuby(true);
-    MessDrawFont.setShadow(false);
+    MessDrawFont.setRuby(1);
+    MessDrawFont.setShadow(0);
     if (flagTest(m_Flag, 5)) {
         MessDrawFont.setSelect(m_Select);
     }
     MessDrawFont.draw(0, 0);
     if (m_Kind != KIND_FREE) {
-        MessDrawFont.setShadow(true);
+        MessDrawFont.setShadow(1);
         MessDrawFont.draw(0, 0);
-        MessDrawFont.setShadow(false);
+        MessDrawFont.setShadow(0);
     }
 }
 

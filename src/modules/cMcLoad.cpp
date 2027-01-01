@@ -679,7 +679,7 @@ void cMcLoad::setLoadData() {
 int cMcLoad::ASyncCommandCheck(int ret) {
     m_Error = ERROR_NONE;
     if (ret == sceMcResSucceed) {
-        return true;
+        return 1;
     }
     switch (ret) {
     case -200:
@@ -693,7 +693,7 @@ int cMcLoad::ASyncCommandCheck(int ret) {
         break;
     }
     clearLastNo();
-    return false;
+    return 0;
 }
 
 int cMcLoad::GetInfoCheck(int ret) {

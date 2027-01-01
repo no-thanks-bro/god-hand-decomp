@@ -227,8 +227,8 @@ enum {
 static void taskBattle() {
     int state = BATTLE_INIT;
     int timer = 300;
-    int isGoto = false;
-    int isStart = false;
+    int isGoto = 0;
+    int isStart = 0;
     cVec center; /* not used */
     g_SceAt.getCenterPos(AT_BOMB, center);
     cEmWrap em0(0);
@@ -309,13 +309,13 @@ static void taskBattle() {
                     if (!em3.CkActive()) {
                         em3.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
                     }
-                    isGoto = true;
+                    isGoto = 1;
                 }
                 if (num >= 6 && !isStart) {
                     if (!em6.CkActive()) {
                         em6.StartAction();
                     }
-                    isStart = true;
+                    isStart = 1;
                 }
             }
             break;

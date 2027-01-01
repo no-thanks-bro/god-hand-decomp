@@ -1188,7 +1188,7 @@ public:
         int value = 0;
         int timer = 0;
         int isFade = 0;
-        int step = m_pShip->m_Ship.m_IsLost == true ? STEP_CLEAR_START : STEP_START;
+        int step = m_pShip->m_Ship.m_IsLost == 1 ? STEP_CLEAR_START : STEP_START;
         while (1) {
             bool isEnd = false;
             bool isPush = (Sys.m_Pad[0].m_Push & (PAD_TRIANGLE | PAD_CIRCLE | PAD_CROSS | PAD_SQUARE)) != 0;
@@ -1309,7 +1309,7 @@ public:
                 step = STEP_KEY;
             case STEP_KEY:
                 if (isPush) {
-                    if (m_pShip->m_Ship.m_IsLost == true) {
+                    if (m_pShip->m_Ship.m_IsLost == 1) {
                         isFade = 1;
                         Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
                     }

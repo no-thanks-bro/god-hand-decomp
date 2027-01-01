@@ -122,14 +122,14 @@ void SlotReel1::move() {
         } else if (!bitTest(m_Flag, FLAG_FREE)) {
             int n = no;
             while (1) {
-                int isNg = false;
+                int isNg = 0;
                 int line = n + 1;
                 if (line >= PATT_MAX) {
                     line -= PATT_MAX;
                 }
                 for (int i = 0; i < ROW_NUM; i++) {
                     if (m_Patt[line] == m_NgPatt[ROW_NEXT][i]) {
-                        isNg = true;
+                        isNg = 1;
                         break;
                     }
                 }
@@ -142,7 +142,7 @@ void SlotReel1::move() {
                 }
                 for (int i = 0; i < ROW_NUM; i++) {
                     if (m_Patt[n] == m_NgPatt[ROW_NOW][i]) {
-                        isNg = true;
+                        isNg = 1;
                         break;
                     }
                 }
@@ -159,7 +159,7 @@ void SlotReel1::move() {
                 }
                 for (int i = 0; i < ROW_NUM; i++) {
                     if (m_Patt[line] == m_NgPatt[ROW_LAST][i]) {
-                        isNg = true;
+                        isNg = 1;
                         break;
                     }
                 }
@@ -177,14 +177,14 @@ void SlotReel1::move() {
         } else {
             int n = no;
             while (1) {
-                int isNg = false;
+                int isNg = 0;
                 int line = n + 1;
                 if (line >= PATT_MAX) {
                     line -= PATT_MAX;
                 }
                 for (int i = 0; i < ROW_NUM; i++) {
                     if (m_Patt[line] == m_NgPatt[ROW_NEXT][i]) {
-                        isNg = true;
+                        isNg = 1;
                         break;
                     }
                 }
@@ -197,7 +197,7 @@ void SlotReel1::move() {
                 }
                 for (int i = 0; i < ROW_NUM; i++) {
                     if (m_Patt[n] == m_NgPatt[ROW_NOW][i]) {
-                        isNg = true;
+                        isNg = 1;
                         break;
                     }
                 }
@@ -214,7 +214,7 @@ void SlotReel1::move() {
                 }
                 for (int i = 0; i < ROW_NUM; i++) {
                     if (m_Patt[line] == m_NgPatt[ROW_LAST][i]) {
-                        isNg = true;
+                        isNg = 1;
                         break;
                     }
                 }

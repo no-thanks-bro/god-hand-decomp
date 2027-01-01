@@ -129,11 +129,11 @@ enum eShapePair {
 
 void cCollisionManager::checkAll() {
     for (cCollisionUnit *pGive = m_pTop; pGive; pGive = (cCollisionUnit *)pGive->m_pNext) {
-        if (pGive->isActive() != true || pGive->m_IsGiver != true) {
+        if (pGive->isActive() != true || pGive->m_IsGiver != 1) {
             continue;
         }
         for (cCollisionUnit *pTake = m_pTop; pTake; pTake = (cCollisionUnit *)pTake->m_pNext) {
-            if (pTake->isActive() != true || pTake->m_IsGiver != false) {
+            if (pTake->isActive() != true || pTake->m_IsGiver != 0) {
                 continue;
             }
             if (!(m_HitMask[pGive->m_Layer] & (1 << pTake->m_Layer))) {

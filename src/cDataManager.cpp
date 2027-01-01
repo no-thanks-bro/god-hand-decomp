@@ -257,10 +257,10 @@ void cDataHolder::unuse() {
 
 bool cDataHolder::isUsed() {
     if (m_RefNum != 0) {
-        return 1;
+        return true;
     }
     if (flagTest(m_Flag, FLAG_SE_RELEASE)) {
-        return 0;
+        return false;
     }
     return m_pData != 0;
 }
@@ -321,10 +321,10 @@ bool cDataHolder::isLoaded() {
         }
     }
     if (m_Id != ID_NONE && !isSeLoaded()) {
-        return 0;
+        return false;
     }
     m_State = STATE_LOADED;
-    return 1;
+    return true;
 }
 
 void cDataHolder::release(bool force) {
@@ -342,19 +342,19 @@ void cDataHolder::release(bool force) {
 
 bool cDataHolder::checkUnload() {
     if (m_RefNum < 0) {
-        return 0;
+        return false;
     }
     if (m_RefNum > 0) {
-        return 1;
+        return true;
     }
     if (flagTest(m_Flag, FLAG_KEEP)) {
-        return 0;
+        return false;
     }
     if (!isSeReleased()) {
-        return 0;
+        return false;
     }
     unload();
-    return 1;
+    return true;
 }
 
 void cDataHolder::unload() {
@@ -400,10 +400,10 @@ void cDataHolder::loadSe(eObjId id) {
 bool cDataHolder::isSeLoaded() {
     for (int i = 0; i < SE_NUM; i++) {
         if (!Snd.SeDataLoadCk(m_SeNo[i])) {
-            return 0;
+            return false;
         }
     }
-    return 1;
+    return true;
 }
 
 void cDataHolder::releaseSe() {
@@ -435,10 +435,10 @@ bool cDataHolder::isSeReleased() {
 bool cDataHolder::isLinked(u32 id) {
     for (u32 i = 0; i < LINK_NUM; i++) {
         if (m_LinkId[i] == id) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 bool cDataHolder::unlink(u32 id) {
@@ -453,7 +453,7 @@ bool cDataHolder::unlink(u32 id) {
         }
     }
     if (free == LINK_NUM - 1 && found) {
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }

@@ -41,7 +41,7 @@ inline bool roomFlagCk(int no) {
     if (no < cSceAtManager::FLAG_NUM) {
         return bitCkTop(&Sys.m_RoomWorkFlag, no);
     }
-    return 0;
+    return false;
 }
 
 inline void roomFlagOff(int no) {

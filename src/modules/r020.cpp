@@ -870,7 +870,7 @@ void cR020::titleExit() {
     case 1:
         m_PressAng += 15.0f;
         if (m_PressAng >= 180.0f) {
-            m_IsFade = false;
+            m_IsFade = 0;
             m_PressAng = 0.0f;
             setDispId(ID_EXIT, false);
             setDispId(ID_EXIT_AFTER, true);
@@ -883,7 +883,7 @@ void cR020::titleExit() {
         m_PressAng += 0.5f;
         if (m_PressAng >= 40.0f && !m_IsFade) {
             Fade.start(0, 10, 0, 0, 0xFF000000, 37);
-            m_IsFade = true;
+            m_IsFade = 1;
         }
         if (m_PressAng >= 70.0f) {
             m_PressAng = 70.0f;
@@ -939,14 +939,14 @@ void cR020::MoveLogo() {
         }
         break;
     case 10:
-        m_IsSkip = false;
+        m_IsSkip = 0;
         Fade.start(0, 10, 0, 0xFF000000, 0, 15);
         setDispId(ID_LOGO_FIRST, true);
         setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         break;
     case 11:
         if (Sys.m_Key.m_Push & KEY_LOGO_SKIP) {
-            m_IsSkip = true;
+            m_IsSkip = 1;
         }
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
             Snd.SeCall(SE_BLK_0, 45, -1, -1, 0, 0);
@@ -967,7 +967,7 @@ void cR020::MoveLogo() {
         }
         break;
     case 30:
-        m_IsSkip = false;
+        m_IsSkip = 0;
         Fade.start(0, 10, 0, 0xFF000000, 0, 15);
         setDispId(ID_LOGO, true);
         m_Id.getIDWork(ID_LOGO)->m_TexNo = 6;
@@ -975,7 +975,7 @@ void cR020::MoveLogo() {
         break;
     case 31:
         if (Sys.m_Key.m_Push & KEY_LOGO_SKIP) {
-            m_IsSkip = true;
+            m_IsSkip = 1;
         }
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
             m_Timer = 0;
@@ -994,14 +994,14 @@ void cR020::MoveLogo() {
         }
         break;
     case 40:
-        m_IsSkip = false;
+        m_IsSkip = 0;
         Fade.start(0, 10, 0, 0x80808080, 0, 15);
         m_Id.getIDWork(ID_LOGO)->m_TexNo = 7;
         setRno(m_Rno0, m_Rno1 + 1, 0, 0);
         break;
     case 41:
         if (Sys.m_Key.m_Push & KEY_LOGO_SKIP) {
-            m_IsSkip = true;
+            m_IsSkip = 1;
         }
         if ((Fade.status() & FADE_ON) && (Fade.status() & FADE_END)) {
             m_Timer = 0;

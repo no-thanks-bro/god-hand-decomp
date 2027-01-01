@@ -315,7 +315,7 @@ void cMcBoot::errorProc() {
 int cMcBoot::ASyncCommandCheck(int ret) {
     m_Error = ERROR_NONE;
     if (ret == sceMcResSucceed) {
-        return true;
+        return 1;
     }
     switch (ret) {
     case -200:
@@ -328,7 +328,7 @@ int cMcBoot::ASyncCommandCheck(int ret) {
         m_Error = ERROR_COMMAND;
         break;
     }
-    return false;
+    return 0;
 }
 
 int cMcBoot::GetInfoCheck(int ret) {

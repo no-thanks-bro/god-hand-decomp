@@ -141,28 +141,28 @@ void cCollisionScrollBoard::draw(int mode, int style) {
                 Draw_Line2(line, 5, 0x80FF0000, true);
             } else if (style == DRAW_FILL) {
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
-                drawFace(face, true, 0x20FF0000);
+                drawFace(face, 1, 0x20FF0000);
             }
         } else if (m_Attr.m_Kind & AK_HIT_INFO::KIND_FLOOR) {
             if (style == DRAW_LINE) {
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
             } else if (style == DRAW_FILL) {
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
-                drawFace(face, true, 0x20FFFFFF);
+                drawFace(face, 1, 0x20FFFFFF);
             }
         } else if (m_Attr.m_Kind & AK_HIT_INFO::KIND_CEILING) {
             if (style == DRAW_LINE) {
                 Draw_Line2(line, 5, 0x8000FFFF, true);
             } else if (style == DRAW_FILL) {
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
-                drawFace(face, true, 0x2000FFFF);
+                drawFace(face, 1, 0x2000FFFF);
             }
         } else {
             if (style == DRAW_LINE) {
                 Draw_Line2(line, 5, 0x80808080, true);
             } else if (style == DRAW_FILL) {
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
-                drawFace(face, true, 0x80808080);
+                drawFace(face, 1, 0x80808080);
             }
         }
         break;
@@ -243,7 +243,7 @@ void cCollisionScrollBoard::draw(int mode, int style) {
                 break;
             }
             Draw_Line2(line, 5, 0x80FFFFFF, true);
-            drawFace(face, true, color);
+            drawFace(face, 1, color);
         }
         break;
     case DRAW_FLAG_0 ... DRAW_FLAG_MAX: {
@@ -259,14 +259,14 @@ void cCollisionScrollBoard::draw(int mode, int style) {
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
             } else if (style == DRAW_FILL) {
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
-                drawFace(face, true, 0x20FFFFFF);
+                drawFace(face, 1, 0x20FFFFFF);
             }
         } else {
             if (style == DRAW_LINE) {
                 Draw_Line2(line, 5, 0x800000FF, true);
             } else if (style == DRAW_FILL) {
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
-                drawFace(face, true, 0x200000FF);
+                drawFace(face, 1, 0x200000FF);
             }
         }
         break;
@@ -378,28 +378,28 @@ void cCollisionScrollBox::draw(int mode, int style) {
                     Draw_Line2(line, 5, 0x80FF0000, true);
                 } else if (style == DRAW_FILL) {
                     Draw_Line2(line, 5, 0x80FFFFFF, true);
-                    drawFace(face, true, 0x20FF0000);
+                    drawFace(face, 1, 0x20FF0000);
                 }
             } else if (m_Attr[i].m_Kind & AK_HIT_INFO::KIND_FLOOR) {
                 if (style == DRAW_LINE) {
                     Draw_Line2(line, 5, 0x80FFFFFF, true);
                 } else if (style == DRAW_FILL) {
                     Draw_Line2(line, 5, 0x80FFFFFF, true);
-                    drawFace(face, true, 0x20FFFFFF);
+                    drawFace(face, 1, 0x20FFFFFF);
                 }
             } else if (m_Attr[i].m_Kind & AK_HIT_INFO::KIND_CEILING) {
                 if (style == DRAW_LINE) {
                     Draw_Line2(line, 5, 0x8000FFFF, true);
                 } else if (style == DRAW_FILL) {
                     Draw_Line2(line, 5, 0x80FFFFFF, true);
-                    drawFace(face, true, 0x2000FFFF);
+                    drawFace(face, 1, 0x2000FFFF);
                 }
             } else {
                 if (style == DRAW_LINE) {
                     Draw_Line2(line, 5, 0x80808080, true);
                 } else if (style == DRAW_FILL) {
                     Draw_Line2(line, 5, 0x80FFFFFF, true);
-                    drawFace(face, true, 0x80808080);
+                    drawFace(face, 1, 0x80808080);
                 }
             }
             break;
@@ -480,7 +480,7 @@ void cCollisionScrollBox::draw(int mode, int style) {
                     break;
                 }
                 Draw_Line2(line, 5, 0x80FFFFFF, true);
-                drawFace(face, true, color);
+                drawFace(face, 1, color);
             }
             break;
         case DRAW_FLAG_0 ... DRAW_FLAG_MAX: {
@@ -496,14 +496,14 @@ void cCollisionScrollBox::draw(int mode, int style) {
                     Draw_Line2(line, 5, 0x80FFFFFF, true);
                 } else if (style == DRAW_FILL) {
                     Draw_Line2(line, 5, 0x80FFFFFF, true);
-                    drawFace(face, true, 0x20FFFFFF);
+                    drawFace(face, 1, 0x20FFFFFF);
                 }
             } else {
                 if (style == DRAW_LINE) {
                     Draw_Line2(line, 5, 0x800000FF, true);
                 } else if (style == DRAW_FILL) {
                     Draw_Line2(line, 5, 0x80FFFFFF, true);
-                    drawFace(face, true, 0x200000FF);
+                    drawFace(face, 1, 0x200000FF);
                 }
             }
             break;

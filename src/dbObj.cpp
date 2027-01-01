@@ -455,7 +455,7 @@ inline cObj *setObjData(cObj *pObj, eObjId id, eObjId id2) {
     pObj->m_ModelFlag |= 0x2000000;
     if (!pObj->m_pData) {
         delObj(pObj);
-        return 0;
+        return false;
     }
     return pObj;
 }

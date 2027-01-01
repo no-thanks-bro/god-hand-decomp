@@ -4245,7 +4245,7 @@ int cEm00::setupKindModel() {
         break;
     }
     if (pTex) {
-        return setupModel((SCR_HEADER *)pModel, (u32)pTex, 0, 0);
+        return setupModel((SCR_HEADER *)pModel, (u32)pTex, false, false);
     }
     return 0;
 }
@@ -9456,7 +9456,7 @@ void cEm00::R1_wait() {
         }
         if (m_Set.m_Flag & (SET_FLAG_STAY | SET_FLAG_NO_MOVE)) {
             if (m_Set.m_Flag & SET_FLAG_NO_MOVE) {
-                g_CollSolidManage.SetActive(this, 0);
+                g_CollSolidManage.SetActive(this, false);
                 m_Flag |= FLAG_NO_AREA_BLOW;
             }
             if (m_AngerTime) {
@@ -9930,7 +9930,7 @@ void cEm00::R1_waitAction() {
     u32 seq;
 
     m_Flag |= FLAG_LOOK_PLAYER;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
@@ -20234,7 +20234,7 @@ void cEm00::R1_rushCatch() {
         m_Anger = 0;
         m_AngerTime = 2;
         m_MutekiTime = 2.0f;
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         if (moveMotion(this)) {
             setRno(this, R0_ACT, R1_TAUNT_FAR, 0, 0);
         }
@@ -22001,7 +22001,7 @@ void cEm00::R1_jumpBlow() {
             setNextAfterAttack();
         }
         if (m_SeqFlag & SEQ_JUMP) {
-            g_CollSolidManage.SetActive(this, 0);
+            g_CollSolidManage.SetActive(this, false);
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
             *m_pPos += m_WorkVec[0] * m_MotionSpeed;
         }
@@ -23208,7 +23208,7 @@ void cEm00::R1_pairSwing() {
         break;
     }
     if (m_SeqFlag & SEQ_JUMP) {
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
     }
 }
 
@@ -23490,7 +23490,7 @@ void cEm00::R1_pairSwung() {
         break;
     }
     if (m_SeqFlag & SEQ_JUMP) {
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
     }
 }
 
@@ -23500,7 +23500,7 @@ void cEm00::R1_pair270Lead() {
     u32 seq;
 
     m_Flag2 |= FLAG2_PAIR_ATTACK;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_PairPartnerWait = 300.0f;
     switch (m_Rno2) {
     case 0:
@@ -23627,7 +23627,7 @@ void cEm00::R1_pair270Follow() {
     cVec pos;
 
     m_Flag2 |= FLAG2_PAIR_ATTACK;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_PairPartnerWait = 300.0f;
     switch (m_Rno2) {
     case 0:
@@ -23746,7 +23746,7 @@ void cEm00::R1_pair270Follow() {
 }
 
 void cEm00::R1_pair270Jump() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_PairStartWait = 300.0f;
     m_Flag2 |= FLAG2_PAIR_ATTACK;
     switch (m_Rno2) {
@@ -23815,7 +23815,7 @@ void cEm00::R1_pairRush() {
 
     m_PairStartWait = 300.0f;
     m_Flag2 |= FLAG2_PAIR_ATTACK;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     if (m_Rno3) {
         m_LockOff = 1;
         m_MutekiTime = 2.0f;
@@ -24027,7 +24027,7 @@ void cEm00::R1_pairRush() {
         ckStun();
         m_Rno2++;
     case 9:
-        g_CollSolidManage.SetActive(this, 1);
+        g_CollSolidManage.SetActive(this, true);
         if (moveMotion(this)) {
             setDizzy();
         }
@@ -24074,7 +24074,7 @@ void cEm00::R1_pairRush() {
 }
 
 void cEm00::R1_pair270JumpWait() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_PairStartWait = 300.0f;
     m_Flag2 |= FLAG2_PAIR_ATTACK;
     switch (m_Rno2) {
@@ -24728,7 +24728,7 @@ void cEm00::R1_callPartner() {
         m_pPartner = 0;
     }
     if (m_SeqFlag & SEQ_JUMP) {
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
     }
     if (m_SeqFlag & SEQ_BLOW1) {
         setAttack(30, 2, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -26899,7 +26899,7 @@ void cEm00::R1_catch00() {
         m_SeTimer = 30;
         m_Rno2++;
     case 1:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         if (m_StateCount) {
             m_StateCount--;
             *m_pPos += pPl->m_FramePosDiff;
@@ -26945,7 +26945,7 @@ void cEm00::R1_catch00() {
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
             setRno(this, R0_ACT, R1_TAUNT_FAR, 0, 0);
@@ -26972,7 +26972,7 @@ void cEm00::R1_catch00() {
     case 5:
         if (m_StateTimer) {
             m_StateTimer--;
-            g_CollSolidManage.SetActive(this, 0);
+            g_CollSolidManage.SetActive(this, false);
             m_MutekiTime = 3.0f;
         }
         if (moveMotion(this)) {
@@ -26989,7 +26989,7 @@ void cEm00::R1_catch02() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -27034,7 +27034,7 @@ void cEm00::R1_catch02() {
             if (m_SeqFlag & SEQ_NEXT) {
                 if (m_StateTimer <= 0) {
                     setRno(this, R0_DAMAGE, R1_CATCHED29, 0, m_Rno3 + 1);
-                    g_CollSolidManage.SetActive(this, 0);
+                    g_CollSolidManage.SetActive(this, false);
                     ((pl00 *)pPl)->setCatched(this, 29);
                 }
                 setEscapeActBtn();
@@ -27052,7 +27052,7 @@ void cEm00::R1_catch03() {
     u32 seq;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -27166,7 +27166,7 @@ void cEm00::R1_catch04() {
     int damage;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -27294,7 +27294,7 @@ void cEm00::R1_catch05() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -27320,7 +27320,7 @@ void cEm00::R1_catch06() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -27343,7 +27343,7 @@ void cEm00::R1_catch06() {
 }
 
 void cEm00::R1_catch07() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_WALL;
     m_MutekiTime = 3.0f;
     m_ModelFlag |= MODEL_CLIP_OFF;
@@ -27376,7 +27376,7 @@ void cEm00::R1_catch08() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -27462,7 +27462,7 @@ void cEm00::R1_catch12() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -27551,7 +27551,7 @@ void cEm00::R1_catch13() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_AREA_BLOW;
     m_Flag |= FLAG_NO_WALL;
     m_MutekiTime = 3.0f;
@@ -27654,7 +27654,7 @@ void cEm00::R1_catch14() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_AREA_BLOW;
     m_Flag |= FLAG_NO_WALL;
     m_MutekiTime = 3.0f;
@@ -27752,7 +27752,7 @@ void cEm00::R1_catch14() {
 }
 
 void cEm00::R1_catch15() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_WALL;
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
@@ -27773,7 +27773,7 @@ void cEm00::R1_catch15() {
 }
 
 void cEm00::R1_catch16() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -27799,7 +27799,7 @@ void cEm00::R1_catch17() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -27885,7 +27885,7 @@ void cEm00::R1_catch19() {
     int num;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -27991,7 +27991,7 @@ void cEm00::R1_catch19() {
 }
 
 void cEm00::R1_catch20() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -28034,7 +28034,7 @@ void cEm00::R1_catch22() {
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         if (m_StateCount) {
             m_StateCount--;
             *m_pPos += pPl->m_FramePosDiff;
@@ -28051,7 +28051,7 @@ void cEm00::R1_catch22() {
         SetMotion(this, DATA(3211), DATA(3212), 0, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
             pPl->m_Rno2 = 4;
@@ -28081,7 +28081,7 @@ void cEm00::R1_catch22() {
         SetMotion(this, DATA(3213), DATA(3214), 3, 0.0f, 0, 0);
         m_Rno2++;
     case 5:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         m_MutekiTime = 3.0f;
         m_MotionMode |= MOTION_NO_LOOP;
         moveMotion(this);
@@ -28095,7 +28095,7 @@ void cEm00::R1_catch22() {
     case 7:
         if (m_StateTimer) {
             m_StateTimer--;
-            g_CollSolidManage.SetActive(this, 0);
+            g_CollSolidManage.SetActive(this, false);
             m_MutekiTime = 3.0f;
         }
         if (moveMotion(this)) {
@@ -28112,7 +28112,7 @@ void cEm00::R1_catch21() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -28179,7 +28179,7 @@ void cEm00::R1_catch23() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -28291,7 +28291,7 @@ void cEm00::R1_catch24() {
         m_StateCount = 15;
         m_Rno2++;
     case 1:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         if (m_StateCount) {
             m_StateCount--;
             *m_pPos += pPl->m_FramePosDiff;
@@ -28326,7 +28326,7 @@ void cEm00::R1_catch24() {
     case 3:
         if (m_StateTimer) {
             m_StateTimer--;
-            g_CollSolidManage.SetActive(this, 0);
+            g_CollSolidManage.SetActive(this, false);
         }
         if (moveMotion(this)) {
             setNextAfterAttack();
@@ -28349,7 +28349,7 @@ void cEm00::R1_catch25() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -28374,7 +28374,7 @@ void cEm00::R1_catch26() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -28399,7 +28399,7 @@ void cEm00::R1_catch27() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -28534,7 +28534,7 @@ void cEm00::R1_jumpBehind() {
         SetTgtTurn(m_StateVec, PI);
         m_Rno2++;
     case 3:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         moveMotion(this);
         vec = m_StateVec2 * m_MotionSpeed;
         *m_pPos += vec;
@@ -28551,7 +28551,7 @@ void cEm00::R1_jumpBehind() {
         SetMotion(this, DATA(1041), DATA(1042), 3, 0.0f, flag, 0);
         m_Rno2++;
     case 5:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         if (moveMotion(this)) {
             m_Rno2++;
         }
@@ -28565,7 +28565,7 @@ void cEm00::R1_jumpBehind() {
         SetMotion(this, DATA(1043), DATA(1044), 3, 0.0f, flag, 0);
         m_Rno2++;
     case 7:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 16.0f));
         if (moveMotion(this)) {
             if (ckCatchPlayer()) {
@@ -28587,7 +28587,7 @@ void cEm00::R1_catch09() {
     cPlBase *pPl;
 
     pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -28609,7 +28609,7 @@ void cEm00::R1_catch09() {
 }
 
 void cEm00::R1_fourMotions() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -29161,7 +29161,7 @@ void cEm00::R1_r608EventEnd() {
     u16 flag;
 
     m_MutekiTime = 5.0f;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_LockOff = 1;
     m_Flag |= FLAG_NO_WALL;
     switch (m_Rno2) {
@@ -33673,7 +33673,7 @@ void cEm00::R1_waitActionLoop() {
     u32 seq;
     f32 frame;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_AREA_BLOW | FLAG_NO_GROUND;
     m_Flag |= FLAG_NO_WALL;
     switch (m_Rno2) {
@@ -33718,7 +33718,7 @@ void cEm00::R1_startFloat() {
 
     param.m_SizeRate = m_Scale.y;
     m_MutekiTime = 3.0f;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
@@ -33773,7 +33773,7 @@ void cEm00::R1_floatToPlace() {
     u32 i;
     int isAttack;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
@@ -33994,7 +33994,7 @@ void cEm00::R1_floatShoot() {
     u16 flag;
     f32 speed;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
@@ -34124,7 +34124,7 @@ void cEm00::R1_floatRapidShoot() {
     u16 flag;
     f32 speed;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
@@ -34245,7 +34245,7 @@ void cEm00::R1_floatRapidShoot() {
 }
 
 void cEm00::R1_floatCatch() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
@@ -34316,7 +34316,7 @@ void cEm00::R1_floatCatch() {
 void cEm00::R1_floatFall() {
     u16 flag;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
@@ -34360,7 +34360,7 @@ void cEm00::R1_floatFall() {
 void cEm00::R1_createChildren() {
     u16 flag;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
@@ -34383,7 +34383,7 @@ void cEm00::R1_fireOmbb() {
     cOmbb *pBomb = (cOmbb *)g_EmManage.GetOmbb(m_OmbbNo);
     cVec pos;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
@@ -34414,7 +34414,7 @@ void cEm00::R1_burrow() {
     u32 motion;
     u32 seq;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
@@ -34504,7 +34504,7 @@ void cEm00::R1_burrow() {
 void cEm00::R1_waitBurrowed() {
     u16 flag;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_BaseFlag |= BASE_NO_SHADOW;
@@ -34567,7 +34567,7 @@ void cEm00::R1_totterAtEdge() {
     u32 seq;
     f32 dist;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         switch (m_EmKind) {
@@ -34960,7 +34960,7 @@ void cEm00::R1_createEm1F() {
     u32 num;
     u32 i;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -35568,7 +35568,7 @@ void cEm00::R1_actionTwice() {
 void cEm00::R1_startDizzy() {
     u16 flag;
 
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_WALL;
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
@@ -35668,7 +35668,7 @@ void cEm00::R1_waitStart() {
     u32 seq;
 
     m_Flag |= FLAG_NO_WALL;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
@@ -36336,7 +36336,7 @@ void cEm00::R1_floatToCenter() {
         m_Rno2++;
     case 1:
         m_Flag |= FLAG_NO_GROUND | FLAG_NO_WALL;
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         if (m_WorkTime[1] > 0.0f) {
             m_MutekiTime = 3.0f;
             m_WorkTime[1] -= m_MotionSpeed;
@@ -44873,7 +44873,7 @@ void cEm00::R1_damageHead() {
         if (m_Hp <= 0) {
             setLostHead();
             if (m_Hp <= 0) {
-                pTake->SetDamageCollActive(0);
+                pTake->SetDamageCollActive(false);
             }
         }
         m_Rno2++;
@@ -46293,9 +46293,9 @@ void cEm00::R1_damageFlat() {
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         if (m_Rno3) {
-            g_CollSolidManage.SetActive(this, 0);
+            g_CollSolidManage.SetActive(this, false);
             m_Flag |= FLAG_NO_WALL;
             m_MutekiTime = 3.0f;
             m_Scale.y -= 0.3f;
@@ -46325,7 +46325,7 @@ void cEm00::R1_damageFlat() {
         m_WorkTime[0] = 75.0f;
         m_Rno2++;
     case 3:
-        g_CollSolidManage.SetActive(this, 0);
+        g_CollSolidManage.SetActive(this, false);
         m_Flag |= FLAG_NO_WALL;
         m_MutekiTime = 3.0f;
         m_MotionMode |= MOTION_NO_LOOP;
@@ -46889,7 +46889,7 @@ void cEm00::R1_damageEscaped() {
 }
 
 void cEm00::R1_damageLieLong() {
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         SetMotion(this, DATA(1057), DATA(1058), 3, 0.0f, 0, 0);
@@ -47463,7 +47463,7 @@ void cEm00::R1_catched28() {
 
 void cEm00::R1_catched29() {
     cPlBase *pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0: {
@@ -47534,7 +47534,7 @@ void cEm00::R1_catched29() {
 
 void cEm00::R1_catched30() {
     cPlBase *pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -47575,7 +47575,7 @@ void cEm00::R1_catched31() {
     m_MotionSpeed = pPl->m_MotionSpeed;
     SetMotionStep(this, m_MotionSpeed);
     m_MutekiTime = 3.0f;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         dropWeapon();
@@ -47644,7 +47644,7 @@ void cEm00::R1_catched31() {
 
 void cEm00::R1_catched32() {
     cPlBase *pPl = Getplayer();
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
@@ -47694,7 +47694,7 @@ void cEm00::R1_catched33() {
     cPlBase *pPl = Getplayer();
     m_MotionSpeed = pPl->m_MotionSpeed;
     SetMotionStep(this, m_MotionSpeed);
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         dropWeapon();
@@ -47791,7 +47791,7 @@ void cEm00::R1_catched34() {
     m_MotionSpeed = pPl->m_MotionSpeed;
     SetMotionStep(this, m_MotionSpeed);
     m_MutekiTime = 3.0f;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     if ((m_DeathTime > 0.0f) && (m_DeathTime < 10.0f)) {
         m_DeathTime = 10.0f;
     }
@@ -47973,7 +47973,7 @@ void cEm00::R1_catched36() {
     m_MotionSpeed = pPl->m_MotionSpeed;
     SetMotionStep(this, m_MotionSpeed);
     m_MutekiTime = 3.0f;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         dropWeapon();
@@ -48083,7 +48083,7 @@ void cEm00::R1_catched37() {
     cPlBase *pPl = Getplayer();
     m_MotionSpeed = pPl->m_MotionSpeed;
     SetMotionStep(this, m_MotionSpeed);
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         SetMotion(this, DATA(3323), DATA(3324), 0, 0.0f, 0, 0);
@@ -48165,7 +48165,7 @@ void cEm00::R1_catched38() {
     m_MotionSpeed = pPl->m_MotionSpeed;
     SetMotionStep(this, m_MotionSpeed);
     m_MutekiTime = 3.0f;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         dropWeapon();
@@ -48241,7 +48241,7 @@ void cEm00::R1_catched39() {
     m_MotionSpeed = pPl->m_MotionSpeed;
     SetMotionStep(this, m_MotionSpeed);
     m_MutekiTime = 3.0f;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     switch (m_Rno2) {
     case 0:
         SetMotion(this, DATA(3987), DATA(3988), 0, 0.0f, 0, 0);
@@ -48513,7 +48513,7 @@ void cEm00::R1_die() {
         SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
         if (!(m_Set.m_Flag & SET_FLAG_DEVIL_EVENT)) {
             if (createDevil(0, 0)) {
-                pTake->SetDamageCollActive(0);
+                pTake->SetDamageCollActive(false);
             }
         }
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 8), *this, 0, 0, 0, 0);
@@ -48731,7 +48731,7 @@ void cEm00::R1_dieLying() {
 void cEm00::R1_dieVanish() {
     m_MutekiTime = 3.0f;
     m_Flag |= FLAG_NO_GROUND;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_Flag |= FLAG_NO_WALL;
     m_ModelFlag |= MODEL_CLIP_OFF;
     m_LockOff = 1;
@@ -48956,7 +48956,7 @@ void cEm00::R1_dieDevilEvent() {
         m_LockOff = 1;
         m_SeqFlag &= ~SEQ_LIE_TURNED;
         createDevil(SET_FLAG_APPEAR, 1);
-        pTake->SetDamageCollActive(0);
+        pTake->SetDamageCollActive(false);
         m_StateTimer = 221;
         m_Rno2++;
     case 1:
@@ -48975,7 +48975,7 @@ void cEm00::R1_dieDevilEvent() {
         m_LockOff = 1;
         m_SeqFlag &= ~SEQ_LIE_TURNED;
         createDevil(SET_FLAG_APPEAR, 1);
-        pTake->SetDamageCollActive(0);
+        pTake->SetDamageCollActive(false);
         m_StateTimer = 285;
         m_Rno2++;
     case 3:
@@ -49007,7 +49007,7 @@ void cEm00::R1_dieCatched() {
         motion = DATA(1059);
         seq = motion;
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
-        pTake->SetDamageCollActive(0);
+        pTake->SetDamageCollActive(false);
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 8), *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
@@ -49145,7 +49145,7 @@ int cEm00::createDevil(u32 setFlag, int isForced) {
     }
     g_EmManage.m_Count = 7;
     g_EmManage.EntryEm(&data, 0, this);
-    getDamageTake()->SetDamageCollActive(0);
+    getDamageTake()->SetDamageCollActive(false);
     m_Flag &= ~FLAG_DEVIL;
     return 1;
 }
@@ -55426,7 +55426,7 @@ void cEm00::setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 isStart, f32 time)
         setRno(this, R0_ACT, R1_GOTO, 0, 0);
     }
     if (type == EM00_GOTO_15) {
-        setAlphaMode(0);
+        setAlphaMode(false);
         m_HpMax = 1;
         m_Hp = 1;
     }
@@ -55444,7 +55444,7 @@ int cEm00::moveFadeIn() {
     if (m_FadeRate <= 0.0f) {
         return 0;
     }
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     m_FadeRate -= 0.02f;
     m_Color.w = 1.0f - m_FadeRate;
     if (m_Color.w >= 1.0f) {
@@ -56304,7 +56304,7 @@ int cEm00::ckCatchPlayer() {
         return 0;
     }
     m_MutekiTime = 30.0f;
-    g_CollSolidManage.SetActive(this, 0);
+    g_CollSolidManage.SetActive(this, false);
     return 1;
 }
 

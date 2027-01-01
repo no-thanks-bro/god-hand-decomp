@@ -28,14 +28,14 @@ void cOl29::Move() {
 }
 
 void cOl29::R0_wait() {
-    m_IsMove = false;
-    m_IsOpen = false;
+    m_IsMove = 0;
+    m_IsOpen = 0;
 }
 
 void cOl29::R0_open() {
     switch (m_Rno1) {
     case MOVE_INIT: {
-        if (m_IsOpen == true) {
+        if (m_IsOpen == 1) {
             break;
         }
         cVec move;
@@ -44,15 +44,15 @@ void cOl29::R0_open() {
         move = *m_pPos - pos;
         m_Sub.initMove1_pos(this, -1, 10, move, 0.1f, 0.1f);
         Snd.SeCall(SE_BLK_2, 107, *this, 0, 0, 0, 0);
-        m_IsMove = true;
+        m_IsMove = 1;
         m_Rno1 = MOVE_SLIDE;
         m_Rno2 = 0;
         m_Rno3 = 0;
     }
     case MOVE_SLIDE:
         if (!m_Sub.move()) {
-            m_IsOpen = true;
-            m_IsMove = false;
+            m_IsOpen = 1;
+            m_IsMove = 0;
             m_Rno0 = R0_WAIT;
             m_Rno1 = 0;
             m_Rno2 = 0;
@@ -65,7 +65,7 @@ void cOl29::R0_open() {
 void cOl29::R0_close() {
     switch (m_Rno1) {
     case MOVE_INIT: {
-        if (m_IsOpen == false) {
+        if (m_IsOpen == 0) {
             m_Rno0 = R0_WAIT;
             m_Rno1 = 0;
             m_Rno2 = 0;
@@ -78,15 +78,15 @@ void cOl29::R0_close() {
         move = *m_pPos - pos;
         m_Sub.initMove1_pos(this, -1, 10, move, 0.1f, 0.1f);
         Snd.SeCall(SE_BLK_2, 107, *this, 0, 0, 0, 0);
-        m_IsMove = true;
+        m_IsMove = 1;
         m_Rno1 = MOVE_SLIDE;
         m_Rno2 = 0;
         m_Rno3 = 0;
     }
     case MOVE_SLIDE:
         if (!m_Sub.move()) {
-            m_IsOpen = false;
-            m_IsMove = false;
+            m_IsOpen = 0;
+            m_IsMove = 0;
             m_Rno0 = R0_WAIT;
             m_Rno1 = 0;
             m_Rno2 = 0;
@@ -101,7 +101,7 @@ void cOl29::R0_die() {
 }
 
 void cOl29::setOpen() {
-    if (m_IsOpen == false) {
+    if (m_IsOpen == 0) {
         m_Rno0 = R0_OPEN;
         m_Rno1 = 0;
         m_Rno2 = 0;
@@ -110,7 +110,7 @@ void cOl29::setOpen() {
 }
 
 void cOl29::setClose() {
-    if (m_IsOpen == true) {
+    if (m_IsOpen == 1) {
         m_Rno0 = R0_CLOSE;
         m_Rno1 = 0;
         m_Rno2 = 0;
@@ -119,10 +119,10 @@ void cOl29::setClose() {
 }
 
 void cOl29::setOpenFix() {
-    if (m_IsOpen == false) {
+    if (m_IsOpen == 0) {
         cVec pos = *getPos();
         setPos(pos);
-        m_IsOpen = true;
+        m_IsOpen = 1;
         m_Rno0 = R0_WAIT;
         m_Rno1 = 0;
         m_Rno2 = 0;
@@ -131,10 +131,10 @@ void cOl29::setOpenFix() {
 }
 
 void cOl29::setCloseFix() {
-    if (m_IsOpen == true) {
+    if (m_IsOpen == 1) {
         cVec pos = *getPos();
         setPos(pos);
-        m_IsOpen = false;
+        m_IsOpen = 0;
         m_Rno0 = R0_WAIT;
         m_Rno1 = 0;
         m_Rno2 = 0;

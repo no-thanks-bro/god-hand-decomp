@@ -86,7 +86,7 @@ int cOl0e::Initialize() {
     bitOn(m_OmFlag, 7);
     bitOn(m_OmFlag, OM_FLAG_TARGET);
     bitOn(m_OmFlag, 10);
-    m_IsFake = false;
+    m_IsFake = 0;
     return 1;
 }
 
