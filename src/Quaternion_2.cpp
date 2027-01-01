@@ -1,3 +1,5 @@
+#include <new>
+
 #include "cCamera.h"
 #include "cObjBase.h"
 #include "classCFILTER_TAG.h"
@@ -5,7 +7,6 @@
 #include "display.h"
 #include "fpu.h"
 #include "gp.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "libgraph.h"
@@ -171,6 +172,9 @@ void *Gp_allocPacket(u32 size) {
 void Gp_init() {
     Gp_reset();
 }
+
+u8 g_GpWork[2][GP_WORK_SIZE] __attribute__((aligned(16)));
+u8 *g_pGpWork;
 
 void Gp_reset() {
     g_pGpWork = g_GpWork[Sys.m_FrameNo & 1];
@@ -338,7 +342,6 @@ struct GP_TEX_PACKET {
 void setTexPack(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *pTex0);
 void setTexTim2(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *pTex0);
 void setTexTim2Fast(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *pTex0);
-void setTransImage(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage);
 void setTransImageFast(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage);
 u64 setTransClut(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pClut);
 
@@ -1157,6 +1160,8 @@ void setTexPack(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *
 
 /* a file with one picture */
 void setTexTim2(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *pTex0) {
+    /* FAKE: declared here and not at the top, because this call is one without a result and the function below has one */
+    void setTransImage(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage);
     static const int psmTbl[] = {SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8};
     TIM2_FILEHEADER *pFile = (TIM2_FILEHEADER *)pTex;
     TIM2_PICTUREHEADER *pPh = (TIM2_PICTUREHEADER *)((u8 *)pTex + (pFile->FormatId == 0 ? 0x10 : 0x80));
@@ -1212,20 +1217,6 @@ void setTexTim2Fast(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTe
     }
 }
 
-INCLUDE_ASM(setTransImage__FP13GP_TEX_PACKETiUiiiiPUc);
-
-/* the picture is sent as one of 32 bits, that is faster */
-void setTransImageFast(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage) {
-    w /= 2;
-    if (psm == SCE_GS_PSMT4) {
-        h /= 4;
-    } else if (psm == SCE_GS_PSMT8) {
-        h /= 2;
-    }
-    int qwc = w * h >> 2;
-    pPacket->setImage(pImage, qwc, tbp, w / 64, SCE_GS_PSMCT32, w, h);
-}
-
 /* how many bytes a line of a picture has; of another kind: on to the end */
 #define TEX_LINE_SIZE(size, psm, w) \
     switch (psm) { \
@@ -1254,8 +1245,57 @@ void setTransImageFast(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w,
         goto end; \
     }
 
-/* FAKE: the result and the goto. The instructions are those of a function with a result of 64 bits, the number of the last register, which is not set for an unknown kind of picture.
-   Nobody asks for it, and the call of setTransImage, which is built in the same way, is one without a result: void is more likely. */
+/* FAKE: the result, the goto and mode. The instructions are those of a function with a result of 64 bits, the number of the last register, which is not set for an unknown kind of picture.
+   Nobody asks for it, and its only call is one without a result: void is more likely. */
+u64 setTransImage(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage) {
+    int line;
+    TEX_LINE_SIZE(line, psm, w);
+    {
+        u32 all = line * h;
+        u32 max = (0x80000 - line) / (u32)line * line;
+        u32 size;
+        u32 num;
+        if (all < max) {
+            num = (all + line - 1) / line;
+            size = all;
+        } else {
+            num = (max + line - 1) / line;
+            size = max;
+        }
+        u32 qwc = (size + 15) >> 4;
+        u64 height = (u64)h << 32;
+        u64 mode = SCE_GIF_SET_TAG(0, 0, 0, 0, SCE_GIF_IMAGE, 0);
+        GP_TRANS_TAG(pPacket->image);
+        pPacket->image.regs.gif.data = SCE_GIF_SET_TAG(4, 1, 0, 0, SCE_GIF_PACKED, 1);
+        pPacket->image.regs.gif.addr = SCE_GIF_PACKED_AD;
+        *(u64 *)&pPacket->image.regs.bitblt = SCE_GS_SET_BITBLTBUF(0, 0, 0, tbp, tbw, psm);
+        pPacket->image.regs.bitblt.addr = SCE_GS_BITBLTBUF;
+        pPacket->image.regs.trxPos.set(SCE_GS_SET_TRXPOS(0, 0, 0, 0, 0), SCE_GS_TRXPOS);
+        pPacket->image.regs.trxReg.data = w | height;
+        pPacket->image.regs.trxReg.addr = SCE_GS_TRXREG;
+        pPacket->image.regs.trxDir.set(0, SCE_GS_TRXDIR);
+        pPacket->image.regs.imageGif.data = SCE_GIF_SET_TAG(qwc, 1, 0, 0, 0, 0) | mode;
+        pPacket->image.regs.imageGif.addr = 0;
+        GP_TRANS_IMAGE(pPacket->image, pImage, qwc);
+        GP_TRANS_FLUSH(pPacket->image, VIF1_FLUSH);
+        return SCE_GS_TEXFLUSH;
+    }
+end:;
+}
+
+/* the picture is sent as one of 32 bits, that is faster */
+void setTransImageFast(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage) {
+    w /= 2;
+    if (psm == SCE_GS_PSMT4) {
+        h /= 4;
+    } else if (psm == SCE_GS_PSMT8) {
+        h /= 2;
+    }
+    int qwc = w * h >> 2;
+    pPacket->setImage(pImage, qwc, tbp, w / 64, SCE_GS_PSMCT32, w, h);
+}
+
+/* FAKE: the result, the goto and mode, as in setTransImage */
 u64 setTransClut(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pClut) {
     int line;
     TEX_LINE_SIZE(line, psm, w);
