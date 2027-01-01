@@ -54,10 +54,10 @@ public:
     void setActive(bool on);
 
     cDamageTake *m_pDamageTake;   /* 0x600 */
-    cOmb6 *m_pShot0;              /* 0x604: what it shoots, on the one side */
-    cOmb6 *m_pShot1;              /* 0x608: and on the other */
-    cScrPiece m_Piece[PIECE_NUM]; /* 0x610: of the joints from 1 on; the first is not used */
-    int m_Timer;                  /* 0x850: frames */
+    cOmb6 *m_pShot0;              /* 0x604 what it shoots, on the one side */
+    cOmb6 *m_pShot1;              /* 0x608 and on the other */
+    cScrPiece m_Piece[PIECE_NUM]; /* 0x610 of the joints from 1 on; the first is not used */
+    int m_Timer;                  /* 0x850 frames */
     /* size 0x860 */
 };
 

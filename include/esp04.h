@@ -45,21 +45,21 @@ public:
     void checkWall();
 
     cObjTestSet *m_pModel; /* 0x2B0 */
-    int m_ModelNo;       /* 0x2B4 for cEspModel::getModel */
-    cVec m_Bounce;       /* 0x2C0 x: what is left of the speed along the ground, y: upwards */
-    s8 m_GroundEffType;  /* 0x2D0 eEffDataType of the effect on the ground, -1: m_GroundGroup counts */
-    u8 m_GroundEffNo;    /* 0x2D1 */
-    s8 m_WallEffType;    /* 0x2D2 the same for a wall */
-    u8 m_WallEffNo;      /* 0x2D3 */
-    u32 m_Type;          /* 0x2D4 eType */
-    u32 m_HitType;       /* 0x2D8 eHitType */
-    u32 m_State;         /* 0x2DC eState */
-    f32 m_GroundY;       /* 0x2E0 */
-    u8 m_IsOff;          /* 0x2E4 GUESS: the name; with another value than 0 it is not made */
-    u8 m_LieFrame;       /* 0x2E5 frames in which it vanishes, 0: 30 */
-    u8 m_GroundGroup;    /* 0x2E6 tagEFF_PARAM::m_Group of the effect on the ground */
-    u8 m_WallGroup;      /* 0x2E7 */
-    f32 m_ParamScale;    /* 0x2E8 tagEFF_PARAM::m_SizeRate */
+    int m_ModelNo;         /* 0x2B4 for cEspModel::getModel */
+    cVec m_Bounce;         /* 0x2C0 x: what is left of the speed along the ground, y: upwards */
+    s8 m_GroundEffType;    /* 0x2D0 eEffDataType of the effect on the ground, -1: m_GroundGroup counts */
+    u8 m_GroundEffNo;      /* 0x2D1 */
+    s8 m_WallEffType;      /* 0x2D2 the same for a wall */
+    u8 m_WallEffNo;        /* 0x2D3 */
+    u32 m_Type;            /* 0x2D4 eType */
+    u32 m_HitType;         /* 0x2D8 eHitType */
+    u32 m_State;           /* 0x2DC eState */
+    f32 m_GroundY;         /* 0x2E0 */
+    u8 m_IsOff;            /* 0x2E4 GUESS: the name; with another value than 0 it is not made */
+    u8 m_LieFrame;         /* 0x2E5 frames in which it vanishes, 0: 30 */
+    u8 m_GroundGroup;      /* 0x2E6 tagEFF_PARAM::m_Group of the effect on the ground */
+    u8 m_WallGroup;        /* 0x2E7 */
+    f32 m_ParamScale;      /* 0x2E8 tagEFF_PARAM::m_SizeRate */
     /* size 0x2F0 */
 };
 

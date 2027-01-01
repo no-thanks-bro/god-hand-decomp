@@ -137,22 +137,22 @@ private:
     }
 
 public:
-    int m_EventNo;        /* 0x000 */
-    EVENT_CUT_WORK *m_pCut; /* 0x004 */
-    int m_CutNum;         /* 0x008 */
-    eEventPlayMode m_PlayMode; /* 0x00C */
-    int m_CutNo;          /* 0x010 */
-    f32 m_CutFrame;       /* 0x014 */
-    int m_NextCutNo;      /* 0x018 */
-    f32 m_NextCutFrame;   /* 0x01C */
-    u8 field_0x20[0x8];   /* 0x020 */
-    int m_Flag;           /* 0x028 eFlag */
-    int m_MidSkipCut;     /* 0x02C where a skipped part goes on */
-    void (*m_pExtraMove)(int, f32); /* 0x030 what a room adds to its scene */
+    int m_EventNo;                                 /* 0x000 */
+    EVENT_CUT_WORK *m_pCut;                        /* 0x004 */
+    int m_CutNum;                                  /* 0x008 */
+    eEventPlayMode m_PlayMode;                     /* 0x00C */
+    int m_CutNo;                                   /* 0x010 */
+    f32 m_CutFrame;                                /* 0x014 */
+    int m_NextCutNo;                               /* 0x018 */
+    f32 m_NextCutFrame;                            /* 0x01C */
+    u8 field_0x20[0x8];                            /* 0x020 */
+    int m_Flag;                                    /* 0x028 eFlag */
+    int m_MidSkipCut;                              /* 0x02C where a skipped part goes on */
+    void (*m_pExtraMove)(int, f32);                /* 0x030 what a room adds to its scene */
     void (*m_pExtraMoveObj)(cObj *, u8, int, f32); /* 0x034 */
-    void (*m_pExtraQuit)(int); /* 0x038 */
-    int m_EditFirstCut;   /* 0x03C */
-    int m_EditLastCut;    /* 0x040 */
+    void (*m_pExtraQuit)(int);                     /* 0x038 */
+    int m_EditFirstCut;                            /* 0x03C */
+    int m_EditLastCut;                             /* 0x040 */
     /* size 0x44 */
 };
 

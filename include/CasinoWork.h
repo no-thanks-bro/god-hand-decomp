@@ -20,7 +20,7 @@ struct COLISEUM_ENTRY {
     f32 m_HeatGage;    /* 0x1C per cent when m_TensionItem is -1 */
     s16 m_ReelItem;    /* 0x20 -1: his own ones */
     u8 m_ReelNum;      /* 0x22 so many of them are filled */
-    int m_BgmNo;       /* 0x24: eBgmReqNo */
+    int m_BgmNo;       /* 0x24 eBgmReqNo */
 };
 
 class CasinoWork {
@@ -45,14 +45,14 @@ public:
     void SetWarmUpRoom(int vital, f32 heatGage, s16 levelPoint, u16 godItem); /* what ResetWarmUpRoom gives back */
     void ResetWarmUpRoom();
 
-    u32 m_Flag;       /* 0x00 BIT_... */
-    int m_Vital;      /* 0x04 */
-    f32 m_HeatGage;   /* 0x08 */
-    s16 m_LevelPoint; /* 0x0C */
-    u16 m_GodItem;    /* 0x0E */
-    s16 m_EntryNo;    /* 0x10 the battle that was chosen last */
-    s16 m_EntryTop;   /* 0x12 the first line of the list then */
-    u32 field_0x14;   /* 0x14 */
+    u32 m_Flag;             /* 0x00 BIT_... */
+    int m_Vital;            /* 0x04 */
+    f32 m_HeatGage;         /* 0x08 */
+    s16 m_LevelPoint;       /* 0x0C */
+    u16 m_GodItem;          /* 0x0E */
+    s16 m_EntryNo;          /* 0x10 the battle that was chosen last */
+    s16 m_EntryTop;         /* 0x12 the first line of the list then */
+    u32 field_0x14;         /* 0x14 */
     COLISEUM_ENTRY m_Entry; /* 0x18 */
 };
 

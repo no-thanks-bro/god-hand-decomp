@@ -33,16 +33,16 @@ struct SDE_STR_TBL {
     signed char m_ChNo;           /* 0x07 */
     signed char m_SrdType;        /* 0x08 */
     unsigned char field_0x09;     /* 0x09 */
-    unsigned short m_SetFlag;     /* 0x0A: what SdeStrParamSet changes: 1 volume, 2 surround volume, 4 pan */
+    unsigned short m_SetFlag;     /* 0x0A what SdeStrParamSet changes: 1 volume, 2 surround volume, 4 pan */
     unsigned short m_Flag;        /* 0x0C */
     unsigned short m_Attr;        /* 0x0E */
-    SDE_FADE m_Fade[FADE_MAX];    /* 0x10: for two tracks each */
+    SDE_FADE m_Fade[FADE_MAX];    /* 0x10 for two tracks each */
     unsigned int m_FadeBit;       /* 0x30 */
     short m_SteVol;               /* 0x34 */
     short m_SrdVol;               /* 0x36 */
     short m_StePan[2];            /* 0x38 */
     short m_SrdDir[2];            /* 0x3C */
-    unsigned int m_TrkMax;                /* 0x40 */
+    unsigned int m_TrkMax;        /* 0x40 */
     int m_SmpRate;                /* 0x44 */
     int m_Ofst;                   /* 0x48 */
     int m_Size;                   /* 0x4C */
@@ -64,10 +64,10 @@ struct SDE_STR_PCM {
 };
 
 struct SDE_STR_HED {
-    int m_TblMax;                 /* 0x00 */
-    SDE_STR_TBL *m_pTbl;          /* 0x04 */
-    int field_0x08;               /* 0x08 */
-    SDE_STR_PCM *m_pPcm;          /* 0x0C */
+    int m_TblMax;                   /* 0x00 */
+    SDE_STR_TBL *m_pTbl;            /* 0x04 */
+    int field_0x08;                 /* 0x08 */
+    SDE_STR_PCM *m_pPcm;            /* 0x0C */
     unsigned char field_0x10[0x10]; /* 0x10 */
 };
 
@@ -82,7 +82,7 @@ struct SDE_STR_REQ {
         CTRL_STOP
     };
 
-    unsigned short m_BeFlag;      /* 0x00: in use */
+    unsigned short m_BeFlag;      /* 0x00 in use */
     short m_No;                   /* 0x02 */
     int m_SndId;                  /* 0x04 */
     unsigned char m_Type;         /* 0x08 */
@@ -120,34 +120,34 @@ struct SDE_STR_WORK {
         TRK_MAX = 8
     };
 
-    unsigned short m_BeFlag;      /* 0x00 */
-    short m_No;                   /* 0x02 */
-    int m_SndId;                  /* 0x04 */
-    short m_BlkNo;                /* 0x08 */
-    short m_ReqNo;                /* 0x0A */
-    short m_StrNo;                /* 0x0C */
-    unsigned char m_Type;         /* 0x0E */
-    unsigned char m_Kind;         /* 0x0F */
-    unsigned short m_SetFlag;     /* 0x10 */
-    unsigned short m_Flag;        /* 0x12 */
-    unsigned short m_State;       /* 0x14 */
-    unsigned short m_StopReq;     /* 0x16 */
-    int m_TrkId[TRK_MAX];         /* 0x18: the number of the sound of each track */
-    SDE_FADE m_Fade[SDE_STR_TBL::FADE_MAX]; /* 0x38: for two tracks each */
-    unsigned int m_FadeBit;       /* 0x58 */
-    short m_SteVol;               /* 0x5C */
-    short m_SrdVol;               /* 0x5E */
+    unsigned short m_BeFlag;                  /* 0x00 */
+    short m_No;                               /* 0x02 */
+    int m_SndId;                              /* 0x04 */
+    short m_BlkNo;                            /* 0x08 */
+    short m_ReqNo;                            /* 0x0A */
+    short m_StrNo;                            /* 0x0C */
+    unsigned char m_Type;                     /* 0x0E */
+    unsigned char m_Kind;                     /* 0x0F */
+    unsigned short m_SetFlag;                 /* 0x10 */
+    unsigned short m_Flag;                    /* 0x12 */
+    unsigned short m_State;                   /* 0x14 */
+    unsigned short m_StopReq;                 /* 0x16 */
+    int m_TrkId[TRK_MAX];                     /* 0x18 the number of the sound of each track */
+    SDE_FADE m_Fade[SDE_STR_TBL::FADE_MAX];   /* 0x38 for two tracks each */
+    unsigned int m_FadeBit;                   /* 0x58 */
+    short m_SteVol;                           /* 0x5C */
+    short m_SrdVol;                           /* 0x5E */
     short m_OutSteVol[SDE_STR_TBL::FADE_MAX]; /* 0x60 */
     short m_OutSrdVol[SDE_STR_TBL::FADE_MAX]; /* 0x68 */
-    short m_StePan[2];            /* 0x70 */
-    short m_SrdDir[2];            /* 0x74 */
-    unsigned int m_TrkMax;        /* 0x78 */
-    int m_SmpRate;                /* 0x7C */
-    int m_Ofst;                   /* 0x80 */
-    int m_Size;                   /* 0x84 */
-    int m_LoopTop;                /* 0x88 */
-    int m_LoopEnd;                /* 0x8C */
-    int field_0x90[4];            /* 0x90 */
+    short m_StePan[2];                        /* 0x70 */
+    short m_SrdDir[2];                        /* 0x74 */
+    unsigned int m_TrkMax;                    /* 0x78 */
+    int m_SmpRate;                            /* 0x7C */
+    int m_Ofst;                               /* 0x80 */
+    int m_Size;                               /* 0x84 */
+    int m_LoopTop;                            /* 0x88 */
+    int m_LoopEnd;                            /* 0x8C */
+    int field_0x90[4];                        /* 0x90 */
 };
 
 /* what the sound processor tells of a stream */
@@ -159,59 +159,59 @@ struct SDE_STR_STAT {
         STAT_ERROR = 0x8000 /* GUESS */
     };
 
-    unsigned short m_Stat;        /* 0x00 */
-    unsigned short field_0x02;    /* 0x02 */
-    int m_SndId;                  /* 0x04 */
-    int field_0x08[2];            /* 0x08 */
-    unsigned short m_FuncBit;     /* 0x10 */
-    unsigned short m_State;       /* 0x12 */
-    int field_0x14[4];            /* 0x14 */
-    int m_Ofst;                   /* 0x24: of the sound data in its file */
-    int field_0x28;               /* 0x28 */
-    int m_LoopTop;                /* 0x2C */
-    int m_LoopEnd;                /* 0x30 */
-    int field_0x34[12];           /* 0x34 */
-    int m_ReadTop;                /* 0x64 */
-    int m_TrnsTop;                /* 0x68 */
-    int m_PlayTop;                /* 0x6C */
-    int m_PlaySpu;                /* 0x70 */
-    int m_PlayTtl;                /* 0x74 */
-    int field_0x78[3];            /* 0x78 */
-    signed char m_PlayNow;        /* 0x84 */
-    signed char m_PlayOld;        /* 0x85 */
-    signed char m_IopMax;         /* 0x86 */
-    signed char m_SpuMax;         /* 0x87 */
-    signed char field_0x88;       /* 0x88 */
-    signed char m_IopEnb;         /* 0x89 */
-    signed char m_SpuEnb;         /* 0x8A */
-    signed char m_IopDvd;         /* 0x8B */
-    signed char m_IopDma;         /* 0x8C */
-    signed char m_SpuDma;         /* 0x8D */
-    unsigned char field_0x8e[6];  /* 0x8E */
-    unsigned short m_DvdBusy;     /* 0x94 */
-    unsigned short m_DvdCmp;      /* 0x96 */
+    unsigned short m_Stat;          /* 0x00 */
+    unsigned short field_0x02;      /* 0x02 */
+    int m_SndId;                    /* 0x04 */
+    int field_0x08[2];              /* 0x08 */
+    unsigned short m_FuncBit;       /* 0x10 */
+    unsigned short m_State;         /* 0x12 */
+    int field_0x14[4];              /* 0x14 */
+    int m_Ofst;                     /* 0x24 of the sound data in its file */
+    int field_0x28;                 /* 0x28 */
+    int m_LoopTop;                  /* 0x2C */
+    int m_LoopEnd;                  /* 0x30 */
+    int field_0x34[12];             /* 0x34 */
+    int m_ReadTop;                  /* 0x64 */
+    int m_TrnsTop;                  /* 0x68 */
+    int m_PlayTop;                  /* 0x6C */
+    int m_PlaySpu;                  /* 0x70 */
+    int m_PlayTtl;                  /* 0x74 */
+    int field_0x78[3];              /* 0x78 */
+    signed char m_PlayNow;          /* 0x84 */
+    signed char m_PlayOld;          /* 0x85 */
+    signed char m_IopMax;           /* 0x86 */
+    signed char m_SpuMax;           /* 0x87 */
+    signed char field_0x88;         /* 0x88 */
+    signed char m_IopEnb;           /* 0x89 */
+    signed char m_SpuEnb;           /* 0x8A */
+    signed char m_IopDvd;           /* 0x8B */
+    signed char m_IopDma;           /* 0x8C */
+    signed char m_SpuDma;           /* 0x8D */
+    unsigned char field_0x8e[6];    /* 0x8E */
+    unsigned short m_DvdBusy;       /* 0x94 */
+    unsigned short m_DvdCmp;        /* 0x96 */
     unsigned char field_0x98[0x30]; /* 0x98 */
-    unsigned short m_DmaBusy;     /* 0xC8 */
-    unsigned short m_DmaCmp;      /* 0xCA */
+    unsigned short m_DmaBusy;       /* 0xC8 */
+    unsigned short m_DmaCmp;        /* 0xCA */
     unsigned char field_0xcc[0x34]; /* 0xCC */
 };
 
 /* what the driver sends to it for a stream */
 struct SDE_STR_OUT {
-    unsigned short m_BeFlag;      /* 0x00 */
-    unsigned char m_Type;         /* 0x02 */
-    unsigned char m_Kind;         /* 0x03 */
-    int m_SndId;                  /* 0x04 */
-    short m_BlkNo;                /* 0x08 */
-    short m_ReqNo;                /* 0x0A */
-    short m_StrNo;                /* 0x0C */
-    unsigned short m_Flag;        /* 0x0E */
-    int m_TrkMax;                 /* 0x10 */
-    int m_SmpRate;                /* 0x14 */
-    int m_Ofst;                   /* 0x18 */
-    int m_Size;                   /* 0x1C */
-    int m_LoopTop;                /* 0x20 */
-    int m_LoopEnd;                /* 0x24 */
+    unsigned short m_BeFlag;        /* 0x00 */
+    unsigned char m_Type;           /* 0x02 */
+    unsigned char m_Kind;           /* 0x03 */
+    int m_SndId;                    /* 0x04 */
+    short m_BlkNo;                  /* 0x08 */
+    short m_ReqNo;                  /* 0x0A */
+    short m_StrNo;                  /* 0x0C */
+    unsigned short m_Flag;          /* 0x0E */
+    int m_TrkMax;                   /* 0x10 */
+    int m_SmpRate;                  /* 0x14 */
+    int m_Ofst;                     /* 0x18 */
+    int m_Size;                     /* 0x1C */
+    int m_LoopTop;                  /* 0x20 */
+    int m_LoopEnd;                  /* 0x24 */
     unsigned char field_0x28[0x18]; /* 0x28 */
 };
 

@@ -122,47 +122,47 @@ public:
     void SetSeqEffect();
     int setupFileModel(int no); /* GUESS: the name; the game does not have it any more */
 
-    cVec m_MotionPos;                    /* 0x310: the way of the motion now */
-    cVec m_MotionPosOld;                 /* 0x320: in the frame before */
-    cVec m_MotionPosDiff;                /* 0x330: what it moves in this frame, turned by m_MotionRot */
-    Quaternion m_MotionRot;              /* 0x340: its three angles; w does not count */
-    Quaternion m_MotionRotOld;           /* 0x350: in the frame before */
-    cVec m_MotionRotDiff;                /* 0x360: what it turns in this frame */
-    cVec m_MotionScale;                  /* 0x370: its size */
-    cVec m_MotionScaleOld;               /* 0x380: in the frame before */
+    cVec m_MotionPos;                    /* 0x310 the way of the motion now */
+    cVec m_MotionPosOld;                 /* 0x320 in the frame before */
+    cVec m_MotionPosDiff;                /* 0x330 what it moves in this frame, turned by m_MotionRot */
+    Quaternion m_MotionRot;              /* 0x340 its three angles; w does not count */
+    Quaternion m_MotionRotOld;           /* 0x350 in the frame before */
+    cVec m_MotionRotDiff;                /* 0x360 what it turns in this frame */
+    cVec m_MotionScale;                  /* 0x370 its size */
+    cVec m_MotionScaleOld;               /* 0x380 in the frame before */
     cVec m_MotionScaleDiff;              /* 0x390 */
-    u16 m_SeqSeNo;                       /* 0x3A0: the last sound of the sequence */
-    u16 m_SeqSeBlk;                      /* 0x3A2: its block, bits 0x30 belong to the number */
-    u16 m_SeqSeRandNum;                  /* 0x3A4: one of so many from m_SeqSeNo on, 0 = only this one */
-    f32 m_SeqSpeedOld;                   /* 0x3A8: m_SeqSpeed of the frame before */
-    u16 m_SeqFlag;                       /* 0x3AC: what the sequence marks in this frame, SEQ_... of the class */
-    u16 m_SeqEffNum;                     /* 0x3AE: so many of m_SeqEff are used */
+    u16 m_SeqSeNo;                       /* 0x3A0 the last sound of the sequence */
+    u16 m_SeqSeBlk;                      /* 0x3A2 its block, bits 0x30 belong to the number */
+    u16 m_SeqSeRandNum;                  /* 0x3A4 one of so many from m_SeqSeNo on, 0 = only this one */
+    f32 m_SeqSpeedOld;                   /* 0x3A8 m_SeqSpeed of the frame before */
+    u16 m_SeqFlag;                       /* 0x3AC what the sequence marks in this frame, SEQ_... of the class */
+    u16 m_SeqEffNum;                     /* 0x3AE so many of m_SeqEff are used */
     OBJ_SEQ_EFFECT m_SeqEff[8];          /* 0x3B0 GUESS: how many; m_SeqEffNum of them are used */
-    u8 m_SeqEffState[0x8];               /* 0x410: 0x80: this one is started */
-    SEQ_DATA_HEADER_1 *m_pSeqSpd;        /* 0x418: the speeds of the sequence (SEQ_SPD_DATA) */
-    f32 m_SeqFrame;                      /* 0x41C: the frame that the sequence did last */
-    u8 m_SeqStop;                        /* 0x420: SEQ_STOP_EFFECT: the sequence starts no effects */
-    int m_SeqSeBase;                     /* 0x424: SetSeqSEBase */
-    void *m_pMotionData;                 /* 0x428: MOTION_DATA */
-    SEQ_DATA_HEADER_1 *m_pSeq;           /* 0x42C: its sequence: speeds, sounds, marks, effects; 0 = none */
-    f32 m_MotionFrame;                   /* 0x430: where it is */
-    u16 m_MotionMode;                    /* 0x434: MOTION_... */
-    u8 m_MotionEndCnt;                   /* 0x436: so often it has ended */
-    f32 m_MotionBlend;                   /* 0x438: frames until only the new motion counts */
-    f32 m_MotionBlendMax;                /* 0x43C: the same at the start */
-    f32 m_SeqSpeed;                      /* 0x440: the speed that the sequence gives for this frame, 1 = as usual */
-    f32 m_MotionStep;                    /* 0x444: frames in a frame, SetMotionStep */
+    u8 m_SeqEffState[0x8];               /* 0x410 0x80: this one is started */
+    SEQ_DATA_HEADER_1 *m_pSeqSpd;        /* 0x418 the speeds of the sequence (SEQ_SPD_DATA) */
+    f32 m_SeqFrame;                      /* 0x41C the frame that the sequence did last */
+    u8 m_SeqStop;                        /* 0x420 SEQ_STOP_EFFECT: the sequence starts no effects */
+    int m_SeqSeBase;                     /* 0x424 SetSeqSEBase */
+    void *m_pMotionData;                 /* 0x428 MOTION_DATA */
+    SEQ_DATA_HEADER_1 *m_pSeq;           /* 0x42C its sequence: speeds, sounds, marks, effects; 0 = none */
+    f32 m_MotionFrame;                   /* 0x430 where it is */
+    u16 m_MotionMode;                    /* 0x434 MOTION_... */
+    u8 m_MotionEndCnt;                   /* 0x436 so often it has ended */
+    f32 m_MotionBlend;                   /* 0x438 frames until only the new motion counts */
+    f32 m_MotionBlendMax;                /* 0x43C the same at the start */
+    f32 m_SeqSpeed;                      /* 0x440 the speed that the sequence gives for this frame, 1 = as usual */
+    f32 m_MotionStep;                    /* 0x444 frames in a frame, SetMotionStep */
     IK m_IK;                             /* 0x448 */
     _COBJBASE_SHADOWDATA *m_pShadowData; /* 0x44C */
-    GP_KAGE_WORK *m_pKageWork;           /* 0x450: two of them */
-    cVec m_KageNormal;                   /* 0x460: the ground under the simple shadow */
-    f32 m_KageY;                         /* 0x470: the height of the simple shadow */
+    GP_KAGE_WORK *m_pKageWork;           /* 0x450 two of them */
+    cVec m_KageNormal;                   /* 0x460 the ground under the simple shadow */
+    f32 m_KageY;                         /* 0x470 the height of the simple shadow */
     int m_FloorAttr;                     /* 0x474 GUESS: the kind of the ground on which it stands, 0 = none */
-    cVec m_GroundNormal;                 /* 0x480: of the ground on which it stands */
+    cVec m_GroundNormal;                 /* 0x480 of the ground on which it stands */
     cVec m_PosOld;                       /* 0x490 GUESS: cGameObj::setPos sets it together with *m_pPos */
     int field_0x4a0;                     /* 0x4A0 */
     int field_0x4a4;                     /* 0x4A4 */
-    int m_BaseFlag;                      /* 0x4A8: BASE_... GUESS: the name */
+    int m_BaseFlag;                      /* 0x4A8 BASE_... GUESS: the name */
     const char *m_pClassName;            /* 0x4AC */
     int field_0x4b0;                     /* 0x4B0 */
     int field_0x4b4;                     /* 0x4B4 */

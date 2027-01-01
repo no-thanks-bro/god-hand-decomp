@@ -46,10 +46,10 @@ public:
     void loadExtraEm(); /* the data of a kind that is not in the file of the room but can still come */
 
     u8 m_Stop1Time;         /* 0x000 */
-    int m_ExtraId;          /* 0x004: eObjId of the enemy that came along, 0xFFFF = none */
+    int m_ExtraId;          /* 0x004 eObjId of the enemy that came along, 0xFFFF = none */
     EM_SET_FILE *m_pFile;   /* 0x008 */
     EM_SET *m_pSet;         /* 0x00C */
-    EM_SAVE m_Keep[2];      /* 0x010: m_No is 0 when it is free */
+    EM_SAVE m_Keep[2];      /* 0x010 m_No is 0 when it is free */
     /* size 0x40 */
 };
 

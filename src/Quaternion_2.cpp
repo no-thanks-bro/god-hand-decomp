@@ -268,10 +268,10 @@ struct GP_TRANS_REGS {
         u32 dst;
         u64 addr;
     } __attribute__((aligned(16))) bitblt; /* 0x10 */
-    PACKET_REG trxPos;   /* 0x20 */
-    PACKET_REG trxReg;   /* 0x30 */
-    PACKET_REG trxDir;   /* 0x40 */
-    PACKET_REG imageGif; /* 0x50 */
+    PACKET_REG trxPos;                     /* 0x20 */
+    PACKET_REG trxReg;                     /* 0x30 */
+    PACKET_REG trxDir;                     /* 0x40 */
+    PACKET_REG imageGif;                   /* 0x50 */
 };
 
 /* a transfer; the picture itself stays where it is */

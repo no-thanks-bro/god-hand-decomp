@@ -52,8 +52,8 @@ public:
     void setAllPiece();
 
     cDamageTake *m_pDamageTake;    /* 0x600 */
-    s16 m_Timer;                   /* 0x604: frames, of the states damage and break */
-    cScrPiece m_Piece[PIECE_NUM];  /* 0x610: one for each joint */
+    s16 m_Timer;                   /* 0x604 frames, of the states damage and break */
+    cScrPiece m_Piece[PIECE_NUM];  /* 0x610 one for each joint */
     /* size 0x910 */
 };
 

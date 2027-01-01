@@ -53,11 +53,11 @@ public:
     void setAllPiece();
     virtual void setBreak();
 
-    s16 m_Timer;                   /* 0x600: frames, of the states damage and break */
-    s16 m_Count;                   /* 0x602: counted down to 0, one in each frame; nothing reads it */
+    s16 m_Timer;                   /* 0x600 frames, of the states damage and break */
+    s16 m_Count;                   /* 0x602 counted down to 0, one in each frame; nothing reads it */
     cDamageTake *m_pDamageTake;    /* 0x604 */
-    cDamageGive *m_pDamageGive;    /* 0x608: the blow of the breaking object */
-    cScrPiece m_Piece[PIECE_NUM];  /* 0x610: one for each joint */
+    cDamageGive *m_pDamageGive;    /* 0x608 the blow of the breaking object */
+    cScrPiece m_Piece[PIECE_NUM];  /* 0x610 one for each joint */
     /* size 0x850 */
 };
 

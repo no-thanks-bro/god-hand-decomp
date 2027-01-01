@@ -276,12 +276,12 @@ enum { SCE_AT_VERSION = 0x100 };
 
 /* a way from one place to another; the values are 1/100 */
 struct SCE_JUMP_POINT {
-    s16 m_Pos[3];    /* 0x00 where the player comes out */
-    s16 m_AngY;      /* 0x06 in degrees */
-    s16 m_RoomNo;    /* 0x08 */
-    s8 m_No;         /* 0x0A the door of that room */
+    s16 m_Pos[3];     /* 0x00 where the player comes out */
+    s16 m_AngY;       /* 0x06 in degrees */
+    s16 m_RoomNo;     /* 0x08 */
+    s8 m_No;          /* 0x0A the door of that room */
     s16 m_DoorPos[3]; /* 0x0C */
-    u16 m_DoorAngY;  /* 0x12 */
+    u16 m_DoorAngY;   /* 0x12 */
 };
 struct SCE_JUMP_FILE {
     u32 m_Num;                 /* 0x00 */
@@ -343,20 +343,20 @@ public:
     int isDisp(u8 no);
     f32 adjustAngle(f32 ang); /* between -pi and pi */
 
-    SCE_AT_FILE *m_pSca;       /* 0x000 */
-    cSceAtUnit *m_pScaUnit;    /* 0x004 */
-    SCE_AT_FILE *m_pMeh;       /* 0x008 */
-    cSceAtUnit *m_pMehUnit;    /* 0x00C */
-    SCE_AT_FILE *m_pSci;       /* 0x010 */
-    cSceAtUnit *m_pSciUnit;    /* 0x014 */
-    SCE_AT_FILE *m_pScl;       /* 0x018 */
-    cSceAtUnit *m_pSclUnit;    /* 0x01C */
-    u32 m_Ot[SCE_PRIORITY_NUM]; /* 0x020 */
-    cSceAtUnit *m_pAt5;        /* 0x060 */
-    u8 m_At8Value;             /* 0x064: m_Enter or m_Leave of the unit of the kind SCE_AT_8 that the player came into or left */
-    u32 *m_pDispFlag;          /* 0x068 0: everything is shown */
-    u32 *field_0x6c;           /* 0x06C */
-    void *m_pAt8;              /* 0x070 */
+    SCE_AT_FILE *m_pSca;                    /* 0x000 */
+    cSceAtUnit *m_pScaUnit;                 /* 0x004 */
+    SCE_AT_FILE *m_pMeh;                    /* 0x008 */
+    cSceAtUnit *m_pMehUnit;                 /* 0x00C */
+    SCE_AT_FILE *m_pSci;                    /* 0x010 */
+    cSceAtUnit *m_pSciUnit;                 /* 0x014 */
+    SCE_AT_FILE *m_pScl;                    /* 0x018 */
+    cSceAtUnit *m_pSclUnit;                 /* 0x01C */
+    u32 m_Ot[SCE_PRIORITY_NUM];             /* 0x020 */
+    cSceAtUnit *m_pAt5;                     /* 0x060 */
+    u8 m_At8Value;                          /* 0x064 m_Enter or m_Leave of the unit of the kind SCE_AT_8 that the player came into or left */
+    u32 *m_pDispFlag;                       /* 0x068 0: everything is shown */
+    u32 *field_0x6c;                        /* 0x06C */
+    void *m_pAt8;                           /* 0x070 */
     cSceAtUnit *m_pJumpUnit[JUMP_UNIT_NUM]; /* 0x074 */
     /* size 0x94 */
 };

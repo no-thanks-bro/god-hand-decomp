@@ -34,7 +34,7 @@ private:
     void link(HEADER *p, HEADER *pPrev);
 
     HEADER *m_pTop;      /* 0x0 */
-    u32 m_Size;           /* 0x4 */
+    u32 m_Size;          /* 0x4 */
     int m_Unknown8;      /* 0x8 */
 };
 

@@ -17,10 +17,10 @@ struct CLOTH_COLLISION {
     u16 m_Type;         /* 0x00 */
     u8 m_PartsA;        /* 0x02 */
     u8 m_PartsB;        /* 0x03 */
-    f32 m_Rate;         /* 0x04: 0.0f: at the first joint, 1.0f: at the second */
+    f32 m_Rate;         /* 0x04 0.0f: at the first joint, 1.0f: at the second */
     f32 m_Radius;       /* 0x08 */
-    cVec m_OfsA;        /* 0x10: from the first joint */
-    cVec m_OfsB;        /* 0x20: from the second joint */
+    cVec m_OfsA;        /* 0x10 from the first joint */
+    cVec m_OfsB;        /* 0x20 from the second joint */
 };
 
 /* what a cloth is made of. A list has one entry for each of its joints; 0xFF: none, a null pointer: no such list.
@@ -40,26 +40,26 @@ struct CLOTH_INFO {
         OWN_WIND = 0x400      /* m_Wind blows */
     };
 
-    u32 m_Num;                       /* 0x00: joints */
-    const u8 *m_pParts;              /* 0x04: their numbers */
-    const u8 *m_pLink[4];            /* 0x08: joints beside this one that keep their distance to it */
+    u32 m_Num;                       /* 0x00 joints */
+    const u8 *m_pParts;              /* 0x04 their numbers */
+    const u8 *m_pLink[4];            /* 0x08 joints beside this one that keep their distance to it */
     const u8 *m_pParent;             /* 0x18 */
     const u8 *m_pChild;              /* 0x1C */
-    const f32 *m_pGravity;           /* 0x20: in place of m_Gravity */
-    const f32 *m_pDamping;           /* 0x24: in place of m_Damping */
+    const f32 *m_pGravity;           /* 0x20 in place of m_Gravity */
+    const f32 *m_pDamping;           /* 0x24 in place of m_Damping */
     const f32 *m_pAngleLimit;        /* 0x28 */
     const f32 *m_pWindPhase;         /* 0x2C */
     const f32 *m_pWindScale;         /* 0x30 */
     CLOTH_COLLISION *m_pCollision;   /* 0x34 */
     u32 m_CollisionNum;              /* 0x38 */
     f32 m_Gravity;                   /* 0x3C */
-    f32 m_Damping;                   /* 0x40: what is left of the speed in the next frame */
-    u32 m_LengthLoop;                /* 0x44: how often the distances are corrected in a frame */
+    f32 m_Damping;                   /* 0x40 what is left of the speed in the next frame */
+    u32 m_LengthLoop;                /* 0x44 how often the distances are corrected in a frame */
     f32 m_WindAng;                   /* 0x48 */
-    f32 m_LengthRate;                /* 0x4C: how much of an error is corrected at once */
-    f32 field_0x50;                  /* 0x50: is never read */
-    cParts **m_ppParts;              /* 0x54: in place of the joints of the model */
-    cObj *m_pBody;                   /* 0x58: whose joints m_pCollision means; 0: the model itself */
+    f32 m_LengthRate;                /* 0x4C how much of an error is corrected at once */
+    f32 field_0x50;                  /* 0x50 is never read */
+    cParts **m_ppParts;              /* 0x54 in place of the joints of the model */
+    cObj *m_pBody;                   /* 0x58 whose joints m_pCollision means; 0: the model itself */
     u32 m_Flag;                      /* 0x5C */
     cVec m_Wind;                     /* 0x60 */
     f32 m_WindAngSpeed;              /* 0x70 */
@@ -73,16 +73,16 @@ struct PEN_INFO {
         FIX = 0x1 /* m_Pos is m_FixPos in each frame */
     };
 
-    cVec m_Ofs;          /* 0x00: from this joint to the next one, not turned */
-    cVec m_Dir;          /* 0x10: the same with the length 1 */
-    f32 m_LinkLength[4]; /* 0x20: half the distance to the joints of CLOTH_INFO::m_pLink */
+    cVec m_Ofs;          /* 0x00 from this joint to the next one, not turned */
+    cVec m_Dir;          /* 0x10 the same with the length 1 */
+    f32 m_LinkLength[4]; /* 0x20 half the distance to the joints of CLOTH_INFO::m_pLink */
     cVec m_Speed;        /* 0x30 */
-    cVec m_Pos;          /* 0x40: the end of the joint, where the next one begins */
+    cVec m_Pos;          /* 0x40 the end of the joint, where the next one begins */
     cVec m_PosOld;       /* 0x50 */
-    f32 m_Length[6];     /* 0x60: of the joint; only the first one is used */
-    f32 m_Radius;        /* 0x78: distance to the floor */
+    f32 m_Length[6];     /* 0x60 of the joint; only the first one is used */
+    f32 m_Radius;        /* 0x78 distance to the floor */
     cVec m_FixPos;       /* 0x80 */
-    u8 m_IsHit;          /* 0x90: 1: touches the body */
+    u8 m_IsHit;          /* 0x90 1: touches the body */
     u8 m_Fix;            /* 0x91 */
 
     void setPos(const cVec &pos) { m_Pos = pos; } /* GUESS: the name */

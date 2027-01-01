@@ -49,11 +49,11 @@ public:
 
     s16 m_SwingTimer;           /* 0x600 */
     s16 m_SwingCount;           /* 0x602 */
-    u8 m_PieceStep;             /* 0x604: PIECE_.. */
-    u8 m_IsBreak;               /* 0x605: the hit points are used up */
-    u8 m_IsRead;                /* 0x606: the reward was given */
+    u8 m_PieceStep;             /* 0x604 PIECE_.. */
+    u8 m_IsBreak;               /* 0x605 the hit points are used up */
+    u8 m_IsRead;                /* 0x606 the reward was given */
     cDamageTake *m_pDamageTake; /* 0x608 */
-    cVec m_Speed;               /* 0x610: only written */
+    cVec m_Speed;               /* 0x610 only written */
     cVec m_SwingSpeed;          /* 0x620 */
     cScrPiece m_Piece;          /* 0x630 */
     /* size 0x690 */

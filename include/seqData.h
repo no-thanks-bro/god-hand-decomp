@@ -8,7 +8,7 @@
 
 /* The head of the file; the places of the lists are counted from its start */
 struct SEQ_DATA_HEADER_1 {
-    u8 m_Magic[4];       /* 0x00: SEQ */
+    u8 m_Magic[4];       /* 0x00 SEQ */
     u8 field_0x04[0x4];  /* 0x04 */
     u16 m_SpdOfs;        /* 0x08 */
     u16 m_SpdNum;        /* 0x0A */
@@ -19,7 +19,7 @@ struct SEQ_DATA_HEADER_1 {
     u16 m_EffectOfs;     /* 0x14 */
     u16 m_EffectNum;     /* 0x16 */
     u8 field_0x18;       /* 0x18 */
-    u8 m_SpdVersion;     /* 0x19: of the lists; only 1 is known */
+    u8 m_SpdVersion;     /* 0x19 of the lists; only 1 is known */
     u8 m_SeVersion;      /* 0x1A */
     u8 m_FlagVersion;    /* 0x1B */
     u8 m_EffectVersion;  /* 0x1C */
@@ -37,30 +37,30 @@ struct SEQ_SE_DATA {
         FLAG_4 = 0x1 /* only while cObjBase::m_MotionEndCnt is 0 */
     };
 
-    u16 m_Frame;      /* 0x0 */
-    u16 m_No;         /* 0x2 */
-    u16 m_RandNum;    /* 0x4: one of so many sounds from m_No on; 0: always the same */
-    u8 m_Flag;        /* 0x6 */
-    u8 field_0x7;     /* 0x7 */
-    u8 m_Blk;         /* 0x8: eSeBlk; the bits 4 and 5 are the highest ones of the number */
+    u16 m_Frame;       /* 0x0 */
+    u16 m_No;          /* 0x2 */
+    u16 m_RandNum;     /* 0x4 one of so many sounds from m_No on; 0: always the same */
+    u8 m_Flag;         /* 0x6 */
+    u8 field_0x7;      /* 0x7 */
+    u8 m_Blk;          /* 0x8 eSeBlk; the bits 4 and 5 are the highest ones of the number */
     u8 field_0x9[0x3]; /* 0x9 */
 };
 
 struct SEQ_FLAG_DATA {
     u16 m_Start;   /* 0x0 */
     u16 m_End;     /* 0x2 */
-    u16 m_Flag;    /* 0x4: for cObjBase::m_SeqFlag */
+    u16 m_Flag;    /* 0x4 for cObjBase::m_SeqFlag */
     u16 field_0x6; /* 0x6 */
 };
 
 struct SEQ_EFFECT {
-    int m_No;       /* 0x0: -1 = none */
+    int m_No;       /* 0x0 -1 = none */
     u16 m_Frame;    /* 0x4 */
     u8 field_0x6;   /* 0x6 */
-    u8 m_DataType;  /* 0x7: eEffDataType */
-    u8 m_Id;        /* 0x8: eEffId */
+    u8 m_DataType;  /* 0x7 eEffDataType */
+    u8 m_Id;        /* 0x8 eEffId */
     u8 m_PartsNo;   /* 0x9 */
-    u8 m_Flag;      /* 0xA: OBJ_SEQ_EFFECT::FLAG_...; 2: ends in another way */
+    u8 m_Flag;      /* 0xA OBJ_SEQ_EFFECT::FLAG_...; 2: ends in another way */
 };
 
 class cObjBase;

@@ -39,24 +39,24 @@ public:
     void startSpu(); /* takes the two buffers */
     void move();
 
-    u32 m_Flag;             /* 0x00 eFlag */
-    int m_Mode;             /* 0x04 eMode */
-    u8 *m_pSrc;             /* 0x08 */
-    u32 m_IopAddr;          /* 0x0C */
-    int m_State[BUF_NUM];   /* 0x10 eState */
-    int pad[10];            /* 0x18 */
+    u32 m_Flag;                   /* 0x00 eFlag */
+    int m_Mode;                   /* 0x04 eMode */
+    u8 *m_pSrc;                   /* 0x08 */
+    u32 m_IopAddr;                /* 0x0C */
+    int m_State[BUF_NUM];         /* 0x10 eState */
+    int pad[10];                  /* 0x18 */
     sceSifDmaData m_Dma[BUF_NUM]; /* 0x40 */
-    int m_DmaId[BUF_NUM];   /* 0x60 */
-    u32 m_BlockSize;        /* 0x68 */
-    u32 m_SpuAddr;          /* 0x6C */
-    u32 m_Ofst;             /* 0x70 what has left the main memory */
-    u32 m_Rest;             /* 0x74 */
-    u32 m_SpuOfst;          /* 0x78 what has reached the sound processor */
-    u32 m_SpuRest;          /* 0x7C */
-    int m_Id;               /* 0x80 */
-    void *m_pIopBuf[BUF_NUM]; /* 0x84 */
-    int m_SpuState;         /* 0x8C eState of the only way there */
-    u32 m_SpuSize;          /* 0x90 of the piece that is on that way */
+    int m_DmaId[BUF_NUM];         /* 0x60 */
+    u32 m_BlockSize;              /* 0x68 */
+    u32 m_SpuAddr;                /* 0x6C */
+    u32 m_Ofst;                   /* 0x70 what has left the main memory */
+    u32 m_Rest;                   /* 0x74 */
+    u32 m_SpuOfst;                /* 0x78 what has reached the sound processor */
+    u32 m_SpuRest;                /* 0x7C */
+    int m_Id;                     /* 0x80 */
+    void *m_pIopBuf[BUF_NUM];     /* 0x84 */
+    int m_SpuState;               /* 0x8C eState of the only way there */
+    u32 m_SpuSize;                /* 0x90 of the piece that is on that way */
 } __attribute__((aligned(64)));
 
 /* The orders that wait, one after the other.

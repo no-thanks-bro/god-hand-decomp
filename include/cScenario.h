@@ -28,7 +28,7 @@ struct SCE_ROOM_DATA {
     void (*pLoadFunc)(); /* 0x04 GUESS: the name; before the enemies are placed */
     void (*pInitFunc)(); /* 0x08 RxxxInit */
     void (*pMoveFunc)(); /* 0x0C RxxxMove */
-    u8 hasModule;      /* 0x10 */
+    u8 hasModule;        /* 0x10 */
 };
 
 extern SCE_ROOM_DATA SceRoomTable[];
@@ -130,7 +130,7 @@ public:
     void *m_pDoorExitArg;   /* 0x0F8 */
     void *m_pSkipFunc;      /* 0x0FC started as a task when the scene is skipped */
     void *m_pSkipArg;       /* 0x100 */
-    void (*m_pMoveFunc)();  /* 0x104: called in each frame, may be 0 */
+    void (*m_pMoveFunc)();  /* 0x104 called in each frame, may be 0 */
     bool m_SkipOk;          /* 0x108 the scene can be skipped */
     s8 m_SkipFlagNo;        /* 0x109 GUESS: the bit of Sys.m_RoomWorkFlag that is set then, -1: none */
     int m_SkipTaskNo;       /* 0x10C the task of the scene */

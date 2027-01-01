@@ -57,8 +57,8 @@ public:
     cVec field_0x610;             /* 0x610 */
     cDamageGive *m_pDamageGive;   /* 0x620 */
     cDamageTake *m_pDamageTake;   /* 0x624 */
-    s16 m_Timer;                  /* 0x628: frames */
-    cScrPiece m_Piece[PIECE_NUM]; /* 0x630: one for each joint; the first is not used */
+    s16 m_Timer;                  /* 0x628 frames */
+    cScrPiece m_Piece[PIECE_NUM]; /* 0x630 one for each joint; the first is not used */
     /* size 0x8D0 */
 };
 

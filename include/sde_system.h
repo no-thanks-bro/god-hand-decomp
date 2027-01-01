@@ -37,15 +37,15 @@ struct SDE_EFX {
     };
 
     short m_Type;          /* 0x00 */
-    unsigned short m_Flag;          /* 0x02 */
+    unsigned short m_Flag; /* 0x02 */
     short m_DepthL;        /* 0x04 */
     short m_DepthR;        /* 0x06 */
     short m_Delay;         /* 0x08 */
     short m_FeedBack;      /* 0x0A */
-    int m_EndAdrs;                  /* 0x0C: of its memory */
-    int m_Size;                     /* 0x10 */
-    short m_No;                     /* 0x14 */
-    int field_0x18[2];              /* 0x18 */
+    int m_EndAdrs;         /* 0x0C of its memory */
+    int m_Size;            /* 0x10 */
+    short m_No;            /* 0x14 */
+    int field_0x18[2];     /* 0x18 */
 };
 
 struct SDE_SYSTEM_WORK {
@@ -77,26 +77,26 @@ struct SDE_SYSTEM_WORK {
         IOP_STAT_MAX = 7
     };
 
-    char m_Version[0x10];           /* 0x00 */
-    int m_FrameCnt;                 /* 0x10 */
-    int m_OutMode;                  /* 0x14 */
-    int m_SndId;                    /* 0x18: the last number given to a sound */
-    int m_VoiceGet;                 /* 0x1C: how a free voice is looked for */
-    unsigned short m_Rnd;           /* 0x20 */
-    unsigned short m_ResetFlag;     /* 0x22: what the voices that play have to take over */
-    unsigned char m_VoiceNum[NUM_MAX]; /* 0x24: voices that play */
-    SDE_SYSTEM_VOL m_Vol;           /* 0x28 */
-    SDE_SYSTEM_NOW m_VolNow;        /* 0x38 */
-    SDE_EFX m_Efx[CORE_MAX];        /* 0x44 */
-    int m_SendFlag;                 /* 0x84: the orders have to be sent */
-    int field_0x88;                 /* 0x88 */
-    unsigned int m_MainTime;        /* 0x8C: how long SdeSystemMain takes, in steps of timer 1 */
-    unsigned int m_MainTimeMax;     /* 0x90 */
-    unsigned int m_SendTime;        /* 0x94: and the call of the sound processor */
-    unsigned int m_SendTimeMax;     /* 0x98 */
-    unsigned int m_SendUsec;        /* 0x9C */
-    unsigned int m_SendUsecMax;     /* 0xA0 */
-    int m_IopOrder;                 /* 0xA4 */
+    char m_Version[0x10];                 /* 0x00 */
+    int m_FrameCnt;                       /* 0x10 */
+    int m_OutMode;                        /* 0x14 */
+    int m_SndId;                          /* 0x18 the last number given to a sound */
+    int m_VoiceGet;                       /* 0x1C how a free voice is looked for */
+    unsigned short m_Rnd;                 /* 0x20 */
+    unsigned short m_ResetFlag;           /* 0x22 what the voices that play have to take over */
+    unsigned char m_VoiceNum[NUM_MAX];    /* 0x24 voices that play */
+    SDE_SYSTEM_VOL m_Vol;                 /* 0x28 */
+    SDE_SYSTEM_NOW m_VolNow;              /* 0x38 */
+    SDE_EFX m_Efx[CORE_MAX];              /* 0x44 */
+    int m_SendFlag;                       /* 0x84 the orders have to be sent */
+    int field_0x88;                       /* 0x88 */
+    unsigned int m_MainTime;              /* 0x8C how long SdeSystemMain takes, in steps of timer 1 */
+    unsigned int m_MainTimeMax;           /* 0x90 */
+    unsigned int m_SendTime;              /* 0x94 and the call of the sound processor */
+    unsigned int m_SendTimeMax;           /* 0x98 */
+    unsigned int m_SendUsec;              /* 0x9C */
+    unsigned int m_SendUsecMax;           /* 0xA0 */
+    int m_IopOrder;                       /* 0xA4 */
     unsigned int m_IopStat[IOP_STAT_MAX]; /* 0xA8 */
 };
 

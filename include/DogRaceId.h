@@ -79,10 +79,10 @@ public:
     void setCursorMove(bool isMove);
     void setArrowMove(bool isMove);
 
-    int field_0x00;               /* 0x0000 */
-    cIDBase m_Id;                 /* 0x0010 */
+    int field_0x00;                /* 0x0000 */
+    cIDBase m_Id;                  /* 0x0010 */
     CustomIDWork m_Work[WORK_NUM]; /* 0x0060 */
-    int m_BetMax;                 /* 0x162C */
+    int m_BetMax;                  /* 0x162C */
     /* size 0x1630 */
 };
 
@@ -127,11 +127,11 @@ public:
 
     bool isCountEnd() { return !bitTest(m_Flag, FLAG_COUNT); }
 
-    u32 m_Flag;                   /* 0x000 */
-    cIDBase m_Id;                 /* 0x010 */
+    u32 m_Flag;                    /* 0x000 */
+    cIDBase m_Id;                  /* 0x010 */
     CustomIDWork m_Work[WORK_NUM]; /* 0x060 */
-    int m_Step;                   /* 0x348 */
-    int m_Timer;                  /* 0x34C */
+    int m_Step;                    /* 0x348 */
+    int m_Timer;                   /* 0x34C */
     /* size 0x350 */
 };
 
@@ -169,8 +169,8 @@ public:
     void setCursor(u16 rank);
     void setCursorMove(bool isMove);
 
-    int field_0x00;               /* 0x000 */
-    cIDBase m_Id;                 /* 0x010 */
+    int field_0x00;                /* 0x000 */
+    cIDBase m_Id;                  /* 0x010 */
     CustomIDWork m_Work[WORK_NUM]; /* 0x060 */
     /* size 0xE70 */
 };

@@ -44,7 +44,7 @@ public:
 
     u8 m_IsActive;              /* 0x600 */
     u8 m_IsOpen;                /* 0x601 it stands upright. GUESS: which of the two is called open; setClose lets it down */
-    u8 m_IsDisabled;            /* 0x602: GUESS: 1: a blow does not let it down and it does not stand up any more */
+    u8 m_IsDisabled;            /* 0x602 GUESS: 1: a blow does not let it down and it does not stand up any more */
     s16 m_Timer;                /* 0x604 frames */
     s16 m_ShakeTimer;           /* 0x606 frames */
     f32 m_ShakeAng;             /* 0x608 the angle of the first joint before it shakes */

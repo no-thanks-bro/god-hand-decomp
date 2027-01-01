@@ -41,15 +41,15 @@ public:
     void endThrow();      /* it breaks; under water it is just gone */
     void ckWaterSplash(); /* the splash when it falls into water */
 
-    cDamageGive *m_pDamageGive; /* 0x600: hits what the object flies against */
-    int m_DamageCollNo;         /* 0x604: of m_pDamageGive, -1 = none */
+    cDamageGive *m_pDamageGive; /* 0x600 hits what the object flies against */
+    int m_DamageCollNo;         /* 0x604 of m_pDamageGive, -1 = none */
     cVec m_ThrowSpeed;          /* 0x610 */
-    f32 m_LifeTime;             /* 0x620: how long it still flies */
-    f32 m_CarryRate;            /* 0x624: from 0 to 1 while it is lifted into its place in the hands */
-    f32 m_StraightTime;         /* 0x628: how long it flies without falling */
-    cVec m_CarryPos;            /* 0x630: the place of the first joint of the model when it is lifted */
-    u8 m_IsSplash;              /* 0x640: it has fallen into water */
-    cGameObj *m_pParent;        /* 0x644: who carries it, 0 = nobody */
+    f32 m_LifeTime;             /* 0x620 how long it still flies */
+    f32 m_CarryRate;            /* 0x624 from 0 to 1 while it is lifted into its place in the hands */
+    f32 m_StraightTime;         /* 0x628 how long it flies without falling */
+    cVec m_CarryPos;            /* 0x630 the place of the first joint of the model when it is lifted */
+    u8 m_IsSplash;              /* 0x640 it has fallen into water */
+    cGameObj *m_pParent;        /* 0x644 who carries it, 0 = nobody */
     /* size 0x650 */
 };
 

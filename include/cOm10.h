@@ -56,14 +56,14 @@ public:
     virtual void setCarry();
     virtual void setBreak();
 
-    s16 m_Timer;                   /* 0x650: frames, of the states damage and break */
-    s16 m_SwingNum;                /* 0x652: how often it has turned back while it rocks */
+    s16 m_Timer;                   /* 0x650 frames, of the states damage and break */
+    s16 m_SwingNum;                /* 0x652 how often it has turned back while it rocks */
     cDamageTake *m_pDamageTake;    /* 0x654 */
-    cDamageGive *m_pDamageGive;    /* 0x658: the blow of the breaking object */
+    cDamageGive *m_pDamageGive;    /* 0x658 the blow of the breaking object */
     u8 field_0x65c;                /* 0x65C */
-    cVec m_Speed;                  /* 0x660: of the whole object after a blow */
-    cVec m_RotSpeed;               /* 0x670: only x is used */
-    cScrPiece m_Piece[PIECE_NUM];  /* 0x680: of the joints from 1 on; the first is not used */
+    cVec m_Speed;                  /* 0x660 of the whole object after a blow */
+    cVec m_RotSpeed;               /* 0x670 only x is used */
+    cScrPiece m_Piece[PIECE_NUM];  /* 0x680 of the joints from 1 on; the first is not used */
     /* size 0x920 */
 };
 

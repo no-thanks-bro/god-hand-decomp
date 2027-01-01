@@ -103,22 +103,22 @@ public:
         }
     }
 
-    void *m_pFunc;          /* 0x10 */
-    void *m_pArg;           /* 0x14 */
+    void *m_pFunc;           /* 0x10 */
+    void *m_pArg;            /* 0x14 */
     eScePriority m_Priority; /* 0x18 */
-    eActType m_ActType;     /* 0x1C */
-    eActBtnType m_BtnType;  /* 0x20 */
-    eActFunc m_FuncType;    /* 0x24 */
-    const cMatrix *m_pMtx;  /* 0x28 */
-    int m_Skill;            /* 0x2C the blow that was chosen */
-    u16 m_Select;           /* 0x30 where the wheel stood last, from 1 on; 0: not yet */
-    s16 m_Timer;            /* 0x32 */
-    u8 m_Num;               /* 0x34 of the blows */
-    u8 m_Step;              /* 0x35 */
-    u8 m_IsEnd;             /* 0x36 */
-    u32 **m_ppTex;          /* 0x38 */
-    s16 *m_pSkill;          /* 0x3C */
-    u8 *m_pUsed;            /* 0x40 */
+    eActType m_ActType;      /* 0x1C */
+    eActBtnType m_BtnType;   /* 0x20 */
+    eActFunc m_FuncType;     /* 0x24 */
+    const cMatrix *m_pMtx;   /* 0x28 */
+    int m_Skill;             /* 0x2C the blow that was chosen */
+    u16 m_Select;            /* 0x30 where the wheel stood last, from 1 on; 0: not yet */
+    s16 m_Timer;             /* 0x32 */
+    u8 m_Num;                /* 0x34 of the blows */
+    u8 m_Step;               /* 0x35 */
+    u8 m_IsEnd;              /* 0x36 */
+    u32 **m_ppTex;           /* 0x38 */
+    s16 *m_pSkill;           /* 0x3C */
+    u8 *m_pUsed;             /* 0x40 */
     /* size 0x44 */
 };
 
@@ -139,8 +139,8 @@ public:
     void set(eScePriority priority, eActType act, eActBtnType btn, void *func, void *arg, eActFunc kind);
     cActionButtonUnit *setCommandList(eScePriority priority, const cMatrix &mtx, COMMAND_LIST *pList, u32 num);
 
-    u32 field_0x0;                   /* 0x000 */
-    cOtTag m_Ot[SCE_PRIORITY_NUM];   /* 0x004 */
+    u32 field_0x0;                      /* 0x000 */
+    cOtTag m_Ot[SCE_PRIORITY_NUM];      /* 0x004 */
     cActionButtonUnit m_Unit[UNIT_NUM]; /* 0x104 */
     /* size 0x324 */
 };

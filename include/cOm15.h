@@ -50,8 +50,8 @@ public:
     void R0_die();
     void setAllPiece();
 
-    s16 m_Timer;                /* 0x600: frames, of the states damage and break */
-    s16 m_Count;                /* 0x602: counted down to 0, one in each frame; nothing reads it */
+    s16 m_Timer;                /* 0x600 frames, of the states damage and break */
+    s16 m_Count;                /* 0x602 counted down to 0, one in each frame; nothing reads it */
     cDamageTake *m_pDamageTake; /* 0x604 */
     /* size 0x610 */
 };

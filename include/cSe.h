@@ -92,7 +92,7 @@ public:
     s16 m_No;              /* 0x0A */
     int m_Flag;            /* 0x0C */
     int m_Kind;            /* 0x10 */
-    int m_Id;              /* 0x14: eSndId */
+    int m_Id;              /* 0x14 eSndId */
     union {
         struct {
             u32 m_Attr;     /* 0x18 */
@@ -109,11 +109,11 @@ public:
             u64 m_Silent : 1;   /* SLOW_SILENT */
         } m_AttrBit;
     };
-    int m_Wait;            /* 0x20: frames before it begins */
-    int m_Time;            /* 0x24: frames since it began */
-    s16 m_ReqVol;          /* 0x28: for KIND_NONE; below 0: that of the table */
+    int m_Wait;            /* 0x20 frames before it begins */
+    int m_Time;            /* 0x24 frames since it began */
+    s16 m_ReqVol;          /* 0x28 for KIND_NONE; below 0: that of the table */
     s16 m_ReqPan;          /* 0x2A */
-    s16 m_SteVol;          /* 0x2C: what the driver has now */
+    s16 m_SteVol;          /* 0x2C what the driver has now */
     s16 m_SrdVol;          /* 0x2E */
     s16 m_StePan;          /* 0x30 */
     s16 m_SrdDir;          /* 0x32 */

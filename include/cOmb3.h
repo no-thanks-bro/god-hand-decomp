@@ -105,7 +105,7 @@ public:
     f32 m_Speed;                     /* 0x610 */
     f32 m_SpeedUp;                   /* 0x614 */
     f32 m_SpeedDown;                 /* 0x618 */
-    f32 m_SpinMax;                   /* 0x61C: radians in a frame */
+    f32 m_SpinMax;                   /* 0x61C radians in a frame */
     f32 m_Spin;                      /* 0x620 */
     f32 m_SpinUp;                    /* 0x624 */
     f32 m_SpinDown;                  /* 0x628 */
@@ -114,15 +114,15 @@ public:
     f32 m_SpinTimeMin;               /* 0x634 */
     f32 m_SpinTime;                  /* 0x638 */
     int m_ShakeTime;                 /* 0x63C */
-    f32 m_ShakeAng;                  /* 0x640: m_Rot.y before it shook */
+    f32 m_ShakeAng;                  /* 0x640 m_Rot.y before it shook */
     s16 m_HitTime;                   /* 0x644 */
-    int m_SeId;                      /* 0x648: of the sound while it spins */
+    int m_SeId;                      /* 0x648 of the sound while it spins */
     cCollisionScrollBox *m_pObjColl; /* 0x64C */
     cDamageTake *m_pDamageTake;      /* 0x650 */
-    cDamageGive *m_pDamageGive[2];   /* 0x654: against the player, and against the enemies */
-    cScrPiece m_Piece[PIECE_NUM];    /* 0x660: of the joints from 1 on; the first is not used */
-    s16 m_Timer;                     /* 0x960: frames, of the state break */
-    f32 m_Lean;                      /* 0x964: how far PARTS_ARM_L and PARTS_ARM_R are apart */
+    cDamageGive *m_pDamageGive[2];   /* 0x654 against the player, and against the enemies */
+    cScrPiece m_Piece[PIECE_NUM];    /* 0x660 of the joints from 1 on; the first is not used */
+    s16 m_Timer;                     /* 0x960 frames, of the state break */
+    f32 m_Lean;                      /* 0x964 how far PARTS_ARM_L and PARTS_ARM_R are apart */
     /* size 0x970 */
 };
 

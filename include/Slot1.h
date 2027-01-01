@@ -169,34 +169,34 @@ public:
                !isPatt(b, SlotReelBase::PATT_CHANCE_END) && isPatt(a, b);
     }
 
-    u32 m_Flag;                      /* 0x054 */
-    SlotReel1 m_Reel[REEL_NUM];      /* 0x058 */
-    SlotStick m_Stick;               /* 0x370 */
-    int m_Payout[PAYOUT_NUM];        /* 0x3C8 */
-    int m_Layer[LAYER_NUM];          /* 0x400 */
-    u16 m_AtNo;                      /* 0x48C */
-    u16 m_BetNum;                    /* 0x48E */
+    u32 m_Flag;                       /* 0x054 */
+    SlotReel1 m_Reel[REEL_NUM];       /* 0x058 */
+    SlotStick m_Stick;                /* 0x370 */
+    int m_Payout[PAYOUT_NUM];         /* 0x3C8 */
+    int m_Layer[LAYER_NUM];           /* 0x400 */
+    u16 m_AtNo;                       /* 0x48C */
+    u16 m_BetNum;                     /* 0x48E */
     SlotReelBase::ePattId m_NextPatt; /* 0x490 the picture that was drawn, PATT_ANY: none yet */
-    int m_HitLine;                   /* 0x494 LINE_NONE: none */
-    cCamera *m_pCamera;              /* 0x498 */
-    u16 m_ButtonBlink[REEL_NUM];     /* 0x49C */
-    u16 m_777Blink;                  /* 0x4A2 */
-    u16 m_BarBlink;                  /* 0x4A4 */
-    u16 m_TreasureBlink;             /* 0x4A6 */
-    u16 m_PrizeBlink;                /* 0x4A8 */
-    u16 m_WindowBlink;               /* 0x4AA */
-    u16 m_LineBlink;                 /* 0x4AC */
-    objScroll *m_pZfiver;            /* 0x4B0 the names are those of the pieces */
-    objScroll *m_pZfiverL;           /* 0x4B4 */
-    objScroll *m_pWfiver;            /* 0x4B8 */
-    objScroll *m_pWfiverL;           /* 0x4BC */
-    u16 m_ChanceBlink;               /* 0x4C0 */
-    u16 m_ChanceNum;                 /* 0x4C2 games that are left of the chance */
-    int m_RotSe;                     /* 0x4C4 */
-    int m_PrizeSe;                   /* 0x4C8 */
-    SlotId m_Id;                     /* 0x4D0 */
-    s16 m_TestLine;                  /* 0xB50 the line of the test menu */
-    s16 m_TestPatt;                  /* 0xB52 */
+    int m_HitLine;                    /* 0x494 LINE_NONE: none */
+    cCamera *m_pCamera;               /* 0x498 */
+    u16 m_ButtonBlink[REEL_NUM];      /* 0x49C */
+    u16 m_777Blink;                   /* 0x4A2 */
+    u16 m_BarBlink;                   /* 0x4A4 */
+    u16 m_TreasureBlink;              /* 0x4A6 */
+    u16 m_PrizeBlink;                 /* 0x4A8 */
+    u16 m_WindowBlink;                /* 0x4AA */
+    u16 m_LineBlink;                  /* 0x4AC */
+    objScroll *m_pZfiver;             /* 0x4B0 the names are those of the pieces */
+    objScroll *m_pZfiverL;            /* 0x4B4 */
+    objScroll *m_pWfiver;             /* 0x4B8 */
+    objScroll *m_pWfiverL;            /* 0x4BC */
+    u16 m_ChanceBlink;                /* 0x4C0 */
+    u16 m_ChanceNum;                  /* 0x4C2 games that are left of the chance */
+    int m_RotSe;                      /* 0x4C4 */
+    int m_PrizeSe;                    /* 0x4C8 */
+    SlotId m_Id;                      /* 0x4D0 */
+    s16 m_TestLine;                   /* 0xB50 the line of the test menu */
+    s16 m_TestPatt;                   /* 0xB52 */
     /* size 0xB60 */
 };
 

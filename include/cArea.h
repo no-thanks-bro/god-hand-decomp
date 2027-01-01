@@ -29,7 +29,7 @@ public:
     void set(const cVec &pos, f32 width, f32 depth, f32 height, u8 kind); /* pos: the middle of the bottom */
     void AreaGetCenterPos(cVec &pos);
 
-    u8 m_IsSet;         /* 0x00: 1 in an area that is set. GUESS: the name */
+    u8 m_IsSet;         /* 0x00 1 in an area that is set. GUESS: the name */
     u8 m_Kind;          /* 0x01 */
     s16 field_0x02;     /* 0x02 */
     f32 m_Y;            /* 0x04 the bottom */

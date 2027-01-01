@@ -38,9 +38,9 @@ public:
     const cVec &getPartsPos();
 
     bool m_IsFire;  /* 0x600 */
-    bool m_IsBomb;  /* 0x601: the fuse has burnt down */
-    f32 m_WaitTime; /* 0x604: frames; no enemy lights it before they are over */
-    eSndId m_SeId;  /* 0x608: the sound of the fuse */
+    bool m_IsBomb;  /* 0x601 the fuse has burnt down */
+    f32 m_WaitTime; /* 0x604 frames; no enemy lights it before they are over */
+    eSndId m_SeId;  /* 0x608 the sound of the fuse */
     /* size 0x610 */
 };
 

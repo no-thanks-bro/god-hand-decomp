@@ -53,36 +53,36 @@ struct sdeTestMenu {
         PATH_SIZE = 0x100
     };
 
-    int m_Cnt;                     /* 0x00 */
-    signed char m_End;             /* 0x04: the test in work is finished */
-    signed char m_Mode;            /* 0x05 */
-    signed char m_StrPage;         /* 0x06: 0 the table entry, 1 the stream that plays */
-    signed char m_Kind;            /* 0x07: of the sound */
-    signed char field_0x08;        /* 0x08 */
-    int m_SndId;                   /* 0x0C: the last sound played */
-    short m_BlkMax[KIND_MAX];      /* 0x10 */
-    short m_BlkNo[KIND_MAX];       /* 0x16 */
-    short m_ReqNo[KIND_MAX];       /* 0x1C */
-    signed char m_ItemSave[KIND_MAX]; /* 0x22: m_Item of each kind */
-    signed char m_Item;            /* 0x25: the line of the table entry */
-    signed char m_VolItem;         /* 0x26 */
-    signed char m_Core;            /* 0x27: of the effect */
-    signed char m_EfxItem;         /* 0x28 */
-    signed char m_EfxChange;       /* 0x29: changed, not set yet */
-    unsigned int m_KeyOn;          /* 0x2C: held down */
-    unsigned int field_0x30;       /* 0x30 */
-    unsigned int m_KeyTrg;         /* 0x34: pressed in this frame */
-    unsigned int m_KeyRep;         /* 0x38: the same, repeated while held down */
-    unsigned char field_0x3c[0x20]; /* 0x3C */
-    unsigned char field_0x5c[2][0x20]; /* 0x5C */
-    SDE_ISS_TBL m_Iss;             /* 0x9C */
-    SDE_STR_TBL m_Str;             /* 0xCC */
-    SDE_SSQ_TBL m_Ssq;             /* 0x12C */
-    SDE_SYSTEM_VOL m_Vol;          /* 0x15C */
+    int m_Cnt;                                /* 0x00 */
+    signed char m_End;                        /* 0x04 the test in work is finished */
+    signed char m_Mode;                       /* 0x05 */
+    signed char m_StrPage;                    /* 0x06 0 the table entry, 1 the stream that plays */
+    signed char m_Kind;                       /* 0x07 of the sound */
+    signed char field_0x08;                   /* 0x08 */
+    int m_SndId;                              /* 0x0C the last sound played */
+    short m_BlkMax[KIND_MAX];                 /* 0x10 */
+    short m_BlkNo[KIND_MAX];                  /* 0x16 */
+    short m_ReqNo[KIND_MAX];                  /* 0x1C */
+    signed char m_ItemSave[KIND_MAX];         /* 0x22 m_Item of each kind */
+    signed char m_Item;                       /* 0x25 the line of the table entry */
+    signed char m_VolItem;                    /* 0x26 */
+    signed char m_Core;                       /* 0x27 of the effect */
+    signed char m_EfxItem;                    /* 0x28 */
+    signed char m_EfxChange;                  /* 0x29 changed, not set yet */
+    unsigned int m_KeyOn;                     /* 0x2C held down */
+    unsigned int field_0x30;                  /* 0x30 */
+    unsigned int m_KeyTrg;                    /* 0x34 pressed in this frame */
+    unsigned int m_KeyRep;                    /* 0x38 the same, repeated while held down */
+    unsigned char field_0x3c[0x20];           /* 0x3C */
+    unsigned char field_0x5c[2][0x20];        /* 0x5C */
+    SDE_ISS_TBL m_Iss;                        /* 0x9C */
+    SDE_STR_TBL m_Str;                        /* 0xCC */
+    SDE_SSQ_TBL m_Ssq;                        /* 0x12C */
+    SDE_SYSTEM_VOL m_Vol;                     /* 0x15C */
     SDE_EFX m_Efx[SDE_SYSTEM_WORK::CORE_MAX]; /* 0x16C */
-    unsigned char field_0x1ac[6];  /* 0x1AC */
-    char m_Path[3][PATH_SIZE];     /* 0x1B2 */
-    unsigned char field_0x4b2[0x86AA]; /* 0x4B2 */
+    unsigned char field_0x1ac[6];             /* 0x1AC */
+    char m_Path[3][PATH_SIZE];                /* 0x1B2 */
+    unsigned char field_0x4b2[0x86AA];        /* 0x4B2 */
 };
 
 /* a value that the menu changes */
@@ -108,13 +108,13 @@ struct SDE_TEST_ITEM {
 
     void *m_pVal;                  /* 0x00 */
     short field_0x04;              /* 0x04 */
-    short m_Y;                     /* 0x06: its line */
+    short m_Y;                     /* 0x06 its line */
     signed char m_Type;            /* 0x08 */
     signed char m_Edit;            /* 0x09 */
     short m_Min;                   /* 0x0A */
     short m_Max;                   /* 0x0C */
     short m_Step;                  /* 0x0E */
-    short m_StepFast;              /* 0x10: with R1 */
+    short m_StepFast;              /* 0x10 with R1 */
 };
 
 /* lines of the lists: m_Item */

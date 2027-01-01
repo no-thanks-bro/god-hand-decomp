@@ -252,24 +252,24 @@ struct tagEFF_PARAM {
           m_TargetPartsNo(0), field_0x4f(0xFF), m_pTarget(0), m_EndFrame(0), field_0x72(0), m_Group(0), m_pControl(0) {
     }
 
-    cVec m_Scale;       /* 0x00 */
-    cVec m_Rot;         /* 0x10 */
-    cVec m_Trans;       /* 0x20 */
-    ESP_COLOR m_Color;  /* 0x30 */
-    f32 m_SizeRate;     /* 0x40 so much larger is all of it, also its ways and speeds */
-    int m_PatNum;       /* 0x44 in place of EST_DATA::m_PatNum, 0: that one */
-    int m_Flag;         /* 0x48 eFlag */
-    s8 m_PartsNo;       /* 0x4C -1: the one of the data, -4: no parent */
-    u8 m_Delay;         /* 0x4D frames that the emitter begins and ends later. GUESS: the name */
-    u8 m_TargetPartsNo; /* 0x4E part of m_pTarget */
-    u8 field_0x4f;      /* 0x4F */
-    cObj *m_pTarget;    /* 0x50 an object that the effect flies to or reaches to, may be 0 */
-    cVec m_TargetPos;   /* 0x60 place on m_TargetPartsNo */
-    u16 m_EndFrame;     /* 0x70 of the emitter, 0: no end */
-    u16 field_0x72;     /* 0x72 */
-    u8 m_Group;         /* 0x74 only data of this EST_DATA::m_Group */
-    u8 field_0x75;      /* 0x75 */
-    u16 field_0x76;     /* 0x76 */
+    cVec m_Scale;            /* 0x00 */
+    cVec m_Rot;              /* 0x10 */
+    cVec m_Trans;            /* 0x20 */
+    ESP_COLOR m_Color;       /* 0x30 */
+    f32 m_SizeRate;          /* 0x40 so much larger is all of it, also its ways and speeds */
+    int m_PatNum;            /* 0x44 in place of EST_DATA::m_PatNum, 0: that one */
+    int m_Flag;              /* 0x48 eFlag */
+    s8 m_PartsNo;            /* 0x4C -1: the one of the data, -4: no parent */
+    u8 m_Delay;              /* 0x4D frames that the emitter begins and ends later. GUESS: the name */
+    u8 m_TargetPartsNo;      /* 0x4E part of m_pTarget */
+    u8 field_0x4f;           /* 0x4F */
+    cObj *m_pTarget;         /* 0x50 an object that the effect flies to or reaches to, may be 0 */
+    cVec m_TargetPos;        /* 0x60 place on m_TargetPartsNo */
+    u16 m_EndFrame;          /* 0x70 of the emitter, 0: no end */
+    u16 field_0x72;          /* 0x72 */
+    u8 m_Group;              /* 0x74 only data of this EST_DATA::m_Group */
+    u8 field_0x75;           /* 0x75 */
+    u16 field_0x76;          /* 0x76 */
     ESP_CONTROL *m_pControl; /* 0x78 may be 0 */
     /* size 0x80 */
 
@@ -402,15 +402,15 @@ public:
     };
 
     EFF_DATA_SLOT m_Slot[SLOT_NUM]; /* 0x000 */
-    EFF_BLOCK *m_pSst;       /* 0x400 the first block: SST_INFO, the second one: EST_FILE */
-    EAR_FILE *m_pArea;       /* 0x404 */
-    u32 m_SstFlag;           /* 0x408 a bit for each effect of m_pSst: it may be there */
-    u32 m_AreaFlag;          /* 0x40C a bit for each area: it may be used */
-    int m_InArea;            /* 0x410 a bit for each area: the player is in it */
-    int m_SstUsed;           /* 0x414 a bit for each effect of m_pSst: it is there */
-    int m_IsInArea;          /* 0x418 the player is in the area for EST_DATA::FLAG2_ONLY_IN_AREA */
-    u8 m_IsEventData;        /* 0x41C the effects of an event are there */
-    f32 m_SpeedRate;         /* 0x420 how fast the effects move, 1: as usual */
+    EFF_BLOCK *m_pSst;              /* 0x400 the first block: SST_INFO, the second one: EST_FILE */
+    EAR_FILE *m_pArea;              /* 0x404 */
+    u32 m_SstFlag;                  /* 0x408 a bit for each effect of m_pSst: it may be there */
+    u32 m_AreaFlag;                 /* 0x40C a bit for each area: it may be used */
+    int m_InArea;                   /* 0x410 a bit for each area: the player is in it */
+    int m_SstUsed;                  /* 0x414 a bit for each effect of m_pSst: it is there */
+    int m_IsInArea;                 /* 0x418 the player is in the area for EST_DATA::FLAG2_ONLY_IN_AREA */
+    u8 m_IsEventData;               /* 0x41C the effects of an event are there */
+    f32 m_SpeedRate;                /* 0x420 how fast the effects move, 1: as usual */
     /* 0x424: virtual table */
     /* size 0x428 */
 };

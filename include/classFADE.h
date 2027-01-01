@@ -41,19 +41,19 @@ public:
     void init();
     bool isEnd() { return (m_Status & FADE_END) != 0; } /* GUESS: the name */
 
-    u64 m_Alpha;    /* 0x00 ALPHA register of the GS */
-    u16 m_X;        /* 0x08 1/16 of a pixel, like the next three */
-    u16 m_Y;        /* 0x0A */
-    u16 m_W;        /* 0x0C */
-    u16 m_H;        /* 0x0E */
-    COLOR m_From;   /* 0x10 */
-    COLOR m_To;     /* 0x14 */
-    u16 m_Time;     /* 0x18 */
-    u16 m_Count;    /* 0x1A frames since the start */
-    u8 m_Status;    /* 0x1C eFadeStatus */
-    u8 m_Priority;  /* 0x1D the larger, the farther behind */
+    u64 m_Alpha;      /* 0x00 ALPHA register of the GS */
+    u16 m_X;          /* 0x08 1/16 of a pixel, like the next three */
+    u16 m_Y;          /* 0x0A */
+    u16 m_W;          /* 0x0C */
+    u16 m_H;          /* 0x0E */
+    COLOR m_From;     /* 0x10 */
+    COLOR m_To;       /* 0x14 */
+    u16 m_Time;       /* 0x18 */
+    u16 m_Count;      /* 0x1A frames since the start */
+    u8 m_Status;      /* 0x1C eFadeStatus */
+    u8 m_Priority;    /* 0x1D the larger, the farther behind */
     eOtType m_OtType; /* 0x20 */
-    u32 m_OtNo;     /* 0x24 */
+    u32 m_OtNo;       /* 0x24 */
 };
 
 extern classFADE Fade;

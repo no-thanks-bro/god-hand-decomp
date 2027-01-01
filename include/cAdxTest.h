@@ -67,14 +67,14 @@ public:
     /* one player */
     struct ADXT_WRK {
         ADX_INFO m_Info;             /* 0x00 */
-        int m_Time;                  /* 0x10: in samples */
+        int m_Time;                  /* 0x10 in samples */
         int m_DecNumSmpl;            /* 0x14 */
         float m_RemainTime;          /* 0x18 */
         int m_StatRead;              /* 0x1C */
         int m_Balance;               /* 0x20 */
-        int m_NumIbuf;               /* 0x24: sectors that wait in the buffer */
-        int m_NumEe;                 /* 0x28: samples that wait in the memory of the EE */
-        int m_NumIop;                /* 0x2C: and in that of the IOP */
+        int m_NumIbuf;               /* 0x24 sectors that wait in the buffer */
+        int m_NumEe;                 /* 0x28 samples that wait in the memory of the EE */
+        int m_NumIop;                /* 0x2C and in that of the IOP */
         ADXT m_Adxt;                 /* 0x30 */
         void *m_pBuf;                /* 0x34 */
     };
@@ -95,7 +95,7 @@ public:
     /* one of the blocks that play an ADX file each */
     struct ADX_WRK {
         unsigned char m_Pause;         /* 0x00 */
-        unsigned char m_Error;         /* 0x01: number of the message, 0: none */
+        unsigned char m_Error;         /* 0x01 number of the message, 0: none */
         unsigned char field_0x02[2];   /* 0x02 */
         short m_Vol;                   /* 0x04 */
         short m_VolNo;                 /* 0x06 */
@@ -120,7 +120,7 @@ public:
     /* one player of several tracks; in the lists of the tracks 0 stands for all of them */
     struct AIXP_WRK {
         AIX_INFO m_Info;                     /* 0x00 */
-        int m_Time;                          /* 0x14: in samples */
+        int m_Time;                          /* 0x14 in samples */
         unsigned char m_Mute[TRACK_MAX + 1]; /* 0x18 */
         AIXP m_Aixp;                         /* 0x20 */
         void *m_pBuf;                        /* 0x24 */
@@ -136,8 +136,8 @@ public:
 
     struct AIX_WRK {
         unsigned char m_Pause;         /* 0x00 */
-        unsigned char m_Error;         /* 0x01: number of the message, 0: none */
-        unsigned char m_Track;         /* 0x02: the track that is changed, 0: all */
+        unsigned char m_Error;         /* 0x01 number of the message, 0: none */
+        unsigned char m_Track;         /* 0x02 the track that is changed, 0: all */
         unsigned char field_0x03;      /* 0x03 */
         short m_Vol[TRACK_MAX + 1];    /* 0x04 */
         short m_VolNo[TRACK_MAX + 1];  /* 0x0E */
@@ -177,10 +177,10 @@ public:
         };
 
         unsigned char m_Pause;         /* 0x00 */
-        unsigned char m_Error;         /* 0x01: number of the message, 0: none */
-        unsigned char m_Id;            /* 0x02: the file that plays */
+        unsigned char m_Error;         /* 0x01 number of the message, 0: none */
+        unsigned char m_Id;            /* 0x02 the file that plays */
         unsigned char m_Type;          /* 0x03 */
-        unsigned char m_Track;         /* 0x04: the track that is changed, 0: all */
+        unsigned char m_Track;         /* 0x04 the track that is changed, 0: all */
         unsigned char field_0x05[3];   /* 0x05 */
         short m_Vol[TRACK_MAX + 1];    /* 0x08 */
         short m_VolNo[TRACK_MAX + 1];  /* 0x12 */
@@ -192,7 +192,7 @@ public:
         AIXP_WRK m_AixPlay;            /* 0xA4 */
         AIXP_WRK m_AixSelect;          /* 0xCC */
         ADXF m_Adxf;                   /* 0xF4 */
-        int *m_AdxfPtr;                /* 0xF8: the first sector of the file */
+        int *m_AdxfPtr;                /* 0xF8 the first sector of the file */
         AFS_FILE *m_pFile;             /* 0xFC */
     };
 
@@ -216,22 +216,22 @@ public:
     /* the head of an ACX file */
     struct ACX_FILE {
         unsigned char field_0x00[4]; /* 0x0 */
-        unsigned int m_FileNum;      /* 0x4: the high byte first */
+        unsigned int m_FileNum;      /* 0x4 the high byte first */
     };
 
     struct ACX_WRK {
-        unsigned char m_Pause;   /* 0x00 */
-        unsigned char m_Error;   /* 0x01: number of the message, 0: none */
-        unsigned char m_Id;      /* 0x02: the sound that plays */
+        unsigned char m_Pause;    /* 0x00 */
+        unsigned char m_Error;    /* 0x01 number of the message, 0: none */
+        unsigned char m_Id;       /* 0x02 the sound that plays */
         unsigned char field_0x03; /* 0x03 */
-        short m_Vol;             /* 0x04 */
-        short m_VolNo;           /* 0x06 */
-        short m_Pan[2];          /* 0x08 */
-        int m_Stat;              /* 0x0C */
-        int m_IdMax;             /* 0x10 */
-        ADXT_WRK m_Play;         /* 0x14 */
-        ADXT_WRK m_Select;       /* 0x4C */
-        ACX_FILE *m_pFile;       /* 0x84 */
+        short m_Vol;              /* 0x04 */
+        short m_VolNo;            /* 0x06 */
+        short m_Pan[2];           /* 0x08 */
+        int m_Stat;               /* 0x0C */
+        int m_IdMax;              /* 0x10 */
+        ADXT_WRK m_Play;          /* 0x14 */
+        ADXT_WRK m_Select;        /* 0x4C */
+        ACX_FILE *m_pFile;        /* 0x84 */
     };
 
     cAdxTest();
@@ -371,15 +371,15 @@ public:
     unsigned char m_Mode;            /* 0x000 */
     unsigned char m_ModeCsr;         /* 0x001 */
     unsigned char m_Step;            /* 0x002 */
-    unsigned char m_DispBuf;         /* 0x003: the page of an ADX file shows how full the buffers are */
+    unsigned char m_DispBuf;         /* 0x003 the page of an ADX file shows how full the buffers are */
     unsigned char m_Csr;             /* 0x004 */
-    unsigned char m_Block;           /* 0x005: the ADX block that is changed */
+    unsigned char m_Block;           /* 0x005 the ADX block that is changed */
     unsigned char m_AfsId;           /* 0x006 */
     unsigned char m_AcxId;           /* 0x007 */
-    unsigned int m_FileTop;          /* 0x008: the first file on the screen */
+    unsigned int m_FileTop;          /* 0x008 the first file on the screen */
     unsigned int m_FileCsr;          /* 0x00C */
     sdeDir *m_pDir;                  /* 0x010 */
-    std::string m_AdxName[ADX_MAX];  /* 0x014: the files with their path */
+    std::string m_AdxName[ADX_MAX];  /* 0x014 the files with their path */
     std::string m_AixName;           /* 0x03C */
     std::string m_AfsName;           /* 0x040 */
     std::string m_AcxName;           /* 0x044 */

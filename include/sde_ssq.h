@@ -25,10 +25,10 @@ struct SDE_SSQ_TBL {
     short m_ReqNo;                /* 0x02 */
     short m_SsqNo;                /* 0x04 */
     unsigned char m_Type;         /* 0x06 */
-    signed char m_ChNo;           /* 0x07: the channel of its first track */
+    signed char m_ChNo;           /* 0x07 the channel of its first track */
     signed char m_Prio;           /* 0x08 */
     signed char m_WorkNo;         /* 0x09 */
-    unsigned short m_SetFlag;     /* 0x0A: what SdeSsqParamSet changes: 1 volume, 2 surround volume, 4 pan, 8 pitch */
+    unsigned short m_SetFlag;     /* 0x0A what SdeSsqParamSet changes: 1 volume, 2 surround volume, 4 pan, 8 pitch */
     unsigned short m_Flag;        /* 0x0C */
     unsigned short m_Attr;        /* 0x0E */
     SDE_FADE m_Fade;              /* 0x10 */
@@ -46,13 +46,13 @@ struct SDE_SSQ_TBL {
 
 struct SDE_SSQ_HED {
     int m_IssMax;                 /* 0x00 */
-    SDE_ISS_TBL *m_pIss;          /* 0x04: the sounds that the sequences play */
-    int m_IopAdrs;                /* 0x08: as in SDE_ISS_HED */
+    SDE_ISS_TBL *m_pIss;          /* 0x04 the sounds that the sequences play */
+    int m_IopAdrs;                /* 0x08 as in SDE_ISS_HED */
     int m_SpuAdrs;                /* 0x0C */
     SDE_CURVE_HED *m_pCurve;      /* 0x10 */
     int m_TblMax;                 /* 0x14 */
     SDE_SSQ_TBL *m_pTbl;          /* 0x18 */
-    int *m_pSeq;                  /* 0x1C: where each sequence begins, counted from here */
+    int *m_pSeq;                  /* 0x1C where each sequence begins, counted from here */
 };
 
 struct SDE_SSQ_CMD {
@@ -67,14 +67,14 @@ struct SDE_SSQ_CMD {
         CMD_MAX = 8
     };
 
-    int m_Wait;                   /* 0x0: frames before it */
+    int m_Wait;                   /* 0x0 frames before it */
     unsigned char m_Trk;          /* 0x4 */
     unsigned char m_Cmd;          /* 0x5 */
     unsigned short m_ReqNo;       /* 0x6 */
     unsigned short m_Vol;         /* 0x8 */
     unsigned short m_Pan;         /* 0xA */
     unsigned short m_Pitch;       /* 0xC */
-    short m_DelayRnd;             /* 0xE: how far the sound may come later */
+    short m_DelayRnd;             /* 0xE how far the sound may come later */
 };
 
 /* a request to the driver; it works on them once in a frame */
@@ -87,7 +87,7 @@ struct SDE_SSQ_REQ {
         CTRL_PARAM
     };
 
-    unsigned short m_BeFlag;      /* 0x00: in use */
+    unsigned short m_BeFlag;      /* 0x00 in use */
     short m_No;                   /* 0x02 */
     int m_SndId;                  /* 0x04 */
     unsigned char m_Type;         /* 0x08 */
@@ -132,33 +132,33 @@ struct SDE_SSQ_WORK {
         NOTE_MAX = 8
     };
 
-    unsigned short m_BeFlag;      /* 0x00 */
-    short m_No;                   /* 0x02 */
-    int m_SndId;                  /* 0x04 */
-    short m_BlkNo;                /* 0x08 */
-    short m_ReqNo;                /* 0x0A */
-    short m_SsqNo;                /* 0x0C */
-    unsigned char m_Type;         /* 0x0E */
-    unsigned char m_ChNo;         /* 0x0F */
-    signed char m_Prio;           /* 0x10 */
-    unsigned char field_0x11;     /* 0x11 */
-    unsigned short m_SetFlag;     /* 0x12 */
-    unsigned short m_Flag;        /* 0x14 */
-    unsigned short m_Attr;        /* 0x16 */
-    SDE_FADE m_Fade;              /* 0x18 */
-    short m_SteVol;               /* 0x20 */
-    short m_SrdVol;               /* 0x22 */
-    short m_OutSteVol;            /* 0x24 */
-    short m_OutSrdVol;            /* 0x26 */
-    short m_StePan;               /* 0x28 */
-    short m_Pitch;                /* 0x2A */
-    SDE_SSQ_CMD *m_pTop;          /* 0x2C */
-    SDE_SSQ_CMD *m_pCmd;          /* 0x30: the next one */
-    SDE_SSQ_CMD *m_pLoop;         /* 0x34 */
-    int m_Wait;                   /* 0x38 */
-    signed char m_Trk;            /* 0x3C */
-    signed char m_Cmd;            /* 0x3D */
-    short field_0x3e;             /* 0x3E */
+    unsigned short m_BeFlag;       /* 0x00 */
+    short m_No;                    /* 0x02 */
+    int m_SndId;                   /* 0x04 */
+    short m_BlkNo;                 /* 0x08 */
+    short m_ReqNo;                 /* 0x0A */
+    short m_SsqNo;                 /* 0x0C */
+    unsigned char m_Type;          /* 0x0E */
+    unsigned char m_ChNo;          /* 0x0F */
+    signed char m_Prio;            /* 0x10 */
+    unsigned char field_0x11;      /* 0x11 */
+    unsigned short m_SetFlag;      /* 0x12 */
+    unsigned short m_Flag;         /* 0x14 */
+    unsigned short m_Attr;         /* 0x16 */
+    SDE_FADE m_Fade;               /* 0x18 */
+    short m_SteVol;                /* 0x20 */
+    short m_SrdVol;                /* 0x22 */
+    short m_OutSteVol;             /* 0x24 */
+    short m_OutSrdVol;             /* 0x26 */
+    short m_StePan;                /* 0x28 */
+    short m_Pitch;                 /* 0x2A */
+    SDE_SSQ_CMD *m_pTop;           /* 0x2C */
+    SDE_SSQ_CMD *m_pCmd;           /* 0x30 the next one */
+    SDE_SSQ_CMD *m_pLoop;          /* 0x34 */
+    int m_Wait;                    /* 0x38 */
+    signed char m_Trk;             /* 0x3C */
+    signed char m_Cmd;             /* 0x3D */
+    short field_0x3e;              /* 0x3E */
     SDE_SSQ_NOTE m_Note[NOTE_MAX]; /* 0x40 */
 };
 

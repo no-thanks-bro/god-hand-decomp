@@ -103,18 +103,18 @@ public:
     void getSmoothPoint(cVec *pPoint, cVec &out, int no); /* no counts the places between the points too. GUESS: the name */
     void TransSmooth();                                   /* Trans with m_DivNum places for each point. GUESS: the name */
 
-    int field_0x2b0;                /* 0x2B0 ? */
-    int field_0x2b4;                /* 0x2B4 ? */
-    int field_0x2b8;                /* 0x2B8 ? */
-    cVec *m_pPoint;                 /* 0x2BC m_PointNum, the first one is the newest */
-    cVec *m_pPoint2;                /* 0x2C0 only with STRIP_SECOND_ROW */
-    ESP_STRIP_PACKET *m_pPacket[2]; /* 0x2C4 one for each frame buffer */
+    int field_0x2b0;                           /* 0x2B0 ? */
+    int field_0x2b4;                           /* 0x2B4 ? */
+    int field_0x2b8;                           /* 0x2B8 ? */
+    cVec *m_pPoint;                            /* 0x2BC m_PointNum, the first one is the newest */
+    cVec *m_pPoint2;                           /* 0x2C0 only with STRIP_SECOND_ROW */
+    ESP_STRIP_PACKET *m_pPacket[2];            /* 0x2C4 one for each frame buffer */
     ESP_STRIP_COLOR_PACKET *m_pColorPacket[2]; /* 0x2CC with STRIP_COLORS, instead of m_pPacket */
-    f32 m_RepeatT;                  /* 0x2D4 how often the picture is repeated along the strip */
-    f32 m_Scroll;                   /* 0x2D8 0 to 1 */
-    f32 m_ScrollSpeed;              /* 0x2DC */
-    int m_StripFlag;                /* 0x2E0 eStripFlag */
-    int m_DivNum;                   /* 0x2E4 places from one point to the next, 1: straight lines */
+    f32 m_RepeatT;                             /* 0x2D4 how often the picture is repeated along the strip */
+    f32 m_Scroll;                              /* 0x2D8 0 to 1 */
+    f32 m_ScrollSpeed;                         /* 0x2DC */
+    int m_StripFlag;                           /* 0x2E0 eStripFlag */
+    int m_DivNum;                              /* 0x2E4 places from one point to the next, 1: straight lines */
     /* size 0x2F0 or more */
 };
 

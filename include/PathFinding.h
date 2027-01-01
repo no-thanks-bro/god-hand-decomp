@@ -10,7 +10,7 @@
 /* GUESS: the names of the two types, of their members and of those of PathFinding */
 struct PATH_POINT {
     cVec m_Pos;     /* 0x00 */
-    u16 *m_pLineNo; /* 0x10: the numbers of the lines that end here */
+    u16 *m_pLineNo; /* 0x10 the numbers of the lines that end here */
     u32 m_LineNum;  /* 0x14 */
     /* size 0x20 */
 };
@@ -80,12 +80,12 @@ public:
         return &m_pPoint[no];
     }
 
-    u8 m_IsCopy;          /* 0x00: GUESS: 1: setData copies the lists into memory of its own, else they stay in the data */
+    u8 m_IsCopy;          /* 0x00 GUESS: 1: setData copies the lists into memory of its own, else they stay in the data */
     PATH_LINE *m_pLine;   /* 0x04 */
     int m_LineNum;        /* 0x08 */
     PATH_POINT *m_pPoint; /* 0x0C */
     int m_PointNum;       /* 0x10 */
-    u16 *m_pLineNo;       /* 0x14: the lines of all points */
+    u16 *m_pLineNo;       /* 0x14 the lines of all points */
     int m_LineNoNum;      /* 0x18 */
 };
 

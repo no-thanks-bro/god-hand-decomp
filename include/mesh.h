@@ -200,10 +200,10 @@ struct MESH {
 
     /* the packet for the vector unit */
     struct VU_PACKET {
-        u32 vif[4];        /* 0x00 */
+        u32 vif[4];                                 /* 0x00 */
         f32 mtx[4][4] __attribute__((aligned(16))); /* 0x10 */
-        f32 texMtx[4][4];  /* 0x50 moves the texture */
-        f32 clipMtx[4][4]; /* 0x90 */
+        f32 texMtx[4][4];                           /* 0x50 moves the texture */
+        f32 clipMtx[4][4];                          /* 0x90 */
     };
 
     /* the texture of a part, its vertices stand behind it */
@@ -255,7 +255,7 @@ struct MESH {
     VU_PACKET m_Vu[2];          /* 0x160 */
     TEX_PACKET *m_pTex[2][16];  /* 0x300 one for each part */
     u32 m_Flag;                 /* 0x380 */
-    u8 m_TexWorkTop;            /* 0x384: the place of its first texture in TexWork */
+    u8 m_TexWorkTop;            /* 0x384 the place of its first texture in TexWork */
     u8 m_PartNum;               /* 0x385 */
     u8 m_Type;                  /* 0x386 */
     s8 m_ClutOfs;               /* 0x387 is added to the place of the palette */

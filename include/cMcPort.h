@@ -46,15 +46,15 @@ public:
     int Unformat(bool isWait);
     int syncCommand();
 
-    int m_Port;             /* 0x00 */
-    int m_Slot;             /* 0x04 */
-    int m_Sync;             /* 0x08 the last answer of sceMcSync() */
-    int m_Command;          /* 0x0C */
-    int m_Result;           /* 0x10 of the command */
-    char m_DirName[0x18];   /* 0x14 */
-    int m_Type;             /* 0x2C 2: a memory card of this machine */
-    int m_Free;             /* 0x30 in clusters */
-    int m_IsFormat;         /* 0x34 */
+    int m_Port;              /* 0x00 */
+    int m_Slot;              /* 0x04 */
+    int m_Sync;              /* 0x08 the last answer of sceMcSync() */
+    int m_Command;           /* 0x0C */
+    int m_Result;            /* 0x10 of the command */
+    char m_DirName[0x18];    /* 0x14 */
+    int m_Type;              /* 0x2C 2: a memory card of this machine */
+    int m_Free;              /* 0x30 in clusters */
+    int m_IsFormat;          /* 0x34 */
     sceMcTblGetDir m_Dir[2]; /* 0x40 GUESS: that there are two */
 };
 

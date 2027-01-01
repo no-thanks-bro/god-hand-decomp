@@ -1256,174 +1256,174 @@ public:
     int getMotionFlag(); /* GUESS: the name; for the start of a motion */
     void fadeEm6a(); /* transparent while parts of him are near the camera */
 
-    cDamageGive *m_pBlowSphere;     /* 0x670: what strikes the player: a ball in front of him, see moveAttack */
-    int m_BlowSphereColl;              /* 0x674 */
-    cDamageGive *m_pBlowCylinder;     /* 0x678: the same as a cylinder */
-    int m_BlowCylinderColl;              /* 0x67C */
-    cDamageGive *m_pBlowAround;     /* 0x680: the same as a ball around him */
-    int m_BlowAroundColl;              /* 0x684 */
-    cDamageGive *m_pBlowBox;     /* 0x688: the same as a box */
-    int m_BlowBoxColl;              /* 0x68C */
-    cDamageGive *m_pAreaBlow;     /* 0x690: GUESS: the name; a box around him, see setAreaBlow */
-    int m_AreaBlowColl;              /* 0x694 */
+    cDamageGive *m_pBlowSphere;   /* 0x670 what strikes the player: a ball in front of him, see moveAttack */
+    int m_BlowSphereColl;         /* 0x674 */
+    cDamageGive *m_pBlowCylinder; /* 0x678 the same as a cylinder */
+    int m_BlowCylinderColl;       /* 0x67C */
+    cDamageGive *m_pBlowAround;   /* 0x680 the same as a ball around him */
+    int m_BlowAroundColl;         /* 0x684 */
+    cDamageGive *m_pBlowBox;      /* 0x688 the same as a box */
+    int m_BlowBoxColl;            /* 0x68C */
+    cDamageGive *m_pAreaBlow;     /* 0x690 GUESS: the name; a box around him, see setAreaBlow */
+    int m_AreaBlowColl;           /* 0x694 */
     cDamageTake *m_pDamageTake;   /* 0x698 */
     int m_DamageTakeColl[5];      /* 0x69C the collisions of m_pDamageTake, -1: none */
     u8 field_0x6b0[0x4];          /* 0x6B0 */
-    cGameObj *m_pPairEm;        /* 0x6B4 */
+    cGameObj *m_pPairEm;          /* 0x6B4 */
     u8 field_0x6b8[0x8];          /* 0x6B8 */
     cVec m_ReturnPos;             /* 0x6C0 */
-    cVec m_PlacePos;             /* 0x6D0 */
-    f32 m_PlaceAng;              /* 0x6E0 */
-    cOm60 *m_pBomb[2];        /* 0x6E4 */
-    cOmWeapon *m_pHandWeapon;       /* 0x6EC */
-    cOmWeapon *m_pActAWeapon;       /* 0x6F0: OBJ_ID_OM66: has motions of its own, cOmWeapon::R1_ACT_A */
-    cOmWeapon *m_pEm23Weapon;       /* 0x6F4: OBJ_ID_OM6D of OBJ_ID_EM23; it can lose it */
-    cOmWeapon *m_pHoldWeapon;        /* 0x6F8: one in each hand: holdWeapon */
-    cOmWeapon *m_pHoldWeapon2;        /* 0x6FC: the other hand */
-    cOmWeapon *m_pAttachWeapon;       /* 0x700: belongs to his kind: attachWeapon */
-    cOmWeapon *m_pEffectWeapon;       /* 0x704: GUESS: the name; OBJ_ID_OM75, OBJ_ID_OM77, OBJ_ID_OM78: the effects of his blows hang on it */
-    cOmWeapon *m_pActBWeapon;       /* 0x708: OBJ_ID_OM6F, OBJ_ID_OM7A: cOmWeapon::R1_ACT_B */
-    cOmItem *m_pEatItem;         /* 0x70C */
-    cOmWeapon *m_pBall[8];    /* 0x710 */
-    cOmWeapon *m_pFollowBall;       /* 0x730 */
-    cOmWeapon *m_pLoopWeapon;        /* 0x734: OBJ_ID_OM69 of OBJ_ID_EM52: cOmWeapon::R1_LOOP */
-    cOmWeapon *m_pJumpWeapon;       /* 0x738: OBJ_ID_OMB1, which jumps to a cEma2: cOmWeapon::R1_JUMP */
-    cObj *m_pPl03;            /* 0x73C: OBJ_ID_PL03 of OBJ_ID_EM52 */
-    cEm63 *m_pEm63;                /* 0x740: these hang on it */
-    cEm66 *m_pEm66;                /* 0x744 */
-    cEm6b *m_pEm6b;                /* 0x748 */
-    cEm6c *m_pEm6c;                /* 0x74C: one on each side */
-    cEm6c *m_pEm6c2;               /* 0x750 */
+    cVec m_PlacePos;              /* 0x6D0 */
+    f32 m_PlaceAng;               /* 0x6E0 */
+    cOm60 *m_pBomb[2];            /* 0x6E4 */
+    cOmWeapon *m_pHandWeapon;     /* 0x6EC */
+    cOmWeapon *m_pActAWeapon;     /* 0x6F0 OBJ_ID_OM66: has motions of its own, cOmWeapon::R1_ACT_A */
+    cOmWeapon *m_pEm23Weapon;     /* 0x6F4 OBJ_ID_OM6D of OBJ_ID_EM23; it can lose it */
+    cOmWeapon *m_pHoldWeapon;     /* 0x6F8 one in each hand: holdWeapon */
+    cOmWeapon *m_pHoldWeapon2;    /* 0x6FC the other hand */
+    cOmWeapon *m_pAttachWeapon;   /* 0x700 belongs to his kind: attachWeapon */
+    cOmWeapon *m_pEffectWeapon;   /* 0x704 GUESS: the name; OBJ_ID_OM75, OBJ_ID_OM77, OBJ_ID_OM78: the effects of his blows hang on it */
+    cOmWeapon *m_pActBWeapon;     /* 0x708 OBJ_ID_OM6F, OBJ_ID_OM7A: cOmWeapon::R1_ACT_B */
+    cOmItem *m_pEatItem;          /* 0x70C */
+    cOmWeapon *m_pBall[8];        /* 0x710 */
+    cOmWeapon *m_pFollowBall;     /* 0x730 */
+    cOmWeapon *m_pLoopWeapon;     /* 0x734 OBJ_ID_OM69 of OBJ_ID_EM52: cOmWeapon::R1_LOOP */
+    cOmWeapon *m_pJumpWeapon;     /* 0x738 OBJ_ID_OMB1, which jumps to a cEma2: cOmWeapon::R1_JUMP */
+    cObj *m_pPl03;                /* 0x73C OBJ_ID_PL03 of OBJ_ID_EM52 */
+    cEm63 *m_pEm63;               /* 0x740 these hang on it */
+    cEm66 *m_pEm66;               /* 0x744 */
+    cEm6b *m_pEm6b;               /* 0x748 */
+    cEm6c *m_pEm6c;               /* 0x74C one on each side */
+    cEm6c *m_pEm6c2;              /* 0x750 */
     cObj *field_0x754[2];         /* 0x754 */
-    f32 m_PlayerAng;              /* 0x75C: how far it would have to turn to the player */
-    f32 m_PlayerAngAbs;           /* 0x760: the same without the sign */
-    f32 m_BackAng;                /* 0x764: how far the player would have to turn to it */
-    f32 m_BackAngAbs;             /* 0x768: the same without the sign */
-    f32 m_AttackRate;              /* 0x76C: how strong his blows are, by his kind */
+    f32 m_PlayerAng;              /* 0x75C how far it would have to turn to the player */
+    f32 m_PlayerAngAbs;           /* 0x760 the same without the sign */
+    f32 m_BackAng;                /* 0x764 how far the player would have to turn to it */
+    f32 m_BackAngAbs;             /* 0x768 the same without the sign */
+    f32 m_AttackRate;             /* 0x76C how strong his blows are, by his kind */
     f32 m_DeathTime;              /* 0x770 when it ends he dies */
     u8 field_0x774[0xC];          /* 0x774 */
     GP_KAGE_WORK m_KageWork[2];   /* 0x780 */
     SET_EM_DATA m_Set;            /* 0x1620 */
-    cVec m_KeepPos;            /* 0x1660 */
-    f32 m_KeepAng;             /* 0x1670 */
+    cVec m_KeepPos;               /* 0x1660 */
+    f32 m_KeepAng;                /* 0x1670 */
     u8 field_0x1674[0xC];         /* 0x1674 */
     cVec m_LockOnPos;             /* 0x1680 */
-    cVec m_TgtPos;            /* 0x1690 */
-    cVec m_GoalPos;            /* 0x16A0 the point it walks to: the next one of its way, or the player */
-    cVec m_GotoPos;            /* 0x16B0 */
-    f32 m_GotoTime;             /* 0x16C0 */
-    EM00_GOTO_TYPE m_GotoType;  /* 0x16C4 */
+    cVec m_TgtPos;                /* 0x1690 */
+    cVec m_GoalPos;               /* 0x16A0 the point it walks to: the next one of its way, or the player */
+    cVec m_GotoPos;               /* 0x16B0 */
+    f32 m_GotoTime;               /* 0x16C0 */
+    EM00_GOTO_TYPE m_GotoType;    /* 0x16C4 */
     f32 m_KeepLength;             /* 0x16C8 */
     f32 m_WallRadius;             /* 0x16CC */
     u32 m_Flag;                   /* 0x16D0 */
     u32 m_Flag2;                  /* 0x16D4 */
-    u32 m_NearerNum;             /* 0x16D8 how many of the others are nearer to the player */
-    int m_AttackWait;             /* 0x16DC: frames until it may attack again: setAttackWait */
-    int m_FarAttackWait;             /* 0x16E0: frames until the next attack from far away */
-    f32 m_SpecialWait;             /* 0x16E4 GUESS: the name; until its special attacks begin again */
-    int m_Anger;             /* 0x16E8 */
-    int m_AngerTime;              /* 0x16EC: it is angry as long as this is above 0 */
-    f32 m_AngerColorRate;         /* 0x16F0: 1: the usual colour, 0: that of the anger */
-    f32 m_LookAng;                /* 0x16F4: how far it turns its head and shoulders to the player */
-    int m_NoAreaBlowTime;         /* 0x16F8: frames in which FLAG_NO_AREA_BLOW goes on */
-    f32 m_ShakeAng;               /* 0x16FC: the upper part of the body shakes: startShake, moveShake */
-    u8 m_ShakeCount;              /* 0x1700: odd: to the other side */
+    u32 m_NearerNum;              /* 0x16D8 how many of the others are nearer to the player */
+    int m_AttackWait;             /* 0x16DC frames until it may attack again: setAttackWait */
+    int m_FarAttackWait;          /* 0x16E0 frames until the next attack from far away */
+    f32 m_SpecialWait;            /* 0x16E4 GUESS: the name; until its special attacks begin again */
+    int m_Anger;                  /* 0x16E8 */
+    int m_AngerTime;              /* 0x16EC it is angry as long as this is above 0 */
+    f32 m_AngerColorRate;         /* 0x16F0 1: the usual colour, 0: that of the anger */
+    f32 m_LookAng;                /* 0x16F4 how far it turns its head and shoulders to the player */
+    int m_NoAreaBlowTime;         /* 0x16F8 frames in which FLAG_NO_AREA_BLOW goes on */
+    f32 m_ShakeAng;               /* 0x16FC the upper part of the body shakes: startShake, moveShake */
+    u8 m_ShakeCount;              /* 0x1700 odd: to the other side */
     u8 field_0x1701[0x3];         /* 0x1701 */
-    f32 m_FadeRate;             /* 0x1704 */
-    f32 m_SlopeAng;             /* 0x1708 */
-    f32 m_Gravity;             /* 0x170C */
-    f32 m_FallSpeed;             /* 0x1710 */
-    f32 m_BombWait;             /* 0x1714 */
-    f32 m_DeathSeWait;             /* 0x1718 */
+    f32 m_FadeRate;               /* 0x1704 */
+    f32 m_SlopeAng;               /* 0x1708 */
+    f32 m_Gravity;                /* 0x170C */
+    f32 m_FallSpeed;              /* 0x1710 */
+    f32 m_BombWait;               /* 0x1714 */
+    f32 m_DeathSeWait;            /* 0x1718 */
     f32 m_UnseenWait;             /* 0x171C */
-    f32 m_PairPartnerWait;             /* 0x1720 */
-    f32 m_PairStartWait;             /* 0x1724 */
-    f32 m_CallWait;             /* 0x1728 */
-    f32 m_FloatTime;             /* 0x172C */
-    f32 m_FloatWait;             /* 0x1730 */
-    f32 m_FallTime;           /* 0x1734: until checkFall looks again */
-    f32 m_FloatHeight;             /* 0x1738 */
-    f32 m_GuardTime;              /* 0x173C: it blocks as long as this is above 0 */
-    f32 m_NoGuardTime;            /* 0x1740: after a blow through its guard it does not block or dodge */
+    f32 m_PairPartnerWait;        /* 0x1720 */
+    f32 m_PairStartWait;          /* 0x1724 */
+    f32 m_CallWait;               /* 0x1728 */
+    f32 m_FloatTime;              /* 0x172C */
+    f32 m_FloatWait;              /* 0x1730 */
+    f32 m_FallTime;               /* 0x1734 until checkFall looks again */
+    f32 m_FloatHeight;            /* 0x1738 */
+    f32 m_GuardTime;              /* 0x173C it blocks as long as this is above 0 */
+    f32 m_NoGuardTime;            /* 0x1740 after a blow through its guard it does not block or dodge */
     f32 m_BurrowWait;             /* 0x1744 */
-    f32 m_R403PairWait;           /* 0x1748: until ckR403Pair can begin again */
-    f32 m_SunglassWait;             /* 0x174C */
-    f32 m_SunglassOffTime;             /* 0x1750 */
-    f32 m_AfterDownTime;          /* 0x1754: it lay until just now: DAMAGE_NO_LYING still hits it */
+    f32 m_R403PairWait;           /* 0x1748 until ckR403Pair can begin again */
+    f32 m_SunglassWait;           /* 0x174C */
+    f32 m_SunglassOffTime;        /* 0x1750 */
+    f32 m_AfterDownTime;          /* 0x1754 it lay until just now: DAMAGE_NO_LYING still hits it */
     f32 m_SlopeSink;              /* 0x1758 sinkOnSlope */
-    f32 m_NearTime;               /* 0x175C: level 1 and 2: how long it has been one of the nearest */
-    f32 m_NearRestTime;           /* 0x1760: and how long it stays out of it then */
-    f32 m_SeparateWait;             /* 0x1764 */
-    f32 m_DizzyWait;              /* 0x1768: R1_dizzy does not begin until then */
-    f32 m_ArenaDownTime;             /* 0x176C */
-    f32 m_NoHitTime;             /* 0x1770 */
-    MESH *m_pRightHandMesh[3];        /* 0x1774: RH_00 to RH_02 */
-    MESH *m_pLeftHandMesh[3];        /* 0x1780: LH_00 to LH_02 */
-    MESH *m_pHeadMesh[3];        /* 0x178C: HD_00, HD_00_mip, HD_01 */
-    MESH *m_pBodyMesh;           /* 0x1798: body or niku, by his kind */
+    f32 m_NearTime;               /* 0x175C level 1 and 2: how long it has been one of the nearest */
+    f32 m_NearRestTime;           /* 0x1760 and how long it stays out of it then */
+    f32 m_SeparateWait;           /* 0x1764 */
+    f32 m_DizzyWait;              /* 0x1768 R1_dizzy does not begin until then */
+    f32 m_ArenaDownTime;          /* 0x176C */
+    f32 m_NoHitTime;              /* 0x1770 */
+    MESH *m_pRightHandMesh[3];    /* 0x1774 RH_00 to RH_02 */
+    MESH *m_pLeftHandMesh[3];     /* 0x1780 LH_00 to LH_02 */
+    MESH *m_pHeadMesh[3];         /* 0x178C HD_00, HD_00_mip, HD_01 */
+    MESH *m_pBodyMesh;            /* 0x1798 body or niku, by his kind */
     MESH *m_pNoseMesh;            /* 0x179C */
-    cGameObj *m_pPartner;       /* 0x17A0 */
-    int m_DamageSum;             /* 0x17A4: all damage that he took */
+    cGameObj *m_pPartner;         /* 0x17A0 */
+    int m_DamageSum;              /* 0x17A4 all damage that he took */
     int m_FormDamage;             /* 0x17A8 OBJ_ID_EM75, OBJ_ID_EM76: since R1_changeForm */
-    int m_HpOld;                  /* 0x17AC: the energy before the last blow; a blow that is blocked gives it back */
-    u8 m_DamageTexTime;              /* 0x17B0: after a blow another texture flickers */
-    u8 m_OmbbNo;              /* 0x17B1 */
+    int m_HpOld;                  /* 0x17AC the energy before the last blow; a blow that is blocked gives it back */
+    u8 m_DamageTexTime;           /* 0x17B0 after a blow another texture flickers */
+    u8 m_OmbbNo;                  /* 0x17B1 */
     u8 field_0x17b2[0x2];         /* 0x17B2 */
     int m_LastDamage;             /* 0x17B4 */
-    u8 m_JumpOutLevel;              /* 0x17B8 */
+    u8 m_JumpOutLevel;            /* 0x17B8 */
     u8 m_DodgeLevel;              /* 0x17B9 */
-    u8 m_StrikeBackLevel;              /* 0x17BA */
-    u8 m_CanGuard;              /* 0x17BB */
+    u8 m_StrikeBackLevel;         /* 0x17BA */
+    u8 m_CanGuard;                /* 0x17BB */
     u8 m_EvadeLevel;              /* 0x17BC */
-    u8 m_BlowAngerLevel;          /* 0x17BD: blows make it angry. 0: no, 1: from level 3 of the game on, 2: from level 2 */
-    u8 m_Form;              /* 0x17BE */
-    u8 m_HitCount;                /* 0x17BF: blows since it blocked the last time: ckGuardByHits */
-    u8 m_ArmorCount;              /* 0x17C0: blows taken; from 3 on it can answer with an attack and FLAG_ARMOR */
-    u8 m_IsStrong;              /* 0x17C1 GUESS: the name; 0: some blows kill it at once */
-    u8 m_IsSplashed;              /* 0x17C2: ckWaterSplash was there already */
-    u8 m_IsMirror;              /* 0x17C3 its motions run mirrored: getMotionFlag */
-    int m_DamageSeBlk;             /* 0x17C4 */
+    u8 m_BlowAngerLevel;          /* 0x17BD blows make it angry. 0: no, 1: from level 3 of the game on, 2: from level 2 */
+    u8 m_Form;                    /* 0x17BE */
+    u8 m_HitCount;                /* 0x17BF blows since it blocked the last time: ckGuardByHits */
+    u8 m_ArmorCount;              /* 0x17C0 blows taken; from 3 on it can answer with an attack and FLAG_ARMOR */
+    u8 m_IsStrong;                /* 0x17C1 GUESS: the name; 0: some blows kill it at once */
+    u8 m_IsSplashed;              /* 0x17C2 ckWaterSplash was there already */
+    u8 m_IsMirror;                /* 0x17C3 its motions run mirrored: getMotionFlag */
+    int m_DamageSeBlk;            /* 0x17C4 */
     s16 m_DamageSeNo;             /* 0x17C8 */
-    s16 m_NoWeakTime;             /* 0x17CA: SEQ_WEAK does not count until then */
-    f32 m_DizzyTime;              /* 0x17CC: while it is stunned */
-    u32 m_FrameSlot;             /* 0x17D0 */
+    s16 m_NoWeakTime;             /* 0x17CA SEQ_WEAK does not count until then */
+    f32 m_DizzyTime;              /* 0x17CC while it is stunned */
+    u32 m_FrameSlot;              /* 0x17D0 */
     f32 m_SwellMax;               /* 0x17D4 */
     u8 field_0x17d8[0x8];         /* 0x17D8 */
     CLOTH_INFO m_Cloth;           /* 0x17E0 */
     PEN_INFO *m_pPen;             /* 0x1860 */
-    u8 m_IsAttackHit;             /* 0x1864: its attack has hit the player: ckAttackHit */
-    s8 m_SwellTime;               /* 0x1865: GUESS: the name; moveEm22Swell */
-    u8 m_DownCount;               /* 0x1866: how often it was thrown to the ground, for getting up sooner */
-    u8 m_LaunchCount;             /* 0x1867: how often it was hit in the air, for ckJumpOut; 4 at most */
-    u8 m_IsAlphaMode;              /* 0x1868 */
-    s8 m_HomingNum;              /* 0x1869 what is left for R1_shootHoming */
-    s8 m_TexTime;                 /* 0x186A: until moveTexture changes the texture again */
-    u8 m_Stage;              /* 0x186B the stage, or that of the arena: how strong his attacks are */
-    s8 m_SeparateSeWait;              /* 0x186C */
+    u8 m_IsAttackHit;             /* 0x1864 its attack has hit the player: ckAttackHit */
+    s8 m_SwellTime;               /* 0x1865 GUESS: the name; moveEm22Swell */
+    u8 m_DownCount;               /* 0x1866 how often it was thrown to the ground, for getting up sooner */
+    u8 m_LaunchCount;             /* 0x1867 how often it was hit in the air, for ckJumpOut; 4 at most */
+    u8 m_IsAlphaMode;             /* 0x1868 */
+    s8 m_HomingNum;               /* 0x1869 what is left for R1_shootHoming */
+    s8 m_TexTime;                 /* 0x186A until moveTexture changes the texture again */
+    u8 m_Stage;                   /* 0x186B the stage, or that of the arena: how strong his attacks are */
+    s8 m_SeparateSeWait;          /* 0x186C */
     u8 field_0x186d[0x3];         /* 0x186D */
-    int m_Blow1Part;             /* 0x1870 */
-    int m_Blow1Damage;             /* 0x1874 */
-    int m_Blow1Type;             /* 0x1878 */
+    int m_Blow1Part;              /* 0x1870 */
+    int m_Blow1Damage;            /* 0x1874 */
+    int m_Blow1Type;              /* 0x1878 */
     int m_Blow1SeBlk;             /* 0x187C */
     s16 m_Blow1SeNo;              /* 0x1880 */
     u8 field_0x1882[0x2];         /* 0x1882 */
-    int m_Blow2Part;             /* 0x1884 */
-    int m_Blow2Damage;             /* 0x1888 */
-    int m_Blow2Type;             /* 0x188C */
+    int m_Blow2Part;              /* 0x1884 */
+    int m_Blow2Damage;            /* 0x1888 */
+    int m_Blow2Type;              /* 0x188C */
     int m_Blow2SeBlk;             /* 0x1890 */
     s16 m_Blow2SeNo;              /* 0x1894 */
     u8 field_0x1896[0xA];         /* 0x1896 */
-    cVec m_LimbPosOld[4][2];      /* 0x18A0: the end and the start of arms and legs in the last frame, for swingPart */
-    f32 m_SwingSpeed[8];          /* 0x1920: swingPart, one for each part */
-    f32 m_SwingAdd;               /* 0x1940: a blow adds to it */
+    cVec m_LimbPosOld[4][2];      /* 0x18A0 the end and the start of arms and legs in the last frame, for swingPart */
+    f32 m_SwingSpeed[8];          /* 0x1920 swingPart, one for each part */
+    f32 m_SwingAdd;               /* 0x1940 a blow adds to it */
     u8 field_0x1944[0xC];         /* 0x1944 */
-    cVec m_HangPos;               /* 0x1950: moveHang: where the end of the loose part is */
+    cVec m_HangPos;               /* 0x1950 moveHang: where the end of the loose part is */
     f32 m_HangSpeed;              /* 0x1960 */
-    cEm12 *m_pEm12;          /* 0x1964 */
-    cEm7a *m_pEm7a;          /* 0x1968 */
-    cEm53 *m_pEm53;          /* 0x196C */
-    cEm57 *m_pEm57;          /* 0x1970 */
-    cEm7f *m_pEm7f;          /* 0x1974 */
+    cEm12 *m_pEm12;               /* 0x1964 */
+    cEm7a *m_pEm7a;               /* 0x1968 */
+    cEm53 *m_pEm53;               /* 0x196C */
+    cEm57 *m_pEm57;               /* 0x1970 */
+    cEm7f *m_pEm7f;               /* 0x1974 */
     u8 field_0x1978[0x8];         /* 0x1978 */
     /* size 0x1980 */
 };

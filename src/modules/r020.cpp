@@ -220,32 +220,32 @@ public:
     void setIdAlpha(int no, u8 alpha) { m_Id.getIDWork(no)->setAlpha(alpha); }
     bool isHardOpen() { return bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR_NORMAL); }
 
-    u8 m_Rno0;              /* 0x00 */
-    u8 m_Rno1;              /* 0x01 */
-    u8 m_Rno2;              /* 0x02 */
-    u8 m_Rno3;              /* 0x03 */
-    u32 m_TitleFlag;        /* 0x04 */
-    int m_Timer;            /* 0x08 */
-    int m_LoopKind;         /* 0x0C GUESS: the name; LOOP_KIND_... */
-    int m_MovieNo;          /* 0x10 */
-    int m_Mode;             /* 0x14 the line of the first menu */
-    int m_ModeOld;          /* 0x18 */
-    int m_Level;            /* 0x1C the line of the second one */
-    int m_LevelOld;         /* 0x20 */
-    u8 m_IsSkip;            /* 0x24 a button was pressed while the logo came */
-    u8 m_IsFade;            /* 0x25 */
-    f32 m_PressAng;         /* 0x28 the light of a part is the sine of these angles */
-    f32 m_TitleAng;         /* 0x2C */
-    f32 m_LevelAng[LEVEL_NUM]; /* 0x30 */
-    f32 m_MoveX;            /* 0x3C the other lines leave with it */
-    f32 m_ModeAng[GAME_NUM]; /* 0x40 */
-    int m_Unknown4c;        /* 0x4C */
+    u8 m_Rno0;                           /* 0x00 */
+    u8 m_Rno1;                           /* 0x01 */
+    u8 m_Rno2;                           /* 0x02 */
+    u8 m_Rno3;                           /* 0x03 */
+    u32 m_TitleFlag;                     /* 0x04 */
+    int m_Timer;                         /* 0x08 */
+    int m_LoopKind;                      /* 0x0C GUESS: the name; LOOP_KIND_... */
+    int m_MovieNo;                       /* 0x10 */
+    int m_Mode;                          /* 0x14 the line of the first menu */
+    int m_ModeOld;                       /* 0x18 */
+    int m_Level;                         /* 0x1C the line of the second one */
+    int m_LevelOld;                      /* 0x20 */
+    u8 m_IsSkip;                         /* 0x24 a button was pressed while the logo came */
+    u8 m_IsFade;                         /* 0x25 */
+    f32 m_PressAng;                      /* 0x28 the light of a part is the sine of these angles */
+    f32 m_TitleAng;                      /* 0x2C */
+    f32 m_LevelAng[LEVEL_NUM];           /* 0x30 */
+    f32 m_MoveX;                         /* 0x3C the other lines leave with it */
+    f32 m_ModeAng[GAME_NUM];             /* 0x40 */
+    int m_Unknown4c;                     /* 0x4C */
     int m_LevelId[LEVEL_NUM * LINE_NUM]; /* 0x50 */
-    cIDBase m_Id;           /* 0x80 */
-    u32 *m_pIdFile;         /* 0xD0 */
-    int m_JumpNo;           /* 0xD4 */
-    u16 m_JumpRoom;         /* 0xD8 */
-    cRoomJump m_Jump;       /* 0xDC */
+    cIDBase m_Id;                        /* 0x80 */
+    u32 *m_pIdFile;                      /* 0xD0 */
+    int m_JumpNo;                        /* 0xD4 */
+    u16 m_JumpRoom;                      /* 0xD8 */
+    cRoomJump m_Jump;                    /* 0xDC */
 };
 
 static cR020 *pRoom;

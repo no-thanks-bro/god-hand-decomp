@@ -38,7 +38,7 @@ public:
 
     cOm4f *m_pLever;            /* 0x00 */
     cOl22 *m_pBridge;           /* 0x04 */
-    cOl21 *m_pFloat[FLOAT_NUM];  /* 0x08 */
+    cOl21 *m_pFloat[FLOAT_NUM]; /* 0x08 */
     cArea::Point m_Corner[4];   /* 0x14 the place for the jump, seen from its platform */
 };
 

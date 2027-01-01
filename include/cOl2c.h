@@ -41,14 +41,14 @@ public:
     u8 isFireStart();
     u8 isFire();
 
-    s16 m_ShakeTimer;            /* 0x600: frames */
-    f32 m_ShakePosY;             /* 0x604: the height before it shakes */
+    s16 m_ShakeTimer;            /* 0x600 frames */
+    f32 m_ShakePosY;             /* 0x604 the height before it shakes */
     s16 m_Timer;                 /* 0x608 */
-    s8 m_HealTimer;              /* 0x60A: frames until the next hit point comes back */
+    s8 m_HealTimer;              /* 0x60A frames until the next hit point comes back */
     cDamageTake *m_pDamageTake;  /* 0x60C */
     cOmSub m_Sub;                /* 0x610 */
-    u8 m_IsFireStart;            /* 0x770: it opens */
-    u8 m_IsFire;                 /* 0x771: it is open */
+    u8 m_IsFireStart;            /* 0x770 it opens */
+    u8 m_IsFire;                 /* 0x771 it is open */
     /* size 0x780 */
 };
 

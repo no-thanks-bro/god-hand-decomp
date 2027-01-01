@@ -45,12 +45,12 @@ public:
     void setEvent(); /* it stands at a fixed place of the room for a second and goes away for good */
 
     cDamageTake *m_pDamageTake; /* 0x670 */
-    int m_DamageTakeColl[4];    /* 0x674: only the first is used. GUESS: four, as in cEma2 */
-    GP_KAGE_WORK m_KageWork[2]; /* 0x690: GUESS: nothing uses it */
+    int m_DamageTakeColl[4];    /* 0x674 only the first is used. GUESS: four, as in cEma2 */
+    GP_KAGE_WORK m_KageWork[2]; /* 0x690 GUESS: nothing uses it */
     cVec field_0x1530;          /* 0x1530 */
     cVec field_0x1540;          /* 0x1540 */
     cVec field_0x1550;          /* 0x1550 */
-    u32 m_Flag;                 /* 0x1560: eFlag */
+    u32 m_Flag;                 /* 0x1560 eFlag */
     f32 m_Gravity;              /* 0x1564 */
     f32 m_FallSpeed;            /* 0x1568 */
     /* size 0x1570 */

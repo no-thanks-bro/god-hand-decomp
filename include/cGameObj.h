@@ -64,30 +64,30 @@ public:
 
     s8 getRaderMark() { return m_RaderMark; } /* GUESS: the name */
 
-    int m_RoutePointNo[16]; /* 0x4D0: the way to the goal, numbers of PathFinding::getPoint, NO_POINT behind the last one */
-    f32 m_RouteLength;    /* 0x510: how far it is to the goal */
-    cVec m_RoutePos;      /* 0x520: the next place on the way to the goal */
-    u8 m_RouteDirect;     /* 0x530: 1: nothing stands between the object and the goal */
-    s8 m_RaderMark;       /* 0x531: its mark on the map, see cCockRader; -1: none */
-    u64 m_SaveName;       /* 0x538: eight characters, the name in g_RoomSave; 0 = none */
-    u64 m_ScrName;        /* 0x540: eight characters, the name of its part of the scenery in g_CollScr; 0 = none */
-    s16 m_HpMax;          /* 0x548 */
-    s16 m_Hp;             /* 0x54A */
-    f32 m_MutekiTime;     /* 0x54C cannot be hurt for that time */
-    cVec m_FramePosDiff;  /* 0x550: how far it moved in the last frame */
-    int m_DropItem;       /* 0x560: eObjId, 0xFFFF = none */
-    int m_EmKind;         /* 0x564: eObjId of an enemy: many kinds share one m_Id */
-    s16 m_StateTimer;     /* 0x568: frames, for the states of an object (cOmbf) */
-    s16 m_SeTimer;        /* 0x56A GUESS: frames until the next sound (cOmbf) */
-    s16 m_StateWork;      /* 0x56C: a number for the states, each uses it in its own way */
-    s16 m_StateCount;     /* 0x56E: another one, mostly the frames for which it still turns or moves with somebody */
-    s16 m_MotionEffNo;    /* 0x570: the effect of SetMotionEffect, -1 = none */
-    int m_MotionEffErase; /* 0x574: eEspEraseMode, how it ends */
-    cVec m_StateVec;      /* 0x580: the same as a place, a direction or a speed */
-    cVec m_StateVec2;     /* 0x590 */
-    u32 m_GameObjFlag;    /* 0x5A0: eGameObjFlag */
-    u16 m_RouteLineNo;    /* 0x5A4: the line of the net of ways where the object stands */
-    f32 m_MotionSpeed;    /* 0x5A8: 1 = as usual */
+    int m_RoutePointNo[16]; /* 0x4D0 the way to the goal, numbers of PathFinding::getPoint, NO_POINT behind the last one */
+    f32 m_RouteLength;      /* 0x510 how far it is to the goal */
+    cVec m_RoutePos;        /* 0x520 the next place on the way to the goal */
+    u8 m_RouteDirect;       /* 0x530 1: nothing stands between the object and the goal */
+    s8 m_RaderMark;         /* 0x531 its mark on the map, see cCockRader; -1: none */
+    u64 m_SaveName;         /* 0x538 eight characters, the name in g_RoomSave; 0 = none */
+    u64 m_ScrName;          /* 0x540 eight characters, the name of its part of the scenery in g_CollScr; 0 = none */
+    s16 m_HpMax;            /* 0x548 */
+    s16 m_Hp;               /* 0x54A */
+    f32 m_MutekiTime;       /* 0x54C cannot be hurt for that time */
+    cVec m_FramePosDiff;    /* 0x550 how far it moved in the last frame */
+    int m_DropItem;         /* 0x560 eObjId, 0xFFFF = none */
+    int m_EmKind;           /* 0x564 eObjId of an enemy: many kinds share one m_Id */
+    s16 m_StateTimer;       /* 0x568 frames, for the states of an object (cOmbf) */
+    s16 m_SeTimer;          /* 0x56A GUESS: frames until the next sound (cOmbf) */
+    s16 m_StateWork;        /* 0x56C a number for the states, each uses it in its own way */
+    s16 m_StateCount;       /* 0x56E another one, mostly the frames for which it still turns or moves with somebody */
+    s16 m_MotionEffNo;      /* 0x570 the effect of SetMotionEffect, -1 = none */
+    int m_MotionEffErase;   /* 0x574 eEspEraseMode, how it ends */
+    cVec m_StateVec;        /* 0x580 the same as a place, a direction or a speed */
+    cVec m_StateVec2;       /* 0x590 */
+    u32 m_GameObjFlag;      /* 0x5A0 eGameObjFlag */
+    u16 m_RouteLineNo;      /* 0x5A4 the line of the net of ways where the object stands */
+    f32 m_MotionSpeed;      /* 0x5A8 1 = as usual */
     /* size 0x5B0 */
 };
 

@@ -124,42 +124,42 @@ enum {
 
 /* GUESS: the name. The first controller, by the meaning of the buttons; a bit for each of the 64 meanings */
 struct KEY_INFO {
-    u64 m_On;           /* 0x00 like m_Now, without those that are blocked */
-    u32 m_Stick;        /* 0x08 */
-    u32 m_StickOld;     /* 0x0C */
-    u32 m_StickPush;    /* 0x10 */
-    u64 m_Now;          /* 0x18 */
-    u64 m_Old;          /* 0x20 */
-    u64 m_Push;         /* 0x28 */
-    u64 m_Rel;          /* 0x30 */
-    u64 m_Onon;         /* 0x38 */
-    u64 m_Rep;          /* 0x40 */
+    u64 m_On;             /* 0x00 like m_Now, without those that are blocked */
+    u32 m_Stick;          /* 0x08 */
+    u32 m_StickOld;       /* 0x0C */
+    u32 m_StickPush;      /* 0x10 */
+    u64 m_Now;            /* 0x18 */
+    u64 m_Old;            /* 0x20 */
+    u64 m_Push;           /* 0x28 */
+    u64 m_Rel;            /* 0x30 */
+    u64 m_Onon;           /* 0x38 */
+    u64 m_Rep;            /* 0x40 */
     u8 m_Unknown48[0x20]; /* 0x48 */
-    u8 m_RawRx;         /* 0x68 */
-    u8 m_RawRy;         /* 0x69 */
-    u8 m_RawLx;         /* 0x6A */
-    u8 m_RawLy;         /* 0x6B */
-    u8 m_PressUp;       /* 0x6C */
-    u8 m_PressDown;     /* 0x6D */
-    u8 m_PressLeft;     /* 0x6E */
-    u8 m_PressRight;    /* 0x6F */
-    u8 m_PressTriangle; /* 0x70 */
-    u8 m_PressCross;    /* 0x71 */
-    u8 m_PressSquare;   /* 0x72 */
-    u8 m_PressCircle;   /* 0x73 */
-    u8 m_PressL1;       /* 0x74 */
-    u8 m_PressR1;       /* 0x75 */
-    u8 m_PressL2;       /* 0x76 */
-    u8 m_PressR2;       /* 0x77 */
-    s8 m_Lx;            /* 0x78 */
-    s8 m_Ly;            /* 0x79 */
-    s8 m_Rx;            /* 0x7A */
-    s8 m_Ry;            /* 0x7B */
-    f32 m_Angle;        /* 0x7C */
-    f32 m_WorldAngle;   /* 0x80 */
-    u8 m_Unknown84[4];  /* 0x84 */
-    f32 m_AngleOld;     /* 0x88 */
-    int m_Turn;         /* 0x8C how far the left stick was turned in this frame, 0 to 8 */
+    u8 m_RawRx;           /* 0x68 */
+    u8 m_RawRy;           /* 0x69 */
+    u8 m_RawLx;           /* 0x6A */
+    u8 m_RawLy;           /* 0x6B */
+    u8 m_PressUp;         /* 0x6C */
+    u8 m_PressDown;       /* 0x6D */
+    u8 m_PressLeft;       /* 0x6E */
+    u8 m_PressRight;      /* 0x6F */
+    u8 m_PressTriangle;   /* 0x70 */
+    u8 m_PressCross;      /* 0x71 */
+    u8 m_PressSquare;     /* 0x72 */
+    u8 m_PressCircle;     /* 0x73 */
+    u8 m_PressL1;         /* 0x74 */
+    u8 m_PressR1;         /* 0x75 */
+    u8 m_PressL2;         /* 0x76 */
+    u8 m_PressR2;         /* 0x77 */
+    s8 m_Lx;              /* 0x78 */
+    s8 m_Ly;              /* 0x79 */
+    s8 m_Rx;              /* 0x7A */
+    s8 m_Ry;              /* 0x7B */
+    f32 m_Angle;          /* 0x7C */
+    f32 m_WorldAngle;     /* 0x80 */
+    u8 m_Unknown84[4];    /* 0x84 */
+    f32 m_AngleOld;       /* 0x88 */
+    int m_Turn;           /* 0x8C how far the left stick was turned in this frame, 0 to 8 */
 };
 
 /* GUESS: the name. What scePadRead() gives */
@@ -218,24 +218,24 @@ struct PAD_ACT {
         FLAG_FADE = 0x4   /* from m_Start to m_End */
     };
 
-    u8 m_Flag;    /* 0x0 */
-    u8 m_Power;   /* 0x1 */
-    u8 m_Start;   /* 0x2 */
-    u8 m_End;     /* 0x3 */
-    u16 m_Delay;  /* 0x4 */
-    u16 m_Time;   /* 0x6 */
+    u8 m_Flag;        /* 0x0 */
+    u8 m_Power;       /* 0x1 */
+    u8 m_Start;       /* 0x2 */
+    u8 m_End;         /* 0x3 */
+    u16 m_Delay;      /* 0x4 */
+    u16 m_Time;       /* 0x6 */
     u8 m_Unknown8[2]; /* 0x8 */
-    s16 m_Step;   /* 0xA in sixteenths */
-    s16 m_Sum;    /* 0xC */
+    s16 m_Step;       /* 0xA in sixteenths */
+    s16 m_Sum;        /* 0xC */
     u8 m_UnknownE[2]; /* 0xE */
 };
 
 /* GUESS: the name. The file with the programs for the other processor (IOP) */
 struct IRX_FILE {
     struct ENTRY {
-        char m_Name[16]; /* 0x00 */
-        u32 m_Offset;    /* 0x10 from the start of the file */
-        u32 m_Size;      /* 0x14 */
+        char m_Name[16];    /* 0x00 */
+        u32 m_Offset;       /* 0x10 from the start of the file */
+        u32 m_Size;         /* 0x14 */
         u8 field_0x18[0x8]; /* 0x18 */
     };
 
@@ -275,19 +275,19 @@ public:
     void Pad_act_all_stop();
     void replay();
 
-    u8 m_Buffer[scePadDmaBufferMax] __attribute__((aligned(64))); /* 0x000 */
-    PAD_DATA m_Data;         /* 0x100 */
-    u8 m_Unknown120[0x20];   /* 0x120 */
-    int m_State[2];          /* 0x140 */
-    PAD_SETUP m_Setup;       /* 0x148 */
-    PAD_ACT m_Act[ACT_NUM];  /* 0x160 */
-    u8 m_Motor[6];           /* 0x360 */
+    u8 m_Buffer[scePadDmaBufferMax] __attribute__((aligned(64)));  /* 0x000 */
+    PAD_DATA m_Data;                                               /* 0x100 */
+    u8 m_Unknown120[0x20];                                         /* 0x120 */
+    int m_State[2];                                                /* 0x140 */
+    PAD_SETUP m_Setup;                                             /* 0x148 */
+    PAD_ACT m_Act[ACT_NUM];                                        /* 0x160 */
+    u8 m_Motor[6];                                                 /* 0x360 */
     u8 m_Buffer2[scePadDmaBufferMax] __attribute__((aligned(64))); /* 0x380 */
-    PAD_DATA m_Data2;        /* 0x480 */
-    PAD_SETUP m_Setup2;      /* 0x4A0 */
-    u8 m_ActOn;              /* 0x4B8 the option for the vibration */
-    u8 m_Unknown4B9[7];      /* 0x4B9 */
-    IRX_FILE *m_pIrx;        /* 0x4C0 */
+    PAD_DATA m_Data2;                                              /* 0x480 */
+    PAD_SETUP m_Setup2;                                            /* 0x4A0 */
+    u8 m_ActOn;                                                    /* 0x4B8 the option for the vibration */
+    u8 m_Unknown4B9[7];                                            /* 0x4B9 */
+    IRX_FILE *m_pIrx;                                              /* 0x4C0 */
     /* size 0x500 */
 };
 

@@ -57,18 +57,18 @@ public:
     void setDownPos(f32 pos);
 
     /* GUESS: the names of the members */
-    u8 m_EmNo[EM_MAX]; /* 0x600 a ring; EM_NONE: free */
-    u8 m_OnNo;        /* 0x610 where the search for a free place begins */
-    u8 m_OffNo;       /* 0x611 the last that got off */
-    u8 m_EmNum;       /* 0x612 */
-    u8 m_DoorStep;    /* 0x613 DOOR_... */
-    u8 m_IsRise;      /* 0x614 it rises without waiting */
-    u8 m_OffNum;      /* 0x615 how many are to get off */
-    s16 m_WaitTimer;  /* 0x616 */
-    s16 m_DoorTimer;  /* 0x618 */
-    f32 m_GroundY;    /* 0x61C */
-    f32 m_DownPos;    /* 0x620 0: it is searched below the lift */
-    f32 m_UpPos;      /* 0x624 */
+    u8 m_EmNo[EM_MAX];  /* 0x600 a ring; EM_NONE: free */
+    u8 m_OnNo;          /* 0x610 where the search for a free place begins */
+    u8 m_OffNo;         /* 0x611 the last that got off */
+    u8 m_EmNum;         /* 0x612 */
+    u8 m_DoorStep;      /* 0x613 DOOR_... */
+    u8 m_IsRise;        /* 0x614 it rises without waiting */
+    u8 m_OffNum;        /* 0x615 how many are to get off */
+    s16 m_WaitTimer;    /* 0x616 */
+    s16 m_DoorTimer;    /* 0x618 */
+    f32 m_GroundY;      /* 0x61C */
+    f32 m_DownPos;      /* 0x620 0: it is searched below the lift */
+    f32 m_UpPos;        /* 0x624 */
     u32 m_RiseWaitTime; /* 0x628 */
     /* size 0x630 */
 };

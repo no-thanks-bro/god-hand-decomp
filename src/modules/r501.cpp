@@ -885,11 +885,11 @@ public:
         }
 
         cOmBase *m_pObj; /* 0x00 */
-        cVec m_Speed; /* 0x10 */
-        int m_Life;   /* 0x20 */
-        u8 m_IsDead;  /* 0x24 */
-        int m_Delay;  /* 0x28 frames until it can hit the scenery */
-        u8 m_IsHit;   /* 0x2C */
+        cVec m_Speed;    /* 0x10 */
+        int m_Life;      /* 0x20 */
+        u8 m_IsDead;     /* 0x24 */
+        int m_Delay;     /* 0x28 frames until it can hit the scenery */
+        u8 m_IsHit;      /* 0x2C */
         /* size 0x30 */
     };
 

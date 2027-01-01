@@ -48,39 +48,39 @@ struct FILTER_WORK {
         CLUT_NUM
     };
 
-    u64 m_Flag;                         /* 0x000 FLAG_... */
-    f32 m_DepthBlurNear;                /* 0x008 drawDepthBlur begins at this distance from the camera */
-    f32 m_DepthBlurFar;                 /* 0x00C and has its full strength from here on */
-    u8 m_AfterImageAlpha;               /* 0x010 strength of drawAfterImage */
-    u8 field_0x011;                     /* 0x011 */
-    u8 field_0x012;                     /* 0x012 */
-    CLUT_COLOR_SET_WORK m_BlurClut;     /* 0x014 how bright each brightness is in the picture of drawBlur */
+    u64 m_Flag;                           /* 0x000 FLAG_... */
+    f32 m_DepthBlurNear;                  /* 0x008 drawDepthBlur begins at this distance from the camera */
+    f32 m_DepthBlurFar;                   /* 0x00C and has its full strength from here on */
+    u8 m_AfterImageAlpha;                 /* 0x010 strength of drawAfterImage */
+    u8 field_0x011;                       /* 0x011 */
+    u8 field_0x012;                       /* 0x012 */
+    CLUT_COLOR_SET_WORK m_BlurClut;       /* 0x014 how bright each brightness is in the picture of drawBlur */
     CLUT_COLOR_SET_WORK m_Clut[CLUT_NUM]; /* 0x078 CLUT_... */
-    CLUT_COLOR_SET_WORK m_MonoClut;     /* 0x208 the colour for each brightness, for drawMonoClut; a scene does not touch it */
-    u8 field_0x26c;                     /* 0x26C */
-    u8 m_BlurNum;                       /* 0x26D drawBlur: how often it is spread again, each time twice as far */
-    s16 m_DepthBlur2Near;               /* 0x26E hundredths, the same for drawDepthBlur2 */
-    s16 m_DepthBlur2Far;                /* 0x270 hundredths; nothing is unsharp behind it */
-    u16 m_BlurDist;                     /* 0x272 drawBlur: how far the picture is moved */
-    CLUT_COLOR_SET_WORK field_0x274;    /* 0x274 */
+    CLUT_COLOR_SET_WORK m_MonoClut;       /* 0x208 the colour for each brightness, for drawMonoClut; a scene does not touch it */
+    u8 field_0x26c;                       /* 0x26C */
+    u8 m_BlurNum;                         /* 0x26D drawBlur: how often it is spread again, each time twice as far */
+    s16 m_DepthBlur2Near;                 /* 0x26E hundredths, the same for drawDepthBlur2 */
+    s16 m_DepthBlur2Far;                  /* 0x270 hundredths; nothing is unsharp behind it */
+    u16 m_BlurDist;                       /* 0x272 drawBlur: how far the picture is moved */
+    CLUT_COLOR_SET_WORK field_0x274;      /* 0x274 */
 };
 
 /* those of one part of a room; the members have the names of FILTER_WORK */
 struct ROOM_FILTER_DATA {
-    u64 m_Flag;                         /* 0x000 */
-    CLUT_COLOR_SET_WORK m_Clut[FILTER_WORK::CLUT_NUM];      /* 0x008 */
-    CLUT_COLOR_SET_WORK field_0x274;    /* 0x198 */
-    CLUT_COLOR_SET_WORK m_BlurClut;     /* 0x1FC */
-    f32 m_DepthBlurNear;                /* 0x260 */
-    f32 m_DepthBlurFar;                 /* 0x264 */
-    u8 field_0x26c;                     /* 0x268 */
-    u8 m_BlurNum;                       /* 0x269 */
-    u8 m_AfterImageAlpha;               /* 0x26A */
-    u8 field_0x26b;                     /* 0x26B */
-    s16 m_DepthBlur2Near;               /* 0x26C */
-    s16 m_DepthBlur2Far;                /* 0x26E */
-    u16 m_BlurDist;                     /* 0x270 */
-    u16 field_0x272b;                   /* 0x272 */
+    u64 m_Flag;                                        /* 0x000 */
+    CLUT_COLOR_SET_WORK m_Clut[FILTER_WORK::CLUT_NUM]; /* 0x008 */
+    CLUT_COLOR_SET_WORK field_0x274;                   /* 0x198 */
+    CLUT_COLOR_SET_WORK m_BlurClut;                    /* 0x1FC */
+    f32 m_DepthBlurNear;                               /* 0x260 */
+    f32 m_DepthBlurFar;                                /* 0x264 */
+    u8 field_0x26c;                                    /* 0x268 */
+    u8 m_BlurNum;                                      /* 0x269 */
+    u8 m_AfterImageAlpha;                              /* 0x26A */
+    u8 field_0x26b;                                    /* 0x26B */
+    s16 m_DepthBlur2Near;                              /* 0x26C */
+    s16 m_DepthBlur2Far;                               /* 0x26E */
+    u16 m_BlurDist;                                    /* 0x270 */
+    u16 field_0x272b;                                  /* 0x272 */
 };
 
 /* the file "FI2" of a room */

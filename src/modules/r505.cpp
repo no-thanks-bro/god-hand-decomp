@@ -59,7 +59,7 @@ public:
     }
 
     cOmb0 *m_pBall;               /* 0x00 */
-    cObj *m_pFloor[FLOOR_NUM];     /* 0x04 the pieces of the scenery that light up */
+    cObj *m_pFloor[FLOOR_NUM];    /* 0x04 the pieces of the scenery that light up */
     int m_BlinkCount;             /* 0x14 frames */
     f32 m_BlinkTime;              /* 0x18 frames from one light to the next, 0: dark */
     f32 m_Time;                   /* 0x1C seconds; it begins again after 13 */

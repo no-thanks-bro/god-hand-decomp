@@ -14,16 +14,16 @@ struct SES_FILE {
     char m_Name[4];         /* 0x00 "SES" */
     f32 m_Version;          /* 0x04 */
     int m_Id;               /* 0x08 */
-    u8 m_SetFlag;           /* 0x0C: the places are pointers already */
+    u8 m_SetFlag;           /* 0x0C the places are pointers already */
     SDE_ISS_FILE *m_pIss;   /* 0x10 */
     int field_0x14;         /* 0x14 */
-    SDE_LONG_HED *m_pLong;  /* 0x18: 0: no long sounds */
+    SDE_LONG_HED *m_pLong;  /* 0x18 0: no long sounds */
     int field_0x1c;         /* 0x1C */
-    u8 *m_pIop;             /* 0x20: what goes to the second processor; at the top: nothing */
+    u8 *m_pIop;             /* 0x20 what goes to the second processor; at the top: nothing */
     int m_IopSize;          /* 0x24 */
-    u8 *m_pSpu;             /* 0x28: the samples; at the top: none */
+    u8 *m_pSpu;             /* 0x28 the samples; at the top: none */
     int m_SpuSize;          /* 0x2C */
-    int m_AfsName;          /* 0x30: the file with the long sounds; 0: none */
+    int m_AfsName;          /* 0x30 the file with the long sounds; 0: none */
 };
 
 class cSeData {
@@ -91,13 +91,13 @@ public:
     void *m_pIop;          /* 0x18 */
     int m_SpuAdrs;         /* 0x1C */
     SDE_LONG_HED *m_pLong; /* 0x20 */
-    void *m_pPtInfo;       /* 0x24: what the ADX library keeps of the file with the long sounds */
+    void *m_pPtInfo;       /* 0x24 what the ADX library keeps of the file with the long sounds */
     int m_PtId;            /* 0x28 */
-    int m_No;              /* 0x2C: its number in cSnd */
+    int m_No;              /* 0x2C its number in cSnd */
     int m_IopSendId;       /* 0x30 */
     int m_SpuSendId;       /* 0x34 */
     int m_DvdId;           /* 0x38 eDvdId */
-    int m_Id;              /* 0x3C: of the enemy or the room */
+    int m_Id;              /* 0x3C of the enemy or the room */
 };
 
 #endif

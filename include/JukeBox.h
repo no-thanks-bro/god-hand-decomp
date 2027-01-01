@@ -57,19 +57,19 @@ public:
         m_Rno3 = 0;
     }
 
-    u8 m_Rno0;           /* 0x00 MOVE_... */
-    u8 m_Rno1;           /* 0x01 CURSOR_... */
-    u8 m_Rno2;           /* 0x02 */
-    u8 m_Rno3;           /* 0x03 */
-    u8 m_IsEnd;          /* 0x04 */
-    u8 m_IsFade;         /* 0x05 the music before is fading out */
-    int m_Wait;          /* 0x08 frames until the chosen music begins */
-    int m_Page;          /* 0x0C */
+    u8 m_Rno0;              /* 0x00 MOVE_... */
+    u8 m_Rno1;              /* 0x01 CURSOR_... */
+    u8 m_Rno2;              /* 0x02 */
+    u8 m_Rno3;              /* 0x03 */
+    u8 m_IsEnd;             /* 0x04 */
+    u8 m_IsFade;            /* 0x05 the music before is fading out */
+    int m_Wait;             /* 0x08 frames until the chosen music begins */
+    int m_Page;             /* 0x0C */
     int m_IsOpen[PAGE_NUM]; /* 0x10 the page is there */
-    int m_Cursor;        /* 0x20 */
-    eBgmReqNo m_BgmNo;   /* 0x24 BGM_REQ_ROOM: nothing was chosen yet */
-    cIDBase m_ID;        /* 0x30 */
-    void *m_pFile;       /* 0x80 */
+    int m_Cursor;           /* 0x20 */
+    eBgmReqNo m_BgmNo;      /* 0x24 BGM_REQ_ROOM: nothing was chosen yet */
+    cIDBase m_ID;           /* 0x30 */
+    void *m_pFile;          /* 0x80 */
     /* size 0x90 */
 };
 

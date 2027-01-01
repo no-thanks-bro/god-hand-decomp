@@ -444,91 +444,91 @@ public:
     };
 
     DMG_GIVE m_DmgGive[DMG_GIVE_NUM]; /* 0x05B0 */
-    int m_MoveType;          /* 0x05D8: 4: he moves slower, to where the stick points; nothing here sets it. GUESS: the name */
-    f32 field_0x5dc;         /* 0x05DC written together with m_MotionSpeed, nothing reads it */
-    u16 m_ComboCnt;          /* 0x05E0 the blow of the combination, cCoreSave::getCombo */
-    u16 m_ComboNo;           /* 0x05E2 the combination */
-    u16 m_AttackCnt;         /* 0x05E4: which hit of a blow with several ones, for PL_SKILL_POWER */
-    u16 m_IsAttackMark;      /* 0x05E6: SEQ_ATTACK was set in the frame before */
-    u32 m_Skill;             /* 0x05E8 GUESS: the names of these two; the number of the blow in pl_skill_power_tbl, 0x72 = none */
-    u32 m_SkillOld;          /* 0x05EC the one before */
-    s16 m_ComboWait;         /* 0x05F0: frames in which the combination can still go on */
-    u16 m_HandEffNo;         /* 0x05F2: the light of his arm that is on: 0 none, 1 weak, 3 the God Hand. GUESS: the name */
-    int m_DizzyPoint;        /* 0x05F4: by the blows at him, at 130 he is dizzy; 0 when m_DizzyTime has run down */
-    int m_DizzyTime;         /* 0x05F8: frames */
-    int m_PowerUpTime;       /* 0x05FC frames; as long as it runs his blows are stronger and no enemy can block. GUESS: the name */
-    f32 m_AttackRate;        /* 0x0600 GUESS: the name; the damage of a blow is multiplied by it */
-    f32 m_StickAngL;         /* 0x0604 the direction of the left stick against the camera, 0 = away from it */
-    f32 m_StickAngAbsL;      /* 0x0608 the same without its sign */
-    f32 m_StickPowL;         /* 0x060C how far it is pushed, the square of it */
-    f32 m_StickAngR;         /* 0x0610 the same three of the right stick */
-    f32 m_StickAngAbsR;      /* 0x0614 */
-    f32 m_StickPowR;         /* 0x0618 */
-    u8 m_StickPushL;         /* 0x061C 1: it is pushed since this frame */
-    u8 m_StickPushFullL;     /* 0x061D the same, pushed as far as it goes */
-    u8 m_StickPushR;         /* 0x061E */
-    u8 m_StickOnL;           /* 0x061F 1: it is pushed */
-    u8 m_StickOnR;           /* 0x0620 */
-    s8 m_PushSquare;         /* 0x0621 frames in which a press of the button still counts, also in the next five */
-    s8 m_PushTriangle;       /* 0x0622 */
-    s8 m_PushCross;          /* 0x0623 */
-    s8 m_PushR1;             /* 0x0624 */
-    s8 m_PushCircle;         /* 0x0625 */
-    s8 m_PushAction;         /* 0x0626 triangle, in the Japanese version cross */
-    s8 m_DoublePush;         /* 0x0627 GUESS: the left stick was pushed forward twice */
-    s8 m_DoublePushWait;     /* 0x0628 frames in which the second push counts */
-    cVec m_PosOld2;          /* 0x0630: the place before m_PosOld */
-    cGameObj *m_pTarget;     /* 0x0640 turnTarget */
-    cGameObj *m_pGodReelEm;  /* 0x0644 GUESS: the name; the enemy with the effect of setGodReelEffect */
-    s8 m_TargetTime;         /* 0x0648: frames until clearTarget() */
-    u8 m_IsAttackHit;        /* 0x0649 1: this blow has hit already */
-    cVec m_FloorMove;        /* 0x0650: setFloorMove, for his hair */
-    cVec m_ActionPos;        /* 0x0660: where the states 49, 50, 52 and 53 put him */
-    f32 m_ActionAngY;        /* 0x0670: the same, his direction; also of state 51 */
-    f32 m_WindPow;           /* 0x0674: how much his hair flies */
-    cDamageTake *m_pDmgTake; /* 0x0678 */
-    int m_DmgColl[4];        /* 0x067C the numbers of its shapes; off while m_DmgCollOffTime is not 0 */
-    pl01 *m_pHair;           /* 0x068C */
-    cEmBase *m_pNearEm;      /* 0x0690 the nearest enemy, first of those in front of him */
-    cEm00 *m_pCatchEm;       /* 0x0694 the enemy that holds him */
-    cOmWeapon *m_pWeapon;    /* 0x0698 what he holds, 0 = nothing */
-    cOmWeapon *m_pNextWeapon; /* 0x069C GUESS: the name; state 47 takes it into his hand */
-    cOmThrow *m_pThrowObj;   /* 0x06A0 */
-    cOmThrow *m_pNextThrowObj; /* 0x06A4: takeThrowObj takes this one when it is there */
-    cOmWeapon *m_pPaper;     /* 0x06A8 GUESS: the name; the model that setPaper gives him, 0 = none */
-    GP_KAGE_WORK m_Kage[2];  /* 0x06B0 */
-    MESH *m_pMeshGodHand;    /* 0x1550 "GH_00"; 0 in the costumes that hide it */
-    MESH *m_pMeshHandR[4];   /* 0x1554 "RH_00" to "RH_03" */
-    MESH *m_pMeshHandL[4];   /* 0x1564 "LH_00" to "LH_03" */
-    MESH *m_pMeshGodArm;     /* 0x1574 "GHA_00" */
+    int m_MoveType;                   /* 0x05D8 4: he moves slower, to where the stick points; nothing here sets it. GUESS: the name */
+    f32 field_0x5dc;                  /* 0x05DC written together with m_MotionSpeed, nothing reads it */
+    u16 m_ComboCnt;                   /* 0x05E0 the blow of the combination, cCoreSave::getCombo */
+    u16 m_ComboNo;                    /* 0x05E2 the combination */
+    u16 m_AttackCnt;                  /* 0x05E4 which hit of a blow with several ones, for PL_SKILL_POWER */
+    u16 m_IsAttackMark;               /* 0x05E6 SEQ_ATTACK was set in the frame before */
+    u32 m_Skill;                      /* 0x05E8 GUESS: the names of these two; the number of the blow in pl_skill_power_tbl, 0x72 = none */
+    u32 m_SkillOld;                   /* 0x05EC the one before */
+    s16 m_ComboWait;                  /* 0x05F0 frames in which the combination can still go on */
+    u16 m_HandEffNo;                  /* 0x05F2 the light of his arm that is on: 0 none, 1 weak, 3 the God Hand. GUESS: the name */
+    int m_DizzyPoint;                 /* 0x05F4 by the blows at him, at 130 he is dizzy; 0 when m_DizzyTime has run down */
+    int m_DizzyTime;                  /* 0x05F8 frames */
+    int m_PowerUpTime;                /* 0x05FC frames; as long as it runs his blows are stronger and no enemy can block. GUESS: the name */
+    f32 m_AttackRate;                 /* 0x0600 GUESS: the name; the damage of a blow is multiplied by it */
+    f32 m_StickAngL;                  /* 0x0604 the direction of the left stick against the camera, 0 = away from it */
+    f32 m_StickAngAbsL;               /* 0x0608 the same without its sign */
+    f32 m_StickPowL;                  /* 0x060C how far it is pushed, the square of it */
+    f32 m_StickAngR;                  /* 0x0610 the same three of the right stick */
+    f32 m_StickAngAbsR;               /* 0x0614 */
+    f32 m_StickPowR;                  /* 0x0618 */
+    u8 m_StickPushL;                  /* 0x061C 1: it is pushed since this frame */
+    u8 m_StickPushFullL;              /* 0x061D the same, pushed as far as it goes */
+    u8 m_StickPushR;                  /* 0x061E */
+    u8 m_StickOnL;                    /* 0x061F 1: it is pushed */
+    u8 m_StickOnR;                    /* 0x0620 */
+    s8 m_PushSquare;                  /* 0x0621 frames in which a press of the button still counts, also in the next five */
+    s8 m_PushTriangle;                /* 0x0622 */
+    s8 m_PushCross;                   /* 0x0623 */
+    s8 m_PushR1;                      /* 0x0624 */
+    s8 m_PushCircle;                  /* 0x0625 */
+    s8 m_PushAction;                  /* 0x0626 triangle, in the Japanese version cross */
+    s8 m_DoublePush;                  /* 0x0627 GUESS: the left stick was pushed forward twice */
+    s8 m_DoublePushWait;              /* 0x0628 frames in which the second push counts */
+    cVec m_PosOld2;                   /* 0x0630 the place before m_PosOld */
+    cGameObj *m_pTarget;              /* 0x0640 turnTarget */
+    cGameObj *m_pGodReelEm;           /* 0x0644 GUESS: the name; the enemy with the effect of setGodReelEffect */
+    s8 m_TargetTime;                  /* 0x0648 frames until clearTarget() */
+    u8 m_IsAttackHit;                 /* 0x0649 1: this blow has hit already */
+    cVec m_FloorMove;                 /* 0x0650 setFloorMove, for his hair */
+    cVec m_ActionPos;                 /* 0x0660 where the states 49, 50, 52 and 53 put him */
+    f32 m_ActionAngY;                 /* 0x0670 the same, his direction; also of state 51 */
+    f32 m_WindPow;                    /* 0x0674 how much his hair flies */
+    cDamageTake *m_pDmgTake;          /* 0x0678 */
+    int m_DmgColl[4];                 /* 0x067C the numbers of its shapes; off while m_DmgCollOffTime is not 0 */
+    pl01 *m_pHair;                    /* 0x068C */
+    cEmBase *m_pNearEm;               /* 0x0690 the nearest enemy, first of those in front of him */
+    cEm00 *m_pCatchEm;                /* 0x0694 the enemy that holds him */
+    cOmWeapon *m_pWeapon;             /* 0x0698 what he holds, 0 = nothing */
+    cOmWeapon *m_pNextWeapon;         /* 0x069C GUESS: the name; state 47 takes it into his hand */
+    cOmThrow *m_pThrowObj;            /* 0x06A0 */
+    cOmThrow *m_pNextThrowObj;        /* 0x06A4 takeThrowObj takes this one when it is there */
+    cOmWeapon *m_pPaper;              /* 0x06A8 GUESS: the name; the model that setPaper gives him, 0 = none */
+    GP_KAGE_WORK m_Kage[2];           /* 0x06B0 */
+    MESH *m_pMeshGodHand;             /* 0x1550 "GH_00"; 0 in the costumes that hide it */
+    MESH *m_pMeshHandR[4];            /* 0x1554 "RH_00" to "RH_03" */
+    MESH *m_pMeshHandL[4];            /* 0x1564 "LH_00" to "LH_03" */
+    MESH *m_pMeshGodArm;              /* 0x1574 "GHA_00" */
     /* what the states need, each for something else. GUESS: the names */
-    cVec m_WorkVec[2];       /* 0x1580 */
-    u8 field_0x15a0[0x10];   /* 0x15A0 */
-    int m_WorkI[4];          /* 0x15B0 */
-    f32 m_WorkF[4];          /* 0x15C0 */
-    f32 m_WorkTime;          /* 0x15D0 counts down in each frame */
-    cVec m_FallPos;          /* 0x15E0: from cSceAtManager::isHitFall */
-    f32 m_CamRate;           /* 0x15F0: how slowly the camera follows him, 0.88f, 0.7f or 0.5f, new in each frame */
-    int m_PlFlag;            /* 0x15F4 */
-    f32 m_CamDir;            /* 0x15F8 the direction of the camera */
-    f32 m_JoyDir;            /* 0x15FC that of the left stick, seen from the camera */
-    s8 m_StickOffTime;       /* 0x1600: this and the next three count down in each frame; 2 while he stands without the stick */
-    s8 m_WalkTime;           /* 0x1601: 2 while he walks */
-    s8 m_RunTime;            /* 0x1602: 2 while he runs */
-    s8 m_DmgCollOffTime;     /* 0x1603: m_DmgColl is off */
-    f32 m_Gravity;           /* 0x1604 */
-    f32 m_SpeedY;            /* 0x1608 of a fall */
-    int m_DownDamage;        /* 0x160C: what is left of the damage for the moment in which he hits the ground */
-    f32 m_DamageRate;        /* 0x1610 the damage of a blow is multiplied by it */
-    u8 m_WeaveNo;            /* 0x1614: which of its three motions R1_weave takes next */
-    s8 m_DodgeCnt;           /* 0x1615: blows that R1_weave dodged one after the other */
-    s16 m_DodgeTime;         /* 0x1616: frames in which the next one counts for m_DodgeCnt */
-    s16 m_SkillNoHitTime;    /* 0x1618: frames in which no blow hits him during R1_combo, by the skill. GUESS: the name */
-    eSndId m_AttackSe;       /* 0x161C the sound that ends with the blow. GUESS: the names of these two */
-    eSndId m_LoopSe;         /* 0x1620 */
-    u8 field_0x1624[0x20];   /* 0x1624 */
-    int m_PushLog[5];        /* 0x1644 addPushLog */
-    int m_PushLogTime;       /* 0x1658 */
+    cVec m_WorkVec[2];                  /* 0x1580 */
+    u8 field_0x15a0[0x10];              /* 0x15A0 */
+    int m_WorkI[4];                     /* 0x15B0 */
+    f32 m_WorkF[4];                     /* 0x15C0 */
+    f32 m_WorkTime;                     /* 0x15D0 counts down in each frame */
+    cVec m_FallPos;                     /* 0x15E0 from cSceAtManager::isHitFall */
+    f32 m_CamRate;                      /* 0x15F0 how slowly the camera follows him, 0.88f, 0.7f or 0.5f, new in each frame */
+    int m_PlFlag;                       /* 0x15F4 */
+    f32 m_CamDir;                       /* 0x15F8 the direction of the camera */
+    f32 m_JoyDir;                       /* 0x15FC that of the left stick, seen from the camera */
+    s8 m_StickOffTime;                  /* 0x1600 this and the next three count down in each frame; 2 while he stands without the stick */
+    s8 m_WalkTime;                      /* 0x1601 2 while he walks */
+    s8 m_RunTime;                       /* 0x1602 2 while he runs */
+    s8 m_DmgCollOffTime;                /* 0x1603 m_DmgColl is off */
+    f32 m_Gravity;                      /* 0x1604 */
+    f32 m_SpeedY;                       /* 0x1608 of a fall */
+    int m_DownDamage;                   /* 0x160C what is left of the damage for the moment in which he hits the ground */
+    f32 m_DamageRate;                   /* 0x1610 the damage of a blow is multiplied by it */
+    u8 m_WeaveNo;                       /* 0x1614 which of its three motions R1_weave takes next */
+    s8 m_DodgeCnt;                      /* 0x1615 blows that R1_weave dodged one after the other */
+    s16 m_DodgeTime;                    /* 0x1616 frames in which the next one counts for m_DodgeCnt */
+    s16 m_SkillNoHitTime;               /* 0x1618 frames in which no blow hits him during R1_combo, by the skill. GUESS: the name */
+    eSndId m_AttackSe;                  /* 0x161C the sound that ends with the blow. GUESS: the names of these two */
+    eSndId m_LoopSe;                    /* 0x1620 */
+    u8 field_0x1624[0x20];              /* 0x1624 */
+    int m_PushLog[5];                   /* 0x1644 addPushLog */
+    int m_PushLogTime;                  /* 0x1658 */
     cActionButtonUnit *m_pActionButton; /* 0x165C */
     /* of setAttack1 and setAttack2 */
     int m_AttackPart[2];     /* 0x1660 */

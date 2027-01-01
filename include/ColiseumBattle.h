@@ -80,16 +80,16 @@ public:
     void SetBonus(int isDisp, int gold);
     void SetMess(u16 type);
 
-    u32 m_Flag;                      /* 0x000 */
-    cIDBase m_ID;                    /* 0x010 */
-    CustomIDWork m_Parts[ID_NUM];    /* 0x060 */
-    int m_ReadyStep;                 /* 0x918 */
-    int m_ReadyTimer;                /* 0x91C */
-    int m_ClearStep;                 /* 0x920 */
-    int m_ClearTimer;                /* 0x924 */
-    int m_TimeOverStep;              /* 0x928 */
-    int m_TimeOverTimer;             /* 0x92C */
-    cIDBase m_MessID;                /* 0x930 */
+    u32 m_Flag;                       /* 0x000 */
+    cIDBase m_ID;                     /* 0x010 */
+    CustomIDWork m_Parts[ID_NUM];     /* 0x060 */
+    int m_ReadyStep;                  /* 0x918 */
+    int m_ReadyTimer;                 /* 0x91C */
+    int m_ClearStep;                  /* 0x920 */
+    int m_ClearTimer;                 /* 0x924 */
+    int m_TimeOverStep;               /* 0x928 */
+    int m_TimeOverTimer;              /* 0x92C */
+    cIDBase m_MessID;                 /* 0x930 */
     CustomIDWork m_Mess[ID_MESS_NUM]; /* 0x980 */
 };
 
@@ -243,24 +243,24 @@ public:
     void MoveBattle51();
     void AppearEm(u8 no); /* an enemy of the room comes into the battle */
 
-    u32 m_Flag;            /* 0x054 */
-    ColiseumBattleId m_Id; /* 0x060 */
-    COLISEUM_ENTRY m_Entry; /* 0xB60 */
-    int m_DeadNum;         /* 0xB88 */
-    int m_EmTotal;         /* 0xB8C the enemies that have come until now */
-    int m_EmNo;            /* 0xB90 the one that came last, for battles where they come again */
-    int m_BattleStep;      /* 0xB94 of MoveBattle01 and so on */
-    f32 m_Time;            /* 0xB98 what is left of the time, 30 for a second */
-    u8 field_0xb9c[0x4];   /* 0xB9C */
-    int m_BattleTimer;     /* 0xBA0 */
-    int m_Bonus;           /* 0xBA4 */
-    int m_BonusCount;      /* 0xBA8 */
-    u32 m_DeadFlag;        /* 0xBAC battle 16: which of the enemies are dead */
+    u32 m_Flag;                          /* 0x054 */
+    ColiseumBattleId m_Id;               /* 0x060 */
+    COLISEUM_ENTRY m_Entry;              /* 0xB60 */
+    int m_DeadNum;                       /* 0xB88 */
+    int m_EmTotal;                       /* 0xB8C the enemies that have come until now */
+    int m_EmNo;                          /* 0xB90 the one that came last, for battles where they come again */
+    int m_BattleStep;                    /* 0xB94 of MoveBattle01 and so on */
+    f32 m_Time;                          /* 0xB98 what is left of the time, 30 for a second */
+    u8 field_0xb9c[0x4];                 /* 0xB9C */
+    int m_BattleTimer;                   /* 0xBA0 */
+    int m_Bonus;                         /* 0xBA4 */
+    int m_BonusCount;                    /* 0xBA8 */
+    u32 m_DeadFlag;                      /* 0xBAC battle 16: which of the enemies are dead */
     cDamageGive *m_pFenceDmg[FENCE_NUM]; /* 0xBB0 */
-    u32 m_FenceDmgNum;     /* 0xBC8 those that were used in this frame */
-    cVec field_0xbd0[9];   /* 0xBD0 */
-    int field_0xc60;       /* 0xC60 */
-    cObj *m_pObj[OBJ_NUM]; /* 0xC64 */
+    u32 m_FenceDmgNum;                   /* 0xBC8 those that were used in this frame */
+    cVec field_0xbd0[9];                 /* 0xBD0 */
+    int field_0xc60;                     /* 0xC60 */
+    cObj *m_pObj[OBJ_NUM];               /* 0xC64 */
     /* size 0xCE0 */
 };
 

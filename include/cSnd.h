@@ -99,21 +99,21 @@ class cSescr;
 
 /* GUESS: the names */
 struct SE_AREA : public cSceHitArea {
-    int m_In;            /* 0x2C: what counts inside of it */
+    int m_In;            /* 0x2C what counts inside of it */
     int field_0x30;      /* 0x30 */
-    int m_Off;           /* 0x34: not looked at */
+    int m_Off;           /* 0x34 not looked at */
 };
 
 /* what a room says about its sounds (SEH). GUESS: the name */
 struct SE_HEAD {
-    char m_Name[4]; /* 0x00 */
-    f32 m_Version;  /* 0x04 */
-    u8 m_AreaNum;   /* 0x08 */
-    s8 m_AreaOut;   /* 0x09: what counts outside of all areas */
-    int m_MemSize;  /* 0x0C */
-    int m_EfxNo;    /* 0x10: cSnd::SetEfx */
+    char m_Name[4];     /* 0x00 */
+    f32 m_Version;      /* 0x04 */
+    u8 m_AreaNum;       /* 0x08 */
+    s8 m_AreaOut;       /* 0x09 what counts outside of all areas */
+    int m_MemSize;      /* 0x0C */
+    int m_EfxNo;        /* 0x10 cSnd::SetEfx */
     u8 field_0x14[0xC]; /* 0x14 */
-    SE_AREA m_Area[1];  /* 0x20: m_AreaNum of them, the last one counts first */
+    SE_AREA m_Area[1];  /* 0x20 m_AreaNum of them, the last one counts first */
 };
 
 /* an area of a room that changes the music. GUESS: the names of the members */
@@ -166,8 +166,8 @@ struct BGM_HIT : public cSceHitArea {
         f32 m_LevelTime; /* 0x38 */
         f32 m_AddVol;
     };
-    u8 m_IsAlone;        /* 0x3C: the other pieces are silent meanwhile */
-    u8 m_Group;          /* 0x3D: the piece goes on while the player is in another area of the group */
+    u8 m_IsAlone;        /* 0x3C the other pieces are silent meanwhile */
+    u8 m_Group;          /* 0x3D the piece goes on while the player is in another area of the group */
     u8 m_Ear;            /* 0x3E */
     u8 m_Shape;          /* 0x3F */
     f32 m_Pos0[3];       /* 0x40 */
@@ -183,8 +183,8 @@ struct BGM_HEAD {
     char m_Name[4];         /* 0x00 */
     f32 m_Version;          /* 0x04 */
     u16 m_HitNum;           /* 0x08 */
-    f32 m_VolAdd;           /* 0x0C: cSnd::m_DefVolAdd */
-    BGM_HIT m_Hit[1];       /* 0x10: m_HitNum of them */
+    f32 m_VolAdd;           /* 0x0C cSnd::m_DefVolAdd */
+    BGM_HIT m_Hit[1];       /* 0x10 m_HitNum of them */
 };
 
 /* GUESS: the names of both */
@@ -197,8 +197,8 @@ struct BGM_LEVEL {
 struct BGM_TRACK {
     int m_TrkNum;  /* 0x0 */
     int field_0x4; /* 0x4 */
-    int m_Top;     /* 0x8: GetBgmTrackVol, for level 0 */
-    f32 m_Time;    /* 0xC: frames of the change to another level */
+    int m_Top;     /* 0x8 GetBgmTrackVol, for level 0 */
+    f32 m_Time;    /* 0xC frames of the change to another level */
 };
 
 /* for a room, one line for each of its numbers. GUESS: the names of these three */
@@ -399,52 +399,52 @@ public:
     f32 *getListenerPos() { return m_ListenerPos; }
     sceVu0FVECTOR *getListenerMtx() { return m_ListenerMtx; }
 
-    f32 m_OutVol[3];       /* 0x000 GUESS: for the kinds of long sounds, 0 to 127 */
-    f32 m_OutVol2[3];      /* 0x00C GUESS: a second factor */
-    cBgm *m_pBgmTop;       /* 0x018 */
-    cSe *m_pSeTop;         /* 0x01C */
-    SE_HEAD *m_pSeHead;    /* 0x020 */
-    BGM_HEAD *m_pBgmHead;  /* 0x024 */
-    u32 *m_pSescrData;     /* 0x028 */
-    cSescr *m_pSescrTop;   /* 0x02C */
-    BGM_TBL *m_pBgmTbl;    /* 0x030 GUESS: the name */
-    cSe *m_pSe;            /* 0x034 */
-    cBgm *m_pBgm;          /* 0x038 */
-    cSeData *m_pSeData;    /* 0x03C */
-    cBgmData *m_pBgmData;  /* 0x040 */
-    int field_0x044;       /* 0x044 */
-    int field_0x048;       /* 0x048 */
-    u8 field_0x04c[0x4];   /* 0x04C */
-    u32 m_BgmAttr;         /* 0x050 */
-    u32 m_OldBgmAttr;      /* 0x054 */
-    u32 m_BgmDefAttr;      /* 0x058 */
-    u32 field_0x05c;       /* 0x05C */
-    f32 m_Vol[VOL_NUM];    /* 0x060: goes to m_VolEnd in steps */
-    f32 m_VolEnd[VOL_NUM]; /* 0x074 */
-    f32 m_VolAdd[VOL_NUM]; /* 0x088 */
-    f32 m_DefVol;          /* 0x09C: of the music, m_VolEnd without an area */
-    f32 m_DefVolAdd;       /* 0x0A0 */
-    int field_0x0a4;       /* 0x0A4 */
-    int field_0x0a8;       /* 0x0A8 */
-    u32 m_SuspendFlag;     /* 0x0AC SUSPEND_... */
-    u32 m_SuspendFlag2;    /* 0x0B0 GUESS: the same for the next frame */
+    f32 m_OutVol[3];             /* 0x000 GUESS: for the kinds of long sounds, 0 to 127 */
+    f32 m_OutVol2[3];            /* 0x00C GUESS: a second factor */
+    cBgm *m_pBgmTop;             /* 0x018 */
+    cSe *m_pSeTop;               /* 0x01C */
+    SE_HEAD *m_pSeHead;          /* 0x020 */
+    BGM_HEAD *m_pBgmHead;        /* 0x024 */
+    u32 *m_pSescrData;           /* 0x028 */
+    cSescr *m_pSescrTop;         /* 0x02C */
+    BGM_TBL *m_pBgmTbl;          /* 0x030 GUESS: the name */
+    cSe *m_pSe;                  /* 0x034 */
+    cBgm *m_pBgm;                /* 0x038 */
+    cSeData *m_pSeData;          /* 0x03C */
+    cBgmData *m_pBgmData;        /* 0x040 */
+    int field_0x044;             /* 0x044 */
+    int field_0x048;             /* 0x048 */
+    u8 field_0x04c[0x4];         /* 0x04C */
+    u32 m_BgmAttr;               /* 0x050 */
+    u32 m_OldBgmAttr;            /* 0x054 */
+    u32 m_BgmDefAttr;            /* 0x058 */
+    u32 field_0x05c;             /* 0x05C */
+    f32 m_Vol[VOL_NUM];          /* 0x060 goes to m_VolEnd in steps */
+    f32 m_VolEnd[VOL_NUM];       /* 0x074 */
+    f32 m_VolAdd[VOL_NUM];       /* 0x088 */
+    f32 m_DefVol;                /* 0x09C of the music, m_VolEnd without an area */
+    f32 m_DefVolAdd;             /* 0x0A0 */
+    int field_0x0a4;             /* 0x0A4 */
+    int field_0x0a8;             /* 0x0A8 */
+    u32 m_SuspendFlag;           /* 0x0AC SUSPEND_... */
+    u32 m_SuspendFlag2;          /* 0x0B0 GUESS: the same for the next frame */
     sceVu0FVECTOR m_ListenerPos; /* 0x0C0 */
-    f32 m_ListenerMtx[4][4]; /* 0x0D0 */
-    int m_ListenerKind;    /* 0x110 */
-    int field_0x114;       /* 0x114 */
-    int m_LevelBlk;        /* 0x118: SetBgmLevel, for this piece of music */
-    int m_LevelNo;         /* 0x11C */
-    int m_Level;           /* 0x120 */
-    f32 m_LevelTime;       /* 0x124 */
-    int m_RoomBgmNo;       /* 0x128: the piece of the room */
-    s16 field_0x12c;       /* 0x12C */
-    int m_EfxNo;           /* 0x130 */
-    int m_ChangeWait;      /* 0x134: frames until the next piece begins */
-    int m_RoomBgmWait;     /* 0x138: frames until MoveRoomBgm begins */
-    int m_BgmState;        /* 0x13C eBgmState */
-    int m_StopId[STOP_MAX]; /* 0x140 SeStop: faded out once more in the next frame */
-    SE_LOG m_SeLog[LOG_MAX]; /* 0x160 */
-    int m_SeLogNo;         /* 0x1E0 the last one */
+    f32 m_ListenerMtx[4][4];     /* 0x0D0 */
+    int m_ListenerKind;          /* 0x110 */
+    int field_0x114;             /* 0x114 */
+    int m_LevelBlk;              /* 0x118 SetBgmLevel, for this piece of music */
+    int m_LevelNo;               /* 0x11C */
+    int m_Level;                 /* 0x120 */
+    f32 m_LevelTime;             /* 0x124 */
+    int m_RoomBgmNo;             /* 0x128 the piece of the room */
+    s16 field_0x12c;             /* 0x12C */
+    int m_EfxNo;                 /* 0x130 */
+    int m_ChangeWait;            /* 0x134 frames until the next piece begins */
+    int m_RoomBgmWait;           /* 0x138 frames until MoveRoomBgm begins */
+    int m_BgmState;              /* 0x13C eBgmState */
+    int m_StopId[STOP_MAX];      /* 0x140 SeStop: faded out once more in the next frame */
+    SE_LOG m_SeLog[LOG_MAX];     /* 0x160 */
+    int m_SeLogNo;               /* 0x1E0 the last one */
 };
 
 extern cSnd Snd;

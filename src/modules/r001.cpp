@@ -77,11 +77,11 @@ public:
         TALK_NUM
     };
 
-    u8 m_PokerType;             /* 0x000 Poker::ePokerType of the table where the player stands */
-    u8 m_BlackJackType;         /* 0x001 BlackJack::eBlackJackType */
-    cOmBase *m_pItem0;          /* 0x004 things that can be picked up from further away */
-    cOmBase *m_pItem1;          /* 0x008 */
-    cOmBase *m_pItem2;          /* 0x00C */
+    u8 m_PokerType;              /* 0x000 Poker::ePokerType of the table where the player stands */
+    u8 m_BlackJackType;          /* 0x001 BlackJack::eBlackJackType */
+    cOmBase *m_pItem0;           /* 0x004 things that can be picked up from further away */
+    cOmBase *m_pItem1;           /* 0x008 */
+    cOmBase *m_pItem2;           /* 0x00C */
     cSceAtUnit m_Talk[TALK_NUM]; /* 0x010 */
 };
 

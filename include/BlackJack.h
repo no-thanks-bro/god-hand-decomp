@@ -365,23 +365,23 @@ public:
         return point >= POINT_BUST;
     }
 
-    int m_Type;                              /* 0x1630 eBlackJackType */
-    BlackJackCard m_Card[PACK_CARD_NUM];     /* 0x1634 */
+    int m_Type;                                  /* 0x1630 eBlackJackType */
+    BlackJackCard m_Card[PACK_CARD_NUM];         /* 0x1634 */
     BlackJackCard *m_pPlayerCard[HAND_CARD_NUM]; /* 0x17D4 */
     BlackJackCard *m_pDealerCard[HAND_CARD_NUM]; /* 0x17E8 */
-    u16 m_PlayerCardNum;                     /* 0x17FC */
-    u16 m_DealerCardNum;                     /* 0x17FE */
-    u32 m_Flag;                              /* 0x1800 */
-    int m_Step;                              /* 0x1804 */
-    u32 m_SubStep;                           /* 0x1808 */
-    int m_Timer;                             /* 0x180C */
-    int m_MaxBet;                            /* 0x1810 */
-    int m_Bet;                               /* 0x1814 */
-    int m_Prize;                             /* 0x1818 */
-    cCamera *m_pCamera;                      /* 0x181C */
-    u8 field_0x1820;                         /* 0x1820 */
-    s16 m_TestPlayerCard[HAND_CARD_NUM];     /* 0x1822 cards that are always dealt, or TEST_CARD_NONE */
-    s16 m_TestDealerCard[HAND_CARD_NUM];     /* 0x182C */
+    u16 m_PlayerCardNum;                         /* 0x17FC */
+    u16 m_DealerCardNum;                         /* 0x17FE */
+    u32 m_Flag;                                  /* 0x1800 */
+    int m_Step;                                  /* 0x1804 */
+    u32 m_SubStep;                               /* 0x1808 */
+    int m_Timer;                                 /* 0x180C */
+    int m_MaxBet;                                /* 0x1810 */
+    int m_Bet;                                   /* 0x1814 */
+    int m_Prize;                                 /* 0x1818 */
+    cCamera *m_pCamera;                          /* 0x181C */
+    u8 field_0x1820;                             /* 0x1820 */
+    s16 m_TestPlayerCard[HAND_CARD_NUM];         /* 0x1822 cards that are always dealt, or TEST_CARD_NONE */
+    s16 m_TestDealerCard[HAND_CARD_NUM];         /* 0x182C */
     /* size 0x1840 */
 };
 

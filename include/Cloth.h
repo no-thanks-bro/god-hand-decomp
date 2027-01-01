@@ -12,17 +12,17 @@ struct CLOTH_POINT {
     cVec m_Acc;           /* 0x20 */
     cVec m_Force;         /* 0x30 */
     f32 m_Mass;           /* 0x40 */
-    f32 m_InvMass;        /* 0x44: 1 / m_Mass */
-    u8 m_IsFix;           /* 0x48: 1 = it hangs on the object and does not move by itself */
+    f32 m_InvMass;        /* 0x44 1 / m_Mass */
+    u8 m_IsFix;           /* 0x48 1 = it hangs on the object and does not move by itself */
     /* size 0x50 */
 };
 
 struct CLOTH_SPRING {
-    CLOTH_POINT *m_pPoint[2]; /* 0x00: its ends */
-    f32 m_Power;              /* 0x08: the force for each unit that it is too long */
-    f32 m_Damping;            /* 0x0C: the force against the speed of the ends */
-    f32 m_Length;             /* 0x10: without a force */
-    u8 m_IsHit;               /* 0x14: 1 = the shapes of the objects are tested against it: only those of m_Type 1 */
+    CLOTH_POINT *m_pPoint[2]; /* 0x00 its ends */
+    f32 m_Power;              /* 0x08 the force for each unit that it is too long */
+    f32 m_Damping;            /* 0x0C the force against the speed of the ends */
+    f32 m_Length;             /* 0x10 without a force */
+    u8 m_IsHit;               /* 0x14 1 = the shapes of the objects are tested against it: only those of m_Type 1 */
     /* size 0x18 */
 };
 
@@ -75,14 +75,14 @@ public:
     void AddWind(const cVec &pos, f32 range, const cVec &dir, f32 power);
     CLOTH_POINT &getPoint(int x, int y) { return m_pPoint[y * (m_DivX + 1) + x]; }
 
-    int m_DivX;              /* 0x0000 */
-    int m_DivY;              /* 0x0004 */
-    int m_SpringNum;         /* 0x0008 */
-    int m_PushNum;           /* 0x000C */
-    CLOTH_POINT *m_pPoint;   /* 0x0010 */
-    CLOTH_SPRING *m_pSpring; /* 0x0014 */
+    int m_DivX;                  /* 0x0000 */
+    int m_DivY;                  /* 0x0004 */
+    int m_SpringNum;             /* 0x0008 */
+    int m_PushNum;               /* 0x000C */
+    CLOTH_POINT *m_pPoint;       /* 0x0010 */
+    CLOTH_SPRING *m_pSpring;     /* 0x0014 */
     CLOTH_PUSH m_Push[PUSH_MAX]; /* 0x0020 */
-    u8 field_0x1020[0x10];   /* 0x1020 */
+    u8 field_0x1020[0x10];       /* 0x1020 */
     /* size 0x1030 */
 } __attribute__((aligned(16)));
 

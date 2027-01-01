@@ -16,9 +16,9 @@ struct cEventSeqSe : public cEventSeq {
     u8 m_Flag;          /* 0x0B */
     s16 m_Blk;          /* 0x0C eSeBlk */
     s16 m_No;           /* 0x0E */
-    s16 m_Vol;          /* 0x10: cSe::m_ReqVol */
-    s16 m_Pan;          /* 0x12: cSe::m_ReqPan */
-    s16 m_IsPos;        /* 0x14: above 0: a position without a place */
+    s16 m_Vol;          /* 0x10 cSe::m_ReqVol */
+    s16 m_Pan;          /* 0x12 cSe::m_ReqPan */
+    s16 m_IsPos;        /* 0x14 above 0: a position without a place */
     u8 field_0x16[0xA]; /* 0x16 */
 };
 

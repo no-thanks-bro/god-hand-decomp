@@ -337,26 +337,26 @@ public:
         m_Game.SetPrize(HAND_TWO_PAIR, m_Bet ? m_Bet * RATE_TWO_PAIR : RATE_TWO_PAIR);
     }
 
-    int m_Type;                    /* 0x2E60 ePokerType */
-    PokerCard m_Card[PACK_CARD_NUM]; /* 0x2E64 */
+    int m_Type;                        /* 0x2E60 ePokerType */
+    PokerCard m_Card[PACK_CARD_NUM];   /* 0x2E64 */
     PokerCard *m_pCard[HAND_CARD_NUM]; /* 0x3004 the cards of the player */
-    PokerCard field_0x3018;        /* 0x3018 not used */
-    u32 m_Flag;                    /* 0x3020 */
-    u8 m_Step;                     /* 0x3024 */
-    u8 m_SubStep;                  /* 0x3025 */
-    int m_Wait;                    /* 0x3028 */
-    int m_Timer;                   /* 0x302C */
-    int m_MaxBet;                  /* 0x3030 */
-    int m_Bet;                     /* 0x3034 */
-    int m_Prize;                   /* 0x3038 */
-    int m_Cursor;                  /* 0x303C the card on which it stands */
-    int m_Select;                  /* 0x3040 */
-    bool m_IsHigh;                 /* 0x3044 the player says that the next card is higher */
-    u8 m_DoubleNum;                /* 0x3045 how often the player has won twice as much */
-    int m_Hand;                    /* 0x3048 GetHand() */
-    cCamera *m_pCamera;            /* 0x304C */
-    u8 field_0x3050;               /* 0x3050 */
-    s16 m_TestCard[HAND_CARD_NUM]; /* 0x3052 cards that are always dealt, or TEST_CARD_NONE */
+    PokerCard field_0x3018;            /* 0x3018 not used */
+    u32 m_Flag;                        /* 0x3020 */
+    u8 m_Step;                         /* 0x3024 */
+    u8 m_SubStep;                      /* 0x3025 */
+    int m_Wait;                        /* 0x3028 */
+    int m_Timer;                       /* 0x302C */
+    int m_MaxBet;                      /* 0x3030 */
+    int m_Bet;                         /* 0x3034 */
+    int m_Prize;                       /* 0x3038 */
+    int m_Cursor;                      /* 0x303C the card on which it stands */
+    int m_Select;                      /* 0x3040 */
+    bool m_IsHigh;                     /* 0x3044 the player says that the next card is higher */
+    u8 m_DoubleNum;                    /* 0x3045 how often the player has won twice as much */
+    int m_Hand;                        /* 0x3048 GetHand() */
+    cCamera *m_pCamera;                /* 0x304C */
+    u8 field_0x3050;                   /* 0x3050 */
+    s16 m_TestCard[HAND_CARD_NUM];     /* 0x3052 cards that are always dealt, or TEST_CARD_NONE */
     /* size 0x3060 */
 };
 

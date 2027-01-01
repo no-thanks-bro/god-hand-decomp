@@ -27,21 +27,21 @@ struct FONT_CHAR {
 };
 
 struct FONT_TABLE {
-    u16 num;           /* 0x0 */
-    u16 w;             /* 0x2 of the texture */
-    u16 h;             /* 0x4 */
-    u8 cellW;          /* 0x6 */
-    u8 cellH;          /* 0x7 */
+    u16 num;            /* 0x0 */
+    u16 w;              /* 0x2 of the texture */
+    u16 h;              /* 0x4 */
+    u8 cellW;           /* 0x6 */
+    u8 cellH;           /* 0x7 */
     FONT_CHAR chars[0]; /* 0x8 */
 };
 
 struct FONT_WORK {
-    TEX_PACK *m_pTex;    /* 0x0 */
+    TEX_PACK *m_pTex;     /* 0x0 */
     FONT_TABLE *m_pTable; /* 0x4 */
-    s16 m_W;             /* 0x8 of the texture */
-    s16 m_H;             /* 0xA */
-    s16 m_CellW;         /* 0xC */
-    s16 m_CellH;         /* 0xE */
+    s16 m_W;              /* 0x8 of the texture */
+    s16 m_H;              /* 0xA */
+    s16 m_CellW;          /* 0xC */
+    s16 m_CellH;          /* 0xE */
 };
 
 class cFont {

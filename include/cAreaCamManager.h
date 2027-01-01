@@ -46,13 +46,13 @@ struct AREA_CAM_HEAD {
         VERSION_1 = 1       /* this one ends before m_Height */
     };
 
-    u32 m_Magic;        /* 0x00 */
-    u32 m_Version;      /* 0x04 */
-    u32 m_Num;          /* 0x08 */
-    f32 m_Dist;         /* 0x0C outside of all areas */
-    f32 m_Angle;        /* 0x10 */
-    f32 m_Rate;         /* 0x14 */
-    f32 m_Height;       /* 0x18 */
+    u32 m_Magic;         /* 0x00 */
+    u32 m_Version;       /* 0x04 */
+    u32 m_Num;           /* 0x08 */
+    f32 m_Dist;          /* 0x0C outside of all areas */
+    f32 m_Angle;         /* 0x10 */
+    f32 m_Rate;          /* 0x14 */
+    f32 m_Height;        /* 0x18 */
     u8 field_0x1c[0x10]; /* 0x1C */
     /* size 0x2C */
 };

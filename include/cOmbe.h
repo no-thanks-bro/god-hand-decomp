@@ -74,16 +74,16 @@ public:
     void R0_die();
     void SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type);
 
-    cDamageGive *m_pDamageGive;       /* 0x600: the blow against the player */
+    cDamageGive *m_pDamageGive;       /* 0x600 the blow against the player */
     int m_DamageCollNo;               /* 0x604 */
-    cDamageGive *m_pDamageGiveOthers; /* 0x608: GUESS: against everybody else but the shooter */
+    cDamageGive *m_pDamageGiveOthers; /* 0x608 GUESS: against everybody else but the shooter */
     int m_DamageCollNoOthers;         /* 0x60C */
     OMBE_TYPE m_Type;                 /* 0x610 */
-    f32 m_HomingTime;                 /* 0x614: frames, how long it turns to the player */
-    f32 m_EffTimer;                   /* 0x618: frames until the next effect on the ground */
-    int m_EffNum;                     /* 0x61C: how many of them are left */
+    f32 m_HomingTime;                 /* 0x614 frames, how long it turns to the player */
+    f32 m_EffTimer;                   /* 0x618 frames until the next effect on the ground */
+    int m_EffNum;                     /* 0x61C how many of them are left */
     f32 m_SwingAng;                   /* 0x620 */
-    f32 m_LifeTime;                   /* 0x624: frames */
+    f32 m_LifeTime;                   /* 0x624 frames */
     f32 m_Gravity;                    /* 0x628 */
     cGameObj *m_pShooter;             /* 0x62C */
     /* size 0x630 */

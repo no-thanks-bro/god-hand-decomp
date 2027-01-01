@@ -42,10 +42,10 @@ public:
     cDamageTake *m_pDamage; /* 0x600 */
     cVec m_Speed;           /* 0x610 */
     f32 m_SpeedMax;         /* 0x620 */
-    f32 m_BounceRate;       /* 0x624: how much of its speed it keeps when it hits a wall */
-    f32 m_BrakeRate;        /* 0x628: the part of its speed that it loses in a frame */
-    u8 m_IsColl;            /* 0x62C: it has its collision and can be hit */
-    u8 m_IsRollSe;          /* 0x62D: the sound of the rolling is played */
+    f32 m_BounceRate;       /* 0x624 how much of its speed it keeps when it hits a wall */
+    f32 m_BrakeRate;        /* 0x628 the part of its speed that it loses in a frame */
+    u8 m_IsColl;            /* 0x62C it has its collision and can be hit */
+    u8 m_IsRollSe;          /* 0x62D the sound of the rolling is played */
     eSndId m_RollSeId;      /* 0x630 */
     /* size 0x640 */
 };

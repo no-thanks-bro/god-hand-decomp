@@ -68,12 +68,12 @@ public:
 
     cDamageTake *m_pDamageTake[POST_NUM]; /* 0x600 */
     cScrPiece m_Piece[PIECE_NUM];         /* 0x610 */
-    u32 m_BrokenFlag[1];                  /* 0xD90: a bit for each post and the board */
-    int m_BrokenNum;                      /* 0xD94: broken posts */
-    s16 m_Timer;                          /* 0xD98: frames */
+    u32 m_BrokenFlag[1];                  /* 0xD90 a bit for each post and the board */
+    int m_BrokenNum;                      /* 0xD94 broken posts */
+    s16 m_Timer;                          /* 0xD98 frames */
     s16 m_PostHp[POST_NUM];               /* 0xD9A */
-    s8 m_BreakPost;                       /* 0xD9E: the post that breaks */
-    u8 m_FirstBreak;                      /* 0xD9F: 1 while the first post breaks: its pieces fly further */
+    s8 m_BreakPost;                       /* 0xD9E the post that breaks */
+    u8 m_FirstBreak;                      /* 0xD9F 1 while the first post breaks: its pieces fly further */
     /* size 0xDA0 */
 };
 

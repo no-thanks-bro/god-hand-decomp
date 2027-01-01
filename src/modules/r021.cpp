@@ -134,8 +134,8 @@ struct STAGE_GOLD {
         int gold;   /* 0x4 */
     } m_Time[4];    /* 0x00 */
     struct {
-        s16 num;    /* 0x0 not more than so many */
-        int gold;   /* 0x4 */
+        s16 num;     /* 0x0 not more than so many */
+        int gold;    /* 0x4 */
     } m_Continue[5]; /* 0x20 */
     s16 m_EmRate[4]; /* 0x48 GUESS */
     s16 m_DeadMan;   /* 0x50 for each one that died */

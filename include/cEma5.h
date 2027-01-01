@@ -66,13 +66,13 @@ public:
     u32 m_EmaFlag;              /* 0x15A0 */
     f32 m_Gravity;              /* 0x15A4 */
     f32 m_FallSpeed;            /* 0x15A8 */
-    f32 m_Timer;                /* 0x15AC: 90 to 180 frames at the start, counted down; nothing reads it */
+    f32 m_Timer;                /* 0x15AC 90 to 180 frames at the start, counted down; nothing reads it */
     cOmItem *m_pItem;           /* 0x15B0 */
     MESH *m_pHandR[4];          /* 0x15B4 */
     MESH *m_pHandL[4];          /* 0x15C4 */
-    cVec m_HangPos;             /* 0x15E0: where the end of the loose part is */
+    cVec m_HangPos;             /* 0x15E0 where the end of the loose part is */
     f32 m_HangSpeed;            /* 0x15F0 */
-    u8 m_IsFadeOut;             /* 0x15F4: with EMA_FAR_FADE */
+    u8 m_IsFadeOut;             /* 0x15F4 with EMA_FAR_FADE */
     /* size 0x1600 */
 };
 

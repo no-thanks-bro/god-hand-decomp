@@ -21,8 +21,8 @@ struct DOOR_JUMP {
     f32 m_Pos[3];   /* 0x00 */
     f32 m_AngY;     /* 0x0C */
     u16 m_RoomNo;   /* 0x10 */
-    u8 m_DoorNo;    /* 0x12: the door of the next room at which the player comes out, 0xFF: none */
-    u8 m_Kind;      /* 0x13: GUESS: the name; KIND_... */
+    u8 m_DoorNo;    /* 0x12 the door of the next room at which the player comes out, 0xFF: none */
+    u8 m_Kind;      /* 0x13 GUESS: the name; KIND_... */
     u32 m_Flag;     /* 0x14 DOOR_... */
 };
 
@@ -54,7 +54,7 @@ public:
     cRoomJump m_RoomJump;   /* 0x34 */
     s8 m_Step;              /* 0x38 of jump() inside the room */
     s8 m_MapStep;           /* 0x39 of isJumpOk() */
-    u8 m_IsNoMap;           /* 0x3A: it opens without the map */
+    u8 m_IsNoMap;           /* 0x3A it opens without the map */
 };
 
 extern cDoor Door;

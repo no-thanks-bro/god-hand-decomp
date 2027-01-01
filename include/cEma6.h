@@ -172,22 +172,22 @@ public:
     void dispHands();
 
     GP_KAGE_WORK m_KageWork[2]; /* 0x670 */
-    SET_EM_DATA m_Set;          /* 0x1510: field_0x30 = the number of the motion */
+    SET_EM_DATA m_Set;          /* 0x1510 field_0x30 = the number of the motion */
     MESH *m_pHandR[4];          /* 0x1550 */
     MESH *m_pHandL[4];          /* 0x1560 */
     MESH *m_pHead[3];           /* 0x1570 */
     u8 field_0x157c[0x4];       /* 0x157C */
     MESH *m_pBody;              /* 0x1580 */
     MESH *m_pNoseMesh;          /* 0x1584 */
-    cVec m_HangPos;             /* 0x1590: where the end of the loose part is */
+    cVec m_HangPos;             /* 0x1590 where the end of the loose part is */
     f32 m_HangSpeed;            /* 0x15A0 */
     CLOTH_INFO m_Cloth;         /* 0x15B0 */
-    PEN_INFO *m_pPen;           /* 0x1630: PEN_NUM, by the number of the joint; 0 for a kind without cloth */
-    cOmWeapon *m_pWeapon;       /* 0x1634: in the hand */
-    cOmWeapon *m_pWeapon2[2];   /* 0x1638: one in each hand */
-    cOmWeapon *m_pWeaponBack;   /* 0x1640: on the back or the head, or OBJ_ID_OM7F in the hand */
+    PEN_INFO *m_pPen;           /* 0x1630 PEN_NUM, by the number of the joint; 0 for a kind without cloth */
+    cOmWeapon *m_pWeapon;       /* 0x1634 in the hand */
+    cOmWeapon *m_pWeapon2[2];   /* 0x1638 one in each hand */
+    cOmWeapon *m_pWeaponBack;   /* 0x1640 on the back or the head, or OBJ_ID_OM7F in the hand */
     cOmWeapon *m_pWeaponBody;   /* 0x1644 */
-    cOmWeapon *m_pWeaponLoop;   /* 0x1648: OBJ_ID_OM69 */
+    cOmWeapon *m_pWeaponLoop;   /* 0x1648 OBJ_ID_OM69 */
     cEm7a *m_pEm7a;             /* 0x164C */
     cEm53 *m_pEm53;             /* 0x1650 */
     cEm57 *m_pEm57;             /* 0x1654 */

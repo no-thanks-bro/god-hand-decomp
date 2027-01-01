@@ -33,11 +33,11 @@ public:
 
     cVec m_StartPos;            /* 0x600 */
     cVec m_Speed;               /* 0x610 */
-    cDamageGive *m_pDamageGive; /* 0x620: the blow of the explosion */
-    cDamageTake *m_pDamageTake; /* 0x624: it can be hit while it flies */
-    s16 m_Timer;                /* 0x628: frames */
-    eSndId m_SeId;              /* 0x62C: the sound of the flight */
-    bool m_IsStarted;           /* 0x630: false: the first flight begins sooner */
+    cDamageGive *m_pDamageGive; /* 0x620 the blow of the explosion */
+    cDamageTake *m_pDamageTake; /* 0x624 it can be hit while it flies */
+    s16 m_Timer;                /* 0x628 frames */
+    eSndId m_SeId;              /* 0x62C the sound of the flight */
+    bool m_IsStarted;           /* 0x630 false: the first flight begins sooner */
     /* size 0x640 */
 };
 

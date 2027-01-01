@@ -50,9 +50,9 @@ public:
     u8 isMove();
     void setOpenType(eOpenType type);
 
-    cVec m_Size;                         /* 0x600: of the collision */
-    cOmSub m_Sub;                        /* 0x610: the movement */
-    f32 m_OpenHeight;                    /* 0x770: how far it moves */
+    cVec m_Size;                         /* 0x600 of the collision */
+    cOmSub m_Sub;                        /* 0x610 the movement */
+    f32 m_OpenHeight;                    /* 0x770 how far it moves */
     u8 m_IsOpen;                         /* 0x774 */
     u8 m_IsMove;                         /* 0x775 */
     eOpenType m_OpenType;                /* 0x778 */

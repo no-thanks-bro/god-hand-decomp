@@ -74,10 +74,10 @@ struct DMA_TAG {
 /* A file of textures that carries its own packets for the transfer; ofsImage and ofsClut count from the start. */
 struct TEX_PACK {
     struct TEX {
-        int no;     /* 0x00 counted from the first texture of the file */
-        u32 clutNum; /* 0x04 palettes */
+        int no;         /* 0x00 counted from the first texture of the file */
+        u32 clutNum;    /* 0x04 palettes */
         sceGsTex0 tex0; /* 0x08 */
-        u64 tex1;   /* 0x10 */
+        u64 tex1;       /* 0x10 */
     };
 
     /* a transfer: qwc and place (from the start of the tags) at first, then a tag */

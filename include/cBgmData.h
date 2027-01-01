@@ -47,7 +47,7 @@ public:
     cHeap *m_pHeap;        /* 0x08 */
     SDE_LONG_HED *m_pHead; /* 0x0C */
     SDE_LONG_TBL *m_pTbl;  /* 0x10 */
-    void *m_pPtInfo;       /* 0x14: what the ADX library keeps of the file with the music */
+    void *m_pPtInfo;       /* 0x14 what the ADX library keeps of the file with the music */
     int m_PtId;            /* 0x18 */
     int m_DvdId;           /* 0x1C eDvdId */
     int m_No;              /* 0x20; -1: m_Name counts */

@@ -144,9 +144,9 @@ struct EST_DATA {
         } m_ScaleLimit;      /* SCALE_TYPE_ADD */
         ESP_KEY m_ScaleKey[4]; /* 0x028 SCALE_TYPE_KEY */
         struct {
-            f32 add[2];      /* 0x028 */
-            f32 addKeep[2];  /* 0x030 */
-            s16 swing[2];    /* 0x038 */
+            f32 add[2];        /* 0x028 */
+            f32 addKeep[2];    /* 0x030 */
+            s16 swing[2];      /* 0x038 */
             s16 swingSpeed[2]; /* 0x03C */
         } m_ScaleSwing;      /* SCALE_TYPE_SWING */
     };
@@ -603,23 +603,23 @@ public:
         return rate;
     }
 
-    u8 field_0x100[0x1];  /* 0x100 */
-    s8 m_Layer;           /* 0x101 -2 to 4: the place in the drawing list, the highest is drawn last; below 3 it counts only without FLAG_DEPTH */
-    u8 m_EspId;           /* 0x102 eEspId */
-    s8 m_DetachFrame;     /* 0x103 at this m_PatNo it leaves its parent, below 0: never */
-    int m_ParamFlag;      /* 0x104 tagEFF_PARAM::m_Flag */
-    cObj *m_pOwner;       /* 0x108 with m_OwnerId for KillEffect */
-    int m_OwnerId;        /* 0x10C */
-    EST_DATA *m_pEst;     /* 0x110 */
-    cObj *m_pObj;         /* 0x114 the object it belongs to, may be 0 */
-    void *m_pTim2;        /* 0x118 */
-    int m_Flag;           /* 0x11C eFlag */
+    u8 field_0x100[0x1];     /* 0x100 */
+    s8 m_Layer;              /* 0x101 -2 to 4: the place in the drawing list, the highest is drawn last; below 3 it counts only without FLAG_DEPTH */
+    u8 m_EspId;              /* 0x102 eEspId */
+    s8 m_DetachFrame;        /* 0x103 at this m_PatNo it leaves its parent, below 0: never */
+    int m_ParamFlag;         /* 0x104 tagEFF_PARAM::m_Flag */
+    cObj *m_pOwner;          /* 0x108 with m_OwnerId for KillEffect */
+    int m_OwnerId;           /* 0x10C */
+    EST_DATA *m_pEst;        /* 0x110 */
+    cObj *m_pObj;            /* 0x114 the object it belongs to, may be 0 */
+    void *m_pTim2;           /* 0x118 */
+    int m_Flag;              /* 0x11C eFlag */
     ESP_CONTROL *m_pControl; /* 0x120 may be 0 */
-    f32 m_Speed[3];       /* 0x124 added to the place in each frame */
-    f32 m_SpeedKeep;      /* 0x130 m_Speed is multiplied by it in each frame */
-    f32 m_Accel[3];       /* 0x134 added to m_Speed in each frame */
-    u8 m_ScaleType;       /* 0x140 eScaleType */
-    u8 m_SpeedType;       /* 0x141 EST_DATA::m_SpeedType, 1: m_Accel turns with the parent, too */
+    f32 m_Speed[3];          /* 0x124 added to the place in each frame */
+    f32 m_SpeedKeep;         /* 0x130 m_Speed is multiplied by it in each frame */
+    f32 m_Accel[3];          /* 0x134 added to m_Speed in each frame */
+    u8 m_ScaleType;          /* 0x140 eScaleType */
+    u8 m_SpeedType;          /* 0x141 EST_DATA::m_SpeedType, 1: m_Accel turns with the parent, too */
     /* 0x144 how the size changes, x and y. GUESS: all names */
     union {
         struct {
@@ -637,7 +637,7 @@ public:
             f32 addKeep[2];     /* add is multiplied by it in each frame */
             s16 swing[2];       /* in hundredths */
             s16 swingSpeed[2];
-            s16 swingAng[2];    /* 0x800: a full turn */
+            s16 swingAng[2];    /* 0x800 a full turn */
         } m_ScaleSwing;         /* SCALE_TYPE_SWING */
         u8 field_0x144[0x34];
     };
@@ -650,7 +650,7 @@ public:
     /* 0x198 how the colour changes. GUESS: all names */
     union {
         struct {
-            ESP_KEY alpha[4]; /* 0x198 */
+            ESP_KEY alpha[4];       /* 0x198 */
             ESP_COLOR_KEY color[4]; /* 0x1B8 */
         } m_ColorKey;           /* COLOR_TYPE_KEY */
         struct {
@@ -661,39 +661,39 @@ public:
         } m_ColorFade;          /* COLOR_TYPE_FADE */
     };
     ESP_COLOR m_BaseColor; /* 0x1F8 1 at first, like m_Color */
-    f32 m_ColorRand;      /* 0x208 above 0: m_BaseColor stays */
-    u8 m_Tint[4];         /* 0x20C */
-    f32 m_WidthRate;      /* 0x210 the picture is so much wider than high */
-    f32 m_PivotX;         /* 0x214 the point of the picture that lies at the place of the effect */
-    f32 m_PivotY;         /* 0x218 */
-    u8 field_0x21c[0x4];  /* 0x21C */
-    u32 m_RandSeed;       /* 0x220 */
-    u16 m_Frame;          /* 0x224 whole part of m_FrameCnt */
-    f32 m_FrameCnt;       /* 0x228 */
-    u16 m_EndFrame;       /* 0x22C 0: no end */
-    s16 m_PatNo;          /* 0x22E picture that is shown, whole part of m_PatCnt */
-    s16 m_OldPatNo;       /* 0x230 */
-    f32 m_PatCnt;         /* 0x234 */
-    s16 m_PatNum;         /* 0x238 0 or less: no end */
-    s16 m_DataType;       /* 0x23A eEffDataType */
-    u16 m_EffId;          /* 0x23C eEffId */
-    u8 field_0x23e;       /* 0x23E ? */
-    s8 m_PicFrame;        /* 0x23F so many frames each picture is shown */
-    f32 m_PicCnt;         /* 0x240 */
-    s8 m_PatPicNo;        /* 0x244 number of the picture in the texture */
-    u8 m_PatCols;         /* 0x245 pictures beside each other in the texture */
-    u8 m_PatRows;         /* 0x246 pictures below each other */
-    u8 m_BlendId;         /* 0x247 how it is mixed with the picture */
-    u8 field_0x248[0x1];  /* 0x248 */
-    s8 m_PointNum;        /* 0x249 points of a strip (espStrip) */
-    u8 m_NearFade;        /* 0x24A nearer than this (in 2 units of the depth list) it is not drawn, 0: always */
-    u8 m_FadeWidth;       /* 0x24B so far before m_NearFade and m_FarFade it gets fainter */
-    u8 m_VanishFrame;     /* 0x24C 0: does not vanish */
-    u8 m_VanishCnt;       /* 0x24D whole part of m_VanishTimer */
-    f32 m_VanishTimer;    /* 0x250 */
-    f32 m_DepthOffset;    /* 0x254 so far behind its place it is drawn */
-    f32 m_SubFlickAng;    /* 0x258 */
-    void *m_pTim2Sub;     /* 0x25C */
+    f32 m_ColorRand;       /* 0x208 above 0: m_BaseColor stays */
+    u8 m_Tint[4];          /* 0x20C */
+    f32 m_WidthRate;       /* 0x210 the picture is so much wider than high */
+    f32 m_PivotX;          /* 0x214 the point of the picture that lies at the place of the effect */
+    f32 m_PivotY;          /* 0x218 */
+    u8 field_0x21c[0x4];   /* 0x21C */
+    u32 m_RandSeed;        /* 0x220 */
+    u16 m_Frame;           /* 0x224 whole part of m_FrameCnt */
+    f32 m_FrameCnt;        /* 0x228 */
+    u16 m_EndFrame;        /* 0x22C 0: no end */
+    s16 m_PatNo;           /* 0x22E picture that is shown, whole part of m_PatCnt */
+    s16 m_OldPatNo;        /* 0x230 */
+    f32 m_PatCnt;          /* 0x234 */
+    s16 m_PatNum;          /* 0x238 0 or less: no end */
+    s16 m_DataType;        /* 0x23A eEffDataType */
+    u16 m_EffId;           /* 0x23C eEffId */
+    u8 field_0x23e;        /* 0x23E ? */
+    s8 m_PicFrame;         /* 0x23F so many frames each picture is shown */
+    f32 m_PicCnt;          /* 0x240 */
+    s8 m_PatPicNo;         /* 0x244 number of the picture in the texture */
+    u8 m_PatCols;          /* 0x245 pictures beside each other in the texture */
+    u8 m_PatRows;          /* 0x246 pictures below each other */
+    u8 m_BlendId;          /* 0x247 how it is mixed with the picture */
+    u8 field_0x248[0x1];   /* 0x248 */
+    s8 m_PointNum;         /* 0x249 points of a strip (espStrip) */
+    u8 m_NearFade;         /* 0x24A nearer than this (in 2 units of the depth list) it is not drawn, 0: always */
+    u8 m_FadeWidth;        /* 0x24B so far before m_NearFade and m_FarFade it gets fainter */
+    u8 m_VanishFrame;      /* 0x24C 0: does not vanish */
+    u8 m_VanishCnt;        /* 0x24D whole part of m_VanishTimer */
+    f32 m_VanishTimer;     /* 0x250 */
+    f32 m_DepthOffset;     /* 0x254 so far behind its place it is drawn */
+    f32 m_SubFlickAng;     /* 0x258 */
+    void *m_pTim2Sub;      /* 0x25C */
     /* the circle around its path, see EST_DATA::m_OrbitSize. GUESS: the names */
     f32 m_OrbitAng[3];    /* 0x260 */
     f32 m_OrbitScale;     /* 0x26C */
@@ -720,8 +720,8 @@ extern sceVu0FVECTOR g_EspCenter;    /* 0x61B700 its middle on the screen */
 extern sceVu0FVECTOR g_EspOrigin;    /* 0x61B710 */
 extern sceVu0FVECTOR g_EspPlace[4];  /* 0x61B720 its corners: around the middle, then on the screen */
 extern sceVu0IVECTOR g_EspCorner[4]; /* 0x61B760 the place of each corner on the screen */
-extern u16 *g_pEspGifTag; /* 0x61B7A0 the open GIF tag of a packet, or 0. GUESS: the names of both */
-extern f32 g_EspCornerQ[4]; /* 0x61B7A8 1 / w of the four corners */
+extern u16 *g_pEspGifTag;            /* 0x61B7A0 the open GIF tag of a packet, or 0. GUESS: the names of both */
+extern f32 g_EspCornerQ[4];          /* 0x61B7A8 1 / w of the four corners */
 
 /* a packet that copies the picture as it is so far to addr (in the memory of the GS). GUESS: the name */
 void addScreenCopy(eOtType type, u32 no, u32 addr);

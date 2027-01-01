@@ -119,32 +119,32 @@ public:
         m_HistoryNum = 0;
     }
 
-    SCREEN m_Screen[SUB_SCR_NUM];      /* 0x000 */
-    eSubScrId m_Id;                    /* 0x048 the one that is open */
-    eSubScrId m_NextId;                /* 0x04C */
-    s16 m_Step;                        /* 0x050 */
-    s16 m_SubStep;                     /* 0x052 */
-    u8 field_0x054[0xC];               /* 0x054 */
-    cSubScrMenu m_Menu;                /* 0x060 */
-    cSubScrWaza m_Waza;                /* 0x310 */
-    cSubScrGodReel m_GodReel;          /* 0x620 */
-    cSubScrMap m_Map;                  /* 0x730 */
-    cSubScrOption m_Option;            /* 0x880 */
-    cSubScrOptionT m_OptionT;          /* 0x9C0 */
-    cSubScrBonus m_Bonus;              /* 0xAE0 */
+    SCREEN m_Screen[SUB_SCR_NUM];       /* 0x000 */
+    eSubScrId m_Id;                     /* 0x048 the one that is open */
+    eSubScrId m_NextId;                 /* 0x04C */
+    s16 m_Step;                         /* 0x050 */
+    s16 m_SubStep;                      /* 0x052 */
+    u8 field_0x054[0xC];                /* 0x054 */
+    cSubScrMenu m_Menu;                 /* 0x060 */
+    cSubScrWaza m_Waza;                 /* 0x310 */
+    cSubScrGodReel m_GodReel;           /* 0x620 */
+    cSubScrMap m_Map;                   /* 0x730 */
+    cSubScrOption m_Option;             /* 0x880 */
+    cSubScrOptionT m_OptionT;           /* 0x9C0 */
+    cSubScrBonus m_Bonus;               /* 0xAE0 */
     cSubScrShopEntrance m_ShopEntrance; /* 0xBA0 */
-    cSubScrShopMain m_ShopMain;        /* 0xC40 */
-    classFADE::COLOR m_FadeColor;      /* 0xED0 */
-    u8 m_FadeStep;                     /* 0xED4 */
-    int m_FadeCount;                   /* 0xED8 */
-    u8 m_Flag;                         /* 0xEDC */
-    s8 m_ShopNo;                       /* 0xEDD cSubScrShopEntrance::SELECT_...: which side of the shop */
-    u32 m_StopFlag;                    /* 0xEE0 what Sys had before the first screen */
-    u32 m_StopFlag2;                   /* 0xEE4 */
-    eSubScrId m_History[SUB_SCR_NUM];  /* 0xEE8 the screens that were left to open the next one */
-    u8 m_HistoryMode[SUB_SCR_NUM];     /* 0xF0C the m_Mode of each */
-    u8 m_HistoryNum;                   /* 0xF15 */
-    classFADE::COLOR m_BgColor;        /* 0xF18 GUESS: what Sys had before the film */
+    cSubScrShopMain m_ShopMain;         /* 0xC40 */
+    classFADE::COLOR m_FadeColor;       /* 0xED0 */
+    u8 m_FadeStep;                      /* 0xED4 */
+    int m_FadeCount;                    /* 0xED8 */
+    u8 m_Flag;                          /* 0xEDC */
+    s8 m_ShopNo;                        /* 0xEDD cSubScrShopEntrance::SELECT_...: which side of the shop */
+    u32 m_StopFlag;                     /* 0xEE0 what Sys had before the first screen */
+    u32 m_StopFlag2;                    /* 0xEE4 */
+    eSubScrId m_History[SUB_SCR_NUM];   /* 0xEE8 the screens that were left to open the next one */
+    u8 m_HistoryMode[SUB_SCR_NUM];      /* 0xF0C the m_Mode of each */
+    u8 m_HistoryNum;                    /* 0xF15 */
+    classFADE::COLOR m_BgColor;         /* 0xF18 GUESS: what Sys had before the film */
     /* size 0xF20 */
 };
 

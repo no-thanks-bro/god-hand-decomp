@@ -13,10 +13,10 @@ public:
     virtual void Trans();
     bool isCameraNear();
 
-    s16 m_TimeY;   /* 0x2B0 frames, -1: as long as the effect is there */
-    s16 m_TimeX;   /* 0x2B2 */
+    s16 m_TimeY;         /* 0x2B0 frames, -1: as long as the effect is there */
+    s16 m_TimeX;         /* 0x2B2 */
     u8 field_0x2b4[0x4]; /* 0x2B4 */
-    f32 m_Range;   /* 0x2B8 0: everywhere */
+    f32 m_Range;         /* 0x2B8 0: everywhere */
     /* size 0x2C0 */
 };
 

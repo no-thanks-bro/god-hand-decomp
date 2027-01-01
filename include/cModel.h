@@ -53,7 +53,7 @@ struct SCR_HEADER {
     u8 field_0x00[0x8];  /* 0x00 */
     u16 m_MeshNum;       /* 0x08 */
     u8 field_0x0a[0x6];  /* 0x0A */
-    u32 m_MeshOffset[1]; /* 0x10: m_MeshNum of them */
+    u32 m_MeshOffset[1]; /* 0x10 m_MeshNum of them */
 };
 
 /* Which other textures a model may wear. GUESS: the names */
@@ -230,43 +230,43 @@ public:
         f32 m_Mtx[SKIN_PARTS_MAX][4][4]; /* 0x10 */
     };
 
-    PACKET *m_pPacket[2];    /* 0x220: for even and odd frames */
-    MTX_PACKET *m_pMtxPacket[2]; /* 0x228 */
-    SKIN_PACKET *m_pSkinPacket[2]; /* 0x230: 0 without weights */
-    void *m_pPacketMem;      /* 0x238: the block of the heap with the packets */
-    cVec m_Color;            /* 0x240 GUESS: four factors, 1.0f at first */
-    u32 m_ModelFlag;         /* 0x250 */
-    u32 m_TransFlag;         /* 0x254 */
-    int m_IKFlag;            /* 0x258: IK_... */
-    MESH *m_pMesh;           /* 0x25C: the first one */
-    cBoundingBox m_Box;      /* 0x260 */
-    cParts **m_ppParts;      /* 0x278 */
-    f32 m_BlendRate;         /* 0x27C: how much of m_BlendMtx counts, 0 = nothing */
+    PACKET *m_pPacket[2];           /* 0x220 for even and odd frames */
+    MTX_PACKET *m_pMtxPacket[2];    /* 0x228 */
+    SKIN_PACKET *m_pSkinPacket[2];  /* 0x230 0 without weights */
+    void *m_pPacketMem;             /* 0x238 the block of the heap with the packets */
+    cVec m_Color;                   /* 0x240 GUESS: four factors, 1.0f at first */
+    u32 m_ModelFlag;                /* 0x250 */
+    u32 m_TransFlag;                /* 0x254 */
+    int m_IKFlag;                   /* 0x258 IK_... */
+    MESH *m_pMesh;                  /* 0x25C the first one */
+    cBoundingBox m_Box;             /* 0x260 */
+    cParts **m_ppParts;             /* 0x278 */
+    f32 m_BlendRate;                /* 0x27C how much of m_BlendMtx counts, 0 = nothing */
     const SCR_HEADER *m_pScrHeader; /* 0x280 */
-    u32 m_TexFile;           /* 0x284 the file of the textures */
-    u8 *m_pMeshBuf;          /* 0x288 setScrollMesh() builds the packets of a mesh in it */
-    void *m_pExtraPacket[2][2]; /* 0x28C: [no][frame], more packets for the drawing lists, 0 = none */
-    int field_0x29c[2][2];   /* 0x29C */
-    s16 m_OtNo;              /* 0x2AC: the entry of the list, by the distance to the camera */
-    s16 m_FadeFar;           /* 0x2AE: the entry where nothing is left to see */
-    u8 m_FadeWidth;          /* 0x2B0: how many entries before that it begins to fade */
-    u8 m_MeshNum;            /* 0x2B1 */
-    u16 m_FarMeshNo;         /* 0x2B2: the entry behind which MESH_INFO::FAR_MESH is drawn */
-    u8 m_PartsNum;           /* 0x2B4 */
-    s8 m_OtOffset;           /* 0x2B5: added to m_OtNo */
-    u8 m_Alpha;              /* 0x2B6: 0xFF: fully visible, also in the next ones */
-    u8 m_AlphaFar;           /* 0x2B7: by m_FadeFar */
-    f32 m_FadeNear;          /* 0x2B8: how near to the camera the model begins to fade; 0 = never */
-    u8 m_AlphaNear;          /* 0x2BC: by m_FadeNear */
-    u8 m_FogType;            /* 0x2BD: FOG_TYPE_... */
-    u8 m_PrgNo;              /* 0x2BE: the program that draws the model */
-    int m_OtType;            /* 0x2C0: eOtType; OT_NUM: chosen by the mesh */
-    int m_TexType;           /* 0x2C4: cVram::TYPE_...: when its textures are loaded into the memory of the drawing hardware */
-    cHeap *m_pHeap;          /* 0x2C8 */
-    u8 m_LightAreaNo;        /* 0x2CC */
-    u8 m_LightNo[3];         /* 0x2CD: the strongest lights in this frame, 0xFF: none */
-    u32 m_IdFlag;            /* 0x2D0: the group of the number of the object as one bit; the lights ask for it */
-    u8 m_TexExchange[0x10];  /* 0x2D4: another number for each texture, 0xFF: none */
+    u32 m_TexFile;                  /* 0x284 the file of the textures */
+    u8 *m_pMeshBuf;                 /* 0x288 setScrollMesh() builds the packets of a mesh in it */
+    void *m_pExtraPacket[2][2];     /* 0x28C [no][frame], more packets for the drawing lists, 0 = none */
+    int field_0x29c[2][2];          /* 0x29C */
+    s16 m_OtNo;                     /* 0x2AC the entry of the list, by the distance to the camera */
+    s16 m_FadeFar;                  /* 0x2AE the entry where nothing is left to see */
+    u8 m_FadeWidth;                 /* 0x2B0 how many entries before that it begins to fade */
+    u8 m_MeshNum;                   /* 0x2B1 */
+    u16 m_FarMeshNo;                /* 0x2B2 the entry behind which MESH_INFO::FAR_MESH is drawn */
+    u8 m_PartsNum;                  /* 0x2B4 */
+    s8 m_OtOffset;                  /* 0x2B5 added to m_OtNo */
+    u8 m_Alpha;                     /* 0x2B6 0xFF: fully visible, also in the next ones */
+    u8 m_AlphaFar;                  /* 0x2B7 by m_FadeFar */
+    f32 m_FadeNear;                 /* 0x2B8 how near to the camera the model begins to fade; 0 = never */
+    u8 m_AlphaNear;                 /* 0x2BC by m_FadeNear */
+    u8 m_FogType;                   /* 0x2BD FOG_TYPE_... */
+    u8 m_PrgNo;                     /* 0x2BE the program that draws the model */
+    int m_OtType;                   /* 0x2C0 eOtType; OT_NUM: chosen by the mesh */
+    int m_TexType;                  /* 0x2C4 cVram::TYPE_...: when its textures are loaded into the memory of the drawing hardware */
+    cHeap *m_pHeap;                 /* 0x2C8 */
+    u8 m_LightAreaNo;               /* 0x2CC */
+    u8 m_LightNo[3];                /* 0x2CD the strongest lights in this frame, 0xFF: none */
+    u32 m_IdFlag;                   /* 0x2D0 the group of the number of the object as one bit; the lights ask for it */
+    u8 m_TexExchange[0x10];         /* 0x2D4 another number for each texture, 0xFF: none */
     /* size 0x2F0 */
 };
 

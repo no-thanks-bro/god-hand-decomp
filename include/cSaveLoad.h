@@ -54,7 +54,7 @@ public:
 
     s8 m_Mode;           /* 0x00 eMode */
     s8 m_Step;           /* 0x01 */
-    s8 m_StepSub;        /* 0x02: GUESS: the names of these two; setMode() clears them, nothing uses them */
+    s8 m_StepSub;        /* 0x02 GUESS: the names of these two; setMode() clears them, nothing uses them */
     s8 m_StepSub2;       /* 0x03 */
     u16 field_0x04;      /* 0x04 */
     u8 field_0x06;       /* 0x06 */

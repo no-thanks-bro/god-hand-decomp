@@ -88,30 +88,30 @@ public:
         }
     }
 
-    s16 m_Timer;                        /* 0x600 */
-    cDamageTake *m_pDamageTake;         /* 0x604 */
-    cDamageGive *m_pDamageGive;         /* 0x608 */
+    s16 m_Timer;                                /* 0x600 */
+    cDamageTake *m_pDamageTake;                 /* 0x604 */
+    cDamageGive *m_pDamageGive;                 /* 0x608 */
     cCollisionScrollBox *m_pObjColl[REACH_NUM]; /* 0x60C one for each distance */
-    int m_TakeCollNo;                   /* 0x618 */
-    int m_GiveCollNo;                   /* 0x61C the end of the arm */
-    int m_GiveCollBoxNo;                /* 0x620 the whole arm */
-    cVec m_LockOnPos;                   /* 0x630 */
-    cScrPiece m_Piece[PIECE_NUM];       /* 0x640 from PIECE_BEGIN on */
-    cGameObj *m_pParent;                /* 0x9A0 */
-    int m_ParentPartsNo;                /* 0x9A4 -1: the object itself */
-    cVec m_ParentPos;                   /* 0x9B0 */
-    cVec m_ParentRot;                   /* 0x9C0 */
-    u32 m_ArmFlag;                      /* 0x9D0 */
-    int m_Wait;                         /* 0x9D4 frames until the next blow */
-    int m_KeepTime;                     /* 0x9D8 */
-    int m_ReadyTime;                    /* 0x9DC */
-    int m_BlinkTime;                    /* 0x9E0 */
-    int m_BrokenTime;                   /* 0x9E4 */
-    int m_PullTime;                     /* 0x9E8 */
-    eEffDataType m_EffType;             /* 0x9EC eEffDataType_None: none */
-    eEffId m_EffId;                     /* 0x9F0 */
-    eEffDataType m_EffType2;            /* 0x9F4 */
-    eEffId m_EffId2;                    /* 0x9F8 */
+    int m_TakeCollNo;                           /* 0x618 */
+    int m_GiveCollNo;                           /* 0x61C the end of the arm */
+    int m_GiveCollBoxNo;                        /* 0x620 the whole arm */
+    cVec m_LockOnPos;                           /* 0x630 */
+    cScrPiece m_Piece[PIECE_NUM];               /* 0x640 from PIECE_BEGIN on */
+    cGameObj *m_pParent;                        /* 0x9A0 */
+    int m_ParentPartsNo;                        /* 0x9A4 -1: the object itself */
+    cVec m_ParentPos;                           /* 0x9B0 */
+    cVec m_ParentRot;                           /* 0x9C0 */
+    u32 m_ArmFlag;                              /* 0x9D0 */
+    int m_Wait;                                 /* 0x9D4 frames until the next blow */
+    int m_KeepTime;                             /* 0x9D8 */
+    int m_ReadyTime;                            /* 0x9DC */
+    int m_BlinkTime;                            /* 0x9E0 */
+    int m_BrokenTime;                           /* 0x9E4 */
+    int m_PullTime;                             /* 0x9E8 */
+    eEffDataType m_EffType;                     /* 0x9EC eEffDataType_None: none */
+    eEffId m_EffId;                             /* 0x9F0 */
+    eEffDataType m_EffType2;                    /* 0x9F4 */
+    eEffId m_EffId2;                            /* 0x9F8 */
     /* size 0xA00 */
 };
 

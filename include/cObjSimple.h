@@ -43,11 +43,11 @@ public:
     void SetParentInfo(cObjBase *pParent, int partsNo, cVec pos, cVec rot); /* partsNo -1: no part of it */
     void SetTexChange(int no);
 
-    u8 m_IsPack;             /* 0x04D0: m_PackNo counts */
+    u8 m_IsPack;             /* 0x04D0 m_PackNo counts */
     int m_PackNo;            /* 0x04D4 */
     u8 m_IsOneBody;          /* 0x04D8 */
     int m_ShadowType;        /* 0x04DC SHADOW_... */
-    u8 m_IsParent;           /* 0x04E0: m_pParent counts */
+    u8 m_IsParent;           /* 0x04E0 m_pParent counts */
     GP_KAGE_WORK m_Kage[2];  /* 0x04F0 */
     u8 m_IsPendulum;         /* 0x1390 */
     int m_PendulumId;        /* 0x1394 eObjId */

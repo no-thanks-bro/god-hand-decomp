@@ -50,12 +50,12 @@ public:
     void checkBomb_main(cGameObj *pObj);
     void checkBomb();
 
-    cObj *m_pFence[FENCE_NUM];     /* 0x000 */
-    cObj *m_pCage[FENCE_NUM];      /* 0x008 */
+    cObj *m_pFence[FENCE_NUM];      /* 0x000 */
+    cObj *m_pCage[FENCE_NUM];       /* 0x008 */
     cDamageGive *m_pBomb[BOMB_NUM]; /* 0x010 */
-    u32 m_BombNum;                 /* 0x028 those of this frame */
-    cOmSub m_CageMove0;            /* 0x030 */
-    cOmSub m_CageMove1;            /* 0x190 */
+    u32 m_BombNum;                  /* 0x028 those of this frame */
+    cOmSub m_CageMove0;             /* 0x030 */
+    cOmSub m_CageMove1;             /* 0x190 */
 };
 
 /* the flags of the room */

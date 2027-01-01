@@ -13,8 +13,8 @@ template <class charT, class traits = string_char_traits<charT>, class Allocator
 class basic_string {
 private:
     struct Rep {
-        size_t len, res, ref; /* 0x0: characters, places for them, strings that use it */
-        bool selfish;         /* 0xC: only for one string */
+        size_t len, res, ref; /* 0x0 characters, places for them, strings that use it */
+        bool selfish;         /* 0xC only for one string */
 
         charT *data() { return reinterpret_cast<charT *>(this + 1); }
         charT &operator[](size_t s) { return data()[s]; }

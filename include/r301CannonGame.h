@@ -107,31 +107,31 @@ public:
 
     const cVec &getMove(u16 cannon) const { return m_Move[cannon]; } /* GUESS: the name */
 
-    cObj *m_pCannon[CANNON_NUM];     /* 0x000 */
-    cR301CannonBall m_Ball[BALL_NUM]; /* 0x010 */
+    cObj *m_pCannon[CANNON_NUM];        /* 0x000 */
+    cR301CannonBall m_Ball[BALL_NUM];   /* 0x010 */
     cR301CannonBall *m_pBall[BALL_NUM]; /* 0x04C those of this wave, in the order in which they came */
-    cCamera *m_pCamera;              /* 0x060 */
-    cObj *m_pMast;                   /* 0x064 */
-    int m_MastHitNum;                /* 0x068 */
-    int m_MastHitMax;                /* 0x06C so many hits bring it down */
-    int m_MastHitTimer;              /* 0x070 until the next ball counts */
-    int m_WaveTimer;                 /* 0x074 until the next wave */
-    int m_BallTimer;                 /* 0x078 until the next ball */
-    int m_WaveBallNum;               /* 0x07C */
-    int m_WaveBallCount;             /* 0x080 how many of them were shot */
-    int m_WaveHitNum;                /* 0x084 how many of them hit the mast */
-    int m_BallInterval;              /* 0x088 */
-    u8 m_Wave;                       /* 0x08C */
-    u8 m_WaveMax;                    /* 0x08D */
-    int m_BreakTimer;                /* 0x090 */
-    int m_Mode;                      /* 0x094 */
-    int m_Step;                      /* 0x098 of the mode, START_INIT ... */
-    u32 m_Flag;                      /* 0x09C */
-    int m_HelpTimer;                 /* 0x0A0 */
-    cVec m_Move[CANNON_NUM];         /* 0x0B0 how a ball leaves each cannon */
-    f32 m_Gravity;                   /* 0x0F0 */
-    r301CannonGameId m_Id;           /* 0x100 */
-    u8 field_0x450;                  /* 0x450 */
+    cCamera *m_pCamera;                 /* 0x060 */
+    cObj *m_pMast;                      /* 0x064 */
+    int m_MastHitNum;                   /* 0x068 */
+    int m_MastHitMax;                   /* 0x06C so many hits bring it down */
+    int m_MastHitTimer;                 /* 0x070 until the next ball counts */
+    int m_WaveTimer;                    /* 0x074 until the next wave */
+    int m_BallTimer;                    /* 0x078 until the next ball */
+    int m_WaveBallNum;                  /* 0x07C */
+    int m_WaveBallCount;                /* 0x080 how many of them were shot */
+    int m_WaveHitNum;                   /* 0x084 how many of them hit the mast */
+    int m_BallInterval;                 /* 0x088 */
+    u8 m_Wave;                          /* 0x08C */
+    u8 m_WaveMax;                       /* 0x08D */
+    int m_BreakTimer;                   /* 0x090 */
+    int m_Mode;                         /* 0x094 */
+    int m_Step;                         /* 0x098 of the mode, START_INIT ... */
+    u32 m_Flag;                         /* 0x09C */
+    int m_HelpTimer;                    /* 0x0A0 */
+    cVec m_Move[CANNON_NUM];            /* 0x0B0 how a ball leaves each cannon */
+    f32 m_Gravity;                      /* 0x0F0 */
+    r301CannonGameId m_Id;              /* 0x100 */
+    u8 field_0x450;                     /* 0x450 */
     /* size 0x460 */
 };
 

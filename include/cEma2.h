@@ -229,23 +229,23 @@ public:
     int m_DamageTakeColl[4];    /* 0x674 */
     GP_KAGE_WORK m_KageWork[2]; /* 0x690 */
     SET_EM_DATA m_Set;          /* 0x1530 */
-    cVec m_NextPos;             /* 0x1570: the next point of her way */
+    cVec m_NextPos;             /* 0x1570 the next point of her way */
     cVec field_0x1580;          /* 0x1580 */
-    cVec m_EscPos;              /* 0x1590: where she runs to */
+    cVec m_EscPos;              /* 0x1590 where she runs to */
     cVec m_SwitchPos;           /* 0x15A0 */
     u32 m_EmaFlag;              /* 0x15B0 */
     f32 m_Gravity;              /* 0x15B4 */
     f32 m_FallSpeed;            /* 0x15B8 */
-    f32 m_VoiceTime;            /* 0x15BC: until she cries for help again */
-    f32 m_EnemyTime;            /* 0x15C0: 150 frames from the last one with an enemy near */
-    cOmItem *m_pItem;           /* 0x15C4: what she holds in her hand */
+    f32 m_VoiceTime;            /* 0x15BC until she cries for help again */
+    f32 m_EnemyTime;            /* 0x15C0 150 frames from the last one with an enemy near */
+    cOmItem *m_pItem;           /* 0x15C4 what she holds in her hand */
     int field_0x15c8;           /* 0x15C8 */
     MESH *m_pHandR[4];          /* 0x15CC */
     MESH *m_pHandL[4];          /* 0x15DC */
     cOmWeapon *m_pWeapon;       /* 0x15EC */
-    cVec m_HangPos;             /* 0x15F0: where the end of the loose part is */
+    cVec m_HangPos;             /* 0x15F0 where the end of the loose part is */
     f32 m_HangSpeed;            /* 0x1600 */
-    u8 m_IsFadeOut;             /* 0x1604: with EMA_FAR_FADE */
+    u8 m_IsFadeOut;             /* 0x1604 with EMA_FAR_FADE */
     /* size 0x1610 */
 };
 

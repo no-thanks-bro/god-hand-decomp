@@ -122,20 +122,20 @@ public:
     bool isAim();
 
     cDamageTake *m_pDamageTake; /* 0x670 */
-    int m_DamageTakeColl[4];    /* 0x674: only the first is used. GUESS: four, as in cEma2 */
-    GP_KAGE_WORK m_KageWork[2]; /* 0x690: GUESS: nothing uses it */
+    int m_DamageTakeColl[4];    /* 0x674 only the first is used. GUESS: four, as in cEma2 */
+    GP_KAGE_WORK m_KageWork[2]; /* 0x690 GUESS: nothing uses it */
     cVec field_0x1530;          /* 0x1530 */
     cVec field_0x1540;          /* 0x1540 */
     cVec field_0x1550;          /* 0x1550 */
-    u32 m_Flag;                 /* 0x1560: eFlag */
-    f32 m_Gravity;              /* 0x1564: as in cEm30; nothing reads it */
+    u32 m_Flag;                 /* 0x1560 eFlag */
+    f32 m_Gravity;              /* 0x1564 as in cEm30; nothing reads it */
     int m_FallSpeed;            /* 0x1568 */
     u8 field_0x156c[0x14];      /* 0x156C */
-    cEm00 *m_pParent;           /* 0x1580: it hangs on this one */
-    int m_ParentParts;          /* 0x1584: the number of the joint */
-    cVec m_ParentPos;           /* 0x1590: its place on that joint */
+    cEm00 *m_pParent;           /* 0x1580 it hangs on this one */
+    int m_ParentParts;          /* 0x1584 the number of the joint */
+    cVec m_ParentPos;           /* 0x1590 its place on that joint */
     cVec m_ParentRot;           /* 0x15A0 */
-    f32 m_ScrollAng;            /* 0x15B0: the texture moves faster and slower with its sine */
+    f32 m_ScrollAng;            /* 0x15B0 the texture moves faster and slower with its sine */
     /* size 0x15C0 */
 };
 

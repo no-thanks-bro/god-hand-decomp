@@ -238,68 +238,68 @@ struct MessScript {
         m_SpaceY = y;
     }
 
-    u16 m_Id;               /* 0x00 */
-    s16 m_Priority;         /* 0x02 */
-    MessScript *m_pPrev;    /* 0x04 */
-    MessScript *m_pNext;    /* 0x08 */
-    u8 m_State;             /* 0x0C eState */
-    u8 m_Step;              /* 0x0D inside the state */
-    u8 m_StepSub;           /* 0x0E */
-    u8 m_StateSub;          /* 0x0F */
-    int m_Frame;            /* 0x10 frames since the window began to grow or to go */
-    int m_Flag;             /* 0x14 FLAG_... */
-    cObj *m_pObj;           /* 0x18 the speaker */
-    u32 *m_pVoiceData;      /* 0x1C the sounds of the speaker */
-    int m_VoiceId;          /* 0x20 what cSnd gave for them */
+    u16 m_Id;                    /* 0x00 */
+    s16 m_Priority;              /* 0x02 */
+    MessScript *m_pPrev;         /* 0x04 */
+    MessScript *m_pNext;         /* 0x08 */
+    u8 m_State;                  /* 0x0C eState */
+    u8 m_Step;                   /* 0x0D inside the state */
+    u8 m_StepSub;                /* 0x0E */
+    u8 m_StateSub;               /* 0x0F */
+    int m_Frame;                 /* 0x10 frames since the window began to grow or to go */
+    int m_Flag;                  /* 0x14 FLAG_... */
+    cObj *m_pObj;                /* 0x18 the speaker */
+    u32 *m_pVoiceData;           /* 0x1C the sounds of the speaker */
+    int m_VoiceId;               /* 0x20 what cSnd gave for them */
     u16 m_VoiceQueue[VOICE_NUM]; /* 0x24 GUESS; 0xFFFF: none */
-    u8 field_0x2a[0x2];     /* 0x2A */
-    u8 m_Group;             /* 0x2C GUESS */
-    u8 field_0x2d;          /* 0x2D */
-    u16 m_Wait;             /* 0x2E frames until a button counts */
-    s8 m_Page;              /* 0x30 */
-    u8 field_0x31;          /* 0x31 */
-    int m_KeyMode;          /* 0x34 1: the text goes on by itself */
-    s16 field_0x38;         /* 0x38 */
-    u16 m_WaitTime;         /* 0x3A */
-    u8 field_0x3c;          /* 0x3C */
-    u32 *m_pCamData;        /* 0x40 */
-    u8 m_StartCut;          /* 0x44 the cut of the scene in which it begins */
-    int m_StartFrame;       /* 0x48 */
-    u8 m_EndCut;            /* 0x4C */
-    int m_EndFrame;         /* 0x50 */
-    f32 m_FontScaleX;       /* 0x54 */
-    f32 m_FontScaleY;       /* 0x58 */
-    s16 m_SpaceX;           /* 0x5C between the letters */
-    s16 m_SpaceY;           /* 0x5E between the lines */
-    s8 m_FontKind;          /* 0x60 */
-    u16 m_Arrow;            /* 0x62 ARROW_... */
-    u16 m_No;               /* 0x64 the number of the message */
-    int m_Time;             /* 0x68 */
-    f32 m_Speed;            /* 0x6C factor for cMessage::m_Speed */
-    u8 m_VoiceKind;         /* 0x70: VOICE_... */
-    const u16 *m_pText;     /* 0x74 */
-    const u16 *m_pRuby;     /* 0x78 */
-    const u16 *m_pPage;     /* 0x7C where the page begins */
-    const u16 *m_pPageRuby; /* 0x80 the first of this page */
-    int m_PageTime;         /* 0x84 */
-    u16 field_0x88;         /* 0x88 */
-    const u16 *m_pScript;         /* 0x8C the word that is next; the arguments of a code follow it */
-    int m_ScriptTime;       /* 0x90 when it is reached */
-    s16 m_Select;           /* 0x94 */
-    s16 m_SelectNum;        /* 0x96 */
-    f32 m_ScaleX;           /* 0x98 GUESS: which of the two is X */
-    f32 m_ScaleY;           /* 0x9C */
-    f32 m_Rate;             /* 0xA0 */
-    u8 m_Kind;              /* 0xA4 */
-    s16 m_PosX;             /* 0xA6 */
-    s16 m_PosY;             /* 0xA8 */
-    s16 m_Width;            /* 0xAA GUESS */
-    s16 m_Height;           /* 0xAC GUESS */
-    s16 m_TextX;            /* 0xAE */
-    s16 m_TextY;            /* 0xB0 */
-    u8 m_WaitCount;         /* 0xB2 */
-    int m_CamKind;          /* 0xB4 1: a camera of its own */
-    int m_CamStop;          /* 0xB8 */
+    u8 field_0x2a[0x2];          /* 0x2A */
+    u8 m_Group;                  /* 0x2C GUESS */
+    u8 field_0x2d;               /* 0x2D */
+    u16 m_Wait;                  /* 0x2E frames until a button counts */
+    s8 m_Page;                   /* 0x30 */
+    u8 field_0x31;               /* 0x31 */
+    int m_KeyMode;               /* 0x34 1: the text goes on by itself */
+    s16 field_0x38;              /* 0x38 */
+    u16 m_WaitTime;              /* 0x3A */
+    u8 field_0x3c;               /* 0x3C */
+    u32 *m_pCamData;             /* 0x40 */
+    u8 m_StartCut;               /* 0x44 the cut of the scene in which it begins */
+    int m_StartFrame;            /* 0x48 */
+    u8 m_EndCut;                 /* 0x4C */
+    int m_EndFrame;              /* 0x50 */
+    f32 m_FontScaleX;            /* 0x54 */
+    f32 m_FontScaleY;            /* 0x58 */
+    s16 m_SpaceX;                /* 0x5C between the letters */
+    s16 m_SpaceY;                /* 0x5E between the lines */
+    s8 m_FontKind;               /* 0x60 */
+    u16 m_Arrow;                 /* 0x62 ARROW_... */
+    u16 m_No;                    /* 0x64 the number of the message */
+    int m_Time;                  /* 0x68 */
+    f32 m_Speed;                 /* 0x6C factor for cMessage::m_Speed */
+    u8 m_VoiceKind;              /* 0x70 VOICE_... */
+    const u16 *m_pText;          /* 0x74 */
+    const u16 *m_pRuby;          /* 0x78 */
+    const u16 *m_pPage;          /* 0x7C where the page begins */
+    const u16 *m_pPageRuby;      /* 0x80 the first of this page */
+    int m_PageTime;              /* 0x84 */
+    u16 field_0x88;              /* 0x88 */
+    const u16 *m_pScript;        /* 0x8C the word that is next; the arguments of a code follow it */
+    int m_ScriptTime;            /* 0x90 when it is reached */
+    s16 m_Select;                /* 0x94 */
+    s16 m_SelectNum;             /* 0x96 */
+    f32 m_ScaleX;                /* 0x98 GUESS: which of the two is X */
+    f32 m_ScaleY;                /* 0x9C */
+    f32 m_Rate;                  /* 0xA0 */
+    u8 m_Kind;                   /* 0xA4 */
+    s16 m_PosX;                  /* 0xA6 */
+    s16 m_PosY;                  /* 0xA8 */
+    s16 m_Width;                 /* 0xAA GUESS */
+    s16 m_Height;                /* 0xAC GUESS */
+    s16 m_TextX;                 /* 0xAE */
+    s16 m_TextY;                 /* 0xB0 */
+    u8 m_WaitCount;              /* 0xB2 */
+    int m_CamKind;               /* 0xB4 1: a camera of its own */
+    int m_CamStop;               /* 0xB8 */
 };
 
 extern MessScript MessScriptEmpty; /* what a script is set to before its use. GUESS: the name */

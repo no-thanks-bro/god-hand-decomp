@@ -64,23 +64,23 @@ struct LIGHT_DATA_TBL {
 
     void setType(const int &type) { m_Type = type; } /* GUESS: the name, and where it is used */
 
-    u16 m_Type;         /* 0x00 ? */
-    u16 m_DelCode;      /* 0x02 with m_pObj for cWorldLight::Del_LightData, never 0 */
-    int m_Time;         /* 0x04 frames until it goes out, 0: it stays */
-    cVec m_Pos;         /* 0x10 */
-    cVec m_Dir;         /* 0x20 TYPE_DIR, TYPE_SUN */
-    cVec m_Color;       /* 0x30 1.0f is the full colour */
-    f32 m_AttenSq;      /* 0x40 power: 1 / (square of the distance * m_AttenSq + distance * m_Atten) + m_PowerAdd */
-    f32 m_Atten;        /* 0x44 */
-    f32 m_PowerAdd;     /* 0x48 */
+    u16 m_Type;           /* 0x00 ? */
+    u16 m_DelCode;        /* 0x02 with m_pObj for cWorldLight::Del_LightData, never 0 */
+    int m_Time;           /* 0x04 frames until it goes out, 0: it stays */
+    cVec m_Pos;           /* 0x10 */
+    cVec m_Dir;           /* 0x20 TYPE_DIR, TYPE_SUN */
+    cVec m_Color;         /* 0x30 1.0f is the full colour */
+    f32 m_AttenSq;        /* 0x40 power: 1 / (square of the distance * m_AttenSq + distance * m_Atten) + m_PowerAdd */
+    f32 m_Atten;          /* 0x44 */
+    f32 m_PowerAdd;       /* 0x48 */
     int m_Area[AREA_NUM]; /* 0x4C AREA_... */
-    cParts *m_pObj;     /* 0x54 the object it belongs to, or one of its parts, may be 0 */
-    u32 m_Flag;         /* 0x58 eFlag */
-    u16 m_AnimAng;      /* 0x5C LIGHT_ANIM::m_Ang, from F32toF16 */
-    u16 m_AnimDark;     /* 0x5E LIGHT_ANIM::m_Dark in hundredths */
-    u8 m_AnimType;      /* 0x60 eAnimType */
-    u8 m_AnimDarkRand;  /* 0x61 ANIM_FLICKER: in hundredths, so much is added to m_AnimDark at random */
-    u16 m_AnimAngRand;  /* 0x62 ANIM_FLICKER: from F32toF16, the same for m_AnimAng */
+    cParts *m_pObj;       /* 0x54 the object it belongs to, or one of its parts, may be 0 */
+    u32 m_Flag;           /* 0x58 eFlag */
+    u16 m_AnimAng;        /* 0x5C LIGHT_ANIM::m_Ang, from F32toF16 */
+    u16 m_AnimDark;       /* 0x5E LIGHT_ANIM::m_Dark in hundredths */
+    u8 m_AnimType;        /* 0x60 eAnimType */
+    u8 m_AnimDarkRand;    /* 0x61 ANIM_FLICKER: in hundredths, so much is added to m_AnimDark at random */
+    u16 m_AnimAngRand;    /* 0x62 ANIM_FLICKER: from F32toF16, the same for m_AnimAng */
     /* size 0x70 */
 };
 
@@ -142,16 +142,16 @@ struct ROOM_LIGHT_DATA {
 
 /* the fog in the areas of a room. GUESS: the names */
 struct LIGHT_FOG {
-    u8 m_R;      /* 0x0 */
-    u8 m_G;      /* 0x1 */
-    u8 m_B;      /* 0x2 */
-    f32 m_Near;  /* 0x4 */
-    f32 m_Far;   /* 0x8 */
+    u8 m_R;       /* 0x0 */
+    u8 m_G;       /* 0x1 */
+    u8 m_B;       /* 0x2 */
+    f32 m_Near;   /* 0x4 */
+    f32 m_Far;    /* 0x8 */
     u32 m_AreaNo; /* 0xC LIGHT_AREA::m_No of the areas with it */
 };
 
 struct LIGHT_FOG_TBL {
-    u32 m_Num;         /* 0x000 */
+    u32 m_Num;           /* 0x000 */
     LIGHT_FOG m_Fog[16]; /* 0x004 */
     /* size 0x104 */
 };
@@ -188,44 +188,44 @@ struct LIGHT_WORK {
 
     LIGHT_WORK &operator=(LIGHT_WORK &o); /* all of it */
 
-    u8 m_BgR;                  /* 0x00 the colour behind the picture */
-    u8 m_BgG;                  /* 0x01 */
-    u8 m_BgB;                  /* 0x02 */
-    u8 m_BgA;                  /* 0x03 */
-    u8 m_R1;                   /* 0x04 GUESS: the names; five colours, each with a range */
-    u8 m_G1;                   /* 0x05 */
-    u8 m_B1;                   /* 0x06 */
-    u8 m_A1;                   /* 0x07 */
-    u8 m_R2;                   /* 0x08 */
-    u8 m_G2;                   /* 0x09 */
-    u8 m_B2;                   /* 0x0A */
-    u8 m_A2;                   /* 0x0B */
-    u8 m_R3;                   /* 0x0C */
-    u8 m_G3;                   /* 0x0D */
-    u8 m_B3;                   /* 0x0E */
-    u8 m_A3;                   /* 0x0F */
-    f32 m_Near1;               /* 0x10 */
-    f32 m_Far1;                /* 0x14 */
-    f32 m_Near2;               /* 0x18 */
-    f32 m_Far2;                /* 0x1C */
-    f32 m_Near3;               /* 0x20 */
-    f32 m_Far3;                /* 0x24 */
-    cVec m_ScrColor;           /* 0x30 GUESS: the name; the light on the scenery */
-    cVec m_ObjColor;           /* 0x40 GUESS: the name; the light on the objects */
-    cVec m_AddColor;           /* 0x50 GUESS: the name */
-    u8 m_R4;                   /* 0x60 */
-    u8 m_G4;                   /* 0x61 */
-    u8 m_B4;                   /* 0x62 */
-    u8 m_A4;                   /* 0x63 */
-    f32 m_Near4;               /* 0x64 */
-    f32 m_Far4;                /* 0x68 */
-    u8 m_R5;                   /* 0x6C */
-    u8 m_G5;                   /* 0x6D */
-    u8 m_B5;                   /* 0x6E */
-    u8 m_A5;                   /* 0x6F */
-    f32 m_Near5;               /* 0x70 */
-    f32 m_Far5;                /* 0x74 */
-    int m_LightNum;            /* 0x78 */
+    u8 m_BgR;                             /* 0x00 the colour behind the picture */
+    u8 m_BgG;                             /* 0x01 */
+    u8 m_BgB;                             /* 0x02 */
+    u8 m_BgA;                             /* 0x03 */
+    u8 m_R1;                              /* 0x04 GUESS: the names; five colours, each with a range */
+    u8 m_G1;                              /* 0x05 */
+    u8 m_B1;                              /* 0x06 */
+    u8 m_A1;                              /* 0x07 */
+    u8 m_R2;                              /* 0x08 */
+    u8 m_G2;                              /* 0x09 */
+    u8 m_B2;                              /* 0x0A */
+    u8 m_A2;                              /* 0x0B */
+    u8 m_R3;                              /* 0x0C */
+    u8 m_G3;                              /* 0x0D */
+    u8 m_B3;                              /* 0x0E */
+    u8 m_A3;                              /* 0x0F */
+    f32 m_Near1;                          /* 0x10 */
+    f32 m_Far1;                           /* 0x14 */
+    f32 m_Near2;                          /* 0x18 */
+    f32 m_Far2;                           /* 0x1C */
+    f32 m_Near3;                          /* 0x20 */
+    f32 m_Far3;                           /* 0x24 */
+    cVec m_ScrColor;                      /* 0x30 GUESS: the name; the light on the scenery */
+    cVec m_ObjColor;                      /* 0x40 GUESS: the name; the light on the objects */
+    cVec m_AddColor;                      /* 0x50 GUESS: the name */
+    u8 m_R4;                              /* 0x60 */
+    u8 m_G4;                              /* 0x61 */
+    u8 m_B4;                              /* 0x62 */
+    u8 m_A4;                              /* 0x63 */
+    f32 m_Near4;                          /* 0x64 */
+    f32 m_Far4;                           /* 0x68 */
+    u8 m_R5;                              /* 0x6C */
+    u8 m_G5;                              /* 0x6D */
+    u8 m_B5;                              /* 0x6E */
+    u8 m_A5;                              /* 0x6F */
+    f32 m_Near5;                          /* 0x70 */
+    f32 m_Far5;                           /* 0x74 */
+    int m_LightNum;                       /* 0x78 */
     LIGHT_DATA_TBL m_LightTbl[LIGHT_NUM]; /* 0x0080 */
     LIGHT_ANIM m_Anim[ANIM_NUM];          /* 0x7080 of the first lights */
     int field_0x7440;                     /* 0x7440 */

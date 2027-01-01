@@ -173,9 +173,9 @@ public:
     cGameObj *m_pHitObj;  /* 0x34 whom it has hit, or who has hit it */
     cGameObj *m_pSkipObj; /* 0x38 is not hit */
     cDamageColl *m_pColl; /* 0x3C the first one */
-    int m_SeBlk;          /* 0x40: the sound of the blow, for cSnd::SeCall; -1: none. A blow hands it and the next two to the one it hits */
+    int m_SeBlk;          /* 0x40 the sound of the blow, for cSnd::SeCall; -1: none. A blow hands it and the next two to the one it hits */
     s16 m_SeNo;           /* 0x44 */
-    s16 m_DamageNo;       /* 0x46: eDamageNo */
+    s16 m_DamageNo;       /* 0x46 eDamageNo */
     s8 m_Kind;            /* 0x48 DMG_KIND */
     s8 m_Type;            /* 0x49 eType */
     u8 m_IsUsed;          /* 0x4A */

@@ -46,15 +46,15 @@ class cR607 {
 public:
     enum { FIRE_NUM = 3 };
 
-    cEmBase *m_pTorchEm;     /* 0x00 the last enemy that brought a torch */
-    int field_0x04;          /* 0x04 */
-    int m_NoTorchNum;        /* 0x08 how often the player tried it without a torch */
-    int field_0x0c;          /* 0x0C */
-    f32 m_AddTimer;          /* 0x10 until the next enemy with a torch comes */
-    f32 field_0x14;          /* 0x14 */
-    int m_FireNum;           /* 0x18 how many braziers burn */
-    f32 m_FireTime[FIRE_NUM]; /* 0x1C how long each of them still burns */
-    u8 field_0x28[FIRE_NUM]; /* 0x28 0: its scene was shown */
+    cEmBase *m_pTorchEm;       /* 0x00 the last enemy that brought a torch */
+    int field_0x04;            /* 0x04 */
+    int m_NoTorchNum;          /* 0x08 how often the player tried it without a torch */
+    int field_0x0c;            /* 0x0C */
+    f32 m_AddTimer;            /* 0x10 until the next enemy with a torch comes */
+    f32 field_0x14;            /* 0x14 */
+    int m_FireNum;             /* 0x18 how many braziers burn */
+    f32 m_FireTime[FIRE_NUM];  /* 0x1C how long each of them still burns */
+    u8 field_0x28[FIRE_NUM];   /* 0x28 0: its scene was shown */
     eSndId m_FireSe[FIRE_NUM]; /* 0x2C */
 };
 

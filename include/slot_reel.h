@@ -133,9 +133,9 @@ public:
 
     f32 m_SpeedMax;                       /* 0x0BC */
     u32 m_Flag;                           /* 0x0C0 */
-    ePattId m_StopPatt[ROW_NUM];         /* 0x0C4 the picture that is to be seen in each row */
-    ePattId m_NgPatt[ROW_NUM][ROW_NUM]; /* 0x0D0 those that must not be there, for each row */
-    ePattId m_ResultPatt[ROW_NUM];       /* 0x0F4 */
+    ePattId m_StopPatt[ROW_NUM];          /* 0x0C4 the picture that is to be seen in each row */
+    ePattId m_NgPatt[ROW_NUM][ROW_NUM];   /* 0x0D0 those that must not be there, for each row */
+    ePattId m_ResultPatt[ROW_NUM];        /* 0x0F4 */
     f32 m_StopAngle;                      /* 0x100 */
     u16 m_SlipNum;                        /* 0x104 so many pictures the reel can go on */
     /* size 0x108 */
@@ -168,9 +168,9 @@ public:
     f32 m_SpeedMax;                 /* 0xBC */
     u32 m_Flag;                     /* 0xC0 */
     ePattId m_StopPatt;             /* 0xC4 */
-    u8 m_StopRow;                  /* 0xC8 the row for m_StopPatt */
-    ePattId m_NgPatt[ROW_NUM];     /* 0xCC those that must not be in any row */
-    ePattId m_ResultPatt[ROW_NUM]; /* 0xD8 */
+    u8 m_StopRow;                   /* 0xC8 the row for m_StopPatt */
+    ePattId m_NgPatt[ROW_NUM];      /* 0xCC those that must not be in any row */
+    ePattId m_ResultPatt[ROW_NUM];  /* 0xD8 */
     f32 m_StopAngle;                /* 0xE4 */
     /* size 0xE8 */
 };

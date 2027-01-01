@@ -388,37 +388,37 @@ public:
     /* FAKE: the 64 bits for a flag of one byte. In cMcBoot::fileLoad the game keeps its 1 apart from the 1 of isFile(). GUESS: the name, and where it is used */
     void setEnd(const u64 &isEnd) { m_IsEnd = isEnd; }
 
-    u8 m_IsEnd;                 /* 0x00 */
-    int m_CheckNo;              /* 0x04 the file that is looked for */
-    int m_LoadNo;               /* 0x08 the file whose head is read */
-    u8 m_IsYes;                 /* 0x0C */
-    u8 field_0x0d;              /* 0x0D */
-    int m_Fd;                   /* 0x10 */
-    u8 field_0x14[0xC];         /* 0x14 */
-    cIDBase m_Id;               /* 0x20 */
-    void *m_pIdData;            /* 0x70 */
-    u32 m_Flag;                 /* 0x74 FLAG_... */
-    int m_Mess;                 /* 0x78 which window SetDisp() shows, 0: none */
-    int m_Error;                /* 0x7C */
-    u8 *m_pInfo;                /* 0x80 INFO_SIZE bytes of each saved game */
-    int m_Retry;                /* 0x84 */
-    cMcFileFlag m_IsFile;       /* 0x88 */
-    u8 field_0x8c[0xC];         /* 0x8C */
+    u8 m_IsEnd;                      /* 0x00 */
+    int m_CheckNo;                   /* 0x04 the file that is looked for */
+    int m_LoadNo;                    /* 0x08 the file whose head is read */
+    u8 m_IsYes;                      /* 0x0C */
+    u8 field_0x0d;                   /* 0x0D */
+    int m_Fd;                        /* 0x10 */
+    u8 field_0x14[0xC];              /* 0x14 */
+    cIDBase m_Id;                    /* 0x20 */
+    void *m_pIdData;                 /* 0x70 */
+    u32 m_Flag;                      /* 0x74 FLAG_... */
+    int m_Mess;                      /* 0x78 which window SetDisp() shows, 0: none */
+    int m_Error;                     /* 0x7C */
+    u8 *m_pInfo;                     /* 0x80 INFO_SIZE bytes of each saved game */
+    int m_Retry;                     /* 0x84 */
+    cMcFileFlag m_IsFile;            /* 0x88 */
+    u8 field_0x8c[0xC];              /* 0x8C */
     int m_ProgressCnt[PROGRESS_NUM]; /* 0x98 */
-    f32 m_Progress;             /* 0xB0 */
-    f32 m_ProgressAdd;          /* 0xB4 */
-    int m_ProgressNo;           /* 0xB8 */
-    int field_0xbc;             /* 0xBC */
-    int field_0xc0;             /* 0xC0 */
-    int field_0xc4;             /* 0xC4 */
-    int field_0xc8;             /* 0xC8 */
-    int field_0xcc;             /* 0xCC */
-    int field_0xd0;             /* 0xD0 */
-    int m_TopNo;                /* 0xD4 the first row of the list */
-    int m_CursorNo;             /* 0xD8 0 to 2 */
-    int m_FrameRate;            /* 0xDC */
-    sceCdCLOCK m_NewClock;      /* 0xE0 the latest of all saved games */
-    int m_Count;                /* 0xE8 frames */
+    f32 m_Progress;                  /* 0xB0 */
+    f32 m_ProgressAdd;               /* 0xB4 */
+    int m_ProgressNo;                /* 0xB8 */
+    int field_0xbc;                  /* 0xBC */
+    int field_0xc0;                  /* 0xC0 */
+    int field_0xc4;                  /* 0xC4 */
+    int field_0xc8;                  /* 0xC8 */
+    int field_0xcc;                  /* 0xCC */
+    int field_0xd0;                  /* 0xD0 */
+    int m_TopNo;                     /* 0xD4 the first row of the list */
+    int m_CursorNo;                  /* 0xD8 0 to 2 */
+    int m_FrameRate;                 /* 0xDC */
+    sceCdCLOCK m_NewClock;           /* 0xE0 the latest of all saved games */
+    int m_Count;                     /* 0xE8 frames */
 };
 
 #endif

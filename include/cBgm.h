@@ -11,10 +11,10 @@ struct BGM_TRACK;
 
 /* what a piece of music begins with. GUESS: the names */
 struct BGM_PARAM {
-    int no;    /* 0x0: number in its block */
-    int kind;  /* 0x4: cBgm::KIND_... */
-    u32 attr;  /* 0x8: it plays only while cSnd::GetBgmAttr has one of these bits */
-    u16 prm0;  /* 0xC: their meaning depends on the kind */
+    int no;    /* 0x0 number in its block */
+    int kind;  /* 0x4 cBgm::KIND_... */
+    u32 attr;  /* 0x8 it plays only while cSnd::GetBgmAttr has one of these bits */
+    u16 prm0;  /* 0xC their meaning depends on the kind */
     u16 prm1;  /* 0xE */
 };
 
@@ -104,7 +104,7 @@ public:
     s16 m_Prm1;            /* 0xA2 */
     BGM_LEVEL *m_pLevel;   /* 0xA4 */
     BGM_TRACK *m_pTrack;   /* 0xA8 */
-    int m_PlayLevel;       /* 0xAC: that it plays with */
+    int m_PlayLevel;       /* 0xAC that it plays with */
     int m_Step;            /* 0xB0 */
     int m_Wait;            /* 0xB4 */
     cBgmData *m_pData;     /* 0xB8 */
@@ -112,8 +112,8 @@ public:
     int m_OldLevel;        /* 0xC0 */
     f32 m_OutTime;         /* 0xC4 */
     f32 m_SuspendTime;     /* 0xC8 */
-    f32 m_VolEnd[TRK_MAX]; /* 0xCC: of each track */
-    f32 m_VolAdd[TRK_MAX]; /* 0xD4: per frame */
+    f32 m_VolEnd[TRK_MAX]; /* 0xCC of each track */
+    f32 m_VolAdd[TRK_MAX]; /* 0xD4 per frame */
 };
 
 #endif

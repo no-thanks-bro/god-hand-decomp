@@ -131,21 +131,21 @@ public:
         setStep(STEP_ERROR);
     }
 
-    int m_Step;              /* 0xF0 STEP_... */
-    int m_SubStep;           /* 0xF4 SLOT_START ... */
-    GH_SAVE_WORK *m_pSave;   /* 0xF8 */
-    GH_SAVE_WORK *m_pCheck;  /* 0xFC what was written, read again */
-    u32 *m_pMcFile;          /* 0x100 etc/McFile.dat: a count, then the places of its parts */
-    int m_SaveRetry;         /* 0x104 */
-    int m_IconNo;            /* 0x108 */
-    u8 *m_pIcon[ICON_NUM];   /* 0x10C */
+    int m_Step;               /* 0xF0 STEP_... */
+    int m_SubStep;            /* 0xF4 SLOT_START ... */
+    GH_SAVE_WORK *m_pSave;    /* 0xF8 */
+    GH_SAVE_WORK *m_pCheck;   /* 0xFC what was written, read again */
+    u32 *m_pMcFile;           /* 0x100 etc/McFile.dat: a count, then the places of its parts */
+    int m_SaveRetry;          /* 0x104 */
+    int m_IconNo;             /* 0x108 */
+    u8 *m_pIcon[ICON_NUM];    /* 0x10C */
     int m_IconSize[ICON_NUM]; /* 0x110 */
-    u8 *m_pIconSys;          /* 0x114 ICON_SYS_SIZE bytes */
-    int m_Mode;              /* 0x118 MODE_... */
-    int field_0x11c;         /* 0x11C */
-    int m_Hour;              /* 0x120 */
-    int m_Minute;            /* 0x124 */
-    int m_Second;            /* 0x128 */
+    u8 *m_pIconSys;           /* 0x114 ICON_SYS_SIZE bytes */
+    int m_Mode;               /* 0x118 MODE_... */
+    int field_0x11c;          /* 0x11C */
+    int m_Hour;               /* 0x120 */
+    int m_Minute;             /* 0x124 */
+    int m_Second;             /* 0x128 */
 };
 
 extern cMcSave McSave;

@@ -16,7 +16,7 @@ public:
     virtual bool isClip() const { return stopCk(cSys::NOSTOP2_EFFECT); }
 
     MOTION_DATA *m_pMotion; /* 0x4D0 may be 0 */
-    u8 m_IsMotionSet;       /* 0x4D4: m_pMotion has begun */
+    u8 m_IsMotionSet;       /* 0x4D4 m_pMotion has begun */
     /* size 0x4E0 */
 };
 

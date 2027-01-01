@@ -96,11 +96,11 @@ public:
     MessScript *m_pFree;            /* 0x014 */
     MessScript m_Mess[MESS_NUM];    /* 0x018 */
     u16 m_NextId;                   /* 0xBD8 */
-    s16 m_Speed;           /* 0xBDA time that passes in a frame */
-    int m_Number[4];       /* 0xBDC GUESS: the name; numbers that stand in a text (code 0x9300) */
-    s16 m_Answer;          /* 0xBEC: GUESS: what the player chose; 0: yes */
-    u16 m_ScrollMessNo;    /* 0xBEE: the line that cCockScroll shows */
-    u8 m_IsCamKeep;        /* 0xBF0: GUESS: the camera of a message stays when the message ends, once */
+    s16 m_Speed;                    /* 0xBDA time that passes in a frame */
+    int m_Number[4];                /* 0xBDC GUESS: the name; numbers that stand in a text (code 0x9300) */
+    s16 m_Answer;                   /* 0xBEC GUESS: what the player chose; 0: yes */
+    u16 m_ScrollMessNo;             /* 0xBEE the line that cCockScroll shows */
+    u8 m_IsCamKeep;                 /* 0xBF0 GUESS: the camera of a message stays when the message ends, once */
 };
 
 enum eMessDrawFontPosAttr {

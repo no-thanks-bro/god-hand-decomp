@@ -85,27 +85,27 @@ public:
     int m_OwnerId;        /* 0x110 */
     int m_Flag;           /* 0x114 */
     int m_ParamFlag;      /* 0x118 tagEFF_PARAM::m_Flag */
-    f32 m_SpeedX; /* 0x11C */
-    f32 m_SpeedY; /* 0x120 */
-    f32 m_SpeedZ; /* 0x124 */
-    f32 m_RotSpeedX; /* 0x128 */
-    f32 m_RotSpeedY; /* 0x12C */
-    f32 m_RotSpeedZ; /* 0x130 */
-    f32 m_SpeedPosX; /* 0x134 the way it went by m_Speed */
-    f32 m_SpeedPosY; /* 0x138 */
-    f32 m_SpeedPosZ; /* 0x13C */
-    f32 m_PartsPosX; /* 0x140 the place of m_pParts */
-    f32 m_PartsPosY; /* 0x144 */
-    f32 m_PartsPosZ; /* 0x148 */
-    f32 m_TransSpeedX; /* 0x14C along its own axes */
-    f32 m_TransSpeedY; /* 0x150 */
-    f32 m_TransSpeedZ; /* 0x154 */
-    f32 m_TransAccelX; /* 0x158 */
-    f32 m_TransAccelY; /* 0x15C */
-    f32 m_TransAccelZ; /* 0x160 */
-    f32 m_OffsetX; /* 0x164 EST_EMITTER::m_OffsetSpeed, summed up */
-    f32 m_OffsetY; /* 0x168 */
-    f32 m_OffsetZ; /* 0x16C */
+    f32 m_SpeedX;         /* 0x11C */
+    f32 m_SpeedY;         /* 0x120 */
+    f32 m_SpeedZ;         /* 0x124 */
+    f32 m_RotSpeedX;      /* 0x128 */
+    f32 m_RotSpeedY;      /* 0x12C */
+    f32 m_RotSpeedZ;      /* 0x130 */
+    f32 m_SpeedPosX;      /* 0x134 the way it went by m_Speed */
+    f32 m_SpeedPosY;      /* 0x138 */
+    f32 m_SpeedPosZ;      /* 0x13C */
+    f32 m_PartsPosX;      /* 0x140 the place of m_pParts */
+    f32 m_PartsPosY;      /* 0x144 */
+    f32 m_PartsPosZ;      /* 0x148 */
+    f32 m_TransSpeedX;    /* 0x14C along its own axes */
+    f32 m_TransSpeedY;    /* 0x150 */
+    f32 m_TransSpeedZ;    /* 0x154 */
+    f32 m_TransAccelX;    /* 0x158 */
+    f32 m_TransAccelY;    /* 0x15C */
+    f32 m_TransAccelZ;    /* 0x160 */
+    f32 m_OffsetX;        /* 0x164 EST_EMITTER::m_OffsetSpeed, summed up */
+    f32 m_OffsetY;        /* 0x168 */
+    f32 m_OffsetZ;        /* 0x16C */
     f32 m_Accel;          /* 0x170 along m_Speed */
     f32 m_SpeedKeep;      /* 0x174 */
     f32 m_Gravity;        /* 0x178 */

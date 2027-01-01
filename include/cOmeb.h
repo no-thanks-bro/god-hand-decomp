@@ -28,8 +28,8 @@ public:
     static void taskTutorial(void *arg);
     void R0_die();
 
-    s8 m_TutorialNo; /* 0x600: which text, -1 = none */
-    s16 m_Timer;     /* 0x602: frames, for WAIT_PAUSE */
+    s8 m_TutorialNo; /* 0x600 which text, -1 = none */
+    s16 m_Timer;     /* 0x602 frames, for WAIT_PAUSE */
     /* size 0x610 */
 };
 

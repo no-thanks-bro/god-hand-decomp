@@ -40,8 +40,8 @@ public:
     cVec m_StartPos;            /* 0x600 */
     cVec m_Speed;               /* 0x610 */
     cDamageGive *m_pDamageGive; /* 0x620 */
-    cDamageTake *m_pDamageTake; /* 0x624: never made */
-    s16 m_Timer;                /* 0x628: frames */
+    cDamageTake *m_pDamageTake; /* 0x624 never made */
+    s16 m_Timer;                /* 0x628 frames */
     u32 m_ShotFlag;             /* 0x62C */
     /* size 0x630 */
 };

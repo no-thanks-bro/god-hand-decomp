@@ -53,8 +53,8 @@ public:
     void setAllPiece();
     void setSwell();
 
-    cScrPiece m_Piece[PIECE_NUM]; /* 0x600: of the joints from 1 on; the first is not used */
-    int m_Timer;                  /* 0x900: frames */
+    cScrPiece m_Piece[PIECE_NUM]; /* 0x600 of the joints from 1 on; the first is not used */
+    int m_Timer;                  /* 0x900 frames */
     /* size 0x910 */
 };
 

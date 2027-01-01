@@ -36,15 +36,15 @@ struct AK_HIT_INFO {
     };
     enum { HIDE_NO_NONE = 0xFFFF }; /* m_HideNo in a shape */
 
-    u16 m_Material; /* 0x0 eMaterial */
-    u16 m_Kind;     /* 0x2 eKind */
-    u32 m_Flag;     /* 0x4 eFlag */
-    u16 m_HideNo;   /* 0x8: the first AKG_HIDE_MODEL */
-    u8 m_HideScrNum; /* 0xA: so many pieces of the scenery */
-    u8 m_HideObjNum; /* 0xB: and so many objects behind them */
-    u8 field_0xc;   /* 0xC */
-    u8 m_Layer;     /* 0xD */
-    u16 field_0xe;  /* 0xE */
+    u16 m_Material;  /* 0x0 eMaterial */
+    u16 m_Kind;      /* 0x2 eKind */
+    u32 m_Flag;      /* 0x4 eFlag */
+    u16 m_HideNo;    /* 0x8 the first AKG_HIDE_MODEL */
+    u8 m_HideScrNum; /* 0xA so many pieces of the scenery */
+    u8 m_HideObjNum; /* 0xB and so many objects behind them */
+    u8 field_0xc;    /* 0xC */
+    u8 m_Layer;      /* 0xD */
+    u16 field_0xe;   /* 0xE */
     /* size 0x10 */
 };
 
@@ -119,7 +119,7 @@ public:
     cVec m_Min;                     /* 0x10 the smallest and the largest corner */
     cVec m_Max;                     /* 0x20 */
     cObj *m_pObj;                   /* 0x30 it moves with this one */
-    sTouchList m_pTouchObj;         /* 0x34: who touches it in this frame */
+    sTouchList m_pTouchObj;         /* 0x34 who touches it in this frame */
     u32 m_TouchNum;                 /* 0x54 */
     const cMatrix *m_pMtx;          /* 0x58 */
     /* the virtual table is at 0x5C, size 0x60 */
@@ -225,26 +225,26 @@ struct AKG_CELL {
 };
 
 struct AKG_HEADER {
-    AKG_GROUP *m_pGroup;  /* 0x00 */
-    AK_HIT_INFO *m_pAttr; /* 0x04 */
-    AKG_VEC *m_pVtx;      /* 0x08 */
-    AKG_VEC *m_pNormal;   /* 0x0C */
-    AKG_FACE *m_pFace;    /* 0x10 */
-    AKG_CELL *m_pCell;    /* 0x14 */
-    u16 *m_pFaceList;     /* 0x18 */
+    AKG_GROUP *m_pGroup;          /* 0x00 */
+    AK_HIT_INFO *m_pAttr;         /* 0x04 */
+    AKG_VEC *m_pVtx;              /* 0x08 */
+    AKG_VEC *m_pNormal;           /* 0x0C */
+    AKG_FACE *m_pFace;            /* 0x10 */
+    AKG_CELL *m_pCell;            /* 0x14 */
+    u16 *m_pFaceList;             /* 0x18 */
     AKG_HIDE_MODEL *m_pHideModel; /* 0x1C */
-    u16 m_GroupNum;       /* 0x20 */
-    u16 field_0x22[3];    /* 0x22 */
-    u16 m_FaceNum;        /* 0x28 */
-    u16 m_HideModelNum;   /* 0x2A */
-    u16 field_0x2c[2];    /* 0x2C */
-    f32 m_Min[3];         /* 0x30 */
-    f32 m_Max[3];         /* 0x3C */
-    f32 m_CellSize[3];    /* 0x48 */
-    u8 field_0x54[0xC];   /* 0x54 */
-    u16 m_CellNumX;       /* 0x60 */
-    u16 m_CellNumY;       /* 0x62 */
-    u16 m_CellNumZ;       /* 0x64 */
+    u16 m_GroupNum;               /* 0x20 */
+    u16 field_0x22[3];            /* 0x22 */
+    u16 m_FaceNum;                /* 0x28 */
+    u16 m_HideModelNum;           /* 0x2A */
+    u16 field_0x2c[2];            /* 0x2C */
+    f32 m_Min[3];                 /* 0x30 */
+    f32 m_Max[3];                 /* 0x3C */
+    f32 m_CellSize[3];            /* 0x48 */
+    u8 field_0x54[0xC];           /* 0x54 */
+    u16 m_CellNumX;               /* 0x60 */
+    u16 m_CellNumY;               /* 0x62 */
+    u16 m_CellNumZ;               /* 0x64 */
 };
 
 /* GUESS: the names of the members and of the functions that have none on the disc */

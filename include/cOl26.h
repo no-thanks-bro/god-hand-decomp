@@ -33,8 +33,8 @@ public:
     int isOpen();
 
     u8 m_IsOpen;     /* 0x600 */
-    f32 m_Timer;     /* 0x604: frames */
-    f32 m_OpenSpeed; /* 0x608: degrees in a frame */
+    f32 m_Timer;     /* 0x604 frames */
+    f32 m_OpenSpeed; /* 0x608 degrees in a frame */
     /* size 0x610 */
 };
 

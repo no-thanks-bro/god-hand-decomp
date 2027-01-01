@@ -13,19 +13,19 @@
 /* a shape of the body, as it stands in this frame.
    GUESS: the names of these two types and of their members */
 struct CLOTH_HIT {
-    int m_Type;       /* 0x00: CLOTH_COLLISION::m_Type */
+    int m_Type;       /* 0x00 CLOTH_COLLISION::m_Type */
     u8 field_0x04[0xC];
-    f32 m_Mtx[4][4];  /* 0x10: of a capsule: from its first end, y along it */
+    f32 m_Mtx[4][4];    /* 0x10 of a capsule: from its first end, y along it */
     f32 m_MtxInv[4][4]; /* 0x50 */
-    f32 m_Pos[4];     /* 0x90: the middle of a ball, the first end of a capsule */
-    f32 m_PosEnd[4];  /* 0xA0 */
-    f32 m_Radius;     /* 0xB0 */
-    f32 m_Length;     /* 0xB4 */
+    f32 m_Pos[4];       /* 0x90 the middle of a ball, the first end of a capsule */
+    f32 m_PosEnd[4];    /* 0xA0 */
+    f32 m_Radius;       /* 0xB0 */
+    f32 m_Length;       /* 0xB4 */
     u8 field_0xb8[8];
 };
 
 struct CLOTH_HIT_LIST {
-    u32 m_Num;        /* 0x00 */
+    u32 m_Num;         /* 0x00 */
     CLOTH_HIT *m_pHit; /* 0x04 */
 };
 

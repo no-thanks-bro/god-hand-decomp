@@ -37,7 +37,7 @@ f32 Adjust_theta(f32 x) {
 
 /* for Adjust_theta_vec */
 struct ADJUST_THETA_TBL {
-    f32 m_Rate[4];  /* 0x00: 1 / PI, PI */
+    f32 m_Rate[4];  /* 0x00 1 / PI, PI */
     int m_One[4];   /* 0x10 */
     int m_Even[4];  /* 0x20 */
 };

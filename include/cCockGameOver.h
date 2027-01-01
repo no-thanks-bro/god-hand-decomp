@@ -45,14 +45,14 @@ public:
 
     bool isEnd() const { if (m_Step == STEP_END) { return true; } return false; } /* GUESS: the name */
 
-    u8 m_IsYes;                               /* 0x090 */
-    u16 m_Step;                               /* 0x092 */
-    cIDWork *m_pWork[WORK_NUM];               /* 0x094 */
-    int field_0x0c0;                          /* 0x0C0 */
-    cIDBase m_ColiseumID;                     /* 0x0D0 */
+    u8 m_IsYes;                                     /* 0x090 */
+    u16 m_Step;                                     /* 0x092 */
+    cIDWork *m_pWork[WORK_NUM];                     /* 0x094 */
+    int field_0x0c0;                                /* 0x0C0 */
+    cIDBase m_ColiseumID;                           /* 0x0D0 */
     CustomIDWork m_ColiseumWork[COLISEUM_WORK_NUM]; /* 0x120 */
-    s8 m_ColiseumStep;                        /* 0x38C */
-    int m_ColiseumTimer;                      /* 0x390 */
+    s8 m_ColiseumStep;                              /* 0x38C */
+    int m_ColiseumTimer;                            /* 0x390 */
     /* size 0x3A0 */
 };
 

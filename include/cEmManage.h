@@ -31,10 +31,10 @@ struct SET_EM_DATA {
     cVec m_Pos;          /* 0x10 */
     f32 m_AngY;          /* 0x20 */
     u32 m_Flag;          /* 0x24 */
-    int m_Kind;          /* 0x28: cGameObj::m_EmKind, which of the kinds that share m_Id */
-    int m_KindFlag;      /* 0x2C: KIND_FLAG_... */
-    u8 m_AppPattern;     /* 0x30: what it does at the start */
-    u8 m_No;             /* 0x31: cEmBase::m_DeadFlagNo, 0xFF = none */
+    int m_Kind;          /* 0x28 cGameObj::m_EmKind, which of the kinds that share m_Id */
+    int m_KindFlag;      /* 0x2C KIND_FLAG_... */
+    u8 m_AppPattern;     /* 0x30 what it does at the start */
+    u8 m_No;             /* 0x31 cEmBase::m_DeadFlagNo, 0xFF = none */
     /* size 0x40 */
 };
 
@@ -47,7 +47,7 @@ struct EM_NODE {
     EM_NODE *m_pPrev; /* 0x00 */
     EM_NODE *m_pNext; /* 0x04 */
     cEmBase *m_pEm;   /* 0x08 */
-    int m_Group;      /* 0x0C: -1 = none */
+    int m_Group;      /* 0x0C -1 = none */
     u8 m_Used;        /* 0x10 */
 };
 
@@ -129,7 +129,7 @@ public:
     int getNearRank(cEmBase *pSelf); /* GUESS: the name; how many of the others are nearer to the player */
     /* an enemy in place of an item: the first loaded kind that can come out of one */
     eObjId getItemObjId(eObjId id);
-    int getItemEmId(SET_EM_DATA *pData); /* 0xFFFF: none is loaded */
+    int getItemEmId(SET_EM_DATA *pData); /* 0xFFFF none is loaded */
     cEmBase *EntryItemEm(const cVec &pos); /* 0: it could not be made */
     void SetEma2Damage(const cVec &pos);
     cEmBase *SearchEma2(const cVec &pos, f32 range);
@@ -185,7 +185,7 @@ public:
     u8 m_DarkWorld;         /* 0x518 */
     cVec m_DangerPos;       /* 0x520 */
     int m_DangerTime;       /* 0x530 */
-    int m_NoItemNum;        /* 0x534: how often no item came out, one after the other */
+    int m_NoItemNum;        /* 0x534 how often no item came out, one after the other */
     s8 m_BigHitEffWait;     /* 0x538 */
     s8 m_IntervalWait;      /* 0x539 */
     s8 field_0x53a;         /* 0x53A */
@@ -194,38 +194,38 @@ public:
     s8 m_PlSorry;           /* 0x53D */
     s8 m_Count;             /* 0x53E */
     s8 m_LotCount;          /* 0x53F */
-    s8 m_Ema2AttackWait;    /* 0x540: GUESS: the name; an enemy goes to the woman (cEma2) or hits her: the others leave her alone */
-    s8 m_FarAttackWait;     /* 0x541: GUESS: the name; until the next enemy attacks from far away */
+    s8 m_Ema2AttackWait;    /* 0x540 GUESS: the name; an enemy goes to the woman (cEma2) or hits her: the others leave her alone */
+    s8 m_FarAttackWait;     /* 0x541 GUESS: the name; until the next enemy attacks from far away */
     s16 m_SeWait;           /* 0x542 */
     f32 m_WaitTime;         /* 0x544 */
     f32 m_SpeedRate;        /* 0x548 */
     u8 field_0x54c[0x4];    /* 0x54C */
-    int m_BackTime;         /* 0x550: 2 frames: something is behind the player */
-    int m_SideTime;         /* 0x554: the same, at one side */
-    int m_SideTime2;        /* 0x558: at the other side */
+    int m_BackTime;         /* 0x550 2 frames: something is behind the player */
+    int m_SideTime;         /* 0x554 the same, at one side */
+    int m_SideTime2;        /* 0x558 at the other side */
     int m_SerialNo;         /* 0x55C */
-    cEm00 *m_pPairEm;       /* 0x560: this and the others up to 0x594 are set to 0 when the enemy is taken away */
+    cEm00 *m_pPairEm;       /* 0x560 this and the others up to 0x594 are set to 0 when the enemy is taken away */
     cEm00 *m_pPairEm2;      /* 0x564 ? */
-    cEm00 *m_pEm08;         /* 0x568: the enemy of the kind OBJ_ID_EM08, and so on */
+    cEm00 *m_pEm08;         /* 0x568 the enemy of the kind OBJ_ID_EM08, and so on */
     cEm00 *m_pEm0b;         /* 0x56C */
     cEm00 *m_pEm1c;         /* 0x570 */
-    cEm00 *m_pEm270[5];     /* 0x574: the kinds 0x270 to 0x274, 0x274 first */
+    cEm00 *m_pEm270[5];     /* 0x574 the kinds 0x270 to 0x274, 0x274 first */
     cEm00 *m_pEm78;         /* 0x588 */
     cEm00 *m_pEm75;         /* 0x58C */
     cEm00 *m_pEm1f;         /* 0x590 */
     cEm00 *m_pEm64;         /* 0x594 */
-    pl03 *m_pPl03;          /* 0x598: the other figure of the player */
-    f32 m_PairAng;          /* 0x59C: the direction in which the pair turns next */
+    pl03 *m_pPl03;          /* 0x598 the other figure of the player */
+    f32 m_PairAng;          /* 0x59C the direction in which the pair turns next */
     u8 m_PairStart;         /* 0x5A0 ? */
     u8 m_PairStart2;        /* 0x5A1 ? */
     u8 m_PairFlagOn;        /* 0x5A2 */
     u8 m_PairReady;         /* 0x5A3 */
     u8 m_PairReady2;        /* 0x5A4 */
     u8 m_PairFlag;          /* 0x5A5 */
-    int m_LastItem;         /* 0x5A8: eObjId of the last item that came by chance */
+    int m_LastItem;         /* 0x5A8 eObjId of the last item that came by chance */
     cOmBase *m_pOmbb[2];    /* 0x5AC */
-    u8 m_LevelStage;        /* 0x5B4: in the arena: the stage whose strength the enemies and their hits have */
-    u8 m_IsNoAttack;        /* 0x5B5: no enemy attacks, before and after a battle */
+    u8 m_LevelStage;        /* 0x5B4 in the arena: the stage whose strength the enemies and their hits have */
+    u8 m_IsNoAttack;        /* 0x5B5 no enemy attacks, before and after a battle */
     /* size 0x5C0 */
 };
 

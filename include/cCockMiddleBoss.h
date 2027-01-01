@@ -60,25 +60,25 @@ public:
     void setFront(int no, int force); /* this bar is drawn as the first one, the others are weak */
     void removeDead();
 
-    u32 m_Flag;                /* 0x090 eFlag */
-    f32 m_EndX;                /* 0x094 the place of WORK_ROOT when it is there */
-    f32 m_EndY;                /* 0x098 */
-    u8 field_0x9c[0x4];        /* 0x09C */
-    void *m_pIDData;           /* 0x0A0 the file with its pictures */
-    eDvdId m_DvdId;            /* 0x0A4 */
-    int m_BarFlag[BAR_NUM];    /* 0x0A8 */
-    cIDBase m_BarID[BAR_NUM];  /* 0x0C0 */
-    cEmBase *m_pEm[BAR_NUM];   /* 0x250 */
-    cVec m_Pos[BAR_NUM];       /* 0x270 */
-    f32 m_Alpha[BAR_NUM];      /* 0x2C0 */
-    f32 m_DamageRate[BAR_NUM]; /* 0x2D4 the length of BAR_WORK_DAMAGE */
-    f32 m_Rate[BAR_NUM];       /* 0x2E8 the length of the bar */
-    u16 m_DamageWait[BAR_NUM]; /* 0x2FC */
-    TEX_RECT m_BarTex[BAR_NUM]; /* 0x308 the picture of the bar in the texture */
-    u8 m_EmNum;                /* 0x358 */
+    u32 m_Flag;                  /* 0x090 eFlag */
+    f32 m_EndX;                  /* 0x094 the place of WORK_ROOT when it is there */
+    f32 m_EndY;                  /* 0x098 */
+    u8 field_0x9c[0x4];          /* 0x09C */
+    void *m_pIDData;             /* 0x0A0 the file with its pictures */
+    eDvdId m_DvdId;              /* 0x0A4 */
+    int m_BarFlag[BAR_NUM];      /* 0x0A8 */
+    cIDBase m_BarID[BAR_NUM];    /* 0x0C0 */
+    cEmBase *m_pEm[BAR_NUM];     /* 0x250 */
+    cVec m_Pos[BAR_NUM];         /* 0x270 */
+    f32 m_Alpha[BAR_NUM];        /* 0x2C0 */
+    f32 m_DamageRate[BAR_NUM];   /* 0x2D4 the length of BAR_WORK_DAMAGE */
+    f32 m_Rate[BAR_NUM];         /* 0x2E8 the length of the bar */
+    u16 m_DamageWait[BAR_NUM];   /* 0x2FC */
+    TEX_RECT m_BarTex[BAR_NUM];  /* 0x308 the picture of the bar in the texture */
+    u8 m_EmNum;                  /* 0x358 */
     cIDBase *m_pDispID[BAR_NUM]; /* 0x35C in the order in which they are drawn */
-    u32 *m_pFaceTex[BAR_NUM];  /* 0x370 for WORK_FACE */
-    s8 m_ChangeWait;           /* 0x384 */
+    u32 *m_pFaceTex[BAR_NUM];    /* 0x370 for WORK_FACE */
+    s8 m_ChangeWait;             /* 0x384 */
     /* size 0x390 */
 };
 

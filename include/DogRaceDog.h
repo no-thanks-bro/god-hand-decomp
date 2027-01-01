@@ -10,13 +10,13 @@
 
 /* GUESS: the names of the types and functions of this file; the game has none for them */
 struct DOG_PARAM {
-    int m_Name;        /* 0x00 number of the text */
-    int m_Wait;        /* 0x04 frames until it starts */
-    f32 m_StartSpeed;  /* 0x08 */
-    f32 m_SpurtPos;    /* 0x0C so far before (or behind) the usual place it begins to run faster */
-    f32 m_SpurtSpeed;  /* 0x10 */
-    f32 m_FallPos;     /* 0x14 here it falls over, 0: it does not */
-    u32 m_FallRate;    /* 0x18 per cent */
+    int m_Name;         /* 0x00 number of the text */
+    int m_Wait;         /* 0x04 frames until it starts */
+    f32 m_StartSpeed;   /* 0x08 */
+    f32 m_SpurtPos;     /* 0x0C so far before (or behind) the usual place it begins to run faster */
+    f32 m_SpurtSpeed;   /* 0x10 */
+    f32 m_FallPos;      /* 0x14 here it falls over, 0: it does not */
+    u32 m_FallRate;     /* 0x18 per cent */
     f32 m_ConditionMin; /* 0x1C */
     f32 m_ConditionMax; /* 0x20 */
 };

@@ -41,8 +41,8 @@ public:
         return size();
     }
 
-    std::string m_Path;               /* 0x00: ends in '/' */
-    std::string m_OldPath;            /* 0x04: the one before */
+    std::string m_Path;               /* 0x00 ends in '/' */
+    std::string m_OldPath;            /* 0x04 the one before */
     std::vector<std::string> m_Ext;   /* 0x08 */
     std::vector<ENTRY> m_Entry;       /* 0x14 */
     unsigned char m_Error;            /* 0x20 */

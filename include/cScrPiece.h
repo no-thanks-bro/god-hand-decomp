@@ -65,9 +65,9 @@ public:
     cVec m_Speed;         /* 0x20 */
     cVec m_RotSpeed;      /* 0x30 */
     cVec m_Scale;         /* 0x40 */
-    cMatrix *m_pMat;      /* 0x50: the matrix of the joint that the piece moves */
+    cMatrix *m_pMat;      /* 0x50 the matrix of the joint that the piece moves */
     u8 m_Active;          /* 0x54 */
-    f32 m_Gravity;        /* 0x58: added to the speed in each frame */
+    f32 m_Gravity;        /* 0x58 added to the speed in each frame */
     /* size 0x60 */
 };
 

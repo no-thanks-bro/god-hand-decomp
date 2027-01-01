@@ -222,13 +222,13 @@ struct ITEM_SAVE {
     void setDropItem(int id) { m_DropItem = id; }
     void setFlag(const ITEM_FLAG &flag) { m_Flag = flag; }
 
-    u16 m_RoomNo;   /* 0x0 0xFFFF: free */
-    u16 m_ObjId;    /* 0x2 eObjId */
+    u16 m_RoomNo;     /* 0x0 0xFFFF: free */
+    u16 m_ObjId;      /* 0x2 eObjId */
     ITEM_FLAG m_Flag; /* 0x4 of the cOmItem */
-    s8 m_AngY;      /* 0x5 in steps of two degrees */
-    u16 m_No;       /* 0x6 counted up with each item */
-    s16 m_Pos[3];   /* 0x8 in 1/10 */
-    u16 m_DropItem; /* 0xE eObjId, 0xFFFF = none */
+    s8 m_AngY;        /* 0x5 in steps of two degrees */
+    u16 m_No;         /* 0x6 counted up with each item */
+    s16 m_Pos[3];     /* 0x8 in 1/10 */
+    u16 m_DropItem;   /* 0xE eObjId, 0xFFFF = none */
 };
 
 /* one of the series of blows that the player puts together */
@@ -294,71 +294,71 @@ struct CORE_SAVE {
         OPTION_BOSS_BAR = 1 /* GUESS: the bars of the bosses are drawn */
     };
 
-    u32 m_GlobalTime;           /* 0x0000 */
-    u32 m_StageTime;            /* 0x0004 */
-    u32 m_SaveCount;            /* 0x0008 999 at most */
-    u16 m_RoomNo;               /* 0x000C */
-    u16 m_LastRoomNo;           /* 0x000E the room before m_RoomNo */
-    u16 m_ClearNum;             /* 0x0010 99 at most */
-    u16 m_ContinueNum;          /* 0x0012 */
-    u32 m_Flag;                 /* 0x0014 eFlag */
-    int field_0x18;             /* 0x0018 */
-    s16 m_GameLevelPoint;       /* 0x001C */
-    s8 m_LevelKeep;             /* 0x001E so often the level stays when there are not enough points for it */
-    s8 m_Difficulty;            /* 0x001F eDifficulty */
-    int m_Gold;                 /* 0x0020 999999 at most */
-    int m_AddGoldNum;           /* 0x0024 */
-    int m_AddGold[ADD_GOLD_MAX];          /* 0x0028 the last amounts that addGold got */
-    int m_KeyCardNum;           /* 0x0068 0 to 9 */
-    int m_KeyNum;               /* 0x006C 0 to 9 */
-    int m_KeyItemNum[KEY_ITEM_NUM];        /* 0x0070 each 0 to 9 */
-    int m_VitalMax;             /* 0x0080 */
-    int m_Vital;                /* 0x0084 */
-    s16 field_0x88;             /* 0x0088 */
-    u8 m_ComboST;               /* 0x008A 1 to 6 */
-    s16 m_KillEmNum[5];         /* 0x008C for each level of the game */
-    s16 m_KillNpcNum;           /* 0x0096 */
-    u8 m_ReelCommand[REEL_COMMAND_NUM];       /* 0x0098 eCommandNo, 0x1F = none */
-    u32 m_ClearStage;           /* 0x00A4 one bit for each stage */
-    u8 m_GodItem[6];            /* 0x00A8 */
-    u8 m_CostumeNo;             /* 0x00AE */
-    u8 m_CostumeNoOld;          /* 0x00AF */
-    s8 m_Skill[SKILL_MAX];            /* 0x00B0 for each PL_SKILL */
-    u32 m_GodReel;              /* 0x0130 one bit for each eCommandNo */
-    u8 m_ShopItem[32];          /* 0x0134 */
-    u8 m_VitalItem;             /* 0x0154 0 to 13 */
-    u8 m_TensionItem;           /* 0x0155 0 to 5 */
-    u8 m_ReelItem;              /* 0x0156 so many of m_GodItem can be used */
-    u8 m_Paper;                 /* 0x0157 */
-    u8 m_CasinoDoorNo;          /* 0x0158: this and the next six: cDoor::m_CasinoJump */
-    u8 m_CasinoKind;            /* 0x0159: DOOR_JUMP::m_Kind */
-    u16 m_CasinoRoomNo;         /* 0x015A */
-    f32 m_CasinoPosX;           /* 0x015C */
-    f32 m_CasinoPosY;           /* 0x0160 */
-    f32 m_CasinoPosZ;           /* 0x0164 */
-    f32 m_CasinoAngY;           /* 0x0168 */
-    u32 m_CasinoFlag;           /* 0x016C: DOOR_JUMP::m_Flag */
-    int m_SoundOutMode;         /* 0x0170 */
-    int m_Vibration;            /* 0x0174 */
-    int m_Language;             /* 0x0178 cSys::m_Language */
-    u8 field_0x17c[0x4];        /* 0x017C */
-    EVENT_RESERVE m_EventReserve; /* 0x0180 */
-    COMBO_SAVE m_Combo[6];      /* 0x01B0 eComboNo */
-    u16 m_ItemNo;               /* 0x0288 m_No of the next item */
-    ITEM_SAVE m_Item[128];      /* 0x028A */
-    u8 field_0xa8a[0x102];      /* 0x0A8A */
-    CORE_SAVE_FLAG m_StartFlag; /* 0x0B8C: GUESS: START_... */
-    u32 m_MenuFlag;             /* 0x0B90 one bit for each number */
-    int m_CasinoTicketNum;      /* 0x0B94 0 to 9 */
+    u32 m_GlobalTime;                                /* 0x0000 */
+    u32 m_StageTime;                                 /* 0x0004 */
+    u32 m_SaveCount;                                 /* 0x0008 999 at most */
+    u16 m_RoomNo;                                    /* 0x000C */
+    u16 m_LastRoomNo;                                /* 0x000E the room before m_RoomNo */
+    u16 m_ClearNum;                                  /* 0x0010 99 at most */
+    u16 m_ContinueNum;                               /* 0x0012 */
+    u32 m_Flag;                                      /* 0x0014 eFlag */
+    int field_0x18;                                  /* 0x0018 */
+    s16 m_GameLevelPoint;                            /* 0x001C */
+    s8 m_LevelKeep;                                  /* 0x001E so often the level stays when there are not enough points for it */
+    s8 m_Difficulty;                                 /* 0x001F eDifficulty */
+    int m_Gold;                                      /* 0x0020 999999 at most */
+    int m_AddGoldNum;                                /* 0x0024 */
+    int m_AddGold[ADD_GOLD_MAX];                     /* 0x0028 the last amounts that addGold got */
+    int m_KeyCardNum;                                /* 0x0068 0 to 9 */
+    int m_KeyNum;                                    /* 0x006C 0 to 9 */
+    int m_KeyItemNum[KEY_ITEM_NUM];                  /* 0x0070 each 0 to 9 */
+    int m_VitalMax;                                  /* 0x0080 */
+    int m_Vital;                                     /* 0x0084 */
+    s16 field_0x88;                                  /* 0x0088 */
+    u8 m_ComboST;                                    /* 0x008A 1 to 6 */
+    s16 m_KillEmNum[5];                              /* 0x008C for each level of the game */
+    s16 m_KillNpcNum;                                /* 0x0096 */
+    u8 m_ReelCommand[REEL_COMMAND_NUM];              /* 0x0098 eCommandNo, 0x1F = none */
+    u32 m_ClearStage;                                /* 0x00A4 one bit for each stage */
+    u8 m_GodItem[6];                                 /* 0x00A8 */
+    u8 m_CostumeNo;                                  /* 0x00AE */
+    u8 m_CostumeNoOld;                               /* 0x00AF */
+    s8 m_Skill[SKILL_MAX];                           /* 0x00B0 for each PL_SKILL */
+    u32 m_GodReel;                                   /* 0x0130 one bit for each eCommandNo */
+    u8 m_ShopItem[32];                               /* 0x0134 */
+    u8 m_VitalItem;                                  /* 0x0154 0 to 13 */
+    u8 m_TensionItem;                                /* 0x0155 0 to 5 */
+    u8 m_ReelItem;                                   /* 0x0156 so many of m_GodItem can be used */
+    u8 m_Paper;                                      /* 0x0157 */
+    u8 m_CasinoDoorNo;                               /* 0x0158 this and the next six: cDoor::m_CasinoJump */
+    u8 m_CasinoKind;                                 /* 0x0159 DOOR_JUMP::m_Kind */
+    u16 m_CasinoRoomNo;                              /* 0x015A */
+    f32 m_CasinoPosX;                                /* 0x015C */
+    f32 m_CasinoPosY;                                /* 0x0160 */
+    f32 m_CasinoPosZ;                                /* 0x0164 */
+    f32 m_CasinoAngY;                                /* 0x0168 */
+    u32 m_CasinoFlag;                                /* 0x016C DOOR_JUMP::m_Flag */
+    int m_SoundOutMode;                              /* 0x0170 */
+    int m_Vibration;                                 /* 0x0174 */
+    int m_Language;                                  /* 0x0178 cSys::m_Language */
+    u8 field_0x17c[0x4];                             /* 0x017C */
+    EVENT_RESERVE m_EventReserve;                    /* 0x0180 */
+    COMBO_SAVE m_Combo[6];                           /* 0x01B0 eComboNo */
+    u16 m_ItemNo;                                    /* 0x0288 m_No of the next item */
+    ITEM_SAVE m_Item[128];                           /* 0x028A */
+    u8 field_0xa8a[0x102];                           /* 0x0A8A */
+    CORE_SAVE_FLAG m_StartFlag;                      /* 0x0B8C GUESS: START_... */
+    u32 m_MenuFlag;                                  /* 0x0B90 one bit for each number */
+    int m_CasinoTicketNum;                           /* 0x0B94 0 to 9 */
     u32 m_FightingRingClear[FIGHTING_RING_WORD_NUM]; /* 0x0B98 one bit for each battle of the arena */
-    int m_FightingRingEmListNo; /* 0x0BA8 the battle of the arena that was chosen */
-    u16 m_AllKillEmNum[5];      /* 0x0BAC like m_KillEmNum, over all stages */
-    u16 m_AllKillNpcNum;        /* 0x0BB6 */
-    u16 m_AllContinueNum;       /* 0x0BB8 */
-    u16 m_Option;               /* 0x0BBA eOption */
-    u32 m_AllStageTime;         /* 0x0BBC */
-    u32 m_OliviaCostumeNo;      /* 0x0BC0 */
-    u8 field_0xbc4[0x8DC];      /* 0x0BC4 */
+    int m_FightingRingEmListNo;                      /* 0x0BA8 the battle of the arena that was chosen */
+    u16 m_AllKillEmNum[5];                           /* 0x0BAC like m_KillEmNum, over all stages */
+    u16 m_AllKillNpcNum;                             /* 0x0BB6 */
+    u16 m_AllContinueNum;                            /* 0x0BB8 */
+    u16 m_Option;                                    /* 0x0BBA eOption */
+    u32 m_AllStageTime;                              /* 0x0BBC */
+    u32 m_OliviaCostumeNo;                           /* 0x0BC0 */
+    u8 field_0xbc4[0x8DC];                           /* 0x0BC4 */
     /* size 0x14A0 */
 };
 

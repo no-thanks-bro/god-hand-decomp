@@ -15,9 +15,9 @@ public:
         cSpuHeap *m_pHeap; /* 0x00 */
         BLOCK *m_pPrev;    /* 0x04 */
         BLOCK *m_pNext;    /* 0x08 */
-        u32 m_Room;        /* 0x0C: free bytes behind it */
+        u32 m_Room;        /* 0x0C free bytes behind it */
         int m_EndAdrs;     /* 0x10 */
-        int m_Adrs;        /* 0x14: 0: the block is not in use */
+        int m_Adrs;        /* 0x14 0: the block is not in use */
         int m_Size;        /* 0x18 */
     };
 
@@ -34,10 +34,10 @@ public:
     BLOCK *searchRoom(int size); /* the first one with so many free bytes behind it */
 
     BLOCK m_Block[BLOCK_MAX]; /* 0x000 */
-    BLOCK *m_pTop;            /* 0x380: 0: not in use */
+    BLOCK *m_pTop;            /* 0x380 0: not in use */
     int m_Size;               /* 0x384 */
-    int m_Adrs;               /* 0x388: of its block in the other one */
-    cSpuHeap *m_pParent;      /* 0x38C: itself when it has none */
+    int m_Adrs;               /* 0x388 of its block in the other one */
+    cSpuHeap *m_pParent;      /* 0x38C itself when it has none */
 };
 
 /* GUESS: the names */

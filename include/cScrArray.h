@@ -21,11 +21,11 @@ public:
         m_DarkTime = time;
     }
 
-    u8 m_IsDark;     /* 0x04 */
-    u8 m_DispSet;    /* 0x05: GUESS: which of two sets of pieces is shown, see objScroll::m_SetNo; 0: the first, 1: the second, else both */
+    u8 m_IsDark;       /* 0x04 */
+    u8 m_DispSet;      /* 0x05 GUESS: which of two sets of pieces is shown, see objScroll::m_SetNo; 0: the first, 1: the second, else both */
     int m_DarkTimeMax; /* 0x08 */
-    int m_DarkTime;  /* 0x0C */
-    f32 m_SpeedRate; /* 0x10 cEmManage::SetSpeedRate */
+    int m_DarkTime;    /* 0x0C */
+    f32 m_SpeedRate;   /* 0x10 cEmManage::SetSpeedRate */
     /* size 0x14 or more */
 };
 

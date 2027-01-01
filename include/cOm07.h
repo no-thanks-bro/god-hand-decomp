@@ -68,11 +68,11 @@ public:
     void breakGroup(u32 no, int group);
 
     cDamageTake *m_pDamageTake[POST_NUM]; /* 0x600 */
-    cDamageGive *m_pDamageGive;           /* 0x608: the falling board */
+    cDamageGive *m_pDamageGive;           /* 0x608 the falling board */
     cScrPiece m_Piece[PIECE_NUM];         /* 0x610 */
-    s16 m_Timer;                          /* 0xCD0: frames */
+    s16 m_Timer;                          /* 0xCD0 frames */
     s16 m_PostHp[POST_NUM];               /* 0xCD2 */
-    s8 m_BreakPost;                       /* 0xCD6: the post that breaks */
+    s8 m_BreakPost;                       /* 0xCD6 the post that breaks */
     /* size 0xCE0 */
 };
 

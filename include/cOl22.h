@@ -38,7 +38,7 @@ public:
 
     u8 m_IsMove;       /* 0x600 */
     u8 m_IsOpen;       /* 0x601 */
-    s16 m_Timer;       /* 0x602: frames */
+    s16 m_Timer;       /* 0x602 frames */
     cOmSub m_Sub;      /* 0x610 */
     cVec field_0x770;  /* 0x770 */
     /* size 0x780 */

@@ -146,11 +146,11 @@ public:
     void setPayoutZako(int number);
     void setMess(int no, bool isDisp);
 
-    cIDBase m_Id;                         /* 0x000 */
-    CustomIDWork m_Work[WORK_NUM];        /* 0x050 */
-    cIDBase m_MessId;                     /* 0x530 */
+    cIDBase m_Id;                           /* 0x000 */
+    CustomIDWork m_Work[WORK_NUM];          /* 0x050 */
+    cIDBase m_MessId;                       /* 0x530 */
     CustomIDWork m_MessWork[MESS_WORK_NUM]; /* 0x580 */
-    u32 *m_pData;                         /* 0x678 */
+    u32 *m_pData;                           /* 0x678 */
     /* size 0x680 */
 };
 

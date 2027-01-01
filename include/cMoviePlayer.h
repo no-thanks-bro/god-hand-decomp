@@ -89,37 +89,37 @@ public:
     /* the lines of the picture that are seen */
     s16 GetPictureH() { return m_Compo == MWPLY_COMPO_ALPHA ? m_H / 2 : m_H; }
 
-    MWPLY m_Ply;          /* 0x00 0: no film */
-    void *m_pWork;        /* 0x04 */
-    MWPLY_FRAME *m_pFrame; /* 0x08 */
+    MWPLY m_Ply;                /* 0x00 0: no film */
+    void *m_pWork;              /* 0x04 */
+    MWPLY_FRAME *m_pFrame;      /* 0x08 */
     u64 *m_pPacket[PACKET_NUM]; /* 0x0C for even and odd frames */
-    u8 *m_pBuf;           /* 0x14 */
-    u8 *m_pPicture;       /* 0x18 */
-    s16 m_W;              /* 0x1C */
-    s16 m_H;              /* 0x1E */
-    s16 m_X;              /* 0x20 */
-    s16 m_Y;              /* 0x22 */
-    s16 m_DispW;          /* 0x24 */
-    s16 m_DispH;          /* 0x26 */
-    int m_Compo;          /* 0x28 MWPLY_COMPO_... */
-    int m_FileType;       /* 0x2C */
-    int m_BufFmt;         /* 0x30 MWPLY_BUF_... */
-    int m_Bps;            /* 0x34 */
-    int m_FramePool;      /* 0x38 */
-    int m_Flag;           /* 0x3C */
-    s16 m_LumiMin;        /* 0x40 GUESS: for MWPLY_COMPO_LUMI */
-    s16 m_LumiMax;        /* 0x42 */
-    f32 m_Vol;            /* 0x44 */
-    f32 m_VolStart;       /* 0x48 */
-    f32 m_VolRate;        /* 0x4C where m_Vol goes, against m_VolStart */
-    f32 m_VolTime;        /* 0x50 frames until it is there */
-    u8 field_0x54[4];     /* 0x54 */
-    int m_FrameNo;        /* 0x58 */
-    int m_LastFrameNo;    /* 0x5C */
-    int m_Step;           /* 0x60 eStep */
-    char m_Path[0x40];    /* 0x64 */
-    int m_Stat;           /* 0xA4 eStat */
-    void *m_pWork2;       /* 0xA8 */
+    u8 *m_pBuf;                 /* 0x14 */
+    u8 *m_pPicture;             /* 0x18 */
+    s16 m_W;                    /* 0x1C */
+    s16 m_H;                    /* 0x1E */
+    s16 m_X;                    /* 0x20 */
+    s16 m_Y;                    /* 0x22 */
+    s16 m_DispW;                /* 0x24 */
+    s16 m_DispH;                /* 0x26 */
+    int m_Compo;                /* 0x28 MWPLY_COMPO_... */
+    int m_FileType;             /* 0x2C */
+    int m_BufFmt;               /* 0x30 MWPLY_BUF_... */
+    int m_Bps;                  /* 0x34 */
+    int m_FramePool;            /* 0x38 */
+    int m_Flag;                 /* 0x3C */
+    s16 m_LumiMin;              /* 0x40 GUESS: for MWPLY_COMPO_LUMI */
+    s16 m_LumiMax;              /* 0x42 */
+    f32 m_Vol;                  /* 0x44 */
+    f32 m_VolStart;             /* 0x48 */
+    f32 m_VolRate;              /* 0x4C where m_Vol goes, against m_VolStart */
+    f32 m_VolTime;              /* 0x50 frames until it is there */
+    u8 field_0x54[4];           /* 0x54 */
+    int m_FrameNo;              /* 0x58 */
+    int m_LastFrameNo;          /* 0x5C */
+    int m_Step;                 /* 0x60 eStep */
+    char m_Path[0x40];          /* 0x64 */
+    int m_Stat;                 /* 0xA4 eStat */
+    void *m_pWork2;             /* 0xA8 */
 };
 
 #endif

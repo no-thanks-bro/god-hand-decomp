@@ -35,10 +35,10 @@ public:
     void setCloseFix();
     u8 isOpen();
 
-    cOmSub m_Sub;  /* 0x600 */
+    cOmSub m_Sub;      /* 0x600 */
     u8 field_0x760[4]; /* 0x760 */
-    u8 m_IsOpen;   /* 0x764 */
-    u8 m_IsMove;   /* 0x765 */
+    u8 m_IsOpen;       /* 0x764 */
+    u8 m_IsMove;       /* 0x765 */
     /* size 0x770 */
 };
 

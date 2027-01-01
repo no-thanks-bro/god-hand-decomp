@@ -338,11 +338,11 @@ public:
     int m_Language;                   /* 0x56C LANGUAGE_..., also the arrangement of the buttons: the first one for LANGUAGE_JP */
     u32 m_EventFrame;                 /* 0x570 how long a frame of a scene lasts, see SetEventFrame */
     f32 m_SpeedRate;                  /* 0x574 GUESS: how fast the game runs, 1: as usual; 0.1 after the battle of r406 */
-    int m_IsPal;                 /* 0x578 1: the picture for PAL, see sceGsResetGraph; here never */
+    int m_IsPal;                      /* 0x578 1: the picture for PAL, see sceGsResetGraph; here never */
     int m_DispX;                      /* 0x57C GUESS: the names; moves the picture on the screen */
     int m_DispY;                      /* 0x580 */
     u32 m_Flag584;                    /* 0x584 FLAG584_... */
-    u32 m_Flag588;                 /* 0x588 goes on with the bits of m_Flag584 */
+    u32 m_Flag588;                    /* 0x588 goes on with the bits of m_Flag584 */
     u32 m_Flag58c[5];                 /* 0x58C FLAG58C_...: tests of the developers; empty at the start of every frame */
     int m_SoftResetTime;              /* 0x5A0 frames for which its buttons are held */
     u32 *m_pRoomJumpTbl;              /* 0x5A4 where the player can appear in each room, see cRoomJump */
@@ -364,14 +364,14 @@ public:
             u8 m_LastStage;           /* 0x5B7 */
         };
     };
-    u8 m_JumpKind;                  /* 0x5B8 GUESS: the name; DOOR_JUMP::m_Kind of the way that led here */
-    u8 m_DoorNo;                  /* 0x5B9 the door at which the player came in, 0xFF: none; DOOR_JUMP::m_DoorNo */
+    u8 m_JumpKind;                    /* 0x5B8 GUESS: the name; DOOR_JUMP::m_Kind of the way that led here */
+    u8 m_DoorNo;                      /* 0x5B9 the door at which the player came in, 0xFF: none; DOOR_JUMP::m_DoorNo */
     u8 m_NextDoorNo;                  /* 0x5BA the same for m_NextRoomNo */
     u8 m_LastDoorNo;                  /* 0x5BB the same for m_LastRoomNo */
     u8 m_Unknown5BC[0x4];             /* 0x5BC */
     cVec m_NextPos;                   /* 0x5C0 where the player appears in the next room */
     f32 m_NextAngY;                   /* 0x5D0 */
-    u16 m_ScrNearDist;                 /* 0x5D4 how near a piece of the scenery is to be drawn as a near one; 20 at the start of a room */
+    u16 m_ScrNearDist;                /* 0x5D4 how near a piece of the scenery is to be drawn as a near one; 20 at the start of a room */
     u8 m_Unknown5D6[0x2];             /* 0x5D6 */
     u32 m_StopFlag[2];                /* 0x5D8 GUESS: the bits that a sub screen sets while the game waits behind it */
     u32 m_StopFlag2;                  /* 0x5E0 GUESS: like m_StopFlag */
@@ -385,7 +385,7 @@ public:
     f32 m_Rand;                       /* 0x604 a new number from -1 to 1 for each frame */
     u32 *m_pEnv;                      /* 0x608 GUESS: the name; the part "ENV" of the file of the room */
     u32 m_BgColor;                    /* 0x60C 0x00BBGGRR, for BG_MODE_COLOR */
-    u32 m_PickUpId;                 /* 0x610 GUESS: the name; the object that the player has just picked up, for one frame, else OBJ_ID_NONE */
+    u32 m_PickUpId;                   /* 0x610 GUESS: the name; the object that the player has just picked up, for one frame, else OBJ_ID_NONE */
 };
 
 extern cSys Sys;

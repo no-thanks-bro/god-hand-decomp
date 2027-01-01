@@ -251,32 +251,32 @@ public:
     void ckWaterSplash();
     cOmWeapon *getSubWeapon();
     void clearSubWeapon();
-    cGameObj *m_pParent;         /* 0x600: who holds it, 0 = nobody */
-    int m_ParentParts;           /* 0x604: the number of the part of m_pParent that it hangs on */
-    cVec m_ParentPos;            /* 0x610: its place on that part */
-    cVec m_ParentRot;            /* 0x620: the angles on that part */
-    f32 m_FallSpeed;             /* 0x630: in some states how much the speed changes in each frame */
+    cGameObj *m_pParent;         /* 0x600 who holds it, 0 = nobody */
+    int m_ParentParts;           /* 0x604 the number of the part of m_pParent that it hangs on */
+    cVec m_ParentPos;            /* 0x610 its place on that part */
+    cVec m_ParentRot;            /* 0x620 the angles on that part */
+    f32 m_FallSpeed;             /* 0x630 in some states how much the speed changes in each frame */
     cVec m_Speed;                /* 0x640 */
-    cDamageGive *m_pDamageGive;  /* 0x650: the blow against the player */
-    int m_DamageCollNo;          /* 0x654: what AddDamageCollSphere returned for it */
-    cDamageGive *m_pDamageGive2; /* 0x658: the blow against everything else */
+    cDamageGive *m_pDamageGive;  /* 0x650 the blow against the player */
+    int m_DamageCollNo;          /* 0x654 what AddDamageCollSphere returned for it */
+    cDamageGive *m_pDamageGive2; /* 0x658 the blow against everything else */
     int m_DamageCollNo2;         /* 0x65C */
-    f32 m_LifeTime;              /* 0x660: frames until the state ends */
-    u8 m_IsGetEnable;            /* 0x664: it can be picked up */
-    u8 m_IsOnGround;             /* 0x665: it lies on the ground */
-    int m_Durability;            /* 0x668: what is left of it, SetDamage */
-    f32 m_ReserveTime;           /* 0x66C: counts down, see reserve */
-    cGameObj *m_pTarget;         /* 0x670: whom it follows, or to whom it comes back */
+    f32 m_LifeTime;              /* 0x660 frames until the state ends */
+    u8 m_IsGetEnable;            /* 0x664 it can be picked up */
+    u8 m_IsOnGround;             /* 0x665 it lies on the ground */
+    int m_Durability;            /* 0x668 what is left of it, SetDamage */
+    f32 m_ReserveTime;           /* 0x66C counts down, see reserve */
+    cGameObj *m_pTarget;         /* 0x670 whom it follows, or to whom it comes back */
     f32 m_Timer;                 /* 0x674 */
-    f32 m_Timer2;                /* 0x678: R1_BOOMERANG: until its next sound; R1_ORBIT, R1_HOMING: a speed */
+    f32 m_Timer2;                /* 0x678 R1_BOOMERANG: until its next sound; R1_ORBIT, R1_HOMING: a speed */
     f32 m_TurnSpeed;             /* 0x67C */
     f32 m_TargetDist;            /* 0x680 */
-    f32 m_SwingTime;             /* 0x684: how long it spins in the hand */
-    u8 m_IsSplash;               /* 0x688: it has fallen into water */
-    cOmWeapon *m_pSubWeapon;     /* 0x68C: the arrow (OBJ_ID_OM7C) of OBJ_ID_OM7B and OM90 */
-    cGameObj *m_pCenter;         /* 0x690: R1_ORBIT */
+    f32 m_SwingTime;             /* 0x684 how long it spins in the hand */
+    u8 m_IsSplash;               /* 0x688 it has fallen into water */
+    cOmWeapon *m_pSubWeapon;     /* 0x68C the arrow (OBJ_ID_OM7C) of OBJ_ID_OM7B and OM90 */
+    cGameObj *m_pCenter;         /* 0x690 R1_ORBIT */
     f32 m_CenterAng;             /* 0x694 */
-    cVec m_CenterPos;            /* 0x6A0: its place against m_pCenter: the height in y, how far away it is in z */
+    cVec m_CenterPos;            /* 0x6A0 its place against m_pCenter: the height in y, how far away it is in z */
     PIECE m_Piece[PIECE_NUM];    /* 0x6B0 */
     /* size 0x790 */
 };

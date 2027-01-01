@@ -23,8 +23,8 @@ struct ADX_HOST_PRM {
 };
 struct ADX_DVD_PRM {
     const char *m_pRootDir; /* 0x0 */
-    int m_IsSync;           /* 0x4: 1: a read waits for the drive */
-    int m_TryCount;         /* 0x8: these three are the mode of sceCdRead */
+    int m_IsSync;           /* 0x4 1: a read waits for the drive */
+    int m_TryCount;         /* 0x8 these three are the mode of sceCdRead */
     int m_SpindleCtrl;      /* 0xC */
     int m_DataPattern;      /* 0x10 */
 };
@@ -36,9 +36,9 @@ struct ADX_FCACHE_PRM {
 };
 /* the priorities of its threads */
 struct ADX_THRD_PRM {
-    int m_Lock;           /* 0x00: of the one that has the lock */
+    int m_Lock;           /* 0x00 of the one that has the lock */
     int m_Thread[3];      /* 0x04 */
-    int m_Main;           /* 0x10: of the one that calls */
+    int m_Main;           /* 0x10 of the one that calls */
     int m_Idle;           /* 0x14 */
 };
 

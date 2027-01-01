@@ -84,17 +84,17 @@ public:
     void checkTouch(); /* who touches the door, and for how long */
 
     cDamageTake *m_pDamageTake;          /* 0x600 */
-    cVec m_Size;                         /* 0x610: of the collision */
-    u32 m_DoorFlag;                      /* 0x620: eDoorFlag */
+    cVec m_Size;                         /* 0x610 of the collision */
+    u32 m_DoorFlag;                      /* 0x620 eDoorFlag */
     s8 m_PieceNum;                       /* 0x624 */
-    cScrPiece *m_pPiece;                 /* 0x628: in the derived class */
-    s16 m_Timer;                         /* 0x62C: frames, of the states damage and break */
+    cScrPiece *m_pPiece;                 /* 0x628 in the derived class */
+    s16 m_Timer;                         /* 0x62C frames, of the states damage and break */
     u8 field_0x62e[0x2];                 /* 0x62E */
-    s16 m_TouchCount;                    /* 0x630: frames in a row */
-    cObj *m_pTouchObj;                   /* 0x634: who touches it */
-    f32 m_CloseAng;                      /* 0x638: m_Rot.y before it was opened */
+    s16 m_TouchCount;                    /* 0x630 frames in a row */
+    cObj *m_pTouchObj;                   /* 0x634 who touches it */
+    f32 m_CloseAng;                      /* 0x638 m_Rot.y before it was opened */
     u8 field_0x63c[0x4];                 /* 0x63C */
-    f32 m_OpenAng;                       /* 0x640: m_Rot.y when it is open */
+    f32 m_OpenAng;                       /* 0x640 m_Rot.y when it is open */
     cCollisionScrollBox *m_pObjColl;     /* 0x644 */
     /* size 0x650 */
 };

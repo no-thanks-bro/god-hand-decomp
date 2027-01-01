@@ -23,10 +23,10 @@ struct ROOM_JUMP_POS {
 
 /* the table; the positions stand behind the rooms */
 struct ROOM_JUMP_TBL {
-    u32 roomNum;    /* 0x0 */
-    u32 field_0x04; /* 0x4 */
-    u32 posOffset;  /* 0x08 from here to the positions */
-    u32 field_0x0c; /* 0x0C */
+    u32 roomNum;            /* 0x0 */
+    u32 field_0x04;         /* 0x4 */
+    u32 posOffset;          /* 0x08 from here to the positions */
+    u32 field_0x0c;         /* 0x0C */
     ROOM_JUMP_ROOM room[1]; /* 0x10 roomNum of them */
 };
 
@@ -70,16 +70,16 @@ struct EM_SAVE {
         KIND_FLAG_OTHER = 1 /* the second look of its kind: OBJ_ID_EM27 for OBJ_ID_EM00 and so on */
     };
 
-    s16 m_Pos[3];   /* 0x00 in 1/20 */
-    s16 m_AngY;     /* 0x06 in degrees */
-    u32 m_Flag;     /* 0x08 */
-    int m_KindFlag; /* 0x0C SET_EM_DATA::m_KindFlag */
+    s16 m_Pos[3];    /* 0x00 in 1/20 */
+    s16 m_AngY;      /* 0x06 in degrees */
+    u32 m_Flag;      /* 0x08 */
+    int m_KindFlag;  /* 0x0C SET_EM_DATA::m_KindFlag */
     u8 m_AppPattern; /* 0x10 */
-    u8 m_Kind;      /* 0x11 cGameObj::m_EmKind without OBJ_ID_EM */
-    u8 m_IdLow;     /* 0x12 the eObjId without OBJ_ID_EM */
-    u8 m_No;        /* 0x13 */
-    u8 m_Dead;      /* 0x14 */
-    s16 m_Hp;       /* 0x16 */
+    u8 m_Kind;       /* 0x11 cGameObj::m_EmKind without OBJ_ID_EM */
+    u8 m_IdLow;      /* 0x12 the eObjId without OBJ_ID_EM */
+    u8 m_No;         /* 0x13 */
+    u8 m_Dead;       /* 0x14 */
+    s16 m_Hp;        /* 0x16 */
 };
 
 struct OM_SAVE {
@@ -93,7 +93,7 @@ struct ROOM_SAVE {
         STATE_EM_SET = 0x80000000 /* the enemies of the file are in m_Em */
     };
 
-    u32 m_State;       /* 0x0000: STATE_... */
+    u32 m_State;       /* 0x0000 STATE_... */
     u32 m_Flag;        /* 0x0004 each room has its own */
     u8 m_EmNum;        /* 0x0008 */
     EM_SAVE m_Em[64];  /* 0x000C */

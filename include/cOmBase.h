@@ -16,15 +16,15 @@ struct OM_SET_DATA {
 
     cVec m_Pos;          /* 0x00 */
     cVec m_Rot;          /* 0x10 */
-    u32 m_DropItem;      /* 0x20: 0 = none; else a number that gives an eObjId (cOmBase::setOmData) */
-    u8 m_Id;             /* 0x24: the low byte of the eObjId */
-    f32 m_FadeFar;       /* 0x28: not above 0.001 = the object keeps its own */
-    u8 m_SizeNo;         /* 0x2C: which of its sizes the object has (cOm24) */
-    u8 m_TexNo;          /* 0x2D: 0 = the texture of the model, else one more than the number for setTexChange */
-    u8 m_GroupFlag;      /* 0x2E: GROUP_... */
-    u8 m_Layer;          /* 0x2F: cObj::m_Layer */
-    u64 m_SaveName;      /* 0x30: eight characters */
-    u64 m_ScrName;       /* 0x38: eight characters */
+    u32 m_DropItem;      /* 0x20 0 = none; else a number that gives an eObjId (cOmBase::setOmData) */
+    u8 m_Id;             /* 0x24 the low byte of the eObjId */
+    f32 m_FadeFar;       /* 0x28 not above 0.001 = the object keeps its own */
+    u8 m_SizeNo;         /* 0x2C which of its sizes the object has (cOm24) */
+    u8 m_TexNo;          /* 0x2D 0 = the texture of the model, else one more than the number for setTexChange */
+    u8 m_GroupFlag;      /* 0x2E GROUP_... */
+    u8 m_Layer;          /* 0x2F cObj::m_Layer */
+    u64 m_SaveName;      /* 0x30 eight characters */
+    u64 m_ScrName;       /* 0x38 eight characters */
     /* size 0x40 */
 };
 
@@ -98,18 +98,18 @@ public:
     }
     void setHard() { bitOn(m_OmFlag, OM_FLAG_HARD); } /* GUESS: the name, and which bit it sets */
 
-    u32 m_OmStat;                 /* 0x5B0: eOmStat */
-    u32 m_DamageFlag;             /* 0x5B4: 0 at the start of each frame, set by setDamageFlag */
-    u32 m_OmFlag;                 /* 0x5B8: eOmFlag */
-    cVec m_BreakSpeed;            /* 0x5C0: m_Pos - m_PosOld when it breaks */
+    u32 m_OmStat;                 /* 0x5B0 eOmStat */
+    u32 m_DamageFlag;             /* 0x5B4 0 at the start of each frame, set by setDamageFlag */
+    u32 m_OmFlag;                 /* 0x5B8 eOmFlag */
+    cVec m_BreakSpeed;            /* 0x5C0 m_Pos - m_PosOld when it breaks */
     cVec m_RotOld;                /* 0x5D0 */
     const OM_SET_DATA *m_pOmData; /* 0x5E0 */
     eEffId m_DamageEffId;         /* 0x5E4 */
     eEffDataType m_DamageEffType; /* 0x5E8 */
     eEffId m_BreakEffId;          /* 0x5EC */
     eEffDataType m_BreakEffType;  /* 0x5F0 */
-    s16 m_DamageSe;               /* 0x5F4: -1 = none */
-    s16 m_BreakSe;                /* 0x5F6: -1 = none */
+    s16 m_DamageSe;               /* 0x5F4 -1 = none */
+    s16 m_BreakSe;                /* 0x5F6 -1 = none */
     /* size 0x600 */
 };
 

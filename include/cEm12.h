@@ -20,9 +20,9 @@ public:
     void moveCloth();
     void SetParent(cObj *pParent, u32 partsNo);
 
-    PEN_INFO m_Pen[PEN_NUM]; /* 0x05B0: by the number of the joint */
+    PEN_INFO m_Pen[PEN_NUM]; /* 0x05B0 by the number of the joint */
     CLOTH_INFO m_Cloth;      /* 0x2130 */
-    cEm00 *m_pParentObj;      /* 0x21B0 */
+    cEm00 *m_pParentObj;     /* 0x21B0 */
     int m_ParentPartsNo;     /* 0x21B4 */
     /* size 0x21C0 */
 };

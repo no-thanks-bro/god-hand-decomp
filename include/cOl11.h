@@ -54,8 +54,8 @@ public:
     virtual void setBreak();
 
     cDamageTake *m_pDamageTake;    /* 0x650 */
-    s16 m_Timer;                   /* 0x654: frames, of the states damage and break */
-    cScrPiece m_Piece[PIECE_NUM];  /* 0x660: of the joints from 1 on; the first is not used */
+    s16 m_Timer;                   /* 0x654 frames, of the states damage and break */
+    cScrPiece m_Piece[PIECE_NUM];  /* 0x660 of the joints from 1 on; the first is not used */
     /* size 0xB40 */
 };
 

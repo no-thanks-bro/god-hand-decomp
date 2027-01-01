@@ -55,13 +55,13 @@ public:
     f32 getTurnSpeed(); /* how far it turns in one frame */
     int getReach();     /* which of the three distances of the arm fits */
 
-    u32 m_Flag;            /* 0x600 FLAG_... */
-    cOm59 *m_pArm[ARM_NUM]; /* 0x604 */
-    u8 field_0x60c;        /* 0x60C only set to 0 */
-    int m_ArmNo;           /* 0x610 the arm that strikes */
-    f32 m_PlDistSq;        /* 0x614 from the machine to the player, without the height */
+    u32 m_Flag;               /* 0x600 FLAG_... */
+    cOm59 *m_pArm[ARM_NUM];   /* 0x604 */
+    u8 field_0x60c;           /* 0x60C only set to 0 */
+    int m_ArmNo;              /* 0x610 the arm that strikes */
+    f32 m_PlDistSq;           /* 0x614 from the machine to the player, without the height */
     f32 m_ArmDistSq[ARM_NUM]; /* 0x618 from the arm to the player */
-    eSndId m_TurnSe;       /* 0x620 */
+    eSndId m_TurnSe;          /* 0x620 */
     /* size 0x630 */
 };
 

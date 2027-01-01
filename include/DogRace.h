@@ -134,23 +134,23 @@ public:
         }
     }
 
-    u32 m_Flag;                   /* 0x0054 */
-    int m_PayNum;                 /* 0x0058 so often PAY_GOLD is still paid out */
-    DogRaceDog m_Dog[DOG_NUM];    /* 0x005C */
-    DogRaceDog *m_pGoal[DOG_NUM]; /* 0x019C in the order in which they came in */
-    u16 m_AtNo;                   /* 0x01B0 the place in front of the machine */
-    int m_Select;                 /* 0x01B4 the dog of the player */
-    int m_Bet;                    /* 0x01B8 */
-    int m_BetMax;                 /* 0x01BC */
-    int m_WinGold;                /* 0x01C0 */
+    u32 m_Flag;                      /* 0x0054 */
+    int m_PayNum;                    /* 0x0058 so often PAY_GOLD is still paid out */
+    DogRaceDog m_Dog[DOG_NUM];       /* 0x005C */
+    DogRaceDog *m_pGoal[DOG_NUM];    /* 0x019C in the order in which they came in */
+    u16 m_AtNo;                      /* 0x01B0 the place in front of the machine */
+    int m_Select;                    /* 0x01B4 the dog of the player */
+    int m_Bet;                       /* 0x01B8 */
+    int m_BetMax;                    /* 0x01BC */
+    int m_WinGold;                   /* 0x01C0 */
     objScroll *m_pDoor[DOG_NUM * 2]; /* 0x01C4 for each lane the right one and the left one */
-    objScroll *m_pStart[DOG_NUM]; /* 0x01EC here the dogs start */
-    cCamera *m_pCamera;           /* 0x0200 */
-    DogRaceBetId m_BetId;         /* 0x0210 */
-    DogRaceStartId m_StartId;     /* 0x1840 */
-    DogRaceResultId m_ResultId;   /* 0x1B90 */
-    int m_Se[SE_NUM];             /* 0x2A00 */
-    u32 *m_pData;                 /* 0x2A0C */
+    objScroll *m_pStart[DOG_NUM];    /* 0x01EC here the dogs start */
+    cCamera *m_pCamera;              /* 0x0200 */
+    DogRaceBetId m_BetId;            /* 0x0210 */
+    DogRaceStartId m_StartId;        /* 0x1840 */
+    DogRaceResultId m_ResultId;      /* 0x1B90 */
+    int m_Se[SE_NUM];                /* 0x2A00 */
+    u32 *m_pData;                    /* 0x2A0C */
     /* size 0x2A10 */
 };
 

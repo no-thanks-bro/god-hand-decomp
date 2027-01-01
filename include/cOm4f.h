@@ -54,19 +54,19 @@ public:
     virtual cVec *getHitCheckPos() { return &m_HitCheckPos; }
     virtual cVec *getLockOnPos() { return &m_HitCheckPos; }
 
-    cOmSub m_Sub;             /* 0x600 */
-    bool m_Active;            /* 0x760 */
-    bool m_Open;              /* 0x761 */
-    bool m_Lock;              /* 0x762 */
-    bool m_EventMode;         /* 0x763 */
+    cOmSub m_Sub;               /* 0x600 */
+    bool m_Active;              /* 0x760 */
+    bool m_Open;                /* 0x761 */
+    bool m_Lock;                /* 0x762 */
+    bool m_EventMode;           /* 0x763 */
     cDamageTake *m_pDamageTake; /* 0x764 */
-    cDamageGive *m_pDamageGive; /* 0x768: never made */
-    cVec m_HitCheckOfs;       /* 0x770: m_HitCheckPos without the place of the lever */
-    cVec m_HitCheckPos;       /* 0x780 */
-    cOmDoor2 *m_pDoor;        /* 0x790 */
-    f32 m_OpenRot;            /* 0x794 */
-    f32 m_CloseRot;           /* 0x798 */
-    s16 m_Timer;              /* 0x79C */
+    cDamageGive *m_pDamageGive; /* 0x768 never made */
+    cVec m_HitCheckOfs;         /* 0x770 m_HitCheckPos without the place of the lever */
+    cVec m_HitCheckPos;         /* 0x780 */
+    cOmDoor2 *m_pDoor;          /* 0x790 */
+    f32 m_OpenRot;              /* 0x794 */
+    f32 m_CloseRot;             /* 0x798 */
+    s16 m_Timer;                /* 0x79C */
     /* size 0x7A0 */
 };
 

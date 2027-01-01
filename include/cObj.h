@@ -54,17 +54,17 @@ public:
         return false;
     }
 
-    int m_ObjFlag;         /* 0x2F0: CLOTH_..., OBJ_... */
-    u8 m_Rno0;             /* 0x2F4: the state (R0_scenario); the next three are the steps in it */
+    int m_ObjFlag;         /* 0x2F0 CLOTH_..., OBJ_... */
+    u8 m_Rno0;             /* 0x2F4 the state (R0_scenario); the next three are the steps in it */
     u8 m_Rno1;             /* 0x2F5 */
     u8 m_Rno2;             /* 0x2F6 */
     u8 m_Rno3;             /* 0x2F7 */
-    int m_Arg;             /* 0x2F8: GUESS: what the one who makes it wants of it: the number of the piece (createScroll), ARG_... (cObjTestSet) */
-    u8 m_NewNo;            /* 0x2FC: goes up by one with each new object */
-    u8 m_Layer;            /* 0x2FD: the part of the room it belongs to, see cSceAtManager::isDisp */
-    u16 m_Id;              /* 0x2FE: eObjId */
-    u16 m_NewId;           /* 0x300: eObjId with which it was made, setId can change m_Id */
-    u32 *m_pData;          /* 0x304: the data file; it begins with the offsets of its parts */
+    int m_Arg;             /* 0x2F8 GUESS: what the one who makes it wants of it: the number of the piece (createScroll), ARG_... (cObjTestSet) */
+    u8 m_NewNo;            /* 0x2FC goes up by one with each new object */
+    u8 m_Layer;            /* 0x2FD the part of the room it belongs to, see cSceAtManager::isDisp */
+    u16 m_Id;              /* 0x2FE eObjId */
+    u16 m_NewId;           /* 0x300 eObjId with which it was made, setId can change m_Id */
+    u32 *m_pData;          /* 0x304 the data file; it begins with the offsets of its parts */
     /* size 0x310 */
 };
 

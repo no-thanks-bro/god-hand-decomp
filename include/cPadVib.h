@@ -17,9 +17,9 @@ public:
         u16 m_KeyNo;   /* 0x2 */
     };
     struct FILE_HEAD {
-        u16 m_SeqNum; /* 0x0 */
+        u16 m_SeqNum;  /* 0x0 */
         u16 field_0x2; /* 0x2 */
-        SEQ m_Seq[1]; /* 0x4 m_SeqNum of them, and the keys behind them */
+        SEQ m_Seq[1];  /* 0x4 m_SeqNum of them, and the keys behind them */
     };
     enum {
         FLAG_LOOP = 1 /* in m_Flag */

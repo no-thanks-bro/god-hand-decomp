@@ -25,13 +25,13 @@ public:
     void setActive(bool active);
     void setPriority(ePRIORITY priority);
 
-    cGameObj *m_pObj;                  /* 0x00 */
-    cCollisionSolid *m_pSolid;         /* 0x04 the first */
-    ePRIORITY m_Priority;              /* 0x08 */
-    f32 m_Rate;                        /* 0x0C the part of a push that the other one takes, at the same priority */
+    cGameObj *m_pObj;                   /* 0x00 */
+    cCollisionSolid *m_pSolid;          /* 0x04 the first */
+    ePRIORITY m_Priority;               /* 0x08 */
+    f32 m_Rate;                         /* 0x0C the part of a push that the other one takes, at the same priority */
     cCollisionSolidManageUnit *m_pNext; /* 0x10 */
-    cVec m_Min;                        /* 0x20 around all its shapes */
-    cVec m_Max;                        /* 0x30 */
+    cVec m_Min;                         /* 0x20 around all its shapes */
+    cVec m_Max;                         /* 0x30 */
 
     static u32 s_SolidNum; /* of all units */
     /* size 0x40 */

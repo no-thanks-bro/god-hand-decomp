@@ -127,21 +127,21 @@ public:
     void loadSet(TEX_SET *pSet, int *pTbp, int *pCbp, int type);
     const void *getPicture(const void *pFile, u8 no); /* the TIM2 file of a number, if it is a TEX_SET */
 
-    int m_StaticNum;       /* 0x00000 */
-    int m_StaticNo;        /* 0x00004 the next number in TexWork */
-    int m_StaticTbp;       /* 0x00008 */
-    int m_StaticClutNum;   /* 0x0000C */
-    u8 field_0x10[0x24];   /* 0x00010 */
-    int m_Tbp;             /* 0x00034 */
-    int m_Cbp;             /* 0x00038 */
-    int m_TransNum;        /* 0x0003C */
+    int m_StaticNum;                   /* 0x00000 */
+    int m_StaticNo;                    /* 0x00004 the next number in TexWork */
+    int m_StaticTbp;                   /* 0x00008 */
+    int m_StaticClutNum;               /* 0x0000C */
+    u8 field_0x10[0x24];               /* 0x00010 */
+    int m_Tbp;                         /* 0x00034 */
+    int m_Cbp;                         /* 0x00038 */
+    int m_TransNum;                    /* 0x0003C */
     IMAGE_TRANS m_Trans[TRANS_MAX][2]; /* 0x00040 for even and odd frames */
     ENTRY m_Entry[3][ENTRY_MAX];       /* 0x3C040 by type, filled from the end; the first one is never used */
-    POS m_Pos[3];          /* 0x3DC60 */
-    cTex0 m_Tex0[TEX_MAX][2]; /* 0x3DC88 for even and odd frames */
-    u16 m_TexNum;          /* 0x3F8A8 */
-    u8 m_ImageNum;         /* 0x3F8AA transfers in this frame */
-    u8 m_ClutNum;          /* 0x3F8AB */
+    POS m_Pos[3];                      /* 0x3DC60 */
+    cTex0 m_Tex0[TEX_MAX][2];          /* 0x3DC88 for even and odd frames */
+    u16 m_TexNum;                      /* 0x3F8A8 */
+    u8 m_ImageNum;                     /* 0x3F8AA transfers in this frame */
+    u8 m_ClutNum;                      /* 0x3F8AB */
 };
 extern cVram cVram_work;
 

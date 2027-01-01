@@ -40,16 +40,16 @@ public:
         }
     }
 
-    cVec m_BaseColor;     /* 0x310 m_Color before the room gets dark. GUESS: the name */
+    cVec m_BaseColor;         /* 0x310 m_Color before the room gets dark. GUESS: the name */
     const MESH_INFO *m_pInfo; /* 0x320 */
-    f32 m_ScrollU;        /* 0x324 how far the texture moves in each frame */
-    f32 m_ScrollV;        /* 0x328 */
-    u8 m_IsInit;          /* 0x32C Initialize was called. GUESS: the name */
-    u8 m_SetNo;           /* 0x32D: GUESS: 0: a piece of the first set, else of the second one (cScrArray::m_DispSet) */
-    u8 field_0x32e;       /* 0x32E */
-    u16 field_0x330;      /* 0x330 */
-    cVec m_RotSpeed;      /* 0x340 for each frame. GUESS: the names of the members */
-    u32 m_ScrollFlag[4];  /* 0x350 */
+    f32 m_ScrollU;            /* 0x324 how far the texture moves in each frame */
+    f32 m_ScrollV;            /* 0x328 */
+    u8 m_IsInit;              /* 0x32C Initialize was called. GUESS: the name */
+    u8 m_SetNo;               /* 0x32D GUESS: 0: a piece of the first set, else of the second one (cScrArray::m_DispSet) */
+    u8 field_0x32e;           /* 0x32E */
+    u16 field_0x330;          /* 0x330 */
+    cVec m_RotSpeed;          /* 0x340 for each frame. GUESS: the names of the members */
+    u32 m_ScrollFlag[4];      /* 0x350 */
     /* size 0x360 */
 };
 

@@ -63,8 +63,8 @@ public:
 
     cDamageTake *m_pDamageTake;   /* 0x600 */
     cScrPiece m_Piece[PIECE_NUM]; /* 0x610 */
-    s16 m_Timer;                  /* 0xA90: frames */
-    s8 m_BrokenNum;               /* 0xA92: how many parts are broken */
+    s16 m_Timer;                  /* 0xA90 frames */
+    s8 m_BrokenNum;               /* 0xA92 how many parts are broken */
     /* size 0xAA0 */
 };
 

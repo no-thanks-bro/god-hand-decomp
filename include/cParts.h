@@ -7,15 +7,15 @@
 
 /* An angle that changes with the time: the two keys around the present frame. GUESS: the names of this type and of its members */
 struct MOTION_CURVE {
-    u8 m_Type;          /* 0x00 MOTION_TRACK::m_Type; 0: always m_From */
+    u8 m_Type;           /* 0x00 MOTION_TRACK::m_Type; 0: always m_From */
     const void *m_pHead; /* 0x04 the scales of the numbers */
-    const void *m_pKey; /* 0x08 the key behind the present frame */
-    u16 m_FrameFrom;    /* 0x0C */
-    u16 m_FrameTo;      /* 0x0E */
-    f32 m_From;         /* 0x10 */
-    f32 m_To;           /* 0x14 */
-    f32 m_SpeedFrom;    /* 0x18 how fast it changes at the key */
-    f32 m_SpeedTo;      /* 0x1C */
+    const void *m_pKey;  /* 0x08 the key behind the present frame */
+    u16 m_FrameFrom;     /* 0x0C */
+    u16 m_FrameTo;       /* 0x0E */
+    f32 m_From;          /* 0x10 */
+    f32 m_To;            /* 0x14 */
+    f32 m_SpeedFrom;     /* 0x18 how fast it changes at the key */
+    f32 m_SpeedTo;       /* 0x1C */
     /* size 0x20 */
 };
 
@@ -64,30 +64,30 @@ public:
     cVec getLocalTranslation() const { return cVec(m_LocalMtx.m[3][0], m_LocalMtx.m[3][1], m_LocalMtx.m[3][2]); }
     void setRot(const cVec &rot) { m_Rot = rot; } /* GUESS: the name */
 
-    cMatrix m_LocalMtx;    /* 0x000: against the parent */
-    cMatrix m_BlendMtx;    /* 0x040: m_LocalMtx at the start of a change of motion, cModel::m_BlendRate */
-    cMatrix m_Mtx;         /* 0x080 */
-    cVec m_InvBasePos;     /* 0x0C0: translation of the inverse of m_Mtx in the pose of the data file */
-    cVec *m_pLocalPos;     /* 0x0D0: the translation of m_LocalMtx */
-    cVec m_JointPos;       /* 0x0E0: the place that the model gives it */
-    cVec *m_pPos;          /* 0x0F0: the translation of m_Mtx */
-    cVec m_Rot;            /* 0x100 */
-    cVec m_Scale;          /* 0x110 */
-    cVec m_WorldScale;     /* 0x120: m_Scale multiplied with that of all parents */
-    cVec m_RotAdd;         /* 0x130: added to m_Rot */
-    u8 m_RotOrder;         /* 0x140 */
-    cParts *m_pNext;       /* 0x144 */
-    cParts *m_pParentParts; /* 0x148: the root is the model itself */
-    cParts *m_pLinked;     /* 0x14C: GUESS: the name; another part of the same model, may be 0. An effect with tagEFF_PARAM::FLAG_LINKED_PARTS goes to it */
-    f32 m_TurnY;           /* 0x150: PARTS_TURN_Y */
-    u32 m_PartsFlag;       /* 0x154 */
+    cMatrix m_LocalMtx;     /* 0x000 against the parent */
+    cMatrix m_BlendMtx;     /* 0x040 m_LocalMtx at the start of a change of motion, cModel::m_BlendRate */
+    cMatrix m_Mtx;          /* 0x080 */
+    cVec m_InvBasePos;      /* 0x0C0 translation of the inverse of m_Mtx in the pose of the data file */
+    cVec *m_pLocalPos;      /* 0x0D0 the translation of m_LocalMtx */
+    cVec m_JointPos;        /* 0x0E0 the place that the model gives it */
+    cVec *m_pPos;           /* 0x0F0 the translation of m_Mtx */
+    cVec m_Rot;             /* 0x100 */
+    cVec m_Scale;           /* 0x110 */
+    cVec m_WorldScale;      /* 0x120 m_Scale multiplied with that of all parents */
+    cVec m_RotAdd;          /* 0x130 added to m_Rot */
+    u8 m_RotOrder;          /* 0x140 */
+    cParts *m_pNext;        /* 0x144 */
+    cParts *m_pParentParts; /* 0x148 the root is the model itself */
+    cParts *m_pLinked;      /* 0x14C GUESS: the name; another part of the same model, may be 0. An effect with tagEFF_PARAM::FLAG_LINKED_PARTS goes to it */
+    f32 m_TurnY;            /* 0x150 PARTS_TURN_Y */
+    u32 m_PartsFlag;        /* 0x154 */
     /* for IK. GUESS: the names of these */
-    f32 m_Length;          /* 0x158: to the next part */
-    Quaternion m_BoneRot;  /* 0x160: from the direction of the bone back to that of the part */
-    u8 field_0x170[0x30];  /* 0x170 */
-    cVec m_JointAxis;      /* 0x1A0: the joint turns around it */
-    f32 m_FootLift;        /* 0x1B0: how far the ground lifts the foot */
-    MOTION_CURVE m_RotCurve[3]; /* 0x1B4: for m_Rot */
+    f32 m_Length;               /* 0x158 to the next part */
+    Quaternion m_BoneRot;       /* 0x160 from the direction of the bone back to that of the part */
+    u8 field_0x170[0x30];       /* 0x170 */
+    cVec m_JointAxis;           /* 0x1A0 the joint turns around it */
+    f32 m_FootLift;             /* 0x1B0 how far the ground lifts the foot */
+    MOTION_CURVE m_RotCurve[3]; /* 0x1B4 for m_Rot */
     /* 0x214: virtual table */
     /* size 0x220 */
 };

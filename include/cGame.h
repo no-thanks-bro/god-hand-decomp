@@ -52,18 +52,18 @@ public:
     bool canOpenSubScr() const { return m_NoSubScrTime == 0; } /* GUESS: the name */
     PathFinding *getPath() { return &m_Path; } /* GUESS: the name */
 
-    u8 m_Step;             /* 0x000 STEP_... */
-    u8 m_ExitStep;         /* 0x001 of roomExit */
-    u8 field_0x002;        /* 0x002 */
-    u8 field_0x003;        /* 0x003 */
-    int m_ContinueNum;     /* 0x004 GUESS: the name; the continues of this stage: from 2 on the points for the level of the game count less, from 4 on the player gets better items (not when it is hard) */
-    int field_0x008;       /* 0x008 */
+    u8 m_Step;                  /* 0x000 STEP_... */
+    u8 m_ExitStep;              /* 0x001 of roomExit */
+    u8 field_0x002;             /* 0x002 */
+    u8 field_0x003;             /* 0x003 */
+    int m_ContinueNum;          /* 0x004 GUESS: the name; the continues of this stage: from 2 on the points for the level of the game count less, from 4 on the player gets better items (not when it is hard) */
+    int field_0x008;            /* 0x008 */
     GAME_WORK m_Work[WORK_NUM]; /* 0x00C */
-    PathFinding m_Path;    /* 0x18C the ways of the room */
-    int m_PathNo;          /* 0x1A8 the line that checkPath looks at next */
-    f32 m_PathHeight;      /* 0x1AC GUESS: the ways are looked for at this height above the ground */
-    s16 m_NoSubScrTime;    /* 0x1B0 frames in which the button does not open the sub screen */
-    s16 m_ReleaseWait;     /* 0x1B2: frames until isReleaseActiveHeap() says yes */
+    PathFinding m_Path;         /* 0x18C the ways of the room */
+    int m_PathNo;               /* 0x1A8 the line that checkPath looks at next */
+    f32 m_PathHeight;           /* 0x1AC GUESS: the ways are looked for at this height above the ground */
+    s16 m_NoSubScrTime;         /* 0x1B0 frames in which the button does not open the sub screen */
+    s16 m_ReleaseWait;          /* 0x1B2 frames until isReleaseActiveHeap() says yes */
     /* size 0x1B4 or more */
 };
 

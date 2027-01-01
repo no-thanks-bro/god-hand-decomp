@@ -14,7 +14,7 @@ public:
 
     void setMotion(cObjBase *pObj, MOTION_DATA *pMotion); /* GUESS: the name */
 
-    f32 m_GroundReach; /* 0x0: 1.0f; times the size of the part: how far below the foot the ground is looked for */
+    f32 m_GroundReach; /* 0x0 1.0f; times the size of the part: how far below the foot the ground is looked for */
     /* size 0x4 */
 };
 

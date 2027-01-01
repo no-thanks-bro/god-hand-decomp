@@ -38,7 +38,7 @@ public:
     void hide(); /* the pane is gone: no picture and no blow */
 
     cDamageTake *m_pDamageTake; /* 0x600 */
-    s16 m_Timer;                /* 0x604: frames */
+    s16 m_Timer;                /* 0x604 frames */
     /* size 0x610 */
 };
 

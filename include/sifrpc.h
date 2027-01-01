@@ -12,13 +12,13 @@ struct sceSifRpcData {
 };
 
 struct sceSifClientData {
-    sceSifRpcData rpcd;    /* 0x00 */
-    unsigned int command;  /* 0x10 */
-    void *buff;            /* 0x14 */
-    void *gp;              /* 0x18 */
-    sceSifEndFunc func;    /* 0x1C */
-    void *para;            /* 0x20 */
-    struct _sifm_serve_data *serve; /* 0x24: 0 until the other side has registered the number */
+    sceSifRpcData rpcd;             /* 0x00 */
+    unsigned int command;           /* 0x10 */
+    void *buff;                     /* 0x14 */
+    void *gp;                       /* 0x18 */
+    sceSifEndFunc func;             /* 0x1C */
+    void *para;                     /* 0x20 */
+    struct _sifm_serve_data *serve; /* 0x24 0 until the other side has registered the number */
 };
 
 extern "C" {
