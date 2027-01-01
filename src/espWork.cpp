@@ -1186,7 +1186,7 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
         int right = 0;
         int top = 0;
         int bottom = 0;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < ARRAY_NUM(place); i++) {
             sceVu0FVECTOR point;
             sceVu0ApplyMatrix(point, mtx, place[i]);
             g_EspCornerQ[i] = 1.0f / point[3];

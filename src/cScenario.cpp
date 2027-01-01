@@ -84,7 +84,7 @@ SCE_ROOM_DATA SceRoomTable[] = {
     {0xF10, ROOM_NO_SAVE, 0, 0, 0, 1}, {ROOM_NONE, ROOM_NO_SAVE, 0, 0, 0, 0}
 };
 /* GUESS: the name; nothing reads it */
-int SceRoomNum = sizeof(SceRoomTable) / sizeof(SceRoomTable[0]);
+int SceRoomNum = ARRAY_NUM(SceRoomTable);
 
 static cScenario Scenario;
 cScenario *g_Sce = &Scenario;
@@ -667,7 +667,7 @@ static OBJ_ID_GROUP ObjIdGroup[] = {
 };
 
 int cScenario::getStrFromObjId(char *name, eObjId id) {
-    for (u32 i = 0; i < 5; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ObjIdGroup); i++) {
         if ((id & 0xFF00) == ObjIdGroup[i].id) {
             return sprintf(name, "%s%02x", ObjIdGroup[i].name, id & 0xFF);
         }

@@ -100,7 +100,7 @@ void Motion_seq_ctr(cObjBase *pObj, SEQ_DATA_HEADER_1 *pSeq) {
     if (!(pObj->m_MotionMode & cObjBase::MOTION_NO_SEQ_SPEED)) {
         SEQ_SPD_DATA *pSpd = (SEQ_SPD_DATA *)((u8 *)pSeq + pSeq->m_SpdOfs);
         if (pObj->m_pSeqSpd != (void *)pSpd) {
-            for (u32 i = 0; i < 8; i++) {
+            for (u32 i = 0; i < cObjBase::SEQ_EFF_NUM; i++) {
                 pObj->m_SeqEffState[i] = 0;
             }
         } else {

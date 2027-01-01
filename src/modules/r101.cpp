@@ -168,7 +168,7 @@ static void taskEmSet() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EM_SET;
     g_SceAt.AtDataReset(AT_EM_SET);
     int emNo[] = {7, 10, 11, 16, 17};
-    for (u32 i = 0; i < sizeof(emNo) / sizeof(emNo[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(emNo); i++) {
         cEmWrap em(emNo[i]);
         g_EmSet.setEm(em.m_No);
     }

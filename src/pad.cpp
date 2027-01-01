@@ -12,7 +12,7 @@
 
 /* GUESS: the names. A record that is played in place of the first controller */
 struct REPLAY {
-    u8 (*m_pData)[32];    /* 0x00 */
+    u8 (*m_pData)[PAD_DATA::SIZE]; /* 0x00 */
     u8 field_0x04[0x3C];  /* 0x04 */
 } __attribute__((aligned(64)));
 
@@ -26,7 +26,10 @@ u64 KeyMask1 = 0;
 u64 KeyMask2 = 0;
 
 /* the buttons for each bit of KEY_INFO, for the two arrangements */
-u32 KeyTable[2][64] = {
+enum {
+    KEY_TABLE_NUM = 64
+};
+u32 KeyTable[2][KEY_TABLE_NUM] = {
     {
         PAD_CIRCLE, 0, 0, 0,
         0, 0, 0, 0,
@@ -369,7 +372,7 @@ void classPAD_WORK::setKey(KEY_INFO *pKey, PAD_INFO *pPad) {
     if (bitCkTop(&Sys.m_Flag58c[2], cSys::NO594_KEY_TYPE_2)) {
         table = KeyTable[1];
     }
-    for (u32 i = 0; i < 64; i++) {
+    for (u32 i = 0; i < KEY_TABLE_NUM; i++) {
         if (pPad->m_On & *table) {
             pKey->m_Now |= bit;
         }
@@ -749,7 +752,7 @@ void startReplay() {
 
 void classPAD_WORK::replay() {
     if (flagTest(Sys.m_StopFlag[0], cSys::STOP_REPLAY)) {
-        for (int i = 0; i < 32; i++) {
+        for (int i = 0; i < PAD_DATA::SIZE; i++) {
             m_Data.m_Byte[i] = Replay.m_pData[ReplayNo][i];
         }
         ReplayNo++;

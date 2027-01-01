@@ -114,7 +114,7 @@ int esp37::setup(tagEFF_PARAM *pParam) {
             printEffErr(this, "esp36 : Parent Ptr is NULL!");
             return 0;
         }
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < END_NUM; i++) {
             if (m_IsToObj[i] && m_PartsNo[i] != -1 && !m_pObj->getParts(m_PartsNo[i])) {
                 printEffErr(this, "esp36 : ParentNo0[%d] is INVALID!", m_PartsNo[i]);
                 return 0;
@@ -187,11 +187,11 @@ void esp37::update() {
             m_pShape[17].set(-m_EndRadiusX, 0.0f, 0.0f, 1.0f);
         }
     }
-    cVec pos[2];
+    cVec pos[END_NUM];
     cMatrix rot;
     cVec offset;
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < END_NUM; i++) {
         if (m_IsToObj[i]) {
             offset = m_Offset[i];
             if (m_PartsNo[i] == -1) {

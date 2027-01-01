@@ -176,7 +176,7 @@ void pl03::checkDamage() {
 }
 
 void pl03::R0_move() {
-    if (m_Rno1 >= sizeof(R1MoveTable) / sizeof(R1MoveTable[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1MoveTable)) {
         m_Rno1 = 0;
     }
     (this->*R1MoveTable[m_Rno1])();
@@ -397,7 +397,7 @@ void pl03::R1_appear() {
 }
 
 void pl03::R0_damage() {
-    if (m_Rno1 >= sizeof(R1DamageTable) / sizeof(R1DamageTable[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1DamageTable)) {
         m_Rno1 = 0;
     }
     (this->*R1DamageTable[m_Rno1])();
@@ -429,7 +429,7 @@ void pl03::R1_damage() {
 }
 
 void pl03::R0_die() {
-    if (m_Rno1 >= sizeof(R1DieTable) / sizeof(R1DieTable[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1DieTable)) {
         m_Rno1 = 0;
     }
     (this->*R1DieTable[m_Rno1])();

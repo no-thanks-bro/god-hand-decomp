@@ -66,7 +66,7 @@ public:
     int m_DmgColl;           /* 0x05B4 AddDamageCollSphere */
     f32 m_Gravity;           /* 0x05B8 */
     f32 m_SpeedY;            /* 0x05BC */
-    GP_KAGE_WORK m_Kage[2];  /* 0x05C0 */
+    GP_KAGE_WORK m_Kage[GP_KAGE_WORK::FRAME_NUM]; /* 0x05C0 */
     cVec field_0x1460[2];    /* 0x1460 */
     u8 field_0x1480[0x10];   /* 0x1480 */
     int m_DieTimer;          /* 0x1490 frames until the end of the game */

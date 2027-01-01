@@ -109,7 +109,7 @@ static void initSlot1() {
     objScroll *reelS = (objScroll *)scrArray.SearchScroll("drum_s");
     objScroll *reelR = (objScroll *)scrArray.SearchScroll("drum_r");
     objScroll *stick = (objScroll *)scrArray.SearchScroll("stick");
-    Room()->m_Slot1.Initialize(0, reelL, pattL, reelS, pattS, reelR, pattR, sizeof(pattL) / sizeof(pattL[0]), stick);
+    Room()->m_Slot1.Initialize(0, reelL, pattL, reelS, pattS, reelR, pattR, ARRAY_NUM(pattL), stick);
     objScroll *zfiver = (objScroll *)scrArray.SearchScroll("zfiver");
     objScroll *zfiverL = (objScroll *)scrArray.SearchScroll("zfiver_l");
     objScroll *wfiver = (objScroll *)scrArray.SearchScroll("wfiver");
@@ -158,7 +158,7 @@ static void initSlot2() {
     objScroll *reelS = (objScroll *)scrArray.SearchScroll("drum2_s");
     objScroll *reelR = (objScroll *)scrArray.SearchScroll("drum2_r");
     objScroll *stick = (objScroll *)scrArray.SearchScroll("stick2");
-    Room()->m_Slot2.Initialize(0, reelL, pattL, reelS, pattS, reelR, pattR, sizeof(pattL) / sizeof(pattL[0]), stick);
+    Room()->m_Slot2.Initialize(0, reelL, pattL, reelS, pattS, reelR, pattR, ARRAY_NUM(pattL), stick);
     Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_PRICE] = 300;
     Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_777] = 30000;
     Room()->m_Slot2.m_Payout[SlotMachine::PAYOUT_BAR] = 15000;
@@ -179,14 +179,14 @@ static void hideLayers() {
     {
         int layer[] = {1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35};
 
-        for (u32 i = 0; i < sizeof(layer) / sizeof(layer[0]); i++) {
+        for (u32 i = 0; i < ARRAY_NUM(layer); i++) {
             displayScrollLayer(layer[i], false);
         }
     }
     {
         int layer[] = {50, 51, 52, 100, 110, 111, 112, 113, 114, 115, 116, 117, 118, 120, 121, 122, 123, 124, 125, 126, 127, 128};
 
-        for (u32 i = 0; i < sizeof(layer) / sizeof(layer[0]); i++) {
+        for (u32 i = 0; i < ARRAY_NUM(layer); i++) {
             displayScrollLayer(layer[i], false);
         }
     }

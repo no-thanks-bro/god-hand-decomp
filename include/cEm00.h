@@ -52,6 +52,13 @@ enum EM00_PLMOT_TYPE {
 /* an enemy that fights like a man */
 class cEm00 : public cEmBase {
 public:
+    enum {
+        DAMAGE_COLL_NUM = 5,
+        BOMB_NUM = 2,
+        BALL_NUM = 8,
+        HAND_MESH_NUM = 3,
+        HEAD_MESH_NUM = 3
+    };
     /* m_Flag */
     enum {
         FLAG_ACTIVE = 0x2, /* CkActive: it has noticed the player */
@@ -1267,14 +1274,14 @@ public:
     cDamageGive *m_pAreaBlow;     /* 0x690 GUESS: the name; a box around him, see setAreaBlow */
     int m_AreaBlowColl;           /* 0x694 */
     cDamageTake *m_pDamageTake;   /* 0x698 */
-    int m_DamageTakeColl[5];      /* 0x69C the collisions of m_pDamageTake, -1: none */
+    int m_DamageTakeColl[DAMAGE_COLL_NUM]; /* 0x69C the collisions of m_pDamageTake, -1: none */
     u8 field_0x6b0[0x4];          /* 0x6B0 */
     cGameObj *m_pPairEm;          /* 0x6B4 */
     u8 field_0x6b8[0x8];          /* 0x6B8 */
     cVec m_ReturnPos;             /* 0x6C0 */
     cVec m_PlacePos;              /* 0x6D0 */
     f32 m_PlaceAng;               /* 0x6E0 */
-    cOm60 *m_pBomb[2];            /* 0x6E4 */
+    cOm60 *m_pBomb[BOMB_NUM];     /* 0x6E4 */
     cOmWeapon *m_pHandWeapon;     /* 0x6EC */
     cOmWeapon *m_pActAWeapon;     /* 0x6F0 OBJ_ID_OM66: has motions of its own, cOmWeapon::R1_ACT_A */
     cOmWeapon *m_pEm23Weapon;     /* 0x6F4 OBJ_ID_OM6D of OBJ_ID_EM23; it can lose it */
@@ -1284,7 +1291,7 @@ public:
     cOmWeapon *m_pEffectWeapon;   /* 0x704 GUESS: the name; OBJ_ID_OM75, OBJ_ID_OM77, OBJ_ID_OM78: the effects of his blows hang on it */
     cOmWeapon *m_pActBWeapon;     /* 0x708 OBJ_ID_OM6F, OBJ_ID_OM7A: cOmWeapon::R1_ACT_B */
     cOmItem *m_pEatItem;          /* 0x70C */
-    cOmWeapon *m_pBall[8];        /* 0x710 */
+    cOmWeapon *m_pBall[BALL_NUM]; /* 0x710 */
     cOmWeapon *m_pFollowBall;     /* 0x730 */
     cOmWeapon *m_pLoopWeapon;     /* 0x734 OBJ_ID_OM69 of OBJ_ID_EM52: cOmWeapon::R1_LOOP */
     cOmWeapon *m_pJumpWeapon;     /* 0x738 OBJ_ID_OMB1, which jumps to a cEma2: cOmWeapon::R1_JUMP */
@@ -1302,7 +1309,7 @@ public:
     f32 m_AttackRate;             /* 0x76C how strong his blows are, by his kind */
     f32 m_DeathTime;              /* 0x770 when it ends he dies */
     u8 field_0x774[0xC];          /* 0x774 */
-    GP_KAGE_WORK m_KageWork[2];   /* 0x780 */
+    GP_KAGE_WORK m_KageWork[GP_KAGE_WORK::FRAME_NUM]; /* 0x780 */
     SET_EM_DATA m_Set;            /* 0x1620 */
     cVec m_KeepPos;               /* 0x1660 */
     f32 m_KeepAng;                /* 0x1670 */
@@ -1357,9 +1364,9 @@ public:
     f32 m_DizzyWait;              /* 0x1768 R1_dizzy does not begin until then */
     f32 m_ArenaDownTime;          /* 0x176C */
     f32 m_NoHitTime;              /* 0x1770 */
-    MESH *m_pRightHandMesh[3];    /* 0x1774 RH_00 to RH_02 */
-    MESH *m_pLeftHandMesh[3];     /* 0x1780 LH_00 to LH_02 */
-    MESH *m_pHeadMesh[3];         /* 0x178C HD_00, HD_00_mip, HD_01 */
+    MESH *m_pRightHandMesh[HAND_MESH_NUM]; /* 0x1774 RH_00 to RH_02 */
+    MESH *m_pLeftHandMesh[HAND_MESH_NUM];  /* 0x1780 LH_00 to LH_02 */
+    MESH *m_pHeadMesh[HEAD_MESH_NUM];      /* 0x178C HD_00, HD_00_mip, HD_01 */
     MESH *m_pBodyMesh;            /* 0x1798 body or niku, by his kind */
     MESH *m_pNoseMesh;            /* 0x179C */
     cGameObj *m_pPartner;         /* 0x17A0 */

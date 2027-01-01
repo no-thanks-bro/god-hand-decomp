@@ -131,7 +131,7 @@ static void initRoom() {
         setGate(GATE_CLOSE_FIX);
     } else {
         cEmWrap ems[] = {0, 1, 2, 3, 4, 6, 15, 16};
-        for (u32 i = 0; i < 8; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             ems[i].release();
         }
         if (!g_RoomSave.ckFlag(ROOM_FLAG_END)) {
@@ -192,7 +192,7 @@ static void taskStartEm() {
     while (1) {
         if (g_SceAt.isHit(AT_START_1, SCE_HIT_IN)) {
             cEmWrap ems[] = {59, 60, 62, 63};
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < ARRAY_NUM(ems); i++) {
                 ems[i].StartAction();
             }
             cEm00 *pObj = EmManage().GetEm(ems[1].getNo());
@@ -212,7 +212,7 @@ static void taskBattle1() {
     cEmWrap first[] = {0, 1};
     cEmWrap second[] = {2, 3};
     cEmWrap others[] = {4, 6, 15, 16};
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < ARRAY_NUM(first); i++) {
         if (!first[i].CkActive()) {
             first[i].StartAction();
             first[i].setGoto(first[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
@@ -220,7 +220,7 @@ static void taskBattle1() {
     }
     while (1) {
         int num = 0;
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < ARRAY_NUM(first); i++) {
             if (first[i].isDead()) {
                 num++;
             }
@@ -238,12 +238,12 @@ static void taskBattle1() {
     Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     Room()->m_pDoor->setOpen();
     g_RoomSave.onFlag(ROOM_FLAG_DOOR);
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(second); i++) {
         second[i].setSuspend(false);
         g_EmSet.setEm(second[i].getNo());
         second[i].setGoto(second[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     }
-    for (u32 i = 0; i < 4; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(others); i++) {
         others[i].setSuspend(false);
     }
     Sce()->setCam("A01");
@@ -253,7 +253,7 @@ static void taskBattle1() {
     cEmWrap ems[] = {0, 1, 2, 3, 4, 6};
     while (1) {
         u32 num = 0;
-        for (u32 i = 0; i < 6; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             if (ems[i].isDead() || g_SceAt.AtHitCheckNo(ems[i].getPos(), AT_BATTLE_2_EM)) {
                 num++;
             }
@@ -299,13 +299,13 @@ static void taskCheckBattle2() {
 
 static void taskBattle2() {
     cEmWrap old[] = {0, 1, 2, 3, 4, 6, 15, 16};
-    for (u32 i = 0; i < 8; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(old); i++) {
         if (!g_SceAt.AtHitCheckNo(old[i].getPos(), AT_BATTLE_2_EM)) {
             old[i].release();
         }
     }
     cEmWrap ems[] = {7, 8, 11, 12, 17};
-    for (u32 i = 0; i < 5; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         g_EmSet.setEm(ems[i].getNo());
         ems[i].setSuspend(false);
         if (i != 4) {
@@ -437,7 +437,7 @@ static void taskLiftBattle() {
         Sce()->waitEventStartOk();
         Sce()->startSoftEvent(SOFT_EVENT_0);
         Snd.SeCall(SE_BLK_ROOM, 52, -1, -1, 0, 0);
-        for (u32 i = 0; i < 6; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             g_EmSet.setEm(ems[i].getNo());
             ems[i].setSuspend(false);
             ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
@@ -447,7 +447,7 @@ static void taskLiftBattle() {
         Sce()->endSoftEvent();
         while (1) {
             int num = 0;
-            for (u32 i = 0; i < 6; i++) {
+            for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
                 if (ems[i].isDead()) {
                     num++;
                 }

@@ -25,6 +25,7 @@ struct _COBJBASE_SHADOWDATA {
 /* the packets of a shadow; an object has two, one for each of the two pictures */
 struct GP_KAGE_WORK {
     enum {
+        FRAME_NUM = 2,
         QUAD_NUM = 12
     };
     struct VTX {
@@ -77,6 +78,9 @@ void clearKageQuad(GP_KAGE_WORK::QUAD *pQuad);
 
 class cObjBase : public cObj {
 public:
+    enum {
+        SEQ_EFF_NUM = 8
+    };
     /* values of m_Rno1 in R0_scenario: the motion of m_Rno2 0 to 2 is started, played to its end, held */
     enum {
         SCENARIO_NONE,
@@ -137,8 +141,8 @@ public:
     f32 m_SeqSpeedOld;                   /* 0x3A8 m_SeqSpeed of the frame before */
     u16 m_SeqFlag;                       /* 0x3AC what the sequence marks in this frame, SEQ_... of the class */
     u16 m_SeqEffNum;                     /* 0x3AE so many of m_SeqEff are used */
-    OBJ_SEQ_EFFECT m_SeqEff[8];          /* 0x3B0 GUESS: how many; m_SeqEffNum of them are used */
-    u8 m_SeqEffState[0x8];               /* 0x410 0x80: this one is started */
+    OBJ_SEQ_EFFECT m_SeqEff[SEQ_EFF_NUM]; /* 0x3B0 GUESS: how many; m_SeqEffNum of them are used */
+    u8 m_SeqEffState[SEQ_EFF_NUM];       /* 0x410 0x80: this one is started */
     SEQ_DATA_HEADER_1 *m_pSeqSpd;        /* 0x418 the speeds of the sequence (SEQ_SPD_DATA) */
     f32 m_SeqFrame;                      /* 0x41C the frame that the sequence did last */
     u8 m_SeqStop;                        /* 0x420 SEQ_STOP_EFFECT: the sequence starts no effects */

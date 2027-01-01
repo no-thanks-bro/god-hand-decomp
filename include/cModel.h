@@ -92,6 +92,9 @@ public:
         IK_NO_LIFT = 0x40000000, /* GUESS: the feet are not lifted onto what is under them */
         IK_OFF = 0x80000000      /* the legs stay as the motion has them */
     };
+    enum {
+        LIGHT_NUM = 3 /* so many lights shine on a model */
+    };
     /* m_FogType */
     enum {
         FOG_TYPE_ROOM,
@@ -264,7 +267,7 @@ public:
     int m_TexType;                  /* 0x2C4 cVram::TYPE_...: when its textures are loaded into the memory of the drawing hardware */
     cHeap *m_pHeap;                 /* 0x2C8 */
     u8 m_LightAreaNo;               /* 0x2CC */
-    u8 m_LightNo[3];                /* 0x2CD the strongest lights in this frame, 0xFF: none */
+    u8 m_LightNo[LIGHT_NUM];        /* 0x2CD the strongest lights in this frame, 0xFF: none */
     u32 m_IdFlag;                   /* 0x2D0 the group of the number of the object as one bit; the lights ask for it */
     u8 m_TexExchange[0x10];         /* 0x2D4 another number for each texture, 0xFF: none */
     /* size 0x2F0 */

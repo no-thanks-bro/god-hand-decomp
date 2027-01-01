@@ -322,7 +322,7 @@ void pl01::initCloth() {
     default:
     case COSTUME_ORIGINAL:
     case COSTUME_ORIGINAL_END:
-        m_Cloth.m_Num = sizeof(Cloth0Parts) / sizeof(Cloth0Parts[0]);
+        m_Cloth.m_Num = ARRAY_NUM(Cloth0Parts);
         m_Cloth.m_pParts = Cloth0Parts;
         m_Cloth.m_pLink[0] = Cloth0Link;
         m_Cloth.m_pLink[1] = 0;
@@ -352,7 +352,7 @@ void pl01::initCloth() {
         break;
     case COSTUME_DEVIL_HAND:
     case COSTUME_DEVIL_HAND_END:
-        m_Cloth.m_Num = sizeof(Cloth2Parts) / sizeof(Cloth2Parts[0]);
+        m_Cloth.m_Num = ARRAY_NUM(Cloth2Parts);
         m_Cloth.m_pParts = Cloth2Parts;
         m_Cloth.m_pLink[0] = Cloth2Link;
         m_Cloth.m_pLink[1] = 0;
@@ -382,7 +382,7 @@ void pl01::initCloth() {
         break;
     case COSTUME_KARATE:
     case COSTUME_KARATE_END:
-        m_Cloth.m_Num = sizeof(Cloth4Parts) / sizeof(Cloth4Parts[0]);
+        m_Cloth.m_Num = ARRAY_NUM(Cloth4Parts);
         m_Cloth.m_pParts = Cloth4Parts;
         m_Cloth.m_pLink[0] = Cloth4Link;
         m_Cloth.m_pLink[1] = Cloth4Link2;
@@ -412,7 +412,7 @@ void pl01::initCloth() {
         break;
     case COSTUME_CARNIVAL:
     case COSTUME_CARNIVAL_END:
-        m_Cloth.m_Num = sizeof(Cloth6Parts) / sizeof(Cloth6Parts[0]);
+        m_Cloth.m_Num = ARRAY_NUM(Cloth6Parts);
         m_Cloth.m_pParts = Cloth6Parts;
         m_Cloth.m_pLink[0] = Cloth6Link;
         m_Cloth.m_pLink[1] = 0;
@@ -483,19 +483,19 @@ void pl01::SetParent(cObj *pParent, u32 partsNo) {
                 default:
                 case COSTUME_ORIGINAL:
                 case COSTUME_ORIGINAL_END:
-                    m_Cloth.m_CollisionNum = sizeof(Cloth0Collision) / sizeof(Cloth0Collision[0]);
+                    m_Cloth.m_CollisionNum = ARRAY_NUM(Cloth0Collision);
                     break;
                 case COSTUME_DEVIL_HAND:
                 case COSTUME_DEVIL_HAND_END:
-                    m_Cloth.m_CollisionNum = sizeof(Cloth2Collision) / sizeof(Cloth2Collision[0]);
+                    m_Cloth.m_CollisionNum = ARRAY_NUM(Cloth2Collision);
                     break;
                 case COSTUME_KARATE:
                 case COSTUME_KARATE_END:
-                    m_Cloth.m_CollisionNum = sizeof(Cloth4Collision) / sizeof(Cloth4Collision[0]);
+                    m_Cloth.m_CollisionNum = ARRAY_NUM(Cloth4Collision);
                     break;
                 case COSTUME_CARNIVAL:
                 case COSTUME_CARNIVAL_END:
-                    m_Cloth.m_CollisionNum = sizeof(Cloth6Collision) / sizeof(Cloth6Collision[0]);
+                    m_Cloth.m_CollisionNum = ARRAY_NUM(Cloth6Collision);
                     break;
                 }
             }

@@ -103,7 +103,7 @@ void cEm30::Move() {
 }
 
 void cEm30::R0_move() {
-    if (m_Rno1 >= sizeof(R1_move_func) / sizeof(R1_move_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_move_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_move_func[m_Rno1])();

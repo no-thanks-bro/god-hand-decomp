@@ -149,7 +149,7 @@ void R607Init() {
         if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_HARD) {
             ems[5].m_No = 9;
         }
-        for (u32 i = 0; i < 9; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             g_EmSet.setEm(ems[i].m_No);
             ems[i].StartAction();
         }

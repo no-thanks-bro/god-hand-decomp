@@ -343,7 +343,7 @@ void cOmSub::setReverse(bool on) {
     setStartPos();
     if (m_pObj) {
         m_pObj->calcParts();
-        for (u32 i = 0; i < 8; i++) {
+        for (u32 i = 0; i < CHILD_NUM; i++) {
             if (m_pChild[i]) {
                 m_pChild[i]->calcParts();
             }

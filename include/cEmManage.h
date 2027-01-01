@@ -95,7 +95,11 @@ struct EM_LIST {
 
 class cEmManage {
 public:
-    enum { NODE_NUM = 64 };
+    enum {
+        NODE_NUM = 64,
+        EM270_NUM = 5,
+        OMBB_NUM = 2
+    };
 
     cEmManage();
     void init();
@@ -209,7 +213,7 @@ public:
     cEm00 *m_pEm08;         /* 0x568 the enemy of the kind OBJ_ID_EM08, and so on */
     cEm00 *m_pEm0b;         /* 0x56C */
     cEm00 *m_pEm1c;         /* 0x570 */
-    cEm00 *m_pEm270[5];     /* 0x574 the kinds 0x270 to 0x274, 0x274 first */
+    cEm00 *m_pEm270[EM270_NUM]; /* 0x574 the kinds 0x270 to 0x274, 0x274 first */
     cEm00 *m_pEm78;         /* 0x588 */
     cEm00 *m_pEm75;         /* 0x58C */
     cEm00 *m_pEm1f;         /* 0x590 */
@@ -223,7 +227,7 @@ public:
     u8 m_PairReady2;        /* 0x5A4 */
     u8 m_PairFlag;          /* 0x5A5 */
     int m_LastItem;         /* 0x5A8 eObjId of the last item that came by chance */
-    cOmBase *m_pOmbb[2];    /* 0x5AC */
+    cOmBase *m_pOmbb[OMBB_NUM]; /* 0x5AC */
     u8 m_LevelStage;        /* 0x5B4 in the arena: the stage whose strength the enemies and their hits have */
     u8 m_IsNoAttack;        /* 0x5B5 no enemy attacks, before and after a battle */
     /* size 0x5C0 */

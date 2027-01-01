@@ -305,8 +305,8 @@ public:
     int field_0x16194;                 /* 0x16194 */
     u8 field_0x16198[4];               /* 0x16198 */
     u8 field_0x1619c;                  /* 0x1619C */
-    cVec m_LightDir[3];                /* 0x161A0 three lights that the characters always have */
-    cVec m_LightColor[3];              /* 0x161D0 */
+    cVec m_LightDir[cModel::LIGHT_NUM];   /* 0x161A0 three lights that the characters always have */
+    cVec m_LightColor[cModel::LIGHT_NUM]; /* 0x161D0 */
     cVec m_HighlightDir;               /* 0x16200 LIGHT_DATA_TBL::FLAG_HIGHLIGHT: the light on the meshes that shine */
     cVec m_HighlightColor;             /* 0x16210 */
     cVec m_ShadowDir;                  /* 0x16220 LIGHT_DATA_TBL::FLAG_SHADOW */

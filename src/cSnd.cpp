@@ -64,7 +64,7 @@ static cBgm SndBgm[cSnd::BGM_MAX];
 /* the blocks of cSnd for the enemies */
 static const int EmDataNo[] = { 1, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19 };
 enum {
-    EM_DATA_MAX = sizeof(EmDataNo) / sizeof(EmDataNo[0])
+    EM_DATA_MAX = ARRAY_NUM(EmDataNo)
 };
 
 /* enemies that have the sounds of the first one in their row */

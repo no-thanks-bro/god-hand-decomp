@@ -419,7 +419,7 @@ static inline int getRandomItem() {
         { OBJ_ID_ITEM_3E2, 0.2f },
         { OBJ_ID_ITEM_3DE, 0.3f }
     };
-    for (u32 i = 0; i < 5; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(table); i++) {
         if (rnd < table[i].m_Rate) {
             return table[i].m_Id;
         }

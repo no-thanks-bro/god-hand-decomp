@@ -128,17 +128,17 @@ void cOl21::createCollision() {
     };
     f32 size = 4.2f;
     f32 quarter = PI / 2.0f;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < SIDE_NUM; i++) {
         f32 ang = quarter * i;
         cVec ofs(0.0f, 1.0f, -(4.2f - 0.5f) / 2.0f);
         cVec rot(0.0f, ang - PI, 0.0f);
         m_pWall[i] = g_CollScr.createBoard(this, &m_Mtx, ofs, rot, size - 0.25f, 2.0f, attr[0]);
     }
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < SIDE_NUM; i++) {
         f32 ang = quarter * i;
         cVec ofs(0.0f, 1.0f, -(4.2f + 1.2f) / 2.0f);
         cVec rot(0.0f, ang - PI, 0.0f);
-        m_pWall[i + 4] = g_CollScr.createBoard(this, &m_Mtx, ofs, rot, size + 1.2f, 2.0f, attr[0]);
+        m_pWall[i + SIDE_NUM] = g_CollScr.createBoard(this, &m_Mtx, ofs, rot, size + 1.2f, 2.0f, attr[0]);
     }
     cVec rot(-PI / 2.0f, 0.0f, 0.0f);
     m_pFloor = g_CollScr.createBoard(this, &m_Mtx, cVec(0.0f, 0.0f, 0.0f), rot, size - 0.5f, size - 0.5f, attr[1]);

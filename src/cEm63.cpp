@@ -179,7 +179,7 @@ void cEm63::checkDamage() {
 }
 
 void cEm63::R0_move() {
-    if (m_Rno1 >= sizeof(R1_move_func) / sizeof(R1_move_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_move_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_move_func[m_Rno1])();
@@ -538,7 +538,7 @@ void cEm63::R0_die() {
         (EM_FUNC)&cEm63::R1_die_motion,
         (EM_FUNC)&cEm63::R1_die_fade
     };
-    if (m_Rno1 >= sizeof(R1_die_func) / sizeof(R1_die_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_die_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_die_func[m_Rno1])();

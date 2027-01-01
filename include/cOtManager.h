@@ -36,6 +36,10 @@ public:
 /* GUESS: the name; two sets of all lists, one is filled while the other is drawn */
 class cOtManager {
 public:
+    enum {
+        FRAME_NUM = 2
+    };
+
     void init();
     void setOt(int type, cOt *pOt);
     void clearOt(int type);
@@ -45,18 +49,18 @@ public:
     void add(eOtType type, u32 no, void *first, void *last);
     u32 getNo(const cVec &pos);
 
-    cOt m_Ot0[2];             /* 0x000 */
-    cOt m_Ot1[2];             /* 0x100 */
-    cOt m_Ot3[2];             /* 0x200 */
-    cOt m_Ot2[2];             /* 0x300 by the distance from the camera */
-    cOt m_Unused[2];          /* 0x400 */
-    cOt m_Ot4[2];             /* 0x500 */
-    cOt m_Ot5[2];             /* 0x600 */
-    cOt m_Ot6[2];             /* 0x700 */
-    cOt m_Ot7[2];             /* 0x800 */
-    cOt m_Ot8[2];             /* 0x900 */
-    cOt m_Ot9[2];             /* 0xA00 */
-    cOt *m_pOt[OT_MAX][2];    /* 0xB00 */
+    cOt m_Ot0[FRAME_NUM];     /* 0x000 */
+    cOt m_Ot1[FRAME_NUM];     /* 0x100 */
+    cOt m_Ot3[FRAME_NUM];     /* 0x200 */
+    cOt m_Ot2[FRAME_NUM];     /* 0x300 by the distance from the camera */
+    cOt m_Unused[FRAME_NUM];  /* 0x400 */
+    cOt m_Ot4[FRAME_NUM];     /* 0x500 */
+    cOt m_Ot5[FRAME_NUM];     /* 0x600 */
+    cOt m_Ot6[FRAME_NUM];     /* 0x700 */
+    cOt m_Ot7[FRAME_NUM];     /* 0x800 */
+    cOt m_Ot8[FRAME_NUM];     /* 0x900 */
+    cOt m_Ot9[FRAME_NUM];     /* 0xA00 */
+    cOt *m_pOt[OT_MAX][FRAME_NUM]; /* 0xB00 */
     u8 m_Shift;               /* 0xB58 */
 };
 

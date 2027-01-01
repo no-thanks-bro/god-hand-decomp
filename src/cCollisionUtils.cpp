@@ -83,7 +83,7 @@ static inline f32 getFaceDist(const cVec &pos, const cVec *pFace) {
 
 static bool isSphereInBox(const cVec &pos, f32 radius, const cVec *pCorner) {
     cVec face[3];
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < ARRAY_NUM(s_FaceCorner); i++) {
         face[0] = pCorner[s_FaceCorner[i][0]];
         face[1] = pCorner[s_FaceCorner[i][1]];
         face[2] = pCorner[s_FaceCorner[i][2]];

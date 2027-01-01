@@ -21,7 +21,7 @@ public:
     cGameObj *getParent();
 
     u8 field_0x670[0x20];       /* 0x670 */
-    GP_KAGE_WORK m_KageWork[2]; /* 0x690 GUESS: nothing uses it */
+    GP_KAGE_WORK m_KageWork[GP_KAGE_WORK::FRAME_NUM]; /* 0x690 GUESS: nothing uses it */
     cVec field_0x1530;          /* 0x1530 */
     cVec field_0x1540;          /* 0x1540 */
     cVec field_0x1550;          /* 0x1550 */

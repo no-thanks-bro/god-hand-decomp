@@ -258,7 +258,7 @@ void cEma5::checkDamage() {
 }
 
 void cEma5::R0_move() {
-    if (m_Rno1 >= sizeof(R1_move_func) / sizeof(R1_move_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_move_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_move_func[m_Rno1])();
@@ -290,7 +290,7 @@ void cEma5::R0_damage() {
     EM_FUNC R1_damage_func[] = {
         (EM_FUNC)&cEma5::R1_damage_motion
     };
-    if (m_Rno1 >= sizeof(R1_damage_func) / sizeof(R1_damage_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_damage_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_damage_func[m_Rno1])();
@@ -351,7 +351,7 @@ void cEma5::R0_die() {
         }
         m_pItem = 0;
     }
-    if (m_Rno1 >= sizeof(R1_die_func) / sizeof(R1_die_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_die_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_die_func[m_Rno1])();

@@ -277,7 +277,7 @@ static void taskStart() {
 
 namespace {
 static const char *FlagName[] = {"om030", "om031", "om032", "om033", "om034", "om035"};
-const int FLAG_NUM = sizeof(FlagName) / sizeof(FlagName[0]);
+const int FLAG_NUM = ARRAY_NUM(FlagName);
 
 inline f32 getWind(f32 time, f32 width) {
     f32 wind;

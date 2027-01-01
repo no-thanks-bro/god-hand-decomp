@@ -40,7 +40,7 @@ static cR801 *pRoom;
 static const char *omName[] = { "a1", "a2", "a3", "a4", "a5", "a6" };
 
 void R801PreInit() {
-    for (u32 i = 0; i < sizeof(omName) / sizeof(omName[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(omName); i++) {
         if (Sce()->isOmBreak(0x806, omName[i])) {
             Sce()->setOmBreak(omName[i]);
         }

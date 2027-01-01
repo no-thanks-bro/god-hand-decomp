@@ -50,23 +50,23 @@ int DISPLAY_FULL_H = 448;
 u32 FILTER_SIZE = 0x400;
 
 /* GUESS: the names. The palettes of the filters of m_Flag */
-u32 FilClutGray[256] __attribute__((aligned(128))) = {
+u32 FilClutGray[FIL_CLUT_NUM] __attribute__((aligned(128))) = {
     CLUT_LEVEL_64(0), CLUT_LEVEL_64(64), CLUT_LEVEL_64(128), CLUT_LEVEL_64(192)
 };
 int FilUnused0 = 0; /* GUESS: the names of this one and of the others that nothing uses: FilUnused1, FilUnused2, FilNetStrip, FilNetPoint */
 /* the palette behind the strength by the distance */
-u32 FilClutDepth[256] __attribute__((aligned(128))) = {
+u32 FilClutDepth[FIL_CLUT_NUM] __attribute__((aligned(128))) = {
     CLUT_SKIP_64(0), CLUT_SKIP_64(8), CLUT_SKIP_64(16), CLUT_SKIP_64(24)
 };
 f32 FilUnused1 = 3.0f;
-u32 FilClutAlphaLevel[256] __attribute__((aligned(128))) = {
+u32 FilClutAlphaLevel[FIL_CLUT_NUM] __attribute__((aligned(128))) = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     CLUT_LEVEL_64(128), CLUT_LEVEL_64(192)
 };
-u32 FilClutDepthLevel[256] __attribute__((aligned(128))) = {
+u32 FilClutDepthLevel[FIL_CLUT_NUM] __attribute__((aligned(128))) = {
     CLUT_SKIP_64(0), CLUT_SKIP_64(8), CLUT_SKIP_64(16), CLUT_SKIP_64(24)
 };
 int FilUnused2 = 0x40;
@@ -77,7 +77,7 @@ u8 FilNetStrip[40] = {
 };
 
 f32 FilNetPoint[25]; /* GUESS: nothing uses it; for the net of FilNetStrip */
-u32 FilClutMade[256] __attribute__((aligned(128))); /* the palette that makeClut fills for the filters */
+u32 FilClutMade[FIL_CLUT_NUM] __attribute__((aligned(128))); /* the palette that makeClut fills for the filters */
 
 void makeClut(CLUT_COLOR_SET_WORK *pSet, u32 *pClut, int mode, u32 color);
 
@@ -424,17 +424,17 @@ void classCFILTER_TAG::drawDepthAlpha() {
     }
     int num;
     u32 no;
-    for (no = 0, num = 0; no < 256; no++) {
+    for (no = 0, num = 0; no < FIL_CLUT_NUM; no++) {
         FilClutLevel[num] = no;
         FilClutWork[no] = num;
         if (no & 7) {
             num++;
         }
     }
-    for (u32 i = 0; i < 256; i++) {
+    for (u32 i = 0; i < FIL_CLUT_NUM; i++) {
         FilClut[i] = FilClutLevel[(~i >> 3) & 0x1F] << 24;
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < FIL_CLUT_NUM; i++) {
         printf(8, 8, i / 32 * 0x70 + 0x20, (i % 32 + 5) * 8, 2, 0x80FFFFFF, "%02x:%08x", i, FilClut);
     }
     endGif();
@@ -452,7 +452,7 @@ void classCFILTER_TAG::drawDepthAlpha() {
         addReg(SCE_GS_UV, SCE_GS_SET_UV(DISPLAY_W * 16 + 9, DISPLAY_H * 16 + 9));
         addReg(SCE_GS_XYZ2, SCE_GS_SET_XYZ((0x800 - DISPLAY_W / 2 + DISPLAY_W) * 16, (DISPLAY_TOP + DISPLAY_H) * 16, 0x1BFF));
     }
-    for (u32 i = 0; i < 256; i++) {
+    for (u32 i = 0; i < FIL_CLUT_NUM; i++) {
         FilClutLow[i] = FilClutLevel[(FilClutWork[i] + 0x20) & 0xFF] << 24;
     }
     endGif();

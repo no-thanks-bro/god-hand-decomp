@@ -412,12 +412,12 @@ void *Gp_draw_line(const f32 (*pos)[4], u32 color, u32 isScreen, eOtType otType,
     if (!isScreen) {
         sceVu0CopyMatrix(mtx.m, CamWork()->m_ScreenMtx.m);
         p = &pos[1];
-        for (int i = 2; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0RotTransPers(point[i - 1], mtx.m, *p--, 0);
         }
     } else {
         p = &pos[1];
-        for (int i = 2; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0FTOI4Vector(point[i - 1], *p);
             p--;
             point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
@@ -463,12 +463,12 @@ void *Gp_draw_poly3(const f32 (*pos)[4], u32 color, u32 isScreen, eOtType otType
     if (!isScreen) {
         sceVu0CopyMatrix(mtx.m, CamWork()->m_ScreenMtx.m);
         const f32 (*p)[4] = &pos[2];
-        for (int i = 3; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0RotTransPers(point[i - 1], mtx.m, *p--, 0);
         }
     } else {
         const f32 (*p)[4] = &pos[2];
-        for (int i = 3; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0FTOI4Vector(point[i - 1], *p);
             p--;
             point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
@@ -510,7 +510,7 @@ GP_POLY4_WORK *Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_I
     if (!(num & 1)) {
         sceVu0CopyMatrix(mtx.m, CamWork()->m_ScreenMtx.m);
         p = &pos[3];
-        for (int i = 4; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0RotTransPers(point[i - 1], mtx.m, *p--, 0);
         }
         if (point[0].x <= 0 || point[1].x <= 0 || point[2].x <= 0 || point[3].x <= 0 ||
@@ -522,7 +522,7 @@ GP_POLY4_WORK *Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_I
         }
     } else {
         p = &pos[3];
-        for (int i = 4; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0FTOI4Vector(point[i - 1], *p);
             p--;
             point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
@@ -604,12 +604,12 @@ void *Gp_draw_polyFT4(const f32 (*pos)[4], u32 color, u32 isScreen, u32 *pTex, u
     if (!isScreen) {
         sceVu0CopyMatrix(mtx.m, CamWork()->m_ScreenMtx.m);
         p = &pos[3];
-        for (int i = 4; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0RotTransPers(point[i - 1], mtx.m, *p--, 0);
         }
     } else {
         p = &pos[3];
-        for (int i = 4; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0FTOI4Vector(point[i - 1], *p);
             p--;
             point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
@@ -842,12 +842,12 @@ void *Gp_draw_polyG4(const f32 (*pos)[4], const u32 *color, u32 isScreen, eOtTyp
     if (!isScreen) {
         sceVu0CopyMatrix(mtx.m, CamWork()->m_ScreenMtx.m);
         p = &pos[3];
-        for (int i = 4; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0RotTransPers(point[i - 1], mtx.m, *p--, 0);
         }
     } else {
         p = &pos[3];
-        for (int i = 4; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0FTOI4Vector(point[i - 1], *p);
             p--;
             point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
@@ -930,7 +930,7 @@ GP_FT4_WORK *Gp_draw_spriteFT4(const f32 (*pos)[4], u32 color, u32 num, u32 *pTe
     pPacket->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
     pPacket->tex0.set(*(u64 *)&tex0, SCE_GS_TEX0_1);
     pPacket->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
-    for (int i = 2; i != 0; i--) {
+    for (int i = ARRAY_NUM(point); i != 0; i--) {
         sceVu0FTOI4Vector(point[i - 1], pos[i - 1]);
         point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
         point[i - 1].y += DISPLAY_TOP * 16;
@@ -1007,7 +1007,7 @@ GP_FT4_WORK *Gp_draw_spriteTim2(const f32 (*pos)[4], u32 color, u32 num, u32 *pT
         pPacket->clamp.set(SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0), SCE_GS_CLAMP_1);
         pPacket->tex0.set(*(u64 *)&tex0, SCE_GS_TEX0_1);
         pPacket->tex1.set(SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0), SCE_GS_TEX1_1);
-        for (int i = 2; i != 0; i--) {
+        for (int i = ARRAY_NUM(point); i != 0; i--) {
             sceVu0FTOI4Vector(point[i - 1], pos[i - 1]);
             point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
             point[i - 1].y += DISPLAY_TOP * 16;
@@ -1073,7 +1073,7 @@ void *Gp_draw_sprite(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *pIn
     pPacket->head.gif = SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
     pPacket->head.gifRegs = SCE_GIF_PACKED_AD;
     pPacket->test.set(SCE_GS_SET_TEST(1, 5, 0x80, 0, 0, 0, 1, 2), SCE_GS_TEST_1);
-    for (int i = 2; i != 0; i--) {
+    for (int i = ARRAY_NUM(point); i != 0; i--) {
         sceVu0FTOI4Vector(point[i - 1], pos[i - 1]);
         point[i - 1].x += (0x800 - DISPLAY_W / 2) * 16;
         point[i - 1].y += DISPLAY_TOP * 16;
@@ -1398,7 +1398,7 @@ void setKageQuad(GP_KAGE_WORK::QUAD *pQuad, const cVec &pos, const Quaternion &r
         f32 q = 1.0f;
         sceVu0IVECTOR xyz[4];
         MtxMultiply(mtx, pCamWork->m_ScreenMtx, mtx);
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < ARRAY_NUM(Corner); i++) {
             getScreenPos(xyz[i], mtx, Corner[i]);
         }
         pQuad->vtx[0].xyz.data = SCE_GS_SET_XYZ(xyz[0][0], xyz[0][1], xyz[0][2]);

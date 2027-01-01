@@ -522,7 +522,7 @@ u32 cSkillListManager::GetShopGold() {
             gold += m_pTable[CoreSave.getCombo(COMBO_SQUARE, i)].m_Price;
         }
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < COMBO_NUM; i++) {
         if (CoreSave.getSkill((PL_SKILL)CoreSave.getCombo(i + 1, 0)) == SKILL_SHOP) {
             gold += m_pTable[CoreSave.getCombo(i + 1, 0)].m_Price;
         }

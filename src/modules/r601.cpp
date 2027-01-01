@@ -132,7 +132,7 @@ void R601Init() {
         g_CollScr.SetCollEnable("EX_WAL01", true);
         Sce()->taskExec(taskOm50, -1);
         cEmWrap ems[] = {15, 16, 17, 18};
-        for (u32 i = 0; i < 4; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             g_EmSet.setEm(ems[i].getNo());
         }
     } else {
@@ -151,7 +151,7 @@ void R601Init() {
             setGate(GATE_OPEN_FIX);
             g_CollScr.SetCollEnable("EX_WAL01", false);
             cEmWrap ems[] = {15, 16, 17, 18};
-            for (u32 i = 0; i < 4; i++) {
+            for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
                 g_EmSet.setEm(ems[i].getNo());
             }
         }
@@ -279,7 +279,7 @@ static void taskEm() {
             cEmWrap ems[] = {12, 13, 14};
             Sce()->waitEventStartOk();
             Sce()->startSoftEvent(SOFT_EVENT_0);
-            for (u32 i = 0; i < 3; i++) {
+            for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
                 ems[i].setSuspend(false);
                 g_EmSet.setEm(ems[i].getNo());
                 ems[i].setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
@@ -289,7 +289,7 @@ static void taskEm() {
             Sce()->endSoftEvent();
             while (1) {
                 int num = 0;
-                for (u32 i = 0; i < 3; i++) {
+                for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
                     if (ems[i].isDead()) {
                         num++;
                     }
@@ -316,7 +316,7 @@ static void taskEm() {
             cEmWrap all[] = {12, 13, 14, 19, 21, 20};
             while (1) {
                 int num = 0;
-                for (u32 i = 0; i < 6; i++) {
+                for (u32 i = 0; i < ARRAY_NUM(all); i++) {
                     if (all[i].isDead()) {
                         num++;
                     }
@@ -328,7 +328,7 @@ static void taskEm() {
             }
         }
         cEmWrap ems[] = {0, 1};
-        for (u32 i = 0; i < 2; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             ems[i].StartAction();
             ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
@@ -372,7 +372,7 @@ static void taskBattle() {
         f32 rate = g_EmManage.GetSpeedRate();
         cEmWrap ems[] = {0, 1};
         cEmWrap humans[] = {2, 3, 4};
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < ARRAY_NUM(ems); i++) {
             if (ems[i].isDead()) {
                 num++;
             }
@@ -405,7 +405,7 @@ static void taskBattle() {
     }
     if (ckEventFlag(EVENT_FLAG_HUMAN) && ckEventFlag(EVENT_FLAG_HUMAN + 1) && ckEventFlag(EVENT_FLAG_HUMAN + 2)) {
         cEmWrap ems[] = {0, 1};
-        for (u32 i = 0; i < 2; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             if (!ems[i].CkActive()) {
                 ems[i].setGoto(ems[i].getPos(), EM00_GOTO_6, 0, EM00_GOTO_NO_LIMIT);
             }
@@ -460,7 +460,7 @@ static void taskBattle() {
         ((pl00 *)Getplayer())->clearMotionCam(0, 1);
     }
     cEmWrap ems[] = {15, 16, 17, 18};
-    for (u32 i = 0; i < 4; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         g_EmSet.setEm(ems[i].getNo());
     }
     Sce()->sleep(1);

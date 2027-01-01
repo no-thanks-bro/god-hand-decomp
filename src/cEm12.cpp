@@ -205,7 +205,7 @@ void cEm12::SetParent(cObj *pParent, u32 partsNo) {
                 m_pParentObj = (cEm00 *)pParent;
                 m_ParentPartsNo = partsNo;
                 m_Cloth.m_pBody = pParent;
-                m_Cloth.m_CollisionNum = sizeof(ClothCollision) / sizeof(ClothCollision[0]);
+                m_Cloth.m_CollisionNum = ARRAY_NUM(ClothCollision);
             }
         }
     }

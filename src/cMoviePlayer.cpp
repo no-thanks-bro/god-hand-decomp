@@ -367,7 +367,7 @@ void cMoviePlayer::SetPicture() {
     pos[1][2] = MOVIE_Z;
     pos[1][3] = 1.0f;
     sceVu0IVECTOR corner[2];
-    for (int i = 2; i != 0; i--) {
+    for (int i = ARRAY_NUM(pos); i != 0; i--) {
         sceVu0FTOI4Vector(corner[i - 1], pos[i - 1]);
         corner[i - 1][0] += (0x800 - DISPLAY_W / 2) * 16;
         corner[i - 1][1] += DISPLAY_TOP * 16;
@@ -444,7 +444,7 @@ void cMoviePlayer::InitPacket(int no) {
     p->set(SCE_GS_SET_TEXA(0, 1, 0), SCE_GS_TEXA);
     p++;
     sceVu0IVECTOR corner[2];
-    for (int i = 2; i != 0; i--) {
+    for (int i = ARRAY_NUM(pos); i != 0; i--) {
         sceVu0FTOI4Vector(corner[i - 1], pos[i - 1]);
         corner[i - 1][0] += (0x800 - DISPLAY_W / 2) * 16;
         corner[i - 1][1] += DISPLAY_TOP * 16;

@@ -171,7 +171,7 @@ public:
     }
     void dispHands();
 
-    GP_KAGE_WORK m_KageWork[2]; /* 0x670 */
+    GP_KAGE_WORK m_KageWork[GP_KAGE_WORK::FRAME_NUM]; /* 0x670 */
     SET_EM_DATA m_Set;          /* 0x1510 field_0x30 = the number of the motion */
     MESH *m_pHandR[4];          /* 0x1550 */
     MESH *m_pHandL[4];          /* 0x1560 */

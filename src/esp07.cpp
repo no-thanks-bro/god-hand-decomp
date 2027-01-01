@@ -160,7 +160,7 @@ void esp07::Trans() {
         putPacketSt(pReg, s[4] * s_CenterQ, t[4] * s_CenterQ);
         putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, a, *(u32 *)&s_CenterQ));
         putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(center[0], center[1], center[2] >> 4));
-        for (u32 j = 0; j < 5; j++) {
+        for (u32 j = 0; j < ARRAY_NUM(s_FanOrder); j++) {
             int no = s_FanOrder[j];
             putPacketSt(pReg, s[no] * g_EspCornerQ[no], t[no] * g_EspCornerQ[no]);
             putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, a, *(u32 *)&g_EspCornerQ[no]));

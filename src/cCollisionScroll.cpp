@@ -591,7 +591,7 @@ void printMaterial(int x, int y, int no, const AK_HIT_INFO &info) {
         "NONE", "SAND", "WOOD", "IRON", "STONE_TILE", "ROCK", "CARPET", "WATER", "PLANT", "DESERT", "10",
         "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"
     };
-    if (info.m_Material < sizeof(names) / sizeof(names[0])) {
+    if (info.m_Material < ARRAY_NUM(names)) {
         printf(x, y + 16, 0, 4, "%s:%d", names[info.m_Material], info.m_Material);
     }
 }
@@ -1560,7 +1560,7 @@ AKG_HIDE_MODEL *cCollisionScroll::getHideModel(u16 no) {
 void drawBoxSquare(const cVec *pCorner, u32 color) {
     cVec pos[4];
     for (int i = 0; i < cCollisionScrollBox::FACE_NUM; i++) {
-        for (int j = 0; j < 4; j++) {
+        for (int j = 0; j < ARRAY_NUM(pos); j++) {
             pos[j] = pCorner[s_BoxSquare[i][j]];
         }
         drawFace(pos, 1, color);
@@ -1572,7 +1572,7 @@ void drawBoxTriangle(const cVec *pCorner, u32 color) {
     cVec pos[3];
     for (int i = 0; i < cCollisionScrollBox::FACE_NUM * 2; i++) {
         const int *pNo = s_BoxTriangle[i];
-        for (int j = 0; j < 3; j++) {
+        for (int j = 0; j < ARRAY_NUM(pos); j++) {
             pos[j] = pCorner[pNo[j]];
         }
         drawFace(pos, 0, color);

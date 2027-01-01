@@ -225,7 +225,7 @@ void esp18::Trans() {
         putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, m_Alpha, *(u32 *)&s_CenterQ));
     }
     putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(center[0], center[1], center[2] >> 4));
-    for (u32 i = 0; i < 5; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(s_FanOrder); i++) {
         int no = s_FanOrder[i];
         putPacketSt(pReg, s[no] * g_EspCornerQ[no], t[no] * g_EspCornerQ[no]);
         if (m_AlphaType == ALPHA_TYPE_EDGE) {

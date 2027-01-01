@@ -248,7 +248,7 @@ inline void *cMovie::Alloc(void *obj, u32 size) {
     if (pAlloc == 0) {
         return 0;
     }
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < ARRAY_NUM(pHeap); i++) {
         void *p = _MemoryAlloc(size, 128, *pHeap[i]);
         if (p) {
             pAlloc->m_p = p;

@@ -148,7 +148,7 @@ void cR802::startBattle2ndArea() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BEGIN_2ND;
     g_SceAt.SetDisable(AT_2ND_AREA);
     int emNo[] = {8, 9, 10, 11, 12, 13, 14, 15};
-    for (u32 i = 0; i < sizeof(emNo) / sizeof(emNo[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(emNo); i++) {
         cEmWrap em(emNo[i]);
         g_EmSet.setEm(em.m_No);
     }
@@ -163,7 +163,7 @@ void cR802::checkBattle2ndArea() {
     int emNo[] = {8, 9, 10, 13, 11, 14, 12, 15};
     u32 i;
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    for (i = 0; i < sizeof(emNo) / sizeof(emNo[0]); i++) {
+    for (i = 0; i < ARRAY_NUM(emNo); i++) {
         cEmWrap em(emNo[i]);
         em.setSuspend(false);
     }
@@ -175,7 +175,7 @@ void cR802::checkBattle2ndArea() {
     Sce()->setCam("A03");
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    for (i = 0; i < sizeof(emNo) / sizeof(emNo[0]); i++) {
+    for (i = 0; i < ARRAY_NUM(emNo); i++) {
         Sce()->sleep(irand() % 8 + 1);
         cEmWrap em(emNo[i]);
         em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);

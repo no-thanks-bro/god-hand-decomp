@@ -239,7 +239,7 @@ void Slot1::moveStart() {
         SlotReelBase::ePattId patts[] = {SlotReelBase::PATT_777,     SlotReelBase::PATT_TREASURE, SlotReelBase::PATT_BAR, SlotReelBase::PATT_BELZE,
                                          SlotReelBase::PATT_SHANNON, SlotReelBase::PATT_ELVIS,    SlotReelBase::PATT_ZAKO};
         if (m_NextPatt == SlotReelBase::PATT_ANY) {
-            for (u32 i = 0; i < sizeof(rates) / sizeof(rates[0]); i++) {
+            for (u32 i = 0; i < ARRAY_NUM(rates); i++) {
                 int rate = rates[i];
                 if (bitTest(m_Flag, FLAG_CHANCE)) {
                     rate /= 2;

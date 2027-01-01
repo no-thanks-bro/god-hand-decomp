@@ -21,7 +21,8 @@ public:
         R1_STOP /* it rests where it began */
     };
     enum {
-        WALL_NUM = 8 /* four that keep who stands on it from falling, four around them against those from outside */
+        SIDE_NUM = 4,
+        WALL_NUM = SIDE_NUM * 2 /* four that keep who stands on it from falling, four around them against those from outside */
     };
 
     cOl21();

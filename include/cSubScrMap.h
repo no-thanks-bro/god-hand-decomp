@@ -47,7 +47,6 @@ public:
         SELECT_NUM = 4
     };
     enum {
-        STAGE_NUM = 8,
         ROOM_CASINO = 0
     };
     /* places in m_pWork */

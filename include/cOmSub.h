@@ -16,6 +16,9 @@ inline void vecScale(const cVec &a, f32 rate, cVec &dst) { dst = a * rate; }
 class cOmSub {
 public:
     enum {
+        CHILD_NUM = 8
+    };
+    enum {
         FLAG_KEEP_ANG = 0x1,  /* setEndPos leaves the angles alone */
         FLAG_KEEP_POS = 0x2,  /* setEndPos leaves the position alone */
         FLAG_VIBRATION = 0x8,
@@ -36,7 +39,7 @@ public:
         m_RateEnd = 0.0f;
         m_RateBeginOrg = 0.0f;
         m_RateEndOrg = 0.0f;
-        for (u32 i = 0; i < 8; i++) {
+        for (u32 i = 0; i < CHILD_NUM; i++) {
             m_pChild[i] = 0;
         }
     }
@@ -44,7 +47,7 @@ public:
     /* GUESS: the name; obj moves along */
     void addChild(cObj *pObj) {
         if (pObj) {
-            for (u32 i = 0; i < 8; i++) {
+            for (u32 i = 0; i < CHILD_NUM; i++) {
                 if (m_pChild[i] == 0) {
                     m_pChild[i] = pObj;
                     break;
@@ -55,7 +58,7 @@ public:
     /* GUESS: the name */
     void removeChild(cObj *pObj) {
         if (pObj) {
-            for (u32 i = 0; i < 8; i++) {
+            for (u32 i = 0; i < CHILD_NUM; i++) {
                 if (m_pChild[i] == pObj) {
                     m_pChild[i] = 0;
                     break;
@@ -94,7 +97,7 @@ public:
         if ((m_Flag & FLAG_KEEP_POS) == 0) {
             if (m_pParts) {
                 vecAdd(*m_pPos, move, *m_pPos);
-                for (u32 i = 0; i < 8; i++) {
+                for (u32 i = 0; i < CHILD_NUM; i++) {
                     if (m_pChild[i]) {
                         vecAdd(*m_pChild[i]->m_pPos, move, *m_pChild[i]->m_pPos);
                         if (isGameObj(m_pChild[i]) == 1) {
@@ -117,7 +120,7 @@ public:
                 m_pObj->calcParts();
                 cVec trans;
                 MtxGetTrans(trans, m_pParts->m_Mtx);
-                for (u32 i = 0; i < 8; i++) {
+                for (u32 i = 0; i < CHILD_NUM; i++) {
                     cObj *pChild = m_pChild[i];
                     if (pChild) {
                         cVec ofs;
@@ -185,7 +188,7 @@ public:
     u8 m_Flag;           /* 0x003 FLAG_... */
     cObj *m_pObj;        /* 0x004 */
     cParts *m_pParts;    /* 0x008 what moves: a part or the object itself */
-    cObj *m_pChild[8];   /* 0x00C they move along */
+    cObj *m_pChild[CHILD_NUM]; /* 0x00C they move along */
     f32 m_Count;         /* 0x02C */
     f32 m_Time0;         /* 0x030 of the whole way */
     f32 m_Time1;         /* 0x034 getting faster */

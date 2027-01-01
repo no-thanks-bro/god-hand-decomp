@@ -112,7 +112,7 @@ void drawCircleLine(const cVec *pStart, const cVec *pEnd, f32 radius, u32 color)
         cVec(-radius / 1.414f, -radius / 1.414f, len),
         cVec(-radius, 0.0f, len)
     };
-    for (int i = 0; i < 18; i++) {
+    for (int i = 0; i < ARRAY_NUM(pos); i++) {
         MtxApply(pos[i].v, mtx.m, pos[i].v);
     }
     Draw_Line2(&pos[0], 9, color, true);

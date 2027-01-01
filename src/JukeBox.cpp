@@ -22,10 +22,10 @@ static const int BgmTbl3[] = { 19, 30, 13, 21, 17, 23, 18, 44, 24, 25, 54, 55 };
 static const int *BgmTbl[JukeBox::PAGE_NUM] = { BgmTbl0, BgmTbl1, BgmTbl2, BgmTbl3 };
 
 static int BgmNumTbl[JukeBox::PAGE_NUM] = {
-    sizeof(BgmTbl0) / sizeof(BgmTbl0[0]),
-    sizeof(BgmTbl1) / sizeof(BgmTbl1[0]),
-    sizeof(BgmTbl2) / sizeof(BgmTbl2[0]),
-    sizeof(BgmTbl3) / sizeof(BgmTbl3[0])
+    ARRAY_NUM(BgmTbl0),
+    ARRAY_NUM(BgmTbl1),
+    ARRAY_NUM(BgmTbl2),
+    ARRAY_NUM(BgmTbl3)
 };
 
 static void (JukeBox::*MoveTbl[])() = {

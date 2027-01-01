@@ -82,10 +82,10 @@ void cEmManage::init() {
     m_pEm75 = 0;
     m_pEm1f = 0;
     m_pEm64 = 0;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < OMBB_NUM; i++) {
         m_pOmbb[i] = 0;
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < EM270_NUM; i++) {
         m_pEm270[i] = 0;
     }
     m_DarkWorld = 0;
@@ -171,12 +171,12 @@ void cEmManage::Main() {
         m_pEm64 = 0;
     }
     u32 i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < EM270_NUM; i++) {
         if (m_pEm270[i] && (m_pEm270[i]->m_ModelFlag & cObj::MODEL_RELEASED)) {
             m_pEm270[i] = 0;
         }
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < OMBB_NUM; i++) {
         if (m_pOmbb[i] && (m_pOmbb[i]->m_ModelFlag & cObj::MODEL_RELEASED)) {
             m_pOmbb[i] = 0;
         }
@@ -895,7 +895,7 @@ eObjId cEmManage::getSkillItemObjId() {
     u32 i;
     switch (Sys.m_Stage) {
     case 1:
-        for (i = 0; i < sizeof(s_StageSkill1) / sizeof(s_StageSkill1[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(s_StageSkill1); i++) {
             skill = s_StageSkill1[i];
             if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
                 list[num] = skill;
@@ -904,7 +904,7 @@ eObjId cEmManage::getSkillItemObjId() {
         }
         break;
     case 2:
-        for (i = 0; i < sizeof(s_StageSkill2) / sizeof(s_StageSkill2[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(s_StageSkill2); i++) {
             skill = s_StageSkill2[i];
             if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
                 list[num] = skill;
@@ -913,7 +913,7 @@ eObjId cEmManage::getSkillItemObjId() {
         }
         break;
     case 3:
-        for (i = 0; i < sizeof(s_StageSkill3) / sizeof(s_StageSkill3[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(s_StageSkill3); i++) {
             skill = s_StageSkill3[i];
             if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
                 list[num] = skill;
@@ -922,7 +922,7 @@ eObjId cEmManage::getSkillItemObjId() {
         }
         break;
     case 4:
-        for (i = 0; i < sizeof(s_StageSkill4) / sizeof(s_StageSkill4[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(s_StageSkill4); i++) {
             skill = s_StageSkill4[i];
             if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
                 list[num] = skill;
@@ -931,7 +931,7 @@ eObjId cEmManage::getSkillItemObjId() {
         }
         break;
     case 5:
-        for (i = 0; i < sizeof(s_StageSkill5) / sizeof(s_StageSkill5[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(s_StageSkill5); i++) {
             skill = s_StageSkill5[i];
             if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
                 list[num] = skill;
@@ -940,7 +940,7 @@ eObjId cEmManage::getSkillItemObjId() {
         }
         break;
     case 6:
-        for (i = 0; i < sizeof(s_StageSkill6) / sizeof(s_StageSkill6[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(s_StageSkill6); i++) {
             skill = s_StageSkill6[i];
             if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
                 list[num] = skill;
@@ -949,7 +949,7 @@ eObjId cEmManage::getSkillItemObjId() {
         }
         break;
     case 7:
-        for (i = 0; i < sizeof(s_StageSkill7) / sizeof(s_StageSkill7[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(s_StageSkill7); i++) {
             skill = s_StageSkill7[i];
             if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
                 list[num] = skill;
@@ -958,7 +958,7 @@ eObjId cEmManage::getSkillItemObjId() {
         }
         break;
     case 8:
-        for (i = 0; i < sizeof(s_StageSkill8) / sizeof(s_StageSkill8[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(s_StageSkill8); i++) {
             skill = s_StageSkill8[i];
             if (CoreSave.getSkill((PL_SKILL)skill) < 0) {
                 list[num] = skill;
@@ -1465,7 +1465,7 @@ int cEmManage::startPair270(cEm00 *pEm) {
     if (pEm->isPairAttack()) {
         return 0;
     }
-    for (u32 i = 0; i < 5; i++) {
+    for (u32 i = 0; i < EM270_NUM; i++) {
         cEm00 *pEm2 = m_pEm270[i];
         if (pEm2 == 0) {
             continue;
@@ -1569,7 +1569,7 @@ int cEmManage::startGroup270(int type) {
     u32 num = 0;
     u32 i;
     cEm00 *pEm;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < EM270_NUM; i++) {
         pEm = m_pEm270[i];
         if (pEm == 0) {
             continue;
@@ -1666,7 +1666,7 @@ int cEmManage::startGroup270(int type) {
     switch (type) {
     case 0:
     default:
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < EM270_NUM; i++) {
             pEm = m_pEm270[i];
             if (pEm == 0) {
                 continue;
@@ -1700,7 +1700,7 @@ int cEmManage::startGroup270(int type) {
     case 1: {
         u32 no = 0;
         cEm00 *pFirst = 0;
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < EM270_NUM; i++) {
             pEm = m_pEm270[i];
             if (pEm == 0) {
                 continue;
@@ -1761,7 +1761,7 @@ int cEmManage::startRow270() {
     u32 num = 0;
     u32 i;
     cEm00 *pEm;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < EM270_NUM; i++) {
         pEm = m_pEm270[i];
         if (pEm == 0) {
             continue;
@@ -1828,7 +1828,7 @@ int cEmManage::startRow270() {
     pos5.y = 1.0f;
     pos5.z = 20.0f;
     pos5 *= Getplayer()->m_Mtx;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < EM270_NUM; i++) {
         pEm = m_pEm270[i];
         if (pEm == 0) {
             continue;
@@ -1862,7 +1862,7 @@ int cEmManage::startRow270() {
 }
 
 void cEmManage::EntryOmbb(cOmBase *pOmbb) {
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < OMBB_NUM; i++) {
         if (m_pOmbb[i] == 0) {
             m_pOmbb[i] = pOmbb;
             return;

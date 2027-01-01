@@ -164,7 +164,10 @@ struct KEY_INFO {
 
 /* GUESS: the name. What scePadRead() gives */
 union PAD_DATA {
-    u8 m_Byte[32];
+    enum {
+        SIZE = 32
+    };
+    u8 m_Byte[SIZE];
     struct {
         u8 m_Error;    /* 0x0 */
         u8 m_Id;       /* 0x1 */

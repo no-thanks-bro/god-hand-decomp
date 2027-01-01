@@ -933,7 +933,7 @@ int cModel::makePacketRate() {
         pPacket->m_Last.dma = DMA_TAG_END;
         pPacket->m_Last.vif[0] = VIF1_NOP;
         pPacket->m_Last.vif[1] = VIF1_FLUSH;
-    } while (++frame != 2);
+    } while (++frame != MESH::FRAME_NUM);
     return 1;
 }
 
@@ -1001,7 +1001,7 @@ int cModel::makePacketScr() {
         pPacket->m_Last.dma = DMA_TAG_END;
         pPacket->m_Last.vif[0] = VIF1_NOP;
         pPacket->m_Last.vif[1] = VIF1_FLUSH;
-    } while (++frame != 2);
+    } while (++frame != MESH::FRAME_NUM);
     return 1;
 }
 
@@ -1230,12 +1230,12 @@ void cModel::selectLight(cWorldLight *pWork) {
     if (m_ModelFlag & MODEL_NO_CLIP_OUT) {
         return;
     }
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < LIGHT_NUM; i++) {
         m_LightNo[i] = 0xFF;
     }
     int num = pWork->getLightNum();
-    f32 powers[3] = {0.0f, 0.0f, 0.0f};
-    cVec poses[3];
+    f32 powers[LIGHT_NUM] = {0.0f, 0.0f, 0.0f};
+    cVec poses[LIGHT_NUM];
     f32 minPower = -1.0f;
     LIGHT_DATA_TBL *pHighlight = 0;
     LIGHT_ANIM *pHighlightAnim = 0;
@@ -1315,7 +1315,7 @@ void cModel::selectLight(cWorldLight *pWork) {
             m_LightNo[minNo] = i;
             poses[minNo] = pos;
             minPower = power;
-            for (int j = 0; j < 3; j++) {
+            for (int j = 0; j < LIGHT_NUM; j++) {
                 if (m_LightNo[j] == 0xFF || powers[j] < minPower) {
                     minPower = powers[j];
                     minNo = j;
@@ -1324,7 +1324,7 @@ void cModel::selectLight(cWorldLight *pWork) {
         }
     }
     int count = 0;
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < LIGHT_NUM; i++) {
         if (m_LightNo[i] != 0xFF) {
             LIGHT_DATA_TBL *pLight = pWork->getLight(m_LightNo[i]);
             LIGHT_ANIM *pAnim = 0;
@@ -1335,7 +1335,7 @@ void cModel::selectLight(cWorldLight *pWork) {
             count++;
         }
     }
-    for (int i = count; i < 3; i++) {
+    for (int i = count; i < LIGHT_NUM; i++) {
         pWork->m_LightColor[i].set(0.0f, 0.0f, 0.0f);
     }
     if (m_TransFlag & TRANS_HIGHLIGHT) {
@@ -1344,7 +1344,7 @@ void cModel::selectLight(cWorldLight *pWork) {
         } else {
             f32 maxPower = -1.0f;
             int maxNo = 0;
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < LIGHT_NUM; i++) {
                 if (maxPower < powers[i]) {
                     maxPower = powers[i];
                     maxNo = i;

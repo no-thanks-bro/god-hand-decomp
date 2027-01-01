@@ -129,14 +129,19 @@ public:
 
 /* gold for what the player did in a stage */
 struct STAGE_GOLD {
+    enum {
+        TIME_NUM = 4,
+        CONTINUE_NUM = 5
+    };
+
     struct {
         s16 minute; /* 0x0 under this time */
         int gold;   /* 0x4 */
-    } m_Time[4];    /* 0x00 */
+    } m_Time[TIME_NUM]; /* 0x00 */
     struct {
         s16 num;     /* 0x0 not more than so many */
         int gold;    /* 0x4 */
-    } m_Continue[5]; /* 0x20 */
+    } m_Continue[CONTINUE_NUM]; /* 0x20 */
     s16 m_EmRate[4]; /* 0x48 GUESS */
     s16 m_DeadMan;   /* 0x50 for each one that died */
 };
@@ -220,7 +225,7 @@ inline void nextStep(s16 &step) { step++; }
 
 s16 TestNo;
 
-const STAGE_GOLD StageGold[9] = {
+const STAGE_GOLD StageGold[GAME_STAGE_NUM + 1] = {
     { { { 30, 10000 }, { 60, 5000 }, { 90, 3000 }, { -1, 0 } },
       { { 0, 50000 }, { 3, 30000 }, { 9, 10000 }, { 15, 5000 }, { 16, 0 } },
       { 2, 3, 4, 8 },
@@ -534,8 +539,8 @@ void cR021::move_ClearTime() {
             hour = 0;
         }
         if (hour == 0 && minute == 0 && second == 0) {
-            for (u16 i = 0; i < 4; i++) {
-                if (StageGold[Sys.m_LastStage].m_Time[i].minute > m_pWork[WORK_HOUR]->m_Number * 60 + m_pWork[WORK_MINUTE]->m_Number || i == 3) {
+            for (u16 i = 0; i < STAGE_GOLD::TIME_NUM; i++) {
+                if (StageGold[Sys.m_LastStage].m_Time[i].minute > m_pWork[WORK_HOUR]->m_Number * 60 + m_pWork[WORK_MINUTE]->m_Number || i == STAGE_GOLD::TIME_NUM - 1) {
                     m_TimeGold = StageGold[Sys.m_LastStage].m_Time[i].gold * m_GoldRate;
                     break;
                 }
@@ -556,8 +561,8 @@ void cR021::move_ClearTime() {
         Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         WorldTime.getStageHMS((u32 *)&m_pWork[WORK_HOUR]->m_Number, (u32 *)&m_pWork[WORK_MINUTE]->m_Number,
                               (u32 *)&m_pWork[WORK_SECOND]->m_Number);
-        for (u16 i = 0; i < 4; i++) {
-            if (StageGold[Sys.m_LastStage].m_Time[i].minute > m_pWork[WORK_HOUR]->m_Number * 60 + m_pWork[WORK_MINUTE]->m_Number || i == 3) {
+        for (u16 i = 0; i < STAGE_GOLD::TIME_NUM; i++) {
+            if (StageGold[Sys.m_LastStage].m_Time[i].minute > m_pWork[WORK_HOUR]->m_Number * 60 + m_pWork[WORK_MINUTE]->m_Number || i == STAGE_GOLD::TIME_NUM - 1) {
                 m_TimeGold = StageGold[Sys.m_LastStage].m_Time[i].gold * m_GoldRate;
                 break;
             }
@@ -680,8 +685,8 @@ void cR021::move_Continue() {
         m_pWork[WORK_CONTINUE_NUM]->m_Number += 5;
         if (m_pWork[WORK_CONTINUE_NUM]->m_Number > CoreSave.getContinueNum()) {
             m_pWork[WORK_CONTINUE_NUM]->m_Number = CoreSave.getContinueNum();
-            for (u16 i = 0; i < 5; i++) {
-                if (StageGold[Sys.m_LastStage].m_Continue[i].num >= CoreSave.getContinueNum() || i == 4) {
+            for (u16 i = 0; i < STAGE_GOLD::CONTINUE_NUM; i++) {
+                if (StageGold[Sys.m_LastStage].m_Continue[i].num >= CoreSave.getContinueNum() || i == STAGE_GOLD::CONTINUE_NUM - 1) {
                     m_ContinueGold = StageGold[Sys.m_LastStage].m_Continue[i].gold;
                     break;
                 }
@@ -704,8 +709,8 @@ void cR021::move_Continue() {
         Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
         m_pWork[WORK_CONTINUE]->m_X = m_pWork[WORK_CONTINUE]->m_pParam->m_X;
         m_pWork[WORK_CONTINUE_NUM]->m_Number = CoreSave.getContinueNum();
-        for (u16 i = 0; i < 5; i++) {
-            if (StageGold[Sys.m_LastStage].m_Continue[i].num >= CoreSave.getContinueNum() || i == 4) {
+        for (u16 i = 0; i < STAGE_GOLD::CONTINUE_NUM; i++) {
+            if (StageGold[Sys.m_LastStage].m_Continue[i].num >= CoreSave.getContinueNum() || i == STAGE_GOLD::CONTINUE_NUM - 1) {
                 m_ContinueGold = StageGold[Sys.m_LastStage].m_Continue[i].gold;
                 break;
             }
@@ -797,7 +802,7 @@ void cR021::move_Get() {
 
 void cR021::setRoomJump() {
     u16 stage;
-    for (stage = 1; stage < 9; stage++) {
+    for (stage = 1; stage <= GAME_STAGE_NUM; stage++) {
         if (!CoreSave.ckClearStage(stage)) {
             break;
         }

@@ -163,7 +163,7 @@ static void initRoom() {
         g_CollScr.SetCollEnable("EX_WAL01", true);
         g_CollScr.SetCollEnable("ST_WAL01", false);
         cEmWrap ems[] = {1, 2, 3};
-        for (u32 i = 0; i < 3; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             ems[i].release();
         }
         Sce()->taskExec(taskLastEm, -1);
@@ -256,7 +256,7 @@ static void taskAddEm() {
     {
         cEmWrap ems[] = {1, 2, 3};
         int num = 0;
-        for (u32 i = 0; i < 3; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
             if (ems[i].isDead()) {
                 num++;
             }
@@ -270,7 +270,7 @@ static void taskAddEm() {
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
-    for (u32 i = 0; i < 3; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         g_EmSet.setEm(ems[i].m_No);
         ems[i].setSuspend(false);
         ems[i].setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);

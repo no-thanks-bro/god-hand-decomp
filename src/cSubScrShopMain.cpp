@@ -513,7 +513,7 @@ void cSubScrShopMain::moveSkill() {
                         isSet = 1;
                     }
                 }
-                for (u16 j = 0; j < 6; j++) {
+                for (u16 j = 0; j < COMBO_NUM; j++) {
                     if (pData->m_SkillNo == CoreSave.getCombo(j + 1, 0)) {
                         isSet = 1;
                     }

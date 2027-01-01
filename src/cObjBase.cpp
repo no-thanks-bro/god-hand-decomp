@@ -150,7 +150,7 @@ void cObjBase::R1_motionFix() {
 void cObjBase::KageInit(GP_KAGE_WORK *pWork, _COBJBASE_SHADOWDATA *data) {
     m_pShadowData = data;
     m_pKageWork = pWork;
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < GP_KAGE_WORK::FRAME_NUM; i++) {
         Gp_init_kage(&m_pKageWork[i]);
     }
 }

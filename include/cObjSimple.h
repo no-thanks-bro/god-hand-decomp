@@ -84,7 +84,7 @@ public:
     u8 m_IsOneBody;          /* 0x04D8 */
     int m_ShadowType;        /* 0x04DC SHADOW_... */
     u8 m_IsParent;           /* 0x04E0 m_pParent counts */
-    GP_KAGE_WORK m_Kage[2];  /* 0x04F0 */
+    GP_KAGE_WORK m_Kage[GP_KAGE_WORK::FRAME_NUM]; /* 0x04F0 */
     u8 m_IsPendulum;         /* 0x1390 */
     int m_PendulumId;        /* 0x1394 eObjId */
     PEN_INFO m_Pen[PEN_NUM]; /* 0x13A0 */

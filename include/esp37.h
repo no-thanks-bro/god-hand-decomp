@@ -17,6 +17,7 @@ public:
 
     enum
     {
+        END_NUM = 2,
         SIDE_NUM = 8 /* sides of the tube */
     };
 
@@ -29,12 +30,12 @@ public:
     u32 m_TriangleNum;                  /* 0x308 */
     u32 m_SideNum;                      /* 0x30C */
     u32 m_TubeNum;                      /* 0x310 */
-    s8 m_PartsNo[2];                    /* 0x314 with m_IsToObj: the part of m_pObj, -1: the object itself */
+    s8 m_PartsNo[END_NUM];              /* 0x314 with m_IsToObj: the part of m_pObj, -1: the object itself */
     u8 field_0x316[0x2];                /* 0x316 */
     u8 field_0x318;                     /* 0x318 ? */
-    bool m_IsToObj[2];                  /* 0x319 the end of the tube follows m_pObj */
+    bool m_IsToObj[END_NUM];            /* 0x319 the end of the tube follows m_pObj */
     bool m_IsMoving;                    /* 0x31B the second end is on its way to m_Target */
-    cVec m_Offset[2];                   /* 0x320 the two ends */
+    cVec m_Offset[END_NUM];             /* 0x320 the two ends */
     cVec m_OffsetSpeed;                 /* 0x340 */
     cVec m_Target;                      /* 0x350 */
     cVec *m_pShape;                     /* 0x360 the points of the rings before they are turned */

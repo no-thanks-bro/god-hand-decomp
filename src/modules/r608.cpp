@@ -39,7 +39,7 @@ public:
     cOm4f *m_pLever;            /* 0x00 */
     cOl22 *m_pBridge;           /* 0x04 */
     cOl21 *m_pFloat[FLOAT_NUM]; /* 0x08 */
-    cArea::Point m_Corner[4];   /* 0x14 the place for the jump, seen from its platform */
+    cArea::Point m_Corner[cArea::CORNER_NUM]; /* 0x14 the place for the jump, seen from its platform */
 };
 
 enum {
@@ -100,12 +100,12 @@ static void taskGuard() {
     cEmWrap em[4] = {2, 3, 4, 5};
     while (!em[0].isDead() || !em[1].isDead() || !em[2].isDead() || !em[3].isDead()) {
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BRIDGE)) {
-            for (u32 i = 0; i < 4; i++) {
+            for (u32 i = 0; i < ARRAY_NUM(em); i++) {
                 em[i].setMutekiTimer(2.0f);
                 em[i].setLockOff(true);
             }
         } else {
-            for (u32 i = 0; i < 4; i++) {
+            for (u32 i = 0; i < ARRAY_NUM(em); i++) {
                 em[i].setLockOff(false);
             }
         }
@@ -240,7 +240,7 @@ static void initFloat() {
         Room()->m_pFloat[i] = pObj;
         if (Room()->m_pFloat[i]) {
             cSceAtUnit *pUnit = g_SceAt.getUnit(AT_JUMP + i);
-            for (int j = 0; j < 4; j++) {
+            for (int j = 0; j < cArea::CORNER_NUM; j++) {
                 Room()->m_Corner[j].x = pUnit->m_Area.m_Corner[j].x - Room()->m_pFloat[i]->getPos()->x;
                 Room()->m_Corner[j].z = pUnit->m_Area.m_Corner[j].z - Room()->m_pFloat[i]->getPos()->z;
             }
@@ -262,7 +262,7 @@ static void taskJumpArea() {
             cSceAtUnit *pUnit = g_SceAt.getUnit(AT_JUMP + i);
             if (Room()->m_pFloat[i]) {
                 cVec pos = *Room()->m_pFloat[i]->getPos();
-                for (int j = 0; j < 4; j++) {
+                for (int j = 0; j < cArea::CORNER_NUM; j++) {
                     pUnit->m_Area.m_Corner[j].x = pos.x + Room()->m_Corner[j].x;
                     pUnit->m_Area.m_Corner[j].z = pos.z + Room()->m_Corner[j].z;
                 }

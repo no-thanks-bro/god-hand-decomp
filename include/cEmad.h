@@ -23,7 +23,7 @@ public:
     virtual void vfunc_20();
     int initModel();
 
-    GP_KAGE_WORK m_KageWork[2]; /* 0x0670 */
+    GP_KAGE_WORK m_KageWork[GP_KAGE_WORK::FRAME_NUM]; /* 0x0670 */
     SET_EM_DATA m_Set;          /* 0x1510 */
     eSndId m_SeId;              /* 0x1550 the sound that it makes all the time */
     /* size 0x1560 */

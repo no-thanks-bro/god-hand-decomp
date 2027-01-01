@@ -10,6 +10,9 @@ class cBoundingBox;
 class cArea {
 public:
     enum {
+        CORNER_NUM = 4
+    };
+    enum {
         KIND_QUAD = 1,
         KIND_CIRCLE = 2
     };
@@ -35,7 +38,7 @@ public:
     f32 m_Y;            /* 0x04 the bottom */
     f32 m_Height;       /* 0x08 */
     f32 m_Radius;       /* 0x0C of a circle; half the width of a shape with four corners */
-    Point m_Corner[4];  /* 0x10 the first is the center of a circle */
+    Point m_Corner[CORNER_NUM]; /* 0x10 the first is the center of a circle */
     /* size 0x30 */
 };
 

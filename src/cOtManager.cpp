@@ -11,7 +11,7 @@
 cOtManager OtManager;
 
 void cOtManager::init() {
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < FRAME_NUM; i++) {
         m_Ot0[i].alloc(2);
         m_Ot1[i].alloc(0x10);
         m_Ot3[i].alloc(6);

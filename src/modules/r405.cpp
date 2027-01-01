@@ -118,7 +118,7 @@ void cR405::checkGateOpen() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
     Snd.SeCall(SE_BLK_ROOM, 51, -1, -1, 0, 0);
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         cEmWrap em(ems[i]);
         g_EmSet.setEm(em.m_No);
         Room()->m_EmNum++;
@@ -126,7 +126,7 @@ void cR405::checkGateOpen() {
     Sce()->sleep(5);
     Room()->m_pGate->setOpen();
     Sce()->sleep(20);
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         cEmWrap em(ems[i]);
         em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep((irand() & 7) + 2);
@@ -158,15 +158,15 @@ void cR405::checkGondola0Exec() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
     Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         cEmWrap em(ems[i]);
         em.setSuspend(false);
     }
-    Room()->moveGondola(0, ems, sizeof(ems) / sizeof(ems[0]), false);
+    Room()->moveGondola(0, ems, ARRAY_NUM(ems), false);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     Sce()->sleep(60);
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         cEmWrap em(ems[i]);
         em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep((irand() & 7) + 2);
@@ -184,15 +184,15 @@ void cR405::checkGondola1Exec() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A01");
     Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         cEmWrap em(ems[i]);
         em.setSuspend(false);
     }
-    Room()->moveGondola(1, ems, sizeof(ems) / sizeof(ems[0]), false);
+    Room()->moveGondola(1, ems, ARRAY_NUM(ems), false);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     Sce()->sleep(60);
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(ems); i++) {
         cEmWrap em(ems[i]);
         em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep((irand() & 3) + 1);

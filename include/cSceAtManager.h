@@ -153,7 +153,7 @@ public:
     int hitCheckSphere(const cVec &pos);
 
     union {
-        cArea::Point m_Corner[4]; /* 0x00 */
+        cArea::Point m_Corner[cArea::CORNER_NUM]; /* 0x00 */
         struct {
             cArea::Point m_Center; /* 0x00 */
             f32 m_Radius;          /* 0x08 */

@@ -1754,7 +1754,7 @@ bool pl00::isGodReelEnd() {
 }
 
 void pl00::R0_move() {
-    if (m_Rno1 >= sizeof(R1MoveTable) / sizeof(R1MoveTable[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1MoveTable)) {
         m_Rno1 = R1_WAIT;
     }
     (this->*R1MoveTable[m_Rno1])();
@@ -7541,7 +7541,7 @@ void pl00::R0_damage() {
     m_DmgCollOffTime = 0;
     m_SkillNoHitTime = 0;
     dropThrowObj();
-    if (m_Rno1 >= sizeof(R1DamageTable) / sizeof(R1DamageTable[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1DamageTable)) {
         m_Rno1 = R1_DAMAGE_LIGHT;
     }
     (this->*R1DamageTable[m_Rno1])();
@@ -9291,7 +9291,7 @@ void pl00::R1_catched18() {
         if (Sys.m_RoomNo == 0x605) {
             place = posTbl[0];
             f32 distMin = 1e16f;
-            for (u32 i = 0; i < 2; i++) {
+            for (u32 i = 0; i < ARRAY_NUM(posTbl); i++) {
                 f32 dist = capVu0MagnitudeSqXZ(*pEm->m_pPos, posTbl[i]);
                 if (dist > distMin) {
                     continue;
@@ -10406,7 +10406,7 @@ void pl00::R0_die() {
     clearTarget();
     dropWeapon();
     dropThrowObj();
-    if (m_Rno1 >= sizeof(R1DieTable) / sizeof(R1DieTable[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1DieTable)) {
         m_Rno1 = R1_DIE;
     }
     (this->*R1DieTable[m_Rno1])();
@@ -10710,7 +10710,7 @@ void pl00::setHandMesh() {
             break;
         }
     }
-    for (u32 i = 0; i < 4; i++) {
+    for (u32 i = 0; i < HAND_MESH_NUM; i++) {
         if (m_pMeshHandR[i]) {
             m_pMeshHandR[i]->m_Flag |= MESH::NO_DISP;
         }
@@ -11308,7 +11308,7 @@ cActionButtonUnit *pl00::moveGodReel() {
     int old;
     int no;
 
-    for (i = 0; i < sizeof(ReelCost1) / sizeof(ReelCost1[0]); i++) {
+    for (i = 0; i < ARRAY_NUM(ReelCost1); i++) {
         no = ReelCost1[i];
         int skill = no;
         if (langR() != 0 && no == COMMAND_DEAD_PAN) {
@@ -11326,7 +11326,7 @@ cActionButtonUnit *pl00::moveGodReel() {
         num1++;
     }
     u32 num2 = 0;
-    for (i = 0; i < sizeof(ReelCost2) / sizeof(ReelCost2[0]); i++) {
+    for (i = 0; i < ARRAY_NUM(ReelCost2); i++) {
         no = ReelCost2[i];
         int skill = no;
         if (langR() != 0 && no == COMMAND_DEAD_PAN) {
@@ -11339,7 +11339,7 @@ cActionButtonUnit *pl00::moveGodReel() {
         }
     }
     u32 num3 = 0;
-    for (i = 0; i < sizeof(ReelCost3) / sizeof(ReelCost3[0]); i++) {
+    for (i = 0; i < ARRAY_NUM(ReelCost3); i++) {
         no = ReelCost3[i];
         int skill = no;
         if (langR() != 0 && no == COMMAND_DEAD_PAN) {
@@ -12005,7 +12005,7 @@ void pl00::checkPushLog() {
 }
 
 void pl00::addPushLog(int no) {
-    for (u32 i = 0; i < 5; i++) {
+    for (u32 i = 0; i < PUSH_LOG_NUM; i++) {
         if (m_PushLog[i] == 0) {
             m_PushLog[i] = no;
             m_PushLogTime = 15;
@@ -12015,7 +12015,7 @@ void pl00::addPushLog(int no) {
 }
 
 void pl00::clearPushLog() {
-    for (u32 i = 0; i < 5; i++) {
+    for (u32 i = 0; i < PUSH_LOG_NUM; i++) {
         m_PushLog[i] = 0;
     }
 }
@@ -14158,7 +14158,7 @@ void pl00::checkClearFire() {
     if (m_pThrowObj) {
         return;
     }
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < cEmManage::OMBB_NUM; i++) {
         cOmbb *pFire = (cOmbb *)g_EmManage.GetOmbb(i);
         if (!pFire) {
             continue;
@@ -14195,7 +14195,7 @@ void pl00::checkClearFire() {
 
 const cVec &pl00::getFirePos() {
     cVec pos;
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < cEmManage::OMBB_NUM; i++) {
         cOmbb *pFire = (cOmbb *)g_EmManage.GetOmbb(i);
         if (!pFire) {
             continue;
@@ -14213,7 +14213,7 @@ const cVec &pl00::getFirePos() {
 }
 
 void pl00::clearFire() {
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < cEmManage::OMBB_NUM; i++) {
         cOmbb *pFire = (cOmbb *)g_EmManage.GetOmbb(i);
         if (!pFire) {
             continue;

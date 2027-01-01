@@ -594,7 +594,7 @@ void cIDBase::transBoard(cIDWork *pWork) {
     view.m[3][1] = 0.0f;
     view.m[3][2] = 0.0f;
     MtxInverse(inv, view);
-    for (u16 i = 0; i < 4; i++) {
+    for (u16 i = 0; i < ARRAY_NUM(pos); i++) {
         MtxApply(pos[i].v, inv.m, pos[i].v);
         sceVu0AddVector(pos[i], pos[i], m_WorldPos.v);
         pos[i].w = 1.0f;

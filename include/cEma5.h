@@ -58,7 +58,7 @@ public:
 
     cDamageTake *m_pDamageTake; /* 0x670 */
     int m_DamageTakeColl[4];    /* 0x674 */
-    GP_KAGE_WORK m_KageWork[2]; /* 0x690 */
+    GP_KAGE_WORK m_KageWork[GP_KAGE_WORK::FRAME_NUM]; /* 0x690 */
     SET_EM_DATA m_Set;          /* 0x1530 */
     cVec field_0x1570;          /* 0x1570 */
     cVec field_0x1580;          /* 0x1580 */

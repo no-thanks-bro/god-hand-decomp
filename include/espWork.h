@@ -29,6 +29,11 @@ struct ESP_COLOR_KEY {
     f32 b;
 };
 
+/* so many times and values describe a change */
+enum {
+    ESP_KEY_NUM = 4
+};
+
 /* How the emitter of an effect moves. The times are parts of m_Frame, 0 to 1. GUESS: all names */
 struct EST_EMITTER {
     u8 field_0x00[0x4];      /* 0x00 */
@@ -161,7 +166,7 @@ struct EST_DATA {
             f32 randX[2];    /* 0x030 the smallest and the largest */
             f32 randY[2];    /* 0x038 */
         } m_ScaleLimit;      /* SCALE_TYPE_ADD */
-        ESP_KEY m_ScaleKey[4]; /* 0x028 SCALE_TYPE_KEY */
+        ESP_KEY m_ScaleKey[ESP_KEY_NUM]; /* 0x028 SCALE_TYPE_KEY */
         struct {
             f32 add[2];        /* 0x028 */
             f32 addKeep[2];    /* 0x030 */
@@ -204,8 +209,8 @@ struct EST_DATA {
     /* by m_ColorType */
     union {
         struct {
-            ESP_KEY alpha[4];       /* 0x0C4 */
-            ESP_COLOR_KEY color[4]; /* 0x0E4 */
+            ESP_KEY alpha[ESP_KEY_NUM];       /* 0x0C4 */
+            ESP_COLOR_KEY color[ESP_KEY_NUM]; /* 0x0E4 */
         } m_ColorKey;               /* COLOR_TYPE_KEY */
         struct {
             f32 color[4];           /* 0x0C4 */
@@ -612,7 +617,7 @@ public:
     }
     /* the size for m_PatCnt, between two keys. GUESS: the name */
     f32 getKeyScale() {
-        for (u32 i = 0; i < 3; i++) {
+        for (u32 i = 0; i < ESP_KEY_NUM - 1; i++) {
             if ((int)(m_ScaleKey.key[i + 1].time * m_PatNum) >= (int)m_PatCnt) {
                 f32 rate = (m_PatCnt / m_PatNum - m_ScaleKey.key[i].time) / (m_ScaleKey.key[i + 1].time - m_ScaleKey.key[i].time);
                 return m_ScaleKey.key[i].value * (1.0f - rate) + m_ScaleKey.key[i + 1].value * rate;
@@ -627,7 +632,7 @@ public:
             return ESP_COLOR(m_ColorKey.color[0].r, m_ColorKey.color[0].g, m_ColorKey.color[0].b, 1.0f);
         }
         int frame = (int)cnt;
-        for (u32 i = 0; i < 3; i++) {
+        for (u32 i = 0; i < ESP_KEY_NUM - 1; i++) {
             if (m_ColorRand > 0.0f) {
                 return m_BaseColor;
             }
@@ -651,7 +656,7 @@ public:
         if (m_ColorKey.alpha[0].time == 1.0f) {
             return m_ColorKey.alpha[0].value;
         }
-        for (u32 i = 0; i < 3; i++) {
+        for (u32 i = 0; i < ESP_KEY_NUM - 1; i++) {
             if ((int)(m_ColorKey.alpha[i + 1].time * getPatNum() + 0.0001f) >= (int)cnt) {
                 f32 rate = (cnt / getPatNum() - m_ColorKey.alpha[i].time) / (m_ColorKey.alpha[i + 1].time - m_ColorKey.alpha[i].time);
                 return m_ColorKey.alpha[i].value * (1.0f - rate) + m_ColorKey.alpha[i + 1].value * rate;
@@ -696,7 +701,7 @@ public:
         struct {
             f32 x;
             f32 y;
-            ESP_KEY key[4];
+            ESP_KEY key[ESP_KEY_NUM];
         } m_ScaleKey;           /* SCALE_TYPE_KEY */
         struct {
             f32 scale[2];
@@ -717,8 +722,8 @@ public:
     /* 0x198 how the colour changes. GUESS: all names */
     union {
         struct {
-            ESP_KEY alpha[4];       /* 0x198 */
-            ESP_COLOR_KEY color[4]; /* 0x1B8 */
+            ESP_KEY alpha[ESP_KEY_NUM];       /* 0x198 */
+            ESP_COLOR_KEY color[ESP_KEY_NUM]; /* 0x1B8 */
         } m_ColorKey;           /* COLOR_TYPE_KEY */
         struct {
             f32 color[4];        /* 0x198 at the end of the time in which it comes */

@@ -25,8 +25,6 @@
 #define SHOP_ITEM_MAX 255
 #define VITAL_START 100
 #define VITAL_ADD 20 /* for each item */
-#define STAGE_NUM 8
-#define COMBO_NUM 6
 #define COMBO_SKILL_NUM 6
 #define GAME_LEVEL_NUM 5
 #define SAVE_ITEM_NUM 128
@@ -1276,7 +1274,7 @@ int cCoreSave::ckClearStage(u16 stage) {
     if (!m_pSave) {
         return 0;
     }
-    if (stage > STAGE_NUM) {
+    if (stage > GAME_STAGE_NUM) {
         return 0;
     }
     if (Sys.m_Flag58c[4] & cSys::FLAG59C_CLEAR_STAGE) {
@@ -1293,7 +1291,7 @@ s8 cCoreSave::getNextStage() {
         return 0;
     }
     u8 stage;
-    for (stage = 1; stage < STAGE_NUM; stage++) {
+    for (stage = 1; stage < GAME_STAGE_NUM; stage++) {
         if (!CoreSave.ckClearStage(stage)) {
             break;
         }

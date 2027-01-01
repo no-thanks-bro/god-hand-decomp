@@ -483,7 +483,7 @@ void cEma2::checkDamage() {
 }
 
 void cEma2::R0_move() {
-    if (m_Rno1 >= sizeof(R1_move_func) / sizeof(R1_move_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_move_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_move_func[m_Rno1])();
@@ -1207,7 +1207,7 @@ void cEma2::R0_damage() {
         (EM_FUNC)&cEma2::R1_damage_motion,
         (EM_FUNC)&cEma2::R1_damage_sit
     };
-    if (m_Rno1 >= sizeof(R1_damage_func) / sizeof(R1_damage_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_damage_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_damage_func[m_Rno1])();
@@ -1291,7 +1291,7 @@ void cEma2::R0_die() {
         }
         m_pItem = 0;
     }
-    if (m_Rno1 >= sizeof(R1_die_func) / sizeof(R1_die_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_die_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_die_func[m_Rno1])();
@@ -1516,7 +1516,7 @@ int cEma2::isSeePlayer() {
 }
 
 int cEma2::isFire() {
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < cEmManage::OMBB_NUM; i++) {
         cOmbb *pFire = (cOmbb *)g_EmManage.GetOmbb(i);
         if (pFire && pFire->isFire()) {
             return 1;

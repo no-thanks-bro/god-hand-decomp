@@ -88,6 +88,11 @@ struct OM_SAVE {
 };
 
 struct ROOM_SAVE {
+    enum {
+        EM_NUM = 64,
+        OM_NUM = 256,
+        FREE_NUM = 16
+    };
     /* m_State */
     enum {
         STATE_EM_SET = 0x80000000 /* the enemies of the file are in m_Em */
@@ -96,9 +101,9 @@ struct ROOM_SAVE {
     u32 m_State;       /* 0x0000 STATE_... */
     u32 m_Flag;        /* 0x0004 each room has its own */
     u8 m_EmNum;        /* 0x0008 */
-    EM_SAVE m_Em[64];  /* 0x000C */
-    OM_SAVE m_Om[256]; /* 0x0610 */
-    int m_Free[16];    /* 0x1610 each room has its own */
+    EM_SAVE m_Em[EM_NUM];         /* 0x000C */
+    OM_SAVE m_Om[OM_NUM];         /* 0x0610 */
+    int m_Free[FREE_NUM];         /* 0x1610 each room has its own */
 };
 
 /* the rooms of a stage that are remembered. GUESS: the name */

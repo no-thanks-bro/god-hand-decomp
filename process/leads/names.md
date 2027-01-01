@@ -107,6 +107,12 @@
   the sounds of `getItemSe` (0xD2 to 0xDF, voices for small and great finds), the kinds of `m_ParentType`, the sounds 45, 50, 218, 246, 263, 274, 299 of the core.
   `ChkLine`: done. `AK_HIT_INFO::KIND_ANY`, `FLAG_...`, `PASS_...` (what a search lets out); read from the faces "AKG" of all rooms (pieces `box_`, `bench` have 0x10, `JMP_` 0x20 and 0x40, `FLY_` 4, `pthru_ak` 0x200, fences 8).
   Still numbers: 0x80 (most walls around a room), 0x100 (only asked with 0x20), 1 (never asked), 2 (`cEm00.cpp` `& 2`: one is thrown back with the sound 263; no room has it); `& 0x120`, `& 0x400` and the masks of `ChkCollScrWall` in `cEm00.cpp`, `pl00.cpp` can take the names.
+  Open: the joints of `cObjSimple::moveParent` (those of `manParts.h`) and of `cOm53`, `cOm59`, the motions of `cOmWeapon`.
+- **Damage and sizes of arrays** (1 January 2027). `DMG_KIND_PLAYER`, `_ENEMY`, `_OBJECT`, `_ALL`: whose side a blow or its taker is on; `cCollisionManager` lets each kind hit the takers of the others, `ALL` (explosions, the fence of the arena) everybody.
+  `cDamageUnit::FLAG_THROUGH_WALL`, `cDamageTake::TAKE_HIT` are numbers of bits (`bitOn`, `flagTest`). Left: bits 2, 3, 6 of `m_TakeFlag` in `cOm15` (read there, nobody sets them).
+  `ARRAY_NUM(array)` (`types.h`) is for arrays that the function or file has itself; it is an `int`: without the conversion 20 functions differ, and only `Slot2::moveRot` needs the plain `sizeof`. Members have a constant in their class.
+  Numbers on purpose: counts that are no array (`ColiseumBattle`: so many objects; the stars and boxes of r204, r503; frames of r800; the three rounds of `pl00` that mix the skills), the 8 characters of a name as `u64`, three axes, four corners that come as a pointer,
+  loops over only a part of an array (r600 `taskBattle2`, r601 `ems`), `field_0x5c` of `sdeTestMenu`.
   The joints of `cObjSimple::moveParent` (`PARENT_...`: hands, head, a right hand, shoulders), `cOm53`, `cOm59` and the motions of `cOmWeapon`, `cOm59` (`DATA_...`): done.
 - **Effects** (1 January 2027): flags, `ESP_CONTROL`, `m_BlendId` (`espBase::BLEND_...`, `MODEL_BLEND_...` for `esp20`, `esp25`), `m_Layer` (`LAYER_COCKPIT`), `m_PartsNo` (`EST_DATA::PARTS_...`), `tagEFF_PARAM::FLAG_MIRROR`,
   the tests of the GS (`SCE_GS_ALPHA_GREATER`, `SCE_GS_ZGEQUAL` ...) are by name in `esp01` to `esp38`, `espEmitter`, `espStrip`, `espSys`, `espWork`. Not touched: `esp03`, `esp18`.

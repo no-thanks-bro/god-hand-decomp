@@ -180,6 +180,11 @@ enum eGameLevel {
     GAME_LEVEL_MAX = 5
 };
 
+/* they count from 1 */
+enum {
+    GAME_STAGE_NUM = 8
+};
+
 /* the series of blows by their button; with the stick away from the enemy: BACK. GUESS: the names */
 enum eComboNo {
     COMBO_SQUARE = 0,
@@ -187,7 +192,8 @@ enum eComboNo {
     COMBO_CROSS = 2,
     COMBO_BACK_SQUARE = 3,
     COMBO_BACK_TRIANGLE = 4,
-    COMBO_BACK_CROSS = 5
+    COMBO_BACK_CROSS = 5,
+    COMBO_NUM = 6
 };
 
 /* GUESS: the names of the type and of the member; cOmItem has two of them */
@@ -343,7 +349,7 @@ struct CORE_SAVE {
     int m_Language;                                  /* 0x0178 cSys::m_Language */
     u8 field_0x17c[0x4];                             /* 0x017C */
     EVENT_RESERVE m_EventReserve;                    /* 0x0180 */
-    COMBO_SAVE m_Combo[6];                           /* 0x01B0 eComboNo */
+    COMBO_SAVE m_Combo[COMBO_NUM];                   /* 0x01B0 eComboNo */
     u16 m_ItemNo;                                    /* 0x0288 m_No of the next item */
     ITEM_SAVE m_Item[128];                           /* 0x028A */
     u8 field_0xa8a[0x102];                           /* 0x0A8A */

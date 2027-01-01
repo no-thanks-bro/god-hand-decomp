@@ -3955,7 +3955,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     m_pAreaBlow->SetDamageCollActive(false);
     m_FallSpeed = 0.0f;
     m_Gravity = 0.02f;
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < ARRAY_NUM(field_0x754); i++) {
         field_0x754[i] = 0;
     }
     createFollowBall();
@@ -4257,7 +4257,7 @@ void cEm00::Release() {
     releaseCloth();
     if (g_DmgManage.ReleaseDamageTake(m_pDamageTake)) {
         m_pDamageTake = 0;
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < DAMAGE_COLL_NUM; i++) {
             m_DamageTakeColl[i] = -1;
         }
     }
@@ -4377,7 +4377,7 @@ void cEm00::Release() {
         ReleaseObj(m_pEm6c2);
         m_pEm6c2 = 0;
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_NUM(field_0x754); i++) {
         if (field_0x754[i]) {
             ReleaseObj(field_0x754[i]);
             field_0x754[i] = 0;
@@ -8517,7 +8517,7 @@ void cEm00::R0_act() {
             }
         }
     }
-    if (m_Rno1 >= sizeof(R1_act_func) / sizeof(R1_act_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_act_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_act_func[m_Rno1])();
@@ -22715,7 +22715,7 @@ void cEm00::R1_carryBomb() {
         }
         break;
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < BOMB_NUM; i++) {
         if (m_pBomb[i] && m_pBomb[i]->ckTime()) {
             dropBomb(0, 1);
             dropBomb(1, 1);
@@ -33781,7 +33781,7 @@ void cEm00::R1_floatToPlace() {
         flag = getMotionFlag();
         SetMotion(this, DATA(2329), DATA(2330), 3, 0.0f, flag, 0);
         m_StateCount = 0;
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < ARRAY_NUM(PlaceTbl); i++) {
             dist = capVu0MagnitudeSqXZ(PlaceTbl[i], *m_pPos);
             if (!(minDist < dist)) {
                 m_StateCount = i;
@@ -37501,7 +37501,7 @@ void cEm00::R0_damage() {
             break;
         }
     }
-    if (m_Rno1 >= sizeof(R1_damage_func) / sizeof(R1_damage_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_damage_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_damage_func[m_Rno1])();
@@ -48356,7 +48356,7 @@ void cEm00::R0_die() {
         m_Flag2 &= ~FLAG2_CLOTH_WIND;
     }
     m_IsAttackHit = 0;
-    if (m_Rno1 >= sizeof(R1_die_func) / sizeof(R1_die_func[0])) {
+    if (m_Rno1 >= ARRAY_NUM(R1_die_func)) {
         m_Rno1 = 0;
     }
     (this->*R1_die_func[m_Rno1])();
@@ -53094,7 +53094,7 @@ void cEm00::moveAngerEffect() {
     }
     MESH *pMesh;
     u32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < HEAD_MESH_NUM; i++) {
         pMesh = m_pHeadMesh[i];
         if (pMesh) {
             setAngerColor(pMesh);
@@ -53106,13 +53106,13 @@ void cEm00::moveAngerEffect() {
         }
     }
     if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < HAND_MESH_NUM; i++) {
             pMesh = m_pRightHandMesh[i];
             if (pMesh) {
                 setAngerColor(pMesh);
             }
         }
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < HAND_MESH_NUM; i++) {
             pMesh = m_pLeftHandMesh[i];
             if (pMesh) {
                 setAngerColor(pMesh);
@@ -53727,7 +53727,7 @@ void cEm00::moveEm22Swell() {
         if (m_SwellTime) {
             m_SwellTime--;
         }
-        for (u32 i = 0; i < 7; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(partsNo); i++) {
             cParts *pParts = getParts(partsNo[i]);
             if (pParts) {
                 if (m_SwellTime) {
@@ -54253,7 +54253,7 @@ void cEm00::createBalls() {
         return;
     }
     Snd.SeCall(SE_BLK_CORE, 263, *this, 0, 0, 0, 0);
-    for (u32 i = 0; i < 8; i++) {
+    for (u32 i = 0; i < BALL_NUM; i++) {
         eObjId id;
         switch (irand() % 3) {
         case 0:
@@ -54337,7 +54337,7 @@ void cEm00::shootBalls(u32 num, int isAbove) {
         return;
     }
     u32 count = 0;
-    for (u32 i = 0; i < 8 && count < num; i++) {
+    for (u32 i = 0; i < BALL_NUM && count < num; i++) {
         if (m_pBall[i]) {
             m_pBall[i]->setShot(isAbove);
             m_pBall[i] = 0;
@@ -54350,7 +54350,7 @@ void cEm00::breakBalls() {
     if (!isKind(OBJ_ID_EM11)) {
         return;
     }
-    for (u32 i = 0; i < 8; i++) {
+    for (u32 i = 0; i < BALL_NUM; i++) {
         if (m_pBall[i]) {
             m_pBall[i]->SetBreak();
             m_pBall[i] = 0;
@@ -55285,7 +55285,7 @@ int cEm00::setGotoAwayDanger() {
 
 int cEm00::setGotoOmbb() {
     if (Sys.m_RoomNo == 0x204) {
-        for (u32 i = 0; i < 2; i++) {
+        for (u32 i = 0; i < cEmManage::OMBB_NUM; i++) {
             cOmbb *pOmbb = (cOmbb *)g_EmManage.GetOmbb(i);
             if (pOmbb && m_pHandWeapon && m_pHandWeapon->isId(OBJ_ID_OMB7) && !pOmbb->isFire() && !pOmbb->isWait()) {
                 cVec pos;
@@ -55402,7 +55402,7 @@ int cEm00::setGotoFarPlace() {
     cVec pos;
     pos = places[0];
     f32 max = 0.0f;
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(places); i++) {
         f32 length = capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, places[i]);
         if (!(length < max)) {
             max = length;
@@ -58694,7 +58694,7 @@ void cEm00::setEm65Collision() {
     if (isKind(OBJ_ID_EM65)) {
         if (g_DmgManage.ReleaseDamageTake(m_pDamageTake)) {
             m_pDamageTake = 0;
-            for (u32 i = 0; i < 5; i++) {
+            for (u32 i = 0; i < DAMAGE_COLL_NUM; i++) {
                 m_DamageTakeColl[i] = -1;
             }
         }

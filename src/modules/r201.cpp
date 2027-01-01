@@ -412,7 +412,7 @@ static void taskFirst() {
         case FIRST_BATTLE: {
             int last = -1;
             int num = 0;
-            for (i = 0; i < 2; i++) {
+            for (i = 0; i < ARRAY_NUM(pEms); i++) {
                 if (pEms[i]->isDead()) {
                     num++;
                 } else {
@@ -431,7 +431,7 @@ static void taskFirst() {
         }
         case FIRST_KEY: {
             int num = 0;
-            for (i = 0; i < 2; i++) {
+            for (i = 0; i < ARRAY_NUM(pEms); i++) {
                 if (pEms[i]->isDead()) {
                     num++;
                 }
@@ -504,7 +504,7 @@ static void taskMachine() {
             break;
         case MACHINE_BATTLE: {
             int num = 0;
-            for (u32 i = 0; i < 2; i++) {
+            for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
                 if (pEms[i]->isDead()) {
                     num++;
                 }
@@ -559,7 +559,7 @@ static void taskFirstStart() {
     Sce()->sleep(60);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
         pEms[i]->setSuspend(false);
     }
     Snd.SeCall(SE_BLK_ROOM, 150, -1, -1, 0, 0);

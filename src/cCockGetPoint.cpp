@@ -32,7 +32,7 @@ void cCockGetPoint::move() {
             m_pWork[no] = m_PointID[i].getIDWork(no);
         }
         cIDWork *pWork = m_pWork[0];
-        for (no = 0; no < 4; no++) {
+        for (no = 0; no < ARRAY_NUM(PointFrame) - 1; no++) {
             if (m_Count[i] < PointFrame[no]) {
                 break;
             }

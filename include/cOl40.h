@@ -149,7 +149,7 @@ public:
     f32 m_ShakeRotX;                      /* 0xE14 */
     f32 m_ShakeRotZ;                      /* 0xE18 */
     f32 m_ShakeAng;                       /* 0xE1C */
-    GP_KAGE_WORK m_Kage[2];               /* 0xE20 */
+    GP_KAGE_WORK m_Kage[GP_KAGE_WORK::FRAME_NUM]; /* 0xE20 */
     /* size 0x1CC0 */
 };
 

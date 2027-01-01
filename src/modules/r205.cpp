@@ -136,7 +136,7 @@ static void taskEnemy() {
     cEmWrap em0(0);
     cEmWrap em1(1);
     cEmWrap *pEms[] = {&em0, &em1};
-    for (u32 i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
         if (!pEms[i]->CkActive()) {
             g_EmManage.GetEm(pEms[i]->m_No)->setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, 30.0f);
         }
@@ -200,7 +200,7 @@ static void taskLever() {
             Sce()->sleep(1);
         }
         pLever->setLock(true);
-        for (i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(pEms); i++) {
             cEmWrap *pEm = pEms[i];
             g_EmSet.setEm(pEm->m_No);
         }
@@ -211,7 +211,7 @@ static void taskLever() {
         g_SceAt.addUnitData(&Room()->m_KeyMess, SCE_PRIORITY_1, g_EmManage.GetEm(keyEm.m_No), -1);
         Sce()->taskExec(taskKeyEnemy, -1);
         Sce()->startSoftEvent(SOFT_EVENT_0);
-        for (i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+        for (i = 0; i < ARRAY_NUM(pEms); i++) {
             pEms[i]->setSuspend(false);
             if (i != 3) {
                 pEms[i]->setAlphaMode(false);
@@ -306,7 +306,7 @@ static int isEmLeft() {
     cEmWrap em3(9);
     cEmWrap em4(11);
     cEmWrap *pEms[] = {&em0, &em1, &em2, &em3, &em4};
-    for (u32 i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
         if (!pEms[i]->isDead()) {
             return 1;
         }

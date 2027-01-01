@@ -93,7 +93,7 @@ void cRoomSave::setOmBreak(u64 name) {
     if (name == 0) {
         return;
     }
-    for (u32 i = 0; i < 256; i++) {
+    for (u32 i = 0; i < ROOM_SAVE::OM_NUM; i++) {
         if (m_pSave->m_Om[i].m_Name == 0) {
             (m_pSave->m_Om + i)->m_Name = name;
             (m_pSave->m_Om + i)->m_Break = 1;
@@ -106,7 +106,7 @@ int cRoomSave::isOmBreak(u64 name) {
     if (name == 0) {
         return 0;
     }
-    for (u32 i = 0; i < 256; i++) {
+    for (u32 i = 0; i < ROOM_SAVE::OM_NUM; i++) {
         if (m_pSave->m_Om[i].m_Name == name) {
             return (m_pSave->m_Om + i)->m_Break == 1;
         }

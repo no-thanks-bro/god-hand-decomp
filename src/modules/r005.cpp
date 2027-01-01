@@ -64,7 +64,7 @@ static void initSlot() {
     objScroll *reelS = (objScroll *)scrArray.SearchScroll("drum_s");
     objScroll *reelR = (objScroll *)scrArray.SearchScroll("drum_r");
     objScroll *stick = (objScroll *)scrArray.SearchScroll("stick");
-    Room()->Initialize(0, reelL, pattL, reelS, pattS, reelR, pattR, sizeof(pattL) / sizeof(pattL[0]), stick);
+    Room()->Initialize(0, reelL, pattL, reelS, pattS, reelR, pattR, ARRAY_NUM(pattL), stick);
     Room()->m_Payout[SlotMachine::PAYOUT_PRICE] = 100;
     Room()->m_Payout[SlotMachine::PAYOUT_777] = 10000;
     Room()->m_Payout[SlotMachine::PAYOUT_BAR] = 5000;
@@ -84,7 +84,7 @@ static void initSlot() {
 static void hideLayers() {
     int layer[] = {3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
 
-    for (u32 i = 0; i < sizeof(layer) / sizeof(layer[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(layer); i++) {
         displayScrollLayer(layer[i], false);
     }
 }

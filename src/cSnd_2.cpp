@@ -258,7 +258,7 @@ static BGM_ROOM BgmRoomTbl[] = {
     { 0x806, { 9, 18, 44, 9, 9 } }
 };
 enum {
-    BGM_ROOM_NUM = sizeof(BgmRoomTbl) / sizeof(BgmRoomTbl[0])
+    BGM_ROOM_NUM = ARRAY_NUM(BgmRoomTbl)
 };
 
 /* 0: the room is not in the table */
@@ -929,7 +929,7 @@ void cSnd::MoveBgmHit() {
                         shape = BGM_HIT::SHAPE_LINE;
                         f32 x = 0.0f;
                         f32 z = 0.0f;
-                        for (int j = 0; j < 4; j++) {
+                        for (int j = 0; j < cArea::CORNER_NUM; j++) {
                             x += pHit->m_Corner[j].x;
                             z += pHit->m_Corner[j].z;
                         }

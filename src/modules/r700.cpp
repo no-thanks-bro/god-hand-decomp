@@ -214,7 +214,7 @@ void R700Init() {
     int i;
     cObj *pObj[4];
     const char *name[] = {"light1", "light2", "light3", "light4"};
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_NUM(name); i++) {
         pObj[i] = scrArray.SearchScroll(name[i]);
         if (pObj[i]) {
             pObj[i]->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
@@ -293,7 +293,7 @@ void R700Init() {
         displayScrollLayer(LAYER_LIGHT, true);
         const char *name[] = {"_p00", "_p01", "_p02", "_p03"};
         cObj *pObj[4];
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_NUM(name); i++) {
             pObj[i] = scrArray.SearchScroll(name[i]);
             if (pObj[i]) {
                 *pObj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
@@ -398,7 +398,7 @@ static void taskPillar() {
         if (bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_EVENT) || bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR)) {
             break;
         }
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < ARRAY_NUM(no); i++) {
             if (Sce()->isOmBreak(PillarName[no[i]]) && !bitCkTop(&flag, no[i])) {
                 bitOnTop(&flag, no[i]);
                 g_RoomSave.getFree(FREE_PILLAR_NO) = no[i];
@@ -524,7 +524,7 @@ static void taskBoss() {
 static void taskLight() {
     const char *name[] = {"_p00", "_p01", "_p02", "_p03"};
     cObj *pObj[4];
-    int num = sizeof(name) / sizeof(name[0]);
+    int num = ARRAY_NUM(name);
     u8 step = LIGHT_FADE_OUT_WAIT;
     u8 no = g_RoomSave.getFree(FREE_PILLAR_NO);
     cVec pos(PillarPos[no]);
@@ -559,7 +559,7 @@ static void taskLight() {
             step++;
             break;
         case LIGHT_RISE:
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < ARRAY_NUM(pObj); i++) {
                 if (pObj[i]) {
                     *pObj[i]->m_pPos += move;
                 }
@@ -575,7 +575,7 @@ static void taskLight() {
             break;
         case LIGHT_RISE_FADE_OUT_WAIT:
             if (Fade.isEnd()) {
-                for (int i = 0; i < 4; i++) {
+                for (int i = 0; i < ARRAY_NUM(pObj); i++) {
                     if (pObj[i]) {
                         pObj[i]->m_pPos->y = 45.0f;
                     }
@@ -586,7 +586,7 @@ static void taskLight() {
                 Sce()->setCam("A01");
                 Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             } else {
-                for (int i = 0; i < 4; i++) {
+                for (int i = 0; i < ARRAY_NUM(pObj); i++) {
                     if (pObj[i]) {
                         *pObj[i]->m_pPos += move;
                     }
@@ -594,7 +594,7 @@ static void taskLight() {
             }
             break;
         case LIGHT_FLY:
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < ARRAY_NUM(pObj); i++) {
                 if (pObj[i]) {
                     *pObj[i]->m_pPos += move;
                 }
@@ -606,7 +606,7 @@ static void taskLight() {
             }
             break;
         case LIGHT_ARRIVE:
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < ARRAY_NUM(pObj); i++) {
                 if (pObj[i]) {
                     *pObj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
                 }
@@ -731,7 +731,7 @@ static void taskEm() {
     cEmWrap em1(7);
     cEmWrap em2(8);
     cEmWrap *pEms[] = {&em0, &em1, &em2};
-    for (u32 i = 0; i < 3; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
         g_EmSet.setEm(pEms[i]->m_No);
         pEms[i]->StartAction();
     }

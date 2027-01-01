@@ -276,14 +276,14 @@ static void taskBattle() {
             break;
         case BATTLE_START:
             if (ckWorkFlag(BIT_BATTLE_START)) {
-                for (u32 i = 0; i < 3; i++) {
+                for (u32 i = 0; i < ARRAY_NUM(pFirst); i++) {
                     g_EmSet.setEm(pFirst[i]->m_No);
                     pFirst[i]->SetRaderType(4);
                     if (i == g_RoomSave.getFree(FREE_FIRST_NUM)) {
                         pFirst[i]->StartAction();
                     }
                 }
-                for (u32 i = 0; i < 3; i++) {
+                for (u32 i = 0; i < ARRAY_NUM(pSecond); i++) {
                     g_EmSet.setEm(pSecond[i]->m_No);
                 }
                 g_RoomSave.getFree(FREE_FIRST_NUM)++;
@@ -482,7 +482,7 @@ static void startAllEm() {
     cEmWrap em1(3);
     cEmWrap em2(4);
     cEmWrap *pEms[] = {&em0, &em1, &em2};
-    for (u32 i = 0; i < 3; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
         if (!pEms[i]->CkActive()) {
             pEms[i]->StartAction();
         }
@@ -501,7 +501,7 @@ static int getFirstEmNum() {
     cEmWrap em2(4);
     cEmWrap *pEms[] = {&em0, &em1, &em2};
     int num = 0;
-    for (u32 i = 0; i < 3; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
         if (!pEms[i]->isDead()) {
             num++;
         }
@@ -521,12 +521,12 @@ static int getDeadEmNum() {
     cEmWrap em6(7);
     cEmWrap *pFirst[] = {&em0, &em1, &em2};
     cEmWrap *pSecond[] = {&em3, &em4, &em5, &em6};
-    for (u32 i = 0; i < 3; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pFirst); i++) {
         if (pFirst[i]->isDead()) {
             firstNum++;
         }
     }
-    for (u32 i = 0; i < 4; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pSecond); i++) {
         if (pSecond[i]->isDead()) {
             secondNum++;
         }

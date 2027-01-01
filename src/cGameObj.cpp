@@ -198,10 +198,14 @@ inline int isBlocked(const cVec &from, const cVec &to) {
 
 /* The nearest point of the net of ways on the height of pos. check: nothing stands between the two. */
 PATH_POINT *searchNearPoint(const cVec &pos, int check) {
+    enum {
+        NEAR_NUM = 8,
+        FIRST_NUM = 4 /* the others count only when nothing is left of these */
+    };
     PathFinding *pPath = Game.getPath();
-    NEAR_POINT list[8];
+    NEAR_POINT list[NEAR_NUM];
     int farthest = 0;
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < NEAR_NUM; i++) {
         list[i].m_pPoint = 0;
         list[i].m_Dist = 600.0f * 600.0f;
     }
@@ -213,39 +217,39 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
             list[farthest].m_pPoint = pPoint;
             list[farthest].m_Dist = dist;
             farthest = 0;
-            for (int j = 1; j < 8; j++) {
+            for (int j = 1; j < NEAR_NUM; j++) {
                 if (list[farthest].m_Dist < list[j].m_Dist) {
                     farthest = j;
                 }
             }
         }
     }
-    sort(list, list + 8, NEAR_POINT_LESS());
+    sort(list, list + NEAR_NUM, NEAR_POINT_LESS());
     if (check) {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < FIRST_NUM; i++) {
             if (list[i].m_pPoint && isBlocked(pos, list[i].m_pPoint->m_Pos)) {
                 list[i].m_pPoint = 0;
             }
         }
     }
     bool found = false;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < FIRST_NUM; i++) {
         if (list[i].m_pPoint) {
             found = true;
         }
     }
     if (!found) {
-        for (int i = 4; i < 8; i++) {
+        for (int i = FIRST_NUM; i < NEAR_NUM; i++) {
             if (list[i].m_pPoint && isBlocked(pos, list[i].m_pPoint->m_Pos)) {
                 list[i].m_pPoint = 0;
             }
         }
     } else {
-        for (int i = 4; i < 8; i++) {
+        for (int i = FIRST_NUM; i < NEAR_NUM; i++) {
             list[i].m_pPoint = 0;
         }
     }
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < NEAR_NUM; i++) {
         if (list[i].m_pPoint) {
             return list[i].m_pPoint;
         }
@@ -254,9 +258,12 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
 }
 
 PATH_LINE *searchNearLine(const cVec &pos, int check) {
+    enum {
+        NEAR_NUM = 4
+    };
     PathFinding *pPath = Game.getPath();
-    f32 dist[4] = {FLT_MAX, FLT_MAX, FLT_MAX, FLT_MAX};
-    PATH_LINE *pList[4];
+    f32 dist[NEAR_NUM] = {FLT_MAX, FLT_MAX, FLT_MAX, FLT_MAX};
+    PATH_LINE *pList[NEAR_NUM];
     int no = 0;
     memset(pList, 0, sizeof(pList));
     for (int i = 0; i < pPath->m_LineNum; i++) {
@@ -270,7 +277,7 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
             dist[no] = lineDist;
             pList[no] = pLine;
             no = 0;
-            for (int j = 1; j < 4; j++) {
+            for (int j = 1; j < NEAR_NUM; j++) {
                 if (dist[no] < dist[j]) {
                     no = j;
                 }
@@ -278,7 +285,7 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
         }
     }
     if (check) {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < NEAR_NUM; i++) {
             if (pList[i]) {
                 PATH_POINT *pStart = pPath->getPoint(pList[i]->m_PointNo[0]);
                 PATH_POINT *pEnd = pPath->getPoint(pList[i]->m_PointNo[1]);
@@ -305,7 +312,7 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
         }
     }
     no = 0;
-    for (int i = 1; i < 4; i++) {
+    for (int i = 1; i < NEAR_NUM; i++) {
         if (dist[i] < dist[no]) {
             no = i;
         }

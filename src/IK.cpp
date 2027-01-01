@@ -36,13 +36,13 @@ f32 V0101[4] = {0.0f, 1.0f, 0.0f, 1.0f};
 f32 V0011[4] = {0.0f, 0.0f, 1.0f, 1.0f};
 
 /* the matrices and palettes that the drawing of a frame works with */
-u8 FilClutLevel[256] __attribute__((aligned(128)));
-u8 FilClutWork[256];
-u32 FilClut[256];
-u32 FilClutLow[256];
+u8 FilClutLevel[FIL_CLUT_NUM] __attribute__((aligned(128)));
+u8 FilClutWork[FIL_CLUT_NUM];
+u32 FilClut[FIL_CLUT_NUM];
+u32 FilClutLow[FIL_CLUT_NUM];
 f32 CamClipMtx[4][4];
 f32 ScreenMtx[4][4];
-u32 FilClutCsm[256] __attribute__((aligned(16)));
+u32 FilClutCsm[FIL_CLUT_NUM] __attribute__((aligned(16)));
 
 /* Two pieces for each program: the code, and the commands behind it that start it.
    GUESS: the names; the number is the place in VuPrgTbl, cModel::PRG_... says what it does */
@@ -534,7 +534,7 @@ void *makeMeshPacketSkin(MESH *pMesh, void *pBuf, cHeap *pHeap) {
     pMesh->m_Color.g = 1.0f;
     pMesh->m_Color.b = 1.0f;
     pMesh->m_Color.a = 1.0f;
-    for (u32 frame = 0; frame < 2; frame++) {
+    for (u32 frame = 0; frame < MESH::FRAME_NUM; frame++) {
         MESH::GS_PACKET *pGs = &pMesh->m_Gs[frame];
         MESH::VU_PACKET *pVu = &pMesh->m_Vu[frame];
         sceVu0UnitMatrix(pVu->mtx);
@@ -757,7 +757,7 @@ void *makeMeshPacket(MESH *pMesh, void *pBuf, cHeap *pHeap) {
     pMesh->m_Color.g = 1.0f;
     pMesh->m_Color.b = 1.0f;
     pMesh->m_Color.a = 1.0f;
-    for (int frame = 0; frame < 2; frame++) {
+    for (int frame = 0; frame < MESH::FRAME_NUM; frame++) {
         MESH::GS_PACKET *pGs = &pMesh->m_Gs[frame];
         MESH::VU_PACKET *pVu = &pMesh->m_Vu[frame];
         sceVu0UnitMatrix(pVu->mtx);

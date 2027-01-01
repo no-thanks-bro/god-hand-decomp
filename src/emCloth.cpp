@@ -190,7 +190,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
             pCloth->m_pCollision = Em50Collision;
             pCloth->m_pGravity = 0;
             pCloth->m_pDamping = 0;
-            pCloth->m_CollisionNum = sizeof(Em50Collision) / sizeof(Em50Collision[0]);
+            pCloth->m_CollisionNum = ARRAY_NUM(Em50Collision);
             pCloth->m_pBody = pObj;
             pCloth->m_Gravity = 0.015f;
             pCloth->m_Damping = 0.8f;
@@ -220,7 +220,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
             pCloth->m_pCollision = Em14Collision;
             pCloth->m_pGravity = 0;
             pCloth->m_pDamping = 0;
-            pCloth->m_CollisionNum = sizeof(Em14Collision) / sizeof(Em14Collision[0]);
+            pCloth->m_CollisionNum = ARRAY_NUM(Em14Collision);
             pCloth->m_pBody = pObj;
             pCloth->m_Gravity = 0.015f;
             pCloth->m_Damping = 0.8f;
@@ -249,7 +249,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
             pCloth->m_pCollision = Em1cCollision;
             pCloth->m_pGravity = 0;
             pCloth->m_pDamping = 0;
-            pCloth->m_CollisionNum = sizeof(Em1cCollision) / sizeof(Em1cCollision[0]);
+            pCloth->m_CollisionNum = ARRAY_NUM(Em1cCollision);
             pCloth->m_pBody = pObj;
             pCloth->m_Gravity = 0.015f;
             pCloth->m_Damping = 0.8f;
@@ -282,7 +282,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
             pCloth->m_pCollision = Em70Collision;
             pCloth->m_pGravity = 0;
             pCloth->m_pDamping = 0;
-            pCloth->m_CollisionNum = sizeof(Em70Collision) / sizeof(Em70Collision[0]);
+            pCloth->m_CollisionNum = ARRAY_NUM(Em70Collision);
             pCloth->m_pBody = pObj;
             pCloth->m_Gravity = 0.015f;
             pCloth->m_Damping = 0.8f;
@@ -312,7 +312,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
                 pCloth->m_pCollision = Em56Collision;
                 pCloth->m_pGravity = 0;
                 pCloth->m_pDamping = 0;
-                pCloth->m_CollisionNum = sizeof(Em56Collision) / sizeof(Em56Collision[0]);
+                pCloth->m_CollisionNum = ARRAY_NUM(Em56Collision);
                 pCloth->m_pBody = pObj;
                 pCloth->m_Gravity = 0.015f;
                 pCloth->m_Damping = 0.8f;
@@ -340,7 +340,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
                 pCloth->m_pCollision = Em56OtherCollision;
                 pCloth->m_pGravity = 0;
                 pCloth->m_pDamping = 0;
-                pCloth->m_CollisionNum = sizeof(Em56OtherCollision) / sizeof(Em56OtherCollision[0]);
+                pCloth->m_CollisionNum = ARRAY_NUM(Em56OtherCollision);
                 pCloth->m_pBody = pObj;
                 pCloth->m_Gravity = 0.015f;
                 pCloth->m_Damping = 0.8f;
@@ -400,7 +400,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
             pCloth->m_pCollision = Em42Collision;
             pCloth->m_pGravity = 0;
             pCloth->m_pDamping = 0;
-            pCloth->m_CollisionNum = sizeof(Em42Collision) / sizeof(Em42Collision[0]);
+            pCloth->m_CollisionNum = ARRAY_NUM(Em42Collision);
             pCloth->m_pBody = pObj;
             pCloth->m_Gravity = 0.005f;
             pCloth->m_Damping = 0.5f;
@@ -429,7 +429,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
             pCloth->m_pCollision = Ema0Collision;
             pCloth->m_pGravity = 0;
             pCloth->m_pDamping = 0;
-            pCloth->m_CollisionNum = sizeof(Ema0Collision) / sizeof(Ema0Collision[0]);
+            pCloth->m_CollisionNum = ARRAY_NUM(Ema0Collision);
             pCloth->m_pBody = pObj;
             pCloth->m_Gravity = 0.005f;
             pCloth->m_Damping = 0.5f;
@@ -459,7 +459,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
                 pCloth->m_pCollision = Em52Collision;
                 pCloth->m_pGravity = 0;
                 pCloth->m_pDamping = 0;
-                pCloth->m_CollisionNum = sizeof(Em52Collision) / sizeof(Em52Collision[0]);
+                pCloth->m_CollisionNum = ARRAY_NUM(Em52Collision);
                 pCloth->m_pBody = pObj;
                 pCloth->m_Gravity = 0.005f;
                 pCloth->m_Damping = 0.5f;
@@ -486,7 +486,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pPen, CLOTH_INFO *pCloth) {
                 pCloth->m_pCollision = Em52OtherCollision;
                 pCloth->m_pGravity = 0;
                 pCloth->m_pDamping = 0;
-                pCloth->m_CollisionNum = sizeof(Em52OtherCollision) / sizeof(Em52OtherCollision[0]);
+                pCloth->m_CollisionNum = ARRAY_NUM(Em52OtherCollision);
                 pCloth->m_pBody = pObj;
                 pCloth->m_Gravity = 0.005f;
                 pCloth->m_Damping = 0.5f;

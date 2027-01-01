@@ -176,7 +176,7 @@ void cSubScrMap::open() {
     for (i = 0; i < WORK_NUM; i++) {
         m_pWork[i] = m_IdBase.getIDWork(i);
     }
-    for (i = 1; i <= STAGE_NUM; i++) {
+    for (i = 1; i <= GAME_STAGE_NUM; i++) {
         m_pWork[WORK_STAGE - 1 + i]->hide();
         if (CoreSave.ckClearStage(i)) {
             showStage(this, i - 1);
@@ -260,10 +260,10 @@ void cSubScrMap::openClear() {
     Message->m_ScrollMessNo = mess;
     m_pWork[WORK_MESS]->m_MessageNo = MESS_CASINO;
     m_pWork[WORK_MESS + 1]->m_MessageNo = MESS_CASINO;
-    for (m_Stage = 1; m_Stage < STAGE_NUM && CoreSave.ckClearStage(m_Stage); m_Stage++) {
+    for (m_Stage = 1; m_Stage < GAME_STAGE_NUM && CoreSave.ckClearStage(m_Stage); m_Stage++) {
     }
     m_Stage--;
-    for (u32 i = 1; i <= STAGE_NUM; i++) {
+    for (u32 i = 1; i <= GAME_STAGE_NUM; i++) {
         m_pWork[WORK_STAGE - 1 + i]->hide();
         if (i < m_Stage) {
             showStage(this, i - 1);

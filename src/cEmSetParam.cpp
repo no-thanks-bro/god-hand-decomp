@@ -238,7 +238,7 @@ void cEmSetParam::initSlot() {
 }
 
 EM_SAVE *cEmSetParam::getFreeSlot() {
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < KEEP_NUM; i++) {
         if (m_Keep[i].m_No == 0) {
             return &m_Keep[i];
         }
@@ -299,7 +299,7 @@ bool cEmSetParam::setKeptEm() {
         return false;
     }
     int num = 0;
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < KEEP_NUM; i++) {
         EM_SAVE *pSave = &m_Keep[i];
         if (pSave->m_No) {
             cEmBase *pEm = createEm(pSave);

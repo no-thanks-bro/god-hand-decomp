@@ -572,7 +572,7 @@ void cR022::move_Dead_man() {
 
 void cR022::setRoomJump() {
     u16 stage;
-    for (stage = 1; stage < 8; stage++) {
+    for (stage = 1; stage < GAME_STAGE_NUM; stage++) {
         if (!CoreSave.ckClearStage(stage)) {
             break;
         }

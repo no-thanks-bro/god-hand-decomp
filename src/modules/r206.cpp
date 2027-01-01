@@ -252,7 +252,7 @@ static void taskGate() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_GATE;
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A01");
-    for (u32 i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
         pEms[i]->setSuspend(false);
         pEms[i]->setAlphaMode(false);
     }
@@ -359,7 +359,7 @@ static void setEmEnd() {
     cEmWrap em2(24);
     cEmWrap em3(25);
     cEmWrap *pEms[] = {&em0, &em1, &em2, &em3};
-    for (u32 i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+    for (u32 i = 0; i < ARRAY_NUM(pEms); i++) {
         g_EmSet.setEm(pEms[i]->m_No);
     }
 }

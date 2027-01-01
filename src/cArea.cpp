@@ -636,7 +636,7 @@ int cBoundingBox::isNear(const cMatrix &mtx, f32 dist) const {
         cVec(-m_Half[0], -m_Half[1], m_Half[2]),
         cVec(m_Half[0], -m_Half[1], m_Half[2])
     };
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < ARRAY_NUM(corner); i++) {
         corner[i] *= world;
         corner[i] += center;
         corner[i] *= CamWork()->m_ScreenMtx;
@@ -736,13 +736,13 @@ int cBoundingBox::isHitLine(const cMatrix &mtx, const cVec *pLine, int num) cons
         cVec(-m_Half[0], -m_Half[1], m_Half[2]),
         cVec(m_Half[0], -m_Half[1], m_Half[2])
     };
-    for (u32 i = 0; i < 8; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(corner); i++) {
         corner[i] = world * corner[i];
     }
     cVec quad[4];
     cVec hit;
-    for (int i = 0; i < 6; i++) {
-        for (int j = 0; j < 4; j++) {
+    for (int i = 0; i < ARRAY_NUM(side); i++) {
+        for (int j = 0; j < ARRAY_NUM(quad); j++) {
             quad[j] = corner[side[i][j]];
         }
         /* out of the box */

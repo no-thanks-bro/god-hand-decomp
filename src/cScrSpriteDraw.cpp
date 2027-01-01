@@ -184,7 +184,7 @@ void cScrSpriteDraw::drawSprite(int no, u32 color, eSpriteRot rotType, f32 x, f3
         pos[3][3] = 1.0f;
         break;
     }
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < ARRAY_NUM(pos); i++) {
         pos[i][0] = pos[i][0] * rate + DISPLAY_WF * (1.0f - rate) * 0.5f;
     }
     GP_INFO info;
@@ -352,7 +352,7 @@ void cScrSpriteDraw::drawTexRot(u32 *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, 
         pos[3][3] = 1.0f;
         break;
     }
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < ARRAY_NUM(pos); i++) {
         pos[i][0] = pos[i][0] * rate + DISPLAY_WF * (1.0f - rate) * 0.5f;
     }
     GP_INFO info;
@@ -520,7 +520,7 @@ void cScrSpriteDraw::drawRectLine(f32 x, f32 y, f32 w, f32 h, f32 ang, u32 color
     }
     f32 old[4]; /* not used */
     old = pos[0];
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < ARRAY_NUM(pos); i++) {
         pos[i][0] = pos[i][0] * rate + DISPLAY_WF * (1.0f - rate) * 0.5f;
     }
     u32 a = (u32)((color >> 24 & 0xFF) * m_RateA);
@@ -842,7 +842,7 @@ void drawTexRot(u32 *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, f32 u0, f32 v0, 
         pos[3][3] = 1.0f;
         break;
     }
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < ARRAY_NUM(pos); i++) {
         pos[i][0] = pos[i][0] * rate + DISPLAY_WF * (1.0f - rate) * 0.5f;
     }
     GP_INFO info;

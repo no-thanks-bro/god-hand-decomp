@@ -18,6 +18,10 @@ class pl01;
 
 class pl00 : public cPlBase {
 public:
+    enum {
+        HAND_MESH_NUM = 4,
+        PUSH_LOG_NUM = 5
+    };
     enum { /* m_Rno0 */
         R0_MOVE = 0,
         R0_DAMAGE = 1,
@@ -496,10 +500,10 @@ public:
     cOmThrow *m_pThrowObj;            /* 0x06A0 */
     cOmThrow *m_pNextThrowObj;        /* 0x06A4 takeThrowObj takes this one when it is there */
     cOmWeapon *m_pPaper;              /* 0x06A8 GUESS: the name; the model that setPaper gives him, 0 = none */
-    GP_KAGE_WORK m_Kage[2];           /* 0x06B0 */
+    GP_KAGE_WORK m_Kage[GP_KAGE_WORK::FRAME_NUM]; /* 0x06B0 */
     MESH *m_pMeshGodHand;             /* 0x1550 "GH_00"; 0 in the costumes that hide it */
-    MESH *m_pMeshHandR[4];            /* 0x1554 "RH_00" to "RH_03" */
-    MESH *m_pMeshHandL[4];            /* 0x1564 "LH_00" to "LH_03" */
+    MESH *m_pMeshHandR[HAND_MESH_NUM]; /* 0x1554 "RH_00" to "RH_03" */
+    MESH *m_pMeshHandL[HAND_MESH_NUM]; /* 0x1564 "LH_00" to "LH_03" */
     MESH *m_pMeshGodArm;              /* 0x1574 "GHA_00" */
     /* what the states need, each for something else. GUESS: the names */
     cVec m_WorkVec[2];                  /* 0x1580 */
@@ -527,7 +531,7 @@ public:
     eSndId m_AttackSe;                  /* 0x161C the sound that ends with the blow. GUESS: the names of these two */
     eSndId m_LoopSe;                    /* 0x1620 */
     u8 field_0x1624[0x20];              /* 0x1624 */
-    int m_PushLog[5];                   /* 0x1644 addPushLog */
+    int m_PushLog[PUSH_LOG_NUM];        /* 0x1644 addPushLog */
     int m_PushLogTime;                  /* 0x1658 */
     cActionButtonUnit *m_pActionButton; /* 0x165C */
     /* of setAttack1 and setAttack2 */

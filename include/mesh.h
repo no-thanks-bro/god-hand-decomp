@@ -150,6 +150,10 @@ struct MESH_INFO {
    GUESS: the names of this type and of its members */
 struct MESH {
     enum {
+        FRAME_NUM = 2, /* the packets for the picture that is drawn and for the next one */
+        PART_MAX = 16
+    };
+    enum {
         NO_DISP = 0x1,          /* in m_Flag: is not drawn */
         FOG_2 = 0x2,            /* in m_Flag: with the fog m_Near2 of the light, as the next ones. GUESS: the names of the four */
         TEX_FIRST = 0x4,        /* in m_Flag: all parts have the first texture of the file */
@@ -251,9 +255,9 @@ struct MESH {
     void setTexMtx(const cMatrix &mtx);
     void scrollTexture(f32 step);
 
-    GS_PACKET m_Gs[2];          /* 0x000 one for every other frame, as all pairs here */
-    VU_PACKET m_Vu[2];          /* 0x160 */
-    TEX_PACKET *m_pTex[2][16];  /* 0x300 one for each part */
+    GS_PACKET m_Gs[FRAME_NUM];  /* 0x000 one for every other frame, as all pairs here */
+    VU_PACKET m_Vu[FRAME_NUM];  /* 0x160 */
+    TEX_PACKET *m_pTex[FRAME_NUM][PART_MAX]; /* 0x300 one for each part */
     u32 m_Flag;                 /* 0x380 */
     u8 m_TexWorkTop;            /* 0x384 the place of its first texture in TexWork */
     u8 m_PartNum;               /* 0x385 */

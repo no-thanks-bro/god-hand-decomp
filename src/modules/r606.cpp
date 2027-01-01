@@ -128,14 +128,14 @@ static void taskEm3() {
 static void taskEscape() {
     cEmWrap em[3] = {10, 11, 12};
     eObjId item[3] = {OBJ_ID_ITEM_GOLD_3D6, OBJ_ID_ITEM_LIFE_3D0, OBJ_ID_ITEM_GOLD_1000_3D7};
-    for (u32 i = 0; i < 3; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(em); i++) {
         em[i].SetEscPos(em[i].getPos());
         em[i].setDropItem(item[i]);
     }
     do {
         cEmWrap guard[5] = {5, 6, 7, 8, 9};
         u32 dead = 0;
-        for (u32 i = 0; i < 5; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(guard); i++) {
             if (guard[i].isDead()) {
                 dead++;
             }
@@ -145,7 +145,7 @@ static void taskEscape() {
         }
         Sce()->sleep(1);
     } while (1);
-    for (u32 i = 0; i < 3; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(em); i++) {
         em[i].StartEscape();
     }
     if (!em[0].isDead()) {
@@ -170,7 +170,7 @@ static void taskEscape() {
 static void taskRunaway() {
     cEmWrap em[3] = {7, 8, 9};
     while (!g_SceAt.isHit(AT_ESCAPE, SCE_HIT_IN)) {
-        for (u32 i = 0; i < 3; i++) {
+        for (u32 i = 0; i < ARRAY_NUM(em); i++) {
             em[i].setMutekiTimer(60.0f);
             em[i].setLockOff(true);
         }
@@ -180,7 +180,7 @@ static void taskRunaway() {
     Sce()->sleep(60);
     Sce()->waitEventStartOk();
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    for (u32 i = 0; i < 3; i++) {
+    for (u32 i = 0; i < ARRAY_NUM(em); i++) {
         em[i].setSuspend(false);
         em[i].setGoto(cVec(-111.63f, -52.57f, -54.05f), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         em[i].setLockOff(false);

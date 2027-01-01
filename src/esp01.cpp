@@ -179,7 +179,7 @@ void esp01::draw() {
     u8 cornerG[4];
     u8 cornerB[4];
     u8 cornerA[4];
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < ARRAY_NUM(cornerR); i++) {
         cornerR[i] = (int)(r * m_CornerRate[i]);
         cornerG[i] = (int)(g * m_CornerRate[i]);
         cornerB[i] = (int)(b * m_CornerRate[i]);
