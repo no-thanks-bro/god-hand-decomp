@@ -766,3 +766,9 @@ address, size in bytes, what is visible
   the full `setRno(this, 1, 3, 2, 1)` in the `if` in place of `m_Rno2 = 2` alone; `createBomb` a test that takes the hand by reference.
 - `dispHands` (0x268dc8) without a FAKE: one `int isDisp` for the whole function, set to 1 in front of the tests of each hand, `if (isDisp)`; in `cEma6::dispHands` `isMirror()`, an inline function that gives 1 or 0. The cause of both is the 1 that is still in a register.
 - **`cEm00.cpp` is whole (31 December 2026)**, code and data. Its `.data`: the four tables of the states, then a 30 and a 0 that nothing uses (`UnusedTime`, `UnusedNo`; the compiler writes unused `static` variables of the file). One leftover without a source: `27bd0050` behind `createEm1F`.
+
+## cEm00: names, what is done and what is not (1 January 2027)
+- Done: all flags (`FLAG_`, `FLAG2_`, `SEQ_`, `SET_FLAG_`), `m_Set.m_AppPattern` (`APP_`), the numbers of the blows (`eDamageNo`, `cDamageUnit.h`), the variants that other states ask for (`R3_`), every member that is used.
+- `field_0x754` is only cleared and released, `SET_FLAG` 0x40000 is set (`createEm1f`) and never read, `m_DamageNo` 1 to 6, 10 to 18, 25, 45, 49, 52, 53 have no use of their own: they keep their numbers.
+- `m_Rno2` keeps its numbers on purpose: it counts the steps of one state (`m_Rno2++` and the next `case`), it means something else in each of 219 switches. The other values of `m_Rno3` are chosen and read inside one function.
+- Open: the numbers of the motions, `m_pData[N]` (a table of offsets, one pair motion and marks each); the numbers of the effects; the second parameter of `setAttack` (the shape of the blow).

@@ -431,6 +431,29 @@ public:
         R1_DIE_DEVIL_EVENT = 3,
         R1_DIE_CATCHED = 4
     };
+    /* m_Rno3: which kind of a state, where others begin it with more than one; 0 is the usual one. GUESS: the names */
+    enum {
+        R3_LAUNCH_AIR = 1, /* R1_DAMAGE_LAUNCH: hit again in the air */
+        R3_LAUNCH_HIGH = 2, /* DAMAGE_NO_LAUNCH_HIGH and the bombs */
+        R3_LAUNCH_BIG = 3, /* with the effect of a strong blow */
+        R3_LAUNCH_SMALL = 4, /* the same, for a kind that staggers in no other way; does not count in m_LaunchCount */
+        R3_LAUNCH_KEEP_UP = 5, /* DAMAGE_NO_KEEP_UP in the air */
+        R3_LAUNCH_KEEP_UP_START = 6, /* the first one of it */
+        R3_BLOW_BACK_SLOW = 1, /* R1_DAMAGE_BLOW_BACK: slower, and it keeps its direction */
+        R3_BLOW_BACK_SLOW_TURN = 2, /* slower, away from the blow */
+        R3_BLOW_FAR_FORWARD = 1, /* R1_DAMAGE_BLOW_FAR: on its face: the blow came from behind */
+        R3_BLOW_FAR_SPIN = 2, /* it rolls in the air until it is at the end */
+        R3_FLOAT_SHORT = 1, /* R1_DAMAGE_FLOAT: and then R1_DAMAGE_BLOW_FAR */
+        R3_SLAM_HIGH = 1, /* R1_DAMAGE_SLAM: it jumps up from the ground higher */
+        R3_FLAT_CRUSH = 1, /* R1_DAMAGE_FLAT: pressed flat; no devil comes out of it */
+        R3_SERIES = 1, /* R1_DAMAGE_LIGHT and R1_DAMAGE_HEAVY, one of many blows: it drops its weapon and cannot answer */
+        R3_VANISH_NO_ITEM = 1, /* R1_DIE_VANISH: it has fallen out of the place: at once, and it leaves nothing */
+        R3_VANISH_DARK = 2, /* it gets black before */
+        R3_VANISH_AWAY = 1, /* R1_VANISH: away from the player, by a way without a wall */
+        R3_DODGE_BACK_WHOLE = 1, /* R1_DODGE_BACK: the whole motion, it can be hit until it jumps */
+        R3_TURN_ONLY = 1, /* R1_TURN: it does not attack meanwhile */
+        R3_WALK_SIDE_ANY = 2 /* R1_WALK_SIDE: to one of the two sides, and on and on */
+    };
     /* its effects: the numbers for SetEffect and KillEffect */
     enum {
         EFFECT_NO_DIZZY = 3,
@@ -904,7 +927,7 @@ public:
     int m_AngerTime;              /* 0x16EC: it is angry as long as this is above 0 */
     f32 m_AngerColorRate;         /* 0x16F0: 1: the usual colour, 0: that of the anger */
     f32 m_LookAng;                /* 0x16F4: how far it turns its head and shoulders to the player */
-    int field_0x16f8;             /* 0x16F8 */
+    int m_NoAreaBlowTime;         /* 0x16F8: frames in which FLAG_NO_AREA_BLOW goes on */
     f32 m_ShakeAng;               /* 0x16FC: the upper part of the body shakes: startShake, moveShake */
     u8 m_ShakeCount;              /* 0x1700: odd: to the other side */
     u8 field_0x1701[0x3];         /* 0x1701 */
@@ -925,15 +948,15 @@ public:
     f32 m_GuardTime;              /* 0x173C: it blocks as long as this is above 0 */
     f32 m_NoGuardTime;            /* 0x1740: after a blow through its guard it does not block or dodge */
     f32 m_BurrowWait;             /* 0x1744 */
-    f32 field_0x1748;             /* 0x1748 */
+    f32 m_R403PairWait;           /* 0x1748: until ckR403Pair can begin again */
     f32 m_SunglassWait;             /* 0x174C */
     f32 m_SunglassOffTime;             /* 0x1750 */
-    f32 field_0x1754;             /* 0x1754 */
+    f32 m_AfterDownTime;          /* 0x1754: it lay until just now: DAMAGE_NO_LYING still hits it */
     f32 m_SlopeSink;              /* 0x1758 sinkOnSlope */
-    f32 field_0x175c;             /* 0x175C */
-    f32 field_0x1760;             /* 0x1760 */
+    f32 m_NearTime;               /* 0x175C: level 1 and 2: how long it has been one of the nearest */
+    f32 m_NearRestTime;           /* 0x1760: and how long it stays out of it then */
     f32 m_SeparateWait;             /* 0x1764 */
-    f32 field_0x1768;             /* 0x1768 */
+    f32 m_DizzyWait;              /* 0x1768: R1_dizzy does not begin until then */
     f32 m_ArenaDownTime;             /* 0x176C */
     f32 m_NoHitTime;             /* 0x1770 */
     MESH *m_pRightHandMesh[3];        /* 0x1774: RH_00 to RH_02 */
@@ -954,16 +977,16 @@ public:
     u8 m_StrikeBackLevel;              /* 0x17BA */
     u8 m_CanGuard;              /* 0x17BB */
     u8 m_EvadeLevel;              /* 0x17BC */
-    u8 field_0x17bd;              /* 0x17BD */
+    u8 m_BlowAngerLevel;          /* 0x17BD: blows make it angry. 0: no, 1: from level 3 of the game on, 2: from level 2 */
     u8 m_Form;              /* 0x17BE */
     u8 m_HitCount;                /* 0x17BF: blows since it blocked the last time: ckGuardByHits */
-    u8 field_0x17c0;              /* 0x17C0 */
+    u8 m_ArmorCount;              /* 0x17C0: blows taken; from 3 on it can answer with an attack and FLAG_ARMOR */
     u8 m_IsStrong;              /* 0x17C1 GUESS: the name; 0: some blows kill it at once */
     u8 m_IsSplashed;              /* 0x17C2: ckWaterSplash was there already */
     u8 m_IsMirror;              /* 0x17C3 its motions run mirrored: getMotionFlag */
     int m_DamageSeBlk;             /* 0x17C4 */
     s16 m_DamageSeNo;             /* 0x17C8 */
-    s16 field_0x17ca;             /* 0x17CA */
+    s16 m_NoWeakTime;             /* 0x17CA: SEQ_WEAK does not count until then */
     f32 m_DizzyTime;              /* 0x17CC: while it is stunned */
     u32 m_FrameSlot;             /* 0x17D0 */
     f32 m_SwellMax;               /* 0x17D4 */
@@ -972,8 +995,8 @@ public:
     PEN_INFO *m_pPen;             /* 0x1860 */
     u8 m_IsAttackHit;             /* 0x1864: its attack has hit the player: ckAttackHit */
     s8 m_SwellTime;               /* 0x1865: GUESS: the name; moveEm22Swell */
-    u8 field_0x1866;              /* 0x1866 */
-    u8 field_0x1867;              /* 0x1867 */
+    u8 m_DownCount;               /* 0x1866: how often it was thrown to the ground, for getting up sooner */
+    u8 m_LaunchCount;             /* 0x1867: how often it was hit in the air, for ckJumpOut; 4 at most */
     u8 m_IsAlphaMode;              /* 0x1868 */
     s8 m_HomingNum;              /* 0x1869 what is left for R1_shootHoming */
     s8 m_TexTime;                 /* 0x186A: until moveTexture changes the texture again */
@@ -993,11 +1016,11 @@ public:
     s16 m_Blow2SeNo;              /* 0x1894 */
     u8 field_0x1896[0xA];         /* 0x1896 */
     cVec m_LimbPosOld[4][2];      /* 0x18A0: the end and the start of arms and legs in the last frame, for swingPart */
-    f32 field_0x1920[8];          /* 0x1920 */
-    f32 field_0x1940;             /* 0x1940 */
+    f32 m_SwingSpeed[8];          /* 0x1920: swingPart, one for each part */
+    f32 m_SwingAdd;               /* 0x1940: a blow adds to it */
     u8 field_0x1944[0xC];         /* 0x1944 */
-    cVec field_0x1950;            /* 0x1950 */
-    f32 field_0x1960;             /* 0x1960 */
+    cVec m_HangPos;               /* 0x1950: moveHang: where the end of the loose part is */
+    f32 m_HangSpeed;              /* 0x1960 */
     cEm12 *m_pEm12;          /* 0x1964 */
     cEm7a *m_pEm7a;          /* 0x1968 */
     cEm53 *m_pEm53;          /* 0x196C */
