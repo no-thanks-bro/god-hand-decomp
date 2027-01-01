@@ -3,7 +3,30 @@
 Copies: **E** = the pattern `extzv` never used (`stl_sort.md`), **1** = late loads, **2** = one constant of two widths (`late_loads.md`), **12** both, **12E** all three. Made by `process/tools/no_extzv.py`, used through `CC_CONFIG` only.
 
 **In short.** E could not be refuted: seven functions of one file, and no source or option was found that gives them with build 1.36. It is one cause in one file, so the terms of `CLAUDE.md` 4 ("many functions of different files") are not met.
-With the marked forms (FAKE) everything but the seven matches with build 1.36; three functions for rule 1 and three for rule 2 have no unmarked one. Newest and most complete: the third reader, below.
+With the marked forms (FAKE) everything but the seven matches with build 1.36; three functions for rule 1 and three for rule 2 have no unmarked one. Most complete: the third reader, below; the assembler: the fourth.
+
+## The assembler, 1 January 2027 (fourth reader)
+
+**Verdict.** The old conclusion holds for the assembler and could not be refuted: the filling is the assembler's work, and no input or option makes one at hand fill to 6. It differs from that of 1.36 in **one number**, as far as the game shows.
+SN's own libraries in the game have it too, so it belongs to the package and not to the studio. "Later than 1.36" is the simplest order, not proven. About `cc1plus` it says nothing by itself (last point).
+
+Measured:
+- **Who fills.** `cc1plus` 1.36 writes not one `nop` in the 526 files of `src/` (the only one stands in inline assembly) and leaves 400 loops of 2 to 5 instructions. `bc0f` to itself in `cMoviePlayer::WaitDma`, inline assembly that the compiler cannot measure, is filled to 6 in the game too.
+- **What the assemblers make of it** (loops of 2 to 8 instructions): `ps2eeas` 1.8.19.316 (program of March 2001) fills nothing; 1.9.6.516 (February 2002) and 1.9.25.758 (November 2002) fill to 7; the GNU `as` of 2.73a, 1.36, 2.96 and 991111-01 to 7, of 990721 and 991111 nothing.
+  Tried with 1.9.25, 1.9.6 and the GNU `as` of 1.36 and 2.96: 21 `.set` states, 50 options (the hidden `--no-nops` changes nothing), `.align` 0 to 4 in front, inside and at the end, 27 kinds of branch with the slot filled or not, 8 forms of label. Where a loop is filled, never to less than 7.
+- **The number.** 1.9.25 computes the count at 0x404de9 (`lea esi,[eax+6]`, `eax` = the branch's distance), without an option in the way. A copy with 5 there gives in **all 526 files** the same sections and relocations as `tools/ps2as.py`; the unchanged program in 366.
+- **The rule in the game.** Main, its sound code and 81 modules: 571 loops of 6 instructions (394 filled, 306 functions, 135 files; 177 with 6 of their own, which 1.36 would fill too), **none shorter, none filled to 7**; 415 functions of 156 files, all of them matched, so `ps2as.py` agrees with every place of a `nop`:
+  always directly in front of the branch. The 395 of before count one `nop` between `c.cond.s` and `bc1` (0x2c0b60), which is no filling.
+- **The libraries differ.** The C library (0x3a4fc8 to 0x3af2e0: 45 loops of 6, 31 of them filled) and SN's module loader (`snDll...`, 0x393fd8 to 0x3950f8: 2 filled) follow the game's rule without exception; they save `$ra` with `sd` and `$s0` with `sq`, as only 1.36 does of the builds at hand.
+  The libraries of Sony and the middleware (programs of 2005 among them) and the runtime library fill to 7 or leave 4 or 5 instructions: other tools. They do not contradict.
+- **The other corrections of `ps2as.py` are no marks of another assembler:** the filling is the only one that changes code (577 places in 160 files). Names: 91 in 85 files and 3 files with a namespace, random letters of the compiler. Global pointer: 526 of 526 objects have 0x4000 in `.reginfo`, no gp-relative relocation exists.
+  Inline functions: does nothing today, since `cc1plus` 1.36 with `-g` writes them into `.text` itself. `li`, `la`, `div`, hazards of `bc1` and `mtc1`, alignment of sections: the same in 1.9.6 and 1.9.25, no correction needed in any matched function.
+- **A lower limit for the version.** 1.9.6 and 1.9.25 differ in the code of `src/` in one thing only: `nop` in front of `div.s` / `sqrt.s` near a label, 705 places. The game has them as 1.9.25 does. So the game's is newer than 1.9.6 in this; between the two it would have gone from 7 to 6 and back.
+
+Assumed or not tested: that the makers numbered upwards without a branch. No linker of SN is at hand, so padding between files, removed functions and the sections of the finished program could not be compared. The empty section `.mdebug.eabi64` is written by none of the assemblers at hand; its origin was not looked for.
+
+**The compiler.** The filling comes behind it and cannot show a difference in it; the compiler in the package may be the one of 1.36. One link is left: the C library, which certainly comes from a package with the other assembler, holds `atexit` and `printf`, which match only without rule 1.
+That fits a compiler (`cc1`) changed in the same package, but rests on two functions whose text is from memory. For E and rule 2 there is nothing.
 
 ## Third reader, 1 January 2027: which original build, and the evidence by file
 
@@ -22,8 +45,7 @@ With the marked forms (FAKE) everything but the seven matches with build 1.36; t
 2. **The makers changed none of the three places in any build we have.** The compiled functions were compared instruction for instruction over the five SN builds (2.73a to 1.36): `fixed_scalar_and_varying_struct_p`, `combine_movables` and `gen_extzv` are identical in all five,
    `extract_bit_field` but for the line numbers that it gives `abort`. These show that `expmed.c` itself was edited: 22 lines more from 2.95.2 to 2.95.3, 6 more from 1.14 to 1.36, all in front of line 266 of the file; its functions down to `extract_bit_field` are the same in 1.14 and 1.36 all the same.
    So none of this says that a later build lacks the three, and nothing ties them together: three files of the compiler, no common cause found.
-3. **The game's tools are not the package of build 1.36, and that is proven on many files, but for the assembler.** 395 loops in 307 functions of 145 files (main and modules, libraries not counted) are filled with `nop` to exactly 6 instructions. The assembler of 1.36 (1.9.25.758) and that of 1.14 (1.9.6.516)
-   fill to 7, that of 2.73a (1.8.19.316) not at all, and no option in its help speaks of it. `cc1plus.exe` of 1.36 is of November 2002. A later package, which the collection does not have, is likely; what its compiler does is not known.
+3. **The game's assembler is not the one of build 1.36**: it fills short loops to 6 instructions, all others at hand to 7 or not at all. Proven for the assembler only; the details, and what follows for the compiler, are in the next section.
 4. **E in other files: neither for nor against.** 192 samples (24 structures of 3 to 16 bytes and packed or bit-field members; passed by value from a pointer, a local, a result; returned, received, copied, read, written) with 1.36 and with E: 45 differ. What the pattern gives: `ld` of a place on the stack written in
    smaller pieces (8 bytes), `lw` and a mask with 0xffffffff (4 bytes), `lwl; lwr` / `ldl; ldr` into a register for use (packed members). What E gives: pieces, each `dsll` and `or`. Structures of 3, 5, 6, 7 bytes, returning, receiving, copying and the store side (`insv`) are the same with both: they can decide nothing.
    Search of main and all 81 modules:
