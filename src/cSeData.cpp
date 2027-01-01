@@ -541,9 +541,9 @@ void cSe::GetDistDir(f32 *pos, s16 *pDist, s16 *pDir) {
     f32 rate = 1.0f;
 
     if (pDir) {
-        sceVu0FVECTOR v;
-        sceVu0ApplyMatrix(v, Snd.getListenerMtx(), pos);
-        f32 ang = capVu0Atan2(v[2], v[0]);
+        sceVu0FVECTOR localPos;
+        sceVu0ApplyMatrix(localPos, Snd.getListenerMtx(), pos);
+        f32 ang = capVu0Atan2(localPos[2], localPos[0]);
         if (ang < 0.0f) {
             ang += 6.2831855f;
         }

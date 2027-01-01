@@ -545,11 +545,11 @@ between:
     f32 outBase = speed.f[2];
     f32 outScale = speed.f[3];
     f32 t = (frame - from) / (now - from);
-    f32 a = pKey[no].m_Value * scale + base;
-    f32 b = pKey[next].m_Value * scale + base;
-    f32 d = pKey[next].m_SpeedIn * inScale + inBase;
-    f32 c = pKey[no].m_SpeedOut * outScale + outBase;
-    return hermiteTrack(t, a, b, c, d);
+    f32 valueFrom = pKey[no].m_Value * scale + base;
+    f32 valueTo = pKey[next].m_Value * scale + base;
+    f32 speedIn = pKey[next].m_SpeedIn * inScale + inBase;
+    f32 speedOut = pKey[no].m_SpeedOut * outScale + outBase;
+    return hermiteTrack(t, valueFrom, valueTo, speedOut, speedIn);
 }
 
 f32 getTrackNone2(void *pMotion, MOTION_TRACK *track, f32 frame) {

@@ -134,15 +134,15 @@ void MtxMulTransVec(cMatrix &dst, const cMatrix &src, const cVec &trans) {
 }
 
 void MtxMulRotVec(cMatrix &dst, const cMatrix &src, const cVec &rot, u8 order) {
-    cMatrix r;
-    MtxInitRotVec(r, rot, order);
-    MtxMultiply(dst, src, r);
+    cMatrix rotMtx;
+    MtxInitRotVec(rotMtx, rot, order);
+    MtxMultiply(dst, src, rotMtx);
 }
 
 void MtxMulRotQuaternion(cMatrix &dst, const cMatrix &src, const Quaternion &rot) {
-    cMatrix r;
-    MtxInitRotQuaternion(r, rot);
-    MtxMultiply(dst, src, r);
+    cMatrix rotMtx;
+    MtxInitRotQuaternion(rotMtx, rot);
+    MtxMultiply(dst, src, rotMtx);
 }
 
 void MtxMulScaleVec(cMatrix &dst, const cMatrix &src, const cVec &scale) {

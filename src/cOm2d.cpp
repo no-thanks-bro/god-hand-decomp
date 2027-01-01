@@ -153,15 +153,15 @@ void cOm2d::startPiece(int no, const cVec &speed, const cVec &rotSpeed) {
     bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
     bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
     getParts(no)->calcWorldMtx(m_ModelFlag);
-    cVec s = speed;
-    cVec r = rotSpeed;
-    s.x += fRand1_1() * 0.2f;
-    s.y += fRand0_1() * 0.2f;
-    s.z += fRand1_1() * 0.2f;
-    r.x += fRand1_1() * 0.1f;
-    r.y += fRand1_1() * 0.1f;
-    r.z += fRand1_1() * 0.1f;
-    m_Piece[no].start(&getParts(no)->m_Mtx, s, r, -0.02f);
+    cVec pieceSpeed = speed;
+    cVec pieceRotSpeed = rotSpeed;
+    pieceSpeed.x += fRand1_1() * 0.2f;
+    pieceSpeed.y += fRand0_1() * 0.2f;
+    pieceSpeed.z += fRand1_1() * 0.2f;
+    pieceRotSpeed.x += fRand1_1() * 0.1f;
+    pieceRotSpeed.y += fRand1_1() * 0.1f;
+    pieceRotSpeed.z += fRand1_1() * 0.1f;
+    m_Piece[no].start(&getParts(no)->m_Mtx, pieceSpeed, pieceRotSpeed, -0.02f);
 }
 
 void cOm2d::breakGroup(u32 no, int group) {

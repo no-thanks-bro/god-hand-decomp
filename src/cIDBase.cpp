@@ -524,8 +524,8 @@ void cIDBase::transBoard(cIDWork *pWork) {
     {
         front = CamWork()->m_Target - CamWork()->m_Pos;
         front.w = 1.0f;
-        cVec d = m_WorldPos - CamWork()->m_Pos;
-        dir.set(d.x, d.y, d.z);
+        cVec diff = m_WorldPos - CamWork()->m_Pos;
+        dir.set(diff.x, diff.y, diff.z);
         dir.w = 1.0f;
     }
     f32 lengthSq = capVu0LengthSq(front);

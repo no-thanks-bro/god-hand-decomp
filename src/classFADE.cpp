@@ -31,7 +31,7 @@ void classFADE::start(u32 priority, u32 status, u32 blend, u32 from, u32 to, u32
 }
 
 void classFADE::move() {
-    int d;
+    int diff;
     u8 r, g, b, a;
     u32 color;
 
@@ -54,17 +54,17 @@ void classFADE::move() {
         goto draw; /* this file is compiled without optimisation: the jump into the other branch is the one of the source */
     } else {
         r = m_From.c.r;
-        d = m_To.c.r - r;
-        r += m_Count * d / m_Time;
+        diff = m_To.c.r - r;
+        r += m_Count * diff / m_Time;
         g = m_From.c.g;
-        d = m_To.c.g - g;
-        g += m_Count * d / m_Time;
+        diff = m_To.c.g - g;
+        g += m_Count * diff / m_Time;
         b = m_From.c.b;
-        d = m_To.c.b - b;
-        b += m_Count * d / m_Time;
+        diff = m_To.c.b - b;
+        b += m_Count * diff / m_Time;
         a = m_From.c.a;
-        d = m_To.c.a - a;
-        a += m_Count * d / m_Time;
+        diff = m_To.c.a - a;
+        a += m_Count * diff / m_Time;
         m_Count++;
     draw:
         GP_INFO info;

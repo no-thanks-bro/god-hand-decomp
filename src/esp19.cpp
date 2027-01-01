@@ -169,11 +169,11 @@ void checkEsp19Light() {
                 }
                 for (int i = 0; i < num; i++) {
                     int no = places[i] + middle;
-                    int d = x - no;
-                    if (d < 0) {
+                    int diff = x - no;
+                    if (diff < 0) {
                         continue;
                     }
-                    if (d <= PIC_W && s_DepthBuf[no] > s_Sample.z) {
+                    if (diff <= PIC_W && s_DepthBuf[no] > s_Sample.z) {
                         s_Alpha -= 0.02f;
                     }
                 }

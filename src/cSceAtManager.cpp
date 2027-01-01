@@ -500,7 +500,7 @@ int cSceAtManager::isActBtnOk(cSceAtUnit *pUnit) {
 }
 
 void cSceAtManager::getWorldArea(cArea &area, const cSceAtUnit *pUnit) {
-    cVec p[4];
+    cVec corner[4];
     cMatrix mtx;
     cMatrix world;
     area = pUnit->m_Area;
@@ -528,30 +528,30 @@ void cSceAtManager::getWorldArea(cArea &area, const cSceAtUnit *pUnit) {
     }
     switch (area.m_Kind) {
     case cArea::KIND_QUAD:
-        p[0].set(area.m_Corner[0].x, area.m_Y, area.m_Corner[0].z);
-        p[1].set(area.m_Corner[1].x, area.m_Y, area.m_Corner[1].z);
-        p[2].set(area.m_Corner[2].x, area.m_Y, area.m_Corner[2].z);
-        p[3].set(area.m_Corner[3].x, area.m_Y, area.m_Corner[3].z);
-        MtxMulVec(p[0], mtx, p[0]);
-        MtxMulVec(p[1], mtx, p[1]);
-        MtxMulVec(p[2], mtx, p[2]);
-        MtxMulVec(p[3], mtx, p[3]);
-        area.m_Y = p[0].y;
-        area.m_Corner[0].x = p[0].x;
-        area.m_Corner[0].z = p[0].z;
-        area.m_Corner[1].x = p[1].x;
-        area.m_Corner[1].z = p[1].z;
-        area.m_Corner[2].x = p[2].x;
-        area.m_Corner[2].z = p[2].z;
-        area.m_Corner[3].x = p[3].x;
-        area.m_Corner[3].z = p[3].z;
+        corner[0].set(area.m_Corner[0].x, area.m_Y, area.m_Corner[0].z);
+        corner[1].set(area.m_Corner[1].x, area.m_Y, area.m_Corner[1].z);
+        corner[2].set(area.m_Corner[2].x, area.m_Y, area.m_Corner[2].z);
+        corner[3].set(area.m_Corner[3].x, area.m_Y, area.m_Corner[3].z);
+        MtxMulVec(corner[0], mtx, corner[0]);
+        MtxMulVec(corner[1], mtx, corner[1]);
+        MtxMulVec(corner[2], mtx, corner[2]);
+        MtxMulVec(corner[3], mtx, corner[3]);
+        area.m_Y = corner[0].y;
+        area.m_Corner[0].x = corner[0].x;
+        area.m_Corner[0].z = corner[0].z;
+        area.m_Corner[1].x = corner[1].x;
+        area.m_Corner[1].z = corner[1].z;
+        area.m_Corner[2].x = corner[2].x;
+        area.m_Corner[2].z = corner[2].z;
+        area.m_Corner[3].x = corner[3].x;
+        area.m_Corner[3].z = corner[3].z;
         break;
     case cArea::KIND_CIRCLE:
-        p[0].set(area.m_Corner[0].x, area.m_Y, area.m_Corner[0].z);
-        MtxMulVec(p[0], mtx, p[0]);
-        area.m_Corner[0].x = p[0].x;
-        area.m_Y = p[0].y;
-        area.m_Corner[0].z = p[0].z;
+        corner[0].set(area.m_Corner[0].x, area.m_Y, area.m_Corner[0].z);
+        MtxMulVec(corner[0], mtx, corner[0]);
+        area.m_Corner[0].x = corner[0].x;
+        area.m_Y = corner[0].y;
+        area.m_Corner[0].z = corner[0].z;
         break;
     }
 }
@@ -897,10 +897,10 @@ int cSceAtManager::getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY) {
         if (pUnit->m_Jump.m_Kind != cSceAtUnit::JUMP_KIND_UP) {
             continue;
         }
-        cVec p(pos);
+        cVec checkPos(pos);
         cArea area;
         getWorldArea(area, pUnit);
-        if (area.HitCheck(p) != 1) {
+        if (area.HitCheck(checkPos) != 1) {
             continue;
         }
         SCE_JUMP_FILE *pFile = (SCE_JUMP_FILE *)SearchData(Sys.m_pRoomData, "JMP", 0);
@@ -993,13 +993,13 @@ void cSceAtManager::initFall(cSceAtUnit *pUnit) {}
 
 int cSceAtManager::AtHitCheckNo(const cVec &pos, int no) {
     cSceAtUnit *pUnit = getUnit(no);
-    cVec p(pos.x, pos.y, pos.z);
+    cVec checkPos(pos.x, pos.y, pos.z);
     if (!pUnit) {
         return 0;
     }
     cArea area;
     getWorldArea(area, pUnit);
-    return area.HitCheck(p);
+    return area.HitCheck(checkPos);
 }
 
 void cSceAtManager::addUnitData(cSceAtUnit *pUnit, eScePriority priority, cObj *pObj, s16 partsNo) {

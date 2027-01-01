@@ -583,12 +583,12 @@ static inline void copyRot(cMatrix &dst, const cMatrix &src) {
 int cBoundingBox::isInView(const cMatrix &mtx) const {
     cVec center(m_Center[0], m_Center[1], m_Center[2]);
     center = mtx * center;
-    cMatrix m;
-    copyRot(m, mtx);
-    m.m[3][0] = center.x;
-    m.m[3][1] = center.y;
-    m.m[3][2] = center.z;
-    m.m[3][3] = 1.0f;
+    cMatrix world;
+    copyRot(world, mtx);
+    world.m[3][0] = center.x;
+    world.m[3][1] = center.y;
+    world.m[3][2] = center.z;
+    world.m[3][3] = 1.0f;
     cVec corner[8] = {
         cVec(-m_Half[0], m_Half[1], -m_Half[2]),
         cVec(m_Half[0], m_Half[1], -m_Half[2]),
@@ -599,9 +599,9 @@ int cBoundingBox::isInView(const cMatrix &mtx) const {
         cVec(-m_Half[0], -m_Half[1], m_Half[2]),
         cVec(m_Half[0], -m_Half[1], m_Half[2])
     };
-    MtxMultiply(m, CamWork()->m_ClipMtx2, m);
+    MtxMultiply(world, CamWork()->m_ClipMtx2, world);
     sceVu0FVECTOR v;
-    ApplyMatrixClip(v, m.m, corner[0].v);
+    ApplyMatrixClip(v, world.m, corner[0].v);
     ApplyMatrixClipNext(v, corner[1].v);
     ApplyMatrixClipNext(v, corner[3].v);
     u32 top = ApplyMatrixClipNext(v, corner[2].v);
@@ -623,9 +623,9 @@ int cBoundingBox::isInView(const cMatrix &mtx) const {
 int cBoundingBox::isNear(const cMatrix &mtx, f32 dist) const {
     cVec center(m_Center[0], m_Center[1], m_Center[2]);
     center = mtx * center;
-    cMatrix m;
-    MtxCopy(m, mtx);
-    m.m[3][0] = m.m[3][1] = m.m[3][2] = 0.0f;
+    cMatrix world;
+    MtxCopy(world, mtx);
+    world.m[3][0] = world.m[3][1] = world.m[3][2] = 0.0f;
     cVec corner[8] = {
         cVec(-m_Half[0], m_Half[1], -m_Half[2]),
         cVec(m_Half[0], m_Half[1], -m_Half[2]),
@@ -637,7 +637,7 @@ int cBoundingBox::isNear(const cMatrix &mtx, f32 dist) const {
         cVec(m_Half[0], -m_Half[1], m_Half[2])
     };
     for (int i = 0; i < 8; i++) {
-        corner[i] *= m;
+        corner[i] *= world;
         corner[i] += center;
         corner[i] *= CamWork()->m_ScreenMtx;
     }
@@ -723,9 +723,9 @@ int cBoundingBox::isHitLine(const cMatrix &mtx, const cVec *pLine, int num) cons
     static const int side[6][4] = {{4, 5, 1, 0}, {2, 3, 7, 6}, {0, 2, 6, 4}, {5, 7, 3, 1}, {0, 1, 3, 2}, {6, 7, 5, 4}};
     cVec center(m_Center[0], m_Center[1], m_Center[2]);
     center = mtx * center;
-    cMatrix m;
-    copyRot(m, mtx);
-    sceVu0CopyVector(m.m[3], center.v);
+    cMatrix world;
+    copyRot(world, mtx);
+    sceVu0CopyVector(world.m[3], center.v);
     cVec corner[8] = {
         cVec(-m_Half[0], m_Half[1], -m_Half[2]),
         cVec(m_Half[0], m_Half[1], -m_Half[2]),
@@ -737,7 +737,7 @@ int cBoundingBox::isHitLine(const cMatrix &mtx, const cVec *pLine, int num) cons
         cVec(m_Half[0], -m_Half[1], m_Half[2])
     };
     for (u32 i = 0; i < 8; i++) {
-        corner[i] = m * corner[i];
+        corner[i] = world * corner[i];
     }
     cVec quad[4];
     cVec hit;

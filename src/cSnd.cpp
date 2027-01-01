@@ -834,21 +834,21 @@ int cSnd::SeEndCk(eSndId id) {
 }
 
 int cSnd::CheckSeLog(s16 blk, s16 no, cObj *pObj, s16 min, s16 max, int num) {
-    int n = m_SeLogNo;
-    for (int i = 0; i < LOG_MAX; i++, n--) {
-        if (n < 0) {
-            n += LOG_MAX;
+    int logNo = m_SeLogNo;
+    for (int i = 0; i < LOG_MAX; i++, logNo--) {
+        if (logNo < 0) {
+            logNo += LOG_MAX;
         }
-        if (pObj && pObj != m_SeLog[n].m_pObj) {
+        if (pObj && pObj != m_SeLog[logNo].m_pObj) {
             continue;
         }
-        if (blk != m_SeLog[n].m_Blk) {
+        if (blk != m_SeLog[logNo].m_Blk) {
             continue;
         }
-        if (no == m_SeLog[n].m_No) {
+        if (no == m_SeLog[logNo].m_No) {
             return 1;
         }
-        if (m_SeLog[n].m_No >= min && m_SeLog[n].m_No <= max) {
+        if (m_SeLog[logNo].m_No >= min && m_SeLog[logNo].m_No <= max) {
             if (--num == -1) {
                 break;
             }

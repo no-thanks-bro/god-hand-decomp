@@ -667,9 +667,9 @@ int MessScript::codeWait() {
 
 /* the number of an answer */
 int MessScript::codeSelect() {
-    int n = (s16)(m_pScript[1] + 1);
-    if (m_SelectNum < n) {
-        m_SelectNum = n;
+    int num = (s16)(m_pScript[1] + 1);
+    if (m_SelectNum < num) {
+        m_SelectNum = num;
     }
     return CODE_NEXT;
 }

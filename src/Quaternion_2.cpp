@@ -800,8 +800,8 @@ GP_FAN_WORK *Gp_draw_fan(const f32 (*pos)[4], const f32 *s, const f32 *t, u32 nu
 void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const GP_INFO *pInfo, eOtType otType, u32 otNo, u32 corner) {
     cVec pos[4];
     cVec rot(0.0f, 0.0f, angle);
-    cMatrix m;
-    MtxInitRotVec(m, rot, 0);
+    cMatrix mtx;
+    MtxInitRotVec(mtx, rot, 0);
     pos[0].set(-w, -h, z);
     pos[1].set(w, -h, z);
     pos[2].set(-w, h, z);
@@ -810,10 +810,10 @@ void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const
         pos[0].x = 0.0f;
         pos[2].x = 0.0f;
     }
-    pos[0] = m * pos[0];
-    pos[1] = m * pos[1];
-    pos[2] = m * pos[2];
-    pos[3] = m * pos[3];
+    pos[0] = mtx * pos[0];
+    pos[1] = mtx * pos[1];
+    pos[2] = mtx * pos[2];
+    pos[3] = mtx * pos[3];
     cVec scale(DISPLAY_W / 640.0f / (448.0f / 480.0f), DISPLAY_SCALE_Y, 1.0f);
     pos[0] *= scale;
     pos[1] *= scale;

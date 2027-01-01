@@ -197,8 +197,8 @@ void cObjBase::KageDraw() {
                 if (m_pShadowData[no].m_PartsNo == _COBJBASE_SHADOWDATA::PARTS_END) {
                     isEnd = 1;
                 } else {
-                    cParts *p = getParts(m_pShadowData[no].m_PartsNo);
-                    pParts = p;
+                    cParts *quadPos = getParts(m_pShadowData[no].m_PartsNo);
+                    pParts = quadPos;
                 }
                 if (pParts == 0) {
                     isEnd = 1;
@@ -228,12 +228,12 @@ void cObjBase::KageDraw() {
             num--;
             if (!isEnd && isHit == 1 && isHitOld == isHit) {
                 f32 rate = (f32)num / m_pShadowData[no].m_Num;
-                Quaternion r;
-                r.Interpolate(rot, rotOld, rate);
-                f32 a = alpha + (alphaOld - alpha) * rate;
-                a = limit2(a, 0.0f, 128.0f);
-                cVec p = lerp(pos, posOld, rate);
-                setKageQuad(pQuad, p, r, (u8)a, (size + (sizeOld - size) * rate) * 0.5f);
+                Quaternion quadRot;
+                quadRot.Interpolate(rot, rotOld, rate);
+                f32 quadAlpha = alpha + (alphaOld - alpha) * rate;
+                quadAlpha = limit2(quadAlpha, 0.0f, 128.0f);
+                cVec quadPos = lerp(pos, posOld, rate);
+                setKageQuad(pQuad, quadPos, quadRot, (u8)quadAlpha, (size + (sizeOld - size) * rate) * 0.5f);
             } else {
                 clearKageQuad(pQuad);
             }
@@ -245,10 +245,10 @@ void cObjBase::KageDraw() {
         if (ChkLine(*m_pPos, *m_pPos + cVec(0.0f, -length, 0.0f), &hit, &m_KageNormal, 2, 0, 0, 0, 0, 0, 0, 0, true)) {
             m_KageY = hit.y;
             f32 rate = limit2(1.0f - (hit.y - m_pPos->y) / length, 0.0f, 1.0f);
-            f32 a = rate * 128.0f * World_light_work.m_ShadowColor.x * m_Color.w;
-            a = limit2(a, 0.0f, 128.0f);
+            f32 quadAlpha = rate * 128.0f * World_light_work.m_ShadowColor.x * m_Color.w;
+            quadAlpha = limit2(quadAlpha, 0.0f, 128.0f);
             rot.SetVectorRotation(cVec(*(const cVec *)V0101), m_KageNormal);
-            setKageQuad(pQuad, hit, rot, (u8)a, scale * 0.55f);
+            setKageQuad(pQuad, hit, rot, (u8)quadAlpha, scale * 0.55f);
             pQuad++;
             i++;
         }

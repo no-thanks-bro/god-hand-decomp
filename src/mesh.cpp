@@ -316,7 +316,7 @@ void MESH::calcBox16(const cMeshData &data, cBoundingBox *pBox) {
     for (int i = 0; i < num; i++) {
         cMeshPart part(data.getPart(i));
         const s16 *v = (const s16 *)(part.getVertex());
-        for (int n = 0; n < part.getVertexNum(); n++) {
+        for (int vertexNo = 0; vertexNo < part.getVertexNum(); vertexNo++) {
             f32 x = v[0];
             if (x < minX) {
                 minX = x;
@@ -355,7 +355,7 @@ void MESH::calcBox(const cMeshData &data, cBoundingBox *pBox) {
     for (int i = 0; i < num; i++) {
         cMeshPart part(data.getPart(i));
         const f32 *v = (const f32 *)(part.getVertex());
-        for (int n = 0; n < part.getVertexNum(); n++) {
+        for (int vertexNo = 0; vertexNo < part.getVertexNum(); vertexNo++) {
             f32 x = v[0];
             if (x < minX) {
                 minX = x;

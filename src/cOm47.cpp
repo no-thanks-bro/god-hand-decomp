@@ -233,24 +233,24 @@ void cOm47::startPiece(int no, const cVec &speed, const cVec &rotSpeed, int) {
     bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
     bitOn(getParts(no)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
     getParts(no)->calcWorldMtx(m_ModelFlag);
-    cVec s = speed;
-    cVec r = rotSpeed;
+    cVec pieceSpeed = speed;
+    cVec pieceRotSpeed = rotSpeed;
     if (m_FirstBreak == 1) {
-        s.x += fRand1_1() * 0.2f;
-        s.y += fRand0_1() * 0.4f;
-        s.z += fRand1_1() * 0.2f;
-        r.x += fRand1_1() * 0.1f;
-        r.y += fRand1_1() * 0.1f;
-        r.z += fRand1_1() * 0.1f;
+        pieceSpeed.x += fRand1_1() * 0.2f;
+        pieceSpeed.y += fRand0_1() * 0.4f;
+        pieceSpeed.z += fRand1_1() * 0.2f;
+        pieceRotSpeed.x += fRand1_1() * 0.1f;
+        pieceRotSpeed.y += fRand1_1() * 0.1f;
+        pieceRotSpeed.z += fRand1_1() * 0.1f;
     } else {
-        s.x += fRand1_1() * 0.05f;
-        s.y += fRand0_1() * 0.05f;
-        s.z += fRand1_1() * 0.05f;
-        r.x += fRand1_1() * 0.08f;
-        r.y += fRand1_1() * 0.08f;
-        r.z += fRand1_1() * 0.08f;
+        pieceSpeed.x += fRand1_1() * 0.05f;
+        pieceSpeed.y += fRand0_1() * 0.05f;
+        pieceSpeed.z += fRand1_1() * 0.05f;
+        pieceRotSpeed.x += fRand1_1() * 0.08f;
+        pieceRotSpeed.y += fRand1_1() * 0.08f;
+        pieceRotSpeed.z += fRand1_1() * 0.08f;
     }
-    m_Piece[no].start(&getParts(no)->m_Mtx, s, r, -0.02f);
+    m_Piece[no].start(&getParts(no)->m_Mtx, pieceSpeed, pieceRotSpeed, -0.02f);
 }
 
 void cOm47::breakPost(u32 no) {

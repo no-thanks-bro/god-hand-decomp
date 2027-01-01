@@ -85,11 +85,11 @@ void cCollisionManager::setLayerHit(int on, int layerA, int layerB) {
 cCollisionUnit *cCollisionManager::checkNearCollision(eCollisionLayer layer, const cVec &pos, f32 dist) {
     f32 distSq = dist * dist;
     int giver = isGiver(layer);
-    cVec d;
+    cVec diff;
     for (cCollisionUnit *pUnit = m_pTop; pUnit; pUnit = (cCollisionUnit *)pUnit->m_pNext) {
         if (pUnit->isActive() == true && pUnit->m_IsGiver != giver && (m_HitMask[layer] & (1 << pUnit->m_Layer))) {
-            d = pUnit->m_pShape->getWorldPos() - pos;
-            if (d.magnitudeSq() < distSq) {
+            diff = pUnit->m_pShape->getWorldPos() - pos;
+            if (diff.magnitudeSq() < distSq) {
                 return pUnit;
             }
         }
@@ -456,9 +456,9 @@ void cCollisionManager::checkAll() {
             }
 
             if (hit == true) {
-                cVec d;
-                d = pGive->m_pShape->getWorldPos() - pTake->m_pShape->getWorldPos();
-                f32 distSq = d.magnitudeSq();
+                cVec diff;
+                diff = pGive->m_pShape->getWorldPos() - pTake->m_pShape->getWorldPos();
+                f32 distSq = diff.magnitudeSq();
                 if (!pTake->isReportOff()) {
                     pGive->m_Hit.add(pTake, distSq);
                 }

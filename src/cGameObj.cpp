@@ -265,9 +265,9 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
             continue;
         }
         LenPosLineReslt result;
-        f32 d = LengthPositionToGivenLine(pos, path->getPoint(pLine->m_PointNo[0])->m_Pos, path->getPoint(pLine->m_PointNo[1])->m_Pos, &result);
-        if (d < dist[no]) {
-            dist[no] = d;
+        f32 lineDist = LengthPositionToGivenLine(pos, path->getPoint(pLine->m_PointNo[0])->m_Pos, path->getPoint(pLine->m_PointNo[1])->m_Pos, &result);
+        if (lineDist < dist[no]) {
+            dist[no] = lineDist;
             list[no] = pLine;
             no = 0;
             for (int j = 1; j < 4; j++) {
