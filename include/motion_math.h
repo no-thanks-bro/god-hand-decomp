@@ -31,7 +31,7 @@ void unpackF16x4(F32X4 &dst, const F32X4 &src);
 int chack_point_line(const cVec &a, const cVec &b, const cVec &pos);
 /* the point of the line that is nearest to pos; the line goes on behind a and b */
 void GetPointCalcPointLine(const cVec &a, const cVec &b, const cVec &pos, cVec *point);
-/* the distance between a and b only; point may be NULL */
+/* the distance between a and b only; point may be 0 */
 f32 GetDistCalcPointSegment(const cVec &a, const cVec &b, const cVec &pos, cVec *point);
 f32 RoundFloat(f32 x, f32 unit); /* to a multiple of unit */
 

@@ -212,9 +212,9 @@ void cR505::ElectricTask(cR505 *room) {
                 g_SceAt.SetDisable(AT_FLOOR0);
                 g_SceAt.SetDisable(AT_FLOOR1);
                 g_SceAt.SetDisable(AT_FLOOR2);
-                KillEffect(eEffDataType_1, eEffId_1, eEspEraseMode_2);
-                KillEffect(eEffDataType_1, eEffId_2, eEspEraseMode_2);
-                KillEffect(eEffDataType_1, eEffId_3, eEspEraseMode_2);
+                KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
+                KillEffect(eEffDataType_Room, eEffId_2, eEspEraseMode_2);
+                KillEffect(eEffDataType_Room, eEffId_3, eEspEraseMode_2);
             }
         }
         if (room->m_IsLive == true) {
@@ -228,11 +228,11 @@ void cR505::ElectricTask(cR505 *room) {
                 } else {
                     eEffId ids[SPARK_NUM] = {eEffId_1, eEffId_2, eEffId_3};
                     if (Spark[room->m_SparkNo[i]] == SPARK_ON) {
-                        SetEffect(eEffDataType_1, ids[i], 0, 0, -1, (cObj *)-1);
+                        SetEffect(eEffDataType_Room, ids[i], 0, 0, -1, EFF_OWNER_SAME);
                         room->m_SparkTimer[i] = Spark[room->m_SparkNo[i] + 1];
                         room->m_SparkNo[i] += 2;
                     } else if (Spark[room->m_SparkNo[i]] == SPARK_OFF) {
-                        KillEffect(eEffDataType_1, ids[i], eEspEraseMode_2);
+                        KillEffect(eEffDataType_Room, ids[i], eEspEraseMode_2);
                         room->m_SparkTimer[i] = Spark[room->m_SparkNo[i] + 1];
                         room->m_SparkNo[i] += 2;
                     } else if (Spark[room->m_SparkNo[i]] == SPARK_WAIT) {

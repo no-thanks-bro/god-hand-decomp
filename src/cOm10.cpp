@@ -90,7 +90,7 @@ void cOm10::R0_damage() {
         m_Speed *= 0.04f;
         m_Speed.x += fRand1_1() * 0.01f;
         m_Speed.z += fRand1_1() * 0.01f;
-        m_RotSpeed.x = 1.5f * PI / 180.0f;
+        m_RotSpeed.x = RAD(1.5f);
         m_Timer = 2;
         m_SwingNum = 0;
         m_Rno1 = 1;
@@ -125,7 +125,7 @@ void cOm10::R0_break() {
     case BREAK_INIT: {
         cVec pos;
         pos = *getPos();
-        SetEffectPos(eEffDataType_0, eEffId_12, 0, pos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Core, eEffId_12, 0, pos, 1.0f, -1);
         Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
         setAllPiece();
         if (m_pDamageGive) {

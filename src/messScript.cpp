@@ -172,14 +172,14 @@ int MessScript::startSpeakerNoSe() {
 void MessScript::setSpeaker() {
     setObj(getSpeaker((const char *)&m_pScript[1]));
     field_0x3c = 0;
-    if (m_pObj != NULL && m_pObj->m_Id == OBJ_ID_PL02) {
+    if (m_pObj != 0 && m_pObj->m_Id == OBJ_ID_PL02) {
         m_Kind = KIND_NONE;
     }
 }
 
 int MessScript::startKind2() {
     m_VoiceKind = VOICE_FREE;
-    m_pObj = NULL;
+    m_pObj = 0;
     m_Kind = KIND_FREE;
     field_0x3c = 0;
     return CODE_NEXT;
@@ -188,7 +188,7 @@ int MessScript::startKind2() {
 int MessScript::startPos() {
     m_VoiceKind = VOICE_FREE;
     m_Kind = KIND_BALLOON;
-    m_pObj = NULL;
+    m_pObj = 0;
     field_0x3c = 0;
     if (m_pScript[1] != 0xFFFF) {
         m_Arrow = m_pScript[1];
@@ -210,7 +210,7 @@ int MessScript::startPos() {
 
 int MessScript::startSelect() {
     m_VoiceKind = VOICE_FREE;
-    m_pObj = NULL;
+    m_pObj = 0;
     m_Kind = KIND_HIGH;
     m_Select = m_pScript[1];
     m_SelectNum = 0;
@@ -220,7 +220,7 @@ int MessScript::startSelect() {
 
 int MessScript::startSelect2() {
     m_VoiceKind = VOICE_FREE;
-    m_pObj = NULL;
+    m_pObj = 0;
     m_Kind = KIND_HIGHER;
     m_Select = m_pScript[1];
     m_SelectNum = 0;
@@ -290,22 +290,22 @@ int MessScript::startCutFrame() {
 
 void MessScript::beginPage() {
     u32 *data;
-    if (m_pObj == NULL) {
-        data = NULL;
+    if (m_pObj == 0) {
+        data = 0;
     } else {
         data = SearchData(m_pObj->m_pData, "SES", 0);
     }
     if (data != m_pVoiceData) {
-        if (m_pVoiceData != NULL) {
+        if (m_pVoiceData != 0) {
             Snd.SeDataDelete(m_VoiceId);
         }
-        if (data != NULL) {
+        if (data != 0) {
             m_VoiceId = Snd.SeDataLoad(data);
         }
         m_pVoiceData = data;
     }
     /* GUESS: with an object or without; the game still reads m_pObj here, but the number is the same */
-    if (m_pObj != NULL) {
+    if (m_pObj != 0) {
         field_0x88 = 0xFFFF;
     } else {
         field_0x88 = 0xFFFF;
@@ -437,7 +437,7 @@ int MessScript::open() {
 }
 
 int MessScript::isVoiceReady() {
-    if (m_pVoiceData != NULL) {
+    if (m_pVoiceData != 0) {
         return Snd.SeDataLoadCk(m_VoiceId);
     }
     return 1;
@@ -482,7 +482,7 @@ void MessScript::readText() {
 }
 
 void MessScript::readLetter() {
-    if (m_pVoiceData != NULL) {
+    if (m_pVoiceData != 0) {
         u8 attr = Font->getAttr(*m_pScript);
         if (!flagTest(m_Flag, 1) || flagTest(m_Flag, 2) || (attr & 1)) {
             m_Flag |= FLAG_SPEAK;
@@ -501,7 +501,7 @@ inline void pushVoice(MessScript *mess, int no) {
 }
 
 void MessScript::playVoice() {
-    cObj *obj = NULL;
+    cObj *obj = 0;
     int id = m_VoiceId;
     if (m_VoiceKind == VOICE_OBJ) {
         obj = m_pObj;
@@ -699,11 +699,11 @@ int MessScript::codeEffect() {
     switch ((u32)((m_pScript[2] << 16) | m_pScript[1])) {
     case 0x45524F43: /* "CORE" */
     case 0x65726F63: /* "core" */
-        SetEffect(eEffDataType_0, id, obj, NULL, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, id, obj, 0, -1, EFF_OWNER_SAME);
         break;
     case 0x4D4F4F52: /* "ROOM" */
     case 0x6D6F6F72: /* "room" */
-        SetEffect(eEffDataType_1, id, obj, NULL, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Room, id, obj, 0, -1, EFF_OWNER_SAME);
         break;
     }
     return CODE_NEXT;
@@ -785,12 +785,12 @@ void MessScript::moveSelect() {
     }
     m_Select = m_Select < 0 ? 0 : (m_Select > m_SelectNum - 1 ? m_SelectNum - 1 : m_Select);
     if (m_Select != old) {
-        playSe(0, 0x15F, NULL);
+        playSe(0, 0x15F, 0);
     }
     if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         int answer = m_Select;
         Message->m_Answer = answer;
-        playSe(0, 0x15E, NULL);
+        playSe(0, 0x15E, 0);
         m_Flag &= ~FLAG_SKIP;
         m_Flag &= ~FLAG_SELECT;
         m_Flag |= FLAG_SELECTED;
@@ -809,13 +809,13 @@ void MessScript::moveSelect2() {
         m_Select++;
     }
     if (m_Select != old) {
-        playSe(0, 0x15F, NULL);
+        playSe(0, 0x15F, 0);
     }
     /* behind the last answer comes the first */
     m_Select = LOOP_NO(m_Select, 0, m_SelectNum - 1);
     if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
         Message->m_Answer = m_Select;
-        playSe(0, 0x15E, NULL);
+        playSe(0, 0x15E, 0);
         m_Flag &= ~FLAG_SKIP;
         m_Flag &= ~FLAG_SELECT;
         m_Flag |= FLAG_SELECTED;
@@ -879,7 +879,7 @@ void MessScript::pauseCamera() {
 
 void MessScript::clearCamera() {
     if (!isCodeAhead(m_pScript, 0xD200) && !isCodeAhead(m_pScript, 0xD900) && !isCodeAhead(m_pScript, MESS_CODE_CAMERA)) {
-        setCamera(0, NULL);
+        setCamera(0, 0);
     }
 }
 
@@ -964,7 +964,7 @@ int MessScript::isCodeAhead(const u16 *script, u16 code) {
 cObj *MessScript::getSpeaker(const char *name) {
     int id = Sce()->getObjIdFromStr(name);
     if (id == 0xFFFF) {
-        return NULL;
+        return 0;
     }
     cVec pos(CamWork()->m_Pos);
     return getNearestObj(id, &pos, -1.0f);
@@ -972,8 +972,8 @@ cObj *MessScript::getSpeaker(const char *name) {
 
 void MessScript::playSe(int blk, s16 no, cObj *obj) {
     if (!flagTest(Sys.m_Flag58c, cSys::FLAG58C_NO_MESSAGE)) {
-        if (obj != NULL) {
-            Snd.SeCall((eSeBlk)blk, no, *obj, NULL, NULL, 0, 0);
+        if (obj != 0) {
+            Snd.SeCall((eSeBlk)blk, no, *obj, 0, 0, 0, 0);
         } else {
             Snd.SeCall((eSeBlk)blk, no, -1, -1, 0, 0);
         }

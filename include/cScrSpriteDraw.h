@@ -29,20 +29,20 @@ class cScrSpriteDraw {
 public:
     void drawInit();
     /* GUESS: the names of the next five */
-    void drawSprite(int no, unsigned int color, eSpriteRot rotType, f32 x, f32 y, f32 ang, f32 rate);
-    void drawTexRot(unsigned int *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, f32 u0, f32 v0, f32 u1, f32 v1, unsigned int color, f32 rate, eSpriteRot rotType);
-    void drawTexCenter(unsigned int *pTex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1, unsigned int color);
+    void drawSprite(int no, u32 color, eSpriteRot rotType, f32 x, f32 y, f32 ang, f32 rate);
+    void drawTexRot(u32 *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, f32 u0, f32 v0, f32 u1, f32 v1, u32 color, f32 rate, eSpriteRot rotType);
+    void drawTexCenter(u32 *pTex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 color);
     /* one character of the texture of the digits */
-    void drawDigit(int no, f32 x, f32 y, f32 w, f32 h, unsigned int color, s16 texNo, u16 data);
-    void drawNumber(unsigned int digitNum, int num, f32 x, f32 y, f32 w, f32 h, unsigned int color, int isZero, int posType, s16 texNo, u16 data, f32 space);
-    void clearZ(eOtType type, unsigned int no); /* GUESS: the name; what is drawn later lies in front of everything */
-    void drawTex(unsigned int tex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1, unsigned int color);
-    void drawPolyF(f32 x, f32 y, f32 w, f32 h, unsigned int color);
+    void drawDigit(int no, f32 x, f32 y, f32 w, f32 h, u32 color, s16 texNo, u16 data);
+    void drawNumber(u32 digitNum, int num, f32 x, f32 y, f32 w, f32 h, u32 color, int isZero, int posType, s16 texNo, u16 data, f32 space);
+    void clearZ(eOtType type, u32 no);          /* GUESS: the name; what is drawn later lies in front of everything */
+    void drawTex(u32 tex, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 color);
+    void drawPolyF(f32 x, f32 y, f32 w, f32 h, u32 color);
     /* rate: the width of everything against the middle of the screen */
-    void drawRectLine(f32 x, f32 y, f32 w, f32 h, f32 ang, unsigned int color, f32 rate, eSpriteRot rotType);
+    void drawRectLine(f32 x, f32 y, f32 w, f32 h, f32 ang, u32 color, f32 rate, eSpriteRot rotType);
 
     SPRITE_DATA *m_pData; /* 0x00 */
-    unsigned int *m_pTex; /* 0x04 the distance of each texture from this place */
+    u32 *m_pTex;          /* 0x04 the distance of each texture from this place */
     f32 m_OfsX;           /* 0x08 */
     f32 m_OfsY;           /* 0x0C */
     f32 m_ScaleX;         /* 0x10 */
@@ -58,7 +58,7 @@ public:
 };
 
 /* GUESS: the name. The same without the settings of cScrSpriteDraw */
-void drawTexRot(unsigned int *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, f32 u0, f32 v0, f32 u1, f32 v1, unsigned int color, f32 rate, eSpriteRot rotType, eOtType otType, unsigned int otNo);
+void drawTexRot(u32 *pTex, f32 x, f32 y, f32 w, f32 h, f32 ang, f32 u0, f32 v0, f32 u1, f32 v1, u32 color, f32 rate, eSpriteRot rotType, eOtType otType, u32 otNo);
 
 extern cScrSpriteDraw *ScrDraw;
 

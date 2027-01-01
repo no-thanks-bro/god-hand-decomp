@@ -26,7 +26,7 @@ cEmad::cEmad() {
 
 cEmad::~cEmad() {
     KillMotionEffect(this);
-    EspSys.effDataRelease((eEffDataType)EFF_DATA);
+    EspSys.effDataRelease(eEffDataType_Em7f);
     if (m_SeId) {
         Snd.SeStop(m_SeId);
     }
@@ -36,7 +36,7 @@ cEmad::~cEmad() {
 int cEmad::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_Set = *pSet;
     m_EmKind = pSet->m_Kind;
-    EspSys.effDataRegist((eEffDataType)EFF_DATA, (void *)DATA(4));
+    EspSys.effDataRegist(eEffDataType_Em7f, (void *)DATA(4));
 
     /* it is gone from a room for good */
     switch (Sys.m_RoomNo) {
@@ -100,8 +100,8 @@ int cEmad::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     setRotationOrder(4);
     m_RaderMark = 0;
     KageInit(m_KageWork, HUMAN_SHADOWLIST);
-    SetEffect((eEffDataType)EFF_DATA, eEffId_1, this, 0, -1, (cObj *)0xFFFFFFFF);
-    m_SeId = (eSndId)0;
+    SetEffect(eEffDataType_Em7f, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
+    m_SeId = SND_ID_0;
     return 1;
 }
 
@@ -142,7 +142,7 @@ void cEmad::checkEnter() {
     }
     cVec dist = *Getplayer()->getPos() - *getPos();
     if (fpuAbs(Getplayer()->getPos()->y - getPos()->y) < 2.0f && capVu0LengthSq(dist) < 3.0f * 3.0f
-        && Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getPos(), 110.0f * PI / 180.0f)
+        && Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getPos(), RAD(110.0f))
         && !ChkLine(*Getplayer()->getPos(), *getPos(), 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
         g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_TALK, ACT_BTN_TYPE_0, (void *)enter, this, ACT_FUNC_CALL);
     }

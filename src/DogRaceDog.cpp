@@ -5,12 +5,12 @@
 
 DogRaceDog::DogRaceDog() {
     m_Flag = 0;
-    m_pObj = NULL;
+    m_pObj = 0;
 }
 
 bool DogRaceDog::initialize(u8 no, const DOG_PARAM &param) {
     m_pObj = (cOm71 *)CreateObj(OBJ_ID_OM71, OBJ_ID_NONE);
-    if (m_pObj == NULL) {
+    if (m_pObj == 0) {
         return false;
     }
     m_pObj->Initialize();
@@ -56,7 +56,7 @@ bool DogRaceDog::initialize(u8 no, const DOG_PARAM &param) {
 void DogRaceDog::release() {
     if (m_pObj) {
         m_pObj->m_Rno0 = cOm71::R0_DIE;
-        m_pObj = NULL;
+        m_pObj = 0;
     }
     m_No = 0;
     m_Odds = 0;

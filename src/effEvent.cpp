@@ -11,19 +11,19 @@
 void EffEventDataRegist(void *pData) {
     if (pData) {
         EspSys.m_IsEventData = 1;
-        EspSys.effDataRegist(eEffDataType_6, pData);
+        EspSys.effDataRegist(eEffDataType_Event, pData);
     }
 }
 
 void EffEventDataRelease() {
     if (EspSys.m_IsEventData == 1) {
         EspSys.m_IsEventData = 0;
-        EspSys.effDataRelease(eEffDataType_6);
+        EspSys.effDataRelease(eEffDataType_Event);
     }
 }
 
 int EffEventIsCutDataExist(u32 cut) {
-    return EspSys.getEst(eEffDataType_6, cut + 1) != 0;
+    return EspSys.getEst(eEffDataType_Event, cut + 1) != 0;
 }
 
 void SetEventCutEffect(u32 cut) {
@@ -31,7 +31,7 @@ void SetEventCutEffect(u32 cut) {
     if (EffEventIsCutDataExist(cut) == 1) {
         tagEFF_PARAM param;
         param.m_Flag |= tagEFF_PARAM::FLAG_EVENT | 4 | tagEFF_PARAM::FLAG_EVENT_OBJ;
-        SetEffect(eEffDataType_6, (eEffId)(cut + 1), 0, &param, cut + 0x2500, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Event, (eEffId)(cut + 1), 0, &param, cut + 0x2500, EFF_OWNER_SAME);
     }
 }
 

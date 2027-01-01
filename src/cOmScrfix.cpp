@@ -72,7 +72,7 @@ void cOmScrfix::setDamageEffect() {
     cVec pos;
     pos = *getPos();
     if (m_DamageEffId != eEffId_0) {
-        SetEffectPos(eEffDataType_0, m_DamageEffId, 0, pos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Core, m_DamageEffId, 0, pos, 1.0f, -1);
     }
 }
 
@@ -106,7 +106,7 @@ void cOmScrfix::setBreakEffect() {
     cVec pos;
     pos = *getPos();
     if (m_BreakEffId != eEffId_0) {
-        SetEffectPos(eEffDataType_0, m_BreakEffId, 0, pos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Core, m_BreakEffId, 0, pos, 1.0f, -1);
     }
 }
 

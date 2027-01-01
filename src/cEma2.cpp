@@ -189,7 +189,7 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
             rot.z = 0.6f;
             m_pWeapon->setParent(this, 2, pos, rot);
         }
-        SetEffect(eEffDataType_1, eEffId_2, this, 0, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Room, eEffId_2, this, 0, -1, EFF_OWNER_SAME);
         break;
     case APP_WAIT_4:
         setRno(this, R0_MOVE, MOVE_WAIT, 0, 4);
@@ -459,7 +459,7 @@ void cEma2::checkDamage() {
             Snd.SeCall(SE_BLK_0, SE_HIT, *this, 0, 0, 0, 0);
             cParts *pParts = getParts(4);
             if (pParts) {
-                SetEffectPos((eEffDataType)0x58, (eEffId)0x10, 0, *pParts->m_pPos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
             }
             if (isIdInRange(pHit->m_Id, 0x200, 0x300)) {
                 m_MutekiTime = 8.0f;

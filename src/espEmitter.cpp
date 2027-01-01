@@ -150,7 +150,7 @@ void KillEventEmitter() {
     for (int i = 0; i < EMITTER_NUM; i++) {
         if (bitCkTop(g_EmitterUsed, i) && !bitCkTop(g_EmitterKill, i) && !bitCkTop(g_EmitterKillOld, i)) {
             espEmitter *pEmitter = getEmitter(i);
-            if ((pEmitter->m_ParamFlag & tagEFF_PARAM::FLAG_EVENT) && pEmitter->m_DataType != eEffDataType_D7) {
+            if ((pEmitter->m_ParamFlag & tagEFF_PARAM::FLAG_EVENT) && pEmitter->m_DataType != eEffDataType_Em7f) {
                 pEmitter->kill();
             }
         }
@@ -256,7 +256,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     m_Layer = pEst->m_Layer;
     int tim2 = EspSys.getEffT32Addr((eEffDataType)pEst->m_Tim2Type, pEst->m_Tim2No);
     if (tim2 == 0) {
-        tim2 = EspSys.getEffT32Addr(eEffDataType_0, 0xFF);
+        tim2 = EspSys.getEffT32Addr(eEffDataType_Core, 0xFF);
     }
     m_pTim2 = (void *)tim2;
     if (pEst->m_Flag2 & EST_DATA::FLAG2_SUB_TIM2) {

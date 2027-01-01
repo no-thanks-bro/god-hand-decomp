@@ -254,8 +254,8 @@ static void taskFire() {
                 } else if (Room()->m_FireTime[i] < 0.0f) {
                     offRoomFlag(i);
                     Snd.SeFadeOut(Room()->m_FireSe[i], 10);
-                    SetEffect(eEffDataType_1, eff[i], 0, 0, -1, (cObj *)-1);
-                    KillEffect(eEffDataType_1, (eEffId)(eff[i] - 3), eEspEraseMode_2);
+                    SetEffect(eEffDataType_Room, eff[i], 0, 0, -1, EFF_OWNER_SAME);
+                    KillEffect(eEffDataType_Room, (eEffId)(eff[i] - 3), eEspEraseMode_2);
                     setBrazier(i, false);
                     setFlame(i, false, true);
                     Room()->m_FireNum--;
@@ -314,7 +314,7 @@ static void taskIgnite(void *arg) {
             Snd.SeCall(SE_BLK_2, 33, &FirePos[no].x, 0, 0);
             Room()->m_FireSe[no] = (eSndId)Snd.SeCall(SE_BLK_2, 34, &FirePos[no].x, 0, 0);
             setBrazier(no, true);
-            SetEffect(eEffDataType_1, eff[no], 0, 0, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Room, eff[no], 0, 0, -1, EFF_OWNER_SAME);
             Sce()->sleep(35);
             Room()->m_FireNum++;
             Room()->m_FireTime[no] = 2700.0f;
@@ -448,7 +448,7 @@ static void setBrazier(int no, int isOn) {
 static void setFlame(int no, int isOn, int isSlow) {
     u32 layer[] = {LAYER_FLAME_0, LAYER_FLAME_1, LAYER_FLAME_2};
     eEffId effOn[] = {eEffId_7, eEffId_0B, eEffId_9};
-    eEffId effOff[] = {eEffId_8, eEffId_0C, eEffId_10};
+    eEffId effOff[] = {eEffId_8, eEffId_0C, eEffId_0A};
     if (isOn) {
         displayScrollLayer(layer[no], true);
         if (isSlow) {
@@ -461,10 +461,10 @@ static void setFlame(int no, int isOn, int isSlow) {
             }
         }
         setAlphaScrollLayer(layer[no], 1.0f);
-        SetEffect(eEffDataType_1, effOn[no], 0, 0, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Room, effOn[no], 0, 0, -1, EFF_OWNER_SAME);
     } else {
-        KillEffect(eEffDataType_1, effOn[no], eEspEraseMode_2);
-        SetEffect(eEffDataType_1, effOff[no], 0, 0, -1, (cObj *)-1);
+        KillEffect(eEffDataType_Room, effOn[no], eEspEraseMode_2);
+        SetEffect(eEffDataType_Room, effOff[no], 0, 0, -1, EFF_OWNER_SAME);
         if (isSlow) {
             f32 alpha = 1.0f;
             setAlphaScrollLayer(layer[no], alpha);

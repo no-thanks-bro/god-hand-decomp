@@ -39,8 +39,8 @@ public:
     void startFuse() {
         if (!m_IsFuse) {
             m_IsFuse = 1;
-            SetEffect(eEffDataType_58, eEffId_5, this, 0, EFFECT_FUSE, (cObj *)0xFFFFFFFF);
-            m_SeId = (eSndId)Snd.SeCall(SE_BLK_0, 0x117, *this, 0, 0, 0, 0);
+            SetEffect(eEffDataType_Em00, eEffId_5, this, 0, EFFECT_FUSE, EFF_OWNER_SAME);
+            m_SeId = (eSndId)Snd.SeCall(SE_BLK_0, 279, *this, 0, 0, 0, 0);
         }
     }
     int ckParent(); /* 1 while somebody holds it */

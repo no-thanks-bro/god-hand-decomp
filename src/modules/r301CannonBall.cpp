@@ -15,7 +15,7 @@
 
 cR301CannonBall::cR301CannonBall() {
     m_Flag = 0;
-    m_pObj = NULL;
+    m_pObj = 0;
 }
 
 cR301CannonBall::~cR301CannonBall() {
@@ -34,8 +34,8 @@ int cR301CannonBall::Create(const cVec &pos, const cVec &rot, f32 scale, const c
     m_Cannon = cannon;
     eEffId effId[] = {eEffId_1, eEffId_3, eEffId_4, eEffId_2}; /* the fire of each cannon */
     m_Flag = 1 << BIT_USED;
-    SetEffect(eEffDataType_1, effId[m_Cannon], NULL, NULL, -1, (cObj *)0xFFFFFFFF);
-    Snd.SeCall(SE_BLK_0, 0x104, *m_pObj, NULL, NULL, 0, 0);
+    SetEffect(eEffDataType_Room, effId[m_Cannon], 0, 0, -1, EFF_OWNER_SAME);
+    Snd.SeCall(SE_BLK_0, 260, *m_pObj, 0, 0, 0, 0);
     return 1;
 }
 
@@ -47,7 +47,7 @@ void cR301CannonBall::Delete() {
                 if (!(m_pObj->m_ModelFlag & 0x80000000)) {
                     m_pObj->m_Rno0 = cOmb2::R0_DIE;
                 }
-                m_pObj = NULL;
+                m_pObj = 0;
                 m_Cannon = 0;
                 m_Flag = 0;
             }

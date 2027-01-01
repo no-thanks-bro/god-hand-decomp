@@ -134,7 +134,7 @@ static void initRoom() {
     Sce()->taskExec(taskCliffButton, -1);
     cOmBase *pan = objbaseArray.SearchOM("pan001");
     if (pan) {
-        pan->m_DropItem = (eObjId)0xA50;
+        pan->m_DropItem = (eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_STOMPING_FIST);
     }
     cOmBase *door = objbaseArray.SearchOM("door01");
     Room()->m_pDoor = (cOmDoor2 *)door;

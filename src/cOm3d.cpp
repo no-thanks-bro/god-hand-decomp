@@ -25,9 +25,9 @@ int cOm3d::Initialize() {
 
     initHp(1);
     setPieceList(m_Piece, PIECE_NUM);
-    m_DamageEffType = eEffDataType_0;
+    m_DamageEffType = eEffDataType_Core;
     m_DamageEffId = eEffId_0;
-    m_BreakEffType = eEffDataType_0;
+    m_BreakEffType = eEffDataType_Core;
     m_BreakEffId = eEffId_0;
     m_BreakSe = 15;
     m_DamageSe = -1;

@@ -43,7 +43,7 @@ void cDvd::Move() {
     }
 }
 
-eDvdId cDvd::Read(const char *path, void *buf, eDvdId id, unsigned int size, unsigned int offset, unsigned int priority) {
+eDvdId cDvd::Read(const char *path, void *buf, eDvdId id, u32 size, u32 offset, u32 priority) {
     if ((u32)buf & 0x3F) {
         buf = (void *)(((u32)buf + 0x3F) & ~0x3F);
     }
@@ -75,7 +75,7 @@ eDvdId cDvd::Read(const char *path, void *buf, eDvdId id, unsigned int size, uns
     return p->id;
 }
 
-eDvdId cDvd::ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int size, unsigned int offset, unsigned int priority) {
+eDvdId cDvd::ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, u32 size, u32 offset, u32 priority) {
     *data = 0;
     REQUEST *p = GetFree();
     if (!p) {
@@ -111,7 +111,7 @@ eDvdId cDvd::ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, un
     return p->id;
 }
 
-eDvdId cDvd::ReadAllocSize(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int *pSize, unsigned int offset, unsigned int priority) {
+eDvdId cDvd::ReadAllocSize(const char *path, void **data, cHeap &heap, eDvdId id, u32 *pSize, u32 offset, u32 priority) {
     *data = 0;
     REQUEST *p = GetFree();
     if (!p) {

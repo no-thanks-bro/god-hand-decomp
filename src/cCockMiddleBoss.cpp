@@ -8,9 +8,9 @@
 #include "Sys.h"
 
 void cCockMiddleBoss::systemInit() {
-    m_pIDData = NULL;
+    m_pIDData = 0;
     for (u16 i = 0; i < BAR_NUM; i++) {
-        m_pEm[i] = NULL;
+        m_pEm[i] = 0;
     }
     m_EmNum = 0;
 }
@@ -21,7 +21,7 @@ void cCockMiddleBoss::roomInit() {
         IDManager->getLocalFileName(path, "idmiddlebossstage1", -1);
         m_DvdId = Dvd.ReadAlloc(path, &m_pIDData, RoomHeap, DVD_ID_NONE, 0, 0, 0);
         Dvd.CheckWait(m_DvdId);
-        IDSys->pManager->setIDData(ID_DATA_MIDDLE_BOSS, (unsigned int *)m_pIDData);
+        IDSys->pManager->setIDData(ID_DATA_MIDDLE_BOSS, (u32 *)m_pIDData);
         m_ID.initialize(ID_DATA_MIDDLE_BOSS, ID_NO_NONE);
         m_ID.resetAnim();
         m_ID.getIDWork(WORK_ROOT)->m_X = -100.0f;
@@ -33,7 +33,7 @@ void cCockMiddleBoss::roomInit() {
             m_DamageRate[i] = 1.0f;
             m_Rate[i] = 1.0f;
             m_DamageWait[i] = 0;
-            m_pFaceTex[i] = NULL;
+            m_pFaceTex[i] = 0;
             m_BarFlag[i] = 0;
             m_BarID[i].getIDWork(BAR_WORK_ROOT)->m_Y = m_ID.getIDWork(WORK_ROOT)->m_Y;
         }
@@ -43,11 +43,11 @@ void cCockMiddleBoss::roomInit() {
 
 void cCockMiddleBoss::roomExit() {
     for (s16 i = BAR_NUM - 1; i >= 0; i--) {
-        m_pEm[i] = NULL;
+        m_pEm[i] = 0;
         m_Alpha[i] = 1.0f;
         m_BarFlag[i] = 0;
     }
-    m_pIDData = NULL;
+    m_pIDData = 0;
     m_EmNum = 0;
     m_ChangeWait = 0;
 }
@@ -432,12 +432,12 @@ void cCockMiddleBoss::removeDead() {
         }
         if (isDead == 1) {
             m_BarID[i].resetAnim();
-            m_pEm[i] = NULL;
+            m_pEm[i] = 0;
             m_Alpha[i] = 1.0f;
             m_DamageRate[i] = 1.0f;
             m_Rate[i] = 1.0f;
             m_DamageWait[i] = 0;
-            m_pFaceTex[i] = NULL;
+            m_pFaceTex[i] = 0;
             m_BarFlag[i] = 0;
             for (u16 j = i; j < m_EmNum; j++) {
                 if (j != m_EmNum - 1) {

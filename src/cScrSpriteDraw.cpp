@@ -54,7 +54,7 @@ cObj *cScrArray::SearchScroll(unsigned long name) {
             return pObj;
         }
     }
-    return NULL;
+    return 0;
 }
 
 void cObjPtrArrayWrapper::turnToCamera() {

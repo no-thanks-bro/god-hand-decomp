@@ -258,7 +258,7 @@ static int addEm(const cVec &pos) {
         return 0;
     }
     for (i = 0; i < num; i++) {
-        SetEffectPos(eEffDataType_1, eEffId_1, 0, pos + ofs[i], 1.0f, -1);
+        SetEffectPos(eEffDataType_Room, eEffId_1, 0, pos + ofs[i], 1.0f, -1);
     }
     f32 timer = 0.0f;
     while (1) {

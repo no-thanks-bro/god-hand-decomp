@@ -44,8 +44,8 @@ void cOtManager::setOt(int type, cOt *ot) {
 }
 
 void cOtManager::clearOt(int type) {
-    m_pOt[type][0] = NULL;
-    m_pOt[type][1] = NULL;
+    m_pOt[type][0] = 0;
+    m_pOt[type][1] = 0;
 }
 
 void cOtManager::reset() {
@@ -105,7 +105,7 @@ void cOtManager::add(eOtType type, u32 no, void *packet) {
 
 void cOtManager::add(eOtType type, u32 no, void *first, void *last) {
     if (type < OT_NUM) {
-        if (last == NULL) {
+        if (last == 0) {
             last = first;
         }
         m_pOt[type][Sys.m_FrameNo & 1]->add(no, first, last);

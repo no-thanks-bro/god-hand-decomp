@@ -25,7 +25,7 @@ int esp04::createModel() {
         printEffErr(this, "esp04: model[%d] data not found.", m_ModelNo);
         return 0;
     }
-    m_pModel = (cObjTestSet *)CreateObj(OBJ_ID_EF, (eObjId)0xFFFF);
+    m_pModel = (cObjTestSet *)CreateObj(OBJ_ID_EF, OBJ_ID_NONE);
     if (!m_pModel) {
         printEffErr(this, "esp04: model create failed.");
         return 0;
@@ -207,10 +207,10 @@ void esp04::hitGround(f32 height) {
             param.m_Trans = place;
             param.m_Rot = rot;
             if (m_GroundEffType != -1) {
-                SetEffect((eEffDataType)m_GroundEffType, (eEffId)(m_GroundEffNo + 1), 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_GroundEffType, (eEffId)(m_GroundEffNo + 1), 0, &param, -1, EFF_OWNER_SAME);
             } else {
                 param.m_Group = m_GroundGroup;
-                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, EFF_OWNER_SAME);
             }
             if (m_HitType != HIT_TYPE_EFFECT_BOUNCE) {
                 kill();
@@ -297,17 +297,17 @@ void esp04::checkWall() {
         param.m_Rot = rot;
         if (normal.y > 0.98f) {
             if (m_GroundEffType != -1) {
-                SetEffect((eEffDataType)m_GroundEffType, (eEffId)(m_GroundEffNo + 1), 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_GroundEffType, (eEffId)(m_GroundEffNo + 1), 0, &param, -1, EFF_OWNER_SAME);
             } else {
                 param.m_Group = m_GroundGroup;
-                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, EFF_OWNER_SAME);
             }
         } else {
             if (m_WallEffType != -1) {
-                SetEffect((eEffDataType)m_WallEffType, (eEffId)(m_WallEffNo + 1), 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_WallEffType, (eEffId)(m_WallEffNo + 1), 0, &param, -1, EFF_OWNER_SAME);
             } else {
                 param.m_Group = m_WallGroup;
-                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, EFF_OWNER_SAME);
             }
         }
         if (m_HitType != HIT_TYPE_EFFECT_BOUNCE) {

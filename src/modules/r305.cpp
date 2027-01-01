@@ -240,7 +240,7 @@ void cR305_Chihuahua::Exec02() {
     case 0:
         m_StopDist = (int)(Rnd() % 6) * 0.1f + 1.0f;
         m_Timer = (Rnd() % 3 + 3) * 30;
-        if (m_PlDot < capVu0Cos(140.0f * (PI / 180.0f))) {
+        if (m_PlDot < capVu0Cos(RAD(140.0f))) {
             m_pObj->SetMotionTurn();
             m_Step = 1;
         } else {
@@ -289,7 +289,7 @@ void cR305_Chihuahua::Exec03() {
 
     switch (m_Step) {
     case 0:
-        if (m_HomeDot < capVu0Cos(140.0f * (PI / 180.0f))) {
+        if (m_HomeDot < capVu0Cos(RAD(140.0f))) {
             m_pObj->SetMotionTurn();
             m_Step = 1;
         } else {
@@ -336,7 +336,7 @@ void cR305_Chihuahua::Exec04() {
     switch (m_Step) {
     case 0:
         m_Timer = Rnd() % 2 + 2;
-        if (m_PlDot < capVu0Cos(140.0f * (PI / 180.0f))) {
+        if (m_PlDot < capVu0Cos(RAD(140.0f))) {
             m_pObj->SetMotionTurn();
             m_Step = 1;
         } else {

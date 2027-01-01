@@ -68,16 +68,16 @@ static DOG_PARAM DogParam[DogRace::DOG_NUM][DogRace::DOG_KIND_NUM] = {
 
 DogRace::DogRace() : m_Flag(0) {
     int i;
-    m_pCamera = NULL;
+    m_pCamera = 0;
     m_AtNo = 0xFFFF;
     for (i = 0; i < DOG_NUM * 2; i++) {
-        m_pDoor[i] = NULL;
+        m_pDoor[i] = 0;
     }
     for (i = 0; i < DOG_NUM; i++) {
-        m_pGoal[i] = NULL;
+        m_pGoal[i] = 0;
     }
     for (i = 0; i < DOG_NUM; i++) {
-        m_pStart[i] = NULL;
+        m_pStart[i] = 0;
     }
 }
 
@@ -112,7 +112,7 @@ void DogRace::init() {
         m_BetMax = BET_MAX;
     }
     for (int i = 0; i < DOG_NUM; i++) {
-        m_pGoal[i] = NULL;
+        m_pGoal[i] = 0;
     }
     for (int i = 0; i < DOG_NUM; i++) {
         DOG_PARAM param = DogParam[i][irand() % DOG_KIND_NUM];
@@ -169,7 +169,7 @@ void DogRace::init() {
     closeDoor(2, false);
     closeDoor(3, false);
     closeDoor(4, false);
-    m_pData = NULL;
+    m_pData = 0;
     char path[64];
     getIDManager()->getLocalFileName(path, "iddograce", -1);
     eDvdId id = Dvd.ReadAlloc(path, (void **)&m_pData, RoomHeap, DVD_ID_NONE, 0, 0, 0);
@@ -400,7 +400,7 @@ void DogRace::moveRace() {
         break;
     case RACE_FADE:
         if (Fade.isEnd()) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_RACE, 0, 0);
+            Snd.BgmEventStart(BGM_REQ_DOG_RACE, 0, 0);
             m_StartId.startCount();
             m_SubStep++;
         }
@@ -557,10 +557,10 @@ void DogRace::moveResult() {
         if (Fade.isEnd()) {
             if (m_pGoal[0]) {
                 if (m_pGoal[0]->m_No == m_Select) {
-                    Snd.BgmEventStart((eBgmReqNo)BGM_WIN, 0, 0);
+                    Snd.BgmEventStart(BGM_REQ_DOG_RACE_WIN, 0, 0);
                     Snd.SeCall(SE_BLK_0, SE_NO_WIN, m_pCamera->m_Pos.v, 0, 0);
                 } else {
-                    Snd.BgmEventStart((eBgmReqNo)BGM_LOSE, 0, 0);
+                    Snd.BgmEventStart(BGM_REQ_DOG_RACE_LOSE, 0, 0);
                     Snd.SeCall(SE_BLK_0, SE_NO_LOSE, m_pCamera->m_Pos.v, 0, 0);
                 }
             }
@@ -607,8 +607,8 @@ void DogRace::moveResult() {
 void DogRace::moveEnd() {
     switch (m_SubStep) {
     case 0:
-        Snd.BgmEventFade((eBgmReqNo)BGM_WIN, 15.0f, 0.0f, -1.0f);
-        Snd.BgmEventFade((eBgmReqNo)BGM_LOSE, 15.0f, 0.0f, -1.0f);
+        Snd.BgmEventFade(BGM_REQ_DOG_RACE_WIN, 15.0f, 0.0f, -1.0f);
+        Snd.BgmEventFade(BGM_REQ_DOG_RACE_LOSE, 15.0f, 0.0f, -1.0f);
         displayScrollLayer(LAYER_RACE, false);
         Cockpit->m_PrintData.resetGold();
         m_Flag |= 1 << FLAG_END;
@@ -799,7 +799,7 @@ void DogRace::moveDoor() {
 
 DogRaceDog *DogRace::getRank(u8 rank) {
     if (rank >= DOG_NUM) {
-        return NULL;
+        return 0;
     }
     DogRaceDog *pDog[DOG_NUM];
     for (int i = 0; i < DOG_NUM; i++) {
@@ -823,7 +823,7 @@ DogRaceDog *DogRace::getRank(u8 rank) {
 void DogRace::checkGoal() {
     DogRaceDog *pDog[DOG_NUM];
     for (int i = 0; i < DOG_NUM; i++) {
-        pDog[i] = NULL;
+        pDog[i] = 0;
     }
     DogRaceDog **ppGoal = m_pGoal;
     int num = 0;
@@ -858,7 +858,7 @@ void DogRace::checkGoal() {
     }
     int no = 0;
     for (int i = 0; i < DOG_NUM; i++) {
-        if (ppGoal[i] == NULL) {
+        if (ppGoal[i] == 0) {
             ppGoal[i] = pDog[no++];
         }
     }

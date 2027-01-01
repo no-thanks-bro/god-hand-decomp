@@ -180,7 +180,7 @@ void *Gp_alloc(u32 size) {
     u8 *p = g_pGpWork;
     u8 *next = p + size;
     if (next > g_GpWork[Sys.m_FrameNo & 1] + GP_WORK_SIZE) {
-        return NULL;
+        return 0;
     }
     g_pGpWork = next;
     return p;
@@ -399,8 +399,8 @@ struct GP_SPRITE_PACKET {
 
 void *Gp_draw_line(const f32 (*pos)[4], u32 color, u32 isScreen, eOtType otType, u32 otNo, const GP_INFO *info) {
     GP_LINE_PACKET *pPacket = (GP_LINE_PACKET *)Gp_allocPacket(sizeof(GP_LINE_PACKET));
-    if (pPacket == NULL) {
-        return NULL;
+    if (pPacket == 0) {
+        return 0;
     }
     pPacket->init(8);
     cMatrix mtx;
@@ -438,7 +438,7 @@ void *Gp_draw_line(const f32 (*pos)[4], u32 color, u32 isScreen, eOtType otType,
     }
     pPacket->xyz[0].set(SCE_GS_SET_XYZ(point[0].x, point[0].y, z), SCE_GS_XYZ3);
     pPacket->xyz[1].set(SCE_GS_SET_XYZ(point[1].x, point[1].y, point[1].z >> 4), SCE_GS_XYZ2);
-    if (info != NULL && info->m_Flag & GP_INFO::TEST) {
+    if (info != 0 && info->m_Flag & GP_INFO::TEST) {
         pPacket->test.data = info->m_Test;
     }
     if (otType == OT_TYPE_4 || otType == OT_TYPE_8) {
@@ -451,8 +451,8 @@ void *Gp_draw_line(const f32 (*pos)[4], u32 color, u32 isScreen, eOtType otType,
 
 void *Gp_draw_poly3(const f32 (*pos)[4], u32 color, u32 isScreen, eOtType otType, u32 otNo) {
     GP_POLY3_PACKET *pPacket = (GP_POLY3_PACKET *)Gp_allocPacket(sizeof(GP_POLY3_PACKET));
-    if (pPacket == NULL) {
-        return NULL;
+    if (pPacket == 0) {
+        return 0;
     }
     pPacket->init(9);
     cMatrix mtx;
@@ -497,8 +497,8 @@ void *Gp_draw_poly3(const f32 (*pos)[4], u32 color, u32 isScreen, eOtType otType
 
 GP_POLY4_WORK *Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *info, eOtType otType, u32 otNo) {
     GP_POLY4_PACKET *pPacket = (GP_POLY4_PACKET *)Gp_alloc(sizeof(GP_POLY4_PACKET));
-    if (pPacket == NULL) {
-        return NULL;
+    if (pPacket == 0) {
+        return 0;
     }
     pPacket->init(10);
     cMatrix mtx;
@@ -538,7 +538,7 @@ GP_POLY4_WORK *Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_I
     pPacket->xyz[1].set(SCE_GS_SET_XYZ(point[1].x, point[1].y, point[1].z >> 4), SCE_GS_XYZ2);
     pPacket->xyz[2].set(SCE_GS_SET_XYZ(point[2].x, point[2].y, point[2].z >> 4), SCE_GS_XYZ2);
     pPacket->xyz[3].set(SCE_GS_SET_XYZ(point[3].x, point[3].y, point[3].z >> 4), SCE_GS_XYZ2);
-    if (info != NULL) {
+    if (info != 0) {
         if (info->m_Flag & GP_INFO::TEST) {
             pPacket->test.data = info->m_Test;
         }
@@ -564,8 +564,8 @@ GP_POLY4_WORK *Gp_draw_poly4(const f32 (*pos)[4], u32 color, u32 num, const GP_I
 
 void *Gp_draw_polyFT4(const f32 (*pos)[4], u32 color, u32 isScreen, u32 *pTex, u32 texAddr, u32 clutAddr, const GP_INFO *info, eOtType otType, u32 otNo) {
     GP_POLYFT4_PACKET *pPacket = (GP_POLYFT4_PACKET *)Gp_alloc(sizeof(GP_POLYFT4_PACKET));
-    if (pPacket == NULL) {
-        return NULL;
+    if (pPacket == 0) {
+        return 0;
     }
     cMatrix mtx;
     cIVec point[4];
@@ -584,7 +584,7 @@ void *Gp_draw_polyFT4(const f32 (*pos)[4], u32 color, u32 isScreen, u32 *pTex, u
         tex0.TCC = 1;
         break;
     case TEX_FILE_SET:
-        return NULL;
+        return 0;
     }
     pPacket->head.dma = DMA_TAG_CNT | 17;
     pPacket->head.vif[0] = VIF1_FLUSH;
@@ -644,7 +644,7 @@ void *Gp_draw_polyFT4(const f32 (*pos)[4], u32 color, u32 isScreen, u32 *pTex, u
     pPacket->end.dma = DMA_TAG_END;
     pPacket->end.vif[0] = VIF1_FLUSH;
     pPacket->end.vif[1] = VIF1_NOP;
-    if (info != NULL) {
+    if (info != 0) {
         if (info->m_Flag & GP_INFO::UV_RECT) {
             pPacket->point[0].st.s = info->m_Uv[0];
             pPacket->point[0].st.t = info->m_Uv[1];
@@ -704,12 +704,12 @@ void *Gp_draw_polyFT4(const f32 (*pos)[4], u32 color, u32 isScreen, u32 *pTex, u
 GP_FAN_WORK *Gp_draw_fan(const f32 (*pos)[4], const f32 *s, const f32 *t, u32 num, u32 color, int isScreen, u32 *pTex, u32 texAddr, u32 clutAddr,
                          const GP_INFO *info, eOtType otType, u32 otNo) {
     if (num < 3) {
-        return NULL;
+        return 0;
     }
     u32 size = num * sizeof(GP_TEX_POINT);
     GP_FAN_PACKET *pPacket = (GP_FAN_PACKET *)Gp_alloc(size + sizeof(GP_FAN_PACKET) + sizeof(PACKET_TAG));
-    if (pPacket == NULL) {
-        return NULL;
+    if (pPacket == 0) {
+        return 0;
     }
     cMatrix mtx;
     cIVec point;
@@ -730,7 +730,7 @@ GP_FAN_WORK *Gp_draw_fan(const f32 (*pos)[4], const f32 *s, const f32 *t, u32 nu
         tex0.TCC = 1;
         break;
     case TEX_FILE_SET:
-        return NULL;
+        return 0;
     }
     pPacket->head.dma = DMA_TAG_CNT | (size / 16 + 9);
     pPacket->head.vif[0] = VIF1_FLUSH;
@@ -774,7 +774,7 @@ GP_FAN_WORK *Gp_draw_fan(const f32 (*pos)[4], const f32 *s, const f32 *t, u32 nu
     pEnd->dma = DMA_TAG_END;
     pEnd->vif[0] = VIF1_FLUSH;
     pEnd->vif[1] = VIF1_NOP;
-    if (info != NULL) {
+    if (info != 0) {
         if (info->m_Flag & GP_INFO::TEST) {
             pPacket->test.data = info->m_Test;
         }
@@ -829,8 +829,8 @@ void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const
 
 void *Gp_draw_polyG4(const f32 (*pos)[4], const u32 *color, u32 isScreen, eOtType otType, u32 otNo) {
     GP_POLYG4_PACKET *pPacket = (GP_POLYG4_PACKET *)Gp_alloc(sizeof(GP_POLYG4_PACKET));
-    if (pPacket == NULL) {
-        return NULL;
+    if (pPacket == 0) {
+        return 0;
     }
     pPacket->init(13);
     cMatrix mtx;
@@ -895,8 +895,8 @@ void *Gp_draw_polyG4(const f32 (*pos)[4], const u32 *color, u32 isScreen, eOtTyp
 
 GP_FT4_WORK *Gp_draw_spriteFT4(const f32 (*pos)[4], u32 color, u32 num, u32 *pTex, u32 texAddr, u32 clutAddr, const GP_INFO *info, eOtType otType, u32 otNo) {
     GP_SPRITE_TEX_PACKET *pPacket = (GP_SPRITE_TEX_PACKET *)Gp_alloc(sizeof(GP_SPRITE_TEX_PACKET));
-    if (pPacket == NULL) {
-        return NULL;
+    if (pPacket == 0) {
+        return 0;
     }
     cIVec point[2];
     sceGsTex0 tex0;
@@ -914,7 +914,7 @@ GP_FT4_WORK *Gp_draw_spriteFT4(const f32 (*pos)[4], u32 color, u32 num, u32 *pTe
         tex0.TCC = 1;
         break;
     case TEX_FILE_SET:
-        return NULL;
+        return 0;
     }
     pPacket->head.dma = DMA_TAG_CNT | 13;
     pPacket->head.vif[0] = VIF1_FLUSH;
@@ -953,7 +953,7 @@ GP_FT4_WORK *Gp_draw_spriteFT4(const f32 (*pos)[4], u32 color, u32 num, u32 *pTe
     pPacket->end.dma = DMA_TAG_END;
     pPacket->end.vif[0] = VIF1_FLUSH;
     pPacket->end.vif[1] = VIF1_NOP;
-    if (info != NULL) {
+    if (info != 0) {
         if (info->m_Flag & GP_INFO::UV_RECT) {
             pPacket->point[0].st.s = info->m_Uv[0];
             pPacket->point[0].st.t = info->m_Uv[1];
@@ -988,8 +988,8 @@ GP_FT4_WORK *Gp_draw_spriteFT4(const f32 (*pos)[4], u32 color, u32 num, u32 *pTe
 
 GP_FT4_WORK *Gp_draw_spriteTim2(const f32 (*pos)[4], u32 color, u32 num, u32 *pTex, u32 texAddr, u32 clutAddr, const GP_INFO *info, eOtType otType, u32 otNo) {
     GP_SPRITE_TEX_PACKET *pPacket = (GP_SPRITE_TEX_PACKET *)Gp_alloc(sizeof(GP_SPRITE_TEX_PACKET));
-    GP_FT4_WORK *ret = NULL;
-    if (pPacket != NULL) {
+    GP_FT4_WORK *ret = 0;
+    if (pPacket != 0) {
         cIVec point[2];
         sceGsTex0 tex0;
         setTexTim2(pPacket, pTex, texAddr, clutAddr, &tex0);
@@ -1030,7 +1030,7 @@ GP_FT4_WORK *Gp_draw_spriteTim2(const f32 (*pos)[4], u32 color, u32 num, u32 *pT
         pPacket->end.dma = DMA_TAG_END;
         pPacket->end.vif[0] = VIF1_FLUSH;
         pPacket->end.vif[1] = VIF1_NOP;
-        if (info != NULL) {
+        if (info != 0) {
             if (info->m_Flag & GP_INFO::UV_RECT) {
                 pPacket->point[0].st.s = info->m_Uv[0];
                 pPacket->point[0].st.t = info->m_Uv[1];
@@ -1060,8 +1060,8 @@ GP_FT4_WORK *Gp_draw_spriteTim2(const f32 (*pos)[4], u32 color, u32 num, u32 *pT
 
 void *Gp_draw_sprite(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *info, eOtType otType, u32 otNo) {
     GP_SPRITE_PACKET *pPacket = (GP_SPRITE_PACKET *)Gp_alloc(sizeof(GP_SPRITE_PACKET));
-    if (pPacket == NULL) {
-        return NULL;
+    if (pPacket == 0) {
+        return 0;
     }
     cIVec point[2];
     pPacket->head.dma = DMA_TAG_CNT | 8;
@@ -1092,7 +1092,7 @@ void *Gp_draw_sprite(const f32 (*pos)[4], u32 color, u32 num, const GP_INFO *inf
     pPacket->end.dma = DMA_TAG_END;
     pPacket->end.vif[0] = VIF1_FLUSH;
     pPacket->end.vif[1] = VIF1_NOP;
-    if (info != NULL) {
+    if (info != 0) {
         if (info->m_Flag & GP_INFO::TEST) {
             pPacket->test.data = info->m_Test;
         }

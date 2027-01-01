@@ -40,7 +40,7 @@ void SlotReel1::move() {
         break;
     case STEP_START:
         if (!countDown()) {
-            addSpeed(0.5f * (PI / 180.0f), m_SpeedMax);
+            addSpeed(RAD(0.5f), m_SpeedMax);
         } else {
             bitOn(m_Flag, FLAG_ROT);
             setStep(STEP_ROT);
@@ -235,7 +235,7 @@ void SlotReel1::move() {
     case STEP_STOP_WAIT:
         if (getAngleTo(m_StopAngle) <= m_Speed * (180.0f / PI)) {
             setSpeed(0.0f);
-            m_pObj->m_Rot.x = Adjust_theta(m_StopAngle * (PI / 180.0f));
+            m_pObj->m_Rot.x = Adjust_theta(RAD(m_StopAngle));
             m_pObj->setRotationOrder(4);
             m_pObj->calcParts();
             bitOn(m_Flag, FLAG_STOP);
@@ -287,7 +287,7 @@ void SlotReel2::move() {
             bitOn(m_Flag, FLAG_ROT);
             setStep(STEP_ROT);
         } else {
-            addSpeed(0.5f * (PI / 180.0f), m_SpeedMax);
+            addSpeed(RAD(0.5f), m_SpeedMax);
         }
         break;
     case STEP_ROT:
@@ -339,7 +339,7 @@ void SlotReel2::move() {
     case STEP_STOP_WAIT:
         if (getAngleTo(m_StopAngle) <= m_Speed * (180.0f / PI)) {
             setSpeed(0.0f);
-            m_pObj->m_Rot.x = Adjust_theta(m_StopAngle * (PI / 180.0f));
+            m_pObj->m_Rot.x = Adjust_theta(RAD(m_StopAngle));
             m_pObj->setRotationOrder(4);
             m_pObj->calcParts();
             bitOn(m_Flag, FLAG_STOP);

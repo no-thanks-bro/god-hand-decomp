@@ -106,7 +106,7 @@ void cOm04::R0_break() {
     case BREAK_INIT: {
         cVec pos;
         pos = *getPos();
-        SetEffectPos(eEffDataType_0, eEffId_7, 0, pos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Core, eEffId_7, 0, pos, 1.0f, -1);
         Snd.SeCall(SE_BLK_2, 0, *this, 0, 0, 0, 0);
         setAllPiece();
         breakCommon();

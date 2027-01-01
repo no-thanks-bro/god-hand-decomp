@@ -27,7 +27,7 @@ void cRoomJump::setNextPos(u16 room, u8 no, cVec *pos) {
         Sys.m_NextPos.y = pPos->y;
         Sys.m_NextPos.z = pPos->z;
         if (pPos->angY < -PI || pPos->angY > PI) {
-            Sys.m_NextAngY = pPos->angY * (PI / 180.0f);
+            Sys.m_NextAngY = RAD(pPos->angY);
         } else {
             Sys.m_NextAngY = pPos->angY;
         }

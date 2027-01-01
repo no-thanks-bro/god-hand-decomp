@@ -7,8 +7,8 @@
 #include "Sys.h"
 
 void cCockLastBossBar::systemInit() {
-    m_pIDData = NULL;
-    m_pEm = NULL;
+    m_pIDData = 0;
+    m_pEm = 0;
 }
 
 void cCockLastBossBar::roomInit() {
@@ -17,7 +17,7 @@ void cCockLastBossBar::roomInit() {
         IDManager->getLocalFileName(path, "idlastbossstage", -1);
         m_DvdId = Dvd.ReadAlloc(path, &m_pIDData, RoomHeap, DVD_ID_NONE, 0, 0, 0);
         Dvd.CheckWait(m_DvdId);
-        IDSys->pManager->setIDData(ID_DATA_LAST_BOSS_BAR, (unsigned int *)m_pIDData);
+        IDSys->pManager->setIDData(ID_DATA_LAST_BOSS_BAR, (u32 *)m_pIDData);
         m_ID.initialize(ID_DATA_LAST_BOSS_BAR, ID_NO_NONE);
     }
     m_ID.restartAnim();
@@ -32,14 +32,14 @@ void cCockLastBossBar::roomInit() {
 void cCockLastBossBar::roomExit() {
     if (m_pIDData) {
         m_ID.release();
-        m_pIDData = NULL;
+        m_pIDData = 0;
         field_0xa4 = 1.0f;
-        m_pEm = NULL;
+        m_pEm = 0;
         m_Flag = 0;
     }
     field_0xa4 = 1.0f;
-    m_pIDData = NULL;
-    m_pEm = NULL;
+    m_pIDData = 0;
+    m_pEm = 0;
     m_Flag = 0;
 }
 

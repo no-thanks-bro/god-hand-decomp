@@ -88,56 +88,56 @@ void cOmbe::R0_move() {
         default:
         case OMBE_TYPE_0:
         case OMBE_TYPE_1:
-            SetEffectPos((eEffDataType)0xA8, (eEffId)0x10, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em50, eEffId_10, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_2:
-            SetEffectPos((eEffDataType)0xB8, (eEffId)0x5, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em60, eEffId_5, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_3:
-            SetEffectPos((eEffDataType)0x58, (eEffId)0x41, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em00, eEffId_41, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_11:
         case OMBE_TYPE_12:
         case OMBE_TYPE_13:
-            SetEffectPos((eEffDataType)0xAA, (eEffId)0x2, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em52, eEffId_2, 0, *m_pPos, 1.0f, -1);
             if (m_pShooter) {
                 Snd.SeCall(SE_BLK_EM, GetSeqSEBase(m_pShooter) + 0x2A, *this, m_pShooter, 0, 0, 0);
-                Snd.SeCall(SE_BLK_0, 0x133, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, 307, *this, 0, 0, 0, 0);
             }
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_14:
-            SetEffectPos((eEffDataType)0xBC, (eEffId)0x17, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em64, eEffId_17, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_15:
-            SetEffectPos((eEffDataType)0xBC, (eEffId)0x19, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em64, eEffId_19, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_18:
-            SetEffectPos((eEffDataType)0x58, (eEffId)0x41, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em00, eEffId_41, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_19:
-            SetEffectPos((eEffDataType)0x58, (eEffId)0x41, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em00, eEffId_41, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_25:
-            SetEffectPos((eEffDataType)0xAE, (eEffId)0x8, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em56, eEffId_8, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_32:
-            SetEffectPos((eEffDataType)0xAE, (eEffId)0x8, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em56, eEffId_8, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_20:
         case OMBE_TYPE_21:
         case OMBE_TYPE_22:
         case OMBE_TYPE_23:
-            SetEffectPos((eEffDataType)0x6F, (eEffId)0x2, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em17, eEffId_2, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_5:
@@ -146,28 +146,28 @@ void cOmbe::R0_move() {
         case OMBE_TYPE_8:
         case OMBE_TYPE_9:
         case OMBE_TYPE_10:
-            SetEffectPos((eEffDataType)0xC8, (eEffId)0x3, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em70, eEffId_3, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_30:
-            SetEffectPos((eEffDataType)0xC2, (eEffId)0x4, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em6a, eEffId_4, 0, *m_pPos, 1.0f, -1);
             Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_24:
-            SetEffectPos((eEffDataType)0xAE, (eEffId)0x8, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em56, eEffId_8, 0, *m_pPos, 1.0f, -1);
             break;
         case OMBE_TYPE_31:
-            SetEffectPos((eEffDataType)0xC2, (eEffId)0xE, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em6a, eEffId_0E, 0, *m_pPos, 1.0f, -1);
             Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
             break;
         case OMBE_TYPE_17:
-            SetEffectPos((eEffDataType)0xBD, (eEffId)0x3, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em65, eEffId_3, 0, *m_pPos, 1.0f, -1);
             break;
         case OMBE_TYPE_26:
         case OMBE_TYPE_27:
         case OMBE_TYPE_28:
-            SetEffectPos((eEffDataType)0xAE, (eEffId)0x8, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em56, eEffId_8, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         case OMBE_TYPE_4:
@@ -293,7 +293,7 @@ void cOmbe::R0_move() {
             m_SwingAng = Adjust_theta(m_SwingAng);
             m_pPos->y += capVu0Sin(m_SwingAng) * 0.1f * rate;
         } else {
-            SetEffectPos((eEffDataType)0xAA, (eEffId)2, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em52, eEffId_2, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         }
@@ -314,7 +314,7 @@ void cOmbe::R0_move() {
                 cVec pos;
                 pos = *m_pPos;
                 pos.y = getGroundHeight(pos);
-                SetEffectPos((eEffDataType)0x0, (eEffId)0x36, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_36, 0, pos, 1.0f, -1);
                 m_EffTimer = 3.0f;
                 m_EffNum--;
             } else {
@@ -330,7 +330,7 @@ void cOmbe::R0_move() {
                 cVec pos;
                 pos = *m_pPos;
                 pos.y = getGroundHeight(pos);
-                SetEffectPos((eEffDataType)0xBC, (eEffId)0x1A, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em64, eEffId_1A, 0, pos, 1.0f, -1);
                 m_EffTimer = 3.0f;
                 m_EffNum--;
             } else {
@@ -346,7 +346,7 @@ void cOmbe::R0_move() {
                 cVec pos;
                 pos = *m_pPos;
                 pos.y = getGroundHeight(pos);
-                SetEffectPos((eEffDataType)0xAE, (eEffId)0x7, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em56, eEffId_7, 0, pos, 1.0f, -1);
                 m_EffTimer = 3.0f;
                 m_EffNum--;
             } else {
@@ -365,7 +365,7 @@ void cOmbe::R0_move() {
             cVec pos;
             pos = *m_pPos;
             pos.y = height - 0.1f;
-            SetEffectPos(eEffDataType_0, (eEffId)0x60, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_60, 0, pos, 1.0f, -1);
             m_EffTimer = 5.0f;
         }
         break;
@@ -409,7 +409,7 @@ void cOmbe::R0_move() {
             speed = mtx * m_StateVec;
             *m_pPos += speed * rate;
         } else {
-            SetEffectPos((eEffDataType)0xA8, (eEffId)0x10, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em50, eEffId_10, 0, *m_pPos, 1.0f, -1);
             m_Rno0 = R0_DIE;
             return;
         }
@@ -433,42 +433,42 @@ void cOmbe::R0_move() {
             switch (m_Type) {
             default:
             case OMBE_TYPE_0:
-                SetEffectPos((eEffDataType)0xA8, (eEffId)0x10, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em50, eEffId_10, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_2:
-                SetEffectPos((eEffDataType)0xB8, (eEffId)0x5, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em60, eEffId_5, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_1:
-                SetEffectPos((eEffDataType)0xA8, (eEffId)0x10, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em50, eEffId_10, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_3:
-                SetEffectPos((eEffDataType)0x58, (eEffId)0x41, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em00, eEffId_41, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_11:
             case OMBE_TYPE_12:
             case OMBE_TYPE_13:
-                SetEffectPos((eEffDataType)0xAA, (eEffId)0x2, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em52, eEffId_2, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_14:
-                SetEffectPos((eEffDataType)0xBC, (eEffId)0x17, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em64, eEffId_17, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_15:
-                SetEffectPos((eEffDataType)0xBC, (eEffId)0x19, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em64, eEffId_19, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_18:
-                SetEffectPos((eEffDataType)0x58, (eEffId)0x41, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em00, eEffId_41, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_19:
-                SetEffectPos((eEffDataType)0x58, (eEffId)0x41, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em00, eEffId_41, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_25:
-                SetEffectPos((eEffDataType)0xAE, (eEffId)0x8, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em56, eEffId_8, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_20:
             case OMBE_TYPE_21:
             case OMBE_TYPE_22:
             case OMBE_TYPE_23:
-                SetEffectPos((eEffDataType)0x6F, (eEffId)0x2, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em17, eEffId_2, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_5:
             case OMBE_TYPE_6:
@@ -476,21 +476,21 @@ void cOmbe::R0_move() {
             case OMBE_TYPE_8:
             case OMBE_TYPE_9:
             case OMBE_TYPE_10:
-                SetEffectPos((eEffDataType)0xC8, (eEffId)0x3, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em70, eEffId_3, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_17:
-                SetEffectPos((eEffDataType)0xBD, (eEffId)0x3, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em65, eEffId_3, 0, hit, 1.0f, -1);
                 break;
             case OMBE_TYPE_26:
             case OMBE_TYPE_27:
             case OMBE_TYPE_28:
-                SetEffectPos((eEffDataType)0x0, (eEffId)0x3D, 0, *m_pPos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_3D, 0, *m_pPos, 1.0f, -1);
                 break;
             case OMBE_TYPE_41:
             case OMBE_TYPE_42:
             case OMBE_TYPE_43:
             case OMBE_TYPE_47:
-                SetEffectPos((eEffDataType)0x0, (eEffId)0x3D, 0, *m_pPos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_3D, 0, *m_pPos, 1.0f, -1);
                 break;
             case OMBE_TYPE_4:
             case OMBE_TYPE_16:
@@ -1065,13 +1065,13 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
     switch (type) {
     default:
     case OMBE_TYPE_0:
-        SetEffect((eEffDataType)0xA8, (eEffId)0xF, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em50, eEffId_0F, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_2:
-        SetEffect((eEffDataType)0xB8, (eEffId)0x4, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em60, eEffId_4, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_1:
-        SetEffect((eEffDataType)0xA8, (eEffId)0x15, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em50, eEffId_15, this, 0, 0, EFF_OWNER_SAME);
         m_StateVec.x = 0.0f;
         m_StateVec.y = 0.0f;
         m_StateVec.z = 0.05f;
@@ -1079,54 +1079,54 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
         m_Rot.y = Adjust_theta(m_Rot.y);
         break;
     case OMBE_TYPE_3:
-        SetEffect((eEffDataType)0x58, (eEffId)0x40, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em00, eEffId_40, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_11:
         m_StateVec.x = 0.0f;
         m_StateVec.y = 0.0f;
         m_StateVec.z = 0.2f;
-        SetEffect((eEffDataType)0xAA, (eEffId)1, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em52, eEffId_1, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 300.0f;
         break;
     case OMBE_TYPE_12:
-        SetEffect((eEffDataType)0xAA, (eEffId)0x9, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em52, eEffId_9, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_13:
-        SetEffect((eEffDataType)0xAA, (eEffId)0x9, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em52, eEffId_9, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_14:
-        SetEffect((eEffDataType)0xBC, (eEffId)0x16, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em64, eEffId_16, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_15:
-        SetEffect((eEffDataType)0xBC, (eEffId)0x18, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em64, eEffId_18, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_18:
-        SetEffect((eEffDataType)0x58, (eEffId)0x8E, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em00, eEffId_8E, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_19:
-        SetEffect((eEffDataType)0x58, (eEffId)0x40, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em00, eEffId_40, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_25:
-        SetEffect((eEffDataType)0xAE, (eEffId)0x6, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em56, eEffId_6, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_31:
-        SetEffect((eEffDataType)0xC2, (eEffId)0xD, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em6a, eEffId_0D, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 150.0f;
         break;
     case OMBE_TYPE_32:
-        SetEffect((eEffDataType)0xAE, (eEffId)0x6, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em56, eEffId_6, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 150.0f;
         break;
     case OMBE_TYPE_23:
-        SetEffect((eEffDataType)0x6F, (eEffId)0x3, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em17, eEffId_3, this, 0, 0, EFF_OWNER_SAME);
         m_EffTimer = 3.0f;
         break;
     case OMBE_TYPE_20:
     case OMBE_TYPE_21:
-        SetEffect((eEffDataType)0x6F, (eEffId)0x1, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em17, eEffId_1, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_22:
-        SetEffect((eEffDataType)0x6F, (eEffId)0xD, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em17, eEffId_0D, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_4:
     case OMBE_TYPE_16:
@@ -1139,42 +1139,42 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
         m_LifeTime = 15.0f;
         break;
     case OMBE_TYPE_17:
-        SetEffect((eEffDataType)0xBD, (eEffId)0x2, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em65, eEffId_2, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 60.0f;
         m_Gravity = 0.013f;
         break;
     case OMBE_TYPE_5:
-        SetEffect((eEffDataType)0xC8, (eEffId)0x1, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em70, eEffId_1, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_6:
-        SetEffect((eEffDataType)0xC8, (eEffId)0x5, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em70, eEffId_5, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_7:
-        SetEffect((eEffDataType)0xC8, (eEffId)0x6, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em70, eEffId_6, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_8:
-        SetEffect((eEffDataType)0xC8, (eEffId)0x8, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em70, eEffId_8, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_9:
-        SetEffect((eEffDataType)0xC8, (eEffId)0x7, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em70, eEffId_7, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_10:
-        SetEffect((eEffDataType)0xC8, (eEffId)0x2, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em70, eEffId_2, this, 0, 0, EFF_OWNER_SAME);
         break;
     case OMBE_TYPE_30:
-        SetEffect((eEffDataType)0xC2, (eEffId)0x3, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Em6a, eEffId_3, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 90.0f;
         break;
     case OMBE_TYPE_26:
     case OMBE_TYPE_27:
-        SetEffect((eEffDataType)0x0, (eEffId)0x3C, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, eEffId_3C, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 150.0f;
         m_StateVec.x = 0.0f;
         m_StateVec.y = 0.0f;
         m_StateVec.z = 0.3f;
         break;
     case OMBE_TYPE_28:
-        SetEffect((eEffDataType)0x0, (eEffId)0x37, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, eEffId_37, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 150.0f;
         m_StateVec.x = 0.0f;
         m_StateVec.y = 0.0f;
@@ -1192,11 +1192,11 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
         break;
     case OMBE_TYPE_41:
     case OMBE_TYPE_43:
-        SetEffect((eEffDataType)0x0, (eEffId)0x37, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, eEffId_37, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 150.0f;
         break;
     case OMBE_TYPE_42:
-        SetEffect((eEffDataType)0x0, (eEffId)0x3C, this, 0, 0, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, eEffId_3C, this, 0, 0, EFF_OWNER_SAME);
         m_LifeTime = 150.0f;
         break;
     case OMBE_TYPE_46:

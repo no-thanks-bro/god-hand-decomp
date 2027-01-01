@@ -123,7 +123,7 @@ void *cFont::allocPacket(u32 size) {
     u8 *pNext = pPacket + size;
     if (pNext >= m_pPacketEnd) {
         m_pPacket = m_pPacketEnd;
-        return NULL;
+        return 0;
     }
     m_pPacket = pNext;
     u32 used = pNext - m_Packet[Sys.m_FrameNo & 1];

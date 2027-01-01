@@ -125,7 +125,7 @@ static int getCostumeModelId(int id) {
     int costume;
 
     switch (id) {
-    case 0x600:
+    case OBJ_ID_EL00:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
         case 0:
@@ -145,7 +145,7 @@ static int getCostumeModelId(int id) {
             break;
         }
         break;
-    case 0x602:
+    case OBJ_ID_EL02:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
         case 0:
@@ -165,7 +165,7 @@ static int getCostumeModelId(int id) {
             break;
         }
         break;
-    case 0x603:
+    case OBJ_ID_EL03:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
         case 0:
@@ -185,7 +185,7 @@ static int getCostumeModelId(int id) {
             break;
         }
         break;
-    case 0x605:
+    case OBJ_ID_EL05:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
         case 0:
@@ -205,7 +205,7 @@ static int getCostumeModelId(int id) {
             break;
         }
         break;
-    case 0x607:
+    case OBJ_ID_EL07:
         costume = CoreSave.getCostumeNo();
         switch (costume) {
         case 0:
@@ -239,7 +239,7 @@ static int getCostumeModelId(int id) {
             }
         }
         break;
-    case 0x625:
+    case OBJ_ID_EL25:
         if (event == 0x34) {
             model = 0x62B;
         }
@@ -803,7 +803,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
     }
 
     switch (id) {
-    case 0x600: {
+    case OBJ_ID_EL00: {
         pPl = Getplayer();
         pl01 *pJacket = (pl01 *)GetJacket();
         if (!pJacket) {
@@ -1228,7 +1228,7 @@ void cEventActor::ExtraRelease(int no) {
 
     switch (pWork->m_Id) {
     case OBJ_ID_PL00:
-    case 0x600:
+    case OBJ_ID_EL00:
         if (pWork->m_pChild) {
             pJacket = (pl01 *)pWork->m_pChild;
             hangJacket(pJacket, pWork->m_pChildParent);
@@ -1253,7 +1253,7 @@ void cEventActor::ExtraRelease(int no) {
             pPaper->setParent((cGameObj *)pWork->m_pChildParent, 2, pos, rot);
         }
         break;
-    case 0x605:
+    case OBJ_ID_EL05:
         if (pWork->m_pChild) {
             pJacket = (pl01 *)pWork->m_pChild;
             hangJacket(pJacket, pWork->m_pChildParent);
@@ -1264,7 +1264,7 @@ void cEventActor::ExtraRelease(int no) {
     case 0x60A:
     case 0x615:
     case 0x61A:
-    case 0x625:
+    case OBJ_ID_EL25:
         if (pWork->m_pChild) {
             ReleaseObj(pWork->m_pChild);
         }

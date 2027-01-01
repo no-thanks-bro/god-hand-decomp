@@ -37,7 +37,7 @@ void cR407::openShutter() {
     }
     cVec move0(0.0f, 3.0f, 0.0f);
     cVec move1(0.0f, 1.5f, 0.0f);
-    Snd.SeCall(SE_BLK_2, 0xBA, *shutter0, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_2, 186, *shutter0, 0, 0, 0, 0);
     cOmSub sub0;
     cOmSub sub1;
     sub0.initMove1_pos(shutter0, -1, 45, move0, 0.2f, 0.2f);

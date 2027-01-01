@@ -24,13 +24,13 @@ int cOm44::Initialize() {
     }
 
     initHp(1);
-    m_DamageEffType = eEffDataType_0;
+    m_DamageEffType = eEffDataType_Core;
     m_DamageEffId = eEffId_0;
     m_DamageSe = -1;
     setPieceList(m_Piece, PIECE_NUM);
-    m_BreakEffId = eEffId_17;
+    m_BreakEffId = eEffId_11;
     m_BreakSe = 46;
-    m_BreakEffType = eEffDataType_0;
+    m_BreakEffType = eEffDataType_Core;
     cOmScrfix::Initialize();
     return 1;
 }

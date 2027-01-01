@@ -56,7 +56,16 @@ enum eBgmPt {
 enum eBgmReqNo {
     BGM_REQ_ROOM = -2, /* GUESS: the name; in the jukebox: the music of the room goes on */
     BGM_REQ_NONE = -1, /* GUESS */
-    BGM_REQ_0
+    BGM_REQ_0,
+    /* the casino. GUESS: the names */
+    BGM_REQ_DOG_RACE = 35,
+    BGM_REQ_DOG_RACE_LOSE = 36,
+    BGM_REQ_DOG_RACE_WIN = 37,
+    BGM_REQ_CARD_LOSE = 40,
+    BGM_REQ_CARD_WIN = 41,
+    BGM_REQ_SLOT = 49,
+    BGM_REQ_SLOT_WIN = 50, /* of 777 and the treasure */
+    BGM_REQ_SLOT_BAR = 51
 };
 
 class cBgm;

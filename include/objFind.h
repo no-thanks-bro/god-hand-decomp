@@ -6,7 +6,7 @@
 
 class cObj;
 
-/* GUESS: the name; pos NULL: the first one; a distance below 0: however far away. NULL: there is none */
+/* GUESS: the name; pos 0: the first one; a distance below 0: however far away. 0: there is none */
 cObj *getNearestObj(int id, const cVec *pos, f32 distance);
 
 #endif

@@ -96,8 +96,8 @@ void cOl1f::R0_break() {
     case BREAK_INIT: {
         cVec pos;
         pos = *getPos();
-        SetEffectPos(eEffDataType_0, eEffId_CB, 0, pos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_2, 0x2E, *this, 0, 0, 0, 0);
+        SetEffectPos(eEffDataType_Core, eEffId_CB, 0, pos, 1.0f, -1);
+        Snd.SeCall(SE_BLK_2, 46, *this, 0, 0, 0, 0);
         setAllPiece();
         breakCommon();
         m_Timer = 30;

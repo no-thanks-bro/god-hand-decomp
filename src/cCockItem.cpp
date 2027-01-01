@@ -10,7 +10,7 @@ void cCockItem::systemInit() {
     for (u16 i = 0; i < WORK_NUM; i++) {
         m_pWork[i] = m_ID.getIDWork(i);
     }
-    m_pTicketData = NULL;
+    m_pTicketData = 0;
 }
 
 void cCockItem::roomInit() {
@@ -19,7 +19,7 @@ void cCockItem::roomInit() {
 
 void cCockItem::roomExit() {
     if (m_pTicketData) {
-        m_pTicketData = NULL;
+        m_pTicketData = 0;
     }
 }
 
@@ -31,7 +31,7 @@ void cCockItem::LoadTicket() {
     IDManager->getLocalFileName(path, "iditem", -1);
     m_DvdId = Dvd.ReadAlloc(path, &m_pTicketData, RoomHeap, DVD_ID_NONE, 0, 0, 0);
     Dvd.CheckWait(m_DvdId);
-    IDSys->pManager->setIDData(ID_DATA_TICKET, (unsigned int *)m_pTicketData);
+    IDSys->pManager->setIDData(ID_DATA_TICKET, (u32 *)m_pTicketData);
     m_TicketID.initialize(ID_DATA_TICKET, ID_NO_NONE);
     m_TicketID.startAnim();
 }

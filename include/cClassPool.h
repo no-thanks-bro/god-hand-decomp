@@ -29,7 +29,7 @@ public:
 template <class T>
 void cClassPool<T>::release() {
     T *pNext;
-    for (T *p = (T *)next(NULL); p; p = pNext) {
+    for (T *p = (T *)next(0); p; p = pNext) {
         pNext = (T *)next(p);
         p->~T();
     }
@@ -55,7 +55,7 @@ template <class T>
 T *cClassPool<T>::create() {
     void *p = alloc();
     if (!p) {
-        return NULL;
+        return 0;
     }
     m_FreeNum--;
     if (m_FreeNum < m_FreeMin) {

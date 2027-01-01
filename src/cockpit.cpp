@@ -101,7 +101,7 @@ void cCockpit::move() {
         m_Scroll.setFlag2();
     }
     if (bitCk(&Sys.m_Flag584, cSys::FLAG584_SEPIA)) {
-        ScrDraw->clearZ((eOtType)6, 5);
+        ScrDraw->clearZ(OT_TYPE_6, 5);
     }
 }
 

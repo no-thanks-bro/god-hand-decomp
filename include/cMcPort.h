@@ -35,9 +35,9 @@ public:
     int SearchDir(const char *name, bool isWait); /* name 0: the one of the saved game */
     int GetFileSizeCmd(const char *name, bool isWait); /* the answer goes to m_Dir */
     int Mkdir(const char *name, bool isWait);
-    int ReadFile(int fd, void *buf, unsigned int size, bool isWait);
+    int ReadFile(int fd, void *buf, u32 size, bool isWait);
     int Rename(const char *oldName, const char *newName, bool isWait);
-    int WriteFile(int fd, void *buf, unsigned int size, bool isWait);
+    int WriteFile(int fd, void *buf, u32 size, bool isWait);
     int Seek(int fd, int offset, int mode, bool isWait);
     int Format(bool isWait);
     int GetEntSpace(const char *name, bool isWait);

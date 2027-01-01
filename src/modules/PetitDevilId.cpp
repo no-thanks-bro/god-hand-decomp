@@ -233,7 +233,7 @@ void PetitDevilId::ExecFight() {
                 m_Work2[ID2_FIGHT_LIGHT].SetColorAnimNormal(to, 10);
                 m_Work2[ID2_FIGHT].SetScaleAnimNormal(1.0f, 2.5f, 10);
                 m_Work2[ID2_FIGHT_LIGHT].SetScaleAnimNormal(1.0f, 2.0f, 10);
-                Snd.SeCall(SE_BLK_2, 0x105, pCamWork->m_Pos.v, 0, 0);
+                Snd.SeCall(SE_BLK_2, 261, pCamWork->m_Pos.v, 0, 0);
                 m_FightTimer = 10;
                 m_FightStep++;
             } else {

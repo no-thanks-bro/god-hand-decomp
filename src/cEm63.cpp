@@ -174,7 +174,7 @@ void cEm63::checkDamage() {
     Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
     cParts *pParts = getParts(4);
     if (pParts) {
-        SetEffectPos((eEffDataType)0x58, (eEffId)0x10, 0, *pParts->m_pPos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
     }
     m_MutekiTime = 3.0f;
     setHp(0);
@@ -257,10 +257,10 @@ void cEm63::R1_move_shoot() {
         m_Rno3 = irand() & 1;
         if (m_Rno3) {
             SetMotion(this, DATA(6), DATA(7), 5, 0.0f, 0, 0);
-            SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)30, 0, eEspEraseMode_2, m_pWeapon);
+            SetMotionEffect(this, eEffDataType_Em64, eEffId_1E, 0, eEspEraseMode_2, m_pWeapon);
         } else {
             SetMotion(this, DATA(8), DATA(9), 5, 0.0f, 0, 0);
-            SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)31, 0, eEspEraseMode_2, m_pWeapon);
+            SetMotionEffect(this, eEffDataType_Em64, eEffId_1F, 0, eEspEraseMode_2, m_pWeapon);
         }
         m_WorkI[0] = 1;
         m_WorkTime[0] = 0.0f;
@@ -337,7 +337,7 @@ void cEm63::R1_move_catch21() {
     switch (m_Rno2) {
     case 0:
         SetMotion(this, DATA(10), DATA(11), 5, 0.0f, 0, 0);
-        SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)28, 0, eEspEraseMode_2, m_pWeapon);
+        SetMotionEffect(this, eEffDataType_Em64, eEffId_1C, 0, eEspEraseMode_2, m_pWeapon);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -505,7 +505,7 @@ void cEm63::R1_move_catched37() {
                 pos.y = fRand1_1() * 0.1f + 0.1f;
                 pos.z = fRand0_1() * 0.1f + 0.2f;
                 pos *= pParts->m_Mtx;
-                SetEffectPos((eEffDataType)0, (eEffId)0x4F, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_4F, 0, pos, 1.0f, -1);
             }
         }
         if (pEm) {

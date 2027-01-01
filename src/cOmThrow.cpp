@@ -118,7 +118,7 @@ void cOmThrow::R1_throw() {
         m_Rno2++;
     case 1:
         if (pRoot) {
-            pRoot->m_Rot.x += rate * (50.0f * PI / 180.0f);
+            pRoot->m_Rot.x += rate * RAD(50.0f);
         }
         *m_pPos += m_ThrowSpeed * rate;
         if (m_StraightTime > 0.0f) {
@@ -176,7 +176,7 @@ void cOmThrow::R1_fall() {
         m_Rno2++;
     case 1:
         if (pRoot) {
-            pRoot->m_Rot.x += rate * (50.0f * PI / 180.0f);
+            pRoot->m_Rot.x += rate * RAD(50.0f);
         }
         *m_pPos += m_ThrowSpeed * rate;
         m_ThrowSpeed.y -= rate * 0.013f;
@@ -208,7 +208,7 @@ void cOmThrow::R1_discard() {
         m_Rno2++;
     case 1:
         if (pRoot) {
-            pRoot->m_Rot.x += rate * (50.0f * PI / 180.0f);
+            pRoot->m_Rot.x += rate * RAD(50.0f);
         }
         *m_pPos += m_ThrowSpeed * rate;
         m_ThrowSpeed.y -= rate * 0.013f;
@@ -301,8 +301,8 @@ void cOmThrow::ckWaterSplash() {
         AK_HIT_INFO *pInfo;
         if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
             if (pInfo->m_Flag & AK_HIT_INFO::FLAG_WATER) {
-                SetEffectPos(eEffDataType_0, (eEffId)0x55, 0, hit, 1.0f, -1);
-                Snd.SeCall(SE_BLK_2, 0x50, *m_pPos, 0, 0);
+                SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
+                Snd.SeCall(SE_BLK_2, 80, *m_pPos, 0, 0);
                 m_IsSplash = 1;
             }
         }

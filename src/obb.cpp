@@ -76,7 +76,7 @@ int SphereTriangle(const cVec &pos, f32 radius, const cVec &a, const cVec &b, co
     }
     TriangleGetNearestPos(nearest, pos, a, b, c);
     if (getDistSq(pos, nearest) <= radiusSq) {
-        if (pNearest != NULL) {
+        if (pNearest != 0) {
             *pNearest = nearest;
         }
         return 1;
@@ -99,7 +99,7 @@ int SphereSquare(const cVec &pos, f32 radius, const cVec &a, const cVec &b, cons
         dist = dist2;
     }
     if (dist <= radius * radius) {
-        if (pNearest != NULL) {
+        if (pNearest != 0) {
             *pNearest = nearest;
         }
         return 1;
@@ -118,7 +118,7 @@ int LinePlane(const cVec &from, const cVec &to, const cVec &normal, const cVec &
     }
     f32 rate = height / speed;
     if (rate >= 0.0f && rate <= 1.0f) {
-        if (pHit != NULL) {
+        if (pHit != 0) {
             *pHit = from + dir * rate;
         }
         return 1;
@@ -215,7 +215,7 @@ int LineTriangle(const cVec &from, const cVec &to, const cVec *pPos, cVec *pHit)
     if (!LinePlane(from, to, normal, pPos[0], &hit) || !isInsideTriangle(pPos, hit)) {
         return 0;
     }
-    if (pHit != NULL) {
+    if (pHit != 0) {
         *pHit = hit;
     }
     return 1;
@@ -226,7 +226,7 @@ int LineSquare(const cVec &from, const cVec &to, const cVec *pPos, const cVec &n
     if (!LinePlane(from, to, normal, pPos[0], &hit) || !isInsideSquare(pPos, hit)) {
         return 0;
     }
-    if (pHit != NULL) {
+    if (pHit != 0) {
         *pHit = hit;
     }
     return 1;
@@ -426,7 +426,7 @@ int LineSphere(const cVec &from, const cVec &to, const cVec &pos, f32 radius, cV
     if (length < 0.0f) {
         length = 0.0f;
     }
-    if (pHit != NULL) {
+    if (pHit != 0) {
         *pHit = from + dir * length;
     }
     return 1;

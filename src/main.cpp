@@ -686,7 +686,7 @@ void setDispEnv() {
     (p)->clutNum = 0; \
     (p)->w = DisplayW(); \
     (p)->h = DisplayH(); \
-    (p)->pImage = NULL; \
+    (p)->pImage = 0; \
     *(u64 *)&(p)->tex0 = SCE_GS_SET_TEX0(addr, (DisplayW() + 63) / 64, psm, Tim2GetLog2(DisplayW()), th, 1, 0, 0, 0, 0, 0, 0); \
     (p)->tex1 = 0
 
@@ -911,7 +911,7 @@ void BootMovieTask() {
 
 void drawScaledPicture() {
     u64 *pPacket = (u64 *)Gp_alloc(0xA10);
-    if (pPacket == NULL) {
+    if (pPacket == 0) {
         return;
     }
     u64 *p = pPacket;
@@ -968,7 +968,7 @@ void drawScaledPicture() {
         PUT_REG(p, SCE_GS_SET_UV((i + 1) * 64 * 16 + 8, DISPLAY_OUT_H * 16 + 8), SCE_GS_UV);
         PUT_REG(p, SCE_GS_SET_XYZ(((i + 1) * 64 + centerX - DISPLAY_W / 2) * 16, (DISPLAY_TOP + DISPLAY_OUT_H) * 16 + FLICKER_OFS, 0xFFFF), SCE_GS_XYZ2);
     }
-    OtManager.add((eOtType)9, 1, pPacket);
+    OtManager.add(OT_TYPE_9, 1, pPacket);
 }
 
 void bootStep1() {

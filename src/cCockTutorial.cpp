@@ -3,7 +3,7 @@
 #include "memory.h"
 
 void cCockTutorial::systemInit() {
-    m_pIDData = NULL;
+    m_pIDData = 0;
     m_MessNo = MESS_NONE;
 }
 
@@ -13,7 +13,7 @@ void cCockTutorial::roomInit() {
         IDManager->getLocalFileName(path, "idTutorial", -1);
         m_DvdId = Dvd.ReadAlloc(path, &m_pIDData, RoomHeap, DVD_ID_NONE, 0, 0, 0);
         Dvd.CheckWait(m_DvdId);
-        IDSys->pManager->setIDData(ID_DATA_TUTORIAL, (unsigned int *)m_pIDData);
+        IDSys->pManager->setIDData(ID_DATA_TUTORIAL, (u32 *)m_pIDData);
         m_ID.initialize(ID_DATA_TUTORIAL, (eIdNo)0);
         m_ID.setPackedMessData(ID_DATA_TUTORIAL, ID_NO_TUTORIAL_MESS);
     }
@@ -34,7 +34,7 @@ void cCockTutorial::roomInit() {
 void cCockTutorial::roomExit() {
     if (m_pIDData) {
         m_Step = STEP_OFF;
-        m_pIDData = NULL;
+        m_pIDData = 0;
         m_MessNo = MESS_NONE;
     }
 }

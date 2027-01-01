@@ -166,7 +166,7 @@ void cOm46::R0_break() {
         if (mtx) {
             cVec pos;
             MtxGetTrans(pos, *mtx);
-            SetEffectPos(eEffDataType_0, eEffId_7, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_7, 0, pos, 1.0f, -1);
             Snd.SeCall(SE_BLK_2, 4, *this, 0, 0, 0, 0);
         }
         int broken = 0;

@@ -71,7 +71,7 @@ void cOm4f::R0_wait() {
         pos.y = posPl.y;
         cVec vec = pos - posPl;
         if (height < 2.0f && vec.magnitudeSq() < 1.5f * 1.5f) {
-            if (Dest_ck(posPl, Getplayer()->getRot()->y, pos, 75.0f * (PI / 180.0f))) {
+            if (Dest_ck(posPl, Getplayer()->getRot()->y, pos, RAD(75.0f))) {
                 if (!isOpen()) {
                     g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_SWITCH_ON, ACT_BTN_TYPE_0, (void *)actOpen, this, ACT_FUNC_CALL);
                 } else {
@@ -97,7 +97,7 @@ void cOm4f::R0_open() {
         m_Rno3 = 0;
     case MOVE_WAIT:
         if (m_Timer < 0) {
-            Snd.SeCall(SE_BLK_2, 0x85, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_2, 133, -1, -1, 0, 0);
             m_Rno1 = MOVE_MOVE;
             m_Rno2 = 0;
             m_Rno3 = 0;
@@ -145,7 +145,7 @@ void cOm4f::R0_close() {
         m_Rno3 = 0;
     case MOVE_WAIT:
         if (m_Timer < 0) {
-            Snd.SeCall(SE_BLK_2, 0x85, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_2, 133, -1, -1, 0, 0);
             m_Rno1 = MOVE_MOVE;
             m_Rno2 = 0;
             m_Rno3 = 0;

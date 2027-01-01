@@ -266,18 +266,18 @@ int hitCkCylinderY(const cVec *center, const cVec *pos, f32 radius, f32 height, 
 
 cObj *getNearestObj(int id, const cVec *pos, f32 distance) {
     cObj **p;
-    if (pos == NULL) {
+    if (pos == 0) {
         for (p = objArray.begin(); p != objArray.end(); p++) {
             if ((*p)->m_Id == id && !((*p)->m_ModelFlag & 0xE0000000)) {
                 return *p;
             }
         }
-        return NULL;
+        return 0;
     }
     cObj *near;
     if (distance >= 0.0f) {
         f32 min = distance;
-        near = NULL;
+        near = 0;
         for (p = objArray.begin(); p != objArray.end(); p++) {
             if ((*p)->m_Id == id && !((*p)->m_ModelFlag & 0xE0000000)) {
                 f32 length = capVu0LengthAB(*pos, *(*p)->m_pPos);
@@ -289,7 +289,7 @@ cObj *getNearestObj(int id, const cVec *pos, f32 distance) {
         }
     } else {
         f32 min = -1.0f;
-        near = NULL;
+        near = 0;
         for (p = objArray.begin(); p != objArray.end(); p++) {
             if ((*p)->m_Id == id && !((*p)->m_ModelFlag & 0xE0000000)) {
                 f32 length = capVu0LengthAB(*pos, *(*p)->m_pPos);
@@ -411,18 +411,18 @@ f32 getFloorHeight(const cVec &pos) {
     cVec hit;
     from.y += 1.0f;
     from.y -= 50.0f;
-    if (ChkLine(from, to, &hit, NULL, 2, 0, NULL, 0, NULL, NULL, 0, NULL, true) == 1) {
+    if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
         return hit.y;
     }
     return pos.y;
 }
 
 void setEscapeActBtn() {
-    g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_ESCAPE, ACT_BTN_TURN, NULL, NULL, ACT_FUNC_CALL);
+    g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_ESCAPE, ACT_BTN_TURN, 0, 0, ACT_FUNC_CALL);
 }
 
 void setMashActBtn() {
-    g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_MASH, ACT_BTN_DOWN, NULL, NULL, ACT_FUNC_CALL);
+    g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_MASH, ACT_BTN_DOWN, 0, 0, ACT_FUNC_CALL);
 }
 
 /* the player stands at the place, or he looks at it from near */
@@ -437,7 +437,7 @@ static bool isPlayerAt(const cVec &pos) {
     }
     f32 diff = Turn_dest(*pl->m_pPos, pl->m_Rot.y, pos, PI);
     diff = absV(diff);
-    if (diff < 15.0f * PI / 180.0f) {
+    if (diff < RAD(15.0f)) {
         return true;
     }
     return false;
@@ -486,7 +486,7 @@ static void actPickUpItem(cOmItem *pItem) {
 void SetActionKickBomb() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_KICK, ACT_BTN_TYPE_0, (void *)actKickBomb, NULL, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_KICK, ACT_BTN_TYPE_0, (void *)actKickBomb, 0, ACT_FUNC_CALL);
     }
 }
 
@@ -500,7 +500,7 @@ static void actKickBomb() {
 void SetActionClearFire() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_STOMP, ACT_BTN_TYPE_0, (void *)actClearFire, NULL, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_11, ACT_TYPE_STOMP, ACT_BTN_TYPE_0, (void *)actClearFire, 0, ACT_FUNC_CALL);
     }
 }
 
@@ -532,9 +532,9 @@ void SetActionTakeWeapon(const cVec &pos) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         if (isPlayerAt(pos)) {
-            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actTakeWeapon, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actTakeWeapon, 0, ACT_FUNC_CALL);
         } else {
-            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actTakeWeapon, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actTakeWeapon, 0, ACT_FUNC_CALL);
         }
     }
 }
@@ -550,7 +550,7 @@ static void actTakeWeapon() {
 void SetActionCreateWeapon() {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
-        g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actCreateWeapon, NULL, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PICK_UP, ACT_BTN_TYPE_0, (void *)actCreateWeapon, 0, ACT_FUNC_CALL);
     }
 }
 
@@ -566,9 +566,9 @@ void SetActionTakeNextWeapon(const cVec &pos) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         if (isPlayerAt(pos)) {
-            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PULL_OUT, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_PULL_OUT, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, 0, ACT_FUNC_CALL);
         } else {
-            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PULL_OUT, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_PULL_OUT, ACT_BTN_TYPE_0, (void *)actTakeNextWeapon, 0, ACT_FUNC_CALL);
         }
     }
 }
@@ -585,9 +585,9 @@ void SetActionTakeThrowObj(const cVec &pos) {
     cPlBase *pl = Getplayer();
     if (IS_ACT_ENABLE(pl)) {
         if (isPlayerAt(pos)) {
-            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_CARRY, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_8, ACT_TYPE_CARRY, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, 0, ACT_FUNC_CALL);
         } else {
-            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_CARRY, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_7, ACT_TYPE_CARRY, ACT_BTN_TYPE_0, (void *)actTakeThrowObj, 0, ACT_FUNC_CALL);
         }
     }
 }
@@ -696,12 +696,12 @@ void SetActionJumpUp() {
     if (IS_ACT_ENABLE(pl) && g_SceAt.getJumpUpPoint(*pl->m_pPos, &to, &ang)) {
         f32 diff = Turn_dest_dir(pl->m_Rot.y, ang, PI);
         diff = absV(diff);
-        if (diff > 75.0f * (PI / 180.0f)) {
+        if (diff > RAD(75.0f)) {
             return;
         }
         ((pl00 *)pl)->m_ActionPos = to;
         ((pl00 *)pl)->m_ActionAngY = ang;
-        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_JUMP_UP, ACT_BTN_TYPE_0, (void *)actJumpUp, NULL, ACT_FUNC_CALL);
+        g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_JUMP_UP, ACT_BTN_TYPE_0, (void *)actJumpUp, 0, ACT_FUNC_CALL);
     }
 }
 
@@ -728,7 +728,7 @@ void SetActionJumpDown() {
         from *= pl->m_Mtx;
         to *= pl->m_Mtx;
         AK_HIT_INFO *pInfo;
-        if (ChkLine(from, to, &hit, &normal, 1, 0, &pInfo, 1, NULL, NULL, 0, NULL, true) && (pInfo->m_Flag & 0x20)) {
+        if (ChkLine(from, to, &hit, &normal, 1, 0, &pInfo, 1, 0, 0, 0, 0, true) && (pInfo->m_Flag & 0x20)) {
             cMatrix mtx;
             cVec pos;
             f32 ang = capVu0Atan2(-normal.x, -normal.z);
@@ -741,7 +741,7 @@ void SetActionJumpDown() {
             pos.y = pl->m_pPos->y;
             ((pl00 *)pl)->m_ActionPos = pos;
             ((pl00 *)pl)->m_ActionAngY = ang;
-            g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_JUMP_DOWN, ACT_BTN_TYPE_0, (void *)actJumpDown, NULL, ACT_FUNC_CALL);
+            g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_JUMP_DOWN, ACT_BTN_TYPE_0, (void *)actJumpDown, 0, ACT_FUNC_CALL);
         }
     }
 }
@@ -819,7 +819,7 @@ void SetActionCatch(cEm00 *pEm) {
             to = *pEm->getLockOnPos();
             from.y += 0.5f;
             to.y += 0.5f;
-            if (ChkLine(from, to, NULL, NULL, 7, 0, NULL, 0, NULL, NULL, 0, NULL, true)) {
+            if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
                 return;
             }
             break;
@@ -1113,12 +1113,12 @@ cOmWeapon *searchWeapon(const cVec &pos, f32 range, int all) {
         to = *pWeapon->m_pPos;
         from.y += 0.5f;
         to.y += 0.5f;
-        if (ChkLine(from, to, NULL, NULL, 7, 0, NULL, 0, NULL, NULL, 0, NULL, true)) {
+        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
             continue;
         }
         return pWeapon;
     }
-    return NULL;
+    return 0;
 }
 
 f32 getGroundHeight(const cVec &pos) {
@@ -1130,7 +1130,7 @@ f32 getGroundHeight(const cVec &pos) {
     to = pos;
     from.y += 0.5f;
     to.y -= 20.0f;
-    if (ChkLine(from, to, &hit, NULL, 2, 0, NULL, 0, NULL, NULL, 0, NULL, true) == 1) {
+    if (ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
         height = hit.y;
     }
     return height;

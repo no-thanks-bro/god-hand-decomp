@@ -49,7 +49,7 @@ void cR800::startEvent8B() {
 
 void cR800::execGondola() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
-    Snd.SeCall(SE_BLK_2, 0x10E, -1, -1, 0, 0);
+    Snd.SeCall(SE_BLK_2, 270, -1, -1, 0, 0);
     Sce()->setCam("A00");
     ((pl00 *)Getplayer())->setEventWait();
     pl00 *pl = (pl00 *)Getplayer();

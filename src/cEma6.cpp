@@ -1148,13 +1148,13 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
     default:
         pos.set(0.2f, -0.03f, 0.3f);
         rot.x = 0.0f;
-        rot.y = 20.0f * (PI / 180.0f);
+        rot.y = RAD(20.0f);
         rot.z = 0.0f;
         break;
     case OBJ_ID_OM63:
         pos.set(0.3f, -0.07f, 0.6f);
         rot.x = 0.0f;
-        rot.y = 20.0f * (PI / 180.0f);
+        rot.y = RAD(20.0f);
         rot.z = 0.0f;
         break;
     case OBJ_ID_OM66:
@@ -1274,7 +1274,7 @@ void cEma6::attachWeapon(cOmWeapon *pWeapon, int place) {
         pos.set(-0.36f, 0.43f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
-        rot.z = 40.0f * (PI / 180.0f);
+        rot.z = RAD(40.0f);
         break;
     case PLACE_BOOMERANG_HAND:
         parts = PARTS_HAND_R;
@@ -1293,9 +1293,9 @@ void cEma6::attachWeapon(cOmWeapon *pWeapon, int place) {
     case PLACE_HAT_HAND:
         parts = PARTS_HAND_R;
         pos.set(0.18f, -0.05f, 0.12f);
-        rot.x = -165.0f * (PI / 180.0f);
-        rot.y = -54.0f * (PI / 180.0f);
-        rot.z = 134.0f * (PI / 180.0f);
+        rot.x = RAD(-165.0f);
+        rot.y = RAD(-54.0f);
+        rot.z = RAD(134.0f);
         break;
     case PLACE_HEAD:
         pos.set(0.0f, 0.0f, 0.0f);
@@ -1330,7 +1330,7 @@ void cEma6::attachWeapon(cOmWeapon *pWeapon, int place) {
         pos.set(0.01f, 0.15f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
-        rot.z = 35.0f * (PI / 180.0f);
+        rot.z = RAD(35.0f);
         break;
     case PLACE_HAND:
         parts = PARTS_HAND_R;

@@ -39,7 +39,7 @@ void cOl22::R0_open() {
         if (m_IsOpen == true) {
             break;
         }
-        cVec ang(-90.0f * (PI / 180.0f), 0.0f, 0.0f);
+        cVec ang(RAD(-90.0f), 0.0f, 0.0f);
         m_Sub.initMove1_ang(this, 0, 90, ang, 0.2f, 0.0f, 0);
         m_Sub.setVibration(5, 5, 2.0f, 0.5f, 2.0f);
         m_Timer = 7;
@@ -52,13 +52,13 @@ void cOl22::R0_open() {
             m_Rno1 = MOVE_TURN;
             m_Rno2 = 0;
             m_Rno3 = 0;
-            Snd.SeCall(SE_BLK_2, 0x1F, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_2, 31, -1, -1, 0, 0);
         }
         m_Timer--;
         break;
     case MOVE_TURN:
         if (!m_Sub.move()) {
-            Snd.SeCall(SE_BLK_2, 0x20, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_2, 32, -1, -1, 0, 0);
             m_IsOpen = true;
             m_IsMove = false;
             m_Timer = 15;
@@ -89,7 +89,7 @@ void cOl22::R0_close() {
             m_Rno3 = 0;
             break;
         }
-        cVec ang(90.0f * (PI / 180.0f), 0.0f, 0.0f);
+        cVec ang(RAD(90.0f), 0.0f, 0.0f);
         m_Sub.initMove1_ang(this, 0, 90, ang, 0.2f, 0.0f, 0);
         m_Sub.setVibration(5, 5, 2.0f, 0.5f, 2.0f);
         m_Timer = 7;
@@ -144,7 +144,7 @@ void cOl22::setOpen() {
 void cOl22::setOpenFix() {
     if (m_IsOpen == false) {
         if (getParts(0)) {
-            getParts(0)->m_Rot.set(-90.0f * (PI / 180.0f), 0.0f, 0.0f);
+            getParts(0)->m_Rot.set(RAD(-90.0f), 0.0f, 0.0f);
         }
         m_IsOpen = true;
         m_IsMove = false;
@@ -158,7 +158,7 @@ void cOl22::setOpenFix() {
 void cOl22::setCloseFix() {
     if (m_IsOpen == true) {
         if (getParts(1)) {
-            getParts(1)->m_Rot.set(90.0f * (PI / 180.0f), 0.0f, 0.0f);
+            getParts(1)->m_Rot.set(RAD(90.0f), 0.0f, 0.0f);
         }
         m_IsOpen = false;
         m_IsMove = false;

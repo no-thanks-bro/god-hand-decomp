@@ -45,6 +45,6 @@ void cOl02::Move() {
 
 void cOl02::setBreakEffect() {
     if (m_BreakEffId) {
-        SetEffect(m_BreakEffType, m_BreakEffId, this, 0, -1, (cObj *)-1);
+        SetEffect(m_BreakEffType, m_BreakEffId, this, 0, -1, EFF_OWNER_SAME);
     }
 }

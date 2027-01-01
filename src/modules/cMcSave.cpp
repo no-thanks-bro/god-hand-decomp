@@ -1293,16 +1293,16 @@ void cMcSave::makeIconSys() {
             digit[m_Second / 10], digit[m_Second % 10]);
 }
 
-int cMcSave::saveDataCheck(void *pData0, void *pData1, unsigned int size) {
-    unsigned int byteNum = size % 4;
+int cMcSave::saveDataCheck(void *pData0, void *pData1, u32 size) {
+    u32 byteNum = size % 4;
     u32 *pWord0 = (u32 *)pData0;
     u32 *pWord1 = (u32 *)pData1;
-    for (unsigned int i = 0; i < size / 4; i++) {
+    for (u32 i = 0; i < size / 4; i++) {
         if (*pWord0++ != *pWord1++) {
             return false;
         }
     }
-    for (unsigned int i = 0; i < byteNum; i++) {
+    for (u32 i = 0; i < byteNum; i++) {
         if (*((u8 *)pWord0)++ != *((u8 *)pWord1)++) {
             return false;
         }

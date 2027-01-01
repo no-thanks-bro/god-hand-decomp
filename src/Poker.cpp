@@ -875,7 +875,7 @@ void Poker::StepJudge() {
         Snd.SetBgmState(BGM_STATE_2);
         SetStep(STEP_WIN);
     } else {
-        Snd.BgmEventStart((eBgmReqNo)BGM_CARD_LOSE, 0, 0);
+        Snd.BgmEventStart(BGM_REQ_CARD_LOSE, 0, 0);
         SetStep(STEP_LOSE);
     }
 }
@@ -1418,7 +1418,7 @@ void Poker::StepDoubleLose() {
         break;
     case SUB_DOUBLE_LOSE_RESULT:
         if (IsWaitEnd()) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_LOSE, 0, 0);
+            Snd.BgmEventStart(BGM_REQ_CARD_LOSE, 0, 0);
             m_Double.SetResultMove(PokerDoubleId::RESULT_LOSE, POKER_MOVE_FADE);
             m_Wait = 30;
             m_SubStep++;

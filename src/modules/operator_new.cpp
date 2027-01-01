@@ -1,11 +1,11 @@
 #include <new>
 #include "memory.h"
 
-void *operator new(unsigned int size) {
+void *operator new(u32 size) {
     return _MemoryAlloc(size, 16, *MemDefalutHeapPtr);
 }
 
-void *operator new[](unsigned int size) {
+void *operator new[](u32 size) {
     return _MemoryAlloc(size, 16, *MemDefalutHeapPtr);
 }
 

@@ -78,19 +78,19 @@ void cR806::checkBattle() {
         displayScrollLayer(31, true);
     }
     Snd.SetBgmState(BGM_STATE_1);
-    SetEffect(eEffDataType_1, eEffId_1, 0, 0, -1, (cObj *)0xffffffff);
-    int se = Snd.SeCall(SE_BLK_2, 0x109, -1, -1, 0, 0);
+    SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
+    int se = Snd.SeCall(SE_BLK_2, 265, -1, -1, 0, 0);
     cEmWrap boss(0);
     while (boss.GetVital() > boss.GetVitalMax() / 2) {
         Sce()->sleep(1);
     }
-    KillEffect(eEffDataType_1, eEffId_1, (eEspEraseMode)2);
+    KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
     if (se != 0) {
         Snd.SeStop((eSndId)se);
     }
-    Event.playStartWait(0x8a);
-    SetEffect(eEffDataType_1, eEffId_1, 0, 0, -1, (cObj *)0xffffffff);
-    Snd.SeCall(SE_BLK_2, 0x109, -1, -1, 0, 0);
+    Event.playStartWait(0x8A);
+    SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
+    Snd.SeCall(SE_BLK_2, 265, -1, -1, 0, 0);
     if (g_EmManage.GetEm(boss.m_No)) {
         g_EmManage.GetEm(boss.m_No)->offSunglass(true);
     }

@@ -18,7 +18,7 @@ cRel::cRel() {
     m_Linked = 0;
 }
 
-unsigned char cRel::load(char *path) {
+u8 cRel::load(char *path) {
     Dvd.CheckSleep(Dvd.ReadAlloc(path, &m_pImage, RoomHeap, DVD_ID_NONE, 0, 0, 0));
     m_Linked = link();
     if (!m_Linked) {
@@ -39,7 +39,7 @@ void cRel::unlinkFree() {
     m_pImage = 0;
 }
 
-unsigned char cRel::linkNoAlloc(void *image) {
+u8 cRel::linkNoAlloc(void *image) {
     m_pImage = image;
     m_Linked = link();
     if (!m_Linked) {
@@ -54,7 +54,7 @@ void cRel::unlinkNoFree() {
     m_pImage = 0;
 }
 
-unsigned char cRel::link() {
+u8 cRel::link() {
     return snDllLoaded(m_pImage, 0) == 0;
 }
 
@@ -66,7 +66,7 @@ void cRelSys::init() {
     snInitDllSystem(0);
 }
 
-void cRelSys::loadRoom(unsigned short room) {
+void cRelSys::loadRoom(u16 room) {
     SCE_ROOM_DATA *pData = Sce()->getRoomData(room);
     if (pData && pData->hasModule == 1) {
         int stage = room >> 8;
@@ -107,7 +107,7 @@ void cRelSys::unlinkRoom() {
     unlinkFree(REL_ROOM);
 }
 
-unsigned char cRelSys::load(char *path, eRelType type) {
+u8 cRelSys::load(char *path, eRelType type) {
     return m_Rel[type].load(path);
 }
 
@@ -117,7 +117,7 @@ void cRelSys::unlinkFree(eRelType type) {
     }
 }
 
-unsigned char cRelSys::linkNoAlloc(void *image, const char *path, eRelType type) {
+u8 cRelSys::linkNoAlloc(void *image, const char *path, eRelType type) {
     return m_Rel[type].linkNoAlloc(image);
 }
 

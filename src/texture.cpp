@@ -119,7 +119,7 @@ void cVram::beginFrame() {
 
 int cVram::loadStatic(void *pFile, int kind) {
     int no = -1;
-    if (pFile != NULL) {
+    if (pFile != 0) {
         if (kind == STATIC_TIM2) {
             Tim2Load(m_StaticNo, (TIM2_FILEHEADER *)pFile, m_StaticTbp, GetClutAddr(m_StaticClutNum));
             no = m_StaticNo;
@@ -150,7 +150,7 @@ int cVram::loadStatic(void *pFile, int kind) {
 s16 cVram::findPack(const void *pPack) {
     int num = TEX_WORK_NUM;
     int no = 0;
-    if (pPack == NULL) {
+    if (pPack == 0) {
         return 0;
     }
     do {

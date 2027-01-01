@@ -467,7 +467,7 @@ void cR409::checkFence1() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A01");
     g_EmSet.setEm(em0.m_No);
-    em0.setDropItem((eObjId)0xA5C);
+    em0.setDropItem((eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_GRANNY_SMACKER));
     Room()->m_CageMove1.addChild(g_EmManage.GetEm(em0.m_No));
     Room()->m_CageMove1.setReverse(false);
     em0.setSuspend(true);
@@ -506,7 +506,7 @@ void cR409::checkFence1() {
 void cR409::setBombWork(const cVec &pos, const cVec &vec) {
     if (m_BombNum < BOMB_NUM) {
         if (m_pBomb[m_BombNum]) {
-            SetEffectPos(eEffDataType_0, (eEffId)0x57, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_57, 0, pos, 1.0f, -1);
             cVec sePos(pos);
             Snd.SeCall(SE_BLK_2, 210, sePos, 0, 0);
             Snd.SeCall(SE_BLK_2, 211, sePos, 0, 0);

@@ -345,7 +345,7 @@ void cGame::gameLoop() {
     checkPath();
     if ((Sys.m_Key.m_Push & KEY_MENU_START) && canOpenSubScr() == true && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_NO_SUB_SCR) && !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_TITLE) &&
         !bitCk(Sys.m_Flag5e4, cSys::FLAG5E4_DOOR_JUMP) && !bitCk(Sys.m_StopFlag, cSys::STOP_KEY) && ((pl00 *)Getplayer())->CkSubScreen() == 1) {
-        SubScr->SubScrOn((eSubScrId)0, 0, 0);
+        SubScr->SubScrOn(SUB_SCR_MENU, 0, 0);
     }
     if (m_NoSubScrTime != 0) {
         m_NoSubScrTime--;

@@ -137,24 +137,24 @@ void pl03::checkDamage() {
             default: {
                 cParts *parts = getParts(4);
                 if (parts) {
-                    SetEffectPos((eEffDataType)0, (eEffId)3, 0, *parts->m_pPos, 1.0f, -1);
+                    SetEffectPos(eEffDataType_Core, eEffId_3, 0, *parts->m_pPos, 1.0f, -1);
                 }
                 break;
             }
             case 0x4A:
-                SetEffect((eEffDataType)0x58, (eEffId)0x2A, 0, 0, -1, (cObj *)0xFFFFFFFF);
+                SetEffect(eEffDataType_Em00, eEffId_2A, 0, 0, -1, EFF_OWNER_SAME);
                 if (em) {
                     Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x1F, -1, -1, 0, 0);
                 }
                 break;
             case 0x4B:
-                SetEffect((eEffDataType)0xA8, (eEffId)0xE, 0, 0, -1, (cObj *)0xFFFFFFFF);
+                SetEffect(eEffDataType_Em50, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
                 if (em) {
                     Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x1F, -1, -1, 0, 0);
                 }
                 break;
             case 0x4C:
-                SetEffect((eEffDataType)0x63, (eEffId)0xE, 0, 0, -1, (cObj *)0xFFFFFFFF);
+                SetEffect(eEffDataType_Em0b, eEffId_0E, 0, 0, -1, EFF_OWNER_SAME);
                 if (em) {
                     Snd.SeCall(SE_BLK_EM, GetSeqSEBase(em) + 0x1F, -1, -1, 0, 0);
                 }
@@ -383,7 +383,7 @@ void pl03::R1_appear() {
     switch (m_Rno2) {
     case 0:
         SetMotion(this, DATA(21), DATA(22), 0, 0.0f, 0, 0);
-        SetEffect((eEffDataType)0, (eEffId)0x51, this, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, eEffId_51, this, 0, -1, EFF_OWNER_SAME);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -408,7 +408,7 @@ void pl03::R1_damage() {
     switch (m_Rno2) {
     case 0:
         SetMotion(this, DATA(11), DATA(12), 1, 0.0f, 0, 0);
-        SetEffect((eEffDataType)0, (eEffId)0x52, this, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, eEffId_52, this, 0, -1, EFF_OWNER_SAME);
         pl->setVib(0);
         pl->clearMotionCam(0, 0);
         if (m_pDmgTake) {
@@ -445,7 +445,7 @@ void pl03::R1_die() {
         CoreSave.lowerGameLevel();
         pl->setVib(3);
         SetMotion(this, motion, seq, 2, 0.0f, 0, 0);
-        SetEffect((eEffDataType)0, (eEffId)0x53, this, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, eEffId_53, this, 0, -1, EFF_OWNER_SAME);
         m_DieTimer = 130;
         m_Rno2++;
     }

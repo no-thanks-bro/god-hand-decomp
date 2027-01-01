@@ -10,7 +10,6 @@
 class cEmad : public cEmBase {
 public:
     enum {
-        EFF_DATA = 0xD7,           /* eEffDataType */
         EXTRA_GAME_ROOM = 0x43
     };
 

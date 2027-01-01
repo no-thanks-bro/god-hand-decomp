@@ -16,7 +16,7 @@ cOl25::~cOl25() {
 int cOl25::Initialize() {
     cOmBase::Initialize();
     EspSys.effDataRegist(eEffDataType_Ol25, (void *)DATA(3));
-    SetEffect(eEffDataType_Ol25, eEffId_1, this, 0, -1, (cObj *)-1);
+    SetEffect(eEffDataType_Ol25, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
     return 1;
 }
 

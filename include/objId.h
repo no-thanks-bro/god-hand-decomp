@@ -356,7 +356,12 @@ enum eObjId {
     OBJ_ID_ITEM_3E1 = 0x3E1,
     OBJ_ID_ITEM_3E2 = 0x3E2,
     OBJ_ID_ITEM_KEY_CARD = 0x3E3, /* cCoreSave::getKeyCardNum */
+    OBJ_ID_ITEM_GOD_REEL = 0x900, /* and the eCommandNo: the scroll of a blow for the reel. GUESS: the name */
+    OBJ_ID_ITEM_EM = 0x9C0,       /* GUESS: the name; an enemy comes, cEmManage::EntryItemEm */
     OBJ_ID_ITEM_NONE = 0x9C1,     /* GUESS: cEmWrap::setDropItem: the enemy leaves nothing */
+
+    OBJ_ID_ITEM_9C2 = 0x9C2,      /* shown as OBJ_ID_ITEM_3DC; from a box it is OBJ_ID_ITEM_GOLD_3D2 */
+    OBJ_ID_ITEM_9C3 = 0x9C3,      /* like OBJ_ID_ITEM_NONE, see cOmBase::canItemDrop */
 
     OBJ_ID_ITEM_SKILL = 0xA00,    /* and the PL_SKILL: the scroll of a skill */
 

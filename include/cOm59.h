@@ -108,7 +108,7 @@ public:
     int m_BlinkTime;                    /* 0x9E0 */
     int m_BrokenTime;                   /* 0x9E4 */
     int m_PullTime;                     /* 0x9E8 */
-    eEffDataType m_EffType;             /* 0x9EC eEffDataType_NONE: none */
+    eEffDataType m_EffType;             /* 0x9EC eEffDataType_None: none */
     eEffId m_EffId;                     /* 0x9F0 */
     eEffDataType m_EffType2;            /* 0x9F4 */
     eEffId m_EffId2;                    /* 0x9F8 */

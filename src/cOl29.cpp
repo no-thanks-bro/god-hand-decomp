@@ -43,7 +43,7 @@ void cOl29::R0_open() {
         pos *= m_Mtx;
         move = *m_pPos - pos;
         m_Sub.initMove1_pos(this, -1, 10, move, 0.1f, 0.1f);
-        Snd.SeCall(SE_BLK_2, 0x6B, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, 107, *this, 0, 0, 0, 0);
         m_IsMove = true;
         m_Rno1 = MOVE_SLIDE;
         m_Rno2 = 0;
@@ -77,7 +77,7 @@ void cOl29::R0_close() {
         pos *= m_Mtx;
         move = *m_pPos - pos;
         m_Sub.initMove1_pos(this, -1, 10, move, 0.1f, 0.1f);
-        Snd.SeCall(SE_BLK_2, 0x6B, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, 107, *this, 0, 0, 0, 0);
         m_IsMove = true;
         m_Rno1 = MOVE_SLIDE;
         m_Rno2 = 0;

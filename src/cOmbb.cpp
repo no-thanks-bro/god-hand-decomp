@@ -17,7 +17,7 @@ cOmbb::~cOmbb() {
     if (m_SeId) {
         Snd.SeStop(m_SeId);
     }
-    m_SeId = (eSndId)0;
+    m_SeId = SND_ID_0;
 }
 
 int cOmbb::Initialize() {
@@ -30,7 +30,7 @@ int cOmbb::Initialize() {
     if (pMesh) {
         pMesh->m_Flag |= MESH::NO_DISP;
     }
-    m_SeId = (eSndId)0;
+    m_SeId = SND_ID_0;
     return 1;
 }
 
@@ -85,20 +85,20 @@ void cOmbb::setFire() {
         m_Rno0 = R0_MOVE;
         m_Rno2 = MOVE_FIRE_INIT;
         KillEffect(this, 0, eEspEraseMode_2);
-        SetEffect(eEffDataType_1, eEffId_1, this, 0, 0, (cObj *)0xFFFFFFFF);
-        m_SeId = (eSndId)Snd.SeCall(SE_BLK_2, 0x15, *this, 0, 0, 0, 0);
+        SetEffect(eEffDataType_Room, eEffId_1, this, 0, 0, EFF_OWNER_SAME);
+        m_SeId = (eSndId)Snd.SeCall(SE_BLK_2, 21, *this, 0, 0, 0, 0);
         m_IsFire = true;
     }
 }
 
 void cOmbb::clearFire() {
     KillEffect(this, 0, eEspEraseMode_2);
-    SetEffect(eEffDataType_1, eEffId_2, this, 0, 0, (cObj *)0xFFFFFFFF);
+    SetEffect(eEffDataType_Room, eEffId_2, this, 0, 0, EFF_OWNER_SAME);
     if (m_SeId) {
         Snd.SeStop(m_SeId);
     }
-    m_SeId = (eSndId)0;
-    Snd.SeCall(SE_BLK_2, 0x16, *this, 0, 0, 0, 0);
+    m_SeId = SND_ID_0;
+    Snd.SeCall(SE_BLK_2, 22, *this, 0, 0, 0, 0);
     switch (CoreSave.getGameLevel()) {
     case GAME_LEVEL_1:
     default:

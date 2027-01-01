@@ -329,7 +329,7 @@ cObj *CreateObj(eObjId id, eObjId id2) {
 
 cObj *makeObj(eObjId id, eObjId id2) {
     if (!isObjRoom(id)) {
-        return NULL;
+        return 0;
     }
     return newObjData(id, id2);
 }
@@ -341,7 +341,7 @@ cObj *entryObj(eObjId id, cObj *pObj) {
         }
         delete pObj;
     }
-    return NULL;
+    return 0;
 }
 
 int isObjRoom(eObjId id) {
@@ -378,8 +378,8 @@ int addObj(cObj *pObj) {
 /* Shows two numbers of objects as a bar, those there are and those there is room for. GUESS: nothing calls this function, all that is left of it in the game are its place and its last
    instruction */
 void drawObjNum(u32 num, u32 max) {
-    Gp_draw_rect(0.0f, 2400.0f, 0.0f, max * 16, 128.0f, 0x80000000, 0.0f, NULL, OT_TYPE_8, 1, 1);
-    Gp_draw_rect(0.0f, 2400.0f, 1.0f, num * 16, 128.0f, 0x80FFFFFF, 0.0f, NULL, OT_TYPE_8, 1, 1);
+    Gp_draw_rect(0.0f, 2400.0f, 0.0f, max * 16, 128.0f, 0x80000000, 0.0f, 0, OT_TYPE_8, 1, 1);
+    Gp_draw_rect(0.0f, 2400.0f, 1.0f, num * 16, 128.0f, 0x80FFFFFF, 0.0f, 0, OT_TYPE_8, 1, 1);
 }
 
 template <class T>
@@ -389,7 +389,7 @@ T *newScr() {
         memset(p, 0, sizeof(T));
         return new (p) T;
     }
-    return NULL;
+    return 0;
 }
 
 template <class T>
@@ -401,7 +401,7 @@ T *newObj() {
             return new (p) T;
         }
     }
-    return NULL;
+    return 0;
 }
 
 template <class T>
@@ -413,12 +413,12 @@ T *newEm() {
             return new (p) T;
         }
     }
-    return NULL;
+    return 0;
 }
 
 inline bool isIdGiven(eObjId id) { return id != OBJ_ID_NONE; }
 
-/* Gives an object its data file, that of id2 when there is none for id. Returns the object, or NULL when it was deleted for want of a file */
+/* Gives an object its data file, that of id2 when there is none for id. Returns the object, or 0 when it was deleted for want of a file */
 inline cObj *setObjData(cObj *pObj, eObjId id, eObjId id2) {
     void *pData;
 
@@ -455,7 +455,7 @@ inline cObj *setObjData(cObj *pObj, eObjId id, eObjId id2) {
     pObj->m_ModelFlag |= 0x2000000;
     if (!pObj->m_pData) {
         delObj(pObj);
-        return NULL;
+        return 0;
     }
     return pObj;
 }
@@ -1070,11 +1070,11 @@ cObj *newObjData(eObjId id, eObjId id2) {
     case OBJ_ID_COCK: pObj = newObj<objCock>(); break;
     case OBJ_ID_DB: pObj = newObj<dbObj>(); break;
     case OBJ_ID_TEST_SET: pObj = newObj<cObjTestSet>(); break;
-    case OBJ_ID_NONE: pObj = NULL; break;
-    default: pObj = NULL; break;
+    case OBJ_ID_NONE: pObj = 0; break;
+    default: pObj = 0; break;
     }
     if (!pObj) {
-        return NULL;
+        return 0;
     }
     pObj->m_NewNo = ObjNo;
     ObjNo++;
@@ -1106,19 +1106,19 @@ void cObjPtrArrayWrapper::release() {
     if (m_pList) {
         delete m_pList;
     }
-    m_pList = NULL;
+    m_pList = 0;
 }
 
 cObj **cObjPtrArrayWrapper::insert(cObj **ppPos, cObj *pObj) {
     if (size() >= capacity()) {
-        return NULL;
+        return 0;
     }
     return m_pList->insert(ppPos, pObj);
 }
 
 cObj **cObjPtrArrayWrapper::push_back(cObj *pObj) {
     if (size() >= capacity()) {
-        return NULL;
+        return 0;
     }
     m_pList->push_back(pObj);
     return m_pList->end() - 1;
@@ -1130,7 +1130,7 @@ cObj *CreateEventObj(eObjId id, eObjId id2) {
 
 cObj *makeEventObj(eObjId id, eObjId id2) {
     if (!isObjRoom(id)) {
-        return NULL;
+        return 0;
     }
     return newEventObjData(id, id2);
 }
@@ -1143,8 +1143,8 @@ cObj *newEventObjData(eObjId id, eObjId id2) {
     case OBJ_ID_COCK:
     case OBJ_ID_TEST_SET:
     case OBJ_ID_DB:
-    case OBJ_ID_NONE: pObj = NULL; break;
-    case OBJ_ID_DUMMY: pObj = NULL; break;
+    case OBJ_ID_NONE: pObj = 0; break;
+    case OBJ_ID_DUMMY: pObj = 0; break;
     case OBJ_ID_PL01: pObj = newObj<pl01>(); break;
     case OBJ_ID_EM12: pObj = newEm<cEm12>(); break;
     case OBJ_ID_EM53: pObj = newEm<cEm53>(); break;
@@ -1155,7 +1155,7 @@ cObj *newEventObjData(eObjId id, eObjId id2) {
     default: pObj = newEm<cObjSimple>(); break;
     }
     if (!pObj) {
-        return NULL;
+        return 0;
     }
     pObj->m_NewNo = ObjNo;
     ObjNo++;
@@ -1172,7 +1172,7 @@ cObj *newEventObjData(eObjId id, eObjId id2) {
             pObj->m_ModelFlag |= 0x2000000;
             if (!pObj->m_pData) {
                 delObj(pObj);
-                pObj = NULL;
+                pObj = 0;
             }
         }
     } else if (isIdGiven(id2)) {
@@ -1186,7 +1186,7 @@ cObj *newEventObjData(eObjId id, eObjId id2) {
             pObj->m_ModelFlag |= 0x2000000;
             if (!pObj->m_pData) {
                 delObj(pObj);
-                pObj = NULL;
+                pObj = 0;
             }
         }
     }

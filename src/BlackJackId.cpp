@@ -62,7 +62,7 @@ void BlackJackId::Trans() {
     info.m_Uv[1] = 0.0f;
     info.m_Uv[2] = 1.0f;
     info.m_Uv[3] = 0.875f;
-    GP_FT4_WORK *p = (GP_FT4_WORK *)Gp_draw_polyFT4((const f32 (*)[4])pos, ID_COLOR_DEFAULT, 1, pTex, getStencilCockpitAddr(), 0x1CF0, &info, (eOtType)0, 5);
+    GP_FT4_WORK *p = (GP_FT4_WORK *)Gp_draw_polyFT4((const f32 (*)[4])pos, ID_COLOR_DEFAULT, 1, pTex, getStencilCockpitAddr(), 0x1CF0, &info, OT_TYPE_0, 5);
     if (p) {
         p->test.data = SCE_GS_SET_TEST(1, 6, 1, 0, 0, 0, 1, 1);
     }

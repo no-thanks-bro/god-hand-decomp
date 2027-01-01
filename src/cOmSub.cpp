@@ -284,7 +284,7 @@ void cOmSub::getVibration(cVec &pos, cVec &ang) {
             ang = ang.normalize();
         }
         pos = pos * 0.01f;
-        ang = ang * (PI / 180.0f);
+        ang = RAD(ang);
         if (m_Count <= m_VibBegin) {
             pos = pos * (fRand1_1() * m_VibRateBegin);
             ang = ang * (fRand1_1() * m_VibRateBegin);

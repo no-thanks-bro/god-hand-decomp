@@ -209,7 +209,7 @@ void cCockPlBar::move() {
     m_pWork[WORK_HEAT]->m_ScaleX = m_HeatRateDisp;
     if (m_HeatRate - m_HeatRateDisp >= 0.05f && !(m_Flag & FLAG_HEAT_SE)) {
         if (m_Flag & FLAG_HEAT_UP) {
-            m_HeatSe = Snd.SeCall(SE_BLK_0, 0x163, -1, -1, 0, 0);
+            m_HeatSe = Snd.SeCall(SE_BLK_0, 355, -1, -1, 0, 0);
             m_Flag |= FLAG_HEAT_SE;
         }
     }

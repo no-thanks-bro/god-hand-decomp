@@ -22,7 +22,7 @@ class cObjPtrArrayWrapper {
 public:
     typedef vector<cObj *, cHeapAllocator<cObj *> > LIST; /* GUESS: the name */
 
-    cObjPtrArrayWrapper() { m_pList = NULL; }
+    cObjPtrArrayWrapper() { m_pList = 0; }
 
     void init(u32 num); /* room for so many objects. GUESS: the names of the three */
     void release();

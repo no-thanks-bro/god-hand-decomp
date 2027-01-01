@@ -13,7 +13,7 @@ static ID_SYS System;
 ID_SYS *IDSys = &System;
 cIDManager *IDManager = &Manager;
 
-void cIDManager::systemInit(unsigned int *pFile) {
+void cIDManager::systemInit(u32 *pFile) {
     memset(m_Record, 0, sizeof(m_Record));
     m_WorkNum = 0;
     m_RecordNum = 0;
@@ -25,12 +25,12 @@ void cIDManager::clearData() {
     memset(m_Data, 0, sizeof(m_Data));
 }
 
-void cIDManager::setIDData(eIdData data, unsigned int *pFile) {
+void cIDManager::setIDData(eIdData data, u32 *pFile) {
     m_Data[data].pGroup = SearchData(pFile, "TBL", 0);
     m_Data[data].pTex = SearchData(pFile, "TBL", 1);
 }
 
-u32 *cIDManager::getGroupAddr(eIdData data, unsigned int no) {
+u32 *cIDManager::getGroupAddr(eIdData data, u32 no) {
     u32 *p;
     if (data == ID_DATA_DEFAULT || no == 0 || (p = m_Data[data].pGroup) == 0 || p[0] < no) {
         return 0;
@@ -42,7 +42,7 @@ static inline u32 *getDefaultTex() {
     return (u32 *)(Sys.m_pTex[2] + (u32)Sys.m_pTex);
 }
 
-u32 *cIDManager::getTexAddr(eIdData data, unsigned int no) {
+u32 *cIDManager::getTexAddr(eIdData data, u32 no) {
     if (data == ID_DATA_DEFAULT) {
         return getDefaultTex();
     }
@@ -56,7 +56,7 @@ u32 *cIDManager::getTexAddr(eIdData data, unsigned int no) {
     return p[no] ? (u32 *)(p[no] + (u32)p) : 0;
 }
 
-u32 *cIDManager::getCommonTexAddr(unsigned int no) {
+u32 *cIDManager::getCommonTexAddr(u32 no) {
     return getTexAddr(ID_DATA_COMMON, no);
 }
 

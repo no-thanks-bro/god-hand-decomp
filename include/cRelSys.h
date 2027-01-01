@@ -2,20 +2,22 @@
 #ifndef CRELSYS_H
 #define CRELSYS_H
 
+#include "types.h"
+
 /* GUESS: the names of this class and of its members; the game has none for them */
 class cRel {
 public:
     cRel();
-    unsigned char load(char *path);
+    u8 load(char *path);
     void unlinkFree();
-    unsigned char linkNoAlloc(void *image);
+    u8 linkNoAlloc(void *image);
     void unlinkNoFree();
-    unsigned char link();
+    u8 link();
     void unlink();
-    unsigned char isLinked() { return m_Linked; }
+    u8 isLinked() { return m_Linked; }
 
     void *m_pImage;          /* 0x0 */
-    unsigned char m_Linked;  /* 0x4 */
+    u8 m_Linked;             /* 0x4 */
 };
 
 class cRelSys {
@@ -26,11 +28,11 @@ public:
     };
 
     void init();
-    void loadRoom(unsigned short room);
+    void loadRoom(u16 room);
     void unlinkRoom();
-    unsigned char load(char *path, eRelType type);
+    u8 load(char *path, eRelType type);
     void unlinkFree(eRelType type);
-    unsigned char linkNoAlloc(void *image, const char *path, eRelType type);
+    u8 linkNoAlloc(void *image, const char *path, eRelType type);
     void unlinkNoFree(eRelType type);
 
     cRel m_Rel[REL_MAX];         /* 0x00 */

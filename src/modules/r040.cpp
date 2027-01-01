@@ -646,7 +646,7 @@ static void taskStage7() {
                 wait = 0.0f;
                 if (Room()->m_NextEm < Room()->m_EmEnd) {
                     pos = g_EmSet.getSetDataPos(Room()->m_NextEm);
-                    SetEffectPos(eEffDataType_1, eEffId_1, 0, pos, 1.0f, -1);
+                    SetEffectPos(eEffDataType_Room, eEffId_1, 0, pos, 1.0f, -1);
                     while (1) {
                         wait += g_EmManage.GetSpeedRate() * Sys.m_SpeedRate;
                         if (wait >= 30.0f) {
@@ -809,7 +809,7 @@ static void setEm(cEmWrap **ems, const int *no, int num) {
 
     for (i = 0; i < num; i++) {
         pos = g_EmSet.getSetDataPos(no[i]);
-        SetEffectPos(eEffDataType_1, eEffId_1, 0, pos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Room, eEffId_1, 0, pos, 1.0f, -1);
     }
     f32 timer = 0.0f;
     while (1) {

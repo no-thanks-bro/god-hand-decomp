@@ -13,7 +13,7 @@ int esp20::createModel() {
         printEffErr(this, "esp20: model[%d] data not found.", m_ModelNo);
         return 0;
     }
-    m_pModel = (cObjTestSet *)CreateObj(OBJ_ID_EF, (eObjId)0xFFFF);
+    m_pModel = (cObjTestSet *)CreateObj(OBJ_ID_EF, OBJ_ID_NONE);
     if (!m_pModel) {
         printEffErr(this, "esp20: model create failed.");
         return 0;
@@ -46,7 +46,7 @@ int esp20::createModel() {
         param.m_Flag = m_ParamFlag;
         param.m_Group = m_EffGroup;
         param.m_SizeRate = m_ParamScale;
-        SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, m_pModel, &param, -1, (cObj *)-1);
+        SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, m_pModel, &param, -1, EFF_OWNER_SAME);
     }
     return 1;
 }

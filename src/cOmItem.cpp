@@ -70,12 +70,12 @@ int cOmItem::Initialize() {
     case OBJ_ID_ITEM_3DA:
     case OBJ_ID_ITEM_3DB:
     case OBJ_ID_ITEM_3DC:
-    case 0x3DD:
+    case OBJ_ID_OMDD:
         m_Scale.x = m_Scale.y = m_Scale.z = 1.5f;
         m_ActType = ACT_TYPE_OPEN;
         bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
         break;
-    case 0x3ED:
+    case OBJ_ID_OMED:
         m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_3, this);
         if (m_pDamageGive) {
             m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 2.5f);
@@ -289,7 +289,7 @@ void cOmItem::R0_wait() {
         m_SeTimer--;
         if (m_SeTimer <= 0) {
             m_SeTimer = 60;
-            SetEffectPos(eEffDataType_0, (eEffId)27, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_1B, 0, *m_pPos, 1.0f, -1);
         }
         break;
     case 4: {
@@ -488,7 +488,7 @@ void cOmItem::R0_wait() {
             if (m_pDamageGive) {
                 m_pDamageGive->SetDamageCollFlashActive(true, 3);
             }
-            SetEffectPos(eEffDataType_0, eEffId_12, 0, *getPos(), 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_12, 0, *getPos(), 1.0f, -1);
             Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
             break;
         }
@@ -533,18 +533,18 @@ void cOmItem::R0_wait() {
     case 11: {
         cOmItem *pItem = 0;
         Snd.SeCall(SE_BLK_0, 250, *this, 0, 0, 0, 0);
-        if (m_DropItem < 0x900) {
+        if (m_DropItem < OBJ_ID_ITEM_GOD_REEL) {
             pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, (eObjId)m_DropItem, 0);
             m_Rno2++;
         } else if (m_DropItem < 0x940) {
-            if (CoreSave.ckGodReel((eCommandNo)(m_DropItem - 0x900)) == 1) {
+            if (CoreSave.ckGodReel((eCommandNo)(m_DropItem - OBJ_ID_ITEM_GOD_REEL)) == 1) {
                 pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, OBJ_ID_ITEM_GOLD_1000_3D7, 0);
                 m_Rno2++;
             } else {
                 m_Rno2 = 20;
             }
-        } else if (m_DropItem < 0xA00) {
-            if (m_DropItem == 0x9C2) {
+        } else if (m_DropItem < OBJ_ID_ITEM_SKILL) {
+            if (m_DropItem == OBJ_ID_ITEM_9C2) {
                 pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, OBJ_ID_ITEM_GOLD_3D2, 0);
             }
             m_Rno2++;
@@ -610,7 +610,7 @@ void cOmItem::R0_wait() {
     case 21:
         if (m_StateTimer < 0) {
             if (m_DropItem < 0x940) {
-                eCommandNo no = (eCommandNo)(m_DropItem - 0x900);
+                eCommandNo no = (eCommandNo)(m_DropItem - OBJ_ID_ITEM_GOD_REEL);
                 CoreSave.setGodReel(no);
                 getCockpit()->m_Scroll.OnScroll(no, 0);
             } else {

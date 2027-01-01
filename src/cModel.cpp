@@ -29,7 +29,7 @@ inline int toCount(f32 x) {
     return ftoi(x);
 }
 
-/* pHeap: NULL = the default heap. GUESS: the name */
+/* pHeap: 0 = the default heap. GUESS: the name */
 inline void *allocFrom(u32 size, u32 align, cHeap *pHeap) {
     if (pHeap) {
         return _MemoryAlloc(size, align, *pHeap);
@@ -37,7 +37,7 @@ inline void *allocFrom(u32 size, u32 align, cHeap *pHeap) {
     return _MemoryAlloc(size, align, *MemDefalutHeapPtr);
 }
 
-cModel::cModel() : m_Color(1.0f, 1.0f, 1.0f), m_ModelFlag(0), m_pMesh(NULL) {
+cModel::cModel() : m_Color(1.0f, 1.0f, 1.0f), m_ModelFlag(0), m_pMesh(0) {
     m_OtType = OT_NUM;
     m_TexType = cVram::TYPE_3;
     m_MeshNum = 0;
@@ -45,18 +45,18 @@ cModel::cModel() : m_Color(1.0f, 1.0f, 1.0f), m_ModelFlag(0), m_pMesh(NULL) {
     m_OtOffset = 0;
     m_TransFlag = 0;
     m_IKFlag = 0;
-    m_pPacket[0] = NULL;
-    m_pPacket[1] = NULL;
-    m_pMtxPacket[0] = NULL;
-    m_pMtxPacket[1] = NULL;
-    m_pSkinPacket[0] = NULL;
-    m_pSkinPacket[1] = NULL;
-    m_pPacketMem = NULL;
-    m_pHeap = NULL;
-    m_pMeshBuf = NULL;
+    m_pPacket[0] = 0;
+    m_pPacket[1] = 0;
+    m_pMtxPacket[0] = 0;
+    m_pMtxPacket[1] = 0;
+    m_pSkinPacket[0] = 0;
+    m_pSkinPacket[1] = 0;
+    m_pPacketMem = 0;
+    m_pHeap = 0;
+    m_pMeshBuf = 0;
     for (u8 i = 2; i > 0; i--) {
-        m_pExtraPacket[i - 1][0] = NULL;
-        m_pExtraPacket[i - 1][1] = NULL;
+        m_pExtraPacket[i - 1][0] = 0;
+        m_pExtraPacket[i - 1][1] = 0;
         field_0x29c[i - 1][0] = 0;
         field_0x29c[i - 1][1] = 0;
     }
@@ -195,7 +195,7 @@ cParts *cModel::searchParts(int no) {
     while (no--) {
         p = p->m_pNext;
         if (!p) {
-            return NULL;
+            return 0;
         }
     }
     return p;
@@ -253,7 +253,7 @@ void cModel::removeParts() {
         deleteParts(p);
         p = pNext;
     }
-    m_pNext = NULL;
+    m_pNext = 0;
 }
 
 void cModel::calcParts() {
@@ -520,7 +520,7 @@ void cModel::Tag_set_scr(int no, bool isFar) {
         updateMeshPacket(this, mesh);
     }
     setModelRefTag(this, PRG_ONLY_START, frame);
-    MESH *last = NULL;
+    MESH *last = 0;
     int lastPrg = 0;
     for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
         if (mesh->m_Flag & MESH::NO_DISP) {
@@ -573,7 +573,7 @@ void cModel::Tag_set_rate(int no, bool isFar) {
         }
     }
     setModelRefTag(this, PRG_ONLY_START, frame);
-    MESH *last = NULL;
+    MESH *last = 0;
     int lastPrg = 0;
     for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
         if (mesh->m_Flag & MESH::NO_DISP) {
@@ -686,7 +686,7 @@ void cModel::setMeshMaterial(MESH *pMesh) {
     } else if (m_TransFlag & TRANS_TEX_EXCHANGE) {
         pMesh->setTexture(m_TexType, m_TexExchange, func);
     } else {
-        pMesh->setTexture(m_TexType, (const u8 *)NULL, func);
+        pMesh->setTexture(m_TexType, (const u8 *)0, func);
     }
 }
 
@@ -1237,11 +1237,11 @@ void cModel::selectLight(cWorldLight *pWork) {
     f32 powers[3] = {0.0f, 0.0f, 0.0f};
     cVec poses[3];
     f32 minPower = -1.0f;
-    LIGHT_DATA_TBL *highlight = NULL;
-    LIGHT_ANIM *highlightAnim = NULL;
+    LIGHT_DATA_TBL *highlight = 0;
+    LIGHT_ANIM *highlightAnim = 0;
     f32 highlightPower = -1.0f;
-    LIGHT_DATA_TBL *shadow = NULL;
-    LIGHT_ANIM *shadowAnim = NULL;
+    LIGHT_DATA_TBL *shadow = 0;
+    LIGHT_ANIM *shadowAnim = 0;
     f32 shadowPower = -1.0f;
     int minNo = 0;
     for (int i = 0; i < num; i++) {
@@ -1327,7 +1327,7 @@ void cModel::selectLight(cWorldLight *pWork) {
     for (int i = 0; i < 3; i++) {
         if (m_LightNo[i] != 0xFF) {
             LIGHT_DATA_TBL *light = pWork->getLight(m_LightNo[i]);
-            LIGHT_ANIM *anim = NULL;
+            LIGHT_ANIM *anim = 0;
             if (isFlag(light->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
                 anim = pWork->getAnim(m_LightNo[i]);
             }

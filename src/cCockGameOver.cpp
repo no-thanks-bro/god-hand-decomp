@@ -92,17 +92,17 @@ void cCockGameOver::moveSelect() {
         m_ID.restartWorkAnim(m_pWork[WORK_NO], 0);
         m_pWork[WORK_YES]->hide();
         m_IsYes = 0;
-        Snd.SeCall(SE_BLK_0, 0x15F, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_0, 351, -1, -1, 0, 0);
     } else if ((Sys.m_Key.m_Push & KEY_SELECT_YES) && m_IsYes == 0) {
         m_pWork[WORK_YES]->show();
         m_ID.restartWorkAnim(m_pWork[WORK_YES], 0);
         m_pWork[WORK_NO]->hide();
         m_IsYes = 1;
-        Snd.SeCall(SE_BLK_0, 0x15F, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_0, 351, -1, -1, 0, 0);
     }
     if (Sys.m_Key.m_Push & KEY_DECIDE) {
         m_ID.m_IsAnim = 1;
-        Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_0, 350, -1, -1, 0, 0);
         if (m_IsYes == 1) {
             CoreSave.addContinueNum();
             Game.m_ContinueNum++;

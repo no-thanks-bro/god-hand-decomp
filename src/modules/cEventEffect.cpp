@@ -10,7 +10,7 @@
 #include "Sys.h"
 #include "bit.h"
 
-static eEffDataType EffDataTypeTbl[] = {eEffDataType_0, eEffDataType_1, eEffDataType_6};
+static eEffDataType EffDataTypeTbl[] = {eEffDataType_Core, eEffDataType_Room, eEffDataType_Event};
 
 void cEventEffect::registEffData(void *pData) {
     EffEventDataRegist(pData);
@@ -62,13 +62,13 @@ void cEventEffect::movePlay() const {
 void cEventEffect::movePlaySeqDel(const cEventSeqEffect *pSeq) const {
     switch (pSeq->m_Mode) {
     case cEventSeqEffect::MODE_KILL_OBJ:
-        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, (eEspEraseMode)2);
+        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, eEspEraseMode_2);
         break;
     case cEventSeqEffect::MODE_KILL_OBJ0:
-        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, (eEspEraseMode)0);
+        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, eEspEraseMode_0);
         break;
     case cEventSeqEffect::MODE_VANISH:
-        VanishEffect(EffDataTypeTbl[pSeq->m_DataType], (eEffId)pSeq->m_EffId, (eEspEraseMode)2, pSeq->m_VanishTime, true);
+        VanishEffect(EffDataTypeTbl[pSeq->m_DataType], (eEffId)pSeq->m_EffId, eEspEraseMode_2, pSeq->m_VanishTime, true);
         break;
     }
 }
@@ -87,7 +87,7 @@ void cEventEffect::movePlaySeqSet(const cEventSeqEffect *pSeq) const {
             param.m_Trans.x = pSeq->m_Pos[0];
             param.m_Trans.y = pSeq->m_Pos[1];
             param.m_Trans.z = pSeq->m_Pos[2];
-            SetEffect(type, (eEffId)pSeq->m_EffId, pObj, &param, pSeq->m_OwnerId, (cObj *)0xFFFFFFFF);
+            SetEffect(type, (eEffId)pSeq->m_EffId, pObj, &param, pSeq->m_OwnerId, EFF_OWNER_SAME);
             if (pSeq->m_Flag & cEventSeqEffect::FLAG_4) {
                 param.m_Flag |= 4;
             }
@@ -98,7 +98,7 @@ void cEventEffect::movePlaySeqSet(const cEventSeqEffect *pSeq) const {
             if (pSeq->m_Flag & cEventSeqEffect::FLAG_4) {
                 param.m_Flag |= 4;
             }
-            SetEffect(type, (eEffId)pSeq->m_EffId, pObj, &param, pSeq->m_OwnerId, (cObj *)0xFFFFFFFF);
+            SetEffect(type, (eEffId)pSeq->m_EffId, pObj, &param, pSeq->m_OwnerId, EFF_OWNER_SAME);
         }
     }
 }

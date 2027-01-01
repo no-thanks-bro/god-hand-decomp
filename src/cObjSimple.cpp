@@ -337,7 +337,7 @@ void cObjSimple::moveHands() {
     if (pParts) {
         f32 right = pParts->m_Rot.x;
         f32 left = pParts->m_Rot.z;
-        f32 step = 10.0f * (PI / 180.0f);
+        f32 step = RAD(10.0f);
 
         setMeshDisplay("RH_00", false);
         setMeshDisplay("RH_01", false);

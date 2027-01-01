@@ -254,7 +254,7 @@ void R700Init() {
                 *obj[i]->m_pPos = cVec(-7.0f, 45.0f, 49.35f);
             }
         }
-        SetEffect(eEffDataType_1, eEffId_1, 0, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
     }
     getCockpit()->m_MiddleBoss.m_Flag &= ~cCockMiddleBoss::FLAG_SHOW;
     bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_AGAIN);
@@ -567,12 +567,12 @@ static void taskLight() {
                 }
             }
             isEnd = true;
-            SetEffect(eEffDataType_1, eEffId_2, 0, 0, -1, (cObj *)0xFFFFFFFF);
+            SetEffect(eEffDataType_Room, eEffId_2, 0, 0, -1, EFF_OWNER_SAME);
             Sce()->sleep(90);
             Sce()->endSoftEvent();
             ((pl00 *)Getplayer())->clearMotionCam(0, 1);
-            KillEffect(eEffDataType_1, eEffId_2, eEspEraseMode_2);
-            SetEffect(eEffDataType_1, eEffId_1, 0, 0, -1, (cObj *)0xFFFFFFFF);
+            KillEffect(eEffDataType_Room, eEffId_2, eEspEraseMode_2);
+            SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
             displayScrollLayer(LAYER_LIGHT, true);
             Snd.SeCall(SE_BLK_2, 256, &cVec(-7.0f, 0.5f, 49.35f).x, 0, 0);
             break;
@@ -714,7 +714,7 @@ static void startBoss(int no) {
         SaveManager()->setCheckPoint(false, 0, 0);
     }
     g_EmSet.setEm(em.m_No);
-    em.setDropItem((eObjId)0x9C2);
+    em.setDropItem(OBJ_ID_ITEM_9C2);
     Snd.SetBgmState(BGM_STATE_1);
 }
 
@@ -764,7 +764,7 @@ static void taskEnterPyramid() {
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Snd.SeCall(SE_BLK_2, 257, -1, -1, 0, 0);
-    SetEffect(eEffDataType_1, eEffId_6, 0, 0, -1, (cObj *)0xFFFFFFFF);
+    SetEffect(eEffDataType_Room, eEffId_6, 0, 0, -1, EFF_OWNER_SAME);
     Getplayer()->setSuspend(false);
     GetJacket()->setSuspend(false);
     ((pl00 *)Getplayer())->DiscardWeapon();

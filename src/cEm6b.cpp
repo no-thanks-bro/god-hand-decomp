@@ -146,7 +146,7 @@ void cEm6b::checkDamage() {
     Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
     cParts *pParts = getParts(4);
     if (pParts) {
-        SetEffectPos((eEffDataType)0x58, (eEffId)0x10, 0, *pParts->m_pPos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
     }
     m_MutekiTime = 3.0f;
     setHp(0);
@@ -727,7 +727,7 @@ void cEm6b::setParent(cEm00 *pParent, int parts, const cVec &pos, const cVec &ro
             m_ParentRot = rot;
             m_Scale = pParent->m_Scale;
             param.m_SizeRate = m_Scale.y;
-            SetEffect((eEffDataType)0xC2, (eEffId)1, this, &param, 1, (cObj *)-1);
+            SetEffect(eEffDataType_Em6a, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
         }
     }
 }

@@ -140,22 +140,22 @@ void R300Init() {
     }
     cOmBase *roof = objbaseArray.SearchOM("roof2");
     if (roof) {
-        roof->m_BreakEffType = eEffDataType_1;
+        roof->m_BreakEffType = eEffDataType_Room;
         roof->m_BreakEffId = eEffId_1;
     }
     roof = objbaseArray.SearchOM("roof3");
     if (roof) {
-        roof->m_BreakEffType = eEffDataType_1;
+        roof->m_BreakEffType = eEffDataType_Room;
         roof->m_BreakEffId = eEffId_2;
     }
     roof = objbaseArray.SearchOM("roof0");
     if (roof) {
-        roof->m_BreakEffType = eEffDataType_1;
+        roof->m_BreakEffType = eEffDataType_Room;
         roof->m_BreakEffId = eEffId_3;
     }
     roof = objbaseArray.SearchOM("roof1");
     if (roof) {
-        roof->m_BreakEffType = eEffDataType_1;
+        roof->m_BreakEffType = eEffDataType_Room;
         roof->m_BreakEffId = eEffId_4;
     }
 }

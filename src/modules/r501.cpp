@@ -231,7 +231,7 @@ public:
             m_Pos.y -= 0.4f;
             m_RotZ = fpuFraction(m_RotZ + 0.08726646f);
             if (m_Pos.y <= 0.0f) {
-                SetEffectPos(eEffDataType_0, (eEffId)0x55, 0, WorldPosition(), 2.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_55, 0, WorldPosition(), 2.0f, -1);
                 Snd.SeCall(SE_BLK_2, 80, -1, -1, 0, 0);
                 m_Alpha = 0.0f;
                 m_IsFallen = 1;
@@ -843,10 +843,10 @@ public:
                     if (ChkLine(m_pObj->m_PosOld, *m_pObj->m_pPos, &hit, 0, 7, 0, &info, 1, 0, 0, 0, 0, true)) {
                         m_IsDead = 1;
                         if (info->m_Flag & AK_HIT_INFO::FLAG_WATER) {
-                            SetEffectPos(eEffDataType_0, (eEffId)0x55, 0, hit, 1.0f, -1);
+                            SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
                             Snd.SeCall(SE_BLK_2, 80, -1, -1, 0, 0);
                         } else {
-                            SetEffectPos(eEffDataType_0, eEffId_12, 0, hit, 2.0f, -1);
+                            SetEffectPos(eEffDataType_Core, eEffId_12, 0, hit, 2.0f, -1);
                             Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
                         }
                         *m_pObj->m_pPos = V0001;
@@ -971,7 +971,7 @@ public:
     void checkHit(Shell *shell) {
         if (!shell->m_IsHit) {
             if (m_pShip->isHit(shell->getPos())) {
-                SetEffectPos(eEffDataType_0, eEffId_12, 0, shell->getPos(), 2.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_12, 0, shell->getPos(), 2.0f, -1);
                 Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
                 m_pShip->m_Ship.addDamage();
                 if (m_pShip->m_Ship.m_Damage >= DAMAGE_MAX) {
@@ -984,7 +984,7 @@ public:
         }
         if (!shell->m_IsHit) {
             if (m_pUFO->isHit(shell->getPos())) {
-                SetEffectPos(eEffDataType_0, eEffId_12, 0, shell->getPos(), 2.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_12, 0, shell->getPos(), 2.0f, -1);
                 Snd.SeCall(SE_BLK_0, 91, -1, -1, 0, 0);
                 m_pUFO->addDamage();
                 m_pUFO->damage();
@@ -1040,8 +1040,8 @@ public:
             cannon.m_PitchSpeed *= CannonPitchSpeedFriction5;
             cannon.m_YawSpeed *= CannonYawSpeedFriction5;
         }
-        cannon.m_Pitch = limit2(cannon.m_Pitch, -20.0f * (PI / 180.0f), -3.0f * (PI / 180.0f));
-        cannon.m_Yaw = limit2(cannon.m_Yaw, -20.0f * (PI / 180.0f), 20.0f * (PI / 180.0f));
+        cannon.m_Pitch = limit2(cannon.m_Pitch, RAD(-20.0f), RAD(-3.0f));
+        cannon.m_Yaw = limit2(cannon.m_Yaw, RAD(-20.0f), RAD(20.0f));
         if (cannon.m_Reload <= 0 && (Sys.m_Pad[0].m_Push & (PAD_TRIANGLE | PAD_CIRCLE | PAD_CROSS | PAD_SQUARE))) {
             int i;
             for (i = 0; i < SHELL_NUM; i++) {
@@ -1366,13 +1366,13 @@ public:
 };
 
 void (*const CannonGame::StateFunctions[])(CannonGame::Cannon &) = {StateNeutral, StateFire};
-const f32 CannonGame::CannonInitialPitch = -3.0f * (PI / 180.0f);
-const f32 CannonGame::CannonPitchSpeed = 0.07f * (PI / 180.0f);
-const f32 CannonGame::CannonYawSpeed = 0.08f * (PI / 180.0f);
+const f32 CannonGame::CannonInitialPitch = RAD(-3.0f);
+const f32 CannonGame::CannonPitchSpeed = RAD(0.07f);
+const f32 CannonGame::CannonYawSpeed = RAD(0.08f);
 const f32 CannonGame::CannonPitchSpeedFriction = 0.8f;
 const f32 CannonGame::CannonYawSpeedFriction = 0.8f;
-const f32 CannonGame::CannonPitchSpeed5 = 0.05f * (PI / 180.0f);
-const f32 CannonGame::CannonYawSpeed5 = 0.06f * (PI / 180.0f);
+const f32 CannonGame::CannonPitchSpeed5 = RAD(0.05f);
+const f32 CannonGame::CannonYawSpeed5 = RAD(0.06f);
 const f32 CannonGame::CannonPitchSpeedFriction5 = 0.92f;
 const f32 CannonGame::CannonYawSpeedFriction5 = 0.92f;
 const cVec CannonGame::CameraTranslation = cVec(0.0f, 5.33f, 24.32f);
@@ -1629,7 +1629,7 @@ void cR501::EmControlTask(cR501 *room) {
         Sce()->startSoftEvent(SOFT_EVENT_0);
         Sce()->setCam("A01");
         if (room->m_pShip) {
-            SetEffectParts((eEffDataType)1, (eEffId)1, room->m_pShip->m_pParts[0], -2, -room->m_pShip->m_Ship.m_Start.x,
+            SetEffectParts(eEffDataType_Room, eEffId_1, room->m_pShip->m_pParts[0], -2, -room->m_pShip->m_Ship.m_Start.x,
                            -room->m_pShip->m_Ship.m_Start.y, -room->m_pShip->m_Ship.m_Start.z, 1.0f, -1);
         }
         Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
@@ -1676,7 +1676,7 @@ void cR501::EmControlTask(cR501 *room) {
         }
         Sce()->setCam("A02");
         if (room->m_pShip) {
-            KillEffect((eEffDataType)1, (eEffId)1, (eEspEraseMode)2);
+            KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
         }
         while (!Sce()->isCamEnd()) {
             for (int i = 0; isNotSame(EmNo[no + i], NO_GROUP_END); i++) {

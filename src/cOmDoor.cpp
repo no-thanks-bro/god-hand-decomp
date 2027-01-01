@@ -184,7 +184,7 @@ void cOmDoor::R0_break() {
         }
         cVec pos; /* not used */
         pos = *getPos();
-        SetEffect(eEffDataType_0, eEffId_26, this, &param, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Core, eEffId_1A, this, &param, -1, EFF_OWNER_SAME);
         Snd.SeCall(SE_BLK_2, 0, *this, 0, 0, 0, 0);
         setAllPiece();
         breakCommon();

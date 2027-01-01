@@ -159,89 +159,89 @@ cEm00::~cEm00() {
         switch (m_EmKind) {
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            EspSys.effDataRelease((eEffDataType)100);
+            EspSys.effDataRelease(eEffDataType_Em0c);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
-            EspSys.effDataRelease((eEffDataType)108);
+            EspSys.effDataRelease(eEffDataType_Em14);
             break;
         case OBJ_ID_EM23:
-            EspSys.effDataRelease((eEffDataType)123);
+            EspSys.effDataRelease(eEffDataType_Em23);
             break;
         case OBJ_ID_EM41:
-            EspSys.effDataRelease((eEffDataType)153);
+            EspSys.effDataRelease(eEffDataType_Em41);
             break;
         case OBJ_ID_EM52:
-            EspSys.effDataRelease((eEffDataType)114);
-            EspSys.effDataRelease((eEffDataType)170);
+            EspSys.effDataRelease(eEffDataType_Em1a);
+            EspSys.effDataRelease(eEffDataType_Em52);
             break;
         case OBJ_ID_EM64:
-            EspSys.effDataRelease((eEffDataType)170);
-            EspSys.effDataRelease((eEffDataType)188);
+            EspSys.effDataRelease(eEffDataType_Em52);
+            EspSys.effDataRelease(eEffDataType_Em64);
             break;
         case OBJ_ID_EM65:
-            EspSys.effDataRelease((eEffDataType)189);
+            EspSys.effDataRelease(eEffDataType_Em65);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            EspSys.effDataRelease((eEffDataType)168);
+            EspSys.effDataRelease(eEffDataType_Em50);
             break;
         case OBJ_ID_EM60:
-            EspSys.effDataRelease((eEffDataType)168);
-            EspSys.effDataRelease((eEffDataType)184);
+            EspSys.effDataRelease(eEffDataType_Em50);
+            EspSys.effDataRelease(eEffDataType_Em60);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            EspSys.effDataRelease((eEffDataType)174);
+            EspSys.effDataRelease(eEffDataType_Em56);
             break;
         case OBJ_ID_EM09:
-            EspSys.effDataRelease((eEffDataType)97);
+            EspSys.effDataRelease(eEffDataType_Em09);
             break;
         case OBJ_ID_EM1F:
-            EspSys.effDataRelease((eEffDataType)97);
-            EspSys.effDataRelease((eEffDataType)119);
+            EspSys.effDataRelease(eEffDataType_Em09);
+            EspSys.effDataRelease(eEffDataType_Em1f);
             break;
         case OBJ_ID_EM08:
         case OBJ_ID_EM0B:
-            EspSys.effDataRelease((eEffDataType)99);
+            EspSys.effDataRelease(eEffDataType_Em0b);
             break;
         case OBJ_ID_EM1C:
-            EspSys.effDataRelease((eEffDataType)99);
-            EspSys.effDataRelease((eEffDataType)114);
+            EspSys.effDataRelease(eEffDataType_Em0b);
+            EspSys.effDataRelease(eEffDataType_Em1a);
             break;
         case OBJ_ID_EM70:
         case OBJ_ID_EM71:
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            EspSys.effDataRelease((eEffDataType)200);
+            EspSys.effDataRelease(eEffDataType_Em70);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            EspSys.effDataRelease((eEffDataType)205);
+            EspSys.effDataRelease(eEffDataType_Em75);
             break;
         case OBJ_ID_EM11:
-            EspSys.effDataRelease((eEffDataType)105);
+            EspSys.effDataRelease(eEffDataType_Em11);
             break;
         case OBJ_ID_EM0E:
         case OBJ_ID_EM13:
         case OBJ_ID_EM17:
-            EspSys.effDataRelease((eEffDataType)111);
+            EspSys.effDataRelease(eEffDataType_Em17);
             break;
         case OBJ_ID_EM6A:
-            EspSys.effDataRelease((eEffDataType)194);
+            EspSys.effDataRelease(eEffDataType_Em6a);
             break;
         case OBJ_ID_EM47:
-            EspSys.effDataRelease((eEffDataType)159);
+            EspSys.effDataRelease(eEffDataType_Em47);
             break;
         case OBJ_ID_EM18:
         case OBJ_ID_EM46:
-            EspSys.effDataRelease((eEffDataType)158);
+            EspSys.effDataRelease(eEffDataType_Em46);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            EspSys.effDataRelease((eEffDataType)208);
-            EspSys.effDataRelease((eEffDataType)158);
+            EspSys.effDataRelease(eEffDataType_Em78);
+            EspSys.effDataRelease(eEffDataType_Em46);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -258,12 +258,12 @@ cEm00::~cEm00() {
         case OBJ_ID_EM4D:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            EspSys.effDataRelease((eEffDataType)114);
+            EspSys.effDataRelease(eEffDataType_Em1a);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            EspSys.effDataRelease((eEffDataType)154);
+            EspSys.effDataRelease(eEffDataType_Em42);
             break;
         }
         break;
@@ -317,89 +317,89 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         switch (m_EmKind) {
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            EspSys.effDataRegist((eEffDataType)100, (void *)DATA(1962));
+            EspSys.effDataRegist(eEffDataType_Em0c, (void *)DATA(1962));
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
-            EspSys.effDataRegist((eEffDataType)108, (void *)DATA(1701));
+            EspSys.effDataRegist(eEffDataType_Em14, (void *)DATA(1701));
             break;
         case OBJ_ID_EM23:
-            EspSys.effDataRegist((eEffDataType)123, (void *)DATA(2893));
+            EspSys.effDataRegist(eEffDataType_Em23, (void *)DATA(2893));
             break;
         case OBJ_ID_EM41:
-            EspSys.effDataRegist((eEffDataType)153, (void *)DATA(3711));
+            EspSys.effDataRegist(eEffDataType_Em41, (void *)DATA(3711));
             break;
         case OBJ_ID_EM52:
-            EspSys.effDataRegist((eEffDataType)114, (void *)DATA(1065));
-            EspSys.effDataRegist((eEffDataType)170, (void *)DATA(2362));
+            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(1065));
+            EspSys.effDataRegist(eEffDataType_Em52, (void *)DATA(2362));
             break;
         case OBJ_ID_EM64:
-            EspSys.effDataRegist((eEffDataType)170, (void *)DATA(2362));
-            EspSys.effDataRegist((eEffDataType)188, (void *)DATA(3226));
+            EspSys.effDataRegist(eEffDataType_Em52, (void *)DATA(2362));
+            EspSys.effDataRegist(eEffDataType_Em64, (void *)DATA(3226));
             break;
         case OBJ_ID_EM65:
-            EspSys.effDataRegist((eEffDataType)189, (void *)DATA(3528));
+            EspSys.effDataRegist(eEffDataType_Em65, (void *)DATA(3528));
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            EspSys.effDataRegist((eEffDataType)168, (void *)DATA(1595));
+            EspSys.effDataRegist(eEffDataType_Em50, (void *)DATA(1595));
             break;
         case OBJ_ID_EM60:
-            EspSys.effDataRegist((eEffDataType)168, (void *)DATA(1595));
-            EspSys.effDataRegist((eEffDataType)184, (void *)DATA(3084));
+            EspSys.effDataRegist(eEffDataType_Em50, (void *)DATA(1595));
+            EspSys.effDataRegist(eEffDataType_Em60, (void *)DATA(3084));
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            EspSys.effDataRegist((eEffDataType)174, (void *)DATA(2403));
+            EspSys.effDataRegist(eEffDataType_Em56, (void *)DATA(2403));
             break;
         case OBJ_ID_EM09:
-            EspSys.effDataRegist((eEffDataType)97, (void *)DATA(3331));
+            EspSys.effDataRegist(eEffDataType_Em09, (void *)DATA(3331));
             break;
         case OBJ_ID_EM1F:
-            EspSys.effDataRegist((eEffDataType)97, (void *)DATA(3331));
-            EspSys.effDataRegist((eEffDataType)119, (void *)DATA(3393));
+            EspSys.effDataRegist(eEffDataType_Em09, (void *)DATA(3331));
+            EspSys.effDataRegist(eEffDataType_Em1f, (void *)DATA(3393));
             break;
         case OBJ_ID_EM70:
         case OBJ_ID_EM71:
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            EspSys.effDataRegist((eEffDataType)200, (void *)DATA(2132));
+            EspSys.effDataRegist(eEffDataType_Em70, (void *)DATA(2132));
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            EspSys.effDataRegist((eEffDataType)205, (void *)DATA(2204));
+            EspSys.effDataRegist(eEffDataType_Em75, (void *)DATA(2204));
             break;
         case OBJ_ID_EM08:
         case OBJ_ID_EM0B:
-            EspSys.effDataRegist((eEffDataType)99, (void *)DATA(1900));
+            EspSys.effDataRegist(eEffDataType_Em0b, (void *)DATA(1900));
             break;
         case OBJ_ID_EM1C:
-            EspSys.effDataRegist((eEffDataType)99, (void *)DATA(1900));
-            EspSys.effDataRegist((eEffDataType)114, (void *)DATA(1065));
+            EspSys.effDataRegist(eEffDataType_Em0b, (void *)DATA(1900));
+            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(1065));
             break;
         case OBJ_ID_EM11:
-            EspSys.effDataRegist((eEffDataType)105, (void *)DATA(2322));
+            EspSys.effDataRegist(eEffDataType_Em11, (void *)DATA(2322));
             break;
         case OBJ_ID_EM0E:
         case OBJ_ID_EM13:
         case OBJ_ID_EM17:
-            EspSys.effDataRegist((eEffDataType)111, (void *)DATA(3012));
+            EspSys.effDataRegist(eEffDataType_Em17, (void *)DATA(3012));
             break;
         case OBJ_ID_EM6A:
-            EspSys.effDataRegist((eEffDataType)194, (void *)DATA(3916));
+            EspSys.effDataRegist(eEffDataType_Em6a, (void *)DATA(3916));
             break;
         case OBJ_ID_EM47:
-            EspSys.effDataRegist((eEffDataType)159, (void *)DATA(3853));
+            EspSys.effDataRegist(eEffDataType_Em47, (void *)DATA(3853));
             break;
         case OBJ_ID_EM18:
         case OBJ_ID_EM46:
-            EspSys.effDataRegist((eEffDataType)158, (void *)DATA(3838));
+            EspSys.effDataRegist(eEffDataType_Em46, (void *)DATA(3838));
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            EspSys.effDataRegist((eEffDataType)208, (void *)DATA(2027));
-            EspSys.effDataRegist((eEffDataType)158, (void *)DATA(3838));
+            EspSys.effDataRegist(eEffDataType_Em78, (void *)DATA(2027));
+            EspSys.effDataRegist(eEffDataType_Em46, (void *)DATA(3838));
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -416,12 +416,12 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         case OBJ_ID_EM4D:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            EspSys.effDataRegist((eEffDataType)114, (void *)DATA(1065));
+            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(1065));
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            EspSys.effDataRegist((eEffDataType)154, (void *)DATA(3442));
+            EspSys.effDataRegist(eEffDataType_Em42, (void *)DATA(3442));
             break;
         }
         break;
@@ -2269,7 +2269,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 setRno(this, R0_ACT, R1_APPEAR, 4, 0);
                 SetMotion(this, DATA(3001), DATA(3002), 0, 0.0f, 0, 0);
             } else {
-                SetEffect((eEffDataType)123, (eEffId)183, this, &param, 1, (cObj *)-1);
+                SetEffect(eEffDataType_Em23, eEffId_B7, this, &param, 1, EFF_OWNER_SAME);
                 if (m_Set.m_Flag & SET_FLAG_LIE_TURNED) {
                     m_SeqFlag |= SEQ_LIE_TURNED;
                     SetMotion(this, DATA(2975), DATA(2976), 0, 0.0f, 0, 0);
@@ -2323,7 +2323,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM6A:
         setRno(this, R0_ACT, R1_TAUNT, 0, 0);
         SetMotion(this, DATA(3917), DATA(3918), 0, 0.0f, 0, 0);
-        SetEffect((eEffDataType)194, (eEffId)12, this, &param, 1, (cObj *)-1);
+        SetEffect(eEffDataType_Em6a, eEffId_0C, this, &param, 1, EFF_OWNER_SAME);
         break;
     case OBJ_ID_EM3B:
         setRno(this, R0_ACT, R1_SIT_CHAIR, 0, 0);
@@ -2491,29 +2491,29 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM20:
         m_HpBarType = 1;
         m_RaderMark = 5;
-        SetEffect((eEffDataType)88, (eEffId)3, this, &param, 1, (cObj *)-1);
+        SetEffect(eEffDataType_Em00, eEffId_3, this, &param, 1, EFF_OWNER_SAME);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM21:
         m_HpBarType = 1;
         m_RaderMark = 5;
-        SetEffect((eEffDataType)88, (eEffId)60, this, &param, 1, (cObj *)-1);
+        SetEffect(eEffDataType_Em00, eEffId_3C, this, &param, 1, EFF_OWNER_SAME);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM22:
         m_HpBarType = 1;
         m_RaderMark = 5;
-        SetEffect((eEffDataType)88, (eEffId)59, this, &param, 1, (cObj *)-1);
+        SetEffect(eEffDataType_Em00, eEffId_3B, this, &param, 1, EFF_OWNER_SAME);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
-        SetEffect((eEffDataType)168, (eEffId)1, this, &param, 1, (cObj *)-1);
+        SetEffect(eEffDataType_Em50, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
         m_RaderMark = 6;
         setAlphaMode(false);
         break;
     case OBJ_ID_EM64:
-        SetEffect((eEffDataType)188, (eEffId)32, this, &param, 1, (cObj *)-1);
+        SetEffect(eEffDataType_Em64, eEffId_20, this, &param, 1, EFF_OWNER_SAME);
         m_RaderMark = 6;
         setAlphaMode(false);
         break;
@@ -2564,8 +2564,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         setAlphaMode(false);
         break;
     case OBJ_ID_EM11:
-        SetEffect((eEffDataType)105, (eEffId)1, this, &param, 1, (cObj *)-1);
-        SetEffect((eEffDataType)105, (eEffId)3, this, &param, 9, (cObj *)-1);
+        SetEffect(eEffDataType_Em11, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em11, eEffId_3, this, &param, 9, EFF_OWNER_SAME);
         m_BaseFlag |= BASE_NO_SHADOW;
         m_Flag2 |= FLAG2_CLOTH_WIND;
         setAlphaMode(false);
@@ -5084,8 +5084,8 @@ void cEm00::Move() {
     }
     if (m_Flag & FLAG_ARENA_DOWN) {
         if (capVu0LengthSq(*Getplayer()->getPos() - *getLockOnPos()) < 64.0f) {
-            if (Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getLockOnPos(), 75.0f * (PI / 180.0f))) {
-                g_ActBtn.set((eScePriority)3, (eActType)27, (eActBtnType)18, 0, 0, (eActFunc)0);
+            if (Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getLockOnPos(), RAD(75.0f))) {
+                g_ActBtn.set(SCE_PRIORITY_3, ACT_TYPE_PICK_UP_OBJ, ACT_BTN_LEFT, 0, 0, ACT_FUNC_CALL);
             }
         }
     }
@@ -5612,7 +5612,7 @@ int cEm00::ckDamage()
                 pos.z = 0.2f;
                 pos *= mtx;
                 pos += *pParts->m_pPos;
-                SetEffectPos((eEffDataType)0, (eEffId)76, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_4C, 0, pos, 1.0f, -1);
             }
             CoreSave.addGameLevelPoint(100);
             setRno(this, R0_DAMAGE, R1_DAMAGE_TURN, 0, 0);
@@ -5682,7 +5682,7 @@ int cEm00::ckDamage()
                 pos.z = 0.2f;
                 pos *= mtx;
                 pos += *pParts->m_pPos;
-                SetEffectPos((eEffDataType)0, (eEffId)76, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_4C, 0, pos, 1.0f, -1);
             }
             CoreSave.addGameLevelPoint(100);
             setRno(this, R0_DAMAGE, R1_DAMAGE_TURN, 0, 0);
@@ -7640,7 +7640,7 @@ int cEm00::ckDamageEm75() {
                 pos.z = 0.2f;
                 pos *= mtx;
                 pos += *pParts->m_pPos;
-                SetEffectPos(eEffDataType_0, (eEffId)0x4C, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_4C, 0, pos, 1.0f, -1);
             }
             CoreSave.addGameLevelPoint(100);
             setRno(this, R0_DAMAGE, R1_DAMAGE_TURN, 0, 0);
@@ -7880,7 +7880,7 @@ int cEm00::ckDamageEm23() {
                 pos.z = 0.2f;
                 pos *= mtx;
                 pos += *pParts->m_pPos;
-                SetEffectPos(eEffDataType_0, (eEffId)0x4C, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_4C, 0, pos, 1.0f, -1);
             }
             CoreSave.addGameLevelPoint(100);
             setRno(this, R0_DAMAGE, R1_DAMAGE_TURN, 0, 0);
@@ -7942,7 +7942,7 @@ int cEm00::ckDamageEm23() {
                 pos.z = 0.2f;
                 pos *= mtx;
                 pos += *pParts->m_pPos;
-                SetEffectPos(eEffDataType_0, (eEffId)0x4C, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_4C, 0, pos, 1.0f, -1);
             }
             CoreSave.addGameLevelPoint(100);
             setRno(this, R0_DAMAGE, R1_DAMAGE_TURN, 0, 0);
@@ -8543,8 +8543,8 @@ void cEm00::R1_wait() {
     u16 flag;
     u32 motion;
     u32 seq;
-    eEffId effectId = (eEffId)1;
-    eEffDataType effectType = (eEffDataType)1250; /* 1250: none */
+    eEffId effectId = eEffId_1;
+    eEffDataType effectType = eEffDataType_None;
     int isStart = 0;
     int hasEffect;
     f32 start = 0.0f; /* where the motion begins */
@@ -9156,8 +9156,8 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM72:
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
-                effectType = (eEffDataType)88;
-                effectId = (eEffId)71;
+                effectType = eEffDataType_Em00;
+                effectId = eEffId_47;
                 motion = DATA(1009);
                 seq = DATA(1010);
                 break;
@@ -10286,7 +10286,7 @@ void cEm00::R1_waitTurn() {
         }
         ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
         ang = absF(ang);
-        if (ang > 20.0f * (PI / 180.0f)) {
+        if (ang > RAD(20.0f)) {
             m_Rno2 = 2;
         }
         break;
@@ -10596,7 +10596,7 @@ void cEm00::R1_waitTurn() {
         }
         ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
         ang = absF(ang);
-        if (ang < 5.0f * (PI / 180.0f)) {
+        if (ang < RAD(5.0f)) {
             m_Rno2 = 0;
         }
         break;
@@ -10844,7 +10844,7 @@ void cEm00::R1_stand() {
         if (m_EmKind != OBJ_ID_EM64 && m_EmKind != OBJ_ID_EM65) {
             ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
             ang = absF(ang);
-            if (ang > 20.0f * (PI / 180.0f)) {
+            if (ang > RAD(20.0f)) {
                 m_Rno2 = 2;
                 break;
             }
@@ -11160,7 +11160,7 @@ void cEm00::R1_stand() {
         moveMotion(this);
         ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
         ang = absF(ang);
-        if (ang < 5.0f * (PI / 180.0f)) {
+        if (ang < RAD(5.0f)) {
             m_Rno2 = 0;
         }
         break;
@@ -11239,7 +11239,7 @@ void cEm00::R1_stand() {
     switch (m_EmKind) {
     case OBJ_ID_EM64:
         range = 4.0f;
-        if (m_PlayerAng < 20.0f * (PI / 180.0f)) {
+        if (m_PlayerAng < RAD(20.0f)) {
             range = 16.0f;
         }
         break;
@@ -11412,7 +11412,7 @@ void cEm00::R1_appear() {
     case 4:
         flag = getMotionFlag();
         SetMotion(this, DATA(3001), DATA(3002), 0, 0.0f, flag, 0);
-        SetEffect((eEffDataType)0x7B, (eEffId)185, this, 0, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Em23, eEffId_B9, this, 0, -1, EFF_OWNER_SAME);
         m_HpBarOff = 1;
         if (m_pEm23Weapon) {
             m_pEm23Weapon->setOnce();
@@ -11421,7 +11421,7 @@ void cEm00::R1_appear() {
     case 5:
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
-            SetEffect((eEffDataType)0x7B, (eEffId)183, this, &param, 1, (cObj *)-1);
+            SetEffect(eEffDataType_Em23, eEffId_B7, this, &param, 1, EFF_OWNER_SAME);
             setNextAfterAttack();
             m_HpBarOff = 0;
         }
@@ -15585,10 +15585,10 @@ void cEm00::R1_attack() {
     f32 scale;
     u32 no;
     pl00 *pPl = (pl00 *)Getplayer();
-    eEffDataType effectType = (eEffDataType)1250; /* 1250: none */
-    eEffId effectId = (eEffId)1;
+    eEffDataType effectType = eEffDataType_None;
+    eEffId effectId = eEffId_1;
     int hasEffect;
-    eEspEraseMode erase = (eEspEraseMode)0;
+    eEspEraseMode erase = eEspEraseMode_0;
     cObj *pParent = 0;
 
     m_TexTime = 2;
@@ -16306,30 +16306,30 @@ void cEm00::R1_attack() {
             case 0:
             default:
                 pParent = m_pLoopWeapon;
-                effectType = (eEffDataType)170;
+                effectType = eEffDataType_Em52;
                 erase = eEspEraseMode_2;
                 setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 setAttack2(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(2381);
                 seq = DATA(2382);
-                effectId = (eEffId)13;
+                effectId = eEffId_0D;
                 if (CoreSave.getGameLevel() == 5) {
-                    effectId = (eEffId)14;
+                    effectId = eEffId_0E;
                     seq = DATA(2383);
                 }
                 m_WorkI[0] = 50;
                 break;
             case 1:
                 pParent = m_pLoopWeapon;
-                effectType = (eEffDataType)170;
+                effectType = eEffDataType_Em52;
                 erase = eEspEraseMode_2;
                 setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 setAttack2(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(2384);
                 seq = DATA(2385);
-                effectId = (eEffId)15;
+                effectId = eEffId_0F;
                 if (CoreSave.getGameLevel() == 5) {
-                    effectId = (eEffId)16;
+                    effectId = eEffId_10;
                     seq = DATA(2386);
                 }
                 m_WorkI[0] = 50;
@@ -16509,7 +16509,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM09:
             pParent = m_pEffectWeapon;
-            effectType = (eEffDataType)97;
+            effectType = eEffDataType_Em09;
             erase = eEspEraseMode_2;
             switch (irand() % 5) {
             case 0:
@@ -16519,9 +16519,9 @@ void cEm00::R1_attack() {
                 seq = DATA(3360);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3361);
-                    effectId = (eEffId)2;
+                    effectId = eEffId_2;
                 } else {
-                    effectId = (eEffId)1;
+                    effectId = eEffId_1;
                 }
                 m_WorkI[0] = 20;
                 break;
@@ -16531,9 +16531,9 @@ void cEm00::R1_attack() {
                 seq = DATA(3363);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3364);
-                    effectId = (eEffId)4;
+                    effectId = eEffId_4;
                 } else {
-                    effectId = (eEffId)3;
+                    effectId = eEffId_3;
                 }
                 m_WorkI[0] = 20;
                 break;
@@ -16543,9 +16543,9 @@ void cEm00::R1_attack() {
                 seq = DATA(3366);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3367);
-                    effectId = (eEffId)6;
+                    effectId = eEffId_6;
                 } else {
-                    effectId = (eEffId)5;
+                    effectId = eEffId_5;
                 }
                 m_WorkI[0] = 20;
                 break;
@@ -16555,9 +16555,9 @@ void cEm00::R1_attack() {
                 seq = DATA(3372);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3373);
-                    effectId = (eEffId)10;
+                    effectId = eEffId_0A;
                 } else {
-                    effectId = (eEffId)9;
+                    effectId = eEffId_9;
                 }
                 m_WorkI[0] = 20;
                 break;
@@ -16568,9 +16568,9 @@ void cEm00::R1_attack() {
                 seq = DATA(3384);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3385);
-                    effectId = (eEffId)18;
+                    effectId = eEffId_12;
                 } else {
-                    effectId = (eEffId)17;
+                    effectId = eEffId_11;
                 }
                 m_WorkI[0] = 75;
                 m_WorkTime[1] = 75.0f;
@@ -16578,8 +16578,8 @@ void cEm00::R1_attack() {
             }
             break;
         case OBJ_ID_EM1F:
-            effectType = (eEffDataType)119;
-            effectId = (eEffId)3;
+            effectType = eEffDataType_Em1f;
+            effectId = eEffId_3;
             erase = eEspEraseMode_2;
             pParent = m_pEffectWeapon;
             if (m_Flag2 & FLAG2_DIE_VANISH) {
@@ -16588,9 +16588,9 @@ void cEm00::R1_attack() {
                 seq = DATA(3436);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3437);
-                    effectId = (eEffId)26;
+                    effectId = eEffId_1A;
                 } else {
-                    effectId = (eEffId)25;
+                    effectId = eEffId_19;
                 }
                 m_WorkI[0] = 20;
             } else {
@@ -16603,7 +16603,7 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = DATA(3399);
                     } else {
-                        effectId = (eEffId)2;
+                        effectId = eEffId_2;
                     }
                     m_WorkI[0] = 20;
                     break;
@@ -16613,9 +16613,9 @@ void cEm00::R1_attack() {
                     seq = DATA(3401);
                     if (CoreSave.getGameLevel() == 5) {
                         seq = DATA(3402);
-                        effectId = (eEffId)5;
+                        effectId = eEffId_5;
                     } else {
-                        effectId = (eEffId)4;
+                        effectId = eEffId_4;
                     }
                     m_WorkI[0] = 20;
                     break;
@@ -16626,9 +16626,9 @@ void cEm00::R1_attack() {
                     seq = DATA(3404);
                     if (CoreSave.getGameLevel() == 5) {
                         seq = DATA(3405);
-                        effectId = (eEffId)7;
+                        effectId = eEffId_7;
                     } else {
-                        effectId = (eEffId)6;
+                        effectId = eEffId_6;
                     }
                     m_WorkI[0] = 40;
                     break;
@@ -16639,9 +16639,9 @@ void cEm00::R1_attack() {
                     seq = DATA(3418);
                     if (CoreSave.getGameLevel() == 5) {
                         seq = DATA(3419);
-                        effectId = (eEffId)16;
+                        effectId = eEffId_10;
                     } else {
-                        effectId = (eEffId)15;
+                        effectId = eEffId_0F;
                     }
                     m_WorkI[0] = 40;
                     break;
@@ -16827,7 +16827,7 @@ void cEm00::R1_attack() {
                 }
             }
             if (m_Rno3 == 1) {
-                effectType = (eEffDataType)1250;
+                effectType = eEffDataType_None;
                 if (irand() & 1) {
                     setAttack(15, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = DATA(591);
@@ -16846,7 +16846,7 @@ void cEm00::R1_attack() {
                     }
                 }
             }
-            if (m_PlayerAngAbs > 30.0f * (PI / 180.0f) && irand() % 3 == 0) {
+            if (m_PlayerAngAbs > RAD(30.0f) && irand() % 3 == 0) {
                 setAttack(20, 0, DAMAGE_NO_PL_DOWN, 0, 246);
                 motion = DATA(572);
                 seq = DATA(573);
@@ -17195,7 +17195,7 @@ void cEm00::R1_attack() {
             }
             if (CoreSave.getGameLevel() >= 2 && (irand() & 3) == 0 && m_TgtDistSq < 4.84f) {
                 setAttack(50, 27, DAMAGE_NO_PL_DOWN5, 1, 40);
-                effectType = (eEffDataType)1250;
+                effectType = eEffDataType_None;
                 motion = DATA(1658);
                 seq = DATA(1659);
                 m_WorkTime[1] = 35.0f;
@@ -17263,7 +17263,7 @@ void cEm00::R1_attack() {
             }
             if (CoreSave.getGameLevel() >= 2 && (irand() & 3) == 0 && m_TgtDistSq < 4.84f) {
                 setAttack(70, 27, DAMAGE_NO_PL_DOWN5, 1, 40);
-                effectType = (eEffDataType)1250;
+                effectType = eEffDataType_None;
                 motion = DATA(3126);
                 seq = DATA(3127);
                 m_WorkTime[1] = 35.0f;
@@ -17390,11 +17390,11 @@ void cEm00::R1_attack() {
                 seq = DATA(1805);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(1806);
-                    effectType = (eEffDataType)88;
-                    effectId = (eEffId)77;
+                    effectType = eEffDataType_Em00;
+                    effectId = eEffId_4D;
                 } else {
-                    effectType = (eEffDataType)88;
-                    effectId = (eEffId)76;
+                    effectType = eEffDataType_Em00;
+                    effectId = eEffId_4C;
                 }
             }
             break;
@@ -17434,11 +17434,11 @@ void cEm00::R1_attack() {
                     seq = DATA(1805);
                     if (CoreSave.getGameLevel() == 5) {
                         seq = DATA(1806);
-                        effectType = (eEffDataType)88;
-                        effectId = (eEffId)175;
+                        effectType = eEffDataType_Em00;
+                        effectId = eEffId_AF;
                     } else {
-                        effectType = (eEffDataType)88;
-                        effectId = (eEffId)174;
+                        effectType = eEffDataType_Em00;
+                        effectId = eEffId_AE;
                     }
                 }
             }
@@ -17830,37 +17830,37 @@ void cEm00::R1_attack() {
             if (CoreSave.getGameLevel() == 5) {
                 switch (m_EmKind) {
                 case OBJ_ID_EM70:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)16, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_10, 0, eEspEraseMode_2, 0);
                     break;
                 case OBJ_ID_EM71:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)18, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_12, 0, eEspEraseMode_2, 0);
                     break;
                 case OBJ_ID_EM72:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)22, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_16, 0, eEspEraseMode_2, 0);
                     break;
                 case OBJ_ID_EM73:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)20, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_14, 0, eEspEraseMode_2, 0);
                     break;
                 case OBJ_ID_EM74:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)14, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0E, 0, eEspEraseMode_2, 0);
                     break;
                 }
             } else {
                 switch (m_EmKind) {
                 case OBJ_ID_EM70:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)15, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0F, 0, eEspEraseMode_2, 0);
                     break;
                 case OBJ_ID_EM71:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)17, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_11, 0, eEspEraseMode_2, 0);
                     break;
                 case OBJ_ID_EM72:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)21, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_15, 0, eEspEraseMode_2, 0);
                     break;
                 case OBJ_ID_EM73:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)19, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_13, 0, eEspEraseMode_2, 0);
                     break;
                 case OBJ_ID_EM74:
-                    SetMotionEffect(this, (eEffDataType)200, (eEffId)13, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0D, 0, eEspEraseMode_2, 0);
                     break;
                 }
             }
@@ -18013,10 +18013,10 @@ void cEm00::R1_attackCombo() {
     u16 flag;
     f32 ang;
     int frame = 10; /* how long the change to the motion takes */
-    eEffDataType effectType = (eEffDataType)1250; /* 1250: none */
-    eEffId effectId = (eEffId)1;
+    eEffDataType effectType = eEffDataType_None;
+    eEffId effectId = eEffId_1;
     int hasEffect;
-    eEspEraseMode erase = (eEspEraseMode)0;
+    eEspEraseMode erase = eEspEraseMode_0;
     cObj *pParent = 0;
 
     m_TexTime = 2;
@@ -18504,8 +18504,8 @@ void cEm00::R1_attackCombo() {
             break;
         case OBJ_ID_EM09:
             pParent = m_pEffectWeapon;
-            effectType = (eEffDataType)97;
-            effectId = (eEffId)16;
+            effectType = eEffDataType_Em09;
+            effectId = eEffId_10;
             erase = eEspEraseMode_2;
             if (irand() & 1) {
                 motion = DATA(3380);
@@ -18513,7 +18513,7 @@ void cEm00::R1_attackCombo() {
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3382);
                 } else {
-                    effectId = (eEffId)15;
+                    effectId = eEffId_0F;
                 }
                 m_WorkI[0] = 90;
                 setAttack1(30, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
@@ -18523,9 +18523,9 @@ void cEm00::R1_attackCombo() {
                 seq = DATA(3378);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3379);
-                    effectId = (eEffId)14;
+                    effectId = eEffId_0E;
                 } else {
-                    effectId = (eEffId)13;
+                    effectId = eEffId_0D;
                 }
                 m_WorkI[0] = 90;
                 setAttack1(30, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
@@ -18534,8 +18534,8 @@ void cEm00::R1_attackCombo() {
             break;
         case OBJ_ID_EM1F:
             pParent = m_pEffectWeapon;
-            effectType = (eEffDataType)119;
-            effectId = (eEffId)13;
+            effectType = eEffDataType_Em1f;
+            effectId = eEffId_0D;
             erase = eEspEraseMode_2;
             if (irand() & 1) {
                 motion = DATA(3412);
@@ -18543,7 +18543,7 @@ void cEm00::R1_attackCombo() {
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3414);
                 } else {
-                    effectId = (eEffId)12;
+                    effectId = eEffId_0C;
                 }
                 m_WorkI[0] = 90;
                 setAttack1(20, 24, DAMAGE_NO_PL_HEAVY, 0, 240);
@@ -18553,9 +18553,9 @@ void cEm00::R1_attackCombo() {
                 seq = DATA(3421);
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3422);
-                    effectId = (eEffId)18;
+                    effectId = eEffId_12;
                 } else {
-                    effectId = (eEffId)17;
+                    effectId = eEffId_11;
                 }
                 m_WorkI[0] = 90;
                 setAttack1(20, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
@@ -18917,10 +18917,10 @@ void cEm00::R1_attackCombo() {
             motion = DATA(307);
             if (CoreSave.getGameLevel() == 5) {
                 SetMotion(this, motion, DATA(308), 2, 0.0f, flag, 0);
-                SetMotionEffect(this, (eEffDataType)88, (eEffId)129, 0, eEspEraseMode_2, m_pHandWeapon);
+                SetMotionEffect(this, eEffDataType_Em00, eEffId_81, 0, eEspEraseMode_2, m_pHandWeapon);
             } else {
                 SetMotion(this, motion, DATA(308), 2, 0.0f, flag, 0);
-                SetMotionEffect(this, (eEffDataType)88, (eEffId)124, 0, eEspEraseMode_2, m_pHandWeapon);
+                SetMotionEffect(this, eEffDataType_Em00, eEffId_7C, 0, eEspEraseMode_2, m_pHandWeapon);
             }
         } else {
             switch (m_EmKind) {
@@ -18978,13 +18978,13 @@ void cEm00::R1_attackCombo() {
                 motion = DATA(3426);
                 seq = DATA(3427);
                 pParent = m_pEffectWeapon;
-                effectType = (eEffDataType)119;
-                effectId = (eEffId)20;
+                effectType = eEffDataType_Em1f;
+                effectId = eEffId_14;
                 erase = eEspEraseMode_2;
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3428);
                 } else {
-                    effectId = (eEffId)19;
+                    effectId = eEffId_13;
                 }
                 break;
             case OBJ_ID_EM25:
@@ -19156,10 +19156,10 @@ void cEm00::R1_attackCombo() {
             default:
                 if (CoreSave.getGameLevel() == 5) {
                     SetMotion(this, motion, DATA(313), 2, 0.0f, flag, 0);
-                    SetMotionEffect(this, (eEffDataType)88, (eEffId)130, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_82, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
                     SetMotion(this, motion, DATA(313), 2, 0.0f, flag, 0);
-                    SetMotionEffect(this, (eEffDataType)88, (eEffId)125, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7D, 0, eEspEraseMode_2, m_pHandWeapon);
                 }
                 break;
             case OBJ_ID_OM62:
@@ -19167,10 +19167,10 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_OM79:
                 if (CoreSave.getGameLevel() == 5) {
                     SetMotion(this, motion, DATA(314), 2, 0.0f, flag, 0);
-                    SetMotionEffect(this, (eEffDataType)88, (eEffId)130, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_82, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
                     SetMotion(this, motion, DATA(314), 2, 0.0f, flag, 0);
-                    SetMotionEffect(this, (eEffDataType)88, (eEffId)125, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7D, 0, eEspEraseMode_2, m_pHandWeapon);
                 }
                 break;
             }
@@ -19227,13 +19227,13 @@ void cEm00::R1_attackCombo() {
                 motion = DATA(3429);
                 seq = DATA(3430);
                 pParent = m_pEffectWeapon;
-                effectType = (eEffDataType)119;
-                effectId = (eEffId)22;
+                effectType = eEffDataType_Em1f;
+                effectId = eEffId_16;
                 erase = eEspEraseMode_2;
                 if (CoreSave.getGameLevel() == 5) {
                     seq = DATA(3431);
                 } else {
-                    effectId = (eEffId)21;
+                    effectId = eEffId_15;
                 }
                 break;
             case OBJ_ID_EM25:
@@ -19565,7 +19565,7 @@ void cEm00::R1_kickGround() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (m_WorkI[1] == 0 && (m_SeqFlag & SEQ_BLOW2)) {
-            SetEffect(eEffDataType_58, (eEffId)0x29, this, 0, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_29, this, 0, -1, EFF_OWNER_SAME);
             m_WorkI[1] = 1;
         }
         break;
@@ -19890,7 +19890,7 @@ void cEm00::R1_rushTurn() {
                 seq = DATA(598);
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
-            SetEffect(eEffDataType_58, (eEffId)0x1A, this, &param, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_1A, this, &param, -1, EFF_OWNER_SAME);
             break;
         case OBJ_ID_EM60:
             setAttack(60, 50, DAMAGE_NO_PL_DOWN3, 0, 245);
@@ -20063,7 +20063,7 @@ void cEm00::R1_rushTurn() {
         default:
             motion = DATA(603);
             seq = DATA(604);
-            SetEffect(eEffDataType_58, (eEffId)0x1C, this, &param, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_1C, this, &param, -1, EFF_OWNER_SAME);
             break;
         case OBJ_ID_EM60:
             motion = DATA(3141);
@@ -20216,7 +20216,7 @@ void cEm00::R1_rushCatch() {
     case 4:
         flag = getMotionFlag();
         SetMotion(this, DATA(603), DATA(604), 3, 0.0f, flag, 0);
-        SetEffect(eEffDataType_58, (eEffId)0x1C, this, &param, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Em00, eEffId_1C, this, &param, -1, EFF_OWNER_SAME);
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
@@ -20228,7 +20228,7 @@ void cEm00::R1_rushCatch() {
     case 6:
         flag = getMotionFlag();
         SetMotion(this, DATA(1931), DATA(1932), 3, 0.0f, flag, 0);
-        SetEffect(eEffDataType_58, (eEffId)0x1C, this, &param, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Em00, eEffId_1C, this, &param, -1, EFF_OWNER_SAME);
         m_Rno2++;
     case 7:
         m_Anger = 0;
@@ -21880,7 +21880,7 @@ void cEm00::R1_rushSwell() {
         flag = getMotionFlag();
         SetMotion(this, DATA(1816), DATA(1817), 2, 0.0f, flag, 0);
         if (m_EmKind == OBJ_ID_EM21) {
-            SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x38, 0, (eEspEraseMode)2, 0);
+            SetMotionEffect(this, eEffDataType_Em00, eEffId_38, 0, eEspEraseMode_2, 0);
         }
         m_WorkI[1] = 0;
         m_WorkVec[1].x = 99999.9f;
@@ -22347,7 +22347,7 @@ void cEm00::R1_loopBlow() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, DATA(2375), DATA(2376), 3, 0.0f, flag, 0);
-        SetMotionEffect(this, (eEffDataType)170, (eEffId)7, 0, (eEspEraseMode)2, 0);
+        SetMotionEffect(this, eEffDataType_Em52, eEffId_7, 0, eEspEraseMode_2, 0);
         setAttack1(40, 28, DAMAGE_NO_PL_DOWN, -1, 0);
         setAttack2(60, 27, DAMAGE_NO_PL_DOWN, -1, 0);
         m_WorkI[3] = 0;
@@ -22411,7 +22411,7 @@ void cEm00::R1_loopBlow() {
     case 4:
         flag = getMotionFlag();
         SetMotion(this, DATA(2379), DATA(2380), 0, 0.0f, flag, 0);
-        SetMotionEffect(this, (eEffDataType)170, (eEffId)8, 0, (eEspEraseMode)2, 0);
+        SetMotionEffect(this, eEffDataType_Em52, eEffId_8, 0, eEspEraseMode_2, 0);
         m_Rno2++;
     case 5:
         m_Flag |= FLAG_ARMOR;
@@ -22839,7 +22839,7 @@ void cEm00::R1_shootStream() {
         if (m_SeqFlag & SEQ_BLOW1) {
             shoot(6, 0);
             m_WorkTime[0] = 3.0f;
-            Snd.SeCall(SE_BLK_EM, 34, *this, NULL, NULL, 0, 0);
+            Snd.SeCall(SE_BLK_EM, 34, *this, 0, 0, 0, 0);
         }
     }
     if (m_SeqFlag & SEQ_BLOW) {
@@ -22923,7 +22923,7 @@ void cEm00::R1_shootHoming() {
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_WorkI[3] = 0;
         m_WorkI[0] = 1;
-        Snd.SeCall(SE_BLK_EM, 35, *this, NULL, NULL, 0, 0);
+        Snd.SeCall(SE_BLK_EM, 35, *this, 0, 0, 0, 0);
         m_StateTimer--;
         if (m_HomingNum > 0) {
             pWeapon = createWeapon(OBJ_ID_OM6A);
@@ -23386,7 +23386,7 @@ void cEm00::R1_pairSwung() {
         if (m_WorkTime[2] > 0.0f) {
             m_WorkTime[2] -= m_MotionSpeed;
             if (m_WorkTime[2] <= 0.0f) {
-                SetMotionEffect(this, (eEffDataType)0x58, (eEffId)0x28, 0, (eEspEraseMode)0, 0);
+                SetMotionEffect(this, eEffDataType_Em00, eEffId_28, 0, eEspEraseMode_0, 0);
             }
         }
         if (m_SeqFlag & SEQ_BLOW1) {
@@ -23556,7 +23556,7 @@ void cEm00::R1_pair270Lead() {
         addNullSpeed(1.0f);
         break;
     case 4:
-        m_Rot.y += 40.0f * (PI / 180.0f);
+        m_Rot.y += RAD(40.0f);
         m_Rot.y = Adjust_theta(m_Rot.y);
         SetMotion(this, DATA(2147), DATA(2148), 0, 0.0f, 0, 0);
         m_Rno2++;
@@ -23827,7 +23827,7 @@ void cEm00::R1_pairRush() {
         m_StateVec2 = m_StateVec - *m_pPos;
         m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
-        if (pEm == NULL) {
+        if (pEm == 0) {
             m_Rno3 = 0;
         }
         m_Rno2++;
@@ -23838,7 +23838,7 @@ void cEm00::R1_pairRush() {
             *m_pPos += m_StateVec2 * m_MotionSpeed;
             m_WorkI[0] = 1;
         } else if (m_WorkI[0]) {
-            if (m_Rno3 == 0 || pEm == NULL) {
+            if (m_Rno3 == 0 || pEm == 0) {
                 SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 6.0f));
             } else {
                 SetTgtTurn(*pEm->m_pPos, m_MotionSpeed * (PI / 6.0f));
@@ -23905,7 +23905,7 @@ void cEm00::R1_pairRush() {
             m_Flag |= FLAG_NO_GROUND;
         }
         m_MutekiTime = 2.0f;
-        if (m_Rno3 == 0 || pEm == NULL) {
+        if (m_Rno3 == 0 || pEm == 0) {
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 6.0f));
         }
         if (m_SeqFlag & SEQ_AIR) {
@@ -23984,7 +23984,7 @@ void cEm00::R1_pairRush() {
         if (m_Rno3 && pEm) {
             m_Flag |= FLAG_NO_GROUND;
         }
-        if (m_Rno3 == 0 || pEm == NULL) {
+        if (m_Rno3 == 0 || pEm == 0) {
             if (m_TgtDistSq > 16.0f) {
                 m_WorkTime[2] += Turn_dest(*m_pPos, m_WorkTime[2], *Getplayer()->m_pPos, m_MotionSpeed * (PI / 20.0f));
                 m_WorkTime[2] = Adjust_theta(m_WorkTime[2]);
@@ -23992,7 +23992,7 @@ void cEm00::R1_pairRush() {
             m_WorkTime[3] -= m_MotionSpeed;
             if (m_WorkTime[3] <= 0.0f) {
                 m_WorkTime[3] = 10.0f;
-                Snd.SeCall(SE_BLK_EM, 0x26, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_EM, 38, *this, 0, 0, 0, 0);
             }
         }
         if (m_Rno3 && pEm) {
@@ -24002,7 +24002,7 @@ void cEm00::R1_pairRush() {
             *m_pPos = *pEm->m_pPos;
             m_pPos->y += m_WorkTime[1];
         }
-        if (m_Rno3 == 0 || pEm == NULL) {
+        if (m_Rno3 == 0 || pEm == 0) {
             cVec pos;
             cMatrix mtx;
 
@@ -24014,7 +24014,7 @@ void cEm00::R1_pairRush() {
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (m_Rno3 == 0 || pEm == NULL) {
+        if (m_Rno3 == 0 || pEm == 0) {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_WorkTime[0] <= 0.0f) {
                 m_Rno2 = 8;
@@ -24052,19 +24052,19 @@ void cEm00::R1_pairRush() {
             case 0:
                 break;
             case 1:
-                m_Rot.y += 50.0f * (PI / 180.0f);
+                m_Rot.y += RAD(50.0f);
                 m_Rot.y = Adjust_theta(m_Rot.y);
                 break;
             case 2:
-                m_Rot.y += -50.0f * (PI / 180.0f);
+                m_Rot.y += RAD(-50.0f);
                 m_Rot.y = Adjust_theta(m_Rot.y);
                 break;
             case 3:
-                m_Rot.y += 100.0f * (PI / 180.0f);
+                m_Rot.y += RAD(100.0f);
                 m_Rot.y = Adjust_theta(m_Rot.y);
                 break;
             case 4:
-                m_Rot.y += -100.0f * (PI / 180.0f);
+                m_Rot.y += RAD(-100.0f);
                 m_Rot.y = Adjust_theta(m_Rot.y);
                 break;
             }
@@ -24154,8 +24154,8 @@ void cEm00::R1_attackFar() {
     f32 ang;
     int hasEffect;
     int blend = 3;
-    eEffDataType effectType = (eEffDataType)1250; /* 1250: none */
-    eEffId effectId = (eEffId)1;
+    eEffDataType effectType = eEffDataType_None;
+    eEffId effectId = eEffId_1;
     eEspEraseMode erase;
     cOmWeapon *pWeapon;
 
@@ -24163,7 +24163,7 @@ void cEm00::R1_attackFar() {
     m_Flag2 |= FLAG2_BEFORE_BLOW;
     ckAttackHit();
     erase = eEspEraseMode_0;
-    pWeapon = NULL;
+    pWeapon = 0;
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
@@ -24416,13 +24416,13 @@ void cEm00::R1_attackFar() {
             pWeapon = m_pEffectWeapon;
             setAttack(50, 24, DAMAGE_NO_PL_DOWN, -1, 0);
             erase = eEspEraseMode_2;
-            effectType = (eEffDataType)97;
+            effectType = eEffDataType_Em09;
             motion = DATA(3368);
             if (CoreSave.getGameLevel() == 5) {
-                effectId = (eEffId)8;
+                effectId = eEffId_8;
                 seq = DATA(3370);
             } else {
-                effectId = (eEffId)7;
+                effectId = eEffId_7;
                 seq = DATA(3369);
             }
             m_WorkI[0] = 30;
@@ -24725,7 +24725,7 @@ void cEm00::R1_callPartner() {
     if ((m_SeqFlag & SEQ_BLOW2) && (m_WorkI[1] == 0)) {
         m_WorkI[1] = 1;
         startPartner();
-        m_pPartner = NULL;
+        m_pPartner = 0;
     }
     if (m_SeqFlag & SEQ_JUMP) {
         g_CollSolidManage.SetActive(this, 0);
@@ -24792,7 +24792,7 @@ void cEm00::R1_partnerStart() {
             break;
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
-        Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, NULL, NULL, 0, 0);
+        Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
         m_MutekiTime = 2.0f;
         m_Rno2++;
     case 1:
@@ -25165,9 +25165,9 @@ void cEm00::R1_turnBlow() {
             seq = DATA(3387);
             if (CoreSave.getGameLevel() == 5) {
                 seq = DATA(3388);
-                SetMotionEffect(this, (eEffDataType)0x61, (eEffId)0x14, 0, (eEspEraseMode)2, m_pEffectWeapon);
+                SetMotionEffect(this, eEffDataType_Em09, eEffId_14, 0, eEspEraseMode_2, m_pEffectWeapon);
             } else {
-                SetMotionEffect(this, (eEffDataType)0x61, (eEffId)0x13, 0, (eEspEraseMode)2, m_pEffectWeapon);
+                SetMotionEffect(this, eEffDataType_Em09, eEffId_13, 0, eEspEraseMode_2, m_pEffectWeapon);
             }
             m_WorkTime[2] = 16.0f;
             if (CoreSave.getGameLevel() == 5) {
@@ -25176,7 +25176,7 @@ void cEm00::R1_turnBlow() {
             m_WorkTime[1] = 30.0f;
             break;
         case OBJ_ID_EM64:
-            if (m_PlayerAngAbs > 110.0f * (PI / 180.0f)) {
+            if (m_PlayerAngAbs > RAD(110.0f)) {
                 if (m_PlayerAng > 0.0f) {
                     setAttack(60, 52, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = DATA(3261);
@@ -25294,9 +25294,9 @@ void cEm00::R1_turnBlow() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         if (CoreSave.getGameLevel() == 5) {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)0x18, 0, (eEspEraseMode)2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_18, 0, eEspEraseMode_2, m_pEffectWeapon);
         } else {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)0x17, 0, (eEspEraseMode)2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_17, 0, eEspEraseMode_2, m_pEffectWeapon);
         }
         m_WorkI[0] = 30;
         scaleTurnTime(this);
@@ -25338,10 +25338,10 @@ void cEm00::R1_singleBlow() {
     u32 seq;
     f32 ang;
     int hasEffect;
-    eEffDataType effectType = (eEffDataType)1250; /* 1250: none */
-    eEffId effectId = (eEffId)1;
+    eEffDataType effectType = eEffDataType_None;
+    eEffId effectId = eEffId_1;
     eEspEraseMode erase = eEspEraseMode_0;
-    cOmWeapon *pWeapon = NULL;
+    cOmWeapon *pWeapon = 0;
 
     m_TexTime = 2;
     m_Flag2 |= FLAG2_BEFORE_BLOW;
@@ -25398,7 +25398,7 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM4D:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            if ((irand() & 1) && m_pActAWeapon == NULL) {
+            if ((irand() & 1) && m_pActAWeapon == 0) {
                 setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = DATA(1101);
                 seq = DATA(1102);
@@ -25440,15 +25440,15 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM1F:
             pWeapon = m_pEffectWeapon;
             setAttack(50, 25, DAMAGE_NO_PL_DOWN, -1, 0);
-            effectType = (eEffDataType)97;
-            effectId = (eEffId)12;
+            effectType = eEffDataType_Em09;
+            effectId = eEffId_0C;
             erase = eEspEraseMode_2;
             motion = DATA(3374);
             seq = DATA(3375);
             if (CoreSave.getGameLevel() == 5) {
                 seq = DATA(3376);
             } else {
-                effectId = (eEffId)11;
+                effectId = eEffId_0B;
             }
             m_WorkI[0] = 15;
             break;
@@ -25810,9 +25810,9 @@ void cEm00::R1_swingWeapon() {
                 m_WorkI[0] = 20;
                 setAttack(60, 19, DAMAGE_NO_PL_DOWN_BLADE, 0, 273);
                 if (CoreSave.getGameLevel() == 5) {
-                    SetMotionEffect(this, (eEffDataType)0x58, (eEffId)126, 0, (eEspEraseMode)2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7E, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
-                    SetMotionEffect(this, (eEffDataType)0x58, (eEffId)121, 0, (eEspEraseMode)2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_79, 0, eEspEraseMode_2, m_pHandWeapon);
                 }
             } else if ((irand() & 1) || m_Rno3) {
                 seq = DATA(298);
@@ -25847,9 +25847,9 @@ void cEm00::R1_swingWeapon() {
                     break;
                 }
                 if (CoreSave.getGameLevel() == 5) {
-                    SetMotionEffect(this, (eEffDataType)0x58, (eEffId)127, 0, (eEspEraseMode)2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7F, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
-                    SetMotionEffect(this, (eEffDataType)0x58, (eEffId)122, 0, (eEspEraseMode)2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7A, 0, eEspEraseMode_2, m_pHandWeapon);
                 }
             } else {
                 motion = DATA(285);
@@ -25882,9 +25882,9 @@ void cEm00::R1_swingWeapon() {
                     break;
                 }
                 if (CoreSave.getGameLevel() == 5) {
-                    SetMotionEffect(this, (eEffDataType)0x58, (eEffId)128, 0, (eEspEraseMode)2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_80, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
-                    SetMotionEffect(this, (eEffDataType)0x58, (eEffId)123, 0, (eEspEraseMode)2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7B, 0, eEspEraseMode_2, m_pHandWeapon);
                 }
             }
         }
@@ -26217,7 +26217,7 @@ void cEm00::R1_shootSpread() {
         if (m_SeqFlag & SEQ_BLOW) {
             if (m_WorkI[1]) {
                 m_WorkI[1] = 0;
-                Snd.SeCall(SE_BLK_EM, 0x25, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_EM, 37, *this, 0, 0, 0, 0);
                 if (m_SeqFlag & SEQ_BLOW2) {
                     shoot(19, 0);
                     shoot(19, 1);
@@ -28233,7 +28233,7 @@ void cEm00::R1_catch23() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(3705), DATA(3706), 0, 0.0f, 0, 0);
         m_Flag2 &= ~FLAG2_SEPARATED;
-        KillEffect(this, 1, (eEspEraseMode)2);
+        KillEffect(this, 1, eEspEraseMode_2);
         m_StateTimer = 1;
         m_StateCount = 15;
         m_Rno2++;
@@ -30992,10 +30992,10 @@ void cEm00::R1_guardHit() {
     cParts *pParts;
     int hasEffect;
 
-    effectType = (eEffDataType)1250; /* 1250: none */
-    effectId = (eEffId)1;
+    effectType = eEffDataType_None;
+    effectId = eEffId_1;
     erase = eEspEraseMode_0;
-    pWeapon = NULL;
+    pWeapon = 0;
     m_Flag |= FLAG_LOOK_PLAYER;
     switch (m_Rno2) {
     case 0:
@@ -31087,9 +31087,9 @@ void cEm00::R1_guardHit() {
             }
             motion = DATA(3415);
             seq = DATA(3416);
-            effectType = (eEffDataType)119;
+            effectType = eEffDataType_Em1f;
             setAttack(20, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
-            effectId = (eEffId)14;
+            effectId = eEffId_0E;
             erase = eEspEraseMode_2;
             pWeapon = m_pEffectWeapon;
             break;
@@ -31139,9 +31139,9 @@ void cEm00::R1_guardHit() {
         }
         pParts = getParts(4);
         if (pParts) {
-            SetEffectPos((eEffDataType)0x58, (eEffId)0x11, 0, *pParts->m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em00, eEffId_11, 0, *pParts->m_pPos, 1.0f, -1);
         }
-        Snd.SeCall(SE_BLK_0, 0xF6, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, 246, *this, 0, 0, 0, 0);
         switch (m_EmKind) {
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -31567,11 +31567,11 @@ void cEm00::R1_strikeBack() {
     u32 seq;
     int hasEffect;
 
-    effectType = (eEffDataType)1250; /* 1250: none */
+    effectType = eEffDataType_None;
     flag = 0;
-    effectId = (eEffId)1;
+    effectId = eEffId_1;
     erase = eEspEraseMode_0;
-    pWeapon = NULL;
+    pWeapon = 0;
     m_Flag |= FLAG_LOOK_PLAYER;
     m_Flag2 |= FLAG2_STRIKE_BACK;
     switch (m_Rno2) {
@@ -31737,9 +31737,9 @@ void cEm00::R1_strikeBack() {
             break;
         case OBJ_ID_EM1F:
             pWeapon = m_pEffectWeapon;
-            effectType = (eEffDataType)119;
+            effectType = eEffDataType_Em1f;
             setAttack(20, 22, DAMAGE_NO_PL_HEAVY, -1, 0);
-            effectId = (eEffId)27;
+            effectId = eEffId_1B;
             erase = eEspEraseMode_2;
             motion = DATA(3438);
             seq = DATA(3439);
@@ -33744,8 +33744,8 @@ void cEm00::R1_startFloat() {
             break;
         }
         createFollowBall();
-        Snd.SeCall(SE_BLK_0, 0x107, *this, 0, 0, 0, 0);
-        SetEffect((eEffDataType)0x69, (eEffId)1, this, &param, 1, (cObj *)-1);
+        Snd.SeCall(SE_BLK_0, 263, *this, 0, 0, 0, 0);
+        SetEffect(eEffDataType_Em11, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
         m_Flag2 |= FLAG2_CLOTH_WIND;
         m_Rno2++;
     case 1:
@@ -33920,8 +33920,8 @@ void cEm00::R1_floatToPlace() {
         m_StateVec2 = m_StateVec2.normalize();
         m_StateVec2 *= 0.3f;
         m_WorkTime[0] = 90.0f;
-        Snd.SeCall(SE_BLK_EM, 0x20, *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_EM, 0x24, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, 32, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, 36, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 3:
         pos = m_StateVec2 * m_MotionSpeed;
@@ -33982,7 +33982,7 @@ void cEm00::R1_floatToPlace() {
         setRno(this, R0_ACT, R1_FLOAT_FALL, 0, 0);
     } else {
         wave = capVu0Sin(m_WorkTime[3]) * 0.02f;
-        m_WorkTime[3] += m_MotionSpeed * (10.0f * (PI / 180.0f));
+        m_WorkTime[3] += m_MotionSpeed * RAD(10.0f);
         m_WorkTime[3] = Adjust_theta(m_WorkTime[3]);
         m_pPos->y += wave * m_MotionSpeed;
     }
@@ -34323,7 +34323,7 @@ void cEm00::R1_floatFall() {
         flag = getMotionFlag();
         SetMotion(this, DATA(2331), DATA(2332), 3, 0.0f, flag, 0);
         m_FloatWait = 600.0f;
-        KillEffect(this, 1, (eEspEraseMode)2);
+        KillEffect(this, 1, eEspEraseMode_2);
         m_Flag2 &= ~FLAG2_CLOTH_WIND;
         m_Rno2++;
     case 1:
@@ -34389,7 +34389,7 @@ void cEm00::R1_fireOmbb() {
     case 0:
         flag = getMotionFlag();
         SetMotion(this, DATA(319), DATA(320), 3, 0.0f, flag, 0);
-        Snd.SeCall(SE_BLK_2, 0x64, *this, NULL, NULL, 0, 0);
+        Snd.SeCall(SE_BLK_2, 100, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
         pos = *Getplayer()->m_pPos;
@@ -34461,7 +34461,7 @@ void cEm00::R1_burrow() {
         }
         m_WorkTime[1] -= m_MotionSpeed;
         if (m_WorkTime[1] <= 0.0f) {
-            SetEffectPos((eEffDataType)0x58, (eEffId)0x9C, 0, *m_pPos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em00, eEffId_9C, 0, *m_pPos, 1.0f, -1);
             m_WorkTime[1] = 6.0f;
         }
         if (m_FloorAttr != 1 && m_FloorAttr != 9) {
@@ -34470,7 +34470,7 @@ void cEm00::R1_burrow() {
         m_WorkTime[2] -= m_MotionSpeed;
         if (m_WorkTime[2] <= 0.0f) {
             m_WorkTime[2] = 15.0f;
-            Snd.SeCall(SE_BLK_2, 0xFB, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 251, *this, 0, 0, 0, 0);
         }
         break;
     case 4:
@@ -34965,7 +34965,7 @@ void cEm00::R1_createEm1F() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, DATA(3406), DATA(3407), 3, 0.0f, 0, 0);
-        SetMotionEffect(this, (eEffDataType)0x77, (eEffId)8, 0, (eEspEraseMode)2, m_pEffectWeapon);
+        SetMotionEffect(this, eEffDataType_Em1f, eEffId_8, 0, eEspEraseMode_2, m_pEffectWeapon);
         m_WorkTime[0] = 15.0f;
         m_Rno2++;
     case 1:
@@ -35046,7 +35046,7 @@ void cEm00::R1_createEm1F() {
             break;
         }
         if (m_Flag2 & FLAG2_DIE_VANISH) {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)9, 0, (eEspEraseMode)2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_9, 0, eEspEraseMode_2, m_pEffectWeapon);
         }
         m_WorkTime[1] = 30.0f;
         m_Rno2++;
@@ -35072,9 +35072,9 @@ void cEm00::R1_createEm1F() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
         if (CoreSave.getGameLevel() == 5) { /* both branches do the same */
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_0A, 0, eEspEraseMode_2, m_pEffectWeapon);
         } else {
-            SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_0A, 0, eEspEraseMode_2, m_pEffectWeapon);
         }
         m_WorkI[0] = 15;
         scaleTurnTime(this);
@@ -35878,7 +35878,7 @@ void cEm00::R1_em65Separate() {
             }
             tagEFF_PARAM param;
             param.m_SizeRate = m_Scale.y;
-            SetEffect((eEffDataType)0xBD, (eEffId)25, this, &param, 1, (cObj *)-1);
+            SetEffect(eEffDataType_Em65, eEffId_19, this, &param, 1, EFF_OWNER_SAME);
             m_SeparateSeWait = 2;
             m_Flag2 |= FLAG2_SEPARATED;
             m_Rno2 = 2;
@@ -35920,14 +35920,14 @@ void cEm00::R1_loseEm66() {
         m_DizzyWait = 600.0f;
         if (m_pEm66) {
             ReleaseObj(m_pEm66);
-            m_pEm66 = NULL;
+            m_pEm66 = 0;
             setEm65Collision();
         }
         {
             tagEFF_PARAM param;
 
             param.m_SizeRate = m_Scale.y;
-            SetEffect((eEffDataType)0xBD, (eEffId)0x19, this, &param, 1, (cObj *)-1);
+            SetEffect(eEffDataType_Em65, eEffId_19, this, &param, 1, EFF_OWNER_SAME);
         }
         pMesh = getMeshPtr("z_02");
         if (pMesh) {
@@ -36288,7 +36288,7 @@ void cEm00::R1_dizzy() {
             motion = DATA(3686);
             seq = DATA(3687);
         }
-        KillEffect(this, 1, (eEspEraseMode)2);
+        KillEffect(this, 1, eEspEraseMode_2);
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Rno2++;
     case 3:
@@ -36324,13 +36324,13 @@ void cEm00::R1_floatToCenter() {
         switch (m_EmKind) {
         case OBJ_ID_EM20:
         default:
-            SetMotionEffect(this, (eEffDataType)0xC2, (eEffId)0x14, 0, (eEspEraseMode)2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_14, 0, eEspEraseMode_2, 0);
             break;
         case OBJ_ID_EM21:
-            SetMotionEffect(this, (eEffDataType)0xC2, (eEffId)0x1A, 0, (eEspEraseMode)2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_1A, 0, eEspEraseMode_2, 0);
             break;
         case OBJ_ID_EM22:
-            SetMotionEffect(this, (eEffDataType)0xC2, (eEffId)0x18, 0, (eEspEraseMode)2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_18, 0, eEspEraseMode_2, 0);
             break;
         }
         m_Rno2++;
@@ -36359,13 +36359,13 @@ void cEm00::R1_floatToCenter() {
         switch (m_EmKind) {
         case OBJ_ID_EM20:
         default:
-            SetMotionEffect(this, (eEffDataType)0xC2, (eEffId)0x15, 0, (eEspEraseMode)2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_15, 0, eEspEraseMode_2, 0);
             break;
         case OBJ_ID_EM21:
-            SetMotionEffect(this, (eEffDataType)0xC2, (eEffId)0x1B, 0, (eEspEraseMode)2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_1B, 0, eEspEraseMode_2, 0);
             break;
         case OBJ_ID_EM22:
-            SetMotionEffect(this, (eEffDataType)0xC2, (eEffId)0x19, 0, (eEspEraseMode)2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_19, 0, eEspEraseMode_2, 0);
             break;
         }
         m_Rno2++;
@@ -36536,12 +36536,12 @@ void cEm00::R1_arenaMove() {
         m_Rno2++;
     case 3:
         if (m_StateTimer & 1) {
-            m_WorkTime[1] += m_MotionSpeed * (0.05f * (PI / 180.0f));
+            m_WorkTime[1] += m_MotionSpeed * RAD(0.05f);
             if (m_WorkTime[1] > PI / 180.0f) {
                 m_WorkTime[1] = PI / 180.0f;
             }
         } else {
-            m_WorkTime[1] -= m_MotionSpeed * (0.05f * (PI / 180.0f));
+            m_WorkTime[1] -= m_MotionSpeed * RAD(0.05f);
             if (m_WorkTime[1] < -(PI / 180.0f)) {
                 m_WorkTime[1] = -(PI / 180.0f);
             }
@@ -36564,13 +36564,13 @@ void cEm00::R1_arenaMove() {
         m_Rno2++;
     case 5:
         if (m_StateTimer & 1) {
-            m_WorkTime[1] -= m_MotionSpeed * (0.05f * (PI / 180.0f));
+            m_WorkTime[1] -= m_MotionSpeed * RAD(0.05f);
             if (m_WorkTime[1] < 0.0f) {
                 m_WorkTime[1] = 0.0f;
                 setRno(this, R0_ACT, R1_ARENA_STAND, 0, 0);
             }
         } else {
-            m_WorkTime[1] += m_MotionSpeed * (0.05f * (PI / 180.0f));
+            m_WorkTime[1] += m_MotionSpeed * RAD(0.05f);
             if (m_WorkTime[1] > 0.0f) {
                 m_WorkTime[1] = 0.0f;
                 setRno(this, R0_ACT, R1_ARENA_STAND, 0, 0);
@@ -39528,8 +39528,8 @@ void cEm00::R1_damageBlowBack() {
             setHitEffect();
             switch (m_EmKind) {
             default:
-                Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
-                Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, 43, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, 46, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -39541,7 +39541,7 @@ void cEm00::R1_damageBlowBack() {
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
                 m_FallSpeed = (m_Gravity * 10.0f);
-                Snd.SeCall(SE_BLK_EM, 0x1E, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_EM, 30, *this, 0, 0, 0, 0);
                 break;
             }
         }
@@ -39817,8 +39817,8 @@ void cEm00::R1_damageBlowBack() {
         }
         SetMotion(this, motion, seq, 2, 0.0f, flag, 0);
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
-        SetMotionEffect(this, eEffDataType_58, (eEffId)4, 0, eEspEraseMode_2, 0);
-        SetMotionEffect(this, eEffDataType_58, (eEffId)8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
         m_Rno2++;
     case 1:
         m_MotionMode |= MOTION_NO_LOOP;
@@ -40476,8 +40476,8 @@ void cEm00::R1_damageBlowFar() {
         setHitEffect();
         switch (m_EmKind) {
         default:
-            Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 43, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 46, *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -40488,11 +40488,11 @@ void cEm00::R1_damageBlowFar() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            Snd.SeCall(SE_BLK_EM, 0x1E, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_EM, 30, *this, 0, 0, 0, 0);
             break;
         }
-        SetMotionEffect(this, eEffDataType_58, (eEffId)4, 0, eEspEraseMode_2, 0);
-        SetMotionEffect(this, eEffDataType_58, (eEffId)8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
         m_Rno2++;
     case 1:
         if (m_Rno3 == R3_BLOW_FAR_SPIN) {
@@ -41797,8 +41797,8 @@ void cEm00::R1_damageBlowAway() {
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
         switch (m_EmKind) {
         default:
-            Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 43, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 46, *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -41809,10 +41809,10 @@ void cEm00::R1_damageBlowAway() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            Snd.SeCall(SE_BLK_EM, 0x1E, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_EM, 30, *this, 0, 0, 0, 0);
             break;
         }
-        SetMotionEffect(this, eEffDataType_58, (eEffId)8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
         m_WorkVec[1] = *m_pPos;
         if (m_Hp <= 0 && !(m_Flag2 & FLAG2_NO_LOST)) {
             dropItem();
@@ -41835,11 +41835,11 @@ void cEm00::R1_damageBlowAway() {
             cVec pos;
             pos = *m_pPos;
             pos.y += 1.0f;
-            SetEffectPos(eEffDataType_58, (eEffId)9, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Em00, eEffId_9, 0, pos, 1.0f, -1);
             m_Color.w = 0.0f;
-            Snd.SeCall(SE_BLK_0, 0x2C, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_0, 0x35, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_0, 0xDA, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 44, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 53, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 218, *this, 0, 0, 0, 0);
             if ((m_Set.m_Flag & SET_FLAG_DEVIL_EVENT) || m_Hp > 0 || (m_Flag2 & FLAG2_NO_LOST)) {
                 m_Rno2++;
                 break;
@@ -41855,7 +41855,7 @@ void cEm00::R1_damageBlowAway() {
             from.y += 1.0f;
             to.y += 1.0f;
             if (ChkLine(from, to, &hit, 0, 7, 0x1A4, 0, 0, 0, 0, 0, 0, true) == 1) {
-                SetEffectPos((eEffDataType)0, (eEffId)16, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_10, 0, hit, 1.0f, -1);
             }
         }
         m_MutekiTime = 3.0f;
@@ -41880,7 +41880,7 @@ void cEm00::R1_damageBlowAway() {
             from.y += 1.0f;
             to.y += 1.0f;
             if (ChkLine(to, from, &hit, 0, 7, 0x1A4, 0, 0, 0, 0, 0, 0, true) == 1) {
-                SetEffectPos((eEffDataType)0, (eEffId)16, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_10, 0, hit, 1.0f, -1);
             }
         }
         m_WorkTime[0] -= 1.0f;
@@ -42299,8 +42299,8 @@ void cEm00::R1_damagePulled() {
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
         switch (m_EmKind) {
         default:
-            Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 43, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 46, *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -42311,10 +42311,10 @@ void cEm00::R1_damagePulled() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            Snd.SeCall(SE_BLK_EM, 0x1E, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_EM, 30, *this, 0, 0, 0, 0);
             break;
         }
-        SetMotionEffect(this, eEffDataType_58, (eEffId)8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
         m_WorkVec[1] = *m_pPos;
         if (m_Hp <= 0) {
             dropItem();
@@ -42536,7 +42536,7 @@ void cEm00::R1_damageDown() {
                 break;
             }
             SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
-            SetMotionEffect(this, eEffDataType_58, (eEffId)0x2F, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em00, eEffId_2F, 0, eEspEraseMode_2, 0);
         } else {
             switch (m_EmKind) {
             default:
@@ -42634,7 +42634,7 @@ void cEm00::R1_damageDown() {
                 break;
             }
             SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
-            SetMotionEffect(this, eEffDataType_58, (eEffId)0x30, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em00, eEffId_30, 0, eEspEraseMode_2, 0);
         }
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
         m_WorkI[0] = 1;
@@ -43679,7 +43679,7 @@ void cEm00::R1_damageJumpOut() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 4), *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_0, 0xF6, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, 246, *this, 0, 0, 0, 0);
         m_MutekiTime = 10.0f;
         m_Anger += 0x3E7;
         startAnger(0);
@@ -43824,7 +43824,7 @@ void cEm00::R1_damageJumpOut() {
             break;
         }
         SetMotion(this, motion, seq, 0, 0.0f, flag, 0);
-        SetEffectParts(eEffDataType_58, (eEffId) 2, this, 0, 0.0f, 0.0f, 0.0f, 1.0f, -1);
+        SetEffectParts(eEffDataType_Em00, (eEffId) 2, this, 0, 0.0f, 0.0f, 0.0f, 1.0f, -1);
         m_Rno2++;
         m_WorkI[0] = 10;
     case 3:
@@ -44663,9 +44663,9 @@ void cEm00::R1_damageFloat() {
         break;
         break;
     case 2:
-        SetEffect(eEffDataType_58, (eEffId)10, this, 0, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Em00, eEffId_0A, this, 0, -1, EFF_OWNER_SAME);
         if (g_EmManage.startInterval()) {
-            SetEffect(eEffDataType_58, (eEffId)62, this, 0, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_3E, this, 0, -1, EFF_OWNER_SAME);
         }
         m_WorkI[1] = 45;
         if (m_Flag2 & FLAG2_DIE_VANISH) {
@@ -44687,8 +44687,8 @@ void cEm00::R1_damageFloat() {
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 0);
         }
         if (m_WorkI[2] && --m_WorkI[2] == 0) {
-            Snd.SeCall(SE_BLK_0, 0x129, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_0, 0x12A, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 297, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 298, *this, 0, 0, 0, 0);
         }
         if (m_WorkI[3]) {
             m_WorkI[3]--;
@@ -44707,8 +44707,8 @@ void cEm00::R1_damageFloat() {
             pos = *pParts->m_pPos;
         }
         pos.y += 0.1f;
-        SetEffectPos((eEffDataType)0, (eEffId)48, 0, pos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_0, 0x112, *this, 0, 0, 0, 0);
+        SetEffectPos(eEffDataType_Core, eEffId_30, 0, pos, 1.0f, -1);
+        Snd.SeCall(SE_BLK_0, 274, *this, 0, 0, 0, 0);
         m_WorkI[1] = 15;
         m_Rno2++;
     }
@@ -46822,8 +46822,8 @@ void cEm00::R1_damageEscaped() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         if (m_Rno3 == 0) {
-            Snd.SeCall(SE_BLK_0, 0x2D, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_0, 0x32, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 45, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 50, *this, 0, 0, 0, 0);
         }
         if (m_Hp <= 0) {
             m_Hp = 1;
@@ -46855,8 +46855,8 @@ void cEm00::R1_damageEscaped() {
         flag = getMotionFlag();
         dropWeapon();
         SetMotion(this, DATA(993), DATA(994), 0, 0.0f, flag, 0);
-        Snd.SeCall(SE_BLK_0, 0x2D, *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_0, 0x32, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, 45, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, 50, *this, 0, 0, 0, 0);
         if (m_Hp <= 0) {
             m_Hp = 1;
         }
@@ -47885,10 +47885,10 @@ void cEm00::R1_damageThrown() {
         flag = getMotionFlag();
         SetMotion(this, DATA(1334), DATA(1335), 2, 0.0f, flag, 0);
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_0, 0x2B, *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_0, 0x2E, *this, 0, 0, 0, 0);
-        SetMotionEffect(this, eEffDataType_58, (eEffId)4, 0, eEspEraseMode_2, 0);
-        SetMotionEffect(this, eEffDataType_58, (eEffId)8, 0, eEspEraseMode_2, 0);
+        Snd.SeCall(SE_BLK_0, 43, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, 46, *this, 0, 0, 0, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
         m_Rno2++;
     case 1:
         m_MotionMode |= MOTION_NO_LOOP;
@@ -48070,7 +48070,7 @@ void cEm00::R1_catched36() {
                 pos.y = fRand1_1() * 0.1f + 0.1f;
                 pos.z = fRand0_1() * 0.1f + 0.2f;
                 pos *= pParts->m_Mtx;
-                SetEffectPos(eEffDataType_0, (eEffId)0x4F, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_4F, 0, pos, 1.0f, -1);
             }
         }
         m_SeTimer = 0;
@@ -48224,7 +48224,7 @@ void cEm00::R1_catched38() {
                 pos.y = fRand1_1() * 0.1f + 0.1f;
                 pos.z = fRand0_1() * 0.1f + 0.2f;
                 pos *= pParts->m_Mtx;
-                SetEffectPos(eEffDataType_0, (eEffId)0x4F, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_4F, 0, pos, 1.0f, -1);
             }
             decHp((int)(m_WorkTime[0] * 20.0f), pPl, 0, 0);
             g_HeatSys.AddHeatGage(m_WorkTime[0], 0);
@@ -48307,7 +48307,7 @@ void cEm00::R1_catched39() {
             pos.y = fRand1_1() * 0.1f + 1.5f;
             pos.z = fRand0_1() * 0.1f + 0.7f;
             pos *= pPl->m_Mtx;
-            SetEffectPos(eEffDataType_0, (eEffId)0x4F, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_4F, 0, pos, 1.0f, -1);
         }
         if (m_SeTimer) {
             if (m_SeqFlag & SEQ_BLOW1) {
@@ -48523,7 +48523,7 @@ void cEm00::R1_die() {
         case OBJ_ID_EM49:
         case OBJ_ID_EM4A:
         case OBJ_ID_EM4E:
-            SetEffect(eEffDataType_58, (eEffId)0x9F, this, &param, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_9F, this, &param, -1, EFF_OWNER_SAME);
             Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 34), *this, 0, 0, 0, 0);
             break;
         }
@@ -48708,7 +48708,7 @@ void cEm00::R1_dieLying() {
         case OBJ_ID_EM49:
         case OBJ_ID_EM4A:
         case OBJ_ID_EM4E:
-            SetEffect(eEffDataType_58, (eEffId)0x9F, this, &param, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_9F, this, &param, -1, EFF_OWNER_SAME);
             Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 34), *this, 0, 0, 0, 0);
             break;
         }
@@ -48771,7 +48771,7 @@ void cEm00::R1_dieVanish() {
         if ((m_Flag2 & FLAG2_DIE_VANISH) && (m_EmKind == OBJ_ID_EM49 || m_EmKind == OBJ_ID_EM4E)) {
             Snd.SeCall(SE_BLK_0, 2, *this, 0, 0, 0, 0);
             KillEffect(this, 11, eEspEraseMode_2);
-            SetEffect(eEffDataType_58, (eEffId)0xB2, this, 0, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_B2, this, 0, -1, EFF_OWNER_SAME);
             m_SeqFlag |= SEQ_BLOW1;
             setAttack(30, 27, DAMAGE_NO_BOMB2, 0, 291);
             moveAttack();
@@ -48822,29 +48822,29 @@ void cEm00::R1_dieVanish() {
                 if (m_Flag2 & FLAG2_DIE_VANISH) {
                     switch (m_EmKind) {
                     default:
-                        SetEffect(eEffDataType_58, (eEffId)61, this, 0, -1, (cObj *)-1);
+                        SetEffect(eEffDataType_Em00, eEffId_3D, this, 0, -1, EFF_OWNER_SAME);
                         if (g_EmManage.startInterval()) {
-                            SetEffect(eEffDataType_58, (eEffId)62, this, 0, -1, (cObj *)-1);
+                            SetEffect(eEffDataType_Em00, eEffId_3E, this, 0, -1, EFF_OWNER_SAME);
                         }
                         break;
                     case OBJ_ID_EM49:
                     case OBJ_ID_EM4E:
                         break;
                     case OBJ_ID_EM23:
-                        SetEffect((eEffDataType)123, (eEffId)149, this, 0, -1, (cObj *)-1);
+                        SetEffect(eEffDataType_Em23, eEffId_95, this, 0, -1, EFF_OWNER_SAME);
                         if (g_EmManage.startInterval()) {
-                            SetEffect(eEffDataType_58, (eEffId)62, this, 0, -1, (cObj *)-1);
+                            SetEffect(eEffDataType_Em00, eEffId_3E, this, 0, -1, EFF_OWNER_SAME);
                         }
                         break;
                     case OBJ_ID_EM1F:
-                        SetEffect((eEffDataType)119, (eEffId)1, this, 0, -1, (cObj *)-1);
+                        SetEffect(eEffDataType_Em1f, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
                         break;
                     }
                     m_WorkTime[2] = 5.0f;
                 } else if (m_Rno3 == R3_VANISH_DARK) {
-                    SetEffect(eEffDataType_58, (eEffId)10, this, 0, -1, (cObj *)-1);
+                    SetEffect(eEffDataType_Em00, eEffId_0A, this, 0, -1, EFF_OWNER_SAME);
                     if (g_EmManage.startInterval()) {
-                        SetEffect(eEffDataType_58, (eEffId)62, this, 0, -1, (cObj *)-1);
+                        SetEffect(eEffDataType_Em00, eEffId_3E, this, 0, -1, EFF_OWNER_SAME);
                     }
                     m_WorkTime[2] = 5.0f;
                 }
@@ -50642,7 +50642,7 @@ int cEm00::setNextAttack() {
             angRange = PI / 3.0f;
             break;
         case 3:
-            angRange = 70.0f * (PI / 180.0f);
+            angRange = RAD(70.0f);
             break;
         case 4:
             angRange = PI / 2.0f;
@@ -52625,7 +52625,7 @@ int cEm00::setNextAttack() {
             if (irand() & 1) {
                 tagEFF_PARAM param;
                 param.m_SizeRate = m_Scale.y;
-                SetEffect((eEffDataType)88, (eEffId)177, this, &param, 11, (cObj *)-1);
+                SetEffect(eEffDataType_Em00, eEffId_B1, this, &param, 11, EFF_OWNER_SAME);
                 m_AngerTime = 999;
                 m_DeathTime = 90.0f;
                 m_DeathSeWait = 0.0f;
@@ -52931,15 +52931,15 @@ void cEm00::moveDizzyEffect() {
         if (!(m_Flag & FLAG_DIZZY_EFFECT)) {
             m_Flag |= FLAG_DIZZY_EFFECT;
             if (m_EmKind != OBJ_ID_EM23) {
-                SetEffectParts(eEffDataType_0, eEffId_4, this, 4, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
+                SetEffectParts(eEffDataType_Core, eEffId_4, this, 4, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
             } else {
-                SetEffectParts(eEffDataType_0, eEffId_4, this, 6, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
+                SetEffectParts(eEffDataType_Core, eEffId_4, this, 6, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
             }
         }
     } else {
         if (m_Flag & FLAG_DIZZY_EFFECT) {
             m_Flag &= ~FLAG_DIZZY_EFFECT;
-            KillEffect(this, EFFECT_NO_DIZZY, (eEspEraseMode)2);
+            KillEffect(this, EFFECT_NO_DIZZY, eEspEraseMode_2);
         }
     }
 }
@@ -52961,19 +52961,19 @@ void cEm00::moveDarkEffect() {
             switch (m_EmKind) {
             case OBJ_ID_EM00:
             default:
-                SetEffect(eEffDataType_58, eEffId_0B, this, &param, 4, (cObj *)-1);
+                SetEffect(eEffDataType_Em00, eEffId_0B, this, &param, 4, EFF_OWNER_SAME);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM24:
             case OBJ_ID_EM41:
-                SetEffect(eEffDataType_58, eEffId_0D, this, &param, 4, (cObj *)-1);
+                SetEffect(eEffDataType_Em00, eEffId_0D, this, &param, 4, EFF_OWNER_SAME);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
             case OBJ_ID_EM26:
-                SetEffect(eEffDataType_58, eEffId_0E, this, &param, 4, (cObj *)-1);
+                SetEffect(eEffDataType_Em00, eEffId_0E, this, &param, 4, EFF_OWNER_SAME);
                 break;
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0C:
@@ -52981,7 +52981,7 @@ void cEm00::moveDarkEffect() {
             case OBJ_ID_EM45:
             case OBJ_ID_EM47:
             case OBJ_ID_EM4F:
-                SetEffect(eEffDataType_58, eEffId_0C, this, &param, 4, (cObj *)-1);
+                SetEffect(eEffDataType_Em00, eEffId_0C, this, &param, 4, EFF_OWNER_SAME);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -52998,7 +52998,7 @@ void cEm00::moveDarkEffect() {
             case OBJ_ID_EM4D:
             case OBJ_ID_EM4E:
             case OBJ_ID_EM5A:
-                SetEffect(eEffDataType_58, eEffId_6D, this, &param, 4, (cObj *)-1);
+                SetEffect(eEffDataType_Em00, eEffId_6D, this, &param, 4, EFF_OWNER_SAME);
                 break;
             case OBJ_ID_EM08:
             case OBJ_ID_EM09:
@@ -53040,7 +53040,7 @@ void cEm00::moveDarkEffect() {
     } else {
         if (m_Flag & FLAG_DARK_EFFECT) {
             m_Flag &= ~FLAG_DARK_EFFECT;
-            KillEffect(this, EFFECT_NO_DARK, (eEspEraseMode)2);
+            KillEffect(this, EFFECT_NO_DARK, eEspEraseMode_2);
         }
     }
 }
@@ -53068,8 +53068,8 @@ void cEm00::moveAngerEffect() {
     if (m_AngerTime > 0) {
         if (!(m_Flag & FLAG_ANGER_EFFECT)) {
             m_Flag |= FLAG_ANGER_EFFECT;
-            SetEffect(eEffDataType_58, eEffId_7, this, &param, EFFECT_NO_ANGER, (cObj *)-1);
-            SetEffect(eEffDataType_58, eEffId_0F, this, &param, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_7, this, &param, EFFECT_NO_ANGER, EFF_OWNER_SAME);
+            SetEffect(eEffDataType_Em00, eEffId_0F, this, &param, -1, EFF_OWNER_SAME);
         }
         m_AngerColorRate -= 0.1f;
         if (m_AngerColorRate <= 0.0f) {
@@ -53078,7 +53078,7 @@ void cEm00::moveAngerEffect() {
     } else {
         if (m_Flag & FLAG_ANGER_EFFECT) {
             m_Flag &= ~FLAG_ANGER_EFFECT;
-            KillEffect(this, EFFECT_NO_ANGER, (eEspEraseMode)2);
+            KillEffect(this, EFFECT_NO_ANGER, eEspEraseMode_2);
         }
         m_AngerColorRate += 0.1f;
         if (m_AngerColorRate > 1.0f) {
@@ -53176,13 +53176,13 @@ void cEm00::dispHands() {
             setTextureExchange((u32 *)m_TexFile, (void *)DATA(33), 0);
             if (!(m_Flag2 & FLAG2_GLOW_EFFECT)) {
                 m_Flag2 |= FLAG2_GLOW_EFFECT;
-                SetEffect((eEffDataType)0xAE, eEffId_1, this, &param, 1, (cObj *)-1);
+                SetEffect(eEffDataType_Em56, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
             }
         } else {
             m_TransFlag &= ~TRANS_TEX_EXCHANGE;
             if (m_Flag2 & FLAG2_GLOW_EFFECT) {
                 m_Flag2 &= ~FLAG2_GLOW_EFFECT;
-                KillEffect(this, 1, (eEspEraseMode)2);
+                KillEffect(this, 1, eEspEraseMode_2);
             }
         }
         break;
@@ -53192,13 +53192,13 @@ void cEm00::dispHands() {
             setTextureExchange((u32 *)m_TexFile, (void *)DATA(36), 0);
             if (!(m_Flag2 & FLAG2_GLOW_EFFECT)) {
                 m_Flag2 |= FLAG2_GLOW_EFFECT;
-                SetEffect((eEffDataType)0, (eEffId)0x72, this, &param, 1, (cObj *)-1);
+                SetEffect(eEffDataType_Core, eEffId_72, this, &param, 1, EFF_OWNER_SAME);
             }
         } else {
             m_TransFlag &= ~TRANS_TEX_EXCHANGE;
             if (m_Flag2 & FLAG2_GLOW_EFFECT) {
                 m_Flag2 &= ~FLAG2_GLOW_EFFECT;
-                KillEffect(this, 1, (eEspEraseMode)2);
+                KillEffect(this, 1, eEspEraseMode_2);
             }
         }
         break;
@@ -53760,9 +53760,9 @@ void cEm00::startShake() {
     case OBJ_ID_EM75:
     case OBJ_ID_EM76:
         if (m_ShakeCount & 1) {
-            m_ShakeAng = 7.0f * (PI / 180.0f);
+            m_ShakeAng = RAD(7.0f);
         } else {
-            m_ShakeAng = -7.0f * (PI / 180.0f);
+            m_ShakeAng = RAD(-7.0f);
         }
         break;
     }
@@ -53977,13 +53977,13 @@ void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
     default:
         pos.set(0.2f, -0.03f, 0.3f);
         rot.x = 0.0f;
-        rot.y = 20.0f * (PI / 180.0f);
+        rot.y = RAD(20.0f);
         rot.z = 0.0f;
         break;
     case OBJ_ID_OM63:
         pos.set(0.3f, -0.07f, 0.6f);
         rot.x = 0.0f;
-        rot.y = 20.0f * (PI / 180.0f);
+        rot.y = RAD(20.0f);
         rot.z = 0.0f;
         break;
     case OBJ_ID_OM66:
@@ -54115,7 +54115,7 @@ void cEm00::attachWeapon(cOmWeapon *pWeapon, int place) {
         pos.set(-0.36f, 0.43f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
-        rot.z = 40.0f * (PI / 180.0f);
+        rot.z = RAD(40.0f);
         break;
     case 1:
         parts = 16;
@@ -54135,8 +54135,8 @@ void cEm00::attachWeapon(cOmWeapon *pWeapon, int place) {
         parts = 10;
         pos.set(-0.2f, -0.1f, 0.08f);
         rot.x = 0.0f;
-        rot.y = 155.0f * (PI / 180.0f);
-        rot.z = 40.0f * (PI / 180.0f);
+        rot.y = RAD(155.0f);
+        rot.z = RAD(40.0f);
         break;
     case 4:
         pos.set(0.0f, 0.0f, 0.0f);
@@ -54171,7 +54171,7 @@ void cEm00::attachWeapon(cOmWeapon *pWeapon, int place) {
         pos.set(0.01f, 0.15f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
-        rot.z = 35.0f * (PI / 180.0f);
+        rot.z = RAD(35.0f);
         break;
     case 9:
         parts = 16;
@@ -54226,7 +54226,7 @@ void cEm00::throwWeapon(cOmWeapon *pWeapon, eObjId id, int parts) {
     } else {
         speed *= 0.6f;
     }
-    Snd.SeCall(SE_BLK_EM, 0x1E, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_EM, 30, *this, 0, 0, 0, 0);
     *pWeapon->m_pPos = *pParts->m_pPos;
     pWeapon->m_PosOld = *pParts->m_pPos;
     pWeapon->setThrow(speed, this);
@@ -54255,7 +54255,7 @@ void cEm00::createBalls() {
     if (!isKind(OBJ_ID_EM11)) {
         return;
     }
-    Snd.SeCall(SE_BLK_0, 0x107, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_0, 263, *this, 0, 0, 0, 0);
     for (u32 i = 0; i < 8; i++) {
         eObjId id;
         switch (irand() % 3) {
@@ -54896,27 +54896,27 @@ void cEm00::shoot(int type, u32 no) {
             shot = OMBE_TYPE_2;
             break;
         case 21: {
-            rot.x = 25.0f * (PI / 180.0f);
+            rot.x = RAD(25.0f);
             rot.z = 0.0f;
             switch (no) {
             case 0:
             default:
-                rot.y = -45.0f * (PI / 180.0f);
+                rot.y = RAD(-45.0f);
                 break;
             case 1:
-                rot.y = -27.0f * (PI / 180.0f);
+                rot.y = RAD(-27.0f);
                 break;
             case 2:
-                rot.y = -9.0f * (PI / 180.0f);
+                rot.y = RAD(-9.0f);
                 break;
             case 3:
-                rot.y = 9.0f * (PI / 180.0f);
+                rot.y = RAD(9.0f);
                 break;
             case 4:
-                rot.y = 27.0f * (PI / 180.0f);
+                rot.y = RAD(27.0f);
                 break;
             case 5:
-                rot.y = 45.0f * (PI / 180.0f);
+                rot.y = RAD(45.0f);
                 break;
             }
             rot.y += m_Rot.y;
@@ -54992,25 +54992,25 @@ void cEm00::shoot(int type, u32 no) {
                 ang += 0.0f;
                 break;
             case 1:
-                ang += 5.0f * (PI / 180.0f);
+                ang += RAD(5.0f);
                 break;
             case 2:
-                ang += 10.0f * (PI / 180.0f);
+                ang += RAD(10.0f);
                 break;
             case 3:
-                ang += 15.0f * (PI / 180.0f);
+                ang += RAD(15.0f);
                 break;
             case 4:
                 ang += 0.0f;
                 break;
             case 5:
-                ang += -5.0f * (PI / 180.0f);
+                ang += RAD(-5.0f);
                 break;
             case 6:
-                ang += -10.0f * (PI / 180.0f);
+                ang += RAD(-10.0f);
                 break;
             case 7:
-                ang += -15.0f * (PI / 180.0f);
+                ang += RAD(-15.0f);
                 break;
             }
             MtxInitRotY(mtx, ang);
@@ -55040,25 +55040,25 @@ void cEm00::shoot(int type, u32 no) {
                 ang += 0.0f;
                 break;
             case 1:
-                ang += 10.0f * (PI / 180.0f);
+                ang += RAD(10.0f);
                 break;
             case 2:
-                ang += 20.0f * (PI / 180.0f);
+                ang += RAD(20.0f);
                 break;
             case 3:
-                ang += 30.0f * (PI / 180.0f);
+                ang += RAD(30.0f);
                 break;
             case 4:
                 ang += 0.0f;
                 break;
             case 5:
-                ang += -10.0f * (PI / 180.0f);
+                ang += RAD(-10.0f);
                 break;
             case 6:
-                ang += -20.0f * (PI / 180.0f);
+                ang += RAD(-20.0f);
                 break;
             case 7:
-                ang += -30.0f * (PI / 180.0f);
+                ang += RAD(-30.0f);
                 break;
             }
             ang = Adjust_theta(ang);
@@ -55070,9 +55070,9 @@ void cEm00::shoot(int type, u32 no) {
         case 27:
             ang = m_Rot.y;
             if (no) {
-                ang += 10.0f * (PI / 180.0f);
+                ang += RAD(10.0f);
             } else {
-                ang -= 10.0f * (PI / 180.0f);
+                ang -= RAD(10.0f);
             }
             ang = Adjust_theta(ang);
             speed.z = 0.3f;
@@ -55122,8 +55122,8 @@ void cEm00::createGroundBlow(int part, int isOther) {
                 pos.y = pPl->m_pPos->y;
             }
             type = OMBE_TYPE_35;
-            Snd.SeCall(SE_BLK_2, 0x11C, pos, 0, 0);
-            Snd.SeCall(SE_BLK_2, 0x123, pos, 0, 0);
+            Snd.SeCall(SE_BLK_2, 284, pos, 0, 0);
+            Snd.SeCall(SE_BLK_2, 291, pos, 0, 0);
             break;
         case 1:
             pParts = getParts(16);
@@ -55169,8 +55169,8 @@ void cEm00::createGroundBlow(int part, int isOther) {
             }
             pos.y = pPl->m_pPos->y;
             type = OMBE_TYPE_37;
-            Snd.SeCall(SE_BLK_2, 0x11C, pos, 0, 0);
-            Snd.SeCall(SE_BLK_2, 0x123, pos, 0, 0);
+            Snd.SeCall(SE_BLK_2, 284, pos, 0, 0);
+            Snd.SeCall(SE_BLK_2, 291, pos, 0, 0);
             break;
         case 4:
             if (m_pEm6c) {
@@ -55206,8 +55206,8 @@ void cEm00::createGroundBlow(int part, int isOther) {
             }
             pos.y = pPl->m_pPos->y;
             type = OMBE_TYPE_40;
-            Snd.SeCall(SE_BLK_2, 0x11C, pos, 0, 0);
-            Snd.SeCall(SE_BLK_2, 0x123, pos, 0, 0);
+            Snd.SeCall(SE_BLK_2, 284, pos, 0, 0);
+            Snd.SeCall(SE_BLK_2, 291, pos, 0, 0);
             break;
         }
         pObj->Initialize();
@@ -56457,7 +56457,7 @@ void cEm00::getHitPos(cVec *pOut) {
 void cEm00::setHitEffect() {
     cVec pos;
     getHitPos(&pos);
-    SetEffectPos(eEffDataType_0, (eEffId)11, 0, pos, 1.0f, -1);
+    SetEffectPos(eEffDataType_Core, eEffId_0B, 0, pos, 1.0f, -1);
 }
 
 /* the effects and sounds of the blow that hit it */
@@ -56472,7 +56472,7 @@ void cEm00::setDamageEffect() {
     switch (m_EmKind) {
     default:
         if (m_pDamageTake && m_pDamageTake->m_DamageNo < 54 && m_pDamageTake->m_DamageNo >= 52) {
-            SetEffect(eEffDataType_58, (eEffId)0x9E, this, &param, -1, (cObj *)-1);
+            SetEffect(eEffDataType_Em00, eEffId_9E, this, &param, -1, EFF_OWNER_SAME);
             Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
         }
         break;
@@ -56481,12 +56481,12 @@ void cEm00::setDamageEffect() {
     case OBJ_ID_EM49:
     case OBJ_ID_EM4A:
     case OBJ_ID_EM4E:
-        SetEffect(eEffDataType_58, (eEffId)0x9E, this, &param, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Em00, eEffId_9E, this, &param, -1, EFF_OWNER_SAME);
         Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
         break;
     case OBJ_ID_EM75:
     case OBJ_ID_EM76:
-        SetEffect((eEffDataType)0xCD, (eEffId)0x16, this, &param, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Em75, eEffId_16, this, &param, -1, EFF_OWNER_SAME);
         Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
         break;
     }
@@ -56528,7 +56528,7 @@ void cEm00::setDamageEffect() {
             pos.x += fRand1_1() * 0.1f;
             pos.y += fRand1_1() * 0.1f;
             pos.z += fRand1_1() * 0.1f;
-            SetEffectPos(eEffDataType_0, (eEffId)12, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_0C, 0, pos, 1.0f, -1);
             break;
         }
         case OBJ_ID_EM60:
@@ -56539,27 +56539,27 @@ void cEm00::setDamageEffect() {
             pos.y = fRand1_1() * 0.2f + 1.5f;
             pos.z = fRand1_1() * 0.3f + 0.5f;
             pos *= pPl->m_Mtx;
-            SetEffectPos(eEffDataType_0, (eEffId)12, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_0C, 0, pos, 1.0f, -1);
             break;
         }
     } else {
         getHitPos(&pos);
         if (g_EmManage.m_SlotWait > 0) {
-            SetEffectPos(eEffDataType_0, (eEffId)12, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_0C, 0, pos, 1.0f, -1);
             if (g_HeatSys.m_HeatMode || pPl->isPowerUp()) {
                 Snd.SeCall(SE_BLK_0, 289, *this, 0, 0, 0, 0);
             }
         } else if (m_SeqFlag & SEQ_WEAK) {
             if ((Sys.m_Flag58c[1] & 0x800) == 0 && (m_Flag2 & FLAG2_NO_WEAK_EFFECT) == 0) {
                 if (g_EmManage.CkBigHitEffWait() == 0) {
-                    SetEffectPos(eEffDataType_58, (eEffId)0x12, 0, pos, 1.0f, -1);
+                    SetEffectPos(eEffDataType_Em00, eEffId_12, 0, pos, 1.0f, -1);
                 }
                 Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             }
-            SetEffectPos(eEffDataType_0, (eEffId)0x40, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_40, 0, pos, 1.0f, -1);
             Snd.SeCall(SE_BLK_0, 289, *this, 0, 0, 0, 0);
         } else if (g_HeatSys.m_HeatMode || pPl->isPowerUp()) {
-            SetEffectPos(eEffDataType_0, (eEffId)0x40, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_40, 0, pos, 1.0f, -1);
             Snd.SeCall(SE_BLK_0, 289, *this, 0, 0, 0, 0);
         } else {
             switch (CoreSave.getCostumeNo()) {
@@ -56567,14 +56567,14 @@ void cEm00::setDamageEffect() {
             case 3:
             case 5:
             case 7:
-                SetEffectPos(eEffDataType_0, (eEffId)0x40, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_40, 0, pos, 1.0f, -1);
                 break;
             case 0:
             case 2:
             case 4:
             case 6:
             default:
-                SetEffectPos(eEffDataType_58, (eEffId)0x10, 0, pos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em00, eEffId_10, 0, pos, 1.0f, -1);
                 break;
             }
         }
@@ -56635,7 +56635,7 @@ int cEm00::ckHitWall() {
                 m_FallSpeed = 0.0f;
                 setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 2, R3_BLOW_BACK_SLOW);
             }
-            Snd.SeCall(SE_BLK_2, 0x107, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 263, *this, 0, 0, 0, 0);
             return 2;
         }
         cVec pos;
@@ -56653,9 +56653,9 @@ int cEm00::ckHitWall() {
             decHp(100, 0, 1, 0);
             m_Rot.y = capVu0Atan2(normal.x, normal.z) + PI;
             m_Rot.y = Adjust_theta(m_Rot.y);
-            SetEffectPos((eEffDataType)0, (eEffId)0x57, 0, *m_pPos, 1.0f, -1);
-            Snd.SeCall(SE_BLK_2, 0xD2, *m_pPos, 0, 0);
-            Snd.SeCall(SE_BLK_2, 0xD3, *m_pPos, 0, 0);
+            SetEffectPos(eEffDataType_Core, eEffId_57, 0, *m_pPos, 1.0f, -1);
+            Snd.SeCall(SE_BLK_2, 210, *m_pPos, 0, 0);
+            Snd.SeCall(SE_BLK_2, 211, *m_pPos, 0, 0);
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, R3_BLOW_BACK_SLOW_TURN);
             m_MutekiTime = 15.0f;
             return 1;
@@ -56683,7 +56683,7 @@ int cEm00::ckHitWall() {
                 m_FallSpeed = 0.0f;
                 setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 2, R3_BLOW_BACK_SLOW);
             }
-            Snd.SeCall(SE_BLK_2, 0x107, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 263, *this, 0, 0, 0, 0);
             return 2;
         }
         cVec pos;
@@ -56701,9 +56701,9 @@ int cEm00::ckHitWall() {
             decHp(100, 0, 1, 0);
             m_Rot.y = capVu0Atan2(normal.x, normal.z) + PI;
             m_Rot.y = Adjust_theta(m_Rot.y);
-            SetEffectPos((eEffDataType)0, (eEffId)0x57, 0, *m_pPos, 1.0f, -1);
-            Snd.SeCall(SE_BLK_2, 0xD2, *m_pPos, 0, 0);
-            Snd.SeCall(SE_BLK_2, 0xD3, *m_pPos, 0, 0);
+            SetEffectPos(eEffDataType_Core, eEffId_57, 0, *m_pPos, 1.0f, -1);
+            Snd.SeCall(SE_BLK_2, 210, *m_pPos, 0, 0);
+            Snd.SeCall(SE_BLK_2, 211, *m_pPos, 0, 0);
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, R3_BLOW_BACK_SLOW_TURN);
             m_MutekiTime = 15.0f;
             return 1;
@@ -58409,7 +58409,7 @@ void cEm00::ckWaterSplash() {
         AK_HIT_INFO *pInfo;
         if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
             if (pInfo->m_Flag & 0x400) {
-                SetEffectPos((eEffDataType)0, (eEffId)0x55, 0, hit, 1.0f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
                 Snd.SeCall(SE_BLK_2, 80, *m_pPos, 0, 0);
                 m_IsSplashed = 1;
             }

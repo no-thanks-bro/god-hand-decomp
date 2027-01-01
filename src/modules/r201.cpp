@@ -156,13 +156,13 @@ void R201Init() {
     cVec pos(0.0361f, 2.1484f, 32.7528f);
     cVec zero(0.0f, 0.0f, 0.0f);
     if (Room()->m_pArm[0]) {
-        setArmEffect(Room()->m_pArm[0], (eEffDataType)1, (eEffId)3);
-        setArmEffect2(Room()->m_pArm[0], (eEffDataType)1, (eEffId)11);
+        setArmEffect(Room()->m_pArm[0], eEffDataType_Room, eEffId_3);
+        setArmEffect2(Room()->m_pArm[0], eEffDataType_Room, eEffId_0B);
         Room()->m_pArm[0]->Initialize();
     }
     if (Room()->m_pArm[1]) {
-        setArmEffect(Room()->m_pArm[1], (eEffDataType)1, (eEffId)3);
-        setArmEffect2(Room()->m_pArm[1], (eEffDataType)1, (eEffId)11);
+        setArmEffect(Room()->m_pArm[1], eEffDataType_Room, eEffId_3);
+        setArmEffect2(Room()->m_pArm[1], eEffDataType_Room, eEffId_0B);
         Room()->m_pArm[1]->Initialize();
     }
     if (Room()->m_pMachine) {

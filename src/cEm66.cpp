@@ -116,7 +116,7 @@ void cEm66::checkDamage() {
     Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
     cParts *pParts = getParts(4);
     if (pParts) {
-        SetEffectPos((eEffDataType)0x58, (eEffId)0x10, 0, *pParts->m_pPos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
     }
     m_MutekiTime = 3.0f;
     setHp(0);

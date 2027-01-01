@@ -98,7 +98,7 @@ void cEmSetParam::setEmAll() {
         }
         data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
         data.m_Pos = pSave->getPos();
-        data.m_AngY = pSave->m_AngY * (PI / 180.0f);
+        data.m_AngY = RAD(pSave->m_AngY);
         data.m_Kind = pSave->m_Kind + OBJ_ID_EM;
         data.m_Flag = pSave->m_Flag;
         data.m_KindFlag = pSave->m_KindFlag;
@@ -116,13 +116,13 @@ void cEmSetParam::loadExtraEm() {
         return;
     }
     switch (m_ExtraId) {
-    case 0x209:
+    case OBJ_ID_EM09:
         loadEm(OBJ_ID_EM09);
         return;
-    case 0x220:
+    case OBJ_ID_EM20:
         loadEm(OBJ_ID_EM20);
         return;
-    case 0x223:
+    case OBJ_ID_EM23:
         loadEm(OBJ_ID_EM23);
         return;
     }
@@ -151,7 +151,7 @@ cEmBase *cEmSetParam::createEm(EM_SAVE *pSave) {
     SET_EM_DATA data;
     data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
     data.m_Pos = pSave->getPos();
-    data.m_AngY = pSave->m_AngY * (PI / 180.0f);
+    data.m_AngY = RAD(pSave->m_AngY);
     data.m_Kind = pSave->m_Kind + OBJ_ID_EM;
     data.m_Flag = pSave->m_Flag;
     data.m_KindFlag = pSave->m_KindFlag;

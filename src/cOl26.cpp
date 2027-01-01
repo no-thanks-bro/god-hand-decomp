@@ -55,12 +55,12 @@ void cOl26::R0_open() {
         m_OpenSpeed += m_OpenSpeed * 0.16f * rate;
         m_Timer -= rate;
         if (m_Timer <= 0.0f) {
-            Snd.SeCall(SE_BLK_2, 0xE6, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 230, *this, 0, 0, 0, 0);
             m_Timer = 1000.0f;
         }
         if (m_Rot.x <= -3.14159265f / 2.0f) {
-            SetEffect(eEffDataType_1, eEffId_1, 0, 0, -1, (cObj *)-1);
-            Snd.SeCall(SE_BLK_2, 0xE7, *this, 0, 0, 0, 0);
+            SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
+            Snd.SeCall(SE_BLK_2, 231, *this, 0, 0, 0, 0);
             m_Rot.x = -3.14159265f / 2.0f;
             m_IsOpen = 1;
             m_Timer = 15.0f;

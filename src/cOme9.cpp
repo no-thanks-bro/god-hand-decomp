@@ -79,7 +79,7 @@ void cOme9::R0_break() {
         setAllPiece();
         breakCommon();
         m_Timer = 30;
-        SetEffect(eEffDataType_Ome9, eEffId_1, this, 0, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Ome9, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
         m_Rno1 = BREAK_FLY;
         m_Rno2 = 0;
         m_Rno3 = 0;

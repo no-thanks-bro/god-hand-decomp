@@ -91,13 +91,6 @@ public:
         SE_NO_SPURT = 3
     };
 
-    /* eBgmReqNo */
-    enum {
-        BGM_RACE = 35,
-        BGM_LOSE = 36,
-        BGM_WIN = 37
-    };
-
     DogRace();
     void Initialize();
     void init();

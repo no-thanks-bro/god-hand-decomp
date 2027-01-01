@@ -275,7 +275,7 @@ static void taskKeyEnemy() {
         }
         Sce()->sleep(1);
     }
-    keyEm.setDropItem((eObjId)0x919);
+    keyEm.setDropItem((eObjId)(OBJ_ID_ITEM_GOD_REEL + COMMAND_CHAIN_YANKER));
     keyEm.StartEscape();
     Room()->m_KeyMess.SetEnable(0);
     while (keyEm.GetVital()) {

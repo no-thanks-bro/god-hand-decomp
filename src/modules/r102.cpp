@@ -114,8 +114,8 @@ void R102Init() {
     }
     cOmBase *barrel = objbaseArray.SearchOM("om046");
     if (barrel) {
-        barrel->m_BreakEffType = (eEffDataType)1;
-        barrel->m_BreakEffId = (eEffId)1;
+        barrel->m_BreakEffType = eEffDataType_Room;
+        barrel->m_BreakEffId = eEffId_1;
         g_CollScr.SetCollEnable("aaa209", false);
         Sce()->taskExec(taskBarrel, -1);
     }
@@ -308,7 +308,7 @@ static void taskEma() {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EMA_HEALED;
             Event.playStartWait(28);
             cEmWrap ema(EM_EMA);
-            g_EmManage.CreateItem(ema.getPos(), (eObjId)0x905, 0);
+            g_EmManage.CreateItem(ema.getPos(), (eObjId)(OBJ_ID_ITEM_GOD_REEL + COMMAND_DRAGON_KICK), 0);
             g_RoomSave.setEmDeadFlag(EM_EMA);
             ema.release();
             g_SceAt.AtDataReset(26);

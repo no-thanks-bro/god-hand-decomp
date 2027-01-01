@@ -74,7 +74,7 @@ void cOmea::R0_open() {
     switch (m_Rno1) {
     case OPEN_LID:
         if (getParts(1)) {
-            getParts(1)->m_Rot.x += -10.0f * (PI / 180.0f);
+            getParts(1)->m_Rot.x += RAD(-10.0f);
             if (getParts(1)->m_Rot.x < -PI / 2.0f) {
                 getParts(1)->m_Rot.x = -PI / 2.0f;
                 m_Rno1++;
@@ -170,7 +170,7 @@ void cOmea::R0_open() {
                 m_pScroll->m_Rot.x = PI / 4.0f;
                 m_pScroll->m_Rot.y = -PI / 4.0f;
             } else {
-                m_pScroll->m_Rot.x = 80.0f * (PI / 180.0f);
+                m_pScroll->m_Rot.x = RAD(80.0f);
             }
         }
         m_Timer = 30;
@@ -218,7 +218,7 @@ void cOmea::R0_close() {
     switch (m_Rno1) {
     case 0:
         if (getParts(1)) {
-            getParts(1)->m_Rot.x += 10.0f * (PI / 180.0f);
+            getParts(1)->m_Rot.x += RAD(10.0f);
             if (getParts(1)->m_Rot.x > 0.0f) {
                 getParts(1)->m_Rot.x = 0.0f;
                 m_Rno1++;

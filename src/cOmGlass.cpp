@@ -58,7 +58,7 @@ void cOmGlass::R0_break() {
         param.m_Rot.y = ang;
         param.m_Trans = pos;
         param.m_SizeRate = 1.0f;
-        SetEffect(eEffDataType_0, eEffId_28, 0, &param, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Core, eEffId_1C, 0, &param, -1, EFF_OWNER_SAME);
         callBreakSe();
         hide();
         breakCommon();

@@ -124,10 +124,10 @@ void esp02::hitGround(f32 height) {
             param.m_Trans = place;
             param.m_Rot = rot;
             if (m_GroundEffType != -1) {
-                SetEffect((eEffDataType)m_GroundEffType, (eEffId)(m_GroundEffNo + 1), 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_GroundEffType, (eEffId)(m_GroundEffNo + 1), 0, &param, -1, EFF_OWNER_SAME);
             } else {
                 param.m_Group = m_GroundGroup;
-                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, EFF_OWNER_SAME);
             }
             if (m_HitType != HIT_TYPE_EFFECT_BOUNCE) {
                 kill();
@@ -214,17 +214,17 @@ void esp02::checkWall() {
         param.m_Rot = rot;
         if (normal.y > 0.98f) {
             if (m_GroundEffType != -1) {
-                SetEffect((eEffDataType)m_GroundEffType, (eEffId)(m_GroundEffNo + 1), 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_GroundEffType, (eEffId)(m_GroundEffNo + 1), 0, &param, -1, EFF_OWNER_SAME);
             } else {
                 param.m_Group = m_GroundGroup;
-                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, EFF_OWNER_SAME);
             }
         } else {
             if (m_WallEffType != -1) {
-                SetEffect((eEffDataType)m_WallEffType, (eEffId)(m_WallEffNo + 1), 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_WallEffType, (eEffId)(m_WallEffNo + 1), 0, &param, -1, EFF_OWNER_SAME);
             } else {
                 param.m_Group = m_WallGroup;
-                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, EFF_OWNER_SAME);
             }
         }
         if (m_HitType != HIT_TYPE_EFFECT_BOUNCE) {

@@ -156,7 +156,7 @@ public:
     /* size 0x44 */
 };
 
-f32 EventInterpolateFloat(f32, f32, f32);
+f32 EventInterpolateFloat(f32 from, f32 to, f32 rate);
 
 extern cEventEnv EventEnv;
 

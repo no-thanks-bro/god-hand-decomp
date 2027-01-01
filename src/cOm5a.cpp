@@ -299,7 +299,7 @@ void cOm5a::R1_bite() {
         }
         break;
     case 2:
-        m_JawAng += 5.0f * (PI / 180.0f);
+        m_JawAng += RAD(5.0f);
         if (getParts(PARTS_JAW_LEFT)) {
             getParts(PARTS_JAW_LEFT)->m_Rot.y = -m_JawAng;
         }
@@ -310,7 +310,7 @@ void cOm5a::R1_bite() {
         m_Rno3 = 0;
         break;
     case 3:
-        m_JawAng -= 5.0f * (PI / 180.0f);
+        m_JawAng -= RAD(5.0f);
         if (getParts(PARTS_JAW_LEFT)) {
             getParts(PARTS_JAW_LEFT)->m_Rot.y = -m_JawAng;
         }
@@ -326,7 +326,7 @@ void cOm5a::R1_bite() {
         }
         break;
     case 4:
-        m_JawAng += 20.0f * (PI / 180.0f);
+        m_JawAng += RAD(20.0f);
         if (getParts(PARTS_JAW_LEFT)) {
             getParts(PARTS_JAW_LEFT)->m_Rot.y = -m_JawAng;
         }
@@ -336,14 +336,14 @@ void cOm5a::R1_bite() {
         if (m_JawAng >= PI / 2.0f) {
             if (m_pDamageGive) {
                 m_pDamageGive->SetDamageCollFlashActive(true, 2);
-                Snd.SeCall(SE_BLK_0, 0x111, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_0, 273, *this, 0, 0, 0, 0);
             }
             m_Rno2 = 5;
             m_Rno3 = 0;
         }
         break;
     case 5:
-        m_JawAng -= 5.0f * (PI / 180.0f);
+        m_JawAng -= RAD(5.0f);
         if (getParts(PARTS_JAW_LEFT)) {
             getParts(PARTS_JAW_LEFT)->m_Rot.y = -m_JawAng;
         }
@@ -401,7 +401,7 @@ void cOm5a::R0_open() {
             getParts(PARTS_JAW_RIGHT)->m_Rot.y = 0.0f;
         }
         m_Timer = 20;
-        m_JawSpeed = 2.25f * (PI / 180.0f);
+        m_JawSpeed = RAD(2.25f);
         if (getParts(PARTS_JAW_LEFT) && getParts(PARTS_JAW_RIGHT)) {
             m_Rno1 = 1;
             m_Rno2 = 0;
@@ -412,17 +412,17 @@ void cOm5a::R0_open() {
             m_Rno3 = 0;
         }
     case 1:
-        m_JawSpeed += 3.0f * (PI / 180.0f);
+        m_JawSpeed += RAD(3.0f);
         getParts(PARTS_JAW_LEFT)->m_Rot.z -= m_JawSpeed;
         getParts(PARTS_JAW_RIGHT)->m_Rot.z += m_JawSpeed;
-        if (getParts(PARTS_JAW_LEFT)->m_Rot.z < -55.0f * (PI / 180.0f)) {
-            getParts(PARTS_JAW_LEFT)->m_Rot.z = -55.0f * (PI / 180.0f);
-            getParts(PARTS_JAW_RIGHT)->m_Rot.z = 55.0f * (PI / 180.0f);
+        if (getParts(PARTS_JAW_LEFT)->m_Rot.z < RAD(-55.0f)) {
+            getParts(PARTS_JAW_LEFT)->m_Rot.z = RAD(-55.0f);
+            getParts(PARTS_JAW_RIGHT)->m_Rot.z = RAD(55.0f);
             m_JawSpeed *= -0.5f;
         }
         if (m_Timer < 0) {
-            getParts(PARTS_JAW_LEFT)->m_Rot.z = -55.0f * (PI / 180.0f);
-            getParts(PARTS_JAW_RIGHT)->m_Rot.z = 55.0f * (PI / 180.0f);
+            getParts(PARTS_JAW_LEFT)->m_Rot.z = RAD(-55.0f);
+            getParts(PARTS_JAW_RIGHT)->m_Rot.z = RAD(55.0f);
             m_Timer = 10;
             m_Rno1 = 2;
             m_Rno2 = 0;
@@ -435,7 +435,7 @@ void cOm5a::R0_open() {
             m_Rno1 = 3;
             m_Rno2 = 0;
             m_Rno3 = 0;
-            Snd.SeCall(SE_BLK_2, 0x84, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 132, *this, 0, 0, 0, 0);
         }
         m_Timer--;
         break;
@@ -480,12 +480,12 @@ void cOm5a::R0_close() {
         m_Rno1 = 1;
         m_Rno2 = 0;
         m_Rno3 = 0;
-        Snd.SeCall(SE_BLK_2, 0x82, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, 130, *this, 0, 0, 0, 0);
     case 1:
         if (!m_Sub.move()) {
             m_IsOpen = 0;
             m_IsActive = 0;
-            Snd.SeCall(SE_BLK_2, 0x83, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 131, *this, 0, 0, 0, 0);
             m_Rno0 = R0_WAIT;
             m_Rno1 = 0;
             m_Rno2 = 0;

@@ -497,7 +497,7 @@ static void setKeyItem() {
         cEmWrap em1(11);
         em1.setDropItem(OBJ_ID_ITEM_KEY);
         cEmWrap em2(12);
-        em2.setDropItem((eObjId)0xA2E);
+        em2.setDropItem((eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_FIST_OF_JUSTICE));
         return;
     }
     cEmWrap em0(16);

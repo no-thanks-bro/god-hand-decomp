@@ -38,7 +38,7 @@ void cOmeb::Move() {
 
 void cOmeb::R0_wait() {
     cVec rot = *getRot();
-    rot.y += 6.0f * (PI / 180.0f);
+    rot.y += RAD(6.0f);
     rot.y = Adjust_theta(rot.y);
     setRot(rot);
 
@@ -46,7 +46,7 @@ void cOmeb::R0_wait() {
     case WAIT_READY: {
         cVec d = *Getplayer()->getPos() - *getPos();
         if (d.magnitudeSq() < 2.5f * 2.5f) {
-            if (Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getPos(), 80.0f * (PI / 180.0f))) {
+            if (Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getPos(), RAD(80.0f))) {
                 g_ActBtn.set(SCE_PRIORITY_4, ACT_TYPE_TUTORIAL, ACT_BTN_TYPE_0, (void *)startTutorial, this, ACT_FUNC_CALL);
             }
         }

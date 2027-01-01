@@ -63,10 +63,10 @@ void esp16::update() {
         if (m_EffType == -1) {
             if (m_EffNo) {
                 param.m_Group = m_EffNo;
-                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, (cObj *)-1);
+                SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, 0, &param, -1, EFF_OWNER_SAME);
             }
         } else {
-            SetEffect((eEffDataType)m_EffType, (eEffId)(m_EffNo + 1), 0, &param, -1, (cObj *)-1);
+            SetEffect((eEffDataType)m_EffType, (eEffId)(m_EffNo + 1), 0, &param, -1, EFF_OWNER_SAME);
         }
     }
     if (m_Interval == 0) {

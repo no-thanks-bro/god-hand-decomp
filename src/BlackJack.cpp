@@ -903,7 +903,7 @@ void BlackJack::StepWin() {
         break;
     case SUB_WIN_RESULT:
         if (m_Timer == 0) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_WIN, 0, 0);
+            Snd.BgmEventStart(BGM_REQ_CARD_WIN, 0, 0);
             SetPlayerPoint(GetPlayerPoint());
             SetDealerPoint(GetDealerPoint());
             SetPlayerHandDisp(HAND_POINT);
@@ -996,7 +996,7 @@ void BlackJack::StepLose() {
         break;
     case SUB_LOSE_RESULT:
         if (m_Timer == 0) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_LOSE, 0, 0);
+            Snd.BgmEventStart(BGM_REQ_CARD_LOSE, 0, 0);
             SetPlayerPoint(GetPlayerPoint());
             SetPlayerHandDisp(IsBust(GetPlayerPoint()) ? HAND_BUST : HAND_POINT);
             if (!IsBust(GetPlayerPoint())) {
@@ -1173,7 +1173,7 @@ void BlackJack::StepBlackJack() {
         break;
     case SUB_WIN_RESULT:
         if (m_Timer == 0) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_WIN, 0, 0);
+            Snd.BgmEventStart(BGM_REQ_CARD_WIN, 0, 0);
             SetBlackJackMove(MOVE_FADE);
             m_Timer = 30;
             m_SubStep++;
@@ -1265,7 +1265,7 @@ void BlackJack::StepFiveCard() {
         break;
     case SUB_WIN_RESULT:
         if (m_Timer == 0) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_WIN, 0, 0);
+            Snd.BgmEventStart(BGM_REQ_CARD_WIN, 0, 0);
             SetFiveCardMove(MOVE_FADE);
             m_Timer = 30;
             m_SubStep++;

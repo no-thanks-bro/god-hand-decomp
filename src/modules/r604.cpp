@@ -191,7 +191,7 @@ static void taskEm() {
 static void taskLastEm() {
     cEmWrap em(0);
     g_EmSet.setEm(em.m_No);
-    em.setDropItem((eObjId)0xA23);
+    em.setDropItem((eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_DOUBLE_SPIN_KICK));
     g_EmManage.GetEm(em.m_No)->setNoLost();
     while (!g_SceAt.isHit(AT_LAST_EM, SCE_HIT_IN)) {
         Sce()->sleep(1);
@@ -297,7 +297,7 @@ static void taskOpen() {
     Sce()->setCam("A00");
     setArm(ARM_INIT);
     Sce()->sleep(20);
-    SetEffect(eEffDataType_1, eEffId_2, 0, 0, -1, (cObj *)-1);
+    SetEffect(eEffDataType_Room, eEffId_2, 0, 0, -1, EFF_OWNER_SAME);
     Snd.SeCall(SE_BLK_2, 224, -1, -1, 0, 0);
     Sce()->sleep(130);
     displayScrollLayer(LAYER_10, true);

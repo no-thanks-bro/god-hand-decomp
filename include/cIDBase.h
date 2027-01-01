@@ -14,7 +14,7 @@ public:
     int initialize(eIdData data, eIdNo no);          /* 0: the file has no such group */
     int setPackedMessData(eIdData data, eIdNo no);
     int release();
-    int setWorkFromData(unsigned int *pData);
+    int setWorkFromData(u32 *pData);
     /* GUESS: the names of all functions from here on that a comment does not describe otherwise */
     void initWork(cIDParam *pParam, int num);
     void setParam(cIDParam *pParam, cIDWork *pWork);

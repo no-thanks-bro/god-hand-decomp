@@ -2,7 +2,7 @@
 #include "mtx.h"
 
 cNode::cNode(int id, cNode *pParent)
-    : m_Id(id), m_pParent(NULL), m_pChild(NULL), m_pPrev(NULL), m_pNext(NULL), field_0x14(0), m_RotOrder(0),
+    : m_Id(id), m_pParent(0), m_pChild(0), m_pPrev(0), m_pNext(0), field_0x14(0), m_RotOrder(0),
       m_LocalValid(0), m_LocalScale(1.0f, 1.0f, 1.0f), m_Flag(0) {
     setParent(pParent);
     m_LocalMtx.setUnit();
@@ -13,7 +13,7 @@ void cNode::leave(cNode *pHeir) {
     while (m_pChild) {
         m_pChild->setParent(pHeir);
     }
-    m_pChild = NULL;
+    m_pChild = 0;
     detach();
 }
 
@@ -23,7 +23,7 @@ void cNode::setParent(cNode *pParent) {
         cVec rot = getWorldRotation();
         cVec trans = getWorldTranslation();
         detach();
-        m_pParent = NULL;
+        m_pParent = 0;
         setLocalScale(scale);
         setLocalRotation(rot);
         setLocalTranslation(trans);
@@ -51,7 +51,7 @@ int cNode::getChildNum() {
     cNode *pChild = m_pChild;
     if (pChild) {
         num = 1;
-        while ((pChild = pChild->m_pNext) != NULL) {
+        while ((pChild = pChild->m_pNext) != 0) {
             num++;
         }
     }
@@ -76,9 +76,9 @@ void cNode::detach() {
         } else {
             m_pParent->m_pChild = m_pNext;
         }
-        m_pNext = NULL;
-        m_pPrev = NULL;
-        m_pParent = NULL;
+        m_pNext = 0;
+        m_pPrev = 0;
+        m_pParent = 0;
     }
 }
 

@@ -106,7 +106,7 @@ void cOm5e::moveSlide() {
         if (m_EffTimer > 0) {
             m_EffTimer--;
         } else {
-            SetEffect(eEffDataType_1, eEffId_1, this, 0, -1, (cObj *)0xFFFFFFFF);
+            SetEffect(eEffDataType_Room, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
             m_EffTimer = 10;
         }
     }

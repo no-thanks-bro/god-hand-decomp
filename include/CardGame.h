@@ -26,12 +26,6 @@ enum {
     SE_CARD_OPEN = 1
 };
 
-/* the music of a result, eBgmReqNo */
-enum {
-    BGM_CARD_LOSE = 0x28,
-    BGM_CARD_WIN = 0x29
-};
-
 /* the pictures in the files of both games */
 enum {
     CARD_GAME_TEX_BACK = 1 /* lies behind the numbers and buttons */

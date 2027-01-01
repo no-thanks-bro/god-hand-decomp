@@ -19,7 +19,7 @@
 Slot2::Slot2() : m_Flag(0) {
     m_AtNo = 0xFFFF;
     m_TestPatt = 0;
-    m_pCamera = NULL;
+    m_pCamera = 0;
 }
 
 void Slot2::Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pattL, objScroll *reelS, SlotReelBase::ePattId *pattS, objScroll *reelR,
@@ -57,7 +57,7 @@ void Slot2::mainTask(Slot2 *pSlot) {
     while (!Fade.isEnd()) {
         g_Sce->sleep(1);
     }
-    Snd.BgmEventStart((eBgmReqNo)BGM_PLAY, 0, 0);
+    Snd.BgmEventStart(BGM_REQ_SLOT, 0, 0);
     Sys.m_FrameRate = 1;
     pSlot->m_Flag = 0;
     pSlot->setStep(STEP_BET);
@@ -84,7 +84,7 @@ void Slot2::mainTask(Slot2 *pSlot) {
         pSlot->move();
         g_Sce->sleep(1);
     }
-    Snd.BgmEventFade((eBgmReqNo)BGM_PLAY, 15.0f, 0.0f, -1.0f);
+    Snd.BgmEventFade(BGM_REQ_SLOT, 15.0f, 0.0f, -1.0f);
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
         pSlot->m_Id.move();
@@ -509,7 +509,7 @@ void Slot2::movePrizeCheck() {
 void Slot2::movePrize777() {
     switch (m_SubStep2) {
     case PAY_INIT:
-        SetEffect(eEffDataType_1, eEffId_1, NULL, NULL, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
         setLine(true, true);
         set777(true, true);
         m_Timer = 60;
@@ -517,7 +517,7 @@ void Slot2::movePrize777() {
         break;
     case PAY_START:
         if (countDown()) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_BIG_PRIZE, 0, 0);
+            Snd.BgmEventStart(BGM_REQ_SLOT_WIN, 0, 0);
             m_AddGold = PAY_GOLD_LARGE;
             m_AddNum = m_Payout[PAYOUT_777] / PAY_GOLD_LARGE;
             cVec pos;
@@ -551,10 +551,10 @@ void Slot2::movePrizeTreasure() {
         m_SubStep2++;
         break;
     case TICKET_START:
-        SetEffect(eEffDataType_1, eEffId_2, NULL, NULL, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Room, eEffId_2, 0, 0, -1, EFF_OWNER_SAME);
         setLine(true, true);
         setTreasure(true, true);
-        Snd.BgmEventStart((eBgmReqNo)BGM_BIG_PRIZE, 0, 0);
+        Snd.BgmEventStart(BGM_REQ_SLOT_WIN, 0, 0);
         m_SubStep2++;
         break;
     case TICKET_ADD:
@@ -620,7 +620,7 @@ void Slot2::movePrizeTreasure() {
 void Slot2::movePrizeBar() {
     switch (m_SubStep2) {
     case PAY_INIT:
-        SetEffect(eEffDataType_1, eEffId_2, NULL, NULL, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Room, eEffId_2, 0, 0, -1, EFF_OWNER_SAME);
         setLine(true, true);
         setBar(true, true);
         m_Timer = 60;
@@ -628,7 +628,7 @@ void Slot2::movePrizeBar() {
         break;
     case PAY_START:
         if (countDown()) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_PRIZE, 0, 0);
+            Snd.BgmEventStart(BGM_REQ_SLOT_BAR, 0, 0);
             m_AddGold = PAY_GOLD_LARGE;
             m_AddNum = m_Payout[PAYOUT_BAR] / PAY_GOLD_LARGE;
             cVec pos;

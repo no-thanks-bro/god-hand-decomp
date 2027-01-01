@@ -73,8 +73,8 @@ MESH::MESH() {
     m_Vu[1].texMtx[2][0] = 0.0f;
     m_Vu[1].texMtx[2][1] = 0.0f;
     m_Vu[1].texMtx[2][2] = 1.0f;
-    m_pNext = NULL;
-    m_pPacket = NULL;
+    m_pNext = 0;
+    m_pPacket = 0;
     m_Flag2 = 0;
 }
 
@@ -102,7 +102,7 @@ bool MESH::setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cB
             if (!m_pPacket) {
                 return false;
             }
-            makeMeshPacketSkin(this, m_pPacket, NULL);
+            makeMeshPacketSkin(this, m_pPacket, 0);
         } else {
             m_pPacket = _MemoryAlloc(size, 16, *pHeap);
             if (!m_pPacket) {
@@ -120,7 +120,7 @@ bool MESH::setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cB
         if (!m_pPacket) {
             return false;
         }
-        makeMeshPacket(this, m_pPacket, NULL);
+        makeMeshPacket(this, m_pPacket, 0);
     }
     if (flag & VERTEX_16) {
         calcBox16(data, pBox);
@@ -141,12 +141,12 @@ u8 *MESH::setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cBo
     if (data.isFloat()) {
         int size = getMeshPacketSizeSkin(this);
         m_pPacket = pBuf;
-        makeMeshPacketSkin(this, pBuf, NULL);
+        makeMeshPacketSkin(this, pBuf, 0);
         pBuf += size;
     } else {
         int size = getMeshPacketSize(this);
         m_pPacket = pBuf;
-        makeMeshPacket(this, pBuf, NULL);
+        makeMeshPacket(this, pBuf, 0);
         pBuf += size;
     }
     if (flag & VERTEX_16) {
@@ -415,7 +415,7 @@ void initMeshPool(u32 num) {
 
 MESH *newMesh() {
     if (Sys.m_Flag58c[2] & cSys::FLAG594_NO_MESH) {
-        return NULL;
+        return 0;
     }
     return MeshPool.create();
 }

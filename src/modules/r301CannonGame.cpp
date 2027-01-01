@@ -33,13 +33,13 @@ enum {
 inline f32 getLengthXZ(cVec v) { return sqrtf(v.x * v.x + v.z * v.z); }
 
 cR301CannonGame::cR301CannonGame() : m_Flag(0) {
-    m_pCamera = NULL;
-    m_pMast = NULL;
+    m_pCamera = 0;
+    m_pMast = 0;
     for (int i = 0; i < CANNON_NUM; i++) {
-        m_pCannon[i] = NULL;
+        m_pCannon[i] = 0;
     }
     for (int i = 0; i < BALL_NUM; i++) {
-        m_pBall[i] = NULL;
+        m_pBall[i] = 0;
     }
 }
 
@@ -211,7 +211,7 @@ void cR301CannonGame::ExecGame() {
             m_WaveTimer--;
         } else {
             for (int i = 0; i < BALL_NUM; i++) {
-                m_pBall[i] = NULL;
+                m_pBall[i] = 0;
             }
             int ballNum[] = {1, 2, 3, 4, 5};
             m_WaveBallNum = ballNum[m_Wave];
@@ -265,7 +265,7 @@ void cR301CannonGame::ExecGame() {
                 m_pBall[i]->SetColor(1.0f, 1.0f, 1.0f);
                 break;
             case KEY_INPUT_WRONG:
-                Snd.SeCall(SE_BLK_2, 0xB2, pCamWork->m_Pos, 0, 0);
+                Snd.SeCall(SE_BLK_2, 178, pCamWork->m_Pos, 0, 0);
             case KEY_INPUT_NEAR:
                 bitOn(m_pBall[i]->m_Flag, cR301CannonBall::BIT_MISS);
                 m_pBall[i]->SetColor(1.0f, 1.0f, 1.0f);
@@ -302,7 +302,7 @@ void cR301CannonGame::ExecMastBreakDown() {
         if (m_pMast->m_Rno0 == 0) {
             m_pMast->m_Rno0 = 1;
         }
-        Snd.SeCall(SE_BLK_2, 0x32, *m_pMast->m_pPos, 0, 0);
+        Snd.SeCall(SE_BLK_2, 50, *m_pMast->m_pPos, 0, 0);
         m_BreakTimer = 30;
         m_Step++;
         break;
@@ -387,13 +387,13 @@ void cR301CannonGame::ChkMastCannonBallHit() {
             if (getLengthXZ(mastPos - pos) <= 5.0f) {
                 cVec effPos = mastPos;
                 effPos.y = y;
-                SetEffectPos(eEffDataType_1, eEffId_5, NULL, effPos, 1.0f, -1);
-                Snd.SeCall(SE_BLK_0, 0x5B, effPos, 0, 0);
+                SetEffectPos(eEffDataType_Room, eEffId_5, 0, effPos, 1.0f, -1);
+                Snd.SeCall(SE_BLK_0, 91, effPos, 0, 0);
                 m_MastHitNum++;
                 m_MastHitTimer = 10;
                 m_WaveHitNum++;
                 m_pBall[i]->Delete();
-                m_pBall[i] = NULL;
+                m_pBall[i] = 0;
                 break;
             }
         }
@@ -402,7 +402,7 @@ void cR301CannonGame::ChkMastCannonBallHit() {
 
 cR301CannonBall *cR301CannonGame::CreateCannonBall(u16 cannon) {
     if (!m_pCannon[CANNON_UP] || !m_pCannon[CANNON_DOWN] || !m_pCannon[CANNON_RIGHT] || !m_pCannon[CANNON_LEFT]) {
-        return NULL;
+        return 0;
     }
     for (int i = 0; i < BALL_NUM; i++) {
         if (!m_Ball[i].IsFlag(cR301CannonBall::BIT_USED)) {
@@ -418,7 +418,7 @@ cR301CannonBall *cR301CannonGame::CreateCannonBall(u16 cannon) {
             return &m_Ball[i];
         }
     }
-    return NULL;
+    return 0;
 }
 
 void cR301CannonGame::DeleteCannonBall(u16 no) {
@@ -493,7 +493,7 @@ void cR301CannonGame::ChkPlCannonBallHit() {
             if (getLengthXZ(pos - *pl->m_pPos) <= 1.5f) {
                 pl->SetCannonDamage();
                 m_pBall[i]->Delete();
-                m_pBall[i] = NULL;
+                m_pBall[i] = 0;
                 bitOn(m_Flag, BIT_PL_DAMAGE);
                 break;
             }

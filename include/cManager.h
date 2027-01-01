@@ -33,7 +33,7 @@ public:
 
     /* the memory belongs to the manager */
     void *operator new(size_t, void *p) { return p; }
-    void operator delete(void *, unsigned int) {}
+    void operator delete(void *, u32) {}
 
     u32 m_Flag;     /* 0x00 eFlag */
     cUnit *m_pNext; /* 0x04 */

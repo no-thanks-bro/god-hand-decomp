@@ -43,7 +43,7 @@ void cEventFade::setFade(u8 r, u8 g, u8 b, u8 a) {
     } else {
         u32 color = (a << 24) | r | (g << 8) | (b << 16);
         Fade.start(0, 0x1A, 0, color, color, 0);
-        Fade.setOt((eOtType)6, 9);
+        Fade.setOt(OT_TYPE_6, 9);
         m_IsFade = 1;
     }
 }

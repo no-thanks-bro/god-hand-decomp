@@ -42,14 +42,14 @@ void cOmbf::R0_move() {
     case MOVE_JUMP_INIT:
         m_StateTimer = 30;
         m_SeTimer = 15;
-        Snd.SeCall(SE_BLK_0, 0x110, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_0, 272, *this, 0, 0, 0, 0);
         m_MotionPosDiff.x = fRand1_1() * 0.2f;
         m_MotionPosDiff.y = 0.1f;
         m_MotionPosDiff.z = -0.1f;
         m_Rno2++;
     case MOVE_JUMP:
         addNullSpeedDir(m_Rot.y, 1.0f);
-        m_Rot.x += -10.0f * (PI / 180.0f);
+        m_Rot.x += RAD(-10.0f);
         m_MotionPosDiff -= 0.02f;
         if (m_StateTimer < 15) {
             m_Color.w -= 0.1f;
@@ -61,7 +61,7 @@ void cOmbf::R0_move() {
             }
         }
         if (m_SeTimer != 0 && --m_SeTimer == 0) {
-            Snd.SeCall(SE_BLK_0, 0x32, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_0, 50, *this, 0, 0, 0, 0);
         }
         if (m_StateTimer != 0) {
             m_StateTimer--;

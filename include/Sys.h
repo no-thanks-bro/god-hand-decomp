@@ -315,7 +315,7 @@ public:
     u16 getRoomNo() const { return m_RoomNo; } /* GUESS: the name */
 
     PAD_INFO m_Pad[2];                /* 0x000 the two controllers */
-    unsigned char m_UnknownF8[0x80];  /* 0x0F8 */
+    u8 m_UnknownF8[0x80];             /* 0x0F8 */
     KEY_INFO m_Key;                   /* 0x178 what the player does, with the buttons in the order that the options give them */
     u8 m_Unknown208[0x8];             /* 0x208 */
     int m_FrameNo;                    /* 0x210 */
@@ -337,20 +337,20 @@ public:
     int m_DispX;                      /* 0x57C GUESS: the names; moves the picture on the screen */
     int m_DispY;                      /* 0x580 */
     u32 m_Flag584;                    /* 0x584 FLAG584_... */
-    unsigned int m_Flag588;        /* 0x588 goes on with the bits of m_Flag584 */
+    u32 m_Flag588;                 /* 0x588 goes on with the bits of m_Flag584 */
     u32 m_Flag58c[5];                 /* 0x58C FLAG58C_...: tests of the developers; empty at the start of every frame */
     int m_SoftResetTime;              /* 0x5A0 frames for which its buttons are held */
     u32 *m_pRoomJumpTbl;              /* 0x5A4 where the player can appear in each room, see cRoomJump */
-    unsigned char m_Unknown5A8[0x4];  /* 0x5A8 */
+    u8 m_Unknown5A8[0x4];             /* 0x5A8 */
     u32 *m_pRoomData;                 /* 0x5AC the file of the room, for SearchData */
     union {
-        unsigned short m_RoomNo;      /* 0x5B0 the room that is played */
+        u16 m_RoomNo;                 /* 0x5B0 the room that is played */
         struct {
             u8 m_Room;                /* 0x5B0 */
             u8 m_Stage;               /* 0x5B1 */
         };
     };
-    unsigned char m_Unknown5B2[0x2];  /* 0x5B2 */
+    u8 m_Unknown5B2[0x2];             /* 0x5B2 */
     u16 m_NextRoomNo;                 /* 0x5B4 */
     union {
         u16 m_LastRoomNo;                 /* 0x5B6 the room before this one; goes into the saved game */
@@ -363,16 +363,16 @@ public:
     u8 m_DoorNo;                  /* 0x5B9 the door at which the player came in, 0xFF: none; DOOR_JUMP::m_DoorNo */
     u8 m_NextDoorNo;                  /* 0x5BA the same for m_NextRoomNo */
     u8 m_LastDoorNo;                  /* 0x5BB the same for m_LastRoomNo */
-    unsigned char m_Unknown5BC[0x4];  /* 0x5BC */
+    u8 m_Unknown5BC[0x4];             /* 0x5BC */
     cVec m_NextPos;                   /* 0x5C0 where the player appears in the next room */
     f32 m_NextAngY;                   /* 0x5D0 */
     u16 m_ScrNearDist;                 /* 0x5D4 how near a piece of the scenery is to be drawn as a near one; 20 at the start of a room */
-    unsigned char m_Unknown5D6[0x2];  /* 0x5D6 */
+    u8 m_Unknown5D6[0x2];             /* 0x5D6 */
     u32 m_StopFlag[2];                /* 0x5D8 GUESS: the bits that a sub screen sets while the game waits behind it */
     u32 m_StopFlag2;                  /* 0x5E0 GUESS: like m_StopFlag */
     u32 m_Flag5e4[2];                 /* 0x5E4 asked for by the number of the bit, FLAG5E4_... */
     u32 m_RoomWorkFlag;               /* 0x5EC the bits belong to the room that is played, which begins with none; the saved ones are in cRoomSave */
-    unsigned char m_Unknown5F0[0x4];  /* 0x5F0 cleared with m_RoomWorkFlag */
+    u8 m_Unknown5F0[0x4];             /* 0x5F0 cleared with m_RoomWorkFlag */
     pl00 *m_pPlayer;                  /* 0x5F4 */
     pl01 *m_pHair;                    /* 0x5F8 GUESS: the name; the hair of the player */
     const void *m_pExtraTex;          /* 0x5FC GUESS: textures that the meshes get in place of their own ones */

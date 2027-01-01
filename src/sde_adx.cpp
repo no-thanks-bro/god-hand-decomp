@@ -1333,7 +1333,7 @@ void cAdxTest::fileGetAcxInfo() {
 }
 
 /* by the number of the error; the texts for ERROR_HANDLE depend on the kind of file */
-const char *fileErrorName[] = {"Memory allocating error!!", NULL, "Can't open file!!"};
+const char *fileErrorName[] = {"Memory allocating error!!", 0, "Can't open file!!"};
 const char *handleErrorName[] = {"Can't create ADXT handle!!", "Can't create AIXP handle!!", "Can't create AFS handle!!", "Can't create ACX handle!!"};
 
 void cAdxTest::fileDispError(sdeTestMenu *menu, unsigned char step) {

@@ -73,13 +73,13 @@ void cOm51::R0_wait() {
 void cOm51::R0_damage() {
     switch (m_Rno1) {
     case 0:
-        Snd.SeCall(SE_BLK_2, 0x96, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_2, 150, *this, 0, 0, 0, 0);
         m_Speed = m_BreakSpeed;
         m_Speed = m_Speed.normalize();
         m_Speed *= 0.04f;
         m_Speed.x += fRand1_1() * 0.01f;
         m_Speed.z += fRand1_1() * 0.01f;
-        m_SwingSpeed.x = 1.5f * (PI / 180.0f);
+        m_SwingSpeed.x = RAD(1.5f);
         m_SwingTimer = 2;
         m_SwingCount = 0;
         m_Rno1 = 1;
@@ -141,7 +141,7 @@ void cOm51::movePiece() {
             cVec rot(PI / 2.0f, 0.0f, 0.0f);
             m_Piece.setPosRot(pos, rot);
             m_PieceStep = PIECE_LIE;
-            Snd.SeCall(SE_BLK_2, 0x97, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 151, *this, 0, 0, 0, 0);
         }
         break;
     case PIECE_LIE: {

@@ -719,10 +719,10 @@ extern f32 g_EspCornerQ[4]; /* 0x61B7A8 1 / w of the four corners */
 /* a packet that copies the picture as it is so far to addr (in the memory of the GS). GUESS: the name */
 void addScreenCopy(eOtType type, u32 no, u32 addr);
 void InitEspWork();
-espWork *PullEsp(eEspId);
-espWork *PullEspLast(eEspId); /* the same from the end of the buffer. GUESS: the name */
-void PushEsp(espWork *);
-bool isEspUsed(espWork *); /* false also when it is about to be removed. GUESS: the name */
+espWork *PullEsp(eEspId id);
+espWork *PullEspLast(eEspId id); /* the same from the end of the buffer. GUESS: the name */
+void PushEsp(espWork *pEsp);
+bool isEspUsed(espWork *pEsp); /* false also when it is about to be removed. GUESS: the name */
 void MoveEsp();
 void TransEsp();
 void KillEventEsp();

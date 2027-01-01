@@ -100,7 +100,7 @@ inline void blend(f32 &now, f32 to, f32 rate) { now = now * rate + to * (1.0f - 
 
 /* the numbers of the camera behind the player */
 static f32 s_CamMargin = 0.3f;
-static f32 s_CamSideAngle = 5.0f * (PI / 180.0f);
+static f32 s_CamSideAngle = RAD(5.0f);
 static f32 s_CamNearDist = 0.3f;
 static f32 s_CamFarDist = 2.1f;
 static u32 s_CamKind = 0;
@@ -170,10 +170,10 @@ void cPlCamera::calcNormal() {
     front.y = Getplayer()->m_pPos->y + 1.0f;
     from = *Getplayer()->m_pPos;
     from.y += 0.3f;
-    if (ChkLine(from, front, &hit, NULL, 1, 0, NULL, 0, NULL, NULL, 0, NULL, true) != 1) {
+    if (ChkLine(from, front, &hit, 0, 1, 0, 0, 0, 0, 0, 0, 0, true) != 1) {
         from.set(front.x, front.y, front.z);
         from.y = Getplayer()->m_pPos->y - 1.0f;
-        if (ChkLine(front, from, &hit, NULL, 7, 0, NULL, 0, NULL, NULL, 0, NULL, true) == 1) {
+        if (ChkLine(front, from, &hit, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             height = hit.y - Getplayer()->m_pPos->y;
         }
         height *= -1.5f;
@@ -242,7 +242,7 @@ void cPlCamera::calcNormal() {
     m_Fov = m_Fov * 0.9f + fov * 0.1f;
     f32 add = 0.0f;
     f32 keep = CamKeep();
-    if (((pl00 *)Getplayer())->m_pTarget != NULL && isInScene(((pl00 *)Getplayer())->m_pTarget) == true) {
+    if (((pl00 *)Getplayer())->m_pTarget != 0 && isInScene(((pl00 *)Getplayer())->m_pTarget) == true) {
         if (capVu0MagnitudeSqXZ(*((pl00 *)Getplayer())->m_pTarget->getLockOnPos(), *Getplayer()->m_pPos) < 9.0f) {
             height = ((pl00 *)Getplayer())->m_pTarget->getLockOnPos()->y - Getplayer()->m_pPos->y;
             add = height * 0.5f;
@@ -270,12 +270,12 @@ void cPlCamera::calcNormal() {
         m_KindTime = 0;
         keep = 0.0f;
     }
-    if (pl->m_pTarget != NULL && isInScene(pl->m_pTarget) == true) {
+    if (pl->m_pTarget != 0 && isInScene(pl->m_pTarget) == true) {
         if (m_KindTime == 0) {
             CamKind() = Rnd() & 1;
         }
         m_KindTime = 15;
-        if (pl->m_pNearEm != NULL) {
+        if (pl->m_pNearEm != 0) {
             if (g_EmManage.searchNearTarget(*pl->m_pPos, pl->m_Rot.y, 8.0f, PI, pl->m_pNearEm, 0, 0)) {
                 if (CamKind() == 0) {
                     CamKind() = 1;
@@ -393,7 +393,7 @@ void cPlCamera::calcNormal() {
         blend(m_Now.m_Rot.z, m_Normal.m_Rot.z, keep);
         blend(m_Now.m_Dist, m_Normal.m_Dist, keep);
         f32 add = s_CamNoTurn;
-        if (((pl00 *)Getplayer())->m_pNearEm != NULL) {
+        if (((pl00 *)Getplayer())->m_pNearEm != 0) {
             if (((pl00 *)Getplayer())->isWaitOrTaunt() || ((pl00 *)Getplayer())->isWalkBack() || ((pl00 *)Getplayer())->isDodge() ||
                 ((pl00 *)Getplayer())->isDamage()) {
                 add = s_CamNearTurn;
@@ -433,10 +433,10 @@ void cPlCamera::calcFixedAngle() {
     front.y = Getplayer()->m_pPos->y + 1.0f;
     from = *Getplayer()->m_pPos;
     from.y += 1.0f;
-    if (g_CollScr.checkLine(from, front, &hit, NULL, 1, 0, NULL, 0, NULL, NULL, 0, NULL, true) != 1) {
+    if (g_CollScr.checkLine(from, front, &hit, 0, 1, 0, 0, 0, 0, 0, 0, 0, true) != 1) {
         from.set(front.x, front.y, front.z);
         from.y = Getplayer()->m_pPos->y - 1.0f;
-        if (ChkLine(front, from, &hit, NULL, 7, 0, NULL, 0, NULL, NULL, 0, NULL, true) == 1) {
+        if (ChkLine(front, from, &hit, 0, 7, 0, 0, 0, 0, 0, 0, 0, true) == 1) {
             height = hit.y - Getplayer()->m_pPos->y;
         }
         height *= -1.5f;
@@ -445,16 +445,16 @@ void cPlCamera::calcFixedAngle() {
     cVec pos;
     cVec dist;
     cVec rot;
-    if (((pl00 *)Getplayer())->m_pTarget != NULL && isInScene(((pl00 *)Getplayer())->m_pTarget) == true) {
+    if (((pl00 *)Getplayer())->m_pTarget != 0 && isInScene(((pl00 *)Getplayer())->m_pTarget) == true) {
         f32 dest = Adjust_theta(m_Now.m_pObj->m_Rot.y + m_Now.m_Rot.y);
         FixedAngle() += Turn_dest_dir(FixedAngle(), dest, PI / 64.0f);
     } else {
         u32 on = Sys.m_Pad[0].m_On;
         if (on & PAD_R1) {
-            FixedAngle() += 5.0f * (PI / 180.0f);
+            FixedAngle() += RAD(5.0f);
         }
         if (on & PAD_L1) {
-            FixedAngle() -= 5.0f * (PI / 180.0f);
+            FixedAngle() -= RAD(5.0f);
         }
         if (Sys.m_Pad[0].m_Push & PAD_R3) {
             FixedAngle() = Getplayer()->m_Rot.y;
@@ -532,7 +532,7 @@ void cPlCamera::startSubjective() {
 
 void cPlCamera::lookSubjective() {
     pl00 *pl = (pl00 *)Getplayer();
-    if (pl == NULL) {
+    if (pl == 0) {
         return;
     }
     cMatrix mtx;
@@ -582,25 +582,25 @@ void cPlCamera::lookSubjective() {
         rateY = (stickY - 60.0f) / 68.0f;
     }
     if (Sys.m_Key.m_Rx > 60) {
-        m_Subjective.m_Rot.y += rateX * (-2.5f * (PI / 180.0f));
-        if (m_Subjective.m_Rot.y < -50.0f * (PI / 180.0f)) {
-            m_Subjective.m_Rot.y = -50.0f * (PI / 180.0f);
+        m_Subjective.m_Rot.y += rateX * RAD(-2.5f);
+        if (m_Subjective.m_Rot.y < RAD(-50.0f)) {
+            m_Subjective.m_Rot.y = RAD(-50.0f);
         }
     } else if (Sys.m_Key.m_Rx < -60) {
-        m_Subjective.m_Rot.y += rateX * (2.5f * (PI / 180.0f));
-        if (m_Subjective.m_Rot.y > 50.0f * (PI / 180.0f)) {
-            m_Subjective.m_Rot.y = 50.0f * (PI / 180.0f);
+        m_Subjective.m_Rot.y += rateX * RAD(2.5f);
+        if (m_Subjective.m_Rot.y > RAD(50.0f)) {
+            m_Subjective.m_Rot.y = RAD(50.0f);
         }
     }
     if (Sys.m_Key.m_Ry > 60) {
-        m_Subjective.m_Rot.x += rateY * (-2.5f * (PI / 180.0f));
-        if (m_Subjective.m_Rot.x < -40.0f * (PI / 180.0f)) {
-            m_Subjective.m_Rot.x = -40.0f * (PI / 180.0f);
+        m_Subjective.m_Rot.x += rateY * RAD(-2.5f);
+        if (m_Subjective.m_Rot.x < RAD(-40.0f)) {
+            m_Subjective.m_Rot.x = RAD(-40.0f);
         }
     } else if (Sys.m_Key.m_Ry < -60) {
-        m_Subjective.m_Rot.x += rateY * (2.5f * (PI / 180.0f));
-        if (m_Subjective.m_Rot.x > 40.0f * (PI / 180.0f)) {
-            m_Subjective.m_Rot.x = 40.0f * (PI / 180.0f);
+        m_Subjective.m_Rot.x += rateY * RAD(2.5f);
+        if (m_Subjective.m_Rot.x > RAD(40.0f)) {
+            m_Subjective.m_Rot.x = RAD(40.0f);
         }
     }
     cVec rot(m_Subjective.m_Rot);

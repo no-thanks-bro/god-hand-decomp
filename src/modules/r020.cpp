@@ -374,29 +374,29 @@ void cR020::TitleID() {
         if (m_PressAng > 160.0f) {
             m_PressAng = 20.0f;
         }
-        m_Id.getIDWork(ID_PRESS_BLINK)->m_Color.c.a = (int)(capVu0Sin(m_PressAng * 0.017453292f) * 96.0f);
+        m_Id.getIDWork(ID_PRESS_BLINK)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 96.0f);
     } else if (m_TitleFlag & TITLE_FLAG_PRESS_FLASH) {
-        m_Id.getIDWork(ID_PRESS_FLASH)->m_Color.c.a = (int)(capVu0Sin(m_PressAng * 0.017453292f) * 192.0f);
+        m_Id.getIDWork(ID_PRESS_FLASH)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 192.0f);
     } else {
         m_Id.getIDWork(ID_PRESS_FLASH)->m_Color.c.a = 255;
     }
-    m_Id.getIDWork(ID_EXIT)->m_Color.c.a = (int)(capVu0Sin(m_PressAng * 0.017453292f) * 96.0f);
-    m_Id.getIDWork(ID_PRESS_LIGHT)->m_Color.c.a = (int)(capVu0Sin(m_PressAng * 0.017453292f) * 192.0f);
-    m_Id.getIDWork(ID_EXIT_AFTER)->m_Color.c.a = (int)(capVu0Sin(m_PressAng * 0.017453292f) * 160.0f);
-    m_Id.getIDWork(33)->m_Color.c.a = (int)(capVu0Sin(m_LevelAng[LEVEL_EASY] * 0.017453292f) * 128.0f);
-    m_Id.getIDWork(36)->m_Color.c.a = (int)(capVu0Sin(m_LevelAng[LEVEL_NORMAL] * 0.017453292f) * 128.0f);
-    m_Id.getIDWork(39)->m_Color.c.a = (int)(capVu0Sin(m_LevelAng[LEVEL_HARD] * 0.017453292f) * 128.0f);
-    m_Id.getIDWork(12)->m_Color.c.a = (int)(capVu0Sin(m_LevelAng[LEVEL_HARD] * 0.017453292f) * 128.0f);
-    m_Id.getIDWork(ID_MODE_LIGHT + GAME_NEW * 3)->m_Color.c.a = (int)(capVu0Sin(m_ModeAng[GAME_NEW] * 0.017453292f) * 128.0f);
-    m_Id.getIDWork(ID_MODE_LIGHT + GAME_LOAD * 3)->m_Color.c.a = (int)(capVu0Sin(m_ModeAng[GAME_LOAD] * 0.017453292f) * 128.0f);
-    m_Id.getIDWork(ID_MODE_LIGHT + GAME_OPTION * 3)->m_Color.c.a = (int)(capVu0Sin(m_ModeAng[GAME_OPTION] * 0.017453292f) * 128.0f);
+    m_Id.getIDWork(ID_EXIT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 96.0f);
+    m_Id.getIDWork(ID_PRESS_LIGHT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 192.0f);
+    m_Id.getIDWork(ID_EXIT_AFTER)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 160.0f);
+    m_Id.getIDWork(33)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_EASY])) * 128.0f);
+    m_Id.getIDWork(36)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_NORMAL])) * 128.0f);
+    m_Id.getIDWork(39)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_HARD])) * 128.0f);
+    m_Id.getIDWork(12)->m_Color.c.a = (int)(capVu0Sin(RAD(m_LevelAng[LEVEL_HARD])) * 128.0f);
+    m_Id.getIDWork(ID_MODE_LIGHT + GAME_NEW * 3)->m_Color.c.a = (int)(capVu0Sin(RAD(m_ModeAng[GAME_NEW])) * 128.0f);
+    m_Id.getIDWork(ID_MODE_LIGHT + GAME_LOAD * 3)->m_Color.c.a = (int)(capVu0Sin(RAD(m_ModeAng[GAME_LOAD])) * 128.0f);
+    m_Id.getIDWork(ID_MODE_LIGHT + GAME_OPTION * 3)->m_Color.c.a = (int)(capVu0Sin(RAD(m_ModeAng[GAME_OPTION])) * 128.0f);
     if (m_Rno1 != TITLE_EXIT) {
         m_TitleAng += 2.0f;
         if (m_TitleAng > 180.0f) {
             m_TitleAng = 0.0f;
         }
     }
-    m_Id.getIDWork(ID_TITLE_LIGHT)->m_Color.c.a = (int)(capVu0Sin(m_TitleAng * 0.017453292f) * 255.0f);
+    m_Id.getIDWork(ID_TITLE_LIGHT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_TitleAng)) * 255.0f);
     m_Id.move();
     m_Id.trans();
 }
@@ -468,10 +468,10 @@ void cR020::titlePressWait() {
         setDispId(ID_PRESS_FLASH, true);
         setDispId(ID_PRESS_BLINK, true);
         setDispId(ID_PRESS_LIGHT, false);
-        m_Id.getIDWork(ID_PRESS_LIGHT)->m_Color.c.a = (int)(capVu0Sin(m_PressAng * 0.017453292f) * 192.0f);
+        m_Id.getIDWork(ID_PRESS_LIGHT)->m_Color.c.a = (int)(capVu0Sin(RAD(m_PressAng)) * 192.0f);
         m_TitleFlag &= ~TITLE_FLAG_PRESS_BLINK;
         m_TitleFlag |= TITLE_FLAG_PRESS_FLASH;
-        Snd.SeCall(SE_BLK_0, 0x160, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_0, 352, -1, -1, 0, 0);
         setRno(m_Rno0, m_Rno1, m_Rno2 + 1, 0);
     case 3:
         if (++m_Timer > 5) {
@@ -534,13 +534,13 @@ void cR020::titleGameSel() {
             if (m_Mode < 0) {
                 m_Mode = GAME_NUM - 1;
             }
-            Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, 353, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Onon & KEY_CURSOR_RIGHT) {
             m_Mode++;
             if (m_Mode >= GAME_NUM) {
                 m_Mode = 0;
             }
-            Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, 353, -1, -1, 0, 0);
         } else {
             if (++m_Timer > 3 && (Sys.m_Key.m_Push & KEY_TITLE_DECIDE)) {
                 if (m_Mode == GAME_NEW) {
@@ -550,13 +550,13 @@ void cR020::titleGameSel() {
                 } else {
                     setRno(m_Rno0, m_Rno1, 30, 0);
                 }
-                Snd.SeCall(SE_BLK_0, 0x160, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, 352, -1, -1, 0, 0);
                 break;
             }
             if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
                 m_Id.setDispFamily(ID_MODE, false);
                 setRno(m_Rno0, TITLE_PRESS_WAIT, 0, 0);
-                Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, 350, -1, -1, 0, 0);
                 break;
             }
         }
@@ -750,17 +750,17 @@ void cR020::titleLevelSel() {
             if (m_Level < 0) {
                 m_Level = LEVEL_NUM - 1;
             }
-            Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, 353, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Onon & KEY_CURSOR_RIGHT) {
             m_Level++;
             if (m_Level >= LEVEL_NUM) {
                 m_Level = 0;
             }
-            Snd.SeCall(SE_BLK_0, 0x161, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, 353, -1, -1, 0, 0);
         } else {
             if (++m_Timer > 3 && (Sys.m_Key.m_Push & KEY_TITLE_DECIDE)) {
                 if (!isHardOpen() && m_Level == LEVEL_HARD) {
-                    Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+                    Snd.SeCall(SE_BLK_0, 350, -1, -1, 0, 0);
                 } else {
                     m_LevelAng[m_Level] = 90.0f;
                     setRno(m_Rno0, m_Rno1, 5, 0);
@@ -770,7 +770,7 @@ void cR020::titleLevelSel() {
             if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
                 m_Id.setDispFamily(ID_LEVEL, false);
                 setRno(m_Rno0, TITLE_GAME_SEL, 0, 0);
-                Snd.SeCall(SE_BLK_0, 0x15E, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, 350, -1, -1, 0, 0);
                 break;
             }
         }

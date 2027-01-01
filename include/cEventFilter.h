@@ -34,7 +34,7 @@ public:
     /* size 0x5E8 */
 };
 
-void ClutColorSetWorkInterpolate(CLUT_COLOR_SET_WORK *, const CLUT_COLOR_SET_WORK *, const CLUT_COLOR_SET_WORK *, f32);
+void ClutColorSetWorkInterpolate(CLUT_COLOR_SET_WORK *pWork, const CLUT_COLOR_SET_WORK *pFrom, const CLUT_COLOR_SET_WORK *pTo, f32 rate);
 
 extern cEventFilter EventFilter;
 

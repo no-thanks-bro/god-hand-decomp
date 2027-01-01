@@ -74,7 +74,7 @@ public:
     void errorProc();
     void makeSaveData();
     void makeIconSys();
-    int saveDataCheck(void *pData0, void *pData1, unsigned int size);
+    int saveDataCheck(void *pData0, void *pData1, u32 size);
     int ASyncCommandCheck(int ret);
     int GetInfoCheck(int ret);
     int SearchFileCheck(int ret);

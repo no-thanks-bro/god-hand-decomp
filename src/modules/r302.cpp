@@ -202,8 +202,8 @@ static void setDoor(u16 mode) {
         case DOOR_CLOSE:
             Room()->m_pDoor0->setClose();
             Room()->m_pDoor1->setClose();
-            Snd.SeCall(SE_BLK_2, 0x82, *Room()->m_pDoor0, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_2, 0x82, *Room()->m_pDoor1, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 130, *Room()->m_pDoor0, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 130, *Room()->m_pDoor1, 0, 0, 0, 0);
             break;
         case DOOR_OPEN_FIX:
             Room()->m_pDoor0->setOpenFix();
@@ -212,8 +212,8 @@ static void setDoor(u16 mode) {
         case DOOR_OPEN:
             Room()->m_pDoor0->setOpen();
             Room()->m_pDoor1->setOpen();
-            Snd.SeCall(SE_BLK_2, 0x84, *Room()->m_pDoor0, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_2, 0x84, *Room()->m_pDoor1, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 132, *Room()->m_pDoor0, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 132, *Room()->m_pDoor1, 0, 0, 0, 0);
             break;
         }
     }

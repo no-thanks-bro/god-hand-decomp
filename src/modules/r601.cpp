@@ -187,7 +187,7 @@ static void taskGate() {
     setGate(GATE_CLOSE);
     Sce()->sleep(20);
     Snd.SeCall(SE_BLK_2, 144, -1, -1, 0, 0);
-    SetEffect(eEffDataType_1, eEffId_4, 0, 0, -1, (cObj *)-1);
+    SetEffect(eEffDataType_Room, eEffId_4, 0, 0, -1, EFF_OWNER_SAME);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     g_CollScr.SetCollEnable("EX_WAL01", true);
@@ -490,7 +490,7 @@ static void taskWheel() {
             }
         }
         ang = *Room()->m_pWheel->getRot();
-        ang.y += step * 0.017453292f;
+        ang.y += RAD(step);
         ang.y = Adjust_theta(ang.y);
         Room()->m_pWheel->setRot(ang);
         for (int i = 0; i < cR601::HUMAN_NUM; i++) {

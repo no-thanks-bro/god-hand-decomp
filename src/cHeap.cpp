@@ -2,11 +2,11 @@
 #include "cHeap.h"
 #include "Sys.h"
 
-static inline unsigned int alignUp(unsigned int n, unsigned int align) {
+static inline u32 alignUp(u32 n, u32 align) {
     return (n + (align - 1)) & ~(align - 1);
 }
 
-void cHeap::init(void *pTop, unsigned int size, int unknown) {
+void cHeap::init(void *pTop, u32 size, int unknown) {
     if (pTop == 0 || size == 0) {
         m_pTop = 0;
         m_Size = 0;
@@ -31,21 +31,21 @@ void cHeap::release() {
     m_Size = 0;
 }
 
-void *cHeap::alloc(unsigned int size, unsigned int align) {
+void *cHeap::alloc(u32 size, u32 align) {
     if (Sys.m_Flag58c[2] & cSys::FLAG594_NO_ALLOC) {
         return 0;
     }
     if (size == 0) {
         return 0;
     }
-    unsigned int blockSize = size + sizeof(HEADER);
+    u32 blockSize = size + sizeof(HEADER);
     for (HEADER *pPrev = m_pTop; pPrev; pPrev = pPrev->pNext) {
         if (pPrev->free >= blockSize) {
             char *pEnd = (char *)pPrev + pPrev->size;
-            void *p = (void *)alignUp((unsigned int)pEnd + sizeof(HEADER), align);
+            void *p = (void *)alignUp((u32)pEnd + sizeof(HEADER), align);
             HEADER *pNew = header(p);
-            unsigned int gap = (char *)pNew - pEnd;
-            unsigned int need = blockSize + gap;
+            u32 gap = (char *)pNew - pEnd;
+            u32 need = blockSize + gap;
             if (pPrev->free >= need) {
                 link(pNew, pPrev);
                 pNew->size = blockSize;
@@ -68,7 +68,7 @@ void cHeap::link(HEADER *p, HEADER *pPrev) {
     pPrev->pNext = p;
 }
 
-void *cHeap::shrink(void *p, unsigned int size, unsigned int) {
+void *cHeap::shrink(void *p, u32 size, u32) {
     HEADER *pHeader = header(p);
     size += sizeof(HEADER);
     if (pHeader->size >= size) {
@@ -91,11 +91,11 @@ void cHeap::free(void *p) {
     }
 }
 
-unsigned int cPool::getSize(unsigned int size, unsigned int num, unsigned int align) {
+u32 cPool::getSize(u32 size, u32 num, u32 align) {
     return alignUp(size + sizeof(LINK), align) * num;
 }
 
-void cPool::init(void *pTop, unsigned int size, unsigned int num, unsigned int align) {
+void cPool::init(void *pTop, u32 size, u32 num, u32 align) {
     m_pTop = (char *)pTop;
     m_Size = size;
     m_Num = num;
@@ -104,9 +104,9 @@ void cPool::init(void *pTop, unsigned int size, unsigned int num, unsigned int a
 }
 
 void cPool::clear() {
-    unsigned int step = (m_Size + sizeof(LINK) + (m_Align - 1)) & ~(m_Align - 1);
+    u32 step = (m_Size + sizeof(LINK) + (m_Align - 1)) & ~(m_Align - 1);
     char *p = m_pTop;
-    for (unsigned int i = m_Num; i; i--) {
+    for (u32 i = m_Num; i; i--) {
         LINK *pLink = (LINK *)(p + m_Size);
         pLink->pPrev = (LINK *)((char *)pLink - step);
         pLink->pNext = (LINK *)((char *)pLink + step);

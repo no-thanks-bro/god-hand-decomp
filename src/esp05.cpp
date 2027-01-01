@@ -151,7 +151,7 @@ void esp05::update() {
         cVec offset = m_Offset;
         LIGHT_DATA_TBL *pLight = World_light_work.Get_LightData2(m_DelCode, (u32)m_pLightObj);
         if (pLight) {
-            m_Turn.y = Adjust_theta(m_Turn.y + m_TurnSpeed * (PI / 180.0f));
+            m_Turn.y = Adjust_theta(m_Turn.y + RAD(m_TurnSpeed));
             MtxInitRotVec(m_TurnMtx, m_Turn, 0);
             offset *= m_TurnMtx;
             cVec pos = m_pParts->getWorldTranslation() + offset;

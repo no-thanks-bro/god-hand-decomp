@@ -216,8 +216,8 @@ void cOl0e::R0_fake() {
 void cOl0e::R0_break() {
     switch (m_Rno1) {
     case BREAK_FOOT: {
-        SetEffect(eEffDataType_1, eEffId_0B, this, 0, -1, (cObj *)0xFFFFFFFF);
-        Snd.SeCall(SE_BLK_2, 0x2E, *this, 0, 0, 0, 0);
+        SetEffect(eEffDataType_Room, eEffId_0B, this, 0, -1, EFF_OWNER_SAME);
+        Snd.SeCall(SE_BLK_2, 46, *this, 0, 0, 0, 0);
         m_GroundY = getPos()->y;
         switch (m_BreakFoot) {
         case 0:
@@ -362,7 +362,7 @@ void cOl0e::R0_die() {
 void cOl0e::startShake() {
     m_ShakeY = getRot()->y;
     m_ShakeTime = 6;
-    Snd.SeCall(SE_BLK_2, 0x2D, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_2, 45, *this, 0, 0, 0, 0);
     Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
 }
 

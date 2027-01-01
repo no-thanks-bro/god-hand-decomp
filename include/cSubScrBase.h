@@ -51,16 +51,16 @@ public:
     cIDBase m_IdBase;         /* 0x00 */
     void *m_pData;            /* 0x50 */
     eDvdId m_DvdId;           /* 0x54 */
-    unsigned char m_Locked;   /* 0x58 GUESS: while it is set the sub screens do not go on */
-    unsigned char m_Hidden;   /* 0x59 */
+    u8 m_Locked;              /* 0x58 GUESS: while it is set the sub screens do not go on */
+    u8 m_Hidden;              /* 0x59 */
     signed char m_Cursor;     /* 0x5A */
     signed char m_Cursor2;    /* 0x5B */
     signed char m_Cursor3;    /* 0x5C */
     signed char m_Unknown5D;  /* 0x5D */
     eSubScrId m_NextId;       /* 0x60 the screen that follows; its own number: it stays open */
-    unsigned char m_Mode;     /* 0x64 MODE_..., or what the screen itself has for it */
-    unsigned int m_StopFlag;  /* 0x68 what Sys had before open() */
-    unsigned int m_StopFlag2; /* 0x6C */
+    u8 m_Mode;                /* 0x64 MODE_..., or what the screen itself has for it */
+    u32 m_StopFlag;           /* 0x68 what Sys had before open() */
+    u32 m_StopFlag2;          /* 0x6C */
 };
 
 /* how wide the names of the ten kinds of items are, for each language */

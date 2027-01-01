@@ -139,7 +139,7 @@ int cMcPort::Mkdir(const char *name, bool isWait) {
     return ret;
 }
 
-int cMcPort::ReadFile(int fd, void *buf, unsigned int size, bool isWait) {
+int cMcPort::ReadFile(int fd, void *buf, u32 size, bool isWait) {
     int ret = sceMcRead(fd, buf, size);
     if (isWait && ret == 0) {
         ret = syncCommand();
@@ -155,7 +155,7 @@ int cMcPort::Rename(const char *oldName, const char *newName, bool isWait) {
     return ret;
 }
 
-int cMcPort::WriteFile(int fd, void *buf, unsigned int size, bool isWait) {
+int cMcPort::WriteFile(int fd, void *buf, u32 size, bool isWait) {
     int ret = sceMcWriteFast(fd, buf, size);
     if (isWait && ret == 0) {
         ret = syncCommand();

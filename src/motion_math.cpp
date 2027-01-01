@@ -122,12 +122,12 @@ f32 LengthPositionToGivenLine(const cVec &pos, const cVec &a, const cVec &b, Len
     dir = dir.normalize();
     f32 height = dir.dot(a - pos);
     if (reach <= lengthA || reach <= lengthB) {
-        if (result != NULL) {
+        if (result != 0) {
             *result = lengthA < lengthB ? LEN_POS_LINE_START : LEN_POS_LINE_END;
         }
         return length;
     }
-    if (result != NULL) {
+    if (result != 0) {
         *result = LEN_POS_LINE_BETWEEN;
     }
     return height;
@@ -230,7 +230,7 @@ f32 GetDistCalcPointSegment(const cVec &a, const cVec &b, const cVec &pos, cVec 
         rate = 1.0f;
     }
     cVec dist = to - line * rate;
-    if (point != NULL) {
+    if (point != 0) {
         *point = a + line * rate;
     }
     return dist.magnitude();

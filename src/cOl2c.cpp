@@ -174,10 +174,10 @@ void cOl2c::R0_open() {
         m_Rno3 = 0;
     case OPEN_WAIT:
         if (m_Timer < 0) {
-            cVec ang(0.0f, 0.0f, 120.0f * (PI / 180.0f));
+            cVec ang(0.0f, 0.0f, RAD(120.0f));
             m_Sub.initMove1_ang(this, 1, 10, ang, 0.0f, 0.0f, 0);
             cParts *parts = getParts(1);
-            Snd.SeCall(SE_BLK_2, 0xDC, *this, 0, parts, 0, 0);
+            Snd.SeCall(SE_BLK_2, 220, *this, 0, parts, 0, 0);
             m_Rno1 = OPEN_TURN;
             m_Rno2 = 0;
             m_Rno3 = 0;
@@ -186,7 +186,7 @@ void cOl2c::R0_open() {
         break;
     case OPEN_TURN:
         if (!m_Sub.move()) {
-            cVec ang(0.0f, 0.0f, -10.0f * (PI / 180.0f));
+            cVec ang(0.0f, 0.0f, RAD(-10.0f));
             m_Sub.initMove1_ang(this, 1, 2, ang, 0.0f, 0.0f, 0);
             m_Rno1 = OPEN_BACK;
             m_Rno2 = 0;
@@ -195,13 +195,13 @@ void cOl2c::R0_open() {
         break;
     case OPEN_BACK:
         if (!m_Sub.move()) {
-            cVec ang(0.0f, 0.0f, -90.0f * (PI / 180.0f));
+            cVec ang(0.0f, 0.0f, RAD(-90.0f));
             m_Sub.initMove1_ang(this, 2, 6, ang, 0.0f, 0.0f, 0);
             cParts *parts = getParts(2);
-            Snd.SeCall(SE_BLK_2, 0xDD, *this, 0, parts, 0, 0);
+            Snd.SeCall(SE_BLK_2, 221, *this, 0, parts, 0, 0);
             parts = getParts(2);
-            Snd.SeCall(SE_BLK_2, 0xDE, *this, 0, parts, 0, 0);
-            SetEffect((eEffDataType)1, eEffId_1, this, 0, -1, (cObj *)-1);
+            Snd.SeCall(SE_BLK_2, 222, *this, 0, parts, 0, 0);
+            SetEffect(eEffDataType_Room, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
             m_Rno1 = OPEN_SECOND;
             m_Rno2 = 0;
             m_Rno3 = 0;

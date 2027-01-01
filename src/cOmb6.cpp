@@ -81,8 +81,8 @@ void cOmb6::R0_move() {
             break;
         }
         if (m_Timer <= 0) {
-            SetEffectPos(eEffDataType_1, eEffId_1, 0, m_StartPos, 1.0f, -1);
-            SetEffect(eEffDataType_1, eEffId_2, this, 0, 1, (cObj *)0xFFFFFFFF);
+            SetEffectPos(eEffDataType_Room, eEffId_1, 0, m_StartPos, 1.0f, -1);
+            SetEffect(eEffDataType_Room, eEffId_2, this, 0, 1, EFF_OWNER_SAME);
             m_Speed.set(0.0f, 0.0f, 1.0f, 1.0f);
             cMatrix mtx;
             MtxInitRotVec(mtx, m_Rot, 0);
@@ -91,7 +91,7 @@ void cOmb6::R0_move() {
                 m_pDamageGive->SetDamageCollActive(true);
                 m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             }
-            Snd.SeCall(SE_BLK_2, 0x46, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_2, 70, *this, 0, 0, 0, 0);
             m_Timer = 90;
             m_Rno1 = MOVE_FLY;
             m_Rno2 = 0;
@@ -119,7 +119,7 @@ void cOmb6::R0_move() {
             if (isHit == true) {
                 KillEffect(this, 1, eEspEraseMode_2);
                 if (isWall) {
-                    SetEffectPos(eEffDataType_1, eEffId_3, 0, hit, 1.0f, -1);
+                    SetEffectPos(eEffDataType_Room, eEffId_3, 0, hit, 1.0f, -1);
                 }
                 if (m_pDamageGive) {
                     m_pDamageGive->SetDamageCollActive(false);

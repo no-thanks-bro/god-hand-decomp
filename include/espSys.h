@@ -10,54 +10,169 @@ struct MOTION_DATA;
 struct ESP_CONTROL;
 class cObj;
 
+/* whose effects; named after the texts of getEffTypeString() */
+/* whose effects; named after the texts of getEffTypeString() */
+/* whose effects; named after the texts of getEffTypeString() */
 enum eEffDataType {
-    eEffDataType_0,
-    eEffDataType_1,          /* the room */
-    eEffDataType_2,
-    eEffDataType_Sst,        /* the effects of the room that are there all the time */
+    eEffDataType_Core,
+    eEffDataType_Room,            /* the room */
+    eEffDataType_Fude,
+    eEffDataType_Sst,             /* the effects of the room that are there all the time */
     eEffDataType_Debug,
     eEffDataType_Invalid,
-    eEffDataType_6,          /* the events */
+    eEffDataType_Event,           /* the events */
     eEffDataType_IdCommon = 0x48, /* the pictures of cIDManager */
-    eEffDataType_58 = 0x58,
-    eEffDataType_D7 = 0xD7,
+    eEffDataType_Em00 = 0x58,
+    eEffDataType_Em09 = 0x61,
+    eEffDataType_Em0b = 0x63,
+    eEffDataType_Em0c = 0x64,
+    eEffDataType_Em11 = 0x69,
+    eEffDataType_Em14 = 0x6C,
+    eEffDataType_Em17 = 0x6F,
+    eEffDataType_Em1a = 0x72,
+    eEffDataType_Em1f = 0x77,
+    eEffDataType_Em23 = 0x7B,
+    eEffDataType_Em41 = 0x99,
+    eEffDataType_Em42 = 0x9A,
+    eEffDataType_Em46 = 0x9E,
+    eEffDataType_Em47 = 0x9F,
+    eEffDataType_Em50 = 0xA8,
+    eEffDataType_Em52 = 0xAA,
+    eEffDataType_Em56 = 0xAE,
+    eEffDataType_Em60 = 0xB8,
+    eEffDataType_Em64 = 0xBC,
+    eEffDataType_Em65 = 0xBD,
+    eEffDataType_Em6a = 0xC2,
+    eEffDataType_Em70 = 0xC8,
+    eEffDataType_Em75 = 0xCD,
+    eEffDataType_Em78 = 0xD0,
+    eEffDataType_Em7f = 0xD7,
     eEffDataType_Om1f = 0x177,
+    eEffDataType_Omae = 0x206,
     eEffDataType_Ome9 = 0x241,
     eEffDataType_Ol00 = 0x258,
     eEffDataType_Ol01 = 0x259,
     eEffDataType_Ol02 = 0x25A,
     eEffDataType_Ol25 = 0x27D,
-    eEffDataType_Ol40 = 0x298
+    eEffDataType_Ol40 = 0x298,
+    eEffDataType_None = 0x4E2     /* GUESS: the name */
 };
 
 enum eEffId {
     eEffId_0,
     eEffId_1,
-    eEffId_2 = 2,
-    eEffId_3 = 3,
-    eEffId_4 = 4,
-    eEffId_5 = 5,
-    eEffId_6 = 6,
-    eEffId_7 = 7,
-    eEffId_8 = 8,
-    eEffId_9 = 9,
-    eEffId_10 = 10,
-    eEffId_0B = 0x0B,
-    eEffId_0C = 0x0C,
-    eEffId_0D = 0x0D,
-    eEffId_0E = 0x0E,
-    eEffId_0F = 0x0F,
-    eEffId_16 = 16,
-    eEffId_17 = 17,
-    eEffId_19 = 19,
-    eEffId_20 = 20,
-    eEffId_26 = 26,
-    eEffId_28 = 28,
+    eEffId_2,
+    eEffId_3,
+    eEffId_4,
+    eEffId_5,
+    eEffId_6,
+    eEffId_7,
+    eEffId_8,
+    eEffId_9,
+    eEffId_0A = 0xA,
+    eEffId_0B = 0xB,
+    eEffId_0C = 0xC,
+    eEffId_0D = 0xD,
+    eEffId_0E = 0xE,
+    eEffId_0F = 0xF,
+    eEffId_10 = 0x10,
+    eEffId_11 = 0x11,
     eEffId_12 = 0x12,
+    eEffId_13 = 0x13,
+    eEffId_14 = 0x14,
+    eEffId_15 = 0x15,
+    eEffId_16 = 0x16,
+    eEffId_17 = 0x17,
+    eEffId_18 = 0x18,
+    eEffId_19 = 0x19,
+    eEffId_1A = 0x1A,
+    eEffId_1B = 0x1B,
+    eEffId_1C = 0x1C,
+    eEffId_1D = 0x1D,
+    eEffId_1E = 0x1E,
+    eEffId_1F = 0x1F,
+    eEffId_20 = 0x20,
+    eEffId_21 = 0x21,
+    eEffId_25 = 0x25,
+    eEffId_26 = 0x26,
+    eEffId_27 = 0x27,
+    eEffId_28 = 0x28,
+    eEffId_29 = 0x29,
+    eEffId_2A = 0x2A,
+    eEffId_2D = 0x2D,
+    eEffId_2E = 0x2E,
+    eEffId_2F = 0x2F,
+    eEffId_30 = 0x30,
+    eEffId_31 = 0x31,
+    eEffId_32 = 0x32,
+    eEffId_36 = 0x36,
+    eEffId_37 = 0x37,
+    eEffId_38 = 0x38,
+    eEffId_3B = 0x3B,
+    eEffId_3C = 0x3C,
+    eEffId_3D = 0x3D,
+    eEffId_3E = 0x3E,
+    eEffId_40 = 0x40,
+    eEffId_41 = 0x41,
+    eEffId_43 = 0x43,
+    eEffId_47 = 0x47,
+    eEffId_4A = 0x4A,
+    eEffId_4B = 0x4B,
+    eEffId_4C = 0x4C,
+    eEffId_4D = 0x4D,
+    eEffId_4E = 0x4E,
+    eEffId_4F = 0x4F,
+    eEffId_50 = 0x50,
+    eEffId_51 = 0x51,
+    eEffId_52 = 0x52,
+    eEffId_53 = 0x53,
+    eEffId_55 = 0x55,
+    eEffId_57 = 0x57,
+    eEffId_60 = 0x60,
+    eEffId_61 = 0x61,
+    eEffId_62 = 0x62,
+    eEffId_63 = 0x63,
+    eEffId_64 = 0x64,
+    eEffId_65 = 0x65,
+    eEffId_67 = 0x67,
+    eEffId_68 = 0x68,
     eEffId_6D = 0x6D,
+    eEffId_72 = 0x72,
+    eEffId_73 = 0x73,
+    eEffId_74 = 0x74,
+    eEffId_75 = 0x75,
+    eEffId_77 = 0x77,
+    eEffId_78 = 0x78,
+    eEffId_79 = 0x79,
+    eEffId_7A = 0x7A,
+    eEffId_7B = 0x7B,
+    eEffId_7C = 0x7C,
+    eEffId_7D = 0x7D,
+    eEffId_7E = 0x7E,
+    eEffId_7F = 0x7F,
+    eEffId_80 = 0x80,
+    eEffId_81 = 0x81,
+    eEffId_82 = 0x82,
+    eEffId_8D = 0x8D,
+    eEffId_8E = 0x8E,
+    eEffId_93 = 0x93,
+    eEffId_94 = 0x94,
+    eEffId_95 = 0x95,
+    eEffId_9C = 0x9C,
+    eEffId_9E = 0x9E,
+    eEffId_9F = 0x9F,
+    eEffId_A0 = 0xA0,
+    eEffId_AE = 0xAE,
+    eEffId_AF = 0xAF,
+    eEffId_B1 = 0xB1,
+    eEffId_B2 = 0xB2,
+    eEffId_B7 = 0xB7,
+    eEffId_B8 = 0xB8,
+    eEffId_B9 = 0xB9,
+    eEffId_C9 = 0xC9,
     eEffId_CB = 0xCB,
-    eEffId_201 = 201,
-    eEffId_CC = 0xCC
+    eEffId_CC = 0xCC,
+    eEffId_101 = 0x101
 };
 
 enum eEspEraseMode {
@@ -414,18 +529,21 @@ public:
 
 extern cEspModel EspModel;
 
-void getEffTypeString(char *, eEffDataType);
-void KillEffect(eEffDataType, eEffId, eEspEraseMode);
-void KillEffect(const cObj *, int, eEspEraseMode);
+void getEffTypeString(char *pText, eEffDataType type);
+void KillEffect(eEffDataType type, eEffId id, eEspEraseMode mode);
+void KillEffect(const cObj *pOwner, int ownerId, eEspEraseMode mode);
 /* GUESS: the names of the three and of the second VanishEffect */
 void KillEffectOfType(eEffDataType type, int mode); /* mode: eEspEraseMode */
 void KillEffectOfFlag(int flag, int mode); /* of tagEFF_PARAM::m_Flag */
 void KillScenarioEffect();
 void resetEspPacket(); /* GUESS: the name */
 void VanishEffect(cObj *pOwner, int ownerId, int mode, u8 frame);
-void VanishEffect(eEffDataType, eEffId, eEspEraseMode, u8, bool);
-int SetEffect(eEffDataType, eEffId, cObj *, tagEFF_PARAM *, int, cObj *);
-int SetEffectPos(eEffDataType, eEffId, cObj *, const cVec &, f32, int);
-int SetEffectParts(eEffDataType, eEffId, cObj *, int, f32, f32, f32, f32, int);
+void VanishEffect(eEffDataType type, eEffId id, eEspEraseMode mode, u8 frame, bool isAll);
+/* for pOwner: the object itself. GUESS: the name */
+#define EFF_OWNER_SAME ((cObj *)-1)
+
+int SetEffect(eEffDataType type, eEffId id, cObj *pObj, tagEFF_PARAM *pParam, int ownerId, cObj *pOwner);
+int SetEffectPos(eEffDataType type, eEffId id, cObj *pObj, const cVec &pos, f32 scale, int ownerId);
+int SetEffectParts(eEffDataType type, eEffId id, cObj *pObj, int partsNo, f32 x, f32 y, f32 z, f32 scale, int ownerId);
 
 #endif

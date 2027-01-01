@@ -47,7 +47,7 @@ void cR403::checkBattle() {
         while (!Sce()->isEventStartOk()) {
             Sce()->sleep(1);
         }
-        Event.playStartWait(0x4a);
+        Event.playStartWait(0x4A);
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
         Getplayer()->setPosAng(cVec(-0.92f, 0.0f, 1.99f), 3.1f);
         SaveManager()->setCheckPoint(false, 0, 0);
@@ -79,7 +79,7 @@ void cR403::checkBattle() {
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
     Snd.SetBgmState(BGM_STATE_0);
-    Event.playStartWait(0x4b);
+    Event.playStartWait(0x4B);
     f32 rest = 1.0f;
     do {
         rest -= 0.02f;

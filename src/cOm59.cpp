@@ -19,10 +19,10 @@ void VanishEffect(cObj *pOwner, int ownerId, int mode, u8 frame);
 cOm59::cOm59() {
     m_ArmFlag = 0;
     m_Wait = 0;
-    m_EffType = (eEffDataType)0x4E2;
-    m_EffId = (eEffId)0x101;
-    m_EffType2 = (eEffDataType)0x4E2;
-    m_EffId2 = (eEffId)0x101;
+    m_EffType = eEffDataType_None;
+    m_EffId = eEffId_101;
+    m_EffType2 = eEffDataType_None;
+    m_EffId2 = eEffId_101;
     m_pDamageTake = 0;
     m_pDamageGive = 0;
     for (int i = 0; i < REACH_NUM; i++) {
@@ -107,10 +107,10 @@ int cOm59::Initialize() {
     bitOn(m_OmFlag, OM_FLAG_TARGET);
     bitOn(m_OmFlag, 10);
     bitOn(m_OmFlag, 12);
-    if (m_EffType != 0x4E2 && m_EffId != OBJ_ID_PL01) {
-        SetEffect(m_EffType, m_EffId, this, 0, 3, (cObj *)0xFFFFFFFF);
+    if (m_EffType != eEffDataType_None && m_EffId != OBJ_ID_PL01) {
+        SetEffect(m_EffType, m_EffId, this, 0, 3, EFF_OWNER_SAME);
     }
-    if (m_EffType2 != 0x4E2 && m_EffId2 != 0x101) {
+    if (m_EffType2 != eEffDataType_None && m_EffId2 != OBJ_ID_PL01) {
         SetEffect(m_EffType2, m_EffId2, this, 0, 11, this);
     }
     setRno(this, R0_WAIT, R1_APPEAR, 0, 0);
@@ -185,7 +185,7 @@ void cOm59::R0_wait() {
         }
         startBlink();
         cParts *pParts = getParts(5);
-        Snd.SeCall(SE_BLK_2, 0x8C, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_2, 140, *this, 0, pParts, 0, 0);
     }
     OM_FUNC R1_func[] = {
         (OM_FUNC)&cOm59::R1_stay,
@@ -205,11 +205,11 @@ void cOm59::R0_break() {
         VanishEffect(this, 3, 2, 30);
         cVec pos;
         pos = *getPos();
-        SetEffectPos(eEffDataType_0, eEffId_7, 0, pos, 1.0f, -1);
+        SetEffectPos(eEffDataType_Core, eEffId_7, 0, pos, 1.0f, -1);
         cParts *pParts = getParts(5);
-        Snd.SeCall(SE_BLK_0, 0x5B, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_0, 91, *this, 0, pParts, 0, 0);
         pParts = getParts(5);
-        Snd.SeCall(SE_BLK_2, 0x87, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_2, 135, *this, 0, pParts, 0, 0);
         setAllPiece();
         breakCommon();
         m_Timer = 30;
@@ -283,7 +283,7 @@ void cOm59::setAllPiece() {
     for (u32 i = PIECE_BEGIN; i < PIECE_BEGIN + PIECE_NUM && m_PartsNum != i; i++) {
         setPiece(i, speed, rotSpeed);
     }
-    SetEffect(eEffDataType_1, (eEffId)10, this, 0, 10, this);
+    SetEffect(eEffDataType_Room, eEffId_0A, this, 0, 10, this);
     m_ArmFlag |= ARM_BROKEN;
 }
 

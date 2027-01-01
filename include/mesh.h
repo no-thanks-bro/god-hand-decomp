@@ -243,7 +243,7 @@ struct MESH {
     int loadArchivedTex(u32 texNo, int no);
     bool setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cBoundingBox *pBox, cHeap *pHeap);
     u8 *setup(const MESH_DATA *pData, const void *pTexFile, u32 flag, int, cBoundingBox *pBox, u8 *pBuf); /* the packets stand in pBuf; gives the end of them */
-    void setTexture(int no, const u8 *pExchange, int func); /* pExchange: another number for each texture, or NULL */
+    void setTexture(int no, const u8 *pExchange, int func); /* pExchange: another number for each texture, or 0 */
     void setTexture(int no, const void *pTexFile, int func); /* one texture for all parts */
     void setExtraTexture(int no); /* the textures of cSys::m_pExtraTex */
     void setRefTag(int no); /* the packet goes on in the packets no and no + 1 of a table; negative: in the second one only */
@@ -279,10 +279,10 @@ private:
 
 void releaseMeshPool();
 void initMeshPool(u32 num);
-MESH *newMesh(); /* NULL: there is none left */
+MESH *newMesh(); /* 0: there is none left */
 void deleteMesh(MESH *pMesh);
 
-/* The packets of a mesh in pBuf, the end of them is returned, NULL: it has too many parts. Skin: the vertices have normals and weights.
+/* The packets of a mesh in pBuf, the end of them is returned, 0: it has too many parts. Skin: the vertices have normals and weights.
    GUESS: the names of all these */
 void *makeMeshPacketSkin(MESH *pMesh, void *pBuf, cHeap *pHeap);
 void *makeMeshTexPacketSkin(MESH *pMesh, void *pBuf, int part, int frame);

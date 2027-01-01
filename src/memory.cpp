@@ -17,10 +17,10 @@ cHeap SubScrHeap;
 cHeap EspHeap;
 
 cHeap *MemDefalutHeapPtr = 0;
-static unsigned int s_Top = 0;
-static unsigned int s_End = 0;
-static unsigned char s_Initialized = 0;
-static unsigned int s_Top2 = 0; /* never read */
+static u32 s_Top = 0;
+static u32 s_End = 0;
+static u8 s_Initialized = 0;
+static u32 s_Top2 = 0; /* never read */
 
 void MemoryInit(int keepSystem) {
     s_Top = MEM_TOP;
@@ -39,7 +39,7 @@ void MemoryInit(int keepSystem) {
     s_Initialized = 1;
 }
 
-void *_MemoryAlloc(unsigned int size, unsigned int align, cHeap &heap) {
+void *_MemoryAlloc(u32 size, u32 align, cHeap &heap) {
     if (!s_Initialized) {
         MemoryInit(0);
     }

@@ -81,7 +81,7 @@ int cOm1f::Initialize() {
     bitOn(m_OmFlag, 12);
     changeSetType(SET_TYPE_MOVE);
     EspSys.effDataRegist(eEffDataType_Om1f, (void *)DATA(3));
-    SetEffect(eEffDataType_1, eEffId_1, this, 0, 1, (cObj *)0xFFFFFFFF);
+    SetEffect(eEffDataType_Room, eEffId_1, this, 0, 1, EFF_OWNER_SAME);
     m_Rno0 = R0_WAIT;
     m_Rno1 = 0;
     m_Rno2 = 0;
@@ -117,7 +117,7 @@ void cOm1f::checkHit() {
             bitOn(m_OmStat, OM_STAT_BREAK);
         } else {
             cParts *pParts = getParts(PARTS_RAIL);
-            Snd.SeCall(SE_BLK_2, 0x8C, *this, 0, pParts, 0, 0);
+            Snd.SeCall(SE_BLK_2, 140, *this, 0, pParts, 0, 0);
             m_FlashTime = 8;
         }
     }
@@ -159,7 +159,7 @@ void cOm1f::R1_chase() {
         case CHASE_INIT:
             if (m_MoveSe == 0) {
                 cParts *pParts = getParts(PARTS_RAIL);
-                m_MoveSe = Snd.SeCall(SE_BLK_2, 0xB5, *this, 0, pParts, 0, 0);
+                m_MoveSe = Snd.SeCall(SE_BLK_2, 181, *this, 0, pParts, 0, 0);
             }
             m_Timer = 30;
             m_Rno2 = CHASE_WAIT;
@@ -274,9 +274,9 @@ void cOm1f::R1_press() {
         break;
     case PRESS_DOWN:
         if (!m_Sub.move()) {
-            SetEffect(eEffDataType_Om1f, eEffId_1, this, 0, -1, (cObj *)0xFFFFFFFF);
+            SetEffect(eEffDataType_Om1f, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
             cParts *pParts = getParts(PARTS_RAIL);
-            Snd.SeCall(SE_BLK_2, 0xB6, *this, 0, pParts, 0, 0);
+            Snd.SeCall(SE_BLK_2, 182, *this, 0, pParts, 0, 0);
             m_Timer = 60;
             m_Rno2 = PRESS_REST;
             m_Rno3 = 0;
@@ -288,7 +288,7 @@ void cOm1f::R1_press() {
             pSub->m_Time0 = 30.0f;
             pSub->setReverse(true);
             cParts *pParts = getParts(PARTS_RAIL);
-            Snd.SeCall(SE_BLK_2, 0xB7, *this, 0, pParts, 0, 0);
+            Snd.SeCall(SE_BLK_2, 183, *this, 0, pParts, 0, 0);
             m_Rno2 = PRESS_UP;
             m_Rno3 = 0;
         }
@@ -320,9 +320,9 @@ void cOm1f::R0_break() {
         }
         cVec pos;
         MtxGetTrans(pos, getParts(PARTS_PRESS)->m_Mtx);
-        SetEffect(eEffDataType_Om1f, eEffId_2, this, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Om1f, eEffId_2, this, 0, -1, EFF_OWNER_SAME);
         cParts *pParts = getParts(PARTS_PRESS);
-        Snd.SeCall(SE_BLK_2, 0x87, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_2, 135, *this, 0, pParts, 0, 0);
         KillEffect(this, 1, eEspEraseMode_2);
         g_EmManage.CreateItem(pos, OBJ_ID_NONE, 0);
         setAllPiece();

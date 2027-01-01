@@ -60,7 +60,7 @@ void cOl1b::moveShake() {
     if (m_ShakeTimer) {
         if (m_Rno0 == R0_WAIT) {
             m_ShakeTimer--;
-            Snd.SeCall(SE_BLK_2, 0x1E, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_2, 30, -1, -1, 0, 0);
             if (m_ShakeTimer) {
                 if (getParts(0)) {
                     getParts(0)->m_Rot.x = m_ShakeAng + 2.0f * fRand1_1() * (PI / 180.0f);
@@ -102,7 +102,7 @@ void cOl1b::R0_open() {
         if (m_IsOpen == 1) {
             break;
         }
-        cVec ang(-80.0f * (PI / 180.0f), 0.0f, 0.0f);
+        cVec ang(RAD(-80.0f), 0.0f, 0.0f);
         m_Sub.initMove1_ang(this, 0, 90, ang, 0.2f, 0.0f, 0);
         m_Sub.setVibration(5, 5, 2.0f, 0.5f, 2.0f);
         m_Sub2.initMove1_ang(this, 2, 90, ang, 0.2f, 0.0f, 0);
@@ -155,7 +155,7 @@ void cOl1b::R0_close() {
             m_Rno3 = 0;
             break;
         }
-        cVec ang(80.0f * (PI / 180.0f), 0.0f, 0.0f);
+        cVec ang(RAD(80.0f), 0.0f, 0.0f);
         m_Sub.initMove1_ang(this, 0, 90, ang, 0.2f, 0.0f, 0);
         m_Sub.setVibration(5, 5, 2.0f, 0.5f, 2.0f);
         m_Sub2.initMove1_ang(this, 2, 90, ang, 0.2f, 0.0f, 0);
@@ -170,7 +170,7 @@ void cOl1b::R0_close() {
             m_Rno1 = MOVE_TURN;
             m_Rno2 = 0;
             m_Rno3 = 0;
-            Snd.SeCall(SE_BLK_2, 0x1F, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_2, 31, -1, -1, 0, 0);
         }
         m_Timer--;
         break;
@@ -178,7 +178,7 @@ void cOl1b::R0_close() {
         int isMove = m_Sub.move();
         int isMove2 = m_Sub2.move();
         if (!isMove && !isMove2) {
-            Snd.SeCall(SE_BLK_2, 0x20, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_2, 32, -1, -1, 0, 0);
             m_IsOpen = 0;
             m_IsActive = 0;
             m_Timer = 15;
@@ -213,10 +213,10 @@ cVec *cOl1b::getLockOnPos() {
 void cOl1b::setOpenFix() {
     if (m_IsDisabled != 1 && m_IsOpen == 0) {
         if (getParts(0)) {
-            getParts(0)->m_Rot.set(-80.0f * (PI / 180.0f), 0.0f, 0.0f);
+            getParts(0)->m_Rot.set(RAD(-80.0f), 0.0f, 0.0f);
         }
         if (getParts(2)) {
-            getParts(2)->m_Rot.set(-80.0f * (PI / 180.0f), 0.0f, 0.0f);
+            getParts(2)->m_Rot.set(RAD(-80.0f), 0.0f, 0.0f);
         }
         m_IsOpen = 1;
         m_IsActive = 0;
@@ -240,10 +240,10 @@ void cOl1b::setClose() {
 void cOl1b::setCloseFix() {
     if (m_IsOpen == 1) {
         if (getParts(0)) {
-            getParts(0)->m_Rot.set(80.0f * (PI / 180.0f), 0.0f, 0.0f);
+            getParts(0)->m_Rot.set(RAD(80.0f), 0.0f, 0.0f);
         }
         if (getParts(2)) {
-            getParts(2)->m_Rot.set(80.0f * (PI / 180.0f), 0.0f, 0.0f);
+            getParts(2)->m_Rot.set(RAD(80.0f), 0.0f, 0.0f);
         }
         m_IsOpen = 0;
         m_IsActive = 0;

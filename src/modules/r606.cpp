@@ -189,7 +189,7 @@ static void taskAmbush() {
     em.setSuspend(false);
     em.clearNoMove();
     g_EmManage.GetEm(em.m_No)->setNoLost();
-    em.setDropItem((eObjId)0xA52);
+    em.setDropItem((eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_LEFT_TWISTER));
     while (!g_SceAt.isHit(AT_AMBUSH_CAM, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }

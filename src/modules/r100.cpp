@@ -124,27 +124,27 @@ void R100Init() {
     }
     cOmBase *wall = objbaseArray.SearchOM("nosa000");
     if (wall) {
-        wall->m_BreakEffType = eEffDataType_1;
+        wall->m_BreakEffType = eEffDataType_Room;
         wall->m_BreakEffId = eEffId_1;
     }
     wall = objbaseArray.SearchOM("nosa200");
     if (wall) {
-        wall->m_BreakEffType = eEffDataType_1;
+        wall->m_BreakEffType = eEffDataType_Room;
         wall->m_BreakEffId = eEffId_2;
     }
     wall = objbaseArray.SearchOM("nosa100");
     if (wall) {
-        wall->m_BreakEffType = eEffDataType_1;
+        wall->m_BreakEffType = eEffDataType_Room;
         wall->m_BreakEffId = eEffId_3;
     }
     wall = objbaseArray.SearchOM("nosa001");
     if (wall) {
-        wall->m_BreakEffType = eEffDataType_1;
+        wall->m_BreakEffType = eEffDataType_Room;
         wall->m_BreakEffId = eEffId_4;
     }
     wall = objbaseArray.SearchOM("nosa300");
     if (wall) {
-        wall->m_BreakEffType = eEffDataType_1;
+        wall->m_BreakEffType = eEffDataType_Room;
         wall->m_BreakEffId = eEffId_5;
     }
     Room()->field_0x4 = 0;
@@ -326,11 +326,11 @@ static void taskRoof() {
     cOmBase *roof1 = objbaseArray.SearchOM("rofF01");
     if (!Sce()->isOmBreak(roof0)) {
         roof0->setBreak();
-        SetEffect(eEffDataType_1, eEffId_6, 0, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Room, eEffId_6, 0, 0, -1, EFF_OWNER_SAME);
     }
     if (!Sce()->isOmBreak(roof1)) {
         roof1->setBreak();
-        SetEffect(eEffDataType_1, eEffId_7, 0, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Room, eEffId_7, 0, 0, -1, EFF_OWNER_SAME);
     }
     if (!Sce()->isOmBreak(roof0) || !Sce()->isOmBreak(roof1)) {
         Snd.SeCall(SE_BLK_2, 12, -1, -1, 0, 0);
@@ -341,7 +341,7 @@ static void taskRoof() {
     g_EmSet.updateSetDataAppPattern(EM_ROOF_0, 0);
     g_EmSet.updateSetDataAppPattern(EM_ROOF_1, 0);
     Sce()->endSoftEvent();
-    SetEffect(eEffDataType_1, eEffId_8, 0, 0, -1, (cObj *)0xFFFFFFFF);
+    SetEffect(eEffDataType_Room, eEffId_8, 0, 0, -1, EFF_OWNER_SAME);
     Sce()->exit();
 }
 

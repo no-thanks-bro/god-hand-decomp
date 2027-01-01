@@ -24,9 +24,9 @@ int cOl03::Initialize() {
 
     initHp(1);
     setPieceList(m_Piece, PIECE_NUM);
-    m_DamageEffType = eEffDataType_0;
+    m_DamageEffType = eEffDataType_Core;
     m_DamageEffId = eEffId_0;
-    m_BreakEffType = eEffDataType_0;
+    m_BreakEffType = eEffDataType_Core;
     m_BreakEffId = eEffId_0;
     m_DamageSe = -1;
     m_BreakSe = -1;
@@ -39,7 +39,7 @@ void cOl03::Move() {
 }
 
 void cOl03::setBreakEffect() {
-    SetEffect(eEffDataType_1, eEffId_3, this, 0, -1, (cObj *)-1);
+    SetEffect(eEffDataType_Room, eEffId_3, this, 0, -1, EFF_OWNER_SAME);
 }
 
 void cOl03::callBreakSe() {

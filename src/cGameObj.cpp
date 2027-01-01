@@ -84,7 +84,7 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
     } else if (Sys.m_RoomNo == 0x700) {
         depth = depth / 2;
     }
-    if (!ChkLine(from, goal, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+    if (!ChkLine(from, goal, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
         m_RouteLength = length;
         m_RouteDirect = 1;
         return;
@@ -114,7 +114,7 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
         m_RouteDirect = 0;
         if (m_RoutePointNo[0] != goalNo && m_RoutePointNo[1] != goalNo && m_RoutePointNo[2] != PathFinding::NO_POINT) {
             PATH_POINT *point = path->getPoint(m_RoutePointNo[2]);
-            if (point && !ChkLine(from, point->m_Pos, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+            if (point && !ChkLine(from, point->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
                 m_RoutePos = point->m_Pos;
                 m_RouteDirect = 0;
                 return;
@@ -122,7 +122,7 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
         }
         if (m_RoutePointNo[0] != goalNo && m_RoutePointNo[1] != PathFinding::NO_POINT) {
             PATH_POINT *point = path->getPoint(m_RoutePointNo[1]);
-            if (point && !ChkLine(from, point->m_Pos, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+            if (point && !ChkLine(from, point->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
                 m_RoutePos = point->m_Pos;
                 m_RouteDirect = 0;
             }
@@ -148,7 +148,7 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
     m_RouteDirect = 0;
     if (m_RoutePointNo[0] != PathFinding::NO_POINT) {
         PATH_POINT *point = path->getPoint(m_RoutePointNo[0]);
-        if (point && !ChkLine(from, point->m_Pos, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+        if (point && !ChkLine(from, point->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
             m_RoutePos = point->m_Pos;
             m_RouteDirect = 1;
         }
@@ -193,7 +193,7 @@ template void __unguarded_linear_insert(NEAR_POINT *last, NEAR_POINT value, NEAR
 
 /* whether something of the scenery stands between two places */
 inline int isBlocked(const cVec &from, const cVec &to) {
-    return ChkLine(from, to, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true);
+    return ChkLine(from, to, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true);
 }
 
 /* The nearest point of the net of ways on the height of pos. check: nothing stands between the two. */
@@ -202,7 +202,7 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
     NEAR_POINT list[8];
     int farthest = 0;
     for (int i = 0; i < 8; i++) {
-        list[i].m_pPoint = NULL;
+        list[i].m_pPoint = 0;
         list[i].m_Dist = 600.0f * 600.0f;
     }
     for (int i = 0; i < path->m_PointNum; i++) {
@@ -224,7 +224,7 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
     if (check) {
         for (int i = 0; i < 4; i++) {
             if (list[i].m_pPoint && isBlocked(pos, list[i].m_pPoint->m_Pos)) {
-                list[i].m_pPoint = NULL;
+                list[i].m_pPoint = 0;
             }
         }
     }
@@ -237,12 +237,12 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
     if (!found) {
         for (int i = 4; i < 8; i++) {
             if (list[i].m_pPoint && isBlocked(pos, list[i].m_pPoint->m_Pos)) {
-                list[i].m_pPoint = NULL;
+                list[i].m_pPoint = 0;
             }
         }
     } else {
         for (int i = 4; i < 8; i++) {
-            list[i].m_pPoint = NULL;
+            list[i].m_pPoint = 0;
         }
     }
     for (int i = 0; i < 8; i++) {
@@ -250,7 +250,7 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
             return list[i].m_pPoint;
         }
     }
-    return NULL;
+    return 0;
 }
 
 PATH_LINE *searchNearLine(const cVec &pos, int check) {
@@ -285,21 +285,21 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
                 LenPosLineReslt result;
                 LengthPositionToGivenLine(pos, start->m_Pos, end->m_Pos, &result);
                 if (result == LEN_POS_LINE_START) {
-                    if (!ChkLine(pos, start->m_Pos, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+                    if (!ChkLine(pos, start->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 } else if (result == LEN_POS_LINE_END) {
-                    if (!ChkLine(pos, end->m_Pos, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+                    if (!ChkLine(pos, end->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 } else {
                     cVec foot = getLineNormal(start->m_Pos, end->m_Pos, pos);
                     foot = getFootOnLine(start->m_Pos, end->m_Pos, pos, pos + foot);
-                    if (!ChkLine(pos, foot, NULL, NULL, 7, 0x60, NULL, 0, NULL, NULL, 0, NULL, true)) {
+                    if (!ChkLine(pos, foot, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
                         continue;
                     }
                 }
-                list[i] = NULL;
+                list[i] = 0;
                 dist[i] = FLT_MAX;
             }
         }
@@ -320,7 +320,7 @@ void KillMotionEffect(cGameObj *obj) {
         for (u32 i = 0; i < seq->m_EffectNum; i++, effect++) {
             if (effect->m_No != -1) {
                 if (effect->m_Flag & 2) {
-                    KillEffect(obj, effect->m_No, (eEspEraseMode)2);
+                    KillEffect(obj, effect->m_No, eEspEraseMode_2);
                 } else {
                     KillEffect(obj, effect->m_No, eEspEraseMode_0);
                 }
@@ -366,7 +366,7 @@ void KillMotionEffectSub(cGameObj *obj) {
         for (u32 i = 0; i < seq->m_EffectNum; i++, effect++) {
             if (effect->m_No != -1) {
                 if (effect->m_Flag & 2) {
-                    KillEffect(obj, effect->m_No, (eEspEraseMode)2);
+                    KillEffect(obj, effect->m_No, eEspEraseMode_2);
                 } else {
                     KillEffect(obj, effect->m_No, eEspEraseMode_0);
                 }

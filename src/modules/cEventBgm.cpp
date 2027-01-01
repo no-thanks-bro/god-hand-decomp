@@ -35,7 +35,7 @@ void cEventBgm::movePlaySeq(const cEventSeqBgm *pSeq) const {
     } else if (pSeq->m_Flag & cEventSeqBgm::FLAG_FADE_OUT) {
         Snd.BgmFadeOutAll(pSeq->m_Time, (eBgmPt)pSeq->m_Pt, (eBgmReqNo)pSeq->m_ReqNo);
     } else if (pSeq->m_Flag & cEventSeqBgm::FLAG_FADE_OUT_ALL) {
-        Snd.BgmFadeOutAll(pSeq->m_Time, (eBgmPt)0, (eBgmReqNo)-1);
+        Snd.BgmFadeOutAll(pSeq->m_Time, BGM_PT_0, BGM_REQ_NONE);
     } else if (pSeq->m_Flag & cEventSeqBgm::FLAG_TBL) {
         if (pSeq->m_Flag & cEventSeqBgm::FLAG_FADE) {
             Snd.SetBgmTblNo(pSeq->m_Param, pSeq->m_Time);

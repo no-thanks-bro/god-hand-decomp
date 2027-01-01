@@ -99,12 +99,12 @@ public:
         u8 used;        /* 0xD */
     };
 
-    void systemInit(unsigned int *pFile);
+    void systemInit(u32 *pFile);
     void clearData();
-    void setIDData(eIdData data, unsigned int *pFile);
-    u32 *getGroupAddr(eIdData data, unsigned int no); /* 0: there is none */
-    u32 *getTexAddr(eIdData data, unsigned int no);
-    u32 *getCommonTexAddr(unsigned int no);
+    void setIDData(eIdData data, u32 *pFile);
+    u32 *getGroupAddr(eIdData data, u32 no);          /* 0: there is none */
+    u32 *getTexAddr(eIdData data, u32 no);
+    u32 *getCommonTexAddr(u32 no);
     cIDWork *allocWork(int num, eIdData data, eIdNo no);
     int releaseWork(cIDWork *pWork, eIdData data, eIdNo no); /* only the ones that were taken last */
     /* language -1: the one that is set. 0: there is no file for it, path is the one for all languages */

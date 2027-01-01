@@ -186,7 +186,7 @@ int cDoor::getJumpData(u8 no, u8 kind, u8 flag, bool force, u8 isNoMap) {
         m_Jump.m_Pos[0] = pPoint->m_Pos[0] * 0.01f;
         m_Jump.m_Pos[1] = pPoint->m_Pos[1] * 0.01f;
         m_Jump.m_Pos[2] = pPoint->m_Pos[2] * 0.01f;
-        m_Jump.m_AngY = pPoint->m_AngY * 0.017453292f;
+        m_Jump.m_AngY = RAD(pPoint->m_AngY);
         m_Jump.m_DoorNo = pPoint->m_No;
         m_Jump.m_Kind = kind;
         m_Jump.m_Flag = flag;
@@ -261,7 +261,7 @@ void cDoor::setCasinoJumpPoint(u16 room, u8 no) {
         m_CasinoJump.m_Pos[1] = pPos->y;
         m_CasinoJump.m_Pos[2] = pPos->z;
         if (pPos->angY < -3.1415927f || pPos->angY > 3.1415927f) {
-            m_CasinoJump.m_AngY = pPos->angY * 0.017453292f;
+            m_CasinoJump.m_AngY = RAD(pPos->angY);
         } else {
             m_CasinoJump.m_AngY = pPos->angY;
         }

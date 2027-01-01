@@ -369,7 +369,7 @@ void KillEventEsp() {
     for (int i = 0; i < ESP_NUM; i++) {
         if (bitCkTop(g_EspUsed, i) && !bitCkTop(g_EspKill, i) && !bitCkTop(g_EspKillOld, i)) {
             espBase *pEsp = getEsp(i);
-            if ((pEsp->m_ParamFlag & tagEFF_PARAM::FLAG_EVENT) && pEsp->m_DataType != eEffDataType_D7) {
+            if ((pEsp->m_ParamFlag & tagEFF_PARAM::FLAG_EVENT) && pEsp->m_DataType != eEffDataType_Em7f) {
                 pEsp->kill();
             }
         }

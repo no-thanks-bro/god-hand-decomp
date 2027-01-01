@@ -269,9 +269,9 @@ int cEventEnv::isStayCut(int cut) {
 void cEventEnv::setStop(bool on) {
     flagSet(FLAG_STOP, on);
     if (on) {
-        Snd.BgmEvPause(BGM_PT_1, (eBgmReqNo)-1);
+        Snd.BgmEvPause(BGM_PT_1, BGM_REQ_NONE);
     } else {
-        Snd.BgmEvReStart(BGM_PT_1, (eBgmReqNo)-1, -1);
+        Snd.BgmEvReStart(BGM_PT_1, BGM_REQ_NONE, -1);
     }
 }
 

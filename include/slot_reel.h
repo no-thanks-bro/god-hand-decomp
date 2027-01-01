@@ -280,13 +280,6 @@ public:
         SE_ROT = 1,
         SE_PRIZE = 2
     };
-
-    /* eBgmReqNo */
-    enum {
-        BGM_PLAY = 49,
-        BGM_BIG_PRIZE = 50, /* PATT_777 and PATT_TREASURE */
-        BGM_PRIZE = 51      /* PATT_BAR */
-    };
 };
 
 #endif

@@ -8,7 +8,7 @@ int esp25::createModel() {
     const SCR_HEADER *pModel;
     u32 texture;
 
-    if (!EspModel.getModel(m_ModelNo, &pModel, &texture) || !(m_pModel = (cObjTestSet *)CreateObj(OBJ_ID_EF, (eObjId)0xFFFF))) {
+    if (!EspModel.getModel(m_ModelNo, &pModel, &texture) || !(m_pModel = (cObjTestSet *)CreateObj(OBJ_ID_EF, OBJ_ID_NONE))) {
         printEffErr(this, "esp25: model create failed.");
         return 0;
     }
@@ -22,7 +22,7 @@ int esp25::createModel() {
         param.m_Flag = m_ParamFlag;
         param.m_Group = m_EffGroup;
         param.m_SizeRate = m_ParamScale;
-        SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, m_pModel, &param, -1, (cObj *)-1);
+        SetEffect((eEffDataType)m_DataType, (eEffId)m_EffId, m_pModel, &param, -1, EFF_OWNER_SAME);
     }
     return 1;
 }

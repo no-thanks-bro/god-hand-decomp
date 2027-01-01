@@ -26,13 +26,13 @@ void EFF_DATA::set(u32 *pFile) {
 void getEffTypeString(char *pText, eEffDataType type) {
     if (type < 7) {
         switch (type) {
-        case eEffDataType_0:
+        case eEffDataType_Core:
             strcpy(pText, "EFF_CORE");
             break;
-        case eEffDataType_1:
+        case eEffDataType_Room:
             strcpy(pText, "EFF_ROOM");
             break;
-        case eEffDataType_2:
+        case eEffDataType_Fude:
             strcpy(pText, "EFF_FUDE");
             break;
         case eEffDataType_Sst:
@@ -44,7 +44,7 @@ void getEffTypeString(char *pText, eEffDataType type) {
         case eEffDataType_Invalid:
             strcpy(pText, "EFF_INVALED");
             break;
-        case eEffDataType_6:
+        case eEffDataType_Event:
             strcpy(pText, "EFF_EVENT");
             break;
         default:
@@ -204,12 +204,12 @@ void espSys::roomInit() {
     clearSlot();
     clearSst();
     EspModel.init();
-    effDataRegist(eEffDataType_0, (void *)(Sys.m_pRoomHead[5] + (u32)Sys.m_pRoomHead));
-    effDataRegist(eEffDataType_58, (void *)(Sys.m_pRoomHead[7] + (u32)Sys.m_pRoomHead));
+    effDataRegist(eEffDataType_Core, (void *)(Sys.m_pRoomHead[5] + (u32)Sys.m_pRoomHead));
+    effDataRegist(eEffDataType_Em00, (void *)(Sys.m_pRoomHead[7] + (u32)Sys.m_pRoomHead));
     effDataRegist(eEffDataType_Debug, (void *)(Sys.m_pRoomHead[5] + (u32)Sys.m_pRoomHead));
     u32 *pFile = SearchData(Sys.m_pRoomData, "EFF", 0);
     if (pFile) {
-        effDataRegist(eEffDataType_1, pFile);
+        effDataRegist(eEffDataType_Room, pFile);
     }
     pFile = SearchData(Sys.m_pRoomData, "SSD", 0);
     if (pFile) {
@@ -296,7 +296,7 @@ void espSys::startSst(int no) {
         m_SstUsed |= bit;
         tagEFF_PARAM param;
         param.m_Flag |= tagEFF_PARAM::FLAG_NO_SPEED_RATE;
-        SetEffect(eEffDataType_Sst, (eEffId)no, 0, &param, no + SST_OWNER, (cObj *)-1);
+        SetEffect(eEffDataType_Sst, (eEffId)no, 0, &param, no + SST_OWNER, EFF_OWNER_SAME);
     }
 }
 
@@ -459,7 +459,7 @@ int SetEffect(eEffDataType type, eEffId id, cObj *pObj, tagEFF_PARAM *pParam, in
     if ((Sys.m_StopFlag[0] & 0x10000000) || (id == eEffId_0 && type != eEffDataType_Sst)) {
         return 1;
     }
-    if (pOwner == (cObj *)-1) {
+    if (pOwner == EFF_OWNER_SAME) {
         pOwner = pObj;
     }
     EST_FILE *pFile = EspSys.getEst(type, id);
@@ -510,7 +510,7 @@ int SetEffectPos(eEffDataType type, eEffId id, cObj *pObj, const cVec &pos, f32 
     tagEFF_PARAM param;
     param.m_Trans = pos;
     param.m_SizeRate = scale;
-    return SetEffect(type, id, pObj, &param, ownerId, (cObj *)-1);
+    return SetEffect(type, id, pObj, &param, ownerId, EFF_OWNER_SAME);
 }
 
 int SetEffectParts(eEffDataType type, eEffId id, cObj *pObj, int partsNo, f32 x, f32 y, f32 z, f32 scale, int ownerId) {
@@ -520,7 +520,7 @@ int SetEffectParts(eEffDataType type, eEffId id, cObj *pObj, int partsNo, f32 x,
     param.m_Trans.y = y;
     param.m_Trans.z = z;
     param.m_SizeRate = scale;
-    return SetEffect(type, id, pObj, &param, ownerId, (cObj *)-1);
+    return SetEffect(type, id, pObj, &param, ownerId, EFF_OWNER_SAME);
 }
 
 int EMD_MOTION::get(int no, MOTION_DATA **ppMotion) {

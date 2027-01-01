@@ -102,12 +102,12 @@ void R304Init() {
     Sce()->taskExec(taskCheckStart, -1);
     cOmBase *roof = objbaseArray.SearchOM("yane1");
     if (roof) {
-        roof->m_BreakEffType = eEffDataType_1;
+        roof->m_BreakEffType = eEffDataType_Room;
         roof->m_BreakEffId = eEffId_1;
     }
     roof = objbaseArray.SearchOM("yane2");
     if (roof) {
-        roof->m_BreakEffType = eEffDataType_1;
+        roof->m_BreakEffType = eEffDataType_Room;
         roof->m_BreakEffId = eEffId_2;
     }
 }
@@ -290,7 +290,7 @@ static void taskDoors() {
         g_SceAt.SetEnable(AT_CHECK_POINT);
         g_SceAt.getCenterPos(AT_CHECK_POINT, pos);
         g_SceAt.SetDisable(AT_CHECK_POINT);
-        cVec ang(0.0f, -85.0f * PI / 180.0f, 0.0f);
+        cVec ang(0.0f, RAD(-85.0f), 0.0f);
         SaveManager()->setCheckPoint(false, &pos, &ang);
     }
     Sce()->sleep(5);

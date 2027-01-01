@@ -392,7 +392,7 @@ int cMcSys::SetIdData(const char *path, bool unused) {
         while (Dvd.Check(id)) {
             Sleep(1);
         }
-        IDManager->setIDData(ID_DATA_SAVE, (unsigned int *)m_pIdData);
+        IDManager->setIDData(ID_DATA_SAVE, (u32 *)m_pIdData);
         if (m_Id.initialize(ID_DATA_SAVE, ID_NO_NONE)) {
             m_Id.setPackedMessData(ID_DATA_SAVE, ID_NO_SAVE_MESS);
             m_Flag |= FLAG_DISP;
@@ -416,7 +416,7 @@ void cMcSys::ReleseIdData() {
     }
 }
 
-int cMcSys::DispInit(unsigned int kind) {
+int cMcSys::DispInit(u32 kind) {
     char path[0x40];
 
     IDManager->getLocalFileName(path, "idsavecore", -1);
@@ -465,7 +465,7 @@ int cMcSys::DispInit(unsigned int kind) {
     return 1;
 }
 
-void cMcSys::SetIdMess(eMcIdMarkNo no, unsigned int mess) {
+void cMcSys::SetIdMess(eMcIdMarkNo no, u32 mess) {
     if (m_Flag & FLAG_DISP) {
         m_Id.getIDWork(no)->m_MessageNo = mess;
         m_Id.showFamily(no);
@@ -473,12 +473,12 @@ void cMcSys::SetIdMess(eMcIdMarkNo no, unsigned int mess) {
     }
 }
 
-void cMcSys::SetIdWinMessSmall(unsigned int mess, int unused) {
+void cMcSys::SetIdWinMessSmall(u32 mess, int unused) {
     SetIdMess(MARK_SMALL_TEXT, mess);
     SetIdMess(MARK_SMALL_TEXT2, mess);
 }
 
-void cMcSys::SetIdWinMess(unsigned int mess, bool isFilter) {
+void cMcSys::SetIdWinMess(u32 mess, bool isFilter) {
     SetIdMess(MARK_WINDOW_TEXT, mess);
     m_Flag |= FLAG_FILTER;
 }
@@ -512,7 +512,7 @@ void cMcSys::CopyIdWorldPos(eMcIdMarkNo to, eMcIdMarkNo from) {
     }
 }
 
-void cMcSys::SetIdColor(eMcIdMarkNo no, unsigned int color) {
+void cMcSys::SetIdColor(eMcIdMarkNo no, u32 color) {
     if (m_Flag & FLAG_DISP) {
         m_Id.getIDWork(no)->m_Color.rgba = color;
     }

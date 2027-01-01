@@ -41,8 +41,8 @@ int cOm49::Initialize() {
     setPieceList(m_Piece, PIECE_NUM);
     m_DamageEffId = eEffId_1;
     m_BreakEffId = eEffId_2;
-    m_DamageEffType = eEffDataType_0;
-    m_BreakEffType = eEffDataType_0;
+    m_DamageEffType = eEffDataType_Core;
+    m_BreakEffType = eEffDataType_Core;
     m_DamageSe = 0x2D;
     m_BreakSe = 0x2E;
     cOmScrfix::Initialize();
@@ -67,12 +67,12 @@ void cOm49::setDamageEffect() {
     dir = pos - center;
     dir = dir.normalize() * 0.2f;
     center += dir;
-    SetEffectPos(eEffDataType_1, m_DamageEffId, 0, center, 1.0f, -1);
+    SetEffectPos(eEffDataType_Room, m_DamageEffId, 0, center, 1.0f, -1);
     Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
 }
 
 void cOm49::setBreakEffect() {
     cVec pos;
     pos = *getPos();
-    SetEffectPos(eEffDataType_1, m_BreakEffId, 0, pos, 1.0f, -1);
+    SetEffectPos(eEffDataType_Room, m_BreakEffId, 0, pos, 1.0f, -1);
 }

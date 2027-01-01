@@ -800,14 +800,14 @@ void cEmManage::moveDarkWorld() {
     }
     if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_DARK_ON) {
         if (m_DarkWorld == 0) {
-            SetEffect((eEffDataType)0, (eEffId)9, 0, 0, 1, (cObj *)0xFFFFFFFF);
+            SetEffect(eEffDataType_Core, eEffId_9, 0, 0, 1, EFF_OWNER_SAME);
             scrArray.setDarkWorld(1, 0);
             World_light_work.setCurrentColor(1);
             m_DarkWorld = 1;
         }
     } else if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_DARK_OFF) {
         if (m_DarkWorld) {
-            SetEffect((eEffDataType)0, (eEffId)0xA, 0, 0, -1, (cObj *)0xFFFFFFFF);
+            SetEffect(eEffDataType_Core, eEffId_0A, 0, 0, -1, EFF_OWNER_SAME);
             scrArray.setDarkWorld(0, 0);
             World_light_work.setCurrentColor(0);
             m_DarkWorld = 0;
@@ -817,14 +817,14 @@ void cEmManage::moveDarkWorld() {
     } else if (m_DarkWorld) {
         if (on == 0) {
             m_DarkWorld = 0;
-            KillEffect(0, 1, (eEspEraseMode)2);
-            SetEffect((eEffDataType)0, (eEffId)0xA, 0, 0, -1, (cObj *)0xFFFFFFFF);
+            KillEffect(0, 1, eEspEraseMode_2);
+            SetEffect(eEffDataType_Core, eEffId_0A, 0, 0, -1, EFF_OWNER_SAME);
             scrArray.setDarkWorld(0, 60);
             World_light_work.startChange(0, 60);
         }
     } else if (on) {
         m_DarkWorld = 1;
-        SetEffect((eEffDataType)0, (eEffId)9, 0, 0, 1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Core, eEffId_9, 0, 0, 1, EFF_OWNER_SAME);
         scrArray.setDarkWorld(1, 0);
         World_light_work.Light_curent_set(1);
     }
@@ -856,17 +856,17 @@ void cEmManage::SetSlotWait(int time) {
 }
 
 eObjId cEmManage::getItemObjId(eObjId id) {
-    if (id < 0x900) {
+    if (id < OBJ_ID_ITEM_GOD_REEL) {
         return id;
     }
     if (id < 0x940) {
         return OBJ_ID_ITEM_3DA;
     }
-    if (id < 0xA00) {
+    if (id < OBJ_ID_ITEM_SKILL) {
         switch (id) {
-        case 0x9C0:
-            return (eObjId)0x9C0;
-        case 0x9C2:
+        case OBJ_ID_ITEM_EM:
+            return OBJ_ID_ITEM_EM;
+        case OBJ_ID_ITEM_9C2:
             return OBJ_ID_ITEM_3DC;
         }
         return id;
@@ -980,7 +980,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
     cGameObj *pObj = 0;
     itemId = getItemObjId(dropId);
     f32 r;
-    if (itemId == 0x9C0) {
+    if (itemId == OBJ_ID_ITEM_EM) {
         EntryItemEm(pos);
         return 0;
     }
@@ -1132,7 +1132,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
         pObj->m_Rot = Getplayer()->m_Rot;
     }
     pObj->calcParts();
-    Snd.SeCall((eSeBlk)0, 0xFA, *pObj, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_0, 250, *pObj, 0, 0, 0, 0);
     return pObj;
 }
 
@@ -1230,7 +1230,7 @@ void cEmManage::SetBigHitEff() {
     if (CkBigHitEffWait()) {
         return;
     }
-    SetEffect((eEffDataType)0, (eEffId)0xF, 0, 0, -1, (cObj *)0xFFFFFFFF);
+    SetEffect(eEffDataType_Core, eEffId_0F, 0, 0, -1, EFF_OWNER_SAME);
     SetBigHitEffWait(2);
 }
 
@@ -1932,7 +1932,7 @@ bool cEmManage::CkFarAttackWait() {
 void cEmManage::callSe() {
     if (m_SeWait == 0) {
         m_SeWait = 150;
-        Snd.SeCall((eSeBlk)2, 0xA4, -1, -1, 0, 0);
+        Snd.SeCall(SE_BLK_2, 164, -1, -1, 0, 0);
     }
 }
 

@@ -18,9 +18,9 @@ cOmBase::cOmBase() : m_OmStat(0), m_DamageFlag(0), m_OmFlag(0) {
     m_DropItem = 0xFFFF;
     m_pClassName = "cOmBase";
     m_pOmData = 0;
-    m_DamageEffType = eEffDataType_0;
+    m_DamageEffType = eEffDataType_Core;
     m_DamageEffId = eEffId_0;
-    m_BreakEffType = eEffDataType_0;
+    m_BreakEffType = eEffDataType_Core;
     m_BreakEffId = eEffId_0;
     m_DamageSe = 0;
     m_BreakSe = 0;
@@ -239,11 +239,11 @@ bool cOmBase::canTarget() {
     }
     if (canItemDrop() == true) {
         switch (m_Id) {
-        case 0x3DA:
-        case 0x3DB:
-        case 0x3DC:
-        case 0x3DD:
-        case 0x3EA:
+        case OBJ_ID_ITEM_3DA:
+        case OBJ_ID_ITEM_3DB:
+        case OBJ_ID_ITEM_3DC:
+        case OBJ_ID_OMDD:
+        case OBJ_ID_OMEA:
             break;
         default:
             return true;
@@ -256,46 +256,46 @@ bool cOmBase::canItemDrop() {
     if (bitTest(m_OmStat, OM_STAT_NO_BREAK) == true) {
         return false;
     }
-    if (m_DropItem == 0x9C3) {
+    if (m_DropItem == OBJ_ID_ITEM_9C3) {
         return false;
     }
     if (m_DropItem != 0xFFFF) {
         return true;
     }
     switch (m_Id) {
-    case 0x301:
-    case 0x302:
-    case 0x309:
-    case 0x30A:
-    case 0x30B:
-    case 0x30C:
-    case 0x325:
-    case 0x32A:
-    case 0x32B:
-    case 0x32C:
-    case 0x32E:
-    case 0x32F:
-    case 0x332:
-    case 0x33D:
-    case 0x33F:
-    case 0x340:
-    case 0x341:
-    case 0x342:
-    case 0x343:
-    case 0x344:
-    case 0x345:
-    case 0x347:
-    case 0x348:
-    case 0x400:
-    case 0x401:
-    case 0x402:
-    case 0x410:
-    case 0x411:
-    case 0x418:
-    case 0x419:
-    case 0x41A:
-    case 0x41F:
-    case 0x42E:
+    case OBJ_ID_OM01:
+    case OBJ_ID_OM02:
+    case OBJ_ID_OM09:
+    case OBJ_ID_OM0A:
+    case OBJ_ID_OM0B:
+    case OBJ_ID_OM0C:
+    case OBJ_ID_OM25:
+    case OBJ_ID_OM2A:
+    case OBJ_ID_OM2B:
+    case OBJ_ID_OM2C:
+    case OBJ_ID_OM2E:
+    case OBJ_ID_OM2F:
+    case OBJ_ID_OM32:
+    case OBJ_ID_OM3D:
+    case OBJ_ID_OM3F:
+    case OBJ_ID_OM40:
+    case OBJ_ID_OM41:
+    case OBJ_ID_OM42:
+    case OBJ_ID_OM43:
+    case OBJ_ID_OM44:
+    case OBJ_ID_OM45:
+    case OBJ_ID_OM47:
+    case OBJ_ID_OM48:
+    case OBJ_ID_OL00:
+    case OBJ_ID_OL01:
+    case OBJ_ID_OL02:
+    case OBJ_ID_OL10:
+    case OBJ_ID_OL11:
+    case OBJ_ID_OL18:
+    case OBJ_ID_OL19:
+    case OBJ_ID_OL1A:
+    case OBJ_ID_OL1F:
+    case OBJ_ID_OL2E:
         return true;
     }
     return false;
@@ -351,7 +351,7 @@ void cOmBase::setPickUpButton(f32 distance) {
     if (!bitTest(m_OmStat, OM_STAT_NO_BREAK)) {
         cVec d = *Getplayer()->getPos() - *getLockOnPos();
         if (d.magnitudeSq() < distance * distance) {
-            if (Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getLockOnPos(), 75.0f * (PI / 180.0f))) {
+            if (Dest_ck(*Getplayer()->getPos(), Getplayer()->getRot()->y, *getLockOnPos(), RAD(75.0f))) {
                 g_ActBtn.set(SCE_PRIORITY_3, ACT_TYPE_PICK_UP_OBJ, ACT_BTN_LEFT, 0, 0, ACT_FUNC_CALL);
             }
         }

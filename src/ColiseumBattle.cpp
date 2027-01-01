@@ -630,7 +630,7 @@ void ColiseumBattle::PlCtrlOff(bool off) {
 void ColiseumBattle::SetFenceHit(const cVec &pos, const cVec &dir) {
     if (m_FenceDmgNum < FENCE_NUM) {
         if (m_pFenceDmg[m_FenceDmgNum]) {
-            SetEffectPos(eEffDataType_0, (eEffId)0x57, 0, pos, 1.0f, -1);
+            SetEffectPos(eEffDataType_Core, eEffId_57, 0, pos, 1.0f, -1);
             cVec se = pos;
             Snd.SeCall(SE_BLK_2, SE_NO_FENCE_1, se, 0, 0);
             Snd.SeCall(SE_BLK_2, SE_NO_FENCE_2, se, 0, 0);

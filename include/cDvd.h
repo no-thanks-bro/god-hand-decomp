@@ -47,11 +47,11 @@ public:
     cDvd();
     void Init();
     void Move();
-    eDvdId Read(const char *path, void *buf, eDvdId id, unsigned int size, unsigned int offset, unsigned int priority);
+    eDvdId Read(const char *path, void *buf, eDvdId id, u32 size, u32 offset, u32 priority);
     /* size 0: the whole file */
-    eDvdId ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int size, unsigned int offset, unsigned int priority);
+    eDvdId ReadAlloc(const char *path, void **data, cHeap &heap, eDvdId id, u32 size, u32 offset, u32 priority);
     /* the whole file; *pSize: the size of its memory */
-    eDvdId ReadAllocSize(const char *path, void **data, cHeap &heap, eDvdId id, unsigned int *pSize, unsigned int offset, unsigned int priority);
+    eDvdId ReadAllocSize(const char *path, void **data, cHeap &heap, eDvdId id, u32 *pSize, u32 offset, u32 priority);
     int Cancel(eDvdId id);
     void CancelAll();
     int Check(eDvdId id); /* eCheck */

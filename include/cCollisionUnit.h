@@ -59,7 +59,7 @@ public:
     f32 getBoundRadius() { return m_BoundRadius; }
     /* stands in the buffer of its unit */
     void *operator new(size_t, void *p) { return p; }
-    void operator delete(void *, unsigned int) {}
+    void operator delete(void *, u32) {}
 
     void update();
     void setOffsetPos(const cVec &pos);

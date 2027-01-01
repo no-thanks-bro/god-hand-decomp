@@ -178,7 +178,7 @@ void cOl13::R0_break() {
         bitOn(getParts(PartsGroup[GROUP_BOARD][0])->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
         m_Piece[PartsGroup[GROUP_BOARD][0]].start(&getParts(PartsGroup[GROUP_BOARD][0])->m_Mtx, speed, rotSpeed, -0.02f);
         if (m_BreakEffId) {
-            SetEffect(m_BreakEffType, m_BreakEffId, 0, 0, -1, (cObj *)-1);
+            SetEffect(m_BreakEffType, m_BreakEffId, 0, 0, -1, EFF_OWNER_SAME);
         }
         Snd.SeCall(SE_BLK_2, 4, *this, 0, 0, 0, 0);
         m_BreakSpeed.set(0.0f, 12.0f, 0.0f);

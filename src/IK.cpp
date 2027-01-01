@@ -94,11 +94,11 @@ void IK::setMotion(cObjBase *obj, MOTION_DATA *motion) {
     }
     for (int i = 0; i < obj->getPartsNum(); i++) {
         cParts *pFirst = obj->getParts(i);
-        cParts *pSecond = NULL;
+        cParts *pSecond = 0;
         if (pFirst) {
             pSecond = pFirst->m_pNext;
         }
-        cParts *pEnd = NULL;
+        cParts *pEnd = 0;
         if (pSecond) {
             pEnd = pSecond->m_pNext;
         }
@@ -109,7 +109,7 @@ void IK::setMotion(cObjBase *obj, MOTION_DATA *motion) {
             }
             p++;
         }
-        if (p->m_Axis != 0 && pFirst != NULL && pSecond != NULL && pEnd != NULL) {
+        if (p->m_Axis != 0 && pFirst != 0 && pSecond != 0 && pEnd != 0) {
             obj->m_ModelFlag |= cModel::MODEL_BLEND_WORLD;
             pFirst->m_PartsFlag |= (1 << cParts::PARTS_IK) | (1 << cParts::PARTS_IK_PLACE);
             pEnd->m_PartsFlag |= 1 << cParts::PARTS_RESET_ROT;
@@ -200,7 +200,7 @@ void IK::InverseKinematics(cObjBase *obj) {
                     from.y = to.y = obj->m_pPos->y;
                     from.y += (pFirst->m_Length + pSecond->m_Length) * 0.6f;
                     to.y -= m_GroundReach * pSecond->m_WorldScale.y + pEnd->m_pLocalPos->y * obj->m_Scale.y;
-                    isHit = ChkLine(from, to, &hit, NULL, 2, 0, NULL, 0, NULL, NULL, 0, NULL, true);
+                    isHit = ChkLine(from, to, &hit, 0, 2, 0, 0, 0, 0, 0, 0, 0, true);
                     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_IK)) {
                         Circle_line2(hit, 0.15f, 0x8000FFFF, true, 1);
                         drawArrow3D(hit, hit + cVec(0.0f, pEnd->m_pLocalPos->y, 0.0f), 0.0f, 0x8000FFFF);
@@ -568,7 +568,7 @@ void *makeMeshPacketSkin(MESH *pMesh, void *pBuf, cHeap *pHeap) {
         cMeshData data(pMesh->m_pData);
         int num = pMesh->m_PartNum = data.getPartNum();
         if (num > 16) {
-            return NULL;
+            return 0;
         }
         int part = 0;
         do {
@@ -790,7 +790,7 @@ void *makeMeshPacket(MESH *pMesh, void *pBuf, cHeap *pHeap) {
         cMeshData data(pMesh->m_pData);
         int num = pMesh->m_PartNum = data.getPartNum();
         if (num > 16) {
-            return NULL;
+            return 0;
         }
         int part = 0;
         do {

@@ -8,7 +8,7 @@ static cClassPool<cParts> PartsPool;
 
 cParts::cParts()
     : m_pLocalPos((cVec *)m_LocalMtx.m[3]), m_pPos((cVec *)m_Mtx.m[3]), m_Scale(1.0f, 1.0f, 1.0f),
-      m_WorldScale(1.0f, 1.0f, 1.0f), m_RotOrder(0), m_pNext(NULL), m_pParentParts(NULL), m_pLinked(NULL), m_Length(0.0f) {
+      m_WorldScale(1.0f, 1.0f, 1.0f), m_RotOrder(0), m_pNext(0), m_pParentParts(0), m_pLinked(0), m_Length(0.0f) {
     m_LocalMtx.setUnit();
     m_Mtx.setUnit();
 }
@@ -26,7 +26,7 @@ void initPartsPool(u32 num) {
 
 cParts *newParts() {
     if (Sys.m_Flag58c[2] & cSys::FLAG594_NO_PARTS) {
-        return NULL;
+        return 0;
     }
     return PartsPool.create();
 }

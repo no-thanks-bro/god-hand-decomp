@@ -151,7 +151,7 @@ void cOmb0::R1_open() {
     cParts *pParts = getParts(2);
     f32 end = PI;
     pParts->m_Rot.x = end + (pParts->m_Rot.x - end) * 0.9f;
-    if (pParts->m_Rot.x >= 175.0f * (PI / 180.0f)) {
+    if (pParts->m_Rot.x >= RAD(175.0f)) {
         pParts->m_Rot.x = PI;
         m_Rno1 = R1_STAY;
     }

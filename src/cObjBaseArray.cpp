@@ -11,5 +11,5 @@ cOmBase *cObjBaseArray::SearchOM(unsigned long name) {
             }
         }
     }
-    return NULL;
+    return 0;
 }

@@ -98,7 +98,7 @@ static void taskBattle() {
             Sce()->startSoftEvent(SOFT_EVENT_0);
             Sce()->setOmSuspend(false);
             Getplayer()->setSuspend(false);
-            Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xff000000, 10);
+            Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 10);
             step++;
             break;
         case STEP_FADE_OUT_WAIT:
@@ -110,8 +110,8 @@ static void taskBattle() {
             break;
         case STEP_CAMERA:
             Sce()->setCam("A01");
-            SetEffect(eEffDataType_1, eEffId_1, 0, 0, -1, (cObj *)0xffffffff);
-            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xff000000, 0, 10);
+            SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 10);
             step++;
             break;
         case STEP_CAMERA_WAIT:
@@ -122,9 +122,9 @@ static void taskBattle() {
         case STEP_SET_GROUP:
             setGroup();
             Sce()->waitCam();
-            Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xff000000, 10);
+            Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 10);
             Sce()->sleep(10);
-            KillEffect(eEffDataType_1, eEffId_1, (eEspEraseMode)2);
+            KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
             Getplayer()->setSuspend(false);
             step++;
             break;
@@ -135,7 +135,7 @@ static void taskBattle() {
             }
             break;
         case STEP_START_GROUP:
-            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xff000000, 0, 10);
+            Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 10);
             startGroup();
             step++;
             break;
@@ -182,7 +182,7 @@ static void taskBattle() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A01");
     Snd.SeCall(SE_BLK_2, 262, -1, -1, 0, 0);
-    SetEffect(eEffDataType_1, eEffId_2, 0, 0, -1, (cObj *)0xffffffff);
+    SetEffect(eEffDataType_Room, eEffId_2, 0, 0, -1, EFF_OWNER_SAME);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     g_SceAt.SetEnable(AT_EXIT);
@@ -209,7 +209,7 @@ static void setGroup() {
             group0[i]->setAlphaMode(false);
             cEm00 *em = g_EmManage.GetEm(group0[i]->m_No);
             if (em) {
-                SetEffectPos(eEffDataType_0, (eEffId)11, em, em->getWorldTranslation(), 1.5f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_0B, em, em->getWorldTranslation(), 1.5f, -1);
             }
         }
         break;
@@ -220,7 +220,7 @@ static void setGroup() {
             group1[i]->setAlphaMode(false);
             cEm00 *em = g_EmManage.GetEm(group1[i]->m_No);
             if (em) {
-                SetEffectPos(eEffDataType_0, (eEffId)11, em, em->getWorldTranslation(), 1.5f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_0B, em, em->getWorldTranslation(), 1.5f, -1);
             }
         }
         break;
@@ -231,7 +231,7 @@ static void setGroup() {
             group2[i]->setAlphaMode(false);
             cEm00 *em = g_EmManage.GetEm(group2[i]->m_No);
             if (em) {
-                SetEffectPos(eEffDataType_0, (eEffId)11, em, em->getWorldTranslation(), 1.5f, -1);
+                SetEffectPos(eEffDataType_Core, eEffId_0B, em, em->getWorldTranslation(), 1.5f, -1);
             }
         }
         break;

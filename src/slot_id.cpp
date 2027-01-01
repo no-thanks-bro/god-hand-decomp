@@ -208,7 +208,7 @@ void SlotStick::move() {
     case STEP_DOWN_MOVE:
         if (countDown()) {
             m_pObj->setRotSpeed(cVec(0.0f, 0.0f, 0.0f));
-            m_pObj->m_Rot.x = 100.0f * (PI / 180.0f);
+            m_pObj->m_Rot.x = RAD(100.0f);
             bitOn(m_Flag, FLAG_DOWN);
             setStep(STEP_UP);
         }

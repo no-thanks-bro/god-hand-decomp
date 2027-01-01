@@ -74,7 +74,7 @@ void cOm50::R0_move() {
         setPos(ZeroVec);
         setRot(ZeroVec);
         SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
-        SetEffect(eEffDataType_1, eEffId_2, this, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Room, eEffId_2, this, 0, -1, EFF_OWNER_SAME);
         if (m_pDamageGive) {
             m_pDamageGive->SetDamageCollActive(true);
         }
@@ -130,9 +130,9 @@ void cOm50::R0_break() {
     case BREAK_INIT: {
         cVec pos;
         pos = *getPos();
-        SetEffect(eEffDataType_1, eEffId_3, this, 0, -1, (cObj *)0xFFFFFFFF);
+        SetEffect(eEffDataType_Room, eEffId_3, this, 0, -1, EFF_OWNER_SAME);
         cParts *pParts = getParts(1);
-        Snd.SeCall(SE_BLK_2, 0x95, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_2, 149, *this, 0, pParts, 0, 0);
         if (m_pDamageGive) {
             m_pDamageGive->SetDamageCollActive(false);
         }

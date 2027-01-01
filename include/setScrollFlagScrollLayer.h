@@ -45,7 +45,7 @@ void SetActionCatch(cEm00 *pEm); /* the throw that belongs to the kind of the en
 void setEscapeActBtn(); /* GUESS: the name; the button to get free while an enemy holds the player */
 void setMashActBtn(); /* GUESS: the name; the button that he presses again and again for blows at the enemy he sits on */
 
-/* pos, a sphere with the radius posRadius, against a simple shape. pDist gets its distance from the middle, pHit the place in the middle next to it; both can be NULL.
+/* pos, a sphere with the radius posRadius, against a simple shape. pDist gets its distance from the middle, pHit the place in the middle next to it; both can be 0.
    GUESS: the names of all four */
 bool hitCkCylinder(const cVec *from, const cVec *to, const cVec *pos, f32 radius, f32 posRadius, f32 *pDist, cVec *pHit);
 bool hitCkBox(const cVec *from, const cVec *to, const cVec *pos, f32 width, f32 height, f32 posRadius, f32 *pDist, cVec *pHit);

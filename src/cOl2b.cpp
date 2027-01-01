@@ -77,7 +77,7 @@ void cOl2b::R0_open() {
             }
         }
         cParts *pParts = getParts(1);
-        Snd.SeCall(SE_BLK_2, 0xDF, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_2, 223, *this, 0, pParts, 0, 0);
         m_IsActive = 1;
         m_Rno1 = 1;
         m_Rno2 = 0;
@@ -121,7 +121,7 @@ void cOl2b::R0_close() {
             }
         }
         cParts *pParts = getParts(1);
-        Snd.SeCall(SE_BLK_2, 0xDF, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_2, 223, *this, 0, pParts, 0, 0);
         m_IsActive = 1;
         m_Rno1 = 1;
         m_Rno2 = 0;
@@ -165,7 +165,7 @@ void cOl2b::R0_init() {
             }
         }
         cParts *pParts = getParts(1);
-        Snd.SeCall(SE_BLK_2, 0xDF, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_2, 223, *this, 0, pParts, 0, 0);
         m_IsActive = 1;
         m_Rno1 = 1;
         m_Rno2 = 0;
@@ -268,16 +268,16 @@ void cOl2b::setInitFix() {
 
 void cOl2b::setFire() {
     if (!m_IsFire) {
-        SetEffect(eEffDataType_1, eEffId_3, this, 0, -1, (cObj *)-1);
+        SetEffect(eEffDataType_Room, eEffId_3, this, 0, -1, EFF_OWNER_SAME);
         cParts *pParts = getParts(2);
-        Snd.SeCall(SE_BLK_2, 0xDD, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_2, 221, *this, 0, pParts, 0, 0);
         m_IsFire = 1;
     }
 }
 
 void cOl2b::clearFire() {
     if (m_IsFire) {
-        KillEffect(eEffDataType_1, eEffId_3, eEspEraseMode_2);
+        KillEffect(eEffDataType_Room, eEffId_3, eEspEraseMode_2);
         m_IsFire = 0;
     }
 }

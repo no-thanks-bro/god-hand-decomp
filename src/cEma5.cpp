@@ -244,7 +244,7 @@ void cEma5::checkDamage() {
             Snd.SeCall(SE_BLK_0, 10, *this, 0, 0, 0, 0);
             cParts *pParts = getParts(4);
             if (pParts) {
-                SetEffectPos((eEffDataType)0x58, (eEffId)0x10, 0, *pParts->m_pPos, 1.0f, -1);
+                SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
             }
             m_MutekiTime = 3.0f;
             if (hp <= 0) {
@@ -318,7 +318,7 @@ void cEma5::R1_damage_motion() {
             seq = DATA(35);
         }
         SetMotion(this, motion, seq, 5, 0.0f, 0, 0);
-        Snd.SeCall(SE_BLK_EM, 0x5C, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, 92, *this, 0, 0, 0, 0);
         m_WorkI[0] = 10;
         m_Rno2++;
     case 1:
@@ -367,7 +367,7 @@ void cEma5::R1_die_motion() {
             SetMotion(this, DATA(28), DATA(29), 5, 0.0f, 0, 0);
         }
         SetMotion(this, DATA(38), DATA(39), 5, 0.0f, 0, 0);
-        Snd.SeCall(SE_BLK_EM, 0x5F, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_EM, 95, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
