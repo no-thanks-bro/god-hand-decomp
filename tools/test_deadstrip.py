@@ -190,7 +190,7 @@ def counted():
         check('counted: removed functions are accepted and count nothing', got == (n, [], []), got)
         got = version('align) * num;', 'align) + num;')
         check('counted: a function that differs', got[0] == n - 1 and len(got[1]) == 1, got)
-        whole = 'unsigned int cPool::getSize(unsigned int size, unsigned int num, unsigned int align) {\n    return alignUp(size + sizeof(LINK), align) * num;\n}\n'
+        whole = 'u32 cPool::getSize(u32 size, u32 num, u32 align) {\n    return alignUp(size + sizeof(LINK), align) * num;\n}\n'
         got = version(whole, '')
         check('counted: a function that is missing', any('0x2a96c0' in t for t in got[2]), got)
         got = version(whole, whole.replace('cPool::getSize', 'wrongName').replace('LINK', 'cPool::LINK'))

@@ -61,6 +61,21 @@ inline f32 fpuFraction(f32 x) {
     return r;
 }
 
+/* What is left of x when range is taken off as often as it goes into it. GUESS: the name */
+inline f32 fpuRemainder(f32 x, f32 range) {
+    f32 r;
+    __asm__ __volatile__(
+        "div.s $f1, %1, %2\n"
+        "cvt.w.s $f0, $f1\n"
+        "cvt.s.w $f0, $f0\n"
+        "sub.s $f0, $f1, $f0\n"
+        "mul.s %0, $f0, %2"
+        : "=f"(r)
+        : "f"(x), "f"(range)
+        : "$f0", "$f1");
+    return r;
+}
+
 /* The next whole number that is not below x, for an x that is not below zero */
 inline int fpuCeil(f32 x) {
     int r;

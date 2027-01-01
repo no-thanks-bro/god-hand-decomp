@@ -7,7 +7,7 @@
     asm/modules/<module>/<unit>.s             the code of a unit
     asm/modules/<module>/<unit>.<section>.s   its .data, .rodata, ...
     asm/modules/<module>/names.ld             the names made up here (func_, D_, .L), for the other objects of the module
-    asm/modules/<module>/inline.ld            the places of the inline functions (inline.rodata.ld: static members of templates; vtables.ld, vtables.gcc_except_table.ld: virtual tables), each a section
+    asm/modules/<module>/inline.ld            the places of the inline functions (inline.rodata.ld: static members of templates, jump tables of inline functions; vtables.ld, vtables.gcc_except_table.ld: virtual tables), each a section
     asm/modules/<module>/symbols.txt          name of the ELF file, then the symbols in the order of the module's table
 
 A module stores every relocated field, so all names in the assembly are exact: %hi, %lo, jal and .word
@@ -193,6 +193,15 @@ class Split:
         return ''.join('\\' + chr(c) if c in b'"\\' else chr(c) if 32 <= c < 127 else
                        {9: '\\t', 10: '\\n', 13: '\\r'}.get(c, '\\%03o' % c) for c in s)
 
+    def owners(self, a, b):
+        """{address of a jump table without a name: the inline function that it belongs to}, for a part of the module."""
+        out = {}
+        for x in self.tab:
+            t = self.m.reloc_at.get(x)
+            if a <= x < b and x not in self.names and t and isinstance(t[1], int):
+                out[x] = next(f.name for f in self.m.funcs if f.addr <= t[1] < f.addr + f.size)
+        return out
+
     def files(self):
         """{path: contents} of all that is written for the module."""
         m = self.m
@@ -209,11 +218,15 @@ class Split:
                     head.append('.align 3')
                 body = ['.set noat', '.set noreorder'] + self.code(a, b) if s == '.text' else self.data(a, b, s in mb.NOBITS)
                 if (u, s) in ONCE:
-                    head, body = ['.include "macro.inc"', '', '.set noat', '.set noreorder'], deadstrip.once(body, ONCE[u, s])
+                    head, body = ['.include "macro.inc"', '', '.set noat', '.set noreorder'], deadstrip.once(body, ONCE[u, s], {self.label(x): n for x, n in self.owners(a, b).items()})
                 out[mb.asm_file(m.name, u, s)] = ('\n'.join(head + body) + '\n').encode()
                 if (u, s) in ONCE:
+                    own = {x: self.names[x][0][0] for x in self.names if a <= x < b}
+                    for x, n in sorted(self.owners(a, b).items()):      # all tables of a function are one section
+                        if n not in own.values():
+                            own[x] = n
                     out[mb.once_script(m.name, u, s)] = ''.join('. = 0x%X; *("%s%s")\n' % (
-                        x - dict(us)[first[s]][s][0], ONCE[u, s], self.names[x][0][0]) for x in sorted(self.names) if a <= x < b).encode()
+                        x - dict(us)[first[s]][s][0], ONCE[u, s], own[x]) for x in sorted(own)).encode()
         inner = {r[1] for r in m.reloc_at.values() if isinstance(r[1], int) and r[1] not in self.before} | ({self.data0} if self.before else set())
         out['asm/modules/%s/names.ld' % m.name] = ''.join('PROVIDE("%s" = 0x%X);\n' % (
             self.label(t), t) for t in sorted(inner) if t not in self.names).encode()
@@ -231,6 +244,7 @@ class Unit:
         tables = dict(us).get('vtables', {})             # .data, .gcc_except_table or both
         self.info = deadstrip.unit_info(m, unit, dict(us)[unit], list(tables.values()),
                               mb.tail(module, unit), s.names, lambda a: (self.reloc(a) or (0, None))[1])
+        self.info['place'] = '.rodata' in dict(us).get('inline', {})     # of the jump tables of its inline functions
 
     def weak(self, addr):
         return any(w for _, w in self.split.names.get(addr, ()))

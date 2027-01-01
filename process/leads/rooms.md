@@ -11,8 +11,8 @@
 - The four operators stand in main too (0x30f550 to 0x30f5f0, now inside the unit `dbObj`): the same source, so a file border is there (not tested).
 - `include/new` and `include/exception` give the text "bad_alloc"; a room's file includes `<new>`, directly or through a header. The inline functions of `<string>`
   (`lexicographical_compare...`) are in 41 rooms, those of `cEvent` (`getReserve...`, `isSetReserve...`) in others: they tell which headers a room includes. Which one brings which: open.
-- `_Alloc_traits<cObj *, ...>::_S_instanceless` (45 modules) is a static member of a template and stands behind all `.rodata`: row `inline`, column `.rodata`. In r501 jump tables of inline functions stand behind it
-  too; there the column is empty, and the last file keeps them. Settle this before r501 is complete.
+- `_Alloc_traits<cObj *, ...>::_S_instanceless` (45 modules) is a static member of a template and stands behind all `.rodata`: row `inline`, column `.rodata`. In r501 two jump tables of inline functions stand behind it
+  too (0x7810, 0x7860): the same row.
 
 ## The skeleton (model: `src/modules/r703.cpp`; r207 and r502 are the smallest rooms, all three complete)
 
@@ -268,7 +268,7 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
   for other sizes; a test through a small `bool` inline (`isEventRunning()`) gave the 4 instructions that were missing. It is not a sign of missing literals. Every string of an inline function that nobody calls is written into
   the file, so the disc shows them all; numbers without a trace come only from f32 constants from 1e38 on and -0.0f in such functions, and five rooms (r204, r405, r406, r508, r601) match only without any.
 - A constant 1 that ours keeps in a saved register from the constructor on, the game loads it anew (r501 `CannonTask`): the end of a loop stands between the two uses. `const f32 &` for a constant of the class keeps its load behind a store (`getScaleVector(Size)`).
-- The jump table of an inline function of a module has a section of its own (`.gnu.linkonce.r.`): open files work since 31 December 2026, a complete one still needs a place for it (`tools/deadstrip.py`; r501 0x7810 and 0x7860, behind `_S_instanceless` at 0x7800).
+- The jump table of an inline function of a module has a section of its own (`.gnu.linkonce.r.`); its place comes from the row `inline`, column `.rodata` (r501 0x7810 and 0x7860, behind `_S_instanceless` at 0x7800).
 - `min(max(0, x), 15)` of `range.h` (references) keeps the upper limit in the register of the result; `minInt`, `limitInt` or a written-out test give other code (r501 `result`).
 - A loop `for (..; T[no + i] != 0xFF; ..)` whose first test is `xori; beqz` and whose last one is `bne` with a saved register: an inline comparison with the constant as `const int &` (`isNotSame(T[no + i], 0xFF)`); by value it is `xori` in both places. 1,300 other forms do not give it.
 - A constant of a call that is loaded only behind the branches of the statements before it: these statements stand in another function (`setStartPos(); goToPlayer(20.0f, 0.09f, 1.0f);`), not in one with the constants as parameters.

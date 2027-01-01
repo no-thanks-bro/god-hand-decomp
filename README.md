@@ -12,7 +12,7 @@ byte-identical copy of the original code. Work in progress.
 </picture>
 
 <!-- progress:begin -->
-**99.88%** of the game's code is matching C: 6,320 of 6,329 functions, 2,535,856 of 2,538,808 bytes.
+**99.93%** of the game's code is matching C: 6,322 of 6,329 functions, 2,537,080 of 2,538,808 bytes.
 
 Not part of this number: 18 functions (1,380 bytes) that are written in assembly in the original game too, for the vector unit of the PS2, not in C++. 18 of them (1,380 bytes) are done.
 <!-- progress:end -->
@@ -26,7 +26,7 @@ that all 82 files already come out byte for byte. [docs/layout.md](docs/layout.m
 
 ## Assembly in the source
 
-The game's programmers wrote a few small operations by hand. Each is a small inline function or macro;
+The game's programmers wrote a few small operations by hand. Each is a small inline function or macro (one is in doubt: `fpuRemainder`);
 everything around them is C++. The only other assembly in the source is in the functions at the end of this section.
 
 - [include/vu0.h](include/vu0.h), operations of the vector class: the compiler has no instructions for arithmetic on the
@@ -45,6 +45,9 @@ everything around them is C++. The only other assembly in the source is in the f
   neighbours; in five functions of five files, and in pieces of others, nothing in the game moves past it.
   `fpuCeil`: a number rounded up, in `getMotionCurve` only. It ends with a jump of the kind "likely" whose slot is empty; the compiler
   takes this jump only when it has an instruction for the slot, and the other 13,291 of the game have one.
+  `fpuRemainder`: what is left of a number when another is taken off as often as possible, in two functions of room r501. **This one is
+  not certain.** Two of its five instructions never come from the compiler, so a part was written by hand; that the other three
+  (`div.s`, `sub.s`, `mul.s`) were too is not proven. No form with them in C++ gives the game's code for `cR501::Move`.
 - [src/mt19937.cpp](src/mt19937.cpp), `randToFloat`: a whole number as `f32` through two registers without a pause between them, in
   `genrand_real` only. The compiler always takes one register or adds a `nop`.
 - [include/eekernel.h](include/eekernel.h), `ExitHandler`: the macro of the console's development kit for the end of an interrupt

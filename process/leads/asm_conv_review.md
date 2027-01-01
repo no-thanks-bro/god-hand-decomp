@@ -350,3 +350,5 @@ This is read from the dumps of some ten versions and agrees with every score; it
 
 **What follows for the conditions.** 1 is unchanged: the pair is shown by the game, the block as a whole only by two functions of one file. 4: in `Move` each of the two ordinary instructions has now a cause in the compiler why it does not come out of C++, not only a score;
 in `MoveScroll` less is enough, as before. The decision stands: both functions stay `INCLUDE_ASM`. Not worth another search by spelling; new would be only a source in which x is really used again behind the division.
+
+**1 January 2027: `fpuRemainder` is in after all, as an exception that the user allowed for these two functions** (`CLAUDE.md` §9). Nothing above is changed by it: conditions 1 and 4 do not hold, and `README.md` says so.

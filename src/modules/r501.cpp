@@ -33,7 +33,6 @@
 #include "display.h"
 #include "espSys.h"
 #include "fpu.h"
-#include "include_asm.h"
 #include "math.h"
 #include "mtx.h"
 #include "objId.h"
@@ -1394,11 +1393,6 @@ const cVec CannonGame::CameraTranslation = cVec(0.0f, 5.33f, 24.32f);
 const cVec CannonGame::CameraTarget = cVec(0.0f, 5.32f, 34.77f);
 const cVec CannonGame::CannonPosition = cVec(0.0f, 4.52f, 26.27f);
 
-const f32 cR501::ShipSpeed = 0.11f;
-const f32 cR501::ShipPitch1 = 0.9f;
-const f32 cR501::ShipPitch2 = 0.3f;
-const f32 cR501::ShipPitchSpeed = 0.002f;
-
 void R501Init() {
     pRoom = new cR501;
     getCockpit()->m_MiddleBoss.roomInit();
@@ -1572,7 +1566,36 @@ void cR501::CannonTask(cR501 *pRoom) {
     Sce()->exit();
 }
 
-INCLUDE_ASM(Move__5cR501);
+const f32 cR501::ShipSpeed = 0.11f;
+const f32 cR501::ShipPitch1 = 0.9f;
+const f32 cR501::ShipPitch2 = 0.3f;
+const f32 cR501::ShipPitchSpeed = 0.002f;
+
+void cR501::Move() {
+    if (bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_SAIL)) {
+        f32 rate = Sys.m_SpeedRate * scrArray.m_SpeedRate;
+        m_Pitch = fpuFraction(m_Pitch + rate * ShipPitchSpeed);
+        m_ScrollZ = fpuRemainder(m_ScrollZ - rate * ShipSpeed, 550.0f);
+        MoveScroll();
+    }
+    if (m_State == STATE_JUMP) {
+        if (m_IsFadeOut == 1) {
+            Sce()->endSoftEvent();
+        }
+        MakeBoss1();
+        Sce()->beginRoomJump(0x501, BossRoomPos, BossRoomAng.y, 0, m_IsFadeOut ? 0 : 0x80000002, 1);
+        m_JumpTimer = 0;
+        m_State = STATE_JUMP_WAIT;
+    } else if (m_State == STATE_JUMP_WAIT) {
+        m_JumpTimer++;
+        if (m_JumpTimer >= 20) {
+            MakeBoss2();
+            Sce()->taskExec((void *)EventTask, this, -1);
+            m_State = STATE_BOSS;
+        }
+    }
+    Sce()->debugPrint("npc dead:%s", (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_R501_NO_NPC) ? "true" : "false");
+}
 
 void cR501::EventTask(cR501 *pRoom) {
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
@@ -1827,4 +1850,41 @@ void cR501::VillagerTask(cR501 *pRoom) {
 /* does the camera look in this direction? GUESS: the name */
 inline bool isCameraAt(f32 ang) { return fabsf(Adjust_theta(CamWork()->m_Rot.y - ang)) < PI / 2.0f; }
 
-INCLUDE_ASM(MoveScroll__5cR501);
+void cR501::MoveScroll() {
+    cPlBase *player = Getplayer();
+    f32 y = capVu0Sin(getTurnAngle(m_Pitch)) * ShipPitch1 + capVu0Sin(getTurnAngle(m_Pitch * 3.0f)) * ShipPitch2;
+    if (m_pShip) {
+        m_pShip->m_Ship.m_Height = y;
+    }
+    for (int i = 0; i < SKY_NUM && m_pSky[i]; i++) {
+        m_pSky[i]->m_pPos->x = player->m_pPos->x;
+        m_pSky[i]->m_pPos->z = player->m_pPos->z;
+    }
+    f32 min = -275.0f;
+    f32 max = 275.0f;
+    if (isCameraAt(PI)) {
+        min = -150.0f;
+        max = 400.0f;
+    }
+    if (isCameraAt(0.0f)) {
+        min -= 125.0f;
+        max -= 125.0f;
+    }
+    for (int i = 0; i < LAYER_NUM; i++) {
+        f32 z = m_LayerZ[i] + fpuRemainder(m_ScrollZ, 550.0f);
+        if (z < min) {
+            z += 550.0f;
+        } else if (z > max) {
+            z -= 550.0f;
+        }
+        for (int j = 0; j < LAYER_PIECE_NUM && m_pLayer[i][j]; j++) {
+            cObj *piece = m_pLayer[i][j];
+            piece->m_pPos->z = z;
+            if (bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_SWING)) {
+                piece->m_pPos->y = y;
+            } else {
+                piece->m_pPos->y = 0.0f;
+            }
+        }
+    }
+}

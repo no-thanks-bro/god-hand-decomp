@@ -181,15 +181,16 @@ def signed(w):
     return (w & 0xFFFF ^ 0x8000) - 0x8000
 
 
-def once(lines, prefix):
-    """The assembly of the inline functions or the virtual tables: each one in the section that the compiler gives it."""
+def once(lines, prefix, owner=None):
+    """The assembly of the inline functions or the virtual tables: each one in the section that the compiler gives it.
+    owner: {label of a jump table: its inline function}, the section has the function's name."""
     out, name = [], None
     flags = 'ax' if prefix.endswith('.t.') else 'aw'
     for x in lines:
         w = x.split()
         if w and w[0] in ('glabel', 'weaklabel', 'dlabel', 'weakdlabel') and not name:
             name = w[1]
-            out += ['', '.section "%s%s", "%s"' % (prefix, name, flags), '.align 3' if flags == 'ax' else '']
+            out += ['', '.section "%s%s", "%s"' % (prefix, (owner or {}).get(name, name), flags), '.align 3' if flags == 'ax' else '']
         if name:
             out.append(x.strip() if x.startswith('.align') else x)
         if w and w[0] in ('endlabel', 'enddlabel') and w[1] == name:
@@ -487,11 +488,11 @@ def inline(e, unit, read, partial, say):
         elif kind == 'd.' and n not in unit['tables']:
             raise Error('the source gives a virtual table that the game does not have: %s' % n)
         elif kind == 'r.':                              # the jump tables of an inline function
-            if n in unit['once']:
+            if n not in theirs and n in unit['once']:
                 e.drop(i)
             elif n not in theirs:
                 raise Error('the source gives jump tables of an inline function that the game does not have: %s' % n)
-            elif not partial:
+            elif not partial and not unit.get('place'):
                 raise Error('the jump tables of %s have no place in a complete file yet (the row `inline` of config/module_sections.csv)' % n)
         elif kind not in ('t.', 'd.'):
             raise Error('unknown section %s' % e.name[i])
@@ -650,6 +651,9 @@ def without_data(e):
         e.sh[i][5] = 0
         if i in e.rels:
             e.rels[i] = []
+    for i, n in enumerate(e.name):
+        if n.startswith('.gnu.linkonce.r.'):            # empty now: the linker would take it in place of the game's
+            e.drop(i)
 
 
 def fits(e, unit, bytes_of):
