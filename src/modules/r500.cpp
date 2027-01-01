@@ -15,6 +15,12 @@
 #include "setScrollFlagScrollLayer.h"
 #include "vec.h"
 
+/* layers of the scenery */
+enum {
+    LAYER_NORMAL = 10,
+    LAYER_EVENT = 11 /* only there until the scene of the game was shown */
+};
+
 /* the areas of the room */
 enum {
     AT_EVENT = 0,
@@ -78,8 +84,8 @@ void cR500::QuoitsEventTask() {
     }
     Sce()->waitEventStartOk();
     Event.playStartWait(0x5D);
-    displayScrollLayer(11, false);
-    displayScrollLayer(10, true);
+    displayScrollLayer(LAYER_EVENT, false);
+    displayScrollLayer(LAYER_NORMAL, true);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EVENT;
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->exit();
@@ -142,7 +148,7 @@ void cR500::QuoitsEventEnemy() {
             break;
         }
     }
-    g_SceAt.SetDisable(2);
+    g_SceAt.SetDisable(AT_ENEMY);
     em0.setGoto(em0.getPos(), EM00_GOTO_2, 0, 999999.9f);
     em2.setGoto(em2.getPos(), EM00_GOTO_2, 0, 999999.9f);
     while (1) {
@@ -169,8 +175,8 @@ void cR500::QuoitsEventEnemy() {
 void cR500::QuoitsEventSuccess() {
     Sce()->waitEventStartOk();
     Event.playStartWait(0x5E);
-    displayScrollLayer(11, false);
-    displayScrollLayer(10, true);
+    displayScrollLayer(LAYER_EVENT, false);
+    displayScrollLayer(LAYER_NORMAL, true);
     cEmWrap human(10);
     human.release();
     cVec pos;
@@ -191,7 +197,7 @@ void cR500::QuoitsEventSuccess() {
 void cR500::QuoitsEventFailed() {
     Sce()->waitEventStartOk();
     Event.playStartWait(0x5F);
-    displayScrollLayer(11, false);
-    displayScrollLayer(10, true);
+    displayScrollLayer(LAYER_EVENT, false);
+    displayScrollLayer(LAYER_NORMAL, true);
     Sce()->exit();
 }

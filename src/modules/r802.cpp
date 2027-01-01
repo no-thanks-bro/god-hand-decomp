@@ -19,6 +19,12 @@
 #include "types.h"
 #include "vec.h"
 
+/* layers of the scenery that the player runs into */
+enum {
+    COLL_LAYER_DOOR_1ST = 1,
+    COLL_LAYER_DOOR_2ND = 2
+};
+
 /* two battles, one in each part of the room; behind each of them a door with two wings opens */
 class cR802 {
 public:
@@ -134,7 +140,7 @@ void cR802::checkBattle1stArea() {
     }
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    g_CollScr.SetLayerCollEnable(1, false);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_DOOR_1ST, false);
     Sce()->exit();
 }
 
@@ -152,7 +158,7 @@ void cR802::startBattle2ndArea() {
 }
 
 void cR802::checkBattle2ndArea() {
-    g_CollScr.SetLayerCollEnable(1, true);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_DOOR_1ST, true);
     Sce()->sleep(30);
     int emNo[] = {8, 9, 10, 13, 11, 14, 12, 15};
     u32 i;
@@ -214,7 +220,7 @@ void cR802::checkBattle2ndArea() {
     }
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    g_CollScr.SetLayerCollEnable(2, false);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_DOOR_2ND, false);
     Event.playStartWait(0x31);
     Sce()->exit();
 }
@@ -241,5 +247,5 @@ void cR802::initAfter2ndArea() {
         subR1.setReverse(true);
         subL1.setReverse(true);
     }
-    g_CollScr.SetLayerCollEnable(2, false);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_DOOR_2ND, false);
 }

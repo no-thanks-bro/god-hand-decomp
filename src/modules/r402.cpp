@@ -14,6 +14,12 @@
 #include "rnd.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_GOTO = 0, /* where the three from the door go first */
+    AT_MESS = 1
+};
+
 /* the texts of the room */
 enum {
     MESS_TRAPPED = 0x1000
@@ -50,7 +56,7 @@ void R402Init() {
     if (pScr) {
         pScr->m_OtOffset = -4;
     }
-    g_SceAt.AtDataSet_exec(1, -1, (void *)taskMess, 0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(AT_MESS, -1, (void *)taskMess, 0, AREA_TRG_NONE);
 }
 
 void R402Move() {
@@ -90,7 +96,7 @@ void cR402::checkEmSetG0() {
     em2.setAlphaMode(false);
     Sce()->sleep(10);
     cVec pos;
-    g_SceAt.getCenterPos(0, pos);
+    g_SceAt.getCenterPos(AT_GOTO, pos);
     Sce()->sleep((irand() & 7) + 2);
     em0.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
     Sce()->sleep((irand() & 7) + 2);

@@ -73,6 +73,8 @@ public:
     /* size 0x48 */
 };
 
+enum { LAYER_FLOOR = 5 }; /* the layer of its pieces */
+
 enum {
     AT_ROOM = 0,
     AT_FLOOR0 = 1,
@@ -111,7 +113,7 @@ cR505::cR505() {
     g_SceAt.SetDisable(AT_FLOOR2);
     int num = 0;
     for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
-        if ((*p)->m_Layer != 5) {
+        if ((*p)->m_Layer != LAYER_FLOOR) {
             continue;
         }
         m_pFloor[num++] = *p;
@@ -325,8 +327,8 @@ void cR505::HoleTask(cR505 *pRoom) {
     pRoom->m_pBall->m_Speed = cVec(*(const cVec *)V0001);
     Sce()->sleep(15);
     cOmb0 *ball = pRoom->m_pBall;
-    ball->setLayerDisplay(0, false);
-    ball->setLayerDisplay(64, true);
+    ball->setLayerDisplay(cOmb0::LAYER_CLOSED, false);
+    ball->setLayerDisplay(cOmb0::LAYER_OPEN, true);
     ball->m_Rno1 = cOmb0::R1_OPEN;
     cEmWrap em(0);
     g_EmSet.setEm(em.m_No);

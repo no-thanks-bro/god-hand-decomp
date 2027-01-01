@@ -40,10 +40,10 @@ void R04fInit() {
         g_CollScr.SetLayerCollEnable(1, false);
         g_CollScr.SetLayerCollEnable(2, false);
         g_CollScr.SetLayerCollEnable(3, false);
-        g_CollScr.SetLayerCollEnable(4, false);
-        g_CollScr.SetLayerCollEnable(5, false);
-        g_CollScr.SetLayerCollEnable(6, false);
-        displayScrollLayer(4, false);
+        g_CollScr.SetLayerCollEnable(ColiseumBattle::COLL_LAYER_STAND, false);
+        g_CollScr.SetLayerCollEnable(ColiseumBattle::COLL_LAYER_BOX, false);
+        g_CollScr.SetLayerCollEnable(ColiseumBattle::COLL_LAYER_DRUM, false);
+        displayScrollLayer(ColiseumBattle::LAYER_STAND, false);
         Sce()->taskExec(R04f_ChkSpDie, -1);
     }
 }

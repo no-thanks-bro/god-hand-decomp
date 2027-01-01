@@ -19,6 +19,17 @@
 #include "Sys.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_OPENING = 0
+};
+
+/* layers of the scenery */
+enum {
+    LAYER_OLIVIA_0 = 30, /* what she wears */
+    LAYER_OLIVIA_1 = 31
+};
+
 class cR806 {
 public:
     static void checkEvent32();
@@ -41,11 +52,11 @@ void R806Init() {
         Sce()->taskExec(cR806::checkBattle, -1);
     }
     if (CoreSave.GetOliviaCostumeNo() == 0) {
-        displayScrollLayer(30, true);
-        displayScrollLayer(31, false);
+        displayScrollLayer(LAYER_OLIVIA_0, true);
+        displayScrollLayer(LAYER_OLIVIA_1, false);
     } else {
-        displayScrollLayer(30, false);
-        displayScrollLayer(31, true);
+        displayScrollLayer(LAYER_OLIVIA_0, false);
+        displayScrollLayer(LAYER_OLIVIA_1, true);
     }
 }
 
@@ -53,11 +64,11 @@ void R806Move() {
 }
 
 void cR806::checkEvent32() {
-    while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_OPENING, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
-    displayScrollLayer(30, false);
-    displayScrollLayer(31, false);
+    displayScrollLayer(LAYER_OLIVIA_0, false);
+    displayScrollLayer(LAYER_OLIVIA_1, false);
     Event.playStartWait(0x32);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
     CoreSave.m_pSave->m_Flag |= CORE_SAVE::FLAG_R806_OPENING;
@@ -71,11 +82,11 @@ void cR806::checkEvent32() {
 
 void cR806::checkBattle() {
     if (CoreSave.GetOliviaCostumeNo() == 0) {
-        displayScrollLayer(30, true);
-        displayScrollLayer(31, false);
+        displayScrollLayer(LAYER_OLIVIA_0, true);
+        displayScrollLayer(LAYER_OLIVIA_1, false);
     } else {
-        displayScrollLayer(30, false);
-        displayScrollLayer(31, true);
+        displayScrollLayer(LAYER_OLIVIA_0, false);
+        displayScrollLayer(LAYER_OLIVIA_1, true);
     }
     Snd.SetBgmState(BGM_STATE_1);
     SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);

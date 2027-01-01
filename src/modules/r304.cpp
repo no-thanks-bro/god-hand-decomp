@@ -25,7 +25,8 @@
 
 /* the ways out of the room */
 enum {
-    JUMP_DOOR = 1
+    JUMP_DOOR = 1,
+    JUMP_BACK = 2 /* to r301 */
 };
 
 /* the texts of the room */
@@ -107,7 +108,7 @@ void R304Init() {
     cOm53 *lift = (cOm53 *)CreateObj(OBJ_ID_OM53, OBJ_ID_NONE);
     Room()->m_pLift = lift;
     g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_DOOR));
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(2));
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_BACK));
     g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskLockedDoor, 0, AREA_TRG_NONE);
     Sce()->taskExec(taskCountDead, -1);
     Sce()->taskExec(taskCheckStart, -1);

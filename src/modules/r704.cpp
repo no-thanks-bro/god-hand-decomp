@@ -13,6 +13,11 @@
 #include "objId.h"
 #include "Sys.h"
 
+/* the free words of the room */
+enum {
+    FREE_BATTLE = 0 /* the boss was there once */
+};
+
 class cR704 {
 };
 
@@ -34,7 +39,7 @@ static void taskBattle();
 
 void R704Init() {
     pRoom = new cR704;
-    g_RoomSave.getFree(0) = 0;
+    g_RoomSave.getFree(FREE_BATTLE) = 0;
     getCockpit()->m_BossBar.roomInit();
     Sce()->taskExec(taskOpening, -1);
 }
@@ -68,11 +73,11 @@ static void taskClear() {
 }
 
 static void taskBattle() {
-    if (g_RoomSave.getFree(0)) {
+    if (g_RoomSave.getFree(FREE_BATTLE)) {
         Sce()->exit();
         return;
     }
-    g_RoomSave.getFree(0) = 1;
+    g_RoomSave.getFree(FREE_BATTLE) = 1;
     Snd.SetBgmState(BGM_STATE_1);
     Sce()->sleep(1);
     cEmWrap boss(0);

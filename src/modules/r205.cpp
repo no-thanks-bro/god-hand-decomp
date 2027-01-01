@@ -26,6 +26,12 @@
 #include "types.h"
 #include "vec.h"
 
+/* layers of the scenery that the player runs into */
+enum {
+    COLL_LAYER_OPEN = 1, /* the side room is open */
+    COLL_LAYER_CLOSED = 2
+};
+
 /* the ways out of the room */
 enum {
     JUMP_DOOR = 1
@@ -184,8 +190,8 @@ static void taskLever() {
     u32 i;
     cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("lv_01");
     cOmBase *door = objbaseArray.SearchOM("dr_01");
-    g_CollScr.SetLayerCollEnable(2, true);
-    g_CollScr.SetLayerCollEnable(1, false);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_CLOSED, true);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_OPEN, false);
     if (!lever) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LEVER;
     }
@@ -232,8 +238,8 @@ static void taskLever() {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LEVER;
-    g_CollScr.SetLayerCollEnable(2, false);
-    g_CollScr.SetLayerCollEnable(1, true);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_CLOSED, false);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_OPEN, true);
     Sce()->exit();
 }
 

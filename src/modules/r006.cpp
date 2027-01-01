@@ -16,6 +16,12 @@
 #include "types.h"
 #include "vec.h"
 
+/* layers of the scenery */
+enum {
+    LAYER_SLOT1 = 2, /* what belongs to the one or the other machine */
+    LAYER_SLOT2 = 220
+};
+
 /* the texts of the room */
 enum {
     MESS_KEEPER = 0x1002
@@ -45,7 +51,7 @@ void R006Init() {
     getCockpit()->m_Item.setTicketNum(CoreSave.getCasinoTicketNum());
     hideLayers();
     if (Sys.m_Language == cSys::LANGUAGE_JP) {
-        displayScrollLayer(220, false);
+        displayScrollLayer(LAYER_SLOT2, false);
         cEmWrap em(0);
         g_EmSet.setEm(0);
         em.SetVitalMax(10000);
@@ -58,7 +64,7 @@ void R006Init() {
         g_SceAt.addUnitData(&Room()->m_KeeperMess, SCE_PRIORITY_1, 0, -1);
         initSlot1();
     } else {
-        displayScrollLayer(2, false);
+        displayScrollLayer(LAYER_SLOT1, false);
         g_SceAt.SetDisable(2);
         initSlot2();
     }

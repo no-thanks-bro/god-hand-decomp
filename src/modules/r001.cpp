@@ -24,9 +24,16 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_HIGH_ROLLER = 2
+};
+
 /* the texts of the room */
 enum {
     MESS_TICKET = 0x1002, /* what a ticket is for */
+    MESS_BIG_MISTAKE = 0x1003,
+    MESS_HIGH_ROLLER = 0x1004, /* only for a player with enough gold */
     MESS_PRIZE = 0x1005, /* what the slot machines give */
     MESS_SOLD_OUT_WAIT = 0x1006,
     MESS_SOLD_OUT = 0x1007,
@@ -334,7 +341,7 @@ static void taskFight() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     ems[EM_FIGHT].setSuspend(false);
     Sce()->setCam("A00");
-    Sce()->execUpCut(0x1003, (const char *)0, false, 0, 1);
+    Sce()->execUpCut(MESS_BIG_MISTAKE, (const char *)0, false, 0, 1);
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     Sce()->sleep(15);
     Sce()->beginKurohukuBattle();
@@ -356,7 +363,7 @@ static void taskDoor() {
         }
         em.setSuspend(false);
         Sce()->setCam("A00");
-        Sce()->execUpCut(0x1004, (const char *)0, false, 0, 1);
+        Sce()->execUpCut(MESS_HIGH_ROLLER, (const char *)0, false, 0, 1);
         if (pItem) {
             pItem->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         }
@@ -364,7 +371,7 @@ static void taskDoor() {
         Sce()->endSoftEvent();
         Sce()->exit();
     }
-    Sce()->beginRoomJump(2, DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
+    Sce()->beginRoomJump(JUMP_HIGH_ROLLER, DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
     Sce()->exit();
 }
 

@@ -12,6 +12,11 @@
 #include "cSnd.h"
 #include "objId.h"
 
+/* the areas of the room */
+enum {
+    AT_OPENING = 0
+};
+
 class cR401 {
 public:
     static void checkBattle();
@@ -42,7 +47,7 @@ void cR401::checkBattle() {
     cEmWrap em1(1);
 
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
-        while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
+        while (g_SceAt.isHit(AT_OPENING, SCE_HIT_IN) != 1) {
             em2.setMutekiTimer(2.0f);
             Sce()->sleep(1);
         }

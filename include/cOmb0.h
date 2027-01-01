@@ -20,6 +20,11 @@ public:
         R1_OPEN,
         R1_STAY
     };
+    /* the layers of the meshes */
+    enum {
+        LAYER_CLOSED = 0,
+        LAYER_OPEN = 64
+    };
 
     cOmb0();
     virtual ~cOmb0();

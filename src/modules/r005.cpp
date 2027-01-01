@@ -9,6 +9,11 @@
 #include "Slot2.h"
 #include "types.h"
 
+/* the areas of the room */
+enum {
+    AT_SLOT = 0
+};
+
 /* a slot machine of the casino */
 class cR005 : public Slot2 {
 };
@@ -24,7 +29,7 @@ void R005Init() {
     getCockpit()->m_Item.LoadTicket();
     getCockpit()->m_Item.setTicketNum(0);
     getCockpit()->m_Item.setTicketNum(CoreSave.getCasinoTicketNum());
-    g_SceAt.SetEnable((u16)0);
+    g_SceAt.SetEnable(AT_SLOT);
     hideLayers();
     initSlot();
 }

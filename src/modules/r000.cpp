@@ -33,6 +33,18 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 2,
+    JUMP_WARM_UP_OUT = 4 /* the player stands outside the room again */
+};
+
+/* layers of the scenery */
+enum {
+    LAYER_BEFORE_CLEAR = 12, /* the game was not finished yet */
+    LAYER_AFTER_CLEAR = 13
+};
+
 /* the texts of the room */
 enum {
     MESS_ASK_TICKET = 0x101C, /* gets rid of the prize tickets */
@@ -142,11 +154,11 @@ void R000Init() {
     g_SceAt.SetEnable(AT_WARM_UP);
     g_SceAt.AtDataSet_exec(AT_WARM_UP, -1, (void *)taskWarmUp, 0, AREA_TRG_NONE);
     if (!bitCk(&Sys.m_Flag584, cSys::FLAG584_CLEAR)) {
-        displayScrollLayer(12, true);
-        displayScrollLayer(13, false);
+        displayScrollLayer(LAYER_BEFORE_CLEAR, true);
+        displayScrollLayer(LAYER_AFTER_CLEAR, false);
     } else {
-        displayScrollLayer(12, false);
-        displayScrollLayer(13, true);
+        displayScrollLayer(LAYER_BEFORE_CLEAR, false);
+        displayScrollLayer(LAYER_AFTER_CLEAR, true);
     }
     g_SceAt.SetEnable(AT_BONUS);
     g_SceAt.AtDataSet_exec(AT_BONUS, -1, (void *)taskBonus, 0, AREA_TRG_NONE);
@@ -234,7 +246,7 @@ static void taskTicketDoor() {
         getCockpit()->m_Item.setTicketNum(num);
         g_SceAt.AtDataReset(g_SceAt.getUnit(AT_TICKET_0));
         g_SceAt.AtDataReset(g_SceAt.getUnit(AT_TICKET_1));
-        Door.getJumpData(2, 0, DOOR_FADE_BLACK, false, 0);
+        Door.getJumpData(JUMP_EXIT, 0, DOOR_FADE_BLACK, false, 0);
         Door.setDoorJump();
         Sce()->exit();
         break;
@@ -384,7 +396,7 @@ static void taskLeaveWarmUp() {
         g_SkillList.RenewList(cSkillListManager::LIST_COMBO_SET);
         g_CasinoWork.ResetWarmUpRoom();
         getCockpit()->m_PlBar.initData();
-        Sce()->beginRoomJump(4, DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
+        Sce()->beginRoomJump(JUMP_WARM_UP_OUT, DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
         cEmWrap em(2);
         bitOff(Sys.m_RoomWorkFlag, BIT_WARM_UP);
         em.release();

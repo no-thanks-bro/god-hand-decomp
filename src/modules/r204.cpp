@@ -27,6 +27,7 @@
 
 /* layers of the scenery */
 enum {
+    LAYER_DUMMY = 1,
     LAYER_BOX = 2
 };
 
@@ -104,7 +105,7 @@ void R204Init() {
         pole->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
     }
     g_DataManager.loadWait(OBJ_ID_OMBB, RoomHeap, true);
-    displayScrollLayer(1, true);
+    displayScrollLayer(LAYER_DUMMY, true);
     g_SceAt.AtDataSet_exec(AT_TO_BOMB, -1, (void *)taskPartBomb, (void *)0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_TO_BOMB_BACK, -1, (void *)taskPartBomb, (void *)1, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_TO_BOX, -1, (void *)taskPartBox, (void *)0, AREA_TRG_NONE);
@@ -132,12 +133,12 @@ static void taskPartBomb(void *arg) {
         if (body) {
             body->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
-        displayScrollLayer(1, true);
+        displayScrollLayer(LAYER_DUMMY, true);
     } else {
         if (body) {
             body->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
-        displayScrollLayer(1, false);
+        displayScrollLayer(LAYER_DUMMY, false);
     }
     if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BATTLE) {
         g_SceAt.SetDisable(AT_BOMB);

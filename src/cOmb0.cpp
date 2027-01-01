@@ -44,8 +44,8 @@ int cOmb0::Initialize() {
     m_BrakeRate = 0.036f;
     m_IsColl = 0;
     m_Rno1 = R1_ROLL;
-    setLayerDisplay(0, true);
-    setLayerDisplay(64, false);
+    setLayerDisplay(LAYER_CLOSED, true);
+    setLayerDisplay(LAYER_OPEN, false);
     m_IsRollSe = 0;
     return 1;
 }

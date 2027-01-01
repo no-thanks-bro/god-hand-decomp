@@ -15,6 +15,11 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_GONDOLA = 7
+};
+
 /* sounds of SE_BLK_ROOM. GUESS: the names */
 enum {
     SE_GONDOLA = 0x10E
@@ -39,7 +44,7 @@ void R800Init() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
         Sce()->taskExec(cR800::startEvent8B, -1);
     }
-    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(7), -1, (void *)cR800::execGondola, 0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_GONDOLA), -1, (void *)cR800::execGondola, 0, AREA_TRG_NONE);
 }
 
 void R800Move() {

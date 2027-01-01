@@ -17,6 +17,11 @@
 #include "types.h"
 #include "vec.h"
 
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 1
+};
+
 /* the areas of the room */
 enum {
     AT_EXIT_0 = 0,
@@ -63,7 +68,7 @@ void R603Init() {
     g_SceAt.AtDataSet_exec(AT_GATE, -1, (void *)taskGate, 0, AREA_TRG_NONE);
     Sce()->taskExec(taskExit, -1);
     Sce()->taskExec(taskBattle, -1);
-    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     Sce()->SetRoomExitFunc((void *)R603End, 0);
 }
 
@@ -107,7 +112,7 @@ static void taskGate() {
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_UNLOCK, -1, -1, 0, 0);
     Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
     CoreSave.setKeyNum(CoreSave.getKeyNum() - 1);
-    g_SceAt.SetDisable(1);
+    g_SceAt.SetDisable(AT_GATE);
     cOl26 *gate = (cOl26 *)objbaseArray.SearchOM("gate");
     if (gate) {
         gate->setOpen();
@@ -123,8 +128,8 @@ static void taskExit() {
     while (!g_SceAt.isHit(AT_EXIT_0, SCE_HIT_IN) && !g_SceAt.isHit(AT_EXIT_1, SCE_HIT_IN) && !g_SceAt.isHit(AT_EXIT_2, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
-    g_SceAt.SetDisable((u16)0);
+    g_SceAt.SetDisable(AT_EXIT_0);
     Event.playStartWait(0x6F);
-    Sce()->beginRoomJump(1, 0, 0, 0);
+    Sce()->beginRoomJump(JUMP_EXIT, 0, 0, 0);
     Sce()->exit();
 }

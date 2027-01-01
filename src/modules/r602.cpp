@@ -9,6 +9,11 @@
 #include "cSnd.h"
 #include "setScrollFlagScrollLayer.h"
 
+/* layers of the scenery */
+enum {
+    LAYER_END_GATE = 1
+};
+
 /* a battle with one enemy, a scene before it and a scene after it */
 class cR602 {
 };
@@ -45,7 +50,7 @@ static void taskBattle() {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
         SaveManager()->setCheckPoint(false, 0, 0);
     }
-    displayScrollLayer(1, false);
+    displayScrollLayer(LAYER_END_GATE, false);
     cEmWrap boss(0);
     while (boss.isDead() != 1) {
         Sce()->sleep(1);

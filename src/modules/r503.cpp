@@ -26,6 +26,7 @@ enum {
 
 /* the ways out of the room */
 enum {
+    JUMP_RETURN = 1, /* where the player comes out of r509 */
     JUMP_DOOR = 2
 };
 
@@ -77,7 +78,7 @@ cR503::cR503() {
         Sce()->taskExec(KeyTask, -1);
     }
     Sce()->taskExec(Trig2Task, -1);
-    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_RETURN));
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOOR_OPEN)) {
         g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)DoorTask, this, AREA_TRG_NONE);
     }

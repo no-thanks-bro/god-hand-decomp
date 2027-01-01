@@ -19,6 +19,12 @@
 #include "Sys.h"
 #include "vec.h"
 
+/* layers of the scenery */
+enum {
+    LAYER_SLOPE = 1,
+    LAYER_NO_SLOPE = 2 /* what stands there before */
+};
+
 /* the battle on the slope: at half of his strength the enemy ends it, and the way out opens */
 class cR406 {
 public:
@@ -53,7 +59,7 @@ void cR406::checkBattle() {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
         SaveManager()->setCheckPoint(false, 0, 0);
     }
-    displayScrollLayer(1, false);
+    displayScrollLayer(LAYER_SLOPE, false);
     Snd.SetBgmState(BGM_STATE_1);
     cEmWrap boss(0);
     while (boss.GetVital() > boss.GetVitalMax() / 2) {
@@ -74,10 +80,10 @@ void cR406::checkBattle() {
     getCockpit()->m_BossBar.m_Flag &= ~cCockBossBar::FLAG_SHOW;
     Event.playStartWait(0x18);
     Snd.SetBgmState(BGM_STATE_0);
-    displayScrollLayer(2, false);
+    displayScrollLayer(LAYER_NO_SLOPE, false);
     cObj *slope0 = scrArray.SearchScroll("Slope0");
     cObj *slope1 = scrArray.SearchScroll("Slope1");
-    displayScrollLayer(1, true);
+    displayScrollLayer(LAYER_SLOPE, true);
     if (slope0 && slope1) {
         cOmSub sub0;
         cOmSub sub1;

@@ -87,8 +87,9 @@
   Next: bits of `cSys::m_Flag58c` as numbers in `cSeData` (the highest bit is number 0: `cSys::NO58C_...`), `m_Flag` 0x1000, 0x2000, 0x4000 of `espBase` in `espWork` and `espStrip`, `m_SetFlag` 0xB in `cSeData`, `KEY_INFO` in `cCockRoulette`,
   then `pl00`, `cSnd`. The list: `grep -rnE '(&|\|=|&=|\|) ?~?\(?0x[0-9A-Fa-f]+' src include` without the masks that only cut a number.
 - **Rooms** (1 January 2027). Done for all rooms: the texts (`MESS_...`, read from the second part "MSD" of `rXXX.dat`), those of the system (`cMessage::TEXT_...`), the sounds (`SE_ROOM_...` in `cSnd.h`; `SE_BLK_2` is `SE_BLK_ROOM`,
-  the file with the number of the room, `SE_BLK_0` is `SE_BLK_CORE`, the file "core"), fades, flags of doors and sub screens. Areas `AT_...`, ways `JUMP_...`, layers `LAYER_...`: r100 to r105, r200, r203, r204, r205, r300, r302 to r304,
-  r403, r500, r503, r506, r507, r509, r603, r605, r801, r803 to r805.
-  Open: areas and layers of r000, r006, r04f, r206, r401, r402, r405, r406, r408, r504, r508, r702, r800, r802, r806 (30 and 31 as in r801: what Olivia wears), layer 1 of r100, r203, r204, r801; the steps (`case` and `setRno`) of
-  r020 (title and logos: 10, 20, 30 begin a branch), r021 and r022, r305, r301CannonGame, r700, r701, r702; `getFree(0)` of r202; the flags 1 to 4 of r601; `setRno(.., 3, ..)` of `cOmbd` in r200 and `cOmbb` in r204;
+  the file with the number of the room, `SE_BLK_0` is `SE_BLK_CORE`, the file "core"), fades, flags of doors and sub screens. Areas `AT_...`, ways `JUMP_...`, layers `LAYER_...`, `COLL_LAYER_...`: all rooms.
+  The data of a room says what they are (`rXXX.dat`): "SCA" the areas (16 bytes, then `cSceAtUnit`, 0x9C each), "JMP" the ways with room and door (`SCE_JUMP_FILE`), "SCP" / "SCR" the pieces of the scenery with name and layer
+  (`MESH_INFO`), "AKT" / "AKG" the same for what one runs into (`AKG_FACE`, `AK_HIT_INFO`). Left as numbers, no piece has them: layers 10 and 11 of r000, 1 of r100; COLL 1 to 3 of r04f (pieces `_001_0` ..); 2 of `om095` in r102; the area 2 of r006 (only the Japanese version has it).
+  Open: the steps (`case` and `setRno`) of
+  r020 (title and logos: 10, 20, 30 begin a branch), r021 and r022, r305, r301CannonGame, r700, r701, r702; the flags 1 to 4 of r601; `setRno(.., 3, ..)` of `cOmbd` in r200 and `cOmbb` in r204;
   `SetRaderType(3)`, `(4)` (`cCockRader::MARK_...`; does its header add functions to a room?); `OnScroll(0x18)` in r801; the objects 0x905, 0x911, 0x919, 0x9C2, 0xA5x of `setDropItem`. The sounds 50 to 60 are those of the scenes, in each room others: no names.

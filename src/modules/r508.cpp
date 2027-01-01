@@ -8,6 +8,11 @@
 #include "cScenario.h"
 #include "cSceAtManager.h"
 
+/* the areas of the room */
+enum {
+    AT_EXIT = 0
+};
+
 /* two parts of a bridge: when the first one moves, the second one goes down too */
 class cR508 {
 public:
@@ -81,7 +86,7 @@ void cR508::checkBridge() {
 }
 
 void cR508::ShipCheckTask() {
-    while (!g_SceAt.isHit(0, SCE_HIT_IN)) {
+    while (!g_SceAt.isHit(AT_EXIT, SCE_HIT_IN)) {
         Sce()->sleep(1);
     }
     Sce()->waitEventStartOk();

@@ -28,7 +28,9 @@ enum {
 
 /* layers of the scenery */
 enum {
-    LAYER_BATTLE = 3
+    LAYER_OUTSIDE = 2,
+    LAYER_BATTLE = 3,
+    LAYER_FLOOR = 11
 };
 
 class cR104 {
@@ -59,7 +61,7 @@ void R104Init() {
         g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
         g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT_E3));
         pRoom->m_JumpPoint = JUMP_EXIT;
-        displayScrollLayer(2, false);
+        displayScrollLayer(LAYER_OUTSIDE, false);
         getCockpit()->m_BossBar.roomInit();
     } else {
         g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
@@ -68,7 +70,7 @@ void R104Init() {
     }
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(pRoom->m_JumpPoint));
     displayScrollLayer(LAYER_BATTLE, false);
-    displayScrollLayer(11, false);
+    displayScrollLayer(LAYER_FLOOR, false);
     Snd.SetBgmState(BGM_STATE_1);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;

@@ -18,6 +18,7 @@
 
 /* layers of the scenery */
 enum {
+    LAYER_OPENING = 1,
     LAYER_BATTLE = 2,
     LAYER_END = 3,
     LAYER_OLIVIA_0 = 30, /* what she wears */
@@ -81,7 +82,7 @@ void cR801::checkBattle() {
         displayScrollLayer(LAYER_OLIVIA_0, false);
         displayScrollLayer(LAYER_OLIVIA_1, true);
     }
-    displayScrollLayer(1, false);
+    displayScrollLayer(LAYER_OPENING, false);
     displayScrollLayer(LAYER_END, false);
     displayScrollLayer(LAYER_BATTLE, true);
     cEmWrap boss(0);
@@ -89,7 +90,7 @@ void cR801::checkBattle() {
         Sce()->sleep(1);
     }
     CoreSave.addKillEmNum();
-    displayScrollLayer(1, false);
+    displayScrollLayer(LAYER_OPENING, false);
     displayScrollLayer(LAYER_END, true);
     displayScrollLayer(LAYER_BATTLE, false);
     Event.playStartWait(0x34);

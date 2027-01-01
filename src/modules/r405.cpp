@@ -24,6 +24,22 @@
 #include "types.h"
 #include "vec.h"
 
+/* the layers of a gondola */
+enum {
+    LAYER_GONDOLA_DOWN = 1,
+    LAYER_GONDOLA_UP = 2
+};
+
+/* the areas of the room */
+enum {
+    AT_EXIT = 0
+};
+
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 1
+};
+
 /* two gondolas with enemies, each let down by a lever; after eight dead enemies five more come through a gate */
 class cR405 {
 public:
@@ -75,7 +91,7 @@ void R405Init() {
     Room()->initGondola();
     Room()->initGate();
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_EVENT)) {
-        g_SceAt.AtDataSet_exec((u16)0, -1, (void *)cR405::startEvent4c, 0, AREA_TRG_NONE);
+        g_SceAt.AtDataSet_exec(AT_EXIT, -1, (void *)cR405::startEvent4c, 0, AREA_TRG_NONE);
     }
     Sce()->taskExec(cR405::ctrlEmSet, -1);
 }
@@ -87,8 +103,8 @@ void cR405::startEvent4c() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EVENT;
     g_EmSet.rewriteDataSet((void *)(Sys.m_pRoomHead[ROOM_HEAD_EM_SET] + (u32)Sys.m_pRoomHead));
     Event.playStartWait(0x4C);
-    g_SceAt.AtDataReset((u16)0);
-    Sce()->beginRoomJump(1, 0, 0, 0);
+    g_SceAt.AtDataReset(AT_EXIT);
+    Sce()->beginRoomJump(JUMP_EXIT, 0, 0, 0);
     Sce()->exit();
 }
 
@@ -196,10 +212,10 @@ void cR405::initGondola() {
         m_pLever1->setOpenCloseRot(0.17453292f, -1.5707964f);
         m_pGondola0->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         m_pGondola1->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
-        m_pGondola0->setMeshDispFromLayer(1, false);
-        m_pGondola0->setMeshDispFromLayer(2, true);
-        m_pGondola1->setMeshDispFromLayer(1, false);
-        m_pGondola1->setMeshDispFromLayer(2, true);
+        m_pGondola0->setMeshDispFromLayer(LAYER_GONDOLA_DOWN, false);
+        m_pGondola0->setMeshDispFromLayer(LAYER_GONDOLA_UP, true);
+        m_pGondola1->setMeshDispFromLayer(LAYER_GONDOLA_DOWN, false);
+        m_pGondola1->setMeshDispFromLayer(LAYER_GONDOLA_UP, true);
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GONDOLA0)) {
             Sce()->taskExec(checkGondola0Exec, -1);
             g_CollScr.SetCollEnable("brgha0", false);
@@ -234,8 +250,8 @@ void cR405::moveGondola(u32 no, u32 *ems, u32 num, bool atOnce) {
         g_CollScr.SetCollEnable("brgwa1", false);
         g_CollScr.SetCollEnable("brgha1", true);
     }
-    gondola->setMeshDispFromLayer(1, true);
-    gondola->setMeshDispFromLayer(2, false);
+    gondola->setMeshDispFromLayer(LAYER_GONDOLA_DOWN, true);
+    gondola->setMeshDispFromLayer(LAYER_GONDOLA_UP, false);
     cVec move(0.0f, -26.0f - gondola->getPos()->y, 0.0f);
     m_Sub.initMove1_pos(gondola, -1, 90, move, 0.2f, 0.2f);
     m_Sub.setVibration(8, 8, 2.0f, 0.5f, 2.0f);

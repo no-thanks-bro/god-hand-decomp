@@ -22,6 +22,7 @@
 
 /* the ways out of the room */
 enum {
+    JUMP_DOOR_1 = 1,
     JUMP_DOOR_2 = 2,
     JUMP_DOOR_3 = 3
 };
@@ -302,7 +303,7 @@ static void taskIn(int isBack) {
         Room()->m_Catapult[1].init(catapult_data[1]);
         bitOnTop(&Sys.m_RoomWorkFlag, WORK_FLAG_CATAPULT1_ON);
     }
-    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_DOOR_1));
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_UNLOCK_2)) {
         g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR_2), -1, (void *)taskLockedDoor2, 0, AREA_TRG_NONE);
     }

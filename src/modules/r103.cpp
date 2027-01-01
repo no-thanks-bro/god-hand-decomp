@@ -22,6 +22,24 @@
 #include "types.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_GOTO_0 = 0, /* the enemies that come in pairs go there */
+    AT_GOTO_1 = 1,
+    AT_LAST_GOTO_0 = 2, /* the last two */
+    AT_LAST_GOTO_1 = 3
+};
+
+/* the ways out of the room */
+enum {
+    JUMP_EXIT = 1
+};
+
+/* layers of the scenery */
+enum {
+    LAYER_BATTLE = 1
+};
+
 /* the texts of the room */
 enum {
     MESS_COSTUME = 0x1000,
@@ -145,7 +163,7 @@ static void taskOpening() {
 /* the battle: the enemies come two at a time */
 static void taskBattle() {
     Snd.SetBgmState(BGM_STATE_2);
-    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(1));
+    g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     Sce()->taskExec(taskGuard, -1);
     Sce()->sleep(30);
     cEmWrap em0(0);
@@ -153,8 +171,8 @@ static void taskBattle() {
     {
         cVec pos0;
         cVec pos1;
-        g_SceAt.getCenterPos(0, pos0);
-        g_SceAt.getCenterPos(1, pos1);
+        g_SceAt.getCenterPos(AT_GOTO_0, pos0);
+        g_SceAt.getCenterPos(AT_GOTO_1, pos1);
         u32 time = 0;
         cEmWrap em2(2);
         cEmWrap em3(3);
@@ -277,8 +295,8 @@ static void taskBattle() {
         em1.setSuspend(false);
         em0.setMutekiTimer(60.0f);
         em1.setMutekiTimer(60.0f);
-        g_SceAt.getCenterPos(2, pos0);
-        g_SceAt.getCenterPos(3, pos1);
+        g_SceAt.getCenterPos(AT_LAST_GOTO_0, pos0);
+        g_SceAt.getCenterPos(AT_LAST_GOTO_1, pos1);
         em0.setGoto(pos0, EM00_GOTO_3, 0, 150.0f);
         em1.setGoto(pos1, EM00_GOTO_3, 0, 150.0f);
         em0.setLockOff(false);
@@ -314,10 +332,10 @@ static void taskBattle() {
     f32 alpha = 1.0f;
     do {
         alpha -= 0.02f;
-        setAlphaScrollLayer(1, alpha);
+        setAlphaScrollLayer(LAYER_BATTLE, alpha);
         Sce()->sleep(1);
     } while (alpha > 0.1f);
-    displayScrollLayer(1, false);
-    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(1));
+    displayScrollLayer(LAYER_BATTLE, false);
+    g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     Sce()->exit();
 }

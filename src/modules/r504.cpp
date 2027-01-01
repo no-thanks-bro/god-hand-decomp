@@ -15,6 +15,11 @@
 #include "Sys.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_OPENING = 0
+};
+
 /* a battle with a boss, a scene before it and a scene after it */
 class cR504 {
 public:
@@ -52,7 +57,7 @@ void cR504::Move() {
 void cR504::BossControlTask() {
     cR504 *pRoom = Room();
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_OPENING)) {
-        while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
+        while (g_SceAt.isHit(AT_OPENING, SCE_HIT_IN) != 1) {
             Sce()->sleep(1);
         }
         Sce()->waitEventStartOk();

@@ -23,6 +23,11 @@
 #include "types.h"
 #include "vec.h"
 
+/* layers of the scenery that the player runs into */
+enum {
+    COLL_LAYER_GATE = 1
+};
+
 /* sounds of SE_BLK_ROOM. GUESS: the names */
 enum {
     SE_LEVER = 186
@@ -151,7 +156,7 @@ void R206Init() {
             Room()->m_pStatue[1]->setPos(SwitchPos0);
             Room()->m_pStatue[1]->setStop();
         }
-        g_CollScr.SetLayerCollEnable(1, false);
+        g_CollScr.SetLayerCollEnable(COLL_LAYER_GATE, false);
     }
     Sce()->taskExec(taskLever, -1);
 }
@@ -208,7 +213,7 @@ static void taskGate() {
         Sce()->exit();
         return;
     }
-    g_CollScr.SetLayerCollEnable(1, true);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_GATE, true);
     while (1) {
         bool isOn[2];
         isOn[0] = false;
@@ -255,7 +260,7 @@ static void taskGate() {
     Sce()->taskExec((void *)taskOpenGate, 0, -1);
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    g_CollScr.SetLayerCollEnable(1, false);
+    g_CollScr.SetLayerCollEnable(COLL_LAYER_GATE, false);
     if (Room()->m_pStatue[0]) {
         Room()->m_pStatue[0]->setStop();
     }

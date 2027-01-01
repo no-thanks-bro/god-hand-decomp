@@ -210,10 +210,10 @@ void ColiseumBattle::MoveBattle() {
         g_CollScr.SetLayerCollEnable(1, false);
         g_CollScr.SetLayerCollEnable(2, false);
         g_CollScr.SetLayerCollEnable(3, false);
-        g_CollScr.SetLayerCollEnable(4, false);
-        displayScrollLayer(4, false);
-        g_CollScr.SetLayerCollEnable(5, false);
-        g_CollScr.SetLayerCollEnable(6, false);
+        g_CollScr.SetLayerCollEnable(COLL_LAYER_STAND, false);
+        displayScrollLayer(LAYER_STAND, false);
+        g_CollScr.SetLayerCollEnable(COLL_LAYER_BOX, false);
+        g_CollScr.SetLayerCollEnable(COLL_LAYER_DRUM, false);
         (this->*InitTbl[m_Entry.m_No])();
         switch (m_Entry.m_No) {
         case 22:
@@ -221,8 +221,8 @@ void ColiseumBattle::MoveBattle() {
             break;
         case 18:
         case 43:
-            g_CollScr.SetLayerCollEnable(4, true);
-            displayScrollLayer(4, true);
+            g_CollScr.SetLayerCollEnable(COLL_LAYER_STAND, true);
+            displayScrollLayer(LAYER_STAND, true);
             break;
         }
         if (bitTest(m_Flag, NO_FENCE)) {

@@ -24,6 +24,13 @@
 #include "types.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_EVENT = 0,
+    AT_BRIDGE = 2,
+    AT_SWITCH = 3
+};
+
 /* a woman runs from four enemies who come one after the other; the bridge goes down behind her */
 class cR408 {
 public:
@@ -75,7 +82,7 @@ void cR408::roomExitFunc() {
 void cR408::checkEvent() {
     g_CollScr.SetCollEnable("crenpas", false);
     g_CollScr.SetCollEnable("hg_la3", true);
-    while (g_SceAt.isHit(0, SCE_HIT_IN) != 1) {
+    while (g_SceAt.isHit(AT_EVENT, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     while (!Sce()->isEventStartOk()) {
@@ -85,7 +92,7 @@ void cR408::checkEvent() {
     door->setOpenType(cOmDoor2::OPEN_DOWN);
     cEmWrap woman(EM_WOMAN);
     cVec pos;
-    g_SceAt.getCenterPos(3, pos);
+    g_SceAt.getCenterPos(AT_SWITCH, pos);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
     g_EmSet.setEm(woman.m_No);
@@ -114,19 +121,19 @@ void cR408::checkEvent() {
                 cEmWrap em(EmNo[i]);
                 if (g_EmManage.GetEm(em.m_No) && !em.isDead() && em.GetVital() > 0) {
                     cVec center;
-                    g_SceAt.getCenterPos(3, center);
+                    g_SceAt.getCenterPos(AT_SWITCH, center);
                     em.setGoto(center, EM00_GOTO_4, 0, 999999.9f);
                 }
             }
         }
         if (!woman.isDead()) {
-            if (g_SceAt.AtHitCheckNo(woman.getPos(), 2) == 1) {
+            if (g_SceAt.AtHitCheckNo(woman.getPos(), AT_BRIDGE) == 1) {
                 break;
             }
         } else {
             for (u32 i = 0; i < EM_NUM; i++) {
                 cEmWrap em(EmNo[i]);
-                if (g_EmManage.GetEm(em.m_No) && !em.isDead() && em.GetVital() > 0 && g_SceAt.AtHitCheckNo(em.getPos(), 2) == 1) {
+                if (g_EmManage.GetEm(em.m_No) && !em.isDead() && em.GetVital() > 0 && g_SceAt.AtHitCheckNo(em.getPos(), AT_BRIDGE) == 1) {
                     em.setMutekiTimer(5.0f);
                     enemy = g_EmManage.GetEm(em.m_No);
                     break;
@@ -211,7 +218,7 @@ void cR408::checkEventEmSet() {
                 next.setGoto(woman.getPos(), EM00_GOTO_15, 0, 999999.9f);
             } else if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BRIDGE)) {
                 cVec center;
-                g_SceAt.getCenterPos(3, center);
+                g_SceAt.getCenterPos(AT_SWITCH, center);
                 next.setGoto(center, EM00_GOTO_4, 0, 999999.9f);
             } else {
                 next.setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, 999999.9f);

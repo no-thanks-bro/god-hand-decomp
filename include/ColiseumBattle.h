@@ -96,6 +96,12 @@ public:
 /* GUESS: the names of the members, and of the functions but the first four */
 class ColiseumBattle : public ColiseumWork {
 public:
+    enum { /* things in the ring that only some battles have: the layer of the scenery, then those that one runs into */
+        LAYER_STAND = 4,
+        COLL_LAYER_STAND = 4,
+        COLL_LAYER_BOX = 5,
+        COLL_LAYER_DRUM = 6
+    };
     enum { /* m_State */
         STATE_BATTLE = 0,
         STATE_CLEAR = 1,

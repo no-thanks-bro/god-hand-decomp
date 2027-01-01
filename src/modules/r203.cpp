@@ -17,6 +17,12 @@
 #include "types.h"
 #include "vec.h"
 
+/* layers of the scenery */
+enum {
+    LAYER_AFTER = 1,
+    LAYER_BEFORE = 2 /* the battle is not won yet */
+};
+
 /* the ways out of the room */
 enum {
     JUMP_EXIT = 1
@@ -57,8 +63,8 @@ void R203Init() {
     Room() = new cR203;
     getCockpit()->m_MiddleBoss.roomInit();
     g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
-    displayScrollLayer(1, false);
-    displayScrollLayer(2, true);
+    displayScrollLayer(LAYER_AFTER, false);
+    displayScrollLayer(LAYER_BEFORE, true);
     Snd.SetBgmState(BGM_STATE_1);
     Sce()->taskExec(startEvent2A, -1);
     Room()->m_WindWait = 1.0f;
@@ -94,8 +100,8 @@ static void startEvent2B() {
     }
     Snd.SetBgmState(BGM_STATE_0);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
-    displayScrollLayer(1, true);
-    displayScrollLayer(2, false);
+    displayScrollLayer(LAYER_AFTER, true);
+    displayScrollLayer(LAYER_BEFORE, false);
     g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_EXIT));
     Sce()->exit();
 }

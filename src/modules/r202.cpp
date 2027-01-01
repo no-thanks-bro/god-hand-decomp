@@ -12,6 +12,11 @@
 #include "objId.h"
 #include "Sys.h"
 
+/* the free words of the room */
+enum {
+    FREE_BATTLE = 0 /* the boss was there once */
+};
+
 class cR202 {
 };
 
@@ -68,11 +73,11 @@ static void taskClear() {
 }
 
 static void taskBattle() {
-    if (g_RoomSave.getFree(0)) {
+    if (g_RoomSave.getFree(FREE_BATTLE)) {
         Sce()->exit();
         return;
     }
-    g_RoomSave.getFree(0) = 1;
+    g_RoomSave.getFree(FREE_BATTLE) = 1;
     Sce()->sleep(1);
     cEmWrap boss(0);
     while (boss.isDead() != 1) {

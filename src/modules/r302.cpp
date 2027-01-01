@@ -20,6 +20,13 @@
 #include "types.h"
 #include "vec.h"
 
+/* layers of the scenery */
+enum {
+    LAYER_FENCE = 2,
+    LAYER_EVENT = 3,
+    LAYER_PIPE = 4
+};
+
 /* the areas of the room */
 enum {
     AT_TRAP = 0,
@@ -58,9 +65,9 @@ static void setDoor(u16 mode);
 
 void R302Init() {
     Room() = new cR302;
-    displayScrollLayer(2, true);
-    displayScrollLayer(3, false);
-    displayScrollLayer(4, false);
+    displayScrollLayer(LAYER_FENCE, true);
+    displayScrollLayer(LAYER_EVENT, false);
+    displayScrollLayer(LAYER_PIPE, false);
     Snd.SetBgmState(BGM_STATE_1);
     Sce()->taskExec(startEvent13, -1);
     getCockpit()->m_BossBar.roomInit();

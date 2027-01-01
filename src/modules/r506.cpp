@@ -16,6 +16,11 @@
 #include "objId.h"
 #include "vec.h"
 
+/* the areas of the room */
+enum {
+    AT_DOOR = 1
+};
+
 /* the ways out of the room */
 enum {
     JUMP_DOOR = 1
@@ -88,7 +93,7 @@ void cR506::DropTask(cR506 *pRoom) {
     em0.setDropItem(OBJ_ID_ITEM_LIFE_3C8);
     em1.setDropItem(OBJ_ID_ITEM_GOLD_1000_3D7);
     cVec keyPos;
-    g_SceAt.getCenterPos(1, keyPos);
+    g_SceAt.getCenterPos(AT_DOOR, keyPos);
     while (!em0.isDead() || !em1.isDead()) {
         if (!em0.isDead()) {
             keyPos = em0.getPos();
