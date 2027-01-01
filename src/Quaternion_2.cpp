@@ -1339,7 +1339,7 @@ void setKageQuad(GP_KAGE_WORK::QUAD *pQuad, const cVec &pos, const Quaternion &r
         cVec(1.0f, 0.0f, 1.0f),
         cVec(1.0f, 0.0f, -1.0f),
         cVec(-1.0f, 0.0f, 1.0f),
-        cVec(-1.0f, 0.0f, -1.0f),
+        cVec(-1.0f, 0.0f, -1.0f)
     };
     u32 clip;
     {

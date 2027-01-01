@@ -62,7 +62,7 @@ u32 KeyTable[2][64] = {
         0, 0, 0, 0,
         0, 0, 0, 0,
         0, 0, 0, 0,
-    },
+    }
 };
 
 void classPAD_WORK::init() {

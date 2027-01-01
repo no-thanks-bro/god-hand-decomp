@@ -136,9 +136,9 @@ void cOm5d::startShake(s16 time) {
     m_ShakeTime = time;
     if (m_Rno1 == R1_STAY) {
         if (irand() & 1) {
-            SetMotion(this, m_pData[5] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(5), 0, 0, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[6] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(6), 0, 0, 0.0f, 0, 0);
         }
     }
 }
@@ -239,7 +239,7 @@ void cOm5d::R1_hide() {
     case HIDE_RISE:
         if (m_Timer > 0) {
             if (--m_Timer == 0) {
-                SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+                SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
             }
         } else {
             moveMotion(this);
@@ -279,13 +279,13 @@ void cOm5d::R1_sink() {
         m_Sub.setVibration(5, 0, 4.0f, 2.0f, 0.0f);
         m_Rno2 = SINK_MOVE;
         m_Rno3 = 0;
-        SetMotion(this, m_pData[4] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(4), 0, 0, 0.0f, 0, 0);
         SetEffect(eEffDataType_0, (eEffId)0x50, this, 0, -1, (cObj *)0xFFFFFFFF);
         m_MoveSe = Snd.SeCall(SE_BLK_0, 0x107, *this, 0, 0, 0, 0);
         break;
     case SINK_MOVE:
         if (moveMotion(this)) {
-            SetMotion(this, m_pData[4] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(4), 0, 0, 0.0f, 0, 0);
         }
         if (!m_Sub.move()) {
             m_IsUp = 0;

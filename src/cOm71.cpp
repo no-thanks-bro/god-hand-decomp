@@ -79,37 +79,37 @@ void cOm71::R0_die() {
 }
 
 void cOm71::SetMotionWait() {
-    SetMotion(this, m_pData[4] + (u32)m_pData, 0, 5, 0.0f, 0, 0);
+    SetMotion(this, DATA(4), 0, 5, 0.0f, 0, 0);
     SetMotionStep(this, 1.0f);
 }
 
 void cOm71::SetMotionRun() {
     if (Sys.m_RoomNo == 0x305) {
-        SetMotion(this, m_pData[5] + (u32)m_pData, 0, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(5), 0, 5, 0.0f, 0, 0);
     } else {
-        SetMotion(this, m_pData[5] + (u32)m_pData, m_pData[6] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(5), DATA(6), 5, 0.0f, 0, 0);
     }
 }
 
 void cOm71::SetMotionTurn() {
-    SetMotion(this, m_pData[8] + (u32)m_pData, 0, 5, 0.0f, 0, 0);
+    SetMotion(this, DATA(8), 0, 5, 0.0f, 0, 0);
 }
 
 void cOm71::SetMotion010() {
-    SetMotion(this, m_pData[14] + (u32)m_pData, 0, 10, 0.0f, 0, 0);
+    SetMotion(this, DATA(14), 0, 10, 0.0f, 0, 0);
 }
 
 void cOm71::SetMotionKokeru() {
-    SetMotion(this, m_pData[19] + (u32)m_pData, m_pData[20] + (u32)m_pData, 5, 0.0f, 0, 0);
+    SetMotion(this, DATA(19), DATA(20), 5, 0.0f, 0, 0);
     bitOn(m_Stat, STAT_RUN_NEXT);
 }
 
 void cOm71::SetMotion100() {
-    SetMotion(this, m_pData[18] + (u32)m_pData, 0, 5, 0.0f, 0, 0);
+    SetMotion(this, DATA(18), 0, 5, 0.0f, 0, 0);
 }
 
 void cOm71::SetMotion102() {
-    SetMotion(this, m_pData[21] + (u32)m_pData, 0, 5, 0.0f, 0, 0);
+    SetMotion(this, DATA(21), 0, 5, 0.0f, 0, 0);
 }
 
 void cOm71::SetTexColor(u16 color) {

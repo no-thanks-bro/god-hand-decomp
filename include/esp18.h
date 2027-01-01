@@ -5,8 +5,7 @@
 #include "types.h"
 #include "espWork.h"
 
-class esp18 : public espBase
-{
+class esp18 : public espBase {
 public:
     enum eAlphaType
     {

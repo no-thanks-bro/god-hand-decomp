@@ -65,8 +65,8 @@ static CLOTH_COLLISION ClothCollision[] = {
 
 int cEm57::Initialize() {
     int ret = 0;
-    const SCR_HEADER *model = (const SCR_HEADER *)(m_pData[1] + (u32)m_pData);
-    u32 tex = m_pData[2] + (u32)m_pData;
+    const SCR_HEADER *model = (const SCR_HEADER *)DATA(1);
+    u32 tex = DATA(2);
 
     if (setupModel(model, tex, false, false)) {
         ret = 1;

@@ -3,8 +3,7 @@
 
 #include "espWork.h"
 
-class espFF : public espBase
-{
+class espFF : public espBase {
 public:
     virtual ~espFF();
     virtual void Move();

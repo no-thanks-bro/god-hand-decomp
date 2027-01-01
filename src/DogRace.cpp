@@ -501,7 +501,6 @@ void DogRace::moveRace() {
     m_StartId.trans();
 }
 
-
 void DogRace::moveResult() {
     switch (m_SubStep) {
     case RESULT_INIT:
@@ -680,7 +679,7 @@ void DogRace::moveStart() {
         if (!bitTest(m_Dog[i].m_Flag, DogRaceDog::FLAG_START)) {
             if (m_Dog[i].countWait()) {
                 DOG_PARAM param;
-            m_Dog[i].getParam(param);
+                m_Dog[i].getParam(param);
                 bitOn(m_Dog[i].m_Flag, DogRaceDog::FLAG_START);
                 m_Dog[i].m_pObj->SetMotionRun();
                 m_Dog[i].setSpeed(param.m_StartSpeed);

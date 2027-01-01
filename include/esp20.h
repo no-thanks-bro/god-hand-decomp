@@ -6,8 +6,7 @@
 #include "espWork.h"
 
 /* A model whose picture moves over it. */
-class esp20 : public espBase
-{
+class esp20 : public espBase {
 public:
     enum eType
     {

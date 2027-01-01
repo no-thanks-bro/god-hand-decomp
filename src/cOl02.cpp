@@ -34,7 +34,7 @@ int cOl02::Initialize() {
     m_DamageSe = -1;
     m_BreakSe = 0;
     cOmScrfix::Initialize();
-    EspSys.effDataRegist(eEffDataType_Ol02, (void *)(m_pData[3] + (u32)m_pData));
+    EspSys.effDataRegist(eEffDataType_Ol02, (void *)DATA(3));
     m_GameObjFlag |= 0x10;
     return 1;
 }

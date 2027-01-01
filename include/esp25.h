@@ -6,8 +6,7 @@
 #include "espWork.h"
 
 /* A model, still or with a motion. */
-class esp25 : public espBase
-{
+class esp25 : public espBase {
 public:
     virtual ~esp25();
     virtual int setup(tagEFF_PARAM *pParam);

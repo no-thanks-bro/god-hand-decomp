@@ -7,8 +7,7 @@
 #include "worldLight.h"
 
 /* A light of the room. It has a picture only if it is asked for. */
-class esp05 : public espBase
-{
+class esp05 : public espBase {
 public:
     virtual ~esp05();
     virtual int setup(tagEFF_PARAM *pParam);

@@ -92,7 +92,6 @@ void initMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track);
 f32 getMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track, f32 frame);
 void readMotionCurveKeys(MOTION_CURVE *curve);
 
-
 /* t: 0 to 1; from the key behind a value to the next one */
 inline f32 hermite(f32 t, const f32 &from, const f32 &to, const f32 &fromSpeed, const f32 &toSpeed) {
     f32 t2 = t * t;

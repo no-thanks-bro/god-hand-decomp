@@ -10,8 +10,7 @@
 class cDamageGive;
 class cDamageTake;
 
-class cOmScrfix : public cOmBase
-{
+class cOmScrfix : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

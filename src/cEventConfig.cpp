@@ -259,7 +259,7 @@ EVENT_CONFIG EventConfigTbl[256] = {
     {0xFFFF, {0}, 0, 0},
     {0xFFFF, {0}, 0, 0},
     {0xFFFF, {0}, 0, 0},
-    {0xFFFF, {0}, cEventConfig::START_BLACK, 0}, /* 0xFF */
+    {0xFFFF, {0}, cEventConfig::START_BLACK, 0} /* 0xFF */
 };
 
 cEventConfig EventConfig;

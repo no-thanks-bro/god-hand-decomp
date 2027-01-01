@@ -540,16 +540,16 @@ void cEventActor::moveCreateObj() {
             pObj->SetPackIndex(packNo);
         }
         if (pObj && pObj->Initialize()) {
-                setObjPos(pObj, zero);
-                setObjRot(pObj, zero);
-                pObj->m_Scale.x = pObj->m_Scale.y = pObj->m_Scale.z = 1.0f;
-                pObj->R0_Init();
-                pObj->calcParts();
+            setObjPos(pObj, zero);
+            setObjRot(pObj, zero);
+            pObj->m_Scale.x = pObj->m_Scale.y = pObj->m_Scale.z = 1.0f;
+            pObj->R0_Init();
+            pObj->calcParts();
         } else {
             if (pObj) {
                 delObj(pObj);
             } else {
-            pWork->m_Flag &= ~cEventActorWork::FLAG_DATA;
+                pWork->m_Flag &= ~cEventActorWork::FLAG_DATA;
             }
             m_Flag |= FLAG_ERROR;
             pObj = 0;

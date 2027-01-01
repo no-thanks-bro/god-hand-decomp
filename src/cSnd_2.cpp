@@ -255,7 +255,7 @@ static BGM_ROOM BgmRoomTbl[] = {
     { 0x803, { 9, 48, 9, 9, 9 } },
     { 0x804, { 9, 15, 9, 9, 9 } },
     { 0x805, { 9, 28, 9, 9, 9 } },
-    { 0x806, { 9, 18, 44, 9, 9 } },
+    { 0x806, { 9, 18, 44, 9, 9 } }
 };
 enum {
     BGM_ROOM_NUM = sizeof(BgmRoomTbl) / sizeof(BgmRoomTbl[0])

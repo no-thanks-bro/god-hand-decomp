@@ -5,8 +5,7 @@
 #include "types.h"
 #include "espWork.h"
 
-class esp22 : public espBase
-{
+class esp22 : public espBase {
 public:
     virtual ~esp22() {}
     virtual int setup(tagEFF_PARAM *pParam);

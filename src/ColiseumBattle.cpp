@@ -494,10 +494,18 @@ int ColiseumBattle::GetEmNum() {
     int num = 0;
     for (EM_NODE *pNode = g_EmManage.m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
-        if (isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM)) continue;
-        if (pEm->checkDeadFlag() == 1) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+            continue;
+        }
+        if (isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM)) {
+            continue;
+        }
+        if (pEm->checkDeadFlag() == 1) {
+            continue;
+        }
         if (pEm->m_Hp > 0) {
             num++;
         }
@@ -508,10 +516,18 @@ int ColiseumBattle::GetEmNum() {
 void ColiseumBattle::StartEm() {
     for (EM_NODE *pNode = g_EmManage.m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
-        if (isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM)) continue;
-        if (pEm->checkDeadFlag() == 1) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+            continue;
+        }
+        if (isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM)) {
+            continue;
+        }
+        if (pEm->checkDeadFlag() == 1) {
+            continue;
+        }
         pEm->StartAction();
     }
     g_EmManage.m_IsNoAttack = 0;
@@ -725,16 +741,15 @@ void ColiseumBattle::InitBattle04() {
 
 void ColiseumBattle::MoveBattle04() {
     switch (m_BattleStep) {
-    case 0:
-        {
-            g_EmManage.m_IsNoAttack = 0;
-            cEmWrap em0(0);
-            em0.StartAction();
-            cEmWrap em1(1);
-            em1.StartAction();
-            m_BattleStep++;
-        }
+    case 0: {
+        g_EmManage.m_IsNoAttack = 0;
+        cEmWrap em0(0);
+        em0.StartAction();
+        cEmWrap em1(1);
+        em1.StartAction();
+        m_BattleStep++;
         break;
+    }
     case 1:
         if (m_DeadNum >= 2) {
             cEmWrap em2(2);
@@ -1372,72 +1387,68 @@ void ColiseumBattle::MoveBattle40() {
                     m_EmNo = 0;
                 }
                 switch (m_EmNo) {
-                case 0:
-                    {
-                        g_RoomSave.clearEmDeadFlag(10);
-                        g_RoomSave.clearEmDeadFlag(11);
-                        g_RoomSave.clearEmDeadFlag(12);
-                        cEmWrap em0(10);
-                        g_EmSet.setEm(10);
-                        em0.StartAction();
-                        m_EmTotal++;
-                        cEmWrap em1(11);
-                        g_EmSet.setEm(11);
-                        em1.StartAction();
-                        m_EmTotal++;
-                        cEmWrap em2(12);
-                        g_EmSet.setEm(12);
-                        em2.StartAction();
-                        m_EmTotal++;
-                        break;
-                    }
-                case 1:
-                    {
-                        g_RoomSave.clearEmDeadFlag(3);
-                        g_RoomSave.clearEmDeadFlag(4);
-                        g_RoomSave.clearEmDeadFlag(5);
-                        cEmWrap em0(3);
-                        g_EmSet.setEm(3);
-                        em0.StartAction();
-                        m_EmTotal++;
-                        cEmWrap em1(4);
-                        g_EmSet.setEm(4);
-                        em1.StartAction();
-                        m_EmTotal++;
-                        cEmWrap em2(5);
-                        g_EmSet.setEm(5);
-                        em2.StartAction();
-                        m_EmTotal++;
-                        break;
-                    }
-                case 2:
-                    {
-                        g_RoomSave.clearEmDeadFlag(6);
-                        g_RoomSave.clearEmDeadFlag(7);
-                        g_RoomSave.clearEmDeadFlag(8);
-                        cEmWrap em0(6);
-                        g_EmSet.setEm(6);
-                        em0.StartAction();
-                        m_EmTotal++;
-                        cEmWrap em1(7);
-                        g_EmSet.setEm(7);
-                        em1.StartAction();
-                        m_EmTotal++;
-                        cEmWrap em2(8);
-                        g_EmSet.setEm(8);
-                        em2.StartAction();
-                        m_EmTotal++;
-                        break;
-                    }
-                case 3:
-                    {
-                        g_RoomSave.clearEmDeadFlag(9);
-                        cEmWrap em0(9);
-                        g_EmSet.setEm(9);
-                        em0.StartAction();
-                        m_EmTotal++;
-                        break;
-                    }
+                case 0: {
+                    g_RoomSave.clearEmDeadFlag(10);
+                    g_RoomSave.clearEmDeadFlag(11);
+                    g_RoomSave.clearEmDeadFlag(12);
+                    cEmWrap em0(10);
+                    g_EmSet.setEm(10);
+                    em0.StartAction();
+                    m_EmTotal++;
+                    cEmWrap em1(11);
+                    g_EmSet.setEm(11);
+                    em1.StartAction();
+                    m_EmTotal++;
+                    cEmWrap em2(12);
+                    g_EmSet.setEm(12);
+                    em2.StartAction();
+                    m_EmTotal++;
+                    break;
+                }
+                case 1: {
+                    g_RoomSave.clearEmDeadFlag(3);
+                    g_RoomSave.clearEmDeadFlag(4);
+                    g_RoomSave.clearEmDeadFlag(5);
+                    cEmWrap em0(3);
+                    g_EmSet.setEm(3);
+                    em0.StartAction();
+                    m_EmTotal++;
+                    cEmWrap em1(4);
+                    g_EmSet.setEm(4);
+                    em1.StartAction();
+                    m_EmTotal++;
+                    cEmWrap em2(5);
+                    g_EmSet.setEm(5);
+                    em2.StartAction();
+                    m_EmTotal++;
+                    break;
+                }
+                case 2: {
+                    g_RoomSave.clearEmDeadFlag(6);
+                    g_RoomSave.clearEmDeadFlag(7);
+                    g_RoomSave.clearEmDeadFlag(8);
+                    cEmWrap em0(6);
+                    g_EmSet.setEm(6);
+                    em0.StartAction();
+                    m_EmTotal++;
+                    cEmWrap em1(7);
+                    g_EmSet.setEm(7);
+                    em1.StartAction();
+                    m_EmTotal++;
+                    cEmWrap em2(8);
+                    g_EmSet.setEm(8);
+                    em2.StartAction();
+                    m_EmTotal++;
+                    break;
+                }
+                case 3: {
+                    g_RoomSave.clearEmDeadFlag(9);
+                    cEmWrap em0(9);
+                    g_EmSet.setEm(9);
+                    em0.StartAction();
+                    m_EmTotal++;
+                    break;
+                }
                 }
             } else {
                 m_BattleTimer--;
@@ -1487,19 +1498,18 @@ void ColiseumBattle::MoveBattle49() {
         StartEm();
         m_BattleStep++;
         break;
-    case 1:
-        {
-            int vitalMax = em.GetVitalMax();
-            int vital = em.GetVital();
-            if (vital > 0 && vital * 2 <= vitalMax) {
-                Sce()->startSoftEvent(SOFT_EVENT_0);
-                em.setSuspend(false);
-                g_EmManage.GetEm(em.m_No)->setEm65Separate();
-                m_BattleTimer = 191;
-                m_BattleStep++;
-            }
+    case 1: {
+        int vitalMax = em.GetVitalMax();
+        int vital = em.GetVital();
+        if (vital > 0 && vital * 2 <= vitalMax) {
+            Sce()->startSoftEvent(SOFT_EVENT_0);
+            em.setSuspend(false);
+            g_EmManage.GetEm(em.m_No)->setEm65Separate();
+            m_BattleTimer = 191;
+            m_BattleStep++;
         }
         break;
+    }
     case 2:
         if (m_BattleTimer == 0) {
             Sce()->endSoftEvent();

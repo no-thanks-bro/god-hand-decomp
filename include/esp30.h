@@ -7,8 +7,7 @@
 #include "espWork.h"
 
 /* An effect in the middle between two parts of its object. */
-class esp30 : public espBase
-{
+class esp30 : public espBase {
 public:
     virtual ~esp30() {}
     virtual int setup(tagEFF_PARAM *pParam);

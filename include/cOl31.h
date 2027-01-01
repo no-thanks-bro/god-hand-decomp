@@ -3,8 +3,7 @@
 
 #include "cOmGlass.h"
 
-class cOl31 : public cOmGlass
-{
+class cOl31 : public cOmGlass {
 public:
     cOl31();
     virtual ~cOl31();

@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* No picture: it shakes the camera. */
-class esp24 : public espBase
-{
+class esp24 : public espBase {
 public:
     virtual ~esp24();
     virtual int setup(tagEFF_PARAM *pParam);

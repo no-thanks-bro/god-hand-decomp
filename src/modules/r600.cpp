@@ -74,7 +74,6 @@ enum {
     SLIDE_CLOSE_FIX
 };
 
-
 static cR600 *pRoom;
 inline cR600 *&Room() { return pRoom; }
 

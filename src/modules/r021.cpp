@@ -156,7 +156,7 @@ cVec DrawLinePosData1[16] = {
     cVec(358.0f, 93.0f, 0.0f),
     cVec(376.0f, 128.0f, 0.0f),
     cVec(404.0f, 106.0f, 0.0f),
-    cVec(454.0f, 57.0f, 0.0f),
+    cVec(454.0f, 57.0f, 0.0f)
 };
 cVec DrawLineVecData1[16] = {
     cVec(-180.0f, 38.0f, 0.0f),
@@ -174,15 +174,15 @@ cVec DrawLineVecData1[16] = {
     cVec(10.0f, 35.0f, 0.0f),
     cVec(13.0f, 1.0f, 0.0f),
     cVec(44.0f, -97.0f, 0.0f),
-    cVec(11.0f, -26.0f, 0.0f),
+    cVec(11.0f, -26.0f, 0.0f)
 };
 cVec DrawLinePosData2[2] = {
     cVec(102.0f, 276.0f, 0.0f),
-    cVec(171.0f, 213.0f, 0.0f),
+    cVec(171.0f, 213.0f, 0.0f)
 };
 cVec DrawLineVecData2[2] = {
     cVec(-21.0f, -16.0f, 0.0f),
-    cVec(7.0f, -48.0f, 0.0f),
+    cVec(7.0f, -48.0f, 0.0f)
 };
 
 struct MOVE_LINE {
@@ -241,7 +241,7 @@ const STAGE_GOLD StageGold[9] = {
     { { { 30, 10000 }, { 60, 5000 }, { 90, 3000 }, { -1, 0 } },
       { { 0, 50000 }, { 3, 30000 }, { 9, 10000 }, { 15, 5000 }, { 16, 0 } },
       { 2, 3, 4, 8 },
-      3000 },
+      3000 }
 };
 
 void R021Fin();

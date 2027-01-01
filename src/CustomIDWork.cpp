@@ -18,7 +18,6 @@
 #include "Sys.h"
 #include "worldLight.h"
 
-
 CustomIDWork::CustomIDWork() {
     field_0x00 = 0;
     m_MoveFlag = 0;
@@ -562,7 +561,6 @@ bool isLightObj(int id) {
     }
     return id == OBJ_ID_TEST_SET || id == OBJ_ID_DB;
 }
-
 
 void cWorldLight::Move() {
     if (bitCk(Sys.m_StopFlag, cSys::STOP_LIGHT) || bitCk(Sys.m_StopFlag, cSys::STOP_LIGHT2)) {

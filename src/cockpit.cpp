@@ -13,8 +13,6 @@
 #include "string.h"
 #include "Sys.h"
 
-
-
 static cCockpit CockpitWork;
 cCockpit *Cockpit = &CockpitWork;
 

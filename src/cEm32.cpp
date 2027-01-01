@@ -51,7 +51,7 @@ int cEm32::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     if (m_EmKind == OBJ_ID_EM32) {
         sitDown();
     }
-    SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 0, 0.0f, 0, 0);
+    SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
     moveMotion(this);
     calcParts();
     m_IK.InverseKinematics(this);
@@ -138,7 +138,7 @@ void cEm32::R1_move_wait() {
             frame = (int)(Rnd() % 240);
         }
         m_Rno3 = 1;
-        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 5, frame, 0, 0);
+        SetMotion(this, DATA(3), DATA(4), 5, frame, 0, 0);
         m_Rno2++;
     }
     case 1:
@@ -149,7 +149,7 @@ void cEm32::R1_move_wait() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        SetMotion(this, m_pData[5] + (u32)m_pData, m_pData[6] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(5), DATA(6), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
         if (moveMotion(this) && (Rnd() & 1)) {
@@ -168,7 +168,7 @@ void cEm32::R1_move_takeOff() {
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[7] + (u32)m_pData, m_pData[8] + (u32)m_pData, 2, 0.0f, 0, 0);
+        SetMotion(this, DATA(7), DATA(8), 2, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -184,7 +184,7 @@ void cEm32::R1_move_flyAway() {
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(9), DATA(10), 0, 0.0f, 0, 0);
         m_WorkTime[0] = 1.0f;
         m_StateVec.x = 0.0f;
         m_StateVec.y = 0.1f;
@@ -256,7 +256,7 @@ void cEm32::R1_move_sit() {
             frame = (int)(Rnd() % 240);
         }
         m_Rno3 = 1;
-        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 5, frame, 0, 0);
+        SetMotion(this, DATA(3), DATA(4), 5, frame, 0, 0);
         m_Rno2++;
     }
     case 1:
@@ -267,7 +267,7 @@ void cEm32::R1_move_sit() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        SetMotion(this, m_pData[5] + (u32)m_pData, m_pData[6] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(5), DATA(6), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
         if (moveMotion(this) && (Rnd() & 1)) {
@@ -291,7 +291,7 @@ void cEm32::R1_move_flyRound() {
     }
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[7] + (u32)m_pData, m_pData[8] + (u32)m_pData, 2, 0.0f, 0, 0);
+        SetMotion(this, DATA(7), DATA(8), 2, 0.0f, 0, 0);
         m_WorkTime[2] = 30.0f;
         m_Rno2++;
     case 1:
@@ -302,7 +302,7 @@ void cEm32::R1_move_flyRound() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(9), DATA(10), 0, 0.0f, 0, 0);
         m_WorkTime[0] = 1.0f;
         m_StateVec.x = 0.0f;
         m_StateVec.y = 0.0f;
@@ -328,7 +328,7 @@ void cEm32::R1_move_flyRound() {
         }
         break;
     case 4:
-        SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(9), DATA(10), 0, 0.0f, 0, 0);
         m_WorkTime[0] = 1.0f;
         m_Rno2++;
     case 5:
@@ -393,7 +393,7 @@ void cEm32::R1_move_land() {
     }
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[13] + (u32)m_pData, m_pData[14] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(13), DATA(14), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (pSeat) {
@@ -436,7 +436,7 @@ void cEm32::R1_die_motion() {
     m_MutekiTime = 3.0f;
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {

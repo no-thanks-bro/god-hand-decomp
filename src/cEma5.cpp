@@ -80,9 +80,9 @@ int cEma5::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     initHp(500);
     setRno(this, 0, 0, 0, 0);
     if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
-        SetMotion(this, m_pData[20] + (u32)m_pData, m_pData[21] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(20), DATA(21), 0, 0.0f, 0, 0);
     } else {
-        SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(30), DATA(31), 0, 0.0f, 0, 0);
     }
     moveMotion(this);
     calcParts();
@@ -268,9 +268,9 @@ void cEma5::R1_move_wait() {
     switch (m_Rno2) {
     case 0:
         if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
-            SetMotion(this, m_pData[20] + (u32)m_pData, m_pData[21] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotion(this, DATA(20), DATA(21), 5, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotion(this, DATA(30), DATA(31), 5, 0.0f, 0, 0);
         }
         m_WorkVec[0] = *m_pPos;
         m_Rno2++;
@@ -303,19 +303,19 @@ void cEma5::R1_damage_motion() {
         /* the choice has no effect. GUESS: the numbers */
         if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
             if (Rnd() & 1) {
-                motion = m_pData[22] + (u32)m_pData;
-                seq = m_pData[23] + (u32)m_pData;
+                motion = DATA(22);
+                seq = DATA(23);
             } else {
-                motion = m_pData[24] + (u32)m_pData;
-                seq = m_pData[25] + (u32)m_pData;
+                motion = DATA(24);
+                seq = DATA(25);
             }
         }
         if (Rnd() & 1) {
-            motion = m_pData[32] + (u32)m_pData;
-            seq = m_pData[33] + (u32)m_pData;
+            motion = DATA(32);
+            seq = DATA(33);
         } else {
-            motion = m_pData[34] + (u32)m_pData;
-            seq = m_pData[35] + (u32)m_pData;
+            motion = DATA(34);
+            seq = DATA(35);
         }
         SetMotion(this, motion, seq, 5, 0.0f, 0, 0);
         Snd.SeCall(SE_BLK_EM, 0x5C, *this, 0, 0, 0, 0);
@@ -364,9 +364,9 @@ void cEma5::R1_die_motion() {
         setDeadFlag();
         CoreSave.addKillNpcNum();
         if (m_EmKind != OBJ_ID_EMA7 && m_EmKind != OBJ_ID_EMAB) {
-            SetMotion(this, m_pData[28] + (u32)m_pData, m_pData[29] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotion(this, DATA(28), DATA(29), 5, 0.0f, 0, 0);
         }
-        SetMotion(this, m_pData[38] + (u32)m_pData, m_pData[39] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(38), DATA(39), 5, 0.0f, 0, 0);
         Snd.SeCall(SE_BLK_EM, 0x5F, *this, 0, 0, 0, 0);
         m_Rno2++;
     case 1:
@@ -419,23 +419,23 @@ int cEma5::initModel() {
     case OBJ_ID_EMA7:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange(pTex, (void *)(m_pData[17] + (u32)m_pData), 0);
+            setTextureExchange(pTex, (void *)DATA(17), 0);
         }
         break;
     case OBJ_ID_EMA9:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange(pTex, (void *)(m_pData[18] + (u32)m_pData), 0);
+            setTextureExchange(pTex, (void *)DATA(18), 0);
         }
         break;
     case OBJ_ID_EMAB:
         if (m_Set.m_KindFlag & 1) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange(pTex, (void *)(m_pData[19] + (u32)m_pData), 0);
+            setTextureExchange(pTex, (void *)DATA(19), 0);
         }
         if (m_Set.m_KindFlag & 2) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
-            setTextureExchange(pTex, (void *)(m_pData[19] + (u32)m_pData), 1);
+            setTextureExchange(pTex, (void *)DATA(19), 1);
         }
         break;
     }

@@ -8,8 +8,7 @@ class cDamageGive;
 class cDamageTake;
 
 /* flies in an arc to a place near the player, explodes there and begins again */
-class cOmbd : public cOmBase
-{
+class cOmbd : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

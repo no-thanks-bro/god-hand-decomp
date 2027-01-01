@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* No picture: it makes other effects at its place, once or again and again. */
-class esp16 : public espBase
-{
+class esp16 : public espBase {
 public:
     enum eSpace
     {

@@ -73,7 +73,9 @@ void cEmSetParam::setEmAll() {
     u32 i;
     for (i = 0; i < g_RoomSave.getEmNum(); i++) {
         EM_SAVE *pSave = g_RoomSave.getEm(i);
-        if (!pSave->isAlive()) continue;
+        if (!pSave->isAlive()) {
+            continue;
+        }
         if (!g_EmdManager.isLoaded((eObjId)(pSave->m_IdLow | OBJ_ID_EM))) {
             g_EmdManager.loadWait((eObjId)(pSave->m_IdLow | OBJ_ID_EM), RoomHeap, true);
         }
@@ -88,8 +90,12 @@ void cEmSetParam::setEmAll() {
     }
     for (i = 0; i < g_RoomSave.getEmNum(); i++) {
         EM_SAVE *pSave = g_RoomSave.getEm(i);
-        if (!pSave->isAlive()) continue;
-        if (pSave->m_Flag & SET_EM_DATA::FLAG_LATER) continue;
+        if (!pSave->isAlive()) {
+            continue;
+        }
+        if (pSave->m_Flag & SET_EM_DATA::FLAG_LATER) {
+            continue;
+        }
         data.m_Id = (eObjId)(pSave->m_IdLow + OBJ_ID_EM);
         data.m_Pos = pSave->getPos();
         data.m_AngY = pSave->m_AngY * (PI / 180.0f);

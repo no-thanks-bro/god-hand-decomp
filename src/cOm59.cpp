@@ -356,7 +356,7 @@ void cOm59::R1_stay() {
     switch (m_Rno2) {
     case 0:
         m_ArmFlag &= ~ARM_READY;
-        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[27] + (u32)m_pData, 10, 0.0f, 0, 0);
+        SetMotion(this, DATA(3), DATA(27), 10, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this) && (m_ArmFlag & ARM_BROKEN)) {
@@ -368,7 +368,7 @@ void cOm59::R1_stay() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        setMotionInfo(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, DATA(3), 0, 0, 0.0f, 0.0f, 0);
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -383,12 +383,12 @@ void cOm59::R1_stay() {
 }
 
 void cOm59::R1_strike() {
-    u32 strike[] = { m_pData[4] + (u32)m_pData, m_pData[7] + (u32)m_pData, m_pData[10] + (u32)m_pData };
-    u32 keep[] = { m_pData[5] + (u32)m_pData, m_pData[8] + (u32)m_pData, m_pData[11] + (u32)m_pData };
-    u32 pull[] = { m_pData[6] + (u32)m_pData, m_pData[9] + (u32)m_pData, m_pData[12] + (u32)m_pData };
-    u32 strikeSeq[] = { m_pData[17] + (u32)m_pData, m_pData[18] + (u32)m_pData, m_pData[19] + (u32)m_pData };
-    u32 keepSeq[] = { m_pData[23] + (u32)m_pData, m_pData[24] + (u32)m_pData, m_pData[25] + (u32)m_pData };
-    u32 pullSeq[] = { m_pData[20] + (u32)m_pData, m_pData[21] + (u32)m_pData, m_pData[22] + (u32)m_pData };
+    u32 strike[] = { DATA(4), DATA(7), DATA(10) };
+    u32 keep[] = { DATA(5), DATA(8), DATA(11) };
+    u32 pull[] = { DATA(6), DATA(9), DATA(12) };
+    u32 strikeSeq[] = { DATA(17), DATA(18), DATA(19) };
+    u32 keepSeq[] = { DATA(23), DATA(24), DATA(25) };
+    u32 pullSeq[] = { DATA(20), DATA(21), DATA(22) };
     int level = CoreSave.getGameLevel();
     int keepTime[LEVEL_NUM] = { 0, 70, 70, 40, 40, 10 };
     int readyTime[LEVEL_NUM] = { 0, 0, 3, 7, 7, 15 };
@@ -469,12 +469,12 @@ void cOm59::R1_sweep() {
     case 0:
         m_ArmFlag |= ARM_READY;
         g_CollSolidManage.SetActive(this, false);
-        SetMotion(this, m_pData[13] + (u32)m_pData, 0, 10, 0.0f, 0, 0);
+        SetMotion(this, DATA(13), 0, 10, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
             m_ArmFlag &= ~ARM_READY;
-            u32 motion = m_pData[14] + (u32)m_pData;
+            u32 motion = DATA(14);
             if (m_pDamageGive) {
                 m_pDamageGive->m_Damage = 60;
                 m_pDamageGive->SetDamageCollFlashActive(m_GiveCollBoxNo, true, 60);
@@ -501,7 +501,7 @@ void cOm59::R1_sweep() {
 }
 
 void cOm59::R1_pullBack() {
-    u32 pull[] = { m_pData[6] + (u32)m_pData, m_pData[9] + (u32)m_pData, m_pData[12] + (u32)m_pData };
+    u32 pull[] = { DATA(6), DATA(9), DATA(12) };
     switch (m_Rno2) {
     case 0:
         if (!(m_ArmFlag & ARM_READY)) {
@@ -528,7 +528,7 @@ void cOm59::R1_appear() {
     switch (m_Rno2) {
     case 0:
         m_ArmFlag &= ~ARM_READY;
-        setMotionInfo(this, m_pData[16] + (u32)m_pData, m_pData[26] + (u32)m_pData, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, DATA(16), DATA(26), 0, 0.0f, 0.0f, 0);
         moveMotion(this);
         m_Rno2++;
     case 1:

@@ -37,7 +37,6 @@ static void (cEm6c::*R1_move_func[])() = {
     &cEm6c::R1_move_catched39
 };
 
-
 cEm6c::cEm6c() {
     m_pClassName = "cEm6c";
 }
@@ -64,7 +63,7 @@ int cEm6c::Initialize() {
     m_Rno3 = 0;
     m_pParent = 0;
     m_ParentParts = 0;
-    SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 0, 0.0f, 0, 0);
+    SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
     moveMotion(this);
     calcParts();
     m_IK.InverseKinematics(this);
@@ -161,7 +160,7 @@ void cEm6c::R1_move_stand() {
     }
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 5, 0.0f, mode, 0);
+        SetMotion(this, DATA(3), DATA(4), 5, 0.0f, mode, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
@@ -179,10 +178,10 @@ void cEm6c::R1_move_taunt() {
         switch (m_Rno3) {
         case 0:
         default:
-            SetMotion(this, m_pData[11] + (u32)m_pData, m_pData[12] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(11), DATA(12), 5, 0.0f, mode, 0);
             break;
         case 1:
-            SetMotion(this, m_pData[13] + (u32)m_pData, m_pData[14] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(13), DATA(14), 5, 0.0f, mode, 0);
             break;
         }
         m_Rno2++;
@@ -200,9 +199,9 @@ void cEm6c::R1_move_blow() {
     switch (m_Rno2) {
     case 0:
         if (m_Rno3) {
-            SetMotion(this, m_pData[21] + (u32)m_pData, m_pData[23] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(21), DATA(23), 5, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[21] + (u32)m_pData, m_pData[22] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(21), DATA(22), 5, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 1:
@@ -224,22 +223,22 @@ void cEm6c::R1_move_moveToPlayer() {
     switch (m_Rno2) {
     case 0:
         if (m_Rno3) {
-            SetMotion(this, m_pData[24] + (u32)m_pData, m_pData[26] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(24), DATA(26), 5, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[24] + (u32)m_pData, m_pData[25] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(24), DATA(25), 5, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 1:
         moveMotion(this);
         break;
     case 2:
-        SetMotion(this, m_pData[27] + (u32)m_pData, m_pData[28] + (u32)m_pData, 5, 0.0f, mode, 0);
+        SetMotion(this, DATA(27), DATA(28), 5, 0.0f, mode, 0);
         m_Rno2++;
     case 3:
         moveMotion(this);
         break;
     case 4:
-        SetMotion(this, m_pData[29] + (u32)m_pData, m_pData[30] + (u32)m_pData, 5, 0.0f, mode, 0);
+        SetMotion(this, DATA(29), DATA(30), 5, 0.0f, mode, 0);
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
@@ -259,7 +258,7 @@ void cEm6c::R1_move_parentShoot() {
     }
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[31] + (u32)m_pData, m_pData[32] + (u32)m_pData, 5, 0.0f, mode, 0);
+        SetMotion(this, DATA(31), DATA(32), 5, 0.0f, mode, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -276,9 +275,9 @@ void cEm6c::R1_move_catch() {
     switch (m_Rno2) {
     case 0:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[35] + (u32)m_pData, m_pData[36] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotion(this, DATA(35), DATA(36), 5, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[33] + (u32)m_pData, m_pData[34] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotion(this, DATA(33), DATA(34), 5, 0.0f, 0, 0);
         }
         m_Rno2++;
     case 1:
@@ -297,9 +296,9 @@ void cEm6c::R1_move_changeSide() {
     switch (m_Rno2) {
     case 0:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[15] + (u32)m_pData, m_pData[16] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(15), DATA(16), 5, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[5] + (u32)m_pData, m_pData[6] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(5), DATA(6), 5, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 1:
@@ -307,9 +306,9 @@ void cEm6c::R1_move_changeSide() {
         break;
     case 2:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[17] + (u32)m_pData, m_pData[18] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(17), DATA(18), 5, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[7] + (u32)m_pData, m_pData[8] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(7), DATA(8), 5, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 3:
@@ -322,9 +321,9 @@ void cEm6c::R1_move_changeSide() {
         break;
     case 4:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[19] + (u32)m_pData, m_pData[20] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(19), DATA(20), 5, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[9] + (u32)m_pData, m_pData[10] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(9), DATA(10), 5, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 5:
@@ -346,9 +345,9 @@ void cEm6c::R1_move_blow2() {
     switch (m_Rno2) {
     case 0:
         if (m_Rno3) {
-            SetMotion(this, m_pData[37] + (u32)m_pData, m_pData[39] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(37), DATA(39), 5, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[37] + (u32)m_pData, m_pData[38] + (u32)m_pData, 5, 0.0f, mode, 0);
+            SetMotion(this, DATA(37), DATA(38), 5, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 1:
@@ -367,15 +366,15 @@ void cEm6c::R1_move_turnBlow() {
     case 0:
         if (m_Rno3) {
             if (m_IsMirror) {
-                SetMotion(this, m_pData[43] + (u32)m_pData, m_pData[45] + (u32)m_pData, 5, 0.0f, 0, 0);
+                SetMotion(this, DATA(43), DATA(45), 5, 0.0f, 0, 0);
             } else {
-                SetMotion(this, m_pData[40] + (u32)m_pData, m_pData[42] + (u32)m_pData, 5, 0.0f, 0, 0);
+                SetMotion(this, DATA(40), DATA(42), 5, 0.0f, 0, 0);
             }
         } else {
             if (m_IsMirror) {
-                SetMotion(this, m_pData[43] + (u32)m_pData, m_pData[44] + (u32)m_pData, 5, 0.0f, 0, 0);
+                SetMotion(this, DATA(43), DATA(44), 5, 0.0f, 0, 0);
             } else {
-                SetMotion(this, m_pData[40] + (u32)m_pData, m_pData[41] + (u32)m_pData, 5, 0.0f, 0, 0);
+                SetMotion(this, DATA(40), DATA(41), 5, 0.0f, 0, 0);
             }
         }
         m_Rno2++;
@@ -397,19 +396,19 @@ void cEm6c::R1_move_callEm20() {
     }
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[78] + (u32)m_pData, m_pData[79] + (u32)m_pData, 5, 0.0f, mode, 0);
+        SetMotion(this, DATA(78), DATA(79), 5, 0.0f, mode, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
         break;
     case 2:
-        SetMotion(this, m_pData[80] + (u32)m_pData, m_pData[81] + (u32)m_pData, 5, 0.0f, mode, 0);
+        SetMotion(this, DATA(80), DATA(81), 5, 0.0f, mode, 0);
         m_Rno2++;
     case 3:
         moveMotion(this);
         break;
     case 4:
-        SetMotion(this, m_pData[82] + (u32)m_pData, m_pData[83] + (u32)m_pData, 5, 0.0f, mode, 0);
+        SetMotion(this, DATA(82), DATA(83), 5, 0.0f, mode, 0);
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
@@ -420,7 +419,7 @@ void cEm6c::R1_move_callEm20() {
         }
         break;
     case 6:
-        SetMotion(this, m_pData[84] + (u32)m_pData, m_pData[85] + (u32)m_pData, 5, 0.0f, mode, 0);
+        SetMotion(this, DATA(84), DATA(85), 5, 0.0f, mode, 0);
         m_Rno2++;
     case 7:
         moveMotion(this);
@@ -433,15 +432,15 @@ void cEm6c::R1_move_damageParent() {
     case 0:
         if (m_Rno3) {
             if (m_IsMirror) {
-                SetMotion(this, m_pData[64] + (u32)m_pData, m_pData[65] + (u32)m_pData, 2, 0.0f, 0, 0);
+                SetMotion(this, DATA(64), DATA(65), 2, 0.0f, 0, 0);
             } else {
-                SetMotion(this, m_pData[60] + (u32)m_pData, m_pData[61] + (u32)m_pData, 2, 0.0f, 0, 0);
+                SetMotion(this, DATA(60), DATA(61), 2, 0.0f, 0, 0);
             }
         } else {
             if (m_IsMirror) {
-                SetMotion(this, m_pData[62] + (u32)m_pData, m_pData[63] + (u32)m_pData, 2, 0.0f, 0, 0);
+                SetMotion(this, DATA(62), DATA(63), 2, 0.0f, 0, 0);
             } else {
-                SetMotion(this, m_pData[58] + (u32)m_pData, m_pData[59] + (u32)m_pData, 2, 0.0f, 0, 0);
+                SetMotion(this, DATA(58), DATA(59), 2, 0.0f, 0, 0);
             }
         }
         m_Rno2++;
@@ -461,22 +460,22 @@ void cEm6c::R1_move_damageDir() {
         switch (m_Rno3) {
         case 0:
         default:
-            SetMotion(this, m_pData[48] + (u32)m_pData, m_pData[49] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(48), DATA(49), 2, 0.0f, mode, 0);
             break;
         case 1:
-            SetMotion(this, m_pData[46] + (u32)m_pData, m_pData[47] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(46), DATA(47), 2, 0.0f, mode, 0);
             break;
         case 2:
-            SetMotion(this, m_pData[50] + (u32)m_pData, m_pData[51] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(50), DATA(51), 2, 0.0f, mode, 0);
             break;
         case 3:
-            SetMotion(this, m_pData[52] + (u32)m_pData, m_pData[53] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(52), DATA(53), 2, 0.0f, mode, 0);
             break;
         case 4:
-            SetMotion(this, m_pData[54] + (u32)m_pData, m_pData[55] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(54), DATA(55), 2, 0.0f, mode, 0);
             break;
         case 5:
-            SetMotion(this, m_pData[52] + (u32)m_pData, m_pData[53] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(52), DATA(53), 2, 0.0f, mode, 0);
             break;
         }
         m_Rno2++;
@@ -493,13 +492,13 @@ void cEm6c::R1_move_catched28() {
     }
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[86] + (u32)m_pData, m_pData[87] + (u32)m_pData, 2, 0.0f, mode, 0);
+        SetMotion(this, DATA(86), DATA(87), 2, 0.0f, mode, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
         break;
     case 2:
-        SetMotion(this, m_pData[88] + (u32)m_pData, m_pData[89] + (u32)m_pData, 2, 0.0f, mode, 0);
+        SetMotion(this, DATA(88), DATA(89), 2, 0.0f, mode, 0);
         m_Rno2++;
     case 3:
         moveMotion(this);
@@ -512,9 +511,9 @@ void cEm6c::R1_move_dizzy() {
     switch (m_Rno2) {
     case 0:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[72] + (u32)m_pData, m_pData[73] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(72), DATA(73), 2, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[66] + (u32)m_pData, m_pData[67] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(66), DATA(67), 2, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 1:
@@ -522,9 +521,9 @@ void cEm6c::R1_move_dizzy() {
         break;
     case 2:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[74] + (u32)m_pData, m_pData[75] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(74), DATA(75), 2, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[68] + (u32)m_pData, m_pData[69] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(68), DATA(69), 2, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 3:
@@ -532,9 +531,9 @@ void cEm6c::R1_move_dizzy() {
         break;
     case 4:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[76] + (u32)m_pData, m_pData[77] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(76), DATA(77), 2, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[70] + (u32)m_pData, m_pData[71] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(70), DATA(71), 2, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 5:
@@ -555,9 +554,9 @@ void cEm6c::R1_move_catched39() {
     switch (m_Rno2) {
     case 0:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[96] + (u32)m_pData, m_pData[97] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(96), DATA(97), 2, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[90] + (u32)m_pData, m_pData[91] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(90), DATA(91), 2, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 1:
@@ -565,9 +564,9 @@ void cEm6c::R1_move_catched39() {
         break;
     case 2:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[98] + (u32)m_pData, m_pData[99] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(98), DATA(99), 2, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[92] + (u32)m_pData, m_pData[93] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(92), DATA(93), 2, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 3:
@@ -575,9 +574,9 @@ void cEm6c::R1_move_catched39() {
         break;
     case 4:
         if (m_IsMirror) {
-            SetMotion(this, m_pData[100] + (u32)m_pData, m_pData[101] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(100), DATA(101), 2, 0.0f, mode, 0);
         } else {
-            SetMotion(this, m_pData[94] + (u32)m_pData, m_pData[95] + (u32)m_pData, 2, 0.0f, mode, 0);
+            SetMotion(this, DATA(94), DATA(95), 2, 0.0f, mode, 0);
         }
         m_Rno2++;
     case 5:

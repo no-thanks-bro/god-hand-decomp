@@ -52,7 +52,7 @@ static const PHOTO_DATA PhotoTable[cSubScrMenu::PHOTO_NUM] = {
     {"id/photo/orivia_tex021.tm2", 6, 0},
     {"id/photo/orivia_tex022.tm2", 6, 15},
     {"id/photo/orivia_tex023.tm2", 6, 30},
-    {"id/photo/orivia_tex024.tm2", 6, 45},
+    {"id/photo/orivia_tex024.tm2", 6, 45}
 };
 
 void cSubScrMenu::init() {

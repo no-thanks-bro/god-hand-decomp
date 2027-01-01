@@ -3,8 +3,7 @@
 
 #include "cOmDoor2.h"
 
-class cOm5f : public cOmDoor2
-{
+class cOm5f : public cOmDoor2 {
 public:
     cOm5f();
     virtual ~cOm5f();

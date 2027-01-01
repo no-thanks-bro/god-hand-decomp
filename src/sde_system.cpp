@@ -673,7 +673,6 @@ int AIX_WORK::create(int rate, int time, int trk) {
     return 1;
 }
 
-
 void AIX_WORK::release() {
     if (m_Handle) {
         AIXP_Destroy(m_Handle);
@@ -795,7 +794,6 @@ void AIX_WORK::setFade(float vol, float time, int trk) {
     m_FadeTime[trk] = frame;
     m_FadeEnd[trk] = vol;
 }
-
 
 void AIX_WORK::setPan(int ch, int pan) {
     if (m_Handle) {
@@ -1104,7 +1102,6 @@ int SdeIssDistSet(SDE_ISS_TBL *tbl, short dist) {
     return 0;
 }
 
-
 int SdeIssDirSet(SDE_ISS_TBL *tbl, short ang) {
     int ret = 0;
     short pan;
@@ -1214,7 +1211,6 @@ void SdeSystemSend() {
         sys->m_SendUsecMax = sys->m_SendUsec;
     }
 }
-
 
 void SdeSystemVolGet(SDE_SYSTEM_VOL *vol) {
     *vol = Sde_system.m_Vol;

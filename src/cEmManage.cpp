@@ -25,7 +25,6 @@
 #include "turn.h"
 #include "worldLight.h"
 
-
 EM_NODE::EM_NODE() {
     m_pPrev = 0;
     m_pNext = 0;
@@ -334,14 +333,24 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
     from.y += 1.0f;
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (pEm == pSelf) continue;
-        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
-        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (pEm == pSelf) {
+            continue;
+        }
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+            continue;
+        }
+        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) {
+            continue;
+        }
         if (type != 2 && pEm->isDamage() == 0) {
             f32 height = pos.y - pEm->getLockOnPos()->y;
             height = absF(height);
-            if (height > 1.5f) continue;
+            if (height > 1.5f) {
+                continue;
+            }
         }
         f32 size = 0.0f;
         switch (pEm->m_EmKind) {
@@ -354,10 +363,14 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
             size = 8.0f;
             break;
         }
-        if (capVu0MagnitudeSqXZ(pos, *pEm->getLockOnPos()) > (range + size) * (range + size)) continue;
+        if (capVu0MagnitudeSqXZ(pos, *pEm->getLockOnPos()) > (range + size) * (range + size)) {
+            continue;
+        }
         diff = Turn_dest(pos, ang, *pEm->getLockOnPos(), PI);
         f32 absDiff = absF(diff);
-        if (absDiff > angRange) continue;
+        if (absDiff > angRange) {
+            continue;
+        }
         switch (pEm->m_EmKind) {
         case OBJ_ID_EM60:
         case OBJ_ID_EM64:
@@ -368,7 +381,9 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
             if (type == 0 || type == 2) {
                 to = *pEm->getLockOnPos();
                 to.y += 1.0f;
-                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) continue;
+                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+                    continue;
+                }
             }
             break;
         }
@@ -380,37 +395,63 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
     while (p != pEnd) {
         cObjBase **pp = p++;
         cOmBase *pOm = (cOmBase *)*pp;
-        if (pOm->m_ModelFlag & 0x8000) continue;
-        if (pOm->m_ModelFlag & 0x80000000) continue;
-        if (!isIdInRange(pOm->m_Id, OBJ_ID_OM, 0x500)) continue;
-        if (!pOm->canTarget()) continue;
-        if (pOm == pSelf) continue;
-        if (bitTest(pOm->m_OmStat, 2)) continue;
+        if (pOm->m_ModelFlag & 0x8000) {
+            continue;
+        }
+        if (pOm->m_ModelFlag & 0x80000000) {
+            continue;
+        }
+        if (!isIdInRange(pOm->m_Id, OBJ_ID_OM, 0x500)) {
+            continue;
+        }
+        if (!pOm->canTarget()) {
+            continue;
+        }
+        if (pOm == pSelf) {
+            continue;
+        }
+        if (bitTest(pOm->m_OmStat, 2)) {
+            continue;
+        }
         cVec tgt(*pOm->getLockOnPos());
         f32 dist = capVu0MagnitudeSqXZ(pos, tgt);
         if (bitTest(pOm->m_OmFlag, 10) == 1) {
-            if (dist > (range * 2.0f) * (range * 2.0f)) continue;
+            if (dist > (range * 2.0f) * (range * 2.0f)) {
+                continue;
+            }
             f32 height = pos.y - tgt.y;
             height = absF(height);
-            if (height > 1.5f) continue;
+            if (height > 1.5f) {
+                continue;
+            }
             diff = Turn_dest(pos, ang, tgt, PI);
             diff = absF(diff);
-            if (diff > angRange * 1.25f) continue;
+            if (diff > angRange * 1.25f) {
+                continue;
+            }
         } else {
-            if (dist > range * range) continue;
+            if (dist > range * range) {
+                continue;
+            }
             f32 height = pos.y - tgt.y;
             height = absF(height);
-            if (height > 1.0f) continue;
+            if (height > 1.0f) {
+                continue;
+            }
             diff = Turn_dest(pos, ang, tgt, PI);
             diff = absF(diff);
-            if (diff > angRange) continue;
+            if (diff > angRange) {
+                continue;
+            }
         }
         if (type == 0 || type == 2) {
             if (!bitTest(pOm->m_OmFlag, 7)) {
                 to.x = tgt.x;
                 to.y = tgt.y + 1.0f;
                 to.z = tgt.z;
-                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) continue;
+                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+                    continue;
+                }
             }
         }
         pNear = pOm;
@@ -431,30 +472,50 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
     from.y += 1.0f;
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (pEm == pSelf) continue;
-        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
-        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
-        if (pEm->m_LockOff) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (pEm == pSelf) {
+            continue;
+        }
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+            continue;
+        }
+        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) {
+            continue;
+        }
+        if (pEm->m_LockOff) {
+            continue;
+        }
         if (pEm->m_Hp <= 0) {
-            if (isAlive & 1) continue;
-            if (pEm->isDeadHit() == 0) continue;
+            if (isAlive & 1) {
+                continue;
+            }
+            if (pEm->isDeadHit() == 0) {
+                continue;
+            }
         }
         f32 height;
         if (type == 2) {
             height = pos.y - pEm->getLockOnPos()->y;
             height = absF(height);
-            if (height > 3.5f) continue;
+            if (height > 3.5f) {
+                continue;
+            }
             if (height > 1.0f) {
                 dir = *pEm->getLockOnPos() - pos;
                 diff = -capVu0Atan2(dir.y, fpuSqrt(dir.x * dir.x + dir.z * dir.z));
                 diff = absF(diff);
-                if (diff > PI / 12.0f) continue;
+                if (diff > PI / 12.0f) {
+                    continue;
+                }
             }
         } else if (pEm->isDamage() == 0) {
             height = pos.y - pEm->getLockOnPos()->y;
             height = absF(height);
-            if (height > 1.5f) continue;
+            if (height > 1.5f) {
+                continue;
+            }
         }
         f32 size = 0.0f;
         switch (pEm->m_EmKind) {
@@ -468,15 +529,23 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
             break;
         }
         dist = capVu0MagnitudeSqXZ(pos, *pEm->getLockOnPos());
-        if (dist > (range + size) * (range + size)) continue;
+        if (dist > (range + size) * (range + size)) {
+            continue;
+        }
         if (type == 3 || type == 4) {
-            if (dist > farthest) continue;
+            if (dist > farthest) {
+                continue;
+            }
         } else {
             diff = Turn_dest(pos, ang, *pEm->getLockOnPos(), PI);
             diff = absF(diff);
-            if (diff > angRange) continue;
+            if (diff > angRange) {
+                continue;
+            }
         }
-        if (type == 4 && pEm->getLockOnPos()->x > 0.0f) continue;
+        if (type == 4 && pEm->getLockOnPos()->x > 0.0f) {
+            continue;
+        }
         switch (pEm->m_EmKind) {
         case OBJ_ID_EM60:
         case OBJ_ID_EM64:
@@ -487,7 +556,9 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
             if (type == 0 || type == 2) {
                 to = *pEm->getLockOnPos();
                 to.y += 1.0f;
-                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) continue;
+                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+                    continue;
+                }
             }
             break;
         }
@@ -499,40 +570,70 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
     while (p != pEnd) {
         cObjBase **pp = p++;
         cOmBase *pOm = (cOmBase *)*pp;
-        if (pOm->m_ModelFlag & 0x8000) continue;
-        if (pOm->m_ModelFlag & 0x80000000) continue;
-        if (!isIdInRange(pOm->m_Id, OBJ_ID_OM, 0x500)) continue;
-        if (!pOm->canTarget()) continue;
-        if (pOm == pSelf) continue;
-        if (bitTest(pOm->m_OmStat, 2)) continue;
-        if (!bitTest(pOm->m_OmFlag, 12)) continue;
+        if (pOm->m_ModelFlag & 0x8000) {
+            continue;
+        }
+        if (pOm->m_ModelFlag & 0x80000000) {
+            continue;
+        }
+        if (!isIdInRange(pOm->m_Id, OBJ_ID_OM, 0x500)) {
+            continue;
+        }
+        if (!pOm->canTarget()) {
+            continue;
+        }
+        if (pOm == pSelf) {
+            continue;
+        }
+        if (bitTest(pOm->m_OmStat, 2)) {
+            continue;
+        }
+        if (!bitTest(pOm->m_OmFlag, 12)) {
+            continue;
+        }
         cVec tgt(*pOm->getLockOnPos());
         dist = capVu0MagnitudeSqXZ(pos, tgt);
         if (type == 3) {
-            if (dist > farthest) continue;
+            if (dist > farthest) {
+                continue;
+            }
         } else if (bitTest(pOm->m_OmFlag, 10) == 1) {
-            if (dist > (range * 2.0f) * (range * 2.0f)) continue;
+            if (dist > (range * 2.0f) * (range * 2.0f)) {
+                continue;
+            }
             dist = pos.y - tgt.y;
             dist = absF(dist);
-            if (dist > 1.5f) continue;
+            if (dist > 1.5f) {
+                continue;
+            }
             diff = Turn_dest(pos, ang, tgt, PI);
             diff = absF(diff);
-            if (diff > angRange * 1.25f) continue;
+            if (diff > angRange * 1.25f) {
+                continue;
+            }
         } else {
-            if (dist > range * range) continue;
+            if (dist > range * range) {
+                continue;
+            }
             dist = pos.y - tgt.y;
             dist = absF(dist);
-            if (dist > 1.0f) continue;
+            if (dist > 1.0f) {
+                continue;
+            }
             diff = Turn_dest(pos, ang, tgt, PI);
             diff = absF(diff);
-            if (diff > angRange) continue;
+            if (diff > angRange) {
+                continue;
+            }
         }
         if (type == 0 || type == 2) {
             if (!bitTest(pOm->m_OmFlag, 7)) {
                 to.x = tgt.x;
                 to.y = tgt.y + 1.0f;
                 to.z = tgt.z;
-                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) continue;
+                if (ChkLine(from, to, 0, 0, 7, 0x13C, 0, 0, 0, 0, 0, 0, true)) {
+                    continue;
+                }
             }
         }
         pNear = pOm;
@@ -547,15 +648,27 @@ int cEmManage::getNearRank(cEmBase *pSelf) {
     f32 selfHeight = absF(Getplayer()->m_pPos->y - pSelf->m_pPos->y);
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (pEm == pSelf) continue;
-        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
-        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
-        if (pEm->m_LockOff) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (pEm == pSelf) {
+            continue;
+        }
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+            continue;
+        }
+        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) {
+            continue;
+        }
+        if (pEm->m_LockOff) {
+            continue;
+        }
         f32 dist = capVu0MagnitudeSqXZ(*Getplayer()->m_pPos, *pEm->m_pPos);
         f32 height = absF(Getplayer()->m_pPos->y - pEm->m_pPos->y);
         if (dist < selfDist) {
-            if (selfHeight < 2.0f && height > 2.0f) continue;
+            if (selfHeight < 2.0f && height > 2.0f) {
+                continue;
+            }
             num++;
         } else {
             if (selfHeight > 2.0f && height < 2.0f) {
@@ -592,12 +705,22 @@ bool cEmManage::ckNearEm(const cVec &pos, f32 range) {
 bool cEmManage::ckNearActiveEm(const cVec &pos, cEmBase *pSelf, f32 range) {
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (pEm == pSelf) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (pEm == pSelf) {
+            continue;
+        }
         int id = pEm->m_Id;
-        if (id < OBJ_ID_EM) continue;
-        if (isIdFrom(id, OBJ_ID_EM + 0x50)) continue;
-        if (!((cEm00 *)pEm)->CkActive()) continue;
+        if (id < OBJ_ID_EM) {
+            continue;
+        }
+        if (isIdFrom(id, OBJ_ID_EM + 0x50)) {
+            continue;
+        }
+        if (!((cEm00 *)pEm)->CkActive()) {
+            continue;
+        }
         if (capVu0MagnitudeSqXZ(*pEm->m_pPos, pos) < range * range) {
             return true;
         }
@@ -611,19 +734,35 @@ cEmBase *cEmManage::SetEmAnger(cVec pos, f32 ang, f32 range, f32 angRange) {
     f32 nearest = range * range;
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) continue;
-        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) continue;
-        if (pEm->m_Hp <= 0) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (!isIdInRange(pEm->m_Id, OBJ_ID_EM, OBJ_ID_OM)) {
+            continue;
+        }
+        if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) {
+            continue;
+        }
+        if (pEm->m_Hp <= 0) {
+            continue;
+        }
         f32 height = pos.y - pEm->m_pPos->y;
         height = absF(height);
-        if (height > 2.0f) continue;
+        if (height > 2.0f) {
+            continue;
+        }
         f32 dist = capVu0MagnitudeSqXZ(pos, *pEm->m_pPos);
-        if (dist > range * range) continue;
+        if (dist > range * range) {
+            continue;
+        }
         diff = Turn_dest(pos, ang, *pEm->m_pPos, PI);
         diff = absF(diff);
-        if (diff > angRange) continue;
-        if (pEm->setAnger() == 0) continue;
+        if (diff > angRange) {
+            continue;
+        }
+        if (pEm->setAnger() == 0) {
+            continue;
+        }
         if (dist <= nearest) {
             nearest = dist;
             pNear = pEm;
@@ -636,7 +775,9 @@ void cEmManage::moveDarkWorld() {
     int on = 0;
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
+        if (pEm == 0) {
+            continue;
+        }
         int kind = pEm->m_EmKind;
         if ((kind >= OBJ_ID_EM20 && kind <= OBJ_ID_EM23) || kind == OBJ_ID_EM09 || kind == OBJ_ID_EM60 || kind == OBJ_ID_EM63 || kind == OBJ_ID_EM66) {
             on = 1;
@@ -896,14 +1037,26 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
     if (pObj == 0) {
         newId = OBJ_ID_ITEM_3C1;
         r = fRand0_1();
-        if (r >= 0.5f) newId = OBJ_ID_ITEM_3E0;
-        if (r >= 0.85f) newId = OBJ_ID_ITEM_3E2;
-        if (r >= 0.9f) newId = OBJ_ID_ITEM_3DF;
+        if (r >= 0.5f) {
+            newId = OBJ_ID_ITEM_3E0;
+        }
+        if (r >= 0.85f) {
+            newId = OBJ_ID_ITEM_3E2;
+        }
+        if (r >= 0.9f) {
+            newId = OBJ_ID_ITEM_3DF;
+        }
         if (newId == OBJ_ID_ITEM_3C1) {
             r = fRand0_1();
-            if (r >= 0.55f) newId = OBJ_ID_ITEM_LIFE_3C8;
-            if (r >= 0.85f) newId = OBJ_ID_ITEM_3D1;
-            if (r >= 0.95f) newId = OBJ_ID_ITEM_LIFE_3D0;
+            if (r >= 0.55f) {
+                newId = OBJ_ID_ITEM_LIFE_3C8;
+            }
+            if (r >= 0.85f) {
+                newId = OBJ_ID_ITEM_3D1;
+            }
+            if (r >= 0.95f) {
+                newId = OBJ_ID_ITEM_LIFE_3D0;
+            }
             if (newId == OBJ_ID_ITEM_LIFE_3D0 && CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                 if (irand() & 1) {
                     newId = OBJ_ID_ITEM_3D1;
@@ -912,8 +1065,12 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
         }
         if (newId == OBJ_ID_ITEM_3E0) {
             r = fRand0_1();
-            if (r >= 0.75f) newId = OBJ_ID_ITEM_3E1;
-            if (r >= 0.95f) newId = OBJ_ID_ITEM_3DE;
+            if (r >= 0.75f) {
+                newId = OBJ_ID_ITEM_3E1;
+            }
+            if (r >= 0.95f) {
+                newId = OBJ_ID_ITEM_3DE;
+            }
         }
         if (newId == OBJ_ID_ITEM_3DF) {
             if (searchNearTarget(pos, 0.0f, 25.0f, PI, 0, 1, 0) == 0) {
@@ -924,21 +1081,35 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
             if (fRand0_1() >= 0.8f) {
                 newId = OBJ_ID_ITEM_3C1;
                 r = fRand0_1();
-                if (r >= 0.55f) newId = OBJ_ID_ITEM_LIFE_3C8;
-                if (r >= 0.85f) newId = OBJ_ID_ITEM_3D1;
-                if (r >= 0.95f) newId = OBJ_ID_ITEM_LIFE_3D0;
+                if (r >= 0.55f) {
+                    newId = OBJ_ID_ITEM_LIFE_3C8;
+                }
+                if (r >= 0.85f) {
+                    newId = OBJ_ID_ITEM_3D1;
+                }
+                if (r >= 0.95f) {
+                    newId = OBJ_ID_ITEM_LIFE_3D0;
+                }
             }
         } else if (dropType) {
             r = fRand0_1();
             if (itemId == OBJ_ID_ITEM_NONE) {
-                if (r >= 0.75f) newId = OBJ_ID_ITEM_GOLD_500;
+                if (r >= 0.75f) {
+                    newId = OBJ_ID_ITEM_GOLD_500;
+                }
             } else {
-                if (r >= 0.75f) newId = OBJ_ID_ITEM_GOLD_200;
+                if (r >= 0.75f) {
+                    newId = OBJ_ID_ITEM_GOLD_200;
+                }
             }
         } else {
             r = fRand0_1();
-            if (r >= 0.8f) newId = OBJ_ID_ITEM_GOLD_1000_3D7;
-            if (r >= 0.95f) newId = OBJ_ID_ITEM_GOLD_2000;
+            if (r >= 0.8f) {
+                newId = OBJ_ID_ITEM_GOLD_1000_3D7;
+            }
+            if (r >= 0.95f) {
+                newId = OBJ_ID_ITEM_GOLD_2000;
+            }
         }
         if (m_LastItem == newId) {
             newId = (irand() & 1) ? OBJ_ID_ITEM_3C1 : OBJ_ID_ITEM_LIFE_3C8;
@@ -1016,10 +1187,18 @@ cEmBase *cEmManage::EntryItemEm(const cVec &pos) {
 void cEmManage::SetEma2Damage(const cVec &pos) {
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (strcmp("cEma2", pEm->m_pClassName) != 0) continue;
-        if (pEm->m_Hp <= 0) continue;
-        if (capVu0MagnitudeSqXZ(*pEm->m_pPos, pos) > 2.0f * 2.0f) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (strcmp("cEma2", pEm->m_pClassName) != 0) {
+            continue;
+        }
+        if (pEm->m_Hp <= 0) {
+            continue;
+        }
+        if (capVu0MagnitudeSqXZ(*pEm->m_pPos, pos) > 2.0f * 2.0f) {
+            continue;
+        }
         ((cEma2 *)pEm)->setDamage();
     }
 }
@@ -1027,10 +1206,18 @@ void cEmManage::SetEma2Damage(const cVec &pos) {
 cEmBase *cEmManage::SearchEma2(const cVec &pos, f32 range) {
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
-        if (pEm == 0) continue;
-        if (strcmp("cEma2", pEm->m_pClassName) != 0) continue;
-        if (pEm->m_Hp <= 0) continue;
-        if (capVu0MagnitudeSqXZ(*pEm->m_pPos, pos) > range * range) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (strcmp("cEma2", pEm->m_pClassName) != 0) {
+            continue;
+        }
+        if (pEm->m_Hp <= 0) {
+            continue;
+        }
+        if (capVu0MagnitudeSqXZ(*pEm->m_pPos, pos) > range * range) {
+            continue;
+        }
         return pEm;
     }
     return 0;
@@ -1136,16 +1323,36 @@ EM_NODE *cEmManage::getEmTop() {
 }
 
 int cEmManage::startPair() {
-    if (m_pPairEm == 0) return 0;
-    if (m_pPairEm2 == 0) return 0;
-    if (m_pPairEm->m_Hp <= 0) return 0;
-    if (m_pPairEm2->m_Hp <= 0) return 0;
-    if (m_pPairEm->m_Rno0 != cEm00::R0_ACT) return 0;
-    if (m_pPairEm2->m_Rno0 != cEm00::R0_ACT) return 0;
-    if (m_pPairEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) return 0;
-    if (m_pPairEm2->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) return 0;
-    if (g_EmManage.CkPlCatched()) return 0;
-    if (g_HeatSys.m_HeatMode) return 0;
+    if (m_pPairEm == 0) {
+        return 0;
+    }
+    if (m_pPairEm2 == 0) {
+        return 0;
+    }
+    if (m_pPairEm->m_Hp <= 0) {
+        return 0;
+    }
+    if (m_pPairEm2->m_Hp <= 0) {
+        return 0;
+    }
+    if (m_pPairEm->m_Rno0 != cEm00::R0_ACT) {
+        return 0;
+    }
+    if (m_pPairEm2->m_Rno0 != cEm00::R0_ACT) {
+        return 0;
+    }
+    if (m_pPairEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) {
+        return 0;
+    }
+    if (m_pPairEm2->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) {
+        return 0;
+    }
+    if (g_EmManage.CkPlCatched()) {
+        return 0;
+    }
+    if (g_HeatSys.m_HeatMode) {
+        return 0;
+    }
     cVec pos;
     cVec pos2;
     cVec from;
@@ -1156,7 +1363,9 @@ int cEmManage::startPair() {
     to.y = 0.5f;
     to.z = 15.0f;
     to *= Getplayer()->m_Mtx;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        return 0;
+    }
     pos = to - from;
     pos = pos.normalize();
     pos *= 12.0f;
@@ -1175,7 +1384,9 @@ int cEmManage::startPair() {
     to.z = m_pPairEm->m_Scale.z * 1.8f + 2.0f;
     to *= mtx;
     to += pos;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        return 0;
+    }
     pos2 = to - from; /* set again in the next line */
     pos2 = pos.normalize();
     pos2 *= 1.8f;
@@ -1242,20 +1453,44 @@ void cEmManage::entryEm270(cEm00 *pEm) {
 }
 
 int cEmManage::startPair270(cEm00 *pEm) {
-    if (g_EmManage.CkPlCatched()) return 0;
-    if (pEm->isPairStartReady() == 0) return 0;
-    if (g_HeatSys.m_HeatMode) return 0;
-    if (pEm->isPairAttack()) return 0;
+    if (g_EmManage.CkPlCatched()) {
+        return 0;
+    }
+    if (pEm->isPairStartReady() == 0) {
+        return 0;
+    }
+    if (g_HeatSys.m_HeatMode) {
+        return 0;
+    }
+    if (pEm->isPairAttack()) {
+        return 0;
+    }
     for (u32 i = 0; i < 5; i++) {
         cEm00 *pEm2 = m_pEm270[i];
-        if (pEm2 == 0) continue;
-        if (pEm2->m_Hp <= 0) continue;
-        if (pEm2 == pEm) continue;
-        if (pEm2->isPairPartnerReady() == 0) continue;
-        if (pEm2->m_DeadFlagNo <= pEm->m_DeadFlagNo) continue;
-        if (pEm2->m_MutekiTime > 0.0f) continue;
-        if (pEm2->m_Rno0 != cEm00::R0_ACT) continue;
-        if (pEm2->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) continue;
+        if (pEm2 == 0) {
+            continue;
+        }
+        if (pEm2->m_Hp <= 0) {
+            continue;
+        }
+        if (pEm2 == pEm) {
+            continue;
+        }
+        if (pEm2->isPairPartnerReady() == 0) {
+            continue;
+        }
+        if (pEm2->m_DeadFlagNo <= pEm->m_DeadFlagNo) {
+            continue;
+        }
+        if (pEm2->m_MutekiTime > 0.0f) {
+            continue;
+        }
+        if (pEm2->m_Rno0 != cEm00::R0_ACT) {
+            continue;
+        }
+        if (pEm2->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) {
+            continue;
+        }
         cVec pos;
         cVec pos2;
         cVec from;
@@ -1266,7 +1501,9 @@ int cEmManage::startPair270(cEm00 *pEm) {
         to.y = 1.0f;
         to.z = 15.0f;
         to *= Getplayer()->m_Mtx;
-        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+            return 0;
+        }
         pos.x = -2.0f;
         pos.y = 1.0f;
         pos.z = 12.0f;
@@ -1299,7 +1536,9 @@ int cEmManage::startPair270(cEm00 *pEm) {
         to.z = 4.0f;
         to *= mtx;
         to += pos;
-        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+        if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+            return 0;
+        }
         pos2.x = 0.0f;
         pos2.y = 0.0f;
         pos2.z = 3.0f;
@@ -1321,24 +1560,46 @@ int cEmManage::startPair270(cEm00 *pEm) {
 }
 
 int cEmManage::startGroup270(int type) {
-    if (g_EmManage.CkPlCatched()) return 0;
-    if (g_HeatSys.m_HeatMode) return 0;
+    if (g_EmManage.CkPlCatched()) {
+        return 0;
+    }
+    if (g_HeatSys.m_HeatMode) {
+        return 0;
+    }
     u32 num = 0;
     u32 i;
     cEm00 *pEm;
     for (i = 0; i < 5; i++) {
         pEm = m_pEm270[i];
-        if (pEm == 0) continue;
-        if (pEm->m_Hp <= 0) continue;
-        if (pEm->isPairAttack()) return 0;
-        if (pEm->m_Rno0 != cEm00::R0_ACT) return 0;
-        if (pEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) return 0;
-        if (pEm->m_MutekiTime > 0.0f) return 0;
-        if (pEm->isPairAttack()) return 0;
-        if (pEm->isPairStartReady() == 0) return 0;
+        if (pEm == 0) {
+            continue;
+        }
+        if (pEm->m_Hp <= 0) {
+            continue;
+        }
+        if (pEm->isPairAttack()) {
+            return 0;
+        }
+        if (pEm->m_Rno0 != cEm00::R0_ACT) {
+            return 0;
+        }
+        if (pEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) {
+            return 0;
+        }
+        if (pEm->m_MutekiTime > 0.0f) {
+            return 0;
+        }
+        if (pEm->isPairAttack()) {
+            return 0;
+        }
+        if (pEm->isPairStartReady() == 0) {
+            return 0;
+        }
         num++;
     }
-    if (num < 2) return 0;
+    if (num < 2) {
+        return 0;
+    }
     cVec pos;
     cVec posLeft;
     cVec posRight;
@@ -1355,7 +1616,9 @@ int cEmManage::startGroup270(int type) {
     to.y = 1.0f;
     to.z = 15.0f;
     to *= Getplayer()->m_Mtx;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        return 0;
+    }
     pos.x = fRand1_1() * 5.0f + -2.0f;
     pos.y = 1.0f;
     pos.z = 12.0f;
@@ -1370,7 +1633,9 @@ int cEmManage::startGroup270(int type) {
     to.z = 4.0f;
     to *= mtx;
     to += pos;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        return 0;
+    }
     posLeft.x = 0.0f;
     posLeft.y = 0.0f;
     posLeft.z = 3.0f;
@@ -1386,7 +1651,9 @@ int cEmManage::startGroup270(int type) {
     to.z = 4.0f;
     to *= mtx;
     to += pos;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        return 0;
+    }
     posRight.x = 0.0f;
     posRight.y = 0.0f;
     posRight.z = 3.0f;
@@ -1401,8 +1668,12 @@ int cEmManage::startGroup270(int type) {
     default:
         for (i = 0; i < 5; i++) {
             pEm = m_pEm270[i];
-            if (pEm == 0) continue;
-            if (pEm->m_Hp <= 0) continue;
+            if (pEm == 0) {
+                continue;
+            }
+            if (pEm->m_Hp <= 0) {
+                continue;
+            }
             switch (pEm->m_EmKind) {
             case OBJ_ID_EM70:
             default:
@@ -1431,8 +1702,12 @@ int cEmManage::startGroup270(int type) {
         cEm00 *pFirst = 0;
         for (i = 0; i < 5; i++) {
             pEm = m_pEm270[i];
-            if (pEm == 0) continue;
-            if (pEm->m_Hp <= 0) continue;
+            if (pEm == 0) {
+                continue;
+            }
+            if (pEm->m_Hp <= 0) {
+                continue;
+            }
             pEm->m_MutekiTime = 3.0f;
             switch (no) {
             case 0:
@@ -1477,24 +1752,46 @@ int cEmManage::startGroup270(int type) {
 }
 
 int cEmManage::startRow270() {
-    if (g_EmManage.CkPlCatched()) return 0;
-    if (g_HeatSys.m_HeatMode) return 0;
+    if (g_EmManage.CkPlCatched()) {
+        return 0;
+    }
+    if (g_HeatSys.m_HeatMode) {
+        return 0;
+    }
     u32 num = 0;
     u32 i;
     cEm00 *pEm;
     for (i = 0; i < 5; i++) {
         pEm = m_pEm270[i];
-        if (pEm == 0) continue;
-        if (pEm->m_Hp <= 0) continue;
-        if (pEm->isPairAttack()) return 0;
-        if (pEm->m_Rno0 != cEm00::R0_ACT) return 0;
-        if (pEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) return 0;
-        if (pEm->m_MutekiTime > 0.0f) return 0;
-        if (pEm->isPairAttack()) return 0;
-        if (pEm->isPairStartReady() == 0) return 0;
+        if (pEm == 0) {
+            continue;
+        }
+        if (pEm->m_Hp <= 0) {
+            continue;
+        }
+        if (pEm->isPairAttack()) {
+            return 0;
+        }
+        if (pEm->m_Rno0 != cEm00::R0_ACT) {
+            return 0;
+        }
+        if (pEm->m_SeqFlag & (cEm00::SEQ_AIR | cEm00::SEQ_DOWN | cEm00::SEQ_WEAK | cEm00::SEQ_MARK)) {
+            return 0;
+        }
+        if (pEm->m_MutekiTime > 0.0f) {
+            return 0;
+        }
+        if (pEm->isPairAttack()) {
+            return 0;
+        }
+        if (pEm->isPairStartReady() == 0) {
+            return 0;
+        }
         num++;
     }
-    if (num < 2) return 0;
+    if (num < 2) {
+        return 0;
+    }
     cVec pos;
     cVec pos2;
     cVec pos3;
@@ -1508,7 +1805,9 @@ int cEmManage::startRow270() {
     to.y = 1.0f;
     to.z = 23.0f;
     to *= Getplayer()->m_Mtx;
-    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
+    if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) {
+        return 0;
+    }
     pos.x = -2.0f;
     pos.y = 1.0f;
     pos.z = 12.0f;
@@ -1531,8 +1830,12 @@ int cEmManage::startRow270() {
     pos5 *= Getplayer()->m_Mtx;
     for (i = 0; i < 5; i++) {
         pEm = m_pEm270[i];
-        if (pEm == 0) continue;
-        if (pEm->m_Hp <= 0) continue;
+        if (pEm == 0) {
+            continue;
+        }
+        if (pEm->m_Hp <= 0) {
+            continue;
+        }
         switch (pEm->m_EmKind) {
         case OBJ_ID_EM70:
         default:

@@ -5,8 +5,7 @@
 #include "cSnd.h"
 
 /* A thing with a fuse: an enemy lights it, it burns down and goes off. It can be used again after a while */
-class cOmbb : public cOmBase
-{
+class cOmbb : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

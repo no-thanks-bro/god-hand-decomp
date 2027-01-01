@@ -180,7 +180,7 @@ struct cIDWork {
         NO_CHILD_TYPE = 4, /* the children take its type */
         NO_STOP = 5,
         NO_RANDOM_START = 6,
-        NO_OWN_ROT = 7, /* it does not turn with its parents */
+        NO_OWN_ROT = 7 /* it does not turn with its parents */
     };
 
     cIDWork();

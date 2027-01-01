@@ -5,8 +5,7 @@
 #include "types.h"
 #include "vec.h"
 
-class ESLib
-{
+class ESLib {
 public:
     /* t: 0 to 1 */
     static f32 ESHermite(f32 t, f32 from, f32 to, f32 fromSpeed, f32 toSpeed);

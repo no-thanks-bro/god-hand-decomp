@@ -3,8 +3,7 @@
 
 #include "cOmBase.h"
 
-class cOmbf : public cOmBase
-{
+class cOmbf : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

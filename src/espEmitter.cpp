@@ -1178,11 +1178,11 @@ void espEmitter02::Move() {
     }
     cVec trans(0.0f, 0.0f, 0.0f);
     if (m_Axis == AXIS_Z) {
-    trans.z = m_Radius;
+        trans.z = m_Radius;
     } else if (m_Axis == AXIS_X) {
-    trans.x = m_Radius;
+        trans.x = m_Radius;
     } else if (m_Axis == AXIS_Y) {
-    trans.y = m_Radius;
+        trans.y = m_Radius;
     }
     while (num-- > 0) {
         setWorldMatrix(center);
@@ -1198,14 +1198,14 @@ void espEmitter02::Move() {
         cMatrix world;
         MtxCopy(world, getWorldMatrix());
         if (m_Axis == AXIS_Z) {
-        rot.y += step;
-        rot.y = Adjust_theta(rot.y);
+            rot.y += step;
+            rot.y = Adjust_theta(rot.y);
         } else if (m_Axis == AXIS_X) {
-        rot.z += step;
-        rot.z = Adjust_theta(rot.z);
+            rot.z += step;
+            rot.z = Adjust_theta(rot.z);
         } else if (m_Axis == AXIS_Y) {
-        rot.x += step;
-        rot.x = Adjust_theta(rot.x);
+            rot.x += step;
+            rot.x = Adjust_theta(rot.x);
         }
         espBase *pEsp = (espBase *)PullEsp((eEspId)m_pEst->m_EspId);
         if (pEsp) {

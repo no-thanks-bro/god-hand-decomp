@@ -359,7 +359,7 @@ void cCockPlBar::trans() {
     m_LevelID.trans();
     f32 ang = 0.115f;
     GP_INFO info;
-        info.m_Uv[0] = 0.87043f;
+    info.m_Uv[0] = 0.87043f;
     info.m_Uv[1] = 0.0f;
     info.m_Uv[2] = 0.999999f;
     info.m_Uv[3] = 0.06145f;

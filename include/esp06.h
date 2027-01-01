@@ -8,8 +8,7 @@
 struct tagEFF_PARAM;
 
 /* What is bright on the screen is drawn over it again, small and blurred: a glow. */
-class esp06 : public espBase
-{
+class esp06 : public espBase {
 public:
     enum eBuffer {
         BUFFER_SMALL,   /* the small copy of the picture, at the end the result */

@@ -24,7 +24,7 @@ int cOme9::Initialize() {
     setMeshDispFromLayer(LAYER_WHOLE, true);
     setMeshDispFromLayer(LAYER_BROKEN, false);
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
-    EspSys.effDataRegist(eEffDataType_Ome9, (void *)(m_pData[4] + (u32)m_pData));
+    EspSys.effDataRegist(eEffDataType_Ome9, (void *)DATA(4));
     return 1;
 }
 
@@ -42,7 +42,7 @@ void cOme9::R0_swell() {
     switch (m_Rno1) {
     case SWELL_INIT:
         Snd.SeCall(SE_BLK_2, 8, *this, 0, 0, 0, 0);
-        SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
         m_Rno1 = SWELL_MOTION;
         m_Rno2 = 0;
         m_Rno3 = 0;

@@ -4,8 +4,7 @@
 #include "cOmBase.h"
 
 /* a sign that turns; the player can read a text about the moves at it */
-class cOmeb : public cOmBase
-{
+class cOmeb : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

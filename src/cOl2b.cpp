@@ -5,7 +5,6 @@
 #include "cSnd.h"
 #include "espSys.h"
 
-
 /* the angles of the joints before it was used */
 static const cVec InitAng[] = {
     cVec(RAD(-8.188f), RAD(53.016f), RAD(58.974f)),

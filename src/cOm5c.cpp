@@ -9,7 +9,6 @@
 #include "cSnd.h"
 #include "turn.h"
 
-
 /* GUESS: the name */
 inline f32 addAng(const f32 &ang, const f32 &add) { return Adjust_theta(ang + add); }
 

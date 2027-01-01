@@ -6,7 +6,6 @@
 #include "cSnd.h"
 #include "Sys.h"
 
-
 static cDataHolder DataHolder[80];
 cDataManager g_DataManager(DataHolder, 80);
 
@@ -42,7 +41,6 @@ void cDataManager::move() {
         }
     }
 }
-
 
 void *cDataManager::loadWait(eObjId id, cHeap &heap, bool use) {
     int no = getNo(id);

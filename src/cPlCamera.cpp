@@ -231,7 +231,7 @@ void cPlCamera::calcNormal() {
         fov = 45.0f;
     }
     if (bitTest(m_PlFlag, PL_FLAG_1)) {
-                cVec sub = m_Pos - *Getplayer()->m_pPos;
+        cVec sub = m_Pos - *Getplayer()->m_pPos;
         f32 length = fpuSqrt(sub.x * sub.x + sub.z * sub.z);
         f32 nearFov = (length - s_CamNearDist) / (s_CamFarDist - s_CamNearDist);
         nearFov = limit2(nearFov, 31.0f, 45.0f);
@@ -392,7 +392,7 @@ void cPlCamera::calcNormal() {
         blend(m_Now.m_Rot.x, m_Normal.m_Rot.x, keep);
         blend(m_Now.m_Rot.z, m_Normal.m_Rot.z, keep);
         blend(m_Now.m_Dist, m_Normal.m_Dist, keep);
-                f32 add = s_CamNoTurn;
+        f32 add = s_CamNoTurn;
         if (((pl00 *)Getplayer())->m_pNearEm != NULL) {
             if (((pl00 *)Getplayer())->isWaitOrTaunt() || ((pl00 *)Getplayer())->isWalkBack() || ((pl00 *)Getplayer())->isDodge() ||
                 ((pl00 *)Getplayer())->isDamage()) {

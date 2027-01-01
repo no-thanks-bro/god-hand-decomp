@@ -36,7 +36,7 @@ cEmad::~cEmad() {
 int cEmad::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_Set = *pSet;
     m_EmKind = pSet->m_Kind;
-    EspSys.effDataRegist((eEffDataType)EFF_DATA, (void *)(m_pData[4] + (u32)m_pData));
+    EspSys.effDataRegist((eEffDataType)EFF_DATA, (void *)DATA(4));
 
     /* it is gone from a room for good */
     switch (Sys.m_RoomNo) {
@@ -91,7 +91,7 @@ int cEmad::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     }
     cEmBase::setup(pSet, pParent);
     m_Scale.x = m_Scale.y = m_Scale.z = 0.5f;
-    SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+    SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
     moveMotion(this);
     calcParts();
     m_IK.InverseKinematics(this);
@@ -115,7 +115,7 @@ void cEmad::Move() {
     checkEnter();
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));

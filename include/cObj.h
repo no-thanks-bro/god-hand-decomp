@@ -60,6 +60,9 @@ public:
     /* size 0x310 */
 };
 
+/* the address of a part of m_pData, in the functions of an object. GUESS: a macro, and its name */
+#define DATA(no) (m_pData[no] + (u32)m_pData)
+
 /* the state and its steps. GUESS: the name */
 inline void setRno(cObj *obj, u8 no0, u8 no1, u8 no2, u8 no3) {
     obj->m_Rno0 = no0;

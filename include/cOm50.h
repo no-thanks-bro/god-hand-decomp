@@ -8,8 +8,7 @@ class cDamageGive;
 class cDamageTake;
 
 /* moves once by its motion and hurts who is near, then it breaks into pieces */
-class cOm50 : public cOmBase
-{
+class cOm50 : public cOmBase {
 public:
     enum {
         PIECE_NUM = 7 /* with the joint of the whole object */

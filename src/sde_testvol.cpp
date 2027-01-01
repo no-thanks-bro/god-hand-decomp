@@ -8,7 +8,7 @@ SDE_TEST_ITEM Sde_test_item_vol[] = {
     {&Sde_test_menu.m_Vol.m_AdjStrBgm, 0, 7, SDE_TEST_ITEM::TYPE_SHORT, SDE_TEST_ITEM::EDIT_VAL, 0, 127, 1, 10},
     {&Sde_test_menu.m_Vol.m_AdjStrSe, 0, 8, SDE_TEST_ITEM::TYPE_SHORT, SDE_TEST_ITEM::EDIT_VAL, 0, 127, 1, 10},
     {&Sde_test_menu.m_Vol.m_AdjSsqBgm, 0, 10, SDE_TEST_ITEM::TYPE_SHORT, SDE_TEST_ITEM::EDIT_VAL, 0, 127, 1, 10},
-    {&Sde_test_menu.m_Vol.m_AdjSsqSe, 0, 11, SDE_TEST_ITEM::TYPE_SHORT, SDE_TEST_ITEM::EDIT_VAL, 0, 127, 1, 10},
+    {&Sde_test_menu.m_Vol.m_AdjSsqSe, 0, 11, SDE_TEST_ITEM::TYPE_SHORT, SDE_TEST_ITEM::EDIT_VAL, 0, 127, 1, 10}
 };
 
 void SdeTestVol(sdeTestMenu *menu) {

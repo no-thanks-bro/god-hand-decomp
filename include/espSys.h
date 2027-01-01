@@ -10,9 +10,7 @@ struct MOTION_DATA;
 struct ESP_CONTROL;
 class cObj;
 
-
-enum eEffDataType
-{
+enum eEffDataType {
     eEffDataType_0,
     eEffDataType_1,          /* the room */
     eEffDataType_2,
@@ -32,8 +30,7 @@ enum eEffDataType
     eEffDataType_Ol40 = 0x298
 };
 
-enum eEffId
-{
+enum eEffId {
     eEffId_0,
     eEffId_1,
     eEffId_2 = 2,
@@ -63,16 +60,14 @@ enum eEffId
     eEffId_CC = 0xCC
 };
 
-enum eEspEraseMode
-{
+enum eEspEraseMode {
     eEspEraseMode_0, /* the emitters */
     eEspEraseMode_1, /* the effects */
     eEspEraseMode_2  /* both */
 };
 
 /* GUESS: the name; four factors, 1.0f at first */
-struct ESP_COLOR
-{
+struct ESP_COLOR {
     f32 r; /* 0x0 */
     f32 g; /* 0x4 */
     f32 b; /* 0x8 */
@@ -136,8 +131,7 @@ struct ESP_COLOR
 };
 
 /* What the caller of SetEffect wants to be different. */
-struct tagEFF_PARAM
-{
+struct tagEFF_PARAM {
     tagEFF_PARAM()
         : m_Scale(1.0f, 1.0f, 1.0f), m_Color(1.0f, 1.0f, 1.0f, 1.0f), m_SizeRate(1.0f), m_PatNum(0), m_Flag(0), m_PartsNo(-1), m_Delay(0),
           m_TargetPartsNo(0), field_0x4f(0xFF), m_pTarget(0), m_EndFrame(0), field_0x72(0), m_Group(0), m_pControl(0) {
@@ -179,8 +173,7 @@ struct tagEFF_PARAM
 struct EST_DATA;
 
 /* A file of effect data. GUESS: all names */
-struct EST_FILE
-{
+struct EST_FILE {
     int m_Magic;             /* 0x00 EST_MAGIC */
     int m_Num;               /* 0x04 */
     u8 field_0x08[0x8];      /* 0x08 */
@@ -189,8 +182,7 @@ struct EST_FILE
 
 /* What a file with effects has: their data and their textures. Each is a table: the number of files, then their places, which count
    from the start of the table, 0: there is none. GUESS: all names */
-struct EFF_DATA
-{
+struct EFF_DATA {
     void set(u32 *pFile);
 
     int *m_pEst; /* 0x0 */
@@ -198,8 +190,7 @@ struct EFF_DATA
 };
 
 /* A file with effects that is there now. GUESS: all names */
-struct EFF_DATA_SLOT
-{
+struct EFF_DATA_SLOT {
     void clear() {
         m_Type = eEffDataType_Invalid;
         m_Data.m_pEst = 0;
@@ -215,8 +206,7 @@ struct EFF_DATA_SLOT
 };
 
 /* A part of a file with places that count from its own start; 0x10 bytes stand in front of what lies there. GUESS: all names */
-struct EFF_BLOCK
-{
+struct EFF_BLOCK {
     EFF_BLOCK *getBlock(int no) { return (EFF_BLOCK *)((u8 *)this + (m_Offset[no] + 0x10)); }
 
     u32 field_0x00;     /* 0x00 */
@@ -226,8 +216,7 @@ struct EFF_BLOCK
 };
 
 /* An effect that is there as long as the player is in its area. GUESS: all names */
-struct SST_INFO
-{
+struct SST_INFO {
     enum
     {
         AREA_NONE = 0xFFFF
@@ -245,8 +234,7 @@ struct SST_INFO
 };
 
 /* An area of the room for the effects. GUESS: all names */
-struct EAR_AREA
-{
+struct EAR_AREA {
     enum eFlag
     {
         FLAG_SHOW = 1,   /* for EST_DATA::FLAG2_ONLY_IN_AREA */
@@ -261,15 +249,13 @@ struct EAR_AREA
     /* size 0x50 */
 };
 
-struct EAR_FILE
-{
+struct EAR_FILE {
     u32 m_Num;           /* 0x00 */
     u8 field_0x04[0xC];  /* 0x04 */
     EAR_AREA m_Area[1];  /* 0x10 m_Num of them */
 };
 
-class espSys
-{
+class espSys {
 public:
     espSys();
     virtual ~espSys();
@@ -317,8 +303,7 @@ public:
 extern espSys EspSys;
 
 /* A piece of cEspVecPool::m_Vec. GUESS: the names of all */
-struct ESP_VEC_BLOCK
-{
+struct ESP_VEC_BLOCK {
     ESP_VEC_BLOCK *m_pPrev; /* 0x00 */
     ESP_VEC_BLOCK *m_pNext; /* 0x04 */
     u8 m_IsUsed;            /* 0x08 */
@@ -347,8 +332,7 @@ struct ESP_VEC_BLOCK
 };
 
 /* Rows of vectors that are given out for a time. GUESS: the names of all */
-class cEspVecPool
-{
+class cEspVecPool {
 public:
     enum
     {
@@ -375,8 +359,7 @@ public:
 extern cEspVecPool EspVecPool; /* GUESS: the name */
 
 /* The motions of a model. GUESS: all names */
-struct EMD_MOTION
-{
+struct EMD_MOTION {
     int get(int no, MOTION_DATA **ppMotion);
 
     u32 field_0x00;     /* 0x00 */
@@ -386,8 +369,7 @@ struct EMD_MOTION
 };
 
 /* A model with its texture and its motions. GUESS: all names */
-struct EMD_MODEL
-{
+struct EMD_MODEL {
     int getModel(int no, const SCR_HEADER **ppModel, u32 **ppTexture);
     int getMotion(int no, MOTION_DATA **ppMotion);
 
@@ -398,8 +380,7 @@ struct EMD_MODEL
 };
 
 /* GUESS: all names */
-struct EMD_FILE
-{
+struct EMD_FILE {
     int get(int no, EMD_MODEL **ppModel);
 
     int m_Magic;        /* 0x00 EMD_MAGIC */
@@ -409,8 +390,7 @@ struct EMD_FILE
 };
 
 /* The files with the models of the effects and their motions. GUESS: the name of the class, no type information names it */
-class cEspModel
-{
+class cEspModel {
 public:
     enum
     {

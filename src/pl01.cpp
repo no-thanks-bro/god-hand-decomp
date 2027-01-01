@@ -223,8 +223,8 @@ static f32 WindAngSpeed = 0.8f;
 
 int pl01::Initialize() {
     int ret = 0;
-    const SCR_HEADER *model = (const SCR_HEADER *)(m_pData[1] + (u32)m_pData);
-    u32 tex = m_pData[2] + (u32)m_pData;
+    const SCR_HEADER *model = (const SCR_HEADER *)DATA(1);
+    u32 tex = DATA(2);
 
     if (setupModel(model, tex, false, false)) {
         ret = 1;
@@ -260,61 +260,61 @@ pl01::~pl01() {
 void pl01::Move() {
     if ((m_Id != OBJ_ID_PL01 && !(Sys.m_StopFlag[0] & cSys::STOPFLAG_EM_MOVE)) ||
         (m_Id == OBJ_ID_PL01 && !(bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_PL) && !bitCkTop(Sys.m_Flag5e4, cSys::NO5E4_EVENT)))) {
-    switch (m_Rno0) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-        break;
-    case 4:
-        R0_scenario();
-        break;
-    }
-    if (m_ObjFlag & CLOTH_FOLLOW) {
-        if (m_pParentObj) {
-            cVec diff;
-            cParts *root = getParts(0);
-            cParts *parent = m_pParentObj->getParts(m_ParentPartsNo);
-            if (root) {
-                if (parent) {
-                    diff = *parent->m_pPos - *root->m_pPos;
-                    cParts *parts = m_pNext;
-                    for (int i = 0; i < m_PartsNum; i++) {
-                        parts->m_Mtx.m[3][0] += diff.x;
-                        parts->m_Mtx.m[3][1] += diff.y;
-                        parts->m_Mtx.m[3][2] += diff.z;
-                        parts = parts->m_pNext;
+        switch (m_Rno0) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            break;
+        case 4:
+            R0_scenario();
+            break;
+        }
+        if (m_ObjFlag & CLOTH_FOLLOW) {
+            if (m_pParentObj) {
+                cVec diff;
+                cParts *root = getParts(0);
+                cParts *parent = m_pParentObj->getParts(m_ParentPartsNo);
+                if (root) {
+                    if (parent) {
+                        diff = *parent->m_pPos - *root->m_pPos;
+                        cParts *parts = m_pNext;
+                        for (int i = 0; i < m_PartsNum; i++) {
+                            parts->m_Mtx.m[3][0] += diff.x;
+                            parts->m_Mtx.m[3][1] += diff.y;
+                            parts->m_Mtx.m[3][2] += diff.z;
+                            parts = parts->m_pNext;
+                        }
+                        ClothReset(this, &m_Cloth, m_Pen);
                     }
-                    ClothReset(this, &m_Cloth, m_Pen);
                 }
             }
         }
-    }
-    if (m_pParentObj) {
-        cParts *parent = m_pParentObj->getParts(m_ParentPartsNo);
-        *m_pPos = *m_pParentObj->m_pPos;
-        if (parent) {
-            *getParts(0)->m_pPos = *parent->m_pPos;
+        if (m_pParentObj) {
+            cParts *parent = m_pParentObj->getParts(m_ParentPartsNo);
+            *m_pPos = *m_pParentObj->m_pPos;
+            if (parent) {
+                *getParts(0)->m_pPos = *parent->m_pPos;
+            }
+            m_Rot = parent->m_Rot;
+            m_Color.w = m_pParentObj->m_Color.w;
+            m_ModelFlag &= ~MODEL_FADE;
+            m_ModelFlag |= m_pParentObj->m_ModelFlag & MODEL_FADE;
+            if (m_pParentObj->m_ModelFlag & MODEL_CLIP_OFF) {
+                m_ModelFlag |= MODEL_CLIP_OFF;
+            } else {
+                m_ModelFlag &= ~MODEL_CLIP_OFF;
+            }
         }
-        m_Rot = parent->m_Rot;
-        m_Color.w = m_pParentObj->m_Color.w;
-        m_ModelFlag &= ~MODEL_FADE;
-        m_ModelFlag |= m_pParentObj->m_ModelFlag & MODEL_FADE;
-        if (m_pParentObj->m_ModelFlag & MODEL_CLIP_OFF) {
-            m_ModelFlag |= MODEL_CLIP_OFF;
-        } else {
-            m_ModelFlag &= ~MODEL_CLIP_OFF;
+        calcParts();
+        moveCloth();
+        if (m_Id == OBJ_ID_PL01) {
+            pl00 *pl = (pl00 *)Getplayer();
+            pl->m_FloorMove.x = 0.0f;
+            pl->m_FloorMove.y = 0.0f;
+            pl->m_FloorMove.z = 0.0f;
         }
     }
-    calcParts();
-    moveCloth();
-    if (m_Id == OBJ_ID_PL01) {
-        pl00 *pl = (pl00 *)Getplayer();
-        pl->m_FloorMove.x = 0.0f;
-        pl->m_FloorMove.y = 0.0f;
-        pl->m_FloorMove.z = 0.0f;
-    }
-}
 }
 
 void pl01::initCloth() {

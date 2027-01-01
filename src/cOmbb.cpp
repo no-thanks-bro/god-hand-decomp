@@ -52,7 +52,7 @@ void cOmbb::R0_move() {
     SetMotionStep(this, rate);
     switch (m_Rno2) {
     case MOVE_INIT:
-        SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
         moveMotion(this);
         m_MotionMode |= MOTION_NO_LOOP;
         m_Rno2++;

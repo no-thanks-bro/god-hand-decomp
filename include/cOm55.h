@@ -5,8 +5,7 @@
 
 class cCollisionScrollBox;
 
-class cOm55 : public cOmBase
-{
+class cOm55 : public cOmBase {
 public:
     cOm55();
     virtual ~cOm55();

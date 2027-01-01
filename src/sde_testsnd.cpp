@@ -101,7 +101,7 @@ SDE_TEST_ITEM Sde_test_item_iss[] = {
     {&Sde_test_menu.m_Iss.m_Free[0], 0, 20, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
     {&Sde_test_menu.m_Iss.m_Free[1], 0, 21, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
     {&Sde_test_menu.m_Iss.m_Free[2], 0, 22, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
-    {&Sde_test_menu.m_Iss.m_Free[3], 0, 23, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
+    {&Sde_test_menu.m_Iss.m_Free[3], 0, 23, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10}
 };
 
 SDE_TEST_ITEM Sde_test_item_str[] = {
@@ -122,7 +122,7 @@ SDE_TEST_ITEM Sde_test_item_str[] = {
     {&Sde_test_menu.m_Str.m_Free[0], 0, 17, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
     {&Sde_test_menu.m_Str.m_Free[1], 0, 18, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
     {&Sde_test_menu.m_Str.m_Free[2], 0, 19, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
-    {&Sde_test_menu.m_Str.m_Free[3], 0, 20, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
+    {&Sde_test_menu.m_Str.m_Free[3], 0, 20, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10}
 };
 
 SDE_TEST_ITEM Sde_test_item_ssq[] = {
@@ -140,7 +140,7 @@ SDE_TEST_ITEM Sde_test_item_ssq[] = {
     {&Sde_test_menu.m_Ssq.m_Free[0], 0, 14, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
     {&Sde_test_menu.m_Ssq.m_Free[1], 0, 15, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
     {&Sde_test_menu.m_Ssq.m_Free[2], 0, 16, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
-    {&Sde_test_menu.m_Ssq.m_Free[3], 0, 17, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10},
+    {&Sde_test_menu.m_Ssq.m_Free[3], 0, 17, SDE_TEST_ITEM::TYPE_CHAR, SDE_TEST_ITEM::EDIT_VAL, -128, 127, 1, 10}
 };
 
 const char *Sde_test_srd_type_iss[] = {"   OFF", "DIRECT", "UPDATE", "  ONCE"};

@@ -2,7 +2,6 @@
 #include "setScrollFlagScrollLayer.h"
 #include "string.h"
 
-
 void cEventScrLayer::initPlay() {
     mappingSeq("SCRLAYER");
     memset(&m_Suspend, 0, sizeof(m_Suspend));

@@ -5,8 +5,7 @@
 #include "espStrip.h"
 
 /* The band of esp32, but it gets fainter towards its end. */
-class esp36 : public espStrip
-{
+class esp36 : public espStrip {
 public:
     esp36();
     virtual ~esp36();

@@ -5,8 +5,7 @@
 #include "types.h"
 #include "cOmBase.h"
 
-class cOl26 : public cOmBase
-{
+class cOl26 : public cOmBase {
 public:
     cOl26();
     virtual ~cOl26();

@@ -9,8 +9,7 @@
 
 class cCollisionScrollBox;
 
-class cOmDoor2 : public cOmBase
-{
+class cOmDoor2 : public cOmBase {
 public:
     /* GUESS: the names of the values */
     enum eOpenType {

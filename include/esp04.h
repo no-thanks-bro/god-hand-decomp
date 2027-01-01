@@ -6,8 +6,7 @@
 #include "cObjTestSet.h"
 #include "espWork.h"
 
-class esp04 : public espBase
-{
+class esp04 : public espBase {
 public:
     enum eType
     {

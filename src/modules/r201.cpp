@@ -120,6 +120,7 @@ inline void setArmEffect(cOm59 *arm, eEffDataType type, eEffId id) {
     arm->m_EffType = type;
     arm->m_EffId = id;
 }
+
 inline void setArmEffect2(cOm59 *arm, eEffDataType type, eEffId id) {
     arm->m_EffType2 = type;
     arm->m_EffId2 = id;

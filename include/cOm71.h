@@ -4,8 +4,7 @@
 #include "cOmBase.h"
 
 /* a small dog; who has it chooses its motions (cR305_Chihuahua, DogRace) */
-class cOm71 : public cOmBase
-{
+class cOm71 : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

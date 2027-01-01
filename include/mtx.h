@@ -67,6 +67,7 @@ inline cVec &cVec::operator*=(const cMatrix &m) {
     sceVu0ApplyMatrix(v, m.m, v);
     return *this;
 }
+
 inline cVec operator*(const cMatrix &m, const cVec &v) {
     return cVec(v) *= m;
 }

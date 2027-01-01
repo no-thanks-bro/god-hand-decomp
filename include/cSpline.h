@@ -5,8 +5,7 @@
 #include "vec.h"
 
 /* A curve through a row of points. */
-class cSpline
-{
+class cSpline {
 public:
     void setBasePoint(cVec *pPoint);  /* the four points around a stretch of the curve */
     void getPoint(cVec &out, f32 rate); /* rate: 0 to 1 along the stretch */

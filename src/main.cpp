@@ -789,7 +789,7 @@ void LoadCoreTask() {
     IDSys->pManager = IDManager;
     IDManager->systemInit(SearchData(getSys()->m_pSysData, "IDD", 0));
     bitOn(&Sys.m_Flag584, cSys::FLAG584_CORE_FILE);
-        if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE)) {
+    if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_SAVE)) {
         GlobalTask.execute(BootTask, 2);
     } else {
         GlobalTask.execute(gameTask, 0);

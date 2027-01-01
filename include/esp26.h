@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* An effect that is put on the ground below the place where it was made. */
-class esp26 : public espBase
-{
+class esp26 : public espBase {
 public:
     virtual ~esp26() {}
     virtual int setup(tagEFF_PARAM *pParam);

@@ -80,7 +80,7 @@ int cOm1f::Initialize() {
     bitOn(m_OmFlag, OM_FLAG_TARGET);
     bitOn(m_OmFlag, 12);
     changeSetType(SET_TYPE_MOVE);
-    EspSys.effDataRegist(eEffDataType_Om1f, (void *)(m_pData[3] + (u32)m_pData));
+    EspSys.effDataRegist(eEffDataType_Om1f, (void *)DATA(3));
     SetEffect(eEffDataType_1, eEffId_1, this, 0, 1, (cObj *)0xFFFFFFFF);
     m_Rno0 = R0_WAIT;
     m_Rno1 = 0;

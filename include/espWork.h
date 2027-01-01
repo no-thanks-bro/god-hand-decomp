@@ -17,14 +17,12 @@
 inline bool isFlagOn(u32 flag, u32 bit) { return (flag & bit) != 0; }
 
 /* A value at a time; time: 0 to 1, the part of m_PatNum. GUESS: the names of both */
-struct ESP_KEY
-{
+struct ESP_KEY {
     f32 time;
     f32 value;
 };
 
-struct ESP_COLOR_KEY
-{
+struct ESP_COLOR_KEY {
     f32 time;
     f32 r;
     f32 g;
@@ -32,8 +30,7 @@ struct ESP_COLOR_KEY
 };
 
 /* How the emitter of an effect moves. The times are parts of m_Frame, 0 to 1. GUESS: all names */
-struct EST_EMITTER
-{
+struct EST_EMITTER {
     u8 field_0x00[0x4];      /* 0x00 */
     int m_DetachFrame;       /* 0x04 then it leaves its parent, below 0: never */
     int m_Frame;             /* 0x08 how long the movement lasts, 0: the times do not count */
@@ -71,8 +68,7 @@ struct EST_EMITTER
 };
 
 /* One effect of the effect data. The rest of it is read by the class of the effect. */
-struct EST_DATA
-{
+struct EST_DATA {
     enum eFlag
     {
         FLAG_BIT_1000 = 1,            /* the bit 0x1000 of espBase::m_Flag */
@@ -254,8 +250,7 @@ struct EST_DATA
     /* size 0x2F0 */
 };
 
-enum eEspId
-{
+enum eEspId {
     eEspId_0
 };
 
@@ -265,8 +260,7 @@ struct PACKET_REG;
 struct ESP_CONTROL;
 
 /* With this the owner of an effect changes it while it is there. GUESS: all names */
-struct ESP_CONTROL
-{
+struct ESP_CONTROL {
     int isValid(); /* 1: m_Magic is right */
 
     u32 m_Magic;         /* 0x00 0xCDCDCDCD */
@@ -276,8 +270,7 @@ struct ESP_CONTROL
     int m_Flag;          /* 0x10 */
 };
 
-class espWork : public cNode
-{
+class espWork : public cNode {
 public:
     espWork();
     virtual ~espWork();
@@ -294,8 +287,7 @@ public:
 /* in a function of espBase: it moves slower or faster with the speed of the game. GUESS: the name */
 #define ESP_IS_SCALED ((!(m_pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED) && isFlagOn(m_Flag, FLAG_SPEED_RATE)) || bitCkTop(Sys.m_Flag5e4, cSys::FLAG5E4_SLOW))
 
-class espBase : public espWork
-{
+class espBase : public espWork {
 public:
     enum eFlag
     {
@@ -755,6 +747,7 @@ inline void nextGifTag(u64 *&p, u64 tag) {
     closeGifTag();
     putGifTag(p, tag);
 }
+
 inline void putGsReg(u64 *&p, u64 no, u64 value) {
     p[0] = value;
     p[1] = no;

@@ -6,8 +6,7 @@
 
 struct tagEFF_PARAM;
 
-class esp19 : public espBase
-{
+class esp19 : public espBase {
 public:
     virtual ~esp19() {}
     virtual int setup(tagEFF_PARAM *pParam);

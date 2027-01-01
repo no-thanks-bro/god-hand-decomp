@@ -23,7 +23,6 @@
 #include "cRoomSave.h"
 #include "turn.h"
 
-
 static void (cOmItem::*R0_func[])() = {
     &cOmItem::R0_wait,
     &cOmItem::R0_die
@@ -296,7 +295,7 @@ void cOmItem::R0_wait() {
     case 4: {
         int add;
         int hp;
-                m_StateTimer = 30;
+        m_StateTimer = 30;
         m_IsNoNearFade = 1;
         m_IsTaken = 1;
         switch (m_Id) {

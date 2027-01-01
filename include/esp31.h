@@ -5,8 +5,7 @@
 #include "espStrip.h"
 
 /* A band that swings and is pulled along like a piece of cloth. */
-class esp31 : public espStrip
-{
+class esp31 : public espStrip {
 public:
     esp31();
     virtual ~esp31();

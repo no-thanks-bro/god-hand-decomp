@@ -149,5 +149,4 @@ extern cVram cVram_work;
 int searchTexNo(const u32 *pFile, u64 name);
 void getTex0Size(const u64 *pTex0, int *pWidth, int *pHeight);
 
-
 #endif

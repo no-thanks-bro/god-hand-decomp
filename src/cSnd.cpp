@@ -98,7 +98,7 @@ static int SeIdRow14[] = { 0x26A, 0x26B, 0x26C, SE_ID_END };
 static int *SeIdTbl[SE_ID_ROW_MAX] = {
     SeIdRow0, SeIdRow1, SeIdRow2, SeIdRow3, SeIdRow4,
     SeIdRow5, SeIdRow6, SeIdRow7, SeIdRow8, SeIdRow9,
-    SeIdRow10, SeIdRow11, SeIdRow12, SeIdRow13, SeIdRow14,
+    SeIdRow10, SeIdRow11, SeIdRow12, SeIdRow13, SeIdRow14
 };
 
 /* the list of the files on the disc */

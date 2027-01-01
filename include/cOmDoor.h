@@ -17,8 +17,7 @@ enum eDoorOpenKind {
     DOOR_OPEN_PLUS
 };
 
-class cOmDoor : public cOmBase
-{
+class cOmDoor : public cOmBase {
 public:
     /* the numbers of the bits in m_DoorFlag */
     enum eDoorFlag {

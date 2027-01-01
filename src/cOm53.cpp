@@ -7,7 +7,6 @@
 #include "cEmWrap.h"
 #include "cSnd.h"
 
-
 static void (cOm53::*R0_func[])() = {
     &cOm53::R0_wait,
     &cOm53::R0_die

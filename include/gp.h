@@ -62,7 +62,6 @@ void Gp_draw_rect(f32 x, f32 y, f32 z, f32 w, f32 h, u32 color, f32 angle, const
 GP_FAN_WORK *Gp_draw_fan(const f32 (*pos)[4], const f32 *s, const f32 *t, u32 num, u32 color, int isScreen, u32 *pTex, u32 texAddr, u32 clutAddr,
                          const GP_INFO *info, eOtType otType, u32 otNo);
 
-
 enum { GP_WORK_SIZE = 0x60000 }; /* room for the packets of a frame */
 extern u8 g_GpWork[2][GP_WORK_SIZE]; /* GUESS: the names of both */
 extern u8 *g_pGpWork; /* the next free place */

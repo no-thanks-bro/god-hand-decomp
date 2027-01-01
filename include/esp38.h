@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* An effect on the ground below a part of its object, fainter the higher the part is: a shadow. */
-class esp38 : public espBase
-{
+class esp38 : public espBase {
 public:
     virtual ~esp38() {}
     virtual int setup(tagEFF_PARAM *pParam);

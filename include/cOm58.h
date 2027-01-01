@@ -3,8 +3,7 @@
 
 #include "cOmBase.h"
 
-class cOm58 : public cOmBase
-{
+class cOm58 : public cOmBase {
 public:
     cOm58();
     virtual ~cOm58();

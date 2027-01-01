@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* An effect that begins to fly to a part of an object at some moment, and slowly at first. */
-class esp29 : public espBase
-{
+class esp29 : public espBase {
 public:
     virtual ~esp29();
     virtual int setup(tagEFF_PARAM *pParam);

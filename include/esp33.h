@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* An effect of the far distance: it follows the camera, but only by a part of the way. */
-class esp33 : public espBase
-{
+class esp33 : public espBase {
 public:
     virtual ~esp33() {}
     virtual int setup(tagEFF_PARAM *pParam);

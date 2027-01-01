@@ -45,7 +45,6 @@
 #include "string.h"
 #include "turn.h"
 
-#define DATA(no) (m_pData[no] + (u32)m_pData)
 #define SYS_DATA(no) (Sys.m_pSysData[no] + (u32)Sys.m_pSysData)
 
 /* the damage of the blows, by the number of the skill */
@@ -11567,8 +11566,7 @@ cActionButtonUnit *pl00::moveGodReel() {
         case COMMAND_TYPHOON_KICK:
         case COMMAND_DIVINE_SMASH_2:
         case COMMAND_GOD_STOMP_2:
-        case COMMAND_LA_BOMBA_2:
-        {
+        case COMMAND_LA_BOMBA_2: {
             f32 range = 25.0f;
             if (m_pTarget) {
                 switch (m_pTarget->m_EmKind) {
@@ -14078,18 +14076,40 @@ int pl00::checkKickBomb() {
     for (cObjBase **p = objbaseArray.begin(); p != pEnd;) {
         cObjBase **pNow = p++;
         cOm60 *pBomb = (cOm60 *)*pNow;
-        if (pBomb->m_ModelFlag & MODEL_SUSPEND) continue;
-        if (pBomb->m_ModelFlag & MODEL_RELEASED) continue;
-        if (!isIdInRange(pBomb->m_Id, OBJ_ID_OM, OBJ_ID_EF)) continue;
-        if (!pBomb->isId(OBJ_ID_OM64)) continue;
-        if (pBomb->ckParent()) continue;
+        if (pBomb->m_ModelFlag & MODEL_SUSPEND) {
+            continue;
+        }
+        if (pBomb->m_ModelFlag & MODEL_RELEASED) {
+            continue;
+        }
+        if (!isIdInRange(pBomb->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
+            continue;
+        }
+        if (!pBomb->isId(OBJ_ID_OM64)) {
+            continue;
+        }
+        if (pBomb->ckParent()) {
+            continue;
+        }
         pos = inv * *pBomb->m_pPos;
-        if (pos.x < -0.5f) continue;
-        if (pos.x > 0.5f) continue;
-        if (pos.z < -0.5f) continue;
-        if (pos.z > 2.0f) continue;
-        if (pos.y < -0.5f) continue;
-        if (pos.y > 1.5f) continue;
+        if (pos.x < -0.5f) {
+            continue;
+        }
+        if (pos.x > 0.5f) {
+            continue;
+        }
+        if (pos.z < -0.5f) {
+            continue;
+        }
+        if (pos.z > 2.0f) {
+            continue;
+        }
+        if (pos.y < -0.5f) {
+            continue;
+        }
+        if (pos.y > 1.5f) {
+            continue;
+        }
         SetActionKickBomb();
         return 1;
     }
@@ -14104,21 +14124,43 @@ void pl00::kickBomb() {
     for (cObjBase **p = objbaseArray.begin(); p != pEnd;) {
         cObjBase **pNow = p++;
         cObj *pObj = (cObj *)*pNow;
-        if (pObj->m_ModelFlag & MODEL_SUSPEND) continue;
-        if (pObj->m_ModelFlag & MODEL_RELEASED) continue;
-        if (!isIdInRange(pObj->m_Id, OBJ_ID_OM, OBJ_ID_EF)) continue;
-        if (!pObj->isId(OBJ_ID_OM64)) continue;
+        if (pObj->m_ModelFlag & MODEL_SUSPEND) {
+            continue;
+        }
+        if (pObj->m_ModelFlag & MODEL_RELEASED) {
+            continue;
+        }
+        if (!isIdInRange(pObj->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
+            continue;
+        }
+        if (!pObj->isId(OBJ_ID_OM64)) {
+            continue;
+        }
         cOm60 *pBomb = (cOm60 *)pObj;
-        if (pBomb->ckParent()) continue;
+        if (pBomb->ckParent()) {
+            continue;
+        }
         cMatrix inv;
         MtxInverse(inv, m_Mtx);
         pos = inv * *pBomb->m_pPos;
-        if (pos.x < -0.8f) continue;
-        if (pos.x > 0.8f) continue;
-        if (pos.z < -0.8f) continue;
-        if (pos.z > 2.5f) continue;
-        if (pos.y < -0.7f) continue;
-        if (pos.y > 2.0f) continue;
+        if (pos.x < -0.8f) {
+            continue;
+        }
+        if (pos.x > 0.8f) {
+            continue;
+        }
+        if (pos.z < -0.8f) {
+            continue;
+        }
+        if (pos.z > 2.5f) {
+            continue;
+        }
+        if (pos.y < -0.7f) {
+            continue;
+        }
+        if (pos.y > 2.0f) {
+            continue;
+        }
         speed.x = 0.0f;
         speed.y = 0.3f;
         speed.z = 0.3f;
@@ -14135,18 +14177,34 @@ void pl00::checkClearFire() {
     }
     for (u32 i = 0; i < 2; i++) {
         cOmbb *pFire = (cOmbb *)g_EmManage.GetOmbb(i);
-        if (!pFire) continue;
-        if (!pFire->isFire()) continue;
+        if (!pFire) {
+            continue;
+        }
+        if (!pFire->isFire()) {
+            continue;
+        }
         cVec pos;
         cMatrix inv;
         MtxInverse(inv, m_Mtx);
         pos = inv * pFire->getPartsPos();
-        if (pos.x < -1.0f) continue;
-        if (pos.x > 1.0f) continue;
-        if (pos.z < -0.8f) continue;
-        if (pos.z > 3.0f) continue;
-        if (pos.y < -0.5f) continue;
-        if (pos.y > 0.5f) continue;
+        if (pos.x < -1.0f) {
+            continue;
+        }
+        if (pos.x > 1.0f) {
+            continue;
+        }
+        if (pos.z < -0.8f) {
+            continue;
+        }
+        if (pos.z > 3.0f) {
+            continue;
+        }
+        if (pos.y < -0.5f) {
+            continue;
+        }
+        if (pos.y > 0.5f) {
+            continue;
+        }
         SetActionClearFire();
         return;
     }
@@ -14156,10 +14214,16 @@ const cVec &pl00::getFirePos() {
     cVec pos;
     for (u32 i = 0; i < 2; i++) {
         cOmbb *pFire = (cOmbb *)g_EmManage.GetOmbb(i);
-        if (!pFire) continue;
-        if (!pFire->isFire()) continue;
+        if (!pFire) {
+            continue;
+        }
+        if (!pFire->isFire()) {
+            continue;
+        }
         pos = pFire->getPartsPos();
-        if (capVu0MagnitudeSqXZ(pos, *m_pPos) > 12.25f) continue;
+        if (capVu0MagnitudeSqXZ(pos, *m_pPos) > 12.25f) {
+            continue;
+        }
         return pFire->getPartsPos();
     }
     return *m_pPos;
@@ -14168,18 +14232,34 @@ const cVec &pl00::getFirePos() {
 void pl00::clearFire() {
     for (u32 i = 0; i < 2; i++) {
         cOmbb *pFire = (cOmbb *)g_EmManage.GetOmbb(i);
-        if (!pFire) continue;
-        if (!pFire->isFire()) continue;
+        if (!pFire) {
+            continue;
+        }
+        if (!pFire->isFire()) {
+            continue;
+        }
         cVec pos;
         cMatrix inv;
         MtxInverse(inv, m_Mtx);
         pos = inv * pFire->getPartsPos();
-        if (pos.x < -32.0f) continue;
-        if (pos.x > 3.0f) continue;
-        if (pos.z < -3.0f) continue;
-        if (pos.z > 3.0f) continue;
-        if (pos.y < -0.5f) continue;
-        if (pos.y > 0.5f) continue;
+        if (pos.x < -32.0f) {
+            continue;
+        }
+        if (pos.x > 3.0f) {
+            continue;
+        }
+        if (pos.z < -3.0f) {
+            continue;
+        }
+        if (pos.z > 3.0f) {
+            continue;
+        }
+        if (pos.y < -0.5f) {
+            continue;
+        }
+        if (pos.y > 0.5f) {
+            continue;
+        }
         pFire->clearFire();
         return;
     }
@@ -14204,9 +14284,15 @@ cOmWeapon *pl00::searchWeapon() {
     while (p != pEnd) {
         cObjBase **pNow = p++;
         cObj *pObj = (cObj *)*pNow;
-        if (pObj->m_ModelFlag & MODEL_SUSPEND) continue;
-        if (pObj->m_ModelFlag & MODEL_RELEASED) continue;
-        if (!isIdInRange(pObj->m_Id, OBJ_ID_OM, OBJ_ID_EF)) continue;
+        if (pObj->m_ModelFlag & MODEL_SUSPEND) {
+            continue;
+        }
+        if (pObj->m_ModelFlag & MODEL_RELEASED) {
+            continue;
+        }
+        if (!isIdInRange(pObj->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
+            continue;
+        }
         switch (pObj->m_Id) {
         case OBJ_ID_OM61:
         case OBJ_ID_OM62:
@@ -14230,18 +14316,28 @@ cOmWeapon *pl00::searchWeapon() {
         case OBJ_ID_OMB4:
         case OBJ_ID_OMB7: {
             cOmWeapon *pWeapon = (cOmWeapon *)*pNow;
-            if (!pWeapon->ckGetEnable()) continue;
-            if (capVu0MagnitudeSqXZ(center, *pWeapon->m_pPos) > 4.0f) continue;
+            if (!pWeapon->ckGetEnable()) {
+                continue;
+            }
+            if (capVu0MagnitudeSqXZ(center, *pWeapon->m_pPos) > 4.0f) {
+                continue;
+            }
             f32 height = pWeapon->m_pPos->y - m_pPos->y;
             if (pWeapon->isOnGround()) {
                 height -= 1.0f;
             }
-            if (height > 1.7f) continue;
-            if (height < -0.5f) continue;
+            if (height > 1.7f) {
+                continue;
+            }
+            if (height < -0.5f) {
+                continue;
+            }
             if (pWeapon->isOnGround()) {
                 f32 diff = Turn_dest(*m_pPos, m_Rot.y, *pWeapon->m_pPos, PI);
                 diff = absF(diff);
-                if (diff > PI / 6.0f) continue;
+                if (diff > PI / 6.0f) {
+                    continue;
+                }
             }
             cVec from;
             cVec to;
@@ -14249,7 +14345,9 @@ cOmWeapon *pl00::searchWeapon() {
             to = *pWeapon->m_pPos;
             from.y += 0.5f;
             to.y += 0.5f;
-            if (ChkLine(from, to, 0, 0, 7, 0x18, 0, 0, 0, 0, 0, 0, true)) continue;
+            if (ChkLine(from, to, 0, 0, 7, 0x18, 0, 0, 0, 0, 0, 0, true)) {
+                continue;
+            }
             return pWeapon;
         }
         }
@@ -14457,26 +14555,44 @@ cOmThrow *pl00::searchThrowObj() {
     while (p != pEnd) {
         cObjBase **pNow = p++;
         cOmBase *pObj = (cOmBase *)*pNow;
-        if (pObj->m_ModelFlag & MODEL_SUSPEND) continue;
-        if (pObj->m_ModelFlag & MODEL_RELEASED) continue;
-        if (!isIdInRange(pObj->m_Id, OBJ_ID_OM, OBJ_ID_EF)) continue;
-        if (!pObj->canCarry()) continue;
-        if (m_Rno0 != R0_MOVE) continue;
+        if (pObj->m_ModelFlag & MODEL_SUSPEND) {
+            continue;
+        }
+        if (pObj->m_ModelFlag & MODEL_RELEASED) {
+            continue;
+        }
+        if (!isIdInRange(pObj->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
+            continue;
+        }
+        if (!pObj->canCarry()) {
+            continue;
+        }
+        if (m_Rno0 != R0_MOVE) {
+            continue;
+        }
         f32 dist = capVu0MagnitudeSqXZ(center, *((cOmBase *)*pNow)->m_pPos);
-        if (dist > distMin) continue;
+        if (dist > distMin) {
+            continue;
+        }
         f32 height = m_pPos->y - pObj->m_pPos->y;
         height = absF(height);
-        if (height > 0.5f) continue;
+        if (height > 0.5f) {
+            continue;
+        }
         f32 diff = Turn_dest(*m_pPos, m_Rot.y, *pObj->m_pPos, PI);
         diff = absF(diff);
-        if (diff > PI / 3.0f) continue;
+        if (diff > PI / 3.0f) {
+            continue;
+        }
         cVec from;
         cVec to;
         from = m_PosOld;
         to = *pObj->m_pPos;
         from.y += 0.5f;
         to.y += 0.5f;
-        if (ChkLine(from, to, 0, 0, 7, 0x10, 0, 0, 0, 0, 0, 0, true)) continue;
+        if (ChkLine(from, to, 0, 0, 7, 0x10, 0, 0, 0, 0, 0, 0, true)) {
+            continue;
+        }
         pNear = (cOmThrow *)pObj;
         distMin = dist;
     }

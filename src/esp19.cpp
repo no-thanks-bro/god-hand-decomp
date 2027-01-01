@@ -18,8 +18,7 @@ extern u16 s_DepthBuf[16];
 /* the same variable for code that reads members again behind it. GUESS: the name */
 inline int &SampleNum() { return s_SampleNum; }
 
-enum
-{
+enum {
     PIC_W = 512,
     PIC_H = 448,
     DEPTH_NUM = 16, /* the depths that are read, beside each other */

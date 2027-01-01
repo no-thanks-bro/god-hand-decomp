@@ -16,7 +16,6 @@
 #include "bit.h"
 #include "Sys.h"
 
-
 cEmBase::cEmBase() : field_0x610(0) {
     m_pClassName = "cEmBase";
     m_FadeFar = 600;

@@ -6,8 +6,7 @@
 #include "packet.h"
 
 /* The registers at the start of the packet of a strip */
-struct ESP_STRIP_REGS
-{
+struct ESP_STRIP_REGS {
     u64 gif;          /* 0x00 */
     u32 gifRegs[2];   /* 0x08 */
     PACKET_REG test;  /* 0x10 */
@@ -20,15 +19,13 @@ struct ESP_STRIP_REGS
 };
 
 /* These two come once more behind the last point. */
-struct ESP_STRIP_END
-{
+struct ESP_STRIP_END {
     PACKET_REG zbuf;  /* 0x00 */
     PACKET_REG frame; /* 0x10 */
 };
 
 /* The packet of a strip: the registers, then two corners for each point. */
-struct ESP_STRIP_PACKET
-{
+struct ESP_STRIP_PACKET {
     struct VERTEX
     {
         PACKET_REG st;
@@ -52,8 +49,7 @@ struct ESP_STRIP_PACKET
 };
 
 /* The same with a colour for each corner. */
-struct ESP_STRIP_COLOR_PACKET
-{
+struct ESP_STRIP_COLOR_PACKET {
     struct VERTEX
     {
         PACKET_REG st;
@@ -78,8 +74,7 @@ struct ESP_STRIP_COLOR_PACKET
 };
 
 /* A band along a row of points that follow the effect. */
-class espStrip : public espBase
-{
+class espStrip : public espBase {
 public:
     enum eStripFlag
     {
@@ -123,8 +118,7 @@ public:
     /* size 0x2F0 or more */
 };
 
-class esp09 : public espStrip
-{
+class esp09 : public espStrip {
 public:
     esp09();
     virtual ~esp09();

@@ -100,13 +100,23 @@ int sdeDir::readFiles(const char *path, const char *ext) {
             return 1;
         }
         if (ext == 0) {
-            if (!(dirent.d_stat.st_mode & SCE_STM_F_DIR)) continue;
-            if (strcmp(dirent.d_name, ".") == 0) continue;
-            if (strcmp(dirent.d_name, "..") == 0) continue;
+            if (!(dirent.d_stat.st_mode & SCE_STM_F_DIR)) {
+                continue;
+            }
+            if (strcmp(dirent.d_name, ".") == 0) {
+                continue;
+            }
+            if (strcmp(dirent.d_name, "..") == 0) {
+                continue;
+            }
             isDir = 1;
         } else {
-            if (dirent.d_stat.st_mode & SCE_STM_F_DIR) continue;
-            if (!isExt(dirent.d_name, ext)) continue;
+            if (dirent.d_stat.st_mode & SCE_STM_F_DIR) {
+                continue;
+            }
+            if (!isExt(dirent.d_name, ext)) {
+                continue;
+            }
             isDir = 0;
         }
         entry.m_Name = std::string(dirent.d_name);

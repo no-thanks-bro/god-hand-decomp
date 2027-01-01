@@ -8,8 +8,7 @@ class cDamageGive;
 class cDamageTake;
 
 /* A board on four posts: when a post is broken the pieces of it fly, at last the board falls and breaks too. */
-class cOm11 : public cOmBase
-{
+class cOm11 : public cOmBase {
 public:
     enum {
         POST_NUM = 4,

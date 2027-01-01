@@ -21,7 +21,6 @@
 #include "types.h"
 #include "vec.h"
 
-
 /* The result of the whole game: the time, the continues, the dead and the level of the enemies.
    Then what the end of the game opens, and the save. */
 class cR022 {

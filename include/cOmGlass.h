@@ -7,8 +7,7 @@
 
 class cDamageTake;
 
-class cOmGlass : public cOmBase
-{
+class cOmGlass : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

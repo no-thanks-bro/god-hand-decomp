@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* An effect that is drawn in front of everything, at its place on the screen. */
-class esp15 : public espBase
-{
+class esp15 : public espBase {
 public:
     virtual ~esp15() {}
     virtual int setup(tagEFF_PARAM *pParam);

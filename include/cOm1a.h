@@ -3,8 +3,7 @@
 
 #include "cOmScrfix.h"
 
-class cOm1a : public cOmScrfix
-{
+class cOm1a : public cOmScrfix {
 public:
     enum {
         PIECE_NUM = 4

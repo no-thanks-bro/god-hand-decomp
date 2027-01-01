@@ -73,7 +73,7 @@ static VU_PRG VuPrgTbl[] = {
     VU_PRG_OF(VuPrg28),
     VU_PRG_OF(VuPrg30),
     VU_PRG_OF(VuPrg32),
-    VU_PRG_OF(VuPrg34),
+    VU_PRG_OF(VuPrg34)
 };
 
 /* the tag that sends one */
@@ -264,11 +264,11 @@ void IK::InverseKinematics(cObjBase *obj) {
                 sceVu0InversMatrix(inv, pEnd->m_pParentParts->m_Mtx);
                 sceVu0MulMatrix(pEnd->m_LocalMtx, inv, pEnd->m_Mtx);
                 MtxGetRotVec(pEnd->m_Rot, pEnd->m_LocalMtx, 0);
-pEnd->calcLocalMtx();
+                pEnd->calcLocalMtx();
                 bitOff(pEnd->m_PartsFlag, cParts::PARTS_IK_LOCAL);
             } else {
                 sceVu0InversMatrix(inv, pEnd->m_pParentParts->m_Mtx);
-sceVu0MulMatrix(pEnd->m_LocalMtx, inv, pEnd->m_Mtx);
+                sceVu0MulMatrix(pEnd->m_LocalMtx, inv, pEnd->m_Mtx);
                 bitOff(pEnd->m_PartsFlag, cParts::PARTS_IK_LOCAL);
             }
             if (pFirst->m_PartsFlag & (1 << cParts::PARTS_IK_PLACE)) {

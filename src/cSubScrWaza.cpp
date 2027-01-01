@@ -49,11 +49,11 @@ static const f32 ListX[2] = {175.0f, 10.0f};
 /* the three buttons for the blows, with both arrangements */
 static const UV_RECT ButtonUv[2][3] = {
     {{0.5f, 0.0f, 0.75f, 0.25f}, {0.25f, 0.0f, 0.5f, 0.25f}, {0.75f, 0.0f, 1.0f, 0.25f}},
-    {{0.5f, 0.0f, 0.75f, 0.25f}, {0.25f, 0.0f, 0.5f, 0.25f}, {0.75f, 0.0f, 1.0f, 0.25f}},
+    {{0.5f, 0.0f, 0.75f, 0.25f}, {0.25f, 0.0f, 0.5f, 0.25f}, {0.75f, 0.0f, 1.0f, 0.25f}}
 };
 static const cIDPoint CursorPos[2][cSubScrWaza::COMBO_NUM] = {
     {{11.0f, 30.0f}, {11.0f, 70.0f}, {11.0f, 110.0f}, {11.0f, 150.0f}, {11.0f, 190.0f}, {11.0f, 230.0f}},
-    {{195.0f, 30.0f}, {195.0f, 70.0f}, {195.0f, 110.0f}, {195.0f, 150.0f}, {195.0f, 190.0f}, {195.0f, 230.0f}},
+    {{195.0f, 30.0f}, {195.0f, 70.0f}, {195.0f, 110.0f}, {195.0f, 150.0f}, {195.0f, 190.0f}, {195.0f, 230.0f}}
 };
 
 void cSubScrWaza::init() {

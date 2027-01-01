@@ -13,8 +13,7 @@
 #include "vec.h"
 
 /* Makes the effects of one EST_DATA, a few in each frame. */
-class espEmitter : public cNode
-{
+class espEmitter : public cNode {
 public:
     /* GUESS: all names */
     enum eFlag
@@ -131,8 +130,7 @@ public:
 };
 
 /* the effects start on a circle around it and fly away from its middle */
-class espEmitter01 : public espEmitter
-{
+class espEmitter01 : public espEmitter {
 public:
     espEmitter01() {}
     virtual ~espEmitter01() {}
@@ -151,8 +149,7 @@ public:
 };
 
 /* the effects of one frame stand on a circle that grows */
-class espEmitter02 : public espEmitter
-{
+class espEmitter02 : public espEmitter {
 public:
     enum eAxis /* the one that m_Radius lies on at first. GUESS: all names */
     {
@@ -180,8 +177,7 @@ public:
 };
 
 /* ends when its object goes into another state */
-class espEmitter03 : public espEmitter
-{
+class espEmitter03 : public espEmitter {
 public:
     espEmitter03() {}
     virtual ~espEmitter03() {}

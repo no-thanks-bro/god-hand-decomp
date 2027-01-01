@@ -7,8 +7,7 @@ class cDamageGive;
 class cDamageTake;
 
 /* flies straight on until it hits something, then it begins again at its place */
-class cOmb6 : public cOmBase
-{
+class cOmb6 : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

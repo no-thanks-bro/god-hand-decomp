@@ -81,6 +81,7 @@ inline int getBetween(int a, int b, int rate, int max) { return (a * rate + b * 
 inline f32 getBetween(const f32 &a, const f32 &b, const f32 &rate) {
     return a + (b - a) * rate;
 }
+
 inline cVec getScaleVector(const f32 &scale) { return cVec(scale, scale, scale); }
 class UFO {
 public:

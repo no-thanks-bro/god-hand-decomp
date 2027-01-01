@@ -1222,7 +1222,6 @@ void Slot1::setButton(u16 no, bool isDisp, bool isBlink) {
             displayScrollLayer(m_Layer[LAYER_BUTTON_R], false);
         }
         break;
-
     }
 }
 

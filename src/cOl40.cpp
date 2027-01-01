@@ -132,7 +132,7 @@ int cOl40::Initialize() {
         m_PartStep[i] = 0;
         m_IsBroken[i] = 0;
     }
-    EspSys.effDataRegist(eEffDataType_Ol40, (void *)(m_pData[3] + (u32)m_pData));
+    EspSys.effDataRegist(eEffDataType_Ol40, (void *)DATA(3));
     if (getParts(PARTS_BODY)) {
         m_BodyPos = getParts(PARTS_BODY)->getLocalTranslation();
         m_BodyRot = cVec(getParts(PARTS_BODY)->m_Rot);

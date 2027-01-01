@@ -7,8 +7,7 @@
 class cDamageTake;
 
 /* A board on two posts: when both posts are broken it falls and breaks too. */
-class cOm47 : public cOmBase
-{
+class cOm47 : public cOmBase {
 public:
     enum {
         POST_NUM = 2,

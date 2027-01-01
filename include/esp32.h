@@ -5,8 +5,7 @@
 #include "espStrip.h"
 
 /* A band whose one edge follows the effect, the other one a place beside it or a part of its object. */
-class esp32 : public espStrip
-{
+class esp32 : public espStrip {
 public:
     esp32();
     virtual ~esp32();

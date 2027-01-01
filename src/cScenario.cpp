@@ -27,7 +27,6 @@
 #include "stdio.h"
 #include "string.h"
 
-
 enum {
     ROOM_NONE = 0xFFFF,
     ROOM_NO_SAVE = 0xFFFF,
@@ -82,7 +81,7 @@ SCE_ROOM_DATA SceRoomTable[] = {
     {0xF0A, ROOM_NO_SAVE, 0, 0, 0, 1}, {0xF0B, ROOM_NO_SAVE, 0, 0, 0, 1},
     {0xF0C, ROOM_NO_SAVE, 0, 0, 0, 1}, {0xF0D, ROOM_NO_SAVE, 0, 0, 0, 1},
     {0xF0E, ROOM_NO_SAVE, 0, 0, 0, 1}, {0xF0F, ROOM_NO_SAVE, 0, 0, 0, 1},
-    {0xF10, ROOM_NO_SAVE, 0, 0, 0, 1}, {ROOM_NONE, ROOM_NO_SAVE, 0, 0, 0, 0},
+    {0xF10, ROOM_NO_SAVE, 0, 0, 0, 1}, {ROOM_NONE, ROOM_NO_SAVE, 0, 0, 0, 0}
 };
 /* GUESS: the name; nothing reads it */
 int SceRoomNum = sizeof(SceRoomTable) / sizeof(SceRoomTable[0]);
@@ -664,7 +663,7 @@ struct OBJ_ID_GROUP {
 };
 
 static OBJ_ID_GROUP ObjIdGroup[] = {
-    {"pl", OBJ_ID_PL}, {"em", OBJ_ID_EM}, {"om", OBJ_ID_OM}, {"ol", OBJ_ID_OL}, {"el", OBJ_ID_EL},
+    {"pl", OBJ_ID_PL}, {"em", OBJ_ID_EM}, {"om", OBJ_ID_OM}, {"ol", OBJ_ID_OL}, {"el", OBJ_ID_EL}
 };
 
 int cScenario::getStrFromObjId(char *name, eObjId id) {

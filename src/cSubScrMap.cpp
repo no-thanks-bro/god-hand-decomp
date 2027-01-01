@@ -16,7 +16,6 @@
 #include "range.h"
 #include "Sys.h"
 
-
 /* GUESS: the names of the type and of its functions. A curve through a row of points, with the direction at the beginning and at the end of each stretch */
 struct MAP_CURVE {
     MAP_CURVE() {
@@ -53,13 +52,13 @@ static cVec CurvePos[16] = {
     cVec(102.0f, 276.0f, 0.0f), cVec(165.0f, 210.0f, 0.0f), cVec(116.0f, 178.0f, 0.0f), cVec(133.0f, 105.0f, 0.0f),
     cVec(168.0f, 121.0f, 0.0f), cVec(187.0f, 172.0f, 0.0f), cVec(235.0f, 138.0f, 0.0f), cVec(279.0f, 160.0f, 0.0f),
     cVec(310.0f, 204.0f, 0.0f), cVec(335.0f, 185.0f, 0.0f), cVec(312.0f, 151.0f, 0.0f), cVec(325.0f, 97.0f, 0.0f),
-    cVec(358.0f, 93.0f, 0.0f), cVec(376.0f, 128.0f, 0.0f), cVec(404.0f, 106.0f, 0.0f), cVec(454.0f, 57.0f, 0.0f),
+    cVec(358.0f, 93.0f, 0.0f), cVec(376.0f, 128.0f, 0.0f), cVec(404.0f, 106.0f, 0.0f), cVec(454.0f, 57.0f, 0.0f)
 };
 static cVec CurveDir[16] = {
     cVec(11.0f, -35.0f, 0.0f), cVec(3.0f, -13.0f, 0.0f), cVec(-63.0f, -43.0f, 0.0f), cVec(63.0f, -55.0f, 0.0f),
     cVec(-8.0f, 32.0f, 0.0f), cVec(91.0f, 16.0f, 0.0f), cVec(35.0f, -71.0f, 0.0f), cVec(0.0f, 44.0f, 0.0f),
     cVec(55.0f, -15.0f, 0.0f), cVec(3.0f, -21.0f, 0.0f), cVec(-64.0f, -46.0f, 0.0f), cVec(11.0f, -8.0f, 0.0f),
-    cVec(10.0f, 35.0f, 0.0f), cVec(13.0f, 1.0f, 0.0f), cVec(44.0f, -97.0f, 0.0f), cVec(11.0f, -26.0f, 0.0f),
+    cVec(10.0f, 35.0f, 0.0f), cVec(13.0f, 1.0f, 0.0f), cVec(44.0f, -97.0f, 0.0f), cVec(11.0f, -26.0f, 0.0f)
 };
 static cVec CurvePos2[2] = {cVec(102.0f, 276.0f, 0.0f), cVec(171.0f, 213.0f, 0.0f)}; /* not used */
 static cVec CurveDir2[2] = {cVec(-21.0f, -16.0f, 0.0f), cVec(7.0f, -48.0f, 0.0f)};   /* not used */
@@ -71,7 +70,7 @@ static const f32 SelectY[6][cSubScrMap::SELECT_NUM] = {
     {22.0f, 66.0f, 110.0f, 156.0f},
     {22.0f, 66.0f, 110.0f, 156.0f},
     {22.0f, 66.0f, 110.0f, 156.0f},
-    {22.0f, 66.0f, 110.0f, 156.0f},
+    {22.0f, 66.0f, 110.0f, 156.0f}
 };
 
 /* GUESS: the names of these two */

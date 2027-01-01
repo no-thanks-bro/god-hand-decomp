@@ -20,7 +20,6 @@
 #include "types.h"
 #include "vec.h"
 
-
 class cR104 {
 public:
     int m_JumpPoint;

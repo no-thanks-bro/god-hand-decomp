@@ -5,8 +5,7 @@
 #include "cOmSub.h"
 
 /* stands still until SetMove sends it off */
-class cOmb2 : public cOmBase
-{
+class cOmb2 : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

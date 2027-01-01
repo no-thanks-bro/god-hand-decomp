@@ -5,8 +5,7 @@
 #include "types.h"
 #include "espWork.h"
 
-class esp07 : public espBase
-{
+class esp07 : public espBase {
 public:
     esp07();
     virtual ~esp07() {}

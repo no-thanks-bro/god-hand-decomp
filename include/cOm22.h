@@ -8,8 +8,7 @@ class cDamageGive;
 class cDamageTake;
 
 /* A board on one post: when the post is broken it falls and breaks too. */
-class cOm22 : public cOmBase
-{
+class cOm22 : public cOmBase {
 public:
     enum {
         POST_NUM = 1,

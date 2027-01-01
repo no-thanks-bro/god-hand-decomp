@@ -142,51 +142,51 @@ inline void cObjSimple::SetTexChange(int no) {
     }
     switch (m_Id) {
     case OBJ_ID_EM27:
-        pTable = (void *)(m_pData[17] + (u32)m_pData);
+        pTable = (void *)DATA(17);
         break;
     case OBJ_ID_EM28:
-        pTable = (void *)(m_pData[18] + (u32)m_pData);
+        pTable = (void *)DATA(18);
         break;
     case OBJ_ID_EM29:
-        pTable = (void *)(m_pData[19] + (u32)m_pData);
+        pTable = (void *)DATA(19);
         break;
     case OBJ_ID_EM2A:
-        pTable = (void *)(m_pData[20] + (u32)m_pData);
+        pTable = (void *)DATA(20);
         break;
     case OBJ_ID_EM2B:
-        pTable = (void *)(m_pData[21] + (u32)m_pData);
+        pTable = (void *)DATA(21);
         break;
     case OBJ_ID_EM2C:
-        pTable = (void *)(m_pData[22] + (u32)m_pData);
+        pTable = (void *)DATA(22);
         break;
     case OBJ_ID_EM2D:
-        pTable = (void *)(m_pData[30] + (u32)m_pData);
+        pTable = (void *)DATA(30);
         break;
     case OBJ_ID_EM2E:
-        pTable = (void *)(m_pData[28] + (u32)m_pData);
+        pTable = (void *)DATA(28);
         break;
     case OBJ_ID_EM43:
-        pTable = (void *)(m_pData[32] + (u32)m_pData);
+        pTable = (void *)DATA(32);
         break;
     case OBJ_ID_EM4A:
-        pTable = (void *)(m_pData[25] + (u32)m_pData);
+        pTable = (void *)DATA(25);
         break;
     case OBJ_ID_EM4B:
-        pTable = (void *)(m_pData[27] + (u32)m_pData);
+        pTable = (void *)DATA(27);
         break;
     case OBJ_ID_EM4C:
-        pTable = (void *)(m_pData[29] + (u32)m_pData);
+        pTable = (void *)DATA(29);
         break;
     case OBJ_ID_EM4D:
-        pTable = (void *)(m_pData[31] + (u32)m_pData);
+        pTable = (void *)DATA(31);
         break;
     case OBJ_ID_EM4E:
-        pTable = (void *)(m_pData[34] + (u32)m_pData);
+        pTable = (void *)DATA(34);
         break;
     case OBJ_ID_EM71:
     case OBJ_ID_EM72:
     case OBJ_ID_EM73:
-        pTable = (void *)(m_pData[23] + (u32)m_pData);
+        pTable = (void *)DATA(23);
         break;
     default:
         pTable = 0;

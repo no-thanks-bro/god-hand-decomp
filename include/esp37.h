@@ -7,8 +7,7 @@
 struct tagEFF_PARAM;
 
 /* A tube with eight sides between two places. */
-class esp37 : public espStrip
-{
+class esp37 : public espStrip {
 public:
     esp37();
     virtual ~esp37();

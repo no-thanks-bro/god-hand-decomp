@@ -8,8 +8,7 @@ struct tagEFF_PARAM;
 
 /* A layer around an arm: a tube with eight sides around each half of it and a ball around each of its three joints.
    GUESS: which arm is which */
-class esp03 : public espStrip
-{
+class esp03 : public espStrip {
 public:
     esp03();
     virtual ~esp03();

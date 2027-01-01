@@ -540,7 +540,6 @@ void cR409::releaseBombWork() {
     }
 }
 
-
 /* radius: how near the shot must come */
 void cR409::setBomb(cGameObj *pObj, f32 radius) {
     cVec start(-32.6f, -17.0f, -4.07f);

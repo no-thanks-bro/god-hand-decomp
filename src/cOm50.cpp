@@ -73,7 +73,7 @@ void cOm50::R0_move() {
     case MOVE_INIT:
         setPos(ZeroVec);
         setRot(ZeroVec);
-        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
         SetEffect(eEffDataType_1, eEffId_2, this, 0, -1, (cObj *)0xFFFFFFFF);
         if (m_pDamageGive) {
             m_pDamageGive->SetDamageCollActive(true);

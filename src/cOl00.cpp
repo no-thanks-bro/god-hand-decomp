@@ -34,7 +34,7 @@ int cOl00::Initialize() {
     m_DamageSe = -1;
     m_BreakSe = 0;
     cOmScrfix::Initialize();
-    EspSys.effDataRegist(eEffDataType_Ol00, (void *)(m_pData[3] + (u32)m_pData));
+    EspSys.effDataRegist(eEffDataType_Ol00, (void *)DATA(3));
     return 1;
 }
 

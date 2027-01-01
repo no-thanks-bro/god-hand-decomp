@@ -324,15 +324,15 @@ void cEventEnv::setQuitFadeOut(bool isSkip) {
     }
     /* the same with and without QUIT_KEEP_FADE */
     if (EventConfig.flagCk(cEventConfig::QUIT_KEEP_FADE)) {
-    if (!EventConfig.flagCk(cEventConfig::QUIT_NO_FADE) || isSkip) {
-        Fade.start(0, 10, 0, 0, 0xFF000000, 15);
-        flagSet(FLAG_FADE_OUT, true);
-    }
+        if (!EventConfig.flagCk(cEventConfig::QUIT_NO_FADE) || isSkip) {
+            Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+            flagSet(FLAG_FADE_OUT, true);
+        }
     } else {
-    if (!EventConfig.flagCk(cEventConfig::QUIT_NO_FADE) || isSkip) {
-        Fade.start(0, 10, 0, 0, 0xFF000000, 15);
-        flagSet(FLAG_FADE_OUT, true);
-    }
+        if (!EventConfig.flagCk(cEventConfig::QUIT_NO_FADE) || isSkip) {
+            Fade.start(0, 10, 0, 0, 0xFF000000, 15);
+            flagSet(FLAG_FADE_OUT, true);
+        }
     }
     flagSet(FLAG_QUIT, true);
 }

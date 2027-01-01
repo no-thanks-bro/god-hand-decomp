@@ -292,7 +292,11 @@ void cOm5a::R1_bite() {
         m_Rno3 = 0;
     case 1:
         if (--m_BiteTimer <= 0) {
-m_BiteTimer = 8;m_BiteNum++;m_Rno2 = 2;m_Rno3 = 0;        }
+            m_BiteTimer = 8;
+            m_BiteNum++;
+            m_Rno2 = 2;
+            m_Rno3 = 0;
+        }
         break;
     case 2:
         m_JawAng += 5.0f * (PI / 180.0f);
@@ -365,7 +369,11 @@ m_BiteTimer = 8;m_BiteNum++;m_Rno2 = 2;m_Rno3 = 0;        }
         }
         break;
     case 6:
-m_Rno1 = R1_WAIT;m_Rno2 = 0;m_Rno3 = 0;m_DamageSum = 0;        break;
+        m_Rno1 = R1_WAIT;
+        m_Rno2 = 0;
+        m_Rno3 = 0;
+        m_DamageSum = 0;
+        break;
     }
 }
 

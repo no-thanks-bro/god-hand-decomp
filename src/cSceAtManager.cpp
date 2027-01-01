@@ -16,7 +16,6 @@
 #include "stdio.h"
 #include "string.h"
 
-
 cSceAtManager g_SceAt;
 
 int cSceHitArea::HitCheck(const cVec &pos, int ckEnable) {
@@ -327,7 +326,7 @@ static SCE_AT_FUNC_DATA SceAtFunc[SCE_AT_NUM] = {
     {exec10, 0},
     {execFall, 1},
     {exec12, 1},
-    {exec13, 1},
+    {exec13, 1}
 };
 
 /* GUESS: the name; for the bits of cSceAtUnit::m_HitFlag */

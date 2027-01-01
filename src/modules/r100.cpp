@@ -690,25 +690,25 @@ static void taskAmbush() {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_AMBUSH;
-        if (!em.CkActive() && !em.isDead()) {
-            Sce()->startSoftEvent(SOFT_EVENT_0);
-            Sce()->setCam("A00");
-            Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
-            em.setSuspend(false);
-            em.setPos(cVec(6.86f, 0.36f, 3.79f), -1.58f);
-            cVec pos;
-            g_SceAt.getCenterPos(4, pos);
-            em.setGoto(pos, EM00_GOTO_9, 1, 999999.9f);
-            cOmBase *door = objbaseArray.SearchOM("dor003");
-            if (door) {
-                bitOn(door->m_OmFlag, 1);
-            }
-            Sce()->waitCam();
-            if (door) {
-                bitOff(door->m_OmFlag, 1);
-            }
-            Sce()->endSoftEvent();
+    if (!em.CkActive() && !em.isDead()) {
+        Sce()->startSoftEvent(SOFT_EVENT_0);
+        Sce()->setCam("A00");
+        Snd.SeCall(SE_BLK_2, 50, -1, -1, 0, 0);
+        em.setSuspend(false);
+        em.setPos(cVec(6.86f, 0.36f, 3.79f), -1.58f);
+        cVec pos;
+        g_SceAt.getCenterPos(4, pos);
+        em.setGoto(pos, EM00_GOTO_9, 1, 999999.9f);
+        cOmBase *door = objbaseArray.SearchOM("dor003");
+        if (door) {
+            bitOn(door->m_OmFlag, 1);
         }
+        Sce()->waitCam();
+        if (door) {
+            bitOff(door->m_OmFlag, 1);
+        }
+        Sce()->endSoftEvent();
+    }
     Sce()->exit();
 }
 

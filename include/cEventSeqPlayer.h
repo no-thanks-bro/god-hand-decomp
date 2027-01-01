@@ -221,7 +221,6 @@ T *cEventSeqPlayer<T>::getInitSeqPtr(int actor) const {
     return pRet;
 }
 
-
 /* gives every row its actor and brings its moment into the scene */
 template <class T>
 void cEventSeqPlayer<T>::mappingSeq(char *name) {

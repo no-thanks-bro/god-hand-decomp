@@ -5,8 +5,7 @@
 #include "types.h"
 #include "espWork.h"
 
-class esp08 : public espBase
-{
+class esp08 : public espBase {
 public:
     enum eEdgeType
     {

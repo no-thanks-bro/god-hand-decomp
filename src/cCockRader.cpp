@@ -15,7 +15,7 @@ static const f32 s_MarkUv[cCockRader::MARK_NUM][4] = {
     {0.875f, 0.0f, 0.99f, 0.0625f},
     {0.855f, 0.3166f, 0.99f, 0.3949f},
     {0.875f, 0.0625f, 0.99f, 0.125f},
-    {0.875f, 0.25f, 0.99f, 0.3125f},
+    {0.875f, 0.25f, 0.99f, 0.3125f}
 };
 
 /* the size of MARK_EM */
@@ -24,7 +24,7 @@ struct SCALE_KEY {
     f32 scale; /* 0x4 */
 };
 static const SCALE_KEY s_ScaleKey[] = {
-    {0.0f, 0.0f}, {2.0f, 1.0f}, {3.0f, 1.0f}, {12.0f, 0.0f}, {16.0f, 0.0f},
+    {0.0f, 0.0f}, {2.0f, 1.0f}, {3.0f, 1.0f}, {12.0f, 0.0f}, {16.0f, 0.0f}
 };
 
 /* the colour of MARK_EM */
@@ -36,7 +36,7 @@ struct COLOR_KEY {
     u8 b;     /* 0x4 */
 };
 static const COLOR_KEY s_ColorKey[] = {
-    {0, 0, 48, 3, 48}, {3, 128, 208, 208, 208}, {4, 128, 208, 208, 208}, {6, 0, 48, 48, 48}, {16, 0, 48, 48, 48},
+    {0, 0, 48, 3, 48}, {3, 128, 208, 208, 208}, {4, 128, 208, 208, 208}, {6, 0, 48, 48, 48}, {16, 0, 48, 48, 48}
 };
 
 /* GUESS: the names of the inline functions of this file */

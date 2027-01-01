@@ -53,7 +53,6 @@ void Tim2Load(u8 no, TIM2_FILEHEADER *pFile, u32 tbp, u32 cbp) {
     }
 }
 
-
 int Tim2LoadImage(TIM2_PICTUREHEADER *ph, int tbp) {
     if (ph->MipMapTextures > 0) {
         static const int psmtbl[] = { SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8 };

@@ -89,6 +89,7 @@ inline u8 ckEventFlag(int no) {
     }
     return false;
 }
+
 inline void onEventFlag(int no) {
     if (no < 64) {
         bitOnTop(&Sys.m_RoomWorkFlag, no);

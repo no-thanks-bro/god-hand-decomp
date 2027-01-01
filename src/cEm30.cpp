@@ -42,7 +42,7 @@ int cEm30::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     }
     cEmBase::setup(pSet, pParent);
     setRno(this, 0, 1, 0, 0);
-    SetMotion(this, m_pData[21] + (u32)m_pData, m_pData[22] + (u32)m_pData, 0, 0.0f, 0, 0);
+    SetMotion(this, DATA(21), DATA(22), 0, 0.0f, 0, 0);
     moveMotion(this);
     calcParts();
     m_IK.InverseKinematics(this);
@@ -112,7 +112,7 @@ void cEm30::R0_move() {
 void cEm30::R1_move_wait() {
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[25] + (u32)m_pData, m_pData[26] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(25), DATA(26), 3, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
@@ -123,7 +123,7 @@ void cEm30::R1_move_wait() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(3), DATA(4), 3, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 32.0f));
@@ -142,7 +142,7 @@ void cEm30::R1_move_wait() {
 void cEm30::R1_move_sleep() {
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[21] + (u32)m_pData, m_pData[22] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(21), DATA(22), 3, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
@@ -159,7 +159,7 @@ void cEm30::R1_move_goWeapon() {
     cOmWeapon *pWeapon = searchWeapon(*m_pPos, 15.0f, 0);
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[5] + (u32)m_pData, m_pData[6] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(5), DATA(6), 3, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (pWeapon) {
@@ -181,7 +181,7 @@ void cEm30::R1_move_takeWeapon() {
     cOmWeapon *pWeapon = searchWeapon(*m_pPos, 15.0f, 0);
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[23] + (u32)m_pData, m_pData[24] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(23), DATA(24), 3, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -204,7 +204,7 @@ void cEm30::R1_move_event() {
         m_pPos->x = -80.3279f;
         m_pPos->y = -26.4005f;
         m_pPos->z = -22.3136f;
-        SetMotion(this, m_pData[3] + (u32)m_pData, m_pData[4] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
         m_StateTimer = 60;
         m_Rno2++;
     case 1:
@@ -216,7 +216,7 @@ void cEm30::R1_move_event() {
         }
         break;
     case 2:
-        SetMotion(this, m_pData[27] + (u32)m_pData, m_pData[28] + (u32)m_pData, 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(27), DATA(28), 3, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
         if (moveMotion(this)) {

@@ -5,8 +5,7 @@
 
 class cDamageTake;
 
-class cOm15 : public cOmBase
-{
+class cOm15 : public cOmBase {
 public:
     enum {
         PIECE_NUM = 10 /* with the joint of the whole object */

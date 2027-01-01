@@ -1396,7 +1396,7 @@ void cCollisionScroll::draw(const cVec &pos) {
     const u16 *pList = &m_pFaceList[pCell->m_ListNo];
     u32 num = pCell->m_WallNum + pCell->m_FloorNum + pCell->m_CeilingNum;
     for (u32 i = 0; i < num; i++) {
-                const AK_HIT_INFO *pInfo = &m_pAttr[m_pFace[*pList].m_AttrNo];
+        const AK_HIT_INFO *pInfo = &m_pAttr[m_pFace[*pList].m_AttrNo];
         u32 color = 0x800000FF;
         if (pInfo->m_Kind & AK_HIT_INFO::KIND_FLOOR) {
             color = 0x80FFFFFF;

@@ -10,8 +10,6 @@
 #include "pl00.h"
 #include "rnd.h"
 
-#define DATA(no) (m_pData[no] + (u32)m_pData)
-
 static void (pl03::*R0Table[])() = {
     &pl03::R0_move, &pl03::R0_damage, &pl03::R0_die, &pl03::R0_damage, &pl03::R0_scenario
 };

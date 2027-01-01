@@ -3,8 +3,7 @@
 
 #include "cOmDoor.h"
 
-class cOm00 : public cOmDoor
-{
+class cOm00 : public cOmDoor {
 public:
     enum {
         PIECE_NUM = 7

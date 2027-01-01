@@ -58,8 +58,7 @@ enum OMBE_TYPE {
 };
 
 /* a shot of an enemy */
-class cOmbe : public cOmBase
-{
+class cOmbe : public cOmBase {
 public:
     /* values of m_Rno0 */
     enum {

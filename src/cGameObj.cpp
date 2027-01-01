@@ -253,7 +253,6 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
     return NULL;
 }
 
-
 PATH_LINE *searchNearLine(const cVec &pos, int check) {
     PathFinding *path = Game.getPath();
     f32 dist[4] = {FLT_MAX, FLT_MAX, FLT_MAX, FLT_MAX};

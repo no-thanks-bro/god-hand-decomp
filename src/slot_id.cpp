@@ -139,7 +139,6 @@ void SlotId::setLight(u8 type) {
     }
 }
 
-
 void SlotId::setBonusDisp(bool isDisp) {
     setDisp(2, isDisp);
     setDisp(3, isDisp);

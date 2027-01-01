@@ -76,6 +76,7 @@ inline void putPacketReg(u64 *&p, u64 value, u64 no) {
     p[1] = no;
     p += 2;
 }
+
 inline void putPacketSt(u64 *&p, f32 s, f32 t) {
     ((f32 *)p)[0] = s;
     ((f32 *)p)[1] = t;

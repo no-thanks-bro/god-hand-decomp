@@ -24,7 +24,6 @@ static void (cEm66::*R1_move_func[])() = {
     &cEm66::R1_move_fall
 };
 
-
 cEm66::cEm66() {
     m_pClassName = "cEm66";
 }
@@ -51,7 +50,7 @@ int cEm66::Initialize() {
     m_Rno3 = 0;
     m_pParent = 0;
     m_ParentParts = 0;
-    SetMotion(this, m_pData[3] + (u32)m_pData, 0, 0, 0.0f, 0, 0);
+    SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
     moveMotion(this);
     calcParts();
     m_IK.InverseKinematics(this);
@@ -147,7 +146,7 @@ void cEm66::R1_move_wait() {
 void cEm66::R1_move_fall() {
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[100] + (u32)m_pData, m_pData[101] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(100), DATA(101), 0, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
@@ -268,204 +267,204 @@ void cEm66::setMotion(int no) {
     switch (no) {
     case 0:
     default:
-        motion = m_pData[3] + (u32)m_pData;
-        seq = m_pData[4] + (u32)m_pData;
+        motion = DATA(3);
+        seq = DATA(4);
         break;
     case 1:
-        motion = m_pData[5] + (u32)m_pData;
-        seq = m_pData[6] + (u32)m_pData;
+        motion = DATA(5);
+        seq = DATA(6);
         break;
     case 2:
-        motion = m_pData[5] + (u32)m_pData;
-        seq = m_pData[6] + (u32)m_pData;
+        motion = DATA(5);
+        seq = DATA(6);
         break;
     case 3:
-        motion = m_pData[20] + (u32)m_pData;
-        seq = m_pData[21] + (u32)m_pData;
+        motion = DATA(20);
+        seq = DATA(21);
         break;
     case 4:
-        motion = m_pData[7] + (u32)m_pData;
-        seq = m_pData[8] + (u32)m_pData;
+        motion = DATA(7);
+        seq = DATA(8);
         break;
     case 5:
-        motion = m_pData[7] + (u32)m_pData;
-        seq = m_pData[9] + (u32)m_pData;
+        motion = DATA(7);
+        seq = DATA(9);
         break;
     case 6:
-        motion = m_pData[10] + (u32)m_pData;
-        seq = m_pData[11] + (u32)m_pData;
+        motion = DATA(10);
+        seq = DATA(11);
         break;
     case 7:
-        motion = m_pData[26] + (u32)m_pData;
-        seq = m_pData[27] + (u32)m_pData;
+        motion = DATA(26);
+        seq = DATA(27);
         break;
     case 8:
-        motion = m_pData[26] + (u32)m_pData;
-        seq = m_pData[28] + (u32)m_pData;
+        motion = DATA(26);
+        seq = DATA(28);
         break;
     case 9:
-        motion = m_pData[38] + (u32)m_pData;
-        seq = m_pData[39] + (u32)m_pData;
+        motion = DATA(38);
+        seq = DATA(39);
         break;
     case 10:
-        motion = m_pData[38] + (u32)m_pData;
-        seq = m_pData[40] + (u32)m_pData;
+        motion = DATA(38);
+        seq = DATA(40);
         break;
     case 11:
-        motion = m_pData[41] + (u32)m_pData;
-        seq = m_pData[42] + (u32)m_pData;
+        motion = DATA(41);
+        seq = DATA(42);
         break;
     case 12:
-        motion = m_pData[41] + (u32)m_pData;
-        seq = m_pData[43] + (u32)m_pData;
+        motion = DATA(41);
+        seq = DATA(43);
         break;
     case 13:
-        motion = m_pData[44] + (u32)m_pData;
-        seq = m_pData[45] + (u32)m_pData;
+        motion = DATA(44);
+        seq = DATA(45);
         break;
     case 14:
-        motion = m_pData[44] + (u32)m_pData;
-        seq = m_pData[46] + (u32)m_pData;
+        motion = DATA(44);
+        seq = DATA(46);
         break;
     case 15:
-        motion = m_pData[53] + (u32)m_pData;
-        seq = m_pData[54] + (u32)m_pData;
+        motion = DATA(53);
+        seq = DATA(54);
         break;
     case 16:
-        motion = m_pData[53] + (u32)m_pData;
-        seq = m_pData[55] + (u32)m_pData;
+        motion = DATA(53);
+        seq = DATA(55);
         break;
     case 17:
-        motion = m_pData[16] + (u32)m_pData;
-        seq = m_pData[17] + (u32)m_pData;
+        motion = DATA(16);
+        seq = DATA(17);
         break;
     case 18:
-        motion = m_pData[29] + (u32)m_pData;
-        seq = m_pData[30] + (u32)m_pData;
+        motion = DATA(29);
+        seq = DATA(30);
         break;
     case 19:
-        motion = m_pData[29] + (u32)m_pData;
-        seq = m_pData[31] + (u32)m_pData;
+        motion = DATA(29);
+        seq = DATA(31);
         break;
     case 20:
-        motion = m_pData[32] + (u32)m_pData;
-        seq = m_pData[33] + (u32)m_pData;
+        motion = DATA(32);
+        seq = DATA(33);
         break;
     case 21:
-        motion = m_pData[34] + (u32)m_pData;
-        seq = m_pData[35] + (u32)m_pData;
+        motion = DATA(34);
+        seq = DATA(35);
         break;
     case 22:
-        motion = m_pData[36] + (u32)m_pData;
-        seq = m_pData[37] + (u32)m_pData;
+        motion = DATA(36);
+        seq = DATA(37);
         break;
     case 23:
-        motion = m_pData[18] + (u32)m_pData;
-        seq = m_pData[19] + (u32)m_pData;
+        motion = DATA(18);
+        seq = DATA(19);
         break;
     case 24:
-        motion = m_pData[92] + (u32)m_pData;
-        seq = m_pData[93] + (u32)m_pData;
+        motion = DATA(92);
+        seq = DATA(93);
         break;
     case 25:
-        motion = m_pData[94] + (u32)m_pData;
-        seq = m_pData[95] + (u32)m_pData;
+        motion = DATA(94);
+        seq = DATA(95);
         break;
     case 26:
-        motion = m_pData[96] + (u32)m_pData;
-        seq = m_pData[97] + (u32)m_pData;
+        motion = DATA(96);
+        seq = DATA(97);
         break;
     case 27:
-        motion = m_pData[98] + (u32)m_pData;
-        seq = m_pData[99] + (u32)m_pData;
+        motion = DATA(98);
+        seq = DATA(99);
         break;
     case 28:
-        motion = m_pData[12] + (u32)m_pData;
-        seq = m_pData[13] + (u32)m_pData;
+        motion = DATA(12);
+        seq = DATA(13);
         break;
     case 29:
-        motion = m_pData[14] + (u32)m_pData;
-        seq = m_pData[15] + (u32)m_pData;
+        motion = DATA(14);
+        seq = DATA(15);
         break;
     case 30:
-        motion = m_pData[82] + (u32)m_pData;
-        seq = m_pData[83] + (u32)m_pData;
+        motion = DATA(82);
+        seq = DATA(83);
         break;
     case 31:
-        motion = m_pData[84] + (u32)m_pData;
-        seq = m_pData[85] + (u32)m_pData;
+        motion = DATA(84);
+        seq = DATA(85);
         break;
     case 32:
-        motion = m_pData[86] + (u32)m_pData;
-        seq = m_pData[87] + (u32)m_pData;
+        motion = DATA(86);
+        seq = DATA(87);
         break;
     case 33:
-        motion = m_pData[88] + (u32)m_pData;
-        seq = m_pData[89] + (u32)m_pData;
+        motion = DATA(88);
+        seq = DATA(89);
         break;
     case 34:
-        motion = m_pData[90] + (u32)m_pData;
-        seq = m_pData[91] + (u32)m_pData;
+        motion = DATA(90);
+        seq = DATA(91);
         break;
     case 35:
-        motion = m_pData[56] + (u32)m_pData;
-        seq = m_pData[57] + (u32)m_pData;
+        motion = DATA(56);
+        seq = DATA(57);
         break;
     case 36:
-        motion = m_pData[58] + (u32)m_pData;
-        seq = m_pData[59] + (u32)m_pData;
+        motion = DATA(58);
+        seq = DATA(59);
         break;
     case 37:
-        motion = m_pData[60] + (u32)m_pData;
-        seq = m_pData[61] + (u32)m_pData;
+        motion = DATA(60);
+        seq = DATA(61);
         break;
     case 38:
-        motion = m_pData[62] + (u32)m_pData;
-        seq = m_pData[63] + (u32)m_pData;
+        motion = DATA(62);
+        seq = DATA(63);
         break;
     case 39:
-        motion = m_pData[64] + (u32)m_pData;
-        seq = m_pData[65] + (u32)m_pData;
+        motion = DATA(64);
+        seq = DATA(65);
         break;
     case 40:
-        motion = m_pData[66] + (u32)m_pData;
-        seq = m_pData[67] + (u32)m_pData;
+        motion = DATA(66);
+        seq = DATA(67);
         break;
     case 41:
-        motion = m_pData[68] + (u32)m_pData;
-        seq = m_pData[69] + (u32)m_pData;
+        motion = DATA(68);
+        seq = DATA(69);
         break;
     case 42:
-        motion = m_pData[70] + (u32)m_pData;
-        seq = m_pData[71] + (u32)m_pData;
+        motion = DATA(70);
+        seq = DATA(71);
         break;
     case 43:
-        motion = m_pData[72] + (u32)m_pData;
-        seq = m_pData[73] + (u32)m_pData;
+        motion = DATA(72);
+        seq = DATA(73);
         break;
     case 44:
-        motion = m_pData[74] + (u32)m_pData;
-        seq = m_pData[75] + (u32)m_pData;
+        motion = DATA(74);
+        seq = DATA(75);
         break;
     case 45:
-        motion = m_pData[76] + (u32)m_pData;
-        seq = m_pData[77] + (u32)m_pData;
+        motion = DATA(76);
+        seq = DATA(77);
         break;
     case 46:
-        motion = m_pData[78] + (u32)m_pData;
-        seq = m_pData[79] + (u32)m_pData;
+        motion = DATA(78);
+        seq = DATA(79);
         break;
     case 47:
-        motion = m_pData[80] + (u32)m_pData;
-        seq = m_pData[81] + (u32)m_pData;
+        motion = DATA(80);
+        seq = DATA(81);
         break;
     case 48:
-        motion = m_pData[22] + (u32)m_pData;
-        seq = m_pData[23] + (u32)m_pData;
+        motion = DATA(22);
+        seq = DATA(23);
         break;
     case 49:
-        motion = m_pData[24] + (u32)m_pData;
-        seq = m_pData[25] + (u32)m_pData;
+        motion = DATA(24);
+        seq = DATA(25);
         break;
     }
     SetMotion(this, motion, seq, 10, 0.0f, 0, 0);

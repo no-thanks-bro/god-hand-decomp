@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* An effect that is drawn several times, along a circle or a line. */
-class esp21 : public espBase
-{
+class esp21 : public espBase {
 public:
     enum eType
     {

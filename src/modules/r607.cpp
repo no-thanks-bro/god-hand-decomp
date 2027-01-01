@@ -95,11 +95,13 @@ inline bool ckRoomFlag(int no) {
         return false;
     }
 }
+
 inline void onRoomFlag(int no) {
     if (no < 32) {
         bitOnTop(&g_RoomSave.m_pSave->m_Flag, no);
     }
 }
+
 inline void offRoomFlag(int no) {
     if (no < 32) {
         bitOffTop(&g_RoomSave.m_pSave->m_Flag, no);

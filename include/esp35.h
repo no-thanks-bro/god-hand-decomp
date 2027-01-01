@@ -5,8 +5,7 @@
 #include "espWork.h"
 
 /* One of many effects that fill a box around the camera: what leaves the box on one side comes back on the other. */
-class esp35 : public espBase
-{
+class esp35 : public espBase {
 public:
     virtual ~esp35() {}
     virtual int setup(tagEFF_PARAM *pParam);

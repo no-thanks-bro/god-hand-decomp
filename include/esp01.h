@@ -6,8 +6,7 @@
 #include "espWork.h"
 
 /* A flat picture. */
-class esp01 : public espBase
-{
+class esp01 : public espBase {
 public:
     virtual ~esp01();
     virtual int setup(tagEFF_PARAM *pParam);

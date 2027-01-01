@@ -1077,14 +1077,14 @@ cOmWeapon *searchWeapon(const cVec &pos, f32 range, int all) {
             continue;
         }
         switch ((*it)->m_Id) {
-    case OBJ_ID_OM61:
-    case OBJ_ID_OM62:
-    case OBJ_ID_OM63:
-    case OBJ_ID_OM68:
-    case OBJ_ID_OM79:
-    case OBJ_ID_OM80:
-    case OBJ_ID_OMAF:
-    case OBJ_ID_OMB7:
+        case OBJ_ID_OM61:
+        case OBJ_ID_OM62:
+        case OBJ_ID_OM63:
+        case OBJ_ID_OM68:
+        case OBJ_ID_OM79:
+        case OBJ_ID_OM80:
+        case OBJ_ID_OMAF:
+        case OBJ_ID_OMB7:
             break;
         default:
             continue;

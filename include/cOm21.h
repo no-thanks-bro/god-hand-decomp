@@ -3,8 +3,7 @@
 
 #include "cOmBase.h"
 
-class cOm21 : public cOmBase
-{
+class cOm21 : public cOmBase {
 public:
     virtual ~cOm21();
     virtual int Initialize();

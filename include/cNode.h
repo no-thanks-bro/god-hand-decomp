@@ -5,8 +5,7 @@
 #include "vec.h"
 
 /* A node of a tree of coordinate systems. Its world matrix is worked out when it is asked for. */
-class cNode
-{
+class cNode {
 public:
     enum eFlag
     {

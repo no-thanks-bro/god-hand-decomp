@@ -12,7 +12,6 @@
 #include "setScrollFlagScrollLayer.h"
 #include "texture.h"
 
-
 /* GUESS: the names; the pieces that were moved in this frame */
 extern int g_ScrollMoveNum;
 inline int &ScrollMoveNum() { return g_ScrollMoveNum; }

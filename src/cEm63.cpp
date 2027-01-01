@@ -42,7 +42,6 @@ static void (cEm63::*R1_move_func[])() = {
     &cEm63::R1_move_damageDown
 };
 
-
 cEm63::cEm63() {
     m_pClassName = "cEm63";
 }
@@ -69,7 +68,7 @@ int cEm63::Initialize() {
     m_Rno3 = 0;
     m_pParent = 0;
     m_ParentParts = 0;
-    SetMotion(this, m_pData[4] + (u32)m_pData, m_pData[5] + (u32)m_pData, 0, 0.0f, 0, 0);
+    SetMotion(this, DATA(4), DATA(5), 0, 0.0f, 0, 0);
     moveMotion(this);
     calcParts();
     m_IK.InverseKinematics(this);
@@ -85,7 +84,7 @@ int cEm63::Initialize() {
     }
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
-    g_EmdManager.setData(OBJ_ID_OM69, (void *)(m_pData[3] + (u32)m_pData));
+    g_EmdManager.setData(OBJ_ID_OM69, (void *)DATA(3));
     m_pWeapon = (cOmWeapon *)CreateObj(OBJ_ID_OM69, OBJ_ID_NONE);
     if (m_pWeapon) {
         cVec pos;
@@ -198,7 +197,7 @@ void cEm63::R1_move_stand() {
     m_Flag |= FLAG_TURN;
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[4] + (u32)m_pData, m_pData[5] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(4), DATA(5), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (!moveMotion(this)) {
@@ -257,10 +256,10 @@ void cEm63::R1_move_shoot() {
     case 0:
         m_Rno3 = irand() & 1;
         if (m_Rno3) {
-            SetMotion(this, m_pData[6] + (u32)m_pData, m_pData[7] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotion(this, DATA(6), DATA(7), 5, 0.0f, 0, 0);
             SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)30, 0, eEspEraseMode_2, m_pWeapon);
         } else {
-            SetMotion(this, m_pData[8] + (u32)m_pData, m_pData[9] + (u32)m_pData, 5, 0.0f, 0, 0);
+            SetMotion(this, DATA(8), DATA(9), 5, 0.0f, 0, 0);
             SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)31, 0, eEspEraseMode_2, m_pWeapon);
         }
         m_WorkI[0] = 1;
@@ -297,7 +296,7 @@ void cEm63::R1_move_taunt() {
     m_Flag |= FLAG_SHOOT | FLAG_TURN;
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[48] + (u32)m_pData, m_pData[49] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(48), DATA(49), 5, 0.0f, 0, 0);
         m_WorkTime[0] = 15.0f;
         m_Rno2++;
     case 1:
@@ -337,7 +336,7 @@ void cEm63::R1_move_taunt() {
 void cEm63::R1_move_catch21() {
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[10] + (u32)m_pData, m_pData[11] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(10), DATA(11), 5, 0.0f, 0, 0);
         SetMotionEffect(this, (eEffDataType)0xBC, (eEffId)28, 0, eEspEraseMode_2, m_pWeapon);
         m_Rno2++;
     case 1:
@@ -355,7 +354,7 @@ void cEm63::R1_move_damage() {
     switch (m_Rno2) {
     case 0:
         Snd.SeCall(SE_BLK_EM, 0, *this, 0, 0, 0, 0);
-        SetMotion(this, m_pData[12] + (u32)m_pData, m_pData[13] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(12), DATA(13), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
@@ -373,9 +372,9 @@ void cEm63::R1_move_damageBlowBack() {
     case 0:
         Snd.SeCall(SE_BLK_EM, 12, *this, 0, 0, 0, 0);
         if (m_Rno3) {
-            SetMotion(this, m_pData[16] + (u32)m_pData, m_pData[17] + (u32)m_pData, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(16), DATA(17), 0, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[14] + (u32)m_pData, m_pData[15] + (u32)m_pData, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(14), DATA(15), 0, 0.0f, 0, 0);
         }
         m_Rno2++;
     case 1:
@@ -394,9 +393,9 @@ void cEm63::R1_move_damageBlowFar() {
     case 0:
         Snd.SeCall(SE_BLK_EM, 12, *this, 0, 0, 0, 0);
         if (m_Rno3) {
-            SetMotion(this, m_pData[24] + (u32)m_pData, m_pData[25] + (u32)m_pData, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(24), DATA(25), 0, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[18] + (u32)m_pData, m_pData[19] + (u32)m_pData, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(18), DATA(19), 0, 0.0f, 0, 0);
         }
         m_Rno2++;
     case 1:
@@ -404,9 +403,9 @@ void cEm63::R1_move_damageBlowFar() {
         break;
     case 2:
         if (m_Rno3) {
-            SetMotion(this, m_pData[26] + (u32)m_pData, m_pData[27] + (u32)m_pData, 3, 0.0f, 0, 0);
+            SetMotion(this, DATA(26), DATA(27), 3, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[20] + (u32)m_pData, m_pData[21] + (u32)m_pData, 3, 0.0f, 0, 0);
+            SetMotion(this, DATA(20), DATA(21), 3, 0.0f, 0, 0);
         }
         m_Rno2++;
     case 3:
@@ -414,9 +413,9 @@ void cEm63::R1_move_damageBlowFar() {
         break;
     case 4:
         if (m_Rno3) {
-            SetMotion(this, m_pData[28] + (u32)m_pData, m_pData[29] + (u32)m_pData, 3, 0.0f, 0, 0);
+            SetMotion(this, DATA(28), DATA(29), 3, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[22] + (u32)m_pData, m_pData[23] + (u32)m_pData, 3, 0.0f, 0, 0);
+            SetMotion(this, DATA(22), DATA(23), 3, 0.0f, 0, 0);
         }
         m_Rno2++;
     case 5:
@@ -433,19 +432,19 @@ void cEm63::R1_move_damageBlowFar() {
 void cEm63::R1_move_dizzy() {
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[36] + (u32)m_pData, m_pData[37] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(36), DATA(37), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
         break;
     case 2:
-        SetMotion(this, m_pData[38] + (u32)m_pData, m_pData[39] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(38), DATA(39), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
         moveMotion(this);
         break;
     case 4:
-        SetMotion(this, m_pData[40] + (u32)m_pData, m_pData[41] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(40), DATA(41), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
@@ -462,20 +461,20 @@ void cEm63::R1_move_catched37() {
     cEm00 *pEm = m_pParent;
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, m_pData[50] + (u32)m_pData, m_pData[51] + (u32)m_pData, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(50), DATA(51), 0, 0.0f, 0, 0);
         m_TurnAng = 0.0f;
         m_Rno2++;
     case 1:
         moveMotion(this);
         break;
     case 2:
-        SetMotion(this, m_pData[52] + (u32)m_pData, m_pData[53] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(52), DATA(53), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 3:
         moveMotion(this);
         break;
     case 4:
-        SetMotion(this, m_pData[54] + (u32)m_pData, m_pData[55] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(54), DATA(55), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 5:
         if (moveMotion(this) && pEm && pEm->m_Hp > 0) {
@@ -486,7 +485,7 @@ void cEm63::R1_move_catched37() {
         }
         break;
     case 6:
-        SetMotion(this, m_pData[42] + (u32)m_pData, m_pData[43] + (u32)m_pData, 5, 0.0f, 0, 0);
+        SetMotion(this, DATA(42), DATA(43), 5, 0.0f, 0, 0);
         m_Rno2++;
     case 7:
         if (moveMotion(this)) {
@@ -532,13 +531,13 @@ void cEm63::R1_move_damageFloat() {
         switch (m_Rno3) {
         case 0:
         default:
-            SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(30), DATA(31), 0, 0.0f, 0, 0);
             break;
         case 1:
-            SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(30), DATA(31), 0, 0.0f, 0, 0);
             break;
         case 2:
-            SetMotion(this, m_pData[30] + (u32)m_pData, m_pData[31] + (u32)m_pData, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(30), DATA(31), 0, 0.0f, 0, 0);
             break;
         }
         m_TurnAng = 0.0f;
@@ -553,9 +552,9 @@ void cEm63::R1_move_damageDown() {
     switch (m_Rno2) {
     case 0:
         if (m_Rno3) {
-            SetMotion(this, m_pData[44] + (u32)m_pData, m_pData[45] + (u32)m_pData, 3, 0.0f, 0, 0);
+            SetMotion(this, DATA(44), DATA(45), 3, 0.0f, 0, 0);
         } else {
-            SetMotion(this, m_pData[46] + (u32)m_pData, m_pData[47] + (u32)m_pData, 3, 0.0f, 0, 0);
+            SetMotion(this, DATA(46), DATA(47), 3, 0.0f, 0, 0);
         }
         m_Rno2++;
     case 1:

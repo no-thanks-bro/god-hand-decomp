@@ -19,7 +19,7 @@ f32 ESLib::ESCatMullRom(f32 t, f32 before, f32 from, f32 to, f32 after) {
         {-0.5f, 1.5f, -1.5f, 0.5f},
         {1.0f, -2.5f, 2.0f, -0.5f},
         {-0.5f, 0.0f, 0.5f, 0.0f},
-        {0.0f, 1.0f, 0.0f, 0.0f},
+        {0.0f, 1.0f, 0.0f, 0.0f}
     };
     cVec power(t * t * t, t * t, t);
     sceVu0ApplyMatrix(power, basis, power);
