@@ -12,6 +12,15 @@ class cOmWeapon;
 
 class cEm63 : public cEmBase {
 public:
+    /* its joints, the numbers for getParts: the upper half of a man. GUESS: the names */
+    enum {
+        PARTS_ROOT = 0,
+        PARTS_BELLY = 1,
+        PARTS_NECK = 4,
+        PARTS_FACE = 6, /* it shoots from here */
+        PARTS_SWING = 19 /* hangs from the chest, moveSwing */
+    };
+
     enum eFlag { /* in m_Flag, set anew in each frame */
         FLAG_SHOOT = 1, /* one of the states in which it shoots */
         FLAG_TURN = 2   /* it turns to the player, else back to the front */
@@ -78,7 +87,7 @@ public:
     /* hangs it on the joint parts of pParent; pos and rot are measured from there */
     void setParent(cEm00 *pParent, int parts, const cVec &pos, const cVec &rot);
     void calcParentPos(); /* place, angle and transparency from m_pParent */
-    void moveSwing(); /* GUESS: the name; the joint 19 swings behind the movement */
+    void moveSwing(); /* GUESS: the name; PARTS_SWING swings behind the movement */
     void shoot(int type, int no); /* a cOmbe to the player. type 1: weaker and not exact; no is not used */
     /* each begins the state R1_move_... of its name. step: with which of its motions it begins */
     void setMoveTaunt();
@@ -109,7 +118,7 @@ public:
     cVec m_ParentRot;           /* 0x15A0 */
     cOmWeapon *m_pWeapon;       /* 0x15B0 */
     f32 m_ShootWait;            /* 0x15B4: frames until it may shoot again by itself */
-    cVec m_SwingPos;            /* 0x15C0: the end of the joint 19, in the room */
+    cVec m_SwingPos;            /* 0x15C0: the end of PARTS_SWING, in the room */
     f32 m_SwingSpeed;           /* 0x15D0: of its angle */
     f32 m_TurnAng;              /* 0x15D4: the angle to the front of m_pParent */
     /* size 0x15E0 */

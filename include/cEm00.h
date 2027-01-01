@@ -489,9 +489,10 @@ public:
         PARTS_EM64_FOREARM_R = 21,
         PARTS_EM64_FOREARM_L = 31,
         PARTS_EM64_WEAK_POINT = 37, /* the mesh has this name; it looks at the player, moveEm64Look */
+        PARTS_EM64_RIDER = 38, /* above its back: cEm63 */
         PARTS_EM65_FRONT = 2,
         PARTS_EM65_TAIL_1 = 19,
-        PARTS_EM65_TAIL_3 = 32,
+        PARTS_EM65_TAIL_3 = 32, /* behind it: cEm66 */
         PARTS_EM65_CAMERA_EYE = 36, /* as MAN_CAMERA_EYE and MAN_CAMERA_TARGET */
         PARTS_EM65_CAMERA_TARGET = 37,
         PARTS_EM6A_HAND_R = 9,
@@ -851,9 +852,12 @@ public:
     };
     /* its effects: the numbers for SetEffect and KillEffect */
     enum {
+        EFFECT_NO_KIND = 1, /* the one that belongs to its kind and lasts: the light of the glowing eyes, ... */
         EFFECT_NO_DIZZY = 3,
         EFFECT_NO_DARK = 4,
-        EFFECT_NO_ANGER = 5
+        EFFECT_NO_ANGER = 5,
+        EFFECT_NO_KIND_2 = 9, /* OBJ_ID_EM11 has two of them */
+        EFFECT_NO_EXPLODE = 11 /* until OBJ_ID_EM49 and OBJ_ID_EM4E blow themselves up */
     };
 
     cEm00();

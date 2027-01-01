@@ -77,7 +77,7 @@ int cEm63::Initialize() {
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM63) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
-        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
@@ -131,7 +131,7 @@ void cEm63::Move() {
     }
     (this->*R0_tbl[m_Rno0])();
     SetSeqEffect();
-    cParts *pParts = getParts(0);
+    cParts *pParts = getParts(PARTS_ROOT);
     if (pParts && pEm) {
         f32 ang;
         if (m_Flag & FLAG_TURN) {
@@ -169,7 +169,7 @@ void cEm63::checkDamage() {
         return;
     }
     Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
-    cParts *pParts = getParts(4);
+    cParts *pParts = getParts(PARTS_NECK);
     if (pParts) {
         SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
     }
@@ -218,7 +218,7 @@ void cEm63::R1_move_stand() {
                 isShoot = 1;
             }
             if (isShoot) {
-                cParts *pParts = getParts(0);
+                cParts *pParts = getParts(PARTS_ROOT);
                 if (pParts) {
                     cVec dir;
                     dir.x = 0.0f;
@@ -465,7 +465,7 @@ void cEm63::R1_move_catched37() {
     }
     if (m_SeqFlag & SEQ_BLOW) {
         if (m_SeTimer) {
-            cParts *pParts = getParts(6);
+            cParts *pParts = getParts(PARTS_FACE);
             if (pParts) {
                 cVec pos;
                 pos.x = fRand1_1() * 0.1f;
@@ -576,7 +576,7 @@ int cEm63::initModel() {
 void cEm63::setParent(cEm00 *pParent, int parts, const cVec &pos, const cVec &rot) {
     cParts *pParentParts = pParent->getParts(parts);
     if (pParentParts) {
-        cParts *pRoot = getParts(0);
+        cParts *pRoot = getParts(PARTS_ROOT);
         if (pRoot) {
             pRoot->m_pParentParts = pParentParts;
             pRoot->m_Rot.x = 0.0f;
@@ -611,7 +611,7 @@ void cEm63::calcParentPos() {
 }
 
 void cEm63::moveSwing() {
-    cParts *pParts = getParts(19);
+    cParts *pParts = getParts(PARTS_SWING);
     if (pParts) {
         cMatrix inv;
         cVec v;

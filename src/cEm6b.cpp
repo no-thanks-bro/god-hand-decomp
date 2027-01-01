@@ -83,7 +83,7 @@ int cEm6b::Initialize() {
     m_pDamageTake = 0;
     if (m_EmKind != OBJ_ID_EM6B) {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
-        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
@@ -141,7 +141,7 @@ void cEm6b::checkDamage() {
         return;
     }
     Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
-    cParts *pParts = getParts(4);
+    cParts *pParts = getParts(PARTS_EYE_L);
     if (pParts) {
         SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
     }
@@ -656,7 +656,7 @@ void cEm6b::setParent(cEm00 *pParent, int parts, const cVec &pos, const cVec &ro
     tagEFF_PARAM param;
     cParts *pParentParts = pParent->getParts(parts);
     if (pParentParts) {
-        cParts *pRoot = getParts(0);
+        cParts *pRoot = getParts(PARTS_ROOT);
         if (pRoot) {
             pRoot->m_pParentParts = pParentParts;
             pRoot->m_Rot.x = 0.0f;
@@ -703,7 +703,7 @@ void cEm6b::shoot(int type, int no) {
         target.y += 1.3f;
         speed.x = 0.0f;
         speed.y = 0.0f;
-        cParts *pParts = getParts(0);
+        cParts *pParts = getParts(PARTS_ROOT);
         if (pParts) {
             cMatrix mtx;
             dir = target - *pParts->m_pPos;
@@ -725,9 +725,9 @@ void cEm6b::shoot(int type, int no) {
         pos.z = 0.3f;
         pos *= m_Mtx;
         if (no) {
-            pParts = getParts(5);
+            pParts = getParts(PARTS_EYE_R);
         } else {
-            pParts = getParts(4);
+            pParts = getParts(PARTS_EYE_L);
         }
         if (pParts) {
             pos = *pParts->m_pPos;

@@ -12,6 +12,13 @@ class cEm00;
 
 class cEm66 : public cEmBase {
 public:
+    /* its joints, the numbers for getParts: a tail, one joint behind the other. GUESS: the names */
+    enum {
+        PARTS_ROOT = 0,
+        PARTS_TAIL_1 = 1,
+        PARTS_TAIL_4 = 4
+    };
+
     enum {
         PEN_NUM = 44
     };

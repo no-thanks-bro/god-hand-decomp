@@ -11,6 +11,15 @@ class cEm00;
 
 class cEm6b : public cEmBase {
 public:
+    /* its joints, the numbers for getParts: a head. GUESS: the names */
+    enum {
+        PARTS_ROOT = 0,
+        PARTS_NECK = 1,
+        PARTS_EYE_L = 4, /* it shoots from the eyes */
+        PARTS_EYE_R = 5,
+        PARTS_THROAT = 10 /* the enemies of createEm20 come from here */
+    };
+
     enum eFlag { /* in m_Flag, set anew in each frame */
         FLAG_SHOOT = 1, /* the state in which it shoots */
         FLAG_AIM = 2    /* GUESS: the name; the shots of this state are not fired yet */
@@ -89,7 +98,7 @@ public:
     /* hangs it on the joint parts of pParent; pos and rot are measured from there */
     void setParent(cEm00 *pParent, int parts, const cVec &pos, const cVec &rot);
     void calcParentPos(); /* place, angle and transparency from m_pParent */
-    void shoot(int type, int no); /* a cOmbe to the player. type is not used; no: from which of its two joints */
+    void shoot(int type, int no); /* a cOmbe to the player. type is not used; no: from which of its eyes */
     /* each begins the state R1_move_... of its name. step: with which of its motions it begins */
     void setMoveStand();
     void setMoveTaunt(u8 type);

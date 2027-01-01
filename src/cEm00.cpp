@@ -2269,7 +2269,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 setRno(this, R0_ACT, R1_APPEAR, 4, 0);
                 SetMotion(this, DATA(3001), DATA(3002), 0, 0.0f, 0, 0);
             } else {
-                SetEffect(eEffDataType_Em23, eEffId_B7, this, &param, 1, EFF_OWNER_SAME);
+                SetEffect(eEffDataType_Em23, eEffId_B7, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
                 if (m_Set.m_Flag & SET_FLAG_LIE_TURNED) {
                     m_SeqFlag |= SEQ_LIE_TURNED;
                     SetMotion(this, DATA(DATA_MOT_STAND_UP_EM23), DATA(DATA_SEQ_STAND_UP_EM23), 0, 0.0f, 0, 0);
@@ -2323,7 +2323,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM6A:
         setRno(this, R0_ACT, R1_TAUNT, 0, 0);
         SetMotion(this, DATA(DATA_MOT_STAND_EM6A), DATA(DATA_SEQ_STAND_EM6A), 0, 0.0f, 0, 0);
-        SetEffect(eEffDataType_Em6a, eEffId_0C, this, &param, 1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em6a, eEffId_0C, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
         break;
     case OBJ_ID_EM3B:
         setRno(this, R0_ACT, R1_SIT_CHAIR, 0, 0);
@@ -2491,29 +2491,29 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM20:
         m_HpBarType = 1;
         m_RaderMark = 5;
-        SetEffect(eEffDataType_Em00, eEffId_3, this, &param, 1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em00, eEffId_3, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM21:
         m_HpBarType = 1;
         m_RaderMark = 5;
-        SetEffect(eEffDataType_Em00, eEffId_3C, this, &param, 1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em00, eEffId_3C, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM22:
         m_HpBarType = 1;
         m_RaderMark = 5;
-        SetEffect(eEffDataType_Em00, eEffId_3B, this, &param, 1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em00, eEffId_3B, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
         setAlphaMode(false);
         break;
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
-        SetEffect(eEffDataType_Em50, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em50, eEffId_1, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
         m_RaderMark = 6;
         setAlphaMode(false);
         break;
     case OBJ_ID_EM64:
-        SetEffect(eEffDataType_Em64, eEffId_20, this, &param, 1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em64, eEffId_20, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
         m_RaderMark = 6;
         setAlphaMode(false);
         break;
@@ -2564,8 +2564,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         setAlphaMode(false);
         break;
     case OBJ_ID_EM11:
-        SetEffect(eEffDataType_Em11, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
-        SetEffect(eEffDataType_Em11, eEffId_3, this, &param, 9, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em11, eEffId_1, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em11, eEffId_3, this, &param, EFFECT_NO_KIND_2, EFF_OWNER_SAME);
         m_BaseFlag |= BASE_NO_SHADOW;
         m_Flag2 |= FLAG2_CLOTH_WIND;
         setAlphaMode(false);
@@ -2969,7 +2969,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 rot.x = 0.0f;
                 rot.y = 0.0f;
                 rot.z = 0.0f;
-                m_pEm63->setParent(this, 38, pos, rot);
+                m_pEm63->setParent(this, PARTS_EM64_RIDER, pos, rot);
             } else {
                 m_pEm63 = 0;
             }
@@ -2988,7 +2988,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 rot.x = 0.0f;
                 rot.y = 0.0f;
                 rot.z = 0.0f;
-                m_pEm66->setParent(this, 32, pos, rot);
+                m_pEm66->setParent(this, PARTS_EM65_TAIL_3, pos, rot);
             } else {
                 m_pEm66 = 0;
             }
@@ -3007,7 +3007,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 rot.x = 0.0f;
                 rot.y = 0.0f;
                 rot.z = 0.0f;
-                m_pEm6b->setParent(this, 16, pos, rot);
+                m_pEm6b->setParent(this, PARTS_EM6A_HEAD, pos, rot);
             } else {
                 m_pEm6b = 0;
             }
@@ -3026,7 +3026,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 rot.x = 0.0f;
                 rot.y = 0.0f;
                 rot.z = 0.0f;
-                m_pEm6c->setParent(this, 9, pos, rot);
+                m_pEm6c->setParent(this, PARTS_EM6A_HAND_R, pos, rot);
             } else {
                 m_pEm6c = 0;
             }
@@ -3045,7 +3045,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 rot.x = 0.0f;
                 rot.y = 0.0f;
                 rot.z = 0.0f;
-                m_pEm6c2->setParent(this, 14, pos, rot);
+                m_pEm6c2->setParent(this, PARTS_EM6A_HAND_L, pos, rot);
                 m_pEm6c2->setMirror();
             } else {
                 m_pEm6c2 = 0;
@@ -11421,7 +11421,7 @@ void cEm00::R1_appear() {
     case 5:
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
-            SetEffect(eEffDataType_Em23, eEffId_B7, this, &param, 1, EFF_OWNER_SAME);
+            SetEffect(eEffDataType_Em23, eEffId_B7, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
             setNextAfterAttack();
             m_HpBarOff = 0;
         }
@@ -20492,9 +20492,9 @@ void cEm00::R1_eatItem() {
             pos.set(0.0f, 0.0f, 0.0f);
             rot.set(0.0f, 0.0f, 0.0f);
             if (m_IsMirror) {
-                pItem->setParent(this, 10, pos, rot);
+                pItem->setParent(this, MAN_HAND_R, pos, rot);
             } else {
-                pItem->setParent(this, 16, pos, rot);
+                pItem->setParent(this, MAN_HAND_L, pos, rot);
             }
             m_pEatItem->setTaken();
         }
@@ -28233,7 +28233,7 @@ void cEm00::R1_catch23() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(3705), DATA(3706), 0, 0.0f, 0, 0);
         m_Flag2 &= ~FLAG2_SEPARATED;
-        KillEffect(this, 1, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
         m_StateTimer = 1;
         m_StateCount = 15;
         m_Rno2++;
@@ -33559,7 +33559,7 @@ void cEm00::R1_landItem() {
                     rot.x = 0.0f;
                     rot.y = 0.0f;
                     rot.z = 0.0f;
-                    m_pEatItem->setParent(this, 10, pos, rot);
+                    m_pEatItem->setParent(this, MAN_HAND_R, pos, rot);
                     m_pEatItem->setTaken();
                 }
             }
@@ -33745,7 +33745,7 @@ void cEm00::R1_startFloat() {
         }
         createFollowBall();
         Snd.SeCall(SE_BLK_CORE, 263, *this, 0, 0, 0, 0);
-        SetEffect(eEffDataType_Em11, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
+        SetEffect(eEffDataType_Em11, eEffId_1, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
         m_Flag2 |= FLAG2_CLOTH_WIND;
         m_Rno2++;
     case 1:
@@ -34323,7 +34323,7 @@ void cEm00::R1_floatFall() {
         flag = getMotionFlag();
         SetMotion(this, DATA(2331), DATA(2332), 3, 0.0f, flag, 0);
         m_FloatWait = 600.0f;
-        KillEffect(this, 1, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
         m_Flag2 &= ~FLAG2_CLOTH_WIND;
         m_Rno2++;
     case 1:
@@ -35482,7 +35482,7 @@ void cEm00::R1_watchEma2() {
                     rot.x = 1.3f;
                     rot.y = 0.0f;
                     rot.z = 0.0f;
-                    m_pJumpWeapon->setParent(this, 10, pos, rot);
+                    m_pJumpWeapon->setParent(this, MAN_HAND_R, pos, rot);
                 }
             }
         }
@@ -35878,7 +35878,7 @@ void cEm00::R1_em65Separate() {
             }
             tagEFF_PARAM param;
             param.m_SizeRate = m_Scale.y;
-            SetEffect(eEffDataType_Em65, eEffId_19, this, &param, 1, EFF_OWNER_SAME);
+            SetEffect(eEffDataType_Em65, eEffId_19, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
             m_SeparateSeWait = 2;
             m_Flag2 |= FLAG2_SEPARATED;
             m_Rno2 = 2;
@@ -35927,7 +35927,7 @@ void cEm00::R1_loseEm66() {
             tagEFF_PARAM param;
 
             param.m_SizeRate = m_Scale.y;
-            SetEffect(eEffDataType_Em65, eEffId_19, this, &param, 1, EFF_OWNER_SAME);
+            SetEffect(eEffDataType_Em65, eEffId_19, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
         }
         pMesh = getMeshPtr("z_02");
         if (pMesh) {
@@ -36288,7 +36288,7 @@ void cEm00::R1_dizzy() {
             motion = DATA(3686);
             seq = DATA(3687);
         }
-        KillEffect(this, 1, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Rno2++;
     case 3:
@@ -37462,7 +37462,7 @@ void cEm00::R0_damage() {
             m_pJumpWeapon = 0;
         }
         if (m_Flag2 & FLAG2_CLOTH_WIND) {
-            KillEffect(this, 1, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
             m_Flag2 &= ~FLAG2_CLOTH_WIND;
         }
         if (m_pJumpWeapon) {
@@ -40617,7 +40617,7 @@ void cEm00::R1_damageBlowFar() {
                 if (m_pEm66) {
                     m_pEm66->setMotion(43);
                 }
-                KillEffect(this, 1, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
                 m_Flag2 &= ~FLAG2_SEPARATED;
                 break;
             case OBJ_ID_EM05:
@@ -40738,7 +40738,7 @@ void cEm00::R1_damageBlowFar() {
                 if (m_pEm66) {
                     m_pEm66->setMotion(46);
                 }
-                KillEffect(this, 1, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
                 m_Flag2 &= ~FLAG2_SEPARATED;
                 break;
             case OBJ_ID_EM05:
@@ -40910,7 +40910,7 @@ void cEm00::R1_damageBlowFar() {
                 if (m_pEm66) {
                     m_pEm66->setMotion(44);
                 }
-                KillEffect(this, 1, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -41025,7 +41025,7 @@ void cEm00::R1_damageBlowFar() {
                 if (m_pEm66) {
                     m_pEm66->setMotion(47);
                 }
-                KillEffect(this, 1, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -45686,7 +45686,7 @@ void cEm00::R1_damageDizzy() {
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Flag2 &= ~FLAG2_SEPARATED;
-        KillEffect(this, 1, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
         m_Rno2++;
     case 11:
         m_Flag |= FLAG_ARMOR;
@@ -48352,7 +48352,7 @@ void cEm00::R0_die() {
         m_pActBWeapon->setActB0();
     }
     if (m_Flag2 & FLAG2_CLOTH_WIND) {
-        KillEffect(this, 1, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
         m_Flag2 &= ~FLAG2_CLOTH_WIND;
     }
     m_IsAttackHit = 0;
@@ -48441,7 +48441,7 @@ void cEm00::R1_die() {
         case OBJ_ID_EM65:
             motion = DATA(3682);
             seq = DATA(3683);
-            KillEffect(this, 1, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -48740,8 +48740,8 @@ void cEm00::R1_dieVanish() {
     }
     switch (m_Rno2) {
     case 0:
-        KillEffect(this, 1, eEspEraseMode_2);
-        KillEffect(this, 9, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND_2, eEspEraseMode_2);
         KillMotionEffectSub(this);
         m_Hp = 0;
         if (m_Flag2 & FLAG2_NO_LOST) {
@@ -48770,7 +48770,7 @@ void cEm00::R1_dieVanish() {
         }
         if ((m_Flag2 & FLAG2_DIE_VANISH) && (m_EmKind == OBJ_ID_EM49 || m_EmKind == OBJ_ID_EM4E)) {
             Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
-            KillEffect(this, 11, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_EXPLODE, eEspEraseMode_2);
             SetEffect(eEffDataType_Em00, eEffId_B2, this, 0, -1, EFF_OWNER_SAME);
             m_SeqFlag |= SEQ_BLOW1;
             setAttack(30, BLOW_AROUND_20, DAMAGE_NO_BOMB2, 0, 291);
@@ -49159,7 +49159,7 @@ void cEm00::createEm20() {
     if (m_pEm6b == 0) {
         return;
     }
-    cParts *pParts = m_pEm6b->getParts(10);
+    cParts *pParts = m_pEm6b->getParts(cEm6b::PARTS_THROAT);
     if (pParts == 0) {
         return;
     }
@@ -52625,7 +52625,7 @@ int cEm00::setNextAttack() {
             if (irand() & 1) {
                 tagEFF_PARAM param;
                 param.m_SizeRate = m_Scale.y;
-                SetEffect(eEffDataType_Em00, eEffId_B1, this, &param, 11, EFF_OWNER_SAME);
+                SetEffect(eEffDataType_Em00, eEffId_B1, this, &param, EFFECT_NO_EXPLODE, EFF_OWNER_SAME);
                 m_AngerTime = 999;
                 m_DeathTime = 90.0f;
                 m_DeathSeWait = 0.0f;
@@ -53176,13 +53176,13 @@ void cEm00::dispHands() {
             setTextureExchange((u32 *)m_TexFile, (void *)DATA(DATA_TEX_EXCHANGE_GLOW_EM56), 0);
             if (!(m_Flag2 & FLAG2_GLOW_EFFECT)) {
                 m_Flag2 |= FLAG2_GLOW_EFFECT;
-                SetEffect(eEffDataType_Em56, eEffId_1, this, &param, 1, EFF_OWNER_SAME);
+                SetEffect(eEffDataType_Em56, eEffId_1, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
             }
         } else {
             m_TransFlag &= ~TRANS_TEX_EXCHANGE;
             if (m_Flag2 & FLAG2_GLOW_EFFECT) {
                 m_Flag2 &= ~FLAG2_GLOW_EFFECT;
-                KillEffect(this, 1, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
             }
         }
         break;
@@ -53192,13 +53192,13 @@ void cEm00::dispHands() {
             setTextureExchange((u32 *)m_TexFile, (void *)DATA(DATA_TEX_EXCHANGE_GLOW_EM7E), 0);
             if (!(m_Flag2 & FLAG2_GLOW_EFFECT)) {
                 m_Flag2 |= FLAG2_GLOW_EFFECT;
-                SetEffect(eEffDataType_Core, eEffId_72, this, &param, 1, EFF_OWNER_SAME);
+                SetEffect(eEffDataType_Core, eEffId_72, this, &param, EFFECT_NO_KIND, EFF_OWNER_SAME);
             }
         } else {
             m_TransFlag &= ~TRANS_TEX_EXCHANGE;
             if (m_Flag2 & FLAG2_GLOW_EFFECT) {
                 m_Flag2 &= ~FLAG2_GLOW_EFFECT;
-                KillEffect(this, 1, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
             }
         }
         break;
@@ -54530,7 +54530,7 @@ void cEm00::shoot(int type, u32 no) {
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.0f;
             }
-            parts = m_IsMirror ? 16 : 10;
+            parts = m_IsMirror ? MAN_HAND_L : MAN_HAND_R;
             cParts *pParts = getParts(parts);
             if (pParts) {
                 pos = *pParts->m_pPos;
@@ -55112,7 +55112,7 @@ void cEm00::createGroundBlow(int part, int isOther) {
         case 0:
         default:
             if (m_pEm6c) {
-                pParts = m_pEm6c->getParts(14);
+                pParts = m_pEm6c->getParts(cEm6c::PARTS_FINGER4_TIP);
                 if (pParts) {
                     pos = *pParts->m_pPos;
                 }
@@ -55137,7 +55137,7 @@ void cEm00::createGroundBlow(int part, int isOther) {
             break;
         case 2:
             if (m_pEm6c) {
-                pParts = m_pEm6c->getParts(14);
+                pParts = m_pEm6c->getParts(cEm6c::PARTS_FINGER4_TIP);
                 if (pParts) {
                     pos = *pParts->m_pPos;
                 }
@@ -55171,7 +55171,7 @@ void cEm00::createGroundBlow(int part, int isOther) {
             break;
         case 4:
             if (m_pEm6c) {
-                pParts = m_pEm6c->getParts(8);
+                pParts = m_pEm6c->getParts(cEm6c::PARTS_FINGER2_TIP);
                 if (pParts) {
                     pos = *pParts->m_pPos;
                 }

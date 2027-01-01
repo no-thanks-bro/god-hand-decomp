@@ -11,6 +11,15 @@ class cEm00;
 
 class cEm6c : public cEmBase {
 public:
+    /* its joints, the numbers for getParts: a hand with four fingers, each of three joints. GUESS: the names */
+    enum {
+        PARTS_ROOT = 0,
+        PARTS_WRIST = 1,
+        PARTS_FINGER1_2 = 4,
+        PARTS_FINGER2_TIP = 8,
+        PARTS_FINGER4_TIP = 14
+    };
+
     /* m_Rno0 */
     enum {
         R0_MOVE,
