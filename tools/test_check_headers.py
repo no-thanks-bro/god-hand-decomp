@@ -71,6 +71,12 @@ class D {
 ''', more)}
     known = dict(cs, D=more[0])
     check('the classes and the templates of a header', (sorted(cs), [c.name for c in more]) == (['A', 'B', 'C', 'G'], ['D']))
+    text = 'class O {\n    int a, b; /* 0x00 */\n    union {\n        struct P {\n            int c; /* 0x08 */\n        } m_P;\n    };\n};\n'
+    l = {c.name: c for c in H.read(text)}
+    check('the place of the first of several members', l['O'].members[0][0] == 'a', l['O'].members)
+    check('places in a struct with one object count from the outer class', H.start(l['O::P']) == ' + (unsigned)&((O *)0)->m_P' and not H.start(l['O']), H.start(l['O::P']))
+    l = []
+    check('a struct in a template is a template', not H.read('template <class T>\nclass Q {\n    struct R {\n        int a;\n    };\n};\n', l) and len(l) == 2, l)
     check('the base classes, a template too', cs['C'].bases == ['B', 'D'], cs['C'].bases)
     check('a class has a virtual table by its own functions or those of a base', [n for n in 'ABCG' if H.has_table(cs[n], known)] == ['A', 'B', 'C'])
     check('a class without a body for f() cannot be made', [n for n in 'ABC' if H.pure_ones(cs[n], known)] == ['A', 'B'])
@@ -85,6 +91,17 @@ def real():
     name = 'cCollisionUnit'
     shapes = {'cCollisionShape' + x for x in ('', 'Sphere', 'Capsule', 'Cylinder', 'Line', 'Point', 'Box', 'Rectbox')}
     H.taken_out = lambda: set()                            # not what is tested here, and it compiles all files
+    unit = H.built_unit
+    got = changed(name)
+    check('a function that matches only as a part of its source file is no contradiction', not any('updateBoundRadius' in x for x in got[1]), got[1])
+    H.built_unit = lambda at: None                         # the source file has the header as it is, not the changed one
+    try:
+        changes(name, shapes)
+    finally:
+        H.built_unit = unit
+
+
+def changes(name, shapes):
     plain = changed(name)
     check('classes with only inline functions are compared', shapes <= plain[6] and not NOT.search('\n'.join(plain[1])), plain[1])
     old = H.ways

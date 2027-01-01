@@ -15,7 +15,7 @@ sides changed a file, the one of the host stays, that of the command is saved as
 
 The changed copy of the compiler in tools/compilers/ (tools/compiler_copy.py) is made on the host, before the list, when it is missing or damaged.
 
-Not copied: build/ and asm/ (volumes of their own), .git, .lanes/, iso/, __pycache__/. disc/ and tools/compilers/ are only read: of
+Not copied: build/ and asm/ (volumes of their own), .git, iso/, __pycache__/. disc/ and tools/compilers/ are only read: of
 a worktree they are those of the clone.
 """
 import hashlib
@@ -27,7 +27,7 @@ import sys
 import threading
 import time
 
-LEAVE = ('.git', '.lanes', '.look', 'asm', 'build', 'iso')      # at the top of the checkout
+LEAVE = ('.git', '.look', 'asm', 'build', 'iso')      # at the top of the checkout
 FIXED = ('disc', 'tools/compilers')
 READ_ONLY = ('disc/', 'tools/compilers/')
 UNKNOWN = 0                                                      # in place of the state of a file: it has to be read

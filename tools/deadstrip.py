@@ -46,7 +46,8 @@ Checked here, an error stops the build:
     config/module_sections.csv); the copy in a later file is taken out here;
   - a complete file has all its inline functions, and each section has the size of its place.
 
-A file that is not complete (INCLUDE_ASM, INCLUDE_INLINE or INCLUDE_DATA of include/include_asm.h; --partial):
+A file that is not complete (--partial). None in src/ is; the tests and trials with a part of a file use it. Such a file has macros in the place of
+what is missing, INCLUDE_ASM(name), INCLUDE_INLINE(name, size) or INCLUDE_DATA:
   - each INCLUDE_ASM left a function of two words, which gets the code of the game, in a module with its relocations;
   - its inline functions need no line in a module: those that the compiler does not write come from the assembly;
   - in main they stand in .text, so one that is not written yet needs its line, INCLUDE_INLINE with name and size. It is put where

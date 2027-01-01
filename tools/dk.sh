@@ -6,7 +6,7 @@
 #   tools/dk.sh --build                build the image            tools/dk.sh --versions
 #   tools/dk.sh --reset [--wipe]       remove this checkout's container (--wipe: its asm/ and build/ too)
 #   tools/dk.sh --ps                   every container of this project
-#   tools/dk.sh --first                this checkout's container goes before the others when the processor is full (tools/land.sh)
+#   tools/dk.sh --first                this checkout's container goes before the others when the processor is full
 #
 # How it is built, and why:
 #  - Every checkout (the clone and each git worktree of it) has ONE container that stays up, so a call costs a few
@@ -45,7 +45,7 @@ ROOT="$PWD"; clone=.
 if [ -d .git ]; then
     ID=main; MAIN="$ROOT"
 else                    # a worktree: "gitdir: <clone>/.git/worktrees/<name>"
-    read -r _ MAIN < .git; MAIN="${MAIN%/.git/worktrees/*}"; ID="lane-${ROOT##*/}"; clone="$MAIN"
+    read -r _ MAIN < .git; MAIN="${MAIN%/.git/worktrees/*}"; ID="tree-${ROOT##*/}"; clone="$MAIN"
 fi
 NAME="$PREFIX-$ID"
 host() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s\n' "$1"; fi; }
@@ -66,7 +66,7 @@ esac
 
 if [ "${1:-}" != --up ]; then
     PY=python; command -v python >/dev/null 2>&1 || PY=python3
-    cwd=""; case "$here/" in "$ROOT"/.lanes/*) ;; "$ROOT"/*) cwd="${here#"$ROOT"}" ;; esac
+    cwd=""; case "$here/" in "$ROOT"/*) cwd="${here#"$ROOT"}" ;; esac
     call() { "$PY" -IS tools/look.py "$NAME" "$SETUP" "$MEMORY" "$clone" "$cwd" "$STDIN" "$@"; }
     rc=0; call "" "$@" || rc=$?
     [ $rc = 221 ] || exit $rc

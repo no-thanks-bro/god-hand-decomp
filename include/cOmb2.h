@@ -25,7 +25,7 @@ public:
 
     int field_0x600; /* 0x600 */
     cOmSub m_Sub;    /* 0x610 */
-    /* size 0x780 */
+    /* size 0x770 */
 };
 
 #endif

@@ -18,12 +18,10 @@ build of its own, and all share one store of finished results.
 | `heavy.py` | shares out 6 GB of memory between the tools that need much of it, over all working copies, so that together they do not take more; without arguments it shows who has some now (`test_heavy.py` tests it) |
 | `split.py`, `modsplit.py` | main executable and modules -> assembly |
 | `cc.py` | the one place that runs the compiler; with `ps2as.py` (its assembler) |
-| `compiler_copy.py` | makes the program that the C++ files are compiled with, a copy of that of build 1.36 with two bytes changed ([compiler.md](compiler.md)); `dk.sh` calls it when the copy is missing or damaged. `late_loads.py` makes another copy, only to compare with |
-| `deadstrip.py` | a compiled file before it is linked: is it the game's; and the game's code in the place of functions that are not written yet (`INCLUDE_ASM`). It also takes out what the linker removed from the main executable, and `--notes` names what it left differently |
+| `compiler_copy.py` | makes the program that the C++ files are compiled with, a copy of that of build 1.36 with two bytes changed ([compiler.md](compiler.md)); `dk.sh` calls it when the copy is missing or damaged. |
+| `deadstrip.py` | a compiled file before it is linked: is it the game's. It also takes out what the linker removed from the main executable, and `--notes` names what it left differently |
 | `modbuild.py`, `mkrel.py` | the modules: link, and write the `.rel` file |
 | `check_files.py`, `progress.py`, `check_rules.py` | hashes of the 82 files; every function against the original; rules for the source |
-| `joinlines.py` | joins two versions of a file line by line where git calls it a conflict: changes in neighbouring lines, new rows of a table |
-| `progress_svg.py` | the progress display in `README.md` |
 | `link.py` | links the main program; when that fails it names every function and variable that nobody defines, the file that uses it, and the line for `config/symbols/` or the name the address has already (`test_link.py` tests it). `try.py` says the same before the build |
 | `selftest.py` | tests of the tools themselves, in groups that run side by side (about 40 s); it runs `test_*.py` too |
 
@@ -48,7 +46,6 @@ build of its own, and all share one store of finished results.
 | --- | --- |
 | `try.py SRC -f FUNC` | compiles and compares; names the kind of difference to work on first (`wall.py`; `objcmp.py` compares), and the nearest real names for an unknown one |
 | `sisters.py FUNC` | writes the near-copies of a function that matches, compiles them and reports the exact ones |
-| `retry_parked.py` | compiles the saved versions of unfinished functions again after a header has changed, and says which became better |
 | `variants.py` | many spellings of one function from a template, for `try.py --variants` |
 | `permute.py` | searches for a form that matches better (`cppforms.py` has the steps) |
 | `lreg.py`, `gcse.py`, `loops.py` | why a variable got its register or its place on the stack, and what the compiler takes out of a loop |
@@ -56,10 +53,14 @@ build of its own, and all share one store of finished results.
 | `given.py`, `rename_func.py OLD NEW` | the names that the game's symbol tables lack: checks their tables, shows one; renames a function everywhere, `--slot CLASS N NAME` a virtual method in all its classes (`test_rename_func.py` tests both) |
 | `bakeoff.py` | compares compilers and flags on a folder of sample functions |
 
-## First versions from the assembly
+## Headers
 
-`newunit.py` makes a source file with one `INCLUDE_ASM` line per function, `headers.py` makes the first version of a header from the symbol table and the
+`headers.py` makes the first version of a header from the symbol table and the
 code (`inlines.py` writes the bodies of small inline functions); `headers.py --merge` adds what is missing to a header written by hand and keeps its names and bodies (`headertext.py` reads them); `check_headers.py` compares all headers with the game: sizes, places of the
-members, virtual tables, inline functions and their order.
+members, virtual tables, inline functions and their order. An inline function that comes out different in a file with only the header is compared
+once more in the source file that the game's copy comes from, or with the options of the sound code; `-v` names these.
+
+The sizes come from `config/classes.csv`. `classes.py --write` reads them from the code; a row with `hand` in the last column stays as it is and
+says there what proves the size.
 
 `cap.py` keeps the output of these tools short: what is left out is in `build/last/<tool>.txt`.

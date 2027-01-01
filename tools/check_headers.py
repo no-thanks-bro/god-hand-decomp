@@ -9,7 +9,8 @@ For each header a small file is compiled that includes only this header (so each
 asks the compiler for the size of every class and the place of every member, and defines the virtual functions as empty ones.
 The compiler then writes the virtual table and all inline functions of the class, as in the source file that the class belongs to.
 Compared:
-  - the comment behind a member (/* 0x1F2 */) and its place;
+  - the comment behind a member (/* 0x1F2 */) and its place. Of several members in one line it is that of the first one; in a struct
+    or union that is written where its one object stands (`struct Jump { ... } m_Jump;`) the places count from the start of the outer class;
   - the size with config/classes.csv, exact where it says `yes`, else at least that; `/* size 0x.. */` in the header too;
   - the virtual table: every entry, with the name of the function (this includes its parameters and `const`);
   - the base class, by the type_info function;
@@ -19,6 +20,9 @@ Compared:
     header that includes this one.
 A class with virtual functions whose table the compiler does not write here is NOT COMPARED and counts as a contradiction. Of a class
 without virtual functions only the size, the members and those inline functions are compared that the game has a copy of.
+An inline function can come out different in the small file, because of what stands in front of it or because the game's copy was made
+with other options. It is right, and counted apart (-v names it), when it matches in the source file that the game's copy comes from
+(as_in_its_unit()), or, without such a file, with the options of the sound code (other_options()). Nothing else is excused.
 An inline function that the linker took out of the main program is no contradiction when a source file shows it (taken_out()).
 A class with virtual functions has no other inline functions than those in the game: the compiler writes all of them.
 """
@@ -59,6 +63,7 @@ class Class:
         self.pure, self.methods = set(), set()                                 # names: declared with `= 0`, all others
         self.slots = set()                                                     # of the virtual ones
         self.bodies = set()                                                    # names of the functions with a body in the class
+        self.inside = None                                                     # (class around it, name of its one object there)
         self.made = []                                                         # constructors: (parameters, has a body)
 
 
@@ -88,7 +93,7 @@ def read(text, templates=None):
         if m and not code.rstrip().endswith(';'):
             pend = Class(m[2], no, m[1])
             pend.bases = base_names(m[3] or '')
-            pend.template = template
+            pend.template = template or bool(stack) and stack[-1][0].template      # also what stands in one: it has no name without the arguments
         cls = stack[-1][0] if stack and stack[-1][1] == depth else None
         if cls:
             x = re.search(r'/\* 0x([0-9A-Fa-f]+)', ln)
@@ -97,7 +102,8 @@ def read(text, templates=None):
                 cls.size = (int(y[1], 16), bool(y[2]))
             decl = code.strip()
             if x and decl.endswith(';') and not decl.startswith(('static', 'virtual', 'typedef')):
-                n = re.search(r'(\w+)\s*(?:\[[^\]]*\]\s*)*;$', decl) or re.search(r'\(\*(\w+)', decl)
+                first = re.sub(r'<[^<>]*>', '', decl).split(',')[0].rstrip(';') + ';' if '(' not in decl else decl
+                n = re.search(r'(\w+)\s*(?:\[[^\]]*\]\s*)*;$', first) or re.search(r'\(\*(\w+)', decl)
                 b = re.search(r':\s*\d+\s*;$', decl)
                 if n and not b:
                     cls.members.append((n[1], int(x[1], 16), no))
@@ -116,7 +122,7 @@ def read(text, templates=None):
             cls.destructor |= re.match(r'(virtual\s+)?~\w+\s*\(', decl) is not None
             if re.match(r'virtual\b', decl) and decl.endswith(';') and not re.search(r'=\s*0\s*;$', decl):
                 cls.virtuals.append(decl)
-        for ch in code:
+        for i, ch in enumerate(code):
             if ch == '{':
                 depth += 1
                 if ns:
@@ -132,7 +138,10 @@ def read(text, templates=None):
                     pend, template = None, False
             elif ch == '}':
                 if stack and stack[-1][1] == depth:
-                    stack.pop()
+                    c, _ = stack.pop()
+                    m = re.match(r'\}\s*(\w+)\s*;', code[i:])
+                    if m and stack:                        # what lies between them has no name
+                        c.inside = stack[-1][0], m[1]
                 if space and space[-1] == depth:
                     space.pop()
                 depth -= 1
@@ -146,7 +155,7 @@ def path_of(name):
 
 
 def header_names():
-    return sorted(x[:-2] for x in os.listdir(os.path.join(ROOT, 'include')) if x.endswith('.h') and x != 'include_asm.h')
+    return sorted(x[:-2] for x in os.listdir(os.path.join(ROOT, 'include')) if x.endswith('.h'))
 
 
 def all_classes(_memo={}):
@@ -205,6 +214,11 @@ def ways(i, c, known):
     return out
 
 
+def start(c):
+    """Where the places in the comments of its members count from, as C++."""
+    return ' + (unsigned)&((%s *)0)->%s' % (c.inside[0].name, c.inside[1]) + start(c.inside[0]) if c.inside else ''
+
+
 def copies(c, table):
     """{function with a body in the class: its names in the game} for those that the compiler writes only where they are called;
     those in the virtual table come with it."""
@@ -224,7 +238,7 @@ def test_file(name, classes, known=None, tried=None):
     w = ['#define private public', '#define protected public', '#include "%s.h"' % name, '']
     for i, c in enumerate(classes):
         w.append('extern "C" { extern unsigned S%d[]; unsigned S%d[] = {sizeof(%s), %s}; }' % (
-            i, i, c.name, ', '.join('(unsigned)&((%s *)0)->%s' % (c.name, m) for m, _, _ in c.members) or '0'))
+            i, i, c.name, ', '.join('(unsigned)&((%s *)0)->%s%s' % (c.name, m, start(c)) for m, _, _ in c.members) or '0'))
     for i, c in enumerate(classes):
         if len(c.name.split('::')) > 1 and not c.virtuals:
             continue
@@ -340,6 +354,66 @@ def is_virtual(name, _memo=set()):
     return name in _memo
 
 
+def entries(o, sec, at, off=None):
+    """The names in a virtual table: of the section of our object (from off on, when it has more), of the game's table at (image, address)."""
+    img, had = im.load(at[0]), given.names('main') if at[0] == 'main' else {}
+    theirs = [img.sym_at(x) if isinstance(x, int) else x for x in img.vtable(at[1])]
+    return [ref.sym for k, ref in sorted(o.refs(sec).items()) if off is None or off <= k < off + 8 * len(theirs)], \
+        [had.get(int(x[5:], 16), x) if re.match(r'func_[0-9A-F]{8}$', str(x)) else x for x in theirs]
+
+
+def built_unit(at, _memo={}):
+    """The object of the source file that the game's copy of a function of the main program comes from, or None."""
+    unit = unit_of(at[1]) if at[0] == 'main' else None
+    src = 'src/%s.cpp' % unit
+    if src not in _memo:
+        _memo[src] = None
+        if unit and os.path.exists(os.path.join(ROOT, src)):
+            try:
+                _memo[src] = objcmp.Obj(cc.compile(src).obj)
+            except cc.CompileError:
+                pass
+    return _memo[src]
+
+
+def as_in_its_unit(sym, at):
+    """Does the same inline function, compiled as a part of the source file of the game's copy, match? What stands in front of it in a file
+    decides which type_info functions are written into others, and the main program is compiled with -g, which the small file is not: two
+    `nop` in updateBoundRadius() come from that."""
+    o = built_unit(at)
+    if o is None or sym not in o.where:
+        return False
+    org = original(at[0])
+    return objcmp.compare(o, sym, org, org.img.func(at[1]), {}).match
+
+
+def other_options(src, sym, at):
+    """The options of source files that have their own (the sound code: a `bool` of four bytes) with which the inline function matches, or None.
+    The game has one copy of each, and this one can come from such a file."""
+    org = original(at[0])
+    for fl in sorted({u['cflags'] for u in cc.config().get('units', {}).values() if 'cflags' in u}):
+        try:
+            o = objcmp.Obj(cc.compile(src, flags=fl).obj)
+        except cc.CompileError:
+            continue
+        if sym in o.where and objcmp.compare(o, sym, org, org.img.func(at[1]), {}).match:
+            return fl
+    return None
+
+
+def class_in_its_unit(cls):
+    """The same for a whole class: its virtual table, and every function of it that the file writes. -> number of the functions, 0: no."""
+    code = typeinfo.codes().get(cls, '%d%s' % (len(cls), cls))
+    at, tf = places('_vt$' + code), places('__tf' + code)
+    o = built_unit(tf[0]) if at and tf else None
+    if o is None or '_vt$' + code not in o.where:
+        return 0
+    sec, off = o.where['_vt$' + code]
+    ours, theirs = entries(o, sec, at[0], off)
+    fs = [x for x in o.where if not x.startswith('_vt$') and (x == '__tf' + code or D.parse(x) and D.parse(x).cls == cls) and places(x)]
+    return len(fs) if ours == theirs and fs and all(as_in_its_unit(x, places(x)[0]) for x in fs) else 0
+
+
 def check(name):
     """(header, [contradictions], [open points], Counter, {class: its functions here, when they are in the game's order},
     [(class, unit of the game's copies, functions, contradiction if no header gives the game's order)], {classes whose virtual table was compared})"""
@@ -402,11 +476,7 @@ def check(name):
             if not at:
                 bad.append('%s: the game has no virtual table of that class' % sym)
                 continue
-            img = im.load(at[0][0])
-            had = given.names('main') if at[0][0] == 'main' else {}
-            theirs = [img.sym_at(x) if isinstance(x, int) else x for x in img.vtable(at[0][1])]
-            theirs = [had.get(int(x[5:], 16), x) if re.match(r'func_[0-9A-F]{8}$', str(x)) else x for x in theirs]
-            ours = [ref.sym for k, ref in sorted(o.refs(sec).items())]
+            ours, theirs = entries(o, sec, at[0])
             for k, (a, b) in enumerate(zip(ours, theirs)):      # a method without a name yet: its number must be that of its entry
                 if re.match(r'func_[0-9A-F]{8}$', str(b)) and re.match(r'vfunc_%02d__' % k, str(a)):
                     unnamed[a] = [(at[0][0], int(b[5:], 16))]
@@ -434,6 +504,15 @@ def check(name):
             f = org.img.func(at[0][1])
             res = objcmp.compare(o, sym, org, f, fmap)
             kind = 'type names' if p_ and p_.kind == 'typeinfo_func' else 'inline functions'
+            if not res.match and as_in_its_unit(sym, at[0]):
+                n[kind + ' that match only as a part of the file of the game\'s copy'] += 1
+                todo.append('%s: matches only as a part of %s.cpp' % (D.demangle(sym) or sym, unit_of(at[0][1])))
+                continue
+            fl = None if res.match or at[0][0] == 'main' and unit_of(at[0][1]) else other_options(cc.rel(src), sym, at[0])
+            if fl:
+                n[kind + ' that match only with the options of other files'] += 1
+                todo.append('%s: matches only with %s' % (D.demangle(sym) or sym, fl))
+                continue
             n[kind + (' that match' if res.match else ' that do not match')] += 1
             if not res.match:
                 n['=' + sym] += 1
@@ -446,6 +525,12 @@ def check(name):
             n['inline functions with a copy in the game that were not compared'] += 1
             todo.append('%s: not compared' % D.demangle(x))
     for x in not_compared(cs, tables):
+        k = class_in_its_unit(x)
+        if k:
+            n['classes that were compared only as a part of the file of the game\'s copy'] += 1
+            tables.add(x)
+            todo.append('%s: its table and %d functions match, compared only in the source file of the game\'s copy' % (x, k))
+            continue
         n['classes that were NOT COMPARED'] += 1
         bad.append('%s: NOT COMPARED: the compiler wrote no virtual table and no inline functions of it here' % x)
     for c, l in order.items():

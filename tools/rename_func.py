@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renames a function everywhere in one step: the tables of names, src/, include/, docs/ and process/.
+"""Renames a function everywhere in one step: the tables of names, src/, include/ and docs/.
 
     tools/dk.sh python3 tools/rename_func.py OLD NEW [--static] [--dry]
     tools/dk.sh python3 tools/rename_func.py --list FILE [--dry]
@@ -19,7 +19,7 @@ The new name goes into the table of the function's source file (config/symbols/<
 table, or `types`, `module`, `library` in the tables) is never changed.
 
 What changes in a text, outside of its string literals:
-  - the compiler's form (INCLUDE_ASM lines, comments, notes), and the file process/parked/<unit>/<name>.cpp
+  - the compiler's form (INCLUDE_ASM lines, comments, notes)
   - the bare name, when it belongs to this function alone (func_ADDRESS always does)
   - a bare name that others have too: only `Class::name`, and inside of the body of `class Class`. Every other place that has
     the word is printed with LOOK and stays as it is. When all functions with that word get the same new one in this run, it changes everywhere
@@ -44,7 +44,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demangle as dm  # noqa: E402
 import given  # noqa: E402
 
-FOLDERS = ("src", "include", "docs", "process")
+FOLDERS = ("src", "include", "docs")
 CODE = (".cpp", ".c", ".h", ".inc")
 STRING = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])\'')
 LOCK = os.path.join(tempfile.gettempdir(), "rename_func.lock")     # every checkout has a container, and so a /tmp, of its own
@@ -253,7 +253,7 @@ def plan(root, jobs, taken):
     bad = refused(jobs, taken, mine)
     if bad:
         raise ValueError("\n".join(dict.fromkeys(bad)))
-    out, look, moves, work = new_tables(root, jobs, mine), [], {}, []
+    out, look, work = new_tables(root, jobs, mine), [], []
     users, news = {}, {(j.image, j.addr): j for j in jobs}
     for image in {j.image for j in jobs}:
         for n, a in taken[image].items():
@@ -282,16 +282,9 @@ def plan(root, jobs, taken):
                 t = re.sub(r"(?<![\w$.])%s(?![\w$])" % re.escape(j.old), marks[0], t)
             elif ob in t:
                 t = rewrite(t, path.endswith(CODE), j.old, j.new, alone, seen, marks)
-            if path.startswith("process/parked/") and (name[0] == j.old or name[0] == ob and alone):
-                moves[path] = "%s/%s%s" % (os.path.dirname(path), bare(j.new)[1] if name[0] == ob and not special(j.new) else j.new, name[1])
         if t != was and real(t) != was:
             out[path] = real(t)
-    moves = {a: b for a, b in moves.items() if a != b}
-    ends = collections.Counter(moves.values())
-    bad = ["%s exists already" % b for b in ends if ends[b] > 1 or b not in moves and os.path.exists(os.path.join(root, b))]
-    if bad:
-        raise ValueError("\n".join(bad))
-    return out, list(moves.items()), list(dict.fromkeys(look))
+    return out, list(dict.fromkeys(look))
 
 
 def of_slot(cols, up_of, cls, k, new, codes):
@@ -386,12 +379,12 @@ def run(todo, dry, table=None):
         taken[image].update({n: a for a, n in given.names(image).items()})
     tables = {} if table else tables_for([x[:2] for x in todo])
     jobs = [Job(i, a, given.names(i).get(a, "func_%08X" % a), new, table or tables[i, a], static) for i, a, new, static in todo]
-    out, moves, look = plan(im.ROOT, jobs, taken)
+    out, look = plan(im.ROOT, jobs, taken)
     if not dry:
-        write(im.ROOT, out, moves)
+        write(im.ROOT, out)
     for j in jobs:
         print("%s:0x%x %s -> %s%s" % (j.image, j.addr, j.old, j.new, " (nothing written)" if dry else ""))
-    print("\n".join(["%d functions" % len(jobs)] * (len(jobs) > 1) + ["  " + p for p in sorted(out)] + ["  %s -> %s" % x for x in moves] +
+    print("\n".join(["%d functions" % len(jobs)] * (len(jobs) > 1) + ["  " + p for p in sorted(out)] +
                     ["  LOOK " + x for x in look]))
     return 0
 
@@ -405,17 +398,13 @@ def one_at_a_time(path=LOCK):
     return f
 
 
-def write(root, out, moves):
+def write(root, out):
     def one(item):
         p = os.path.join(root, item[0])
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8", newline="") as f:
             f.write(item[1])
     at_once(one, out.items())
-    for a, _ in moves:                                      # two files can swap their names
-        os.replace(os.path.join(root, a), os.path.join(root, a + ".moved"))
-    for a, b in moves:
-        os.replace(os.path.join(root, a + ".moved"), os.path.join(root, b))
 
 
 def main(args):

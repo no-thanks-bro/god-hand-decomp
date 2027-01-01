@@ -59,7 +59,7 @@ import store  # noqa: E402
 LOG = os.environ.get("TRY_LOG") or os.path.join(ROOT, "build", "attempts.jsonl")
 STALL = 4
 JOBS = min(8, os.cpu_count() or 1)
-SKIP = "-DSKIP_ASM"         # include_asm.h: INCLUDE_ASM leaves nothing at all in the object
+SKIP = "-DSKIP_ASM"         # for an INCLUDE_ASM (tools/deadstrip.py): it leaves nothing at all in the object
 
 
 def nearest():

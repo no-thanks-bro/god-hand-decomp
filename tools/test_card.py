@@ -33,7 +33,7 @@ def main():
     late = [f for u in units.load() for f in u['funcs'][:1] if row.get(f.ref) not in (None, '', u['unit'])]
     f = m.func(0x146ef0)
     for g in [f] + late[:2]:
-        text = '\n'.join(card.card(g.ref, ['parked'], 60))
+        text = '\n'.join(card.card(g.ref, [], 60))
         want = names.get(g.addr, g.name)
         check('the head line of %s has its unit and its name' % g.ref, 'unit %s' % units.unit_of(g.addr) in text and (demangle.demangle(want) or want) in text, text[:400])
     print('test_card: %s' % ('OK' if not bad else '%d wrong' % bad))

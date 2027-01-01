@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Checks the tools that decide what counts, and those around them: cc.py, try.py, wall.py, variants.py, sisters.py, nearest.py, bakeoff.py,
-progress.py, check_rules.py, deadstrip.py, tree.py, store.py, split.py, permute.py, joinlines.py, land.sh. About ten real functions are turned back into assembly
+progress.py, check_rules.py, deadstrip.py, tree.py, store.py, split.py, permute.py. About ten real functions are turned back into assembly
 source, go through the `selftest` profile and must match; then each is broken on purpose and the class must be right.
 
     tools/dk.sh python3 tools/selftest.py [-v] [--group NAME]       ends with SELFTEST OK (about 40 s)
 
 The groups of GROUPS do not depend on each other: each one is a process with a folder of its own, and all run at the same time. The scripts
-tools/test_*.py are groups too. The last lines name every check that failed, with its group. tools/land.sh runs this on what it lands
-when that changes tools/ or config/compiler.json.
+tools/test_*.py are groups too. The last lines name every check that failed, with its group. To be run after a change of tools/ or config/compiler.json.
 Everything it writes is under build/selftest/ (never tracked: it holds game code).
 """
 import csv
@@ -145,11 +144,9 @@ GROUPS = {
     "names": lambda: functions().names_and_sisters(),
     "keys": lambda: keys(),
     "store": lambda: sharing(),
-    "land": lambda: landing(),
     "permute": lambda: permuting(),
     "build": lambda: [build()] + [f() for c in [functions()] for f in (c.deadstrip, c.second_tables, c.module_stubs)],      # they write into asm/ and build/ too
-    "tables": lambda: [f() for f in (copy_of_the_source, given_names, compiler_copy, assembler_threads, saving, splitting, join_lines, taken_out)],
-    "parked": lambda: parked(),
+    "tables": lambda: [f() for f in (copy_of_the_source, given_names, compiler_copy, assembler_threads, saving, splitting, taken_out)],
 }
 MEMORY = 1500                             # megabytes: all groups together
 
@@ -213,308 +210,6 @@ def main():
     return 1 if COUNT[1] else 0
 
 
-def landing():
-    """tools/land.sh in a repository of its own: what begins with '-' is no message, and nothing is landed."""
-    repo = os.path.join(WORK, "landing")
-    os.makedirs(os.path.join(repo, "tools"))
-    shutil.copy(os.path.join(ROOT, "tools", "land.sh"), os.path.join(repo, "tools"))
-    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@localhost", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@localhost",
-               GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null")
-
-    def sh(*cmd, cwd=repo):
-        p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL)
-        return p.returncode, p.stdout + p.stderr
-    for cmd in (("init", "-q", "-b", "main"), ("add", "-A"), ("commit", "-q", "-m", "one"), ("worktree", "add", "-q", "-b", "lane/1", "lane")):
-        sh("git", *cmd)
-    lane = os.path.join(repo, "lane")
-    put(lane, "new.txt", "work\n")
-    before = sh("git", "log", "--all", "--format=%H")
-    for args in (["--help"], ["-h"], ["--mian", "text"], ["- text"]):
-        rc, out = sh("bash", "tools/land.sh", *args, cwd=lane)
-        check("land.sh %s: the description, nothing landed" % args[0], rc == 1 and "snapshot taken: " not in out and "Land this lane's work" in out
-              and out.strip().split("\n")[-1].startswith("RESULT: NOT LANDED"), (rc, out[-300:]))
-    rc, out = sh("bash", "tools/land.sh", "--main", "--help", "tools/land.sh")
-    check("land.sh --main --help: nothing landed", rc == 1 and "RESULT: NOT LANDED" in out and sh("git", "log", "--all", "--format=%H") == before, out[-300:])
-    rc, out = sh("bash", "tools/land.sh", "a message", cwd=lane)      # there is no container here, so it stops at the check
-    check("land.sh with a message begins to land", rc == 1 and "snapshot taken" in out, (rc, out[-300:]))
-    landed()
-
-
-STAND_IN = """#!/usr/bin/env bash
-# In place of tools/dk.sh: the check of the source is only an answer, everything else runs here.
-[ "$1" = -i ] && shift
-[ "$1" = --first ] && exit 0
-case "$*" in
-*quick.py*)
-    cat > "$STAND/quick.tar"; echo "$@" | tr ' ' '\n' | grep -E '^(src|include|config)/' > "$STAND/quick.files"
-    if [ -s "$STAND/quick" ]; then cat "$STAND/quick"; rm "$STAND/quick"; exit 1; fi
-    echo "QUICK OK - 1 changed sources" ;;
-*verify.sh*)
-    n="$(ls "$STAND" | grep -c '^check')"; cat > "$STAND/check$n.tar"
-    [ ! -x "$STAND/meanwhile" ] || { mv "$STAND/meanwhile" "$STAND/once"; "$STAND/once" > "$STAND/once.txt" 2>&1; }
-    v="VERIFY PASS - files: 1 of 1 identical"; rc=0
-    if [ -s "$STAND/answers" ]; then v="$(head -1 "$STAND/answers")"; sed -i 1d "$STAND/answers"; rc=1; fi
-    if tar xOf "$STAND/check$n.tar" src/wrong.txt >/dev/null 2>&1; then echo "wrong: size 0x10, 0x20 in the game"; v="VERIFY FAIL - the build"; rc=1; fi
-    if tar xOf "$STAND/check$n.tar" src/secret.txt >/dev/null 2>&1; then v="VERIFY FAIL - a rebuilt file differs"; rc=1; fi
-    echo "$v"
-    for a in "$@"; do last="$a"; done
-    if [ "$last" = tools ]; then
-        echo "=== tools/selftest.py"; echo x >> "$STAND/selftests"
-        if [ -s "$STAND/tests" ]; then cat "$STAND/tests"; rm "$STAND/tests"; [ $rc != 0 ] || rc=1; else echo "SELFTEST OK"; fi
-    fi
-    exit $rc ;;
-*) exec "$@" ;;
-esac
-"""
-
-
-def queue(repo, stand, env, sh, main):
-    """tools/land.sh when several land at the same time: they wait during the check of the first and are then checked together."""
-    names = ["q%d" % i for i in range(5)]
-    folder = os.path.join(repo, ".git", "land.queue")
-    for n in names:
-        sh("git", "worktree", "add", "-q", "-b", "lane/" + n, n, "main")
-
-    def start(n, files):
-        for f, t in files.items():
-            put(os.path.join(repo, n), f, t)
-        return subprocess.Popen(["bash", "tools/land.sh", "work of " + n], cwd=os.path.join(repo, n), env=env, text=True, stdin=subprocess.DEVNULL,
-                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
-
-    def together(first, others, kill=False):
-        """The first is in its check until the others stand in the queue -> {name: last line}, the checks, all that was printed"""
-        for n in names:
-            sh("git", "reset", "-q", "--hard", "main", cwd=os.path.join(repo, n))
-            sh("git", "clean", "-f", "-d", "-q", cwd=os.path.join(repo, n))
-        before = len([x for x in os.listdir(stand) if x.startswith("check")])
-        put(stand, "meanwhile", "#!/usr/bin/env bash\ntouch '%s/begun'; for i in $(seq 600); do [ $(ls '%s' | grep -c '^[0-9]') -ge %d ] && break; %s 0.1; done\n" % (
-            stand, folder, len(others) + 1, "sleep"))
-        os.chmod(os.path.join(stand, "meanwhile"), 0o755)
-        p = {"q0": start("q0", first)}
-        for _ in range(600):
-            if os.path.exists(os.path.join(stand, "begun")):
-                break
-            time.sleep(0.1)
-        os.remove(os.path.join(stand, "begun"))
-        for n, files in others.items():                     # in this order
-            k = len(os.listdir(folder))
-            p[n] = start(n, files)
-            for _ in range(100 if n != list(others)[-1] else 0):
-                if len(os.listdir(folder)) > k:
-                    break
-                time.sleep(0.1)
-        if kill:
-            gone = p.pop("q0")
-            os.killpg(gone.pid, signal.SIGKILL)
-            gone.communicate()                              # it has to be gone wholly, or its number still counts as alive
-        out = {n: q.communicate(timeout=300)[0] for n, q in p.items()}
-        return {n: o.strip().split("\n")[-1] for n, o in out.items()}, len([x for x in os.listdir(stand) if x.startswith("check")]) - before, "\n".join(out.values())
-    good = lambda x: x.startswith("RESULT: LANDED ")  # noqa: E731
-    clean = lambda n: sh("git", "status", "--porcelain", cwd=os.path.join(repo, n))[1] == ""  # noqa: E731
-    log = lambda k: sh("git", "log", "-%d" % k, "--format=%s", "main")[1].split("\n")[:k]  # noqa: E731
-    end, n, out = together({"src/w0.txt": "0\n"}, {"q%d" % i: {"src/w%d.txt" % i: "%d\n" % i} for i in (1, 2, 3)})
-    check("land.sh: three that wait are checked once and land, each as a commit of its own", all(map(good, end.values())) and n == 2 and
-          sorted(log(4)) == ["work of q%d" % i for i in range(4)] and all(main("src/w%d.txt" % i) == "%d\n" % i for i in range(4)), (n, end, log(4), out[-900:]))
-    check("land.sh: ... with the lines of their own commits, and their lanes are on main", all(clean(x) for x in end) and all(
-        sh("git", "show", "--format=%s", "--name-only", x.split()[2])[1].split() == ["work", "of", k, "src/w%s.txt" % k[1]] for k, x in end.items()), end)
-    end, n, out = together({"src/x0.txt": "0\n"}, {"q1": {"src/x1.txt": "1\n"}, "q2": {"src/wrong.txt": "2\n"}, "q3": {"src/x3.txt": "3\n"}, "q4": {"src/x4.txt": "4\n"}})
-    check("land.sh: of four that wait one is wrong: only this one is refused, with its reason", [k for k in end if not good(end[k])] == ["q2"] and "the check failed" in end["q2"]
-          and "wrong: size" in out and main("src/x4.txt") == "4\n", (n, end, out[-900:]))
-    check("land.sh: ... the message names its file: the others are checked without it first", n == 4 and "names a file of: q2;" in out, (n, out[-900:]))
-    check("land.sh: ... and its work is still in its lane", os.path.exists(os.path.join(repo, "q2", "src/wrong.txt")) and sh("git", "cat-file", "-e", "main:src/wrong.txt")[0] != 0)
-    end, n, out = together({"src/v0.txt": "0\n"}, {"q1": {"src/v1.txt": "1\n"}, "q2": {"src/v2.txt": "2\n"}, "q3": {"src/secret.txt": "3\n"}, "q4": {"src/v4.txt": "4\n"}})
-    check("land.sh: ... and when nothing is named, halves find it", [k for k in end if not good(end[k])] == ["q3"] and "names a file" not in out and n <= 6
-          and main("src/v4.txt") == "4\n", (n, end, out[-900:]))
-    end, n, out = together({"src/y0.txt": "0\n"}, {"q1": {"src/w1.txt": "one\n"}, "q2": {"src/w1.txt": "two\n"}, "q3": {"tools/y.py": "3\n"}})
-    refused = [k for k in end if not good(end[k])]
-    check("land.sh: two that wait change the same file: one lands, the other has the conflict", len(refused) == 1 and refused[0] in ("q1", "q2") and
-          "conflict with main in: src/w1.txt" in end[refused[0]] and n == 3, (n, end, out[-900:]))
-    k = (tree_read(os.path.join(stand, "selftests")) or b"").count(b"x")
-    check("land.sh: only what changes the tools waits for their tests", k == 1, k)
-    os.remove(os.path.join(stand, "selftests"))
-    end, n, out = together({"src/z0.txt": "0\n"}, {"q1": {"src/z1.txt": "1\n"}, "q2": {"src/z2.txt": "2\n"}}, kill=True)
-    check("land.sh: the one that has the lock is killed: the others go on without it", len(end) == 2 and all(map(good, end.values())) and main("src/z2.txt") == "2\n"
-          and sh("git", "cat-file", "-e", "main:src/z0.txt")[0] != 0, (n, end, out[-900:]))
-    check("land.sh: nothing is left in the queue", not os.listdir(folder) and not os.path.exists(os.path.join(repo, ".git", "land.lock")), os.listdir(folder))
-    for x in names:
-        sh("git", "worktree", "remove", "--force", x)
-
-
-def landed():
-    """tools/land.sh from the snapshot to main, with two lanes: joins, conflicts, what is refused before the check and what is tried twice."""
-    repo, stand = os.path.join(WORK, "landed"), os.path.join(WORK, "stand")
-    os.makedirs(stand)
-    env = dict(os.environ, STAND=stand, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@localhost", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@localhost",
-               GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null")
-
-    def sh(*cmd, cwd=repo):
-        p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL)
-        return p.returncode, p.stdout + p.stderr
-    for n in ["land.sh", "check_personal.sh", "push.sh"] + [n for n in os.listdir(os.path.join(ROOT, "tools")) if n.endswith(".py")]:
-        put(repo, "tools/" + n, tree_read(os.path.join(ROOT, "tools", n)).decode())
-    put(repo, "tools/dk.sh", STAND_IN)
-    os.chmod(os.path.join(repo, "tools/dk.sh"), 0o755)
-    os.chmod(os.path.join(repo, "tools/check_personal.sh"), 0o755)
-    os.chmod(os.path.join(repo, "tools/push.sh"), 0o755)
-    for n in ("README.md", ".gitattributes", "config/compiler.json", "config/functions.csv", "config/vector_functions.csv"):
-        shutil.copy(os.path.join(ROOT, n), put(repo, n, "") and os.path.join(repo, n))
-    import check_rules
-    for u in sorted({os.path.splitext(os.path.basename(p))[0] for p, _ in check_rules.WHOLE.values()}):
-        if os.path.exists(os.path.join(ROOT, "config", "symbols", u + ".csv")):
-            put(repo, "config/symbols/%s.csv" % u, tree_read(os.path.join(ROOT, "config", "symbols", u + ".csv")).decode())
-    put(repo, "config/symbols.csv", "image,addr,name\n" + "".join("main,0x%x,name%d\n" % (i, i) for i in range(16, 24)))
-    put(repo, "src/u.cpp", '#include "a.h"\n\n' + "".join("/* %s */\n" % x for x in ("one", "two", "three", "four")))
-    put(repo, "include/a.h", "struct A {\n    int a;\n};\n")
-    for cmd in (("init", "-q", "-b", "main"), ("add", "-A"), ("commit", "-q", "-m", "one"), ("worktree", "add", "-q", "-b", "lane/1", "lane1"),
-                ("worktree", "add", "-q", "-b", "lane/2", "lane2")):
-        rc, out = sh("git", *cmd)
-        check("land.sh: the repository of the test, git " + cmd[0], rc == 0, out)
-    lanes = [os.path.join(repo, "lane%d" % i) for i in (1, 2)]
-
-    def land(i, changes=(), **more):
-        """Changes [(file, old, new)] (old None: a new file) in a lane, landed -> (LANDED?, output, number of checks)"""
-        for f, old, new in changes:
-            t = (tree_read(os.path.join(lanes[i], f)) or b"").decode()
-            assert old is None or old in t, (f, old, t)
-            put(lanes[i], f, new if old is None else t.replace(old, new))
-        before = len([x for x in os.listdir(stand) if x.startswith("check")])
-        env.update(more)
-        rc, out = sh("bash", "tools/land.sh", "a change", cwd=lanes[i])
-        for k in more:
-            env.pop(k)
-        last = out.strip().split("\n")[-1]
-        ok = last.startswith("RESULT: LANDED ")
-        return ok if ok == (rc == 0) and (ok or last.startswith("RESULT: NOT LANDED - ")) else None, out, len(os.listdir(stand)) and len(
-            [x for x in os.listdir(stand) if x.startswith("check")]) - before
-
-    def main(f):
-        return sh("git", "show", "main:" + f)[1]
-
-    def sync(i):
-        rc, out = sh("bash", "tools/land.sh", "--sync", cwd=lanes[i])
-        check("land.sh --sync", rc == 0 and "conflict marks" not in out, out)
-
-    def answers(*x):
-        put(stand, "answers", "".join(a + "\n" for a in x))
-    ok, out, n = land(0, [("src/new.txt", None, "new\n")])
-    check("land.sh: a landing", ok is True and n == 1 and main("src/new.txt") == "new\n", out[-600:])
-    # the check of the changed files alone, in the lane
-    put(stand, "quick", "src/new.txt: function 2 of the file is a in the game, b in the source\nQUICK FAIL - src/new.txt (above)\n")
-    ok, out, n = land(0, [("src/new.txt", "new", "bad")])
-    check("land.sh: a changed file that is wrong is refused before the queue", ok is False and n == 0 and "function 2 of the file" in out and
-          "the check of the changed files: src/new.txt (above)" in out.strip().split("\n")[-1] and main("src/new.txt") == "new\n", out[-600:])
-    put(stand, "quick", "Killed\n")
-    ok, out, n = land(0, [("src/new.txt", "bad", "new"), ("src/beside.txt", None, "more\n")])
-    check("land.sh: ... one that breaks off says nothing", ok is True and n == 1 and "did not come to its end" in out and
-          tree_read(os.path.join(stand, "quick.files")) == b"src/beside.txt\n", out[-600:])
-    # neighbouring lines: a conflict for git, none line by line
-    ok, out, n = land(0, [("config/symbols.csv", "0x12,name18", "0x12,Mine"), ("src/u.cpp", "/* two */", "/* two, mine */")])
-    check("land.sh: the first of two that change neighbouring lines", ok is True, out[-600:])
-    ok, out, n = land(1, [("config/symbols.csv", "0x13,name19", "0x13,Theirs"), ("src/u.cpp", "/* three */", "/* three, theirs */")])
-    check("land.sh: the second is joined line by line, checked and landed", ok is True and n == 1 and "joined with main line by line" in out and
-          "0x12,Mine\nmain,0x13,Theirs\n" in main("config/symbols.csv") and main("config/symbols.csv").count("\n") == 9 and
-          "/* two, mine */\n/* three, theirs */\n" in main("src/u.cpp"), out[-600:])
-    check("land.sh: the lane has what was landed", sh("git", "status", "--porcelain", cwd=lanes[1])[1] == "" and
-          sh("git", "rev-parse", "HEAD", cwd=lanes[1]) == sh("git", "rev-parse", "main"), out[-600:])
-    sync(0)
-    # the check decides about such a join too
-    land(0, [("src/u.cpp", "/* one */", "/* one, mine */")])
-    was = sh("git", "rev-parse", "main")
-    answers("VERIFY FAIL - the build")
-    ok, out, n = land(1, [("src/u.cpp", "/* two, mine */", "/* two, again */")])
-    check("land.sh: a join line by line that does not pass the check is refused, without a second check", ok is False and n == 1 and "joined with main" in out and
-          sh("git", "rev-parse", "main") == was, out[-600:])
-    ok, out, n = land(1)
-    check("land.sh: ... and the work is still there", ok is True and "/* one, mine */\n/* two, again */" in main("src/u.cpp"), out[-600:])
-    # the same line on both sides
-    sync(0)
-    land(0, [("src/u.cpp", "/* four */", "/* four, mine */")])
-    ok, out, n = land(1, [("src/u.cpp", "/* four */", "/* four, theirs */")])
-    t = tree_read(os.path.join(lanes[1], "src/u.cpp")).decode()
-    check("land.sh: the same line on both sides stays a conflict", ok is False and n == 0 and "conflict with main in: src/u.cpp" in out and "<<<<<<<" in t and
-          "four, mine" in t and "four, theirs" in t, out[-600:])
-    ok, out, n = land(1)
-    check("land.sh: conflict marks do not land", ok is False and n == 0 and "conflict marks" in out.strip().split("\n")[-1], out[-600:])
-    put(lanes[1], "src/u.cpp", re.sub(r"<<<<<<<.*?>>>>>>>[^\n]*", "/* four, both */", t, flags=re.S))
-    ok, out, n = land(1)
-    check("land.sh: ... and land without them", ok is True and "/* four, both */" in main("src/u.cpp"), out[-600:])
-    # a type that two headers declare: each lane alone is right
-    sync(0)
-    land(0, [("include/b.h", None, "struct B {\n    int b;\n};\n")])
-    ok, out, n = land(1, [("include/c.h", None, "struct B {\n    int c;\n};\n")])
-    check("land.sh: a type that main declares in another header is refused before the check", ok is False and n == 0 and "type B is declared in include/b.h:1 too" in out
-          and "the rules for the source" in out.strip().split("\n")[-1] and os.path.exists(os.path.join(lanes[1], "include/b.h")), out[-900:])
-    os.remove(os.path.join(lanes[1], "include/c.h"))
-    # a check that breaks off is made once more, one that says no is not
-    for what, x, want, checks in (("that breaks off once", ("Killed",), True, 2), ("that breaks off twice", ("Killed", "Killed"), False, 2),
-                                  ("that says no", ("VERIFY FAIL - the build",), False, 1)):
-        answers(*x)
-        ok, out, n = land(0, [("src/new.txt", None, what + "\n")])
-        check("land.sh: a check " + what, ok is want and n == checks and (main("src/new.txt") == what + "\n") is want, (n, out[-600:]))
-    # main moves on during the check, by somebody who does not ask for the lock
-    sync(1)
-    put(stand, "meanwhile", "#!/usr/bin/env bash\ncd '%s' && echo other > other.txt && git add other.txt && git commit -q -m other\n" % repo)
-    os.chmod(os.path.join(stand, "meanwhile"), 0o755)
-    ok, out, n = land(0, [("src/new.txt", None, "last\n")])
-    check("land.sh: main moves on during the check: it is joined and checked again", ok is True and n == 2 and "main has moved" in out and
-          main("other.txt") == "other\n" and main("src/new.txt") == "last\n", (n, out[-600:]))
-    queue(repo, stand, env, sh, main)
-    for i in (0, 1):
-        sync(i)
-    put(lanes[1], "src/other.txt", "other\n")
-    land(1)
-    tests = lambda: (tree_read(os.path.join(stand, "selftests")) or b"").count(b"x")  # noqa: E731
-    # a change of the tools has to pass the tests of the tools, one of the source does not run them
-    check("land.sh: the tests of the tools do not run for a change of the source", tests() == 0, tests())
-    ok, out, n = land(0, [("tools/new.py", None, "one\n")])
-    check("land.sh: a change of tools/ lands with the tests of the tools", ok is True and n == 1 and tests() == 1 and main("tools/new.py") == "one\n", (n, tests(), out[-600:]))
-    was = sh("git", "rev-parse", "main")
-    put(stand, "tests", "noise\n3 checks, 1 failed, 2 s\nFAILED in store: store: six at the same time\nSELFTEST FAILED\n")
-    ok, out, n = land(0, [("tools/new.py", None, "two\n")])
-    end = out.strip().split("\n")
-    check("land.sh: a failed test of the tools refuses it, once, and the last lines name the test", ok is False and n == 1 and sh("git", "rev-parse", "main") == was
-          and "store: six at the same time" in end[-1] and "FAILED in store" in "\n".join(end[-4:]), (n, out[-700:]))
-    put(stand, "tests", "the source is right all the same\n")
-    ok, out, n = land(0)
-    check("land.sh: tests of the tools that break off are made once more", ok is True and n == 2 and main("tools/new.py") == "two\n", (n, out[-600:]))
-    answers("VERIFY FAIL - the build")
-    ok, out, n = land(0, [("tools/new.py", None, "three\n")])
-    check("land.sh: good tests of the tools do not cover a failed check", ok is False and n == 1 and "the check failed" in out.strip().split("\n")[-1], (n, out[-600:]))
-    ok, out, n = land(0, [("config/compiler.json", "{", "{ ")])
-    check("land.sh: config/compiler.json is protected", ok is False and n == 0, out[-300:])
-    k = tests()
-    ok, out, n = land(0, ALLOW_PROTECTED="1")
-    check("land.sh: a change of config/compiler.json needs the tests of the tools", ok is True and tests() == k + 1, (tests(), k, out[-600:]))
-    # a file that goes, and files that only are not there
-    sync(1)
-    os.remove(os.path.join(lanes[1], "src/other.txt"))
-    ok, out, n = land(1)
-    check("land.sh: a file that the lane had and deletes", ok is True and sh("git", "cat-file", "-e", "main:src/other.txt")[0] != 0, out[-600:])
-    sync(0)
-    land(0, [("src/fresh.txt", None, "fresh\n")])
-    sh("git", "reset", "--soft", "main", cwd=lanes[1])
-    ok, out, n = land(1, [("src/mine.txt", None, "mine\n")])
-    check("land.sh: a file that the lane never had is not deleted by it (git reset --soft main)", ok is False and n == 0 and "src/fresh.txt" in out and
-          "undo what others landed" in out.strip().split("\n")[-1], out[-600:])
-    sh("git", "reset", "-q", "--hard", "main", cwd=lanes[1])
-    ok, out, n = land(1, [("src/new.txt", None, "new\n")])
-    check("land.sh: an older state of a file is still refused", ok is False and n == 0 and "src/new.txt" in out and "undo what others landed" in out, out[-600:])
-    # what runs after a landing
-    sync(0)
-    put(repo, "tools/propagate.sh", "echo \"$1 $(git rev-parse --show-toplevel)\" > \"$STAND/propagated\"\n")
-    ok, out, n = land(0, [("src/more.txt", None, "more\n")])
-    for _ in range(50):
-        if os.path.exists(os.path.join(stand, "propagated")):
-            break
-        time.sleep(0.1)
-    time.sleep(0.1)
-    got = (tree_read(os.path.join(stand, "propagated")) or b"").decode().split()
-    check("land.sh: tools/propagate.sh is started when it is there, with the commit", ok is True and got == [sh("git", "rev-parse", "main")[1].strip(), repo], (got, out[-300:]))
-    os.remove(os.path.join(repo, "tools/propagate.sh"))
-    ok, out, n = land(0, [("tools/land.sh", "set -u\n", "set -u \n")])
-    check("land.sh: a protected file is refused", ok is False and n == 0 and "protected files changed: tools/land.sh" in out, out[-600:])
-
-
 def taken_out():
     """check_headers.taken_out(): what a source file of the main program shows as removed, and nothing from one that cannot show it."""
     import check_headers as H
@@ -534,46 +229,6 @@ def taken_out():
     check("check_headers.py: no function that the game has counts as removed", not [n for n in real if H.places(n)], real)
 
 
-def join_lines():
-    """tools/joinlines.py on places that git calls a conflict."""
-    import joinlines as J
-    rows = "main,0x10,a\nmain,0x20,b\nmain,0x30,c\n"
-    text = "one\ntwo\nthree\n"
-    for what, name, base, ours, theirs, want in (
-            ("neighbouring lines", "src/u.cpp", text, text.replace("one", "1"), text.replace("two", "2"), "1\n2\nthree\n"),
-            ("the same line", "src/u.cpp", text, text.replace("two", "2"), text.replace("two", "zwei"), None),
-            ("a line taken out next to a changed one", "src/u.cpp", text, "two\nthree\n", text.replace("two", "2"), "2\nthree\n"),
-            ("a line changed and taken out", "src/u.cpp", text, "one\nthree\n", text.replace("two", "2"), None),
-            ("new functions at the same place", "src/u.cpp", "", "void a()\n{\n}\n", "void b()\n{\n}\n", "void a()\n{\n}\nvoid b()\n{\n}\n"),
-            ("the same new line and others", "src/u.cpp", "", "void a();\nvoid b();\n", "void b();\nvoid c();\n", None),
-            ("the same #include", "src/u.cpp", "", '#include "a.h"\n#include "b.h"\n', '#include "b.h"\n#include "c.h"\n',
-             '#include "a.h"\n#include "b.h"\n#include "c.h"\n'),
-            ("new members of a class", "include/u.h", "", "    int m_a; /* 0x10 */\n", "    int m_b; /* 0x14 */\n", None),
-            ("new members without a place", "include/u.h", "", "    unsigned char m_a[4];\n", "    cX *m_pB;\n", None),
-            ("new virtual functions", "include/u.h", "", "    virtual void a();\n", "    virtual void b();\n", None),
-            ("new functions in a class", "include/u.h", "", "    void a();\n", "    int b(int x);\n", "    void a();\n    int b(int x);\n"),
-            ("new constants of an enum", "include/u.h", "", "    K_A,\n", "    K_B,\n", None),
-            ("the same with values", "include/u.h", "", "    K_A = 1,\n", "    K_B = 2,\n", "    K_A = 1,\n    K_B = 2,\n"),
-            ("a new member next to a changed one", "include/u.h", "    int m_a;\n", "    short m_a;\n", "    int m_a;\n    int m_b;\n", None),
-            ("new rows", "config/symbols.csv", "", "main,0x18,x\nmain,0x40,y\n", "main,0x8,z\nmain,0x20,w\n",
-             "main,0x8,z\nmain,0x18,x\nmain,0x20,w\nmain,0x40,y\n"),
-            ("the same new row", "config/symbols.csv", "", "main,0x18,x\nmain,0x40,y\n", "main,0x18,x\n", "main,0x18,x\nmain,0x40,y\n"),
-            ("two names for one address", "config/symbols.csv", "", "main,0x18,x\n", "main,0x18,y\n", None),
-            ("one address in two images", "config/symbols.csv", "", "main,0x18,x\n", "Event,0x18,y\n", "Event,0x18,y\nmain,0x18,x\n"),
-            ("a changed row and a new one for the same address", "config/symbols.csv", rows, rows.replace("0x20,b", "0x20,B"), rows.replace("0x30,c", "0x20,d\nmain,0x30,c"), None),
-            ("neighbouring rows", "config/symbols.csv", rows, rows.replace("0x20,b", "0x20,B"), rows.replace("0x30,c", "0x30,C"),
-             "main,0x10,a\nmain,0x20,B\nmain,0x30,C\n")):
-        marked = "top\n<<<<<<< ours\n%s||||||| base\n%s=======\n%s>>>>>>> theirs\nend\n" % (ours, base, theirs)
-        try:
-            got = J.resolve(name, marked)
-        except J.Conflict as e:
-            got = None
-            info = e
-        else:
-            info = got
-        check("joinlines.py: " + what, got == (want and "top\n%send\n" % want), info)
-
-
 def put(root, name, text, like=None):
     """Write a file; with like (an os.stat), it keeps that time, so that only its contents tell the change."""
     p = os.path.join(root, name)
@@ -590,7 +245,7 @@ def copy_of_the_source():
     import tree
     a, b = os.path.join(WORK, "tree_from"), os.path.join(WORK, "tree_to")
     conf = json.dumps({"default": "p", "profiles": {"p": {"path": "ours"}, "q": {"path": "other"}}, "units": {}})
-    files = {"configure.py": "x = 1\n", "README.md": "x\n", "src/a.cpp": "int a;\n", "src/modules/m.cpp": "int m;\n", "include/a.h": "#define A 1\n",
+    files = {"configure.py": "x = 1\n", "README.md": "x\n", "docs/assembly.md": "x\n", "src/a.cpp": "int a;\n", "src/modules/m.cpp": "int m;\n", "include/a.h": "#define A 1\n",
              "tools/t.py": "V = 1\n", "tools/__pycache__/t.pyc": "-", "config/compiler.json": conf, "disc/G": "game",
              "tools/compilers/ours/cc1": "one", "tools/compilers/other/cc1": "two",
              "config/checksums.sha1": hashlib.sha1(b"game").hexdigest() + "  G\n"}
@@ -635,55 +290,6 @@ def copy_of_the_source():
         check("tree.py: a wrong file of the disc is an error", False)
     except SystemExit as e:
         check("tree.py: a wrong file of the disc is an error", "disc/G" in str(e), e)
-
-
-def parked():
-    """tools/retry_parked.py: what a header changes in the saved versions, and that they stay as they are."""
-    import types
-    import retry_parked as R
-    T, root = importlib.import_module("try"), os.path.join(WORK, "parked_root")
-    text = "/* 90%, the type of the member */\nvoid cA::one() {\n    use(m_a);\n}\n\nvoid cA::two() {\n}\n"
-    put(root, "process/parked/u/one.cpp", text)
-    put(root, "process/parked/m/m.cpp", "/* complete */\n#include <a.h>\nvoid three() { }\n")
-    put(root, "process/parked/gone/x.cpp", "void x() { }\n")
-    put(root, "src/u.cpp", '#include "a.h"\nINCLUDE_ASM(one__2cA);\nvoid cA::two() { old(); }\nvoid kept() { }\n')
-    put(root, "src/modules/m.cpp", "")
-    now = {"one__2cA": 90.0, "two__2cA": 100.0, "three__Fv": 50.0}
-    seen, fail = [], []
-
-    def compared(path, home, image):
-        with open(path, encoding="utf-8") as f:
-            seen.append((f.read(), home, image))
-        if fail:
-            raise T.cc.CompileError(fail[0])
-        return {n: s for n, s in now.items() if re.search(r"\b%s\(" % n.split("__")[0], seen[-1][0])}
-    files = {p: tree_read(p) for p in tree_files(root)}
-    run = lambda: R.retry(root, compared, lambda src: ["r001"] if src == "src/modules/m.cpp" else [], lambda t: [n for n in now if re.search(r"\b%s\(" % n.split("__")[0], t)])  # noqa: E731
-    first, again = run(), run()
-    by = {r.path: r for r in first}
-    u = next(s for s in seen if s[1] == "src/u.cpp")
-    check("retry_parked.py: a function takes its place in the source file", "INCLUDE_ASM" not in u[0] and "old()" not in u[0] and "kept()" in u[0]
-          and u[0].index("a.h") < u[0].index("use(m_a)") and u[2] == "main", u)
-    check("retry_parked.py: a complete file, compared with its module", any(s[1:] == ("src/modules/m.cpp", "r001") and s[0].startswith("/* complete") for s in seen), seen)
-    check("retry_parked.py: the first run and one without a change: nothing improved", len(first) == 3 and not [r for r in first + again if r.better], (first, again))
-    check("retry_parked.py: a folder that is no source file is told", "no source file" in by["process/parked/gone/x.cpp"].error, first)
-    now["one__2cA"] = 95.0
-    got = [r for r in run() if r.better]
-    check("retry_parked.py: a better score is told, with both numbers", [r.better for r in got] == [[("one__2cA", 90.0, 95.0)]], got)
-    now["one__2cA"] = 80.0
-    worse = run()
-    now["one__2cA"] = 95.0
-    check("retry_parked.py: a worse one, and back to the best: nothing improved", not [r for r in worse + run() if r.better], worse)
-    fail.append("x.cpp:1: parse error")
-    broken = run()
-    del fail[:]
-    now["one__2cA"] = 100.0
-    got = [r for r in run() if r.better]
-    check("retry_parked.py: a version that does not compile is told", all(r.error for r in broken) and any("parse error" in r.error for r in broken), broken)
-    check("retry_parked.py: ... and does not count as its best", [r.better for r in got] == [[("one__2cA", 95.0, 100.0)]] and "MATCH" in R.line(got[0]), got)
-    check("retry_parked.py: no file of the source changes", {p: tree_read(p) for p in tree_files(root) if "/build/retry_parked/" not in p} == files)
-    real = R.retry(ROOT)
-    check("retry_parked.py: every version that is saved here gets a result", len(real) == len(R.versions(ROOT)) and all(r.scores or r.error for r in real), real)
 
 
 def permuting():
@@ -990,34 +596,31 @@ def tree_files(top):
 
 
 def compiler_copy():
-    """The changed copies of the compiler, that of the build (tools/compiler_copy.py) and that to compare with (tools/late_loads.py): only the right
-    program is changed, only in the bytes that are named, and a damaged copy is made anew. The build does not take a wrong one."""
+    """The changed copy of the compiler (tools/compiler_copy.py): only the right program is changed, only in the bytes that are named, and a damaged
+    copy is made anew. The build does not take a wrong one."""
     import compiler_copy as C
-    import late_loads as L
     import tree
-    good = L.read(os.path.join(ROOT, L.FROM))
+    good = C.read(os.path.join(ROOT, C.FROM))
     if not good:
-        return print("SKIP the copies of the compiler: %s is not there" % L.FROM)
-    for M, places in ((C, [0x10ED43, 0x10ED44]), (L, [0x78A20, 0x78A21, 0x78A22, 0x13B276, 0x13B277])):
-        who = os.path.basename(M.__file__)
-        new = M.changed(good)
-        diff = [i for i, (x, y) in enumerate(zip(good, new)) if x != y]
-        check(who + ": the bytes that are changed", len(new) == len(good) and diff == places, diff[:9])
-        try:
-            M.changed(good[:-1] + bytes([good[-1] ^ 1]))
-            check(who + ": another compiler", False, "accepted")
-        except ValueError as e:
-            check(who + ": another compiler", "sha1" in str(e), e)
-        root = os.path.join(WORK, who)
-        os.makedirs(os.path.dirname(os.path.join(root, M.FROM)))
-        shutil.copyfile(os.path.join(ROOT, M.FROM), os.path.join(root, M.FROM))
-        for what in ("missing", "damaged"):
-            p = os.path.join(root, M.COPY)
-            check("%s: a copy that is %s is told" % (who, what), M is L or what.replace("damaged", "not the right one") in C.wrong(root), C.wrong(root))
-            M.make(root)
-            check("%s: the copy was %s" % (who, what), M.read(p) == new and M.read(os.path.join(root, M.FROM)) == good)
-            with open(p, "r+b") as f:
-                f.write(b"XX")
+        return print("SKIP compiler_copy.py: %s is not there" % C.FROM)
+    new = C.changed(good)
+    diff = [i for i, (x, y) in enumerate(zip(good, new)) if x != y]
+    check("compiler_copy.py: the bytes that are changed", len(new) == len(good) and diff == [0x10ED43, 0x10ED44], diff[:9])
+    try:
+        C.changed(good[:-1] + bytes([good[-1] ^ 1]))
+        check("compiler_copy.py: another compiler", False, "accepted")
+    except ValueError as e:
+        check("compiler_copy.py: another compiler", "sha1" in str(e), e)
+    root = os.path.join(WORK, "compiler_copy")
+    os.makedirs(os.path.dirname(os.path.join(root, C.FROM)))
+    shutil.copyfile(os.path.join(ROOT, C.FROM), os.path.join(root, C.FROM))
+    for what in ("missing", "damaged"):
+        p = os.path.join(root, C.COPY)
+        check("compiler_copy.py: a copy that is %s is told" % what, what.replace("damaged", "not the right one") in C.wrong(root), C.wrong(root))
+        C.make(root)
+        check("compiler_copy.py: the copy was " + what, C.read(p) == new and C.read(os.path.join(root, C.FROM)) == good)
+        with open(p, "r+b") as f:
+            f.write(b"XX")
     prof = REAL["profiles"][REAL["default"]]
     check("compiler.json: the C++ files are compiled with the copy", [s["cmd"][0] for s in prof["steps"] if s["name"] == "cc1plus"] == [C.COPY], prof)
     used = [REAL["profiles"][u["profile"]] for u in REAL["units"].values() if "profile" in u]
@@ -1041,10 +644,10 @@ def compiler_copy():
             ("the changed compiler is named", "tools/compiler_copy.py", (), {"default": "new"}, 0),
             ("the changed compiler for one file", "tools/compiler_copy.py", (), {"default": "old", "units": {"src/x.cpp": {"profile": "new"}}}, 1),
             ("the unchanged compiler for one file", "tools/compiler_copy.py", (), {"default": "new", "units": {"src/x.cpp": {"profile": "old"}}}, 1)):
-        got = list(R.check_open(text, names, {**both, **conf}))
-        check("check_rules.py: README.md, " + what, len(got) == want, got)
+        got = list(R.check_open(text if names else "", "" if names else text, names, {**both, **conf}))
+        check("check_rules.py: what has to be said openly, " + what, len(got) == want, got)
     got = R.helper_names("inline void vu0A(f32 (&d)[4], f32 s) {\n    g(d);\n}\n/* d = 0 */\ninline f32 *vu0B(f32 *d) {\n    return d;\n}\nvoid h();\n")
-    check("check_rules.py: README.md has to name the helpers", got == {"vu0A", "vu0B"}, got)
+    check("check_rules.py: docs/assembly.md has to name the helpers", got == {"vu0A", "vu0B"}, got)
     check("compiler_copy.py: lreg, gcse and loops ask the compiler of the C++ files", C.cc1plus() == os.path.join(ROOT, C.COPY), C.cc1plus())
     for name in ("lreg", "gcse", "loops"):
         with open(os.path.join(ROOT, "tools", name + ".py"), encoding="utf-8") as f:
@@ -1071,7 +674,6 @@ def assembler_threads():
 def build():
     """The real build: what a change makes it do again (ninja -n), and that a damaged file is found."""
     import compiler_copy
-    import late_loads
     import tree
     p = subprocess.run([sys.executable, "tools/tree.py", "bash", "-c", "python3 configure.py && ninja"], cwd=ROOT, capture_output=True, text=True,
                        env={k: v for k, v in os.environ.items() if not k.startswith(("CC_", "RESULT_STORE"))})      # not the stand-in compiler of the tests above
@@ -1088,16 +690,13 @@ def build():
         jobs = sum(len(u["images"]) for u in json.load(f)["units"])
     rels = sorted(os.listdir(os.path.join(root, "build/out/modules")))
     for n, least in (("tools/cc.py", jobs), ("tools/ps2as.py", jobs), ("config/compiler.json", jobs), ("tools/deadstrip.py", jobs),
-                     ("tools/mkrel.py", len(rels)), ("include/include_asm.h", 1), ("tools/image.py", 1), ("config/functions.csv", jobs),
-                     (tree.listing(root, "tools/compilers")[0], jobs), (compiler_copy.COPY, jobs), (late_loads.COPY, jobs)):
+                     ("tools/mkrel.py", len(rels)), ("include/bit.h", 20), ("tools/image.py", 1), ("config/functions.csv", jobs),
+                     (tree.listing(root, "tools/compilers")[0], jobs), (compiler_copy.COPY, jobs)):
         p = os.path.join(root, n)
         st = os.stat(p)
         os.utime(p)
         got = sh("ninja", "-n")[1].count("\n")
         os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))
-        if n == "include/include_asm.h" and not jobs:
-            print("SKIP build: a change of %s: it needs a source file in src/" % n)
-            continue
         check("build: a change of %s is seen" % n, got >= least, "%d steps, expected %d" % (got, least))
     check("build: as before", "no work to do" in sh("ninja", "-n")[1])
     for n in ("build/out/modules/" + rels[0], "build/out/SLUS_215.03"):
@@ -1847,9 +1446,6 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         n, m = P.count(c, done)[0], P.count(v, done)[0]
         check("progress.py: a function of the vector list counts apart only", len(v) == 1 and [a + b for a, b in zip(n, m)] == P.count(rows, done)[0]
               and P.apart(m).startswith("apart: 1 / 1 "), (n, m))
-        import progress_svg as S
-        check("progress_svg.py: reads both lines of progress.py", S.parse(P.line(n)) == list(n) and S.parse_apart(P.apart(m)) == [m[2], m[3], m[0], m[1]],
-              (P.line(n), P.apart(m)))
 
     def not_compared(self, P, rows, one):
         """A static function without a given name is an error that says which line to add."""
@@ -2012,7 +1608,9 @@ INCLUDE_ASM("asm/em10", setFindPL__5cEm10);
         facts = {k: {} for k in cf.FACTS}
         cf.Walk(img, next(f for f in img.funcs if f.name == "R007Init__Fv"), facts).run()
         got = classes.made(facts, K, demangle)
-        check("classes.py: the size given to operator new, with a call of the constructor", {k: list(v) for k, v in got.items()} == {"Poker": [18592]}, got)
+        check("classes.py: memory in which two constructors are called is not one object of the first class", got == {} and classes.ends(facts) == {"Poker": 0x3060}, (got, classes.ends(facts)))
+        got = classes.made({"made": {("main:0x100", 0x9A0): {(None, "cItem")}}}, K, demangle)
+        check("classes.py: the size given to operator new, with a call of the constructor", {k: list(v) for k, v in got.items()} == {"cItem": [0x9A0]}, got)
         K.vptr = {"cItem": 0x998}                   # the constructor in the code itself: only the store of the virtual table tells the class
         for off, want in ((0x998, [0x9A0]), (0x10, [])):
             got = classes.made({"made": {("main:0x100", 0x9A0): {(off, "_vt$5cItem")}}}, K, demangle)
@@ -2148,7 +1746,7 @@ struct cX *getX();
         check("check_rules.py: the list", not got, got)
         # notes about the work in a comment
         for c in ("Next idea: the value in a variable of its own", "the game stores the kind first, ours after it", "not tried: a loop", "97.3%, order only",
-                  "91 %, 116 of 116", "p gets $s2", "the game has 42 instructions here", "the permuter finds nothing", "parked"):
+                  "91 %, 116 of 116", "p gets $s2", "the game has 42 instructions here", "the permuter finds nothing"):
             check("check_rules.py: the comment `%s`" % c, R.PROCESS.search("/* %s */" % c))
         for c in ("The polygon that was hit the last time is tried first.", "the game has no else here", "50% of the damage", "20%, 40% and 60% of the life", "The game loads the next room.",
                   "in the order of the buttons only", "colours, hours and yours", "FAKE: the compiler makes one address of the three",
@@ -2159,7 +1757,7 @@ struct cX *getX();
             check("check_rules.py: the comment `%s`" % c, R.process_word("/* %s */" % c))
         for c in ("Does the pad match the pattern?", "the number of the match", "The colours have to match those of the room.", "He waits until the match with the boss begins.",
                   "FAKE: without the variable the loop does not match", "draft of air", "the original position", "matches the name with the table", "a tool for the player",
-                  "The batch of polygons", "a lane of the road", "the original matrix comes back"):
+                  "the original matrix comes back"):
             check("check_rules.py: the ordinary comment `%s`" % c, not R.process_word("/* %s */" % c), R.process_word("/* %s */" % c))
         for c in ("FAKE: see tools/try.py", "FAKE: next idea a loop"):
             check("check_rules.py: a FAKE comment is no excuse for `%s`" % c, R.process_word("/* %s */" % c))

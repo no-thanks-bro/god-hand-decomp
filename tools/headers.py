@@ -145,7 +145,7 @@ class Tables:
         """What the headers in include/ have already: types and variables belong there."""
         self.written, self.hand, self.alias, self.declared = {}, {}, {}, set()
         for h in sorted(os.listdir(INCLUDE)):
-            if not h.endswith('.h') or h == 'include_asm.h':
+            if not h.endswith('.h'):
                 continue
             with open(os.path.join(INCLUDE, h), encoding='utf-8') as f:
                 x = self.written[h[:-2]] = T.Header(f.read())

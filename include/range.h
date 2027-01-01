@@ -2,6 +2,8 @@
 #ifndef RANGE_H
 #define RANGE_H
 
+#include "types.h"
+
 /* GUESS: the names of the next three. min is in the range, max is not */
 inline bool isFrom(const int &no, const int &min) { return no >= min; }
 inline bool isInRange(const int &no, const int &min, const int &max) { return no >= min && no < max; }

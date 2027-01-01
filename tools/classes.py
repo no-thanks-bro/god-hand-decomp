@@ -152,10 +152,11 @@ def parts(facts, K, dm):
 
 def solve(facts, K, void, cf, dm, im):
     """The classes of members, globals, parameters and return values, for the next round."""
-    for c in facts['vptr'].values():
-        for off, vt in c:
+    K.vptr = {}
+    for c, v in facts['vptr'].items():
+        for off, vt in v:                                  # in an object of another class it is that of a member
             m = dm.parse(vt)
-            if m:
+            if m and (m.cls in K.chain(c) or c in K.chain(m.cls)):
                 K.vptr[m.cls] = min(off, K.vptr.get(m.cls, 1 << 20))
     for c in K.vptr:                                       # the instances of a template are only seen inside other objects
         if '<' in c:
@@ -217,8 +218,9 @@ def solve(facts, K, void, cf, dm, im):
 
 def key():
     """Everything that decides the index, by content: so all working copies find the same one."""
+    import given
     import store
-    return store.digest(heavy.tools('classes', 'classflow', 'typeinfo', 'given', 'image', 'demangle', 'abi', 'inventory', 'refs'), heavy.game_files(), store.container(), store.read(os.path.join(ROOT, 'config', 'symbols.csv')),
+    return store.digest(heavy.tools('classes', 'classflow', 'typeinfo', 'given', 'image', 'demangle', 'abi', 'inventory', 'refs'), heavy.game_files(), store.container(), given.digest('main'),
                         sorted((r['class'], r['base'], r['size']) for r in table() if r['how'].startswith('hand')))
 
 
@@ -307,11 +309,15 @@ def build():
 def made(facts, K, dm, kids=()):
     """class -> the sizes given to operator new for it. A constructor is called or stands in the code; then the store of the virtual table
     tells the class. An object has the tables of its bases (same place, stored before) and of its members (in front of its own) too.
+    When the same code calls the constructor of a part further back as well, the first one is that of a part or a base: the object
+    is of a class whose own constructor is inline, and only a virtual table could tell which.
     kids: a class that others derive from is left out unless its constructor is called: several `new` can share the last part of their code."""
     out = {}
     for (site, size), v in facts['made'].items():
-        found = []
+        found, more = [], any(off == 'part' for off, _ in v)
         for off, name in v:
+            if off == 'part' or off is None and more:
+                continue
             c = name if off is None else getattr(dm.parse(name), 'cls', None)
             at = K.vtable_at(c) if c else None
             if c and (off is None or off == at) and size > (at or 0):
@@ -323,8 +329,24 @@ def made(facts, K, dm, kids=()):
     return out
 
 
+def ends(facts):
+    """class -> where it ends at the latest: an object holds no other one of its own class, so where the code finds one behind it, it is the
+    next of an array or a part of something larger that begins with such an object."""
+    out = {}
+    for (c, off, st), v in facts['embed'].items():
+        if off > 0 and any(t == c for t, how in v):
+            out[c] = min(off, out.get(c, off))
+    for v in facts['made'].values():                       # memory where the code calls two constructors: the first object ends before the second
+        part = [x for off, x in v if off == 'part']
+        for off, c in v:
+            if off is None and part:
+                out[c] = min(part + [out.get(c, part[0])])
+    return out
+
+
 def sizes(facts, K, hand):
     """class -> (size, how, sure)."""
+    end = ends(facts)
     kids = collections.defaultdict(list)
     for c, b in K.base.items():
         kids[b].append(c)
@@ -332,19 +354,27 @@ def sizes(facts, K, hand):
     low, seen = collections.Counter(), collections.defaultdict(collections.Counter)
     align = collections.defaultdict(lambda: 4)
     for c, off, w in facts['own']:
-        if off >= 0:
+        if 0 <= off < end.get(c, off + 1):
             low[c] = max(low[c], off + w)
             seen[c][off] += 1
             align[c] = max(align[c], w)
     with_this = set(low)
     for c, off, st, kind, w, rw in facts['access']:        # a plain struct: what anybody uses
-        if off >= 0 and not st and c not in with_this and c not in K.base:
+        if 0 <= off < end.get(c, off + 1) and not st and c not in with_this and c not in K.base:
+            w = 1 if kind == 'part' else w                 # a part of a word: see classflow.py
             low[c] = max(low[c], off + w)
             align[c] = max(align[c], w)
     import demangle as dm
     news = made(facts, K, dm, kids)
+    last, K.begins = collections.Counter(), {}
+    for c, off, st, kind, w, rw in facts['access']:
+        if off >= 0 and not st:
+            last[c] = max(last[c], off + 1)
     for c in news:
         new = news.get(c, {})
+        if c in with_this and K.vtable_at(c) is None and last[c] > (low[c] + 15) // 16 * 16:
+            K.begins[c] = (low[c] + 15) // 16 * 16         # only others use the end: a class derived from it looks the same without a virtual table
+            continue
         if new and len(new) == 1:
             out[c] = (min(new), 'operator new', '!')
     whole, part = {}, {}
@@ -356,7 +386,7 @@ def sizes(facts, K, hand):
                 part[t] = next(iter(v))
     for d, sure in (part, '?'), (whole, '!'):
         for c, n in d.items():
-            if c not in out and n >= low[c] and not kids[c] and c not in SIZES:
+            if c not in out and low[c] <= n <= end.get(c, n) and not kids[c] and c not in SIZES:
                 out[c] = (n, 'cleared as a whole', sure)
     for c, r in hand.items():
         if r['size']:
@@ -432,7 +462,7 @@ def assemble(facts, K, bases, methods, ret, owner, names, sure, hand, special, c
                 keep.append((a, e, t, st, ok))
         inner[c] = sorted(x for x in keep if x[0] or x[1] < size.get(c, (1 << 30,))[0])   # the same address: a real part is smaller
     loose = {t for l in inner.values() for a, _, t, _, _ in l if a % 16}      # those are not aligned to 16
-    mem, users = {}, collections.defaultdict(set)
+    mem, users, end = {}, collections.defaultdict(set), {**ends(facts), **K.begins}
 
     def put(c, off, st, kind, w, rw, fs, depth=0):
         o = own(c, off)
@@ -440,6 +470,8 @@ def assemble(facts, K, bases, methods, ret, owner, names, sure, hand, special, c
             for nm in {f.split(':')[0] for f in fs}:
                 if special.get(nm) and K.chain(special[nm])[1] == o:                        # a cast in the module of a derived class
                     put(special[nm], off, st, kind, w, rw, {f: n for f, n in fs.items() if f.split(':')[0] == nm}, 9)
+            return
+        if off >= end.get(o, off + 1):
             return
         users[o].update(fs)
         m = mem.setdefault(o, {}).setdefault(off, dict(kind=collections.Counter(), st=0, f=set(), w=collections.Counter(), rw=set()))
@@ -513,11 +545,13 @@ def assemble(facts, K, bases, methods, ret, owner, names, sure, hand, special, c
     d = dict(classes=out, names=names, base=K.base, globs=dict(K.globs), params=dict(K.params), how={})
     for _ in range(3):                                     # an embedded object can reach beyond the last access
         for k, c in out.items():
-            ms = [(m[0] + width(m[1], d), m[1]) for m in flat(c, d)]
+            at = {m[0]: m for m in c['members']}           # what stands one step behind another one can be that of the next object
+            ms = [(m[0] + width(m[1], d), m[1]) for m in flat(c, d) if not (m[0] in at and at[m[0]][2] and m[0] - at[m[0]][2] in at)]
+            ms = [(min(e, end.get(k, e)), t) for e, t in ms]
             old = c['size'] or (0, 'at least', '?')
             if ms and old[2] == '?' and old[1] == 'at least':
                 b = K.base.get(k)
-                z = 16 if any(m[1] == 'cVec' or (out.get(m[1]) or {}).get('align') == 16 for m in flat(c, d)) or \
+                z = 16 if any(m[1] == 'cVec' and any(x[:2] in (('vec', 16), ('128', 16)) for x in at[m[0]][1]) or (out.get(m[1]) or {}).get('align') == 16 for m in flat(c, d)) or \
                     b and out[b].get('align') == 16 else 8 if any(m[1] == 'long' for x in (c, out.get(b)) if x for m in flat(x, d)) else 4
                 c['align'] = z
                 if c['vptr'] is not None and (not b or c['vptr'] >= (out[b]['size'] or (0,))[0]):

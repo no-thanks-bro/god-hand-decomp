@@ -6,7 +6,8 @@
 
 A command in another window brings /work up to date with the checkout (tools/look.py), also in the middle of a build. So the
 build works in build/tree/, a copy that stands still meanwhile, with times that fit to what ninja remembers:
-    configure.py README.md src/ include/ config/ tools/     copies
+    configure.py README.md docs/assembly.md       copies
+    src/ include/ config/ tools/                  copies
     disc/                                         copies of the files of config/checksums.sha1
     tools/compilers/<those in use>                copies
     build/ asm/                                   links to the ones of /work
@@ -16,9 +17,6 @@ disc by their hash. A changed file gets the present time of
 the container's clock, or a later one if the clock was set back since the last build, so ninja sees every
 change, also one back to an older version. Files that are gone are removed. When the programs of the container itself are others,
 everything is built anew. One command at a time works in the tree; the next one waits.
-
-build/land/ is a second checkout with a build/ and a tree of its own: tools/land.sh checks there what it lands, so the
-two never wait for each other.
 """
 import concurrent.futures as cf
 import fcntl
@@ -162,7 +160,7 @@ def sync(src, dst):
         elif not os.path.isdir(os.path.join(src, 'tools', 'compilers', c)):
             sys.exit('tree.py: tools/compilers/%s is missing (tools/get_compilers.sh fetches it)' % c)
     with cf.ThreadPoolExecutor(32) as ex:
-        files = ['configure.py', 'README.md'] + [f for t in TOPS for f in listing(src, t, SKIP)]
+        files = ['configure.py', 'README.md', 'docs/assembly.md'] + [f for t in TOPS for f in listing(src, t, SKIP)]
         tools = [f for c in compilers(src) for f in listing(src, 'tools/compilers/' + c)]
         changed = same(src, dst, files + tools, ex)
         disc(src, dst, ex)
@@ -200,7 +198,7 @@ def run(cmd, clean=False):
     lock()
     tools, stamp = container(), os.path.join(tree, '.container')
     if clean or read(stamp) not in (None, tools):           # ninja cannot see that the container is another one
-        for e in [e for d in ('build', 'asm') for e in os.scandir(os.path.join(ROOT, d)) if e.name != 'land']:
+        for e in [e for d in ('build', 'asm') for e in os.scandir(os.path.join(ROOT, d))]:
             shutil.rmtree(e.path) if e.is_dir(follow_symlinks=False) else os.remove(e.path)
     sync(ROOT, tree)
     put(stamp, tools)

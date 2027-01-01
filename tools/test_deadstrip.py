@@ -198,7 +198,8 @@ def counted():
         got = version(whole, whole + 'int notInTheGame(int a) {\n    return a * 3;\n}\n')
         check('counted: a removed function between the others', got == (n, [], []), got)
         # INCLUDE_INLINE: the compiler's own object with the line of a function that the source has not: neither counted nor asked for
-        got = version(whole, '#include "include_asm.h"\nINCLUDE_INLINE(getSize__5cPoolUiUiUi, 32);\n')
+        got = version(whole, '__asm__(".text\\n\\t.align 3\\n\\t.weak getSize__5cPoolUiUiUi\\n\\t.ent getSize__5cPoolUiUiUi\\ngetSize__5cPoolUiUiUi:\\n"\n'
+                      '        "\\t.word 0x00DEC0DE\\n\\t.word 32\\n\\t.end getSize__5cPoolUiUiUi\\n\\t.rdata\\n\\t.text");\n')
         check('counted: an INCLUDE_INLINE counts as not done', got == (n - 1, [], []), got)
         got = version('', 'void %s() {\n}\n' % named[:-4])
         check('counted: a function that the game has in another file (%s)' % named, len(got[2]) == 1 and named in got[2][0] and 'another file' in got[2][0], got)

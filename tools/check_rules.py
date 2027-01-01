@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Mechanical rules for src/ and include/ (tools/verify.sh runs this; protected file).
+"""Mechanical rules for src/ and include/ (tools/verify.sh runs this).
 
     python3 tools/check_rules.py [--list]
 
-FAIL (nothing lands):
+FAIL:
   - asm. `asm` stands only
-      in include/include_asm.h (the macros for functions that are not written yet);
       in include/vu0*.h, inside an `inline` function;
       in include/eectrl.h: the inline functions of CONTROL below, each with exactly the instructions
       listed there. It is for system control instructions, which the compiler cannot produce (sync, sync.p, ei,
@@ -22,11 +21,11 @@ FAIL (nothing lands):
     Everywhere only instructions of the vector unit and the 128-bit ones, which the compiler cannot
     produce, with the moves to and from them (lq, sq, mfc1, mtc1) and a pointer moved on by quadwords; in the functions of the list also the
     few of a loop (LOOP). No addresses, symbols, directives or .word / .byte / .incbin;
-  - something that is not said openly: README.md names every helper of include/vu0*.h, every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
-    tools/compiler_copy.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
-  - words of the working process (agent, batch, lane, parked, queue, scores in %), notes about a comparison with
+  - something that is not said openly: docs/assembly.md names every helper of include/vu0*.h, every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
+    README.md names tools/compiler_copy.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
+  - notes about the work on a function (scores in %), about a comparison with
     the game's code ("next idea", "ours", "not tried", "the game stores", names of registers) and names of tools, in a comment:
-    the code must read as if only the game existed, so that no clean-up is needed at the end. That a form matches or not may stand
+    the code must read as if only the game existed. That a form matches or not may stand
     in a FAKE comment alone (MATCHING);
   - a type, an enum, a constant of an enum, a macro or a global variable that two headers declare. Its owner declares it (the header
     of its class or source file), the others include that one;
@@ -62,7 +61,7 @@ import compiler_copy  # noqa: E402
 import given  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-RAW_OK = re.compile(r"^include/(include_asm\.h|macro\.inc)$")
+RAW_OK = re.compile(r"^include/macro\.inc$")
 HELPERS = re.compile(r"^include/vu0\w*\.h$")
 VECTOR_LIST = os.path.join(ROOT, "config", "vector_functions.csv")
 VECTOR_PART = 0.85
@@ -111,14 +110,14 @@ WHOLE = {
     "unpackF16x4": ("src/motion_math.cpp", "5d2e286bf1782beba50f13490e8015400c25c9ea"),
     "WaitDma": ("src/cMoviePlayer.cpp", "0c1e788d139459e5bfb2e5e4551e41ebd4c96514"),
 }
-PROCESS = re.compile(r"\b(sub-?agents?|batch(es)? ?\d+|lane[ /]?\d+|parked|mis-?match(es)?|"
-                     r"claude|opus|best \d+(\.\d+)?%|\d+(\.\d+)?% match|"
+PROCESS = re.compile(r"\b(mis-?match(es)?|"
+                     r"best \d+(\.\d+)?%|\d+(\.\d+)?% match|"
                      # a source text compared with the game's code
                      r"next idea|ours|(not|never|already|also) tried|the game stores|(order|regs?|registers?|flow|code) only|permut(er|e\.py)|"
                      r"m2c|gcse|decomp(iled?|ilation|iler)?|un-?matched|\d+ of \d+ instructions?|instructions?,? \d+ in the game|"
                      r"the game has \d+ instructions?)\b|"
                      r"\$(?:[astvk]\d|f\d\d?|zero|at|ra|sp|fp|gp)\b|\b\d+(\.\d+)? ?%[,:] (?:order|regs|flow|code|calls|referent|\d+ of \d+)\b", re.I)
-TOOLS = re.compile(r"\b(?:[a-z]\w*\.(?:py|sh)\b|tools/|process/|scratch/|(?:asm-?differ|objdiff|splat|spimdisasm|ghidra|ida pro|godbolt|github|worktree)\b)|"
+TOOLS = re.compile(r"\b(?:[a-z]\w*\.(?:py|sh)\b|tools/|scratch/|(?:asm-?differ|objdiff|splat|spimdisasm|ghidra|ida pro|godbolt|github|worktree)\b)|"
                    r"\b(?:TODO|FIXME|WIP)\b|\b(?:first|rough|second|old|new|best|my) drafts?\b", re.I)
 MATCHING = re.compile(r"\b(?:does(?:n't| not)|do(?:n't| not)|did(?:n't| not)|will not|won't|to|now|only|still|already|not) match(?:es|ed|ing)?"
                       r"(?=\s*(?:$|[.,;:)*]|\byet\b|\bwith(?:out)?\b))|\bfor (?:the |a )?match(?:ing)?\b(?=\s*(?:$|[.,;:)*]))|"
@@ -404,11 +403,11 @@ def helper_names(text):
     return set(re.findall(r"^\s*(?:static\s+)?(?:__)?inline(?:__)?\s[^(;{]*?(\w+)\s*\(", text, re.M))
 
 
-def check_open(readme, names, conf):
-    """What README.md (its text) does not say: the names of functions in assembly, the changed compiler -> texts."""
+def check_open(assembly, readme, names, conf):
+    """What docs/assembly.md (its text) does not say: the names of functions in assembly; and README.md: the changed compiler -> texts."""
     for n in sorted(names):
-        if not re.search(r"(?<!\w)%s(?!\w)" % re.escape(n), readme):
-            yield "README.md does not name %s, which is assembly" % n
+        if not re.search(r"(?<!\w)%s(?!\w)" % re.escape(n), assembly):
+            yield "docs/assembly.md does not name %s, which is assembly" % n
     changed = {i for i, p in conf["profiles"].items() if any(s["cmd"][0] == compiler_copy.COPY for s in p["steps"])}
     if conf["default"] in changed and "tools/compiler_copy.py" not in readme:
         yield "README.md does not name tools/compiler_copy.py, the changed compiler in use"
@@ -582,12 +581,13 @@ def main():
     bad += check_list(rows)
     with open(os.path.join(ROOT, "config", "functions.csv"), newline="", encoding="utf-8") as f:
         bad += check_whole(list(csv.DictReader(f)))
-    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "config", "compiler.json"), encoding="utf-8") as g:
+    with open(os.path.join(ROOT, "docs", "assembly.md"), encoding="utf-8") as e, open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, \
+            open(os.path.join(ROOT, "config", "compiler.json"), encoding="utf-8") as g:
         helpers = set()
         for p in glob.glob(os.path.join(ROOT, "include", "vu0*.h")):
             with open(p, encoding="utf-8") as h:
                 helpers |= helper_names(h.read())
-        bad += check_open(f.read(), helpers | {r["name"] for r in rows} | set(CONTROL) | set(ORDINARY) | set(WHOLE), json.load(g))
+        bad += check_open(e.read(), f.read(), helpers | {r["name"] for r in rows} | set(CONTROL) | set(ORDINARY) | set(WHOLE), json.load(g))
     for top in ("src", "include"):
         for d, _, inside in os.walk(os.path.join(ROOT, top)):
             for f in sorted(inside):
@@ -607,7 +607,7 @@ def main():
                 for i, c in comments(t):
                     w = process_word(c, RAW_OK.match(rel))
                     if w:
-                        bad.append("%s:%d: a word of the working process in a comment: `%s`" % (rel, i, w))
+                        bad.append("%s:%d: a note about the work in a comment: `%s`" % (rel, i, w))
                     for k, x in (("FAKE", FAKE), ("GUESS", GUESS)):
                         if x.search(c):
                             marks[k].append("%s:%d" % (rel, i))

@@ -16,7 +16,7 @@ A value is a tuple:
   ('N', site, offset, size)              memory from operator new; site: the call
 An origin is ('m', class, offset) member, ('g', name, offset) global, ('p', function, i) argument register,
 ('r', name) return value, ('t', class, 0) `this`, ('o', name, 0) a global object, ('n', site, size) made by the
-constructor called on that memory.
+constructor called on that memory. ('far', '', 0): the pointer was moved by an unknown number of bytes.
 """
 import bisect
 import collections
@@ -84,6 +84,7 @@ class Known:
 
 
 K = Known()
+FAR = ('far', '', 0)
 
 
 def target(t):
@@ -157,7 +158,7 @@ def plus(a, n):
 def index(p, x):
     """Pointer plus index * constant."""
     if p[0] == 'T' and p[2] == 0 and x[2] == 1 and p[1] not in SCALAR:
-        return p[:3] + (0, None)                           # a number of bytes that is not known: another object of an array
+        return p[:3] + (0, FAR)                            # a number of bytes that is not known: another object of an array
     if p[0] in 'TG':
         return p[:3] + (math.gcd(p[3], abs(x[2])),) + p[4:]
     return None
@@ -168,7 +169,9 @@ class Walk:
         self.img, self.f, self.facts = img, f, facts
         self.collect = False
         self.jalr = None
+        self.way = None                                    # the branch at the end of a block, when its outcome is known: (address, taken)
         self.at = f.addr                                   # the last instruction before a call
+        self.low = {}                                      # globals whose upper half was loaded: the lower half, which has no mark behind a switch
         self.tables = {}                                   # what a store of a virtual table fills, for each way to it
 
     def gname(self, t):
@@ -229,12 +232,12 @@ class Walk:
         if self.collect and p and p[0] == 'T' and p[1] not in SCALAR:
             c = self.facts['access'].setdefault((p[1], p[2], p[3], kind, width, rw), collections.Counter())
             c[self.f.ref] += 1
-            if p[4] and p[4][0] == 't' and not p[3]:
-                self.add('own', (p[4][1], p[2], width), None)
+            if p[4] and p[4][0] == 't' and not p[3]:       # an access to a part of a word shows neither its end nor how it is aligned
+                self.add('own', (p[4][1], p[2], 1 if kind == 'part' else width), None)
 
     def vote(self, v, t, how):
         """The value v is used where the type t* is asked for."""
-        if not self.collect or not v or not t:
+        if not self.collect or not v or not t or v[0] == 'T' and v[4] == FAR and v[2] == 0:      # what stands there may be something else
             return
         if v[0] == 'T':
             if v[4] and v[4][0] == 'o':
@@ -280,6 +283,8 @@ class Walk:
                         self.add('made', (v[1], v[3]), (None, n.cls))
                     elif v and v[0] == 'T' and v[4] and v[4][0] == 'n' and v[2] == 0 and n.kind == 'ctor':
                         self.add('made', v[4][1:], (None, n.cls))
+                    elif v and n.kind == 'ctor' and v[2:3] > (0,) and (v[0] == 'N' or v[0] == 'T' and v[4] and v[4][0] == 'n'):
+                        self.add('made', (v[1], v[3]) if v[0] == 'N' else v[4][1:], ('part', v[2]))
                     elif v and v[2:3] == (0,) and n.kind == 'ctor' and v[0] in 'LT' and (v[1] if v[0] == 'L' else v[4] or '-')[0] == 'r':
                         self.add('alloc', (v[1] if v[0] == 'L' else v[4])[1], n.cls)
                     self.vote(v, t[1], 'ctor' if n.kind == 'ctor' else 'dtor' if n.kind == 'dtor' else 'this')
@@ -405,17 +410,24 @@ class Walk:
         d = im.dest(w)
         v = None
         A, B = st.get(rs), st.get(rt)
+        if op in (4, 5, 20, 21):                                           # beq, bne: a loop over an array of one object ends at once
+            x, y = (('K', 0) if r == 0 else z for r, z in ((rs, A), (rt, B)))
+            if x and y and x[0] == y[0] == 'K':
+                self.way = a, (x == y) == (op in (4, 20))
+            return
         if op in (9, 25):                                                # addiu, daddiu
             if lo:
                 v = self.glob(lo)
                 if A and A[0] == 'G' and A[3]:
                     v = A
             else:
-                v = ('K', imm & 0xFFFFFFFF) if rs == 0 else plus(self.norm(A), imm)
+                v = ('K', imm & 0xFFFFFFFF) if rs == 0 else A if A and self.low.get(A) == imm else plus(self.norm(A), imm)
         elif op == 13:
             v = ('K', w & 0xFFFF) if rs == 0 else ('K', A[1] | w & 0xFFFF) if A and A[0] == 'K' and not lo else None
         elif op == 15:
             v = ('K', (w & 0xFFFF) << 16) if not r else self.glob(r)
+            if r and isinstance(r[1], int) and v[2] == 0:
+                self.low[v] = ((r[1] + r[2] & 0xFFFF) ^ 0x8000) - 0x8000
         elif op == 0 and fn in (0x21, 0x2D, 0x25, 0x20, 0x2C):             # addu, daddu, or
             if rt == 0 or rs == 0:
                 v = (B if rs == 0 else A) if rs or rt else ('K', 0)
@@ -459,10 +471,12 @@ class Walk:
             visits[b] += 1
             if visits[b] > 30:
                 continue
-            st = dict(seen[b])
+            st, self.way = dict(seen[b]), None
             for s in g[b][0]:
                 self.step(st, s)
             for n in g[b][1]:
+                if self.way and (n == self.way[0] + 8) == self.way[1]:
+                    continue
                 old = seen.get(n)
                 if old is None:
                     new = dict(st)

@@ -27,7 +27,6 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import deadstrip  # noqa: E402
 import image as im  # noqa: E402
-import late_loads  # noqa: E402
 import modbuild  # noqa: E402
 import given  # noqa: E402
 import ps2as  # noqa: E402
@@ -158,7 +157,7 @@ def main():
         list(ex.map(parse, [n for n in im.names() if not im.cached(n)]))
     given.check(im.load, im.names())
     write('build/units/spaces', json.dumps(sorted(ps2as.spaces().items())) + '\n')         # tools/ps2as.py uses them
-    needs = 'build cc_needs: phony tools/cc.py tools/ps2as.py config/compiler.json config/functions.csv build/units/spaces ' + ' '.join([late_loads.make(ROOT)] + [
+    needs = 'build cc_needs: phony tools/cc.py tools/ps2as.py config/compiler.json config/functions.csv build/units/spaces ' + ' '.join([
         f for c in tree.compilers(ROOT) for f in tree.listing(ROOT, 'tools/compilers/' + c)])
     if '--modules' in sys.argv:
         write('build/modules.ninja', '\n'.join([RULES, needs] + modbuild.ninja(write, [])) + '\n')

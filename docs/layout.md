@@ -36,7 +36,7 @@ A module also has a list of relocations. Its order follows from the code alone; 
 | `config/` | the tables below |
 | `tools/` | the build, the check and the tools for the work on a function: [tools.md](tools.md) |
 | `docker/` | the image with all programs that the build needs |
-| `docs/` | this page; [building.md](building.md): how to build; [tools.md](tools.md): the tools; [compiler.md](compiler.md): the compiler, its options and how they were found |
+| `docs/` | this page; [building.md](building.md): how to build; [tools.md](tools.md): the tools; [compiler.md](compiler.md): the compiler, its options and how they were found; [assembly.md](assembly.md): the places that are assembly in the original too; `images/`: the pictures of the README |
 
 These are made on your computer and are not in Git: `iso/`, `disc/` (the game's files), `tools/compilers/`, `asm/` (the game taken apart) and `build/`
 (both only inside the container, see [building.md](building.md)), `scratch/` (for your own trials).
@@ -50,11 +50,8 @@ The libraries of Sony and CRI and the runtime library of the compiler are not pa
 - `/* FAKE: why */`: a form that a programmer would hardly have written. It stands there because only this form gives the game's code.
 - `/* GUESS: ... */`: something the game does not prove, for example a member that nothing uses, or a function that the linker removed and
   of which only a text is left.
-- `INCLUDE_ASM(name);`: a function that is not written yet; the build puts the game's own code there.
-- `INCLUDE_INLINE(name, size);`: the same in main for an inline function that the compiler wrote out behind the ordinary ones; its place and size are those of the game.
-- `INCLUDE_DATA`: stands once in a file whose functions are all written, but whose variables, tables or literals are not yet all the game's.
 
-`python3 tools/check_rules.py --list` shows every `FAKE` and `GUESS`.
+`python3 tools/check_rules.py --list` shows every `FAKE` and `GUESS`. Assembly inside the C++ code has no mark: [assembly.md](assembly.md) names every place.
 
 ## Tables in `config/`
 

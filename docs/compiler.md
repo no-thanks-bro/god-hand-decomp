@@ -205,7 +205,7 @@ more through a pointer, and used again, with no call and no label in between:
 - What could separate them is a number that the source cannot wrap: the hidden flag of a `static` object inside a function, tested after a store to a member. None of the flags found (0x466444, 0x4a6e00, 0x61b6f0, 0xfc0 of `r503`, 0x26b0 of `r607`,
   0x2140 of `r608`) stands so: they are tested at the start of the function or after a call. The order of their own stores is the same with both compilers.
 
-`ee-gcc2.95.3-136-late-loads` is another copy of build 1.36, with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it, and the two bytes of the copy that the build uses are not changed in it. With plain pointers it matches 8 of the 16,
+"The copy with late loads" is another copy of build 1.36, with five bytes changed, made only to compare with. It is not part of this repository, nothing is compiled with it, and the two bytes of the copy that the build uses are not changed in it. With plain pointers it matches 8 of the 16,
 one less than the unchanged compiler with the first form (0x10f8 of `r100`). The two rules it switches off:
 
 1. Late loads: the rule above. This one alone gives these results.

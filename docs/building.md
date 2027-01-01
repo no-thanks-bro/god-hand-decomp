@@ -48,8 +48,8 @@ The last line says what came out:
 `VERIFY PASS` means: the source keeps the rules of `tools/check_rules.py`, everything was compiled and linked, every function written in C or C++ is
 the game's, and the 82 files (the main executable and the modules) are the game's by their SHA-1. Everything else is an error and ends with `VERIFY FAIL` and the reason.
 
-The line `progress:` above it says how much of the game's code is C or C++. The rest is taken from your copy of the game while it is built. The line `apart:` counts the functions
-that are assembly in the original too. Lines that begin with `leftovers:` are notes about functions that the original linker removed; they are no errors.
+The line `progress:` above it counts the functions in C++ that match, all 6,329. The line `apart:` counts the 18 functions
+that are assembly in the original too ([assembly.md](assembly.md)). The libraries do not count; the build takes them from your copy of the game. Lines that begin with `leftovers:` are notes about functions that the original linker removed; they are no errors.
 
 The files are in `build/out/`. `build/` and `asm/` are Docker volumes, so they are seen only from inside the container. To look into them or to copy the
 result to the folder `scratch/`, which Git ignores:

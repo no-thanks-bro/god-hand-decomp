@@ -20,8 +20,7 @@ FILES = {
     "src/a.cpp": 'INCLUDE_ASM(func_00000400);\nvoid cFoo::go() {\n    func_00000400(this, 1);\n    func_00000400(&g.x[0], func_00000400(p->q, 2));\n'
                  '    print("func_00000400 go");\n    return func_00000400((cFoo *)p);\n}\nvoid cBar::go() {\n    only(3);\n}\n',
     "include/a.h": "class cFoo {\n    void go();\n    void only(int);\n};\nclass cBar {\n    void go();\n};\nint func_00000400(cFoo *, int);\n",
-    "process/parked/a/func_00000400.cpp": "/* func_00000400: p in $s1 */\n", "process/parked/a/only.cpp": "void cFoo::only(int a) {\n}\n",
-    "process/x.md": "func_00000400 and only__4cFooi, cFoo::go\n", "process/n.csv": "0x400,func_00000400\n"}
+    "docs/x.md": "func_00000400 and only__4cFooi, cFoo::go\n", "docs/n.csv": "0x400,func_00000400\n"}
 TAKEN = {"run__4cFoo": 0x100, "go__4cFoo": 0x200, "go__4cBar": 0x300, "only__4cFooi": 0x500, "known__Fv": 0x600}
 
 
@@ -33,17 +32,17 @@ def check(what, ok, note=""):
 
 def fresh(files):
     root = tempfile.mkdtemp()
-    R.write(root, files, [])
+    R.write(root, files)
     return root
 
 
 def rename(addr, old, new, static=False, files=FILES, taken=TAKEN):
     root = fresh(files)
     try:
-        out, moves, look = R.plan(root, [R.Job("main", addr, old, new, "config/symbols/a.csv", static)], {"main": taken})
+        out, look = R.plan(root, [R.Job("main", addr, old, new, "config/symbols/a.csv", static)], {"main": taken})
     except ValueError as e:
         return str(e), {}, []
-    R.write(root, out, moves)
+    R.write(root, out)
     return None, {p: R.get(root, p) for p in list(R.files(root)) + ["config/symbols/a.csv"]}, look
 
 
@@ -58,10 +57,10 @@ def many(jobs, files=FILES, taken=TAKEN):
     """jobs: [(address, old, new)] -> what is refused, {path: text}, LOOK, was anything written"""
     root = fresh(files)
     try:
-        out, moves, look = R.plan(root, [R.Job("main", *j, "config/symbols/a.csv", False) for j in jobs], {"main": taken})
+        out, look = R.plan(root, [R.Job("main", *j, "config/symbols/a.csv", False) for j in jobs], {"main": taken})
     except ValueError as e:
         return str(e), {}, []
-    R.write(root, out, moves)
+    R.write(root, out)
     return None, {p: R.get(root, p) for p in list(R.files(root)) + ["config/symbols/a.csv"]}, look
 
 
@@ -72,13 +71,10 @@ def lists():
     s, h = t.get("src/a.cpp", ""), t.get("include/a.h", "")
     check("--list: every name", not e and "this->add(1);" in s and "wait(3);" in s and "void wait(int);" in h and
           "main,0x400,add__4cFooi,ours\nmain,0x500,wait__4cFooi,ours\n" in t["config/symbols/a.csv"], (e, t))
-    check("--list: the parked files", {"process/parked/a/add.cpp", "process/parked/a/wait.cpp"} <= set(t), list(t))
-    f = {"config/symbols/a.csv": HEAD + "main,0x200,one__4cFoo,ours\nmain,0x300,two__4cFoo,ours\n", "src/a.cpp": "void cFoo::one() {\n    two();\n}\nvoid cFoo::two() {\n    one();\n}\n",
-         "process/parked/a/one.cpp": "1 one\n", "process/parked/a/two.cpp": "2 two\n"}
+    f = {"config/symbols/a.csv": HEAD + "main,0x200,one__4cFoo,ours\nmain,0x300,two__4cFoo,ours\n", "src/a.cpp": "void cFoo::one() {\n    two();\n}\nvoid cFoo::two() {\n    one();\n}\n"}
     e, t, look = many([(0x200, "one__4cFoo", "two__4cFoo"), (0x300, "two__4cFoo", "one__4cFoo")], f, {"one__4cFoo": 0x200, "two__4cFoo": 0x300})
     check("--list: two names change places", not e and t["src/a.cpp"] == "void cFoo::two() {\n    one();\n}\nvoid cFoo::one() {\n    two();\n}\n" and
           "0x200,two__4cFoo,ours\nmain,0x300,one__4cFoo" in t["config/symbols/a.csv"], (e, t))
-    check("--list: ... and their parked files", t.get("process/parked/a/two.cpp") == "1 two\n" and t.get("process/parked/a/one.cpp") == "2 one\n", t)
     e, t, look = many([(*foo, "only__4cFooi"), (*only, "wait__4cFooi")])
     check("--list: a name that another one gives up", not e and "cFoo::only()" in t["src/a.cpp"] and "wait(3);" in t["src/a.cpp"], (e, t))
     e, t, look = many([(*foo, "walk__4cFoo"), (*bar, "fly__4cBar")], dict(FILES, **{"src/b.cpp": "void f() {\n    p->go();\n}\n"}))
@@ -114,14 +110,14 @@ def constructors():
     check("a method of a nested class: not in the other class with that name", h.count("put") == 1 and h.index("put") > h.index("class cFoo"), (e, h))
     e, t, look = rename(0x400, "func_00000400", "__4cFooi")
     check("a function that becomes a constructor: calls stay and are shown", "func_00000400(this, 1);" in t["src/a.cpp"] and "INCLUDE_ASM(__4cFooi);" in t["src/a.cpp"] and
-          any("src/a.cpp:3" in x for x in look) and "process/parked/a/__4cFooi.cpp" in t, (look, list(t)))
+          any("src/a.cpp:3" in x for x in look), (look, list(t)))
 
 
 def two_runs():
     """Many runs at once that each add a line to one file: without the lock lines get lost."""
     root = fresh({"src/a.cpp": ""})
     code = ("import sys, time; sys.path.insert(0, %r); import rename_func as R; held = R.one_at_a_time(%r); t = R.get(%r, 'src/a.cpp'); time.sleep(0.05); "
-            "R.write(%r, {'src/a.cpp': t + sys.argv[1] + chr(10)}, [])" % (os.path.dirname(os.path.abspath(__file__)), root + "/lock", root, root))
+            "R.write(%r, {'src/a.cpp': t + sys.argv[1] + chr(10)})" % (os.path.dirname(os.path.abspath(__file__)), root + "/lock", root, root))
     runs = [subprocess.Popen([sys.executable, "-c", code, str(i)]) for i in range(8)]
     ends = [p.wait() for p in runs]
     got = R.get(root, "src/a.cpp").split()
@@ -148,17 +144,16 @@ def main():
     check("calls become methods, also one in another", "this->add(1);" in s and "g.x[0].add(p->q->add(2));" in s and "return ((cFoo *)p)->add();" in s, s)
     check("a string stays", '"func_00000400 go"' in s, s)
     check("the prototype is shown and stays", len(look) == 1 and "include/a.h:8" in look[0] and "int func_00000400(cFoo *, int);" in t["include/a.h"], look)
-    check("the parked file and its comment", t.get("process/parked/a/add.cpp") == "/* cFoo::add: p in $s1 */\n", list(t))
-    check("notes and tables", t["process/x.md"].startswith("cFoo::add and") and t["process/n.csv"] == "0x400,add__4cFooi\n", t["process/x.md"])
+    check("notes and tables", t["docs/x.md"].startswith("cFoo::add and") and t["docs/n.csv"] == "0x400,add__4cFooi\n", t["docs/x.md"])
     e, t, look = rename(0x400, "func_00000400", "add__FP4cFooi")
     check("a plain function stays plain", "add(this, 1);" in t["src/a.cpp"] and "int add(cFoo *, int);" in t["include/a.h"] and not look, look)
     e, t, look = rename(0x200, "go__4cFoo", "walk__4cFoo")
     check("a word of two classes: only the one", "cFoo::walk()" in t["src/a.cpp"] and "cBar::go()" in t["src/a.cpp"] and
-          t["include/a.h"].count("walk") == 1 and t["include/a.h"].index("walk") < t["include/a.h"].index("cBar") and "cFoo::walk" in t["process/x.md"], t)
+          t["include/a.h"].count("walk") == 1 and t["include/a.h"].index("walk") < t["include/a.h"].index("cBar") and "cFoo::walk" in t["docs/x.md"], t)
     check("the other one is shown", any("src/a.cpp" in x for x in look) and any("include/a.h" in x for x in look), look)
     e, t, look = rename(0x500, "only__4cFooi", "wait__4cFooi")
     check("a word of one function: everywhere", "wait(3);" in t["src/a.cpp"] and "void wait(int);" in t["include/a.h"] and
-          "wait__4cFooi" in t["process/x.md"] and "cFoo::wait(int a)" in t.get("process/parked/a/wait.cpp", "") and not look, (look, list(t)))
+          "wait__4cFooi" in t["docs/x.md"] and not look, (look, list(t)))
     for what, x, want in (("a taken name", (0x400, "func_00000400", "known__Fv"), "is the name of"),
                           ("a name of the game", (0x100, "run__4cFoo", "walk__4cFoo"), "name of the game"),
                           ("a name the compiler does not make", (0x400, "func_00000400", "add__9cFoo"), "as the compiler"),
