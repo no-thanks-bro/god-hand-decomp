@@ -7,6 +7,7 @@
 /* A flap that turns by a quarter and back. */
 class cOl22 : public cOmBase {
 public:
+    enum { PARTS_FLAP = 1 };
     /* values of m_Rno0 */
     enum {
         R0_WAIT = 0,

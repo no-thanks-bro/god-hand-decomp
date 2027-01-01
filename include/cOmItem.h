@@ -14,6 +14,22 @@ public:
         R0_WAIT,
         R0_DIE
     };
+    enum { /* m_Rno2 in R0_wait */
+        STEP_INIT = 0,
+        STEP_JUMP = 1, /* thrown up, until it is on the ground */
+        STEP_BLOCK = 2, /* until the object m_BlockObj is broken */
+        STEP_LIE = 3, /* the player can take it */
+        STEP_TAKE = 4,
+        STEP_TAKE_FADE = 5, /* it goes up and fades */
+        STEP_CARRIED = 6, /* an enemy has it. GUESS: the name */
+        STEP_OPEN_LID = 10, /* OPEN_...: a chest */
+        STEP_OPEN_ITEM = 11,
+        STEP_OPEN_FADE = 12,
+        STEP_GET = 20, /* GET_...: a scroll or a reel comes out */
+        STEP_GET_SCROLL = 21,
+        STEP_GET_FADE = 22,
+        STEP_GET_END = 23
+    };
     /* m_ItemFlag */
     enum {
         ITEM_SCR_CHECK = 0,  /* the numbers of the bits; it cannot be picked up through a wall */
@@ -41,7 +57,7 @@ public:
     void setGetRangeLong(bool on);
     void setScrCheck(bool on);
     void setFixPos(const cVec &pos);
-    int isLying(); /* GUESS: the name; it can be picked up: m_Rno2 is 2, 3, 6 or 7 in state 0 */
+    int isLying(); /* GUESS: the name; it can be picked up, see m_Rno2 */
     void setParent(cObj *pParent, int partsNo, const cVec &pos, const cVec &rot); /* it hangs on this part */
     void clearParent(); /* GUESS: the name; it hangs on nothing any more */
     bool isTaken();     /* GUESS: the name; m_IsTaken */

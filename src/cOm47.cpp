@@ -125,7 +125,7 @@ void cOm47::R0_damage() {
 void cOm47::R0_break() {
     switch (m_Rno1) {
     case BREAK_POST: {
-        Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BOARD_BREAK, *this, 0, 0, 0, 0);
         if (m_BrokenNum == 0) {
             m_FirstBreak = 1;
         }
@@ -164,7 +164,7 @@ void cOm47::R0_break() {
         if (m_BreakEffId) {
             SetEffectPos(m_BreakEffType, m_BreakEffId, 0, cVec(), 1.0f, -1);
         }
-        Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BOARD_BREAK, *this, 0, 0, 0, 0);
         m_BreakSpeed.set(0.0f, 12.0f, 0.0f);
         m_Timer = 10;
         m_Rno1 = BREAK_FALL;

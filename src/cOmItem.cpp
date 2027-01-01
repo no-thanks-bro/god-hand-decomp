@@ -157,15 +157,15 @@ void cOmItem::R0_wait() {
         }
     }
     switch (m_Rno2) {
-    case 0:
+    case STEP_INIT:
         if (bitTest(m_ItemFlag.m_Flag, ITEM_FIX_POS) == 1) {
-            m_Rno2 = 2;
+            m_Rno2 = STEP_BLOCK;
             break;
         }
         m_SeTimer = irand() % 30 + 30;
         m_StartPosY = m_pPos->y;
         m_Rno2++;
-    case 1:
+    case STEP_JUMP:
         start = *m_pPos;
         *m_pPos += m_Speed;
         end = *m_pPos;
@@ -178,7 +178,7 @@ void cOmItem::R0_wait() {
                 f32 y = hit.y + 0.5f;
                 if (m_pPos->y < y) {
                     m_pPos->y = y;
-                    m_Rno2 = 2;
+                    m_Rno2 = STEP_BLOCK;
                 }
             }
         } else {
@@ -196,14 +196,14 @@ void cOmItem::R0_wait() {
             if (isKeyItem() == 1) {
                 m_Speed.y = m_Gravity * 10.0f;
                 setPos(*Getplayer()->getPos());
-                m_Rno2 = 0;
+                m_Rno2 = STEP_INIT;
             } else {
                 setRno(this, R0_DIE, 0, 0, 0);
                 return;
             }
         }
         break;
-    case 2:
+    case STEP_BLOCK:
         if (m_BlockObj == 0 || Sce()->isOmBreak(m_BlockObj) == 1) {
             m_Rno2++;
         }
@@ -211,7 +211,7 @@ void cOmItem::R0_wait() {
         m_Speed.y = -m_Gravity;
         m_Speed.z = 0.0f;
         break;
-    case 3:
+    case STEP_LIE:
         if (!bitTest(m_ItemFlag.m_Flag, ITEM_FIX_POS)) {
             if (m_pParent == 0) {
                 start = *m_pPos;
@@ -272,7 +272,7 @@ void cOmItem::R0_wait() {
                     m_Rot.y += Turn_dest(*getPos(), getRot()->y, *Getplayer()->getPos(), PI);
                     m_Rot.y = Adjust_theta(m_Rot.y);
                     if (m_DropItem != OBJ_ID_NONE) {
-                        m_Rno2 = 10;
+                        m_Rno2 = STEP_OPEN_LID;
                     } else {
                         m_ActType = ACT_TYPE_NONE;
                     }
@@ -292,7 +292,7 @@ void cOmItem::R0_wait() {
             SetEffectPos(eEffDataType_Core, eEffId_1B, 0, *m_pPos, 1.0f, -1);
         }
         break;
-    case 4: {
+    case STEP_TAKE: {
         int add;
         int hp;
         m_StateTimer = 30;
@@ -489,14 +489,14 @@ void cOmItem::R0_wait() {
                 m_pDamageGive->SetDamageCollFlashActive(true, 3);
             }
             SetEffectPos(eEffDataType_Core, eEffId_12, 0, *getPos(), 1.0f, -1);
-            Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
             break;
         }
         Sys.m_PickUpId = m_Id;
         m_StateTimer = 5;
         m_Rno2++;
     }
-    case 5:
+    case STEP_TAKE_FADE:
         m_Rot.y += RAD(30.0f);
         m_Rot.y = Adjust_theta(m_Rot.y);
         if (m_StateTimer != 0) {
@@ -515,11 +515,11 @@ void cOmItem::R0_wait() {
             setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
-    case 6:
+    case STEP_CARRIED:
         m_SeTimer = irand() % 30 + 30;
         m_Rno2++;
         break;
-    case 10:
+    case STEP_OPEN_LID:
         if (getParts(1)) {
             getParts(1)->m_Rot.x += RAD(-10.0f);
             if (getParts(1)->m_Rot.x < -PI / 2.0f) {
@@ -530,9 +530,9 @@ void cOmItem::R0_wait() {
             m_Rno2++;
         }
         break;
-    case 11: {
+    case STEP_OPEN_ITEM: {
         cOmItem *pItem = 0;
-        Snd.SeCall(SE_BLK_CORE, 250, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_ITEM, *this, 0, 0, 0, 0);
         if (m_DropItem < OBJ_ID_ITEM_GOD_REEL) {
             pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, (eObjId)m_DropItem, 0);
             m_Rno2++;
@@ -541,7 +541,7 @@ void cOmItem::R0_wait() {
                 pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, OBJ_ID_ITEM_GOLD_1000_3D7, 0);
                 m_Rno2++;
             } else {
-                m_Rno2 = 20;
+                m_Rno2 = STEP_GET;
             }
         } else if (m_DropItem < OBJ_ID_ITEM_SKILL) {
             if (m_DropItem == OBJ_ID_ITEM_9C2) {
@@ -553,7 +553,7 @@ void cOmItem::R0_wait() {
                 pItem = (cOmItem *)g_EmManage.CreateItem(*m_pPos, OBJ_ID_ITEM_GOLD_1000_3D7, 0);
                 m_Rno2++;
             } else {
-                m_Rno2 = 20;
+                m_Rno2 = STEP_GET;
             }
         }
         if (pItem) {
@@ -570,7 +570,7 @@ void cOmItem::R0_wait() {
         }
         break;
     }
-    case 12:
+    case STEP_OPEN_FADE:
         m_IsTaken = 1;
         setScrSollEnable(false);
         m_IsNoNearFade = 1;
@@ -586,7 +586,7 @@ void cOmItem::R0_wait() {
             setRno(this, R0_DIE, 0, 0, 0);
         }
         break;
-    case 20:
+    case STEP_GET:
         m_pContent = 0;
         if (m_DropItem < 0x940) {
             m_pContent = (cOmBase *)CreateObj(OBJ_ID_OMC7, OBJ_ID_NONE);
@@ -607,7 +607,7 @@ void cOmItem::R0_wait() {
         m_StateTimer = 30;
         m_Rno2++;
         break;
-    case 21:
+    case STEP_GET_SCROLL:
         if (m_StateTimer < 0) {
             if (m_DropItem < 0x940) {
                 eCommandNo no = (eCommandNo)(m_DropItem - OBJ_ID_ITEM_GOD_REEL);
@@ -625,7 +625,7 @@ void cOmItem::R0_wait() {
             m_pContent->m_pPos->y += 0.18f;
         }
         break;
-    case 22:
+    case STEP_GET_FADE:
         m_IsTaken = 1;
         setScrSollEnable(false);
         m_IsNoNearFade = 1;
@@ -642,7 +642,7 @@ void cOmItem::R0_wait() {
             m_Rno2++;
         }
         break;
-    case 23:
+    case STEP_GET_END:
         m_StateTimer--;
         if (m_StateTimer < 0) {
             if (m_pContent) {
@@ -698,31 +698,31 @@ void cOmItem::setParent(cObj *pParent, int partsNo, const cVec &pos, const cVec 
     m_ParentPartsNo = partsNo;
     m_ParentPos = pos;
     m_ParentRot = rot;
-    m_Rno2 = 2;
+    m_Rno2 = STEP_BLOCK;
     moveParent();
     calcParts();
 }
 
 void cOmItem::setTaken() {
-    m_Rno2 = 6;
+    m_Rno2 = STEP_CARRIED;
 }
 
 void cOmItem::setDrop() {
     m_pParent = 0;
-    m_Rno2 = 2;
+    m_Rno2 = STEP_BLOCK;
 }
 
 int cOmItem::isLying() {
-    if (m_Rno0 != 0) {
+    if (m_Rno0 != R0_WAIT) {
         return 0;
     }
     switch (m_Rno2) {
     default:
         return 0;
-    case 2:
-    case 3:
-    case 6:
-    case 7:
+    case STEP_BLOCK:
+    case STEP_LIE:
+    case STEP_CARRIED:
+    case STEP_CARRIED + 1:
         return 1;
     }
 }
@@ -764,9 +764,9 @@ int cOmItem::isKeyItem() {
 }
 
 void cOmItem::setPickedUp() {
-    m_Rno0 = 0;
+    m_Rno0 = R0_WAIT;
     m_Rno1 = 0;
-    m_Rno2 = 4;
+    m_Rno2 = STEP_TAKE;
     m_IsTaken = 1;
     m_pParent = 0;
     if (!bitTest(m_OmStat, OM_STAT_FIX_POS)) {

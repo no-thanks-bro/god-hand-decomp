@@ -164,7 +164,7 @@ void cOl1b::R0_close() {
             m_Rno1 = MOVE_TURN;
             m_Rno2 = 0;
             m_Rno3 = 0;
-            Snd.SeCall(SE_BLK_ROOM, 31, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BRIDGE_TURN, -1, -1, 0, 0);
         }
         m_Timer--;
         break;
@@ -172,7 +172,7 @@ void cOl1b::R0_close() {
         int isMove = m_Sub.move();
         int isMove2 = m_Sub2.move();
         if (!isMove && !isMove2) {
-            Snd.SeCall(SE_BLK_ROOM, 32, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BRIDGE_END, -1, -1, 0, 0);
             m_IsOpen = 0;
             m_IsActive = 0;
             m_Timer = 15;

@@ -42,7 +42,7 @@ void cOmGlass::R0_damage() {
 }
 
 void cOmGlass::callBreakSe() {
-    Snd.SeCall(SE_BLK_ROOM, 10, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GLASS, *this, 0, 0, 0, 0);
 }
 
 void cOmGlass::R0_break() {

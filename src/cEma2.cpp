@@ -231,7 +231,7 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_R)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_L)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
-    g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
+    g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIGURE, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
     m_FallSpeed = 0.0f;
     m_Gravity = 0.02f;

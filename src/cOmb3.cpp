@@ -426,7 +426,7 @@ int cOmb3::moveToPoint() {
 }
 
 void cOmb3::startHit() {
-    Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
     setMeshColorFromLayer(LAYER_WHOLE, 1.0f, 0.0f, 0.0f);
     m_HitTime = 4;
     if (m_Rno0 == R0_WAIT) {

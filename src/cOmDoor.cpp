@@ -113,7 +113,7 @@ void cOmDoor::R1_open() {
     switch (m_Rno2) {
     case 0:
         if (m_Id != OBJ_ID_OM14 && m_Id != OBJ_ID_OM54) {
-            Snd.SeCall(SE_BLK_ROOM, 3, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_DOOR, *this, 0, 0, 0, 0);
         }
         m_Rno2 = 1;
         m_Rno3 = 0;
@@ -131,7 +131,7 @@ void cOmDoor::R1_close() {
     switch (m_Rno2) {
     case 0:
         if (m_Id != OBJ_ID_OM14 && m_Id != OBJ_ID_OM54) {
-            Snd.SeCall(SE_BLK_ROOM, 3, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_DOOR, *this, 0, 0, 0, 0);
         }
         m_Rno2 = 1;
         m_Rno3 = 0;
@@ -170,7 +170,7 @@ void cOmDoor::R0_break() {
         cVec pos; /* not used */
         pos = *getPos();
         SetEffect(eEffDataType_Core, eEffId_1A, this, &param, -1, EFF_OWNER_SAME);
-        Snd.SeCall(SE_BLK_ROOM, 0, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OBJ_BREAK, *this, 0, 0, 0, 0);
         setAllPiece();
         breakCommon();
         if (m_pObjColl) {

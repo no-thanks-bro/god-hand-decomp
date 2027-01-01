@@ -175,7 +175,7 @@ void esp03::update() {
     u32 i;
     cParts *pParts;
     switch (m_ArmNo) {
-    case 0:
+    case ARM_R:
     default: {
         cParts *pStart = m_pObj->getParts(MAN_SHOULDER_R);
         pParts = pStart;
@@ -185,7 +185,7 @@ void esp03::update() {
         end = pParts->getWorldTranslation();
         break;
     }
-    case 1: {
+    case ARM_L: {
         cParts *pStart = m_pObj->getParts(MAN_SHOULDER_L);
         pParts = pStart;
         start = pParts->getWorldTranslation();
@@ -211,7 +211,7 @@ void esp03::update() {
     }
     if (m_TubeNum > 1) {
         switch (m_ArmNo) {
-        case 0:
+        case ARM_R:
         default: {
             cParts *pMiddle = m_pObj->getParts(MAN_ELBOW_R);
             pParts = pMiddle;
@@ -221,7 +221,7 @@ void esp03::update() {
             end = offset;
             break;
         }
-        case 1: {
+        case ARM_L: {
             cParts *pMiddle = m_pObj->getParts(MAN_ELBOW_L);
             pParts = pMiddle;
             start = pParts->getWorldTranslation();
@@ -248,7 +248,7 @@ void esp03::update() {
         }
     }
     switch (m_ArmNo) {
-    case 0:
+    case ARM_R:
     default: {
         cParts *pStart = m_pObj->getParts(MAN_SHOULDER_R);
         pParts = pStart;
@@ -261,7 +261,7 @@ void esp03::update() {
         m_pShape[JOINT_NO + 2] = offset;
         break;
     }
-    case 1: {
+    case ARM_L: {
         cParts *pStart = m_pObj->getParts(MAN_SHOULDER_L);
         pParts = pStart;
         m_pShape[JOINT_NO] = pParts->getWorldTranslation();
@@ -368,7 +368,7 @@ void esp03::Trans() {
     int z;
     {
         cVec pos;
-        if (m_ArmNo == 0) {
+        if (m_ArmNo == ARM_R) {
             pos = m_pObj->getParts(MAN_ELBOW_R)->getWorldTranslation();
         } else {
             pos = m_pObj->getParts(MAN_HAND_L)->getWorldTranslation();

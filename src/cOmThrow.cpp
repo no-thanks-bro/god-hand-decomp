@@ -302,7 +302,7 @@ void cOmThrow::ckWaterSplash() {
         if (ChkLine(m_PosOld, *m_pPos, &hit, 0, 7, 0, &pInfo, 1, 0, 0, 0, 0, true)) {
             if (pInfo->m_Flag & AK_HIT_INFO::FLAG_WATER) {
                 SetEffectPos(eEffDataType_Core, eEffId_55, 0, hit, 1.0f, -1);
-                Snd.SeCall(SE_BLK_ROOM, 80, *m_pPos, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_SPLASH, *m_pPos, 0, 0);
                 m_IsSplash = 1;
             }
         }

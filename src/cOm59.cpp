@@ -181,7 +181,7 @@ void cOm59::R0_wait() {
         }
         startBlink();
         cParts *pParts = getParts(5);
-        Snd.SeCall(SE_BLK_ROOM, 140, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_TRAP_HIT, *this, 0, pParts, 0, 0);
     }
     OM_FUNC R1_func[] = {
         (OM_FUNC)&cOm59::R1_stay,
@@ -205,7 +205,7 @@ void cOm59::R0_break() {
         cParts *pParts = getParts(5);
         Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, *this, 0, pParts, 0, 0);
         pParts = getParts(5);
-        Snd.SeCall(SE_BLK_ROOM, 135, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_TRAP_BREAK, *this, 0, pParts, 0, 0);
         setAllPiece();
         breakCommon();
         m_Timer = 30;

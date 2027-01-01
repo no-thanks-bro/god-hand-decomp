@@ -77,7 +77,7 @@ int cEm6c::Initialize() {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
         m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_WRIST)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
-    g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
+    g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIGURE, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
     m_IsMirror = 0;
     m_IdFlag &= ~ID_FLAG_EM;
@@ -130,7 +130,7 @@ void cEm6c::checkDamage() {
     if (m_MutekiTime > 0.0f) {
         return;
     }
-    Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
     cParts *pParts = getParts(PARTS_FINGER1_2);
     if (pParts) {
         SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);

@@ -292,7 +292,7 @@ static void taskKeyEm() {
     em.SetKeepLength(25.0f);
     cGameObj *pObj = (cGameObj *)g_EmManage.GetEm(em.m_No);
     if (pObj) {
-        g_CollSolidManage.SetPriority(pObj, (cCollisionSolidManageUnit::ePRIORITY)4);
+        g_CollSolidManage.SetPriority(pObj, cCollisionSolidManageUnit::PRIORITY_4);
     }
     while (em.isDead() != true) {
         Sce()->sleep(1);

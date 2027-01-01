@@ -24,7 +24,7 @@ cOm71::~cOm71() {
 int cOm71::Initialize() {
     cOmBase::Initialize();
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
-    g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)6, 0.1f);
+    g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_6, 0.1f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.4f);
     m_Rno0 = R0_INIT;
     return 1;

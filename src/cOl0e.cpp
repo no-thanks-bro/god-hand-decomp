@@ -262,7 +262,7 @@ void cOl0e::R0_break() {
             cVec pos;
             SetEffectPos(m_BreakEffType, m_BreakEffId, 0, pos, 1.0f, -1);
         }
-        Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BOARD_BREAK, *this, 0, 0, 0, 0);
         m_BreakSpeed.set(0.0f, 12.0f, 0.0f);
         m_Timer = 33;
         if (m_pDamageGive) {
@@ -354,7 +354,7 @@ void cOl0e::startShake() {
     m_ShakeY = getRot()->y;
     m_ShakeTime = 6;
     Snd.SeCall(SE_BLK_ROOM, 45, *this, 0, 0, 0, 0);
-    Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
 }
 
 void cOl0e::moveShake() {

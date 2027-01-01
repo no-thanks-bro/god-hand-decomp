@@ -171,7 +171,7 @@ void esp18::Trans() {
     t[3] = -m_Zoom + (f32)(gsToPixel(corner[3][1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
     s[4] = m_ShiftS + (f32)(gsToPixel(center[0]) + DISPLAY_W / 2) / DISPLAY_WF + 1.0f / 512.0f;
     t[4] = m_ShiftT + (f32)(gsToPixel(center[1]) + DISPLAY_H / 2) * (rateY / DISPLAY_HF) + 1.0f / 512.0f;
-    if (Sys.isPal() && m_DrawType != 1) {
+    if (Sys.isPal() && m_DrawType != COPY_BEFORE) {
         f32 rateX = (f32)DISPLAY_TEX_W / 512.0f;
         s[0] = m_Zoom + (f32)(gsToPixel(corner[0][0]) + DISPLAY_W / 2) / DISPLAY_WF * rateX + 1.0f / 512.0f;
         t[0] = m_Zoom + (f32)(gsToPixel(corner[0][1]) + DISPLAY_H / 2) / DISPLAY_HF + 1.0f / 512.0f;
@@ -213,7 +213,7 @@ void esp18::Trans() {
     putGsReg(pReg, SCE_GS_TEXA, SCE_GS_SET_TEXA(0x80, 0, 0));
     setAlphaReg((PACKET_REG *)pReg);
     pReg += 2;
-    if (m_DrawType != 1) {
+    if (m_DrawType != COPY_BEFORE) {
         putGsReg(pReg, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(0, DISPLAY_TEX_W / 64, SCE_GS_PSMCT24, 9, th, 1, 0, 0, 0, 0, 0, 1));
     } else {
         putGsReg(pReg, SCE_GS_TEX0_1, SCE_GS_SET_TEX0(0x3C00, 4, SCE_GS_PSMCT24, 8, 8, tcc, 0, 0, 0, 0, 0, 1));
@@ -238,10 +238,10 @@ void esp18::Trans() {
     putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0));
     putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0));
     switch (m_DrawType) {
-    case 1:
+    case COPY_BEFORE:
         addOt(z, pPacket, 0, COPY_BEFORE, 0);
         break;
-    case 2:
+    case COPY_AFTER:
         addOt(z, pPacket, 0, COPY_AFTER, 0);
         break;
     default:

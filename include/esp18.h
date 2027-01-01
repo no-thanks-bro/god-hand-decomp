@@ -35,7 +35,7 @@ public:
     f32 m_ZoomSpeed; /* 0x2DC */
     u8 m_AlphaType;  /* 0x2E0 eAlphaType */
     u8 m_Alpha;      /* 0x2E1 255: like the picture */
-    u8 m_DrawType;   /* 0x2E2 1: the small copy of the picture is drawn. GUESS */
+    u8 m_DrawType;   /* 0x2E2 eCopy, 0: none. COPY_BEFORE: the small copy of the picture is drawn. GUESS */
     /* size 0x2F0 */
 };
 

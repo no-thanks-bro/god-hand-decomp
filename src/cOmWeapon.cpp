@@ -1132,7 +1132,7 @@ void cOmWeapon::R1_throwPL() {
                 Snd.SeCall(SE_BLK_ROOM, SE2_GROUND_OMB7, *this, 0, 0, 0, 0);
                 break;
             case OBJ_ID_OM7C:
-                Snd.SeCall(SE_BLK_CORE, SE_BOMB, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
                 m_Rno2 = THROW_PL_BURST;
                 SetEffectPos(eEffDataType_Core, eEffId_12, 0, *m_pPos, 1.0f, -1);
                 return;
@@ -1151,13 +1151,13 @@ void cOmWeapon::R1_throwPL() {
         }
         if (m_pDamageGive->m_pHitObj) {
             if (m_Id == OBJ_ID_OM63 || m_Id == OBJ_ID_OMB7) {
-                Snd.SeCall(SE_BLK_CORE, SE_BLADE_BREAK, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_HIT_OM63, *this, 0, 0, 0, 0);
             }
             if (m_Id != OBJ_ID_OM7C) {
                 SetBreak();
                 return;
             }
-            Snd.SeCall(SE_BLK_CORE, SE_BOMB, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
             m_Rno2 = THROW_PL_BURST;
             SetEffectPos(eEffDataType_Core, eEffId_12, 0, *m_pPos, 1.0f, -1);
             return;
@@ -1732,7 +1732,7 @@ void cOmWeapon::R1_homing() {
     case HOMING_BURST:
         KillEffect(this, 8, eEspEraseMode_2);
         SetEffectPos(eEffDataType_Em75, eEffId_13, 0, *m_pPos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_CORE, SE_BOMB, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
         m_StateTimer = 2;
         m_Rno2++;
     case HOMING_BURST + 1:
@@ -1843,7 +1843,7 @@ void cOmWeapon::R1_homing2() {
     case HOMING_BURST:
         KillEffect(this, 8, eEspEraseMode_2);
         SetEffectPos(eEffDataType_Em75, eEffId_13, 0, *m_pPos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_CORE, SE_BOMB, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
         m_StateTimer = 2;
         m_Rno2++;
     case HOMING_BURST + 1:

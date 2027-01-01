@@ -34,6 +34,6 @@ void cOl07::Move() {
 }
 
 void cOl07::callBreakSe() {
-    Snd.SeCall(SE_BLK_ROOM, 10, *this, 0, 0, 0, 0);
-    Snd.SeCall(SE_BLK_ROOM, 12, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GLASS, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BREAK, *this, 0, 0, 0, 0);
 }

@@ -120,7 +120,7 @@ void cOm10::R0_break() {
         cVec pos;
         pos = *getPos();
         SetEffectPos(eEffDataType_Core, eEffId_12, 0, pos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
         setAllPiece();
         if (m_pDamageGive) {
             m_pDamageGive->SetDamageCollFlashActive(true, 2);

@@ -120,7 +120,6 @@ public:
     };
     /* the sounds of SE_BLK_CORE, SE2_...: those of SE_BLK_ROOM. GUESS: all their names */
     enum {
-        SE_BOMB = 2,
         SE_BOOMERANG = 0x82,
         SE_GROUND_OM80 = 0xEA, /* SE_GROUND...: it falls to the ground or breaks; the kinds without a number have one of the first two */
         SE_HAND_ON_STRONG = 0xF0, /* SE_HAND_ON...: it hits someone */
@@ -137,8 +136,7 @@ public:
         SE_HAND_ON_OM79 = 0x12B,
         SE_SPIN = 0x12F,       /* SE_SPIN...: in the air, thrown by the player */
         SE_SPIN_2 = 0x130,
-        SE_SPIN_LONG = 0x132,
-        SE_BLADE_BREAK = 0x137
+        SE_SPIN_LONG = 0x132
     };
     enum {
         SE2_SPIN_OMB7 = 0x23,

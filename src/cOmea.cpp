@@ -73,16 +73,16 @@ void cOmea::actOpen(cOmea *pObj) {
 void cOmea::R0_open() {
     switch (m_Rno1) {
     case OPEN_LID:
-        if (getParts(1)) {
-            getParts(1)->m_Rot.x += RAD(-10.0f);
-            if (getParts(1)->m_Rot.x < -PI / 2.0f) {
-                getParts(1)->m_Rot.x = -PI / 2.0f;
+        if (getParts(PARTS_LID)) {
+            getParts(PARTS_LID)->m_Rot.x += RAD(-10.0f);
+            if (getParts(PARTS_LID)->m_Rot.x < -PI / 2.0f) {
+                getParts(PARTS_LID)->m_Rot.x = -PI / 2.0f;
                 m_Rno1++;
             }
         }
         break;
     case OPEN_ITEM: {
-        Snd.SeCall(SE_BLK_CORE, 250, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_ITEM, *this, 0, 0, 0, 0);
         eObjId item[] = {
             (eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_FLYING_TRIPLE),
             (eObjId)(ITEM_REEL + COMMAND_GOD_CHARGE),
@@ -217,10 +217,10 @@ void cOmea::R0_damage() {
 void cOmea::R0_close() {
     switch (m_Rno1) {
     case CLOSE_LID:
-        if (getParts(1)) {
-            getParts(1)->m_Rot.x += RAD(10.0f);
-            if (getParts(1)->m_Rot.x > 0.0f) {
-                getParts(1)->m_Rot.x = 0.0f;
+        if (getParts(PARTS_LID)) {
+            getParts(PARTS_LID)->m_Rot.x += RAD(10.0f);
+            if (getParts(PARTS_LID)->m_Rot.x > 0.0f) {
+                getParts(PARTS_LID)->m_Rot.x = 0.0f;
                 m_Rno1++;
             }
         }

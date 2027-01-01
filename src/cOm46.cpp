@@ -158,7 +158,7 @@ void cOm46::R0_break() {
             cVec pos;
             MtxGetTrans(pos, *mtx);
             SetEffectPos(eEffDataType_Core, eEffId_7, 0, pos, 1.0f, -1);
-            Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BOARD_BREAK, *this, 0, 0, 0, 0);
         }
         int broken = 0;
         for (u32 i = 0; i < POST_NUM; i++) {
@@ -191,7 +191,7 @@ void cOm46::R0_break() {
         if (m_BreakEffId) {
             SetEffectPos(m_BreakEffType, m_BreakEffId, 0, cVec(), 1.0f, -1);
         }
-        Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BOARD_BREAK, *this, 0, 0, 0, 0);
         m_BreakSpeed.set(0.0f, 12.0f, 0.0f);
         m_Timer = 19;
         if (m_pDamageGive) {

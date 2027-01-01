@@ -85,7 +85,7 @@ int cEm6b::Initialize() {
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
         m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
-    g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
+    g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIGURE, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
     m_IdFlag &= ~ID_FLAG_EM;
     World_light_work.Init_SatanLight(this);
@@ -140,7 +140,7 @@ void cEm6b::checkDamage() {
     if (m_MutekiTime > 0.0f) {
         return;
     }
-    Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
     cParts *pParts = getParts(PARTS_EYE_L);
     if (pParts) {
         SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);

@@ -129,7 +129,7 @@ void cOl13::R0_damage() {
 void cOl13::R0_break() {
     switch (m_Rno1) {
     case BREAK_POST: {
-        Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BOARD_BREAK, *this, 0, 0, 0, 0);
         switch (m_BreakPost) {
         case 0:
             breakGroup(GROUP_POST_0, GROUP_POST_0_PIECES);
@@ -168,7 +168,7 @@ void cOl13::R0_break() {
         if (m_BreakEffId) {
             SetEffect(m_BreakEffType, m_BreakEffId, 0, 0, -1, EFF_OWNER_SAME);
         }
-        Snd.SeCall(SE_BLK_ROOM, 4, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BOARD_BREAK, *this, 0, 0, 0, 0);
         m_BreakSpeed.set(0.0f, 12.0f, 0.0f);
         m_Timer = 20;
         if (m_pDamageGive) {

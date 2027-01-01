@@ -19,12 +19,31 @@ enum eSeBlk {
     SE_BLK_ROOM  /* changes with the room */
 };
 
-/* sounds of SE_BLK_CORE */
+/* sounds of SE_BLK_CORE. GUESS: the names, by where they are called */
 enum {
-    SE_NO_CRASH = 0x5B, /* GUESS: something heavy hits the ground or a wall */
-    SE_NO_SHOT = 0x104, /* of a cannon */
+    SE_NO_BREAK_GUARD = 1,      /* the guard of an enemy breaks; also a blow in a moment when it is weak */
+    SE_NO_BOMB = 2,
+    SE_NO_APPEAR = 5,           /* of a devil and the like */
+    SE_NO_HIT = 10,             /* a blow on something that it does not break */
+    SE_NO_TAKE_WEAPON = 41,     /* the player takes one up */
+    SE_NO_DODGE = 42,
+    SE_NO_BLOW_AWAY_1 = 43,     /* an enemy flies away; both at once */
+    SE_NO_BLOW_AWAY_2 = 46,
     SE_NO_WIN = 0x35,  /* GUESS: the names of these two; also when the level of the game goes up */
     SE_NO_LOSE = 0x38, /* also when it goes down */
+    SE_NO_CRASH = 0x5B, /* GUESS: something heavy hits the ground or a wall */
+    SE_NO_DIZZY = 140,
+    SE_NO_PL_DAMAGE_LIGHT = 206, /* SE_NO_PL_...: the voice of the player */
+    SE_NO_PL_DAMAGE_1 = 207,
+    SE_NO_PL_DAMAGE_2 = 208,
+    SE_NO_PL_DIE = 214,
+    SE_NO_PL_DAMAGE_DOWN = 215, /* thrown to the ground, still alive */
+    SE_NO_ITEM = 250,           /* an item appears */
+    SE_NO_SHOT = 0x104, /* of a cannon */
+    SE_NO_CHARGE = 283,         /* as long as the player gathers strength for a blow */
+    SE_NO_HIT_STRONG = 289,     /* beside the sound of a blow while the player has more strength */
+    SE_NO_HIT_HEAVY = 291,      /* a heavy blow on the player */
+    SE_NO_HIT_OM63 = 311,       /* a weapon of the kind OM63 or OMB7 hits */
     SE_NO_DECIDE = 0x15E,
     SE_NO_CURSOR = 0x15F,
     SE_NO_BEEP = 0x160, /* that cannot be chosen */
@@ -35,15 +54,25 @@ enum {
 
 /* sounds of SE_BLK_ROOM that are the same in several rooms; 50 to 60 are those of the scenes, different in each. GUESS: the names */
 enum {
+    SE_ROOM_OBJ_BREAK = 0,    /* most of the small things that break, and doors */
+    SE_ROOM_DOOR = 3,         /* a door opens or closes */
+    SE_ROOM_BOARD_BREAK = 4,  /* a board or one of its posts */
+    SE_ROOM_GLASS = 10,
     SE_ROOM_BREAK = 12,      /* a door or a roof breaks */
     SE_ROOM_GATE_TURN = 13,  /* two wings turn open */
     SE_ROOM_GATE_SLIDE = 14, /* or go apart */
+    SE_ROOM_OBJ_BREAK_2 = 15, /* small things of another kind */
     SE_ROOM_UNLOCK = 20,     /* with the keys */
+    SE_ROOM_BRIDGE_TURN = 31, /* a bridge or a flap */
+    SE_ROOM_BRIDGE_END = 32,
     SE_ROOM_CARD = 40,       /* one of the three cards at the sealed door */
     SE_ROOM_CARD_LAST = 41,
+    SE_ROOM_SPLASH = 80,      /* something falls into water */
     SE_ROOM_CLOSE = 0x82, /* a door or a fence */
     SE_ROOM_CLOSE_END = 0x83,
     SE_ROOM_OPEN = 0x84,
+    SE_ROOM_TRAP_BREAK = 135, /* a press, an arm, a post that shoots */
+    SE_ROOM_TRAP_HIT = 140,
     SE_ROOM_COUNT_DOWN = 0xB0, /* 3, 2, 1 */
     SE_ROOM_COUNT_START = 0xB1,
     SE_ROOM_LAST_EM_CALL = 0xBE, /* all are dead, one more will come */

@@ -11,6 +11,7 @@ class cDamageTake;
 
 class cOm51 : public cOmBase {
 public:
+    enum { PARTS_PIECE = 1 }; /* the joint of m_Piece */
     /* m_Rno0 */
     enum {
         R0_WAIT = 0,

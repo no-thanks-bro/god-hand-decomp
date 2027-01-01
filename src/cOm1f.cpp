@@ -108,7 +108,7 @@ void cOm1f::checkHit() {
             bitOn(m_OmStat, OM_STAT_BREAK);
         } else {
             cParts *pParts = getParts(PARTS_RAIL);
-            Snd.SeCall(SE_BLK_ROOM, 140, *this, 0, pParts, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_TRAP_HIT, *this, 0, pParts, 0, 0);
             m_FlashTime = 8;
         }
     }
@@ -313,7 +313,7 @@ void cOm1f::R0_break() {
         MtxGetTrans(pos, getParts(PARTS_PRESS)->m_Mtx);
         SetEffect(eEffDataType_Om1f, eEffId_2, this, 0, -1, EFF_OWNER_SAME);
         cParts *pParts = getParts(PARTS_PRESS);
-        Snd.SeCall(SE_BLK_ROOM, 135, *this, 0, pParts, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_TRAP_BREAK, *this, 0, pParts, 0, 0);
         KillEffect(this, 1, eEspEraseMode_2);
         g_EmManage.CreateItem(pos, OBJ_ID_NONE, 0);
         setAllPiece();

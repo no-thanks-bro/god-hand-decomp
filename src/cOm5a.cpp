@@ -262,7 +262,7 @@ void cOm5a::R0_wait() {
                 m_ShakeTimer = 8;
                 m_ShakePosY = m_pPos->y;
             }
-            Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
         }
     }
     updateMesh();
@@ -432,7 +432,7 @@ void cOm5a::R0_open() {
             m_Rno1 = OPEN_MOVE;
             m_Rno2 = 0;
             m_Rno3 = 0;
-            Snd.SeCall(SE_BLK_ROOM, 132, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *this, 0, 0, 0, 0);
         }
         m_Timer--;
         break;
@@ -471,12 +471,12 @@ void cOm5a::R0_close() {
         m_Rno1 = CLOSE_MOVE;
         m_Rno2 = 0;
         m_Rno3 = 0;
-        Snd.SeCall(SE_BLK_ROOM, 130, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *this, 0, 0, 0, 0);
     case CLOSE_MOVE:
         if (!m_Sub.move()) {
             m_IsOpen = 0;
             m_IsActive = 0;
-            Snd.SeCall(SE_BLK_ROOM, 131, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE_END, *this, 0, 0, 0, 0);
             setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;

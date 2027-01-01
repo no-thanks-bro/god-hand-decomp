@@ -68,7 +68,7 @@ void cOm49::setDamageEffect() {
     dir = dir.normalize() * 0.2f;
     center += dir;
     SetEffectPos(eEffDataType_Room, m_DamageEffId, 0, center, 1.0f, -1);
-    Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
 }
 
 void cOm49::setBreakEffect() {

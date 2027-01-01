@@ -88,7 +88,7 @@ void cOm25::R0_break() {
         cVec pos;
         pos = *getPos();
         SetEffectPos(eEffDataType_Core, eEffId_7, 0, pos, 1.0f, -1);
-        Snd.SeCall(SE_BLK_ROOM, 0, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OBJ_BREAK, *this, 0, 0, 0, 0);
         setAllPiece();
         breakCommon();
         m_Timer = 30;

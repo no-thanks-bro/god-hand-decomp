@@ -152,7 +152,7 @@ void cOl2c::R0_wait() {
             m_ShakeTimer = 8;
             m_ShakePosY = m_pPos->y;
         }
-        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
     }
     updateMesh();
 }

@@ -13,8 +13,11 @@ class cCollisionSolidManageUnit {
 public:
     /* who gives way when two bodies touch: the lower number, 0 never */
     enum ePRIORITY {
-        PRIORITY_FIXED,
-        PRIORITY_1 /* GUESS: the name */
+        PRIORITY_FIXED = 0,  /* nothing pushes it away */
+        PRIORITY_1 = 1,      /* GUESS: the names. Of two the one with the higher number gives way */
+        PRIORITY_4 = 4,
+        PRIORITY_FIGURE = 5, /* the player and nearly all others: two of them push each other */
+        PRIORITY_6 = 6
     };
 
     cCollisionSolidManageUnit(cGameObj *pObj, ePRIORITY priority, f32 rate);

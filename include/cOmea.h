@@ -28,6 +28,7 @@ public:
         CLOSE_LID,
         CLOSE_END
     };
+    enum { PARTS_LID = 1 };
     enum { BOX_OPEN = 0 }; /* number of the bit in m_BoxFlag: it cannot be opened now */
     enum {
         ITEM_REEL = 0x900, /* and the eCommandNo */

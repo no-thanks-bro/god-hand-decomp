@@ -1132,7 +1132,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
         pObj->m_Rot = Getplayer()->m_Rot;
     }
     pObj->calcParts();
-    Snd.SeCall(SE_BLK_CORE, 250, *pObj, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_CORE, SE_NO_ITEM, *pObj, 0, 0, 0, 0);
     return pObj;
 }
 

@@ -119,12 +119,12 @@ void cOm51::movePiece() {
         }
         break;
     case PIECE_START:
-        if (getParts(1)) {
-            bitOn(getParts(1)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
-            bitOn(getParts(1)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+        if (getParts(PARTS_PIECE)) {
+            bitOn(getParts(PARTS_PIECE)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
+            bitOn(getParts(PARTS_PIECE)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
             cVec speed(0.0f, 0.0f, 0.02f);
             cVec rotSpeed(PI / 180.0f, 0.0f, 0.0f);
-            m_Piece.start(&getParts(1)->m_Mtx, speed, rotSpeed, -0.02f);
+            m_Piece.start(&getParts(PARTS_PIECE)->m_Mtx, speed, rotSpeed, -0.02f);
         }
         m_PieceStep = PIECE_FALL;
     case PIECE_FALL:

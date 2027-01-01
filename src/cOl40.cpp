@@ -240,7 +240,7 @@ void cOl40::checkPartDamage() {
                     if (!m_IsBroken[PART_FRONT]) {
                         SetEffect(eEffDataType_Ol40, eEffId_0D, this, 0, -1, EFF_OWNER_SAME);
                         Snd.SeCall(SE_BLK_ROOM, SE_HIT, *this, 0, 0, 0, 0);
-                        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
                     } else {
                         Snd.SeCall(SE_BLK_ROOM, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
                     }
@@ -249,7 +249,7 @@ void cOl40::checkPartDamage() {
                     if (!m_IsBroken[PART_BACK]) {
                         SetEffect(eEffDataType_Ol40, eEffId_0E, this, 0, -1, EFF_OWNER_SAME);
                         Snd.SeCall(SE_BLK_ROOM, SE_HIT, *this, 0, 0, 0, 0);
-                        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
                     } else {
                         Snd.SeCall(SE_BLK_ROOM, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
                     }
@@ -258,7 +258,7 @@ void cOl40::checkPartDamage() {
                     if (!m_IsBroken[PART_LEFT]) {
                         SetEffect(eEffDataType_Ol40, eEffId_10, this, 0, -1, EFF_OWNER_SAME);
                         Snd.SeCall(SE_BLK_ROOM, SE_HIT, *this, 0, 0, 0, 0);
-                        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
                     } else {
                         Snd.SeCall(SE_BLK_ROOM, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
                     }
@@ -267,7 +267,7 @@ void cOl40::checkPartDamage() {
                     if (!m_IsBroken[PART_RIGHT]) {
                         SetEffect(eEffDataType_Ol40, eEffId_0F, this, 0, -1, EFF_OWNER_SAME);
                         Snd.SeCall(SE_BLK_ROOM, SE_HIT, *this, 0, 0, 0, 0);
-                        Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+                        Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
                     } else {
                         Snd.SeCall(SE_BLK_ROOM, SE_HIT_BROKEN, *this, 0, 0, 0, 0);
                     }
@@ -514,7 +514,7 @@ void cOl40::setBodyLook(int look) {
         setMeshDispFromLayer(LAYER_BODY_BROKEN, true);
         SetEffect(eEffDataType_Ol40, eEffId_1, this, 0, -1, EFF_OWNER_SAME);
         Snd.SeCall(SE_BLK_ROOM, SE_BODY_BREAK, *this, 0, 0, 0, 0);
-        Snd.SeCall(SE_BLK_CORE, 2, *this, 0, 0, 0, 0);
+        Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
         break;
     }
 }

@@ -32,7 +32,7 @@ int pl03::Initialize() {
     m_TransFlag |= TRANS_LIGHT;
     setRotationOrder(4);
     KageInit(m_Kage, PlShadowList);
-    g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
+    g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIGURE, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
     m_HpMax = CoreSave.getVitalMax();
     setHp(CoreSave.getVital());
@@ -132,7 +132,7 @@ void pl03::checkDamage() {
             if (blk != -1) {
                 Snd.SeCall((eSeBlk)blk, no, *this, 0, 0, 0, 0);
             } else {
-                Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
             }
             switch (m_pDmgTake->m_DamageNo) {
             default: {

@@ -87,7 +87,7 @@ int cOm5d::Initialize() {
         int hp = (u32)(getStageRate() * 140.0f);
         m_HpMax = hp;
         setHp(hp);
-        g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)1, 0.3f);
+        g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_1, 0.3f);
         g_CollSolidManage.CreateSphere(this, getParts(0)->m_Mtx, cVec(0.0f, radius + ofs.y, 0.0f), 0.5f);
     }
     setMeshDispFromLayer(LAYER_WHOLE_0, true);
@@ -164,7 +164,7 @@ void cOm5d::R0_wait() {
         } else {
             startShake(8);
             Snd.SeCall(SE_BLK_ROOM, 85, *this, 0, 0, 0, 0);
-            Snd.SeCall(SE_BLK_CORE, 10, *this, 0, 0, 0, 0);
+            Snd.SeCall(SE_BLK_CORE, SE_NO_HIT, *this, 0, 0, 0, 0);
         }
     }
     setDamageLook();
