@@ -118,7 +118,7 @@ void cOmbd::R0_move() {
             }
             if (isHit == 1) {
                 Snd.SeStop(m_SeId);
-                KillEffect(this, 0, eEspEraseMode_2);
+                KillEffect(this, 0, eEspEraseMode_Both);
                 if (m_pDamageGive) {
                     m_pDamageGive->SetDamageCollOffset(hit);
                     m_pDamageGive->SetDamageCollActive(true);

@@ -30,7 +30,7 @@ cOmbe::~cOmbe() {
         m_pDamageGiveOthers = 0;
         m_DamageCollNoOthers = -1;
     }
-    KillEffect(this, 0, eEspEraseMode_2);
+    KillEffect(this, 0, eEspEraseMode_Both);
 }
 
 int cOmbe::Initialize() {
@@ -1050,7 +1050,7 @@ void cOmbe::R0_move() {
 
 void cOmbe::R0_die() {
     m_RaderMark = -1;
-    KillEffect(this, 0, eEspEraseMode_2);
+    KillEffect(this, 0, eEspEraseMode_Both);
     dieCommon();
 }
 

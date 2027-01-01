@@ -335,7 +335,7 @@ void esp03::Trans() {
     pRegs->frame.addr = SCE_GS_FRAME_1;
     ESP_COLOR color = m_Color * 128.0f;
     color.clamp(0.0f, 255.0f);
-    if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && !isFlag(BIT_OWN_ALPHA)) {
         color.a *= m_pObj->getAlpha();
     } else {
         color.a *= rate;

@@ -117,7 +117,7 @@ void cOmb6::R0_move() {
                 hit.y = m_pPos->y;
             }
             if (isHit == true) {
-                KillEffect(this, 1, eEspEraseMode_2);
+                KillEffect(this, 1, eEspEraseMode_Both);
                 if (isWall) {
                     SetEffectPos(eEffDataType_Room, eEffId_3, 0, hit, 1.0f, -1);
                 }
@@ -142,7 +142,7 @@ void cOmb6::R0_move() {
         m_Rno1 = MOVE_INIT;
         m_Rno2 = 0;
         m_Rno3 = 0;
-        KillEffect(this, 1, eEspEraseMode_2);
+        KillEffect(this, 1, eEspEraseMode_Both);
         if (m_pDamageGive) {
             m_pDamageGive->SetDamageCollActive(false);
         }

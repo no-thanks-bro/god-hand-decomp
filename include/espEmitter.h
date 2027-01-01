@@ -28,7 +28,7 @@ public:
     virtual ~espEmitter();
     virtual int setup();
     virtual void Move();
-    virtual void setEndFrame(int frame, int mode);
+    virtual void setEndFrame(int frame, int mode); /* it ends so many frames from now; mode 0: only if that is later than before, 1: always */
     virtual void initEsp(espBase *pEsp); /* fills in one effect */
     virtual void stepRot();
     virtual void stepPos();
@@ -110,11 +110,11 @@ public:
     f32 m_SpeedKeep;      /* 0x174 */
     f32 m_Gravity;        /* 0x178 */
     f32 m_Interval;       /* 0x17C frames until the next effect */
-    f32 m_Timer;          /* 0x180 */
+    f32 m_Timer;          /* 0x180 frames, for m_StartFrame and m_LastFrame */
     u16 field_0x184;      /* 0x184 ? */
     s16 m_StartFrame;     /* 0x186 first m_Timer with a new effect */
     s16 m_LastFrame;      /* 0x188 last one, 0: no end */
-    s16 m_DetachCnt;      /* 0x18A */
+    s16 m_DetachCnt;      /* 0x18A half frames until it leaves its parent, below 0: never */
     s16 m_DataType;       /* 0x18C eEffDataType */
     u16 m_EffId;          /* 0x18E eEffId */
     u8 m_Id;              /* 0x190 EST_DATA::m_EmitterId */
@@ -123,7 +123,7 @@ public:
     u16 m_EndFrame;       /* 0x224 0: no end */
     u8 m_StartRno0;       /* 0x226 cObj::m_Rno0 and m_Rno1 at the start, EST_DATA::FLAG2_END_WITH_STATE */
     u8 m_StartRno1;       /* 0x227 */
-    f32 m_FrameCnt;       /* 0x228 */
+    f32 m_FrameCnt;       /* 0x228 frames, for m_EndFrame */
     f32 m_MakeCnt;        /* 0x22C with 1 the next effects are made */
     u8 field_0x230;       /* 0x230 ? */
     /* size 0x240 */
@@ -209,9 +209,8 @@ void KillEventEmitter();
 espEmitter *PullEmitter(u8 id); /* EST_DATA::m_EmitterId; 0: none is free */
 void PushEmitter(espEmitter *pEmitter);
 void KillEmitterOf(cObj *pOwner, int ownerId);
-/* mode: eEspEraseMode */
-void KillEmitterOfType(eEffDataType type, int mode);
-void KillEmitterOfFlag(int flag, int mode); /* of tagEFF_PARAM::m_Flag; mode 1: those with it, 0: those without it */
+void KillEmitterOfType(eEffDataType type, int isOthers); /* isOthers: all but those of this type */
+void KillEmitterOfFlag(int flag, int isSet); /* of tagEFF_PARAM::m_Flag; isSet: 1: those with it, 0: those without it */
 void KillEmitter(eEffDataType type, eEffId id);
 
 #endif

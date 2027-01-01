@@ -232,7 +232,7 @@ void esp37::Trans() {
     if (m_Flag & FLAG_HIDE) {
         return;
     }
-    if (m_pObj && m_pObj->m_ModelFlag & 2 && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(BIT_OWN_ALPHA)) {
         return;
     }
     f32 rate = 1.0f;
@@ -275,7 +275,7 @@ void esp37::Trans() {
     pRegs->frame.addr = SCE_GS_FRAME_1;
     ESP_COLOR color = m_Color * 128.0f;
     color.clamp(0.0f, 255.0f);
-    if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && !isFlag(BIT_OWN_ALPHA)) {
         color.a *= m_pObj->getAlpha();
     } else {
         color.a *= rate;

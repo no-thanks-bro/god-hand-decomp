@@ -13,7 +13,6 @@
 #include "Sys.h"
 #include "bit.h"
 
-
 espSys EspSys;
 cEspModel EspModel;
 cEspVecPool EspVecPool;
@@ -24,7 +23,7 @@ void EFF_DATA::set(u32 *pFile) {
 }
 
 void getEffTypeString(char *pText, eEffDataType type) {
-    if (type < 7) {
+    if (type < eEffDataType_Pl00) {
         switch (type) {
         case eEffDataType_Core:
             strcpy(pText, "EFF_CORE");
@@ -51,35 +50,35 @@ void getEffTypeString(char *pText, eEffDataType type) {
             sprintf(pText, "EFF_[%d]", type);
             break;
         }
-    } else if (type < 8) {
-        sprintf(pText, "EFF_PL%02x", type - 7);
-    } else if (type < 0x48) {
-        sprintf(pText, "EFF_WP%02x", type - 8);
+    } else if (type < eEffDataType_Wp00) {
+        sprintf(pText, "EFF_PL%02x", type - eEffDataType_Pl00);
+    } else if (type < eEffDataType_IdCommon) {
+        sprintf(pText, "EFF_WP%02x", type - eEffDataType_Wp00);
     } else if (type == eEffDataType_IdCommon) {
         sprintf(pText, "EFF_IDCORE");
-    } else if (type < 0x58) {
-        sprintf(pText, "EFF_DMY%02x", type - 0x48);
-    } else if (type < 0x158) {
-        sprintf(pText, "EFF_EM%02x", type - 0x58);
-    } else if (type < 0x258) {
-        sprintf(pText, "EFF_OM%02x", type - 0x158);
-    } else if (type < 0x358) {
-        sprintf(pText, "EFF_OL%02x", type - 0x258);
-    } else if (type < 0x458) {
-        sprintf(pText, "EFF_UT%02x", type - 0x358);
-    } else if (type < 0x4D8) {
-        sprintf(pText, "EFF_AN%02x", type - 0x458);
-    } else if (type == 0x4D8) {
+    } else if (type < eEffDataType_Em00) {
+        sprintf(pText, "EFF_DMY%02x", type - eEffDataType_IdCommon);
+    } else if (type < eEffDataType_Om00) {
+        sprintf(pText, "EFF_EM%02x", type - eEffDataType_Em00);
+    } else if (type < eEffDataType_Ol00) {
+        sprintf(pText, "EFF_OM%02x", type - eEffDataType_Om00);
+    } else if (type < eEffDataType_Ut00) {
+        sprintf(pText, "EFF_OL%02x", type - eEffDataType_Ol00);
+    } else if (type < eEffDataType_An00) {
+        sprintf(pText, "EFF_UT%02x", type - eEffDataType_Ut00);
+    } else if (type < eEffDataType_Et1f) {
+        sprintf(pText, "EFF_AN%02x", type - eEffDataType_An00);
+    } else if (type == eEffDataType_Et1f) {
         sprintf(pText, "EFF_ET1F");
-    } else if (type == 0x4D9) {
+    } else if (type == eEffDataType_Et25) {
         sprintf(pText, "EFF_ET25");
-    } else if (type == 0x4DA) {
+    } else if (type == eEffDataType_Et29) {
         sprintf(pText, "EFF_ET29");
-    } else if (type == 0x4DB) {
+    } else if (type == eEffDataType_Et74) {
         sprintf(pText, "EFF_ET74");
-    } else if (type == 0x4E0) {
+    } else if (type == eEffDataType_Hm44) {
         sprintf(pText, "EFF_HM44");
-    } else if (type == 0x4E1) {
+    } else if (type == eEffDataType_Hm3f) {
         sprintf(pText, "EFF_HM3F");
     } else {
         sprintf(pText, "EFF[%d]", type);
@@ -125,7 +124,7 @@ int EFF_DATA_SLOT::release(int isAll) {
     if (cnt <= 0) {
         if (cnt == 0) {
             EspModel.removeFile(m_Type);
-            KillEffectOfType(m_Type, eEspEraseMode_2);
+            KillEffectOfType(m_Type, eEspEraseMode_Both);
             clear();
             return 1;
         }
@@ -165,7 +164,7 @@ int espSys::releaseSlot(eEffDataType type, int isAll) {
     } else {
         EFF_DATA_SLOT *pSlot = getSlot(type);
         if (pSlot == 0) {
-            char text[16];
+            char text[16]; /* for a message that is not printed any more */
             getEffTypeString(text, type);
             ret = 0;
         } else {
@@ -236,7 +235,7 @@ void espSys::clearSst() {
 }
 
 void espSys::sstClearSetFlag() {
-    KillEffectOfFlag(tagEFF_PARAM::FLAG_NO_SPEED_RATE, eEspEraseMode_2);
+    KillEffectOfFlag(tagEFF_PARAM::FLAG_NO_SPEED_RATE, eEspEraseMode_Both);
     m_SstUsed = 0;
 }
 
@@ -304,7 +303,7 @@ void espSys::stopSst(int no) {
     int bit = 1 << no;
     if (m_SstUsed & bit) {
         m_SstUsed &= ~bit;
-        KillEffect(0, no + SST_OWNER, eEspEraseMode_2);
+        KillEffect(0, no + SST_OWNER, eEspEraseMode_Both);
     }
 }
 
@@ -353,19 +352,19 @@ int espSys::getEffT32Addr(eEffDataType type, int no) {
 }
 
 void KillScenarioEffect() {
-    KillEspOfFlag(0x20);
-    KillEmitterOfFlag(0x20, 1);
+    KillEspOfFlag(tagEFF_PARAM::FLAG_SCENARIO);
+    KillEmitterOfFlag(tagEFF_PARAM::FLAG_SCENARIO, true);
 }
 
 void KillEffect(eEffDataType type, eEffId id, eEspEraseMode mode) {
     switch (mode) {
-    case eEspEraseMode_0:
+    case eEspEraseMode_Emitter:
         KillEmitter(type, id);
         break;
-    case eEspEraseMode_1:
+    case eEspEraseMode_Esp:
         KillEsp(type, id);
         break;
-    case eEspEraseMode_2:
+    case eEspEraseMode_Both:
         KillEsp(type, id);
         KillEmitter(type, id);
         break;
@@ -377,13 +376,13 @@ void KillEffect(const cObj *pOwner, int ownerId, eEspEraseMode mode) {
         return;
     }
     switch (mode) {
-    case eEspEraseMode_0:
+    case eEspEraseMode_Emitter:
         KillEmitterOf((cObj *)pOwner, ownerId);
         break;
-    case eEspEraseMode_1:
+    case eEspEraseMode_Esp:
         KillEspOf((cObj *)pOwner, ownerId);
         break;
-    case eEspEraseMode_2:
+    case eEspEraseMode_Both:
         KillEspOf((cObj *)pOwner, ownerId);
         KillEmitterOf((cObj *)pOwner, ownerId);
         break;
@@ -392,30 +391,30 @@ void KillEffect(const cObj *pOwner, int ownerId, eEspEraseMode mode) {
 
 void KillEffectOfType(eEffDataType type, int mode) {
     switch (mode) {
-    case eEspEraseMode_0:
-        KillEmitterOfType(type, 0);
+    case eEspEraseMode_Emitter:
+        KillEmitterOfType(type, false);
         break;
-    case eEspEraseMode_1:
+    case eEspEraseMode_Esp:
         KillEspOfType(type);
         break;
-    case eEspEraseMode_2:
+    case eEspEraseMode_Both:
         KillEspOfType(type);
-        KillEmitterOfType(type, 0);
+        KillEmitterOfType(type, false);
         break;
     }
 }
 
 void KillEffectOfFlag(int flag, int mode) {
     switch (mode) {
-    case eEspEraseMode_0:
-        KillEmitterOfFlag(flag, 1);
+    case eEspEraseMode_Emitter:
+        KillEmitterOfFlag(flag, true);
         break;
-    case eEspEraseMode_1:
+    case eEspEraseMode_Esp:
         KillEspOfFlag(flag);
         break;
-    case eEspEraseMode_2:
+    case eEspEraseMode_Both:
         KillEspOfFlag(flag);
-        KillEmitterOfFlag(flag, 1);
+        KillEmitterOfFlag(flag, true);
         break;
     }
 }
@@ -425,30 +424,30 @@ void VanishEffect(cObj *pOwner, int ownerId, int mode, u8 frame) {
         return;
     }
     switch (mode) {
-    case eEspEraseMode_0:
+    case eEspEraseMode_Emitter:
         KillEmitterOf(pOwner, ownerId);
         break;
-    case eEspEraseMode_1:
+    case eEspEraseMode_Esp:
         VanishEspOf(pOwner, ownerId, frame);
         break;
-    case eEspEraseMode_2:
+    case eEspEraseMode_Both:
         VanishEspOf(pOwner, ownerId, frame);
         KillEmitterOf(pOwner, ownerId);
         break;
     }
 }
 
-void VanishEffect(eEffDataType type, eEffId id, eEspEraseMode mode, u8 frame, bool isAll) {
+void VanishEffect(eEffDataType type, eEffId id, eEspEraseMode mode, u8 frame, bool isOthers) {
     switch (mode) {
-    case eEspEraseMode_0:
-        KillEmitterOfType(type, isAll);
+    case eEspEraseMode_Emitter:
+        KillEmitterOfType(type, isOthers);
         break;
-    case eEspEraseMode_1:
-        VanishEsp(type, id, frame, isAll);
+    case eEspEraseMode_Esp:
+        VanishEsp(type, id, frame, isOthers);
         break;
-    case eEspEraseMode_2:
-        VanishEsp(type, id, frame, isAll);
-        KillEmitterOfType(type, isAll);
+    case eEspEraseMode_Both:
+        VanishEsp(type, id, frame, isOthers);
+        KillEmitterOfType(type, isOthers);
         break;
     }
 }
@@ -464,7 +463,7 @@ int SetEffect(eEffDataType type, eEffId id, cObj *pObj, tagEFF_PARAM *pParam, in
     }
     EST_FILE *pFile = EspSys.getEst(type, id);
     if (pFile == 0) {
-        char text[16];
+        char text[16]; /* for a message that is not printed any more */
         getEffTypeString(text, type);
         return 0;
     }

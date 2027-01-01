@@ -1688,7 +1688,7 @@ void cR501::EmControlTask(cR501 *pRoom) {
         }
         Sce()->setCam("A02");
         if (pRoom->m_pShip) {
-            KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
+            KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_Both);
         }
         while (!Sce()->isCamEnd()) {
             for (int i = 0; !isSame(EmNo[no + i], NO_GROUP_END); i++) {

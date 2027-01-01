@@ -57,7 +57,7 @@ void esp22::drawOne() {
     if (m_Flag & FLAG_HIDE) {
         return;
     }
-    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(BIT_OWN_ALPHA)) {
         return;
     }
     int z;
@@ -131,7 +131,7 @@ void esp22::drawOne() {
     }
     pReg[1] = SCE_GS_TEST_1;
     pReg += 2;
-    int type = 1;
+    int type = cVram::TYPE_ALPHA;
     bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
     pReg[0] = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, isMasked);
     pReg[1] = SCE_GS_ZBUF_1;
@@ -142,7 +142,7 @@ void esp22::drawOne() {
     pReg[1] = SCE_GS_CLAMP_1;
     pReg += 2;
     if (m_Layer >= LAYER_COCKPIT) {
-        type = 2;
+        type = cVram::TYPE_COCKPIT;
     }
     int texNo = cVram_work.load(m_pTim2, type);
     pReg[0] = cVram_work.getTex0(texNo);
@@ -169,7 +169,7 @@ void esp22::drawOne() {
     pReg += 2;
     ESP_COLOR color = m_Color * 128.0f;
     color.clamp(0.0f, 255.0f);
-    if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && !isFlag(BIT_OWN_ALPHA)) {
         color.a *= m_pObj->getAlpha();
     } else {
         color.a *= rate;

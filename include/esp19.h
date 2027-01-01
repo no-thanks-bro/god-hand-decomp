@@ -6,6 +6,8 @@
 
 struct tagEFF_PARAM;
 
+/* The glare of a light in a lens: the parts of another effect lie on the line from the light through the middle of the
+   screen, as long as nothing stands in front of the light. It is drawn by the effects that it makes in each frame. */
 class esp19 : public espBase {
 public:
     virtual ~esp19() {}

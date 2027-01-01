@@ -127,7 +127,7 @@ void cHeatSys::SetHeatMode(u8 mode) {
         m_HeatGageMin = 0.0f;
     }
     if (mode) {
-        KillEffect(Getplayer(), 3, eEspEraseMode_2);
+        KillEffect(Getplayer(), 3, eEspEraseMode_Both);
     }
 }
 

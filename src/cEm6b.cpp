@@ -98,7 +98,7 @@ int cEm6b::Initialize() {
 
 void cEm6b::Release() {
     g_CollSolidManage.ReleaseUnit(this);
-    KillEffect(this, 1, eEspEraseMode_2);
+    KillEffect(this, 1, eEspEraseMode_Both);
 }
 
 void cEm6b::Move() {

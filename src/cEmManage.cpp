@@ -817,7 +817,7 @@ void cEmManage::moveDarkWorld() {
     } else if (m_DarkWorld) {
         if (on == 0) {
             m_DarkWorld = 0;
-            KillEffect(0, 1, eEspEraseMode_2);
+            KillEffect(0, 1, eEspEraseMode_Both);
             SetEffect(eEffDataType_Core, eEffId_0A, 0, 0, -1, EFF_OWNER_SAME);
             scrArray.setDarkWorld(0, 60);
             World_light_work.startChange(0, 60);

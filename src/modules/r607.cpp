@@ -270,7 +270,7 @@ static void taskFire() {
                     offRoomFlag(i);
                     Snd.SeFadeOut(Room()->m_FireSe[i], 10);
                     SetEffect(eEffDataType_Room, eff[i], 0, 0, -1, EFF_OWNER_SAME);
-                    KillEffect(eEffDataType_Room, (eEffId)(eff[i] - 3), eEspEraseMode_2);
+                    KillEffect(eEffDataType_Room, (eEffId)(eff[i] - 3), eEspEraseMode_Both);
                     setBrazier(i, 0);
                     setFlame(i, 0, 1);
                     Room()->m_FireNum--;
@@ -478,7 +478,7 @@ static void setFlame(int no, int isOn, int isSlow) {
         setAlphaScrollLayer(layer[no], 1.0f);
         SetEffect(eEffDataType_Room, effOn[no], 0, 0, -1, EFF_OWNER_SAME);
     } else {
-        KillEffect(eEffDataType_Room, effOn[no], eEspEraseMode_2);
+        KillEffect(eEffDataType_Room, effOn[no], eEspEraseMode_Both);
         SetEffect(eEffDataType_Room, effOff[no], 0, 0, -1, EFF_OWNER_SAME);
         if (isSlow) {
             f32 alpha = 1.0f;

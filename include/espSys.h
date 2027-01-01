@@ -19,8 +19,10 @@ enum eEffDataType {
     eEffDataType_Debug,
     eEffDataType_Invalid,
     eEffDataType_Event,           /* the events */
+    eEffDataType_Pl00,            /* the player */
+    eEffDataType_Wp00,            /* the weapons, up to 0x47 */
     eEffDataType_IdCommon = 0x48, /* the pictures of cIDManager */
-    eEffDataType_Em00 = 0x58,
+    eEffDataType_Em00 = 0x58,     /* the enemies; the number of each kind counts from its first one, here and below */
     eEffDataType_Em09 = 0x61,
     eEffDataType_Em0b = 0x63,
     eEffDataType_Em0c = 0x64,
@@ -45,6 +47,7 @@ enum eEffDataType {
     eEffDataType_Em75 = 0xCD,
     eEffDataType_Em78 = 0xD0,
     eEffDataType_Em7f = 0xD7,
+    eEffDataType_Om00 = 0x158,
     eEffDataType_Om1f = 0x177,
     eEffDataType_Omae = 0x206,
     eEffDataType_Ome9 = 0x241,
@@ -53,6 +56,14 @@ enum eEffDataType {
     eEffDataType_Ol02 = 0x25A,
     eEffDataType_Ol25 = 0x27D,
     eEffDataType_Ol40 = 0x298,
+    eEffDataType_Ut00 = 0x358,
+    eEffDataType_An00 = 0x458,
+    eEffDataType_Et1f = 0x4D8,
+    eEffDataType_Et25 = 0x4D9,
+    eEffDataType_Et29 = 0x4DA,
+    eEffDataType_Et74 = 0x4DB,
+    eEffDataType_Hm44 = 0x4E0,
+    eEffDataType_Hm3f = 0x4E1,
     eEffDataType_None = 0x4E2     /* GUESS: the name */
 };
 
@@ -173,10 +184,11 @@ enum eEffId {
     eEffId_101 = 0x101
 };
 
+/* what KillEffect and the others like it remove. GUESS: the names of the values */
 enum eEspEraseMode {
-    eEspEraseMode_0, /* the emitters */
-    eEspEraseMode_1, /* the effects */
-    eEspEraseMode_2  /* both */
+    eEspEraseMode_Emitter, /* only the emitters: what they have made stays until its own end */
+    eEspEraseMode_Esp,     /* only the effects */
+    eEspEraseMode_Both
 };
 
 /* GUESS: the name; four factors, 1.0f at first */
@@ -257,7 +269,7 @@ struct tagEFF_PARAM {
     f32 m_SizeRate;          /* 0x40 so much larger is all of it, also its ways and speeds */
     int m_PatNum;            /* 0x44 in place of EST_DATA::m_PatNum, 0: that one */
     int m_Flag;              /* 0x48 eFlag */
-    s8 m_PartsNo;            /* 0x4C -1: the one of the data, -4: no parent */
+    s8 m_PartsNo;            /* 0x4C a part or EST_DATA::PARTS_..., PARTS_OBJ: the one of the data */
     u8 m_Delay;              /* 0x4D frames that the emitter begins and ends later. GUESS: the name */
     u8 m_TargetPartsNo;      /* 0x4E part of m_pTarget */
     u8 field_0x4f;           /* 0x4F */
@@ -276,8 +288,14 @@ struct tagEFF_PARAM {
         FLAG_EVENT = 2,    /* made in an event, KillEventEsp removes it */
         FLAG_EVENT_CUT = 4, /* goes when the next cut of the event begins */
         FLAG_EVENT_OBJ = 8, /* the object is looked for by EST_DATA::m_EventObjId */
+        FLAG_SCENARIO = 0x20, /* KillScenarioEffect removes it. GUESS: the name; nothing in the code sets it */
         FLAG_NO_SPEED_RATE = 0x40, /* moves as fast as usual, whatever espSys::m_SpeedRate says */
         FLAG_MIRROR = 0x80 /* everything the other way round, and on the other side of the object: at cParts::m_pLinked */
+    };
+
+    enum
+    {
+        BIT_NO_SPEED_RATE = 6 /* the number of the bit FLAG_NO_SPEED_RATE */
     };
 };
 
@@ -536,11 +554,13 @@ void KillEffectOfType(eEffDataType type, int mode); /* mode: eEspEraseMode */
 void KillEffectOfFlag(int flag, int mode); /* of tagEFF_PARAM::m_Flag */
 void KillScenarioEffect();
 void resetEspPacket(); /* GUESS: the name */
-void VanishEffect(cObj *pOwner, int ownerId, int mode, u8 frame);
-void VanishEffect(eEffDataType type, eEffId id, eEspEraseMode mode, u8 frame, bool isAll);
+void VanishEffect(cObj *pOwner, int ownerId, int mode, u8 frame); /* mode: eEspEraseMode */
+/* isOthers: all but those of type and id */
+void VanishEffect(eEffDataType type, eEffId id, eEspEraseMode mode, u8 frame, bool isOthers);
 /* for pOwner: the object itself. GUESS: the name */
 #define EFF_OWNER_SAME ((cObj *)-1)
 
+/* ownerId: a number of the caller, with which it finds the effect again for KillEffect; -1: none */
 int SetEffect(eEffDataType type, eEffId id, cObj *pObj, tagEFF_PARAM *pParam, int ownerId, cObj *pOwner);
 int SetEffectPos(eEffDataType type, eEffId id, cObj *pObj, const cVec &pos, f32 scale, int ownerId);
 int SetEffectParts(eEffDataType type, eEffId id, cObj *pObj, int partsNo, f32 x, f32 y, f32 z, f32 scale, int ownerId);

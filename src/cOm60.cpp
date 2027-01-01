@@ -31,7 +31,7 @@ cOm60::~cOm60() {
         m_pDamage[1] = 0;
         m_DamageCollNo[1] = -1;
     }
-    KillEffect(this, EFFECT_FUSE, eEspEraseMode_2);
+    KillEffect(this, EFFECT_FUSE, eEspEraseMode_Both);
 }
 
 int cOm60::Initialize() {
@@ -134,7 +134,7 @@ void cOm60::R0_move() {
         Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
         SetEffectPos(eEffDataType_Em00, eEffId_6, 0, *m_pPos, 1.0f, -1);
         setDamage();
-        KillEffect(this, EFFECT_FUSE, eEspEraseMode_2);
+        KillEffect(this, EFFECT_FUSE, eEspEraseMode_Both);
         m_Rno0 = R0_DIE;
     }
 }

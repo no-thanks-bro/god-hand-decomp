@@ -3,6 +3,7 @@
 
 #include "espWork.h"
 
+/* Does nothing of its own; createEsp does not know it. */
 class espFF : public espBase {
 public:
     virtual ~espFF();

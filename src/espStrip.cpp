@@ -161,7 +161,7 @@ void espStrip::Trans() {
     if (m_Flag & FLAG_HIDE) {
         return;
     }
-    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(BIT_OWN_ALPHA)) {
         return;
     }
     if (m_DivNum != 1) {
@@ -207,7 +207,7 @@ void espStrip::Trans() {
         pRegs->frame.addr = SCE_GS_FRAME_1;
         ESP_COLOR color = m_Color * 128.0f;
         color.clamp(0.0f, 255.0f);
-        if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
+        if (m_pObj && !isFlag(BIT_OWN_ALPHA)) {
             color.a *= m_pObj->getAlpha();
         } else {
             color.a *= rate;
@@ -415,7 +415,7 @@ void espStrip::Trans() {
         ESP_COLOR color = m_Color * 128.0f;
         color.clamp(0.0f, 255.0f);
         if (m_pObj) {
-            if (!isFlag(FLAG_OWN_ALPHA)) {
+            if (!isFlag(BIT_OWN_ALPHA)) {
                 if (m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT) {
                     color.a = 0.0f;
                 } else {
@@ -646,7 +646,7 @@ void espStrip::TransSmooth() {
             pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000);
         }
         pRegs->frame.addr = SCE_GS_FRAME_1;
-        if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
+        if (m_pObj && !isFlag(BIT_OWN_ALPHA)) {
             color.a *= m_pObj->getAlpha();
         } else {
             color.a *= rate;
@@ -862,7 +862,7 @@ void espStrip::TransSmooth() {
             pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0xFF000000);
         }
         pRegs->frame.addr = SCE_GS_FRAME_1;
-        if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
+        if (m_pObj && !isFlag(BIT_OWN_ALPHA)) {
             color.a *= m_pObj->getAlpha();
         } else {
             color.a *= rate;

@@ -244,7 +244,7 @@ void cOl2b::setFire() {
 
 void cOl2b::clearFire() {
     if (m_IsFire) {
-        KillEffect(eEffDataType_Room, eEffId_3, eEspEraseMode_2);
+        KillEffect(eEffDataType_Room, eEffId_3, eEspEraseMode_Both);
         m_IsFire = 0;
     }
 }

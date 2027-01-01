@@ -251,10 +251,10 @@ void cEm63::R1_move_shoot() {
         m_Rno3 = irand() & 1;
         if (m_Rno3) {
             SetMotion(this, DATA(6), DATA(7), 5, 0.0f, 0, 0);
-            SetMotionEffect(this, eEffDataType_Em64, eEffId_1E, 0, eEspEraseMode_2, m_pWeapon);
+            SetMotionEffect(this, eEffDataType_Em64, eEffId_1E, 0, eEspEraseMode_Both, m_pWeapon);
         } else {
             SetMotion(this, DATA(8), DATA(9), 5, 0.0f, 0, 0);
-            SetMotionEffect(this, eEffDataType_Em64, eEffId_1F, 0, eEspEraseMode_2, m_pWeapon);
+            SetMotionEffect(this, eEffDataType_Em64, eEffId_1F, 0, eEspEraseMode_Both, m_pWeapon);
         }
         m_WorkI[0] = 1;
         m_WorkTime[0] = 0.0f;
@@ -325,7 +325,7 @@ void cEm63::R1_move_catch21() {
     switch (m_Rno2) {
     case 0:
         SetMotion(this, DATA(10), DATA(11), 5, 0.0f, 0, 0);
-        SetMotionEffect(this, eEffDataType_Em64, eEffId_1C, 0, eEspEraseMode_2, m_pWeapon);
+        SetMotionEffect(this, eEffDataType_Em64, eEffId_1C, 0, eEspEraseMode_Both, m_pWeapon);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {

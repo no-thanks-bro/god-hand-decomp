@@ -60,7 +60,7 @@ int esp02::setup(tagEFF_PARAM *pParam) {
         printEffErr(this, "esp02:[C6] is invalid( C6:%d )", m_WallGroup);
         return 0;
     }
-    if (m_PatNum <= 0 && !m_pEst->m_ColorType) {
+    if (m_PatNum <= 0 && m_pEst->m_ColorType == COLOR_TYPE_KEY) {
         m_PatNum = 0xFF;
         m_State |= STATE_VANISH;
     }
@@ -246,8 +246,8 @@ void esp02::checkWall() {
     next = normal * (rate * 2.0f) + speed;
     length *= m_Bounce.y;
     dir = next * length;
-    cVec accel(m_RotSpeed[0], m_RotSpeed[1], m_RotSpeed[2]);
-    accel *= -0.8f;
+    cVec rotSpeed(m_RotSpeed[0], m_RotSpeed[1], m_RotSpeed[2]);
+    rotSpeed *= -0.8f;
     if (sqrtf(dir.magnitudeSq()) < 0.05f) {
         m_State |= STATE_LIES;
         m_Speed[0] = m_Speed[1] = m_Speed[2] = 0.0f;
@@ -257,8 +257,8 @@ void esp02::checkWall() {
         m_Speed[0] = dir.x;
         m_Speed[1] = dir.y;
         m_Speed[2] = dir.z;
-        m_RotSpeed[0] = accel.x;
-        m_RotSpeed[1] = accel.y;
-        m_RotSpeed[2] = accel.z;
+        m_RotSpeed[0] = rotSpeed.x;
+        m_RotSpeed[1] = rotSpeed.y;
+        m_RotSpeed[2] = rotSpeed.z;
     }
 }

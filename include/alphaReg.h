@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-void putAlphaReg(u64 *&p, u8 mode); /* writes SCE_GS_ALPHA_1 into a packet, p goes on behind it; mode 0 to 10. GUESS: the name */
+void putAlphaReg(u64 *&p, u8 mode); /* writes SCE_GS_ALPHA_1 into a packet, p goes on behind it; mode: espBase::eBlend. GUESS: the name */
 
 #endif

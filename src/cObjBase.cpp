@@ -307,7 +307,7 @@ void cObjBase::SetSeqEffect() {
         int parts = m_SeqEff[i].m_PartsNo;
         int no = m_SeqEff[i].m_No;
         if (m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_KILL) {
-            KillEffect((m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_PARENT) ? this : 0, no, eEspEraseMode_2);
+            KillEffect((m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_PARENT) ? this : 0, no, eEspEraseMode_Both);
         } else {
             cObj *pParent = (m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_PARENT) ? this : 0;
             if (parts == 0xFF) {

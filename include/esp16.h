@@ -10,7 +10,8 @@ public:
     enum eSpace
     {
         SPACE_WORLD,
-        SPACE_SCREEN
+        SPACE_SCREEN,
+        SPACE_NUM
     };
 
     virtual ~esp16() {}
@@ -23,7 +24,7 @@ public:
     int m_Space;       /* 0x2B8 eSpace */
     u16 m_EffEndFrame; /* 0x2BC */
     u8 m_Interval;     /* 0x2BE frames between two effects, 0: only one */
-    u8 m_IsOnGround;   /* 0x2BF */
+    u8 m_IsOnGround;   /* 0x2BF 1: at the height of the ground below it */
     u8 m_IsKeepScale;  /* 0x2C0 its own scale is not handed on */
     f32 m_ParamScale;  /* 0x2C4 tagEFF_PARAM::m_SizeRate */
     /* size 0x2D0 */

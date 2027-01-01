@@ -119,7 +119,7 @@ struct EST_DATA {
         FLAG2_ORBIT_DRIFT = 0x100000, /* the circle stays where it was left */
         FLAG2_ORBIT = 0x200000,       /* it moves on a circle around its path */
         FLAG2_PARTS_POS = 0x400000,   /* only the place comes from the part, the rotation from the object */
-        FLAG2_SCREEN_POS = 0x800000,  /* m_PartsNo -4: the place is one on the screen already */
+        FLAG2_SCREEN_POS = 0x800000,  /* with PARTS_SCREEN: the place is one on the screen already */
         FLAG2_SCREEN_SIZE = 0x1000000, /* espBase::FLAG_SCREEN_SIZE */
         FLAG2_LOOP_PAT = 0x2000000,
         FLAG2_STAY_PAT = 0x4000000,
@@ -138,6 +138,18 @@ struct EST_DATA {
         BIT_ROT_RAND_Y = 5,
         BIT_ROT_RAND_X = 6,
         BIT_MOVE = 7
+    };
+
+    /* m_RotType and m_TransType: what chance adds to the rotation and the place at the start. GUESS: the names */
+    enum
+    {
+        ROT_TYPE_RANGE, /* one value from m_RotRand, the same for each axis that has its flag */
+        ROT_TYPE_AXIS   /* for each axis its own, up to m_RotRand to both sides; the speed too, by m_RotSpeedRand */
+    };
+    enum
+    {
+        TRANS_TYPE_RANGE, /* for each axis that has its flag a value from m_TransRand */
+        TRANS_TYPE_AXIS   /* for each axis up to its m_TransRand to both sides */
     };
 
     /* m_PartsNo: these stand for no part of the object. GUESS: the names */
@@ -177,10 +189,10 @@ struct EST_DATA {
     f32 m_Rot[3];            /* 0x048 */
     f32 m_RotSpeed[3];       /* 0x054 */
     u8 field_0x60[0x4];      /* 0x060 */
-    f32 m_RotRand[3];        /* 0x064 m_RotType 0: the smallest and the largest, for the axes of FLAG_ROT_RAND_X.. */
+    f32 m_RotRand[3];        /* 0x064 ROT_TYPE_RANGE: the smallest and the largest, for the axes of FLAG_ROT_RAND_X.. */
     f32 m_RotSpeedRand[3];   /* 0x070 */
     f32 m_Trans[3];          /* 0x07C */
-    f32 m_TransRand[3];      /* 0x088 m_TransType 0: the smallest and the largest, for the axes of FLAG_TRANS_RAND_X.. */
+    f32 m_TransRand[3];      /* 0x088 TRANS_TYPE_RANGE: the smallest and the largest, for the axes of FLAG_TRANS_RAND_X.. */
     /* the speed, by m_SpeedType */
     union {
         struct {
@@ -190,7 +202,7 @@ struct EST_DATA {
             f32 gravity;     /* 0x0A8 */
             f32 dirRand;     /* 0x0AC */
             f32 speedRand;   /* 0x0B0 */
-        } m_SpeedDir;        /* 0 */
+        } m_SpeedDir;        /* SPEED_TYPE_DIR */
         struct {
             f32 speed[3];    /* 0x094 */
             f32 randX;       /* 0x0A0 */
@@ -198,7 +210,7 @@ struct EST_DATA {
             f32 randY;       /* 0x0A8 */
             f32 randZ;       /* 0x0AC */
             f32 accel[3];    /* 0x0B0 */
-        } m_SpeedAxis;       /* 1 */
+        } m_SpeedAxis;       /* SPEED_TYPE_AXIS */
     };
     s8 m_MakeNum;            /* 0x0BC so many effects the emitter makes at a time */
     u8 m_Interval;           /* 0x0BD frames between two times, 0: in each frame */
@@ -242,11 +254,11 @@ struct EST_DATA {
     u8 field_0x288[0x4];     /* 0x288 */
     s16 m_Tim2Type;          /* 0x28C eEffDataType */
     u8 m_RandSeed;           /* 0x28E 0: the effect looks different each time */
-    u8 m_SpeedType;          /* 0x28F */
-    u8 m_ScaleType;          /* 0x290 */
-    u8 m_TransType;          /* 0x291 */
-    u8 m_RotType;            /* 0x292 */
-    u8 m_ColorType;          /* 0x293 */
+    u8 m_SpeedType;          /* 0x28F espBase::eSpeedType */
+    u8 m_ScaleType;          /* 0x290 espBase::eScaleType */
+    u8 m_TransType;          /* 0x291 TRANS_TYPE_... */
+    u8 m_RotType;            /* 0x292 ROT_TYPE_... */
+    u8 m_ColorType;          /* 0x293 espBase::eColorType */
     u8 m_SubFlick;           /* 0x294 how much the size of the second picture changes */
     u8 m_SubFlickSpeed;      /* 0x295 0: not at all */
     u8 m_SubBlendId;         /* 0x296 m_BlendId of the second picture */
@@ -325,7 +337,7 @@ class espBase : public espWork {
 public:
     enum eFlag
     {
-        FLAG_SPEED_RATE = 0x100,   /* the bit FLAG_NO_SPEED_RATE */
+        FLAG_SPEED_RATE = 0x100,   /* moves with espSys::m_SpeedRate, see scaleSpeed */
         FLAG_SCREEN_SIZE = 0x200,  /* its size is one on the screen, the same at each distance. GUESS: the name */
         FLAG_LOOP_PAT = 0x400,     /* m_PatNo begins again at 0 */
         FLAG_STAY_PAT = 0x800,     /* m_PatNo stays at the last one */
@@ -350,8 +362,8 @@ public:
 
     enum
     {
-        FLAG_OWN_ALPHA = 7,    /* does not fade with its object */
-        FLAG_NO_SPEED_RATE = 8 /* number of a bit in m_Flag: moves with espSys::m_SpeedRate, see scaleSpeed */
+        BIT_OWN_ALPHA = 7,    /* the numbers of two bits of m_Flag, for isFlag: does not fade with its object */
+        BIT_SPEED_RATE = 8    /* FLAG_SPEED_RATE */
     };
 
     /* m_Layer from here on: in front of the picture, drawn with what the cockpit has. GUESS: the names */
@@ -403,6 +415,19 @@ public:
     {
         COLOR_TYPE_KEY,
         COLOR_TYPE_FADE
+    };
+
+    enum eSpeedType /* GUESS: the names */
+    {
+        SPEED_TYPE_DIR,  /* a direction and how fast, EST_DATA::m_SpeedDir */
+        SPEED_TYPE_AXIS, /* a speed for each axis, m_SpeedAxis; m_Accel turns with the parent, too */
+        SPEED_TYPE_NUM
+    };
+
+    /* m_ColorFlag */
+    enum
+    {
+        COLOR_FLAG_TINT = 1 /* m_Tint counts */
     };
 
     espBase();
@@ -574,9 +599,9 @@ public:
     }
     void setOwnAlpha(int on) {
         if (on) {
-            m_Flag |= (1 << FLAG_OWN_ALPHA);
+            m_Flag |= (1 << BIT_OWN_ALPHA);
         } else {
-            m_Flag &= ~(1 << FLAG_OWN_ALPHA);
+            m_Flag &= ~(1 << BIT_OWN_ALPHA);
         }
     }
     void setFlipS(int on) {
@@ -691,7 +716,7 @@ public:
     f32 m_SpeedKeep;         /* 0x130 m_Speed is multiplied by it in each frame */
     f32 m_Accel[3];          /* 0x134 added to m_Speed in each frame */
     u8 m_ScaleType;          /* 0x140 eScaleType */
-    u8 m_SpeedType;          /* 0x141 EST_DATA::m_SpeedType, 1: m_Accel turns with the parent, too */
+    u8 m_SpeedType;          /* 0x141 eSpeedType */
     /* 0x144 how the size changes, x and y. GUESS: all names */
     union {
         struct {
@@ -716,7 +741,7 @@ public:
     f32 m_RotSpeed[3];    /* 0x178 */
     u8 field_0x184[0x1];  /* 0x184 */
     u8 m_ColorStart;      /* 0x185 the picture that the keys of the colour begin with */
-    u8 m_ColorFlag;       /* 0x186 bit 0: m_Tint counts */
+    u8 m_ColorFlag;       /* 0x186 COLOR_FLAG_TINT */
     u8 m_ColorType;       /* 0x187 eColorType */
     ESP_COLOR m_Color;    /* 0x188 */
     /* 0x198 how the colour changes. GUESS: all names */
@@ -780,7 +805,7 @@ public:
     /* size 0x2B0 or more */
 };
 
-/* Is a place on the screen? The place 0, 0, 0 of a matrix, its depth goes to *pZ; 0: yes, -1: no. GUESS: the names of both */
+/* Is a place on the screen? The place 0, 0, 0 of a matrix; its place in the drawing list goes to *pZ: 50 and 10 for each unit of distance; 0: yes, -1: no. GUESS: the names of both */
 int calcDepth(const cMatrix &mtx, int *pZ);
 /* also: so much farther away (*pOffset) it is when it is moved by offset away from the camera; pos: the place in the world */
 int calcDepthOffset(const cMatrix &mtx, const cVec &pos, f32 offset, int *pZ, f32 *pOffset);
@@ -811,7 +836,7 @@ void KillEspOfType(eEffDataType type);
 void KillEspOfFlag(int flag); /* of tagEFF_PARAM::m_Flag */
 void KillEsp(eEffDataType type, eEffId id);
 void VanishEspOf(cObj *pOwner, int ownerId, u8 frame);
-void VanishEsp(eEffDataType type, eEffId id, u8 frame, int mode); /* eEspEraseMode */
+void VanishEsp(eEffDataType type, eEffId id, u8 frame, int isOthers); /* isOthers: all but those of type and id */
 void EspAllKill();
 
 /* GUESS: the name; a tag ends the packet of the one before it */

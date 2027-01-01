@@ -314,7 +314,7 @@ void cOm1f::R0_break() {
         SetEffect(eEffDataType_Om1f, eEffId_2, this, 0, -1, EFF_OWNER_SAME);
         cParts *pParts = getParts(PARTS_PRESS);
         Snd.SeCall(SE_BLK_ROOM, SE_ROOM_TRAP_BREAK, *this, 0, pParts, 0, 0);
-        KillEffect(this, 1, eEspEraseMode_2);
+        KillEffect(this, 1, eEspEraseMode_Both);
         g_EmManage.CreateItem(pos, OBJ_ID_NONE, 0);
         setAllPiece();
         breakCommon();

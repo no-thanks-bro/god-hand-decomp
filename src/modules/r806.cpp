@@ -95,7 +95,7 @@ void cR806::checkBattle() {
     while (boss.GetVital() > boss.GetVitalMax() / 2) {
         Sce()->sleep(1);
     }
-    KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
+    KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_Both);
     if (se != 0) {
         Snd.SeStop((eSndId)se);
     }

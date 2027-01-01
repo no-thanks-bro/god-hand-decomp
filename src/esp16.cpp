@@ -14,7 +14,7 @@ int esp16::setup(tagEFF_PARAM *pParam) {
     m_Interval = m_pEst->m_ParamB[2];
     m_IsOnGround = m_pEst->m_ParamB[3];
     m_IsKeepScale = m_pEst->m_ParamB[4];
-    if ((u32)m_Space >= 2) {
+    if ((u32)m_Space >= SPACE_NUM) {
         return 0;
     }
     if (m_IsOnGround >= 2) {
@@ -50,7 +50,7 @@ void esp16::update() {
             MtxCopy(mtx, getWorldMatrix());
             cVec rot;
             MtxGetRotVec(rot, mtx, 0);
-            if (!m_pEst->m_ParamB[11]) {
+            if (!m_pEst->m_ParamB[11]) { /* else its rotation is not handed on */
                 param.m_Rot = rot;
             }
         }

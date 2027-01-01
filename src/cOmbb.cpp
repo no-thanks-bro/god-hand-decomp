@@ -13,7 +13,7 @@ cOmbb::cOmbb() {
 }
 
 cOmbb::~cOmbb() {
-    KillEffect(this, 0, eEspEraseMode_2);
+    KillEffect(this, 0, eEspEraseMode_Both);
     if (m_SeId) {
         Snd.SeStop(m_SeId);
     }
@@ -76,7 +76,7 @@ void cOmbb::R0_move() {
 }
 
 void cOmbb::R0_die() {
-    KillEffect(this, 0, eEspEraseMode_2);
+    KillEffect(this, 0, eEspEraseMode_Both);
     dieCommon();
 }
 
@@ -84,7 +84,7 @@ void cOmbb::setFire() {
     if (!m_IsFire) {
         m_Rno0 = R0_MOVE;
         m_Rno2 = MOVE_FIRE_INIT;
-        KillEffect(this, 0, eEspEraseMode_2);
+        KillEffect(this, 0, eEspEraseMode_Both);
         SetEffect(eEffDataType_Room, eEffId_1, this, 0, 0, EFF_OWNER_SAME);
         m_SeId = (eSndId)Snd.SeCall(SE_BLK_ROOM, 21, *this, 0, 0, 0, 0);
         m_IsFire = true;
@@ -92,7 +92,7 @@ void cOmbb::setFire() {
 }
 
 void cOmbb::clearFire() {
-    KillEffect(this, 0, eEspEraseMode_2);
+    KillEffect(this, 0, eEspEraseMode_Both);
     SetEffect(eEffDataType_Room, eEffId_2, this, 0, 0, EFF_OWNER_SAME);
     if (m_SeId) {
         Snd.SeStop(m_SeId);

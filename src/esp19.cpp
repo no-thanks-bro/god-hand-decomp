@@ -8,7 +8,7 @@
 #include "string.h"
 #include "vec.h"
 
-cVec s_Sample; /* GUESS: the name */
+cVec s_Sample; /* the light on the screen, z: its distance; below 0: it was looked at already. GUESS: the name */
 static bool s_IsUsed; /* an effect of this kind has moved */
 static bool s_IsVisible = false; /* the light is not behind anything */
 static f32 s_Alpha = 0.0f;
@@ -150,7 +150,7 @@ void checkEsp19Light() {
         middle -= cut;
         sceGsSetDefStoreImage(&image, DISP_DEPTH_ADDR, DISPLAY_W / 64, SCE_GS_PSMZ16S, x, y, DEPTH_NUM - cut, 1);
         FlushCache(WRITEBACK_DCACHE);
-        u32 mask = sceGsPutIMR(sceGsGetIMR() | 0x400);
+        u32 mask = sceGsPutIMR(sceGsGetIMR() | 0x400); /* no interrupt at each line of the picture meanwhile */
         int result = sceGsExecStoreImage(&image, (u128 *)s_DepthBuf);
         sceGsPutIMR(mask);
         if (result != -1) {
@@ -164,8 +164,8 @@ void checkEsp19Light() {
             }
             if (isVisible) {
                 int num = s_SampleNum;
-                if (num > 6) {
-                    num = 6;
+                if (num > (int)ARRAY_NUM(places)) {
+                    num = ARRAY_NUM(places);
                 }
                 for (int i = 0; i < num; i++) {
                     int no = places[i] + middle;

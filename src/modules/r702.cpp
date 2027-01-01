@@ -130,7 +130,7 @@ static void taskBattle() {
             Sce()->waitCam();
             Fade.start(0, FADE_NO_ZTEST | FADE_KEEP, FADE_BLEND_NORMAL, 0, 0xFF000000, 10);
             Sce()->sleep(10);
-            KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_2);
+            KillEffect(eEffDataType_Room, eEffId_1, eEspEraseMode_Both);
             Getplayer()->setSuspend(false);
             step++;
             break;

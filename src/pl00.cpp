@@ -579,7 +579,7 @@ void pl00::Move() {
     if (m_PowerUpTime) {
         m_PowerUpTime--;
         if (m_PowerUpTime <= 0) {
-            KillEffect(Getplayer(), 5, eEspEraseMode_2);
+            KillEffect(Getplayer(), 5, eEspEraseMode_Both);
         }
     }
     int stage = Sys.m_Stage;
@@ -2580,11 +2580,11 @@ void pl00::R1_combo() {
         case PL_SKILL_CHARGED_PUNCH_3:
         case PL_SKILL_CHARGED_PUNCH_4:
         case PL_SKILL_GOD_CHARGED_PUNCH:
-            SetMotionEffect(this, eEffDataType_Core, eEffId_26, 2, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Core, eEffId_26, 2, eEspEraseMode_Both, 0);
             break;
         case PL_SKILL_INVINCIBLE_FIST:
             m_SeTimer = 999;
-            SetMotionEffect(this, eEffDataType_Core, eEffId_43, 2, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Core, eEffId_43, 2, eEspEraseMode_Both, 0);
             break;
         }
         m_WorkVec[1].z = 0.5f;
@@ -2636,10 +2636,10 @@ void pl00::R1_combo() {
                 switch (m_Skill) {
                 case PL_SKILL_FIST_OF_JUSTICE:
                 case PL_SKILL_FIST_OF_GOD:
-                    SetMotionEffect(this, eEffDataType_Core, eEffId_26, 2, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Core, eEffId_26, 2, eEspEraseMode_Both, 0);
                     break;
                 case PL_SKILL_INVINCIBLE_FIST:
-                    SetMotionEffect(this, eEffDataType_Core, eEffId_26, 2, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Core, eEffId_26, 2, eEspEraseMode_Both, 0);
                     break;
                 }
             }
@@ -2682,7 +2682,7 @@ void pl00::R1_combo() {
             }
         } else {
             if (m_SeqFlag & SEQ_ATTACK) {
-                KillEffect(Getplayer(), 2, eEspEraseMode_2);
+                KillEffect(Getplayer(), 2, eEspEraseMode_Both);
             }
             if (m_WorkI[1]) {
                 m_WorkI[1] = 0;
@@ -2694,11 +2694,11 @@ void pl00::R1_combo() {
                     case PL_SKILL_CHARGED_PUNCH_2:
                     case PL_SKILL_CHARGED_PUNCH_3:
                     case PL_SKILL_CHARGED_PUNCH_4:
-                        KillEffect(Getplayer(), 2, eEspEraseMode_2);
+                        KillEffect(Getplayer(), 2, eEspEraseMode_Both);
                         SetEffect(eEffDataType_Core, eEffId_27, this, 0, -1, EFF_OWNER_SAME);
                         break;
                     case PL_SKILL_GOD_CHARGED_PUNCH:
-                        KillEffect(Getplayer(), 2, eEspEraseMode_2);
+                        KillEffect(Getplayer(), 2, eEspEraseMode_Both);
                         SetEffect(eEffDataType_Core, eEffId_65, this, 0, -1, EFF_OWNER_SAME);
                         break;
                     case PL_SKILL_INVINCIBLE_FIST:
@@ -3008,7 +3008,7 @@ void pl00::R1_downBlow() {
         if (m_WorkF[1] > 0.0f && m_WorkI[0]) {
             if (m_WorkI[1] == 0) {
                 m_WorkI[1] = 1;
-                SetMotionEffect(this, eEffDataType_Core, eEffId_31, 2, eEspEraseMode_2, 0);
+                SetMotionEffect(this, eEffDataType_Core, eEffId_31, 2, eEspEraseMode_Both, 0);
             }
             if (Sys.m_Pad[0].m_On & (PAD_TRIANGLE | PAD_CROSS | PAD_SQUARE)) {
                 m_MotionSpeed = 0.025f;
@@ -3032,12 +3032,12 @@ void pl00::R1_downBlow() {
             }
         } else {
             if (m_SeqFlag & SEQ_ATTACK) {
-                KillEffect(Getplayer(), 2, eEspEraseMode_2);
+                KillEffect(Getplayer(), 2, eEspEraseMode_Both);
             }
             if (m_WorkI[1]) {
                 m_WorkI[1] = 0;
                 if (m_WorkF[0] >= 2.5f) {
-                    KillEffect(Getplayer(), 2, eEspEraseMode_2);
+                    KillEffect(Getplayer(), 2, eEspEraseMode_Both);
                     SetEffect(eEffDataType_Core, eEffId_32, this, 0, -1, EFF_OWNER_SAME);
                 }
                 Snd.SeStop(m_LoopSe);
@@ -10632,11 +10632,11 @@ void pl00::moveHeat() {
     if (m_PlFlag & PLFLAG_HEAT_END) {
         if (g_HeatSys.GetHeatLv() == 0) {
             if (m_HandEffNo != 0) {
-                KillEffect(this, 3, eEspEraseMode_2);
+                KillEffect(this, 3, eEspEraseMode_Both);
                 m_HandEffNo = 0;
             }
         } else if (m_HandEffNo != 1) {
-            KillEffect(this, 3, eEspEraseMode_2);
+            KillEffect(this, 3, eEspEraseMode_Both);
             m_HandEffNo = 1;
             switch (CoreSave.getCostumeNo()) {
             default:
@@ -14704,7 +14704,7 @@ void pl00::moveDizzyEffect() {
         }
     } else if (m_PlFlag & PLFLAG_DIZZY) {
         m_PlFlag &= ~PLFLAG_DIZZY;
-        KillEffect(this, 4, eEspEraseMode_2);
+        KillEffect(this, 4, eEspEraseMode_Both);
     }
 }
 
@@ -15162,9 +15162,9 @@ int pl00::checkFallDamage() {
 void pl00::endGodReelEffect() {
     if (m_pGodReelEm && !(m_PlFlag & PLFLAG_GOD_REEL)) {
         if (m_pGodReelEm->m_EmKind == OBJ_ID_EM6A) {
-            KillEffect(eEffDataType_Core, eEffId_79, eEspEraseMode_2);
+            KillEffect(eEffDataType_Core, eEffId_79, eEspEraseMode_Both);
         }
-        KillEffect(eEffDataType_Core, eEffId_61, eEspEraseMode_2);
+        KillEffect(eEffDataType_Core, eEffId_61, eEspEraseMode_Both);
         m_pGodReelEm = 0;
     }
 }

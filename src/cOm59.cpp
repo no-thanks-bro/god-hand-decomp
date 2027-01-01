@@ -43,9 +43,9 @@ cOm59::~cOm59() {
             g_CollScr.release(m_pObjColl[i]);
         }
     }
-    KillEffect(this, EFFECT_ARM, eEspEraseMode_2);
-    KillEffect(this, EFFECT_ARM_2, eEspEraseMode_2);
-    KillEffect(this, EFFECT_BREAK, eEspEraseMode_2);
+    KillEffect(this, EFFECT_ARM, eEspEraseMode_Both);
+    KillEffect(this, EFFECT_ARM_2, eEspEraseMode_Both);
+    KillEffect(this, EFFECT_BREAK, eEspEraseMode_Both);
 }
 
 int cOm59::Initialize() {
@@ -197,8 +197,8 @@ void cOm59::R0_wait() {
 void cOm59::R0_break() {
     switch (m_Rno1) {
     case BREAK_INIT: {
-        KillEffect(this, EFFECT_ARM_2, eEspEraseMode_0);
-        VanishEffect(this, EFFECT_ARM, 2, 30);
+        KillEffect(this, EFFECT_ARM_2, eEspEraseMode_Emitter);
+        VanishEffect(this, EFFECT_ARM, eEspEraseMode_Both, 30);
         cVec pos;
         pos = *getPos();
         SetEffectPos(eEffDataType_Core, eEffId_7, 0, pos, 1.0f, -1);
@@ -298,8 +298,8 @@ void cOm59::setBreak() {
     }
     g_CollSolidManage.SetActive(this, false);
     m_ArmFlag |= ARM_BROKEN;
-    KillEffect(this, EFFECT_ARM, eEspEraseMode_2);
-    KillEffect(this, EFFECT_ARM_2, eEspEraseMode_2);
+    KillEffect(this, EFFECT_ARM, eEspEraseMode_Both);
+    KillEffect(this, EFFECT_ARM_2, eEspEraseMode_Both);
     setMeshDispFromLayer(1, false);
     setRno(this, R0_WAIT, R1_STAY, 2, 0);
 }
@@ -367,7 +367,7 @@ void cOm59::R1_stay() {
         addNullSpeed(1.0f);
         if (m_BrokenTime++ < 300) {
             if (m_Rno3 == 0) {
-                KillEffect(this, EFFECT_BREAK, eEspEraseMode_2);
+                KillEffect(this, EFFECT_BREAK, eEspEraseMode_Both);
                 m_Rno3++;
             }
         }

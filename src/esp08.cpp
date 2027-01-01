@@ -140,7 +140,7 @@ void esp08::draw() {
     if (m_Flag & FLAG_HIDE) {
         return;
     }
-    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(BIT_OWN_ALPHA)) {
         return;
     }
     if (m_Flag & FLAG_SCREEN_SIZE) {
@@ -241,7 +241,7 @@ void esp08::draw() {
     }
     ESP_COLOR color = m_Color * 128.0f;
     color.clamp(0.0f, 255.0f);
-    if (m_pObj && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && !isFlag(BIT_OWN_ALPHA)) {
         color.a *= m_pObj->getAlpha();
     } else {
         color.a *= rate;
@@ -276,7 +276,7 @@ void esp08::draw() {
         isShaded = 0;
     }
     g_pEspGifTag = 0;
-    putGifTag(pReg, SCE_GIF_SET_TAG(5, 0, 1, (u64)isShaded << 3 | SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
+    putGifTag(pReg, SCE_GIF_SET_TAG(5, 0, 1, (u64)isShaded << 3 /* SCE_GS_PRIM_IIP */ | SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
     if (m_Flag & FLAG_NO_DEPTH_TEST) {
         putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));

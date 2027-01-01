@@ -256,7 +256,7 @@ void esp06::copyScreen(eOtType type, int no) {
 void esp06::drawGlow(eOtType type, int no, int isBlurred) {
     u32 addr;
     u32 addr2;
-    int size = 0x15;
+    int size = 0x15; /* of the packet, in units of 16 bytes */
     if (m_IsCompare) {
         addr = GLOW_ADDR_BLUR_XY;
         addr2 = GLOW_ADDR;
@@ -278,7 +278,7 @@ void esp06::drawGlow(eOtType type, int no, int isBlurred) {
     PUT(p, SCE_GS_FRAME_1);
     PUT_REG(p, SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
     PUT_REG(p, SCE_GS_SET_TEST(0, SCE_GS_ALPHA_GEQUAL, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
-    putAlphaReg(p, 5);
+    putAlphaReg(p, BLEND_ADD_FULL);
     if (m_IsCompare == 0) {
         PUT_QUAD(p, pQuad, pEnd, GLOW_PRIM, SCE_GS_SET_TEX0(addr, GLOW_W / 64, SCE_GS_PSMCT32, 7, 7, 1, 0, 0, 0, 0, 0, 1), 0, 0, DisplayW(), DisplayH(), 0, 0, GLOW_W - 1, GLOW_H,
                 color, color, color);

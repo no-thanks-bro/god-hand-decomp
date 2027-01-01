@@ -328,7 +328,7 @@ void MoveEsp() {
                         isObjMoving = isFlagClear(pEsp->m_pObj->m_ModelFlag, cObj::MODEL_SUSPEND);
                     }
                     if (!(pEsp->m_ParamFlag & tagEFF_PARAM::FLAG_EVENT)) {
-                        if (!getBit(pEsp->m_ParamFlag, 6)) {
+                        if (!getBit(pEsp->m_ParamFlag, tagEFF_PARAM::BIT_NO_SPEED_RATE)) {
                             if (!isObjMoving) {
                                 continue;
                             }
@@ -361,7 +361,7 @@ void TransEsp() {
                 isObjMoving = true;
             }
             if (isStop && !(pEsp->m_ParamFlag & tagEFF_PARAM::FLAG_EVENT)) {
-                if (!getBit(pEsp->m_ParamFlag, 6)) {
+                if (!getBit(pEsp->m_ParamFlag, tagEFF_PARAM::BIT_NO_SPEED_RATE)) {
                     if (!isObjMoving) {
                         continue;
                     }
@@ -448,11 +448,11 @@ void VanishEspOf(cObj *pOwner, int ownerId, u8 frame) {
     }
 }
 
-void VanishEsp(eEffDataType type, eEffId id, u8 frame, int mode) {
+void VanishEsp(eEffDataType type, eEffId id, u8 frame, int isOthers) {
     for (int i = 0; i < ESP_NUM; i++) {
         if (bitCkTop(g_EspUsed, i) && !bitCkTop(g_EspKill, i) && !bitCkTop(g_EspKillOld, i)) {
             espBase *pEsp = getEsp(i);
-            if ((mode == 0 && pEsp->m_DataType == type && pEsp->m_EffId == id) || (mode == 1 && !(pEsp->m_DataType == type && pEsp->m_EffId == id))) {
+            if ((isOthers == 0 && pEsp->m_DataType == type && pEsp->m_EffId == id) || (isOthers == 1 && !(pEsp->m_DataType == type && pEsp->m_EffId == id))) {
                 pEsp->vanish(frame);
             }
         }
@@ -570,7 +570,7 @@ int espBase::stepColor() {
         }
         m_Color = getKeyColor(m_PatCnt);
         m_Color.a = getKeyAlpha(m_PatCnt);
-        if (m_ColorFlag & 1) {
+        if (m_ColorFlag & COLOR_FLAG_TINT) {
             m_Color.r *= m_Tint[0] * (1.0f / 255.0f);
             m_Color.g *= m_Tint[1] * (1.0f / 255.0f);
             m_Color.b *= m_Tint[2] * (1.0f / 255.0f);
@@ -692,20 +692,20 @@ void espBase::leaveParent() {
                 return;
             }
             m_Flag |= FLAG_DETACHED;
-            cVec pos(m_Speed[0], m_Speed[1], m_Speed[2]);
+            cVec speed(m_Speed[0], m_Speed[1], m_Speed[2]);
             cMatrix mtx;
             MtxCopy(mtx, getParent()->getWorldMatrix());
             MtxSetTrans(mtx, cVec());
-            sceVu0ApplyMatrix(pos, mtx, pos);
-            m_Speed[0] = pos.x;
-            m_Speed[1] = pos.y;
-            m_Speed[2] = pos.z;
-            if (m_SpeedType == 1) {
-                cVec speed(m_Accel[0], m_Accel[1], m_Accel[2]);
-                sceVu0ApplyMatrix(speed, mtx, speed);
-                m_Accel[0] = speed.x;
-                m_Accel[1] = speed.y;
-                m_Accel[2] = speed.z;
+            sceVu0ApplyMatrix(speed, mtx, speed);
+            m_Speed[0] = speed.x;
+            m_Speed[1] = speed.y;
+            m_Speed[2] = speed.z;
+            if (m_SpeedType == SPEED_TYPE_AXIS) {
+                cVec accel(m_Accel[0], m_Accel[1], m_Accel[2]);
+                sceVu0ApplyMatrix(accel, mtx, accel);
+                m_Accel[0] = accel.x;
+                m_Accel[1] = accel.y;
+                m_Accel[2] = accel.z;
             }
         }
         if (getParent() && !(m_Flag & FLAG_KEEP_ROT)) {
@@ -724,20 +724,20 @@ void espBase::detach() {
                 return;
             }
             m_Flag |= FLAG_DETACHED;
-            cVec pos(m_Speed[0], m_Speed[1], m_Speed[2]);
+            cVec speed(m_Speed[0], m_Speed[1], m_Speed[2]);
             cMatrix mtx;
             MtxCopy(mtx, getParent()->getWorldMatrix());
             MtxSetTrans(mtx, cVec());
-            sceVu0ApplyMatrix(pos, mtx, pos);
-            m_Speed[0] = pos.x;
-            m_Speed[1] = pos.y;
-            m_Speed[2] = pos.z;
-            if (m_SpeedType == 1) {
-                cVec speed(m_Accel[0], m_Accel[1], m_Accel[2]);
-                sceVu0ApplyMatrix(speed, mtx, speed);
-                m_Accel[0] = speed.x;
-                m_Accel[1] = speed.y;
-                m_Accel[2] = speed.z;
+            sceVu0ApplyMatrix(speed, mtx, speed);
+            m_Speed[0] = speed.x;
+            m_Speed[1] = speed.y;
+            m_Speed[2] = speed.z;
+            if (m_SpeedType == SPEED_TYPE_AXIS) {
+                cVec accel(m_Accel[0], m_Accel[1], m_Accel[2]);
+                sceVu0ApplyMatrix(accel, mtx, accel);
+                m_Accel[0] = accel.x;
+                m_Accel[1] = accel.y;
+                m_Accel[2] = accel.z;
             }
         }
         cVec rot = getLocalRotation();
@@ -748,7 +748,7 @@ void espBase::detach() {
         cVec pos = getWorldTranslation();
         int no = m_pEst->m_PartsNo;
         if (no < m_pObj->getPartsNum()) {
-            cParts *pParts = no == -2 ? m_pObj : m_pObj->getParts(no);
+            cParts *pParts = no == EST_DATA::PARTS_OBJ_PARENT ? m_pObj : m_pObj->getParts(no);
             cMatrix inv;
             MtxInvertRigid(inv, pParts->m_Mtx);
             sceVu0ApplyMatrix(pos, inv, pos);
@@ -945,7 +945,7 @@ void espBase::stepPos() {
 
 void espBase::stepSpeed() {
     cVec speed(m_Speed[0], m_Speed[1], m_Speed[2]);
-    if ((m_pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED) || !isFlag(FLAG_NO_SPEED_RATE) || m_OldPatNo != m_PatNo) {
+    if ((m_pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED) || !isFlag(BIT_SPEED_RATE) || m_OldPatNo != m_PatNo) {
         speed *= m_SpeedKeep;
     }
     m_Speed[0] = speed.x;
@@ -1086,24 +1086,24 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
         g_EspCornerQ[0] = g_EspCornerQ[1] = g_EspCornerQ[2] = g_EspCornerQ[3] = 1.0f / g_EspCenter[3];
         sceVu0DivVector(g_EspCenter, g_EspCenter, g_EspCenter[3]);
         cVec scale = getLocalScale();
-        f32 left_ = -(scale.x * pivotX);
-        f32 top_ = -(scale.y * pivotY);
-        f32 right_ = -(-scale.x * (1.0f - pivotX));
-        f32 bottom_ = -(-scale.y * (1.0f - pivotY));
-        g_EspPlace[0][0] = left_;
-        g_EspPlace[0][1] = top_;
+        f32 left = -(scale.x * pivotX);
+        f32 top = -(scale.y * pivotY);
+        f32 right = -(-scale.x * (1.0f - pivotX));
+        f32 bottom = -(-scale.y * (1.0f - pivotY));
+        g_EspPlace[0][0] = left;
+        g_EspPlace[0][1] = top;
         g_EspPlace[0][2] = 0.0f;
         g_EspPlace[0][3] = 1.0f;
-        g_EspPlace[1][0] = right_;
-        g_EspPlace[1][1] = top_;
+        g_EspPlace[1][0] = right;
+        g_EspPlace[1][1] = top;
         g_EspPlace[1][2] = 0.0f;
         g_EspPlace[1][3] = 1.0f;
-        g_EspPlace[2][0] = left_;
-        g_EspPlace[2][1] = bottom_;
+        g_EspPlace[2][0] = left;
+        g_EspPlace[2][1] = bottom;
         g_EspPlace[2][2] = 0.0f;
         g_EspPlace[2][3] = 1.0f;
-        g_EspPlace[3][0] = right_;
-        g_EspPlace[3][1] = bottom_;
+        g_EspPlace[3][0] = right;
+        g_EspPlace[3][1] = bottom;
         g_EspPlace[3][2] = 0.0f;
         g_EspPlace[3][3] = 1.0f;
         cMatrix rotMtx;
@@ -1128,10 +1128,10 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
             pCorner[2][2] += add;
             pCorner[3][2] += add;
         }
-        int left = 0;
-        int right = 0;
-        int top = 0;
-        int bottom = 0;
+        int outLeft = 0;
+        int outRight = 0;
+        int outTop = 0;
+        int outBottom = 0;
         for (int i = 0; i < 4; i++) {
             if (pCorner[i][2] < 0) {
                 return -1;
@@ -1145,47 +1145,47 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
                 return -1;
             }
             if (x < ((0x800 - DISPLAY_W / 2) << 4)) {
-                left++;
+                outLeft++;
             }
             if (x > ((0x800 - DISPLAY_W / 2 + DISPLAY_W) << 4)) {
-                right++;
+                outRight++;
             }
             if (y < (DISPLAY_TOP << 4)) {
-                top++;
+                outTop++;
             }
             if (y > ((DISPLAY_TOP + DISPLAY_H) << 4)) {
-                bottom++;
+                outBottom++;
             }
         }
-        if (left == 4 || right == 4 || top == 4 || bottom == 4) {
+        if (outLeft == 4 || outRight == 4 || outTop == 4 || outBottom == 4) {
             return -1;
         }
     } else {
-        f32 left_ = size.x * pivotX;
-        f32 top_ = size.y * pivotY;
-        f32 right_ = -size.x * (1.0f - pivotX);
-        f32 bottom_ = -size.y * (1.0f - pivotY);
+        f32 left = size.x * pivotX;
+        f32 top = size.y * pivotY;
+        f32 right = -size.x * (1.0f - pivotX);
+        f32 bottom = -size.y * (1.0f - pivotY);
         sceVu0FVECTOR place[4];
-        place[0][0] = left_;
-        place[0][1] = top_;
+        place[0][0] = left;
+        place[0][1] = top;
         place[0][2] = 0.0f;
         place[0][3] = 1.0f;
-        place[1][0] = right_;
-        place[1][1] = top_;
+        place[1][0] = right;
+        place[1][1] = top;
         place[1][2] = 0.0f;
         place[1][3] = 1.0f;
-        place[2][0] = left_;
-        place[2][1] = bottom_;
+        place[2][0] = left;
+        place[2][1] = bottom;
         place[2][2] = 0.0f;
         place[2][3] = 1.0f;
-        place[3][0] = right_;
-        place[3][1] = bottom_;
+        place[3][0] = right;
+        place[3][1] = bottom;
         place[3][2] = 0.0f;
         place[3][3] = 1.0f;
-        int left = 0;
-        int right = 0;
-        int top = 0;
-        int bottom = 0;
+        int outLeft = 0;
+        int outRight = 0;
+        int outTop = 0;
+        int outBottom = 0;
         for (int i = 0; i < ARRAY_NUM(place); i++) {
             sceVu0FVECTOR point;
             sceVu0ApplyMatrix(point, mtx, place[i]);
@@ -1207,19 +1207,19 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
                 return -1;
             }
             if (x < ((0x800 - DISPLAY_W / 2) << 4)) {
-                left++;
+                outLeft++;
             }
             if (x > ((0x800 - DISPLAY_W / 2 + DISPLAY_W) << 4)) {
-                right++;
+                outRight++;
             }
             if (y < (DISPLAY_TOP << 4)) {
-                top++;
+                outTop++;
             }
             if (y > ((DISPLAY_TOP + DISPLAY_H) << 4)) {
-                bottom++;
+                outBottom++;
             }
         }
-        if (left == 4 || right == 4 || top == 4 || bottom == 4) {
+        if (outLeft == 4 || outRight == 4 || outTop == 4 || outBottom == 4) {
             return -1;
         }
     }
@@ -1242,10 +1242,10 @@ int espBase::calcCornerFlat(sceVu0IVECTOR *pCorner) {
     place[0][3] = place[1][3] = place[2][3] = place[3][3] = 1.0f;
     cMatrix mtx;
     MtxCopy(mtx, getLocalMatrix());
-    int left = 0;
-    int right = 0;
-    int top = 0;
-    int bottom = 0;
+    int outLeft = 0;
+    int outRight = 0;
+    int outTop = 0;
+    int outBottom = 0;
     for (int i = 3; i >= 0; i--) {
         sceVu0ApplyMatrix(place[i], mtx, place[i]);
         int x = (int)(place[i][0] * 16.0f) + ((0x800 - DISPLAY_W / 2) << 4);
@@ -1260,14 +1260,14 @@ int espBase::calcCornerFlat(sceVu0IVECTOR *pCorner) {
         }
         int maxX = (0x800 - DISPLAY_W / 2 + DISPLAY_W) << 4;
         int maxY = (DISPLAY_TOP + DISPLAY_H) << 4;
-        left += x < (0x800 - DISPLAY_W / 2) << 4;
-        right += x > maxX;
-        top += y < DISPLAY_TOP << 4;
-        bottom += y > maxY;
-        pCorner[i][2] = 0xFFF00;
+        outLeft += x < (0x800 - DISPLAY_W / 2) << 4;
+        outRight += x > maxX;
+        outTop += y < DISPLAY_TOP << 4;
+        outBottom += y > maxY;
+        pCorner[i][2] = 0xFFF00; /* in front of everything */
         pCorner[i][3] = 1;
     }
-    if (left == 4 || right == 4 || top == 4 || bottom == 4) {
+    if (outLeft == 4 || outRight == 4 || outTop == 4 || outBottom == 4) {
         return -1;
     }
     g_EspCornerQ[0] = 1.0f;
@@ -1281,7 +1281,7 @@ void espBase::Trans() {
     if (m_Flag & FLAG_HIDE) {
         return;
     }
-    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(FLAG_OWN_ALPHA)) {
+    if (m_pObj && m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT && !isFlag(BIT_OWN_ALPHA)) {
         return;
     }
     draw();
@@ -1442,7 +1442,7 @@ void espBase::draw() {
     ESP_COLOR color = m_Color * 128.0f;
     color.clamp(0.0f, 255.0f);
     if (m_pObj) {
-        if (!isFlag(FLAG_OWN_ALPHA)) {
+        if (!isFlag(BIT_OWN_ALPHA)) {
             if (m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT) {
                 color.a = 0.0f;
             } else {

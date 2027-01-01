@@ -327,9 +327,9 @@ void KillMotionEffect(cGameObj *pObj) {
         for (u32 i = 0; i < pSeq->m_EffectNum; i++, pEffect++) {
             if (pEffect->m_No != -1) {
                 if (pEffect->m_Flag & 2) {
-                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_2);
+                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_Both);
                 } else {
-                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_0);
+                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_Emitter);
                 }
             }
         }
@@ -373,9 +373,9 @@ void KillMotionEffectSub(cGameObj *pObj) {
         for (u32 i = 0; i < pSeq->m_EffectNum; i++, pEffect++) {
             if (pEffect->m_No != -1) {
                 if (pEffect->m_Flag & 2) {
-                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_2);
+                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_Both);
                 } else {
-                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_0);
+                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_Emitter);
                 }
             }
         }

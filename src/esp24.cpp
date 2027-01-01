@@ -39,21 +39,22 @@ int esp24::setup(tagEFF_PARAM *pParam) {
     m_Range = m_pEst->m_ParamF[8] * 1000.0f;
     m_TimeY = m_pEst->m_ParamB[0];
     m_TimeX = m_pEst->m_ParamB[1];
-    if (m_TimeY < -1) {
+    if (m_TimeY < TIME_ENDLESS) {
+        /* a slip of the game, here and below: m_EspId is missing */
         printEffErr(this, "ESP_ID[%d] : c0[%d] invalid.", m_TimeY);
         return 0;
     }
-    if (m_TimeX < -1) {
+    if (m_TimeX < TIME_ENDLESS) {
         printEffErr(this, "ESP_ID[%d] : c1[%d] invalid.", m_TimeX);
         return 0;
     }
     if (isCameraNear()) {
-        if (m_TimeY != -1) {
+        if (m_TimeY != TIME_ENDLESS) {
             CamWork()->m_VibTimeY = m_TimeY;
         } else {
             CamWork()->m_VibTimeY = 0;
         }
-        if (m_TimeX != -1) {
+        if (m_TimeX != TIME_ENDLESS) {
             CamWork()->m_VibTimeX = m_TimeX;
         } else {
             CamWork()->m_VibTimeX = 0;
@@ -62,30 +63,31 @@ int esp24::setup(tagEFF_PARAM *pParam) {
     return 1;
 }
 
+/* Without an end the camera is told in each frame to shake for two more; one of them is left when it has shaken since the last frame. */
 void esp24::update() {
     espBase::update();
     bool isNew = false;
-    if (m_TimeY == -1 && isCameraNear()) {
+    if (m_TimeY == TIME_ENDLESS && isCameraNear()) {
         if (CamWork()->m_VibTimeY != 1) {
             isNew = true;
         }
         CamWork()->m_VibTimeY = 2;
     }
-    if (m_TimeX == -1 && isCameraNear()) {
+    if (m_TimeX == TIME_ENDLESS && isCameraNear()) {
         if (CamWork()->m_VibTimeX != 1) {
             isNew = true;
         }
         CamWork()->m_VibTimeX = 2;
     }
     if (isNew) {
-        if (m_TimeY == -1) {
+        if (m_TimeY == TIME_ENDLESS) {
             SET_VIB_Y();
         }
-        if (m_TimeX == -1) {
+        if (m_TimeX == TIME_ENDLESS) {
             SET_VIB_X();
         }
     }
-    if (m_TimeY != -1 && m_TimeX != -1) {
+    if (m_TimeY != TIME_ENDLESS && m_TimeX != TIME_ENDLESS) {
         kill();
     }
 }

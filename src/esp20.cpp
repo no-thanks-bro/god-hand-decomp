@@ -60,7 +60,7 @@ int esp20::setup(tagEFF_PARAM *pParam) {
     m_EffGroup = m_pEst->m_ParamB[3];
     m_TexScaleU = m_pEst->m_ParamB[4] * 0.1f + 1.0f;
     m_TexScaleV = m_pEst->m_ParamB[5] * 0.1f + 1.0f;
-    m_TexAng = m_pEst->m_ParamB[6] * 0.03141593f;
+    m_TexAng = m_pEst->m_ParamB[6] * (PI / 100.0f);
     m_TexAngSpeed = m_pEst->m_ParamB[7] * 0.005f + 0.0f;
     m_ScrollU = m_pEst->m_ParamF[0] * 0.01f;
     m_SwingU = m_pEst->m_ParamF[1] * 0.01f;
@@ -78,7 +78,7 @@ int esp20::setup(tagEFF_PARAM *pParam) {
     if (otOffset) {
         m_pModel->m_OtOffset = otOffset;
     }
-    if (m_pEst->m_ParamB[11]) {
+    if (m_pEst->m_ParamB[11]) { /* it is drawn at each distance */
         m_pModel->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         m_pModel->m_FadeFar = 6000;
     }

@@ -119,7 +119,7 @@ void MoveEmitter() {
                         isObjMoving = isFlagClear(pEmitter->m_pObj->m_ModelFlag, cObj::MODEL_SUSPEND);
                     }
                     if (isStop && !(pEmitter->m_ParamFlag & tagEFF_PARAM::FLAG_EVENT)) {
-                        if (!getBit(pEmitter->m_ParamFlag, 6)) {
+                        if (!getBit(pEmitter->m_ParamFlag, tagEFF_PARAM::BIT_NO_SPEED_RATE)) {
                             if (!isObjMoving) {
                                 continue;
                             }
@@ -166,22 +166,22 @@ void KillEmitterOf(cObj *pOwner, int ownerId) {
     }
 }
 
-void KillEmitterOfType(eEffDataType type, int mode) {
+void KillEmitterOfType(eEffDataType type, int isOthers) {
     for (int i = 0; i < EMITTER_NUM; i++) {
         if (bitCkTop(g_EmitterUsed, i) && !bitCkTop(g_EmitterKill, i) && !bitCkTop(g_EmitterKillOld, i)) {
             espEmitter *pEmitter = getEmitter(i);
-            if ((mode == 0 && pEmitter->m_DataType == type) || (mode == 1 && pEmitter->m_DataType != type)) {
+            if ((isOthers == 0 && pEmitter->m_DataType == type) || (isOthers == 1 && pEmitter->m_DataType != type)) {
                 pEmitter->kill();
             }
         }
     }
 }
 
-void KillEmitterOfFlag(int flag, int mode) {
+void KillEmitterOfFlag(int flag, int isSet) {
     for (int i = 0; i < EMITTER_NUM; i++) {
         if (bitCkTop(g_EmitterUsed, i) && !bitCkTop(g_EmitterKill, i) && !bitCkTop(g_EmitterKillOld, i)) {
             espEmitter *pEmitter = getEmitter(i);
-            if ((mode == 1 && (pEmitter->m_ParamFlag & flag)) || (mode == 0 && !(pEmitter->m_ParamFlag & flag))) {
+            if ((isSet == 1 && (pEmitter->m_ParamFlag & flag)) || (isSet == 0 && !(pEmitter->m_ParamFlag & flag))) {
                 pEmitter->kill();
             }
         }
@@ -410,7 +410,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     }
 
     cVec rot(pEst->m_Rot[0], pEst->m_Rot[1], pEst->m_Rot[2]);
-    if (pEst->m_RotType == 0) {
+    if (pEst->m_RotType == EST_DATA::ROT_TYPE_RANGE) {
         f32 add = frand(pEst->m_RotRand[0], pEst->m_RotRand[1], &m_RandSeed);
         if (flagTest(pEst->m_Flag, EST_DATA::BIT_ROT_RAND_X)) {
             rot.x += add;
@@ -426,7 +426,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         } else {
             setRotSpeed(cVec(pEst->m_RotSpeed[0], -pEst->m_RotSpeed[1], -pEst->m_RotSpeed[2]));
         }
-    } else if (pEst->m_RotType == 1) {
+    } else if (pEst->m_RotType == EST_DATA::ROT_TYPE_AXIS) {
         cVec speed(pEst->m_RotSpeed[0], pEst->m_RotSpeed[1], pEst->m_RotSpeed[2]);
         rot.x += fRand1_1(&m_RandSeed) * pEst->m_RotRand[0];
         rot.y += fRand1_1(&m_RandSeed) * pEst->m_RotRand[1];
@@ -447,7 +447,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     setLocalRotation(rot);
 
     cVec trans(pEst->m_Trans[0], pEst->m_Trans[1], pEst->m_Trans[2]);
-    if (pEst->m_TransType == 0) {
+    if (pEst->m_TransType == EST_DATA::TRANS_TYPE_RANGE) {
         f32 min = pEst->m_TransRand[0];
         f32 max = pEst->m_TransRand[1];
         if (pEst->m_Flag & EST_DATA::FLAG_TRANS_RAND_X) {
@@ -459,7 +459,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         if (pEst->m_Flag & EST_DATA::FLAG_TRANS_RAND_Z) {
             trans.z += frand(min, max, &m_RandSeed);
         }
-    } else if (pEst->m_TransType == 1) {
+    } else if (pEst->m_TransType == EST_DATA::TRANS_TYPE_AXIS) {
         trans.x += fRand1_1(&m_RandSeed) * pEst->m_TransRand[0];
         trans.y += fRand1_1(&m_RandSeed) * pEst->m_TransRand[1];
         trans.z += fRand1_1(&m_RandSeed) * pEst->m_TransRand[2];
@@ -495,10 +495,10 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
 
     cVec speed;
     m_SpeedType = pEst->m_SpeedType;
-    if (m_SpeedType >= 2) {
-        m_SpeedType = 0;
+    if (m_SpeedType >= SPEED_TYPE_NUM) {
+        m_SpeedType = SPEED_TYPE_DIR;
     }
-    if (m_SpeedType == 0) {
+    if (m_SpeedType == SPEED_TYPE_DIR) {
         speed = cVec(pEst->m_SpeedDir.dir[0], pEst->m_SpeedDir.dir[1], pEst->m_SpeedDir.dir[2]);
         speed = speed.normalize();
         f32 dirRand = pEst->m_SpeedDir.dirRand;
@@ -518,7 +518,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         setSpeed(speed);
         m_SpeedKeep = pEst->m_SpeedDir.keep;
         m_Accel[1] = pEst->m_SpeedDir.gravity * pParam->m_SizeRate;
-    } else if (m_SpeedType == 1) {
+    } else if (m_SpeedType == SPEED_TYPE_AXIS) {
         f32 randX = fRand1_1(&m_RandSeed);
         f32 randY = fRand1_1(&m_RandSeed);
         f32 randZ = fRand1_1(&m_RandSeed);
@@ -560,7 +560,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
             switch (m_ColorType) {
             case COLOR_TYPE_KEY:
             case COLOR_TYPE_FADE:
-                m_ColorFlag |= 1;
+                m_ColorFlag |= COLOR_FLAG_TINT;
                 m_Tint[0] = (int)(pParam->m_Color.r * 255.0f);
                 m_Tint[1] = (int)(pParam->m_Color.g * 255.0f);
                 m_Tint[2] = (int)(pParam->m_Color.b * 255.0f);
@@ -684,7 +684,7 @@ void espEmitter::Move() {
         clearSpeedRate();
     }
     if (m_pEst->checkFlag2(EST_DATA::FLAG2_END_WITH_STATE2) || m_pEst->checkFlag2(EST_DATA::FLAG2_END_WITH_STATE)) {
-        if (m_pObj && m_pObj->m_Rno0 == 2) {
+        if (m_pObj && m_pObj->m_Rno0 == 2) { /* defeated: R0_DIE of the enemies */
             kill();
         }
     }
@@ -1052,7 +1052,7 @@ int espEmitter::init(EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PARAM *pPa
     if (partsNo >= EST_DATA::PARTS_OBJ_PARENT && partsNo != EST_DATA::PARTS_OBJ) {
         if (pObj) {
             if (partsNo >= pObj->getPartsNum()) {
-                char name[64];
+                char name[64]; /* for a message that is not printed any more */
                 getEffTypeString(name, (eEffDataType)m_DataType);
                 return 0;
             }
@@ -1068,7 +1068,7 @@ int espEmitter::init(EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PARAM *pPa
                     pParts = pParts->m_pLinked;
                     m_Param.m_PartsNo = pParts - pObj->getParts(0);
                 } else {
-                    char name[64];
+                    char name[64]; /* the same */
                     getEffTypeString(name, (eEffDataType)m_DataType);
                 }
             }

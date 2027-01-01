@@ -9424,7 +9424,7 @@ void cEm00::R1_wait() {
         SetMotion(this, motion, seq, 0, start, flag, 0);
         hasEffect = effectType != 1250;
         if (hasEffect) {
-            SetMotionEffect(this, effectType, effectId, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, effectType, effectId, 0, eEspEraseMode_Both, 0);
         }
         m_WorkVec[0] = *m_pPos;
         m_WorkI[0] = 30;
@@ -15580,7 +15580,7 @@ void cEm00::R1_attack() {
     eEffDataType effectType = eEffDataType_None;
     eEffId effectId = eEffId_1;
     int hasEffect;
-    eEspEraseMode erase = eEspEraseMode_0;
+    eEspEraseMode erase = eEspEraseMode_Emitter;
     cObj *pParent = 0;
 
     m_TexTime = 2;
@@ -16299,7 +16299,7 @@ void cEm00::R1_attack() {
             default:
                 pParent = m_pLoopWeapon;
                 effectType = eEffDataType_Em52;
-                erase = eEspEraseMode_2;
+                erase = eEspEraseMode_Both;
                 setAttack1(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
                 setAttack2(20, BLOW_FRONT, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(2381);
@@ -16314,7 +16314,7 @@ void cEm00::R1_attack() {
             case 1:
                 pParent = m_pLoopWeapon;
                 effectType = eEffDataType_Em52;
-                erase = eEspEraseMode_2;
+                erase = eEspEraseMode_Both;
                 setAttack1(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
                 setAttack2(20, BLOW_FRONT, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(2384);
@@ -16502,7 +16502,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM09:
             pParent = m_pEffectWeapon;
             effectType = eEffDataType_Em09;
-            erase = eEspEraseMode_2;
+            erase = eEspEraseMode_Both;
             switch (irand() % 5) {
             case 0:
             default:
@@ -16572,7 +16572,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM1F:
             effectType = eEffDataType_Em1f;
             effectId = eEffId_3;
-            erase = eEspEraseMode_2;
+            erase = eEspEraseMode_Both;
             pParent = m_pEffectWeapon;
             if (m_Flag2 & FLAG2_DIE_VANISH) {
                 setAttack(20, BLOW_FRONT_UPRIGHT_GROUND_25, DAMAGE_NO_PL_HEAVY, 0, 240);
@@ -17822,37 +17822,37 @@ void cEm00::R1_attack() {
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 switch (m_EmKind) {
                 case OBJ_ID_EM70:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_10, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_10, 0, eEspEraseMode_Both, 0);
                     break;
                 case OBJ_ID_EM71:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_12, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_12, 0, eEspEraseMode_Both, 0);
                     break;
                 case OBJ_ID_EM72:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_16, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_16, 0, eEspEraseMode_Both, 0);
                     break;
                 case OBJ_ID_EM73:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_14, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_14, 0, eEspEraseMode_Both, 0);
                     break;
                 case OBJ_ID_EM74:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0E, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0E, 0, eEspEraseMode_Both, 0);
                     break;
                 }
             } else {
                 switch (m_EmKind) {
                 case OBJ_ID_EM70:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0F, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0F, 0, eEspEraseMode_Both, 0);
                     break;
                 case OBJ_ID_EM71:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_11, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_11, 0, eEspEraseMode_Both, 0);
                     break;
                 case OBJ_ID_EM72:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_15, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_15, 0, eEspEraseMode_Both, 0);
                     break;
                 case OBJ_ID_EM73:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_13, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_13, 0, eEspEraseMode_Both, 0);
                     break;
                 case OBJ_ID_EM74:
-                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0D, 0, eEspEraseMode_2, 0);
+                    SetMotionEffect(this, eEffDataType_Em70, eEffId_0D, 0, eEspEraseMode_Both, 0);
                     break;
                 }
             }
@@ -18008,7 +18008,7 @@ void cEm00::R1_attackCombo() {
     eEffDataType effectType = eEffDataType_None;
     eEffId effectId = eEffId_1;
     int hasEffect;
-    eEspEraseMode erase = eEspEraseMode_0;
+    eEspEraseMode erase = eEspEraseMode_Emitter;
     cObj *pParent = 0;
 
     m_TexTime = 2;
@@ -18498,7 +18498,7 @@ void cEm00::R1_attackCombo() {
             pParent = m_pEffectWeapon;
             effectType = eEffDataType_Em09;
             effectId = eEffId_10;
-            erase = eEspEraseMode_2;
+            erase = eEspEraseMode_Both;
             if (irand() & 1) {
                 motion = DATA(3380);
                 seq = DATA(3381);
@@ -18528,7 +18528,7 @@ void cEm00::R1_attackCombo() {
             pParent = m_pEffectWeapon;
             effectType = eEffDataType_Em1f;
             effectId = eEffId_0D;
-            erase = eEspEraseMode_2;
+            erase = eEspEraseMode_Both;
             if (irand() & 1) {
                 motion = DATA(3412);
                 seq = DATA(3413);
@@ -18909,10 +18909,10 @@ void cEm00::R1_attackCombo() {
             motion = DATA(307);
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 SetMotion(this, motion, DATA(308), 2, 0.0f, flag, 0);
-                SetMotionEffect(this, eEffDataType_Em00, eEffId_81, 0, eEspEraseMode_2, m_pHandWeapon);
+                SetMotionEffect(this, eEffDataType_Em00, eEffId_81, 0, eEspEraseMode_Both, m_pHandWeapon);
             } else {
                 SetMotion(this, motion, DATA(308), 2, 0.0f, flag, 0);
-                SetMotionEffect(this, eEffDataType_Em00, eEffId_7C, 0, eEspEraseMode_2, m_pHandWeapon);
+                SetMotionEffect(this, eEffDataType_Em00, eEffId_7C, 0, eEspEraseMode_Both, m_pHandWeapon);
             }
         } else {
             switch (m_EmKind) {
@@ -18972,7 +18972,7 @@ void cEm00::R1_attackCombo() {
                 pParent = m_pEffectWeapon;
                 effectType = eEffDataType_Em1f;
                 effectId = eEffId_14;
-                erase = eEspEraseMode_2;
+                erase = eEspEraseMode_Both;
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3428);
                 } else {
@@ -19148,10 +19148,10 @@ void cEm00::R1_attackCombo() {
             default:
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     SetMotion(this, motion, DATA(313), 2, 0.0f, flag, 0);
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_82, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_82, 0, eEspEraseMode_Both, m_pHandWeapon);
                 } else {
                     SetMotion(this, motion, DATA(313), 2, 0.0f, flag, 0);
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7D, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7D, 0, eEspEraseMode_Both, m_pHandWeapon);
                 }
                 break;
             case OBJ_ID_OM62:
@@ -19159,10 +19159,10 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_OM79:
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     SetMotion(this, motion, DATA(314), 2, 0.0f, flag, 0);
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_82, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_82, 0, eEspEraseMode_Both, m_pHandWeapon);
                 } else {
                     SetMotion(this, motion, DATA(314), 2, 0.0f, flag, 0);
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7D, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7D, 0, eEspEraseMode_Both, m_pHandWeapon);
                 }
                 break;
             }
@@ -19221,7 +19221,7 @@ void cEm00::R1_attackCombo() {
                 pParent = m_pEffectWeapon;
                 effectType = eEffDataType_Em1f;
                 effectId = eEffId_16;
-                erase = eEspEraseMode_2;
+                erase = eEspEraseMode_Both;
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3431);
                 } else {
@@ -21872,7 +21872,7 @@ void cEm00::R1_rushSwell() {
         flag = getMotionFlag();
         SetMotion(this, DATA(1816), DATA(1817), 2, 0.0f, flag, 0);
         if (m_EmKind == OBJ_ID_EM21) {
-            SetMotionEffect(this, eEffDataType_Em00, eEffId_38, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em00, eEffId_38, 0, eEspEraseMode_Both, 0);
         }
         m_WorkI[1] = 0;
         m_WorkVec[1].x = 99999.9f;
@@ -22339,7 +22339,7 @@ void cEm00::R1_loopBlow() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, DATA(2375), DATA(2376), 3, 0.0f, flag, 0);
-        SetMotionEffect(this, eEffDataType_Em52, eEffId_7, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em52, eEffId_7, 0, eEspEraseMode_Both, 0);
         setAttack1(40, BLOW_AROUND_15, DAMAGE_NO_PL_DOWN, -1, 0);
         setAttack2(60, BLOW_AROUND_20, DAMAGE_NO_PL_DOWN, -1, 0);
         m_WorkI[3] = 0;
@@ -22403,7 +22403,7 @@ void cEm00::R1_loopBlow() {
     case 4:
         flag = getMotionFlag();
         SetMotion(this, DATA(2379), DATA(2380), 0, 0.0f, flag, 0);
-        SetMotionEffect(this, eEffDataType_Em52, eEffId_8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em52, eEffId_8, 0, eEspEraseMode_Both, 0);
         m_Rno2++;
     case 5:
         m_Flag |= FLAG_ARMOR;
@@ -23378,7 +23378,7 @@ void cEm00::R1_pairSwung() {
         if (m_WorkTime[2] > 0.0f) {
             m_WorkTime[2] -= m_MotionSpeed;
             if (m_WorkTime[2] <= 0.0f) {
-                SetMotionEffect(this, eEffDataType_Em00, eEffId_28, 0, eEspEraseMode_0, 0);
+                SetMotionEffect(this, eEffDataType_Em00, eEffId_28, 0, eEspEraseMode_Emitter, 0);
             }
         }
         if (m_SeqFlag & SEQ_BLOW1) {
@@ -24154,7 +24154,7 @@ void cEm00::R1_attackFar() {
     m_TexTime = 2;
     m_Flag2 |= FLAG2_BEFORE_BLOW;
     ckAttackHit();
-    erase = eEspEraseMode_0;
+    erase = eEspEraseMode_Emitter;
     pWeapon = 0;
     switch (m_Rno2) {
     case 0:
@@ -24407,7 +24407,7 @@ void cEm00::R1_attackFar() {
         case OBJ_ID_EM1F:
             pWeapon = m_pEffectWeapon;
             setAttack(50, BLOW_FRONT_LONG_40, DAMAGE_NO_PL_DOWN, -1, 0);
-            erase = eEspEraseMode_2;
+            erase = eEspEraseMode_Both;
             effectType = eEffDataType_Em09;
             motion = DATA(3368);
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
@@ -25157,9 +25157,9 @@ void cEm00::R1_turnBlow() {
             seq = DATA(3387);
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3388);
-                SetMotionEffect(this, eEffDataType_Em09, eEffId_14, 0, eEspEraseMode_2, m_pEffectWeapon);
+                SetMotionEffect(this, eEffDataType_Em09, eEffId_14, 0, eEspEraseMode_Both, m_pEffectWeapon);
             } else {
-                SetMotionEffect(this, eEffDataType_Em09, eEffId_13, 0, eEspEraseMode_2, m_pEffectWeapon);
+                SetMotionEffect(this, eEffDataType_Em09, eEffId_13, 0, eEspEraseMode_Both, m_pEffectWeapon);
             }
             m_WorkTime[2] = 16.0f;
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
@@ -25286,9 +25286,9 @@ void cEm00::R1_turnBlow() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-            SetMotionEffect(this, eEffDataType_Em1f, eEffId_18, 0, eEspEraseMode_2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_18, 0, eEspEraseMode_Both, m_pEffectWeapon);
         } else {
-            SetMotionEffect(this, eEffDataType_Em1f, eEffId_17, 0, eEspEraseMode_2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_17, 0, eEspEraseMode_Both, m_pEffectWeapon);
         }
         m_WorkI[0] = 30;
         scaleTurnTime(this);
@@ -25332,7 +25332,7 @@ void cEm00::R1_singleBlow() {
     int hasEffect;
     eEffDataType effectType = eEffDataType_None;
     eEffId effectId = eEffId_1;
-    eEspEraseMode erase = eEspEraseMode_0;
+    eEspEraseMode erase = eEspEraseMode_Emitter;
     cOmWeapon *pWeapon = 0;
 
     m_TexTime = 2;
@@ -25434,7 +25434,7 @@ void cEm00::R1_singleBlow() {
             setAttack(50, 25, DAMAGE_NO_PL_DOWN, -1, 0);
             effectType = eEffDataType_Em09;
             effectId = eEffId_0C;
-            erase = eEspEraseMode_2;
+            erase = eEspEraseMode_Both;
             motion = DATA(3374);
             seq = DATA(3375);
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
@@ -25802,9 +25802,9 @@ void cEm00::R1_swingWeapon() {
                 m_WorkI[0] = 20;
                 setAttack(60, BLOW_FRONT_FLAT, DAMAGE_NO_PL_DOWN_BLADE, 0, 273);
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7E, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7E, 0, eEspEraseMode_Both, m_pHandWeapon);
                 } else {
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_79, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_79, 0, eEspEraseMode_Both, m_pHandWeapon);
                 }
             } else if ((irand() & 1) || m_Rno3) {
                 seq = DATA(298);
@@ -25839,9 +25839,9 @@ void cEm00::R1_swingWeapon() {
                     break;
                 }
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7F, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7F, 0, eEspEraseMode_Both, m_pHandWeapon);
                 } else {
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7A, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7A, 0, eEspEraseMode_Both, m_pHandWeapon);
                 }
             } else {
                 motion = DATA(285);
@@ -25874,9 +25874,9 @@ void cEm00::R1_swingWeapon() {
                     break;
                 }
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_80, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_80, 0, eEspEraseMode_Both, m_pHandWeapon);
                 } else {
-                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7B, 0, eEspEraseMode_2, m_pHandWeapon);
+                    SetMotionEffect(this, eEffDataType_Em00, eEffId_7B, 0, eEspEraseMode_Both, m_pHandWeapon);
                 }
             }
         }
@@ -28225,7 +28225,7 @@ void cEm00::R1_catch23() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(3705), DATA(3706), 0, 0.0f, 0, 0);
         m_Flag2 &= ~FLAG2_SEPARATED;
-        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
         m_StateTimer = 1;
         m_StateCount = 15;
         m_Rno2++;
@@ -30986,7 +30986,7 @@ void cEm00::R1_guardHit() {
 
     effectType = eEffDataType_None;
     effectId = eEffId_1;
-    erase = eEspEraseMode_0;
+    erase = eEspEraseMode_Emitter;
     pWeapon = 0;
     m_Flag |= FLAG_LOOK_PLAYER;
     switch (m_Rno2) {
@@ -31082,7 +31082,7 @@ void cEm00::R1_guardHit() {
             effectType = eEffDataType_Em1f;
             setAttack(20, BLOW_FRONT_UPRIGHT_GROUND_25, DAMAGE_NO_PL_HEAVY, 0, 240);
             effectId = eEffId_0E;
-            erase = eEspEraseMode_2;
+            erase = eEspEraseMode_Both;
             pWeapon = m_pEffectWeapon;
             break;
         case OBJ_ID_EM20:
@@ -31562,7 +31562,7 @@ void cEm00::R1_strikeBack() {
     effectType = eEffDataType_None;
     flag = 0;
     effectId = eEffId_1;
-    erase = eEspEraseMode_0;
+    erase = eEspEraseMode_Emitter;
     pWeapon = 0;
     m_Flag |= FLAG_LOOK_PLAYER;
     m_Flag2 |= FLAG2_STRIKE_BACK;
@@ -31732,7 +31732,7 @@ void cEm00::R1_strikeBack() {
             effectType = eEffDataType_Em1f;
             setAttack(20, BLOW_FRONT_WIDE, DAMAGE_NO_PL_HEAVY, -1, 0);
             effectId = eEffId_1B;
-            erase = eEspEraseMode_2;
+            erase = eEspEraseMode_Both;
             motion = DATA(3438);
             seq = DATA(3439);
             m_MutekiTime = 10.0f;
@@ -34315,7 +34315,7 @@ void cEm00::R1_floatFall() {
         flag = getMotionFlag();
         SetMotion(this, DATA(2331), DATA(2332), 3, 0.0f, flag, 0);
         m_FloatWait = 600.0f;
-        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
         m_Flag2 &= ~FLAG2_CLOTH_WIND;
         m_Rno2++;
     case 1:
@@ -34957,7 +34957,7 @@ void cEm00::R1_createEm1F() {
     case 0:
         m_IsAttackHit = 0;
         SetMotion(this, DATA(DATA_MOT_CREATE_EM1F), DATA(DATA_SEQ_CREATE_EM1F), 3, 0.0f, 0, 0);
-        SetMotionEffect(this, eEffDataType_Em1f, eEffId_8, 0, eEspEraseMode_2, m_pEffectWeapon);
+        SetMotionEffect(this, eEffDataType_Em1f, eEffId_8, 0, eEspEraseMode_Both, m_pEffectWeapon);
         m_WorkTime[0] = 15.0f;
         m_Rno2++;
     case 1:
@@ -35038,7 +35038,7 @@ void cEm00::R1_createEm1F() {
             break;
         }
         if (m_Flag2 & FLAG2_DIE_VANISH) {
-            SetMotionEffect(this, eEffDataType_Em1f, eEffId_9, 0, eEspEraseMode_2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_9, 0, eEspEraseMode_Both, m_pEffectWeapon);
         }
         m_WorkTime[1] = 30.0f;
         m_Rno2++;
@@ -35064,9 +35064,9 @@ void cEm00::R1_createEm1F() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
         if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) { /* both branches do the same */
-            SetMotionEffect(this, eEffDataType_Em1f, eEffId_0A, 0, eEspEraseMode_2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_0A, 0, eEspEraseMode_Both, m_pEffectWeapon);
         } else {
-            SetMotionEffect(this, eEffDataType_Em1f, eEffId_0A, 0, eEspEraseMode_2, m_pEffectWeapon);
+            SetMotionEffect(this, eEffDataType_Em1f, eEffId_0A, 0, eEspEraseMode_Both, m_pEffectWeapon);
         }
         m_WorkI[0] = 15;
         scaleTurnTime(this);
@@ -36280,7 +36280,7 @@ void cEm00::R1_dizzy() {
             motion = DATA(3686);
             seq = DATA(3687);
         }
-        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Rno2++;
     case 3:
@@ -36316,13 +36316,13 @@ void cEm00::R1_floatToCenter() {
         switch (m_EmKind) {
         case OBJ_ID_EM20:
         default:
-            SetMotionEffect(this, eEffDataType_Em6a, eEffId_14, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_14, 0, eEspEraseMode_Both, 0);
             break;
         case OBJ_ID_EM21:
-            SetMotionEffect(this, eEffDataType_Em6a, eEffId_1A, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_1A, 0, eEspEraseMode_Both, 0);
             break;
         case OBJ_ID_EM22:
-            SetMotionEffect(this, eEffDataType_Em6a, eEffId_18, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_18, 0, eEspEraseMode_Both, 0);
             break;
         }
         m_Rno2++;
@@ -36351,13 +36351,13 @@ void cEm00::R1_floatToCenter() {
         switch (m_EmKind) {
         case OBJ_ID_EM20:
         default:
-            SetMotionEffect(this, eEffDataType_Em6a, eEffId_15, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_15, 0, eEspEraseMode_Both, 0);
             break;
         case OBJ_ID_EM21:
-            SetMotionEffect(this, eEffDataType_Em6a, eEffId_1B, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_1B, 0, eEspEraseMode_Both, 0);
             break;
         case OBJ_ID_EM22:
-            SetMotionEffect(this, eEffDataType_Em6a, eEffId_19, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em6a, eEffId_19, 0, eEspEraseMode_Both, 0);
             break;
         }
         m_Rno2++;
@@ -37454,7 +37454,7 @@ void cEm00::R0_damage() {
             m_pJumpWeapon = 0;
         }
         if (m_Flag2 & FLAG2_CLOTH_WIND) {
-            KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
             m_Flag2 &= ~FLAG2_CLOTH_WIND;
         }
         if (m_pJumpWeapon) {
@@ -39809,8 +39809,8 @@ void cEm00::R1_damageBlowBack() {
         }
         SetMotion(this, motion, seq, 2, 0.0f, flag, 0);
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
-        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_2, 0);
-        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_Both, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_Both, 0);
         m_Rno2++;
     case 1:
         m_MotionMode |= MOTION_NO_LOOP;
@@ -40483,8 +40483,8 @@ void cEm00::R1_damageBlowFar() {
             Snd.SeCall(SE_BLK_EM, 30, *this, 0, 0, 0, 0);
             break;
         }
-        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_2, 0);
-        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_Both, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_Both, 0);
         m_Rno2++;
     case 1:
         if (m_Rno3 == R3_BLOW_FAR_SPIN) {
@@ -40609,7 +40609,7 @@ void cEm00::R1_damageBlowFar() {
                 if (m_pEm66) {
                     m_pEm66->setMotion(43);
                 }
-                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
                 m_Flag2 &= ~FLAG2_SEPARATED;
                 break;
             case OBJ_ID_EM05:
@@ -40730,7 +40730,7 @@ void cEm00::R1_damageBlowFar() {
                 if (m_pEm66) {
                     m_pEm66->setMotion(46);
                 }
-                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
                 m_Flag2 &= ~FLAG2_SEPARATED;
                 break;
             case OBJ_ID_EM05:
@@ -40902,7 +40902,7 @@ void cEm00::R1_damageBlowFar() {
                 if (m_pEm66) {
                     m_pEm66->setMotion(44);
                 }
-                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -41017,7 +41017,7 @@ void cEm00::R1_damageBlowFar() {
                 if (m_pEm66) {
                     m_pEm66->setMotion(47);
                 }
-                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -41804,7 +41804,7 @@ void cEm00::R1_damageBlowAway() {
             Snd.SeCall(SE_BLK_EM, 30, *this, 0, 0, 0, 0);
             break;
         }
-        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_Both, 0);
         m_WorkVec[1] = *m_pPos;
         if (m_Hp <= 0 && !(m_Flag2 & FLAG2_NO_LOST)) {
             dropItem();
@@ -42306,7 +42306,7 @@ void cEm00::R1_damagePulled() {
             Snd.SeCall(SE_BLK_EM, 30, *this, 0, 0, 0, 0);
             break;
         }
-        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_Both, 0);
         m_WorkVec[1] = *m_pPos;
         if (m_Hp <= 0) {
             dropItem();
@@ -42528,7 +42528,7 @@ void cEm00::R1_damageDown() {
                 break;
             }
             SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
-            SetMotionEffect(this, eEffDataType_Em00, eEffId_2F, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em00, eEffId_2F, 0, eEspEraseMode_Both, 0);
         } else {
             switch (m_EmKind) {
             default:
@@ -42626,7 +42626,7 @@ void cEm00::R1_damageDown() {
                 break;
             }
             SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
-            SetMotionEffect(this, eEffDataType_Em00, eEffId_30, 0, eEspEraseMode_2, 0);
+            SetMotionEffect(this, eEffDataType_Em00, eEffId_30, 0, eEspEraseMode_Both, 0);
         }
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
         m_WorkI[0] = 1;
@@ -45678,7 +45678,7 @@ void cEm00::R1_damageDizzy() {
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Flag2 &= ~FLAG2_SEPARATED;
-        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
         m_Rno2++;
     case 11:
         m_Flag |= FLAG_ARMOR;
@@ -47879,8 +47879,8 @@ void cEm00::R1_damageThrown() {
         Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 12), *this, 0, 0, 0, 0);
         Snd.SeCall(SE_BLK_CORE, SE_NO_BLOW_AWAY_1, *this, 0, 0, 0, 0);
         Snd.SeCall(SE_BLK_CORE, SE_NO_BLOW_AWAY_2, *this, 0, 0, 0, 0);
-        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_2, 0);
-        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_2, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_4, 0, eEspEraseMode_Both, 0);
+        SetMotionEffect(this, eEffDataType_Em00, eEffId_8, 0, eEspEraseMode_Both, 0);
         m_Rno2++;
     case 1:
         m_MotionMode |= MOTION_NO_LOOP;
@@ -48344,7 +48344,7 @@ void cEm00::R0_die() {
         m_pActBWeapon->setActB0();
     }
     if (m_Flag2 & FLAG2_CLOTH_WIND) {
-        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
         m_Flag2 &= ~FLAG2_CLOTH_WIND;
     }
     m_IsAttackHit = 0;
@@ -48433,7 +48433,7 @@ void cEm00::R1_die() {
         case OBJ_ID_EM65:
             motion = DATA(3682);
             seq = DATA(3683);
-            KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -48732,8 +48732,8 @@ void cEm00::R1_dieVanish() {
     }
     switch (m_Rno2) {
     case 0:
-        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
-        KillEffect(this, EFFECT_NO_KIND_2, eEspEraseMode_2);
+        KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
+        KillEffect(this, EFFECT_NO_KIND_2, eEspEraseMode_Both);
         KillMotionEffectSub(this);
         m_Hp = 0;
         if (m_Flag2 & FLAG2_NO_LOST) {
@@ -48762,7 +48762,7 @@ void cEm00::R1_dieVanish() {
         }
         if ((m_Flag2 & FLAG2_DIE_VANISH) && (m_EmKind == OBJ_ID_EM49 || m_EmKind == OBJ_ID_EM4E)) {
             Snd.SeCall(SE_BLK_CORE, SE_NO_BOMB, *this, 0, 0, 0, 0);
-            KillEffect(this, EFFECT_NO_EXPLODE, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_EXPLODE, eEspEraseMode_Both);
             SetEffect(eEffDataType_Em00, eEffId_B2, this, 0, -1, EFF_OWNER_SAME);
             m_SeqFlag |= SEQ_BLOW1;
             setAttack(30, BLOW_AROUND_20, DAMAGE_NO_BOMB2, 0, 291);
@@ -52928,7 +52928,7 @@ void cEm00::moveDizzyEffect() {
     } else {
         if (m_Flag & FLAG_DIZZY_EFFECT) {
             m_Flag &= ~FLAG_DIZZY_EFFECT;
-            KillEffect(this, EFFECT_NO_DIZZY, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_DIZZY, eEspEraseMode_Both);
         }
     }
 }
@@ -53029,7 +53029,7 @@ void cEm00::moveDarkEffect() {
     } else {
         if (m_Flag & FLAG_DARK_EFFECT) {
             m_Flag &= ~FLAG_DARK_EFFECT;
-            KillEffect(this, EFFECT_NO_DARK, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_DARK, eEspEraseMode_Both);
         }
     }
 }
@@ -53067,7 +53067,7 @@ void cEm00::moveAngerEffect() {
     } else {
         if (m_Flag & FLAG_ANGER_EFFECT) {
             m_Flag &= ~FLAG_ANGER_EFFECT;
-            KillEffect(this, EFFECT_NO_ANGER, eEspEraseMode_2);
+            KillEffect(this, EFFECT_NO_ANGER, eEspEraseMode_Both);
         }
         m_AngerColorRate += 0.1f;
         if (m_AngerColorRate > 1.0f) {
@@ -53171,7 +53171,7 @@ void cEm00::dispHands() {
             m_TransFlag &= ~TRANS_TEX_EXCHANGE;
             if (m_Flag2 & FLAG2_GLOW_EFFECT) {
                 m_Flag2 &= ~FLAG2_GLOW_EFFECT;
-                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
             }
         }
         break;
@@ -53187,7 +53187,7 @@ void cEm00::dispHands() {
             m_TransFlag &= ~TRANS_TEX_EXCHANGE;
             if (m_Flag2 & FLAG2_GLOW_EFFECT) {
                 m_Flag2 &= ~FLAG2_GLOW_EFFECT;
-                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_2);
+                KillEffect(this, EFFECT_NO_KIND, eEspEraseMode_Both);
             }
         }
         break;

@@ -27,7 +27,7 @@ int EffEventIsCutDataExist(u32 cut) {
 }
 
 void SetEventCutEffect(u32 cut) {
-    KillEffectOfFlag(tagEFF_PARAM::FLAG_EVENT_CUT, eEspEraseMode_2);
+    KillEffectOfFlag(tagEFF_PARAM::FLAG_EVENT_CUT, eEspEraseMode_Both);
     if (EffEventIsCutDataExist(cut) == 1) {
         tagEFF_PARAM param;
         param.m_Flag |= tagEFF_PARAM::FLAG_EVENT | tagEFF_PARAM::FLAG_EVENT_CUT | tagEFF_PARAM::FLAG_EVENT_OBJ;

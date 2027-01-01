@@ -62,13 +62,13 @@ void cEventEffect::movePlay() const {
 void cEventEffect::movePlaySeqDel(const cEventSeqEffect *pSeq) const {
     switch (pSeq->m_Mode) {
     case cEventSeqEffect::MODE_KILL_OBJ:
-        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, eEspEraseMode_2);
+        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, eEspEraseMode_Both);
         break;
     case cEventSeqEffect::MODE_KILL_OBJ0:
-        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, eEspEraseMode_0);
+        KillEffect(EventMotion.getObjPtr(pSeq->m_SrcObjId, pSeq->m_SrcObjNo), pSeq->m_OwnerId, eEspEraseMode_Emitter);
         break;
     case cEventSeqEffect::MODE_VANISH:
-        VanishEffect(EffDataTypeTbl[pSeq->m_DataType], (eEffId)pSeq->m_EffId, eEspEraseMode_2, pSeq->m_VanishTime, true);
+        VanishEffect(EffDataTypeTbl[pSeq->m_DataType], (eEffId)pSeq->m_EffId, eEspEraseMode_Both, pSeq->m_VanishTime, true);
         break;
     }
 }

@@ -616,7 +616,7 @@ static void taskLight() {
             Sce()->sleep(90);
             Sce()->endSoftEvent();
             ((pl00 *)Getplayer())->clearMotionCam(0, 1);
-            KillEffect(eEffDataType_Room, eEffId_2, eEspEraseMode_2);
+            KillEffect(eEffDataType_Room, eEffId_2, eEspEraseMode_Both);
             SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
             displayScrollLayer(LAYER_LIGHT, true);
             Snd.SeCall(SE_BLK_ROOM, SE_LIGHT_END, &cVec(-7.0f, 0.5f, 49.35f).x, 0, 0);
