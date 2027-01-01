@@ -392,13 +392,13 @@ start,unit,name_from,start_from,opt,inline,between
 0x31a0e8,cOtManager,guess,names,2,,0x31a088-0x31a338
 0x31a718,pad,guess,names,2,,0x31a6b0-0x31a718
 0x31be58,PathFinding,class,block,2,,
-0x31c348,literals_450e90,guess,none,2,,
+0x31c348,shadowList,guess,none,2,,
 0x31c348,literals_450ea0,guess,none,2,,
 0x31c348,stageData,guess,names,2,,0x31c238-0x31cc48
 0x31ceb8,rnd,guess,init,2,,
 0x31d1b0,scroll_set,guess,names,2,,0x31d1b0-0x31d1b0
 0x31d6e8,debugParam,guess,block,2,,
-0x31da48,literals_450f48,guess,none,2,,
+0x31da48,debugOption,guess,none,2,,
 0x31da48,literals_450fb0,guess,none,2,,
 0x372c68,sde_system,guess,range,2,,
 0x375860,sde_ssq,guess,init,2,,

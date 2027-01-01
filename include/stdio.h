@@ -7,6 +7,7 @@
 extern "C" {
 int printf(const char *format, ...);
 int sprintf(char *out, const char *format, ...);
+int sscanf(const char *in, const char *format, ...);
 int vsprintf(char *out, const char *format, va_list args);
 }
 

@@ -52,3 +52,5 @@
   inline function that returns the four; no text was found that fits both.
 - Data: `.rodata` is "bad_alloc" (`<new>`), "mtb3" (`setMotionInfo`), `Next`, then { FLT_MAX, 0 } of `GetRange`, which stands for a removed function. A bare FLT_MAX would lie 4 bytes further in front:
   the pool of numbers is aligned to 4, only an array or struct to 8.
+- **To add to `Quaternion_2.cpp` when `setTransImage` is in** (until then the build takes the data of the whole file from the game, so nothing is missing): in front of `Gp_reset`
+  `u8 g_GpWork[2][GP_WORK_SIZE] __attribute__((aligned(16)));` and `u8 *g_pGpWork;` (`include/gp.h` declares both). They are the last two variables of the program without a definition.

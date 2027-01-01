@@ -41,6 +41,8 @@ A module also has a list of relocations. Its order follows from the code alone; 
 These are made on your computer and are not in Git: `iso/`, `disc/` (the game's files), `tools/compilers/`, `asm/` (the game taken apart) and `build/`
 (both only inside the container, see [building.md](building.md)), `scratch/` (for your own trials).
 
+A file `src/literals_<address>.cpp` stands for one of the game of which the linker left only a text; its name is not known.
+
 The libraries of Sony and CRI and the runtime library of the compiler are not part of the project. They are taken from your copy of the game as assembly.
 
 ## Marks in the source

@@ -18,7 +18,7 @@ struct _COBJBASE_SHADOWDATA {
 
     f32 m_Size;    /* 0x0 */
     u8 m_PartsNo;  /* 0x4 PARTS_END: the list ends here */
-    u8 m_Num;      /* 0x5 so many pictures up to the next part */
+    u8 m_Num;      /* 0x5 so many pictures from the part before up to this one */
     u8 m_Alpha;    /* 0x6 */
 };
 
@@ -49,7 +49,7 @@ struct GP_KAGE_WORK {
 
 /* the shadow of a man: which parts throw it */
 extern _COBJBASE_SHADOWDATA HUMAN_SHADOWLIST[];
-extern _COBJBASE_SHADOWDATA PlShadowList[]; /* that of pl03. GUESS: the name */
+extern _COBJBASE_SHADOWDATA PlShadowList[]; /* that of pl03 and some enemies. GUESS: the name */
 extern _COBJBASE_SHADOWDATA Em64ShadowList[]; /* that of cEm00 of the kind 0x264. GUESS: the name */
 extern _COBJBASE_SHADOWDATA Ol40ShadowList[]; /* that of cOl40. GUESS: the name */
 
