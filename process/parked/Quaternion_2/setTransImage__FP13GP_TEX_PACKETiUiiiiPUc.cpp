@@ -1,3 +1,21 @@
+/* Sixth look (1 January 2027), from the dumps (-da), not from more forms.
+   NEW, compiled and compared: ALL 32 functions of Quaternion_2 match as ONE file (data too: 6 of 6), with the u64 form below, when the only declaration its caller sees says void:
+       void setTexTim2(...) {
+           void setTransImage(GP_TEX_PACKET *pPacket, int psm, u32 tbp, int tbw, int w, int h, u8 *pImage);      <- inside the function, none at the top of the file
+           ...
+   This compiler says nothing when a function defined later in the same file has another result than a declaration inside an earlier function (at the top of the file it is an error, "ambiguates old declaration").
+   So no file border is needed, and .bss stays right. But nothing in the game shows this line: like the `goto` and the local `mode` it is a FAKE, and the function is not solved by it. The main session decides whether it goes in.
+   The value returned may be written as SCE_GS_TEXFLUSH, `return pPacket->image.texFlush.addr;`, `return .. = SCE_GS_TEXFLUSH;`, a local, or the result of an inline setter: all match, each needs `mode`. u32 and long long do not match.
+   Excluded by the dumps:
+   - Conditions with dead arms (step (a)) cannot give a void function the second user of $2. One level of them goes at each clean-up: the innermost before .combine, the next one between .greg and .flow2, so in front of the second
+     scheduling. (The sentence "the condition does live until the last jump pass" further down holds only for three levels or more.) Three levels do reach it, but leave their load or compare in the text or need a value in $25; none of 168
+     forms matches, and nobody would write them.
+   - .flow2 also takes out every instruction whose result is not read. What is left behind the last store for the second scheduling can therefore only be a USE, or something that is in the text. As far as is known (the source of the compiler is not at hand) only a function's own result gives
+     a USE of $2; reload turns `li $2, 63` into it because the register is marked as the result.
+   - A result that is never set: it lives through the whole function, gets $25, and `move $2, $25` is in the text (83.8%).
+   - The caller with u64 and a result that is tested, kept, added or used as the condition of a loop (10 forms): at most 82.64%. A test behind the call ends the block there; then, probably, `daddu $a3, $v0` has one instruction
+     less waiting for it and no longer stands first. The game's order needs a write of $2 behind the call in the same block that the call itself does not make: void.
+*/
 /* Fifth look (1 January 2027): compiled again with the present headers, the u64 form below still matches (126 of 126), its caller setTexTim2 still needs void. Both sides were tried once more, on what was open:
    The caller: 22 return types (numbers, f32, u128, structs of 0 to 176 bytes, packed, with and without members): only void, f32 and a struct with one f32 match. With u64: no help from an inline wrapper (void, u64, int, without a return),
        a cast to void, a result kept in a local, or 432 combinations of types of Tim2CalcBufWidth, tbw, its parameter and setTransClut (none above 82.64%).
