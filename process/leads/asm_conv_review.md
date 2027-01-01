@@ -99,7 +99,7 @@ In the same file `UFO::move` has `(f32)(int)frand(..)` as `cvt.w.s; mfc1; mtc1; 
 
 **`fpuRemainder(x, range)` (new): `div.s $f1, x, range; cvt.w.s $f0, $f1; cvt.s.w $f0, $f0; sub.s $f0, $f1, $f0; mul.s y, $f0, range`**, all with fixed registers. 2 places in 2 functions of one file: `cR501::Move` 0x17c4, `cR501::MoveScroll` 0x2b3c.
 
-With both `cR501::Move` (428), `cR501::MoveScroll` (796), `UFO::move` (1,500 bytes, 3 fractions) and `RoundFloat` (84) match completely: `process/parked/r501/r501.cpp`, `process/parked/motion_math/`. Scores in percent, MATCH = all equal:
+With both `cR501::Move` (428), `cR501::MoveScroll` (796), `UFO::move` (1,500 bytes, 3 fractions) and `RoundFloat` (84) match completely: `process/parked/r501/`, `process/parked/motion_math/`. Scores in percent, MATCH = all equal:
 | instead of `fpuFraction` | `MoveScroll` | `Move` | `UFO::move` | `RoundFloat` |
 | --- | --- | --- | --- | --- |
 | **the block, volatile, clobbers `"$f0", "memory"`** (as `fpuTruncate`) | MATCH | MATCH | MATCH | MATCH |
@@ -166,6 +166,15 @@ The spellings: value, reference, macro, one variable or a new one per step, five
 ### Decided (31 December 2026)
 `fpuFraction` is in `include/fpu.h`. `fpuRemainder` is **not allowed** (2 places in one file): `Move` and `MoveScroll` of r501 stay `INCLUDE_ASM`.
 `UFO::move` matches but waits for `UFOTask`: it is an inline function of the class, and the compiler writes it only when a function of the file calls it.
+
+### Third look at the remainder (1 January 2027, a fresh agent): not possible with the allowed helpers, and the reason is simple
+
+23 more forms of each function with `fpuFraction`, `fpuTruncate`, `ftoi` and `itof` around an ordinary division and product (4 of them with the fraction or the pair in another text, as a test): value, reference, macro, locals, one variable, set in place, a step in a loop that runs once.
+Best `Move` 94.44 (in place through a reference, one store too many), `MoveScroll` 96.48 (`q - fpuTruncate(q)`, also in the loop that runs once: there only registers differ).
+- **Why none can match:** the game has the whole number and the fraction both in `$f0` (`cvt.s.w $f0, $f0; sub.s $f0, $f1, $f0`). `fpuTruncate` and `fpuFraction` name `$f0` as used up, so the compiler never puts their result there. Shown by `f32 f(f32 x) { return fpuFraction(x); }`,
+  which has to return in `$f0`: `sub.s $f12, $f12, $f0; mov.s $f0, $f12`. Without that name the 11 other places break. `ftoi` and `itof` go through a general register. So spelling, types of members and callees or flags cannot help; `member_variants.py` and `callee_types.py` were not run for this reason.
+- **New, against "the product has to be inside":** with the step in `do { } while (0)` the product keeps its place in front of its neighbours without assembly (`MoveScroll`: all 199 operations in the game's order). What is left there is only the registers ($f0 for the fraction, x and quotient apart).
+  So the order proves nothing about the size of the block; the fixed `$f0` and `$f1` do.
 
 ## Two more functions decide `itof` (31 December 2026)
 

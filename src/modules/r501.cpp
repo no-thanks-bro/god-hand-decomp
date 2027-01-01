@@ -65,6 +65,11 @@ enum {
     LAYER_BOSS_SHIP = 65,
     LAYER_ENEMY_SHIP = 80
 };
+/* numbers of the bits of Sys.m_RoomWorkFlag. Both are off while a scene moves the ship */
+enum {
+    WORK_FLAG_SWING = 30, /* the sea goes up and down with the ship */
+    WORK_FLAG_SAIL = 31   /* the ship sails: the sea goes by */
+};
 
 /* an angle from -PI to PI for a part of a turn */
 inline f32 getTurnAngle(f32 turn) { return fpuFraction(turn) * (PI * 2.0f) - PI; }
@@ -787,7 +792,7 @@ public:
     cObj *m_pSky[SKY_NUM];                      /* 0x280 */
     cObj *m_pBossShip[BOSS_SHIP_NUM];           /* 0x2A8 */
     f32 m_LayerZ[LAYER_NUM];                    /* 0x2B8 */
-    u16 field_0x2e0;                            /* 0x2E0 */
+    u16 field_0x2e0;                            /* 0x2E0 only set to 0xFFFF */
     f32 m_Pitch;                                /* 0x2E4 the ship goes up and down, in turns */
     cIDBase m_Id;                               /* 0x2F0 */
     int m_State;                                /* 0x340 eState */
@@ -1418,8 +1423,8 @@ cR501::cR501() {
     m_pShip = 0;
     m_IsCannonEnd = 0;
     m_ScrollZ = 0.0f;
-    bitOn(Sys.m_RoomWorkFlag, 31);
-    bitOn(Sys.m_RoomWorkFlag, 30);
+    bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_SAIL);
+    bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_SWING);
     {
         char path[64];
         void *pFile;
@@ -1556,8 +1561,8 @@ INCLUDE_ASM(Move__5cR501);
 void cR501::EventTask(cR501 *room) {
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
         Sce()->startSoftEvent(SOFT_EVENT_PLAY);
-        bitOff(Sys.m_RoomWorkFlag, 31);
-        bitOff(Sys.m_RoomWorkFlag, 30);
+        bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SAIL);
+        bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SWING);
         Event.playStart(90);
         while (Event.isPlay()) {
             if (isEventRunning()) {
@@ -1565,8 +1570,8 @@ void cR501::EventTask(cR501 *room) {
             }
             Sce()->sleep(1);
         }
-        bitOn(Sys.m_RoomWorkFlag, 31);
-        bitOn(Sys.m_RoomWorkFlag, 30);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_SAIL);
+        bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_SWING);
         Sce()->endSoftEvent();
     }
     Sce()->taskExec(BossControlTask, -1);
@@ -1743,8 +1748,8 @@ void cR501::BossControlTask() {
     Sce()->sleep(45);
     Sce()->startSoftEvent(SOFT_EVENT_PLAY);
     Event.playStart(91);
-    bitOff(Sys.m_RoomWorkFlag, 31);
-    bitOff(Sys.m_RoomWorkFlag, 30);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SAIL);
+    bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SWING);
     displayScrollLayer(LAYER_HIGH_WALL, false);
     g_CollScr.SetCollEnable("High_WAL", false);
     while (Event.isPlay()) {

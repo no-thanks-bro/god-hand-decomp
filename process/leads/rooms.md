@@ -256,7 +256,7 @@ Function (bytes) = likeness and the other function; `*`: that one is finished, b
 - Constants for a member that stand in registers in front of a loop: a setter with an `f32` parameter (`setIdScale`).
 - `if (a) { if (b) {X} else {Y} } else {Y}` keeps two copies of Y where `a && b` gives one (r020 `titleLoop`).
 - The draft tool finds the class of a room only through an `#include` in the source: put it into a header of your own for the draft, back into the room's file afterwards. In r040 the number of the stage is read through a reference (`Stage()`), like the room's pointer.
-## r501 (begun: 5 small functions are in; the whole room as a draft in `process/parked/r501/r501.cpp`, 18 of 35 match there)
+## r501 (in but for `Move` and `MoveScroll`; the lines about "the draft" are older, it is taken out)
 
 - The classes `UFO`, `EnemyShip` (with `Ship`), `Site`, `CannonGame` (with `Cannon`, a shell) are inline in the room's file; the draft has all their members and states. Continue from the draft, not from `draft.py`: next `StateWait`, `Move`, `CannonTask`, then `game`.
   `MakeBoss2` matches, but its string stands before that of `MakeBoss1` as long as the constructor is not written.
