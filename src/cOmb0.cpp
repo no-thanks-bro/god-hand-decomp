@@ -65,7 +65,7 @@ void cOmb0::R1_roll() {
     f32 rate = g_EmManage.GetSpeedRate() * Sys.m_SpeedRate;
     if (m_pDamage && m_IsColl && checkDamage(m_pDamage) == 1) {
         setHp(1000);
-        if (m_pDamage->getDamageNo() == 0x1A || m_pDamage->getDamageNo() == 0x1B) {
+        if (m_pDamage->getDamageNo() == DAMAGE_NO_RUN || m_pDamage->getDamageNo() == DAMAGE_NO_RUN_SIDE) {
             m_MutekiTime = 30.0f;
         } else {
             m_MutekiTime = 3.0f;

@@ -25,7 +25,7 @@ int cOm38::Initialize() {
     m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
     if (m_pDamageGive) {
         m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 1.0f, 0.0f), 1.0f);
-        m_pDamageGive->m_DamageNo = 50;
+        m_pDamageGive->m_DamageNo = DAMAGE_NO_WEAPON1;
         m_pDamageGive->m_Damage = 0;
         m_pDamageGive->SetDamageCollActive(false);
         m_pDamageGive->m_Flag |= 1;

@@ -45,7 +45,7 @@ int cOmb6::Initialize() {
         m_pDamageGive->AddDamageCollSphere(m_Mtx, ofs[2], 0.25f);
         m_pDamageGive->SetDamageCollActive(false);
         m_pDamageGive->m_Flag |= 1;
-        m_pDamageGive->m_DamageNo = 0x41;
+        m_pDamageGive->m_DamageNo = DAMAGE_NO_PL_DOWN1;
         m_pDamageGive->m_Damage = 20;
         m_pDamageGive->setHandOn(0, 240);
         m_pDamageGive->m_HitVec = dir;

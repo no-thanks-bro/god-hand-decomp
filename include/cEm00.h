@@ -731,9 +731,9 @@ public:
     int getChildNum(); /* GUESS: the name; the enemies that OBJ_ID_EM11 calls */
     void createChild(eObjId id); /* GUESS: the name; OBJ_ID_EM11 calls one more; getChildNum counts them */
     void createEm1F(int no); /* GUESS: the name; OBJ_ID_EM1F makes another one of his kind */
-    void setAttack(int damage, int part, int type, int d, s16 e); /* both blows, for moveAttack */
-    void setAttack1(int damage, int part, int type, int d, s16 e);
-    void setAttack2(int damage, int part, int type, int d, s16 e);
+    void setAttack(int damage, int part, int type, int seBlk, s16 seNo); /* both blows, for moveAttack: damage, the shape of the blow, eDamageNo and the sound; seBlk -1: the usual one */
+    void setAttack1(int damage, int part, int type, int seBlk, s16 seNo);
+    void setAttack2(int damage, int part, int type, int seBlk, s16 seNo);
     void getPartsLocalPos(int parts, cVec *pOut); /* GUESS: the name; the place of the part, seen from the enemy */
     void moveAttack(); /* switches the collisions of the blows on while the motion marks it */
     void setAreaBlow(u32 type); /* a blow around him */
@@ -983,14 +983,14 @@ public:
     int m_Blow1Part;             /* 0x1870 */
     int m_Blow1Damage;             /* 0x1874 */
     int m_Blow1Type;             /* 0x1878 */
-    int field_0x187c;             /* 0x187C */
-    s16 field_0x1880;             /* 0x1880 */
+    int m_Blow1SeBlk;             /* 0x187C */
+    s16 m_Blow1SeNo;              /* 0x1880 */
     u8 field_0x1882[0x2];         /* 0x1882 */
     int m_Blow2Part;             /* 0x1884 */
     int m_Blow2Damage;             /* 0x1888 */
     int m_Blow2Type;             /* 0x188C */
-    int field_0x1890;             /* 0x1890 */
-    s16 field_0x1894;             /* 0x1894 */
+    int m_Blow2SeBlk;             /* 0x1890 */
+    s16 m_Blow2SeNo;              /* 0x1894 */
     u8 field_0x1896[0xA];         /* 0x1896 */
     cVec m_LimbPosOld[4][2];      /* 0x18A0: the end and the start of arms and legs in the last frame, for swingPart */
     f32 field_0x1920[8];          /* 0x1920 */

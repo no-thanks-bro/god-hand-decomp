@@ -71,7 +71,7 @@ int cOm59::Initialize() {
     if (m_pDamageGive) {
         m_GiveCollNo = m_pDamageGive->AddDamageCollSphere(getParts(10)->m_Mtx, cVec(0.0f, 0.0f, 1.5f), 2.0f);
         m_GiveCollBoxNo = m_pDamageGive->AddDamageCollBox(getParts(4)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
-        m_pDamageGive->m_DamageNo = 0x52;
+        m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB2;
         m_pDamageGive->m_Damage = 20;
         m_pDamageGive->m_Flag |= 1;
         m_pDamageGive->SetDamageCollActive(false);

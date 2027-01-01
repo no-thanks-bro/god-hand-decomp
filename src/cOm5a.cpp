@@ -84,7 +84,7 @@ int cOm5a::Initialize() {
         m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_2, this);
         if (m_pDamageGive) {
             m_pDamageGive->AddDamageCollBox(getParts(0)->m_Mtx, giveOfs, cVec(0.0f, 0.0f, 0.0f), giveSize);
-            m_pDamageGive->m_DamageNo = 0x37;
+            m_pDamageGive->m_DamageNo = DAMAGE_NO_PL_HEAVY;
             m_pDamageGive->m_Damage = 20;
             m_pDamageGive->SetDamageCollActive(false);
         }

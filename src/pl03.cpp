@@ -164,7 +164,7 @@ void pl03::checkDamage() {
             }
             m_MutekiTime = 5.0f;
             pl->clearMotionCam(0, 0);
-            if (m_pDmgTake->m_DamageNo == 0x48 || m_pDmgTake->m_DamageNo == 0x52) {
+            if (m_pDmgTake->m_DamageNo == DAMAGE_NO_BOMB1 || m_pDmgTake->m_DamageNo == DAMAGE_NO_BOMB2) {
                 g_EmManage.SetPlBombHit();
             }
             if (pl->m_Hp > 0) {

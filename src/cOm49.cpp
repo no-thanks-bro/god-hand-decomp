@@ -32,7 +32,7 @@ int cOm49::Initialize() {
     m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
     if (m_pDamageGive) {
         m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 3.0f, 0.0f), 1.5f);
-        m_pDamageGive->m_DamageNo = 0x52;
+        m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB2;
         m_pDamageGive->m_Damage = 20;
         m_pDamageGive->SetDamageCollActive(false);
     }

@@ -200,10 +200,10 @@ void cOm60::clearDamage() {
 }
 
 void cOm60::setDamage() {
-    m_pDamage[0]->m_DamageNo = 0x30;
+    m_pDamage[0]->m_DamageNo = DAMAGE_NO_OBJ_BOMB;
     m_pDamage[0]->m_Damage = 50;
     m_pDamage[0]->SetDamageCollActive(true);
-    m_pDamage[1]->m_DamageNo = 0x48;
+    m_pDamage[1]->m_DamageNo = DAMAGE_NO_BOMB1;
     m_pDamage[1]->m_Damage = 50;
     m_pDamage[1]->SetDamageCollActive(true);
 }

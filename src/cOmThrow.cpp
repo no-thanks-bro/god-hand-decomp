@@ -139,10 +139,10 @@ void cOmThrow::R1_throw() {
         m_pDamageGive->SetDamageCollRadius(m_DamageCollNo, 1.0f);
         m_pDamageGive->SetDamageCollActive(true);
         if (m_Id != OBJ_ID_OM10) {
-            m_pDamageGive->setDamageNo(0x36);
+            m_pDamageGive->setDamageNo(DAMAGE_NO_THROWN);
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 30.0f);
         } else {
-            m_pDamageGive->setDamageNo(0x30);
+            m_pDamageGive->setDamageNo(DAMAGE_NO_OBJ_BOMB);
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 80.0f);
         }
         m_pDamageGive->clearHandOn();

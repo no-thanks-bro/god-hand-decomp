@@ -32,7 +32,7 @@ int cOm10::Initialize() {
         if (m_pDamageGive) {
             pl00 *pl = (pl00 *)Getplayer();
             m_pDamageGive->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.0f, 0.0f), 2.5f);
-            m_pDamageGive->m_DamageNo = 0x52;
+            m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB2;
             m_pDamageGive->m_Damage = (int)(pl->m_AttackRate * 80.0f);
             m_pDamageGive->SetDamageCollActive(false);
         }

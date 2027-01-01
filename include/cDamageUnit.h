@@ -18,12 +18,69 @@ enum DMG_KIND {
     DMG_KIND_NONE
 };
 
-/* m_DamageNo: what a blow does to the one it hits. The others have only their number. GUESS: the names */
+/* m_DamageNo: what a blow does to the one it hits. GUESS: the names; the numbers between them have none yet */
 enum eDamageNo {
+    DAMAGE_NO_LIGHT = 7, /* a quick blow */
+    DAMAGE_NO_LAUNCH = 8, /* the enemy flies up */
+    DAMAGE_NO_LAUNCH_HIGH = 9, /* higher */
+    DAMAGE_NO_BLOW_FAR = 13, /* the enemy flies far back */
+    DAMAGE_NO_SLAM = 19, /* pl00::R1_downBlow: down to the ground */
+    DAMAGE_NO_SLAM_NEXT = 20, /* the next one of it */
+    DAMAGE_NO_SIDE1 = 21, /* from the side; an enemy that is weak now goes down */
+    DAMAGE_NO_SIDE2 = 22, /* from the other side */
+    DAMAGE_NO_SIDE_STRONG1 = 23, /* also a normal enemy goes down, until level 4 */
+    DAMAGE_NO_SIDE_STRONG2 = 24,
+    DAMAGE_NO_RUN = 26, /* pl00::R1_runAttack */
+    DAMAGE_NO_RUN_SIDE = 27,
+    DAMAGE_NO_LAUNCH_GOD = 28, /* these three as the numbers 9, 13 and 1; they give no heat */
+    DAMAGE_NO_BLOW_FAR_GOD = 29,
+    DAMAGE_NO_BLOW_AWAY = 30, /* these until 38: only the states pl00::R1_godHand.. use them. cEm00::R1_damageBlowAway */
+    DAMAGE_NO_FLOAT = 31, /* cEm00::R1_damageFloat */
+    DAMAGE_NO_FLAT = 33, /* cEm00::R1_damageFlat */
+    DAMAGE_NO_ESCAPED = 34, /* cEm00::R1_damageEscaped */
+    DAMAGE_NO_KEEP_UP = 35, /* it is hit again and again in the air */
+    DAMAGE_NO_KEEP_UP_NO_KILL = 36, /* one point of energy is left */
+    DAMAGE_NO_HEAD = 37, /* cEm00::R1_damageHead: kills an enemy that is not strong */
+    DAMAGE_NO_FLOAT_NEXT = 38, /* cEm00::R1_damageFloat, 1 */
+    DAMAGE_NO_BLOW_BACK_GOD = 39,
+    DAMAGE_NO_STUN = 40, /* the enemy staggers then */
+    DAMAGE_NO_PUSH_OFF = 42, /* the player gets up or changes his state: nobody may be near */
+    DAMAGE_NO_LYING = 43, /* pl00::R1_downAttack: only an enemy that lies */
+    DAMAGE_NO_MASH = 44, /* pl00::R1_mashBlow; one point of energy is left */
+    DAMAGE_NO_OBJ_WEAK = 46, /* these two: blows of objects and cEm00::setAreaBlow; 46 does nothing to a dead enemy */
+    DAMAGE_NO_OBJ = 47,
+    DAMAGE_NO_OBJ_BOMB = 48, /* as BOMB2, only cOmThrow and cOm60 */
+    DAMAGE_NO_WEAPON1 = 50, /* pl00::R1_weaponAttack */
+    DAMAGE_NO_WEAPON2 = 51, /* the stronger one of it */
+    DAMAGE_NO_THROWN = 54, /* something that the player has thrown */
+    DAMAGE_NO_PL_HEAVY = 0x37, /* from here on: blows that hit the player. pl00::R1_damageHeavy */
+    DAMAGE_NO_PL_HEAVY_SHOCK = 0x38, /* these two with another effect and sound */
+    DAMAGE_NO_PL_DOWN_SHOCK = 0x39,
+    DAMAGE_NO_PL_HEAVY_BLADE = 0x3A, /* these two: the sound of the weapons OBJ_ID_OM63 and OBJ_ID_OMB7 */
+    DAMAGE_NO_PL_DOWN_BLADE = 0x3B,
+    DAMAGE_NO_PL_HEAVY_STUN = 0x3C, /* brings him nearer to staggering */
+    DAMAGE_NO_PL_LIGHT = 0x3D, /* pl00::R1_damageLight */
+    DAMAGE_NO_PL_DOWN = 0x3E, /* pl00::R1_damageDown; the next ones with other motions */
+    DAMAGE_NO_PL_DOWN_RANDOM = 0x3F,
+    DAMAGE_NO_PL_HEAVY_STUN2 = 0x40, /* as PL_HEAVY_STUN */
+    DAMAGE_NO_PL_DOWN1 = 0x41,
+    DAMAGE_NO_PL_DOWN2 = 0x42,
+    DAMAGE_NO_PL_DOWN3 = 0x43,
+    DAMAGE_NO_PL_DOWN4 = 0x44,
+    DAMAGE_NO_PL_DOWN5 = 0x45,
+    DAMAGE_NO_PL_DOWN6 = 0x46,
     DAMAGE_NO_BOMB1 = 0x48, /* these three: cEmManage::SetPlBombHit */
-    DAMAGE_NO_PL03 = 0x50,  /* the player becomes the other figure, pl03 */
+    DAMAGE_NO_PL_DROP = 0x49, /* pl00::R1_damageDrop */
+    DAMAGE_NO_PL_SCREEN1 = 0x4A, /* these four: an effect covers the picture */
+    DAMAGE_NO_PL_SCREEN2 = 0x4B,
+    DAMAGE_NO_PL_SCREEN3 = 0x4C,
+    DAMAGE_NO_PL_SCREEN4 = 0x4D,
+    DAMAGE_NO_PL_TURN = 0x4E, /* pl00::R1_damageTurn */
+    DAMAGE_NO_PL03 = 0x50, /* the player becomes the other figure, pl03 */
     DAMAGE_NO_DIZZY = 0x51, /* he staggers at once */
     DAMAGE_NO_BOMB2 = 0x52,
+    DAMAGE_NO_FALLING = 0x53, /* an object falls on him; an enemy: as SLAM */
+    DAMAGE_NO_KILL = 0x54, /* takes 100 from the player, an enemy dies */
     DAMAGE_NO_BOMB3 = 0x55
 };
 

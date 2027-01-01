@@ -4410,7 +4410,7 @@ void cEm00::Move() {
             m_GotoTime = 0.0f;
         }
         int isBlow = 1;
-        if (m_pDamageTake && m_pDamageTake->getDamageNo() == 44) {
+        if (m_pDamageTake && m_pDamageTake->getDamageNo() == DAMAGE_NO_MASH) {
             isBlow = 0;
         }
         if (isBlow) {
@@ -4418,9 +4418,9 @@ void cEm00::Move() {
                 CoreSave.addGameLevelPoint(15);
             }
             switch (m_pDamageTake->getDamageNo()) {
-            case 7:
+            case DAMAGE_NO_LIGHT:
             case 14:
-            case 43:
+            case DAMAGE_NO_LYING:
                 CoreSave.addGameLevelPoint(4);
                 break;
             case 2:
@@ -4432,10 +4432,10 @@ void cEm00::Move() {
                 break;
             case 1:
             case 12:
-            case 13:
+            case DAMAGE_NO_BLOW_FAR:
             case 15:
             case 16:
-            case 26:
+            case DAMAGE_NO_RUN:
                 CoreSave.addGameLevelPoint(24);
                 break;
             }
@@ -4445,8 +4445,8 @@ void cEm00::Move() {
             switch (m_pDamageTake->getDamageNo()) {
             case 2:
             case 5:
-            case 7:
-            case 43:
+            case DAMAGE_NO_LIGHT:
+            case DAMAGE_NO_LYING:
                 stun = 10;
                 switch (m_EmKind) {
                 case OBJ_ID_EM27:
@@ -4597,7 +4597,7 @@ void cEm00::Move() {
                     break;
                 }
                 break;
-            case 44:
+            case DAMAGE_NO_MASH:
             case 45:
                 break;
             case 52:
@@ -5131,7 +5131,7 @@ int cEm00::ckDamage()
     if (m_MutekiTime > 0.0f) {
         return 0;
     }
-    if (!(m_SeqFlag & SEQ_DOWN) && m_pDamageTake->getDamageNo() == 43) {
+    if (!(m_SeqFlag & SEQ_DOWN) && m_pDamageTake->getDamageNo() == DAMAGE_NO_LYING) {
         return 0;
     }
     if (field_0x17ca) {
@@ -5144,11 +5144,11 @@ int cEm00::ckDamage()
     field_0x17ca = 10;
     cGameObj *pHitObj = m_pDamageTake->m_pHitObj;
     switch (m_pDamageTake->getDamageNo()) {
-    case 46:
+    case DAMAGE_NO_OBJ_WEAK:
         if (m_Hp <= 0) {
             return 0;
         }
-    case 47:
+    case DAMAGE_NO_OBJ:
         if (m_Flag & FLAG_NO_AREA_BLOW) {
             return 0;
         }
@@ -5157,14 +5157,14 @@ int cEm00::ckDamage()
     f32 heat;
     int isOn; /* first: gets angry; later: the hit is a strong one */
     switch (m_pDamageTake->getDamageNo()) {
-    case 7:
+    case DAMAGE_NO_LIGHT:
     case 14:
         heat = 0.8f;
         break;
-    case 44:
+    case DAMAGE_NO_MASH:
         heat = 0.6f;
         break;
-    case 43:
+    case DAMAGE_NO_LYING:
         heat = 0.4f;
         break;
     case 2:
@@ -5172,36 +5172,36 @@ int cEm00::ckDamage()
     case 6:
         heat = 1.5f;
         break;
-    case 8:
+    case DAMAGE_NO_LAUNCH:
     case 10:
     case 11:
     case 16:
     case 17:
     case 18:
-    case 19:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
+    case DAMAGE_NO_SLAM:
+    case DAMAGE_NO_SIDE1:
+    case DAMAGE_NO_SIDE2:
+    case DAMAGE_NO_SIDE_STRONG1:
+    case DAMAGE_NO_SIDE_STRONG2:
     case 25:
-    case 26:
-    case 27:
+    case DAMAGE_NO_RUN:
+    case DAMAGE_NO_RUN_SIDE:
         heat = 2.0f;
         break;
     case 1:
     case 3:
     case 4:
-    case 9:
+    case DAMAGE_NO_LAUNCH_HIGH:
     case 12:
-    case 13:
+    case DAMAGE_NO_BLOW_FAR:
     case 15:
-    case 20:
-    case 28:
-    case 29:
-    case 39:
+    case DAMAGE_NO_SLAM_NEXT:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_BLOW_FAR_GOD:
+    case DAMAGE_NO_BLOW_BACK_GOD:
         heat = 3.0f;
         break;
-    case 85:
+    case DAMAGE_NO_BOMB3:
     default:
         heat = 0.0f;
         break;
@@ -5221,31 +5221,31 @@ int cEm00::ckDamage()
     }
     m_HpOld = m_Hp;
     int damage = m_pDamageTake->m_Damage;
-    if (m_pDamageTake->getDamageNo() == 84) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_KILL) {
         m_Hp = 0;
     }
     if (m_SeqFlag & SEQ_WEAK) {
         switch (m_pDamageTake->getDamageNo()) {
-        case 28:
-        case 29:
-        case 30:
-        case 31:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_BLOW_FAR_GOD:
+        case DAMAGE_NO_BLOW_AWAY:
+        case DAMAGE_NO_FLOAT:
         case 32:
-        case 33:
-        case 34:
-        case 35:
-        case 36:
-        case 37:
-        case 38:
-        case 39:
+        case DAMAGE_NO_FLAT:
+        case DAMAGE_NO_ESCAPED:
+        case DAMAGE_NO_KEEP_UP:
+        case DAMAGE_NO_KEEP_UP_NO_KILL:
+        case DAMAGE_NO_HEAD:
+        case DAMAGE_NO_FLOAT_NEXT:
+        case DAMAGE_NO_BLOW_BACK_GOD:
         case 41:
-        case 42:
-        case 46:
-        case 47:
-        case 48:
+        case DAMAGE_NO_PUSH_OFF:
+        case DAMAGE_NO_OBJ_WEAK:
+        case DAMAGE_NO_OBJ:
+        case DAMAGE_NO_OBJ_BOMB:
         case 49:
-        case 82:
-        case 85:
+        case DAMAGE_NO_BOMB2:
+        case DAMAGE_NO_BOMB3:
             break;
         default:
             damage *= 2;
@@ -5255,26 +5255,26 @@ int cEm00::ckDamage()
     }
     int noHeat = 0;
     switch (m_pDamageTake->getDamageNo()) {
-    case 28:
-    case 29:
-    case 30:
-    case 31:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_BLOW_FAR_GOD:
+    case DAMAGE_NO_BLOW_AWAY:
+    case DAMAGE_NO_FLOAT:
     case 32:
-    case 33:
-    case 34:
-    case 35:
-    case 36:
-    case 37:
-    case 38:
-    case 39:
+    case DAMAGE_NO_FLAT:
+    case DAMAGE_NO_ESCAPED:
+    case DAMAGE_NO_KEEP_UP:
+    case DAMAGE_NO_KEEP_UP_NO_KILL:
+    case DAMAGE_NO_HEAD:
+    case DAMAGE_NO_FLOAT_NEXT:
+    case DAMAGE_NO_BLOW_BACK_GOD:
     case 41:
-    case 42:
-    case 46:
-    case 47:
-    case 48:
+    case DAMAGE_NO_PUSH_OFF:
+    case DAMAGE_NO_OBJ_WEAK:
+    case DAMAGE_NO_OBJ:
+    case DAMAGE_NO_OBJ_BOMB:
     case 49:
-    case 82:
-    case 85:
+    case DAMAGE_NO_BOMB2:
+    case DAMAGE_NO_BOMB3:
         noHeat = 1;
         break;
     }
@@ -5285,7 +5285,7 @@ int cEm00::ckDamage()
     if (m_EmKind == OBJ_ID_EM18 && Sys.m_RoomNo == 1 && m_Hp <= 0) {
         m_Hp = 1;
     }
-    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_MASH || m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP_NO_KILL) {
         if (m_Hp <= 0) {
             m_Hp = 1;
         }
@@ -5316,20 +5316,20 @@ int cEm00::ckDamage()
     }
     m_MutekiTime = 3.0f;
     switch (m_pDamageTake->getDamageNo()) {
-    case 13:
+    case DAMAGE_NO_BLOW_FAR:
     case 15:
-    case 26:
-    case 27:
+    case DAMAGE_NO_RUN:
+    case DAMAGE_NO_RUN_SIDE:
         m_MutekiTime = 10.0f;
         break;
-    case 28:
-    case 29:
-    case 39:
-    case 46:
-    case 47:
-    case 48:
-    case 82:
-    case 85:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_BLOW_FAR_GOD:
+    case DAMAGE_NO_BLOW_BACK_GOD:
+    case DAMAGE_NO_OBJ_WEAK:
+    case DAMAGE_NO_OBJ:
+    case DAMAGE_NO_OBJ_BOMB:
+    case DAMAGE_NO_BOMB2:
+    case DAMAGE_NO_BOMB3:
         m_MutekiTime = 15.0f;
         break;
     }
@@ -5384,7 +5384,7 @@ int cEm00::ckDamage()
     case OBJ_ID_EM6A:
         return ckDamageEm6a();
     }
-    if (m_pDamageTake->getDamageNo() == 30) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_AWAY) {
         if ((m_Flag2 & FLAG2_DIE_VANISH) && m_Hp <= 0) {
             setRno(this, R0_DIE, R1_DIE_VANISH, 0, 0);
             return 1;
@@ -5392,11 +5392,11 @@ int cEm00::ckDamage()
         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_AWAY, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 31) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLOAT) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLOAT, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 33 || m_pDamageTake->getDamageNo() == 84) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLAT || m_pDamageTake->getDamageNo() == DAMAGE_NO_KILL) {
         if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_LIE_LONG && m_Rno2 < 4) {
             if (m_Hp <= 0) {
                 setRno(this, R0_DIE, R1_DIE_CATCHED, 0, 0);
@@ -5405,7 +5405,7 @@ int cEm00::ckDamage()
             }
             return 1;
         }
-        if (m_pDamageTake->getDamageNo() == 84) {
+        if (m_pDamageTake->getDamageNo() == DAMAGE_NO_KILL) {
             m_Hp = 0;
             setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 1);
             return 1;
@@ -5425,7 +5425,7 @@ int cEm00::ckDamage()
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLOAT, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 34) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_ESCAPED) {
         switch (m_EmKind) {
         case OBJ_ID_EM15:
         case OBJ_ID_EM1A:
@@ -5462,7 +5462,7 @@ int cEm00::ckDamage()
         setRno(this, R0_DAMAGE, R1_DAMAGE_ESCAPED, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 35) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP) {
         switch (m_EmKind) {
         default:
             if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_LAUNCH) {
@@ -5483,7 +5483,7 @@ int cEm00::ckDamage()
         }
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 37) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_HEAD) {
         if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_LIE_LONG) {
             setHp(m_HpOld);
             m_MutekiTime = 5.0f;
@@ -5514,11 +5514,11 @@ int cEm00::ckDamage()
         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 38) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLOAT_NEXT) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLOAT, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 40) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_STUN) {
         addStun(999);
         if (m_Hp <= 0) {
             if (m_HpOld < 2) {
@@ -5549,7 +5549,7 @@ int cEm00::ckDamage()
             return 1;
         }
     }
-    if (m_pDamageTake->getDamageNo() == 28) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_LAUNCH_GOD) {
         m_MutekiTime = 15.0f;
         if ((m_Flag2 & FLAG2_DIE_VANISH) && m_Hp <= 0) {
             setRno(this, R0_DIE, R1_DIE_VANISH, 0, 0);
@@ -5563,15 +5563,15 @@ int cEm00::ckDamage()
         setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 29) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_FAR_GOD) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_FAR, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 39) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_BACK_GOD) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_MASH || m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP_NO_KILL) {
         m_MutekiTime = 3.0f;
         m_DamageSum = 0;
         switch (m_EmKind) {
@@ -5717,13 +5717,13 @@ int cEm00::ckDamage()
     }
     if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_LIE_LONG && m_Rno2 < 4) {
         switch (m_pDamageTake->getDamageNo()) {
-        case 8:
-        case 9:
+        case DAMAGE_NO_LAUNCH:
+        case DAMAGE_NO_LAUNCH_HIGH:
         case 10:
         case 11:
-        case 28:
-        case 48:
-        case 82:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_BOMB2:
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 0);
             return 1;
         default: {
@@ -5768,7 +5768,7 @@ int cEm00::ckDamage()
         }
         return 1;
     }
-    if ((m_SeqFlag & SEQ_DOWN) || (m_pDamageTake->getDamageNo() == 43 && field_0x1754 > 0.0f)) {
+    if ((m_SeqFlag & SEQ_DOWN) || (m_pDamageTake->getDamageNo() == DAMAGE_NO_LYING && field_0x1754 > 0.0f)) {
         int isRecover = 0;
         u32 max;
         switch (CoreSave.getGameLevel()) {
@@ -5795,7 +5795,7 @@ int cEm00::ckDamage()
             max /= 2;
             break;
         }
-        if (m_pDamageTake->getDamageNo() == 43) {
+        if (m_pDamageTake->getDamageNo() == DAMAGE_NO_LYING) {
             m_Stun = 0;
             if (field_0x1866 >= max) {
                 isRecover = irand() & 1;
@@ -5886,55 +5886,55 @@ int cEm00::ckDamage()
         case 3:
         case 4:
         case 5:
-        case 7:
+        case DAMAGE_NO_LIGHT:
         case 25:
-        case 42:
-        case 44:
+        case DAMAGE_NO_PUSH_OFF:
+        case DAMAGE_NO_MASH:
         case 45:
-        case 46:
+        case DAMAGE_NO_OBJ_WEAK:
             if (m_Hp <= 0) {
                 setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 0);
                 return 1;
             }
             startShake();
             return 1;
-        case 50:
+        case DAMAGE_NO_WEAPON1:
         case 52:
-        case 54:
+        case DAMAGE_NO_THROWN:
             setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 0);
             return 1;
         case 18:
-        case 21:
-        case 23:
-        case 27:
+        case DAMAGE_NO_SIDE1:
+        case DAMAGE_NO_SIDE_STRONG1:
+        case DAMAGE_NO_RUN_SIDE:
             if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                 return 1;
             }
             setRno(this, R0_DAMAGE, R1_DAMAGE_DOWN, 0, 0);
             return 1;
         case 17:
-        case 22:
-        case 24:
+        case DAMAGE_NO_SIDE2:
+        case DAMAGE_NO_SIDE_STRONG2:
             if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                 return 1;
             }
             setRno(this, R0_DAMAGE, R1_DAMAGE_DOWN, 0, 1);
             return 1;
-        case 19:
-        case 83:
+        case DAMAGE_NO_SLAM:
+        case DAMAGE_NO_FALLING:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SLAM, 0, 0);
             return 1;
-        case 84:
+        case DAMAGE_NO_KILL:
             m_Hp = 0;
             setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 1);
             return 1;
-        case 20:
+        case DAMAGE_NO_SLAM_NEXT:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SLAM, 0, 1);
             return 1;
-        case 43:
+        case DAMAGE_NO_LYING:
             setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 0);
             return 1;
-        case 8:
+        case DAMAGE_NO_LAUNCH:
         case 10:
             switch (m_EmKind) {
             case OBJ_ID_EM0A:
@@ -5964,21 +5964,21 @@ int cEm00::ckDamage()
             break;
         case 1:
         case 6:
-        case 9:
+        case DAMAGE_NO_LAUNCH_HIGH:
         case 11:
         case 12:
-        case 13:
+        case DAMAGE_NO_BLOW_FAR:
         case 14:
         case 15:
         case 16:
-        case 26:
-        case 28:
-        case 47:
-        case 48:
-        case 51:
+        case DAMAGE_NO_RUN:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_OBJ:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_WEAPON2:
         case 53:
-        case 82:
-        case 85:
+        case DAMAGE_NO_BOMB2:
+        case DAMAGE_NO_BOMB3:
         default:
             break;
         }
@@ -5986,8 +5986,8 @@ int cEm00::ckDamage()
     if (m_Flag & FLAG_BOMB_PROOF) {
         setHp(m_HpOld);
         switch (m_pDamageTake->getDamageNo()) {
-        case 48:
-        case 82:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_BOMB2:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BRACED, 0, 0);
             return 1;
         }
@@ -6006,10 +6006,10 @@ int cEm00::ckDamage()
             if (ckJumpOut()) {
                 return 0;
             }
-        case 28:
-        case 48:
-        case 54:
-        case 82:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_THROWN:
+        case DAMAGE_NO_BOMB2:
             break;
         }
         switch (m_pDamageTake->getDamageNo()) {
@@ -6017,33 +6017,33 @@ int cEm00::ckDamage()
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 1);
             return 1;
         case 18:
-        case 21:
-        case 23:
-        case 27:
+        case DAMAGE_NO_SIDE1:
+        case DAMAGE_NO_SIDE_STRONG1:
+        case DAMAGE_NO_RUN_SIDE:
             if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                 return 1;
             }
             setRno(this, R0_DAMAGE, R1_DAMAGE_DOWN, 0, 0);
             return 1;
         case 17:
-        case 22:
-        case 24:
+        case DAMAGE_NO_SIDE2:
+        case DAMAGE_NO_SIDE_STRONG2:
             if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                 return 1;
             }
             setRno(this, R0_DAMAGE, R1_DAMAGE_DOWN, 0, 1);
             return 1;
-        case 8:
+        case DAMAGE_NO_LAUNCH:
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 0);
             return 1;
         case 10:
         case 11:
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 3);
             return 1;
-        case 9:
-        case 28:
-        case 48:
-        case 82:
+        case DAMAGE_NO_LAUNCH_HIGH:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_BOMB2:
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 2);
             return 1;
         case 1:
@@ -6053,28 +6053,28 @@ int cEm00::ckDamage()
         case 15:
         case 16:
         case 25:
-        case 26:
-        case 42:
-        case 47:
-        case 51:
+        case DAMAGE_NO_RUN:
+        case DAMAGE_NO_PUSH_OFF:
+        case DAMAGE_NO_OBJ:
+        case DAMAGE_NO_WEAPON2:
         case 53:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
             return 1;
-        case 19:
-        case 83:
+        case DAMAGE_NO_SLAM:
+        case DAMAGE_NO_FALLING:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SLAM, 0, 0);
             return 1;
-        case 84:
+        case DAMAGE_NO_KILL:
             m_Hp = 0;
             setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 0);
             return 1;
-        case 20:
+        case DAMAGE_NO_SLAM_NEXT:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SLAM, 0, 1);
             return 1;
-        case 13:
+        case DAMAGE_NO_BLOW_FAR:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_FAR, 0, 0);
             return 1;
-        case 85:
+        case DAMAGE_NO_BOMB3:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 2);
             return 1;
         }
@@ -6085,10 +6085,10 @@ int cEm00::ckDamage()
         case 3:
         case 4:
         case 5:
-        case 7:
-        case 44:
+        case DAMAGE_NO_LIGHT:
+        case DAMAGE_NO_MASH:
         case 45:
-        case 46:
+        case DAMAGE_NO_OBJ_WEAK:
             if (m_SeqFlag & SEQ_DOWN) {
                 setRno(this, R0_DIE, R1_DIE_LYING, 0, 0);
                 return 1;
@@ -6096,17 +6096,17 @@ int cEm00::ckDamage()
             setRno(this, R0_DIE, R1_DIE, 0, 0);
             return 1;
         case 18:
-        case 21:
-        case 23:
-        case 27:
+        case DAMAGE_NO_SIDE1:
+        case DAMAGE_NO_SIDE_STRONG1:
+        case DAMAGE_NO_RUN_SIDE:
             if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                 return 1;
             }
             setRno(this, R0_DAMAGE, R1_DAMAGE_DOWN, 0, 0);
             return 1;
         case 17:
-        case 22:
-        case 24:
+        case DAMAGE_NO_SIDE2:
+        case DAMAGE_NO_SIDE_STRONG2:
             if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                 return 1;
             }
@@ -6119,44 +6119,44 @@ int cEm00::ckDamage()
         case 15:
         case 16:
         case 25:
-        case 26:
-        case 42:
-        case 47:
+        case DAMAGE_NO_RUN:
+        case DAMAGE_NO_PUSH_OFF:
+        case DAMAGE_NO_OBJ:
         default:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
             return 1;
-        case 8:
+        case DAMAGE_NO_LAUNCH:
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 0);
             return 1;
-        case 9:
-        case 28:
-        case 48:
-        case 82:
+        case DAMAGE_NO_LAUNCH_HIGH:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_BOMB2:
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 2);
             return 1;
         case 10:
         case 11:
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 3);
             return 1;
-        case 51:
+        case DAMAGE_NO_WEAPON2:
         case 53:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
             return 1;
-        case 19:
-        case 83:
+        case DAMAGE_NO_SLAM:
+        case DAMAGE_NO_FALLING:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SLAM, 0, 0);
             return 1;
-        case 84:
+        case DAMAGE_NO_KILL:
             m_Hp = 0;
             setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 0);
             return 1;
-        case 20:
+        case DAMAGE_NO_SLAM_NEXT:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SLAM, 0, 1);
             return 1;
-        case 13:
+        case DAMAGE_NO_BLOW_FAR:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_FAR, 0, 0);
             return 1;
-        case 85:
+        case DAMAGE_NO_BOMB3:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 2);
             return 1;
         }
@@ -6223,7 +6223,7 @@ int cEm00::ckDamage()
             setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 0);
             return 1;
         }
-    case 44:
+    case DAMAGE_NO_MASH:
         if (irand() & 1) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 1);
         } else {
@@ -6232,8 +6232,8 @@ int cEm00::ckDamage()
         return 1;
     case 17:
     case 18:
-    case 21:
-    case 22: {
+    case DAMAGE_NO_SIDE1:
+    case DAMAGE_NO_SIDE2: {
         if (ckHitBackWall()) {
             return 1;
         }
@@ -6262,7 +6262,7 @@ int cEm00::ckDamage()
         if (isOn) {
             switch (m_pDamageTake->getDamageNo()) {
             case 18:
-            case 21:
+            case DAMAGE_NO_SIDE1:
             default:
                 if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                     return 1;
@@ -6270,7 +6270,7 @@ int cEm00::ckDamage()
                 setRno(this, R0_DAMAGE, R1_DAMAGE_DOWN, 0, 0);
                 return 1;
             case 17:
-            case 22:
+            case DAMAGE_NO_SIDE2:
                 if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                     return 1;
                 }
@@ -6279,11 +6279,11 @@ int cEm00::ckDamage()
             }
         }
         switch (m_pDamageTake->getDamageNo()) {
-        case 21:
+        case DAMAGE_NO_SIDE1:
         default:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SIDE, 0, 0);
             return 1;
-        case 22:
+        case DAMAGE_NO_SIDE2:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SIDE, 0, 1);
             return 1;
         case 17:
@@ -6331,7 +6331,7 @@ int cEm00::ckDamage()
                 }
                 setRno(this, R0_DAMAGE, R1_DAMAGE_DOWN, 0, 0);
                 return 1;
-            case 24:
+            case DAMAGE_NO_SIDE_STRONG2:
                 if (m_Rno0 == R0_DAMAGE && m_Rno1 == R1_DAMAGE_DOWN && (m_SeqFlag & SEQ_AIR)) {
                     return 1;
                 }
@@ -6340,12 +6340,12 @@ int cEm00::ckDamage()
             }
         }
         switch (m_pDamageTake->getDamageNo()) {
-        case 24:
+        case DAMAGE_NO_SIDE_STRONG2:
         default:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SIDE, 0, 1);
             return 1;
-        case 23:
-        case 27:
+        case DAMAGE_NO_SIDE_STRONG1:
+        case DAMAGE_NO_RUN_SIDE:
             setRno(this, R0_DAMAGE, R1_DAMAGE_SIDE, 0, 0);
             return 1;
         }
@@ -6386,7 +6386,7 @@ int cEm00::ckDamage()
             switch (m_pDamageTake->getDamageNo()) {
             case 6:
             case 25:
-            case 26:
+            case DAMAGE_NO_RUN:
             default:
                 setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 0);
                 return 1;
@@ -6412,7 +6412,7 @@ int cEm00::ckDamage()
                         return 1;
                     }
                     break;
-                case 26:
+                case DAMAGE_NO_RUN:
                     if (m_IsStrong == 0 && CoreSave.getGameLevel() < 5) {
                         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
                         return 1;
@@ -6622,7 +6622,7 @@ int cEm00::ckDamage()
             return 1;
         }
         if (isDizzy() || (m_SeqFlag & SEQ_WEAK)) {
-            if (m_pDamageTake->getDamageNo() == 20) {
+            if (m_pDamageTake->getDamageNo() == DAMAGE_NO_SLAM_NEXT) {
                 setRno(this, R0_DAMAGE, R1_DAMAGE_SLAM, 0, 1);
                 return 1;
             }
@@ -6766,9 +6766,9 @@ int cEm00::ckEvadeAttack(int a) {
         return 0;
     }
     switch (m_pDamageTake->getDamageNo()) {
-    case 23:
-    case 24:
-    case 27:
+    case DAMAGE_NO_SIDE_STRONG1:
+    case DAMAGE_NO_SIDE_STRONG2:
+    case DAMAGE_NO_RUN_SIDE:
         switch (CoreSave.getGameLevel()) {
         case 1:
         default:
@@ -6842,33 +6842,33 @@ int cEm00::ckDodge() {
     case 2:
     case 3:
     case 4:
-    case 7:
-    case 8:
-    case 9:
+    case DAMAGE_NO_LIGHT:
+    case DAMAGE_NO_LAUNCH:
+    case DAMAGE_NO_LAUNCH_HIGH:
     case 12:
-    case 13:
+    case DAMAGE_NO_BLOW_FAR:
     case 14:
     case 15:
     case 17:
     case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
+    case DAMAGE_NO_SLAM:
+    case DAMAGE_NO_SLAM_NEXT:
+    case DAMAGE_NO_SIDE1:
+    case DAMAGE_NO_SIDE2:
+    case DAMAGE_NO_SIDE_STRONG1:
+    case DAMAGE_NO_SIDE_STRONG2:
     case 25:
-    case 26:
-    case 27:
-    case 43:
+    case DAMAGE_NO_RUN:
+    case DAMAGE_NO_RUN_SIDE:
+    case DAMAGE_NO_LYING:
     case 45:
         break;
-    case 28:
-    case 44:
-    case 48:
-    case 54:
-    case 82:
-    case 85:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_MASH:
+    case DAMAGE_NO_OBJ_BOMB:
+    case DAMAGE_NO_THROWN:
+    case DAMAGE_NO_BOMB2:
+    case DAMAGE_NO_BOMB3:
     default:
         return 0;
     }
@@ -6911,7 +6911,7 @@ int cEm00::ckDodge() {
             }
             break;
         case 12:
-        case 13:
+        case DAMAGE_NO_BLOW_FAR:
         case 15:
             switch (m_DodgeLevel) {
             case 0:
@@ -6964,11 +6964,11 @@ int cEm00::ckDodge() {
                 isOk = 1;
             }
             break;
-        case 21:
-        case 22:
-        case 23:
-        case 24:
-        case 27:
+        case DAMAGE_NO_SIDE1:
+        case DAMAGE_NO_SIDE2:
+        case DAMAGE_NO_SIDE_STRONG1:
+        case DAMAGE_NO_SIDE_STRONG2:
+        case DAMAGE_NO_RUN_SIDE:
             switch (m_DodgeLevel) {
             case 0:
             default:
@@ -6998,12 +6998,12 @@ int cEm00::ckDodge() {
                 isOk = 1;
             }
             break;
-        case 28:
-        case 44:
-        case 48:
-        case 54:
-        case 82:
-        case 85:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_MASH:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_THROWN:
+        case DAMAGE_NO_BOMB2:
+        case DAMAGE_NO_BOMB3:
             isOk = 0;
             break;
         }
@@ -7059,21 +7059,21 @@ int cEm00::ckGuardByHits() {
     case 2:
     case 3:
     case 4:
-    case 7:
-    case 8:
+    case DAMAGE_NO_LIGHT:
+    case DAMAGE_NO_LAUNCH:
     case 12:
     case 14:
     case 17:
     case 18:
-    case 19:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
+    case DAMAGE_NO_SLAM:
+    case DAMAGE_NO_SIDE1:
+    case DAMAGE_NO_SIDE2:
+    case DAMAGE_NO_SIDE_STRONG1:
+    case DAMAGE_NO_SIDE_STRONG2:
     case 25:
-    case 26:
-    case 27:
-    case 43:
+    case DAMAGE_NO_RUN:
+    case DAMAGE_NO_RUN_SIDE:
+    case DAMAGE_NO_LYING:
         switch (m_CanGuard) {
         case 0:
         default:
@@ -7134,12 +7134,12 @@ int cEm00::ckGuardByHits() {
             }
         }
         return 0;
-    case 28:
-    case 44:
-    case 48:
-    case 54:
-    case 82:
-    case 85:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_MASH:
+    case DAMAGE_NO_OBJ_BOMB:
+    case DAMAGE_NO_THROWN:
+    case DAMAGE_NO_BOMB2:
+    case DAMAGE_NO_BOMB3:
     default:
         return 0;
     }
@@ -7188,9 +7188,9 @@ int cEm00::ckStrikeBack() {
         return 0;
     }
     switch (m_pDamageTake->getDamageNo()) {
-    case 9:
+    case DAMAGE_NO_LAUNCH_HIGH:
     case 10:
-    case 26:
+    case DAMAGE_NO_RUN:
         if (m_StrikeBackLevel < 2) {
             return 0;
         }
@@ -7198,7 +7198,7 @@ int cEm00::ckStrikeBack() {
     case 2:
     case 5:
     case 6:
-    case 7:
+    case DAMAGE_NO_LIGHT:
         no3 = 1;
         if (m_StrikeBackLevel != 3) {
             return 0;
@@ -7207,19 +7207,19 @@ int cEm00::ckStrikeBack() {
     case 1:
     case 3:
     case 4:
-    case 8:
+    case DAMAGE_NO_LAUNCH:
     case 14:
     case 17:
     case 18:
     case 25:
     case 45:
         break;
-    case 28:
-    case 44:
-    case 48:
-    case 54:
-    case 82:
-    case 85:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_MASH:
+    case DAMAGE_NO_OBJ_BOMB:
+    case DAMAGE_NO_THROWN:
+    case DAMAGE_NO_BOMB2:
+    case DAMAGE_NO_BOMB3:
     default:
         return 0;
     }
@@ -7407,21 +7407,21 @@ int cEm00::ckJumpOut() {
     case 4:
     case 5:
     case 6:
-    case 7:
+    case DAMAGE_NO_LIGHT:
     case 14:
     case 16:
     case 17:
     case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
+    case DAMAGE_NO_SLAM:
+    case DAMAGE_NO_SLAM_NEXT:
+    case DAMAGE_NO_SIDE1:
+    case DAMAGE_NO_SIDE2:
+    case DAMAGE_NO_SIDE_STRONG1:
+    case DAMAGE_NO_SIDE_STRONG2:
     case 25:
-    case 26:
-    case 27:
-    case 43:
+    case DAMAGE_NO_RUN:
+    case DAMAGE_NO_RUN_SIDE:
+    case DAMAGE_NO_LYING:
     case 45:
         switch (m_JumpOutLevel) {
         case 0:
@@ -7444,8 +7444,8 @@ int cEm00::ckJumpOut() {
             break;
         }
         break;
-    case 8:
-    case 9:
+    case DAMAGE_NO_LAUNCH:
+    case DAMAGE_NO_LAUNCH_HIGH:
     case 10:
     case 11:
         switch (m_JumpOutLevel) {
@@ -7493,12 +7493,12 @@ int cEm00::ckJumpOut() {
             break;
         }
         break;
-    case 28:
-    case 44:
-    case 48:
-    case 54:
-    case 82:
-    case 85:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_MASH:
+    case DAMAGE_NO_OBJ_BOMB:
+    case DAMAGE_NO_THROWN:
+    case DAMAGE_NO_BOMB2:
+    case DAMAGE_NO_BOMB3:
     default:
         isOk = 0;
         break;
@@ -7526,15 +7526,15 @@ int cEm00::ckDamageEm75() {
 
     ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
     ang = absF(ang);
-    if (m_pDamageTake->getDamageNo() == 30) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_AWAY) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 31) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLOAT) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 33) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLAT) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
@@ -7542,11 +7542,11 @@ int cEm00::ckDamageEm75() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 34) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_ESCAPED) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 35) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP) {
         if (m_Hp <= 0) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         } else {
@@ -7554,15 +7554,15 @@ int cEm00::ckDamageEm75() {
         }
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 37) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_HEAD) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 0;
     }
-    if (m_pDamageTake->getDamageNo() == 38) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLOAT_NEXT) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 40) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_STUN) {
         addStun(999);
         if (m_Hp <= 0) {
             if (m_HpOld < 2) {
@@ -7574,20 +7574,20 @@ int cEm00::ckDamageEm75() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 28) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_LAUNCH_GOD) {
         m_MutekiTime = 15.0f;
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 29) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_FAR_GOD) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 39) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_BACK_GOD) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_MASH || m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP_NO_KILL) {
         m_DamageSum = 0;
         m_MutekiTime = 3.0f;
         if (irand() % 2) {
@@ -7648,13 +7648,13 @@ int cEm00::ckDamageEm75() {
             CoreSave.addGameLevelPoint(100);
             setRno(this, R0_DAMAGE, R1_DAMAGE_TURN, 0, 0);
             return 1;
-        case 9:
-        case 28:
-        case 48:
-        case 51:
+        case DAMAGE_NO_LAUNCH_HIGH:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_WEAPON2:
         case 53:
-        case 82:
-        case 85:
+        case DAMAGE_NO_BOMB2:
+        case DAMAGE_NO_BOMB3:
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
             return 1;
         }
@@ -7702,7 +7702,7 @@ int cEm00::ckDamageEm75() {
     default:
         setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 0);
         return 1;
-    case 44:
+    case DAMAGE_NO_MASH:
         m_DamageSum = 0;
         if (irand() % 2) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 1);
@@ -7710,13 +7710,13 @@ int cEm00::ckDamageEm75() {
             setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 1);
         }
         return 1;
-    case 13:
+    case DAMAGE_NO_BLOW_FAR:
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM75, 0, 0);
         return 1;
     case 1:
     case 6:
-    case 8:
-    case 9:
+    case DAMAGE_NO_LAUNCH:
+    case DAMAGE_NO_LAUNCH_HIGH:
     case 10:
     case 11:
     case 12:
@@ -7725,30 +7725,30 @@ int cEm00::ckDamageEm75() {
     case 16:
     case 17:
     case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
+    case DAMAGE_NO_SLAM:
+    case DAMAGE_NO_SLAM_NEXT:
+    case DAMAGE_NO_SIDE1:
+    case DAMAGE_NO_SIDE2:
+    case DAMAGE_NO_SIDE_STRONG1:
+    case DAMAGE_NO_SIDE_STRONG2:
     case 25:
-    case 26:
-    case 27:
-    case 28:
-    case 29:
-    case 39:
-    case 42:
-    case 46:
-    case 47:
-    case 48:
+    case DAMAGE_NO_RUN:
+    case DAMAGE_NO_RUN_SIDE:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_BLOW_FAR_GOD:
+    case DAMAGE_NO_BLOW_BACK_GOD:
+    case DAMAGE_NO_PUSH_OFF:
+    case DAMAGE_NO_OBJ_WEAK:
+    case DAMAGE_NO_OBJ:
+    case DAMAGE_NO_OBJ_BOMB:
     case 49:
-    case 50:
-    case 51:
+    case DAMAGE_NO_WEAPON1:
+    case DAMAGE_NO_WEAPON2:
     case 52:
     case 53:
-    case 54:
-    case 82:
-    case 83:
+    case DAMAGE_NO_THROWN:
+    case DAMAGE_NO_BOMB2:
+    case DAMAGE_NO_FALLING:
         m_DamageSum = 0;
         setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 0);
         return 1;
@@ -7762,7 +7762,7 @@ int cEm00::ckDamageEm23() {
 
     ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
     ang = absF(ang);
-    if (m_pDamageTake->getDamageNo() == 30) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_AWAY) {
         if (m_Hp > 0) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_AWAY, 0, 0);
         } else {
@@ -7770,11 +7770,11 @@ int cEm00::ckDamageEm23() {
         }
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 31) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLOAT) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLOAT, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 33) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLAT) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 0);
         return 1;
     }
@@ -7782,14 +7782,14 @@ int cEm00::ckDamageEm23() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLOAT, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 34) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_ESCAPED) {
         startShake();
         if (m_Hp <= 0) {
             m_Hp = 1;
         }
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 35) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP) {
         if (irand() % 2) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 1);
         } else {
@@ -7797,7 +7797,7 @@ int cEm00::ckDamageEm23() {
         }
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 37) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_HEAD) {
         if (m_Hp > 0) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_FLOAT, 0, 1);
             return 1;
@@ -7805,11 +7805,11 @@ int cEm00::ckDamageEm23() {
         setRno(this, R0_DIE, R1_DIE_VANISH, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 38) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLOAT_NEXT) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLOAT, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 40) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_STUN) {
         addStun(999);
         if (m_Hp <= 0) {
             if (m_HpOld < 2) {
@@ -7821,7 +7821,7 @@ int cEm00::ckDamageEm23() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 1);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 28) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_LAUNCH_GOD) {
         m_MutekiTime = 15.0f;
         if (m_Hp <= 0) {
             setRno(this, R0_DIE, R1_DIE_VANISH, 0, 0);
@@ -7830,15 +7830,15 @@ int cEm00::ckDamageEm23() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 29) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_FAR_GOD) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_FAR, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 39) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_BACK_GOD) {
         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_MASH || m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP_NO_KILL) {
         m_DamageSum = 0;
         m_MutekiTime = 3.0f;
         if (irand() % 2) {
@@ -7920,17 +7920,17 @@ int cEm00::ckDamageEm23() {
                 return 1;
             }
             break;
-        case 9:
-        case 28:
-        case 48:
-        case 82:
+        case DAMAGE_NO_LAUNCH_HIGH:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_OBJ_BOMB:
+        case DAMAGE_NO_BOMB2:
             setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 2);
             return 1;
-        case 85:
+        case DAMAGE_NO_BOMB3:
             setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 2);
             return 1;
         case 45:
-        case 50:
+        case DAMAGE_NO_WEAPON1:
         case 52: {
             Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             m_NoGuardTime = 60.0f;
@@ -7994,7 +7994,7 @@ int cEm00::ckDamageEm23() {
         }
         setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 0);
         return 1;
-    case 44:
+    case DAMAGE_NO_MASH:
         m_DamageSum = 0;
         if (irand() % 2) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 1);
@@ -8004,7 +8004,7 @@ int cEm00::ckDamageEm23() {
         return 1;
     case 1:
     case 6:
-    case 8:
+    case DAMAGE_NO_LAUNCH:
     case 10:
     case 12:
     case 14:
@@ -8012,50 +8012,50 @@ int cEm00::ckDamageEm23() {
     case 16:
     case 17:
     case 18:
-    case 19:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
+    case DAMAGE_NO_SLAM:
+    case DAMAGE_NO_SIDE1:
+    case DAMAGE_NO_SIDE2:
+    case DAMAGE_NO_SIDE_STRONG1:
+    case DAMAGE_NO_SIDE_STRONG2:
     case 25:
-    case 26:
-    case 27:
+    case DAMAGE_NO_RUN:
+    case DAMAGE_NO_RUN_SIDE:
         if (g_HeatSys.m_HeatMode || isDizzy() || (m_SeqFlag & SEQ_WEAK)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 0);
             return 1;
         }
         setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 0);
         return 1;
-    case 13:
+    case DAMAGE_NO_BLOW_FAR:
         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_FAR, 0, 0);
         return 1;
-    case 9:
+    case DAMAGE_NO_LAUNCH_HIGH:
     case 11:
-    case 28:
-    case 48:
-    case 82:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_OBJ_BOMB:
+    case DAMAGE_NO_BOMB2:
         m_DamageSum = 0;
         setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 0, 2);
         return 1;
-    case 20:
-    case 83:
+    case DAMAGE_NO_SLAM_NEXT:
+    case DAMAGE_NO_FALLING:
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 0);
         return 1;
-    case 42:
-    case 46:
-    case 47:
+    case DAMAGE_NO_PUSH_OFF:
+    case DAMAGE_NO_OBJ_WEAK:
+    case DAMAGE_NO_OBJ:
     case 49:
-    case 50:
+    case DAMAGE_NO_WEAPON1:
     case 52:
-    case 54:
+    case DAMAGE_NO_THROWN:
         m_DamageSum = 0;
         setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 0);
         return 1;
-    case 51:
+    case DAMAGE_NO_WEAPON2:
     case 53:
         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
         return 1;
-    case 84:
+    case DAMAGE_NO_KILL:
         m_Scale.y = 0.3f;
         m_Hp = 0;
         setRno(this, R0_DAMAGE, R1_DAMAGE_FLAT, 0, 0);
@@ -8068,7 +8068,7 @@ int cEm00::ckDamageEm6a() {
 
     ang = Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI);
     ang = absF(ang);
-    if (m_pDamageTake->getDamageNo() == 30) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_AWAY) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8076,7 +8076,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 31) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLOAT) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8084,7 +8084,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 33) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLAT) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8100,7 +8100,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 34) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_ESCAPED) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8108,7 +8108,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 35) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             if (m_pEm6b) {
                 m_pEm6b->setMoveDamageLight();
@@ -8118,7 +8118,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 0);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 37) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_HEAD) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8126,7 +8126,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 38) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_FLOAT_NEXT) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8134,7 +8134,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 40) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_STUN) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8142,7 +8142,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 28) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_LAUNCH_GOD) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8150,7 +8150,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 29) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_FAR_GOD) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8158,7 +8158,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 39) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_BLOW_BACK_GOD) {
         if (!(m_Flag & FLAG_ARENA_DOWN)) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A, 0, 0);
             return 1;
@@ -8166,7 +8166,7 @@ int cEm00::ckDamageEm6a() {
         setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
         return 1;
     }
-    if (m_pDamageTake->getDamageNo() == 44 || m_pDamageTake->getDamageNo() == 36) {
+    if (m_pDamageTake->getDamageNo() == DAMAGE_NO_MASH || m_pDamageTake->getDamageNo() == DAMAGE_NO_KEEP_UP_NO_KILL) {
         return 1;
     }
     if ((m_Flag & FLAG_ARMOR) && m_Hp > 0 && !g_HeatSys.m_HeatMode) {
@@ -8188,22 +8188,22 @@ int cEm00::ckDamageEm6a() {
         case 3:
         case 4:
         case 5:
-        case 7:
-        case 21:
-        case 22:
-        case 23:
-        case 24:
-        case 27:
-        case 44:
+        case DAMAGE_NO_LIGHT:
+        case DAMAGE_NO_SIDE1:
+        case DAMAGE_NO_SIDE2:
+        case DAMAGE_NO_SIDE_STRONG1:
+        case DAMAGE_NO_SIDE_STRONG2:
+        case DAMAGE_NO_RUN_SIDE:
+        case DAMAGE_NO_MASH:
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 0);
             return 1;
-        case 13:
+        case DAMAGE_NO_BLOW_FAR:
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 2);
             return 1;
         case 1:
         case 6:
-        case 8:
-        case 9:
+        case DAMAGE_NO_LAUNCH:
+        case DAMAGE_NO_LAUNCH_HIGH:
         case 10:
         case 11:
         case 12:
@@ -8212,24 +8212,24 @@ int cEm00::ckDamageEm6a() {
         case 16:
         case 17:
         case 18:
-        case 19:
-        case 20:
+        case DAMAGE_NO_SLAM:
+        case DAMAGE_NO_SLAM_NEXT:
         case 25:
-        case 26:
-        case 28:
-        case 42:
-        case 46:
-        case 47:
-        case 48:
+        case DAMAGE_NO_RUN:
+        case DAMAGE_NO_LAUNCH_GOD:
+        case DAMAGE_NO_PUSH_OFF:
+        case DAMAGE_NO_OBJ_WEAK:
+        case DAMAGE_NO_OBJ:
+        case DAMAGE_NO_OBJ_BOMB:
         case 49:
-        case 50:
-        case 51:
+        case DAMAGE_NO_WEAPON1:
+        case DAMAGE_NO_WEAPON2:
         case 52:
         case 53:
-        case 54:
-        case 82:
-        case 83:
-        case 84:
+        case DAMAGE_NO_THROWN:
+        case DAMAGE_NO_BOMB2:
+        case DAMAGE_NO_FALLING:
+        case DAMAGE_NO_KILL:
         default:
             setRno(this, R0_DAMAGE, R1_DAMAGE_EM6A_DIR, 0, 1);
             return 1;
@@ -8248,47 +8248,47 @@ int cEm00::ckDamageEm6a() {
             m_pEm6b->setMoveDamageLight();
         }
         return 1;
-    case 44:
+    case DAMAGE_NO_MASH:
         if (m_pEm6b) {
             m_pEm6b->setMoveDamageLight();
         }
         return 1;
     case 1:
     case 6:
-    case 8:
-    case 9:
+    case DAMAGE_NO_LAUNCH:
+    case DAMAGE_NO_LAUNCH_HIGH:
     case 10:
     case 11:
     case 12:
-    case 13:
+    case DAMAGE_NO_BLOW_FAR:
     case 14:
     case 15:
     case 16:
     case 17:
     case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
+    case DAMAGE_NO_SLAM:
+    case DAMAGE_NO_SLAM_NEXT:
+    case DAMAGE_NO_SIDE1:
+    case DAMAGE_NO_SIDE2:
+    case DAMAGE_NO_SIDE_STRONG1:
+    case DAMAGE_NO_SIDE_STRONG2:
     case 25:
-    case 26:
-    case 27:
-    case 28:
-    case 42:
-    case 46:
-    case 47:
-    case 48:
+    case DAMAGE_NO_RUN:
+    case DAMAGE_NO_RUN_SIDE:
+    case DAMAGE_NO_LAUNCH_GOD:
+    case DAMAGE_NO_PUSH_OFF:
+    case DAMAGE_NO_OBJ_WEAK:
+    case DAMAGE_NO_OBJ:
+    case DAMAGE_NO_OBJ_BOMB:
     case 49:
-    case 50:
-    case 51:
+    case DAMAGE_NO_WEAPON1:
+    case DAMAGE_NO_WEAPON2:
     case 52:
     case 53:
-    case 54:
-    case 82:
-    case 83:
-    case 84:
+    case DAMAGE_NO_THROWN:
+    case DAMAGE_NO_BOMB2:
+    case DAMAGE_NO_FALLING:
+    case DAMAGE_NO_KILL:
         if (m_pEm6b) {
             m_pEm6b->setMoveDamageHeavy();
         }
@@ -12999,7 +12999,7 @@ void cEm00::R1_dodgeBack() {
                 if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
                     seq = m_pData[2789] + (u32)m_pData;
                 }
-                setAttack(50, 0, 55, -1, 0);
+                setAttack(50, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 start = 1.0f;
             } else {
                 motion = m_pData[2421] + (u32)m_pData;
@@ -13012,7 +13012,7 @@ void cEm00::R1_dodgeBack() {
             if (irand() & 1) {
                 motion = m_pData[2787] + (u32)m_pData;
                 seq = m_pData[2789] + (u32)m_pData;
-                setAttack(50, 0, 55, -1, 0);
+                setAttack(50, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 start = 1.0f;
             } else {
                 motion = m_pData[2421] + (u32)m_pData;
@@ -13720,7 +13720,7 @@ void cEm00::R1_dashBlow() {
         flag = getMotionFlag();
         motion = m_pData[1430] + (u32)m_pData;
         seq = m_pData[1431] + (u32)m_pData;
-        setAttack(5, 0, 61, 0, 240);
+        setAttack(5, 0, DAMAGE_NO_PL_LIGHT, 0, 240);
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Rno2++;
     case 5:
@@ -15609,7 +15609,7 @@ void cEm00::R1_attack() {
         m_WorkI[3] = 0;
         m_WorkI[0] = 15;
         m_WorkTime[2] = 1.0f;
-        setAttack(20, 0, 55, -1, 0);
+        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         m_WorkTime[1] = 0.0f;
         m_WorkTime[3] = 0.0f;
         switch (m_EmKind) {
@@ -15617,7 +15617,7 @@ void cEm00::R1_attack() {
             switch (CoreSave.getGameLevel()) {
             case 1:
             default:
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 if (irand() & 1) {
                 motion = m_pData[107] + (u32)m_pData;
                 seq = m_pData[108] + (u32)m_pData;
@@ -15638,11 +15638,11 @@ void cEm00::R1_attack() {
             case 3:
             case 4:
             case 5:
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 switch (irand() % 3) {
                 case 0:
                 default:
-                    setAttack(15, 0, 55, -1, 0);
+                    setAttack(15, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[75] + (u32)m_pData;
                     seq = m_pData[76] + (u32)m_pData;
 
@@ -15670,7 +15670,7 @@ void cEm00::R1_attack() {
                 break;
             }
             if (m_EmKind == OBJ_ID_EM14 && (irand() & 1)) {
-                setAttack(20, 17, 78, -1, 0);
+                setAttack(20, 17, DAMAGE_NO_PL_TURN, -1, 0);
                 motion = m_pData[1734] + (u32)m_pData;
                 seq = m_pData[1735] + (u32)m_pData;
 
@@ -15684,7 +15684,7 @@ void cEm00::R1_attack() {
                 case OBJ_ID_EM00:
                 case OBJ_ID_EM27:
                     if (m_Stage >= 5) {
-                        setAttack(20, 0, 55, -1, 0);
+                        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[135] + (u32)m_pData;
                         seq = m_pData[136] + (u32)m_pData;
 
@@ -15695,7 +15695,7 @@ void cEm00::R1_attack() {
                     break;
                 case OBJ_ID_EM01:
                 case OBJ_ID_EM28:
-                    setAttack(20, 0, 55, -1, 0);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[139] + (u32)m_pData;
                     seq = m_pData[140] + (u32)m_pData;
 
@@ -15704,7 +15704,7 @@ void cEm00::R1_attack() {
                     }
                     if (m_Stage >= 5 && (Rnd() & 1)) {
                         if (irand() & 1) {
-                            setAttack(20, 0, 55, -1, 0);
+                            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                             motion = m_pData[135] + (u32)m_pData;
                             seq = m_pData[136] + (u32)m_pData;
 
@@ -15712,7 +15712,7 @@ void cEm00::R1_attack() {
                                 seq = m_pData[137] + (u32)m_pData;
                             }
                         } else {
-                            setAttack(20, 7, 55, -1, 0);
+                            setAttack(20, 7, DAMAGE_NO_PL_HEAVY, -1, 0);
                             motion = m_pData[127] + (u32)m_pData;
                             seq = m_pData[128] + (u32)m_pData;
 
@@ -15727,7 +15727,7 @@ void cEm00::R1_attack() {
                     switch (irand() % 5) {
                     default:
                     case 0:
-                        setAttack(20, 2, 55, -1, 0);
+                        setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[119] + (u32)m_pData;
                         seq = m_pData[120] + (u32)m_pData;
 
@@ -15736,7 +15736,7 @@ void cEm00::R1_attack() {
                         }
                         break;
                     case 1:
-                        setAttack(20, 7, 55, -1, 0);
+                        setAttack(20, 7, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[127] + (u32)m_pData;
                         seq = m_pData[128] + (u32)m_pData;
 
@@ -15745,7 +15745,7 @@ void cEm00::R1_attack() {
                         }
                         break;
                     case 2:
-                        setAttack(20, 0, 55, -1, 0);
+                        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[131] + (u32)m_pData;
                         seq = m_pData[132] + (u32)m_pData;
 
@@ -15754,7 +15754,7 @@ void cEm00::R1_attack() {
                         }
                         break;
                     case 3:
-                        setAttack(20, 0, 55, -1, 0);
+                        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[135] + (u32)m_pData;
                         seq = m_pData[136] + (u32)m_pData;
 
@@ -15763,7 +15763,7 @@ void cEm00::R1_attack() {
                         }
                         break;
                     case 4:
-                        setAttack(20, 0, 55, -1, 0);
+                        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[139] + (u32)m_pData;
                         seq = m_pData[140] + (u32)m_pData;
 
@@ -15776,7 +15776,7 @@ void cEm00::R1_attack() {
                 }
             }
             if (m_TgtDistSq > 2.89f) {
-                setAttack(20, 1, 55, -1, 0);
+                setAttack(20, 1, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[81] + (u32)m_pData;
                 seq = m_pData[82] + (u32)m_pData;
 
@@ -15785,7 +15785,7 @@ void cEm00::R1_attack() {
                 }
             }
             if (m_TgtDistSq > 4.0f) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 if (irand() & 1) {
                 motion = m_pData[99] + (u32)m_pData;
                 seq = m_pData[100] + (u32)m_pData;
@@ -15794,7 +15794,7 @@ void cEm00::R1_attack() {
                         seq = m_pData[101] + (u32)m_pData;
                     }
                 } else {
-                    setAttack(15, 0, 55, -1, 0);
+                    setAttack(15, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[103] + (u32)m_pData;
                     seq = m_pData[104] + (u32)m_pData;
 
@@ -15808,7 +15808,7 @@ void cEm00::R1_attack() {
                     if (irand() & 1) {
                     motion = m_pData[430] + (u32)m_pData;
                     seq = m_pData[432] + (u32)m_pData;
-                        setAttack(40, 0, 63, -1, 0);
+                        setAttack(40, 0, DAMAGE_NO_PL_DOWN_RANDOM, -1, 0);
                         m_WorkI[0] = 50;
                         m_WorkTime[2] = 2.0f;
                     }
@@ -15820,7 +15820,7 @@ void cEm00::R1_attack() {
             }
             break;
         case OBJ_ID_EM3B:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (irand() & 1) {
             motion = m_pData[107] + (u32)m_pData;
             seq = m_pData[108] + (u32)m_pData;
@@ -15829,17 +15829,17 @@ void cEm00::R1_attack() {
             seq = m_pData[85] + (u32)m_pData;
             }
             if (m_TgtDistSq > 2.89f) {
-                setAttack(20, 1, 55, -1, 0);
+                setAttack(20, 1, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[81] + (u32)m_pData;
                 seq = m_pData[82] + (u32)m_pData;
             }
             if (m_TgtDistSq > 4.0f) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 if (irand() & 1) {
                 motion = m_pData[99] + (u32)m_pData;
                 seq = m_pData[100] + (u32)m_pData;
                 } else {
-                    setAttack(15, 0, 55, -1, 0);
+                    setAttack(15, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[103] + (u32)m_pData;
                     seq = m_pData[104] + (u32)m_pData;
                     m_WorkI[1] = 1;
@@ -15851,7 +15851,7 @@ void cEm00::R1_attack() {
             switch (irand() % 5) {
             default:
             case 0:
-                setAttack(20, 2, 55, -1, 0);
+                setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[119] + (u32)m_pData;
                 seq = m_pData[121] + (u32)m_pData;
 
@@ -15860,7 +15860,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 1:
-                setAttack(20, 7, 55, -1, 0);
+                setAttack(20, 7, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[127] + (u32)m_pData;
                 seq = m_pData[129] + (u32)m_pData;
 
@@ -15869,7 +15869,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 2:
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[131] + (u32)m_pData;
                 seq = m_pData[133] + (u32)m_pData;
 
@@ -15878,7 +15878,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 3:
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[135] + (u32)m_pData;
                 seq = m_pData[137] + (u32)m_pData;
 
@@ -15887,7 +15887,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 4:
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[139] + (u32)m_pData;
                 seq = m_pData[141] + (u32)m_pData;
 
@@ -15897,7 +15897,7 @@ void cEm00::R1_attack() {
                 break;
             }
             if (m_TgtDistSq > 4.0f) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 if (irand() & 1) {
                 motion = m_pData[99] + (u32)m_pData;
                 seq = m_pData[101] + (u32)m_pData;
@@ -15906,7 +15906,7 @@ void cEm00::R1_attack() {
                         seq = m_pData[101] + (u32)m_pData;
                     }
                 } else {
-                    setAttack(15, 0, 55, -1, 0);
+                    setAttack(15, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[103] + (u32)m_pData;
                     seq = m_pData[105] + (u32)m_pData;
 
@@ -15920,13 +15920,13 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
         case OBJ_ID_EM16:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_TgtDistSq < 2.89f) {
                 switch (irand() % 3) {
                 case 0:
                 default:
                     if (CoreSave.getGameLevel() >= 2) {
-                        setAttack(20, 2, 55, -1, 0);
+                        setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[445] + (u32)m_pData;
                         seq = m_pData[446] + (u32)m_pData;
 
@@ -15934,7 +15934,7 @@ void cEm00::R1_attack() {
                             seq = m_pData[447] + (u32)m_pData;
                         }
                     } else {
-                        setAttack(20, 2, 55, -1, 0);
+                        setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[425] + (u32)m_pData;
                         seq = m_pData[426] + (u32)m_pData;
 
@@ -15944,7 +15944,7 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 1:
-                    setAttack(20, 2, 55, -1, 0);
+                    setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[425] + (u32)m_pData;
                     seq = m_pData[426] + (u32)m_pData;
 
@@ -15953,19 +15953,19 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 2:
-                    setAttack(60, 2, 62, -1, 0);
+                    setAttack(60, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                     m_WorkI[0] = 50;
                     motion = m_pData[428] + (u32)m_pData;
                     seq = m_pData[429] + (u32)m_pData;
                     break;
                 }
             } else {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 switch (irand() % 3) {
                 case 0:
                 case 1:
                 default:
-                    setAttack(30, 0, 62, -1, 0);
+                    setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[423] + (u32)m_pData;
                     seq = m_pData[424] + (u32)m_pData;
                     m_WorkI[0] = 50;
@@ -15974,7 +15974,7 @@ void cEm00::R1_attack() {
                     switch (CoreSave.getGameLevel()) {
                     case 1:
                     default:
-                        setAttack(30, 0, 62, -1, 0);
+                        setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                         motion = m_pData[423] + (u32)m_pData;
                         seq = m_pData[424] + (u32)m_pData;
                         m_WorkI[0] = 50;
@@ -15983,7 +15983,7 @@ void cEm00::R1_attack() {
                     case 3:
                     case 4:
                     case 5:
-                        setAttack(20, 0, 55, -1, 0);
+                        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = m_pData[439] + (u32)m_pData;
                         seq = m_pData[440] + (u32)m_pData;
 
@@ -16002,16 +16002,16 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[438] + (u32)m_pData;
                     }
-                    setAttack(20, 0, 55, -1, 0);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     m_WorkI[0] = 140;
                 }
             }
             break;
         case OBJ_ID_EM29:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_TgtDistSq < 2.89f) {
                 if (irand() & 1) {
-                    setAttack(20, 2, 55, -1, 0);
+                    setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[460] + (u32)m_pData;
                     seq = m_pData[461] + (u32)m_pData;
 
@@ -16019,7 +16019,7 @@ void cEm00::R1_attack() {
                         seq = m_pData[462] + (u32)m_pData;
                     }
                 } else {
-                    setAttack(20, 2, 55, -1, 0);
+                    setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[445] + (u32)m_pData;
                     seq = m_pData[446] + (u32)m_pData;
 
@@ -16029,12 +16029,12 @@ void cEm00::R1_attack() {
                 }
             } else {
                 if (irand() & 1) {
-                    setAttack(30, 0, 62, -1, 0);
+                    setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[423] + (u32)m_pData;
                     seq = m_pData[424] + (u32)m_pData;
                     m_WorkI[0] = 50;
                 } else {
-                    setAttack(20, 0, 55, -1, 0);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[439] + (u32)m_pData;
                     seq = m_pData[440] + (u32)m_pData;
 
@@ -16047,9 +16047,9 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_TgtDistSq < 2.89f) {
-                setAttack(20, 2, 55, -1, 0);
+                setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[445] + (u32)m_pData;
                 seq = m_pData[446] + (u32)m_pData;
 
@@ -16058,12 +16058,12 @@ void cEm00::R1_attack() {
                 }
             } else {
                 if (irand() & 1) {
-                    setAttack(30, 0, 62, -1, 0);
+                    setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[423] + (u32)m_pData;
                     seq = m_pData[424] + (u32)m_pData;
                     m_WorkI[0] = 50;
                 } else {
-                    setAttack(20, 0, 55, -1, 0);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[439] + (u32)m_pData;
                     seq = m_pData[440] + (u32)m_pData;
 
@@ -16076,7 +16076,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM13:
         case OBJ_ID_EM17:
-            setAttack(20, 2, 62, -1, 0);
+            setAttack(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[3032] + (u32)m_pData;
             seq = m_pData[3033] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -16092,7 +16092,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM42:
             if (irand() & 1) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3457] + (u32)m_pData;
                 seq = m_pData[3458] + (u32)m_pData;
 
@@ -16101,8 +16101,8 @@ void cEm00::R1_attack() {
                 }
                 m_WorkI[0] = 55;
             } else {
-                setAttack2(30, 2, 62, -1, 0);
-                setAttack1(20, 0, 55, -1, 0);
+                setAttack2(30, 2, DAMAGE_NO_PL_DOWN, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3479] + (u32)m_pData;
                 seq = m_pData[3480] + (u32)m_pData;
 
@@ -16114,7 +16114,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM43:
             if (irand() & 1) {
-                setAttack(40, 0, 55, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3486] + (u32)m_pData;
                 seq = m_pData[3487] + (u32)m_pData;
 
@@ -16123,7 +16123,7 @@ void cEm00::R1_attack() {
                 }
                 m_WorkI[0] = 32;
             } else if (irand() & 1) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3457] + (u32)m_pData;
                 seq = m_pData[3458] + (u32)m_pData;
 
@@ -16132,8 +16132,8 @@ void cEm00::R1_attack() {
                 }
                 m_WorkI[0] = 55;
             } else {
-                setAttack2(30, 2, 62, -1, 0);
-                setAttack1(20, 0, 55, -1, 0);
+                setAttack2(30, 2, DAMAGE_NO_PL_DOWN, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3479] + (u32)m_pData;
                 seq = m_pData[3480] + (u32)m_pData;
 
@@ -16145,8 +16145,8 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM44:
             if (irand() & 1) {
-                setAttack1(20, 0, 55, -1, 0);
-                setAttack2(20, 2, 78, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(20, 2, DAMAGE_NO_PL_TURN, -1, 0);
                 motion = m_pData[3489] + (u32)m_pData;
                 seq = m_pData[3490] + (u32)m_pData;
 
@@ -16155,7 +16155,7 @@ void cEm00::R1_attack() {
                 }
                 m_WorkI[0] = 60;
             } else if (irand() & 1) {
-                setAttack(40, 0, 55, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3483] + (u32)m_pData;
                 seq = m_pData[3484] + (u32)m_pData;
 
@@ -16164,8 +16164,8 @@ void cEm00::R1_attack() {
                 }
                 m_WorkI[0] = 55;
             } else {
-                setAttack2(30, 2, 62, -1, 0);
-                setAttack1(20, 0, 55, -1, 0);
+                setAttack2(30, 2, DAMAGE_NO_PL_DOWN, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3479] + (u32)m_pData;
                 seq = m_pData[3480] + (u32)m_pData;
 
@@ -16188,7 +16188,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
             if ((irand() & 3) == 0 && m_pActAWeapon == 0) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[1101] + (u32)m_pData;
                 seq = m_pData[1102] + (u32)m_pData;
 
@@ -16200,7 +16200,7 @@ void cEm00::R1_attack() {
                 switch (irand() % 3) {
                 case 0:
                 default:
-                    setAttack(20, 0, 55, -1, 0);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[1107] + (u32)m_pData;
                     seq = m_pData[1108] + (u32)m_pData;
 
@@ -16211,7 +16211,7 @@ void cEm00::R1_attack() {
                     m_WorkI[0] = 50;
                     break;
                 case 1:
-                    setAttack(20, 0, 55, -1, 0);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[1110] + (u32)m_pData;
                     seq = m_pData[1111] + (u32)m_pData;
 
@@ -16222,7 +16222,7 @@ void cEm00::R1_attack() {
                     m_WorkI[0] = 50;
                     break;
                 case 2:
-                    setAttack(20, 0, 55, -1, 0);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[1113] + (u32)m_pData;
                     seq = m_pData[1114] + (u32)m_pData;
 
@@ -16238,7 +16238,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM1B:
         case OBJ_ID_EM2D:
             if ((irand() & 1) && m_pActAWeapon == 0) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[1345] + (u32)m_pData;
                 seq = m_pData[1346] + (u32)m_pData;
 
@@ -16247,7 +16247,7 @@ void cEm00::R1_attack() {
                 }
                 m_WorkI[0] = 30;
             } else {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[1107] + (u32)m_pData;
                 seq = m_pData[1108] + (u32)m_pData;
 
@@ -16263,7 +16263,7 @@ void cEm00::R1_attack() {
             switch (irand() & 3) {
             case 0:
             default:
-                setAttack(20, 0, 55, 0, 240);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[3890] + (u32)m_pData;
                 seq = m_pData[3891] + (u32)m_pData;
 
@@ -16273,7 +16273,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 35;
                 break;
             case 1:
-                setAttack(20, 0, 55, 0, 240);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[3893] + (u32)m_pData;
                 seq = m_pData[3894] + (u32)m_pData;
 
@@ -16283,7 +16283,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 60;
                 break;
             case 2:
-                setAttack(20, 0, 62, 0, 240);
+                setAttack(20, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                 motion = m_pData[3908] + (u32)m_pData;
                 seq = m_pData[3909] + (u32)m_pData;
 
@@ -16293,8 +16293,8 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 20;
                 break;
             case 3:
-                setAttack1(20, 0, 55, 0, 240);
-                setAttack2(20, 0, 62, 0, 240);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
+                setAttack2(20, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                 motion = m_pData[3911] + (u32)m_pData;
                 seq = m_pData[3912] + (u32)m_pData;
 
@@ -16312,8 +16312,8 @@ void cEm00::R1_attack() {
                 pParent = m_pLoopWeapon;
                 effectType = (eEffDataType)170;
                 erase = eEspEraseMode_2;
-                setAttack1(20, 0, 55, -1, 0);
-                setAttack2(20, 0, 62, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2381] + (u32)m_pData;
                 seq = m_pData[2382] + (u32)m_pData;
                 effectId = (eEffId)13;
@@ -16327,8 +16327,8 @@ void cEm00::R1_attack() {
                 pParent = m_pLoopWeapon;
                 effectType = (eEffDataType)170;
                 erase = eEspEraseMode_2;
-                setAttack1(20, 0, 55, -1, 0);
-                setAttack2(20, 0, 62, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2384] + (u32)m_pData;
                 seq = m_pData[2385] + (u32)m_pData;
                 effectId = (eEffId)15;
@@ -16339,8 +16339,8 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 50;
                 break;
             case 2:
-                setAttack1(20, 0, 55, -1, 0);
-                setAttack2(20, 0, 62, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2396] + (u32)m_pData;
                 seq = m_pData[2397] + (u32)m_pData;
 
@@ -16350,8 +16350,8 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 50;
                 break;
             case 3:
-                setAttack1(20, 0, 55, -1, 0);
-                setAttack2(20, 0, 62, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2393] + (u32)m_pData;
                 seq = m_pData[2394] + (u32)m_pData;
 
@@ -16363,13 +16363,13 @@ void cEm00::R1_attack() {
             }
             if (pPl->isPl03()) {
                 if (irand() & 1) {
-                    setAttack(5, 3, 55, -1, 0);
+                    setAttack(5, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[2399] + (u32)m_pData;
                     seq = m_pData[2400] + (u32)m_pData;
                     m_WorkI[1] = 0;
                     m_WorkI[0] = 50;
                 } else {
-                    setAttack(5, 3, 55, -1, 0);
+                    setAttack(5, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[2401] + (u32)m_pData;
                     seq = m_pData[2402] + (u32)m_pData;
                     m_WorkI[1] = 0;
@@ -16379,7 +16379,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM07:
             if (irand() & 3) {
-                setAttack(20, 8, 55, -1, 0);
+                setAttack(20, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[1412] + (u32)m_pData;
                 seq = m_pData[1413] + (u32)m_pData;
 
@@ -16390,7 +16390,7 @@ void cEm00::R1_attack() {
                 break;
             }
         case OBJ_ID_EM05:
-            setAttack(20, 0, 55, 0, 255);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 255);
             motion = m_pData[1399] + (u32)m_pData;
             seq = m_pData[1400] + (u32)m_pData;
             m_WorkI[0] = 15;
@@ -16404,7 +16404,7 @@ void cEm00::R1_attack() {
             switch (type) {
             case 0:
             default:
-                setAttack(30, 0, 62, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3728] + (u32)m_pData;
                 seq = m_pData[3729] + (u32)m_pData;
 
@@ -16414,7 +16414,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 25;
                 break;
             case 1:
-                setAttack(20, 0, 60, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY_STUN, -1, 0);
                 motion = m_pData[3731] + (u32)m_pData;
                 seq = m_pData[3732] + (u32)m_pData;
 
@@ -16424,7 +16424,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 20;
                 break;
             case 2:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3734] + (u32)m_pData;
                 seq = m_pData[3735] + (u32)m_pData;
 
@@ -16439,7 +16439,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM24:
             if (m_Rno3 == 0) {
                 if (irand() & 1) {
-                    setAttack(40, 0, 55, 0, 255);
+                    setAttack(40, 0, DAMAGE_NO_PL_HEAVY, 0, 255);
                     motion = m_pData[1585] + (u32)m_pData;
                     seq = m_pData[1586] + (u32)m_pData;
 
@@ -16448,7 +16448,7 @@ void cEm00::R1_attack() {
                     }
                     m_WorkI[0] = 20;
                 } else {
-                    setAttack(20, 8, 55, -1, 0);
+                    setAttack(20, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[1412] + (u32)m_pData;
                     seq = m_pData[1413] + (u32)m_pData;
 
@@ -16458,7 +16458,7 @@ void cEm00::R1_attack() {
                     m_WorkI[0] = 60;
                 }
             } else {
-                setAttack(40, 0, 55, 0, 255);
+                setAttack(40, 0, DAMAGE_NO_PL_HEAVY, 0, 255);
                 motion = m_pData[1588] + (u32)m_pData;
                 seq = m_pData[1589] + (u32)m_pData;
 
@@ -16471,7 +16471,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM06:
             if (m_TgtDistSq < 4.0f) {
                 if (irand() & 1) {
-                    setAttack(20, 0, 55, 0, 240);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[1560] + (u32)m_pData;
                     seq = m_pData[1561] + (u32)m_pData;
 
@@ -16480,7 +16480,7 @@ void cEm00::R1_attack() {
                     }
                     m_WorkI[0] = 13;
                 } else {
-                    setAttack(30, 0, 62, 0, 240);
+                    setAttack(30, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = m_pData[1566] + (u32)m_pData;
                     seq = m_pData[1567] + (u32)m_pData;
 
@@ -16491,8 +16491,8 @@ void cEm00::R1_attack() {
                 }
             } else {
                 if (irand() & 1) {
-                    setAttack1(15, 5, 55, 0, 240);
-                    setAttack2(15, 4, 55, 0, 240);
+                    setAttack1(15, 5, DAMAGE_NO_PL_HEAVY, 0, 240);
+                    setAttack2(15, 4, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[1569] + (u32)m_pData;
                     seq = m_pData[1570] + (u32)m_pData;
 
@@ -16501,7 +16501,7 @@ void cEm00::R1_attack() {
                     }
                     m_WorkI[0] = 28;
                 } else {
-                    setAttack(30, 0, 62, 0, 240);
+                    setAttack(30, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = m_pData[1563] + (u32)m_pData;
                     seq = m_pData[1564] + (u32)m_pData;
 
@@ -16519,7 +16519,7 @@ void cEm00::R1_attack() {
             switch (irand() % 5) {
             case 0:
             default:
-                setAttack(50, 22, 55, 0, 240);
+                setAttack(50, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[3359] + (u32)m_pData;
                 seq = m_pData[3360] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -16531,7 +16531,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 20;
                 break;
             case 1:
-                setAttack(50, 22, 55, 0, 240);
+                setAttack(50, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[3362] + (u32)m_pData;
                 seq = m_pData[3363] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -16543,7 +16543,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 20;
                 break;
             case 2:
-                setAttack(50, 22, 68, 0, 240);
+                setAttack(50, 22, DAMAGE_NO_PL_DOWN4, 0, 240);
                 motion = m_pData[3365] + (u32)m_pData;
                 seq = m_pData[3366] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -16555,7 +16555,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 20;
                 break;
             case 3:
-                setAttack(50, 23, 68, 0, 240);
+                setAttack(50, 23, DAMAGE_NO_PL_DOWN4, 0, 240);
                 motion = m_pData[3371] + (u32)m_pData;
                 seq = m_pData[3372] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -16567,8 +16567,8 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 20;
                 break;
             case 4:
-                setAttack1(30, 22, 55, 0, 240);
-                setAttack2(50, 22, 68, 0, 240);
+                setAttack1(30, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
+                setAttack2(50, 22, DAMAGE_NO_PL_DOWN4, 0, 240);
                 motion = m_pData[3383] + (u32)m_pData;
                 seq = m_pData[3384] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -16588,7 +16588,7 @@ void cEm00::R1_attack() {
             erase = eEspEraseMode_2;
             pParent = m_pEffectWeapon;
             if (m_Flag2 & FLAG2_DIE_VANISH) {
-                setAttack(20, 26, 55, 0, 240);
+                setAttack(20, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[3435] + (u32)m_pData;
                 seq = m_pData[3436] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -16602,7 +16602,7 @@ void cEm00::R1_attack() {
                 switch (irand() & 3) {
                 case 0:
                 default:
-                    setAttack(50, 22, 55, 0, 240);
+                    setAttack(50, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[3397] + (u32)m_pData;
                     seq = m_pData[3398] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
@@ -16613,7 +16613,7 @@ void cEm00::R1_attack() {
                     m_WorkI[0] = 20;
                     break;
                 case 1:
-                    setAttack(50, 22, 55, 0, 240);
+                    setAttack(50, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[3400] + (u32)m_pData;
                     seq = m_pData[3401] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
@@ -16625,8 +16625,8 @@ void cEm00::R1_attack() {
                     m_WorkI[0] = 20;
                     break;
                 case 2:
-                    setAttack1(35, 22, 55, 0, 240);
-                    setAttack2(35, 26, 55, 0, 240);
+                    setAttack1(35, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
+                    setAttack2(35, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[3403] + (u32)m_pData;
                     seq = m_pData[3404] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
@@ -16638,8 +16638,8 @@ void cEm00::R1_attack() {
                     m_WorkI[0] = 40;
                     break;
                 case 3:
-                    setAttack1(20, 0, 55, -1, 0);
-                    setAttack2(40, 26, 55, 0, 240);
+                    setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(40, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[3417] + (u32)m_pData;
                     seq = m_pData[3418] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
@@ -16654,12 +16654,12 @@ void cEm00::R1_attack() {
             }
             break;
         case OBJ_ID_EM08:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[1399] + (u32)m_pData;
             seq = m_pData[1400] + (u32)m_pData;
             m_WorkI[0] = 15;
             if (m_pAttachWeapon && m_pAttachWeapon->isBoomerang() == 0) {
-                setAttack(20, 0, 55, 0, 240);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[1948] + (u32)m_pData;
                 seq = m_pData[1949] + (u32)m_pData;
 
@@ -16671,7 +16671,7 @@ void cEm00::R1_attack() {
             m_WorkI[0] = 15;
             break;
         case OBJ_ID_EM0F:
-            setAttack(2, 2, 55, -1, 0);
+            setAttack(2, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[876] + (u32)m_pData;
             seq = m_pData[877] + (u32)m_pData;
 
@@ -16684,7 +16684,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM26:
             if (m_TgtDistSq < 4.0f) {
                 if (irand() & 1) {
-                    setAttack(15, 2, 55, 0, 240);
+                    setAttack(15, 2, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[905] + (u32)m_pData;
                     seq = m_pData[906] + (u32)m_pData;
 
@@ -16692,7 +16692,7 @@ void cEm00::R1_attack() {
                         seq = m_pData[907] + (u32)m_pData;
                     }
                 } else {
-                    setAttack(15, 2, 55, 0, 240);
+                    setAttack(15, 2, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[908] + (u32)m_pData;
                     seq = m_pData[909] + (u32)m_pData;
 
@@ -16702,8 +16702,8 @@ void cEm00::R1_attack() {
                 }
             } else {
                 if (irand() & 1) {
-                    setAttack1(5, 0, 55, 0, 240);
-                    setAttack2(5, 2, 55, 0, 240);
+                    setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
+                    setAttack2(5, 2, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[896] + (u32)m_pData;
                     seq = m_pData[897] + (u32)m_pData;
 
@@ -16711,8 +16711,8 @@ void cEm00::R1_attack() {
                         seq = m_pData[898] + (u32)m_pData;
                     }
                 } else {
-                    setAttack1(5, 0, 55, 0, 240);
-                    setAttack2(5, 2, 55, 0, 240);
+                    setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
+                    setAttack2(5, 2, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[893] + (u32)m_pData;
                     seq = m_pData[894] + (u32)m_pData;
 
@@ -16728,7 +16728,7 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
             if ((irand() & 1) || m_Stage == 3) {
-                setAttack(5, 2, 55, 1, 32);
+                setAttack(5, 2, DAMAGE_NO_PL_HEAVY, 1, 32);
                 motion = m_pData[876] + (u32)m_pData;
                 seq = m_pData[877] + (u32)m_pData;
 
@@ -16736,7 +16736,7 @@ void cEm00::R1_attack() {
                     seq = m_pData[878] + (u32)m_pData;
                 }
             } else {
-                setAttack(60, 2, 56, 0, 274);
+                setAttack(60, 2, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 274);
                 motion = m_pData[2182] + (u32)m_pData;
                 seq = m_pData[2183] + (u32)m_pData;
 
@@ -16749,12 +16749,12 @@ void cEm00::R1_attack() {
         case OBJ_ID_EM0D:
         case OBJ_ID_EM45:
         case OBJ_ID_EM47:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_TgtDistSq < 2.89f) {
                 switch (irand() & 3) {
                 case 0:
                 default:
-                    setAttack(15, 2, 62, -1, 0);
+                    setAttack(15, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[591] + (u32)m_pData;
                     seq = m_pData[592] + (u32)m_pData;
 
@@ -16769,10 +16769,10 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[568] + (u32)m_pData;
                     }
-                    setAttack(20, 0, 60, 0, 246);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY_STUN, 0, 246);
                     break;
                 case 2:
-                    setAttack(15, 2, 55, -1, 0);
+                    setAttack(15, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[582] + (u32)m_pData;
                     seq = m_pData[583] + (u32)m_pData;
 
@@ -16787,17 +16787,17 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[565] + (u32)m_pData;
                     }
-                    setAttack(20, 0, 55, 0, 246);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
                     break;
                 }
             } else {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 switch (irand() & 3) {
                 case 0:
                 default:
                     motion = m_pData[563] + (u32)m_pData;
                     seq = m_pData[564] + (u32)m_pData;
-                    setAttack(20, 0, 55, 0, 246);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
 
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[565] + (u32)m_pData;
@@ -16806,7 +16806,7 @@ void cEm00::R1_attack() {
                 case 1:
                     motion = m_pData[563] + (u32)m_pData;
                     seq = m_pData[564] + (u32)m_pData;
-                    setAttack(20, 0, 55, 0, 246);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
 
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[565] + (u32)m_pData;
@@ -16821,7 +16821,7 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 3:
-                    setAttack(15, 12, 55, -1, 0);
+                    setAttack(15, 12, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[588] + (u32)m_pData;
                     seq = m_pData[589] + (u32)m_pData;
 
@@ -16834,7 +16834,7 @@ void cEm00::R1_attack() {
             if (m_Rno3 == 1) {
                 effectType = (eEffDataType)1250;
                 if (irand() & 1) {
-                    setAttack(15, 2, 62, -1, 0);
+                    setAttack(15, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[591] + (u32)m_pData;
                     seq = m_pData[592] + (u32)m_pData;
 
@@ -16842,7 +16842,7 @@ void cEm00::R1_attack() {
                         seq = m_pData[593] + (u32)m_pData;
                     }
                 } else {
-                    setAttack(20, 0, 55, 0, 246);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
                     motion = m_pData[563] + (u32)m_pData;
                     seq = m_pData[564] + (u32)m_pData;
 
@@ -16852,7 +16852,7 @@ void cEm00::R1_attack() {
                 }
             }
             if (m_PlayerAngAbs > 30.0f * (PI / 180.0f) && irand() % 3 == 0) {
-                setAttack(20, 0, 62, 0, 246);
+                setAttack(20, 0, DAMAGE_NO_PL_DOWN, 0, 246);
                 motion = m_pData[572] + (u32)m_pData;
                 seq = m_pData[573] + (u32)m_pData;
 
@@ -16861,7 +16861,7 @@ void cEm00::R1_attack() {
                 }
             }
             if (CoreSave.getGameLevel() >= 2 && (irand() & 1)) {
-                setAttack(20, 0, 55, 0, 246);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
                 motion = m_pData[569] + (u32)m_pData;
                 seq = m_pData[570] + (u32)m_pData;
 
@@ -16873,7 +16873,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM18:
         case OBJ_ID_EM46:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_TgtDistSq < 6.25f) {
                 switch (irand() & 1) {
                 case 1:
@@ -16884,7 +16884,7 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[820] + (u32)m_pData;
                     }
-                    setAttack(30, 0, 62, -1, 0);
+                    setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     break;
                 case 2:
                     motion = m_pData[3797] + (u32)m_pData;
@@ -16893,11 +16893,11 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[3799] + (u32)m_pData;
                     }
-                    setAttack(30, 3, 62, -1, 0);
+                    setAttack(30, 3, DAMAGE_NO_PL_DOWN, -1, 0);
                     break;
                 }
             } else {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[578] + (u32)m_pData;
                 seq = m_pData[579] + (u32)m_pData;
 
@@ -16906,7 +16906,7 @@ void cEm00::R1_attack() {
                 }
             }
             if ((CoreSave.getGameLevel() >= 2 && (irand() & 1)) || m_Rno3) {
-                setAttack(40, 41, 62, 0, 246);
+                setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
                 motion = m_pData[3794] + (u32)m_pData;
                 seq = m_pData[3795] + (u32)m_pData;
 
@@ -16916,7 +16916,7 @@ void cEm00::R1_attack() {
             }
             break;
         case OBJ_ID_EM78:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_TgtDistSq < 6.25f) {
                 switch (irand() % 3) {
                 case 0:
@@ -16927,7 +16927,7 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[593] + (u32)m_pData;
                     }
-                    setAttack(30, 2, 62, -1, 0);
+                    setAttack(30, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                     break;
                 case 1:
                     motion = m_pData[563] + (u32)m_pData;
@@ -16936,7 +16936,7 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[565] + (u32)m_pData;
                     }
-                    setAttack(30, 0, 55, 0, 246);
+                    setAttack(30, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
                     break;
                 case 2:
                     motion = m_pData[818] + (u32)m_pData;
@@ -16945,15 +16945,15 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[820] + (u32)m_pData;
                     }
-                    setAttack(30, 0, 62, -1, 0);
+                    setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     break;
                 }
             } else {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 switch (irand() & 1) {
                 case 0:
                 default:
-                    setAttack(40, 0, 62, -1, 0);
+                    setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[578] + (u32)m_pData;
                     seq = m_pData[579] + (u32)m_pData;
 
@@ -16962,7 +16962,7 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 1:
-                    setAttack(30, 12, 62, -1, 0);
+                    setAttack(30, 12, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[588] + (u32)m_pData;
                     seq = m_pData[589] + (u32)m_pData;
 
@@ -16974,7 +16974,7 @@ void cEm00::R1_attack() {
             }
             if ((CoreSave.getGameLevel() >= 2 && (irand() & 1)) || m_Rno3) {
                 if (irand() & 1) {
-                    setAttack(20, 0, 55, 0, 246);
+                    setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
                     motion = m_pData[569] + (u32)m_pData;
                     seq = m_pData[570] + (u32)m_pData;
 
@@ -16983,7 +16983,7 @@ void cEm00::R1_attack() {
                     }
                     m_WorkI[1] = 1;
                 } else {
-                    setAttack(40, 41, 62, 0, 246);
+                    setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
                     motion = m_pData[2051] + (u32)m_pData;
                     seq = m_pData[2052] + (u32)m_pData;
 
@@ -16994,7 +16994,7 @@ void cEm00::R1_attack() {
             }
             break;
         case OBJ_ID_EM79:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_TgtDistSq < 6.25f) {
                 switch (irand() & 1) {
                 case 0:
@@ -17005,8 +17005,8 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[2056] + (u32)m_pData;
                     }
-                    setAttack1(30, 0, 55, 0, 246);
-                    setAttack2(30, 0, 62, 0, 246);
+                    setAttack1(30, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
+                    setAttack2(30, 0, DAMAGE_NO_PL_DOWN, 0, 246);
                     break;
                 case 1:
                     motion = m_pData[818] + (u32)m_pData;
@@ -17015,11 +17015,11 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[821] + (u32)m_pData;
                     }
-                    setAttack(30, 0, 62, -1, 0);
+                    setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     break;
                 }
             } else {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[578] + (u32)m_pData;
                 seq = m_pData[580] + (u32)m_pData;
 
@@ -17033,7 +17033,7 @@ void cEm00::R1_attack() {
                 switch (irand() & 1) {
                 case 0:
                 default:
-                    setAttack(20, 0, 62, 0, 273);
+                    setAttack(20, 0, DAMAGE_NO_PL_DOWN, 0, 273);
                     motion = m_pData[1901] + (u32)m_pData;
                     seq = m_pData[1902] + (u32)m_pData;
 
@@ -17043,7 +17043,7 @@ void cEm00::R1_attack() {
                     m_WorkI[0] = 25;
                     break;
                 case 1:
-                    setAttack(10, 0, 55, 0, 273);
+                    setAttack(10, 0, DAMAGE_NO_PL_HEAVY, 0, 273);
                     motion = m_pData[1919] + (u32)m_pData;
                     seq = m_pData[1920] + (u32)m_pData;
 
@@ -17055,7 +17055,7 @@ void cEm00::R1_attack() {
                     break;
                 }
             } else {
-                setAttack(20, 0, 60, 0, 273);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY_STUN, 0, 273);
                 motion = m_pData[1922] + (u32)m_pData;
                 seq = m_pData[1923] + (u32)m_pData;
 
@@ -17067,7 +17067,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM0C:
             if (irand() & 1) {
-                setAttack(10, 0, 61, 0, 240);
+                setAttack(10, 0, DAMAGE_NO_PL_LIGHT, 0, 240);
                 motion = m_pData[1984] + (u32)m_pData;
                 seq = m_pData[1985] + (u32)m_pData;
 
@@ -17077,7 +17077,7 @@ void cEm00::R1_attack() {
                 m_WorkI[1] = 1;
                 m_WorkI[0] = 50;
             } else {
-                setAttack(20, 0, 55, 0, 240);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[1980] + (u32)m_pData;
                 seq = m_pData[1981] + (u32)m_pData;
 
@@ -17091,7 +17091,7 @@ void cEm00::R1_attack() {
             switch (irand() % 3) {
             case 0:
             default:
-                setAttack(10, 0, 61, 0, 240);
+                setAttack(10, 0, DAMAGE_NO_PL_LIGHT, 0, 240);
                 motion = m_pData[1984] + (u32)m_pData;
                 seq = m_pData[1985] + (u32)m_pData;
 
@@ -17102,7 +17102,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 50;
                 break;
             case 1:
-                setAttack(20, 0, 55, 0, 240);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[1980] + (u32)m_pData;
                 seq = m_pData[1981] + (u32)m_pData;
 
@@ -17112,7 +17112,7 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 20;
                 break;
             case 2:
-                setAttack(20, 0, 55, 0, 240);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[2003] + (u32)m_pData;
                 seq = m_pData[2004] + (u32)m_pData;
 
@@ -17127,7 +17127,7 @@ void cEm00::R1_attack() {
             switch (irand() % 3) {
             case 0:
             default:
-                setAttack(30, 0, 62, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3061] + (u32)m_pData;
                 seq = m_pData[3062] + (u32)m_pData;
 
@@ -17137,8 +17137,8 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 20;
                 break;
             case 1:
-                setAttack1(10, 0, 55, -1, 0);
-                setAttack2(20, 2, 62, -1, 0);
+                setAttack1(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3064] + (u32)m_pData;
                 seq = m_pData[3065] + (u32)m_pData;
 
@@ -17148,8 +17148,8 @@ void cEm00::R1_attack() {
                 m_WorkI[0] = 30;
                 break;
             case 2:
-                setAttack1(20, 2, 62, -1, 0);
-                setAttack2(20, 2, 62, -1, 0);
+                setAttack1(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
+                setAttack2(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3072] + (u32)m_pData;
                 seq = m_pData[3073] + (u32)m_pData;
 
@@ -17162,11 +17162,11 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            setAttack(40, 0, 55, 1, 40);
+            setAttack(40, 0, DAMAGE_NO_PL_HEAVY, 1, 40);
             switch (irand() & 3) {
             case 0:
             default:
-                setAttack(60, 0, 62, 1, 40);
+                setAttack(60, 0, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = m_pData[1629] + (u32)m_pData;
                 if (irand() & 1) {
                     seq = m_pData[1631] + (u32)m_pData;
@@ -17175,7 +17175,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 1:
-                setAttack(60, 0, 62, 1, 40);
+                setAttack(60, 0, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = m_pData[1652] + (u32)m_pData;
                 if (irand() & 1) {
                     seq = m_pData[1653] + (u32)m_pData;
@@ -17184,12 +17184,12 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 2:
-                setAttack(60, 0, 62, 1, 40);
+                setAttack(60, 0, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = m_pData[1656] + (u32)m_pData;
                 seq = m_pData[1657] + (u32)m_pData;
                 break;
             case 3:
-                setAttack(60, 0, 60, 1, 40);
+                setAttack(60, 0, DAMAGE_NO_PL_HEAVY_STUN, 1, 40);
                 motion = m_pData[585] + (u32)m_pData;
                 seq = m_pData[586] + (u32)m_pData;
 
@@ -17199,7 +17199,7 @@ void cEm00::R1_attack() {
                 break;
             }
             if (CoreSave.getGameLevel() >= 2 && (irand() & 3) == 0 && m_TgtDistSq < 4.84f) {
-                setAttack(50, 27, 69, 1, 40);
+                setAttack(50, 27, DAMAGE_NO_PL_DOWN5, 1, 40);
                 effectType = (eEffDataType)1250;
                 motion = m_pData[1658] + (u32)m_pData;
                 seq = m_pData[1659] + (u32)m_pData;
@@ -17214,8 +17214,8 @@ void cEm00::R1_attack() {
             switch (irand() % 5) {
             case 0:
             default:
-                setAttack1(70, 48, 55, 1, 40);
-                setAttack2(70, 48, 62, 1, 40);
+                setAttack1(70, 48, DAMAGE_NO_PL_HEAVY, 1, 40);
+                setAttack2(70, 48, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = m_pData[3104] + (u32)m_pData;
                 seq = m_pData[3105] + (u32)m_pData;
                 if (CoreSave.getGameLevel() >= 5) {
@@ -17225,7 +17225,7 @@ void cEm00::R1_attack() {
                 m_WorkTime[1] = 30.0f;
                 break;
             case 1:
-                setAttack(70, 49, 62, 1, 40);
+                setAttack(70, 49, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = m_pData[3123] + (u32)m_pData;
                 seq = m_pData[3124] + (u32)m_pData;
                 if (CoreSave.getGameLevel() >= 5) {
@@ -17235,7 +17235,7 @@ void cEm00::R1_attack() {
                 m_WorkTime[1] = 30.0f;
                 break;
             case 2:
-                setAttack(70, 48, 62, 1, 40);
+                setAttack(70, 48, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = m_pData[3107] + (u32)m_pData;
                 seq = m_pData[3108] + (u32)m_pData;
                 if (CoreSave.getGameLevel() >= 5) {
@@ -17245,7 +17245,7 @@ void cEm00::R1_attack() {
                 m_WorkTime[1] = 30.0f;
                 break;
             case 3:
-                setAttack(70, 49, 62, 1, 40);
+                setAttack(70, 49, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = m_pData[3113] + (u32)m_pData;
                 seq = m_pData[3114] + (u32)m_pData;
                 if (CoreSave.getGameLevel() >= 5) {
@@ -17255,8 +17255,8 @@ void cEm00::R1_attack() {
                 m_WorkTime[1] = 30.0f;
                 break;
             case 4:
-                setAttack1(70, 48, 55, 1, 40);
-                setAttack2(70, 49, 62, 1, 40);
+                setAttack1(70, 48, DAMAGE_NO_PL_HEAVY, 1, 40);
+                setAttack2(70, 49, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = m_pData[3116] + (u32)m_pData;
                 seq = m_pData[3117] + (u32)m_pData;
                 if (CoreSave.getGameLevel() >= 5) {
@@ -17267,7 +17267,7 @@ void cEm00::R1_attack() {
                 break;
             }
             if (CoreSave.getGameLevel() >= 2 && (irand() & 3) == 0 && m_TgtDistSq < 4.84f) {
-                setAttack(70, 27, 69, 1, 40);
+                setAttack(70, 27, DAMAGE_NO_PL_DOWN5, 1, 40);
                 effectType = (eEffDataType)1250;
                 motion = m_pData[3126] + (u32)m_pData;
                 seq = m_pData[3127] + (u32)m_pData;
@@ -17280,7 +17280,7 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM64:
             if (irand() & 1) {
-                setAttack(80, 51, 62, -1, 0);
+                setAttack(80, 51, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3235] + (u32)m_pData;
                 seq = m_pData[3236] + (u32)m_pData;
 
@@ -17289,7 +17289,7 @@ void cEm00::R1_attack() {
                 }
                 m_WorkTime[1] = 30.0f;
             } else {
-                setAttack(80, 54, 62, -1, 0);
+                setAttack(80, 54, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3246] + (u32)m_pData;
                 seq = m_pData[3247] + (u32)m_pData;
 
@@ -17304,7 +17304,7 @@ void cEm00::R1_attack() {
                 switch (irand() % 3) {
                 case 0:
                 default:
-                    setAttack(80, 57, 62, 0, 240);
+                    setAttack(80, 57, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = m_pData[3644] + (u32)m_pData;
                     seq = m_pData[3645] + (u32)m_pData;
 
@@ -17313,7 +17313,7 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 1:
-                    setAttack(40, 57, 55, 0, 240);
+                    setAttack(40, 57, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[3647] + (u32)m_pData;
                     seq = m_pData[3648] + (u32)m_pData;
 
@@ -17322,7 +17322,7 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 2:
-                    setAttack(80, 57, 55, 0, 240);
+                    setAttack(80, 57, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[3655] + (u32)m_pData;
                     seq = m_pData[3656] + (u32)m_pData;
 
@@ -17335,7 +17335,7 @@ void cEm00::R1_attack() {
                 switch (irand() % 3) {
                 case 0:
                 default:
-                    setAttack(80, 56, 55, 0, 240);
+                    setAttack(80, 56, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = m_pData[3560] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[3562] + (u32)m_pData;
@@ -17350,7 +17350,7 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 1:
-                    setAttack(80, 57, 62, 0, 240);
+                    setAttack(80, 57, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = m_pData[3572] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[3573] + (u32)m_pData;
@@ -17365,8 +17365,8 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 2:
-                    setAttack1(80, 56, 55, 0, 240);
-                    setAttack2(120, 57, 62, 0, 240);
+                    setAttack1(80, 56, DAMAGE_NO_PL_HEAVY, 0, 240);
+                    setAttack2(120, 57, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = m_pData[3575] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[3577] + (u32)m_pData;
@@ -17386,11 +17386,11 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM20:
             if (m_TgtDistSq > 4.0f) {
-                setAttack(40, 13, 62, -1, 0);
+                setAttack(40, 13, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[1809] + (u32)m_pData;
                 seq = m_pData[1810] + (u32)m_pData;
             } else {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[1804] + (u32)m_pData;
                 seq = m_pData[1805] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -17404,7 +17404,7 @@ void cEm00::R1_attack() {
             }
             break;
         case OBJ_ID_EM21:
-            setAttack(50, 0, 62, 0, 240);
+            setAttack(50, 0, DAMAGE_NO_PL_DOWN, 0, 240);
             if (m_Flag & FLAG_LEFT_HANDED) {
                 m_IsMirror = 1;
             } else {
@@ -17413,11 +17413,11 @@ void cEm00::R1_attack() {
             flag = getMotionFlag();
             if (m_TgtDistSq > 4.0f) {
                 if (irand() & 1) {
-                    setAttack(50, 0, 62, 0, 240);
+                    setAttack(50, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = m_pData[1802] + (u32)m_pData;
                     seq = m_pData[1803] + (u32)m_pData;
                 } else {
-                    setAttack(50, 0, 62, 0, 240);
+                    setAttack(50, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = m_pData[1841] + (u32)m_pData;
                     seq = m_pData[1842] + (u32)m_pData;
 
@@ -17434,7 +17434,7 @@ void cEm00::R1_attack() {
                         seq = m_pData[1840] + (u32)m_pData;
                     }
                 } else {
-                    setAttack(50, 0, 62, 0, 240);
+                    setAttack(50, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = m_pData[1804] + (u32)m_pData;
                     seq = m_pData[1805] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
@@ -17450,11 +17450,11 @@ void cEm00::R1_attack() {
             break;
         case OBJ_ID_EM22:
             if (m_TgtDistSq > 4.0f) {
-                setAttack(60, 13, 62, -1, 0);
+                setAttack(60, 13, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[1809] + (u32)m_pData;
                 seq = m_pData[1811] + (u32)m_pData;
             } else {
-                setAttack(30, 34, 55, 0, 240);
+                setAttack(30, 34, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = m_pData[1820] + (u32)m_pData;
                 seq = m_pData[1821] + (u32)m_pData;
 
@@ -17475,11 +17475,11 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[2928] + (u32)m_pData;
                     }
-                    setAttack1(30, 43, 55, -1, 0);
-                    setAttack2(30, 43, 62, -1, 0);
+                    setAttack1(30, 43, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(30, 43, DAMAGE_NO_PL_DOWN, -1, 0);
                     break;
                 case 1:
-                    setAttack(40, 46, 62, -1, 0);
+                    setAttack(40, 46, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[2917] + (u32)m_pData;
                     seq = m_pData[2918] + (u32)m_pData;
 
@@ -17488,7 +17488,7 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 2:
-                    setAttack(40, 46, 62, -1, 0);
+                    setAttack(40, 46, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[2920] + (u32)m_pData;
                     seq = m_pData[2921] + (u32)m_pData;
 
@@ -17499,8 +17499,8 @@ void cEm00::R1_attack() {
                 }
                 m_WorkI[0] = 50;
             } else if (irand() & 1) {
-                setAttack1(30, 47, 55, -1, 0);
-                setAttack2(30, 47, 62, -1, 0);
+                setAttack1(30, 47, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(30, 47, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2911] + (u32)m_pData;
                 seq = m_pData[2912] + (u32)m_pData;
 
@@ -17509,7 +17509,7 @@ void cEm00::R1_attack() {
                 }
                 m_WorkI[0] = 50;
             } else {
-                setAttack(40, 47, 62, -1, 0);
+                setAttack(40, 47, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2944] + (u32)m_pData;
                 seq = m_pData[2945] + (u32)m_pData;
 
@@ -17541,7 +17541,7 @@ void cEm00::R1_attack() {
                 if (m_PlayerAngAbs > PI / 4.0f && !(m_Flag2 & FLAG2_FORM)) {
                 motion = m_pData[2244] + (u32)m_pData;
                 seq = m_pData[2245] + (u32)m_pData;
-                    setAttack(30, 42, 57, 0, 245);
+                    setAttack(30, 42, DAMAGE_NO_PL_DOWN_SHOCK, 0, 245);
                 } else {
                     switch (no) {
                     case 0:
@@ -17552,7 +17552,7 @@ void cEm00::R1_attack() {
                         if (CoreSave.getGameLevel() == 5) {
                             seq = m_pData[2225] + (u32)m_pData;
                         }
-                        setAttack(30, 39, 56, 0, 245);
+                        setAttack(30, 39, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
                         break;
                     case 1:
                         motion = m_pData[2226] + (u32)m_pData;
@@ -17561,7 +17561,7 @@ void cEm00::R1_attack() {
                         if (CoreSave.getGameLevel() == 5) {
                             seq = m_pData[2228] + (u32)m_pData;
                         }
-                        setAttack(30, 38, 56, 0, 245);
+                        setAttack(30, 38, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
                         break;
                     case 2:
                         motion = m_pData[2229] + (u32)m_pData;
@@ -17570,7 +17570,7 @@ void cEm00::R1_attack() {
                         if (CoreSave.getGameLevel() == 5) {
                             seq = m_pData[2231] + (u32)m_pData;
                         }
-                        setAttack(50, 40, 56, 0, 245);
+                        setAttack(50, 40, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
                         break;
                     case 3:
                         motion = m_pData[2246] + (u32)m_pData;
@@ -17579,7 +17579,7 @@ void cEm00::R1_attack() {
                         if (CoreSave.getGameLevel() == 5) {
                             seq = m_pData[2248] + (u32)m_pData;
                         }
-                        setAttack(50, 0, 62, -1, 0);
+                        setAttack(50, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                         break;
                     }
                 }
@@ -17591,7 +17591,7 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[2237] + (u32)m_pData;
                     }
-                    setAttack(50, 10, 62, -1, 0);
+                    setAttack(50, 10, DAMAGE_NO_PL_DOWN, -1, 0);
                 } else {
                 motion = m_pData[2249] + (u32)m_pData;
                 seq = m_pData[2250] + (u32)m_pData;
@@ -17599,7 +17599,7 @@ void cEm00::R1_attack() {
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[2251] + (u32)m_pData;
                     }
-                    setAttack(30, 10, 62, -1, 0);
+                    setAttack(30, 10, DAMAGE_NO_PL_DOWN, -1, 0);
                 }
             }
             m_WorkTime[1] = 35.0f;
@@ -17608,7 +17608,7 @@ void cEm00::R1_attack() {
             switch (irand() % 6) {
             case 0:
             default:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2723] + (u32)m_pData;
                 seq = m_pData[2724] + (u32)m_pData;
 
@@ -17617,7 +17617,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 1:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2726] + (u32)m_pData;
                 seq = m_pData[2727] + (u32)m_pData;
 
@@ -17626,7 +17626,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 2:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2729] + (u32)m_pData;
                 seq = m_pData[2730] + (u32)m_pData;
 
@@ -17635,8 +17635,8 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 3:
-                setAttack1(40, 0, 55, -1, 0);
-                setAttack2(40, 0, 62, -1, 0);
+                setAttack1(40, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2732] + (u32)m_pData;
                 seq = m_pData[2733] + (u32)m_pData;
 
@@ -17646,7 +17646,7 @@ void cEm00::R1_attack() {
                 break;
             case 4:
                 if (CoreSave.getGameLevel() >= 3) {
-                    setAttack(40, 17, 78, -1, 0);
+                    setAttack(40, 17, DAMAGE_NO_PL_TURN, -1, 0);
                     motion = m_pData[2735] + (u32)m_pData;
                     seq = m_pData[2736] + (u32)m_pData;
 
@@ -17654,7 +17654,7 @@ void cEm00::R1_attack() {
                         seq = m_pData[2737] + (u32)m_pData;
                     }
                 } else {
-                    setAttack(40, 0, 62, -1, 0);
+                    setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[2729] + (u32)m_pData;
                     seq = m_pData[2730] + (u32)m_pData;
 
@@ -17665,8 +17665,8 @@ void cEm00::R1_attack() {
                 break;
             case 5:
                 if (m_EmKind == OBJ_ID_EM56) {
-                    setAttack1(40, 0, 55, -1, 0);
-                    setAttack2(40, 0, 62, -1, 0);
+                    setAttack1(40, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[2745] + (u32)m_pData;
                     seq = m_pData[2746] + (u32)m_pData;
 
@@ -17674,8 +17674,8 @@ void cEm00::R1_attack() {
                         seq = m_pData[2747] + (u32)m_pData;
                     }
                 } else {
-                    setAttack1(20, 0, 55, -1, 0);
-                    setAttack2(20, 0, 55, -1, 0);
+                    setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[2780] + (u32)m_pData;
                     seq = m_pData[2781] + (u32)m_pData;
 
@@ -17690,34 +17690,34 @@ void cEm00::R1_attack() {
             switch (irand() % 6) {
             case 0:
             default:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2723] + (u32)m_pData;
                 seq = m_pData[2725] + (u32)m_pData;
                 break;
             case 1:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2726] + (u32)m_pData;
                 seq = m_pData[2728] + (u32)m_pData;
                 break;
             case 2:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2729] + (u32)m_pData;
                 seq = m_pData[2731] + (u32)m_pData;
                 break;
             case 3:
-                setAttack1(40, 0, 55, -1, 0);
-                setAttack2(40, 0, 62, -1, 0);
+                setAttack1(40, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2732] + (u32)m_pData;
                 seq = m_pData[2734] + (u32)m_pData;
                 break;
             case 4:
-                setAttack(40, 17, 78, -1, 0);
+                setAttack(40, 17, DAMAGE_NO_PL_TURN, -1, 0);
                 motion = m_pData[2735] + (u32)m_pData;
                 seq = m_pData[2737] + (u32)m_pData;
                 break;
             case 5:
-                setAttack1(20, 0, 55, -1, 0);
-                setAttack2(20, 0, 55, -1, 0);
+                setAttack1(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[2780] + (u32)m_pData;
                 seq = m_pData[2781] + (u32)m_pData;
 
@@ -17731,7 +17731,7 @@ void cEm00::R1_attack() {
             switch (irand() % 7) {
             case 0:
             default:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[2859] + (u32)m_pData;
                 seq = m_pData[2860] + (u32)m_pData;
 
@@ -17740,7 +17740,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 1:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[2862] + (u32)m_pData;
                 seq = m_pData[2863] + (u32)m_pData;
 
@@ -17749,7 +17749,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 2:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[2874] + (u32)m_pData;
                 seq = m_pData[2875] + (u32)m_pData;
 
@@ -17758,7 +17758,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 3:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[2871] + (u32)m_pData;
                 seq = m_pData[2872] + (u32)m_pData;
 
@@ -17768,7 +17768,7 @@ void cEm00::R1_attack() {
                 m_NoHitTime = 15.0f;
                 break;
             case 4:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[2889] + (u32)m_pData;
                 seq = m_pData[2890] + (u32)m_pData;
 
@@ -17778,7 +17778,7 @@ void cEm00::R1_attack() {
                 m_NoHitTime = 15.0f;
                 break;
             case 5:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[2865] + (u32)m_pData;
                 seq = m_pData[2866] + (u32)m_pData;
 
@@ -17788,7 +17788,7 @@ void cEm00::R1_attack() {
                 break;
             case 6:
             case 7:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[2868] + (u32)m_pData;
                 seq = m_pData[2869] + (u32)m_pData;
 
@@ -17913,56 +17913,56 @@ void cEm00::R1_attack() {
         switch (m_EmKind) {
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             }
             break;
         case OBJ_ID_EM60:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             }
             break;
         case OBJ_ID_EM0B:
-            setAttack(10, 0, 55, 0, 273);
+            setAttack(10, 0, DAMAGE_NO_PL_HEAVY, 0, 273);
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(20, 0, 62, 0, 273);
+                setAttack(20, 0, DAMAGE_NO_PL_DOWN, 0, 273);
             }
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            setAttack(10, 0, 61, -1, 0);
+            setAttack(10, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(20, 0, 62, 0, 240);
+                setAttack(20, 0, DAMAGE_NO_PL_DOWN, 0, 240);
             }
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            setAttack(5, 0, 61, -1, 0);
+            setAttack(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(20, 0, 63, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_DOWN_RANDOM, -1, 0);
             }
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            setAttack(40, 0, 62, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             }
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(20, 0, 62, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             }
             break;
         default:
-            setAttack(15, 0, 61, -1, 0);
+            setAttack(15, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             }
             break;
         }
@@ -18092,15 +18092,15 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[80] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 55, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             break;
         case OBJ_ID_EM3B:
             motion = m_pData[78] + (u32)m_pData;
             seq = m_pData[79] + (u32)m_pData;
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 55, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             break;
         case OBJ_ID_EM01:
             motion = m_pData[93] + (u32)m_pData;
@@ -18109,7 +18109,7 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[95] + (u32)m_pData;
             }
             m_WorkI[0] = 60;
-            setAttack(5, 0, 61, -1, 0);
+            setAttack(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
             break;
         case OBJ_ID_EM28:
             motion = m_pData[93] + (u32)m_pData;
@@ -18118,8 +18118,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[95] + (u32)m_pData;
             }
             m_WorkI[0] = 90;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 8, 55, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
             break;
         case OBJ_ID_EM2B:
             motion = m_pData[90] + (u32)m_pData;
@@ -18128,8 +18128,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[92] + (u32)m_pData;
             }
             m_WorkI[0] = 60;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 9, 55, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
             break;
         case OBJ_ID_EM04:
         case OBJ_ID_EM5B:
@@ -18139,8 +18139,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[125] + (u32)m_pData;
             }
             m_WorkI[0] = 100;
-            setAttack1(10, 9, 55, -1, 0);
-            setAttack2(10, 8, 55, -1, 0);
+            setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
             break;
         case OBJ_ID_EM3A:
             switch (irand() & 3) {
@@ -18152,8 +18152,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[80] + (u32)m_pData;
                 }
                 m_WorkI[0] = 50;
-                setAttack1(5, 0, 61, -1, 0);
-                setAttack2(10, 0, 55, -1, 0);
+                setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+                setAttack2(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 break;
             case 1:
                 motion = m_pData[433] + (u32)m_pData;
@@ -18162,8 +18162,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[435] + (u32)m_pData;
                 }
                 m_WorkI[0] = 50;
-                setAttack1(5, 0, 61, -1, 0);
-                setAttack2(10, 0, 62, -1, 0);
+                setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+                setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 break;
             case 2:
                 motion = m_pData[90] + (u32)m_pData;
@@ -18172,8 +18172,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[92] + (u32)m_pData;
                 }
                 m_WorkI[0] = 60;
-                setAttack1(5, 0, 61, -1, 0);
-                setAttack2(10, 9, 55, -1, 0);
+                setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+                setAttack2(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
                 break;
             case 3:
                 motion = m_pData[448] + (u32)m_pData;
@@ -18182,8 +18182,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[435] + (u32)m_pData;
                 }
                 m_WorkI[0] = 75;
-                setAttack1(10, 0, 55, -1, 0);
-                setAttack2(10, 0, 62, -1, 0);
+                setAttack1(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 break;
             }
             break;
@@ -18194,8 +18194,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[1739] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 55, 0, 246);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -18206,8 +18206,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[435] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM29:
             motion = m_pData[433] + (u32)m_pData;
@@ -18216,8 +18216,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[435] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM2A:
             if (irand() & 1) {
@@ -18227,8 +18227,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[435] + (u32)m_pData;
                 }
                 m_WorkI[0] = 50;
-                setAttack1(5, 0, 61, -1, 0);
-                setAttack2(10, 0, 62, -1, 0);
+                setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+                setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             } else {
                 motion = m_pData[448] + (u32)m_pData;
                 seq = m_pData[449] + (u32)m_pData;
@@ -18236,8 +18236,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[435] + (u32)m_pData;
                 }
                 m_WorkI[0] = 75;
-                setAttack1(10, 0, 55, -1, 0);
-                setAttack2(10, 0, 62, -1, 0);
+                setAttack1(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             }
             break;
         case OBJ_ID_EM4B:
@@ -18247,8 +18247,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[459] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM13:
         case OBJ_ID_EM17:
@@ -18265,8 +18265,8 @@ void cEm00::R1_attackCombo() {
                 }
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -18294,8 +18294,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[1121] + (u32)m_pData;
                 }
                 m_WorkI[0] = 50;
-                setAttack1(10, 20, 61, 0, 245);
-                setAttack2(20, 20, 62, 0, 245);
+                setAttack1(10, 20, DAMAGE_NO_PL_LIGHT, 0, 245);
+                setAttack2(20, 20, DAMAGE_NO_PL_DOWN, 0, 245);
             } else {
                 switch (m_EmKind) {
                 default:
@@ -18305,8 +18305,8 @@ void cEm00::R1_attackCombo() {
                         seq = m_pData[1106] + (u32)m_pData;
                     }
                     m_WorkI[0] = 50;
-                    setAttack1(5, 0, 61, -1, 0);
-                    setAttack2(10, 0, 55, -1, 0);
+                    setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+                    setAttack2(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     break;
                 case OBJ_ID_EM1A:
                     if (m_Stage >= 6) {
@@ -18316,8 +18316,8 @@ void cEm00::R1_attackCombo() {
                             seq = m_pData[1136] + (u32)m_pData;
                         }
                         m_WorkI[0] = 70;
-                        setAttack1(10, 9, 55, -1, 0);
-                        setAttack2(10, 8, 55, -1, 0);
+                        setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                        setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                     } else {
                         motion = m_pData[1104] + (u32)m_pData;
                         seq = m_pData[1105] + (u32)m_pData;
@@ -18325,8 +18325,8 @@ void cEm00::R1_attackCombo() {
                             seq = m_pData[1106] + (u32)m_pData;
                         }
                         m_WorkI[0] = 50;
-                        setAttack1(5, 0, 61, -1, 0);
-                        setAttack2(10, 0, 55, -1, 0);
+                        setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+                        setAttack2(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     }
                     break;
                 case OBJ_ID_EM1C:
@@ -18336,8 +18336,8 @@ void cEm00::R1_attackCombo() {
                         seq = m_pData[1139] + (u32)m_pData;
                     }
                     m_WorkI[0] = 80;
-                    setAttack1(10, 9, 55, -1, 0);
-                    setAttack2(10, 8, 55, -1, 0);
+                    setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                     break;
                 case OBJ_ID_EM2C:
                     motion = m_pData[1134] + (u32)m_pData;
@@ -18346,8 +18346,8 @@ void cEm00::R1_attackCombo() {
                         seq = m_pData[1136] + (u32)m_pData;
                     }
                     m_WorkI[0] = 70;
-                    setAttack1(10, 9, 55, -1, 0);
-                    setAttack2(10, 8, 55, -1, 0);
+                    setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                     break;
                 case OBJ_ID_EM1D:
                 case OBJ_ID_EM2E:
@@ -18357,8 +18357,8 @@ void cEm00::R1_attackCombo() {
                         seq = m_pData[1139] + (u32)m_pData;
                     }
                     m_WorkI[0] = 80;
-                    setAttack1(10, 9, 55, -1, 0);
-                    setAttack2(10, 8, 55, -1, 0);
+                    setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                     break;
                 case OBJ_ID_EM1E:
                 case OBJ_ID_EM2F:
@@ -18369,8 +18369,8 @@ void cEm00::R1_attackCombo() {
                         seq = m_pData[1142] + (u32)m_pData;
                     }
                     m_WorkI[0] = 80;
-                    setAttack1(10, 9, 55, -1, 0);
-                    setAttack2(10, 8, 55, -1, 0);
+                    setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                     break;
                 case OBJ_ID_EM49:
                 case OBJ_ID_EM4E:
@@ -18383,8 +18383,8 @@ void cEm00::R1_attackCombo() {
                             seq = m_pData[1136] + (u32)m_pData;
                         }
                         m_WorkI[0] = 70;
-                        setAttack1(10, 9, 55, -1, 0);
-                        setAttack2(10, 8, 55, -1, 0);
+                        setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                        setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                         break;
                     case 1:
                         motion = m_pData[1140] + (u32)m_pData;
@@ -18393,8 +18393,8 @@ void cEm00::R1_attackCombo() {
                             seq = m_pData[1142] + (u32)m_pData;
                         }
                         m_WorkI[0] = 80;
-                        setAttack1(10, 9, 55, -1, 0);
-                        setAttack2(10, 8, 55, -1, 0);
+                        setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                        setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                         break;
                     }
                     break;
@@ -18411,8 +18411,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[2386] + (u32)m_pData;
                 }
                 m_WorkI[0] = 50;
-                setAttack1(10, 0, 55, -1, 0);
-                setAttack2(10, 0, 62, -1, 0);
+                setAttack1(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 break;
             case 1:
                 motion = m_pData[1137] + (u32)m_pData;
@@ -18421,8 +18421,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[1139] + (u32)m_pData;
                 }
                 m_WorkI[0] = 80;
-                setAttack1(10, 9, 55, -1, 0);
-                setAttack2(10, 8, 55, -1, 0);
+                setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                 break;
             case 2:
                 motion = m_pData[1134] + (u32)m_pData;
@@ -18431,8 +18431,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[1136] + (u32)m_pData;
                 }
                 m_WorkI[0] = 70;
-                setAttack1(10, 9, 55, -1, 0);
-                setAttack2(10, 8, 55, -1, 0);
+                setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                 break;
             case 3:
                 motion = m_pData[1140] + (u32)m_pData;
@@ -18441,8 +18441,8 @@ void cEm00::R1_attackCombo() {
                     seq = m_pData[1142] + (u32)m_pData;
                 }
                 m_WorkI[0] = 70;
-                setAttack1(10, 9, 55, -1, 0);
-                setAttack2(10, 8, 55, -1, 0);
+                setAttack1(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(10, 8, DAMAGE_NO_PL_HEAVY, -1, 0);
                 break;
             }
             break;
@@ -18451,7 +18451,7 @@ void cEm00::R1_attackCombo() {
             motion = m_pData[1984] + (u32)m_pData;
             seq = m_pData[1985] + (u32)m_pData;
             m_WorkI[0] = 50;
-            setAttack(5, 0, 61, 0, 240);
+            setAttack(5, 0, DAMAGE_NO_PL_LIGHT, 0, 240);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
@@ -18461,8 +18461,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[1648] + (u32)m_pData;
             }
             m_WorkI[0] = 70;
-            setAttack1(30, 0, 61, 1, 40);
-            setAttack2(40, 0, 62, 1, 40);
+            setAttack1(30, 0, DAMAGE_NO_PL_LIGHT, 1, 40);
+            setAttack2(40, 0, DAMAGE_NO_PL_DOWN, 1, 40);
             break;
         case OBJ_ID_EM60:
             motion = m_pData[1647] + (u32)m_pData;
@@ -18471,8 +18471,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[1649] + (u32)m_pData;
             }
             m_WorkI[0] = 70;
-            setAttack1(60, 0, 61, 1, 40);
-            setAttack2(80, 0, 62, 1, 40);
+            setAttack1(60, 0, DAMAGE_NO_PL_LIGHT, 1, 40);
+            setAttack2(80, 0, DAMAGE_NO_PL_DOWN, 1, 40);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM07:
@@ -18483,8 +18483,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[1403] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM41:
             motion = m_pData[3737] + (u32)m_pData;
@@ -18493,8 +18493,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[3739] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 55, -1, 0);
-            setAttack2(10, 3, 60, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(10, 3, DAMAGE_NO_PL_HEAVY_STUN, -1, 0);
             break;
         case OBJ_ID_EM06:
         case OBJ_ID_EM08:
@@ -18504,8 +18504,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[1403] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack1(5, 0, 61, 0, 240);
-            setAttack2(10, 0, 62, 0, 240);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, 0, 240);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, 0, 240);
             break;
         case OBJ_ID_EM09:
             pParent = m_pEffectWeapon;
@@ -18521,8 +18521,8 @@ void cEm00::R1_attackCombo() {
                     effectId = (eEffId)15;
                 }
                 m_WorkI[0] = 90;
-                setAttack1(30, 22, 55, 0, 240);
-                setAttack2(50, 22, 62, 0, 240);
+                setAttack1(30, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
+                setAttack2(50, 22, DAMAGE_NO_PL_DOWN, 0, 240);
             } else {
                 motion = m_pData[3377] + (u32)m_pData;
                 seq = m_pData[3378] + (u32)m_pData;
@@ -18533,8 +18533,8 @@ void cEm00::R1_attackCombo() {
                     effectId = (eEffId)13;
                 }
                 m_WorkI[0] = 90;
-                setAttack1(30, 22, 55, 0, 240);
-                setAttack2(50, 23, 62, 0, 240);
+                setAttack1(30, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
+                setAttack2(50, 23, DAMAGE_NO_PL_DOWN, 0, 240);
             }
             break;
         case OBJ_ID_EM1F:
@@ -18551,8 +18551,8 @@ void cEm00::R1_attackCombo() {
                     effectId = (eEffId)12;
                 }
                 m_WorkI[0] = 90;
-                setAttack1(20, 24, 55, 0, 240);
-                setAttack2(30, 24, 62, 0, 240);
+                setAttack1(20, 24, DAMAGE_NO_PL_HEAVY, 0, 240);
+                setAttack2(30, 24, DAMAGE_NO_PL_DOWN, 0, 240);
             } else {
                 motion = m_pData[3420] + (u32)m_pData;
                 seq = m_pData[3421] + (u32)m_pData;
@@ -18563,8 +18563,8 @@ void cEm00::R1_attackCombo() {
                     effectId = (eEffId)17;
                 }
                 m_WorkI[0] = 90;
-                setAttack1(20, 22, 55, 0, 240);
-                setAttack2(30, 23, 62, 0, 240);
+                setAttack1(20, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
+                setAttack2(30, 23, DAMAGE_NO_PL_DOWN, 0, 240);
             }
             break;
         case OBJ_ID_EM75:
@@ -18575,7 +18575,7 @@ void cEm00::R1_attackCombo() {
                 if (CoreSave.getGameLevel() == 5) {
                     seq = m_pData[2237] + (u32)m_pData;
                 }
-                setAttack(50, 10, 62, -1, 0);
+                setAttack(50, 10, DAMAGE_NO_PL_DOWN, -1, 0);
                 m_WorkI[2] = 0;
             } else {
                 motion = m_pData[2241] + (u32)m_pData;
@@ -18598,8 +18598,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 m_WorkI[0] = 58;
             }
-            setAttack1(20, 46, 55, -1, 0);
-            setAttack2(30, 45, 62, -1, 0);
+            setAttack1(20, 46, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(30, 45, DAMAGE_NO_PL_DOWN, -1, 0);
             m_WorkTime[1] = 30.0f;
             break;
         case OBJ_ID_EM56:
@@ -18609,16 +18609,16 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[2842] + (u32)m_pData;
                 m_WorkI[0] = 80;
                 frame = 3;
-                setAttack1(30, 0, 55, -1, 0);
-                setAttack2(50, 2, 62, -1, 0);
+                setAttack1(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(50, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                 m_WorkTime[1] = 30.0f;
             } else {
                 motion = m_pData[2678] + (u32)m_pData;
                 seq = m_pData[2679] + (u32)m_pData;
                 m_WorkI[0] = 40;
                 frame = 3;
-                setAttack1(30, 0, 55, -1, 0);
-                setAttack2(50, 2, 62, -1, 0);
+                setAttack1(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+                setAttack2(50, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                 m_WorkTime[1] = 30.0f;
             }
             break;
@@ -18627,7 +18627,7 @@ void cEm00::R1_attackCombo() {
             switch (irand() & 3) {
             case 0:
             default:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3800] + (u32)m_pData;
                 seq = m_pData[3801] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -18636,7 +18636,7 @@ void cEm00::R1_attackCombo() {
                 m_WorkI[0] = 75;
                 break;
             case 1:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3803] + (u32)m_pData;
                 seq = m_pData[3804] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -18645,7 +18645,7 @@ void cEm00::R1_attackCombo() {
                 m_WorkI[0] = 80;
                 break;
             case 2:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3806] + (u32)m_pData;
                 seq = m_pData[3807] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -18654,7 +18654,7 @@ void cEm00::R1_attackCombo() {
                 m_WorkI[0] = 110;
                 break;
             case 3:
-                setAttack(30, 0, 55, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[3809] + (u32)m_pData;
                 seq = m_pData[3810] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -18671,7 +18671,7 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[3856] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack(30, 0, 55, -1, 0);
+            setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
@@ -18681,8 +18681,8 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[2059] + (u32)m_pData;
             }
             m_WorkI[0] = 100;
-            setAttack1(10, 0, 55, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(10, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         }
         m_WorkI[3] = 0;
@@ -18730,8 +18730,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[1825] + (u32)m_pData;
             }
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM22:
             motion = m_pData[1823] + (u32)m_pData;
@@ -18739,8 +18739,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[1827] + (u32)m_pData;
             }
-            setAttack1(5, 0, 61, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM21:
             motion = m_pData[1823] + (u32)m_pData;
@@ -18748,8 +18748,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[1825] + (u32)m_pData;
             }
-            setAttack1(5, 0, 61, 0, 240);
-            setAttack2(10, 0, 62, 0, 240);
+            setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, 0, 240);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, 0, 240);
             break;
         case OBJ_ID_EM0B:
             motion = m_pData[1904] + (u32)m_pData;
@@ -18757,8 +18757,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[1906] + (u32)m_pData;
             }
-            setAttack1(5, 0, 55, 0, 273);
-            setAttack2(10, 0, 62, 0, 273);
+            setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, 0, 273);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, 0, 273);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
@@ -18767,8 +18767,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3463] + (u32)m_pData;
             }
-            setAttack1(5, 0, 55, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM44:
             motion = m_pData[3470] + (u32)m_pData;
@@ -18776,8 +18776,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3472] + (u32)m_pData;
             }
-            setAttack1(5, 0, 55, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM60:
             motion = m_pData[3129] + (u32)m_pData;
@@ -18785,7 +18785,7 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3131] + (u32)m_pData;
             }
-            setAttack(30, 50, 62, -1, 0);
+            setAttack(30, 50, DAMAGE_NO_PL_DOWN, -1, 0);
             m_WorkTime[1] = 45.0f;
             break;
         case OBJ_ID_EM23:
@@ -18794,8 +18794,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[2937] + (u32)m_pData;
             }
-            setAttack1(5, 0, 55, -1, 0);
-            setAttack2(10, 3, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(10, 3, DAMAGE_NO_PL_DOWN, -1, 0);
             m_WorkTime[1] = 30.0f;
             break;
         case OBJ_ID_EM1F:
@@ -18804,8 +18804,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3425] + (u32)m_pData;
             }
-            setAttack1(15, 22, 55, -1, 0);
-            setAttack2(15, 22, 62, -1, 0);
+            setAttack1(15, 22, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(15, 22, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
@@ -18814,8 +18814,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3898] + (u32)m_pData;
             }
-            setAttack1(10, 0, 55, 0, 240);
-            setAttack2(10, 0, 62, 0, 240);
+            setAttack1(10, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, 0, 240);
             break;
         case OBJ_ID_EM04:
         case OBJ_ID_EM5B:
@@ -18824,8 +18824,8 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[145] + (u32)m_pData;
             }
-            setAttack1(5, 0, 55, -1, 0);
-            setAttack2(10, 0, 62, -1, 0);
+            setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(10, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM18:
             motion = m_pData[3812] + (u32)m_pData;
@@ -18833,7 +18833,7 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[3814] + (u32)m_pData;
             }
-            setAttack(30, 0, 55, -1, 0);
+            setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -18854,7 +18854,7 @@ void cEm00::R1_attackCombo() {
             if (CoreSave.getGameLevel() == 5) {
                 seq = m_pData[1145] + (u32)m_pData;
             }
-            setAttack(10, 9, 55, -1, 0);
+            setAttack(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
             break;
         }
         if (m_pHandWeapon) {
@@ -18866,29 +18866,29 @@ void cEm00::R1_attackCombo() {
             switch (m_pHandWeapon->m_Id) {
             case OBJ_ID_OM61:
             default:
-                setAttack1(20, 19, 58, 0, 273);
-                setAttack2(40, 18, 59, 0, 273);
+                setAttack1(20, 19, DAMAGE_NO_PL_HEAVY_BLADE, 0, 273);
+                setAttack2(40, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 273);
                 break;
             case OBJ_ID_OM62:
-                setAttack1(20, 19, 58, 0, 274);
-                setAttack2(40, 18, 59, 0, 274);
+                setAttack1(20, 19, DAMAGE_NO_PL_HEAVY_BLADE, 0, 274);
+                setAttack2(40, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 274);
                 break;
             case OBJ_ID_OM63:
             case OBJ_ID_OMB7:
-                setAttack1(20, 19, 58, 0, 285);
-                setAttack2(40, 18, 59, 0, 285);
+                setAttack1(20, 19, DAMAGE_NO_PL_HEAVY_BLADE, 0, 285);
+                setAttack2(40, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 285);
                 break;
             case OBJ_ID_OM80:
-                setAttack1(5, 19, 58, 0, 234);
-                setAttack2(10, 18, 59, 0, 234);
+                setAttack1(5, 19, DAMAGE_NO_PL_HEAVY_BLADE, 0, 234);
+                setAttack2(10, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 234);
                 break;
             case OBJ_ID_OM68:
-                setAttack1(20, 19, 58, 0, 273);
-                setAttack2(40, 18, 59, 0, 273);
+                setAttack1(20, 19, DAMAGE_NO_PL_HEAVY_BLADE, 0, 273);
+                setAttack2(40, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 273);
                 break;
             case OBJ_ID_OM79:
-                setAttack1(20, 19, 56, 0, 274);
-                setAttack2(40, 18, 57, 0, 274);
+                setAttack1(20, 19, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 274);
+                setAttack2(40, 18, DAMAGE_NO_PL_DOWN_SHOCK, 0, 274);
                 break;
             }
         }
@@ -19356,7 +19356,7 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[2757] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack(40, 0, 55, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         } else if (m_EmKind == OBJ_ID_EM56 || (irand() & 1)) {
             motion = m_pData[2708] + (u32)m_pData;
             seq = m_pData[2709] + (u32)m_pData;
@@ -19364,7 +19364,7 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[2710] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack(15, 0, 61, -1, 0);
+            setAttack(15, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
         } else {
             motion = m_pData[2774] + (u32)m_pData;
             seq = m_pData[2775] + (u32)m_pData;
@@ -19372,7 +19372,7 @@ void cEm00::R1_attackCombo() {
                 seq = m_pData[2776] + (u32)m_pData;
             }
             m_WorkI[0] = 50;
-            setAttack(15, 0, 61, -1, 0);
+            setAttack(15, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_Rno2++;
@@ -19411,8 +19411,8 @@ void cEm00::R1_attackCombo() {
         m_WorkI[1] = 1;
         flag = getMotionFlag();
         if (irand() & 1) {
-            setAttack1(30, 0, 55, -1, 0);
-            setAttack2(30, 0, 55, -1, 0);
+            setAttack1(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
+            setAttack2(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[2758] + (u32)m_pData;
             seq = m_pData[2759] + (u32)m_pData;
             if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -19420,7 +19420,7 @@ void cEm00::R1_attackCombo() {
             }
             m_WorkI[0] = 50;
         } else if (m_EmKind == OBJ_ID_EM56 || (irand() & 1)) {
-            setAttack(15, 0, 61, -1, 0);
+            setAttack(15, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
             motion = m_pData[2711] + (u32)m_pData;
             seq = m_pData[2712] + (u32)m_pData;
             if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -19428,7 +19428,7 @@ void cEm00::R1_attackCombo() {
             }
             m_WorkI[0] = 50;
         } else {
-            setAttack(15, 0, 61, -1, 0);
+            setAttack(15, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
             motion = m_pData[2777] + (u32)m_pData;
             seq = m_pData[2778] + (u32)m_pData;
             if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -19468,7 +19468,7 @@ void cEm00::R1_attackCombo() {
         m_WorkI[1] = 1;
         flag = getMotionFlag();
         if (irand() & 1) {
-            setAttack(50, 0, 62, -1, 0);
+            setAttack(50, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[2765] + (u32)m_pData;
             seq = m_pData[2766] + (u32)m_pData;
             if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -19476,7 +19476,7 @@ void cEm00::R1_attackCombo() {
             }
             m_WorkI[0] = 50;
         } else {
-            setAttack(50, 0, 62, -1, 0);
+            setAttack(50, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[2723] + (u32)m_pData;
             seq = m_pData[2724] + (u32)m_pData;
             if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -19506,13 +19506,13 @@ void cEm00::R1_attackCombo() {
     case OBJ_ID_EM76:
         if (m_WorkI[2]) {
             if (m_SeqFlag & SEQ_BLOW2) {
-                setAttack(30, 38, 56, 0, 245);
+                setAttack(30, 38, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
             }
             if (m_SeqFlag & SEQ_BLOW1) {
-                setAttack(30, 39, 56, 0, 245);
+                setAttack(30, 39, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
             }
             if ((m_SeqFlag & SEQ_BLOW) == SEQ_BLOW) {
-                setAttack(50, 40, 56, 0, 245);
+                setAttack(50, 40, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
             }
         }
         break;
@@ -19575,7 +19575,7 @@ void cEm00::R1_kickGround() {
         }
         break;
     }
-    setAttack(0, 15, 74, -1, 0);
+    setAttack(0, 15, DAMAGE_NO_PL_SCREEN1, -1, 0);
     if (m_SeqFlag & SEQ_BLOW1) {
         moveAttack();
     }
@@ -19609,7 +19609,7 @@ void cEm00::R1_rush() {
             if (CoreSave.getGameLevel() >= 2) {
                 seq = m_pData[613] + (u32)m_pData;
             }
-            setAttack(40, 10, 65, 0, 245);
+            setAttack(40, 10, DAMAGE_NO_PL_DOWN1, 0, 245);
             m_WorkVec[0].x = 0.0f;
             m_WorkVec[0].y = 0.0f;
             m_WorkVec[0].z = 0.5f;
@@ -19660,7 +19660,7 @@ void cEm00::R1_rush() {
                 seq = m_pData[1663] + (u32)m_pData;
                 m_WorkVec[0].z = 0.75f;
             }
-            setAttack(60, 10, 68, 0, 245);
+            setAttack(60, 10, DAMAGE_NO_PL_DOWN4, 0, 245);
             m_WorkVec[0].x = 0.0f;
             m_WorkVec[0].y = 0.0f;
             m_WorkVec[0].z = 0.5f;
@@ -19888,7 +19888,7 @@ void cEm00::R1_rushTurn() {
         flag = getMotionFlag();
         switch (m_EmKind) {
         default:
-            setAttack(40, 10, 66, 0, 245);
+            setAttack(40, 10, DAMAGE_NO_PL_DOWN2, 0, 245);
             motion = m_pData[596] + (u32)m_pData;
             seq = m_pData[597] + (u32)m_pData;
             if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
@@ -19898,11 +19898,11 @@ void cEm00::R1_rushTurn() {
             SetEffect(eEffDataType_58, (eEffId)0x1A, this, &param, -1, (cObj *)-1);
             break;
         case OBJ_ID_EM60:
-            setAttack(60, 50, 67, 0, 245);
+            setAttack(60, 50, DAMAGE_NO_PL_DOWN3, 0, 245);
             SetMotion(this, m_pData[3137] + (u32)m_pData, m_pData[3138] + (u32)m_pData, 10, 0.0f, flag, 0);
             break;
         case OBJ_ID_EM64:
-            setAttack(110, 51, 67, 0, 245);
+            setAttack(110, 51, DAMAGE_NO_PL_DOWN3, 0, 245);
             motion = m_pData[3238] + (u32)m_pData;
             seq = m_pData[3239] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -20270,7 +20270,7 @@ void cEm00::R1_rushBounce() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(40, 10, 65, 0, 245);
+        setAttack(40, 10, DAMAGE_NO_PL_DOWN1, 0, 245);
         SetMotion(this, m_pData[605] + (u32)m_pData, m_pData[606] + (u32)m_pData, 10, 0.0f, flag, 0);
         m_WorkI[3] = 0;
         m_Rno2++;
@@ -20375,7 +20375,7 @@ void cEm00::R1_areaBlow() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(40, 11, 66, 0, 245);
+        setAttack(40, 11, DAMAGE_NO_PL_DOWN2, 0, 245);
         motion = m_pData[825] + (u32)m_pData;
         seq = m_pData[826] + (u32)m_pData;
         m_WorkI[0] = 10;
@@ -20431,7 +20431,7 @@ void cEm00::R1_eatItem() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(40, 10, 66, 0, 245);
+        setAttack(40, 10, DAMAGE_NO_PL_DOWN2, 0, 245);
         SetMotion(this, m_pData[2072] + (u32)m_pData, m_pData[2073] + (u32)m_pData, 10, 0.0f, flag, 0);
         m_WorkI[3] = 0;
         m_Rno2++;
@@ -20561,7 +20561,7 @@ void cEm00::R1_blowAndShoot() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(40, 0, 62, 0, 273);
+        setAttack(40, 0, DAMAGE_NO_PL_DOWN, 0, 273);
         if ((CoreSave.getGameLevel() >= 2) && (irand() & 1)) {
             motion = m_pData[1916] + (u32)m_pData;
             seq = m_pData[1917] + (u32)m_pData;
@@ -20628,7 +20628,7 @@ void cEm00::R1_armorBlow() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(40, 10, 62, 0, 245);
+        setAttack(40, 10, DAMAGE_NO_PL_DOWN, 0, 245);
         motion = m_pData[1636] + (u32)m_pData;
         seq = m_pData[1637] + (u32)m_pData;
         m_WorkI[0] = 37;
@@ -20698,7 +20698,7 @@ void cEm00::R1_screenBlow() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(0, 16, 75, -1, 0);
+        setAttack(0, 16, DAMAGE_NO_PL_SCREEN2, -1, 0);
         motion = m_pData[1645] + (u32)m_pData;
         seq = m_pData[1646] + (u32)m_pData;
         m_WorkI[0] = 15;
@@ -20727,7 +20727,7 @@ void cEm00::R1_screenBlow() {
         addNullSpeed(1.0f);
         break;
     }
-    setAttack(0, 16, 75, -1, 0);
+    setAttack(0, 16, DAMAGE_NO_PL_SCREEN2, -1, 0);
     moveAttack();
     if ((m_SeqFlag & SEQ_NEXT) && setNextAttack()) {
         return;
@@ -20755,20 +20755,20 @@ void cEm00::R1_heavyBlow() {
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
         default:
-            setAttack(80, 30, 62, -1, 0);
+            setAttack(80, 30, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[1643] + (u32)m_pData;
             seq = m_pData[1644] + (u32)m_pData;
             m_WorkI[0] = 100;
             break;
         case OBJ_ID_EM60:
-            setAttack1(70, 31, 62, -1, 0);
-            setAttack2(70, 32, 62, -1, 0);
+            setAttack1(70, 31, DAMAGE_NO_PL_DOWN, -1, 0);
+            setAttack2(70, 32, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[3119] + (u32)m_pData;
             seq = m_pData[3120] + (u32)m_pData;
             m_WorkI[0] = 100;
             break;
         case OBJ_ID_EM23:
-            setAttack(50, 33, 62, -1, 0);
+            setAttack(50, 33, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[2947] + (u32)m_pData;
             seq = m_pData[2948] + (u32)m_pData;
             m_WorkI[0] = 0;
@@ -21155,7 +21155,7 @@ void cEm00::R1_shootRow() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(50, 33, 62, -1, 0);
+        setAttack(50, 33, DAMAGE_NO_PL_DOWN, -1, 0);
         motion = m_pData[2947] + (u32)m_pData;
         seq = m_pData[2948] + (u32)m_pData;
         m_WorkI[0] = 0;
@@ -21394,7 +21394,7 @@ void cEm00::R1_shootByDistance() {
             m_WorkTime[0] = 90.0f;
             break;
         }
-        setAttack(20, 27, 62, -1, 0);
+        setAttack(20, 27, DAMAGE_NO_PL_DOWN, -1, 0);
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_WorkI[1] = 0;
         m_Rno2++;
@@ -21455,7 +21455,7 @@ void cEm00::R1_counter() {
         if (CoreSave.getGameLevel() == 5) {
             seq = m_pData[3069] + (u32)m_pData;
         }
-        setAttack(40, 0, 62, -1, 0);
+        setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_WorkI[0] = 30;
         m_WorkTime[0] = 20.0f;
@@ -21511,7 +21511,7 @@ void cEm00::R1_knockDownBlow() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(20, 3, 70, -1, 0);
+        setAttack(20, 3, DAMAGE_NO_PL_DOWN6, -1, 0);
         SetMotion(this, m_pData[1404] + (u32)m_pData, m_pData[1405] + (u32)m_pData, 10, 0.0f, flag, 0);
         m_WorkI[0] = 15;
         scaleTurnTime(this);
@@ -21566,7 +21566,7 @@ void cEm00::R1_repeatBlow() {
     case 2:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(20, 3, 55, -1, 0);
+        setAttack(20, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = m_pData[1955] + (u32)m_pData;
         seq = m_pData[1956] + (u32)m_pData;
         if (CoreSave.getGameLevel() == 5) {
@@ -21648,7 +21648,7 @@ void cEm00::R1_doubleBlow() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(20, 0, 55, -1, 0);
+        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = m_pData[1406] + (u32)m_pData;
         seq = m_pData[1407] + (u32)m_pData;
         if (CoreSave.getGameLevel() == 5) {
@@ -21676,7 +21676,7 @@ void cEm00::R1_doubleBlow() {
     case 2:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(20, 3, 55, -1, 0);
+        setAttack(20, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = m_pData[1409] + (u32)m_pData;
         seq = m_pData[1410] + (u32)m_pData;
         if (CoreSave.getGameLevel() == 5) {
@@ -21721,7 +21721,7 @@ void cEm00::R1_followUpBlow() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(40, 0, 55, -1, 0);
+        setAttack(40, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = m_pData[2387] + (u32)m_pData;
         seq = m_pData[2388] + (u32)m_pData;
         if (CoreSave.getGameLevel() == 5) {
@@ -21749,7 +21749,7 @@ void cEm00::R1_followUpBlow() {
     case 2:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(40, 3, 55, -1, 0);
+        setAttack(40, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = m_pData[2390] + (u32)m_pData;
         seq = m_pData[2391] + (u32)m_pData;
         if (CoreSave.getGameLevel() == 5) {
@@ -21793,7 +21793,7 @@ void cEm00::R1_screenBlowEm08() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(0, 16, 76, -1, 0);
+        setAttack(0, 16, DAMAGE_NO_PL_SCREEN3, -1, 0);
         motion = m_pData[1951] + (u32)m_pData;
         seq = m_pData[1952] + (u32)m_pData;
         m_WorkI[0] = 15;
@@ -21851,9 +21851,9 @@ void cEm00::R1_rushSwell() {
         m_WorkVec[0].z = 0.5f;
         m_WorkVec[0].w = 1.0f;
         if (m_EmKind != OBJ_ID_EM22) {
-            setAttack(50, 10, 65, -1, 0);
+            setAttack(50, 10, DAMAGE_NO_PL_DOWN1, -1, 0);
         } else {
-            setAttack(60, 10, 65, -1, 0);
+            setAttack(60, 10, DAMAGE_NO_PL_DOWN1, -1, 0);
         }
         SetMotion(this, m_pData[1812] + (u32)m_pData, m_pData[1813] + (u32)m_pData, 10, 0.0f, flag, 0);
         m_WorkI[3] = 0;
@@ -21929,7 +21929,7 @@ void cEm00::R1_rushSwell() {
         break;
     case 6:
         flag = getMotionFlag();
-        setAttack(40, 10, 62, -1, 0);
+        setAttack(40, 10, DAMAGE_NO_PL_DOWN, -1, 0);
         SetMotion(this, m_pData[1818] + (u32)m_pData, m_pData[1819] + (u32)m_pData, 2, 0.0f, flag, 0);
         m_WorkI[0] = 5;
         m_Rno2++;
@@ -21994,7 +21994,7 @@ void cEm00::R1_jumpBlow() {
         pos *= mtx;
         pos *= 1.0f / 17.0f;
         m_WorkVec[0] = pos;
-        setAttack(50, 58, 69, 1, 40);
+        setAttack(50, 58, DAMAGE_NO_PL_DOWN5, 1, 40);
         m_WorkTime[0] = 31.0f;
         m_Rno2++;
     case 1:
@@ -22057,7 +22057,7 @@ void cEm00::R1_rushToWall() {
             }
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
-        setAttack(40, 56, 62, 0, 240);
+        setAttack(40, 56, DAMAGE_NO_PL_DOWN, 0, 240);
         m_WorkVec[1].x = 99999.9f;
         m_WorkVec[1].y = 99999.9f;
         m_WorkVec[1].z = 99999.9f;
@@ -22230,7 +22230,7 @@ void cEm00::R1_spinUntilDizzy() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, m_pData[899] + (u32)m_pData, m_pData[900] + (u32)m_pData, 10, 0.0f, flag, 0);
-        setAttack(5, 35, 61, 0, 240);
+        setAttack(5, 35, DAMAGE_NO_PL_LIGHT, 0, 240);
         m_WorkI[3] = 0;
         m_WorkTime[0] = m_Rot.y;
         m_Rno2++;
@@ -22353,8 +22353,8 @@ void cEm00::R1_loopBlow() {
         flag = getMotionFlag();
         SetMotion(this, m_pData[2375] + (u32)m_pData, m_pData[2376] + (u32)m_pData, 3, 0.0f, flag, 0);
         SetMotionEffect(this, (eEffDataType)170, (eEffId)7, 0, (eEspEraseMode)2, 0);
-        setAttack1(40, 28, 62, -1, 0);
-        setAttack2(60, 27, 62, -1, 0);
+        setAttack1(40, 28, DAMAGE_NO_PL_DOWN, -1, 0);
+        setAttack2(60, 27, DAMAGE_NO_PL_DOWN, -1, 0);
         m_WorkI[3] = 0;
         m_WorkTime[0] = m_Rot.y;
         m_Rno2++;
@@ -22747,7 +22747,7 @@ void cEm00::R1_nearBlow() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        setAttack(20, 0, 55, -1, 0);
+        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = m_pData[2173] + (u32)m_pData;
         seq = m_pData[2174] + (u32)m_pData;
         if (CoreSave.getGameLevel() == 5) {
@@ -23157,7 +23157,7 @@ void cEm00::R1_pairSwing() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (m_SeqFlag & SEQ_BLOW1) {
-            setAttack(40, 0, 63, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN_RANDOM, -1, 0);
             moveAttack();
         }
         if (!isHold) {
@@ -23187,7 +23187,7 @@ void cEm00::R1_pairSwing() {
             }
         }
         if (m_SeqFlag & SEQ_BLOW1) {
-            setAttack(40, 0, 63, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN_RANDOM, -1, 0);
             moveAttack();
         }
         if (!isHold) {
@@ -23207,7 +23207,7 @@ void cEm00::R1_pairSwing() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (m_SeqFlag & SEQ_BLOW1) {
-            setAttack(40, 0, 63, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN_RANDOM, -1, 0);
             moveAttack();
         }
         break;
@@ -23366,7 +23366,7 @@ void cEm00::R1_pairSwung() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (m_SeqFlag & SEQ_BLOW1) {
-            setAttack(30, 0, 62, -1, 0);
+            setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             moveAttack();
         }
         m_LockOff = 1;
@@ -23395,7 +23395,7 @@ void cEm00::R1_pairSwung() {
             }
         }
         if (m_SeqFlag & SEQ_BLOW1) {
-            setAttack(40, 0, 62, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             moveAttack();
         }
         m_LockOff = 1;
@@ -23445,7 +23445,7 @@ void cEm00::R1_pairSwung() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (m_SeqFlag & SEQ_BLOW1) {
-            setAttack(40, 0, 62, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             moveAttack();
             if (m_IsAttackHit) {
                 m_Rno2 = 16;
@@ -23475,7 +23475,7 @@ void cEm00::R1_pairSwung() {
                 m_Rno2 = 16;
             }
             if (m_SeqFlag & SEQ_BLOW1) {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 moveAttack();
             }
             if (ckFrontWall(2.5f)) {
@@ -23620,7 +23620,7 @@ void cEm00::R1_pair270Lead() {
         break;
     }
     if (m_SeqFlag & SEQ_BLOW1) {
-        setAttack(40, 0, 62, -1, 0);
+        setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
         moveAttack();
     }
 }
@@ -24041,7 +24041,7 @@ void cEm00::R1_pairRush() {
         break;
     }
     if (m_Rno3 == 0 && (m_SeqFlag & SEQ_BLOW1)) {
-        setAttack(80, 37, 62, -1, 0);
+        setAttack(80, 37, DAMAGE_NO_PL_DOWN, -1, 0);
         moveAttack();
     }
     if (pEm && m_Rno2 >= 3 && m_Rno3) {
@@ -24179,7 +24179,7 @@ void cEm00::R1_attackFar() {
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
             if (m_Rno3 && fRand0_1() < 0.75f) {
-                setAttack(20, 2, 62, -1, 0);
+                setAttack(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
                 if (CoreSave.getGameLevel() == 5) {
                 motion = m_pData[1740] + (u32)m_pData;
                 seq = m_pData[1741] + (u32)m_pData;
@@ -24189,7 +24189,7 @@ void cEm00::R1_attackFar() {
                 }
                 m_WorkI[0] = 25;
             } else {
-                setAttack(20, 12, 62, -1, 0);
+                setAttack(20, 12, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[1744] + (u32)m_pData;
                 seq = m_pData[1745] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24203,7 +24203,7 @@ void cEm00::R1_attackFar() {
             switch (irand() % 3) {
             case 0:
             default:
-                setAttack(40, 19, 62, 0, 240);
+                setAttack(40, 19, DAMAGE_NO_PL_DOWN, 0, 240);
                 motion = m_pData[2007] + (u32)m_pData;
                 seq = m_pData[2008] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24211,7 +24211,7 @@ void cEm00::R1_attackFar() {
                 }
                 break;
             case 1:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[1999] + (u32)m_pData;
                 seq = m_pData[2001] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24219,8 +24219,8 @@ void cEm00::R1_attackFar() {
                 }
                 break;
             case 2:
-                setAttack1(15, 0, 61, 0, 240);
-                setAttack2(15, 0, 62, 0, 240);
+                setAttack1(15, 0, DAMAGE_NO_PL_LIGHT, 0, 240);
+                setAttack2(15, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                 motion = m_pData[1976] + (u32)m_pData;
                 seq = m_pData[1977] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24232,8 +24232,8 @@ void cEm00::R1_attackFar() {
             m_WorkI[0] = 25;
             break;
         case OBJ_ID_EM0E:
-            setAttack1(20, 2, 62, -1, 0);
-            setAttack2(20, 2, 62, -1, 0);
+            setAttack1(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
+            setAttack2(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[3072] + (u32)m_pData;
             seq = m_pData[3073] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -24243,7 +24243,7 @@ void cEm00::R1_attackFar() {
             break;
         case OBJ_ID_EM78:
             if (irand() & 1) {
-                setAttack(40, 11, 66, 0, 245);
+                setAttack(40, 11, DAMAGE_NO_PL_DOWN2, 0, 245);
                 motion = m_pData[825] + (u32)m_pData;
                 seq = m_pData[826] + (u32)m_pData;
                 m_WorkI[0] = 10;
@@ -24252,7 +24252,7 @@ void cEm00::R1_attackFar() {
                     m_WorkI[0] = 8;
                 }
             } else {
-                setAttack(40, 41, 62, 0, 246);
+                setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
                 motion = m_pData[2051] + (u32)m_pData;
                 seq = m_pData[2052] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24264,7 +24264,7 @@ void cEm00::R1_attackFar() {
             switch (irand() % 3) {
             case 0:
             default:
-                setAttack(40, 27, 62, 0, 245);
+                setAttack(40, 27, DAMAGE_NO_PL_DOWN, 0, 245);
                 motion = m_pData[2069] + (u32)m_pData;
                 seq = m_pData[2070] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24276,7 +24276,7 @@ void cEm00::R1_attackFar() {
                 }
                 break;
             case 1:
-                setAttack(40, 10, 67, 0, 245);
+                setAttack(40, 10, DAMAGE_NO_PL_DOWN3, 0, 245);
                 motion = m_pData[2063] + (u32)m_pData;
                 seq = m_pData[2064] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24288,7 +24288,7 @@ void cEm00::R1_attackFar() {
                 }
                 break;
             case 2:
-                setAttack(40, 10, 62, 0, 245);
+                setAttack(40, 10, DAMAGE_NO_PL_DOWN, 0, 245);
                 motion = m_pData[2066] + (u32)m_pData;
                 seq = m_pData[2067] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24301,7 +24301,7 @@ void cEm00::R1_attackFar() {
         case OBJ_ID_EM18:
         case OBJ_ID_EM46:
             if (irand() & 1) {
-                setAttack(40, 11, 66, 0, 245);
+                setAttack(40, 11, DAMAGE_NO_PL_DOWN2, 0, 245);
                 motion = m_pData[825] + (u32)m_pData;
                 seq = m_pData[826] + (u32)m_pData;
                 m_WorkI[0] = 10;
@@ -24310,7 +24310,7 @@ void cEm00::R1_attackFar() {
                     m_WorkI[0] = 8;
                 }
             } else {
-                setAttack(40, 41, 62, 0, 246);
+                setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
                 motion = m_pData[3794] + (u32)m_pData;
                 seq = m_pData[3795] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24322,7 +24322,7 @@ void cEm00::R1_attackFar() {
             switch (irand() % 3) {
             case 0:
             default:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2703] + (u32)m_pData;
                 seq = m_pData[2704] + (u32)m_pData;
                 if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -24331,7 +24331,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 20;
                 break;
             case 1:
-                setAttack(30, 0, 62, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2700] + (u32)m_pData;
                 seq = m_pData[2701] + (u32)m_pData;
                 if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -24340,7 +24340,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 10;
                 break;
             case 2:
-                setAttack(60, 10, 62, -1, 0);
+                setAttack(60, 10, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2460] + (u32)m_pData;
                 seq = m_pData[2461] + (u32)m_pData;
                 m_WorkI[0] = 30;
@@ -24351,13 +24351,13 @@ void cEm00::R1_attackFar() {
             switch (irand() % 3) {
             case 0:
             default:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2703] + (u32)m_pData;
                 seq = m_pData[2705] + (u32)m_pData;
                 m_WorkI[0] = 20;
                 break;
             case 1:
-                setAttack(30, 0, 62, -1, 0);
+                setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2700] + (u32)m_pData;
                 seq = m_pData[2701] + (u32)m_pData;
                 if (m_Flag2 & FLAG2_SUNGLASS_OFF) {
@@ -24366,7 +24366,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 10;
                 break;
             case 2:
-                setAttack(60, 10, 62, -1, 0);
+                setAttack(60, 10, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2460] + (u32)m_pData;
                 seq = m_pData[2461] + (u32)m_pData;
                 m_WorkI[0] = 22;
@@ -24376,7 +24376,7 @@ void cEm00::R1_attackFar() {
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
             if (m_Flag2 & FLAG2_FORM1) {
-                setAttack(40, 3, 62, -1, 0);
+                setAttack(40, 3, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2235] + (u32)m_pData;
                 seq = m_pData[2236] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24389,13 +24389,13 @@ void cEm00::R1_attackFar() {
                 if (CoreSave.getGameLevel() == 5) {
                     seq = m_pData[2251] + (u32)m_pData;
                 }
-                setAttack(60, 10, 62, -1, 0);
+                setAttack(60, 10, DAMAGE_NO_PL_DOWN, -1, 0);
                 m_WorkI[0] = 27;
             }
             break;
         case OBJ_ID_EM23:
             if (irand() & 1) {
-                setAttack(60, 45, 62, -1, 0);
+                setAttack(60, 45, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2923] + (u32)m_pData;
                 seq = m_pData[2924] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24405,7 +24405,7 @@ void cEm00::R1_attackFar() {
                 blend = 10;
                 m_WorkTime[1] = 35.0f;
             } else {
-                setAttack(60, 44, 62, -1, 0);
+                setAttack(60, 44, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[2914] + (u32)m_pData;
                 seq = m_pData[2915] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24419,7 +24419,7 @@ void cEm00::R1_attackFar() {
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
             pWeapon = m_pEffectWeapon;
-            setAttack(50, 24, 62, -1, 0);
+            setAttack(50, 24, DAMAGE_NO_PL_DOWN, -1, 0);
             erase = eEspEraseMode_2;
             effectType = (eEffDataType)97;
             motion = m_pData[3368] + (u32)m_pData;
@@ -24434,7 +24434,7 @@ void cEm00::R1_attackFar() {
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            setAttack(30, 2, 62, 0, 240);
+            setAttack(30, 2, DAMAGE_NO_PL_DOWN, 0, 240);
             motion = m_pData[3905] + (u32)m_pData;
             seq = m_pData[3906] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -24446,7 +24446,7 @@ void cEm00::R1_attackFar() {
             switch (irand() % 3) {
             case 0:
             default:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[152] + (u32)m_pData;
                 seq = m_pData[153] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24455,7 +24455,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 20;
                 break;
             case 1:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[155] + (u32)m_pData;
                 seq = m_pData[156] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24464,7 +24464,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 20;
                 break;
             case 2:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[158] + (u32)m_pData;
                 seq = m_pData[159] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24476,7 +24476,7 @@ void cEm00::R1_attackFar() {
             break;
         case OBJ_ID_EM4A:
             if (irand() & 1) {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[164] + (u32)m_pData;
                 seq = m_pData[165] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24484,7 +24484,7 @@ void cEm00::R1_attackFar() {
                 }
                 m_WorkI[0] = 15;
             } else {
-                setAttack(60, 0, 62, -1, 0);
+                setAttack(60, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[177] + (u32)m_pData;
                 seq = m_pData[178] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24494,7 +24494,7 @@ void cEm00::R1_attackFar() {
             }
             break;
         case OBJ_ID_EM28:
-            setAttack(40, 0, 62, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[161] + (u32)m_pData;
             seq = m_pData[162] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -24506,7 +24506,7 @@ void cEm00::R1_attackFar() {
             switch (irand() & 1) {
             case 0:
             default:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[454] + (u32)m_pData;
                 seq = m_pData[455] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24515,7 +24515,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 30;
                 break;
             case 1:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[451] + (u32)m_pData;
                 seq = m_pData[452] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24529,7 +24529,7 @@ void cEm00::R1_attackFar() {
             switch (irand() & 3) {
             case 0:
             default:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[454] + (u32)m_pData;
                 seq = m_pData[455] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24538,7 +24538,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 30;
                 break;
             case 1:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[451] + (u32)m_pData;
                 seq = m_pData[452] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24547,7 +24547,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 30;
                 break;
             case 2:
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[164] + (u32)m_pData;
                 seq = m_pData[165] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24556,7 +24556,7 @@ void cEm00::R1_attackFar() {
                 m_WorkI[0] = 15;
                 break;
             case 3:
-                setAttack(60, 0, 62, -1, 0);
+                setAttack(60, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[177] + (u32)m_pData;
                 seq = m_pData[178] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24567,7 +24567,7 @@ void cEm00::R1_attackFar() {
             }
             break;
         default:
-            setAttack(40, 0, 62, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[454] + (u32)m_pData;
             seq = m_pData[455] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -24577,7 +24577,7 @@ void cEm00::R1_attackFar() {
             break;
         case OBJ_ID_EM4B:
             if (irand() & 1) {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[454] + (u32)m_pData;
                 seq = m_pData[455] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24585,7 +24585,7 @@ void cEm00::R1_attackFar() {
                 }
                 m_WorkI[0] = 30;
             } else {
-                setAttack(40, 0, 62, -1, 0);
+                setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[451] + (u32)m_pData;
                 seq = m_pData[452] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -24595,7 +24595,7 @@ void cEm00::R1_attackFar() {
             }
             break;
         case OBJ_ID_EM41:
-            setAttack(40, 0, 62, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[3742] + (u32)m_pData;
             seq = m_pData[3743] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -24605,14 +24605,14 @@ void cEm00::R1_attackFar() {
             break;
         case OBJ_ID_EM65:
             if (m_Flag2 & FLAG2_SEPARATED) {
-                setAttack(80, 56, 62, 0, 291);
+                setAttack(80, 56, DAMAGE_NO_PL_DOWN, 0, 291);
                 motion = m_pData[3650] + (u32)m_pData;
                 seq = m_pData[3651] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
                     seq = m_pData[3652] + (u32)m_pData;
                 }
             } else {
-                setAttack(80, 57, 62, 0, 240);
+                setAttack(80, 57, DAMAGE_NO_PL_DOWN, 0, 240);
                 motion = m_pData[3587] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
                     seq = m_pData[3589] + (u32)m_pData;
@@ -24631,7 +24631,7 @@ void cEm00::R1_attackFar() {
             break;
         case OBJ_ID_EM2C:
         case OBJ_ID_EM5A:
-            setAttack(40, 0, 62, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[1155] + (u32)m_pData;
             seq = m_pData[1156] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -24736,7 +24736,7 @@ void cEm00::R1_callPartner() {
         g_CollSolidManage.SetActive(this, 0);
     }
     if (m_SeqFlag & SEQ_BLOW1) {
-        setAttack(30, 2, 62, -1, 0);
+        setAttack(30, 2, DAMAGE_NO_PL_DOWN, -1, 0);
         moveAttack();
     }
     if (m_SeqFlag & SEQ_BLOW) {
@@ -24946,7 +24946,7 @@ void cEm00::R1_waitPlayerNear() {
             seq = m_pData[468] + (u32)m_pData;
             m_WorkI[0] = 7;
             m_WorkI[1] = 0;
-            setAttack(999, 17, 78, -1, 0);
+            setAttack(999, 17, DAMAGE_NO_PL_TURN, -1, 0);
             start = 0.0f;
             break;
         case OBJ_ID_EM1A:
@@ -24966,7 +24966,7 @@ void cEm00::R1_waitPlayerNear() {
         case OBJ_ID_EM4E:
         case OBJ_ID_EM52:
         case OBJ_ID_EM5A:
-            setAttack(30, 28, 62, -1, 0);
+            setAttack(30, 28, DAMAGE_NO_PL_DOWN, -1, 0);
             start = 5.0f;
             motion = m_pData[1164] + (u32)m_pData;
             seq = m_pData[1165] + (u32)m_pData;
@@ -25135,7 +25135,7 @@ void cEm00::R1_turnBlow() {
         m_WorkI[3] = 0;
         switch (m_EmKind) {
         default:
-            setAttack(20, 0, 62, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[575] + (u32)m_pData;
             seq = m_pData[576] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25144,7 +25144,7 @@ void cEm00::R1_turnBlow() {
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            setAttack(20, 0, 62, 0, 240);
+            setAttack(20, 0, DAMAGE_NO_PL_DOWN, 0, 240);
             motion = m_pData[575] + (u32)m_pData;
             seq = m_pData[576] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25155,7 +25155,7 @@ void cEm00::R1_turnBlow() {
         case OBJ_ID_EM46:
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            setAttack(20, 36, 62, -1, 0);
+            setAttack(20, 36, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[822] + (u32)m_pData;
             seq = m_pData[823] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25165,7 +25165,7 @@ void cEm00::R1_turnBlow() {
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            setAttack(50, 36, 62, 0, 240);
+            setAttack(50, 36, DAMAGE_NO_PL_DOWN, 0, 240);
             motion = m_pData[3386] + (u32)m_pData;
             seq = m_pData[3387] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25183,14 +25183,14 @@ void cEm00::R1_turnBlow() {
         case OBJ_ID_EM64:
             if (m_PlayerAngAbs > 110.0f * (PI / 180.0f)) {
                 if (m_PlayerAng > 0.0f) {
-                    setAttack(60, 52, 62, -1, 0);
+                    setAttack(60, 52, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[3261] + (u32)m_pData;
                     seq = m_pData[3262] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
                         seq = m_pData[3263] + (u32)m_pData;
                     }
                 } else {
-                    setAttack(60, 52, 62, -1, 0);
+                    setAttack(60, 52, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[3258] + (u32)m_pData;
                     seq = m_pData[3259] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
@@ -25199,7 +25199,7 @@ void cEm00::R1_turnBlow() {
                 }
             } else {
                 if (m_PlayerAng > 0.0f) {
-                    setAttack(60, 53, 62, -1, 0);
+                    setAttack(60, 53, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[3249] + (u32)m_pData;
                     seq = m_pData[3250] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
@@ -25208,7 +25208,7 @@ void cEm00::R1_turnBlow() {
                     m_WorkTime[0] = m_Rot.y + PI / 4.0f;
                     m_WorkTime[0] = Adjust_theta(m_WorkTime[0]);
                 } else {
-                    setAttack(60, 53, 62, -1, 0);
+                    setAttack(60, 53, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[3252] + (u32)m_pData;
                     seq = m_pData[3253] + (u32)m_pData;
                     if (CoreSave.getGameLevel() == 5) {
@@ -25222,7 +25222,7 @@ void cEm00::R1_turnBlow() {
             break;
         case OBJ_ID_EM65:
             if (m_PlayerAng > 0.0f) {
-                setAttack(60, 56, 62, -1, 0);
+                setAttack(60, 56, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3584] + (u32)m_pData;
                 seq = m_pData[3585] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -25231,7 +25231,7 @@ void cEm00::R1_turnBlow() {
                 m_WorkTime[0] = m_Rot.y + PI / 2.0f;
                 m_WorkTime[0] = Adjust_theta(m_WorkTime[0]);
             } else {
-                setAttack(60, 56, 62, -1, 0);
+                setAttack(60, 56, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[3581] + (u32)m_pData;
                 seq = m_pData[3582] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -25251,7 +25251,7 @@ void cEm00::R1_turnBlow() {
         case OBJ_ID_EM4D:
         case OBJ_ID_EM52:
         case OBJ_ID_EM5A:
-            setAttack(20, 9, 62, -1, 0);
+            setAttack(20, 9, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[1152] + (u32)m_pData;
             seq = m_pData[1153] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25291,7 +25291,7 @@ void cEm00::R1_turnBlow() {
         break;
         case 2:
         flag = getMotionFlag();
-        setAttack(50, 26, 55, 0, 240);
+        setAttack(50, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
         motion = m_pData[3432] + (u32)m_pData;
         seq = m_pData[3433] + (u32)m_pData;
         if (CoreSave.getGameLevel() == 5) {
@@ -25360,12 +25360,12 @@ void cEm00::R1_singleBlow() {
         m_WorkI[2] = 1;
         m_WorkI[3] = 0;
         m_WorkTime[2] = 1.0f;
-        setAttack(20, 0, 55, -1, 0);
+        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         m_WorkTime[1] = 0.0f;
         m_WorkTime[3] = 0.0f;
         switch (m_EmKind) {
         default:
-            setAttack(20, 1, 55, -1, 0);
+            setAttack(20, 1, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[81] + (u32)m_pData;
             seq = m_pData[82] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25380,7 +25380,7 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            setAttack(20, 2, 55, -1, 0);
+            setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[445] + (u32)m_pData;
             seq = m_pData[446] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25404,7 +25404,7 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
             if ((irand() & 1) && m_pActAWeapon == NULL) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[1101] + (u32)m_pData;
                 seq = m_pData[1102] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -25412,8 +25412,8 @@ void cEm00::R1_singleBlow() {
                 }
                 m_WorkI[0] = 15;
             } else {
-                setAttack1(15, 0, 61, -1, 0);
-                setAttack2(20, 0, 62, -1, 0);
+                setAttack1(15, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
+                setAttack2(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = m_pData[1110] + (u32)m_pData;
                 seq = m_pData[1111] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -25426,14 +25426,14 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM07:
         case OBJ_ID_EM24:
         case OBJ_ID_EM41:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[1399] + (u32)m_pData;
             seq = m_pData[1400] + (u32)m_pData;
             m_WorkI[0] = 15;
             break;
         case OBJ_ID_EM06:
-            setAttack1(15, 5, 55, 0, 240);
-            setAttack2(15, 4, 55, 0, 240);
+            setAttack1(15, 5, DAMAGE_NO_PL_HEAVY, 0, 240);
+            setAttack2(15, 4, DAMAGE_NO_PL_HEAVY, 0, 240);
             motion = m_pData[1569] + (u32)m_pData;
             seq = m_pData[1570] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25444,7 +25444,7 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
             pWeapon = m_pEffectWeapon;
-            setAttack(50, 25, 62, -1, 0);
+            setAttack(50, 25, DAMAGE_NO_PL_DOWN, -1, 0);
             effectType = (eEffDataType)97;
             effectId = (eEffId)12;
             erase = eEspEraseMode_2;
@@ -25458,12 +25458,12 @@ void cEm00::R1_singleBlow() {
             m_WorkI[0] = 15;
             break;
         case OBJ_ID_EM08:
-            setAttack(20, 0, 55, -1, 0);
+            setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[1399] + (u32)m_pData;
             seq = m_pData[1400] + (u32)m_pData;
             m_WorkI[0] = 15;
             if (m_pAttachWeapon && !m_pAttachWeapon->isBoomerang()) {
-                setAttack(20, 0, 55, -1, 0);
+                setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = m_pData[1948] + (u32)m_pData;
                 seq = m_pData[1949] + (u32)m_pData;
                 if (CoreSave.getGameLevel() == 5) {
@@ -25474,7 +25474,7 @@ void cEm00::R1_singleBlow() {
             m_WorkI[0] = 15;
             break;
         case OBJ_ID_EM0F:
-            setAttack(2, 2, 55, 1, 32);
+            setAttack(2, 2, DAMAGE_NO_PL_HEAVY, 1, 32);
             motion = m_pData[876] + (u32)m_pData;
             seq = m_pData[877] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25484,7 +25484,7 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
         case OBJ_ID_EM26:
-            setAttack(15, 2, 55, -1, 0);
+            setAttack(15, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[905] + (u32)m_pData;
             seq = m_pData[906] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25496,7 +25496,7 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            setAttack(5, 2, 55, -1, 0);
+            setAttack(5, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[876] + (u32)m_pData;
             seq = m_pData[877] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25512,7 +25512,7 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
         case OBJ_ID_EM4F:
-            setAttack(20, 41, 66, 0, 246);
+            setAttack(20, 41, DAMAGE_NO_PL_DOWN2, 0, 246);
             motion = m_pData[572] + (u32)m_pData;
             seq = m_pData[573] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25520,7 +25520,7 @@ void cEm00::R1_singleBlow() {
             }
             break;
         case OBJ_ID_EM0B:
-            setAttack(20, 41, 66, 0, 273);
+            setAttack(20, 41, DAMAGE_NO_PL_DOWN2, 0, 273);
             motion = m_pData[572] + (u32)m_pData;
             seq = m_pData[573] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25529,7 +25529,7 @@ void cEm00::R1_singleBlow() {
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            setAttack(40, 41, 62, 0, 246);
+            setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
             motion = m_pData[2051] + (u32)m_pData;
             seq = m_pData[2052] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25538,7 +25538,7 @@ void cEm00::R1_singleBlow() {
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            setAttack(50, 27, 69, -1, 0);
+            setAttack(50, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = m_pData[1658] + (u32)m_pData;
             seq = m_pData[1659] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25547,7 +25547,7 @@ void cEm00::R1_singleBlow() {
             m_WorkTime[1] = 35.0f;
             break;
         case OBJ_ID_EM60:
-            setAttack(70, 27, 69, -1, 0);
+            setAttack(70, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = m_pData[3126] + (u32)m_pData;
             seq = m_pData[3127] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25556,7 +25556,7 @@ void cEm00::R1_singleBlow() {
             m_WorkTime[1] = 35.0f;
             break;
         case OBJ_ID_EM64:
-            setAttack(80, 55, 69, -1, 0);
+            setAttack(80, 55, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = m_pData[3255] + (u32)m_pData;
             seq = m_pData[3256] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25569,7 +25569,7 @@ void cEm00::R1_singleBlow() {
             }
             break;
         case OBJ_ID_EM20:
-            setAttack(40, 0, 62, -1, 0);
+            setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[1804] + (u32)m_pData;
             seq = m_pData[1805] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25577,7 +25577,7 @@ void cEm00::R1_singleBlow() {
             }
             break;
         case OBJ_ID_EM21:
-            setAttack(50, 0, 62, 0, 240);
+            setAttack(50, 0, DAMAGE_NO_PL_DOWN, 0, 240);
             if (m_Flag & FLAG_LEFT_HANDED) {
                 m_IsMirror = 1;
             } else {
@@ -25591,7 +25591,7 @@ void cEm00::R1_singleBlow() {
             }
             break;
         case OBJ_ID_EM22:
-            setAttack(30, 34, 55, 0, 240);
+            setAttack(30, 34, DAMAGE_NO_PL_HEAVY, 0, 240);
             motion = m_pData[1820] + (u32)m_pData;
             seq = m_pData[1821] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25599,7 +25599,7 @@ void cEm00::R1_singleBlow() {
             }
             break;
         case OBJ_ID_EM23:
-            setAttack(60, 42, 62, -1, 0);
+            setAttack(60, 42, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = m_pData[2929] + (u32)m_pData;
             seq = m_pData[2930] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25608,7 +25608,7 @@ void cEm00::R1_singleBlow() {
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            setAttack(30, 42, 57, 0, 245);
+            setAttack(30, 42, DAMAGE_NO_PL_DOWN_SHOCK, 0, 245);
             motion = m_pData[2244] + (u32)m_pData;
             seq = m_pData[2245] + (u32)m_pData;
             m_WorkTime[1] = 40.0f;
@@ -25616,12 +25616,12 @@ void cEm00::R1_singleBlow() {
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
             if (CoreSave.getGameLevel() < 3 || (irand() & 1)) {
-                setAttack(50, 27, 69, -1, 0);
+                setAttack(50, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
                 motion = m_pData[2458] + (u32)m_pData;
                 seq = m_pData[2459] + (u32)m_pData;
                 m_WorkTime[1] = 32.0f;
             } else {
-                setAttack(50, 27, 69, -1, 0);
+                setAttack(50, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
                 motion = m_pData[2706] + (u32)m_pData;
                 seq = m_pData[2707] + (u32)m_pData;
                 m_WorkTime[1] = 32.0f;
@@ -25633,7 +25633,7 @@ void cEm00::R1_singleBlow() {
             m_Rno3 = 3;
             m_WorkI[0] = 0;
             m_WorkTime[1] = 52.0f;
-            setAttack(30, 29, 62, -1, 0);
+            setAttack(30, 29, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         }
         scaleTurnTime(this);
@@ -25706,12 +25706,12 @@ void cEm00::R1_evadeAttack() {
         m_WorkI[3] = 0;
         m_WorkI[0] = 15;
         m_WorkTime[2] = 1.0f;
-        setAttack(20, 0, 55, -1, 0);
+        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         m_WorkTime[1] = 0.0f;
         m_WorkTime[3] = 0.0f;
         switch (m_EmKind) {
         default:
-            setAttack(20, 3, 55, -1, 0);
+            setAttack(20, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = m_pData[228] + (u32)m_pData;
             seq = m_pData[229] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25721,7 +25721,7 @@ void cEm00::R1_evadeAttack() {
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            setAttack(30, 27, 69, -1, 0);
+            setAttack(30, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = m_pData[1658] + (u32)m_pData;
             seq = m_pData[1659] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25731,7 +25731,7 @@ void cEm00::R1_evadeAttack() {
             m_WorkTime[1] = 20.0f;
             break;
         case OBJ_ID_EM60:
-            setAttack(70, 27, 69, -1, 0);
+            setAttack(70, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = m_pData[3126] + (u32)m_pData;
             seq = m_pData[3127] + (u32)m_pData;
             frame = 3.0f;
@@ -25813,7 +25813,7 @@ void cEm00::R1_swingWeapon() {
                 }
                 SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
                 m_WorkI[0] = 20;
-                setAttack(60, 19, 59, 0, 273);
+                setAttack(60, 19, DAMAGE_NO_PL_DOWN_BLADE, 0, 273);
                 if (CoreSave.getGameLevel() == 5) {
                     SetMotionEffect(this, (eEffDataType)0x58, (eEffId)126, 0, (eEspEraseMode)2, m_pHandWeapon);
                 } else {
@@ -25832,23 +25832,23 @@ void cEm00::R1_swingWeapon() {
                 switch (m_pHandWeapon->m_Id) {
                 default:
                 case OBJ_ID_OM61:
-                    setAttack(40, 18, 58, 0, 320);
+                    setAttack(40, 18, DAMAGE_NO_PL_HEAVY_BLADE, 0, 320);
                     break;
                 case OBJ_ID_OM62:
-                    setAttack(40, 18, 58, 0, 321);
+                    setAttack(40, 18, DAMAGE_NO_PL_HEAVY_BLADE, 0, 321);
                     break;
                 case OBJ_ID_OM68:
-                    setAttack(40, 18, 58, 0, 320);
+                    setAttack(40, 18, DAMAGE_NO_PL_HEAVY_BLADE, 0, 320);
                     break;
                 case OBJ_ID_OM63:
                 case OBJ_ID_OMB7:
-                    setAttack(40, 18, 58, 0, 322);
+                    setAttack(40, 18, DAMAGE_NO_PL_HEAVY_BLADE, 0, 322);
                     break;
                 case OBJ_ID_OM80:
-                    setAttack(5, 18, 58, 0, 234);
+                    setAttack(5, 18, DAMAGE_NO_PL_HEAVY_BLADE, 0, 234);
                     break;
                 case OBJ_ID_OM79:
-                    setAttack(40, 18, 56, 0, 274);
+                    setAttack(40, 18, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 274);
                     break;
                 }
                 if (CoreSave.getGameLevel() == 5) {
@@ -25867,23 +25867,23 @@ void cEm00::R1_swingWeapon() {
                 switch (m_pHandWeapon->m_Id) {
                 default:
                 case OBJ_ID_OM61:
-                    setAttack(60, 18, 59, 0, 320);
+                    setAttack(60, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 320);
                     break;
                 case OBJ_ID_OM62:
-                    setAttack(60, 18, 59, 0, 321);
+                    setAttack(60, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 321);
                     break;
                 case OBJ_ID_OM68:
-                    setAttack(60, 18, 59, 0, 320);
+                    setAttack(60, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 320);
                     break;
                 case OBJ_ID_OM63:
                 case OBJ_ID_OMB7:
-                    setAttack(60, 18, 59, 0, 322);
+                    setAttack(60, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 322);
                     break;
                 case OBJ_ID_OM80:
-                    setAttack(10, 18, 59, 0, 234);
+                    setAttack(10, 18, DAMAGE_NO_PL_DOWN_BLADE, 0, 234);
                     break;
                 case OBJ_ID_OM79:
-                    setAttack(60, 18, 57, 0, 274);
+                    setAttack(60, 18, DAMAGE_NO_PL_DOWN_SHOCK, 0, 274);
                     break;
                 }
                 if (CoreSave.getGameLevel() == 5) {
@@ -25954,7 +25954,7 @@ void cEm00::R1_attackOm66() {
         switch (type) {
         default:
         case 0:
-            setAttack(30, 20, 62, 0, 245);
+            setAttack(30, 20, DAMAGE_NO_PL_DOWN, 0, 245);
             motion = m_pData[1116] + (u32)m_pData;
             seq = m_pData[1117] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25971,7 +25971,7 @@ void cEm00::R1_attackOm66() {
             m_WorkI[0] = 40;
             break;
         case 1:
-            setAttack(30, 21, 69, 0, 245);
+            setAttack(30, 21, DAMAGE_NO_PL_DOWN5, 0, 245);
             motion = m_pData[1122] + (u32)m_pData;
             seq = m_pData[1123] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -25988,7 +25988,7 @@ void cEm00::R1_attackOm66() {
             m_WorkI[0] = 25;
             break;
         case 2:
-            setAttack(20, 20, 62, 0, 245);
+            setAttack(20, 20, DAMAGE_NO_PL_DOWN, 0, 245);
             motion = m_pData[1130] + (u32)m_pData;
             seq = m_pData[1131] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -26005,7 +26005,7 @@ void cEm00::R1_attackOm66() {
             m_WorkI[0] = 40;
             break;
         case 3:
-            setAttack(30, 21, 69, 0, 245);
+            setAttack(30, 21, DAMAGE_NO_PL_DOWN5, 0, 245);
             motion = m_pData[1125] + (u32)m_pData;
             seq = m_pData[1126] + (u32)m_pData;
             if (CoreSave.getGameLevel() == 5) {
@@ -26262,7 +26262,7 @@ void cEm00::R1_takeOm62() {
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_WorkI[0] = 30;
-        setAttack(40, 18, 58, 0, 274);
+        setAttack(40, 18, DAMAGE_NO_PL_HEAVY_BLADE, 0, 274);
         scaleTurnTime(this);
         m_WorkI[1] = 1;
         m_WorkI[3] = 0;
@@ -27903,7 +27903,7 @@ void cEm00::R1_catch19() {
             seq = m_pData[2769] + (u32)m_pData;
         }
         SetMotion(this, motion, seq, 0, 0.0f, flag, 0);
-        setAttack(4, 0, 61, -1, 0);
+        setAttack(4, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
         m_SeTimer = 0;
         m_StateWork = 0;
         m_StateTimer = 60;
@@ -27973,7 +27973,7 @@ void cEm00::R1_catch19() {
         }
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 0, 0.0f, flag, 0);
-        setAttack(60, 0, 65, -1, 0);
+        setAttack(60, 0, DAMAGE_NO_PL_DOWN1, -1, 0);
         m_WorkI[0] = 15;
         m_MutekiTime = 2.0f;
         m_Rno2++;
@@ -31094,7 +31094,7 @@ void cEm00::R1_guardHit() {
             motion = m_pData[3415] + (u32)m_pData;
             seq = m_pData[3416] + (u32)m_pData;
             effectType = (eEffDataType)119;
-            setAttack(20, 26, 55, 0, 240);
+            setAttack(20, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
             effectId = (eEffId)14;
             erase = eEspEraseMode_2;
             pWeapon = m_pEffectWeapon;
@@ -31585,7 +31585,7 @@ void cEm00::R1_strikeBack() {
         m_IsAttackHit = 0;
         m_MutekiTime = 5.0f;
         start = 0.0f;
-        setAttack(20, 0, 55, -1, 0);
+        setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         switch (m_EmKind) {
         default:
             if (m_pHandWeapon || (irand() & 1) || CoreSave.getGameLevel() < 3) {
@@ -31628,7 +31628,7 @@ void cEm00::R1_strikeBack() {
                 m_MutekiTime = 10.0f;
                 start = 3.0f;
             }
-            setAttack(30, 0, 62, -1, 0);
+            setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM5B:
             if (m_Rno3 || CoreSave.getGameLevel() < 2) {
@@ -31649,13 +31649,13 @@ void cEm00::R1_strikeBack() {
                 }
             } else {
                 if (irand() & 1) {
-                    setAttack1(15, 3, 55, -1, 0);
-                    setAttack2(15, 0, 55, -1, 0);
+                    setAttack1(15, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
+                    setAttack2(15, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                     motion = m_pData[2883] + (u32)m_pData;
                     seq = m_pData[2884] + (u32)m_pData;
                     m_MutekiTime = 10.0f;
                 } else {
-                    setAttack(30, 3, 62, -1, 0);
+                    setAttack(30, 3, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = m_pData[2886] + (u32)m_pData;
                     seq = m_pData[2887] + (u32)m_pData;
                     m_MutekiTime = 10.0f;
@@ -31707,7 +31707,7 @@ void cEm00::R1_strikeBack() {
             seq = m_pData[2739] + (u32)m_pData;
                 m_MutekiTime = 10.0f;
             }
-            setAttack(20, 3, 68, -1, 0);
+            setAttack(20, 3, DAMAGE_NO_PL_DOWN4, -1, 0);
             break;
         case OBJ_ID_EM7E:
             if (m_Rno3 || CoreSave.getGameLevel() < 2) {
@@ -31731,20 +31731,20 @@ void cEm00::R1_strikeBack() {
             motion = m_pData[2738] + (u32)m_pData;
             seq = m_pData[2739] + (u32)m_pData;
                 m_MutekiTime = 10.0f;
-                setAttack(20, 3, 68, -1, 0);
+                setAttack(20, 3, DAMAGE_NO_PL_DOWN4, -1, 0);
             } else {
             motion = m_pData[2772] + (u32)m_pData;
             seq = m_pData[2773] + (u32)m_pData;
                 m_MutekiTime = 10.0f;
-                setAttack1(20, 3, 55, -1, 0);
+                setAttack1(20, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
                 start = 4.0f;
-                setAttack2(30, 0, 68, -1, 0);
+                setAttack2(30, 0, DAMAGE_NO_PL_DOWN4, -1, 0);
             }
             break;
         case OBJ_ID_EM1F:
             pWeapon = m_pEffectWeapon;
             effectType = (eEffDataType)119;
-            setAttack(20, 22, 55, -1, 0);
+            setAttack(20, 22, DAMAGE_NO_PL_HEAVY, -1, 0);
             effectId = (eEffId)27;
             erase = eEspEraseMode_2;
             motion = m_pData[3438] + (u32)m_pData;
@@ -34484,7 +34484,7 @@ void cEm00::R1_burrow() {
         if (!isKind(OBJ_ID_EM0F)) {
             motion = m_pData[874] + (u32)m_pData;
             seq = m_pData[875] + (u32)m_pData;
-            setAttack(20, 35, 55, -1, 0);
+            setAttack(20, 35, DAMAGE_NO_PL_HEAVY, -1, 0);
         } else {
             motion = m_pData[862] + (u32)m_pData;
             seq = m_pData[863] + (u32)m_pData;
@@ -36802,7 +36802,7 @@ void cEm00::R1_arenaShoot() {
         if (m_pEm6c2) {
             m_pEm6c2->setMoveParentShoot();
         }
-        setAttack(50, 59, 62, -1, 0);
+        setAttack(50, 59, DAMAGE_NO_PL_DOWN, -1, 0);
         m_WorkTime[0] = 0.0f;
         m_StateTimer = 0;
         m_Rno2++;
@@ -38395,7 +38395,7 @@ void cEm00::R1_damageLight() {
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 2, 0.0f, flag, 0);
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
-        setAttack(30, 0, 62, -1, 0);
+        setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
         m_WorkI[0] = 15;
         m_WorkTime[0] = 30.0f;
         m_Rno2++;
@@ -39183,7 +39183,7 @@ void cEm00::R1_damageHeavy() {
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 2, 0.0f, flag, 0);
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
-        setAttack(30, 0, 62, -1, 0);
+        setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
         m_WorkI[0] = 15;
         m_WorkTime[0] = 30.0f;
         m_Rno2++;
@@ -44953,7 +44953,7 @@ void cEm00::R1_damageStandUp() {
                 if (!isDizzy()) {
                     motion = m_pData[2792] + (u32)m_pData;
                     seq = m_pData[2793] + (u32)m_pData;
-                    setAttack(30, 27, 55, -1, 0);
+                    setAttack(30, 27, DAMAGE_NO_PL_HEAVY, -1, 0);
                 } else {
                     motion = m_pData[2790] + (u32)m_pData;
                     seq = m_pData[2791] + (u32)m_pData;
@@ -44962,7 +44962,7 @@ void cEm00::R1_damageStandUp() {
                 if (!isDizzy()) {
                     motion = m_pData[2443] + (u32)m_pData;
                     seq = m_pData[2444] + (u32)m_pData;
-                    setAttack(30, 27, 55, -1, 0);
+                    setAttack(30, 27, DAMAGE_NO_PL_HEAVY, -1, 0);
                 } else {
                     motion = m_pData[216] + (u32)m_pData;
                     seq = m_pData[217] + (u32)m_pData;
@@ -48784,7 +48784,7 @@ void cEm00::R1_dieVanish() {
             KillEffect(this, 11, eEspEraseMode_2);
             SetEffect(eEffDataType_58, (eEffId)0xB2, this, 0, -1, (cObj *)-1);
             m_SeqFlag |= SEQ_BLOW1;
-            setAttack(30, 27, 82, 0, 291);
+            setAttack(30, 27, DAMAGE_NO_BOMB2, 0, 291);
             moveAttack();
             m_Color.y = m_Color.z = m_Color.x = 0.0f;
             m_WorkTime[0] = 1.0f;
@@ -49351,33 +49351,33 @@ void cEm00::createEm1F(int no) {
     g_EmManage.EntryEm(&data, 0, this);
 }
 
-void cEm00::setAttack(int a, int b, int c, int d, s16 e) {
-    m_Blow1Damage = a;
-    m_Blow1Part = b;
-    m_Blow1Type = c;
-    field_0x187c = d;
-    field_0x1880 = e;
-    m_Blow2Damage = a;
-    m_Blow2Part = b;
-    m_Blow2Type = c;
-    field_0x1890 = d;
-    field_0x1894 = e;
+void cEm00::setAttack(int damage, int part, int type, int seBlk, s16 seNo) {
+    m_Blow1Damage = damage;
+    m_Blow1Part = part;
+    m_Blow1Type = type;
+    m_Blow1SeBlk = seBlk;
+    m_Blow1SeNo = seNo;
+    m_Blow2Damage = damage;
+    m_Blow2Part = part;
+    m_Blow2Type = type;
+    m_Blow2SeBlk = seBlk;
+    m_Blow2SeNo = seNo;
 }
 
-void cEm00::setAttack1(int a, int b, int c, int d, s16 e) {
-    m_Blow1Damage = a;
-    m_Blow1Part = b;
-    m_Blow1Type = c;
-    field_0x187c = d;
-    field_0x1880 = e;
+void cEm00::setAttack1(int damage, int part, int type, int seBlk, s16 seNo) {
+    m_Blow1Damage = damage;
+    m_Blow1Part = part;
+    m_Blow1Type = type;
+    m_Blow1SeBlk = seBlk;
+    m_Blow1SeNo = seNo;
 }
 
-void cEm00::setAttack2(int a, int b, int c, int d, s16 e) {
-    m_Blow2Damage = a;
-    m_Blow2Part = b;
-    m_Blow2Type = c;
-    field_0x1890 = d;
-    field_0x1894 = e;
+void cEm00::setAttack2(int damage, int part, int type, int seBlk, s16 seNo) {
+    m_Blow2Damage = damage;
+    m_Blow2Part = part;
+    m_Blow2Type = type;
+    m_Blow2SeBlk = seBlk;
+    m_Blow2SeNo = seNo;
 }
 
 void cEm00::getPartsLocalPos(int parts, cVec *pOut) {
@@ -49399,8 +49399,8 @@ void cEm00::moveAttack() {
     int part;
     int damage;
     int type;
-    int d;
-    s16 e;
+    int seBlk;
+    s16 seNo;
 
     if (m_SeqFlag & (SEQ_BLOW1 | SEQ_BLOW2)) {
         cVec pos;
@@ -49411,14 +49411,14 @@ void cEm00::moveAttack() {
             part = m_Blow2Part;
             damage = m_Blow2Damage;
             type = m_Blow2Type;
-            d = field_0x1890;
-            e = field_0x1894;
+            seBlk = m_Blow2SeBlk;
+            seNo = m_Blow2SeNo;
         } else {
             part = m_Blow1Part;
             damage = m_Blow1Damage;
             type = m_Blow1Type;
-            d = field_0x187c;
-            e = field_0x1880;
+            seBlk = m_Blow1SeBlk;
+            seNo = m_Blow1SeNo;
         }
         if (isKind(OBJ_ID_EM3B)) {
             damage = 0;
@@ -49457,10 +49457,10 @@ void cEm00::moveAttack() {
         pos.z = 0.75f;
         m_pBlowCylinder->SetDamageCollOffset(pos);
         m_Flag |= FLAG_BLOW_ON;
-        m_pBlowSphere->setHandOn(d, e);
-        m_pBlowCylinder->setHandOn(d, e);
-        m_pBlowAround->setHandOn(d, e);
-        m_pBlowBox->setHandOn(d, e);
+        m_pBlowSphere->setHandOn(seBlk, seNo);
+        m_pBlowCylinder->setHandOn(seBlk, seNo);
+        m_pBlowAround->setHandOn(seBlk, seNo);
+        m_pBlowBox->setHandOn(seBlk, seNo);
         switch (part) {
         case 4:
             if (m_IsMirror) {
@@ -50290,7 +50290,7 @@ void cEm00::setAreaBlow(u32 type) {
     switch (type) {
     case 0:
     default:
-        m_pAreaBlow->setDamageNo(0x2E);
+        m_pAreaBlow->setDamageNo(DAMAGE_NO_OBJ_WEAK);
         m_pAreaBlow->m_Damage = 10;
         m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
@@ -50299,7 +50299,7 @@ void cEm00::setAreaBlow(u32 type) {
         size.z = 2.0f;
         break;
     case 1:
-        m_pAreaBlow->setDamageNo(0x2F);
+        m_pAreaBlow->setDamageNo(DAMAGE_NO_OBJ);
         m_pAreaBlow->m_Damage = 20;
         m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
@@ -50308,7 +50308,7 @@ void cEm00::setAreaBlow(u32 type) {
         size.z = 2.0f;
         break;
     case 2:
-        m_pAreaBlow->setDamageNo(0x2E);
+        m_pAreaBlow->setDamageNo(DAMAGE_NO_OBJ_WEAK);
         m_pAreaBlow->m_Damage = 1;
         m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, -2.0f, 0.0f);
@@ -50317,7 +50317,7 @@ void cEm00::setAreaBlow(u32 type) {
         size.z = 0.3f;
         break;
     case 3:
-        m_pAreaBlow->setDamageNo(0x2F);
+        m_pAreaBlow->setDamageNo(DAMAGE_NO_OBJ);
         m_pAreaBlow->m_Damage = 20;
         m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, 0.0f, 0.0f);
@@ -50326,7 +50326,7 @@ void cEm00::setAreaBlow(u32 type) {
         size.z = 2.5f;
         break;
     case 4:
-        m_pAreaBlow->setDamageNo(0x2E);
+        m_pAreaBlow->setDamageNo(DAMAGE_NO_OBJ_WEAK);
         m_pAreaBlow->m_Damage = 1;
         m_pAreaBlow->SetDamageCollActive(true);
         pos.set(0.0f, -0.5f, 0.0f);
@@ -50345,7 +50345,7 @@ void cEm00::setAreaBlow(u32 type) {
 
 /* GUESS: the name */
 static inline void setCounterBlowRadius(cEm00 *em, f32 radius) {
-    em->m_pBlowAround->setDamageNo(0x49);
+    em->m_pBlowAround->setDamageNo(DAMAGE_NO_PL_DROP);
     em->m_pBlowAround->SetDamageCollRadius(em->m_BlowAroundColl, radius);
     em->m_pBlowAround->m_Damage = 0;
     em->m_pBlowAround->SetDamageCollActive(true);
@@ -56471,7 +56471,7 @@ void cEm00::getHitPos(cVec *pOut) {
     } else {
         *pOut = *getParts(4)->m_pPos;
     }
-    if (m_pDamageTake->m_DamageNo == 33 || m_pDamageTake->m_DamageNo == 43) {
+    if (m_pDamageTake->m_DamageNo == DAMAGE_NO_FLAT || m_pDamageTake->m_DamageNo == DAMAGE_NO_LYING) {
         *pOut = *pPl->getParts(20)->m_pPos;
     }
 }
@@ -56488,7 +56488,7 @@ void cEm00::setDamageEffect() {
     cVec pos;
     tagEFF_PARAM param;
     param.m_SizeRate = m_Scale.y;
-    if (m_pDamageTake && m_pDamageTake->m_DamageNo == 85) {
+    if (m_pDamageTake && m_pDamageTake->m_DamageNo == DAMAGE_NO_BOMB3) {
         Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
     }
     switch (m_EmKind) {
@@ -56512,7 +56512,7 @@ void cEm00::setDamageEffect() {
         Snd.SeCall(SE_BLK_0, 299, *this, 0, 0, 0, 0);
         break;
     }
-    if (m_pDamageTake->m_DamageNo == 35) {
+    if (m_pDamageTake->m_DamageNo == DAMAGE_NO_KEEP_UP) {
         switch (m_EmKind) {
         default: {
             cParts *pParts;

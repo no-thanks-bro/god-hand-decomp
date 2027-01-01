@@ -395,52 +395,52 @@ void cEma2::checkDamage() {
             case 4:
             case 5:
             case 6:
-            case 7:
-            case 8:
-            case 9:
+            case DAMAGE_NO_LIGHT:
+            case DAMAGE_NO_LAUNCH:
+            case DAMAGE_NO_LAUNCH_HIGH:
             case 10:
             case 11:
             case 12:
-            case 13:
+            case DAMAGE_NO_BLOW_FAR:
             case 14:
             case 15:
             case 16:
             case 17:
             case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
+            case DAMAGE_NO_SLAM:
+            case DAMAGE_NO_SLAM_NEXT:
+            case DAMAGE_NO_SIDE1:
+            case DAMAGE_NO_SIDE2:
+            case DAMAGE_NO_SIDE_STRONG1:
+            case DAMAGE_NO_SIDE_STRONG2:
             case 25:
-            case 26:
-            case 27:
-            case 28:
-            case 29:
-            case 30:
-            case 31:
+            case DAMAGE_NO_RUN:
+            case DAMAGE_NO_RUN_SIDE:
+            case DAMAGE_NO_LAUNCH_GOD:
+            case DAMAGE_NO_BLOW_FAR_GOD:
+            case DAMAGE_NO_BLOW_AWAY:
+            case DAMAGE_NO_FLOAT:
             case 32:
-            case 33:
-            case 34:
-            case 35:
-            case 37:
-            case 38:
-            case 39:
+            case DAMAGE_NO_FLAT:
+            case DAMAGE_NO_ESCAPED:
+            case DAMAGE_NO_KEEP_UP:
+            case DAMAGE_NO_HEAD:
+            case DAMAGE_NO_FLOAT_NEXT:
+            case DAMAGE_NO_BLOW_BACK_GOD:
             case 41:
-            case 42:
-            case 43:
-            case 44:
+            case DAMAGE_NO_PUSH_OFF:
+            case DAMAGE_NO_LYING:
+            case DAMAGE_NO_MASH:
             case 45:
-            case 46:
-            case 47:
-            case 48:
+            case DAMAGE_NO_OBJ_WEAK:
+            case DAMAGE_NO_OBJ:
+            case DAMAGE_NO_OBJ_BOMB:
             case 49:
-            case 50:
-            case 51:
+            case DAMAGE_NO_WEAPON1:
+            case DAMAGE_NO_WEAPON2:
             case 52:
             case 53:
-            case 54:
+            case DAMAGE_NO_THROWN:
                 isPlayer = 1;
                 break;
             default:
