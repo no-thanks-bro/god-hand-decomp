@@ -140,3 +140,7 @@ Every change was compiled by itself and the whole object (code, data, references
   or both are used behind the loop.
 - `pl00::moveGodReel` (`isCommand`): the address of `no` was taken. `no == COMMAND_DEAD_PAN` in a function by value, the call of `isReelCommand` in a function with `const int &`, without the copy `skill`, matches too; all by value 95.8%. 55 forms. Not taken.
 - `cActionButton::move`, the load of `g_Sce`: again 99.32% with the nested `if`s (9 forms).
+- `pl00::kickBomb`: the game copies `pObj` into `pBomb` behind the test of the kind, asks `pBomb` for its parent and place, and throws `pObj`. 50 forms (the tests, the range of the place, the throw, the whole body as inline functions; the cast through a reference;
+  `pBomb` outside of the loop): 36 to 81%. Only a `pBomb` with two values comes near, `cOm60 *pBomb = 0; if (pObj->isId(OBJ_ID_OM64)) { pBomb = (cOm60 *)pObj; } if (!pBomb) continue;` with the throw through `pObj`: 97.4%, the test for 0 stays.
+- r205 `taskOpenDoor`: the wait as an inline function with a loop of its own (`do`, `while`, `for`), the wait, test and step as one function with a result, a function that calls itself: 55 to 73%.
+- Not reached in this round: `isValid`, `checkNotMotion`, `getTrackKey...`. `checkLineSolid` (`isHit`) only read: the same cause as `setEnd`, two constants 1 of one loop that the compiler would join.
