@@ -27,6 +27,7 @@ unsigned int sceSifSetDma(sceSifDmaData *data, int num);
 int sceSifDmaStat(unsigned int id); /* below 0: it is done */
 void *sceSifAllocIopHeap(unsigned int size);
 int sceSifFreeIopHeap(void *p);
+int sceSdRemoteInit();
 int sceSdRemote(int mode, int command, ...);
 }
 

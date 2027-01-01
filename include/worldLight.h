@@ -311,7 +311,7 @@ public:
     cVec m_HighlightColor;             /* 0x16210 */
     cVec m_ShadowDir;                  /* 0x16220 LIGHT_DATA_TBL::FLAG_SHADOW */
     cVec m_ShadowColor;                /* 0x16230 x: how dark the shadows are */
-    u8 field_0x16240[0x40];            /* 0x16240 */
+    cMatrix m_LightCameraMtx;          /* 0x16240 turns a light with the camera, in cModel::selectLight. GUESS: the name */
     s16 m_ChangeCount;                 /* 0x16280 */
     s16 m_ChangeTime;                  /* 0x16282 */
     u32 m_Flag;                        /* 0x16284 FLAG_CHANGE... */

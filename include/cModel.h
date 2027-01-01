@@ -273,9 +273,9 @@ public:
 /* the matrices and the light of a mesh for this frame. Skin: the vertices have weights. GUESS: the names */
 void updateMeshPacket(cModel *pModel, MESH *pMesh);
 void updateMeshPacketSkin(cModel *pModel, MESH *pMesh);
-extern cMatrix CamClipMtx; /* cCamera::m_ClipMtx of this frame */
-extern cMatrix ScreenMtx; /* from the view volume to the coordinates of the drawing hardware */
-extern cMatrix LightCameraMtx; /* GUESS: the name; turns a light with the camera, in cModel::selectLight */
+extern f32 CamClipMtx[4][4]; /* cCamera::m_ClipMtx of this frame */
+extern f32 ScreenMtx[4][4]; /* from the view volume to the coordinates of the drawing hardware */
+void Trans_Clipmatrix_set(); /* sets both for this frame */
 
 /* like MESH::setRefTag, for the packet of the model. GUESS: the name */
 void setModelRefTag(cModel *pModel, int no, int frame);

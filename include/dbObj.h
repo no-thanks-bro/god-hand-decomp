@@ -39,4 +39,6 @@ void delObj(cObj *pObj);
 void execReleaseObj(); /* the objects that ReleaseObj has marked are removed */
 void releaseObjAll();  /* all objects and their memory */
 
+void ObjTrans(); /* draws all objects */
+
 #endif

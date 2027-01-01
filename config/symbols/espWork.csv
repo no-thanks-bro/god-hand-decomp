@@ -58,6 +58,10 @@ main,0x300088,createEsp__H1Z5esp37_Pv_PX01,ours
 main,0x3000b0,createEsp__H1Z5esp38_Pv_PX01,ours
 main,0x3002b0,setAlphaReg__7espBaseP10PACKET_REG,ours
 main,0x3c3bbc,g_EspMaxZ,ours
+main,0x61b700,g_EspCenter,ours
+main,0x61b710,g_EspOrigin,ours
+main,0x61b720,g_EspPlace,ours
+main,0x61b760,g_EspCorner,ours
 main,0x61b7a0,g_pEspGifTag,ours
 main,0x61b7a8,g_EspCornerQ,ours
 main,0x61b7c0,g_EspBuf,ours

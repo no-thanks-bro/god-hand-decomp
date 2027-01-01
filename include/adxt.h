@@ -14,6 +14,34 @@ enum {
     ADXT_STAT_ERROR = 6
 };
 
+/* what the start of the ADX library takes. GUESS: the names of the members, after the functions of the library that get them */
+struct ADX_HOST_PRM {
+    const char *m_pRootDir; /* 0x0 */
+    int m_OpenMode;         /* 0x4 */
+    int m_Is64Bit;          /* 0x8 */
+    int m_IsLock;           /* 0xC */
+};
+struct ADX_DVD_PRM {
+    const char *m_pRootDir; /* 0x0 */
+    int m_IsSync;           /* 0x4: 1: a read waits for the drive */
+    int m_TryCount;         /* 0x8: these three are the mode of sceCdRead */
+    int m_SpindleCtrl;      /* 0xC */
+    int m_DataPattern;      /* 0x10 */
+};
+struct ADX_FCACHE_PRM {
+    const char *m_pName;  /* 0x0 */
+    int m_FileMax;        /* 0x4 */
+    void *m_pWork;        /* 0x8 */
+    int m_WorkSize;       /* 0xC */
+};
+/* the priorities of its threads */
+struct ADX_THRD_PRM {
+    int m_Lock;           /* 0x00: of the one that has the lock */
+    int m_Thread[3];      /* 0x04 */
+    int m_Main;           /* 0x10: of the one that calls */
+    int m_Idle;           /* 0x14 */
+};
+
 /* GUESS: the names of _StartFname and _SetOutputMono, by their use */
 extern "C" {
 ADXT ADXT_Create(int maxnch, void *work, int size);
@@ -46,6 +74,22 @@ int ADXT_GetStatRead(ADXT adxt);
 int ADXT_GetNumSctIbuf(ADXT adxt);
 int ADXPS2_GetNumDataSjtmp(ADXT adxt, int ch); /* samples that wait in the memory of the EE */
 int ADXPS2_GetNumDataSjiop(ADXT adxt, int ch); /* and in that of the IOP */
+
+/* the start and the end. GUESS: the names of _SetupHostFs, ADXPS2_SetupVoice, _ExecMain, _ExecVint, _Init and _Finish, by their use */
+void ADXPS2_SetOutputDebugLevel(int level);
+void ADXPS2_SetupHostFs(ADX_HOST_PRM *pPrm);
+void ADXPS2_SetupDvdFs(ADX_DVD_PRM *pPrm);
+int ADXPS2_LoadFcacheDvd(ADX_FCACHE_PRM *pPrm);
+void ADXPS2_SetupVoice(int a, int b);
+void ADXM_SetupThrd(ADX_THRD_PRM *pPrm);
+void ADXM_ShutdownThrd();
+void ADXM_ExecMain();
+void ADXM_ExecVint(int a);
+void ADXT_Init();
+void ADXT_Finish();
+void ADXT_SetKeyString(const char *key);
+void func_00329260(int a);
+void func_00329278(int a);
 }
 
 #endif

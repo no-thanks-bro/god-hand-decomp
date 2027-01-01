@@ -24,7 +24,6 @@
 #include "Sys.h"
 #include "turn.h"
 
-extern "C" f32 atanf(f32 x);
 
 #define ABS(x) ((x) > 0.0f ? (x) : -(x))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -139,10 +138,10 @@ f32 getTurnAng(const f32 *pos, f32 ang, const f32 *dest) {
     return diff;
 }
 
-void Ang_mult_late(f32 ang, f32 dest, f32 rate) {
+f32 Ang_mult_late(f32 ang, f32 dest, f32 rate) {
     dest = Adjust_theta(dest);
     ang = Adjust_theta(ang);
-    Adjust_theta(dest + Adjust_theta(ang - dest) * rate);
+    return Adjust_theta(dest + Adjust_theta(ang - dest) * rate);
 }
 
 f32 Diff_theta(f32 ang1, f32 ang2) {

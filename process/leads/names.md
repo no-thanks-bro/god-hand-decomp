@@ -72,3 +72,12 @@
   and texture coordinates of each part); a picture of 512 x 512 has 0xE0 bytes of packets, its pixels as 32 pages of 128 x 64 in the order of the GS, 0x100 bytes of packets, the palette. So the parts 2 of poker (the pack) and 25 of black jack (the title) got their names.
 - `cEma6`: done; the places of `attachWeapon` (`cEma6::PLACE_...`, 0 to 10) and the joints (chest 2, neck 3, head 4, hands 10 and 16, waist 17, read from the joints of the models) are the same in `cEm00.cpp`, where the numbers still stand,
   as is `m_Set.m_KindFlag & 1`, `2`, `4` (`SET_EM_DATA::KIND_FLAG_OTHER...`). `EM_SAVE::KIND_FLAG_OTHER` says the same again: `cDataManager` could take the one of `SET_EM_DATA`.
+
+## Variables and loose declarations (1 January 2027)
+- Every variable of main that the source uses is defined in a source file now, but three: the tables `PlShadowList` (0x3c3f58), `Em64ShadowList` (0x3c3fb0) and `Ol40ShadowList` (0x3c3ff8) with `HUMAN_SHADOWLIST` between them
+  (`shadowList.md`; they need a file of their own in place of `literals_450e90` in `config/units.csv` and `sections.csv`), and the two buffers of `Quaternion_2`. How to find such ones: a name that is undefined in every object and absolute (`ABS`) in the linked program.
+- `KageDir` and `LightCameraMtx` were no variables but members of `World_light_work` (`m_ShadowDir`, `m_LightCameraMtx`): an address just below the end of a large object belongs to it.
+- No object with a constructor lies in the order of its neighbours: the first matrices of a file that stand behind plain arrays in `.bss` are `f32 x[4][4]`, not `cMatrix` (`CamClipMtx`, `ScreenMtx`).
+- Declarations of other files that are left in a `.cpp`: two lines at the top of `cEm00.cpp` (`GetEm00CharIndex` is in `setScrollFlagScrollLayer.h`, `KillMotionEffectSub` in `cGameObj.h`). The `extern const` in front of a table with its values
+  (`cSnd`, `cSubScrGodReel`, `motion_math`, `tex0`) belongs there: without it the table is local.
+- Bare masks: not begun. The list: `grep -rnE '(&|\|=|&=|\|) ?~?\(?0x[0-9A-Fa-f]+' src include`, without the masks that only cut a number 413 lines, most in `pl00`, `cEm00`, `dbObj`, `espStrip`, `sde_testsnd`, `espWork`, `cCockRoulette`, `cSnd`, `cSeData`.

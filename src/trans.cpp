@@ -4,6 +4,8 @@
 #include "cScenario.h"
 #include "cScrSpriteDraw.h"
 #include "classCFILTER_TAG.h"
+#include "cModel.h"
+#include "dbObj.h"
 #include "display.h"
 #include "eekernel.h"
 #include "espWork.h"
@@ -15,8 +17,6 @@
 #include "mtx.h"
 #include "Sys.h"
 
-void ObjTrans();
-void Trans_Clipmatrix_set();
 
 void Draw_Line2(const cVec *pos, u32 num, u32 color, bool zTest) {
     if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_NO_LINE)) {

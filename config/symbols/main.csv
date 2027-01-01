@@ -58,7 +58,6 @@ main,0x4a6980,FilClutCsm,ours
 main,0x586b80,DISPLAY_TOP,ours
 main,0x586b84,DISPLAY_TOPF,ours
 main,0x586b88,DISPLAY_SCALE_Y,ours
-main,0x61a940,LightCameraMtx,ours
 main,0x752c38,PlFile,ours
 main,0x752ce4,SyncTime,ours
 main,0x752cf0,FrameTime,ours

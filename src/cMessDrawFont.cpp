@@ -44,7 +44,6 @@ u32 MessWindowColor = 0x80808080;
 cMessDrawFont MessDrawFont;
 MESS_WINDOW MessWindow;
 
-extern MessScript MessScriptEmpty; /* GUESS: the name */
 
 int isIcon(const u16 *code);
 f32 getIconSize();

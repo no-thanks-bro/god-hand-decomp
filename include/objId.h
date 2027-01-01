@@ -748,5 +748,6 @@ char *FileNameFromObjId(char *name, eObjId id); /* "om/om56.dat"; name has room 
 
 extern const cVec ZeroVec;
 extern const cMatrix ZeroMat; /* the unit matrix */
+extern f32 UnitMtx[4][4];      /* the same as plain numbers. GUESS: the name */
 
 #endif

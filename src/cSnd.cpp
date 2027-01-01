@@ -1,6 +1,7 @@
 #include <new>
 #include "adxf.h"
 #include "adxt.h"
+#include "aixp.h"
 #include "bit.h"
 #include "cBgm.h"
 #include "cBgmData.h"
@@ -21,6 +22,7 @@
 #include "pad.h"
 #include "sde_iss.h"
 #include "sde_system.h"
+#include "sif.h"
 #include "stageData.h"
 #include "stdio.h"
 #include "string.h"
@@ -58,16 +60,6 @@ static cSeData SndSeData[cSnd::SE_DATA_MAX];
 static cBgmData SndBgmData[cSnd::BGM_DATA_MAX];
 static cSe SndSe[cSnd::SE_MAX];
 static cBgm SndBgm[cSnd::BGM_MAX];
-
-/* GUESS: the names of _ExecMain, _ExecVint and both _Finish, by their use */
-extern "C" {
-int sceSdRemoteInit();
-void ADXM_ExecMain();
-void AIXP_Finish();
-void ADXT_Finish();
-void ADXM_ShutdownThrd();
-void ADXM_ExecVint(int a);
-}
 
 /* the blocks of cSnd for the enemies */
 static const int EmDataNo[] = { 1, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19 };
@@ -108,49 +100,6 @@ enum {
     FCACHE_SIZE = FCACHE_DIR_MAX * (FCACHE_FILE_MAX + 9)
 };
 static u8 SndFcache[FCACHE_SIZE] __attribute__((aligned(128)));
-
-/* what the start of the ADX library takes. GUESS: the names of the members, after the functions of the library that get them */
-struct ADX_HOST_PRM {
-    const char *m_pRootDir; /* 0x0 */
-    int m_OpenMode;         /* 0x4 */
-    int m_Is64Bit;          /* 0x8 */
-    int m_IsLock;           /* 0xC */
-};
-struct ADX_DVD_PRM {
-    const char *m_pRootDir; /* 0x0 */
-    int m_IsSync;           /* 0x4: 1: a read waits for the drive */
-    int m_TryCount;         /* 0x8: these three are the mode of sceCdRead */
-    int m_SpindleCtrl;      /* 0xC */
-    int m_DataPattern;      /* 0x10 */
-};
-struct ADX_FCACHE_PRM {
-    const char *m_pName;  /* 0x0 */
-    int m_FileMax;        /* 0x4 */
-    void *m_pWork;        /* 0x8 */
-    int m_WorkSize;       /* 0xC */
-};
-/* the priorities of its threads */
-struct ADX_THRD_PRM {
-    int m_Lock;           /* 0x00: of the one that has the lock */
-    int m_Thread[3];      /* 0x04 */
-    int m_Main;           /* 0x10: of the one that calls */
-    int m_Idle;           /* 0x14 */
-};
-
-/* GUESS: the names of _SetupHostFs, ADXPS2_SetupVoice and both _Init, by their use */
-extern "C" {
-void ADXPS2_SetOutputDebugLevel(int level);
-void ADXPS2_SetupHostFs(ADX_HOST_PRM *pPrm);
-void ADXPS2_SetupDvdFs(ADX_DVD_PRM *pPrm);
-int ADXPS2_LoadFcacheDvd(ADX_FCACHE_PRM *pPrm);
-void ADXM_SetupThrd(ADX_THRD_PRM *pPrm);
-void ADXPS2_SetupVoice(int a, int b);
-void ADXT_Init();
-void AIXP_Init();
-void func_00329260(int a);
-void ADXT_SetKeyString(const char *key);
-void func_00329278(int a);
-}
 
 cSnd::cSnd()
     : m_pBgmTop(0), m_pSeTop(0), m_pSe(SndSe), m_pBgm(SndBgm), m_pSeData(SndSeData), m_pBgmData(SndBgmData) {

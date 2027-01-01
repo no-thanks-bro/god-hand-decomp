@@ -31,8 +31,6 @@ void MtxMulVec(cVec &dst, const cMatrix &mtx, const cVec &src); /* GUESS: the na
 /* a rotation by ang around the axis through pos. GUESS: the name */
 void MtxInitRotAxis(cMatrix &mtx, const cVec &axis, const cVec &pos, f32 ang);
 
-extern f32 UnitMtx[4][4]; /* GUESS: the name */
-
 void MtxSetTrans(cMatrix &mtx, const cVec &trans);
 void MtxGetTrans(cVec &trans, const cMatrix &mtx);
 void MtxGetRotVec(cVec &rot, const cMatrix &mtx, u8 order); /* GUESS: the name; the three angles of a matrix */

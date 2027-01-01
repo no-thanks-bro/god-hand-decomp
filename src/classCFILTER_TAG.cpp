@@ -6,18 +6,12 @@
 #include "eekernel.h"
 #include "fpu.h"
 #include "gp.h"
+#include "mesh.h"
 #include "moji.h"
 #include "packet.h"
 #include "stageData.h"
 #include "Sys.h"
-
-/* GUESS: the names */
-extern u8 ClutCsmTbl[256]; /* the order of the colours of a palette in the memory of the GS */
-extern u32 FilClutCsm[256] __attribute__((aligned(16))); /* a palette in that order */
-extern u8 FilClutLevel[256]; /* 0 to 255 without the multiples of 8 */
-extern u8 FilClutWork[256];  /* the place of each number in FilClutLevel */
-extern u32 FilClut[256];     /* the palette that Fil_clut_set fills */
-extern u32 FilClutLow[256];
+#include "texture.h"
 
 /* one colour of a palette with the four parts n; eight and 64 of them in a row */
 #define CLUT_LEVEL(n) ((n) * 0x01010101u)

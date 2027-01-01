@@ -49,13 +49,19 @@ struct ESP_BUF {
 } __attribute__((aligned(16)));
 
 /* the memory of all effects, and a bit for each: it is there; it is removed; it was removed one frame ago */
-extern ESP_BUF g_EspBuf[ESP_NUM];
-extern u32 g_EspUsed[ESP_NUM / 32];
-extern u32 g_EspKill[ESP_NUM / 32];
-extern u32 g_EspKillOld[ESP_NUM / 32];
+static ESP_BUF g_EspBuf[ESP_NUM];
+static u32 g_EspUsed[ESP_NUM / 32];
+static u32 g_EspKill[ESP_NUM / 32];
+static u32 g_EspKillOld[ESP_NUM / 32];
 
 int g_iObjCnt = 0;
 int g_EspMaxZ = 1000000;
+sceVu0FVECTOR g_EspCenter;
+sceVu0FVECTOR g_EspOrigin;
+sceVu0FVECTOR g_EspPlace[4];
+sceVu0IVECTOR g_EspCorner[4];
+u16 *g_pEspGifTag;
+f32 g_EspCornerQ[4];
 
 inline int getBit(int flag, int no) { return (flag >> no) & 1; }
 
@@ -1008,10 +1014,6 @@ int calcDepthOffset(const cMatrix &mtx, const cVec &pos, f32 offset, int *pZ, f3
     return 0;
 }
 
-static sceVu0FVECTOR s_Center;
-static sceVu0FVECTOR s_Origin;
-static sceVu0FVECTOR s_Place[4];
-
 inline void flipPivot(int flag, f32 &x, f32 &y) {
     if (flag & espBase::FLAG_FLIP_S) {
         x = 1.0f - x;
@@ -1073,49 +1075,49 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
     flipPivot(m_Flag, pivotX, pivotY);
     cVec size(m_WidthRate, 1.0f, 0.0f);
     if (m_Flag & FLAG_SCREEN_SIZE) {
-        s_Origin[0] = 0.0f;
-        s_Origin[1] = 0.0f;
-        s_Origin[2] = 0.0f;
-        s_Origin[3] = 1.0f;
-        sceVu0ApplyMatrix(s_Center, mtx, s_Origin);
-        g_EspCornerQ[0] = g_EspCornerQ[1] = g_EspCornerQ[2] = g_EspCornerQ[3] = 1.0f / s_Center[3];
-        sceVu0DivVector(s_Center, s_Center, s_Center[3]);
+        g_EspOrigin[0] = 0.0f;
+        g_EspOrigin[1] = 0.0f;
+        g_EspOrigin[2] = 0.0f;
+        g_EspOrigin[3] = 1.0f;
+        sceVu0ApplyMatrix(g_EspCenter, mtx, g_EspOrigin);
+        g_EspCornerQ[0] = g_EspCornerQ[1] = g_EspCornerQ[2] = g_EspCornerQ[3] = 1.0f / g_EspCenter[3];
+        sceVu0DivVector(g_EspCenter, g_EspCenter, g_EspCenter[3]);
         cVec scale = getLocalScale();
         f32 left_ = -(scale.x * pivotX);
         f32 top_ = -(scale.y * pivotY);
         f32 right_ = -(-scale.x * (1.0f - pivotX));
         f32 bottom_ = -(-scale.y * (1.0f - pivotY));
-        s_Place[0][0] = left_;
-        s_Place[0][1] = top_;
-        s_Place[0][2] = 0.0f;
-        s_Place[0][3] = 1.0f;
-        s_Place[1][0] = right_;
-        s_Place[1][1] = top_;
-        s_Place[1][2] = 0.0f;
-        s_Place[1][3] = 1.0f;
-        s_Place[2][0] = left_;
-        s_Place[2][1] = bottom_;
-        s_Place[2][2] = 0.0f;
-        s_Place[2][3] = 1.0f;
-        s_Place[3][0] = right_;
-        s_Place[3][1] = bottom_;
-        s_Place[3][2] = 0.0f;
-        s_Place[3][3] = 1.0f;
+        g_EspPlace[0][0] = left_;
+        g_EspPlace[0][1] = top_;
+        g_EspPlace[0][2] = 0.0f;
+        g_EspPlace[0][3] = 1.0f;
+        g_EspPlace[1][0] = right_;
+        g_EspPlace[1][1] = top_;
+        g_EspPlace[1][2] = 0.0f;
+        g_EspPlace[1][3] = 1.0f;
+        g_EspPlace[2][0] = left_;
+        g_EspPlace[2][1] = bottom_;
+        g_EspPlace[2][2] = 0.0f;
+        g_EspPlace[2][3] = 1.0f;
+        g_EspPlace[3][0] = right_;
+        g_EspPlace[3][1] = bottom_;
+        g_EspPlace[3][2] = 0.0f;
+        g_EspPlace[3][3] = 1.0f;
         cMatrix rotMtx;
         cVec rot = getLocalRotation();
         MtxInitRotVec(rotMtx, rot, 0);
-        sceVu0ApplyMatrix(s_Place[0], rotMtx, s_Place[0]);
-        sceVu0ApplyMatrix(s_Place[1], rotMtx, s_Place[1]);
-        sceVu0ApplyMatrix(s_Place[2], rotMtx, s_Place[2]);
-        sceVu0ApplyMatrix(s_Place[3], rotMtx, s_Place[3]);
-        sceVu0AddVector(s_Place[0], s_Place[0], s_Center);
-        sceVu0AddVector(s_Place[1], s_Place[1], s_Center);
-        sceVu0AddVector(s_Place[2], s_Place[2], s_Center);
-        sceVu0AddVector(s_Place[3], s_Place[3], s_Center);
-        sceVu0FTOI4Vector(pCorner[0], s_Place[0]);
-        sceVu0FTOI4Vector(pCorner[1], s_Place[1]);
-        sceVu0FTOI4Vector(pCorner[2], s_Place[2]);
-        sceVu0FTOI4Vector(pCorner[3], s_Place[3]);
+        sceVu0ApplyMatrix(g_EspPlace[0], rotMtx, g_EspPlace[0]);
+        sceVu0ApplyMatrix(g_EspPlace[1], rotMtx, g_EspPlace[1]);
+        sceVu0ApplyMatrix(g_EspPlace[2], rotMtx, g_EspPlace[2]);
+        sceVu0ApplyMatrix(g_EspPlace[3], rotMtx, g_EspPlace[3]);
+        sceVu0AddVector(g_EspPlace[0], g_EspPlace[0], g_EspCenter);
+        sceVu0AddVector(g_EspPlace[1], g_EspPlace[1], g_EspCenter);
+        sceVu0AddVector(g_EspPlace[2], g_EspPlace[2], g_EspCenter);
+        sceVu0AddVector(g_EspPlace[3], g_EspPlace[3], g_EspCenter);
+        sceVu0FTOI4Vector(pCorner[0], g_EspPlace[0]);
+        sceVu0FTOI4Vector(pCorner[1], g_EspPlace[1]);
+        sceVu0FTOI4Vector(pCorner[2], g_EspPlace[2]);
+        sceVu0FTOI4Vector(pCorner[3], g_EspPlace[3]);
         if (m_DepthOffset != 0.0f) {
             int add = (int)offset;
             pCorner[0][2] += add;
@@ -1356,8 +1358,6 @@ inline void espBase::setAlphaReg(PACKET_REG *pReg) {
     pReg->addr = SCE_GS_ALPHA_1;
 }
 
-static sceVu0IVECTOR s_Corner[4]; /* the place of each corner on the screen */
-
 void espBase::draw() {
     if (m_Flag & FLAG_HIDE) {
         return;
@@ -1377,9 +1377,9 @@ void espBase::draw() {
             setLocalScale(next);
         }
         if (!(m_Flag & FLAG_DEPTH)) {
-            z = calcCornerFlat(s_Corner);
+            z = calcCornerFlat(g_EspCorner);
         } else {
-            z = calcCorner(s_Corner);
+            z = calcCorner(g_EspCorner);
         }
         if (isScaled == 1) {
             setLocalScale(scale);
@@ -1488,16 +1488,16 @@ void espBase::draw() {
     nextGifTag(pReg, SCE_GIF_SET_TAG(12, 1, 0, 0, SCE_GIF_PACKED, 1));
     putPacketSt(pReg, u * g_EspCornerQ[0], v * g_EspCornerQ[0]);
     putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, a, *(u32 *)&g_EspCornerQ[0]));
-    putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(s_Corner[0][0], s_Corner[0][1], s_Corner[0][2] >> 4));
+    putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(g_EspCorner[0][0], g_EspCorner[0][1], g_EspCorner[0][2] >> 4));
     putPacketSt(pReg, (u + du) * g_EspCornerQ[1], v * g_EspCornerQ[1]);
     putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, a, *(u32 *)&g_EspCornerQ[1]));
-    putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(s_Corner[1][0], s_Corner[1][1], s_Corner[1][2] >> 4));
+    putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(g_EspCorner[1][0], g_EspCorner[1][1], g_EspCorner[1][2] >> 4));
     putPacketSt(pReg, u * g_EspCornerQ[2], (v + dv) * g_EspCornerQ[2]);
     putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, a, *(u32 *)&g_EspCornerQ[2]));
-    putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(s_Corner[2][0], s_Corner[2][1], s_Corner[2][2] >> 4));
+    putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(g_EspCorner[2][0], g_EspCorner[2][1], g_EspCorner[2][2] >> 4));
     putPacketSt(pReg, (u + du) * g_EspCornerQ[3], (v + dv) * g_EspCornerQ[3]);
     putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, a, *(u32 *)&g_EspCornerQ[3]));
-    putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(s_Corner[3][0], s_Corner[3][1], s_Corner[3][2] >> 4));
+    putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(g_EspCorner[3][0], g_EspCorner[3][1], g_EspCorner[3][2] >> 4));
     nextGifTag(pReg, SCE_GIF_SET_TAG(2, 1, 0, 0, SCE_GIF_PACKED, 1));
     putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0));
     putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0));

@@ -796,7 +796,7 @@ void cModel::addOtMeshFade(MESH *pMesh, s16 no) {
     VU_PACKET(p)->texMtx[2] = V0001;
     VU_PACKET(p)->texMtx[3] = V1111;
     VU_PACKET(p)->mtx[1][3] = 255.0f;
-    sceVu0CopyMatrix(VU_PACKET(p)->clipMtx, ScreenMtx.m);
+    sceVu0CopyMatrix(VU_PACKET(p)->clipMtx, ScreenMtx);
     sceVu0UnitMatrix(VU_PACKET(p)->clipMtx);
     sceVu0FVECTOR scroll = {pMesh->m_ScrollU, pMesh->m_ScrollV, 0.0f, 1.0f};
     VU_PACKET(p)->clipMtx[3] = scroll;
@@ -1265,8 +1265,8 @@ void cModel::selectLight(cWorldLight *pWork) {
             if (light->m_Flag & LIGHT_DATA_TBL::FLAG_CAMERA) {
                 cVec rot(pCamWork->m_Rot);
                 cVec trans(parts ? (const cVec &)parts->getWorldTranslation() : *(const cVec *)V0001);
-                MtxInitRotVec(LightCameraMtx, rot, 0);
-                pos *= LightCameraMtx;
+                MtxInitRotVec(World_light_work.m_LightCameraMtx, rot, 0);
+                pos *= World_light_work.m_LightCameraMtx;
                 pos += trans;
             } else {
                 pos *= parts->m_Mtx;

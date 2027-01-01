@@ -9,6 +9,8 @@
 #include "cObjBase.h"
 #include "cObjBaseArray.h"
 #include "cTaskManager.h"
+#include "dbObj.h"
+#include "move.h"
 #include "main.h"
 #include "memory.h"
 #include "pad.h"
@@ -17,8 +19,6 @@
 #include "string.h"
 #include "Sys.h"
 
-void MoveEffect();
-void ObjTrans();
 
 cMc Mc;
 

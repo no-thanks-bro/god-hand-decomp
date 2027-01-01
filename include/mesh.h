@@ -304,4 +304,6 @@ void setRefTag(u64 *pPrg, u64 *pStart, int no);
 void setMeshTestReg(MESH *pMesh, u64 test, int context);
 void setMeshAlphaReg(MESH *pMesh, u64 alpha, int context);
 
+extern u8 ClutCsmTbl[256]; /* the order of the colours of a palette in the memory of the GS. GUESS: the name */
+
 #endif

@@ -1,5 +1,6 @@
 #include <new>
 #include "IK.h"
+#include "classCFILTER_TAG.h"
 #include "cCamera.h"
 #include "cHeap.h"
 #include "cModel.h"
@@ -20,6 +21,7 @@
 #include "Quaternion.h"
 #include "range.h"
 #include "Sys.h"
+#include "texture.h"
 #include "tim2.h"
 #include "worldLight.h"
 
@@ -32,6 +34,15 @@ struct VU_PRG {
 f32 V1001[4] = {1.0f, 0.0f, 0.0f, 1.0f};
 f32 V0101[4] = {0.0f, 1.0f, 0.0f, 1.0f};
 f32 V0011[4] = {0.0f, 0.0f, 1.0f, 1.0f};
+
+/* the matrices and palettes that the drawing of a frame works with */
+u8 FilClutLevel[256] __attribute__((aligned(128)));
+u8 FilClutWork[256];
+u32 FilClut[256];
+u32 FilClutLow[256];
+f32 CamClipMtx[4][4];
+f32 ScreenMtx[4][4];
+u32 FilClutCsm[256] __attribute__((aligned(16)));
 
 /* Two pieces for each program: the code, and the commands behind it that start it.
    GUESS: the names; the number is the place in VuPrgTbl, cModel::PRG_... says what it does */
@@ -351,13 +362,13 @@ void Trans_Clipmatrix_set() {
     sceVu0CopyMatrix(CamClipMtx, CamWork()->m_ClipMtx);
     sceVu0InversMatrix(ScreenMtx, CamClipMtx);
     sceVu0UnitMatrix(ScreenMtx);
-    ScreenMtx.m[0][0] = dist * scaleX * w / zNear;
-    ScreenMtx.m[1][1] = dist * scaleY * h / zNear;
-    ScreenMtx.m[2][2] = (zMin + maxW) * 0.5f;
-    ScreenMtx.m[3][0] = center;
-    ScreenMtx.m[3][1] = center;
-    ScreenMtx.m[3][2] = (z + maxW) * 0.5f;
-    ScreenMtx.m[3][3] = maxW;
+    ScreenMtx[0][0] = dist * scaleX * w / zNear;
+    ScreenMtx[1][1] = dist * scaleY * h / zNear;
+    ScreenMtx[2][2] = (zMin + maxW) * 0.5f;
+    ScreenMtx[3][0] = center;
+    ScreenMtx[3][1] = center;
+    ScreenMtx[3][2] = (z + maxW) * 0.5f;
+    ScreenMtx[3][3] = maxW;
 }
 
 /* The fog between two depths, for the program that draws the mesh. GUESS: the names */

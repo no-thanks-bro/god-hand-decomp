@@ -9,12 +9,12 @@
 #include "vec.h"
 
 cVec s_Sample; /* GUESS: the name */
-extern bool s_IsUsed; /* an effect of this kind has moved */
-extern bool s_IsVisible; /* the light is not behind anything */
-extern f32 s_Alpha;
-extern u16 s_Depth;
-extern int s_SampleNum; /* so many places around the light are looked at, too */
-extern u16 s_DepthBuf[16];
+static bool s_IsUsed; /* an effect of this kind has moved */
+static bool s_IsVisible = false; /* the light is not behind anything */
+static f32 s_Alpha = 0.0f;
+static u16 s_Depth;
+static int s_SampleNum; /* so many places around the light are looked at, too */
+static u16 s_DepthBuf[16] __attribute__((aligned(16)));
 /* the same variable for code that reads members again behind it. GUESS: the name */
 inline int &SampleNum() { return s_SampleNum; }
 

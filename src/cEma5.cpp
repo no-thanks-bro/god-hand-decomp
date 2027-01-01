@@ -16,9 +16,9 @@
 #include "motion.h"
 #include "mtx.h"
 #include "rnd.h"
+#include "setScrollFlagScrollLayer.h"
 #include "stageData.h"
 
-int GetEm00CharIndex(eObjId fileId, eObjId id);
 
 static void (cEma5::*R0_tbl[])() = {
     &cEma5::R0_move,

@@ -3,10 +3,10 @@
 #include "cMovie.h"
 #include "Sys.h"
 #include "display.h"
+#include "main.h"
 #include "memory.h"
 #include "string.h"
 
-extern volatile int TimerReset; /* 1: the interrupt of the picture sets the counter of timer 0 to 0, once */
 
 cMovie Movie;
 

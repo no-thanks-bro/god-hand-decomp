@@ -302,4 +302,6 @@ struct MessScript {
     int m_CamStop;          /* 0xB8 */
 };
 
+extern MessScript MessScriptEmpty; /* what a script is set to before its use. GUESS: the name */
+
 #endif

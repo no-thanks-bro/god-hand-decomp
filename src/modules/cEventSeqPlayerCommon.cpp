@@ -1,7 +1,7 @@
 #include "cEventSeqPlayer.h"
 #include "cScenario.h"
+#include "string.h"
 
-extern "C" char *strcpy(char *, const char *);
 
 void cEventSeqPlayerCommon::setName(char *name) {
     strcpy(m_Name, name);

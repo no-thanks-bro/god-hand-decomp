@@ -11,6 +11,7 @@
 #include "cE3.h"
 #include "cEvent.h"
 #include "cFont.h"
+#include "cGame.h"
 #include "cIDManager.h"
 #include "cMc.h"
 #include "cMessage.h"
@@ -30,12 +31,14 @@
 #include "dbObj.h"
 #include "display.h"
 #include "eekernel.h"
+#include "esp19.h"
 #include "gp.h"
 #include "include_asm.h"
 #include "libdma.h"
 #include "libgraph.h"
 #include "memory.h"
 #include "mesh.h"
+#include "moji.h"
 #include "packet.h"
 #include "pad.h"
 #include "rnd.h"
@@ -111,7 +114,7 @@ u8 DISPLAY_PSM = SCE_GS_PSMCT32;
 u8 DISPLAY_UNUSED = 1; /* not used */
 u32 FLICKER_RATE = 0x40; /* how much of a line is its own colour, 0x80: all; the rest comes from its neighbours */
 u32 FLICKER_OFS = 16;    /* the distance of the neighbours in sixteenths of a line */
-volatile int TimerReset = 0; /* 1: the interrupt of the picture sets the counter of timer 0 to 0, once */
+volatile int TimerReset = 0;
 u8 FIELD_OFS = 8;        /* how much lower the second half picture lies, in sixteenths of a line */
 
 cTaskManager GlobalTask;
@@ -151,8 +154,6 @@ void clearVram();
 void LoadCoreTask();
 void LoadPlayerTask();
 void drawScaledPicture();
-void initMoji();
-void gameTask();
 
 void swapDisplayEnd(); /* GUESS: the name; it does nothing */
 /* GUESS: the names of the five; they do nothing */
@@ -161,9 +162,6 @@ void bootStep2();
 void bootStep3();
 void bootStep4();
 void bootStep5();
-void execFilter();
-void checkEsp19Light();
-bool isEsp19Used();
 
 int main() {
     cSys *pSys;

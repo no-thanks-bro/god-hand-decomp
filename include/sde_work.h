@@ -3,6 +3,7 @@
 
 /* the work of the driver, in the order of the memory */
 
+#include "cAdx.h"
 #include "sde_ssq.h"
 #include "sde_system.h"
 
@@ -33,5 +34,6 @@ extern SDE_STR_WORK Sde_str_work[SDE_STR_MAX];
 extern SDE_SSQ_HED Sde_ssq_hed[SDE_SSQ_BLK_MAX];
 extern SDE_SSQ_REQ Sde_ssq_req[SDE_SSQ_REQ_MAX];
 extern SDE_SSQ_WORK Sde_ssq_work[SDE_SSQ_MAX];
+extern SDE_LONG_HED *Sde_long_hed[SDE_LONG_BLK_MAX];
 
 #endif

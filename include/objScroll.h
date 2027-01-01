@@ -55,4 +55,9 @@ public:
 
 void setScrollFlagScrollLayer(u32 layer, objScroll::ScrollFlags flag, bool on); /* all pieces of the layer */
 
+/* counters of a frame. GUESS: the names */
+extern int UnusedTransWork;  /* set to 0 before each Trans, never read */
+extern int g_ScrollUnused;   /* nothing uses it */
+extern int g_ScrollMoveNum;  /* the pieces that were moved */
+
 #endif

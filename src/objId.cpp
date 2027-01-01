@@ -1,4 +1,5 @@
 #include "objId.h"
+#include "rnd.h"
 #include "Sys.h"
 
 /* GUESS: the name; by eSysFile */
@@ -21,7 +22,8 @@ static char HexDigit[] = "0123456789abcdef";
 char NullIdText[8] = "";
 char ObjIdText[] = "0-0000";
 
-static f32 UnitTable[4][4] = {
+/* GUESS: the name */
+f32 UnitMtx[4][4] = {
     { 1.0f, 0.0f, 0.0f, 0.0f },
     { 0.0f, 1.0f, 0.0f, 0.0f },
     { 0.0f, 0.0f, 1.0f, 0.0f },
@@ -29,8 +31,10 @@ static f32 UnitTable[4][4] = {
 };
 
 cSys Sys;
-const cMatrix ZeroMat(UnitTable);
+const cMatrix ZeroMat(UnitMtx);
 const cVec ZeroVec(0.0f, 0.0f, 0.0f);
+u32 RndSeed;
+u32 RndSeed2;
 
 int FileNoFromObjId(eObjId id) {
     int group = id & 0xFF00;

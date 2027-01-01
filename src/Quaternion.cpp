@@ -15,6 +15,8 @@
 #include "motion_math.h"
 #include "mtx.h"
 #include "range.h"
+#include "seqData.h"
+#include "turn.h"
 
 /* How the keys of a track are kept. A key has the number of the frame, the value and how fast the value changes in front of and behind it.
    GUESS: the names of these types and of their members */
@@ -80,9 +82,6 @@ enum { /* MOTION_TRACK::m_No of the motion itself, m_PartsNo -1 */
     TRACK_SIZE_X, TRACK_SIZE_Y, TRACK_SIZE_Z
 };
 
-f32 Ang_mult_late(f32 ang, f32 dest, f32 rate);
-void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq);
-int isSeqData(SEQ_DATA_HEADER_1 *seq);
 
 void resetMotionPose(cObjBase *obj);
 void calcMotion(cObjBase *obj);

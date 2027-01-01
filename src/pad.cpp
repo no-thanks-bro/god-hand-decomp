@@ -6,9 +6,9 @@
 #include "stdio.h"
 #include "string.h"
 #include "Sys.h"
+#include "turn.h"
 #include "vec.h"
 
-f32 Diff_theta(f32 to, f32 from); /* GUESS: the name; to - from, between -PI and PI */
 
 /* GUESS: the names. A record that is played in place of the first controller */
 struct REPLAY {

@@ -5,4 +5,3 @@ main,0x14ec88,R1_motionMove__8cObjBase,ours
 main,0x14ed60,R1_motionMoveRot__8cObjBase,ours
 main,0x14ee60,R1_motionFix__8cObjBase,ours
 main,0x14fa60,addNullSpeedDir__8cObjBaseff,ours
-main,0x61a920,KageDir,ours

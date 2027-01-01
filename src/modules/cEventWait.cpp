@@ -1,6 +1,6 @@
 #include "cEventWait.h"
+#include "main.h"
 
-void SetEventFrame(int frame);
 
 void cEventWait::initPlay() {
     mappingSeq("WAIT");

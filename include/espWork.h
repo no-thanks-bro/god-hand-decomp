@@ -713,6 +713,11 @@ int calcDepthOffset(const cMatrix &mtx, const cVec &pos, f32 offset, int *pZ, f3
 
 extern int g_iObjCnt; /* 0x3C3BB8 ? */
 extern int g_EspMaxZ; /* 0x3C3BBC the depth that is farthest away. GUESS: the name */
+/* for the sprite that is being drawn. GUESS: the names */
+extern sceVu0FVECTOR g_EspCenter;    /* 0x61B700 its middle on the screen */
+extern sceVu0FVECTOR g_EspOrigin;    /* 0x61B710 */
+extern sceVu0FVECTOR g_EspPlace[4];  /* 0x61B720 its corners: around the middle, then on the screen */
+extern sceVu0IVECTOR g_EspCorner[4]; /* 0x61B760 the place of each corner on the screen */
 extern u16 *g_pEspGifTag; /* 0x61B7A0 the open GIF tag of a packet, or 0. GUESS: the names of both */
 extern f32 g_EspCornerQ[4]; /* 0x61B7A8 1 / w of the four corners */
 

@@ -14,7 +14,6 @@
 #include "rnd.h"
 #include "texture.h"
 
-void VanishEffect(cObj *pOwner, int ownerId, int mode, u8 frame);
 
 cOm59::cOm59() {
     m_ArmFlag = 0;

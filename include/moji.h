@@ -11,4 +11,6 @@ void printf(int x, int y, int color, int type, const char *format, ...);
 void DebugPrintf(s16 x, s16 y, int color, const char *format, ...);
 void Moji_size_set(u8 width, u8 height); /* 0: the usual size */
 
+void initMoji();
+
 #endif

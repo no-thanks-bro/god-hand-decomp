@@ -14,10 +14,9 @@
 #include "sif.h"
 #include "sifrpc.h"
 #include "stdio.h"
+#include "stdlib.h"
 #include "string.h"
 
-extern "C" void exit(int code);
-extern "C" void resetVif0(); /* GUESS: the name; also the vector unit VU0 */
 
 classPAD_WORK g_ps2;
 

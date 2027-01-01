@@ -18,4 +18,7 @@ public:
     /* size 0x2C0 or more */
 };
 
+void checkEsp19Light(); /* looks at the depths of the picture: is the light behind something? GUESS: the names of both */
+bool isEsp19Used();     /* an effect of this kind has moved */
+
 #endif

@@ -36,6 +36,7 @@ struct SDE_LONG_HED {
 };
 
 enum {
+    SDE_LONG_BLK_MAX = 50, /* GUESS: two more than SDE_ISS_BLK_MAX, by the room in the memory */
     SDE_LONG_AFS = 0x82 /* number of the AFS file with the long sounds of block 0 */
 };
 
@@ -180,6 +181,5 @@ protected:
 };                                 /* 0x80: virtual table */
 
 extern cAdx Sde_player[];
-extern SDE_LONG_HED *Sde_long_hed[]; /* one for each block */
 
 #endif

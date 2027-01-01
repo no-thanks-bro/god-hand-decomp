@@ -26,6 +26,7 @@ SDE_STR_WORK Sde_str_work[SDE_STR_MAX];
 SDE_SSQ_HED Sde_ssq_hed[SDE_SSQ_BLK_MAX];
 SDE_SSQ_REQ Sde_ssq_req[SDE_SSQ_REQ_MAX];
 SDE_SSQ_WORK Sde_ssq_work[SDE_SSQ_MAX];
+SDE_LONG_HED *Sde_long_hed[SDE_LONG_BLK_MAX];
 
 int (*Sde_ssq_cmd[SDE_SSQ_CMD::CMD_MAX])(SDE_SSQ_WORK *, SDE_SSQ_NOTE *) = {
     SdeSsqCmdNop,

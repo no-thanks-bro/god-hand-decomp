@@ -15,7 +15,7 @@
 
 static int WaitKeyCount = 0;
 static cCamera SaveCam; /* the camera of the game while the message has its own */
-MessScript MessScriptEmpty; /* what a script is set to before its use */
+MessScript MessScriptEmpty;
 
 void MessScript::move() {
     switch (m_State) {

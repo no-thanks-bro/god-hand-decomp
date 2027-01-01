@@ -69,4 +69,6 @@ public:
 
 extern cGame Game;
 
+void gameTask(); /* the game itself, one turn for each frame */
+
 #endif

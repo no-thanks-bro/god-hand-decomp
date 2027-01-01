@@ -153,5 +153,6 @@ extern cSubScr *SubScr;
 inline cSubScr *&getSubScr() { return SubScr; } /* GUESS: the name */
 
 void Trans(); /* draws everything */
+void execFilter(); /* the filters of the finished picture. GUESS: the name */
 
 #endif

@@ -155,9 +155,6 @@ void cObjBase::KageInit(GP_KAGE_WORK *work, _COBJBASE_SHADOWDATA *data) {
     }
 }
 
-/* From here the light falls on the shadow of a man; nothing sets it. GUESS: the name */
-extern cVec KageDir;
-
 static inline cVec lerp(const cVec &a, const cVec &b, f32 rate) { return a + (b - a) * rate; }
 
 void cObjBase::KageDraw() {
@@ -182,7 +179,7 @@ void cObjBase::KageDraw() {
     f32 sizeOld;
     Quaternion rotOld;
     Quaternion rot(V0001[0], V0001[1], V0001[2], V0001[3]);
-    cVec dir = KageDir.normalize();
+    cVec dir = World_light_work.m_ShadowDir.normalize();
     f32 scale = sqrtf(m_Scale.magnitudeSq());
     f32 length = scale * 1.3f;
     int isSimple = !(m_BaseFlag & BASE_SHADOW_PARTS) && (CamWork()->m_Pos - *m_pPos).magnitudeSq() >= 100.0f ? 1 : 0;

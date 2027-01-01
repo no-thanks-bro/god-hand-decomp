@@ -190,4 +190,10 @@ public:
 
 extern classCFILTER_TAG cFilter_tag;
 
+/* palettes of the filters. GUESS: the names */
+extern u8 FilClutLevel[256]; /* 0 to 255 without the multiples of 8 */
+extern u8 FilClutWork[256];  /* the place of each number in FilClutLevel */
+extern u32 FilClut[256];     /* the palette that Fil_clut_set fills */
+extern u32 FilClutLow[256];
+
 #endif

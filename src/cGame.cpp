@@ -53,6 +53,7 @@
 #include "main.h"
 #include "memory.h"
 #include "mesh.h"
+#include "objScroll.h"
 #include "moji.h"
 #include "pl00.h"
 #include "scroll_set.h"
@@ -75,7 +76,9 @@ struct ROOM_HEAP_TBL {
 void searchEnvData();
 
 cCamera *pCamWork;
-int UnusedTransWork; /* set to 0 before each Trans, never read */
+int UnusedTransWork;
+int g_ScrollUnused;
+int g_ScrollMoveNum;
 cGame Game;
 cCollisionScroll g_CollScr;
 

@@ -7,6 +7,7 @@ extern "C" {
 #endif
 
 float asinf(float x);
+float atanf(float x);
 float cosf(float x);
 float expf(float x);
 float sinf(float x);

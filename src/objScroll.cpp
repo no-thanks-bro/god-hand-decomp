@@ -12,8 +12,7 @@
 #include "setScrollFlagScrollLayer.h"
 #include "texture.h"
 
-/* GUESS: the names; the pieces that were moved in this frame */
-extern int g_ScrollMoveNum;
+/* GUESS: the name */
 inline int &ScrollMoveNum() { return g_ScrollMoveNum; }
 
 int objScroll::Initialize() {

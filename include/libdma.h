@@ -14,6 +14,7 @@ extern "C" {
 int sceDmaReset(int mode);
 int sceDmaSync(sceDmaChan *d, int mode, int timeout);
 void sceDmaSend(sceDmaChan *d, void *tag);
+void resetVif0(); /* GUESS: the name; also the vector unit VU0 */
 }
 
 #endif

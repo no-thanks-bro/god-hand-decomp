@@ -3,6 +3,7 @@
 #include <string.h>
 
 cAdxTest *Sde_adx_test = 0;
+sdeTestMenu Sde_test_menu;
 
 void SdeTestMenuInit() {
     sdeTestMenu *menu = &Sde_test_menu;

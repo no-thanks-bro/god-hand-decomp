@@ -21,8 +21,8 @@ enum {
     WEIGHT_USUAL = 25
 };
 
-extern int s_Offset[WEIGHT_MAX]; /* how far each copy is moved */
-extern f32 s_Weight[WEIGHT_MAX]; /* how strong it is, all together 1 */
+static int s_Offset[WEIGHT_MAX]; /* how far each copy is moved */
+static f32 s_Weight[WEIGHT_MAX]; /* how strong it is, all together 1 */
 
 /* GUESS: the names of all below */
 struct GLOW_QUAD {

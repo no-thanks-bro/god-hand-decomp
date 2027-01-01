@@ -16,6 +16,8 @@ enum {
 
 /* GUESS: the names of all but _Create, _GetAdxt, _GetNum... and _SetLpSw, by their use */
 extern "C" {
+void AIXP_Init();   /* GUESS: the names of both, by their use */
+void AIXP_Finish();
 AIXP AIXP_Create(int maxntr, int maxnch, void *work, int size);   /* makes a player */
 void AIXP_Destroy(AIXP aixp);                                     /* removes it */
 void AIXP_StartFname(AIXP aixp, const char *fname, void *atr);      /* starts a file */

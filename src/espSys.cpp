@@ -3,6 +3,7 @@
 #include <string.h>
 #include "espSys.h"
 #include "stageData.h"
+#include "effEvent.h"
 #include "espEmitter.h"
 #include "espWork.h"
 #include "cPlBase.h"
@@ -12,7 +13,6 @@
 #include "Sys.h"
 #include "bit.h"
 
-cObj *getEventObjPtr(u32 id);
 
 espSys EspSys;
 cEspModel EspModel;

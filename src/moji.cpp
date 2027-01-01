@@ -1,5 +1,6 @@
 #include <new>
 #include <stdarg.h>
+#include <stdio.h>
 #include "moji.h"
 #include "Sys.h"
 #include "bit.h"
@@ -9,7 +10,6 @@
 #include "libgraph.h"
 #include "memory.h"
 
-extern "C" int vsprintf(char *text, const char *format, va_list args);
 
 /* the letters lie in a picture of 256 by 32 points, 32 beside each other */
 struct MOJI_WORK {

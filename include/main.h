@@ -20,6 +20,8 @@ enum {
 extern u32 *PlFile[PL_FILE_NUM];
 extern const PL_FILE_TBL *PlFileTbl;
 
+extern volatile int TimerReset; /* 1: the interrupt of the picture sets the counter of timer 0 to 0, once */
+
 /* How long the parts of a frame took, in counts of T1; most count with the sign changed. GUESS: the names */
 extern int SyncTime;       /* from the last picture until the next one was ready */
 extern int UnusedTime1[2]; /* nothing uses these in this version */

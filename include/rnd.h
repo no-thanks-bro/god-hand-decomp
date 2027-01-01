@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-/* They lie among the variables that all files share. */
+/* They stand in objId.cpp. */
 extern u32 RndSeed;  /* of Rnd() */
 extern u32 RndSeed2; /* of fRnd() */
 
