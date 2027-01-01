@@ -11,12 +11,12 @@
 | r501 `Move`, `MoveScroll` (1,224 bytes) | a remainder in five instructions; two of them never come from the compiler, so something was written by hand, but not that it was all five. With a helper of five both match. Refuted twice on conditions 1 and 4, about 50,000 versions tried, causes read in the compiler: no more search by spelling | last section of `asm_conv_review.md` |
 
 **The user, 1 January 2027:** "The only acceptable outcome is 100% matching decomp", as many agents and as much time as needed; the technical decisions are the main session's. They also asked whether assembly only to reach 100% would break the rule: yes, and it is not done. `CLAUDE.md` §4 holds as it is.
-The compiler stays the original one as long as its terms are not met (many functions of different files). Six marked places in six files now point to rules 1 and 2 (`odd_forms.md`), none outside of `cGameObj.cpp` to the one of `sort()`. **The honest ways are used up for all nine (1 January 2027). Asked, no answer yet:** (1) may the changed copy of the compiler (E) be used for all C++ files although its proof comes from one file only, (2) may the helper of five instructions go into r501 although it is not certain that the block was all hand-written. 100% needs both, each bends a rule of `CLAUDE.md` §4. Until the user says yes nothing of it is done.
+The compiler stays the original one as long as its terms are not met (many functions of different files). Six marked places in six files now point to rules 1 and 2 (`odd_forms.md`), none outside of `cGameObj.cpp` to the one of `sort()`. **Decided by the user on 1 January 2027: both exceptions are allowed** (`CLAUDE.md` §9): the copy of the compiler without `extzv` for all C++ files, and `fpuRemainder` in r501. Lane 5 prepares the compiler, lane 2 r501; the main session lands both, `README.md` names them.
 `setTransImage` is in `src/` with its mark (`u64` result, a `void` declaration inside its caller): C++ without assembly, decided by the main session.
 
 **Next steps**
 1. "continue": `tools/lane.sh status`, then the parts of `process/queue.md`.
-2. The nine functions wait for the user's answer. If it is yes: `no_extzv.py` and `stl_sort.md` for the compiler, the parked files of r501 for the helper, `README.md` names both openly, then a check from scratch.
+2. Both exceptions in, then `tools/verify.sh --clean`, then the finish.
 3. Names and review go on beside it (`names.md`, `review.md`, `odd_forms.md`: about 40 marked places).
 4. The finish: `process/leads/finish.md` (tried again on 1 January in a fresh clone; not tried: the download of the compiler, `dk.sh --build`, Linux), `process/playbook.md` §7.
 

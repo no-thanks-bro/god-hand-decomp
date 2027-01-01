@@ -112,3 +112,7 @@ without being asked. No questions about small technical matters.
 
 - 1 January 2027, until the goal is reached: "The only acceptable outcome is 100% matching decomp. Keep going and don't stop until we have reached that." As many agents, as much time and as many rounds
   as needed. The main session makes the technical decisions, also the one about the compiler (asked and handed over the same day). §4 stays as it is: 100% counts only with the strict check.
+- 1 January 2027, two exceptions to §4, allowed by the user after both costs were explained ("the goal is reaching 100%", "Okay, let's do it"). They hold for these two cases only; §4 stays in force for everything else:
+  1. the copy of build 1.36 that does not use the pattern `extzv` (two bytes) compiles all C++ files, although the proof comes from one file (`sort()` in `cGameObj.cpp`);
+  2. the helper `fpuRemainder` (five instructions) in r501 `Move` and `MoveScroll`, although it is certain only for two of the five that they were written by hand.
+  `README.md` names both openly, with what is not proven.
