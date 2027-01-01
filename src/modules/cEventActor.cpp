@@ -25,15 +25,6 @@
 #include "setScrollFlagScrollLayer.h"
 #include "string.h"
 
-/* the names of the kinds of hanging in cObjSimple::m_ParentType. GUESS: the names */
-enum eParentType {
-    PARENT_TYPE_1 = 1,
-    PARENT_TYPE_2 = 2,
-    PARENT_TYPE_3 = 3,
-    PARENT_TYPE_4 = 4,
-    PARENT_TYPE_5 = 5 /* the whole model, no single part */
-};
-
 /* one part of an object becomes the parent of a part of another one */
 static int linkParts(cObjBase *pParent, int parentNo, cObjBase *pObj, int no) {
     if (pParent && pObj) {
@@ -59,9 +50,11 @@ static int linkType2(cObjBase *pParent, cObjSimple *pObj) {
     if (!pObj || !pParent) {
         return 0;
     }
-    if (linkParts(pParent, MAN_CHEST, pObj, 0) && linkParts(pParent, MAN_NECK, pObj, 1) && linkParts(pParent, MAN_HEAD, pObj, 2)) {
+    if (linkParts(pParent, MAN_CHEST, pObj, cObjSimple::HEAD_CHEST) &&
+        linkParts(pParent, MAN_NECK, pObj, cObjSimple::HEAD_NECK) &&
+        linkParts(pParent, MAN_HEAD, pObj, cObjSimple::HEAD_HEAD)) {
         pObj->SetParentInfo(pParent, -1, ZeroVec, ZeroVec);
-        pObj->m_ParentType = PARENT_TYPE_2;
+        pObj->m_ParentType = cObjSimple::PARENT_HEAD;
         return 1;
     }
     return 0;
@@ -71,10 +64,12 @@ static int linkType1(cObjBase *pParent, cObjSimple *pObj) {
     if (!pObj || !pParent) {
         return 0;
     }
-    if (linkParts(pParent, MAN_FOREARM_L, pObj, 0) && linkParts(pParent, MAN_HAND_L, pObj, 1) && linkParts(pParent, MAN_FOREARM_R, pObj, 17) &&
-        linkParts(pParent, MAN_HAND_R, pObj, 18)) {
+    if (linkParts(pParent, MAN_FOREARM_L, pObj, cObjSimple::HANDS_FOREARM_L) &&
+        linkParts(pParent, MAN_HAND_L, pObj, cObjSimple::HANDS_HAND_L) &&
+        linkParts(pParent, MAN_FOREARM_R, pObj, cObjSimple::HANDS_FOREARM_R) &&
+        linkParts(pParent, MAN_HAND_R, pObj, cObjSimple::HANDS_HAND_R)) {
         pObj->SetParentInfo(pParent, -1, ZeroVec, ZeroVec);
-        pObj->m_ParentType = PARENT_TYPE_1;
+        pObj->m_ParentType = cObjSimple::PARENT_HANDS;
         return 1;
     }
     return 0;
@@ -84,9 +79,10 @@ static int linkType3(cObjBase *pParent, cObjSimple *pObj) {
     if (!pObj || !pParent) {
         return 0;
     }
-    if (linkParts(pParent, MAN_FOREARM_R, pObj, 0) && linkParts(pParent, MAN_HAND_R, pObj, 1)) {
+    if (linkParts(pParent, MAN_FOREARM_R, pObj, cObjSimple::HAND_R_FOREARM) &&
+        linkParts(pParent, MAN_HAND_R, pObj, cObjSimple::HAND_R_HAND)) {
         pObj->SetParentInfo(pParent, -1, ZeroVec, ZeroVec);
-        pObj->m_ParentType = PARENT_TYPE_3;
+        pObj->m_ParentType = cObjSimple::PARENT_HAND_R;
         return 1;
     }
     return 0;
@@ -97,7 +93,7 @@ static int linkType5(cObjBase *pParent, cObjSimple *pObj) {
         return 0;
     }
     pObj->SetParentInfo(pParent, -1, ZeroVec, ZeroVec);
-    pObj->m_ParentType = PARENT_TYPE_5;
+    pObj->m_ParentType = cObjSimple::PARENT_WHOLE;
     return 1;
 }
 
@@ -896,29 +892,29 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
             pChild = CreateEventObj(OBJ_ID_EL0D, OBJ_ID_NONE);
             if (pChild) {
                 if (pChild->Initialize()) {
-                    if (!linkParts(pWork->m_pObj, MAN_CHEST, (cObjBase *)pChild, 0)) {
+                    if (!linkParts(pWork->m_pObj, MAN_CHEST, (cObjBase *)pChild, cObjSimple::SHOULDERS_CHEST)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, MAN_COLLAR_R, (cObjBase *)pChild, 1)) {
+                    if (!linkParts(pWork->m_pObj, MAN_COLLAR_R, (cObjBase *)pChild, cObjSimple::SHOULDERS_COLLAR_R)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, 6, (cObjBase *)pChild, 2)) {
+                    if (!linkParts(pWork->m_pObj, MAN_COLLAR_R_2, (cObjBase *)pChild, cObjSimple::SHOULDERS_COLLAR_R_2)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, MAN_SHOULDER_R, (cObjBase *)pChild, 3)) {
+                    if (!linkParts(pWork->m_pObj, MAN_SHOULDER_R, (cObjBase *)pChild, cObjSimple::SHOULDERS_SHOULDER_R)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, MAN_COLLAR_L, (cObjBase *)pChild, 4)) {
+                    if (!linkParts(pWork->m_pObj, MAN_COLLAR_L, (cObjBase *)pChild, cObjSimple::SHOULDERS_COLLAR_L)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, 12, (cObjBase *)pChild, 5)) {
+                    if (!linkParts(pWork->m_pObj, MAN_COLLAR_L_2, (cObjBase *)pChild, cObjSimple::SHOULDERS_COLLAR_L_2)) {
                         break;
                     }
-                    if (!linkParts(pWork->m_pObj, MAN_SHOULDER_L, (cObjBase *)pChild, 6)) {
+                    if (!linkParts(pWork->m_pObj, MAN_SHOULDER_L, (cObjBase *)pChild, cObjSimple::SHOULDERS_SHOULDER_L)) {
                         break;
                     }
                     ((cObjSimple *)pChild)->SetParentInfo(pWork->m_pObj, -1, ZeroVec, ZeroVec);
-                    ((cObjSimple *)pChild)->m_ParentType = PARENT_TYPE_4;
+                    ((cObjSimple *)pChild)->m_ParentType = cObjSimple::PARENT_SHOULDERS;
                     pChild->m_OtOffset = -3;
                     pWork->m_ChildId = OBJ_ID_EL0D;
                     pWork->m_pChild = pChild;

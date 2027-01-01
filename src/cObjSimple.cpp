@@ -329,9 +329,9 @@ void cObjSimple::moveBust() {
     }
 }
 
-/* Part 27 is not a joint: its angles, in steps of 10 degrees, are the numbers of the two hands that are shown */
+/* This part is not a joint: its angles, in steps of 10 degrees, are the numbers of the two hands that are shown */
 void cObjSimple::moveHands() {
-    cParts *pParts = getParts(27);
+    cParts *pParts = getParts(MAN_CAMERA_EYE);
     if (pParts) {
         f32 right = pParts->m_Rot.x;
         f32 left = pParts->m_Rot.z;
@@ -389,52 +389,52 @@ void cObjSimple::moveParent() {
     }
     m_Rot = m_pParent->m_Rot;
     switch (m_ParentType) {
-    case 0:
+    case PARENT_NONE:
         break;
-    case 1:
-        *getParts(0)->m_pLocalPos = V0001;
-        *getParts(1)->m_pLocalPos = V0001;
-        getParts(0)->m_JointPos = V0001;
-        getParts(1)->m_JointPos = V0001;
-        *getParts(17)->m_pLocalPos = V0001;
-        *getParts(18)->m_pLocalPos = V0001;
-        getParts(17)->m_JointPos = V0001;
-        getParts(18)->m_JointPos = V0001;
+    case PARENT_HANDS:
+        *getParts(HANDS_FOREARM_L)->m_pLocalPos = V0001;
+        *getParts(HANDS_HAND_L)->m_pLocalPos = V0001;
+        getParts(HANDS_FOREARM_L)->m_JointPos = V0001;
+        getParts(HANDS_HAND_L)->m_JointPos = V0001;
+        *getParts(HANDS_FOREARM_R)->m_pLocalPos = V0001;
+        *getParts(HANDS_HAND_R)->m_pLocalPos = V0001;
+        getParts(HANDS_FOREARM_R)->m_JointPos = V0001;
+        getParts(HANDS_HAND_R)->m_JointPos = V0001;
         break;
-    case 2:
-        *getParts(0)->m_pLocalPos = V0001;
-        *getParts(1)->m_pLocalPos = V0001;
-        *getParts(2)->m_pLocalPos = V0001;
-        getParts(0)->m_JointPos = V0001;
-        getParts(1)->m_JointPos = V0001;
-        getParts(2)->m_JointPos = V0001;
+    case PARENT_HEAD:
+        *getParts(HEAD_CHEST)->m_pLocalPos = V0001;
+        *getParts(HEAD_NECK)->m_pLocalPos = V0001;
+        *getParts(HEAD_HEAD)->m_pLocalPos = V0001;
+        getParts(HEAD_CHEST)->m_JointPos = V0001;
+        getParts(HEAD_NECK)->m_JointPos = V0001;
+        getParts(HEAD_HEAD)->m_JointPos = V0001;
         break;
-    case 3:
-        *getParts(0)->m_pLocalPos = V0001;
-        *getParts(1)->m_pLocalPos = V0001;
-        getParts(0)->m_JointPos = V0001;
-        getParts(1)->m_JointPos = V0001;
+    case PARENT_HAND_R:
+        *getParts(HAND_R_FOREARM)->m_pLocalPos = V0001;
+        *getParts(HAND_R_HAND)->m_pLocalPos = V0001;
+        getParts(HAND_R_FOREARM)->m_JointPos = V0001;
+        getParts(HAND_R_HAND)->m_JointPos = V0001;
         m_pParent->setMeshDisplay("RH_00", false);
         m_pParent->setMeshDisplay("RH_01", false);
         m_pParent->setMeshDisplay("RH_02", false);
         break;
-    case 4:
-        *getParts(0)->m_pLocalPos = V0001;
-        *getParts(1)->m_pLocalPos = V0001;
-        *getParts(2)->m_pLocalPos = V0001;
-        *getParts(3)->m_pLocalPos = V0001;
-        *getParts(4)->m_pLocalPos = V0001;
-        *getParts(5)->m_pLocalPos = V0001;
-        *getParts(6)->m_pLocalPos = V0001;
-        getParts(0)->m_JointPos = V0001;
-        getParts(1)->m_JointPos = V0001;
-        getParts(2)->m_JointPos = V0001;
-        getParts(3)->m_JointPos = V0001;
-        getParts(4)->m_JointPos = V0001;
-        getParts(5)->m_JointPos = V0001;
-        getParts(6)->m_JointPos = V0001;
+    case PARENT_SHOULDERS:
+        *getParts(SHOULDERS_CHEST)->m_pLocalPos = V0001;
+        *getParts(SHOULDERS_COLLAR_R)->m_pLocalPos = V0001;
+        *getParts(SHOULDERS_COLLAR_R_2)->m_pLocalPos = V0001;
+        *getParts(SHOULDERS_SHOULDER_R)->m_pLocalPos = V0001;
+        *getParts(SHOULDERS_COLLAR_L)->m_pLocalPos = V0001;
+        *getParts(SHOULDERS_COLLAR_L_2)->m_pLocalPos = V0001;
+        *getParts(SHOULDERS_SHOULDER_L)->m_pLocalPos = V0001;
+        getParts(SHOULDERS_CHEST)->m_JointPos = V0001;
+        getParts(SHOULDERS_COLLAR_R)->m_JointPos = V0001;
+        getParts(SHOULDERS_COLLAR_R_2)->m_JointPos = V0001;
+        getParts(SHOULDERS_SHOULDER_R)->m_JointPos = V0001;
+        getParts(SHOULDERS_COLLAR_L)->m_JointPos = V0001;
+        getParts(SHOULDERS_COLLAR_L_2)->m_JointPos = V0001;
+        getParts(SHOULDERS_SHOULDER_L)->m_JointPos = V0001;
         break;
-    case 5:
+    case PARENT_WHOLE:
         break;
     }
     m_Color = m_pParent->m_Color;

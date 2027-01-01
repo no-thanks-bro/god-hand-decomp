@@ -11,11 +11,13 @@ enum eManParts {
     MAN_NECK = 3,
     MAN_HEAD = 4,
     MAN_COLLAR_R = 5,
+    MAN_COLLAR_R_2 = 6, /* between the collar and the shoulder */
     MAN_SHOULDER_R = 7,
     MAN_ELBOW_R = 8,
     MAN_FOREARM_R = 9,
     MAN_HAND_R = 10,
     MAN_COLLAR_L = 11,
+    MAN_COLLAR_L_2 = 12,
     MAN_SHOULDER_L = 13,
     MAN_ELBOW_L = 14,
     MAN_FOREARM_L = 15,

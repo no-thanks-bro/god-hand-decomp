@@ -12,10 +12,41 @@ class cDamageTake;
 class cOm59 : public cOmBase {
 public:
     enum {
-        PIECE_BEGIN = 6, /* the joints of the pieces */
+        PIECE_BEGIN = 6, /* the joints of the pieces: three fingers with three each */
         PIECE_NUM = 9,
         REACH_NUM = 3,   /* the distances to which it strikes */
         LEVEL_NUM = 6
+    };
+
+    /* the joints. GUESS: the names */
+    enum {
+        PARTS_ARM = 4, /* the last of the four long ones */
+        PARTS_HAND = 5,
+        PARTS_FINGER_TIP = 10 /* of the middle finger */
+    };
+
+    /* the files of its motions. REACH_NUM times in a row: strike, stay in the ground, pull back; and what goes with them */
+    enum {
+        DATA_STAY = 3,
+        DATA_STRIKE = 4,
+        DATA_KEEP = 5,
+        DATA_PULL = 6,
+        DATA_MOTION_STEP = 3, /* from one distance to the next */
+        DATA_SWEEP_READY = 13,
+        DATA_SWEEP = 14,
+        DATA_APPEAR = 16,
+        DATA_STRIKE_SEQ = 17,
+        DATA_PULL_SEQ = 20,
+        DATA_KEEP_SEQ = 23,
+        DATA_APPEAR_SEQ = 26,
+        DATA_STAY_SEQ = 27
+    };
+
+    /* the numbers of its effects, for KillEffect */
+    enum {
+        EFFECT_ARM = 3, /* m_EffId */
+        EFFECT_BREAK = 10,
+        EFFECT_ARM_2 = 11 /* m_EffId2 */
     };
 
     /* m_ArmFlag */

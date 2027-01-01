@@ -43,9 +43,9 @@ cOm59::~cOm59() {
             g_CollScr.release(m_pObjColl[i]);
         }
     }
-    KillEffect(this, 3, eEspEraseMode_2);
-    KillEffect(this, 11, eEspEraseMode_2);
-    KillEffect(this, 10, eEspEraseMode_2);
+    KillEffect(this, EFFECT_ARM, eEspEraseMode_2);
+    KillEffect(this, EFFECT_ARM_2, eEspEraseMode_2);
+    KillEffect(this, EFFECT_BREAK, eEspEraseMode_2);
 }
 
 int cOm59::Initialize() {
@@ -62,21 +62,21 @@ int cOm59::Initialize() {
     cVec rot(0.0f, 0.0f, 0.0f);
     m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_ENEMY);
     if (m_pDamageTake) {
-        m_TakeCollNo = m_pDamageTake->AddDamageCollBox(getParts(4)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+        m_TakeCollNo = m_pDamageTake->AddDamageCollBox(getParts(PARTS_ARM)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
         bitOn(m_pDamageTake->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         m_pDamageTake->SetDamageCollActive(false);
     }
     m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_OBJECT, this);
     if (m_pDamageGive) {
-        m_GiveCollNo = m_pDamageGive->AddDamageCollSphere(getParts(10)->m_Mtx, cVec(0.0f, 0.0f, 1.5f), 2.0f);
-        m_GiveCollBoxNo = m_pDamageGive->AddDamageCollBox(getParts(4)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
+        m_GiveCollNo = m_pDamageGive->AddDamageCollSphere(getParts(PARTS_FINGER_TIP)->m_Mtx, cVec(0.0f, 0.0f, 1.5f), 2.0f);
+        m_GiveCollBoxNo = m_pDamageGive->AddDamageCollBox(getParts(PARTS_ARM)->m_Mtx, ofs, cVec(0.0f, 0.0f, 0.0f), box);
         m_pDamageGive->m_DamageNo = DAMAGE_NO_BOMB2;
         m_pDamageGive->m_Damage = 20;
         bitOn(m_pDamageGive->m_Flag, cDamageUnit::FLAG_THROUGH_WALL);
         m_pDamageGive->SetDamageCollActive(false);
     }
     g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIXED, 1.0f);
-    g_CollSolidManage.CreateSphere(this, getParts(10)->m_Mtx, cVec(0.0f, 0.5f, 0.0f), 2.0f);
+    g_CollSolidManage.CreateSphere(this, getParts(PARTS_FINGER_TIP)->m_Mtx, cVec(0.0f, 0.5f, 0.0f), 2.0f);
     g_CollSolidManage.SetActive(this, true);
 
     cVec ofs0(0.0f, 0.0f, 10.0f);
@@ -107,10 +107,10 @@ int cOm59::Initialize() {
     bitOn(m_OmFlag, 10);
     bitOn(m_OmFlag, 12);
     if (m_EffType != eEffDataType_None && m_EffId != OBJ_ID_PL01) {
-        SetEffect(m_EffType, m_EffId, this, 0, 3, EFF_OWNER_SAME);
+        SetEffect(m_EffType, m_EffId, this, 0, EFFECT_ARM, EFF_OWNER_SAME);
     }
     if (m_EffType2 != eEffDataType_None && m_EffId2 != OBJ_ID_PL01) {
-        SetEffect(m_EffType2, m_EffId2, this, 0, 11, this);
+        SetEffect(m_EffType2, m_EffId2, this, 0, EFFECT_ARM_2, this);
     }
     setRno(this, R0_WAIT, R1_APPEAR, 0, 0);
     return 1;
@@ -180,7 +180,7 @@ void cOm59::R0_wait() {
             return;
         }
         startBlink();
-        cParts *pParts = getParts(5);
+        cParts *pParts = getParts(PARTS_HAND);
         Snd.SeCall(SE_BLK_ROOM, SE_ROOM_TRAP_HIT, *this, 0, pParts, 0, 0);
     }
     OM_FUNC R1_func[] = {
@@ -197,14 +197,14 @@ void cOm59::R0_wait() {
 void cOm59::R0_break() {
     switch (m_Rno1) {
     case BREAK_INIT: {
-        KillEffect(this, 11, eEspEraseMode_0);
-        VanishEffect(this, 3, 2, 30);
+        KillEffect(this, EFFECT_ARM_2, eEspEraseMode_0);
+        VanishEffect(this, EFFECT_ARM, 2, 30);
         cVec pos;
         pos = *getPos();
         SetEffectPos(eEffDataType_Core, eEffId_7, 0, pos, 1.0f, -1);
-        cParts *pParts = getParts(5);
+        cParts *pParts = getParts(PARTS_HAND);
         Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, *this, 0, pParts, 0, 0);
-        pParts = getParts(5);
+        pParts = getParts(PARTS_HAND);
         Snd.SeCall(SE_BLK_ROOM, SE_ROOM_TRAP_BREAK, *this, 0, pParts, 0, 0);
         setAllPiece();
         breakCommon();
@@ -276,7 +276,7 @@ void cOm59::setAllPiece() {
     for (u32 i = PIECE_BEGIN; i < PIECE_BEGIN + PIECE_NUM && m_PartsNum != i; i++) {
         setPiece(i, speed, rotSpeed);
     }
-    SetEffect(eEffDataType_Room, eEffId_0A, this, 0, 10, this);
+    SetEffect(eEffDataType_Room, eEffId_0A, this, 0, EFFECT_BREAK, this);
     m_ArmFlag |= ARM_BROKEN;
 }
 
@@ -298,8 +298,8 @@ void cOm59::setBreak() {
     }
     g_CollSolidManage.SetActive(this, false);
     m_ArmFlag |= ARM_BROKEN;
-    KillEffect(this, 3, eEspEraseMode_2);
-    KillEffect(this, 11, eEspEraseMode_2);
+    KillEffect(this, EFFECT_ARM, eEspEraseMode_2);
+    KillEffect(this, EFFECT_ARM_2, eEspEraseMode_2);
     setMeshDispFromLayer(1, false);
     setRno(this, R0_WAIT, R1_STAY, 2, 0);
 }
@@ -349,7 +349,7 @@ void cOm59::R1_stay() {
     switch (m_Rno2) {
     case 0:
         m_ArmFlag &= ~ARM_READY;
-        SetMotion(this, DATA(3), DATA(27), 10, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_STAY), DATA(DATA_STAY_SEQ), 10, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this) && (m_ArmFlag & ARM_BROKEN)) {
@@ -361,13 +361,13 @@ void cOm59::R1_stay() {
         addNullSpeed(1.0f);
         break;
     case 2:
-        setMotionInfo(this, DATA(3), 0, 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, DATA(DATA_STAY), 0, 0, 0.0f, 0.0f, 0);
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         if (m_BrokenTime++ < 300) {
             if (m_Rno3 == 0) {
-                KillEffect(this, 10, eEspEraseMode_2);
+                KillEffect(this, EFFECT_BREAK, eEspEraseMode_2);
                 m_Rno3++;
             }
         }
@@ -376,12 +376,12 @@ void cOm59::R1_stay() {
 }
 
 void cOm59::R1_strike() {
-    u32 strike[] = { DATA(4), DATA(7), DATA(10) };
-    u32 keep[] = { DATA(5), DATA(8), DATA(11) };
-    u32 pull[] = { DATA(6), DATA(9), DATA(12) };
-    u32 strikeSeq[] = { DATA(17), DATA(18), DATA(19) };
-    u32 keepSeq[] = { DATA(23), DATA(24), DATA(25) };
-    u32 pullSeq[] = { DATA(20), DATA(21), DATA(22) };
+    u32 strike[] = { DATA(DATA_STRIKE), DATA(DATA_STRIKE + DATA_MOTION_STEP), DATA(DATA_STRIKE + DATA_MOTION_STEP * 2) };
+    u32 keep[] = { DATA(DATA_KEEP), DATA(DATA_KEEP + DATA_MOTION_STEP), DATA(DATA_KEEP + DATA_MOTION_STEP * 2) };
+    u32 pull[] = { DATA(DATA_PULL), DATA(DATA_PULL + DATA_MOTION_STEP), DATA(DATA_PULL + DATA_MOTION_STEP * 2) };
+    u32 strikeSeq[] = { DATA(DATA_STRIKE_SEQ), DATA(DATA_STRIKE_SEQ + 1), DATA(DATA_STRIKE_SEQ + 2) };
+    u32 keepSeq[] = { DATA(DATA_KEEP_SEQ), DATA(DATA_KEEP_SEQ + 1), DATA(DATA_KEEP_SEQ + 2) };
+    u32 pullSeq[] = { DATA(DATA_PULL_SEQ), DATA(DATA_PULL_SEQ + 1), DATA(DATA_PULL_SEQ + 2) };
     int level = CoreSave.getGameLevel();
     int keepTime[LEVEL_NUM] = { 0, 70, 70, 40, 40, 10 };
     int readyTime[LEVEL_NUM] = { 0, 0, 3, 7, 7, 15 };
@@ -462,12 +462,12 @@ void cOm59::R1_sweep() {
     case 0:
         m_ArmFlag |= ARM_READY;
         g_CollSolidManage.SetActive(this, false);
-        SetMotion(this, DATA(13), 0, 10, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_SWEEP_READY), 0, 10, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
             m_ArmFlag &= ~ARM_READY;
-            u32 motion = DATA(14);
+            u32 motion = DATA(DATA_SWEEP);
             if (m_pDamageGive) {
                 m_pDamageGive->m_Damage = 60;
                 m_pDamageGive->SetDamageCollFlashActive(m_GiveCollBoxNo, true, 60);
@@ -494,7 +494,7 @@ void cOm59::R1_sweep() {
 }
 
 void cOm59::R1_pullBack() {
-    u32 pull[] = { DATA(6), DATA(9), DATA(12) };
+    u32 pull[] = { DATA(DATA_PULL), DATA(DATA_PULL + DATA_MOTION_STEP), DATA(DATA_PULL + DATA_MOTION_STEP * 2) };
     switch (m_Rno2) {
     case 0:
         if (!(m_ArmFlag & ARM_READY)) {
@@ -521,7 +521,7 @@ void cOm59::R1_appear() {
     switch (m_Rno2) {
     case 0:
         m_ArmFlag &= ~ARM_READY;
-        setMotionInfo(this, DATA(16), DATA(26), 0, 0.0f, 0.0f, 0);
+        setMotionInfo(this, DATA(DATA_APPEAR), DATA(DATA_APPEAR_SEQ), 0, 0.0f, 0.0f, 0);
         moveMotion(this);
         m_Rno2++;
     case 1:

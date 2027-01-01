@@ -110,10 +110,10 @@ void cOm53::R1_ride() {
         break;
     }
 
-    cParts *pDoor1 = getParts(1);
-    cParts *pDoor2 = getParts(2);
-    cParts *pDoor3 = getParts(3);
-    cParts *pDoor4 = getParts(4);
+    cParts *pDoor1 = getParts(PARTS_DOOR_1);
+    cParts *pDoor2 = getParts(PARTS_DOOR_2);
+    cParts *pDoor3 = getParts(PARTS_DOOR_3);
+    cParts *pDoor4 = getParts(PARTS_DOOR_4);
     if (pDoor1 && pDoor2 && pDoor3 && pDoor4) {
         switch (m_DoorStep) {
         case DOOR_CLOSED:

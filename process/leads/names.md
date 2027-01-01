@@ -107,4 +107,4 @@
   `m_BlendId` of `esp20`, `esp25` (other numbers than in `espBase::setAlphaReg`), the sounds of `getItemSe` (0xD2 to 0xDF, voices for small and great finds), the kinds of `m_ParentType`, the sounds 45, 50, 218, 246, 263, 274, 299 of the core.
   `ChkLine`: done. `AK_HIT_INFO::KIND_ANY`, `FLAG_...`, `PASS_...` (what a search lets out); read from the faces "AKG" of all rooms (pieces `box_`, `bench` have 0x10, `JMP_` 0x20 and 0x40, `FLY_` 4, `pthru_ak` 0x200, fences 8).
   Still numbers: 0x80 (most walls around a room), 0x100 (only asked with 0x20), 1 (never asked), 2 (`cEm00.cpp` `& 2`: one is thrown back with the sound 263; no room has it); `& 0x120`, `& 0x400` and the masks of `ChkCollScrWall` in `cEm00.cpp`, `pl00.cpp` can take the names.
-  Open: the joints of `cObjSimple::moveParent` (those of `manParts.h`) and of `cOm53`, `cOm59`, the motions of `cOmWeapon`.
+  The joints of `cObjSimple::moveParent` (`PARENT_...`: hands, head, a right hand, shoulders), `cOm53`, `cOm59` and the motions of `cOmWeapon`, `cOm59` (`DATA_...`): done.

@@ -118,6 +118,51 @@ public:
         ACT_B_COMBO = 26,      /* R1_attackCombo */
         ACT_B_APPEAR = 28      /* R1_appearCamera */
     };
+    /* the files of their motions; ..._SEQ goes with the one in front of it (m_Rno3) */
+    enum {
+        DATA_A_IDLE = 3,
+        DATA_A_ATTACK_0 = 5,
+        DATA_A_ATTACK_0_SEQ = 6,
+        DATA_A_COMBO = 7,
+        DATA_A_COMBO_SEQ = 8,
+        DATA_A_ATTACK_1 = 9,
+        DATA_A_ATTACK_1_SEQ = 10,
+        DATA_A_ATTACK_3 = 11,
+        DATA_A_ATTACK_3_SEQ = 12,
+        DATA_A_REACH = 13,
+        DATA_A_REACH_SEQ = 14,
+        DATA_A_CATCH = 15,
+        DATA_A_ATTACK_2 = 16,
+        DATA_A_ATTACK_2_SEQ = 17
+    };
+    enum {
+        DATA_B_IDLE = 3,
+        DATA_B_SHOOT_READY = 4,
+        DATA_B_SHOOT_END = 5,
+        DATA_B_SHOOT_0 = 6,
+        DATA_B_SHOOT_1 = 7,
+        DATA_B_SHOOT_1_SEQ = 8,
+        DATA_B_ATTACK = 9,
+        DATA_B_ATTACK_SEQ = 10,
+        DATA_B_CALL_PARTNER = 11,
+        DATA_B_DAMAGE_1 = 12,
+        DATA_B_DAMAGE_0 = 13,
+        DATA_B_RECOVER_SHOOT = 14,
+        DATA_B_RECOVER_END = 15,
+        DATA_B_RECOVER = 16,
+        DATA_B_SHOOT_VOICE = 17,
+        DATA_B_COMBO = 18,
+        DATA_B_COMBO_SEQ = 19,
+        DATA_B_TAUNT = 20,
+        DATA_B_APPEAR = 22
+    };
+    /* and of the others */
+    enum {
+        DATA_EFFECT = 3, /* the effects of OBJ_ID_OMAE */
+        DATA_MOTION = 3, /* R1_LOOP, R1_ONCE, R1_WING */
+        DATA_LEAVE_WAIT = 3,
+        DATA_LEAVE_GO = 4
+    };
     /* the sounds of SE_BLK_CORE, SE2_...: those of SE_BLK_ROOM. GUESS: all their names */
     enum {
         SE_BOOMERANG = 0x82,

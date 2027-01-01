@@ -164,7 +164,7 @@ int cOmWeapon::Initialize() {
     case OBJ_ID_OM69:
         break;
     case OBJ_ID_OMAE:
-        EspSys.effDataRegist(eEffDataType_Omae, (void *)DATA(3));
+        EspSys.effDataRegist(eEffDataType_Omae, (void *)DATA(DATA_EFFECT));
         SetEffect(eEffDataType_Omae, eEffId_1, this, 0, 8, EFF_OWNER_SAME);
         break;
     case OBJ_ID_OMB7:
@@ -689,17 +689,17 @@ void cOmWeapon::R1_actA() {
     switch (m_Rno2) {
     case ACT_A_IDLE:
         m_ModelFlag |= MODEL_40000;
-        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_A_IDLE), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_A_IDLE + 1:
         moveMotion(this);
         break;
     case ACT_A_ATTACK_0:
         if (m_Rno3) {
-            SetMotion(this, DATA(5), DATA(6), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_ATTACK_0), DATA(DATA_A_ATTACK_0_SEQ), 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em00, eEffId_65, 0, eEspEraseMode_2, 0);
         } else {
-            SetMotion(this, DATA(5), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_ATTACK_0), 0, 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em00, eEffId_64, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
@@ -710,10 +710,10 @@ void cOmWeapon::R1_actA() {
         break;
     case ACT_A_COMBO:
         if (m_Rno3) {
-            SetMotion(this, DATA(7), DATA(8), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_COMBO), DATA(DATA_A_COMBO_SEQ), 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em00, eEffId_63, 0, eEspEraseMode_2, 0);
         } else {
-            SetMotion(this, DATA(7), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_COMBO), 0, 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em00, eEffId_62, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
@@ -724,10 +724,10 @@ void cOmWeapon::R1_actA() {
         break;
     case ACT_A_ATTACK_1:
         if (m_Rno3) {
-            SetMotion(this, DATA(9), DATA(10), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_ATTACK_1), DATA(DATA_A_ATTACK_1_SEQ), 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em00, eEffId_78, 0, eEspEraseMode_2, 0);
         } else {
-            SetMotion(this, DATA(9), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_ATTACK_1), 0, 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em00, eEffId_77, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
@@ -738,9 +738,9 @@ void cOmWeapon::R1_actA() {
         break;
     case ACT_A_REACH:
         if (m_Rno3) {
-            SetMotion(this, DATA(13), DATA(14), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_REACH), DATA(DATA_A_REACH_SEQ), 0, 0.0f, 0, 0);
         } else {
-            SetMotion(this, DATA(13), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_REACH), 0, 0, 0.0f, 0, 0);
         }
         m_Rno2++;
     case ACT_A_REACH + 1:
@@ -749,7 +749,7 @@ void cOmWeapon::R1_actA() {
         }
         break;
     case ACT_A_CATCH:
-        SetMotion(this, DATA(15), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_A_CATCH), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_A_CATCH + 1:
         if (moveMotion(this)) {
@@ -758,9 +758,9 @@ void cOmWeapon::R1_actA() {
         break;
     case ACT_A_ATTACK_3:
         if (m_Rno3) {
-            SetMotion(this, DATA(11), DATA(12), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_ATTACK_3), DATA(DATA_A_ATTACK_3_SEQ), 0, 0.0f, 0, 0);
         } else {
-            SetMotion(this, DATA(11), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_ATTACK_3), 0, 0, 0.0f, 0, 0);
         }
         m_Rno2++;
     case ACT_A_ATTACK_3 + 1:
@@ -770,10 +770,10 @@ void cOmWeapon::R1_actA() {
         break;
     case ACT_A_ATTACK_2:
         if (m_Rno3) {
-            SetMotion(this, DATA(16), DATA(17), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_ATTACK_2), DATA(DATA_A_ATTACK_2_SEQ), 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em00, eEffId_94, 0, eEspEraseMode_2, 0);
         } else {
-            SetMotion(this, DATA(16), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_A_ATTACK_2), 0, 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em00, eEffId_93, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
@@ -794,19 +794,19 @@ void cOmWeapon::R1_actB() {
     SetMotionStep(this, speed);
     switch (m_Rno2) {
     case ACT_B_IDLE:
-        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_IDLE), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_IDLE + 1:
         moveMotion(this);
         break;
     case ACT_B_SHOOT_READY:
-        SetMotion(this, DATA(4), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_SHOOT_READY), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_SHOOT_READY + 1:
         moveMotion(this);
         break;
     case ACT_B_SHOOT_END:
-        SetMotion(this, DATA(5), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_SHOOT_END), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_SHOOT_END + 1:
         if (moveMotion(this)) {
@@ -814,13 +814,13 @@ void cOmWeapon::R1_actB() {
         }
         break;
     case ACT_B_SHOOT_0:
-        SetMotion(this, DATA(6), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_SHOOT_0), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_SHOOT_0 + 1:
         moveMotion(this);
         break;
     case ACT_B_SHOOT_VOICE:
-        SetMotion(this, DATA(17), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_SHOOT_VOICE), 0, 0, 0.0f, 0, 0);
         SetMotionEffect(this, eEffDataType_Em17, eEffId_0C, 0, eEspEraseMode_2, 0);
         m_Rno2++;
     case ACT_B_SHOOT_VOICE + 1:
@@ -828,9 +828,9 @@ void cOmWeapon::R1_actB() {
         break;
     case ACT_B_SHOOT_1:
         if (m_Rno3) {
-            SetMotion(this, DATA(7), DATA(8), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_B_SHOOT_1), DATA(DATA_B_SHOOT_1_SEQ), 0, 0.0f, 0, 0);
         } else {
-            SetMotion(this, DATA(7), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_B_SHOOT_1), 0, 0, 0.0f, 0, 0);
         }
         m_Rno2++;
     case ACT_B_SHOOT_1 + 1:
@@ -838,10 +838,10 @@ void cOmWeapon::R1_actB() {
         break;
     case ACT_B_ATTACK:
         if (m_Rno3) {
-            SetMotion(this, DATA(9), DATA(10), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_B_ATTACK), DATA(DATA_B_ATTACK_SEQ), 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em17, eEffId_0B, 0, eEspEraseMode_2, 0);
         } else {
-            SetMotion(this, DATA(9), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_B_ATTACK), 0, 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em17, eEffId_0A, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
@@ -852,22 +852,22 @@ void cOmWeapon::R1_actB() {
         break;
     case ACT_B_DAMAGE:
         if (m_Rno3) {
-            SetMotion(this, DATA(12), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_B_DAMAGE_1), 0, 0, 0.0f, 0, 0);
         } else {
-            SetMotion(this, DATA(13), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_B_DAMAGE_0), 0, 0, 0.0f, 0, 0);
         }
         m_Rno2++;
     case ACT_B_DAMAGE + 1:
         moveMotion(this);
         break;
     case ACT_B_RECOVER_SHOOT:
-        SetMotion(this, DATA(14), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_RECOVER_SHOOT), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_RECOVER_SHOOT + 1:
         moveMotion(this);
         break;
     case ACT_B_RECOVER_END:
-        SetMotion(this, DATA(15), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_RECOVER_END), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_RECOVER_END + 1:
         if (moveMotion(this)) {
@@ -875,7 +875,7 @@ void cOmWeapon::R1_actB() {
         }
         break;
     case ACT_B_RECOVER:
-        SetMotion(this, DATA(16), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_RECOVER), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_RECOVER + 1:
         if (moveMotion(this)) {
@@ -883,7 +883,7 @@ void cOmWeapon::R1_actB() {
         }
         break;
     case ACT_B_CALL_PARTNER:
-        SetMotion(this, DATA(11), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_CALL_PARTNER), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_CALL_PARTNER + 1:
         if (moveMotion(this)) {
@@ -891,7 +891,7 @@ void cOmWeapon::R1_actB() {
         }
         break;
     case ACT_B_TAUNT:
-        SetMotion(this, DATA(20), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_TAUNT), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_TAUNT + 1:
         if (moveMotion(this)) {
@@ -900,10 +900,10 @@ void cOmWeapon::R1_actB() {
         break;
     case ACT_B_COMBO:
         if (m_Rno3) {
-            SetMotion(this, DATA(18), DATA(19), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_B_COMBO), DATA(DATA_B_COMBO_SEQ), 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em17, eEffId_0F, 0, eEspEraseMode_2, 0);
         } else {
-            SetMotion(this, DATA(18), 0, 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_B_COMBO), 0, 0, 0.0f, 0, 0);
             SetMotionEffect(this, eEffDataType_Em17, eEffId_0E, 0, eEspEraseMode_2, 0);
         }
         m_Rno2++;
@@ -913,7 +913,7 @@ void cOmWeapon::R1_actB() {
         }
         break;
     case ACT_B_APPEAR:
-        SetMotion(this, DATA(22), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_B_APPEAR), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case ACT_B_APPEAR + 1:
         if (moveMotion(this)) {
@@ -929,7 +929,7 @@ void cOmWeapon::R1_loop() {
     SetMotionStep(this, speed);
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOTION), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
@@ -943,7 +943,7 @@ void cOmWeapon::R1_once() {
     SetMotionStep(this, speed);
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOTION), 0, 0, 0.0f, 0, 0);
         SetEffect(eEffDataType_Em23, eEffId_B8, this, 0, -1, EFF_OWNER_SAME);
         m_Rno2++;
     case 1:
@@ -960,7 +960,7 @@ void cOmWeapon::R1_wing() {
     SetMotionStep(this, speed);
     switch (m_Rno2) {
     case 0:
-        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOTION), 0, 0, 0.0f, 0, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
@@ -2016,7 +2016,7 @@ void cOmWeapon::R1_leave() {
     SetMotionStep(this, rate);
     switch (m_Rno2) {
     case LEAVE_WAIT:
-        SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_LEAVE_WAIT), 0, 0, 0.0f, 0, 0);
         m_StateTimer = 0;
         m_Timer = 150.0f;
         m_Rno2++;
@@ -2033,7 +2033,7 @@ void cOmWeapon::R1_leave() {
         }
         break;
     case LEAVE_GO:
-        SetMotion(this, DATA(4), 0, 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_LEAVE_GO), 0, 0, 0.0f, 0, 0);
         m_Timer = 90.0f;
         m_Rno2++;
     case LEAVE_GO + 1:

@@ -33,7 +33,15 @@ public:
         RIDE_UP = 4
     };
 
-    /* values of m_DoorStep. GUESS: what the four parts are */
+    /* the joints, one at each side of the basket. GUESS: what they are */
+    enum {
+        PARTS_DOOR_1 = 1,
+        PARTS_DOOR_2 = 2,
+        PARTS_DOOR_3 = 3,
+        PARTS_DOOR_4 = 4
+    };
+
+    /* values of m_DoorStep */
     enum {
         DOOR_CLOSED = 0,
         DOOR_OPEN = 1,

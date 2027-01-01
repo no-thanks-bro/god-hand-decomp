@@ -18,13 +18,49 @@ public:
         SHADOW_EM64
     };
 
+    /* m_ParentType: what this is, by the joints of the man on which it hangs. GUESS: the names */
+    enum {
+        PARENT_NONE = 0,
+        PARENT_HANDS = 1,     /* both hands with their forearms */
+        PARENT_HEAD = 2,      /* chest, neck and head */
+        PARENT_HAND_R = 3,    /* the right hand with its forearm; the one of the man is not shown */
+        PARENT_SHOULDERS = 4, /* chest, collars and shoulders */
+        PARENT_WHOLE = 5      /* the whole model, no single part */
+    };
+
+    /* the joints of those models */
+    enum {
+        HANDS_FOREARM_L = 0,
+        HANDS_HAND_L = 1,
+        HANDS_FOREARM_R = 17,
+        HANDS_HAND_R = 18
+    };
+    enum {
+        HEAD_CHEST = 0,
+        HEAD_NECK = 1,
+        HEAD_HEAD = 2
+    };
+    enum {
+        HAND_R_FOREARM = 0,
+        HAND_R_HAND = 1
+    };
+    enum {
+        SHOULDERS_CHEST = 0,
+        SHOULDERS_COLLAR_R = 1,
+        SHOULDERS_COLLAR_R_2 = 2, /* between the collar and the shoulder */
+        SHOULDERS_SHOULDER_R = 3,
+        SHOULDERS_COLLAR_L = 4,
+        SHOULDERS_COLLAR_L_2 = 5,
+        SHOULDERS_SHOULDER_L = 6
+    };
+
     cObjSimple() {
         m_IsPack = 0;
         m_IsPendulum = 0;
         m_IsBust = 0;
         m_IsParent = 0;
         m_IsRing = 0;
-        m_ParentType = 0;
+        m_ParentType = PARENT_NONE;
     }
     virtual int Initialize();
     void R0_Init();
@@ -62,7 +98,7 @@ public:
     cVec m_RingPosOld[4][2]; /* 0x3000 of the parts beside the rings; two pairs are used */
     f32 m_RingSpeed[8];      /* 0x3080 */
     f32 m_RingAdd;           /* 0x30A0 */
-    int m_ParentType;        /* 0x30A4 GUESS: the name; which parts hang on the parent */
+    int m_ParentType;        /* 0x30A4 PARENT_... GUESS: the name; which parts hang on the parent */
     u8 field_0x30a8[0x8];    /* 0x30A8 */
     cObjBase *m_pParent;     /* 0x30B0 */
     int m_ParentPartsNo;     /* 0x30B4 */
