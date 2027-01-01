@@ -2570,10 +2570,7 @@ void cOmWeapon::SetBreak() {
 void cOmWeapon::reserve() { m_ReserveTime = 450.0f; }
 
 bool cOmWeapon::isReserved() {
-    if (m_ReserveTime > 0.0f) {
-        return true;
-    }
-    return false;
+    return m_ReserveTime > 0.0f;
 }
 
 bool cOmWeapon::isBoomerang() {

@@ -347,11 +347,6 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         }
         break;
     case OBJ_ID_EM43:
-        pMesh = getMeshPtr("ben_01");
-        if (pMesh) {
-            pMesh->m_Flag |= MESH::NO_DISP;
-        }
-        break;
     case OBJ_ID_EM44:
         pMesh = getMeshPtr("ben_01");
         if (pMesh) {

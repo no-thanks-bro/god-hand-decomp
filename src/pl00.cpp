@@ -3491,8 +3491,6 @@ void pl00::R1_downAttack() {
     if (Sys.m_Pad[0].m_Push & PAD_ACTION) {
         switch (m_WorkI[1]) {
         default:
-            wait = 999;
-            break;
         case 0:
             wait = 999;
             break;
@@ -6307,8 +6305,6 @@ void pl00::R1_catched31() {
         if (Sys.m_Pad[0].m_Push & PAD_ACTION) {
             switch (m_WorkI[1]) {
             default:
-                wait = 999;
-                break;
             case 0:
                 wait = 999;
                 break;
@@ -6496,8 +6492,6 @@ void pl00::R1_catched33() {
         if (Sys.m_Pad[0].m_Push & PAD_ACTION) {
             switch (m_WorkI[1]) {
             default:
-                wait = 999;
-                break;
             case 0:
                 wait = 999;
                 break;
@@ -6656,8 +6650,6 @@ void pl00::R1_catched34() {
         if (Sys.m_Pad[0].m_Push & PAD_ACTION) {
             switch (m_WorkI[1]) {
             default:
-                wait = 999;
-                break;
             case 0:
                 wait = 999;
                 break;
@@ -6804,8 +6796,6 @@ void pl00::R1_catched35() {
         if (Sys.m_Pad[0].m_Push & PAD_ACTION) {
             switch (m_WorkI[1]) {
             default:
-                wait = 999;
-                break;
             case 0:
                 wait = 999;
                 break;
@@ -6995,8 +6985,6 @@ void pl00::R1_catched36() {
         if (Sys.m_Pad[0].m_Push & PAD_ACTION) {
             switch (m_WorkI[1]) {
             default:
-                wait = 999;
-                break;
             case 0:
                 wait = 999;
                 break;
@@ -7140,8 +7128,6 @@ void pl00::R1_catched37() {
         if (Sys.m_Pad[0].m_Push & PAD_ACTION) {
             switch (m_WorkI[1]) {
             default:
-                wait = 999;
-                break;
             case 0:
                 wait = 999;
                 break;
@@ -7291,8 +7277,6 @@ void pl00::R1_catched38() {
         if (Sys.m_Pad[0].m_Push & PAD_ACTION) {
             switch (m_WorkI[1]) {
             default:
-                wait = 999;
-                break;
             case 0:
                 wait = 999;
                 break;

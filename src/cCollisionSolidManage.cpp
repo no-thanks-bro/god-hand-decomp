@@ -234,10 +234,8 @@ int cCollisionSolidManage::pushSphereSphere(cCollisionSolidManageUnit *pUnit, cC
                                             cCollisionSolidSphere *pOtherSolid) {
     cVec pos(pSolid->m_Pos);
     cVec otherPos(pOtherSolid->m_Pos);
-    const f32 *p = pos;
-    const f32 *q = otherPos;
-    f32 x = q[0] - p[0];
-    f32 z = q[2] - p[2];
+    f32 x = otherPos[0] - pos[0];
+    f32 z = otherPos[2] - pos[2];
     f32 radius = pSolid->m_Radius + pOtherSolid->m_Radius;
     f32 distSq = x * x + z * z;
     if (distSq > radius * radius) {

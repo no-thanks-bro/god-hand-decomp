@@ -13,7 +13,6 @@ void cMcPort::Initialize() {
             isEnd = true;
             break;
         case sceMcIniErrKernel:
-            break;
         case sceMcIniErrOldMcserv:
             break;
         }

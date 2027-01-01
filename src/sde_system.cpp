@@ -1167,15 +1167,13 @@ void SdeSystemMain() {
 }
 
 void SdeSystemStatGet(SDE_SYSTEM_WORK *sys) {
-    int *stat = Sde_iop_stat;
-
-    sys->m_IopStat[0] = stat[0];
-    sys->m_IopStat[1] = stat[1];
-    sys->m_IopStat[2] = stat[2];
-    sys->m_IopStat[3] = stat[3];
-    sys->m_IopStat[4] = stat[4];
-    sys->m_IopStat[5] = stat[5];
-    sys->m_IopStat[6] = stat[6];
+    sys->m_IopStat[0] = Sde_iop_stat[0];
+    sys->m_IopStat[1] = Sde_iop_stat[1];
+    sys->m_IopStat[2] = Sde_iop_stat[2];
+    sys->m_IopStat[3] = Sde_iop_stat[3];
+    sys->m_IopStat[4] = Sde_iop_stat[4];
+    sys->m_IopStat[5] = Sde_iop_stat[5];
+    sys->m_IopStat[6] = Sde_iop_stat[6];
 }
 
 void SdeSystemOrderSet(SDE_SYSTEM_WORK *sys) {

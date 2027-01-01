@@ -224,10 +224,7 @@ void cOmBase::dieCommon() {
 }
 
 bool cOmBase::canCarry() {
-    if (bitTest(m_OmStat, OM_STAT_CARRY)) {
-        return true;
-    }
-    return false;
+    return bitTest(m_OmStat, OM_STAT_CARRY);
 }
 
 bool cOmBase::canTarget() {

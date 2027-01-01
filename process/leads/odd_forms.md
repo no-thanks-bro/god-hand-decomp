@@ -136,6 +136,12 @@ Every change was compiled by itself and the whole object (code, data, references
 - **Done: one function for `isFrom`, `isIdFrom`, `isObjId`, `isSameKind`**: `isIdFrom(int, const int &)` and `isSameId(int, const int &)` in `objId.h` fit all five files; three FAKE marks are gone. Both parameters by reference fit three files only.
   `isIdInRange()` cannot be built on `isIdFrom()` (`cObj::setId` 49%), and `setScrollFlagScrollLayer.cpp` needs its own `isIdIn()`. `isNotSame` of r501 was not tried.
 - **Done: the plainer forms.** `w`, `h` used directly in `drawRectLine` and `drawTexRot`; `limitInt()` of `range.h` for `clampTime` of `cOmb3`; `SdeVolMul` and `SdeAngToPan` of `sde_ssq` without the second variable.
+- **Done: the four lists**, by `process/tools/audit/sweep.py` (kinds `bool`, `ret`, `case`, `copy`; without cEm00, r501, `Quaternion_2`, and `dbObj` only in part). Nearly all stand in the game, do not try them again:
+  - `== true` and the like: 241 of 249 give other code without it. The 8 others (`m_IsOpen == false` of cOl22 and cOl29 ...) stand beside ones that must stay, so they stay too.
+  - `if (x) return true; return false;`: 68 of 81 must stay; 8 are now `return x;`, the others are the last of several guards.
+  - `switch` with equal neighbours: 511 of 579 must stay. Merged only where the whole run of equal cases can go (`cCollisionScrollBoard::draw`, `cEma6::setup`, `cMcPort`, `cMcSave::WriteOpenCheck`, the waits of pl00); where only some of a run can, all stay written out.
+  - Copies of a variable: of 296 only 6 can go; 3 are gone (`cCollisionSolidManage`, `sde_system`), 3 stand like their neighbours.
+  - Unused parameters: functions of a table, callbacks, virtual functions, or the caller sets the register (tested: `deleteCutLight`, `isTextOff`). None is ours.
 - **Not begun:** 155 local copies, 294 `== true`, 292 `switch` with equal neighbours, 145 unused parameters.
 
 ## Sixth round, 1 January 2027: the marks that nobody had tried

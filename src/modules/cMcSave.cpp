@@ -1405,8 +1405,6 @@ int cMcSave::WriteOpenCheck(int ret) {
     case sceMcResNoEntry:
     case sceMcResDeniedPermit:
     case sceMcResUpLimitHandle:
-        m_Error = ERROR_WRITE;
-        break;
     default:
         m_Error = ERROR_WRITE;
         break;

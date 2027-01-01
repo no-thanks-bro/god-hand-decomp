@@ -11,10 +11,7 @@ static int s_FaceCorner[6][3] = {
 bool cCollisionUtils::checkSphereSphere(const cVec &posA, f32 radiusA, const cVec &posB, f32 radiusB) {
     cVec diff;
     diff = posB - posA;
-    if (diff.magnitudeSq() < (radiusA + radiusB) * (radiusA + radiusB)) {
-        return true;
-    }
-    return false;
+    return diff.magnitudeSq() < (radiusA + radiusB) * (radiusA + radiusB);
 }
 
 /* the line in the middle of a capsule, from the center of one round end to that of the other; returns its length. GUESS: the name */
@@ -35,10 +32,7 @@ bool cCollisionUtils::checkSphereCapsule(const cVec &pos, f32 radiusA, const cMa
     cVec start;
     cVec end;
     getCapsuleLine(start, end, mtx, radiusB, height);
-    if (LengthPositionToGivenLine(pos, start, end, 0) <= radiusA + radiusB) {
-        return true;
-    }
-    return false;
+    return LengthPositionToGivenLine(pos, start, end, 0) <= radiusA + radiusB;
 }
 
 bool cCollisionUtils::checkSphereCylinder(const cVec &pos, f32 radiusA, const cMatrix &mtx, f32 radiusB, f32 height) {
@@ -46,10 +40,7 @@ bool cCollisionUtils::checkSphereCylinder(const cVec &pos, f32 radiusA, const cM
     cVec end(0.0f, height, 0.0f);
     MtxGetTrans(start, mtx);
     end = mtx * end;
-    if (LengthPositionToGivenLine(pos, start, end, 0) <= radiusA + radiusB) {
-        return true;
-    }
-    return false;
+    return LengthPositionToGivenLine(pos, start, end, 0) <= radiusA + radiusB;
 }
 
 /* so many steps of the size of radius are in length. GUESS: the name */
@@ -128,10 +119,7 @@ bool cCollisionUtils::checkSphereLine(const cVec &pos, f32 radius, const cMatrix
     cVec end(line);
     MtxGetTrans(start, mtx);
     end = mtx * end;
-    if (LengthPositionToGivenLine(pos, start, end, 0) <= radius) {
-        return true;
-    }
-    return false;
+    return LengthPositionToGivenLine(pos, start, end, 0) <= radius;
 }
 
 bool cCollisionUtils::checkCapsuleCapsule(const cMatrix &mtxA, f32 radiusA, f32 heightA, const cMatrix &mtxB, f32 radiusB, f32 heightB) {
@@ -250,10 +238,7 @@ bool cCollisionUtils::checkCapsulePoint(const cMatrix &mtx, f32 radius, f32 heig
     cVec start;
     cVec end;
     getCapsuleLine(start, end, mtx, radius, height);
-    if (LengthPositionToGivenLine(pos, start, end, 0) <= radius) {
-        return true;
-    }
-    return false;
+    return LengthPositionToGivenLine(pos, start, end, 0) <= radius;
 }
 
 bool cCollisionUtils::checkCylinderCylinder(const cMatrix &mtxA, f32 radiusA, f32 heightA, const cMatrix &mtxB, f32 radiusB, f32 heightB) {
@@ -298,10 +283,7 @@ bool cCollisionUtils::checkCylinderPoint(const cMatrix &mtx, f32 radius, f32 hei
     cVec end(0.0f, height, 0.0f);
     MtxGetTrans(start, mtx);
     end = mtx * end;
-    if (LengthPositionToGivenLine(pos, start, end, 0) <= radius) {
-        return true;
-    }
-    return false;
+    return LengthPositionToGivenLine(pos, start, end, 0) <= radius;
 }
 
 /* a corner of one box in the other; two boxes that cross without a corner inside are not found */

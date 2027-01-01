@@ -1,8 +1,8 @@
 """sweep.py KIND [FILE...]: looks for odd forms in src/, compiles the plain form and keeps what leaves the whole object the same.
 KIND: bool (`x == true`), ret (`if (c) return true; return false;`), case (neighbours of a `switch` with the same statements), copy (`T a = b;` and only one of them needed).
-Writes scratch/au/KIND.json: {file: [[what, place, text before, text behind, result]]} and with --write changes src/ (then read the diff: not everything that matches reads better)."""
+Writes scratch/au/KIND.json: {file: [[what, place, text before, text behind, result]]} and with --write changes src/ (then read the diff: not everything that matches reads better). pl00 and cEm00 take long: name them as FILE."""
 import sys,re,os,json; sys.path.insert(0,'/work/scratch/au'); import h
-SKIP=('src/cEm00.cpp','src/modules/r501.cpp','src/Quaternion_2.cpp')
+SKIP=('src/cEm00.cpp','src/pl00.cpp','src/modules/r501.cpp','src/Quaternion_2.cpp')
 def blank(s):
     return re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'',lambda m:re.sub(r'[^\n]','\1',m[0]),s,flags=re.S)
 def close(s,i,a='(',b=')'):
@@ -115,13 +115,12 @@ def go(a):
 if __name__=='__main__':
     wr='--write' in sys.argv; A=[x for x in sys.argv[1:] if x!='--write']; kind=A[0]
     fs=A[1:] or [os.path.relpath(os.path.join(d,x),'/work') for d,_,l in os.walk('/work/src') for x in l if x.endswith('.cpp')]
-    fs=sorted((f for f in fs if f not in SKIP),key=lambda f:-os.path.getsize('/work/'+f)); J={}; same=diff=0
+    fs=sorted((f for f in fs if f not in SKIP or A[1:]),key=lambda f:-os.path.getsize('/work/'+f)); J={}; same=diff=0
     with h.pool(8) as p:
         for f,out,n in p.imap_unordered(go,[(kind,f) for f in fs]):
-            if out: J[f]=out
+            if out: J[f]=out; json.dump(J,open('/work/scratch/au/%s.json'%kind,'w'),indent=0)
             for o in out:
                 if o[4]: diff+=1
                 else: same+=1
             if wr and n is not None: open('/work/'+f,'w',encoding='utf8',newline='').write(n)
-    json.dump(J,open('/work/scratch/au/%s.json'%kind,'w'),indent=0)
     print(kind,len(J),'files,',same,'the same,',diff,'not')

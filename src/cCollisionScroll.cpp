@@ -186,20 +186,10 @@ void cCollisionScrollBoard::draw(int mode, int style) {
                 color = 0x80FFFFFF;
                 break;
             case AK_HIT_INFO::MATERIAL_NONE:
-                color = 0x800000FF;
-                break;
             case AK_HIT_INFO::MATERIAL_CARPET:
-                color = 0x800000FF;
-                break;
             case AK_HIT_INFO::MATERIAL_WATER:
-                color = 0x800000FF;
-                break;
             case AK_HIT_INFO::MATERIAL_PLANT:
-                color = 0x800000FF;
-                break;
             case AK_HIT_INFO::MATERIAL_DESERT:
-                color = 0x800000FF;
-                break;
             default:
                 color = 0x800000FF;
                 break;
@@ -224,20 +214,10 @@ void cCollisionScrollBoard::draw(int mode, int style) {
                 color = 0x20FFFFFF;
                 break;
             case AK_HIT_INFO::MATERIAL_NONE:
-                color = 0x200000FF;
-                break;
             case AK_HIT_INFO::MATERIAL_CARPET:
-                color = 0x200000FF;
-                break;
             case AK_HIT_INFO::MATERIAL_WATER:
-                color = 0x200000FF;
-                break;
             case AK_HIT_INFO::MATERIAL_PLANT:
-                color = 0x200000FF;
-                break;
             case AK_HIT_INFO::MATERIAL_DESERT:
-                color = 0x200000FF;
-                break;
             default:
                 color = 0x200000FF;
                 break;
