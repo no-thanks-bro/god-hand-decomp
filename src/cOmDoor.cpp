@@ -255,7 +255,7 @@ void cOmDoor::setAllPiece() {
 }
 
 void cOmDoor::setOpen(eDoorOpenKind kind, bool now) {
-    if (bitTest(m_DoorFlag, DOOR_FLAG_OPEN) == 1 || bitTest(m_DoorFlag, DOOR_FLAG_LOCK) == 1 || m_Rno0 >= R0_BREAK) {
+    if (bitTest(m_DoorFlag, DOOR_FLAG_OPEN) == true || bitTest(m_DoorFlag, DOOR_FLAG_LOCK) == true || m_Rno0 >= R0_BREAK) {
         return;
     }
     m_CloseAng = m_Rot.y;
@@ -294,7 +294,7 @@ void cOmDoor::setOpen(eDoorOpenKind kind, bool now) {
 }
 
 void cOmDoor::setClose(bool now) {
-    if (!bitTest(m_DoorFlag, DOOR_FLAG_OPEN) || bitTest(m_DoorFlag, DOOR_FLAG_LOCK) == 1 || m_Rno0 >= R0_BREAK) {
+    if (!bitTest(m_DoorFlag, DOOR_FLAG_OPEN) || bitTest(m_DoorFlag, DOOR_FLAG_LOCK) == true || m_Rno0 >= R0_BREAK) {
         return;
     }
     bitOff(m_DoorFlag, DOOR_FLAG_OPEN);

@@ -115,10 +115,10 @@ void cOmItem::Move() {
 }
 
 void cOmItem::updateSave() {
-    if (bitTest(m_OmStat, OM_STAT_FIX_POS) != 1) {
+    if (bitTest(m_OmStat, OM_STAT_FIX_POS) != true) {
         if (m_DropItem != m_DropItemOld || m_ItemFlag.m_Flag != m_ItemFlagOld.m_Flag || m_PosOld != *m_pPos) {
             CoreSave.updateSaveItem(m_ItemNo, getPos(), getRot(), m_DropItem, m_ItemFlag);
-        } else if (bitTest(m_ItemFlag.m_Flag, ITEM_FIX_POS) == 1 && m_RotOld != m_Rot) {
+        } else if (bitTest(m_ItemFlag.m_Flag, ITEM_FIX_POS) == true && m_RotOld != m_Rot) {
             CoreSave.updateSaveItem(m_ItemNo, getPos(), getRot(), m_DropItem, m_ItemFlag);
         }
         m_DropItemOld = m_DropItem;
@@ -158,7 +158,7 @@ void cOmItem::R0_wait() {
     }
     switch (m_Rno2) {
     case STEP_INIT:
-        if (bitTest(m_ItemFlag.m_Flag, ITEM_FIX_POS) == 1) {
+        if (bitTest(m_ItemFlag.m_Flag, ITEM_FIX_POS) == true) {
             m_Rno2 = STEP_BLOCK;
             break;
         }
@@ -557,12 +557,12 @@ void cOmItem::R0_wait() {
             }
         }
         if (pItem) {
-            if (bitTest(m_ItemFlag.m_Flag, ITEM_SCR_CHECK) == 1) {
+            if (bitTest(m_ItemFlag.m_Flag, ITEM_SCR_CHECK) == true) {
                 pItem->m_ItemFlag.m_Flag |= 1 << ITEM_SCR_CHECK;
             } else {
                 pItem->m_ItemFlag.m_Flag &= ~(1 << ITEM_SCR_CHECK);
             }
-            if (bitTest(m_ItemFlag.m_Flag, ITEM_RANGE_LONG) == 1) {
+            if (bitTest(m_ItemFlag.m_Flag, ITEM_RANGE_LONG) == true) {
                 pItem->m_ItemFlag.m_Flag |= 1 << ITEM_RANGE_LONG;
             } else {
                 pItem->m_ItemFlag.m_Flag &= ~(1 << ITEM_RANGE_LONG);
@@ -667,7 +667,7 @@ int cOmItem::isInReach() {
     plPos.y += 0.5f;
     diff = pos - plPos;
     f32 range = 4.0f;
-    if (bitTest(m_ItemFlag.m_Flag, ITEM_RANGE_LONG) == 1) {
+    if (bitTest(m_ItemFlag.m_Flag, ITEM_RANGE_LONG) == true) {
         range = 16.0f;
     }
     switch (m_Id) {

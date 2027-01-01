@@ -137,7 +137,7 @@ void cEmad::checkEnter() {
     if (Sce()->m_IsExtraGame == 1) {
         return;
     }
-    if (checkDeadFlag() == 1) {
+    if (checkDeadFlag() == true) {
         return;
     }
     cVec dist = *Getplayer()->getPos() - *getPos();

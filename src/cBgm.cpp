@@ -50,7 +50,7 @@ void cBgm::Move() {
     if (!IsUse()) {
         return;
     }
-    if (isOpen() == 1) {
+    if (isOpen() == true) {
         for (int i = 0; i < getTrkNum(); i++) {
             setMasterVol(Snd.m_Vol[cSnd::VOL_BGM], 0);
         }
@@ -402,7 +402,7 @@ int cBgm::Play() {
     if (m_Flag & FLAG_STOP) {
         return 0;
     }
-    if (isOpen() == 1) {
+    if (isOpen() == true) {
         stop();
         release();
     }

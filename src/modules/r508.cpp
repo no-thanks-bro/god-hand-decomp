@@ -68,7 +68,7 @@ void cR508::initBridge() {
 /* waits until the first bridge has moved, lets the second one down and opens the way when it lies */
 void cR508::checkBridge() {
     do {
-        if (Room()->m_pBridge->isActive() == 1) {
+        if (Room()->m_pBridge->isActive() == true) {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BRIDGE;
             break;
         }

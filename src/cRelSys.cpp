@@ -112,7 +112,7 @@ u8 cRelSys::load(char *path, eRelType type) {
 }
 
 void cRelSys::unlinkFree(eRelType type) {
-    if (m_Rel[type].isLinked() == 1) {
+    if (m_Rel[type].isLinked() == true) {
         m_Rel[type].unlinkFree();
     }
 }
@@ -122,7 +122,7 @@ u8 cRelSys::linkNoAlloc(void *image, const char *path, eRelType type) {
 }
 
 void cRelSys::unlinkNoFree(eRelType type) {
-    if (m_Rel[type].isLinked() == 1) {
+    if (m_Rel[type].isLinked() == true) {
         m_Rel[type].unlinkNoFree();
     }
 }

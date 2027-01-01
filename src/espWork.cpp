@@ -1372,7 +1372,7 @@ void espBase::draw() {
     {
         int isScaled = 0;
         cVec scale;
-        if (isControlled() == 1 && m_pControl->m_Flag & ESP_CONTROL::FLAG_SCALE) {
+        if (isControlled() == true && m_pControl->m_Flag & ESP_CONTROL::FLAG_SCALE) {
             isScaled = 1;
             scale = getLocalScale();
             cVec next = scale;
@@ -1416,7 +1416,7 @@ void espBase::draw() {
     if (m_VanishFrame) {
         rate *= (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
     }
-    if (isControlled() == 1 && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
+    if (isControlled() == true && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
         rate *= m_pControl->m_Alpha;
     }
     int type = cVram::TYPE_ALPHA;

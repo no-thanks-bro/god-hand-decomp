@@ -35,6 +35,7 @@ Sample: `random.seed(20270101)`, 24 files of `src/`, 16 of `src/modules/`, one f
 | `f() == true` where `f` returned `int`: the function returns `bool` (`isDead`, `CkActive`, `CkDevilEvent`, `isHit`, `HitCheck`, `isEventStartOk`, `isCamEnd`, `isOmBreak`, `IsRoomSilent`, `ckMotionCam`, `cDataManager::isLoaded`). For `isHit` the game proves it: an inline `bool isInFront()` of the machines takes three casts to `u8` away | 11 functions |
 | `== 1`, `== 0` on functions that return `bool`: `== true` where the game compares, else `f()` / `!f()` | about 150 |
 | a header included twice in one file | 8 |
+| `cEm00.cpp`, `pl00.cpp`, by lists of numbers and comments, not line by line: where a blow of the player hits (`pl00::BLOW_...`), blocks and most sounds of `setAttack`, `setAreaBlow`, buttons, arguments called `a` | about 1,000 |
 
 ## Not done
 
@@ -45,6 +46,7 @@ Sample: `random.seed(20270101)`, 24 files of `src/`, 16 of `src/modules/`, one f
 | flags as bare numbers (`m_Flag & 0x8`, `bitOn(x, 7)`) | 580 | another lane has the masks |
 | `(eIdNo)1`: groups of a picture's file without a name | 24 | each needs a look at the picture |
 | `unsigned char`, `short`, `float` in the sound code and the libraries | 760 | one style inside of these files |
+| `cEm00.cpp`, `pl00.cpp` read from top to bottom | 74,000 lines | too long for one session. Seen as still bare: the numbers of damage 1 to 6, 10 to 18, 25, 45 and the sounds 234, 245, 246, 320 to 322 in `setAttack`, the types of `searchTarget` (0 to 5) and `setVib`, the modes 0 to 2 of several `setMove...` of `cEm00` |
 | members `field_0x..` | 800 | their use is not known |
 | `dst`, `ang` in the prototypes of `capVu0.h`, `d`, `x` in the definitions | 7 | the definitions are assembly, which is not touched; the prototypes say more |
 | `(const char *)0` of `execUpCut`, `(void *)0` | 67 | needed: two functions of that name |

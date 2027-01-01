@@ -503,7 +503,7 @@ int ColiseumBattle::GetEmNum() {
         if (isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM)) {
             continue;
         }
-        if (pEm->checkDeadFlag() == 1) {
+        if (pEm->checkDeadFlag() == true) {
             continue;
         }
         if (pEm->m_Hp > 0) {
@@ -525,7 +525,7 @@ void ColiseumBattle::StartEm() {
         if (isIdInRange(pEm->m_Id, OBJ_ID_EMA0, OBJ_ID_OM)) {
             continue;
         }
-        if (pEm->checkDeadFlag() == 1) {
+        if (pEm->checkDeadFlag() == true) {
             continue;
         }
         pEm->StartAction();

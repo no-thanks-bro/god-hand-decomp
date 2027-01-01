@@ -40,7 +40,8 @@ enum EM00_GOTO_TYPE {
     EM00_GOTO_12,
     EM00_GOTO_OMBB = 13,  /* to a cOmbb, to light it */
     EM00_GOTO_PL_SIDE = 14, /* a place beside or in front of the player */
-    EM00_GOTO_15 = 15
+    EM00_GOTO_15 = 15,
+    EM00_GOTO_16 = 16 /* asked, but nothing sets it */
 };
 #define EM00_GOTO_NO_LIMIT 999999.9f /* the time of setGoto: until it is there */
 
@@ -573,6 +574,14 @@ public:
         BLOW_AROUND_35 = 58,
         BLOW_EM6A_HEAD = 59
     };
+    /* the blows around it, setAreaBlow. GUESS: the names */
+    enum {
+        AREA_BLOW_WEAK,      /* these two: 2 meters */
+        AREA_BLOW_STRONG,
+        AREA_BLOW_FEET,      /* narrow, below it */
+        AREA_BLOW_STRONG_25, /* 2.5 meters */
+        AREA_BLOW_LOW
+    };
     /* places in m_pData: other textures for the model of another kind, by the kind that comes of it, and the files of objects.
        GUESS: the names; all the others are motions, each with its marks behind it, and effects, see below */
     enum {
@@ -883,7 +892,7 @@ public:
     virtual int vfunc_26();
     virtual void StartAction();
     virtual int isDeadHit();
-    void offSunglass(bool a);
+    void offSunglass(bool isOff); /* isOff is not used */
     void setEm65Separate();
     void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 isStart, f32 time);
     int isKind(eObjId id) { return m_EmKind == id; } /* GUESS: the name */
@@ -912,7 +921,7 @@ public:
     void func_00208260(); /* empty; Release() begins with it */
     int setupKindModel();
     int ckDamage(); /* GUESS: the name; 1: a blow has changed the state */
-    int ckEvadeAttack(int a);
+    int ckEvadeAttack(int isGuard);
     int ckDodge(); /* GUESS: the name; 1: it evades the blow, by a jump back (state 10) or by R1_vanish */
     int func_0020D138(); /* always 0; asked before ckEvadeAttack */
     int ckGuardByHits(); /* GUESS: the names of the next ones; 1: it has begun to block, after a number of blows that the level sets */
@@ -1088,9 +1097,9 @@ public:
     void R1_jumpBack();
     void R1_dizzy();
     void R1_floatToCenter();
-    void approachArenaEdge(f32 a);
-    void moveArenaEdge(f32 a);
-    void setArenaEdge(f32 a);
+    void approachArenaEdge(f32 addAng);
+    void moveArenaEdge(f32 addAng);
+    void setArenaEdge(f32 ang);
     void R1_arenaStand();
     void R1_arenaMove();
     void R1_arenaBlow();
@@ -1164,11 +1173,11 @@ public:
     void setAttack2(int damage, int part, int type, int seBlk, s16 seNo);
     void getPartsLocalPos(int parts, cVec *pOut); /* GUESS: the name; the place of the part, seen from the enemy */
     void moveAttack(); /* switches the collisions of the blows on while the motion marks it */
-    void setAreaBlow(u32 type); /* a blow around him */
+    void setAreaBlow(u32 type); /* a blow around him, AREA_BLOW_... */
     void setCounterBlow(); /* a blow around him after FLAG2_COUNTER_HIT */
     int ckAttackHit(); /* GUESS: the names of this one and the next ones; sets m_IsAttackHit */
     int setNextAttack(); /* 1: a new attack has begun */
-    int ckTurnOrBlow(int a); /* GUESS: the name; 1: he turns to the player close to him, jumps back or strikes; a 0: only if the player is not in front of him */
+    int ckTurnOrBlow(int isFrontOk); /* GUESS: the name; 1: he turns to the player close to him, jumps back or strikes */
     int ckR700FloorAction(); /* GUESS: the name; the state 134 on some kinds of ground in the room r700 */
     void moveDizzyEffect();
     void moveDarkEffect(); /* it glows in the dark world */
@@ -1249,7 +1258,7 @@ public:
     cOmItem *searchItem3D1();
     int canGetWeapon(); /* its hands are free and it is of a kind that takes weapons */
     int checkFall(); /* 1: it fell down (SCE_AT_FALL, rooms r200 and r204); m_ReturnPos is the place where it comes back */
-    void setGuard(u8 a); /* GUESS: the name; begins R1_guard; m_GuardTime is set by the kind and the level of the game */
+    void setGuard(u8 isPushed); /* GUESS: the name; begins R1_guard; m_GuardTime is set by the kind and the level of the game */
     void callVoice(); /* GUESS: the name; one of the voices of his kind */
     void turnPartsToPlayer(); /* GUESS: the name; the part 31 of the kind OBJ_ID_EM0D */
     int ckR700Area(); /* GUESS: the name; 1: he stands in an area of the kind 12 in the room r700 and goes to its middle */

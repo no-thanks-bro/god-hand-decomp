@@ -94,7 +94,7 @@ public:
         if (Sys.m_StopFlag2 & cSys::STOPFLAG2_OM) {
             return true;
         }
-        return cGameObj::isClip() != 0;
+        return cGameObj::isClip() != false;
     }
     void setHard() { bitOn(m_OmFlag, OM_FLAG_HARD); } /* GUESS: the name, and which bit it sets */
 

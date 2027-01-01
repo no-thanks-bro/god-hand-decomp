@@ -216,7 +216,7 @@ void esp08::draw() {
     if (m_VanishFrame) {
         rate *= (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
     }
-    if (isControlled() == 1 && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
+    if (isControlled() == true && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
         rate *= m_pControl->m_Alpha;
     }
     int type = cVram::TYPE_ALPHA;

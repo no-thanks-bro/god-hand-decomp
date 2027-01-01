@@ -24,7 +24,7 @@ public:
         m_Gravity = gravity;
     }
     void move() {
-        if (isActive() == 1) {
+        if (isActive() == true) {
             f32 rate = g_EmManage.GetSpeedRate();
             m_Pos += m_Speed * rate;
             m_Rot += m_RotSpeed * rate;

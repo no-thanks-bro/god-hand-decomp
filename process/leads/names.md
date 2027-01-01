@@ -106,7 +106,7 @@
   Sounds that several places call stand in `cSnd.h` (`SE_NO_...`, `SE_ROOM_...`). Left as numbers on purpose: `m_Rno0 = 1` for any object (`cEventActor::startReleaseObj`), `m_Rno1 == 2` in `ckNearEm`, state 3 of `cOmbd`, `cOmbb` (they have only two),
   the sounds of `getItemSe` (0xD2 to 0xDF, voices for small and great finds), the kinds of `m_ParentType`, the sounds 45, 50, 218, 246, 263, 274, 299 of the core.
   `ChkLine`: done. `AK_HIT_INFO::KIND_ANY`, `FLAG_...`, `PASS_...` (what a search lets out); read from the faces "AKG" of all rooms (pieces `box_`, `bench` have 0x10, `JMP_` 0x20 and 0x40, `FLY_` 4, `pthru_ak` 0x200, fences 8).
-  Still numbers: 0x80 (most walls around a room), 0x100 (only asked with 0x20), 1 (never asked), 2 (`cEm00.cpp` `& 2`: one is thrown back with the sound 263; no room has it); `& 0x120`, `& 0x400` and the masks of `ChkCollScrWall` in `cEm00.cpp`, `pl00.cpp` can take the names.
+  Still numbers: 0x80 (most walls around a room), 0x100 (only asked with 0x20), 1 (never asked), 2 (`cEm00.cpp` `& 2`: one is thrown back with the sound 263; no room has it).
   Open: the joints of `cObjSimple::moveParent` (those of `manParts.h`) and of `cOm53`, `cOm59`, the motions of `cOmWeapon`.
 - **Damage and sizes of arrays** (1 January 2027). `DMG_KIND_PLAYER`, `_ENEMY`, `_OBJECT`, `_ALL`: whose side a blow or its taker is on; `cCollisionManager` lets each kind hit the takers of the others, `ALL` (explosions, the fence of the arena) everybody.
   `cDamageUnit::FLAG_THROUGH_WALL`, `cDamageTake::TAKE_HIT` are numbers of bits (`bitOn`, `flagTest`). Left: bits 2, 3, 6 of `m_TakeFlag` in `cOm15` (read there, nobody sets them).

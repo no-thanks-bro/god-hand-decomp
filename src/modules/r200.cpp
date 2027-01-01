@@ -84,7 +84,7 @@ public:
     }
 
     void move() {
-        if (isActive() == 1) {
+        if (isActive() == true) {
             if (!flagTest(m_pObj->m_OmFlag, cOmBase::OM_FLAG_ACTIVE)) {
                 if (roomFlagCk(m_OnFlag)) {
                     bitOn(m_pObj->m_OmFlag, cOmBase::OM_FLAG_ACTIVE);

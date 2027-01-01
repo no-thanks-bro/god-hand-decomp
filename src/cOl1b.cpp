@@ -80,7 +80,7 @@ void cOl1b::moveShake() {
 }
 
 void cOl1b::R0_wait() {
-    if (m_IsDisabled == 0 && isOpen() == 1) {
+    if (m_IsDisabled == 0 && isOpen() == true) {
         if (checkDamage(m_pDamageTake) == 1) {
             m_MutekiTime = 3.0f;
             if (m_Hp <= 0) {
@@ -91,7 +91,7 @@ void cOl1b::R0_wait() {
         }
     }
     moveShake();
-    if (isOpen() == 1 && isActive() == 0) {
+    if (isOpen() == true && !isActive()) {
         setPickUpButton(2.0f);
     }
 }

@@ -345,7 +345,7 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
         if (isIdFrom(pEm->m_Id, OBJ_ID_EM + 0x80)) {
             continue;
         }
-        if (type != 2 && pEm->isDamage() == 0) {
+        if (type != 2 && !pEm->isDamage()) {
             f32 height = pos.y - pEm->getLockOnPos()->y;
             height = absF(height);
             if (height > 1.5f) {
@@ -415,7 +415,7 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
         }
         cVec tgt(*pOm->getLockOnPos());
         f32 dist = capVu0MagnitudeSqXZ(pos, tgt);
-        if (bitTest(pOm->m_OmFlag, 10) == 1) {
+        if (bitTest(pOm->m_OmFlag, 10) == true) {
             if (dist > (range * 2.0f) * (range * 2.0f)) {
                 continue;
             }
@@ -510,7 +510,7 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
                     continue;
                 }
             }
-        } else if (pEm->isDamage() == 0) {
+        } else if (!pEm->isDamage()) {
             height = pos.y - pEm->getLockOnPos()->y;
             height = absF(height);
             if (height > 1.5f) {
@@ -597,7 +597,7 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
             if (dist > farthest) {
                 continue;
             }
-        } else if (bitTest(pOm->m_OmFlag, 10) == 1) {
+        } else if (bitTest(pOm->m_OmFlag, 10) == true) {
             if (dist > (range * 2.0f) * (range * 2.0f)) {
                 continue;
             }

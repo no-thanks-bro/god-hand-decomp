@@ -100,7 +100,7 @@ public:
                 for (u32 i = 0; i < CHILD_NUM; i++) {
                     if (m_pChild[i]) {
                         vecAdd(*m_pChild[i]->m_pPos, move, *m_pChild[i]->m_pPos);
-                        if (isGameObj(m_pChild[i]) == 1) {
+                        if (isGameObj(m_pChild[i]) == true) {
                             ((cGameObj *)m_pChild[i])->setPos(*m_pChild[i]->m_pPos);
                         }
                     }
@@ -126,7 +126,7 @@ public:
                         cVec ofs;
                         vecSub(*pChild->m_pPos, trans, ofs);
                         *pChild->m_pPos = m_pParts->m_Mtx * ofs;
-                        if (isGameObj(m_pChild[i]) == 1) {
+                        if (isGameObj(m_pChild[i]) == true) {
                             ((cGameObj *)m_pChild[i])->setPos(*m_pChild[i]->m_pPos);
                         }
                     }

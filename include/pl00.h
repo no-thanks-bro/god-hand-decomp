@@ -190,6 +190,41 @@ public:
         PLFLAG_GOD_REEL = 0x800000, /* setGodReelEffect in this frame */
         PLFLAG_THROW_SUB_WEAPON = 0x1000000 /* isThrowSubWeapon */
     };
+    /* where a blow can hit, the second parameter of setAttack1 and 2; moveAttack sets the place and the size. Boxes, if nothing else is said;
+       a number in the name: length or radius in tenths of a meter. The numbers that are not here are used by no blow. GUESS: the names */
+    enum {
+        BLOW_FRONT = 0,
+        BLOW_FRONT_WIDE = 1,
+        BLOW_FRONT_WIDE_GROUND = 2,
+        BLOW_FRONT_LOW = 3,
+        BLOW_HIGH = 4, /* a ball at his chest; the same for the kicks */
+        BLOW_HIGH_15 = 6,
+        BLOW_HIGH_KICK = 7,
+        BLOW_HIGH_MIDDLE = 8, /* two balls */
+        BLOW_FRONT_UPRIGHT = 10, /* down to the ground */
+        BLOW_FRONT_UPRIGHT_10 = 11, /* these two are the same */
+        BLOW_FRONT_UPRIGHT_10_2 = 12,
+        BLOW_HIGH_10 = 13,
+        BLOW_AROUND_60 = 14, /* all around him */
+        BLOW_HIGH_10_2 = 15,
+        BLOW_FRONT_SQUARE_20 = 16,
+        BLOW_FRONT_SQUARE_15 = 17,
+        BLOW_CHEST = 20, /* these three: R1_godHand37, 29 and 32 */
+        BLOW_MIDDLE = 21,
+        BLOW_FRONT_SMALL = 22,
+        BLOW_BODY = 23, /* a box around his body: nobody may be near */
+        BLOW_ABOVE_12 = 24, /* these two: R1_airAttack */
+        BLOW_ABOVE_15 = 25,
+        BLOW_GROUND = 26, /* an enemy that lies at his feet */
+        BLOW_HIGH_5 = 29,
+        BLOW_HIGH_MIDDLE_7 = 30, /* two balls */
+        BLOW_WEAPON = 31, /* these four: R1_weaponAttack */
+        BLOW_WEAPON_HIGH_15 = 32, /* a ball */
+        BLOW_WEAPON_THIN_30 = 33,
+        BLOW_WEAPON_LONG_40 = 34,
+        BLOW_BEHIND = 37, /* these two: R1_backAttack */
+        BLOW_FRONT_LONG_20 = 38
+    };
     enum { PLFLAG_LAST = 0xFE000076 }; /* the ones that stay; Move() takes the others away before each frame */
     pl00();
     virtual ~pl00();
