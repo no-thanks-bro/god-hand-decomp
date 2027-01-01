@@ -323,3 +323,30 @@ Both accepted ones are as strong as the rule asks; compiled again, `getMotionCur
 | 4 nothing more inside | **not shown**: it rests on `Move` alone |
 
 Advice: it stays out, `Move` and `MoveScroll` stay `INCLUDE_ASM`. What would change this: a text with less in it that matches both. The nearest is the block without `div.s` (`MoveScroll` equal, `Move` one store away).
+
+## The source around the block changed (1 January 2027, a fresh agent): no smaller block for `Move`, and which step of the compiler refuses it
+
+About 5,000 versions of `Move` (some 30 ideas by hand, the rest by script: helper texts, one variable or several, loops that run once, 550 inside or outside of them) and 130 of `MoveScroll`. No new match of `Move`, so **there is no proposal**. The dumps name the causes:
+
+**The late store (99.07%).** Not a question of spelling. In both schedulings 550 is ready together with the store of `m_Pitch`. A constant for a compiled instruction counts 2 cycles plus the rest of the chain (division 6, block, store), the store only 1 up to the next block:
+with the division in C++ 550 always wins. If only an assembly block uses 550, both count the same and the store goes first, as in the game.
+- One way round it was found: 550 as a variable set inside a loop that runs once (`do { range = 550.0f; ... } while (0)` in an inline function with the difference inside). Then **all 107 operations stand in the game's order with a compiled division**. What is left are registers, so the order does not prove that the division is inside.
+  In all versions of this way the registers are worse (x_plus and the like 95.33 and 92.52, without an operand that is not read 94.39): the loop changes the weight of 550 and it gets $f3, $f2 or $f1, not $f5.
+
+**The registers.** The game has x in $f2, the quotient in $f1, the fraction in $f0, the product in $f2 again.
+| compiled | why it does not come out | best |
+| --- | --- | --- |
+| the division | x ends at the division, so the quotient is given the register of x. Apart only if the block takes x without reading it, if the quotient is bound to `$f1`, or if one variable holds quotient, fraction and product; then the product is in $f1 too | 99.07 (bound, x not read), 97.20 (x not read, product outside), 94.39 (nothing of that kind) |
+| the product | the fraction ends at the product, so the product is given $f0. If one variable holds x and the product, it still prefers $f0, and 550 has $f2 by then. Order: with the step in a loop that runs once all 107 stand right | 94.39, six lines, only registers (`z -= step; do { z = fraction(z, range) * range; } while (0);`) |
+| both, only `fpuFraction` | both causes above | 96.26; 95.33 in a form that anybody would write: `t = x / range; t = fpuFraction(t); t = t * range;` (the late store, the fraction and the product in $f1; x and quotient right) |
+| both, the pair alone in assembly | the same | 92.52 |
+
+This is read from the dumps of some ten versions and agrees with every score; it is a reading of this compiler, not a proof for every possible source.
+
+**`MoveScroll`** matches with less in a plain form, without a macro and without an operand that is not read: the block of four (`div.s $f1, %1, %2; cvt.w.s %0, $f1; cvt.s.w %0, %0; sub.s %0, $f1, %0`, `"=f"` or `"=&f"(r) : "f"(x), "f"(range) : "$f1"`) in
+`inline f32 rem(f32 x, f32 range) { do { x = fraction(x, range) * range; } while (0); return x; }`. The same source gives `Move` 85.98. The division outside, with no operand that is not read: 98.49.
+
+**One text for all 13 places: none.** The product has to be inside for `Move` (the second line of the table), and the 11 places of the fraction have no product. Besides, they need `$f0` as used up, and a result in `$f0` is then impossible.
+
+**What follows for the conditions.** 1 is unchanged: the pair is shown by the game, the block as a whole only by two functions of one file. 4: in `Move` each of the two ordinary instructions has now a cause in the compiler why it does not come out of C++, not only a score;
+in `MoveScroll` less is enough, as before. The decision stands: both functions stay `INCLUDE_ASM`. Not worth another search by spelling; new would be only a source in which x is really used again behind the division.

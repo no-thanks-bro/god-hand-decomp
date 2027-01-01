@@ -1,7 +1,8 @@
 /* 0x1740, 428 bytes.
    Waits only for the remainder (process/leads/asm_conv_review.md, "Third look"): with this helper, which is not allowed, it is a MATCH.
    Stuck without it: the whole number stands in $f0 and the fraction too, the quotient in $f1, x and the result in $f2. fpuTruncate() and fpuFraction()
-   use $f0 up, so their result is never there. Best with them: 94.44 (the number taken and set through a reference). */
+   use $f0 up, so their result is never there. Best with them: 96.26; 95.33 with t = x / range; t = fpuFraction(t); t = t * range;
+   Causes of each difference: asm_conv_review.md, last section. */
 /* what is left of x when the range is taken off as often as possible. GUESS: the name */
 inline f32 fpuRemainder(f32 x, f32 range) {
     f32 r;
