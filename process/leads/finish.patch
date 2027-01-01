@@ -33,10 +33,10 @@ index 2631411a..8715b2bc 100644
 -/local/
 -/CLAUDE.local.md
 diff --git a/config/compiler.json b/config/compiler.json
-index da08f7c0..058622b3 100644
+index c2e5c71d..23c880dc 100644
 --- a/config/compiler.json
 +++ b/config/compiler.json
-@@ -90,54 +90,6 @@
+@@ -138,54 +138,6 @@
          }
        ]
      },
@@ -113,28 +113,28 @@ index 8bbd898d..73256d55 100644
      if '--modules' in sys.argv:
          write('build/modules.ninja', '\n'.join([RULES, needs] + modbuild.ninja(write, [])) + '\n')
 diff --git a/docs/compiler.md b/docs/compiler.md
-index 2f362aeb..ef3166df 100644
+index fd892d11..4556d6fa 100644
 --- a/docs/compiler.md
 +++ b/docs/compiler.md
-@@ -168,7 +168,7 @@ more through a pointer, and used again, with no call and no label in between:
+@@ -205,7 +205,7 @@ more through a pointer, and used again, with no call and no label in between:
  - What could separate them is a number that the source cannot wrap: the hidden flag of a `static` object inside a function, tested after a store to a member. None of the flags found (0x466444, 0x4a6e00, 0x61b6f0, 0xfc0 of `r503`, 0x26b0 of `r607`,
    0x2140 of `r608`) stands so: they are tested at the start of the function or after a call. The order of their own stores is the same with both compilers.
  
--`ee-gcc2.95.3-136-late-loads` is a copy of build 1.36 with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it. With plain pointers it matches 8 of the 16,
-+"The copy" is build 1.36 with five bytes changed, made only to compare with; it is not part of this repository and nothing is compiled with it. With plain pointers it matches 8 of the 16,
+-`ee-gcc2.95.3-136-late-loads` is another copy of build 1.36, with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it, and the two bytes of the copy that the build uses are not changed in it. With plain pointers it matches 8 of the 16,
++"The copy with late loads" is another copy of build 1.36, with five bytes changed, made only to compare with. It is not part of this repository, nothing is compiled with it, and the two bytes of the copy that the build uses are not changed in it. With plain pointers it matches 8 of the 16,
  one less than the unchanged compiler with the first form (0x10f8 of `r100`). The two rules it switches off:
  
  1. Late loads: the rule above. This one alone gives these results.
 diff --git a/docs/tools.md b/docs/tools.md
-index f1a513f3..f2fffdb6 100644
+index d6dd4143..37140ff3 100644
 --- a/docs/tools.md
 +++ b/docs/tools.md
-@@ -17,11 +17,10 @@ build of its own, and all share one store of finished results.
- | `configure.py` | writes `build.ninja`; `tree.py` keeps the build's own copy of the source; `store.py` keeps the finished results and the texts of functions that match, for all working copies |
+@@ -18,11 +18,10 @@ build of its own, and all share one store of finished results.
  | `heavy.py` | shares out 6 GB of memory between the tools that need much of it, over all working copies, so that together they do not take more; without arguments it shows who has some now (`test_heavy.py` tests it) |
  | `split.py`, `modsplit.py` | main executable and modules -> assembly |
--| `cc.py` | the one place that runs the compiler; with `late_loads.py` (a changed copy, see `docs/compiler.md`) and `ps2as.py` (its assembler) |
-+| `cc.py` | the one place that runs the compiler; with `ps2as.py` (its assembler) |
+ | `cc.py` | the one place that runs the compiler; with `ps2as.py` (its assembler) |
+-| `compiler_copy.py` | makes the program that the C++ files are compiled with, a copy of that of build 1.36 with two bytes changed ([compiler.md](compiler.md)); `dk.sh` calls it when the copy is missing or damaged. `late_loads.py` makes another copy, only to compare with |
++| `compiler_copy.py` | makes the program that the C++ files are compiled with, a copy of that of build 1.36 with two bytes changed ([compiler.md](compiler.md)); `dk.sh` calls it when the copy is missing or damaged. |
  | `deadstrip.py` | a compiled file before it is linked: is it the game's; and the game's code in the place of functions that are not written yet (`INCLUDE_ASM`). It also takes out what the linker removed from the main executable, and `--notes` names what it left differently |
  | `modbuild.py`, `mkrel.py` | the modules: link, and write the `.rel` file |
  | `check_files.py`, `progress.py`, `check_rules.py` | hashes of the 82 files; every function against the original; rules for the source |
@@ -142,7 +142,7 @@ index f1a513f3..f2fffdb6 100644
  | `progress_svg.py` | the progress display in `README.md` |
  | `link.py` | links the main program; when that fails it names every function and variable that nobody defines, the file that uses it, and the line for `config/symbols/` or the name the address has already (`test_link.py` tests it). `try.py` says the same before the build |
  | `selftest.py` | tests of the tools themselves, in groups that run side by side (about 40 s); it runs `test_*.py` too |
-@@ -47,7 +46,6 @@ build of its own, and all share one store of finished results.
+@@ -48,7 +47,6 @@ build of its own, and all share one store of finished results.
  | --- | --- |
  | `try.py SRC -f FUNC` | compiles and compares; names the kind of difference to work on first (`wall.py`; `objcmp.py` compares), and the nearest real names for an unknown one |
  | `sisters.py FUNC` | writes the near-copies of a function that matches, compiles them and reports the exact ones |
@@ -255,41 +255,28 @@ index 1021d47e..d0a403a5 100644
      expect('sibling', c, 'nearest finished functions', '(1.00 of the opcodes)  src/filter.cpp:5')
      shutil.rmtree(top, ignore_errors=True)
 diff --git a/tools/cc.py b/tools/cc.py
-index c4237c91..f2a84903 100644
+index be269fe3..daacba64 100644
 --- a/tools/cc.py
 +++ b/tools/cc.py
-@@ -18,7 +18,6 @@ config/compiler.json:
+@@ -18,8 +18,7 @@ config/compiler.json:
                {"name": "cpp"|"cc1plus"|"as"|..., "run": "native"|"wibo"|"host", "cmd": [...],
                 "ext": extension of the output, "stdout": true when the tool writes there}
                native = Linux program (also 32-bit), wibo = Windows program, host = container tool.
--              A program named by its path in the repo: see tools/late_loads.py, which makes that one.
+-              A program named by its path in the repo is a changed copy: tools/compiler_copy.py makes that of the C++ files,
+-              tools/late_loads.py one to compare with.
++              A program named by its path in the repo is a changed copy: tools/compiler_copy.py makes that of the C++ files.
                In cmd: {dir} {in} {out} and, as whole items, {cppflags} {cflags} {asflags}.
                The first step is the preprocessor; it must keep its `# 1 "file"` lines (no -P):
                the depfile comes from them. The last one writes the object.
-@@ -57,7 +56,6 @@ import tempfile
- 
+@@ -59,7 +58,6 @@ import tempfile
  ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
  sys.path.insert(0, os.path.join(ROOT, "tools"))
+ import compiler_copy  # noqa: E402
 -import late_loads  # noqa: E402
  import ps2as  # noqa: E402
  import store  # noqa: E402
  
-@@ -130,6 +128,14 @@ def settings(src, profile=None, flags=None, image=None, add=""):
-     return pid, prof, out
- 
- 
-+def cc1plus():
-+    """The cc1plus that the C++ files are compiled with (the default profile of config/compiler.json) -> its full path."""
-+    conf = config()
-+    prof = conf["profiles"][conf["default"]]
-+    exe = next(s["cmd"][0] for s in prof["steps"] if s["cmd"][0].endswith("cc1plus.exe"))
-+    return exe.replace("{dir}", os.path.join(ROOT, "tools", "compilers", prof["path"]))
-+
-+
- def missing(prof):
-     """Why this profile cannot run here ('' = it can)."""
-     d = os.path.join(ROOT, "tools", "compilers", prof.get("path", ""))
-@@ -137,11 +143,6 @@ def missing(prof):
+@@ -139,11 +137,6 @@ def missing(prof):
          return "tools/compilers/%s is not there" % prof["path"]
      for s in prof["steps"]:
          exe = s["cmd"][0].replace("{dir}", d)
@@ -298,11 +285,11 @@ index c4237c91..f2a84903 100644
 -                exe = os.path.join(ROOT, late_loads.make(ROOT))
 -            except (OSError, ValueError) as e:
 -                return str(e)
-         if not (os.path.isfile(exe) or shutil.which(exe)):
-             return "%s is not there" % rel(exe)
-     return ""
+         if exe == compiler_copy.COPY:
+             why = compiler_copy.wrong(ROOT)
+             if why:
 diff --git a/tools/check_rules.py b/tools/check_rules.py
-index 5101c2ef..6cf9c9c8 100644
+index e579f1bc..5baa20e6 100644
 --- a/tools/check_rules.py
 +++ b/tools/check_rules.py
 @@ -3,7 +3,7 @@
@@ -314,61 +301,15 @@ index 5101c2ef..6cf9c9c8 100644
    - asm. `asm` stands only
        in include/include_asm.h (the macros for functions that are not written yet);
        in include/vu0*.h, inside an `inline` function;
-@@ -22,9 +22,8 @@ FAIL (nothing lands):
-     Everywhere only instructions of the vector unit and the 128-bit ones, which the compiler cannot
-     produce, with the moves to and from them (lq, sq, mfc1, mtc1) and a pointer moved on by quadwords; in the functions of the list also the
+@@ -24,7 +24,7 @@ FAIL (nothing lands):
      few of a loop (LOOP). No addresses, symbols, directives or .word / .byte / .incbin;
--  - something that is not said openly: README.md names every helper of include/vu0*.h, every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
--    tools/late_loads.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
+   - something that is not said openly: README.md names every helper of include/vu0*.h, every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
+     tools/compiler_copy.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
 -  - words of the working process (agent, batch, lane, parked, queue, scores in %), notes about a comparison with
-+  - something that is not said openly: README.md names every helper of include/vu0*.h, every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv;
 +  - words about how the source was made (batch, queue, scores in %), notes about a comparison with
      the game's code ("next idea", "ours", "not tried", "the game stores", names of registers) and names of tools, in a comment:
      the code must read as if only the game existed, so that no clean-up is needed at the end. That a form matches or not may stand
      in a FAKE comment alone (MATCHING);
-@@ -52,7 +51,6 @@ import csv
- import glob
- import hashlib
- import importlib
--import json
- import os
- import re
- import sys
-@@ -401,17 +399,11 @@ def helper_names(text):
-     return set(re.findall(r"^\s*(?:static\s+)?(?:__)?inline(?:__)?\s[^(;{]*?(\w+)\s*\(", text, re.M))
- 
- 
--def check_open(readme, names, conf):
--    """What README.md (its text) does not say: the names of functions in assembly, the changed compiler -> texts."""
-+def check_open(readme, names):
-+    """What README.md (its text) does not say: the names of functions in assembly -> texts."""
-     for n in sorted(names):
-         if not re.search(r"(?<!\w)%s(?!\w)" % re.escape(n), readme):
-             yield "README.md does not name %s, which is assembly" % n
--    changed = {i for i, p in conf["profiles"].items() if any("late_loads" in w for s in p["steps"] for w in s["cmd"])}
--    if conf["default"] in changed and "tools/late_loads.py" not in readme:
--        yield "README.md does not name tools/late_loads.py, the changed compiler in use"
--    for u, s in sorted(conf.get("units", {}).items()):
--        if isinstance(s, dict) and s.get("profile") in changed and conf["default"] not in changed:
--            yield "config/compiler.json: the changed compiler for %s alone" % u
- 
- 
- def check_asm(rel, text, listed):
-@@ -579,12 +571,12 @@ def main():
-     bad += check_list(rows)
-     with open(os.path.join(ROOT, "config", "functions.csv"), newline="", encoding="utf-8") as f:
-         bad += check_whole(list(csv.DictReader(f)))
--    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f, open(os.path.join(ROOT, "config", "compiler.json"), encoding="utf-8") as g:
-+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-         helpers = set()
-         for p in glob.glob(os.path.join(ROOT, "include", "vu0*.h")):
-             with open(p, encoding="utf-8") as h:
-                 helpers |= helper_names(h.read())
--        bad += check_open(f.read(), helpers | {r["name"] for r in rows} | set(CONTROL) | set(ORDINARY) | set(WHOLE), json.load(g))
-+        bad += check_open(f.read(), helpers | {r["name"] for r in rows} | set(CONTROL) | set(ORDINARY) | set(WHOLE))
-     for top in ("src", "include"):
-         for d, _, inside in os.walk(os.path.join(ROOT, top)):
-             for f in sorted(inside):
 diff --git a/tools/dk.sh b/tools/dk.sh
 index dd9c53a6..5139b373 100644
 --- a/tools/dk.sh
@@ -400,28 +341,6 @@ index dd9c53a6..5139b373 100644
      call() { "$PY" -IS tools/look.py "$NAME" "$SETUP" "$MEMORY" "$clone" "$cwd" "$STDIN" "$@"; }
      rc=0; call "" "$@" || rc=$?
      [ $rc = 221 ] || exit $rc
-diff --git a/tools/gcse.py b/tools/gcse.py
-index 760b479e..f3e7840c 100644
---- a/tools/gcse.py
-+++ b/tools/gcse.py
-@@ -25,7 +25,7 @@ import tempfile
- from concurrent.futures import ThreadPoolExecutor
- 
- sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
--import late_loads  # noqa: E402
-+import cc  # noqa: E402
- 
- ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
- 
-@@ -65,7 +65,7 @@ def report(source, name, flags, others=False):
-         text = subprocess.run([sys.executable, 'tools/cc.py', os.path.join(d, 'x.cpp'), '-E'], cwd=ROOT, capture_output=True)
-         with open(os.path.join(d, 'x.i'), 'wb') as f:
-             f.write(re.sub(rb'(?m)^#pragma interface.*$', b'', text.stdout))      # else the functions inside of classes are left out
--        r = subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
-+        r = subprocess.run(['wibo', cc.cc1plus(), '-quiet'] + flags.split() +
-                            ['-G0', '-g', '-fno-exceptions', '-fbyte-bool', '-dG', '-ds', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'],
-                            cwd=d, capture_output=True)
-         if r.returncode:
 diff --git a/tools/heavy.py b/tools/heavy.py
 index 2257a8ed..92323a51 100644
 --- a/tools/heavy.py
@@ -436,19 +355,19 @@ index 2257a8ed..92323a51 100644
  WAIT = int(os.environ.get('HEAVY_WAIT', '1500'))       # seconds, then an error
  SHARED = '/cache'
 diff --git a/tools/look.py b/tools/look.py
-index 072db2de..1b47f2c7 100644
+index 12bba2f8..f2f41be6 100644
 --- a/tools/look.py
 +++ b/tools/look.py
-@@ -13,7 +13,7 @@ nothing. So the commands work on a copy of this checkout in a volume, /work; the
- Both directions are one comparison of three versions of a file: /host, /work and the one that both had last (Copy.settle). When both
- sides changed a file, the one of the host stays, that of the command is saved as scratch/conflict/<time>/<file> and the call says so.
+@@ -15,7 +15,7 @@ sides changed a file, the one of the host stays, that of the command is saved as
+ 
+ The changed copy of the compiler in tools/compilers/ (tools/compiler_copy.py) is made on the host, before the list, when it is missing or damaged.
  
 -Not copied: build/ and asm/ (volumes of their own), .git, .lanes/, iso/, __pycache__/. disc/ and tools/compilers/ are only read: of
 +Not copied: build/ and asm/ (volumes of their own), .git, iso/, __pycache__/. disc/ and tools/compilers/ are only read: of
  a worktree they are those of the clone.
  """
  import hashlib
-@@ -25,7 +25,7 @@ import sys
+@@ -27,7 +27,7 @@ import sys
  import threading
  import time
  
@@ -457,52 +376,8 @@ index 072db2de..1b47f2c7 100644
  FIXED = ('disc', 'tools/compilers')
  READ_ONLY = ('disc/', 'tools/compilers/')
  UNKNOWN = 0                                                      # in place of the state of a file: it has to be read
-diff --git a/tools/loops.py b/tools/loops.py
-index 6094dcfa..0267ca7f 100644
---- a/tools/loops.py
-+++ b/tools/loops.py
-@@ -22,7 +22,7 @@ import tempfile
- from concurrent.futures import ThreadPoolExecutor
- 
- sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
--import late_loads  # noqa: E402
-+import cc  # noqa: E402
- from gcse import ROOT, section  # noqa: E402
- 
- 
-@@ -33,7 +33,7 @@ def report(source, name, flags):
-         text = subprocess.run([sys.executable, 'tools/cc.py', os.path.join(d, 'x.cpp'), '-E'], cwd=ROOT, capture_output=True)
-         with open(os.path.join(d, 'x.i'), 'wb') as f:
-             f.write(re.sub(rb'(?m)^#pragma interface.*$', b'', text.stdout))      # else the functions inside of classes are left out
--        r = subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
-+        r = subprocess.run(['wibo', cc.cc1plus(), '-quiet'] + flags.split() +
-                            ['-G0', '-g', '-fno-exceptions', '-fbyte-bool', '-ds', '-dL', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'],
-                            cwd=d, capture_output=True)
-         if r.returncode:
-diff --git a/tools/lreg.py b/tools/lreg.py
-index 3404f4da..644b7a05 100644
---- a/tools/lreg.py
-+++ b/tools/lreg.py
-@@ -16,7 +16,7 @@ import tempfile
- 
- ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
- sys.path.insert(0, os.path.join(ROOT, 'tools'))
--import late_loads  # noqa: E402
-+import cc  # noqa: E402
- 
- NAMES = '$0 at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra'.split()
- 
-@@ -36,7 +36,7 @@ def main(src, func, flags='-O2 -mvu0-use-vf0-vf15'):
-         text = subprocess.run([sys.executable, 'tools/cc.py', src, '-E'], cwd=ROOT, capture_output=True).stdout
-         with open(os.path.join(d, 'x.i'), 'wb') as f:
-             f.write(re.sub(rb'(?m)^#pragma interface.*$', b'', text))      # else the functions inside of classes are left out
--        subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
-+        subprocess.run(['wibo', cc.cc1plus(), '-quiet'] + flags.split() +
-                        ['-G0', '-g', '-fno-exceptions', '-fbyte-bool', '-dl', '-dg', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'], cwd=d)
-         low, glob = part(os.path.join(d, 'x.i.lreg'), func), part(os.path.join(d, 'x.i.greg'), func)
-     got = {int(a): int(b) for a, b in re.findall(r'(\d+) in (\d+)', glob[glob.index('Register dispositions'):])}
 diff --git a/tools/members.py b/tools/members.py
-index 861105e3..b18f116f 100644
+index 798b5c60..8da947ef 100644
 --- a/tools/members.py
 +++ b/tools/members.py
 @@ -20,7 +20,6 @@ How a use finds its class: the compiler says it. Every use gets a name of its ow
@@ -513,15 +388,7 @@ index 861105e3..b18f116f 100644
  Comments: `Class::field_0x10`, and field_0x10 alone when everything around it means the same member.
  """
  import argparse
-@@ -40,7 +39,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
- sys.path.insert(0, os.path.join(ROOT, "tools"))
- import cc            # noqa: E402
- import cppscan       # noqa: E402
--import late_loads    # noqa: E402
- 
- TOOL = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()
- FIELD = r"field_0x[0-9a-f]+\w*"
-@@ -50,7 +48,6 @@ SHARED = "/cache/members.pkl"        # the last index of any working copy: a new
+@@ -50,7 +49,6 @@ SHARED = "/cache/members.pkl"        # the last index of any working copy: a new
  NOTE = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
  CLASS = re.compile(r"(?:^|[\s>])(class|struct|union)\s+(?:\w+::)*(\w+)?\s*(?::([^{;(]*))?$")
  ATTR = re.compile(r"\b__attribute__\s*\(\(.*?\)\)", re.S)
@@ -529,7 +396,7 @@ index 861105e3..b18f116f 100644
  Decl = collections.namedtuple("Decl", "path owner name pos stmt")
  Use = collections.namedtuple("Use", "path pos name owner")
  
-@@ -66,7 +63,7 @@ def blank(t, directives=False):
+@@ -66,7 +64,7 @@ def blank(t, directives=False):
  
  def files():
      out = []
@@ -538,7 +405,7 @@ index 861105e3..b18f116f 100644
          for e in exts:
              out += glob.glob(os.path.join(ROOT, d, "**", "*." + e), recursive=True)
      return sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for p in out)
-@@ -92,8 +89,7 @@ class Types:
+@@ -92,8 +90,7 @@ class Types:
          self.by = collections.defaultdict(list)       # class -> [paths]
          self.renamed = set()     # {((path, class), old name)}: declared under a new name already
          for p, t in texts.items():
@@ -548,7 +415,7 @@ index 861105e3..b18f116f 100644
          for cls, old, new in renamed:
              self.renamed |= {(k, old) for k in self.keys(cls) if old not in self.decls[k] and new in self.decls[k]}
  
-@@ -291,24 +287,6 @@ def is_init(t, a, b):
+@@ -291,24 +288,6 @@ def is_init(t, a, b):
      return bool(re.search(r"\)\s*(?:const\s*)?:(?!:)[^;{}?]*$", t[s + 1:a])) and bool(re.search(r"[:,]\s*$", t[s + 1:a]))
  
  
@@ -573,7 +440,7 @@ index 861105e3..b18f116f 100644
  def resolve(texts, types, pattern, known=None, say=True):
      """[Use] for every use of a member whose name fits the pattern, and the uses nobody could resolve [(path, pos, name)]."""
      rx = re.compile(r"\b(?:%s)\b" % pattern)
-@@ -338,11 +316,10 @@ def resolve(texts, types, pattern, known=None, say=True):
+@@ -338,7 +317,6 @@ def resolve(texts, types, pattern, known=None, say=True):
              occ.append((p, a, m.group(), bare))
      if not occ:
          return sorted(uses), [], {}
@@ -581,12 +448,7 @@ index 861105e3..b18f116f 100644
      un = units()
      prof = next(iter(un.values()))
      d = os.path.join(ROOT, "tools", "compilers", prof["path"], "lib", "gcc-lib", "ee", "2.95.3")
--    cc1 = os.path.join(ROOT, late_loads.make(ROOT)) if any(s["cmd"][0] == late_loads.COPY for s in prof["steps"]) else d + "/cc1plus.exe"
-+    cc1 = d + "/cc1plus.exe"
-     shutil.rmtree(TREE, ignore_errors=True)
-     os.makedirs(os.path.join(TREE, "out"))
-     marks = collections.defaultdict(list)
-@@ -350,14 +327,6 @@ def resolve(texts, types, pattern, known=None, say=True):
+@@ -350,14 +328,6 @@ def resolve(texts, types, pattern, known=None, say=True):
          marks[o[0]].append(n)
      votes = collections.defaultdict(set)
      jobs = {(s, c, f): (s, c, f, d, cc1) for s, c, f in un}
@@ -601,7 +463,7 @@ index 861105e3..b18f116f 100644
      nobody, logs = set(), {}
  
      def tagged(p, left):
-@@ -380,21 +349,12 @@ def resolve(texts, types, pattern, known=None, say=True):
+@@ -380,21 +350,12 @@ def resolve(texts, types, pattern, known=None, say=True):
          """The jobs that see one of these files; a header may be seen by all."""
          if any(p.startswith("include/") for p in where):
              return dict(jobs)
@@ -625,7 +487,7 @@ index 861105e3..b18f116f 100644
          new = 0
          with cf.ThreadPoolExecutor(int(os.environ.get("MEMBERS_JOBS", "10"))) as ex:
              for src, got, bare, log in ex.map(compiled, run.values()):
-@@ -413,7 +373,7 @@ def resolve(texts, types, pattern, known=None, say=True):
+@@ -413,7 +374,7 @@ def resolve(texts, types, pattern, known=None, say=True):
      for n, (p, a, name, bare) in enumerate(occ):
          ks = set()
          for c in votes[n]:
@@ -634,7 +496,7 @@ index 861105e3..b18f116f 100644
              if c.endswith("::{anonymous}"):
                  o = c[:-len("::{anonymous}")].split("::")[-1]
                  ks |= {k for k in types.decls if k[1].startswith(o + "::") and name in types.decls[k]}
-@@ -430,10 +390,6 @@ def resolve(texts, types, pattern, known=None, say=True):
+@@ -430,10 +391,6 @@ def resolve(texts, types, pattern, known=None, say=True):
      return sorted(uses), lost, logs
  
  
@@ -737,7 +599,7 @@ index ac9b73d7..b5804b09 100644
  
  def main(args):
 diff --git a/tools/selftest.py b/tools/selftest.py
-index cfb51c5f..ebd710d1 100644
+index b762b379..a6628d08 100644
 --- a/tools/selftest.py
 +++ b/tools/selftest.py
 @@ -1,13 +1,12 @@
@@ -765,7 +627,7 @@ index cfb51c5f..ebd710d1 100644
      "build": lambda: [build()] + [f() for c in [functions()] for f in (c.deadstrip, c.second_tables, c.module_stubs)],      # they write into asm/ and build/ too
 -    "tables": lambda: [f() for f in (copy_of_the_source, given_names, compiler_copy, assembler_threads, saving, splitting, join_lines, taken_out)],
 -    "parked": lambda: parked(),
-+    "tables": lambda: [f() for f in (copy_of_the_source, given_names, open_words, assembler_threads, saving, splitting, taken_out)],
++    "tables": lambda: [f() for f in (copy_of_the_source, given_names, compiler_copy, assembler_threads, saving, splitting, taken_out)],
  }
  MEMORY = 1500                             # megabytes: all groups together
  
@@ -1181,73 +1043,77 @@ index cfb51c5f..ebd710d1 100644
  def permuting():
      """tools/permute.py reads C as well as C++, and comments inside a function."""
      env = {k: v for k, v in os.environ.items() if k not in ("CC_CONFIG", "CC_CACHE", "RESULT_STORE")}
-@@ -989,48 +595,14 @@ def tree_files(top):
-     return [os.path.join(d, f) for d, _, fs in os.walk(top) for f in fs]
+@@ -990,34 +596,31 @@ def tree_files(top):
  
  
--def compiler_copy():
--    """tools/late_loads.py: only the right compiler is changed, by five bytes in two places, and a damaged copy is made anew."""
+ def compiler_copy():
+-    """The changed copies of the compiler, that of the build (tools/compiler_copy.py) and that to compare with (tools/late_loads.py): only the right
+-    program is changed, only in the bytes that are named, and a damaged copy is made anew. The build does not take a wrong one."""
++    """The changed copy of the compiler (tools/compiler_copy.py): only the right program is changed, only in the bytes that are named, and a damaged
++    copy is made anew. The build does not take a wrong one."""
+     import compiler_copy as C
 -    import late_loads as L
+     import tree
 -    good = L.read(os.path.join(ROOT, L.FROM))
--    if not good:
--        return print("SKIP late_loads.py: %s is not there" % L.FROM)
--    new = L.changed(good)
--    diff = [i for i, (x, y) in enumerate(zip(good, new)) if x != y]
--    check("late_loads.py: five bytes in two places", len(new) == len(good) and diff == [0x78A20, 0x78A21, 0x78A22, 0x13B276, 0x13B277], diff[:9])
--    try:
--        L.changed(good[:-1] + bytes([good[-1] ^ 1]))
--        check("late_loads.py: another compiler", False, "accepted")
--    except ValueError as e:
--        check("late_loads.py: another compiler", "sha1" in str(e), e)
--    root = os.path.join(WORK, "late")
--    os.makedirs(os.path.dirname(os.path.join(root, L.FROM)))
--    shutil.copyfile(os.path.join(ROOT, L.FROM), os.path.join(root, L.FROM))
--    for what in ("missing", "damaged"):
--        p = os.path.join(root, L.make(root))
--        check("late_loads.py: the copy was " + what, L.read(p) == new and L.read(os.path.join(root, L.FROM)) == good)
--        with open(p, "r+b") as f:
--            f.write(b"XX")
-+def open_words():
-+    """What README.md has to name (tools/check_rules.py)."""
-     import check_rules as R
--    both = {"profiles": {"old": {"steps": [{"cmd": ["{dir}/cc1plus.exe"]}]}, "new": {"steps": [{"cmd": [L.COPY]}]}}}
--    for what, text, names, conf, want in (
--            ("nothing to say", "", (), {"default": "old"}, 0), ("a function is not named", "copyAll", ("copy",), {"default": "old"}, 1),
--            ("a function is named", "`copy`", ("copy",), {"default": "old"}, 0), ("the changed compiler is not named", "", (), {"default": "new"}, 1),
--            ("the changed compiler is named", "tools/late_loads.py", (), {"default": "new"}, 0),
--            ("the changed compiler for one file", "tools/late_loads.py", (), {"default": "old", "units": {"src/x.cpp": {"profile": "new"}}}, 1)):
--        got = list(R.check_open(text, names, {**both, **conf}))
-+    for what, text, names, want in (("nothing to say", "", (), 0), ("a function is not named", "copyAll", ("copy",), 1), ("a function is named", "`copy`", ("copy",), 0)):
-+        got = list(R.check_open(text, names))
-         check("check_rules.py: README.md, " + what, len(got) == want, got)
-     got = R.helper_names("inline void vu0A(f32 (&d)[4], f32 s) {\n    g(d);\n}\n/* d = 0 */\ninline f32 *vu0B(f32 *d) {\n    return d;\n}\nvoid h();\n")
-     check("check_rules.py: README.md has to name the helpers", got == {"vu0A", "vu0B"}, got)
--    prof = REAL["profiles"][REAL["default"]]
--    runs = [s["cmd"][0].replace("{dir}", os.path.join(ROOT, "tools", "compilers", prof["path"])) for s in prof["steps"]]
--    used = L.cc1plus()
--    check("late_loads.py: lreg, gcse and loops ask the compiler of the C++ files",
--          used in [os.path.join(ROOT, r) for r in runs] and hashlib.sha1(L.read(used)).hexdigest() in (L.SHA1_FROM, L.SHA1_COPY), used)
--    for name in ("lreg", "gcse", "loops"):
--        with open(os.path.join(ROOT, "tools", name + ".py"), encoding="utf-8") as f:
--            text = f.read()
--        check("late_loads.py: %s.py names no compiler itself" % name, "late_loads.cc1plus()" in text and "late_loads.COPY" not in text)
- 
- 
- def assembler_threads():
-@@ -1051,7 +623,6 @@ def assembler_threads():
- 
++    good = C.read(os.path.join(ROOT, C.FROM))
+     if not good:
+-        return print("SKIP the copies of the compiler: %s is not there" % L.FROM)
+-    for M, places in ((C, [0x10ED43, 0x10ED44]), (L, [0x78A20, 0x78A21, 0x78A22, 0x13B276, 0x13B277])):
+-        who = os.path.basename(M.__file__)
+-        new = M.changed(good)
+-        diff = [i for i, (x, y) in enumerate(zip(good, new)) if x != y]
+-        check(who + ": the bytes that are changed", len(new) == len(good) and diff == places, diff[:9])
+-        try:
+-            M.changed(good[:-1] + bytes([good[-1] ^ 1]))
+-            check(who + ": another compiler", False, "accepted")
+-        except ValueError as e:
+-            check(who + ": another compiler", "sha1" in str(e), e)
+-        root = os.path.join(WORK, who)
+-        os.makedirs(os.path.dirname(os.path.join(root, M.FROM)))
+-        shutil.copyfile(os.path.join(ROOT, M.FROM), os.path.join(root, M.FROM))
+-        for what in ("missing", "damaged"):
+-            p = os.path.join(root, M.COPY)
+-            check("%s: a copy that is %s is told" % (who, what), M is L or what.replace("damaged", "not the right one") in C.wrong(root), C.wrong(root))
+-            M.make(root)
+-            check("%s: the copy was %s" % (who, what), M.read(p) == new and M.read(os.path.join(root, M.FROM)) == good)
+-            with open(p, "r+b") as f:
+-                f.write(b"XX")
++        return print("SKIP compiler_copy.py: %s is not there" % C.FROM)
++    new = C.changed(good)
++    diff = [i for i, (x, y) in enumerate(zip(good, new)) if x != y]
++    check("compiler_copy.py: the bytes that are changed", len(new) == len(good) and diff == [0x10ED43, 0x10ED44], diff[:9])
++    try:
++        C.changed(good[:-1] + bytes([good[-1] ^ 1]))
++        check("compiler_copy.py: another compiler", False, "accepted")
++    except ValueError as e:
++        check("compiler_copy.py: another compiler", "sha1" in str(e), e)
++    root = os.path.join(WORK, "compiler_copy")
++    os.makedirs(os.path.dirname(os.path.join(root, C.FROM)))
++    shutil.copyfile(os.path.join(ROOT, C.FROM), os.path.join(root, C.FROM))
++    for what in ("missing", "damaged"):
++        p = os.path.join(root, C.COPY)
++        check("compiler_copy.py: a copy that is %s is told" % what, what.replace("damaged", "not the right one") in C.wrong(root), C.wrong(root))
++        C.make(root)
++        check("compiler_copy.py: the copy was " + what, C.read(p) == new and C.read(os.path.join(root, C.FROM)) == good)
++        with open(p, "r+b") as f:
++            f.write(b"XX")
+     prof = REAL["profiles"][REAL["default"]]
+     check("compiler.json: the C++ files are compiled with the copy", [s["cmd"][0] for s in prof["steps"] if s["name"] == "cc1plus"] == [C.COPY], prof)
+     used = [REAL["profiles"][u["profile"]] for u in REAL["units"].values() if "profile" in u]
+@@ -1071,7 +674,6 @@ def assembler_threads():
  def build():
      """The real build: what a change makes it do again (ninja -n), and that a damaged file is found."""
+     import compiler_copy
 -    import late_loads
      import tree
      p = subprocess.run([sys.executable, "tools/tree.py", "bash", "-c", "python3 configure.py && ninja"], cwd=ROOT, capture_output=True, text=True,
                         env={k: v for k, v in os.environ.items() if not k.startswith(("CC_", "RESULT_STORE"))})      # not the stand-in compiler of the tests above
-@@ -1069,7 +640,7 @@ def build():
+@@ -1089,7 +691,7 @@ def build():
      rels = sorted(os.listdir(os.path.join(root, "build/out/modules")))
      for n, least in (("tools/cc.py", jobs), ("tools/ps2as.py", jobs), ("config/compiler.json", jobs), ("tools/deadstrip.py", jobs),
                       ("tools/mkrel.py", len(rels)), ("include/include_asm.h", 1), ("tools/image.py", 1), ("config/functions.csv", jobs),
--                     (tree.listing(root, "tools/compilers")[0], jobs), (late_loads.COPY, jobs)):
-+                     (tree.listing(root, "tools/compilers")[0], jobs)):
+-                     (tree.listing(root, "tools/compilers")[0], jobs), (compiler_copy.COPY, jobs), (late_loads.COPY, jobs)):
++                     (tree.listing(root, "tools/compilers")[0], jobs), (compiler_copy.COPY, jobs)):
          p = os.path.join(root, n)
          st = os.stat(p)
          os.utime(p)
@@ -1379,7 +1245,7 @@ index 8ccb9ae7..b5302212 100644
                            ("a name of the game", (0x100, "run__4cFoo", "walk__4cFoo"), "name of the game"),
                            ("a name the compiler does not make", (0x400, "func_00000400", "add__9cFoo"), "as the compiler"),
 diff --git a/tools/tree.py b/tools/tree.py
-index 04c4fdb9..d9060196 100644
+index 158c075e..18b1e4d2 100644
 --- a/tools/tree.py
 +++ b/tools/tree.py
 @@ -16,9 +16,6 @@ disc by their hash. A changed file gets the present time of
@@ -1392,7 +1258,7 @@ index 04c4fdb9..d9060196 100644
  """
  import concurrent.futures as cf
  import fcntl
-@@ -192,7 +189,7 @@ def run(cmd, clean=False):
+@@ -200,7 +197,7 @@ def run(cmd, clean=False):
      lock()
      tools, stamp = container(), os.path.join(tree, '.container')
      if clean or read(stamp) not in (None, tools):           # ninja cannot see that the container is another one

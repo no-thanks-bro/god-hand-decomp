@@ -3,9 +3,10 @@
     tools/dk.sh python3 process/tools/late_loads_test.py all      finished files as they are: which functions change
     tools/dk.sh python3 process/tools/late_loads_test.py plain    every reference getter of a pointer or number becomes the plain variable
     tools/dk.sh python3 process/tools/late_loads_test.py parked   the drafts of process/parked/
+    tools/dk.sh python3 process/tools/late_loads_test.py unchanged   finished files: the compiler of the build against build 1.36 as it is
     tools/dk.sh python3 process/tools/late_loads_test.py lib      atexit and printf of the C library, in C (process/parked/compiler/)
 
-Profiles made here: base (build 1.36 with the flags of the build), rule1 (late loads only), rule2 (one constant of two widths only), both.
+Profiles made here: base (build 1.36 without any change, with the flags of the build), rule1 (late loads only), rule2 (one constant of two widths only), both.
 """
 import collections
 import copy
@@ -41,8 +42,8 @@ def changed(path, places):
 
 
 def profile(name, of, exe, places):
-    """A copy of a profile whose compiler has these places changed"""
-    prof = copy.deepcopy(CFG['profiles'][of])
+    """A copy of a profile whose compiler is exe with these places changed"""
+    prof, dst = copy.deepcopy(CFG['profiles'][of]), exe
     if places:
         dst = '%s/%s/%s' % (OUT, name, os.path.basename(exe))
         data = changed(exe, places)
@@ -51,15 +52,15 @@ def profile(name, of, exe, places):
             with open(dst, 'wb') as f:
                 f.write(data)
             os.chmod(dst, 0o755)
-        for s in prof['steps']:
-            s['cmd'] = [dst if x.endswith('/' + os.path.basename(exe)) else x for x in s['cmd']]
+    for s in prof['steps']:
+        s['cmd'] = [dst if x.endswith('/' + os.path.basename(exe)) else x for x in s['cmd']]
     CFG['profiles'][name] = prof
 
 
 ONE, TWO = (L.START, L.RETURN_0), (L.WIDTHS, L.NEVER)
 for n, p in (('base', []), ('rule1', [ONE]), ('rule2', [TWO]), ('both', [ONE, TWO])):
     profile(n, DEFAULT, L.FROM, p)
-profile('c-rule1', DEFAULT + '-c', L.FROM.replace('cc1plus', 'cc1'), [ONE])
+profile('c-rule1', 'ee-gcc2.95.3-136-c', L.FROM.replace('cc1plus', 'cc1'), [ONE])
 
 
 def flags(src, image):
@@ -152,14 +153,14 @@ def parked():
 
 def library():
     for f, spec in (('atexit', 'atexit@main:0x3a7b88'), ('printf', 'printf@main:0x3a6a20')):
-        for p in (DEFAULT + '-c', 'c-rule1'):
+        for p in ('ee-gcc2.95.3-136-c', 'c-rule1'):
             r = T.evaluate('%s/process/parked/compiler/%s.c' % (ROOT, f), [spec], 'main', profile=p, flags='-O2 -G0')[1][0]
             print(f, p, 'MATCH' if r.match else '%.1f%%' % r.score)
 
 
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else ''
-    if what not in ('all', 'plain', 'parked', 'lib'):
+    if what not in ('all', 'unchanged', 'plain', 'parked', 'lib'):
         sys.exit(__doc__)
     with heavy.places(2000, 'late_loads_test.py'):
         if what == 'lib':
@@ -167,5 +168,5 @@ if __name__ == '__main__':
         elif what == 'parked':
             parked()
         else:
-            profs = ['base', 'rule1', 'rule2', 'both'] if what == 'all' else ['base', 'rule1']
+            profs = ['base', 'rule1', 'rule2', 'both'] if what == 'all' else [DEFAULT, 'base'] if what == 'unchanged' else ['base', 'rule1']
             show(files(profs, what == 'plain'), profs)

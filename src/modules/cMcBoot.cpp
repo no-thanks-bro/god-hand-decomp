@@ -5,7 +5,6 @@
 #include "cMcPort.h"
 #include "cSnd.h"
 #include "memory.h"
-#include "include_asm.h"
 #include "pad.h"
 #include "Sys.h"
 

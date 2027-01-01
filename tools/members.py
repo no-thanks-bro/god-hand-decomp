@@ -40,7 +40,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import cc            # noqa: E402
 import cppscan       # noqa: E402
-import late_loads    # noqa: E402
+import compiler_copy    # noqa: E402
 
 TOOL = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()
 FIELD = r"field_0x[0-9a-f]+\w*"
@@ -342,7 +342,7 @@ def resolve(texts, types, pattern, known=None, say=True):
     un = units()
     prof = next(iter(un.values()))
     d = os.path.join(ROOT, "tools", "compilers", prof["path"], "lib", "gcc-lib", "ee", "2.95.3")
-    cc1 = os.path.join(ROOT, late_loads.make(ROOT)) if any(s["cmd"][0] == late_loads.COPY for s in prof["steps"]) else d + "/cc1plus.exe"
+    cc1 = compiler_copy.cc1plus(ROOT)
     shutil.rmtree(TREE, ignore_errors=True)
     os.makedirs(os.path.join(TREE, "out"))
     marks = collections.defaultdict(list)

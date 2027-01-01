@@ -15,7 +15,6 @@
 #include "cSpuHeap.h"
 #include "cSubScr.h"
 #include "cTaskManager.h"
-#include "include_asm.h"
 #include "libgraph.h"
 #include "libvu0.h"
 #include "objId.h"

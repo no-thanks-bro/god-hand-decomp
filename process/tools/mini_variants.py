@@ -12,8 +12,8 @@ FL are the flags of the sound code: change them for other files. It does not see
 import sys,os,re,subprocess,collections,difflib
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, 'tools')
-import late_loads
-CC=late_loads.cc1plus()
+import compiler_copy
+CC=compiler_copy.cc1plus()
 FL=0
 FL='-O2 -G0 -fno-exceptions -g0 -fno-byte-bool'.split()
 def norm(t):

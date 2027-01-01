@@ -33,7 +33,6 @@
 #include "eekernel.h"
 #include "esp19.h"
 #include "gp.h"
-#include "include_asm.h"
 #include "libdma.h"
 #include "libgraph.h"
 #include "memory.h"

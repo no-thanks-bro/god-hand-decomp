@@ -17,7 +17,8 @@ build of its own, and all share one store of finished results.
 | `configure.py` | writes `build.ninja`; `tree.py` keeps the build's own copy of the source; `store.py` keeps the finished results and the texts of functions that match, for all working copies |
 | `heavy.py` | shares out 6 GB of memory between the tools that need much of it, over all working copies, so that together they do not take more; without arguments it shows who has some now (`test_heavy.py` tests it) |
 | `split.py`, `modsplit.py` | main executable and modules -> assembly |
-| `cc.py` | the one place that runs the compiler; with `late_loads.py` (a changed copy, see `docs/compiler.md`) and `ps2as.py` (its assembler) |
+| `cc.py` | the one place that runs the compiler; with `ps2as.py` (its assembler) |
+| `compiler_copy.py` | makes the program that the C++ files are compiled with, a copy of that of build 1.36 with two bytes changed ([compiler.md](compiler.md)); `dk.sh` calls it when the copy is missing or damaged. `late_loads.py` makes another copy, only to compare with |
 | `deadstrip.py` | a compiled file before it is linked: is it the game's; and the game's code in the place of functions that are not written yet (`INCLUDE_ASM`). It also takes out what the linker removed from the main executable, and `--notes` names what it left differently |
 | `modbuild.py`, `mkrel.py` | the modules: link, and write the `.rel` file |
 | `check_files.py`, `progress.py`, `check_rules.py` | hashes of the 82 files; every function against the original; rules for the source |

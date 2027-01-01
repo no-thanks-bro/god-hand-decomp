@@ -13,6 +13,8 @@ nothing. So the commands work on a copy of this checkout in a volume, /work; the
 Both directions are one comparison of three versions of a file: /host, /work and the one that both had last (Copy.settle). When both
 sides changed a file, the one of the host stays, that of the command is saved as scratch/conflict/<time>/<file> and the call says so.
 
+The changed copy of the compiler in tools/compilers/ (tools/compiler_copy.py) is made on the host, before the list, when it is missing or damaged.
+
 Not copied: build/ and asm/ (volumes of their own), .git, .lanes/, iso/, __pycache__/. disc/ and tools/compilers/ are only read: of
 a worktree they are those of the clone.
 """
@@ -505,6 +507,17 @@ exec(compile(get(int(get(10))), 'look.py', 'exec'), {'__name__': 'inside', 'get'
 UP = 221         # exit code for tools/dk.sh: start the container, or make it anew, and call again
 
 
+def compiler(clone):
+    """The changed copy of the compiler (tools/compiler_copy.py) is made here, when it is missing or damaged: no command can write into tools/compilers/."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import compiler_copy
+    if os.path.exists(os.path.join(clone, compiler_copy.FROM)):
+        try:
+            compiler_copy.make(clone)
+        except (OSError, ValueError) as e:
+            sys.stderr.write('dk.sh: %s\n' % e)
+
+
 def outside(args):
     """The part on the host: look.py NAME SETUP MEMORY CLONE CWD WITH_STDIN TRIED CMD..., called by tools/dk.sh in the root of the checkout"""
     name, setup, memory, clone, cwd, stdin, tried = args[:7]
@@ -521,6 +534,7 @@ def outside(args):
             sent = json.loads(read(note) or b'{}')
         except ValueError:
             sent = {}
+        compiler(clone)
         look = look_at('.', clone, sent)
         blobs = look['data']
         look['data'] = [[p, len(d)] for p, d in blobs.items()]

@@ -61,7 +61,7 @@ The libraries of Sony and CRI and the runtime library of the compiler are not pa
 | file | what it says |
 | --- | --- |
 | `checksums.sha1` | the SHA-1 of the 82 files |
-| `compiler.json` | the compilers and their options |
+| `compiler.json` | the compilers and their options; `default` is the one of the C++ files |
 | `units.csv`, `sections.csv` | the source files of the main executable and where each one starts in every section |
 | `module_units.csv`, `module_sections.csv` | the same for the modules |
 | `modules.csv` | the modules: size, number of symbols and relocations, name in the archive on the disc |

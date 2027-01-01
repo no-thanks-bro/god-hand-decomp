@@ -18,7 +18,8 @@ config/compiler.json:
               {"name": "cpp"|"cc1plus"|"as"|..., "run": "native"|"wibo"|"host", "cmd": [...],
                "ext": extension of the output, "stdout": true when the tool writes there}
               native = Linux program (also 32-bit), wibo = Windows program, host = container tool.
-              A program named by its path in the repo: see tools/late_loads.py, which makes that one.
+              A program named by its path in the repo is a changed copy: tools/compiler_copy.py makes that of the C++ files,
+              tools/late_loads.py one to compare with.
               In cmd: {dir} {in} {out} and, as whole items, {cppflags} {cflags} {asflags}.
               The first step is the preprocessor; it must keep its `# 1 "file"` lines (no -P):
               the depfile comes from them. The last one writes the object.
@@ -57,6 +58,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import compiler_copy  # noqa: E402
 import late_loads  # noqa: E402
 import ps2as  # noqa: E402
 import store  # noqa: E402
@@ -142,6 +144,11 @@ def missing(prof):
                 exe = os.path.join(ROOT, late_loads.make(ROOT))
             except (OSError, ValueError) as e:
                 return str(e)
+        if exe == compiler_copy.COPY:
+            why = compiler_copy.wrong(ROOT)
+            if why:
+                return why
+            exe = os.path.join(ROOT, exe)
         if not (os.path.isfile(exe) or shutil.which(exe)):
             return "%s is not there" % rel(exe)
     return ""

@@ -16,7 +16,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import late_loads  # noqa: E402
+import compiler_copy  # noqa: E402
 from lreg import NAMES, part  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory(dir='scratch') as d:
     with open(os.path.join(d, 'x.i'), 'wb') as f:
         f.write(re.sub(rb'(?m)^#pragma interface.*$', b'', pre))
     flags = ['-O2', '-mvu0-use-vf0-vf15', '-G0', '-fno-exceptions', '-fbyte-bool'] + ([] if 'modules/' in a.src else ['-g'])
-    r = subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags + ['-da', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'], cwd=d, capture_output=True)
+    r = subprocess.run(['wibo', compiler_copy.cc1plus(), '-quiet'] + flags + ['-da', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'], cwd=d, capture_output=True)
     if r.returncode:
         sys.exit(r.stderr.decode()[-1500:])
     if a.regs:

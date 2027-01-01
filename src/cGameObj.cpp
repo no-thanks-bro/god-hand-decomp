@@ -1,3 +1,4 @@
+#include <new>
 #include "cGameObj.h"
 #include "PathFinding.h"
 #include "Sys.h"
@@ -6,7 +7,7 @@
 #include "cCamManager.h"
 #include "cPlBase.h"
 #include "fpu.h"
-#include "include_asm.h"
+#include "main.h"
 #include "motion.h"
 #include "motion_math.h"
 #include "range.h"
@@ -67,6 +68,7 @@ void cGameObj::SetTgtTurn(const cVec &tgt, f32 speed) {
 }
 
 void cGameObj::searchRoute(const cVec &goalPos, int) {
+    markTime("PATHCALC"); /* GUESS: the place */
     cVec goal = goalPos + cVec(0.0f, Game.m_PathHeight, 0.0f);
     m_RoutePos = goal;
     m_RouteDirect = 1;
@@ -169,27 +171,6 @@ inline bool operator<(const NEAR_POINT &a, const NEAR_POINT &b) { return a.m_Dis
 struct NEAR_POINT_LESS : public binary_function<NEAR_POINT, NEAR_POINT, bool> {
     bool operator()(const NEAR_POINT &a, const NEAR_POINT &b) const { return a < b; }
 };
-
-/* of sort() for these points, not written in C++ yet */
-template <>
-void __adjust_heap(NEAR_POINT *first, int holeIndex, int len, NEAR_POINT value, NEAR_POINT_LESS comp);
-template <>
-void __make_heap(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT_LESS comp, NEAR_POINT *, int *);
-template <>
-void sort_heap(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT_LESS comp);
-template <>
-void __partial_sort(NEAR_POINT *first, NEAR_POINT *middle, NEAR_POINT *last, NEAR_POINT *, NEAR_POINT_LESS comp);
-template <>
-void __introsort_loop(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT *, int depthLimit, NEAR_POINT_LESS comp);
-template <>
-void __insertion_sort(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT_LESS comp);
-template <>
-void __unguarded_insertion_sort_aux(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT *, NEAR_POINT_LESS comp);
-
-/* what these seven call */
-template void __push_heap(NEAR_POINT *first, int holeIndex, int topIndex, NEAR_POINT value, NEAR_POINT_LESS comp);
-template NEAR_POINT *__unguarded_partition(NEAR_POINT *first, NEAR_POINT *last, NEAR_POINT pivot, NEAR_POINT_LESS comp);
-template void __unguarded_linear_insert(NEAR_POINT *last, NEAR_POINT value, NEAR_POINT_LESS comp);
 
 /* whether something of the scenery stands between two places */
 inline int isBlocked(const cVec &from, const cVec &to) {
@@ -426,17 +407,3 @@ void cGameObj::fadeNearCamera(const cVec *pPos) {
         m_ModelFlag |= MODEL_FADE;
     }
 }
-
-INCLUDE_INLINE(__adjust_heap__H4ZP10NEAR_POINTZiZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X11X11X21X31_v, 232);
-
-INCLUDE_INLINE(__make_heap__H4ZP10NEAR_POINTZ15NEAR_POINT_LESSZ10NEAR_POINTZi_X01X01X11PX21PX31_v, 180);
-
-INCLUDE_INLINE(sort_heap__H2ZP10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X11_v, 228);
-
-INCLUDE_INLINE(__partial_sort__H3ZP10NEAR_POINTZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X01PX11X21_v, 280);
-
-INCLUDE_INLINE(__introsort_loop__H4ZP10NEAR_POINTZ10NEAR_POINTZiZ15NEAR_POINT_LESS_X01X01PX11X21X31_v, 420);
-
-INCLUDE_INLINE(__insertion_sort__H2ZP10NEAR_POINTZ15NEAR_POINT_LESS_X01X01X11_v, 268);
-
-INCLUDE_INLINE(__unguarded_insertion_sort_aux__H3ZP10NEAR_POINTZ10NEAR_POINTZ15NEAR_POINT_LESS_X01X01PX11X21_v, 120);

@@ -25,7 +25,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import late_loads  # noqa: E402
+import compiler_copy  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -65,7 +65,7 @@ def report(source, name, flags, others=False):
         text = subprocess.run([sys.executable, 'tools/cc.py', os.path.join(d, 'x.cpp'), '-E'], cwd=ROOT, capture_output=True)
         with open(os.path.join(d, 'x.i'), 'wb') as f:
             f.write(re.sub(rb'(?m)^#pragma interface.*$', b'', text.stdout))      # else the functions inside of classes are left out
-        r = subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
+        r = subprocess.run(['wibo', compiler_copy.cc1plus(), '-quiet'] + flags.split() +
                            ['-G0', '-g', '-fno-exceptions', '-fbyte-bool', '-dG', '-ds', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'],
                            cwd=d, capture_output=True)
         if r.returncode:

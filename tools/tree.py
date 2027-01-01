@@ -29,6 +29,9 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import compiler_copy  # noqa: E402
+
 TOPS = ('src', 'include', 'config', 'tools')
 PROGRAMS = ('mips-ps2-decompals-as', 'mips-ps2-decompals-ld', 'mips-ps2-decompals-objcopy', 'mips-linux-gnu-as', 'wibo', 'cpp',
             'python3')
@@ -120,10 +123,12 @@ def same(src, dst, files, ex):
 
 
 def compilers(root):
-    """The directories under tools/compilers/ that config/compiler.json uses for the source files."""
+    """The directories under tools/compilers/ that config/compiler.json uses for the source files: of the compilers, and of a changed copy."""
     c = json.loads(read(os.path.join(root, 'config', 'compiler.json')))
     ids = [c.get('default')] + list(c.get('by_ext', {}).values()) + [u.get('profile') for u in c.get('units', {}).values()]
-    return sorted({c['profiles'][i].get('path') for i in ids if i in c['profiles']} - {None, ''})
+    used = [c['profiles'][i] for i in ids if i in c['profiles']]
+    copies = {s['cmd'][0].split('/')[2] for p in used for s in p.get('steps', []) if s['cmd'][0].startswith('tools/compilers/')}
+    return sorted(({p.get('path') for p in used} | copies) - {None, ''})
 
 
 def disc(src, dst, ex):
@@ -151,7 +156,10 @@ def sync(src, dst):
         if not os.path.islink(os.path.join(dst, n)):
             os.symlink(os.path.join(src, n), os.path.join(dst, n))
     for c in compilers(src):
-        if not os.path.isdir(os.path.join(src, 'tools', 'compilers', c)):
+        if c == compiler_copy.COPY.split('/')[2]:
+            if compiler_copy.wrong(src):
+                sys.exit('tree.py: %s' % compiler_copy.wrong(src))
+        elif not os.path.isdir(os.path.join(src, 'tools', 'compilers', c)):
             sys.exit('tree.py: tools/compilers/%s is missing (tools/get_compilers.sh fetches it)' % c)
     with cf.ThreadPoolExecutor(32) as ex:
         files = ['configure.py', 'README.md'] + [f for t in TOPS for f in listing(src, t, SKIP)]

@@ -50,7 +50,7 @@ ROOT="$(pwd -P)"; MAIN="$(cd "$(git rev-parse --git-common-dir)/.." && pwd -P)"
 unset LAND_ROOT; export -n LAND_COPY
 LOCK="$MAIN/.git/land.lock"; HELD=0; MINE=""; WORKDIR=""; ENTRY=""; TRIES=0
 QUEUE="$MAIN/.git/land.queue"; FIRST="$MAIN/.git/land.main"         # FIRST: the main session waits, nobody else takes the lock
-PROTECTED='^(CLAUDE\.md|\.claude/|config/(checksums\.sha1|compiler\.json|vector_functions\.csv)|include/(vu0|eectrl)|tools/(verify|land|lane|push|check_personal|get_compilers)\.sh|tools/(check_rules|check_files|objcmp|progress|selftest|tree|late_loads)\.py|docker/)'
+PROTECTED='^(CLAUDE\.md|\.claude/|config/(checksums\.sha1|compiler\.json|vector_functions\.csv)|include/(vu0|eectrl)|tools/(verify|land|lane|push|check_personal|get_compilers)\.sh|tools/(check_rules|check_files|objcmp|progress|selftest|tree|compiler_copy|late_loads)\.py|docker/)'
 release() { [ $HELD = 1 ] && rm -rf "$LOCK"; HELD=0; }
 finish() { release; [ -z "$ENTRY" ] || rm -rf "$ENTRY"; [ -z "$MINE" ] || rm -rf "$MINE"; [ -z "$WORKDIR" ] || rm -rf "$WORKDIR"; rm -f "$LAND_COPY"; }
 trap finish EXIT

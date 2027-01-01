@@ -12,7 +12,7 @@ byte-identical copy of the original code. Work in progress.
 </picture>
 
 <!-- progress:begin -->
-**99.93%** of the game's code is matching C: 6,322 of 6,329 functions, 2,537,080 of 2,538,808 bytes.
+**100.00%** of the game's code is matching C: 6,329 of 6,329 functions, 2,538,808 of 2,538,808 bytes.
 
 Not part of this number: 18 functions (1,380 bytes) that are written in assembly in the original game too, for the vector unit of the PS2, not in C++. 18 of them (1,380 bytes) are done.
 <!-- progress:end -->
@@ -23,6 +23,15 @@ This repository contains no game data. To build it you need your own copy of the
 [docs/building.md](docs/building.md). Until a function is written in C++, the build takes it from your copy, so
 that all 82 files already come out byte for byte. [docs/layout.md](docs/layout.md) says what is where,
 [docs/tools.md](docs/tools.md) what the tools do, [docs/compiler.md](docs/compiler.md) how the game was compiled.
+
+## The compiler
+
+All C++ files are compiled with a changed compiler: SN Systems' GCC 2.95.3, build 1.36, with two bytes changed in a copy that
+[tools/compiler_copy.py](tools/compiler_copy.py) makes. With the change the compiler never uses one of its instruction patterns, a load of
+bytes that need not be aligned, and passes certain small structures in two halves, as the game does. Only seven functions of one
+file need it, the parts of the library's `sort()` in [src/cGameObj.cpp](src/cGameObj.cpp); every other function of the game matches with the
+unchanged build 1.36 too. No original build that behaves like this is known, so the change is a reconstruction and not proven.
+[docs/compiler.md](docs/compiler.md#two-changed-bytes) has the details.
 
 ## Assembly in the source
 

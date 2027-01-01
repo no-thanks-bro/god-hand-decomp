@@ -23,7 +23,7 @@ FAIL (nothing lands):
     produce, with the moves to and from them (lq, sq, mfc1, mtc1) and a pointer moved on by quadwords; in the functions of the list also the
     few of a loop (LOOP). No addresses, symbols, directives or .word / .byte / .incbin;
   - something that is not said openly: README.md names every helper of include/vu0*.h, every function of CONTROL, ORDINARY, WHOLE and config/vector_functions.csv, and
-    tools/late_loads.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
+    tools/compiler_copy.py when config/compiler.json uses the changed compiler. That one is for all C++ files or for none, never for single files;
   - words of the working process (agent, batch, lane, parked, queue, scores in %), notes about a comparison with
     the game's code ("next idea", "ours", "not tried", "the game stores", names of registers) and names of tools, in a comment:
     the code must read as if only the game existed, so that no clean-up is needed at the end. That a form matches or not may stand
@@ -58,6 +58,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import compiler_copy  # noqa: E402
 import given  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -408,12 +409,12 @@ def check_open(readme, names, conf):
     for n in sorted(names):
         if not re.search(r"(?<!\w)%s(?!\w)" % re.escape(n), readme):
             yield "README.md does not name %s, which is assembly" % n
-    changed = {i for i, p in conf["profiles"].items() if any("late_loads" in w for s in p["steps"] for w in s["cmd"])}
-    if conf["default"] in changed and "tools/late_loads.py" not in readme:
-        yield "README.md does not name tools/late_loads.py, the changed compiler in use"
+    changed = {i for i, p in conf["profiles"].items() if any(s["cmd"][0] == compiler_copy.COPY for s in p["steps"])}
+    if conf["default"] in changed and "tools/compiler_copy.py" not in readme:
+        yield "README.md does not name tools/compiler_copy.py, the changed compiler in use"
     for u, s in sorted(conf.get("units", {}).items()):
-        if isinstance(s, dict) and s.get("profile") in changed and conf["default"] not in changed:
-            yield "config/compiler.json: the changed compiler for %s alone" % u
+        if "profile" in s and (s["profile"] in changed) != (conf["default"] in changed):
+            yield "config/compiler.json: %s has another compiler than the other C++ files" % u
 
 
 def check_asm(rel, text, listed):

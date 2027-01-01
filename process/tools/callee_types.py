@@ -18,9 +18,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path[:0] = [os.path.join(ROOT, 'tools'), os.path.join(ROOT, 'process', 'tools')]
 os.chdir(ROOT)
 import json  # noqa: E402
-import late_loads  # noqa: E402
+import compiler_copy  # noqa: E402
 
-CC = late_loads.cc1plus()
+CC = compiler_copy.cc1plus()
 FL = '-O2 -G0 -fno-exceptions -fbyte-bool -mvu0-use-vf0-vf15 -g0'.split()
 conf = json.load(open('config/compiler.json'))
 CPPFL = conf['profiles'][conf['default']]['cppflags'].split()
@@ -31,7 +31,7 @@ def cpp(text, near, tag):
     p = os.path.join(os.path.dirname(near), '.callee_%d%s.cpp' % (os.getpid(), tag))
     open(p, 'w').write(text)
     try:
-        r = subprocess.run(['wibo', os.path.join(os.path.dirname(CC), 'cpp.exe'), '-lang-c++', '-P'] + CPPFL + [p, '%s/%s.ii' % (DIR, tag)], capture_output=True, text=True)
+        r = subprocess.run(['wibo', os.path.join(os.path.dirname(compiler_copy.FROM), 'cpp.exe'), '-lang-c++', '-P'] + CPPFL + [p, '%s/%s.ii' % (DIR, tag)], capture_output=True, text=True)
     finally:
         os.remove(p)
     if r.returncode:

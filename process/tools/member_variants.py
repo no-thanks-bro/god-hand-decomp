@@ -21,7 +21,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, 'tools')
-import late_loads  # noqa: E402
+import compiler_copy  # noqa: E402
 
 FLAGS = '-O2 -G0 -fno-exceptions -fbyte-bool -mvu0-use-vf0-vf15 -g -fno-static-dtors'.split()
 
@@ -39,7 +39,7 @@ def norm(text):
 class Forms:
     def __init__(self, headers, cls, ret, args, flags=FLAGS):
         self.cls, self.ret, self.args, self.flags = cls, ret, args, flags
-        self.cc = late_loads.cc1plus()
+        self.cc = compiler_copy.cc1plus()
         self.base = 'build/member_%d' % os.getpid()
         with open(self.base + '.cpp', 'w') as f:
             f.write(''.join('#include "%s"\n' % h for h in headers))

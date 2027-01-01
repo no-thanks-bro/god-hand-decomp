@@ -2,6 +2,7 @@
 # Fetch the compiler into tools/compilers/<id>/ (ignored by git). Run once,
 # on the host: tools/get_compilers.sh
 #   --candidates   also other builds of the same family, to compare (ids after the first below)
+# The C++ files are compiled with a changed copy of its cc1plus.exe; the next call of tools/dk.sh makes it (tools/compiler_copy.py).
 # Source: the public collection github.com/decompme/compilers. Every archive is checked by sha256.
 set -euo pipefail
 URL=https://github.com/decompme/compilers/releases/download/compilers

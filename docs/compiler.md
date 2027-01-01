@@ -1,7 +1,10 @@
 # The compiler
 
-The game was written in C++ and compiled with **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36, with `-O2 -G0 -fno-exceptions -fbyte-bool -mvu0-use-vf0-vf15`** (the sound code without the last two), the main program without its sound code also with `-g -fno-static-dtors`. `tools/get_compilers.sh` fetches it,
-`config/compiler.json` holds the settings.
+The game was written in C++. Of all compilers at hand **SN Systems' GCC 2.95.3 for the PlayStation 2, build 1.36**, comes nearest to its own: from this source it gives all of the game's 6,329 functions but seven. This project compiles every C++ file with
+**a copy of build 1.36 in which two bytes are changed**, and with this copy those seven match too ([Two changed bytes](#two-changed-bytes)).
+
+The options are `-O2 -G0 -fno-exceptions -fbyte-bool -mvu0-use-vf0-vf15` (the sound code without the last two), for the main program without its sound code also `-g -fno-static-dtors`. `tools/get_compilers.sh` fetches build 1.36, `tools/compiler_copy.py`
+makes the copy, `config/compiler.json` holds the settings.
 
 ## The build
 
@@ -23,6 +26,40 @@ No other build matches a function that 1.36 misses. What tells them apart is in 
 - the game saves the return address with `sd` at the bottom of the frame and the other registers with `sq` above it: only build 1.36 does that. 1.14 and 2.73a use `sq` for all of
   them, with the return address on top, the builds of GCC 2.9 `sd` for all;
 - the game never ends a function with a jump into another one (`j` instead of `jal`), which the builds of GCC 2.9 do.
+
+## Two changed bytes
+
+The C++ files are compiled with a changed copy of `cc1plus.exe`, the program of build 1.36 that turns C++ into assembly. The original file stays as it is; the copy lies beside it in `tools/compilers/`, outside of Git. `tools/dk.sh` makes it when it is missing or
+damaged, and the build uses it only when its SHA-1 is right. The copy is used for all C++ files, those of the main program, of its sound code and of the modules, without an exception. The preprocessor and the assembler of build 1.36 are not changed.
+
+**What is changed.** The two bytes at 0x50ed43 of the program (0x10ed43 of the file): `74 0b`, a jump, became `90 90`, two instructions that do nothing. They stand in `gen_extzv`, the function of GCC that writes the instruction pattern `extzv`. This pattern
+loads up to 8 bytes that need not be aligned to their size. The function refuses some operands; with the change it refuses all, so the compiler never uses the pattern and takes its general way, which puts the value together from two halves.
+
+**What it does.** It shows where a structure of 8 bytes that is aligned to 4 is passed by value from a copy on the stack, for example in `__adjust_heap`:
+
+| | instructions |
+| --- | --- |
+| build 1.36 | `ld a3, 0x10(sp)` |
+| the game, and the copy | `lwu a3, 0x14(sp); lwu v0, 0x10(sp); dsll32 a3, a3, 0; or a3, a3, v0` |
+
+**What needs it.** Seven functions, all in `src/cGameObj.cpp`: `__adjust_heap`, `__make_heap`, `sort_heap`, `__partial_sort`, `__introsort_loop`, `__insertion_sort` and `__unguarded_insertion_sort_aux`, 1,728 bytes. They are the parts of `sort()` of the
+C++ library, written out for the list of points that `searchNearPoint` sorts. The whole source compiled with both programs:
+
+| compiler of the C++ files | functions of the game that match |
+| --- | --- |
+| build 1.36, unchanged | 6,322 of 6,329 |
+| the copy | 6,329 of 6,329: the same and these seven |
+
+So no other function needs the change, and none speaks against it. With the unchanged program the seven are 83% to 95% alike, and each differs in this one place only.
+
+**What is not known.** The change is a reconstruction, not a proven fact about the compiler of the game:
+
+- No original build with this behaviour is known. The eight of the table above load the structure in one piece, and so do two more of SN's builds (2.95.2 build 2.74 and 2.95.3 build 1.07).
+- No text of the source was found that gives the two halves with build 1.36, and none of the options that were tried does. That does not prove that there is none.
+- The evidence is one cause in one file. No other place of the game was found where the two programs would give different code.
+- Only the result is seen in the game. Whether the makers of the compiler changed this function, or something else with the same effect, cannot be said.
+
+To compile with the unchanged program, for example to see the difference: `tools/dk.sh python3 tools/try.py src/cGameObj.cpp --all --profile ee-gcc2.95.3-136`.
 
 ## The options
 
@@ -130,7 +167,7 @@ in the main program (`pCamWork`, `g_Sce`, `g_SaveManager`) and in 28 rooms (a po
 
 **The same happens with plain numbers.** The pointers are not a special case. Three functions of the main program, each compiled with the same source, match completely:
 
-| function | instructions | global numbers in it | build 1.36, plain | build 1.36, each number through a reference or in an object of its own | the copy below, plain |
+| function | instructions | global numbers in it | build 1.36, plain | build 1.36, each number through a reference or in an object of its own | the copy with late loads, plain |
 | --- | --- | --- | --- | --- | --- |
 | 0x1344a0 | 31 | an `int` (0x460d18), counted down | 71% | match | **match** |
 | 0x2f11f0 | 50 | two `int` (0x61b674, 0x3c3bb4); two bytes (0x61b670, 0x3c3bb0), which prove nothing | 80% | match | **match** |
@@ -142,7 +179,7 @@ in the main program (`pCamWork`, `g_Sce`, `g_SaveManager`) and in 28 rooms (a po
 - 0x3bd540 in 0x139ff8 (a number that only this function uses, loaded again after each of six stores) fits too, but has no sample. 0x586b80 and `DISPLAY_W` in 0x2fe8a0 prove nothing: stores through an `int *`
   make every compiler load again.
 - So either every global variable of the game, down to a number that a single function uses, was read through a reference or stood in an object of its own; or the compiler of the game did not have
-  rule 1 below. Against the second explanation stands one function: 0x10f8 of `r100` matches with the reference and with no plain form (nine tried, 54% at best), also with the copy.
+  rule 1 below. Against the second explanation stands one function: 0x10f8 of `r100` matches with the reference and with no plain form (nine tried, 54% at best), also with the copy with late loads.
 
 **Is there any place that needs the rule?** A search through all functions of the main program and the 81 modules, without the libraries, for a global value that is loaded, followed by a store of two bytes or
 more through a pointer, and used again, with no call and no label in between:
@@ -163,12 +200,12 @@ more through a pointer, and used again, with no call and no label in between:
 - A load that stands above an independent store of 2 or 4 bytes, with its value used only below it, is what the rule gives all the time. In the whole game there are 10 for global variables: five in 0x2fe8a0, three of a member of `Sys`, 0x2fe05c and one in library code; none of those looked at needs the rule. 187 loads stand below such a store although the
   upper half of their address was ready above it.
 - Six pieces of the game compiled in three forms (0x2c4940, the end of 0x1f5c48, 0x1a0 of `r003`, and out of 0x268788, 0x139ff8 and 0x153b00 the statements with the numbers): with build 1.36 the plain form gives another order or number of loads than the game in all six.
-  The copy with the plain form gives the same code as build 1.36 with a reference or an object, instruction for instruction, and that has the loads and stores of the game (in 0x1f5c48 only with a member function for the two stores).
+  The copy with late loads and the plain form gives the same code as build 1.36 with a reference or an object, instruction for instruction, and that has the loads and stores of the game (in 0x1f5c48 only with a member function for the two stores).
 - So no place was found where the rule shows, and no variable follows it in one place and not in another. That excludes plain variables together with build 1.36 as it is. It does not separate the other two explanations: they give the same code in all six.
 - What could separate them is a number that the source cannot wrap: the hidden flag of a `static` object inside a function, tested after a store to a member. None of the flags found (0x466444, 0x4a6e00, 0x61b6f0, 0xfc0 of `r503`, 0x26b0 of `r607`,
   0x2140 of `r608`) stands so: they are tested at the start of the function or after a call. The order of their own stores is the same with both compilers.
 
-`ee-gcc2.95.3-136-late-loads` is a copy of build 1.36 with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it. With plain pointers it matches 8 of the 16,
+`ee-gcc2.95.3-136-late-loads` is another copy of build 1.36, with five bytes changed (`tools/late_loads.py`), only to compare with. Nothing is compiled with it, and the two bytes of the copy that the build uses are not changed in it. With plain pointers it matches 8 of the 16,
 one less than the unchanged compiler with the first form (0x10f8 of `r100`). The two rules it switches off:
 
 1. Late loads: the rule above. This one alone gives these results.

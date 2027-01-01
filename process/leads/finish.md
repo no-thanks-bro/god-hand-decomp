@@ -10,6 +10,9 @@ Tried on 31 December 2026 in a fresh `git clone` without the four, after `README
 Also right: the commands of `docs/building.md` (a second `verify.sh`, `ninja`, `cp -r build/out scratch/`, `try.py`), a `git worktree` of the clone with its own container. In step 7 only the lines named there are left, and "agents" in `README.md`, which is meant.
 The images and volumes of such a trial: give the image a second name (`docker tag`) in place of a build, at the end `dk.sh --reset --wipe`, `docker volume rm <prefix>-cache`, `docker rmi` of the second name.
 
+**Tried a third time on 1 January 2027**, with the changed copy of the compiler in the build and no function open: a new clone with only the original compiler in `tools/compilers/`, only step 3 done (not step 4). `verify.sh --clean` made the copy by itself: `VERIFY PASS - files: 82 of 82 identical`,
+6,329 of 6,329 functions; `selftest.py`: 834 checks, 0 failed.
+
 **Done:** the trial above, the repair of `docs/building.md`, the patch and its test in the copy, the moved check of step 2 (commits and a push, the good and the refused one). The copy, its container and volumes are removed.
 **Not done:** none of the steps below has been carried out in the project itself. Open besides: the two downloads (step 8); a trial on Linux (this one was on Windows with Git Bash); the names that are only an address (last section).
 
@@ -23,7 +26,7 @@ The images and volumes of such a trial: give the image a second name (`docker ta
        printf '/local/\n/CLAUDE.local.md\n/.lanes/\n/.claude/\n' >> .git/info/exclude
 
    The last line comes before step 3: the patch takes these names out of `.gitignore`, and the private notes would show up as new files.
-3. The patch for the tools, first as a trial. It was made on the state of 1 January 2027 (227cfe76); where a tool has changed since, `-3` leaves conflict marks:
+3. The patch for the tools, first as a trial. It was made on the state of 1 January 2027 with `tools/compiler_copy.py` in the build, and with `check_rules.py` asking for its name in `README.md`; where a tool has changed since, `-3` leaves conflict marks:
 
        git rm -q tools/{land,lane,push,check_personal}.sh tools/{propagate,quick,joinlines,retry_parked,late_loads,test_propagate,test_quick,test_retry_parked}.py
        git -c core.autocrlf=false apply --check process/leads/finish.patch
@@ -55,10 +58,11 @@ The images and volumes of such a trial: give the image a second name (`docker ta
 | `land.sh`, `lane.sh`, `push.sh`, `quick.py`, `joinlines.py`, `propagate.py` with their tests | nothing | go: they only bring the work of several lanes together |
 | `retry_parked.py` with its test | nothing, it reads `process/parked/` | goes |
 | `check_personal.sh` | nothing: it guards the names of this PC, and its hooks would only disturb a stranger | goes from the repository, lives on in `.git/` (step 2) |
+| `compiler_copy.py`, its profile and that of the unchanged build 1.36 in `config/compiler.json` | makes the program that all C++ files are compiled with; `look.py` (that is `dk.sh`) calls it, so nobody has to | stay |
 | `late_loads.py`, its profile in `config/compiler.json` | nothing is compiled with it, but `configure.py` makes the changed copy in every build, which looks as if it were used | goes; `docs/compiler.md` keeps what was measured and says that the copy is not part of the repository |
 
-`git rm` in step 3 takes the "go" files away, `finish.patch` does what hangs on them: `cc1plus()` moves from `late_loads.py` to `cc.py`; `card.py`, `members.py`, `rename_func.py` and their tests lose the saved versions and `process/`; `selftest.py` its groups `land` and `parked`,
-`join_lines` and `compiler_copy` (the two tests of `check_rules.py` in it stay as `open_words`); words about lanes and landing in `check_rules.py`, `dk.sh`, `heavy.py`, `look.py`, `tree.py`, `verify.sh`; `docs/tools.md`, `docs/compiler.md`, `.gitignore`, `.gitattributes`.
+`git rm` in step 3 takes the "go" files away, `finish.patch` does what hangs on them: `late_loads.py` goes out of `cc.py`, `configure.py`, `config/compiler.json` and the tests, `compiler_copy.py` stays in all of them; `card.py`, `members.py`, `rename_func.py` and their tests lose the saved versions and `process/`; `selftest.py` its groups `land` and `parked`,
+`join_lines` and the part of `compiler_copy` about `late_loads.py`; words about lanes and landing in `check_rules.py`, `dk.sh`, `heavy.py`, `look.py`, `tree.py`, `verify.sh`; `docs/tools.md`, `docs/compiler.md`, `.gitignore`, `.gitattributes`.
 Tried in the copy: `VERIFY PASS - files: 82 of 82 identical`, `selftest.py`: 773 checks, 0 failed; a commit goes through the moved check of step 2, one with an e-mail address in a file is refused.
 In the patch `dk.sh` calls the container of a worktree `tree-N` in place of `lane-N`: remove the old containers and volumes with `lane.sh drop` first (step 1).
 

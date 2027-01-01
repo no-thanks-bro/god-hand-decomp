@@ -990,47 +990,66 @@ def tree_files(top):
 
 
 def compiler_copy():
-    """tools/late_loads.py: only the right compiler is changed, by five bytes in two places, and a damaged copy is made anew."""
+    """The changed copies of the compiler, that of the build (tools/compiler_copy.py) and that to compare with (tools/late_loads.py): only the right
+    program is changed, only in the bytes that are named, and a damaged copy is made anew. The build does not take a wrong one."""
+    import compiler_copy as C
     import late_loads as L
+    import tree
     good = L.read(os.path.join(ROOT, L.FROM))
     if not good:
-        return print("SKIP late_loads.py: %s is not there" % L.FROM)
-    new = L.changed(good)
-    diff = [i for i, (x, y) in enumerate(zip(good, new)) if x != y]
-    check("late_loads.py: five bytes in two places", len(new) == len(good) and diff == [0x78A20, 0x78A21, 0x78A22, 0x13B276, 0x13B277], diff[:9])
-    try:
-        L.changed(good[:-1] + bytes([good[-1] ^ 1]))
-        check("late_loads.py: another compiler", False, "accepted")
-    except ValueError as e:
-        check("late_loads.py: another compiler", "sha1" in str(e), e)
-    root = os.path.join(WORK, "late")
-    os.makedirs(os.path.dirname(os.path.join(root, L.FROM)))
-    shutil.copyfile(os.path.join(ROOT, L.FROM), os.path.join(root, L.FROM))
-    for what in ("missing", "damaged"):
-        p = os.path.join(root, L.make(root))
-        check("late_loads.py: the copy was " + what, L.read(p) == new and L.read(os.path.join(root, L.FROM)) == good)
-        with open(p, "r+b") as f:
-            f.write(b"XX")
+        return print("SKIP the copies of the compiler: %s is not there" % L.FROM)
+    for M, places in ((C, [0x10ED43, 0x10ED44]), (L, [0x78A20, 0x78A21, 0x78A22, 0x13B276, 0x13B277])):
+        who = os.path.basename(M.__file__)
+        new = M.changed(good)
+        diff = [i for i, (x, y) in enumerate(zip(good, new)) if x != y]
+        check(who + ": the bytes that are changed", len(new) == len(good) and diff == places, diff[:9])
+        try:
+            M.changed(good[:-1] + bytes([good[-1] ^ 1]))
+            check(who + ": another compiler", False, "accepted")
+        except ValueError as e:
+            check(who + ": another compiler", "sha1" in str(e), e)
+        root = os.path.join(WORK, who)
+        os.makedirs(os.path.dirname(os.path.join(root, M.FROM)))
+        shutil.copyfile(os.path.join(ROOT, M.FROM), os.path.join(root, M.FROM))
+        for what in ("missing", "damaged"):
+            p = os.path.join(root, M.COPY)
+            check("%s: a copy that is %s is told" % (who, what), M is L or what.replace("damaged", "not the right one") in C.wrong(root), C.wrong(root))
+            M.make(root)
+            check("%s: the copy was %s" % (who, what), M.read(p) == new and M.read(os.path.join(root, M.FROM)) == good)
+            with open(p, "r+b") as f:
+                f.write(b"XX")
+    prof = REAL["profiles"][REAL["default"]]
+    check("compiler.json: the C++ files are compiled with the copy", [s["cmd"][0] for s in prof["steps"] if s["name"] == "cc1plus"] == [C.COPY], prof)
+    used = [REAL["profiles"][u["profile"]] for u in REAL["units"].values() if "profile" in u]
+    check("compiler.json: no file has a compiler of its own", not used, used)
+    check("compiler.json: the unchanged compiler differs in the program alone", REAL["profiles"]["ee-gcc2.95.3-136"]["steps"] == [
+        dict(s, cmd=["{dir}/lib/gcc-lib/ee/2.95.3/cc1plus.exe"] + s["cmd"][1:]) if s["name"] == "cc1plus" else s for s in prof["steps"]] and
+        all(REAL["profiles"]["ee-gcc2.95.3-136"][k] == prof[k] for k in ("cppflags", "cflags", "asflags")))
+    check("tree.py: the copy belongs to the compilers in use", C.COPY.split("/")[2] in tree.compilers(ROOT), tree.compilers(ROOT))
+    cc, was = importlib.import_module("cc"), C.wrong
+    keys = {cc.tool_digest.__wrapped__("", (x,)) for x in (C.COPY, C.FROM)}
+    check("cc.py: another program gives another key", len(keys) == 2, keys)
+    C.wrong = lambda root: "it is wrong"
+    check("cc.py: a wrong copy is not used", cc.missing(prof) == "it is wrong", cc.missing(prof))
+    C.wrong = was
+    check("cc.py: the right copy is used", cc.missing(prof) == "", cc.missing(prof))
     import check_rules as R
-    both = {"profiles": {"old": {"steps": [{"cmd": ["{dir}/cc1plus.exe"]}]}, "new": {"steps": [{"cmd": [L.COPY]}]}}}
+    both = {"profiles": {"old": {"steps": [{"cmd": ["{dir}/cc1plus.exe"]}]}, "new": {"steps": [{"cmd": [C.COPY]}]}}}
     for what, text, names, conf, want in (
             ("nothing to say", "", (), {"default": "old"}, 0), ("a function is not named", "copyAll", ("copy",), {"default": "old"}, 1),
             ("a function is named", "`copy`", ("copy",), {"default": "old"}, 0), ("the changed compiler is not named", "", (), {"default": "new"}, 1),
-            ("the changed compiler is named", "tools/late_loads.py", (), {"default": "new"}, 0),
-            ("the changed compiler for one file", "tools/late_loads.py", (), {"default": "old", "units": {"src/x.cpp": {"profile": "new"}}}, 1)):
+            ("the changed compiler is named", "tools/compiler_copy.py", (), {"default": "new"}, 0),
+            ("the changed compiler for one file", "tools/compiler_copy.py", (), {"default": "old", "units": {"src/x.cpp": {"profile": "new"}}}, 1),
+            ("the unchanged compiler for one file", "tools/compiler_copy.py", (), {"default": "new", "units": {"src/x.cpp": {"profile": "old"}}}, 1)):
         got = list(R.check_open(text, names, {**both, **conf}))
         check("check_rules.py: README.md, " + what, len(got) == want, got)
     got = R.helper_names("inline void vu0A(f32 (&d)[4], f32 s) {\n    g(d);\n}\n/* d = 0 */\ninline f32 *vu0B(f32 *d) {\n    return d;\n}\nvoid h();\n")
     check("check_rules.py: README.md has to name the helpers", got == {"vu0A", "vu0B"}, got)
-    prof = REAL["profiles"][REAL["default"]]
-    runs = [s["cmd"][0].replace("{dir}", os.path.join(ROOT, "tools", "compilers", prof["path"])) for s in prof["steps"]]
-    used = L.cc1plus()
-    check("late_loads.py: lreg, gcse and loops ask the compiler of the C++ files",
-          used in [os.path.join(ROOT, r) for r in runs] and hashlib.sha1(L.read(used)).hexdigest() in (L.SHA1_FROM, L.SHA1_COPY), used)
+    check("compiler_copy.py: lreg, gcse and loops ask the compiler of the C++ files", C.cc1plus() == os.path.join(ROOT, C.COPY), C.cc1plus())
     for name in ("lreg", "gcse", "loops"):
         with open(os.path.join(ROOT, "tools", name + ".py"), encoding="utf-8") as f:
             text = f.read()
-        check("late_loads.py: %s.py names no compiler itself" % name, "late_loads.cc1plus()" in text and "late_loads.COPY" not in text)
+        check("compiler_copy.py: %s.py names no compiler itself" % name, "compiler_copy.cc1plus()" in text and "COPY" not in text)
 
 
 def assembler_threads():
@@ -1051,6 +1070,7 @@ def assembler_threads():
 
 def build():
     """The real build: what a change makes it do again (ninja -n), and that a damaged file is found."""
+    import compiler_copy
     import late_loads
     import tree
     p = subprocess.run([sys.executable, "tools/tree.py", "bash", "-c", "python3 configure.py && ninja"], cwd=ROOT, capture_output=True, text=True,
@@ -1069,7 +1089,7 @@ def build():
     rels = sorted(os.listdir(os.path.join(root, "build/out/modules")))
     for n, least in (("tools/cc.py", jobs), ("tools/ps2as.py", jobs), ("config/compiler.json", jobs), ("tools/deadstrip.py", jobs),
                      ("tools/mkrel.py", len(rels)), ("include/include_asm.h", 1), ("tools/image.py", 1), ("config/functions.csv", jobs),
-                     (tree.listing(root, "tools/compilers")[0], jobs), (late_loads.COPY, jobs)):
+                     (tree.listing(root, "tools/compilers")[0], jobs), (compiler_copy.COPY, jobs), (late_loads.COPY, jobs)):
         p = os.path.join(root, n)
         st = os.stat(p)
         os.utime(p)

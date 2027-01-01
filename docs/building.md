@@ -37,7 +37,7 @@ for the PlayStation 2, USA, `SLUS-215.03`, as a disc image (`.iso`, 2048 bytes p
 
        bash tools/verify.sh --clean
 
-   This takes some minutes. The copy of the compiler that the build uses ([compiler.md](compiler.md)) is made on the way.
+   This takes some minutes. The C++ files are compiled with a copy of the compiler in which two bytes are changed ([compiler.md](compiler.md#two-changed-bytes)). Nothing has to be done for it: `tools/dk.sh` makes the copy when it is missing.
 
 ## The result
 

@@ -16,7 +16,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import late_loads  # noqa: E402
+import compiler_copy  # noqa: E402
 
 NAMES = '$0 at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra'.split()
 
@@ -36,7 +36,7 @@ def main(src, func, flags='-O2 -mvu0-use-vf0-vf15'):
         text = subprocess.run([sys.executable, 'tools/cc.py', src, '-E'], cwd=ROOT, capture_output=True).stdout
         with open(os.path.join(d, 'x.i'), 'wb') as f:
             f.write(re.sub(rb'(?m)^#pragma interface.*$', b'', text))      # else the functions inside of classes are left out
-        subprocess.run(['wibo', late_loads.cc1plus(), '-quiet'] + flags.split() +
+        subprocess.run(['wibo', compiler_copy.cc1plus(), '-quiet'] + flags.split() +
                        ['-G0', '-g', '-fno-exceptions', '-fbyte-bool', '-dl', '-dg', '-dumpbase', 'x.i', 'x.i', '-o', 'x.s'], cwd=d)
         low, glob = part(os.path.join(d, 'x.i.lreg'), func), part(os.path.join(d, 'x.i.greg'), func)
     got = {int(a): int(b) for a, b in re.findall(r'(\d+) in (\d+)', glob[glob.index('Register dispositions'):])}

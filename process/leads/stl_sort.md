@@ -1,4 +1,8 @@
-# `sort()` for `NEAR_POINT` (0x2A8A08 to 0x2A9300, `src/cGameObj.cpp`): one difference is left in seven functions
+# `sort()` for `NEAR_POINT` (0x2A8A08 to 0x2A9300, `src/cGameObj.cpp`): all eleven functions match, seven only with the changed compiler
+
+- **Done 1 January 2027.** All C++ files are compiled with the copy E below (`tools/compiler_copy.py`; `docs/compiler.md`, "Two changed bytes"). The lines named below are out of `src/cGameObj.cpp`. Measured with this source: E 6,329 of 6,329 functions, build 1.36 without the change 6,322, the seven are the
+  only difference (`process/tools/late_loads_test.py unchanged`: 8,784 comparisons in 526 files, 7 differ). What follows is the way there, as it was written before.
+- The file was the last one that was not whole, so two literals showed only then: "bad_alloc" (`#include <new>`) and "PATHCALC" (0x44ae00, no user) between the name of the class and the numbers of `searchNearPoint`: a `markTime()` as in `Move`, put at the top of `searchRoute` (GUESS: the place).
 
 - `searchNearPoint` and four of the eleven functions match since `__value_type()`, `__distance_type()` and `__iterator_category()` take `const Iter &` and go through `iterator_traits` (`stl_iterator.h`): the copy in the
   callers of `sort()` stands in memory then. `copy()` must not call them (`stl_copy.h` takes the types itself), else `sdeDir::read` does not match.
