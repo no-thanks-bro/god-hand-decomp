@@ -48,9 +48,9 @@ cR509::cR509() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_SAVED)) {
         Sce()->taskExec(Trig10Task, -1);
     } else {
-        cOm5a *door = (cOm5a *)objbaseArray.SearchOM("Door001");
-        if (door) {
-            door->setOpenFix();
+        cOm5a *pDoor = (cOm5a *)objbaseArray.SearchOM("Door001");
+        if (pDoor) {
+            pDoor->setOpenFix();
         }
     }
     Sce()->taskExec(Trig7_8Task, -1);

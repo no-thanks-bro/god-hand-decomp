@@ -326,10 +326,10 @@ void cR505::HoleTask(cR505 *pRoom) {
     Snd.SeCall(SE_BLK_ROOM, SE_BALL_LAND, -1, -1, 0, 0);
     pRoom->m_pBall->m_Speed = cVec(*(const cVec *)V0001);
     Sce()->sleep(15);
-    cOmb0 *ball = pRoom->m_pBall;
-    ball->setLayerDisplay(cOmb0::LAYER_CLOSED, false);
-    ball->setLayerDisplay(cOmb0::LAYER_OPEN, true);
-    ball->m_Rno1 = cOmb0::R1_OPEN;
+    cOmb0 *pBall = pRoom->m_pBall;
+    pBall->setLayerDisplay(cOmb0::LAYER_CLOSED, false);
+    pBall->setLayerDisplay(cOmb0::LAYER_OPEN, true);
+    pBall->m_Rno1 = cOmb0::R1_OPEN;
     cEmWrap em(0);
     g_EmSet.setEm(em.m_No);
     em.setDropItem(OBJ_ID_ITEM_NONE);

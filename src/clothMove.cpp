@@ -30,32 +30,32 @@ struct CLOTH_HIT_LIST {
 };
 
 /* GUESS: the names of these four */
-CLOTH_HIT_LIST *ClothMakeHitList(cObj *pObj, CLOTH_COLLISION *collision, u32 num);
-int ClothHitLine(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list); /* the same for the whole joint from parent to pos */
-void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *list); /* pushes both ends of a line out of all shapes */
-int ClothHitJoint(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list); /* pushes pos out of the balls; 1: it touched one */
+CLOTH_HIT_LIST *ClothMakeHitList(cObj *pObj, CLOTH_COLLISION *pCollision, u32 num);
+int ClothHitLine(cVec *pos, cVec *parent, CLOTH_HIT_LIST *pList); /* the same for the whole joint from parent to pos */
+void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *pList); /* pushes both ends of a line out of all shapes */
+int ClothHitJoint(cVec *pos, cVec *parent, CLOTH_HIT_LIST *pList); /* pushes pos out of the balls; 1: it touched one */
 
 static f32 WindAngSpeed = 1.2f; /* GUESS: the name */
 static cVec Wind = cVec(0.0f, 0.0f, 0.0f); /* of the rooms: none */
 static u8 HitListWork[0x1900]; /* the list of the shapes, and the shapes behind it. GUESS: the name and the size */
 
-void ClothInit(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen, f32 length, f32 radius) {
+void ClothInit(cObj *pObj, CLOTH_INFO *pCloth, PEN_INFO *pPen, f32 length, f32 radius) {
     cVec ofs;
     u32 i;
     u8 no;
     cParts *pParts;
     cParts *pOther;
     PEN_INFO *p;
-    if (!cloth->m_Num) {
+    if (!pCloth->m_Num) {
         return;
     }
-    for (i = 0; i < cloth->m_Num; i++) {
-        no = cloth->m_pParts[i];
+    for (i = 0; i < pCloth->m_Num; i++) {
+        no = pCloth->m_pParts[i];
         if (no == 0xFF) {
             continue;
         }
         pParts = pObj->getParts(no);
-        p = &pen[no];
+        p = &pPen[no];
         p->m_LinkLength[0] = 0.0f;
         p->m_LinkLength[1] = 0.0f;
         p->m_LinkLength[2] = 0.0f;
@@ -69,9 +69,9 @@ void ClothInit(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen, f32 length, f32 rad
         p->m_Radius = radius;
         p->m_IsHit = 0;
         p->m_Fix = 0;
-        no = cloth->m_pChild[i];
+        no = pCloth->m_pChild[i];
         if (no == 0xFF) {
-            no = cloth->m_pParent[i];
+            no = pCloth->m_pParent[i];
             if (no == 0xFF) {
                 p->m_Length[0] = length;
                 p->m_Ofs.set(0.0f, -length, 0.0f);
@@ -79,7 +79,7 @@ void ClothInit(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen, f32 length, f32 rad
                 p->setPos(pParts->m_Mtx * p->m_Ofs);
             } else {
                 pOther = pObj->getParts(no);
-                PEN_INFO *pPenParent = &pen[no];
+                PEN_INFO *pPenParent = &pPen[no];
                 p->m_Length[0] = pPenParent->m_Length[0];
                 p->m_Ofs = pPenParent->m_Ofs;
                 p->m_Dir = pPenParent->m_Dir;
@@ -97,39 +97,39 @@ void ClothInit(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen, f32 length, f32 rad
         }
         p->m_Speed.set(0.0f, 0.0f, 0.0f);
     }
-    for (i = 0; i < cloth->m_Num; i++) {
-        no = cloth->m_pParts[i];
+    for (i = 0; i < pCloth->m_Num; i++) {
+        no = pCloth->m_pParts[i];
         if (no == 0xFF) {
             continue;
         }
         pObj->getParts(no);
-        p = &pen[no];
-        if (cloth->m_pLink[0]) {
-            no = cloth->m_pLink[0][i];
+        p = &pPen[no];
+        if (pCloth->m_pLink[0]) {
+            no = pCloth->m_pLink[0][i];
             if (no < 0xFF) {
                 pOther = pObj->getParts(no);
-                p->m_LinkLength[0] = sqrtf((p->m_Pos - pen[no].m_Pos).magnitudeSq()) * 0.5f;
+                p->m_LinkLength[0] = sqrtf((p->m_Pos - pPen[no].m_Pos).magnitudeSq()) * 0.5f;
             }
         }
-        if (cloth->m_pLink[1]) {
-            no = cloth->m_pLink[1][i];
+        if (pCloth->m_pLink[1]) {
+            no = pCloth->m_pLink[1][i];
             if (no < 0xFF) {
                 pOther = pObj->getParts(no);
-                p->m_LinkLength[1] = sqrtf((p->m_Pos - pen[no].m_Pos).magnitudeSq()) * 0.5f;
+                p->m_LinkLength[1] = sqrtf((p->m_Pos - pPen[no].m_Pos).magnitudeSq()) * 0.5f;
             }
         }
-        if (cloth->m_pLink[2]) {
-            no = cloth->m_pLink[2][i];
+        if (pCloth->m_pLink[2]) {
+            no = pCloth->m_pLink[2][i];
             if (no < 0xFF) {
                 pOther = pObj->getParts(no);
-                p->m_LinkLength[2] = sqrtf((p->m_Pos - pen[no].m_Pos).magnitudeSq()) * 0.5f;
+                p->m_LinkLength[2] = sqrtf((p->m_Pos - pPen[no].m_Pos).magnitudeSq()) * 0.5f;
             }
         }
-        if (cloth->m_pLink[3]) {
-            no = cloth->m_pLink[3][i];
+        if (pCloth->m_pLink[3]) {
+            no = pCloth->m_pLink[3][i];
             if (no < 0xFF) {
                 pOther = pObj->getParts(no);
-                p->m_LinkLength[3] = sqrtf((p->m_Pos - pen[no].m_Pos).magnitudeSq()) * 0.5f;
+                p->m_LinkLength[3] = sqrtf((p->m_Pos - pPen[no].m_Pos).magnitudeSq()) * 0.5f;
             }
         }
     }
@@ -152,7 +152,7 @@ static inline void fixPos(PEN_INFO *p) {
     }
 }
 
-void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
+void ClothMove(cObj *pObj, CLOTH_INFO *pCloth, PEN_INFO *pPen) {
     cMatrix mtx;
     cVec diff;
     cVec wind;
@@ -170,17 +170,17 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
     f32 length;
     f32 ang;
     f32 rate;
-    if (!cloth->m_Num) {
+    if (!pCloth->m_Num) {
         return;
     }
     f32 scale = pObj->m_Scale.y;
-    if (cloth->m_pBody) {
-        scale = cloth->m_pBody->m_Scale.y;
+    if (pCloth->m_pBody) {
+        scale = pCloth->m_pBody->m_Scale.y;
     }
     f32 floor = pObj->m_pPos->y;
     cParts *pRoot = pObj->getParts(0);
     pParts = pRoot;
-    if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+    if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
         cVec from;
         cVec to;
         cVec hit;
@@ -192,81 +192,81 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
         }
     }
     if (pObj->m_ObjFlag & cObj::CLOTH_RESET) {
-        ClothReset(pObj, cloth, pen);
+        ClothReset(pObj, pCloth, pPen);
     }
-    CLOTH_HIT_LIST *list = 0;
-    if (!(cloth->m_Flag & CLOTH_INFO::NO_COLLISION)) {
-        cObj *body = pObj;
-        if (cloth->m_pBody && cloth->m_CollisionNum) {
-            body = cloth->m_pBody;
+    CLOTH_HIT_LIST *pList = 0;
+    if (!(pCloth->m_Flag & CLOTH_INFO::NO_COLLISION)) {
+        cObj *pBody = pObj;
+        if (pCloth->m_pBody && pCloth->m_CollisionNum) {
+            pBody = pCloth->m_pBody;
         }
-        list = ClothMakeHitList(body, cloth->m_pCollision, cloth->m_CollisionNum);
+        pList = ClothMakeHitList(pBody, pCloth->m_pCollision, pCloth->m_CollisionNum);
     }
-    if (!(cloth->m_Flag & CLOTH_INFO::NO_WIND)) {
-        cloth->m_WindAng += fRand0_1() * WindAngSpeed;
-        cloth->m_WindAng = Adjust_theta(cloth->m_WindAng);
+    if (!(pCloth->m_Flag & CLOTH_INFO::NO_WIND)) {
+        pCloth->m_WindAng += fRand0_1() * WindAngSpeed;
+        pCloth->m_WindAng = Adjust_theta(pCloth->m_WindAng);
     }
-    if (cloth->m_Flag & CLOTH_INFO::OWN_WIND) {
-        cloth->m_WindAng += fRand0_1() * cloth->m_WindAngSpeed;
-        cloth->m_WindAng = Adjust_theta(cloth->m_WindAng);
+    if (pCloth->m_Flag & CLOTH_INFO::OWN_WIND) {
+        pCloth->m_WindAng += fRand0_1() * pCloth->m_WindAngSpeed;
+        pCloth->m_WindAng = Adjust_theta(pCloth->m_WindAng);
     }
-    for (i = 0, parts = cloth->m_pParts; i < cloth->m_Num; i++, parts++) {
-        if (cloth->m_ppParts) {
-            pParts = cloth->m_ppParts[*parts];
+    for (i = 0, parts = pCloth->m_pParts; i < pCloth->m_Num; i++, parts++) {
+        if (pCloth->m_ppParts) {
+            pParts = pCloth->m_ppParts[*parts];
         } else {
             cParts *pOwn = pObj->getParts(*parts);
             pParts = pOwn;
         }
-        p = &pen[*parts];
+        p = &pPen[*parts];
         p->m_IsHit = 0;
     }
-    if (!(cloth->m_Flag & CLOTH_INFO::NO_FOLLOW)) {
+    if (!(pCloth->m_Flag & CLOTH_INFO::NO_FOLLOW)) {
         dir.set(0.0f, 0.0f, 0.0f);
-        cObj *body = cloth->m_pBody ? cloth->m_pBody : pObj;
-        if (isIdInRange(body->m_Id, 0x100, 0x1FF) && strcmp("pl00", ((cObjBase *)body)->m_pClassName) == 0) {
-            dir = ((pl00 *)body)->m_FloorMove;
+        cObj *pBody = pCloth->m_pBody ? pCloth->m_pBody : pObj;
+        if (isIdInRange(pBody->m_Id, 0x100, 0x1FF) && strcmp("pl00", ((cObjBase *)pBody)->m_pClassName) == 0) {
+            dir = ((pl00 *)pBody)->m_FloorMove;
         }
-        if (isIdInRange(body->m_Id, 0x100, 0x1FF) && strcmp("pl00", ((cObjBase *)body)->m_pClassName) == 0) {
-            center = *body->m_pPos;
-            blow = ((pl00 *)body)->m_WindPow;
+        if (isIdInRange(pBody->m_Id, 0x100, 0x1FF) && strcmp("pl00", ((cObjBase *)pBody)->m_pClassName) == 0) {
+            center = *pBody->m_pPos;
+            blow = ((pl00 *)pBody)->m_WindPow;
         }
-        for (i = 0, parts = cloth->m_pParts; i < cloth->m_Num; i++, parts++) {
-            if (cloth->m_ppParts) {
-                pParts = cloth->m_ppParts[*parts];
+        for (i = 0, parts = pCloth->m_pParts; i < pCloth->m_Num; i++, parts++) {
+            if (pCloth->m_ppParts) {
+                pParts = pCloth->m_ppParts[*parts];
             } else {
                 cParts *pOwn = pObj->getParts(*parts);
                 pParts = pOwn;
             }
-            p = &pen[*parts];
+            p = &pPen[*parts];
             p->m_Pos += dir;
             p->m_PosOld = p->m_Pos;
-            if (cloth->m_pGravity) {
-                p->m_Speed.y -= cloth->m_pGravity[i];
+            if (pCloth->m_pGravity) {
+                p->m_Speed.y -= pCloth->m_pGravity[i];
             } else {
-                p->m_Speed.y -= cloth->m_Gravity;
+                p->m_Speed.y -= pCloth->m_Gravity;
             }
             p->m_Pos += p->m_Speed;
-            if (!(cloth->m_Flag & CLOTH_INFO::NO_WIND) && cloth->m_pWindScale) {
+            if (!(pCloth->m_Flag & CLOTH_INFO::NO_WIND) && pCloth->m_pWindScale) {
                 ang = 0.0f;
-                if (cloth->m_pWindPhase) {
-                    ang = capVu0Sin(Adjust_theta(cloth->m_WindAng + cloth->m_pWindPhase[i])) + 1.0f;
+                if (pCloth->m_pWindPhase) {
+                    ang = capVu0Sin(Adjust_theta(pCloth->m_WindAng + pCloth->m_pWindPhase[i])) + 1.0f;
                     wind = Wind * ang;
                 }
-                if (cloth->m_pWindScale) {
+                if (pCloth->m_pWindScale) {
                     wind = Wind * ang;
-                    wind *= cloth->m_pWindScale[i];
+                    wind *= pCloth->m_pWindScale[i];
                 }
                 p->m_Pos += wind;
             }
-            if (cloth->m_Flag & CLOTH_INFO::OWN_WIND) {
+            if (pCloth->m_Flag & CLOTH_INFO::OWN_WIND) {
                 ang = 0.0f;
-                if (cloth->m_pWindPhase) {
-                    ang = capVu0Sin(Adjust_theta(cloth->m_WindAng + cloth->m_pWindPhase[i])) + 1.0f;
-                    wind = cloth->m_Wind * ang;
+                if (pCloth->m_pWindPhase) {
+                    ang = capVu0Sin(Adjust_theta(pCloth->m_WindAng + pCloth->m_pWindPhase[i])) + 1.0f;
+                    wind = pCloth->m_Wind * ang;
                 }
-                if (cloth->m_pWindScale) {
-                    wind = cloth->m_Wind * ang;
-                    wind *= cloth->m_pWindScale[i];
+                if (pCloth->m_pWindScale) {
+                    wind = pCloth->m_Wind * ang;
+                    wind *= pCloth->m_pWindScale[i];
                 }
                 p->m_Pos += wind;
             }
@@ -276,24 +276,24 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                 away.y = 0.0f;
                 away = away.normalize();
                 away *= blow;
-                if (cloth->m_pWindPhase) {
-                    ang = capVu0Sin(Adjust_theta(cloth->m_WindAng + cloth->m_pWindPhase[i])) + 0.8f;
+                if (pCloth->m_pWindPhase) {
+                    ang = capVu0Sin(Adjust_theta(pCloth->m_WindAng + pCloth->m_pWindPhase[i])) + 0.8f;
                     away *= ang;
                 }
                 p->m_Pos += away;
             }
-            if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+            if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
                 f32 y = floor + p->m_Radius * scale;
                 if (p->m_Pos.y < y) {
                     p->m_Pos.y = y;
-                    u8 upper = cloth->m_pParent[i];
+                    u8 upper = pCloth->m_pParent[i];
                     if (upper < 0xFF) {
-                        if (cloth->m_ppParts) {
-                            cloth->m_ppParts[upper]; /* not used */
+                        if (pCloth->m_ppParts) {
+                            pCloth->m_ppParts[upper]; /* not used */
                         } else {
                             pObj->getParts(upper);
                         }
-                        PEN_INFO *pUpper = &pen[upper];
+                        PEN_INFO *pUpper = &pPen[upper];
                         if (p->m_Pos.x == pUpper->m_Pos.x && p->m_Pos.z == pUpper->m_Pos.z) {
                             p->m_Pos.x += fRand1_1();
                             p->m_Pos.z += fRand1_1();
@@ -304,26 +304,26 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
             fixPos(p);
         }
     }
-    if (!(cloth->m_Flag & CLOTH_INFO::NO_ANGLE_LIMIT) && cloth->m_pAngleLimit) {
-        for (i = 0, parts = cloth->m_pParts; i < cloth->m_Num; i++, parts++) {
-            if (cloth->m_ppParts) {
-                pParts = cloth->m_ppParts[*parts];
+    if (!(pCloth->m_Flag & CLOTH_INFO::NO_ANGLE_LIMIT) && pCloth->m_pAngleLimit) {
+        for (i = 0, parts = pCloth->m_pParts; i < pCloth->m_Num; i++, parts++) {
+            if (pCloth->m_ppParts) {
+                pParts = pCloth->m_ppParts[*parts];
             } else {
                 cParts *pOwn = pObj->getParts(*parts);
                 pParts = pOwn;
             }
-            p = &pen[*parts];
+            p = &pPen[*parts];
             if (p->m_Fix & PEN_INFO::FIX) {
                 continue;
             }
-            no = cloth->m_pParent[i];
+            no = pCloth->m_pParent[i];
             if (no < 0xFF) {
-                if (cloth->m_ppParts) {
-                    pOther = cloth->m_ppParts[no];
+                if (pCloth->m_ppParts) {
+                    pOther = pCloth->m_ppParts[no];
                 } else {
                     pOther = pObj->getParts(no);
                 }
-                pParent = &pen[no];
+                pParent = &pPen[no];
                 *pParts->m_pPos = pParent->m_Pos;
                 dir = pParent->m_Pos - *pOther->m_pPos;
                 if (dir.x == 0.0f && dir.y == 0.0f && dir.z == 0.0f) {
@@ -343,7 +343,7 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                 now = now.normalize();
             }
             ang = capVu0Acos(sceVu0InnerProduct(dir, now));
-            rate = cloth->m_pAngleLimit[i];
+            rate = pCloth->m_pAngleLimit[i];
             if (rate < ang && ang < 3.1315928f) {
                 rate = ang * 0.2f + rate * 0.8f;
                 sceVu0OuterProduct(diff, dir, now);
@@ -355,26 +355,26 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
             }
         }
     }
-    if (!(cloth->m_Flag & CLOTH_INFO::NO_LENGTH)) {
-        for (u32 loop = 0; loop < cloth->m_LengthLoop; loop++) {
-            for (i = 0, parts = cloth->m_pParts; i < cloth->m_Num; i++, parts++) {
-                if (cloth->m_ppParts) {
-                    pParts = cloth->m_ppParts[*parts];
+    if (!(pCloth->m_Flag & CLOTH_INFO::NO_LENGTH)) {
+        for (u32 loop = 0; loop < pCloth->m_LengthLoop; loop++) {
+            for (i = 0, parts = pCloth->m_pParts; i < pCloth->m_Num; i++, parts++) {
+                if (pCloth->m_ppParts) {
+                    pParts = pCloth->m_ppParts[*parts];
                 } else {
                     cParts *pOwn = pObj->getParts(*parts);
                     pParts = pOwn;
                 }
-                p = &pen[*parts];
-                if (!(cloth->m_Flag & CLOTH_INFO::NO_LINK)) {
-                    if (cloth->m_pLink[2] && (no = cloth->m_pLink[2][i]) < 0xFF) {
-                        if (cloth->m_ppParts) {
-                            pOther = cloth->m_ppParts[no];
+                p = &pPen[*parts];
+                if (!(pCloth->m_Flag & CLOTH_INFO::NO_LINK)) {
+                    if (pCloth->m_pLink[2] && (no = pCloth->m_pLink[2][i]) < 0xFF) {
+                        if (pCloth->m_ppParts) {
+                            pOther = pCloth->m_ppParts[no];
                         } else {
                             pOther = pObj->getParts(no);
                         }
-                        pParent = &pen[no];
-                        ClothHitLink(&p->m_Pos, &pParent->m_Pos, list);
-                        if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+                        pParent = &pPen[no];
+                        ClothHitLink(&p->m_Pos, &pParent->m_Pos, pList);
+                        if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
                             onFloor(p, pParent, floor + p->m_Radius * scale);
                             if (pParent->m_Pos.y < floor) {
                                 pParent->m_Pos.y = floor;
@@ -383,15 +383,15 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                         fixPos(p);
                         fixPos(pParent);
                     }
-                    if (cloth->m_pLink[3] && (no = cloth->m_pLink[3][i]) < 0xFF) {
-                        if (cloth->m_ppParts) {
-                            pOther = cloth->m_ppParts[no];
+                    if (pCloth->m_pLink[3] && (no = pCloth->m_pLink[3][i]) < 0xFF) {
+                        if (pCloth->m_ppParts) {
+                            pOther = pCloth->m_ppParts[no];
                         } else {
                             pOther = pObj->getParts(no);
                         }
-                        pParent = &pen[no];
-                        ClothHitLink(&p->m_Pos, &pParent->m_Pos, list);
-                        if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+                        pParent = &pPen[no];
+                        ClothHitLink(&p->m_Pos, &pParent->m_Pos, pList);
+                        if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
                             onFloor(p, pParent, floor + p->m_Radius * scale);
                             if (pParent->m_Pos.y < floor) {
                                 pParent->m_Pos.y = floor;
@@ -400,20 +400,20 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                         fixPos(p);
                         fixPos(pParent);
                     }
-                    if (cloth->m_pLink[0] && (no = cloth->m_pLink[0][i]) < 0xFF) {
-                        if (cloth->m_ppParts) {
-                            pOther = cloth->m_ppParts[no];
+                    if (pCloth->m_pLink[0] && (no = pCloth->m_pLink[0][i]) < 0xFF) {
+                        if (pCloth->m_ppParts) {
+                            pOther = pCloth->m_ppParts[no];
                         } else {
                             pOther = pObj->getParts(no);
                         }
-                        pParent = &pen[no];
-                        ClothHitLink(&p->m_Pos, &pParent->m_Pos, list);
+                        pParent = &pPen[no];
+                        ClothHitLink(&p->m_Pos, &pParent->m_Pos, pList);
                         diff = pParent->m_Pos - p->m_Pos;
                         length = fpuSqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
-                        diff *= (length * 0.5f - p->m_LinkLength[0] * scale) * cloth->m_LengthRate / length;
+                        diff *= (length * 0.5f - p->m_LinkLength[0] * scale) * pCloth->m_LengthRate / length;
                         p->m_Pos += diff;
                         pParent->m_Pos -= diff;
-                        if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+                        if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
                             onFloor(p, pParent, floor + p->m_Radius * scale);
                             if (pParent->m_Pos.y < floor) {
                                 pParent->m_Pos.y = floor;
@@ -422,20 +422,20 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                         fixPos(p);
                         fixPos(pParent);
                     }
-                    if (cloth->m_pLink[1] && (no = cloth->m_pLink[1][i]) < 0xFF) {
-                        if (cloth->m_ppParts) {
-                            pOther = cloth->m_ppParts[no];
+                    if (pCloth->m_pLink[1] && (no = pCloth->m_pLink[1][i]) < 0xFF) {
+                        if (pCloth->m_ppParts) {
+                            pOther = pCloth->m_ppParts[no];
                         } else {
                             pOther = pObj->getParts(no);
                         }
-                        pParent = &pen[no];
-                        ClothHitLink(&p->m_Pos, &pParent->m_Pos, list);
+                        pParent = &pPen[no];
+                        ClothHitLink(&p->m_Pos, &pParent->m_Pos, pList);
                         diff = pParent->m_Pos - p->m_Pos;
                         length = fpuSqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
-                        diff *= (length * 0.5f - p->m_LinkLength[1] * scale) * cloth->m_LengthRate / length;
+                        diff *= (length * 0.5f - p->m_LinkLength[1] * scale) * pCloth->m_LengthRate / length;
                         p->m_Pos += diff;
                         pParent->m_Pos -= diff;
-                        if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+                        if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
                             onFloor(p, pParent, floor + p->m_Radius * scale);
                             if (pParent->m_Pos.y < floor) {
                                 pParent->m_Pos.y = floor;
@@ -445,21 +445,21 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                         fixPos(pParent);
                     }
                 }
-                no = cloth->m_pParent[i];
+                no = pCloth->m_pParent[i];
                 if (no < 0xFF) {
-                    if (cloth->m_ppParts) {
-                        pOther = cloth->m_ppParts[no];
+                    if (pCloth->m_ppParts) {
+                        pOther = pCloth->m_ppParts[no];
                     } else {
                         pOther = pObj->getParts(no);
                     }
-                    pParent = &pen[no];
-                    ClothHitLink(&p->m_Pos, &pParent->m_Pos, list);
+                    pParent = &pPen[no];
+                    ClothHitLink(&p->m_Pos, &pParent->m_Pos, pList);
                     diff = pParent->m_Pos - p->m_Pos;
                     length = fpuSqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
-                    diff *= (length - p->m_Length[0] * scale) * 0.5f * cloth->m_LengthRate / length;
+                    diff *= (length - p->m_Length[0] * scale) * 0.5f * pCloth->m_LengthRate / length;
                     p->m_Pos += diff;
                     pParent->m_Pos -= diff;
-                    if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+                    if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
                         onFloor(p, pParent, floor + p->m_Radius * scale);
                         if (pParent->m_Pos.y < floor) {
                             pParent->m_Pos.y = floor;
@@ -469,19 +469,19 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
                     fixPos(pParent);
                 } else {
                     int isHit;
-                    if (cloth->m_Flag & CLOTH_INFO::COLLISION_LINE) {
-                        isHit = ClothHitLine(&p->m_Pos, pParts->m_pPos, list);
+                    if (pCloth->m_Flag & CLOTH_INFO::COLLISION_LINE) {
+                        isHit = ClothHitLine(&p->m_Pos, pParts->m_pPos, pList);
                     } else {
-                        isHit = ClothHitJoint(&p->m_Pos, pParts->m_pPos, list);
+                        isHit = ClothHitJoint(&p->m_Pos, pParts->m_pPos, pList);
                     }
                     if (isHit) {
                         p->m_IsHit |= 1;
                     }
                     diff = *pParts->m_pPos - p->m_Pos;
                     length = fpuSqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
-                    diff *= (length - p->m_Length[0] * scale) * 0.5f * cloth->m_LengthRate / length;
+                    diff *= (length - p->m_Length[0] * scale) * 0.5f * pCloth->m_LengthRate / length;
                     p->m_Pos += diff;
-                    if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+                    if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
                         onFloor(p, 0, floor + p->m_Radius * scale);
                     }
                     fixPos(p);
@@ -489,26 +489,26 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
             }
         }
     }
-    for (i = 0, parts = cloth->m_pParts; i < cloth->m_Num; i++, parts++) {
-        if (cloth->m_ppParts) {
-            pParts = cloth->m_ppParts[*parts];
+    for (i = 0, parts = pCloth->m_pParts; i < pCloth->m_Num; i++, parts++) {
+        if (pCloth->m_ppParts) {
+            pParts = pCloth->m_ppParts[*parts];
         } else {
             cParts *pOwn = pObj->getParts(*parts);
             pParts = pOwn;
         }
-        p = &pen[*parts];
+        p = &pPen[*parts];
         pParent = 0;
-        no = cloth->m_pParent[i];
+        no = pCloth->m_pParent[i];
         if (no < 0xFF) {
-            if (cloth->m_ppParts) {
-                pOther = cloth->m_ppParts[no];
+            if (pCloth->m_ppParts) {
+                pOther = pCloth->m_ppParts[no];
             } else {
                 pOther = pObj->getParts(no);
             }
-            pParent = &pen[no];
+            pParent = &pPen[no];
             *pParts->m_pPos = pParent->m_Pos;
         }
-        if (!(cloth->m_Flag & CLOTH_INFO::NO_LENGTH_FIX)) {
+        if (!(pCloth->m_Flag & CLOTH_INFO::NO_LENGTH_FIX)) {
             diff = p->m_Pos - *pParts->m_pPos;
             if (diff.x == 0.0f && diff.y == 0.0f && diff.z == 0.0f) {
                 diff = p->m_Dir;
@@ -519,34 +519,34 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
             p->m_Pos = *pParts->m_pPos + diff;
         }
         if (pParent) {
-            if (cloth->m_Flag & CLOTH_INFO::COLLISION_LINE) {
-                if (ClothHitLine(&p->m_Pos, &pParent->m_Pos, list)) {
+            if (pCloth->m_Flag & CLOTH_INFO::COLLISION_LINE) {
+                if (ClothHitLine(&p->m_Pos, &pParent->m_Pos, pList)) {
                     p->m_IsHit |= 1;
                 }
             } else {
-                if (ClothHitJoint(&p->m_Pos, &pParent->m_Pos, list)) {
+                if (ClothHitJoint(&p->m_Pos, &pParent->m_Pos, pList)) {
                     p->m_IsHit |= 1;
                 }
             }
         } else {
-            if (cloth->m_Flag & CLOTH_INFO::COLLISION_LINE) {
-                if (ClothHitLine(&p->m_Pos, pParts->m_pPos, list)) {
+            if (pCloth->m_Flag & CLOTH_INFO::COLLISION_LINE) {
+                if (ClothHitLine(&p->m_Pos, pParts->m_pPos, pList)) {
                     p->m_IsHit |= 1;
                 }
             } else {
-                if (ClothHitJoint(&p->m_Pos, pParts->m_pPos, list)) {
+                if (ClothHitJoint(&p->m_Pos, pParts->m_pPos, pList)) {
                     p->m_IsHit |= 1;
                 }
             }
         }
-        if (!(cloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
+        if (!(pCloth->m_Flag & CLOTH_INFO::NO_FLOOR)) {
             onFloor(p, pParent, floor + p->m_Radius * scale);
         }
         fixPos(p);
-        if (cloth->m_pDamping) {
-            rate = cloth->m_pDamping[i];
+        if (pCloth->m_pDamping) {
+            rate = pCloth->m_pDamping[i];
         } else {
-            rate = cloth->m_Damping;
+            rate = pCloth->m_Damping;
         }
         if (p->m_IsHit & 1) {
             rate *= 0.3f;
@@ -574,14 +574,14 @@ void ClothMove(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
     }
 }
 
-CLOTH_HIT_LIST *ClothMakeHitList(cObj *pObj, CLOTH_COLLISION *collision, u32 num) {
+CLOTH_HIT_LIST *ClothMakeHitList(cObj *pObj, CLOTH_COLLISION *pCollision, u32 num) {
     cVec posA;
     cVec posB;
     cVec pos;
     cVec axisX;
     cVec axisY;
     cVec axisZ;
-    if (!collision) {
+    if (!pCollision) {
         return 0;
     }
     if (!num) {
@@ -590,20 +590,20 @@ CLOTH_HIT_LIST *ClothMakeHitList(cObj *pObj, CLOTH_COLLISION *collision, u32 num
     if (!pObj) {
         return 0;
     }
-    CLOTH_HIT_LIST *list = (CLOTH_HIT_LIST *)HitListWork;
-    list->m_Num = num;
-    CLOTH_HIT *pHit = (CLOTH_HIT *)(list + 1);
-    list->m_pHit = pHit;
-    for (u32 i = 0; i < num; i++, collision++, pHit++) {
-        u8 noA = collision->m_PartsA;
-        u8 noB = collision->m_PartsB;
-        f32 rate = collision->m_Rate;
+    CLOTH_HIT_LIST *pList = (CLOTH_HIT_LIST *)HitListWork;
+    pList->m_Num = num;
+    CLOTH_HIT *pHit = (CLOTH_HIT *)(pList + 1);
+    pList->m_pHit = pHit;
+    for (u32 i = 0; i < num; i++, pCollision++, pHit++) {
+        u8 noA = pCollision->m_PartsA;
+        u8 noB = pCollision->m_PartsB;
+        f32 rate = pCollision->m_Rate;
         cParts *pPartsA = pObj->getParts(noA);
         cParts *pPartsB = pObj->getParts(noB);
-        posA = pPartsA->m_Mtx * collision->m_OfsA;
-        posB = pPartsB->m_Mtx * collision->m_OfsB;
+        posA = pPartsA->m_Mtx * pCollision->m_OfsA;
+        posB = pPartsB->m_Mtx * pCollision->m_OfsB;
         bool isPoint = posA.x == posB.x && posA.y == posB.y && posA.z == posB.z; /* not used. GUESS: the name */
-        switch (collision->m_Type) {
+        switch (pCollision->m_Type) {
         default:
         case CLOTH_COLLISION::BALL:
             pHit->m_Type = CLOTH_COLLISION::BALL;
@@ -611,11 +611,11 @@ CLOTH_HIT_LIST *ClothMakeHitList(cObj *pObj, CLOTH_COLLISION *collision, u32 num
             pos.y = posB.y * rate + posA.y * (1.0f - rate);
             pos.z = posB.z * rate + posA.z * (1.0f - rate);
             *(cVec *)pHit->m_Pos = pos;
-            pHit->m_Radius = collision->m_Radius * pObj->m_Scale.y;
+            pHit->m_Radius = pCollision->m_Radius * pObj->m_Scale.y;
             break;
         case CLOTH_COLLISION::CAPSULE:
-            pHit->m_Type = collision->m_Type;
-            pHit->m_Radius = collision->m_Radius;
+            pHit->m_Type = pCollision->m_Type;
+            pHit->m_Radius = pCollision->m_Radius;
             *(cVec *)pHit->m_Pos = posA;
             *(cVec *)pHit->m_PosEnd = posB;
             pHit->m_Length = sqrtf((posA - posB).magnitudeSq());
@@ -648,21 +648,21 @@ CLOTH_HIT_LIST *ClothMakeHitList(cObj *pObj, CLOTH_COLLISION *collision, u32 num
             break;
         }
     }
-    return list;
+    return pList;
 }
 
-int ClothHitJoint(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list) {
+int ClothHitJoint(cVec *pos, cVec *parent, CLOTH_HIT_LIST *pList) {
     cMatrix mtx;
     cVec dir;
     cVec side;
     cVec axis;
-    if (!list) {
+    if (!pList) {
         return 0;
     }
     f32 length = sqrtf((*pos - *parent).magnitudeSq());
-    CLOTH_HIT *pHit = list->m_pHit;
+    CLOTH_HIT *pHit = pList->m_pHit;
     int isHit = 0;
-    for (u32 i = 0; i < list->m_Num; i++, pHit++) {
+    for (u32 i = 0; i < pList->m_Num; i++, pHit++) {
         dir.x = pos->x - pHit->m_Pos[0];
         dir.y = pos->y - pHit->m_Pos[1];
         dir.z = pos->z - pHit->m_Pos[2];
@@ -700,14 +700,14 @@ int ClothHitJoint(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list) {
     return isHit;
 }
 
-int ClothHitLine(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list) {
+int ClothHitLine(cVec *pos, cVec *parent, CLOTH_HIT_LIST *pList) {
     cMatrix mtx;
     cVec line;
     cVec toHit;
     cVec dir;
     cVec axis;
     f32 ang;
-    if (!list) {
+    if (!pList) {
         return 0;
     }
     line = *pos - *parent;
@@ -718,8 +718,8 @@ int ClothHitLine(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list) {
     f32 lengthSqInv = 1.0f / lengthSq;
     f32 length = fpuSqrt(lengthSq);
     int isHit = 0;
-    CLOTH_HIT *pHit = list->m_pHit - 1;
-    u32 num = list->m_Num;
+    CLOTH_HIT *pHit = pList->m_pHit - 1;
+    u32 num = pList->m_Num;
     while (num--) {
         pHit++;
         if (pHit->m_Type != CLOTH_COLLISION::BALL) {
@@ -815,13 +815,13 @@ int ClothHitLine(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list) {
     return isHit;
 }
 
-void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *list) {
+void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *pList) {
     cVec from;
     cVec to;
     cVec line;
     cVec dir;
     f32 distanceSq;
-    if (!list) {
+    if (!pList) {
         return;
     }
     from = *posB;
@@ -840,8 +840,8 @@ void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *list) {
         return;
     }
     f32 lengthSqInv = 1.0f / lengthSq;
-    CLOTH_HIT *pHit = list->m_pHit - 1;
-    u32 num = list->m_Num;
+    CLOTH_HIT *pHit = pList->m_pHit - 1;
+    u32 num = pList->m_Num;
     while (num--) {
         pHit++;
         if (pHit->m_Type == CLOTH_COLLISION::BALL) {
@@ -946,18 +946,18 @@ void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *list) {
     *posA = to;
 }
 
-void ClothReset(cObj *pObj, CLOTH_INFO *cloth, PEN_INFO *pen) {
-    const u8 *parts = cloth->m_pParts;
-    for (u32 i = 0; i < cloth->m_Num; i++, parts++) {
+void ClothReset(cObj *pObj, CLOTH_INFO *pCloth, PEN_INFO *pPen) {
+    const u8 *parts = pCloth->m_pParts;
+    for (u32 i = 0; i < pCloth->m_Num; i++, parts++) {
         cParts *pParts;
         PEN_INFO *p;
-        if (cloth->m_ppParts) {
-            pParts = cloth->m_ppParts[*parts];
+        if (pCloth->m_ppParts) {
+            pParts = pCloth->m_ppParts[*parts];
         } else {
             cParts *pOwn = pObj->getParts(*parts);
             pParts = pOwn;
         }
-        p = &pen[*parts];
+        p = &pPen[*parts];
         p->m_Pos = pParts->m_Mtx * p->m_Ofs;
         p->m_PosOld = p->m_Pos;
         p->m_Speed.set(0.0f, 0.0f, 0.0f);

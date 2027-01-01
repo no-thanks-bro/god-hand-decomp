@@ -105,13 +105,13 @@ void R604End();
 void R604Init() {
     Room() = new cR604;
     initRoom();
-    cOmBase *casket = objbaseArray.SearchOM("CasketG");
-    if (casket) {
-        casket->m_DropItem = OBJ_ID_ITEM_LIFE_3D0;
+    cOmBase *pCasket = objbaseArray.SearchOM("CasketG");
+    if (pCasket) {
+        pCasket->m_DropItem = OBJ_ID_ITEM_LIFE_3D0;
     }
-    casket = objbaseArray.SearchOM("CasketR");
-    if (casket) {
-        casket->m_DropItem = 0xA3A;
+    pCasket = objbaseArray.SearchOM("CasketR");
+    if (pCasket) {
+        pCasket->m_DropItem = 0xA3A;
     }
     Sce()->SetRoomExitFunc((void *)R604End, 0);
 }
@@ -397,73 +397,73 @@ static void taskLever() {
 }
 
 static void setArm(int mode) {
-    cOl2b *arm = (cOl2b *)objbaseArray.SearchOM("arm");
-    if (arm) {
+    cOl2b *pArm = (cOl2b *)objbaseArray.SearchOM("arm");
+    if (pArm) {
         switch (mode) {
         case ARM_INIT:
             g_CollScr.SetCollEnable("EX_WAL02", true);
-            arm->setInit();
+            pArm->setInit();
             break;
         case ARM_INIT_FIX:
             g_CollScr.SetCollEnable("EX_WAL02", true);
-            arm->setInitFix();
+            pArm->setInitFix();
             break;
         case ARM_OPEN:
             g_CollScr.SetCollEnable("EX_WAL02", true);
-            arm->setOpen();
+            pArm->setOpen();
             break;
         case ARM_OPEN_FIX:
             g_CollScr.SetCollEnable("EX_WAL02", true);
-            arm->setOpenFix();
+            pArm->setOpenFix();
             break;
         case ARM_CLOSE:
             g_CollScr.SetCollEnable("EX_WAL02", false);
-            arm->setClose();
+            pArm->setClose();
             break;
         case ARM_CLOSE_FIX:
             g_CollScr.SetCollEnable("EX_WAL02", false);
-            arm->setCloseFix();
+            pArm->setCloseFix();
             break;
         case ARM_FIRE:
-            arm->setFire();
+            pArm->setFire();
             break;
         case ARM_FIRE_END:
-            arm->clearFire();
+            pArm->clearFire();
             break;
         }
     }
 }
 
 static int getArmState() {
-    cOl2b *arm = (cOl2b *)objbaseArray.SearchOM("arm");
-    if (!arm) {
+    cOl2b *pArm = (cOl2b *)objbaseArray.SearchOM("arm");
+    if (!pArm) {
         return cOl2b::STATE_OPEN;
     }
-    return arm->getState();
+    return pArm->getState();
 }
 
 static int isArmActive() {
-    cOl2b *arm = (cOl2b *)objbaseArray.SearchOM("arm");
-    if (!arm) {
+    cOl2b *pArm = (cOl2b *)objbaseArray.SearchOM("arm");
+    if (!pArm) {
         return 0;
     }
-    return arm->isActive();
+    return pArm->isActive();
 }
 
 static int isFire() {
-    cOl2c *lighter = (cOl2c *)objbaseArray.SearchOM("Zippo");
-    if (!lighter) {
+    cOl2c *pLighter = (cOl2c *)objbaseArray.SearchOM("Zippo");
+    if (!pLighter) {
         return 0;
     }
-    return lighter->isFire();
+    return pLighter->isFire();
 }
 
 static int isFireStart() {
-    cOl2c *lighter = (cOl2c *)objbaseArray.SearchOM("Zippo");
-    if (!lighter) {
+    cOl2c *pLighter = (cOl2c *)objbaseArray.SearchOM("Zippo");
+    if (!pLighter) {
         return 0;
     }
-    return lighter->isFireStart();
+    return pLighter->isFireStart();
 }
 
 /* the camera on the arm for a time */

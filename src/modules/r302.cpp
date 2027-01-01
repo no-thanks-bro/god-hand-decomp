@@ -71,14 +71,14 @@ void R302Init() {
     Snd.SetBgmState(BGM_STATE_1);
     Sce()->taskExec(startEvent13, -1);
     getCockpit()->m_BossBar.roomInit();
-    cOmDoor2 *door0 = (cOmDoor2 *)objbaseArray.SearchOM("door00");
-    Room()->m_pDoor0 = door0;
-    cOmDoor2 *door1 = (cOmDoor2 *)objbaseArray.SearchOM("door01");
-    Room()->m_pDoor1 = door1;
+    cOmDoor2 *pDoor0 = (cOmDoor2 *)objbaseArray.SearchOM("door00");
+    Room()->m_pDoor0 = pDoor0;
+    cOmDoor2 *pDoor1 = (cOmDoor2 *)objbaseArray.SearchOM("door01");
+    Room()->m_pDoor1 = pDoor1;
     setDoor(DOOR_CLOSE_FIX);
-    cOmBase *tree = objbaseArray.SearchOM("tre");
-    if (tree) {
-        tree->m_DropItem = 0xA2A;
+    cOmBase *pTree = objbaseArray.SearchOM("tre");
+    if (pTree) {
+        pTree->m_DropItem = 0xA2A;
     }
 }
 
@@ -153,15 +153,15 @@ static void checkTrap() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     {
         cEmWrap boss(0);
-        cEm00 *bossEm = g_EmManage.GetEm(0);
-        if (!bossEm) {
+        cEm00 *pBossEm = g_EmManage.GetEm(0);
+        if (!pBossEm) {
             Sce()->exit();
         }
         boss.setSuspend(false);
         cVec pos;
         g_SceAt.getCenterPos(AT_TRAP_BOSS, pos);
         boss.setPos(pos, -PI / 2.0f);
-        bossEm->setR302Switch();
+        pBossEm->setR302Switch();
         Sce()->setCam("A00");
         Sce()->waitCam();
     }

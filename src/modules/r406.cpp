@@ -81,15 +81,15 @@ void cR406::checkBattle() {
     Event.playStartWait(0x18);
     Snd.SetBgmState(BGM_STATE_0);
     displayScrollLayer(LAYER_NO_SLOPE, false);
-    cObj *slope0 = scrArray.SearchScroll("Slope0");
-    cObj *slope1 = scrArray.SearchScroll("Slope1");
+    cObj *pSlope0 = scrArray.SearchScroll("Slope0");
+    cObj *pSlope1 = scrArray.SearchScroll("Slope1");
     displayScrollLayer(LAYER_SLOPE, true);
-    if (slope0 && slope1) {
+    if (pSlope0 && pSlope1) {
         cOmSub sub0;
         cOmSub sub1;
         cVec move(0.0f, -5.0f, 0.0f);
-        sub0.initMove1_pos(slope0, -1, 100, move, 0.2f, 0.2f);
-        sub1.initMove1_pos(slope1, -1, 100, move, 0.2f, 0.2f);
+        sub0.initMove1_pos(pSlope0, -1, 100, move, 0.2f, 0.2f);
+        sub1.initMove1_pos(pSlope1, -1, 100, move, 0.2f, 0.2f);
         sub0.setVibration(8, 8, 2.0f, 0.5f, 2.0f);
         sub1.setVibration(8, 8, 2.0f, 0.5f, 2.0f);
         sub0.setReverse(true);

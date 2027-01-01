@@ -36,7 +36,7 @@ public:
 class cOtManager {
 public:
     void init();
-    void setOt(int type, cOt *ot);
+    void setOt(int type, cOt *pOt);
     void clearOt(int type);
     void reset();
     void send();

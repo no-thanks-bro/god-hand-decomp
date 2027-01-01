@@ -43,16 +43,16 @@ int cAreaCamManager::search(const cVec &pos) {
     AREA_CAM *pHit = false;
     u8 priority = 0xFF;
     for (u32 i = 0; i < m_Head.m_Num; i++) {
-        AREA_CAM *area = &m_pArea[i];
-        if (area == m_pHit) {
-            if (area->isIn(pos, area->m_LeaveScale) && area->m_Priority < priority) {
-                pHit = area;
-                priority = area->m_Priority;
+        AREA_CAM *pArea = &m_pArea[i];
+        if (pArea == m_pHit) {
+            if (pArea->isIn(pos, pArea->m_LeaveScale) && pArea->m_Priority < priority) {
+                pHit = pArea;
+                priority = pArea->m_Priority;
             }
         } else {
-            if (area->isIn(pos) && area->m_Priority < priority) {
-                pHit = area;
-                priority = area->m_Priority;
+            if (pArea->isIn(pos) && pArea->m_Priority < priority) {
+                pHit = pArea;
+                priority = pArea->m_Priority;
             }
         }
     }
@@ -65,12 +65,12 @@ int cAreaCamManager::search(const cVec &pos) {
 }
 
 void cAreaCamManager::calcLookAt(f32 *pAngle, f32 *pDist, const cVec &pos, const cVec &rot) {
-    AREA_CAM *area = m_pHit;
-    if (area->m_Kind == AREA_CAM::KIND_LOOK_AT) {
+    AREA_CAM *pArea = m_pHit;
+    if (pArea->m_Kind == AREA_CAM::KIND_LOOK_AT) {
         cVec dir;
         cVec flat;
         int up = 0;
-        memcpy(&dir, area->m_Pos, sizeof(area->m_Pos));
+        memcpy(&dir, pArea->m_Pos, sizeof(pArea->m_Pos));
         dir = dir - pos;
         flat = dir;
         if (flat.y > 0.0f) {
@@ -86,12 +86,12 @@ void cAreaCamManager::calcLookAt(f32 *pAngle, f32 *pDist, const cVec &pos, const
         } else {
             *pAngle = ang * rate;
         }
-        *pDist = (area->m_Dist - m_Head.m_Dist) * rate + m_Head.m_Dist;
+        *pDist = (pArea->m_Dist - m_Head.m_Dist) * rate + m_Head.m_Dist;
     }
 }
 
 f32 cAreaCamManager::calcLookAtRate(cVec dir, cVec rot) {
-    AREA_CAM *area = m_pHit;
+    AREA_CAM *pArea = m_pHit;
     cVec front;
     front.set(V0001[0], V0001[1], 1.0f);
     cMatrix mtx;
@@ -99,25 +99,25 @@ f32 cAreaCamManager::calcLookAtRate(cVec dir, cVec rot) {
     MtxRotVec(mtx, rot);
     front *= mtx;
     f32 ang = capVu0Acos(sceVu0InnerProduct(dir, front));
-    if (area->m_Angle < ang) {
+    if (pArea->m_Angle < ang) {
         return 0.0f;
     }
-    return (area->m_Angle - ang) / area->m_Angle;
+    return (pArea->m_Angle - ang) / pArea->m_Angle;
 }
 
-void cAreaCamManager::move(cPlCamera *camera) {
+void cAreaCamManager::move(cPlCamera *pCamera) {
     cPlBase *pPl = Getplayer();
     search(*pPl->m_pPos);
-    f32 angle = camera->m_Normal.m_Rot.x;
-    f32 dist = camera->m_Normal.m_Dist;
-    AREA_CAM *area = m_pHit;
-    if (area) {
-        switch (area->m_Kind) {
+    f32 angle = pCamera->m_Normal.m_Rot.x;
+    f32 dist = pCamera->m_Normal.m_Dist;
+    AREA_CAM *pArea = m_pHit;
+    if (pArea) {
+        switch (pArea->m_Kind) {
         case AREA_CAM::KIND_FIXED:
-            angle += (area->m_Angle - angle) * area->m_Rate;
-            camera->m_Normal.m_Rot.x = angle;
-            camera->m_Normal.m_Dist = area->m_Dist;
-            camera->m_Normal.m_Offset.y = m_Head.m_Height;
+            angle += (pArea->m_Angle - angle) * pArea->m_Rate;
+            pCamera->m_Normal.m_Rot.x = angle;
+            pCamera->m_Normal.m_Dist = pArea->m_Dist;
+            pCamera->m_Normal.m_Offset.y = m_Head.m_Height;
             break;
         case AREA_CAM::KIND_LOOK_AT: {
             cVec pos = *pPl->m_pPos;
@@ -125,25 +125,25 @@ void cAreaCamManager::move(cPlCamera *camera) {
             f32 newAngle;
             f32 newDist;
             calcLookAt(&newAngle, &newDist, pos, rot);
-            angle += (newAngle - angle) * area->m_Rate;
-            dist += (newDist - dist) * area->m_Rate;
-            camera->m_Normal.m_Rot.x = angle;
-            camera->m_Normal.m_Dist = dist;
-            camera->m_Normal.m_Offset.y = m_Head.m_Height;
+            angle += (newAngle - angle) * pArea->m_Rate;
+            dist += (newDist - dist) * pArea->m_Rate;
+            pCamera->m_Normal.m_Rot.x = angle;
+            pCamera->m_Normal.m_Dist = dist;
+            pCamera->m_Normal.m_Offset.y = m_Head.m_Height;
             break;
         }
         case AREA_CAM::KIND_FIXED_HEIGHT:
-            angle += (area->m_Angle - angle) * area->m_Rate;
-            camera->m_Normal.m_Rot.x = angle;
-            camera->m_Normal.m_Dist = area->m_Dist;
-            camera->m_Normal.m_Offset.y = area->m_Height;
+            angle += (pArea->m_Angle - angle) * pArea->m_Rate;
+            pCamera->m_Normal.m_Rot.x = angle;
+            pCamera->m_Normal.m_Dist = pArea->m_Dist;
+            pCamera->m_Normal.m_Offset.y = pArea->m_Height;
             break;
         }
     } else {
         angle += (m_Head.m_Angle - angle) * m_Head.m_Rate;
         dist += (m_Head.m_Dist - dist) * m_Head.m_Rate;
-        camera->m_Normal.m_Rot.x = angle;
-        camera->m_Normal.m_Dist = dist;
-        camera->m_Normal.m_Offset.y = m_Head.m_Height;
+        pCamera->m_Normal.m_Rot.x = angle;
+        pCamera->m_Normal.m_Dist = dist;
+        pCamera->m_Normal.m_Offset.y = m_Head.m_Height;
     }
 }

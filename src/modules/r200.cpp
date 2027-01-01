@@ -269,13 +269,13 @@ static void taskIn(int isBack) {
     cEmWrap em26(26);
     g_EmSet.setEm(em25.m_No);
     g_EmSet.setEm(em26.m_No);
-    cEma2 *runner = (cEma2 *)g_EmManage.GetEm(em25.m_No);
-    if (runner) {
-        runner->SetEscPos(escPos);
+    cEma2 *pRunner = (cEma2 *)g_EmManage.GetEm(em25.m_No);
+    if (pRunner) {
+        pRunner->SetEscPos(escPos);
     }
-    runner = (cEma2 *)g_EmManage.GetEm(em26.m_No);
-    if (runner) {
-        runner->SetEscPos(escPos);
+    pRunner = (cEma2 *)g_EmManage.GetEm(em26.m_No);
+    if (pRunner) {
+        pRunner->SetEscPos(escPos);
     }
     if (!em17.isDead()) {
         g_SceAt.SetEnable(AT_IN_EM18);

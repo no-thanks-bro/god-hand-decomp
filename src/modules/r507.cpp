@@ -219,9 +219,9 @@ void cR507::Trig5Task() {
 void cR507::MoveWind(cR507 *pRoom) {
     const char *name[WIND_NUM] = {"Lndry001", "Lndry002", "Lndry003", "Lndry004", "Lndry005", "Lndry006", "Lndry007", "Lndry008"};
     for (int i = 0; i < WIND_NUM; i++) {
-        cOl30 *cloth = (cOl30 *)objbaseArray.SearchOM(name[i]);
-        if (cloth) {
-            cloth->SetInitialPosition(*cloth->m_pPos, cloth->m_Rot);
+        cOl30 *pCloth = (cOl30 *)objbaseArray.SearchOM(name[i]);
+        if (pCloth) {
+            pCloth->SetInitialPosition(*pCloth->m_pPos, pCloth->m_Rot);
         }
     }
     for (int i = 0; i < WIND_NUM; i++) {
@@ -232,18 +232,18 @@ void cR507::MoveWind(cR507 *pRoom) {
             pRoom->m_Wind[i].move();
         }
         for (int i = 0; i < WIND_NUM; i++) {
-            cOl30 *cloth = (cOl30 *)objbaseArray.SearchOM(name[i]);
-            if (cloth) {
+            cOl30 *pCloth = (cOl30 *)objbaseArray.SearchOM(name[i]);
+            if (pCloth) {
                 cVec dir;
                 cVec pos;
-                VecRotVec(pos, pRoom->m_Wind[i].m_Pos, cloth->m_Rot, 0);
-                VecRotVec(dir, cVec(*(const cVec *)V0011), cloth->m_Rot, 0);
+                VecRotVec(pos, pRoom->m_Wind[i].m_Pos, pCloth->m_Rot, 0);
+                VecRotVec(dir, cVec(*(const cVec *)V0011), pCloth->m_Rot, 0);
                 /* the wind blows to the front */
                 if (dir.dot(cVec(*(const cVec *)V0011)) < 0.0f) {
                     dir = cVec(-dir.x, -dir.y, -dir.z);
                 }
-                cVec center = *cloth->m_pPos + pos;
-                cloth->m_Cloth.AddWind(center, 0.7f, dir, pRoom->m_Wind[i].m_Power);
+                cVec center = *pCloth->m_pPos + pos;
+                pCloth->m_Cloth.AddWind(center, 0.7f, dir, pRoom->m_Wind[i].m_Power);
             }
         }
         Sce()->sleep(1);

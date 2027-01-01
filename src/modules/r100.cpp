@@ -141,41 +141,41 @@ void R100Init() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_EXIT)) {
         g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_EXIT), -1, (void *)taskExit, 0, AREA_TRG_NONE);
     }
-    cOmBase *roof0 = objbaseArray.SearchOM("rofF00");
-    cOmBase *roof1 = objbaseArray.SearchOM("rofF01");
-    if (roof0) {
+    cOmBase *pRoof0 = objbaseArray.SearchOM("rofF00");
+    cOmBase *pRoof1 = objbaseArray.SearchOM("rofF01");
+    if (pRoof0) {
         CollScr().SetCollEnable("H03_Jfl2", false);
     }
-    if (roof1) {
+    if (pRoof1) {
         CollScr().SetCollEnable("H03_Jfl3", false);
     }
-    if (roof0 || roof1) {
+    if (pRoof0 || pRoof1) {
         Sce()->taskExec(taskRoofColl, -1);
     }
-    cOmBase *wall = objbaseArray.SearchOM("nosa000");
-    if (wall) {
-        wall->m_BreakEffType = eEffDataType_Room;
-        wall->m_BreakEffId = eEffId_1;
+    cOmBase *pWall = objbaseArray.SearchOM("nosa000");
+    if (pWall) {
+        pWall->m_BreakEffType = eEffDataType_Room;
+        pWall->m_BreakEffId = eEffId_1;
     }
-    wall = objbaseArray.SearchOM("nosa200");
-    if (wall) {
-        wall->m_BreakEffType = eEffDataType_Room;
-        wall->m_BreakEffId = eEffId_2;
+    pWall = objbaseArray.SearchOM("nosa200");
+    if (pWall) {
+        pWall->m_BreakEffType = eEffDataType_Room;
+        pWall->m_BreakEffId = eEffId_2;
     }
-    wall = objbaseArray.SearchOM("nosa100");
-    if (wall) {
-        wall->m_BreakEffType = eEffDataType_Room;
-        wall->m_BreakEffId = eEffId_3;
+    pWall = objbaseArray.SearchOM("nosa100");
+    if (pWall) {
+        pWall->m_BreakEffType = eEffDataType_Room;
+        pWall->m_BreakEffId = eEffId_3;
     }
-    wall = objbaseArray.SearchOM("nosa001");
-    if (wall) {
-        wall->m_BreakEffType = eEffDataType_Room;
-        wall->m_BreakEffId = eEffId_4;
+    pWall = objbaseArray.SearchOM("nosa001");
+    if (pWall) {
+        pWall->m_BreakEffType = eEffDataType_Room;
+        pWall->m_BreakEffId = eEffId_4;
     }
-    wall = objbaseArray.SearchOM("nosa300");
-    if (wall) {
-        wall->m_BreakEffType = eEffDataType_Room;
-        wall->m_BreakEffId = eEffId_5;
+    pWall = objbaseArray.SearchOM("nosa300");
+    if (pWall) {
+        pWall->m_BreakEffType = eEffDataType_Room;
+        pWall->m_BreakEffId = eEffId_5;
     }
     Room()->field_0x4 = 0;
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_START) && !bitCk(Sys.m_Flag58c, cSys::FLAG58C_E3)) {
@@ -196,29 +196,29 @@ void R100Move() {
 static void setTutorial() {
     getCockpit()->m_Tutorial.roomInit();
     g_DataManager.loadWait(OBJ_ID_OMEB, RoomHeap, true);
-    cOmeb *sign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
-    if (sign) {
-        sign->Initialize();
-        sign->setPos(cVec(-3.39f, 1.4f, 17.73f));
-        sign->m_TutorialNo = 0;
+    cOmeb *pSign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
+    if (pSign) {
+        pSign->Initialize();
+        pSign->setPos(cVec(-3.39f, 1.4f, 17.73f));
+        pSign->m_TutorialNo = 0;
     }
-    sign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
-    if (sign) {
-        sign->Initialize();
-        sign->setPos(cVec(-15.06f, 1.4f, -7.58f));
-        sign->m_TutorialNo = 1;
+    pSign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
+    if (pSign) {
+        pSign->Initialize();
+        pSign->setPos(cVec(-15.06f, 1.4f, -7.58f));
+        pSign->m_TutorialNo = 1;
     }
-    sign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
-    if (sign) {
-        sign->Initialize();
-        sign->setPos(cVec(-1.16f, 2.12f, -36.18f));
-        sign->m_TutorialNo = 2;
+    pSign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
+    if (pSign) {
+        pSign->Initialize();
+        pSign->setPos(cVec(-1.16f, 2.12f, -36.18f));
+        pSign->m_TutorialNo = 2;
     }
-    sign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
-    if (sign) {
-        sign->Initialize();
-        sign->setPos(cVec(8.81f, 1.4f, -25.95f));
-        sign->m_TutorialNo = 3;
+    pSign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
+    if (pSign) {
+        pSign->Initialize();
+        pSign->setPos(cVec(8.81f, 1.4f, -25.95f));
+        pSign->m_TutorialNo = 3;
     }
 }
 
@@ -261,40 +261,40 @@ static void startBattle() {
     } else if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_ESCAPE)) {
         Sce()->taskExec(taskEscape, -1);
     }
-    cEma2 *em0 = (cEma2 *)EmManage().GetEm(6);
-    cEma2 *em1 = (cEma2 *)EmManage().GetEm(14);
+    cEma2 *pEm0 = (cEma2 *)EmManage().GetEm(6);
+    cEma2 *pEm1 = (cEma2 *)EmManage().GetEm(14);
     cVec pos0(8.13f, 0.13f, 19.06f);
-    if (em0) {
-        em0->SetEscPos(pos0);
+    if (pEm0) {
+        pEm0->SetEscPos(pos0);
     }
     cVec pos1(14.02f, 0.46f, -56.16f);
-    if (em1) {
-        em1->SetEscPos(pos1);
+    if (pEm1) {
+        pEm1->SetEscPos(pos1);
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GATE_OPEN)) {
-        cOmDoor *gate = (cOmDoor *)objbaseArray.SearchOM("gate00");
-        if (gate) {
-            gate->setLock(true);
-            gate->releaseObjCollision();
+        cOmDoor *pGate = (cOmDoor *)objbaseArray.SearchOM("gate00");
+        if (pGate) {
+            pGate->setLock(true);
+            pGate->releaseObjCollision();
         }
-        gate = (cOmDoor *)objbaseArray.SearchOM("gate01");
-        if (gate) {
-            gate->setLock(true);
-            gate->releaseObjCollision();
+        pGate = (cOmDoor *)objbaseArray.SearchOM("gate01");
+        if (pGate) {
+            pGate->setLock(true);
+            pGate->releaseObjCollision();
         }
     } else {
         CollScr().SetCollEnable("H03_gt", false);
-        cOmDoor *gate = (cOmDoor *)objbaseArray.SearchOM("gate00");
-        if (gate) {
-            gate->setOpen(DOOR_OPEN_MINUS, true);
-            gate->setLock(true);
-            gate->releaseObjCollision();
+        cOmDoor *pGate = (cOmDoor *)objbaseArray.SearchOM("gate00");
+        if (pGate) {
+            pGate->setOpen(DOOR_OPEN_MINUS, true);
+            pGate->setLock(true);
+            pGate->releaseObjCollision();
         }
-        gate = (cOmDoor *)objbaseArray.SearchOM("gate01");
-        if (gate) {
-            gate->setOpen(DOOR_OPEN_PLUS, true);
-            gate->setLock(true);
-            gate->releaseObjCollision();
+        pGate = (cOmDoor *)objbaseArray.SearchOM("gate01");
+        if (pGate) {
+            pGate->setOpen(DOOR_OPEN_PLUS, true);
+            pGate->setLock(true);
+            pGate->releaseObjCollision();
         }
     }
 }
@@ -352,17 +352,17 @@ static void taskRoof() {
     em0.setSuspend(false);
     em1.setSuspend(false);
     Sce()->sleep(25);
-    cOmBase *roof0 = objbaseArray.SearchOM("rofF00");
-    cOmBase *roof1 = objbaseArray.SearchOM("rofF01");
-    if (!Sce()->isOmBreak(roof0)) {
-        roof0->setBreak();
+    cOmBase *pRoof0 = objbaseArray.SearchOM("rofF00");
+    cOmBase *pRoof1 = objbaseArray.SearchOM("rofF01");
+    if (!Sce()->isOmBreak(pRoof0)) {
+        pRoof0->setBreak();
         SetEffect(eEffDataType_Room, eEffId_6, 0, 0, -1, EFF_OWNER_SAME);
     }
-    if (!Sce()->isOmBreak(roof1)) {
-        roof1->setBreak();
+    if (!Sce()->isOmBreak(pRoof1)) {
+        pRoof1->setBreak();
         SetEffect(eEffDataType_Room, eEffId_7, 0, 0, -1, EFF_OWNER_SAME);
     }
-    if (!Sce()->isOmBreak(roof0) || !Sce()->isOmBreak(roof1)) {
+    if (!Sce()->isOmBreak(pRoof0) || !Sce()->isOmBreak(pRoof1)) {
         Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BREAK, -1, -1, 0, 0);
     }
     Sce()->waitCam();
@@ -393,8 +393,8 @@ static void taskGuard() {
                     if (bitCk(&Sys.m_RoomWorkFlag, BIT_DEVIL)) {
                         break;
                     }
-                    cEm00 *devil = getDevil();
-                    if (devil && devil->CkDevilEvent() == true) {
+                    cEm00 *pDevil = getDevil();
+                    if (pDevil && pDevil->CkDevilEvent() == true) {
                         break;
                     }
                     Sce()->sleep(1);
@@ -522,19 +522,19 @@ static void taskGate() {
     g_EmSet.setEm(em6.m_No);
     Room()->m_EmNum++;
     g_EmSet.setEm(em7.m_No);
-    cOmDoor *gate = (cOmDoor *)objbaseArray.SearchOM("gate00");
-    if (gate) {
-        gate->setLock(false);
-        gate->setOpen(DOOR_OPEN_MINUS, false);
-        gate->setLock(true);
-        gate->setObjCollision();
+    cOmDoor *pGate = (cOmDoor *)objbaseArray.SearchOM("gate00");
+    if (pGate) {
+        pGate->setLock(false);
+        pGate->setOpen(DOOR_OPEN_MINUS, false);
+        pGate->setLock(true);
+        pGate->setObjCollision();
     }
-    gate = (cOmDoor *)objbaseArray.SearchOM("gate01");
-    if (gate) {
-        gate->setLock(false);
-        gate->setOpen(DOOR_OPEN_PLUS, false);
-        gate->setLock(true);
-        gate->setObjCollision();
+    pGate = (cOmDoor *)objbaseArray.SearchOM("gate01");
+    if (pGate) {
+        pGate->setLock(false);
+        pGate->setOpen(DOOR_OPEN_PLUS, false);
+        pGate->setLock(true);
+        pGate->setObjCollision();
     }
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, -1, -1, 0, 0);
     CollScr().SetCollEnable("H03_gt", false);
@@ -553,13 +553,13 @@ static void taskGate() {
     Sce()->setCam("A01");
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    gate = (cOmDoor *)objbaseArray.SearchOM("gate00");
-    if (gate) {
-        gate->releaseObjCollision();
+    pGate = (cOmDoor *)objbaseArray.SearchOM("gate00");
+    if (pGate) {
+        pGate->releaseObjCollision();
     }
-    gate = (cOmDoor *)objbaseArray.SearchOM("gate01");
-    if (gate) {
-        gate->releaseObjCollision();
+    pGate = (cOmDoor *)objbaseArray.SearchOM("gate01");
+    if (pGate) {
+        pGate->releaseObjCollision();
     }
     Sce()->taskExec(taskEscape, -1);
     Sce()->exit();
@@ -729,13 +729,13 @@ static void taskAmbush() {
         cVec pos;
         g_SceAt.getCenterPos(AT_AMBUSH_GOTO, pos);
         em.setGoto(pos, EM00_GOTO_9, 1, EM00_GOTO_NO_LIMIT);
-        cOmBase *door = objbaseArray.SearchOM("dor003");
-        if (door) {
-            bitOn(door->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);
+        cOmBase *pDoor = objbaseArray.SearchOM("dor003");
+        if (pDoor) {
+            bitOn(pDoor->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);
         }
         Sce()->waitCam();
-        if (door) {
-            bitOff(door->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);
+        if (pDoor) {
+            bitOff(pDoor->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);
         }
         Sce()->endSoftEvent();
     }
@@ -756,7 +756,7 @@ static cEm00 *getDevil() {
 
 /* a dead enemy comes back as a devil: the first time all others wait */
 static void taskDevil() {
-    cEm00 *devil;
+    cEm00 *pDevil;
 
     Sce()->sleep(1);
     cEmWrap em(8);
@@ -764,8 +764,8 @@ static void taskDevil() {
         Sce()->exit();
     }
     while (1) {
-        devil = getDevil();
-        if (devil && devil->CkDevilEvent() == true) {
+        pDevil = getDevil();
+        if (pDevil && pDevil->CkDevilEvent() == true) {
             break;
         }
         Sce()->sleep(1);
@@ -777,13 +777,13 @@ static void taskDevil() {
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
     em.setSuspend(false);
-    devil = getDevil();
-    if (devil) {
-        devil->setSuspend(false);
+    pDevil = getDevil();
+    if (pDevil) {
+        pDevil->setSuspend(false);
     }
     while (1) {
-        devil = getDevil();
-        if (!devil || !devil->CkDevilEvent()) {
+        pDevil = getDevil();
+        if (!pDevil || !pDevil->CkDevilEvent()) {
             break;
         }
         Sce()->sleep(1);

@@ -44,11 +44,11 @@ f32 PathFinding::search(int *pPointNo, u32 max, int start, int goal, int depth) 
     f32 len = result;
     while (1) {
         int no = route[num - 1];
-        PATH_POINT *point = &m_pPoint[no];
+        PATH_POINT *pPoint = &m_pPoint[no];
         isUsed[no] = true;
         length[no] = len;
         lineNo[num - 1]++;
-        if (no == goal || lineNo[num - 1] >= point->m_LineNum) {
+        if (no == goal || lineNo[num - 1] >= pPoint->m_LineNum) {
             if (no == goal) {
                 isFound = true;
                 memcpy(pPointNo, route, min(num + 1, max) * sizeof(int));
@@ -62,7 +62,7 @@ f32 PathFinding::search(int *pPointNo, u32 max, int start, int goal, int depth) 
             }
             len = length[route[num - 1]];
         } else {
-            PATH_LINE *pLine = &m_pLine[point->m_pLineNo[lineNo[num - 1]]];
+            PATH_LINE *pLine = &m_pLine[pPoint->m_pLineNo[lineNo[num - 1]]];
             if (!bitCkTop(&pLine->m_Flag, PATH_LINE::ENABLE) && bitCkTop(&pLine->m_Flag, PATH_LINE::DISABLE)) {
                 continue;
             }

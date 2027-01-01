@@ -117,11 +117,11 @@ void R105Move() {
 static void createSign() {
     getCockpit()->m_Tutorial.roomInit();
     g_DataManager.loadWait(OBJ_ID_OMEB, RoomHeap, true);
-    cOmeb *sign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
-    if (sign) {
-        sign->Initialize();
-        sign->setPos(cVec(-9.5f, -1.3100001f, 59.35f));
-        sign->m_TutorialNo = 4;
+    cOmeb *pSign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
+    if (pSign) {
+        pSign->Initialize();
+        pSign->setPos(cVec(-9.5f, -1.3100001f, 59.35f));
+        pSign->m_TutorialNo = 4;
     }
 }
 
@@ -154,12 +154,12 @@ static void taskMoveGate(int isClose) {
 }
 
 static void initGate() {
-    cOmBase *gate = objbaseArray.SearchOM("om021");
-    if (gate) {
-        Room()->m_Gate.initMove1_pos(gate, -1, 60, cVec(0.0f, 6.0f, 0.0f), 0.2f, 0.2f);
+    cOmBase *pGate = objbaseArray.SearchOM("om021");
+    if (pGate) {
+        Room()->m_Gate.initMove1_pos(pGate, -1, 60, cVec(0.0f, 6.0f, 0.0f), 0.2f, 0.2f);
         Room()->m_Gate.setVibration(8, 8, 2.0f, 0.5f, 2.0f);
         Room()->m_Gate.setReverse(true);
-        bitOn(gate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
+        bitOn(pGate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
         g_CollScr.SetCollEnable("aaa178", false);
         g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_EXIT), -1, (void *)taskLeave, 0, AREA_TRG_NONE);
         g_SceAt.SetDisable(g_SceAt.getJumpPointAt(JUMP_EXIT));
@@ -231,9 +231,9 @@ static void taskGate() {
         Room()->m_Gate.setReverse(false);
         Room()->m_Gate.addChild(g_EmManage.GetEm(em2.m_No));
         Room()->m_Gate.addChild(g_EmManage.GetEm(em3.m_No));
-        cOmBase *gate = objbaseArray.SearchOM("om021");
-        if (gate) {
-            bitOff(gate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
+        cOmBase *pGate = objbaseArray.SearchOM("om021");
+        if (pGate) {
+            bitOff(pGate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
         }
         taskMoveGate(1);
         Room()->m_Gate.removeChild(g_EmManage.GetEm(em2.m_No));
@@ -252,9 +252,9 @@ static void taskGate() {
         Sce()->endSoftEvent();
     } else {
         Room()->m_Gate.setReverse(false);
-        cOmBase *gate = objbaseArray.SearchOM("om021");
-        if (gate) {
-            bitOff(gate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
+        cOmBase *pGate = objbaseArray.SearchOM("om021");
+        if (pGate) {
+            bitOff(pGate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
         }
     }
     g_CollScr.SetCollEnable("aaa178", true);
@@ -289,8 +289,8 @@ inline f32 getWind(f32 time, f32 width) {
     return wind;
 }
 
-inline void addWind(cOl1c *flag, const cVec &pos, f32 range, const cVec &dir, f32 power) {
-    flag->m_Cloth.AddWind(pos, range, dir, power);
+inline void addWind(cOl1c *pFlag, const cVec &pos, f32 range, const cVec &dir, f32 power) {
+    pFlag->m_Cloth.AddWind(pos, range, dir, power);
 }
 
 inline bool ckRnd(int num) { return Rnd() < num; }
@@ -299,16 +299,16 @@ inline bool isGust() { return ckRnd(8); }
 void MoveFlag() {
     const int &num = FLAG_NUM; /* FAKE: the reference; the game reads this constant from memory, used by its name it becomes a part of the instructions */
     for (int i = 0; i < FLAG_NUM; i++) {
-        cOl1c *flag = (cOl1c *)objbaseArray.SearchOM(FlagName[i]);
-        if (flag) {
+        cOl1c *pFlag = (cOl1c *)objbaseArray.SearchOM(FlagName[i]);
+        if (pFlag) {
             cVec move;
             cVec dir;
-            VecRotVec(move, cVec(frand(-0.5f, 0.5f), frand(0.0f, 1.0f), 0.2f) * 1.0f, flag->m_Rot, 0);
+            VecRotVec(move, cVec(frand(-0.5f, 0.5f), frand(0.0f, 1.0f), 0.2f) * 1.0f, pFlag->m_Rot, 0);
             dir = cVec(0.0f, 0.0f, -1.0f);
             if (isGust()) {
-                cVec pos = *flag->m_pPos + move;
+                cVec pos = *pFlag->m_pPos + move;
                 f32 power = frand(0.05f, 0.15f);
-                addWind(flag, pos, 0.7f, dir, power);
+                addWind(pFlag, pos, 0.7f, dir, power);
             }
             f32 time = Room()->m_WindTime - i * 0.5f;
             f32 wind = getWind(time, Room()->m_WindWidth);
@@ -316,7 +316,7 @@ void MoveFlag() {
                 wind = 0.0f;
             }
             f32 power = wind < Room()->m_WindWidth ? wind : Room()->m_WindWidth;
-            addWind(flag, *flag->m_pPos, 3.0f, dir, power);
+            addWind(pFlag, *pFlag->m_pPos, 3.0f, dir, power);
             f32 delay = num * 0.5f;
             Room()->m_WindTime += Room()->m_WindSpeed;
             if (Room()->m_WindWidth * 2.0f + delay < Room()->m_WindTime) {

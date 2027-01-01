@@ -228,12 +228,12 @@ void cActionButton::move() {
         return;
     }
     hide();
-    cOtTag *tag = &m_Ot[SCE_PRIORITY_NUM - 1];
-    if (tag) {
+    cOtTag *pTag = &m_Ot[SCE_PRIORITY_NUM - 1];
+    if (pTag) {
         cUnit *pNext;
         do {
-            if (tag->m_Kind == cOtTag::KIND_UNIT) {
-                cActionButtonUnit *pUnit = (cActionButtonUnit *)tag;
+            if (pTag->m_Kind == cOtTag::KIND_UNIT) {
+                cActionButtonUnit *pUnit = (cActionButtonUnit *)pTag;
                 if (pUnit->m_ActType != ACT_TYPE_NONE && pUnit->isActOk()) {
                     switch (pUnit->m_FuncType) {
                     case ACT_FUNC_CALL:
@@ -255,11 +255,11 @@ void cActionButton::move() {
                         if (pUnit->isPush() == 1 && pUnit->m_pFunc) {
                             g_ps2.stopKey(&Sys.m_Key);
                             Sys.m_Pad[0].m_Push = 0;
-                            cSceAtUnit *at = (cSceAtUnit *)pUnit->m_pArg;
-                            bitOnTop(&at->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
+                            cSceAtUnit *pAt = (cSceAtUnit *)pUnit->m_pArg;
+                            bitOnTop(&pAt->m_HitFlag, cSceAtUnit::HIT_BIT_EXEC);
                             ((void (*)(void *))pUnit->m_pFunc)(pUnit->m_pArg);
-                            if (at->m_TrgType & AREA_TRG_ONCE) {
-                                g_SceAt.SetDisable(at->m_No);
+                            if (pAt->m_TrgType & AREA_TRG_ONCE) {
+                                g_SceAt.SetDisable(pAt->m_No);
                             }
                         }
                         break;
@@ -270,8 +270,8 @@ void cActionButton::move() {
                     break;
                 }
             }
-            pNext = tag->m_pNext;
-            tag = (cOtTag *)pNext;
+            pNext = pTag->m_pNext;
+            pTag = (cOtTag *)pNext;
         } while (pNext);
     }
     moveUnit();
@@ -346,15 +346,15 @@ void cActionButton::clearOt() {
 }
 
 void cActionButton::addOt(eScePriority priority, cActionButtonUnit *pUnit) {
-    cOtTag *ot = &m_Ot[priority];
+    cOtTag *pOt = &m_Ot[priority];
 
-    ot->add(pUnit);
+    pOt->add(pUnit);
 }
 
 void cActionButton::delOt(cActionButtonUnit *pUnit) {
-    for (cUnit *tag = &m_Ot[SCE_PRIORITY_NUM - 1]; tag; tag = tag->m_pNext) {
-        if (tag->m_pNext == pUnit) {
-            tag->m_pNext = pUnit->m_pNext;
+    for (cUnit *pTag = &m_Ot[SCE_PRIORITY_NUM - 1]; pTag; pTag = pTag->m_pNext) {
+        if (pTag->m_pNext == pUnit) {
+            pTag->m_pNext = pUnit->m_pNext;
             pUnit->m_pNext = 0;
             return;
         }
@@ -376,7 +376,7 @@ void cActionButton::set(eScePriority priority, eActType act, eActBtnType btn, vo
     }
 }
 
-cActionButtonUnit *cActionButton::setCommandList(eScePriority priority, const cMatrix &mtx, COMMAND_LIST *list, u32 num) {
+cActionButtonUnit *cActionButton::setCommandList(eScePriority priority, const cMatrix &mtx, COMMAND_LIST *pList, u32 num) {
     cActionButtonUnit *pUnit = getFreeUnit();
 
     if (!pUnit) {
@@ -396,9 +396,9 @@ cActionButtonUnit *cActionButton::setCommandList(eScePriority priority, const cM
     pUnit->m_Select = 0;
     pUnit->m_Num = num;
     for (u32 i = 0; i < num; i++) {
-        pUnit->m_ppTex[i] = list[i].m_pTex;
-        pUnit->m_pSkill[i] = list[i].m_Skill;
-        pUnit->m_pUsed[i] = list[i].m_Used;
+        pUnit->m_ppTex[i] = pList[i].m_pTex;
+        pUnit->m_pSkill[i] = pList[i].m_Skill;
+        pUnit->m_pUsed[i] = pList[i].m_Used;
     }
     addOt(priority, pUnit);
     return pUnit;

@@ -147,12 +147,12 @@ static void initRoom() {
     g_SceAt.AtDataSet_exec(AT_SLIDE, -1, (void *)taskSlide, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_CLIFF, -1, (void *)taskLookCliff, 0, AREA_TRG_NONE);
     Sce()->taskExec(taskCliffButton, -1);
-    cOmBase *pan = objbaseArray.SearchOM("pan001");
-    if (pan) {
-        pan->m_DropItem = (eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_STOMPING_FIST);
+    cOmBase *pPan = objbaseArray.SearchOM("pan001");
+    if (pPan) {
+        pPan->m_DropItem = (eObjId)(OBJ_ID_ITEM_SKILL + PL_SKILL_STOMPING_FIST);
     }
-    cOmBase *door = objbaseArray.SearchOM("door01");
-    Room()->m_pDoor = (cOmDoor2 *)door;
+    cOmBase *pDoor = objbaseArray.SearchOM("door01");
+    Room()->m_pDoor = (cOmDoor2 *)pDoor;
     if (Room()->m_pDoor) {
         if (g_RoomSave.ckFlag(ROOM_FLAG_DOOR)) {
             ReleaseObj(Room()->m_pDoor);
@@ -160,8 +160,8 @@ static void initRoom() {
             Room()->m_pDoor->setCloseFix();
         }
     }
-    cObj *lift = CreateObj(OBJ_ID_OM53, OBJ_ID_NONE);
-    Room()->m_pLift = (cOm53 *)lift;
+    cObj *pLift = CreateObj(OBJ_ID_OM53, OBJ_ID_NONE);
+    Room()->m_pLift = (cOm53 *)pLift;
     if (Room()->m_pLift) {
         Room()->m_pLift->Initialize();
         Room()->m_pLift->setDownPos(-56.5f);
@@ -516,24 +516,24 @@ static void taskSlide() {
 }
 
 static void setGate(int mode) {
-    cOmDoor *doorL = (cOmDoor *)objbaseArray.SearchOM("gate02");
-    cOmDoor *doorR = (cOmDoor *)objbaseArray.SearchOM("gate01");
-    if (doorL && doorR) {
+    cOmDoor *pDoorL = (cOmDoor *)objbaseArray.SearchOM("gate02");
+    cOmDoor *pDoorR = (cOmDoor *)objbaseArray.SearchOM("gate01");
+    if (pDoorL && pDoorR) {
         switch (mode) {
         case GATE_OPEN:
             Snd.SeCall(SE_BLK_ROOM, SE_GATE, -1, -1, 0, 0);
-            doorL->setLock(false);
-            doorR->setLock(false);
-            doorL->setOpen(DOOR_OPEN_PLUS, false);
-            doorR->setOpen(DOOR_OPEN_MINUS, false);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorR->setLock(false);
+            pDoorL->setOpen(DOOR_OPEN_PLUS, false);
+            pDoorR->setOpen(DOOR_OPEN_MINUS, false);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
             break;
         case GATE_CLOSE_FIX:
-            doorL->setClose(true);
-            doorR->setClose(true);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setClose(true);
+            pDoorR->setClose(true);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
             break;
         case GATE_OPEN_FIX:
             break;
@@ -542,28 +542,28 @@ static void setGate(int mode) {
 }
 
 static int isSlideOpen() {
-    cOl29 *slide = (cOl29 *)objbaseArray.SearchOM("slide01");
-    if (!slide) {
+    cOl29 *pSlide = (cOl29 *)objbaseArray.SearchOM("slide01");
+    if (!pSlide) {
         return 1;
     }
-    return slide->isOpen();
+    return pSlide->isOpen();
 }
 
 static void setSlide(int mode) {
-    cOl29 *slide = (cOl29 *)objbaseArray.SearchOM("slide01");
-    if (slide) {
+    cOl29 *pSlide = (cOl29 *)objbaseArray.SearchOM("slide01");
+    if (pSlide) {
         switch (mode) {
         case SLIDE_OPEN:
-            slide->setOpen();
+            pSlide->setOpen();
             break;
         case SLIDE_OPEN_FIX:
-            slide->setOpenFix();
+            pSlide->setOpenFix();
             break;
         case SLIDE_CLOSE:
-            slide->setClose();
+            pSlide->setClose();
             break;
         case SLIDE_CLOSE_FIX:
-            slide->setCloseFix();
+            pSlide->setCloseFix();
             break;
         }
     }

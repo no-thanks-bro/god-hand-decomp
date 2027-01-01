@@ -108,21 +108,21 @@ void cR802::checkBattle1stArea() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A05");
     Snd.SeCall(SE_BLK_ROOM, 54, -1, -1, 0, 0);
-    cObj *doorR = scrArray.SearchScroll("_23r");
-    cObj *doorR1 = scrArray.SearchScroll("_23r1");
-    cObj *doorL = scrArray.SearchScroll("_23l");
-    cObj *doorL1 = scrArray.SearchScroll("_23l1");
-    if (doorR && doorL && doorR1 && doorL1) {
+    cObj *pDoorR = scrArray.SearchScroll("_23r");
+    cObj *pDoorR1 = scrArray.SearchScroll("_23r1");
+    cObj *pDoorL = scrArray.SearchScroll("_23l");
+    cObj *pDoorL1 = scrArray.SearchScroll("_23l1");
+    if (pDoorR && pDoorL && pDoorR1 && pDoorL1) {
         cVec angR(0.0f, -PI / 2.0f, 0.0f);
         cVec angL(0.0f, PI / 2.0f, 0.0f);
         cOmSub subR;
         cOmSub subL;
         cOmSub subR1;
         cOmSub subL1;
-        subR.initMove1_ang(doorR, -1, 45, angR, 0.2f, 0.0f, 0);
-        subL.initMove1_ang(doorL, -1, 45, angL, 0.2f, 0.0f, 0);
-        subR1.initMove1_ang(doorR1, -1, 45, angR, 0.2f, 0.0f, 0);
-        subL1.initMove1_ang(doorL1, -1, 45, angL, 0.2f, 0.0f, 0);
+        subR.initMove1_ang(pDoorR, -1, 45, angR, 0.2f, 0.0f, 0);
+        subL.initMove1_ang(pDoorL, -1, 45, angL, 0.2f, 0.0f, 0);
+        subR1.initMove1_ang(pDoorR1, -1, 45, angR, 0.2f, 0.0f, 0);
+        subL1.initMove1_ang(pDoorL1, -1, 45, angL, 0.2f, 0.0f, 0);
         subR.setVibration(6, 6, 1.0f, 0.5f, 1.0f);
         subL.setVibration(6, 6, 1.0f, 0.5f, 1.0f);
         subR1.setVibration(6, 6, 1.0f, 0.5f, 1.0f);
@@ -188,21 +188,21 @@ void cR802::checkBattle2ndArea() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A04");
     Snd.SeCall(SE_BLK_ROOM, 54, -1, -1, 0, 0);
-    cObj *doorR = scrArray.SearchScroll("_24r");
-    cObj *doorR1 = scrArray.SearchScroll("_24r1");
-    cObj *doorL = scrArray.SearchScroll("_24l");
-    cObj *doorL1 = scrArray.SearchScroll("_24l1");
-    if (doorR && doorL && doorR1 && doorL1) {
+    cObj *pDoorR = scrArray.SearchScroll("_24r");
+    cObj *pDoorR1 = scrArray.SearchScroll("_24r1");
+    cObj *pDoorL = scrArray.SearchScroll("_24l");
+    cObj *pDoorL1 = scrArray.SearchScroll("_24l1");
+    if (pDoorR && pDoorL && pDoorR1 && pDoorL1) {
         cVec angR(0.0f, -PI / 2.0f, 0.0f);
         cVec angL(0.0f, PI / 2.0f, 0.0f);
         cOmSub subR;
         cOmSub subL;
         cOmSub subR1;
         cOmSub subL1;
-        subR.initMove1_ang(doorR, -1, 45, angR, 0.2f, 0.0f, 0);
-        subL.initMove1_ang(doorL, -1, 45, angL, 0.2f, 0.0f, 0);
-        subR1.initMove1_ang(doorR1, -1, 45, angR, 0.2f, 0.0f, 0);
-        subL1.initMove1_ang(doorL1, -1, 45, angL, 0.2f, 0.0f, 0);
+        subR.initMove1_ang(pDoorR, -1, 45, angR, 0.2f, 0.0f, 0);
+        subL.initMove1_ang(pDoorL, -1, 45, angL, 0.2f, 0.0f, 0);
+        subR1.initMove1_ang(pDoorR1, -1, 45, angR, 0.2f, 0.0f, 0);
+        subL1.initMove1_ang(pDoorL1, -1, 45, angL, 0.2f, 0.0f, 0);
         subR.setVibration(6, 6, 1.0f, 0.5f, 1.0f);
         subL.setVibration(6, 6, 1.0f, 0.5f, 1.0f);
         subR1.setVibration(6, 6, 1.0f, 0.5f, 1.0f);
@@ -227,21 +227,21 @@ void cR802::checkBattle2ndArea() {
 
 /* both battles are won: the second door stands open */
 void cR802::initAfter2ndArea() {
-    cObj *doorR = scrArray.SearchScroll("_24r");
-    cObj *doorL = scrArray.SearchScroll("_24l");
-    cObj *doorR1 = scrArray.SearchScroll("_24r1");
-    cObj *doorL1 = scrArray.SearchScroll("_24l1");
-    if (doorR && doorL) {
+    cObj *pDoorR = scrArray.SearchScroll("_24r");
+    cObj *pDoorL = scrArray.SearchScroll("_24l");
+    cObj *pDoorR1 = scrArray.SearchScroll("_24r1");
+    cObj *pDoorL1 = scrArray.SearchScroll("_24l1");
+    if (pDoorR && pDoorL) {
         cVec angR(0.0f, -PI / 2.0f, 0.0f);
         cVec angL(0.0f, PI / 2.0f, 0.0f);
         cOmSub subR;
         cOmSub subL;
         cOmSub subR1;
         cOmSub subL1;
-        subR.initMove1_ang(doorR, -1, 45, angR, 0.2f, 0.0f, 0);
-        subL.initMove1_ang(doorL, -1, 45, angL, 0.2f, 0.0f, 0);
-        subR1.initMove1_ang(doorR1, -1, 45, angR, 0.2f, 0.0f, 0);
-        subL1.initMove1_ang(doorL1, -1, 45, angL, 0.2f, 0.0f, 0);
+        subR.initMove1_ang(pDoorR, -1, 45, angR, 0.2f, 0.0f, 0);
+        subL.initMove1_ang(pDoorL, -1, 45, angL, 0.2f, 0.0f, 0);
+        subR1.initMove1_ang(pDoorR1, -1, 45, angR, 0.2f, 0.0f, 0);
+        subL1.initMove1_ang(pDoorL1, -1, 45, angL, 0.2f, 0.0f, 0);
         subR.setReverse(true);
         subL.setReverse(true);
         subR1.setReverse(true);

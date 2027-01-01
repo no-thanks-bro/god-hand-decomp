@@ -178,12 +178,12 @@ void cOm5c::R1_attack() {
     }
 }
 
-void cOm5c::setArm(u32 no, cOm59 *arm, cVec pos, cVec rot) {
-    if (arm && no < ARM_NUM) {
-        arm->m_pPos->set(0.0f, 0.0f, 0.0f);
-        arm->m_Rot.set(0.0f, 0.0f, 0.0f);
-        arm->setParent(this, -1, pos, rot);
-        m_pArm[no] = arm;
+void cOm5c::setArm(u32 no, cOm59 *pArm, cVec pos, cVec rot) {
+    if (pArm && no < ARM_NUM) {
+        pArm->m_pPos->set(0.0f, 0.0f, 0.0f);
+        pArm->m_Rot.set(0.0f, 0.0f, 0.0f);
+        pArm->setParent(this, -1, pos, rot);
+        m_pArm[no] = pArm;
     }
 }
 

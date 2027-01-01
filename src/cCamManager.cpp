@@ -84,7 +84,7 @@ void cCamManager::setOldCamera(u8 copy) {
         return;
     }
     u32 camClass = m_CamClass;
-    cCamera *camera = pCamWork;
+    cCamera *pCamera = pCamWork;
     if (!m_pOldCamera) {
         m_CamClass = CAM_CLASS_PL;
         CamWork() = &m_PlCamera;
@@ -93,7 +93,7 @@ void cCamManager::setOldCamera(u8 copy) {
         pCamWork = m_pOldCamera;
     }
     m_OldCamClass = camClass;
-    m_pOldCamera = camera;
+    m_pOldCamera = pCamera;
 }
 
 u32 cCamManager::isCk_CamClass(u32 mask) {

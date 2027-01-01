@@ -38,9 +38,9 @@ void cOtManager::init() {
     clearOt(10);
 }
 
-void cOtManager::setOt(int type, cOt *ot) {
-    m_pOt[type][0] = &ot[0];
-    m_pOt[type][1] = &ot[1];
+void cOtManager::setOt(int type, cOt *pOt) {
+    m_pOt[type][0] = &pOt[0];
+    m_pOt[type][1] = &pOt[1];
 }
 
 void cOtManager::clearOt(int type) {

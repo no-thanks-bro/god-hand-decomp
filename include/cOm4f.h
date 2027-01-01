@@ -49,7 +49,7 @@ public:
     bool isActive(); /* it moves */
     void setEventMode(bool on); /* the camera shows it while it moves, everything else stands still */
     void setLock(bool on); /* setOpen and setClose do nothing */
-    void connectDoor(cOm5f *door);
+    void connectDoor(cOm5f *pDoor);
     void setOpenCloseRot(f32 open, f32 close);
     virtual cVec *getHitCheckPos() { return &m_HitCheckPos; }
     virtual cVec *getLockOnPos() { return &m_HitCheckPos; }

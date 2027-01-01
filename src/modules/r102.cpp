@@ -152,10 +152,10 @@ void R102Init() {
         pObj->m_pPos->set(24.81f, 0.0f, -1.51f);
         pObj->m_Rot.set(0.0f, RAD(110.0f), 0.0f);
     }
-    cOmBase *barrel = objbaseArray.SearchOM("om046");
-    if (barrel) {
-        barrel->m_BreakEffType = eEffDataType_Room;
-        barrel->m_BreakEffId = eEffId_1;
+    cOmBase *pBarrel = objbaseArray.SearchOM("om046");
+    if (pBarrel) {
+        pBarrel->m_BreakEffType = eEffDataType_Room;
+        pBarrel->m_BreakEffId = eEffId_1;
         g_CollScr.SetCollEnable("aaa209", false);
         Sce()->taskExec(taskBarrel, -1);
     }
@@ -170,14 +170,14 @@ void R102Init() {
     }
     Sce()->taskExec(taskCountDead, -1);
     Sce()->taskExec(taskStartEm, -1);
-    cOmBase *gate = objbaseArray.SearchOM("om094");
+    cOmBase *pGate = objbaseArray.SearchOM("om094");
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GATE)) {
         Sce()->taskExec(taskGate, -1);
-        if (gate) {
-            gate->m_OmFlag |= 1 << cOmBase::OM_FLAG_CALC_ALWAYS;
+        if (pGate) {
+            pGate->m_OmFlag |= 1 << cOmBase::OM_FLAG_CALC_ALWAYS;
         }
-    } else if (gate) {
-        ReleaseObj(gate);
+    } else if (pGate) {
+        ReleaseObj(pGate);
     }
     Room()->m_pLift = (cOm53 *)CreateObj(OBJ_ID_OM53, OBJ_ID_NONE);
     if (Room()->m_pLift) {
@@ -266,28 +266,28 @@ static void taskBarrel() {
 
 /* the two wings of the gate slide apart */
 static void taskOpenGate(void *) {
-    cOmBase *gate = objbaseArray.SearchOM("om094");
+    cOmBase *pGate = objbaseArray.SearchOM("om094");
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_SLIDE, -1, -1, 0, 0);
-    if (gate) {
-        gate->setScrSollEnable(false);
-        if (gate->getParts(0) && gate->getParts(1)) {
-            gate->getParts(0)->m_PartsFlag |= 1 << cParts::PARTS_NO_CALC_WORLD;
-            gate->getParts(1)->m_PartsFlag |= 1 << cParts::PARTS_NO_CALC_WORLD;
-            gate->m_OmFlag |= 1 << cOmBase::OM_FLAG_CALC_ALWAYS;
-            f32 start = gate->getParts(1)->m_pPos->x;
+    if (pGate) {
+        pGate->setScrSollEnable(false);
+        if (pGate->getParts(0) && pGate->getParts(1)) {
+            pGate->getParts(0)->m_PartsFlag |= 1 << cParts::PARTS_NO_CALC_WORLD;
+            pGate->getParts(1)->m_PartsFlag |= 1 << cParts::PARTS_NO_CALC_WORLD;
+            pGate->m_OmFlag |= 1 << cOmBase::OM_FLAG_CALC_ALWAYS;
+            f32 start = pGate->getParts(1)->m_pPos->x;
             f32 speed = 0.1f;
             while (1) {
                 f32 limit = 5.0f;
-                if (gate->getParts(1)->m_pPos->x - start > limit) {
+                if (pGate->getParts(1)->m_pPos->x - start > limit) {
                     break;
                 }
-                gate->getParts(0)->m_pPos->x -= speed;
-                gate->getParts(1)->m_pPos->x += speed;
+                pGate->getParts(0)->m_pPos->x -= speed;
+                pGate->getParts(1)->m_pPos->x += speed;
                 Sce()->sleep(1);
             }
         }
-        gate->m_GameObjFlag |= 1;
-        ReleaseObj(gate);
+        pGate->m_GameObjFlag |= 1;
+        ReleaseObj(pGate);
     }
     Sce()->exit();
 }
@@ -396,26 +396,26 @@ static void taskPoison() {
 /* the small door in the gate. arg 1: opens, 0: closes */
 static void taskDoor(void *arg) {
     int isOpen = (int)arg;
-    cOmBase *gate = objbaseArray.SearchOM("om094");
-    if (gate && gate->getParts(2)) {
+    cOmBase *pGate = objbaseArray.SearchOM("om094");
+    if (pGate && pGate->getParts(2)) {
         if (isOpen == 1) {
             while (1) {
-                gate->getParts(2)->m_Rot.x += -RAD(20.0f);
-                if (gate->getParts(2)->m_Rot.x < -PI / 2.0f) {
+                pGate->getParts(2)->m_Rot.x += -RAD(20.0f);
+                if (pGate->getParts(2)->m_Rot.x < -PI / 2.0f) {
                     break;
                 }
                 Sce()->sleep(1);
             }
-            gate->getParts(2)->m_Rot.x = -PI / 2.0f;
+            pGate->getParts(2)->m_Rot.x = -PI / 2.0f;
         } else {
             while (1) {
-                gate->getParts(2)->m_Rot.x += RAD(20.0f);
-                if (gate->getParts(2)->m_Rot.x > 0.0f) {
+                pGate->getParts(2)->m_Rot.x += RAD(20.0f);
+                if (pGate->getParts(2)->m_Rot.x > 0.0f) {
                     break;
                 }
                 Sce()->sleep(1);
             }
-            gate->getParts(2)->m_Rot.x = 0.0f;
+            pGate->getParts(2)->m_Rot.x = 0.0f;
         }
     }
     Sce()->exit();
@@ -553,13 +553,13 @@ static void moveThief() {
         Sce()->sleep(1);
     }
     if (!Sce()->isOmBreak("om058")) {
-        cEm00 *thief = g_EmManage.GetEm(em.m_No);
-        if (thief) {
-            cOmBase *chair = objbaseArray.SearchOM("om058");
-            cVec diff = *chair->m_pPos - *thief->getPos();
+        cEm00 *pThief = g_EmManage.GetEm(em.m_No);
+        if (pThief) {
+            cOmBase *pChair = objbaseArray.SearchOM("om058");
+            cVec diff = *pChair->m_pPos - *pThief->getPos();
             diff.y = 0.0f;
             if (diff.magnitudeSq() <= 2.25f) {
-                thief->setSitChair(*chair->m_pPos, chair->m_Rot.y);
+                pThief->setSitChair(*pChair->m_pPos, pChair->m_Rot.y);
             }
         }
     }

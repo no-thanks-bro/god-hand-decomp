@@ -334,8 +334,8 @@ static void taskEm() {
 
 static void initBattle() {
     bitOff(Sys.m_RoomWorkFlag, BIT_BATTLE);
-    cOmBase *wheel = objbaseArray.SearchOM("Handcart");
-    Room()->m_pWheel = wheel;
+    cOmBase *pWheel = objbaseArray.SearchOM("Handcart");
+    Room()->m_pWheel = pWheel;
     setDoor(DOOR_MODE_CLOSE_FIX, 0);
     setDoor(DOOR_MODE_CLOSE_FIX, 1);
     Room()->m_HumanTime[0] = 7200.0f;
@@ -519,31 +519,31 @@ static void taskWheel() {
 
 /* no: 0 or 1, each door has two wings */
 static void setDoor(int mode, int no) {
-    cOmDoor *doorL;
-    cOmDoor *doorR;
+    cOmDoor *pDoorL;
+    cOmDoor *pDoorR;
     if (no == 0) {
-        doorL = (cOmDoor *)objbaseArray.SearchOM("door01");
-        doorR = (cOmDoor *)objbaseArray.SearchOM("door02");
+        pDoorL = (cOmDoor *)objbaseArray.SearchOM("door01");
+        pDoorR = (cOmDoor *)objbaseArray.SearchOM("door02");
     } else {
-        doorL = (cOmDoor *)objbaseArray.SearchOM("door03");
-        doorR = (cOmDoor *)objbaseArray.SearchOM("door04");
+        pDoorL = (cOmDoor *)objbaseArray.SearchOM("door03");
+        pDoorR = (cOmDoor *)objbaseArray.SearchOM("door04");
     }
-    if (doorL && doorR) {
+    if (pDoorL && pDoorR) {
         switch (mode) {
         case DOOR_MODE_OPEN:
             Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, -1, -1, 0, 0);
-            doorL->setLock(false);
-            doorR->setLock(false);
-            doorL->setOpen(DOOR_OPEN_PLUS, false);
-            doorR->setOpen(DOOR_OPEN_MINUS, false);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorR->setLock(false);
+            pDoorL->setOpen(DOOR_OPEN_PLUS, false);
+            pDoorR->setOpen(DOOR_OPEN_MINUS, false);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
             break;
         case DOOR_MODE_CLOSE_FIX:
-            doorL->setClose(true);
-            doorR->setClose(true);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setClose(true);
+            pDoorR->setClose(true);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
             break;
         case DOOR_MODE_OPEN_FIX:
             break;
@@ -552,20 +552,20 @@ static void setDoor(int mode, int no) {
 }
 
 static void setGate(int mode) {
-    cOmDoor2 *gate = (cOmDoor2 *)objbaseArray.SearchOM("gate01");
-    if (gate) {
+    cOmDoor2 *pGate = (cOmDoor2 *)objbaseArray.SearchOM("gate01");
+    if (pGate) {
         switch (mode) {
         case GATE_OPEN:
-            gate->setOpen();
+            pGate->setOpen();
             break;
         case GATE_OPEN_FIX:
-            gate->setOpenFix();
+            pGate->setOpenFix();
             break;
         case GATE_CLOSE:
-            gate->setClose();
+            pGate->setClose();
             break;
         case GATE_CLOSE_FIX:
-            gate->setCloseFix();
+            pGate->setCloseFix();
             break;
         }
     }

@@ -117,10 +117,10 @@ void cCamera::updateView() {
 }
 
 /* The same for the camera and a part of the picture, width and height in pixels. GUESS: the name */
-inline void calcClipMatrix(cMatrix &mtx, const cCamera *cam, f32 width, f32 height, f32 nearZ, f32 farZ) {
+inline void calcClipMatrix(cMatrix &mtx, const cCamera *pCam, f32 width, f32 height, f32 nearZ, f32 farZ) {
     cMatrix view;
-    MtxCopy(view, cam->m_ViewMtx);
-    f32 dist = calcScreenDist(cam->m_Fov);
+    MtxCopy(view, pCam->m_ViewMtx);
+    f32 dist = calcScreenDist(pCam->m_Fov);
     f32 x = width * nearZ / dist;
     f32 y = height * nearZ / dist;
     calcFrustum(mtx, x, y, nearZ, farZ);

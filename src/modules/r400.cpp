@@ -41,20 +41,20 @@ void R400Move() {
 
 void cR400::startEvent40() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
-    cOmBase *drum0 = objbaseArray.SearchOM("FxDrm0");
-    cOmBase *drum1 = objbaseArray.SearchOM("FxDrm1");
-    if (drum0) {
-        bitOff(drum0->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
+    cOmBase *pDrum0 = objbaseArray.SearchOM("FxDrm0");
+    cOmBase *pDrum1 = objbaseArray.SearchOM("FxDrm1");
+    if (pDrum0) {
+        bitOff(pDrum0->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
-    if (drum1) {
-        bitOff(drum1->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
+    if (pDrum1) {
+        bitOff(pDrum1->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
     Event.playStartWait(0x40);
-    if (drum0) {
-        bitOn(drum0->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
+    if (pDrum0) {
+        bitOn(pDrum0->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
-    if (drum1) {
-        bitOn(drum1->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
+    if (pDrum1) {
+        bitOn(pDrum1->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     }
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->exit();

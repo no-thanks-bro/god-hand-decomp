@@ -161,20 +161,20 @@ void R301Init() {
         removeOl16();
     }
     setDropItems();
-    cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("lever1");
-    if (lever) {
-        lever->setOpenCloseRot(RAD(10.0f), -PI / 2.0f);
+    cOm4f *pLever = (cOm4f *)objbaseArray.SearchOM("lever1");
+    if (pLever) {
+        pLever->setOpenCloseRot(RAD(10.0f), -PI / 2.0f);
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CANNON_GAME)) {
-            lever->setLock(false);
-            lever->setCloseFix();
+            pLever->setLock(false);
+            pLever->setCloseFix();
             if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_LEVER_SAVE) {
                 setCabinDoor(0, 0);
                 g_SceAt.SetDisable(AT_CLOSE_CABIN);
             }
         } else {
-            lever->setLock(false);
-            lever->setOpenFix();
-            lever->setLock(true);
+            pLever->setLock(false);
+            pLever->setOpenFix();
+            pLever->setLock(true);
         }
     }
     g_SceAt.AtDataSet_exec(AT_MESSAGE_0, -1, (void *)taskMessage, 0, AREA_TRG_NONE);
@@ -439,9 +439,9 @@ static void setDropItems() {
             items[no] = old;
         }
         for (int i = 0; i < ITEM_BOX_NUM; i++) {
-            cOmBase *barrel = objbaseArray.SearchOM(names[i]);
-            if (barrel) {
-                barrel->m_DropItem = items[i];
+            cOmBase *pBarrel = objbaseArray.SearchOM(names[i]);
+            if (pBarrel) {
+                pBarrel->m_DropItem = items[i];
             }
         }
     }
@@ -456,27 +456,27 @@ static void setDropItems() {
 }
 
 static void setExitDoor(int isOpen, int isMove) {
-    cOmDoor2 *doorL = (cOmDoor2 *)objbaseArray.SearchOM("doorA");
-    cOmDoor2 *doorR = (cOmDoor2 *)objbaseArray.SearchOM("doorB");
-    if (doorL && doorR) {
+    cOmDoor2 *pDoorL = (cOmDoor2 *)objbaseArray.SearchOM("doorA");
+    cOmDoor2 *pDoorR = (cOmDoor2 *)objbaseArray.SearchOM("doorB");
+    if (pDoorL && pDoorR) {
         if (isOpen) {
             if (isMove) {
-                doorL->setOpen();
-                doorR->setOpen();
-                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *doorL, 0, 0, 0, 0);
+                pDoorL->setOpen();
+                pDoorR->setOpen();
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *pDoorL, 0, 0, 0, 0);
             } else {
-                doorL->setOpenFix();
-                doorR->setOpenFix();
+                pDoorL->setOpenFix();
+                pDoorR->setOpenFix();
             }
         } else {
             if (isMove) {
-                doorL->setClose();
-                doorR->setClose();
-                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *doorL, 0, 0, 0, 0);
+                pDoorL->setClose();
+                pDoorR->setClose();
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *pDoorL, 0, 0, 0, 0);
                 Sce()->taskExec(taskExitDoorSound, -1);
             } else {
-                doorL->setCloseFix();
-                doorR->setCloseFix();
+                pDoorL->setCloseFix();
+                pDoorR->setCloseFix();
             }
         }
     }
@@ -485,35 +485,35 @@ static void setExitDoor(int isOpen, int isMove) {
 /* the sound at the end of the way */
 static void taskExitDoorSound() {
     Sce()->sleep(20);
-    cOmDoor2 *door = (cOmDoor2 *)objbaseArray.SearchOM("doorA");
-    if (door) {
-        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE_END, *door, 0, 0, 0, 0);
+    cOmDoor2 *pDoor = (cOmDoor2 *)objbaseArray.SearchOM("doorA");
+    if (pDoor) {
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE_END, *pDoor, 0, 0, 0, 0);
     }
     Sce()->exit();
 }
 
 static void setCabinDoor(int isOpen, int isMove) {
-    cOmDoor2 *doorL = (cOmDoor2 *)objbaseArray.SearchOM("doorC");
-    cOmDoor2 *doorR = (cOmDoor2 *)objbaseArray.SearchOM("doorD");
-    if (doorL && doorR) {
+    cOmDoor2 *pDoorL = (cOmDoor2 *)objbaseArray.SearchOM("doorC");
+    cOmDoor2 *pDoorR = (cOmDoor2 *)objbaseArray.SearchOM("doorD");
+    if (pDoorL && pDoorR) {
         if (isOpen) {
             if (isMove) {
-                doorL->setOpen();
-                doorR->setOpen();
-                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *doorL, 0, 0, 0, 0);
+                pDoorL->setOpen();
+                pDoorR->setOpen();
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, *pDoorL, 0, 0, 0, 0);
             } else {
-                doorL->setOpenFix();
-                doorR->setOpenFix();
+                pDoorL->setOpenFix();
+                pDoorR->setOpenFix();
             }
         } else {
             if (isMove) {
-                doorL->setClose();
-                doorR->setClose();
-                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *doorL, 0, 0, 0, 0);
+                pDoorL->setClose();
+                pDoorR->setClose();
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, *pDoorL, 0, 0, 0, 0);
                 Sce()->taskExec(taskCabinDoorSound, -1);
             } else {
-                doorL->setCloseFix();
-                doorR->setCloseFix();
+                pDoorL->setCloseFix();
+                pDoorR->setCloseFix();
             }
         }
     }
@@ -522,9 +522,9 @@ static void setCabinDoor(int isOpen, int isMove) {
 /* the sound at the end of the way */
 static void taskCabinDoorSound() {
     Sce()->sleep(20);
-    cOmDoor2 *door = (cOmDoor2 *)objbaseArray.SearchOM("doorC");
-    if (door) {
-        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE_END, *door, 0, 0, 0, 0);
+    cOmDoor2 *pDoor = (cOmDoor2 *)objbaseArray.SearchOM("doorC");
+    if (pDoor) {
+        Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE_END, *pDoor, 0, 0, 0, 0);
     }
     Sce()->exit();
 }
@@ -532,15 +532,15 @@ static void taskCabinDoorSound() {
 /* the lever starts the game with the cannons */
 static void moveLever() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_LEVER)) {
-        cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("lever1");
-        if (lever && lever->isOpen()) {
+        cOm4f *pLever = (cOm4f *)objbaseArray.SearchOM("lever1");
+        if (pLever && pLever->isOpen()) {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LEVER_SAVE;
             SaveManager()->setCheckPoint(false, 0, 0);
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LEVER;
             if (Room()->m_Mode == cR301::MODE_START_WAIT) {
                 Room()->m_Mode = cR301::MODE_START;
             }
-            lever->setLock(true);
+            pLever->setLock(true);
         }
     }
     Room()->Main();

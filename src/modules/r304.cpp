@@ -105,22 +105,22 @@ static void taskLockedDoor();
 
 void R304Init() {
     Room() = new cR304;
-    cOm53 *lift = (cOm53 *)CreateObj(OBJ_ID_OM53, OBJ_ID_NONE);
-    Room()->m_pLift = lift;
+    cOm53 *pLift = (cOm53 *)CreateObj(OBJ_ID_OM53, OBJ_ID_NONE);
+    Room()->m_pLift = pLift;
     g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_DOOR));
     g_SceAt.SetEnable(g_SceAt.getJumpPointAt(JUMP_BACK));
     g_SceAt.AtDataSet_exec(g_SceAt.getJumpPointAt(JUMP_DOOR), -1, (void *)taskLockedDoor, 0, AREA_TRG_NONE);
     Sce()->taskExec(taskCountDead, -1);
     Sce()->taskExec(taskCheckStart, -1);
-    cOmBase *roof = objbaseArray.SearchOM("yane1");
-    if (roof) {
-        roof->m_BreakEffType = eEffDataType_Room;
-        roof->m_BreakEffId = eEffId_1;
+    cOmBase *pRoof = objbaseArray.SearchOM("yane1");
+    if (pRoof) {
+        pRoof->m_BreakEffType = eEffDataType_Room;
+        pRoof->m_BreakEffId = eEffId_1;
     }
-    roof = objbaseArray.SearchOM("yane2");
-    if (roof) {
-        roof->m_BreakEffType = eEffDataType_Room;
-        roof->m_BreakEffId = eEffId_2;
+    pRoof = objbaseArray.SearchOM("yane2");
+    if (pRoof) {
+        pRoof->m_BreakEffType = eEffDataType_Room;
+        pRoof->m_BreakEffId = eEffId_2;
     }
 }
 
@@ -191,17 +191,17 @@ static void taskStart() {
     {
         cVec pos;
         g_SceAt.getCenterPos(AT_ESCAPE_0, pos);
-        cEma2 *runner = (cEma2 *)g_EmManage.GetEm(EM_RUNNER_0);
-        if (runner) {
-            runner->SetEscPos(pos);
+        cEma2 *pRunner = (cEma2 *)g_EmManage.GetEm(EM_RUNNER_0);
+        if (pRunner) {
+            pRunner->SetEscPos(pos);
         }
     }
     {
         cVec pos;
         g_SceAt.getCenterPos(AT_ESCAPE_1, pos);
-        cEma2 *runner = (cEma2 *)g_EmManage.GetEm(EM_RUNNER_1);
-        if (runner) {
-            runner->SetEscPos(pos);
+        cEma2 *pRunner = (cEma2 *)g_EmManage.GetEm(EM_RUNNER_1);
+        if (pRunner) {
+            pRunner->SetEscPos(pos);
         }
     }
     Sce()->exit();
@@ -238,23 +238,23 @@ static void taskBack() {
     {
         cVec pos;
         g_SceAt.getCenterPos(AT_ESCAPE_0, pos);
-        cEma2 *runner = (cEma2 *)g_EmManage.GetEm(EM_RUNNER_0);
-        if (runner) {
-            runner->SetEscPos(pos);
+        cEma2 *pRunner = (cEma2 *)g_EmManage.GetEm(EM_RUNNER_0);
+        if (pRunner) {
+            pRunner->SetEscPos(pos);
         }
     }
     {
         cVec pos;
         g_SceAt.getCenterPos(AT_ESCAPE_1, pos);
-        cEma2 *runner = (cEma2 *)g_EmManage.GetEm(EM_RUNNER_1);
-        if (runner) {
-            runner->SetEscPos(pos);
+        cEma2 *pRunner = (cEma2 *)g_EmManage.GetEm(EM_RUNNER_1);
+        if (pRunner) {
+            pRunner->SetEscPos(pos);
         }
     }
-    cOm5a *door = (cOm5a *)objbaseArray.SearchOM("door00");
-    if (door) {
-        door->setCloseFix();
-        door->setFaceClose();
+    cOm5a *pDoor = (cOm5a *)objbaseArray.SearchOM("door00");
+    if (pDoor) {
+        pDoor->setCloseFix();
+        pDoor->setFaceClose();
     }
     Sce()->exit();
 }
@@ -391,83 +391,83 @@ static void taskNextEm() {
 
 /* isScene: with a sound, and the wings turn slowly */
 static void setDoorA(int isOpen, int isScene) {
-    cOmDoor *doorL = (cOmDoor *)objbaseArray.SearchOM("door03");
-    cOmDoor *doorR = (cOmDoor *)objbaseArray.SearchOM("door02");
-    if (doorL && doorR) {
+    cOmDoor *pDoorL = (cOmDoor *)objbaseArray.SearchOM("door03");
+    cOmDoor *pDoorR = (cOmDoor *)objbaseArray.SearchOM("door02");
+    if (pDoorL && pDoorR) {
         if (isOpen) {
-            doorL->setLock(false);
-            doorL->setOpen(DOOR_OPEN_PLUS, !isScene);
-            doorL->setLock(true);
-            doorR->setLock(false);
-            doorR->setOpen(DOOR_OPEN_MINUS, !isScene);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorL->setOpen(DOOR_OPEN_PLUS, !isScene);
+            pDoorL->setLock(true);
+            pDoorR->setLock(false);
+            pDoorR->setOpen(DOOR_OPEN_MINUS, !isScene);
+            pDoorR->setLock(true);
             if (isScene) {
-                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, *doorL, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, *pDoorL, 0, 0, 0, 0);
             }
         } else {
-            doorL->setLock(false);
-            doorL->setClose(false);
-            doorL->setLock(true);
-            doorR->setLock(false);
-            doorR->setClose(false);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorL->setClose(false);
+            pDoorL->setLock(true);
+            pDoorR->setLock(false);
+            pDoorR->setClose(false);
+            pDoorR->setLock(true);
         }
     }
 }
 
 static void setDoorB(int isOpen, int isScene) {
-    cOmDoor *doorL = (cOmDoor *)objbaseArray.SearchOM("door01");
-    cOmDoor *doorR = (cOmDoor *)objbaseArray.SearchOM("door04");
-    if (doorL && doorR) {
+    cOmDoor *pDoorL = (cOmDoor *)objbaseArray.SearchOM("door01");
+    cOmDoor *pDoorR = (cOmDoor *)objbaseArray.SearchOM("door04");
+    if (pDoorL && pDoorR) {
         if (isOpen) {
-            doorL->setLock(false);
-            doorL->setOpen(DOOR_OPEN_PLUS, !isScene);
-            doorL->setLock(true);
-            doorR->setLock(false);
-            doorR->setOpen(DOOR_OPEN_MINUS, !isScene);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorL->setOpen(DOOR_OPEN_PLUS, !isScene);
+            pDoorL->setLock(true);
+            pDoorR->setLock(false);
+            pDoorR->setOpen(DOOR_OPEN_MINUS, !isScene);
+            pDoorR->setLock(true);
             if (isScene) {
-                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, *doorR, 0, 0, 0, 0);
+                Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, *pDoorR, 0, 0, 0, 0);
             }
         } else {
-            doorL->setLock(false);
-            doorL->setClose(false);
-            doorL->setLock(true);
-            doorR->setLock(false);
-            doorR->setClose(false);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorL->setClose(false);
+            pDoorL->setLock(true);
+            pDoorR->setLock(false);
+            pDoorR->setClose(false);
+            pDoorR->setLock(true);
         }
     }
 }
 
 /* the camera shows the door that the lever opened */
 static void taskLever() {
-    cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("lever1");
-    cOm5a *door = (cOm5a *)objbaseArray.SearchOM("door00");
-    if (!lever || !door) {
+    cOm4f *pLever = (cOm4f *)objbaseArray.SearchOM("lever1");
+    cOm5a *pDoor = (cOm5a *)objbaseArray.SearchOM("door00");
+    if (!pLever || !pDoor) {
         Sce()->exit();
     }
     if (bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_BACK)) {
-        lever->setLock(false);
-        lever->setOpenFix();
-        lever->setLock(true);
-        door->setOpenFix();
-        door->setFaceOpen();
+        pLever->setLock(false);
+        pLever->setOpenFix();
+        pLever->setLock(true);
+        pDoor->setOpenFix();
+        pDoor->setFaceOpen();
         Sce()->exit();
     } else {
-        lever->setOpenCloseRot(0.0f, -PI / 3.0f);
-        lever->setCloseFix();
-        door->setCloseFix();
-        door->setFaceClose();
+        pLever->setOpenCloseRot(0.0f, -PI / 3.0f);
+        pLever->setCloseFix();
+        pDoor->setCloseFix();
+        pDoor->setFaceClose();
     }
-    while (!lever->isOpen()) {
+    while (!pLever->isOpen()) {
         Sce()->sleep(1);
     }
-    lever->setLock(true);
+    pLever->setLock(true);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
     Sce()->sleep(30);
-    door->setFaceOpen();
+    pDoor->setFaceOpen();
     Sce()->waitCam();
     Sce()->endSoftEvent();
     Sce()->taskExec(taskNextEm, -1);

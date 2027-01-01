@@ -236,24 +236,24 @@ void cR405::initGondola() {
 }
 
 void cR405::moveGondola(u32 no, u32 *ems, u32 num, bool atOnce) {
-    cOmBase *gondola;
+    cOmBase *pGondola;
     if (no == 0) {
-        gondola = Room()->m_pGondola0;
+        pGondola = Room()->m_pGondola0;
         g_CollScr.SetCollEnable("Brgw0", false);
         g_CollScr.SetCollEnable("brgha2", false);
         g_CollScr.SetCollEnable("brgwa0", false);
         g_CollScr.SetCollEnable("brgha0", true);
     } else {
-        gondola = Room()->m_pGondola1;
+        pGondola = Room()->m_pGondola1;
         g_CollScr.SetCollEnable("Brgw1", false);
         g_CollScr.SetCollEnable("brgha3", false);
         g_CollScr.SetCollEnable("brgwa1", false);
         g_CollScr.SetCollEnable("brgha1", true);
     }
-    gondola->setMeshDispFromLayer(LAYER_GONDOLA_DOWN, true);
-    gondola->setMeshDispFromLayer(LAYER_GONDOLA_UP, false);
-    cVec move(0.0f, -26.0f - gondola->getPos()->y, 0.0f);
-    m_Sub.initMove1_pos(gondola, -1, 90, move, 0.2f, 0.2f);
+    pGondola->setMeshDispFromLayer(LAYER_GONDOLA_DOWN, true);
+    pGondola->setMeshDispFromLayer(LAYER_GONDOLA_UP, false);
+    cVec move(0.0f, -26.0f - pGondola->getPos()->y, 0.0f);
+    m_Sub.initMove1_pos(pGondola, -1, 90, move, 0.2f, 0.2f);
     m_Sub.setVibration(8, 8, 2.0f, 0.5f, 2.0f);
     if (ems) {
         for (u32 i = 0; i < num; i++) {

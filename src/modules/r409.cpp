@@ -153,17 +153,17 @@ void cR409::checkDevilEvent(cEmWrap *pEm) {
 }
 
 void cR409::closeFence(int no) {
-    cObj *fence;
+    cObj *pFence;
 
     if (no == 0) {
-        fence = Room()->m_pFence[0];
+        pFence = Room()->m_pFence[0];
         g_CollScr.SetCollEnable("cagew0b", true);
     } else {
-        fence = Room()->m_pFence[1];
+        pFence = Room()->m_pFence[1];
         g_CollScr.SetCollEnable("cagew1b", true);
     }
     cOmSub move;
-    move.initMove3_y(fence, -1, ZeroVec, -0.02f, -4.0f, 0.2f);
+    move.initMove3_y(pFence, -1, ZeroVec, -0.02f, -4.0f, 0.2f);
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_CLOSE, -1, -1, 0, 0);
     while (move.move() == 1) {
         Sce()->sleep(1);
@@ -183,16 +183,16 @@ void cR409::openFence_sub(int no) {
 }
 
 void cR409::openFence(int no) {
-    cObj *fence;
+    cObj *pFence;
 
     Sce()->taskExec((void *)openFence_sub, (void *)no, -1);
     if (no == 0) {
-        fence = Room()->m_pFence[0];
+        pFence = Room()->m_pFence[0];
     } else {
-        fence = Room()->m_pFence[1];
+        pFence = Room()->m_pFence[1];
     }
     cOmSub move;
-    move.initMove1_pos(fence, -1, 90, cVec(0.0f, 4.0f, 0.0f), 0.2f, 0.2f);
+    move.initMove1_pos(pFence, -1, 90, cVec(0.0f, 4.0f, 0.0f), 0.2f, 0.2f);
     move.setVibration(8, 8, 2.0f, 0.5f, 2.0f);
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_OPEN, -1, -1, 0, 0);
     while (move.move() == 1) {

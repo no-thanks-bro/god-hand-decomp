@@ -50,7 +50,7 @@ public:
     void R0_wait();
     void R0_die();
     void R1_attack();
-    void setArm(u32 no, cOm59 *arm, cVec pos, cVec rot);
+    void setArm(u32 no, cOm59 *pArm, cVec pos, cVec rot);
     int isStop();       /* an arm is about to strike, or both are broken */
     f32 getTurnSpeed(); /* how far it turns in one frame */
     int getReach();     /* which of the three distances of the arm fits */

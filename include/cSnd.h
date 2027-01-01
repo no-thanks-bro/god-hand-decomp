@@ -313,7 +313,7 @@ public:
     void SeStopBlk(int blk, int keep);
     cSe *GetFreeSe();
     cSe *SearchSe(eSndId id);
-    cSe *SearchSe(cSe *except, s16 blk, s16 no, int how, int time);
+    cSe *SearchSe(cSe *pExcept, s16 blk, s16 no, int how, int time);
     int GetFreeDataNo();
     int SearchDataNo(u32 *data);
     cSe *GetSe(int no);

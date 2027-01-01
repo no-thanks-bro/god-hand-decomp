@@ -253,9 +253,9 @@ static void taskBattle() {
             Sce()->waitCam();
             em0.setSuspend(true);
             em1.setSuspend(true);
-            cOmBase *door = objbaseArray.SearchOM("om26");
-            if (!Sce()->isOmBreak(door)) {
-                door->setBreak();
+            cOmBase *pDoor = objbaseArray.SearchOM("om26");
+            if (!Sce()->isOmBreak(pDoor)) {
+                pDoor->setBreak();
                 Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BREAK, -1, -1, 0, 0);
             }
             bitOff(Sys.m_Flag5e4, cSys::FLAG5E4_EFFECT_STOP);
@@ -266,9 +266,9 @@ static void taskBattle() {
             Snd.SeCall(SE_BLK_ROOM, 53, -1, -1, 0, 0);
             Sce()->waitCam();
             em8.setSuspend(true);
-            door = objbaseArray.SearchOM("om25");
-            if (!Sce()->isOmBreak(door)) {
-                door->setBreak();
+            pDoor = objbaseArray.SearchOM("om25");
+            if (!Sce()->isOmBreak(pDoor)) {
+                pDoor->setBreak();
                 Snd.SeCall(SE_BLK_ROOM, SE_ROOM_BREAK, -1, -1, 0, 0);
             }
             Sce()->setCam("A02");

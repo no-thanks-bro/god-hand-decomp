@@ -352,7 +352,7 @@ void KeyStop() {
     g_ps2.stopKey(&Sys.m_Key);
 }
 
-void classPAD_WORK::setKey(KEY_INFO *pKey, PAD_INFO *pad) {
+void classPAD_WORK::setKey(KEY_INFO *pKey, PAD_INFO *pPad) {
     pKey->m_Rep = 0;
     pKey->m_Old = pKey->m_Now;
     pKey->m_StickOld = pKey->m_Stick;
@@ -370,40 +370,40 @@ void classPAD_WORK::setKey(KEY_INFO *pKey, PAD_INFO *pad) {
         table = KeyTable[1];
     }
     for (u32 i = 0; i < 64; i++) {
-        if (pad->m_On & *table) {
+        if (pPad->m_On & *table) {
             pKey->m_Now |= bit;
         }
-        if (pad->m_Rep & *table) {
+        if (pPad->m_Rep & *table) {
             pKey->m_Rep |= bit;
         }
-        if (pad->m_Onon & *table) {
+        if (pPad->m_Onon & *table) {
             pKey->m_Onon |= bit;
         }
         table++;
         bit <<= 1;
     }
-    if (pad->m_Lx > 0) {
+    if (pPad->m_Lx > 0) {
         pKey->m_Stick |= STICK_L_RIGHT;
     }
-    if (pad->m_Lx < 0) {
+    if (pPad->m_Lx < 0) {
         pKey->m_Stick |= STICK_L_LEFT;
     }
-    if (pad->m_Ly > 0) {
+    if (pPad->m_Ly > 0) {
         pKey->m_Stick |= STICK_L_UP;
     }
-    if (pad->m_Ly < 0) {
+    if (pPad->m_Ly < 0) {
         pKey->m_Stick |= STICK_L_DOWN;
     }
-    if (pad->m_Rx > 0) {
+    if (pPad->m_Rx > 0) {
         pKey->m_Stick |= STICK_R_RIGHT;
     }
-    if (pad->m_Rx < 0) {
+    if (pPad->m_Rx < 0) {
         pKey->m_Stick |= STICK_R_LEFT;
     }
-    if (pad->m_Ry > 0) {
+    if (pPad->m_Ry > 0) {
         pKey->m_Stick |= STICK_R_UP;
     }
-    if (pad->m_Ry < 0) {
+    if (pPad->m_Ry < 0) {
         pKey->m_Stick |= STICK_R_DOWN;
     }
     pKey->m_Push = (pKey->m_Now ^ pKey->m_Old) & pKey->m_Now;
@@ -415,28 +415,28 @@ void classPAD_WORK::setKey(KEY_INFO *pKey, PAD_INFO *pad) {
         stopKeyEvent(pKey);
     } else {
         pKey->m_On = pKey->m_Now;
-        pKey->m_RawRx = pad->m_RawRx;
-        pKey->m_RawRy = pad->m_RawRy;
-        pKey->m_RawLx = pad->m_RawLx;
-        pKey->m_RawLy = pad->m_RawLy;
-        pKey->m_PressRight = pad->m_PressRight;
-        pKey->m_PressLeft = pad->m_PressLeft;
-        pKey->m_PressUp = pad->m_PressUp;
-        pKey->m_PressDown = pad->m_PressDown;
-        pKey->m_PressTriangle = pad->m_PressTriangle;
-        pKey->m_PressCircle = pad->m_PressCircle;
-        pKey->m_PressCross = pad->m_PressCross;
-        pKey->m_PressSquare = pad->m_PressSquare;
-        pKey->m_PressL1 = pad->m_PressL1;
-        pKey->m_PressR1 = pad->m_PressR1;
-        pKey->m_PressL2 = pad->m_PressL2;
-        pKey->m_PressR2 = pad->m_PressR2;
-        pKey->m_Lx = pad->m_Lx;
-        pKey->m_Ly = pad->m_Ly;
-        pKey->m_Rx = pad->m_Rx;
-        pKey->m_Ry = pad->m_Ry;
-        pKey->m_Angle = pad->m_Angle;
-        pKey->m_WorldAngle = pad->m_WorldAngle;
+        pKey->m_RawRx = pPad->m_RawRx;
+        pKey->m_RawRy = pPad->m_RawRy;
+        pKey->m_RawLx = pPad->m_RawLx;
+        pKey->m_RawLy = pPad->m_RawLy;
+        pKey->m_PressRight = pPad->m_PressRight;
+        pKey->m_PressLeft = pPad->m_PressLeft;
+        pKey->m_PressUp = pPad->m_PressUp;
+        pKey->m_PressDown = pPad->m_PressDown;
+        pKey->m_PressTriangle = pPad->m_PressTriangle;
+        pKey->m_PressCircle = pPad->m_PressCircle;
+        pKey->m_PressCross = pPad->m_PressCross;
+        pKey->m_PressSquare = pPad->m_PressSquare;
+        pKey->m_PressL1 = pPad->m_PressL1;
+        pKey->m_PressR1 = pPad->m_PressR1;
+        pKey->m_PressL2 = pPad->m_PressL2;
+        pKey->m_PressR2 = pPad->m_PressR2;
+        pKey->m_Lx = pPad->m_Lx;
+        pKey->m_Ly = pPad->m_Ly;
+        pKey->m_Rx = pPad->m_Rx;
+        pKey->m_Ry = pPad->m_Ry;
+        pKey->m_Angle = pPad->m_Angle;
+        pKey->m_WorldAngle = pPad->m_WorldAngle;
         setTurn(pKey);
     }
 }
@@ -515,7 +515,7 @@ void classPAD_WORK::stopKeyEvent(KEY_INFO *pKey) {
     pKey->m_Ry = 0;
 }
 
-void classPAD_WORK::setPad(PAD_INFO *pad, int port) {
+void classPAD_WORK::setPad(PAD_INFO *pPad, int port) {
     PAD_DATA none;
     memset(&none, 0, sizeof(none));
     none.m_Byte[4] = 0x80;
@@ -532,120 +532,120 @@ void classPAD_WORK::setPad(PAD_INFO *pad, int port) {
     if (port == 0) {
         pData = &none;
     }
-    pad->m_OnOld = pad->m_On;
-    pad->m_On = (pData->m_Byte[2] << 8) | pData->m_Byte[3];
-    if (pad->m_StickToCross) {
-        if (!(pad->m_On & (PAD_LEFT | PAD_RIGHT))) {
-            if (pad->m_RawLx > 0xB0) {
-                pad->m_On |= PAD_LEFT;
+    pPad->m_OnOld = pPad->m_On;
+    pPad->m_On = (pData->m_Byte[2] << 8) | pData->m_Byte[3];
+    if (pPad->m_StickToCross) {
+        if (!(pPad->m_On & (PAD_LEFT | PAD_RIGHT))) {
+            if (pPad->m_RawLx > 0xB0) {
+                pPad->m_On |= PAD_LEFT;
             }
-            if (pad->m_RawLx < 0x50) {
-                pad->m_On |= PAD_RIGHT;
-            }
-        }
-        if (!(pad->m_On & (PAD_UP | PAD_DOWN))) {
-            if (pad->m_RawLy > 0xB0) {
-                pad->m_On |= PAD_UP;
-            }
-            if (pad->m_RawLy < 0x50) {
-                pad->m_On |= PAD_DOWN;
+            if (pPad->m_RawLx < 0x50) {
+                pPad->m_On |= PAD_RIGHT;
             }
         }
+        if (!(pPad->m_On & (PAD_UP | PAD_DOWN))) {
+            if (pPad->m_RawLy > 0xB0) {
+                pPad->m_On |= PAD_UP;
+            }
+            if (pPad->m_RawLy < 0x50) {
+                pPad->m_On |= PAD_DOWN;
+            }
+        }
     }
-    pad->m_Rx = stickValue(0xFF - pData->m_Byte[4]);
-    pad->m_Ry = stickValue(pData->m_Byte[5]);
-    if ((pad->m_Rx > 0x40 || pad->m_Rx < -0x40) && pad->m_Ry == 0) {
-        pad->m_Ry = pData->m_Byte[5] - 0x80;
+    pPad->m_Rx = stickValue(0xFF - pData->m_Byte[4]);
+    pPad->m_Ry = stickValue(pData->m_Byte[5]);
+    if ((pPad->m_Rx > 0x40 || pPad->m_Rx < -0x40) && pPad->m_Ry == 0) {
+        pPad->m_Ry = pData->m_Byte[5] - 0x80;
     }
-    if ((pad->m_Ry > 0x40 || pad->m_Ry < -0x30) && pad->m_Rx == 0) {
-        pad->m_Rx = 0x7F - pData->m_Byte[4];
+    if ((pPad->m_Ry > 0x40 || pPad->m_Ry < -0x30) && pPad->m_Rx == 0) {
+        pPad->m_Rx = 0x7F - pData->m_Byte[4];
     }
-    pad->m_Lx = stickValue(0xFF - pData->m_Byte[6]);
-    pad->m_Ly = stickValue(pData->m_Byte[7]);
-    if ((pad->m_Lx > 0x40 || pad->m_Lx < -0x40) && pad->m_Ly == 0) {
-        pad->m_Ly = pData->m_Byte[7] - 0x80;
+    pPad->m_Lx = stickValue(0xFF - pData->m_Byte[6]);
+    pPad->m_Ly = stickValue(pData->m_Byte[7]);
+    if ((pPad->m_Lx > 0x40 || pPad->m_Lx < -0x40) && pPad->m_Ly == 0) {
+        pPad->m_Ly = pData->m_Byte[7] - 0x80;
     }
-    if ((pad->m_Ly > 0x40 || pad->m_Ly < -0x40) && pad->m_Lx == 0) {
-        pad->m_Lx = 0x7F - pData->m_Byte[6];
+    if ((pPad->m_Ly > 0x40 || pPad->m_Ly < -0x40) && pPad->m_Lx == 0) {
+        pPad->m_Lx = 0x7F - pData->m_Byte[6];
     }
-    if (pad->m_Lx > 0x50) {
-        pad->m_On |= PAD_LSTICK_RIGHT;
+    if (pPad->m_Lx > 0x50) {
+        pPad->m_On |= PAD_LSTICK_RIGHT;
     }
-    if (pad->m_Lx < -0x50) {
-        pad->m_On |= PAD_LSTICK_LEFT;
+    if (pPad->m_Lx < -0x50) {
+        pPad->m_On |= PAD_LSTICK_LEFT;
     }
-    if (pad->m_Ly > 0x50) {
-        pad->m_On |= PAD_LSTICK_UP;
+    if (pPad->m_Ly > 0x50) {
+        pPad->m_On |= PAD_LSTICK_UP;
     }
-    if (pad->m_Ly < -0x50) {
-        pad->m_On |= PAD_LSTICK_DOWN;
+    if (pPad->m_Ly < -0x50) {
+        pPad->m_On |= PAD_LSTICK_DOWN;
     }
-    if (pad->m_Rx > 0x50) {
-        pad->m_On |= PAD_RSTICK_RIGHT;
+    if (pPad->m_Rx > 0x50) {
+        pPad->m_On |= PAD_RSTICK_RIGHT;
     }
-    if (pad->m_Rx < -0x50) {
-        pad->m_On |= PAD_RSTICK_LEFT;
+    if (pPad->m_Rx < -0x50) {
+        pPad->m_On |= PAD_RSTICK_LEFT;
     }
-    if (pad->m_Ry > 0x50) {
-        pad->m_On |= PAD_RSTICK_UP;
+    if (pPad->m_Ry > 0x50) {
+        pPad->m_On |= PAD_RSTICK_UP;
     }
-    if (pad->m_Ry < -0x50) {
-        pad->m_On |= PAD_RSTICK_DOWN;
+    if (pPad->m_Ry < -0x50) {
+        pPad->m_On |= PAD_RSTICK_DOWN;
     }
-    pad->m_Push = (pad->m_On ^ pad->m_OnOld) & pad->m_On;
-    pad->m_Rel = (pad->m_On ^ pad->m_OnOld) & pad->m_OnOld;
-    pad->m_RawRx = pData->m_Byte[4];
-    pad->m_RawRy = pData->m_Byte[5];
-    pad->m_RawLx = pData->m_Byte[6];
-    pad->m_RawLy = pData->m_Byte[7];
-    pad->m_PressRight = pData->m_Byte[8];
-    pad->m_PressLeft = pData->m_Byte[9];
-    pad->m_PressUp = pData->m_Byte[10];
-    pad->m_PressDown = pData->m_Byte[11];
-    pad->m_PressTriangle = pData->m_Byte[12];
-    pad->m_PressCircle = pData->m_Byte[13];
-    pad->m_PressCross = pData->m_Byte[14];
-    pad->m_PressSquare = pData->m_Byte[15];
-    pad->m_PressL1 = pData->m_Byte[16];
-    pad->m_PressR1 = pData->m_Byte[17];
-    pad->m_PressL2 = pData->m_Byte[18];
-    pad->m_PressR2 = pData->m_Byte[19];
-    pad->m_Connected = isConnected(port);
-    pad->m_Angle = capVu0Atan2(-pad->m_Lx, pad->m_Ly);
+    pPad->m_Push = (pPad->m_On ^ pPad->m_OnOld) & pPad->m_On;
+    pPad->m_Rel = (pPad->m_On ^ pPad->m_OnOld) & pPad->m_OnOld;
+    pPad->m_RawRx = pData->m_Byte[4];
+    pPad->m_RawRy = pData->m_Byte[5];
+    pPad->m_RawLx = pData->m_Byte[6];
+    pPad->m_RawLy = pData->m_Byte[7];
+    pPad->m_PressRight = pData->m_Byte[8];
+    pPad->m_PressLeft = pData->m_Byte[9];
+    pPad->m_PressUp = pData->m_Byte[10];
+    pPad->m_PressDown = pData->m_Byte[11];
+    pPad->m_PressTriangle = pData->m_Byte[12];
+    pPad->m_PressCircle = pData->m_Byte[13];
+    pPad->m_PressCross = pData->m_Byte[14];
+    pPad->m_PressSquare = pData->m_Byte[15];
+    pPad->m_PressL1 = pData->m_Byte[16];
+    pPad->m_PressR1 = pData->m_Byte[17];
+    pPad->m_PressL2 = pData->m_Byte[18];
+    pPad->m_PressR2 = pData->m_Byte[19];
+    pPad->m_Connected = isConnected(port);
+    pPad->m_Angle = capVu0Atan2(-pPad->m_Lx, pPad->m_Ly);
     cVec target = CamWork()->m_Target;
     cVec pos = CamWork()->m_Pos;
     cVec dir = target - pos;
-    pad->m_WorldAngle = Adjust_theta(pad->m_Angle + capVu0Atan2(dir.x, dir.z));
+    pPad->m_WorldAngle = Adjust_theta(pPad->m_Angle + capVu0Atan2(dir.x, dir.z));
     int rate = 1;
     if (Sys.m_FrameRate == 1) {
         rate = 2;
     }
     for (int i = 31; i >= 0; i--) {
-        if (pad->m_On & pad->m_Push & (1 << i)) {
-            pad->m_RepTime[i] = rate * 10;
-            bitOn(pad->m_Rep, i);
-            pad->m_OnonTime[i] = rate * 6;
-            bitOn(pad->m_Onon, i);
-        } else if (pad->m_On & (1 << i)) {
-            if (pad->m_RepTime[i]) {
-                pad->m_RepTime[i]--;
-                bitOff(pad->m_Rep, i);
+        if (pPad->m_On & pPad->m_Push & (1 << i)) {
+            pPad->m_RepTime[i] = rate * 10;
+            bitOn(pPad->m_Rep, i);
+            pPad->m_OnonTime[i] = rate * 6;
+            bitOn(pPad->m_Onon, i);
+        } else if (pPad->m_On & (1 << i)) {
+            if (pPad->m_RepTime[i]) {
+                pPad->m_RepTime[i]--;
+                bitOff(pPad->m_Rep, i);
             } else {
-                pad->m_RepTime[i] = rate * 2;
-                bitOn(pad->m_Rep, i);
+                pPad->m_RepTime[i] = rate * 2;
+                bitOn(pPad->m_Rep, i);
             }
-            if (pad->m_OnonTime[i]) {
-                pad->m_OnonTime[i]--;
-                bitOff(pad->m_Onon, i);
+            if (pPad->m_OnonTime[i]) {
+                pPad->m_OnonTime[i]--;
+                bitOff(pPad->m_Onon, i);
             } else {
-                pad->m_OnonTime[i] = rate * 2;
-                bitOn(pad->m_Onon, i);
+                pPad->m_OnonTime[i] = rate * 2;
+                bitOn(pPad->m_Onon, i);
             }
         } else {
-            bitOff(pad->m_Rep, i);
-            pad->m_RepTime[i] = 0;
-            bitOff(pad->m_Onon, i);
-            pad->m_OnonTime[i] = 0;
+            bitOff(pPad->m_Rep, i);
+            pPad->m_RepTime[i] = 0;
+            bitOff(pPad->m_Onon, i);
+            pPad->m_OnonTime[i] = 0;
         }
     }
 }

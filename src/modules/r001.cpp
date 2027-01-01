@@ -352,8 +352,8 @@ static void taskFight() {
 /* only a player with enough gold gets through */
 static void taskDoor() {
     cEmWrap em(EM_DOOR);
-    cEm00 *door = (cEm00 *)g_EmManage.GetEm(em.m_No);
-    door->setNeckMoveOff();
+    cEm00 *pDoor = (cEm00 *)g_EmManage.GetEm(em.m_No);
+    pDoor->setNeckMoveOff();
     Sce()->sleep(2);
     if (CoreSave.getGold() < DOOR_GOLD) {
         Sce()->startSoftEvent(SOFT_EVENT_0);
@@ -367,7 +367,7 @@ static void taskDoor() {
         if (pItem) {
             pItem->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         }
-        door->setNeckMoveOn();
+        pDoor->setNeckMoveOn();
         Sce()->endSoftEvent();
         Sce()->exit();
     }

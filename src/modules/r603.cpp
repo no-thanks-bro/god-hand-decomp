@@ -113,10 +113,10 @@ static void taskGate() {
     Sce()->execUpCut(MESS_UNLOCKED, (const char *)0, false, 0, 1);
     CoreSave.setKeyNum(CoreSave.getKeyNum() - 1);
     g_SceAt.SetDisable(AT_GATE);
-    cOl26 *gate = (cOl26 *)objbaseArray.SearchOM("gate");
-    if (gate) {
-        gate->setOpen();
-        while (!gate->isOpen()) {
+    cOl26 *pGate = (cOl26 *)objbaseArray.SearchOM("gate");
+    if (pGate) {
+        pGate->setOpen();
+        while (!pGate->isOpen()) {
             Sce()->sleep(1);
         }
     }

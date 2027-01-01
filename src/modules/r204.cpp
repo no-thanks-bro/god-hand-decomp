@@ -100,9 +100,9 @@ static void startPart(); /* GUESS: the name; it does nothing */
 
 void R204Init() {
     Room() = new cR204;
-    cOmBase *pole = objbaseArray.SearchOM("poll_31");
-    if (pole) {
-        pole->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
+    cOmBase *pPole = objbaseArray.SearchOM("poll_31");
+    if (pPole) {
+        pPole->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
     }
     g_DataManager.loadWait(OBJ_ID_OMBB, RoomHeap, true);
     displayScrollLayer(LAYER_DUMMY, true);
@@ -126,17 +126,17 @@ static void taskPartBomb(void *arg) {
         cEmWrap em(7);
         g_EmSet.setEm(em.m_No);
     }
-    cOmBase *body = objbaseArray.SearchOM("dy_30");
+    cOmBase *pBody = objbaseArray.SearchOM("dy_30");
     if (mode == 0 && !(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BATTLE)) {
         Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 0);
         Sce()->taskExec(taskBattle, -1);
-        if (body) {
-            body->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        if (pBody) {
+            pBody->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
         displayScrollLayer(LAYER_DUMMY, true);
     } else {
-        if (body) {
-            body->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        if (pBody) {
+            pBody->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
         displayScrollLayer(LAYER_DUMMY, false);
     }
@@ -173,13 +173,13 @@ static void taskPartBomb(void *arg) {
 static void taskPartBox(void *arg) {
     int mode = (int)arg;
     Room()->m_Part = PART_BOX;
-    cOmBase *body = objbaseArray.SearchOM("dy_30");
-    if (body) {
-        body->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+    cOmBase *pBody = objbaseArray.SearchOM("dy_30");
+    if (pBody) {
+        pBody->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
-    cOmBase *pole = objbaseArray.SearchOM("poll_31");
-    if (pole) {
-        pole->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+    cOmBase *pPole = objbaseArray.SearchOM("poll_31");
+    if (pPole) {
+        pPole->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
     g_EmManage.ReleaseEmAll();
     {
@@ -380,9 +380,9 @@ static void taskStartEvent() {
     Event.playStartWait(0x2C);
     cEmWrap em(13);
     g_EmSet.setEm(em.m_No);
-    cOmBase *body = objbaseArray.SearchOM("dy_30");
-    if (body) {
-        body->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+    cOmBase *pBody = objbaseArray.SearchOM("dy_30");
+    if (pBody) {
+        pBody->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
     }
     bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE_START);
     Sce()->exit();
@@ -434,10 +434,10 @@ static void taskLostEvent() {
     cEmWrap em(13);
     Room()->m_pBomb[0]->clearFire();
     Room()->m_pBomb[1]->clearFire();
-    cOmBase *body = objbaseArray.SearchOM("dy_30");
-    cOmBase *pole = objbaseArray.SearchOM("poll_31");
-    body->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
-    pole->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+    cOmBase *pBody = objbaseArray.SearchOM("dy_30");
+    cOmBase *pPole = objbaseArray.SearchOM("poll_31");
+    pBody->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+    pPole->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     cR204 *pRoom = Room();
     for (int i = 0; i < cR204::BOMB_NUM; i++) {
         if (pRoom->m_pBomb[i]) {
@@ -481,12 +481,12 @@ static void startAllEm() {
     cEmWrap em0(0);
     cEmWrap em1(3);
     cEmWrap em2(4);
-    cEmWrap *ems[] = {&em0, &em1, &em2};
+    cEmWrap *pEms[] = {&em0, &em1, &em2};
     for (u32 i = 0; i < 3; i++) {
-        if (!ems[i]->CkActive()) {
-            ems[i]->StartAction();
+        if (!pEms[i]->CkActive()) {
+            pEms[i]->StartAction();
         }
-        ems[i]->SetRaderType(3);
+        pEms[i]->SetRaderType(3);
     }
     cEmWrap em3(7);
     if (!em3.CkActive()) {
@@ -499,10 +499,10 @@ static int getFirstEmNum() {
     cEmWrap em0(0);
     cEmWrap em1(3);
     cEmWrap em2(4);
-    cEmWrap *ems[] = {&em0, &em1, &em2};
+    cEmWrap *pEms[] = {&em0, &em1, &em2};
     int num = 0;
     for (u32 i = 0; i < 3; i++) {
-        if (!ems[i]->isDead()) {
+        if (!pEms[i]->isDead()) {
             num++;
         }
     }

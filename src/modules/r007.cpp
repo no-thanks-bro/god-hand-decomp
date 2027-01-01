@@ -71,32 +71,32 @@ static void taskPoker() {
     bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
-    Poker *game = &Room()->m_Poker;
-    game->SetDefaultDisp();
+    Poker *pGame = &Room()->m_Poker;
+    pGame->SetDefaultDisp();
     cVec pos;
     cVec at;
     at = pos = cVec(0.0f, 0.0f, 0.0f);
     pos.z += 1.0f;
-    game->SetPokerCamera(pos, at);
+    pGame->SetPokerCamera(pos, at);
     Sys.m_FrameRate = 1;
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     while (!Fade.isEnd()) {
-        game->Move();
-        game->Trans();
+        pGame->Move();
+        pGame->Trans();
         Sce()->sleep(1);
     }
-    while (!bitTest(game->m_Flag, Poker::FLAG_END)) {
-        game->Main();
+    while (!bitTest(pGame->m_Flag, Poker::FLAG_END)) {
+        pGame->Main();
         Sce()->sleep(1);
     }
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
-        game->Move();
-        game->Trans();
+        pGame->Move();
+        pGame->Trans();
         Sce()->sleep(1);
     }
-    game->ClearPokerCamera();
-    game->Release();
+    pGame->ClearPokerCamera();
+    pGame->Release();
     Sys.m_FrameRate = 2;
     bitOff(Sys.m_StopFlag2, cSys::STOP2_FILTER);
     bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);
@@ -120,32 +120,32 @@ static void taskBlackJack() {
     bitOn(Sys.m_StopFlag2, cSys::STOP2_EFFECT);
     bitOn(Sys.m_StopFlag2, cSys::STOP2_SCROLL);
     bitOn(Sys.m_StopFlag[0], cSys::STOP_PL);
-    BlackJack *game = &Room()->m_BlackJack;
-    game->SetDefaultDisp();
+    BlackJack *pGame = &Room()->m_BlackJack;
+    pGame->SetDefaultDisp();
     cVec pos;
     cVec at;
     at = pos = cVec(0.0f, 0.0f, 0.0f);
     pos.z += 1.0f;
-    game->SetBlackJackCamera(pos, at);
+    pGame->SetBlackJackCamera(pos, at);
     Sys.m_FrameRate = 1;
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
     while (!Fade.isEnd()) {
-        game->Move();
-        game->Trans();
+        pGame->Move();
+        pGame->Trans();
         Sce()->sleep(1);
     }
-    while (!bitTest(game->m_Flag, BlackJack::FLAG_END)) {
-        game->Main();
+    while (!bitTest(pGame->m_Flag, BlackJack::FLAG_END)) {
+        pGame->Main();
         Sce()->sleep(1);
     }
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
     while (!Fade.isEnd()) {
-        game->Move();
-        game->Trans();
+        pGame->Move();
+        pGame->Trans();
         Sce()->sleep(1);
     }
-    game->ClearBlackJackCamera();
-    game->Release();
+    pGame->ClearBlackJackCamera();
+    pGame->Release();
     Sys.m_FrameRate = 2;
     bitOff(Sys.m_StopFlag2, cSys::STOP2_FILTER);
     bitOff(Sys.m_StopFlag2, cSys::STOP2_COCKPIT);

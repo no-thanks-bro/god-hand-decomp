@@ -70,8 +70,8 @@ public:
 
     Slot2();
     /* atNo: the place in front of the machine; three reels, each with its row of pictures */
-    void Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pattL, objScroll *reelS, SlotReelBase::ePattId *pattS, objScroll *reelR,
-                    SlotReelBase::ePattId *pattR, u16 pattNum, objScroll *stick);
+    void Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pPattL, objScroll *reelS, SlotReelBase::ePattId *pPattS, objScroll *reelR,
+                    SlotReelBase::ePattId *pPattR, u16 pattNum, objScroll *stick);
     void SetActBtn();
     static int startTask(Slot2 *pSlot);
     static void mainTask(Slot2 *pSlot);

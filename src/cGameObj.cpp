@@ -89,41 +89,41 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
         m_RouteDirect = 1;
         return;
     }
-    PATH_POINT *goalPoint = searchNearPoint(goal, 1);
-    PathFinding *path = Game.getPath();
-    if (!goalPoint) {
+    PATH_POINT *pGoalPoint = searchNearPoint(goal, 1);
+    PathFinding *pPath = Game.getPath();
+    if (!pGoalPoint) {
         m_RouteLength = length;
         m_RouteDirect = 1;
         return;
     }
-    PATH_POINT *startPoint = searchNearPoint(from, 1);
-    u16 startNo = startPoint ? startPoint - path->getPoint(0) : PathFinding::NO_POINT;
-    if (startPoint) {
-        m_RoutePos = startPoint->m_Pos;
+    PATH_POINT *pStartPoint = searchNearPoint(from, 1);
+    u16 startNo = pStartPoint ? pStartPoint - pPath->getPoint(0) : PathFinding::NO_POINT;
+    if (pStartPoint) {
+        m_RoutePos = pStartPoint->m_Pos;
         m_RouteLength = length;
         m_RouteDirect = 0;
-        int goalNo = goalPoint - path->getPoint(0);
-        m_RouteLength = path->search(m_RoutePointNo, 16, startNo, goalNo, depth);
-        PATH_POINT *first = path->getPoint(m_RoutePointNo[0]);
-        if (!first || m_RoutePointNo[0] == goalNo) {
+        int goalNo = pGoalPoint - pPath->getPoint(0);
+        m_RouteLength = pPath->search(m_RoutePointNo, 16, startNo, goalNo, depth);
+        PATH_POINT *pFirst = pPath->getPoint(m_RoutePointNo[0]);
+        if (!pFirst || m_RoutePointNo[0] == goalNo) {
             m_RoutePos = goal;
             m_RouteDirect = 1;
             return;
         }
-        m_RoutePos = first->m_Pos;
+        m_RoutePos = pFirst->m_Pos;
         m_RouteDirect = 0;
         if (m_RoutePointNo[0] != goalNo && m_RoutePointNo[1] != goalNo && m_RoutePointNo[2] != PathFinding::NO_POINT) {
-            PATH_POINT *point = path->getPoint(m_RoutePointNo[2]);
-            if (point && !ChkLine(from, point->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
-                m_RoutePos = point->m_Pos;
+            PATH_POINT *pPoint = pPath->getPoint(m_RoutePointNo[2]);
+            if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+                m_RoutePos = pPoint->m_Pos;
                 m_RouteDirect = 0;
                 return;
             }
         }
         if (m_RoutePointNo[0] != goalNo && m_RoutePointNo[1] != PathFinding::NO_POINT) {
-            PATH_POINT *point = path->getPoint(m_RoutePointNo[1]);
-            if (point && !ChkLine(from, point->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
-                m_RoutePos = point->m_Pos;
+            PATH_POINT *pPoint = pPath->getPoint(m_RoutePointNo[1]);
+            if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+                m_RoutePos = pPoint->m_Pos;
                 m_RouteDirect = 0;
             }
         }
@@ -133,13 +133,13 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
     if (!pLine) {
         return;
     }
-    m_RouteLineNo = pLine - path->getLine(0);
-    PATH_POINT *pStart = path->getPoint(pLine->m_PointNo[0]);
-    PATH_POINT *pEnd = path->getPoint(pLine->m_PointNo[1]);
+    m_RouteLineNo = pLine - pPath->getLine(0);
+    PATH_POINT *pStart = pPath->getPoint(pLine->m_PointNo[0]);
+    PATH_POINT *pEnd = pPath->getPoint(pLine->m_PointNo[1]);
     if (!pStart || !pEnd) {
         return;
     }
-    m_RouteLength = path->search(m_RoutePointNo, 16, pLine->m_PointNo[0], goalPoint - path->getPoint(0), depth);
+    m_RouteLength = pPath->search(m_RoutePointNo, 16, pLine->m_PointNo[0], pGoalPoint - pPath->getPoint(0), depth);
     if (m_RoutePointNo[1] == pLine->m_PointNo[1]) {
         memcpy(&m_RoutePointNo[0], &m_RoutePointNo[1], sizeof(int) * 15);
     }
@@ -147,9 +147,9 @@ void cGameObj::searchRoute(const cVec &goalPos, int) {
     m_RoutePos = getFootOnLine(pStart->m_Pos, pEnd->m_Pos, from, from + normal);
     m_RouteDirect = 0;
     if (m_RoutePointNo[0] != PathFinding::NO_POINT) {
-        PATH_POINT *point = path->getPoint(m_RoutePointNo[0]);
-        if (point && !ChkLine(from, point->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
-            m_RoutePos = point->m_Pos;
+        PATH_POINT *pPoint = pPath->getPoint(m_RoutePointNo[0]);
+        if (pPoint && !ChkLine(from, pPoint->m_Pos, 0, 0, 7, 0x60, 0, 0, 0, 0, 0, 0, true)) {
+            m_RoutePos = pPoint->m_Pos;
             m_RouteDirect = 1;
         }
     }
@@ -198,19 +198,19 @@ inline int isBlocked(const cVec &from, const cVec &to) {
 
 /* The nearest point of the net of ways on the height of pos. check: nothing stands between the two. */
 PATH_POINT *searchNearPoint(const cVec &pos, int check) {
-    PathFinding *path = Game.getPath();
+    PathFinding *pPath = Game.getPath();
     NEAR_POINT list[8];
     int farthest = 0;
     for (int i = 0; i < 8; i++) {
         list[i].m_pPoint = 0;
         list[i].m_Dist = 600.0f * 600.0f;
     }
-    for (int i = 0; i < path->m_PointNum; i++) {
-        PATH_POINT *point = path->getPoint(i);
-        f32 dist = capVu0LengthSq(point->m_Pos - pos);
-        f32 height = fpuAbs(point->m_Pos.y - pos.y);
+    for (int i = 0; i < pPath->m_PointNum; i++) {
+        PATH_POINT *pPoint = pPath->getPoint(i);
+        f32 dist = capVu0LengthSq(pPoint->m_Pos - pos);
+        f32 height = fpuAbs(pPoint->m_Pos.y - pos.y);
         if (dist < list[farthest].m_Dist && height < 1.0f) {
-            list[farthest].m_pPoint = point;
+            list[farthest].m_pPoint = pPoint;
             list[farthest].m_Dist = dist;
             farthest = 0;
             for (int j = 1; j < 8; j++) {
@@ -254,21 +254,21 @@ PATH_POINT *searchNearPoint(const cVec &pos, int check) {
 }
 
 PATH_LINE *searchNearLine(const cVec &pos, int check) {
-    PathFinding *path = Game.getPath();
+    PathFinding *pPath = Game.getPath();
     f32 dist[4] = {FLT_MAX, FLT_MAX, FLT_MAX, FLT_MAX};
-    PATH_LINE *list[4];
+    PATH_LINE *pList[4];
     int no = 0;
-    memset(list, 0, sizeof(list));
-    for (int i = 0; i < path->m_LineNum; i++) {
-        PATH_LINE *pLine = path->getLine(i);
+    memset(pList, 0, sizeof(pList));
+    for (int i = 0; i < pPath->m_LineNum; i++) {
+        PATH_LINE *pLine = pPath->getLine(i);
         if (!bitCkTop(&pLine->m_Flag, PATH_LINE::ENABLE) && bitCkTop(&pLine->m_Flag, PATH_LINE::DISABLE)) {
             continue;
         }
         LenPosLineReslt result;
-        f32 lineDist = LengthPositionToGivenLine(pos, path->getPoint(pLine->m_PointNo[0])->m_Pos, path->getPoint(pLine->m_PointNo[1])->m_Pos, &result);
+        f32 lineDist = LengthPositionToGivenLine(pos, pPath->getPoint(pLine->m_PointNo[0])->m_Pos, pPath->getPoint(pLine->m_PointNo[1])->m_Pos, &result);
         if (lineDist < dist[no]) {
             dist[no] = lineDist;
-            list[no] = pLine;
+            pList[no] = pLine;
             no = 0;
             for (int j = 1; j < 4; j++) {
                 if (dist[no] < dist[j]) {
@@ -279,9 +279,9 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
     }
     if (check) {
         for (int i = 0; i < 4; i++) {
-            if (list[i]) {
-                PATH_POINT *pStart = path->getPoint(list[i]->m_PointNo[0]);
-                PATH_POINT *pEnd = path->getPoint(list[i]->m_PointNo[1]);
+            if (pList[i]) {
+                PATH_POINT *pStart = pPath->getPoint(pList[i]->m_PointNo[0]);
+                PATH_POINT *pEnd = pPath->getPoint(pList[i]->m_PointNo[1]);
                 LenPosLineReslt result;
                 LengthPositionToGivenLine(pos, pStart->m_Pos, pEnd->m_Pos, &result);
                 if (result == LEN_POS_LINE_START) {
@@ -299,7 +299,7 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
                         continue;
                     }
                 }
-                list[i] = 0;
+                pList[i] = 0;
                 dist[i] = FLT_MAX;
             }
         }
@@ -310,19 +310,19 @@ PATH_LINE *searchNearLine(const cVec &pos, int check) {
             no = i;
         }
     }
-    return list[no];
+    return pList[no];
 }
 
 void KillMotionEffect(cGameObj *pObj) {
     SEQ_DATA_HEADER_1 *pSeq = pObj->m_pSeq;
     if (pSeq) {
-        SEQ_EFFECT *effect = (SEQ_EFFECT *)((u8 *)pSeq + pSeq->m_EffectOfs);
-        for (u32 i = 0; i < pSeq->m_EffectNum; i++, effect++) {
-            if (effect->m_No != -1) {
-                if (effect->m_Flag & 2) {
-                    KillEffect(pObj, effect->m_No, eEspEraseMode_2);
+        SEQ_EFFECT *pEffect = (SEQ_EFFECT *)((u8 *)pSeq + pSeq->m_EffectOfs);
+        for (u32 i = 0; i < pSeq->m_EffectNum; i++, pEffect++) {
+            if (pEffect->m_No != -1) {
+                if (pEffect->m_Flag & 2) {
+                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_2);
                 } else {
-                    KillEffect(pObj, effect->m_No, eEspEraseMode_0);
+                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_0);
                 }
             }
         }
@@ -362,13 +362,13 @@ void SetMotionEffect(cGameObj *pObj, eEffDataType type, eEffId id, int no, eEspE
 void KillMotionEffectSub(cGameObj *pObj) {
     SEQ_DATA_HEADER_1 *pSeq = pObj->m_pSeq;
     if (pSeq) {
-        SEQ_EFFECT *effect = (SEQ_EFFECT *)((u8 *)pSeq + pSeq->m_EffectOfs);
-        for (u32 i = 0; i < pSeq->m_EffectNum; i++, effect++) {
-            if (effect->m_No != -1) {
-                if (effect->m_Flag & 2) {
-                    KillEffect(pObj, effect->m_No, eEspEraseMode_2);
+        SEQ_EFFECT *pEffect = (SEQ_EFFECT *)((u8 *)pSeq + pSeq->m_EffectOfs);
+        for (u32 i = 0; i < pSeq->m_EffectNum; i++, pEffect++) {
+            if (pEffect->m_No != -1) {
+                if (pEffect->m_Flag & 2) {
+                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_2);
                 } else {
-                    KillEffect(pObj, effect->m_No, eEspEraseMode_0);
+                    KillEffect(pObj, pEffect->m_No, eEspEraseMode_0);
                 }
             }
         }
@@ -386,7 +386,7 @@ void cGameObj::fadeNearCamera(const cVec *pPos) {
         m_ModelFlag &= ~MODEL_FADE;
         return;
     }
-    cCamera *camera = &CamManager.m_PlCamera;
+    cCamera *pCamera = &CamManager.m_PlCamera;
     cPlBase *pPlayer = Getplayer();
     cVec camPos;
     if (!CamWork()) {
@@ -404,7 +404,7 @@ void cGameObj::fadeNearCamera(const cVec *pPos) {
         if (camPos.y > pPos->y + 1.7f) {
             rate = 1.0f;
         }
-        if (CamWork() != camera) {
+        if (CamWork() != pCamera) {
             rate = 1.0f;
         }
     }

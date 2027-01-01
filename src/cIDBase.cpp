@@ -500,11 +500,11 @@ void cIDBase::transMessage(cIDWork *pWork) {
 }
 
 void cIDBase::transMessageWindow(cIDWork *pWork) {
-    MessScript *mess = getMessage()->searchMessNo(pWork->m_MessageNo ? pWork->m_MessageNo : cMessage::TEXT_TEMPORARY);
-    if (mess) {
-        mess->setPos((s16)pWork->m_DispX, (s16)pWork->m_DispY);
-        mess->setFontScale(pWork->m_DispScaleX, pWork->m_DispScaleY);
-        mess->setSpace(1, (s16)(-pWork->m_DispScaleY * 24.0f + 4.0f));
+    MessScript *pMess = getMessage()->searchMessNo(pWork->m_MessageNo ? pWork->m_MessageNo : cMessage::TEXT_TEMPORARY);
+    if (pMess) {
+        pMess->setPos((s16)pWork->m_DispX, (s16)pWork->m_DispY);
+        pMess->setFontScale(pWork->m_DispScaleX, pWork->m_DispScaleY);
+        pMess->setSpace(1, (s16)(-pWork->m_DispScaleY * 24.0f + 4.0f));
         setMessageFont(pWork->m_TexNo);
     }
 }

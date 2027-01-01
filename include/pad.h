@@ -263,11 +263,11 @@ public:
     void init();
     void move();
     bool isConnected(int port);
-    void setKey(KEY_INFO *pKey, PAD_INFO *pad);
+    void setKey(KEY_INFO *pKey, PAD_INFO *pPad);
     int setTurn(KEY_INFO *pKey);
     void stopKey(KEY_INFO *pKey);
     void stopKeyEvent(KEY_INFO *pKey);
-    void setPad(PAD_INFO *pad, int port);
+    void setPad(PAD_INFO *pPad, int port);
     void Pad_act_set(u32 act, u32 time);
     void moveAct();
     void moveAct(u32 no);

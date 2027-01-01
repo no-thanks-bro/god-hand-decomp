@@ -1159,13 +1159,13 @@ void setTexPack(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *
 void setTexTim2(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *pTex0) {
     static const int psmTbl[] = {SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8};
     TIM2_FILEHEADER *pFile = (TIM2_FILEHEADER *)pTex;
-    TIM2_PICTUREHEADER *ph = (TIM2_PICTUREHEADER *)((u8 *)pTex + (pFile->FormatId == 0 ? 0x10 : 0x80));
-    int psm = psmTbl[ph->ImageType - 1];
-    ph->GsTex0.PSM = psm;
-    *pTex0 = ph->GsTex0;
-    int w = ph->ImageWidth;
-    int h = ph->ImageHeight;
-    u8 *pImage = (u8 *)ph + ph->HeaderSize;
+    TIM2_PICTUREHEADER *pPh = (TIM2_PICTUREHEADER *)((u8 *)pTex + (pFile->FormatId == 0 ? 0x10 : 0x80));
+    int psm = psmTbl[pPh->ImageType - 1];
+    pPh->GsTex0.PSM = psm;
+    *pTex0 = pPh->GsTex0;
+    int w = pPh->ImageWidth;
+    int h = pPh->ImageHeight;
+    u8 *pImage = (u8 *)pPh + pPh->HeaderSize;
     int tbw = Tim2CalcBufWidth(psm, w);
     pTex0->TBP0 = tbp;
     pTex0->TBW = tbw;
@@ -1176,8 +1176,8 @@ void setTexTim2(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *
     pTex0->CSA = 0;
     pTex0->CLD = 1;
     pTex0->CBP = cbp;
-    u8 *pClut = (u8 *)ph + ph->HeaderSize + ph->ImageSize;
-    if (ph->ImageType == TIM2_IDTEX8) {
+    u8 *pClut = (u8 *)pPh + pPh->HeaderSize + pPh->ImageSize;
+    if (pPh->ImageType == TIM2_IDTEX8) {
         setTransClut(pPacket, SCE_GS_PSMCT32, cbp, 1, 16, 16, pClut);
     } else {
         setTransClut(pPacket, SCE_GS_PSMCT32, cbp, 1, 8, 2, pClut);
@@ -1187,13 +1187,13 @@ void setTexTim2(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *
 /* the same with a picture whose pixels lie as those of a picture of 32 bits */
 void setTexTim2Fast(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTex0 *pTex0) {
     static const int psmTbl[] = {SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8};
-    TIM2_PICTUREHEADER *ph = (TIM2_PICTUREHEADER *)((u8 *)pTex + 0x10);
-    int psm = psmTbl[ph->ImageType - 1];
-    ph->GsTex0.PSM = psm;
-    *pTex0 = ph->GsTex0;
-    int w = ph->ImageWidth;
-    int h = ph->ImageHeight;
-    u8 *pImage = (u8 *)ph + ph->HeaderSize;
+    TIM2_PICTUREHEADER *pPh = (TIM2_PICTUREHEADER *)((u8 *)pTex + 0x10);
+    int psm = psmTbl[pPh->ImageType - 1];
+    pPh->GsTex0.PSM = psm;
+    *pTex0 = pPh->GsTex0;
+    int w = pPh->ImageWidth;
+    int h = pPh->ImageHeight;
+    u8 *pImage = (u8 *)pPh + pPh->HeaderSize;
     int tbw = Tim2CalcBufWidth(psm, w);
     pTex0->TBP0 = tbp;
     pTex0->TBW = tbw;
@@ -1204,8 +1204,8 @@ void setTexTim2Fast(GP_TEX_PACKET *pPacket, u32 *pTex, u32 tbp, u32 cbp, sceGsTe
     pTex0->CSA = 0;
     pTex0->CLD = 1;
     pTex0->CBP = cbp;
-    u8 *pClut = (u8 *)ph + ph->HeaderSize + ph->ImageSize;
-    if (ph->ImageType == TIM2_IDTEX8) {
+    u8 *pClut = (u8 *)pPh + pPh->HeaderSize + pPh->ImageSize;
+    if (pPh->ImageType == TIM2_IDTEX8) {
         setTransClut(pPacket, SCE_GS_PSMCT32, cbp, 1, 16, 16, pClut);
     } else {
         setTransClut(pPacket, SCE_GS_PSMCT32, cbp, 1, 8, 2, pClut);

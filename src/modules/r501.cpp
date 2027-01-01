@@ -418,7 +418,7 @@ public:
         /* size 0x90 */
     };
 
-    EnemyShip(UFO *ufo) {
+    EnemyShip(UFO *pUfo) {
         memset(m_pParts, 0, sizeof(m_pParts));
         int num = 0;
         for (cObj **p = scrArray.m_pList->begin(); p < scrArray.m_pList->end(); p++) {
@@ -431,7 +431,7 @@ public:
         }
         m_Ship.m_Start = *m_pParts[0]->m_pPos;
         m_Ship.setNextTarget();
-        m_Ship.m_pUFO = ufo;
+        m_Ship.m_pUFO = pUfo;
     }
     void move() {
         const char *names[] = {"STARTWAIT", "GAMESTARTWAIT", "MOVE", "FIRE", "WAIT", "TOPLAYER", "END", "SINKING"};
@@ -573,10 +573,10 @@ class Site {
 public:
     enum { WORK_NUM = 3 };
 
-    Site(cIDBase *id) {
-        m_pWork[0] = id->getIDWork(5);
-        m_pWork[1] = id->getIDWork(6);
-        m_pWork[2] = id->getIDWork(7);
+    Site(cIDBase *pId) {
+        m_pWork[0] = pId->getIDWork(5);
+        m_pWork[1] = pId->getIDWork(6);
+        m_pWork[2] = pId->getIDWork(7);
         m_AlphaRate = m_pWork[0]->m_Color.c.a * 0.0078125f;
         m_ScaleSpeed = TargetScaleVector;
         m_TargetScale = 1.0f;
@@ -644,25 +644,25 @@ public:
         WORK_NUM
     };
 
-    CannonPanel(cIDBase *id) {
-        m_pWork[WORK_DAMAGE_BACK] = id->getIDWork(9);
-        m_pWork[WORK_DAMAGE_BACK2] = id->getIDWork(33);
-        m_pWork[WORK_DAMAGE1] = id->getIDWork(2);
-        m_pWork[WORK_DAMAGE2] = id->getIDWork(3);
-        m_pWork[WORK_HIT_GOLD] = id->getIDWork(18);
-        m_pWork[WORK_HIT_NUM] = id->getIDWork(20);
-        m_pWork[WORK_HIT_TOTAL] = id->getIDWork(24);
-        m_pWork[WORK_UFO_GOLD] = id->getIDWork(25);
-        m_pWork[WORK_CLEAR_GOLD] = id->getIDWork(26);
-        m_pWork[WORK_TOTAL] = id->getIDWork(27);
-        m_pWork[WORK_HIT_TEXT] = id->getIDWork(13);
+    CannonPanel(cIDBase *pId) {
+        m_pWork[WORK_DAMAGE_BACK] = pId->getIDWork(9);
+        m_pWork[WORK_DAMAGE_BACK2] = pId->getIDWork(33);
+        m_pWork[WORK_DAMAGE1] = pId->getIDWork(2);
+        m_pWork[WORK_DAMAGE2] = pId->getIDWork(3);
+        m_pWork[WORK_HIT_GOLD] = pId->getIDWork(18);
+        m_pWork[WORK_HIT_NUM] = pId->getIDWork(20);
+        m_pWork[WORK_HIT_TOTAL] = pId->getIDWork(24);
+        m_pWork[WORK_UFO_GOLD] = pId->getIDWork(25);
+        m_pWork[WORK_CLEAR_GOLD] = pId->getIDWork(26);
+        m_pWork[WORK_TOTAL] = pId->getIDWork(27);
+        m_pWork[WORK_HIT_TEXT] = pId->getIDWork(13);
         m_pWork[WORK_HIT_TEXT]->m_MessageNo = MESS_SCORE;
-        m_pWork[WORK_UFO_TEXT] = id->getIDWork(32);
-        m_pWork[WORK_CLEAR_TEXT] = id->getIDWork(11);
+        m_pWork[WORK_UFO_TEXT] = pId->getIDWork(32);
+        m_pWork[WORK_CLEAR_TEXT] = pId->getIDWork(11);
         m_pWork[WORK_CLEAR_TEXT]->m_MessageNo = MESS_BONUS;
-        m_pWork[WORK_TOTAL_TEXT] = id->getIDWork(10);
+        m_pWork[WORK_TOTAL_TEXT] = pId->getIDWork(10);
         m_pWork[WORK_TOTAL_TEXT]->m_MessageNo = MESS_TOTAL;
-        m_pWork[WORK_CLEAR] = id->getIDWork(8);
+        m_pWork[WORK_CLEAR] = pId->getIDWork(8);
     }
     void show(int no) { m_pWork[no]->show(); }
     void hide(int no) { m_pWork[no]->hide(); }
@@ -787,12 +787,12 @@ public:
     static bool isEventRunning() { return Event.isPlaying(); } /* GUESS: the name */
     /* the scenery follows the ship of the scene. GUESS: the name */
     void moveScrollEvent() {
-        cObjBase *ship = Event.getObjPtr(OBJ_ID_EM17, 1);
-        if (ship) {
+        cObjBase *pShip = Event.getObjPtr(OBJ_ID_EM17, 1);
+        if (pShip) {
             for (int i = 0; i < BOSS_SHIP_NUM && m_pBossShip[i]; i++) {
-                m_pBossShip[i]->m_pPos->z = ship->m_pPos->z;
+                m_pBossShip[i]->m_pPos->z = pShip->m_pPos->z;
             }
-            m_ScrollZ = ship->m_pPos->z;
+            m_ScrollZ = pShip->m_pPos->z;
             MoveScroll();
         }
     }
@@ -940,19 +940,19 @@ public:
         cVec m_PosOld; /* 0x20 */
     };
 
-    CannonGame(EnemyShip *ship, UFO *ufo, cIDBase *id) : m_Site(id), m_Panel(id) {
+    CannonGame(EnemyShip *pShip, UFO *pUfo, cIDBase *pId) : m_Site(pId), m_Panel(pId) {
         m_pCannon = scrArray.SearchScroll("Cannon");
         m_pBase = scrArray.SearchScroll("dai");
         m_pCannon->setRotationOrder(4);
-        m_pShip = ship;
-        ship->m_Ship.m_State = EnemyShip::STATE_GAME_START_WAIT;
-        ship->m_Ship.m_IsTarget = 1;
-        ship->m_Ship.m_Timer = 90;
-        m_pUFO = ufo;
+        m_pShip = pShip;
+        pShip->m_Ship.m_State = EnemyShip::STATE_GAME_START_WAIT;
+        pShip->m_Ship.m_IsTarget = 1;
+        pShip->m_Ship.m_Timer = 90;
+        m_pUFO = pUfo;
         m_HitTimer = -1;
         m_IsFadeOut = 0;
-        m_pId = id;
-        m_pHitWork = id->getIDWork(0);
+        m_pId = pId;
+        m_pHitWork = pId->getIDWork(0);
         m_pHitWork->hideFamily();
     }
     void exec() {
@@ -983,28 +983,28 @@ public:
         return flight.m_Pos;
     }
     /* the word that jumps up when something was hit */
-    void checkHit(Shell *shell) {
-        if (!shell->m_IsHit) {
-            if (m_pShip->isHit(shell->getPos())) {
-                SetEffectPos(eEffDataType_Core, eEffId_12, 0, shell->getPos(), 2.0f, -1);
+    void checkHit(Shell *pShell) {
+        if (!pShell->m_IsHit) {
+            if (m_pShip->isHit(pShell->getPos())) {
+                SetEffectPos(eEffDataType_Core, eEffId_12, 0, pShell->getPos(), 2.0f, -1);
                 Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, -1, -1, 0, 0);
                 m_pShip->m_Ship.addDamage();
                 if (m_pShip->m_Ship.m_Damage >= DAMAGE_MAX) {
                     m_pShip->sink();
                 }
-                shell->m_IsHit = 1;
-                shell->kill();
+                pShell->m_IsHit = 1;
+                pShell->kill();
                 m_HitTimer = 0;
             }
         }
-        if (!shell->m_IsHit) {
-            if (m_pUFO->isHit(shell->getPos())) {
-                SetEffectPos(eEffDataType_Core, eEffId_12, 0, shell->getPos(), 2.0f, -1);
+        if (!pShell->m_IsHit) {
+            if (m_pUFO->isHit(pShell->getPos())) {
+                SetEffectPos(eEffDataType_Core, eEffId_12, 0, pShell->getPos(), 2.0f, -1);
                 Snd.SeCall(SE_BLK_CORE, SE_NO_CRASH, -1, -1, 0, 0);
                 m_pUFO->addDamage();
                 m_pUFO->damage();
-                shell->m_IsHit = 1;
-                shell->kill();
+                pShell->m_IsHit = 1;
+                pShell->kill();
                 m_HitTimer = 0;
             }
         }
@@ -1013,12 +1013,12 @@ public:
         for (int i = 0; i < SHELL_NUM; i++) {
             if (m_Cannon.m_pShell[i]) {
                 m_Cannon.m_pShell[i]->move();
-                Shell *shell = m_Cannon.m_pShell[i];
-                if (shell->isDead()) {
-                    delete shell;
+                Shell *pShell = m_Cannon.m_pShell[i];
+                if (pShell->isDead()) {
+                    delete pShell;
                     m_Cannon.m_pShell[i] = 0;
                 } else {
-                    checkHit(shell);
+                    checkHit(pShell);
                 }
             }
         }
@@ -1492,14 +1492,14 @@ cR501::cR501() {
     g_CollScr.SetCollEnable("High_WAL", false);
     Sce()->taskExec((void *)CannonTask, this, -1);
     g_CollScr.SetCollEnable("EmShWAL2", false);
-    cObj *cannon = scrArray.SearchScroll("Cannon");
-    cObj *base = scrArray.SearchScroll("dai");
-    cannon->setRotationOrder(4);
-    base->m_Rot.y = 0.0f;
-    cannon->m_Rot.y = 0.0f;
-    cannon->m_Rot.x = CannonGame::CannonInitialPitch;
-    base->calcParts();
-    cannon->calcParts();
+    cObj *pCannon = scrArray.SearchScroll("Cannon");
+    cObj *pBase = scrArray.SearchScroll("dai");
+    pCannon->setRotationOrder(4);
+    pBase->m_Rot.y = 0.0f;
+    pCannon->m_Rot.y = 0.0f;
+    pCannon->m_Rot.x = CannonGame::CannonInitialPitch;
+    pBase->calcParts();
+    pCannon->calcParts();
     if (m_State == STATE_BOSS) {
         MakeBoss1();
         MakeBoss2();
@@ -1543,17 +1543,17 @@ void cR501::UFOTask(cR501 *pRoom) {
 }
 
 void cR501::CannonTask(cR501 *pRoom) {
-    cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("Lever");
-    if (!lever) {
+    cOm4f *pLever = (cOm4f *)objbaseArray.SearchOM("Lever");
+    if (!pLever) {
         pRoom->m_IsCannonEnd = 1;
         return;
     }
-    lever->setOpenCloseRot(RAD(10.0f), -PI / 2.0f);
+    pLever->setOpenCloseRot(RAD(10.0f), -PI / 2.0f);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BOSS)) {
-        while (!lever->isOpen()) {
+        while (!pLever->isOpen()) {
             Sce()->sleep(1);
         }
-        lever->setLock(true);
+        pLever->setLock(true);
         if (!pRoom->m_IsCannonEnd) {
             Sce()->startSoftEvent(SOFT_EVENT_0);
             CannonGame game(pRoom->m_pShip, pRoom->m_pUFO, &pRoom->m_Id);
@@ -1565,8 +1565,8 @@ void cR501::CannonTask(cR501 *pRoom) {
             pRoom->m_IsFadeOut = game.m_IsFadeOut;
         }
     } else {
-        lever->setOpenFix();
-        lever->setLock(true);
+        pLever->setOpenFix();
+        pLever->setLock(true);
         pRoom->m_IsCannonEnd = 1;
     }
     Sce()->exit();

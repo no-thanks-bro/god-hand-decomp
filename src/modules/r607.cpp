@@ -349,32 +349,32 @@ static void taskIgnite(void *arg) {
 }
 
 static void setDoor(int mode) {
-    cOmDoor *doorL = (cOmDoor *)objbaseArray.SearchOM("DoorL");
-    cOmDoor *doorR = (cOmDoor *)objbaseArray.SearchOM("DoorR");
-    if (doorL && doorR) {
+    cOmDoor *pDoorL = (cOmDoor *)objbaseArray.SearchOM("DoorL");
+    cOmDoor *pDoorR = (cOmDoor *)objbaseArray.SearchOM("DoorR");
+    if (pDoorL && pDoorR) {
         switch (mode) {
         case DOOR_MODE_OPEN:
             Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_TURN, -1, -1, 0, 0);
-            doorL->setLock(false);
-            doorR->setLock(false);
-            doorL->setOpen(DOOR_OPEN_PLUS, false);
-            doorR->setOpen(DOOR_OPEN_MINUS, false);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorR->setLock(false);
+            pDoorL->setOpen(DOOR_OPEN_PLUS, false);
+            pDoorR->setOpen(DOOR_OPEN_MINUS, false);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
             g_CollScr.SetCollEnable("EX_DOOR", false);
             break;
         case DOOR_MODE_CLOSE_FIX:
-            doorL->setClose(true);
-            doorR->setClose(true);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setClose(true);
+            pDoorR->setClose(true);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
             g_CollScr.SetCollEnable("EX_DOOR", true);
             break;
         case DOOR_MODE_OPEN_FIX:
-            doorL->setOpen(DOOR_OPEN_PLUS, true);
-            doorR->setOpen(DOOR_OPEN_MINUS, true);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setOpen(DOOR_OPEN_PLUS, true);
+            pDoorR->setOpen(DOOR_OPEN_MINUS, true);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
             g_CollScr.SetCollEnable("EX_DOOR", false);
             break;
         }

@@ -84,8 +84,8 @@ void cCockRader::move() {
     m_pArrowWork->hide();
     m_pArrowEmWork->hide();
     for (cObjBase **p = objbaseArray.begin(); p != objbaseArray.end() && num < MARK_MAX; p++) {
-        cObjBase *base = *p;
-        if (!isIdInRange(base->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(base->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
+        cObjBase *pBase = *p;
+        if (!isIdInRange(pBase->m_Id, OBJ_ID_EM, OBJ_ID_OM) && !isIdInRange(pBase->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
             continue;
         }
         cGameObj *pObj = (cGameObj *)*p;

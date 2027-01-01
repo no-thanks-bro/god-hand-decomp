@@ -389,8 +389,8 @@ static void taskStage0() {
     cEmWrap em4(4);
     cEmWrap em5(5);
     cEmWrap em6(6);
-    cEmWrap *ems0[] = { &em0, &em1, &em2 };
-    cEmWrap *ems1[] = { &em3, &em4, &em5 };
+    cEmWrap *pEms0[] = { &em0, &em1, &em2 };
+    cEmWrap *pEms1[] = { &em3, &em4, &em5 };
     cEmWrap *pLast = &em6;
     int no0[] = { 0, 1, 2 };
     int no1[] = { 3, 4, 5 };
@@ -399,7 +399,7 @@ static void taskStage0() {
     while (1) {
         switch (Room()->m_Step) {
         case 0:
-            setEm(ems0, no0, 3);
+            setEm(pEms0, no0, 3);
             Room()->m_Step++;
             break;
         case 1:
@@ -408,7 +408,7 @@ static void taskStage0() {
             }
             break;
         case 2:
-            setEm(ems1, no1, 3);
+            setEm(pEms1, no1, 3);
             Room()->m_Step++;
             break;
         case 3:
@@ -444,15 +444,15 @@ static void taskStage2() {
     cEmWrap em2(2);
     cEmWrap em3(3);
     cEmWrap em5(5);
-    cEmWrap *ems0[] = { &em0, &em1, &em4 };
-    cEmWrap *ems1[] = { &em2, &em3, &em5 };
+    cEmWrap *pEms0[] = { &em0, &em1, &em4 };
+    cEmWrap *pEms1[] = { &em2, &em3, &em5 };
     int no0[] = { 0, 1, 4 };
     int no1[] = { 2, 3, 5 };
 
     while (1) {
         switch (Room()->m_Step) {
         case 0:
-            setEm(ems0, no0, 3);
+            setEm(pEms0, no0, 3);
             Room()->m_Step++;
             break;
         case 1:
@@ -461,7 +461,7 @@ static void taskStage2() {
             }
             break;
         case 2:
-            setEm(ems1, no1, 3);
+            setEm(pEms1, no1, 3);
             Room()->m_Step++;
             break;
         case 3:
@@ -482,8 +482,8 @@ static void taskStage3() {
     cEmWrap em4(4);
     cEmWrap em5(5);
     cEmWrap em7(7);
-    cEmWrap *ems0[] = { &em0, &em1, &em2 };
-    cEmWrap *ems1[] = { &em3, &em4, &em5 };
+    cEmWrap *pEms0[] = { &em0, &em1, &em2 };
+    cEmWrap *pEms1[] = { &em3, &em4, &em5 };
     cEmWrap *pLast = &em7;
     int no0[] = { 0, 1, 2 };
     int no1[] = { 3, 4, 5 };
@@ -492,7 +492,7 @@ static void taskStage3() {
     while (1) {
         switch (Room()->m_Step) {
         case 0:
-            setEm(ems0, no0, 3);
+            setEm(pEms0, no0, 3);
             Room()->m_Step++;
             break;
         case 1:
@@ -501,7 +501,7 @@ static void taskStage3() {
             }
             break;
         case 2:
-            setEm(ems1, no1, 3);
+            setEm(pEms1, no1, 3);
             Room()->m_Step++;
             break;
         case 3:
@@ -529,13 +529,13 @@ static void taskStage4() {
     cEmWrap em1(1);
     cEmWrap em2(2);
     cEmWrap em3(3);
-    cEmWrap *ems[] = { &em0, &em1, &em2, &em3 };
+    cEmWrap *pEms[] = { &em0, &em1, &em2, &em3 };
     int no[] = { 0, 1, 2, 3 };
 
     while (1) {
         switch (Room()->m_Step) {
         case 0:
-            setEm(ems, no, 4);
+            setEm(pEms, no, 4);
             Room()->m_Step++;
             break;
         case 1:
@@ -557,13 +557,13 @@ static void taskStage5() {
     cEmWrap em7(7);
     cEmWrap em2(2);
     cEmWrap em8(8);
-    cEmWrap *ems[] = { &em0, &em1, &em4, &em5, &em6, &em7, &em2, &em8 };
+    cEmWrap *pEms[] = { &em0, &em1, &em4, &em5, &em6, &em7, &em2, &em8 };
     int no[] = { 0, 1, 4, 5, 6, 7, 2, 3 };
 
     while (1) {
         switch (Room()->m_Step) {
         case 0:
-            setEm(ems, no, 8);
+            setEm(pEms, no, 8);
             Room()->m_Step++;
             break;
         case 1:
@@ -579,15 +579,15 @@ static void taskStage5() {
 static void taskStage6() {
     cEmWrap em0(0);
     cEmWrap em1(1);
-    cEmWrap *ems0[] = { &em1 };
+    cEmWrap *pEms0[] = { &em1 };
     int no0[] = { 1 };
-    cEmWrap *ems1[] = { &em0 };
+    cEmWrap *pEms1[] = { &em0 };
     int no1[] = { 0 };
 
     while (1) {
         switch (Room()->m_Step) {
         case 0:
-            setEm(ems0, no0, 1);
+            setEm(pEms0, no0, 1);
             Room()->m_Step++;
             break;
         case 1:
@@ -596,8 +596,8 @@ static void taskStage6() {
             }
             break;
         case 2: {
-            setEm(ems1, no1, 1);
-            cEm00 *pEm = g_EmManage.GetEm(ems1[0]->m_No);
+            setEm(pEms1, no1, 1);
+            cEm00 *pEm = g_EmManage.GetEm(pEms1[0]->m_No);
             if (pEm) {
                 pEm->setNoLost();
             }
@@ -605,7 +605,7 @@ static void taskStage6() {
             break;
         }
         case 3:
-            if (getEmNum(ems1, 1) == 0) {
+            if (getEmNum(pEms1, 1) == 0) {
                 Room()->m_Step++;
             }
             break;
@@ -631,14 +631,14 @@ static void taskStage7() {
     Room()->m_EmEnd = 12;
     cEmWrap em0(0);
     cEmWrap em1(1);
-    cEmWrap *ems[] = { &em0, &em1 };
+    cEmWrap *pEms[] = { &em0, &em1 };
     int no[] = { 0, 1 };
     cVec pos;
 
     while (1) {
         switch (Room()->m_Step) {
         case 0:
-            setEm(ems, no, 2);
+            setEm(pEms, no, 2);
             Room()->m_Step++;
             break;
         case 1:
@@ -673,13 +673,13 @@ static void taskStage7() {
 
 static void taskStage8() {
     cEmWrap em(0);
-    cEmWrap *ems[] = { &em };
+    cEmWrap *pEms[] = { &em };
     int no[] = { 0 };
 
     while (1) {
         switch (Room()->m_Step) {
         case 0:
-            setEm(ems, no, 1);
+            setEm(pEms, no, 1);
             Room()->m_Step++;
             break;
         case 1:

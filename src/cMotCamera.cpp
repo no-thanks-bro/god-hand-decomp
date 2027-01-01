@@ -33,17 +33,17 @@ void cMotCamera::setMotion(u32 data, cParts *pParts, cVec *pos, f32 angY, int in
 
 void cMotCamera::moveMotion() {
     MOTION_DATA *pMotion = m_pMotion;
-    MOTION_TRACK *track = pMotion->m_Track;
+    MOTION_TRACK *pTrack = pMotion->m_Track;
     cVec eye;
     cVec target;
-    eye.x = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
-    eye.y = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
-    eye.z = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
-    target.x = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
-    target.y = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
-    target.z = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
-    f32 roll = MotionTrackFunc[track->m_Type](pMotion, track++, m_Frame);
-    f32 fov = MotionTrackFunc[track->m_Type](pMotion, track, m_Frame);
+    eye.x = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, m_Frame);
+    eye.y = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, m_Frame);
+    eye.z = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, m_Frame);
+    target.x = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, m_Frame);
+    target.y = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, m_Frame);
+    target.z = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, m_Frame);
+    f32 roll = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, m_Frame);
+    f32 fov = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack, m_Frame);
 
     cMatrix mtx;
     MtxInitRotVec(mtx, m_OffsetRot, 0);

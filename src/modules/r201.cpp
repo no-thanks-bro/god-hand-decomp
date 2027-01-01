@@ -124,29 +124,29 @@ static void taskBitOff();
 static void setCheckPointAt(cVec pos, cVec ang);
 
 /* GUESS: the names of these two */
-inline void setArmEffect(cOm59 *arm, eEffDataType type, eEffId id) {
-    arm->m_EffType = type;
-    arm->m_EffId = id;
+inline void setArmEffect(cOm59 *pArm, eEffDataType type, eEffId id) {
+    pArm->m_EffType = type;
+    pArm->m_EffId = id;
 }
 
-inline void setArmEffect2(cOm59 *arm, eEffDataType type, eEffId id) {
-    arm->m_EffType2 = type;
-    arm->m_EffId2 = id;
+inline void setArmEffect2(cOm59 *pArm, eEffDataType type, eEffId id) {
+    pArm->m_EffType2 = type;
+    pArm->m_EffId2 = id;
 }
 
 void R201Init() {
     Room() = new cR201;
     getCockpit()->m_MiddleBoss.roomInit();
-    cOm5a *faceDoor = (cOm5a *)objbaseArray.SearchOM("door_55");
-    Room()->m_pFaceDoor = faceDoor;
+    cOm5a *pFaceDoor = (cOm5a *)objbaseArray.SearchOM("door_55");
+    Room()->m_pFaceDoor = pFaceDoor;
     if (Room()->m_pFaceDoor) {
         Room()->m_pFaceDoor->setOpenFix();
         Room()->m_pFaceDoor->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
-    cOmDoor *left = (cOmDoor *)objbaseArray.SearchOM("dr_01");
-    Room()->m_pDoorLeft = left;
-    cOmDoor *right = (cOmDoor *)objbaseArray.SearchOM("dr_02");
-    Room()->m_pDoorRight = right;
+    cOmDoor *pLeft = (cOmDoor *)objbaseArray.SearchOM("dr_01");
+    Room()->m_pDoorLeft = pLeft;
+    cOmDoor *pRight = (cOmDoor *)objbaseArray.SearchOM("dr_02");
+    Room()->m_pDoorRight = pRight;
     if (Room()->m_pDoorLeft) {
         Room()->m_pDoorLeft->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
@@ -277,9 +277,9 @@ static void taskPartFirst(void *arg) {
 }
 
 /* an arm that waits in the ground comes up. GUESS: the name */
-inline void appearArm(cOm59 *arm) {
-    if (arm->m_Rno0 == cOm59::R0_WAIT && arm->m_Rno1 == cOm59::R1_APPEAR) {
-        setRno(arm, cOm59::R0_WAIT, cOm59::R1_APPEAR, 2, 0);
+inline void appearArm(cOm59 *pArm) {
+    if (pArm->m_Rno0 == cOm59::R0_WAIT && pArm->m_Rno1 == cOm59::R1_APPEAR) {
+        setRno(pArm, cOm59::R0_WAIT, cOm59::R1_APPEAR, 2, 0);
     }
 }
 
@@ -393,7 +393,7 @@ enum {
 static void taskFirst() {
     cEmWrap em0(2);
     cEmWrap em1(3);
-    cEmWrap *ems[] = {&em0, &em1};
+    cEmWrap *pEms[] = {&em0, &em1};
     cVec pos;
     u32 i;
     int step = FIRST_START;
@@ -413,7 +413,7 @@ static void taskFirst() {
             int last = -1;
             int num = 0;
             for (i = 0; i < 2; i++) {
-                if (ems[i]->isDead()) {
+                if (pEms[i]->isDead()) {
                     num++;
                 } else {
                     last = i;
@@ -423,7 +423,7 @@ static void taskFirst() {
                 step++;
                 if (last != -1) {
                     step = FIRST_END;
-                    ems[last]->setDropItem(OBJ_ID_ITEM_KEY);
+                    pEms[last]->setDropItem(OBJ_ID_ITEM_KEY);
                     bitOn(Sys.m_RoomWorkFlag, BIT_KEY);
                 }
             }
@@ -432,7 +432,7 @@ static void taskFirst() {
         case FIRST_KEY: {
             int num = 0;
             for (i = 0; i < 2; i++) {
-                if (ems[i]->isDead()) {
+                if (pEms[i]->isDead()) {
                     num++;
                 }
             }
@@ -477,10 +477,10 @@ static void taskMachine() {
     int step = MACHINE_START;
     int addTimer = 0;
     int pairTimer = 0;
-    cEmWrap *adds[] = {&add0, &add1, &add2, &add3, &add4};
+    cEmWrap *pAdds[] = {&add0, &add1, &add2, &add3, &add4};
     cEmWrap em0(4);
     cEmWrap em1(5);
-    cEmWrap *ems[] = {&em0, &em1};
+    cEmWrap *pEms[] = {&em0, &em1};
     g_SceAt.SetDisable(AT_MACHINE);
     if (g_RoomSave.ckFlag(ROOM_FLAG_MACHINE)) {
         step = MACHINE_BATTLE;
@@ -505,7 +505,7 @@ static void taskMachine() {
         case MACHINE_BATTLE: {
             int num = 0;
             for (u32 i = 0; i < 2; i++) {
-                if (ems[i]->isDead()) {
+                if (pEms[i]->isDead()) {
                     num++;
                 }
             }
@@ -522,11 +522,11 @@ static void taskMachine() {
                     if (addTimer++ > ADD_WAIT_TIME) {
                         addTimer = 0;
                         bitOnTop((u32 *)&g_RoomSave.getFree(FREE_ADD_FLAG), g_RoomSave.getFree(FREE_ADD_NUM));
-                        g_EmSet.setEm(adds[g_RoomSave.getFree(FREE_ADD_NUM)]->m_No);
-                        adds[g_RoomSave.getFree(FREE_ADD_NUM)]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+                        g_EmSet.setEm(pAdds[g_RoomSave.getFree(FREE_ADD_NUM)]->m_No);
+                        pAdds[g_RoomSave.getFree(FREE_ADD_NUM)]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
                     }
                 } else {
-                    if (adds[g_RoomSave.getFree(FREE_ADD_NUM)]->isDead()) {
+                    if (pAdds[g_RoomSave.getFree(FREE_ADD_NUM)]->isDead()) {
                         g_RoomSave.getFree(FREE_ADD_NUM)++;
                     }
                 }
@@ -555,12 +555,12 @@ static void taskFirstStart() {
     }
     cEmWrap em0(2);
     cEmWrap em1(3);
-    cEmWrap *ems[] = {&em0, &em1};
+    cEmWrap *pEms[] = {&em0, &em1};
     Sce()->sleep(60);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
     for (u32 i = 0; i < 2; i++) {
-        ems[i]->setSuspend(false);
+        pEms[i]->setSuspend(false);
     }
     Snd.SeCall(SE_BLK_ROOM, 150, -1, -1, 0, 0);
     Sce()->waitCam();
@@ -637,7 +637,7 @@ static void taskAddPair() {
     cEmWrap em3(15);
     cEmWrap em4(16);
     cEmWrap em5(17);
-    cEmWrap *ems[] = {&em0, &em1, &em2, &em3, &em4, &em5};
+    cEmWrap *pEms[] = {&em0, &em1, &em2, &em3, &em4, &em5};
     if (g_RoomSave.ckFlag(ROOM_FLAG_FACE_DOOR)) {
         Sce()->exit();
     }
@@ -646,21 +646,21 @@ static void taskAddPair() {
     }
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A02");
-    ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->setSuspend(false);
-    g_EmSet.setEm(ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->m_No);
-    ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->StartAction();
-    ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
-    ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->setSuspend(false);
-    g_EmSet.setEm(ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->m_No);
-    ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->StartAction();
-    ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
+    pEms[g_RoomSave.getFree(FREE_PAIR_NUM)]->setSuspend(false);
+    g_EmSet.setEm(pEms[g_RoomSave.getFree(FREE_PAIR_NUM)]->m_No);
+    pEms[g_RoomSave.getFree(FREE_PAIR_NUM)]->StartAction();
+    pEms[g_RoomSave.getFree(FREE_PAIR_NUM)]->setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
+    pEms[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->setSuspend(false);
+    g_EmSet.setEm(pEms[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->m_No);
+    pEms[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->StartAction();
+    pEms[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     g_RoomSave.getFree(FREE_PAIR_NUM) += 2;
     Sce()->waitCam();
     Sce()->endSoftEvent();
     while (1) {
-        if (ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 2]->ckGoto() || ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 1]->ckGoto()) {
-            ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 2]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
-            ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 1]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+        if (pEms[g_RoomSave.getFree(FREE_PAIR_NUM) - 2]->ckGoto() || pEms[g_RoomSave.getFree(FREE_PAIR_NUM) - 1]->ckGoto()) {
+            pEms[g_RoomSave.getFree(FREE_PAIR_NUM) - 2]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+            pEms[g_RoomSave.getFree(FREE_PAIR_NUM) - 1]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             break;
         }
     }
@@ -747,7 +747,7 @@ static int getEmNum() {
     cEmWrap pair3(15);
     cEmWrap pair4(16);
     cEmWrap pair5(17);
-    cEmWrap *pairs[] = {&pair0, &pair1, &pair2, &pair3, &pair4, &pair5};
+    cEmWrap *pPairs[] = {&pair0, &pair1, &pair2, &pair3, &pair4, &pair5};
     int num = 0;
     if (!em0.isDead()) {
         num++;
@@ -760,7 +760,7 @@ static int getEmNum() {
     }
     if (g_RoomSave.getFree(FREE_PAIR_NUM)) {
         for (u32 i = 0; i < (u32)g_RoomSave.getFree(FREE_PAIR_NUM); i++) {
-            if (!pairs[i]->isDead()) {
+            if (!pPairs[i]->isDead()) {
                 num++;
             }
         }

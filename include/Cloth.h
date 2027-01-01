@@ -61,10 +61,10 @@ public:
     enum { PUSH_MAX = 128 };
 
     /* divX, divY: the number of points in a row and a column, less one */
-    Cloth(int divX, int divY, CLOTH_POINT *point, CLOTH_SPRING *spring, int springNum);
+    Cloth(int divX, int divY, CLOTH_POINT *pPoint, CLOTH_SPRING *pSpring, int springNum);
     ~Cloth();
     /* mass: that of the whole cloth; massSum: the sum of all m_Mass in the data */
-    void init(u32 massSum, const CLOTH_POINT_DATA *point, int pointNum, const CLOTH_SPRING_DATA *spring, int springNum, f32 mass);
+    void init(u32 massSum, const CLOTH_POINT_DATA *pPoint, int pointNum, const CLOTH_SPRING_DATA *pSpring, int springNum, f32 mass);
     void move(f32 time);
     void calcForce();
     /* these two find the springs that go through a shape: a line of this height above pos with a radius, and a ball */

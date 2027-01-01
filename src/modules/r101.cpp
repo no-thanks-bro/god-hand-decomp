@@ -180,19 +180,19 @@ static void taskEmSet() {
 /* where the two that run away go to */
 static void setEscPos() {
     cVec pos(-0.53f, 0.0f, -49.22f);
-    cEma2 *runner;
+    cEma2 *pRunner;
     {
         cEmWrap em(16);
-        runner = (cEma2 *)g_EmManage.GetEm(em.m_No);
-        if (runner) {
-            runner->SetEscPos(pos);
+        pRunner = (cEma2 *)g_EmManage.GetEm(em.m_No);
+        if (pRunner) {
+            pRunner->SetEscPos(pos);
         }
     }
     {
         cEmWrap em(17);
-        runner = (cEma2 *)g_EmManage.GetEm(em.m_No);
-        if (runner) {
-            runner->SetEscPos(pos);
+        pRunner = (cEma2 *)g_EmManage.GetEm(em.m_No);
+        if (pRunner) {
+            pRunner->SetEscPos(pos);
         }
     }
 }
@@ -512,13 +512,13 @@ static void taskEmAdd() {
     cEmWrap em1(20);
     cEmWrap em2(19);
     cEmWrap em3(21);
-    cEmWrap *ems[] = {&em0, &em1, &em2, &em3};
+    cEmWrap *pEms[] = {&em0, &em1, &em2, &em3};
     u32 num = g_RoomSave.getFree(FREE_DEAD_NUM);
     if (num >= EM_ADD_MAX) {
         num = EM_ADD_MAX;
     }
     for (u32 i = 0; i < num; i++) {
-        g_EmSet.setEm(ems[i]->getNo());
+        g_EmSet.setEm(pEms[i]->getNo());
         Room()->m_EmNum++;
     }
     Sce()->exit();

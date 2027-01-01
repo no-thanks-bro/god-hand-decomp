@@ -65,7 +65,7 @@ public:
     int search(const cVec &pos); /* sets m_pHit; 1: there is one */
     void calcLookAt(f32 *pAngle, f32 *pDist, const cVec &pos, const cVec &rot);
     f32 calcLookAtRate(cVec dir, cVec rot); /* 1: looks at it, 0: too far from it */
-    void move(cPlCamera *camera);
+    void move(cPlCamera *pCamera);
 
     AREA_CAM *m_pArea;    /* 0x00 */
     AREA_CAM_HEAD m_Head; /* 0x04 */

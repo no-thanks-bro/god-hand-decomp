@@ -137,17 +137,17 @@ static void taskSave() {
 }
 
 static void initBridge() {
-    cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("Lever");
-    Room()->m_pLever = lever;
+    cOm4f *pLever = (cOm4f *)objbaseArray.SearchOM("Lever");
+    Room()->m_pLever = pLever;
     if (Room()->m_pLever) {
         Room()->m_pLever->setOpenCloseRot(-RAD(70.0f), 0.0f);
         Room()->m_pLever->setEventMode(false);
-        cOl22 *bridge = (cOl22 *)objbaseArray.SearchOM("bridge");
-        Room()->m_pBridge = bridge;
+        cOl22 *pBridge = (cOl22 *)objbaseArray.SearchOM("bridge");
+        Room()->m_pBridge = pBridge;
         if (Room()->m_pBridge) {
-            cOmBase *chair = objbaseArray.SearchOM("isu001");
-            if (chair) {
-                chair->m_OmFlag |= 1 << cOmBase::OM_FLAG_NO_DAMAGE;
+            cOmBase *pChair = objbaseArray.SearchOM("isu001");
+            if (pChair) {
+                pChair->m_OmFlag |= 1 << cOmBase::OM_FLAG_NO_DAMAGE;
                 if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BRIDGE)) {
                     Room()->m_pLever->setCloseFix();
                     Room()->m_pBridge->setCloseFix();
@@ -202,8 +202,8 @@ static void taskBridge() {
     em0.StartAction();
     if (Room()->m_pLever) {
         Room()->m_pLever->setOpen();
-        cOm4f *lever = Room()->m_pLever;
-        lever->setLock(true);
+        cOm4f *pLever = Room()->m_pLever;
+        pLever->setLock(true);
         while (!Room()->m_pLever->isOpen()) {
             Sce()->sleep(1);
         }
@@ -224,10 +224,10 @@ static void taskBridge() {
 
 static void initFloat() {
     if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOOR) {
-        cOm5a *door = (cOm5a *)objbaseArray.SearchOM("door");
-        if (door) {
-            door->setOpenFix();
-            door->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        cOm5a *pDoor = (cOm5a *)objbaseArray.SearchOM("door");
+        if (pDoor) {
+            pDoor->setOpenFix();
+            pDoor->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
     } else {
         Sce()->taskExec(taskDoor, -1);
@@ -309,7 +309,7 @@ static void taskJump(u32 no) {
 }
 
 static void taskDoor() {
-    cOm5a *door = (cOm5a *)objbaseArray.SearchOM("door"); /* not used */
+    cOm5a *pDoor = (cOm5a *)objbaseArray.SearchOM("door"); /* not used */
     while (!((cOm5a *)objbaseArray.SearchOM("door"))->isOpen()) {
         Sce()->sleep(1);
     }

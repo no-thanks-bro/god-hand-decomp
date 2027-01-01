@@ -60,8 +60,8 @@ inline f32 getWind(f32 time, f32 width) {
     return wind;
 }
 
-inline void addWind(cOl1c *flag, const cVec &pos, f32 range, const cVec &dir, f32 power) {
-    flag->m_Cloth.AddWind(pos, range, dir, power);
+inline void addWind(cOl1c *pFlag, const cVec &pos, f32 range, const cVec &dir, f32 power) {
+    pFlag->m_Cloth.AddWind(pos, range, dir, power);
 }
 
 inline bool ckRnd(int num) { return Rnd() < num; }
@@ -70,16 +70,16 @@ inline bool isGust() { return ckRnd(8); }
 void MoveFlag() {
     const int &num = FLAG_NUM; /* FAKE: the reference; the game reads this constant from memory, used by its name it becomes a part of the instructions */
     for (int i = 0; i < FLAG_NUM; i++) {
-        cOl1c *flag = (cOl1c *)objbaseArray.SearchOM(FlagName[i]);
-        if (flag) {
+        cOl1c *pFlag = (cOl1c *)objbaseArray.SearchOM(FlagName[i]);
+        if (pFlag) {
             cVec move;
             cVec dir;
-            VecRotVec(move, cVec(frand(-0.5f, 0.5f), frand(0.0f, 1.0f), 0.2f) * 1.0f, flag->m_Rot, 0);
+            VecRotVec(move, cVec(frand(-0.5f, 0.5f), frand(0.0f, 1.0f), 0.2f) * 1.0f, pFlag->m_Rot, 0);
             dir = cVec(0.0f, 0.0f, -1.0f);
             if (isGust()) {
-                cVec pos = *flag->m_pPos + move;
+                cVec pos = *pFlag->m_pPos + move;
                 f32 power = frand(0.05f, 0.15f);
-                addWind(flag, pos, 0.7f, dir, power);
+                addWind(pFlag, pos, 0.7f, dir, power);
             }
             f32 time = Room()->m_WindTime - i * 0.5f;
             f32 wind = getWind(time, Room()->m_WindWidth);
@@ -87,7 +87,7 @@ void MoveFlag() {
                 wind = 0.0f;
             }
             f32 power = wind < Room()->m_WindWidth ? wind : Room()->m_WindWidth;
-            addWind(flag, *flag->m_pPos, 3.0f, dir, power);
+            addWind(pFlag, *pFlag->m_pPos, 3.0f, dir, power);
             f32 delay = num * 0.5f;
             Room()->m_WindTime += Room()->m_WindSpeed;
             if (Room()->m_WindWidth * 2.0f + delay < Room()->m_WindTime) {

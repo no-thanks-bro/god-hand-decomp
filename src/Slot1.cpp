@@ -29,12 +29,12 @@ Slot1::Slot1() : m_Flag(0) {
     m_TestPatt = 0;
 }
 
-void Slot1::Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pattL, objScroll *reelS, SlotReelBase::ePattId *pattS, objScroll *reelR,
-                       SlotReelBase::ePattId *pattR, u16 pattNum, objScroll *stick) {
-    if (reelL && reelS && reelR && pattL && pattS && pattR && stick && pattNum <= SlotReelBase::PATT_MAX) {
-        m_Reel[REEL_L].initialize(reelL, pattL, pattNum);
-        m_Reel[REEL_S].initialize(reelS, pattS, pattNum);
-        m_Reel[REEL_R].initialize(reelR, pattR, pattNum);
+void Slot1::Initialize(u16 atNo, objScroll *reelL, SlotReelBase::ePattId *pPattL, objScroll *reelS, SlotReelBase::ePattId *pPattS, objScroll *reelR,
+                       SlotReelBase::ePattId *pPattR, u16 pattNum, objScroll *stick) {
+    if (reelL && reelS && reelR && pPattL && pPattS && pPattR && stick && pattNum <= SlotReelBase::PATT_MAX) {
+        m_Reel[REEL_L].initialize(reelL, pPattL, pattNum);
+        m_Reel[REEL_S].initialize(reelS, pPattS, pattNum);
+        m_Reel[REEL_R].initialize(reelR, pPattR, pattNum);
         m_Stick.initialize(stick);
         m_AtNo = atNo;
         setDisp(false);
@@ -297,9 +297,9 @@ void Slot1::moveStart() {
         break;
     case START_REEL_S:
         if (countDown()) {
-            SlotReelBase *reel = &m_Reel[REEL_S];
+            SlotReelBase *pReel = &m_Reel[REEL_S];
             if (bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_READY)) {
-                reel->setStep(SlotReelBase::STEP_START);
+                pReel->setStep(SlotReelBase::STEP_START);
             }
             m_Timer = 5;
             m_SubStep++;
@@ -307,9 +307,9 @@ void Slot1::moveStart() {
         break;
     case START_REEL_R:
         if (countDown()) {
-            SlotReelBase *reel = &m_Reel[REEL_R];
+            SlotReelBase *pReel = &m_Reel[REEL_R];
             if (bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_READY)) {
-                reel->setStep(SlotReelBase::STEP_START);
+                pReel->setStep(SlotReelBase::STEP_START);
             }
             m_SubStep++;
         }
@@ -424,9 +424,9 @@ void Slot1::moveRot() {
                     }
                 }
             }
-            SlotReelBase *reel = &m_Reel[REEL_L];
+            SlotReelBase *pReel = &m_Reel[REEL_L];
             if (bitTest(m_Reel[REEL_L].m_Flag, SlotReelBase::FLAG_ROT)) {
-                reel->setStep(SlotReelBase::STEP_STOP);
+                pReel->setStep(SlotReelBase::STEP_STOP);
             }
             setButton(REEL_L, true, false);
             Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
@@ -514,9 +514,9 @@ void Slot1::moveRot() {
                     }
                 }
             }
-            SlotReelBase *reel = &m_Reel[REEL_S];
+            SlotReelBase *pReel = &m_Reel[REEL_S];
             if (bitTest(m_Reel[REEL_S].m_Flag, SlotReelBase::FLAG_ROT)) {
-                reel->setStep(SlotReelBase::STEP_STOP);
+                pReel->setStep(SlotReelBase::STEP_STOP);
             }
             setButton(REEL_S, true, false);
             Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);
@@ -613,9 +613,9 @@ void Slot1::moveRot() {
                     }
                 }
             }
-            SlotReelBase *reel = &m_Reel[REEL_R];
+            SlotReelBase *pReel = &m_Reel[REEL_R];
             if (bitTest(m_Reel[REEL_R].m_Flag, SlotReelBase::FLAG_ROT)) {
-                reel->setStep(SlotReelBase::STEP_STOP);
+                pReel->setStep(SlotReelBase::STEP_STOP);
             }
             setButton(REEL_R, true, false);
             Snd.SeCall(SE_BLK_CORE, SE_NO_DECIDE, -1, -1, 0, 0);

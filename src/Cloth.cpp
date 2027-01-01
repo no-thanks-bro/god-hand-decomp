@@ -18,12 +18,12 @@ static inline f32 &Gravity() { return g_Gravity; }
 static inline f32 &AirDrag() { return g_AirDrag; }
 static inline f32 &ForceMax() { return g_ForceMax; }
 
-Cloth::Cloth(int divX, int divY, CLOTH_POINT *point, CLOTH_SPRING *spring, int springNum) : m_PushNum(0), m_pPoint(0), m_pSpring(0) {
+Cloth::Cloth(int divX, int divY, CLOTH_POINT *pPoint, CLOTH_SPRING *pSpring, int springNum) : m_PushNum(0), m_pPoint(0), m_pSpring(0) {
     m_DivX = divX;
     m_DivY = divY;
     m_SpringNum = springNum;
-    m_pPoint = point;
-    m_pSpring = spring;
+    m_pPoint = pPoint;
+    m_pSpring = pSpring;
 }
 
 Cloth::~Cloth() {
@@ -31,13 +31,13 @@ Cloth::~Cloth() {
     m_pPoint = 0;
 }
 
-void Cloth::init(u32 massSum, const CLOTH_POINT_DATA *point, int pointNum, const CLOTH_SPRING_DATA *spring, int springNum, f32 mass) {
+void Cloth::init(u32 massSum, const CLOTH_POINT_DATA *pPoint, int pointNum, const CLOTH_SPRING_DATA *pSpring, int springNum, f32 mass) {
     mass /= massSum;
-    for (int i = 0; i < pointNum; i++, point++) {
-        CLOTH_POINT &p = getPoint(point->m_X, point->m_Y);
-        p.m_Mass = point->m_Mass * mass;
+    for (int i = 0; i < pointNum; i++, pPoint++) {
+        CLOTH_POINT &p = getPoint(pPoint->m_X, pPoint->m_Y);
+        p.m_Mass = pPoint->m_Mass * mass;
         p.m_InvMass = 1.0f / p.m_Mass;
-        if (point->m_IsFix == 1) {
+        if (pPoint->m_IsFix == 1) {
             p.m_IsFix = 1;
         } else {
             p.m_IsFix = 0;
@@ -52,7 +52,7 @@ void Cloth::init(u32 massSum, const CLOTH_POINT_DATA *point, int pointNum, const
             p.m_Force.set(0.0f, 0.0f, 0.0f);
         }
     }
-    const CLOTH_SPRING_DATA *pData = spring;
+    const CLOTH_SPRING_DATA *pData = pSpring;
     int no = 0;
     for (int i = 0; i < springNum; pData++, no++, i++) {
         m_pSpring[no].m_pPoint[0] = &getPoint(pData->m_X0, pData->m_Y0);
@@ -101,18 +101,18 @@ void Cloth::calcForce() {
             }
         }
     }
-    CLOTH_SPRING *spring = m_pSpring;
-    for (int i = 0; i < m_SpringNum; i++, spring++) {
-        cVec diff = spring->m_pPoint[0]->m_Pos - spring->m_pPoint[1]->m_Pos;
-        cVec speed = spring->m_pPoint[0]->m_Speed - spring->m_pPoint[1]->m_Speed;
+    CLOTH_SPRING *pSpring = m_pSpring;
+    for (int i = 0; i < m_SpringNum; i++, pSpring++) {
+        cVec diff = pSpring->m_pPoint[0]->m_Pos - pSpring->m_pPoint[1]->m_Pos;
+        cVec speed = pSpring->m_pPoint[0]->m_Speed - pSpring->m_pPoint[1]->m_Speed;
         f32 length = diff.magnitude();
-        cVec force = diff / length * -((length - spring->m_Length) * spring->m_Power + speed.dot(diff) / length * spring->m_Damping);
+        cVec force = diff / length * -((length - pSpring->m_Length) * pSpring->m_Power + speed.dot(diff) / length * pSpring->m_Damping);
         cVec back(-force.x, -force.y, -force.z);
-        if (!spring->m_pPoint[0]->m_IsFix) {
-            spring->m_pPoint[0]->m_Force += force;
+        if (!pSpring->m_pPoint[0]->m_IsFix) {
+            pSpring->m_pPoint[0]->m_Force += force;
         }
-        if (!spring->m_pPoint[1]->m_IsFix) {
-            spring->m_pPoint[1]->m_Force += back;
+        if (!pSpring->m_pPoint[1]->m_IsFix) {
+            pSpring->m_pPoint[1]->m_Force += back;
         }
     }
     for (int y = 0; y <= m_DivY; y++) {
@@ -131,20 +131,20 @@ void Cloth::hitCapsule(const cVec &pos, f32 radius, f32 height) {
     if (m_PushNum >= PUSH_MAX) {
         return;
     }
-    CLOTH_SPRING *spring = m_pSpring;
-    for (int i = 0; i < m_SpringNum; i++, spring++) {
-        if (spring->m_IsHit) {
+    CLOTH_SPRING *pSpring = m_pSpring;
+    for (int i = 0; i < m_SpringNum; i++, pSpring++) {
+        if (pSpring->m_IsHit) {
             cVec own;
             cVec other;
-            LineGetNearestPos(spring->m_pPoint[0]->m_Pos, spring->m_pPoint[1]->m_Pos, pos, pos + cVec(0.0f, height, 0.0f), own, other);
+            LineGetNearestPos(pSpring->m_pPoint[0]->m_Pos, pSpring->m_pPoint[1]->m_Pos, pos, pos + cVec(0.0f, height, 0.0f), own, other);
             cVec diff = own - other;
             f32 sq = diff.magnitudeSq();
             if (sq < radius * radius && m_PushNum + 1 < PUSH_MAX) {
                 diff = diff.normalize() * (radius - sqrtf(sq));
-                m_Push[m_PushNum].m_pPoint = spring->m_pPoint[0];
+                m_Push[m_PushNum].m_pPoint = pSpring->m_pPoint[0];
                 m_Push[m_PushNum].m_Move = diff;
                 m_PushNum++;
-                m_Push[m_PushNum].m_pPoint = spring->m_pPoint[1];
+                m_Push[m_PushNum].m_pPoint = pSpring->m_pPoint[1];
                 m_Push[m_PushNum].m_Move = diff;
                 m_PushNum++;
             }
@@ -156,19 +156,19 @@ void Cloth::hitBall(const cVec &pos, f32 radius) {
     if (m_PushNum >= PUSH_MAX) {
         return;
     }
-    CLOTH_SPRING *spring = m_pSpring;
-    for (int i = 0; i < m_SpringNum; i++, spring++) {
-        if (spring->m_IsHit && m_PushNum + 1 < PUSH_MAX) {
+    CLOTH_SPRING *pSpring = m_pSpring;
+    for (int i = 0; i < m_SpringNum; i++, pSpring++) {
+        if (pSpring->m_IsHit && m_PushNum + 1 < PUSH_MAX) {
             cVec diff;
-            if (LineSphere(spring->m_pPoint[0]->m_Pos, spring->m_pPoint[1]->m_Pos, pos, radius, &diff)) {
+            if (LineSphere(pSpring->m_pPoint[0]->m_Pos, pSpring->m_pPoint[1]->m_Pos, pos, radius, &diff)) {
                 diff -= pos;
                 f32 length = sqrtf(diff.magnitudeSq());
                 diff = diff.normalize();
                 diff = diff * (radius - length);
-                m_Push[m_PushNum].m_pPoint = spring->m_pPoint[0];
+                m_Push[m_PushNum].m_pPoint = pSpring->m_pPoint[0];
                 m_Push[m_PushNum].m_Move = diff;
                 m_PushNum++;
-                m_Push[m_PushNum].m_pPoint = spring->m_pPoint[1];
+                m_Push[m_PushNum].m_pPoint = pSpring->m_pPoint[1];
                 m_Push[m_PushNum].m_Move = diff;
                 m_PushNum++;
             }

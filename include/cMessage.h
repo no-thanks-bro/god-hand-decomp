@@ -77,7 +77,7 @@ public:
     MessScript *searchMessNo(u16 no);
     void closeGroup(u8 group);
     MessScript *newWork(s16 priority);          /* 0: all are in use */
-    MessScript *deleteWork(MessScript *mess);   /* the one behind it */
+    MessScript *deleteWork(MessScript *pMess);   /* the one behind it */
     void clearCamKeep();
     void move();
     void draw();
@@ -161,31 +161,31 @@ public:
     void setFlag(int flag, int on);
     void draw(f32 *pW, f32 *pH);
 
-    const u16 *drawLetter(MESS_FONT_ENV *env);
-    const u16 *drawLetter(f32 x, f32 y, const u16 *text, const u16 *code, const u16 *ruby, MESS_FONT_ENV *env, int time);
-    void drawMessage(u16 no, MESS_FONT_ENV *env, f32 x, f32 y, int time);
-    void drawCode(MESS_FONT_ENV *env);
+    const u16 *drawLetter(MESS_FONT_ENV *pEnv);
+    const u16 *drawLetter(f32 x, f32 y, const u16 *text, const u16 *code, const u16 *ruby, MESS_FONT_ENV *pEnv, int time);
+    void drawMessage(u16 no, MESS_FONT_ENV *pEnv, f32 x, f32 y, int time);
+    void drawCode(MESS_FONT_ENV *pEnv);
     void drawSelect();
-    void drawNumber(MESS_FONT_ENV *env);
-    void drawScrollMess(MESS_FONT_ENV *env);
-    void initEnv(MESS_FONT_ENV *env);
-    int setEnvCode(const u16 *code, MESS_FONT_ENV *env); /* 0: the code changes nothing of the look */
+    void drawNumber(MESS_FONT_ENV *pEnv);
+    void drawScrollMess(MESS_FONT_ENV *pEnv);
+    void initEnv(MESS_FONT_ENV *pEnv);
+    int setEnvCode(const u16 *code, MESS_FONT_ENV *pEnv); /* 0: the code changes nothing of the look */
     void getTextSize(const u16 *code, f32 *pW, f32 *pH);
-    const u16 *getLineSize(const u16 *code, MESS_FONT_ENV *env, f32 *pW, f32 *pH); /* the code that ends the line */
-    const u16 *getLineScale(const u16 *code, MESS_FONT_ENV *env, f32 *pScale); /* the one of the highest letter */
-    f32 getCodeWidth(const u16 *code, MESS_FONT_ENV *env);
-    f32 getCodeHeight(const u16 *code, MESS_FONT_ENV *env);
-    f32 getCodeLetterHeight(const u16 *code, MESS_FONT_ENV *env);
-    f32 getNumberWidth(int no, MESS_FONT_ENV *env);
+    const u16 *getLineSize(const u16 *code, MESS_FONT_ENV *pEnv, f32 *pW, f32 *pH); /* the code that ends the line */
+    const u16 *getLineScale(const u16 *code, MESS_FONT_ENV *pEnv, f32 *pScale); /* the one of the highest letter */
+    f32 getCodeWidth(const u16 *code, MESS_FONT_ENV *pEnv);
+    f32 getCodeHeight(const u16 *code, MESS_FONT_ENV *pEnv);
+    f32 getCodeLetterHeight(const u16 *code, MESS_FONT_ENV *pEnv);
+    f32 getNumberWidth(int no, MESS_FONT_ENV *pEnv);
     int isDigit(const u16 *code);
-    f32 getNumberHeight(int no, MESS_FONT_ENV *env);
-    f32 getMessageWidth(u16 no, MESS_FONT_ENV *env);
-    f32 getMessageHeight(u16 no, MESS_FONT_ENV *env);
+    f32 getNumberHeight(int no, MESS_FONT_ENV *pEnv);
+    f32 getMessageWidth(u16 no, MESS_FONT_ENV *pEnv);
+    f32 getMessageHeight(u16 no, MESS_FONT_ENV *pEnv);
     int getNumber(const u16 *code);
     u16 getScrollMessNo();
 
-    f32 getScaleX(const MESS_FONT_ENV *env) const { return env->m_Scale * m_BaseScaleX * m_ScaleX; }
-    f32 getScaleY(const MESS_FONT_ENV *env) const { return env->m_Scale * m_BaseScaleY * m_ScaleY; }
+    f32 getScaleX(const MESS_FONT_ENV *pEnv) const { return pEnv->m_Scale * m_BaseScaleX * m_ScaleX; }
+    f32 getScaleY(const MESS_FONT_ENV *pEnv) const { return pEnv->m_Scale * m_BaseScaleY * m_ScaleY; }
 
     int m_Flag;                  /* 0x00 */
     const u16 *m_pText;          /* 0x04 */

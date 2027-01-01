@@ -493,11 +493,11 @@ void MessScript::readLetter() {
 }
 
 /* GUESS: the name; the last voice gets the number, the others move up */
-inline void pushVoice(MessScript *mess, int no) {
+inline void pushVoice(MessScript *pMess, int no) {
     for (u32 i = 0; i < MessScript::VOICE_NUM - 1; i++) {
-        mess->m_VoiceQueue[i] = mess->m_VoiceQueue[i + 1];
+        pMess->m_VoiceQueue[i] = pMess->m_VoiceQueue[i + 1];
     }
-    mess->m_VoiceQueue[MessScript::VOICE_NUM - 1] = no;
+    pMess->m_VoiceQueue[MessScript::VOICE_NUM - 1] = no;
 }
 
 void MessScript::playVoice() {

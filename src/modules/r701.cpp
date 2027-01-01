@@ -121,11 +121,11 @@ static void taskNextRoom();
 void R701Init() {
     Room() = new cR701;
     g_RoomSave.getFree(FREE_ADD_ON) = 0;
-    cOm5a *door = (cOm5a *)objbaseArray.SearchOM("om5a");
-    if (door) {
-        door->setOpenType(cOm5a::OPEN_TYPE_1);
+    cOm5a *pDoor = (cOm5a *)objbaseArray.SearchOM("om5a");
+    if (pDoor) {
+        pDoor->setOpenType(cOm5a::OPEN_TYPE_1);
         if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_DOOR) {
-            door->setOpenFix();
+            pDoor->setOpenFix();
         }
     }
     cEmWrap em0(1);
@@ -135,9 +135,9 @@ void R701Init() {
     cVec escPos;
     g_SceAt.getCenterPos(AT_RUNNER, escPos);
     cEmWrap em2(0);
-    cEma2 *runner = (cEma2 *)g_EmManage.GetEm(em2.m_No);
-    if (runner) {
-        runner->SetEscPos(escPos);
+    cEma2 *pRunner = (cEma2 *)g_EmManage.GetEm(em2.m_No);
+    if (pRunner) {
+        pRunner->SetEscPos(escPos);
     }
     g_SceAt.AtDataSet_exec(AT_EM, -1, (void *)taskEm, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_CARD_DOOR, -1, (void *)taskCardDoor, 0, AREA_TRG_NONE);
@@ -331,15 +331,15 @@ static void taskDoor() {
     cEmWrap em0(3);
     cEmWrap em1(7);
     cEmWrap em2(8);
-    cOm5a *door = (cOm5a *)objbaseArray.SearchOM("om5a");
-    if (!door) {
+    cOm5a *pDoor = (cOm5a *)objbaseArray.SearchOM("om5a");
+    if (!pDoor) {
         g_EmSet.setEm(em0.m_No);
         g_EmSet.setEm(em1.m_No);
         g_EmSet.setEm(em2.m_No);
         Sce()->exit();
         return;
     }
-    while (!door->isActive()) {
+    while (!pDoor->isActive()) {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_DOOR;

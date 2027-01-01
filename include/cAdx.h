@@ -44,8 +44,8 @@ enum {
 struct ADX_WORK {
     int create(int rate, int time, int mem, int srd);
     void release();
-    int standby(int afs, SDE_LONG_TBL *tbl, void *pMem, int srd);
-    int play(int afs, SDE_LONG_TBL *tbl, void *pMem, int srd);
+    int standby(int afs, SDE_LONG_TBL *pTbl, void *pMem, int srd);
+    int play(int afs, SDE_LONG_TBL *pTbl, void *pMem, int srd);
     void stop();
     void pause();
     void pauseOff();
@@ -80,8 +80,8 @@ struct AIX_WORK {
 
     int create(int rate, int time, int trk);
     void release();
-    int standby(int afs, SDE_LONG_TBL *tbl);
-    int play(int afs, SDE_LONG_TBL *tbl);
+    int standby(int afs, SDE_LONG_TBL *pTbl);
+    int play(int afs, SDE_LONG_TBL *pTbl);
     void stop();
     void pause();
     void pauseOff();

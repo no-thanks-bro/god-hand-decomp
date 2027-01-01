@@ -71,10 +71,10 @@ static void taskBattle() {
         SaveManager()->setCheckPoint(false, 0, 0);
     }
     displayScrollLayer(LAYER_CLEAR, false);
-    cModel *lamp = (cModel *)scrArray.SearchScroll("EV_lamp");
-    if (lamp) {
-        lamp->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
-        lamp->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+    cModel *pLamp = (cModel *)scrArray.SearchScroll("EV_lamp");
+    if (pLamp) {
+        pLamp->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
+        pLamp->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
     cEmWrap em(0);
     em.setDropItem(OBJ_ID_ITEM_GOLD_3D2);
@@ -83,10 +83,10 @@ static void taskBattle() {
     }
     Snd.SetBgmState(BGM_STATE_0);
     displayScrollLayer(LAYER_CLEAR, true);
-    lamp = (cModel *)scrArray.SearchScroll("EV_lamp");
-    if (lamp) {
-        lamp->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
-        lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+    pLamp = (cModel *)scrArray.SearchScroll("EV_lamp");
+    if (pLamp) {
+        pLamp->getMeshPtr(0)->m_Flag &= ~MESH::NO_DISP;
+        pLamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
     g_SceAt.AtDataReset(g_SceAt.getJumpPointAt(JUMP_DOOR));

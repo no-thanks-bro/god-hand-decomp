@@ -16,13 +16,13 @@ void cMessage::systemInit() {
 void cMessage::roomInit() {
     MESS_DATA *pData = (MESS_DATA *)SearchData(Sys.m_pRoomData, "MSD", Sys.m_Language);
     getMessage()->m_pData[DATA_ROOM] = pData;
-    MessScript *mess = m_Mess;
+    MessScript *pMess = m_Mess;
     for (int i = 0; i < MESS_NUM - 1; i++) {
-        MessScript *pNext = mess + 1;
-        mess->link(0, pNext, 0, 0);
-        mess = pNext;
+        MessScript *pNext = pMess + 1;
+        pMess->link(0, pNext, 0, 0);
+        pMess = pNext;
     }
-    mess->link(0, 0, 0, 0);
+    pMess->link(0, 0, 0, 0);
     m_NextId = 1;
     m_pFree = m_Mess;
     m_pTop = 0;
@@ -52,68 +52,68 @@ u16 cMessage::getMessNo(u16 kind, u16 no) {
 
 int cMessage::create(u32 no, cObj *pObj, u8 group, s16 priority) {
     closeGroup(group);
-    MessScript *mess = newWork(priority);
-    if (mess == 0) {
+    MessScript *pMess = newWork(priority);
+    if (pMess == 0) {
         return MESS_NONE;
     }
-    mess->init(no, group, pObj);
-    return mess->m_Id;
+    pMess->init(no, group, pObj);
+    return pMess->m_Id;
 }
 
 int cMessage::deleteWorkId(u16 id) {
-    MessScript *mess = (MessScript *)searchWorkId(id);
-    if (mess == 0) {
+    MessScript *pMess = (MessScript *)searchWorkId(id);
+    if (pMess == 0) {
         return 0;
     }
-    deleteWork(mess);
+    deleteWork(pMess);
     return 1;
 }
 
 int cMessage::deleteMessNo(u16 no) {
-    MessScript *mess = searchMessNo(no);
-    if (mess == 0) {
+    MessScript *pMess = searchMessNo(no);
+    if (pMess == 0) {
         return 0;
     }
-    deleteWork(mess);
+    deleteWork(pMess);
     return 1;
 }
 
 void cMessage::deleteAll() {
-    for (MessScript *mess = m_pTop; mess;) {
-        mess = deleteWork(mess);
+    for (MessScript *pMess = m_pTop; pMess;) {
+        pMess = deleteWork(pMess);
     }
 }
 
 void cMessage::closeAll() {
-    for (MessScript *mess = m_pTop; mess; mess = mess->m_pNext) {
-        mess->startClose();
+    for (MessScript *pMess = m_pTop; pMess; pMess = pMess->m_pNext) {
+        pMess->startClose();
     }
 }
 
 int cMessage::searchWorkId(u16 id) const {
-    for (MessScript *mess = m_pTop; mess; mess = mess->m_pNext) {
-        if (mess->m_Id == id) {
-            return (int)mess;
+    for (MessScript *pMess = m_pTop; pMess; pMess = pMess->m_pNext) {
+        if (pMess->m_Id == id) {
+            return (int)pMess;
         }
     }
     return 0;
 }
 
 MessScript *cMessage::searchMessNo(u16 no) {
-    for (MessScript *mess = m_pTop; mess; mess = mess->m_pNext) {
-        if (mess->m_No == no) {
-            return mess;
+    for (MessScript *pMess = m_pTop; pMess; pMess = pMess->m_pNext) {
+        if (pMess->m_No == no) {
+            return pMess;
         }
     }
     return 0;
 }
 
 int cMessage::closeMessNo(u16 no) {
-    MessScript *mess = searchMessNo(no);
-    if (mess == 0) {
+    MessScript *pMess = searchMessNo(no);
+    if (pMess == 0) {
         return 0;
     }
-    mess->startClose();
+    pMess->startClose();
     return 1;
 }
 
@@ -123,8 +123,8 @@ bool cMessage::ckMessage(u16 no) {
 
 int cMessage::getWorkNum(u8 group) {
     int num = 0;
-    for (MessScript *mess = m_pTop; mess; mess = mess->m_pNext) {
-        if (mess->m_Group == group) {
+    for (MessScript *pMess = m_pTop; pMess; pMess = pMess->m_pNext) {
+        if (pMess->m_Group == group) {
             num++;
         }
     }
@@ -132,20 +132,20 @@ int cMessage::getWorkNum(u8 group) {
 }
 
 void cMessage::closeGroup(u8 group) {
-    for (MessScript *mess = m_pTop; mess; mess = mess->m_pNext) {
-        if (mess->m_Group == group) {
-            mess->startClose();
+    for (MessScript *pMess = m_pTop; pMess; pMess = pMess->m_pNext) {
+        if (pMess->m_Group == group) {
+            pMess->startClose();
         }
     }
 }
 
 MessScript *cMessage::newWork(s16 priority) {
-    MessScript *mess = m_pFree;
-    if (mess == 0) {
+    MessScript *pMess = m_pFree;
+    if (pMess == 0) {
         return 0;
     }
-    m_pFree = mess->unlink();
-    mess->clear();
+    m_pFree = pMess->unlink();
+    pMess->clear();
     MessScript *pPrev = 0;
     MessScript *pNext;
     for (pNext = m_pTop; pNext; pNext = pNext->m_pNext) {
@@ -158,21 +158,21 @@ MessScript *cMessage::newWork(s16 priority) {
     if (m_NextId == MESS_NONE) {
         m_NextId = 0;
     }
-    mess->link(pPrev, pNext, priority, m_NextId);
+    pMess->link(pPrev, pNext, priority, m_NextId);
     if (pPrev == 0) {
-        m_pTop = mess;
+        m_pTop = pMess;
     }
-    return mess;
+    return pMess;
 }
 
-MessScript *cMessage::deleteWork(MessScript *mess) {
-    if (mess->m_pPrev == 0) {
-        m_pTop = mess->m_pNext;
+MessScript *cMessage::deleteWork(MessScript *pMess) {
+    if (pMess->m_pPrev == 0) {
+        m_pTop = pMess->m_pNext;
     }
-    mess->end();
-    MessScript *pNext = mess->unlink();
-    mess->link(0, m_pFree, 0, 0);
-    m_pFree = mess;
+    pMess->end();
+    MessScript *pNext = pMess->unlink();
+    pMess->link(0, m_pFree, 0, 0);
+    m_pFree = pMess;
     return pNext;
 }
 
@@ -188,19 +188,19 @@ void cMessage::move() {
     if (Sys.m_StopFlag[0] & cSys::STOPFLAG_MESSAGE) {
         return;
     }
-    MessScript *mess = m_pTop;
-    while (mess) {
-        mess->move();
-        if (mess->isEnd()) {
-            mess = deleteWork(mess);
+    MessScript *pMess = m_pTop;
+    while (pMess) {
+        pMess->move();
+        if (pMess->isEnd()) {
+            pMess = deleteWork(pMess);
         } else {
-            mess = mess->m_pNext;
+            pMess = pMess->m_pNext;
         }
     }
 }
 
 void cMessage::draw() {
-    for (MessScript *mess = m_pTop; mess; mess = mess->m_pNext) {
-        mess->draw();
+    for (MessScript *pMess = m_pTop; pMess; pMess = pMess->m_pNext) {
+        pMess->draw();
     }
 }

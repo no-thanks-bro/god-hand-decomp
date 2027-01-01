@@ -239,9 +239,9 @@ void R700Init() {
         for (i = 0; i < PILLAR_NUM; i++) {
             if (i != g_RoomSave.getFree(FREE_PILLAR_1) && i != g_RoomSave.getFree(FREE_PILLAR_2)) {
                 bitOnTop(&flag, i);
-                cOl0e *pillar = (cOl0e *)objbaseArray.SearchOM(PillarName[i]);
-                if (pillar) {
-                    pillar->setFake(true);
+                cOl0e *pPillar = (cOl0e *)objbaseArray.SearchOM(PillarName[i]);
+                if (pPillar) {
+                    pPillar->setFake(true);
                 }
             }
         }
@@ -250,9 +250,9 @@ void R700Init() {
         g_SceAt.SetEnable(AT_MESS);
     } else {
         for (i = 0; i < PILLAR_NUM; i++) {
-            cOl0e *pillar = (cOl0e *)objbaseArray.SearchOM(PillarName[i]);
-            if (pillar) {
-                pillar->setFake(true);
+            cOl0e *pPillar = (cOl0e *)objbaseArray.SearchOM(PillarName[i]);
+            if (pPillar) {
+                pPillar->setFake(true);
             }
         }
         g_SceAt.SetEnable(AT_LIGHT);
@@ -406,9 +406,9 @@ static void taskBoss() {
         Sce()->waitEventStartOk();
         Event.playStartWait(0x7B);
     } else {
-        cOmBase *pillar = objbaseArray.SearchOM(PillarName[no]);
-        if (pillar) {
-            ReleaseObj(pillar);
+        cOmBase *pPillar = objbaseArray.SearchOM(PillarName[no]);
+        if (pPillar) {
+            ReleaseObj(pPillar);
         }
         step = 4;
         bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
@@ -424,9 +424,9 @@ static void taskBoss() {
             step++;
             break;
         case 1: {
-            cOmBase *pillar = objbaseArray.SearchOM(PillarName[no]);
-            if (pillar) {
-                ReleaseObj(pillar);
+            cOmBase *pPillar = objbaseArray.SearchOM(PillarName[no]);
+            if (pPillar) {
+                ReleaseObj(pPillar);
             }
             bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
             bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
@@ -506,9 +506,9 @@ static void taskLight() {
         switch (step) {
         case 0:
             if (Fade.isEnd()) {
-                cOmBase *pillar = objbaseArray.SearchOM(PillarName[no]);
-                if (pillar) {
-                    ReleaseObj(pillar);
+                cOmBase *pPillar = objbaseArray.SearchOM(PillarName[no]);
+                if (pPillar) {
+                    ReleaseObj(pPillar);
                 }
                 bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_ADD_EM);
                 bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_NO_PILLAR);
@@ -611,9 +611,9 @@ static void taskLight() {
 /* the scenery for the battle at a pillar in place of the whole field */
 static void setBossScene(int no) {
     for (int i = 0; i < PILLAR_NUM; i++) {
-        cOmBase *pillar = objbaseArray.SearchOM(PillarName[i]);
-        if (pillar) {
-            pillar->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        cOmBase *pPillar = objbaseArray.SearchOM(PillarName[i]);
+        if (pPillar) {
+            pPillar->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
     }
     displayScrollLayer(LAYER_FIELD, false);
@@ -634,9 +634,9 @@ static void setBossScene(int no) {
 /* the whole field again */
 static void resetBossScene(int no) {
     for (int i = 0; i < PILLAR_NUM; i++) {
-        cOmBase *pillar = objbaseArray.SearchOM(PillarName[i]);
-        if (pillar) {
-            pillar->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+        cOmBase *pPillar = objbaseArray.SearchOM(PillarName[i]);
+        if (pPillar) {
+            pPillar->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
         }
     }
     displayScrollLayer(LAYER_FIELD, true);
@@ -697,10 +697,10 @@ static void taskEm() {
     cEmWrap em0(5);
     cEmWrap em1(7);
     cEmWrap em2(8);
-    cEmWrap *ems[] = {&em0, &em1, &em2};
+    cEmWrap *pEms[] = {&em0, &em1, &em2};
     for (u32 i = 0; i < 3; i++) {
-        g_EmSet.setEm(ems[i]->m_No);
-        ems[i]->StartAction();
+        g_EmSet.setEm(pEms[i]->m_No);
+        pEms[i]->StartAction();
     }
     g_SceAt.SetDisable(AT_EM);
     Sce()->exit();

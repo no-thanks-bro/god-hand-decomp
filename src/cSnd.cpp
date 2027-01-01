@@ -568,9 +568,9 @@ void cSnd::SetSescr(u32 *data) {
     do {
         cSescr *pNext = p->m_pNext;
         p->m_pNext = 0;
-        cSescr *top = m_pSescrTop;
+        cSescr *pTop = m_pSescrTop;
         m_pSescrTop = p;
-        p->m_pNext = top;
+        p->m_pNext = pTop;
         p->m_IsPause = 0;
         p->m_State = cSescr::STATE_WAIT;
         p->m_SeId = 0;
@@ -895,10 +895,10 @@ cSe *cSnd::SearchSe(eSndId id) {
     return 0;
 }
 
-cSe *cSnd::SearchSe(cSe *except, s16 blk, s16 no, int how, int time) {
-    cSe *oldest = 0;
+cSe *cSnd::SearchSe(cSe *pExcept, s16 blk, s16 no, int how, int time) {
+    cSe *pOldest = 0;
     for (cSe *p = m_pSeTop; p; p = p->m_pNext) {
-        if (p->m_Blk == blk && p->m_No == no && p != except) {
+        if (p->m_Blk == blk && p->m_No == no && p != pExcept) {
             switch (how) {
             case SEARCH_WAIT:
                 if (p->IsPlay() != 1) {
@@ -912,15 +912,15 @@ cSe *cSnd::SearchSe(cSe *except, s16 blk, s16 no, int how, int time) {
                 break;
             case SEARCH_OLDEST:
                 if (p->m_Time <= time) {
-                    if (!oldest || p->m_Time < oldest->m_Time) {
-                        oldest = p;
+                    if (!pOldest || p->m_Time < pOldest->m_Time) {
+                        pOldest = p;
                     }
                 }
                 break;
             }
         }
     }
-    return oldest;
+    return pOldest;
 }
 
 int cSnd::GetFreeDataNo() {

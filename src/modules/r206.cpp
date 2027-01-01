@@ -97,7 +97,7 @@ static void taskEmEnd();
 static void setCheckPointAt(cVec pos, cVec ang);
 
 void R206Init() {
-    cOmBase *gate;
+    cOmBase *pGate;
 
     Room() = new cR206;
     g_SceAt.AtDataSet_exec(AT_EM_ON, -1, (void *)taskEmOn, 0, AREA_TRG_NONE);
@@ -114,33 +114,33 @@ void R206Init() {
         g_SceAt.SetDisable(AT_EM_END);
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GATE)) {
-        gate = objbaseArray.SearchOM("gate_01");
-        if (gate) {
-            bitOn(gate->m_OmFlag, cOmBase::OM_FLAG_CALC_ALWAYS);
+        pGate = objbaseArray.SearchOM("gate_01");
+        if (pGate) {
+            bitOn(pGate->m_OmFlag, cOmBase::OM_FLAG_CALC_ALWAYS);
         }
         Sce()->taskExec(taskGate, -1);
     } else {
-        gate = objbaseArray.SearchOM("gate_01");
-        if (gate) {
-            gate->setScrSollEnable(false);
-            bitOn(gate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
-            ReleaseObj(gate);
+        pGate = objbaseArray.SearchOM("gate_01");
+        if (pGate) {
+            pGate->setScrSollEnable(false);
+            bitOn(pGate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
+            ReleaseObj(pGate);
         }
     }
-    cOm5f *door = (cOm5f *)objbaseArray.SearchOM("door_1");
-    cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("lever_1");
-    if (lever && door) {
-        lever->setCloseFix();
-        lever->connectDoor(door);
+    cOm5f *pDoor = (cOm5f *)objbaseArray.SearchOM("door_1");
+    cOm4f *pLever = (cOm4f *)objbaseArray.SearchOM("lever_1");
+    if (pLever && pDoor) {
+        pLever->setCloseFix();
+        pLever->connectDoor(pDoor);
     }
-    cOmBase *switch0 = objbaseArray.SearchOM("sw_1");
-    Room()->m_pSwitch[0] = switch0;
-    cOmBase *switch1 = objbaseArray.SearchOM("sw_2");
-    Room()->m_pSwitch[1] = switch1;
-    cOm5e *statue0 = (cOm5e *)objbaseArray.SearchOM("st_1");
-    Room()->m_pStatue[0] = statue0;
-    cOm5e *statue1 = (cOm5e *)objbaseArray.SearchOM("st_2");
-    Room()->m_pStatue[1] = statue1;
+    cOmBase *pSwitch0 = objbaseArray.SearchOM("sw_1");
+    Room()->m_pSwitch[0] = pSwitch0;
+    cOmBase *pSwitch1 = objbaseArray.SearchOM("sw_2");
+    Room()->m_pSwitch[1] = pSwitch1;
+    cOm5e *pStatue0 = (cOm5e *)objbaseArray.SearchOM("st_1");
+    Room()->m_pStatue[0] = pStatue0;
+    cOm5e *pStatue1 = (cOm5e *)objbaseArray.SearchOM("st_2");
+    Room()->m_pStatue[1] = pStatue1;
     if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GATE) {
         if (Room()->m_pSwitch[0]) {
             Room()->m_pSwitch[0]->m_pPos->y = -0.2f;
@@ -186,12 +186,12 @@ static void taskAddEm() {
 static void taskGoto() {
     cEmWrap em0(6);
     cEmWrap em1(23);
-    cEmWrap *ems[] = {&em0, &em1};
+    cEmWrap *pEms[] = {&em0, &em1};
     int timer = 0;
     while ((u32)g_RoomSave.getFree(FREE_GOTO_NUM) < GOTO_NUM) {
         if (timer-- < 0) {
-            if (!ems[g_RoomSave.getFree(FREE_GOTO_NUM)]->CkActive()) {
-                ems[g_RoomSave.getFree(FREE_GOTO_NUM)]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+            if (!pEms[g_RoomSave.getFree(FREE_GOTO_NUM)]->CkActive()) {
+                pEms[g_RoomSave.getFree(FREE_GOTO_NUM)]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             }
             g_RoomSave.getFree(FREE_GOTO_NUM)++;
             timer = 900;
@@ -206,7 +206,7 @@ static void taskGate() {
     cEmWrap em0(0);
     cEmWrap em1(1);
     cEmWrap em2(2);
-    cEmWrap *ems[] = {&em0, &em1, &em2};
+    cEmWrap *pEms[] = {&em0, &em1, &em2};
     cVec pos1 = SwitchPos1;
     cVec pos0 = SwitchPos0;
     if (g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_GATE) {
@@ -252,9 +252,9 @@ static void taskGate() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_GATE;
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A01");
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
-        ems[i]->setSuspend(false);
-        ems[i]->setAlphaMode(false);
+    for (u32 i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+        pEms[i]->setSuspend(false);
+        pEms[i]->setAlphaMode(false);
     }
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_SLIDE, -1, -1, 0, 0);
     Sce()->taskExec((void *)taskOpenGate, 0, -1);
@@ -273,19 +273,19 @@ static void taskGate() {
 
 /* the camera shows the door that the lever opened */
 static void taskLever() {
-    cOm5f *door = (cOm5f *)objbaseArray.SearchOM("door_1");
-    cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("lever_1");
-    if (lever && door) {
-        lever->setCloseFix();
-        lever->connectDoor(door);
+    cOm5f *pDoor = (cOm5f *)objbaseArray.SearchOM("door_1");
+    cOm4f *pLever = (cOm4f *)objbaseArray.SearchOM("lever_1");
+    if (pLever && pDoor) {
+        pLever->setCloseFix();
+        pLever->connectDoor(pDoor);
     }
-    if (!lever || !door) {
+    if (!pLever || !pDoor) {
         Sce()->exit();
     }
-    while (!lever->isOpen()) {
+    while (!pLever->isOpen()) {
         Sce()->sleep(1);
     }
-    lever->setLock(true);
+    pLever->setLock(true);
     while (!Sce()->isEventStartOk()) {
         Sce()->sleep(1);
     }
@@ -294,7 +294,7 @@ static void taskLever() {
     Sce()->setCam("A02");
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    door->m_ModelFlag = cModel::MODEL_NO_CLIP_OUT;
+    pDoor->m_ModelFlag = cModel::MODEL_NO_CLIP_OUT;
     Sce()->exit();
 }
 
@@ -326,28 +326,28 @@ static void taskSetEm() {
 
 /* the two halves of the gate go apart */
 static void taskOpenGate() {
-    cOmBase *gate = objbaseArray.SearchOM("gate_01");
+    cOmBase *pGate = objbaseArray.SearchOM("gate_01");
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_SLIDE, -1, -1, 0, 0);
-    if (gate) {
-        gate->setScrSollEnable(false);
-        if (gate->getParts(0) && gate->getParts(1)) {
-            bitOn(gate->getParts(0)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
-            bitOn(gate->getParts(1)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
-            bitOn(gate->m_OmFlag, cOmBase::OM_FLAG_CALC_ALWAYS);
-            f32 start = gate->getParts(1)->m_pPos->x;
+    if (pGate) {
+        pGate->setScrSollEnable(false);
+        if (pGate->getParts(0) && pGate->getParts(1)) {
+            bitOn(pGate->getParts(0)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+            bitOn(pGate->getParts(1)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);
+            bitOn(pGate->m_OmFlag, cOmBase::OM_FLAG_CALC_ALWAYS);
+            f32 start = pGate->getParts(1)->m_pPos->x;
             f32 speed = 0.1f;
             f32 limit = 5.0f;
             while (1) {
-                if (gate->getParts(1)->m_pPos->x - start > limit) {
+                if (pGate->getParts(1)->m_pPos->x - start > limit) {
                     break;
                 }
-                gate->getParts(0)->m_pPos->x -= speed;
-                gate->getParts(1)->m_pPos->x += speed;
+                pGate->getParts(0)->m_pPos->x -= speed;
+                pGate->getParts(1)->m_pPos->x += speed;
                 Sce()->sleep(1);
             }
         }
-        bitOn(gate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
-        ReleaseObj(gate);
+        bitOn(pGate->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
+        ReleaseObj(pGate);
     }
     Sce()->exit();
 }
@@ -358,9 +358,9 @@ static void setEmEnd() {
     cEmWrap em1(23);
     cEmWrap em2(24);
     cEmWrap em3(25);
-    cEmWrap *ems[] = {&em0, &em1, &em2, &em3};
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
-        g_EmSet.setEm(ems[i]->m_No);
+    cEmWrap *pEms[] = {&em0, &em1, &em2, &em3};
+    for (u32 i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+        g_EmSet.setEm(pEms[i]->m_No);
     }
 }
 
@@ -380,11 +380,11 @@ static int isStatueAt(u32 no, cVec pos, f32 radius) {
     if (no >= STATUE_NUM) {
         return 0;
     }
-    cOm5e *statue = Room()->m_pStatue[no];
-    if (statue->m_IsAir) {
+    cOm5e *pStatue = Room()->m_pStatue[no];
+    if (pStatue->m_IsAir) {
         return 0;
     }
-    cVec statuePos = statue->getWorldTranslation();
+    cVec statuePos = pStatue->getWorldTranslation();
     f32 limit = radius + 1.0f;
     f32 dx = pos.x - statuePos.x;
     f32 dz = pos.z - statuePos.z;

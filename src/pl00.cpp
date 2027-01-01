@@ -3917,25 +3917,25 @@ void pl00::R1_weaponThrow() {
     }
     if ((m_SeqFlag & SEQ_ATTACK1) && m_WorkI[0]) {
         m_WorkI[0] = 0;
-        cOmWeapon *sub = m_pWeapon->getSubWeapon();
-        if (sub) {
+        cOmWeapon *pSub = m_pWeapon->getSubWeapon();
+        if (pSub) {
             if (m_pWeapon->m_Id == OBJ_ID_OM90) {
-                cOmWeapon *arrow = (cOmWeapon *)CreateObj(OBJ_ID_OM7C, OBJ_ID_NONE);
-                if (arrow) {
+                cOmWeapon *pArrow = (cOmWeapon *)CreateObj(OBJ_ID_OM7C, OBJ_ID_NONE);
+                if (pArrow) {
                     cVec pos;
                     cVec rot;
-                    arrow->Initialize();
-                    *arrow->m_pPos = *m_pPos;
-                    arrow->m_PosOld = *m_pPos;
-                    arrow->m_Rot.set(0.0f, 0.0f, 0.0f);
+                    pArrow->Initialize();
+                    *pArrow->m_pPos = *m_pPos;
+                    pArrow->m_PosOld = *m_pPos;
+                    pArrow->m_Rot.set(0.0f, 0.0f, 0.0f);
                     pos.set(0.0f, 0.0f, 0.0f);
                     rot.set(0.0f, 0.0f, 0.0f);
-                    arrow->setParent(m_pWeapon, 2, pos, rot);
-                    throwWeapon(arrow);
+                    pArrow->setParent(m_pWeapon, 2, pos, rot);
+                    throwWeapon(pArrow);
                     SetEffect(eEffDataType_Core, eEffId_67, m_pWeapon, 0, -1, EFF_OWNER_SAME);
                 }
             } else {
-                throwWeapon(sub);
+                throwWeapon(pSub);
                 m_pWeapon->clearSubWeapon();
                 SetEffect(eEffDataType_Core, eEffId_67, m_pWeapon, 0, -1, EFF_OWNER_SAME);
             }
@@ -10547,10 +10547,10 @@ void pl00::moveAlpha() {
         return;
     }
     if (CamManager.isCk_CamClass(1)) {
-        cPlCamera *cam = &CamManager.m_PlCamera;
-        if (cam) {
-            if (cam->m_Mode == 1) {
-                cVec d = cam->m_Pos - *m_pPos;
+        cPlCamera *pCam = &CamManager.m_PlCamera;
+        if (pCam) {
+            if (pCam->m_Mode == 1) {
+                cVec d = pCam->m_Pos - *m_pPos;
                 m_Color.w = limit2((fpuSqrt(d.x * d.x + d.z * d.z) - AlphaNear1) / (AlphaFar1 - AlphaNear1), 0.0f, 1.0f);
                 if (m_Color.w <= 0.99f) {
                     m_ModelFlag |= MODEL_FADE;
@@ -10565,9 +10565,9 @@ void pl00::moveAlpha() {
                         m_pHair->m_ModelFlag &= ~MODEL_FADE;
                     }
                 }
-            } else if (cam->m_Mode == 0) {
-                if (bitTest(cam->m_PlFlag, 1)) {
-                    cVec d = cam->m_Pos - *m_pPos;
+            } else if (pCam->m_Mode == 0) {
+                if (bitTest(pCam->m_PlFlag, 1)) {
+                    cVec d = pCam->m_Pos - *m_pPos;
                     m_Color.w = (fpuSqrt(d.x * d.x + d.z * d.z) - AlphaNear) / (AlphaFar - AlphaNear);
                     m_Color.w = limit2(m_Color.w, 0.0f, 1.0f);
                     if (m_Color.w <= 0.99f) {
@@ -10973,8 +10973,8 @@ int pl00::checkCommand(int isInAction) {
         }
         if (m_StickPushR) {
             if (CamManager.isCk_CamClass(1)) {
-                cPlCamera *cam = &CamManager.m_PlCamera;
-                if (cam && cam->m_Mode != 0) {
+                cPlCamera *pCam = &CamManager.m_PlCamera;
+                if (pCam && pCam->m_Mode != 0) {
                     return 0;
                 }
             }
@@ -11272,9 +11272,9 @@ void pl00::clearMotionCam(u32 keep, u32 force) {
         }
         m_PlFlag &= ~PLFLAG_PARTS_CAM;
     }
-    cPlCamera *cam = &CamManager.m_PlCamera;
-    if (cam) {
-        cam->setCamUpdate(keep);
+    cPlCamera *pCam = &CamManager.m_PlCamera;
+    if (pCam) {
+        pCam->setCamUpdate(keep);
     }
     CamManager.setPlCamera(0);
 }
@@ -14445,9 +14445,9 @@ void pl00::throwWeapon() {
                     to.z = lock->z;
                     to.y += 1.0f;
                 } else {
-                    cParts *body = m_pTarget->getParts(0);
-                    if (body) {
-                        to = *body->m_pPos;
+                    cParts *pBody = m_pTarget->getParts(0);
+                    if (pBody) {
+                        to = *pBody->m_pPos;
                         to.y += 0.5f;
                     } else {
                         const cVec *lock = m_pTarget->getLockOnPos();
@@ -14482,11 +14482,11 @@ void pl00::throwWeapon() {
 
 void pl00::throwWeapon(cOmWeapon *pWeapon) {
     if (pWeapon) {
-        cParts *body = pWeapon->getParts(0);
-        if (body) {
+        cParts *pBody = pWeapon->getParts(0);
+        if (pBody) {
             cVec speed;
             cVec pos;
-            pos = *body->m_pPos;
+            pos = *pBody->m_pPos;
             if (m_pTarget) {
                 cVec to;
                 cParts *pParts = m_pTarget->getParts(0);
@@ -14609,9 +14609,9 @@ void pl00::throwObj() {
                 to.z = lock->z;
                 to.y += 1.0f;
             } else {
-                cParts *body = m_pTarget->getParts(0);
-                if (body) {
-                    to = *body->m_pPos;
+                cParts *pBody = m_pTarget->getParts(0);
+                if (pBody) {
+                    to = *pBody->m_pPos;
                     to.y += 0.5f;
                 } else {
                     const cVec *lock = m_pTarget->getLockOnPos();
@@ -15123,8 +15123,8 @@ int pl00::isLow() {
     if (m_PlFlag & PLFLAG_LOW) {
         return 1;
     }
-    cParts *body = getParts(0);
-    if (body && body->m_pPos->y < m_pPos->y + 0.8f) {
+    cParts *pBody = getParts(0);
+    if (pBody && pBody->m_pPos->y < m_pPos->y + 0.8f) {
         return 1;
     }
     return 0;

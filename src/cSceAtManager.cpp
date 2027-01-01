@@ -247,18 +247,18 @@ void cSceAtManager::makeJumpUnit() {
         if (!m_pJumpUnit[num]) {
             return;
         }
-        SCE_JUMP_POINT *point = &pFile->m_Point[i];
-        if (point->m_RoomNo == Sys.m_RoomNo && point->m_No == i) {
+        SCE_JUMP_POINT *pPoint = &pFile->m_Point[i];
+        if (pPoint->m_RoomNo == Sys.m_RoomNo && pPoint->m_No == i) {
             continue;
         }
         m_pJumpUnit[num]->AtInit(SCE_AT_JUMP, AREA_HIT_FRONT_ANGLE, AREA_TRG_PUSH, ACT_TYPE_NONE);
-        s16 ang = point->m_DoorAngY + 180;
+        s16 ang = pPoint->m_DoorAngY + 180;
         if (ang > 180) {
             ang -= 360;
         }
         m_pJumpUnit[num]->m_Dir = ang / 2;
         m_pJumpUnit[num]->m_DirRange = 40;
-        cVec pos(toFloat(point->m_DoorPos[0], 0.01f), toFloat(point->m_DoorPos[1], 0.01f), toFloat(point->m_DoorPos[2], 0.01f));
+        cVec pos(toFloat(pPoint->m_DoorPos[0], 0.01f), toFloat(pPoint->m_DoorPos[1], 0.01f), toFloat(pPoint->m_DoorPos[2], 0.01f));
         m_pJumpUnit[num]->AreaSet(pos, 3.0f, 3.0f, AREA_TYPE_QUAD);
         m_pJumpUnit[num]->m_Jump.m_JumpNo = i;
         addOt(&m_Ot[SCE_PRIORITY_4], m_pJumpUnit[num]);
@@ -563,8 +563,8 @@ static int execNone(cSceAtUnit *pUnit, u32 trg) {
 static int execJump(cSceAtUnit *pUnit, u32 trg) {
     cSceAtUnit::Jump *pJump = &pUnit->m_Jump;
     if (!flagTest(Sys.m_Flag584, cSys::FLAG584_GAME_OVER)) {
-        cDoor *door = &Door;
-        if (!door->getJumpData(pJump->m_JumpNo, pJump->m_DoorKind, 2, false, 0)) {
+        cDoor *pDoor = &Door;
+        if (!pDoor->getJumpData(pJump->m_JumpNo, pJump->m_DoorKind, 2, false, 0)) {
             return 0;
         }
         switch (pJump->m_Kind) {
@@ -575,7 +575,7 @@ static int execJump(cSceAtUnit *pUnit, u32 trg) {
         }
         if (pJump->m_pDoorFunc) {
             Sce()->SetDoorExitFunc(pJump->m_pDoorFunc, pJump->m_pDoorArg);
-            if (door->m_Jump.m_RoomNo != cDoor::ROOM_SAME) {
+            if (pDoor->m_Jump.m_RoomNo != cDoor::ROOM_SAME) {
                 pJump->m_pDoorFunc = 0;
             }
         }
@@ -594,16 +594,16 @@ static int execFunc(cSceAtUnit *pUnit, u32 trg) {
 }
 
 static int execFlag(cSceAtUnit *pUnit, u32 trg) {
-    cSceAtUnit::FlagData *flag = &pUnit->m_FlagData;
-    switch (flag->m_Kind) {
+    cSceAtUnit::FlagData *pFlag = &pUnit->m_FlagData;
+    switch (pFlag->m_Kind) {
     case cSceAtManager::FLAG_KIND_ROOM:
-        if (flag->m_On == 1) {
-            int no = flag->m_No;
+        if (pFlag->m_On == 1) {
+            int no = pFlag->m_No;
             if (no < cSceAtManager::FLAG_NUM) {
                 bitOnTop(&Sys.m_RoomWorkFlag, no);
             }
         } else {
-            int no = flag->m_No;
+            int no = pFlag->m_No;
             if (no < cSceAtManager::FLAG_NUM) {
                 bitOffTop(&Sys.m_RoomWorkFlag, no);
             }
@@ -614,13 +614,13 @@ static int execFlag(cSceAtUnit *pUnit, u32 trg) {
     case cSceAtManager::FLAG_KIND_SAVE: {
         SCE_ROOM_DATA *pRoom = Sce()->getRoomData(Sys.m_RoomNo);
         if (pRoom && pRoom->saveNo != 0xFFFF) {
-            if (flag->m_On == 1) {
-                int no = flag->m_No;
+            if (pFlag->m_On == 1) {
+                int no = pFlag->m_No;
                 if (no < cSceAtManager::FLAG_NUM) {
                     bitOnTop(&CoreSave.m_pSave->m_Flag, no);
                 }
             } else {
-                int no = flag->m_No;
+                int no = pFlag->m_No;
                 if (no < cSceAtManager::FLAG_NUM) {
                     bitOffTop(&CoreSave.m_pSave->m_Flag, no);
                 }
@@ -641,12 +641,12 @@ static int execMess(cSceAtUnit *pUnit, u32 trg) {
 
 void messTask(void *arg) {
     cSceAtUnit *pUnit = (cSceAtUnit *)arg;
-    cSceAtUnit::Mess *mess = &pUnit->m_Mess;
-    u16 no = mess->m_MessNo;
+    cSceAtUnit::Mess *pMess = &pUnit->m_Mess;
+    u16 no = pMess->m_MessNo;
     if (no < 0x1000) {
         no = Message->getMessNo(*(u16 *)pUnit->m_Data, no);
     }
-    Sce()->execUpCut(no, mess->m_pCam, false, 0, 1);
+    Sce()->execUpCut(no, pMess->m_pCam, false, 0, 1);
     Sce()->exit();
 }
 
@@ -910,10 +910,10 @@ int cSceAtManager::getJumpUpPoint(const cVec &pos, cVec *to, f32 *angY) {
         if (pUnit->m_Jump.m_JumpNo >= pFile->m_Num) {
             return 0;
         }
-        SCE_JUMP_POINT *point = &pFile->m_Point[pUnit->m_Jump.m_JumpNo];
-        if (point->m_RoomNo == Sys.m_RoomNo) {
-            to->set(toFloat(point->m_Pos[0], 0.01f), toFloat(point->m_Pos[1], 0.01f), toFloat(point->m_Pos[2], 0.01f));
-            *angY = toFloat(point->m_AngY, RAD(1.0f));
+        SCE_JUMP_POINT *pPoint = &pFile->m_Point[pUnit->m_Jump.m_JumpNo];
+        if (pPoint->m_RoomNo == Sys.m_RoomNo) {
+            to->set(toFloat(pPoint->m_Pos[0], 0.01f), toFloat(pPoint->m_Pos[1], 0.01f), toFloat(pPoint->m_Pos[2], 0.01f));
+            *angY = toFloat(pPoint->m_AngY, RAD(1.0f));
             return 1;
         }
         break;

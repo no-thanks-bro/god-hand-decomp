@@ -496,10 +496,10 @@ static void taskCostume() {
 static void createSign() {
     getCockpit()->m_Tutorial.roomInit();
     g_DataManager.loadWait(OBJ_ID_OMEB, RoomHeap, true);
-    cOmeb *sign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
-    if (sign) {
-        sign->Initialize();
-        sign->setPos(cVec(5.25f, 1.4f, -41.1f));
-        sign->m_TutorialNo = 5;
+    cOmeb *pSign = (cOmeb *)CreateObj(OBJ_ID_OMEB, OBJ_ID_NONE);
+    if (pSign) {
+        pSign->Initialize();
+        pSign->setPos(cVec(5.25f, 1.4f, -41.1f));
+        pSign->m_TutorialNo = 5;
     }
 }

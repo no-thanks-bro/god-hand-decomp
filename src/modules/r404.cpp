@@ -88,61 +88,61 @@ void R404Init() {
         !bitCk(&g_RoomSave.m_pSave->m_Flag, ROOM_BIT_LAMP_2)) {
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_LAMP_0)) {
             g_SceAt.AtDataSet_exec(AT_LAMP_0, -1, (void *)taskLamp0, 0, AREA_TRG_NONE);
-            cObj *lamp = scrArray.SearchScroll("lamp0");
-            if (lamp) {
-                lamp->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+            cObj *pLamp = scrArray.SearchScroll("lamp0");
+            if (pLamp) {
+                pLamp->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
             }
         } else {
-            cObj *lamp = scrArray.SearchScroll("lamp0");
-            if (lamp) {
-                lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+            cObj *pLamp = scrArray.SearchScroll("lamp0");
+            if (pLamp) {
+                pLamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             }
         }
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_LAMP_1)) {
             g_SceAt.AtDataSet_exec(AT_LAMP_1, -1, (void *)taskLamp1, 0, AREA_TRG_NONE);
-            cObj *lamp = scrArray.SearchScroll("lamp1");
-            if (lamp) {
-                lamp->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+            cObj *pLamp = scrArray.SearchScroll("lamp1");
+            if (pLamp) {
+                pLamp->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
             }
         } else {
-            cObj *lamp = scrArray.SearchScroll("lamp1");
-            if (lamp) {
-                lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+            cObj *pLamp = scrArray.SearchScroll("lamp1");
+            if (pLamp) {
+                pLamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             }
         }
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_LAMP_2)) {
             g_SceAt.AtDataSet_exec(AT_LAMP_2, -1, (void *)taskLamp2, 0, AREA_TRG_NONE);
-            cObj *lamp = scrArray.SearchScroll("lamp2");
-            if (lamp) {
-                lamp->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+            cObj *pLamp = scrArray.SearchScroll("lamp2");
+            if (pLamp) {
+                pLamp->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
             }
         } else {
-            cObj *lamp = scrArray.SearchScroll("lamp2");
-            if (lamp) {
-                lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+            cObj *pLamp = scrArray.SearchScroll("lamp2");
+            if (pLamp) {
+                pLamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             }
         }
         setGate(0, 1);
     } else {
         setGate(1, 1);
-        cOmBase *gate = objbaseArray.SearchOM("evdor0");
-        if (gate) {
-            gate->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        cOmBase *pGate = objbaseArray.SearchOM("evdor0");
+        if (pGate) {
+            pGate->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CHECK_POINT)) {
         g_SceAt.AtDataSet_exec(AT_CHECK_POINT, -1, (void *)taskCheckPoint, 0, AREA_TRG_NONE);
     }
-    cOm1f *press = (cOm1f *)objbaseArray.SearchOM("presm0");
-    Room()->m_pPress0 = press;
-    press = (cOm1f *)objbaseArray.SearchOM("presm1");
-    Room()->m_pPress1 = press;
-    press = (cOm1f *)objbaseArray.SearchOM("presm2");
-    Room()->m_pPress2 = press;
-    press = (cOm1f *)objbaseArray.SearchOM("presm3");
-    Room()->m_pPress3 = press;
-    press = (cOm1f *)objbaseArray.SearchOM("presm4");
-    Room()->m_pPress4 = press;
+    cOm1f *pPress = (cOm1f *)objbaseArray.SearchOM("presm0");
+    Room()->m_pPress0 = pPress;
+    pPress = (cOm1f *)objbaseArray.SearchOM("presm1");
+    Room()->m_pPress1 = pPress;
+    pPress = (cOm1f *)objbaseArray.SearchOM("presm2");
+    Room()->m_pPress2 = pPress;
+    pPress = (cOm1f *)objbaseArray.SearchOM("presm3");
+    Room()->m_pPress3 = pPress;
+    pPress = (cOm1f *)objbaseArray.SearchOM("presm4");
+    Room()->m_pPress4 = pPress;
     if (Room()->m_pPress0) {
         cVec pos(*Room()->m_pPress0->getPos());
         pos.z = -0.3f;
@@ -230,21 +230,21 @@ static void taskDoor() {
 
 /* isFix: at once */
 static void setDoor(int isOpen, bool isFix) {
-    cOmDoor *doorL = (cOmDoor *)objbaseArray.SearchOM("fndor0");
-    cOmDoor *doorR = (cOmDoor *)objbaseArray.SearchOM("fndor1");
-    if (doorL && doorR) {
+    cOmDoor *pDoorL = (cOmDoor *)objbaseArray.SearchOM("fndor0");
+    cOmDoor *pDoorR = (cOmDoor *)objbaseArray.SearchOM("fndor1");
+    if (pDoorL && pDoorR) {
         if (isOpen == 1) {
-            doorL->setLock(false);
-            doorR->setLock(false);
-            doorL->setOpen(DOOR_OPEN_MINUS, isFix);
-            doorR->setOpen(DOOR_OPEN_PLUS, isFix);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorR->setLock(false);
+            pDoorL->setOpen(DOOR_OPEN_MINUS, isFix);
+            pDoorR->setOpen(DOOR_OPEN_PLUS, isFix);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
         } else {
-            doorL->setClose(isFix);
-            doorR->setClose(isFix);
-            doorL->setLock(true);
-            doorR->setLock(true);
+            pDoorL->setClose(isFix);
+            pDoorR->setClose(isFix);
+            pDoorL->setLock(true);
+            pDoorR->setLock(true);
         }
     }
 }
@@ -293,9 +293,9 @@ static void taskLamp0() {
     Sce()->setCam("A02");
     Snd.SeCall(SE_BLK_ROOM, SE_LAMP, -1, -1, 0, 0);
     Sce()->sleep(15);
-    cObj *lamp = scrArray.SearchScroll("lamp0");
-    if (lamp) {
-        lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+    cObj *pLamp = scrArray.SearchScroll("lamp0");
+    if (pLamp) {
+        pLamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
     }
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -315,9 +315,9 @@ static void taskLamp1() {
     Sce()->setCam("A02");
     Snd.SeCall(SE_BLK_ROOM, SE_LAMP, -1, -1, 0, 0);
     Sce()->sleep(15);
-    cObj *lamp = scrArray.SearchScroll("lamp1");
-    if (lamp) {
-        lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+    cObj *pLamp = scrArray.SearchScroll("lamp1");
+    if (pLamp) {
+        pLamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
     }
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -337,9 +337,9 @@ static void taskLamp2() {
     Sce()->setCam("A02");
     Snd.SeCall(SE_BLK_ROOM, SE_LAMP, -1, -1, 0, 0);
     Sce()->sleep(15);
-    cObj *lamp = scrArray.SearchScroll("lamp2");
-    if (lamp) {
-        lamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
+    cObj *pLamp = scrArray.SearchScroll("lamp2");
+    if (pLamp) {
+        pLamp->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
     }
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -358,28 +358,28 @@ static void checkGate() {
         setGate(1, 0);
         Sce()->waitCam();
         Sce()->endSoftEvent();
-        cOmBase *gate = objbaseArray.SearchOM("evdor0");
-        if (gate) {
-            gate->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
+        cOmBase *pGate = objbaseArray.SearchOM("evdor0");
+        if (pGate) {
+            pGate->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
         }
         Sce()->exit();
     }
 }
 
 static void setGate(int isOpen, int isFix) {
-    cOmDoor2 *gate = (cOmDoor2 *)objbaseArray.SearchOM("evdor0");
-    if (gate) {
+    cOmDoor2 *pGate = (cOmDoor2 *)objbaseArray.SearchOM("evdor0");
+    if (pGate) {
         if (isOpen == 1) {
             if (isFix == 1) {
-                gate->setOpenFix();
+                pGate->setOpenFix();
             } else {
-                gate->setOpen();
+                pGate->setOpen();
             }
         } else {
             if (isFix == 1) {
-                gate->setCloseFix();
+                pGate->setCloseFix();
             } else {
-                gate->setClose();
+                pGate->setClose();
             }
         }
     }

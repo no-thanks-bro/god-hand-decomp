@@ -120,10 +120,10 @@ void R300Init() {
     }
     g_DataManager.loadWait(OBJ_ID_OMB3, RoomHeap, true);
     Sce()->taskExec(taskCountDead, -1);
-    cEma2 *runner = (cEma2 *)g_EmManage.GetEm(14);
-    if (runner) {
+    cEma2 *pRunner = (cEma2 *)g_EmManage.GetEm(14);
+    if (pRunner) {
         cVec pos(42.0f, 0.1f, 156.0f);
-        runner->SetEscPos(pos);
+        pRunner->SetEscPos(pos);
     }
     if (bitCk(&Sys.m_Flag584, cSys::FLAG584_EXTRA_GAME_END)) {
         cEmWrap boss(0);
@@ -149,25 +149,25 @@ void R300Init() {
         setDoors(1, true);
         Sce()->taskExec(taskLast, -1);
     }
-    cOmBase *roof = objbaseArray.SearchOM("roof2");
-    if (roof) {
-        roof->m_BreakEffType = eEffDataType_Room;
-        roof->m_BreakEffId = eEffId_1;
+    cOmBase *pRoof = objbaseArray.SearchOM("roof2");
+    if (pRoof) {
+        pRoof->m_BreakEffType = eEffDataType_Room;
+        pRoof->m_BreakEffId = eEffId_1;
     }
-    roof = objbaseArray.SearchOM("roof3");
-    if (roof) {
-        roof->m_BreakEffType = eEffDataType_Room;
-        roof->m_BreakEffId = eEffId_2;
+    pRoof = objbaseArray.SearchOM("roof3");
+    if (pRoof) {
+        pRoof->m_BreakEffType = eEffDataType_Room;
+        pRoof->m_BreakEffId = eEffId_2;
     }
-    roof = objbaseArray.SearchOM("roof0");
-    if (roof) {
-        roof->m_BreakEffType = eEffDataType_Room;
-        roof->m_BreakEffId = eEffId_3;
+    pRoof = objbaseArray.SearchOM("roof0");
+    if (pRoof) {
+        pRoof->m_BreakEffType = eEffDataType_Room;
+        pRoof->m_BreakEffId = eEffId_3;
     }
-    roof = objbaseArray.SearchOM("roof1");
-    if (roof) {
-        roof->m_BreakEffType = eEffDataType_Room;
-        roof->m_BreakEffId = eEffId_4;
+    pRoof = objbaseArray.SearchOM("roof1");
+    if (pRoof) {
+        pRoof->m_BreakEffType = eEffDataType_Room;
+        pRoof->m_BreakEffId = eEffId_4;
     }
 }
 
@@ -180,8 +180,8 @@ static void setMachines() {
         return;
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_MACHINE_A)) {
-        cOmb3 *machine = (cOmb3 *)CreateObj(OBJ_ID_OMB3, OBJ_ID_NONE);
-        Room()->m_pMachineA = machine;
+        cOmb3 *pMachine = (cOmb3 *)CreateObj(OBJ_ID_OMB3, OBJ_ID_NONE);
+        Room()->m_pMachineA = pMachine;
         if (Room()->m_pMachineA) {
             Room()->m_pMachineA->Initialize();
             g_SceAt.getCenterPos(AT_PATH_A, Room()->m_PathA[0]);
@@ -194,8 +194,8 @@ static void setMachines() {
         }
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_MACHINE_B)) {
-        cOmb3 *machine = (cOmb3 *)CreateObj(OBJ_ID_OMB3, OBJ_ID_NONE);
-        Room()->m_pMachineB = machine;
+        cOmb3 *pMachine = (cOmb3 *)CreateObj(OBJ_ID_OMB3, OBJ_ID_NONE);
+        Room()->m_pMachineB = pMachine;
         if (Room()->m_pMachineB) {
             Room()->m_pMachineB->Initialize();
             g_SceAt.getCenterPos(AT_PATH_B, Room()->m_PathB[0]);
@@ -210,8 +210,8 @@ static void setMachines() {
         }
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_MACHINE_C)) {
-        cOmb3 *machine = (cOmb3 *)CreateObj(OBJ_ID_OMB3, OBJ_ID_NONE);
-        Room()->m_pMachineC = machine;
+        cOmb3 *pMachine = (cOmb3 *)CreateObj(OBJ_ID_OMB3, OBJ_ID_NONE);
+        Room()->m_pMachineC = pMachine;
         if (Room()->m_pMachineC) {
             Room()->m_pMachineC->Initialize();
             g_SceAt.getCenterPos(AT_PATH_C, Room()->m_PathC[0]);
@@ -226,8 +226,8 @@ static void setMachines() {
         }
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_MACHINE_D)) {
-        cOmb3 *machine = (cOmb3 *)CreateObj(OBJ_ID_OMB3, OBJ_ID_NONE);
-        Room()->m_pMachineD = machine;
+        cOmb3 *pMachine = (cOmb3 *)CreateObj(OBJ_ID_OMB3, OBJ_ID_NONE);
+        Room()->m_pMachineD = pMachine;
         if (Room()->m_pMachineD) {
             Room()->m_pMachineD->Initialize();
             g_SceAt.getCenterPos(AT_PATH_D, Room()->m_PathD[0]);
@@ -250,18 +250,18 @@ static void taskMachines() {
     while (1) {
         for (cObj **p = objArray.begin(); p != objArray.end(); p++) {
             if (isSame((*p)->m_Id, OBJ_ID_OMB3)) {
-                cOmb3 *machine = (cOmb3 *)*p;
-                if (machine->m_ModelFlag & cObj::MODEL_RELEASED) {
-                    if (Room()->m_pMachineA == machine) {
+                cOmb3 *pMachine = (cOmb3 *)*p;
+                if (pMachine->m_ModelFlag & cObj::MODEL_RELEASED) {
+                    if (Room()->m_pMachineA == pMachine) {
                         Room()->m_pMachineA = 0;
                         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_MACHINE_A;
-                    } else if (Room()->m_pMachineB == machine) {
+                    } else if (Room()->m_pMachineB == pMachine) {
                         Room()->m_pMachineB = 0;
                         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_MACHINE_B;
-                    } else if (Room()->m_pMachineC == machine) {
+                    } else if (Room()->m_pMachineC == pMachine) {
                         Room()->m_pMachineC = 0;
                         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_MACHINE_C;
-                    } else if (Room()->m_pMachineD == machine) {
+                    } else if (Room()->m_pMachineD == pMachine) {
                         Room()->m_pMachineD = 0;
                         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_MACHINE_D;
                     }
@@ -442,27 +442,27 @@ static void setDoorEm1() {
 
 /* isFix: at once and without a sound */
 static void setDoors(int isOpen, bool isFix) {
-    cOmDoor *doorL = (cOmDoor *)objbaseArray.SearchOM("door00");
-    cOmDoor *doorR = (cOmDoor *)objbaseArray.SearchOM("door01");
-    if (doorL && doorR) {
+    cOmDoor *pDoorL = (cOmDoor *)objbaseArray.SearchOM("door00");
+    cOmDoor *pDoorR = (cOmDoor *)objbaseArray.SearchOM("door01");
+    if (pDoorL && pDoorR) {
         if (isOpen) {
-            doorL->setLock(false);
-            doorL->setOpen(DOOR_OPEN_PLUS, isFix);
-            doorL->setLock(true);
-            doorR->setLock(false);
-            doorR->setOpen(DOOR_OPEN_MINUS, isFix);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorL->setOpen(DOOR_OPEN_PLUS, isFix);
+            pDoorL->setLock(true);
+            pDoorR->setLock(false);
+            pDoorR->setOpen(DOOR_OPEN_MINUS, isFix);
+            pDoorR->setLock(true);
             if (!isFix) {
                 cVec pos(37.1f, 1.0f, 97.8f);
                 Snd.SeCall(SE_BLK_ROOM, 50, &pos.x, 0, 0);
             }
         } else {
-            doorL->setLock(false);
-            doorL->setClose(isFix);
-            doorL->setLock(true);
-            doorR->setLock(false);
-            doorR->setClose(isFix);
-            doorR->setLock(true);
+            pDoorL->setLock(false);
+            pDoorL->setClose(isFix);
+            pDoorL->setLock(true);
+            pDoorR->setLock(false);
+            pDoorR->setClose(isFix);
+            pDoorR->setLock(true);
             if (!isFix) {
                 cVec pos(37.1f, 1.0f, 97.8f);
                 Snd.SeCall(SE_BLK_ROOM, 50, &pos.x, 0, 0);

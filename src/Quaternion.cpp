@@ -86,10 +86,10 @@ enum { /* MOTION_TRACK::m_No of the motion itself, m_PartsNo -1 */
 void resetMotionPose(cObjBase *pObj);
 void calcMotion(cObjBase *pObj);
 void initMotionCurves(cObjBase *pObj);
-void clearMotionCurve(MOTION_CURVE *curve);
-void initMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track);
-f32 getMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track, f32 frame);
-void readMotionCurveKeys(MOTION_CURVE *curve);
+void clearMotionCurve(MOTION_CURVE *pCurve);
+void initMotionCurve(MOTION_CURVE *pCurve, void *pMotion, MOTION_TRACK *pTrack);
+f32 getMotionCurve(MOTION_CURVE *pCurve, void *pMotion, MOTION_TRACK *pTrack, f32 frame);
+void readMotionCurveKeys(MOTION_CURVE *pCurve);
 
 /* t: 0 to 1; from the key behind a value to the next one */
 inline f32 hermite(f32 t, const f32 &from, const f32 &to, const f32 &fromSpeed, const f32 &toSpeed) {
@@ -177,21 +177,21 @@ int setMotionInfo(cObjBase *pObj, u32 data, u32 seq, u32 blend, f32 speed, f32 f
     }
     initMotionCurves(pObj);
     if (speed <= frame) {
-        MOTION_DATA *now = (MOTION_DATA *)pObj->m_pMotionData;
-        MOTION_TRACK *track = now->m_Track;
+        MOTION_DATA *pNow = (MOTION_DATA *)pObj->m_pMotionData;
+        MOTION_TRACK *pTrack = pNow->m_Track;
         frame -= speed;
-        pObj->m_MotionPos.x = track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_X ? getMotionCurve(&pObj->m_RotCurve[0], now, track++, frame) : 0.0f;
-        pObj->m_MotionPos.y = track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_Y ? getMotionCurve(&pObj->m_RotCurve[1], now, track++, frame) : 0.0f;
-        pObj->m_MotionPos.z = track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_Z ? getMotionCurve(&pObj->m_RotCurve[2], now, track++, frame) : 0.0f;
+        pObj->m_MotionPos.x = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_X ? getMotionCurve(&pObj->m_RotCurve[0], pNow, pTrack++, frame) : 0.0f;
+        pObj->m_MotionPos.y = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_Y ? getMotionCurve(&pObj->m_RotCurve[1], pNow, pTrack++, frame) : 0.0f;
+        pObj->m_MotionPos.z = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_Z ? getMotionCurve(&pObj->m_RotCurve[2], pNow, pTrack++, frame) : 0.0f;
         if (mirror) {
             pObj->m_MotionPos.x = -pObj->m_MotionPos.x;
         }
-        pObj->m_MotionRot.x = track->m_PartsNo == -1 && track->m_No == TRACK_TURN_X ? MotionTrackFunc[track->m_Type](now, track++, frame) : 0.0f;
-        pObj->m_MotionRot.y = track->m_PartsNo == -1 && track->m_No == TRACK_TURN_Y ? MotionTrackFunc[track->m_Type](now, track++, frame) : 0.0f;
-        pObj->m_MotionRot.z = track->m_PartsNo == -1 && track->m_No == TRACK_TURN_Z ? MotionTrackFunc[track->m_Type](now, track++, frame) : 0.0f;
-        pObj->m_MotionScale.x = track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_X ? MotionTrackFunc[track->m_Type](now, track++, frame) : 1.0f;
-        pObj->m_MotionScale.y = track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_Y ? MotionTrackFunc[track->m_Type](now, track++, frame) : 1.0f;
-        pObj->m_MotionScale.z = track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_Z ? MotionTrackFunc[track->m_Type](now, track, frame) : 1.0f;
+        pObj->m_MotionRot.x = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_X ? MotionTrackFunc[pTrack->m_Type](pNow, pTrack++, frame) : 0.0f;
+        pObj->m_MotionRot.y = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_Y ? MotionTrackFunc[pTrack->m_Type](pNow, pTrack++, frame) : 0.0f;
+        pObj->m_MotionRot.z = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_Z ? MotionTrackFunc[pTrack->m_Type](pNow, pTrack++, frame) : 0.0f;
+        pObj->m_MotionScale.x = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_X ? MotionTrackFunc[pTrack->m_Type](pNow, pTrack++, frame) : 1.0f;
+        pObj->m_MotionScale.y = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_Y ? MotionTrackFunc[pTrack->m_Type](pNow, pTrack++, frame) : 1.0f;
+        pObj->m_MotionScale.z = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_Z ? MotionTrackFunc[pTrack->m_Type](pNow, pTrack, frame) : 1.0f;
     }
     if (mode & cObjBase::MOTION_NO_START_MOVE) {
         pObj->m_MotionPosOld = pObj->m_MotionPos;
@@ -311,9 +311,9 @@ void resetMotionPose(cObjBase *pObj) {
             if (pParts->m_PartsFlag & (1 << cParts::PARTS_NO_MOTION)) {
                 continue;
             }
-            const JOINT *joint = data.getJoint(no);
+            const JOINT *pJoint = data.getJoint(no);
             if (!(pParts->m_PartsFlag & (1 << cParts::PARTS_NO_MOTION_POS))) {
-                pParts->m_JointPos.set(joint->m_Pos[0], joint->m_Pos[1], joint->m_Pos[2]);
+                pParts->m_JointPos.set(pJoint->m_Pos[0], pJoint->m_Pos[1], pJoint->m_Pos[2]);
                 *pParts->m_pLocalPos = pParts->m_JointPos;
             }
             if (!isFlag(pParts->m_PartsFlag, 1 << cParts::PARTS_NO_MOTION_ROT)) {
@@ -343,26 +343,26 @@ int changeMotion(cObjBase *pObj, u32 data, u32 seq, u32 blend, f32 speed, f32 fr
 /* the way of the motion and the pose of all parts in the frame m_MotionFrame */
 void calcMotion(cObjBase *pObj) {
     MOTION_DATA *pMotion = (MOTION_DATA *)pObj->m_pMotionData;
-    MOTION_TRACK *track = pMotion->m_Track;
+    MOTION_TRACK *pTrack = pMotion->m_Track;
     f32 frame = pObj->m_MotionFrame;
     int mirror = (pObj->m_MotionMode >> 1) & 1;
-    pObj->m_MotionPos.x = track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_X ? getMotionCurve(&pObj->m_RotCurve[0], pMotion, track++, frame) : 0.0f;
+    pObj->m_MotionPos.x = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_X ? getMotionCurve(&pObj->m_RotCurve[0], pMotion, pTrack++, frame) : 0.0f;
     if (mirror) {
         pObj->m_MotionPos.x = -pObj->m_MotionPos.x;
     }
-    pObj->m_MotionPos.y = track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_Y ? getMotionCurve(&pObj->m_RotCurve[1], pMotion, track++, frame) : 0.0f;
-    pObj->m_MotionPos.z = track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_Z ? getMotionCurve(&pObj->m_RotCurve[2], pMotion, track++, frame) : 0.0f;
-    pObj->m_MotionRot.x = track->m_PartsNo == -1 && track->m_No == TRACK_TURN_X ? MotionTrackFunc[track->m_Type](pMotion, track++, frame) : 0.0f;
-    pObj->m_MotionRot.y = track->m_PartsNo == -1 && track->m_No == TRACK_TURN_Y ? MotionTrackFunc[track->m_Type](pMotion, track++, frame) : 0.0f;
-    pObj->m_MotionRot.z = track->m_PartsNo == -1 && track->m_No == TRACK_TURN_Z ? MotionTrackFunc[track->m_Type](pMotion, track++, frame) : 0.0f;
+    pObj->m_MotionPos.y = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_Y ? getMotionCurve(&pObj->m_RotCurve[1], pMotion, pTrack++, frame) : 0.0f;
+    pObj->m_MotionPos.z = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_Z ? getMotionCurve(&pObj->m_RotCurve[2], pMotion, pTrack++, frame) : 0.0f;
+    pObj->m_MotionRot.x = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_X ? MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame) : 0.0f;
+    pObj->m_MotionRot.y = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_Y ? MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame) : 0.0f;
+    pObj->m_MotionRot.z = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_Z ? MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame) : 0.0f;
     Adjust_theta_vec(pObj->m_MotionRot);
     if (mirror) {
         pObj->m_MotionRot.y = -pObj->m_MotionRot.y;
         pObj->m_MotionRot.z = -pObj->m_MotionRot.z;
     }
-    pObj->m_MotionScale.x = track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_X ? MotionTrackFunc[track->m_Type](pMotion, track++, frame) : 1.0f;
-    pObj->m_MotionScale.y = track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_Y ? MotionTrackFunc[track->m_Type](pMotion, track++, frame) : 1.0f;
-    pObj->m_MotionScale.z = track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_Z ? MotionTrackFunc[track->m_Type](pMotion, track++, frame) : 1.0f;
+    pObj->m_MotionScale.x = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_X ? MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame) : 1.0f;
+    pObj->m_MotionScale.y = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_Y ? MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame) : 1.0f;
+    pObj->m_MotionScale.z = pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_Z ? MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame) : 1.0f;
 
     int num = pObj->m_PartsNum;
     for (int i = 0; i < num; i++) {
@@ -387,14 +387,14 @@ void calcMotion(cObjBase *pObj) {
         }
         bitOff(pParts->m_PartsFlag, cParts::PARTS_MOVED);
         if (pParts->m_PartsFlag & (1 << cParts::PARTS_NO_MOTION)) {
-            while (track->m_PartsNo == i) {
-                track++;
+            while (pTrack->m_PartsNo == i) {
+                pTrack++;
             }
             continue;
         }
         if (!(pParts->m_PartsFlag & (1 << cParts::PARTS_NO_MOTION_POS))) {
-            if (track->m_PartsNo == i && track->m_No == TRACK_POS_X) {
-                f32 x = MotionTrackFunc[track->m_Type](pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_X) {
+                f32 x = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame);
                 cVec *pos = pParts->m_pLocalPos;
                 pos->x = x;
                 if (swap) {
@@ -404,38 +404,38 @@ void calcMotion(cObjBase *pObj) {
             } else if (pObj->m_BlendRate > 0.0f && !(pParts->m_PartsFlag & (1 << cParts::PARTS_NO_BLEND))) {
                 pParts->m_pLocalPos->x = pParts->m_JointPos.x;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_POS_Y) {
-                pParts->m_pLocalPos->y = MotionTrackFunc[track->m_Type](pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_Y) {
+                pParts->m_pLocalPos->y = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame);
                 pParts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             } else if (pObj->m_BlendRate > 0.0f && !(pParts->m_PartsFlag & (1 << cParts::PARTS_NO_BLEND))) {
                 pParts->m_pLocalPos->y = pParts->m_JointPos.y;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_POS_Z) {
-                pParts->m_pLocalPos->z = MotionTrackFunc[track->m_Type](pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_Z) {
+                pParts->m_pLocalPos->z = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame);
                 pParts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             } else if (pObj->m_BlendRate > 0.0f && !(pParts->m_PartsFlag & (1 << cParts::PARTS_NO_BLEND))) {
                 pParts->m_pLocalPos->z = pParts->m_JointPos.z;
             }
         } else {
-            if (track->m_PartsNo == i && track->m_No == TRACK_POS_X) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_X) {
+                pTrack++;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_POS_Y) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_Y) {
+                pTrack++;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_POS_Z) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_Z) {
+                pTrack++;
             }
         }
         if (!isFlag(pParts->m_PartsFlag, 1 << cParts::PARTS_NO_MOTION_ROT)) {
-            if (track->m_PartsNo == i && track->m_No == TRACK_ROT_X) {
-                pParts->m_Rot.x = getMotionCurve(&pParts->m_RotCurve[0], pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_X) {
+                pParts->m_Rot.x = getMotionCurve(&pParts->m_RotCurve[0], pMotion, pTrack++, frame);
                 pParts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             } else if (isFlag(pParts->m_PartsFlag, 1 << cParts::PARTS_RESET_ROT)) {
                 pParts->m_Rot.x = 0.0f;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_ROT_Y) {
-                pParts->m_Rot.y = getMotionCurve(&pParts->m_RotCurve[1], pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_Y) {
+                pParts->m_Rot.y = getMotionCurve(&pParts->m_RotCurve[1], pMotion, pTrack++, frame);
                 if (turn) {
                     pParts->m_Rot.y = -pParts->m_Rot.y;
                 }
@@ -443,8 +443,8 @@ void calcMotion(cObjBase *pObj) {
             } else if (isFlag(pParts->m_PartsFlag, 1 << cParts::PARTS_RESET_ROT)) {
                 pParts->m_Rot.y = 0.0f;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_ROT_Z) {
-                pParts->m_Rot.z = getMotionCurve(&pParts->m_RotCurve[2], pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_Z) {
+                pParts->m_Rot.z = getMotionCurve(&pParts->m_RotCurve[2], pMotion, pTrack++, frame);
                 if (turn) {
                     pParts->m_Rot.z = -pParts->m_Rot.z;
                 }
@@ -453,54 +453,54 @@ void calcMotion(cObjBase *pObj) {
                 pParts->m_Rot.z = 0.0f;
             }
         } else {
-            if (track->m_PartsNo == i && track->m_No == TRACK_ROT_X) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_X) {
+                pTrack++;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_ROT_Y) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_Y) {
+                pTrack++;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_ROT_Z) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_Z) {
+                pTrack++;
             }
         }
         if (!(pParts->m_PartsFlag & (1 << cParts::PARTS_NO_MOTION_SCALE))) {
-            if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_X) {
-                pParts->m_Scale.x = MotionTrackFunc[track->m_Type](pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_X) {
+                pParts->m_Scale.x = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame);
                 pParts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_Y) {
-                pParts->m_Scale.y = MotionTrackFunc[track->m_Type](pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_Y) {
+                pParts->m_Scale.y = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame);
                 pParts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_Z) {
-                pParts->m_Scale.z = MotionTrackFunc[track->m_Type](pMotion, track++, frame);
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_Z) {
+                pParts->m_Scale.z = MotionTrackFunc[pTrack->m_Type](pMotion, pTrack++, frame);
                 pParts->m_PartsFlag |= 1 << cParts::PARTS_MOVED;
             }
         } else {
-            if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_X) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_X) {
+                pTrack++;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_Y) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_Y) {
+                pTrack++;
             }
-            if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_Z) {
-                track++;
+            if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_Z) {
+                pTrack++;
             }
         }
     }
 }
 
-f32 getTrackConst(void *pMotion, MOTION_TRACK *track, f32 frame) {
-    return track->m_Value;
+f32 getTrackConst(void *pMotion, MOTION_TRACK *pTrack, f32 frame) {
+    return pTrack->m_Value;
 }
 
 /* FAKE: the goto. Two loops that end at their first key behind the frame give another code with break */
-f32 getTrackKey8(void *pMotion, MOTION_TRACK *track, f32 frame) {
-    TRACK_KEY8_HEAD *pHead = (TRACK_KEY8_HEAD *)((u8 *)pMotion + track->m_Offset);
+f32 getTrackKey8(void *pMotion, MOTION_TRACK *pTrack, f32 frame) {
+    TRACK_KEY8_HEAD *pHead = (TRACK_KEY8_HEAD *)((u8 *)pMotion + pTrack->m_Offset);
     TRACK_KEY8 *pKey = pHead->m_Key;
     f32 base = unpackF16(pHead->m_Base);
     f32 scale = unpackF16(pHead->m_Scale);
-    u32 num = track->m_KeyNum;
+    u32 num = pTrack->m_KeyNum;
     f32 now = 0.0f;
     f32 from;
     u32 i;
@@ -552,17 +552,17 @@ between:
     return hermiteTrack(t, valueFrom, valueTo, speedOut, speedIn);
 }
 
-f32 getTrackNone2(void *pMotion, MOTION_TRACK *track, f32 frame) {
+f32 getTrackNone2(void *pMotion, MOTION_TRACK *pTrack, f32 frame) {
     return 0.0f;
 }
 
 /* FAKE: goto; with break the test for the end of the keys stands behind the loop a second time */
-f32 getTrackKey16(void *pMotion, MOTION_TRACK *track, f32 frame) {
-    TRACK_KEY16_HEAD *pHead = (TRACK_KEY16_HEAD *)((u8 *)pMotion + track->m_Offset);
+f32 getTrackKey16(void *pMotion, MOTION_TRACK *pTrack, f32 frame) {
+    TRACK_KEY16_HEAD *pHead = (TRACK_KEY16_HEAD *)((u8 *)pMotion + pTrack->m_Offset);
     TRACK_KEY16 *pKey = pHead->m_Key;
     f32 base = pHead->m_Base;
     f32 scale = pHead->m_Scale;
-    u32 num = track->m_KeyNum;
+    u32 num = pTrack->m_KeyNum;
     u32 i;
     u32 no;
     u32 next;
@@ -600,10 +600,10 @@ between:
     return hermiteTrack(t, pKey[no].m_Value * scale + base, pKey[next].m_Value * scale + base, pKey[no].m_SpeedOut * outScale + outBase, pKey[next].m_SpeedIn * inScale + inBase);
 }
 
-f32 getTrackFrame16(void *pMotion, MOTION_TRACK *track, f32 frame) {
+f32 getTrackFrame16(void *pMotion, MOTION_TRACK *pTrack, f32 frame) {
     int no = (int)frame;
     int num = ((MOTION_DATA *)pMotion)->m_FrameNum;
-    TRACK_FRAME16 *pHead = (TRACK_FRAME16 *)((u8 *)pMotion + track->m_Offset);
+    TRACK_FRAME16 *pHead = (TRACK_FRAME16 *)((u8 *)pMotion + pTrack->m_Offset);
     u16 *value = (u16 *)(pHead + 1);
     if (no >= num - 1) {
         return value[num - 1] * pHead->m_Scale + pHead->m_Base;
@@ -611,16 +611,16 @@ f32 getTrackFrame16(void *pMotion, MOTION_TRACK *track, f32 frame) {
     f32 rate = frame - no;
     f32 now = value[no] * pHead->m_Scale + pHead->m_Base;
     f32 next = value[no + 1] * pHead->m_Scale + pHead->m_Base;
-    if (track->m_No == TRACK_ROT_X || track->m_No == TRACK_ROT_Y || track->m_No == TRACK_ROT_Z) {
+    if (pTrack->m_No == TRACK_ROT_X || pTrack->m_No == TRACK_ROT_Y || pTrack->m_No == TRACK_ROT_Z) {
         return Ang_mult_late(next, now, rate);
     }
     return now * (1.0f - rate) + next * rate;
 }
 
 /* FAKE: goto; with break the test for the end of the keys stands behind the loop a second time */
-f32 getTrackKeyFloat(void *pMotion, MOTION_TRACK *track, f32 frame) {
-    TRACK_KEY_FLOAT *pKey = (TRACK_KEY_FLOAT *)((u8 *)pMotion + track->m_Offset);
-    u32 num = track->m_KeyNum;
+f32 getTrackKeyFloat(void *pMotion, MOTION_TRACK *pTrack, f32 frame) {
+    TRACK_KEY_FLOAT *pKey = (TRACK_KEY_FLOAT *)((u8 *)pMotion + pTrack->m_Offset);
+    u32 num = pTrack->m_KeyNum;
     u32 i;
     u32 no;
     u32 next;
@@ -654,7 +654,7 @@ between:
     return hermiteTrack(t, pKey[no].m_Value, pKey[next].m_Value, pKey[no].m_SpeedOut, pKey[next].m_SpeedIn);
 }
 
-f32 getTrackNone6(void *pMotion, MOTION_TRACK *track, f32 frame) {
+f32 getTrackNone6(void *pMotion, MOTION_TRACK *pTrack, f32 frame) {
     return 0.0f;
 }
 
@@ -674,9 +674,9 @@ int MotionIsHaveParam(void *pMotion, int partsNo, int no) {
     if (!motion) {
         return 0;
     }
-    MOTION_TRACK *track = motion->m_Track;
-    for (u32 i = 0; i < motion->m_TrackNum; i++, track++) {
-        if (track->m_PartsNo == partsNo && (no == -1 || track->m_No == no)) {
+    MOTION_TRACK *pTrack = motion->m_Track;
+    for (u32 i = 0; i < motion->m_TrackNum; i++, pTrack++) {
+        if (pTrack->m_PartsNo == partsNo && (no == -1 || pTrack->m_No == no)) {
             return 1;
         }
     }
@@ -686,10 +686,10 @@ int MotionIsHaveParam(void *pMotion, int partsNo, int no) {
 f32 MotionGetParam(void *pMotion, int partsNo, int no, f32 frame) {
     if (pMotion) {
         MOTION_DATA *motion = (MOTION_DATA *)pMotion;
-        MOTION_TRACK *track = motion->m_Track;
-        for (u32 i = 0; i < motion->m_TrackNum; i++, track++) {
-            if (track->m_PartsNo == partsNo && (no == -1 || track->m_No == no)) {
-                return MotionTrackFunc[track->m_Type](motion, track, frame);
+        MOTION_TRACK *pTrack = motion->m_Track;
+        for (u32 i = 0; i < motion->m_TrackNum; i++, pTrack++) {
+            if (pTrack->m_PartsNo == partsNo && (no == -1 || pTrack->m_No == no)) {
+                return MotionTrackFunc[pTrack->m_Type](motion, pTrack, frame);
             }
         }
     }
@@ -713,40 +713,40 @@ int GetSeqSEBase(cObjBase *pObj) {
 
 void initMotionCurves(cObjBase *pObj) {
     MOTION_DATA *pMotion = (MOTION_DATA *)pObj->m_pMotionData;
-    MOTION_TRACK *track = pMotion->m_Track;
+    MOTION_TRACK *pTrack = pMotion->m_Track;
     int mirror = (pObj->m_MotionMode >> 1) & 1;
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_X) {
-        initMotionCurve(&pObj->m_RotCurve[0], pMotion, track++);
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_X) {
+        initMotionCurve(&pObj->m_RotCurve[0], pMotion, pTrack++);
     } else {
         clearMotionCurve(&pObj->m_RotCurve[0]);
     }
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_Y) {
-        initMotionCurve(&pObj->m_RotCurve[1], pMotion, track++);
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_Y) {
+        initMotionCurve(&pObj->m_RotCurve[1], pMotion, pTrack++);
     } else {
         clearMotionCurve(&pObj->m_RotCurve[1]);
     }
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_MOVE_Z) {
-        initMotionCurve(&pObj->m_RotCurve[2], pMotion, track++);
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_MOVE_Z) {
+        initMotionCurve(&pObj->m_RotCurve[2], pMotion, pTrack++);
     } else {
         clearMotionCurve(&pObj->m_RotCurve[2]);
     }
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_TURN_X) {
-        track++;
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_X) {
+        pTrack++;
     }
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_TURN_Y) {
-        track++;
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_Y) {
+        pTrack++;
     }
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_TURN_Z) {
-        track++;
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_TURN_Z) {
+        pTrack++;
     }
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_X) {
-        track++;
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_X) {
+        pTrack++;
     }
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_Y) {
-        track++;
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_Y) {
+        pTrack++;
     }
-    if (track->m_PartsNo == -1 && track->m_No == TRACK_SIZE_Z) {
-        track++;
+    if (pTrack->m_PartsNo == -1 && pTrack->m_No == TRACK_SIZE_Z) {
+        pTrack++;
     }
     int num = pObj->m_PartsNum;
     for (int i = 0; i < num; i++) {
@@ -760,204 +760,204 @@ void initMotionCurves(cObjBase *pObj) {
             pParts = pOwn->m_pLinked;
         }
         if (pParts->m_PartsFlag & (1 << cParts::PARTS_NO_MOTION)) {
-            while (track->m_PartsNo == i) {
-                track++;
+            while (pTrack->m_PartsNo == i) {
+                pTrack++;
             }
             continue;
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_POS_X) {
-            track++;
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_X) {
+            pTrack++;
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_POS_Y) {
-            track++;
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_Y) {
+            pTrack++;
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_POS_Z) {
-            track++;
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_POS_Z) {
+            pTrack++;
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_ROT_X) {
-            initMotionCurve(&pParts->m_RotCurve[0], pMotion, track++);
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_X) {
+            initMotionCurve(&pParts->m_RotCurve[0], pMotion, pTrack++);
         } else {
             clearMotionCurve(&pParts->m_RotCurve[0]);
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_ROT_Y) {
-            initMotionCurve(&pParts->m_RotCurve[1], pMotion, track++);
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_Y) {
+            initMotionCurve(&pParts->m_RotCurve[1], pMotion, pTrack++);
         } else {
             clearMotionCurve(&pParts->m_RotCurve[1]);
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_ROT_Z) {
-            initMotionCurve(&pParts->m_RotCurve[2], pMotion, track++);
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_ROT_Z) {
+            initMotionCurve(&pParts->m_RotCurve[2], pMotion, pTrack++);
         } else {
             clearMotionCurve(&pParts->m_RotCurve[2]);
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_X) {
-            track++;
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_X) {
+            pTrack++;
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_Y) {
-            track++;
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_Y) {
+            pTrack++;
         }
-        if (track->m_PartsNo == i && track->m_No == TRACK_SCALE_Z) {
-            track++;
+        if (pTrack->m_PartsNo == i && pTrack->m_No == TRACK_SCALE_Z) {
+            pTrack++;
         }
     }
 }
 
-void clearMotionCurve(MOTION_CURVE *curve) {
-    curve->m_pHead = 0;
-    curve->m_pKey = 0;
-    curve->m_FrameFrom = 0;
-    curve->m_FrameTo = 0;
+void clearMotionCurve(MOTION_CURVE *pCurve) {
+    pCurve->m_pHead = 0;
+    pCurve->m_pKey = 0;
+    pCurve->m_FrameFrom = 0;
+    pCurve->m_FrameTo = 0;
 }
 
-void initMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track) {
-    curve->m_Type = track->m_Type;
-    switch (curve->m_Type) {
+void initMotionCurve(MOTION_CURVE *pCurve, void *pMotion, MOTION_TRACK *pTrack) {
+    pCurve->m_Type = pTrack->m_Type;
+    switch (pCurve->m_Type) {
     case TRACK_KEY_8: {
-        TRACK_KEY8_HEAD *pHead = (TRACK_KEY8_HEAD *)((u8 *)pMotion + track->m_Offset);
-        curve->m_pHead = pHead;
-        curve->m_pKey = pHead->m_Key;
-        if (track->m_KeyNum >= 2) {
-            curve->m_pKey = &pHead->m_Key[1];
-            curve->m_FrameFrom = 0;
-            curve->m_FrameTo = pHead->m_Key[1].m_Frame;
-            readMotionCurveKeys(curve);
+        TRACK_KEY8_HEAD *pHead = (TRACK_KEY8_HEAD *)((u8 *)pMotion + pTrack->m_Offset);
+        pCurve->m_pHead = pHead;
+        pCurve->m_pKey = pHead->m_Key;
+        if (pTrack->m_KeyNum >= 2) {
+            pCurve->m_pKey = &pHead->m_Key[1];
+            pCurve->m_FrameFrom = 0;
+            pCurve->m_FrameTo = pHead->m_Key[1].m_Frame;
+            readMotionCurveKeys(pCurve);
         } else {
-            curve->m_Type = TRACK_CONST;
-            curve->m_From = 0.0f;
+            pCurve->m_Type = TRACK_CONST;
+            pCurve->m_From = 0.0f;
         }
         break;
     }
     case TRACK_KEY_16: {
-        TRACK_KEY16_HEAD *pHead = (TRACK_KEY16_HEAD *)((u8 *)pMotion + track->m_Offset);
-        curve->m_pHead = pHead;
-        curve->m_pKey = pHead->m_Key;
-        if (track->m_KeyNum >= 2) {
-            curve->m_pKey = &pHead->m_Key[1];
-            curve->m_FrameFrom = 0;
-            curve->m_FrameTo = pHead->m_Key[1].m_Frame;
-            readMotionCurveKeys(curve);
+        TRACK_KEY16_HEAD *pHead = (TRACK_KEY16_HEAD *)((u8 *)pMotion + pTrack->m_Offset);
+        pCurve->m_pHead = pHead;
+        pCurve->m_pKey = pHead->m_Key;
+        if (pTrack->m_KeyNum >= 2) {
+            pCurve->m_pKey = &pHead->m_Key[1];
+            pCurve->m_FrameFrom = 0;
+            pCurve->m_FrameTo = pHead->m_Key[1].m_Frame;
+            readMotionCurveKeys(pCurve);
         } else {
-            curve->m_Type = TRACK_CONST;
-            curve->m_From = 0.0f;
+            pCurve->m_Type = TRACK_CONST;
+            pCurve->m_From = 0.0f;
         }
         break;
     }
     case TRACK_KEY_F: {
-        TRACK_KEY_FLOAT *pKey = (TRACK_KEY_FLOAT *)((u8 *)pMotion + track->m_Offset);
-        curve->m_pKey = pKey;
-        if (track->m_KeyNum >= 2) {
-            curve->m_pKey = &pKey[1];
-            curve->m_FrameFrom = 0;
-            curve->m_FrameTo = pKey[1].m_Frame;
-            readMotionCurveKeys(curve);
+        TRACK_KEY_FLOAT *pKey = (TRACK_KEY_FLOAT *)((u8 *)pMotion + pTrack->m_Offset);
+        pCurve->m_pKey = pKey;
+        if (pTrack->m_KeyNum >= 2) {
+            pCurve->m_pKey = &pKey[1];
+            pCurve->m_FrameFrom = 0;
+            pCurve->m_FrameTo = pKey[1].m_Frame;
+            readMotionCurveKeys(pCurve);
         } else {
-            curve->m_Type = TRACK_CONST;
-            curve->m_From = 0.0f;
+            pCurve->m_Type = TRACK_CONST;
+            pCurve->m_From = 0.0f;
         }
         break;
     }
     case TRACK_CONST:
     default:
-        curve->m_From = track->m_Value;
+        pCurve->m_From = pTrack->m_Value;
         break;
     }
 }
 
-f32 getMotionCurve(MOTION_CURVE *curve, void *pMotion, MOTION_TRACK *track, f32 frame) {
-    if (curve->m_Type == TRACK_CONST) {
-        return curve->m_From;
+f32 getMotionCurve(MOTION_CURVE *pCurve, void *pMotion, MOTION_TRACK *pTrack, f32 frame) {
+    if (pCurve->m_Type == TRACK_CONST) {
+        return pCurve->m_From;
     }
     bool isNew = false;
     u32 no = 0;
     if (!(frame < 0.0f)) {
         no = fpuCeil(frame);
     }
-    if (frame < curve->m_FrameFrom) {
-        initMotionCurve(curve, pMotion, track);
+    if (frame < pCurve->m_FrameFrom) {
+        initMotionCurve(pCurve, pMotion, pTrack);
     }
-    switch (curve->m_Type) {
+    switch (pCurve->m_Type) {
     case TRACK_KEY_8:
-        while (curve->m_FrameTo < no) {
-            TRACK_KEY8 *pKey = (TRACK_KEY8 *)curve->m_pKey;
+        while (pCurve->m_FrameTo < no) {
+            TRACK_KEY8 *pKey = (TRACK_KEY8 *)pCurve->m_pKey;
             isNew = true;
-            curve->m_FrameFrom = curve->m_FrameTo;
-            curve->m_pKey = &pKey[1];
-            curve->m_FrameTo += pKey[1].m_Frame;
+            pCurve->m_FrameFrom = pCurve->m_FrameTo;
+            pCurve->m_pKey = &pKey[1];
+            pCurve->m_FrameTo += pKey[1].m_Frame;
         }
         break;
     case TRACK_KEY_16:
-        while (curve->m_FrameTo < no) {
-            TRACK_KEY16 *pKey = (TRACK_KEY16 *)curve->m_pKey;
+        while (pCurve->m_FrameTo < no) {
+            TRACK_KEY16 *pKey = (TRACK_KEY16 *)pCurve->m_pKey;
             isNew = true;
-            curve->m_pKey = &pKey[1];
-            curve->m_FrameFrom = curve->m_FrameTo;
-            curve->m_FrameTo = pKey[1].m_Frame;
+            pCurve->m_pKey = &pKey[1];
+            pCurve->m_FrameFrom = pCurve->m_FrameTo;
+            pCurve->m_FrameTo = pKey[1].m_Frame;
         }
         break;
     case TRACK_KEY_F:
-        while (curve->m_FrameTo < no) {
-            TRACK_KEY_FLOAT *pKey = (TRACK_KEY_FLOAT *)curve->m_pKey;
+        while (pCurve->m_FrameTo < no) {
+            TRACK_KEY_FLOAT *pKey = (TRACK_KEY_FLOAT *)pCurve->m_pKey;
             isNew = true;
-            curve->m_pKey = &pKey[1];
-            curve->m_FrameFrom = curve->m_FrameTo;
-            curve->m_FrameTo = pKey[1].m_Frame;
+            pCurve->m_pKey = &pKey[1];
+            pCurve->m_FrameFrom = pCurve->m_FrameTo;
+            pCurve->m_FrameTo = pKey[1].m_Frame;
         }
         break;
     }
     if (isNew) {
-        readMotionCurveKeys(curve);
+        readMotionCurveKeys(pCurve);
     }
-    if (curve->m_FrameFrom == frame) {
-        return curve->m_From;
+    if (pCurve->m_FrameFrom == frame) {
+        return pCurve->m_From;
     }
-    if (curve->m_FrameTo == frame) {
-        return curve->m_To;
+    if (pCurve->m_FrameTo == frame) {
+        return pCurve->m_To;
     }
-    switch (curve->m_Type) {
+    switch (pCurve->m_Type) {
     case TRACK_KEY_8:
     case TRACK_KEY_16:
     case TRACK_KEY_F:
-        return hermite((frame - curve->m_FrameFrom) / (curve->m_FrameTo - curve->m_FrameFrom), curve->m_From, curve->m_To, curve->m_SpeedFrom, curve->m_SpeedTo);
+        return hermite((frame - pCurve->m_FrameFrom) / (pCurve->m_FrameTo - pCurve->m_FrameFrom), pCurve->m_From, pCurve->m_To, pCurve->m_SpeedFrom, pCurve->m_SpeedTo);
     }
-    return curve->m_From;
+    return pCurve->m_From;
 }
 
 /* the values of the two keys around the present frame */
-void readMotionCurveKeys(MOTION_CURVE *curve) {
-    switch (curve->m_Type) {
+void readMotionCurveKeys(MOTION_CURVE *pCurve) {
+    switch (pCurve->m_Type) {
     case TRACK_CONST:
         break;
     case TRACK_KEY_8: {
-        f32 base = unpackF16(((TRACK_KEY8_HEAD *)curve->m_pHead)->m_Base);
-        f32 scale = unpackF16(((TRACK_KEY8_HEAD *)curve->m_pHead)->m_Scale);
-        TRACK_KEY8_HEAD *pHead = (TRACK_KEY8_HEAD *)curve->m_pHead;
+        f32 base = unpackF16(((TRACK_KEY8_HEAD *)pCurve->m_pHead)->m_Base);
+        f32 scale = unpackF16(((TRACK_KEY8_HEAD *)pCurve->m_pHead)->m_Scale);
+        TRACK_KEY8_HEAD *pHead = (TRACK_KEY8_HEAD *)pCurve->m_pHead;
         F32X4 half = { { pHead->m_SpeedInBase, pHead->m_SpeedInScale, pHead->m_SpeedOutBase, pHead->m_SpeedOutScale } };
         F32X4 speed;
         unpackF16x4(speed, half);
-        TRACK_KEY8 *pKey = (TRACK_KEY8 *)curve->m_pKey;
-        TRACK_KEY8 *before = pKey - 1;
-        curve->m_To = pKey->m_Value * scale + base;
-        curve->m_SpeedTo = pKey->m_SpeedIn * speed.f[1] + speed.f[0];
-        curve->m_From = before->m_Value * scale + base;
-        curve->m_SpeedFrom = before->m_SpeedOut * speed.f[3] + speed.f[2];
+        TRACK_KEY8 *pKey = (TRACK_KEY8 *)pCurve->m_pKey;
+        TRACK_KEY8 *pBefore = pKey - 1;
+        pCurve->m_To = pKey->m_Value * scale + base;
+        pCurve->m_SpeedTo = pKey->m_SpeedIn * speed.f[1] + speed.f[0];
+        pCurve->m_From = pBefore->m_Value * scale + base;
+        pCurve->m_SpeedFrom = pBefore->m_SpeedOut * speed.f[3] + speed.f[2];
         break;
     }
     case TRACK_KEY_16: {
-        TRACK_KEY16 *pKey = (TRACK_KEY16 *)curve->m_pKey;
-        TRACK_KEY16_HEAD *pHead = (TRACK_KEY16_HEAD *)curve->m_pHead;
-        TRACK_KEY16 *before = pKey - 1;
-        curve->m_To = pKey->m_Value * pHead->m_Scale + pHead->m_Base;
-        curve->m_SpeedTo = pKey->m_SpeedIn * pHead->m_SpeedInScale + pHead->m_SpeedInBase;
-        curve->m_From = before->m_Value * pHead->m_Scale + pHead->m_Base;
-        curve->m_SpeedFrom = before->m_SpeedOut * pHead->m_SpeedOutScale + pHead->m_SpeedOutBase;
+        TRACK_KEY16 *pKey = (TRACK_KEY16 *)pCurve->m_pKey;
+        TRACK_KEY16_HEAD *pHead = (TRACK_KEY16_HEAD *)pCurve->m_pHead;
+        TRACK_KEY16 *pBefore = pKey - 1;
+        pCurve->m_To = pKey->m_Value * pHead->m_Scale + pHead->m_Base;
+        pCurve->m_SpeedTo = pKey->m_SpeedIn * pHead->m_SpeedInScale + pHead->m_SpeedInBase;
+        pCurve->m_From = pBefore->m_Value * pHead->m_Scale + pHead->m_Base;
+        pCurve->m_SpeedFrom = pBefore->m_SpeedOut * pHead->m_SpeedOutScale + pHead->m_SpeedOutBase;
         break;
     }
     case TRACK_KEY_F: {
-        TRACK_KEY_FLOAT *pKey = (TRACK_KEY_FLOAT *)curve->m_pKey;
-        TRACK_KEY_FLOAT *before = pKey - 1;
-        curve->m_From = before->m_Value;
-        curve->m_To = pKey->m_Value;
-        curve->m_SpeedFrom = before->m_SpeedOut;
-        curve->m_SpeedTo = pKey->m_SpeedIn;
+        TRACK_KEY_FLOAT *pKey = (TRACK_KEY_FLOAT *)pCurve->m_pKey;
+        TRACK_KEY_FLOAT *pBefore = pKey - 1;
+        pCurve->m_From = pBefore->m_Value;
+        pCurve->m_To = pKey->m_Value;
+        pCurve->m_SpeedFrom = pBefore->m_SpeedOut;
+        pCurve->m_SpeedTo = pKey->m_SpeedIn;
         break;
     }
     }

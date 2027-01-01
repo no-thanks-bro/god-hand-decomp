@@ -88,16 +88,16 @@ void cR408::checkEvent() {
     while (!Sce()->isEventStartOk()) {
         Sce()->sleep(1);
     }
-    cOmDoor2 *door = (cOmDoor2 *)objbaseArray.SearchOM("dor1");
-    door->setOpenType(cOmDoor2::OPEN_DOWN);
+    cOmDoor2 *pDoor = (cOmDoor2 *)objbaseArray.SearchOM("dor1");
+    pDoor->setOpenType(cOmDoor2::OPEN_DOWN);
     cEmWrap woman(EM_WOMAN);
     cVec pos;
     g_SceAt.getCenterPos(AT_SWITCH, pos);
     Sce()->startSoftEvent(SOFT_EVENT_0);
     Sce()->setCam("A00");
     g_EmSet.setEm(woman.m_No);
-    if (door) {
-        door->setOpen();
+    if (pDoor) {
+        pDoor->setOpen();
     }
     Sce()->sleep(15);
     if (g_EmManage.GetEm(woman.m_No)) {
@@ -113,7 +113,7 @@ void cR408::checkEvent() {
     Sce()->waitCam();
     Sce()->endSoftEvent();
     Sce()->taskExec(cR408::checkEventEmSet, -1);
-    cEm00 *enemy = 0;
+    cEm00 *pEnemy = 0;
     while (1) {
         if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_WOMAN_DEAD) && woman.isDead() == 1) {
             bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_WOMAN_DEAD);
@@ -135,11 +135,11 @@ void cR408::checkEvent() {
                 cEmWrap em(EmNo[i]);
                 if (g_EmManage.GetEm(em.m_No) && !em.isDead() && em.GetVital() > 0 && g_SceAt.AtHitCheckNo(em.getPos(), AT_BRIDGE) == 1) {
                     em.setMutekiTimer(5.0f);
-                    enemy = g_EmManage.GetEm(em.m_No);
+                    pEnemy = g_EmManage.GetEm(em.m_No);
                     break;
                 }
             }
-            if (enemy) {
+            if (pEnemy) {
                 break;
             }
         }
@@ -157,22 +157,22 @@ void cR408::checkEvent() {
         Sce()->setCam("A01");
         Sce()->sleep(75);
     }
-    if (enemy) {
-        enemy->setSuspend(false);
+    if (pEnemy) {
+        pEnemy->setSuspend(false);
     }
     Sce()->setCam("A02");
     Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
-    cObj *bridge = scrArray.SearchScroll("brdge");
+    cObj *pBridge = scrArray.SearchScroll("brdge");
     cOmSub sub;
-    sub.initMove1_pos(bridge, -1, 60, cVec(0.0f, -3.0f, 0.0f), 0.2f, 0.2f);
+    sub.initMove1_pos(pBridge, -1, 60, cVec(0.0f, -3.0f, 0.0f), 0.2f, 0.2f);
     sub.setVibration(8, 8, 2.0f, 0.5f, 2.0f);
     while (sub.move() == 1) {
         Sce()->sleep(1);
     }
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    if (enemy) {
-        enemy->setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
+    if (pEnemy) {
+        pEnemy->setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     }
     if (!woman.isDead()) {
         while (1) {
@@ -226,9 +226,9 @@ void cR408::checkEventEmSet() {
         }
         Sce()->sleep(1);
     }
-    cOmDoor2 *door = (cOmDoor2 *)objbaseArray.SearchOM("dor1");
-    if (door) {
-        door->setClose();
+    cOmDoor2 *pDoor = (cOmDoor2 *)objbaseArray.SearchOM("dor1");
+    if (pDoor) {
+        pDoor->setClose();
     }
     Sce()->exit();
 }

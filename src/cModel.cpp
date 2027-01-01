@@ -211,22 +211,22 @@ int cModel::createParts(const MODEL_DATA *pData) {
             return 0;
         }
         pLast->m_pNext = p;
-        const JOINT *joint = modelData.getJoint(i);
-        *p->m_pLocalPos = cVec(joint->m_Pos[0], joint->m_Pos[1], joint->m_Pos[2]);
-        if (joint->m_ParentNo < 0) {
+        const JOINT *pJoint = modelData.getJoint(i);
+        *p->m_pLocalPos = cVec(pJoint->m_Pos[0], pJoint->m_Pos[1], pJoint->m_Pos[2]);
+        if (pJoint->m_ParentNo < 0) {
             p->m_pParentParts = this;
         } else {
-            p->m_pParentParts = searchParts(joint->m_ParentNo);
+            p->m_pParentParts = searchParts(pJoint->m_ParentNo);
         }
         pLast = pLast->m_pNext;
     }
     for (int i = 0; i < m_PartsNum; i++) {
         cParts *p = searchParts(i);
-        const JOINT *joint = modelData.getJoint(i);
-        if (joint->m_PairNo < 0) {
+        const JOINT *pJoint = modelData.getJoint(i);
+        if (pJoint->m_PairNo < 0) {
             p->m_pLinked = p;
         } else {
-            p->m_pLinked = searchParts(joint->m_PairNo);
+            p->m_pLinked = searchParts(pJoint->m_PairNo);
         }
     }
     /* the pose of the data file, at the origin */
@@ -621,14 +621,14 @@ void cModel::Tag_set_rate(int no, bool isFar) {
            then the model itself, so that it does not show through itself. This one: the colours count again */
         PACKET_TAG *p = (PACKET_TAG *)Gp_alloc(sizeof(PACKET_TAG) * 3);
         {
-            PACKET_TAG *top = p;
+            PACKET_TAG *pTop = p;
             p->set(2, VIF1_FLUSH, VIF1_DIRECT | 2);
             p++;
             p->set(SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, 0);
             p++;
             ((PACKET_REG *)p)->set(SCE_GS_SET_FRAME(0x70, DisplayW() / 64, 0, 0), SCE_GS_FRAME_1);
             p++;
-            addOtExtra(this, getMeshPtr(0)->m_Flag, top, no);
+            addOtExtra(this, getMeshPtr(0)->m_Flag, pTop, no);
         }
         for (MESH *pMesh = getMeshPtr(0); pMesh; pMesh = pMesh->m_pNext) {
             if (pMesh->m_Flag & MESH::NO_DISP) {
@@ -643,7 +643,7 @@ void cModel::Tag_set_rate(int no, bool isFar) {
         {
             s16 otNo = no;
             p = (PACKET_TAG *)Gp_alloc(sizeof(PACKET_TAG) * 9);
-            PACKET_TAG *top = p;
+            PACKET_TAG *pTop = p;
             p->set(DMA_TAG_CNT | 5, VIF1_FLUSH, VIF1_DIRECT | 5);
             p++;
             p->set(SCE_GIF_SET_TAG(4, 1, 0, 0, SCE_GIF_PACKED, 1), SCE_GIF_PACKED_AD, 0);
@@ -661,7 +661,7 @@ void cModel::Tag_set_rate(int no, bool isFar) {
             p->set(dmaRef(m_pMtxPacket[frame], 21), VIF1_NOP, VIF1_NOP);
             p++;
             p->set(0, VIF1_NOP, VIF1_NOP);
-            addOtPacket(this, getMeshPtr(0)->m_Flag, top, p, otNo);
+            addOtPacket(this, getMeshPtr(0)->m_Flag, pTop, p, otNo);
         }
     }
 }
@@ -777,7 +777,7 @@ void cModel::addOtMeshFade(MESH *pMesh, s16 no) {
     int prg = (m_ModelFlag & MODEL_2000) ? PRG_MODEL_2000 : PRG_SKIN;
     setModelRefTag(this, prg, frame);
     PACKET_TAG *p = (PACKET_TAG *)Gp_alloc(sizeof(PACKET_TAG) * 5 + sizeof(MESH::VU_PACKET));
-    PACKET_TAG *top = p;
+    PACKET_TAG *pTop = p;
     if (!p) {
         return;
     }
@@ -801,18 +801,18 @@ void cModel::addOtMeshFade(MESH *pMesh, s16 no) {
     sceVu0FVECTOR scroll = {pMesh->m_ScrollU, pMesh->m_ScrollV, 0.0f, 1.0f};
     VU_PACKET(p)->clipMtx[3] = scroll;
     p = (PACKET_TAG *)(VU_PACKET(p) + 1);
-    PACKET_TAG *prgTag = p;
+    PACKET_TAG *pPrgTag = p;
     p->set(DMA_TAG_CNT, VIF1_NOP, VIF1_NOP);
     p++;
-    PACKET_TAG *startTag = p;
+    PACKET_TAG *pStartTag = p;
     p->set(DMA_TAG_CNT, VIF1_NOP, VIF1_NOP);
     p++;
     MESH::GS_PACKET *pGs = &pMesh->m_Gs[frame];
     p->set(pGs->tex.dma, VIF1_NOP, VIF1_NOP);
     p++;
     p->set(0, VIF1_NOP, VIF1_NOP);
-    setRefTag(&prgTag->dma, &startTag->dma, prg);
-    addOtPacket(this, pMesh->m_Flag, top, p, no);
+    setRefTag(&pPrgTag->dma, &pStartTag->dma, prg);
+    addOtPacket(this, pMesh->m_Flag, pTop, p, no);
 }
 
 void cModel::addOtMeshRate(MESH *pMesh, s16 no) {
@@ -891,17 +891,17 @@ int cModel::makePacketRate() {
     } while (pParts);
     do {
         PACKET *pPacket = m_pPacket[frame];
-        MTX_PACKET *mtx = m_pMtxPacket[frame];
-        if (!pPacket || !mtx) {
+        MTX_PACKET *pMtx = m_pMtxPacket[frame];
+        if (!pPacket || !pMtx) {
             return 0;
         }
-        pPacket->m_Mtx.dma = DMA_ADDR(mtx) | DMA_TAG_REF | 21;
+        pPacket->m_Mtx.dma = DMA_ADDR(pMtx) | DMA_TAG_REF | 21;
         pPacket->m_Mtx.vif[0] = VIF1_NOP;
         pPacket->m_Mtx.vif[1] = VIF1_NOP;
-        mtx->vif[0] = VIF1_NOP;
-        mtx->vif[1] = VIF1_NOP;
-        mtx->vif[2] = VIF1_STCYCL | VIF1_CYCLE(4, 4);
-        mtx->vif[3] = VIF1_UNPACK_V4_32 | 20 << 16 | 192;
+        pMtx->vif[0] = VIF1_NOP;
+        pMtx->vif[1] = VIF1_NOP;
+        pMtx->vif[2] = VIF1_STCYCL | VIF1_CYCLE(4, 4);
+        pMtx->vif[3] = VIF1_UNPACK_V4_32 | 20 << 16 | 192;
         pPacket->m_Direct.dma = DMA_TAG_CNT | 2;
         pPacket->m_Direct.vif[0] = VIF1_FLUSH;
         pPacket->m_Direct.vif[1] = VIF1_DIRECT | 2;
@@ -966,17 +966,17 @@ int cModel::makePacketScr() {
     } while (pParts);
     do {
         PACKET *pPacket = m_pPacket[frame];
-        MTX_PACKET *mtx = m_pMtxPacket[frame];
-        if (!pPacket || !mtx) {
+        MTX_PACKET *pMtx = m_pMtxPacket[frame];
+        if (!pPacket || !pMtx) {
             return 0;
         }
-        pPacket->m_Mtx.dma = DMA_ADDR(mtx) | DMA_TAG_REF | 21;
+        pPacket->m_Mtx.dma = DMA_ADDR(pMtx) | DMA_TAG_REF | 21;
         pPacket->m_Mtx.vif[0] = VIF1_NOP;
         pPacket->m_Mtx.vif[1] = VIF1_NOP;
-        mtx->vif[0] = VIF1_NOP;
-        mtx->vif[1] = VIF1_NOP;
-        mtx->vif[2] = VIF1_STCYCL | VIF1_CYCLE(4, 4);
-        mtx->vif[3] = VIF1_UNPACK_V4_32 | 20 << 16;
+        pMtx->vif[0] = VIF1_NOP;
+        pMtx->vif[1] = VIF1_NOP;
+        pMtx->vif[2] = VIF1_STCYCL | VIF1_CYCLE(4, 4);
+        pMtx->vif[3] = VIF1_UNPACK_V4_32 | 20 << 16;
         pPacket->m_Direct.dma = DMA_TAG_CNT | 2;
         pPacket->m_Direct.vif[0] = VIF1_FLUSH;
         pPacket->m_Direct.vif[1] = VIF1_DIRECT | 2;
@@ -1237,11 +1237,11 @@ void cModel::selectLight(cWorldLight *pWork) {
     f32 powers[3] = {0.0f, 0.0f, 0.0f};
     cVec poses[3];
     f32 minPower = -1.0f;
-    LIGHT_DATA_TBL *highlight = 0;
-    LIGHT_ANIM *highlightAnim = 0;
+    LIGHT_DATA_TBL *pHighlight = 0;
+    LIGHT_ANIM *pHighlightAnim = 0;
     f32 highlightPower = -1.0f;
-    LIGHT_DATA_TBL *shadow = 0;
-    LIGHT_ANIM *shadowAnim = 0;
+    LIGHT_DATA_TBL *pShadow = 0;
+    LIGHT_ANIM *pShadowAnim = 0;
     f32 shadowPower = -1.0f;
     int minNo = 0;
     for (int i = 0; i < num; i++) {
@@ -1296,18 +1296,18 @@ void cModel::selectLight(cWorldLight *pWork) {
             if ((m_TransFlag & TRANS_HIGHLIGHT) && highlightPower < power) {
                 highlightPower = power;
                 pWork->m_HighlightDir = pos;
-                highlight = pLight;
+                pHighlight = pLight;
                 if (isFlag(pLight->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
-                    highlightAnim = pWork->getAnim(i);
+                    pHighlightAnim = pWork->getAnim(i);
                 }
             }
         } else if (isFlag(pLight->m_Flag, LIGHT_DATA_TBL::FLAG_SHADOW) == true) {
             if (shadowPower < power) {
                 shadowPower = power;
                 pWork->m_ShadowDir = pos;
-                shadow = pLight;
+                pShadow = pLight;
                 if (isFlag(pLight->m_Flag, LIGHT_DATA_TBL::FLAG_ANIM)) {
-                    shadowAnim = pWork->getAnim(i);
+                    pShadowAnim = pWork->getAnim(i);
                 }
             }
         } else if (minPower < power) {
@@ -1339,8 +1339,8 @@ void cModel::selectLight(cWorldLight *pWork) {
         pWork->m_LightColor[i].set(0.0f, 0.0f, 0.0f);
     }
     if (m_TransFlag & TRANS_HIGHLIGHT) {
-        if (highlight) {
-            calcLight(highlight, highlightAnim, pWork->m_HighlightDir, highlightPower, pWork->m_HighlightDir, pWork->m_HighlightColor, pWork);
+        if (pHighlight) {
+            calcLight(pHighlight, pHighlightAnim, pWork->m_HighlightDir, highlightPower, pWork->m_HighlightDir, pWork->m_HighlightColor, pWork);
         } else {
             f32 maxPower = -1.0f;
             int maxNo = 0;
@@ -1351,13 +1351,13 @@ void cModel::selectLight(cWorldLight *pWork) {
                 }
             }
             if (m_LightNo[maxNo] != 0xFF) {
-                highlightAnim = pWork->getAnim(m_LightNo[maxNo]);
+                pHighlightAnim = pWork->getAnim(m_LightNo[maxNo]);
             }
-            calcLight(pWork->getLight(m_LightNo[maxNo]), highlightAnim, poses[maxNo], powers[maxNo], pWork->m_HighlightDir, pWork->m_HighlightColor, pWork);
+            calcLight(pWork->getLight(m_LightNo[maxNo]), pHighlightAnim, poses[maxNo], powers[maxNo], pWork->m_HighlightDir, pWork->m_HighlightColor, pWork);
         }
     }
-    if (shadow) {
-        calcLight(shadow, shadowAnim, pWork->m_ShadowDir, shadowPower, pWork->m_ShadowDir, pWork->m_ShadowColor, pWork);
+    if (pShadow) {
+        calcLight(pShadow, pShadowAnim, pWork->m_ShadowDir, shadowPower, pWork->m_ShadowDir, pWork->m_ShadowColor, pWork);
     } else {
         pWork->m_ShadowDir.set(-0.16f, -0.95f, -0.26f);
         pWork->m_ShadowColor.set(0.5f, 0.5f, 0.5f, 1.0f);

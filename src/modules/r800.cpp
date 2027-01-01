@@ -68,23 +68,23 @@ void cR800::execGondola() {
         pl->DiscardWeapon();
         pl->DiscardThrowObj();
     }
-    cObj *gondola = scrArray.SearchScroll("_8a");
-    cObj *part0 = scrArray.SearchScroll("_8b");
-    cObj *part1 = scrArray.SearchScroll("_8d");
-    cObj *part2 = scrArray.SearchScroll("_8e");
-    cObj *part3 = scrArray.SearchScroll("_8f");
-    cObj *part4 = scrArray.SearchScroll("_8g");
-    if (gondola && part0 && part1 && part2 && part3 && part4) {
+    cObj *pGondola = scrArray.SearchScroll("_8a");
+    cObj *pPart0 = scrArray.SearchScroll("_8b");
+    cObj *pPart1 = scrArray.SearchScroll("_8d");
+    cObj *pPart2 = scrArray.SearchScroll("_8e");
+    cObj *pPart3 = scrArray.SearchScroll("_8f");
+    cObj *pPart4 = scrArray.SearchScroll("_8g");
+    if (pGondola && pPart0 && pPart1 && pPart2 && pPart3 && pPart4) {
         cVec move(0.0f, 6.0f, 0.0f);
         cOmSub sub;
-        sub.initMove1_pos(gondola, -1, 90, move, 0.2f, 0.2f);
+        sub.initMove1_pos(pGondola, -1, 90, move, 0.2f, 0.2f);
         sub.setVibration(6, 6, 1.0f, 0.3f, 1.0f);
         sub.addChild(Getplayer());
-        sub.addChild(part0);
-        sub.addChild(part1);
-        sub.addChild(part2);
-        sub.addChild(part3);
-        sub.addChild(part4);
+        sub.addChild(pPart0);
+        sub.addChild(pPart1);
+        sub.addChild(pPart2);
+        sub.addChild(pPart3);
+        sub.addChild(pPart4);
         for (u32 i = 0; i < 60; i++) {
             sub.move();
             Sce()->sleep(1);

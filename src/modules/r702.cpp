@@ -196,18 +196,18 @@ static void setGroup() {
         return;
     }
     cEmWrap em0(0), em1(1), em2(2), em3(3), em4(4), em5(5), em6(6), em7(7), em8(8), em9(9), em10(10);
-    cEmWrap *group0[GROUP_0_EM_NUM] = {&em0, &em1, &em2};
-    cEmWrap *group1[GROUP_1_EM_NUM] = {&em3, &em4, &em5};
-    cEmWrap *group2[GROUP_2_EM_NUM] = {&em6, &em7, &em8, &em9, &em10};
+    cEmWrap *pGroup0[GROUP_0_EM_NUM] = {&em0, &em1, &em2};
+    cEmWrap *pGroup1[GROUP_1_EM_NUM] = {&em3, &em4, &em5};
+    cEmWrap *pGroup2[GROUP_2_EM_NUM] = {&em6, &em7, &em8, &em9, &em10};
     u32 i;
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GROUP, -1, -1, 0, 0);
     switch (group) {
     case 0:
         for (i = 0; i < GROUP_0_EM_NUM; i++) {
-            g_EmSet.setEm(group0[i]->m_No);
-            group0[i]->setSuspend(false);
-            group0[i]->setAlphaMode(false);
-            cEm00 *pEm = g_EmManage.GetEm(group0[i]->m_No);
+            g_EmSet.setEm(pGroup0[i]->m_No);
+            pGroup0[i]->setSuspend(false);
+            pGroup0[i]->setAlphaMode(false);
+            cEm00 *pEm = g_EmManage.GetEm(pGroup0[i]->m_No);
             if (pEm) {
                 SetEffectPos(eEffDataType_Core, eEffId_0B, pEm, pEm->getWorldTranslation(), 1.5f, -1);
             }
@@ -215,10 +215,10 @@ static void setGroup() {
         break;
     case 1:
         for (i = 0; i < GROUP_1_EM_NUM; i++) {
-            g_EmSet.setEm(group1[i]->m_No);
-            group1[i]->setSuspend(false);
-            group1[i]->setAlphaMode(false);
-            cEm00 *pEm = g_EmManage.GetEm(group1[i]->m_No);
+            g_EmSet.setEm(pGroup1[i]->m_No);
+            pGroup1[i]->setSuspend(false);
+            pGroup1[i]->setAlphaMode(false);
+            cEm00 *pEm = g_EmManage.GetEm(pGroup1[i]->m_No);
             if (pEm) {
                 SetEffectPos(eEffDataType_Core, eEffId_0B, pEm, pEm->getWorldTranslation(), 1.5f, -1);
             }
@@ -226,10 +226,10 @@ static void setGroup() {
         break;
     case 2:
         for (i = 0; i < GROUP_2_EM_NUM; i++) {
-            g_EmSet.setEm(group2[i]->m_No);
-            group2[i]->setSuspend(false);
-            group2[i]->setAlphaMode(false);
-            cEm00 *pEm = g_EmManage.GetEm(group2[i]->m_No);
+            g_EmSet.setEm(pGroup2[i]->m_No);
+            pGroup2[i]->setSuspend(false);
+            pGroup2[i]->setAlphaMode(false);
+            cEm00 *pEm = g_EmManage.GetEm(pGroup2[i]->m_No);
             if (pEm) {
                 SetEffectPos(eEffDataType_Core, eEffId_0B, pEm, pEm->getWorldTranslation(), 1.5f, -1);
             }
@@ -244,23 +244,23 @@ static void startGroup() {
         return;
     }
     cEmWrap em0(0), em1(1), em2(2), em3(3), em4(4), em5(5), em6(6), em7(7), em8(8), em9(9), em10(10);
-    cEmWrap *group0[GROUP_0_EM_NUM] = {&em0, &em1, &em2};
-    cEmWrap *group1[GROUP_1_EM_NUM] = {&em3, &em4, &em5};
-    cEmWrap *group2[GROUP_2_EM_NUM] = {&em6, &em7, &em8, &em9, &em10};
+    cEmWrap *pGroup0[GROUP_0_EM_NUM] = {&em0, &em1, &em2};
+    cEmWrap *pGroup1[GROUP_1_EM_NUM] = {&em3, &em4, &em5};
+    cEmWrap *pGroup2[GROUP_2_EM_NUM] = {&em6, &em7, &em8, &em9, &em10};
     switch (group) {
     case 0:
         for (u32 i = 0; i < GROUP_0_EM_NUM; i++) {
-            group0[i]->StartAction();
+            pGroup0[i]->StartAction();
         }
         break;
     case 1:
         for (u32 i = 0; i < GROUP_1_EM_NUM; i++) {
-            group1[i]->StartAction();
+            pGroup1[i]->StartAction();
         }
         break;
     case 2:
         for (u32 i = 0; i < GROUP_2_EM_NUM; i++) {
-            group2[i]->StartAction();
+            pGroup2[i]->StartAction();
         }
         break;
     }
@@ -272,29 +272,29 @@ static bool isGroupDead() {
         return true;
     }
     cEmWrap em0(0), em1(1), em2(2), em3(3), em4(4), em5(5), em6(6), em7(7), em8(8), em9(9), em10(10);
-    cEmWrap *group0[GROUP_0_EM_NUM] = {&em0, &em1, &em2};
-    cEmWrap *group1[GROUP_1_EM_NUM] = {&em3, &em4, &em5};
-    cEmWrap *group2[GROUP_2_EM_NUM] = {&em6, &em7, &em8, &em9, &em10};
+    cEmWrap *pGroup0[GROUP_0_EM_NUM] = {&em0, &em1, &em2};
+    cEmWrap *pGroup1[GROUP_1_EM_NUM] = {&em3, &em4, &em5};
+    cEmWrap *pGroup2[GROUP_2_EM_NUM] = {&em6, &em7, &em8, &em9, &em10};
     int num = 0;
     u32 i;
     switch (group) {
     case 0:
         for (i = 0; i < GROUP_0_EM_NUM; i++) {
-            if (!group0[i]->isDead()) {
+            if (!pGroup0[i]->isDead()) {
                 num++;
             }
         }
         break;
     case 1:
         for (i = 0; i < GROUP_1_EM_NUM; i++) {
-            if (!group1[i]->isDead()) {
+            if (!pGroup1[i]->isDead()) {
                 num++;
             }
         }
         break;
     case 2:
         for (i = 0; i < GROUP_2_EM_NUM; i++) {
-            if (!group2[i]->isDead()) {
+            if (!pGroup2[i]->isDead()) {
                 num++;
             }
         }

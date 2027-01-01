@@ -62,8 +62,8 @@ void setScrollMesh(objScroll *pScr, int no) {
 
 void createScroll(const MESH_INFO *pInfo, const MESH_DATA *pData, int no, u8 isTexArchive) {
     objScroll *scr = dynamic_cast<objScroll *>(CreateObj(OBJ_ID_SCROLL, OBJ_ID_NONE));
-    const MESH_DATA *list[4]; /* not used */
-    list[0] = pData;
+    const MESH_DATA *pList[4]; /* not used */
+    pList[0] = pData;
     u32 texFlag = isTexArchive ? MESH::TEX_ARCHIVE : 0;
     u32 flag = texFlag | 0x1000;
     u8 layer = pInfo->m_LayerNo;

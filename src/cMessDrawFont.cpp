@@ -355,11 +355,11 @@ void cMessDrawFont::draw(f32 *pW, f32 *pH) {
     }
 }
 
-const u16 *cMessDrawFont::drawLetter(MESS_FONT_ENV *env) {
-    return drawLetter(m_X, m_Y, m_pText, m_pCode, m_pRubyCode, env, m_To - m_Time);
+const u16 *cMessDrawFont::drawLetter(MESS_FONT_ENV *pEnv) {
+    return drawLetter(m_X, m_Y, m_pText, m_pCode, m_pRubyCode, pEnv, m_To - m_Time);
 }
 
-const u16 *cMessDrawFont::drawLetter(f32 x, f32 y, const u16 *text, const u16 *code, const u16 *ruby, MESS_FONT_ENV *env, int time) {
+const u16 *cMessDrawFont::drawLetter(f32 x, f32 y, const u16 *text, const u16 *code, const u16 *ruby, MESS_FONT_ENV *pEnv, int time) {
     const u16 *next;
 
     if (ruby && code == &text[ruby[0]]) {
@@ -376,22 +376,22 @@ const u16 *cMessDrawFont::drawLetter(f32 x, f32 y, const u16 *text, const u16 *c
     }
     if ((m_Flag >> 1) & 1) {
         getFont()->setColor(0xFF000000);
-        getFont()->m_ScaleX = getScaleX(env);
-        getFont()->m_ScaleY = getScaleY(env);
+        getFont()->m_ScaleX = getScaleX(pEnv);
+        getFont()->m_ScaleY = getScaleY(pEnv);
         if (!isIcon(code)) {
             getFont()->draw(*code, x + 2.0f, y + 2.0f, 65535.0f);
         }
     } else {
-        getFont()->setColor(env->m_Color);
-        getFont()->m_ScaleX = getScaleX(env);
-        getFont()->m_ScaleY = getScaleY(env);
+        getFont()->setColor(pEnv->m_Color);
+        getFont()->m_ScaleX = getScaleX(pEnv);
+        getFont()->m_ScaleY = getScaleY(pEnv);
         if (isIcon(code)) {
             if (m_FontKind != FONT_BLACK) {
-                drawIcon(code, x, y, getScaleY(env));
+                drawIcon(code, x, y, getScaleY(pEnv));
             }
         } else {
             getFont()->draw(*code, x, y, 65535.0f);
-            if (env->m_Flag & MESS_FONT_ENV::FLAG_BOLD) {
+            if (pEnv->m_Flag & MESS_FONT_ENV::FLAG_BOLD) {
                 getFont()->draw(*code, x + 1.0f, y + 1.0f, 65535.0f);
                 getFont()->draw(*code, x + 1.0f, y - 1.0f, 65535.0f);
             }
@@ -400,7 +400,7 @@ const u16 *cMessDrawFont::drawLetter(f32 x, f32 y, const u16 *text, const u16 *c
     return next;
 }
 
-void cMessDrawFont::drawMessage(u16 no, MESS_FONT_ENV *env, f32 x, f32 y, int time) {
+void cMessDrawFont::drawMessage(u16 no, MESS_FONT_ENV *pEnv, f32 x, f32 y, int time) {
     const u16 *code = getMessage()->getMessageAddr(no);
     const u16 *ruby = getMessage()->getRubyAddr(no);
     const u16 *text = code;
@@ -412,9 +412,9 @@ void cMessDrawFont::drawMessage(u16 no, MESS_FONT_ENV *env, f32 x, f32 y, int ti
                 break;
             }
         } else {
-            ruby = drawLetter(x, y, text, code, ruby, env, time - now);
+            ruby = drawLetter(x, y, text, code, ruby, pEnv, time - now);
         }
-        f32 width = getCodeWidth(code, env);
+        f32 width = getCodeWidth(code, pEnv);
         if (width != 0.0f) {
             x += width + m_SpaceX * m_ScaleX;
         }
@@ -423,16 +423,16 @@ void cMessDrawFont::drawMessage(u16 no, MESS_FONT_ENV *env, f32 x, f32 y, int ti
     }
 }
 
-void cMessDrawFont::drawCode(MESS_FONT_ENV *env) {
+void cMessDrawFont::drawCode(MESS_FONT_ENV *pEnv) {
     switch (*m_pCode & MESS_CODE_MASK) {
     case MESS_CODE_ANSWER:
         drawSelect();
         break;
     case MESS_CODE_NUMBER:
-        drawNumber(env);
+        drawNumber(pEnv);
         break;
     case MESS_CODE_SCROLL_MESS:
-        drawScrollMess(env);
+        drawScrollMess(pEnv);
         break;
     }
 }
@@ -478,7 +478,7 @@ void cMessDrawFont::drawSelect() {
     }
 }
 
-void cMessDrawFont::drawNumber(MESS_FONT_ENV *env) {
+void cMessDrawFont::drawNumber(MESS_FONT_ENV *pEnv) {
     f32 x = m_X;
     int time = m_Time;
     f32 y = m_Y;
@@ -496,11 +496,11 @@ void cMessDrawFont::drawNumber(MESS_FONT_ENV *env) {
         int digit = no / unit;
         time += MESS_LETTER_TIME;
         u16 code = getMessage()->getMessageAddr(MESS_DIGITS)[digit];
-        getFont()->m_ScaleX = getScaleX(env);
-        getFont()->m_ScaleY = getScaleY(env);
-        getFont()->setColor(env->m_Color);
+        getFont()->m_ScaleX = getScaleX(pEnv);
+        getFont()->m_ScaleY = getScaleY(pEnv);
+        getFont()->setColor(pEnv->m_Color);
         getFont()->draw(code, x, y, 65535.0f);
-        x += getFont()->getWidth(code) * getScaleX(env) + m_SpaceX * m_ScaleX;
+        x += getFont()->getWidth(code) * getScaleX(pEnv) + m_SpaceX * m_ScaleX;
         no -= digit * unit;
         if (time > m_To) {
             break;
@@ -509,39 +509,39 @@ void cMessDrawFont::drawNumber(MESS_FONT_ENV *env) {
     }
 }
 
-void cMessDrawFont::drawScrollMess(MESS_FONT_ENV *env) {
+void cMessDrawFont::drawScrollMess(MESS_FONT_ENV *pEnv) {
     int time = m_To - m_Time;
-    drawMessage(getScrollMessNo(), env, m_X, m_Y, time);
+    drawMessage(getScrollMessNo(), pEnv, m_X, m_Y, time);
 }
 
-void cMessDrawFont::initEnv(MESS_FONT_ENV *env) {
-    env->m_Scale = 1.0f;
-    env->m_Color = MessFontColor[m_FontKind][m_Palette];
-    env->m_Flag = 0;
+void cMessDrawFont::initEnv(MESS_FONT_ENV *pEnv) {
+    pEnv->m_Scale = 1.0f;
+    pEnv->m_Color = MessFontColor[m_FontKind][m_Palette];
+    pEnv->m_Flag = 0;
 }
 
-int cMessDrawFont::setEnvCode(const u16 *code, MESS_FONT_ENV *env) {
+int cMessDrawFont::setEnvCode(const u16 *code, MESS_FONT_ENV *pEnv) {
     if ((*code >> 15) == 0) {
         return 0;
     }
     switch (*code & MESS_CODE_MASK) {
     case MESS_CODE_FONT_SCALE:
-        env->m_Scale = code[1] / 100.0f;
+        pEnv->m_Scale = code[1] / 100.0f;
         return 1;
     case MESS_CODE_FONT_COLOR:
-        env->m_Color = (code[1] << 16) | code[2];
+        pEnv->m_Color = (code[1] << 16) | code[2];
         return 1;
     case MESS_CODE_FONT_COLOR_OFF:
-        env->m_Color = MessFontColor[m_FontKind][m_Palette];
+        pEnv->m_Color = MessFontColor[m_FontKind][m_Palette];
         return 1;
     case MESS_CODE_FONT_PALETTE:
-        env->m_Color = MessFontColor[m_FontKind][code[1]];
+        pEnv->m_Color = MessFontColor[m_FontKind][code[1]];
         return 1;
     case MESS_CODE_FONT_BOLD:
-        env->m_Flag |= MESS_FONT_ENV::FLAG_BOLD;
+        pEnv->m_Flag |= MESS_FONT_ENV::FLAG_BOLD;
         return 1;
     case MESS_CODE_FONT_BOLD_OFF:
-        env->m_Flag &= ~MESS_FONT_ENV::FLAG_BOLD;
+        pEnv->m_Flag &= ~MESS_FONT_ENV::FLAG_BOLD;
         return 1;
     }
     return 0;
@@ -569,20 +569,20 @@ void cMessDrawFont::getTextSize(const u16 *code, f32 *pW, f32 *pH) {
     }
 }
 
-const u16 *cMessDrawFont::getLineSize(const u16 *code, MESS_FONT_ENV *env, f32 *pW, f32 *pH) {
+const u16 *cMessDrawFont::getLineSize(const u16 *code, MESS_FONT_ENV *pEnv, f32 *pW, f32 *pH) {
     *pW = 0.0f;
     *pH = 0.0f;
     while (1) {
         if ((*code >> 15) != 0) {
-            setEnvCode(code, env);
+            setEnvCode(code, pEnv);
             if (cMessCommon::isSpaceCode(*code)) {
                 break;
             }
         } else {
             *pW += m_SpaceX * m_ScaleX;
         }
-        f32 width = getCodeWidth(code, env);
-        f32 height = getCodeHeight(code, env);
+        f32 width = getCodeWidth(code, pEnv);
+        f32 height = getCodeHeight(code, pEnv);
         if (width != 0.0f) {
             *pW += width;
         }
@@ -595,40 +595,40 @@ const u16 *cMessDrawFont::getLineSize(const u16 *code, MESS_FONT_ENV *env, f32 *
     return code;
 }
 
-const u16 *cMessDrawFont::getLineScale(const u16 *code, MESS_FONT_ENV *env, f32 *pScale) {
+const u16 *cMessDrawFont::getLineScale(const u16 *code, MESS_FONT_ENV *pEnv, f32 *pScale) {
     f32 max = 0.0f;
 
     *pScale = 0.0f;
     while (1) {
         if ((*code >> 15) != 0) {
-            setEnvCode(code, env);
+            setEnvCode(code, pEnv);
             if (cMessCommon::isSpaceCode(*code)) {
                 break;
             }
         }
-        f32 height = getCodeLetterHeight(code, env);
+        f32 height = getCodeLetterHeight(code, pEnv);
         if (max < height) {
             max = height;
-            *pScale = getScaleY(env);
+            *pScale = getScaleY(pEnv);
         }
         code += cMessCommon::getCodeSize(*code);
     }
     return code;
 }
 
-f32 cMessDrawFont::getCodeWidth(const u16 *code, MESS_FONT_ENV *env) {
+f32 cMessDrawFont::getCodeWidth(const u16 *code, MESS_FONT_ENV *pEnv) {
     f32 width;
 
     if ((*code >> 15) != 0) {
         switch (*code & MESS_CODE_MASK) {
         case MESS_CODE_ANSWER:
-            width = getScaleX(env) * 40.0f;
+            width = getScaleX(pEnv) * 40.0f;
             break;
         case MESS_CODE_NUMBER:
-            width = getNumberWidth(getNumber(code), env);
+            width = getNumberWidth(getNumber(code), pEnv);
             break;
         case MESS_CODE_SCROLL_MESS:
-            width = getMessageWidth(getScrollMessNo(), env);
+            width = getMessageWidth(getScrollMessNo(), pEnv);
             break;
         default:
             width = 0.0f;
@@ -636,27 +636,27 @@ f32 cMessDrawFont::getCodeWidth(const u16 *code, MESS_FONT_ENV *env) {
         }
     } else {
         if (!isIcon(code)) {
-            width = Font->getWidth(*code) * getScaleX(env);
+            width = Font->getWidth(*code) * getScaleX(pEnv);
         } else {
-            width = getIconSize() * getScaleX(env);
+            width = getIconSize() * getScaleX(pEnv);
         }
     }
     return width;
 }
 
-f32 cMessDrawFont::getCodeHeight(const u16 *code, MESS_FONT_ENV *env) {
+f32 cMessDrawFont::getCodeHeight(const u16 *code, MESS_FONT_ENV *pEnv) {
     f32 height;
 
     if ((*code >> 15) != 0) {
         switch (*code & MESS_CODE_MASK) {
         case MESS_CODE_ANSWER:
-            height = getScaleY(env) * 26.0f;
+            height = getScaleY(pEnv) * 26.0f;
             break;
         case MESS_CODE_NUMBER:
-            height = getNumberHeight(getNumber(code), env);
+            height = getNumberHeight(getNumber(code), pEnv);
             break;
         case MESS_CODE_SCROLL_MESS:
-            height = getMessageHeight(getScrollMessNo(), env);
+            height = getMessageHeight(getScrollMessNo(), pEnv);
             break;
         default:
             height = 0.0f;
@@ -664,12 +664,12 @@ f32 cMessDrawFont::getCodeHeight(const u16 *code, MESS_FONT_ENV *env) {
         }
     } else {
         if (isIcon(code)) {
-            height = getIconSize() * getScaleY(env);
+            height = getIconSize() * getScaleY(pEnv);
             if (m_Flag & FLAG_RUBY) {
                 height += (m_RubySpaceY + 12.0f) * m_ScaleY;
             }
         } else {
-            height = Font->getHeight(*code) * getScaleY(env);
+            height = Font->getHeight(*code) * getScaleY(pEnv);
             if (m_Flag & FLAG_RUBY) {
                 height += (m_RubySpaceY + 12.0f) * m_ScaleY;
             }
@@ -678,19 +678,19 @@ f32 cMessDrawFont::getCodeHeight(const u16 *code, MESS_FONT_ENV *env) {
     return height;
 }
 
-f32 cMessDrawFont::getCodeLetterHeight(const u16 *code, MESS_FONT_ENV *env) {
+f32 cMessDrawFont::getCodeLetterHeight(const u16 *code, MESS_FONT_ENV *pEnv) {
     f32 height;
 
     if ((*code >> 15) != 0) {
         switch (*code & MESS_CODE_MASK) {
         case MESS_CODE_ANSWER:
-            height = getScaleY(env) * 26.0f;
+            height = getScaleY(pEnv) * 26.0f;
             break;
         case MESS_CODE_NUMBER:
-            height = getNumberHeight(getNumber(code), env);
+            height = getNumberHeight(getNumber(code), pEnv);
             break;
         case MESS_CODE_SCROLL_MESS:
-            height = getMessageHeight(getScrollMessNo(), env);
+            height = getMessageHeight(getScrollMessNo(), pEnv);
             break;
         default:
             height = 0.0f;
@@ -698,12 +698,12 @@ f32 cMessDrawFont::getCodeLetterHeight(const u16 *code, MESS_FONT_ENV *env) {
         }
     } else {
         if (isIcon(code)) {
-            height = getIconSize() * getScaleY(env);
+            height = getIconSize() * getScaleY(pEnv);
             if (m_Flag & FLAG_RUBY) {
                 height += (m_RubySpaceY + 12.0f) * m_ScaleY;
             }
         } else {
-            height = Font->getLetterHeight(*code) * getScaleY(env);
+            height = Font->getLetterHeight(*code) * getScaleY(pEnv);
             if (m_Flag & FLAG_RUBY) {
                 height += (m_RubySpaceY + 12.0f) * m_ScaleY;
             }
@@ -712,7 +712,7 @@ f32 cMessDrawFont::getCodeLetterHeight(const u16 *code, MESS_FONT_ENV *env) {
     return height;
 }
 
-f32 cMessDrawFont::getNumberWidth(int no, MESS_FONT_ENV *env) {
+f32 cMessDrawFont::getNumberWidth(int no, MESS_FONT_ENV *pEnv) {
     int digitNum = cMessCommon::getDigitNum(no);
     f32 width = 0.0f;
     int unit = 1;
@@ -723,7 +723,7 @@ f32 cMessDrawFont::getNumberWidth(int no, MESS_FONT_ENV *env) {
     while (unit) {
         int digit = no / unit;
         u16 code = getMessage()->getMessageAddr(MESS_DIGITS)[digit];
-        width += Font->getWidth(code) * getScaleX(env) + m_SpaceX * m_ScaleX;
+        width += Font->getWidth(code) * getScaleX(pEnv) + m_SpaceX * m_ScaleX;
         no -= digit * unit;
         unit /= 10;
     }
@@ -741,7 +741,7 @@ int cMessDrawFont::isDigit(const u16 *code) {
     return 0;
 }
 
-f32 cMessDrawFont::getNumberHeight(int no, MESS_FONT_ENV *env) {
+f32 cMessDrawFont::getNumberHeight(int no, MESS_FONT_ENV *pEnv) {
     int digitNum = cMessCommon::getDigitNum(no);
     f32 height = 0.0f;
     int unit = 1;
@@ -752,7 +752,7 @@ f32 cMessDrawFont::getNumberHeight(int no, MESS_FONT_ENV *env) {
     while (unit) {
         int digit = no / unit;
         u16 code = getMessage()->getMessageAddr(MESS_DIGITS)[digit];
-        f32 letter = Font->getHeight(code) * getScaleY(env);
+        f32 letter = Font->getHeight(code) * getScaleY(pEnv);
         if (height < letter) {
             height = letter;
         }
@@ -765,7 +765,7 @@ f32 cMessDrawFont::getNumberHeight(int no, MESS_FONT_ENV *env) {
     return height;
 }
 
-f32 cMessDrawFont::getMessageWidth(u16 no, MESS_FONT_ENV *env) {
+f32 cMessDrawFont::getMessageWidth(u16 no, MESS_FONT_ENV *pEnv) {
     f32 width = 0.0f;
     const u16 *code = getMessage()->getMessageAddr(no);
 
@@ -775,14 +775,14 @@ f32 cMessDrawFont::getMessageWidth(u16 no, MESS_FONT_ENV *env) {
                 break;
             }
         } else {
-            width += Font->getWidth(*code) * getScaleX(env) + m_SpaceX * m_ScaleX;
+            width += Font->getWidth(*code) * getScaleX(pEnv) + m_SpaceX * m_ScaleX;
         }
         code += cMessCommon::getCodeSize(*code);
     }
     return width - m_SpaceX * m_ScaleX;
 }
 
-f32 cMessDrawFont::getMessageHeight(u16 no, MESS_FONT_ENV *env) {
+f32 cMessDrawFont::getMessageHeight(u16 no, MESS_FONT_ENV *pEnv) {
     f32 height = 0.0f;
     const u16 *code = getMessage()->getMessageAddr(no);
 
@@ -792,7 +792,7 @@ f32 cMessDrawFont::getMessageHeight(u16 no, MESS_FONT_ENV *env) {
                 break;
             }
         } else {
-            f32 letter = Font->getHeight(*code) * getScaleY(env);
+            f32 letter = Font->getHeight(*code) * getScaleY(pEnv);
             if (height < letter) {
                 height = letter;
             }
@@ -1011,29 +1011,29 @@ void MessScript::drawWindow() {
     f32 x = m_PosX - 12.0f;
     f32 y = m_PosY - 12.0f;
     f32 height = MessDrawFont.m_Height + m_ScaleY * 24.0f;
-    MESS_WINDOW *window = &MessWindow;
-    window->m_pPart = MessWindowPart;
-    window->drawPart(0, MessWindowColor, x, y, 21.0f, 21.0f);
-    window->drawPart(1, MessWindowColor, x + 21.0f, y, width - 42.0f, 21.0f);
-    window->drawPart(2, MessWindowColor, x + width - 21.0f, y, 21.0f, 21.0f);
-    window->drawPart(3, MessWindowColor, x, y + 21.0f, 21.0f, height - 42.0f);
-    window->drawPart(4, MessWindowColor, x + 21.0f, y + 21.0f, width - 42.0f, height - 42.0f);
-    window->drawPart(5, MessWindowColor, x + width - 21.0f, y + 21.0f, 21.0f, height - 42.0f);
-    window->drawPart(6, MessWindowColor, x, y + height - 21.0f, 21.0f, 21.0f);
-    window->drawPart(7, MessWindowColor, x + 21.0f, y + height - 21.0f, width - 42.0f, 21.0f);
-    window->drawPart(8, MessWindowColor, x + width - 21.0f, y + height - 21.0f, 21.0f, 21.0f);
+    MESS_WINDOW *pWindow = &MessWindow;
+    pWindow->m_pPart = MessWindowPart;
+    pWindow->drawPart(0, MessWindowColor, x, y, 21.0f, 21.0f);
+    pWindow->drawPart(1, MessWindowColor, x + 21.0f, y, width - 42.0f, 21.0f);
+    pWindow->drawPart(2, MessWindowColor, x + width - 21.0f, y, 21.0f, 21.0f);
+    pWindow->drawPart(3, MessWindowColor, x, y + 21.0f, 21.0f, height - 42.0f);
+    pWindow->drawPart(4, MessWindowColor, x + 21.0f, y + 21.0f, width - 42.0f, height - 42.0f);
+    pWindow->drawPart(5, MessWindowColor, x + width - 21.0f, y + 21.0f, 21.0f, height - 42.0f);
+    pWindow->drawPart(6, MessWindowColor, x, y + height - 21.0f, 21.0f, 21.0f);
+    pWindow->drawPart(7, MessWindowColor, x + 21.0f, y + height - 21.0f, width - 42.0f, 21.0f);
+    pWindow->drawPart(8, MessWindowColor, x + width - 21.0f, y + height - 21.0f, 21.0f, 21.0f);
     switch (m_Arrow) {
     case ARROW_LEFT_TOP:
-        window->drawPart(9, MessWindowColor, x - 42.0f, y + 21.0f, m_ScaleX * 42.0f, m_ScaleY * 42.0f);
+        pWindow->drawPart(9, MessWindowColor, x - 42.0f, y + 21.0f, m_ScaleX * 42.0f, m_ScaleY * 42.0f);
         break;
     case ARROW_RIGHT_TOP:
-        window->drawPart(9, MessWindowColor, x + width + 42.0f, y + 21.0f, m_ScaleX * -42.0f, m_ScaleY * 42.0f);
+        pWindow->drawPart(9, MessWindowColor, x + width + 42.0f, y + 21.0f, m_ScaleX * -42.0f, m_ScaleY * 42.0f);
         break;
     case ARROW_LEFT_BOTTOM:
-        window->drawPart(9, MessWindowColor, x - 42.0f, y + height - 21.0f, m_ScaleX * 42.0f, m_ScaleY * -42.0f);
+        pWindow->drawPart(9, MessWindowColor, x - 42.0f, y + height - 21.0f, m_ScaleX * 42.0f, m_ScaleY * -42.0f);
         break;
     case ARROW_RIGHT_BOTTOM:
-        window->drawPart(9, MessWindowColor, x + width + 42.0f, y + height - 21.0f, m_ScaleX * -42.0f, m_ScaleY * -42.0f);
+        pWindow->drawPart(9, MessWindowColor, x + width + 42.0f, y + height - 21.0f, m_ScaleX * -42.0f, m_ScaleY * -42.0f);
         break;
     }
 }

@@ -129,17 +129,17 @@ static void checkBattle() {
 
 namespace {
 void MoveFlag() {
-    cOl0c *flag = (cOl0c *)objbaseArray.SearchOM("flag_01");
-    if (flag) {
+    cOl0c *pFlag = (cOl0c *)objbaseArray.SearchOM("flag_01");
+    if (pFlag) {
         if (Room()->m_WindWait <= 0.0f) {
             cVec move;
             cVec dir;
-            VecRotVec(move, cVec(-3.0f + Room()->m_WindTime * 6.0f, 2.5f, -0.2f) * 1.0f, flag->m_Rot, 0);
-            VecRotVec(dir, cVec(0.0f, 0.0f, 1.0f), flag->m_Rot, 0);
-            cVec pos = *flag->m_pPos + move;
+            VecRotVec(move, cVec(-3.0f + Room()->m_WindTime * 6.0f, 2.5f, -0.2f) * 1.0f, pFlag->m_Rot, 0);
+            VecRotVec(dir, cVec(0.0f, 0.0f, 1.0f), pFlag->m_Rot, 0);
+            cVec pos = *pFlag->m_pPos + move;
             f32 wind = Room()->m_WindPower * capVu0Cos(Room()->m_WindTime * (2.0f * PI) - PI);
             f32 power = wind < 0.0f ? 0.0f : wind;
-            flag->m_Cloth.AddWind(pos, 1.7f, dir, power);
+            pFlag->m_Cloth.AddWind(pos, 1.7f, dir, power);
             Room()->m_WindTime += Room()->m_WindSpeed;
             if (Room()->m_WindTime >= 1.0f) {
                 Room()->m_WindWait = frand(1.0f, 6.0f);

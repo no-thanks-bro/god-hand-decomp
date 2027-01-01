@@ -253,8 +253,8 @@ void cOm4f::setLock(bool on) {
     m_Lock = on;
 }
 
-void cOm4f::connectDoor(cOm5f *door) {
-    m_pDoor = door;
+void cOm4f::connectDoor(cOm5f *pDoor) {
+    m_pDoor = pDoor;
 }
 
 void cOm4f::moveDoor() {

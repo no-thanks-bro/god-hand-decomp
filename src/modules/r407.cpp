@@ -35,18 +35,18 @@ void R407Move() {
 }
 
 void cR407::openShutter() {
-    cObj *shutter0 = scrArray.SearchScroll("shutter0");
-    cObj *shutter1 = scrArray.SearchScroll("shutter1");
-    if (!shutter0 || !shutter1) {
+    cObj *pShutter0 = scrArray.SearchScroll("shutter0");
+    cObj *pShutter1 = scrArray.SearchScroll("shutter1");
+    if (!pShutter0 || !pShutter1) {
         Sce()->exit();
     }
     cVec move0(0.0f, 3.0f, 0.0f);
     cVec move1(0.0f, 1.5f, 0.0f);
-    Snd.SeCall(SE_BLK_ROOM, SE_SHUTTER, *shutter0, 0, 0, 0, 0);
+    Snd.SeCall(SE_BLK_ROOM, SE_SHUTTER, *pShutter0, 0, 0, 0, 0);
     cOmSub sub0;
     cOmSub sub1;
-    sub0.initMove1_pos(shutter0, -1, 45, move0, 0.2f, 0.2f);
-    sub1.initMove1_pos(shutter1, -1, 45, move1, 0.2f, 0.2f);
+    sub0.initMove1_pos(pShutter0, -1, 45, move0, 0.2f, 0.2f);
+    sub1.initMove1_pos(pShutter1, -1, 45, move1, 0.2f, 0.2f);
     while (1) {
         int moving0 = sub0.move();
         int moving1 = sub1.move();

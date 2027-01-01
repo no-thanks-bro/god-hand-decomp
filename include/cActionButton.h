@@ -137,7 +137,7 @@ public:
     void addOt(eScePriority priority, cActionButtonUnit *pUnit);
     void delOt(cActionButtonUnit *pUnit);
     void set(eScePriority priority, eActType act, eActBtnType btn, void *func, void *arg, eActFunc kind);
-    cActionButtonUnit *setCommandList(eScePriority priority, const cMatrix &mtx, COMMAND_LIST *list, u32 num);
+    cActionButtonUnit *setCommandList(eScePriority priority, const cMatrix &mtx, COMMAND_LIST *pList, u32 num);
 
     u32 field_0x0;                   /* 0x000 */
     cOtTag m_Ot[SCE_PRIORITY_NUM];   /* 0x004 */

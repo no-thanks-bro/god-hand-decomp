@@ -176,12 +176,12 @@ void cEm7a::initCloth() {
 /* on a living body the cloth is blown up and to the back */
 void cEm7a::moveCloth() {
     m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR;
-    cGameObj *body = m_pParentObj;
-    if (body && body->m_Hp > 0) {
+    cGameObj *pBody = m_pParentObj;
+    if (pBody && pBody->m_Hp > 0) {
         cMatrix mtx;
         cVec wind;
         f32 ang;
-        cParts *pParts = body->getParts(MAN_CHEST);
+        cParts *pParts = pBody->getParts(MAN_CHEST);
         if (pParts) {
             wind.x = 0.0f;
             wind.y = 0.0f;
@@ -190,7 +190,7 @@ void cEm7a::moveCloth() {
             wind -= *pParts->m_pPos;
             ang = capVu0Atan2(wind.x, wind.z);
         } else {
-            ang = body->m_Rot.y;
+            ang = pBody->m_Rot.y;
         }
         MtxInitRotY(mtx, ang);
         wind.x = 0.0f;

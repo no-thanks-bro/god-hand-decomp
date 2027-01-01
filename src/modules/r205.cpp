@@ -135,10 +135,10 @@ static void taskScene() {
 static void taskEnemy() {
     cEmWrap em0(0);
     cEmWrap em1(1);
-    cEmWrap *ems[] = {&em0, &em1};
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
-        if (!ems[i]->CkActive()) {
-            g_EmManage.GetEm(ems[i]->m_No)->setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, 30.0f);
+    cEmWrap *pEms[] = {&em0, &em1};
+    for (u32 i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+        if (!pEms[i]->CkActive()) {
+            g_EmManage.GetEm(pEms[i]->m_No)->setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, 30.0f);
         }
     }
     g_SceAt.SetDisable(AT_ENEMY_0);
@@ -147,34 +147,34 @@ static void taskEnemy() {
 }
 
 static void taskActive0() {
-    cOmb5 *om0 = (cOmb5 *)objbaseArray.SearchOM("ar_01");
-    cOmb5 *om1 = (cOmb5 *)objbaseArray.SearchOM("ar_03");
-    cOmb5 *om2 = (cOmb5 *)objbaseArray.SearchOM("ar_05");
-    if (om0) {
-        om0->setActive(true);
+    cOmb5 *pOm0 = (cOmb5 *)objbaseArray.SearchOM("ar_01");
+    cOmb5 *pOm1 = (cOmb5 *)objbaseArray.SearchOM("ar_03");
+    cOmb5 *pOm2 = (cOmb5 *)objbaseArray.SearchOM("ar_05");
+    if (pOm0) {
+        pOm0->setActive(true);
     }
-    if (om1) {
-        om1->setActive(true);
+    if (pOm1) {
+        pOm1->setActive(true);
     }
-    if (om2) {
-        om2->setActive(true);
+    if (pOm2) {
+        pOm2->setActive(true);
     }
     g_SceAt.SetDisable(AT_ACTIVE_0);
     Sce()->exit();
 }
 
 static void taskActive1() {
-    cOmb5 *om0 = (cOmb5 *)objbaseArray.SearchOM("ar_01");
-    cOmb5 *om1 = (cOmb5 *)objbaseArray.SearchOM("ar_03");
-    cOmb5 *om2 = (cOmb5 *)objbaseArray.SearchOM("ar_05");
-    if (om0) {
-        om0->setActive(false);
+    cOmb5 *pOm0 = (cOmb5 *)objbaseArray.SearchOM("ar_01");
+    cOmb5 *pOm1 = (cOmb5 *)objbaseArray.SearchOM("ar_03");
+    cOmb5 *pOm2 = (cOmb5 *)objbaseArray.SearchOM("ar_05");
+    if (pOm0) {
+        pOm0->setActive(false);
     }
-    if (om1) {
-        om1->setActive(false);
+    if (pOm1) {
+        pOm1->setActive(false);
     }
-    if (om2) {
-        om2->setActive(false);
+    if (pOm2) {
+        pOm2->setActive(false);
     }
     g_SceAt.SetDisable(AT_ACTIVE_1);
     Sce()->exit();
@@ -186,22 +186,22 @@ static void taskLever() {
     cEmWrap em1(9);
     cEmWrap em2(11);
     cEmWrap keyEm(10);
-    cEmWrap *ems[] = {&em0, &em1, &em2, &keyEm};
+    cEmWrap *pEms[] = {&em0, &em1, &em2, &keyEm};
     u32 i;
-    cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("lv_01");
-    cOmBase *door = objbaseArray.SearchOM("dr_01");
+    cOm4f *pLever = (cOm4f *)objbaseArray.SearchOM("lv_01");
+    cOmBase *pDoor = objbaseArray.SearchOM("dr_01");
     g_CollScr.SetLayerCollEnable(COLL_LAYER_CLOSED, true);
     g_CollScr.SetLayerCollEnable(COLL_LAYER_OPEN, false);
-    if (!lever) {
+    if (!pLever) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LEVER;
     }
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_LEVER)) {
-        while (!lever->isOpen()) {
+        while (!pLever->isOpen()) {
             Sce()->sleep(1);
         }
-        lever->setLock(true);
-        for (i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
-            cEmWrap *pEm = ems[i];
+        pLever->setLock(true);
+        for (i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+            cEmWrap *pEm = pEms[i];
             g_EmSet.setEm(pEm->m_No);
         }
         cVec pos = ZeroVec;
@@ -211,10 +211,10 @@ static void taskLever() {
         g_SceAt.addUnitData(&Room()->m_KeyMess, SCE_PRIORITY_1, g_EmManage.GetEm(keyEm.m_No), -1);
         Sce()->taskExec(taskKeyEnemy, -1);
         Sce()->startSoftEvent(SOFT_EVENT_0);
-        for (i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
-            ems[i]->setSuspend(false);
+        for (i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+            pEms[i]->setSuspend(false);
             if (i != 3) {
-                ems[i]->setAlphaMode(false);
+                pEms[i]->setAlphaMode(false);
             }
         }
         Sce()->setCam("A00");
@@ -225,13 +225,13 @@ static void taskLever() {
         Sce()->endSoftEvent();
     } else {
         bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_DOOR_OPEN);
-        if (door) {
-            bitOn(door->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
-            ReleaseObj(door);
+        if (pDoor) {
+            bitOn(pDoor->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
+            ReleaseObj(pDoor);
         }
-        if (lever) {
-            lever->setOpenFix();
-            lever->setLock(true);
+        if (pLever) {
+            pLever->setOpenFix();
+            pLever->setLock(true);
         }
     }
     while (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_DOOR_OPEN)) {
@@ -253,24 +253,24 @@ static void setKeyItem() {
 
 /* the door of the side room slides away */
 static void taskOpenDoor() {
-    cOmBase *door = objbaseArray.SearchOM("dr_01");
+    cOmBase *pDoor = objbaseArray.SearchOM("dr_01");
     Snd.SeCall(SE_BLK_ROOM, SE_ROOM_GATE_SLIDE, -1, -1, 0, 0);
-    if (door) {
-        door->setScrSollEnable(false);
+    if (pDoor) {
+        pDoor->setScrSollEnable(false);
         f32 speed = 0.1f;
         f32 way = speed;
-        door->m_pPos->z += speed;
+        pDoor->m_pPos->z += speed;
         do {
             Sce()->sleep(1);
             if (!(way < 10.0f)) {
                 break;
             }
             way += speed;
-            door->m_pPos->z += speed;
+            pDoor->m_pPos->z += speed;
         } while (1);
         bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_DOOR_OPEN);
-        bitOn(door->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
-        ReleaseObj(door);
+        bitOn(pDoor->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
+        ReleaseObj(pDoor);
     }
     Sce()->exit();
 }
@@ -305,9 +305,9 @@ static int isEmLeft() {
     cEmWrap em2(8);
     cEmWrap em3(9);
     cEmWrap em4(11);
-    cEmWrap *ems[] = {&em0, &em1, &em2, &em3, &em4};
-    for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
-        if (!ems[i]->isDead()) {
+    cEmWrap *pEms[] = {&em0, &em1, &em2, &em3, &em4};
+    for (u32 i = 0; i < sizeof(pEms) / sizeof(pEms[0]); i++) {
+        if (!pEms[i]->isDead()) {
             return 1;
         }
     }

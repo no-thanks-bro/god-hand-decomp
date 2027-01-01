@@ -149,16 +149,16 @@ void cScenario::roomInit() {
 }
 
 /* the tasks of the room stand still while the player is dead */
-inline void checkPlayerDead(cScenario *sce) {
+inline void checkPlayerDead(cScenario *pSce) {
     if (Sys.m_RoomNo != ROOM_TITLE && Getplayer()) {
-        if (!bitTest(sce->m_Task.m_StopFlag, STOP_PLAYER_DEAD)) {
+        if (!bitTest(pSce->m_Task.m_StopFlag, STOP_PLAYER_DEAD)) {
             if (Getplayer()->m_Hp <= 0) {
-                bitOn(sce->m_Task.m_StopFlag, STOP_PLAYER_DEAD);
+                bitOn(pSce->m_Task.m_StopFlag, STOP_PLAYER_DEAD);
                 Sce()->endMess();
                 bitOn(Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
             }
         } else if (Getplayer()->m_Hp > 0) {
-            bitOff(sce->m_Task.m_StopFlag, STOP_PLAYER_DEAD);
+            bitOff(pSce->m_Task.m_StopFlag, STOP_PLAYER_DEAD);
             bitOff(Sys.m_StopFlag2, cSys::STOP2_ACT_BTN);
         }
     }
@@ -186,19 +186,19 @@ void cScenario::move() {
         bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_FUNC)) {
         return;
     }
-    cSceTaskManager *task = &m_Task;
+    cSceTaskManager *pTask = &m_Task;
     if (!bitTest(m_Task.m_StopFlag, STOP_PLAYER_DEAD)) {
         g_SceAt.move();
         if (m_pRoom->pMoveFunc) {
             m_pRoom->pMoveFunc();
         }
-        task->move();
+        pTask->move();
         checkSkip();
     } else {
         if (m_pRoom->pMoveFunc) {
             m_pRoom->pMoveFunc();
         }
-        task->move();
+        pTask->move();
     }
 }
 
@@ -371,19 +371,19 @@ int cScenario::setCam(u32 *data) {
     }
     bitOn(Sys.m_StopFlag[0], cSys::STOP_HIDE_MODEL);
     CamManager.setMotCamera(0);
-    cMotCamera *cam = &CamManager.m_MotCamera;
-    cam->setMotion((u32)data, 0, 0, 0.0f, 0, false);
-    cam->m_Frame = 0.0f;
-    cam->move();
+    cMotCamera *pCam = &CamManager.m_MotCamera;
+    pCam->setMotion((u32)data, 0, 0, 0.0f, 0, false);
+    pCam->m_Frame = 0.0f;
+    pCam->move();
     m_CamSet = 1;
     return 1;
 }
 
 void cScenario::resetCam() {
     bitOff(Sys.m_StopFlag[0], cSys::STOP_HIDE_MODEL);
-    cPlCamera *cam = &CamManager.m_PlCamera;
-    if (cam) {
-        cam->setCamUpdate(0);
+    cPlCamera *pCam = &CamManager.m_PlCamera;
+    if (pCam) {
+        pCam->setCamUpdate(0);
     }
     CamManager.setPlCamera(0);
     ((pl00 *)Getplayer())->clearMotionCam(0, 1);
