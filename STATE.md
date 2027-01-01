@@ -11,8 +11,8 @@
 | r501 `Move`, `MoveScroll` | a remainder in fixed registers in two places of one file; the helper `fpuRemainder` was refused (condition 1 of `CLAUDE.md` §4), one helper for all places does not exist | `asm_conv_review.md` |
 | `setTransImage` (`Quaternion_2.cpp`) | something uses `$2` behind the last store; matches with a `u64` result, but its callers show `void` | head of its parked file |
 
-**Asked, not answered: the compiler.** The user was told on 31 December 2026 about `sort()` and asked whether the compiler stays the original one (my recommendation: yes, the seven stay assembly and the end is about 99.93% at most) or a changed copy is allowed for all C++ files.
-The terms of `CLAUDE.md` §4 are not met (one file), so without their yes it stays unchanged. Remind them once, in the first report of the next session.
+**Decided 1 January 2027: the compiler stays the original one.** The user left it to the main session ("make the technical decisions, do what you recommend; the goal stays a matching decompilation").
+The terms of `CLAUDE.md` §4 for a changed copy are not met (one file). So the seven of `sort()` stay `INCLUDE_INLINE`, count as not done, and are open for a new idea in C++. Do not ask the user about this again.
 
 **Next steps**
 1. "continue": `tools/lane.sh status`, relaunch the lanes from `process/queue.md`. Little matching is left: about 4 to 6 lanes are enough.
