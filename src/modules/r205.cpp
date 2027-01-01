@@ -241,19 +241,15 @@ static void taskOpenDoor() {
         door->setScrSollEnable(false);
         f32 speed = 0.1f;
         f32 way = speed;
-        cVec *pos = door->m_pPos;
-        while (1) {
-            pos->z += speed;
-            /* FAKE: the loop around it runs once; without it the compiler turns the outer loop round */
-            do {
-                Sce()->sleep(1);
-            } while (0);
+        door->m_pPos->z += speed;
+        do {
+            Sce()->sleep(1);
             if (!(way < 10.0f)) {
                 break;
             }
-            pos = door->m_pPos;
             way += speed;
-        }
+            door->m_pPos->z += speed;
+        } while (1);
         bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_DOOR_OPEN);
         bitOn(door->m_GameObjFlag, cGameObj::GAMEOBJ_CLIP_0);
         ReleaseObj(door);

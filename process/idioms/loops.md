@@ -161,3 +161,5 @@ Do not leave senseless code (`size++; size--;`, results nobody reads) as the ans
   function is solved only by the first `cse`: the value goes in changed, `setDisp(no, true)` with `getIDWork(no)->setHideFamily(!isDisp)`; with the constant itself the test is gone before (`JukeBox::DispBgm`, 67% to a match).
 - The offset of a member is added in front of the loop (`addiu v0,v0,0x1E; .. lb 0(p)`), ours keeps it in the load (`lb 0x1E(p)`) -> the local that is compared with the member has its narrow type (`signed char prio`), and the element
   is a pointer in the loop (`SdeChannelGetPrio`).
+- A loop that the compiler does not turn round and whose back jump goes to a step in front of a call (`.. p->z += speed; sleep(1); test; way += speed; b` to the step) -> the step is written twice, in front of the loop and as the last
+  line of its body, and the exit stands in the middle: `step; do { sleep(1); if (!(a < b)) { break; } way += speed; step; } while (1);`. `while (1)` is turned round (r205 `taskOpenDoor`, 74% to a match).

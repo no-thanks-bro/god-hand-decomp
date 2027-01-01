@@ -20,6 +20,8 @@ Rule 2 has one function without a known form (`fileLoad`), rule 1 has none. Ever
 - E beyond the seven: a structure of 4 or 8 bytes with a smaller alignment, passed by value, would show it. A scan of main and 81 modules finds the halves of 4 + 4 bytes seven times, in these seven functions, and no finished function uses the pattern. So E is neither supported nor contradicted anywhere else.
 - Rule 1: plain variables in place of the getters: 175 functions of 89 files match only without the rule, 8,477 with both, 7 with neither. All 175 match with build 1.36 through the getters, so this shows one simple cause, no need.
 - Rule 2: five functions of three files match in natural form only without it, `fileLoad` in no known form with it.
+- 1 January 2027, with the present flags: two more functions match in plain form only without a rule and have no natural form with build 1.36, `cSubScr::moveMovie` (rule 1; a number that only this function knows) and r505 `ElectricTask` (rule 2).
+  With `cActionButton::move`, `_S_chunk_alloc`, `checkLineSolid` and `fileLoad` that makes six of the places marked FAKE, in six files (`odd_forms.md`, table).
 - The three do not depend on each other: no function was found that needs two of them.
 
 ## Against
