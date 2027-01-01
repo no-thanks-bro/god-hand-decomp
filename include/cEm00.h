@@ -514,6 +514,89 @@ public:
         PLACE_HAND,
         PLACE_OM7F_HAND
     };
+    /* where a blow can hit, the second parameter of setAttack; moveAttack sets the place and the size. The numbers that are not here are
+       boxes in front of it or around it that differ only in their size. GUESS: the names */
+    enum {
+        BLOW_FRONT = 0, /* a box in front of it */
+        BLOW_BODY = 1, /* a box around its body, 1.3 meters high */
+        BLOW_FRONT_LOW = 2,
+        BLOW_FRONT_GROUND = 3,
+        BLOW_ELBOW_L = 4, /* around this joint; the sides are exchanged while m_IsMirror is set */
+        BLOW_ELBOW_R = 5,
+        BLOW_FOOT_L_GROUND = 6,
+        BLOW_FOOT_R_GROUND = 7,
+        BLOW_FOOT_L = 8,
+        BLOW_FOOT_R = 9,
+        BLOW_FRONT_SLANT = 10, /* turned to one of the sides at random */
+        BLOW_SIDE_SLANT = 11, /* the same beside it */
+        BLOW_BODY_LOW = 12,
+        BLOW_AROUND_20 = 27, /* these four: all around it, 2, 1.5, 3 and 3.5 meters */
+        BLOW_AROUND_15 = 28,
+        BLOW_AROUND_30 = 29,
+        BLOW_BEHIND = 36,
+        BLOW_FRONT_HALF_L = 38,
+        BLOW_FRONT_HALF_R = 39,
+        BLOW_FRONT_WIDE_SLANT = 50,
+        BLOW_EM64_HEAD = 52, /* around this joint */
+        BLOW_EM64_HEAD_GROUND = 53,
+        BLOW_AROUND_35 = 58,
+        BLOW_EM6A_HEAD = 59
+    };
+    /* places in m_pData: other textures for the model of another kind, by the kind that comes of it, and the files of objects.
+       GUESS: the names; all the others are motions, each with its marks behind it, and effects */
+    enum {
+        DATA_TEX_EXCHANGE_EM27 = 17,
+        DATA_TEX_EXCHANGE_EM28 = 18,
+        DATA_TEX_EXCHANGE_EM29 = 19,
+        DATA_TEX_EXCHANGE_EM2A = 20,
+        DATA_TEX_EXCHANGE_EM2B = 21,
+        DATA_TEX_EXCHANGE_EM2C = 22,
+        DATA_TEX_EXCHANGE_EM70 = 23, /* OBJ_ID_EM71, OBJ_ID_EM72 and OBJ_ID_EM73 */
+        DATA_TEX_EXCHANGE_EYE_EM51 = 24, /* without the eye: setEyeOff */
+        DATA_TEX_EXCHANGE_EM4A = 25,
+        DATA_TEX_EXCHANGE_EM2F = 26,
+        DATA_TEX_EXCHANGE_EM4B = 27,
+        DATA_TEX_EXCHANGE_EM2E = 28,
+        DATA_TEX_EXCHANGE_EM4C = 29,
+        DATA_TEX_EXCHANGE_EM2D = 30,
+        DATA_TEX_EXCHANGE_EM4D = 31,
+        DATA_TEX_EXCHANGE_EM43 = 32,
+        DATA_TEX_EXCHANGE_GLOW_EM56 = 33,
+        DATA_TEX_EXCHANGE_EM4E = 34,
+        DATA_TEX_EXCHANGE_EM65 = 35,
+        DATA_TEX_EXCHANGE_GLOW_EM7E = 36,
+        DATA_TEX_EXCHANGE_EM5A = 37,
+        DATA_OM7F = 1344,
+        DATA_OM6C = 1348,
+        DATA_OM70 = 1349,
+        DATA_OM67 = 1945,
+        DATA_EM7A = 2026,
+        DATA_OM6A = 2200,
+        DATA_OM6B = 2201,
+        DATA_OM73 = 2202,
+        DATA_OM6E = 2203,
+        DATA_EM12 = 2318,
+        DATA_OMB8 = 2319,
+        DATA_OMB9 = 2320,
+        DATA_OMBA = 2321,
+        DATA_EM53 = 2359,
+        DATA_PL03 = 2360,
+        DATA_OM69 = 2361,
+        DATA_EM57 = 2404,
+        DATA_EM59 = 2405,
+        DATA_EM7F = 2406,
+        DATA_OM6F = 3010,
+        DATA_OM7A = 3011,
+        DATA_OM74 = 3085,
+        DATA_EM63 = 3225,
+        DATA_OL2A = 3333,
+        DATA_OM78 = 3394,
+        DATA_EM66 = 3526,
+        DATA_OM7E = 3527,
+        DATA_OM7D = 3873,
+        DATA_EM6B = 3914,
+        DATA_EM6C = 3915
+    };
     /* its effects: the numbers for SetEffect and KillEffect */
     enum {
         EFFECT_NO_DIZZY = 3,
