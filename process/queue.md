@@ -2,19 +2,9 @@
 
 Written by the main session. A part is `open`, or `lane N` while an agent works on it. Delete done parts at each checkpoint. Notes of a part: `process/leads/<name>.md`; drafts that nearly match: `process/parked/<unit>/`.
 
-## Now in the lanes (1 January 2027)
+## Now in the lanes
 
-Every launch says "use the full path of your lane in every command" and "at most about 15 tries on one function before the others had their turn". "Excluded" in an old note is not reliable.
-
-| lane | part |
-| --- | --- |
-| 1 | free |
-| 2 | free |
-| 3 | C: the marked places that lane 3 left: `isValid`, `moveBet`, `R1_arenaStand`, `checkPlCamera`, `getTrackKey8/16`, `goto next`, `esp18` (`odd_forms.md`, eighth round) |
-| 4 | H: `cEm00.cpp` after the second round (22 `setRno`, 4 pointers, 12 angles), `== true` on `int` functions (`review.md`) |
-| 5, 6, 9 | free |
-| 7 | free |
-| 8 | E: the effect files read in full, places in graphics memory |
+Nothing: 100% since 1 January 2027, all lanes are free. What is left is optional (`STATE.md`, next steps).
 
 ## Reserve
 

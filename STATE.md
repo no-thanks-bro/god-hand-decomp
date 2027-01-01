@@ -1,24 +1,14 @@
 # State
 
-**Where we are: 99.884% (1 January 2027), lanes running (`process/queue.md`).** 6,320 of 6,329 functions in C++, 2,535,856 of 2,538,808 bytes; 9 functions are open.
-18 functions that are as a whole assembly are counted apart (1,380 bytes, in neither side of the number).
+**Where we are: 100% (1 January 2027).** 6,329 of 6,329 functions, 2,538,808 of 2,538,808 bytes; 18 functions that are as a whole assembly are counted apart (1,380 bytes). `tools/verify.sh --clean` on the published commit `e6a915f2`: 82 of 82 files identical, 0 wrong leftovers; the 82 files also compared
+directly with those of the disc (`cmp`); `selftest.py` 932 checks, 0 failed.
 
-**The open functions**
+**Two exceptions to §4, allowed by the user on 1 January 2027** (`CLAUDE.md` §9), both named openly in `README.md`: the C++ files are compiled with a copy of build 1.36 with two changed bytes (`tools/compiler_copy.py`; needed by seven functions of `cGameObj.cpp`), and the helper `fpuRemainder` in r501 `Move` and `MoveScroll`.
 
-| function | why it is open | read |
-| --- | --- | --- |
-| seven functions of `sort()` (`cGameObj.cpp`, 1,728 bytes) | cannot be written for build 1.36; a copy of the compiler with two bytes changed gives all seven. The assembler of the game differs from that of 1.36 in one number (short loops filled to 6, not 7): a later package is likely, but for the compiler itself nothing is proven by it. No other public build was found (searched 1 January 2027) | `stl_sort.md`, `compiler_differences.md` |
-| r501 `Move`, `MoveScroll` (1,224 bytes) | a remainder in five instructions; two of them never come from the compiler, so something was written by hand, but not that it was all five. With a helper of five both match. Refuted twice on conditions 1 and 4, about 50,000 versions tried, causes read in the compiler: no more search by spelling | last section of `asm_conv_review.md` |
-
-**The user, 1 January 2027:** "The only acceptable outcome is 100% matching decomp", as many agents and as much time as needed; the technical decisions are the main session's. They also asked whether assembly only to reach 100% would break the rule: yes, and it is not done. `CLAUDE.md` §4 holds as it is.
-The compiler stays the original one as long as its terms are not met (many functions of different files). Six marked places in six files now point to rules 1 and 2 (`odd_forms.md`), none outside of `cGameObj.cpp` to the one of `sort()`. **Decided by the user on 1 January 2027: both exceptions are allowed** (`CLAUDE.md` §9): the copy of the compiler without `extzv` for all C++ files, and `fpuRemainder` in r501. Lane 5 prepares the compiler, lane 2 r501; the main session lands both, `README.md` names them.
-`setTransImage` is in `src/` with its mark (`u64` result, a `void` declaration inside its caller): C++ without assembly, decided by the main session.
-
-**Next steps**
-1. "continue": `tools/lane.sh status`, then the parts of `process/queue.md`.
-2. Both exceptions in, then `tools/verify.sh --clean`, then the finish.
-3. Names and review go on beside it (`names.md`, `review.md`, `odd_forms.md`: about 40 marked places).
-4. The finish: `process/leads/finish.md` (tried again on 1 January in a fresh clone; not tried: the download of the compiler, `dk.sh --build`, Linux), `process/playbook.md` §7.
+**Next steps** (the user decides when)
+1. The user reads the final README (draft: `local/README_final.md`, not in git) before it is published.
+2. The finish: `process/leads/finish.md`, step by step; first a copy of the whole folder for the archive (`CLAUDE.local.md`). Not tried: the download of the compiler, `dk.sh --build`, Linux.
+3. Optional, the code matches without it: about 40 marked places (`odd_forms.md`), names (`names.md`), the rest of `review.md`.
 
 **Speed**: 93.09 to 99.86% from 13:00 to 15:50 UTC on 31 December 2026, with 12 lanes.
 
@@ -78,3 +68,4 @@ The compiler stays the original one as long as its terms are not met (many funct
 - 2026-12-31: 99.86%, 6,319 functions; `operator+=`, `fpuCeil`, `randToFloat` decided after two reviews each; `cEm00`, `pl00`, `main`, `texture`, `cSnd`, `cOmBase`, `McPort` whole; states and flags of player and enemies as enumerators; an audit marked 19 odd places that had no mark; a build from a fresh copy without the working files was tried.
 - 2027-01-01: 99.86%, 6,319 functions; `dbObj` is two files (`mt19937`), no wrong leftover is left; flags, steps, texts, sounds and joints by name in the enemies, menus, games and about 30 rooms; the source read as a stranger (7,400 address sums, 800 numbers); `fpuRemainder` refused for good.
 - 2027-01-01: 99.88%, 6,320 functions; `setTransImage`, `Quaternion_2` whole with its buffers; the game's assembler proven to differ from that of build 1.36 (nothing proven for the compiler); second reading as a stranger done.
+- 2027-01-01: **100%**, 6,329 functions; r501 with `fpuRemainder`, `sort()` with the copy of the compiler, both as exceptions allowed by the user.
