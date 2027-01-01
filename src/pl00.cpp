@@ -30,6 +30,7 @@
 #include "cObjBaseArray.h"
 #include "dbObj.h"
 #include "fpu.h"
+#include "manParts.h"
 #include "math.h"
 #include "mesh.h"
 #include "moji.h"
@@ -288,19 +289,19 @@ int pl00::Initialize() {
     m_pHair = (pl01 *)CreateObj(OBJ_ID_PL01, OBJ_ID_NONE);
     if (m_pHair) {
         if (m_pHair->Initialize()) {
-            m_pHair->SetParent(this, 17);
+            m_pHair->SetParent(this, MAN_WAIST);
         } else {
             m_pHair = 0;
         }
     }
     setRotationOrder(4);
     KageInit(m_Kage, HUMAN_SHADOWLIST);
-    cParts *parts = getParts(27);
+    cParts *parts = getParts(MAN_CAMERA_EYE);
     if (parts) {
         parts->m_PartsFlag |= 0x100000;
         parts->m_PartsFlag |= 0x1000000;
     }
-    parts = getParts(28);
+    parts = getParts(MAN_CAMERA_TARGET);
     if (parts) {
         parts->m_PartsFlag |= 0x100000;
         parts->m_PartsFlag |= 0x2000000;
@@ -313,10 +314,10 @@ int pl00::Initialize() {
 
     m_pDmgTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_0);
     if (m_pDmgTake) {
-        m_DmgColl[0] = m_pDmgTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
-        m_DmgColl[1] = m_pDmgTake->AddDamageCollSphere(getParts(3)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
-        m_DmgColl[2] = m_pDmgTake->AddDamageCollSphere(getParts(19)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
-        m_DmgColl[3] = m_pDmgTake->AddDamageCollSphere(getParts(23)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DmgColl[0] = m_pDmgTake->AddDamageCollSphere(getParts(MAN_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DmgColl[1] = m_pDmgTake->AddDamageCollSphere(getParts(MAN_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DmgColl[2] = m_pDmgTake->AddDamageCollSphere(getParts(MAN_KNEE_R)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DmgColl[3] = m_pDmgTake->AddDamageCollSphere(getParts(MAN_KNEE_L)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     m_DmgGive[0].m_pGive = g_DmgManage.CreateDamageGive(DMG_KIND_0, this);
     m_DmgGive[0].m_Coll = m_DmgGive[0].m_pGive->AddDamageCollCylinder(m_Mtx, cVec(0.0f, 0.5f, 0.0f), cVec(0.0f, 0.0f, 0.0f), 1.0f, 1.0f);
@@ -885,7 +886,7 @@ void pl00::checkDamage() {
         }
         switch (m_pDmgTake->getDamageNo()) {
         default: {
-            cParts *parts = getParts(4);
+            cParts *parts = getParts(MAN_HEAD);
             if (parts) {
                 SetEffectPos(eEffDataType_Core, eEffId_3, 0, *parts->m_pPos, 1.0f, -1);
             }
@@ -1911,7 +1912,7 @@ void pl00::SetCannonReflect(u8 on) {
 
 void pl00::SetCannonDamage() {
     if (m_Hp > 0) {
-        cParts *pParts = getParts(4);
+        cParts *pParts = getParts(MAN_HEAD);
         if (pParts) {
             SetEffectPos(eEffDataType_Core, eEffId_3, 0, *pParts->m_pPos, 1.0f, -1);
         }
@@ -6396,7 +6397,7 @@ void pl00::R1_catched31() {
         break;
     }
     if ((m_SeqFlag & SEQ_ATTACK1) && m_SeTimer) {
-        cParts *pParts = getParts(23);
+        cParts *pParts = getParts(MAN_KNEE_L);
         if (pParts) {
             SetEffectPos(eEffDataType_Core, eEffId_4F, 0, *pParts->m_pPos, 1.0f, -1);
         }
@@ -6739,7 +6740,7 @@ void pl00::R1_catched34() {
         break;
     }
     if ((m_SeqFlag & SEQ_ATTACK1) && m_SeTimer) {
-        cParts *pParts = getParts(10);
+        cParts *pParts = getParts(MAN_HAND_R);
         if (pParts) {
             SetEffectPos(eEffDataType_Core, eEffId_4F, 0, *pParts->m_pPos, 1.0f, -1);
         }
@@ -9438,7 +9439,7 @@ void pl00::R1_catched19() {
                 addNullSpeed(1.0f);
             }
             setVib(0);
-            cParts *pParts = getParts(4);
+            cParts *pParts = getParts(MAN_HEAD);
             if (pParts) {
                 SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
             }
@@ -11276,7 +11277,7 @@ void pl00::turnTarget(f32 speed) {
 
 void pl00::setPartsCam() {
     CamManager.setPartsCamera(0);
-    CamManager.m_PartsCamera.SetParts(this, getParts(27), getParts(28));
+    CamManager.m_PartsCamera.SetParts(this, getParts(MAN_CAMERA_EYE), getParts(MAN_CAMERA_TARGET));
     m_PlFlag |= PLFLAG_PARTS_CAM;
 }
 
@@ -14448,7 +14449,7 @@ void pl00::DiscardWeapon() {
 
 void pl00::throwWeapon() {
     if (m_pWeapon) {
-        cParts *hand = getParts(10);
+        cParts *hand = getParts(MAN_HAND_R);
         if (hand) {
             cVec speed;
             cVec pos;
@@ -14774,7 +14775,7 @@ void pl00::setOmBE(int type, u32 no) {
             pos.y = 1.3f;
             pos.z = 0.0f;
             pos *= m_Mtx;
-            cParts *hand = getParts(10);
+            cParts *hand = getParts(MAN_HAND_R);
             if (hand) {
                 pos = *hand->m_pPos;
             }

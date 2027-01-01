@@ -15,6 +15,7 @@
 #include "dbObj.h"
 #include "espSys.h"
 #include "fpu.h"
+#include "manParts.h"
 #include "motion.h"
 #include "mtx.h"
 #include "pl00.h"
@@ -226,10 +227,10 @@ int cEma2::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     setRotationOrder(4);
     KageInit(m_KageWork, HUMAN_SHADOWLIST);
     m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
-    m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
-    m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(3)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
-    m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(19)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
-    m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(23)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+    m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+    m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+    m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_R)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+    m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_L)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     g_CollSolidManage.CreateUnit(this, (cCollisionSolidManageUnit::ePRIORITY)5, 0.2f);
     g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, 0.0f), 0.5f);
     m_FallSpeed = 0.0f;
@@ -457,7 +458,7 @@ void cEma2::checkDamage() {
             }
             setHp(hp);
             Snd.SeCall(SE_BLK_0, SE_HIT, *this, 0, 0, 0, 0);
-            cParts *pParts = getParts(4);
+            cParts *pParts = getParts(MAN_HEAD);
             if (pParts) {
                 SetEffectPos(eEffDataType_Em00, eEffId_10, 0, *pParts->m_pPos, 1.0f, -1);
             }
@@ -1405,7 +1406,7 @@ int cEma2::initModel() {
     SetSeqSEBase(this, seNo);
     u32 *pModel = SearchData(m_pData, "MD", no);
     u32 *pTex = SearchData(m_pData, "TM3", no);
-    if (m_EmKind == OBJ_ID_EMA7 && (m_Set.m_KindFlag & 1)) {
+    if (m_EmKind == OBJ_ID_EMA7 && (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER)) {
         m_TransFlag |= TRANS_TEX_EXCHANGE;
         setTextureExchange(pTex, (void *)DATA(7), 0);
     }

@@ -7,6 +7,7 @@
 #include "cEmManage.h"
 #include "emCloth.h"
 #include "gp.h"
+#include "manParts.h"
 
 class cDamageGive;
 class cEm12;
@@ -454,6 +455,64 @@ public:
         R3_DODGE_BACK_WHOLE = 1, /* R1_DODGE_BACK: the whole motion, it can be hit until it jumps */
         R3_TURN_ONLY = 1, /* R1_TURN: it does not attack meanwhile */
         R3_WALK_SIDE_ANY = 2 /* R1_WALK_SIDE: to one of the two sides, and on and on */
+    };
+    /* the joints of the kinds that are no men, and those that a kind has more than others (manParts.h). GUESS: the names */
+    enum {
+        PARTS_EM0D_GUN = 31, /* turnPartsToPlayer */
+        PARTS_EM22_SWELL_BELLY = 29, /* these seven: moveEm22Swell */
+        PARTS_EM22_SWELL_CHEST = 30,
+        PARTS_EM22_SWELL_ARM_R = 31,
+        PARTS_EM22_SWELL_ARM_L = 32,
+        PARTS_EM22_SWELL_WAIST = 33,
+        PARTS_EM22_SWELL_LEG_R = 34,
+        PARTS_EM22_SWELL_LEG_L = 35,
+        PARTS_EM23_BELLY = 1, /* it has four arms, and a tail in place of the legs */
+        PARTS_EM23_CHEST = 2, /* of the lower arms */
+        PARTS_EM23_CHEST_2 = 3,
+        PARTS_EM23_SHOULDERS = 4, /* of the upper arms */
+        PARTS_EM23_NECK = 5,
+        PARTS_EM23_HEAD = 6,
+        PARTS_EM23_HAND_R = 12,
+        PARTS_EM23_HAND_L = 18,
+        PARTS_EM23_TAIL = 34,
+        PARTS_EM56_FACE_R1 = 29, /* these six: two rows of three at the face, OBJ_ID_EM7E has only the first */
+        PARTS_EM56_FACE_R2 = 30,
+        PARTS_EM56_FACE_R3 = 31,
+        PARTS_EM56_FACE_L1 = 32,
+        PARTS_EM56_FACE_L2 = 33,
+        PARTS_EM56_FACE_L3 = 34,
+        PARTS_EM64_BACK_2 = 2, /* the second and the third joint of its back; it goes on all fours */
+        PARTS_EM64_BACK_3 = 3,
+        PARTS_EM64_NECK = 4,
+        PARTS_EM64_HEAD = 5,
+        PARTS_EM64_FANGS = 10, /* the two rows of joints in front of the head begin here */
+        PARTS_EM64_FOREARM_R = 21,
+        PARTS_EM64_FOREARM_L = 31,
+        PARTS_EM64_WEAK_POINT = 37, /* the mesh has this name; it looks at the player, moveEm64Look */
+        PARTS_EM65_FRONT = 2,
+        PARTS_EM65_TAIL_1 = 19,
+        PARTS_EM65_TAIL_3 = 32,
+        PARTS_EM65_CAMERA_EYE = 36, /* as MAN_CAMERA_EYE and MAN_CAMERA_TARGET */
+        PARTS_EM65_CAMERA_TARGET = 37,
+        PARTS_EM6A_HAND_R = 9,
+        PARTS_EM6A_HAND_L = 14,
+        PARTS_EM6A_HEAD = 16,
+        PARTS_EM6A_BACK_HAND_R = 22, /* the ends of the two long arms behind it */
+        PARTS_EM6A_BACK_HAND_L = 28
+    };
+    /* where attachWeapon puts a weapon. GUESS: the names */
+    enum {
+        PLACE_BOOMERANG_BACK, /* OBJ_ID_OM67 */
+        PLACE_BOOMERANG_HAND,
+        PLACE_HAT_HEAD,       /* OBJ_ID_OM6C, OBJ_ID_OM70 */
+        PLACE_HAT_HAND,
+        PLACE_HEAD,
+        PLACE_CHEST,
+        PLACE_HEAD_2,
+        PLACE_CHEST_2,
+        PLACE_BACK,
+        PLACE_HAND,
+        PLACE_OM7F_HAND
     };
     /* its effects: the numbers for SetEffect and KillEffect */
     enum {

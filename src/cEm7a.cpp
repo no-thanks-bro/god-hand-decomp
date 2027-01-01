@@ -1,5 +1,6 @@
 #include <new>
 #include "cEm7a.h"
+#include "manParts.h"
 #include "Sys.h"
 #include "mtx.h"
 
@@ -180,7 +181,7 @@ void cEm7a::moveCloth() {
         cMatrix mtx;
         cVec wind;
         f32 ang;
-        cParts *parts = body->getParts(2);
+        cParts *parts = body->getParts(MAN_CHEST);
         if (parts) {
             wind.x = 0.0f;
             wind.y = 0.0f;

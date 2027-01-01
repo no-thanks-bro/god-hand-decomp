@@ -6,6 +6,7 @@
 #include "cCoreSave.h"
 #include "cEmManage.h"
 #include "cSnd.h"
+#include "manParts.h"
 #include "motion.h"
 #include "pl00.h"
 #include "rnd.h"
@@ -37,7 +38,7 @@ int pl03::Initialize() {
     setHp(CoreSave.getVital());
     m_pDmgTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_0);
     if (m_pDmgTake) {
-        m_DmgColl = m_pDmgTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
+        m_DmgColl = m_pDmgTake->AddDamageCollSphere(getParts(MAN_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), 0.25f);
     }
     setRno(this, R0_MOVE, R1_HIDDEN, 0, 0);
     SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
@@ -135,7 +136,7 @@ void pl03::checkDamage() {
             }
             switch (m_pDmgTake->m_DamageNo) {
             default: {
-                cParts *parts = getParts(4);
+                cParts *parts = getParts(MAN_HEAD);
                 if (parts) {
                     SetEffectPos(eEffDataType_Core, eEffId_3, 0, *parts->m_pPos, 1.0f, -1);
                 }

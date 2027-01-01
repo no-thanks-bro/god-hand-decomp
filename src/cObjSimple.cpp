@@ -5,6 +5,7 @@
 #include "cEvent.h"
 #include "capVu0.h"
 #include "fpu.h"
+#include "manParts.h"
 #include "mtx.h"
 #include "stageData.h"
 
@@ -285,7 +286,7 @@ void cObjSimple::Move() {
 /* The part that hangs at the breast swings with the way of the first part */
 void cObjSimple::moveBust() {
     cParts *pRoot = getParts(0);
-    cParts *pParts = getParts(29);
+    cParts *pParts = getParts(MAN_BUST);
     if (pParts) {
         cMatrix inv;
         cVec dir;
@@ -456,8 +457,8 @@ void cObjSimple::moveRing() {
 
     {
         swing = pull = 0.0f;
-        cParts *pFrom = getParts(8);
-        cParts *pTo = getParts(10);
+        cParts *pFrom = getParts(MAN_ELBOW_R);
+        cParts *pTo = getParts(MAN_HAND_R);
         if (pFrom && pTo) {
             cVec dir;
 
@@ -489,8 +490,8 @@ void cObjSimple::moveRing() {
     }
     {
         swing = pull = 0.0f;
-        cParts *pFrom = getParts(14);
-        cParts *pTo = getParts(16);
+        cParts *pFrom = getParts(MAN_ELBOW_L);
+        cParts *pTo = getParts(MAN_HAND_L);
         if (pFrom && pTo) {
             cVec dir;
 

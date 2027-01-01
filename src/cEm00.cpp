@@ -2454,9 +2454,9 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     case OBJ_ID_EM6A:
         g_CollSolidManage.CreateUnit(this, cCollisionSolidManageUnit::PRIORITY_FIXED, 0.2f);
-        g_CollSolidManage.CreateSphere(this, getParts(16)->m_Mtx, cVec(0.0f, 0.2f, 0.0f), 2.5f);
-        g_CollSolidManage.CreateSphere(this, getParts(9)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), 2.5f);
-        g_CollSolidManage.CreateSphere(this, getParts(14)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), 2.5f);
+        g_CollSolidManage.CreateSphere(this, getParts(PARTS_EM6A_HEAD)->m_Mtx, cVec(0.0f, 0.2f, 0.0f), 2.5f);
+        g_CollSolidManage.CreateSphere(this, getParts(PARTS_EM6A_HAND_R)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), 2.5f);
+        g_CollSolidManage.CreateSphere(this, getParts(PARTS_EM6A_HAND_L)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), 2.5f);
         m_WallRadius = 1.0f;
         break;
     }
@@ -2853,44 +2853,44 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         break;
     case OBJ_ID_EM08:
         m_pAttachWeapon = createWeapon(OBJ_ID_OM67);
-        attachWeapon(m_pAttachWeapon, 0);
+        attachWeapon(m_pAttachWeapon, PLACE_BOOMERANG_BACK);
         break;
     case OBJ_ID_EM1E:
         m_pAttachWeapon = createWeapon(OBJ_ID_OM6C);
-        attachWeapon(m_pAttachWeapon, 2);
+        attachWeapon(m_pAttachWeapon, PLACE_HAT_HEAD);
         break;
     case OBJ_ID_EM2F:
         m_pAttachWeapon = createWeapon(OBJ_ID_OM70);
-        attachWeapon(m_pAttachWeapon, 2);
+        attachWeapon(m_pAttachWeapon, PLACE_HAT_HEAD);
         break;
     case OBJ_ID_EM1B:
     case OBJ_ID_EM2D:
         if (m_pActAWeapon == 0) {
             m_pAttachWeapon = createWeapon(OBJ_ID_OM7F);
-            attachWeapon(m_pAttachWeapon, 10);
+            attachWeapon(m_pAttachWeapon, PLACE_OM7F_HAND);
         }
         break;
     case OBJ_ID_EM76:
         m_pAttachWeapon = createWeapon(OBJ_ID_OM6E);
-        attachWeapon(m_pAttachWeapon, 4);
+        attachWeapon(m_pAttachWeapon, PLACE_HEAD);
         break;
     case OBJ_ID_EM17:
         m_pActBWeapon = createWeapon(OBJ_ID_OM6F);
-        attachWeapon(m_pActBWeapon, 5);
+        attachWeapon(m_pActBWeapon, PLACE_CHEST);
         if (m_pActBWeapon) {
             m_pActBWeapon->setActB0();
         }
         break;
     case OBJ_ID_EM13:
         m_pActBWeapon = createWeapon(OBJ_ID_OM7A);
-        attachWeapon(m_pActBWeapon, 5);
+        attachWeapon(m_pActBWeapon, PLACE_CHEST);
         if (m_pActBWeapon) {
             m_pActBWeapon->setActB0();
         }
         break;
     case OBJ_ID_EM60:
         m_pAttachWeapon = createWeapon(OBJ_ID_OM74);
-        attachWeapon(m_pAttachWeapon, 7);
+        attachWeapon(m_pAttachWeapon, PLACE_CHEST_2);
         if (m_pAttachWeapon) {
             m_pAttachWeapon->setWing();
         }
@@ -2898,7 +2898,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     }
     if (m_EmKind == OBJ_ID_EM24) {
         m_pEffectWeapon = createWeapon(OBJ_ID_OM75);
-        attachWeapon(m_pEffectWeapon, 8);
+        attachWeapon(m_pEffectWeapon, PLACE_BACK);
     }
     if (m_EmKind == OBJ_ID_EM09) {
         m_pEffectWeapon = createWeapon(OBJ_ID_OM77);
@@ -2923,7 +2923,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_pEm12 = (cEm12 *)CreateObj(OBJ_ID_EM12, OBJ_ID_NONE);
         if (m_pEm12) {
             if (m_pEm12->Initialize()) {
-                m_pEm12->SetParent(this, 2);
+                m_pEm12->SetParent(this, MAN_CHEST);
             } else {
                 m_pEm12 = 0;
             }
@@ -2934,7 +2934,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_pEm7a = (cEm7a *)CreateObj(OBJ_ID_EM7A, OBJ_ID_NONE);
         if (m_pEm7a) {
             if (m_pEm7a->Initialize()) {
-                m_pEm7a->SetParent(this, 2);
+                m_pEm7a->SetParent(this, MAN_CHEST);
             } else {
                 m_pEm7a = 0;
             }
@@ -2945,7 +2945,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_pEm53 = (cEm53 *)CreateObj(OBJ_ID_EM53, OBJ_ID_NONE);
         if (m_pEm53) {
             if (m_pEm53->Initialize()) {
-                m_pEm53->SetParent(this, 2);
+                m_pEm53->SetParent(this, MAN_CHEST);
             } else {
                 m_pEm53 = 0;
             }
@@ -3061,7 +3061,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         }
         if (m_pEm57) {
             if (m_pEm57->Initialize()) {
-                m_pEm57->SetParent(this, 17);
+                m_pEm57->SetParent(this, MAN_WAIST);
             } else {
                 m_pEm57 = 0;
             }
@@ -3072,7 +3072,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_pEm7f = (cEm7f *)CreateObj(OBJ_ID_EM7F, OBJ_ID_NONE);
         if (m_pEm7f) {
             if (m_pEm7f->Initialize()) {
-                m_pEm7f->SetParent(this, 17);
+                m_pEm7f->SetParent(this, MAN_WAIST);
             } else {
                 m_pEm7f = 0;
             }
@@ -3897,43 +3897,43 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_DamageTakeColl[4] = -1;
         switch (m_EmKind) {
         default:
-            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.4f);
-            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(3)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
-            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(19)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
-            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(23)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.4f);
+            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_NECK)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_R)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_L)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
             break;
         case OBJ_ID_EM23:
-            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
-            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(2)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
-            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(3)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
-            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(34)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
-            m_DamageTakeColl[4] = m_pDamageTake->AddDamageCollSphere(getParts(4)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.5f);
+            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM23_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM23_CHEST)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM23_CHEST_2)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM23_TAIL)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[4] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM23_SHOULDERS)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.5f);
             break;
         case OBJ_ID_EM60:
-            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(1)->m_Mtx, cVec(0.0f, 0.0f, 0.2f), m_Scale.z * 0.6f);
-            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(2)->m_Mtx, cVec(0.0f, 0.0f, 0.2f), m_Scale.z * 0.6f);
-            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(19)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
-            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(23)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_BELLY)->m_Mtx, cVec(0.0f, 0.0f, 0.2f), m_Scale.z * 0.6f);
+            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_CHEST)->m_Mtx, cVec(0.0f, 0.0f, 0.2f), m_Scale.z * 0.6f);
+            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_R)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
+            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(MAN_KNEE_L)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.3f);
             break;
         case OBJ_ID_EM64:
-            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(37)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.5f);
-            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(10)->m_Mtx, cVec(0.0f, 0.0f, 0.4f), m_Scale.z * 0.8f);
-            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(21)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.5f);
-            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(31)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.5f);
-            m_DamageTakeColl[4] = m_pDamageTake->AddDamageCollSphere(getParts(2)->m_Mtx, cVec(0.0f, -0.5f, 0.0f), m_Scale.z * 1.0f);
+            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM64_WEAK_POINT)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.5f);
+            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM64_FANGS)->m_Mtx, cVec(0.0f, 0.0f, 0.4f), m_Scale.z * 0.8f);
+            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM64_FOREARM_R)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.5f);
+            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM64_FOREARM_L)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.5f);
+            m_DamageTakeColl[4] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM64_BACK_2)->m_Mtx, cVec(0.0f, -0.5f, 0.0f), m_Scale.z * 1.0f);
             break;
         case OBJ_ID_EM65:
-            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(2)->m_Mtx, cVec(0.0f, -0.3f, 0.0f), m_Scale.z * 0.7f);
-            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(19)->m_Mtx, cVec(0.0f, -0.3f, 0.4f), m_Scale.z * 0.8f);
-            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(32)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.7f);
+            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_FRONT)->m_Mtx, cVec(0.0f, -0.3f, 0.0f), m_Scale.z * 0.7f);
+            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_TAIL_1)->m_Mtx, cVec(0.0f, -0.3f, 0.4f), m_Scale.z * 0.8f);
+            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_TAIL_3)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.7f);
             m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.5f, -2.0f), m_Scale.z * 0.8f);
             m_DamageTakeColl[4] = m_pDamageTake->AddDamageCollSphere(m_Mtx, cVec(0.0f, 0.5f, -3.0f), m_Scale.z * 0.6f);
             break;
         case OBJ_ID_EM6A:
-            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(16)->m_Mtx, cVec(0.0f, 0.2f, -0.01f), m_Scale.z * 0.14f);
-            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(16)->m_Mtx, cVec(0.0f, 0.2f, -0.12f), m_Scale.z * 0.14f);
-            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(9)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), m_Scale.z * 0.15f);
-            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(14)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), m_Scale.z * 0.15f);
+            m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM6A_HEAD)->m_Mtx, cVec(0.0f, 0.2f, -0.01f), m_Scale.z * 0.14f);
+            m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM6A_HEAD)->m_Mtx, cVec(0.0f, 0.2f, -0.12f), m_Scale.z * 0.14f);
+            m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM6A_HAND_R)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), m_Scale.z * 0.15f);
+            m_DamageTakeColl[3] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM6A_HAND_L)->m_Mtx, cVec(0.0f, 0.1f, 0.0f), m_Scale.z * 0.15f);
             m_pDamageTake->m_Flag |= 1;
             break;
         }
@@ -4108,105 +4108,105 @@ int cEm00::setupKindModel() {
 
     switch (m_EmKind) {
     case OBJ_ID_EM00:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(17), 0);
             m_EmKind = OBJ_ID_EM27;
         }
         break;
     case OBJ_ID_EM01:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(18), 0);
             m_EmKind = OBJ_ID_EM28;
         }
         break;
     case OBJ_ID_EM02:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(19), 0);
             m_EmKind = OBJ_ID_EM29;
         }
         break;
     case OBJ_ID_EM03:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(20), 0);
             m_EmKind = OBJ_ID_EM2A;
         }
         break;
     case OBJ_ID_EM04:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(21), 0);
             m_EmKind = OBJ_ID_EM2B;
         }
         break;
     case OBJ_ID_EM40:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(25), 0);
             m_EmKind = OBJ_ID_EM4A;
         }
         break;
     case OBJ_ID_EM1A:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(22), 0);
             m_EmKind = OBJ_ID_EM2C;
         }
         break;
     case OBJ_ID_EM1D:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(28), 0);
             m_EmKind = OBJ_ID_EM2E;
         }
         break;
     case OBJ_ID_EM1E:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(26), 0);
             m_EmKind = OBJ_ID_EM2F;
         }
         break;
     case OBJ_ID_EM48:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(29), 0);
             m_EmKind = OBJ_ID_EM4C;
         }
         break;
     case OBJ_ID_EM49:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(34), 0);
             m_EmKind = OBJ_ID_EM4E;
         }
         break;
     case OBJ_ID_EM16:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(27), 0);
             m_EmKind = OBJ_ID_EM4B;
         }
         break;
     case OBJ_ID_EM1B:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(30), 0);
             m_EmKind = OBJ_ID_EM2D;
         }
         break;
     case OBJ_ID_EM25:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(31), 0);
             m_EmKind = OBJ_ID_EM4D;
         }
         break;
     case OBJ_ID_EM42:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(32), 0);
             m_EmKind = OBJ_ID_EM43;
@@ -4217,28 +4217,28 @@ int cEm00::setupKindModel() {
     case OBJ_ID_EM72:
     case OBJ_ID_EM73:
     case OBJ_ID_EM74:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(23), 0);
             m_EmKind = OBJ_ID_EM71;
         }
-        if (m_Set.m_KindFlag & 2) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER_2) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(23), 1);
             m_EmKind = OBJ_ID_EM72;
         }
-        if (m_Set.m_KindFlag & 4) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER_3) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(23), 2);
             m_EmKind = OBJ_ID_EM73;
         }
         break;
     case OBJ_ID_EM5A:
-        if (m_Set.m_KindFlag & 1) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(37), 0);
         }
-        if (m_Set.m_KindFlag & 2) {
+        if (m_Set.m_KindFlag & SET_EM_DATA::KIND_FLAG_OTHER_2) {
             m_TransFlag |= TRANS_TEX_EXCHANGE;
             setTextureExchange(pTex, (void *)DATA(37), 1);
         }
@@ -4736,7 +4736,7 @@ void cEm00::Move() {
     }
     if (m_EmKind == OBJ_ID_EM24) {
         if (m_pEffectWeapon) {
-            attachWeapon(m_pEffectWeapon, 8);
+            attachWeapon(m_pEffectWeapon, PLACE_BACK);
         }
     }
     if (m_GotoTime > 0.0f && m_GotoTime != 999999.9f) {
@@ -4774,7 +4774,7 @@ void cEm00::Move() {
             break;
         case OBJ_ID_EM64: {
             m_TgtDistSq = capVu0MagnitudeSqXZ(m_TgtPos, *m_pPos);
-            cParts *pParts = getParts(3);
+            cParts *pParts = getParts(PARTS_EM64_BACK_3);
             if (pParts) {
                 m_TgtDistSq = capVu0MagnitudeSqXZ(m_TgtPos, *pParts->m_pPos);
             }
@@ -5210,7 +5210,7 @@ int cEm00::ckDamage()
     if (heat > 0.0f) {
         g_HeatSys.AddHeatGage(heat, 0);
         if (m_SeqFlag & SEQ_WEAK) {
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 g_HeatSys.AddHeatGage(1.0f, 0);
             } else {
                 g_HeatSys.AddHeatGage(4.0f, 0);
@@ -5346,14 +5346,14 @@ int cEm00::ckDamage()
             case 0:
                 break;
             case 1:
-                if (CoreSave.getGameLevel() >= 3) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                     isOn = 1;
                 } else {
                     isOn = 0;
                 }
                 break;
             case 2:
-                if (CoreSave.getGameLevel() >= 2) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                     isOn = 1;
                 } else {
                     isOn = 0;
@@ -5602,7 +5602,7 @@ int cEm00::ckDamage()
         if (g_HeatSys.m_HeatMode || pPl->isPowerUp()) {
             Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             m_NoGuardTime = 60.0f;
-            cParts *pParts = getParts(4);
+            cParts *pParts = getParts(MAN_HEAD);
             if (pParts) {
                 cMatrix mtx;
                 cVec pos;
@@ -5637,7 +5637,7 @@ int cEm00::ckDamage()
                     if (ckEvadeAttack(1)) {
                         return 0;
                     }
-                    if (CoreSave.getGameLevel() >= 3 && fRand0_1() <= 0.5f) {
+                    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && fRand0_1() <= 0.5f) {
                         m_GuardTime = 0.0f;
                     }
                     setHp(m_HpOld);
@@ -5672,7 +5672,7 @@ int cEm00::ckDamage()
         case 52: {
             Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             m_NoGuardTime = 60.0f;
-            cParts *pParts = getParts(4);
+            cParts *pParts = getParts(MAN_HEAD);
             if (pParts) {
                 cMatrix mtx;
                 cVec pos;
@@ -5730,18 +5730,18 @@ int cEm00::ckDamage()
             }
             u32 max;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 max = 15;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 max = 10;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 max = 5;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 max = 5;
                 break;
             }
@@ -5769,18 +5769,18 @@ int cEm00::ckDamage()
         int isRecover = 0;
         u32 max;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             max = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             max = 10;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             max = 5;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             max = 3;
             break;
         }
@@ -5857,7 +5857,7 @@ int cEm00::ckDamage()
                 break;
             }
         }
-        if (CoreSave.getGameLevel() >= 3) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
             if (irand() % 3 == 0) {
                 isRecover = 1;
             }
@@ -6317,7 +6317,7 @@ int cEm00::ckDamage()
             setRno(this, R0_DAMAGE, R1_DAMAGE_LIGHT, 0, 0);
             return 1;
         }
-        if (m_IsStrong == 0 && CoreSave.getGameLevel() <= 4) {
+        if (m_IsStrong == 0 && CoreSave.getGameLevel() <= GAME_LEVEL_4) {
             isOn = 1;
         }
         if (isOn) {
@@ -6395,22 +6395,22 @@ int cEm00::ckDamage()
             }
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case GAME_LEVEL_1:
+        case GAME_LEVEL_2:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
         default:
             switch (m_EmKind) {
             default:
                 switch (m_pDamageTake->getDamageNo()) {
                 default:
-                    if (m_IsStrong == 0 && CoreSave.getGameLevel() < 5) {
+                    if (m_IsStrong == 0 && CoreSave.getGameLevel() < GAME_LEVEL_MAX) {
                         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
                         return 1;
                     }
                     break;
                 case DAMAGE_NO_RUN:
-                    if (m_IsStrong == 0 && CoreSave.getGameLevel() < 5) {
+                    if (m_IsStrong == 0 && CoreSave.getGameLevel() < GAME_LEVEL_MAX) {
                         setRno(this, R0_DAMAGE, R1_DAMAGE_BLOW_BACK, 0, 0);
                         return 1;
                     }
@@ -6443,7 +6443,7 @@ int cEm00::ckDamage()
                 break;
             }
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             break;
         }
         setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 0);
@@ -6626,7 +6626,7 @@ int cEm00::ckDamage()
             setRno(this, R0_DAMAGE, R1_DAMAGE_SLAM, 0, 0);
             return 1;
         }
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             setRno(this, R0_DAMAGE, R1_DAMAGE_HEAVY, 0, 0);
             return 1;
         }
@@ -6767,18 +6767,18 @@ int cEm00::ckEvadeAttack(int a) {
     case DAMAGE_NO_SIDE_STRONG2:
     case DAMAGE_NO_RUN_SIDE:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             isOk = irand() % 8 == 0;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             isOk = irand() % 6 == 0;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             isOk = irand() % 4 == 0;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             isOk = irand() % 3 == 0;
             break;
         }
@@ -6879,7 +6879,7 @@ int cEm00::ckDodge() {
                 isOk = 0;
                 break;
             case 1:
-                if (CoreSave.getGameLevel() >= 2) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                     if (irand() % 32 == 3) {
                         isOk = 1;
                     } else {
@@ -6891,7 +6891,7 @@ int cEm00::ckDodge() {
                 break;
             case 2:
             case 3:
-                if (CoreSave.getGameLevel() >= 2) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                     if (irand() % 16 == 3) {
                         isOk = 1;
                     } else {
@@ -6916,7 +6916,7 @@ int cEm00::ckDodge() {
                 isOk = 0;
                 break;
             case 1:
-                if (CoreSave.getGameLevel() >= 2) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                     if (irand() % 32 == 3) {
                         isOk = 1;
                     } else {
@@ -6927,7 +6927,7 @@ int cEm00::ckDodge() {
                 }
                 break;
             case 2:
-                if (CoreSave.getGameLevel() >= 2) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                     if (irand() % 16 == 3) {
                         isOk = 1;
                     } else {
@@ -6942,7 +6942,7 @@ int cEm00::ckDodge() {
                 }
                 break;
             case 3:
-                if (CoreSave.getGameLevel() >= 2) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                     if (irand() % 3 == 2) {
                         isOk = 1;
                     } else {
@@ -6972,7 +6972,7 @@ int cEm00::ckDodge() {
                 isOk = 0;
                 break;
             case 1:
-                if (CoreSave.getGameLevel() >= 2) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                     if (irand() % 8 == 0) {
                         isOk = 1;
                     } else {
@@ -7091,18 +7091,18 @@ int cEm00::ckGuardByHits() {
             return 0;
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             num = irand() % 4 + 5;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             num = irand() % 4 + 4;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             num = irand() % 4 + 3;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             num = irand() % 4 + 2;
             break;
         }
@@ -7228,7 +7228,7 @@ int cEm00::ckStrikeBack() {
     switch (m_StrikeBackLevel) {
     case 0:
     default:
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             return 0;
         }
         if (m_DodgeLevel >= 2) {
@@ -7253,7 +7253,7 @@ int cEm00::ckStrikeBack() {
         }
         break;
     case 1:
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             return 0;
         }
         if (irand() % 4 == 0) {
@@ -7293,7 +7293,7 @@ int cEm00::ckStrikeBack() {
         }
         break;
     case 2:
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             return 0;
         }
         if (irand() % 4 == 0) {
@@ -7611,7 +7611,7 @@ int cEm00::ckDamageEm75() {
                     return 1;
                 }
                 if (m_GuardTime > 0.0f) {
-                    if (CoreSave.getGameLevel() >= 3 && fRand0_1() <= 0.5f) {
+                    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && fRand0_1() <= 0.5f) {
                         m_GuardTime = 0.0f;
                     }
                     setHp(m_HpOld);
@@ -7629,7 +7629,7 @@ int cEm00::ckDamageEm75() {
         case 45:
             Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             m_NoGuardTime = 60.0f;
-            pParts = getParts(4);
+            pParts = getParts(MAN_HEAD);
             if (pParts) {
                 cMatrix mtx;
                 cVec pos;
@@ -7869,7 +7869,7 @@ int cEm00::ckDamageEm23() {
         if (g_HeatSys.m_HeatMode || pPl->isPowerUp()) {
             Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             m_NoGuardTime = 60.0f;
-            cParts *pParts = getParts(4);
+            cParts *pParts = getParts(PARTS_EM23_SHOULDERS);
             if (pParts) {
                 cMatrix mtx;
                 cVec pos;
@@ -7902,7 +7902,7 @@ int cEm00::ckDamageEm23() {
                     return 1;
                 }
                 if (m_GuardTime > 0.0f) {
-                    if (CoreSave.getGameLevel() >= 3 && fRand0_1() <= 0.5f) {
+                    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && fRand0_1() <= 0.5f) {
                         m_GuardTime = 0.0f;
                     }
                     setHp(m_HpOld);
@@ -7931,7 +7931,7 @@ int cEm00::ckDamageEm23() {
         case 52: {
             Snd.SeCall(SE_BLK_0, 1, *this, 0, 0, 0, 0);
             m_NoGuardTime = 60.0f;
-            cParts *pParts = getParts(4);
+            cParts *pParts = getParts(PARTS_EM23_SHOULDERS);
             if (pParts) {
                 cMatrix mtx;
                 cVec pos;
@@ -8355,7 +8355,7 @@ void cEm00::R0_act() {
     }
     /* at the lower levels the nearest ones stop for a while after 150 frames */
     switch (CoreSave.getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
         if (m_NearRestTime > 0.0f) {
             m_NearerNum = 0;
         } else if (m_NearerNum == 1) {
@@ -8368,7 +8368,7 @@ void cEm00::R0_act() {
             m_NearTime = 0.0f;
         }
         break;
-    case 2:
+    case GAME_LEVEL_2:
         if (m_NearRestTime > 0.0f) {
             m_NearerNum = 0;
         } else if (m_NearerNum == 2) {
@@ -8449,16 +8449,16 @@ void cEm00::R0_act() {
                     goal.y = 0.0f;
                     goal.z = 0.0f;
                     switch (CoreSave.getGameLevel()) {
-                    case 1:
-                    case 2:
+                    case GAME_LEVEL_1:
+                    case GAME_LEVEL_2:
                     default:
                         place = m_FrameSlot % 3;
                         break;
-                    case 3:
-                    case 4:
+                    case GAME_LEVEL_3:
+                    case GAME_LEVEL_4:
                         place = m_FrameSlot % 5;
                         break;
-                    case 5:
+                    case GAME_LEVEL_MAX:
                         place = m_FrameSlot % 7;
                         break;
                     }
@@ -11197,28 +11197,28 @@ void cEm00::R1_stand() {
     }
     range = 25.0f;
     switch (CoreSave.getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
         if (m_NearerNum < 1) {
             range = 1.8f * 1.8f;
         }
         break;
-    case 2:
+    case GAME_LEVEL_2:
         if (m_NearerNum < 2) {
             range = 1.8f * 1.8f;
         }
         break;
-    case 3:
+    case GAME_LEVEL_3:
         if (m_NearerNum < 3) {
             range = 1.8f * 1.8f;
         }
         break;
-    case 4:
+    case GAME_LEVEL_4:
         if (m_NearerNum < 3) {
             range = 1.8f * 1.8f;
         }
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         if (m_NearerNum < 3) {
             range = 1.8f * 1.8f;
         }
@@ -11285,28 +11285,28 @@ void cEm00::R1_stand() {
     }
     range = 9.0f;
     switch (CoreSave.getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
         if (m_NearerNum < 1) {
             range = 0.0f;
         }
         break;
-    case 2:
+    case GAME_LEVEL_2:
         if (m_NearerNum < 2) {
             range = 0.0f;
         }
         break;
-    case 3:
+    case GAME_LEVEL_3:
         if (m_NearerNum < 3) {
             range = 0.0f;
         }
         break;
-    case 4:
+    case GAME_LEVEL_4:
         if (m_NearerNum < 3) {
             range = 0.0f;
         }
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         if (m_NearerNum < 100) {
             range = 0.0f;
         }
@@ -11399,7 +11399,7 @@ void cEm00::R1_appear() {
         m_Rno2++;
     case 3:
         CamManager.setPartsCamera(0);
-        CamManager.m_PartsCamera.SetParts(this, getParts(27), getParts(28));
+        CamManager.m_PartsCamera.SetParts(this, getParts(MAN_CAMERA_EYE), getParts(MAN_CAMERA_TARGET));
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
             ((pl00 *)pPl)->clearMotionCam(0, 1);
@@ -11667,28 +11667,28 @@ void cEm00::R1_walk() {
                 break;
             }
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 if (m_NearerNum < 1) {
                     distSq = 2.25f;
                 }
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 if (m_NearerNum < 2) {
                     distSq = 2.25f;
                 }
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 if (m_NearerNum < 3) {
                     distSq = 2.25f;
                 }
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 if (m_NearerNum < 3) {
                     distSq = 2.25f;
                 }
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 if (m_NearerNum < 3) {
                     distSq = 2.25f;
                 }
@@ -11939,28 +11939,28 @@ void cEm00::R1_run() {
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             if (m_NearerNum < 1) {
                 distSq = 2.25f;
             }
             break;
-        case 2:
+        case GAME_LEVEL_2:
             if (m_NearerNum < 2) {
                 distSq = 2.25f;
             }
             break;
-        case 3:
+        case GAME_LEVEL_3:
             if (m_NearerNum < 3) {
                 distSq = 2.25f;
             }
             break;
-        case 4:
+        case GAME_LEVEL_4:
             if (m_NearerNum < 3) {
                 distSq = 2.25f;
             }
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             if (m_NearerNum < 3) {
                 distSq = 2.25f;
             }
@@ -12046,28 +12046,28 @@ static inline int canAttackAtLevel(const cEm00 *em) {
     int ret = 1;
 
     switch (CoreSave.getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
         if (em->m_NearerNum >= 1) {
             ret = 0;
         }
         break;
-    case 2:
+    case GAME_LEVEL_2:
         if (em->m_NearerNum >= 2) {
             ret = 0;
         }
         break;
-    case 3:
+    case GAME_LEVEL_3:
         if (em->m_NearerNum >= 3) {
             ret = 0;
         }
         break;
-    case 4:
+    case GAME_LEVEL_4:
         if (em->m_NearerNum >= 3) {
             ret = 0;
         }
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         if (em->m_NearerNum >= 100) {
             ret = 0;
         }
@@ -13486,7 +13486,7 @@ void cEm00::R1_dash() {
     case 3:
         SetTgtTurn(m_GoalPos, m_MotionSpeed * (PI / 16.0f));
         moveMotion(this);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             m_MotionPosDiff.z = m_MotionSpeed * 0.6f;
         } else {
             m_MotionPosDiff.z = m_MotionSpeed * 0.3f;
@@ -13685,7 +13685,7 @@ void cEm00::R1_dashBlow() {
         flag = getMotionFlag();
         motion = DATA(1427);
         seq = DATA(1428);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(1429);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -13745,18 +13745,18 @@ void cEm00::R1_dashBlow() {
    it is shorter at the lower levels */
 static inline void scaleTurnTime(cEm00 *em) {
     switch (CoreSave.getGameLevel()) {
-    case 1:
+    case GAME_LEVEL_1:
     default:
         em->m_WorkI[0] = (int)(em->m_WorkI[0] * 0.75f);
         break;
-    case 2:
+    case GAME_LEVEL_2:
         em->m_WorkI[0] = (int)(em->m_WorkI[0] * 0.8f);
         break;
-    case 3:
-    case 4:
+    case GAME_LEVEL_3:
+    case GAME_LEVEL_4:
         em->m_WorkI[0] = (int)(em->m_WorkI[0] * 0.9f);
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         break;
     }
 }
@@ -13779,7 +13779,7 @@ void cEm00::R1_throwBoomerang() {
         case OBJ_ID_EM2F:
             motion = DATA(1350);
             seq = DATA(1351);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1352);
             }
             break;
@@ -13843,13 +13843,13 @@ void cEm00::R1_throwBoomerang() {
             m_MutekiTime = 10.0f;
             motion = DATA(1385);
             seq = DATA(1386);
-            attachWeapon(m_pAttachWeapon, 1);
+            attachWeapon(m_pAttachWeapon, PLACE_BOOMERANG_HAND);
             break;
         case OBJ_ID_EM1E:
         case OBJ_ID_EM2F:
             motion = DATA(1353);
             seq = DATA(1354);
-            attachWeapon(m_pAttachWeapon, 3);
+            attachWeapon(m_pAttachWeapon, PLACE_HAT_HAND);
             break;
         }
         m_Flag |= FLAG_BOOMERANG_HAND;
@@ -13872,11 +13872,11 @@ void cEm00::R1_throwBoomerang() {
             switch (m_EmKind) {
             case OBJ_ID_EM00:
             default:
-                attachWeapon(m_pAttachWeapon, 0);
+                attachWeapon(m_pAttachWeapon, PLACE_BOOMERANG_BACK);
                 break;
             case OBJ_ID_EM1E:
             case OBJ_ID_EM2F:
-                attachWeapon(m_pAttachWeapon, 2);
+                attachWeapon(m_pAttachWeapon, PLACE_HAT_HEAD);
                 break;
             }
             setNextAfterAttack();
@@ -14380,20 +14380,20 @@ void cEm00::R1_vanish() {
         flag = getMotionFlag();
         SetMotion(this, DATA(1776), DATA(1777), 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 45;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 35;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_StateTimer = 10;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_StateTimer = 10;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 5;
             break;
         }
@@ -14402,18 +14402,18 @@ void cEm00::R1_vanish() {
         }
         if (m_TgtDistSq < 4.0f) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_StateTimer = 15;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_StateTimer = 10;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 m_StateTimer = 5;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_StateTimer = 0;
                 break;
             }
@@ -15083,20 +15083,20 @@ void cEm00::R1_goto() {
         flag = getMotionFlag();
         SetMotion(this, DATA(1776), DATA(1777), 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 30;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 20;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_StateTimer = 10;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_StateTimer = 10;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 5;
             break;
         }
@@ -15611,29 +15611,29 @@ void cEm00::R1_attack() {
         switch (m_EmKind) {
         default:
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 if (irand() & 1) {
                     motion = DATA(107);
                     seq = DATA(108);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(109);
                     }
                 } else {
                     motion = DATA(84);
                     seq = DATA(85);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(86);
                     }
                 }
                 break;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
+            case GAME_LEVEL_2:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
+            case GAME_LEVEL_MAX:
                 setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 switch (irand() % 3) {
                 case 0:
@@ -15642,7 +15642,7 @@ void cEm00::R1_attack() {
                     motion = DATA(75);
                     seq = DATA(76);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(77);
                     }
                     break;
@@ -15650,7 +15650,7 @@ void cEm00::R1_attack() {
                     motion = DATA(84);
                     seq = DATA(85);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(86);
                     }
                     break;
@@ -15658,7 +15658,7 @@ void cEm00::R1_attack() {
                     motion = DATA(107);
                     seq = DATA(108);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(109);
                     }
                     break;
@@ -15670,7 +15670,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1734);
                 seq = DATA(1735);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1736);
                 }
             }
@@ -15684,7 +15684,7 @@ void cEm00::R1_attack() {
                         motion = DATA(135);
                         seq = DATA(136);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(137);
                         }
                     }
@@ -15695,7 +15695,7 @@ void cEm00::R1_attack() {
                     motion = DATA(139);
                     seq = DATA(140);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(141);
                     }
                     if (m_Stage >= 5 && (Rnd() & 1)) {
@@ -15704,7 +15704,7 @@ void cEm00::R1_attack() {
                             motion = DATA(135);
                             seq = DATA(136);
 
-                            if (CoreSave.getGameLevel() == 5) {
+                            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                                 seq = DATA(137);
                             }
                         } else {
@@ -15712,7 +15712,7 @@ void cEm00::R1_attack() {
                             motion = DATA(127);
                             seq = DATA(128);
 
-                            if (CoreSave.getGameLevel() == 5) {
+                            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                                 seq = DATA(129);
                             }
                         }
@@ -15727,7 +15727,7 @@ void cEm00::R1_attack() {
                         motion = DATA(119);
                         seq = DATA(120);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(121);
                         }
                         break;
@@ -15736,7 +15736,7 @@ void cEm00::R1_attack() {
                         motion = DATA(127);
                         seq = DATA(128);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(129);
                         }
                         break;
@@ -15745,7 +15745,7 @@ void cEm00::R1_attack() {
                         motion = DATA(131);
                         seq = DATA(132);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(133);
                         }
                         break;
@@ -15754,7 +15754,7 @@ void cEm00::R1_attack() {
                         motion = DATA(135);
                         seq = DATA(136);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(137);
                         }
                         break;
@@ -15763,7 +15763,7 @@ void cEm00::R1_attack() {
                         motion = DATA(139);
                         seq = DATA(140);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(141);
                         }
                         break;
@@ -15776,7 +15776,7 @@ void cEm00::R1_attack() {
                 motion = DATA(81);
                 seq = DATA(82);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(83);
                 }
             }
@@ -15786,7 +15786,7 @@ void cEm00::R1_attack() {
                     motion = DATA(99);
                     seq = DATA(100);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(101);
                     }
                 } else {
@@ -15794,7 +15794,7 @@ void cEm00::R1_attack() {
                     motion = DATA(103);
                     seq = DATA(104);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(105);
                     }
                     m_WorkI[1] = 1;
@@ -15851,7 +15851,7 @@ void cEm00::R1_attack() {
                 motion = DATA(119);
                 seq = DATA(121);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(121);
                 }
                 break;
@@ -15860,7 +15860,7 @@ void cEm00::R1_attack() {
                 motion = DATA(127);
                 seq = DATA(129);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(129);
                 }
                 break;
@@ -15869,7 +15869,7 @@ void cEm00::R1_attack() {
                 motion = DATA(131);
                 seq = DATA(133);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(133);
                 }
                 break;
@@ -15878,7 +15878,7 @@ void cEm00::R1_attack() {
                 motion = DATA(135);
                 seq = DATA(137);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(137);
                 }
                 break;
@@ -15887,7 +15887,7 @@ void cEm00::R1_attack() {
                 motion = DATA(139);
                 seq = DATA(141);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(141);
                 }
                 break;
@@ -15898,7 +15898,7 @@ void cEm00::R1_attack() {
                     motion = DATA(99);
                     seq = DATA(101);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(101);
                     }
                 } else {
@@ -15906,7 +15906,7 @@ void cEm00::R1_attack() {
                     motion = DATA(103);
                     seq = DATA(105);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(105);
                     }
                     m_WorkI[1] = 1;
@@ -15921,12 +15921,12 @@ void cEm00::R1_attack() {
                 switch (irand() % 3) {
                 case 0:
                 default:
-                    if (CoreSave.getGameLevel() >= 2) {
+                    if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                         setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = DATA(445);
                         seq = DATA(446);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(447);
                         }
                     } else {
@@ -15934,7 +15934,7 @@ void cEm00::R1_attack() {
                         motion = DATA(425);
                         seq = DATA(426);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(427);
                         }
                     }
@@ -15944,7 +15944,7 @@ void cEm00::R1_attack() {
                     motion = DATA(425);
                     seq = DATA(426);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(427);
                     }
                     break;
@@ -15968,22 +15968,22 @@ void cEm00::R1_attack() {
                     break;
                 case 2:
                     switch (CoreSave.getGameLevel()) {
-                    case 1:
+                    case GAME_LEVEL_1:
                     default:
                         setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                         motion = DATA(423);
                         seq = DATA(424);
                         m_WorkI[0] = 50;
                         break;
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
+                    case GAME_LEVEL_2:
+                    case GAME_LEVEL_3:
+                    case GAME_LEVEL_4:
+                    case GAME_LEVEL_MAX:
                         setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                         motion = DATA(439);
                         seq = DATA(440);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(441);
                         }
                         m_WorkI[0] = 15;
@@ -15995,7 +15995,7 @@ void cEm00::R1_attack() {
                     motion = DATA(436);
                     seq = DATA(437);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(438);
                     }
                     setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -16011,7 +16011,7 @@ void cEm00::R1_attack() {
                     motion = DATA(460);
                     seq = DATA(461);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(462);
                     }
                 } else {
@@ -16019,7 +16019,7 @@ void cEm00::R1_attack() {
                     motion = DATA(445);
                     seq = DATA(446);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(447);
                     }
                 }
@@ -16034,7 +16034,7 @@ void cEm00::R1_attack() {
                     motion = DATA(439);
                     seq = DATA(440);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(441);
                     }
                     m_WorkI[0] = 15;
@@ -16049,7 +16049,7 @@ void cEm00::R1_attack() {
                 motion = DATA(445);
                 seq = DATA(446);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(447);
                 }
             } else {
@@ -16063,7 +16063,7 @@ void cEm00::R1_attack() {
                     motion = DATA(439);
                     seq = DATA(440);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(441);
                     }
                     m_WorkI[0] = 15;
@@ -16075,7 +16075,7 @@ void cEm00::R1_attack() {
             setAttack(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(3032);
             seq = DATA(3033);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3034);
                 if (m_pActBWeapon) {
                     m_pActBWeapon->setActB12(1);
@@ -16092,7 +16092,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3457);
                 seq = DATA(3458);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3459);
                 }
                 m_WorkI[0] = 55;
@@ -16102,7 +16102,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3479);
                 seq = DATA(3480);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3481);
                 }
                 m_WorkI[0] = 80;
@@ -16114,7 +16114,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3486);
                 seq = DATA(3487);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3488);
                 }
                 m_WorkI[0] = 32;
@@ -16123,7 +16123,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3457);
                 seq = DATA(3458);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3459);
                 }
                 m_WorkI[0] = 55;
@@ -16133,7 +16133,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3479);
                 seq = DATA(3480);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3481);
                 }
                 m_WorkI[0] = 80;
@@ -16146,7 +16146,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3489);
                 seq = DATA(3490);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3491);
                 }
                 m_WorkI[0] = 60;
@@ -16155,7 +16155,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3483);
                 seq = DATA(3484);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3485);
                 }
                 m_WorkI[0] = 55;
@@ -16165,7 +16165,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3479);
                 seq = DATA(3480);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3481);
                 }
                 m_WorkI[0] = 80;
@@ -16188,7 +16188,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1101);
                 seq = DATA(1102);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1103);
                 }
                 m_WorkI[0] = 15;
@@ -16200,7 +16200,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1107);
                     seq = DATA(1108);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1109);
                     }
                     m_WorkI[1] = 1;
@@ -16211,7 +16211,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1110);
                     seq = DATA(1111);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1112);
                     }
                     m_WorkI[1] = 1;
@@ -16222,7 +16222,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1113);
                     seq = DATA(1114);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1115);
                     }
                     m_WorkI[1] = 1;
@@ -16238,7 +16238,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1345);
                 seq = DATA(1346);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1347);
                 }
                 m_WorkI[0] = 30;
@@ -16247,7 +16247,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1107);
                 seq = DATA(1108);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1109);
                 }
                 m_WorkI[1] = 1;
@@ -16263,7 +16263,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3890);
                 seq = DATA(3891);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3892);
                 }
                 m_WorkI[0] = 35;
@@ -16273,7 +16273,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3893);
                 seq = DATA(3894);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3895);
                 }
                 m_WorkI[0] = 60;
@@ -16283,7 +16283,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3908);
                 seq = DATA(3909);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3910);
                 }
                 m_WorkI[0] = 20;
@@ -16294,7 +16294,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3911);
                 seq = DATA(3912);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3913);
                 }
                 m_WorkI[0] = 20;
@@ -16313,7 +16313,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2381);
                 seq = DATA(2382);
                 effectId = eEffId_0D;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     effectId = eEffId_0E;
                     seq = DATA(2383);
                 }
@@ -16328,7 +16328,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2384);
                 seq = DATA(2385);
                 effectId = eEffId_0F;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     effectId = eEffId_10;
                     seq = DATA(2386);
                 }
@@ -16340,7 +16340,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2396);
                 seq = DATA(2397);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2398);
                 }
                 m_WorkI[0] = 50;
@@ -16351,7 +16351,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2393);
                 seq = DATA(2394);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2395);
                 }
                 m_WorkI[0] = 50;
@@ -16379,7 +16379,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1412);
                 seq = DATA(1413);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1414);
                 }
                 m_WorkI[0] = 60;
@@ -16403,7 +16403,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3728);
                 seq = DATA(3729);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3730);
                 }
                 m_WorkI[0] = 25;
@@ -16413,7 +16413,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3731);
                 seq = DATA(3732);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3733);
                 }
                 m_WorkI[0] = 20;
@@ -16423,7 +16423,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3734);
                 seq = DATA(3735);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3736);
                 }
                 m_WorkI[0] = 20;
@@ -16438,7 +16438,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1585);
                     seq = DATA(1586);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1587);
                     }
                     m_WorkI[0] = 20;
@@ -16447,7 +16447,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1412);
                     seq = DATA(1413);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1414);
                     }
                     m_WorkI[0] = 60;
@@ -16457,7 +16457,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1588);
                 seq = DATA(1589);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1590);
                 }
                 m_WorkI[0] = 20;
@@ -16470,7 +16470,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1560);
                     seq = DATA(1561);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1562);
                     }
                     m_WorkI[0] = 13;
@@ -16479,7 +16479,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1566);
                     seq = DATA(1567);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1568);
                     }
                     m_WorkI[0] = 13;
@@ -16491,7 +16491,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1569);
                     seq = DATA(1570);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1571);
                     }
                     m_WorkI[0] = 28;
@@ -16500,7 +16500,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1563);
                     seq = DATA(1564);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1565);
                     }
                     m_WorkI[0] = 15;
@@ -16517,7 +16517,7 @@ void cEm00::R1_attack() {
                 setAttack(50, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = DATA(3359);
                 seq = DATA(3360);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3361);
                     effectId = eEffId_2;
                 } else {
@@ -16529,7 +16529,7 @@ void cEm00::R1_attack() {
                 setAttack(50, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = DATA(3362);
                 seq = DATA(3363);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3364);
                     effectId = eEffId_4;
                 } else {
@@ -16541,7 +16541,7 @@ void cEm00::R1_attack() {
                 setAttack(50, 22, DAMAGE_NO_PL_DOWN4, 0, 240);
                 motion = DATA(3365);
                 seq = DATA(3366);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3367);
                     effectId = eEffId_6;
                 } else {
@@ -16553,7 +16553,7 @@ void cEm00::R1_attack() {
                 setAttack(50, 23, DAMAGE_NO_PL_DOWN4, 0, 240);
                 motion = DATA(3371);
                 seq = DATA(3372);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3373);
                     effectId = eEffId_0A;
                 } else {
@@ -16566,7 +16566,7 @@ void cEm00::R1_attack() {
                 setAttack2(50, 22, DAMAGE_NO_PL_DOWN4, 0, 240);
                 motion = DATA(3383);
                 seq = DATA(3384);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3385);
                     effectId = eEffId_12;
                 } else {
@@ -16586,7 +16586,7 @@ void cEm00::R1_attack() {
                 setAttack(20, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
                 motion = DATA(3435);
                 seq = DATA(3436);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3437);
                     effectId = eEffId_1A;
                 } else {
@@ -16600,7 +16600,7 @@ void cEm00::R1_attack() {
                     setAttack(50, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = DATA(3397);
                     seq = DATA(3398);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3399);
                     } else {
                         effectId = eEffId_2;
@@ -16611,7 +16611,7 @@ void cEm00::R1_attack() {
                     setAttack(50, 22, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = DATA(3400);
                     seq = DATA(3401);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3402);
                         effectId = eEffId_5;
                     } else {
@@ -16624,7 +16624,7 @@ void cEm00::R1_attack() {
                     setAttack2(35, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = DATA(3403);
                     seq = DATA(3404);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3405);
                         effectId = eEffId_7;
                     } else {
@@ -16637,7 +16637,7 @@ void cEm00::R1_attack() {
                     setAttack2(40, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = DATA(3417);
                     seq = DATA(3418);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3419);
                         effectId = eEffId_10;
                     } else {
@@ -16658,10 +16658,10 @@ void cEm00::R1_attack() {
                 motion = DATA(1948);
                 seq = DATA(1949);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1950);
                 }
-                attachWeapon(m_pAttachWeapon, 1);
+                attachWeapon(m_pAttachWeapon, PLACE_BOOMERANG_HAND);
             }
             m_WorkI[0] = 15;
             break;
@@ -16670,7 +16670,7 @@ void cEm00::R1_attack() {
             motion = DATA(876);
             seq = DATA(877);
 
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(878);
             }
             break;
@@ -16683,7 +16683,7 @@ void cEm00::R1_attack() {
                     motion = DATA(905);
                     seq = DATA(906);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(907);
                     }
                 } else {
@@ -16691,7 +16691,7 @@ void cEm00::R1_attack() {
                     motion = DATA(908);
                     seq = DATA(909);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(910);
                     }
                 }
@@ -16702,7 +16702,7 @@ void cEm00::R1_attack() {
                     motion = DATA(896);
                     seq = DATA(897);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(898);
                     }
                 } else {
@@ -16711,7 +16711,7 @@ void cEm00::R1_attack() {
                     motion = DATA(893);
                     seq = DATA(894);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(895);
                     }
                 }
@@ -16727,7 +16727,7 @@ void cEm00::R1_attack() {
                 motion = DATA(876);
                 seq = DATA(877);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(878);
                 }
             } else {
@@ -16735,7 +16735,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2182);
                 seq = DATA(2183);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2184);
                 }
             }
@@ -16753,7 +16753,7 @@ void cEm00::R1_attack() {
                     motion = DATA(591);
                     seq = DATA(592);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(593);
                     }
                     break;
@@ -16761,7 +16761,7 @@ void cEm00::R1_attack() {
                     motion = DATA(566);
                     seq = DATA(567);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(568);
                     }
                     setAttack(20, 0, DAMAGE_NO_PL_HEAVY_STUN, 0, 246);
@@ -16771,7 +16771,7 @@ void cEm00::R1_attack() {
                     motion = DATA(582);
                     seq = DATA(583);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(584);
                     }
                     break;
@@ -16779,7 +16779,7 @@ void cEm00::R1_attack() {
                     motion = DATA(563);
                     seq = DATA(564);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(565);
                     }
                     setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
@@ -16794,7 +16794,7 @@ void cEm00::R1_attack() {
                     seq = DATA(564);
                     setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(565);
                     }
                     break;
@@ -16803,7 +16803,7 @@ void cEm00::R1_attack() {
                     seq = DATA(564);
                     setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(565);
                     }
                     break;
@@ -16811,7 +16811,7 @@ void cEm00::R1_attack() {
                     motion = DATA(585);
                     seq = DATA(586);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(587);
                     }
                     break;
@@ -16820,7 +16820,7 @@ void cEm00::R1_attack() {
                     motion = DATA(588);
                     seq = DATA(589);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(590);
                     }
                     break;
@@ -16833,7 +16833,7 @@ void cEm00::R1_attack() {
                     motion = DATA(591);
                     seq = DATA(592);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(593);
                     }
                 } else {
@@ -16841,7 +16841,7 @@ void cEm00::R1_attack() {
                     motion = DATA(563);
                     seq = DATA(564);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(565);
                     }
                 }
@@ -16851,16 +16851,16 @@ void cEm00::R1_attack() {
                 motion = DATA(572);
                 seq = DATA(573);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(574);
                 }
             }
-            if (CoreSave.getGameLevel() >= 2 && (irand() & 1)) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2 && (irand() & 1)) {
                 setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
                 motion = DATA(569);
                 seq = DATA(570);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(571);
                 }
                 m_WorkI[1] = 1;
@@ -16876,7 +16876,7 @@ void cEm00::R1_attack() {
                     motion = DATA(818);
                     seq = DATA(819);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(820);
                     }
                     setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -16885,7 +16885,7 @@ void cEm00::R1_attack() {
                     motion = DATA(3797);
                     seq = DATA(3798);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3799);
                     }
                     setAttack(30, 3, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -16896,16 +16896,16 @@ void cEm00::R1_attack() {
                 motion = DATA(578);
                 seq = DATA(579);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(580);
                 }
             }
-            if ((CoreSave.getGameLevel() >= 2 && (irand() & 1)) || m_Rno3) {
+            if ((CoreSave.getGameLevel() >= GAME_LEVEL_2 && (irand() & 1)) || m_Rno3) {
                 setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
                 motion = DATA(3794);
                 seq = DATA(3795);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3796);
                 }
             }
@@ -16919,7 +16919,7 @@ void cEm00::R1_attack() {
                     motion = DATA(591);
                     seq = DATA(592);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(593);
                     }
                     setAttack(30, 2, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -16928,7 +16928,7 @@ void cEm00::R1_attack() {
                     motion = DATA(563);
                     seq = DATA(564);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(565);
                     }
                     setAttack(30, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
@@ -16937,7 +16937,7 @@ void cEm00::R1_attack() {
                     motion = DATA(818);
                     seq = DATA(819);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(820);
                     }
                     setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -16952,7 +16952,7 @@ void cEm00::R1_attack() {
                     motion = DATA(578);
                     seq = DATA(579);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(580);
                     }
                     break;
@@ -16961,19 +16961,19 @@ void cEm00::R1_attack() {
                     motion = DATA(588);
                     seq = DATA(589);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(590);
                     }
                     break;
                 }
             }
-            if ((CoreSave.getGameLevel() >= 2 && (irand() & 1)) || m_Rno3) {
+            if ((CoreSave.getGameLevel() >= GAME_LEVEL_2 && (irand() & 1)) || m_Rno3) {
                 if (irand() & 1) {
                     setAttack(20, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
                     motion = DATA(569);
                     seq = DATA(570);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(571);
                     }
                     m_WorkI[1] = 1;
@@ -16982,7 +16982,7 @@ void cEm00::R1_attack() {
                     motion = DATA(2051);
                     seq = DATA(2052);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(2053);
                     }
                 }
@@ -16997,7 +16997,7 @@ void cEm00::R1_attack() {
                     motion = DATA(2054);
                     seq = DATA(2055);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(2056);
                     }
                     setAttack1(30, 0, DAMAGE_NO_PL_HEAVY, 0, 246);
@@ -17007,7 +17007,7 @@ void cEm00::R1_attack() {
                     motion = DATA(818);
                     seq = DATA(820);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(821);
                     }
                     setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -17018,7 +17018,7 @@ void cEm00::R1_attack() {
                 motion = DATA(578);
                 seq = DATA(580);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(581);
                 }
             }
@@ -17032,7 +17032,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1901);
                     seq = DATA(1902);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1903);
                     }
                     m_WorkI[0] = 25;
@@ -17042,7 +17042,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1919);
                     seq = DATA(1920);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1921);
                     }
                     m_WorkI[1] = 1;
@@ -17054,7 +17054,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1922);
                 seq = DATA(1923);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1924);
                 }
                 m_WorkI[0] = 45;
@@ -17066,7 +17066,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1984);
                 seq = DATA(1985);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1986);
                 }
                 m_WorkI[1] = 1;
@@ -17076,7 +17076,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1980);
                 seq = DATA(1981);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1982);
                 }
                 m_WorkI[0] = 20;
@@ -17090,7 +17090,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1984);
                 seq = DATA(1985);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1986);
                 }
                 m_WorkI[1] = 1;
@@ -17101,7 +17101,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1980);
                 seq = DATA(1981);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1982);
                 }
                 m_WorkI[0] = 20;
@@ -17111,7 +17111,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2003);
                 seq = DATA(2004);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2005);
                 }
                 m_WorkI[0] = 60;
@@ -17126,7 +17126,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3061);
                 seq = DATA(3062);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3063);
                 }
                 m_WorkI[0] = 20;
@@ -17137,7 +17137,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3064);
                 seq = DATA(3065);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3066);
                 }
                 m_WorkI[0] = 30;
@@ -17148,7 +17148,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3072);
                 seq = DATA(3073);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3074);
                 }
                 m_WorkI[0] = 50;
@@ -17188,18 +17188,18 @@ void cEm00::R1_attack() {
                 motion = DATA(585);
                 seq = DATA(586);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(587);
                 }
                 break;
             }
-            if (CoreSave.getGameLevel() >= 2 && (irand() & 3) == 0 && m_TgtDistSq < 4.84f) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2 && (irand() & 3) == 0 && m_TgtDistSq < 4.84f) {
                 setAttack(50, 27, DAMAGE_NO_PL_DOWN5, 1, 40);
                 effectType = eEffDataType_None;
                 motion = DATA(1658);
                 seq = DATA(1659);
                 m_WorkTime[1] = 35.0f;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_WorkTime[1] = 25.0f;
                     seq = DATA(1660);
                 }
@@ -17213,7 +17213,7 @@ void cEm00::R1_attack() {
                 setAttack2(70, 48, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = DATA(3104);
                 seq = DATA(3105);
-                if (CoreSave.getGameLevel() >= 5) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
                     seq = DATA(3106);
                 }
                 m_WorkI[0] = 40;
@@ -17223,7 +17223,7 @@ void cEm00::R1_attack() {
                 setAttack(70, 49, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = DATA(3123);
                 seq = DATA(3124);
-                if (CoreSave.getGameLevel() >= 5) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
                     seq = DATA(3125);
                 }
                 m_WorkI[0] = 15;
@@ -17233,7 +17233,7 @@ void cEm00::R1_attack() {
                 setAttack(70, 48, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = DATA(3107);
                 seq = DATA(3108);
-                if (CoreSave.getGameLevel() >= 5) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
                     seq = DATA(3109);
                 }
                 m_WorkI[0] = 30;
@@ -17243,7 +17243,7 @@ void cEm00::R1_attack() {
                 setAttack(70, 49, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = DATA(3113);
                 seq = DATA(3114);
-                if (CoreSave.getGameLevel() >= 5) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
                     seq = DATA(3115);
                 }
                 m_WorkI[0] = 30;
@@ -17254,20 +17254,20 @@ void cEm00::R1_attack() {
                 setAttack2(70, 49, DAMAGE_NO_PL_DOWN, 1, 40);
                 motion = DATA(3116);
                 seq = DATA(3117);
-                if (CoreSave.getGameLevel() >= 5) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
                     seq = DATA(3118);
                 }
                 m_WorkI[0] = 50;
                 m_WorkTime[1] = 30.0f;
                 break;
             }
-            if (CoreSave.getGameLevel() >= 2 && (irand() & 3) == 0 && m_TgtDistSq < 4.84f) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2 && (irand() & 3) == 0 && m_TgtDistSq < 4.84f) {
                 setAttack(70, 27, DAMAGE_NO_PL_DOWN5, 1, 40);
                 effectType = eEffDataType_None;
                 motion = DATA(3126);
                 seq = DATA(3127);
                 m_WorkTime[1] = 35.0f;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_WorkTime[1] = 25.0f;
                     seq = DATA(3128);
                 }
@@ -17279,7 +17279,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3235);
                 seq = DATA(3236);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3237);
                 }
                 m_WorkTime[1] = 30.0f;
@@ -17288,7 +17288,7 @@ void cEm00::R1_attack() {
                 motion = DATA(3246);
                 seq = DATA(3247);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3248);
                 }
                 m_WorkTime[1] = 30.0f;
@@ -17303,7 +17303,7 @@ void cEm00::R1_attack() {
                     motion = DATA(3644);
                     seq = DATA(3645);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3646);
                     }
                     break;
@@ -17312,7 +17312,7 @@ void cEm00::R1_attack() {
                     motion = DATA(3647);
                     seq = DATA(3648);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3649);
                     }
                     break;
@@ -17321,7 +17321,7 @@ void cEm00::R1_attack() {
                     motion = DATA(3655);
                     seq = DATA(3656);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3657);
                     }
                     break;
@@ -17332,7 +17332,7 @@ void cEm00::R1_attack() {
                 default:
                     setAttack(80, 56, DAMAGE_NO_PL_HEAVY, 0, 240);
                     motion = DATA(3560);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3562);
                         if (m_pEm66) {
                             m_pEm66->setMotion(8);
@@ -17347,7 +17347,7 @@ void cEm00::R1_attack() {
                 case 1:
                     setAttack(80, 57, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = DATA(3572);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3573);
                         if (m_pEm66) {
                             m_pEm66->setMotion(10);
@@ -17363,7 +17363,7 @@ void cEm00::R1_attack() {
                     setAttack1(80, 56, DAMAGE_NO_PL_HEAVY, 0, 240);
                     setAttack2(120, 57, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = DATA(3575);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3577);
                         if (m_pEm66) {
                             m_pEm66->setMotion(12);
@@ -17388,7 +17388,7 @@ void cEm00::R1_attack() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(1804);
                 seq = DATA(1805);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1806);
                     effectType = eEffDataType_Em00;
                     effectId = eEffId_4D;
@@ -17416,7 +17416,7 @@ void cEm00::R1_attack() {
                     motion = DATA(1841);
                     seq = DATA(1842);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1843);
                     }
                 }
@@ -17425,14 +17425,14 @@ void cEm00::R1_attack() {
                     motion = DATA(1838);
                     seq = DATA(1839);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1840);
                     }
                 } else {
                     setAttack(50, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                     motion = DATA(1804);
                     seq = DATA(1805);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1806);
                         effectType = eEffDataType_Em00;
                         effectId = eEffId_AF;
@@ -17453,7 +17453,7 @@ void cEm00::R1_attack() {
                 motion = DATA(1820);
                 seq = DATA(1821);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1822);
                 }
             }
@@ -17467,7 +17467,7 @@ void cEm00::R1_attack() {
                     motion = DATA(2926);
                     seq = DATA(2927);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(2928);
                     }
                     setAttack1(30, 43, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -17478,7 +17478,7 @@ void cEm00::R1_attack() {
                     motion = DATA(2917);
                     seq = DATA(2918);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(2919);
                     }
                     break;
@@ -17487,7 +17487,7 @@ void cEm00::R1_attack() {
                     motion = DATA(2920);
                     seq = DATA(2921);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(2922);
                     }
                     break;
@@ -17499,7 +17499,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2911);
                 seq = DATA(2912);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2913);
                 }
                 m_WorkI[0] = 50;
@@ -17508,7 +17508,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2944);
                 seq = DATA(2945);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2946);
                 }
                 m_WorkI[0] = 30;
@@ -17544,7 +17544,7 @@ void cEm00::R1_attack() {
                         motion = DATA(2223);
                         seq = DATA(2224);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(2225);
                         }
                         setAttack(30, 39, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
@@ -17553,7 +17553,7 @@ void cEm00::R1_attack() {
                         motion = DATA(2226);
                         seq = DATA(2227);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(2228);
                         }
                         setAttack(30, 38, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
@@ -17562,7 +17562,7 @@ void cEm00::R1_attack() {
                         motion = DATA(2229);
                         seq = DATA(2230);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(2231);
                         }
                         setAttack(50, 40, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 245);
@@ -17571,7 +17571,7 @@ void cEm00::R1_attack() {
                         motion = DATA(2246);
                         seq = DATA(2247);
 
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(2248);
                         }
                         setAttack(50, 0, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -17583,7 +17583,7 @@ void cEm00::R1_attack() {
                     motion = DATA(2235);
                     seq = DATA(2236);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(2237);
                     }
                     setAttack(50, 10, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -17591,7 +17591,7 @@ void cEm00::R1_attack() {
                     motion = DATA(2249);
                     seq = DATA(2250);
 
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(2251);
                     }
                     setAttack(30, 10, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -17640,7 +17640,7 @@ void cEm00::R1_attack() {
                 }
                 break;
             case 4:
-                if (CoreSave.getGameLevel() >= 3) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                     setAttack(40, 17, DAMAGE_NO_PL_TURN, -1, 0);
                     motion = DATA(2735);
                     seq = DATA(2736);
@@ -17730,7 +17730,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2859);
                 seq = DATA(2860);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2861);
                 }
                 break;
@@ -17739,7 +17739,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2862);
                 seq = DATA(2863);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2864);
                 }
                 break;
@@ -17748,7 +17748,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2874);
                 seq = DATA(2875);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2876);
                 }
                 break;
@@ -17757,7 +17757,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2871);
                 seq = DATA(2872);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2876);
                 }
                 m_NoHitTime = 15.0f;
@@ -17767,7 +17767,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2889);
                 seq = DATA(2890);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2891);
                 }
                 m_NoHitTime = 15.0f;
@@ -17777,7 +17777,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2865);
                 seq = DATA(2866);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2867);
                 }
                 break;
@@ -17787,7 +17787,7 @@ void cEm00::R1_attack() {
                 motion = DATA(2868);
                 seq = DATA(2869);
 
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2870);
                 }
                 break;
@@ -17801,20 +17801,20 @@ void cEm00::R1_attack() {
         }
         scale = 1.0f;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             scale = 0.75f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             scale = 0.8f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             scale = 0.9f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             scale = 0.9f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             break;
         }
         switch (m_EmKind) {
@@ -17827,7 +17827,7 @@ void cEm00::R1_attack() {
         m_WorkI[0] = (int)(m_WorkI[0] * scale);
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         if (motion == DATA(2182)) {
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 switch (m_EmKind) {
                 case OBJ_ID_EM70:
                     SetMotionEffect(this, eEffDataType_Em70, eEffId_10, 0, eEspEraseMode_2, 0);
@@ -17968,11 +17968,11 @@ void cEm00::R1_attack() {
     if (m_EmKind == OBJ_ID_EM24) {
         if (m_pEffectWeapon) {
             if (m_SeqFlag & SEQ_BLOW2) {
-                attachWeapon(m_pEffectWeapon, 9);
+                attachWeapon(m_pEffectWeapon, PLACE_HAND);
             } else {
-                attachWeapon(m_pEffectWeapon, 8);
+                attachWeapon(m_pEffectWeapon, PLACE_BACK);
             }
-            if ((m_SeqFlag & SEQ_NEXT) && (irand() & 1) && CoreSave.getGameLevel() >= 2) {
+            if ((m_SeqFlag & SEQ_NEXT) && (irand() & 1) && CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                 m_Rno2 = 0;
                 m_Rno3 = 1;
             }
@@ -17980,7 +17980,7 @@ void cEm00::R1_attack() {
         m_SeqFlag &= ~(SEQ_NEXT | SEQ_BLOW2);
     }
     moveAttack();
-    if (CoreSave.getGameLevel() >= 3 && (m_SeqFlag & SEQ_NEXT)) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && (m_SeqFlag & SEQ_NEXT)) {
         if (pPl->isPl03()) {
             setRno(this, R0_ACT, R1_TAUNT_FAR, 0, 0);
             return;
@@ -18083,7 +18083,7 @@ void cEm00::R1_attackCombo() {
         default:
             motion = DATA(78);
             seq = DATA(79);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(80);
             }
             m_WorkI[0] = 50;
@@ -18100,7 +18100,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM01:
             motion = DATA(93);
             seq = DATA(94);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(95);
             }
             m_WorkI[0] = 60;
@@ -18109,7 +18109,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM28:
             motion = DATA(93);
             seq = DATA(94);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(95);
             }
             m_WorkI[0] = 90;
@@ -18119,7 +18119,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM2B:
             motion = DATA(90);
             seq = DATA(91);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(92);
             }
             m_WorkI[0] = 60;
@@ -18130,7 +18130,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM5B:
             motion = DATA(123);
             seq = DATA(125);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(125);
             }
             m_WorkI[0] = 100;
@@ -18143,7 +18143,7 @@ void cEm00::R1_attackCombo() {
             default:
                 motion = DATA(78);
                 seq = DATA(79);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(80);
                 }
                 m_WorkI[0] = 50;
@@ -18153,7 +18153,7 @@ void cEm00::R1_attackCombo() {
             case 1:
                 motion = DATA(433);
                 seq = DATA(434);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(435);
                 }
                 m_WorkI[0] = 50;
@@ -18163,7 +18163,7 @@ void cEm00::R1_attackCombo() {
             case 2:
                 motion = DATA(90);
                 seq = DATA(91);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(92);
                 }
                 m_WorkI[0] = 60;
@@ -18173,7 +18173,7 @@ void cEm00::R1_attackCombo() {
             case 3:
                 motion = DATA(448);
                 seq = DATA(449);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(435);
                 }
                 m_WorkI[0] = 75;
@@ -18185,7 +18185,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM14:
             motion = DATA(1737);
             seq = DATA(1738);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1739);
             }
             m_WorkI[0] = 50;
@@ -18197,7 +18197,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM16:
             motion = DATA(433);
             seq = DATA(434);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(435);
             }
             m_WorkI[0] = 50;
@@ -18207,7 +18207,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM29:
             motion = DATA(433);
             seq = DATA(434);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(435);
             }
             m_WorkI[0] = 50;
@@ -18218,7 +18218,7 @@ void cEm00::R1_attackCombo() {
             if (irand() & 1) {
                 motion = DATA(433);
                 seq = DATA(434);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(435);
                 }
                 m_WorkI[0] = 50;
@@ -18227,7 +18227,7 @@ void cEm00::R1_attackCombo() {
             } else {
                 motion = DATA(448);
                 seq = DATA(449);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(435);
                 }
                 m_WorkI[0] = 75;
@@ -18238,7 +18238,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM4B:
             motion = DATA(457);
             seq = DATA(458);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(459);
             }
             m_WorkI[0] = 50;
@@ -18249,7 +18249,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM17:
             motion = DATA(3021);
             seq = DATA(3022);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3023);
                 if (m_pActBWeapon) {
                     m_pActBWeapon->setActB26(1);
@@ -18277,15 +18277,15 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            if (m_pActAWeapon && (m_TgtDistSq > 4.0f || (m_EmKind == OBJ_ID_EM1C && CoreSave.getGameLevel() >= 3))) {
-                if (CoreSave.getGameLevel() == 5) {
+            if (m_pActAWeapon && (m_TgtDistSq > 4.0f || (m_EmKind == OBJ_ID_EM1C && CoreSave.getGameLevel() >= GAME_LEVEL_3))) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_pActAWeapon->setActA4(1);
                 } else {
                     m_pActAWeapon->setActA4(0);
                 }
                 motion = DATA(1119);
                 seq = DATA(1120);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1121);
                 }
                 m_WorkI[0] = 50;
@@ -18296,7 +18296,7 @@ void cEm00::R1_attackCombo() {
                 default:
                     motion = DATA(1104);
                     seq = DATA(1105);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1106);
                     }
                     m_WorkI[0] = 50;
@@ -18307,7 +18307,7 @@ void cEm00::R1_attackCombo() {
                     if (m_Stage >= 6) {
                         motion = DATA(1134);
                         seq = DATA(1135);
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(1136);
                         }
                         m_WorkI[0] = 70;
@@ -18316,7 +18316,7 @@ void cEm00::R1_attackCombo() {
                     } else {
                         motion = DATA(1104);
                         seq = DATA(1105);
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(1106);
                         }
                         m_WorkI[0] = 50;
@@ -18327,7 +18327,7 @@ void cEm00::R1_attackCombo() {
                 case OBJ_ID_EM1C:
                     motion = DATA(1137);
                     seq = DATA(1138);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1139);
                     }
                     m_WorkI[0] = 80;
@@ -18337,7 +18337,7 @@ void cEm00::R1_attackCombo() {
                 case OBJ_ID_EM2C:
                     motion = DATA(1134);
                     seq = DATA(1135);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1136);
                     }
                     m_WorkI[0] = 70;
@@ -18348,7 +18348,7 @@ void cEm00::R1_attackCombo() {
                 case OBJ_ID_EM2E:
                     motion = DATA(1137);
                     seq = DATA(1138);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1139);
                     }
                     m_WorkI[0] = 80;
@@ -18360,7 +18360,7 @@ void cEm00::R1_attackCombo() {
                 case OBJ_ID_EM5A:
                     motion = DATA(1140);
                     seq = DATA(1141);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(1142);
                     }
                     m_WorkI[0] = 80;
@@ -18374,7 +18374,7 @@ void cEm00::R1_attackCombo() {
                     default:
                         motion = DATA(1134);
                         seq = DATA(1135);
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(1136);
                         }
                         m_WorkI[0] = 70;
@@ -18384,7 +18384,7 @@ void cEm00::R1_attackCombo() {
                     case 1:
                         motion = DATA(1140);
                         seq = DATA(1141);
-                        if (CoreSave.getGameLevel() == 5) {
+                        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                             seq = DATA(1142);
                         }
                         m_WorkI[0] = 80;
@@ -18402,7 +18402,7 @@ void cEm00::R1_attackCombo() {
             default:
                 motion = DATA(2384);
                 seq = DATA(2385);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2386);
                 }
                 m_WorkI[0] = 50;
@@ -18412,7 +18412,7 @@ void cEm00::R1_attackCombo() {
             case 1:
                 motion = DATA(1137);
                 seq = DATA(1138);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1139);
                 }
                 m_WorkI[0] = 80;
@@ -18422,7 +18422,7 @@ void cEm00::R1_attackCombo() {
             case 2:
                 motion = DATA(1134);
                 seq = DATA(1135);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1136);
                 }
                 m_WorkI[0] = 70;
@@ -18432,7 +18432,7 @@ void cEm00::R1_attackCombo() {
             case 3:
                 motion = DATA(1140);
                 seq = DATA(1141);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1142);
                 }
                 m_WorkI[0] = 70;
@@ -18452,7 +18452,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM51:
             motion = DATA(1647);
             seq = DATA(1649);
-            if (CoreSave.getGameLevel() >= 2 && (irand() & 1)) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2 && (irand() & 1)) {
                 seq = DATA(1648);
             }
             m_WorkI[0] = 70;
@@ -18462,7 +18462,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM60:
             motion = DATA(1647);
             seq = DATA(1648);
-            if (CoreSave.getGameLevel() >= 2 && (irand() & 1)) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2 && (irand() & 1)) {
                 seq = DATA(1649);
             }
             m_WorkI[0] = 70;
@@ -18474,7 +18474,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM24:
             motion = DATA(1401);
             seq = DATA(1402);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1403);
             }
             m_WorkI[0] = 50;
@@ -18484,7 +18484,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM41:
             motion = DATA(3737);
             seq = DATA(3738);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3739);
             }
             m_WorkI[0] = 50;
@@ -18495,7 +18495,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM08:
             motion = DATA(1401);
             seq = DATA(1402);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1403);
             }
             m_WorkI[0] = 50;
@@ -18510,7 +18510,7 @@ void cEm00::R1_attackCombo() {
             if (irand() & 1) {
                 motion = DATA(3380);
                 seq = DATA(3381);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3382);
                 } else {
                     effectId = eEffId_0F;
@@ -18521,7 +18521,7 @@ void cEm00::R1_attackCombo() {
             } else {
                 motion = DATA(3377);
                 seq = DATA(3378);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3379);
                     effectId = eEffId_0E;
                 } else {
@@ -18540,7 +18540,7 @@ void cEm00::R1_attackCombo() {
             if (irand() & 1) {
                 motion = DATA(3412);
                 seq = DATA(3413);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3414);
                 } else {
                     effectId = eEffId_0C;
@@ -18551,7 +18551,7 @@ void cEm00::R1_attackCombo() {
             } else {
                 motion = DATA(3420);
                 seq = DATA(3421);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3422);
                     effectId = eEffId_12;
                 } else {
@@ -18567,7 +18567,7 @@ void cEm00::R1_attackCombo() {
             if (m_Flag2 & FLAG2_FORM1) {
                 motion = DATA(2235);
                 seq = DATA(2236);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2237);
                 }
                 setAttack(50, 10, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -18575,7 +18575,7 @@ void cEm00::R1_attackCombo() {
             } else {
                 motion = DATA(2241);
                 seq = DATA(2242);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2242);
                 }
                 m_WorkI[0] = 55;
@@ -18586,11 +18586,11 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM23:
             motion = DATA(2932);
             seq = DATA(2933);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(2934);
             }
             m_WorkI[0] = 75;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 m_WorkI[0] = 58;
             }
             setAttack1(20, 46, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18625,7 +18625,7 @@ void cEm00::R1_attackCombo() {
                 setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = DATA(3800);
                 seq = DATA(3801);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3802);
                 }
                 m_WorkI[0] = 75;
@@ -18634,7 +18634,7 @@ void cEm00::R1_attackCombo() {
                 setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = DATA(3803);
                 seq = DATA(3804);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3805);
                 }
                 m_WorkI[0] = 80;
@@ -18643,7 +18643,7 @@ void cEm00::R1_attackCombo() {
                 setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = DATA(3806);
                 seq = DATA(3807);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3808);
                 }
                 m_WorkI[0] = 110;
@@ -18652,7 +18652,7 @@ void cEm00::R1_attackCombo() {
                 setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = DATA(3809);
                 seq = DATA(3810);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3811);
                 }
                 m_WorkI[0] = 95;
@@ -18662,7 +18662,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM47:
             motion = DATA(3854);
             seq = DATA(3855);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3856);
             }
             m_WorkI[0] = 50;
@@ -18672,7 +18672,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM79:
             motion = DATA(2057);
             seq = DATA(2058);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(2059);
             }
             m_WorkI[0] = 100;
@@ -18722,7 +18722,7 @@ void cEm00::R1_attackCombo() {
         default:
             motion = DATA(1823);
             seq = DATA(1824);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1825);
             }
             setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
@@ -18731,7 +18731,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM22:
             motion = DATA(1823);
             seq = DATA(1826);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1827);
             }
             setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, -1, 0);
@@ -18740,7 +18740,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM21:
             motion = DATA(1823);
             seq = DATA(1824);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1825);
             }
             setAttack1(5, 0, DAMAGE_NO_PL_LIGHT, 0, 240);
@@ -18749,7 +18749,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM0B:
             motion = DATA(1904);
             seq = DATA(1905);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1906);
             }
             setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, 0, 273);
@@ -18759,7 +18759,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM43:
             motion = DATA(3461);
             seq = DATA(3462);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3463);
             }
             setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18768,7 +18768,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM44:
             motion = DATA(3470);
             seq = DATA(3471);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3472);
             }
             setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18777,7 +18777,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM60:
             motion = DATA(3129);
             seq = DATA(3130);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3131);
             }
             setAttack(30, 50, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -18786,7 +18786,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM23:
             motion = DATA(2935);
             seq = DATA(2936);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(2937);
             }
             setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18796,7 +18796,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM1F:
             motion = DATA(3423);
             seq = DATA(3424);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3425);
             }
             setAttack1(15, 22, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18806,7 +18806,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM4D:
             motion = DATA(3896);
             seq = DATA(3897);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3898);
             }
             setAttack1(10, 0, DAMAGE_NO_PL_HEAVY, 0, 240);
@@ -18816,7 +18816,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM5B:
             motion = DATA(143);
             seq = DATA(144);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(145);
             }
             setAttack1(5, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18825,7 +18825,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM18:
             motion = DATA(3812);
             seq = DATA(3813);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3814);
             }
             setAttack(30, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18846,7 +18846,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM5A:
             motion = DATA(1143);
             seq = DATA(1144);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1145);
             }
             setAttack(10, 9, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18855,7 +18855,7 @@ void cEm00::R1_attackCombo() {
         if (m_pHandWeapon) {
             motion = DATA(304);
             seq = DATA(305);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(306);
             }
             switch (m_pHandWeapon->m_Id) {
@@ -18915,7 +18915,7 @@ void cEm00::R1_attackCombo() {
         flag = getMotionFlag();
         if (m_pHandWeapon) {
             motion = DATA(307);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 SetMotion(this, motion, DATA(308), 2, 0.0f, flag, 0);
                 SetMotionEffect(this, eEffDataType_Em00, eEffId_81, 0, eEspEraseMode_2, m_pHandWeapon);
             } else {
@@ -18927,21 +18927,21 @@ void cEm00::R1_attackCombo() {
             default:
                 motion = DATA(1828);
                 seq = DATA(1829);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1830);
                 }
                 break;
             case OBJ_ID_EM22:
                 motion = DATA(1828);
                 seq = DATA(1831);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1832);
                 }
                 break;
             case OBJ_ID_EM0B:
                 motion = DATA(1907);
                 seq = DATA(1908);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1909);
                 }
                 break;
@@ -18949,28 +18949,28 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM43:
                 motion = DATA(3464);
                 seq = DATA(3465);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3466);
                 }
                 break;
             case OBJ_ID_EM44:
                 motion = DATA(3473);
                 seq = DATA(3474);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3475);
                 }
                 break;
             case OBJ_ID_EM60:
                 motion = DATA(3132);
                 seq = DATA(3133);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3134);
                 }
                 break;
             case OBJ_ID_EM23:
                 motion = DATA(2938);
                 seq = DATA(2939);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2940);
                 }
                 break;
@@ -18981,7 +18981,7 @@ void cEm00::R1_attackCombo() {
                 effectType = eEffDataType_Em1f;
                 effectId = eEffId_14;
                 erase = eEspEraseMode_2;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3428);
                 } else {
                     effectId = eEffId_13;
@@ -18991,7 +18991,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM4D:
                 motion = DATA(3899);
                 seq = DATA(3900);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3901);
                 }
                 break;
@@ -18999,14 +18999,14 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM5B:
                 motion = DATA(146);
                 seq = DATA(147);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(148);
                 }
                 break;
             case OBJ_ID_EM18:
                 motion = DATA(3815);
                 seq = DATA(3816);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3817);
                 }
                 break;
@@ -19026,7 +19026,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM5A:
                 motion = DATA(1146);
                 seq = DATA(1147);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1148);
                 }
                 break;
@@ -19038,7 +19038,7 @@ void cEm00::R1_attackCombo() {
             }
         }
         m_StateTimer = 1;
-        if (CoreSave.getGameLevel() >= 3 && (irand() & 1)) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && (irand() & 1)) {
             m_StateTimer = 2;
         }
         switch (m_EmKind) {
@@ -19086,7 +19086,7 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM23:
         case OBJ_ID_EM60:
             m_StateTimer = 2;
-            if (CoreSave.getGameLevel() >= 3 && (irand() & 1)) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && (irand() & 1)) {
                 m_StateTimer = 3;
             }
             break;
@@ -19154,7 +19154,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_OM80:
             case OBJ_ID_OMB7:
             default:
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     SetMotion(this, motion, DATA(313), 2, 0.0f, flag, 0);
                     SetMotionEffect(this, eEffDataType_Em00, eEffId_82, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
@@ -19165,7 +19165,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_OM62:
             case OBJ_ID_OM68:
             case OBJ_ID_OM79:
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     SetMotion(this, motion, DATA(314), 2, 0.0f, flag, 0);
                     SetMotionEffect(this, eEffDataType_Em00, eEffId_82, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
@@ -19179,21 +19179,21 @@ void cEm00::R1_attackCombo() {
             default:
                 motion = DATA(1833);
                 seq = DATA(1834);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1835);
                 }
                 break;
             case OBJ_ID_EM22:
                 motion = DATA(1833);
                 seq = DATA(1836);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1837);
                 }
                 break;
             case OBJ_ID_EM0B:
                 motion = DATA(1910);
                 seq = DATA(1911);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1912);
                 }
                 break;
@@ -19201,14 +19201,14 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM43:
                 motion = DATA(3467);
                 seq = DATA(3468);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3469);
                 }
                 break;
             case OBJ_ID_EM44:
                 motion = DATA(3476);
                 seq = DATA(3477);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3478);
                 }
                 break;
@@ -19219,7 +19219,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM23:
                 motion = DATA(2941);
                 seq = DATA(2942);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2943);
                 }
                 break;
@@ -19230,7 +19230,7 @@ void cEm00::R1_attackCombo() {
                 effectType = eEffDataType_Em1f;
                 effectId = eEffId_16;
                 erase = eEspEraseMode_2;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3431);
                 } else {
                     effectId = eEffId_15;
@@ -19240,7 +19240,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM4D:
                 motion = DATA(3902);
                 seq = DATA(3903);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3904);
                 }
                 break;
@@ -19248,14 +19248,14 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM5B:
                 motion = DATA(149);
                 seq = DATA(150);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(151);
                 }
                 break;
             case OBJ_ID_EM18:
                 motion = DATA(3818);
                 seq = DATA(3819);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3820);
                 }
                 break;
@@ -19275,7 +19275,7 @@ void cEm00::R1_attackCombo() {
             case OBJ_ID_EM5A:
                 motion = DATA(1149);
                 seq = DATA(1150);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1151);
                 }
                 break;
@@ -19515,7 +19515,7 @@ void cEm00::R1_attackCombo() {
     if (m_WorkI[1]) {
         moveAttack();
     }
-    if (CoreSave.getGameLevel() >= 3 && !isDizzy() && m_IsAttackHit == 0 && (m_SeqFlag & SEQ_NEXT) && setNextAttack()) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && !isDizzy() && m_IsAttackHit == 0 && (m_SeqFlag & SEQ_NEXT) && setNextAttack()) {
         return;
     }
     if (m_SeqFlag & SEQ_BLOW) {
@@ -19541,7 +19541,7 @@ void cEm00::R1_kickGround() {
         flag = getMotionFlag();
         motion = DATA(442);
         seq = DATA(443);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(444);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -19574,7 +19574,7 @@ void cEm00::R1_kickGround() {
     if (m_SeqFlag & SEQ_BLOW1) {
         moveAttack();
     }
-    if (CoreSave.getGameLevel() >= 3 && isDizzy() == 0 && (m_SeqFlag & SEQ_NEXT) && setNextAttack()) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && isDizzy() == 0 && (m_SeqFlag & SEQ_NEXT) && setNextAttack()) {
         return;
     }
     if (m_SeqFlag & SEQ_BLOW) {
@@ -19601,7 +19601,7 @@ void cEm00::R1_rush() {
         default:
             motion = DATA(611);
             seq = DATA(612);
-            if (CoreSave.getGameLevel() >= 2) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                 seq = DATA(613);
             }
             setAttack(40, 10, DAMAGE_NO_PL_DOWN1, 0, 245);
@@ -19610,38 +19610,38 @@ void cEm00::R1_rush() {
             m_WorkVec[0].z = 0.5f;
             m_WorkVec[0].w = 1.0f;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_WorkVec[0].z = 0.5f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_WorkVec[0].z = 0.75f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_WorkVec[0].z = 0.75f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_WorkVec[0].z = 0.75f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_WorkVec[0].z = 1.0f;
                 break;
             }
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_WorkI[0] = 30;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_WorkI[0] = 35;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_WorkI[0] = 40;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_WorkI[0] = 40;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_WorkI[0] = 999;
                 break;
             }
@@ -19651,7 +19651,7 @@ void cEm00::R1_rush() {
             motion = DATA(1661);
             seq = DATA(1662);
             m_WorkVec[0].z = 0.4f;
-            if (CoreSave.getGameLevel() >= 5) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
                 seq = DATA(1663);
                 m_WorkVec[0].z = 0.75f;
             }
@@ -19661,38 +19661,38 @@ void cEm00::R1_rush() {
             m_WorkVec[0].z = 0.5f;
             m_WorkVec[0].w = 1.0f;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_WorkVec[0].z = 0.8f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_WorkVec[0].z = 1.2f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_WorkVec[0].z = 1.2f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_WorkVec[0].z = 1.2f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_WorkVec[0].z = 1.6f;
                 break;
             }
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_WorkI[0] = 20;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_WorkI[0] = 25;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_WorkI[0] = 30;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_WorkI[0] = 30;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_WorkI[0] = 25;
                 break;
             }
@@ -19776,7 +19776,7 @@ void cEm00::R1_rush() {
         if (ckFrontWall(2.0f)) {
             m_Rno2 = 6;
             if (m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) {
-                if ((CoreSave.getGameLevel() == 5) && (m_TgtDistSq > 64.0f) && (m_Rno3 == 0)) {
+                if ((CoreSave.getGameLevel() == GAME_LEVEL_MAX) && (m_TgtDistSq > 64.0f) && (m_Rno3 == 0)) {
                     m_Rno3 = 1;
                     m_Rno2 = 8;
                 }
@@ -19821,7 +19821,7 @@ void cEm00::R1_rush() {
         m_WorkI[0] = 5;
         m_Rno2++;
     case 7:
-        if (moveMotion(this) || ((m_SeqFlag & SEQ_NEXT) && (CoreSave.getGameLevel() >= 2))) {
+        if (moveMotion(this) || ((m_SeqFlag & SEQ_NEXT) && (CoreSave.getGameLevel() >= GAME_LEVEL_2))) {
             switch (m_EmKind) {
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
@@ -19900,7 +19900,7 @@ void cEm00::R1_rushTurn() {
             setAttack(110, 51, DAMAGE_NO_PL_DOWN3, 0, 245);
             motion = DATA(3238);
             seq = DATA(3239);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3240);
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
@@ -19925,17 +19925,17 @@ void cEm00::R1_rushTurn() {
         default:
             switch (CoreSave.getGameLevel()) {
             default:
-            case 1:
-            case 2:
+            case GAME_LEVEL_1:
+            case GAME_LEVEL_2:
                 motion = DATA(599);
                 seq = DATA(600);
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 motion = DATA(599);
                 seq = DATA(601);
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 motion = DATA(599);
                 seq = DATA(602);
                 break;
@@ -19952,7 +19952,7 @@ void cEm00::R1_rushTurn() {
         case OBJ_ID_EM64:
             motion = DATA(3241);
             seq = DATA(3242);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3243);
             }
             break;
@@ -19971,18 +19971,18 @@ void cEm00::R1_rushTurn() {
             if (ang < PI / 6.0f) {
                 if (m_TgtDistSq > 16.0f) {
                     switch (CoreSave.getGameLevel()) {
-                    case 1:
+                    case GAME_LEVEL_1:
                     default:
                         ang = PI / 256.0f;
                         break;
-                    case 2:
+                    case GAME_LEVEL_2:
                         ang = PI / 128.0f;
                         break;
-                    case 3:
+                    case GAME_LEVEL_3:
                         ang = PI / 64.0f;
                         break;
-                    case 4:
-                    case 5:
+                    case GAME_LEVEL_4:
+                    case GAME_LEVEL_MAX:
                         ang = PI / 32.0f;
                         break;
                     }
@@ -19992,18 +19992,18 @@ void cEm00::R1_rushTurn() {
         } else if (ang < PI / 6.0f) {
             if (m_TgtDistSq > 16.0f) {
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                 default:
                     ang = PI / 128.0f;
                     break;
-                case 2:
+                case GAME_LEVEL_2:
                     ang = PI / 64.0f;
                     break;
-                case 3:
+                case GAME_LEVEL_3:
                     ang = PI / 32.0f;
                     break;
-                case 4:
-                case 5:
+                case GAME_LEVEL_4:
+                case GAME_LEVEL_MAX:
                     ang = PI / 16.0f;
                     break;
                 }
@@ -20035,7 +20035,7 @@ void cEm00::R1_rushTurn() {
         }
         if (m_EmKind == OBJ_ID_EM60) {
             m_MotionPosDiff.z = m_MotionSpeed * 0.3f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 m_MotionPosDiff.z = m_MotionSpeed * 0.5f;
             }
         }
@@ -20115,25 +20115,25 @@ void cEm00::R1_rushCatch() {
         flag = getMotionFlag();
         motion = DATA(1925);
         seq = DATA(1926);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(1927);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         m_WorkI[3] = 0;
         m_WorkTime[0] = 15.0f;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkTime[0] = 15.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkTime[0] = 20.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkTime[0] = 25.0f;
             break;
-        case 4:
-        case 5:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             m_WorkTime[0] = 30.0f;
             break;
         }
@@ -20156,7 +20156,7 @@ void cEm00::R1_rushCatch() {
         flag = getMotionFlag();
         motion = DATA(1928);
         seq = DATA(1929);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(1930);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -20170,18 +20170,18 @@ void cEm00::R1_rushCatch() {
         if (absF(ang) < PI / 6.0f) {
             if (m_TgtDistSq > 16.0f) {
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                 default:
                     ang = PI / 256.0f;
                     break;
-                case 2:
+                case GAME_LEVEL_2:
                     ang = PI / 128.0f;
                     break;
-                case 3:
+                case GAME_LEVEL_3:
                     ang = PI / 64.0f;
                     break;
-                case 4:
-                case 5:
+                case GAME_LEVEL_4:
+                case GAME_LEVEL_MAX:
                     ang = PI / 32.0f;
                     break;
                 }
@@ -20444,7 +20444,7 @@ void cEm00::R1_eatItem() {
         flag = getMotionFlag();
         motion = DATA(2074);
         seq = DATA(2075);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2076);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -20557,17 +20557,17 @@ void cEm00::R1_blowAndShoot() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         setAttack(40, 0, DAMAGE_NO_PL_DOWN, 0, 273);
-        if ((CoreSave.getGameLevel() >= 2) && (irand() & 1)) {
+        if ((CoreSave.getGameLevel() >= GAME_LEVEL_2) && (irand() & 1)) {
             motion = DATA(1916);
             seq = DATA(1917);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1918);
             }
             m_WorkI[1] = 102;
         } else {
             motion = DATA(1913);
             seq = DATA(1914);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1915);
             }
             m_WorkI[1] = 44;
@@ -20627,7 +20627,7 @@ void cEm00::R1_armorBlow() {
         motion = DATA(1636);
         seq = DATA(1637);
         m_WorkI[0] = 37;
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             if (irand() & 1) {
                 seq = DATA(1638);
                 m_WorkI[0] = 20;
@@ -20639,18 +20639,18 @@ void cEm00::R1_armorBlow() {
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_WorkI[3] = 0;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[0] = (int)(m_WorkI[0] * 0.8f);
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[0] = (int)(m_WorkI[0] * 0.9f);
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_WorkI[0] = (int)(m_WorkI[0] * 1.0f);
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             break;
         }
         m_WorkI[1] = 50;
@@ -20771,18 +20771,18 @@ void cEm00::R1_heavyBlow() {
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[0] = 70;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[0] = 80;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_WorkI[0] = 90;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             break;
         }
         m_WorkI[3] = 0;
@@ -20854,13 +20854,13 @@ void cEm00::R1_shoot() {
             if (m_HpMax / 2 >= m_Hp) {
                 motion = DATA(1847);
                 seq = DATA(1848);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1849);
                 }
             } else {
                 motion = DATA(1844);
                 seq = DATA(1845);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1846);
                 }
             }
@@ -20911,7 +20911,7 @@ void cEm00::R1_shoot() {
                     m_Rno3 = 11;
                 }
             } else {
-                if ((irand() & 1) || CoreSave.getGameLevel() < 2) {
+                if ((irand() & 1) || CoreSave.getGameLevel() < GAME_LEVEL_2) {
                     motion = DATA(2602);
                     seq = DATA(2603);
                     m_Rno3 = 6;
@@ -20969,7 +20969,7 @@ void cEm00::R1_shoot() {
                 m_Rno3 = 10;
             } else {
                 motion = DATA(3578);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3580);
                     if (m_pEm66) {
                         m_pEm66->setMotion(14);
@@ -21083,7 +21083,7 @@ void cEm00::R1_shoot() {
         if ((m_SeqFlag & SEQ_BLOW1) && m_WorkI[2]) {
             m_WorkI[2] = 0;
             shoot(17, 0);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 shoot(17, 1);
                 shoot(17, 2);
             }
@@ -21156,18 +21156,18 @@ void cEm00::R1_shootRow() {
         m_WorkI[0] = 0;
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[0] = 70;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[0] = 80;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_WorkI[0] = 90;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             break;
         }
         m_WorkI[3] = 0;
@@ -21250,18 +21250,18 @@ void cEm00::R1_aimShoot() {
         flag = getMotionFlag();
         SetMotion(this, DATA(1995), DATA(1996), 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkTime[0] = 20.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkTime[0] = 10.0f;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_WorkTime[0] = 5.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_WorkTime[0] = 0.0f;
             break;
         }
@@ -21367,7 +21367,7 @@ void cEm00::R1_shootByDistance() {
         default:
             motion = DATA(3075);
             seq = DATA(3076);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3077);
             }
             m_WorkTime[0] = 35.0f;
@@ -21375,7 +21375,7 @@ void cEm00::R1_shootByDistance() {
         case 1:
             motion = DATA(3078);
             seq = DATA(3079);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3080);
             }
             m_WorkTime[0] = 25.0f;
@@ -21383,7 +21383,7 @@ void cEm00::R1_shootByDistance() {
         case 2:
             motion = DATA(3081);
             seq = DATA(3082);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3083);
             }
             m_WorkTime[0] = 90.0f;
@@ -21447,7 +21447,7 @@ void cEm00::R1_counter() {
         m_Rno3 = irand() % 3;
         motion = DATA(3067);
         seq = DATA(3068);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(3069);
         }
         setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -21564,7 +21564,7 @@ void cEm00::R1_repeatBlow() {
         setAttack(20, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = DATA(1955);
         seq = DATA(1956);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(1957);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -21572,13 +21572,13 @@ void cEm00::R1_repeatBlow() {
         scaleTurnTime(this);
         m_StateTimer = 1;
         m_WorkTime[0] = m_Rot.y;
-        if (CoreSave.getGameLevel() >= 2) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
             m_StateTimer = 2;
         }
-        if (CoreSave.getGameLevel() >= 3) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
             m_StateTimer = 2;
         }
-        if (CoreSave.getGameLevel() >= 5) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
             m_StateTimer = 3;
         }
         m_Rno2++;
@@ -21646,7 +21646,7 @@ void cEm00::R1_doubleBlow() {
         setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = DATA(1406);
         seq = DATA(1407);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(1408);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -21664,7 +21664,7 @@ void cEm00::R1_doubleBlow() {
         }
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if ((m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && CoreSave.getGameLevel() >= 2 && (irand() & 1)) {
+        if ((m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && CoreSave.getGameLevel() >= GAME_LEVEL_2 && (irand() & 1)) {
             m_Rno2++;
         }
         break;
@@ -21674,7 +21674,7 @@ void cEm00::R1_doubleBlow() {
         setAttack(20, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = DATA(1409);
         seq = DATA(1410);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(1411);
         }
         SetMotion(this, motion, seq, 1, 0.0f, flag, 0);
@@ -21719,7 +21719,7 @@ void cEm00::R1_followUpBlow() {
         setAttack(40, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = DATA(2387);
         seq = DATA(2388);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2389);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -21747,7 +21747,7 @@ void cEm00::R1_followUpBlow() {
         setAttack(40, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = DATA(2390);
         seq = DATA(2391);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2392);
         }
         SetMotion(this, motion, seq, 1, 0.0f, flag, 0);
@@ -22040,7 +22040,7 @@ void cEm00::R1_rushToWall() {
     case 2:
         flag = getMotionFlag();
         motion = DATA(3563);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(3564);
             if (m_pEm66) {
                 m_pEm66->setMotion(18);
@@ -22091,20 +22091,20 @@ void cEm00::R1_rushToWall() {
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_SpecialWait = 180.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_SpecialWait = 150.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_SpecialWait = 120.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_SpecialWait = 120.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_SpecialWait = 90.0f;
             break;
         }
@@ -22245,20 +22245,20 @@ void cEm00::R1_spinUntilDizzy() {
         flag = getMotionFlag();
         SetMotion(this, DATA(901), DATA(902), 0, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 5;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 6;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_StateTimer = 7;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_StateTimer = 7;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 8;
             break;
         }
@@ -22288,20 +22288,20 @@ void cEm00::R1_spinUntilDizzy() {
         m_MotionPosDiff.x = 0;
         m_MotionPosDiff.y = 0;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_MotionPosDiff.z = 0.15f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_MotionPosDiff.z = 0.15f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_MotionPosDiff.z = 0.15f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_MotionPosDiff.z = 0.15f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_MotionPosDiff.z = 0.2f;
             break;
         }
@@ -22370,20 +22370,20 @@ void cEm00::R1_loopBlow() {
         flag = getMotionFlag();
         SetMotion(this, DATA(2377), DATA(2378), 0, 0.0f, flag, 1);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 1;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 2;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_StateTimer = 2;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_StateTimer = 2;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 3;
             break;
         }
@@ -22452,14 +22452,14 @@ void cEm00::R1_throwBombPair() {
         if (isDrop) {
             motion = DATA(884);
             seq = DATA(885);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(885);
             }
             m_Rno3 = 1;
         } else {
             motion = DATA(881);
             seq = DATA(882);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(883);
             }
             m_Rno3 = 0;
@@ -22745,7 +22745,7 @@ void cEm00::R1_nearBlow() {
         setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         motion = DATA(2173);
         seq = DATA(2174);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2175);
         }
         SetMotion(this, motion, seq, 5, 0.0f, flag, 0);
@@ -22866,7 +22866,7 @@ void cEm00::R1_shootHoming() {
         m_Rno3 = irand() & 1;
         motion = DATA(2252);
         seq = DATA(2253);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2254);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -22875,26 +22875,26 @@ void cEm00::R1_shootHoming() {
         m_WorkI[0] = 1;
         m_StateTimer = 1;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             if (irand() & 1) {
                 m_StateTimer = 2;
             }
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 2;
             if (irand() & 1) {
                 m_StateTimer = 3;
             }
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 2;
             if (irand() & 1) {
                 m_StateTimer = 4;
             }
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 4;
             break;
         }
@@ -22917,7 +22917,7 @@ void cEm00::R1_shootHoming() {
         m_Rno3 = irand() & 1;
         motion = DATA(2255);
         seq = DATA(2256);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2257);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -22950,7 +22950,7 @@ void cEm00::R1_shootHoming() {
         m_Rno3 = irand() & 1;
         motion = DATA(2258);
         seq = DATA(2259);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2260);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -22988,7 +22988,7 @@ void cEm00::R1_shootHoming2() {
         m_Rno3 = irand() & 1;
         motion = DATA(2232);
         seq = DATA(2233);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2234);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -23101,7 +23101,7 @@ void cEm00::R1_pairSwing() {
         }
         break;
     case 4:
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             m_WorkTime[0] = 16.0f;
         } else {
             m_WorkTime[0] = 45.0f;
@@ -23282,7 +23282,7 @@ void cEm00::R1_pairSwung() {
         }
         break;
     case 4:
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             m_WorkTime[0] = 16.0f;
         } else {
             m_WorkTime[0] = 45.0f;
@@ -23409,19 +23409,19 @@ void cEm00::R1_pairSwung() {
         pos.z = 0.5f;
         switch (CoreSave.getGameLevel()) {
         default:
-        case 1:
+        case GAME_LEVEL_1:
             pos.z = 1.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             pos.z = 1.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             pos.z = 1.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             pos.z = 1.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             pos.z = 2.0f;
             break;
         }
@@ -23576,7 +23576,7 @@ void cEm00::R1_pair270Lead() {
         m_WorkTime[0] = 60.0f;
         m_WorkTime[1] = 0.3f;
         m_WorkI[0] = 1;
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             m_WorkTime[1] = 0.5f;
             m_WorkTime[0] = 45.0f;
         }
@@ -23708,7 +23708,7 @@ void cEm00::R1_pair270Follow() {
     case 6:
         SetMotion(this, DATA(2143), DATA(2144), 0, 0.0f, 0, 0);
         m_WorkTime[0] = 60.0f;
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             m_WorkTime[0] = 45.0f;
         }
         m_Rno2++;
@@ -24175,7 +24175,7 @@ void cEm00::R1_attackFar() {
         case OBJ_ID_EM15:
             if (m_Rno3 && fRand0_1() < 0.75f) {
                 setAttack(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     motion = DATA(1740);
                     seq = DATA(1741);
                 } else {
@@ -24187,7 +24187,7 @@ void cEm00::R1_attackFar() {
                 setAttack(20, 12, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(1744);
                 seq = DATA(1745);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1746);
                 }
                 m_WorkI[0] = 20;
@@ -24201,7 +24201,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 19, DAMAGE_NO_PL_DOWN, 0, 240);
                 motion = DATA(2007);
                 seq = DATA(2008);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2009);
                 }
                 break;
@@ -24209,7 +24209,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(1999);
                 seq = DATA(2001);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2001);
                 }
                 break;
@@ -24218,7 +24218,7 @@ void cEm00::R1_attackFar() {
                 setAttack2(15, 0, DAMAGE_NO_PL_DOWN, 0, 240);
                 motion = DATA(1976);
                 seq = DATA(1977);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1978);
                 }
                 m_WorkI[0] = 20;
@@ -24231,7 +24231,7 @@ void cEm00::R1_attackFar() {
             setAttack2(20, 2, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(3072);
             seq = DATA(3073);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3074);
             }
             m_WorkI[0] = 50;
@@ -24242,7 +24242,7 @@ void cEm00::R1_attackFar() {
                 motion = DATA(825);
                 seq = DATA(826);
                 m_WorkI[0] = 10;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(827);
                     m_WorkI[0] = 8;
                 }
@@ -24250,7 +24250,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
                 motion = DATA(2051);
                 seq = DATA(2052);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2053);
                 }
             }
@@ -24262,11 +24262,11 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 27, DAMAGE_NO_PL_DOWN, 0, 245);
                 motion = DATA(2069);
                 seq = DATA(2070);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2071);
                 }
                 m_WorkI[0] = 15;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_WorkI[0] = 12;
                 }
                 break;
@@ -24274,11 +24274,11 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 10, DAMAGE_NO_PL_DOWN3, 0, 245);
                 motion = DATA(2063);
                 seq = DATA(2064);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2065);
                 }
                 m_WorkI[0] = 25;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_WorkI[0] = 22;
                 }
                 break;
@@ -24286,7 +24286,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 10, DAMAGE_NO_PL_DOWN, 0, 245);
                 motion = DATA(2066);
                 seq = DATA(2067);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2068);
                 }
                 m_WorkI[0] = 15;
@@ -24300,7 +24300,7 @@ void cEm00::R1_attackFar() {
                 motion = DATA(825);
                 seq = DATA(826);
                 m_WorkI[0] = 10;
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(827);
                     m_WorkI[0] = 8;
                 }
@@ -24308,7 +24308,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
                 motion = DATA(3794);
                 seq = DATA(3795);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3796);
                 }
             }
@@ -24374,14 +24374,14 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 3, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(2235);
                 seq = DATA(2236);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2237);
                 }
                 m_WorkI[0] = 15;
             } else {
                 motion = DATA(2249);
                 seq = DATA(2250);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2251);
                 }
                 setAttack(60, 10, DAMAGE_NO_PL_DOWN, -1, 0);
@@ -24393,7 +24393,7 @@ void cEm00::R1_attackFar() {
                 setAttack(60, 45, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(2923);
                 seq = DATA(2924);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2925);
                 }
                 m_WorkI[0] = 35;
@@ -24403,7 +24403,7 @@ void cEm00::R1_attackFar() {
                 setAttack(60, 44, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(2914);
                 seq = DATA(2915);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2916);
                 }
                 m_WorkI[0] = 35;
@@ -24418,7 +24418,7 @@ void cEm00::R1_attackFar() {
             erase = eEspEraseMode_2;
             effectType = eEffDataType_Em09;
             motion = DATA(3368);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 effectId = eEffId_8;
                 seq = DATA(3370);
             } else {
@@ -24432,7 +24432,7 @@ void cEm00::R1_attackFar() {
             setAttack(30, 2, DAMAGE_NO_PL_DOWN, 0, 240);
             motion = DATA(3905);
             seq = DATA(3906);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3907);
             }
             m_WorkI[0] = 30;
@@ -24444,7 +24444,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(152);
                 seq = DATA(153);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(154);
                 }
                 m_WorkI[0] = 20;
@@ -24453,7 +24453,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(155);
                 seq = DATA(156);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(157);
                 }
                 m_WorkI[0] = 20;
@@ -24462,7 +24462,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(158);
                 seq = DATA(159);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(160);
                 }
                 m_WorkI[0] = 20;
@@ -24474,7 +24474,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(164);
                 seq = DATA(165);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(166);
                 }
                 m_WorkI[0] = 15;
@@ -24482,7 +24482,7 @@ void cEm00::R1_attackFar() {
                 setAttack(60, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(177);
                 seq = DATA(178);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(179);
                 }
                 m_WorkI[0] = 20;
@@ -24492,7 +24492,7 @@ void cEm00::R1_attackFar() {
             setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(161);
             seq = DATA(162);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(163);
             }
             m_WorkI[0] = 30;
@@ -24504,7 +24504,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(454);
                 seq = DATA(455);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(456);
                 }
                 m_WorkI[0] = 30;
@@ -24513,7 +24513,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(451);
                 seq = DATA(452);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(453);
                 }
                 m_WorkI[0] = 30;
@@ -24527,7 +24527,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(454);
                 seq = DATA(455);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(456);
                 }
                 m_WorkI[0] = 30;
@@ -24536,7 +24536,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(451);
                 seq = DATA(452);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(453);
                 }
                 m_WorkI[0] = 30;
@@ -24545,7 +24545,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(164);
                 seq = DATA(165);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(166);
                 }
                 m_WorkI[0] = 15;
@@ -24554,7 +24554,7 @@ void cEm00::R1_attackFar() {
                 setAttack(60, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(177);
                 seq = DATA(178);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(179);
                 }
                 m_WorkI[0] = 20;
@@ -24565,7 +24565,7 @@ void cEm00::R1_attackFar() {
             setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(454);
             seq = DATA(455);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(456);
             }
             m_WorkI[0] = 30;
@@ -24575,7 +24575,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(454);
                 seq = DATA(455);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(456);
                 }
                 m_WorkI[0] = 30;
@@ -24583,7 +24583,7 @@ void cEm00::R1_attackFar() {
                 setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(451);
                 seq = DATA(452);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(453);
                 }
                 m_WorkI[0] = 30;
@@ -24593,7 +24593,7 @@ void cEm00::R1_attackFar() {
             setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(3742);
             seq = DATA(3743);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3744);
             }
             m_WorkI[0] = 50;
@@ -24603,13 +24603,13 @@ void cEm00::R1_attackFar() {
                 setAttack(80, 56, DAMAGE_NO_PL_DOWN, 0, 291);
                 motion = DATA(3650);
                 seq = DATA(3651);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3652);
                 }
             } else {
                 setAttack(80, 57, DAMAGE_NO_PL_DOWN, 0, 240);
                 motion = DATA(3587);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3589);
                     if (m_pEm66) {
                         m_pEm66->setMotion(15);
@@ -24629,7 +24629,7 @@ void cEm00::R1_attackFar() {
             setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(1155);
             seq = DATA(1156);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1157);
             }
             m_WorkI[0] = 35;
@@ -25133,7 +25133,7 @@ void cEm00::R1_turnBlow() {
             setAttack(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(575);
             seq = DATA(576);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(577);
             }
             break;
@@ -25142,7 +25142,7 @@ void cEm00::R1_turnBlow() {
             setAttack(20, 0, DAMAGE_NO_PL_DOWN, 0, 240);
             motion = DATA(575);
             seq = DATA(576);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(577);
             }
             break;
@@ -25153,7 +25153,7 @@ void cEm00::R1_turnBlow() {
             setAttack(20, 36, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(822);
             seq = DATA(823);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(824);
             }
             m_WorkTime[1] = 30.0f;
@@ -25163,14 +25163,14 @@ void cEm00::R1_turnBlow() {
             setAttack(50, 36, DAMAGE_NO_PL_DOWN, 0, 240);
             motion = DATA(3386);
             seq = DATA(3387);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3388);
                 SetMotionEffect(this, eEffDataType_Em09, eEffId_14, 0, eEspEraseMode_2, m_pEffectWeapon);
             } else {
                 SetMotionEffect(this, eEffDataType_Em09, eEffId_13, 0, eEspEraseMode_2, m_pEffectWeapon);
             }
             m_WorkTime[2] = 16.0f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 m_WorkTime[2] = 13.0f;
             }
             m_WorkTime[1] = 30.0f;
@@ -25181,14 +25181,14 @@ void cEm00::R1_turnBlow() {
                     setAttack(60, 52, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = DATA(3261);
                     seq = DATA(3262);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3263);
                     }
                 } else {
                     setAttack(60, 52, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = DATA(3258);
                     seq = DATA(3259);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3260);
                     }
                 }
@@ -25197,7 +25197,7 @@ void cEm00::R1_turnBlow() {
                     setAttack(60, 53, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = DATA(3249);
                     seq = DATA(3250);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3251);
                     }
                     m_WorkTime[0] = m_Rot.y + PI / 4.0f;
@@ -25206,7 +25206,7 @@ void cEm00::R1_turnBlow() {
                     setAttack(60, 53, DAMAGE_NO_PL_DOWN, -1, 0);
                     motion = DATA(3252);
                     seq = DATA(3253);
-                    if (CoreSave.getGameLevel() == 5) {
+                    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                         seq = DATA(3254);
                     }
                     m_WorkTime[0] = m_Rot.y + -PI / 4.0f;
@@ -25220,7 +25220,7 @@ void cEm00::R1_turnBlow() {
                 setAttack(60, 56, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(3584);
                 seq = DATA(3585);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3586);
                 }
                 m_WorkTime[0] = m_Rot.y + PI / 2.0f;
@@ -25229,7 +25229,7 @@ void cEm00::R1_turnBlow() {
                 setAttack(60, 56, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(3581);
                 seq = DATA(3582);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(3583);
                 }
                 m_WorkTime[0] = m_Rot.y + -PI / 2.0f;
@@ -25249,7 +25249,7 @@ void cEm00::R1_turnBlow() {
             setAttack(20, 9, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(1152);
             seq = DATA(1153);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1154);
             }
             m_WorkTime[1] = 30.0f;
@@ -25289,11 +25289,11 @@ void cEm00::R1_turnBlow() {
         setAttack(50, 26, DAMAGE_NO_PL_HEAVY, 0, 240);
         motion = DATA(3432);
         seq = DATA(3433);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(3434);
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             SetMotionEffect(this, eEffDataType_Em1f, eEffId_18, 0, eEspEraseMode_2, m_pEffectWeapon);
         } else {
             SetMotionEffect(this, eEffDataType_Em1f, eEffId_17, 0, eEspEraseMode_2, m_pEffectWeapon);
@@ -25363,7 +25363,7 @@ void cEm00::R1_singleBlow() {
             setAttack(20, 1, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = DATA(81);
             seq = DATA(82);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(83);
             }
             break;
@@ -25378,7 +25378,7 @@ void cEm00::R1_singleBlow() {
             setAttack(20, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = DATA(445);
             seq = DATA(446);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(447);
             }
             break;
@@ -25402,7 +25402,7 @@ void cEm00::R1_singleBlow() {
                 setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = DATA(1101);
                 seq = DATA(1102);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1103);
                 }
                 m_WorkI[0] = 15;
@@ -25411,7 +25411,7 @@ void cEm00::R1_singleBlow() {
                 setAttack2(20, 0, DAMAGE_NO_PL_DOWN, -1, 0);
                 motion = DATA(1110);
                 seq = DATA(1111);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1112);
                 }
                 m_WorkI[0] = 50;
@@ -25431,7 +25431,7 @@ void cEm00::R1_singleBlow() {
             setAttack2(15, 4, DAMAGE_NO_PL_HEAVY, 0, 240);
             motion = DATA(1569);
             seq = DATA(1570);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1571);
             }
             m_WorkI[0] = 40;
@@ -25445,7 +25445,7 @@ void cEm00::R1_singleBlow() {
             erase = eEspEraseMode_2;
             motion = DATA(3374);
             seq = DATA(3375);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3376);
             } else {
                 effectId = eEffId_0B;
@@ -25461,10 +25461,10 @@ void cEm00::R1_singleBlow() {
                 setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
                 motion = DATA(1948);
                 seq = DATA(1949);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1950);
                 }
-                attachWeapon(m_pAttachWeapon, 1);
+                attachWeapon(m_pAttachWeapon, PLACE_BOOMERANG_HAND);
             }
             m_WorkI[0] = 15;
             break;
@@ -25472,7 +25472,7 @@ void cEm00::R1_singleBlow() {
             setAttack(2, 2, DAMAGE_NO_PL_HEAVY, 1, 32);
             motion = DATA(876);
             seq = DATA(877);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(878);
             }
             break;
@@ -25482,7 +25482,7 @@ void cEm00::R1_singleBlow() {
             setAttack(15, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = DATA(905);
             seq = DATA(906);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(907);
             }
             break;
@@ -25494,7 +25494,7 @@ void cEm00::R1_singleBlow() {
             setAttack(5, 2, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = DATA(876);
             seq = DATA(877);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(878);
             }
             break;
@@ -25510,7 +25510,7 @@ void cEm00::R1_singleBlow() {
             setAttack(20, 41, DAMAGE_NO_PL_DOWN2, 0, 246);
             motion = DATA(572);
             seq = DATA(573);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(574);
             }
             break;
@@ -25518,7 +25518,7 @@ void cEm00::R1_singleBlow() {
             setAttack(20, 41, DAMAGE_NO_PL_DOWN2, 0, 273);
             motion = DATA(572);
             seq = DATA(573);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(574);
             }
             break;
@@ -25527,7 +25527,7 @@ void cEm00::R1_singleBlow() {
             setAttack(40, 41, DAMAGE_NO_PL_DOWN, 0, 246);
             motion = DATA(2051);
             seq = DATA(2052);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(2053);
             }
             break;
@@ -25536,7 +25536,7 @@ void cEm00::R1_singleBlow() {
             setAttack(50, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = DATA(1658);
             seq = DATA(1659);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1660);
             }
             m_WorkTime[1] = 35.0f;
@@ -25545,7 +25545,7 @@ void cEm00::R1_singleBlow() {
             setAttack(70, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = DATA(3126);
             seq = DATA(3127);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3128);
             }
             m_WorkTime[1] = 35.0f;
@@ -25554,7 +25554,7 @@ void cEm00::R1_singleBlow() {
             setAttack(80, 55, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = DATA(3255);
             seq = DATA(3256);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3257);
             }
             m_WorkTime[1] = 32.0f;
@@ -25567,7 +25567,7 @@ void cEm00::R1_singleBlow() {
             setAttack(40, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(1804);
             seq = DATA(1805);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1806);
             }
             break;
@@ -25581,7 +25581,7 @@ void cEm00::R1_singleBlow() {
             flag = getMotionFlag();
             motion = DATA(1838);
             seq = DATA(1839);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1840);
             }
             break;
@@ -25589,7 +25589,7 @@ void cEm00::R1_singleBlow() {
             setAttack(30, 34, DAMAGE_NO_PL_HEAVY, 0, 240);
             motion = DATA(1820);
             seq = DATA(1821);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1822);
             }
             break;
@@ -25597,7 +25597,7 @@ void cEm00::R1_singleBlow() {
             setAttack(60, 42, DAMAGE_NO_PL_DOWN, -1, 0);
             motion = DATA(2929);
             seq = DATA(2930);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(2931);
             }
             break;
@@ -25610,7 +25610,7 @@ void cEm00::R1_singleBlow() {
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            if (CoreSave.getGameLevel() < 3 || (irand() & 1)) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_3 || (irand() & 1)) {
                 setAttack(50, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
                 motion = DATA(2458);
                 seq = DATA(2459);
@@ -25671,7 +25671,7 @@ void cEm00::R1_singleBlow() {
         m_Flag |= FLAG_BOOMERANG_HAND;
     }
     moveAttack();
-    if (CoreSave.getGameLevel() >= 3 && !isDizzy() && (m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && !isDizzy() && (m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
         return;
     }
     if (m_EmKind == OBJ_ID_EM64 && (m_SeqFlag & SEQ_BLOW1) && m_WorkI[2]) {
@@ -25709,7 +25709,7 @@ void cEm00::R1_evadeAttack() {
             setAttack(20, 3, DAMAGE_NO_PL_HEAVY, -1, 0);
             motion = DATA(228);
             seq = DATA(229);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(230);
             }
             frame = 2.0f;
@@ -25719,7 +25719,7 @@ void cEm00::R1_evadeAttack() {
             setAttack(30, 27, DAMAGE_NO_PL_DOWN5, -1, 0);
             motion = DATA(1658);
             seq = DATA(1659);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1660);
             }
             frame = 3.0f;
@@ -25777,7 +25777,7 @@ void cEm00::R1_evadeAttack() {
         m_Flag |= FLAG_BOOMERANG_HAND;
     }
     moveAttack();
-    if (CoreSave.getGameLevel() >= 3 && isDizzy() == 0 && (m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && isDizzy() == 0 && (m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
         return;
     }
     if (m_WorkI[3]) {
@@ -25803,20 +25803,20 @@ void cEm00::R1_swingWeapon() {
             if (m_pHandWeapon->m_Id == OBJ_ID_OM68) {
                 motion = DATA(294);
                 seq = DATA(295);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(296);
                 }
                 SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
                 m_WorkI[0] = 20;
                 setAttack(60, 19, DAMAGE_NO_PL_DOWN_BLADE, 0, 273);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     SetMotionEffect(this, eEffDataType_Em00, eEffId_7E, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
                     SetMotionEffect(this, eEffDataType_Em00, eEffId_79, 0, eEspEraseMode_2, m_pHandWeapon);
                 }
             } else if ((irand() & 1) || m_Rno3) {
                 seq = DATA(298);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(298);
                 }
                 SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -25846,7 +25846,7 @@ void cEm00::R1_swingWeapon() {
                     setAttack(40, 18, DAMAGE_NO_PL_HEAVY_SHOCK, 0, 274);
                     break;
                 }
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     SetMotionEffect(this, eEffDataType_Em00, eEffId_7F, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
                     SetMotionEffect(this, eEffDataType_Em00, eEffId_7A, 0, eEspEraseMode_2, m_pHandWeapon);
@@ -25854,7 +25854,7 @@ void cEm00::R1_swingWeapon() {
             } else {
                 motion = DATA(285);
                 seq = DATA(286);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(286);
                 }
                 SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -25881,7 +25881,7 @@ void cEm00::R1_swingWeapon() {
                     setAttack(60, 18, DAMAGE_NO_PL_DOWN_SHOCK, 0, 274);
                     break;
                 }
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     SetMotionEffect(this, eEffDataType_Em00, eEffId_80, 0, eEspEraseMode_2, m_pHandWeapon);
                 } else {
                     SetMotionEffect(this, eEffDataType_Em00, eEffId_7B, 0, eEspEraseMode_2, m_pHandWeapon);
@@ -25910,7 +25910,7 @@ void cEm00::R1_swingWeapon() {
         break;
     }
     moveAttack();
-    if (CoreSave.getGameLevel() >= 3 && !isDizzy() && (m_SeqFlag & SEQ_NEXT) && !m_IsAttackHit && setNextAttack()) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && !isDizzy() && (m_SeqFlag & SEQ_NEXT) && !m_IsAttackHit && setNextAttack()) {
         return;
     }
     if (m_SeqFlag & SEQ_BLOW) {
@@ -25952,12 +25952,12 @@ void cEm00::R1_attackOm66() {
             setAttack(30, 20, DAMAGE_NO_PL_DOWN, 0, 245);
             motion = DATA(1116);
             seq = DATA(1117);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1118);
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
             if (m_pActAWeapon) {
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_pActAWeapon->setActA2(1);
                 } else {
                     m_pActAWeapon->setActA2(0);
@@ -25969,12 +25969,12 @@ void cEm00::R1_attackOm66() {
             setAttack(30, 21, DAMAGE_NO_PL_DOWN5, 0, 245);
             motion = DATA(1122);
             seq = DATA(1123);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1124);
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
             if (m_pActAWeapon) {
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_pActAWeapon->setActA6(1);
                 } else {
                     m_pActAWeapon->setActA6(0);
@@ -25986,12 +25986,12 @@ void cEm00::R1_attackOm66() {
             setAttack(20, 20, DAMAGE_NO_PL_DOWN, 0, 245);
             motion = DATA(1130);
             seq = DATA(1131);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1132);
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
             if (m_pActAWeapon) {
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_pActAWeapon->setActA14(1);
                 } else {
                     m_pActAWeapon->setActA14(0);
@@ -26003,12 +26003,12 @@ void cEm00::R1_attackOm66() {
             setAttack(30, 21, DAMAGE_NO_PL_DOWN5, 0, 245);
             motion = DATA(1125);
             seq = DATA(1126);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1127);
             }
             SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
             if (m_pActAWeapon) {
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_pActAWeapon->setActA12(1);
                 } else {
                     m_pActAWeapon->setActA12(0);
@@ -26036,7 +26036,7 @@ void cEm00::R1_attackOm66() {
         break;
     }
     moveAttack();
-    if (CoreSave.getGameLevel() >= 3) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
         if (isDizzy() == 0) {
             if ((m_SeqFlag & SEQ_NEXT) && !m_IsAttackHit) {
                 if (setNextAttack()) {
@@ -26098,7 +26098,7 @@ void cEm00::R1_shootSpread() {
         case 1:
             motion = DATA(3029);
             seq = DATA(3030);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3031);
                 if (m_pActBWeapon) {
                     m_pActBWeapon->setActB10(1);
@@ -26120,7 +26120,7 @@ void cEm00::R1_shootSpread() {
             } else {
                 m_Rno2 = 4;
             }
-            if ((CoreSave.getGameLevel() >= 2) && (irand() & 1)) {
+            if ((CoreSave.getGameLevel() >= GAME_LEVEL_2) && (irand() & 1)) {
                 m_Rno2 = 2;
             }
         }
@@ -26252,7 +26252,7 @@ void cEm00::R1_takeOm62() {
         flag = getMotionFlag();
         motion = DATA(2060);
         seq = DATA(2061);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(2062);
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
@@ -26293,7 +26293,7 @@ void cEm00::R1_takeOm62() {
     }
     m_SeqFlag &= ~SEQ_BLOW2;
     moveAttack();
-    if (CoreSave.getGameLevel() >= 3 && isDizzy() == 0 && (m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && isDizzy() == 0 && (m_SeqFlag & SEQ_NEXT) && m_IsAttackHit == 0 && setNextAttack()) {
         return;
     }
     if (m_SeqFlag & SEQ_BLOW) {
@@ -26328,7 +26328,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(323);
             seq = DATA(324);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(325);
             }
             break;
@@ -26344,7 +26344,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(499);
             seq = DATA(500);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(501);
             }
             break;
@@ -26354,7 +26354,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(2806);
             seq = DATA(2807);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(2808);
             }
             break;
@@ -26365,7 +26365,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(3505);
             seq = DATA(3506);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3507);
             }
             break;
@@ -26380,7 +26380,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 30;
             motion = DATA(791);
             seq = DATA(792);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(793);
             }
             break;
@@ -26391,7 +26391,7 @@ void cEm00::R1_reachForPlayer() {
                 m_WorkI[1] = 30;
                 motion = DATA(2115);
                 seq = DATA(2116);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2117);
                 }
                 m_WorkI[2] = 1;
@@ -26400,7 +26400,7 @@ void cEm00::R1_reachForPlayer() {
                 m_WorkI[1] = 30;
                 motion = DATA(2099);
                 seq = DATA(2100);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2101);
                 }
             } else {
@@ -26408,7 +26408,7 @@ void cEm00::R1_reachForPlayer() {
                 m_WorkI[1] = 30;
                 motion = DATA(2108);
                 seq = DATA(2109);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2110);
                 }
                 m_WorkI[2] = 1;
@@ -26420,7 +26420,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 30;
             motion = DATA(1686);
             seq = DATA(1687);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1688);
             }
             break;
@@ -26435,7 +26435,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 30;
             motion = DATA(3312);
             seq = DATA(3313);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3314);
             }
             break;
@@ -26444,7 +26444,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 30;
             motion = DATA(3700);
             seq = DATA(3701);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3702);
             }
             break;
@@ -26484,7 +26484,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(3003);
             seq = DATA(3004);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3005);
             }
             break;
@@ -26493,13 +26493,13 @@ void cEm00::R1_reachForPlayer() {
             if (m_TgtDistSq < 4.0f) {
                 motion = DATA(2304);
                 seq = DATA(2305);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2306);
                 }
             } else {
                 motion = DATA(2309);
                 seq = DATA(2310);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(2311);
                 }
             }
@@ -26512,7 +26512,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(1747);
             seq = DATA(1748);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1749);
             }
             break;
@@ -26521,11 +26521,11 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(1361);
             seq = DATA(1362);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1363);
             }
             if (m_pActAWeapon) {
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     m_pActAWeapon->setActA8(1);
                 } else {
                     m_pActAWeapon->setActA8(0);
@@ -26538,7 +26538,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(1304);
             seq = DATA(1305);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1306);
             }
             break;
@@ -26558,7 +26558,7 @@ void cEm00::R1_reachForPlayer() {
                 m_WorkI[1] = 0;
                 motion = DATA(1304);
                 seq = DATA(1305);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1306);
                 }
                 m_Rno3 = 0;
@@ -26567,7 +26567,7 @@ void cEm00::R1_reachForPlayer() {
                 m_WorkI[1] = 0;
                 motion = DATA(1317);
                 seq = DATA(1318);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1319);
                 }
                 m_Rno3 = 1;
@@ -26579,7 +26579,7 @@ void cEm00::R1_reachForPlayer() {
                 m_WorkI[1] = 0;
                 motion = DATA(1304);
                 seq = DATA(1305);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1306);
                 }
                 m_Rno3 = 0;
@@ -26588,7 +26588,7 @@ void cEm00::R1_reachForPlayer() {
                 m_WorkI[1] = 0;
                 motion = DATA(1317);
                 seq = DATA(1318);
-                if (CoreSave.getGameLevel() == 5) {
+                if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                     seq = DATA(1319);
                 }
                 m_Rno3 = 1;
@@ -26600,7 +26600,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 0;
             motion = DATA(1317);
             seq = DATA(1318);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(1319);
             }
             m_Rno3 = 1;
@@ -26612,7 +26612,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 30;
             motion = DATA(3827);
             seq = DATA(3828);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3829);
             }
             break;
@@ -26621,7 +26621,7 @@ void cEm00::R1_reachForPlayer() {
             m_WorkI[1] = 30;
             motion = DATA(3787);
             seq = DATA(3788);
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 seq = DATA(3789);
             }
             break;
@@ -26832,7 +26832,7 @@ void cEm00::R1_reachForPlayer() {
     }
     switch (m_EmKind) {
     default:
-        if (CoreSave.getGameLevel() >= 3 && !isDizzy() && (m_SeqFlag & SEQ_NEXT) && setNextAttack()) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && !isDizzy() && (m_SeqFlag & SEQ_NEXT) && setNextAttack()) {
             return;
         }
         break;
@@ -26877,18 +26877,18 @@ void cEm00::R1_catch00() {
         }
         SetMotion(this, motion, seq, 0, 0.0f, 0, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 20;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 25;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 30;
             break;
         }
@@ -26995,18 +26995,18 @@ void cEm00::R1_catch02() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(326), DATA(327), 0, 0.0f, 0, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 5;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 10;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 15;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 20;
             break;
         }
@@ -27058,18 +27058,18 @@ void cEm00::R1_catch03() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(506), DATA(507), 0, 0.0f, 0, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 20;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 30;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 40;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 50;
             break;
         }
@@ -27172,18 +27172,18 @@ void cEm00::R1_catch04() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(1027), DATA(1028), 0, 0.0f, 0, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 20;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 30;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 40;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 50;
             break;
         }
@@ -27263,13 +27263,13 @@ void cEm00::R1_catch04() {
             hp = m_Hp;
             damage = 20;
             switch (CoreSave.getGameLevel()) {
-            case 4:
+            case GAME_LEVEL_4:
                 damage = 18;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 damage = 15;
                 break;
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 break;
             }
@@ -27384,18 +27384,18 @@ void cEm00::R1_catch08() {
         SetMotion(this, DATA(2307), DATA(2308), 0, 0.0f, 0, 0);
         m_StateCount = 60;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 20;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 25;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 30;
             break;
         }
@@ -27470,18 +27470,18 @@ void cEm00::R1_catch12() {
         SetMotion(this, DATA(2102), DATA(2103), 0, 0.0f, 0, 0);
         m_StateCount = 60;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 20;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 25;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 30;
             break;
         }
@@ -27562,20 +27562,20 @@ void cEm00::R1_catch13() {
         m_StateTimer = 0;
         m_StateCount = 60;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_SeTimer = 57;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_SeTimer = 62;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_SeTimer = 67;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_SeTimer = 67;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_SeTimer = 72;
             break;
         }
@@ -27665,20 +27665,20 @@ void cEm00::R1_catch14() {
         m_StateTimer = 0;
         m_StateCount = 60;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_SeTimer = 57;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_SeTimer = 62;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_SeTimer = 67;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_SeTimer = 67;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_SeTimer = 72;
             break;
         }
@@ -27806,18 +27806,18 @@ void cEm00::R1_catch17() {
         SetMotion(this, DATA(1320), DATA(1321), 0, 0.0f, 0, 0);
         m_StateCount = 15;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 20;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 25;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 30;
             break;
         }
@@ -27903,18 +27903,18 @@ void cEm00::R1_catch19() {
         m_StateWork = 0;
         m_StateTimer = 60;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             num = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             num = 20;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             num = 25;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             num = 30;
             break;
         }
@@ -28016,18 +28016,18 @@ void cEm00::R1_catch22() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(3209), DATA(3210), 0, 0.0f, 0, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 30;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 35;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 40;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 45;
             break;
         }
@@ -28140,20 +28140,20 @@ void cEm00::R1_catch21() {
         m_StateCount = 15;
         m_MutekiTime = 5.0f;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_SpecialWait = 180.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_SpecialWait = 150.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_SpecialWait = 120.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_SpecialWait = 120.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_SpecialWait = 90.0f;
             break;
         }
@@ -28164,7 +28164,7 @@ void cEm00::R1_catch21() {
             *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
-            if (CoreSave.getGameLevel() < 3) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_3) {
                 setRno(this, R0_ACT, R1_TAUNT_FAR, 0, 0);
             } else {
                 setNextAfterAttack();
@@ -28186,18 +28186,18 @@ void cEm00::R1_catch23() {
         SetMotion(this, DATA(3703), DATA(3704), 0, 0.0f, 0, 0);
         m_StateCount = 15;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 20;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 25;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 30;
             break;
         }
@@ -28272,18 +28272,18 @@ void cEm00::R1_catch24() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(3830), DATA(3831), 0, 0.0f, 0, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 20;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 25;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 30;
             break;
         }
@@ -28405,18 +28405,18 @@ void cEm00::R1_catch27() {
         m_IsAttackHit = 0;
         SetMotion(this, DATA(3857), DATA(3858), 0, 0.0f, 0, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_StateTimer = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_StateTimer = 20;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_StateTimer = 25;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_StateTimer = 30;
             break;
         }
@@ -31137,7 +31137,7 @@ void cEm00::R1_guardHit() {
         if (m_pActBWeapon) {
             m_pActBWeapon->setActB0();
         }
-        pParts = getParts(4);
+        pParts = getParts(MAN_HEAD);
         if (pParts) {
             SetEffectPos(eEffDataType_Em00, eEffId_11, 0, *pParts->m_pPos, 1.0f, -1);
         }
@@ -31211,11 +31211,11 @@ void cEm00::R1_guardHit() {
             case OBJ_ID_EM5B:
             case OBJ_ID_EM7E:
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                     break;
-                case 2:
-                case 3:
-                case 4:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
                     if (irand() % 6 == 0) {
                         setRno(this, R0_ACT, R1_DODGE_BACK, 0, R3_DODGE_BACK_WHOLE);
                         return;
@@ -31229,7 +31229,7 @@ void cEm00::R1_guardHit() {
                         return;
                     }
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     if (irand() % 6 == 0) {
                         setRno(this, R0_ACT, R1_DODGE_BACK, 0, R3_DODGE_BACK_WHOLE);
                         return;
@@ -31275,11 +31275,11 @@ void cEm00::R1_guardHit() {
                     return;
                 }
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                     break;
-                case 2:
-                case 3:
-                case 4:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
                     if ((irand() & 3) == 0) {
                         if ((irand() & 7) == 0 && m_pHandWeapon == 0 && isSameHeight()) {
                             setRno(this, R0_ACT, R1_REACH_FOR_PLAYER, 0, 0);
@@ -31289,7 +31289,7 @@ void cEm00::R1_guardHit() {
                         return;
                     }
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     if ((irand() & 7) == 0 && m_pHandWeapon == 0 && isSameHeight()) {
                         setRno(this, R0_ACT, R1_REACH_FOR_PLAYER, 0, 0);
                         return;
@@ -31307,17 +31307,17 @@ void cEm00::R1_guardHit() {
                     return;
                 }
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                     break;
-                case 2:
-                case 3:
-                case 4:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
                     if ((irand() & 3) == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                         return;
                     }
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     if (irand() % 6 != 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                         return;
@@ -31343,11 +31343,11 @@ void cEm00::R1_guardHit() {
             case OBJ_ID_EM52:
             case OBJ_ID_EM5A:
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                     break;
-                case 2:
-                case 3:
-                case 4:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
                     if (irand() % 6 == 0) {
                         setRno(this, R0_ACT, R1_DODGE_BACK, 0, R3_DODGE_BACK_WHOLE);
                         return;
@@ -31361,7 +31361,7 @@ void cEm00::R1_guardHit() {
                         return;
                     }
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     if (irand() % 6 == 0) {
                         setRno(this, R0_ACT, R1_DODGE_BACK, 0, R3_DODGE_BACK_WHOLE);
                         return;
@@ -31434,8 +31434,8 @@ void cEm00::R1_guardHit() {
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
                 switch (CoreSave.getGameLevel()) {
-                case 1:
-                case 2:
+                case GAME_LEVEL_1:
+                case GAME_LEVEL_2:
                 default:
                     if (m_EmKind == OBJ_ID_EM51 && (irand() & 3) == 0) {
                         setRno(this, R0_ACT, R1_HEAVY_BLOW, 0, 0);
@@ -31454,9 +31454,9 @@ void cEm00::R1_guardHit() {
                         return;
                     }
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
+                case GAME_LEVEL_MAX:
                     if (m_EmKind == OBJ_ID_EM51 && (irand() & 3) == 0) {
                         setRno(this, R0_ACT, R1_HEAVY_BLOW, 0, 0);
                         return;
@@ -31478,8 +31478,8 @@ void cEm00::R1_guardHit() {
                 break;
             case OBJ_ID_EM60:
                 switch (CoreSave.getGameLevel()) {
-                case 1:
-                case 2:
+                case GAME_LEVEL_1:
+                case GAME_LEVEL_2:
                 default:
                     if ((irand() & 7) == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
@@ -31490,9 +31490,9 @@ void cEm00::R1_guardHit() {
                         return;
                     }
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
+                case GAME_LEVEL_MAX:
                     if (irand() % 3 == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                         return;
@@ -31511,20 +31511,20 @@ void cEm00::R1_guardHit() {
                     return;
                 }
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                 default:
                     setRno(this, R0_ACT, R1_ATTACK, 0, 0);
                     break;
-                case 2:
-                case 3:
-                case 4:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
                     if ((irand() & 3) == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                     } else {
                         setRno(this, R0_ACT, R1_ATTACK, 0, 0);
                     }
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     if (irand() % 6 != 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                     } else {
@@ -31582,7 +31582,7 @@ void cEm00::R1_strikeBack() {
         setAttack(20, 0, DAMAGE_NO_PL_HEAVY, -1, 0);
         switch (m_EmKind) {
         default:
-            if (m_pHandWeapon || (irand() & 1) || CoreSave.getGameLevel() < 3) {
+            if (m_pHandWeapon || (irand() & 1) || CoreSave.getGameLevel() < GAME_LEVEL_3) {
                 motion = DATA(235);
                 seq = DATA(236);
             } else {
@@ -31600,7 +31600,7 @@ void cEm00::R1_strikeBack() {
             seq = DATA(236);
             break;
         case OBJ_ID_EM04:
-            if (m_Rno3 || CoreSave.getGameLevel() < 2) {
+            if (m_Rno3 || CoreSave.getGameLevel() < GAME_LEVEL_2) {
                 switch (irand() % 3) {
                 case 0:
                 default:
@@ -31625,7 +31625,7 @@ void cEm00::R1_strikeBack() {
             setAttack(30, 0, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM5B:
-            if (m_Rno3 || CoreSave.getGameLevel() < 2) {
+            if (m_Rno3 || CoreSave.getGameLevel() < GAME_LEVEL_2) {
                 switch (irand() % 3) {
                 case 0:
                 default:
@@ -31679,7 +31679,7 @@ void cEm00::R1_strikeBack() {
             seq = DATA(1669);
             break;
         case OBJ_ID_EM56:
-            if (m_Rno3 || CoreSave.getGameLevel() < 2) {
+            if (m_Rno3 || CoreSave.getGameLevel() < GAME_LEVEL_2) {
                 start = 2.0f;
                 switch (irand() % 3) {
                 case 0:
@@ -31704,7 +31704,7 @@ void cEm00::R1_strikeBack() {
             setAttack(20, 3, DAMAGE_NO_PL_DOWN4, -1, 0);
             break;
         case OBJ_ID_EM7E:
-            if (m_Rno3 || CoreSave.getGameLevel() < 2) {
+            if (m_Rno3 || CoreSave.getGameLevel() < GAME_LEVEL_2) {
                 start = 2.0f;
                 switch (irand() % 3) {
                 case 0:
@@ -31826,17 +31826,17 @@ void cEm00::R1_strikeBack() {
             case OBJ_ID_EM5A:
             case OBJ_ID_EM5B:
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                     break;
-                case 2:
-                case 3:
-                case 4:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
                     if ((irand() & 3) == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                         return;
                     }
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                     return;
                 }
@@ -31852,17 +31852,17 @@ void cEm00::R1_strikeBack() {
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
                 switch (CoreSave.getGameLevel()) {
-                case 1:
-                case 2:
+                case GAME_LEVEL_1:
+                case GAME_LEVEL_2:
                 default:
                     if ((irand() & 7) == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                         return;
                     }
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
+                case GAME_LEVEL_MAX:
                     if (irand() % 3 == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                         return;
@@ -31872,17 +31872,17 @@ void cEm00::R1_strikeBack() {
                 break;
             case OBJ_ID_EM60:
                 switch (CoreSave.getGameLevel()) {
-                case 1:
-                case 2:
+                case GAME_LEVEL_1:
+                case GAME_LEVEL_2:
                 default:
                     if ((irand() & 7) == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                         return;
                     }
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
+                case GAME_LEVEL_MAX:
                     if (irand() % 3 == 0) {
                         setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                         return;
@@ -33364,20 +33364,20 @@ void cEm00::R1_waitPartners() {
         flag = getMotionFlag();
         SetMotion(this, DATA(1066), DATA(1067), 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkTime[0] = 750.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkTime[0] = 600.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkTime[0] = 450.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_WorkTime[0] = 450.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_WorkTime[0] = 450.0f;
             break;
         }
@@ -33726,20 +33726,20 @@ void cEm00::R1_startFloat() {
         m_WorkTime[0] = 45.0f;
         m_WorkTime[1] = 0.8f / 15.0f;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_FloatTime = 450.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_FloatTime = 600.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_FloatTime = 750.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_FloatTime = 750.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_FloatTime = 900.0f;
             break;
         }
@@ -34982,20 +34982,20 @@ void cEm00::R1_createEm1F() {
                 break;
             }
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 num = 2;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 num = 3;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 num = 5;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 num = 5;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 num = 5;
                 break;
             }
@@ -35007,20 +35007,20 @@ void cEm00::R1_createEm1F() {
             }
             m_Rno2 = 2;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_SpecialWait = 1800.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_SpecialWait = 1350.0f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_SpecialWait = 1350.0f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_SpecialWait = 1350.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_SpecialWait = 900.0f;
                 break;
             }
@@ -35067,11 +35067,11 @@ void cEm00::R1_createEm1F() {
     case 4:
         motion = DATA(3409);
         seq = DATA(3410);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(3411);
         }
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
-        if (CoreSave.getGameLevel() == 5) { /* both branches do the same */
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) { /* both branches do the same */
             SetMotionEffect(this, eEffDataType_Em1f, eEffId_0A, 0, eEspEraseMode_2, m_pEffectWeapon);
         } else {
             SetMotionEffect(this, eEffDataType_Em1f, eEffId_0A, 0, eEspEraseMode_2, m_pEffectWeapon);
@@ -35745,7 +35745,7 @@ void cEm00::R1_appearCamera() {
         m_Rno2++;
     case 1:
         CamManager.setPartsCamera(0);
-        CamManager.m_PartsCamera.SetParts(this, getParts(27), getParts(28));
+        CamManager.m_PartsCamera.SetParts(this, getParts(MAN_CAMERA_EYE), getParts(MAN_CAMERA_TARGET));
         if (moveMotion(this)) {
             ((pl00 *)pPl)->clearMotionCam(0, 1);
             setNextAfterAttack();
@@ -35867,7 +35867,7 @@ void cEm00::R1_em65Separate() {
     case 1:
         m_MutekiTime = 3.0f;
         CamManager.setPartsCamera(0);
-        CamManager.m_PartsCamera.SetParts(this, getParts(36), getParts(37));
+        CamManager.m_PartsCamera.SetParts(this, getParts(PARTS_EM65_CAMERA_EYE), getParts(PARTS_EM65_CAMERA_TARGET));
         m_Flag |= FLAG_ARMOR;
         if (moveMotion(this)) {
             ((pl00 *)pPl)->clearMotionCam(0, 1);
@@ -36036,20 +36036,20 @@ void cEm00::R1_waitAndStep() {
         m_WorkTime[0] = 10.0f;
         if (m_TgtDistSq < 12.25f) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_WorkTime[0] = 30.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_WorkTime[0] = 20.0f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_WorkTime[0] = 10.0f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_WorkTime[0] = 10.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_WorkTime[0] = 10.0f;
                 break;
             }
@@ -36139,20 +36139,20 @@ void cEm00::R1_step() {
         m_WorkTime[0] = 10.0f;
         if (m_TgtDistSq < 12.25f) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_WorkTime[0] = 30.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_WorkTime[0] = 20.0f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_WorkTime[0] = 10.0f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_WorkTime[0] = 10.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_WorkTime[0] = 10.0f;
                 break;
             }
@@ -36238,7 +36238,7 @@ void cEm00::R1_jumpBack() {
             m_LockOff = 1;
             m_MutekiTime = 3.0f;
         }
-        if ((m_SeqFlag & SEQ_NEXT) && (CoreSave.getGameLevel() >= 3)) {
+        if ((m_SeqFlag & SEQ_NEXT) && (CoreSave.getGameLevel() >= GAME_LEVEL_3)) {
             setNextAttack();
         }
         break;
@@ -36597,7 +36597,7 @@ void cEm00::R1_arenaBlow() {
         flag = getMotionFlag();
         motion = DATA(3929);
         seq = DATA(3930);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(3931);
             if (m_pEm6b) {
                 m_pEm6b->setMoveBlow(1);
@@ -36648,7 +36648,7 @@ void cEm00::R1_arenaMoveToPlayer() {
         m_IsAttackHit = 0;
         flag = getMotionFlag();
         SetMotion(this, DATA(3932), DATA(3933), 10, 0.0f, flag, 0);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             if (m_pEm6b) {
                 m_pEm6b->setMoveToPlayer(0, 1);
             }
@@ -36691,20 +36691,20 @@ void cEm00::R1_arenaMoveToPlayer() {
         m_StateVec -= move;
         *m_pPos += move;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_ArenaDownTime = 150.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_ArenaDownTime = 120.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_ArenaDownTime = 90.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_ArenaDownTime = 90.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_ArenaDownTime = 60.0f;
             break;
         }
@@ -36802,7 +36802,7 @@ void cEm00::R1_arenaShoot() {
     case 1:
         m_Flag |= FLAG_ARMOR;
         if (moveMotion(this)) {
-            if (CoreSave.getGameLevel() < 3 && (irand() & 1) && m_TgtDistSq > 64.0f) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_3 && (irand() & 1) && m_TgtDistSq > 64.0f) {
                 setRno(this, R0_ACT, R1_TAUNT_FAR, 0, 0);
                 break;
             }
@@ -36820,7 +36820,7 @@ void cEm00::R1_arenaShoot() {
             if (irand() & 1) {
                 shoot(25, 0);
                 shoot(25, 2);
-                if (CoreSave.getGameLevel() >= 3) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                     shoot(25, 1);
                     shoot(25, 3);
                 }
@@ -36828,7 +36828,7 @@ void cEm00::R1_arenaShoot() {
             } else {
                 shoot(25, 4);
                 shoot(25, 6);
-                if (CoreSave.getGameLevel() >= 3) {
+                if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                     shoot(25, 5);
                     shoot(25, 7);
                 }
@@ -36895,20 +36895,20 @@ void cEm00::R1_arenaCatch() {
         }
         m_WorkTime[0] = 0.0f;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkTime[0] = 0.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkTime[0] = 5.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkTime[0] = 10.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_WorkTime[0] = 10.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_WorkTime[0] = 15.0f;
             break;
         }
@@ -36916,7 +36916,7 @@ void cEm00::R1_arenaCatch() {
     case 1:
         m_Flag |= FLAG_ARMOR;
         if (moveMotion(this)) {
-            if (CoreSave.getGameLevel() < 3 && (irand() & 1) && m_TgtDistSq > 64.0f) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_3 && (irand() & 1) && m_TgtDistSq > 64.0f) {
                 setRno(this, R0_ACT, R1_TAUNT_FAR, 0, 0);
                 break;
             }
@@ -37038,7 +37038,7 @@ void cEm00::R1_arenaGroundBlow() {
         flag = getMotionFlag();
         motion = DATA(3945);
         seq = DATA(3946);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(3947);
             if (m_pEm6b) {
                 m_pEm6b->setMoveBlow2(1);
@@ -37088,7 +37088,7 @@ void cEm00::R1_arenaTurnBlow() {
         flag = getMotionFlag();
         motion = DATA(3948);
         seq = DATA(3949);
-        if (CoreSave.getGameLevel() == 5) {
+        if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
             seq = DATA(3950);
             if (m_pEm6b) {
                 m_pEm6b->setMoveTurnBlow(1);
@@ -37119,7 +37119,7 @@ void cEm00::R1_arenaTurnBlow() {
             SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 256.0f));
         }
         if (moveMotion(this)) {
-            if (CoreSave.getGameLevel() < 3 && (irand() & 1) && m_TgtDistSq > 64.0f) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_3 && (irand() & 1) && m_TgtDistSq > 64.0f) {
                 setRno(this, R0_ACT, R1_TAUNT_FAR, 0, 0);
                 break;
             }
@@ -37170,7 +37170,7 @@ void cEm00::R1_callEm20() {
         if (m_SeqFlag & SEQ_BLOW1) {
             if (m_WorkI[0]) {
                 m_WorkI[0] = 0;
-                if ((irand() & 1) && (CoreSave.getGameLevel() >= 2)) {
+                if ((irand() & 1) && (CoreSave.getGameLevel() >= GAME_LEVEL_2)) {
                     createEm20();
                 }
                 createEm20();
@@ -37191,20 +37191,20 @@ void cEm00::R1_callEm20() {
             m_pEm6c2->setMoveCallEm20(1);
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkTime[0] = 600.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkTime[0] = 300.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkTime[0] = 210.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_WorkTime[0] = 210.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_WorkTime[0] = 150.0f;
             break;
         }
@@ -37214,7 +37214,7 @@ void cEm00::R1_callEm20() {
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
-        if (CoreSave.getGameLevel() >= 2) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
             m_WorkTime[0] -= m_MotionSpeed;
             if (m_WorkTime[0] <= 0.0f) {
                 m_Rno2 = 6;
@@ -37886,20 +37886,20 @@ void cEm00::R1_damageLight() {
             }
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[1] = 15;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[1] = 15;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkI[1] = 10;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_WorkI[1] = 10;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_WorkI[1] = 10;
             break;
         }
@@ -38000,28 +38000,28 @@ void cEm00::R1_damageLight() {
                     m_ArmorCount++;
                     if (m_ArmorCount >= 3) {
                         switch (CoreSave.getGameLevel()) {
-                        case 1:
+                        case GAME_LEVEL_1:
                         default:
                             if (fRand0_1() < 0.3f) {
                                 isOk = 1;
                             }
                             break;
-                        case 2:
+                        case GAME_LEVEL_2:
                             if (fRand0_1() < 0.35f) {
                                 isOk = 1;
                             }
                             break;
-                        case 3:
+                        case GAME_LEVEL_3:
                             if (fRand0_1() < 0.4f) {
                                 isOk = 1;
                             }
                             break;
-                        case 4:
+                        case GAME_LEVEL_4:
                             if (fRand0_1() < 0.4f) {
                                 isOk = 1;
                             }
                             break;
-                        case 5:
+                        case GAME_LEVEL_MAX:
                             if (fRand0_1() < 0.5f) {
                                 isOk = 1;
                             }
@@ -38263,18 +38263,18 @@ void cEm00::R1_damageLight() {
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
         ckStun();
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[1] = irand() % 45 + 60;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[1] = irand() % 45 + 45;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkI[1] = irand() % 45 + 30;
             break;
-        case 4:
-        case 5:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             m_WorkI[1] = irand() % 45 + 15;
             break;
         }
@@ -38345,28 +38345,28 @@ void cEm00::R1_damageLight() {
                     m_ArmorCount++;
                     if (m_ArmorCount >= 3) {
                         switch (CoreSave.getGameLevel()) {
-                        case 1:
+                        case GAME_LEVEL_1:
                         default:
                             if (fRand0_1() < 0.3f) {
                                 isOk = 1;
                             }
                             break;
-                        case 2:
+                        case GAME_LEVEL_2:
                             if (fRand0_1() < 0.35f) {
                                 isOk = 1;
                             }
                             break;
-                        case 3:
+                        case GAME_LEVEL_3:
                             if (fRand0_1() < 0.4f) {
                                 isOk = 1;
                             }
                             break;
-                        case 4:
+                        case GAME_LEVEL_4:
                             if (fRand0_1() < 0.4f) {
                                 isOk = 1;
                             }
                             break;
-                        case 5:
+                        case GAME_LEVEL_MAX:
                             if (fRand0_1() < 0.5f) {
                                 isOk = 1;
                             }
@@ -38698,18 +38698,18 @@ void cEm00::R1_damageHeavy() {
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
         ckStun();
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[1] = irand() % 45 + 60;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[1] = irand() % 45 + 45;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkI[1] = irand() % 45 + 30;
             break;
-        case 4:
-        case 5:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             m_WorkI[1] = irand() % 45 + 15;
             break;
         }
@@ -38828,28 +38828,28 @@ void cEm00::R1_damageHeavy() {
                     m_ArmorCount += 2;
                     if (m_ArmorCount >= 3) {
                         switch (CoreSave.getGameLevel()) {
-                        case 1:
+                        case GAME_LEVEL_1:
                         default:
                             if (fRand0_1() < 0.3f) {
                                 isOk = 1;
                             }
                             break;
-                        case 2:
+                        case GAME_LEVEL_2:
                             if (fRand0_1() < 0.35f) {
                                 isOk = 1;
                             }
                             break;
-                        case 3:
+                        case GAME_LEVEL_3:
                             if (fRand0_1() < 0.4f) {
                                 isOk = 1;
                             }
                             break;
-                        case 4:
+                        case GAME_LEVEL_4:
                             if (fRand0_1() < 0.4f) {
                                 isOk = 1;
                             }
                             break;
-                        case 5:
+                        case GAME_LEVEL_MAX:
                             if (fRand0_1() < 0.5f) {
                                 isOk = 1;
                             }
@@ -39025,44 +39025,44 @@ void cEm00::R1_damageHeavy() {
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
         ckStun();
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[1] = irand() % 45 + 60;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[1] = irand() % 45 + 45;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkI[1] = irand() % 45 + 30;
             break;
-        case 4:
-        case 5:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             m_WorkI[1] = irand() % 45 + 15;
             break;
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             if (irand() % 8 == 0) {
                 m_WorkI[1] = 15;
             }
             break;
-        case 2:
+        case GAME_LEVEL_2:
             if (irand() % 6 == 0) {
                 m_WorkI[1] = 15;
             }
             break;
-        case 3:
+        case GAME_LEVEL_3:
             if (irand() % 4 == 0) {
                 m_WorkI[1] = 15;
             }
             break;
-        case 4:
+        case GAME_LEVEL_4:
             if (irand() % 4 == 0) {
                 m_WorkI[1] = 15;
             }
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             if (irand() % 4 == 0) {
                 m_WorkI[1] = 15;
             }
@@ -39132,28 +39132,28 @@ void cEm00::R1_damageHeavy() {
                         m_ArmorCount += 2;
                         if (m_ArmorCount >= 3) {
                             switch (CoreSave.getGameLevel()) {
-                            case 1:
+                            case GAME_LEVEL_1:
                             default:
                                 if (fRand0_1() < 0.3f) {
                                     isOk = 1;
                                 }
                                 break;
-                            case 2:
+                            case GAME_LEVEL_2:
                                 if (fRand0_1() < 0.35f) {
                                     isOk = 1;
                                 }
                                 break;
-                            case 3:
+                            case GAME_LEVEL_3:
                                 if (fRand0_1() < 0.4f) {
                                     isOk = 1;
                                 }
                                 break;
-                            case 4:
+                            case GAME_LEVEL_4:
                                 if (fRand0_1() < 0.4f) {
                                     isOk = 1;
                                 }
                                 break;
-                            case 5:
+                            case GAME_LEVEL_MAX:
                                 if (fRand0_1() < 0.5f) {
                                     isOk = 1;
                                 }
@@ -39411,20 +39411,20 @@ void cEm00::R1_damageSide() {
             }
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[1] = 999;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[1] = irand() % 15 + 20;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkI[1] = irand() % 15 + 15;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_WorkI[1] = irand() % 15 + 15;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_WorkI[1] = irand() % 15 + 10;
             break;
         }
@@ -41153,7 +41153,7 @@ void cEm00::R1_damageBlowFar() {
                     default:
                         if (m_IsStrong && m_StateCount && isDizzy() == 0) {
                             m_StateCount = 0;
-                            if (m_TgtDistSq < 4.0f && ((irand() & 3) || CoreSave.getGameLevel() >= 3)) {
+                            if (m_TgtDistSq < 4.0f && ((irand() & 3) || CoreSave.getGameLevel() >= GAME_LEVEL_3)) {
                                 setRno(this, R0_DAMAGE, R1_DAMAGE_RECOVER, 0, 0);
                                 m_MutekiTime = 5.0f;
                             }
@@ -42675,7 +42675,7 @@ void cEm00::R1_damageDown() {
         if ((m_SeqFlag & SEQ_DOWN) && m_WorkI[0] && isDizzy() == 0 && m_Hp > 0) {
             m_WorkI[0] = 0;
             int isOk = 0;
-            if (CoreSave.getGameLevel() >= 2) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                 switch (m_JumpOutLevel) {
                 case 0:
                     break;
@@ -43002,24 +43002,24 @@ void cEm00::R1_damageLaunch() {
                     default:
                         if ((m_Hp > 0) && (isDizzy() == 0)) {
                             switch (CoreSave.getGameLevel()) {
-                            case 1:
+                            case GAME_LEVEL_1:
                                 break;
-                            case 2:
+                            case GAME_LEVEL_2:
                                 if ((irand() & 7) == 0) {
                                     m_Rno2 = 4;
                                 }
                                 break;
-                            case 3:
+                            case GAME_LEVEL_3:
                                 if ((irand() & 3) == 0) {
                                     m_Rno2 = 4;
                                 }
                                 break;
-                            case 4:
+                            case GAME_LEVEL_4:
                                 if ((irand() & 3) == 0) {
                                     m_Rno2 = 4;
                                 }
                                 break;
-                            case 5:
+                            case GAME_LEVEL_MAX:
                                 if ((irand() & 1) == 0) {
                                     m_Rno2 = 4;
                                 }
@@ -43484,18 +43484,18 @@ void cEm00::R1_damageLaunch() {
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this), *this, 0, 0, 0, 0);
         ckStun();
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkI[1] = (irand() % 45) + 0x3C;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkI[1] = (irand() % 45) + 0x2D;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_WorkI[1] = (irand() % 45) + 0x1E;
             break;
-        case 4:
-        case 5:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             m_WorkI[1] = (irand() % 45) + 15;
             break;
         }
@@ -44202,18 +44202,18 @@ void cEm00::R1_damageSlam() {
                         case OBJ_ID_EM78:
                         case OBJ_ID_EM79:
                             switch (CoreSave.getGameLevel()) {
-                            case 1:
+                            case GAME_LEVEL_1:
                                 break;
-                            case 2:
-                            case 3:
-                            case 4:
+                            case GAME_LEVEL_2:
+                            case GAME_LEVEL_3:
+                            case GAME_LEVEL_4:
                                 if (irand() % 3 == 0) {
                                     if (m_Hp > 0 && isDizzy() == 0) {
                                         setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 4, 0);
                                     }
                                 }
                                 break;
-                            case 5:
+                            case GAME_LEVEL_MAX:
                                 if (m_Hp > 0 && isDizzy() == 0) {
                                     setRno(this, R0_DAMAGE, R1_DAMAGE_LAUNCH, 4, 0);
                                 }
@@ -46371,7 +46371,7 @@ void cEm00::R1_damageRecover() {
         break;
     case OBJ_ID_EM13:
     case OBJ_ID_EM17:
-        if ((m_Rno2 == 0) && (CoreSave.getGameLevel() >= 3)) {
+        if ((m_Rno2 == 0) && (CoreSave.getGameLevel() >= GAME_LEVEL_3)) {
             if (irand() & 1) {
                 m_Rno2 = 8;
             }
@@ -46652,18 +46652,18 @@ void cEm00::R1_damageRecover() {
         }
         m_WorkTime[0] = 3.0f;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_WorkTime[1] = 60.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_WorkTime[1] = 90.0f;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             m_WorkTime[1] = 120.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_WorkTime[1] = 120.0f;
             break;
         }
@@ -47215,7 +47215,7 @@ void cEm00::R1_damageEm75() {
     case 2:
         motion = DATA(2271);
         seq = DATA(2272);
-        if (CoreSave.getGameLevel() >= 3) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
             seq = DATA(2273);
         }
         SetMotion(this, motion, seq, 0, 0.0f, 0, 0);
@@ -48063,7 +48063,7 @@ void cEm00::R1_catched36() {
     }
     if (m_SeqFlag & SEQ_BLOW) {
         if (m_SeTimer) {
-            cParts *pParts = getParts(4);
+            cParts *pParts = getParts(MAN_HEAD);
             if (pParts) {
                 cVec pos;
                 pos.x = fRand1_1() * 0.1f;
@@ -48217,7 +48217,7 @@ void cEm00::R1_catched38() {
             *m_pPos += pPl->m_FramePosDiff;
         }
         if (moveMotion(this)) {
-            cParts *pParts = getParts(4);
+            cParts *pParts = getParts(MAN_HEAD);
             if (pParts) {
                 cVec pos;
                 pos.x = fRand1_1() * 0.1f;
@@ -48980,7 +48980,7 @@ void cEm00::R1_dieDevilEvent() {
         m_Rno2++;
     case 3:
         CamManager.setPartsCamera(0);
-        CamManager.m_PartsCamera.SetParts(this, getParts(27), getParts(28));
+        CamManager.m_PartsCamera.SetParts(this, getParts(MAN_CAMERA_EYE), getParts(MAN_CAMERA_TARGET));
         m_MotionMode |= MOTION_NO_LOOP;
         moveMotion(this);
         addNullSpeed_Rotation(1.0f);
@@ -49025,7 +49025,7 @@ void cEm00::R1_dieCatched() {
 int cEm00::createDevil(u32 setFlag, int isForced) {
     u32 max = 2;
 
-    if (CoreSave.getGameLevel() <= 2) {
+    if (CoreSave.getGameLevel() <= GAME_LEVEL_2) {
         max = 1;
     }
     if (!(m_Flag2 & FLAG2_DEVIL)) {
@@ -49102,7 +49102,7 @@ int cEm00::createDevil(u32 setFlag, int isForced) {
         case 0x103:
         case 0x104:
         case 0x105:
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 data.m_Kind = OBJ_ID_EM21;
                 break;
             }
@@ -49293,12 +49293,12 @@ void cEm00::createChild(eObjId id) {
     data.m_AppPattern = APP_WAIT;
     data.m_No = DEAD_FLAG_NONE;
     data.m_KindFlag = 0;
-    if (CoreSave.getGameLevel() >= 2) {
+    if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
         if (irand() % 4 == 0) {
-            data.m_KindFlag = 1;
+            data.m_KindFlag = SET_EM_DATA::KIND_FLAG_OTHER;
         }
-        if (CoreSave.getGameLevel() >= 5) {
-            data.m_KindFlag = 1;
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_MAX) {
+            data.m_KindFlag = SET_EM_DATA::KIND_FLAG_OTHER;
         }
     }
     g_EmManage.EntryEm(&data, 0, this);
@@ -49499,7 +49499,7 @@ void cEm00::moveAttack() {
             m_pBlowBox->SetDamageCollSize(size);
             break;
         case 4:
-            getPartsLocalPos(14, &pos);
+            getPartsLocalPos(MAN_ELBOW_L, &pos);
             pos.y = 1.0f / m_Scale.y;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -49512,7 +49512,7 @@ void cEm00::moveAttack() {
             m_pBlowBox->SetDamageCollSize(size);
             break;
         case 5:
-            getPartsLocalPos(8, &pos);
+            getPartsLocalPos(MAN_ELBOW_R, &pos);
             pos.y = 1.0f / m_Scale.y;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -49525,7 +49525,7 @@ void cEm00::moveAttack() {
             m_pBlowBox->SetDamageCollSize(size);
             break;
         case 8:
-            getPartsLocalPos(24, &pos);
+            getPartsLocalPos(MAN_FOOT_L, &pos);
             pos.y = 1.0f / m_Scale.y;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -49538,7 +49538,7 @@ void cEm00::moveAttack() {
             m_pBlowBox->SetDamageCollSize(size);
             break;
         case 9:
-            getPartsLocalPos(20, &pos);
+            getPartsLocalPos(MAN_FOOT_R, &pos);
             pos.y = 1.0f / m_Scale.y;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -49603,7 +49603,7 @@ void cEm00::moveAttack() {
             m_pBlowBox->SetDamageCollSize(size);
             break;
         case 7:
-            getPartsLocalPos(20, &pos);
+            getPartsLocalPos(MAN_FOOT_R, &pos);
             pos.y = 0.0f;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -49615,7 +49615,7 @@ void cEm00::moveAttack() {
             size.z = 1.5f;
             m_pBlowBox->SetDamageCollSize(size);
         case 6:
-            getPartsLocalPos(24, &pos);
+            getPartsLocalPos(MAN_FOOT_L, &pos);
             pos.y = 0.0f;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -50163,7 +50163,7 @@ void cEm00::moveAttack() {
             m_pBlowBox->SetDamageCollSize(size);
             break;
         case 52:
-            getPartsLocalPos(5, &pos);
+            getPartsLocalPos(PARTS_EM64_HEAD, &pos);
             pos.y = 1.0f / m_Scale.y;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -50176,7 +50176,7 @@ void cEm00::moveAttack() {
             m_pBlowBox->SetDamageCollSize(size);
             break;
         case 53:
-            getPartsLocalPos(5, &pos);
+            getPartsLocalPos(PARTS_EM64_HEAD, &pos);
             pos.y = 0.0f;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -50253,7 +50253,7 @@ void cEm00::moveAttack() {
             m_pBlowAround->SetDmgGiveHitVec(ZeroVec);
             break;
         case 59:
-            getPartsLocalPos(16, &pos);
+            getPartsLocalPos(PARTS_EM6A_HEAD, &pos);
             pos *= 1.0f / m_Scale.y;
             m_pBlowBox->SetDamageCollOffset(pos);
             m_pBlowBox->setDamageNo(type);
@@ -50473,20 +50473,20 @@ int cEm00::setNextAttack() {
                 m_Flag2 &= ~FLAG2_SUNGLASS_OFF;
                 m_SunglassWait = 1500.0f;
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                 default:
                     m_SunglassWait = 1500.0f;
                     break;
-                case 2:
+                case GAME_LEVEL_2:
                     m_SunglassWait = 1200.0f;
                     break;
-                case 3:
+                case GAME_LEVEL_3:
                     m_SunglassWait = 900.0f;
                     break;
-                case 4:
+                case GAME_LEVEL_4:
                     m_SunglassWait = 900.0f;
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     m_SunglassWait = 600.0f;
                     break;
                 }
@@ -50500,20 +50500,20 @@ int cEm00::setNextAttack() {
             m_SunglassWait = 0.0f;
             m_SunglassOffTime = 450.0f;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_SunglassOffTime = 450.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_SunglassOffTime = 450.0f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_SunglassOffTime = 450.0f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_SunglassOffTime = 450.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_SunglassOffTime = 450.0f;
                 break;
             }
@@ -50634,20 +50634,20 @@ int cEm00::setNextAttack() {
     }
     if (m_EmKind != OBJ_ID_EM6A) {
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             angRange = PI / 6.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             angRange = PI / 3.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             angRange = RAD(70.0f);
             break;
-        case 4:
+        case GAME_LEVEL_4:
             angRange = PI / 2.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             angRange = PI * 3.0f / 4.0f;
             break;
         }
@@ -50660,23 +50660,23 @@ int cEm00::setNextAttack() {
     switch (m_EmKind) {
     default: {
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             angRange = PI / 3.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             angRange = PI / 2.0f;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             angRange = PI * 3.0f / 4.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             angRange = PI;
             break;
         }
         if (plAngAbs > angRange) {
-            if (Sys.m_Language == cSys::LANGUAGE_JP && CoreSave.getGameLevel() < 3) {
+            if (Sys.m_Language == cSys::LANGUAGE_JP && CoreSave.getGameLevel() < GAME_LEVEL_3) {
                 return 0;
             }
             m_UnseenWait -= m_MotionSpeed;
@@ -50684,7 +50684,7 @@ int cEm00::setNextAttack() {
                 return 0;
             }
         } else {
-            m_UnseenWait = CoreSave.getGameLevel() < 3 ? 600.0f : 300.0f;
+            m_UnseenWait = CoreSave.getGameLevel() < GAME_LEVEL_3 ? 600.0f : 300.0f;
         }
         break;
     }
@@ -50799,25 +50799,25 @@ int cEm00::setNextAttack() {
         if (m_EmKind == OBJ_ID_EM15 && m_SpecialWait <= 0.0f) {
             m_SpecialWait = 900.0f;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 g_EmManage.SetWaitTime(210.0f);
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 g_EmManage.SetWaitTime(210.0f);
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 g_EmManage.SetWaitTime(210.0f);
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 g_EmManage.SetWaitTime(210.0f);
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 g_EmManage.SetWaitTime(300.0f);
                 break;
             }
         }
-        if ((m_EmKind == OBJ_ID_EM14 || m_EmKind == OBJ_ID_EM15) && CoreSave.getGameLevel() >= 2 && g_EmManage.CkWaitTime()) {
+        if ((m_EmKind == OBJ_ID_EM14 || m_EmKind == OBJ_ID_EM15) && CoreSave.getGameLevel() >= GAME_LEVEL_2 && g_EmManage.CkWaitTime()) {
             if (m_TgtDistSq < 9.0f) {
                 setRno(this, R0_ACT, R1_DODGE_BACK, 0, R3_DODGE_BACK_WHOLE);
                 return 1;
@@ -50838,12 +50838,12 @@ int cEm00::setNextAttack() {
             return 1;
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
             break;
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case GAME_LEVEL_2:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             if (m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && m_FarAttackWait == 0) {
                 cVec dir;
                 dir = *Getplayer()->m_pPos - *m_pPos;
@@ -50880,20 +50880,20 @@ int cEm00::setNextAttack() {
             }
             break;
         }
-        if (CoreSave.getGameLevel() >= 2) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 angRange = PI / 6.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 angRange = PI / 4.0f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 angRange = PI / 3.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 angRange = PI / 2.0f;
                 break;
             }
@@ -50932,7 +50932,7 @@ int cEm00::setNextAttack() {
         }
         {
             range = 6.25f;
-            if (CoreSave.getGameLevel() < 2) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
                 range = 4.0f;
             }
             if (m_TgtDistSq < range) {
@@ -50974,20 +50974,20 @@ int cEm00::setNextAttack() {
         }
         break;
     case OBJ_ID_EM5B: {
-        if (CoreSave.getGameLevel() >= 2) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 angRange = PI / 6.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 angRange = PI / 4.0f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 angRange = PI / 3.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 angRange = PI / 2.0f;
                 break;
             }
@@ -50998,7 +50998,7 @@ int cEm00::setNextAttack() {
             }
         }
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51017,7 +51017,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM43:
     case OBJ_ID_EM44: {
         range = 9.0f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 6.25f;
         }
         if (m_TgtDistSq < range) {
@@ -51054,12 +51054,12 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM2A:
     case OBJ_ID_EM4B:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
             break;
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case GAME_LEVEL_2:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             if (m_TgtDistSq < 4.0f && m_FarAttackWait == 0 && (irand() & 1) == 0) {
                 switch ((u32)m_FloorAttr) {
                 case 1:
@@ -51076,7 +51076,7 @@ int cEm00::setNextAttack() {
         }
         {
             range = 9.0f;
-            if (CoreSave.getGameLevel() < 2) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
                 range = 4.0f;
             }
             if (m_TgtDistSq < range) {
@@ -51108,20 +51108,20 @@ int cEm00::setNextAttack() {
                 }
             }
         }
-        if (CoreSave.getGameLevel() >= 2) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_2) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 angRange = PI / 6.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 angRange = PI / 4.0f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 angRange = PI / 3.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 angRange = PI / 2.0f;
                 break;
             }
@@ -51142,12 +51142,12 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM13:
     case OBJ_ID_EM17: {
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
             break;
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case GAME_LEVEL_2:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             if (m_TgtDistSq > 9.0f && m_TgtDistSq < 25.0f && m_FarAttackWait == 0) {
                 cVec dir;
                 dir = *Getplayer()->m_pPos - *m_pPos;
@@ -51185,7 +51185,7 @@ int cEm00::setNextAttack() {
             break;
         }
         range = 9.0f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51227,7 +51227,7 @@ int cEm00::setNextAttack() {
             return 1;
         }
         range = 9.0f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51343,7 +51343,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM0A:
     case OBJ_ID_EM45: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51360,7 +51360,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM0D: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51382,7 +51382,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM18:
     case OBJ_ID_EM46: {
         range = 9.0f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 6.25f;
         }
         if (m_TgtDistSq < range) {
@@ -51402,18 +51402,18 @@ int cEm00::setNextAttack() {
         }
         if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 angRange = PI / 6.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 angRange = PI / 4.0f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 angRange = PI / 3.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 angRange = PI / 2.0f;
                 break;
             }
@@ -51428,7 +51428,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM47: {
         range = 12.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 9.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51450,7 +51450,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM78: {
         range = 9.0f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 6.25f;
         }
         if (m_TgtDistSq < range) {
@@ -51476,7 +51476,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM79: {
         range = 9.0f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 6.25f;
         }
         if (m_TgtDistSq < range) {
@@ -51511,7 +51511,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM0C:
     case OBJ_ID_EM4F: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51525,22 +51525,22 @@ int cEm00::setNextAttack() {
             return 1;
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             angRange = PI / 6.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             angRange = PI / 4.0f;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             angRange = PI / 3.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             angRange = PI / 2.0f;
             break;
         }
-        if (m_BackAngAbs < angRange && CoreSave.getGameLevel() >= 2 && m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
+        if (m_BackAngAbs < angRange && CoreSave.getGameLevel() >= GAME_LEVEL_2 && m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f) {
             setRno(this, R0_ACT, R1_ATTACK_FAR, 0, 0);
             return 1;
         }
@@ -51548,7 +51548,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM0E: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51563,23 +51563,23 @@ int cEm00::setNextAttack() {
         if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f && !g_EmManage.CkFarAttackWait()) {
             g_EmManage.m_FarAttackWait = -106;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 angRange = PI / 6.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 angRange = PI / 4.0f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 angRange = PI / 3.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 angRange = PI / 2.0f;
                 break;
             }
             if (m_BackAngAbs < angRange) {
-                if ((irand() & 1) && CoreSave.getGameLevel() >= 2) {
+                if ((irand() & 1) && CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                     setRno(this, R0_ACT, R1_ATTACK_FAR, 0, 0);
                 } else {
                     setRno(this, R0_ACT, R1_SHOOT_BY_DISTANCE, 0, 0);
@@ -51592,7 +51592,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM0B:
         range = 6.25f;
         if (m_TgtDistSq < range) {
-            if (CoreSave.getGameLevel() >= 2 && !(irand() & 3)) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2 && !(irand() & 3)) {
                 setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -51616,7 +51616,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM4E:
     case OBJ_ID_EM5A: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51647,7 +51647,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM25:
     case OBJ_ID_EM4D: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51662,22 +51662,22 @@ int cEm00::setNextAttack() {
         }
         if (m_EmKind == OBJ_ID_EM25) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 angRange = PI / 6.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 angRange = PI / 4.0f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 angRange = PI / 3.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 angRange = PI / 2.0f;
                 break;
             }
-            if (m_BackAngAbs < angRange && m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f && CoreSave.getGameLevel() >= 2) {
+            if (m_BackAngAbs < angRange && m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f && CoreSave.getGameLevel() >= GAME_LEVEL_2) {
                 setRno(this, R0_ACT, R1_ATTACK_FAR, 0, 0);
                 return 1;
             }
@@ -51686,7 +51686,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM1C: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51708,7 +51708,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM52: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51760,7 +51760,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM08:
     case OBJ_ID_EM24: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51789,7 +51789,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM06: {
         range = 16.0f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 12.25f;
         }
         if (m_TgtDistSq < range) {
@@ -51801,7 +51801,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM41: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51821,7 +51821,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM09: {
         range = 20.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 16.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51837,7 +51837,7 @@ int cEm00::setNextAttack() {
     }
     case OBJ_ID_EM1F: {
         range = 20.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 16.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51853,7 +51853,7 @@ int cEm00::setNextAttack() {
     }
     default: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -51941,20 +51941,20 @@ int cEm00::setNextAttack() {
         if (m_TgtDistSq < 16.0f) {
             u32 num;
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 num = 1;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 num = 2;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 num = 3;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 num = 4;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 num = 5;
                 break;
             }
@@ -51976,7 +51976,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM20:
     case OBJ_ID_EM22:
         if (m_TgtDistSq < 9.0f) {
-            if (CoreSave.getGameLevel() >= 2 && irand() % 5 == 3) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_2 && irand() % 5 == 3) {
                 setRno(this, R0_ACT, R1_ATTACK_COMBO, 0, 0);
                 setAttackWait(100, 30);
                 return 1;
@@ -52031,7 +52031,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM56:
     case OBJ_ID_EM7E: {
         range = 6.25f;
-        if (CoreSave.getGameLevel() < 2) {
+        if (CoreSave.getGameLevel() < GAME_LEVEL_2) {
             range = 4.0f;
         }
         if (m_TgtDistSq < range) {
@@ -52139,7 +52139,7 @@ int cEm00::setNextAttack() {
     switch (m_EmKind) {
     case OBJ_ID_EM14:
     case OBJ_ID_EM15:
-        if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f && CoreSave.getGameLevel() >= 2) {
+        if (m_TgtDistSq > 9.0f && m_TgtDistSq < 16.0f && CoreSave.getGameLevel() >= GAME_LEVEL_2) {
             if (!(irand() & 1)) {
                 setRno(this, R0_ACT, R1_ATTACK_FAR, 0, 0);
                 m_FarAttackWait = 300;
@@ -52162,12 +52162,12 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
             break;
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case GAME_LEVEL_2:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
+        case GAME_LEVEL_MAX:
             if (m_TgtDistSq > 12.25f && m_TgtDistSq < 225.0f) {
                 if (irand() % 3 == 0 || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
                     m_FarAttackWait = 300;
@@ -52197,10 +52197,10 @@ int cEm00::setNextAttack() {
             if (irand() % 3 == 0 || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 switch (CoreSave.getGameLevel()) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
+                case GAME_LEVEL_1:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
                 default:
                     if (irand() & 3) {
                         setRno(this, R0_ACT, R1_RUSH_TURN, 0, 0);
@@ -52216,7 +52216,7 @@ int cEm00::setNextAttack() {
                         }
                     }
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     if ((m_EmKind == OBJ_ID_EM50 || m_EmKind == OBJ_ID_EM51) && (irand() & 1)) {
                         if (m_EmKind == OBJ_ID_EM51 && (irand() & 3)) {
                             setRno(this, R0_ACT, R1_SHOOT, 0, 1);
@@ -52290,18 +52290,18 @@ int cEm00::setNextAttack() {
             if (m_TgtDistSq > 16.0f && m_TgtDistSq < 144.0f) {
                 u32 rate;
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                 default:
                     rate = 4;
                     break;
-                case 2:
+                case GAME_LEVEL_2:
                     rate = 8;
                     break;
-                case 3:
-                case 4:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
                     rate = 12;
                     break;
-                case 5:
+                case GAME_LEVEL_MAX:
                     rate = 16;
                     break;
                 }
@@ -52437,7 +52437,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM72:
     case OBJ_ID_EM73:
     case OBJ_ID_EM74:
-        if (m_TgtDistSq > 36.0f && m_TgtDistSq < 225.0f && CoreSave.getGameLevel() >= 2 && m_SpecialWait <= 0.0f) {
+        if (m_TgtDistSq > 36.0f && m_TgtDistSq < 225.0f && CoreSave.getGameLevel() >= GAME_LEVEL_2 && m_SpecialWait <= 0.0f) {
             if (!(irand() & 3) || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 setRno(this, R0_ACT, R1_SHOOT_STREAM, 0, 0);
@@ -52533,12 +52533,12 @@ int cEm00::setNextAttack() {
             if (!(irand() & 3) || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                     break;
-                case 2:
-                case 3:
-                case 4:
-                case 5:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
+                case GAME_LEVEL_MAX:
                     setRno(this, R0_ACT, R1_SHOOT, 0, 2);
                     setAttackWait(100, 30);
                     return 1;
@@ -52553,12 +52553,12 @@ int cEm00::setNextAttack() {
             if (!(irand() & 3) || (m_Flag2 & FLAG2_GOTO_PL_SIDE)) {
                 m_Flag2 &= ~FLAG2_GOTO_PL_SIDE;
                 switch (CoreSave.getGameLevel()) {
-                case 1:
+                case GAME_LEVEL_1:
                     break;
-                case 2:
-                case 3:
-                case 4:
-                case 5:
+                case GAME_LEVEL_2:
+                case GAME_LEVEL_3:
+                case GAME_LEVEL_4:
+                case GAME_LEVEL_MAX:
                     setRno(this, R0_ACT, R1_RUSH_SWELL, 0, 0);
                     setAttackWait(100, 30);
                     return 1;
@@ -52589,7 +52589,7 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM4C:
     case OBJ_ID_EM4D:
     case OBJ_ID_EM5A:
-        if ((m_EmKind == OBJ_ID_EM2C || m_EmKind == OBJ_ID_EM5A) && m_TgtDistSq > 6.25f && m_TgtDistSq < 12.25f && CoreSave.getGameLevel() >= 2) {
+        if ((m_EmKind == OBJ_ID_EM2C || m_EmKind == OBJ_ID_EM5A) && m_TgtDistSq > 6.25f && m_TgtDistSq < 12.25f && CoreSave.getGameLevel() >= GAME_LEVEL_2) {
             setRno(this, R0_ACT, R1_ATTACK_FAR, 0, 0);
             return 1;
         }
@@ -52709,18 +52709,18 @@ int cEm00::setNextAttack() {
     case OBJ_ID_EM09:
         if (m_TgtDistSq > 36.0f && m_TgtDistSq < 64.0f) {
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 angRange = PI / 6.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 angRange = PI / 4.0f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 angRange = PI / 3.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 angRange = PI / 2.0f;
                 break;
             }
@@ -52738,18 +52738,18 @@ int cEm00::setNextAttack() {
                 return 1;
             }
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 angRange = PI / 6.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 angRange = PI / 4.0f;
                 break;
-            case 3:
-            case 4:
+            case GAME_LEVEL_3:
+            case GAME_LEVEL_4:
                 angRange = PI / 3.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 angRange = PI / 2.0f;
                 break;
             }
@@ -52779,7 +52779,7 @@ int cEm00::ckTurnOrBlow(int a) {
     if (!(m_Flag2 & FLAG2_ROUTE)) {
         return 0;
     }
-    if (CoreSave.getGameLevel() < 5) {
+    if (CoreSave.getGameLevel() < GAME_LEVEL_MAX) {
         switch (m_EmKind) {
         default:
             if (m_PlayerAngAbs > 1.3089969f && (irand() & 1)) {
@@ -52931,9 +52931,9 @@ void cEm00::moveDizzyEffect() {
         if (!(m_Flag & FLAG_DIZZY_EFFECT)) {
             m_Flag |= FLAG_DIZZY_EFFECT;
             if (m_EmKind != OBJ_ID_EM23) {
-                SetEffectParts(eEffDataType_Core, eEffId_4, this, 4, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
+                SetEffectParts(eEffDataType_Core, eEffId_4, this, MAN_HEAD, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
             } else {
-                SetEffectParts(eEffDataType_Core, eEffId_4, this, 6, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
+                SetEffectParts(eEffDataType_Core, eEffId_4, this, PARTS_EM23_HEAD, 0.0f, 0.0f, 0.0f, 1.0f, EFFECT_NO_DIZZY);
             }
         }
     } else {
@@ -53606,7 +53606,7 @@ void cEm00::moveNeck() {
     f32 speed = PI / 16.0f;
     cParts *pParts;
     if (m_EmKind == OBJ_ID_EM6A) {
-        pParts = getBodyParts(16);
+        pParts = getBodyParts(PARTS_EM6A_HEAD);
         if (pParts) {
             pos = *pParts->m_pPos;
         }
@@ -53625,48 +53625,48 @@ void cEm00::moveNeck() {
     }
     switch (m_EmKind) {
     default:
-        pParts = getBodyParts(3);
+        pParts = getBodyParts(MAN_NECK);
         if (pParts) {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
             pParts->m_TurnY = m_LookAng * 0.5f;
         }
-        pParts = getBodyParts(4);
+        pParts = getBodyParts(MAN_HEAD);
         if (pParts) {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
             pParts->m_TurnY = m_LookAng * 0.5f;
         }
-        pParts = getBodyParts(26);
+        pParts = getBodyParts(MAN_HEAD_2);
         if (pParts) {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
             pParts->m_TurnY = 0.0f;
         }
         if (m_EmKind == OBJ_ID_EM56 || m_EmKind == OBJ_ID_EM7E) {
-            pParts = getBodyParts(29);
+            pParts = getBodyParts(PARTS_EM56_FACE_R1);
             if (pParts) {
                 bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
                 pParts->m_TurnY = 0.0f;
             }
-            pParts = getBodyParts(30);
+            pParts = getBodyParts(PARTS_EM56_FACE_R2);
             if (pParts) {
                 bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
                 pParts->m_TurnY = 0.0f;
             }
-            pParts = getBodyParts(31);
+            pParts = getBodyParts(PARTS_EM56_FACE_R3);
             if (pParts) {
                 bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
                 pParts->m_TurnY = 0.0f;
             }
-            pParts = getBodyParts(32);
+            pParts = getBodyParts(PARTS_EM56_FACE_L1);
             if (pParts) {
                 bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
                 pParts->m_TurnY = 0.0f;
             }
-            pParts = getBodyParts(33);
+            pParts = getBodyParts(PARTS_EM56_FACE_L2);
             if (pParts) {
                 bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
                 pParts->m_TurnY = 0.0f;
             }
-            pParts = getBodyParts(34);
+            pParts = getBodyParts(PARTS_EM56_FACE_L3);
             if (pParts) {
                 bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
                 pParts->m_TurnY = 0.0f;
@@ -53674,19 +53674,19 @@ void cEm00::moveNeck() {
         }
         break;
     case OBJ_ID_EM23:
-        pParts = getBodyParts(5);
+        pParts = getBodyParts(PARTS_EM23_NECK);
         if (pParts) {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
             pParts->m_TurnY = m_LookAng * 0.5f;
         }
-        pParts = getBodyParts(6);
+        pParts = getBodyParts(PARTS_EM23_HEAD);
         if (pParts) {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
             pParts->m_TurnY = m_LookAng * 0.5f;
         }
         break;
     case OBJ_ID_EM6A:
-        pParts = getBodyParts(16);
+        pParts = getBodyParts(PARTS_EM6A_HEAD);
         if (pParts) {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
             pParts->m_TurnY = m_LookAng;
@@ -53704,7 +53704,7 @@ void cEm00::moveEm64Look() {
 
         pos = *pPl->m_pPos;
         pos.y += 1.7f;
-        cParts *pParts = getParts(37);
+        cParts *pParts = getParts(PARTS_EM64_WEAK_POINT);
         if (pParts) {
             f32 back = Adjust_theta(m_Rot.y + PI);
 
@@ -53721,7 +53721,7 @@ void cEm00::moveEm64Look() {
 }
 
 void cEm00::moveEm22Swell() {
-    u8 partsNo[] = { 29, 30, 31, 32, 33, 34, 35 };
+    u8 partsNo[] = { PARTS_EM22_SWELL_BELLY, PARTS_EM22_SWELL_CHEST, PARTS_EM22_SWELL_ARM_R, PARTS_EM22_SWELL_ARM_L, PARTS_EM22_SWELL_WAIST, PARTS_EM22_SWELL_LEG_R, PARTS_EM22_SWELL_LEG_L };
 
     if (isKind(OBJ_ID_EM22)) {
         if (m_SwellTime) {
@@ -53770,7 +53770,7 @@ void cEm00::startShake() {
 }
 
 void cEm00::moveShake() {
-    cParts *pParts = getBodyParts(1);
+    cParts *pParts = getBodyParts(MAN_BELLY);
     if (pParts) {
         if (m_ShakeAng != 0.0f) {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
@@ -53780,7 +53780,7 @@ void cEm00::moveShake() {
             bitOff(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
         }
     }
-    pParts = getBodyParts(2);
+    pParts = getBodyParts(MAN_CHEST);
     if (pParts) {
         if (m_ShakeAng != 0.0f) {
             bitOn(pParts->m_PartsFlag, cParts::PARTS_TURN_Y);
@@ -53843,11 +53843,11 @@ void cEm00::createBomb(int hand) {
     switch (hand) {
     case 0:
     default:
-        parts = 10;
+        parts = MAN_HAND_R;
         pos.set(-0.1f, -0.2f, -0.05f);
         break;
     case 1:
-        parts = 16;
+        parts = MAN_HAND_L;
         pos.set(0.1f, -0.2f, -0.05f);
         break;
     }
@@ -53950,7 +53950,7 @@ void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
     }
     cVec pos;
     cVec rot;
-    int parts = 16;
+    int parts = MAN_HAND_L;
     switch (id) {
     case OBJ_ID_OM61:
     case OBJ_ID_OM62:
@@ -53995,9 +53995,9 @@ void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     case OBJ_ID_OM6D:
         if (!isKind(OBJ_ID_EM23)) {
-            parts = 16;
+            parts = MAN_HAND_L;
         } else {
-            parts = 12;
+            parts = PARTS_EM23_HAND_R;
         }
         pos.set(-0.5452f, -0.0683f, 0.6069f);
         rot.x = 0.4714501f;
@@ -54006,7 +54006,7 @@ void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     case OBJ_ID_OM77:
     case OBJ_ID_OM78:
-        parts = 16;
+        parts = MAN_HAND_L;
         pos.set(0.57f, -0.04f, 0.47f);
         rot.x = 0.0f;
         rot.y = PI / 4.0f;
@@ -54014,7 +54014,7 @@ void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     }
     if (m_EmKind == OBJ_ID_EM79) {
-        parts = 10;
+        parts = MAN_HAND_R;
         pos.x = -pos.x;
         rot.y = -rot.y;
     }
@@ -54024,17 +54024,17 @@ void cEm00::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         case OBJ_ID_EM1F:
             break;
         case OBJ_ID_EM23:
-            parts = 18;
+            parts = PARTS_EM23_HAND_L;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
         case OBJ_ID_EM79:
-            parts = 16;
+            parts = MAN_HAND_L;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
         default:
-            parts = 10;
+            parts = MAN_HAND_R;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
@@ -54073,26 +54073,26 @@ void cEm00::holdWeapon(cOmWeapon *pWeapon, int other) {
     int parts;
     switch (m_EmKind) {
     default:
-        parts = 10;
+        parts = MAN_HAND_R;
         pos.set(-0.28f, -0.035f, 0.185f);
         rot.x = 0.0f;
         rot.y = -PI / 4.0f;
         rot.z = 0.0f;
         if (other) {
-            parts = 16;
+            parts = MAN_HAND_L;
             pos.x = 0.28f;
             rot.y = PI / 4.0f;
         }
         break;
     case OBJ_ID_EM25:
     case OBJ_ID_EM4D:
-        parts = 10;
+        parts = MAN_HAND_R;
         pos.set(-0.08f, -0.03f, 0.0f);
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         if (other) {
-            parts = 16;
+            parts = MAN_HAND_L;
             pos.x = 0.08f;
             rot.z = PI;
         }
@@ -54109,79 +54109,79 @@ void cEm00::attachWeapon(cOmWeapon *pWeapon, int place) {
     cVec rot;
     int parts;
     switch (place) {
-    case 0:
+    case PLACE_BOOMERANG_BACK:
     default:
-        parts = 2;
+        parts = MAN_CHEST;
         pos.set(-0.36f, 0.43f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
         rot.z = RAD(40.0f);
         break;
-    case 1:
-        parts = 16;
+    case PLACE_BOOMERANG_HAND:
+        parts = MAN_HAND_L;
         pos.set(0.71f, -0.044f, -0.054f);
         rot.x = 0.0f;
         rot.y = -PI / 6.0f;
         rot.z = 0.0f;
         break;
-    case 2:
-        parts = 4;
+    case PLACE_HAT_HEAD:
+        parts = MAN_HEAD;
         pos.set(0.0f, 0.0975f, 0.019f);
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 3:
-        parts = 10;
+    case PLACE_HAT_HAND:
+        parts = MAN_HAND_R;
         pos.set(-0.2f, -0.1f, 0.08f);
         rot.x = 0.0f;
         rot.y = RAD(155.0f);
         rot.z = RAD(40.0f);
         break;
-    case 4:
+    case PLACE_HEAD:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = 4;
+        parts = MAN_HEAD;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 5:
+    case PLACE_CHEST:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = 2;
+        parts = MAN_CHEST;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 6:
+    case PLACE_HEAD_2:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = 4;
+        parts = MAN_HEAD;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 7:
+    case PLACE_CHEST_2:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = 2;
+        parts = MAN_CHEST;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case 8:
-        parts = 2;
+    case PLACE_BACK:
+        parts = MAN_CHEST;
         pos.set(0.01f, 0.15f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
         rot.z = RAD(35.0f);
         break;
-    case 9:
-        parts = 16;
+    case PLACE_HAND:
+        parts = MAN_HAND_L;
         pos.set(0.435f, -0.037f, 0.297f);
         rot.x = 0.0f;
         rot.y = -PI / 4.0f;
         rot.z = -PI;
         break;
-    case 10:
-        parts = 16;
+    case PLACE_OM7F_HAND:
+        parts = MAN_HAND_L;
         pos.set(0.1f, -0.027f, 0.01f);
         rot.x = 0.0f;
         rot.y = PI / 2.0f;
@@ -54221,7 +54221,7 @@ void cEm00::throwWeapon(cOmWeapon *pWeapon, eObjId id, int parts) {
     pos.z += fRand1_1() * 0.2f;
     speed = pos - *pParts->m_pPos;
     speed = speed.normalize();
-    if (CoreSave.getGameLevel() == 5) {
+    if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
         speed *= 0.9f;
     } else {
         speed *= 0.6f;
@@ -54365,7 +54365,7 @@ void cEm00::shootHoming(cOmWeapon *pWeapon) {
     if (pWeapon == 0) {
         return;
     }
-    cParts *pParts = getParts(8);
+    cParts *pParts = getParts(MAN_ELBOW_R);
     if (pParts == 0) {
         return;
     }
@@ -54414,7 +54414,7 @@ void cEm00::shootHoming2(cOmWeapon *pWeapon) {
     if (pWeapon == 0) {
         return;
     }
-    cParts *pParts = getParts(10);
+    cParts *pParts = getParts(MAN_HAND_R);
     if (pParts == 0) {
         return;
     }
@@ -54455,7 +54455,7 @@ void cEm00::shoot(int type, u32 no) {
         case 0:
         default:
             speed.z = 0.8f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.2f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54479,22 +54479,22 @@ void cEm00::shoot(int type, u32 no) {
         case 2:
         case 3: {
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
-            parts = 10;
+            parts = MAN_HAND_R;
             if (type == 2) {
-                parts = 10;
+                parts = MAN_HAND_R;
             }
             if (type == 3) {
-                parts = 16;
+                parts = MAN_HAND_L;
             }
             if (m_IsMirror) {
                 if (type == 2) {
-                    parts = 16;
+                    parts = MAN_HAND_L;
                 }
                 if (type == 3) {
-                    parts = 10;
+                    parts = MAN_HAND_R;
                 }
             }
             cParts *pParts = getParts(parts);
@@ -54517,7 +54517,7 @@ void cEm00::shoot(int type, u32 no) {
         }
         case 4:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54530,7 +54530,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 5: {
             speed.z = 0.8f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.0f;
             }
             parts = m_IsMirror ? 16 : 10;
@@ -54571,10 +54571,10 @@ void cEm00::shoot(int type, u32 no) {
         }
         case 6: {
             speed.z = 0.8f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.0f;
             }
-            parts = 4;
+            parts = MAN_HEAD;
             cParts *pParts = getParts(parts);
             if (pParts) {
                 pos = *pParts->m_pPos;
@@ -54620,7 +54620,7 @@ void cEm00::shoot(int type, u32 no) {
                     pos *= pParts->m_Mtx;
                 }
             }
-            speed.z = CoreSave.getGameLevel() == 5 ? 1.0f : 0.8f;
+            speed.z = CoreSave.getGameLevel() == GAME_LEVEL_MAX ? 1.0f : 0.8f;
             switch (no) {
             case 0:
             default:
@@ -54646,10 +54646,10 @@ void cEm00::shoot(int type, u32 no) {
         }
         case 8: {
             speed.z = 0.8f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.0f;
             }
-            parts = 4;
+            parts = MAN_HEAD;
             cParts *pParts = getParts(parts);
             if (pParts) {
                 pos = *pParts->m_pPos;
@@ -54669,7 +54669,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         }
         case 9: {
-            cParts *pParts = getParts(31);
+            cParts *pParts = getParts(PARTS_EM0D_GUN);
             if (pParts) {
                 pos = *pParts->m_pPos;
             } else {
@@ -54682,7 +54682,7 @@ void cEm00::shoot(int type, u32 no) {
             vec.y += 1.6f;
             vec = vec - pos;
             speed = vec.normalize();
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed *= 0.8f;
             } else {
                 speed *= 0.5f;
@@ -54692,7 +54692,7 @@ void cEm00::shoot(int type, u32 no) {
         }
         case 10:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54705,7 +54705,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 11:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54718,7 +54718,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 12:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             speed.z += fRand1_1() * 0.1f;
@@ -54736,7 +54736,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 13:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             speed.z += fRand1_1() * 0.1f;
@@ -54751,7 +54751,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 14:
             speed.z = 0.8f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.0f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54776,7 +54776,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 15:
             speed.z = 0.8f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.0f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54806,7 +54806,7 @@ void cEm00::shoot(int type, u32 no) {
             target.z += fRand1_1();
             vec = target - pos;
             speed = vec.normalize();
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed *= 0.5f;
             } else {
                 speed *= 0.3f;
@@ -54840,7 +54840,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 18:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             speed.z += fRand1_1() * 0.1f;
@@ -54856,7 +54856,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 19:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             speed.z += fRand1_1() * 0.1f;
@@ -54886,7 +54886,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 20:
             speed.z = 0.8f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.0f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54924,7 +54924,7 @@ void cEm00::shoot(int type, u32 no) {
             MtxInitRotVec(mtx, rot, 0);
             speed.z = 0.5f;
             speed *= mtx;
-            cParts *pParts = getParts(6);
+            cParts *pParts = getParts(PARTS_EM23_HEAD);
             if (pParts) {
                 pos = *pParts->m_pPos;
             } else {
@@ -54936,7 +54936,7 @@ void cEm00::shoot(int type, u32 no) {
         }
         case 22:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54959,7 +54959,7 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 24:
             speed.z = 0.5f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 0.8f;
             }
             MtxInitRotY(mtx, m_Rot.y);
@@ -54972,13 +54972,13 @@ void cEm00::shoot(int type, u32 no) {
             break;
         case 25: {
             speed.z = 1.2f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.5f;
             }
             pos = *m_pPos;
             pos.y = pPl->m_pPos->y;
-            cParts *pParts = getParts(9);
-            cParts *pPartsB = getParts(14);
+            cParts *pParts = getParts(PARTS_EM6A_HAND_R);
+            cParts *pPartsB = getParts(PARTS_EM6A_HAND_L);
             if (pParts && pPartsB) {
                 pos = (*pParts->m_pPos + *pPartsB->m_pPos) * 0.5f;
                 pos.y = pPl->m_pPos->y;
@@ -55020,13 +55020,13 @@ void cEm00::shoot(int type, u32 no) {
         }
         case 26: {
             speed.z = 0.8f;
-            if (CoreSave.getGameLevel() == 5) {
+            if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
                 speed.z = 1.0f;
             }
             pos = *m_pPos;
             pos.y = pPl->m_pPos->y;
-            cParts *pParts = getParts(9);
-            cParts *pPartsB = getParts(14);
+            cParts *pParts = getParts(PARTS_EM6A_HAND_R);
+            cParts *pPartsB = getParts(PARTS_EM6A_HAND_L);
             if (pParts && pPartsB) {
                 pos = (*pParts->m_pPos + *pPartsB->m_pPos) * 0.5f;
                 pos.y = pPl->m_pPos->y;
@@ -55126,7 +55126,7 @@ void cEm00::createGroundBlow(int part, int isOther) {
             Snd.SeCall(SE_BLK_2, 291, pos, 0, 0);
             break;
         case 1:
-            pParts = getParts(16);
+            pParts = getParts(PARTS_EM6A_HEAD);
             if (pParts) {
                 pos = *pParts->m_pPos;
                 ang = Adjust_theta(ang + m_LookAng);
@@ -55151,7 +55151,7 @@ void cEm00::createGroundBlow(int part, int isOther) {
             break;
         case 3:
             if (isOther) {
-                pParts = getParts(28);
+                pParts = getParts(PARTS_EM6A_BACK_HAND_L);
                 if (pParts) {
                     place.x = 0.0f;
                     place.y = 0.3f;
@@ -55159,7 +55159,7 @@ void cEm00::createGroundBlow(int part, int isOther) {
                     pos = pParts->m_Mtx * place;
                 }
             } else {
-                pParts = getParts(22);
+                pParts = getParts(PARTS_EM6A_BACK_HAND_R);
                 if (pParts) {
                     place.x = 0.0f;
                     place.y = 0.3f;
@@ -55184,11 +55184,11 @@ void cEm00::createGroundBlow(int part, int isOther) {
             type = OMBE_TYPE_38;
             break;
         case 5:
-            pParts = getParts(9);
+            pParts = getParts(PARTS_EM6A_HAND_R);
             if (pParts) {
                 pos = *pParts->m_pPos;
             }
-            pParts = getParts(14);
+            pParts = getParts(PARTS_EM6A_HAND_L);
             if (pParts) {
                 pos = pos * 0.5f + *pParts->m_pPos * 0.5f;
             }
@@ -55196,11 +55196,11 @@ void cEm00::createGroundBlow(int part, int isOther) {
             pos.y = pPl->m_pPos->y;
             break;
         case 6:
-            pParts = getParts(9);
+            pParts = getParts(PARTS_EM6A_HAND_R);
             if (pParts) {
                 pos = *pParts->m_pPos;
             }
-            cParts *pParts2 = getParts(14);
+            cParts *pParts2 = getParts(PARTS_EM6A_HAND_L);
             if (pParts2) {
                 pos = pos * 0.5f + *pParts2->m_pPos * 0.5f;
             }
@@ -55538,20 +55538,20 @@ void cEm00::startAnger(int force) {
             break;
         }
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_AngerTime = 150;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_AngerTime = 150;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_AngerTime = 300;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_AngerTime = 300;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_AngerTime = 300;
             break;
         }
@@ -55562,16 +55562,16 @@ void cEm00::startAnger(int force) {
 
 void cEm00::setAttackWait(int wait, int waitAll) {
     switch (CoreSave.getGameLevel()) {
-    case 1:
-    case 2:
+    case GAME_LEVEL_1:
+    case GAME_LEVEL_2:
     default:
         wait /= 2;
         break;
-    case 3:
-    case 4:
+    case GAME_LEVEL_3:
+    case GAME_LEVEL_4:
         wait /= 4;
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         wait = 0;
         break;
     }
@@ -55580,16 +55580,16 @@ void cEm00::setAttackWait(int wait, int waitAll) {
     }
     m_AttackWait = wait;
     switch (CoreSave.getGameLevel()) {
-    case 1:
-    case 2:
+    case GAME_LEVEL_1:
+    case GAME_LEVEL_2:
     default:
         waitAll /= 2;
         break;
-    case 3:
-    case 4:
+    case GAME_LEVEL_3:
+    case GAME_LEVEL_4:
         waitAll /= 4;
         break;
-    case 5:
+    case GAME_LEVEL_MAX:
         waitAll = 0;
         break;
     }
@@ -55752,8 +55752,8 @@ void cEm00::moveSwing() {
     case OBJ_ID_EM50:
     case OBJ_ID_EM51: {
         swing = pull = 0.0f;
-        cParts *pFrom = getParts(8);
-        cParts *pTo = getParts(10);
+        cParts *pFrom = getParts(MAN_ELBOW_R);
+        cParts *pTo = getParts(MAN_HAND_R);
         if (pFrom && pTo) {
             cVec dir;
 
@@ -55783,8 +55783,8 @@ void cEm00::moveSwing() {
     }
         {
             swing = pull = 0.0f;
-            cParts *pFrom = getParts(14);
-            cParts *pTo = getParts(16);
+            cParts *pFrom = getParts(MAN_ELBOW_L);
+            cParts *pTo = getParts(MAN_HAND_L);
             if (pFrom && pTo) {
                 cVec dir;
 
@@ -55814,8 +55814,8 @@ void cEm00::moveSwing() {
         }
         {
             swing = pull = 0.0f;
-            cParts *pFrom = getParts(7);
-            cParts *pTo = getParts(8);
+            cParts *pFrom = getParts(MAN_SHOULDER_R);
+            cParts *pTo = getParts(MAN_ELBOW_R);
             if (pFrom && pTo) {
                 cVec dir;
 
@@ -55843,8 +55843,8 @@ void cEm00::moveSwing() {
         }
         {
             swing = pull = 0.0f;
-            cParts *pFrom = getParts(13);
-            cParts *pTo = getParts(14);
+            cParts *pFrom = getParts(MAN_SHOULDER_L);
+            cParts *pTo = getParts(MAN_ELBOW_L);
             if (pFrom && pTo) {
                 cVec dir;
 
@@ -55936,7 +55936,7 @@ void cEm00::moveHang() {
     case OBJ_ID_EM4E:
     case OBJ_ID_EM52:
     case OBJ_ID_EM5A: {
-        cParts *pParts = getParts(29);
+        cParts *pParts = getParts(MAN_BUST);
         if (pParts) {
             cMatrix inv;
             cVec dir;
@@ -56011,7 +56011,7 @@ void cEm00::setNextAfterAttack() {
         return;
     }
     if (m_IsAttackHit) {
-        if (CoreSave.getGameLevel() >= 3 && (irand() & 1)) {
+        if (CoreSave.getGameLevel() >= GAME_LEVEL_3 && (irand() & 1)) {
             m_IsAttackHit = 0;
         }
         if (m_AngerTime) {
@@ -56037,7 +56037,7 @@ void cEm00::setNextAfterAttack() {
                 setRno(this, R0_ACT, R1_TAUNT, 0, 0);
                 return;
             }
-            if (CoreSave.getGameLevel() >= 3) {
+            if (CoreSave.getGameLevel() >= GAME_LEVEL_3) {
                 setRno(this, R0_ACT, R1_VANISH, 0, R3_VANISH_AWAY);
                 return;
             }
@@ -56337,7 +56337,7 @@ void cEm00::setBackActBtn() {
 }
 
 void cEm00::setFrontActBtn() {
-    cParts *pParts = getParts(4);
+    cParts *pParts = getParts(MAN_HEAD);
     pl00 *pPl = (pl00 *)Getplayer();
 
     if (pPl->m_MutekiTime > 0.0f) {
@@ -56447,10 +56447,10 @@ void cEm00::getHitPos(cVec *pOut) {
             break;
         }
     } else {
-        *pOut = *getParts(4)->m_pPos;
+        *pOut = *getParts(MAN_HEAD)->m_pPos;
     }
     if (m_pDamageTake->m_DamageNo == DAMAGE_NO_FLAT || m_pDamageTake->m_DamageNo == DAMAGE_NO_LYING) {
-        *pOut = *pPl->getParts(20)->m_pPos;
+        *pOut = *pPl->getParts(MAN_FOOT_R)->m_pPos;
     }
 }
 
@@ -56497,28 +56497,28 @@ void cEm00::setDamageEffect() {
             switch (irand() & 7) {
             case 0:
             default:
-                pParts = getParts(1);
+                pParts = getParts(MAN_BELLY);
                 break;
             case 1:
-                pParts = getParts(2);
+                pParts = getParts(MAN_CHEST);
                 break;
             case 2:
-                pParts = getParts(3);
+                pParts = getParts(MAN_NECK);
                 break;
             case 3:
-                pParts = getParts(4);
+                pParts = getParts(MAN_HEAD);
                 break;
             case 4:
-                pParts = getParts(9);
+                pParts = getParts(MAN_FOREARM_R);
                 break;
             case 5:
-                pParts = getParts(15);
+                pParts = getParts(MAN_FOREARM_L);
                 break;
             case 6:
-                pParts = getParts(18);
+                pParts = getParts(MAN_HIP_R);
                 break;
             case 7:
-                pParts = getParts(22);
+                pParts = getParts(MAN_HIP_L);
                 break;
             }
             if (pParts == 0) {
@@ -57173,18 +57173,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM03:
     default:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 50;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 60;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 100;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 150;
             break;
         }
@@ -57207,18 +57207,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM5A:
     case OBJ_ID_EM5B:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 200;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 250;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 400;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 600;
             break;
         }
@@ -57227,18 +57227,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM10:
     case OBJ_ID_EM26:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 30;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 40;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 60;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 90;
             break;
         }
@@ -57252,18 +57252,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM47:
     case OBJ_ID_EM4F:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 100;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 120;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 200;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 300;
             break;
         }
@@ -57274,18 +57274,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM24:
     case OBJ_ID_EM41:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 100;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 120;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 200;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 300;
             break;
         }
@@ -57294,18 +57294,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM51:
     case OBJ_ID_EM52:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 2000;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 2400;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 3000;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 4000;
             break;
         }
@@ -57315,18 +57315,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM65:
     case OBJ_ID_EM6A:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 4000;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 4800;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 6000;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 8000;
             break;
         }
@@ -57342,18 +57342,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM4D:
     case OBJ_ID_EM4E:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 50;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 60;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 100;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 150;
             break;
         }
@@ -57361,18 +57361,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM14:
     case OBJ_ID_EM15:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 750;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 900;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 1500;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 2250;
             break;
         }
@@ -57381,18 +57381,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM0B:
     case OBJ_ID_EM1C:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 2000;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 2500;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 3000;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 4000;
             break;
         }
@@ -57404,18 +57404,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM22:
     case OBJ_ID_EM23:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 500;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 600;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 1000;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 1500;
             break;
         }
@@ -57423,18 +57423,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM75:
     case OBJ_ID_EM76:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 2000;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 2500;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 3000;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 4000;
             break;
         }
@@ -57442,18 +57442,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM78:
     case OBJ_ID_EM79:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 2000;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 2500;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 3000;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 4000;
             break;
         }
@@ -57470,18 +57470,18 @@ void cEm00::func_00273230() {
     case OBJ_ID_EM74:
     case OBJ_ID_EM7E:
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             value = 2000;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             value = 2500;
             break;
-        case 3:
-        case 4:
+        case GAME_LEVEL_3:
+        case GAME_LEVEL_4:
             value = 3000;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             value = 4000;
             break;
         }
@@ -57534,12 +57534,12 @@ void cEm00::moveBoomerang() {
                 return;
             }
             if (capVu0MagnitudeSqXZ(*m_pAttachWeapon->m_pPos, *m_pPos) < 0.6f * 0.6f) {
-                attachWeapon(m_pAttachWeapon, 0);
+                attachWeapon(m_pAttachWeapon, PLACE_BOOMERANG_BACK);
             }
         } else if (m_Flag & FLAG_BOOMERANG_HAND) {
-            attachWeapon(m_pAttachWeapon, 1);
+            attachWeapon(m_pAttachWeapon, PLACE_BOOMERANG_HAND);
         } else {
-            attachWeapon(m_pAttachWeapon, 0);
+            attachWeapon(m_pAttachWeapon, PLACE_BOOMERANG_BACK);
         }
         break;
     case OBJ_ID_EM2F: {
@@ -57547,14 +57547,14 @@ void cEm00::moveBoomerang() {
         if (m_pAttachWeapon->isBoomerang()) {
             if (!(m_Rno0 == R0_ACT && m_Rno1 == R1_THROW_BOOMERANG)) {
                 if (capVu0MagnitudeSqXZ(*m_pAttachWeapon->m_pPos, *m_pPos) < 0.6f * 0.6f) {
-                    attachWeapon(m_pAttachWeapon, 2);
+                    attachWeapon(m_pAttachWeapon, PLACE_HAT_HEAD);
                 }
             }
         } else if (m_Flag & FLAG_BOOMERANG_HAND) {
-            attachWeapon(m_pAttachWeapon, 3);
+            attachWeapon(m_pAttachWeapon, PLACE_HAT_HAND);
         } else {
             big = 0;
-            attachWeapon(m_pAttachWeapon, 2);
+            attachWeapon(m_pAttachWeapon, PLACE_HAT_HEAD);
         }
         cParts *pParts = m_pAttachWeapon->getParts(1);
         if (pParts) {
@@ -57847,24 +57847,24 @@ void cEm00::setGuard(u8 a) {
         switch (m_EmKind) {
         default:
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_GuardTime = 40.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_GuardTime = 30.0f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_GuardTime = 20.0f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_GuardTime = 20.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_GuardTime = 15.0f;
                 break;
             }
-            if (CoreSave.getGameLevel() < 5) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_MAX) {
                 m_GuardTime += fRand0_1() * 4.0f;
             }
             break;
@@ -57906,24 +57906,24 @@ void cEm00::setGuard(u8 a) {
         case OBJ_ID_EM76:
         case OBJ_ID_EM7E:
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_GuardTime = 10.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_GuardTime = 8.0f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_GuardTime = 6.0f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_GuardTime = 6.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_GuardTime = 5.0f;
                 break;
             }
-            if (CoreSave.getGameLevel() < 5) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_MAX) {
                 m_GuardTime += fRand0_1() * 4.0f;
             }
             break;
@@ -57952,24 +57952,24 @@ void cEm00::setGuard(u8 a) {
         case OBJ_ID_EM4D:
         case OBJ_ID_EM5A:
             switch (CoreSave.getGameLevel()) {
-            case 1:
+            case GAME_LEVEL_1:
             default:
                 m_GuardTime = 15.0f;
                 break;
-            case 2:
+            case GAME_LEVEL_2:
                 m_GuardTime = 13.0f;
                 break;
-            case 3:
+            case GAME_LEVEL_3:
                 m_GuardTime = 12.0f;
                 break;
-            case 4:
+            case GAME_LEVEL_4:
                 m_GuardTime = 12.0f;
                 break;
-            case 5:
+            case GAME_LEVEL_MAX:
                 m_GuardTime = 10.0f;
                 break;
             }
-            if (CoreSave.getGameLevel() < 5) {
+            if (CoreSave.getGameLevel() < GAME_LEVEL_MAX) {
                 m_GuardTime += fRand0_1() * 4.0f;
             }
             break;
@@ -58258,7 +58258,7 @@ void cEm00::callVoice() {
 
 void cEm00::turnPartsToPlayer() {
     if (isKind(OBJ_ID_EM0D)) {
-        cParts *pParts = getParts(31);
+        cParts *pParts = getParts(PARTS_EM0D_GUN);
         if (pParts) {
             if (m_Flag2 & FLAG2_TURN_PARTS) {
                 cVec dir;
@@ -58617,14 +58617,14 @@ cVec *cEm00::getLockOnPos() {
     m_LockOnPos = *m_pPos;
     switch (m_EmKind) {
     case OBJ_ID_EM64: {
-        pParts = getBodyParts(4);
+        pParts = getBodyParts(PARTS_EM64_NECK);
         f32 distSq = m_TgtDistSq;
         if (pParts) {
             distSq = capVu0MagnitudeSqXZ(*pPl->m_pPos, *pParts->m_pPos);
             m_LockOnPos = *pParts->m_pPos;
             m_LockOnPos.y = m_pPos->y;
         }
-        pParts = getBodyParts(37);
+        pParts = getBodyParts(PARTS_EM64_WEAK_POINT);
         if (pParts) {
             if (capVu0MagnitudeSqXZ(*pPl->m_pPos, *pParts->m_pPos) < distSq) {
                 m_LockOnPos = *pParts->m_pPos;
@@ -58634,7 +58634,7 @@ cVec *cEm00::getLockOnPos() {
         break;
     }
     case OBJ_ID_EM65: {
-        pParts = getBodyParts(2);
+        pParts = getBodyParts(PARTS_EM65_FRONT);
         if (pParts) {
             m_LockOnPos = *pParts->m_pPos;
             m_LockOnPos.y = m_pPos->y;
@@ -58651,7 +58651,7 @@ cVec *cEm00::getLockOnPos() {
         break;
     }
     case OBJ_ID_EM6A: {
-        pParts = getBodyParts(16);
+        pParts = getBodyParts(PARTS_EM6A_HEAD);
         if (pParts) {
             pos.set(0.0f, 0.2f, 0.0f);
             pos *= pParts->m_Mtx;
@@ -58660,7 +58660,7 @@ cVec *cEm00::getLockOnPos() {
             capVu0MagnitudeSqXZ(*pPl->m_pPos, pos);
         }
         if (m_Flag & FLAG_ARENA_DOWN) {
-            pParts = getBodyParts(9);
+            pParts = getBodyParts(PARTS_EM6A_HAND_R);
             if (pParts) {
                 pos.set(0.0f, 0.1f, 0.0f);
                 pos *= pParts->m_Mtx;
@@ -58669,7 +58669,7 @@ cVec *cEm00::getLockOnPos() {
             }
         }
         if (m_Flag & FLAG_ARENA_DOWN2) {
-            pParts = getBodyParts(14);
+            pParts = getBodyParts(PARTS_EM6A_HAND_L);
             if (pParts) {
                 pos.set(0.0f, 0.1f, 0.0f);
                 pos *= pParts->m_Mtx;
@@ -58707,9 +58707,9 @@ void cEm00::setEm65Collision() {
         g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, -0.8f), 1.0f);
         g_CollSolidManage.CreateSphere(this, m_Mtx, cVec(0.0f, 0.5f, -1.4f), 1.0f);
         m_pDamageTake = g_DmgManage.CreateDamageTake(this, DMG_KIND_1);
-        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(2)->m_Mtx, cVec(0.0f, -0.3f, 0.0f), m_Scale.z * 0.7f);
-        m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(19)->m_Mtx, cVec(0.0f, -0.3f, 0.4f), m_Scale.z * 0.8f);
-        m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(32)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.7f);
+        m_DamageTakeColl[0] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_FRONT)->m_Mtx, cVec(0.0f, -0.3f, 0.0f), m_Scale.z * 0.7f);
+        m_DamageTakeColl[1] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_TAIL_1)->m_Mtx, cVec(0.0f, -0.3f, 0.4f), m_Scale.z * 0.8f);
+        m_DamageTakeColl[2] = m_pDamageTake->AddDamageCollSphere(getParts(PARTS_EM65_TAIL_3)->m_Mtx, cVec(0.0f, 0.0f, 0.0f), m_Scale.z * 0.7f);
         m_DamageTakeColl[3] = -1;
         m_DamageTakeColl[4] = -1;
     }
@@ -58733,20 +58733,20 @@ void cEm00::offSunglass(bool a) {
         m_SunglassWait = 0.0f;
         m_SunglassOffTime = 300.0f;
         switch (CoreSave.getGameLevel()) {
-        case 1:
+        case GAME_LEVEL_1:
         default:
             m_SunglassOffTime = 300.0f;
             break;
-        case 2:
+        case GAME_LEVEL_2:
             m_SunglassOffTime = 450.0f;
             break;
-        case 3:
+        case GAME_LEVEL_3:
             m_SunglassOffTime = 600.0f;
             break;
-        case 4:
+        case GAME_LEVEL_4:
             m_SunglassOffTime = 600.0f;
             break;
-        case 5:
+        case GAME_LEVEL_MAX:
             m_SunglassOffTime = 600.0f;
             break;
         }
@@ -58864,14 +58864,14 @@ void cEm00::fadeEm6a() {
             cVec pos;
             pos = CamWork()->m_Pos;
             int isNear = 0;
-            cParts *pParts = getParts(16);
+            cParts *pParts = getParts(PARTS_EM6A_HEAD);
             if (pParts) {
                 if (capVu0MagnitudeSqXZ(*pParts->m_pPos, pos) < 8.0f * 8.0f) {
                     isNear = 1;
                 }
             }
             if (m_Flag & FLAG_ARENA_DOWN) {
-                pParts = getParts(9);
+                pParts = getParts(PARTS_EM6A_HAND_R);
                 if (pParts) {
                     if (capVu0MagnitudeSqXZ(*pParts->m_pPos, pos) < 6.0f * 6.0f) {
                         isNear = 1;

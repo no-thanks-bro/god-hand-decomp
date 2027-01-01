@@ -14,6 +14,7 @@
 #include "libvu0.h"
 #include "pl00.h"
 #include "bit.h"
+#include "manParts.h"
 #include "Sys.h"
 
 cEmBase::cEmBase() : field_0x610(0) {
@@ -106,7 +107,7 @@ void cEmBase::Trans_Extra() {
     }
     cVec pos;
     pos.x = getWorldTranslation().x;
-    pos.y = getParts(4)->getWorldTranslation().y;
+    pos.y = getParts(MAN_HEAD)->getWorldTranslation().y;
     pos.z = getWorldTranslation().z;
     if ((m_HpBarFlag & HPBAR_POS_SET) == 0) {
         switch (m_EmKind) {

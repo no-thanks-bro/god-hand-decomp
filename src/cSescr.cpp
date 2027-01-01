@@ -451,7 +451,7 @@ void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq) {
                     cParts *pParts = 0;
                     if (getObjId(obj) >= OBJ_ID_EM && getObjId(obj) < OBJ_ID_OM) {
                         if (((cGameObj *)obj)->m_EmKind == OBJ_ID_EM6A) {
-                            cParts *p = obj->getParts(16);
+                            cParts *p = obj->getParts(cEm00::PARTS_EM6A_HEAD);
                             pParts = p;
                         }
                         if (blk == SE_BLK_0 || blk == SE_BLK_2) {

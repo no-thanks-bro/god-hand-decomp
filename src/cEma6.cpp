@@ -2,6 +2,7 @@
 #include "cEma6.h"
 #include "Sys.h"
 #include "bit.h"
+#include "cEm00.h"
 #include "cEm53.h"
 #include "cEm57.h"
 #include "cEm7a.h"
@@ -387,26 +388,26 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         break;
     case OBJ_ID_EM08:
         m_pWeaponBack = createWeapon(OBJ_ID_OM67);
-        attachWeapon(m_pWeaponBack, PLACE_BOOMERANG_BACK);
+        attachWeapon(m_pWeaponBack, cEm00::PLACE_BOOMERANG_BACK);
         break;
     case OBJ_ID_EM1E:
         m_pWeaponBack = createWeapon(OBJ_ID_OM6C);
-        attachWeapon(m_pWeaponBack, PLACE_HAT_HEAD);
+        attachWeapon(m_pWeaponBack, cEm00::PLACE_HAT_HEAD);
         break;
     case OBJ_ID_EM2F:
         m_pWeaponBack = createWeapon(OBJ_ID_OM70);
-        attachWeapon(m_pWeaponBack, PLACE_HAT_HEAD);
+        attachWeapon(m_pWeaponBack, cEm00::PLACE_HAT_HEAD);
         break;
     case OBJ_ID_EM17:
         m_pWeaponBody = createWeapon(OBJ_ID_OM6F);
-        attachWeapon(m_pWeaponBody, PLACE_CHEST);
+        attachWeapon(m_pWeaponBody, cEm00::PLACE_CHEST);
         if (m_pWeaponBody) {
             m_pWeaponBody->setActB0();
         }
         break;
     case OBJ_ID_EM13:
         m_pWeaponBody = createWeapon(OBJ_ID_OM7A);
-        attachWeapon(m_pWeaponBody, PLACE_CHEST);
+        attachWeapon(m_pWeaponBody, cEm00::PLACE_CHEST);
         if (m_pWeaponBody) {
             m_pWeaponBody->setActB0();
         }
@@ -414,7 +415,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
     }
     if (m_Set.m_Flag & SET_FLAG_OM7F) {
         m_pWeaponBack = createWeapon(OBJ_ID_OM7F);
-        attachWeapon(m_pWeaponBack, PLACE_OM7F_HAND);
+        attachWeapon(m_pWeaponBack, cEm00::PLACE_OM7F_HAND);
     }
     m_pWeaponLoop = 0;
     if (m_Set.m_Flag & SET_FLAG_OM69) {
@@ -426,7 +427,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_pPl01 = (pl01 *)CreateObj(OBJ_ID_PL01, OBJ_ID_NONE);
         if (m_pPl01) {
             if (m_pPl01->Initialize()) {
-                m_pPl01->SetParent(this, PARTS_WAIST);
+                m_pPl01->SetParent(this, MAN_WAIST);
                 m_pPl01->m_IdFlag &= ~ID_FLAG_PL;
                 m_pPl01->m_IdFlag |= ID_FLAG_EM;
             } else {
@@ -439,7 +440,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_pEm7a = (cEm7a *)CreateObj(OBJ_ID_EM7A, OBJ_ID_NONE);
         if (m_pEm7a) {
             if (m_pEm7a->Initialize()) {
-                m_pEm7a->SetParent(this, PARTS_CHEST);
+                m_pEm7a->SetParent(this, MAN_CHEST);
             } else {
                 m_pEm7a = 0;
             }
@@ -450,7 +451,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         m_pEm53 = (cEm53 *)CreateObj(OBJ_ID_EM53, OBJ_ID_NONE);
         if (m_pEm53) {
             if (m_pEm53->Initialize()) {
-                m_pEm53->SetParent(this, PARTS_CHEST);
+                m_pEm53->SetParent(this, MAN_CHEST);
             } else {
                 m_pEm53 = 0;
             }
@@ -465,7 +466,7 @@ int cEma6::setup(const SET_EM_DATA *pSet, cEmBase *pParent) {
         }
         if (m_pEm57) {
             if (m_pEm57->Initialize()) {
-                m_pEm57->SetParent(this, PARTS_WAIST);
+                m_pEm57->SetParent(this, MAN_WAIST);
             } else {
                 m_pEm57 = 0;
             }
@@ -959,7 +960,7 @@ void cEma6::moveHang() {
     case OBJ_ID_EM4D:
     case OBJ_ID_EM4E:
     case OBJ_ID_EM52: {
-        cParts *pParts = getParts(PARTS_HANG);
+        cParts *pParts = getParts(MAN_BUST);
         if (pParts) {
             cMatrix inv;
             cVec dir;
@@ -1121,7 +1122,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
     }
     cVec pos;
     cVec rot;
-    int parts = PARTS_HAND_R;
+    int parts = MAN_HAND_L;
     switch (id) {
     case OBJ_ID_OM61:
     case OBJ_ID_OM62:
@@ -1166,9 +1167,9 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     case OBJ_ID_OM6D:
         if (m_EmKind != OBJ_ID_EM23) {
-            parts = PARTS_HAND_R;
+            parts = MAN_HAND_L;
         } else {
-            parts = PARTS_EM23_HAND_R;
+            parts = cEm00::PARTS_EM23_HAND_R;
         }
         pos.set(-0.5452f, -0.0683f, 0.6069f);
         rot.x = 0.4714501f;
@@ -1177,7 +1178,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     case OBJ_ID_OM77:
     case OBJ_ID_OM78:
-        parts = PARTS_HAND_R;
+        parts = MAN_HAND_L;
         pos.set(0.57f, -0.04f, 0.47f);
         rot.x = 0.0f;
         rot.y = PI / 4.0f;
@@ -1185,7 +1186,7 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         break;
     }
     if (m_EmKind == OBJ_ID_EM79) {
-        parts = PARTS_HAND_L;
+        parts = MAN_HAND_R;
         pos.x = -pos.x;
         rot.y = -rot.y;
     }
@@ -1195,17 +1196,17 @@ void cEma6::setWeapon(cOmWeapon *pWeapon, eObjId id) {
         case OBJ_ID_EM1F:
             break;
         case OBJ_ID_EM23:
-            parts = PARTS_EM23_HAND_L;
+            parts = cEm00::PARTS_EM23_HAND_L;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
         case OBJ_ID_EM79:
-            parts = PARTS_HAND_R;
+            parts = MAN_HAND_L;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
         default:
-            parts = PARTS_HAND_L;
+            parts = MAN_HAND_R;
             pos.x = -pos.x;
             rot.y = -rot.y;
             break;
@@ -1232,26 +1233,26 @@ void cEma6::holdWeapon(cOmWeapon *pWeapon, int other) {
     int parts;
     switch (m_EmKind) {
     default:
-        parts = PARTS_HAND_L;
+        parts = MAN_HAND_R;
         pos.set(-0.28f, -0.035f, 0.185f);
         rot.x = 0.0f;
         rot.y = -PI / 4.0f;
         rot.z = 0.0f;
         if (other) {
-            parts = PARTS_HAND_R;
+            parts = MAN_HAND_L;
             pos.x = 0.28f;
             rot.y = PI / 4.0f;
         }
         break;
     case OBJ_ID_EM25:
     case OBJ_ID_EM4D:
-        parts = PARTS_HAND_L;
+        parts = MAN_HAND_R;
         pos.set(-0.08f, -0.03f, 0.0f);
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         if (other) {
-            parts = PARTS_HAND_R;
+            parts = MAN_HAND_L;
             pos.x = 0.08f;
             rot.z = PI;
         }
@@ -1268,79 +1269,79 @@ void cEma6::attachWeapon(cOmWeapon *pWeapon, int place) {
     cVec rot;
     int parts;
     switch (place) {
-    case PLACE_BOOMERANG_BACK:
+    case cEm00::PLACE_BOOMERANG_BACK:
     default:
-        parts = PARTS_CHEST;
+        parts = MAN_CHEST;
         pos.set(-0.36f, 0.43f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
         rot.z = RAD(40.0f);
         break;
-    case PLACE_BOOMERANG_HAND:
-        parts = PARTS_HAND_R;
+    case cEm00::PLACE_BOOMERANG_HAND:
+        parts = MAN_HAND_L;
         pos.set(0.71f, -0.044f, -0.054f);
         rot.x = 0.0f;
         rot.y = -PI / 6.0f;
         rot.z = 0.0f;
         break;
-    case PLACE_HAT_HEAD:
-        parts = PARTS_HEAD;
+    case cEm00::PLACE_HAT_HEAD:
+        parts = MAN_HEAD;
         pos.set(0.0f, 0.0975f, 0.019f);
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case PLACE_HAT_HAND:
-        parts = PARTS_HAND_R;
+    case cEm00::PLACE_HAT_HAND:
+        parts = MAN_HAND_L;
         pos.set(0.18f, -0.05f, 0.12f);
         rot.x = RAD(-165.0f);
         rot.y = RAD(-54.0f);
         rot.z = RAD(134.0f);
         break;
-    case PLACE_HEAD:
+    case cEm00::PLACE_HEAD:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = PARTS_HEAD;
+        parts = MAN_HEAD;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case PLACE_CHEST:
+    case cEm00::PLACE_CHEST:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = PARTS_CHEST;
+        parts = MAN_CHEST;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case PLACE_HEAD_2:
+    case cEm00::PLACE_HEAD_2:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = PARTS_HEAD;
+        parts = MAN_HEAD;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case PLACE_CHEST_2:
+    case cEm00::PLACE_CHEST_2:
         pos.set(0.0f, 0.0f, 0.0f);
-        parts = PARTS_CHEST;
+        parts = MAN_CHEST;
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = 0.0f;
         break;
-    case PLACE_BACK:
-        parts = PARTS_CHEST;
+    case cEm00::PLACE_BACK:
+        parts = MAN_CHEST;
         pos.set(0.01f, 0.15f, -0.17f);
         rot.x = PI / 2.0f;
         rot.y = 0.0f;
         rot.z = RAD(35.0f);
         break;
-    case PLACE_HAND:
-        parts = PARTS_HAND_R;
+    case cEm00::PLACE_HAND:
+        parts = MAN_HAND_L;
         pos.set(0.435f, -0.037f, 0.297f);
         rot.x = 0.0f;
         rot.y = -PI / 4.0f;
         rot.z = -PI;
         break;
-    case PLACE_OM7F_HAND:
-        parts = PARTS_HAND_R;
+    case cEm00::PLACE_OM7F_HAND:
+        parts = MAN_HAND_L;
         pos.set(0.1f, -0.027f, 0.01f);
         rot.x = 0.0f;
         rot.y = PI / 2.0f;
@@ -1491,37 +1492,37 @@ void cEma6::dispHands() {
         break;
     }
     if (m_Set.m_Flag & SET_FLAG_HAND_R1) {
-        m_SeqFlag |= SEQ_HAND_R1;
+        m_SeqFlag |= cEm00::SEQ_HAND_R1;
     }
     if (m_Set.m_Flag & SET_FLAG_HAND_R2) {
-        m_SeqFlag |= SEQ_HAND_R2;
+        m_SeqFlag |= cEm00::SEQ_HAND_R2;
     }
     if (m_Set.m_Flag & SET_FLAG_HAND_L1) {
-        m_SeqFlag |= SEQ_HAND_L1;
+        m_SeqFlag |= cEm00::SEQ_HAND_L1;
     }
     if (m_Set.m_Flag & SET_FLAG_HAND_L2) {
-        m_SeqFlag |= SEQ_HAND_L2;
+        m_SeqFlag |= cEm00::SEQ_HAND_L2;
     }
     if (isMirror()) {
         no = 0;
-        if (m_SeqFlag & SEQ_HAND_L1) {
+        if (m_SeqFlag & cEm00::SEQ_HAND_L1) {
             no = 1;
         }
-        if (m_SeqFlag & SEQ_HAND_L2) {
+        if (m_SeqFlag & cEm00::SEQ_HAND_L2) {
             no = 2;
         }
-        if ((m_SeqFlag & SEQ_HAND_L1) && (m_SeqFlag & SEQ_HAND_L2)) {
+        if ((m_SeqFlag & cEm00::SEQ_HAND_L1) && (m_SeqFlag & cEm00::SEQ_HAND_L2)) {
             no = 3;
         }
     } else {
         no = 0;
-        if (m_SeqFlag & SEQ_HAND_R1) {
+        if (m_SeqFlag & cEm00::SEQ_HAND_R1) {
             no = 1;
         }
-        if (m_SeqFlag & SEQ_HAND_R2) {
+        if (m_SeqFlag & cEm00::SEQ_HAND_R2) {
             no = 2;
         }
-        if ((m_SeqFlag & SEQ_HAND_R1) && (m_SeqFlag & SEQ_HAND_R2)) {
+        if ((m_SeqFlag & cEm00::SEQ_HAND_R1) && (m_SeqFlag & cEm00::SEQ_HAND_R2)) {
             no = 3;
         }
     }
@@ -1565,24 +1566,24 @@ void cEma6::dispHands() {
     }
     if (isMirror()) {
         no = 0;
-        if (m_SeqFlag & SEQ_HAND_R1) {
+        if (m_SeqFlag & cEm00::SEQ_HAND_R1) {
             no = 1;
         }
-        if (m_SeqFlag & SEQ_HAND_R2) {
+        if (m_SeqFlag & cEm00::SEQ_HAND_R2) {
             no = 2;
         }
-        if ((m_SeqFlag & SEQ_HAND_R1) && (m_SeqFlag & SEQ_HAND_R2)) {
+        if ((m_SeqFlag & cEm00::SEQ_HAND_R1) && (m_SeqFlag & cEm00::SEQ_HAND_R2)) {
             no = 3;
         }
     } else {
         no = 0;
-        if (m_SeqFlag & SEQ_HAND_L1) {
+        if (m_SeqFlag & cEm00::SEQ_HAND_L1) {
             no = 1;
         }
-        if (m_SeqFlag & SEQ_HAND_L2) {
+        if (m_SeqFlag & cEm00::SEQ_HAND_L2) {
             no = 2;
         }
-        if ((m_SeqFlag & SEQ_HAND_L1) && (m_SeqFlag & SEQ_HAND_L2)) {
+        if ((m_SeqFlag & cEm00::SEQ_HAND_L1) && (m_SeqFlag & cEm00::SEQ_HAND_L2)) {
             no = 3;
         }
     }

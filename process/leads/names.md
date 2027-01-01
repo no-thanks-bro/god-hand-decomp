@@ -60,7 +60,7 @@
 - The other groups of texts: `idsavecore` 0x2000 to 0x20A7, `idsubscrmap`, `idsubscrmenu`, `idsubscroptio` (two: `cSubScrOption`, `cSubScrOptionT`), `idsubscrgodre`, `idskillshop`, `idjukebox`.
   The archive cuts the names: the file behind it with four letters (`idsa`, `idsu`, `idsk`, `idju`) is the English one. `cIDBase::setPackedMessData` takes the part with "MSD" in it.
 - Done on 1 January 2027: `cMcSys`, `cIDBase`, `cFont`, `cIDParam`, `cCollisionScroll`, the programs of the vector unit (`cModel::PRG_...`, read from their code), texts, modes and steps of `cSubScr...`, sounds of `cOl40`.
-  The second half, the same day: `GAME_LEVEL_1` to `GAME_LEVEL_MAX` and `COMBO_...` (`cCoreSave.h`, used everywhere but in `cEm00.cpp`: about 50 places `getGameLevel()` with a number are left there), steps, sounds and motions of
+  The second half, the same day: `GAME_LEVEL_1` to `GAME_LEVEL_MAX` and `COMBO_...` (`cCoreSave.h`), steps, sounds and motions of
   `cOmWeapon` and `cEma2`, `cEma6`, the steps and the table of `pad.cpp`, the steps of `cOl40`.
   Done after that: `Slot1`, `Slot2` (`SlotMachine` in `slot_reel.h` holds what both share), the layers of `cOl40`, `DogRace`, steps and sounds of `ColiseumBattle`.
   Not begun: `Poker`, `BlackJack`;
@@ -70,6 +70,9 @@
   Juggle Enemy, Incendiary Power, Resist Evasion, Charge Attack, Unblockable, Heat Up, Evade High Atk. Which flag goes with which text shows `setSkillKind`.
 - `Poker`, `BlackJack`: done (1 January 2027), what both share stands in `CardGame.h`. The parts of a screen are best named from its file in the archive: two tables, the second holds the pictures (`ID_FILE` in the first: place, size
   and texture coordinates of each part); a picture of 512 x 512 has 0xE0 bytes of packets, its pixels as 32 pages of 128 x 64 in the order of the GS, 0x100 bytes of packets, the palette. So the parts 2 of poker (the pack) and 25 of black jack (the title) got their names.
+- **Joints**: `manParts.h` (`MAN_...`), the same 29 in the models of the player, the people and the enemies; what a kind has more or other is `cEm00::PARTS_EMxx_...`. Read from the models (`MD` of `emXX.dat`: `MODEL_DATA::getJoint`) and proven by the weights
+  of the meshes: `RH_00` hangs on joint 10, `LH_00` on 16, so 10 is the right hand (the picture is mirrored by `m_ProjMtx`, minus x is right). Still numbers: the joints of `cEm63`, `cEm66`, `cEm6b`, `cEm6c` and of the objects. `cEma6` takes `PLACE_...` and `SEQ_HAND_...` of `cEm00`.
+  `EM_SAVE::KIND_FLAG_OTHER` says the same again: `cDataManager` could take the one of `SET_EM_DATA`.
 - `cEma6`: done; the places of `attachWeapon` (`cEma6::PLACE_...`, 0 to 10) and the joints (chest 2, neck 3, head 4, hands 10 and 16, waist 17, read from the joints of the models) are the same in `cEm00.cpp`, where the numbers still stand,
   as is `m_Set.m_KindFlag & 1`, `2`, `4` (`SET_EM_DATA::KIND_FLAG_OTHER...`). `EM_SAVE::KIND_FLAG_OTHER` says the same again: `cDataManager` could take the one of `SET_EM_DATA`.
 

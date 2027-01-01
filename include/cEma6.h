@@ -145,38 +145,6 @@ public:
         DATA_TEX_PL01,
         DATA_MODEL_PL01
     };
-    /* the joints. GUESS: the names; a mirrored motion holds a weapon in the other hand */
-    enum {
-        PARTS_CHEST = 2,
-        PARTS_HEAD = 4,
-        PARTS_HAND_L = 10,
-        PARTS_HAND_R = 16,
-        PARTS_WAIST = 17, /* where the legs begin */
-        PARTS_HANG = 29,  /* moveHang */
-        PARTS_EM23_HAND_R = 12, /* OBJ_ID_EM23 has other joints */
-        PARTS_EM23_HAND_L = 18
-    };
-    /* attachWeapon, as in cEm00. GUESS: the names */
-    enum {
-        PLACE_BOOMERANG_BACK, /* OBJ_ID_OM67 */
-        PLACE_BOOMERANG_HAND,
-        PLACE_HAT_HEAD,       /* OBJ_ID_OM6C, OBJ_ID_OM70 */
-        PLACE_HAT_HAND,
-        PLACE_HEAD,
-        PLACE_CHEST,
-        PLACE_HEAD_2,
-        PLACE_CHEST_2,
-        PLACE_BACK,
-        PLACE_HAND,
-        PLACE_OM7F_HAND
-    };
-    /* what a motion marks in m_SeqFlag, as in cEm00. GUESS: the names */
-    enum {
-        SEQ_HAND_R1 = 0x40, /* these four choose the meshes of its hands: 1 and 2 of a side together are the number */
-        SEQ_HAND_L1 = 0x80,
-        SEQ_HAND_R2 = 0x4000,
-        SEQ_HAND_L2 = 0x8000
-    };
     cEma6();
     virtual ~cEma6();
     virtual int setup(const SET_EM_DATA *pSet, cEmBase *pParent);

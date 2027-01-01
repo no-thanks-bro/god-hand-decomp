@@ -12,6 +12,7 @@
 #include "cHeap.h"
 #include "cObjPtrArrayWrapper.h"
 #include "cOmWeapon.h"
+#include "manParts.h"
 #include "cScenario.h"
 #include "cTaskManager.h"
 #include "dbObj.h"
@@ -811,7 +812,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         }
         pJacket->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
         pJacket->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-        pJacket->SetParent(pWork->m_pObj, 17);
+        pJacket->SetParent(pWork->m_pObj, MAN_WAIST);
         pJacket->m_ObjFlag |= cObj::CLOTH_RESET;
         pJacket->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         cOmWeapon *pPaper = (cOmWeapon *)((pl00 *)pPl)->m_pPaper;
@@ -872,7 +873,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
         }
         pJacket->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
         pJacket->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
-        pJacket->SetParent(pWork->m_pObj, 17);
+        pJacket->SetParent(pWork->m_pObj, MAN_WAIST);
         pJacket->m_ObjFlag |= cObj::CLOTH_RESET;
         pJacket->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         pWork->m_ChildId = 0x102;
@@ -959,7 +960,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
             if (!pChild->Initialize()) {
                 break;
             }
-            ((cEm53 *)pChild)->SetParent(pWork->m_pObj, 2);
+            ((cEm53 *)pChild)->SetParent(pWork->m_pObj, MAN_CHEST);
             pChild->m_ObjFlag |= cObj::CLOTH_RESET;
             pChild->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         }
@@ -997,7 +998,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
             if (!pChild->Initialize()) {
                 break;
             }
-            ((cEm57 *)pChild)->SetParent(pWork->m_pObj, 17);
+            ((cEm57 *)pChild)->SetParent(pWork->m_pObj, MAN_WAIST);
             pChild->m_ObjFlag |= cObj::CLOTH_RESET;
             pChild->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         }
@@ -1051,7 +1052,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
             if (!pChild->Initialize()) {
                 break;
             }
-            ((cEm12 *)pChild)->SetParent(pWork->m_pObj, 2);
+            ((cEm12 *)pChild)->SetParent(pWork->m_pObj, MAN_CHEST);
             pChild->m_ObjFlag |= cObj::CLOTH_RESET;
             pChild->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         }
@@ -1216,7 +1217,7 @@ int cEventActor::ExtraInitialize(eObjId id, int no) {
 
 /* GUESS: the name */
 static inline void hangJacket(pl01 *pJacket, cObj *pParent) {
-    pJacket->SetParent(pParent, 17);
+    pJacket->SetParent(pParent, MAN_WAIST);
     pJacket->m_ObjFlag |= cObj::CLOTH_RESET;
 }
 
@@ -1577,7 +1578,7 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
                 }
             }
             showObj(pChild);
-            ((pl01 *)pChild)->SetParent(m_pObj, 17);
+            ((pl01 *)pChild)->SetParent(m_pObj, MAN_WAIST);
         }
         cObj *pPaper = m_pPaper;
         if (pPaper) {
@@ -1600,7 +1601,7 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
                 }
             }
             showObj(pChild);
-            ((pl01 *)pChild)->SetParent(m_pObj, 17);
+            ((pl01 *)pChild)->SetParent(m_pObj, MAN_WAIST);
         }
         break;
     }
@@ -1689,7 +1690,7 @@ void cEventActorWork::ctrlChildObj(bool disp, bool first) {
         }
         if (pParent) {
             cParts *pParts[2];
-            pParts[0] = pParent->getParts(17);
+            pParts[0] = pParent->getParts(MAN_WAIST);
             pParts[1] = m_pObj->getParts(0);
             if (pParts[0] && pParts[1]) {
                 pParts[1]->m_pParentParts = pParts[0];

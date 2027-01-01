@@ -7,6 +7,7 @@
 #include "display.h"
 #include "fpu.h"
 #include "libvu0.h"
+#include "manParts.h"
 #include "memory.h"
 #include "mtx.h"
 #include "string.h"
@@ -176,19 +177,19 @@ void esp03::update() {
     switch (m_ArmNo) {
     case 0:
     default: {
-        cParts *pStart = m_pObj->getParts(7);
+        cParts *pStart = m_pObj->getParts(MAN_SHOULDER_R);
         pParts = pStart;
         start = pParts->getWorldTranslation();
-        cParts *pMiddle = m_pObj->getParts(8);
+        cParts *pMiddle = m_pObj->getParts(MAN_ELBOW_R);
         pParts = pMiddle;
         end = pParts->getWorldTranslation();
         break;
     }
     case 1: {
-        cParts *pStart = m_pObj->getParts(13);
+        cParts *pStart = m_pObj->getParts(MAN_SHOULDER_L);
         pParts = pStart;
         start = pParts->getWorldTranslation();
-        cParts *pMiddle = m_pObj->getParts(14);
+        cParts *pMiddle = m_pObj->getParts(MAN_ELBOW_L);
         pParts = pMiddle;
         end = pParts->getWorldTranslation();
         break;
@@ -212,20 +213,20 @@ void esp03::update() {
         switch (m_ArmNo) {
         case 0:
         default: {
-            cParts *pMiddle = m_pObj->getParts(8);
+            cParts *pMiddle = m_pObj->getParts(MAN_ELBOW_R);
             pParts = pMiddle;
             start = pParts->getWorldTranslation();
             offset.set(-0.05f, 0.0f, 0.0f);
-            offset *= m_pObj->getParts(10)->m_Mtx;
+            offset *= m_pObj->getParts(MAN_HAND_R)->m_Mtx;
             end = offset;
             break;
         }
         case 1: {
-            cParts *pMiddle = m_pObj->getParts(14);
+            cParts *pMiddle = m_pObj->getParts(MAN_ELBOW_L);
             pParts = pMiddle;
             start = pParts->getWorldTranslation();
             offset.set(0.05f, 0.0f, 0.0f);
-            offset *= m_pObj->getParts(16)->m_Mtx;
+            offset *= m_pObj->getParts(MAN_HAND_L)->m_Mtx;
             end = offset;
             break;
         }
@@ -249,26 +250,26 @@ void esp03::update() {
     switch (m_ArmNo) {
     case 0:
     default: {
-        cParts *pStart = m_pObj->getParts(7);
+        cParts *pStart = m_pObj->getParts(MAN_SHOULDER_R);
         pParts = pStart;
         m_pShape[JOINT_NO] = pParts->getWorldTranslation();
-        cParts *pMiddle = m_pObj->getParts(8);
+        cParts *pMiddle = m_pObj->getParts(MAN_ELBOW_R);
         pParts = pMiddle;
         m_pShape[JOINT_NO + 1] = pParts->getWorldTranslation();
         offset.set(-0.05f, 0.0f, 0.0f);
-        offset *= m_pObj->getParts(10)->m_Mtx;
+        offset *= m_pObj->getParts(MAN_HAND_R)->m_Mtx;
         m_pShape[JOINT_NO + 2] = offset;
         break;
     }
     case 1: {
-        cParts *pStart = m_pObj->getParts(13);
+        cParts *pStart = m_pObj->getParts(MAN_SHOULDER_L);
         pParts = pStart;
         m_pShape[JOINT_NO] = pParts->getWorldTranslation();
-        cParts *pMiddle = m_pObj->getParts(14);
+        cParts *pMiddle = m_pObj->getParts(MAN_ELBOW_L);
         pParts = pMiddle;
         m_pShape[JOINT_NO + 1] = pParts->getWorldTranslation();
         offset.set(0.05f, 0.0f, 0.0f);
-        offset *= m_pObj->getParts(16)->m_Mtx;
+        offset *= m_pObj->getParts(MAN_HAND_L)->m_Mtx;
         m_pShape[JOINT_NO + 2] = offset;
         break;
     }
@@ -368,9 +369,9 @@ void esp03::Trans() {
     {
         cVec pos;
         if (m_ArmNo == 0) {
-            pos = m_pObj->getParts(8)->getWorldTranslation();
+            pos = m_pObj->getParts(MAN_ELBOW_R)->getWorldTranslation();
         } else {
-            pos = m_pObj->getParts(16)->getWorldTranslation();
+            pos = m_pObj->getParts(MAN_HAND_L)->getWorldTranslation();
         }
         if (m_DepthOffset != 0.0f) {
             cVec way = pos - CamWork()->m_Pos;
