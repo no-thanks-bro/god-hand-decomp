@@ -859,10 +859,10 @@ void cSubScrWaza::control() {
 
 void cSubScrWaza::setNext() {
     switch (m_Mode) {
-    case 0:
+    case MODE_MENU:
         m_NextId = SUB_SCR_NONE;
         break;
-    case 1:
+    case MODE_SHOP:
         m_NextId = SUB_SCR_BACK;
         break;
     }

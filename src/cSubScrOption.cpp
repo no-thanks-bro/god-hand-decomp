@@ -3,6 +3,7 @@
 #include "cCoreSave.h"
 #include "cIDManager.h"
 #include "classFADE.h"
+#include "cMessage.h"
 #include "cSnd.h"
 #include "pad.h"
 #include "range.h"
@@ -10,7 +11,7 @@
 #include "Sys.h"
 
 /* the way to the picture of the buttons and back */
-static u8 KeyStep = 0;
+static u8 KeyStep = cSubScrOption::KEY_STEP_FADE_OUT;
 
 static const f32 CursorY[cSubScrOption::ITEM_NUM] = {107.0f, 142.0f, 176.0f, 209.0f, 241.0f, 276.0f, 312.0f, 347.0f};
 
@@ -79,23 +80,23 @@ void cSubScrOption::move() {
         break;
     case STATE_KEY_IN:
         switch (KeyStep) {
-        case 0:
+        case KEY_STEP_FADE_OUT:
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             KeyStep++;
             break;
-        case 1:
+        case KEY_STEP_WAIT_OUT:
             if (Fade.isEnd()) {
-                KeyStep = 2;
+                KeyStep = KEY_STEP_FADE_IN;
             }
             break;
-        case 2:
+        case KEY_STEP_FADE_IN:
             Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             KeyStep++;
             break;
-        case 3:
+        case KEY_STEP_WAIT_IN:
             if (Fade.m_Status) {
                 m_Cursor = STATE_KEY;
-                KeyStep = 0;
+                KeyStep = KEY_STEP_FADE_OUT;
             }
             break;
         }
@@ -104,23 +105,23 @@ void cSubScrOption::move() {
         break;
     case STATE_KEY_OUT:
         switch (KeyStep) {
-        case 0:
+        case KEY_STEP_FADE_OUT:
             Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0xFF000000, 15);
             KeyStep++;
             break;
-        case 1:
+        case KEY_STEP_WAIT_OUT:
             if (Fade.isEnd()) {
-                KeyStep = 2;
+                KeyStep = KEY_STEP_FADE_IN;
             }
             break;
-        case 2:
+        case KEY_STEP_FADE_IN:
             Fade.start(0, FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0xFF000000, 0, 15);
             KeyStep++;
             break;
-        case 3:
+        case KEY_STEP_WAIT_IN:
             if (Fade.m_Status) {
                 m_Cursor = STATE_SELECT;
-                KeyStep = 0;
+                KeyStep = KEY_STEP_FADE_OUT;
             }
             break;
         }
@@ -144,16 +145,16 @@ void cSubScrOption::move() {
     m_pWork[WORK_BACK]->m_Flag &= ~cIDWork::HIDE;
     m_pWork[WORK_BACK + 1]->m_Flag &= ~cIDWork::HIDE;
     if (m_Cursor != STATE_QUIT) {
-        m_pWork[WORK_HELP]->m_MessageNo = m_ItemNo + 0x2000;
-        m_pWork[WORK_HELP + 1]->m_MessageNo = m_ItemNo + 0x2000;
+        m_pWork[WORK_HELP]->m_MessageNo = m_ItemNo + TEXT_HELP;
+        m_pWork[WORK_HELP + 1]->m_MessageNo = m_ItemNo + TEXT_HELP;
     } else {
-        m_pWork[WORK_HELP]->m_MessageNo = 0x2008;
-        m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2008;
+        m_pWork[WORK_HELP]->m_MessageNo = TEXT_HELP_QUIT;
+        m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_HELP_QUIT;
     }
-    m_pWork[WORK_QUIT]->m_MessageNo = 0x300D;
-    m_pWork[WORK_QUIT_SHADOW]->m_MessageNo = 0x300D;
-    m_pWork[WORK_BACK]->m_MessageNo = 0x300E;
-    m_pWork[WORK_BACK + 1]->m_MessageNo = 0x300E;
+    m_pWork[WORK_QUIT]->m_MessageNo = cMessage::TEXT_YES;
+    m_pWork[WORK_QUIT_SHADOW]->m_MessageNo = cMessage::TEXT_YES;
+    m_pWork[WORK_BACK]->m_MessageNo = cMessage::TEXT_NO;
+    m_pWork[WORK_BACK + 1]->m_MessageNo = cMessage::TEXT_NO;
     m_Key.move();
     m_IdBase.move();
 }
@@ -242,7 +243,7 @@ void cSubScrOption::control() {
         case ITEM_QUIT:
             if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
                 Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
-                m_pWork[WORK_QUIT]->m_MessageNo = 0x2008;
+                m_pWork[WORK_QUIT]->m_MessageNo = TEXT_HELP_QUIT;
                 m_AnswerNo = ANSWER_NO;
                 m_Cursor = STATE_QUIT;
             }

@@ -14,6 +14,20 @@
 #include "Sys.h"
 #include "worldLight.h"
 
+/* the texts of the file */
+enum {
+    TEXT_SELL = 0x2002,         /* "Do you really want to sell this?" */
+    TEXT_YES = 0x2003,
+    TEXT_NO = 0x2004,
+    TEXT_HELP_SKILL = 0x2005,
+    TEXT_HELP_COMMAND = 0x2006,
+    TEXT_HELP_ITEM = 0x2007,
+    TEXT_HELP_BACK = 0x2008,
+    TEXT_HELP_SELL = 0x2009,
+    TEXT_SET_SKILL = 0x200A,    /* "Set Techniques now?" */
+    TEXT_SET_COMMAND = 0x200B   /* "Set Roulette techniques now?" */
+};
+
 enum {
     MESS_NONE = 0x2000,
     MESS_ANSWER = 0x2001,
@@ -95,10 +109,10 @@ void cSubScrShopMain::open() {
     m_Cursor2 = 0;
     m_Cursor3 = 0;
     m_Unknown5D = 0;
-    m_pWork[WORK_ANSWER]->m_MessageNo = 0x2003;
-    m_pWork[WORK_ANSWER + 2]->m_MessageNo = 0x2004;
-    m_pWork[WORK_ANSWER + 1]->m_MessageNo = 0x2003;
-    m_pWork[WORK_ANSWER + 3]->m_MessageNo = 0x2004;
+    m_pWork[WORK_ANSWER]->m_MessageNo = TEXT_YES;
+    m_pWork[WORK_ANSWER + 2]->m_MessageNo = TEXT_NO;
+    m_pWork[WORK_ANSWER + 1]->m_MessageNo = TEXT_YES;
+    m_pWork[WORK_ANSWER + 3]->m_MessageNo = TEXT_NO;
     m_Answer = 0;
     for (i = 0; i < POWER_NUM; i++) {
         m_PowerTime[i] = 0;
@@ -223,26 +237,26 @@ void cSubScrShopMain::move() {
                 m_pListWork[LIST_TITLE]->show();
                 m_pListWork[LIST_TITLE + 1]->hide();
                 m_pListWork[LIST_TITLE + 2]->hide();
-                m_pWork[WORK_HELP]->m_MessageNo = 0x2005;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2005;
+                m_pWork[WORK_HELP]->m_MessageNo = TEXT_HELP_SKILL;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_HELP_SKILL;
                 break;
             case MENU_COMMAND:
                 m_pListWork[LIST_TITLE]->hide();
                 m_pListWork[LIST_TITLE + 1]->show();
                 m_pListWork[LIST_TITLE + 2]->hide();
-                m_pWork[WORK_HELP]->m_MessageNo = 0x2006;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2006;
+                m_pWork[WORK_HELP]->m_MessageNo = TEXT_HELP_COMMAND;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_HELP_COMMAND;
                 break;
             case MENU_ITEM:
                 m_pListWork[LIST_TITLE]->hide();
                 m_pListWork[LIST_TITLE + 1]->hide();
                 m_pListWork[LIST_TITLE + 2]->show();
-                m_pWork[WORK_HELP]->m_MessageNo = 0x2007;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2007;
+                m_pWork[WORK_HELP]->m_MessageNo = TEXT_HELP_ITEM;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_HELP_ITEM;
                 break;
             default:
-                m_pWork[WORK_HELP]->m_MessageNo = 0x2008;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2008;
+                m_pWork[WORK_HELP]->m_MessageNo = TEXT_HELP_BACK;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_HELP_BACK;
                 m_pWork[WORK_MENU_CURSOR]->m_ScaleX = 0.67f;
                 break;
             }
@@ -255,14 +269,14 @@ void cSubScrShopMain::move() {
                 m_pListWork[LIST_TITLE + 2]->hide();
                 m_pWork[WORK_MENU_CURSOR]->m_X = MenuX[0];
                 m_pWork[WORK_MENU_CURSOR]->m_ScaleX = 1.0f;
-                m_pWork[WORK_HELP]->m_MessageNo = 0x2009;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2009;
+                m_pWork[WORK_HELP]->m_MessageNo = TEXT_HELP_SELL;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_HELP_SELL;
                 break;
             case 1:
                 m_pWork[WORK_MENU_CURSOR]->m_ScaleX = 0.67f;
                 m_pWork[WORK_MENU_CURSOR]->m_X = 148.0f;
-                m_pWork[WORK_HELP]->m_MessageNo = 0x2008;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2008;
+                m_pWork[WORK_HELP]->m_MessageNo = TEXT_HELP_BACK;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_HELP_BACK;
                 break;
             }
             break;
@@ -417,14 +431,14 @@ void cSubScrShopMain::moveSkill() {
             m_pWork[WORK_HELP + 1]->m_MessageNo = MESS_ANSWER;
             break;
         case SHOP_SELL:
-            m_pWork[WORK_HELP]->m_MessageNo = 0x2002;
-            m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2002;
+            m_pWork[WORK_HELP]->m_MessageNo = TEXT_SELL;
+            m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_SELL;
             break;
         }
         break;
     case LIST_STEP_EQUIP:
-        m_pWork[WORK_HELP]->m_MessageNo = 0x200A;
-        m_pWork[WORK_HELP + 1]->m_MessageNo = 0x200A;
+        m_pWork[WORK_HELP]->m_MessageNo = TEXT_SET_SKILL;
+        m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_SET_SKILL;
         m_pWork[WORK_ANSWER]->show();
         m_pWork[WORK_ANSWER_CURSOR]->show();
         m_pWork[WORK_ANSWER_CURSOR]->m_X = AnswerX[m_Answer];
@@ -561,8 +575,8 @@ void cSubScrShopMain::moveCommand() {
         }
         break;
     case LIST_STEP_EQUIP:
-        m_pWork[WORK_HELP]->m_MessageNo = 0x200B;
-        m_pWork[WORK_HELP + 1]->m_MessageNo = 0x200B;
+        m_pWork[WORK_HELP]->m_MessageNo = TEXT_SET_COMMAND;
+        m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_SET_COMMAND;
         m_pWork[WORK_ANSWER]->show();
         m_pWork[WORK_ANSWER_CURSOR]->show();
         m_pWork[WORK_ANSWER_CURSOR]->m_X = AnswerX[m_Answer];

@@ -6,6 +6,11 @@
 
 class cSubScrMenu : public cSubScrBase {
 public:
+    /* the texts of the file */
+    enum {
+        TEXT_HELP = 0x2000, /* for each item */
+        TEXT_PHOTO = 0x2005 /* the title without a picture, behind it the titles of the pictures */
+    };
     virtual void init();
     virtual void open();
     virtual void close();

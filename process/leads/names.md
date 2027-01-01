@@ -43,7 +43,7 @@
 - **Smaller files, read on 31 December:** every used `field_0x..` of the headers outside of `cEm00`, `esp*`, `sde_*`, `cSnd`, `worldLight`, `classCFILTER_TAG`, `cSceAtManager` was looked at. What is left there is only
   written or never used (`CLOTH_INFO` 0x50, `cFont` 0x2a074 on, `cSaveLoad` 0x04 on, `cMcSys` 0xbc on, `cGame` 2 and 3, `MessScript` 0x31, 0x38, 0x3c, 0x88, `cEmBase` 0x610, 0x624, `cEmManage` 0x53a, `CORE_SAVE` 0x88): no name.
 - Bare numbers, not begun:
-  `m_Align` 0 to 4 and the fonts 2 to 9 in `cIDBase.cpp`; the bits of `cSys::m_Flag58c` that are still numbers; the programs of the vector unit (`m_PrgNo` 10, 14, 0x16, 0x18, 28, 34, `VuPrgTbl` in `IK.cpp`);
+  the bits of `cSys::m_Flag58c` that are still numbers;
   `0xF0`, `0xF00000`, `0xD0` .. of `m_Pad[0].m_Push` in `cEm00.cpp` are `PAD_ACTION`, `PAD_LSTICK` and `PAD_ACTION` without one button. In `Slot1`, `Slot2`, `DogRace`, `r007`: 0x33000000000 gives gold in the test mode.
 - Filler that only the alignment leaves (`u8 field_0x..[0x4]` in front of a vector) is out of all headers (1 January 2027: 70 places, sizes and places of all members compared before and after; `tagEFF_PARAM` 0x75 and 0x76 and `cEventConfig` 0x02 are real: the game copies or sets them; `cCamera` 0x350 keeps the virtual table in its place), but not
   of `cEm00`, `cIDBase`, `cFont`, `cMcSys`, `cIDParam`, `cCollisionScroll`, `cCoreSave`, `cSubScr...`, `Poker`, `BlackJack`, `Slot1`, `Slot2` and `pad`, which others had open. What still stands there, `field_`, `unk`, `m_Unknown`, is needed for the place of the next member, and no code of the game reads it: no name. Checked with
@@ -56,3 +56,9 @@
 - 0x304E + `SKILL_DATA::m_NameNo`: the blows (the table is the part "SLD" of `core.bin`), 0x30D1 + number: those of the god reel. Both are enumerators in `cCoreSave.h`.
 - Not named, because the game only sets or only asks for them: `m_StopFlag` 12, `m_StopFlag2` 24, `m_Flag5e4` 5, 7, 17, 28, `m_Flag584` 62, `m_Flag58c` 121; `cSubScrBase::m_Unknown5D`, `cCamera::field_0x1c0`,
   `FILTER_WORK::field_0x26c` and `field_0x274` (kept and blended, but no filter reads them), the arrays from 0x16134 on in `cWorldLight`, `cSceAtManager::field_0x6c`.
+- The other groups of texts: `idsavecore` 0x2000 to 0x20A7, `idsubscrmap`, `idsubscrmenu`, `idsubscroptio` (two: `cSubScrOption`, `cSubScrOptionT`), `idsubscrgodre`, `idskillshop`, `idjukebox`.
+  The archive cuts the names: the file behind it with four letters (`idsa`, `idsu`, `idsk`, `idju`) is the English one. `cIDBase::setPackedMessData` takes the part with "MSD" in it.
+- Done on 1 January 2027: `cMcSys`, `cIDBase`, `cFont`, `cIDParam`, `cCollisionScroll`, the programs of the vector unit (`cModel::PRG_...`, read from their code), texts, modes and steps of `cSubScr...`, sounds of `cOl40`.
+  Not begun: `cCoreSave` (the numbers 1 to 5 of the game level, the buttons 0 to 5 of `setCombo`), `cOmWeapon`, `cEma2`, `cEma6`, `Poker`, `BlackJack`, `Slot1`, `Slot2`, `pad.cpp`, the cases of `m_PartStep` and the layers in `cOl40`.
+- `MESS_KIND` (0x30C6) + 0 to 9 in `cSubScrShopMain`, `cSubScrWaza` and `FLAG_KIND_1` to `10`, `LIST_KIND_1` to `10` of `cSkillListManager` are in the game's own words: Launch Enemy, Dizzy Enemy, Break Guard,
+  Juggle Enemy, Incendiary Power, Resist Evasion, Charge Attack, Unblockable, Heat Up, Evade High Atk. Which flag goes with which text shows `setSkillKind`.

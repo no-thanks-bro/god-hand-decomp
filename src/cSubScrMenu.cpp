@@ -67,7 +67,7 @@ void cSubScrMenu::init() {
 void cSubScrMenu::open() {
     int i;
     cSubScrBase::open();
-    m_GodItemId.initialize(ID_DATA_COMMON, (eIdNo)12);
+    m_GodItemId.initialize(ID_DATA_COMMON, ID_NO_PL_BAR_GOD);
     m_GodItemId.restartAnim();
     if (load("idsubscrmenu")) {
         IDSys->pManager->setIDData((eIdData)ID_DATA_NO, (u32 *)m_pData);
@@ -165,7 +165,7 @@ void cSubScrMenu::open() {
     m_PhotoFlag = 0;
     m_PhotoNo = 0;
     m_PhotoShown = 0;
-    m_pWork[WORK_PHOTO_NAME]->m_MessageNo = 0x2005;
+    m_pWork[WORK_PHOTO_NAME]->m_MessageNo = TEXT_PHOTO;
     m_pWork[WORK_PHOTO_NO]->m_Number = 0;
     bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_FILTER);
     bitOnTop(&Sys.m_StopFlag2, cSys::NOSTOP2_COCKPIT);
@@ -195,8 +195,8 @@ void cSubScrMenu::move() {
     }
     m_pWork[m_Cursor]->show();
     m_pWork[WORK_GOLD]->m_Number = CoreSave.getGold();
-    m_pWork[WORK_HELP]->m_MessageNo = m_Cursor + 0x2000;
-    m_pWork[WORK_HELP + 1]->m_MessageNo = m_Cursor + 0x2000;
+    m_pWork[WORK_HELP]->m_MessageNo = m_Cursor + TEXT_HELP;
+    m_pWork[WORK_HELP + 1]->m_MessageNo = m_Cursor + TEXT_HELP;
     WorldTime.getGlobalHMS((u32 *)&m_pWork[WORK_HOUR]->m_Number, (u32 *)&m_pWork[WORK_MINUTE]->m_Number, (u32 *)&m_pWork[WORK_SECOND]->m_Number);
     if (m_pWork[WORK_HOUR]->m_Number > 100) {
         m_pWork[WORK_HOUR]->m_Number = 99;
@@ -328,7 +328,7 @@ void cSubScrMenu::move() {
         m_PhotoWait = 0;
     }
     m_pWork[WORK_PHOTO_NO]->m_Number = m_PhotoNo;
-    m_pWork[WORK_PHOTO_NAME]->m_MessageNo = m_PhotoNo + 0x2005;
+    m_pWork[WORK_PHOTO_NAME]->m_MessageNo = m_PhotoNo + TEXT_PHOTO;
     m_pWork[WORK_PHOTO_DIAL]->m_Rot = m_PhotoNo / (m_PhotoNum + 1.0f) * 6.287f;
     moveParts();
     m_IdBase.move();
@@ -408,7 +408,7 @@ void cSubScrMenu::transParts() {
     info.m_Uv[2] = 0.999999f;
     info.m_Uv[3] = 0.06145f;
     info.m_Flag = GP_INFO::UV_RECT;
-    u32 *pTex = IDManager->getCommonTexAddr(0x21);
+    u32 *pTex = IDManager->getCommonTexAddr(ID_TEX_GAME_LEVEL);
     cVec center(46.0f, 334.0f, 0.0f);
     cVec arm(4.5f, 35.0f, 0.0f);
     cMatrix mtx;

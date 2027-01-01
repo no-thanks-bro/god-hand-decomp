@@ -6,6 +6,22 @@
 
 class cSubScrOptionT : public cSubScrBase {
 public:
+    /* the steps on the way to the picture of the buttons and back */
+    enum {
+        KEY_STEP_FADE_OUT = 0,
+        KEY_STEP_WAIT_OUT = 1,
+        KEY_STEP_FADE_IN = 2,
+        KEY_STEP_WAIT_IN = 3
+    };
+    /* the texts of the file, in the order of the items */
+    enum {
+        TEXT_HELP_KEY = 0x2000,
+        TEXT_HELP_BOSS_BAR = 0x2001,
+        TEXT_HELP_SOUND = 0x2002,
+        TEXT_HELP_VIB = 0x2003,
+        TEXT_HELP_DEFAULT = 0x2006,
+        TEXT_HELP_BACK = 0x2007
+    };
     /* m_Cursor: what the screen does */
     enum {
         STATE_SELECT = 0,

@@ -37,10 +37,10 @@ void cCockScroll::OnScroll(u16 no, u16 type) {
     if (m_MessNum < MESS_NUM) {
         switch (type) {
         case TYPE_0:
-            m_MessNo[m_MessNum] = no + 0x30D1;
+            m_MessNo[m_MessNum] = no + cMessage::TEXT_COMMAND;
             break;
         case TYPE_1:
-            m_MessNo[m_MessNum] = no + 0x304E;
+            m_MessNo[m_MessNum] = no + cMessage::TEXT_SKILL;
             break;
         }
         if (m_Flag & FLAG_2) {
@@ -96,7 +96,7 @@ void cCockScroll::move() {
         break;
     case STATE_TEXT:
         Message->m_ScrollMessNo = m_MessNo[0];
-        m_pWork[WORK_TEXT]->m_MessageNo = 0x30F0;
+        m_pWork[WORK_TEXT]->m_MessageNo = cMessage::TEXT_GET;
         m_pWork[WORK_TEXT]->show();
         m_Timer--;
         if (m_Timer < 0) {
@@ -133,10 +133,10 @@ void cCockScroll::move() {
     }
     if (m_State != STATE_WAIT && m_State != STATE_NEXT) {
         if (m_Type[0] == TYPE_0) {
-            m_pWork[WORK_TITLE]->m_MessageNo = 0x30F1;
+            m_pWork[WORK_TITLE]->m_MessageNo = cMessage::TEXT_ROULETTE;
             m_ID.move();
         } else {
-            m_pWork[WORK_TITLE]->m_MessageNo = 0x30C5;
+            m_pWork[WORK_TITLE]->m_MessageNo = cMessage::TEXT_TECHNIQUE;
             m_OtherID.move();
         }
     }

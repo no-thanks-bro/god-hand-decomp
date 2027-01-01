@@ -644,7 +644,7 @@ void cSubScrMap::controlClear() {
             m_NextId = SUB_SCR_NONE;
             switch (m_Select) {
             case SELECT_SAVE:
-                m_RoomNo = 0xFFFF;
+                m_RoomNo = ROOM_NO_NONE;
                 m_NextId = SUB_SCR_SAVE;
                 break;
             case SELECT_NEXT:
@@ -682,7 +682,7 @@ void cSubScrMap::controlCasino() {
         m_NextId = SUB_SCR_NONE;
         switch (m_Select) {
         case SELECT_SAVE:
-            m_RoomNo = 0xFFFF;
+            m_RoomNo = ROOM_NO_NONE;
             m_NextId = SUB_SCR_SAVE;
             break;
         case SELECT_NEXT:

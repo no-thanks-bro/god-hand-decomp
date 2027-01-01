@@ -37,6 +37,18 @@ public:
         LOOK_BROKEN = 4
     };
 
+    /* the sounds of its parts, of SE_BLK_2. GUESS: the names */
+    enum {
+        SE_HIT = 0x10F,
+        SE_DENT = 0x111,             /* LOOK_DAMAGE_1, LOOK_DAMAGE_2 */
+        SE_TEAR = 0x112,             /* pieces come off */
+        SE_GLASS = 0x113,
+        SE_FRONT_BREAK = 0x114,      /* beside SE_TEAR */
+        SE_LEFT_GLASS_BREAK = 0x115, /* beside SE_GLASS */
+        SE_BODY_BREAK = 0x116,
+        SE_HIT_BROKEN = 0x117        /* a blow on a part that is broken already */
+    };
+
     /* values of m_Rno0 */
     enum {
         R0_WAIT = 0,

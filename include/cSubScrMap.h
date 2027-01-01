@@ -64,6 +64,7 @@ public:
         WORK_KEY_HELP = 27,
         WORK_NUM = 28
     };
+    enum { ROOM_NO_NONE = 0xFFFF }; /* m_RoomNo: not chosen */
     /* the pictures in the file of the screen */
     enum {
         TEX_LINE = 4,
@@ -101,7 +102,7 @@ public:
     f32 m_PlY;                  /* 0x12C */
     s16 m_Select;               /* 0x130 */
     u8 m_IsCasino;              /* 0x132 the player is shown at the casino */
-    u16 m_RoomNo;               /* 0x134 where the player goes; 0xFFFF: not chosen */
+    u16 m_RoomNo;               /* 0x134 where the player goes */
     u16 m_CasinoPos;            /* 0x136 the place in the casino */
     cRoomJump m_RoomJump;       /* 0x138 */
     u8 field_0x13c[0x14];       /* 0x13C */

@@ -14,8 +14,17 @@ extern const f32 SubScrItemScale[7][10] = {
 #include <new>
 #include "cSubScrGodReel.h"
 #include "cIDManager.h"
+#include "cMessage.h"
 #include "cSnd.h"
 #include "Sys.h"
+
+/* the texts of the file */
+enum {
+    TEXT_EMPTY = 0x2000,
+    TEXT_HELP = 0x2085,       /* what each blow does, eCommandNo is added */
+    TEXT_KEY_SELECT = 0x20BB, /* "Select a technique to exchange." */
+    TEXT_KEY_NONE = 0x20BC    /* "There are no techniques to exchange." */
+};
 
 /* the blows in the order of the list */
 static eCommandNo CommandTable[cSubScrGodReel::COMMAND_NUM] = {
@@ -70,8 +79,8 @@ void cSubScrGodReel::move() {
         m_pWork[WORK_PLACE_CURSOR]->m_Y = PlaceY[m_Row];
     }
     m_pWork[WORK_LINE_CURSOR]->m_Y = LineY[m_Line];
-    m_pWork[WORK_KEY_HELP]->m_MessageNo = 0x20BB;
-    m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = 0x20BB;
+    m_pWork[WORK_KEY_HELP]->m_MessageNo = TEXT_KEY_SELECT;
+    m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = TEXT_KEY_SELECT;
     m_CommandNum = 0;
     for (u32 i = 0; i < COMMAND_NUM; i++) {
         if (CoreSave.ckGodReel(CommandTable[i])) {
@@ -91,18 +100,18 @@ void cSubScrGodReel::move() {
     for (u32 i = 0; i < PLACE_NUM; i++) {
         if (CoreSave.getReelCommand(i) != COMMAND_NO_NUM) {
             m_pWork[WORK_PLACE + i]->m_TexNo = TEX_COMMAND;
-            m_pWork[WORK_PLACE + i]->m_MessageNo = CoreSave.getReelCommand(i) + 0x30D1;
+            m_pWork[WORK_PLACE + i]->m_MessageNo = CoreSave.getReelCommand(i) + cMessage::TEXT_COMMAND;
         } else {
             m_pWork[WORK_PLACE + i]->m_TexNo = TEX_EMPTY;
-            m_pWork[WORK_PLACE + i]->m_MessageNo = 0x30C1;
+            m_pWork[WORK_PLACE + i]->m_MessageNo = cMessage::TEXT_LINE_EMPTY;
         }
     }
     for (u32 i = 0; i < LINE_NUM; i++) {
         if (i + m_LineTop >= m_CommandNum) {
             m_pWork[WORK_LINE + i]->m_TexNo = TEX_EMPTY;
-            m_pWork[WORK_LINE + i]->m_MessageNo = 0x30C1;
+            m_pWork[WORK_LINE + i]->m_MessageNo = cMessage::TEXT_LINE_EMPTY;
         } else {
-            m_pWork[WORK_LINE + i]->m_MessageNo = CommandTable[m_Command[i + m_LineTop]] + 0x30D1;
+            m_pWork[WORK_LINE + i]->m_MessageNo = CommandTable[m_Command[i + m_LineTop]] + cMessage::TEXT_COMMAND;
             m_pWork[WORK_LINE + i]->m_TexNo = TEX_COMMAND;
         }
     }
@@ -125,11 +134,11 @@ void cSubScrGodReel::move() {
             bitOff(m_pWork[WORK_21]->m_Flag, cIDWork::NO_3);
             m_pWork[WORK_LINE_CURSOR]->m_Flag &= ~cIDWork::HIDE;
             if (m_pWork[WORK_LINE + m_Line]->m_TexNo == TEX_COMMAND) {
-                m_pWork[WORK_KEY_HELP]->m_MessageNo = 0x20BB;
-                m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = 0x20BB;
+                m_pWork[WORK_KEY_HELP]->m_MessageNo = TEXT_KEY_SELECT;
+                m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = TEXT_KEY_SELECT;
             } else {
-                m_pWork[WORK_KEY_HELP]->m_MessageNo = 0x20BC;
-                m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = 0x20BC;
+                m_pWork[WORK_KEY_HELP]->m_MessageNo = TEXT_KEY_NONE;
+                m_pWork[WORK_KEY_HELP + 1]->m_MessageNo = TEXT_KEY_NONE;
             }
             break;
         }
@@ -142,27 +151,27 @@ void cSubScrGodReel::move() {
         m_pWork[WORK_BAR]->m_Y = m_pWork[WORK_BAR]->m_pParam->m_Y;
     }
     if (m_Row == ROW_BACK) {
-        m_pWork[WORK_HELP]->m_MessageNo = 0x2000;
-        m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2000;
+        m_pWork[WORK_HELP]->m_MessageNo = TEXT_EMPTY;
+        m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_EMPTY;
     } else {
         u16 command = CoreSave.getReelCommand(m_Row + m_Column * ROW_NUM);
         switch (m_Cursor) {
         case STATE_PLACE:
             if (command != COMMAND_NO_NUM) {
-                m_pWork[WORK_HELP]->m_MessageNo = command + 0x2085;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = command + 0x2085;
+                m_pWork[WORK_HELP]->m_MessageNo = command + TEXT_HELP;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = command + TEXT_HELP;
             } else {
-                m_pWork[WORK_HELP]->m_MessageNo = 0x2000;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2000;
+                m_pWork[WORK_HELP]->m_MessageNo = TEXT_EMPTY;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_EMPTY;
             }
             break;
         case STATE_COMMAND:
             if (m_CommandNum != 0 && m_Line + m_LineTop < m_CommandNum) {
-                m_pWork[WORK_HELP]->m_MessageNo = CommandTable[m_Command[m_Line + m_LineTop]] + 0x2085;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = CommandTable[m_Command[m_Line + m_LineTop]] + 0x2085;
+                m_pWork[WORK_HELP]->m_MessageNo = CommandTable[m_Command[m_Line + m_LineTop]] + TEXT_HELP;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = CommandTable[m_Command[m_Line + m_LineTop]] + TEXT_HELP;
             } else {
-                m_pWork[WORK_HELP]->m_MessageNo = 0x2000;
-                m_pWork[WORK_HELP + 1]->m_MessageNo = 0x2000;
+                m_pWork[WORK_HELP]->m_MessageNo = TEXT_EMPTY;
+                m_pWork[WORK_HELP + 1]->m_MessageNo = TEXT_EMPTY;
             }
             break;
         }
@@ -254,10 +263,10 @@ void cSubScrGodReel::control() {
 
 void cSubScrGodReel::back() {
     switch (m_Mode) {
-    case 0:
+    case MODE_HISTORY:
         m_NextId = SUB_SCR_BACK;
         break;
-    case 1:
+    case MODE_ALONE:
         m_NextId = SUB_SCR_NONE;
         break;
     }

@@ -33,7 +33,16 @@ public:
 
     /* texts of DATA_SYSTEM2, for all screens of the game */
     enum {
-        TEXT_TEMPORARY = 0x3000 /* "It is a temporary message.": stands in a part without a text of its own */
+        TEXT_TEMPORARY = 0x3000, /* "It is a temporary message.": stands in a part without a text of its own */
+        TEXT_YES = 0x300D,
+        TEXT_NO = 0x300E,
+        TEXT_SKILL = 0x304E,     /* the names of the blows, SKILL_DATA::m_NameNo is added */
+        TEXT_LINE_EMPTY = 0x30C1, /* a line of strokes */
+        TEXT_TECHNIQUE = 0x30C5,
+        TEXT_COMMAND = 0x30D1,   /* the names of the blows of the god reel, eCommandNo is added */
+        TEXT_GET = 0x30F0,       /* "... Acquired!" */
+        TEXT_ROULETTE = 0x30F1,
+        TEXT_ROULETTE_KEYS = 0x30F2 /* select, OK, cancel */
     };
 
     void systemInit();

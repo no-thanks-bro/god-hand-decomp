@@ -25,7 +25,7 @@ void cSubScrShopEntrance::open() {
     for (int i = 0; i < WORK_NUM; i++) {
         m_pWork[i] = m_IdBase.getIDWork(i);
     }
-    if (m_Mode == 1) {
+    if (m_Mode == MODE_RETURN) {
         m_Cursor = STATE_SELECT;
         m_pWork[WORK_3]->m_Flag &= ~cIDWork::HIDE;
     }
@@ -34,7 +34,7 @@ void cSubScrShopEntrance::open() {
 
 void cSubScrShopEntrance::close() {
     cSubScrBase::close();
-    if (m_Mode == 1) {
+    if (m_Mode == MODE_RETURN) {
         m_Alpha = 0;
     }
     m_IdBase.release();
@@ -55,7 +55,7 @@ void cSubScrShopEntrance::move() {
         m_Alpha = ALPHA_MAX;
         break;
     case STATE_OUT:
-        if (m_Mode == 1) {
+        if (m_Mode == MODE_RETURN) {
             m_Alpha = ALPHA_MAX;
             m_NextId = SUB_SCR_BACK;
             m_Cursor = STATE_IN;

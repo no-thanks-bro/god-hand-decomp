@@ -90,10 +90,10 @@ void cSubScrBonus::control() {
 
 void cSubScrBonus::back() {
     switch (m_Mode) {
-    case 0:
+    case MODE_HISTORY:
         m_NextId = SUB_SCR_BACK;
         break;
-    case 1:
+    case MODE_ALONE:
         m_NextId = SUB_SCR_NONE;
         break;
     }

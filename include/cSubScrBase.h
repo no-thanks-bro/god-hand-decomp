@@ -28,6 +28,12 @@ enum eSubScrId {
 
 class cSubScrBase {
 public:
+    /* m_Mode of cSubScrBonus and cSubScrGodReel. GUESS: the names */
+    enum {
+        MODE_HISTORY = 0, /* when it ends, the screen before it comes again */
+        MODE_ALONE = 1    /* there was none before it */
+    };
+
     virtual void init();
     virtual void open();
     virtual void close();
@@ -52,7 +58,7 @@ public:
     signed char m_Cursor3;    /* 0x5C */
     signed char m_Unknown5D;  /* 0x5D */
     eSubScrId m_NextId;       /* 0x60 the screen that follows; its own number: it stays open */
-    unsigned char m_Mode;     /* 0x64 GUESS: 1: opened without another screen before it */
+    unsigned char m_Mode;     /* 0x64 MODE_..., or what the screen itself has for it */
     unsigned int m_StopFlag;  /* 0x68 what Sys had before open() */
     unsigned int m_StopFlag2; /* 0x6C */
 };

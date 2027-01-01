@@ -251,10 +251,10 @@ void cSubScr::move() {
                     m_History[m_HistoryNum] = SUB_SCR_NONE;
                     if (m_HistoryNum >= 3) {
                         if (m_History[m_HistoryNum - 1] == SUB_SCR_MAP) {
-                            m_ShopEntrance.m_Mode = 1;
+                            m_ShopEntrance.m_Mode = cSubScrShopEntrance::MODE_RETURN;
                         }
                     } else if (m_NextId == SUB_SCR_MAP) {
-                        m_Map.m_Mode = 2;
+                        m_Map.m_Mode = cSubScrMap::MODE_CASINO;
                     }
                 }
             } else if (id != m_Id) {
@@ -265,11 +265,11 @@ void cSubScr::move() {
                 m_NextId = pScr->m_NextId;
                 switch (m_NextId) {
                 case SUB_SCR_SHOP_ENTRANCE:
-                    m_ShopEntrance.m_Mode = 1;
+                    m_ShopEntrance.m_Mode = cSubScrShopEntrance::MODE_RETURN;
                     break;
                 case SUB_SCR_WAZA:
                     if (m_Id == SUB_SCR_SHOP_MAIN) {
-                        m_Waza.m_Mode = 1;
+                        m_Waza.m_Mode = cSubScrWaza::MODE_SHOP;
                     }
                     break;
                 }
@@ -381,7 +381,7 @@ void cSubScr::move() {
         break;
     case STEP_SAVE_END:
         m_Id = SUB_SCR_MAP;
-        m_Map.m_Mode = 3;
+        m_Map.m_Mode = cSubScrMap::MODE_CASINO_SAVE;
         m_Step = STEP_OPEN;
         break;
     case STEP_LOAD:
@@ -406,7 +406,7 @@ void cSubScr::move() {
     case STEP_LOAD_END:
         if (flagTest(Sys.m_Flag584, cSys::FLAG584_LOADED)) {
             forceClose();
-            SubScrOn(SUB_SCR_MAP, 3, FLAG_START_NO_FADE | FLAG_END_NO_FADE_IN);
+            SubScrOn(SUB_SCR_MAP, cSubScrMap::MODE_CASINO_SAVE, FLAG_START_NO_FADE | FLAG_END_NO_FADE_IN);
         } else {
             m_Id = SUB_SCR_OPTION;
         }

@@ -1,5 +1,6 @@
 #include <new>
 #include "cCockRoulette.h"
+#include "cMessage.h"
 #include "gp.h"
 #include "mtx.h"
 #include "packet.h"
@@ -182,7 +183,7 @@ void cCockRoulette::move() {
         m_ClockID.getIDWork(0)->m_X = ClockPos[0];
         m_ClockID.getIDWork(0)->m_Y = ClockPos[1];
         m_ClockID.getIDWork(1)->m_Rot = (f32)m_Timer * 6.28f / (f32)getSelectTime();
-        m_ClockID.getIDWork(2)->m_MessageNo = 0x30F2;
+        m_ClockID.getIDWork(2)->m_MessageNo = cMessage::TEXT_ROULETTE_KEYS;
         m_ClockFrontID.getIDWork(0)->m_X = ClockPos[0];
         m_ClockFrontID.getIDWork(0)->m_Y = ClockPos[1];
         m_ClockID.move();

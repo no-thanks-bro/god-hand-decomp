@@ -8,6 +8,11 @@
 
 class cSubScrWaza : public cSubScrBase {
 public:
+    /* m_Mode */
+    enum {
+        MODE_MENU = 0,
+        MODE_SHOP = 1 /* opened by the shop, which comes again when it ends */
+    };
     /* m_Cursor */
     enum {
         STEP_COMBO = 0, /* a place for a blow is chosen */

@@ -6,6 +6,9 @@
 
 class cSubScrShopEntrance : public cSubScrBase {
 public:
+    enum {
+        MODE_RETURN = 1 /* m_Mode: back from another screen; the picture is there at once. GUESS: the name */
+    };
     /* m_Cursor: what the screen does */
     enum {
         STATE_IN = 0,
