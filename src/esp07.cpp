@@ -100,10 +100,9 @@ void esp07::Trans() {
         sceVu0IVECTOR center;
         center[0] = (int)(m_CenterX * 16.0f) + ((0x800 - DisplayW() / 2) << 4);
         center[1] = (int)(m_CenterY * 16.0f) + (DISPLAY_TOP << 4);
-        /* FAKE: `w` as a variable; only the order of the two constants shows it */
-        int w = 1;
+        int z = 1; /* in the order table */
         center[2] = 0xFFF00;
-        center[3] = w;
+        center[3] = 1;
         s_CenterQ = 1.0f;
         f32 s[5];
         f32 t[5];
@@ -169,7 +168,7 @@ void esp07::Trans() {
         }
         putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 0));
         putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DisplayW() / 64, 0, 0));
-        addOt(1, pPacket, 0, COPY_BEFORE, 1);
+        addOt(z, pPacket, 0, COPY_BEFORE, 1);
     }
 }
 

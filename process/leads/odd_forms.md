@@ -1,5 +1,27 @@
 # The places marked FAKE: what was tried
 
+## Eighth round, 1 January 2027
+
+- **Solved: `createBomb`, `moveGodReel`, and the helpers `isSameId`, `isNotSame`.** `range.h` has two general comparisons: `isFrom(const int &, const int &)` (`createBomb`, `cEventActor`, `setScrollFlagScrollLayer`) and
+  `isSame(int, const int &)` (`moveGodReel`, r300, r501, r607). All four pairs of by value and by reference were compiled for each file: "first by value, second by reference" is the only one that fits all users of `isSame()`.
+  In `createBomb` the first has to be a reference too. `isIdFrom(int, int)` is left for `cEmManage`, by value. `isInRange()` cannot be built on `isFrom()` (`moveEm22Swell` 97.5%, `movePlayPendulum` 90.5%).
+- **Solved: `esp07::Trans`, the variable with the 1:** it is the place in the order table, `int z = 1;` with `addOt(z, ..)` at the end, as in `esp18::Trans`. Every constant of a mark is worth this question: what else in the function has this value?
+- `esp07::Trans`, the limit for `rate`: what it does: behind it `s_CenterQ = 1.0f` no longer shares the register of `rate`, but that of the 1.0f of the corners, which leaves the loop. A plain `if` that is never true does not do it (one test, two tests, a `return`,
+  a test of `z`: 93.9%), only an `if` with an `else if` behind it. About 70 forms. Nothing in the game shows which question it was.
+- `esp18::Trans`: the 1 (`tcc`) is set in front of `setAlphaReg()` and lives in $s0 over the call, also as the 1 of `m_DrawType != 1`; for `z` no register is left. So it was a variable or an argument, not a number. `th` is the last variable in the word of the whole screen:
+  the constants up to it and behind it are joined apart.
+- r501 `leave` (the empty loop): **proven to be a loop that is gone**: the game has a `nop` in front of the label at 0x544, the place behind the `if` of `exec()`. Tried at 14 places (constructor, `exec()`, `leave()`, the two setters): only between `setStartPos()` and `goToPlayer()` it matches;
+  at the earlier places everything but this `nop` is right (98.6%). Without it 91.9%, whichever rule of the compiler is off. Same kind as `UpdateLevel`. Nine forms of `isLost()` and `exec()`: at most 96.5%.
+- `cScenario::execUpCut`: the cause: the compiler (`cse`) keeps the variable and not the register of the result only if the variable is named again **behind** the block, in front of the next label. `upCutTask(); no = -1;` in the other arm matches, as `no = 0;` in front of the call does; nobody reads it: not taken.
+  20 more forms (`switch`, `? :`, `return`s, a function that starts the task, sets the mask and returns the number): at most 90%.
+- `pl00::kickBomb`: `pBomb` loaded a second time from the list (`*pNow`, `p[-1]`, 9 forms): at most 92.1%; set once, the compiler replaces it by `pObj` in every later block.
+- `cVram::sendImage`: a size that is set twice lands in `lo`, set once in a register (75.2%). The related `setTransImage` counts the lines, `(all + line - 1) / line`, and does not use the number, but in two arms. Here about 290 forms: this count with one arm and with two, `lines++` for a rest, the size in each `case`, inline functions.
+  Only the size written again behind a test of the remainder matches, with or without a variable for the remainder.
+- `goto next` (`cMcLoad`, `cMcSave`, `cMcBoot`): only thought through. The jumps go from one `case` into another and `m_SubStep` is not set again, so neither a loop around the `switch` nor a call of itself can give them; in `fileLoad` they come from two different `case`s.
+- `checkNotMotion`: the four searches with `break` and a test of `cut` behind each (nested, or in `do { .. break; .. } while (0)`): 24 to 44.7%, the best without `goto` so far. `getTrackKeyFloat` in the same way 49.2%.
+- `cEm00::Move` (`isCollision`): plain 99.71%, whichever of the two rules of the compiler is off.
+- `isValid`, `moveBet`, `R1_arenaStand`, `checkPlCamera`, `getTrackKey8`, `getTrackKey16`: not touched in this round.
+
 ## Seventh round, 1 January 2027: the marks by cause (start here)
 
 Solved places are not listed any more. With `tools/late_loads.py` two rules of the compiler can be switched off; "plain" is the form without the mark.
@@ -20,13 +42,11 @@ Solved places are not listed any more. With `tools/late_loads.py` two rules of t
 2. **Solved: r205 `taskOpenDoor`.** The first step of the door stood in front of the loop and once more at the end of its body: `z += speed; do { sleep(1); if (!(way < 10.0f)) { break; } way += speed; z += speed; } while (1);`. The compiler joins the two
    (`idioms/loops.md`). `while (1)` and `for (;;)` give 74%, because the compiler turns these round; the same loop in an inline function with `return` in place of `break` matches as well.
    Tried with the same thought: `main` (`gameInit()` again behind `softReset()`): 72 to 81%. The game has a label in front of `gameInit()` before the instructions are put in order, so it was a jump.
-3. **Marks that are too strict, in the opinion of this reader; for the main session.**
+3. **Marks that looked too strict to this reader.** Decided: a mark goes only when a natural form matches.
    - `main` (`goto restart`): the label is proven (2), and every loop takes other constants out. A jump back to the start after a soft reset is what a programmer writes.
    - `getTrackKey8`, `16`, `Float` (`goto found`, `between`), `checkNotMotion` (`goto found`): the way out of a search to the piece that uses what was found, with a `return` or the next search between. C has no other way that does not ask again, and the
      game does not ask again. About 12,000 forms of `Float`.
    - `SdeCurveVolGet`, `SdeCurvePitchGet` (`goto end`): one common end of a C function.
-   - `createBomb` (`isNoHand`): any comparison with both sides by reference matches, `bool f(const int &no, const int &min) { return no >= min; }`, also turned round as `!(no < max)`. That is one half of `isInRange()` of `range.h`, which has its three
-     arguments by reference in the whole game (`isInRange(hand, 0, 2)` itself: 98.45%, one test for below 0 too many). A test for the range next to it in `range.h` would be no steering. By value 79.5%.
    Not too strict: `goto vol`, `goto next` (the block is the same in several states, but nobody would jump into a `case`), all empty loops, the stores without effect.
 4. **Still without a cause:**
    - `goto vol` (four sde files): 37 more forms. The call written twice loses because the two stores in front of it are joined; they are not joined when something stands between the `if` / `else` and the call: with the left arm in
@@ -35,8 +55,6 @@ Solved places are not listed any more. With `tools/late_loads.py` two rules of t
      stood around `m_Level = m_pLevel->m_Level;` alone, behind the `return`. With the test inside the loop 37 to 60%, `for (p = m_pLevel; p; p++)` 92.5%.
    - r003, r105 `MoveFlag`: a static member, an array, a structure, a plain variable or one declared `extern` in place of `FLAG_NUM` 96.4% (the address is not made in two steps); `const int &` parameters of eight small functions 69 to 93.7%; the reference
      declared inside the loop 96.4%. The address was taken in front of the loop.
-   - `moveGodReel`: 98 pairs of comparisons (by value, by reference, turned round) for the two questions for `COMMAND_DEAD_PAN`: the first is always a plain one, in the second `no` is taken by reference. `isSameId(COMMAND_DEAD_PAN, no)` matches, but only with the
-     arguments turned round; not taken. The copy `skill` is not needed. A cast `(eCommandNo &)no` 94%, setters for the list 72 to 93%.
    - `ESP_CONTROL::isValid`: 11 more forms, at most 40%.
    - `ChkLine`: 12 more forms, at most 97.10%. `esp07::Trans`, `esp18::Trans`: only compared with the two rules off.
 
@@ -96,7 +114,6 @@ Tested means: the plainer form was compiled and every function of the file compa
 - **Read, natural or marked before:** all hits of `goto`, `while (0)`, empty bodies, store to itself, `volatile` (8), `x + 0` (15), `x * 1` (14), casts of functions (8). The `goto next` of `cMcLoad` and `cMcSave` and the `goto disp` of the sde files were only listed, not tried.
 - **Listed, not judged one by one:** 145 unused parameters, 619 includes that clang calls unused, 155 local copies of a variable (the numbers among them were tested), 294 `== true` and the like, 292 `switch` with equal neighbours.
 - `getPrev()` / `getNext()` (4 files) and `getGroupEnd()` (11 files) need their `const int &` in most files; no mark, the same function stands in several files.
-- The three `isIdFrom()` / `isFrom()` / `isObjId()` compare a number with a constant that the game has in a register; `isInRange()` of `range.h` and `isIdInRange()` of `objId.h` do not give their code. One common function is still to be found.
 - Plainer forms that also match and were left as they are: `w2`, `h2` in `cScrSpriteDraw.cpp`, `time` in `cOmb3.cpp`, `val` in `sde_ssq.cpp`.
 ## Fourth round, 31 December 2026
 
@@ -123,7 +140,6 @@ Tested means: the plainer form was compiled and every function of the file compa
 - `DogRace::moveBet`: any question for `m_Flag58c` behind `moveTestKey()` matches whose answer nobody uses: `bitCk`, `flagTest`, the line of the test keys of Slot1 and Slot2 (`if (bitCk(.., FLAG58C_TEST) && (Sys.m_Key.m_Onon & ..)) { }`) with nothing in it, a test switched off with `&& 0`. The game does not show which; without it 97.24%, the key asked through an inline function 96 to 97%.
 - `ChkLine`: two of the three empty loops are enough: in front of the `if`, and at the end of its `else`. A clamp function with a result, `min()`, `? :`, one real `do { .. break; .. } while (0)` or `while (1)` around the piece: at most 97.10%.
 - `checkNotMotion`: only read. Six values leave the four searches; in the game they are in registers or were moved to the stack by the compiler. A function would need references or a struct, and both put them on the stack.
-- `dbObj` has no mark any more.
 ## Second half of the audit, 31 December 2026: stopped early, what is done and what is left
 
 Every change was compiled by itself and the whole object (code, data, references, symbols) compared with the one before.
@@ -133,8 +149,6 @@ Every change was compiled by itself and the whole object (code, data, references
 - **Done: `goto disp`** of `sde_acx`, `sde_adxt`, `sde_afs`, `sde_aix`: the drawing and the `return` written out at the place of the jump give the same object.
 - **Done: `goto next`** of `cMcLoad`, `cMcSave`, `cMcBoot` (`fileCheck`, `fileLoad`): marked FAKE. The game jumps straight to the block of step 0 and does not set or read `m_SubStep` again (only `cMcBoot::fileCheck` stores a 1),
   so nothing that goes through the `switch` again can be it. Compiled: a loop around the `switch` with and without `m_SubStep = 0` 17 to 37%, a call of itself 82 to 91%, the block written out at each jump 27 to 79%, a loop in step 1 that step 2 enters (`cMcBoot`) 58%.
-- **Done: one function for `isFrom`, `isIdFrom`, `isObjId`, `isSameKind`**: `isIdFrom(int, const int &)` and `isSameId(int, const int &)` in `objId.h` fit all five files; three FAKE marks are gone. Both parameters by reference fit three files only.
-  `isIdInRange()` cannot be built on `isIdFrom()` (`cObj::setId` 49%), and `setScrollFlagScrollLayer.cpp` needs its own `isIdIn()`. `isNotSame` of r501 was not tried.
 - **Done: the plainer forms.** `w`, `h` used directly in `drawRectLine` and `drawTexRot`; `limitInt()` of `range.h` for `clampTime` of `cOmb3`; `SdeVolMul` and `SdeAngToPan` of `sde_ssq` without the second variable.
 - **Done: the four lists**, by `process/tools/audit/sweep.py` (kinds `bool`, `ret`, `case`, `copy`; without cEm00, r501, `Quaternion_2`, and `dbObj` only in part). Nearly all stand in the game, do not try them again:
   - `== true` and the like: 241 of 249 give other code without it. The 8 others (`m_IsOpen == false` of cOl22 and cOl29 ...) stand beside ones that must stay, so they stay too.
@@ -156,6 +170,5 @@ Every change was compiled by itself and the whole object (code, data, references
 - `acxEditVol` (and its three sisters, `goto vol`): written twice 93.8%, in four places, with a setter, both keys in one `if`, an inline function that says whether a key was down: 78 to 90%. The game's two arms jump to the common piece each by itself.
 - `SdeCurveVolGet` (`goto end`): `return 0` everywhere 65.7%, a shared inline function for both curves 80%, `break`, `else`, the test turned round: 45 to 61%.
 - `cVram::sendImage`: `lines++` in the test, `rest` as a variable, the product written again, a last line: 45 to 72%.
-- `pl00::moveGodReel` (`isCommand`): the address of `no` was taken. `no == COMMAND_DEAD_PAN` in a function by value, the call of `isReelCommand` in a function with `const int &`, without the copy `skill`, matches too; all by value 95.8%. 55 forms. Not taken.
 - `pl00::kickBomb`: the game copies `pObj` into `pBomb` behind the test of the kind, asks `pBomb` for its parent and place, and throws `pObj`. 50 forms (the tests, the range of the place, the throw, the whole body as inline functions; the cast through a reference;
   `pBomb` outside of the loop): 36 to 81%. Only a `pBomb` with two values comes near, `cOm60 *pBomb = 0; if (pObj->isId(OBJ_ID_OM64)) { pBomb = (cOm60 *)pObj; } if (!pBomb) continue;` with the throw through `pObj`: 97.4%, the test for 0 stays.
