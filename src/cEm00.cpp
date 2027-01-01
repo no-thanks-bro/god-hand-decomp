@@ -317,89 +317,89 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         switch (m_EmKind) {
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            EspSys.effDataRegist(eEffDataType_Em0c, (void *)DATA(1962));
+            EspSys.effDataRegist(eEffDataType_Em0c, (void *)DATA(DATA_EFF_EM0C));
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
-            EspSys.effDataRegist(eEffDataType_Em14, (void *)DATA(1701));
+            EspSys.effDataRegist(eEffDataType_Em14, (void *)DATA(DATA_EFF_EM14));
             break;
         case OBJ_ID_EM23:
-            EspSys.effDataRegist(eEffDataType_Em23, (void *)DATA(2893));
+            EspSys.effDataRegist(eEffDataType_Em23, (void *)DATA(DATA_EFF_EM23));
             break;
         case OBJ_ID_EM41:
-            EspSys.effDataRegist(eEffDataType_Em41, (void *)DATA(3711));
+            EspSys.effDataRegist(eEffDataType_Em41, (void *)DATA(DATA_EFF_EM41));
             break;
         case OBJ_ID_EM52:
-            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(1065));
-            EspSys.effDataRegist(eEffDataType_Em52, (void *)DATA(2362));
+            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(DATA_EFF_EM1A));
+            EspSys.effDataRegist(eEffDataType_Em52, (void *)DATA(DATA_EFF_EM52));
             break;
         case OBJ_ID_EM64:
-            EspSys.effDataRegist(eEffDataType_Em52, (void *)DATA(2362));
-            EspSys.effDataRegist(eEffDataType_Em64, (void *)DATA(3226));
+            EspSys.effDataRegist(eEffDataType_Em52, (void *)DATA(DATA_EFF_EM52));
+            EspSys.effDataRegist(eEffDataType_Em64, (void *)DATA(DATA_EFF_EM64));
             break;
         case OBJ_ID_EM65:
-            EspSys.effDataRegist(eEffDataType_Em65, (void *)DATA(3528));
+            EspSys.effDataRegist(eEffDataType_Em65, (void *)DATA(DATA_EFF_EM65));
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            EspSys.effDataRegist(eEffDataType_Em50, (void *)DATA(1595));
+            EspSys.effDataRegist(eEffDataType_Em50, (void *)DATA(DATA_EFF_EM50));
             break;
         case OBJ_ID_EM60:
-            EspSys.effDataRegist(eEffDataType_Em50, (void *)DATA(1595));
-            EspSys.effDataRegist(eEffDataType_Em60, (void *)DATA(3084));
+            EspSys.effDataRegist(eEffDataType_Em50, (void *)DATA(DATA_EFF_EM50));
+            EspSys.effDataRegist(eEffDataType_Em60, (void *)DATA(DATA_EFF_EM60));
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            EspSys.effDataRegist(eEffDataType_Em56, (void *)DATA(2403));
+            EspSys.effDataRegist(eEffDataType_Em56, (void *)DATA(DATA_EFF_EM56));
             break;
         case OBJ_ID_EM09:
-            EspSys.effDataRegist(eEffDataType_Em09, (void *)DATA(3331));
+            EspSys.effDataRegist(eEffDataType_Em09, (void *)DATA(DATA_EFF_EM09));
             break;
         case OBJ_ID_EM1F:
-            EspSys.effDataRegist(eEffDataType_Em09, (void *)DATA(3331));
-            EspSys.effDataRegist(eEffDataType_Em1f, (void *)DATA(3393));
+            EspSys.effDataRegist(eEffDataType_Em09, (void *)DATA(DATA_EFF_EM09));
+            EspSys.effDataRegist(eEffDataType_Em1f, (void *)DATA(DATA_EFF_EM1F));
             break;
         case OBJ_ID_EM70:
         case OBJ_ID_EM71:
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            EspSys.effDataRegist(eEffDataType_Em70, (void *)DATA(2132));
+            EspSys.effDataRegist(eEffDataType_Em70, (void *)DATA(DATA_EFF_EM70));
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            EspSys.effDataRegist(eEffDataType_Em75, (void *)DATA(2204));
+            EspSys.effDataRegist(eEffDataType_Em75, (void *)DATA(DATA_EFF_EM75));
             break;
         case OBJ_ID_EM08:
         case OBJ_ID_EM0B:
-            EspSys.effDataRegist(eEffDataType_Em0b, (void *)DATA(1900));
+            EspSys.effDataRegist(eEffDataType_Em0b, (void *)DATA(DATA_EFF_EM0B));
             break;
         case OBJ_ID_EM1C:
-            EspSys.effDataRegist(eEffDataType_Em0b, (void *)DATA(1900));
-            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(1065));
+            EspSys.effDataRegist(eEffDataType_Em0b, (void *)DATA(DATA_EFF_EM0B));
+            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(DATA_EFF_EM1A));
             break;
         case OBJ_ID_EM11:
-            EspSys.effDataRegist(eEffDataType_Em11, (void *)DATA(2322));
+            EspSys.effDataRegist(eEffDataType_Em11, (void *)DATA(DATA_EFF_EM11));
             break;
         case OBJ_ID_EM0E:
         case OBJ_ID_EM13:
         case OBJ_ID_EM17:
-            EspSys.effDataRegist(eEffDataType_Em17, (void *)DATA(3012));
+            EspSys.effDataRegist(eEffDataType_Em17, (void *)DATA(DATA_EFF_EM17));
             break;
         case OBJ_ID_EM6A:
-            EspSys.effDataRegist(eEffDataType_Em6a, (void *)DATA(3916));
+            EspSys.effDataRegist(eEffDataType_Em6a, (void *)DATA(DATA_EFF_EM6A));
             break;
         case OBJ_ID_EM47:
-            EspSys.effDataRegist(eEffDataType_Em47, (void *)DATA(3853));
+            EspSys.effDataRegist(eEffDataType_Em47, (void *)DATA(DATA_EFF_EM47));
             break;
         case OBJ_ID_EM18:
         case OBJ_ID_EM46:
-            EspSys.effDataRegist(eEffDataType_Em46, (void *)DATA(3838));
+            EspSys.effDataRegist(eEffDataType_Em46, (void *)DATA(DATA_EFF_EM46));
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            EspSys.effDataRegist(eEffDataType_Em78, (void *)DATA(2027));
-            EspSys.effDataRegist(eEffDataType_Em46, (void *)DATA(3838));
+            EspSys.effDataRegist(eEffDataType_Em78, (void *)DATA(DATA_EFF_EM78));
+            EspSys.effDataRegist(eEffDataType_Em46, (void *)DATA(DATA_EFF_EM46));
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -416,12 +416,12 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         case OBJ_ID_EM4D:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(1065));
+            EspSys.effDataRegist(eEffDataType_Em1a, (void *)DATA(DATA_EFF_EM1A));
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            EspSys.effDataRegist(eEffDataType_Em42, (void *)DATA(3442));
+            EspSys.effDataRegist(eEffDataType_Em42, (void *)DATA(DATA_EFF_EM42));
             break;
         }
         break;
@@ -1366,8 +1366,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     frame = 0.0f;
     switch (m_EmKind) {
     default:
-        motion = DATA(38);
-        seq = DATA(39);
+        motion = DATA(DATA_MOT_STAND);
+        seq = DATA(DATA_SEQ_STAND);
         break;
     case OBJ_ID_EM02:
     case OBJ_ID_EM03:
@@ -1377,19 +1377,19 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM29:
     case OBJ_ID_EM2A:
     case OBJ_ID_EM4B:
-        motion = DATA(402);
-        seq = DATA(403);
+        motion = DATA(DATA_MOT_STAND_EM02);
+        seq = DATA(DATA_SEQ_STAND_EM02);
         break;
     case OBJ_ID_EM56:
     case OBJ_ID_EM7E:
-        motion = DATA(2411);
-        seq = DATA(2412);
+        motion = DATA(DATA_MOT_STAND_EM56);
+        seq = DATA(DATA_SEQ_STAND_EM56);
         break;
     case OBJ_ID_EM42:
     case OBJ_ID_EM43:
     case OBJ_ID_EM44:
-        motion = DATA(3443);
-        seq = DATA(3444);
+        motion = DATA(DATA_MOT_STAND_EM42);
+        seq = DATA(DATA_SEQ_STAND_EM42);
         break;
     case OBJ_ID_EM14:
     case OBJ_ID_EM15:
@@ -1407,17 +1407,17 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM4C:
     case OBJ_ID_EM4E:
     case OBJ_ID_EM5A:
-        motion = DATA(1066);
-        seq = DATA(1067);
+        motion = DATA(DATA_MOT_STAND_EM1A);
+        seq = DATA(DATA_SEQ_STAND_EM1A);
         break;
     case OBJ_ID_EM25:
     case OBJ_ID_EM4D:
-        motion = DATA(3874);
-        seq = DATA(3875);
+        motion = DATA(DATA_MOT_STAND_EM25);
+        seq = DATA(DATA_SEQ_STAND_EM25);
         break;
     case OBJ_ID_EM52:
-        motion = DATA(2363);
-        seq = DATA(2364);
+        motion = DATA(DATA_MOT_STAND_EM52);
+        seq = DATA(DATA_SEQ_STAND_EM52);
         break;
     case OBJ_ID_EM0A:
     case OBJ_ID_EM0B:
@@ -1427,56 +1427,56 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM45:
     case OBJ_ID_EM46:
     case OBJ_ID_EM47:
-        motion = DATA(522);
-        seq = DATA(523);
+        motion = DATA(DATA_MOT_STAND_EM0A);
+        seq = DATA(DATA_SEQ_STAND_EM0A);
         break;
     case OBJ_ID_EM78:
     case OBJ_ID_EM79:
-        motion = DATA(2028);
-        seq = DATA(2029);
+        motion = DATA(DATA_MOT_STAND_EM78);
+        seq = DATA(DATA_SEQ_STAND_EM78);
         break;
     case OBJ_ID_EM50:
     case OBJ_ID_EM51:
-        motion = DATA(1596);
-        seq = DATA(1597);
+        motion = DATA(DATA_MOT_STAND_EM50);
+        seq = DATA(DATA_SEQ_STAND_EM50);
         break;
     case OBJ_ID_EM60:
-        motion = DATA(3086);
-        seq = DATA(3087);
+        motion = DATA(DATA_MOT_STAND_EM60);
+        seq = DATA(DATA_SEQ_STAND_EM60);
         break;
     case OBJ_ID_EM64:
-        motion = DATA(3227);
-        seq = DATA(3228);
+        motion = DATA(DATA_MOT_STAND_EM64);
+        seq = DATA(DATA_SEQ_STAND_EM64);
         break;
     case OBJ_ID_EM65:
-        motion = DATA(3529);
-        seq = DATA(3530);
+        motion = DATA(DATA_MOT_STAND_EM65);
+        seq = DATA(DATA_SEQ_STAND_EM65);
         break;
     case OBJ_ID_EM6A:
-        motion = DATA(3917);
-        seq = DATA(3918);
+        motion = DATA(DATA_MOT_STAND_EM6A);
+        seq = DATA(DATA_SEQ_STAND_EM6A);
         break;
     case OBJ_ID_EM0C:
     case OBJ_ID_EM4F:
-        motion = DATA(1963);
-        seq = DATA(1964);
+        motion = DATA(DATA_MOT_STAND_EM0C);
+        seq = DATA(DATA_SEQ_STAND_EM0C);
         break;
     case OBJ_ID_EM05:
     case OBJ_ID_EM06:
     case OBJ_ID_EM07:
     case OBJ_ID_EM08:
     case OBJ_ID_EM24:
-        motion = DATA(1368);
-        seq = DATA(1369);
+        motion = DATA(DATA_MOT_STAND_EM05);
+        seq = DATA(DATA_SEQ_STAND_EM05);
         break;
     case OBJ_ID_EM41:
-        motion = DATA(3712);
-        seq = DATA(3713);
+        motion = DATA(DATA_MOT_STAND_EM41);
+        seq = DATA(DATA_SEQ_STAND_EM41);
         break;
     case OBJ_ID_EM09:
     case OBJ_ID_EM1F:
-        motion = DATA(3334);
-        seq = DATA(3335);
+        motion = DATA(DATA_MOT_STAND_EM09);
+        seq = DATA(DATA_SEQ_STAND_EM09);
         break;
     case OBJ_ID_EM0F:
     case OBJ_ID_EM10:
@@ -1487,22 +1487,22 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM72:
     case OBJ_ID_EM73:
     case OBJ_ID_EM74:
-        motion = seq = DATA(1007);
+        motion = seq = DATA(DATA_MOT_WAIT_EM0F);
         break;
     case OBJ_ID_EM20:
     case OBJ_ID_EM21:
     case OBJ_ID_EM22:
-        motion = DATA(1776);
-        seq = DATA(1777);
+        motion = DATA(DATA_MOT_STAND_EM20);
+        seq = DATA(DATA_SEQ_STAND_EM20);
         break;
     case OBJ_ID_EM23:
-        motion = DATA(2894);
-        seq = DATA(2895);
+        motion = DATA(DATA_MOT_STAND_EM23);
+        seq = DATA(DATA_SEQ_STAND_EM23);
         break;
     case OBJ_ID_EM75:
     case OBJ_ID_EM76:
-        motion = DATA(2205);
-        seq = DATA(2206);
+        motion = DATA(DATA_MOT_STAND_EM75);
+        seq = DATA(DATA_SEQ_STAND_EM75);
         break;
     }
     switch (m_EmKind) {
@@ -1546,39 +1546,39 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
             case OBJ_ID_EM4F:
-                motion = DATA(522);
-                seq = DATA(523);
+                motion = DATA(DATA_MOT_STAND_EM0A);
+                seq = DATA(DATA_SEQ_STAND_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(2028);
-                seq = DATA(2029);
+                motion = DATA(DATA_MOT_STAND_EM78);
+                seq = DATA(DATA_SEQ_STAND_EM78);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
                 if (m_Flag2 & FLAG2_SEPARATED) {
                     motion = DATA(3630);
                     seq = DATA(3631);
                 } else {
-                    motion = DATA(3529);
-                    seq = DATA(3530);
+                    motion = DATA(DATA_MOT_STAND_EM65);
+                    seq = DATA(DATA_SEQ_STAND_EM65);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -1591,8 +1591,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -1618,12 +1618,12 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM4B:
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(259);
-                seq = DATA(260);
+                motion = DATA(DATA_MOT_ARMS_FOLDED);
+                seq = DATA(DATA_SEQ_ARMS_FOLDED);
                 break;
             default:
-                motion = DATA(259);
-                seq = DATA(260);
+                motion = DATA(DATA_MOT_ARMS_FOLDED);
+                seq = DATA(DATA_SEQ_ARMS_FOLDED);
                 break;
             }
             setRno(this, R0_ACT, R1_WAIT, 0, 1);
@@ -1631,8 +1631,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         case APP_WAIT_1:
             switch (m_EmKind) {
             default:
-                motion = DATA(255);
-                seq = DATA(256);
+                motion = DATA(DATA_MOT_SIT);
+                seq = DATA(DATA_SEQ_SIT);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -1646,12 +1646,12 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM4B:
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(255);
-                seq = DATA(256);
+                motion = DATA(DATA_MOT_SIT);
+                seq = DATA(DATA_SEQ_SIT);
                 break;
             case OBJ_ID_EM44:
-                motion = DATA(3518);
-                seq = DATA(3519);
+                motion = DATA(DATA_MOT_SIT_EM44);
+                seq = DATA(DATA_SEQ_SIT_EM44);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -1689,41 +1689,41 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1368);
-                seq = DATA(1369);
+                motion = DATA(DATA_MOT_STAND_EM05);
+                seq = DATA(DATA_SEQ_STAND_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3712);
-                seq = DATA(3713);
+                motion = DATA(DATA_MOT_STAND_EM41);
+                seq = DATA(DATA_SEQ_STAND_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -1740,12 +1740,12 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             setRno(this, R0_ACT, R1_WAIT, 0, 2);
@@ -1753,8 +1753,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         case APP_SIT:
             switch (m_EmKind) {
             default:
-                motion = DATA(255);
-                seq = DATA(256);
+                motion = DATA(DATA_MOT_SIT);
+                seq = DATA(DATA_SEQ_SIT);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -1768,12 +1768,12 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM4B:
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(255);
-                seq = DATA(256);
+                motion = DATA(DATA_MOT_SIT);
+                seq = DATA(DATA_SEQ_SIT);
                 break;
             case OBJ_ID_EM44:
-                motion = DATA(3518);
-                seq = DATA(3519);
+                motion = DATA(DATA_MOT_SIT_EM44);
+                seq = DATA(DATA_SEQ_SIT_EM44);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -1812,41 +1812,41 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1368);
-                seq = DATA(1369);
+                motion = DATA(DATA_MOT_STAND_EM05);
+                seq = DATA(DATA_SEQ_STAND_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3712);
-                seq = DATA(3713);
+                motion = DATA(DATA_MOT_STAND_EM41);
+                seq = DATA(DATA_SEQ_STAND_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -1857,18 +1857,18 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM72:
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
-                motion = DATA(1013);
-                seq = DATA(1014);
+                motion = DATA(DATA_MOT_STAND_UP_EM0F);
+                seq = DATA(DATA_SEQ_STAND_UP_EM0F);
                 break;
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             setRno(this, R0_ACT, R1_WAIT, 0, 3);
@@ -1886,8 +1886,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         case APP_WAIT_ACTION:
             switch (m_EmKind) {
             default:
-                motion = DATA(38);
-                seq = DATA(39);
+                motion = DATA(DATA_MOT_STAND);
+                seq = DATA(DATA_SEQ_STAND);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -1897,19 +1897,19 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(402);
-                seq = DATA(403);
+                motion = DATA(DATA_MOT_STAND_EM02);
+                seq = DATA(DATA_SEQ_STAND_EM02);
                 break;
             case OBJ_ID_EM42:
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
-                motion = DATA(3443);
-                seq = DATA(3444);
+                motion = DATA(DATA_MOT_STAND_EM42);
+                seq = DATA(DATA_SEQ_STAND_EM42);
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(2411);
-                seq = DATA(2412);
+                motion = DATA(DATA_MOT_STAND_EM56);
+                seq = DATA(DATA_SEQ_STAND_EM56);
                 break;
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
@@ -1927,17 +1927,17 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM4C:
             case OBJ_ID_EM4E:
             case OBJ_ID_EM5A:
-                motion = DATA(1066);
-                seq = DATA(1067);
+                motion = DATA(DATA_MOT_STAND_EM1A);
+                seq = DATA(DATA_SEQ_STAND_EM1A);
                 break;
             case OBJ_ID_EM25:
             case OBJ_ID_EM4D:
-                motion = DATA(3874);
-                seq = DATA(3875);
+                motion = DATA(DATA_MOT_STAND_EM25);
+                seq = DATA(DATA_SEQ_STAND_EM25);
                 break;
             case OBJ_ID_EM52:
-                motion = DATA(2363);
-                seq = DATA(2364);
+                motion = DATA(DATA_MOT_STAND_EM52);
+                seq = DATA(DATA_SEQ_STAND_EM52);
                 break;
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0B:
@@ -1947,56 +1947,56 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM45:
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
-                motion = DATA(522);
-                seq = DATA(523);
+                motion = DATA(DATA_MOT_STAND_EM0A);
+                seq = DATA(DATA_SEQ_STAND_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(2028);
-                seq = DATA(2029);
+                motion = DATA(DATA_MOT_STAND_EM78);
+                seq = DATA(DATA_SEQ_STAND_EM78);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(1963);
-                seq = DATA(1964);
+                motion = DATA(DATA_MOT_STAND_EM0C);
+                seq = DATA(DATA_SEQ_STAND_EM0C);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1368);
-                seq = DATA(1369);
+                motion = DATA(DATA_MOT_STAND_EM05);
+                seq = DATA(DATA_SEQ_STAND_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3712);
-                seq = DATA(3713);
+                motion = DATA(DATA_MOT_STAND_EM41);
+                seq = DATA(DATA_SEQ_STAND_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -2007,39 +2007,39 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             case OBJ_ID_EM72:
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
-                motion = seq = DATA(1007);
+                motion = seq = DATA(DATA_MOT_WAIT_EM0F);
                 break;
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(2205);
-                seq = DATA(2206);
+                motion = DATA(DATA_MOT_STAND_EM75);
+                seq = DATA(DATA_SEQ_STAND_EM75);
                 break;
             }
             setRno(this, R0_ACT, R1_WAIT_ACTION, 0, 0);
             break;
         case APP_THROW_BOMBS:
             if (m_EmKind == OBJ_ID_EM0D) {
-                motion = DATA(1963);
-                seq = DATA(1964);
+                motion = DATA(DATA_MOT_STAND_EM0C);
+                seq = DATA(DATA_SEQ_STAND_EM0C);
                 setRno(this, R0_ACT, R1_WAIT_RANGE, 0, 0);
             } else {
-                motion = seq = DATA(1007);
+                motion = seq = DATA(DATA_MOT_WAIT_EM0F);
                 setRno(this, R0_ACT, R1_THROW_BOMBS, 0, 0);
             }
             break;
         case APP_STAND_UP:
-            motion = DATA(1013);
-            seq = DATA(1014);
+            motion = DATA(DATA_MOT_STAND_UP_EM0F);
+            seq = DATA(DATA_SEQ_STAND_UP_EM0F);
             setRno(this, R0_ACT, R1_STAND_UP, 0, 0);
             break;
         case APP_LAND_TO_KEEP_POS:
@@ -2048,23 +2048,23 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, R0_ACT, R1_LAND_TO_KEEP_POS, 0, 0);
             break;
         case APP_WAIT_OTHERS:
-            motion = DATA(1596);
-            seq = DATA(1597);
+            motion = DATA(DATA_MOT_STAND_EM50);
+            seq = DATA(DATA_SEQ_STAND_EM50);
             setRno(this, R0_ACT, R1_WAIT_OTHERS, 0, 0);
             break;
         case APP_JUMP_TO_PLACE:
             switch (m_EmKind) {
             default:
-                motion = DATA(38);
-                seq = DATA(39);
+                motion = DATA(DATA_MOT_STAND);
+                seq = DATA(DATA_SEQ_STAND);
                 break;
             case OBJ_ID_EM1C:
-                motion = DATA(1066);
-                seq = DATA(1067);
+                motion = DATA(DATA_MOT_STAND_EM1A);
+                seq = DATA(DATA_SEQ_STAND_EM1A);
                 break;
             case OBJ_ID_EM08:
-                motion = DATA(1368);
-                seq = DATA(1369);
+                motion = DATA(DATA_MOT_STAND_EM05);
+                seq = DATA(DATA_SEQ_STAND_EM05);
                 break;
             }
             if (m_EmKind != OBJ_ID_EM08) {
@@ -2081,23 +2081,23 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, R0_ACT, R1_JUMP_TO_PLACE, 0, 1);
             break;
         case APP_LAND_ITEM:
-            motion = DATA(830);
-            seq = DATA(831);
+            motion = DATA(DATA_MOT_STAND_EM0F);
+            seq = DATA(DATA_SEQ_STAND_EM0F);
             setRno(this, R0_ACT, R1_LAND_ITEM, 0, 0);
             break;
         case APP_THROW_OM65:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             setRno(this, R0_ACT, R1_THROW_OM65, 0, 0);
             break;
         case APP_WAIT_ACTION_LOOP:
             setRno(this, R0_ACT, R1_WAIT_ACTION_LOOP, 0, 0);
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         case APP_WAIT_PARTNERS:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             setRno(this, R0_ACT, R1_WAIT_PARTNERS, 0, 0);
             break;
         case APP_WAIT_BURROWED:
@@ -2106,8 +2106,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, R0_ACT, R1_WAIT_BURROWED, 0, 0);
             break;
         case APP_EM1F_0:
-            motion = DATA(3406);
-            seq = DATA(3408);
+            motion = DATA(DATA_MOT_CREATE_EM1F);
+            seq = DATA(DATA_SEQ_CREATED_EM1F);
             setRno(this, R0_ACT, R1_CREATE_EM1F, 2, 0);
             initHp(50);
             frame = 40.0f;
@@ -2116,8 +2116,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             m_BaseFlag |= BASE_NO_SHADOW;
             break;
         case APP_EM1F_1:
-            motion = DATA(3406);
-            seq = DATA(3408);
+            motion = DATA(DATA_MOT_CREATE_EM1F);
+            seq = DATA(DATA_SEQ_CREATED_EM1F);
             setRno(this, R0_ACT, R1_CREATE_EM1F, 2, 1);
             initHp(50);
             frame = 40.0f;
@@ -2126,8 +2126,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             m_BaseFlag |= BASE_NO_SHADOW;
             break;
         case APP_EM1F_2:
-            motion = DATA(3406);
-            seq = DATA(3408);
+            motion = DATA(DATA_MOT_CREATE_EM1F);
+            seq = DATA(DATA_SEQ_CREATED_EM1F);
             setRno(this, R0_ACT, R1_CREATE_EM1F, 2, 2);
             initHp(50);
             frame = 40.0f;
@@ -2136,8 +2136,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             m_BaseFlag |= BASE_NO_SHADOW;
             break;
         case APP_EM1F_3:
-            motion = DATA(3406);
-            seq = DATA(3408);
+            motion = DATA(DATA_MOT_CREATE_EM1F);
+            seq = DATA(DATA_SEQ_CREATED_EM1F);
             setRno(this, R0_ACT, R1_CREATE_EM1F, 2, 3);
             initHp(50);
             frame = 40.0f;
@@ -2146,8 +2146,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             m_BaseFlag |= BASE_NO_SHADOW;
             break;
         case APP_EM1F_4:
-            motion = DATA(3406);
-            seq = DATA(3408);
+            motion = DATA(DATA_MOT_CREATE_EM1F);
+            seq = DATA(DATA_SEQ_CREATED_EM1F);
             setRno(this, R0_ACT, R1_CREATE_EM1F, 2, 4);
             initHp(50);
             frame = 40.0f;
@@ -2174,8 +2174,8 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             setRno(this, R0_ACT, R1_START_DIZZY, 0, 0);
             break;
         case APP_STAND_WEAPON:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             setRno(this, R0_ACT, R1_STAND_WEAPON, 0, 0);
             break;
         case APP_APPEAR_CLIP_OFF:
@@ -2233,7 +2233,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             initHp(100);
         } else if (m_Set.m_AppPattern == APP_AGAIN) {
             setRno(this, R0_ACT, R1_STAND, 0, 0);
-            SetMotion(this, DATA(1776), DATA(1777), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_MOT_STAND_EM20), DATA(DATA_SEQ_STAND_EM20), 0, 0.0f, 0, 0);
         } else {
             Snd.SeCall(SE_BLK_CORE, 5, *this, 0, 0, 0, 0);
             g_CollSolidManage.SetActive(this, false);
@@ -2251,7 +2251,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 setRno(this, R0_DAMAGE, R1_DAMAGE_LIE, 0, 0);
             } else {
                 setRno(this, R0_ACT, R1_APPEAR, 0, 0);
-                SetMotion(this, DATA(1776), DATA(1777), 0, 0.0f, 0, 0);
+                SetMotion(this, DATA(DATA_MOT_STAND_EM20), DATA(DATA_SEQ_STAND_EM20), 0, 0.0f, 0, 0);
             }
         }
         break;
@@ -2259,7 +2259,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
         m_Flag2 |= FLAG2_DIE_VANISH;
         if (m_Set.m_AppPattern == APP_AGAIN) {
             setRno(this, R0_ACT, R1_STAND, 0, 0);
-            SetMotion(this, DATA(2894), DATA(2895), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_MOT_STAND_EM23), DATA(DATA_SEQ_STAND_EM23), 0, 0.0f, 0, 0);
         } else {
             Snd.SeCall(SE_BLK_CORE, 5, *this, 0, 0, 0, 0);
             g_CollSolidManage.SetActive(this, false);
@@ -2272,14 +2272,14 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 SetEffect(eEffDataType_Em23, eEffId_B7, this, &param, 1, EFF_OWNER_SAME);
                 if (m_Set.m_Flag & SET_FLAG_LIE_TURNED) {
                     m_SeqFlag |= SEQ_LIE_TURNED;
-                    SetMotion(this, DATA(2975), DATA(2976), 0, 0.0f, 0, 0);
+                    SetMotion(this, DATA(DATA_MOT_STAND_UP_EM23), DATA(DATA_SEQ_STAND_UP_EM23), 0, 0.0f, 0, 0);
                     setRno(this, R0_DAMAGE, R1_DAMAGE_STAND_UP, 0, 0);
                 } else if (m_Set.m_Flag & SET_FLAG_LIE) {
-                    SetMotion(this, DATA(2975), DATA(2976), 0, 0.0f, 0, 0);
+                    SetMotion(this, DATA(DATA_MOT_STAND_UP_EM23), DATA(DATA_SEQ_STAND_UP_EM23), 0, 0.0f, 0, 0);
                     setRno(this, R0_DAMAGE, R1_DAMAGE_STAND_UP, 0, 0);
                 } else {
                     setRno(this, R0_ACT, R1_APPEAR, 0, 0);
-                    SetMotion(this, DATA(2894), DATA(2895), 0, 0.0f, 0, 0);
+                    SetMotion(this, DATA(DATA_MOT_STAND_EM23), DATA(DATA_SEQ_STAND_EM23), 0, 0.0f, 0, 0);
                 }
             }
         }
@@ -2287,17 +2287,17 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM09:
         if (CoreSave.m_pSave->m_Flag & CORE_SAVE::FLAG_COLISEUM) {
             setRno(this, R0_ACT, R1_STAND, 0, 0);
-            SetMotion(this, DATA(3334), DATA(3335), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_MOT_STAND_EM09), DATA(DATA_SEQ_STAND_EM09), 0, 0.0f, 0, 0);
         } else if (m_Set.m_AppPattern == APP_AGAIN) {
             setRno(this, R0_ACT, R1_STAND, 0, 0);
-            SetMotion(this, DATA(3334), DATA(3335), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_MOT_STAND_EM09), DATA(DATA_SEQ_STAND_EM09), 0, 0.0f, 0, 0);
         } else {
             Snd.SeCall(SE_BLK_CORE, 5, *this, 0, 0, 0, 0);
             g_CollSolidManage.SetActive(this, false);
             m_MutekiTime = 15.0f;
             startFadeIn();
             setRno(this, R0_ACT, R1_APPEAR, 6, 0);
-            SetMotion(this, DATA(3334), DATA(3335), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_MOT_STAND_EM09), DATA(DATA_SEQ_STAND_EM09), 0, 0.0f, 0, 0);
             cGameObj *pObj = (cGameObj *)CreateObj(OBJ_ID_OL2A, OBJ_ID_NONE);
             if (pObj) {
                 cMatrix mtx;
@@ -2318,11 +2318,11 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
     case OBJ_ID_EM11:
         m_FloatHeight = m_pPos->y;
         setRno(this, R0_ACT, R1_FLOAT_TO_PLACE, 0, 0);
-        SetMotion(this, DATA(830), DATA(831), 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM0F), DATA(DATA_SEQ_STAND_EM0F), 0, 0.0f, 0, 0);
         break;
     case OBJ_ID_EM6A:
         setRno(this, R0_ACT, R1_TAUNT, 0, 0);
-        SetMotion(this, DATA(3917), DATA(3918), 0, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM6A), DATA(DATA_SEQ_STAND_EM6A), 0, 0.0f, 0, 0);
         SetEffect(eEffDataType_Em6a, eEffId_0C, this, &param, 1, EFF_OWNER_SAME);
         break;
     case OBJ_ID_EM3B:
@@ -2335,7 +2335,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
             SetMotion(this, DATA(2302), DATA(2303), 0, 0.0f, 0, 0);
         } else {
             setRno(this, R0_ACT, R1_STAND, 0, 0);
-            SetMotion(this, DATA(2205), DATA(2206), 0, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_MOT_STAND_EM75), DATA(DATA_SEQ_STAND_EM75), 0, 0.0f, 0, 0);
         }
         break;
     }
@@ -8559,8 +8559,8 @@ void cEm00::R1_wait() {
         default:
             switch (m_EmKind) {
             default:
-                motion = DATA(38);
-                seq = DATA(39);
+                motion = DATA(DATA_MOT_STAND);
+                seq = DATA(DATA_SEQ_STAND);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -8570,19 +8570,19 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(402);
-                seq = DATA(39);
+                motion = DATA(DATA_MOT_STAND_EM02);
+                seq = DATA(DATA_SEQ_STAND);
                 break;
             case OBJ_ID_EM42:
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
-                motion = DATA(3443);
-                seq = DATA(3444);
+                motion = DATA(DATA_MOT_STAND_EM42);
+                seq = DATA(DATA_SEQ_STAND_EM42);
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(2411);
-                seq = DATA(2412);
+                motion = DATA(DATA_MOT_STAND_EM56);
+                seq = DATA(DATA_SEQ_STAND_EM56);
                 break;
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
@@ -8600,17 +8600,17 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM4C:
             case OBJ_ID_EM4E:
             case OBJ_ID_EM5A:
-                motion = DATA(1066);
-                seq = DATA(1067);
+                motion = DATA(DATA_MOT_STAND_EM1A);
+                seq = DATA(DATA_SEQ_STAND_EM1A);
                 break;
             case OBJ_ID_EM25:
             case OBJ_ID_EM4D:
-                motion = DATA(3874);
-                seq = DATA(3875);
+                motion = DATA(DATA_MOT_STAND_EM25);
+                seq = DATA(DATA_SEQ_STAND_EM25);
                 break;
             case OBJ_ID_EM52:
-                motion = DATA(2363);
-                seq = DATA(2364);
+                motion = DATA(DATA_MOT_STAND_EM52);
+                seq = DATA(DATA_SEQ_STAND_EM52);
                 break;
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0B:
@@ -8619,13 +8619,13 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM45:
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
-                motion = DATA(522);
-                seq = DATA(523);
+                motion = DATA(DATA_MOT_STAND_EM0A);
+                seq = DATA(DATA_SEQ_STAND_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(2028);
-                seq = DATA(2029);
+                motion = DATA(DATA_MOT_STAND_EM78);
+                seq = DATA(DATA_SEQ_STAND_EM78);
                 break;
             case OBJ_ID_EM18:
                 motion = DATA(3821);
@@ -8637,50 +8637,50 @@ void cEm00::R1_wait() {
                     motion = DATA(1682);
                     seq = DATA(1683);
                 } else {
-                    motion = DATA(1596);
-                    seq = DATA(1597);
+                    motion = DATA(DATA_MOT_STAND_EM50);
+                    seq = DATA(DATA_SEQ_STAND_EM50);
                 }
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(1963);
-                seq = DATA(1964);
+                motion = DATA(DATA_MOT_STAND_EM0C);
+                seq = DATA(DATA_SEQ_STAND_EM0C);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1368);
-                seq = DATA(1369);
+                motion = DATA(DATA_MOT_STAND_EM05);
+                seq = DATA(DATA_SEQ_STAND_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3712);
-                seq = DATA(3713);
+                motion = DATA(DATA_MOT_STAND_EM41);
+                seq = DATA(DATA_SEQ_STAND_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -8692,26 +8692,26 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
                 if (m_Set.m_Flag & SET_FLAG_WAIT_MOTION) {
-                    motion = seq = DATA(1007);
+                    motion = seq = DATA(DATA_MOT_WAIT_EM0F);
                 } else {
-                    motion = DATA(830);
-                    seq = DATA(831);
+                    motion = DATA(DATA_MOT_STAND_EM0F);
+                    seq = DATA(DATA_SEQ_STAND_EM0F);
                 }
                 break;
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(2205);
-                seq = DATA(2206);
+                motion = DATA(DATA_MOT_STAND_EM75);
+                seq = DATA(DATA_SEQ_STAND_EM75);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
@@ -8745,8 +8745,8 @@ void cEm00::R1_wait() {
             }
             switch (m_EmKind) {
             default:
-                motion = DATA(253);
-                seq = DATA(254);
+                motion = DATA(DATA_MOT_CHEER);
+                seq = DATA(DATA_SEQ_CHEER);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -8761,13 +8761,13 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
             case OBJ_ID_EM4B:
-                motion = DATA(253);
-                seq = DATA(254);
+                motion = DATA(DATA_MOT_CHEER);
+                seq = DATA(DATA_SEQ_CHEER);
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(253);
-                seq = DATA(254);
+                motion = DATA(DATA_MOT_CHEER);
+                seq = DATA(DATA_SEQ_CHEER);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1C:
@@ -8803,59 +8803,59 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM45:
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
-                motion = DATA(755);
-                seq = DATA(756);
+                motion = DATA(DATA_MOT_CHEER_EM0A);
+                seq = DATA(DATA_SEQ_CHEER_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(755);
+                motion = DATA(DATA_MOT_CHEER_EM0A);
                 seq = DATA(757);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(755);
-                seq = DATA(756);
+                motion = DATA(DATA_MOT_CHEER_EM0A);
+                seq = DATA(DATA_SEQ_CHEER_EM0A);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(755);
-                seq = DATA(756);
+                motion = DATA(DATA_MOT_CHEER_EM0A);
+                seq = DATA(DATA_SEQ_CHEER_EM0A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1368);
-                seq = DATA(1369);
+                motion = DATA(DATA_MOT_STAND_EM05);
+                seq = DATA(DATA_SEQ_STAND_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3712);
-                seq = DATA(3713);
+                motion = DATA(DATA_MOT_STAND_EM41);
+                seq = DATA(DATA_SEQ_STAND_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -8867,26 +8867,26 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
                 if (m_Set.m_Flag & SET_FLAG_WAIT_MOTION) {
-                    motion = seq = DATA(1007);
+                    motion = seq = DATA(DATA_MOT_WAIT_EM0F);
                 } else {
-                    motion = DATA(830);
-                    seq = DATA(831);
+                    motion = DATA(DATA_MOT_STAND_EM0F);
+                    seq = DATA(DATA_SEQ_STAND_EM0F);
                 }
                 break;
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(253);
-                seq = DATA(254);
+                motion = DATA(DATA_MOT_CHEER);
+                seq = DATA(DATA_SEQ_CHEER);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
@@ -8958,32 +8958,32 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(737);
-                seq = DATA(738);
+                motion = DATA(DATA_MOT_TAUNT_EM0A);
+                seq = DATA(DATA_SEQ_TAUNT_EM0A);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(737);
-                seq = DATA(738);
+                motion = DATA(DATA_MOT_TAUNT_EM0A);
+                seq = DATA(DATA_SEQ_TAUNT_EM0A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM07:
@@ -9018,8 +9018,8 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -9030,31 +9030,31 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM72:
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
-                motion = DATA(997);
-                seq = DATA(998);
+                motion = DATA(DATA_MOT_TAUNT_EM0F);
+                seq = DATA(DATA_SEQ_TAUNT_EM0F);
                 break;
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(253);
-                seq = DATA(254);
+                motion = DATA(DATA_MOT_CHEER);
+                seq = DATA(DATA_SEQ_CHEER);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
         case APP_WAIT_4:
             switch (m_EmKind) {
             default:
-                motion = DATA(259);
-                seq = DATA(260);
+                motion = DATA(DATA_MOT_ARMS_FOLDED);
+                seq = DATA(DATA_SEQ_ARMS_FOLDED);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -9069,8 +9069,8 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM4B:
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(259);
-                seq = DATA(260);
+                motion = DATA(DATA_MOT_ARMS_FOLDED);
+                seq = DATA(DATA_SEQ_ARMS_FOLDED);
                 break;
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
@@ -9106,32 +9106,32 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM4F:
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(259);
-                seq = DATA(260);
+                motion = DATA(DATA_MOT_ARMS_FOLDED);
+                seq = DATA(DATA_SEQ_ARMS_FOLDED);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -9144,8 +9144,8 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -9164,20 +9164,20 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
         case APP_WAIT_1:
             switch (m_EmKind) {
             default:
-                motion = DATA(255);
-                seq = DATA(256);
+                motion = DATA(DATA_MOT_SIT);
+                seq = DATA(DATA_SEQ_SIT);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -9191,12 +9191,12 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM4B:
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(255);
-                seq = DATA(256);
+                motion = DATA(DATA_MOT_SIT);
+                seq = DATA(DATA_SEQ_SIT);
                 break;
             case OBJ_ID_EM44:
-                motion = DATA(3518);
-                seq = DATA(3519);
+                motion = DATA(DATA_MOT_SIT_EM44);
+                seq = DATA(DATA_SEQ_SIT_EM44);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -9235,27 +9235,27 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -9286,12 +9286,12 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
@@ -9317,8 +9317,8 @@ void cEm00::R1_wait() {
                 seq = DATA(266);
                 break;
             case OBJ_ID_EM44:
-                motion = DATA(3518);
-                seq = DATA(3519);
+                motion = DATA(DATA_MOT_SIT_EM44);
+                seq = DATA(DATA_SEQ_SIT_EM44);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -9357,27 +9357,27 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -9402,18 +9402,18 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM72:
             case OBJ_ID_EM73:
             case OBJ_ID_EM74:
-                motion = DATA(1013);
-                seq = DATA(1014);
+                motion = DATA(DATA_MOT_STAND_UP_EM0F);
+                seq = DATA(DATA_SEQ_STAND_UP_EM0F);
                 break;
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
@@ -9425,8 +9425,8 @@ void cEm00::R1_wait() {
                 seq = DATA(293);
             } else {
                 m_Rno3 = 0;
-                motion = DATA(275);
-                seq = DATA(276);
+                motion = DATA(DATA_MOT_STAND_WEAPON);
+                seq = DATA(DATA_SEQ_STAND_WEAPON);
             }
         }
         SetMotion(this, motion, seq, 0, start, flag, 0);
@@ -9603,27 +9603,27 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -9636,8 +9636,8 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3334);
-                seq = DATA(3335);
+                motion = DATA(DATA_MOT_STAND_EM09);
+                seq = DATA(DATA_SEQ_STAND_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -9654,12 +9654,12 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
@@ -9722,27 +9722,27 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -9773,12 +9773,12 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
@@ -9844,27 +9844,27 @@ void cEm00::R1_wait() {
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1596);
-                seq = DATA(1597);
+                motion = DATA(DATA_MOT_STAND_EM50);
+                seq = DATA(DATA_SEQ_STAND_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3086);
-                seq = DATA(3087);
+                motion = DATA(DATA_MOT_STAND_EM60);
+                seq = DATA(DATA_SEQ_STAND_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -9895,12 +9895,12 @@ void cEm00::R1_wait() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1776);
-                seq = DATA(1777);
+                motion = DATA(DATA_MOT_STAND_EM20);
+                seq = DATA(DATA_SEQ_STAND_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
                 break;
             }
             break;
@@ -9937,8 +9937,8 @@ void cEm00::R1_waitAction() {
         m_Flag |= FLAG_REST;
         switch (m_EmKind) {
         default:
-            motion = DATA(38);
-            seq = DATA(39);
+            motion = DATA(DATA_MOT_STAND);
+            seq = DATA(DATA_SEQ_STAND);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -9948,19 +9948,19 @@ void cEm00::R1_waitAction() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            motion = DATA(402);
-            seq = DATA(39);
+            motion = DATA(DATA_MOT_STAND_EM02);
+            seq = DATA(DATA_SEQ_STAND);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            motion = DATA(3443);
-            seq = DATA(3444);
+            motion = DATA(DATA_MOT_STAND_EM42);
+            seq = DATA(DATA_SEQ_STAND_EM42);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            motion = DATA(2411);
-            seq = DATA(2412);
+            motion = DATA(DATA_MOT_STAND_EM56);
+            seq = DATA(DATA_SEQ_STAND_EM56);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -9978,17 +9978,17 @@ void cEm00::R1_waitAction() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            motion = DATA(3874);
-            seq = DATA(3875);
+            motion = DATA(DATA_MOT_STAND_EM25);
+            seq = DATA(DATA_SEQ_STAND_EM25);
             break;
         case OBJ_ID_EM52:
-            motion = DATA(2363);
-            seq = DATA(2364);
+            motion = DATA(DATA_MOT_STAND_EM52);
+            seq = DATA(DATA_SEQ_STAND_EM52);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -9998,59 +9998,59 @@ void cEm00::R1_waitAction() {
         case OBJ_ID_EM45:
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
-            motion = DATA(522);
-            seq = DATA(523);
+            motion = DATA(DATA_MOT_STAND_EM0A);
+            seq = DATA(DATA_SEQ_STAND_EM0A);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            motion = DATA(2028);
-            seq = DATA(2029);
+            motion = DATA(DATA_MOT_STAND_EM78);
+            seq = DATA(DATA_SEQ_STAND_EM78);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(1596);
-            seq = DATA(1597);
+            motion = DATA(DATA_MOT_STAND_EM50);
+            seq = DATA(DATA_SEQ_STAND_EM50);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3086);
-            seq = DATA(3087);
+            motion = DATA(DATA_MOT_STAND_EM60);
+            seq = DATA(DATA_SEQ_STAND_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             if (m_pEm66) {
                 m_pEm66->setMotion(0);
             }
             break;
         case OBJ_ID_EM6A:
-            motion = DATA(3917);
-            seq = DATA(3918);
+            motion = DATA(DATA_MOT_STAND_EM6A);
+            seq = DATA(DATA_SEQ_STAND_EM6A);
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(1963);
-            seq = DATA(1964);
+            motion = DATA(DATA_MOT_STAND_EM0C);
+            seq = DATA(DATA_SEQ_STAND_EM0C);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             break;
         case OBJ_ID_EM41:
-            motion = DATA(3712);
-            seq = DATA(3713);
+            motion = DATA(DATA_MOT_STAND_EM41);
+            seq = DATA(DATA_SEQ_STAND_EM41);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -10061,29 +10061,29 @@ void cEm00::R1_waitAction() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            seq = DATA(1007);
+            seq = DATA(DATA_MOT_WAIT_EM0F);
             motion = seq;
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(2205);
-            seq = DATA(2206);
+            motion = DATA(DATA_MOT_STAND_EM75);
+            seq = DATA(DATA_SEQ_STAND_EM75);
             break;
         }
         if (m_pHandWeapon) {
             m_Rno3 = 0;
-            motion = DATA(275);
-            seq = DATA(276);
+            motion = DATA(DATA_MOT_STAND_WEAPON);
+            seq = DATA(DATA_SEQ_STAND_WEAPON);
         }
         SetMotion(this, motion, seq, 0, 0.0f, flag, 0);
         m_WorkVec[0] = *m_pPos;
@@ -10122,8 +10122,8 @@ void cEm00::R1_waitTurn() {
         flag = getMotionFlag();
         switch (m_EmKind) {
         default:
-            motion = DATA(38);
-            seq = DATA(39);
+            motion = DATA(DATA_MOT_STAND);
+            seq = DATA(DATA_SEQ_STAND);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -10133,19 +10133,19 @@ void cEm00::R1_waitTurn() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            motion = DATA(402);
-            seq = DATA(403);
+            motion = DATA(DATA_MOT_STAND_EM02);
+            seq = DATA(DATA_SEQ_STAND_EM02);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            motion = DATA(3443);
-            seq = DATA(3444);
+            motion = DATA(DATA_MOT_STAND_EM42);
+            seq = DATA(DATA_SEQ_STAND_EM42);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            motion = DATA(2411);
-            seq = DATA(2412);
+            motion = DATA(DATA_MOT_STAND_EM56);
+            seq = DATA(DATA_SEQ_STAND_EM56);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -10163,17 +10163,17 @@ void cEm00::R1_waitTurn() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            motion = DATA(3874);
-            seq = DATA(3875);
+            motion = DATA(DATA_MOT_STAND_EM25);
+            seq = DATA(DATA_SEQ_STAND_EM25);
             break;
         case OBJ_ID_EM52:
-            motion = DATA(2363);
-            seq = DATA(2364);
+            motion = DATA(DATA_MOT_STAND_EM52);
+            seq = DATA(DATA_SEQ_STAND_EM52);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -10183,59 +10183,59 @@ void cEm00::R1_waitTurn() {
         case OBJ_ID_EM45:
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
-            motion = DATA(522);
-            seq = DATA(523);
+            motion = DATA(DATA_MOT_STAND_EM0A);
+            seq = DATA(DATA_SEQ_STAND_EM0A);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            motion = DATA(2028);
-            seq = DATA(2029);
+            motion = DATA(DATA_MOT_STAND_EM78);
+            seq = DATA(DATA_SEQ_STAND_EM78);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(1596);
-            seq = DATA(1597);
+            motion = DATA(DATA_MOT_STAND_EM50);
+            seq = DATA(DATA_SEQ_STAND_EM50);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3086);
-            seq = DATA(3087);
+            motion = DATA(DATA_MOT_STAND_EM60);
+            seq = DATA(DATA_SEQ_STAND_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             if (m_pEm66) {
                 m_pEm66->setMotion(0);
             }
             break;
         case OBJ_ID_EM6A:
-            motion = DATA(3917);
-            seq = DATA(3918);
+            motion = DATA(DATA_MOT_STAND_EM6A);
+            seq = DATA(DATA_SEQ_STAND_EM6A);
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(1963);
-            seq = DATA(1964);
+            motion = DATA(DATA_MOT_STAND_EM0C);
+            seq = DATA(DATA_SEQ_STAND_EM0C);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             break;
         case OBJ_ID_EM41:
-            motion = DATA(3712);
-            seq = DATA(3713);
+            motion = DATA(DATA_MOT_STAND_EM41);
+            seq = DATA(DATA_SEQ_STAND_EM41);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -10246,28 +10246,28 @@ void cEm00::R1_waitTurn() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            motion = DATA(830);
-            seq = DATA(831);
+            motion = DATA(DATA_MOT_STAND_EM0F);
+            seq = DATA(DATA_SEQ_STAND_EM0F);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(2205);
-            seq = DATA(2206);
+            motion = DATA(DATA_MOT_STAND_EM75);
+            seq = DATA(DATA_SEQ_STAND_EM75);
             break;
         }
         if (m_pHandWeapon) {
-            motion = DATA(275);
-            seq = DATA(276);
+            motion = DATA(DATA_MOT_STAND_WEAPON);
+            seq = DATA(DATA_SEQ_STAND_WEAPON);
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_WorkI[0] = 10;
@@ -10295,8 +10295,8 @@ void cEm00::R1_waitTurn() {
         if (Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI) < 0.0f) {
             switch (m_EmKind) {
             default:
-                motion = DATA(44);
-                seq = DATA(45);
+                motion = DATA(DATA_MOT_WALK);
+                seq = DATA(DATA_SEQ_WALK);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -10306,19 +10306,19 @@ void cEm00::R1_waitTurn() {
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(404);
-                seq = DATA(405);
+                motion = DATA(DATA_MOT_WALK_EM02);
+                seq = DATA(DATA_SEQ_WALK_EM02);
                 break;
             case OBJ_ID_EM42:
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
-                motion = DATA(3445);
-                seq = DATA(3446);
+                motion = DATA(DATA_MOT_WALK_EM42);
+                seq = DATA(DATA_SEQ_WALK_EM42);
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(2423);
-                seq = DATA(2424);
+                motion = DATA(DATA_MOT_WALK_EM56);
+                seq = DATA(DATA_SEQ_WALK_EM56);
                 break;
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
@@ -10337,13 +10337,13 @@ void cEm00::R1_waitTurn() {
             case OBJ_ID_EM4E:
             case OBJ_ID_EM52:
             case OBJ_ID_EM5A:
-                motion = DATA(1068);
-                seq = DATA(1069);
+                motion = DATA(DATA_MOT_WALK_EM1A);
+                seq = DATA(DATA_SEQ_WALK_EM1A);
                 break;
             case OBJ_ID_EM25:
             case OBJ_ID_EM4D:
-                motion = DATA(3876);
-                seq = DATA(3877);
+                motion = DATA(DATA_MOT_WALK_EM25);
+                seq = DATA(DATA_SEQ_WALK_EM25);
                 break;
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0B:
@@ -10353,59 +10353,59 @@ void cEm00::R1_waitTurn() {
             case OBJ_ID_EM45:
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
-                motion = DATA(524);
-                seq = DATA(525);
+                motion = DATA(DATA_MOT_WALK_EM0A);
+                seq = DATA(DATA_SEQ_WALK_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(2030);
-                seq = DATA(2031);
+                motion = DATA(DATA_MOT_WALK_EM78);
+                seq = DATA(DATA_SEQ_WALK_EM78);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1598);
-                seq = DATA(1599);
+                motion = DATA(DATA_MOT_WALK_EM50);
+                seq = DATA(DATA_SEQ_WALK_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3088);
-                seq = DATA(3089);
+                motion = DATA(DATA_MOT_WALK_EM60);
+                seq = DATA(DATA_SEQ_WALK_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3229);
-                seq = DATA(3230);
+                motion = DATA(DATA_MOT_WALK_EM64);
+                seq = DATA(DATA_SEQ_WALK_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3533);
-                seq = DATA(3534);
+                motion = DATA(DATA_MOT_WALK_EM65);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(1965);
-                seq = DATA(1966);
+                motion = DATA(DATA_MOT_WALK_EM0C);
+                seq = DATA(DATA_SEQ_WALK_EM0C);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1370);
-                seq = DATA(1371);
+                motion = DATA(DATA_MOT_WALK_EM05);
+                seq = DATA(DATA_SEQ_WALK_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3714);
-                seq = DATA(3715);
+                motion = DATA(DATA_MOT_WALK_EM41);
+                seq = DATA(DATA_SEQ_WALK_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3336);
-                seq = DATA(3337);
+                motion = DATA(DATA_MOT_WALK_EM09);
+                seq = DATA(DATA_SEQ_WALK_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -10422,24 +10422,24 @@ void cEm00::R1_waitTurn() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1778);
-                seq = DATA(1779);
+                motion = DATA(DATA_MOT_WALK_EM20);
+                seq = DATA(DATA_SEQ_WALK_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2898);
-                seq = DATA(2899);
+                motion = DATA(DATA_MOT_WALK_EM23);
+                seq = DATA(DATA_SEQ_WALK_EM23);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(2207);
-                seq = DATA(2208);
+                motion = DATA(DATA_MOT_WALK_EM75);
+                seq = DATA(DATA_SEQ_WALK_EM75);
                 break;
             }
         } else {
             switch (m_EmKind) {
             default:
-                motion = DATA(44);
-                seq = DATA(45);
+                motion = DATA(DATA_MOT_WALK);
+                seq = DATA(DATA_SEQ_WALK);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -10449,19 +10449,19 @@ void cEm00::R1_waitTurn() {
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(404);
-                seq = DATA(405);
+                motion = DATA(DATA_MOT_WALK_EM02);
+                seq = DATA(DATA_SEQ_WALK_EM02);
                 break;
             case OBJ_ID_EM42:
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
-                motion = DATA(3445);
-                seq = DATA(3446);
+                motion = DATA(DATA_MOT_WALK_EM42);
+                seq = DATA(DATA_SEQ_WALK_EM42);
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(2423);
-                seq = DATA(2424);
+                motion = DATA(DATA_MOT_WALK_EM56);
+                seq = DATA(DATA_SEQ_WALK_EM56);
                 break;
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
@@ -10480,13 +10480,13 @@ void cEm00::R1_waitTurn() {
             case OBJ_ID_EM4E:
             case OBJ_ID_EM52:
             case OBJ_ID_EM5A:
-                motion = DATA(1068);
-                seq = DATA(1069);
+                motion = DATA(DATA_MOT_WALK_EM1A);
+                seq = DATA(DATA_SEQ_WALK_EM1A);
                 break;
             case OBJ_ID_EM25:
             case OBJ_ID_EM4D:
-                motion = DATA(3876);
-                seq = DATA(3877);
+                motion = DATA(DATA_MOT_WALK_EM25);
+                seq = DATA(DATA_SEQ_WALK_EM25);
                 break;
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0B:
@@ -10496,59 +10496,59 @@ void cEm00::R1_waitTurn() {
             case OBJ_ID_EM45:
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
-                motion = DATA(524);
-                seq = DATA(525);
+                motion = DATA(DATA_MOT_WALK_EM0A);
+                seq = DATA(DATA_SEQ_WALK_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(2030);
-                seq = DATA(2031);
+                motion = DATA(DATA_MOT_WALK_EM78);
+                seq = DATA(DATA_SEQ_WALK_EM78);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1598);
-                seq = DATA(1599);
+                motion = DATA(DATA_MOT_WALK_EM50);
+                seq = DATA(DATA_SEQ_WALK_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3088);
-                seq = DATA(3089);
+                motion = DATA(DATA_MOT_WALK_EM60);
+                seq = DATA(DATA_SEQ_WALK_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3229);
-                seq = DATA(3230);
+                motion = DATA(DATA_MOT_WALK_EM64);
+                seq = DATA(DATA_SEQ_WALK_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3533);
-                seq = DATA(3534);
+                motion = DATA(DATA_MOT_WALK_EM65);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(1965);
-                seq = DATA(1966);
+                motion = DATA(DATA_MOT_WALK_EM0C);
+                seq = DATA(DATA_SEQ_WALK_EM0C);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1370);
-                seq = DATA(1371);
+                motion = DATA(DATA_MOT_WALK_EM05);
+                seq = DATA(DATA_SEQ_WALK_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3714);
-                seq = DATA(3715);
+                motion = DATA(DATA_MOT_WALK_EM41);
+                seq = DATA(DATA_SEQ_WALK_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3336);
-                seq = DATA(3337);
+                motion = DATA(DATA_MOT_WALK_EM09);
+                seq = DATA(DATA_SEQ_WALK_EM09);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -10565,17 +10565,17 @@ void cEm00::R1_waitTurn() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1778);
-                seq = DATA(1779);
+                motion = DATA(DATA_MOT_WALK_EM20);
+                seq = DATA(DATA_SEQ_WALK_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2898);
-                seq = DATA(2899);
+                motion = DATA(DATA_MOT_WALK_EM23);
+                seq = DATA(DATA_SEQ_WALK_EM23);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(2207);
-                seq = DATA(2208);
+                motion = DATA(DATA_MOT_WALK_EM75);
+                seq = DATA(DATA_SEQ_WALK_EM75);
                 break;
             }
         }
@@ -10638,8 +10638,8 @@ void cEm00::R1_stand() {
         flag = getMotionFlag();
         switch (m_EmKind) {
         default:
-            motion = DATA(38);
-            seq = DATA(39);
+            motion = DATA(DATA_MOT_STAND);
+            seq = DATA(DATA_SEQ_STAND);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -10649,19 +10649,19 @@ void cEm00::R1_stand() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            motion = DATA(402);
-            seq = DATA(403);
+            motion = DATA(DATA_MOT_STAND_EM02);
+            seq = DATA(DATA_SEQ_STAND_EM02);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            motion = DATA(3443);
-            seq = DATA(3444);
+            motion = DATA(DATA_MOT_STAND_EM42);
+            seq = DATA(DATA_SEQ_STAND_EM42);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            motion = DATA(2411);
-            seq = DATA(2412);
+            motion = DATA(DATA_MOT_STAND_EM56);
+            seq = DATA(DATA_SEQ_STAND_EM56);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -10679,17 +10679,17 @@ void cEm00::R1_stand() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            motion = DATA(3874);
-            seq = DATA(3875);
+            motion = DATA(DATA_MOT_STAND_EM25);
+            seq = DATA(DATA_SEQ_STAND_EM25);
             break;
         case OBJ_ID_EM52:
-            motion = DATA(2363);
-            seq = DATA(2364);
+            motion = DATA(DATA_MOT_STAND_EM52);
+            seq = DATA(DATA_SEQ_STAND_EM52);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -10699,41 +10699,41 @@ void cEm00::R1_stand() {
         case OBJ_ID_EM45:
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
-            motion = DATA(522);
-            seq = DATA(523);
+            motion = DATA(DATA_MOT_STAND_EM0A);
+            seq = DATA(DATA_SEQ_STAND_EM0A);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            motion = DATA(2028);
-            seq = DATA(2029);
+            motion = DATA(DATA_MOT_STAND_EM78);
+            seq = DATA(DATA_SEQ_STAND_EM78);
             if (m_EmKind == OBJ_ID_EM79) {
                 dropWeapon();
             }
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(1963);
-            seq = DATA(1964);
+            motion = DATA(DATA_MOT_STAND_EM0C);
+            seq = DATA(DATA_SEQ_STAND_EM0C);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             break;
         case OBJ_ID_EM41:
-            motion = DATA(3712);
-            seq = DATA(3713);
+            motion = DATA(DATA_MOT_STAND_EM41);
+            seq = DATA(DATA_SEQ_STAND_EM41);
             break;
         case OBJ_ID_EM09:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             break;
         case OBJ_ID_EM1F:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             if (m_Flag2 & FLAG2_DIE_VANISH) {
                 motion = DATA(3395);
                 seq = DATA(3396);
@@ -10741,21 +10741,21 @@ void cEm00::R1_stand() {
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(1596);
-            seq = DATA(1597);
+            motion = DATA(DATA_MOT_STAND_EM50);
+            seq = DATA(DATA_SEQ_STAND_EM50);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3086);
-            seq = DATA(3087);
+            motion = DATA(DATA_MOT_STAND_EM60);
+            seq = DATA(DATA_SEQ_STAND_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
             if (irand() % 2) {
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0);
                 }
@@ -10768,8 +10768,8 @@ void cEm00::R1_stand() {
             }
             break;
         case OBJ_ID_EM6A:
-            motion = DATA(3917);
-            seq = DATA(3918);
+            motion = DATA(DATA_MOT_STAND_EM6A);
+            seq = DATA(DATA_SEQ_STAND_EM6A);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -10779,32 +10779,32 @@ void cEm00::R1_stand() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            motion = DATA(830);
-            seq = DATA(831);
+            motion = DATA(DATA_MOT_STAND_EM0F);
+            seq = DATA(DATA_SEQ_STAND_EM0F);
             break;
         case OBJ_ID_EM11:
-            motion = DATA(2323);
-            seq = DATA(2324);
+            motion = DATA(DATA_MOT_STAND_EM11);
+            seq = DATA(DATA_SEQ_STAND_EM11);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(2205);
-            seq = DATA(2206);
+            motion = DATA(DATA_MOT_STAND_EM75);
+            seq = DATA(DATA_SEQ_STAND_EM75);
             break;
         }
         if (m_pHandWeapon) {
-            motion = DATA(275);
-            seq = DATA(276);
+            motion = DATA(DATA_MOT_STAND_WEAPON);
+            seq = DATA(DATA_SEQ_STAND_WEAPON);
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_Rno2++;
@@ -10865,8 +10865,8 @@ void cEm00::R1_stand() {
         if (Turn_dest(*m_pPos, m_Rot.y, *Getplayer()->m_pPos, PI) < 0.0f) {
             switch (m_EmKind) {
             default:
-                motion = DATA(44);
-                seq = DATA(45);
+                motion = DATA(DATA_MOT_WALK);
+                seq = DATA(DATA_SEQ_WALK);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -10876,19 +10876,19 @@ void cEm00::R1_stand() {
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(404);
-                seq = DATA(405);
+                motion = DATA(DATA_MOT_WALK_EM02);
+                seq = DATA(DATA_SEQ_WALK_EM02);
                 break;
             case OBJ_ID_EM42:
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
-                motion = DATA(3445);
-                seq = DATA(3446);
+                motion = DATA(DATA_MOT_WALK_EM42);
+                seq = DATA(DATA_SEQ_WALK_EM42);
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(2423);
-                seq = DATA(2424);
+                motion = DATA(DATA_MOT_WALK_EM56);
+                seq = DATA(DATA_SEQ_WALK_EM56);
                 break;
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
@@ -10907,13 +10907,13 @@ void cEm00::R1_stand() {
             case OBJ_ID_EM4E:
             case OBJ_ID_EM52:
             case OBJ_ID_EM5A:
-                motion = DATA(1068);
-                seq = DATA(1069);
+                motion = DATA(DATA_MOT_WALK_EM1A);
+                seq = DATA(DATA_SEQ_WALK_EM1A);
                 break;
             case OBJ_ID_EM25:
             case OBJ_ID_EM4D:
-                motion = DATA(3876);
-                seq = DATA(3877);
+                motion = DATA(DATA_MOT_WALK_EM25);
+                seq = DATA(DATA_SEQ_WALK_EM25);
                 break;
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0B:
@@ -10923,59 +10923,59 @@ void cEm00::R1_stand() {
             case OBJ_ID_EM45:
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
-                motion = DATA(524);
-                seq = DATA(525);
+                motion = DATA(DATA_MOT_WALK_EM0A);
+                seq = DATA(DATA_SEQ_WALK_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(2030);
-                seq = DATA(2031);
+                motion = DATA(DATA_MOT_WALK_EM78);
+                seq = DATA(DATA_SEQ_WALK_EM78);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(1965);
-                seq = DATA(1966);
+                motion = DATA(DATA_MOT_WALK_EM0C);
+                seq = DATA(DATA_SEQ_WALK_EM0C);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1370);
-                seq = DATA(1371);
+                motion = DATA(DATA_MOT_WALK_EM05);
+                seq = DATA(DATA_SEQ_WALK_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3714);
-                seq = DATA(3715);
+                motion = DATA(DATA_MOT_WALK_EM41);
+                seq = DATA(DATA_SEQ_WALK_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3336);
-                seq = DATA(3337);
+                motion = DATA(DATA_MOT_WALK_EM09);
+                seq = DATA(DATA_SEQ_WALK_EM09);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1598);
-                seq = DATA(1599);
+                motion = DATA(DATA_MOT_WALK_EM50);
+                seq = DATA(DATA_SEQ_WALK_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3088);
-                seq = DATA(3089);
+                motion = DATA(DATA_MOT_WALK_EM60);
+                seq = DATA(DATA_SEQ_WALK_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3229);
-                seq = DATA(3230);
+                motion = DATA(DATA_MOT_WALK_EM64);
+                seq = DATA(DATA_SEQ_WALK_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3533);
-                seq = DATA(3534);
+                motion = DATA(DATA_MOT_WALK_EM65);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -10992,24 +10992,24 @@ void cEm00::R1_stand() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1778);
-                seq = DATA(1779);
+                motion = DATA(DATA_MOT_WALK_EM20);
+                seq = DATA(DATA_SEQ_WALK_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2898);
-                seq = DATA(2899);
+                motion = DATA(DATA_MOT_WALK_EM23);
+                seq = DATA(DATA_SEQ_WALK_EM23);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(2207);
-                seq = DATA(2208);
+                motion = DATA(DATA_MOT_WALK_EM75);
+                seq = DATA(DATA_SEQ_WALK_EM75);
                 break;
             }
         } else {
             switch (m_EmKind) {
             default:
-                motion = DATA(44);
-                seq = DATA(45);
+                motion = DATA(DATA_MOT_WALK);
+                seq = DATA(DATA_SEQ_WALK);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -11019,19 +11019,19 @@ void cEm00::R1_stand() {
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(404);
-                seq = DATA(405);
+                motion = DATA(DATA_MOT_WALK_EM02);
+                seq = DATA(DATA_SEQ_WALK_EM02);
                 break;
             case OBJ_ID_EM42:
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
-                motion = DATA(3445);
-                seq = DATA(3446);
+                motion = DATA(DATA_MOT_WALK_EM42);
+                seq = DATA(DATA_SEQ_WALK_EM42);
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(2423);
-                seq = DATA(2424);
+                motion = DATA(DATA_MOT_WALK_EM56);
+                seq = DATA(DATA_SEQ_WALK_EM56);
                 break;
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
@@ -11050,13 +11050,13 @@ void cEm00::R1_stand() {
             case OBJ_ID_EM4E:
             case OBJ_ID_EM52:
             case OBJ_ID_EM5A:
-                motion = DATA(1068);
-                seq = DATA(1069);
+                motion = DATA(DATA_MOT_WALK_EM1A);
+                seq = DATA(DATA_SEQ_WALK_EM1A);
                 break;
             case OBJ_ID_EM25:
             case OBJ_ID_EM4D:
-                motion = DATA(3876);
-                seq = DATA(3877);
+                motion = DATA(DATA_MOT_WALK_EM25);
+                seq = DATA(DATA_SEQ_WALK_EM25);
                 break;
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0B:
@@ -11066,59 +11066,59 @@ void cEm00::R1_stand() {
             case OBJ_ID_EM45:
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
-                motion = DATA(524);
-                seq = DATA(525);
+                motion = DATA(DATA_MOT_WALK_EM0A);
+                seq = DATA(DATA_SEQ_WALK_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(2030);
-                seq = DATA(2031);
+                motion = DATA(DATA_MOT_WALK_EM78);
+                seq = DATA(DATA_SEQ_WALK_EM78);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(1965);
-                seq = DATA(1966);
+                motion = DATA(DATA_MOT_WALK_EM0C);
+                seq = DATA(DATA_SEQ_WALK_EM0C);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1370);
-                seq = DATA(1371);
+                motion = DATA(DATA_MOT_WALK_EM05);
+                seq = DATA(DATA_SEQ_WALK_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3714);
-                seq = DATA(3715);
+                motion = DATA(DATA_MOT_WALK_EM41);
+                seq = DATA(DATA_SEQ_WALK_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3336);
-                seq = DATA(3337);
+                motion = DATA(DATA_MOT_WALK_EM09);
+                seq = DATA(DATA_SEQ_WALK_EM09);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1598);
-                seq = DATA(1599);
+                motion = DATA(DATA_MOT_WALK_EM50);
+                seq = DATA(DATA_SEQ_WALK_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3088);
-                seq = DATA(3089);
+                motion = DATA(DATA_MOT_WALK_EM60);
+                seq = DATA(DATA_SEQ_WALK_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3229);
-                seq = DATA(3230);
+                motion = DATA(DATA_MOT_WALK_EM64);
+                seq = DATA(DATA_SEQ_WALK_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3533);
-                seq = DATA(3534);
+                motion = DATA(DATA_MOT_WALK_EM65);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
                 break;
             case OBJ_ID_EM6A:
-                motion = DATA(3917);
-                seq = DATA(3918);
+                motion = DATA(DATA_MOT_STAND_EM6A);
+                seq = DATA(DATA_SEQ_STAND_EM6A);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -11135,17 +11135,17 @@ void cEm00::R1_stand() {
             case OBJ_ID_EM20:
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
-                motion = DATA(1778);
-                seq = DATA(1779);
+                motion = DATA(DATA_MOT_WALK_EM20);
+                seq = DATA(DATA_SEQ_WALK_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2898);
-                seq = DATA(2899);
+                motion = DATA(DATA_MOT_WALK_EM23);
+                seq = DATA(DATA_SEQ_WALK_EM23);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(2207);
-                seq = DATA(2208);
+                motion = DATA(DATA_MOT_WALK_EM75);
+                seq = DATA(DATA_SEQ_WALK_EM75);
                 break;
             }
         }
@@ -11378,7 +11378,7 @@ void cEm00::R1_appear() {
             SetMotion(this, DATA(1858), DATA(1859), 3, 0.0f, flag, 0);
             break;
         case OBJ_ID_EM23:
-            SetMotion(this, DATA(2963), DATA(2964), 3, 0.0f, flag, 0);
+            SetMotion(this, DATA(DATA_MOT_DAMAGE_HEAVY_EM23), DATA(DATA_SEQ_DAMAGE_HEAVY_EM23), 3, 0.0f, flag, 0);
             break;
         case OBJ_ID_EM09:
             SetMotion(this, DATA(3389), DATA(3390), 3, 0.0f, flag, 0);
@@ -11430,7 +11430,7 @@ void cEm00::R1_appear() {
         break;
     case 6:
         flag = getMotionFlag();
-        SetMotion(this, DATA(3334), DATA(3335), 3, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM09), DATA(DATA_SEQ_STAND_EM09), 3, 0.0f, flag, 0);
         m_HpBarOff = 1;
         m_WorkTime[0] = 30.0f;
         m_Rno2++;
@@ -11446,7 +11446,7 @@ void cEm00::R1_appear() {
         break;
     case 8:
         flag = getMotionFlag();
-        SetMotion(this, DATA(3336), DATA(3337), 3, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_WALK_EM09), DATA(DATA_SEQ_WALK_EM09), 3, 0.0f, flag, 0);
         m_Rno2++;
     case 9:
         m_MutekiTime = 3.0f;
@@ -11487,8 +11487,8 @@ void cEm00::R1_walk() {
         flag = getMotionFlag();
         switch (m_EmKind) {
         default:
-            motion = DATA(44);
-            seq = DATA(45);
+            motion = DATA(DATA_MOT_WALK);
+            seq = DATA(DATA_SEQ_WALK);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -11498,19 +11498,19 @@ void cEm00::R1_walk() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            motion = DATA(404);
-            seq = DATA(405);
+            motion = DATA(DATA_MOT_WALK_EM02);
+            seq = DATA(DATA_SEQ_WALK_EM02);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            motion = DATA(3445);
-            seq = DATA(3446);
+            motion = DATA(DATA_MOT_WALK_EM42);
+            seq = DATA(DATA_SEQ_WALK_EM42);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            motion = DATA(2423);
-            seq = DATA(2424);
+            motion = DATA(DATA_MOT_WALK_EM56);
+            seq = DATA(DATA_SEQ_WALK_EM56);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -11529,13 +11529,13 @@ void cEm00::R1_walk() {
         case OBJ_ID_EM4E:
         case OBJ_ID_EM52:
         case OBJ_ID_EM5A:
-            motion = DATA(1068);
-            seq = DATA(1069);
+            motion = DATA(DATA_MOT_WALK_EM1A);
+            seq = DATA(DATA_SEQ_WALK_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            motion = DATA(3876);
-            seq = DATA(3877);
+            motion = DATA(DATA_MOT_WALK_EM25);
+            seq = DATA(DATA_SEQ_WALK_EM25);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -11545,66 +11545,66 @@ void cEm00::R1_walk() {
         case OBJ_ID_EM45:
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
-            motion = DATA(524);
-            seq = DATA(525);
+            motion = DATA(DATA_MOT_WALK_EM0A);
+            seq = DATA(DATA_SEQ_WALK_EM0A);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            motion = DATA(2030);
-            seq = DATA(2031);
+            motion = DATA(DATA_MOT_WALK_EM78);
+            seq = DATA(DATA_SEQ_WALK_EM78);
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(1965);
-            seq = DATA(1966);
+            motion = DATA(DATA_MOT_WALK_EM0C);
+            seq = DATA(DATA_SEQ_WALK_EM0C);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            motion = DATA(1370);
-            seq = DATA(1371);
+            motion = DATA(DATA_MOT_WALK_EM05);
+            seq = DATA(DATA_SEQ_WALK_EM05);
             break;
         case OBJ_ID_EM41:
-            motion = DATA(3714);
-            seq = DATA(3715);
+            motion = DATA(DATA_MOT_WALK_EM41);
+            seq = DATA(DATA_SEQ_WALK_EM41);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(3336);
-            seq = DATA(3337);
+            motion = DATA(DATA_MOT_WALK_EM09);
+            seq = DATA(DATA_SEQ_WALK_EM09);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(1598);
-            seq = DATA(1599);
+            motion = DATA(DATA_MOT_WALK_EM50);
+            seq = DATA(DATA_SEQ_WALK_EM50);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3088);
-            seq = DATA(3089);
+            motion = DATA(DATA_MOT_WALK_EM60);
+            seq = DATA(DATA_SEQ_WALK_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3229);
-            seq = DATA(3230);
+            motion = DATA(DATA_MOT_WALK_EM64);
+            seq = DATA(DATA_SEQ_WALK_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3533);
+            motion = DATA(DATA_MOT_WALK_EM65);
             if (m_TgtDistSq > 64.0f && (irand() & 1)) {
                 seq = DATA(3535);
                 if (m_pEm66) {
                     m_pEm66->setMotion(5);
                 }
             } else {
-                seq = DATA(3534);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
             }
             break;
         case OBJ_ID_EM6A:
-            motion = DATA(3917);
-            seq = DATA(3918);
+            motion = DATA(DATA_MOT_STAND_EM6A);
+            seq = DATA(DATA_SEQ_STAND_EM6A);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -11622,17 +11622,17 @@ void cEm00::R1_walk() {
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
             Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this) + 10, *this, 0, 0, 0, 0);
-            motion = DATA(1778);
-            seq = DATA(1779);
+            motion = DATA(DATA_MOT_WALK_EM20);
+            seq = DATA(DATA_SEQ_WALK_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2898);
-            seq = DATA(2899);
+            motion = DATA(DATA_MOT_WALK_EM23);
+            seq = DATA(DATA_SEQ_WALK_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(2207);
-            seq = DATA(2208);
+            motion = DATA(DATA_MOT_WALK_EM75);
+            seq = DATA(DATA_SEQ_WALK_EM75);
             break;
         }
         if (m_pHandWeapon) {
@@ -11802,8 +11802,8 @@ void cEm00::R1_run() {
         case OBJ_ID_EM4E:
         case OBJ_ID_EM52:
         case OBJ_ID_EM5A:
-            motion = DATA(1072);
-            seq = DATA(1073);
+            motion = DATA(DATA_MOT_RUN_EM1A);
+            seq = DATA(DATA_SEQ_RUN_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
@@ -11858,26 +11858,26 @@ void cEm00::R1_run() {
             seq = DATA(3093);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3229);
-            seq = DATA(3230);
+            motion = DATA(DATA_MOT_WALK_EM64);
+            seq = DATA(DATA_SEQ_WALK_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3533);
+            motion = DATA(DATA_MOT_WALK_EM65);
             if (m_TgtDistSq > 64.0f && (irand() & 1)) {
                 seq = DATA(3535);
                 if (m_pEm66) {
                     m_pEm66->setMotion(5);
                 }
             } else {
-                seq = DATA(3534);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
             }
             break;
         case OBJ_ID_EM6A:
-            motion = DATA(3917);
-            seq = DATA(3918);
+            motion = DATA(DATA_MOT_STAND_EM6A);
+            seq = DATA(DATA_SEQ_STAND_EM6A);
             break;
         case OBJ_ID_EM0F:
             Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this) + 6, *this, 0, 0, 0, 0);
@@ -12200,16 +12200,16 @@ void cEm00::R1_walkBack() {
             seq = DATA(3091);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             break;
         case OBJ_ID_EM6A:
-            motion = DATA(3917);
-            seq = DATA(3918);
+            motion = DATA(DATA_MOT_STAND_EM6A);
+            seq = DATA(DATA_SEQ_STAND_EM6A);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -12784,20 +12784,20 @@ void cEm00::R1_walkSide() {
             break;
         case OBJ_ID_EM64:
             if (side) { /* both branches do the same */
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             } else {
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             }
             break;
         case OBJ_ID_EM65:
             if (side) { /* both branches do the same */
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
             } else {
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
             }
             break;
         case OBJ_ID_EM0F:
@@ -12830,11 +12830,11 @@ void cEm00::R1_walkSide() {
             break;
         case OBJ_ID_EM23:
             if (side) { /* both branches do the same */
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
             } else {
-                motion = DATA(2894);
-                seq = DATA(2895);
+                motion = DATA(DATA_MOT_STAND_EM23);
+                seq = DATA(DATA_SEQ_STAND_EM23);
             }
             break;
         case OBJ_ID_EM75:
@@ -13091,12 +13091,12 @@ void cEm00::R1_dodgeBack() {
             start = 7.0f;
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             break;
         case OBJ_ID_EM23:
             motion = DATA(2907);
@@ -13728,7 +13728,7 @@ void cEm00::R1_dashBlow() {
         break;
     case 6:
         flag = getMotionFlag();
-        SetMotion(this, DATA(1393), DATA(1394), 3, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_LAND_EM05), DATA(DATA_SEQ_LAND_EM05), 3, 0.0f, flag, 0);
         m_Rno2++;
     case 7:
         if (moveMotion(this)) {
@@ -13814,13 +13814,13 @@ void cEm00::R1_throwBoomerang() {
         switch (m_EmKind) {
         case OBJ_ID_EM00:
         default:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             break;
         case OBJ_ID_EM1E:
         case OBJ_ID_EM2F:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         }
         SetMotion(this, motion, seq, 3, 0.0f, flag, 0);
@@ -14378,7 +14378,7 @@ void cEm00::R1_vanish() {
         break;
     case 6:
         flag = getMotionFlag();
-        SetMotion(this, DATA(1776), DATA(1777), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM20), DATA(DATA_SEQ_STAND_EM20), 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
         case GAME_LEVEL_1:
         default:
@@ -14554,10 +14554,10 @@ void cEm00::R1_goto() {
             case OBJ_ID_EM4E:
             case OBJ_ID_EM52:
             case OBJ_ID_EM5A:
-                motion = DATA(1072);
-                seq = DATA(1073);
+                motion = DATA(DATA_MOT_RUN_EM1A);
+                seq = DATA(DATA_SEQ_RUN_EM1A);
                 if (m_GotoType == EM00_GOTO_PL_SIDE) {
-                    seq = DATA(1074);
+                    seq = DATA(DATA_SEQ_RUN_PAIR_EM1A);
                 }
                 break;
             case OBJ_ID_EM25:
@@ -14608,8 +14608,8 @@ void cEm00::R1_goto() {
                 seq = DATA(3093);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3229);
-                seq = DATA(3230);
+                motion = DATA(DATA_MOT_WALK_EM64);
+                seq = DATA(DATA_SEQ_WALK_EM64);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
@@ -14635,8 +14635,8 @@ void cEm00::R1_goto() {
                 }
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3533);
-                seq = DATA(3534);
+                motion = DATA(DATA_MOT_WALK_EM65);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
@@ -14685,8 +14685,8 @@ void cEm00::R1_goto() {
         case 5:
             switch (m_EmKind) {
             default:
-                motion = DATA(44);
-                seq = DATA(45);
+                motion = DATA(DATA_MOT_WALK);
+                seq = DATA(DATA_SEQ_WALK);
                 break;
             case OBJ_ID_EM02:
             case OBJ_ID_EM03:
@@ -14696,19 +14696,19 @@ void cEm00::R1_goto() {
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(404);
-                seq = DATA(405);
+                motion = DATA(DATA_MOT_WALK_EM02);
+                seq = DATA(DATA_SEQ_WALK_EM02);
                 break;
             case OBJ_ID_EM42:
             case OBJ_ID_EM43:
             case OBJ_ID_EM44:
-                motion = DATA(3445);
-                seq = DATA(3446);
+                motion = DATA(DATA_MOT_WALK_EM42);
+                seq = DATA(DATA_SEQ_WALK_EM42);
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
-                motion = DATA(2423);
-                seq = DATA(2424);
+                motion = DATA(DATA_MOT_WALK_EM56);
+                seq = DATA(DATA_SEQ_WALK_EM56);
                 break;
             case OBJ_ID_EM14:
             case OBJ_ID_EM15:
@@ -14727,13 +14727,13 @@ void cEm00::R1_goto() {
             case OBJ_ID_EM4E:
             case OBJ_ID_EM52:
             case OBJ_ID_EM5A:
-                motion = DATA(1068);
-                seq = DATA(1069);
+                motion = DATA(DATA_MOT_WALK_EM1A);
+                seq = DATA(DATA_SEQ_WALK_EM1A);
                 break;
             case OBJ_ID_EM25:
             case OBJ_ID_EM4D:
-                motion = DATA(3876);
-                seq = DATA(3877);
+                motion = DATA(DATA_MOT_WALK_EM25);
+                seq = DATA(DATA_SEQ_WALK_EM25);
                 break;
             case OBJ_ID_EM0A:
             case OBJ_ID_EM0B:
@@ -14743,52 +14743,52 @@ void cEm00::R1_goto() {
             case OBJ_ID_EM45:
             case OBJ_ID_EM46:
             case OBJ_ID_EM47:
-                motion = DATA(524);
-                seq = DATA(525);
+                motion = DATA(DATA_MOT_WALK_EM0A);
+                seq = DATA(DATA_SEQ_WALK_EM0A);
                 break;
             case OBJ_ID_EM78:
             case OBJ_ID_EM79:
-                motion = DATA(2030);
-                seq = DATA(2031);
+                motion = DATA(DATA_MOT_WALK_EM78);
+                seq = DATA(DATA_SEQ_WALK_EM78);
                 break;
             case OBJ_ID_EM50:
             case OBJ_ID_EM51:
-                motion = DATA(1598);
-                seq = DATA(1599);
+                motion = DATA(DATA_MOT_WALK_EM50);
+                seq = DATA(DATA_SEQ_WALK_EM50);
                 break;
             case OBJ_ID_EM60:
-                motion = DATA(3088);
-                seq = DATA(3089);
+                motion = DATA(DATA_MOT_WALK_EM60);
+                seq = DATA(DATA_SEQ_WALK_EM60);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3229);
-                seq = DATA(3230);
+                motion = DATA(DATA_MOT_WALK_EM64);
+                seq = DATA(DATA_SEQ_WALK_EM64);
                 break;
             case OBJ_ID_EM0C:
             case OBJ_ID_EM4F:
-                motion = DATA(1965);
-                seq = DATA(1966);
+                motion = DATA(DATA_MOT_WALK_EM0C);
+                seq = DATA(DATA_SEQ_WALK_EM0C);
                 break;
             case OBJ_ID_EM05:
             case OBJ_ID_EM06:
             case OBJ_ID_EM07:
             case OBJ_ID_EM08:
             case OBJ_ID_EM24:
-                motion = DATA(1370);
-                seq = DATA(1371);
+                motion = DATA(DATA_MOT_WALK_EM05);
+                seq = DATA(DATA_SEQ_WALK_EM05);
                 break;
             case OBJ_ID_EM41:
-                motion = DATA(3714);
-                seq = DATA(3715);
+                motion = DATA(DATA_MOT_WALK_EM41);
+                seq = DATA(DATA_SEQ_WALK_EM41);
                 break;
             case OBJ_ID_EM09:
             case OBJ_ID_EM1F:
-                motion = DATA(3336);
-                seq = DATA(3337);
+                motion = DATA(DATA_MOT_WALK_EM09);
+                seq = DATA(DATA_SEQ_WALK_EM09);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3533);
-                seq = DATA(3534);
+                motion = DATA(DATA_MOT_WALK_EM65);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
@@ -14809,17 +14809,17 @@ void cEm00::R1_goto() {
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
                 Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this) + 10, *this, 0, 0, 0, 0);
-                motion = DATA(1778);
-                seq = DATA(1779);
+                motion = DATA(DATA_MOT_WALK_EM20);
+                seq = DATA(DATA_SEQ_WALK_EM20);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2898);
-                seq = DATA(2899);
+                motion = DATA(DATA_MOT_WALK_EM23);
+                seq = DATA(DATA_SEQ_WALK_EM23);
                 break;
             case OBJ_ID_EM75:
             case OBJ_ID_EM76:
-                motion = DATA(2207);
-                seq = DATA(2208);
+                motion = DATA(DATA_MOT_WALK_EM75);
+                seq = DATA(DATA_SEQ_WALK_EM75);
                 break;
             }
             break;
@@ -14866,8 +14866,8 @@ void cEm00::R1_goto() {
             case OBJ_ID_EM4E:
             case OBJ_ID_EM52:
             case OBJ_ID_EM5A:
-                motion = DATA(1072);
-                seq = DATA(1073);
+                motion = DATA(DATA_MOT_RUN_EM1A);
+                seq = DATA(DATA_SEQ_RUN_EM1A);
                 break;
             case OBJ_ID_EM25:
             case OBJ_ID_EM4D:
@@ -14905,12 +14905,12 @@ void cEm00::R1_goto() {
                 seq = DATA(3093);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3229);
-                seq = DATA(3230);
+                motion = DATA(DATA_MOT_WALK_EM64);
+                seq = DATA(DATA_SEQ_WALK_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3533);
-                seq = DATA(3534);
+                motion = DATA(DATA_MOT_WALK_EM65);
+                seq = DATA(DATA_SEQ_WALK_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(4);
                 }
@@ -15081,7 +15081,7 @@ void cEm00::R1_goto() {
         break;
     case 8:
         flag = getMotionFlag();
-        SetMotion(this, DATA(1776), DATA(1777), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM20), DATA(DATA_SEQ_STAND_EM20), 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
         case GAME_LEVEL_1:
         default:
@@ -15129,8 +15129,8 @@ void cEm00::R1_goto() {
         flag = getMotionFlag();
         switch (m_EmKind) {
         default:
-            motion = DATA(38);
-            seq = DATA(39);
+            motion = DATA(DATA_MOT_STAND);
+            seq = DATA(DATA_SEQ_STAND);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -15140,19 +15140,19 @@ void cEm00::R1_goto() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            motion = DATA(402);
-            seq = DATA(403);
+            motion = DATA(DATA_MOT_STAND_EM02);
+            seq = DATA(DATA_SEQ_STAND_EM02);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            motion = DATA(3443);
-            seq = DATA(3444);
+            motion = DATA(DATA_MOT_STAND_EM42);
+            seq = DATA(DATA_SEQ_STAND_EM42);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            motion = DATA(2411);
-            seq = DATA(2412);
+            motion = DATA(DATA_MOT_STAND_EM56);
+            seq = DATA(DATA_SEQ_STAND_EM56);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -15170,17 +15170,17 @@ void cEm00::R1_goto() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            motion = DATA(3874);
-            seq = DATA(3875);
+            motion = DATA(DATA_MOT_STAND_EM25);
+            seq = DATA(DATA_SEQ_STAND_EM25);
             break;
         case OBJ_ID_EM52:
-            motion = DATA(2363);
-            seq = DATA(2364);
+            motion = DATA(DATA_MOT_STAND_EM52);
+            seq = DATA(DATA_SEQ_STAND_EM52);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -15190,52 +15190,52 @@ void cEm00::R1_goto() {
         case OBJ_ID_EM45:
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
-            motion = DATA(522);
-            seq = DATA(523);
+            motion = DATA(DATA_MOT_STAND_EM0A);
+            seq = DATA(DATA_SEQ_STAND_EM0A);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            motion = DATA(2028);
-            seq = DATA(2029);
+            motion = DATA(DATA_MOT_STAND_EM78);
+            seq = DATA(DATA_SEQ_STAND_EM78);
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(1963);
-            seq = DATA(1964);
+            motion = DATA(DATA_MOT_STAND_EM0C);
+            seq = DATA(DATA_SEQ_STAND_EM0C);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             break;
         case OBJ_ID_EM41:
-            motion = DATA(3712);
-            seq = DATA(3713);
+            motion = DATA(DATA_MOT_STAND_EM41);
+            seq = DATA(DATA_SEQ_STAND_EM41);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(1596);
-            seq = DATA(1597);
+            motion = DATA(DATA_MOT_STAND_EM50);
+            seq = DATA(DATA_SEQ_STAND_EM50);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3086);
-            seq = DATA(3087);
+            motion = DATA(DATA_MOT_STAND_EM60);
+            seq = DATA(DATA_SEQ_STAND_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             if (m_pEm66) {
                 m_pEm66->setMotion(0);
             }
@@ -15248,32 +15248,32 @@ void cEm00::R1_goto() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            motion = DATA(830);
-            seq = DATA(831);
+            motion = DATA(DATA_MOT_STAND_EM0F);
+            seq = DATA(DATA_SEQ_STAND_EM0F);
             break;
         case OBJ_ID_EM11:
-            motion = DATA(2323);
-            seq = DATA(2324);
+            motion = DATA(DATA_MOT_STAND_EM11);
+            seq = DATA(DATA_SEQ_STAND_EM11);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(2205);
-            seq = DATA(2206);
+            motion = DATA(DATA_MOT_STAND_EM75);
+            seq = DATA(DATA_SEQ_STAND_EM75);
             break;
         }
         if (m_pHandWeapon) {
-            motion = DATA(275);
-            seq = DATA(276);
+            motion = DATA(DATA_MOT_STAND_WEAPON);
+            seq = DATA(DATA_SEQ_STAND_WEAPON);
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_StateTimer = 150;
@@ -15413,8 +15413,8 @@ void cEm00::R1_waitAfterGoto() {
         flag = getMotionFlag();
         switch (m_EmKind) {
         default:
-            motion = DATA(38);
-            seq = DATA(39);
+            motion = DATA(DATA_MOT_STAND);
+            seq = DATA(DATA_SEQ_STAND);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -15424,19 +15424,19 @@ void cEm00::R1_waitAfterGoto() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            motion = DATA(402);
-            seq = DATA(403);
+            motion = DATA(DATA_MOT_STAND_EM02);
+            seq = DATA(DATA_SEQ_STAND_EM02);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            motion = DATA(3443);
-            seq = DATA(3444);
+            motion = DATA(DATA_MOT_STAND_EM42);
+            seq = DATA(DATA_SEQ_STAND_EM42);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            motion = DATA(2411);
-            seq = DATA(2412);
+            motion = DATA(DATA_MOT_STAND_EM56);
+            seq = DATA(DATA_SEQ_STAND_EM56);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -15454,17 +15454,17 @@ void cEm00::R1_waitAfterGoto() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            motion = DATA(3874);
-            seq = DATA(3875);
+            motion = DATA(DATA_MOT_STAND_EM25);
+            seq = DATA(DATA_SEQ_STAND_EM25);
             break;
         case OBJ_ID_EM52:
-            motion = DATA(2363);
-            seq = DATA(2364);
+            motion = DATA(DATA_MOT_STAND_EM52);
+            seq = DATA(DATA_SEQ_STAND_EM52);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -15474,52 +15474,52 @@ void cEm00::R1_waitAfterGoto() {
         case OBJ_ID_EM45:
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
-            motion = DATA(522);
-            seq = DATA(523);
+            motion = DATA(DATA_MOT_STAND_EM0A);
+            seq = DATA(DATA_SEQ_STAND_EM0A);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            motion = DATA(2028);
-            seq = DATA(2029);
+            motion = DATA(DATA_MOT_STAND_EM78);
+            seq = DATA(DATA_SEQ_STAND_EM78);
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(1963);
-            seq = DATA(1964);
+            motion = DATA(DATA_MOT_STAND_EM0C);
+            seq = DATA(DATA_SEQ_STAND_EM0C);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             break;
         case OBJ_ID_EM41:
-            motion = DATA(3712);
-            seq = DATA(3713);
+            motion = DATA(DATA_MOT_STAND_EM41);
+            seq = DATA(DATA_SEQ_STAND_EM41);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(1596);
-            seq = DATA(1597);
+            motion = DATA(DATA_MOT_STAND_EM50);
+            seq = DATA(DATA_SEQ_STAND_EM50);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3086);
-            seq = DATA(3087);
+            motion = DATA(DATA_MOT_STAND_EM60);
+            seq = DATA(DATA_SEQ_STAND_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             if (m_pEm66) {
                 m_pEm66->setMotion(0);
             }
@@ -15532,32 +15532,32 @@ void cEm00::R1_waitAfterGoto() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            motion = DATA(830);
-            seq = DATA(831);
+            motion = DATA(DATA_MOT_STAND_EM0F);
+            seq = DATA(DATA_SEQ_STAND_EM0F);
             break;
         case OBJ_ID_EM11:
-            motion = DATA(2323);
-            seq = DATA(2324);
+            motion = DATA(DATA_MOT_STAND_EM11);
+            seq = DATA(DATA_SEQ_STAND_EM11);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(2205);
-            seq = DATA(2206);
+            motion = DATA(DATA_MOT_STAND_EM75);
+            seq = DATA(DATA_SEQ_STAND_EM75);
             break;
         }
         if (m_pHandWeapon) {
-            motion = DATA(275);
-            seq = DATA(276);
+            motion = DATA(DATA_MOT_STAND_WEAPON);
+            seq = DATA(DATA_SEQ_STAND_WEAPON);
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_Rno2++;
@@ -15681,11 +15681,11 @@ void cEm00::R1_attack() {
                 case OBJ_ID_EM27:
                     if (m_Stage >= 5) {
                         setAttack(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
-                        motion = DATA(135);
-                        seq = DATA(136);
+                        motion = DATA(DATA_MOT_KICK);
+                        seq = DATA(DATA_SEQ_KICK);
 
                         if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                            seq = DATA(137);
+                            seq = DATA(DATA_SEQ_KICK_FAST);
                         }
                     }
                     break;
@@ -15701,11 +15701,11 @@ void cEm00::R1_attack() {
                     if (m_Stage >= 5 && (Rnd() & 1)) {
                         if (irand() & 1) {
                             setAttack(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
-                            motion = DATA(135);
-                            seq = DATA(136);
+                            motion = DATA(DATA_MOT_KICK);
+                            seq = DATA(DATA_SEQ_KICK);
 
                             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                                seq = DATA(137);
+                                seq = DATA(DATA_SEQ_KICK_FAST);
                             }
                         } else {
                             setAttack(20, BLOW_FOOT_R_GROUND, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -15751,11 +15751,11 @@ void cEm00::R1_attack() {
                         break;
                     case 3:
                         setAttack(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
-                        motion = DATA(135);
-                        seq = DATA(136);
+                        motion = DATA(DATA_MOT_KICK);
+                        seq = DATA(DATA_SEQ_KICK);
 
                         if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                            seq = DATA(137);
+                            seq = DATA(DATA_SEQ_KICK_FAST);
                         }
                         break;
                     case 4:
@@ -15875,11 +15875,11 @@ void cEm00::R1_attack() {
                 break;
             case 3:
                 setAttack(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
-                motion = DATA(135);
-                seq = DATA(137);
+                motion = DATA(DATA_MOT_KICK);
+                seq = DATA(DATA_SEQ_KICK_FAST);
 
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                    seq = DATA(137);
+                    seq = DATA(DATA_SEQ_KICK_FAST);
                 }
                 break;
             case 4:
@@ -16776,11 +16776,11 @@ void cEm00::R1_attack() {
                     }
                     break;
                 case 3:
-                    motion = DATA(563);
-                    seq = DATA(564);
+                    motion = DATA(DATA_MOT_BLOW_HEAVY_EM0A);
+                    seq = DATA(DATA_SEQ_BLOW_HEAVY_EM0A);
 
                     if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                        seq = DATA(565);
+                        seq = DATA(DATA_SEQ_BLOW_HEAVY_FAST_EM0A);
                     }
                     setAttack(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, 0, 246);
                     break;
@@ -16790,21 +16790,21 @@ void cEm00::R1_attack() {
                 switch (irand() & 3) {
                 case 0:
                 default:
-                    motion = DATA(563);
-                    seq = DATA(564);
+                    motion = DATA(DATA_MOT_BLOW_HEAVY_EM0A);
+                    seq = DATA(DATA_SEQ_BLOW_HEAVY_EM0A);
                     setAttack(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, 0, 246);
 
                     if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                        seq = DATA(565);
+                        seq = DATA(DATA_SEQ_BLOW_HEAVY_FAST_EM0A);
                     }
                     break;
                 case 1:
-                    motion = DATA(563);
-                    seq = DATA(564);
+                    motion = DATA(DATA_MOT_BLOW_HEAVY_EM0A);
+                    seq = DATA(DATA_SEQ_BLOW_HEAVY_EM0A);
                     setAttack(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, 0, 246);
 
                     if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                        seq = DATA(565);
+                        seq = DATA(DATA_SEQ_BLOW_HEAVY_FAST_EM0A);
                     }
                     break;
                 case 2:
@@ -16838,11 +16838,11 @@ void cEm00::R1_attack() {
                     }
                 } else {
                     setAttack(20, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, 0, 246);
-                    motion = DATA(563);
-                    seq = DATA(564);
+                    motion = DATA(DATA_MOT_BLOW_HEAVY_EM0A);
+                    seq = DATA(DATA_SEQ_BLOW_HEAVY_EM0A);
 
                     if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                        seq = DATA(565);
+                        seq = DATA(DATA_SEQ_BLOW_HEAVY_FAST_EM0A);
                     }
                 }
             }
@@ -16925,11 +16925,11 @@ void cEm00::R1_attack() {
                     setAttack(30, BLOW_FRONT_LOW, DAMAGE_NO_PL_DOWN, -1, 0);
                     break;
                 case 1:
-                    motion = DATA(563);
-                    seq = DATA(564);
+                    motion = DATA(DATA_MOT_BLOW_HEAVY_EM0A);
+                    seq = DATA(DATA_SEQ_BLOW_HEAVY_EM0A);
 
                     if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                        seq = DATA(565);
+                        seq = DATA(DATA_SEQ_BLOW_HEAVY_FAST_EM0A);
                     }
                     setAttack(30, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, 0, 246);
                     break;
@@ -18151,10 +18151,10 @@ void cEm00::R1_attackCombo() {
                 setAttack2(10, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
                 break;
             case 1:
-                motion = DATA(433);
-                seq = DATA(434);
+                motion = DATA(DATA_MOT_COMBO_EM02);
+                seq = DATA(DATA_SEQ_COMBO_EM02);
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                    seq = DATA(435);
+                    seq = DATA(DATA_SEQ_COMBO_FAST_EM02);
                 }
                 m_WorkI[0] = 50;
                 setAttack1(5, BLOW_FRONT, DAMAGE_NO_PL_LIGHT, -1, 0);
@@ -18174,7 +18174,7 @@ void cEm00::R1_attackCombo() {
                 motion = DATA(448);
                 seq = DATA(449);
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                    seq = DATA(435);
+                    seq = DATA(DATA_SEQ_COMBO_FAST_EM02);
                 }
                 m_WorkI[0] = 75;
                 setAttack1(10, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -18195,20 +18195,20 @@ void cEm00::R1_attackCombo() {
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
         case OBJ_ID_EM16:
-            motion = DATA(433);
-            seq = DATA(434);
+            motion = DATA(DATA_MOT_COMBO_EM02);
+            seq = DATA(DATA_SEQ_COMBO_EM02);
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                seq = DATA(435);
+                seq = DATA(DATA_SEQ_COMBO_FAST_EM02);
             }
             m_WorkI[0] = 50;
             setAttack1(5, BLOW_FRONT, DAMAGE_NO_PL_LIGHT, -1, 0);
             setAttack2(10, BLOW_FRONT, DAMAGE_NO_PL_DOWN, -1, 0);
             break;
         case OBJ_ID_EM29:
-            motion = DATA(433);
-            seq = DATA(434);
+            motion = DATA(DATA_MOT_COMBO_EM02);
+            seq = DATA(DATA_SEQ_COMBO_EM02);
             if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                seq = DATA(435);
+                seq = DATA(DATA_SEQ_COMBO_FAST_EM02);
             }
             m_WorkI[0] = 50;
             setAttack1(5, BLOW_FRONT, DAMAGE_NO_PL_LIGHT, -1, 0);
@@ -18216,10 +18216,10 @@ void cEm00::R1_attackCombo() {
             break;
         case OBJ_ID_EM2A:
             if (irand() & 1) {
-                motion = DATA(433);
-                seq = DATA(434);
+                motion = DATA(DATA_MOT_COMBO_EM02);
+                seq = DATA(DATA_SEQ_COMBO_EM02);
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                    seq = DATA(435);
+                    seq = DATA(DATA_SEQ_COMBO_FAST_EM02);
                 }
                 m_WorkI[0] = 50;
                 setAttack1(5, BLOW_FRONT, DAMAGE_NO_PL_LIGHT, -1, 0);
@@ -18228,7 +18228,7 @@ void cEm00::R1_attackCombo() {
                 motion = DATA(448);
                 seq = DATA(449);
                 if (CoreSave.getGameLevel() == GAME_LEVEL_MAX) {
-                    seq = DATA(435);
+                    seq = DATA(DATA_SEQ_COMBO_FAST_EM02);
                 }
                 m_WorkI[0] = 75;
                 setAttack1(10, BLOW_FRONT, DAMAGE_NO_PL_HEAVY, -1, 0);
@@ -21330,7 +21330,7 @@ void cEm00::R1_waitRange() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(1963), DATA(1964), 0, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM0C), DATA(DATA_SEQ_STAND_EM0C), 0, 0.0f, flag, 0);
         m_Rno2++;
     case 1:
         moveMotion(this);
@@ -22518,7 +22518,7 @@ void cEm00::R1_throwBombs() {
         m_Flag |= FLAG_ACTIVE;
         m_Flag &= ~FLAG_REST;
         flag = getMotionFlag();
-        SetMotion(this, DATA(830), DATA(831), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM0F), DATA(DATA_SEQ_STAND_EM0F), 10, 0.0f, flag, 0);
         m_WorkI[3] = 0;
         m_Rno2++;
     case 1:
@@ -23058,7 +23058,7 @@ void cEm00::R1_pairSwing() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        SetMotion(this, DATA(1072), DATA(1074), 10, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_RUN_EM1A), DATA(DATA_SEQ_RUN_PAIR_EM1A), 10, 0.0f, 0, 0);
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this) + 10, *this, 0, 0, 0, 0);
         m_WorkTime[0] = 150.0f;
         m_Rno2++;
@@ -23077,7 +23077,7 @@ void cEm00::R1_pairSwing() {
         }
         break;
     case 2:
-        SetMotion(this, DATA(1702), DATA(1703), 10, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_TAUNT_EM14), DATA(DATA_SEQ_TAUNT_EM14), 10, 0.0f, 0, 0);
         if (m_EmKind == OBJ_ID_EM14) {
             g_EmManage.setPairReady(1);
         } else {
@@ -23239,7 +23239,7 @@ void cEm00::R1_pairSwung() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        SetMotion(this, DATA(1072), DATA(1074), 10, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_RUN_EM1A), DATA(DATA_SEQ_RUN_PAIR_EM1A), 10, 0.0f, 0, 0);
         Snd.SeCall(SE_BLK_EM, GetSeqSEBase(this) + 10, *this, 0, 0, 0, 0);
         m_WorkTime[0] = 150.0f;
         m_Rno2++;
@@ -23258,7 +23258,7 @@ void cEm00::R1_pairSwung() {
         }
         break;
     case 2:
-        SetMotion(this, DATA(1702), DATA(1702), 10, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_TAUNT_EM14), DATA(DATA_MOT_TAUNT_EM14), 10, 0.0f, 0, 0);
         if (m_EmKind == OBJ_ID_EM14) {
             g_EmManage.setPairReady(1);
         } else {
@@ -23505,7 +23505,7 @@ void cEm00::R1_pair270Lead() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        SetMotion(this, DATA(2135), DATA(2136), 3, 1.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_SOMERSAULT_EM70), DATA(DATA_SEQ_SOMERSAULT_EM70), 3, 1.0f, 0, 0);
         m_StateVec2 = m_StateVec - *m_pPos;
         m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
@@ -23632,7 +23632,7 @@ void cEm00::R1_pair270Follow() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        SetMotion(this, DATA(2135), DATA(2136), 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_SOMERSAULT_EM70), DATA(DATA_SEQ_SOMERSAULT_EM70), 3, 0.0f, 0, 0);
         m_StateVec2 = m_StateVec - *m_pPos;
         m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
@@ -23752,7 +23752,7 @@ void cEm00::R1_pair270Jump() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        SetMotion(this, DATA(2135), DATA(2136), 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_SOMERSAULT_EM70), DATA(DATA_SEQ_SOMERSAULT_EM70), 3, 0.0f, 0, 0);
         m_StateVec2 = m_StateVec - *m_pPos;
         m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
@@ -23823,7 +23823,7 @@ void cEm00::R1_pairRush() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        SetMotion(this, DATA(2135), DATA(2136), 3, 1.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_SOMERSAULT_EM70), DATA(DATA_SEQ_SOMERSAULT_EM70), 3, 1.0f, 0, 0);
         m_StateVec2 = m_StateVec - *m_pPos;
         m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
@@ -24080,7 +24080,7 @@ void cEm00::R1_pair270JumpWait() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        SetMotion(this, DATA(2135), DATA(2136), 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_SOMERSAULT_EM70), DATA(DATA_SEQ_SOMERSAULT_EM70), 3, 0.0f, 0, 0);
         m_StateVec2 = m_StateVec - *m_pPos;
         m_StateVec2 *= 0.04f;
         m_WorkI[0] = 0;
@@ -29300,12 +29300,12 @@ void cEm00::R1_guard() {
             seq = DATA(1671);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
@@ -29439,12 +29439,12 @@ void cEm00::R1_guard() {
             seq = DATA(1673);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             break;
         case OBJ_ID_EM0B:
             motion = DATA(1935);
@@ -29610,12 +29610,12 @@ void cEm00::R1_startAnger() {
             seq = DATA(1671);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
@@ -29694,8 +29694,8 @@ void cEm00::R1_taunt() {
                 seq = DATA(242);
                 break;
             case 1:
-                motion = DATA(243);
-                seq = DATA(244);
+                motion = DATA(DATA_MOT_TAUNT_1);
+                seq = DATA(DATA_SEQ_TAUNT_1);
                 break;
             case 2:
                 motion = DATA(245);
@@ -29720,8 +29720,8 @@ void cEm00::R1_taunt() {
                     seq = DATA(242);
                     break;
                 case 1:
-                    motion = DATA(243);
-                    seq = DATA(244);
+                    motion = DATA(DATA_MOT_TAUNT_1);
+                    seq = DATA(DATA_SEQ_TAUNT_1);
                     break;
                 case 2:
                     motion = DATA(245);
@@ -29767,8 +29767,8 @@ void cEm00::R1_taunt() {
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
-            motion = DATA(1702);
-            seq = DATA(1703);
+            motion = DATA(DATA_MOT_TAUNT_EM14);
+            seq = DATA(DATA_SEQ_TAUNT_EM14);
             if (m_Rno3) {
                 motion = DATA(1274);
                 seq = 0;
@@ -29810,8 +29810,8 @@ void cEm00::R1_taunt() {
             switch (irand() % 9) {
             case 0:
             default:
-                motion = DATA(737);
-                seq = DATA(738);
+                motion = DATA(DATA_MOT_TAUNT_EM0A);
+                seq = DATA(DATA_SEQ_TAUNT_EM0A);
                 break;
             case 1:
                 motion = DATA(739);
@@ -30037,8 +30037,8 @@ void cEm00::R1_taunt() {
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
         case OBJ_ID_EM26:
-            motion = DATA(997);
-            seq = DATA(998);
+            motion = DATA(DATA_MOT_TAUNT_EM0F);
+            seq = DATA(DATA_SEQ_TAUNT_EM0F);
             break;
         case OBJ_ID_EM70:
             motion = DATA(2185);
@@ -30087,16 +30087,16 @@ void cEm00::R1_taunt() {
             }
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM11:
             if (m_Flag2 & FLAG2_CLOTH_WIND) {
                 motion = DATA(2347);
                 seq = DATA(2348);
             } else {
-                motion = DATA(997);
-                seq = DATA(998);
+                motion = DATA(DATA_MOT_TAUNT_EM0F);
+                seq = DATA(DATA_SEQ_TAUNT_EM0F);
             }
             break;
         case OBJ_ID_EM56:
@@ -30158,8 +30158,8 @@ void cEm00::R1_taunt() {
             break;
         }
         if (m_pHandWeapon) {
-            motion = DATA(249);
-            seq = DATA(250);
+            motion = DATA(DATA_MOT_TAUNT_4);
+            seq = DATA(DATA_SEQ_TAUNT_4);
         }
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
@@ -30265,8 +30265,8 @@ void cEm00::R1_tauntFar() {
                 seq = DATA(242);
                 break;
             case 1:
-                motion = DATA(243);
-                seq = DATA(244);
+                motion = DATA(DATA_MOT_TAUNT_1);
+                seq = DATA(DATA_SEQ_TAUNT_1);
                 break;
             case 2:
                 motion = DATA(245);
@@ -30277,8 +30277,8 @@ void cEm00::R1_tauntFar() {
                 seq = DATA(248);
                 break;
             case 4:
-                motion = DATA(249);
-                seq = DATA(250);
+                motion = DATA(DATA_MOT_TAUNT_4);
+                seq = DATA(DATA_SEQ_TAUNT_4);
                 break;
             case 5:
                 motion = DATA(251);
@@ -30286,8 +30286,8 @@ void cEm00::R1_tauntFar() {
                 break;
             }
             if (m_Rno3) {
-                motion = DATA(249);
-                seq = DATA(250);
+                motion = DATA(DATA_MOT_TAUNT_4);
+                seq = DATA(DATA_SEQ_TAUNT_4);
             }
             break;
         case OBJ_ID_EM04:
@@ -30299,8 +30299,8 @@ void cEm00::R1_tauntFar() {
                     seq = DATA(242);
                     break;
                 case 1:
-                    motion = DATA(243);
-                    seq = DATA(244);
+                    motion = DATA(DATA_MOT_TAUNT_1);
+                    seq = DATA(DATA_SEQ_TAUNT_1);
                     break;
                 case 2:
                     motion = DATA(245);
@@ -30311,8 +30311,8 @@ void cEm00::R1_tauntFar() {
                     seq = DATA(248);
                     break;
                 case 4:
-                    motion = DATA(249);
-                    seq = DATA(250);
+                    motion = DATA(DATA_MOT_TAUNT_4);
+                    seq = DATA(DATA_SEQ_TAUNT_4);
                     break;
                 case 5:
                     motion = DATA(251);
@@ -30380,8 +30380,8 @@ void cEm00::R1_tauntFar() {
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
-            motion = DATA(1702);
-            seq = DATA(1703);
+            motion = DATA(DATA_MOT_TAUNT_EM14);
+            seq = DATA(DATA_SEQ_TAUNT_EM14);
             if (m_Rno3) {
                 motion = DATA(1274);
                 seq = 0;
@@ -30427,8 +30427,8 @@ void cEm00::R1_tauntFar() {
             switch (irand() % 6) {
             case 0:
             default:
-                motion = DATA(737);
-                seq = DATA(738);
+                motion = DATA(DATA_MOT_TAUNT_EM0A);
+                seq = DATA(DATA_SEQ_TAUNT_EM0A);
                 break;
             case 1:
                 motion = DATA(739);
@@ -30687,8 +30687,8 @@ void cEm00::R1_tauntFar() {
         case OBJ_ID_EM10:
         case OBJ_ID_EM11:
         case OBJ_ID_EM26:
-            motion = DATA(997);
-            seq = DATA(998);
+            motion = DATA(DATA_MOT_TAUNT_EM0F);
+            seq = DATA(DATA_SEQ_TAUNT_EM0F);
             break;
         case OBJ_ID_EM70:
             motion = DATA(2185);
@@ -30722,8 +30722,8 @@ void cEm00::R1_tauntFar() {
             }
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM6A:
             switch (irand() & 1) {
@@ -30758,8 +30758,8 @@ void cEm00::R1_tauntFar() {
             break;
         }
         if (m_pHandWeapon) {
-            motion = DATA(249);
-            seq = DATA(250);
+            motion = DATA(DATA_MOT_TAUNT_4);
+            seq = DATA(DATA_SEQ_TAUNT_4);
         }
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
@@ -31056,12 +31056,12 @@ void cEm00::R1_guardHit() {
             seq = DATA(1675);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -32150,42 +32150,42 @@ void cEm00::R1_standUp() {
         case OBJ_ID_EM79:
             if (m_SeqFlag & SEQ_LIE_TURNED) {
                 if (irand() & 1) {
-                    motion = DATA(705);
-                    seq = DATA(706);
+                    motion = DATA(DATA_MOT_STAND_UP_TURNED_EM0A);
+                    seq = DATA(DATA_SEQ_STAND_UP_TURNED_EM0A);
                 } else {
                     motion = DATA(709);
                     seq = DATA(710);
                 }
             } else {
-                motion = DATA(707);
-                seq = DATA(708);
+                motion = DATA(DATA_MOT_STAND_UP_EM0A);
+                seq = DATA(DATA_SEQ_STAND_UP_EM0A);
             }
             break;
         case OBJ_ID_EM60:
             if (m_SeqFlag & SEQ_LIE_TURNED) {
-                motion = DATA(705);
-                seq = DATA(706);
+                motion = DATA(DATA_MOT_STAND_UP_TURNED_EM0A);
+                seq = DATA(DATA_SEQ_STAND_UP_TURNED_EM0A);
             } else {
-                motion = DATA(707);
-                seq = DATA(708);
+                motion = DATA(DATA_MOT_STAND_UP_EM0A);
+                seq = DATA(DATA_SEQ_STAND_UP_EM0A);
             }
             break;
         case OBJ_ID_EM64:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             } else {
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             }
             break;
         case OBJ_ID_EM65:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
             } else {
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
             }
             break;
         case OBJ_ID_EM05:
@@ -32221,8 +32221,8 @@ void cEm00::R1_standUp() {
             }
             break;
         case OBJ_ID_EM0F:
-            motion = DATA(1013);
-            seq = DATA(1014);
+            motion = DATA(DATA_MOT_STAND_UP_EM0F);
+            seq = DATA(DATA_SEQ_STAND_UP_EM0F);
             createBomb(0);
             break;
         case OBJ_ID_EM10:
@@ -32233,8 +32233,8 @@ void cEm00::R1_standUp() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            motion = DATA(1013);
-            seq = DATA(1014);
+            motion = DATA(DATA_MOT_STAND_UP_EM0F);
+            seq = DATA(DATA_SEQ_STAND_UP_EM0F);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
@@ -32249,11 +32249,11 @@ void cEm00::R1_standUp() {
             break;
         case OBJ_ID_EM23:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(2975);
-                seq = DATA(2976);
+                motion = DATA(DATA_MOT_STAND_UP_EM23);
+                seq = DATA(DATA_SEQ_STAND_UP_EM23);
             } else {
-                motion = DATA(2975);
-                seq = DATA(2976);
+                motion = DATA(DATA_MOT_STAND_UP_EM23);
+                seq = DATA(DATA_SEQ_STAND_UP_EM23);
             }
             break;
         case OBJ_ID_EM1A:
@@ -32622,13 +32622,13 @@ void cEm00::R1_jumpToPlace() {
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
         case OBJ_ID_EM41:
-            motion = DATA(1393);
-            seq = DATA(1394);
+            motion = DATA(DATA_MOT_LAND_EM05);
+            seq = DATA(DATA_SEQ_LAND_EM05);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(1393);
-            seq = DATA(1394);
+            motion = DATA(DATA_MOT_LAND_EM05);
+            seq = DATA(DATA_SEQ_LAND_EM05);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -32920,13 +32920,13 @@ void cEm00::R1_landToPlace() {
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
         case OBJ_ID_EM41:
-            motion = DATA(1393);
-            seq = DATA(1394);
+            motion = DATA(DATA_MOT_LAND_EM05);
+            seq = DATA(DATA_SEQ_LAND_EM05);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(1393);
-            seq = DATA(1394);
+            motion = DATA(DATA_MOT_LAND_EM05);
+            seq = DATA(DATA_SEQ_LAND_EM05);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -33118,7 +33118,7 @@ void cEm00::R1_waitOthers() {
         addNullSpeed(1.0f / m_Scale.z);
         break;
     case 2:
-        SetMotion(this, DATA(1596), DATA(1597), 0, 10.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM50), DATA(DATA_SEQ_STAND_EM50), 0, 10.0f, 0, 0);
         m_StateTimer = 10;
         m_Rno2++;
     case 3:
@@ -33159,8 +33159,8 @@ void cEm00::R1_waitPartner() {
         flag = getMotionFlag();
         switch (m_EmKind) {
         default:
-            motion = DATA(38);
-            seq = DATA(39);
+            motion = DATA(DATA_MOT_STAND);
+            seq = DATA(DATA_SEQ_STAND);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -33170,19 +33170,19 @@ void cEm00::R1_waitPartner() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            motion = DATA(402);
-            seq = DATA(403);
+            motion = DATA(DATA_MOT_STAND_EM02);
+            seq = DATA(DATA_SEQ_STAND_EM02);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            motion = DATA(3443);
-            seq = DATA(3444);
+            motion = DATA(DATA_MOT_STAND_EM42);
+            seq = DATA(DATA_SEQ_STAND_EM42);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            motion = DATA(2411);
-            seq = DATA(2412);
+            motion = DATA(DATA_MOT_STAND_EM56);
+            seq = DATA(DATA_SEQ_STAND_EM56);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -33200,17 +33200,17 @@ void cEm00::R1_waitPartner() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            motion = DATA(3874);
-            seq = DATA(3875);
+            motion = DATA(DATA_MOT_STAND_EM25);
+            seq = DATA(DATA_SEQ_STAND_EM25);
             break;
         case OBJ_ID_EM52:
-            motion = DATA(2363);
-            seq = DATA(2364);
+            motion = DATA(DATA_MOT_STAND_EM52);
+            seq = DATA(DATA_SEQ_STAND_EM52);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -33220,52 +33220,52 @@ void cEm00::R1_waitPartner() {
         case OBJ_ID_EM45:
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
-            motion = DATA(522);
-            seq = DATA(523);
+            motion = DATA(DATA_MOT_STAND_EM0A);
+            seq = DATA(DATA_SEQ_STAND_EM0A);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            motion = DATA(2028);
-            seq = DATA(2029);
+            motion = DATA(DATA_MOT_STAND_EM78);
+            seq = DATA(DATA_SEQ_STAND_EM78);
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(1963);
-            seq = DATA(1964);
+            motion = DATA(DATA_MOT_STAND_EM0C);
+            seq = DATA(DATA_SEQ_STAND_EM0C);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             break;
         case OBJ_ID_EM41:
-            motion = DATA(3712);
-            seq = DATA(3713);
+            motion = DATA(DATA_MOT_STAND_EM41);
+            seq = DATA(DATA_SEQ_STAND_EM41);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(1596);
-            seq = DATA(1597);
+            motion = DATA(DATA_MOT_STAND_EM50);
+            seq = DATA(DATA_SEQ_STAND_EM50);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3086);
-            seq = DATA(3087);
+            motion = DATA(DATA_MOT_STAND_EM60);
+            seq = DATA(DATA_SEQ_STAND_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             if (m_pEm66) {
                 m_pEm66->setMotion(0);
             }
@@ -33278,27 +33278,27 @@ void cEm00::R1_waitPartner() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            motion = DATA(830);
-            seq = DATA(831);
+            motion = DATA(DATA_MOT_STAND_EM0F);
+            seq = DATA(DATA_SEQ_STAND_EM0F);
             break;
         case OBJ_ID_EM11:
-            motion = DATA(2323);
-            seq = DATA(2324);
+            motion = DATA(DATA_MOT_STAND_EM11);
+            seq = DATA(DATA_SEQ_STAND_EM11);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(2205);
-            seq = DATA(2206);
+            motion = DATA(DATA_MOT_STAND_EM75);
+            seq = DATA(DATA_SEQ_STAND_EM75);
             break;
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
@@ -33362,7 +33362,7 @@ void cEm00::R1_waitPartners() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        SetMotion(this, DATA(1066), DATA(1067), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM1A), DATA(DATA_SEQ_STAND_EM1A), 10, 0.0f, flag, 0);
         switch (CoreSave.getGameLevel()) {
         case GAME_LEVEL_1:
         default:
@@ -33605,7 +33605,7 @@ void cEm00::R1_throwOm65() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        SetMotion(this, DATA(1368), DATA(1369), 0, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM05), DATA(DATA_SEQ_STAND_EM05), 0, 0.0f, flag, 0);
         m_WorkTime[0] = 150.0f;
         m_Rno2++;
     case 1:
@@ -33679,8 +33679,8 @@ void cEm00::R1_waitActionLoop() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        motion = DATA(253);
-        seq = DATA(254);
+        motion = DATA(DATA_MOT_CHEER);
+        seq = DATA(DATA_SEQ_CHEER);
         frame = 0.0f;
         if (m_EmKind == OBJ_ID_EM15) {
             frame = 25.0f;
@@ -34964,7 +34964,7 @@ void cEm00::R1_createEm1F() {
     switch (m_Rno2) {
     case 0:
         m_IsAttackHit = 0;
-        SetMotion(this, DATA(3406), DATA(3407), 3, 0.0f, 0, 0);
+        SetMotion(this, DATA(DATA_MOT_CREATE_EM1F), DATA(DATA_SEQ_CREATE_EM1F), 3, 0.0f, 0, 0);
         SetMotionEffect(this, eEffDataType_Em1f, eEffId_8, 0, eEspEraseMode_2, m_pEffectWeapon);
         m_WorkTime[0] = 15.0f;
         m_Rno2++;
@@ -35054,7 +35054,7 @@ void cEm00::R1_createEm1F() {
         SetTgtTurn(*Getplayer()->m_pPos, m_MotionSpeed * (PI / 64.0f));
         m_MutekiTime = 3.0f;
         if (moveMotion(this)) {
-            SetMotion(this, DATA(3334), DATA(3335), 3, 0.0f, 0, 0);
+            SetMotion(this, DATA(DATA_MOT_STAND_EM09), DATA(DATA_SEQ_STAND_EM09), 3, 0.0f, 0, 0);
         }
         m_MotionPosDiff.x = (m_WorkTime[0] * m_MotionSpeed);
         addNullSpeed_Rotation(1.0f);
@@ -35127,7 +35127,7 @@ void cEm00::R1_callEm0F() {
         if (isBomb) {
             createEm0F();
         }
-        motion = DATA(755);
+        motion = DATA(DATA_MOT_CHEER_EM0A);
         seq = DATA(757);
         flag = getMotionFlag();
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
@@ -35241,7 +35241,7 @@ void cEm00::R1_r302Switch() {
     case 2:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(2363), DATA(2364), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM52), DATA(DATA_SEQ_STAND_EM52), 10, 0.0f, flag, 0);
         m_Rno2++;
     case 3:
         moveMotion(this);
@@ -35303,28 +35303,28 @@ void cEm00::R1_watchEma2() {
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(737);
-            seq = DATA(738);
+            motion = DATA(DATA_MOT_TAUNT_EM0A);
+            seq = DATA(DATA_SEQ_TAUNT_EM0A);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3086);
-            seq = DATA(3087);
+            motion = DATA(DATA_MOT_STAND_EM60);
+            seq = DATA(DATA_SEQ_STAND_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             if (m_pEm66) {
                 m_pEm66->setMotion(0);
             }
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(737);
-            seq = DATA(738);
+            motion = DATA(DATA_MOT_TAUNT_EM0A);
+            seq = DATA(DATA_SEQ_TAUNT_EM0A);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM07:
@@ -35354,8 +35354,8 @@ void cEm00::R1_watchEma2() {
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             break;
         case OBJ_ID_EM0F:
         case OBJ_ID_EM10:
@@ -35366,23 +35366,23 @@ void cEm00::R1_watchEma2() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            motion = DATA(997);
-            seq = DATA(998);
+            motion = DATA(DATA_MOT_TAUNT_EM0F);
+            seq = DATA(DATA_SEQ_TAUNT_EM0F);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(253);
-            seq = DATA(254);
+            motion = DATA(DATA_MOT_CHEER);
+            seq = DATA(DATA_SEQ_CHEER);
             break;
         }
         switch (m_DeadFlagNo & 7) {
@@ -35514,7 +35514,7 @@ void cEm00::R1_actionTwice() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(38), DATA(39), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND), DATA(DATA_SEQ_STAND), 10, 0.0f, flag, 0);
         m_Flag &= ~FLAG_START_ACTION;
         m_Rno2++;
     case 1:
@@ -35526,7 +35526,7 @@ void cEm00::R1_actionTwice() {
     case 2:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(243), DATA(244), 6, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_TAUNT_1), DATA(DATA_SEQ_TAUNT_1), 6, 0.0f, flag, 0);
         m_Rno2++;
     case 3:
         if (moveMotion(this)) {
@@ -35537,7 +35537,7 @@ void cEm00::R1_actionTwice() {
     case 4:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(38), DATA(39), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND), DATA(DATA_SEQ_STAND), 10, 0.0f, flag, 0);
         m_Flag &= ~FLAG_START_ACTION;
         m_Rno2++;
     case 5:
@@ -35550,7 +35550,7 @@ void cEm00::R1_actionTwice() {
     case 6:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(249), DATA(250), 6, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_TAUNT_4), DATA(DATA_SEQ_TAUNT_4), 6, 0.0f, flag, 0);
         m_Rno2++;
     case 7:
         if (moveMotion(this)) {
@@ -35595,7 +35595,7 @@ void cEm00::R1_standWeapon() {
     switch (m_Rno2) {
     case 0:
         flag = getMotionFlag();
-        SetMotion(this, DATA(1066), DATA(1067), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM1A), DATA(DATA_SEQ_STAND_EM1A), 10, 0.0f, flag, 0);
         m_WorkTime[0] = fRand1_1() * 150.0f + 150.0f;
         m_Rno2++;
     case 1:
@@ -35702,7 +35702,7 @@ void cEm00::R1_waitStart() {
         break;
     case 2:
         flag = getMotionFlag();
-        SetMotion(this, DATA(3518), DATA(3519), 3, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_SIT_EM44), DATA(DATA_SEQ_SIT_EM44), 3, 0.0f, flag, 0);
         m_Rno2++;
     case 3:
         moveMotion(this);
@@ -36446,7 +36446,7 @@ void cEm00::R1_arenaStand() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(3917), DATA(3918), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM6A), DATA(DATA_SEQ_STAND_EM6A), 10, 0.0f, flag, 0);
         if (m_pEm6b) {
             m_pEm6b->setMoveStand();
         }
@@ -36482,7 +36482,7 @@ void cEm00::R1_arenaMove() {
     case 0:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(3917), DATA(3918), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM6A), DATA(DATA_SEQ_STAND_EM6A), 10, 0.0f, flag, 0);
         m_WorkTime[0] = 30.0f;
         if (m_pEm6b) {
             m_pEm6b->setMoveStand();
@@ -36512,7 +36512,7 @@ void cEm00::R1_arenaMove() {
     case 2:
         m_IsAttackHit = 0;
         flag = getMotionFlag();
-        SetMotion(this, DATA(3917), DATA(3918), 10, 0.0f, flag, 0);
+        SetMotion(this, DATA(DATA_MOT_STAND_EM6A), DATA(DATA_SEQ_STAND_EM6A), 10, 0.0f, flag, 0);
         m_WorkTime[0] = 60.0f;
         if (m_pEm6b) {
             m_pEm6b->setMoveStand();
@@ -37713,8 +37713,8 @@ void cEm00::R1_damageLight() {
             switch (irand() % 3) {
             case 0:
             default:
-                motion = DATA(3264);
-                seq = DATA(3265);
+                motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+                seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
                 break;
             case 1:
                 motion = DATA(3266);
@@ -37839,8 +37839,8 @@ void cEm00::R1_damageLight() {
             switch (irand() % 3) {
             case 0:
             default:
-                motion = DATA(2957);
-                seq = DATA(2958);
+                motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM23);
+                seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM23);
                 break;
             case 1:
                 motion = DATA(2959);
@@ -38057,8 +38057,8 @@ void cEm00::R1_damageLight() {
         case OBJ_ID_EM44:
         case OBJ_ID_EM4A:
         case OBJ_ID_EM5B:
-            motion = DATA(336);
-            seq = DATA(337);
+            motion = DATA(DATA_MOT_DAMAGE_RECOVER);
+            seq = DATA(DATA_SEQ_DAMAGE_RECOVER);
             if (irand() & 3) {
                 blend = 10.0f;
                 m_WorkTime[2] = 10.0f;
@@ -38074,8 +38074,8 @@ void cEm00::R1_damageLight() {
             }
             break;
         default:
-            motion = DATA(336);
-            seq = DATA(337);
+            motion = DATA(DATA_MOT_DAMAGE_RECOVER);
+            seq = DATA(DATA_SEQ_DAMAGE_RECOVER);
             if (irand() & 3) {
                 blend = 10.0f;
                 m_WorkTime[2] = 10.0f;
@@ -38122,8 +38122,8 @@ void cEm00::R1_damageLight() {
             switch (irand() % 3) {
             case 0:
             default:
-                motion = DATA(3264);
-                seq = DATA(3265);
+                motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+                seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
                 break;
             case 1:
                 motion = DATA(3266);
@@ -38208,8 +38208,8 @@ void cEm00::R1_damageLight() {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(336);
-            seq = DATA(337);
+            motion = DATA(DATA_MOT_DAMAGE_RECOVER);
+            seq = DATA(DATA_SEQ_DAMAGE_RECOVER);
             if (irand() & 3) {
                 blend = 10.0f;
                 m_WorkTime[2] = 10.0f;
@@ -38635,8 +38635,8 @@ void cEm00::R1_damageHeavy() {
             switch (irand() % 3) {
             case 0:
             default:
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
                 if (m_pEm66) {
                     m_pEm66->setMotion(0x23);
                 }
@@ -38681,8 +38681,8 @@ void cEm00::R1_damageHeavy() {
             seq = DATA(1859);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2963);
-            seq = DATA(2964);
+            motion = DATA(DATA_MOT_DAMAGE_HEAVY_EM23);
+            seq = DATA(DATA_SEQ_DAMAGE_HEAVY_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
@@ -38884,8 +38884,8 @@ void cEm00::R1_damageHeavy() {
         case OBJ_ID_EM44:
         case OBJ_ID_EM4A:
         case OBJ_ID_EM5B:
-            motion = DATA(336);
-            seq = DATA(337);
+            motion = DATA(DATA_MOT_DAMAGE_RECOVER);
+            seq = DATA(DATA_SEQ_DAMAGE_RECOVER);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
@@ -38893,8 +38893,8 @@ void cEm00::R1_damageHeavy() {
             seq = DATA(2812);
             break;
         default:
-            motion = DATA(336);
-            seq = DATA(337);
+            motion = DATA(DATA_MOT_DAMAGE_RECOVER);
+            seq = DATA(DATA_SEQ_DAMAGE_RECOVER);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -38986,8 +38986,8 @@ void cEm00::R1_damageHeavy() {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(336);
-            seq = DATA(337);
+            motion = DATA(DATA_MOT_DAMAGE_RECOVER);
+            seq = DATA(DATA_SEQ_DAMAGE_RECOVER);
             break;
         case OBJ_ID_EM23:
             motion = DATA(2989);
@@ -39359,8 +39359,8 @@ void cEm00::R1_damageSide() {
             }
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2963);
-            seq = DATA(2964);
+            motion = DATA(DATA_MOT_DAMAGE_HEAVY_EM23);
+            seq = DATA(DATA_SEQ_DAMAGE_HEAVY_EM23);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -39768,16 +39768,16 @@ void cEm00::R1_damageBlowBack() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(2977);
-                seq = DATA(2978);
+                motion = DATA(DATA_MOT_BLOW_BACK_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_EM23);
                 break;
             case 1:
-                motion = DATA(2977);
-                seq = DATA(2978);
+                motion = DATA(DATA_MOT_BLOW_BACK_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_EM23);
                 break;
             case 2:
-                motion = DATA(2977);
-                seq = DATA(2978);
+                motion = DATA(DATA_MOT_BLOW_BACK_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_EM23);
                 break;
             }
             break;
@@ -39961,16 +39961,16 @@ void cEm00::R1_damageBlowBack() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case 1:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             case 2:
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
                 break;
             }
             break;
@@ -39978,16 +39978,16 @@ void cEm00::R1_damageBlowBack() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
                 break;
             case 1:
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
                 break;
             case 2:
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
                 break;
             }
             break;
@@ -40046,16 +40046,16 @@ void cEm00::R1_damageBlowBack() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(2983);
-                seq = DATA(2984);
+                motion = DATA(DATA_MOT_BLOW_BACK_FALL_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_FALL_EM23);
                 break;
             case 1:
-                motion = DATA(2983);
-                seq = DATA(2984);
+                motion = DATA(DATA_MOT_BLOW_BACK_FALL_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_FALL_EM23);
                 break;
             case 2:
-                motion = DATA(2983);
-                seq = DATA(2984);
+                motion = DATA(DATA_MOT_BLOW_BACK_FALL_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_FALL_EM23);
                 break;
             }
             break;
@@ -40322,8 +40322,8 @@ void cEm00::R1_damageBlowFar() {
                 seq = DATA(349);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2977);
-                seq = DATA(2978);
+                motion = DATA(DATA_MOT_BLOW_BACK_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_EM23);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -40438,8 +40438,8 @@ void cEm00::R1_damageBlowFar() {
                 seq = DATA(358);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2977);
-                seq = DATA(2978);
+                motion = DATA(DATA_MOT_BLOW_BACK_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_EM23);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -40534,22 +40534,22 @@ void cEm00::R1_damageBlowFar() {
             switch (m_EmKind) {
             default:
                 if (Sys.m_RoomNo == 0x801 || Sys.m_RoomNo == 0x806) {
-                    motion = DATA(350);
-                    seq = DATA(352);
+                    motion = DATA(DATA_MOT_BLOW_FAR_FALL);
+                    seq = DATA(DATA_SEQ_BLOW_FAR_FALL_R801);
                 } else {
-                    motion = DATA(350);
-                    seq = DATA(351);
+                    motion = DATA(DATA_MOT_BLOW_FAR_FALL);
+                    seq = DATA(DATA_SEQ_BLOW_FAR_FALL);
                 }
                 break;
             case OBJ_ID_EM56:
             case OBJ_ID_EM7E:
                 if (m_Hp <= 0) {
                     if (Sys.m_RoomNo == 0x801 || Sys.m_RoomNo == 0x806) {
-                        motion = DATA(350);
-                        seq = DATA(352);
+                        motion = DATA(DATA_MOT_BLOW_FAR_FALL);
+                        seq = DATA(DATA_SEQ_BLOW_FAR_FALL_R801);
                     } else {
-                        motion = DATA(350);
-                        seq = DATA(351);
+                        motion = DATA(DATA_MOT_BLOW_FAR_FALL);
+                        seq = DATA(DATA_SEQ_BLOW_FAR_FALL);
                     }
                 } else if (Sys.m_RoomNo == 0x801 || Sys.m_RoomNo == 0x806) {
                     motion = DATA(2823);
@@ -40565,8 +40565,8 @@ void cEm00::R1_damageBlowFar() {
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(350);
-                seq = DATA(351);
+                motion = DATA(DATA_MOT_BLOW_FAR_FALL);
+                seq = DATA(DATA_SEQ_BLOW_FAR_FALL);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -40638,11 +40638,11 @@ void cEm00::R1_damageBlowFar() {
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
                 if (Sys.m_RoomNo == 0x801 || Sys.m_RoomNo == 0x806) {
-                    motion = DATA(350);
-                    seq = DATA(352);
+                    motion = DATA(DATA_MOT_BLOW_FAR_FALL);
+                    seq = DATA(DATA_SEQ_BLOW_FAR_FALL_R801);
                 } else {
-                    motion = DATA(350);
-                    seq = DATA(351);
+                    motion = DATA(DATA_MOT_BLOW_FAR_FALL);
+                    seq = DATA(DATA_SEQ_BLOW_FAR_FALL);
                 }
                 break;
             case OBJ_ID_EM23:
@@ -40676,11 +40676,11 @@ void cEm00::R1_damageBlowFar() {
             case OBJ_ID_EM7E:
             default:
                 if (Sys.m_RoomNo == 0x801 || Sys.m_RoomNo == 0x806) {
-                    motion = DATA(359);
-                    seq = DATA(361);
+                    motion = DATA(DATA_MOT_BLOW_FAR_FALL_FORWARD);
+                    seq = DATA(DATA_SEQ_BLOW_FAR_FALL_FORWARD_R801);
                 } else {
-                    motion = DATA(359);
-                    seq = DATA(360);
+                    motion = DATA(DATA_MOT_BLOW_FAR_FALL_FORWARD);
+                    seq = DATA(DATA_SEQ_BLOW_FAR_FALL_FORWARD);
                 }
                 break;
             case OBJ_ID_EM02:
@@ -40689,8 +40689,8 @@ void cEm00::R1_damageBlowFar() {
             case OBJ_ID_EM29:
             case OBJ_ID_EM2A:
             case OBJ_ID_EM4B:
-                motion = DATA(359);
-                seq = DATA(360);
+                motion = DATA(DATA_MOT_BLOW_FAR_FALL_FORWARD);
+                seq = DATA(DATA_SEQ_BLOW_FAR_FALL_FORWARD);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -40759,11 +40759,11 @@ void cEm00::R1_damageBlowFar() {
             case OBJ_ID_EM21:
             case OBJ_ID_EM22:
                 if (Sys.m_RoomNo == 0x801 || Sys.m_RoomNo == 0x806) {
-                    motion = DATA(359);
-                    seq = DATA(361);
+                    motion = DATA(DATA_MOT_BLOW_FAR_FALL_FORWARD);
+                    seq = DATA(DATA_SEQ_BLOW_FAR_FALL_FORWARD_R801);
                 } else {
-                    motion = DATA(359);
-                    seq = DATA(360);
+                    motion = DATA(DATA_MOT_BLOW_FAR_FALL_FORWARD);
+                    seq = DATA(DATA_SEQ_BLOW_FAR_FALL_FORWARD);
                 }
                 break;
             case OBJ_ID_EM23:
@@ -41234,8 +41234,8 @@ void cEm00::R1_damageBlowFar() {
                 seq = DATA(356);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2983);
-                seq = DATA(2984);
+                motion = DATA(DATA_MOT_BLOW_BACK_FALL_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_FALL_EM23);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -41326,8 +41326,8 @@ void cEm00::R1_damageBlowFar() {
                 seq = DATA(365);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2983);
-                seq = DATA(2984);
+                motion = DATA(DATA_MOT_BLOW_BACK_FALL_EM23);
+                seq = DATA(DATA_SEQ_BLOW_BACK_FALL_EM23);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -41559,16 +41559,16 @@ void cEm00::R1_damageBlowAway() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(3171);
-                seq = DATA(3172);
+                motion = DATA(DATA_MOT_FLOAT_1_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM60);
                 break;
             case 1:
-                motion = DATA(3173);
-                seq = DATA(3174);
+                motion = DATA(DATA_MOT_FLOAT_2_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM60);
                 break;
             case 2:
-                motion = DATA(3173);
-                seq = DATA(3176);
+                motion = DATA(DATA_MOT_FLOAT_2_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM60);
                 break;
             }
             break;
@@ -41636,16 +41636,16 @@ void cEm00::R1_damageBlowAway() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(1486);
-                seq = DATA(1487);
+                motion = DATA(DATA_MOT_FLOAT_1_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM05);
                 break;
             case 1:
-                motion = DATA(1488);
-                seq = DATA(1489);
+                motion = DATA(DATA_MOT_FLOAT_2_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM05);
                 break;
             case 2:
-                motion = DATA(1490);
-                seq = DATA(1491);
+                motion = DATA(DATA_MOT_FLOAT_3_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM05);
                 break;
             }
             break;
@@ -41654,16 +41654,16 @@ void cEm00::R1_damageBlowAway() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(1486);
-                seq = DATA(1487);
+                motion = DATA(DATA_MOT_FLOAT_1_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM05);
                 break;
             case 1:
-                motion = DATA(1488);
-                seq = DATA(1489);
+                motion = DATA(DATA_MOT_FLOAT_2_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM05);
                 break;
             case 2:
-                motion = DATA(1490);
-                seq = DATA(1491);
+                motion = DATA(DATA_MOT_FLOAT_3_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM05);
                 break;
             }
             break;
@@ -41698,24 +41698,24 @@ void cEm00::R1_damageBlowAway() {
             switch (irand() % 5) {
             case 0:
             default:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 1:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 2:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 3:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 4:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             }
             break;
@@ -42068,16 +42068,16 @@ void cEm00::R1_damagePulled() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(3171);
-                seq = DATA(3172);
+                motion = DATA(DATA_MOT_FLOAT_1_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM60);
                 break;
             case 1:
-                motion = DATA(3173);
-                seq = DATA(3174);
+                motion = DATA(DATA_MOT_FLOAT_2_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM60);
                 break;
             case 2:
-                motion = DATA(3173);
-                seq = DATA(3176);
+                motion = DATA(DATA_MOT_FLOAT_2_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM60);
                 break;
             }
             break;
@@ -42138,16 +42138,16 @@ void cEm00::R1_damagePulled() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(1486);
-                seq = DATA(1487);
+                motion = DATA(DATA_MOT_FLOAT_1_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM05);
                 break;
             case 1:
-                motion = DATA(1488);
-                seq = DATA(1489);
+                motion = DATA(DATA_MOT_FLOAT_2_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM05);
                 break;
             case 2:
-                motion = DATA(1490);
-                seq = DATA(1491);
+                motion = DATA(DATA_MOT_FLOAT_3_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM05);
                 break;
             }
             break;
@@ -42156,16 +42156,16 @@ void cEm00::R1_damagePulled() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(1486);
-                seq = DATA(1487);
+                motion = DATA(DATA_MOT_FLOAT_1_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM05);
                 break;
             case 1:
-                motion = DATA(1488);
-                seq = DATA(1489);
+                motion = DATA(DATA_MOT_FLOAT_2_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM05);
                 break;
             case 2:
-                motion = DATA(1490);
-                seq = DATA(1491);
+                motion = DATA(DATA_MOT_FLOAT_3_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM05);
                 break;
             }
             break;
@@ -42200,24 +42200,24 @@ void cEm00::R1_damagePulled() {
             switch (irand() % 5) {
             case 0:
             default:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 1:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 2:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 3:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 4:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             }
             break;
@@ -42471,12 +42471,12 @@ void cEm00::R1_damageDown() {
                 seq = DATA(688);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3264);
-                seq = DATA(3265);
+                motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+                seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -42511,8 +42511,8 @@ void cEm00::R1_damageDown() {
                 seq = DATA(377);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2963);
-                seq = DATA(2964);
+                motion = DATA(DATA_MOT_DAMAGE_HEAVY_EM23);
+                seq = DATA(DATA_SEQ_DAMAGE_HEAVY_EM23);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -42569,12 +42569,12 @@ void cEm00::R1_damageDown() {
                 seq = DATA(690);
                 break;
             case OBJ_ID_EM64:
-                motion = DATA(3264);
-                seq = DATA(3265);
+                motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+                seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
                 break;
             case OBJ_ID_EM65:
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
                 break;
             case OBJ_ID_EM0F:
             case OBJ_ID_EM10:
@@ -42609,8 +42609,8 @@ void cEm00::R1_damageDown() {
                 seq = DATA(379);
                 break;
             case OBJ_ID_EM23:
-                motion = DATA(2963);
-                seq = DATA(2964);
+                motion = DATA(DATA_MOT_DAMAGE_HEAVY_EM23);
+                seq = DATA(DATA_SEQ_DAMAGE_HEAVY_EM23);
                 break;
             case OBJ_ID_EM1A:
             case OBJ_ID_EM1B:
@@ -42890,12 +42890,12 @@ void cEm00::R1_damageLaunch() {
             seq = DATA(3170);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3264);
-            seq = DATA(3265);
+            motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+            seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3590);
-            seq = DATA(3591);
+            motion = DATA(DATA_MOT_DAMAGE_EM65);
+            seq = DATA(DATA_SEQ_DAMAGE_EM65);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
@@ -43244,12 +43244,12 @@ void cEm00::R1_damageLaunch() {
             seq = DATA(672);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3264);
-            seq = DATA(3265);
+            motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+            seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3590);
-            seq = DATA(3591);
+            motion = DATA(DATA_MOT_DAMAGE_EM65);
+            seq = DATA(DATA_SEQ_DAMAGE_EM65);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -43440,8 +43440,8 @@ void cEm00::R1_damageLaunch() {
             }
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3590);
-            seq = DATA(3591);
+            motion = DATA(DATA_MOT_DAMAGE_EM65);
+            seq = DATA(DATA_SEQ_DAMAGE_EM65);
             if (m_pEm66) {
                 m_pEm66->setMotion(0x23);
             }
@@ -43467,8 +43467,8 @@ void cEm00::R1_damageLaunch() {
             seq = DATA(1859);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2963);
-            seq = DATA(2964);
+            motion = DATA(DATA_MOT_DAMAGE_HEAVY_EM23);
+            seq = DATA(DATA_SEQ_DAMAGE_HEAVY_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
@@ -43625,12 +43625,12 @@ void cEm00::R1_damageJumpOut() {
             seq = DATA(674);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3264);
-            seq = DATA(3265);
+            motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+            seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3590);
-            seq = DATA(3591);
+            motion = DATA(DATA_MOT_DAMAGE_EM65);
+            seq = DATA(DATA_SEQ_DAMAGE_EM65);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -43653,8 +43653,8 @@ void cEm00::R1_damageJumpOut() {
             seq = DATA(1861);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -43771,12 +43771,12 @@ void cEm00::R1_damageJumpOut() {
             seq = DATA(676);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3264);
-            seq = DATA(3265);
+            motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+            seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3590);
-            seq = DATA(3591);
+            motion = DATA(DATA_MOT_DAMAGE_EM65);
+            seq = DATA(DATA_SEQ_DAMAGE_EM65);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -43799,8 +43799,8 @@ void cEm00::R1_damageJumpOut() {
             seq = DATA(375);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -43938,12 +43938,12 @@ void cEm00::R1_damageSlam() {
             seq = DATA(724);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3590);
-            seq = DATA(3591);
+            motion = DATA(DATA_MOT_DAMAGE_EM65);
+            seq = DATA(DATA_SEQ_DAMAGE_EM65);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -43966,8 +43966,8 @@ void cEm00::R1_damageSlam() {
             seq = DATA(395);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2957);
-            seq = DATA(2958);
+            motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM23);
+            seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM23);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -44112,12 +44112,12 @@ void cEm00::R1_damageSlam() {
             seq = DATA(726);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3590);
-            seq = DATA(3591);
+            motion = DATA(DATA_MOT_DAMAGE_EM65);
+            seq = DATA(DATA_SEQ_DAMAGE_EM65);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -44404,16 +44404,16 @@ void cEm00::R1_damageFloat() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(3171);
-                seq = DATA(3172);
+                motion = DATA(DATA_MOT_FLOAT_1_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM60);
                 break;
             case 1:
-                motion = DATA(3173);
-                seq = DATA(3174);
+                motion = DATA(DATA_MOT_FLOAT_2_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM60);
                 break;
             case 2:
-                motion = DATA(3173);
-                seq = DATA(3176);
+                motion = DATA(DATA_MOT_FLOAT_2_EM60);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM60);
                 break;
             }
             break;
@@ -44481,16 +44481,16 @@ void cEm00::R1_damageFloat() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(1486);
-                seq = DATA(1487);
+                motion = DATA(DATA_MOT_FLOAT_1_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM05);
                 break;
             case 1:
-                motion = DATA(1488);
-                seq = DATA(1489);
+                motion = DATA(DATA_MOT_FLOAT_2_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM05);
                 break;
             case 2:
-                motion = DATA(1490);
-                seq = DATA(1491);
+                motion = DATA(DATA_MOT_FLOAT_3_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM05);
                 break;
             }
             break;
@@ -44499,16 +44499,16 @@ void cEm00::R1_damageFloat() {
             switch (irand() % 3) {
             default:
             case 0:
-                motion = DATA(1486);
-                seq = DATA(1487);
+                motion = DATA(DATA_MOT_FLOAT_1_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_1_EM05);
                 break;
             case 1:
-                motion = DATA(1488);
-                seq = DATA(1489);
+                motion = DATA(DATA_MOT_FLOAT_2_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_2_EM05);
                 break;
             case 2:
-                motion = DATA(1490);
-                seq = DATA(1491);
+                motion = DATA(DATA_MOT_FLOAT_3_EM05);
+                seq = DATA(DATA_SEQ_FLOAT_3_EM05);
                 break;
             }
             break;
@@ -44543,24 +44543,24 @@ void cEm00::R1_damageFloat() {
             switch (irand() % 5) {
             case 0:
             default:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 1:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 2:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 3:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             case 4:
-                motion = DATA(2991);
-                seq = DATA(2992);
+                motion = DATA(DATA_MOT_FLOAT_EM23);
+                seq = DATA(DATA_SEQ_FLOAT_EM23);
                 break;
             }
             break;
@@ -44835,8 +44835,8 @@ void cEm00::R1_damageHead() {
             seq = DATA(1859);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2963);
-            seq = DATA(2964);
+            motion = DATA(DATA_MOT_DAMAGE_HEAVY_EM23);
+            seq = DATA(DATA_SEQ_DAMAGE_HEAVY_EM23);
             break;
         case OBJ_ID_EM1A:
         case OBJ_ID_EM1B:
@@ -44972,58 +44972,58 @@ void cEm00::R1_damageStandUp() {
         case OBJ_ID_EM79:
             if (m_SeqFlag & SEQ_LIE_TURNED) {
                 if (irand() & 1) {
-                    motion = DATA(705);
-                    seq = DATA(706);
+                    motion = DATA(DATA_MOT_STAND_UP_TURNED_EM0A);
+                    seq = DATA(DATA_SEQ_STAND_UP_TURNED_EM0A);
                 } else {
                     motion = DATA(709);
                     seq = DATA(710);
                 }
             } else {
-                motion = DATA(707);
-                seq = DATA(708);
+                motion = DATA(DATA_MOT_STAND_UP_EM0A);
+                seq = DATA(DATA_SEQ_STAND_UP_EM0A);
             }
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
             if (m_SeqFlag & SEQ_LIE_TURNED) {
                 if (irand() & 1) {
-                    motion = DATA(705);
-                    seq = DATA(706);
+                    motion = DATA(DATA_MOT_STAND_UP_TURNED_EM0A);
+                    seq = DATA(DATA_SEQ_STAND_UP_TURNED_EM0A);
                 } else {
                     motion = DATA(709);
                     seq = DATA(710);
                 }
             } else {
-                motion = DATA(707);
-                seq = DATA(708);
+                motion = DATA(DATA_MOT_STAND_UP_EM0A);
+                seq = DATA(DATA_SEQ_STAND_UP_EM0A);
             }
             Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 35), *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_EM60:
             if (m_SeqFlag & SEQ_LIE_TURNED) {
-                motion = DATA(705);
-                seq = DATA(706);
+                motion = DATA(DATA_MOT_STAND_UP_TURNED_EM0A);
+                seq = DATA(DATA_SEQ_STAND_UP_TURNED_EM0A);
             } else {
-                motion = DATA(707);
-                seq = DATA(708);
+                motion = DATA(DATA_MOT_STAND_UP_EM0A);
+                seq = DATA(DATA_SEQ_STAND_UP_EM0A);
             }
             break;
         case OBJ_ID_EM64:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             } else {
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             }
             break;
         case OBJ_ID_EM65:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
             } else {
-                motion = DATA(3529);
-                seq = DATA(3530);
+                motion = DATA(DATA_MOT_STAND_EM65);
+                seq = DATA(DATA_SEQ_STAND_EM65);
             }
             break;
         case OBJ_ID_EM05:
@@ -45088,11 +45088,11 @@ void cEm00::R1_damageStandUp() {
             break;
         case OBJ_ID_EM23:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(2975);
-                seq = DATA(2976);
+                motion = DATA(DATA_MOT_STAND_UP_EM23);
+                seq = DATA(DATA_SEQ_STAND_UP_EM23);
             } else {
-                motion = DATA(2975);
-                seq = DATA(2976);
+                motion = DATA(DATA_MOT_STAND_UP_EM23);
+                seq = DATA(DATA_SEQ_STAND_UP_EM23);
             }
             break;
         case OBJ_ID_EM1A:
@@ -45521,8 +45521,8 @@ void cEm00::R1_damageDizzy() {
         flag = getMotionFlag();
         switch (m_EmKind) {
         default:
-            motion = DATA(38);
-            seq = DATA(39);
+            motion = DATA(DATA_MOT_STAND);
+            seq = DATA(DATA_SEQ_STAND);
             break;
         case OBJ_ID_EM02:
         case OBJ_ID_EM03:
@@ -45532,19 +45532,19 @@ void cEm00::R1_damageDizzy() {
         case OBJ_ID_EM29:
         case OBJ_ID_EM2A:
         case OBJ_ID_EM4B:
-            motion = DATA(402);
-            seq = DATA(403);
+            motion = DATA(DATA_MOT_STAND_EM02);
+            seq = DATA(DATA_SEQ_STAND_EM02);
             break;
         case OBJ_ID_EM42:
         case OBJ_ID_EM43:
         case OBJ_ID_EM44:
-            motion = DATA(3443);
-            seq = DATA(3444);
+            motion = DATA(DATA_MOT_STAND_EM42);
+            seq = DATA(DATA_SEQ_STAND_EM42);
             break;
         case OBJ_ID_EM56:
         case OBJ_ID_EM7E:
-            motion = DATA(2411);
-            seq = DATA(2412);
+            motion = DATA(DATA_MOT_STAND_EM56);
+            seq = DATA(DATA_SEQ_STAND_EM56);
             break;
         case OBJ_ID_EM14:
         case OBJ_ID_EM15:
@@ -45562,17 +45562,17 @@ void cEm00::R1_damageDizzy() {
         case OBJ_ID_EM4C:
         case OBJ_ID_EM4E:
         case OBJ_ID_EM5A:
-            motion = DATA(1066);
-            seq = DATA(1067);
+            motion = DATA(DATA_MOT_STAND_EM1A);
+            seq = DATA(DATA_SEQ_STAND_EM1A);
             break;
         case OBJ_ID_EM25:
         case OBJ_ID_EM4D:
-            motion = DATA(3874);
-            seq = DATA(3875);
+            motion = DATA(DATA_MOT_STAND_EM25);
+            seq = DATA(DATA_SEQ_STAND_EM25);
             break;
         case OBJ_ID_EM52:
-            motion = DATA(2363);
-            seq = DATA(2364);
+            motion = DATA(DATA_MOT_STAND_EM52);
+            seq = DATA(DATA_SEQ_STAND_EM52);
             break;
         case OBJ_ID_EM0A:
         case OBJ_ID_EM0B:
@@ -45582,52 +45582,52 @@ void cEm00::R1_damageDizzy() {
         case OBJ_ID_EM45:
         case OBJ_ID_EM46:
         case OBJ_ID_EM47:
-            motion = DATA(522);
-            seq = DATA(523);
+            motion = DATA(DATA_MOT_STAND_EM0A);
+            seq = DATA(DATA_SEQ_STAND_EM0A);
             break;
         case OBJ_ID_EM78:
         case OBJ_ID_EM79:
-            motion = DATA(2028);
-            seq = DATA(2029);
+            motion = DATA(DATA_MOT_STAND_EM78);
+            seq = DATA(DATA_SEQ_STAND_EM78);
             break;
         case OBJ_ID_EM0C:
         case OBJ_ID_EM4F:
-            motion = DATA(1963);
-            seq = DATA(1964);
+            motion = DATA(DATA_MOT_STAND_EM0C);
+            seq = DATA(DATA_SEQ_STAND_EM0C);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            motion = DATA(1368);
-            seq = DATA(1369);
+            motion = DATA(DATA_MOT_STAND_EM05);
+            seq = DATA(DATA_SEQ_STAND_EM05);
             break;
         case OBJ_ID_EM41:
-            motion = DATA(3712);
-            seq = DATA(3713);
+            motion = DATA(DATA_MOT_STAND_EM41);
+            seq = DATA(DATA_SEQ_STAND_EM41);
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            motion = DATA(3334);
-            seq = DATA(3335);
+            motion = DATA(DATA_MOT_STAND_EM09);
+            seq = DATA(DATA_SEQ_STAND_EM09);
             break;
         case OBJ_ID_EM50:
         case OBJ_ID_EM51:
-            motion = DATA(1596);
-            seq = DATA(1597);
+            motion = DATA(DATA_MOT_STAND_EM50);
+            seq = DATA(DATA_SEQ_STAND_EM50);
             break;
         case OBJ_ID_EM60:
-            motion = DATA(3086);
-            seq = DATA(3087);
+            motion = DATA(DATA_MOT_STAND_EM60);
+            seq = DATA(DATA_SEQ_STAND_EM60);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             if (m_pEm66) {
                 m_pEm66->setMotion(0);
             }
@@ -45640,32 +45640,32 @@ void cEm00::R1_damageDizzy() {
         case OBJ_ID_EM72:
         case OBJ_ID_EM73:
         case OBJ_ID_EM74:
-            motion = DATA(830);
-            seq = DATA(831);
+            motion = DATA(DATA_MOT_STAND_EM0F);
+            seq = DATA(DATA_SEQ_STAND_EM0F);
             break;
         case OBJ_ID_EM11:
-            motion = DATA(2323);
-            seq = DATA(2324);
+            motion = DATA(DATA_MOT_STAND_EM11);
+            seq = DATA(DATA_SEQ_STAND_EM11);
             break;
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2894);
-            seq = DATA(2895);
+            motion = DATA(DATA_MOT_STAND_EM23);
+            seq = DATA(DATA_SEQ_STAND_EM23);
             break;
         case OBJ_ID_EM75:
         case OBJ_ID_EM76:
-            motion = DATA(2205);
-            seq = DATA(2206);
+            motion = DATA(DATA_MOT_STAND_EM75);
+            seq = DATA(DATA_SEQ_STAND_EM75);
             break;
         }
         if (m_pHandWeapon) {
-            motion = DATA(275);
-            seq = DATA(276);
+            motion = DATA(DATA_MOT_STAND_WEAPON);
+            seq = DATA(DATA_SEQ_STAND_WEAPON);
         }
         SetMotion(this, motion, seq, 10, 0.0f, flag, 0);
         m_WorkTime[0] = 15.0f;
@@ -45819,20 +45819,20 @@ void cEm00::R1_damageAnger() {
             break;
         case OBJ_ID_EM64:
             if (irand() & 1) { /* both branches do the same */
-                motion = DATA(3264);
-                seq = DATA(3265);
+                motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+                seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
             } else {
-                motion = DATA(3264);
-                seq = DATA(3265);
+                motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM64);
+                seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM64);
             }
             break;
         case OBJ_ID_EM65:
             if (irand() & 1) { /* both branches do the same */
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
             } else {
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
             }
             break;
         case OBJ_ID_EM05:
@@ -45897,8 +45897,8 @@ void cEm00::R1_damageAnger() {
             break;
         case OBJ_ID_EM23:
             if (irand() & 1) {
-                motion = DATA(2957);
-                seq = DATA(2958);
+                motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM23);
+                seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM23);
             } else {
                 motion = DATA(2959);
                 seq = DATA(2960);
@@ -46021,12 +46021,12 @@ void cEm00::R1_damageTurn() {
             seq = DATA(732);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3529);
-            seq = DATA(3530);
+            motion = DATA(DATA_MOT_STAND_EM65);
+            seq = DATA(DATA_SEQ_STAND_EM65);
             break;
         case OBJ_ID_EM05:
         case OBJ_ID_EM06:
@@ -46180,20 +46180,20 @@ void cEm00::R1_damageFlat() {
             break;
         case OBJ_ID_EM64:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             } else {
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             }
             break;
         case OBJ_ID_EM65:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
             } else {
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
             }
             break;
         case OBJ_ID_EM05:
@@ -46440,20 +46440,20 @@ void cEm00::R1_damageRecover() {
             break;
         case OBJ_ID_EM64:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             } else {
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             }
             break;
         case OBJ_ID_EM65:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
             } else {
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
             }
             break;
         case OBJ_ID_EM05:
@@ -46518,11 +46518,11 @@ void cEm00::R1_damageRecover() {
             break;
         case OBJ_ID_EM23:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(2975);
-                seq = DATA(2976);
+                motion = DATA(DATA_MOT_STAND_UP_EM23);
+                seq = DATA(DATA_SEQ_STAND_UP_EM23);
             } else {
-                motion = DATA(2975);
-                seq = DATA(2976);
+                motion = DATA(DATA_MOT_STAND_UP_EM23);
+                seq = DATA(DATA_SEQ_STAND_UP_EM23);
             }
             break;
         case OBJ_ID_EM1A:
@@ -46765,13 +46765,13 @@ void cEm00::R1_damageEscaped() {
             seq = DATA(728);
             break;
         case OBJ_ID_EM64:
-            motion = DATA(3227);
-            seq = DATA(3228);
+            motion = DATA(DATA_MOT_STAND_EM64);
+            seq = DATA(DATA_SEQ_STAND_EM64);
             m_Rno3 = 1;
             break;
         case OBJ_ID_EM65:
-            motion = DATA(3590);
-            seq = DATA(3591);
+            motion = DATA(DATA_MOT_DAMAGE_EM65);
+            seq = DATA(DATA_SEQ_DAMAGE_EM65);
             m_Rno3 = 1;
             break;
         case OBJ_ID_EM05:
@@ -46815,8 +46815,8 @@ void cEm00::R1_damageEscaped() {
             seq = DATA(399);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2957);
-            seq = DATA(2958);
+            motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM23);
+            seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM23);
             m_Rno3 = 1;
             break;
         }
@@ -46999,12 +46999,12 @@ void cEm00::R1_damageWall() {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            motion = DATA(1776);
-            seq = DATA(1777);
+            motion = DATA(DATA_MOT_STAND_EM20);
+            seq = DATA(DATA_SEQ_STAND_EM20);
             break;
         case OBJ_ID_EM23:
-            motion = DATA(2957);
-            seq = DATA(2958);
+            motion = DATA(DATA_MOT_DAMAGE_LIGHT_EM23);
+            seq = DATA(DATA_SEQ_DAMAGE_LIGHT_EM23);
             break;
         case OBJ_ID_EM00:
         case OBJ_ID_EM7E:
@@ -48617,20 +48617,20 @@ void cEm00::R1_dieLying() {
             break;
         case OBJ_ID_EM64:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             } else {
-                motion = DATA(3227);
-                seq = DATA(3228);
+                motion = DATA(DATA_MOT_STAND_EM64);
+                seq = DATA(DATA_SEQ_STAND_EM64);
             }
             break;
         case OBJ_ID_EM65:
             if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
             } else {
-                motion = DATA(3590);
-                seq = DATA(3591);
+                motion = DATA(DATA_MOT_DAMAGE_EM65);
+                seq = DATA(DATA_SEQ_DAMAGE_EM65);
             }
             break;
         case OBJ_ID_EM05:
