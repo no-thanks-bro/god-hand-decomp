@@ -41,7 +41,7 @@ void cSubScrGodReel::open() {
         m_IdBase.initialize(ID_DATA_GOD_REEL, ID_NO_NONE);
         m_IdBase.resetAnim();
         m_IdBase.m_IsAnim = 1;
-        m_IdBase.setPackedMessData(ID_DATA_GOD_REEL, (eIdNo)1);
+        m_IdBase.setPackedMessData(ID_DATA_GOD_REEL, ID_NO_GOD_REEL_MESS);
         m_NextId = SUB_SCR_GOD_REEL;
         m_Cursor = 0;
         m_Cursor2 = 0;

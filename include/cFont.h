@@ -54,6 +54,12 @@ public:
         SPACE_WIDTH = 4,
         OT_NO_AUTO = 0xFFFFFFFF
     };
+    /* the code of a letter */
+    enum {
+        CODE_NO_MASK = 0xFFF,     /* its number in the set */
+        CODE_KIND_MASK = 0xF000,  /* eFontKind */
+        CODE_KIND_SHIFT = 12
+    };
     /* m_Align: where the letter stands to its place */
     enum {
         ALIGN_LEFT = 0x01,

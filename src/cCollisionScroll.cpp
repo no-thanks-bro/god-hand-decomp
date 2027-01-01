@@ -72,7 +72,7 @@ cCollisionScrollBoard::cCollisionScrollBoard(cObj *obj, const cMatrix *mtx, cons
     m_Width = getAbs(width);
     m_Height = getAbs(height);
     m_Attr = attr;
-    m_Attr.m_HideNo = 0xFFFF;
+    m_Attr.m_HideNo = AK_HIT_INFO::HIDE_NO_NONE;
     m_Attr.m_HideObjNum = 0;
     m_Attr.m_HideScrNum = 0;
     bitOn(m_Flag, FLAG_ACTIVE);
@@ -288,27 +288,27 @@ cCollisionScrollBox::cCollisionScrollBox(cObj *obj, const cMatrix *mtx, const cV
     m_Size.y = getAbs(size.y);
     m_Size.z = getAbs(size.z);
     m_Attr[0] = attr0;
-    m_Attr[0].m_HideNo = 0xFFFF;
+    m_Attr[0].m_HideNo = AK_HIT_INFO::HIDE_NO_NONE;
     m_Attr[0].m_HideObjNum = 0;
     m_Attr[0].m_HideScrNum = 0;
     m_Attr[1] = attr1;
-    m_Attr[1].m_HideNo = 0xFFFF;
+    m_Attr[1].m_HideNo = AK_HIT_INFO::HIDE_NO_NONE;
     m_Attr[1].m_HideObjNum = 0;
     m_Attr[1].m_HideScrNum = 0;
     m_Attr[2] = attr2;
-    m_Attr[2].m_HideNo = 0xFFFF;
+    m_Attr[2].m_HideNo = AK_HIT_INFO::HIDE_NO_NONE;
     m_Attr[2].m_HideObjNum = 0;
     m_Attr[2].m_HideScrNum = 0;
     m_Attr[3] = attr3;
-    m_Attr[3].m_HideNo = 0xFFFF;
+    m_Attr[3].m_HideNo = AK_HIT_INFO::HIDE_NO_NONE;
     m_Attr[3].m_HideObjNum = 0;
     m_Attr[3].m_HideScrNum = 0;
     m_Attr[4] = attr4;
-    m_Attr[4].m_HideNo = 0xFFFF;
+    m_Attr[4].m_HideNo = AK_HIT_INFO::HIDE_NO_NONE;
     m_Attr[4].m_HideObjNum = 0;
     m_Attr[4].m_HideScrNum = 0;
     m_Attr[5] = attr5;
-    m_Attr[5].m_HideNo = 0xFFFF;
+    m_Attr[5].m_HideNo = AK_HIT_INFO::HIDE_NO_NONE;
     m_Attr[5].m_HideObjNum = 0;
     m_Attr[5].m_HideScrNum = 0;
     bitOn(m_Flag, FLAG_ACTIVE);
@@ -590,7 +590,7 @@ void cCollisionScroll::move() {
     if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_DRAW_COLL)) {
         cPlBase *pPl = Getplayer();
         cVec pos(0.0f, 0.0f, 0.0f);
-        if (CamManager.isCk_CamClass(0x10)) {
+        if (CamManager.isCk_CamClass(cCamManager::CAM_CLASS_LOCK)) {
             if (pCamWork) {
                 pos = pCamWork->m_Target;
             }

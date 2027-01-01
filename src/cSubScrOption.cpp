@@ -24,7 +24,7 @@ void cSubScrOption::open() {
         IDSys->pManager->setIDData(ID_DATA_OPTION, (u32 *)m_pData);
         m_IdBase.initialize(ID_DATA_OPTION, ID_NO_NONE);
         m_IdBase.resetAnim();
-        m_IdBase.setPackedMessData(ID_DATA_OPTION, (eIdNo)2);
+        m_IdBase.setPackedMessData(ID_DATA_OPTION, ID_NO_OPTION_MESS);
         m_Key.initialize(ID_DATA_OPTION, (eIdNo)1);
         m_Key.resetAnim();
         m_NextId = SUB_SCR_OPTION;

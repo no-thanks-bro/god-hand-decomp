@@ -22,6 +22,12 @@ enum eIdTexAnim {
     ID_TEX_ANIM_BACK_FORWARD = 3
 };
 
+/* the way between the points of cIDParam::m_Pos (cIDParam::m_PosAnimType) */
+enum eIdPosAnim {
+    ID_POS_ANIM_CURVE = 0,
+    ID_POS_ANIM_LINE = 1
+};
+
 /* where a part lies in the lists of what is drawn, if nothing else is set */
 enum {
     ID_OT_TYPE_DEFAULT = 6,
@@ -99,7 +105,7 @@ public:
     f32 m_U1;                     /* 0x048 */
     f32 m_V1;                     /* 0x04C */
     cIDColor m_Color;             /* 0x050 */
-    u8 m_Align;                   /* 0x054 GUESS: which point of the part lies at m_X, m_Y */
+    u8 m_Align;                   /* 0x054 eSpriteRot: which point of the part lies at m_X, m_Y */
     u8 m_TexData;                 /* 0x055 eIdData of the file with the texture */
     u8 m_TexNo;                   /* 0x056 */
     u8 field_0x57;                /* 0x057 */
@@ -114,7 +120,7 @@ public:
     s8 m_ColorAnimOff;            /* 0x064 */
     s8 m_Digit;                   /* 0x065 */
     u8 m_Type;                    /* 0x066 eIdType */
-    u8 m_PosAnimType;             /* 0x067 how the way between two points runs */
+    u8 m_PosAnimType;             /* 0x067 eIdPosAnim */
     u8 m_TexAnimType;             /* 0x068 eIdTexAnim */
     u8 m_TexAnimWait;             /* 0x069 frames for each picture */
     u8 m_TexAnimColumns;          /* 0x06A */
@@ -263,7 +269,7 @@ struct cIDWork {
     f32 m_ScreenRate;             /* 0x80 */
     int m_Number;                 /* 0x84 GUESS: the number to show, 12345678 at first */
     u8 m_Type;                    /* 0x88 eIdType */
-    u8 m_Align;                   /* 0x89 */
+    u8 m_Align;                   /* 0x89 eSpriteRot */
     u8 m_TexData;                 /* 0x8A */
     u8 m_TexNo;                   /* 0x8B */
     s8 m_Digit;                   /* 0x8C digits of the number; a text begins so many times 30 frames later */

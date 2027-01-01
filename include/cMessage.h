@@ -31,6 +31,11 @@ public:
         DATA_SYSTEM2 = 3 /* GUESS */
     };
 
+    /* texts of DATA_SYSTEM2, for all screens of the game */
+    enum {
+        TEXT_TEMPORARY = 0x3000 /* "It is a temporary message.": stands in a part without a text of its own */
+    };
+
     void systemInit();
     void roomInit();
     int getWorkNum(u8 group); /* GUESS: the name; the messages with this number at 0x2C */
@@ -101,6 +106,19 @@ public:
         FLAG_RUBY = 0x1,
         FLAG_SHADOW = 0x2,
         FLAG_FIXED_WIDTH = 0x4
+    };
+    /* m_FontKind: the colors of the text, a row of MessFontColor; named after the first one. GUESS: the names */
+    enum {
+        FONT_WHITE = 0,
+        FONT_WHITE_RED = 1,    /* a stronger red */
+        FONT_LIGHT_BLUE = 2,
+        FONT_BLACK = 3,        /* the shadow of another text: everything is black, and no icon is drawn */
+        FONT_BEIGE = 4,
+        FONT_GREY = 5,
+        FONT_BROWN = 6,
+        FONT_GREY_STRONG = 7,  /* covers more of what lies behind */
+        FONT_BEIGE_BRIGHT = 8, /* brighter palettes */
+        FONT_DARK_GREY = 9
     };
 
     void setEnvInit();

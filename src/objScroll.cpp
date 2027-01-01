@@ -27,9 +27,9 @@ int objScroll::Initialize() {
     m_ObjFlag |= 0x800;
     field_0x32e = 0xFF;
     field_0x330 = 0xFFFF;
-    setMeshRefTag(10);
+    setMeshRefTag(PRG_CLIP_CENTI);
     Sys.m_FrameNo++;
-    setMeshRefTag(10);
+    setMeshRefTag(PRG_CLIP_CENTI);
     Sys.m_FrameNo--;
     setMeshKind();
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_EXTRA_MESH)) {
@@ -92,16 +92,16 @@ void objScroll::Move() {
     }
     if (bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_SCROLL)) {
         m_Alpha = 0xFF;
-        setMeshRefTag(14);
+        setMeshRefTag(PRG_CENTI);
         u16 dist = Sys.m_ScrNearDist;
         cPlBase *player = Getplayer();
         if (!bitCkTop(m_ScrollFlag, FLAG_FAR)) {
             if (isNearBox(m_Box, m_Mtx, CamWork()->m_Pos, dist, dist, dist) || isNearBox(m_Box, m_Mtx, *player->m_pPos, dist, dist, dist)) {
-                setMeshRefTag(10);
+                setMeshRefTag(PRG_CLIP_CENTI);
             }
         }
         if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_SCR_NEAR) || bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_NEAR)) {
-            setMeshRefTag(10);
+            setMeshRefTag(PRG_CLIP_CENTI);
         }
         return;
     }
@@ -162,16 +162,16 @@ void objScroll::Move() {
     if (m_pInfo->getBlend() & 0xF) {
         getMeshPtr(0)->setBlend(m_pInfo->getBlend() & 0xF);
     }
-    m_PrgNo = 14;
+    m_PrgNo = PRG_CENTI;
     u16 dist = Sys.m_ScrNearDist;
     cPlBase *player = Getplayer();
     if (!bitCkTop(m_ScrollFlag, FLAG_FAR)) {
         if (isNearBox(m_Box, m_Mtx, CamWork()->m_Pos, dist, dist, dist) || isNearBox(m_Box, m_Mtx, *player->m_pPos, dist, dist, dist)) {
-            m_PrgNo = 10;
+            m_PrgNo = PRG_CLIP_CENTI;
         }
     }
     if (bitCkTop(Sys.m_Flag58c, cSys::NO58C_SCR_NEAR) || bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_NEAR)) {
-        m_PrgNo = 10;
+        m_PrgNo = PRG_CLIP_CENTI;
     }
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_ROT_TEX)) {
         cMatrix mtx;
@@ -186,12 +186,12 @@ void objScroll::Move() {
         MtxMultiply(trans, trans, rot);
         MtxMultiply(mtx, trans, mtx);
         mesh->setTexMtx(mtx);
-        m_PrgNo = 28;
+        m_PrgNo = PRG_CLIP_CENTI_TEX_MTX;
     }
     if (bitCkTop(&m_pInfo->m_Flag, MESH_INFO::SCR_EFFECT) && Sys.m_pEnv) {
         MESH *mesh = getMeshPtr(0);
         mesh->m_ScrollU = (int)(speed * (u32)Sys.m_FrameNo) & 0xFF;
-        m_PrgNo = 34;
+        m_PrgNo = PRG_CLIP_CENTI_ENV_MAP;
         m_OtOffset = -10;
     }
     moveExtra1();
@@ -320,7 +320,7 @@ void objScroll::scrollTexture() {
 void objScroll::setMeshRefTag(int no) {
     int num = getMeshNum();
     for (int i = 0; i < num; i++) {
-        getMeshPtr(i)->setRefTag(no | 0x80000000);
+        getMeshPtr(i)->setRefTag(no | PRG_ONLY_START);
     }
     setModelRefTag(this, no, Sys.m_FrameNo & 1);
 }

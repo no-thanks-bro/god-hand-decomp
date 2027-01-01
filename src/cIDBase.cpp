@@ -82,7 +82,7 @@ int cIDBase::setPackedMessData(eIdData data, eIdNo no) {
     }
     Message->m_pData[cMessage::DATA_ID] = (cMessage::MESS_DATA *)SearchData(pData, "MSD", 0);
     MessDrawFont.setEnvInit();
-    MessDrawFont.setFont(2, 0);
+    MessDrawFont.setFont(cMessDrawFont::FONT_LIGHT_BLUE, 0);
     return 1;
 }
 
@@ -379,7 +379,7 @@ void cIDBase::trans() {
         getMessage()->m_pData[cMessage::DATA_ID] = (cMessage::MESS_DATA *)SearchData(m_pMessData, "MSD", 0);
     }
     MessDrawFont.setEnvInit();
-    MessDrawFont.setFont(2, 0);
+    MessDrawFont.setFont(cMessDrawFont::FONT_LIGHT_BLUE, 0);
     for (int layer = 4; layer >= -4; layer--) {
         for (int i = 0; i < m_WorkNum; i++) {
             cIDWork *pWork = &m_pWork[i];
@@ -464,13 +464,13 @@ void cIDBase::transMessage(cIDWork *pWork) {
     eMessDrawFontPosAttr attr = MESS_DRAW_FONT_RIGHT;
     setMessageFont(pWork->m_TexNo);
     switch (pWork->m_Align) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case SPRITE_ROT_LEFT_TOP:
+    case SPRITE_ROT_RIGHT_TOP:
+    case SPRITE_ROT_LEFT_BOTTOM:
+    case SPRITE_ROT_RIGHT_BOTTOM:
         attr = MESS_DRAW_FONT_LEFT;
         break;
-    case 0:
+    case SPRITE_ROT_CENTER:
         attr = MESS_DRAW_FONT_CENTER;
         break;
     }
@@ -487,11 +487,11 @@ void cIDBase::transMessage(cIDWork *pWork) {
         MessDrawFont.setSpace(2.0f, -pWork->m_DispScaleY * 26.0f + 8.0f);
     }
     MessDrawFont.setDrawPos(pWork->m_DispX, pWork->m_DispY, attr);
-    MessDrawFont.setMessage(pWork->m_MessageNo ? pWork->m_MessageNo : 0x3000);
+    MessDrawFont.setMessage(pWork->m_MessageNo ? pWork->m_MessageNo : cMessage::TEXT_TEMPORARY);
     if (flagTest(pWork->m_Flag, cIDWork::NO_MESSAGE_LETTER)) {
-        MessDrawFont.setFlag(4, true);
+        MessDrawFont.setFlag(cMessDrawFont::FLAG_FIXED_WIDTH, true);
     } else {
-        MessDrawFont.setFlag(4, false);
+        MessDrawFont.setFlag(cMessDrawFont::FLAG_FIXED_WIDTH, false);
     }
     if (pWork->m_MessageNo == 0 && pWork->m_Digit != 0) {
         MessDrawFont.setDrawCounter(0, (pWork->m_Digit - 1) * 30);
@@ -500,7 +500,7 @@ void cIDBase::transMessage(cIDWork *pWork) {
 }
 
 void cIDBase::transMessageWindow(cIDWork *pWork) {
-    MessScript *mess = getMessage()->searchMessNo(pWork->m_MessageNo ? pWork->m_MessageNo : 0x3000);
+    MessScript *mess = getMessage()->searchMessNo(pWork->m_MessageNo ? pWork->m_MessageNo : cMessage::TEXT_TEMPORARY);
     if (mess) {
         mess->setPos((s16)pWork->m_DispX, (s16)pWork->m_DispY);
         mess->setFontScale(pWork->m_DispScaleX, pWork->m_DispScaleY);
@@ -550,25 +550,25 @@ void cIDBase::transBoard(cIDWork *pWork) {
     f32 right = 0.5f;
     f32 bottom = 0.5f;
     switch (pWork->m_Align) {
-    case 1:
+    case SPRITE_ROT_LEFT_TOP:
         left = -1.0f;
         top = -1.0f;
         right = 0.0f;
         bottom = 0.0f;
         break;
-    case 2:
+    case SPRITE_ROT_RIGHT_TOP:
         left = 1.0f;
         top = -1.0f;
         right = 0.0f;
         bottom = 0.0f;
         break;
-    case 3:
+    case SPRITE_ROT_LEFT_BOTTOM:
         left = -1.0f;
         top = 0.0f;
         right = 0.0f;
         bottom = 1.0f;
         break;
-    case 4:
+    case SPRITE_ROT_RIGHT_BOTTOM:
         left = 0.0f;
         top = 0.0f;
         right = 1.0f;
@@ -613,28 +613,28 @@ void cIDBase::setMessageFont(u8 no) {
     u8 palette = no / 10;
     switch (no % 10) {
     case 1:
-        MessDrawFont.setFont(3, palette);
+        MessDrawFont.setFont(cMessDrawFont::FONT_BLACK, palette);
         break;
     case 2:
-        MessDrawFont.setFont(4, palette);
+        MessDrawFont.setFont(cMessDrawFont::FONT_BEIGE, palette);
         break;
     case 3:
-        MessDrawFont.setFont(5, palette);
+        MessDrawFont.setFont(cMessDrawFont::FONT_GREY, palette);
         break;
     case 4:
-        MessDrawFont.setFont(6, palette);
+        MessDrawFont.setFont(cMessDrawFont::FONT_BROWN, palette);
         break;
     case 5:
-        MessDrawFont.setFont(7, palette);
+        MessDrawFont.setFont(cMessDrawFont::FONT_GREY_STRONG, palette);
         break;
     case 6:
-        MessDrawFont.setFont(8, palette);
+        MessDrawFont.setFont(cMessDrawFont::FONT_BEIGE_BRIGHT, palette);
         break;
     case 7:
-        MessDrawFont.setFont(9, palette);
+        MessDrawFont.setFont(cMessDrawFont::FONT_DARK_GREY, palette);
         break;
     default:
-        MessDrawFont.setFont(2, palette);
+        MessDrawFont.setFont(cMessDrawFont::FONT_LIGHT_BLUE, palette);
         break;
     }
 }
@@ -818,10 +818,10 @@ void cIDBase::movePos(cIDWork *pWork) {
     f32 y;
     int isPos = 0;
     switch (pParam->m_PosAnimType) {
-    case 0:
+    case ID_POS_ANIM_CURVE:
         isPos = getPosCurve(&x, &y, pWork, rate);
         break;
-    case 1:
+    case ID_POS_ANIM_LINE:
         isPos = getPosLine(&x, &y, pWork, rate);
         break;
     }

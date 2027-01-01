@@ -39,7 +39,7 @@ void cMcBoot::workInit() {
     }
     clearInfo();
     m_Count = 0;
-    DispInit(2);
+    DispInit(DISP_BOOT);
     setStep(STEP_SLOT_CHECK);
 }
 

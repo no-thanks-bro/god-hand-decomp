@@ -51,7 +51,7 @@ int JukeBox::Initialize() {
     IDManager->getLocalFileName(path, "idJukebox", -1);
     Dvd.CheckWait(Dvd.ReadAlloc(path, &m_pFile, RoomHeap, DVD_ID_NONE, 0, 0, 0));
     IDSys->pManager->setIDData(ID_DATA_JUKE_BOX, (u32 *)m_pFile);
-    if (!m_ID.initialize(ID_DATA_JUKE_BOX, ID_NO_NONE) || !m_ID.setPackedMessData(ID_DATA_JUKE_BOX, (eIdNo)1)) {
+    if (!m_ID.initialize(ID_DATA_JUKE_BOX, ID_NO_NONE) || !m_ID.setPackedMessData(ID_DATA_JUKE_BOX, ID_NO_JUKE_BOX_MESS)) {
         return 0;
     }
     Sys.m_Pad[0].m_StickToCross = 1;

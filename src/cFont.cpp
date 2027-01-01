@@ -33,24 +33,24 @@ s16 cFont::getWidth(u16 code) {
     if (code == 0) {
         return Sys.m_Language == cSys::LANGUAGE_JP ? SPACE_WIDTH_JP : SPACE_WIDTH;
     }
-    FONT_CHAR *pChar = &m_Font[(code & 0xF000) >> 12].m_pTable->chars[code & 0xFFF];
+    FONT_CHAR *pChar = &m_Font[(code & CODE_KIND_MASK) >> CODE_KIND_SHIFT].m_pTable->chars[code & CODE_NO_MASK];
     return pChar->right - pChar->left + 1;
 }
 
 s16 cFont::getHeight(u16 code) {
-    return m_Font[(code & 0xF000) >> 12].m_CellH;
+    return m_Font[(code & CODE_KIND_MASK) >> CODE_KIND_SHIFT].m_CellH;
 }
 
 s16 cFont::getLetterHeight(u16 code) {
     if (code == 0) {
         return 0;
     }
-    FONT_CHAR *pChar = &m_Font[(code & 0xF000) >> 12].m_pTable->chars[code & 0xFFF];
-    return m_Font[(code & 0xF000) >> 12].m_CellH - pChar->top;
+    FONT_CHAR *pChar = &m_Font[(code & CODE_KIND_MASK) >> CODE_KIND_SHIFT].m_pTable->chars[code & CODE_NO_MASK];
+    return m_Font[(code & CODE_KIND_MASK) >> CODE_KIND_SHIFT].m_CellH - pChar->top;
 }
 
 u8 cFont::getAttr(u16 code) {
-    FONT_CHAR *pChar = &m_Font[(code & 0xF000) >> 12].m_pTable->chars[code & 0xFFF];
+    FONT_CHAR *pChar = &m_Font[(code & CODE_KIND_MASK) >> CODE_KIND_SHIFT].m_pTable->chars[code & CODE_NO_MASK];
     return pChar->attr;
 }
 
@@ -262,12 +262,12 @@ u16 cFont::draw(u16 code, f32 x, f32 y, f32 z) {
         PACKET_REG uv1;
         PACKET_REG xyz1;
     };
-    u32 kind = (code & 0xF000) >> 12;
+    u32 kind = (code & CODE_KIND_MASK) >> CODE_KIND_SHIFT;
     if (m_Kind != kind) {
         setTexture(kind);
     }
     CHAR_PACKET *pPacket = (CHAR_PACKET *)allocPacket(sizeof(CHAR_PACKET));
-    u32 no = code & 0xFFF;
+    u32 no = code & CODE_NO_MASK;
     if (!pPacket) {
         return 0;
     }

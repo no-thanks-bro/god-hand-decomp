@@ -90,7 +90,7 @@ void cMcLoad::modeFadeInWait() {
         return;
     }
     DispSet();
-    if (!DispInit(1)) {
+    if (!DispInit(DISP_LOAD)) {
         m_Mode = MODE_FADE_OUT_WAIT;
         return;
     }

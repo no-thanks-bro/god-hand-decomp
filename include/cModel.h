@@ -114,7 +114,24 @@ public:
         TRANS_FADE_FAR = 0x80000000      /* fades step by step at m_FadeFar */
     };
     enum {
-        PRG_AUTO = 0xFE /* m_PrgNo: chosen for each mesh */
+        /* m_PrgNo: the program of the vector unit that draws the meshes, a place in VuPrgTbl. GUESS: the names.
+           Skin: for a mesh with weights; clip: triangles are cut off at the edge of the picture; centi: the places of the vertices count in
+           hundredths; tex mtx: a matrix moves the texture (MESH::VU_PACKET::texMtx) */
+        PRG_SKIN = 2,
+        PRG_CLIP = 4,
+        PRG_CLIP_CENTI = 10,
+        PRG_CENTI = 14,
+        PRG_MODEL_2000 = 20,         /* with MODEL_2000; there is no such program */
+        PRG_SKIN_TEX_MTX = 22,       /* GUESS: there is no such program either */
+        PRG_CLIP_TEX_MTX = 24,
+        PRG_CLIP_CENTI_TEX_MTX = 28,
+        PRG_SKIN_HIGHLIGHT = 30,     /* MESH::HIGHLIGHT */
+        PRG_SKIN_ENV_MAP = 32,       /* MESH::ENV_MAP */
+        PRG_CLIP_CENTI_ENV_MAP = 34, /* MESH_INFO::EXTRA_ENV_MAP */
+        PRG_AUTO = 0xFE              /* chosen for each mesh */
+    };
+    enum {
+        PRG_ONLY_START = 0x80000000 /* with the number of a program: it is there already and only starts again */
     };
 
     cModel();

@@ -50,7 +50,7 @@ inline f32 &testFogNear() { return D_003C3D20; }
 inline f32 &testFogFar() { return D_003C3D24; }
 
 /* Two pieces for each program: the code, and the commands behind it that start it.
-   GUESS: the names; the number is the place in VuPrgTbl */
+   GUESS: the names; the number is the place in VuPrgTbl, cModel::PRG_... says what it does */
 #define VU_PRG_CODE(name) extern u128 name##Code[], name##CodeEnd[], name##Start[], name##End[]
 #define VU_PRG_PIECE(start, end) {(u32)start, end - start}
 #define VU_PRG_OF(name) VU_PRG_PIECE(name##Code, name##CodeEnd), VU_PRG_PIECE(name##Start, name##End)
@@ -416,7 +416,7 @@ void updateMeshPacket(cModel *pModel, MESH *pMesh) {
         memcpy(pVu->texMtx[0], CamWork()->m_Pos.v, sizeof(f32) * 3);
         sceVu0CopyMatrix(pVu->mtx, pModel->m_Mtx);
     }
-    if (pModel->m_PrgNo != 0x18 && pModel->m_PrgNo != 0x1C) {
+    if (pModel->m_PrgNo != cModel::PRG_CLIP_TEX_MTX && pModel->m_PrgNo != cModel::PRG_CLIP_CENTI_TEX_MTX) {
         sceVu0FVECTOR scroll = {pMesh->m_ScrollU, pMesh->m_ScrollV, 0.0f, 1.0f};
         pVu->texMtx[2] = scroll;
     }

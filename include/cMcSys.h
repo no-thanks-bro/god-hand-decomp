@@ -162,6 +162,53 @@ public:
         MESS_FULL_FILE_BOOT = 25
     };
 
+    /* the texts of the file with the parts of the picture */
+    enum {
+        TEXT_LEVEL = 0x2000,         /* for each level of the game */
+        TEXT_YES = 0x2003,
+        TEXT_NO = 0x2004,
+        TEXT_EMPTY = 0x2005,
+        TEXT_NO_DATA = 0x2006,
+        TEXT_CHECK = 0x2007,
+        TEXT_NO_FILE = 0x2008,
+        TEXT_FULL = 0x200A,
+        TEXT_NO_CARD_SAVE = 0x200B,
+        TEXT_NO_CARD = 0x200C,
+        TEXT_SAVE_CHOICE = 0x200E,
+        TEXT_LOAD_CHOICE = 0x200F,
+        TEXT_OVER_WRITE_CHOICE = 0x2010,
+        TEXT_FORMAT_CHOICE = 0x2011,
+        TEXT_FORMAT = 0x2012,
+        TEXT_FORMAT_ERROR = 0x2013,
+        TEXT_FORMAT_END = 0x2014,
+        TEXT_SAVE = 0x2015,
+        TEXT_LOAD = 0x2016,
+        TEXT_SAVE_ERROR = 0x2017,
+        TEXT_LOAD_ERROR = 0x2018,
+        TEXT_SAVE_END = 0x2019,
+        TEXT_LOAD_END = 0x201A,
+        TEXT_CANCEL_SAVE = 0x201B,
+        TEXT_CANCEL_LOAD_TITLE = 0x201C,
+        TEXT_CANCEL_LOAD = 0x201D,
+        TEXT_CANCEL_BOOT = 0x201E,
+        TEXT_NO_CARD_BOOT = 0x201F,
+        TEXT_FULL_BOOT = 0x2020,
+        TEXT_FULL_FILE_BOOT = 0x2021,
+        TEXT_PLACE = 0x2023,         /* 16 for each part of the game, one for each room */
+        TEXT_PLACE_CASINO = 0x20A3,  /* also for a room that has none */
+        TEXT_HELP_DECIDE = 0x20A4,
+        TEXT_HELP_CANCEL = 0x20A5,
+        TEXT_CLEARED = 0x20A6,
+        TEXT_CANCEL_SAVE_TITLE = 0x20A7
+    };
+
+    /* for which screen DispInit() makes the picture */
+    enum {
+        DISP_SAVE = 0,
+        DISP_LOAD = 1,
+        DISP_BOOT = 2           /* only the windows */
+    };
+
     /* m_Error. GUESS: the names */
     enum {
         ERROR_NONE = -1,

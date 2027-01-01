@@ -38,12 +38,12 @@ void cMcSys::SetDisp() {
         return;
     }
     m_Flag &= ~FLAG_FILTER;
-    SetIdMess(MARK_YES, 0x2005);
-    SetIdMess(MARK_NO, 0x2005);
-    SetIdMess(MARK_SMALL_YES, 0x2005);
-    SetIdMess(MARK_SMALL_NO, 0x2005);
-    SetIdMess(MARK_SMALL_YES2, 0x2005);
-    SetIdMess(MARK_SMALL_NO2, 0x2005);
+    SetIdMess(MARK_YES, TEXT_EMPTY);
+    SetIdMess(MARK_NO, TEXT_EMPTY);
+    SetIdMess(MARK_SMALL_YES, TEXT_EMPTY);
+    SetIdMess(MARK_SMALL_NO, TEXT_EMPTY);
+    SetIdMess(MARK_SMALL_YES2, TEXT_EMPTY);
+    SetIdMess(MARK_SMALL_NO2, TEXT_EMPTY);
     SetIdDisp(MARK_WINDOW, false);
     SetIdDisp(MARK_WINDOW_TEXT, false);
     SetIdDisp(MARK_SMALL, false);
@@ -54,133 +54,133 @@ void cMcSys::SetDisp() {
     SetIdDisp(MARK_ARROW_UP, false);
     SetIdDisp(MARK_ARROW_DOWN, false);
     switch (m_Mess) {
-    case 1:
-    case 2:
+    case MESS_CHECK:
+    case MESS_CHECK_BOOT:
         setProgressCheck();
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x2007, true);
+        SetIdWinMess(TEXT_CHECK, true);
         break;
-    case 3:
+    case MESS_SAVE:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x2015, true);
+        SetIdWinMess(TEXT_SAVE, true);
         setProgressSave();
         break;
-    case 4:
+    case MESS_LOAD:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x2016, true);
+        SetIdWinMess(TEXT_LOAD, true);
         setProgressTime(20.0f);
         break;
-    case 5:
+    case MESS_FORMAT:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x2012, true);
+        SetIdWinMess(TEXT_FORMAT, true);
         setProgressTime(160.0f);
         break;
-    case 6:
+    case MESS_FORMAT_CHOICE:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x2011, true);
+        SetIdWinMess(TEXT_FORMAT_CHOICE, true);
         setChoise(MARK_WINDOW);
         break;
-    case 7:
+    case MESS_OVER_WRITE_CHOICE:
         SetIdDisp(MARK_ROW_CURSOR, true);
         CopyIdWorldPos(MARK_ROW_CURSOR, (eMcIdMarkNo)(m_CursorNo + MARK_ROW_POS));
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x2010, 1);
+        SetIdWinMessSmall(TEXT_OVER_WRITE_CHOICE, 1);
         setChoise(MARK_SMALL);
         break;
-    case 8:
+    case MESS_SAVE_CHOICE:
         SetIdDisp(MARK_ROW_CURSOR, true);
         CopyIdWorldPos(MARK_ROW_CURSOR, (eMcIdMarkNo)(m_CursorNo + MARK_ROW_POS));
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x200E, 1);
+        SetIdWinMessSmall(TEXT_SAVE_CHOICE, 1);
         setChoise(MARK_SMALL);
         break;
-    case 9:
+    case MESS_LOAD_CHOICE:
         SetIdDisp(MARK_ROW_CURSOR, true);
         CopyIdWorldPos(MARK_ROW_CURSOR, (eMcIdMarkNo)(m_CursorNo + MARK_ROW_POS));
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x200F, 1);
+        SetIdWinMessSmall(TEXT_LOAD_CHOICE, 1);
         setChoise(MARK_SMALL);
         break;
-    case 10:
+    case MESS_SAVE_END:
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x2019, 1);
+        SetIdWinMessSmall(TEXT_SAVE_END, 1);
         break;
-    case 11:
+    case MESS_LOAD_END:
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x201A, 1);
+        SetIdWinMessSmall(TEXT_LOAD_END, 1);
         break;
-    case 12:
+    case MESS_FORMAT_END:
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x2014, 1);
+        SetIdWinMessSmall(TEXT_FORMAT_END, 1);
         break;
-    case 13:
+    case MESS_SAVE_ERROR:
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x2017, 1);
+        SetIdWinMessSmall(TEXT_SAVE_ERROR, 1);
         break;
-    case 14:
+    case MESS_LOAD_ERROR:
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x2018, 1);
+        SetIdWinMessSmall(TEXT_LOAD_ERROR, 1);
         break;
-    case 15:
+    case MESS_FORMAT_ERROR:
         SetIdDisp(MARK_SMALL, true);
-        SetIdWinMessSmall(0x2013, 1);
+        SetIdWinMessSmall(TEXT_FORMAT_ERROR, 1);
         break;
-    case 16:
+    case MESS_NO_CARD_SAVE:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x200B, true);
+        SetIdWinMess(TEXT_NO_CARD_SAVE, true);
         setChoise(MARK_WINDOW);
         break;
-    case 17:
+    case MESS_NO_CARD:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x200C, true);
+        SetIdWinMess(TEXT_NO_CARD, true);
         setChoise(MARK_WINDOW);
         break;
-    case 18:
+    case MESS_NO_CARD_BOOT:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x201F, false);
+        SetIdWinMess(TEXT_NO_CARD_BOOT, false);
         break;
-    case 19:
+    case MESS_FULL:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x200A, false);
+        SetIdWinMess(TEXT_FULL, false);
         break;
-    case 20:
+    case MESS_FULL_BOOT:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x2020, false);
+        SetIdWinMess(TEXT_FULL_BOOT, false);
         break;
-    case 25:
+    case MESS_FULL_FILE_BOOT:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x2021, false);
+        SetIdWinMess(TEXT_FULL_FILE_BOOT, false);
         break;
-    case 21:
+    case MESS_CANCEL_SAVE:
         SetIdDisp(MARK_ROW_CURSOR, true);
         CopyIdWorldPos(MARK_ROW_CURSOR, (eMcIdMarkNo)(m_CursorNo + MARK_ROW_POS));
         SetIdDisp(MARK_SMALL, true);
         if (Sys.m_RoomNo == ROOM_CLEAR) {
-            SetIdWinMessSmall(0x20A7, 1);
+            SetIdWinMessSmall(TEXT_CANCEL_SAVE_TITLE, 1);
         } else {
-            SetIdWinMessSmall(0x201B, 1);
+            SetIdWinMessSmall(TEXT_CANCEL_SAVE, 1);
         }
         setChoise(MARK_SMALL);
         break;
-    case 22:
+    case MESS_CANCEL:
         SetIdDisp(MARK_ROW_CURSOR, true);
         CopyIdWorldPos(MARK_ROW_CURSOR, (eMcIdMarkNo)(m_CursorNo + MARK_ROW_POS));
         SetIdDisp(MARK_SMALL, true);
         if (Sys.m_Flag5e4[0] & 0x4000) {
-            SetIdWinMessSmall(0x201C, 2);
+            SetIdWinMessSmall(TEXT_CANCEL_LOAD_TITLE, 2);
         } else {
-            SetIdWinMessSmall(0x201D, 2);
+            SetIdWinMessSmall(TEXT_CANCEL_LOAD, 2);
         }
         setChoise(MARK_SMALL);
         break;
-    case 23:
+    case MESS_CANCEL_BOOT:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x201E, false);
+        SetIdWinMess(TEXT_CANCEL_BOOT, false);
         setChoise(MARK_WINDOW);
         break;
-    case 24:
+    case MESS_NO_FILE:
         SetIdDisp(MARK_WINDOW, true);
-        SetIdWinMess(0x2008, true);
+        SetIdWinMess(TEXT_NO_FILE, true);
         break;
     default:
         SetIdDisp(MARK_ROW_CURSOR, true);
@@ -306,8 +306,8 @@ void cMcSys::setChoise(eMcIdMarkNo window) {
     }
     switch (window) {
     case MARK_WINDOW:
-        SetIdMess(MARK_YES, 0x2003);
-        SetIdMess(MARK_NO, 0x2004);
+        SetIdMess(MARK_YES, TEXT_YES);
+        SetIdMess(MARK_NO, TEXT_NO);
         SetIdDisp(MARK_CHOICE_CURSOR, true);
         if (m_IsYes) {
             CopyIdWorldPos(MARK_CHOICE_CURSOR, MARK_YES_POS);
@@ -316,10 +316,10 @@ void cMcSys::setChoise(eMcIdMarkNo window) {
         }
         break;
     case MARK_SMALL:
-        SetIdMess(MARK_SMALL_YES, 0x2003);
-        SetIdMess(MARK_SMALL_NO, 0x2004);
-        SetIdMess(MARK_SMALL_YES2, 0x2003);
-        SetIdMess(MARK_SMALL_NO2, 0x2004);
+        SetIdMess(MARK_SMALL_YES, TEXT_YES);
+        SetIdMess(MARK_SMALL_NO, TEXT_NO);
+        SetIdMess(MARK_SMALL_YES2, TEXT_YES);
+        SetIdMess(MARK_SMALL_NO2, TEXT_NO);
         SetIdDisp(MARK_CHOICE_CURSOR, true);
         if (m_IsYes) {
             CopyIdWorldPos(MARK_CHOICE_CURSOR, MARK_SMALL_YES_POS);
@@ -352,7 +352,7 @@ void cMcSys::SetPrintSaveDataSub(int row, int no, int savePoint, int hour, int m
     if (savePoint == SAVE_POINT_NONE) {
         SetIdDisp((eMcIdMarkNo)(row + MARK_ROW), false);
         SetIdDisp((eMcIdMarkNo)(row + MARK_ROW_NO_DATA), true);
-        SetIdMess((eMcIdMarkNo)(row + MARK_ROW_NO_DATA), 0x2006);
+        SetIdMess((eMcIdMarkNo)(row + MARK_ROW_NO_DATA), TEXT_NO_DATA);
         SetIdColor((eMcIdMarkNo)(row + MARK_ROW_NO), 0x801E1C1E);
         return;
     }
@@ -361,13 +361,13 @@ void cMcSys::SetPrintSaveDataSub(int row, int no, int savePoint, int hour, int m
     SetIdColor((eMcIdMarkNo)(row + MARK_ROW_NO), 0x80808080);
     u32 mess;
     if (stage) {
-        u32 no = roomNo + 0x2023;
+        u32 no = roomNo + TEXT_PLACE;
         mess = (stage - 1) * 16 + no;
     } else {
-        mess = 0x20A3;
+        mess = TEXT_PLACE_CASINO;
     }
-    if (mess >= 0x20A4) {
-        mess = 0x20A3;
+    if (mess > TEXT_PLACE_CASINO) {
+        mess = TEXT_PLACE_CASINO;
     }
     SetIdMess((eMcIdMarkNo)(row + MARK_ROW_PLACE), mess);
     SetIdScale((eMcIdMarkNo)(row + MARK_ROW_PLACE), 0.75f, 0.75f);
@@ -375,14 +375,14 @@ void cMcSys::SetPrintSaveDataSub(int row, int no, int savePoint, int hour, int m
     SetIdNumber((eMcIdMarkNo)(row + MARK_ROW_MINUTE), minute);
     SetIdNumber((eMcIdMarkNo)(row + MARK_ROW_SECOND), second);
     f32 *pScale = Sys.m_Language == cSys::LANGUAGE_US ? scaleUS : scale;
-    SetIdMess((eMcIdMarkNo)(row + MARK_ROW_LEVEL), level + 0x2000);
+    SetIdMess((eMcIdMarkNo)(row + MARK_ROW_LEVEL), level + TEXT_LEVEL);
     SetIdScale((eMcIdMarkNo)(row + MARK_ROW_LEVEL), pScale[level], 1.0f);
     if (clearNum) {
         SetIdNumber((eMcIdMarkNo)(row + MARK_ROW_CLEAR_NUM), clearNum);
-        SetIdMess((eMcIdMarkNo)(row + MARK_ROW_CLEAR), 0x20A6);
+        SetIdMess((eMcIdMarkNo)(row + MARK_ROW_CLEAR), TEXT_CLEARED);
     } else {
         SetIdDisp((eMcIdMarkNo)(row + MARK_ROW_CLEAR_NUM), false);
-        SetIdMess((eMcIdMarkNo)(row + MARK_ROW_CLEAR), 0x2005);
+        SetIdMess((eMcIdMarkNo)(row + MARK_ROW_CLEAR), TEXT_EMPTY);
     }
 }
 
@@ -392,9 +392,9 @@ int cMcSys::SetIdData(const char *path, bool a) {
         while (Dvd.Check(id)) {
             Sleep(1);
         }
-        IDManager->setIDData((eIdData)11, (unsigned int *)m_pIdData);
-        if (m_Id.initialize((eIdData)11, (eIdNo)0)) {
-            m_Id.setPackedMessData((eIdData)11, (eIdNo)1);
+        IDManager->setIDData(ID_DATA_SAVE, (unsigned int *)m_pIdData);
+        if (m_Id.initialize(ID_DATA_SAVE, ID_NO_NONE)) {
+            m_Id.setPackedMessData(ID_DATA_SAVE, ID_NO_SAVE_MESS);
             m_Flag |= FLAG_DISP;
             return 1;
         }
@@ -405,7 +405,7 @@ int cMcSys::SetIdData(const char *path, bool a) {
 void cMcSys::ReleseIdData() {
     if (m_pIdData) {
         m_Id.release();
-        IDManager->releaseIDData((eIdData)11);
+        IDManager->releaseIDData(ID_DATA_SAVE);
         cHeap *heap = &SubScrHeap;
         if (m_pIdData) {
             heap->free(m_pIdData);
@@ -423,10 +423,10 @@ int cMcSys::DispInit(unsigned int kind) {
     if (!SetIdData(path, true)) {
         return 0;
     }
-    if (kind == 0) {
+    if (kind == DISP_SAVE) {
         SetIdDisp(MARK_TITLE_SAVE, true);
         SetIdDisp(MARK_TITLE_LOAD, false);
-    } else if (kind == 1) {
+    } else if (kind == DISP_LOAD) {
         SetIdDisp(MARK_TITLE_SAVE, false);
         SetIdDisp(MARK_TITLE_LOAD, true);
     }
@@ -439,7 +439,7 @@ int cMcSys::DispInit(unsigned int kind) {
     SetIdDisp(MARK_FILTER, true);
     SetIdDisp(MARK_ROW_CURSOR, false);
     m_Id.restartAnim();
-    if (kind == 2) {
+    if (kind == DISP_BOOT) {
         SetIdDisp(MARK_LIST, false);
         SetIdDisp(MARK_FILTER, false);
         SetIdDisp(MARK_14, false);
@@ -457,10 +457,10 @@ int cMcSys::DispInit(unsigned int kind) {
         SetIdDisp(MARK_HELP1, true);
         SetIdDisp(MARK_HELP2, true);
         SetIdDisp(MARK_HELP3, true);
-        SetIdMess(MARK_HELP0, 0x20A4);
-        SetIdMess(MARK_HELP1, 0x20A5);
-        SetIdMess(MARK_HELP2, 0x20A4);
-        SetIdMess(MARK_HELP3, 0x20A5);
+        SetIdMess(MARK_HELP0, TEXT_HELP_DECIDE);
+        SetIdMess(MARK_HELP1, TEXT_HELP_CANCEL);
+        SetIdMess(MARK_HELP2, TEXT_HELP_DECIDE);
+        SetIdMess(MARK_HELP3, TEXT_HELP_CANCEL);
     }
     return 1;
 }

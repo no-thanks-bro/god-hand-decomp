@@ -13,7 +13,7 @@ enum { MESS_LETTER_TIME = 30 }; /* GUESS: the name; the time until the next lett
 
 /* GUESS: the names of all these */
 u16 MessWaitTime = 90; /* frames, code 0x8700 sets it for the codes 0xA900 */
-/* one row for each kind of text */
+/* one row for each cMessDrawFont::m_FontKind, one color for each m_Palette */
 u32 MessFontColor[10][5] = {
     { 0x80808080, 0x800A0A64, 0x80106010, 0x80802020, 0x80403080 },
     { 0x80808080, 0x80000050, 0x80106010, 0x80802020, 0x80403080 },
@@ -387,7 +387,7 @@ const u16 *cMessDrawFont::drawLetter(f32 x, f32 y, const u16 *text, const u16 *c
         getFont()->m_ScaleX = getScaleX(env);
         getFont()->m_ScaleY = getScaleY(env);
         if (isIcon(code)) {
-            if (m_FontKind != 3) {
+            if (m_FontKind != FONT_BLACK) {
                 drawIcon(code, x, y, getScaleY(env));
             }
         } else {
@@ -1087,10 +1087,10 @@ void MessScript::drawText() {
         MessDrawFont.setDrawPos(m_TextX, m_TextY, MESS_DRAW_FONT_LEFT);
         MessDrawFont.setScale(m_FontScaleX, m_FontScaleY);
         MessDrawFont.setSpace(m_SpaceX, m_SpaceY);
-        MessDrawFont.setFont(4, 0);
+        MessDrawFont.setFont(cMessDrawFont::FONT_BEIGE, 0);
     } else {
         MessDrawFont.setDrawPos(m_TextX, m_TextY, MESS_DRAW_FONT_CENTER);
-        MessDrawFont.setFont(4, 0);
+        MessDrawFont.setFont(cMessDrawFont::FONT_BEIGE, 0);
         if (Sys.m_Language == cSys::LANGUAGE_JP) {
             MessDrawFont.setScale(0.9f, 1.0f);
         } else {

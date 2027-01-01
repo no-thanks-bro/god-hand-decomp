@@ -15,7 +15,7 @@ void cCockTutorial::roomInit() {
         Dvd.CheckWait(m_DvdId);
         IDSys->pManager->setIDData(ID_DATA_TUTORIAL, (unsigned int *)m_pIDData);
         m_ID.initialize(ID_DATA_TUTORIAL, (eIdNo)0);
-        m_ID.setPackedMessData(ID_DATA_TUTORIAL, (eIdNo)1);
+        m_ID.setPackedMessData(ID_DATA_TUTORIAL, ID_NO_TUTORIAL_MESS);
     }
     m_ID.startAnim();
     for (u32 i = 0; i < WORK_NUM; i++) {

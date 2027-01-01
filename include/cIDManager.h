@@ -18,6 +18,7 @@ enum eIdData {
     ID_DATA_MAP = 7,
     ID_DATA_OPTION = 8,
     ID_DATA_BONUS = 9,
+    ID_DATA_SAVE = 11,
     ID_DATA_COLISEUM = 21,
     ID_DATA_MIDDLE_BOSS = 13,
     ID_DATA_SHOP_ENTRANCE = 22,
@@ -31,6 +32,14 @@ enum eIdNo {
     ID_NO_NONE = 0, /* also the bars of the player in the common file */
     /* in the file of ID_DATA_MIDDLE_BOSS */
     ID_NO_MIDDLE_BOSS_BAR = 1,
+    /* the texts (cIDBase::setPackedMessData) in the file of ID_DATA_SAVE, ID_DATA_GOD_REEL, ID_DATA_MAP, ID_DATA_TUTORIAL, ID_DATA_JUKE_BOX */
+    ID_NO_SAVE_MESS = 1,
+    ID_NO_GOD_REEL_MESS = 1,
+    ID_NO_MAP_MESS = 1,
+    ID_NO_TUTORIAL_MESS = 1,
+    ID_NO_JUKE_BOX_MESS = 1,
+    /* in those of ID_DATA_OPTION and ID_DATA_OPTION_T */
+    ID_NO_OPTION_MESS = 2,
     /* in the file of ID_DATA_COMMON */
     ID_NO_PL_BAR_LEVEL = 1,
     ID_NO_LOADING = 2,

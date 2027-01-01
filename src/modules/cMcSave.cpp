@@ -126,7 +126,7 @@ void cMcSave::modeFadeInWait() {
         m_Mode = MODE_FADE_OUT_WAIT;
         return;
     }
-    if (!DispInit(0)) {
+    if (!DispInit(DISP_SAVE)) {
         m_Mode = MODE_FADE_OUT_WAIT;
         return;
     }

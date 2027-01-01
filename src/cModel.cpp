@@ -519,7 +519,7 @@ void cModel::Tag_set_scr(int no, bool isFar) {
     for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
         updateMeshPacket(this, mesh);
     }
-    setModelRefTag(this, 0x80000000, frame);
+    setModelRefTag(this, PRG_ONLY_START, frame);
     MESH *last = NULL;
     int lastPrg = 0;
     for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
@@ -536,7 +536,7 @@ void cModel::Tag_set_scr(int no, bool isFar) {
             setMeshMaterial2(mesh);
         }
         int prg = getPrgNoScr(mesh);
-        setMeshRefTag(mesh, prg | 0x80000000, frame);
+        setMeshRefTag(mesh, prg | PRG_ONLY_START, frame);
         if (lastPrg != prg && last) {
             setMeshRefTag(last, lastPrg, frame);
         }
@@ -572,7 +572,7 @@ void cModel::Tag_set_rate(int no, bool isFar) {
             updateMeshPacketSkin(this, mesh);
         }
     }
-    setModelRefTag(this, 0x80000000, frame);
+    setModelRefTag(this, PRG_ONLY_START, frame);
     MESH *last = NULL;
     int lastPrg = 0;
     for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
@@ -604,7 +604,7 @@ void cModel::Tag_set_rate(int no, bool isFar) {
             setMeshMaterial2(mesh);
         }
         int prg = getPrgNoRate(mesh);
-        setMeshRefTag(mesh, prg | 0x80000000, frame);
+        setMeshRefTag(mesh, prg | PRG_ONLY_START, frame);
         if (lastPrg != prg && last) {
             setMeshRefTag(last, lastPrg, frame);
         }
@@ -774,7 +774,7 @@ void cModel::addOtMeshScreen(MESH *pMesh, s16 no) {
 
 void cModel::addOtMeshFade(MESH *pMesh, s16 no) {
     int frame = Sys.m_FrameNo & 1;
-    int prg = (m_ModelFlag & MODEL_2000) ? 0x14 : 2;
+    int prg = (m_ModelFlag & MODEL_2000) ? PRG_MODEL_2000 : PRG_SKIN;
     setModelRefTag(this, prg, frame);
     PACKET_TAG *p = (PACKET_TAG *)Gp_alloc(sizeof(PACKET_TAG) * 5 + sizeof(MESH::VU_PACKET));
     PACKET_TAG *top = p;
@@ -828,12 +828,12 @@ void cModel::addOtMeshRate(MESH *pMesh, s16 no) {
 }
 
 int cModel::getPrgNoRate(MESH *pMesh) {
-    int no = (m_ModelFlag & MODEL_2000) ? 0x14 : 2;
+    int no = (m_ModelFlag & MODEL_2000) ? PRG_MODEL_2000 : PRG_SKIN;
     if ((pMesh->m_Flag & MESH::HIGHLIGHT) && getAlpha() == 1.0f) {
-        no = 0x1E;
+        no = PRG_SKIN_HIGHLIGHT;
     }
     if ((pMesh->m_Flag & MESH::ENV_MAP) && Sys.m_pEnv) {
-        no = 0x20;
+        no = PRG_SKIN_ENV_MAP;
     }
     return no;
 }
@@ -842,15 +842,15 @@ int cModel::getPrgNoScr(MESH *pMesh) {
     if (m_PrgNo != PRG_AUTO) {
         return m_PrgNo;
     }
-    int no = !(pMesh->m_Flag & MESH::VERTEX_16) ? 0xA : 0xE;
+    int no = !(pMesh->m_Flag & MESH::VERTEX_16) ? PRG_CLIP_CENTI : PRG_CENTI;
     if (m_ModelFlag & MODEL_2000) {
-        no = 0x14;
+        no = PRG_MODEL_2000;
     }
     if ((pMesh->m_Flag & MESH::HIGHLIGHT) && getAlpha() == 1.0f) {
-        no = 0x1E;
+        no = PRG_SKIN_HIGHLIGHT;
     }
     if ((pMesh->m_pInfo->m_Flag & MESH_INFO::EXTRA_ENV_MAP) && Sys.m_pEnv) {
-        no = 0x22;
+        no = PRG_CLIP_CENTI_ENV_MAP;
     }
     return no;
 }
@@ -926,9 +926,9 @@ int cModel::makePacketRate() {
         packet->m_Prg[1].dma = DMA_TAG_CNT;
         packet->m_Prg[1].vif[0] = VIF1_NOP;
         packet->m_Prg[1].vif[1] = VIF1_NOP;
-        setModelRefTag(this, 2, frame);
+        setModelRefTag(this, PRG_SKIN, frame);
         for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-            setMeshRefTag(mesh, 0x80000002, frame);
+            setMeshRefTag(mesh, PRG_SKIN | PRG_ONLY_START, frame);
         }
         packet->m_Last.dma = DMA_TAG_END;
         packet->m_Last.vif[0] = VIF1_NOP;
@@ -994,9 +994,9 @@ int cModel::makePacketScr() {
         packet->m_Prg[1].dma = DMA_TAG_CNT;
         packet->m_Prg[1].vif[0] = VIF1_NOP;
         packet->m_Prg[1].vif[1] = VIF1_NOP;
-        setModelRefTag(this, 4, frame);
+        setModelRefTag(this, PRG_CLIP, frame);
         for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-            setMeshRefTag(mesh, 0x80000004, frame);
+            setMeshRefTag(mesh, PRG_CLIP | PRG_ONLY_START, frame);
         }
         packet->m_Last.dma = DMA_TAG_END;
         packet->m_Last.vif[0] = VIF1_NOP;
@@ -1220,9 +1220,9 @@ void cModel::setTestReg(u64 test, int context) {
 void cModel::setPrgNo() {
     cMeshData meshData(getMeshPtr(0)->m_pData);
     if (meshData.isFloat()) {
-        m_PrgNo = 0x16;
+        m_PrgNo = PRG_SKIN_TEX_MTX;
     } else {
-        m_PrgNo = 0x18;
+        m_PrgNo = PRG_CLIP_TEX_MTX;
     }
 }
 

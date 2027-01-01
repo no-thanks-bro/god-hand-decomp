@@ -170,7 +170,7 @@ void cSubScrMap::open() {
         IDSys->pManager->setIDData(ID_DATA_MAP, (u32 *)m_pData);
         m_IdBase.initialize(ID_DATA_MAP, ID_NO_NONE);
         m_IdBase.restartAnim();
-        m_IdBase.setPackedMessData(ID_DATA_MAP, (eIdNo)1);
+        m_IdBase.setPackedMessData(ID_DATA_MAP, ID_NO_MAP_MESS);
         m_NextId = SUB_SCR_MAP;
     }
     int i;

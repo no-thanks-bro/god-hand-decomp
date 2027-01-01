@@ -34,11 +34,12 @@ struct AK_HIT_INFO {
         FLAG_CLIMB = 0x20, /* GUESS: the name; enemies climb it */
         FLAG_WATER = 0x400
     };
+    enum { HIDE_NO_NONE = 0xFFFF }; /* m_HideNo in a shape */
 
     u16 m_Material; /* 0x0 eMaterial */
     u16 m_Kind;     /* 0x2 eKind */
     u32 m_Flag;     /* 0x4 eFlag */
-    u16 m_HideNo;   /* 0x8: the first AKG_HIDE_MODEL; 0xFFFF in a shape */
+    u16 m_HideNo;   /* 0x8: the first AKG_HIDE_MODEL */
     u8 m_HideScrNum; /* 0xA: so many pieces of the scenery */
     u8 m_HideObjNum; /* 0xB: and so many objects behind them */
     u8 field_0xc;   /* 0xC */
