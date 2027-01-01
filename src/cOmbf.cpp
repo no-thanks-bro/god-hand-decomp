@@ -53,11 +53,11 @@ void cOmbf::R0_move() {
         m_MotionPosDiff -= 0.02f;
         if (m_StateTimer < 15) {
             m_Color.w -= 0.1f;
-            m_ModelFlag |= 0x10;
+            m_ModelFlag |= MODEL_FADE;
             if (m_Color.w <= 0.15f) {
                 m_Color.w = 0.0f;
                 m_ModelFlag |= 2;
-                m_ModelFlag &= ~0x10;
+                m_ModelFlag &= ~MODEL_FADE;
             }
         }
         if (m_SeTimer != 0 && --m_SeTimer == 0) {

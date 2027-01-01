@@ -688,7 +688,7 @@ void espEmitter::Move() {
             kill();
         }
     }
-    if (m_pObj && (m_pObj->m_ModelFlag & 0x80000000)) {
+    if (m_pObj && (m_pObj->m_ModelFlag & cObj::MODEL_RELEASED)) {
         m_DetachCnt = 0;
         kill();
     }
@@ -1115,7 +1115,7 @@ void espEmitter02::Move() {
     if (m_pEst->m_Flag2 & EST_DATA::FLAG2_OWN_SPEED) {
         clearSpeedRate();
     }
-    if (m_pObj && (m_pObj->m_ModelFlag & 0x80000000)) {
+    if (m_pObj && (m_pObj->m_ModelFlag & cObj::MODEL_RELEASED)) {
         m_DetachCnt = 0;
         kill();
     }

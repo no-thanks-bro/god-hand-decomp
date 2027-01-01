@@ -184,7 +184,7 @@ void cOm2d::breakGroup(u32 no, int group) {
     setMeshDispFromLayer(no | LAYER_PIECES, true);
     setMeshTransFromLayer(no, false);
     setMeshTransFromLayer(no | LAYER_PIECES, false);
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     cVec speed = m_BreakSpeed;
     cVec rotSpeed(0.0f, 0.0f, 0.0f);
     speed *= 0.01f;

@@ -229,7 +229,7 @@ int pl01::Initialize() {
     if (setupModel(model, tex, false, false)) {
         ret = 1;
         m_ObjFlag |= 0x80;
-        m_ModelFlag |= 0x10000;
+        m_ModelFlag |= MODEL_CLIP_OFF;
         m_pParentObj = 0;
         if (getParts(0)) {
             getParts(0)->m_JointPos = V0001;

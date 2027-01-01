@@ -395,10 +395,10 @@ cObj *cEmManage::GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj 
     while (p != pEnd) {
         cObjBase **pp = p++;
         cOmBase *pOm = (cOmBase *)*pp;
-        if (pOm->m_ModelFlag & 0x8000) {
+        if (pOm->m_ModelFlag & cObj::MODEL_SUSPEND) {
             continue;
         }
-        if (pOm->m_ModelFlag & 0x80000000) {
+        if (pOm->m_ModelFlag & cObj::MODEL_RELEASED) {
             continue;
         }
         if (!isIdInRange(pOm->m_Id, OBJ_ID_OM, 0x500)) {
@@ -570,10 +570,10 @@ cObj *cEmManage::searchNearTarget(cVec pos, f32 ang, f32 range, f32 angRange, cO
     while (p != pEnd) {
         cObjBase **pp = p++;
         cOmBase *pOm = (cOmBase *)*pp;
-        if (pOm->m_ModelFlag & 0x8000) {
+        if (pOm->m_ModelFlag & cObj::MODEL_SUSPEND) {
             continue;
         }
-        if (pOm->m_ModelFlag & 0x80000000) {
+        if (pOm->m_ModelFlag & cObj::MODEL_RELEASED) {
             continue;
         }
         if (!isIdInRange(pOm->m_Id, OBJ_ID_OM, 0x500)) {

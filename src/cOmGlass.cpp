@@ -103,7 +103,7 @@ void cOmGlass::hide() {
     }
     getMeshPtr(0)->m_Flag |= MESH::NO_DISP;
     getMeshPtr(0)->m_Flag |= MESH::NO_TRANS;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
 }
 
 void cOmGlass::setBreak() {

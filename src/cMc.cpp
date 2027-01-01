@@ -86,10 +86,10 @@ void cMc::Move() {
     getCockpit()->move();
     for (cObjBase **p = objbaseArray.begin(); p != objbaseArray.end(); p++) {
         cObjBase *pObj = *p;
-        if (pObj->m_ModelFlag & 0x8000) {
+        if (pObj->m_ModelFlag & cObj::MODEL_SUSPEND) {
             continue;
         }
-        if (pObj->m_ModelFlag & 0x80000000) {
+        if (pObj->m_ModelFlag & cObj::MODEL_RELEASED) {
             continue;
         }
         pObj->Move();

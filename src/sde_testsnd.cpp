@@ -802,12 +802,12 @@ void SdeTestEditFlag(sdeTestMenu *menu, SDE_TEST_ITEM *item) {
         flag = *(unsigned short *)item->m_pVal;
         switch (item->m_Type) {
         case SDE_TEST_ITEM::TYPE_ISS_PRIO:
-            if (flag & 0x10) {
-                flag &= ~0x10;
-                flag |= 0x20;
+            if (flag & SDE_ISS_TBL::ATTR_PRIO_F) {
+                flag &= ~SDE_ISS_TBL::ATTR_PRIO_F;
+                flag |= SDE_ISS_TBL::ATTR_CHANGE;
             } else {
-                flag &= ~0x20;
-                flag |= 0x10;
+                flag &= ~SDE_ISS_TBL::ATTR_CHANGE;
+                flag |= SDE_ISS_TBL::ATTR_PRIO_F;
             }
             break;
         case SDE_TEST_ITEM::TYPE_STR_TYPE:
@@ -829,12 +829,12 @@ void SdeTestEditFlag(sdeTestMenu *menu, SDE_TEST_ITEM *item) {
             }
             break;
         case SDE_TEST_ITEM::TYPE_SSQ_PRIO:
-            if (flag & 0x10) {
-                flag &= ~0x10;
-                flag |= 0x20;
+            if (flag & SDE_ISS_TBL::ATTR_PRIO_F) {
+                flag &= ~SDE_ISS_TBL::ATTR_PRIO_F;
+                flag |= SDE_ISS_TBL::ATTR_CHANGE;
             } else {
-                flag &= ~0x20;
-                flag |= 0x10;
+                flag &= ~SDE_ISS_TBL::ATTR_CHANGE;
+                flag |= SDE_ISS_TBL::ATTR_PRIO_F;
             }
             break;
         case SDE_TEST_ITEM::TYPE_CHAR:

@@ -441,14 +441,14 @@ void cEvent::quit() {
     bitOff(CoreSave.m_pSave->m_Flag, CORE_SAVE::BIT_DARK_OFF);
     pl00 *pPl = (pl00 *)Getplayer();
     cObjBase *pJacket = GetJacket();
-    pPl->m_ModelFlag &= ~0x8000;
+    pPl->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
     pPl->m_ModelFlag &= ~2;
     if (pJacket) {
-        pJacket->m_ModelFlag &= ~0x8000;
+        pJacket->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
         pJacket->m_ModelFlag &= ~2;
     }
     if (pPl->m_pPaper) {
-        pPl->m_pPaper->m_ModelFlag &= ~0x8000;
+        pPl->m_pPaper->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
         pPl->m_pPaper->m_ModelFlag &= ~2;
     }
     g_Sce->moveObjPos(pPl, m_PlPos.x, m_PlPos.y, m_PlPos.z, m_PlAngY);

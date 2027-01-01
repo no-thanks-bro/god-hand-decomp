@@ -748,10 +748,10 @@ void cScenario::setOmSuspend(bool on) {
         if (isIdInRange(om->m_Id, OBJ_ID_OM, OBJ_ID_EF)) {
             if (on == true) {
                 if (!bitTest(om->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND)) {
-                    om->m_ModelFlag |= 0x8000;
+                    om->m_ModelFlag |= cObj::MODEL_SUSPEND;
                 }
             } else {
-                om->m_ModelFlag &= ~0x8000;
+                om->m_ModelFlag &= ~cObj::MODEL_SUSPEND;
             }
         }
     }

@@ -14,7 +14,7 @@ void cEventVertex::movePlay() const {
         if (pObj == 0) {
             continue;
         }
-        if (pObj->m_ModelFlag & 0x8000) {
+        if (pObj->m_ModelFlag & cObj::MODEL_SUSPEND) {
             continue;
         }
         cEventSeqVertex *pSeq = getPrevSeqPtr(i);

@@ -17,7 +17,7 @@ cOl26::~cOl26() {
 
 int cOl26::Initialize() {
     cOmBase::Initialize();
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     return 1;
 }
 

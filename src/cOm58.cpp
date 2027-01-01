@@ -14,7 +14,7 @@ cOm58::~cOm58() {
 
 int cOm58::Initialize() {
     cOmBase::Initialize();
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     return 1;
 }
 

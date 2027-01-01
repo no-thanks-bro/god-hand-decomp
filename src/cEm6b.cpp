@@ -76,7 +76,7 @@ int cEm6b::Initialize() {
     calcParts();
     m_IK.InverseKinematics(this);
     calcWorldParts();
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     m_FadeFar = 6000;
     m_HpBarOff = 1;
     m_RaderMark = -1;

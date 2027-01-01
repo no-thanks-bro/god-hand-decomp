@@ -267,7 +267,7 @@ cObj *getNearestObj(int id, const cVec *pos, f32 distance) {
     cObj **p;
     if (pos == 0) {
         for (p = objArray.begin(); p != objArray.end(); p++) {
-            if ((*p)->m_Id == id && !((*p)->m_ModelFlag & 0xE0000000)) {
+            if ((*p)->m_Id == id && !((*p)->m_ModelFlag & cObj::MODEL_RELEASE_ANY)) {
                 return *p;
             }
         }
@@ -278,7 +278,7 @@ cObj *getNearestObj(int id, const cVec *pos, f32 distance) {
         f32 min = distance;
         near = 0;
         for (p = objArray.begin(); p != objArray.end(); p++) {
-            if ((*p)->m_Id == id && !((*p)->m_ModelFlag & 0xE0000000)) {
+            if ((*p)->m_Id == id && !((*p)->m_ModelFlag & cObj::MODEL_RELEASE_ANY)) {
                 f32 length = capVu0LengthAB(*pos, *(*p)->m_pPos);
                 if (length < min) {
                     near = *p;
@@ -290,7 +290,7 @@ cObj *getNearestObj(int id, const cVec *pos, f32 distance) {
         f32 min = -1.0f;
         near = 0;
         for (p = objArray.begin(); p != objArray.end(); p++) {
-            if ((*p)->m_Id == id && !((*p)->m_ModelFlag & 0xE0000000)) {
+            if ((*p)->m_Id == id && !((*p)->m_ModelFlag & cObj::MODEL_RELEASE_ANY)) {
                 f32 length = capVu0LengthAB(*pos, *(*p)->m_pPos);
                 if (min < 0.0f || length < min) {
                     near = *p;

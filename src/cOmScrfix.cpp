@@ -222,7 +222,7 @@ void cOmScrfix::setAllPiece() {
     setMeshDispFromLayer(LAYER_PIECES, true);
     setMeshTransFromLayer(0, false);
     setMeshTransFromLayer(LAYER_PIECES, false);
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     for (int i = 1; i < m_PieceNum && i < m_PartsNum; i++) {
         bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
         bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);

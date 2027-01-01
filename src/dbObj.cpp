@@ -216,12 +216,12 @@ class dbObj : public cObjBase {
 public:
     virtual ~dbObj() {}
     virtual int Initialize() {
-        m_TransFlag |= 0x8000000;
+        m_TransFlag |= TRANS_LIGHT;
         m_BaseFlag |= BASE_NO_LIGHT_AREA;
         return 1;
     }
     virtual void Move() {
-        if (!(m_ModelFlag & 0x2)) {
+        if (!(m_ModelFlag & MODEL_NO_CLIP_OUT)) {
             calcParts();
             if (m_IKFlag >= 0) {
                 m_IK.InverseKinematics(this);
@@ -274,21 +274,21 @@ void ObjTrans() {
     while (ppObj != objArray.end()) {
         cObj *pObj = *ppObj;
         if (pObj->m_ModelFlag & cObj::MODEL_RELEASED) {
-            if (pObj->m_ModelFlag & 0x20000000) { /* two frames after ReleaseObj */
+            if (pObj->m_ModelFlag & cObj::MODEL_RELEASE_WAIT2) { /* two frames after ReleaseObj */
                 eraseObj(ppObj);
             } else {
-                if (pObj->m_ModelFlag & 0x40000000) {
-                    pObj->m_ModelFlag |= 0x20000000;
+                if (pObj->m_ModelFlag & cObj::MODEL_RELEASE_WAIT1) {
+                    pObj->m_ModelFlag |= cObj::MODEL_RELEASE_WAIT2;
                     ppObj++;
                 } else {
-                    pObj->m_ModelFlag |= 0x40000000;
+                    pObj->m_ModelFlag |= cObj::MODEL_RELEASE_WAIT1;
                     ppObj++;
                 }
             }
         } else {
             if (!(pObj->m_ModelFlag & cObj::MODEL_SUSPEND)) {
-                pObj->m_ModelFlag |= 0x200000;
-                if (!((*ppObj)->m_ModelFlag & 0x80000)) {
+                pObj->m_ModelFlag |= cModel::MODEL_200000;
+                if (!((*ppObj)->m_ModelFlag & cModel::MODEL_80000)) {
                     if (g_SceAt.isDisp((*ppObj)->m_Layer)) {
                         (*ppObj)->Trans();
                     }
@@ -306,14 +306,14 @@ void execReleaseObj() {
     while (ppObj != objArray.end()) {
         cObj *pObj = *ppObj;
         if (pObj->m_ModelFlag & cObj::MODEL_RELEASED) {
-            if (pObj->m_ModelFlag & 0x20000000) { /* two frames after ReleaseObj */
+            if (pObj->m_ModelFlag & cObj::MODEL_RELEASE_WAIT2) { /* two frames after ReleaseObj */
                 eraseObj(ppObj);
             } else {
-                if (pObj->m_ModelFlag & 0x40000000) {
-                    pObj->m_ModelFlag |= 0x20000000;
+                if (pObj->m_ModelFlag & cObj::MODEL_RELEASE_WAIT1) {
+                    pObj->m_ModelFlag |= cObj::MODEL_RELEASE_WAIT2;
                     ppObj++;
                 } else {
-                    pObj->m_ModelFlag |= 0x40000000;
+                    pObj->m_ModelFlag |= cObj::MODEL_RELEASE_WAIT1;
                     ppObj++;
                 }
             }
@@ -1089,7 +1089,7 @@ void ReleaseObj(cObj *pObj) {
         Snd.SeReleaseObj(pObj);
         pObj->Release();
         pObj->m_ModelFlag |= cObj::MODEL_RELEASED;
-        pObj->m_ModelFlag |= 0x2;
+        pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
 }
 
@@ -1194,7 +1194,7 @@ cObj *newEventObjData(eObjId id, eObjId id2) {
         for (int i = 0; i < pObj->getMeshNum(); i++) {
             pObj->getMeshPtr(i++)->m_Flag |= MESH::NO_TRANS;
         }
-        pObj->m_ModelFlag |= 0x10000;
+        pObj->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
     }
     return pObj;
 }

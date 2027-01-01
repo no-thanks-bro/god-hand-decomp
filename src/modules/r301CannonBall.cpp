@@ -44,7 +44,7 @@ void cR301CannonBall::Delete() {
         for (cObj **p = objArray.begin(); p != objArray.end(); p++) {
             cObj *obj = *p;
             if (obj->m_Id == OBJ_ID_OMB2 && m_pObj == obj) {
-                if (!(m_pObj->m_ModelFlag & 0x80000000)) {
+                if (!(m_pObj->m_ModelFlag & cObj::MODEL_RELEASED)) {
                     m_pObj->m_Rno0 = cOmb2::R0_DIE;
                 }
                 m_pObj = 0;

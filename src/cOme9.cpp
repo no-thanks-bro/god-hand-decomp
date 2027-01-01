@@ -140,7 +140,7 @@ void cOme9::setAllPiece() {
     setMeshDispFromLayer(LAYER_BROKEN, true);
     setMeshTransFromLayer(LAYER_WHOLE, false);
     setMeshTransFromLayer(LAYER_BROKEN, false);
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
 
     cVec speed(0.0f, 0.0f, 0.0f);
     cVec rotSpeed(0.0f, 0.0f, 0.0f);

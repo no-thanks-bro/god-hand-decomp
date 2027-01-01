@@ -158,7 +158,7 @@ void cOm08::setAllPiece() {
     getMeshPtr(MESH_BROKEN)->m_Flag &= ~MESH::NO_DISP;
     getMeshPtr(MESH_BROKEN)->m_Flag |= MESH::NO_TRANS;
     getMeshPtr(MESH_WHOLE)->m_Flag |= MESH::NO_TRANS;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     for (int i = 1; i < PIECE_NUM && m_PartsNum != i; i++) {
         bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_LOCAL);
         bitOff(getParts(i)->m_PartsFlag, cParts::PARTS_NO_CALC_WORLD);

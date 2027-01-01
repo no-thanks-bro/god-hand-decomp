@@ -511,7 +511,7 @@ int espBase::setup(tagEFF_PARAM *) {
 }
 
 void espBase::update() {
-    if (getParent() && m_pObj && (m_pObj->m_ModelFlag & 0x80000000)) {
+    if (getParent() && m_pObj && (m_pObj->m_ModelFlag & cObj::MODEL_RELEASED)) {
         kill();
     }
     step();

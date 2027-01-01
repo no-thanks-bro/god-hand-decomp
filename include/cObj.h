@@ -10,7 +10,11 @@ public:
     enum eModelFlag {
         MODEL_FADE = 0x10,     /* m_Color.w is between 0 and 1: the model is half transparent */
         MODEL_SUSPEND = 0x8000, /* in m_ModelFlag */
-        MODEL_RELEASED = 0x80000000 /* GUESS: the name; cEmManage forgets such an enemy */
+        /* ReleaseObj sets the first one, the next two follow frame by frame, then the object goes. GUESS: the names */
+        MODEL_RELEASED = 0x80000000,
+        MODEL_RELEASE_WAIT1 = 0x40000000,
+        MODEL_RELEASE_WAIT2 = 0x20000000,
+        MODEL_RELEASE_ANY = 0xE0000000
     };
 
     enum { /* in m_ObjFlag; GUESS: the names, the first three for cloth and hair that hang on another object */

@@ -14,7 +14,7 @@ int objCock::Initialize() {
     m_Rno2 = 0;
     m_Rno3 = 0;
     m_pParent = 0;
-    m_ModelFlag |= 0x80000;
+    m_ModelFlag |= MODEL_80000;
     return 1;
 }
 

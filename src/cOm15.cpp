@@ -192,5 +192,5 @@ void cOm15::setAllPiece() {
     setMeshDispFromLayer(LAYER_BROKEN, true);
     setMeshTransFromLayer(0, false);
     setMeshTransFromLayer(0x80, false);
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
 }

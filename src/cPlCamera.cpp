@@ -89,7 +89,7 @@ void cPlCamera::moveNormal() {
 
 /* none of the flags is set that take an object out of the game. GUESS: the name */
 inline bool isInScene(const cObj *pObj) {
-    if (!(pObj->m_ModelFlag & 0xE0000000)) {
+    if (!(pObj->m_ModelFlag & cObj::MODEL_RELEASE_ANY)) {
         return true;
     }
     return false;

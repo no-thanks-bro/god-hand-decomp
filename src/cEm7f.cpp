@@ -78,7 +78,7 @@ int cEm7f::Initialize() {
         m_ObjFlag |= CLOTH_READY;
         m_RaderMark = -1;
         m_pParentObj = 0;
-        m_ModelFlag |= 0x10000;
+        m_ModelFlag |= MODEL_CLIP_OFF;
         if (getParts(0)) {
             getParts(0)->m_JointPos = V0001;
             *getParts(0)->m_pLocalPos = V0001;
@@ -144,12 +144,12 @@ void cEm7f::Move() {
         }
         m_Rot = m_pParentObj->m_Rot;
         m_Color.w = m_pParentObj->m_Color.w;
-        m_ModelFlag &= ~0x10;
-        m_ModelFlag |= m_pParentObj->m_ModelFlag & 0x10;
-        if (m_pParentObj->m_ModelFlag & 0x10000) {
-            m_ModelFlag |= 0x10000;
+        m_ModelFlag &= ~MODEL_FADE;
+        m_ModelFlag |= m_pParentObj->m_ModelFlag & cObj::MODEL_FADE;
+        if (m_pParentObj->m_ModelFlag & cModel::MODEL_CLIP_OFF) {
+            m_ModelFlag |= MODEL_CLIP_OFF;
         } else {
-            m_ModelFlag &= ~0x10000;
+            m_ModelFlag &= ~MODEL_CLIP_OFF;
         }
     }
     calcParts();

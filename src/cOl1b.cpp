@@ -34,7 +34,7 @@ int cOl1b::Initialize() {
         }
     }
     initHp(120);
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     m_IsDisabled = 0;
     m_IsActive = 0;
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);

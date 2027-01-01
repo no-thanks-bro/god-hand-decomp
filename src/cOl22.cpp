@@ -18,7 +18,7 @@ cOl22::~cOl22() {
 int cOl22::Initialize() {
     cOmBase::Initialize();
     m_IsMove = false;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
     return 1;
 }

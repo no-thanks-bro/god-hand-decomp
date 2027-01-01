@@ -5605,7 +5605,7 @@ void pl00::R1_jump() {
     cVec hit;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
         m_ComboCnt = 0;
@@ -8017,7 +8017,7 @@ void pl00::R1_catched00() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8102,7 +8102,7 @@ void pl00::R1_catched01() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8187,7 +8187,7 @@ void pl00::R1_catched02() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8242,7 +8242,7 @@ void pl00::R1_catched03() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8321,7 +8321,7 @@ void pl00::R1_catched04() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8435,7 +8435,7 @@ void pl00::R1_catched05() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8488,7 +8488,7 @@ void pl00::R1_catched06() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8562,7 +8562,7 @@ void pl00::R1_catched07() {
     if (pPartner && pPartner->m_Hp <= 0) {
         pPartner = 0;
     }
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     m_PlFlag |= PLFLAG_NO_WALL;
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, 0);
@@ -8661,7 +8661,7 @@ void pl00::R1_catched08() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8748,7 +8748,7 @@ void pl00::R1_catched12() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -8831,7 +8831,7 @@ void pl00::R1_catched13() {
     cVec pos;
     cVec ofs;
 
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     m_MutekiTime = 5.0f;
     m_PlFlag |= PLFLAG_NO_WALL;
     g_CollSolidManage.SetActive(this, 0);
@@ -8941,7 +8941,7 @@ void pl00::R1_catched14() {
     cVec pos;
     cVec ofs;
 
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     m_MutekiTime = 5.0f;
     m_PlFlag |= PLFLAG_NO_WALL;
     g_CollSolidManage.SetActive(this, 0);
@@ -9050,11 +9050,11 @@ void pl00::R1_catched15() {
     int isCenter = 0;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     m_PlFlag |= PLFLAG_NO_WALL;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
         dropWeapon();
@@ -9138,7 +9138,7 @@ void pl00::R1_catched16() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9213,7 +9213,7 @@ void pl00::R1_catched17() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9295,7 +9295,7 @@ void pl00::R1_catched18() {
     cMatrix mtx;
     cVec ofs;
 
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
@@ -9377,7 +9377,7 @@ void pl00::R1_catched19() {
 
     m_TargetTime = 30;
     m_pTarget = em;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9614,7 +9614,7 @@ void pl00::R1_catched20() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9701,7 +9701,7 @@ void pl00::R1_catched09() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9745,7 +9745,7 @@ void pl00::R1_catched10() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9788,7 +9788,7 @@ void pl00::R1_catched11() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9881,7 +9881,7 @@ void pl00::R1_catched21() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9953,7 +9953,7 @@ void pl00::R1_catched22() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -9989,7 +9989,7 @@ void pl00::R1_catched23() {
     cEm00 *em = m_pCatchEm;
 
     m_MutekiTime = 5.0f;
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
     switch (m_Rno2) {
@@ -10060,7 +10060,7 @@ void pl00::R1_catched24() {
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
         setCatchPos(em, cVec(0.124f, 0.0f, 0.871f), 0, 0.0f);
@@ -10130,7 +10130,7 @@ void pl00::R1_catched25() {
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
         setCatchPos(em, cVec(-0.416f, 0.0f, -0.4255f), 0, PI);
@@ -10183,7 +10183,7 @@ void pl00::R1_catched26() {
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
         setCatchPos(em, cVec(0.0174f, 0.0f, 0.5424f), 0, 0.0f);
@@ -10236,7 +10236,7 @@ void pl00::R1_catched27() {
     m_MutekiTime = 5.0f;
     g_CollSolidManage.SetActive(this, 0);
     g_EmManage.SetPlCatched();
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     switch (m_Rno2) {
     case 0:
         setCatchPos(em, cVec(-0.284f, 0.0f, 0.587f), 0, 0.0f);

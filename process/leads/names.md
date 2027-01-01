@@ -83,4 +83,6 @@
 - No object with a constructor lies in the order of its neighbours: the first matrices of a file that stand behind plain arrays in `.bss` are `f32 x[4][4]`, not `cMatrix` (`CamClipMtx`, `ScreenMtx`).
 - Declarations of other files that are left in a `.cpp`: two lines at the top of `cEm00.cpp` (`GetEm00CharIndex` is in `setScrollFlagScrollLayer.h`, `KillMotionEffectSub` in `cGameObj.h`). The `extern const` in front of a table with its values
   (`cSnd`, `cSubScrGodReel`, `motion_math`, `tex0`) belongs there: without it the table is local.
-- Bare masks: not begun. The list: `grep -rnE '(&|\|=|&=|\|) ?~?\(?0x[0-9A-Fa-f]+' src include`, without the masks that only cut a number 413 lines, most in `pl00`, `cEm00`, `dbObj`, `espStrip`, `sde_testsnd`, `espWork`, `cCockRoulette`, `cSnd`, `cSeData`.
+- Bare masks: `m_ModelFlag` is done but for `cEm00.cpp` (`cObj::MODEL_RELEASE_ANY` = 0xE0000000, `MODEL_SUSPEND`, `cModel::MODEL_CLIP_OFF` ...: the numbers there are the same) and bit 0x2000000, which `dbObj` only sets.
+  Next: bits of `cSys::m_Flag58c` as numbers in `cSeData` (the highest bit is number 0: `cSys::NO58C_...`), `m_Flag` 0x1000, 0x2000, 0x4000 of `espBase` in `espWork` and `espStrip`, `m_SetFlag` 0xB in `cSeData`, `KEY_INFO` in `cCockRoulette`,
+  then `pl00`, `cSnd`. The list: `grep -rnE '(&|\|=|&=|\|) ?~?\(?0x[0-9A-Fa-f]+' src include` without the masks that only cut a number.

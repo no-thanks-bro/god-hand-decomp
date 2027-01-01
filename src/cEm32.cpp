@@ -520,10 +520,10 @@ void cEm32::calcParentPos() {
             *m_pPos *= pParts->m_Mtx;
             m_Rot = m_pParent->m_Rot;
             m_Color.w = m_pParent->m_Color.w;
-            if (m_pParent->m_ModelFlag & 0x10) {
-                m_ModelFlag |= 0x10;
+            if (m_pParent->m_ModelFlag & cObj::MODEL_FADE) {
+                m_ModelFlag |= MODEL_FADE;
             } else {
-                m_ModelFlag &= ~0x10;
+                m_ModelFlag &= ~MODEL_FADE;
             }
         }
     }
@@ -535,7 +535,7 @@ void cEm32::flyUp() {
         pParts->m_pParentParts = this;
     }
     m_Color.w = 1.0f;
-    m_ModelFlag &= ~0x10;
+    m_ModelFlag &= ~MODEL_FADE;
     m_pParent = 0;
     calcParts();
 }

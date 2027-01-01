@@ -69,7 +69,7 @@ int cEm12::Initialize() {
         m_ObjFlag |= CLOTH_READY;
         m_RaderMark = -1;
         m_pParentObj = 0;
-        m_ModelFlag |= 0x10000;
+        m_ModelFlag |= MODEL_CLIP_OFF;
         if (getParts(0)) {
             getParts(0)->m_JointPos = V0001;
             *getParts(0)->m_pLocalPos = V0001;

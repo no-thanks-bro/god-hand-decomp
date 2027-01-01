@@ -43,7 +43,7 @@ int cOl2b::Initialize() {
     m_IsFire = 0;
     m_IsActive = 0;
     bitOn(m_OmFlag, OM_FLAG_CALC_ALWAYS);
-    m_ModelFlag |= 0x10000;
+    m_ModelFlag |= MODEL_CLIP_OFF;
     m_State = STATE_CLOSE;
     setOpenFix();
     return 1;

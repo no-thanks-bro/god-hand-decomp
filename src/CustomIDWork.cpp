@@ -612,7 +612,7 @@ void cWorldLight::Move() {
             continue;
         }
         (*p)->m_ModelFlag |= cModel::MODEL_200000;
-        if ((*p)->m_ModelFlag & 0x80000) {
+        if ((*p)->m_ModelFlag & cModel::MODEL_80000) {
             continue;
         }
         if (!g_SceAt.isDisp((*p)->m_Layer)) {
