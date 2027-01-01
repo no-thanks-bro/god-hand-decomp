@@ -110,4 +110,5 @@ without being asked. No questions about small technical matters.
 
 ## 9. Temporary rules from the user
 
-(none; write them here with the date and how long they hold, remove them when they end)
+- 1 January 2027, until the goal is reached: "The only acceptable outcome is 100% matching decomp. Keep going and don't stop until we have reached that." As many agents, as much time and as many rounds
+  as needed. The main session makes the technical decisions, also the one about the compiler (asked and handed over the same day). §4 stays as it is: 100% counts only with the strict check.
