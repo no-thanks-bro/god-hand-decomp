@@ -65,10 +65,7 @@ int cEm6b::Initialize() {
         return 0;
     }
     cEmBase::setup(&set, 0);
-    m_Rno0 = R0_MOVE;
-    m_Rno1 = MOVE_STAND;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
     m_pParent = 0;
     m_ParentParts = 0;
     SetMotion(this, DATA(3), DATA(4), 0, 0.0f, 0, 0);
@@ -150,10 +147,7 @@ void cEm6b::checkDamage() {
     }
     m_MutekiTime = 3.0f;
     setHp(0);
-    m_Rno0 = R0_DIE;
-    m_Rno1 = DIE_MOTION;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_DIE, DIE_MOTION, 0, 0);
 }
 
 void cEm6b::R0_move() {
@@ -204,10 +198,7 @@ void cEm6b::R1_move_blow() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -237,10 +228,7 @@ void cEm6b::R1_move_moveToPlayer() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -253,10 +241,7 @@ void cEm6b::R1_move_parentShoot() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -285,10 +270,7 @@ void cEm6b::R1_move_shoot() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -315,10 +297,7 @@ void cEm6b::R1_move_catch() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -340,10 +319,7 @@ void cEm6b::R1_move_changeSide() {
         m_Rno2++;
     case 3:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     case 4:
@@ -352,10 +328,7 @@ void cEm6b::R1_move_changeSide() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -373,10 +346,7 @@ void cEm6b::R1_move_blow2() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -394,10 +364,7 @@ void cEm6b::R1_move_turnBlow() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -423,10 +390,7 @@ void cEm6b::R1_move_callEm20() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     case 6:
@@ -471,15 +435,9 @@ void cEm6b::R1_move_damageLight() {
     case 1:
         if (moveMotion(this)) {
             if (pEm->isDizzy()) {
-                m_Rno0 = R0_MOVE;
-                m_Rno1 = MOVE_DIZZY;
-                m_Rno2 = 2;
-                m_Rno3 = 0;
+                setRno(this, R0_MOVE, MOVE_DIZZY, 2, 0);
             } else {
-                m_Rno0 = R0_MOVE;
-                m_Rno1 = MOVE_STAND;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
             }
         }
         break;
@@ -519,15 +477,9 @@ void cEm6b::R1_move_damageHeavy() {
     case 1:
         if (moveMotion(this)) {
             if (pEm->isDizzy()) {
-                m_Rno0 = R0_MOVE;
-                m_Rno1 = MOVE_DIZZY;
-                m_Rno2 = 2;
-                m_Rno3 = 0;
+                setRno(this, R0_MOVE, MOVE_DIZZY, 2, 0);
             } else {
-                m_Rno0 = R0_MOVE;
-                m_Rno1 = MOVE_STAND;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
             }
         }
         break;
@@ -546,10 +498,7 @@ void cEm6b::R1_move_damageParent() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -626,10 +575,7 @@ void cEm6b::R1_move_dizzy() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -657,10 +603,7 @@ void cEm6b::R1_move_catched39() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }

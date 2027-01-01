@@ -17,10 +17,7 @@ inline int &ScrollMoveNum() { return g_ScrollMoveNum; }
 
 int objScroll::Initialize() {
     m_SetNo = 0;
-    m_Rno0 = 0;
-    m_Rno1 = 0;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, 0, 0, 0, 0);
     m_IsInit = 1;
     m_ObjFlag |= 0x800;
     field_0x32e = 0xFF;

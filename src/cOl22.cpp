@@ -69,10 +69,7 @@ void cOl22::R0_open() {
         break;
     case MOVE_END:
         if (m_Timer < 0) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         m_Timer--;
         break;
@@ -83,10 +80,7 @@ void cOl22::R0_close() {
     switch (m_Rno1) {
     case MOVE_INIT: {
         if (m_IsOpen == 0) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         cVec ang(RAD(90.0f), 0.0f, 0.0f);
@@ -117,10 +111,7 @@ void cOl22::R0_close() {
         break;
     case MOVE_END:
         if (m_Timer < 0) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         m_Timer--;
         break;
@@ -148,10 +139,7 @@ void cOl22::setOpenFix() {
         }
         m_IsOpen = 1;
         m_IsMove = 0;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 
@@ -162,10 +150,7 @@ void cOl22::setCloseFix() {
         }
         m_IsOpen = 0;
         m_IsMove = 0;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 

@@ -147,10 +147,7 @@ void cOl2c::R0_wait() {
         m_MutekiTime = 3.0f;
         setHp(hp);
         if (m_Hp <= 0) {
-            m_Rno0 = 1;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, 1, 0, 0, 0);
         } else {
             m_ShakeTimer = 8;
             m_ShakePosY = m_pPos->y;
@@ -217,10 +214,7 @@ void cOl2c::R0_open() {
         }
         break;
     case OPEN_END:
-        m_Rno0 = 2;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, 2, 0, 0, 0);
         break;
     }
 }

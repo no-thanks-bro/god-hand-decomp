@@ -166,8 +166,5 @@ void cOm5e::R0_die() {
 }
 
 void cOm5e::setStop() {
-    m_Rno0 = R0_STOP;
-    m_Rno1 = 0;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_STOP, 0, 0, 0);
 }

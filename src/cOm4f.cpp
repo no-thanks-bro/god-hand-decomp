@@ -117,10 +117,7 @@ void cOm4f::R0_open() {
     case MOVE_END:
         if (m_Timer < 0) {
             endEvent();
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         m_Timer--;
         break;
@@ -131,10 +128,7 @@ void cOm4f::R0_close() {
     switch (m_Rno1) {
     case MOVE_INIT:
         if (!m_Open) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         m_Sub.initMove1_ang(this, 0, 12, cVec(m_CloseRot - m_OpenRot, 0.0f, 0.0f), 0.2f, 0.0f, 0);
@@ -165,10 +159,7 @@ void cOm4f::R0_close() {
     case MOVE_END:
         if (m_Timer < 0) {
             endEvent();
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         m_Timer--;
         break;
@@ -212,10 +203,7 @@ void cOm4f::setOpen() {
     if (m_Lock != true && !m_Open) {
         m_Active = true;
         startEvent();
-        m_Rno0 = R0_OPEN;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_OPEN, 0, 0, 0);
     }
 }
 
@@ -223,10 +211,7 @@ void cOm4f::setClose() {
     if (m_Lock != true && m_Open == true) {
         m_Active = true;
         startEvent();
-        m_Rno0 = R0_CLOSE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_CLOSE, 0, 0, 0);
     }
 }
 
@@ -237,10 +222,7 @@ void cOm4f::setOpenFix() {
         }
         m_Open = true;
         m_Active = false;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 
@@ -251,10 +233,7 @@ void cOm4f::setCloseFix() {
         }
         m_Open = false;
         m_Active = false;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 

@@ -89,30 +89,18 @@ void cOm15::R0_wait() {
         m_BreakSpeed = cVec(m_pDamageTake->m_HitVec);
         if (bitTest(m_pDamageTake->m_TakeFlag, 2)) {
             if (bitTest(m_pDamageTake->m_TakeFlag, 6)) {
-                m_Rno0 = R0_BREAK;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_BREAK, 0, 0, 0);
                 bitOn(m_OmStat, OM_STAT_BREAK);
             } else {
-                m_Rno0 = R0_DAMAGE;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_DAMAGE, 0, 0, 0);
             }
         }
         if (bitTest(m_pDamageTake->m_TakeFlag, 3)) {
             if (fRand0_1() < 0.8f) {
-                m_Rno0 = R0_BREAK;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_BREAK, 0, 0, 0);
                 bitOn(m_OmStat, OM_STAT_BREAK);
             } else {
-                m_Rno0 = R0_DAMAGE;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_DAMAGE, 0, 0, 0);
             }
         }
     }
@@ -127,10 +115,7 @@ void cOm15::R0_damage() {
         m_Rno3 = 0;
     case 1:
         if (--m_Timer <= 0) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -168,10 +153,7 @@ void cOm15::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     }
 

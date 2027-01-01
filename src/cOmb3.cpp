@@ -318,10 +318,7 @@ void cOmb3::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     }
 

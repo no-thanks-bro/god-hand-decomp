@@ -62,10 +62,7 @@ int cEm63::Initialize() {
         return 0;
     }
     cEmBase::setup(&set, 0);
-    m_Rno0 = R0_MOVE;
-    m_Rno1 = MOVE_STAND;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
     m_pParent = 0;
     m_ParentParts = 0;
     SetMotion(this, DATA(4), DATA(5), 0, 0.0f, 0, 0);
@@ -178,10 +175,7 @@ void cEm63::checkDamage() {
     }
     m_MutekiTime = 3.0f;
     setHp(0);
-    m_Rno0 = R0_DIE;
-    m_Rno1 = DIE_MOTION;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_DIE, DIE_MOTION, 0, 0);
 }
 
 void cEm63::R0_move() {
@@ -267,10 +261,7 @@ void cEm63::R1_move_shoot() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -301,10 +292,7 @@ void cEm63::R1_move_taunt() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         if (m_WorkTime[0] > 0.0f) {
             m_WorkTime[0] -= m_MotionSpeed;
@@ -341,10 +329,7 @@ void cEm63::R1_move_catch21() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -358,10 +343,7 @@ void cEm63::R1_move_damage() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -379,10 +361,7 @@ void cEm63::R1_move_damageBlowBack() {
         m_Rno2++;
     case 1:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -420,10 +399,7 @@ void cEm63::R1_move_damageBlowFar() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -448,10 +424,7 @@ void cEm63::R1_move_dizzy() {
         m_Rno2++;
     case 5:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }
@@ -478,10 +451,7 @@ void cEm63::R1_move_catched37() {
         m_Rno2++;
     case 5:
         if (moveMotion(this) && pEm && pEm->m_Hp > 0) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     case 6:
@@ -489,10 +459,7 @@ void cEm63::R1_move_catched37() {
         m_Rno2++;
     case 7:
         if (moveMotion(this)) {
-            m_Rno0 = R0_MOVE;
-            m_Rno1 = MOVE_STAND;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_MOVE, MOVE_STAND, 0, 0);
         }
         break;
     }

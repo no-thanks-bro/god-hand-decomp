@@ -93,10 +93,7 @@ void cOl2b::R0_open() {
         if (!isMove) {
             m_State = STATE_OPEN;
             m_IsActive = 0;
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -107,10 +104,7 @@ void cOl2b::R0_close() {
     switch (m_Rno1) {
     case 0: {
         if (m_State == STATE_CLOSE) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         for (int i = 0; i < JOINT_NUM; i++) {
@@ -137,10 +131,7 @@ void cOl2b::R0_close() {
         if (!isMove) {
             m_State = STATE_CLOSE;
             m_IsActive = 0;
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -151,10 +142,7 @@ void cOl2b::R0_init() {
     switch (m_Rno1) {
     case 0: {
         if (m_State == STATE_INIT) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         for (int i = 0; i < JOINT_NUM; i++) {
@@ -181,10 +169,7 @@ void cOl2b::R0_init() {
         if (!isMove) {
             m_State = STATE_INIT;
             m_IsActive = 0;
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -193,28 +178,19 @@ void cOl2b::R0_init() {
 
 void cOl2b::setOpen() {
     if (m_State != STATE_OPEN) {
-        m_Rno0 = R0_OPEN;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_OPEN, 0, 0, 0);
     }
 }
 
 void cOl2b::setClose() {
     if (m_State != STATE_CLOSE) {
-        m_Rno0 = R0_CLOSE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_CLOSE, 0, 0, 0);
     }
 }
 
 void cOl2b::setInit() {
     if (m_State != STATE_INIT) {
-        m_Rno0 = R0_INIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_INIT, 0, 0, 0);
     }
 }
 
@@ -227,10 +203,7 @@ void cOl2b::setOpenFix() {
             }
         }
         m_State = STATE_OPEN;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 
@@ -243,10 +216,7 @@ void cOl2b::setCloseFix() {
             }
         }
         m_State = STATE_CLOSE;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 
@@ -259,10 +229,7 @@ void cOl2b::setInitFix() {
             }
         }
         m_State = STATE_INIT;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 

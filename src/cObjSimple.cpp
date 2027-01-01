@@ -243,10 +243,7 @@ int cObjSimple::Initialize() {
 }
 
 void cObjSimple::R0_Init() {
-    m_Rno0 = 1;
-    m_Rno1 = 0;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, 1, 0, 0, 0);
 }
 
 void cObjSimple::Move() {

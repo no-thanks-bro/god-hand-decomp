@@ -63,10 +63,7 @@ void cOme9::R0_swell() {
         m_Timer--;
         break;
     case SWELL_END:
-        m_Rno0 = R0_BREAK;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_BREAK, 0, 0, 0);
         bitOn(m_OmStat, OM_STAT_BREAK);
         break;
     }
@@ -101,10 +98,7 @@ void cOme9::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     }
 
@@ -150,8 +144,5 @@ void cOme9::setAllPiece() {
 }
 
 void cOme9::setSwell() {
-    m_Rno0 = R0_SWELL;
-    m_Rno1 = 0;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_SWELL, 0, 0, 0);
 }

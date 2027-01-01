@@ -74,10 +74,7 @@ void cOm10::Move() {
 
 void cOm10::R0_wait() {
     if (checkDamage(m_pDamageTake) == 1) {
-        m_Rno0 = R0_DAMAGE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DAMAGE, 0, 0, 0);
     }
 }
 
@@ -110,10 +107,7 @@ void cOm10::R0_damage() {
             } else {
                 m_Rot.x = 0.0f;
                 m_Rot.z = 0.0f;
-                m_Rno0 = R0_WAIT;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_WAIT, 0, 0, 0);
             }
         }
         break;
@@ -161,20 +155,14 @@ void cOm10::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     case BREAK_SLIDE:
         *m_pPos += m_Speed;
         m_Speed *= 0.9f;
         if (--m_Timer <= 0) {
             m_Hp = m_HpMax;
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -241,10 +229,7 @@ void cOm10::setCarry() {
 void cOm10::setBreak() {
     if (!bitTest(m_OmStat, OM_STAT_NO_BREAK)) {
         m_BreakSpeed = *m_pPos - m_PosOld;
-        m_Rno0 = R0_BREAK;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_BREAK, 0, 0, 0);
         bitOn(m_OmStat, OM_STAT_BREAK);
         bitOff(m_OmStat, OM_STAT_THROW);
     }

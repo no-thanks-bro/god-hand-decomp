@@ -44,10 +44,7 @@ int cEm66::Initialize() {
     }
     cEmBase::setup(&set, 0);
     initCloth();
-    m_Rno0 = 0;
-    m_Rno1 = 0;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, 0, 0, 0, 0);
     m_pParent = 0;
     m_ParentParts = 0;
     SetMotion(this, DATA(3), 0, 0, 0.0f, 0, 0);
@@ -120,10 +117,7 @@ void cEm66::checkDamage() {
     }
     m_MutekiTime = 3.0f;
     setHp(0);
-    m_Rno0 = 2;
-    m_Rno1 = 0;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, 2, 0, 0, 0);
 }
 
 void cEm66::R0_move() {

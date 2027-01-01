@@ -55,10 +55,7 @@ void cOmDoor2::R0_open() {
         if (!m_Sub.move()) {
             m_IsOpen = 1;
             m_IsMove = 0;
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -68,10 +65,7 @@ void cOmDoor2::R0_close() {
     switch (m_Rno1) {
     case MOVE_INIT:
         if (!m_IsOpen) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         if (m_OpenType == OPEN_UP) {
@@ -87,10 +81,7 @@ void cOmDoor2::R0_close() {
         if (!m_Sub.move()) {
             m_IsOpen = 0;
             m_IsMove = 0;
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -126,19 +117,13 @@ void cOmDoor2::releaseObjCollision() {
 
 void cOmDoor2::setOpen() {
     if (!m_IsOpen) {
-        m_Rno0 = R0_OPEN;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_OPEN, 0, 0, 0);
     }
 }
 
 void cOmDoor2::setClose() {
     if (m_IsOpen == 1) {
-        m_Rno0 = R0_CLOSE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_CLOSE, 0, 0, 0);
     }
 }
 
@@ -152,10 +137,7 @@ void cOmDoor2::setOpenFix() {
         }
         setPos(pos);
         m_IsOpen = 1;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 
@@ -169,10 +151,7 @@ void cOmDoor2::setCloseFix() {
         }
         setPos(pos);
         m_IsOpen = 0;
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 

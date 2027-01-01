@@ -118,10 +118,7 @@ void cOl0e::R0_wait() {
             int damage = m_pDamageTake[i]->m_Damage;
             m_FootHp[i] -= damage;
             if (m_FootHp[i] < 0) {
-                m_Rno0 = R0_BREAK;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_BREAK, 0, 0, 0);
                 bitOn(m_OmStat, OM_STAT_BREAK);
                 m_BreakFoot = i;
             } else {
@@ -232,10 +229,7 @@ void cOl0e::R0_break() {
             }
         }
         if (broken == 0) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         breakCommon();
@@ -347,10 +341,7 @@ void cOl0e::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     }
 }
@@ -425,10 +416,7 @@ void cOl0e::setFake(bool on) {
         if (m_pObjColl) {
             bitOff(m_pObjColl->m_Flag, cCollisionScrollSolid::FLAG_ACTIVE);
         }
-        m_Rno0 = R0_FAKE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_FAKE, 0, 0, 0);
         bitOff(m_OmFlag, OM_FLAG_TARGET);
     } else {
         if (m_pDamageTake[0]) {
@@ -437,10 +425,7 @@ void cOl0e::setFake(bool on) {
         if (m_pObjColl) {
             bitOn(m_pObjColl->m_Flag, cCollisionScrollSolid::FLAG_ACTIVE);
         }
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
         bitOn(m_OmFlag, OM_FLAG_TARGET);
     }
     m_Color.w = 1.0f;

@@ -74,16 +74,10 @@ void cOm2d::Move() {
 void cOm2d::R0_wait() {
     if (checkDamage(m_pDamageTake) == 1) {
         if (m_Hp <= 0) {
-            m_Rno0 = R0_BREAK;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_BREAK, 0, 0, 0);
             bitOn(m_OmStat, OM_STAT_BREAK);
         } else {
-            m_Rno0 = R0_DAMAGE;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_DAMAGE, 0, 0, 0);
         }
     }
 }
@@ -100,10 +94,7 @@ void cOm2d::R0_damage() {
     }
     case 1:
         if (--m_Timer <= 0) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -121,10 +112,7 @@ void cOm2d::R0_break() {
             g_EmManage.CreateItem(*m_pPos, OBJ_ID_NONE, 0);
             m_Hp = m_HpMax;
             m_BrokenNum++;
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         breakGroup(GROUP_PART_1, GROUP_PART_1_PIECES);
@@ -152,10 +140,7 @@ void cOm2d::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     }
 }

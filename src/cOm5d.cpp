@@ -159,10 +159,7 @@ void cOm5d::R0_wait() {
     (this->*R1_func[m_Rno1])();
     if (checkDamage(m_pDamageTake) == 1) {
         if (m_Hp <= 0) {
-            m_Rno0 = R0_BREAK;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_BREAK, 0, 0, 0);
             bitOn(m_OmStat, OM_STAT_BREAK);
         } else {
             startShake(8);
@@ -344,10 +341,7 @@ void cOm5d::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     }
     for (int i = PIECE_BEGIN; i < PIECE_NUM && m_PartsNum != i; i++) {

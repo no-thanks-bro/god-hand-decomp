@@ -72,10 +72,7 @@ void cOl26::R0_open() {
     case 3:
         m_Timer -= rate;
         if (m_Timer <= 0.0f) {
-            m_Rno0 = 0;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, 0, 0, 0, 0);
         }
         break;
     }
@@ -90,10 +87,7 @@ void cOl26::R0_die() {
 
 void cOl26::setOpen() {
     if (!m_IsOpen) {
-        m_Rno0 = 1;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, 1, 0, 0, 0);
     }
 }
 

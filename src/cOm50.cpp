@@ -109,18 +109,12 @@ void cOm50::R0_move() {
         if (moveMotion(this)) {
             m_BreakSpeed.set(0.0f, 0.0f, 10.0f);
             VecRotVec(m_BreakSpeed, m_BreakSpeed, cVec(0.0f, 0.86f, 0.0f), 0);
-            m_Rno0 = R0_BREAK;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_BREAK, 0, 0, 0);
         }
         break;
     }
     if (checkDamage(m_pDamageTake) == 1 && m_Hp <= 0) {
-        m_Rno0 = R0_BREAK;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_BREAK, 0, 0, 0);
         bitOn(m_OmStat, OM_STAT_BREAK);
     }
 }
@@ -161,10 +155,7 @@ void cOm50::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     }
 

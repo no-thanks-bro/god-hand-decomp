@@ -131,15 +131,9 @@ void cOm11::R0_wait() {
             if (m_PostHp[i] < 0) {
                 m_BreakPost = i;
                 bitOn(m_OmStat, OM_STAT_BREAK);
-                m_Rno0 = R0_BREAK;
-                m_Rno1 = BREAK_POST;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_BREAK, BREAK_POST, 0, 0);
             } else {
-                m_Rno0 = R0_DAMAGE;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_DAMAGE, 0, 0, 0);
             }
         }
     }
@@ -154,10 +148,7 @@ void cOm11::R0_damage() {
         m_Rno3 = 0;
     case 1:
         if (--m_Timer <= 0) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -189,10 +180,7 @@ void cOm11::R0_break() {
             }
         }
         if (broken == 0) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         breakCommon();
@@ -284,10 +272,7 @@ void cOm11::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_DIE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DIE, 0, 0, 0);
         break;
     }
 }

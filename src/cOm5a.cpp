@@ -257,10 +257,7 @@ void cOm5a::R0_wait() {
             setHp(hp);
             m_DamageSum += damage;
             if (m_Hp <= 0) {
-                m_Rno0 = R0_OPEN;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_OPEN, 0, 0, 0);
             } else {
                 m_ShakeTimer = 8;
                 m_ShakePosY = m_pPos->y;
@@ -443,10 +440,7 @@ void cOm5a::R0_open() {
         if (!m_Sub.move()) {
             m_IsOpen = 1;
             m_IsActive = 0;
-            m_Rno0 = R0_END;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_END, 0, 0, 0);
         }
         break;
     }
@@ -456,10 +450,7 @@ void cOm5a::R0_close() {
     switch (m_Rno1) {
     case 0:
         if (!m_IsOpen) {
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
             break;
         }
         m_IsActive = 1;
@@ -486,10 +477,7 @@ void cOm5a::R0_close() {
             m_IsOpen = 0;
             m_IsActive = 0;
             Snd.SeCall(SE_BLK_2, 131, *this, 0, 0, 0, 0);
-            m_Rno0 = R0_WAIT;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_WAIT, 0, 0, 0);
         }
         break;
     }
@@ -511,10 +499,7 @@ void cOm5a::R0_die() {
 void cOm5a::setClose() {
     if (m_IsOpen == 1) {
         m_IsActive = 1;
-        m_Rno0 = R0_CLOSE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_CLOSE, 0, 0, 0);
     }
 }
 
@@ -529,10 +514,7 @@ void cOm5a::setOpenFix() {
         setPos(pos);
         m_IsOpen = 1;
         bitOff(m_OmFlag, OM_FLAG_TARGET);
-        m_Rno0 = R0_END;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_END, 0, 0, 0);
     }
 }
 
@@ -547,10 +529,7 @@ void cOm5a::setCloseFix() {
         setPos(pos);
         m_IsOpen = 0;
         bitOn(m_OmFlag, OM_FLAG_TARGET);
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
     }
 }
 

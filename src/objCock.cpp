@@ -9,10 +9,7 @@ objCock::~objCock() {}
 
 int objCock::Initialize() {
     field_0x4d4 = 0;
-    m_Rno0 = 0;
-    m_Rno1 = 0;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, 0, 0, 0, 0);
     m_pParent = 0;
     m_ModelFlag |= MODEL_80000;
     return 1;

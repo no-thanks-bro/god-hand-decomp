@@ -82,10 +82,7 @@ int cOm1f::Initialize() {
     changeSetType(SET_TYPE_MOVE);
     EspSys.effDataRegist(eEffDataType_Om1f, (void *)DATA(3));
     SetEffect(eEffDataType_Room, eEffId_1, this, 0, 1, EFF_OWNER_SAME);
-    m_Rno0 = R0_WAIT;
-    m_Rno1 = 0;
-    m_Rno2 = 0;
-    m_Rno3 = 0;
+    setRno(this, R0_WAIT, 0, 0, 0);
     return 1;
 }
 
@@ -102,18 +99,12 @@ void cOm1f::R0_wait() {
 
 void cOm1f::checkHit() {
     if (m_pDamageGive && g_HeatSys.m_HeatMode && m_pDamageGive->isHit(Getplayer()) == 1) {
-        m_Rno0 = R0_BREAK;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_BREAK, 0, 0, 0);
         bitOn(m_OmStat, OM_STAT_BREAK);
     }
     if (checkDamage(m_pDamageTake) == 1) {
         if (m_Hp <= 0) {
-            m_Rno0 = R0_BREAK;
-            m_Rno1 = 0;
-            m_Rno2 = 0;
-            m_Rno3 = 0;
+            setRno(this, R0_BREAK, 0, 0, 0);
             bitOn(m_OmStat, OM_STAT_BREAK);
         } else {
             cParts *pParts = getParts(PARTS_RAIL);
@@ -348,10 +339,7 @@ void cOm1f::R0_break() {
         }
         break;
     case BREAK_END:
-        m_Rno0 = R0_WAIT;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_WAIT, 0, 0, 0);
         break;
     }
     for (int i = PIECE_BEGIN; i < PIECE_NUM && m_PartsNum != i; i++) {
@@ -452,16 +440,10 @@ void cOm1f::setStart() {
     switch (m_SetType) {
     case SET_TYPE_MOVE:
     default:
-        m_Rno0 = R0_MOVE;
-        m_Rno1 = R1_CHASE;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_MOVE, R1_CHASE, 0, 0);
         break;
     case SET_TYPE_STAY:
-        m_Rno0 = R0_MOVE;
-        m_Rno1 = R1_STAY;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_MOVE, R1_STAY, 0, 0);
         break;
     }
 }

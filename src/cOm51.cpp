@@ -63,10 +63,7 @@ void cOm51::R0_wait() {
         if (m_Hp <= 0) {
             m_IsBreak = 1;
         }
-        m_Rno0 = R0_DAMAGE;
-        m_Rno1 = 0;
-        m_Rno2 = 0;
-        m_Rno3 = 0;
+        setRno(this, R0_DAMAGE, 0, 0, 0);
     }
 }
 
@@ -100,10 +97,7 @@ void cOm51::R0_damage() {
             } else {
                 m_Rot.x = 0.0f;
                 m_Rot.z = 0.0f;
-                m_Rno0 = R0_WAIT;
-                m_Rno1 = 0;
-                m_Rno2 = 0;
-                m_Rno3 = 0;
+                setRno(this, R0_WAIT, 0, 0, 0);
             }
         }
         break;
