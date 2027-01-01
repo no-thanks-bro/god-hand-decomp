@@ -190,7 +190,7 @@ void pl03::R1_wait() {
         m_Rno2++;
     case 1:
         if (!bitCkTop(Sys.m_StopFlag, cSys::NOSTOP_KEY) && pl->m_StickOnL) {
-            f32 ang = pl->m_StickAngAbsL - 0.5235988f;
+            f32 ang = pl->m_StickAngAbsL - PI / 6.0f;
             if (ang < 0.0f) {
                 ang = 0.0f;
             }
@@ -220,7 +220,7 @@ void pl03::R1_walk() {
         m_Rno2++;
     case 1:
         if (pl->m_StickOnL) {
-            f32 ang = pl->m_StickAngAbsL - 0.5235988f;
+            f32 ang = pl->m_StickAngAbsL - PI / 6.0f;
             if (ang < 0.0f) {
                 ang = 0.0f;
             }
@@ -250,7 +250,7 @@ void pl03::R1_back() {
         m_Rno2++;
     case 1:
         if (pl->m_StickOnL) {
-            f32 ang = PI - pl->m_StickAngAbsL - 0.5235988f;
+            f32 ang = PI - pl->m_StickAngAbsL - PI / 6.0f;
             if (ang < 0.0f) {
                 ang = 0.0f;
             }
@@ -484,12 +484,12 @@ int pl03::checkCommand() {
             return 1;
         }
         if (pl->m_StickPushR) {
-            if (pl->m_StickAngAbsR < 0.7853982f) {
+            if (pl->m_StickAngAbsR < PI / 4.0f) {
                 m_MutekiTime = 5.0f;
                 setRno(this, R0_MOVE, R1_ESCAPE, 0, ESCAPE_FRONT);
                 return 1;
             }
-            if (pl->m_StickAngAbsR > 2.3561945f) {
+            if (pl->m_StickAngAbsR > RAD(135.0f)) {
                 m_MutekiTime = 5.0f;
                 setRno(this, R0_MOVE, R1_ESCAPE, 0, ESCAPE_BACK);
                 return 1;
@@ -511,14 +511,14 @@ int pl03::checkCommand() {
             return 1;
         }
         if (pl->m_StickOnL) {
-            if (pl->m_StickAngAbsL < 1.2217305f) {
+            if (pl->m_StickAngAbsL < RAD(70.0f)) {
                 if (m_Rno0 == R0_MOVE && m_Rno1 == R1_WALK) {
                     return 0;
                 }
                 setRno(this, R0_MOVE, R1_WALK, 0, 0);
                 return 1;
             }
-            if (pl->m_StickAngAbsL > 2.0943952f) {
+            if (pl->m_StickAngAbsL > RAD(120.0f)) {
                 if (m_Rno0 == R0_MOVE && m_Rno1 == R1_BACK) {
                     return 0;
                 }

@@ -1,3 +1,4 @@
+#include <float.h>
 #include <new>
 #include <string.h>
 
@@ -34,7 +35,7 @@ f32 PathFinding::search(int *pPointNo, u32 max, int start, int goal, int depth) 
     }
     for (int i = 0; i < m_PointNum; i++) {
         isUsed[i] = false;
-        length[i] = 3.402823466e38f;
+        length[i] = FLT_MAX;
     }
     route[0] = start;
     lineNo[0] = -1;
@@ -86,7 +87,7 @@ f32 PathFinding::search(int *pPointNo, u32 max, int start, int goal, int depth) 
         }
     }
     if (!isFound) {
-        result = 3.402823466e38f;
+        result = FLT_MAX;
     }
     return result;
 }
@@ -94,7 +95,7 @@ f32 PathFinding::search(int *pPointNo, u32 max, int start, int goal, int depth) 
 /* The number of the nearest point. GUESS: nothing calls this function, all that is left of it in the game is its number, the largest f32 */
 int PathFinding::getNearPoint(const cVec &pos) {
     int nearNo = NO_POINT;
-    f32 dist = 3.402823466e38f;
+    f32 dist = FLT_MAX;
     int num = m_PointNum;
     for (int i = 0; i < num; i++) {
         f32 pointDist = capVu0LengthAB(m_pPoint[i].m_Pos, pos);
@@ -109,7 +110,7 @@ int PathFinding::getNearPoint(const cVec &pos) {
 /* The same without the height. GUESS: nothing calls this function, all that is left of it in the game is its number, the largest f32 */
 int PathFinding::getNearPointXZ(const cVec &pos) {
     int nearNo = NO_POINT;
-    f32 dist = 3.402823466e38f;
+    f32 dist = FLT_MAX;
     int num = m_PointNum;
     for (int i = 0; i < num; i++) {
         f32 pointDist = capVu0MagnitudeXZ(m_pPoint[i].m_Pos, pos);

@@ -191,7 +191,7 @@ static void taskGoto() {
     while ((u32)g_RoomSave.getFree(FREE_GOTO_NUM) < GOTO_NUM) {
         if (timer-- < 0) {
             if (!ems[g_RoomSave.getFree(FREE_GOTO_NUM)]->CkActive()) {
-                ems[g_RoomSave.getFree(FREE_GOTO_NUM)]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+                ems[g_RoomSave.getFree(FREE_GOTO_NUM)]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             }
             g_RoomSave.getFree(FREE_GOTO_NUM)++;
             timer = 900;
@@ -267,7 +267,7 @@ static void taskGate() {
     if (Room()->m_pStatue[1]) {
         Room()->m_pStatue[1]->setStop();
     }
-    setCheckPointAt(cVec(-18.1f, 0.31f, 73.2f), cVec(0.0f, 3.106686f, 0.0f));
+    setCheckPointAt(cVec(-18.1f, 0.31f, 73.2f), cVec(0.0f, RAD(178.0f), 0.0f));
     Sce()->exit();
 }
 
@@ -312,7 +312,7 @@ static void taskSetEm() {
     Sce()->setCam("A00");
     em.setSuspend(false);
     g_EmSet.setEm(em.m_No);
-    em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     if ((u32)g_RoomSave.getFree(FREE_EM_NUM) % 2 == 0) {
         Snd.SeCall(SE_BLK_ROOM, 50, -1, -1, 0, 0);
     } else {

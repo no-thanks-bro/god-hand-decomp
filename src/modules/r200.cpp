@@ -315,7 +315,7 @@ static void taskOutEm3() {
     cEmWrap em(3);
     g_EmSet.setEm(em.m_No);
     if (!em.CkActive()) {
-        em.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+        em.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     }
     g_SceAt.SetDisable(AT_OUT_EM3);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OUT_EM3;
@@ -391,7 +391,7 @@ static void taskOutRow() {
 
 static void taskInEm18() {
     cEmWrap em(18);
-    em.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     g_SceAt.SetDisable(AT_IN_EM18);
     Sce()->exit();
 }
@@ -402,8 +402,8 @@ static void taskInSecond() {
     g_EmSet.setEm(em0.m_No);
     em0.setDropItem(OBJ_ID_ITEM_KEY);
     g_EmSet.setEm(em1.m_No);
-    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     g_SceAt.SetDisable(AT_IN_SECOND);
     g_SceAt.SetDisable(AT_IN_EM18);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_IN_SECOND;

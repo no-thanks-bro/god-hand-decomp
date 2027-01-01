@@ -228,7 +228,7 @@ void cR409::checkFence0() {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_FENCE0;
-    Sce()->taskExec((void *)closeFence, (void *)0, -1);
+    Sce()->taskExec((void *)closeFence, 0, -1);
     Sce()->sleep(40);
     while (Sce()->isEventStartOk() != 1) {
         Sce()->sleep(1);
@@ -299,10 +299,10 @@ void cR409::checkFence0() {
     {
         cVec center;
         g_SceAt.getCenterPos(AT_CAGE0, center);
-        em0.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
-        em1.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
-        em2.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
-        em3.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
+        em0.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+        em1.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+        em2.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+        em3.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         em0.setMutekiTimer(75.0f);
         em1.setMutekiTimer(75.0f);
         em2.setMutekiTimer(75.0f);
@@ -311,10 +311,10 @@ void cR409::checkFence0() {
     Sce()->sleep(60);
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-    em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-    em3.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+    em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+    em3.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
     while (getEmNum() != 0 || Sce()->isEventStartOk() != 1) {
         Sce()->sleep(1);
     }
@@ -387,10 +387,10 @@ void cR409::checkFence0() {
     {
         cVec center;
         g_SceAt.getCenterPos(AT_CAGE0, center);
-        em0.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
-        em1.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
-        em2.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
-        em3.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
+        em0.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+        em1.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+        em2.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+        em3.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         em0.setMutekiTimer(75.0f);
         em1.setMutekiTimer(75.0f);
         em2.setMutekiTimer(75.0f);
@@ -399,14 +399,14 @@ void cR409::checkFence0() {
     Sce()->sleep(60);
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-    em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-    em3.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+    em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+    em3.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
     while (getEmNum() != 0) {
         Sce()->sleep(1);
     }
-    Sce()->taskExec((void *)openFence, (void *)0, -1);
+    Sce()->taskExec((void *)openFence, 0, -1);
     Sce()->exit();
 }
 
@@ -448,16 +448,16 @@ void cR409::checkFence1() {
         {
             cVec center;
             g_SceAt.getCenterPos(AT_CAGE1, center);
-            em0.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
-            em1.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
+            em0.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+            em1.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
             em0.setMutekiTimer(75.0f);
             em1.setMutekiTimer(75.0f);
         }
         Sce()->sleep(60);
         Sce()->waitCam();
         Sce()->endSoftEvent();
-        em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-        em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+        em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+        em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         while (getEmNum() != 0 || Sce()->isEventStartOk() != 1) {
             Room()->checkBomb();
             Sce()->sleep(1);
@@ -486,13 +486,13 @@ void cR409::checkFence1() {
     {
         cVec center;
         g_SceAt.getCenterPos(AT_CAGE1, center);
-        em0.setGoto(center, EM00_GOTO_3, 0, 999999.9f);
+        em0.setGoto(center, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         em0.setMutekiTimer(75.0f);
     }
     Sce()->sleep(60);
     Sce()->waitCam();
     Sce()->endSoftEvent();
-    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
     while (getEmNum() != 0) {
         Room()->checkBomb();
         Sce()->sleep(1);

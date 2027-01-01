@@ -128,7 +128,7 @@ void cR405::checkGateOpen() {
     Sce()->sleep(20);
     for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
         cEmWrap em(ems[i]);
-        em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+        em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep((irand() & 7) + 2);
     }
     Sce()->waitCam();
@@ -168,7 +168,7 @@ void cR405::checkGondola0Exec() {
     Sce()->sleep(60);
     for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
         cEmWrap em(ems[i]);
-        em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+        em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep((irand() & 7) + 2);
     }
     Sce()->exit();
@@ -194,7 +194,7 @@ void cR405::checkGondola1Exec() {
     Sce()->sleep(60);
     for (u32 i = 0; i < sizeof(ems) / sizeof(ems[0]); i++) {
         cEmWrap em(ems[i]);
-        em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+        em.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep((irand() & 3) + 1);
     }
     Sce()->exit();
@@ -208,8 +208,8 @@ void cR405::initGondola() {
     m_pLever1 = (cOm4f *)objbaseArray.SearchOM("swch3");
     if (m_pGondola0 && m_pGondola1 && m_pLever0 && m_pLever1) {
         m_IsGondola = true;
-        m_pLever0->setOpenCloseRot(0.17453292f, -1.5707964f);
-        m_pLever1->setOpenCloseRot(0.17453292f, -1.5707964f);
+        m_pLever0->setOpenCloseRot(RAD(10.0f), -PI / 2.0f);
+        m_pLever1->setOpenCloseRot(RAD(10.0f), -PI / 2.0f);
         m_pGondola0->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         m_pGondola1->m_ModelFlag |= cModel::MODEL_CLIP_OFF;
         m_pGondola0->setMeshDispFromLayer(LAYER_GONDOLA_DOWN, false);

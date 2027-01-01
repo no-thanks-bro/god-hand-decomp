@@ -56,7 +56,7 @@ static void taskOpening() {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
-    Event.playStartWait(9);
+    Event.playStartWait(0x09);
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->taskExec(taskBattle, -1);
     Sce()->exit();

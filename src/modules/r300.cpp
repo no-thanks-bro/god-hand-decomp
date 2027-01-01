@@ -294,9 +294,9 @@ static void taskRun() {
     cEmWrap em1(18);
     cVec pos;
     g_SceAt.getCenterPos(AT_RUN_GOAL, pos);
-    em0.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    em0.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     em0.setSuspend(false);
-    em1.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    em1.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     em1.setSuspend(false);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_RUN;
     Sce()->exit();
@@ -364,7 +364,7 @@ static void taskBoss() {
     cEmWrap boss(0);
     cVec pos;
     g_SceAt.getCenterPos(AT_BOSS_GOAL, pos);
-    boss.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    boss.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     boss.setSuspend(false);
     Sce()->exit();
 }
@@ -379,7 +379,7 @@ static void taskDoors() {
     }
     Sce()->sleep(15);
     cVec pos(30.8f, 0.0f, 104.3f);
-    cVec ang(0.0f, 2.3212879f, 0.0f);
+    cVec ang(0.0f, RAD(133.0f), 0.0f);
     SaveManager()->setCheckPoint(false, &pos, &ang);
     cEmWrap em0(21);
     cEmWrap em1(22);
@@ -401,11 +401,11 @@ static void taskDoors() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     cVec goal;
     g_SceAt.getCenterPos(AT_DOORS_GOAL, goal);
-    em0.setGoto(goal, EM00_GOTO_0, 0, 999999.9f);
+    em0.setGoto(goal, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     em0.SetKeepLength(200.0f);
     em0.SetKeepPos(goal);
     em0.setSuspend(false);
-    em1.setGoto(goal, EM00_GOTO_0, 0, 999999.9f);
+    em1.setGoto(goal, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     em1.SetKeepLength(200.0f);
     em1.SetKeepPos(goal);
     em1.setSuspend(false);

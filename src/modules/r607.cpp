@@ -175,7 +175,7 @@ static void checkEmStart() {
                 cEmWrap em(i * 2 + j);
                 if (!em.CkActive()) {
                     em.StartAction();
-                    em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_3, 0, 999999.9f);
+                    em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
                 }
             }
             g_SceAt.SetDisable(i + AT_EM);
@@ -201,7 +201,7 @@ static void addEm() {
     SET_EM_DATA data;
     data.m_Id = OBJ_ID_EM42;
     data.m_Pos = pos;
-    data.m_AngY = -1.2217305f;
+    data.m_AngY = -RAD(70.0f);
     data.m_AngY = Adjust_theta(data.m_AngY);
     data.m_Flag = cEm00::SET_FLAG_OMB7 | cEm00::SET_FLAG_NO_DEVIL | cEm00::SET_FLAG_NO_KEEP_POS;
     data.m_Kind = OBJ_ID_EM01;
@@ -213,7 +213,7 @@ static void addEm() {
     if (pEm) {
         g_SceAt.getCenterPos(no + AT_ADD_EM_GOAL, pos);
         pEm->StartAction();
-        pEm->setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+        pEm->setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     }
     Room()->m_AddTimer = 450.0f;
     Room()->field_0x14 = 900.0f;
@@ -260,7 +260,7 @@ static void taskFire() {
                         for (u32 j = 0; j < LAST_EM_NUM; j++) {
                             cVec goal(0.0f, 0.0f, 5.0f);
                             sceVu0ApplyMatrix(&goal.x, g_EmManage.GetEm(ems[j].getNo())->m_Mtx.m, &goal.x);
-                            ems[j].setGoto(goal, EM00_GOTO_2, 0, 999999.9f);
+                            ems[j].setGoto(goal, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
                         }
                     }
                     Sce()->waitCam();
@@ -294,7 +294,7 @@ static void initFire() {
     Room()->m_pTorchEm = 0;
     Room()->field_0x0c = 13;
     addEm();
-    g_SceAt.AtDataSet_exec(AT_FIRE, -1, (void *)taskIgnite, (void *)0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(AT_FIRE, -1, (void *)taskIgnite, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_FIRE + 1, -1, (void *)taskIgnite, (void *)2, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_FIRE + 2, -1, (void *)taskIgnite, (void *)1, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_DOOR, -1, (void *)taskDoor, 0, AREA_TRG_NONE);

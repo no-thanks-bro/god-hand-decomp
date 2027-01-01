@@ -94,9 +94,9 @@ void cR802::checkBattle1stArea() {
             em0.setSuspend(false);
             em2.setSuspend(false);
             em3.setSuspend(false);
-            em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-            em2.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-            em3.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+            em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+            em2.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+            em3.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             Sce()->waitCam();
             Sce()->endSoftEvent();
         }
@@ -178,7 +178,7 @@ void cR802::checkBattle2ndArea() {
     for (i = 0; i < sizeof(emNo) / sizeof(emNo[0]); i++) {
         Sce()->sleep(irand() % 8 + 1);
         cEmWrap em(emNo[i]);
-        em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+        em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     }
     while (Room()->getEmNum() || Sce()->isEventStartOk() != 1) {
         Sce()->sleep(1);

@@ -57,7 +57,7 @@ static void taskClear() {
         Sce()->sleep(1);
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
-    Sce()->beginRoomJump(0x701, cVec(0.0f, 0.02f, 142.0f), 3.1415927f, 0, 2, 0);
+    Sce()->beginRoomJump(0x701, cVec(0.0f, 0.02f, 142.0f), PI, 0, 2, 0);
     Sce()->exit();
 }
 

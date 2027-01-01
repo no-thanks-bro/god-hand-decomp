@@ -149,8 +149,8 @@ void cR500::QuoitsEventEnemy() {
         }
     }
     g_SceAt.SetDisable(AT_ENEMY);
-    em0.setGoto(em0.getPos(), EM00_GOTO_2, 0, 999999.9f);
-    em2.setGoto(em2.getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(em0.getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em2.setGoto(em2.getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     while (1) {
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_FAILED) && (!em0.isDead() || !em2.isDead())) {
             Sce()->sleep(1);
@@ -158,7 +158,7 @@ void cR500::QuoitsEventEnemy() {
             break;
         }
     }
-    em1.setGoto(em1.getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em1.setGoto(em1.getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     while (1) {
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_FAILED) && em0.isDead() && em1.isDead() && em2.isDead()) {
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_SUCCESS;
@@ -188,7 +188,7 @@ void cR500::QuoitsEventSuccess() {
         pItem->m_DropItem = 0x911;
     }
     pos.set(-9.66f, -0.13f, -38.21f, 1.0f);
-    setPlayerPos(pos, 1.4835298f);
+    setPlayerPos(pos, RAD(85.0f));
     ((pl00 *)Getplayer())->reset();
     ((pl00 *)Getplayer())->clearMotionCam(0, 1);
     Sce()->exit();

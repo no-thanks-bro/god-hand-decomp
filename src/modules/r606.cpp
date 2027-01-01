@@ -182,7 +182,7 @@ static void taskRunaway() {
     Sce()->startSoftEvent(SOFT_EVENT_0);
     for (u32 i = 0; i < 3; i++) {
         em[i].setSuspend(false);
-        em[i].setGoto(cVec(-111.63f, -52.57f, -54.05f), EM00_GOTO_3, 0, 999999.9f);
+        em[i].setGoto(cVec(-111.63f, -52.57f, -54.05f), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         em[i].setLockOff(false);
     }
     Sce()->setCam("A00");
@@ -237,7 +237,7 @@ static void taskBack() {
     for (int i = 0; i < 2; i++) {
         cEmWrap em(i + 16);
         em.StartAction();
-        em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+        em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     }
     do {
         int dead = 0;

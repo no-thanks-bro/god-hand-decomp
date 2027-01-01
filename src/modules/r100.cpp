@@ -224,7 +224,7 @@ static void setTutorial() {
 
 static void taskStart() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_START;
-    Event.playStartWait(1);
+    Event.playStartWait(0x01);
     SaveManager()->setCheckPoint(false, 0, 0);
     Sce()->taskExec(taskCountDead, -1);
     startBattle();
@@ -234,7 +234,7 @@ static void taskStart() {
 /* the way out: a scene is played in another room */
 static void taskExit() {
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EXIT;
-    Event.setReserveEvent(2, 0x105, cVec(-4.23f, -2.94f, 77.2f), -2.26f);
+    Event.setReserveEvent(0x02, 0x105, cVec(-4.23f, -2.94f, 77.2f), -2.26f);
     Event.setReserveEventSaveEnable();
     Event.beginReserveEventJump(3, 2);
     Sce()->exit();
@@ -461,21 +461,21 @@ static void taskEscape() {
             cVec pos;
             g_SceAt.getCenterPos(AT_ESCAPE_GOTO_0, pos);
             em0.StartAction();
-            em0.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+            em0.setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             em0.setSuspend(false);
         }
         {
             cVec pos;
             g_SceAt.getCenterPos(AT_ESCAPE_GOTO_1, pos);
             em1.StartAction();
-            em1.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+            em1.setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             em1.setSuspend(false);
         }
         {
             cVec pos;
             g_SceAt.getCenterPos(AT_ESCAPE_GOTO_2, pos);
             em2.StartAction();
-            em2.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+            em2.setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             em2.setSuspend(false);
         }
         Sce()->waitCam();
@@ -543,13 +543,13 @@ static void taskGate() {
     g_SceAt.getCenterPos(AT_GATE_GOTO, pos);
     em0.setSuspend(false);
     em0.StartAction();
-    em0.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    em0.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     em1.setSuspend(false);
     em1.StartAction();
-    em1.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    em1.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     em2.setSuspend(false);
     em2.StartAction();
-    em2.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    em2.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     Sce()->setCam("A01");
     Sce()->waitCam();
     Sce()->endSoftEvent();
@@ -576,7 +576,7 @@ static void taskRunner() {
     }
     cEmWrap em(8);
     em.StartAction();
-    em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_3, 0, 999999.9f);
+    em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 
@@ -606,10 +606,10 @@ static void taskPair() {
         em0.setSuspend(false);
         em1.setSuspend(false);
         em1.StartAction();
-        em1.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
+        em1.setGoto(pos, EM00_GOTO_1, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep(15);
         em0.StartAction();
-        em0.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
+        em0.setGoto(pos, EM00_GOTO_1, 0, EM00_GOTO_NO_LIMIT);
         Sce()->waitCam();
         Sce()->endSoftEvent();
     }
@@ -632,14 +632,14 @@ static void taskAddEm() {
         cVec pos;
         g_SceAt.getCenterPos(AT_ADD_EM_GOTO_0, pos);
         em0.StartAction();
-        em0.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+        em0.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
         em0.setSuspend(false);
     }
     {
         cVec pos;
         g_SceAt.getCenterPos(AT_ADD_EM_GOTO_1, pos);
         em1.StartAction();
-        em1.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+        em1.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
         em1.setSuspend(false);
     }
     Sce()->exit();
@@ -681,15 +681,15 @@ static void taskHouse() {
     g_SceAt.getCenterPos(AT_HOUSE_GOTO, pos);
     em0.setSuspend(false);
     em0.StartAction();
-    em0.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    em0.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     em0.SetKeepPos(pos);
     em1.setSuspend(false);
     em1.StartAction();
-    em1.setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    em1.setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     em1.SetKeepPos(pos);
     Sce()->waitCam();
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->endSoftEvent();
     Sce()->exit();
 }
@@ -728,7 +728,7 @@ static void taskAmbush() {
         em.setPos(cVec(6.86f, 0.36f, 3.79f), -1.58f);
         cVec pos;
         g_SceAt.getCenterPos(AT_AMBUSH_GOTO, pos);
-        em.setGoto(pos, EM00_GOTO_9, 1, 999999.9f);
+        em.setGoto(pos, EM00_GOTO_9, 1, EM00_GOTO_NO_LIMIT);
         cOmBase *door = objbaseArray.SearchOM("dor003");
         if (door) {
             bitOn(door->m_OmFlag, cOmBase::OM_FLAG_NO_DAMAGE);

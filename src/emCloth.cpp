@@ -8,14 +8,14 @@
 static u8 Em50Parts[] = { 36, 37, 38, 39 };
 static u8 Em50Parent[] = { 0xFF, 36, 0xFF, 38 };
 static u8 Em50Child[] = { 37, 0xFF, 39, 0xFF };
-static f32 Em50AngleLimit[] = { 0.17453292f, 0.2617994f, 0.17453292f, 0.2617994f };
+static f32 Em50AngleLimit[] = { RAD(10.0f), RAD(15.0f), RAD(10.0f), RAD(15.0f) };
 static f32 Em50WindPhase[] = { 0.0f, 0.0f, 2.4f, 2.4f };
 static f32 Em50WindScale[] = { 1.0f, 1.0f, 1.0f, 1.0f };
 
 static u8 Em14Parts[] = { 29, 30, 31, 32, 33 };
 static u8 Em14Parent[] = { 0xFF, 29, 30, 31, 32 };
 static u8 Em14Child[] = { 30, 31, 32, 33, 0xFF };
-static f32 Em14AngleLimit[] = { 0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f };
+static f32 Em14AngleLimit[] = { RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f) };
 static f32 Em14WindPhase[] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 static f32 Em14WindScale[] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
 
@@ -23,7 +23,7 @@ static u8 Em1cParts[] = { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 };
 static u8 Em1cParent[] = { 0xFF, 30, 31, 32, 33, 0xFF, 35, 36, 37, 38 };
 static u8 Em1cChild[] = { 31, 32, 33, 34, 0xFF, 36, 37, 38, 39, 0xFF };
 static f32 Em1cAngleLimit[] = {
-    0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f, 0.34906584f
+    RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f), RAD(20.0f)
 };
 static f32 Em1cWindPhase[] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 static f32 Em1cWindScale[] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
@@ -31,8 +31,8 @@ static f32 Em1cWindScale[] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1
 static u8 Em70Parts[] = { 31, 32, 33, 34, 35, 36 };
 static u8 Em70Parent[] = { 0xFF, 31, 32, 33, 34, 35 };
 static u8 Em70Child[] = { 32, 33, 34, 35, 36, 0xFF };
-static f32 Em70AngleLimit[] = { 1.5707964f, 1.5707964f, 1.5707964f, 1.5707964f, 1.5707964f, 1.5707964f };
-static f32 Em70WindPhase[] = { 0.0f, 0.5235988f, 1.0471976f, 2.0943952f, 2.6179938f, 3.1415927f };
+static f32 Em70AngleLimit[] = { PI / 2.0f, PI / 2.0f, PI / 2.0f, PI / 2.0f, PI / 2.0f, PI / 2.0f };
+static f32 Em70WindPhase[] = { 0.0f, RAD(30.0f), RAD(60.0f), RAD(120.0f), RAD(150.0f), PI };
 static f32 Em70WindScale[] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
 
 static u8 Em56Parts[] = { 29, 30, 31, 32, 33, 34, 35, 36 };
@@ -90,7 +90,7 @@ static f32 Em52OtherWindScale[] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.
 static u8 Em44Parts[] = { 31, 32, 33, 34, 35, 36, 37, 38 };
 static u8 Em44Parent[] = { 0xFF, 31, 0xFF, 33, 0xFF, 35, 0xFF, 37 };
 static u8 Em44Child[] = { 32, 0xFF, 34, 0xFF, 36, 0xFF, 38, 0xFF };
-static f32 Em44AngleLimit[] = { 0.6981317f, 0.6981317f, 0.6981317f, 0.6981317f, 0.6981317f, 0.6981317f, 0.6981317f, 0.6981317f };
+static f32 Em44AngleLimit[] = { RAD(40.0f), RAD(40.0f), RAD(40.0f), RAD(40.0f), RAD(40.0f), RAD(40.0f), RAD(40.0f), RAD(40.0f) };
 static f32 Em44WindPhase[] = { 0.0f, 0.0f, 2.0f, 2.0f, 1.0f, 1.0f, 3.0f, 3.0f };
 static f32 Em44WindScale[] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
 
@@ -201,7 +201,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EM14:
@@ -231,7 +231,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EM1C:
@@ -260,7 +260,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EM70:
@@ -293,7 +293,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = CLOTH_INFO::NO_FLOOR | CLOTH_INFO::OWN_WIND;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.02f, -0.02f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EM56:
@@ -323,7 +323,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
                 cloth->m_ppParts = 0;
                 cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-                cloth->m_WindAngSpeed = 1.0471976f;
+                cloth->m_WindAngSpeed = PI / 3.0f;
                 ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             } else {
                 cloth->m_Num = sizeof(Em56OtherParts);
@@ -351,7 +351,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
                 cloth->m_ppParts = 0;
                 cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-                cloth->m_WindAngSpeed = 1.0471976f;
+                cloth->m_WindAngSpeed = PI / 3.0f;
                 ClothInit(pObj, cloth, pen, 0.05f, 0.0f);
             }
             break;
@@ -381,7 +381,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = 0;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.1f, 0.1f);
             break;
         case OBJ_ID_EM42:
@@ -411,7 +411,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         case OBJ_ID_EMA0:
@@ -440,7 +440,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.06f, 0.0f);
             break;
         case OBJ_ID_EM52:
@@ -470,7 +470,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
                 cloth->m_ppParts = 0;
                 cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-                cloth->m_WindAngSpeed = 1.0471976f;
+                cloth->m_WindAngSpeed = PI / 3.0f;
             } else {
                 cloth->m_Num = sizeof(Em52OtherParts);
                 cloth->m_pParts = Em52OtherParts;
@@ -497,7 +497,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
                 cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
                 cloth->m_ppParts = 0;
                 cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-                cloth->m_WindAngSpeed = 1.0471976f;
+                cloth->m_WindAngSpeed = PI / 3.0f;
             }
             ClothInit(pObj, cloth, pen, 0.06f, 0.0f);
             break;
@@ -527,7 +527,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = 0;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.1f, 0.3f);
             break;
         case OBJ_ID_EM44:
@@ -556,7 +556,7 @@ void EmClothInit(eObjId id, cObj *pObj, PEN_INFO *pen, CLOTH_INFO *cloth) {
             cloth->m_Flag = CLOTH_INFO::NO_FLOOR;
             cloth->m_ppParts = 0;
             cloth->m_Wind = cVec(0.0f, 0.0f, 0.0f);
-            cloth->m_WindAngSpeed = 1.0471976f;
+            cloth->m_WindAngSpeed = PI / 3.0f;
             ClothInit(pObj, cloth, pen, 0.1f, 0.0f);
             break;
         }

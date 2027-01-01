@@ -37,9 +37,9 @@ void cOl16::R0_fall() {
     if (m_FallSpeed >= 2.0f) {
         m_FallSpeed = 2.0f;
     }
-    m_Rot.x += m_FallSpeed * m_FallSpeed * (3.14159265f / 180.0f);
-    if (m_Rot.x >= 3.14159265f / 2.0f) {
-        m_Rot.x = 3.14159265f / 2.0f;
+    m_Rot.x += m_FallSpeed * m_FallSpeed * (PI / 180.0f);
+    if (m_Rot.x >= PI / 2.0f) {
+        m_Rot.x = PI / 2.0f;
     }
 }
 

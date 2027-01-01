@@ -42,7 +42,7 @@ int cOmbe::Initialize() {
     m_StateVec.x = 0.0f;
     m_StateVec.y = 0.0f;
     m_StateVec.z = 0.0f;
-    m_SwingAng = fRand1_1() * 3.1415927f;
+    m_SwingAng = fRand1_1() * PI;
     m_pDamageGive = g_DmgManage.CreateDamageGive(DMG_KIND_1, this);
     if (m_pDamageGive) {
         m_DamageCollNo = m_pDamageGive->AddDamageCollBox(m_Mtx, cVec(0.0f, -0.5f, 0.0f), cVec(0.0f, 0.0f, 0.0f), cVec(0.5f, 1.0f, 0.5f));
@@ -228,7 +228,7 @@ void cOmbe::R0_move() {
                 m_StateVec.z = 0.5f;
             }
             if (capVu0MagnitudeSqXZ(*m_pPos, *Getplayer()->m_pPos) > 16.0f && m_HomingTime > 30.0f) {
-                SetTgtTurn(*Getplayer()->m_pPos, rate * 0.09817477f);
+                SetTgtTurn(*Getplayer()->m_pPos, rate * (PI / 32.0f));
             } else if (m_HomingTime > 30.0f) {
                 m_HomingTime = 30.0f;
             }
@@ -272,7 +272,7 @@ void cOmbe::R0_move() {
     case OMBE_TYPE_12:
     case OMBE_TYPE_14:
         *m_pPos += m_StateVec * rate;
-        m_SwingAng += rate * 0.5235988f;
+        m_SwingAng += rate * (PI / 6.0f);
         m_SwingAng = Adjust_theta(m_SwingAng);
         m_pPos->y += capVu0Sin(m_SwingAng) * 0.02f * rate;
         break;
@@ -280,7 +280,7 @@ void cOmbe::R0_move() {
         if (m_HomingTime > 0.0f) {
             m_HomingTime -= rate;
             if (capVu0MagnitudeSqXZ(*m_pPos, *Getplayer()->m_pPos) > 9.0f) {
-                SetTgtTurn(*Getplayer()->m_pPos, rate * 0.15707964f);
+                SetTgtTurn(*Getplayer()->m_pPos, rate * RAD(9.0f));
             } else if (m_LifeTime > 60.0f) {
                 m_LifeTime = 60.0f;
             }
@@ -289,7 +289,7 @@ void cOmbe::R0_move() {
             MtxInitRotY(mtx, m_Rot.y);
             speed = mtx * m_StateVec;
             *m_pPos += speed * rate;
-            m_SwingAng += rate * 0.2617994f;
+            m_SwingAng += rate * (PI / 12.0f);
             m_SwingAng = Adjust_theta(m_SwingAng);
             m_pPos->y += capVu0Sin(m_SwingAng) * 0.1f * rate;
         } else {
@@ -401,7 +401,7 @@ void cOmbe::R0_move() {
                 m_StateVec.z = 0.2f;
             }
             if (capVu0MagnitudeSqXZ(*m_pPos, *Getplayer()->m_pPos) > 16.0f) {
-                SetTgtTurn(*Getplayer()->m_pPos, rate * 0.07853982f);
+                SetTgtTurn(*Getplayer()->m_pPos, rate * RAD(4.5f));
             }
             cMatrix mtx;
             cVec speed;
@@ -804,9 +804,9 @@ void cOmbe::R0_move() {
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             rot = m_Rot;
             if (irand() & 1) {
-                rot.y += 0.2617994f;
+                rot.y += PI / 12.0f;
             } else {
-                rot.y -= 0.2617994f;
+                rot.y -= PI / 12.0f;
             }
             rot.y = Adjust_theta(rot.y);
             m_pDamageGive->SetDmgGiveHitVecDir(rot);
@@ -825,9 +825,9 @@ void cOmbe::R0_move() {
             m_pDamageGive->SetDmgGiveHitVecDir(m_Rot);
             rot = m_Rot;
             if (irand() & 1) {
-                rot.y += 0.17453292f;
+                rot.y += RAD(10.0f);
             } else {
-                rot.y -= 0.17453292f;
+                rot.y -= RAD(10.0f);
             }
             rot.y = Adjust_theta(rot.y);
             m_pDamageGive->SetDmgGiveHitVecDir(rot);
@@ -844,9 +844,9 @@ void cOmbe::R0_move() {
             m_pDamageGive->m_Damage = 280;
             rot = m_Rot;
             if (irand() & 1) {
-                rot.y += 0.17453292f;
+                rot.y += RAD(10.0f);
             } else {
-                rot.y -= 0.17453292f;
+                rot.y -= RAD(10.0f);
             }
             rot.y = Adjust_theta(rot.y);
             m_pDamageGive->SetDmgGiveHitVecDir(rot);
@@ -863,9 +863,9 @@ void cOmbe::R0_move() {
             m_pDamageGive->m_Damage = 80;
             rot = m_Rot;
             if (irand() & 1) {
-                rot.y += 0.17453292f;
+                rot.y += RAD(10.0f);
             } else {
-                rot.y -= 0.17453292f;
+                rot.y -= RAD(10.0f);
             }
             rot.y = Adjust_theta(rot.y);
             m_pDamageGive->SetDmgGiveHitVecDir(rot);
@@ -882,9 +882,9 @@ void cOmbe::R0_move() {
             m_pDamageGive->m_Damage = 200;
             rot = m_Rot;
             if (irand() & 1) {
-                rot.y += 0.17453292f;
+                rot.y += RAD(10.0f);
             } else {
-                rot.y -= 0.17453292f;
+                rot.y -= RAD(10.0f);
             }
             rot.y = Adjust_theta(rot.y);
             m_pDamageGive->SetDmgGiveHitVecDir(rot);
@@ -1075,7 +1075,7 @@ void cOmbe::SetSpeed(cGameObj *pShooter, const cVec &speed, OMBE_TYPE type) {
         m_StateVec.x = 0.0f;
         m_StateVec.y = 0.0f;
         m_StateVec.z = 0.05f;
-        m_Rot.y += fRand1_1() * 0.5235988f;
+        m_Rot.y += fRand1_1() * (PI / 6.0f);
         m_Rot.y = Adjust_theta(m_Rot.y);
         break;
     case OMBE_TYPE_3:

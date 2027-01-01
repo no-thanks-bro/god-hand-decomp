@@ -67,7 +67,7 @@ void cR504::BossControlTask() {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_OPENING;
     }
     cVec pos(0.02f, 1.59f, -9.03f);
-    cVec ang(0.0f, 2.9496064f, 0.0f);
+    cVec ang(0.0f, RAD(169.0f), 0.0f);
     SaveManager()->setCheckPoint(false, &pos, &ang);
     Snd.SetBgmState(BGM_STATE_1);
     {

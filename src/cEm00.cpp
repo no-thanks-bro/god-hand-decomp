@@ -4739,7 +4739,7 @@ void cEm00::Move() {
             attachWeapon(m_pEffectWeapon, PLACE_BACK);
         }
     }
-    if (m_GotoTime > 0.0f && m_GotoTime != 999999.9f) {
+    if (m_GotoTime > 0.0f && m_GotoTime != EM00_GOTO_NO_LIMIT) {
         m_GotoTime -= m_MotionSpeed;
     }
     if (m_Hp > 0) {

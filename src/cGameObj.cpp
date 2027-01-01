@@ -12,6 +12,7 @@
 #include "range.h"
 #include "seqData.h"
 #include "turn.h"
+#include <float.h>
 #include <stl_algo.h>
 #include <stl_function.h>
 
@@ -19,7 +20,6 @@
 PATH_POINT *searchNearPoint(const cVec &pos, int check);
 PATH_LINE *searchNearLine(const cVec &pos, int check);
 
-static const f32 FLT_MAX = 3.4028235e+38f;
 
 
 inline u32 maskTest(u32 flag, u32 mask) { return flag & mask; }

@@ -80,14 +80,14 @@ void cR509::Trig7_8Task() {
     {
         cEmWrap em0(12);
         cEmWrap em1(13);
-        em0.setGoto(cVec(-9.6f, 4.86f, 56.5f), EM00_GOTO_0, 0, 999999.9f);
-        em1.setGoto(cVec(-9.6f, 4.86f, 54.5f), EM00_GOTO_0, 0, 999999.9f);
+        em0.setGoto(cVec(-9.6f, 4.86f, 56.5f), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
+        em1.setGoto(cVec(-9.6f, 4.86f, 54.5f), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     }
     while (g_SceAt.isHit(AT_EM_1, SCE_HIT_IN) != 1) {
         Sce()->sleep(1);
     }
     cEmWrap em(17);
-    em.setGoto(cVec(-25.3f, 4.86f, 55.5f), EM00_GOTO_0, 0, 999999.9f);
+    em.setGoto(cVec(-25.3f, 4.86f, 55.5f), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 

@@ -259,9 +259,9 @@ static void setNextEm() {
         g_EmSet.setEm(em0.m_No);
         g_EmSet.setEm(em1.m_No);
         g_EmSet.setEm(em2.m_No);
-        em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
-        em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
-        em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+        em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+        em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+        em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         break;
     }
     case 1: {
@@ -271,9 +271,9 @@ static void setNextEm() {
         g_EmSet.setEm(em0.m_No);
         g_EmSet.setEm(em1.m_No);
         g_EmSet.setEm(em2.m_No);
-        em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
-        em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
-        em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+        em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+        em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+        em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         break;
     }
     case 2:

@@ -485,7 +485,7 @@ static void taskCostume() {
     Sce()->endSoftEvent();
     if (costume != CoreSave.getCostumeNo()) {
         CoreSave.setCostumeNo(costume);
-        Sce()->beginRoomJumpForce(0, cVec(-49.65f, 0.25f, -55.5f), -0.57595867f, DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
+        Sce()->beginRoomJumpForce(0, cVec(-49.65f, 0.25f, -55.5f), -RAD(33.0f), DOOR_JUMP::KIND_DIRECT, DOOR_FADE_BLACK, 0);
         g_SceAt.SetDisable(AT_COSTUME);
     }
     CoreSave.SetOliviaCostumeNo(olivia);

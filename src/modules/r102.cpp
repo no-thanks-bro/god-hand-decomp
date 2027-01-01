@@ -150,7 +150,7 @@ void R102Init() {
     if (pObj) {
         pObj->Initialize();
         pObj->m_pPos->set(24.81f, 0.0f, -1.51f);
-        pObj->m_Rot.set(0.0f, 1.9198622f, 0.0f);
+        pObj->m_Rot.set(0.0f, RAD(110.0f), 0.0f);
     }
     cOmBase *barrel = objbaseArray.SearchOM("om046");
     if (barrel) {
@@ -330,8 +330,8 @@ static void taskGate() {
     g_EmSet.setEm(em3.m_No);
     Room()->m_EmNum++;
     g_EmSet.setEm(em4.m_No);
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     Sce()->exit();
@@ -346,7 +346,7 @@ static void taskEma() {
             Sce()->endMess();
             getCockpit()->m_Item.m_IsTicketNum2 = 0;
             g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_EMA_HEALED;
-            Event.playStartWait(28);
+            Event.playStartWait(0x1C);
             cEmWrap ema(EM_EMA);
             g_EmManage.CreateItem(ema.getPos(), (eObjId)(OBJ_ID_ITEM_GOD_REEL + COMMAND_DRAGON_KICK), 0);
             g_RoomSave.setEmDeadFlag(EM_EMA);
@@ -400,7 +400,7 @@ static void taskDoor(void *arg) {
     if (gate && gate->getParts(2)) {
         if (isOpen == 1) {
             while (1) {
-                gate->getParts(2)->m_Rot.x += -0.34906584f;
+                gate->getParts(2)->m_Rot.x += -RAD(20.0f);
                 if (gate->getParts(2)->m_Rot.x < -PI / 2.0f) {
                     break;
                 }
@@ -409,7 +409,7 @@ static void taskDoor(void *arg) {
             gate->getParts(2)->m_Rot.x = -PI / 2.0f;
         } else {
             while (1) {
-                gate->getParts(2)->m_Rot.x += 0.34906584f;
+                gate->getParts(2)->m_Rot.x += RAD(20.0f);
                 if (gate->getParts(2)->m_Rot.x > 0.0f) {
                     break;
                 }
@@ -432,7 +432,7 @@ static void taskThief() {
     int muteki = Sce()->taskExec((void *)taskMuteki, (void *)EM_THIEF, -1);
     cVec pos;
     g_SceAt.getCenterPos(AT_THIEF_GATE, pos);
-    em.setGoto(pos, EM00_GOTO_0, 1, 999999.9f);
+    em.setGoto(pos, EM00_GOTO_0, 1, EM00_GOTO_NO_LIMIT);
     em.setScrCollEnable(false);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
@@ -443,7 +443,7 @@ static void taskThief() {
     while (!em.ckGoto()) {
         Sce()->sleep(1);
     }
-    Sce()->taskExec((void *)taskDoor, (void *)0, -1);
+    Sce()->taskExec((void *)taskDoor, 0, -1);
     Sce()->m_Task.m_pWork[muteki].kill();
     em.setLockOff(false);
     moveThief();
@@ -486,7 +486,7 @@ static void moveThief() {
     g_EmSet.updateSetDataFlag(EM_THIEF, 0);
     cVec pos;
     g_SceAt.getCenterPos(AT_THIEF_0, pos);
-    em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
+    em.setGoto(pos, EM00_GOTO_11, 1, EM00_GOTO_NO_LIMIT);
     while (g_SceAt.isHit(AT_THIEF_GO_0, SCE_HIT_IN) != 1) {
         if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_THIEF_GO_0)) {
             Sce()->sleep(1);
@@ -496,7 +496,7 @@ static void moveThief() {
     }
     em.setScrCollEnable(true);
     g_SceAt.getCenterPos(AT_THIEF_1, pos);
-    em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
+    em.setGoto(pos, EM00_GOTO_11, 1, EM00_GOTO_NO_LIMIT);
     while (g_SceAt.isHit(AT_THIEF_GO_1, SCE_HIT_IN) != 1) {
         if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_THIEF_GO_1)) {
             Sce()->sleep(1);
@@ -505,12 +505,12 @@ static void moveThief() {
         }
     }
     g_SceAt.getCenterPos(AT_THIEF_BARREL, pos);
-    em.setGoto(pos, EM00_GOTO_0, 1, 999999.9f);
+    em.setGoto(pos, EM00_GOTO_0, 1, EM00_GOTO_NO_LIMIT);
     while (!em.ckGoto() && Sce()->isOmBreak("om046") != 1) {
         Sce()->sleep(1);
     }
     g_SceAt.getCenterPos(AT_THIEF_2, pos);
-    em.setGoto(pos, EM00_GOTO_10, 1, 999999.9f);
+    em.setGoto(pos, EM00_GOTO_10, 1, EM00_GOTO_NO_LIMIT);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
     }
@@ -522,12 +522,12 @@ static void moveThief() {
         g_EmSet.setEm(em1.m_No);
         Room()->m_EmNum++;
         g_SceAt.getCenterPos(AT_THIEF_WAY_0, pos);
-        em.setGoto(pos, EM00_GOTO_0, 1, 999999.9f);
+        em.setGoto(pos, EM00_GOTO_0, 1, EM00_GOTO_NO_LIMIT);
         while (!em.ckGoto()) {
             Sce()->sleep(1);
         }
         g_SceAt.getCenterPos(AT_THIEF_WAY_1, pos);
-        em.setGoto(pos, EM00_GOTO_0, 1, 999999.9f);
+        em.setGoto(pos, EM00_GOTO_0, 1, EM00_GOTO_NO_LIMIT);
         while (!em.ckGoto()) {
             Sce()->sleep(1);
         }
@@ -540,7 +540,7 @@ static void moveThief() {
         Room()->m_EmNum++;
     }
     g_SceAt.getCenterPos(AT_THIEF_3, pos);
-    em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
+    em.setGoto(pos, EM00_GOTO_11, 1, EM00_GOTO_NO_LIMIT);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
     }
@@ -548,7 +548,7 @@ static void moveThief() {
         Sce()->sleep(1);
     }
     g_SceAt.getCenterPos(AT_THIEF_END, pos);
-    em.setGoto(pos, EM00_GOTO_11, 1, 999999.9f);
+    em.setGoto(pos, EM00_GOTO_11, 1, EM00_GOTO_NO_LIMIT);
     while (!em.ckGoto()) {
         Sce()->sleep(1);
     }
@@ -591,7 +591,7 @@ static void taskMuteki(void *arg) {
 }
 
 /* GUESS: the name */
-inline bool isInFront(const cVec &pos, f32 angY, const cVec &dest) { return Dest_ck(pos.v, angY, dest.v, 0.12217305f); }
+inline bool isInFront(const cVec &pos, f32 angY, const cVec &dest) { return Dest_ck(pos.v, angY, dest.v, RAD(7.0f)); }
 
 /* the battle begins when the player sees the enemies or is near them */
 static void taskFirst() {
@@ -635,7 +635,7 @@ static void taskFirst() {
         pOm->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
     if (!bitCk(Sys.m_Flag58c, cSys::FLAG58C_NO_ROOM_SCENE)) {
-        Event.playStartWait(27);
+        Event.playStartWait(0x1B);
     }
     pOm = objbaseArray.SearchOM("om099");
     if (pOm) {
@@ -670,10 +670,10 @@ static void taskAmbushBack() {
     cVec pos;
     g_SceAt.getCenterPos(AT_AMBUSH_GOTO, pos);
     cEmWrap em0(23);
-    em0.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     cEmWrap em1(7);
     Sce()->sleep(30);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 
@@ -695,13 +695,13 @@ static void taskAmbush() {
     cEmWrap em0(23);
     g_EmSet.setEm(em0.m_No);
     Room()->m_EmNum++;
-    em0.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     cEmWrap em1(7);
     em1.StartAction();
     em1.setLockOff(false);
     g_EmSet.updateSetDataPos(7, cVec(-11.7f, 0.1f, -4.88f));
     Sce()->sleep(30);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 
@@ -718,8 +718,8 @@ static void taskEmAdd() {
     Room()->m_EmNum++;
     g_EmSet.setEm(em1.m_No);
     Room()->m_EmNum++;
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 

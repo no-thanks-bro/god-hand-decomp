@@ -56,7 +56,7 @@ void R503PreInit() {
     RestoreBrokenOm(0x501);
     cMatrix mtx;
     cVec pos(-17.73f, 0.0f, -91.1f);
-    cVec rot(0.0f, 0.5235988f, 0.0f);
+    cVec rot(0.0f, PI / 6.0f, 0.0f);
     cVec scale(*(const cVec *)V1111);
     MtxInitCoord(mtx, pos, rot, scale, 0);
     CoreSave.translateSaveItem(0x503, 0x501, mtx);
@@ -124,17 +124,17 @@ void cR503::Trig2Task() {
         g_EmSet.updateSetDataPos(4, pos[2]);
         g_EmSet.updateSetDataFlag(4, 0);
         em4.SetKeepPos(pos[2]);
-        em4.setGoto(pos[2], EM00_GOTO_4, 0, 999999.9f);
+        em4.setGoto(pos[2], EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep(12);
         g_EmSet.updateSetDataPos(3, pos[1]);
         g_EmSet.updateSetDataFlag(3, 0);
         em3.SetKeepPos(pos[1]);
-        em3.setGoto(pos[1], EM00_GOTO_4, 0, 999999.9f);
+        em3.setGoto(pos[1], EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
         Sce()->sleep(12);
         g_EmSet.updateSetDataPos(5, pos[3]);
         g_EmSet.updateSetDataFlag(5, 0);
         em5.SetKeepPos(pos[3]);
-        em5.setGoto(pos[3], EM00_GOTO_4, 0, 999999.9f);
+        em5.setGoto(pos[3], EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
         Sce()->waitCam();
         Sce()->endSoftEvent();
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_ENEMIES;
@@ -164,8 +164,8 @@ void cR503::Trig6Task() {
     }
     cEmWrap em0(0);
     cEmWrap em1(1);
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     em0.SetKeepPos(cVec(-22.75f, 1.87f, -57.19f));
     em1.SetKeepPos(cVec(-21.78f, 1.87f, -58.29f));
     Sce()->exit();
@@ -177,7 +177,7 @@ void cR503::KeyTask() {
     }
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CHECK_POINT;
     cVec pos(-53.35f, 7.21f, -30.07f);
-    cVec rot(0.0f, 1.8675023f, 0.0f);
+    cVec rot(0.0f, RAD(107.0f), 0.0f);
     SaveManager()->setCheckPoint(true, &pos, &rot);
     Sce()->exit();
 }

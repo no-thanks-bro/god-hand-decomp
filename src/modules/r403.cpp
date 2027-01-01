@@ -79,8 +79,8 @@ void cR403::checkBattle() {
     em0.setDropItem(OBJ_ID_ITEM_GOLD_200);
     em1.setDropItem(OBJ_ID_ITEM_GOLD_500);
     em2.setDropItem(OBJ_ID_ITEM_GOLD_1000);
-    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
     displayScrollLayer(LAYER_BATTLE, true);
     f32 alpha = 0.1f;
     do {

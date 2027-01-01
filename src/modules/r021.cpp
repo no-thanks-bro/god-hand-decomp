@@ -833,27 +833,27 @@ void cR021::setEventJump() {
     CoreSave.setClearStage(Sys.m_LastStage);
     switch (Sys.m_LastStage) {
     case 1:
-        Event.setReserveEvent(7, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(0x07, ROOM_RESULT, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 2:
-        Event.setReserveEvent(17, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(0x11, ROOM_RESULT, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 3:
-        Event.setReserveEvent(21, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(0x15, ROOM_RESULT, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 4:
-        Event.setReserveEvent(25, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(0x19, ROOM_RESULT, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 5:
-        Event.setReserveEvent(35, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(0x23, ROOM_RESULT, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     case 6:
-        Event.setReserveEvent(39, ROOM_RESULT, ZeroVec, 0.0f);
+        Event.setReserveEvent(0x27, ROOM_RESULT, ZeroVec, 0.0f);
         Event.beginReserveEventJump(ROOM_EVENT, 0);
         break;
     default:
@@ -870,27 +870,27 @@ void cR021::setInnEventJump() {
 
     switch (room >> 8) {
     case 2:
-        Event.setReserveEvent(8, room, pos, angY);
+        Event.setReserveEvent(0x08, room, pos, angY);
         pJump->m_RoomNo = 3;
         break;
     case 3:
-        Event.setReserveEvent(18, room, pos, angY);
+        Event.setReserveEvent(0x12, room, pos, angY);
         pJump->m_RoomNo = 3;
         break;
     case 4:
-        Event.setReserveEvent(22, room, pos, angY);
+        Event.setReserveEvent(0x16, room, pos, angY);
         pJump->m_RoomNo = 4;
         break;
     case 5:
-        Event.setReserveEvent(32, room, pos, angY);
+        Event.setReserveEvent(0x20, room, pos, angY);
         pJump->m_RoomNo = 8;
         break;
     case 6:
-        Event.setReserveEvent(36, room, pos, angY);
+        Event.setReserveEvent(0x24, room, pos, angY);
         pJump->m_RoomNo = 4;
         break;
     case 7:
-        Event.setReserveEvent(40, room, pos, angY);
+        Event.setReserveEvent(0x28, room, pos, angY);
         pJump->m_RoomNo = 4;
         break;
     }

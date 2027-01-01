@@ -216,7 +216,7 @@ static void taskLastEm() {
     {
         cVec pos(-0.07f, -6.2f, -168.2f);
         if (!em.CkActive()) {
-            em.setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+            em.setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
     }
     bool isGodUsed = false;
@@ -273,7 +273,7 @@ static void taskAddEm() {
     for (u32 i = 0; i < 3; i++) {
         g_EmSet.setEm(ems[i].m_No);
         ems[i].setSuspend(false);
-        ems[i].setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+        ems[i].setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     }
     Sce()->setCam("A05");
     Sce()->waitCam();

@@ -17,7 +17,7 @@ cDoor Door;
 
 /* where the player stands in the casino, by the place that was chosen on the map */
 cVec CasinoPos[2] = { cVec(0.66f, 0.01f, -52.4f), cVec(-48.0f, 0.25f, -57.3f) };
-f32 CasinoAng[2] = { -3.1241393f, -1.3264502f };
+f32 CasinoAng[2] = { -RAD(179.0f), -RAD(76.0f) };
 
 void cDoor::systemInit() {
 }
@@ -260,7 +260,7 @@ void cDoor::setCasinoJumpPoint(u16 room, u8 no) {
         m_CasinoJump.m_Pos[0] = pPos->x;
         m_CasinoJump.m_Pos[1] = pPos->y;
         m_CasinoJump.m_Pos[2] = pPos->z;
-        if (pPos->angY < -3.1415927f || pPos->angY > 3.1415927f) {
+        if (pPos->angY < -PI || pPos->angY > PI) {
             m_CasinoJump.m_AngY = RAD(pPos->angY);
         } else {
             m_CasinoJump.m_AngY = pPos->angY;

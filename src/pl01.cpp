@@ -31,10 +31,10 @@ static u8 Cloth0Link[] = {
     36, 37, 38, 39, 40, 31, 32, 33, 34, 35
 };
 static f32 Cloth0AngleLimit[] = {
-    0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f, 0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f,
-    0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f, 0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f,
-    0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f, 0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f,
-    0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f, 0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f), RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f), RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f), RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f), RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f)
 };
 static f32 Cloth0WindPhase[] = {
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
@@ -84,9 +84,9 @@ static u8 Cloth2Link[] = {
     0xFF, 0xFF, 21, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
 };
 static f32 Cloth2AngleLimit[] = {
-    0.5235988f, 0.6981317f, 0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 0.5235988f, 0.6981317f,
-    0.5235988f, 0.6981317f, 0.87266463f, 0.87266463f, 0.5235988f, 0.6981317f, 0.5235988f, 0.6981317f,
-    0.87266463f, 1.0471976f, 0.5235988f, 0.6981317f, 0.5235988f, 0.6981317f, 0.87266463f, 0.87266463f
+    RAD(30.0f), RAD(40.0f), RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(30.0f), RAD(40.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(50.0f), RAD(30.0f), RAD(40.0f), RAD(30.0f), RAD(40.0f),
+    RAD(50.0f), RAD(60.0f), RAD(30.0f), RAD(40.0f), RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(50.0f)
 };
 static f32 Cloth2WindPhase[] = {
     0.0f, 0.0f, 0.4f, 0.4f, 0.4f, 0.4f, 0.8f, 0.8f,
@@ -143,10 +143,10 @@ static u8 Cloth4Link2[] = {
     0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
 };
 static f32 Cloth4AngleLimit[] = {
-    0.17453292f, 0.5235988f, 0.87266463f, 0.17453292f, 0.5235988f, 0.87266463f, 0.17453292f, 0.5235988f, 0.87266463f,
-    0.17453292f, 0.5235988f, 0.87266463f, 0.17453292f, 0.5235988f, 0.87266463f, 0.17453292f, 0.5235988f, 0.87266463f,
-    0.17453292f, 0.5235988f, 0.87266463f, 0.17453292f, 0.5235988f, 0.87266463f, 0.17453292f, 0.5235988f, 0.87266463f,
-    0.17453292f, 0.5235988f, 0.87266463f, 0.17453292f, 0.5235988f, 0.87266463f
+    RAD(10.0f), RAD(30.0f), RAD(50.0f), RAD(10.0f), RAD(30.0f), RAD(50.0f), RAD(10.0f), RAD(30.0f), RAD(50.0f),
+    RAD(10.0f), RAD(30.0f), RAD(50.0f), RAD(10.0f), RAD(30.0f), RAD(50.0f), RAD(10.0f), RAD(30.0f), RAD(50.0f),
+    RAD(10.0f), RAD(30.0f), RAD(50.0f), RAD(10.0f), RAD(30.0f), RAD(50.0f), RAD(10.0f), RAD(30.0f), RAD(50.0f),
+    RAD(10.0f), RAD(30.0f), RAD(50.0f), RAD(10.0f), RAD(30.0f), RAD(50.0f)
 };
 static f32 Cloth4WindPhase[] = {
     0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 2.0f, 2.0f,
@@ -187,8 +187,8 @@ static u8 Cloth6Link[] = {
     16, 17, 18, 19, 20, 11, 12, 13, 14, 15
 };
 static f32 Cloth6AngleLimit[] = {
-    0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f, 0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f,
-    0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f, 0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f, 1.0471976f
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f), RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f), RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f), RAD(60.0f)
 };
 static f32 Cloth6WindPhase[] = {
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
@@ -347,7 +347,7 @@ void pl01::initCloth() {
         m_Cloth.m_ppParts = 0;
         m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR;
         m_Cloth.m_Wind = cVec(0.0f, 0.0f, 0.0f);
-        m_Cloth.m_WindAngSpeed = 1.0471976f;
+        m_Cloth.m_WindAngSpeed = PI / 3.0f;
         ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
         break;
     case 2:
@@ -377,7 +377,7 @@ void pl01::initCloth() {
         m_Cloth.m_ppParts = 0;
         m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR;
         m_Cloth.m_Wind = cVec(0.0f, 0.0f, 0.0f);
-        m_Cloth.m_WindAngSpeed = 1.0471976f;
+        m_Cloth.m_WindAngSpeed = PI / 3.0f;
         ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
         break;
     case 4:
@@ -407,7 +407,7 @@ void pl01::initCloth() {
         m_Cloth.m_ppParts = 0;
         m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR;
         m_Cloth.m_Wind = cVec(0.0f, 0.0f, 0.0f);
-        m_Cloth.m_WindAngSpeed = 1.0471976f;
+        m_Cloth.m_WindAngSpeed = PI / 3.0f;
         ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
         break;
     case 6:
@@ -437,7 +437,7 @@ void pl01::initCloth() {
         m_Cloth.m_ppParts = 0;
         m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR;
         m_Cloth.m_Wind = cVec(0.0f, 0.0f, 0.0f);
-        m_Cloth.m_WindAngSpeed = 1.0471976f;
+        m_Cloth.m_WindAngSpeed = PI / 3.0f;
         ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
         break;
     }

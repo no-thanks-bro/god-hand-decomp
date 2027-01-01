@@ -102,7 +102,7 @@ void cR803::checkBattle() {
     while (1) {
         if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_LEADER_COMES) && (em1.isDead() == 1 || em2.isDead() == 1)) {
             bitOn(Sys.m_RoomWorkFlag, WORK_FLAG_LEADER_COMES);
-            boss.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, 999999.9f);
+            boss.setGoto(*Getplayer()->getPos(), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
         }
         if (!Room()->getEmNum()) {
             break;

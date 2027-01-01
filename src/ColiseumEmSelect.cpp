@@ -244,19 +244,19 @@ void ColiseumEmSelect::MoveStart() {
             switch (m_Entry.m_RoomNo) {
             case 0x4F:
             default:
-                Sce()->beginRoomJump(0x4F, cVec(3.6f, 0.0f, 0.6f), -1.5882496f, 0, 0x80000000, 1);
+                Sce()->beginRoomJump(0x4F, cVec(3.6f, 0.0f, 0.6f), -RAD(91.0f), 0, 0x80000000, 1);
                 break;
             case 0x40:
-                Sce()->beginRoomJump(0x40, cVec(0.3f, 1.0f, 3.8f), -3.1415927f, 0, 0x80000000, 1);
+                Sce()->beginRoomJump(0x40, cVec(0.3f, 1.0f, 3.8f), -PI, 0, 0x80000000, 1);
                 break;
             case 0x41:
-                Sce()->beginRoomJump(0x41, cVec(0.0f, 1.0f, 3.5f), 3.1415927f, 0, 0x80000000, 1);
+                Sce()->beginRoomJump(0x41, cVec(0.0f, 1.0f, 3.5f), PI, 0, 0x80000000, 1);
                 break;
             case 0x42:
-                Sce()->beginRoomJump(0x42, cVec(0.0f, 1.0f, 3.5f), 3.1415927f, 0, 0x80000000, 1);
+                Sce()->beginRoomJump(0x42, cVec(0.0f, 1.0f, 3.5f), PI, 0, 0x80000000, 1);
                 break;
             case 0x4E:
-                Sce()->beginRoomJump(0x4E, cVec(-3.0f, 0.0f, 8.4f), -3.1415927f, 0, 0x80000000, 1);
+                Sce()->beginRoomJump(0x4E, cVec(-3.0f, 0.0f, 8.4f), -PI, 0, 0x80000000, 1);
                 break;
             }
             m_Step++;

@@ -125,7 +125,7 @@ static void taskLockedDoor() {
 /* the way out: a scene is played in another room */
 static void taskScene() {
     Event.playStartWait(0x1E);
-    Event.setReserveEvent(3, 0x203, cVec(0.06f, 0.02f, 14.46f), 3.1241393f);
+    Event.setReserveEvent(0x03, 0x203, cVec(0.06f, 0.02f, 14.46f), RAD(179.0f));
     Event.setReserveEventSaveEnable2();
     Event.beginReserveEventJump(0x110, 0);
     Sce()->exit();

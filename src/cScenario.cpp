@@ -527,47 +527,47 @@ void cScenario::beginExtraGame(u16 room, const cVec &pos, f32 angY) {
     case 0x105:
         jumpPos.set(0.0f, 1.05f, 5.5f);
         room = 0x42;
-        angY = 3.1415927f;
+        angY = PI;
         break;
     case 0x102:
         jumpPos.set(4.8f, 1.6f, 0.0f);
         room = 0x44;
-        angY = -1.5707964f;
+        angY = -PI / 2.0f;
         break;
     case 0x300:
         jumpPos.set(0.0f, 0.0f, 2.0f);
         room = 0x41;
-        angY = 3.1415927f;
+        angY = PI;
         break;
     case 0x404:
         jumpPos.set(4.8f, 1.6f, 0.0f);
         room = 0x4C;
-        angY = -1.5707964f;
+        angY = -PI / 2.0f;
         break;
     case 0x503:
         jumpPos.set(0.0f, 1.6f, 5.5f);
         room = 0x43;
-        angY = 3.1415927f;
+        angY = PI;
         break;
     case 0x607:
         jumpPos.set(0.0f, 1.05f, 5.5f);
         room = 0x40;
-        angY = 3.1415927f;
+        angY = PI;
         break;
     case 0x701:
         jumpPos.set(4.8f, 1.6f, 0.0f);
         room = 0x4D;
-        angY = -1.5707964f;
+        angY = -PI / 2.0f;
         break;
     case 0x204:
         jumpPos.set(0.0f, 41.66f, 5.0f);
         room = 0x45;
-        angY = 3.1415927f;
+        angY = PI;
         break;
     case 0x802:
         jumpPos.set(0.0f, 41.66f, 5.0f);
         room = 0x45;
-        angY = 3.1415927f;
+        angY = PI;
         break;
     }
     beginRoomJump(room, jumpPos, angY, 0, 0, 1);
@@ -613,7 +613,7 @@ void cScenario::beginKurohukuBattle() {
     cVec pos(4.2f, 0.0f, -44.2f);
     Sce()->m_BackRoomNo = 0;
     Sce()->m_BackPos = pos;
-    Sce()->m_BackAngY = -1.5707964f;
+    Sce()->m_BackAngY = -PI / 2.0f;
     SaveManager()->setCheckPoint(false, 0, 0);
     bitOn(Sys.m_Flag584, cSys::FLAG584_BATTLE_GAME);
     Sce()->beginRoomJump(0x4F, cVec(0.0f, 0.0f, 0.0f), 0.0f, 0, 0x80000000, 1);

@@ -215,7 +215,7 @@ static void taskBattle1() {
     for (int i = 0; i < 2; i++) {
         if (!first[i].CkActive()) {
             first[i].StartAction();
-            first[i].setGoto(first[i].getPos(), EM00_GOTO_2, 0, 999999.9f);
+            first[i].setGoto(first[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
     }
     while (1) {
@@ -241,7 +241,7 @@ static void taskBattle1() {
     for (u32 i = 0; i < 2; i++) {
         second[i].setSuspend(false);
         g_EmSet.setEm(second[i].getNo());
-        second[i].setGoto(second[i].getPos(), EM00_GOTO_2, 0, 999999.9f);
+        second[i].setGoto(second[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     }
     for (u32 i = 0; i < 4; i++) {
         others[i].setSuspend(false);
@@ -334,7 +334,7 @@ static void taskBattle2() {
             Sce()->sleep(1);
         }
         if (!ems[i].CkActive() && !ems[i].isDead()) {
-            ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, 999999.9f);
+            ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             ems[i].setLockOff(false);
         }
         switch (CoreSave.getGameLevel()) {
@@ -386,7 +386,7 @@ static void taskStartLeader() {
         if (em.CkActive() || bitCk(&Sys.m_RoomWorkFlag, BIT_BATTLE_2_END) || g_SceAt.isHit(AT_LEADER, SCE_HIT_IN)) {
             if (!em.CkActive()) {
                 em.StartAction();
-                em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+                em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             }
             break;
         }
@@ -440,7 +440,7 @@ static void taskLiftBattle() {
         for (u32 i = 0; i < 6; i++) {
             g_EmSet.setEm(ems[i].getNo());
             ems[i].setSuspend(false);
-            ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, 999999.9f);
+            ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
         Sce()->setCam("A02");
         Sce()->waitCam();

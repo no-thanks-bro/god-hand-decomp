@@ -263,8 +263,8 @@ void SdeVoiceLongPan(SDE_VOICE *voice) {
                 Sde_player[voice->m_No].setPan(0, i);
             }
         } else if (srd) {
-            float x = -cosf(voice->m_SrdDir * 3.1415927f / 180.0f) * cAdx::POS_MAX;
-            float y = -sinf(voice->m_SrdDir * 3.1415927f / 180.0f) * cAdx::POS_MAX;
+            float x = -cosf(voice->m_SrdDir * PI / 180.0f) * cAdx::POS_MAX;
+            float y = -sinf(voice->m_SrdDir * PI / 180.0f) * cAdx::POS_MAX;
 
             Sde_player[voice->m_No].setPos((int)x, (int)y);
         } else if (num >= 2) {

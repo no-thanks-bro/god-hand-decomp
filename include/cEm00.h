@@ -42,6 +42,7 @@ enum EM00_GOTO_TYPE {
     EM00_GOTO_PL_SIDE = 14, /* a place beside or in front of the player */
     EM00_GOTO_15 = 15
 };
+#define EM00_GOTO_NO_LIMIT 999999.9f /* the time of setGoto: until it is there */
 
 /* which movement of the player it asks for; the values are not known yet */
 enum EM00_PLMOT_TYPE {

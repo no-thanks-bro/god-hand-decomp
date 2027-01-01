@@ -89,7 +89,7 @@ static void startEvent3A() {
     setKeyItem();
     Sce()->taskExec(checkDance, -1);
     cVec pos(89.3f, 3.0f, -37.6f);
-    cVec ang(0.0f, -2.9496064f, 0.0f);
+    cVec ang(0.0f, -RAD(169.0f), 0.0f);
     SaveManager()->setCheckPoint(false, &pos, &ang);
     Sce()->exit();
 }
@@ -110,7 +110,7 @@ static void checkDance() {
     cVec pos = boss.getPos();
     cVec rot = boss.getRot();
     cVec camPos(83.4f, 3.0f, -50.7f);
-    boss.setPos(camPos, 0.34906584f);
+    boss.setPos(camPos, RAD(20.0f));
     Sce()->setCam("A00");
     Sce()->waitCam();
     cEmWrap em1(1);

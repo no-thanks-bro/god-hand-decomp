@@ -160,7 +160,7 @@ static void checkTrap() {
         boss.setSuspend(false);
         cVec pos;
         g_SceAt.getCenterPos(AT_TRAP_BOSS, pos);
-        boss.setPos(pos, -1.5707964f);
+        boss.setPos(pos, -PI / 2.0f);
         bossEm->setR302Switch();
         Sce()->setCam("A00");
         Sce()->waitCam();

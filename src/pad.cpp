@@ -445,13 +445,13 @@ int classPAD_WORK::setTurn(KEY_INFO *pKey) {
     pKey->m_Turn = 0;
     if (pKey->m_Lx != 0 || pKey->m_Ly != 0) {
         f32 angle = Diff_theta(pKey->m_AngleOld, pKey->m_Angle);
-        if (angle > 0.7853982f || angle < -0.7853982f) {
+        if (angle > PI / 4.0f || angle < -PI / 4.0f) {
             pKey->m_Turn += 2;
         }
-        if (angle > 1.5707964f || angle < -1.5707964f) {
+        if (angle > PI / 2.0f || angle < -PI / 2.0f) {
             pKey->m_Turn += 2;
         }
-        if (angle > 2.3561945f || angle < -2.3561945f) {
+        if (angle > RAD(135.0f) || angle < -RAD(135.0f)) {
             pKey->m_Turn += 4;
         }
     }

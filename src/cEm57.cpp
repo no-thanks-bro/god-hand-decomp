@@ -19,14 +19,14 @@ static u8 ClothLink[] = {
     0xFF, 0xFF
 };
 static f32 ClothAngleLimit[] = {
-    0.5235988f, 0.6981317f,
-    0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f,
-    0.5235988f, 0.6981317f,
-    0.5235988f, 0.6981317f, 0.87266463f,
-    0.5235988f, 0.6981317f,
-    0.5235988f, 0.6981317f, 0.87266463f, 1.0471976f,
-    0.5235988f, 0.6981317f,
-    0.5235988f, 0.6981317f, 0.87266463f
+    RAD(30.0f), RAD(40.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f),
+    RAD(30.0f), RAD(40.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f),
+    RAD(30.0f), RAD(40.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f), RAD(60.0f),
+    RAD(30.0f), RAD(40.0f),
+    RAD(30.0f), RAD(40.0f), RAD(50.0f)
 };
 static f32 ClothWindPhase[] = {
     0.0f, 0.0f,
@@ -177,7 +177,7 @@ void cEm57::initCloth() {
     m_Cloth.m_ppParts = 0;
     m_Cloth.m_Flag = CLOTH_INFO::NO_FLOOR;
     m_Cloth.m_Wind = cVec(0.0f, 0.0f, 0.0f);
-    m_Cloth.m_WindAngSpeed = 1.0471976f;
+    m_Cloth.m_WindAngSpeed = PI / 3.0f;
     ClothInit(this, &m_Cloth, m_Pen, 0.1f, 0.0f);
 }
 

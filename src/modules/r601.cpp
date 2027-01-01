@@ -214,12 +214,12 @@ static void taskEm() {
         cEmWrap ems[] = {5, 6, 7};
         for (int i = 0; i < 2; i++) {
             if (!ems[i].CkActive()) {
-                ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, 999999.9f);
+                ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             }
         }
         waitEmDead(ems, 2);
         if (!ems[2].CkActive()) {
-            ems[2].setGoto(ems[2].getPos(), EM00_GOTO_2, 0, 999999.9f);
+            ems[2].setGoto(ems[2].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
         waitEmDead(ems, 3);
     }
@@ -233,7 +233,7 @@ static void taskEm() {
             for (int i = 0; i < 2; i++) {
                 if (!ems[i].CkActive()) {
                     ems[i].setSuspend(false);
-                    ems[i].setGoto(cVec(-70.98f, -146.47f, 29.15f), EM00_GOTO_3, 0, 999999.9f);
+                    ems[i].setGoto(cVec(-70.98f, -146.47f, 29.15f), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
                 }
             }
             Sce()->waitCam();
@@ -243,16 +243,16 @@ static void taskEm() {
             for (int i = 0; i < 2; i++) {
                 if (!ems[i].CkActive()) {
                     ems[i].setSuspend(false);
-                    ems[i].setGoto(cVec(-70.98f, -146.47f, 29.15f), EM00_GOTO_3, 0, 999999.9f);
+                    ems[i].setGoto(cVec(-70.98f, -146.47f, 29.15f), EM00_GOTO_3, 0, EM00_GOTO_NO_LIMIT);
                 }
             }
         }
         waitEmDead(ems, 2);
         if (!ems[2].CkActive()) {
-            ems[2].setGoto(ems[2].getPos(), EM00_GOTO_2, 0, 999999.9f);
+            ems[2].setGoto(ems[2].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
         if (!ems[3].CkActive()) {
-            ems[3].setGoto(ems[3].getPos(), EM00_GOTO_2, 0, 999999.9f);
+            ems[3].setGoto(ems[3].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
         waitEmDead(ems, 4);
     }
@@ -277,7 +277,7 @@ static void taskEm() {
             for (u32 i = 0; i < 3; i++) {
                 ems[i].setSuspend(false);
                 g_EmSet.setEm(ems[i].getNo());
-                ems[i].setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+                ems[i].setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             }
             Sce()->setCam("A02");
             Sce()->waitCam();
@@ -303,7 +303,7 @@ static void taskEm() {
             for (int i = 0; i < emNum; i++) {
                 g_EmSet.setEm(ems[i].getNo());
                 ems[i].setSuspend(false);
-                ems[i].setGoto(pos, EM00_GOTO_2, 0, 999999.9f);
+                ems[i].setGoto(pos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             }
             Sce()->setCam("A02");
             Sce()->waitCam();
@@ -325,7 +325,7 @@ static void taskEm() {
         cEmWrap ems[] = {0, 1};
         for (u32 i = 0; i < 2; i++) {
             ems[i].StartAction();
-            ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, 999999.9f);
+            ems[i].setGoto(ems[i].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
     }
     bitOn(Sys.m_RoomWorkFlag, BIT_BOSS);
@@ -402,7 +402,7 @@ static void taskBattle() {
         cEmWrap ems[] = {0, 1};
         for (u32 i = 0; i < 2; i++) {
             if (!ems[i].CkActive()) {
-                ems[i].setGoto(ems[i].getPos(), EM00_GOTO_6, 0, 999999.9f);
+                ems[i].setGoto(ems[i].getPos(), EM00_GOTO_6, 0, EM00_GOTO_NO_LIMIT);
             }
         }
     }
@@ -503,7 +503,7 @@ static void taskWheel() {
             cEmWrap em(i + 2);
             cVec pos;
             cVec way(ofs);
-            f32 angY = (f32)i * 2.0943952f - PI;
+            f32 angY = (f32)i * RAD(120.0f) - PI;
             if (!em.isDead()) {
                 angY = Adjust_theta(angY + ang.y);
                 VecRotY(way, way, angY);

@@ -404,7 +404,7 @@ static void taskBoss() {
     }
     if (!bitCk(&Sys.m_RoomWorkFlag, WORK_FLAG_BOSS_AGAIN)) {
         Sce()->waitEventStartOk();
-        Event.playStartWait(123);
+        Event.playStartWait(0x7B);
     } else {
         cOmBase *pillar = objbaseArray.SearchOM(PillarName[no]);
         if (pillar) {

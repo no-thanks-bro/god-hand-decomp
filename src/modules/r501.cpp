@@ -244,7 +244,7 @@ public:
             break;
         case STATE_FALL:
             m_Pos.y -= 0.4f;
-            m_RotZ = fpuFraction(m_RotZ + 0.08726646f);
+            m_RotZ = fpuFraction(m_RotZ + RAD(5.0f));
             if (m_Pos.y <= 0.0f) {
                 SetEffectPos(eEffDataType_Core, eEffId_55, 0, WorldPosition(), 2.0f, -1);
                 Snd.SeCall(SE_BLK_ROOM, SE_SPLASH, -1, -1, 0, 0);
@@ -746,7 +746,7 @@ public:
 
 /* where the player goes on for the fight with the bosses */
 static cVec BossRoomPos = cVec(-2.09f, 1.49f, 2.42f);
-static cVec BossRoomAng = cVec(0.0f, 0.15707964f, 0.0f);
+static cVec BossRoomAng = cVec(0.0f, RAD(9.0f), 0.0f);
 
 class cR501 {
 public:
@@ -1548,7 +1548,7 @@ void cR501::CannonTask(cR501 *pRoom) {
         pRoom->m_IsCannonEnd = 1;
         return;
     }
-    lever->setOpenCloseRot(0.17453292f, -PI / 2.0f);
+    lever->setOpenCloseRot(RAD(10.0f), -PI / 2.0f);
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BOSS)) {
         while (!lever->isOpen()) {
             Sce()->sleep(1);
@@ -1579,7 +1579,7 @@ void cR501::EventTask(cR501 *pRoom) {
         Sce()->startSoftEvent(SOFT_EVENT_PLAY);
         bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SAIL);
         bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SWING);
-        Event.playStart(90);
+        Event.playStart(0x5A);
         while (Event.isPlay()) {
             if (isEventRunning()) {
                 pRoom->moveScrollEvent();
@@ -1609,10 +1609,10 @@ void cR501::MakeBoss2() {
     g_EmSet.setEm(em1.m_No);
     g_EmSet.setEm(em2.m_No);
     g_EmSet.setEm(em3.m_No);
-    em0.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
-    em2.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
-    em3.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em2.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em3.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     ((pl00 *)Getplayer())->clearMotionCam(0, 1);
     g_CollScr.SetCollEnable("EmShWAL2", false);
     displayScrollLayer(LAYER_ENEMY_SHIP, false);
@@ -1718,14 +1718,14 @@ void cR501::EmControlTask(cR501 *pRoom) {
             for (int i = 0; !isSame(EmNo[no + i], NO_GROUP_END); i++) {
                 cEmWrap em(EmNo[no + i]);
                 g_EmSet.setEm(em.m_No);
-                em.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, 999999.9f);
+                em.setGoto(cVec(0.0f, 1.5f, 0.0f), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             }
             Sce()->setCam("A00");
             Sce()->waitCam();
             Sce()->endSoftEvent();
             for (; !isSame(EmNo[no], NO_GROUP_END); no++) {
                 cEmWrap em(EmNo[no]);
-                em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+                em.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             }
             g_CollScr.SetCollEnable("EmShWAL2", true);
             no++;
@@ -1760,7 +1760,7 @@ void cR501::BossControlTask() {
     }
     Sce()->sleep(45);
     Sce()->startSoftEvent(SOFT_EVENT_PLAY);
-    Event.playStart(91);
+    Event.playStart(0x5B);
     bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SAIL);
     bitOff(Sys.m_RoomWorkFlag, WORK_FLAG_SWING);
     displayScrollLayer(LAYER_HIGH_WALL, false);
@@ -1772,7 +1772,7 @@ void cR501::BossControlTask() {
         Sce()->sleep(1);
     }
     Sce()->endSoftEvent();
-    Sce()->beginRoomJump(0x503, cVec(-20.34f, 1.37f, -85.45f), -0.99483764f, 0, 0, 0);
+    Sce()->beginRoomJump(0x503, cVec(-20.34f, 1.37f, -85.45f), -RAD(57.0f), 0, 0, 0);
     Sce()->exit();
 }
 

@@ -360,7 +360,7 @@ void cOl0e::startShake() {
 void cOl0e::moveShake() {
     if (m_ShakeTime > 0) {
         if (--m_ShakeTime) {
-            setPos(cVec(getPos()->x, m_ShakeY + fRand1_1() * (1.5f * 3.14159265f / 180.0f), getPos()->z));
+            setPos(cVec(getPos()->x, m_ShakeY + fRand1_1() * (1.5f * PI / 180.0f), getPos()->z));
         } else {
             setPos(cVec(getPos()->x, m_ShakeY, getPos()->z));
         }

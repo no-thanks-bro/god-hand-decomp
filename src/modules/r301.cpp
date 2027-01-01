@@ -163,7 +163,7 @@ void R301Init() {
     setDropItems();
     cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("lever1");
     if (lever) {
-        lever->setOpenCloseRot(0.17453292f, -PI / 2.0f);
+        lever->setOpenCloseRot(RAD(10.0f), -PI / 2.0f);
         if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CANNON_GAME)) {
             lever->setLock(false);
             lever->setCloseFix();
@@ -271,7 +271,7 @@ static void taskBattle() {
     setCabinDoor(1, 1);
     g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_BATTLE;
     cVec pos(3.6f, 11.67f, 100.3f);
-    cVec ang(0.0f, -3.106686f, 0.0f);
+    cVec ang(0.0f, -RAD(178.0f), 0.0f);
     SaveManager()->setCheckPoint(false, &pos, &ang);
     taskCannonGame();
     Sce()->exit();

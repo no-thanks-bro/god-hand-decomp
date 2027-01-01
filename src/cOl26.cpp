@@ -51,17 +51,17 @@ void cOl26::R0_open() {
         }
         break;
     case 2:
-        m_Rot.x -= m_OpenSpeed * rate * (3.14159265f / 180.0f);
+        m_Rot.x -= m_OpenSpeed * rate * (PI / 180.0f);
         m_OpenSpeed += m_OpenSpeed * 0.16f * rate;
         m_Timer -= rate;
         if (m_Timer <= 0.0f) {
             Snd.SeCall(SE_BLK_ROOM, 230, *this, 0, 0, 0, 0);
             m_Timer = 1000.0f;
         }
-        if (m_Rot.x <= -3.14159265f / 2.0f) {
+        if (m_Rot.x <= -PI / 2.0f) {
             SetEffect(eEffDataType_Room, eEffId_1, 0, 0, -1, EFF_OWNER_SAME);
             Snd.SeCall(SE_BLK_ROOM, 231, *this, 0, 0, 0, 0);
-            m_Rot.x = -3.14159265f / 2.0f;
+            m_Rot.x = -PI / 2.0f;
             m_IsOpen = 1;
             m_Timer = 15.0f;
             m_Rno1 = 3;

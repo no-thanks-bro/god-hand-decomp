@@ -200,7 +200,7 @@ void cEm30::R1_move_event() {
     m_Flag |= FLAG_NO_GROUND;
     switch (m_Rno2) {
     case 0:
-        m_Rot.y = 2.5918138f;
+        m_Rot.y = RAD(148.5f);
         m_pPos->x = -80.3279f;
         m_pPos->y = -26.4005f;
         m_pPos->z = -22.3136f;

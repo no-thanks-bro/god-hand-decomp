@@ -109,16 +109,16 @@ void cR507::TrigRoom1Task() {
     cEmWrap em0(0);
     cEmWrap em1(1);
     g_EmSet.setEm(em0.m_No);
-    em0.setGoto(cVec(-20.6f, 0.06f, -3.68f), EM00_GOTO_4, 0, 999999.9f);
+    em0.setGoto(cVec(-20.6f, 0.06f, -3.68f), EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
     Sce()->setCam("A01");
     Sce()->waitCam();
     em0.setSuspend(true);
     g_EmSet.setEm(em1.m_No);
-    em1.setGoto(cVec(-12.99f, 0.06f, -10.45f), EM00_GOTO_4, 0, 999999.9f);
+    em1.setGoto(cVec(-12.99f, 0.06f, -10.45f), EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
     Sce()->setCam("A00");
     Sce()->waitCam();
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->endSoftEvent();
     pRoom->m_IsRoom1 = true;
     while (!em0.isDead() || !em1.isDead()) {
@@ -138,16 +138,16 @@ void cR507::TrigRoom2Task() {
     cEmWrap em0(10);
     cEmWrap em1(11);
     g_EmSet.setEm(em0.m_No);
-    em0.setGoto(cVec(-52.34f, 0.07f, -37.98f), EM00_GOTO_4, 0, 999999.9f);
+    em0.setGoto(cVec(-52.34f, 0.07f, -37.98f), EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
     Sce()->setCam("A03");
     Sce()->waitCam();
     em0.setSuspend(true);
     g_EmSet.setEm(em1.m_No);
-    em1.setGoto(cVec(-60.08f, 0.07f, -33.24f), EM00_GOTO_4, 0, 999999.9f);
+    em1.setGoto(cVec(-60.08f, 0.07f, -33.24f), EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
     Sce()->setCam("A02");
     Sce()->waitCam();
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->endSoftEvent();
     pRoom->m_IsRoom2 = true;
     while (!em0.isDead() || !em1.isDead()) {
@@ -167,14 +167,14 @@ void cR507::TrigRoad1Task() {
     cEmWrap em1(3);
     g_EmSet.setEm(em0.m_No);
     g_EmSet.setEm(em1.m_No);
-    em1.setGoto(cVec(-9.42f, 0.07f, -17.21f), EM00_GOTO_4, 0, 999999.9f);
+    em1.setGoto(cVec(-9.42f, 0.07f, -17.21f), EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
     Sce()->setCam("A04");
     Sce()->sleep(10);
-    em0.setGoto(cVec(-11.23f, 0.07f, -17.21f), EM00_GOTO_4, 0, 999999.9f);
+    em0.setGoto(cVec(-11.23f, 0.07f, -17.21f), EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
     Sce()->waitCam();
     Sce()->sleep(40);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->endSoftEvent();
     pRoom->m_IsRoad1 = true;
     Sce()->exit();
@@ -211,8 +211,8 @@ void cR507::Trig5Task() {
     }
     cEmWrap em0(6);
     cEmWrap em1(8);
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 

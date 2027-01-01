@@ -106,9 +106,9 @@ void R204Init() {
     }
     g_DataManager.loadWait(OBJ_ID_OMBB, RoomHeap, true);
     displayScrollLayer(LAYER_DUMMY, true);
-    g_SceAt.AtDataSet_exec(AT_TO_BOMB, -1, (void *)taskPartBomb, (void *)0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(AT_TO_BOMB, -1, (void *)taskPartBomb, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_TO_BOMB_BACK, -1, (void *)taskPartBomb, (void *)1, AREA_TRG_NONE);
-    g_SceAt.AtDataSet_exec(AT_TO_BOX, -1, (void *)taskPartBox, (void *)0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(AT_TO_BOX, -1, (void *)taskPartBox, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_TO_BOX_BACK, -1, (void *)taskPartBox, (void *)1, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_TO_BOX_BACK2, -1, (void *)taskPartBox, (void *)1, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_BOX_EM, -1, (void *)taskBoxEm, 0, AREA_TRG_NONE);
@@ -322,7 +322,7 @@ static void taskBattle() {
                 }
                 if (num >= 4 && !isGoto) {
                     if (!em3.CkActive()) {
-                        em3.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+                        em3.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
                     }
                     isGoto = 1;
                 }
@@ -355,8 +355,8 @@ static void taskBoxEm() {
     while (1) {
         if (step == 0) {
             step = 1;
-            em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-            em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+            em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+            em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             g_SceAt.SetDisable(AT_BOX_EM);
         }
         if (em2.isDead()) {
@@ -368,7 +368,7 @@ static void taskBoxEm() {
         }
         Sce()->sleep(1);
     }
-    em2.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em2.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 
@@ -377,7 +377,7 @@ static void taskStartEvent() {
         Sce()->sleep(1);
     }
     Fade.start(0, FADE_KEEP | FADE_NO_ZTEST, FADE_BLEND_NORMAL, 0, 0, 0);
-    Event.playStartWait(44);
+    Event.playStartWait(0x2C);
     cEmWrap em(13);
     g_EmSet.setEm(em.m_No);
     cOmBase *body = objbaseArray.SearchOM("dy_30");
@@ -403,7 +403,7 @@ static void taskWonEvent() {
     Room()->m_pBomb[0]->clearFire();
     Room()->m_pBomb[1]->clearFire();
     objbaseArray.SearchOM("poll_31")->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
-    Event.playStartWait(45);
+    Event.playStartWait(0x2D);
     em.release();
     startAllEm();
     cOmItem *pItem = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
@@ -444,7 +444,7 @@ static void taskLostEvent() {
             setRno(pRoom->m_pBomb[i], 3, 0, 0, 0);
         }
     }
-    Event.playStartWait(46);
+    Event.playStartWait(0x2E);
     bitOn(Sys.m_RoomWorkFlag, BIT_BATTLE_END);
     em.release();
     startAllEm();

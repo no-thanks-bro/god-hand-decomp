@@ -84,7 +84,7 @@ void R104Move() {
 }
 
 static void taskOpening() {
-    Event.playStartWait(5);
+    Event.playStartWait(0x05);
     if (Sys.m_Flag58c[2] & cSys::FLAG594_E3) {
         g_E3.setEnding(false);
         Sce()->exit();
@@ -98,7 +98,7 @@ static void taskOpening() {
 static void taskClear() {
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_CLEAR)) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_CLEAR;
-        Event.playStartWait(6);
+        Event.playStartWait(0x06);
     }
     Sce()->beginRoomJump(ROOM_RESULT, ZeroVec, 0.0f, 0, 0, 1);
     Sce()->exit();
@@ -108,7 +108,7 @@ static void taskBattle() {
     cOmItem *pObj = (cOmItem *)CreateObj(OBJ_ID_ITEM_3DA, OBJ_ID_NONE);
     pObj->Initialize();
     pObj->setPos(cVec(-15.7f, 0.2f, -0.15f));
-    pObj->setRot(cVec(0.0f, -1.5707964f, 0.0f));
+    pObj->setRot(cVec(0.0f, -PI / 2.0f, 0.0f));
     pObj->m_DropItem = 0xA5D;
     pObj->m_ItemFlag.m_Flag |= 2;
     Getplayer()->setPosAng(cVec(-1.44f, 0.0f, 0.3f), -1.47f);

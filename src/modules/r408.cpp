@@ -107,7 +107,7 @@ void cR408::checkEvent() {
     {
         cEmWrap em(1);
         g_EmSet.setEm(em.m_No);
-        em.setGoto(woman.getPos(), EM00_GOTO_15, 0, 999999.9f);
+        em.setGoto(woman.getPos(), EM00_GOTO_15, 0, EM00_GOTO_NO_LIMIT);
     }
     Sce()->sleep(40);
     Sce()->waitCam();
@@ -122,7 +122,7 @@ void cR408::checkEvent() {
                 if (g_EmManage.GetEm(em.m_No) && !em.isDead() && em.GetVital() > 0) {
                     cVec center;
                     g_SceAt.getCenterPos(AT_SWITCH, center);
-                    em.setGoto(center, EM00_GOTO_4, 0, 999999.9f);
+                    em.setGoto(center, EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
                 }
             }
         }
@@ -172,7 +172,7 @@ void cR408::checkEvent() {
     Sce()->waitCam();
     Sce()->endSoftEvent();
     if (enemy) {
-        enemy->setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, 999999.9f);
+        enemy->setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     }
     if (!woman.isDead()) {
         while (1) {
@@ -215,13 +215,13 @@ void cR408::checkEventEmSet() {
             cEmWrap next(EmNo[i]);
             g_EmSet.setEm(next.m_No);
             if (!woman.isDead()) {
-                next.setGoto(woman.getPos(), EM00_GOTO_15, 0, 999999.9f);
+                next.setGoto(woman.getPos(), EM00_GOTO_15, 0, EM00_GOTO_NO_LIMIT);
             } else if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_BRIDGE)) {
                 cVec center;
                 g_SceAt.getCenterPos(AT_SWITCH, center);
-                next.setGoto(center, EM00_GOTO_4, 0, 999999.9f);
+                next.setGoto(center, EM00_GOTO_4, 0, EM00_GOTO_NO_LIMIT);
             } else {
-                next.setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, 999999.9f);
+                next.setGoto(*Getplayer()->getPos(), EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
             }
         }
         Sce()->sleep(1);

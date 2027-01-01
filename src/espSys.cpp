@@ -304,7 +304,7 @@ void espSys::stopSst(int no) {
     int bit = 1 << no;
     if (m_SstUsed & bit) {
         m_SstUsed &= ~bit;
-        KillEffect((const cObj *)0, no + SST_OWNER, eEspEraseMode_2);
+        KillEffect(0, no + SST_OWNER, eEspEraseMode_2);
     }
 }
 

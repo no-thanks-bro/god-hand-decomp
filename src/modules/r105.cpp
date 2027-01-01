@@ -187,7 +187,7 @@ static void taskLeave() {
     Sce()->endSoftEvent();
     if (!(g_RoomSave.m_pSave->m_Flag & ROOM_FLAG_LEAVE)) {
         g_RoomSave.m_pSave->m_Flag |= ROOM_FLAG_LEAVE;
-        Event.setReserveEvent(4, 0x102, cVec(16.08f, 0.13f, 24.2f), -3.14f);
+        Event.setReserveEvent(0x04, 0x102, cVec(16.08f, 0.13f, 24.2f), -3.14f);
         Event.setReserveEventSaveEnable2();
         Event.beginReserveEventJump(2, 0);
     } else {
@@ -243,10 +243,10 @@ static void taskGate() {
         cVec pos;
         g_SceAt.getCenterPos(AT_EM_KEEP, pos);
         em2.StartAction();
-        em2.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+        em2.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         em2.SetKeepPos(pos);
         em3.StartAction();
-        em3.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+        em3.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         em3.SetKeepPos(pos);
         Sce()->waitCam();
         Sce()->endSoftEvent();
@@ -270,8 +270,8 @@ static void taskStart() {
     }
     cEmWrap em0(3);
     cEmWrap em1(5);
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 

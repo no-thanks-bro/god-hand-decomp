@@ -186,9 +186,9 @@ void R201Init() {
         Room()->m_pMachine->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
     getCockpit()->m_MiddleBoss.m_Flag &= ~cCockMiddleBoss::FLAG_SHOW;
-    g_SceAt.AtDataSet_exec(AT_TO_FIRST, -1, (void *)taskPartFirst, (void *)0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(AT_TO_FIRST, -1, (void *)taskPartFirst, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_TO_FIRST_BACK, -1, (void *)taskPartFirst, (void *)1, AREA_TRG_NONE);
-    g_SceAt.AtDataSet_exec(AT_TO_MACHINE, -1, (void *)taskPartMachine, (void *)0, AREA_TRG_NONE);
+    g_SceAt.AtDataSet_exec(AT_TO_MACHINE, -1, (void *)taskPartMachine, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_TO_MACHINE_BACK, -1, (void *)taskPartMachine, (void *)1, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_MACHINE, -1, (void *)taskMachine, 0, AREA_TRG_NONE);
     g_SceAt.AtDataSet_exec(AT_FACE_DOOR, -1, (void *)taskFaceDoor, 0, AREA_TRG_NONE);
@@ -523,7 +523,7 @@ static void taskMachine() {
                         addTimer = 0;
                         bitOnTop((u32 *)&g_RoomSave.getFree(FREE_ADD_FLAG), g_RoomSave.getFree(FREE_ADD_NUM));
                         g_EmSet.setEm(adds[g_RoomSave.getFree(FREE_ADD_NUM)]->m_No);
-                        adds[g_RoomSave.getFree(FREE_ADD_NUM)]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+                        adds[g_RoomSave.getFree(FREE_ADD_NUM)]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
                     }
                 } else {
                     if (adds[g_RoomSave.getFree(FREE_ADD_NUM)]->isDead()) {
@@ -569,7 +569,7 @@ static void taskFirstStart() {
     cVec posOld = *Getplayer()->m_pPos;
     cVec angOld = Getplayer()->m_Rot;
     *Getplayer()->m_pPos = cVec(0.3f, 2.54f, 168.26f);
-    Getplayer()->m_Rot = cVec(0.0f, -3.0892327f, 0.0f);
+    Getplayer()->m_Rot = cVec(0.0f, -RAD(177.0f), 0.0f);
     SaveManager()->setCheckPoint(false, 0, 0);
     *Getplayer()->m_pPos = posOld;
     Getplayer()->m_Rot = angOld;
@@ -588,9 +588,9 @@ static void taskMachineStart() {
         appearArm(Room()->m_pArm[1]);
         getCockpit()->m_MiddleBoss.m_Flag |= cCockMiddleBoss::FLAG_SHOW;
         boss.SetKeepPos(pos);
-        boss.setGoto(pos, EM00_GOTO_6, 0, 999999.9f);
+        boss.setGoto(pos, EM00_GOTO_6, 0, EM00_GOTO_NO_LIMIT);
         g_RoomSave.onFlag(ROOM_FLAG_MACHINE);
-        setCheckPointAt(cVec(0.65f, 0.0f, 86.0f), cVec(0.0f, 3.106686f, 0.0f));
+        setCheckPointAt(cVec(0.65f, 0.0f, 86.0f), cVec(0.0f, RAD(178.0f), 0.0f));
         Sce()->exit();
     }
     while (!Sce()->isEventStartOk()) {
@@ -612,18 +612,18 @@ static void taskMachineStart() {
     Sce()->setCam("A02");
     boss.setSuspend(false);
     boss.SetKeepPos(pos);
-    boss.setGoto(pos, EM00_GOTO_6, 0, 999999.9f);
+    boss.setGoto(pos, EM00_GOTO_6, 0, EM00_GOTO_NO_LIMIT);
     Sce()->waitCam();
     Sce()->endSoftEvent();
     bitOff(Room()->m_pMachine->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     bitOff(Room()->m_pArm[0]->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     bitOff(Room()->m_pArm[1]->m_OmFlag, cOmBase::OM_FLAG_NO_SUSPEND);
     boss.setAlphaMode(true);
-    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     g_RoomSave.onFlag(ROOM_FLAG_MACHINE);
     getCockpit()->m_MiddleBoss.m_Flag |= cCockMiddleBoss::FLAG_SHOW;
-    setCheckPointAt(cVec(0.65f, 0.0f, 86.0f), cVec(0.0f, 3.106686f, 0.0f));
+    setCheckPointAt(cVec(0.65f, 0.0f, 86.0f), cVec(0.0f, RAD(178.0f), 0.0f));
     Sce()->exit();
 }
 
@@ -649,18 +649,18 @@ static void taskAddPair() {
     ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->setSuspend(false);
     g_EmSet.setEm(ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->m_No);
     ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->StartAction();
-    ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    ems[g_RoomSave.getFree(FREE_PAIR_NUM)]->setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->setSuspend(false);
     g_EmSet.setEm(ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->m_No);
     ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->StartAction();
-    ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->setGoto(pos, EM00_GOTO_0, 0, 999999.9f);
+    ems[g_RoomSave.getFree(FREE_PAIR_NUM) + 1]->setGoto(pos, EM00_GOTO_0, 0, EM00_GOTO_NO_LIMIT);
     g_RoomSave.getFree(FREE_PAIR_NUM) += 2;
     Sce()->waitCam();
     Sce()->endSoftEvent();
     while (1) {
         if (ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 2]->ckGoto() || ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 1]->ckGoto()) {
-            ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 2]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
-            ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 1]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, 999999.9f);
+            ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 2]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+            ems[g_RoomSave.getFree(FREE_PAIR_NUM) - 1]->setGoto(*Getplayer()->m_pPos, EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
             break;
         }
     }

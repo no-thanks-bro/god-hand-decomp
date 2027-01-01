@@ -545,7 +545,7 @@ void cSe::GetDistDir(f32 *pos, s16 *pDist, s16 *pDir) {
         sceVu0ApplyMatrix(localPos, Snd.getListenerMtx(), pos);
         f32 ang = capVu0Atan2(localPos[2], localPos[0]);
         if (ang < 0.0f) {
-            ang += 6.2831855f;
+            ang += 2.0f * PI;
         }
         ang *= 57.295776f;
         *pDir = (s16)(ang + 0.5f);

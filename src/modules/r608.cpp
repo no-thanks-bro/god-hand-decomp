@@ -110,7 +110,7 @@ static void taskGuard() {
             }
         }
         if (!em[3].CkActive() && em[0].isDead() && em[1].isDead() && em[2].isDead()) {
-            em[3].setGoto(em[3].getPos(), EM00_GOTO_2, 0, 999999.9f);
+            em[3].setGoto(em[3].getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
         }
         Sce()->sleep(1);
     }
@@ -140,7 +140,7 @@ static void initBridge() {
     cOm4f *lever = (cOm4f *)objbaseArray.SearchOM("Lever");
     Room()->m_pLever = lever;
     if (Room()->m_pLever) {
-        Room()->m_pLever->setOpenCloseRot(-1.2217305f, 0.0f);
+        Room()->m_pLever->setOpenCloseRot(-RAD(70.0f), 0.0f);
         Room()->m_pLever->setEventMode(false);
         cOl22 *bridge = (cOl22 *)objbaseArray.SearchOM("bridge");
         Room()->m_pBridge = bridge;

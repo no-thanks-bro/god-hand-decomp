@@ -38,7 +38,7 @@ void classFADE::move() {
     if (stopCk(cSys::NOSTOP2_FADE)) {
         return;
     }
-    if (!(m_Status & FADE_ON)) { 
+    if (!(m_Status & FADE_ON)) {
         return;
     }
     if (m_Time == m_Count) {

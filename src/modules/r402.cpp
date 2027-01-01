@@ -73,8 +73,8 @@ void cR402::checkEmSetG1() {
     }
     cEmWrap em0(4);
     cEmWrap em1(5);
-    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->exit();
 }
 
@@ -98,16 +98,16 @@ void cR402::checkEmSetG0() {
     cVec pos;
     g_SceAt.getCenterPos(AT_GOTO, pos);
     Sce()->sleep((irand() & 7) + 2);
-    em0.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
+    em0.setGoto(pos, EM00_GOTO_1, 0, EM00_GOTO_NO_LIMIT);
     Sce()->sleep((irand() & 7) + 2);
-    em1.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
+    em1.setGoto(pos, EM00_GOTO_1, 0, EM00_GOTO_NO_LIMIT);
     Sce()->sleep((irand() & 7) + 2);
-    em2.setGoto(pos, EM00_GOTO_1, 0, 999999.9f);
+    em2.setGoto(pos, EM00_GOTO_1, 0, EM00_GOTO_NO_LIMIT);
     Sce()->sleep(10);
     Sce()->waitCam();
-    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
-    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
-    em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, 999999.9f);
+    em0.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em1.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
+    em2.setGoto(*Getplayer()->getPos(), EM00_GOTO_2, 0, EM00_GOTO_NO_LIMIT);
     Sce()->endSoftEvent();
     Sce()->exit();
 }

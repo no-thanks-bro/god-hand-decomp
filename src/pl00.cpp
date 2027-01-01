@@ -214,7 +214,7 @@ static void (pl00::*R1DieTable[])() = {
 static f32 MoveRate = 0.88f;
 static f32 MoveRateSlow = 0.7f; /* when m_MoveType is 4 */
 static f32 SlopeSink = 0.0f; /* how deep he stands in the ground on a slope */
-static f32 WaitTurnMax = 0.10471975803375244f;
+static f32 WaitTurnMax = RAD(6.0f);
 static f32 MoveTurnMax = 0.05026548355817795f;
 static f32 WaitRate = 0.7f;
 static f32 WalkRate = 0.7f;
@@ -677,7 +677,7 @@ void pl00::Move() {
     }
     checkTarget(0);
     if (m_pNearEm) {
-        m_pNearEm = (cEmBase *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 26.0f, 0.61086524f, 0, 0, 0);
+        m_pNearEm = (cEmBase *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 26.0f, RAD(35.0f), 0, 0, 0);
         if (m_pNearEm == 0) {
             m_pNearEm = (cEmBase *)g_EmManage.searchNearTarget(*m_pPos, m_Rot.y, 10.0f, PI, 0, 0, 0);
         }
