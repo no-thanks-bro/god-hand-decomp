@@ -491,7 +491,7 @@ void cPlCamera::calcFixedAngle() {
     m_Fov = m_Fov * 0.9f + fov * 0.1f;
 }
 
-/* GUESS: the game removed this function; known are only its texts */
+/* GUESS: nothing calls this function, all that is left of it in the game are its texts */
 void cPlCamera::dispParam() {
     DebugPrintf(0, 0, 0, "Ofs: %4.2f %4.2f %4.2f", m_Now.m_Offset.x, m_Now.m_Offset.y, m_Now.m_Offset.z);
     DebugPrintf(0, 1, 0, "Rot: %4.2f %4.2f", m_Now.m_Rot.x, m_Now.m_Rot.y);

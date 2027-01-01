@@ -837,7 +837,7 @@ void cOl40::startPiece(int no) {
     }
 }
 
-/* GUESS: the name; the game only shows its code */
+/* GUESS: the name */
 static inline void setPartsRot(cParts *pParts, const cVec &rot) { pParts->m_Rot = rot; }
 
 void cOl40::moveShake() {

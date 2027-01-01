@@ -132,7 +132,7 @@ public:
     operator f32 *() { return v; }
     operator const f32 *() const { return v; }
 
-    /* GUESS: the name; the game only shows its code. A vector without length gives {0, 0, 0, 1} */
+    /* GUESS: the name. A vector without length gives {0, 0, 0, 1} */
     cVec normalize() const {
         cVec r;
         f32 length = magnitude();
@@ -147,7 +147,7 @@ public:
     }
     f32 magnitude() const { return capVu0Length(v); }
     f32 magnitudeSq() const { return capVu0LengthSq(v); }
-    /* GUESS: the names of both; the game only shows their code */
+    /* GUESS: the names of both */
     /* without the height. GUESS: the name */
     f32 magnitudeXZ() const {
         f32 sq = x * x + z * z;

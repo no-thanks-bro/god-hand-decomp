@@ -34,7 +34,7 @@ struct MODEL_DATA {
     u16 m_JointNum;     /* 0x8 */
 };
 
-/* the joints behind the head of a mesh. GUESS: the name; the game only shows the code */
+/* the joints behind the head of a mesh. GUESS: the name */
 class cModelData {
 public:
     cModelData(const MESH_INFO *info) { m_pData = (const MODEL_DATA *)(info->m_Offset + (u32)info); }
@@ -167,7 +167,7 @@ public:
         return 0;
     }
     void removeMesh();
-    /* how visible the model is, 1: fully. GUESS: the name; the game only shows the code */
+    /* how visible the model is, 1: fully. GUESS: the name */
     f32 getAlpha() const { return m_Color.w * (m_Alpha / 255.0f) * (m_AlphaFar / 255.0f) * (m_AlphaNear / 255.0f); }
     /* The packets of a mesh, and those of the model behind them, into the drawing lists. GUESS: the names */
     void addOtMeshScr(MESH *pMesh, s16 no);
@@ -193,7 +193,7 @@ public:
     void selectLight(cWorldLight *pWork); /* the lights that reach the model go into pWork. GUESS: the names of these two */
     void calcLight(const LIGHT_DATA_TBL *pLight, const LIGHT_ANIM *pAnim, const cVec &pos, f32 power, cVec &dir, cVec &color, cWorldLight *pWork);
     virtual void Trans_Extra();
-    void ScrollTexture(f32);
+    void ScrollTexture(f32 speed);
 
     enum {
         SKIN_PARTS_MAX = 42 /* so many matrices has the vector unit room for */

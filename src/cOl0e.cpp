@@ -133,7 +133,7 @@ void cOl0e::R0_wait() {
     moveShake();
 }
 
-/* GUESS: the name; the game only shows the code */
+/* GUESS: the name */
 static inline bool isBelow(f32 y, f32 ground) { return y < ground; }
 
 void cOl0e::R0_fake() {

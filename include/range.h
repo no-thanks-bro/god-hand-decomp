@@ -2,11 +2,11 @@
 #ifndef RANGE_H
 #define RANGE_H
 
-/* GUESS: the name; the game only shows the code */
+/* GUESS: the name */
 /* min is in the range, max is not */
 inline bool isInRange(const int &no, const int &min, const int &max) { return no >= min && no < max; }
 
-/* GUESS: the name; the game only shows the code */
+/* GUESS: the name */
 /* GUESS: the names of the next four */
 inline f32 minF(const f32 &a, const f32 &b) { return b < a ? b : a; }
 inline f32 maxF(const f32 &a, const f32 &b) { return a < b ? b : a; }
@@ -19,10 +19,10 @@ inline int limitInt(const int &x, const int &min, const int &max) {
 inline f32 limit2(const f32 &x, const f32 &min, const f32 &max) { return minF(max, maxF(x, min)); }
 inline f32 clamp(const f32 &x, const f32 &min, const f32 &max) { return x < min ? min : (max < x ? max : x); }
 
-/* GUESS: the name; the game only shows the code */
+/* GUESS: the name */
 inline u32 min(const u32 &a, const u32 &b) { return b < a ? b : a; }
 
-/* GUESS: the names; the game only shows the code */
+/* GUESS: the names */
 inline f32 max(const f32 &a, const f32 &b) { return a > b ? a : b; }
 inline f32 min(const f32 &a, const f32 &b) { return a < b ? a : b; }
 inline int max(const int &a, const int &b) { return a > b ? a : b; }

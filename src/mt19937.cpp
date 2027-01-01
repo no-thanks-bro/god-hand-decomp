@@ -21,7 +21,7 @@ void init_genrand(u32 s) {
     }
 }
 
-/* The same from a row of numbers. GUESS: the game removed this function; known is only its last instruction */
+/* The same from a row of numbers. GUESS: nothing calls this function, all that is left of it in the game is its last instruction */
 void init_by_array(u32 init_key[], u32 key_length) {
     int i, j, k;
     init_genrand(19650218);

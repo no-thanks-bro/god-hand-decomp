@@ -392,7 +392,7 @@ void classCFILTER_TAG::drawDepthAlpha() {
     u32 frame;
     u32 disp;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
         disp = 0;
     } else {
@@ -492,7 +492,7 @@ void classCFILTER_TAG::drawBlur() {
     cSys *pSys = &Sys;
     u32 frame;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
     } else {
         frame = 0xE00;
@@ -605,7 +605,7 @@ void classCFILTER_TAG::drawCrossBlur() {
     cSys *pSys = &Sys;
     u32 frame;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
     } else {
         frame = 0xE00;
@@ -726,7 +726,7 @@ void classCFILTER_TAG::drawColorClut() {
     cSys *pSys = &Sys;
     u32 frame;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
     } else {
         frame = 0xE00;
@@ -807,7 +807,7 @@ void classCFILTER_TAG::drawColorClut2() {
     u32 frame;
     u32 disp;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
         disp = 0;
     } else {
@@ -871,7 +871,7 @@ void classCFILTER_TAG::drawAlphaClut() {
     u32 frame;
     u32 disp;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
         disp = 0;
     } else {
@@ -938,14 +938,14 @@ void classCFILTER_TAG::drawDepthBlur() {
     u32 disp;
     int half; /* GUESS: the name; moves the picture for the second half picture, now it never does */
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
         disp = 0;
     } else {
         frame = 0xE00;
         disp = 0;
     }
-    if (pSys->m_Field) { /* both arms are equal, in the game too */
+    if (pSys->m_Field) { /* both branches do the same */
         half = 0;
     } else {
         half = 0;
@@ -1050,7 +1050,7 @@ void classCFILTER_TAG::drawAfterImage() {
     cSys *pSys = &Sys;
     u32 frame;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
     } else {
         frame = 0xE00;
@@ -1159,7 +1159,7 @@ void classCFILTER_TAG::Filter_main() {
     }
     cSys *pSys = &Sys;
     u32 frame;
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
     } else {
         frame = 0xE00;
@@ -1225,7 +1225,7 @@ void classCFILTER_TAG::drawAlphaLevel() {
     cSys *pSys = &Sys;
     u32 frame;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
     } else {
         frame = 0xE00;
@@ -1266,7 +1266,7 @@ void classCFILTER_TAG::drawDepthLevel() {
     u32 frame;
     u32 disp;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
         disp = 0;
     } else {
@@ -1313,7 +1313,7 @@ void classCFILTER_TAG::drawGray() {
     cSys *pSys = &Sys;
     u32 frame;
 
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
     } else {
         frame = 0xE00;
@@ -1396,7 +1396,7 @@ void classCFILTER_TAG::drawMonoClut() {
         m_Work.m_MonoClut.m_AlphaPos[2] = 110;
         m_Work.m_MonoClut.m_AlphaPos[3] = 255;
     }
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
     } else {
         frame = 0xE00;
@@ -1501,7 +1501,7 @@ ROOM_FILTER_DATA *classCFILTER_TAG::setRoomFilter(int no) {
     return pData;
 }
 
-/* Shows the number of a size of a texture on the screen. GUESS: the game removed this function; known are only its text and the size of its frame */
+/* Shows the number of a size of a texture on the screen. GUESS: nothing calls this function, all that is left of it in the game are its text and the size of its frame */
 void dispMip(int x, int y, int mip) {
     char text[0xA0]; /* not used */
 
@@ -1737,14 +1737,14 @@ void classCFILTER_TAG::drawDepthBlur2() {
     if (!(pSys->m_Flag5e4[0] & cSys::MASK5E4_EVENT)) {
         return;
     }
-    if (pSys->m_FrameNo & 1) { /* both arms are equal, in the game too */
+    if (pSys->m_FrameNo & 1) { /* both branches do the same */
         frame = 0xE00;
         disp = 0;
     } else {
         frame = 0xE00;
         disp = 0;
     }
-    if (pSys->m_Field) { /* both arms are equal, in the game too */
+    if (pSys->m_Field) { /* both branches do the same */
         half = 0;
     } else {
         half = 0;

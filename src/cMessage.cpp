@@ -13,7 +13,6 @@ void cMessage::systemInit() {
     m_IsCamKeep = 0;
 }
 
-/* two more `daddu` in the original in front of the loop: the zero arguments of link() */
 void cMessage::roomInit() {
     MESS_DATA *data = (MESS_DATA *)SearchData(Sys.m_pRoomData, "MSD", Sys.m_Language);
     getMessage()->m_pData[DATA_ROOM] = data;

@@ -6,7 +6,7 @@
 #include "espSys.h"
 #include "rnd.h"
 
-/* GUESS: the game removed this function; known is only its virtual table. */
+/* GUESS: nothing calls this function, all that is left of it in the game is its virtual table. */
 cOm15::cOm15() {
     m_pDamageTake = 0;
 }
@@ -18,7 +18,7 @@ cOm15::~cOm15() {
     }
 }
 
-/* Shows or hides the meshes of the pieces. GUESS: the game removed this function; known are only its texts, the names of the meshes */
+/* Shows or hides the meshes of the pieces. GUESS: nothing calls this function, all that is left of it in the game are its texts, the names of the meshes */
 void cOm15::setPiecesDisp(bool disp) {
     if (disp) {
         getMeshPtr("_00m")->m_Flag &= ~MESH::NO_DISP;

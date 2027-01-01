@@ -91,7 +91,7 @@ f32 PathFinding::search(int *pPointNo, u32 max, int start, int goal, int depth) 
     return result;
 }
 
-/* The number of the nearest point. GUESS: the game removed this function; known is only its number, the largest f32 */
+/* The number of the nearest point. GUESS: nothing calls this function, all that is left of it in the game is its number, the largest f32 */
 int PathFinding::getNearPoint(const cVec &pos) {
     int nearNo = NO_POINT;
     f32 dist = 3.402823466e38f;
@@ -106,7 +106,7 @@ int PathFinding::getNearPoint(const cVec &pos) {
     return nearNo;
 }
 
-/* The same without the height. GUESS: the game removed this function; known is only its number, the largest f32 */
+/* The same without the height. GUESS: nothing calls this function, all that is left of it in the game is its number, the largest f32 */
 int PathFinding::getNearPointXZ(const cVec &pos) {
     int nearNo = NO_POINT;
     f32 dist = 3.402823466e38f;

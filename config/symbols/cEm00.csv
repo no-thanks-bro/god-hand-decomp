@@ -188,7 +188,7 @@ main,0x249ef8,R1_arenaBlow__5cEm00,ours
 main,0x24a0b0,R1_arenaMoveToPlayer__5cEm00,ours
 main,0x24a518,R1_arenaDown__5cEm00,ours
 main,0x24a768,R1_arenaShoot__5cEm00,ours
-main,0x0024aa68,func_0024AA68__5cEm00,ours
+main,0x24aa68,R1_arenaShootArmor__5cEm00,ours
 main,0x24abc0,R1_arenaCatch__5cEm00,ours
 main,0x24ae50,R1_arenaChangeSide__5cEm00,ours
 main,0x24b218,R1_arenaGroundBlow__5cEm00,ours
@@ -336,7 +336,7 @@ main,0x272688,canLostHead__5cEm00,ours
 main,0x002726f8,setLostHead__5cEm00,ours
 main,0x00272dd8,moveLostHead__5cEm00,ours
 main,0x00273230,func_00273230__5cEm00,ours
-main,0x00273630,func_00273630__5cEm00,ours
+main,0x273630,onDead__5cEm00,ours
 main,0x2736f8,clearNoMove__5cEm00,ours
 main,0x273748,moveBoomerang__5cEm00,ours
 main,0x273960,setGotoPlayerSide__5cEm00f,ours

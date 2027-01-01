@@ -503,7 +503,7 @@ void cR020::titleGameSel() {
         SetPos_ModeID(m_Mode);
         m_Id.setDispFamily(ID_MODE, true);
         for (i = 0; i < GAME_NUM; i++) {
-            if (i == m_Mode) { /* both arms are equal, in the game too */
+            if (i == m_Mode) { /* both branches do the same */
                 m_ModeAng[i] = 0.0f;
             } else {
                 m_ModeAng[i] = 0.0f;
@@ -714,7 +714,7 @@ void cR020::titleLevelSel() {
         SetPos_LevelID(m_Level);
         m_Id.setDispFamily(ID_LEVEL, true);
         for (i = 0; i < LEVEL_NUM; i++) {
-            if (i == m_Level) { /* both arms are equal, in the game too */
+            if (i == m_Level) { /* both branches do the same */
                 setAng(m_LevelAng[i], 0.0f);
             } else {
                 setAng(m_LevelAng[i], 0.0f);

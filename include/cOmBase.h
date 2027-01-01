@@ -74,7 +74,7 @@ public:
     bool canTarget();
     bool canItemDrop();
     void dropItem();
-    void calcParabolaVector(cVec &, const cVec &, const cVec &, f32, f32);
+    void calcParabolaVector(cVec &speed, const cVec &from, const cVec &to, f32 height, f32 gravity);
     void setTexChange(u32 no);
     virtual void setPos(const cVec &pos);
     virtual void setRot(const cVec &rot);

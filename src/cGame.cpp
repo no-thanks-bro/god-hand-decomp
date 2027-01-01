@@ -79,7 +79,7 @@ int UnusedTransWork; /* set to 0 before each Trans, never read */
 cGame Game;
 cCollisionScroll g_CollScr;
 
-/* Shows a number and a letter behind it, a star for a space. GUESS: the game removed this function; known are only its texts */
+/* Shows a number and a letter behind it, a star for a space. GUESS: nothing calls this function, all that is left of it in the game are its texts */
 void printNoLetter(int x, int y, int no, char letter) {
     printf(x, y, 0, 4, "%d", no);
     if (letter == ' ') {
@@ -552,7 +552,7 @@ void cGame::checkPath() {
     }
 }
 
-/* GUESS: the game removed this function; known is only its text */
+/* GUESS: nothing calls this function, all that is left of it in the game is its text */
 void printPathCheck() {
     printf(100, 100, 0, 4, "PATHCHECK");
 }

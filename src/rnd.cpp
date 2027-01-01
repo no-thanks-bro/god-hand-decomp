@@ -7,7 +7,7 @@ void RndInit() {
     init_genrand(0xD8A9523D);
 }
 
-/* Sets the seed of Rnd(). GUESS: the game removed this function; known is only its last instruction */
+/* Sets the seed of Rnd(). GUESS: nothing calls this function, all that is left of it in the game is its last instruction */
 void SetRndSeed(u32 seed) {
     RndSeed = seed;
 }
@@ -18,7 +18,7 @@ u32 Rnd() {
     return (u8)RndSeed;
 }
 
-/* Sets the seed of fRnd(). GUESS: the game removed this function; known is only its last instruction */
+/* Sets the seed of fRnd(). GUESS: nothing calls this function, all that is left of it in the game is its last instruction */
 void SetRndSeed2(u32 seed) {
     RndSeed2 = seed;
 }

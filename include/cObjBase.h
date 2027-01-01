@@ -116,8 +116,8 @@ public:
     void R1_motionFix();
     void KageInit(GP_KAGE_WORK *work, _COBJBASE_SHADOWDATA *data);
     void KageDraw();
-    void addNullSpeed(f32);
-    void addNullSpeed_Rotation(f32);
+    void addNullSpeed(f32 rate);
+    void addNullSpeed_Rotation(f32 rate);
     void addNullSpeedDir(f32 angY, f32 rate); /* moves it by m_MotionPosDiff, turned to the direction angY */
     void SetSeqEffect();
     int setupFileModel(int no); /* GUESS: the name; the game does not have it any more */

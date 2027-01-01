@@ -23,7 +23,7 @@ public:
     virtual bool isClip() const;
     void SetTgtTurn(const cVec &tgt, f32 speed);
     /* GUESS: the names of these two */
-    void searchRoute(const cVec &goal, int unused); /* sets m_RoutePos and the other members of the way */
+    void searchRoute(const cVec &goalPos, int unused); /* sets m_RoutePos and the other members of the way */
     u8 getRoutePos(cVec &pos);          /* gives m_RouteDirect */
     virtual void setSuspend(bool suspend) {
         cObj::setSuspend(suspend);
@@ -48,7 +48,7 @@ public:
         setPos(pos);
         setRot(cVec(0.0f, angY, 0.0f));
     }
-    /* GUESS: the name; the game only shows its code */
+    /* GUESS: the name */
     void setHp(int hp) {
         if (hp >= m_HpMax) {
             m_Hp = m_HpMax;

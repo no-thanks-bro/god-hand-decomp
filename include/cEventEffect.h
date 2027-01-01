@@ -39,11 +39,11 @@ struct cEventSeqEffect : public cEventSeq {
 
 class cEventEffect : public cEventSeqPlayer<cEventSeqEffect> {
 public:
-    void registEffData(void *);
+    void registEffData(void *pData);
     void initPlay();
     void movePlay() const;
-    void movePlaySeqDel(const cEventSeqEffect *) const;
-    void movePlaySeqSet(const cEventSeqEffect *) const;
+    void movePlaySeqDel(const cEventSeqEffect *pSeq) const;
+    void movePlaySeqSet(const cEventSeqEffect *pSeq) const;
     void quitPlay();
 
     /* size 0x18 */

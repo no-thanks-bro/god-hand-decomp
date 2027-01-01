@@ -34,7 +34,7 @@ struct MOUSE_INFO {
     int m_Count;
 };
 
-/* Shows the state of the mouse on the screen. GUESS: the game removed this function; known is only its text */
+/* Shows the state of the mouse on the screen. GUESS: nothing calls this function, all that is left of it in the game is its text */
 void dispMouse(s16 x, s16 y, const MOUSE_INFO *p) {
     DebugPrintf(x, y, 0, "mouse x = %d", p->m_X);
     DebugPrintf(x, y + 1, 0, "mouse y = %d", p->m_Y);

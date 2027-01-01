@@ -12,7 +12,7 @@ class esp37 : public espStrip
 public:
     esp37();
     virtual ~esp37();
-    virtual int setup(tagEFF_PARAM *);
+    virtual int setup(tagEFF_PARAM *pParam);
     virtual void update();
     virtual void Trans();
 

@@ -10,9 +10,9 @@ public:
     void movePlay() const;
     void quitPlay();
     int isEndMessage();
-    void setMessage(u16);
-    void closeMessage(u16);
-    void deleteMessage(u16);
+    void setMessage(u16 no);
+    void closeMessage(u16 no);
+    void deleteMessage(u16 no);
 
     u16 m_MessNo; /* 0x0 0xFFFF: none */
     u16 m_WorkId; /* 0x2 */

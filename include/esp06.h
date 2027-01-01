@@ -19,7 +19,7 @@ public:
 
     esp06();
     virtual ~esp06() {}
-    virtual int setup(tagEFF_PARAM *);
+    virtual int setup(tagEFF_PARAM *pParam);
     virtual void update();
     virtual void Trans();
 

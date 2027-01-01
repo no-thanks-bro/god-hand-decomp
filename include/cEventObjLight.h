@@ -22,12 +22,12 @@ class cEventObjLight : public cEventSeqPlayer<cEventSeqObjLight> {
 public:
     void initPlay();
     void movePlay();
-    void movePlayDirect(const cEventSeqObjLight *) const;
-    void movePlayInter(const cEventSeqObjLight *, const cEventSeqObjLight *) const;
+    void movePlayDirect(const cEventSeqObjLight *pSeq) const;
+    void movePlayInter(const cEventSeqObjLight *pSeq, const cEventSeqObjLight *pNext) const;
     void quitPlay();
-    void copyFrom(cEventSeqObjLight *);
-    void copyFromRoomData(cEventSeqObjLight *, int);
-    void copyFromOrigin(cEventSeqObjLight *);
+    void copyFrom(cEventSeqObjLight *pSeq);
+    void copyFromRoomData(cEventSeqObjLight *pSeq, int no);
+    void copyFromOrigin(cEventSeqObjLight *pSeq);
 
     cEventSeqObjLight m_Origin; /* 0x018 as it was before the scene */
     /* size 0x34 */

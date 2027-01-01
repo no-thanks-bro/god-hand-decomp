@@ -50,7 +50,7 @@ int cDir::init(const char *path) {
 }
 
 /* Reads an entry of a directory on the computer of the programmers.
-   GUESS: the game removed this function; known are only its text and the size of its frame */
+   GUESS: nothing calls this function, all that is left of it in the game are its text and the size of its frame */
 void cDir::readHost(const char *path) {
     sce_dirent entry;
     int ret = sceDread(sceDopen(path), &entry);
@@ -60,7 +60,7 @@ void cDir::readHost(const char *path) {
 }
 
 /* Adds a file to the list of a directory; that of the modules becomes the one of the tools.
-   GUESS: the game removed this function; known are only its texts */
+   GUESS: nothing calls this function, all that is left of it in the game are its texts */
 void cDir::addHostFile(char *list, const char *path, const char *name) {
     if (strcmp(path, "host0:d:/GodHand/data/dll") == 0) {
         path = "host0:d:/GodHand/data/dlltool";

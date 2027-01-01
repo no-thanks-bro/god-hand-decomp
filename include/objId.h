@@ -718,7 +718,7 @@ enum eObjId {
     OBJ_ID_DB = 0xFF02
 };
 
-/* GUESS: the name; the game only shows the code. min is in the range, max is not */
+/* GUESS: the name. min is in the range, max is not */
 inline bool isIdInRange(int id, int min, int max) { return id >= min && id < max; }
 /* GUESS: the names of the next two. The bound by reference: the game has it in a register and not in the instruction that compares */
 inline bool isIdFrom(int id, const int &min) { return id >= min; }

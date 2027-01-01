@@ -538,7 +538,7 @@ void cEm6b::R1_move_damageHeavy() {
 void cEm6b::R1_move_damageParent() {
     switch (m_Rno2) {
     case 0:
-        if (m_Rno3) { /* both arms are equal, in the game too */
+        if (m_Rno3) { /* both branches do the same */
             SetMotion(this, m_pData[64] + (u32)m_pData, m_pData[65] + (u32)m_pData, 2, 0.0f, 0, 0);
         } else {
             SetMotion(this, m_pData[64] + (u32)m_pData, m_pData[65] + (u32)m_pData, 2, 0.0f, 0, 0);

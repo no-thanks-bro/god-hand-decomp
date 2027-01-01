@@ -132,7 +132,7 @@ int cMovie::Start(int no, bool unused) {
     return m_Id[free];
 }
 
-/* A film from memory. GUESS: the game removed this function; known is only its text */
+/* A film from memory. GUESS: nothing calls this function, all that is left of it in the game is its text */
 int cMovie::StartMemory(const void *pData, u32 size) {
     char path[256];
     sprintf(path, "MFS:%08x.%08x", (u32)pData, size);

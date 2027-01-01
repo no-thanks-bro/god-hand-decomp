@@ -52,8 +52,8 @@ class cEventAdditionalLight : public cEventSeqPlayer<cEventSeqAdditionalLight> {
 public:
     void initPlay();
     void movePlay() const;
-    void movePlaySeqDel(const cEventSeqAdditionalLight *) const;
-    void movePlaySeqSet(const cEventSeqAdditionalLight *) const;
+    void movePlaySeqDel(const cEventSeqAdditionalLight *pSeq) const;
+    void movePlaySeqSet(const cEventSeqAdditionalLight *pSeq) const;
     void quitPlay();
     void movePlayInter() const;
 

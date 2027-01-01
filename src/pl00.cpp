@@ -5297,7 +5297,7 @@ void pl00::R1_goto() {
         }
         m_MotionPosDiff.x = 0.0f;
         m_MotionPosDiff.y = 0.0f;
-        m_MotionPosDiff.z = dist > 6.25f ? 2.0f : 1.0f; /* set again in the next line, in the game too */
+        m_MotionPosDiff.z = dist > 6.25f ? 2.0f : 1.0f; /* set again in the next line */
         m_MotionPosDiff.z = 2.0f;
         addNullSpeed_Rotation(1.0f);
         addNullSpeed(1.0f);
@@ -13858,7 +13858,7 @@ void pl00::endGodHandEffect() {
     Snd.m_SuspendFlag &= ~cSnd::SUSPEND_START;
 }
 
-/* Chooses one of six sizes with L1 and R1. GUESS: the game removed this function; known are only its texts, not what the sizes are for */
+/* Chooses one of six sizes with L1 and R1. GUESS: nothing calls this function, all that is left of it in the game are its texts, not what the sizes are for */
 void pl00::selectSize() {
     static int param[4] = {0, 0, 0, 0}; /* the first is the size. GUESS: that these 16 bytes, the last of the file's variables, belong here */
 

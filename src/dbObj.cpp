@@ -375,7 +375,7 @@ int addObj(cObj *pObj) {
     return 0;
 }
 
-/* Shows two numbers of objects as a bar, those there are and those there is room for. GUESS: the game removed this function; known are only its place and its last
+/* Shows two numbers of objects as a bar, those there are and those there is room for. GUESS: nothing calls this function, all that is left of it in the game are its place and its last
    instruction */
 void drawObjNum(u32 num, u32 max) {
     Gp_draw_rect(0.0f, 2400.0f, 0.0f, max * 16, 128.0f, 0x80000000, 0.0f, NULL, OT_TYPE_8, 1, 1);

@@ -199,7 +199,7 @@ void KillEmitter(eEffDataType type, eEffId id) {
     }
 }
 
-/* Does the object have the part that an emitter is to follow? GUESS: the game removed this function; known is only its text */
+/* Does the object have the part that an emitter is to follow? GUESS: nothing calls this function, all that is left of it in the game is its text */
 bool checkPartsNo(const cObj *pObj, int partsNo) {
     bool isOk = true;
     if (partsNo >= pObj->getPartsNum()) {

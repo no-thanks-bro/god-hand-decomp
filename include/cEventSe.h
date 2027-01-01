@@ -26,7 +26,7 @@ class cEventSe : public cEventSeqPlayer<cEventSeqSe> {
 public:
     void initPlay();
     void movePlay() const;
-    void movePlaySeq(const cEventSeqSe *) const;
+    void movePlaySeq(const cEventSeqSe *pSeq) const;
     void quitPlay();
 
     /* size 0x18 */

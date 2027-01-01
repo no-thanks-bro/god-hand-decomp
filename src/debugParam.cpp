@@ -6,7 +6,7 @@
 
 DEBUG_PARAM DebugParam;
 
-/* Shows a line of words, one below the other. GUESS: the game removed this function; known are only its texts
+/* Shows a line of words, one below the other. GUESS: nothing calls this function, all that is left of it in the game are its texts
    and that a container of the C++ library took its memory from here */
 void printWords(char *line) {
     vector<char *> words;

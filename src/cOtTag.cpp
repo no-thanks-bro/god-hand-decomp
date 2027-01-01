@@ -114,7 +114,7 @@ int cActionButtonUnit::isActOk() {
     return 0;
 }
 
-/* The name of the action. GUESS: the game removed this function; known are only its texts. Their order is that of the numbers */
+/* The name of the action. GUESS: nothing calls this function, all that is left of it in the game are its texts. Their order is that of the numbers */
 const char *cActionButtonUnit::getActName() {
     eActType type = m_ActType;
     if (type == ACT_TYPE_OPEN) {

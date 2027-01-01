@@ -154,7 +154,7 @@ void cMessDrawFont::setEnvInit() {
     setRubyData(0, 0);
     setDrawCounter(0, 0);
     setDrawPos(0.0f, 0.0f, (eMessDrawFontPosAttr)2);
-    if (Sys.m_Language == cSys::LANGUAGE_JP) { /* both arms are equal, in the game too */
+    if (Sys.m_Language == cSys::LANGUAGE_JP) { /* both branches do the same */
         setSpace(2.0f, -10.0f);
     } else {
         setSpace(2.0f, -10.0f);
@@ -1246,7 +1246,7 @@ void MessScript::startClose() {
     }
 }
 
-/* Is there a picture for the texts? GUESS: the game removed this function; known is only its text */
+/* Is there a picture for the texts? GUESS: nothing calls this function, all that is left of it in the game is its text */
 bool isMessTexture() {
     return SearchData(Sys.m_pSysData, "TM3", 0) != 0;
 }

@@ -32,13 +32,13 @@ public:
         PARENT = -2
     };
 
-    void setName(char *);
-    void checkParentObj(cEventSeq *);
-    void checkOverCut(cEventSeq *);
-    void checkNotMotion(cEventSeq *);
-    void checkOverMotion(cEventSeq *);
-    int isMotionFrame(const cEventSeq *) const;
-    int isFirstLoop(const cEventSeq *) const;
+    void setName(char *name);
+    void checkParentObj(cEventSeq *pSeq);
+    void checkOverCut(cEventSeq *pSeq);
+    void checkNotMotion(cEventSeq *pSeq);
+    void checkOverMotion(cEventSeq *pSeq);
+    int isMotionFrame(const cEventSeq *pSeq) const;
+    int isFirstLoop(const cEventSeq *pSeq) const;
 
     /* GUESS: the name; how far the scene is on its way from one row to the next, 0 to 1 */
     f32 getInterRate(const cEventSeq *pSeq, const cEventSeq *pNext) const {

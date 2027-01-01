@@ -27,8 +27,8 @@ class cEventVib : public cEventSeqPlayer<cEventSeqVib> {
 public:
     void initPlay();
     void movePlay() const;
-    void movePlaySeqData(cEventSeqVib *, cEventSeqVib *) const;
-    void movePlaySeqParam(cEventSeqVib *, cEventSeqVib *) const;
+    void movePlaySeqData(cEventSeqVib *pSeq, cEventSeqVib *pNext) const;
+    void movePlaySeqParam(cEventSeqVib *pSeq, cEventSeqVib *pNext) const;
     void quitPlay();
 
     mutable u32 m_SmallCount; /* 0x018 */

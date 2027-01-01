@@ -170,7 +170,7 @@ void Trans() {
     SubScr->trans();
 }
 
-/* GUESS: the game removed this function; known is only its text */
+/* GUESS: nothing calls this function, all that is left of it in the game is its text */
 void dispTransName(s16 x) {
     DebugPrintf(x, 0, 0, "TRANS");
 }

@@ -94,7 +94,7 @@ void espSys::effDataRelease(eEffDataType type) {
     releaseSlot(type, 0);
 }
 
-/* The name of an effect. GUESS: the game removed this function; known is only its text */
+/* The name of an effect. GUESS: nothing calls this function, all that is left of it in the game is its text */
 void getEffIdString(char *pText, eEffId id) {
     sprintf(pText, "Co_");
 }
@@ -175,7 +175,7 @@ int espSys::releaseSlot(eEffDataType type, int isAll) {
     return ret;
 }
 
-/* What lies in the slots and how many use it, on the screen. GUESS: the game removed this function; known are only its texts */
+/* What lies in the slots and how many use it, on the screen. GUESS: nothing calls this function, all that is left of it in the game are its texts */
 void espSys::dispSlot(s16 x, s16 y) {
     EFF_DATA_SLOT *pSlot = m_Slot;
     for (u32 i = 0; i < SLOT_NUM; i++) {

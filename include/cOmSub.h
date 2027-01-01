@@ -8,7 +8,7 @@
 #include "cGameObj.h"
 #include "objId.h"
 
-/* GUESS: the names of these; the game only shows their code */
+/* GUESS: the names of these */
 inline void vecAdd(const cVec &a, const cVec &b, cVec &dst) { dst = a + b; }
 inline void vecSub(const cVec &a, const cVec &b, cVec &dst) { dst = a - b; }
 inline void vecScale(const cVec &a, f32 rate, cVec &dst) { dst = a * rate; }
@@ -160,7 +160,7 @@ public:
     enum { STEP3_INIT, STEP3_FALL, STEP3_FINISH, STEP3_END };
 
     int move(); /* 1: it still moves */
-    /* GUESS: the names of the functions without another word; the game only shows their code */
+    /* GUESS: the names of the functions without another word */
     int move1(); /* faster, evenly, slower, in a given time */
     int move2(); /* does nothing */
     int move3(); /* it falls, and jumps up again until it is too slow */

@@ -114,7 +114,7 @@ dbClass::dbClass() {
 dbClass::~dbClass() {
 }
 
-/* The place of a file of the game. GUESS: the game removed this function; known are only its texts */
+/* The place of a file of the game. GUESS: nothing calls this function, all that is left of it in the game are its texts */
 void dbClass::getDataPath(char *path, const char *name) {
     sprintf(path, "/GodHand/data/%s", name);
     if (strncmp(name, "host0:d:", 8) != 0) {
@@ -123,7 +123,7 @@ void dbClass::getDataPath(char *path, const char *name) {
 }
 
 /* Opens a file on the computer of the programmers.
-   GUESS: the game removed this function; known are only its texts and the size of its frame */
+   GUESS: nothing calls this function, all that is left of it in the game are its texts and the size of its frame */
 int dbClass::openHostFile(const char *name) {
     char path[256];
     if (strncmp(name, "//Express5800/share", 19) == 0) {
@@ -134,7 +134,7 @@ int dbClass::openHostFile(const char *name) {
     return sceOpen(path, SCE_RDONLY);
 }
 
-/* The place of the same file on the disc. GUESS: the game removed this function; known are only its texts */
+/* The place of the same file on the disc. GUESS: nothing calls this function, all that is left of it in the game are its texts */
 void dbClass::getDiscPath(char *path, const char *name) {
     if (strncmp(name, "d:/GodHand", 10) == 0) {
         name += 10;

@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-/* GUESS: the names; the game only shows the code */
+/* GUESS: the names */
 inline bool bitTest(u32 flag, int no) { return ((s64)flag >> no) & 1; }
 inline bool flagTest(const int &flag, int no) { return ((u64)flag >> no) & 1; } /* for a flag word with a sign */
 inline bool flagTest(const u32 &flag, int no) { return ((u64)flag >> no) & 1; }

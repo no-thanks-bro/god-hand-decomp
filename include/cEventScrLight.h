@@ -32,12 +32,12 @@ class cEventScrLight : public cEventSeqPlayer<cEventSeqScrLight> {
 public:
     void initPlay();
     void movePlay();
-    void movePlayDirect(const cEventSeqScrLight *) const;
-    void movePlayInter(const cEventSeqScrLight *, const cEventSeqScrLight *) const;
+    void movePlayDirect(const cEventSeqScrLight *pSeq) const;
+    void movePlayInter(const cEventSeqScrLight *pSeq, const cEventSeqScrLight *pNext) const;
     void quitPlay();
-    void copyFrom(cEventSeqScrLight *);
-    void copyFromRoomData(cEventSeqScrLight *, int);
-    void copyFromOrigin(cEventSeqScrLight *);
+    void copyFrom(cEventSeqScrLight *pSeq);
+    void copyFromRoomData(cEventSeqScrLight *pSeq, int no);
+    void copyFromOrigin(cEventSeqScrLight *pSeq);
 
     int m_LightNo;              /* 0x018 cWorldLight::m_CurrentNo before the scene */
     cEventSeqScrLight m_Origin; /* 0x01C as it was before the scene */

@@ -215,7 +215,7 @@ void cSkillListManager::Renew_List_Flag(PL_SKILL skill, u32 &num, u32 flag, u8 o
     }
 }
 
-/* By the number of the blow. GUESS: the game removed this function; known is its copy in the room r000 */
+/* By the number of the blow. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 void cSkillListManager::DataSort_DataNo() {
     if (!m_pTable || !m_Num) {
         return;
@@ -276,7 +276,7 @@ void cSkillListManager::DataSort_SortNo() {
     } while (isChange);
 }
 
-/* By the number of the name. GUESS: the game removed this function; known is its copy in the room r000 */
+/* By the number of the name. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 void cSkillListManager::DataSort_FontNo() {
     if (!m_pTable || !m_Num) {
         return;
@@ -307,7 +307,7 @@ void cSkillListManager::DataSort_FontNo() {
     } while (isChange);
 }
 
-/* Those with FLAG_4 last. GUESS: the game removed this function; known is its copy in the room r000 */
+/* Those with FLAG_4 last. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 void cSkillListManager::DataSort_TtoS() {
     DataSort_DataNo();
     if (!m_pTable || !m_Num) {
@@ -339,7 +339,7 @@ void cSkillListManager::DataSort_TtoS() {
     } while (isChange);
 }
 
-/* Those with FLAG_4 first. GUESS: the game removed this function; known is its copy in the room r000 */
+/* Those with FLAG_4 first. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 void cSkillListManager::DataSort_StoT() {
     DataSort_DataNo();
     if (!m_pTable || !m_Num) {
@@ -371,7 +371,7 @@ void cSkillListManager::DataSort_StoT() {
     } while (isChange);
 }
 
-/* The kicks first. GUESS: the game removed this function; known is its copy in the room r000 */
+/* The kicks first. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 void cSkillListManager::DataSort_KtoP() {
     DataSort_SortNo();
     if (!m_pTable || !m_Num) {
@@ -403,7 +403,7 @@ void cSkillListManager::DataSort_KtoP() {
     } while (isChange);
 }
 
-/* The punches first. GUESS: the game removed this function; known is its copy in the room r000 */
+/* The punches first. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 void cSkillListManager::DataSort_PtoK() {
     DataSort_SortNo();
     if (!m_pTable || !m_Num) {
@@ -435,7 +435,7 @@ void cSkillListManager::DataSort_PtoK() {
     } while (isChange);
 }
 
-/* By the price. GUESS: the game removed this function; known is its copy in the room r000 */
+/* By the price. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 void cSkillListManager::DataSort_Price() {
     if (!m_pTable || !m_Num) {
         return;
@@ -497,7 +497,7 @@ void cSkillListManager::AddListSkill(int no, u8 value) {
     }
 }
 
-/* Takes a blow from the player. GUESS: the game removed this function; known is its copy in the room r000 */
+/* Takes a blow from the player. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 void cSkillListManager::SubSkill(PL_SKILL skill) {
     if (m_pTable) {
         CoreSave.setSkill(skill, SKILL_NONE);
@@ -510,7 +510,7 @@ void cSkillListManager::SubListSkill(int no) {
     }
 }
 
-/* The price of all blows of the shop that are in the combos. GUESS: the game removed this function; known is its copy in the room r000 */
+/* The price of all blows of the shop that are in the combos. GUESS: nothing calls this function, it is written after its copy in the room r000 */
 u32 cSkillListManager::GetShopGold() {
     if (!m_pTable) {
         return 0;

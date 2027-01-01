@@ -22,12 +22,12 @@ class cEventFilter : public cEventSeqPlayer<cEventSeqFilter> {
 public:
     void initPlay();
     void movePlay();
-    void movePlayDirect(const cEventSeqFilter *) const;
-    void movePlayInter(const cEventSeqFilter *, const cEventSeqFilter *) const;
+    void movePlayDirect(const cEventSeqFilter *pSeq) const;
+    void movePlayInter(const cEventSeqFilter *pSeq, const cEventSeqFilter *pNext) const;
     void quitPlay();
-    void copyFrom(cEventSeqFilter *);
-    void copyFromRoomData(cEventSeqFilter *, int);
-    void copyFromOrigin(cEventSeqFilter *);
+    void copyFrom(cEventSeqFilter *pSeq);
+    void copyFromRoomData(cEventSeqFilter *pSeq, int no);
+    void copyFromOrigin(cEventSeqFilter *pSeq);
 
     cEventSeqFilter m_Origin;        /* 0x018 as it was before the scene */
     mutable cEventSeqFilter m_Inter; /* 0x300 between two rows */

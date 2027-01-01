@@ -10,7 +10,7 @@ class esp19 : public espBase
 {
 public:
     virtual ~esp19() {}
-    virtual int setup(tagEFF_PARAM *);
+    virtual int setup(tagEFF_PARAM *pParam);
     virtual void update();
     virtual void Trans();
 

@@ -558,7 +558,7 @@ void cModel::Tag_set_rate(int no, bool isFar) {
     } else {
         bool isSort = flagTest(getMeshPtr(0)->m_Flag, 7);
         for (MESH *mesh = getMeshPtr(0); mesh; mesh = mesh->m_pNext) {
-            if (isSort) { /* both arms are equal, in the game too */
+            if (isSort) { /* both branches do the same */
                 setMeshTestReg(mesh, SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2), frame);
             } else {
                 setMeshTestReg(mesh, SCE_GS_SET_TEST(1, 6, alpha, 1, 0, 0, 1, 2), frame);

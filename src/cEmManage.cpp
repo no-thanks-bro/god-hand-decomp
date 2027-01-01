@@ -1176,7 +1176,7 @@ int cEmManage::startPair() {
     to *= mtx;
     to += pos;
     if (ChkLine(from, to, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, true)) return 0;
-    pos2 = to - from; /* set again in the next line, in the game too */
+    pos2 = to - from; /* set again in the next line */
     pos2 = pos.normalize();
     pos2 *= 1.8f;
     pos2 += pos;

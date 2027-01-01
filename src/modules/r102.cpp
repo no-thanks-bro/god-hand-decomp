@@ -550,7 +550,7 @@ static void taskMuteki(void *arg) {
     }
 }
 
-/* GUESS: the name; the game only shows the code */
+/* GUESS: the name */
 inline bool isInFront(const cVec &pos, f32 angY, const cVec &dest) { return Dest_ck(pos.v, angY, dest.v, 0.12217305f); }
 
 /* the battle begins when the player sees the enemies or is near them */
@@ -715,7 +715,7 @@ static void taskEscape() {
     Sce()->exit();
 }
 
-/* GUESS: the name; the game only shows the code */
+/* GUESS: the name */
 inline bool isDevil(int id) {
     bool isOver = id >= OBJ_ID_DEVIL;
     return isOver && id < OBJ_ID_OM;

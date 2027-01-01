@@ -275,8 +275,8 @@ public:
     virtual ~espSys();
     void roomInit();
     void roomExit();
-    void effDataRegist(eEffDataType, void *);
-    void effDataRelease(eEffDataType);
+    void effDataRegist(eEffDataType type, void *pFile);
+    void effDataRelease(eEffDataType type);
     void sstClearSetFlag();
     /* GUESS: the names of all below */
     void clearSlot();
@@ -291,7 +291,7 @@ public:
     void startSst(int no);
     void stopSst(int no);
     EST_FILE *getSst(int no);
-    int getEffT32Addr(eEffDataType, int);
+    int getEffT32Addr(eEffDataType type, int no);
     EST_FILE *getEst(int type, int no); /* no: from 1 on; 0: it is not there */
 
     enum

@@ -29,7 +29,7 @@ struct CLOTH_HIT_LIST {
     CLOTH_HIT *m_pHit; /* 0x04 */
 };
 
-/* GUESS: the names of these four; the game only shows their code */
+/* GUESS: the names of these four */
 CLOTH_HIT_LIST *ClothMakeHitList(cObj *obj, CLOTH_COLLISION *collision, u32 num);
 int ClothHitLine(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list); /* the same for the whole joint from parent to pos */
 void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *list); /* pushes both ends of a line out of all shapes */

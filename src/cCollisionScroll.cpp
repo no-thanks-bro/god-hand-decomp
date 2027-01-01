@@ -604,7 +604,7 @@ void cCollisionScroll::move() {
     }
 }
 
-/* Shows the number and the material of a face on the screen. GUESS: the game removed this function; known are only its texts */
+/* Shows the number and the material of a face on the screen. GUESS: nothing calls this function, all that is left of it in the game are its texts */
 void printMaterial(int x, int y, int no, const AK_HIT_INFO &info) {
     printf(x, y, 0, 4, "%d", no);
     static const char *const names[] = {
@@ -1576,7 +1576,7 @@ AKG_HIDE_MODEL *cCollisionScroll::getHideModel(u16 no) {
     return &m_pHideModel[no];
 }
 
-/* Draws a box from its corners, as squares. GUESS: the game removed this function; known is only its table */
+/* Draws a box from its corners, as squares. GUESS: nothing calls this function, all that is left of it in the game is its table */
 void drawBoxSquare(const cVec *pCorner, u32 color) {
     cVec pos[4];
     for (int i = 0; i < cCollisionScrollBox::FACE_NUM; i++) {
@@ -1587,7 +1587,7 @@ void drawBoxSquare(const cVec *pCorner, u32 color) {
     }
 }
 
-/* The same as triangles. GUESS: the game removed this function; known is only its table */
+/* The same as triangles. GUESS: nothing calls this function, all that is left of it in the game is its table */
 void drawBoxTriangle(const cVec *pCorner, u32 color) {
     cVec pos[3];
     for (int i = 0; i < cCollisionScrollBox::FACE_NUM * 2; i++) {

@@ -1018,7 +1018,7 @@ void Quaternion::SetRotationMatrix(const cMatrix &mtx) {
     }
 }
 
-/* The smallest and the largest size of the four numbers. GUESS: the game removed this function; known is only what it begins with, the largest f32 and 0 */
+/* The smallest and the largest size of the four numbers. GUESS: nothing calls this function, all that is left of it in the game is what it begins with, the largest f32 and 0 */
 void Quaternion::GetRange(f32 &min, f32 &max) const {
     f32 range[2] = {FLT_MAX, 0.0f};
     for (int i = 0; i < 4; i++) {

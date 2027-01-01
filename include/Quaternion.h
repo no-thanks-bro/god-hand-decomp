@@ -27,7 +27,7 @@ public:
         y = vy;
         z = vz;
     }
-    /* GUESS: the operators; the game only shows their code */
+    /* GUESS: the operators */
     Quaternion &operator=(const Quaternion &o) {
         x = o.x;
         y = o.y;

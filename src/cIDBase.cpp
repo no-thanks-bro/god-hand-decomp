@@ -481,7 +481,7 @@ void cIDBase::transMessage(cIDWork *pWork) {
     }
     MessDrawFont.setZ(pWork->m_OtNo);
     MessDrawFont.setScale(pWork->m_DispScaleX, pWork->m_DispScaleY);
-    if (Sys.m_Language == cSys::LANGUAGE_JP) { /* both arms are equal, in the game too */
+    if (Sys.m_Language == cSys::LANGUAGE_JP) { /* both branches do the same */
         MessDrawFont.setSpace(2.0f, -pWork->m_DispScaleY * 26.0f + 8.0f);
     } else {
         MessDrawFont.setSpace(2.0f, -pWork->m_DispScaleY * 26.0f + 8.0f);

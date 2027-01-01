@@ -76,7 +76,7 @@ public:
     s16 getLetterHeight(u16 code); /* GUESS: the name; without the empty lines above it */
     u8 getAttr(u16 code); /* GUESS: the name; bit 0: the letter makes no sound */
     void roomInit();
-    void setTextureAddr(eFontKind kind, u32 *pTex, u32 *pTable);
+    void setTextureAddr(eFontKind kind, u32 *pTexData, u32 *pTableData);
     void move();
     void setParam(u32 color, u16 a, f32 x, f32 y, f32 z, eOtType type, u32 no);
     void resetPacket();

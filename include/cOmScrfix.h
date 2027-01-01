@@ -35,8 +35,8 @@ public:
     virtual ~cOmScrfix();
     virtual int Initialize();
     virtual void Move();
-    virtual void setPos(const cVec &);
-    virtual void setRot(const cVec &);
+    virtual void setPos(const cVec &pos);
+    virtual void setRot(const cVec &rot);
     virtual void setBreak();
     virtual void setDamageEffect();
     virtual void setBreakEffect();

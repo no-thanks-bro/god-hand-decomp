@@ -103,7 +103,7 @@ static void (cEm00::*R1_act_func[])() = {
     &cEm00::R1_appearNoHit, &cEm00::R1_sitChair, &cEm00::R1_em65Separate, &cEm00::R1_loseEm66, /* 152 */
     &cEm00::R1_waitAndStep, &cEm00::R1_step, &cEm00::R1_jumpBack, &cEm00::R1_dizzy, /* 156 */
     &cEm00::R1_floatToCenter, &cEm00::R1_arenaStand, &cEm00::R1_arenaMove, &cEm00::R1_arenaBlow, /* 160 */
-    &cEm00::R1_arenaMoveToPlayer, &cEm00::R1_arenaDown, &cEm00::R1_arenaShoot, &cEm00::func_0024AA68, /* 164 */
+    &cEm00::R1_arenaMoveToPlayer, &cEm00::R1_arenaDown, &cEm00::R1_arenaShoot, &cEm00::R1_arenaShootArmor, /* 164 */
     &cEm00::R1_arenaCatch, &cEm00::R1_arenaChangeSide, &cEm00::R1_arenaGroundBlow, &cEm00::R1_arenaTurnBlow, /* 168 */
     &cEm00::R1_callEm20, &cEm00::R1_fourMotions /* 172 */
 };
@@ -2951,7 +2951,7 @@ int cEm00::setup(const SET_EM_DATA *pSet, cEmBase *pParent)
                 m_pEm53 = 0;
             }
         }
-        m_pPl03 = 0; /* set again in the next line, in the game too */
+        m_pPl03 = 0; /* set again in the next line */
         m_pPl03 = CreateObj(OBJ_ID_PL03, OBJ_ID_NONE);
         if (m_pPl03) {
             m_pPl03->Initialize();
@@ -12044,7 +12044,7 @@ void cEm00::R1_run() {
     ckJumpUp();
 }
 
-/* GUESS: the name; the game only shows its code. The higher the level, the larger m_NearerNum may be */
+/* GUESS: the name. The higher the level, the larger m_NearerNum may be */
 static inline int canAttackAtLevel(const cEm00 *em) {
     int ret = 1;
 
@@ -12786,7 +12786,7 @@ void cEm00::R1_walkSide() {
             }
             break;
         case OBJ_ID_EM64:
-            if (side) { /* both arms are equal, in the game too */
+            if (side) { /* both branches do the same */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -12795,7 +12795,7 @@ void cEm00::R1_walkSide() {
             }
             break;
         case OBJ_ID_EM65:
-            if (side) { /* both arms are equal, in the game too */
+            if (side) { /* both branches do the same */
                 motion = m_pData[3529] + (u32)m_pData;
                 seq = m_pData[3530] + (u32)m_pData;
             } else {
@@ -12832,7 +12832,7 @@ void cEm00::R1_walkSide() {
             }
             break;
         case OBJ_ID_EM23:
-            if (side) { /* both arms are equal, in the game too */
+            if (side) { /* both branches do the same */
                 motion = m_pData[2894] + (u32)m_pData;
                 seq = m_pData[2895] + (u32)m_pData;
             } else {
@@ -13608,7 +13608,7 @@ void cEm00::R1_jumpThrow() {
     case 7:
         if (m_SeqFlag & SEQ_NEXT) {
             m_pPos->y += m_WorkVec[0].y * m_MotionSpeed;
-            if (m_WorkVec[0].y <= 0.0f) { /* both arms are equal, in the game too */
+            if (m_WorkVec[0].y <= 0.0f) { /* both branches do the same */
                 m_WorkVec[0].y -= m_MotionSpeed * 0.007f;
             } else {
                 m_WorkVec[0].y -= m_MotionSpeed * 0.007f;
@@ -13745,7 +13745,7 @@ void cEm00::R1_dashBlow() {
     moveAttack();
 }
 
-/* GUESS: the name; the game only shows its code. In an attack m_WorkI[0] is the time while he turns to the player;
+/* GUESS: the name. In an attack m_WorkI[0] is the time while he turns to the player;
    it is shorter at the lower levels */
 static inline void scaleTurnTime(cEm00 *em) {
     switch (CoreSave.getGameLevel()) {
@@ -32177,7 +32177,7 @@ void cEm00::R1_standUp() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -32186,7 +32186,7 @@ void cEm00::R1_standUp() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3529] + (u32)m_pData;
                 seq = m_pData[3530] + (u32)m_pData;
             } else {
@@ -32254,7 +32254,7 @@ void cEm00::R1_standUp() {
             }
             break;
         case OBJ_ID_EM23:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[2975] + (u32)m_pData;
                 seq = m_pData[2976] + (u32)m_pData;
             } else {
@@ -35077,7 +35077,7 @@ void cEm00::R1_createEm1F() {
             seq = m_pData[3411] + (u32)m_pData;
         }
         SetMotion(this, motion, seq, 3, 0.0f, 0, 0);
-        if (CoreSave.getGameLevel() == 5) { /* both arms are equal, in the game too */
+        if (CoreSave.getGameLevel() == 5) { /* both branches do the same */
             SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, m_pEffectWeapon);
         } else {
             SetMotionEffect(this, (eEffDataType)0x77, (eEffId)10, 0, (eEspEraseMode)2, m_pEffectWeapon);
@@ -36848,7 +36848,7 @@ void cEm00::R1_arenaShoot() {
     }
 }
 
-void cEm00::func_0024AA68() {
+void cEm00::R1_arenaShootArmor() {
     u16 flag;
 
     m_Flag |= FLAG_LOOK_PLAYER | FLAG_NO_GROUND | FLAG_NO_WALL;
@@ -41824,7 +41824,7 @@ void cEm00::R1_damageBlowAway() {
         if (m_Hp <= 0 && !(m_Flag2 & FLAG2_NO_LOST)) {
             dropItem();
             if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & FLAG2_DIE_VANISH)) {
-                func_00273630();
+                onDead();
                 if (checkDeadFlag() == 0 && m_DeadFlagNo != DEAD_FLAG_NONE) {
                     CoreSave.addKillEmNum();
                     setDeadFlag();
@@ -42328,7 +42328,7 @@ void cEm00::R1_damagePulled() {
         if (m_Hp <= 0) {
             dropItem();
             if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & FLAG2_DIE_VANISH)) {
-                func_00273630();
+                onDead();
                 if (checkDeadFlag() == 0 && m_DeadFlagNo != DEAD_FLAG_NONE) {
                     CoreSave.addKillEmNum();
                     setDeadFlag();
@@ -42840,7 +42840,7 @@ void cEm00::R1_damageLaunch() {
         m_WorkI[1] = 0;
         switch (m_EmKind) {
         default:
-            if (irand() & 1) { /* both arms are equal, in the game too */
+            if (irand() & 1) { /* both branches do the same */
                 motion = m_pData[366] + (u32)m_pData;
                 seq = m_pData[367] + (u32)m_pData;
             } else {
@@ -43069,7 +43069,7 @@ void cEm00::R1_damageLaunch() {
         m_WorkTime[0] = 1.0f;
         switch (m_EmKind) {
         default:
-            if (irand() & 1) { /* both arms are equal, in the game too */
+            if (irand() & 1) { /* both branches do the same */
                 motion = m_pData[368] + (u32)m_pData;
                 seq = m_pData[369] + (u32)m_pData;
             } else {
@@ -44779,7 +44779,7 @@ void cEm00::R1_damageHead() {
             }
             break;
         case OBJ_ID_EM60:
-            if (irand() & 1) { /* both arms are equal, in the game too */
+            if (irand() & 1) { /* both branches do the same */
                 motion = m_pData[3177] + (u32)m_pData;
                 seq = m_pData[3178] + (u32)m_pData;
             } else {
@@ -45020,7 +45020,7 @@ void cEm00::R1_damageStandUp() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -45029,7 +45029,7 @@ void cEm00::R1_damageStandUp() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3529] + (u32)m_pData;
                 seq = m_pData[3530] + (u32)m_pData;
             } else {
@@ -45098,7 +45098,7 @@ void cEm00::R1_damageStandUp() {
             }
             break;
         case OBJ_ID_EM23:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[2975] + (u32)m_pData;
                 seq = m_pData[2976] + (u32)m_pData;
             } else {
@@ -45829,7 +45829,7 @@ void cEm00::R1_damageAnger() {
             }
             break;
         case OBJ_ID_EM64:
-            if (irand() & 1) { /* both arms are equal, in the game too */
+            if (irand() & 1) { /* both branches do the same */
                 motion = m_pData[3264] + (u32)m_pData;
                 seq = m_pData[3265] + (u32)m_pData;
             } else {
@@ -45838,7 +45838,7 @@ void cEm00::R1_damageAnger() {
             }
             break;
         case OBJ_ID_EM65:
-            if (irand() & 1) { /* both arms are equal, in the game too */
+            if (irand() & 1) { /* both branches do the same */
                 motion = m_pData[3590] + (u32)m_pData;
                 seq = m_pData[3591] + (u32)m_pData;
             } else {
@@ -46190,7 +46190,7 @@ void cEm00::R1_damageFlat() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -46199,7 +46199,7 @@ void cEm00::R1_damageFlat() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3590] + (u32)m_pData;
                 seq = m_pData[3591] + (u32)m_pData;
             } else {
@@ -46261,7 +46261,7 @@ void cEm00::R1_damageFlat() {
             break;
         case OBJ_ID_EM23:
             if (m_SeqFlag & SEQ_DOWN) {
-                if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+                if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                     motion = m_pData[2973] + (u32)m_pData;
                     seq = m_pData[2974] + (u32)m_pData;
                 } else {
@@ -46450,7 +46450,7 @@ void cEm00::R1_damageRecover() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -46459,7 +46459,7 @@ void cEm00::R1_damageRecover() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3590] + (u32)m_pData;
                 seq = m_pData[3591] + (u32)m_pData;
             } else {
@@ -46472,7 +46472,7 @@ void cEm00::R1_damageRecover() {
         case OBJ_ID_EM07:
         case OBJ_ID_EM08:
         case OBJ_ID_EM24:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[1514] + (u32)m_pData;
                 seq = m_pData[1515] + (u32)m_pData;
             } else {
@@ -46481,7 +46481,7 @@ void cEm00::R1_damageRecover() {
             }
             break;
         case OBJ_ID_EM41:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3771] + (u32)m_pData;
                 seq = m_pData[3772] + (u32)m_pData;
             } else {
@@ -46491,7 +46491,7 @@ void cEm00::R1_damageRecover() {
             break;
         case OBJ_ID_EM09:
         case OBJ_ID_EM1F:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[1514] + (u32)m_pData;
                 seq = m_pData[1515] + (u32)m_pData;
             } else {
@@ -46519,7 +46519,7 @@ void cEm00::R1_damageRecover() {
         case OBJ_ID_EM20:
         case OBJ_ID_EM21:
         case OBJ_ID_EM22:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[390] + (u32)m_pData;
                 seq = m_pData[391] + (u32)m_pData;
             } else {
@@ -46528,7 +46528,7 @@ void cEm00::R1_damageRecover() {
             }
             break;
         case OBJ_ID_EM23:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[2975] + (u32)m_pData;
                 seq = m_pData[2976] + (u32)m_pData;
             } else {
@@ -48426,7 +48426,7 @@ void cEm00::R1_die() {
             Snd.SeCall(SE_BLK_EM, (s16)(GetSeqSEBase(this) + 35), *this, 0, 0, 0, 0);
             break;
         case OBJ_ID_EM60:
-            if (irand() & 1) { /* both arms are equal, in the game too */
+            if (irand() & 1) { /* both branches do the same */
                 motion = m_pData[3177] + (u32)m_pData;
                 seq = m_pData[3178] + (u32)m_pData;
             } else {
@@ -48627,7 +48627,7 @@ void cEm00::R1_dieLying() {
             }
             break;
         case OBJ_ID_EM64:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3227] + (u32)m_pData;
                 seq = m_pData[3228] + (u32)m_pData;
             } else {
@@ -48636,7 +48636,7 @@ void cEm00::R1_dieLying() {
             }
             break;
         case OBJ_ID_EM65:
-            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both arms are equal, in the game too */
+            if (m_SeqFlag & SEQ_LIE_TURNED) { /* both branches do the same */
                 motion = m_pData[3590] + (u32)m_pData;
                 seq = m_pData[3591] + (u32)m_pData;
             } else {
@@ -48897,7 +48897,7 @@ void cEm00::R1_dieVanish() {
                 dropItem();
             }
             if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & FLAG2_DIE_VANISH)) {
-                func_00273630();
+                onDead();
                 if (!checkDeadFlag() && m_DeadFlagNo != DEAD_FLAG_NONE) {
                     CoreSave.addKillEmNum();
                     setDeadFlag();
@@ -48915,7 +48915,7 @@ void cEm00::R1_dieVanish() {
         m_WorkTime[2] = 0.0f;
         dropItem();
         if (m_EmKind != OBJ_ID_EM1F || !(m_Flag2 & FLAG2_DIE_VANISH)) {
-            func_00273630();
+            onDead();
             if (!checkDeadFlag() && m_DeadFlagNo != DEAD_FLAG_NONE) {
                 CoreSave.addKillEmNum();
                 setDeadFlag();
@@ -54347,14 +54347,14 @@ void cEm00::createFollowBall() {
     }
 }
 
-void cEm00::shootBalls(u32 num, int a) {
+void cEm00::shootBalls(u32 num, int isAbove) {
     if (!isKind(OBJ_ID_EM11)) {
         return;
     }
     u32 count = 0;
     for (u32 i = 0; i < 8 && count < num; i++) {
         if (m_pBall[i]) {
-            m_pBall[i]->setShot(a);
+            m_pBall[i]->setShot(isAbove);
             m_pBall[i] = 0;
             count++;
         }
@@ -55439,11 +55439,11 @@ int cEm00::setGotoFarPlace() {
     return 1;
 }
 
-void cEm00::setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b) {
+void cEm00::setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 isStart, f32 time) {
     m_GotoPos = pos;
-    m_GotoTime = b;
+    m_GotoTime = time;
     m_GotoType = type;
-    if (a) {
+    if (isStart) {
         setRno(this, R0_ACT, R1_GOTO, 0, 0);
     }
     if (type == EM00_GOTO_15) {
@@ -57512,7 +57512,7 @@ void cEm00::func_00273230() {
     field_0x624 = value;
 }
 
-void cEm00::func_00273630() {
+void cEm00::onDead() {
     int work[8]; /* not used */
 }
 

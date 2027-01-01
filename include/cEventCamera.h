@@ -16,17 +16,17 @@ struct cEventCameraCut {
 
 class cEventCamera {
 public:
-    void setCameraCut(cEventCameraCut *, u32);
+    void setCameraCut(cEventCameraCut *pCut, u32 base);
     void initPlay();
     void movePlay();
     void quitPlay();
-    MOTION_DATA *getCutMotionAddr(int) const;
-    int getCutLength(int) const;
-    int getCutType(int) const;
-    int getMainCutLength(int) const;
-    int isMotionFrame(u8, f32) const;
-    f32 getCutMainPassing(int, f32) const;
-    int isLoopCut(int) const;
+    MOTION_DATA *getCutMotionAddr(int cut) const;
+    int getCutLength(int cut) const;
+    int getCutType(int cut) const;
+    int getMainCutLength(int cut) const;
+    int isMotionFrame(u8 cut, f32 frame) const;
+    f32 getCutMainPassing(int cut, f32 frame) const;
+    int isLoopCut(int cut) const;
     /* GUESS: the name; 0: the cut has no main motion */
     u16 getMainLength(int cut) const {
         MOTION_DATA *pMain = m_pCut[cut].m_pMain;

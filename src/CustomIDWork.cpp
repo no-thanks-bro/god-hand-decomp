@@ -546,7 +546,7 @@ void cWorldLight::roomExit() {
     m_pFogArea = 0;
 }
 
-/* GUESS: the name; the game only shows the code. min is in the range, max is not */
+/* GUESS: the name. min is in the range, max is not */
 inline bool isLightId(int id, int min, int max) {
     bool isAbove = id >= min;
     return isAbove && id < max;
@@ -851,7 +851,7 @@ ROOM_LIGHT_DATA *cWorldLight::Light_curent_set2(u32 no) {
         if (pRoom->m_pLight[i].m_Type == LIGHT_DATA_TBL::TYPE_NONE) {
             continue;
         }
-        if (pRoom->m_pLight[i].m_Area[LIGHT_DATA_TBL::AREA_ALL]) { /* both arms are equal, in the game too */
+        if (pRoom->m_pLight[i].m_Area[LIGHT_DATA_TBL::AREA_ALL]) { /* both branches do the same */
             memcpy(&pWork->m_LightTbl[pWork->m_LightNum], &pRoom->m_pLight[i], sizeof(LIGHT_DATA_TBL));
         } else {
             memcpy(&pWork->m_LightTbl[pWork->m_LightNum], &pRoom->m_pLight[i], sizeof(LIGHT_DATA_TBL));
@@ -1198,7 +1198,7 @@ inline void getHostPath(char *path, const char *name) {
 }
 
 /* Reads the lights of a room from the computer of the programmers -> the version of the file, -1: another file.
-   GUESS: the game removed this function; known are only its texts, with the marks of the older versions */
+   GUESS: nothing calls this function, all that is left of it in the game are its texts, with the marks of the older versions */
 int LightData_LoadHost(const char *name) {
     char path[256];
     char mark[4];

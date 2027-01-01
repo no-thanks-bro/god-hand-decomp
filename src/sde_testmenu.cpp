@@ -139,7 +139,7 @@ void SdeTestMenuDisp(sdeTestMenu *menu) {
     DrawLines(Sde_test_menu_frame, 5, 0x80808080, 0);
 }
 
-/* GUESS: the game removed this function; known is only its text */
+/* GUESS: nothing calls this function, all that is left of it in the game is its text */
 void SdeTestNoDisp(short x, short y, int no) {
     DebugPrintf(x, y, 8, "%02d", no);
 }

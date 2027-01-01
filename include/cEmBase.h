@@ -43,8 +43,8 @@ public:
     virtual int vfunc_26() { return 0; }
     virtual void StartAction() {}
     virtual int isDeadHit() { return 0; }   /* it can still be hit without energy */
-    cParts *getBodyParts(int no) { return getParts(no); } /* GUESS: the name; the game only shows its code */
-    /* GUESS: the name; the game only shows its code */
+    cParts *getBodyParts(int no) { return getParts(no); } /* GUESS: the name */
+    /* GUESS: the name */
     u32 field_0x5b0;       /* 0x5B0 */
     int m_Stun;            /* 0x5B4: 0 to STUN_MAX; cEm00 is stunned from 200 on */
     f32 m_StunTime;        /* 0x5B8: until m_Stun gets smaller */

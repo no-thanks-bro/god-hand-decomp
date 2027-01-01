@@ -37,7 +37,7 @@ class cEventBgm : public cEventSeqPlayer<cEventSeqBgm> {
 public:
     void initPlay();
     void movePlay() const;
-    void movePlaySeq(const cEventSeqBgm *) const;
+    void movePlaySeq(const cEventSeqBgm *pSeq) const;
     void quitPlay();
 
     /* size 0x18 */

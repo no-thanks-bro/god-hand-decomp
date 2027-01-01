@@ -313,7 +313,7 @@ void classPAD_WORK::move() {
     scePadRead(1, 0, m_Data2.m_Byte);
     m_Data2.m_Button = ~m_Data2.m_Button;
     m_Data2.m_Stick = ~m_Data2.m_Stick;
-    if (bitCk(Sys.m_StopFlag, cSys::STOP_PAD2)) { /* both arms are equal, in the game too */
+    if (bitCk(Sys.m_StopFlag, cSys::STOP_PAD2)) { /* both branches do the same */
         setPad(&sys->m_Pad[1], 0);
     } else {
         setPad(&sys->m_Pad[1], 0);
@@ -733,7 +733,7 @@ void classPAD_WORK::Pad_act_all_stop() {
     }
 }
 
-/* Shows the buttons of a player on the screen. GUESS: the game removed this function; known is only its text */
+/* Shows the buttons of a player on the screen. GUESS: nothing calls this function, all that is left of it in the game is its text */
 void dispKey(const KEY_INFO *key) {
     DebugPrintf(0, 0, 0, "ON   %08X", (u32)key->m_On);
     DebugPrintf(0, 1, 0, "PUSH %08X", (u32)key->m_Push);
@@ -742,7 +742,7 @@ void dispKey(const KEY_INFO *key) {
     DebugPrintf(0, 4, 0, "REP  %08X", (u32)key->m_Rep);
 }
 
-/* Plays the record from its beginning. GUESS: the game removed this function; known is only its last instruction */
+/* Plays the record from its beginning. GUESS: nothing calls this function, all that is left of it in the game is its last instruction */
 void startReplay() {
     ReplayNo = 0;
 }

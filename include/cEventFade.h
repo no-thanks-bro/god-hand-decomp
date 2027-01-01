@@ -20,9 +20,9 @@ class cEventFade : public cEventSeqPlayer<cEventSeqFade> {
 public:
     void initPlay();
     void movePlay();
-    void movePlayDirect(const cEventSeqFade *);
-    void movePlayInter(const cEventSeqFade *, const cEventSeqFade *);
-    void setFade(u8, u8, u8, u8);
+    void movePlayDirect(const cEventSeqFade *pSeq);
+    void movePlayInter(const cEventSeqFade *pSeq, const cEventSeqFade *pNext);
+    void setFade(u8 r, u8 g, u8 b, u8 a);
     void killFade();
     void quitPlay();
 

@@ -375,6 +375,7 @@ public:
         R1_ARENA_MOVE_TO_PLAYER = 164,
         R1_ARENA_DOWN = 165,
         R1_ARENA_SHOOT = 166,
+        R1_ARENA_SHOOT_ARMOR = 167,
         R1_ARENA_CATCH = 168,
         R1_ARENA_CHANGE_SIDE = 169,
         R1_ARENA_GROUND_BLOW = 170,
@@ -479,7 +480,7 @@ public:
     virtual int isDeadHit();
     void offSunglass(bool a);
     void setEm65Separate();
-    void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
+    void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 isStart, f32 time);
     int isKind(eObjId id) { return m_EmKind == id; } /* GUESS: the name */
     int ckGoto();
     bool CkActive();
@@ -502,14 +503,13 @@ public:
     void setNeckMoveOff();
     void setNeckMoveOn();
 
-    /* where only the address stands, the use is not known yet */
     void entryPartsData();
-    void func_00208260();
+    void func_00208260(); /* empty; Release() begins with it */
     int setupKindModel();
     int ckDamage(); /* GUESS: the name; 1: a blow has changed the state */
     int ckEvadeAttack(int a);
     int ckDodge(); /* GUESS: the name; 1: it evades the blow, by a jump back (state 10) or by R1_vanish */
-    int func_0020D138();
+    int func_0020D138(); /* always 0; asked before ckEvadeAttack */
     int ckGuardByHits(); /* GUESS: the names of the next ones; 1: it has begun to block, after a number of blows that the level sets */
     int ckStrikeBack();
     int ckJumpOut();
@@ -692,7 +692,7 @@ public:
     void R1_arenaMoveToPlayer();
     void R1_arenaDown();
     void R1_arenaShoot();
-    void func_0024AA68();
+    void R1_arenaShootArmor(); /* GUESS: the name; nothing begins this state */
     void R1_arenaCatch();
     void R1_arenaChangeSide();
     void R1_arenaGroundBlow(); /* GUESS: the name; 170, createGroundBlow */
@@ -804,7 +804,7 @@ public:
     void startFadeIn();
     void moveSlopeAng();
     void startPartner(); /* GUESS: the name; the other of his kind in m_pPartner begins the state 101 */
-    void startAnger(int a);
+    void startAnger(int force);
     void setAttackWait(int wait, int waitAll); /* frames until it, and until every enemy, may attack again; less at the higher levels */
     int isSeenOrMoving(); /* GUESS: the name; 0: he stands still, far away behind the camera */
     int ckStun(); /* GUESS: the name; 1: m_Stun was high enough, m_DizzyTime begins */
@@ -831,8 +831,8 @@ public:
     int canLostHead(); /* GUESS: the name; not in the Japanese version, not after setNoLost */
     void setLostHead(); /* GUESS: the names of these two; the head comes off, if canLostHead allows it */
     void moveLostHead(); /* it falls and jumps up from the ground */
-    void func_00273230();
-    void func_00273630();
+    void func_00273230(); /* field_0x624 by the kind and the level; nothing calls it */
+    void onDead(); /* GUESS: the name; for an enemy that has died, empty */
     void moveBoomerang(); /* GUESS: the name; it comes back into his hand or lies on his back */
     int setGotoPlayerSide(f32 distance); /* to a free place in front of the player or beside him */
     int isBackFree(); /* 6 m behind it */

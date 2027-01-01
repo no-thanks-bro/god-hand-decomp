@@ -45,7 +45,7 @@ void MtxInitRot2D(cMatrix &mtx, f32 ang);
 
 void MtxInitRotY(cMatrix &m, f32 ang);
 
-/* GUESS: the names of these; the game only shows their code */
+/* GUESS: the names of these */
 inline void MtxInitUnit(cMatrix &mtx) { sceVu0UnitMatrix(mtx.m); }
 inline void MtxRotVec(cMatrix &mtx, const cVec &rot) { sceVu0RotMatrix(mtx.m, mtx.m, rot.v); }
 inline void MtxApply(f32 (&dst)[4], const cMatrix &mtx, const cVec &src) { sceVu0ApplyMatrix(dst, mtx, src); }

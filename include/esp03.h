@@ -13,7 +13,7 @@ class esp03 : public espStrip
 public:
     esp03();
     virtual ~esp03();
-    virtual int setup(tagEFF_PARAM *);
+    virtual int setup(tagEFF_PARAM *pParam);
     virtual void update();
     virtual void Trans();
 
