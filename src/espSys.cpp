@@ -490,7 +490,7 @@ int createEmitters(u32 num, EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PAR
             if (pParam && (pParam->m_Flag & tagEFF_PARAM::FLAG_EVENT_OBJ)) {
                 pTarget = getEventObjPtr(pEst->m_EventObjId);
             }
-            if (pTarget == 0 && pEst->m_PartsNo != -1 && pEst->m_PartsNo != -4) {
+            if (pTarget == 0 && pEst->m_PartsNo != EST_DATA::PARTS_OBJ && pEst->m_PartsNo != EST_DATA::PARTS_SCREEN) {
                 return 0;
             }
             espEmitter *pEmitter = PullEmitter(pEst->m_EmitterId);
@@ -752,9 +752,9 @@ void cEspVecPool::joinFree() {
 }
 
 int ESP_CONTROL::isValid() {
-    if (m_Magic == 0xCDCDCDCD) {
+    if (m_Magic == MAGIC) {
         return 1;
-    } else if (m_Magic != 0xCDCDCDCD) { /* FAKE: the second test is always true; without it the comparison is returned without a branch */
+    } else if (m_Magic != MAGIC) { /* FAKE: the second test is always true; without it the comparison is returned without a branch */
         return 0;
     }
     return 0;

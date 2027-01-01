@@ -11,8 +11,6 @@ struct ESP_CONTROL;
 class cObj;
 
 /* whose effects; named after the texts of getEffTypeString() */
-/* whose effects; named after the texts of getEffTypeString() */
-/* whose effects; named after the texts of getEffTypeString() */
 enum eEffDataType {
     eEffDataType_Core,
     eEffDataType_Room,            /* the room */
@@ -279,7 +277,7 @@ struct tagEFF_PARAM {
         FLAG_EVENT_CUT = 4, /* goes when the next cut of the event begins */
         FLAG_EVENT_OBJ = 8, /* the object is looked for by EST_DATA::m_EventObjId */
         FLAG_NO_SPEED_RATE = 0x40, /* moves as fast as usual, whatever espSys::m_SpeedRate says */
-        FLAG_LINKED_PARTS = 0x80 /* a strip ends at cParts::m_pLinked */
+        FLAG_MIRROR = 0x80 /* everything the other way round, and on the other side of the object: at cParts::m_pLinked */
     };
 };
 

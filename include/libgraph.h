@@ -151,6 +151,17 @@ enum {
     SCE_GS_PSMZ16S = 0x3A
 };
 
+/* the tests of the alpha and of the depth in SCE_GS_SET_TEST */
+enum {
+    SCE_GS_ALPHA_ALWAYS = 1,
+    SCE_GS_ALPHA_GEQUAL = 5,
+    SCE_GS_ALPHA_GREATER = 6
+};
+enum {
+    SCE_GS_ZALWAYS = 1,
+    SCE_GS_ZGEQUAL = 2
+};
+
 /* the values of the registers */
 #define SCE_GS_SET_ALPHA(a, b, c, d, fix) \
     ((u64)(a) | (u64)(b) << 2 | (u64)(c) << 4 | (u64)(d) << 6 | (u64)(fix) << 32)

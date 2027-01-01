@@ -216,12 +216,12 @@ void esp08::draw() {
     if (m_VanishFrame) {
         rate *= (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
     }
-    if (isControlled() == 1 && (m_pControl->m_Flag >> 1) & 1) {
+    if (isControlled() == 1 && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
         rate *= m_pControl->m_Alpha;
     }
-    int type = 1;
-    if (m_Layer >= 3) {
-        type = 2;
+    int type = cVram::TYPE_ALPHA;
+    if (m_Layer >= LAYER_COCKPIT) {
+        type = cVram::TYPE_COCKPIT;
     }
     int texNo = cVram_work.load(m_pTim2, type);
     int texW;
@@ -279,9 +279,9 @@ void esp08::draw() {
     putGifTag(pReg, SCE_GIF_SET_TAG(5, 0, 1, (u64)isShaded << 3 | SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1));
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
     if (m_Flag & FLAG_NO_DEPTH_TEST) {
-        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1));
+        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     } else {
-        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2));
+        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL));
     }
     bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
     putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked));

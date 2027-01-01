@@ -234,7 +234,7 @@ inline int isFlagSet(u32 flag, u32 mask) {
 
 void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int effId, cObj *pObj, cObj *pOwner, int ownerId, int paramFlag, int dataType,
                    int emitterFlag, u32 seed, u16 endFrame) {
-    int isMirror = isFlagOn(pParam->m_Flag, 0x80);
+    int isMirror = isFlagOn(pParam->m_Flag, tagEFF_PARAM::FLAG_MIRROR);
     m_RandSeed = seed;
     m_EffId = effId;
     m_pOwner = pOwner;
@@ -242,12 +242,12 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     m_OwnerId = ownerId;
     m_pControl = pParam->m_pControl;
     int partsNo = pEst->m_PartsNo;
-    if (pParam->m_PartsNo >= -3) {
-        if (pParam->m_PartsNo != -1) {
+    if (pParam->m_PartsNo >= EST_DATA::PARTS_INVALID) {
+        if (pParam->m_PartsNo != EST_DATA::PARTS_OBJ) {
             partsNo = pParam->m_PartsNo;
         }
     }
-    if (partsNo != -4) {
+    if (partsNo != EST_DATA::PARTS_SCREEN) {
         setParent(pParent);
     }
     m_ParamFlag = paramFlag;
@@ -266,7 +266,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     m_DataType = dataType;
     setPat(pEst->m_PatCols, pEst->m_PatRows);
     setPivot(pEst->m_PivotX, pEst->m_PivotY);
-    if ((pEst->m_Flag & EST_DATA::FLAG_2D) || pEst->m_PartsNo == -4) {
+    if ((pEst->m_Flag & EST_DATA::FLAG_2D) || pEst->m_PartsNo == EST_DATA::PARTS_SCREEN) {
         m_Flag &= ~FLAG_HIDE;
         m_pObj = 0;
         m_Flag &= ~FLAG_DEPTH;
@@ -278,7 +278,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         m_Flag |= FLAG_DEPTH;
     }
     setDetachedPos(isFlagOn(pEst->m_Flag, EST_DATA::FLAG_DETACHED_POS));
-    setNoDepthWrite(flagTest(pEst->m_Flag, 3));
+    setNoDepthWrite(flagTest(pEst->m_Flag, EST_DATA::BIT_NO_DEPTH_WRITE));
     setNoDepthTest(pEst->m_Flag & EST_DATA::FLAG_NO_DEPTH_TEST);
     setStayPat(pEst->m_Flag2 & EST_DATA::FLAG2_STAY_PAT);
     setLoopPat(pEst->m_Flag2 & EST_DATA::FLAG2_LOOP_PAT);
@@ -412,13 +412,13 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
     cVec rot(pEst->m_Rot[0], pEst->m_Rot[1], pEst->m_Rot[2]);
     if (pEst->m_RotType == 0) {
         f32 add = frand(pEst->m_RotRand[0], pEst->m_RotRand[1], &m_RandSeed);
-        if (flagTest(pEst->m_Flag, 6)) {
+        if (flagTest(pEst->m_Flag, EST_DATA::BIT_ROT_RAND_X)) {
             rot.x += add;
         }
-        if (flagTest(pEst->m_Flag, 5)) {
+        if (flagTest(pEst->m_Flag, EST_DATA::BIT_ROT_RAND_Y)) {
             rot.y += add;
         }
-        if (flagTest(pEst->m_Flag, 4)) {
+        if (flagTest(pEst->m_Flag, EST_DATA::BIT_ROT_RAND_Z)) {
             rot.z += add;
         }
         if (!isMirror) {
@@ -464,7 +464,7 @@ void espBase::init(cNode *pParent, EST_DATA *pEst, tagEFF_PARAM *pParam, int eff
         trans.y += fRand1_1(&m_RandSeed) * pEst->m_TransRand[1];
         trans.z += fRand1_1(&m_RandSeed) * pEst->m_TransRand[2];
     }
-    if (partsNo == -4) {
+    if (partsNo == EST_DATA::PARTS_SCREEN) {
         if (!(pEst->m_Flag2 & EST_DATA::FLAG2_SCREEN_POS)) {
             trans += pParam->m_Trans;
             trans.x -= 256.0f;
@@ -693,7 +693,7 @@ void espEmitter::Move() {
         kill();
     }
     if (m_Timer >= m_StartFrame) {
-        if (flagTest(m_pEst->m_Flag, 7)) {
+        if (flagTest(m_pEst->m_Flag, EST_DATA::BIT_MOVE)) {
             stepSpeed();
             leaveParent();
             stepRot();
@@ -896,7 +896,7 @@ int espEmitter::getMakeNum() {
         return 0;
     }
     if (!(m_Flag & FLAG_PLACED)) {
-        if (flagTest(m_pEst->m_Flag, 7)) {
+        if (flagTest(m_pEst->m_Flag, EST_DATA::BIT_MOVE)) {
             stepSpeed();
             leaveParent();
             stepRot();
@@ -985,7 +985,7 @@ int espEmitter::init(EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PARAM *pPa
     } else {
         m_RandSeed = irand();
     }
-    bool isMirror = isFlagOn(m_ParamFlag, 0x80);
+    bool isMirror = isFlagOn(m_ParamFlag, tagEFF_PARAM::FLAG_MIRROR);
     EST_EMITTER data = pEst->m_Emitter;
     cVec vec(data.m_Dir[0], data.m_Dir[1], data.m_Dir[2]);
     sceVu0Normalize(vec, vec);
@@ -1043,13 +1043,13 @@ int espEmitter::init(EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PARAM *pPa
     int partsNo = pEst->m_PartsNo;
     if (pParam) {
         m_Param = *pParam;
-        if (pParam->m_PartsNo >= -3) {
-            if (pParam->m_PartsNo != -1) {
+        if (pParam->m_PartsNo >= EST_DATA::PARTS_INVALID) {
+            if (pParam->m_PartsNo != EST_DATA::PARTS_OBJ) {
                 partsNo = pParam->m_PartsNo;
             }
         }
     }
-    if (partsNo >= -2 && partsNo != -1) {
+    if (partsNo >= EST_DATA::PARTS_OBJ_PARENT && partsNo != EST_DATA::PARTS_OBJ) {
         if (pObj) {
             if (partsNo >= pObj->getPartsNum()) {
                 char name[64];
@@ -1057,13 +1057,13 @@ int espEmitter::init(EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PARAM *pPa
                 return 0;
             }
             cParts *pParts;
-            if (partsNo != -2) {
+            if (partsNo != EST_DATA::PARTS_OBJ_PARENT) {
                 cParts *p = pObj->getParts(partsNo);
                 pParts = p;
             } else {
                 pParts = pObj;
             }
-            if (partsNo != -2 && isMirror && pParts) {
+            if (partsNo != EST_DATA::PARTS_OBJ_PARENT && isMirror && pParts) {
                 if (pParts->m_pLinked) {
                     pParts = pParts->m_pLinked;
                     m_Param.m_PartsNo = pParts - pObj->getParts(0);
@@ -1074,7 +1074,7 @@ int espEmitter::init(EST_DATA *pEst, cObj *pObj, cObj *pOwner, tagEFF_PARAM *pPa
             }
             m_pParts = pParts;
         }
-    } else if (partsNo == -3) {
+    } else if (partsNo == EST_DATA::PARTS_INVALID) {
         return 0;
     }
     setEst(pEst);
@@ -1217,7 +1217,7 @@ void espEmitter02::Move() {
                 pEsp->kill();
             }
             int partsNo = m_pEst->m_PartsNo;
-            if (pEsp->m_DetachFrame == 0 || partsNo == -1) {
+            if (pEsp->m_DetachFrame == 0 || partsNo == EST_DATA::PARTS_OBJ) {
                 pEsp->leaveParent();
             } else {
                 pEsp->detach();

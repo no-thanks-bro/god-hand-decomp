@@ -347,7 +347,7 @@ void SetMotionEffect(cGameObj *pObj, eEffDataType type, eEffId id, int no, eEspE
     pObj->m_MotionEffErase = erase;
     if (!pParent) {
         if (pObj && (pObj->m_MotionMode & cObjBase::MOTION_MIRROR)) {
-            param.m_Flag |= tagEFF_PARAM::FLAG_LINKED_PARTS;
+            param.m_Flag |= tagEFF_PARAM::FLAG_MIRROR;
             param.m_SizeRate = pObj->m_Scale.y;
         }
         SetEffect(type, id, pObj, &param, no, pObj);

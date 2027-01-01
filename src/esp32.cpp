@@ -27,7 +27,7 @@ int esp32::setup(tagEFF_PARAM *pParam) {
         if (!m_pObj || !m_pObj->getParts(m_PartsNo)) {
             return 0;
         }
-        if (m_ParamFlag & tagEFF_PARAM::FLAG_LINKED_PARTS && m_pObj->getParts(m_PartsNo)->m_pLinked) {
+        if (m_ParamFlag & tagEFF_PARAM::FLAG_MIRROR && m_pObj->getParts(m_PartsNo)->m_pLinked) {
             cParts *pLinked = m_pObj->getParts(m_PartsNo)->m_pLinked;
             m_PartsNo = pLinked - m_pObj->getParts(0);
         }

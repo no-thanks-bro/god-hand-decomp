@@ -63,7 +63,7 @@ void esp22::drawOne() {
     {
         int isScaled = 0;
         cVec scale;
-        if (isControlled() == 1 && m_pControl->m_Flag & 1) {
+        if (isControlled() == 1 && m_pControl->m_Flag & ESP_CONTROL::FLAG_SCALE) {
             isScaled = 1;
             scale = getLocalScale();
             cVec next = scale;
@@ -107,7 +107,7 @@ void esp22::drawOne() {
     if (m_VanishFrame) {
         rate *= (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
     }
-    if (isControlled() == 1 && (m_pControl->m_Flag >> 1) & 1) {
+    if (isControlled() == 1 && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
         rate *= m_pControl->m_Alpha;
     }
     u64 *pReg = (u64 *)Gp_alloc(0x140);
@@ -124,9 +124,9 @@ void esp22::drawOne() {
     ((u32 *)pReg)[3] = 0;
     pReg += 2;
     if (m_Flag & FLAG_NO_DEPTH_TEST) {
-        pReg[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
+        pReg[0] = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     } else {
-        pReg[0] = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+        pReg[0] = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
     }
     pReg[1] = SCE_GS_TEST_1;
     pReg += 2;
@@ -140,7 +140,7 @@ void esp22::drawOne() {
     pReg[0] = 0;
     pReg[1] = SCE_GS_CLAMP_1;
     pReg += 2;
-    if (m_Layer >= 3) {
+    if (m_Layer >= LAYER_COCKPIT) {
         type = 2;
     }
     int texNo = cVram_work.load(m_pTim2, type);

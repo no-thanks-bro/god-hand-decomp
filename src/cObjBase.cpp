@@ -314,7 +314,7 @@ void cObjBase::SetSeqEffect() {
                 if (m_SeqEff[i].m_Flag & OBJ_SEQ_EFFECT::FLAG_POS) {
                     SetEffectPos(type, id, 0, *m_pPos, 1.0f, -1);
                 } else if (m_MotionMode & MOTION_MIRROR) {
-                    param.m_Flag |= tagEFF_PARAM::FLAG_LINKED_PARTS;
+                    param.m_Flag |= tagEFF_PARAM::FLAG_MIRROR;
                     SetEffect(type, id, pParent, &param, no, pParent);
                 } else {
                     SetEffect(type, id, pParent, &param, no, pParent);

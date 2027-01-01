@@ -97,7 +97,7 @@ void esp01::draw() {
     {
         int isScaled = 0;
         cVec scale;
-        if (isControlled() == 1 && m_pControl->m_Flag & 1) {
+        if (isControlled() == 1 && m_pControl->m_Flag & ESP_CONTROL::FLAG_SCALE) {
             isScaled = 1;
             scale = getLocalScale();
             cVec next = scale;
@@ -141,12 +141,12 @@ void esp01::draw() {
     if (m_VanishFrame) {
         rate *= (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
     }
-    if (isControlled() == 1 && (m_pControl->m_Flag >> 1) & 1) {
+    if (isControlled() == 1 && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
         rate *= m_pControl->m_Alpha;
     }
-    int type = 1;
-    if (m_Layer >= 3) {
-        type = 2;
+    int type = cVram::TYPE_ALPHA;
+    if (m_Layer >= LAYER_COCKPIT) {
+        type = cVram::TYPE_COCKPIT;
     }
     int texNo = cVram_work.load(m_pTim2, type);
     int texW;
@@ -205,10 +205,10 @@ void esp01::draw() {
         putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000));
     }
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
-    if (m_Flag & FLAG_NO_DEPTH_TEST || m_Layer == 4) {
-        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1));
+    if (m_Flag & FLAG_NO_DEPTH_TEST || m_Layer == LAYER_COCKPIT_TOP) {
+        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     } else {
-        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2));
+        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL));
     }
     bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
     putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked));

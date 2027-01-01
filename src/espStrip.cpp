@@ -187,15 +187,15 @@ void espStrip::Trans() {
         pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pRegs->gifRegs[1] = 0;
         if (m_Flag & FLAG_NO_DEPTH_TEST) {
-            pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
+            pRegs->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
         } else {
-            pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+            pRegs->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
         }
         pRegs->test.addr = SCE_GS_TEST_1;
         setAlphaReg(&pRegs->alpha);
         pRegs->clamp.data = 0;
         pRegs->clamp.addr = SCE_GS_CLAMP_1;
-        int type = m_Layer >= 3 ? 2 : 1;
+        int type = m_Layer >= LAYER_COCKPIT ? cVram::TYPE_COCKPIT : cVram::TYPE_ALPHA;
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
@@ -394,15 +394,15 @@ void espStrip::Trans() {
         pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pRegs->gifRegs[1] = 0;
         if (m_Flag & FLAG_NO_DEPTH_TEST) {
-            pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
+            pRegs->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
         } else {
-            pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+            pRegs->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
         }
         pRegs->test.addr = SCE_GS_TEST_1;
         setAlphaReg(&pRegs->alpha);
         pRegs->clamp.data = 0;
         pRegs->clamp.addr = SCE_GS_CLAMP_1;
-        int type = m_Layer >= 3 ? 2 : 1;
+        int type = m_Layer >= LAYER_COCKPIT ? cVram::TYPE_COCKPIT : cVram::TYPE_ALPHA;
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
@@ -626,15 +626,15 @@ void espStrip::TransSmooth() {
         pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pRegs->gifRegs[1] = 0;
         if (m_Flag & FLAG_NO_DEPTH_TEST) {
-            pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
+            pRegs->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
         } else {
-            pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+            pRegs->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
         }
         pRegs->test.addr = SCE_GS_TEST_1;
         setAlphaReg(&pRegs->alpha);
         pRegs->clamp.data = 0;
         pRegs->clamp.addr = SCE_GS_CLAMP_1;
-        int type = m_Layer >= 3 ? 2 : 1;
+        int type = m_Layer >= LAYER_COCKPIT ? cVram::TYPE_COCKPIT : cVram::TYPE_ALPHA;
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;
@@ -842,15 +842,15 @@ void espStrip::TransSmooth() {
         pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
         pRegs->gifRegs[1] = 0;
         if (m_Flag & FLAG_NO_DEPTH_TEST) {
-            pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1);
+            pRegs->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
         } else {
-            pRegs->test.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2);
+            pRegs->test.data = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
         }
         pRegs->test.addr = SCE_GS_TEST_1;
         setAlphaReg(&pRegs->alpha);
         pRegs->clamp.data = 0;
         pRegs->clamp.addr = SCE_GS_CLAMP_1;
-        int type = m_Layer >= 3 ? 2 : 1;
+        int type = m_Layer >= LAYER_COCKPIT ? cVram::TYPE_COCKPIT : cVram::TYPE_ALPHA;
         int texNo = cVram_work.load(m_pTim2, type);
         pRegs->tex0.data = cVram_work.getTex0(texNo);
         pRegs->tex0.addr = SCE_GS_TEX0_1;

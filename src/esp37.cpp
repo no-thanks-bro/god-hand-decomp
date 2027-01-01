@@ -256,9 +256,9 @@ void esp37::Trans() {
     pRegs->gifRegs[0] = SCE_GIF_PACKED_AD;
     pRegs->gifRegs[1] = 0;
     if (m_Flag & FLAG_NO_DEPTH_TEST) {
-        pRegs->test.data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 1);
+        pRegs->test.data = SCE_GS_SET_TEST(0, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS);
     } else {
-        pRegs->test.data = SCE_GS_SET_TEST(0, 6, 0, 0, 0, 0, 1, 2);
+        pRegs->test.data = SCE_GS_SET_TEST(0, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL);
     }
     pRegs->test.addr = SCE_GS_TEST_1;
     setAlphaReg(&pRegs->alpha);

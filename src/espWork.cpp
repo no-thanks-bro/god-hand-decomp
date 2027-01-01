@@ -40,6 +40,9 @@
 #include "texture.h"
 
 enum {
+    /* a corner has to lie between them, 10 points from the edge of what the GS can draw on. GUESS: the names */
+    GS_POS_MIN = 10 << 4,
+    GS_POS_MAX = (0x1000 - 10) << 4,
     ESP_NUM = 0x400,
     ESP_SIZE = 0x400 /* the largest class of an effect has room in it */
 };
@@ -89,7 +92,7 @@ void addScreenCopy(eOtType type, u32 no, u32 addr) {
     PUT_START(p, 4);
     PUT_REG(p, SCE_GS_SET_FRAME(addr >> 5, DISPLAY_W / 128, SCE_GS_PSMCT32, 0xFF000000), SCE_GS_FRAME_1);
     PUT_REG(p, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, 1), SCE_GS_ZBUF_1);
-    PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), SCE_GS_TEST_1);
+    PUT_REG(p, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS), SCE_GS_TEST_1);
     PUT_REG(p, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80), SCE_GS_ALPHA_1);
     PUT(p, 0);
     PUT(p, VIF1_PAIR(VIF1_NOP, VIF1_DIRECT | DISPLAY_W / 64 * 6));
@@ -963,10 +966,10 @@ int calcDepth(const cMatrix &mtx, int *pZ) {
     }
     int x = place[0];
     int y = place[1];
-    if (x < 0xA0 || x > 0xFF60) {
+    if (x < GS_POS_MIN || x > GS_POS_MAX) {
         return -1;
     }
-    if (y < 0xA0 || y > 0xFF60) {
+    if (y < GS_POS_MIN || y > GS_POS_MAX) {
         return -1;
     }
     return 0;
@@ -987,10 +990,10 @@ int calcDepthOffset(const cMatrix &mtx, const cVec &pos, f32 offset, int *pZ, f3
         }
         int x = place[0];
         int y = place[1];
-        if (x < 0xA0 || x > 0xFF60) {
+        if (x < GS_POS_MIN || x > GS_POS_MAX) {
             return -1;
         }
-        if (y < 0xA0 || y > 0xFF60) {
+        if (y < GS_POS_MIN || y > GS_POS_MAX) {
             return -1;
         }
     }
@@ -1135,10 +1138,10 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
             }
             int x = pCorner[i][0];
             int y = pCorner[i][1];
-            if (x < 0xA0 || x > 0xFF60) {
+            if (x < GS_POS_MIN || x > GS_POS_MAX) {
                 return -1;
             }
-            if (y < 0xA0 || y > 0xFF60) {
+            if (y < GS_POS_MIN || y > GS_POS_MAX) {
                 return -1;
             }
             if (x < ((0x800 - DISPLAY_W / 2) << 4)) {
@@ -1197,10 +1200,10 @@ int espBase::calcCorner(sceVu0IVECTOR *pCorner) {
             }
             int x = pCorner[i][0];
             int y = pCorner[i][1];
-            if (x < 0xA0 || x > 0xFF60) {
+            if (x < GS_POS_MIN || x > GS_POS_MAX) {
                 return -1;
             }
-            if (y < 0xA0 || y > 0xFF60) {
+            if (y < GS_POS_MIN || y > GS_POS_MAX) {
                 return -1;
             }
             if (x < ((0x800 - DISPLAY_W / 2) << 4)) {
@@ -1249,10 +1252,10 @@ int espBase::calcCornerFlat(sceVu0IVECTOR *pCorner) {
         pCorner[i][0] = x;
         int y = (int)(place[i][1] * 16.0f) + (DISPLAY_TOP << 4);
         pCorner[i][1] = y;
-        if (x < 0xA0 || x > 0xFF60) {
+        if (x < GS_POS_MIN || x > GS_POS_MAX) {
             return -1;
         }
-        if (y < 0xA0 || y > 0xFF60) {
+        if (y < GS_POS_MIN || y > GS_POS_MAX) {
             return -1;
         }
         int maxX = (0x800 - DISPLAY_W / 2 + DISPLAY_W) << 4;
@@ -1318,37 +1321,37 @@ void espBase::vfunc_08() {
 
 inline void espBase::setAlphaReg(PACKET_REG *pReg) {
     switch (m_BlendId) {
-    case 0:
+    case BLEND_NORMAL:
         pReg->data = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
         break;
-    case 1:
+    case BLEND_ADD:
         pReg->data = SCE_GS_SET_ALPHA(0, 2, 0, 1, 0x80);
         break;
-    case 2:
+    case BLEND_INVERT_FULL:
         pReg->data = SCE_GS_SET_ALPHA(1, 0, 2, 2, 0x80);
         break;
-    case 3:
+    case BLEND_INVERT:
         pReg->data = SCE_GS_SET_ALPHA(1, 0, 0, 1, 0x80);
         break;
-    case 4:
+    case BLEND_BRIGHTEN:
         pReg->data = SCE_GS_SET_ALPHA(1, 2, 0, 1, 0x80);
         break;
-    case 5:
+    case BLEND_ADD_FULL:
         pReg->data = SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80);
         break;
-    case 6:
+    case BLEND_COVER_ADD:
         pReg->data = SCE_GS_SET_ALPHA(1, 2, 0, 0, 0x80);
         break;
-    case 7:
+    case BLEND_DARKEN:
         pReg->data = SCE_GS_SET_ALPHA(2, 1, 0, 1, 0x80);
         break;
-    case 8:
+    case BLEND_DIFF_FULL:
         pReg->data = SCE_GS_SET_ALPHA(0, 1, 2, 2, 0x80);
         break;
-    case 9:
+    case BLEND_SUB:
         pReg->data = SCE_GS_SET_ALPHA(2, 0, 0, 1, 0x80);
         break;
-    case 10:
+    case BLEND_COVER_SUB:
         pReg->data = SCE_GS_SET_ALPHA(2, 1, 0, 0, 0x80);
         break;
     default:
@@ -1369,7 +1372,7 @@ void espBase::draw() {
     {
         int isScaled = 0;
         cVec scale;
-        if (isControlled() == 1 && m_pControl->m_Flag & 1) {
+        if (isControlled() == 1 && m_pControl->m_Flag & ESP_CONTROL::FLAG_SCALE) {
             isScaled = 1;
             scale = getLocalScale();
             cVec next = scale;
@@ -1413,12 +1416,12 @@ void espBase::draw() {
     if (m_VanishFrame) {
         rate *= (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
     }
-    if (isControlled() == 1 && (m_pControl->m_Flag >> 1) & 1) {
+    if (isControlled() == 1 && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
         rate *= m_pControl->m_Alpha;
     }
-    int type = 1;
-    if (m_Layer >= 3) {
-        type = 2;
+    int type = cVram::TYPE_ALPHA;
+    if (m_Layer >= LAYER_COCKPIT) {
+        type = cVram::TYPE_COCKPIT;
     }
     int texNo = cVram_work.load(m_pTim2, type);
     int texW;
@@ -1475,10 +1478,10 @@ void espBase::draw() {
         putGsReg(pReg, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0x70, DISPLAY_W / 64, 0, 0xFF000000));
     }
     putGsReg(pReg, SCE_GS_CLAMP_1, 0);
-    if (m_Flag & FLAG_NO_DEPTH_TEST || m_Layer == 4) {
-        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1));
+    if (m_Flag & FLAG_NO_DEPTH_TEST || m_Layer == LAYER_COCKPIT_TOP) {
+        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZALWAYS));
     } else {
-        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2));
+        putGsReg(pReg, SCE_GS_TEST_1, SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 0, 0, 0, 0, 1, SCE_GS_ZGEQUAL));
     }
     bool isMasked = isFlagClear(m_Flag, FLAG_NO_DEPTH_WRITE);
     putGsReg(pReg, SCE_GS_ZBUF_1, SCE_GS_SET_ZBUF(0xF8, SCE_GS_PSMZ16S, isMasked));
@@ -1505,9 +1508,9 @@ void espBase::draw() {
 }
 
 void espBase::addOt(int z, void *pPacket, void *pLast) {
-    int type = 2;
+    int type = OT_TYPE_2;
     if (!(m_Flag & FLAG_DEPTH)) {
-        type = 4;
+        type = OT_TYPE_4;
         switch (m_Layer) {
         case -2:
             z = 12;
@@ -1524,12 +1527,12 @@ void espBase::addOt(int z, void *pPacket, void *pLast) {
         case 2:
             z = 8;
             break;
-        case 3:
-            type = 6;
+        case LAYER_COCKPIT:
+            type = OT_TYPE_6;
             z = 7;
             break;
-        case 4:
-            type = 6;
+        case LAYER_COCKPIT_TOP:
+            type = OT_TYPE_6;
             z = 3;
             break;
         }
@@ -1543,22 +1546,22 @@ void espBase::addOt(int z, void *pPacket, void *pLast) {
     }
     if (m_Flag & FLAG_OT_2) {
         if (m_Flag & FLAG_OT_5) {
-            type = 3;
+            type = OT_TYPE_3;
             z = 1;
         } else {
-            type = 3;
+            type = OT_TYPE_3;
             z = 2;
         }
     } else if (m_Flag & FLAG_OT_5) {
-        type = 3;
+        type = OT_TYPE_3;
         z = 5;
     }
-    if (m_Layer >= 3) {
-        if (m_Layer == 3) {
-            type = 6;
+    if (m_Layer >= LAYER_COCKPIT) {
+        if (m_Layer == LAYER_COCKPIT) {
+            type = OT_TYPE_6;
             z = 7;
-        } else if (m_Layer == 4) {
-            type = 6;
+        } else if (m_Layer == LAYER_COCKPIT_TOP) {
+            type = OT_TYPE_6;
             z = 3;
         }
     }
@@ -1566,9 +1569,9 @@ void espBase::addOt(int z, void *pPacket, void *pLast) {
 }
 
 void espBase::addOt(int z, void *pPacket, void *pLast, int copy, int notUsed) {
-    int type = 2;
+    int type = OT_TYPE_2;
     if (!(m_Flag & FLAG_DEPTH)) {
-        type = 4;
+        type = OT_TYPE_4;
         switch (m_Layer) {
         case -2:
             z = 12;
@@ -1585,12 +1588,12 @@ void espBase::addOt(int z, void *pPacket, void *pLast, int copy, int notUsed) {
         case 2:
             z = 8;
             break;
-        case 3:
-            type = 6;
+        case LAYER_COCKPIT:
+            type = OT_TYPE_6;
             z = 7;
             break;
-        case 4:
-            type = 6;
+        case LAYER_COCKPIT_TOP:
+            type = OT_TYPE_6;
             z = 3;
             break;
         }
@@ -1604,22 +1607,22 @@ void espBase::addOt(int z, void *pPacket, void *pLast, int copy, int notUsed) {
     }
     if (m_Flag & FLAG_OT_2) {
         if (m_Flag & FLAG_OT_5) {
-            type = 3;
+            type = OT_TYPE_3;
             z = 1;
         } else {
-            type = 3;
+            type = OT_TYPE_3;
             z = 2;
         }
     } else if (m_Flag & FLAG_OT_5) {
-        type = 3;
+        type = OT_TYPE_3;
         z = 5;
     }
-    if (m_Layer >= 3) {
-        if (m_Layer == 3) {
-            type = 6;
+    if (m_Layer >= LAYER_COCKPIT) {
+        if (m_Layer == LAYER_COCKPIT) {
+            type = OT_TYPE_6;
             z = 7;
-        } else if (m_Layer == 4) {
-            type = 6;
+        } else if (m_Layer == LAYER_COCKPIT_TOP) {
+            type = OT_TYPE_6;
             z = 3;
         }
     }

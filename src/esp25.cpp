@@ -50,31 +50,31 @@ int esp25::setup(tagEFF_PARAM *pParam) {
 
     u64 alpha;
     switch (m_BlendId) {
-    case 0:
+    case MODEL_BLEND_NORMAL:
         alpha = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80);
         break;
-    case 1:
+    case MODEL_BLEND_ADD:
         alpha = SCE_GS_SET_ALPHA(0, 2, 0, 1, 0x80);
         break;
-    case 2:
+    case MODEL_BLEND_INVERT_FULL:
         alpha = SCE_GS_SET_ALPHA(1, 0, 2, 2, 0x80);
         break;
-    case 3:
+    case MODEL_BLEND_INVERT:
         alpha = SCE_GS_SET_ALPHA(1, 0, 0, 1, 0x80);
         break;
-    case 4:
+    case MODEL_BLEND_ADD_FULL:
         alpha = SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80);
         break;
-    case 5:
+    case MODEL_BLEND_DIFF_FULL:
         alpha = SCE_GS_SET_ALPHA(0, 1, 2, 2, 0x80);
         break;
-    case 6:
+    case MODEL_BLEND_COVER_ADD:
         alpha = SCE_GS_SET_ALPHA(1, 2, 0, 0, 0x80);
         break;
-    case 7:
+    case MODEL_BLEND_SUB:
         alpha = SCE_GS_SET_ALPHA(2, 0, 0, 1, 0x80);
         break;
-    case 8:
+    case MODEL_BLEND_COVER_SUB:
         alpha = SCE_GS_SET_ALPHA(2, 1, 0, 0, 0x80);
         break;
     default:
@@ -84,16 +84,16 @@ int esp25::setup(tagEFF_PARAM *pParam) {
     m_pModel->setAlphaReg(alpha, 0);
     m_pModel->setAlphaReg(alpha, 1);
     if (m_Flag & FLAG_NO_DEPTH_WRITE) {
-        m_pModel->setTestReg(SCE_GS_SET_TEST(1, 0, 1, 1, 0, 0, 1, 2));
+        m_pModel->setTestReg(SCE_GS_SET_TEST(1, 0, 1, 1, 0, 0, 1, SCE_GS_ZGEQUAL));
     }
     if (m_Flag & FLAG_OT_2) {
         if (m_Flag & FLAG_OT_5) {
-            m_pModel->setOt(3, 1);
+            m_pModel->setOt(OT_TYPE_3, 1);
         } else {
-            m_pModel->setOt(3, 2);
+            m_pModel->setOt(OT_TYPE_3, 2);
         }
     } else if (m_Flag & FLAG_OT_5) {
-        m_pModel->setOt(3, 5);
+        m_pModel->setOt(OT_TYPE_3, 5);
     }
     if (m_MotionNo) {
         MOTION_DATA *pMotion;

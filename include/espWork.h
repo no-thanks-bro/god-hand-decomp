@@ -125,6 +125,25 @@ struct EST_DATA {
         FLAG2_SUB = 0x80000000        /* there is a second picture around the first one, for example a glow */
     };
 
+    /* the numbers of some bits of m_Flag, for flagTest */
+    enum
+    {
+        BIT_NO_DEPTH_WRITE = 3,
+        BIT_ROT_RAND_Z = 4,
+        BIT_ROT_RAND_Y = 5,
+        BIT_ROT_RAND_X = 6,
+        BIT_MOVE = 7
+    };
+
+    /* m_PartsNo: these stand for no part of the object. GUESS: the names */
+    enum
+    {
+        PARTS_OBJ = -1,       /* the object itself */
+        PARTS_OBJ_PARENT = -2, /* the same; the object is the parent like a part */
+        PARTS_INVALID = -3,   /* no effect is made */
+        PARTS_SCREEN = -4     /* no parent, the place is one on the screen */
+    };
+
     int checkFlag(int flag) const { return m_Flag & flag; } /* flag: a value of eFlag. GUESS: the name */
     int checkFlag2(int flag) const { return m_Flag2 & flag; } /* flag: a value of eFlag2. GUESS: the name */
     u32 m_Flag;              /* 0x000 */
@@ -178,7 +197,7 @@ struct EST_DATA {
     };
     s8 m_MakeNum;            /* 0x0BC so many effects the emitter makes at a time */
     u8 m_Interval;           /* 0x0BD frames between two times, 0: in each frame */
-    s8 m_PartsNo;            /* 0x0BE -1: the object itself, -4: no parent */
+    s8 m_PartsNo;            /* 0x0BE a part of the object or PARTS_... */
     s8 m_DetachFrame;        /* 0x0BF */
     u16 m_StartFrame;        /* 0x0C0 the emitter begins */
     u16 m_LastFrame;         /* 0x0C2 and stops; 0: not */
@@ -261,11 +280,21 @@ struct ESP_CONTROL;
 
 /* With this the owner of an effect changes it while it is there. GUESS: all names */
 struct ESP_CONTROL {
+    enum {
+        MAGIC = 0xCDCDCDCD
+    };
+
+    /* m_Flag */
+    enum {
+        FLAG_SCALE = 1, /* m_Scale counts */
+        BIT_ALPHA = 1   /* the number of the bit for m_Alpha */
+    };
+
     int isValid(); /* 1: m_Magic is right */
 
-    u32 m_Magic;         /* 0x00 0xCDCDCDCD */
-    f32 m_Scale;         /* 0x04 only with bit 0 of m_Flag */
-    f32 m_Alpha;         /* 0x08 only with bit 1 of m_Flag */
+    u32 m_Magic;         /* 0x00 MAGIC */
+    f32 m_Scale;         /* 0x04 only with FLAG_SCALE */
+    f32 m_Alpha;         /* 0x08 only with BIT_ALPHA */
     cObj *m_pObj;        /* 0x0C */
     int m_Flag;          /* 0x10 */
 };
@@ -318,6 +347,44 @@ public:
     {
         FLAG_OWN_ALPHA = 7,    /* does not fade with its object */
         FLAG_NO_SPEED_RATE = 8 /* number of a bit in m_Flag: moves with espSys::m_SpeedRate, see scaleSpeed */
+    };
+
+    /* m_Layer from here on: in front of the picture, drawn with what the cockpit has. GUESS: the names */
+    enum
+    {
+        LAYER_COCKPIT = 3,
+        LAYER_COCKPIT_TOP = 4
+    };
+
+    /* m_BlendId: how the picture is mixed with what stands behind it; ..._FULL: its alpha does not count.
+       GUESS: the names */
+    enum eBlend
+    {
+        BLEND_NORMAL = 0,
+        BLEND_ADD = 1,
+        BLEND_INVERT_FULL = 2, /* what stands behind it without the picture, nothing else stays */
+        BLEND_INVERT = 3,
+        BLEND_BRIGHTEN = 4,    /* what stands behind it gets brighter by the alpha, the colour does not count */
+        BLEND_ADD_FULL = 5,
+        BLEND_COVER_ADD = 6,   /* the whole colour and a part of what stands behind it */
+        BLEND_DARKEN = 7,      /* the other way round than BLEND_BRIGHTEN */
+        BLEND_DIFF_FULL = 8,   /* the picture without what stands behind it */
+        BLEND_SUB = 9,
+        BLEND_COVER_SUB = 10
+    };
+
+    /* the same for the effects with a model (esp20, esp25), which count in another way */
+    enum eModelBlend
+    {
+        MODEL_BLEND_NORMAL = 0,
+        MODEL_BLEND_ADD = 1,
+        MODEL_BLEND_INVERT_FULL = 2,
+        MODEL_BLEND_INVERT = 3,
+        MODEL_BLEND_ADD_FULL = 4,
+        MODEL_BLEND_DIFF_FULL = 5,
+        MODEL_BLEND_COVER_ADD = 6,
+        MODEL_BLEND_SUB = 7,
+        MODEL_BLEND_COVER_SUB = 8
     };
 
     enum eScaleType
@@ -375,7 +442,7 @@ public:
     /* GUESS: the names of both */
     bool isControlled() {
         if (m_pControl) {
-            if (m_pControl->m_pObj->m_ModelFlag & 0x80000000) {
+            if (m_pControl->m_pObj->m_ModelFlag & cObj::MODEL_RELEASED) {
                 m_pControl = 0;
             } else if (m_pControl->isValid() == 1) {
                 return true;
@@ -597,14 +664,14 @@ public:
         if (m_VanishFrame) {
             rate = (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
         }
-        if (isControlled() == 1 && (m_pControl->m_Flag >> 1) & 1) {
+        if (isControlled() == 1 && (m_pControl->m_Flag >> ESP_CONTROL::BIT_ALPHA) & 1) {
             rate *= m_pControl->m_Alpha;
         }
         return rate;
     }
 
     u8 field_0x100[0x1];     /* 0x100 */
-    s8 m_Layer;              /* 0x101 -2 to 4: the place in the drawing list, the highest is drawn last; below 3 it counts only without FLAG_DEPTH */
+    s8 m_Layer;              /* 0x101 -2 to LAYER_COCKPIT_TOP: the place in the drawing list, the highest is drawn last; below 3 it counts only without FLAG_DEPTH */
     u8 m_EspId;              /* 0x102 eEspId */
     s8 m_DetachFrame;        /* 0x103 at this m_PatNo it leaves its parent, below 0: never */
     int m_ParamFlag;         /* 0x104 tagEFF_PARAM::m_Flag */
@@ -683,7 +750,7 @@ public:
     s8 m_PatPicNo;         /* 0x244 number of the picture in the texture */
     u8 m_PatCols;          /* 0x245 pictures beside each other in the texture */
     u8 m_PatRows;          /* 0x246 pictures below each other */
-    u8 m_BlendId;          /* 0x247 how it is mixed with the picture */
+    u8 m_BlendId;          /* 0x247 eBlend or eModelBlend */
     u8 field_0x248[0x1];   /* 0x248 */
     s8 m_PointNum;         /* 0x249 points of a strip (espStrip) */
     u8 m_NearFade;         /* 0x24A nearer than this (in 2 units of the depth list) it is not drawn, 0: always */
