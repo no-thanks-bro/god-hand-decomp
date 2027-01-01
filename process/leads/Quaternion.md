@@ -28,7 +28,7 @@
 - The three `Gp_draw_sprite..` are done: the loop reads `pos[i - 1]`, with no pointer of its own (the compiler makes the same walking pointer, but sets it up behind the shifts of the colour, where a
   `p = &pos[1];` comes in front of them). `Gp_draw_fan` is parked again (95.96% with `-mvu0-use-vf0-vf15`): the form that matched was fitted to the old threshold.
 - `MotionGetParam`: `motion` is declared inside `if (pMotion)`.
-- `setTransClut` matches as a function with a result of 64 bits (FAKE); `setTransImage` too, but its caller `setTexTim2` then does not: see the head of the parked text.
+- `setTransClut` matches as a function with a result of 64 bits (FAKE); `setTransImage` too, but its caller `setTexTim2` then does not: see the head of the parked text. Open question: a file border in front of it (0x15e510) would explain both; `.rodata` and `.text` neither show nor exclude it.
 - A local for the value in front of a sum (`f32 dist = sqrtf(..); f32 length = dist; .. length = x * dist + dist;`) turns the operands of `add.s` round (`bendTwoParts`).
 - `min()` of `range.h` (arguments by reference) in place of `?:` keeps an address on the stack in a register of its own (`LengthPositionToGivenLine`).
 - A value that is loaded again although it was just stored, and a `b` between two constants that would be one conditional: the whole piece stood in both arms of the `if` (`lookSubjective`).

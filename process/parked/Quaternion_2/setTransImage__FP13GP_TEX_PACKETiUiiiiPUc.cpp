@@ -1,11 +1,20 @@
-/* Fourth look (31 December 2026), at the callers and not at more forms. The contradiction has a cause on each side:
+/* Fifth look (1 January 2027): compiled again with the present headers, the u64 form below still matches (126 of 126), its caller setTexTim2 still needs void. Both sides were tried once more, on what was open:
+   The caller: 22 return types (numbers, f32, u128, structs of 0 to 176 bytes, packed, with and without members): only void, f32 and a struct with one f32 match. With u64: no help from an inline wrapper (void, u64, int, without a return),
+       a cast to void, a result kept in a local, or 432 combinations of types of Tim2CalcBufWidth, tbw, its parameter and setTransClut (none above 82.64%).
+   Step (a) is done, no form matches as void (about 2,700): conditions behind the packet with dead arms. One dead assignment in the arm: nothing is left of it; two or more: the condition does live until the last jump pass
+       (so the idea works), but what it tests then lies in a register of its own ($25 for size) and the li stays last. A condition that is worked out late has the priority of the li's, so it is born before $2 is free.
+       Also: conditions on the stored 63, on a variable with it, on a global; a loop left by break; the function as a method; inline helpers that return the register, a struct in a register or nothing (their result leaves no trace).
+   What follows, if the reading of the compiler is right: the first scheduling of the plain void form is already the game's (tag, then texFlush.addr as the store that ends two registers). Only the second one differs, so the second user
+       of $2 exists only behind the dealing out of registers and is gone in the text. The one thing found that does this is a result register. Then the function has a result and its caller was compiled with a
+       declaration that says void: two files, step (b). The result itself (63, and the local `mode`) is still unexplained, so this is a conclusion by exclusion and not a proof. Nothing else is left to try with more forms.
+   Fourth look (31 December 2026), at the callers and not at more forms. The contradiction has a cause on each side:
    (1) setTexTim2 shows a call that does not set $2, at two places. The first variable loaded behind the call (`ld $v0, 0($s3)`) lies in $2; when the call sets $2, local-alloc gives it $3 and the constants $2 (read in the
        .lreg dumps of both forms; probable reason: it lets a life begin one instruction early while it deals out the registers). And `daddu $a3, $v0` (tbw) stands first among the arguments; with a result it comes third (probable
        reason, not traced: without a result the next write of $2 behind the call is one more instruction that waits for it). So setTexTim2 is not fitted to void.
    (2) setTexTim2Fast DOES tell for setTransImageFast: with u64 or int it falls from MATCH to 82.14%, at the same places. (That it does not tell, further down, is about setTransImage, which it does not call.)
    (3) setTransImageFast itself: MATCH as void and as a u64 or int function without a return, 96.30% with the returned constant. It has the same packet macros, and its li 0x3F is the last one, as void gives it. So the macros are right;
        what setTransImage and setTransClut have more comes from what differs: the switch in front, the label behind the packet that `default` jumps to, and the rest of a loop over pieces (num is worked out and not used here).
-   Next steps, neither of them tried:
+   Next steps named then ((a) is done, see above):
    (a) for void: a condition behind the packet whose arm changes something used before (`if (..) { h -= num; pImage += size; }`, what a loop over pieces leaves). Such an arm should be dead only for flow, and the jump over nothing
        should stay until the last jump pass, behind the second scheduling, which takes it out with the instruction that sets its condition. If that one writes $2 it is the second user of the li. The "conditions whose arms are dead"
        below were gone before the first scheduling; use arms that change a parameter or a local that is read earlier. In the game only pPacket ($t8) and constants still lie in a register at the end, so the condition can hold little else.
