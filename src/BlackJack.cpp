@@ -15,7 +15,7 @@
 static cVec CardStartPos(0.0f, 0.0f, 0.0f);
 static cVec PackPos(0.08f, 0.12f, 0.0f);         /* not used */
 static cVec DealerPos(-0.25f, 0.12f, 0.0f);      /* not used */
-static cVec DealerCardPos[BlackJack::HAND_NUM + 1] = {
+static cVec DealerCardPos[HAND_CARD_NUM + 1] = {
     cVec(-0.25f, 0.12f, 0.0f),
     cVec(-0.25f + 0.128f, 0.12f, 0.0f),
     cVec(-0.25f + 0.128f * 2, 0.12f, 0.0f),
@@ -24,7 +24,7 @@ static cVec DealerCardPos[BlackJack::HAND_NUM + 1] = {
     cVec(-0.25f + 0.128f * 5, 0.12f, 0.0f)
 };
 static cVec PlayerPos(-0.25f, -0.05f, 0.0f);     /* not used */
-static cVec PlayerCardPos[BlackJack::HAND_NUM + 1] = {
+static cVec PlayerCardPos[HAND_CARD_NUM + 1] = {
     cVec(-0.25f, -0.05f, 0.0f),
     cVec(-0.25f + 0.128f, -0.05f, 0.0f),
     cVec(-0.25f + 0.128f * 2, -0.05f, 0.0f),
@@ -113,16 +113,16 @@ BlackJack::BlackJack() {
     m_pCamera = 0;
     m_Bet = 0;
     m_Prize = 0;
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         m_pPlayerCard[i] = 0;
     }
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         m_pDealerCard[i] = 0;
     }
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         m_TestPlayerCard[i] = TEST_CARD_NONE;
     }
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         m_TestDealerCard[i] = TEST_CARD_NONE;
     }
     field_0x1820 = 0;
@@ -144,10 +144,10 @@ void BlackJack::Initialize(eBlackJackType type) {
         m_MaxBet = 2000;
         break;
     }
-    eObjId id[SUIT_NUM] = {OBJ_ID_OME5, OBJ_ID_OME6, OBJ_ID_OME7, OBJ_ID_OME8};
+    eObjId id[PACK_SUIT_NUM] = {OBJ_ID_OME5, OBJ_ID_OME6, OBJ_ID_OME7, OBJ_ID_OME8};
     u16 no = 0;
-    for (int i = 0; i < SUIT_NUM; i++) {
-        for (int j = 0; j < NUMBER_NUM; j++) {
+    for (int i = 0; i < PACK_SUIT_NUM; i++) {
+        for (int j = 0; j < PACK_NUMBER_NUM; j++) {
             cOmTrump *pObj = (cOmTrump *)CreateObj(id[i], OBJ_ID_NONE);
             if (pObj) {
                 cVec pos(CardStartPos);
@@ -175,22 +175,22 @@ void BlackJack::Release() {
 
 void BlackJack::Main() {
     (this->*StepTbl[m_Step])();
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         if (m_pPlayerCard[i]) {
             m_pPlayerCard[i]->OpenMove();
         }
     }
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         if (m_pPlayerCard[i]) {
             m_pPlayerCard[i]->CloseMove();
         }
     }
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         if (m_pDealerCard[i]) {
             m_pDealerCard[i]->OpenMove();
         }
     }
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         if (m_pDealerCard[i]) {
             m_pDealerCard[i]->CloseMove();
         }
@@ -219,14 +219,14 @@ void BlackJack::StepStart() {
 
 void BlackJack::StepBet() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_BUTTON_INIT:
         SetBetState(STATE_LIGHT);
         SetBetBlink(true);
         m_SubStep++;
         /* fallthrough */
-    case 1:
+    case SUB_BUTTON_SELECT:
         if (bitCk(Sys.m_Flag58c, cSys::FLAG58C_TEST)) {
-            if (Sys.m_Key.m_Push & KEY_BLACK_JACK_TEST) {
+            if (Sys.m_Key.m_Push & KEY_CARD_GAME_TEST) {
                 if (bitTest(m_Flag, FLAG_TEST)) {
                     bitOff(m_Flag, FLAG_TEST);
                 } else {
@@ -239,12 +239,12 @@ void BlackJack::StepBet() {
         } else if (Sys.m_Key.m_Onon & KEY_LIST_RIGHT) {
             SetBetState(STATE_ON);
             SetBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_MAX_BET);
         } else if (Sys.m_Key.m_Onon & KEY_LIST_LEFT) {
             SetBetState(STATE_ON);
             SetBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             if (m_Bet != 0) {
                 SetStep(STEP_DEAL);
             } else {
@@ -253,7 +253,7 @@ void BlackJack::StepBet() {
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             SetBetState(STATE_ON);
             SetBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_EXIT);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             if (m_Bet < m_MaxBet && CoreSave.getGold() >= BET_UNIT) {
@@ -269,7 +269,7 @@ void BlackJack::StepBet() {
                 }
                 bitOff(m_Flag, FLAG_MAX_BET);
             }
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             if (m_Bet > 0) {
                 CoreSave.addGold(BET_UNIT, false);
@@ -283,7 +283,7 @@ void BlackJack::StepBet() {
                 SetBetBlink(false);
                 SetStep(STEP_EXIT);
             }
-            Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
         }
         break;
     }
@@ -291,16 +291,16 @@ void BlackJack::StepBet() {
 
 void BlackJack::StepMaxBet() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_BUTTON_INIT:
         SetMaxBetState(STATE_LIGHT);
         SetMaxBetBlink(true);
         m_SubStep++;
         /* fallthrough */
-    case 1:
+    case SUB_BUTTON_SELECT:
         if (Sys.m_Key.m_Onon & KEY_LIST_RIGHT) {
             SetMaxBetState(STATE_ON);
             SetMaxBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             if (m_Bet != 0) {
                 SetStep(STEP_DEAL);
             } else {
@@ -309,12 +309,12 @@ void BlackJack::StepMaxBet() {
         } else if (Sys.m_Key.m_Onon & KEY_LIST_LEFT) {
             SetMaxBetState(STATE_ON);
             SetMaxBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_BET);
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             SetMaxBetState(STATE_ON);
             SetMaxBetBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_EXIT);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             while (m_Bet < m_MaxBet && CoreSave.getGold() >= BET_UNIT) {
@@ -329,7 +329,7 @@ void BlackJack::StepMaxBet() {
                 SetBetState(STATE_OFF);
                 SetStep(STEP_DEAL);
             }
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             if (m_Bet > 0) {
                 CoreSave.addGold(BET_UNIT, false);
@@ -343,7 +343,7 @@ void BlackJack::StepMaxBet() {
                 SetMaxBetBlink(false);
                 SetStep(STEP_EXIT);
             }
-            Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
         }
         break;
     }
@@ -351,34 +351,34 @@ void BlackJack::StepMaxBet() {
 
 void BlackJack::StepDeal() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_BUTTON_INIT:
         SetDealState(STATE_LIGHT);
         SetDealBlink(true);
         m_SubStep++;
         /* fallthrough */
-    case 1:
+    case SUB_BUTTON_SELECT:
         if (Sys.m_Key.m_Onon & KEY_LIST_RIGHT) {
             if (m_Bet < m_MaxBet) {
                 SetDealState(STATE_ON);
                 SetDealBlink(false);
                 SetStep(STEP_BET);
             }
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Onon & KEY_LIST_LEFT) {
             if (m_Bet < m_MaxBet) {
                 SetDealState(STATE_ON);
                 SetDealBlink(false);
                 SetStep(STEP_MAX_BET);
             }
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             SetDealState(STATE_ON);
             SetDealBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_EXIT);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             SetStep(STEP_DEAL_CARD);
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             if (m_Bet > 0) {
                 CoreSave.addGold(BET_UNIT, false);
@@ -392,7 +392,7 @@ void BlackJack::StepDeal() {
                     SetStep(STEP_BET);
                 }
             }
-            Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
         }
         break;
     }
@@ -400,16 +400,16 @@ void BlackJack::StepDeal() {
 
 void BlackJack::StepExit() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_BUTTON_INIT:
         SetExitDisp(true);
         SetExitBlink(true);
         m_SubStep++;
         /* fallthrough */
-    case 1:
+    case SUB_BUTTON_SELECT:
         if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             SetExitDisp(false);
             SetDealBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             if (m_Bet != 0) {
                 SetStep(STEP_DEAL);
             } else {
@@ -420,7 +420,7 @@ void BlackJack::StepExit() {
             m_Bet = 0;
             SetBet(0);
             SetStep(STEP_END);
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
         } else if (Sys.m_Key.m_Push & KEY_MENU_CANCEL) {
             if (m_Bet > 0) {
                 CoreSave.addGold(BET_UNIT, false);
@@ -434,7 +434,7 @@ void BlackJack::StepExit() {
             } else {
                 SetStep(STEP_END);
             }
-            Snd.SeCall(SE_BLK_0, SE_CANCEL, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CANCEL, -1, -1, 0, 0);
         }
         break;
     }
@@ -442,8 +442,8 @@ void BlackJack::StepExit() {
 
 void BlackJack::StepDealCard() {
     switch (m_SubStep) {
-    case 0:
-        for (int i = 0; i < HAND_NUM; i++) {
+    case SUB_DEAL_INIT:
+        for (int i = 0; i < HAND_CARD_NUM; i++) {
             if (m_TestPlayerCard[i] != GetTestCardNone()) {
                 DrawCard(&m_pPlayerCard[i], m_TestPlayerCard[i]);
                 GetCard(m_pPlayerCard, i)->Open(false);
@@ -453,7 +453,7 @@ void BlackJack::StepDealCard() {
                 GetCard(m_pPlayerCard, i)->m_pObj->setPos(pos);
             }
         }
-        for (int i = 0; i < HAND_NUM; i++) {
+        for (int i = 0; i < HAND_CARD_NUM; i++) {
             if (m_TestPlayerCard[i] == GetTestCardNone()) {
                 DrawCard(&m_pPlayerCard[i], CARD_RANDOM);
                 GetCard(m_pPlayerCard, i)->Open(false);
@@ -463,7 +463,7 @@ void BlackJack::StepDealCard() {
                 GetCard(m_pPlayerCard, i)->m_pObj->setPos(pos);
             }
         }
-        for (int i = 0; i < HAND_NUM; i++) {
+        for (int i = 0; i < HAND_CARD_NUM; i++) {
             if (m_TestDealerCard[i] != GetTestCardNone()) {
                 DrawCard(&m_pDealerCard[i], m_TestDealerCard[i]);
                 if (i == 0) {
@@ -476,7 +476,7 @@ void BlackJack::StepDealCard() {
                 GetCard(m_pDealerCard, i)->m_pObj->setPos(pos);
             }
         }
-        for (int i = 0; i < HAND_NUM; i++) {
+        for (int i = 0; i < HAND_CARD_NUM; i++) {
             if (m_TestDealerCard[i] == GetTestCardNone()) {
                 DrawCard(&m_pDealerCard[i], CARD_RANDOM);
                 if (i == 0) {
@@ -492,7 +492,7 @@ void BlackJack::StepDealCard() {
         m_Timer = MOVE_FRAMES;
         m_SubStep++;
         break;
-    case 1:
+    case SUB_DEAL_AWAY:
         if (m_Timer == 0) {
             SetBetMove(MOVE_AWAY);
             SetMaxBetMove(MOVE_AWAY);
@@ -507,7 +507,7 @@ void BlackJack::StepDealCard() {
             m_Timer--;
         }
         break;
-    case 2:
+    case SUB_DEAL_IN:
         if (m_Timer == 0) {
             SetHitMove(MOVE_IN);
             SetStandMove(MOVE_IN);
@@ -524,7 +524,7 @@ void BlackJack::StepDealCard() {
             m_Timer--;
         }
         break;
-    case 3:
+    case SUB_DEAL_START:
         if (m_Timer == 0) {
             m_pPlayerCard[m_PlayerCardNum]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pPlayerCard[m_PlayerCardNum]->m_pObj, 0, 0, 0, 0);
@@ -534,7 +534,7 @@ void BlackJack::StepDealCard() {
             m_Timer--;
         }
         break;
-    case 4: {
+    case SUB_DEAL_PLAYER_0: {
         cVec from(PlayerCardPos[m_PlayerCardNum].x + 1.0f, PlayerCardPos[m_PlayerCardNum].y, PlayerCardPos[m_PlayerCardNum].z);
         f32 rate = ((f32)MOVE_FRAMES - m_Timer) / MOVE_FRAMES;
         m_pPlayerCard[m_PlayerCardNum]->m_pObj->m_pPos->x = rate * (PlayerCardPos[m_PlayerCardNum].x - from.x) + from.x;
@@ -549,7 +549,7 @@ void BlackJack::StepDealCard() {
         }
         break;
     }
-    case 5: {
+    case SUB_DEAL_DEALER_0: {
         cVec from(DealerCardPos[m_DealerCardNum].x + 1.0f, DealerCardPos[m_DealerCardNum].y, DealerCardPos[m_DealerCardNum].z);
         f32 rate = ((f32)MOVE_FRAMES - m_Timer) / MOVE_FRAMES;
         m_pDealerCard[m_DealerCardNum]->m_pObj->m_pPos->x = rate * (DealerCardPos[m_DealerCardNum].x - from.x) + from.x;
@@ -564,7 +564,7 @@ void BlackJack::StepDealCard() {
         }
         break;
     }
-    case 6: {
+    case SUB_DEAL_PLAYER_1: {
         cVec from(PlayerCardPos[m_PlayerCardNum].x + 1.0f, PlayerCardPos[m_PlayerCardNum].y, PlayerCardPos[m_PlayerCardNum].z);
         f32 rate = ((f32)MOVE_FRAMES - m_Timer) / MOVE_FRAMES;
         m_pPlayerCard[m_PlayerCardNum]->m_pObj->m_pPos->x = rate * (PlayerCardPos[m_PlayerCardNum].x - from.x) + from.x;
@@ -579,7 +579,7 @@ void BlackJack::StepDealCard() {
         }
         break;
     }
-    case 7: {
+    case SUB_DEAL_DEALER_1: {
         cVec from(DealerCardPos[m_DealerCardNum].x + 1.0f, DealerCardPos[m_DealerCardNum].y, DealerCardPos[m_DealerCardNum].z);
         f32 rate = ((f32)MOVE_FRAMES - m_Timer) / MOVE_FRAMES;
         m_pDealerCard[m_DealerCardNum]->m_pObj->m_pPos->x = rate * (DealerCardPos[m_DealerCardNum].x - from.x) + from.x;
@@ -592,7 +592,7 @@ void BlackJack::StepDealCard() {
         }
         break;
     }
-    case 8:
+    case SUB_DEAL_END:
         if (IsPlayerBlackJack()) {
             SetStep(STEP_BLACK_JACK);
         } else {
@@ -604,29 +604,29 @@ void BlackJack::StepDealCard() {
 
 void BlackJack::StepHit() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_BUTTON_INIT:
         SetHitDisp(true);
         SetHitBlink(true);
         m_SubStep++;
         /* fallthrough */
-    case 1:
+    case SUB_BUTTON_SELECT:
         if (Sys.m_Key.m_Onon & (KEY_LIST_LEFT | KEY_LIST_RIGHT)) {
             SetHitDisp(false);
             SetHitBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_STAND);
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             if (bitTest(m_Flag, FLAG_CAN_DOUBLE)) {
                 SetHitDisp(false);
                 SetHitBlink(false);
-                Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
                 SetStep(STEP_DOUBLE);
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             SetHitBlink(false);
             SetDoubleState(STATE_OFF);
             bitOff(m_Flag, FLAG_CAN_DOUBLE);
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
             SetStep(STEP_HIT_CARD);
         }
         break;
@@ -635,27 +635,27 @@ void BlackJack::StepHit() {
 
 void BlackJack::StepStand() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_BUTTON_INIT:
         SetStandDisp(true);
         SetStandBlink(true);
         m_SubStep++;
         /* fallthrough */
-    case 1:
+    case SUB_BUTTON_SELECT:
         if (Sys.m_Key.m_Onon & (KEY_LIST_LEFT | KEY_LIST_RIGHT)) {
             SetStandDisp(false);
             SetStandBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_HIT);
         } else if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             if (bitTest(m_Flag, FLAG_CAN_DOUBLE)) {
                 SetStandDisp(false);
                 SetStandBlink(false);
-                Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+                Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
                 SetStep(STEP_DOUBLE);
             }
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             SetStandBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
             SetStep(STEP_DEALER);
         }
         break;
@@ -664,23 +664,23 @@ void BlackJack::StepStand() {
 
 void BlackJack::StepDouble() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_BUTTON_INIT:
         SetDoubleState(STATE_LIGHT);
         SetDoubleBlink(true);
         m_SubStep++;
         /* fallthrough */
-    case 1:
+    case SUB_BUTTON_SELECT:
         if (Sys.m_Key.m_Onon & (KEY_LIST_UP | KEY_LIST_DOWN)) {
             SetDoubleState(STATE_ON);
             SetDoubleBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_CURSOR, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_CURSOR, -1, -1, 0, 0);
             SetStep(STEP_HIT);
         } else if (Sys.m_Key.m_Push & KEY_MENU_DECIDE) {
             CoreSave.subGold(m_Bet);
             m_Bet *= 2;
             SetBet(m_Bet);
             SetDoubleBlink(false);
-            Snd.SeCall(SE_BLK_0, SE_DECIDE, -1, -1, 0, 0);
+            Snd.SeCall(SE_BLK_0, SE_NO_DECIDE, -1, -1, 0, 0);
             SetStep(STEP_DOUBLE_CARD);
         }
         break;
@@ -689,11 +689,11 @@ void BlackJack::StepDouble() {
 
 void BlackJack::StepHitCard() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_HIT_CARD_INIT:
         m_Timer = MOVE_FRAMES;
         m_SubStep++;
         break;
-    case 1:
+    case SUB_HIT_CARD_START:
         if (m_Timer == 0) {
             m_pPlayerCard[m_PlayerCardNum]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pPlayerCard[m_PlayerCardNum]->m_pObj, 0, 0, 0, 0);
@@ -703,7 +703,7 @@ void BlackJack::StepHitCard() {
             m_Timer--;
         }
         break;
-    case 2: {
+    case SUB_HIT_CARD_MOVE: {
         cVec from(PlayerCardPos[m_PlayerCardNum].x + 1.0f, PlayerCardPos[m_PlayerCardNum].y, PlayerCardPos[m_PlayerCardNum].z);
         f32 rate = ((f32)MOVE_FRAMES - m_Timer) / MOVE_FRAMES;
         m_pPlayerCard[m_PlayerCardNum]->m_pObj->m_pPos->x = rate * (PlayerCardPos[m_PlayerCardNum].x - from.x) + from.x;
@@ -721,7 +721,7 @@ void BlackJack::StepHitCard() {
         }
         break;
     }
-    case 3:
+    case SUB_HIT_CARD_END:
         if (GetPlayerPoint() == POINT_MAX) {
             SetStep(STEP_DEALER);
         } else {
@@ -733,28 +733,28 @@ void BlackJack::StepHitCard() {
 
 void BlackJack::StepDealer() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_DEALER_INIT:
         m_Timer = MOVE_FRAMES;
         m_SubStep++;
         break;
-    case 1:
+    case SUB_DEALER_WAIT:
         if (m_Timer == 0) {
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 2:
-        m_pDealerCard[1]->Open(true);
+    case SUB_DEALER_OPEN:
+        m_pDealerCard[DEALER_CARD_HIDDEN]->Open(true);
         m_SubStep++;
         break;
-    case 3:
-        if (bitTest(m_pDealerCard[1]->m_Flag, BlackJackCard::FLAG_OPEN)) {
+    case SUB_DEALER_OPEN_WAIT:
+        if (bitTest(m_pDealerCard[DEALER_CARD_HIDDEN]->m_Flag, BlackJackCard::FLAG_OPEN)) {
             m_SubStep++;
         }
         break;
-    case 4:
-        if (GetDealerPoint() < POINT_DEALER_STOP && m_DealerCardNum < HAND_NUM) {
+    case SUB_DEALER_DRAW:
+        if (GetDealerPoint() < POINT_DEALER_STOP && m_DealerCardNum < HAND_CARD_NUM) {
             m_pDealerCard[m_DealerCardNum]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             m_pDealerCard[m_DealerCardNum]->Open(false);
             Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pDealerCard[m_DealerCardNum]->m_pObj, 0, 0, 0, 0);
@@ -764,7 +764,7 @@ void BlackJack::StepDealer() {
             SetStep(STEP_JUDGE);
         }
         break;
-    case 5: {
+    case SUB_DEALER_MOVE: {
         cVec from(DealerCardPos[m_DealerCardNum].x + 1.0f, DealerCardPos[m_DealerCardNum].y, DealerCardPos[m_DealerCardNum].z);
         f32 rate = ((f32)MOVE_FRAMES - m_Timer) / MOVE_FRAMES;
         m_pDealerCard[m_DealerCardNum]->m_pObj->m_pPos->x = rate * (DealerCardPos[m_DealerCardNum].x - from.x) + from.x;
@@ -781,11 +781,11 @@ void BlackJack::StepDealer() {
 
 void BlackJack::StepDoubleCard() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_HIT_CARD_INIT:
         m_Timer = MOVE_FRAMES;
         m_SubStep++;
         break;
-    case 1:
+    case SUB_HIT_CARD_START:
         if (m_Timer == 0) {
             m_pPlayerCard[m_PlayerCardNum]->m_pObj->m_ModelFlag &= ~cModel::MODEL_NO_CLIP_OUT;
             Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pPlayerCard[m_PlayerCardNum]->m_pObj, 0, 0, 0, 0);
@@ -795,7 +795,7 @@ void BlackJack::StepDoubleCard() {
             m_Timer--;
         }
         break;
-    case 2: {
+    case SUB_HIT_CARD_MOVE: {
         cVec from(PlayerCardPos[m_PlayerCardNum].x + 1.0f, PlayerCardPos[m_PlayerCardNum].y, PlayerCardPos[m_PlayerCardNum].z);
         f32 rate = ((f32)MOVE_FRAMES - m_Timer) / MOVE_FRAMES;
         m_pPlayerCard[m_PlayerCardNum]->m_pObj->m_pPos->x = rate * (PlayerCardPos[m_PlayerCardNum].x - from.x) + from.x;
@@ -811,7 +811,7 @@ void BlackJack::StepDoubleCard() {
         }
         break;
     }
-    case 3:
+    case SUB_HIT_CARD_END:
         SetStep(STEP_DEALER);
         break;
     }
@@ -819,11 +819,11 @@ void BlackJack::StepDoubleCard() {
 
 void BlackJack::StepDealerOpen() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_DEALER_OPEN_INIT:
         m_Timer = MOVE_FRAMES;
         m_SubStep++;
         break;
-    case 1:
+    case SUB_DEALER_OPEN_OPEN:
         if (m_Timer == 0) {
             for (int i = 0; i < m_DealerCardNum; i++) {
                 m_pDealerCard[i]->Open(true);
@@ -834,7 +834,7 @@ void BlackJack::StepDealerOpen() {
             m_Timer--;
         }
         break;
-    case 2: {
+    case SUB_DEALER_OPEN_OPEN_WAIT: {
         bool isOpen = true;
         for (int i = 0; i < m_DealerCardNum; i++) {
             if (!bitTest(m_pDealerCard[i]->m_Flag, BlackJackCard::FLAG_OPEN)) {
@@ -846,7 +846,7 @@ void BlackJack::StepDealerOpen() {
         }
         break;
     }
-    case 3:
+    case SUB_DEALER_OPEN_END:
         SetStep(STEP_JUDGE);
         break;
     }
@@ -884,12 +884,12 @@ void BlackJack::StepJudge() {
 
 void BlackJack::StepWin() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_WIN_INIT:
         m_Timer = 20;
         m_SubStep++;
         m_Prize = (int)(2.0f * m_Bet);
         break;
-    case 1:
+    case SUB_WIN_FILTER:
         if (m_Timer == 0) {
             SetBet(m_Prize);
             SetBetFront(true);
@@ -901,9 +901,9 @@ void BlackJack::StepWin() {
             m_Timer--;
         }
         break;
-    case 2:
+    case SUB_WIN_RESULT:
         if (m_Timer == 0) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_WIN, 0, 0);
+            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_WIN, 0, 0);
             SetPlayerPoint(GetPlayerPoint());
             SetDealerPoint(GetDealerPoint());
             SetPlayerHandDisp(HAND_POINT);
@@ -915,7 +915,7 @@ void BlackJack::StepWin() {
             m_Timer--;
         }
         break;
-    case 3:
+    case SUB_WIN_RESULT_WAIT:
         if (m_Timer == 0) {
             m_Timer = 300;
             m_SubStep++;
@@ -923,31 +923,31 @@ void BlackJack::StepWin() {
             m_Timer--;
         }
         break;
-    case 4:
+    case SUB_WIN_KEY_WAIT:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
-            m_Timer = m_Prize / 10;
+            m_Timer = m_Prize / PAY_UNIT;
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 5:
+    case SUB_WIN_PAY:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
             m_Prize = 0;
             SetBet(0);
-            CoreSave.addGold(m_Timer * 10, false);
+            CoreSave.addGold(m_Timer * PAY_UNIT, false);
             m_Timer = 30;
             m_SubStep++;
         } else {
             if (m_Prize != 0) {
-                m_Prize -= 10;
+                m_Prize -= PAY_UNIT;
                 SetBet(m_Prize);
             }
-            CoreSave.addGold(10, false);
+            CoreSave.addGold(PAY_UNIT, false);
             m_Timer--;
         }
         break;
-    case 6:
+    case SUB_WIN_RESULT_AWAY:
         if (m_Timer == 0 || --m_Timer == 0) {
             SetPlayerHandDisp(HAND_NONE);
             SetDealerHandDisp(HAND_NONE);
@@ -956,7 +956,7 @@ void BlackJack::StepWin() {
             m_SubStep++;
         }
         break;
-    case 7:
+    case SUB_WIN_FILTER_AWAY:
         if (m_Timer == 0) {
             SetFilter(FILTER_AWAY);
             m_Timer = 30;
@@ -965,14 +965,14 @@ void BlackJack::StepWin() {
             m_Timer--;
         }
         break;
-    case 8:
+    case SUB_WIN_FILTER_WAIT:
         if (m_Timer == 0) {
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 9:
+    case SUB_WIN_END:
         SetStep(STEP_CLEAR_CARD);
         break;
     }
@@ -980,11 +980,11 @@ void BlackJack::StepWin() {
 
 void BlackJack::StepLose() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_LOSE_INIT:
         m_Timer = 20;
         m_SubStep++;
         break;
-    case 1:
+    case SUB_LOSE_FILTER:
         if (m_Timer == 0) {
             SetBet(0);
             SetFilter(FILTER_IN);
@@ -994,9 +994,9 @@ void BlackJack::StepLose() {
             m_Timer--;
         }
         break;
-    case 2:
+    case SUB_LOSE_RESULT:
         if (m_Timer == 0) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_LOSE, 0, 0);
+            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_LOSE, 0, 0);
             SetPlayerPoint(GetPlayerPoint());
             SetPlayerHandDisp(IsBust(GetPlayerPoint()) ? HAND_BUST : HAND_POINT);
             if (!IsBust(GetPlayerPoint())) {
@@ -1016,7 +1016,7 @@ void BlackJack::StepLose() {
             m_Timer--;
         }
         break;
-    case 3:
+    case SUB_LOSE_RESULT_WAIT:
         if (m_Timer == 0) {
             m_Timer = 300;
             m_SubStep++;
@@ -1024,7 +1024,7 @@ void BlackJack::StepLose() {
             m_Timer--;
         }
         break;
-    case 4:
+    case SUB_LOSE_RESULT_AWAY:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
             SetPlayerHandDisp(HAND_NONE);
             SetDealerHandDisp(HAND_NONE);
@@ -1035,7 +1035,7 @@ void BlackJack::StepLose() {
             m_Timer--;
         }
         break;
-    case 5:
+    case SUB_LOSE_FILTER_AWAY:
         if (m_Timer == 0) {
             SetFilter(FILTER_AWAY);
             m_Timer = 20;
@@ -1044,14 +1044,14 @@ void BlackJack::StepLose() {
             m_Timer--;
         }
         break;
-    case 6:
+    case SUB_LOSE_FILTER_WAIT:
         if (m_Timer == 0) {
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 7:
+    case SUB_LOSE_END:
         SetStep(STEP_CLEAR_CARD);
         break;
     }
@@ -1059,11 +1059,11 @@ void BlackJack::StepLose() {
 
 void BlackJack::StepDraw() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_WIN_INIT:
         m_Timer = 20;
         m_SubStep++;
         break;
-    case 1:
+    case SUB_WIN_FILTER:
         if (m_Timer == 0) {
             SetBetFront(true);
             SetGoldFront(true);
@@ -1074,7 +1074,7 @@ void BlackJack::StepDraw() {
             m_Timer--;
         }
         break;
-    case 2:
+    case SUB_WIN_RESULT:
         if (m_Timer == 0) {
             SetPlayerPoint(GetPlayerPoint());
             SetDealerPoint(GetDealerPoint());
@@ -1087,7 +1087,7 @@ void BlackJack::StepDraw() {
             m_Timer--;
         }
         break;
-    case 3:
+    case SUB_WIN_RESULT_WAIT:
         if (m_Timer == 0) {
             m_Timer = 300;
             m_SubStep++;
@@ -1095,31 +1095,31 @@ void BlackJack::StepDraw() {
             m_Timer--;
         }
         break;
-    case 4:
+    case SUB_WIN_KEY_WAIT:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
-            m_Timer = m_Bet / 10;
+            m_Timer = m_Bet / PAY_UNIT;
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 5:
+    case SUB_WIN_PAY:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
             m_Bet = 0;
             SetBet(0);
-            CoreSave.addGold(m_Timer * 10, false);
+            CoreSave.addGold(m_Timer * PAY_UNIT, false);
             m_Timer = 30;
             m_SubStep++;
         } else {
             if (m_Bet != 0) {
-                m_Bet -= 10;
+                m_Bet -= PAY_UNIT;
                 SetBet(m_Bet);
             }
-            CoreSave.addGold(10, false);
+            CoreSave.addGold(PAY_UNIT, false);
             m_Timer--;
         }
         break;
-    case 6:
+    case SUB_WIN_RESULT_AWAY:
         if (m_Timer == 0) {
             SetPlayerHandDisp(HAND_NONE);
             SetDealerHandDisp(HAND_NONE);
@@ -1130,7 +1130,7 @@ void BlackJack::StepDraw() {
             m_Timer--;
         }
         break;
-    case 7:
+    case SUB_WIN_FILTER_AWAY:
         if (m_Timer == 0) {
             SetFilter(FILTER_AWAY);
             m_Timer = 30;
@@ -1139,14 +1139,14 @@ void BlackJack::StepDraw() {
             m_Timer--;
         }
         break;
-    case 8:
+    case SUB_WIN_FILTER_WAIT:
         if (m_Timer == 0) {
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 9:
+    case SUB_WIN_END:
         SetStep(STEP_CLEAR_CARD);
         break;
     }
@@ -1154,12 +1154,12 @@ void BlackJack::StepDraw() {
 
 void BlackJack::StepBlackJack() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_WIN_INIT:
         m_Timer = 20;
         m_SubStep++;
         m_Prize = (int)(m_Bet * 4.0f);
         break;
-    case 1:
+    case SUB_WIN_FILTER:
         if (m_Timer == 0) {
             SetBet(m_Prize);
             SetBetFront(true);
@@ -1171,9 +1171,9 @@ void BlackJack::StepBlackJack() {
             m_Timer--;
         }
         break;
-    case 2:
+    case SUB_WIN_RESULT:
         if (m_Timer == 0) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_WIN, 0, 0);
+            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_WIN, 0, 0);
             SetBlackJackMove(MOVE_FADE);
             m_Timer = 30;
             m_SubStep++;
@@ -1181,7 +1181,7 @@ void BlackJack::StepBlackJack() {
             m_Timer--;
         }
         break;
-    case 3:
+    case SUB_WIN_RESULT_WAIT:
         if (m_Timer == 0) {
             m_Timer = 300;
             m_SubStep++;
@@ -1189,31 +1189,31 @@ void BlackJack::StepBlackJack() {
             m_Timer--;
         }
         break;
-    case 4:
+    case SUB_WIN_KEY_WAIT:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
-            m_Timer = m_Prize / 10;
+            m_Timer = m_Prize / PAY_UNIT;
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 5:
+    case SUB_WIN_PAY:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
             m_Prize = 0;
             SetBet(0);
-            CoreSave.addGold(m_Timer * 10, false);
+            CoreSave.addGold(m_Timer * PAY_UNIT, false);
             m_Timer = 30;
             m_SubStep++;
         } else {
             if (m_Prize != 0) {
-                m_Prize -= 10;
+                m_Prize -= PAY_UNIT;
                 SetBet(m_Prize);
             }
-            CoreSave.addGold(10, false);
+            CoreSave.addGold(PAY_UNIT, false);
             m_Timer--;
         }
         break;
-    case 6:
+    case SUB_WIN_RESULT_AWAY:
         if (m_Timer == 0 || --m_Timer == 0) {
             SetPlayerHandDisp(HAND_NONE);
             SetDealerHandDisp(HAND_NONE);
@@ -1222,7 +1222,7 @@ void BlackJack::StepBlackJack() {
             m_SubStep++;
         }
         break;
-    case 7:
+    case SUB_WIN_FILTER_AWAY:
         if (m_Timer == 0) {
             SetFilter(FILTER_AWAY);
             m_Timer = 30;
@@ -1231,14 +1231,14 @@ void BlackJack::StepBlackJack() {
             m_Timer--;
         }
         break;
-    case 8:
+    case SUB_WIN_FILTER_WAIT:
         if (m_Timer == 0) {
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 9:
+    case SUB_WIN_END:
         SetStep(STEP_CLEAR_CARD);
         break;
     }
@@ -1246,12 +1246,12 @@ void BlackJack::StepBlackJack() {
 
 void BlackJack::StepFiveCard() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_WIN_INIT:
         m_Timer = 20;
         m_SubStep++;
         m_Prize = (int)(m_Bet * 6.0f);
         break;
-    case 1:
+    case SUB_WIN_FILTER:
         if (m_Timer == 0) {
             SetBet(m_Prize);
             SetBetFront(true);
@@ -1263,9 +1263,9 @@ void BlackJack::StepFiveCard() {
             m_Timer--;
         }
         break;
-    case 2:
+    case SUB_WIN_RESULT:
         if (m_Timer == 0) {
-            Snd.BgmEventStart((eBgmReqNo)BGM_WIN, 0, 0);
+            Snd.BgmEventStart((eBgmReqNo)BGM_CARD_WIN, 0, 0);
             SetFiveCardMove(MOVE_FADE);
             m_Timer = 30;
             m_SubStep++;
@@ -1273,7 +1273,7 @@ void BlackJack::StepFiveCard() {
             m_Timer--;
         }
         break;
-    case 3:
+    case SUB_WIN_RESULT_WAIT:
         if (m_Timer == 0) {
             m_Timer = 300;
             m_SubStep++;
@@ -1281,31 +1281,31 @@ void BlackJack::StepFiveCard() {
             m_Timer--;
         }
         break;
-    case 4:
+    case SUB_WIN_KEY_WAIT:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
-            m_Timer = m_Prize / 10;
+            m_Timer = m_Prize / PAY_UNIT;
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 5:
+    case SUB_WIN_PAY:
         if ((Sys.m_Key.m_Push & (KEY_MENU_DECIDE | KEY_MENU_CANCEL)) || m_Timer == 0) {
             m_Prize = 0;
             SetBet(0);
-            CoreSave.addGold(m_Timer * 10, false);
+            CoreSave.addGold(m_Timer * PAY_UNIT, false);
             m_Timer = 30;
             m_SubStep++;
         } else {
             if (m_Prize != 0) {
-                m_Prize -= 10;
+                m_Prize -= PAY_UNIT;
                 SetBet(m_Prize);
             }
-            CoreSave.addGold(10, false);
+            CoreSave.addGold(PAY_UNIT, false);
             m_Timer--;
         }
         break;
-    case 6:
+    case SUB_WIN_RESULT_AWAY:
         if (m_Timer == 0 || --m_Timer == 0) {
             SetPlayerHandDisp(HAND_NONE);
             SetDealerHandDisp(HAND_NONE);
@@ -1314,7 +1314,7 @@ void BlackJack::StepFiveCard() {
             m_SubStep++;
         }
         break;
-    case 7:
+    case SUB_WIN_FILTER_AWAY:
         if (m_Timer == 0) {
             SetFilter(FILTER_AWAY);
             m_Timer = 30;
@@ -1323,14 +1323,14 @@ void BlackJack::StepFiveCard() {
             m_Timer--;
         }
         break;
-    case 8:
+    case SUB_WIN_FILTER_WAIT:
         if (m_Timer == 0) {
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 9:
+    case SUB_WIN_END:
         SetStep(STEP_CLEAR_CARD);
         break;
     }
@@ -1338,7 +1338,7 @@ void BlackJack::StepFiveCard() {
 
 void BlackJack::StepClearCard() {
     switch (m_SubStep) {
-    case 0:
+    case SUB_CLEAR_INIT:
         SetBetFront(false);
         SetGoldFront(false);
         m_Bet = 0;
@@ -1347,7 +1347,7 @@ void BlackJack::StepClearCard() {
         Snd.SeCall(SE_BLK_2, SE_CARD_MOVE, *m_pPlayerCard[0]->m_pObj, 0, 0, 0, 0);
         m_SubStep++;
         /* fallthrough */
-    case 1: {
+    case SUB_CLEAR_AWAY: {
         f32 rate = ((f32)MOVE_FRAMES - m_Timer) / MOVE_FRAMES;
         f32 dist = -1.0f;
         for (int i = 0; i < m_PlayerCardNum; i++) {
@@ -1367,7 +1367,7 @@ void BlackJack::StepClearCard() {
         }
         break;
     }
-    case 2:
+    case SUB_CLEAR_IN:
         if (m_Timer == 0) {
             SetBetMove(MOVE_IN);
             SetMaxBetMove(MOVE_IN);
@@ -1379,14 +1379,14 @@ void BlackJack::StepClearCard() {
             m_Timer--;
         }
         break;
-    case 3:
+    case SUB_CLEAR_WAIT:
         if (m_Timer == 0) {
             m_SubStep++;
         } else {
             m_Timer--;
         }
         break;
-    case 4:
+    case SUB_CLEAR_END:
         m_Step = STEP_START;
         m_SubStep = 0;
         break;
@@ -1413,9 +1413,9 @@ void BlackJack::ClearBlackJackCamera() {
 }
 
 void BlackJack::DrawCard(BlackJackCard **ppCard, u16 no) {
-    BlackJackCard *pCard[CARD_NUM];
+    BlackJackCard *pCard[PACK_CARD_NUM];
     u32 num = 0;
-    for (int i = 0; i < CARD_NUM; i++) {
+    for (int i = 0; i < PACK_CARD_NUM; i++) {
         if (flagTest(m_Card[i].m_Flag, BlackJackCard::FLAG_IN_PACK)) {
             pCard[num] = &m_Card[i];
             num++;
@@ -1432,7 +1432,7 @@ void BlackJack::DrawCard(BlackJackCard **ppCard, u16 no) {
 }
 
 void BlackJack::ResetCard() {
-    for (int i = 0; i < CARD_NUM; i++) {
+    for (int i = 0; i < PACK_CARD_NUM; i++) {
         m_Card[i].m_Flag = 0;
         bitOn(m_Card[i].m_Flag, BlackJackCard::FLAG_IN_PACK);
         bitOn(m_Card[i].m_Flag, BlackJackCard::FLAG_OPEN);
@@ -1442,10 +1442,10 @@ void BlackJack::ResetCard() {
         m_Card[i].m_pObj->m_Rot.y = 0.0f;
         m_Card[i].m_pObj->m_ModelFlag |= cModel::MODEL_NO_CLIP_OUT;
     }
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         m_pPlayerCard[i] = 0;
     }
-    for (int i = 0; i < HAND_NUM; i++) {
+    for (int i = 0; i < HAND_CARD_NUM; i++) {
         m_pDealerCard[i] = 0;
     }
 }
@@ -1454,28 +1454,28 @@ int BlackJack::GetPlayerPoint() {
     int point = 0;
     for (int i = 0; i < m_PlayerCardNum; i++) {
         cOmTrump::eNumberId no = m_pPlayerCard[i]->m_pObj->m_NumberId;
-        if (no != 0) {
-            if (no >= 1 && no <= 9) {
+        if (no != cOmTrump::NUMBER_ACE) {
+            if (no >= cOmTrump::NUMBER_2 && no <= cOmTrump::NUMBER_10) {
                 point += no + 1;
             } else {
-                point += 10;
+                point += POINT_PICTURE;
             }
         }
     }
     u16 aceNum = 0;
     for (int i = 0; i < m_PlayerCardNum; i++) {
-        if (m_pPlayerCard[i]->m_pObj->m_NumberId == 0) {
+        if (m_pPlayerCard[i]->m_pObj->m_NumberId == cOmTrump::NUMBER_ACE) {
             aceNum++;
         }
     }
     while (aceNum != 0) {
         aceNum--;
         if (aceNum != 0) {
-            point += 1;
-        } else if (point + 11 < POINT_BUST) {
-            point += 11;
+            point += POINT_ACE_LOW;
+        } else if (point + POINT_ACE < POINT_BUST) {
+            point += POINT_ACE;
         } else {
-            point += 1;
+            point += POINT_ACE_LOW;
         }
     }
     return point;
@@ -1485,66 +1485,68 @@ int BlackJack::GetDealerPoint() {
     int point = 0;
     for (int i = 0; i < m_DealerCardNum; i++) {
         cOmTrump::eNumberId no = m_pDealerCard[i]->m_pObj->m_NumberId;
-        if (no != 0) {
-            if (no >= 1 && no <= 9) {
+        if (no != cOmTrump::NUMBER_ACE) {
+            if (no >= cOmTrump::NUMBER_2 && no <= cOmTrump::NUMBER_10) {
                 point += no + 1;
             } else {
-                point += 10;
+                point += POINT_PICTURE;
             }
         }
     }
     u16 aceNum = 0;
     for (int i = 0; i < m_DealerCardNum; i++) {
-        if (m_pDealerCard[i]->m_pObj->m_NumberId == 0) {
+        if (m_pDealerCard[i]->m_pObj->m_NumberId == cOmTrump::NUMBER_ACE) {
             aceNum++;
         }
     }
     while (aceNum != 0) {
         aceNum--;
         if (aceNum != 0) {
-            point += 1;
-        } else if (point + 11 < POINT_BUST) {
-            point += 11;
+            point += POINT_ACE_LOW;
+        } else if (point + POINT_ACE < POINT_BUST) {
+            point += POINT_ACE;
         } else {
-            point += 1;
+            point += POINT_ACE_LOW;
         }
     }
     return point;
 }
 
 bool BlackJack::IsPlayerBlackJack() {
-    if (m_PlayerCardNum != 2) {
+    if (m_PlayerCardNum != START_CARD_NUM) {
         return false;
     }
     cOmTrump::eNumberId no0 = m_pPlayerCard[0]->m_pObj->m_NumberId;
     cOmTrump::eNumberId no1 = m_pPlayerCard[1]->m_pObj->m_NumberId;
-    if ((no0 == 0 && (no1 >= 9 && no1 <= 12)) || (no1 == 0 && (no0 >= 9 && no0 <= 12))) {
+    if ((no0 == cOmTrump::NUMBER_ACE && (no1 >= cOmTrump::NUMBER_10 && no1 <= cOmTrump::NUMBER_KING))
+        || (no1 == cOmTrump::NUMBER_ACE && (no0 >= cOmTrump::NUMBER_10 && no0 <= cOmTrump::NUMBER_KING))) {
         return true;
     }
     return false;
 }
 
 bool BlackJack::IsDealerBlackJack() {
-    if (m_DealerCardNum != 2) {
+    if (m_DealerCardNum != START_CARD_NUM) {
         return false;
     }
     cOmTrump::eNumberId no0 = m_pDealerCard[0]->m_pObj->m_NumberId;
-    cOmTrump::eNumberId no1 = m_pDealerCard[1]->m_pObj->m_NumberId;
-    if ((no0 == 0 && (no1 >= 9 && no1 <= 12)) || (no1 == 0 && (no0 >= 9 && no0 <= 12))) {
+    cOmTrump::eNumberId no1 = m_pDealerCard[DEALER_CARD_HIDDEN]->m_pObj->m_NumberId;
+    if ((no0 == cOmTrump::NUMBER_ACE && (no1 >= cOmTrump::NUMBER_10 && no1 <= cOmTrump::NUMBER_KING))
+        || (no1 == cOmTrump::NUMBER_ACE && (no0 >= cOmTrump::NUMBER_10 && no0 <= cOmTrump::NUMBER_KING))) {
         return true;
     }
     return false;
 }
 
 bool BlackJack::IsPlayerFiveCard() {
-    if (m_PlayerCardNum != HAND_NUM) {
+    if (m_PlayerCardNum != HAND_CARD_NUM) {
         return false;
     }
     return GetPlayerPoint() < POINT_BUST;
 }
 
 bool BlackJack::IsDealerFiveCard() {
-    if (m_DealerCardNum != HAND_NUM) {
+    if (m_DealerCardNum != HAND_CARD_NUM) {
         return false;
     }
     return GetDealerPoint() < POINT_BUST;

@@ -27,7 +27,7 @@ class PokerGameId {
 public:
     enum {
         WORK_NUM = 77,
-        WORK_ALL = WORK_NUM, /* SetDisp: all but the first */
+        WORK_ALL = WORK_NUM, /* SetDisp: all but WORK_BACK */
         CARD_NUM = 5,
         PRIZE_NUM = 8,       /* the hands that win */
         HAND_LIGHT_NONE = 0xFF,
@@ -37,7 +37,9 @@ public:
 
     /* m_Work */
     enum {
+        WORK_BACK = 0,         /* the whole picture behind the rest, PokerId::Trans draws it */
         WORK_TITLE = 1,
+        WORK_PACK = 2,         /* the back of the uppermost card */
         WORK_BET_LIGHT = 3,
         WORK_BET = 4,
         WORK_BET_OFF = 5,
@@ -61,7 +63,7 @@ public:
         WORK_PRIZE_OFF = 37,   /* to 44, while nothing is set */
         WORK_CURSOR = 45,      /* the hand that points to a card */
         WORK_CURSOR_FRAME = 46,
-        WORK_CARD_NAME = 47,   /* to 51, not used */
+        WORK_CARD_FRAME = 47,  /* to 51, red, not used */
         WORK_HOLD_LIGHT = 52,  /* to 61, two for each card */
         WORK_RESULT = 62,
         WORK_RESULT_HAND = 63, /* to 70 */
@@ -93,7 +95,7 @@ public:
     void SetDealState(u8 state);
     void SetExitState(u8 state);
     void SetMarkDisp(u8 card, bool isDisp);
-    void SetCardNameDisp(u8 card, bool isDisp);
+    void SetCardFrameDisp(u8 card, bool isDisp);
     void SetBetBlink(bool isBlink);
     void SetMaxBetBlink(bool isBlink);
     void SetDealBlink(bool isBlink);
@@ -133,8 +135,9 @@ public:
 
     /* m_Work */
     enum {
+        WORK_BACK = 0,
         WORK_TITLE = 1,
-        WORK_HIGH_LIGHT = 2,
+        WORK_HIGH_LIGHT = 2, /* high and low: the picture says big and small */
         WORK_HIGH = 3,
         WORK_LOW_LIGHT = 4,
         WORK_LOW = 5,
@@ -199,7 +202,9 @@ public:
 class PokerId {
 public:
     enum {
-        ID_DATA_NO = 18 /* eIdData of the file */
+        ID_DATA_NO = 18, /* eIdData of the file */
+        ID_NO_GAME = 0,  /* eIdNo, the two groups in it */
+        ID_NO_DOUBLE = 1
     };
 
     PokerId();

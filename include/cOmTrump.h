@@ -16,6 +16,12 @@ public:
         SUIT_NONE
     };
     enum eNumberId { /* 0 to 13: the picture of the card */
+        NUMBER_ACE = 0,
+        NUMBER_2 = 1, /* and so on up to the ten */
+        NUMBER_10 = 9,
+        NUMBER_JACK = 10,
+        NUMBER_QUEEN = 11,
+        NUMBER_KING = 12,
         NUMBER_NONE = 14
     };
 

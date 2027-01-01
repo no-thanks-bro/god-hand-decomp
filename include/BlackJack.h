@@ -2,6 +2,7 @@
 #ifndef BLACKJACK_H
 #define BLACKJACK_H
 
+#include "CardGame.h"
 #include "cIDBase.h"
 #include "CustomIDWork.h"
 #include "types.h"
@@ -16,13 +17,14 @@ public:
     enum {
         ID_DATA_NO = 19, /* eIdData of the file */
         WORK_NUM = 45,
-        WORK_ALL = WORK_NUM, /* SetDisp: all but the first */
+        WORK_ALL = WORK_NUM, /* SetDisp: all but WORK_BACK */
         MOVE_FRAMES = 10,
         RESULT_FRAMES = 20
     };
 
     /* m_Work */
     enum {
+        WORK_BACK = 0, /* the whole picture behind the rest, Trans draws it */
         WORK_BET_NAME = 1,
         WORK_BET_NO = 2,
         WORK_GOLD_NAME = 3,
@@ -41,11 +43,13 @@ public:
         WORK_DOUBLE_LIGHT = 16,
         WORK_DOUBLE = 17,
         WORK_DOUBLE_OFF = 18,
+        WORK_BOARD = 19, /* a dark board in the middle, not used */
         WORK_WIN = 20,
         WORK_LOSE = 21,
         WORK_DRAW = 22,
         WORK_BLACK_JACK = 23,
         WORK_FIVE_CARD = 24,
+        WORK_TITLE = 25,
         WORK_DEALER_POINT_NAME = 26,
         WORK_DEALER_POINT = 27,
         WORK_PLAYER_POINT_NAME = 28,
@@ -146,9 +150,6 @@ public:
     /* size 0x1630 */
 };
 
-/* asks for the menu of the developer */
-#define KEY_BLACK_JACK_TEST 0x0000080000000000UL
-
 /* a card of the pack. GUESS: the name of the class */
 class BlackJackCard {
 public:
@@ -173,17 +174,16 @@ public:
 class BlackJack : public BlackJackId {
 public:
     enum {
-        SUIT_NUM = 4,
-        NUMBER_NUM = 13,
-        CARD_NUM = SUIT_NUM * NUMBER_NUM,
-        TEST_CARD_NONE = CARD_NUM,
-        CARD_RANDOM = 0xFFFF, /* DrawCard */
-        HAND_NUM = 5,
+        CARD_RANDOM = 0xFFFF,   /* DrawCard */
+        START_CARD_NUM = 2,
+        DEALER_CARD_HIDDEN = 1, /* the card of the dealer that lies on its face at first */
         MOVE_FRAMES = 20,
-        BET_UNIT = 100,
         POINT_MAX = 21,
         POINT_BUST = 22,
-        POINT_DEALER_STOP = 17
+        POINT_DEALER_STOP = 17,
+        POINT_PICTURE = 10,     /* jack, queen and king */
+        POINT_ACE = 11,
+        POINT_ACE_LOW = 1      /* where POINT_ACE would be too much */
     };
 
     /* the numbers of the bits in m_Flag */
@@ -219,6 +219,78 @@ public:
         STEP_END
     };
 
+    /* m_SubStep in a button: StepBet to StepExit, StepHit, StepStand, StepDouble */
+    enum {
+        SUB_BUTTON_INIT,
+        SUB_BUTTON_SELECT
+    };
+    /* m_SubStep in StepDealCard: two cards for each side */
+    enum {
+        SUB_DEAL_INIT,
+        SUB_DEAL_AWAY,
+        SUB_DEAL_IN,
+        SUB_DEAL_START,
+        SUB_DEAL_PLAYER_0,
+        SUB_DEAL_DEALER_0,
+        SUB_DEAL_PLAYER_1,
+        SUB_DEAL_DEALER_1,
+        SUB_DEAL_END
+    };
+    /* m_SubStep in StepHitCard, StepDoubleCard */
+    enum {
+        SUB_HIT_CARD_INIT,
+        SUB_HIT_CARD_START,
+        SUB_HIT_CARD_MOVE,
+        SUB_HIT_CARD_END
+    };
+    /* m_SubStep in StepDealer */
+    enum {
+        SUB_DEALER_INIT,
+        SUB_DEALER_WAIT,
+        SUB_DEALER_OPEN,
+        SUB_DEALER_OPEN_WAIT,
+        SUB_DEALER_DRAW,
+        SUB_DEALER_MOVE
+    };
+    /* m_SubStep in StepDealerOpen */
+    enum {
+        SUB_DEALER_OPEN_INIT,
+        SUB_DEALER_OPEN_OPEN,
+        SUB_DEALER_OPEN_OPEN_WAIT,
+        SUB_DEALER_OPEN_END
+    };
+    /* m_SubStep in StepWin, StepDraw, StepBlackJack, StepFiveCard */
+    enum {
+        SUB_WIN_INIT,
+        SUB_WIN_FILTER,
+        SUB_WIN_RESULT,
+        SUB_WIN_RESULT_WAIT,
+        SUB_WIN_KEY_WAIT,
+        SUB_WIN_PAY,
+        SUB_WIN_RESULT_AWAY,
+        SUB_WIN_FILTER_AWAY,
+        SUB_WIN_FILTER_WAIT,
+        SUB_WIN_END
+    };
+    /* m_SubStep in StepLose */
+    enum {
+        SUB_LOSE_INIT,
+        SUB_LOSE_FILTER,
+        SUB_LOSE_RESULT,
+        SUB_LOSE_RESULT_WAIT,
+        SUB_LOSE_RESULT_AWAY,
+        SUB_LOSE_FILTER_AWAY,
+        SUB_LOSE_FILTER_WAIT,
+        SUB_LOSE_END
+    };
+    /* m_SubStep in StepClearCard */
+    enum {
+        SUB_CLEAR_INIT,
+        SUB_CLEAR_AWAY,
+        SUB_CLEAR_IN,
+        SUB_CLEAR_WAIT,
+        SUB_CLEAR_END
+    };
     /* what stands beside the cards of a side */
     enum {
         HAND_NONE,
@@ -226,20 +298,6 @@ public:
         HAND_BUST,
         HAND_BLACK_JACK,
         HAND_FIVE_CARD
-    };
-
-    /* the sounds, of SE_BLK_0 and of SE_BLK_2 */
-    enum {
-        SE_DECIDE = 0x15E,
-        SE_CURSOR = 0x15F,
-        SE_CANCEL = 0x161,
-        SE_CARD_MOVE = 0,
-        SE_CARD_OPEN = 1
-    };
-
-    enum {
-        BGM_LOSE = 0x28,
-        BGM_WIN = 0x29
     };
 
     /* the four tables, in the order in which they stand in the room */
@@ -277,7 +335,7 @@ public:
     void StepEnd();
     void SetBlackJackCamera(cVec pos, cVec at);
     void ClearBlackJackCamera();
-    void DrawCard(BlackJackCard **ppCard, u16 no); /* no: CARD_RANDOM or 0 to CARD_NUM - 1 */
+    void DrawCard(BlackJackCard **ppCard, u16 no); /* no: CARD_RANDOM or 0 to PACK_CARD_NUM - 1 */
     void ResetCard();
     int GetPlayerPoint();
     int GetDealerPoint();
@@ -308,9 +366,9 @@ public:
     }
 
     int m_Type;                              /* 0x1630 eBlackJackType */
-    BlackJackCard m_Card[CARD_NUM];          /* 0x1634 */
-    BlackJackCard *m_pPlayerCard[HAND_NUM];  /* 0x17D4 */
-    BlackJackCard *m_pDealerCard[HAND_NUM];  /* 0x17E8 */
+    BlackJackCard m_Card[PACK_CARD_NUM];     /* 0x1634 */
+    BlackJackCard *m_pPlayerCard[HAND_CARD_NUM]; /* 0x17D4 */
+    BlackJackCard *m_pDealerCard[HAND_CARD_NUM]; /* 0x17E8 */
     u16 m_PlayerCardNum;                     /* 0x17FC */
     u16 m_DealerCardNum;                     /* 0x17FE */
     u32 m_Flag;                              /* 0x1800 */
@@ -322,8 +380,8 @@ public:
     int m_Prize;                             /* 0x1818 */
     cCamera *m_pCamera;                      /* 0x181C */
     u8 field_0x1820;                         /* 0x1820 */
-    s16 m_TestPlayerCard[HAND_NUM];          /* 0x1822 cards that are always dealt, or TEST_CARD_NONE */
-    s16 m_TestDealerCard[HAND_NUM];          /* 0x182C */
+    s16 m_TestPlayerCard[HAND_CARD_NUM];     /* 0x1822 cards that are always dealt, or TEST_CARD_NONE */
+    s16 m_TestDealerCard[HAND_CARD_NUM];     /* 0x182C */
     /* size 0x1840 */
 };
 

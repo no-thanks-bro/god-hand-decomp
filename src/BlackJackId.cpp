@@ -20,12 +20,12 @@ void BlackJackId::Initialize() {
     }
     Dvd.CheckWait(id);
     IDSys->pManager->setIDData((eIdData)ID_DATA_NO, pData);
-    m_Id.initialize((eIdData)ID_DATA_NO, (eIdNo)0);
+    m_Id.initialize((eIdData)ID_DATA_NO, ID_NO_NONE);
     m_Id.restartAnim();
     for (int i = 0; i < WORK_NUM; i++) {
         m_Work[i].Initialize(m_Id.getIDWork(i));
     }
-    m_Work[0].SetDisp(false);
+    m_Work[WORK_BACK].SetDisp(false);
     SetBet(0);
     SetGold(0);
     SetDealerPoint(0);
@@ -53,7 +53,7 @@ void BlackJackId::Trans() {
     cVec to;
     from = cVec(-1.0f, -1.0f, 0.0f);
     to = cVec(513.0f, 448.0f, 0.0f);
-    u32 *pTex = getIDManager()->getTexAddr((eIdData)ID_DATA_NO, 1);
+    u32 *pTex = getIDManager()->getTexAddr((eIdData)ID_DATA_NO, CARD_GAME_TEX_BACK);
     pos[0].set(from.x, from.y, 0.0f, 1.0f);
     pos[1].set(to.x, from.y, 0.0f, 1.0f);
     pos[2].set(from.x, to.y, 0.0f, 1.0f);
@@ -73,21 +73,21 @@ void BlackJackId::SetDisp(int no, bool isDisp) {
     if (isDisp) {
         if (no == WORK_ALL) {
             for (int i = 0; i < WORK_NUM; i++) {
-                if (i != 0) {
+                if (i != WORK_BACK) {
                     m_Work[i].SetDisp(true);
                 }
             }
-        } else if (no != 0) {
+        } else if (no != WORK_BACK) {
             m_Work[no].SetDisp(true);
         }
     } else {
         if (no == WORK_ALL) {
             for (int i = 0; i < WORK_NUM; i++) {
-                if (i != 0) {
+                if (i != WORK_BACK) {
                     m_Work[i].SetDisp(false);
                 }
             }
-        } else if (no != 0) {
+        } else if (no != WORK_BACK) {
             m_Work[no].SetDisp(false);
         }
     }
@@ -103,7 +103,7 @@ void BlackJackId::SetDefaultDisp() {
     SetDisp(WORK_BET, true);
     SetDisp(WORK_DEAL_OFF, true);
     SetDisp(WORK_EXIT, true);
-    SetDisp(25, true);
+    SetDisp(WORK_TITLE, true);
 }
 
 void BlackJackId::SetBetState(u8 state) {

@@ -1,6 +1,7 @@
 #include <new>
 
 #include "PokerId.h"
+#include "CardGame.h"
 #include "cDvd.h"
 #include "cIDManager.h"
 #include "gp.h"
@@ -12,12 +13,12 @@ PokerGameId::PokerGameId() : field_0x0000(0) {
 }
 
 void PokerGameId::Initialize() {
-    m_Id.initialize((eIdData)PokerId::ID_DATA_NO, (eIdNo)0);
+    m_Id.initialize((eIdData)PokerId::ID_DATA_NO, (eIdNo)PokerId::ID_NO_GAME);
     m_Id.restartAnim();
     for (int i = 0; i < WORK_NUM; i++) {
         m_Work[i].Initialize(m_Id.getIDWork(i));
     }
-    m_Work[0].SetDisp(false);
+    m_Work[WORK_BACK].SetDisp(false);
     SetBet(0);
     SetGold(0);
 }
@@ -49,21 +50,21 @@ void PokerGameId::SetDisp(int no, bool isDisp) {
     if (isDisp) {
         if (no == WORK_ALL) {
             for (int i = 0; i < WORK_NUM; i++) {
-                if (i != 0) {
+                if (i != WORK_BACK) {
                     m_Work[i].SetDisp(true);
                 }
             }
-        } else if (no != 0) {
+        } else if (no != WORK_BACK) {
             m_Work[no].SetDisp(true);
         }
     } else {
         if (no == WORK_ALL) {
             for (int i = 0; i < WORK_NUM; i++) {
-                if (i != 0) {
+                if (i != WORK_BACK) {
                     m_Work[i].SetDisp(false);
                 }
             }
-        } else if (no != 0) {
+        } else if (no != WORK_BACK) {
             m_Work[no].SetDisp(false);
         }
     }
@@ -72,7 +73,7 @@ void PokerGameId::SetDisp(int no, bool isDisp) {
 void PokerGameId::SetDefaultDisp() {
     SetDisp(WORK_ALL, false);
     SetDisp(WORK_TITLE, true);
-    SetDisp(2, true);
+    SetDisp(WORK_PACK, true);
     SetDisp(WORK_BET, true);
     SetDisp(WORK_MAX_BET, true);
     SetDisp(WORK_DEAL_OFF, true);
@@ -230,10 +231,10 @@ void PokerGameId::SetMarkDisp(u8 card, bool isDisp) {
 }
 
 /* GUESS: the game shows only its table */
-void PokerGameId::SetCardNameDisp(u8 card, bool isDisp) {
+void PokerGameId::SetCardFrameDisp(u8 card, bool isDisp) {
     if (card < CARD_NUM) {
         int work[CARD_NUM] = {
-            WORK_CARD_NAME, WORK_CARD_NAME + 1, WORK_CARD_NAME + 2, WORK_CARD_NAME + 3, WORK_CARD_NAME + 4
+            WORK_CARD_FRAME, WORK_CARD_FRAME + 1, WORK_CARD_FRAME + 2, WORK_CARD_FRAME + 3, WORK_CARD_FRAME + 4
         };
         SetDisp(work[card], isDisp);
     }
@@ -644,12 +645,12 @@ PokerDoubleId::PokerDoubleId() : field_0x0000(0) {
 }
 
 void PokerDoubleId::Initialize() {
-    m_Id.initialize((eIdData)PokerId::ID_DATA_NO, (eIdNo)1);
+    m_Id.initialize((eIdData)PokerId::ID_DATA_NO, (eIdNo)PokerId::ID_NO_DOUBLE);
     m_Id.restartAnim();
     for (int i = 0; i < WORK_NUM; i++) {
         m_Work[i].Initialize(m_Id.getIDWork(i));
     }
-    m_Work[0].SetDisp(false);
+    m_Work[WORK_BACK].SetDisp(false);
     m_Work[WORK_ASK_MESS].SetMessNo(MESS_ASK);
     m_Work[WORK_ASK_YES].SetMessNo(MESS_YES);
     m_Work[WORK_ASK_NO].SetMessNo(MESS_NO);
@@ -679,21 +680,21 @@ void PokerDoubleId::SetDisp(int no, bool isDisp) {
     if (isDisp) {
         if (no == WORK_ALL) {
             for (int i = 0; i < WORK_NUM; i++) {
-                if (i != 0) {
+                if (i != WORK_BACK) {
                     m_Work[i].SetDisp(true);
                 }
             }
-        } else if (no != 0) {
+        } else if (no != WORK_BACK) {
             m_Work[no].SetDisp(true);
         }
     } else {
         if (no == WORK_ALL) {
             for (int i = 0; i < WORK_NUM; i++) {
-                if (i != 0) {
+                if (i != WORK_BACK) {
                     m_Work[i].SetDisp(false);
                 }
             }
-        } else if (no != 0) {
+        } else if (no != WORK_BACK) {
             m_Work[no].SetDisp(false);
         }
     }
@@ -968,7 +969,7 @@ void PokerId::Trans() {
     cVec to;
     from = cVec(-1.0f, -1.0f, 0.0f);
     to = cVec(513.0f, 448.0f, 0.0f);
-    u32 *pTex = getIDManager()->getTexAddr((eIdData)ID_DATA_NO, 1);
+    u32 *pTex = getIDManager()->getTexAddr((eIdData)ID_DATA_NO, CARD_GAME_TEX_BACK);
     pos[0].set(from.x, from.y, 0.0f, 1.0f);
     pos[1].set(to.x, from.y, 0.0f, 1.0f);
     pos[2].set(from.x, to.y, 0.0f, 1.0f);
