@@ -8,3 +8,4 @@ main,0x107360,ClothHitLink__FP4cVecT0P14CLOTH_HIT_LIST,ours
 main,0x107c68,ClothReset__FP4cObjP10CLOTH_INFOP8PEN_INFO,ours
 main,0x107de0,__static_initialization_and_destruction_0$clothMove,static
 main,0x107e20,_GLOBAL_$I$src_clothMove.cpp,static
+main,0x461600,HitListWork,static

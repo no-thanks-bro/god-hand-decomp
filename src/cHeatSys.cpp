@@ -58,13 +58,13 @@ void cHeatSys::AddHeatGage(f32 value, u32 force) {
     UpdateHeatLv();
 }
 
-int cHeatSys::SubHeatGage(f32 value, u32 a) {
+int cHeatSys::SubHeatGage(f32 value, u32 isCkEmpty) {
     m_HeatGage -= value;
     if (m_HeatGage < m_HeatGageMin) {
         m_HeatGage = m_HeatGageMin;
     }
     UpdateHeatLv();
-    if (a && m_HeatGage <= m_HeatGageMin) {
+    if (isCkEmpty && m_HeatGage <= m_HeatGageMin) {
         m_HeatGage = m_HeatGageMin;
         return 1;
     }

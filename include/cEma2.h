@@ -150,7 +150,7 @@ public:
     int isFire();       /* one of the two cOmbb gives fire */
     void gotoSwitch(const cVec &pos);
     int ckCatchPlayer(); /* 1: she can hold the player. GUESS: the name */
-    void GetPlMotion(int type, f32 a, f32 b); /* GUESS: the name, after cEm00; type is not used. The motion of the player that goes with hers */
+    void GetPlMotion(int type, f32 blend, f32 frame); /* GUESS: the name, after cEm00; type is not used. The motion of the player that goes with hers */
     int ckKiss(); /* 1: she has kissed the player */
     void hitByWeapon(); /* a thrown weapon arrives; only R1_move_sink looks at it. GUESS: the name */
 

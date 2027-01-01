@@ -85,8 +85,8 @@ BGM_ROOM_ATTR *cSnd::GetBgmRoomAttr(int no, int *pNum) {
     return &m_pBgmTbl->m_pRoomAttr[list->m_Top];
 }
 
-void cSnd::SetBgmTblNo(u32 a, int b) {
-    SetBgmRoomAttr(a, b, 0.0f);
+void cSnd::SetBgmTblNo(u32 attr, int no) {
+    SetBgmRoomAttr(attr, no, 0.0f);
 }
 
 void cSnd::SetBgmRoomAttr(u32 attr, int no, f32 time) {
@@ -131,9 +131,9 @@ u32 cSnd::GetBgmAttr() {
     return m_BgmAttr;
 }
 
-void cSnd::SetBgmDefAttr(u32 a, f32 b) {
-    m_BgmDefAttr = a;
-    SetBgmAttr(a, b);
+void cSnd::SetBgmDefAttr(u32 attr, f32 time) {
+    m_BgmDefAttr = attr;
+    SetBgmAttr(attr, time);
 }
 
 void cSnd::AddBgmDefAttr(u32 attr) {
@@ -519,18 +519,18 @@ void cSnd::MoveRoomBgm() {
     }
 }
 
-void cSnd::BattleBgmAllPause(f32 a) {
+void cSnd::BattleBgmAllPause(f32 time) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         if (bgm->m_Step != cBgm::STEP_FADE_OUT) {
-            bgm->Suspend(cBgm::FLAG_SUSPEND_1, a);
+            bgm->Suspend(cBgm::FLAG_SUSPEND_1, time);
         }
     }
 }
 
-void cSnd::BattleBgmAllPauseOff(f32 a) {
+void cSnd::BattleBgmAllPauseOff(f32 time) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         if (bgm->m_Step != cBgm::STEP_FADE_OUT && (bgm->m_Flag & cBgm::FLAG_SUSPEND_1)) {
-            bgm->Resume(0x400000, cBgm::FLAG_SUSPEND_1, a);
+            bgm->Resume(0x400000, cBgm::FLAG_SUSPEND_1, time);
         }
     }
 }
@@ -539,14 +539,14 @@ int cSnd::BgmEventCheck(eBgmReqNo no) {
     return Snd.SearchBgm(0, no) != 0;
 }
 
-void cSnd::BgmEventSet(eBgmReqNo no, int a, int b) {
+void cSnd::BgmEventSet(eBgmReqNo no, int prm0, int prm1) {
     cBgm *bgm = GetFreeBgm();
     if (bgm) {
-        bgm->Standby(0, no, cBgm::KIND_EVENT_2, 0xFFFFFFFF, a, b);
+        bgm->Standby(0, no, cBgm::KIND_EVENT_2, 0xFFFFFFFF, prm0, prm1);
     }
 }
 
-void cSnd::BgmEventStart(eBgmReqNo no, int a, int b) {
+void cSnd::BgmEventStart(eBgmReqNo no, int prm0, int prm1) {
     cBgm *bgm = SearchBgm(0, no);
     if (bgm && (bgm->m_Flag & cBgm::FLAG_STANDBY)) {
         bgm->Signal();
@@ -556,7 +556,7 @@ void cSnd::BgmEventStart(eBgmReqNo no, int a, int b) {
             BgmEventStop(false);
             return;
         }
-        bgm->Start(0, no, cBgm::KIND_EVENT_2, 0xFFFFFFFF, a, b);
+        bgm->Start(0, no, cBgm::KIND_EVENT_2, 0xFFFFFFFF, prm0, prm1);
     }
     m_SuspendFlag2 |= SUSPEND_EVENT_BGM;
     m_SuspendFlag |= SUSPEND_EVENT_BGM;
@@ -575,22 +575,22 @@ void cSnd::BgmEventStart(eBgmReqNo no, int a, int b) {
     }
 }
 
-void cSnd::BgmEventFade(eBgmReqNo no, f32 a, f32 b, f32 c) {
+void cSnd::BgmEventFade(eBgmReqNo no, f32 time, f32 vol, f32 outRate) {
     cBgm *bgm = SearchBgm(0, no);
     if (bgm) {
-        if (c >= 0.0f) {
-            bgm->setOutVol(bgm->getVol(0) * c, -1);
+        if (outRate >= 0.0f) {
+            bgm->setOutVol(bgm->getVol(0) * outRate, -1);
         }
-        bgm->Fade(b, a);
+        bgm->Fade(vol, time);
     }
 }
 
-void cSnd::BgmEventStop(bool a) {
+void cSnd::BgmEventStop(bool isKeepEvent) {
     m_SuspendFlag2 &= ~SUSPEND_EVENT_BGM;
     m_SuspendFlag &= ~SUSPEND_EVENT_BGM;
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         if (bgm->m_Kind == cBgm::KIND_EVENT_2) {
-            if (a != true) {
+            if (isKeepEvent != true) {
                 bgm->FadeOut(0.0f);
             }
         } else if (bgm->m_Flag & 0x1000) {
@@ -602,9 +602,9 @@ void cSnd::BgmEventStop(bool a) {
     }
 }
 
-void cSnd::BgmEvDataInit(u32 a) {
+void cSnd::BgmEvDataInit(u32 no) {
     GetBgmData(1)->Release();
-    GetBgmData(1)->Load(1, (int)a);
+    GetBgmData(1)->Load(1, (int)no);
 }
 
 void cSnd::BgmEvDataEnd() {
@@ -677,7 +677,7 @@ int cSnd::BgmEvSet(eBgmPt pt, eBgmReqNo no) {
     return 1;
 }
 
-int cSnd::BgmEvStart(eBgmPt pt, eBgmReqNo no, int a) {
+int cSnd::BgmEvStart(eBgmPt pt, eBgmReqNo no, int wait) {
     cBgm *bgm = SearchBgm(pt, no);
     if (bgm) {
         if (bgm->m_Flag & cBgm::FLAG_STANDBY) {
@@ -692,7 +692,7 @@ int cSnd::BgmEvStart(eBgmPt pt, eBgmReqNo no, int a) {
     if (!bgm->Start(pt, no, cBgm::KIND_ONE_SHOT, 0xFFFFFFFF, 0, 0)) {
         return 0;
     }
-    bgm->setWait(a);
+    bgm->setWait(wait);
     return 1;
 }
 
@@ -716,53 +716,53 @@ void cSnd::BgmEvPause(eBgmPt pt, eBgmReqNo no) {
     }
 }
 
-void cSnd::BgmEvReStart(eBgmPt pt, eBgmReqNo no, int a) {
+void cSnd::BgmEvReStart(eBgmPt pt, eBgmReqNo no, int wait) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         if ((no == BGM_REQ_NONE || (bgm->GetBlk() == pt && bgm->m_BgmNo == no)) && bgm->m_Kind == cBgm::KIND_ONE_SHOT) {
             bgm->Signal();
-            if (a >= 0) {
-                bgm->setWait(a);
+            if (wait >= 0) {
+                bgm->setWait(wait);
             }
         }
     }
 }
 
-void cSnd::BgmEvFadeSet(eBgmPt pt, eBgmReqNo no, f32 a, f32 b, f32 c) {
+void cSnd::BgmEvFadeSet(eBgmPt pt, eBgmReqNo no, f32 vol, f32 time, f32 outRate) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         if (no == BGM_REQ_NONE || (bgm->GetBlk() == pt && bgm->m_BgmNo == no)) {
-            if (c >= 0.0f) {
-                bgm->setOutVol(bgm->getVol(0) * c, -1);
+            if (outRate >= 0.0f) {
+                bgm->setOutVol(bgm->getVol(0) * outRate, -1);
             }
-            bgm->Fade(a, b);
+            bgm->Fade(vol, time);
         }
     }
 }
 
-void cSnd::BgmEvAllSuspend(f32 a) {
+void cSnd::BgmEvAllSuspend(f32 time) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         bgm->m_Flag |= 0x800;
-        bgm->FadeOut(a);
+        bgm->FadeOut(time);
     }
 }
 
-void cSnd::BgmEvAllSignal(f32 a) {
+void cSnd::BgmEvAllSignal(f32 time) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         if (bgm->m_Flag & 0x800) {
             bgm->ClearFlag(0x800);
             if (!(bgm->m_Flag & cBgm::FLAG_HOLD) && bgm->m_Step != cBgm::STEP_FADE_OUT) {
-                bgm->FadeIn(a);
+                bgm->FadeIn(time);
             }
         }
     }
 }
 
-void cSnd::BgmFadeOutAll(f32 a, eBgmPt pt, eBgmReqNo except) {
+void cSnd::BgmFadeOutAll(f32 time, eBgmPt pt, eBgmReqNo except) {
     for (cBgm *bgm = m_pBgmTop; bgm; bgm = bgm->m_pNext) {
         if (bgm->GetBlk() == pt && bgm->m_BgmNo != except) {
             if (bgm->isPause() == 1) {
                 bgm->FadeOut(3.0f);
             } else {
-                bgm->FadeOut(a);
+                bgm->FadeOut(time);
             }
         }
     }
@@ -1011,7 +1011,7 @@ void cSnd::MoveBgmHit() {
     }
 }
 
-void cSnd::BgmHitBeSet(bool on, u16 a) {
+void cSnd::BgmHitBeSet(bool on, u16 no) {
     if (!m_pBgmHead || compareHeadName(m_pBgmHead) != 0 || m_pBgmHead->m_Version != 1.3f) {
         return;
     }
@@ -1020,7 +1020,7 @@ void cSnd::BgmHitBeSet(bool on, u16 a) {
     }
     BGM_HIT *hit = m_pBgmHead->m_Hit;
     for (u32 i = 0; i < m_pBgmHead->m_HitNum; i++, hit++) {
-        if (hit->m_No == a) {
+        if (hit->m_No == no) {
             if (on == true) {
                 hit->m_Flag |= cSceHitArea::FLAG_ENABLE;
             } else {
@@ -1037,11 +1037,11 @@ f32 cSnd::GetBgmVolAdd() {
     return 0.018f;
 }
 
-void cSnd::SetBgmLevel(int a, eBgmReqNo no, int b, f32 c) {
-    m_LevelBlk = a;
+void cSnd::SetBgmLevel(int blk, eBgmReqNo no, int level, f32 time) {
+    m_LevelBlk = blk;
     m_LevelNo = no;
-    m_Level = b;
-    m_LevelTime = c;
+    m_Level = level;
+    m_LevelTime = time;
 }
 
 cBgmData *cSnd::GetBgmData(int no) {

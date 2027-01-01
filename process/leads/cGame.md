@@ -8,7 +8,7 @@
 - All functions match. `roomInit` and `waitPad` needed the flag test in two inline functions, one in the other (`isFlag58c(no)` of `Sys.h`, which calls `bitCk`); left (`INCLUDE_DATA`) are the literals of removed functions.
 - `cOmSetParam() { clear(); }` with `clear()` written behind it in the class: the call stays, `clear` stands once in the text (`cCollisionUserData::Entry` is the same).
 - The four corners of the dark picture are written out in `waitDisc` and `waitPad`: `a = b = 0.0f` in an inline function gives `sw $zero`, written in place `mtc1 $zero`.
-- `Move` and the times: `file_30eee8.h`; `Trans`: `cSubScr.h`.
+- `Move` and the times: `move.h`; `Trans`: `cSubScr.h`.
 - Unused literals in front of the first function: "%d", "*", "%c"; "PATHCHECK" behind `roomExit` (removed functions).
 
 

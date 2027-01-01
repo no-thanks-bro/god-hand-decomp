@@ -10,7 +10,7 @@ public:
     virtual ~cHeatSys();
     void Initialize();
     void AddHeatGage(f32 value, u32 force); /* force: also while m_HeatMode is on */
-    int SubHeatGage(f32 value, u32 a); /* a: gives 1 when the gauge has reached its lowest value */
+    int SubHeatGage(f32 value, u32 isCkEmpty); /* isCkEmpty: gives 1 when the gauge has reached its lowest value */
     void UpdateHeatLv();
     int GetHeatLv(); /* 1: the gauge has reached m_HeatLvGage */
     void SetHeatGageMax(f32 value); /* takes it from the items of the player, not from value */

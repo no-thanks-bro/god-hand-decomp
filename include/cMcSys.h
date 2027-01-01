@@ -267,11 +267,11 @@ public:
     void setChoise(eMcIdMarkNo window);
     void SetPrintSaveData(int top, int move);
     void SetPrintSaveDataSub(int row, int no, int savePoint, int hour, int minute, int second, s8 level, u16 room, u16 clearNum);
-    int SetIdData(const char *path, bool a);
+    int SetIdData(const char *path, bool unused);
     void ReleseIdData();
     int DispInit(unsigned int kind);
     void SetIdMess(eMcIdMarkNo no, unsigned int mess);
-    void SetIdWinMessSmall(unsigned int mess, int a);
+    void SetIdWinMessSmall(unsigned int mess, int unused);
     void SetIdWinMess(unsigned int mess, bool isFilter);
     void SetIdNumber(eMcIdMarkNo no, int num);
     void SetIdDisp(eMcIdMarkNo no, bool isDisp);

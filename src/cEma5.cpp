@@ -18,7 +18,7 @@
 #include "rnd.h"
 #include "stageData.h"
 
-int GetEm00CharIndex(eObjId id, eObjId kind);
+int GetEm00CharIndex(eObjId fileId, eObjId id);
 
 static void (cEma5::*R0_tbl[])() = {
     &cEma5::R0_move,

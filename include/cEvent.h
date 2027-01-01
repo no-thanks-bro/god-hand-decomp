@@ -191,13 +191,13 @@ public:
     void setReserveEventSaveEnable() { m_pReserve->m_Flag |= 1 << EVENT_RESERVE::RESERVE_SAVE_ENABLE; }
     void setReserveEventSaveEnable2() { m_pReserve->m_Flag |= 1 << EVENT_RESERVE::RESERVE_SAVE_ENABLE2; }
     /* goes to the room where the scene is played */
-    void beginReserveEventJump(u16 room, u32 a) {
+    void beginReserveEventJump(u16 room, u32 flag) {
         if (isSetReserveEventPosition()) {
             if (Sys.m_RoomNo != room) {
                 if (isSetReserveEventSaveEnable()) {
-                    Sce()->beginRoomJump(room, ZeroVec, 0.0f, 0, a, 0);
+                    Sce()->beginRoomJump(room, ZeroVec, 0.0f, 0, flag, 0);
                 } else {
-                    Sce()->beginRoomJump(room, ZeroVec, 0.0f, 0, a, 1);
+                    Sce()->beginRoomJump(room, ZeroVec, 0.0f, 0, flag, 1);
                 }
             }
         }

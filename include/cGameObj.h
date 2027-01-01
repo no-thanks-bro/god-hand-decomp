@@ -23,7 +23,7 @@ public:
     virtual bool isClip() const;
     void SetTgtTurn(const cVec &tgt, f32 speed);
     /* GUESS: the names of these two */
-    void searchRoute(const cVec &goal, int a); /* a is not used; sets m_RoutePos and the other members of the way */
+    void searchRoute(const cVec &goal, int unused); /* sets m_RoutePos and the other members of the way */
     u8 getRoutePos(cVec &pos);          /* gives m_RouteDirect */
     virtual void setSuspend(bool suspend) {
         cObj::setSuspend(suspend);
@@ -93,7 +93,7 @@ public:
 
 /* The motions and the effects that belong to them. GUESS: the names */
 void KillMotionEffect(cGameObj *obj);
-void SetMotion(cGameObj *obj, u32 no, u32 blend, u32 flag, f32 frame, u16 mode, u16 keepEffect);
+void SetMotion(cGameObj *obj, u32 data, u32 seq, u32 blend, f32 frame, u16 mode, u16 keepEffect);
 void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *parent);
 
 #endif

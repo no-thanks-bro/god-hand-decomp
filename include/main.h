@@ -31,8 +31,8 @@ extern int EffectTime;     /* the last MoveEffect */
 extern int UnusedTime3;
 extern u32 FilterTime;
 extern int UnusedTime4[11];
-extern int D_00752D3C;     /* only set to 0 */
-extern int UnusedTime5;
+extern int UnusedTime5;    /* only set to 0 */
+extern int UnusedTime6;
 extern int MoveTime;
 
 /* Names the next part for measuring the time; it does nothing in this version. GUESS: known are only its texts */

@@ -7,6 +7,22 @@
 
 class cObj;
 
+struct FOG_COLOR {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+};
+
+/* The fog of a model with cModel::m_FogType. GUESS: the names */
+extern f32 ModelFogNear; /* where it begins */
+extern f32 ModelFogFar;  /* where it ends */
+extern FOG_COLOR ModelFogBlack; /* FOG_TYPE_BLACK */
+extern FOG_COLOR ModelFogWhite; /* FOG_TYPE_WHITE */
+
+inline f32 &getModelFogNear() { return ModelFogNear; }
+inline f32 &getModelFogFar() { return ModelFogFar; }
+
 /* 0: it could not be made */
 cObj *CreateObj(eObjId id, eObjId id2);
 cObj *CreateEventObj(eObjId id, eObjId id2);

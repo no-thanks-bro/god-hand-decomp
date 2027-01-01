@@ -8,5 +8,5 @@ main,0x3c4074,_t24__default_alloc_template2b0i0$_S_start_free,library
 main,0x3c4078,_t24__default_alloc_template2b0i0$_S_end_free,library
 main,0x3c407c,_t24__default_alloc_template2b0i0$_S_heap_size,library
 main,0x755bc0,DebugParam,ours
-main,0x31d9f0,__static_initialization_and_destruction_0$file_31d6e8,static
-main,0x31da28,_GLOBAL_$I$src_file_31d6e8.cpp,static
+main,0x31d9f0,__static_initialization_and_destruction_0$debugParam,static
+main,0x31da28,_GLOBAL_$I$src_debugParam.cpp,static

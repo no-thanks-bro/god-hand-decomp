@@ -12,5 +12,5 @@ main,0x2cd968,searchRoom__8cSpuHeapi,ours
 main,0x602f80,SpuHeap,ours
 main,0x603310,SpuHeapHigh,ours
 main,0x6036a0,SpuHeapRoom,ours
-main,0x2cd9a0,__static_initialization_and_destruction_0$file_2cd638,static
-main,0x2cd9e8,_GLOBAL_$I$src_file_2cd638.cpp,static
+main,0x2cd9a0,__static_initialization_and_destruction_0$cSpuHeap,static
+main,0x2cd9e8,_GLOBAL_$I$src_cSpuHeap.cpp,static

@@ -62,7 +62,7 @@ public:
     void SetNo(u16 line, int no, int isDisp);
     void SetType(u16 line, int type, int isDisp);
     void SetEmNum(u16 line, int num, int isDisp);
-    void SetDummy(u16 line, int a, int isDisp); /* nothing */
+    void SetDummy(u16 line, int unused, int isDisp); /* nothing */
     void SetTime(u16 line, int time, int isDisp);
     void SetPrize(u16 line, int prize, int isDisp);
     void SetLocked(u16 line, int isDisp);

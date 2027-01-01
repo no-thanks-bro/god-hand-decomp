@@ -48,7 +48,7 @@ public:
     void Finish();
     void Move();
     void ExecServer();
-    int Start(int no, bool a); /* the number of the film, 0: no player is free */
+    int Start(int no, bool unused); /* the number of the film, 0: no player is free */
     int StartMemory(const void *pData, u32 size);
     void PauseOff(u32 id);
     void Stop(u32 id);

@@ -29,8 +29,8 @@ int AIXP_GetNumPhrase(AIXP aixp);
 int AIXP_GetNumSong(AIXP aixp);
 void AIXP_SetLpSw(AIXP aixp, int sw);                             /* repeats the last phrase */
 void AIXP_SetReloadTime(AIXP aixp, float time);
-void func_0032DEF8(AIXP aixp, int sw);
-void func_0032DF70(AIXP aixp, int no, int sw);
+void func_0032DEF8(AIXP aixp, int sw);                            /* sets one number of the player */
+void func_0032DF70(AIXP aixp, int no, int num);                   /* keeps no and no + num. GUESS: the phrases that are repeated */
 void AIXP_Pause(AIXP aixp, int sw);                               /* pause */
 void AIXP_SetOutVol(AIXP aixp, int trno, int vol);                /* the volume of one track */
 }

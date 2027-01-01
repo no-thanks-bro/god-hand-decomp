@@ -1553,8 +1553,8 @@ int cEma2::ckCatchPlayer() {
     return 0;
 }
 
-void cEma2::GetPlMotion(int type, f32 a, f32 b) {
-    SetMotion(Getplayer(), m_pData[88] + (u32)m_pData, m_pData[89] + (u32)m_pData, (u32)a, b, 0, 0);
+void cEma2::GetPlMotion(int type, f32 blend, f32 frame) {
+    SetMotion(Getplayer(), m_pData[88] + (u32)m_pData, m_pData[89] + (u32)m_pData, (u32)blend, frame, 0, 0);
 }
 
 int cEma2::ckKiss() {

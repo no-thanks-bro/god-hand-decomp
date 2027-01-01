@@ -13,6 +13,6 @@ public:
     static f32 ESCatMullRom(f32 t, f32 before, f32 from, f32 to, f32 after);
 };
 
-cVec ESHermiteVec(cVec &dst, const cVec &from, const cVec &to, f32 t, f32 a, f32 b); /* GUESS: the name */
+cVec ESHermiteVec(cVec &dst, const cVec &from, const cVec &to, f32 t, f32 fromSpeed, f32 toSpeed); /* GUESS: the name; the speeds are not used */
 
 #endif

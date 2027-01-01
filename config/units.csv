@@ -303,7 +303,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x2ae3d0,cMc,class,names,2,,0x2ae3d0-0x2ae3d0
 0x2ae990,cMessage,guess,init,2,,
 0x2af068,cMessDrawFont,guess,names,2,,0x2af068-0x2af218
-0x2b2438,file_2b2438,guess,names,2,,0x2b17a8-0x2b2438
+0x2b2438,messScript,guess,names,2,,0x2b17a8-0x2b2438
 0x2b48a0,cMovie,class,init,2,,
 0x2b5c20,cNode,class,init,2,,
 0x2b6598,cNowLoading,guess,names,2,,
@@ -325,13 +325,13 @@ start,unit,name_from,start_from,opt,inline,between
 0x2c8e60,cSkillListManager,class,names,2,,0x2c8e60-0x2c8e60
 0x2c9c88,cSnd,guess,init,2,,
 0x2cc500,cBgm,class,init,2,,
-0x2cd638,file_2cd638,guess,names,2,,0x2cd638-0x2cd9e8
+0x2cd638,cSpuHeap,guess,names,2,,0x2cd638-0x2cd9e8
 0x2cda08,cSeData,guess,init,2,,
 0x2d04f8,cSnd_2,guess,names,2,,0x2d04f8-0x2d0ac0
 0x2d3200,cSndTransfer,guess,names,2,,0x2d3200-0x2d3200
 0x2d36e8,cMoviePlayer,guess,names,2,,0x2d36e8-0x2d36e8
 0x2d4dc8,cSpline,class,names,2,,0x2d4dc8-0x2d4dc8
-0x2d5070,file_2d5070,guess,init,2,,
+0x2d5070,tex0,guess,init,2,,
 0x2d50c0,cTaskManager,class,block,2,,
 0x2d5d60,CustomIDWork,guess,names,2,,0x2d5d60-0x2d6a60
 0x2d9bc0,literals_44d2c8,guess,none,2,,
@@ -384,7 +384,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x30ac40,main,guess,range,2,,
 0x30e5b8,bg_mode,guess,init,2,,
 0x30ecf8,memory,guess,names,2,,0x30ecf8-0x30ecf8
-0x30eee8,file_30eee8,guess,init,2,,
+0x30eee8,move,guess,init,2,,
 0x30f2b0,mt19937,guess,names,2,,0x30f228-0x30f2b0
 0x30f5f0,dbObj,class,names,2,,0x30f518-0x30f5f0
 0x3184e0,objCock,class,init,2,,
@@ -397,7 +397,7 @@ start,unit,name_from,start_from,opt,inline,between
 0x31c348,stageData,guess,names,2,,0x31c238-0x31cc48
 0x31ceb8,rnd,guess,init,2,,
 0x31d1b0,scroll_set,guess,names,2,,0x31d1b0-0x31d1b0
-0x31d6e8,file_31d6e8,guess,block,2,,
+0x31d6e8,debugParam,guess,block,2,,
 0x31da48,literals_450f48,guess,none,2,,
 0x31da48,literals_450fb0,guess,none,2,,
 0x372c68,sde_system,guess,range,2,,

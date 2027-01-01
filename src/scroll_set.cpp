@@ -13,14 +13,14 @@ enum {
 };
 
 SCROLL_MESH ScrollMesh[SCROLL_MESH_NUM];
-u32 D_007559A8[SCROLL_MESH_NUM];
+u32 UnusedScrollMesh[SCROLL_MESH_NUM]; /* only set to 0 */
 
 void initScroll() {
     Sys.m_ScrollMeshNum = 0;
     for (u32 i = SCROLL_MESH_NUM; i > 0; i--) {
         ScrollMesh[i - 1].m_pData = 0;
         ScrollMesh[i - 1].m_pTex = 0;
-        D_007559A8[i - 1] = 0;
+        UnusedScrollMesh[i - 1] = 0;
     }
     bool isTexArchive = true;
     u32 *data = SearchData(Sys.m_pRoomData, "SCP", 0);

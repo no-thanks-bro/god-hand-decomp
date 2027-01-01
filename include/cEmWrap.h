@@ -34,7 +34,7 @@ public:
     void setScrCollEnable(bool on);
     void SetRaderType(s8 type);
     int CkActive();
-    void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b);
+    void setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 isStart, f32 time);
     int ckGoto();
     void SetKeepPos(const cVec &pos);
     void SetKeepLength(f32 length);

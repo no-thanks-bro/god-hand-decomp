@@ -47,7 +47,7 @@
 #include "espEmitter.h"
 #include "espSys.h"
 #include "espWork.h"
-#include "file_30eee8.h"
+#include "move.h"
 #include "gp.h"
 #include "HideModelMgr.h"
 #include "main.h"
@@ -75,7 +75,7 @@ struct ROOM_HEAP_TBL {
 void searchEnvData();
 
 cCamera *pCamWork;
-int D_005CAFF4; /* set to 0 before each Trans, never read */
+int UnusedTransWork; /* set to 0 before each Trans, never read */
 cGame Game;
 cCollisionScroll g_CollScr;
 
@@ -351,7 +351,7 @@ void cGame::gameLoop() {
         m_NoSubScrTime--;
     }
     Move();
-    D_005CAFF4 = 0;
+    UnusedTransWork = 0;
     Trans();
     FrameTime -= *T1_COUNT;
 }

@@ -35,10 +35,9 @@ int ClothHitLine(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list); /* the same for
 void ClothHitLink(cVec *posA, cVec *posB, CLOTH_HIT_LIST *list); /* pushes both ends of a line out of all shapes */
 int ClothHitJoint(cVec *pos, cVec *parent, CLOTH_HIT_LIST *list); /* pushes pos out of the balls; 1: it touched one */
 
-extern u8 D_00461600[]; /* the list and its shapes behind it */
-
 static f32 WindAngSpeed = 1.2f; /* GUESS: the name */
 static cVec Wind = cVec(0.0f, 0.0f, 0.0f); /* of the rooms: none */
+static u8 HitListWork[0x1900]; /* the list of the shapes, and the shapes behind it. GUESS: the name and the size */
 
 void ClothInit(cObj *obj, CLOTH_INFO *cloth, PEN_INFO *pen, f32 length, f32 radius) {
     cVec ofs;
@@ -591,7 +590,7 @@ CLOTH_HIT_LIST *ClothMakeHitList(cObj *obj, CLOTH_COLLISION *collision, u32 num)
     if (!obj) {
         return 0;
     }
-    CLOTH_HIT_LIST *list = (CLOTH_HIT_LIST *)D_00461600;
+    CLOTH_HIT_LIST *list = (CLOTH_HIT_LIST *)HitListWork;
     list->m_Num = num;
     CLOTH_HIT *hit = (CLOTH_HIT *)(list + 1);
     list->m_pHit = hit;

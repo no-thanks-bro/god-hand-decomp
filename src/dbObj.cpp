@@ -239,6 +239,11 @@ cObjPtrArrayWrapper scrMoveArray;
 cObjBaseArray objbaseArray;
 
 u8 ObjNo = 0;
+int UnusedObjNo = 0; /* GUESS: a number that nothing uses lies here */
+f32 ModelFogNear = 0.0f;
+f32 ModelFogFar = 150.0f;
+FOG_COLOR ModelFogBlack = {0, 0, 0, 0x80};
+FOG_COLOR ModelFogWhite = {0xFF, 0xFF, 0xFF, 0x80};
 
 void releaseObjAll() {
     objArray.release();
@@ -370,14 +375,11 @@ int addObj(cObj *pObj) {
     return 0;
 }
 
-/* Shows two numbers of objects as a bar, those there are and those there is room for. GUESS: the game removed this function; known are only its place, its colours and
-   its last instruction */
+/* Shows two numbers of objects as a bar, those there are and those there is room for. GUESS: the game removed this function; known are only its place and its last
+   instruction */
 void drawObjNum(u32 num, u32 max) {
-    static cIDPoint pos = {0.0f, 150.0f};
-    static cIDColor back = {0x80000000};
-    static cIDColor bar = {0x80FFFFFF};
-    Gp_draw_rect(pos.x * 16.0f, pos.y * 16.0f, 0.0f, max * 16, 128.0f, back.rgba, 0.0f, NULL, OT_TYPE_8, 1, 1);
-    Gp_draw_rect(pos.x * 16.0f, pos.y * 16.0f, 1.0f, num * 16, 128.0f, bar.rgba, 0.0f, NULL, OT_TYPE_8, 1, 1);
+    Gp_draw_rect(0.0f, 2400.0f, 0.0f, max * 16, 128.0f, 0x80000000, 0.0f, NULL, OT_TYPE_8, 1, 1);
+    Gp_draw_rect(0.0f, 2400.0f, 1.0f, num * 16, 128.0f, 0x80FFFFFF, 0.0f, NULL, OT_TYPE_8, 1, 1);
 }
 
 template <class T>

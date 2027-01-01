@@ -102,7 +102,7 @@ void cMovie::ExecServer() {
     }
 }
 
-int cMovie::Start(int no, bool a) {
+int cMovie::Start(int no, bool unused) {
     int free = GetFreeNo();
     if (free < 0) {
         return 0;

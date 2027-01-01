@@ -375,7 +375,7 @@ public:
     bool isGameClear() { return getClearNum() != 0; } /* GUESS: the name. The game was finished at least once */
     void setGold(int gold);
     int getGold();
-    void addGold(int gold, bool a);
+    void addGold(int gold, bool clear);
     void initAddGold();
     int getAddGold(int no);
     int getAddGoldNum();

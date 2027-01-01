@@ -34,10 +34,11 @@ struct MOTION_DATA {
 /* the number of a track in a frame. GUESS: the name */
 extern f32 (*MotionTrackFunc[])(void *pMotion, MOTION_TRACK *track, f32 frame);
 
-int setMotionInfo(cObjBase *obj, u32 no, u32 blend, u32 flag, f32 speed, f32 frame, u16 mode);
+/* data: MOTION_DATA, seq: SEQ_DATA_HEADER_1, blend: the frames until it has taken the place of the old motion */
+int setMotionInfo(cObjBase *obj, u32 data, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode);
 int moveMotion(cObjBase *obj); /* 1: it has come to its end */
 /* moves the motion on; begins it first if another one is played. GUESS: the name */
-int changeMotion(cObjBase *obj, u32 no, u32 blend, u32 flag, f32 speed, f32 frame, u16 mode);
+int changeMotion(cObjBase *obj, u32 data, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode);
 void Add_nullspeed(cObjBase *pObj);
 void SetMotionStep(cObjBase *obj, f32 step); /* how far moveMotion goes; 1 = as usual */
 /* the number of the first sound in SE_BLK_EM that belongs to the motions of this one */

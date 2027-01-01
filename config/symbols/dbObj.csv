@@ -199,3 +199,8 @@ main,0x318138,newEm__H1Z9cOmWeapon_v_PX01,ours
 main,0x3181a8,newEm__H1Z10cObjSimple_v_PX01,ours
 main,0x3182d8,__static_initialization_and_destruction_0$dbObj,static
 main,0x3184c0,_GLOBAL_$I$src_dbObj.cpp,static
+main,0x3c3d20,ModelFogNear,ours
+main,0x3c3d24,ModelFogFar,ours
+main,0x3c3d1c,UnusedObjNo,ours
+main,0x3c3d28,ModelFogBlack,ours
+main,0x3c3d30,ModelFogWhite,ours

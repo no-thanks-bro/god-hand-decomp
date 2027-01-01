@@ -78,7 +78,7 @@ cModel::~cModel() {
     removeParts();
 }
 
-int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool arg3, bool isArchive) {
+int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool unused, bool isArchive) {
     m_pPos->set(0.0f, 0.0f, 0.0f);
     bitOff(Sys.m_Flag584, cSys::FLAG584_ERR_PARTS);
     bitOff(Sys.m_Flag584, cSys::FLAG584_ERR_MESH);
@@ -110,7 +110,7 @@ int cModel::setupModel(const SCR_HEADER *data, u32 tex, bool arg3, bool isArchiv
             return 0;
         }
         cBoundingBox box;
-        if (!mesh->setup(meshData, (const void *)tex, flag | 0x1080, arg3, &box, m_pHeap)) {
+        if (!mesh->setup(meshData, (const void *)tex, flag | 0x1080, unused, &box, m_pHeap)) {
             bitOn(Sys.m_Flag584, cSys::FLAG584_ERR_PACKET);
             return 0;
         }

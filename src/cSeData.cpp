@@ -112,7 +112,7 @@ void cSe::Move() {
     m_Time++;
 }
 
-int cSe::Call(s16 blk, s16 no, cObj &obj, cParts *parts, u32 a, int b) {
+int cSe::Call(s16 blk, s16 no, cObj &obj, cParts *parts, u32 attr, int wait) {
     if (IsUse() == 1) {
         return 0;
     }
@@ -133,10 +133,10 @@ int cSe::Call(s16 blk, s16 no, cObj &obj, cParts *parts, u32 a, int b) {
         }
         m_Pos[1] += 1.3f;
     }
-    return Start(blk, no, a, b);
+    return Start(blk, no, attr, wait);
 }
 
-int cSe::Call(s16 blk, s16 no, f32 *pos, u32 a, int b) {
+int cSe::Call(s16 blk, s16 no, f32 *pos, u32 attr, int wait) {
     if (IsUse() == 1) {
         return 0;
     }
@@ -153,15 +153,15 @@ int cSe::Call(s16 blk, s16 no, f32 *pos, u32 a, int b) {
         sceVu0CopyVector(m_Pos, pos);
         m_Pos[1] += 1.3f;
     }
-    return Start(blk, no, a, b);
+    return Start(blk, no, attr, wait);
 }
 
-int cSe::Call(s16 blk, s16 no, s16 a, s16 b, u32 c, int d) {
+int cSe::Call(s16 blk, s16 no, s16 vol, s16 pan, u32 attr, int wait) {
     if (IsUse() == 1) {
         return 0;
     }
-    m_ReqVol = a;
-    m_ReqPan = b;
+    m_ReqVol = vol;
+    m_ReqPan = pan;
     m_pObj = 0;
     m_pParts = 0;
     m_Kind = KIND_NONE;
@@ -169,7 +169,7 @@ int cSe::Call(s16 blk, s16 no, s16 a, s16 b, u32 c, int d) {
     m_Pos[1] = 0.0f;
     m_Pos[2] = 0.0f;
     m_Pos[3] = 1.0f;
-    return Start(blk, no, c, d);
+    return Start(blk, no, attr, wait);
 }
 
 int cSe::Start(s16 blk, s16 no, u32 attr, int wait) {

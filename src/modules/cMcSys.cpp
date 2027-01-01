@@ -386,7 +386,7 @@ void cMcSys::SetPrintSaveDataSub(int row, int no, int savePoint, int hour, int m
     }
 }
 
-int cMcSys::SetIdData(const char *path, bool a) {
+int cMcSys::SetIdData(const char *path, bool unused) {
     eDvdId id = Dvd.ReadAlloc(path, &m_pIdData, SubScrHeap, DVD_ID_NONE, 0, 0, 0);
     if (m_pIdData) {
         while (Dvd.Check(id)) {
@@ -473,7 +473,7 @@ void cMcSys::SetIdMess(eMcIdMarkNo no, unsigned int mess) {
     }
 }
 
-void cMcSys::SetIdWinMessSmall(unsigned int mess, int a) {
+void cMcSys::SetIdWinMessSmall(unsigned int mess, int unused) {
     SetIdMess(MARK_SMALL_TEXT, mess);
     SetIdMess(MARK_SMALL_TEXT2, mess);
 }

@@ -20,3 +20,4 @@ main,0x2a7280,free__t8cManager1Z14cCollisionUnit,ours
 main,0x2a72c8,__static_initialization_and_destruction_0$cGame,static
 main,0x2a7308,clear__11cOmSetParam,ours
 main,0x2a7318,_GLOBAL_$I$src_cGame.cpp,static
+main,0x5caff4,UnusedTransWork,ours

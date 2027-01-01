@@ -55,6 +55,7 @@ Tried in the copy: `VERIFY PASS - files: 82 of 82 identical`, `selftest.py`: 773
 In the patch `dk.sh` calls the container of a worktree `tree-N` in place of `lane-N`: remove the old containers and volumes with `lane.sh drop` first (step 1).
 
 ## Names that are still only an address (`grep -rhoE "\bfunc_[0-9A-F]{8}" src include | sort | uniq -c`)
-- The library: `func_003229D0`, `func_00329298`, `func_00329278`, `func_00329260`, `func_0032DEF8`, `func_0032DF70`, `mwPlyCalcWorkSst`, `mwPlyAttachSst`, `mwPlyDetachSst`, `func_003261F0`, `func_00326208`, `mwPlyFxCnvFrmStrip`, `mwPlyFxCnvFrmLine`, `mwPlyExecServer`:
-  no text of the library names them. `mwPlyExecServer` calls only `ADXM_WaitVsync`; `func_00329260` and `func_00329278` set one number.
-- `pl00`: `func_0010B698` (bit 0x400000 of `m_PlFlag`: the end of a motion where the next blow can follow), `func_0012CED8` (bit 0x1000000: set in the state that throws the weapon, chooses camera 13).
+- The library: `func_003229D0` (loads a partition like its neighbours, with sectors of 2048 bytes), `func_00329298` (gives one number), `func_00329278`, `func_00329260` (set one), `func_0032DEF8` (sets a byte of the player), `func_0032DF70` (keeps a phrase and the one behind the last),
+  `func_003261F0`, `func_00326208` (a call to the system before and after the piece of memory for the films). They stay: the texts of the library give only numbers of errors for them (`E2003050212`). `mwPlyCalcWorkSst`, `mwPlyAttachSst`, `mwPlyDetachSst`, `mwPlyFxCnvFrmStrip`, `mwPlyFxCnvFrmLine`, `mwPlyExecServer` have names of ours.
+- `cEm00`: `func_00208260`, `func_00273630` (empty), `func_0020D138` (gives 0; asked before `ckEvadeAttack` when he is hit), `func_0024AA68` (a state of the arena), `func_00273230` (sets `field_0x624` by kind and level, which nothing reads).
+- Parameters: header and definition had different names in many places (`setMotionInfo`, `Gp_draw_...`, `SeCall`, ...), now the same. Still two names where both are right (`from` and `pStart`).

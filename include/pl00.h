@@ -203,7 +203,7 @@ public:
     void setIgnition(const cVec &pos, f32 angY);
     void setPyramidIn();
     void lookCliff(const cVec &pos, f32 angY);
-    void clearMotionCam(u32 a, u32 b);
+    void clearMotionCam(u32 keep, u32 force);
     void DiscardWeapon();
     void DiscardThrowObj();
     void setEventWait();
@@ -375,7 +375,7 @@ public:
     void clearPushLog();
     int setNextCombo();
     void setSkill(int no, int isSubScreen);
-    int checkCommand(int a); /* 1: a new action has begun */
+    int checkCommand(int isInAction); /* 1: a new action has begun; isInAction: only where the motion lets him */
     bool isPl03();
     void moveAlpha(); /* he fades when the camera is near. GUESS: the names of these */
     void moveHeat();  /* the gauge runs down, the light of his arm */

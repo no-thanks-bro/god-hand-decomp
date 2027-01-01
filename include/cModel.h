@@ -136,7 +136,7 @@ public:
 
     cModel();
     virtual ~cModel();
-    int setupModel(const SCR_HEADER *data, u32 tex, bool, bool isArchive);
+    int setupModel(const SCR_HEADER *data, u32 tex, bool unused, bool isArchive);
     int setTextureExchange(const u32 *pTex, const void *pExchange, int no); /* no: of the lists in pExchange */
     /* GUESS: the names of these */
     cParts *searchParts(int no);           /* along the list, before m_ppParts stands */

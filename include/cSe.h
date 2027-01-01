@@ -65,9 +65,9 @@ public:
     int IsUse();
     void Init();
     void Move();
-    int Call(s16 blk, s16 no, cObj &obj, cParts *parts, u32 a, int b);
-    int Call(s16 blk, s16 no, f32 *pos, u32 a, int b);
-    int Call(s16 blk, s16 no, s16 a, s16 b, u32 c, int d);
+    int Call(s16 blk, s16 no, cObj &obj, cParts *parts, u32 attr, int wait);
+    int Call(s16 blk, s16 no, f32 *pos, u32 attr, int wait);
+    int Call(s16 blk, s16 no, s16 vol, s16 pan, u32 attr, int wait);
     int Start(s16 blk, s16 no, u32 attr, int wait); /* returns m_Id, 0: no sound */
     void Link();
     void Unlink();

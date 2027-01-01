@@ -1,7 +1,7 @@
 #include "ESLib.h"
 #include "libvu0.h"
 
-cVec ESHermiteVec(cVec &dst, const cVec &from, const cVec &to, f32 t, f32 a, f32 b) {
+cVec ESHermiteVec(cVec &dst, const cVec &from, const cVec &to, f32 t, f32 fromSpeed, f32 toSpeed) {
     dst.x = ESLib::ESHermite(t, from.x, to.x, 0.0f, 0.0f);
     dst.y = ESLib::ESHermite(t, from.y, to.y, 0.0f, 0.0f);
     dst.z = ESLib::ESHermite(t, from.z, to.z, 0.0f, 0.0f);

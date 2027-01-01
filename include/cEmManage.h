@@ -105,7 +105,7 @@ public:
     /* the enemy or object nearest to the direction ang. type 0 and 2: only one that can be seen; 2: also at another height */
     cObj *GetTargetNear(cVec pos, f32 ang, f32 range, f32 angRange, cObj *pSelf, u32 type);
     cEmBase *SetEmAnger(cVec pos, f32 ang, f32 range, f32 angRange); /* the nearest one that took notice */
-    int getKindEmNum(int a, int kind); /* a is not used; kind: cGameObj::m_EmKind */
+    int getKindEmNum(int unused, int kind); /* kind: cGameObj::m_EmKind */
     bool ckNearEm(const cVec &pos, f32 range);
     bool ckNearActiveEm(const cVec &pos, cEmBase *pSelf, f32 range); /* another one than pSelf */
     bool DarkWorldCk();
@@ -113,7 +113,8 @@ public:
     bool CkDangerPos();
     void SetDangerPos(const cVec &pos, int time);
     void SetSlotWait(int time);
-    cGameObj *CreateItem(const cVec &pos, eObjId id, u32 a);
+    /* dropType 0: out of a thing, 1: of an enemy, 2: the same, and something comes for certain. GUESS: the name */
+    cGameObj *CreateItem(const cVec &pos, eObjId itemId, u32 dropType);
     eObjId getSkillItemObjId(); /* GUESS: the name; the scroll of a skill that can be found in this stage */
     void setOutOfViewMark(const cVec &pos); /* something 1.8 to 5 m from the player that he does not look at: sets m_BackTime, m_SideTime or m_SideTime2 */
     /* GUESS: the name; like GetTargetNear, but only what is about as high as pos. type 2: also higher or lower ones, by the angle;

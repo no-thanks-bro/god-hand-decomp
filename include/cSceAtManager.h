@@ -189,7 +189,7 @@ public:
     enum { JUMP_KIND_UP = 1 }; /* the player gets there with a jump */
 
     void AtInit(eSceAt_id id, eAreaHitType hitType, eAreaTrgType trgType, eActType actType);
-    void AreaSet(cVec &pos, f32 a, f32 b, eAreaType type);
+    void AreaSet(cVec &pos, f32 size, f32 height, eAreaType type);
     void ActTypeSet(eActType type, eActType type2);
     void SetEnable(u8);
     void SetDisable(u8);

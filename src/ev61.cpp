@@ -16,10 +16,10 @@ enum { HUMAN_NUM = 3 };
 
 static bool HumanAlive[HUMAN_NUM] = {true, true, true};
 
-void SetEv61HumanAlive(bool a, bool b, bool c) {
-    HumanAlive[0] = a;
-    HumanAlive[1] = b;
-    HumanAlive[2] = c;
+void SetEv61HumanAlive(bool alive0, bool alive1, bool alive2) {
+    HumanAlive[0] = alive0;
+    HumanAlive[1] = alive1;
+    HumanAlive[2] = alive2;
     Event.setBgmInitFunc(event61BgmInit);
 }
 

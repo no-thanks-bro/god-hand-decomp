@@ -791,7 +791,7 @@ int cSnd::SeDataReleaseCk(int no) {
     return isGone;
 }
 
-int cSnd::SeCall(eSeBlk blk, s16 no, s16 a, s16 b, u32 c, int d) {
+int cSnd::SeCall(eSeBlk blk, s16 no, s16 vol, s16 pan, u32 attr, int wait) {
     if (!GetSeData(blk)->IsAlive()) {
         return 0;
     }
@@ -799,10 +799,10 @@ int cSnd::SeCall(eSeBlk blk, s16 no, s16 a, s16 b, u32 c, int d) {
     if (!p) {
         return 0;
     }
-    return p->Call(blk, no, a, b, c, d);
+    return p->Call(blk, no, vol, pan, attr, wait);
 }
 
-int cSnd::SeCall(eSeBlk blk, s16 no, f32 *pos, u32 a, int b) {
+int cSnd::SeCall(eSeBlk blk, s16 no, f32 *pos, u32 attr, int wait) {
     if (!GetSeData(blk)->IsAlive()) {
         return 0;
     }
@@ -811,12 +811,12 @@ int cSnd::SeCall(eSeBlk blk, s16 no, f32 *pos, u32 a, int b) {
         return 0;
     }
     if (!pos) {
-        return p->Call(blk, no, (s16)a, (s16)b, 0, 0);
+        return p->Call(blk, no, (s16)attr, (s16)wait, 0, 0);
     }
-    return p->Call(blk, no, pos, a, b);
+    return p->Call(blk, no, pos, attr, wait);
 }
 
-int cSnd::SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 a, int b) {
+int cSnd::SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 attr, int wait) {
     s16 dataNo = blk;
 
     if (dataNo == SE_BLK_EM) {
@@ -845,7 +845,7 @@ int cSnd::SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 
     if (!p) {
         return 0;
     }
-    return p->Call(dataNo, no, obj, parts, a, b);
+    return p->Call(dataNo, no, obj, parts, attr, wait);
 }
 
 void cSnd::SeStop(eSndId id) {
@@ -861,11 +861,11 @@ void cSnd::SeStop(eSndId id) {
     }
 }
 
-int cSnd::SeFadeOut(eSndId id, s16 a) {
+int cSnd::SeFadeOut(eSndId id, s16 time) {
     if (id == 0) {
         return -1;
     }
-    return SdeIssStop(id, a);
+    return SdeIssStop(id, time);
 }
 
 void cSnd::SeFadeOutBlk(s16 blk, s16 time) {

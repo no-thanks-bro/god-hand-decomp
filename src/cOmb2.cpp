@@ -39,8 +39,8 @@ void cOmb2::R0_die() {
     dieCommon();
 }
 
-void cOmb2::SetMove(cVec rot, cVec move, f32 a) {
+void cOmb2::SetMove(cVec rot, cVec move, f32 accel) {
     m_Rot = rot;
-    m_Sub.initMove3_y(this, -1, move, a, -50.0f, 0.0f);
+    m_Sub.initMove3_y(this, -1, move, accel, -50.0f, 0.0f);
     m_Rno0 = R0_MOVE;
 }

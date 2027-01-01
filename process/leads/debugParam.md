@@ -1,4 +1,4 @@
-# `file_31d6e8` (0x31d6e8 to 0x31da48)
+# `debugParam` (0x31d6e8 to 0x31da48)
 
 - A file of its own behind `scroll_set`: its literals begin with "bad_alloc" (0x450f10), then ">", " ", "%s\n", "out of memory". Its functions were removed; left are three of the allocator of the C++ library (`include/stl_alloc.h`) and the initialiser of `DebugParam` (0x755bc0).
 - Open: the removed functions, so the leftovers behind `refill` and the initialiser; the block 0x755a40 to 0x755bc0 belongs to `crt0` (its arguments).

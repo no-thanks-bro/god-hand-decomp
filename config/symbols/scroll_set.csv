@@ -5,3 +5,4 @@ main,0x31d2f8,setScrollMesh__FP9objScrolli,ours
 main,0x31d3d0,createScroll__FPC9MESH_INFOPC9MESH_DATAiUc,ours
 main,0x31d658,createScrolls__FPC10SCR_HEADERUc,ours
 main,0x7558a8,ScrollMesh,ours
+main,0x7559a8,UnusedScrollMesh,ours

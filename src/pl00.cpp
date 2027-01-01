@@ -10794,7 +10794,7 @@ void pl00::checkPlCamera() {
     }
 }
 
-int pl00::checkCommand(int a) {
+int pl00::checkCommand(int isInAction) {
     if (m_PlFlag & PLFLAG_HEAT) {
         bool isDec = true;
         if (m_PlFlag & PLFLAG_HEAT_STOP) {
@@ -10804,25 +10804,25 @@ int pl00::checkCommand(int a) {
             isDec = false;
         }
         if (g_HeatSys.SubHeatGage(0.0f, 1) && isDec && !(m_Rno0 == R0_MOVE && m_Rno1 == R1_HEAT_END) &&
-            (!a || m_SeqFlag & (SEQ_CANCEL | SEQ_MOVE | SEQ_NEXT)) && !(m_SeqFlag & 0xC)) {
+            (!isInAction || m_SeqFlag & (SEQ_CANCEL | SEQ_MOVE | SEQ_NEXT)) && !(m_SeqFlag & 0xC)) {
             g_HeatSys.SetHeatMode(0);
             m_MutekiTime = 3.0f;
             setRno(this, R0_MOVE, R1_HEAT_END, 0, 0);
             return 1;
         }
     }
-    if (!a) {
+    if (!isInAction) {
         if (!(m_PlFlag & PLFLAG_HEAT) && !g_HeatSys.m_HeatMode && !(m_PlFlag & PLFLAG_HEAT_END)) {
             m_PlFlag |= PLFLAG_HEAT_END;
             SetEffect(eEffDataType_0, (eEffId)0x2E, this, 0, -1, (cObj *)-1);
         }
     }
-    if (!a || m_SeqFlag & SEQ_CANCEL) {
+    if (!isInAction || m_SeqFlag & SEQ_CANCEL) {
         if (ckSucked()) {
             return 1;
         }
     }
-    if (!a || m_SeqFlag & SEQ_CANCEL) {
+    if (!isInAction || m_SeqFlag & SEQ_CANCEL) {
         if (Sys.m_StopFlag[0] & cSys::STOPFLAG_KEY) {
             if (m_Rno0 == R0_MOVE && m_Rno1 == R1_WAIT) {
                 return 0;
@@ -10832,7 +10832,7 @@ int pl00::checkCommand(int a) {
             return 1;
         }
     }
-    if (!a || m_SeqFlag & SEQ_NEXT) {
+    if (!isInAction || m_SeqFlag & SEQ_NEXT) {
         m_PlFlag |= PLFLAG_EVENT_OK;
         if (Sys.m_Pad[0].m_Push & PAD_R2 && !g_HeatSys.m_HeatMode && g_HeatSys.GetHeatLv()) {
             setRno(this, R0_MOVE, R1_HEAT_START, 0, 0);
@@ -10899,7 +10899,7 @@ int pl00::checkCommand(int a) {
         checkClearFire();
         if (m_PushCross) {
             if (m_StickOnL && m_StickAngAbsL > 135.0f * (PI / 180.0f)) {
-                if (isComboEnd(5) && a && !(m_SeqFlag & SEQ_MOVE)) {
+                if (isComboEnd(5) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                     return 0;
                 }
                 m_ComboNo = 5;
@@ -10911,7 +10911,7 @@ int pl00::checkCommand(int a) {
                 setRno(this, R0_MOVE, R1_RUN_ATTACK, 0, 2);
                 return 1;
             }
-            if (isComboEnd(2) && a && !(m_SeqFlag & SEQ_MOVE)) {
+            if (isComboEnd(2) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                 return 0;
             }
             m_ComboNo = 2;
@@ -10921,7 +10921,7 @@ int pl00::checkCommand(int a) {
         }
         if (m_PushTriangle) {
             if (m_StickOnL && m_StickAngAbsL > 135.0f * (PI / 180.0f)) {
-                if (isComboEnd(4) && a && !(m_SeqFlag & SEQ_MOVE)) {
+                if (isComboEnd(4) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                     return 0;
                 }
                 m_ComboNo = 4;
@@ -10941,7 +10941,7 @@ int pl00::checkCommand(int a) {
                 setRno(this, R0_MOVE, R1_DOWN_BLOW_NEXT, 0, 0);
                 return 1;
             }
-            if (isComboEnd(1) && a && !(m_SeqFlag & SEQ_MOVE)) {
+            if (isComboEnd(1) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                 return 0;
             }
             m_ComboNo = 1;
@@ -10951,7 +10951,7 @@ int pl00::checkCommand(int a) {
         }
         if (m_PushSquare) {
             if (m_StickOnL && m_StickAngAbsL > 135.0f * (PI / 180.0f)) {
-                if (isComboEnd(3) && a && !(m_SeqFlag & SEQ_MOVE)) {
+                if (isComboEnd(3) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                     return 0;
                 }
                 m_ComboNo = 3;
@@ -10963,7 +10963,7 @@ int pl00::checkCommand(int a) {
                 setRno(this, R0_MOVE, R1_RUN_ATTACK, 0, 0);
                 return 1;
             }
-            if (isComboEnd(0) && a && !(m_SeqFlag & SEQ_MOVE)) {
+            if (isComboEnd(0) && isInAction && !(m_SeqFlag & SEQ_MOVE)) {
                 return 0;
             }
             if (m_ComboNo != 0) {
@@ -10981,7 +10981,7 @@ int pl00::checkCommand(int a) {
             return 1;
         }
     }
-    if ((!a || m_SeqFlag & SEQ_CANCEL) && !m_pThrowObj) {
+    if ((!isInAction || m_SeqFlag & SEQ_CANCEL) && !m_pThrowObj) {
         m_PlFlag |= PLFLAG_EVENT_OK;
         if (m_DoublePush) {
             setRno(this, R0_MOVE, R1_DODGE, 0, 0);
@@ -11014,7 +11014,7 @@ int pl00::checkCommand(int a) {
             return 1;
         }
     }
-    if (!a || m_SeqFlag & SEQ_NEXT) {
+    if (!isInAction || m_SeqFlag & SEQ_NEXT) {
         m_PlFlag |= PLFLAG_EVENT_OK;
         if (Sys.m_Pad[0].m_Push & PAD_L1) {
             if (m_Rno0 == R0_MOVE && m_Rno1 == R1_TURN_BACK) {
@@ -11024,10 +11024,10 @@ int pl00::checkCommand(int a) {
             return 1;
         }
     }
-    if ((!a || m_SeqFlag & SEQ_CANCEL) && !m_pThrowObj && !m_pWeapon) {
+    if ((!isInAction || m_SeqFlag & SEQ_CANCEL) && !m_pThrowObj && !m_pWeapon) {
         m_PlFlag |= PLFLAG_ACT_BTN;
     }
-    if (!a || m_SeqFlag & SEQ_MOVE) {
+    if (!isInAction || m_SeqFlag & SEQ_MOVE) {
         m_PlFlag |= PLFLAG_EVENT_OK;
         if (m_PlFlag & PLFLAG_HEAT_END) {
             if (!m_pThrowObj) {
@@ -11051,7 +11051,7 @@ int pl00::checkCommand(int a) {
             checkSceAt13();
         }
         if (!m_StickOnL) {
-            if (a) {
+            if (isInAction) {
                 return 0;
             }
             if (m_WalkTime > 0) {
@@ -11281,8 +11281,8 @@ void pl00::setPartsCam() {
     m_PlFlag |= PLFLAG_PARTS_CAM;
 }
 
-void pl00::clearMotionCam(u32 a, u32 b) {
-    if (!(b & 1)) {
+void pl00::clearMotionCam(u32 keep, u32 force) {
+    if (!(force & 1)) {
         if (!(m_PlFlag & PLFLAG_PARTS_CAM)) {
             return;
         }
@@ -11290,7 +11290,7 @@ void pl00::clearMotionCam(u32 a, u32 b) {
     }
     cPlCamera *cam = &CamManager.m_PlCamera;
     if (cam) {
-        cam->setCamUpdate(a);
+        cam->setCamUpdate(keep);
     }
     CamManager.setPlCamera(0);
 }

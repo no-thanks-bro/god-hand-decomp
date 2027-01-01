@@ -566,7 +566,7 @@ int cEmManage::getNearRank(cEmBase *pSelf) {
     return num;
 }
 
-int cEmManage::getKindEmNum(int a, int kind) {
+int cEmManage::getKindEmNum(int unused, int kind) {
     int num = 0;
     for (EM_NODE *pNode = m_List.m_pTop; pNode; pNode = pNode->m_pNext) {
         cEmBase *pEm = pNode->m_pEm;
@@ -833,7 +833,7 @@ eObjId cEmManage::getSkillItemObjId() {
     return (eObjId)id;
 }
 
-cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 a) {
+cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 dropType) {
     eObjId dropId = itemId;
     eObjId newId;
     cGameObj *pObj = 0;
@@ -872,13 +872,13 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 a) {
         if (!CoreSave.isHard() && (Game.getContinueNum() >= 4 || CoreSave.getGameDifficulty() == DIFFICULTY_EASY)) {
             max = 40;
         }
-        if (a != 2 && irand() % max > rate) {
+        if (dropType != 2 && irand() % max > rate) {
             m_NoItemNum++;
             if (irand() & 3) {
                 return 0;
             }
             newId = OBJ_ID_ITEM_GOLD_3D6;
-            pObj = (cGameObj *)CreateObj(a ? OBJ_ID_ITEM_GOLD_200 : newId, OBJ_ID_NONE);
+            pObj = (cGameObj *)CreateObj(dropType ? OBJ_ID_ITEM_GOLD_200 : newId, OBJ_ID_NONE);
             m_NoItemNum = 0;
         } else {
             m_NoItemNum = 0;
@@ -928,7 +928,7 @@ cGameObj *cEmManage::CreateItem(const cVec &pos, eObjId itemId, u32 a) {
                 if (r >= 0.85f) newId = OBJ_ID_ITEM_3D1;
                 if (r >= 0.95f) newId = OBJ_ID_ITEM_LIFE_3D0;
             }
-        } else if (a) {
+        } else if (dropType) {
             r = fRand0_1();
             if (itemId == OBJ_ID_ITEM_NONE) {
                 if (r >= 0.75f) newId = OBJ_ID_ITEM_GOLD_500;

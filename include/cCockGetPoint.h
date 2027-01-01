@@ -19,7 +19,7 @@ public:
     virtual void roomInit();
     virtual void move();
     virtual void trans();
-    void setData(cVec pos, u16 num, s16 a); /* does nothing in this version */
+    void setData(cVec pos, u16 num, s16 otNo); /* does nothing in this version */
 
     cIDBase m_PointID[POINT_NUM]; /* 0x090 */
     cIDWork *m_pWork[WORK_NUM];   /* 0x310 */

@@ -572,7 +572,7 @@ void ColiseumEmSelectId::SetEmNum(u16 line, int num, int isDisp) {
     }
 }
 
-void ColiseumEmSelectId::SetDummy(u16 line, int a, int isDisp) {
+void ColiseumEmSelectId::SetDummy(u16 line, int unused, int isDisp) {
 }
 
 void ColiseumEmSelectId::SetTime(u16 line, int time, int isDisp) {

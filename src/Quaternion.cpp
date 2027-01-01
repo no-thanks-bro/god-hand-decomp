@@ -80,7 +80,7 @@ enum { /* MOTION_TRACK::m_No of the motion itself, m_PartsNo -1 */
     TRACK_SIZE_X, TRACK_SIZE_Y, TRACK_SIZE_Z
 };
 
-f32 Ang_mult_late(f32 a, f32 b, f32 rate);
+f32 Ang_mult_late(f32 ang, f32 dest, f32 rate);
 void Motion_seq_ctr(cObjBase *obj, SEQ_DATA_HEADER_1 *seq);
 int isSeqData(SEQ_DATA_HEADER_1 *seq);
 
@@ -115,8 +115,8 @@ inline f32 getFrameNum(f32 time) {
     return time;
 }
 
-int setMotionInfo(cObjBase *obj, u32 no, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode) {
-    MOTION_DATA *motion = (MOTION_DATA *)no;
+int setMotionInfo(cObjBase *obj, u32 data, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode) {
+    MOTION_DATA *motion = (MOTION_DATA *)data;
     obj->m_pMotionData = motion;
     if (mode & cObjBase::MOTION_BACK) {
         obj->m_MotionFrame = (motion->m_FrameNum - 1) - frame;
@@ -335,9 +335,9 @@ void SetMotionStep(cObjBase *obj, f32 step) {
     obj->m_MotionStep = step;
 }
 
-int changeMotion(cObjBase *obj, u32 no, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode) {
-    if ((u32)obj->m_pMotionData != no || (u32)obj->m_pSeq != seq || obj->m_SeqSpeed != (mode & cObjBase::MOTION_BACK ? -speed : speed)) {
-        setMotionInfo(obj, no, seq, blend, speed, frame, mode);
+int changeMotion(cObjBase *obj, u32 data, u32 seq, u32 blend, f32 speed, f32 frame, u16 mode) {
+    if ((u32)obj->m_pMotionData != data || (u32)obj->m_pSeq != seq || obj->m_SeqSpeed != (mode & cObjBase::MOTION_BACK ? -speed : speed)) {
+        setMotionInfo(obj, data, seq, blend, speed, frame, mode);
     }
     return moveMotion(obj);
 }

@@ -20,7 +20,7 @@ PATH_LINE *searchNearLine(const cVec &pos, int check);
 
 static const f32 FLT_MAX = 3.4028235e+38f;
 
-f32 Turn_dest(const f32 *pos, f32 angY, const f32 *tgt, f32 speed);
+f32 Turn_dest(const f32 *pos, f32 ang, const f32 *dest, f32 max);
 
 inline u32 maskTest(u32 flag, u32 mask) { return flag & mask; }
 
@@ -335,11 +335,11 @@ void KillMotionEffect(cGameObj *obj) {
     obj->m_MotionEffErase = 2;
 }
 
-void SetMotion(cGameObj *obj, u32 no, u32 blend, u32 flag, f32 frame, u16 mode, u16 keepEffect) {
+void SetMotion(cGameObj *obj, u32 data, u32 seq, u32 blend, f32 frame, u16 mode, u16 keepEffect) {
     if (!keepEffect) {
         KillMotionEffect(obj);
     }
-    setMotionInfo(obj, no, blend, flag, obj->m_MotionSpeed, frame, mode);
+    setMotionInfo(obj, data, seq, blend, obj->m_MotionSpeed, frame, mode);
 }
 
 void SetMotionEffect(cGameObj *obj, eEffDataType type, eEffId id, int no, eEspEraseMode erase, cObj *parent) {

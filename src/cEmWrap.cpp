@@ -140,10 +140,10 @@ int cEmWrap::CkActive() {
     return ((cEm00 *)m_pEm)->CkActive();
 }
 
-void cEmWrap::setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 a, f32 b) {
+void cEmWrap::setGoto(const cVec &pos, EM00_GOTO_TYPE type, u32 isStart, f32 time) {
     if (searchEm() && m_pEm->m_Hp > 0) {
         if (strcmp("cEm00", m_pEm->m_pClassName) == 0) {
-            ((cEm00 *)m_pEm)->setGoto(pos, type, a, b);
+            ((cEm00 *)m_pEm)->setGoto(pos, type, isStart, time);
         }
     }
 }

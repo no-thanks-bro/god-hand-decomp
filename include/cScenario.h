@@ -82,7 +82,7 @@ public:
     bool isMess();
     void endMess();
     void waitMess();
-    void moveObjPos(cGameObj *obj, f32 a, f32 b, f32 c, f32 d);
+    void moveObjPos(cGameObj *obj, f32 x, f32 y, f32 z, f32 angY);
     void beginRoomJump(u8 no, u8 kind, u32 flag, u8 isNoMap); /* as those of cDoor */
     void beginRoomJump(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap);
     void beginRoomJumpForce(u16 room, const cVec &pos, f32 angY, u8 kind, u32 flag, u8 isNoMap);

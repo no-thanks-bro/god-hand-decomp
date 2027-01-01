@@ -108,7 +108,7 @@ static const PL_FILE_TBL PlFileData[] = {
 const PL_FILE_TBL *PlFileTbl = PlFileData;
 u8 DISPLAY_PAGE = 0;
 u8 DISPLAY_PSM = SCE_GS_PSMCT32;
-u8 D_003C3CCA = 1; /* not used */
+u8 DISPLAY_UNUSED = 1; /* not used */
 u32 FLICKER_RATE = 0x40; /* how much of a line is its own colour, 0x80: all; the rest comes from its neighbours */
 u32 FLICKER_OFS = 16;    /* the distance of the neighbours in sixteenths of a line */
 volatile int TimerReset = 0; /* 1: the interrupt of the picture sets the counter of timer 0 to 0, once */
@@ -126,8 +126,8 @@ int EffectTime;
 int UnusedTime3;
 u32 FilterTime;
 int UnusedTime4[11];
-int D_00752D3C;
 int UnusedTime5;
+int UnusedTime6;
 int MoveTime;
 u128 DispPacket[0x100] __attribute__((aligned(128))); /* draws the finished picture into the one that is shown */
 volatile u32 VSyncCount;         /* pictures of the television since the last frame */
@@ -348,7 +348,7 @@ void systemInit() {
     initTimer();
     Dir.init("host0:d:/GodHand/data");
     sys->m_FrameRate = 2;
-    D_00752D3C = 0;
+    UnusedTime5 = 0;
     RelSys.init();
 }
 

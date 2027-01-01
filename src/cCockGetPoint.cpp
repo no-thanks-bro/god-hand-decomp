@@ -54,5 +54,5 @@ void cCockGetPoint::trans() {
     }
 }
 
-void cCockGetPoint::setData(cVec pos, u16 num, s16 a) {
+void cCockGetPoint::setData(cVec pos, u16 num, s16 otNo) {
 }

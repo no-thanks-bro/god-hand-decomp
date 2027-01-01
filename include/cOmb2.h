@@ -22,7 +22,7 @@ public:
     void R0_wait();
     void R0_move();
     void R0_die();
-    void SetMove(cVec rot, cVec move, f32 a);
+    void SetMove(cVec rot, cVec move, f32 accel);
 
     int field_0x600; /* 0x600 */
     cOmSub m_Sub;    /* 0x610 */

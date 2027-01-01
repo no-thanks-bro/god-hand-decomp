@@ -287,11 +287,11 @@ public:
     void DieDemoStart();
     int EmSeCheck(eObjId id);
     /* 0: no sound */
-    int SeCall(eSeBlk blk, s16 no, s16 a, s16 b, u32 c, int d);
-    int SeCall(eSeBlk blk, s16 no, f32 *pos, u32 a, int b);
-    int SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 a, int b);
+    int SeCall(eSeBlk blk, s16 no, s16 vol, s16 pan, u32 attr, int wait);
+    int SeCall(eSeBlk blk, s16 no, f32 *pos, u32 attr, int wait);
+    int SeCall(eSeBlk blk, s16 no, cObj &obj, cObj *owner, cParts *parts, u32 attr, int wait);
     void SeStop(eSndId id);
-    int SeFadeOut(eSndId id, s16 a);
+    int SeFadeOut(eSndId id, s16 time);
     int SeEndCk(eSndId id);
     cSeData *GetSeData(int no);
     void SetSeHead();           /* the areas of the sounds of a room; 0: it has none */
@@ -302,32 +302,32 @@ public:
     void SeDataDelete(int no);
     int SeDataLoadCk(int no);    /* 1: they are there, or there are none */
     int SeDataReleaseCk(int no); /* 1: they are gone */
-    void SetBgmTblNo(u32 a, int b);
-    void SetBgmDefAttr(u32 a, f32 b);
+    void SetBgmTblNo(u32 attr, int no);
+    void SetBgmDefAttr(u32 attr, f32 time);
     void BgmControl();
     void SetBgmState(eBgmState state);
-    void BattleBgmAllPause(f32 a);
-    void BattleBgmAllPauseOff(f32 a); /* GUESS: the name */
-    void BgmEventSet(eBgmReqNo no, int a, int b);
-    void BgmEventStart(eBgmReqNo no, int a, int b);
-    void BgmEventFade(eBgmReqNo no, f32 a, f32 b, f32 c);
+    void BattleBgmAllPause(f32 time);
+    void BattleBgmAllPauseOff(f32 time); /* GUESS: the name */
+    void BgmEventSet(eBgmReqNo no, int prm0, int prm1);
+    void BgmEventStart(eBgmReqNo no, int prm0, int prm1);
+    void BgmEventFade(eBgmReqNo no, f32 time, f32 vol, f32 outRate); /* outRate: for the volume at the output, below 0: it stays */
     int BgmEventCheck(eBgmReqNo no); /* GUESS: the name; 1: it is there */
-    void BgmEventStop(bool a);
-    void BgmEvDataInit(u32 a);
+    void BgmEventStop(bool isKeepEvent); /* the music from before comes back; isKeepEvent: that of the scene is not stopped */
+    void BgmEvDataInit(u32 no);
     void BgmEvDataEnd();
     int BgmEvDataCheck();
     void BgmEvCutSet(int cut);
     int BgmEvCutCheck(int cut);
     int BgmEvSet(eBgmPt pt, eBgmReqNo no);
-    int BgmEvStart(eBgmPt pt, eBgmReqNo no, int a); /* 0: it could not begin */
+    int BgmEvStart(eBgmPt pt, eBgmReqNo no, int wait); /* 0: it could not begin */
     void BgmEvPause(eBgmPt pt, eBgmReqNo no);
-    void BgmEvReStart(eBgmPt pt, eBgmReqNo no, int a);
-    void BgmEvFadeSet(eBgmPt pt, eBgmReqNo no, f32 a, f32 b, f32 c);
-    void BgmEvAllSuspend(f32 a);
-    void BgmEvAllSignal(f32 a);
-    void BgmFadeOutAll(f32 a, eBgmPt pt, eBgmReqNo except); /* all of pt but this one */
-    void BgmHitBeSet(bool on, u16 a);
-    void SetBgmLevel(int a, eBgmReqNo no, int b, f32 c);
+    void BgmEvReStart(eBgmPt pt, eBgmReqNo no, int wait);
+    void BgmEvFadeSet(eBgmPt pt, eBgmReqNo no, f32 vol, f32 time, f32 outRate);
+    void BgmEvAllSuspend(f32 time);
+    void BgmEvAllSignal(f32 time);
+    void BgmFadeOutAll(f32 time, eBgmPt pt, eBgmReqNo except); /* all of pt but this one */
+    void BgmHitBeSet(bool on, u16 no);
+    void SetBgmLevel(int blk, eBgmReqNo no, int level, f32 time);
     cBgmData *GetBgmData(int no);
     BGM_LEVEL *GetBgmLevel(int no);
     BGM_TRACK *GetBgmTrack(int no);

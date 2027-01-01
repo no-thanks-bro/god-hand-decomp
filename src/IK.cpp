@@ -8,6 +8,7 @@
 #include "capVu0.h"
 #include "cCollisionScroll.h"
 #include "cSubScr.h"
+#include "dbObj.h"
 #include "display.h"
 #include "libvu0.h"
 #include "fpu.h"
@@ -28,26 +29,9 @@ struct VU_PRG {
     u32 m_Num;  /* 0x4 quadwords */
 };
 
-struct FOG_COLOR {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-};
-
 f32 V1001[4] = {1.0f, 0.0f, 0.0f, 1.0f};
 f32 V0101[4] = {0.0f, 1.0f, 0.0f, 1.0f};
 f32 V0011[4] = {0.0f, 0.0f, 1.0f, 1.0f};
-
-/* the fog of a model with cModel::m_FogType: black for 1, white for 2 */
-extern f32 D_003C3D20; /* where it begins */
-extern f32 D_003C3D24; /* where it ends */
-extern FOG_COLOR D_003C3D28;
-extern FOG_COLOR D_003C3D30;
-
-/* GUESS: the names */
-inline f32 &testFogNear() { return D_003C3D20; }
-inline f32 &testFogFar() { return D_003C3D24; }
 
 /* Two pieces for each program: the code, and the commands behind it that start it.
    GUESS: the names; the number is the place in VuPrgTbl, cModel::PRG_... says what it does */
@@ -455,14 +439,14 @@ void updateMeshPacket(cModel *pModel, MESH *pMesh) {
         }
     } else {
         if (pModel->m_FogType == cModel::FOG_TYPE_BLACK) {
-            pModel->m_pPacket[frame]->m_FogCol = SCE_GS_SET_FOGCOL(D_003C3D28.r, D_003C3D28.g, D_003C3D28.b);
-            pVu->mtx[0][3] = (testFogNear() / (testFogFar() - testFogNear()) + 1.0f) * 255.0f;
-            pVu->mtx[1][3] = -255.0f / (testFogFar() - testFogNear());
+            pModel->m_pPacket[frame]->m_FogCol = SCE_GS_SET_FOGCOL(ModelFogBlack.r, ModelFogBlack.g, ModelFogBlack.b);
+            pVu->mtx[0][3] = (getModelFogNear() / (getModelFogFar() - getModelFogNear()) + 1.0f) * 255.0f;
+            pVu->mtx[1][3] = -255.0f / (getModelFogFar() - getModelFogNear());
         }
         if (pModel->m_FogType == cModel::FOG_TYPE_WHITE) {
-            pModel->m_pPacket[frame]->m_FogCol = SCE_GS_SET_FOGCOL(D_003C3D30.r, D_003C3D30.g, D_003C3D30.b);
-            pVu->mtx[0][3] = (testFogNear() / (testFogFar() - testFogNear()) + 1.0f) * 255.0f;
-            pVu->mtx[1][3] = -255.0f / (testFogFar() - testFogNear());
+            pModel->m_pPacket[frame]->m_FogCol = SCE_GS_SET_FOGCOL(ModelFogWhite.r, ModelFogWhite.g, ModelFogWhite.b);
+            pVu->mtx[0][3] = (getModelFogNear() / (getModelFogFar() - getModelFogNear()) + 1.0f) * 255.0f;
+            pVu->mtx[1][3] = -255.0f / (getModelFogFar() - getModelFogNear());
         }
     }
 }

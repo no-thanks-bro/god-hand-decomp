@@ -106,8 +106,8 @@ void cSceAtUnit::AtInit(eSceAt_id id, eAreaHitType hitType, eAreaTrgType trgType
     m_No = NO_NONE;
 }
 
-void cSceAtUnit::AreaSet(cVec &pos, f32 a, f32 b, eAreaType type) {
-    m_Area.set(pos, a, a, b, type);
+void cSceAtUnit::AreaSet(cVec &pos, f32 size, f32 height, eAreaType type) {
+    m_Area.set(pos, size, size, height, type);
 }
 
 void cSceAtUnit::ActTypeSet(eActType type, eActType type2) {

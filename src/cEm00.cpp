@@ -48,7 +48,7 @@
 #include "stageData.h"
 #include "cCockpit.h"
 #include "worldLight.h"
-#include "file_31d6e8.h"
+#include "debugParam.h"
 #include "turn.h"
 
 int GetEm00CharIndex(eObjId id, eObjId kind);

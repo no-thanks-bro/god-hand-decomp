@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-void SetEv61HumanAlive(bool a, bool b, bool c); /* who of the three is there */
+void SetEv61HumanAlive(bool alive0, bool alive1, bool alive2); /* who of the three is there */
 
 #endif

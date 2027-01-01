@@ -1,6 +1,6 @@
 /* Numbers for tests, of a file whose functions the linker removed. */
-#ifndef FILE_31D6E8_H
-#define FILE_31D6E8_H
+#ifndef DEBUGPARAM_H
+#define DEBUGPARAM_H
 
 #include "types.h"
 
