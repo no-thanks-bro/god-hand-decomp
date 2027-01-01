@@ -59,8 +59,8 @@ int esp37::setup(tagEFF_PARAM *pParam) {
     m_RingPointNum = (SIDE_NUM + 1) * 2;
     m_TriangleNum = SIDE_NUM * 2;
     m_SideNum = SIDE_NUM;
-    m_VertexNum = SIDE_NUM * 6;
-    u32 size = m_VertexNum * sizeof(ESP_STRIP_PACKET::VERTEX) + 0xF0;
+    m_VertexNum = SIDE_NUM * QUAD_VERTEX_NUM;
+    u32 size = m_VertexNum * sizeof(ESP_STRIP_PACKET::VERTEX) + PACKET_ALLOC_SIZE;
     m_pTubePacket[0] = (ESP_STRIP_PACKET *)_MemoryAlloc(size, 16, EspHeap);
     if (!m_pTubePacket[0]) {
         return 0;
@@ -83,6 +83,7 @@ int esp37::setup(tagEFF_PARAM *pParam) {
     if (m_StartRadiusX == 0.0f) {
         m_StartRadiusX = 0.1f;
     }
+    /* the ring at the start; 1.414f: the root of 2, for the points at 45 degrees */
     m_pShape[0].set(-m_StartRadiusX, 0.0f, 0.0f, 1.0f);
     m_pShape[1].set(-m_StartRadiusX / 1.414f, m_StartRadiusY / 1.414f, 0.0f, 1.0f);
     m_pShape[2].set(0.0f, m_StartRadiusY, 0.0f, 1.0f);
@@ -158,8 +159,8 @@ void esp37::update() {
                 m_Offset[1].z = m_Target.z;
             }
         }
-        f32 length[2];
-        f32 radius[2];
+        f32 length[2]; /* the whole way and the part that is done */
+        f32 radius[2]; /* x and y */
         length[0] = capVu0LengthAB(m_Offset[0], m_Target);
         length[1] = capVu0LengthAB(m_Offset[0], m_Offset[1]);
         f32 rate = length[1] / length[0];
@@ -215,7 +216,7 @@ void esp37::update() {
     cVec dir = pos[1] - pos[0];
     f32 lengthXZ = fpuSqrt(dir.x * dir.x + dir.z * dir.z);
     f32 length = fpuSqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-    memcpy(m_pPoint, m_pShape, m_RingPointNum * 128 >> 3);
+    memcpy(m_pPoint, m_pShape, m_RingPointNum * 128 /* bits */ >> 3);
     for (i = m_RingPointNum / 2; i < m_RingPointNum; i++) {
         m_pPoint[i].z = length;
     }
@@ -239,8 +240,8 @@ void esp37::Trans() {
     if (m_VanishFrame) {
         rate = (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
     }
-    u32 pointSize = m_VertexNum * sizeof(ESP_STRIP_PACKET::VERTEX) + 0x30;
-    u32 size = m_VertexNum * sizeof(ESP_STRIP_PACKET::VERTEX) + 0xC0;
+    u32 pointSize = m_VertexNum * sizeof(ESP_STRIP_PACKET::VERTEX) + PACKET_POINTS_SIZE;
+    u32 size = m_VertexNum * sizeof(ESP_STRIP_PACKET::VERTEX) + PACKET_SIZE;
     ESP_STRIP_PACKET *pPacket;
     if (Sys.m_FrameNo & 1) {
         pPacket = m_pTubePacket[0];
@@ -264,7 +265,7 @@ void esp37::Trans() {
     setAlphaReg(&pRegs->alpha);
     pRegs->clamp.data = 0;
     pRegs->clamp.addr = SCE_GS_CLAMP_1;
-    int texNo = cVram_work.load(m_pTim2, 1);
+    int texNo = cVram_work.load(m_pTim2, cVram::TYPE_ALPHA);
     pRegs->tex0.data = cVram_work.getTex0(texNo);
     pRegs->tex0.addr = SCE_GS_TEX0_1;
     if (m_pEst->m_Flag2 & EST_DATA::FLAG2_WRITE_ALPHA) {
@@ -299,8 +300,9 @@ void esp37::Trans() {
         t += dt;
         dt = -dt;
     }
+    /* g_EspCornerQ below is still that of the sprite that was drawn last: nothing sets it here */
     ESP_STRIP_PACKET::POINTS *pPoints = &pPacket->points;
-    pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRI | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
+    pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | GIF_EOP, 0, 1, SCE_GS_PRIM_TRI | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
     pPoints->gifRegs[0] = SCE_GIF_PACKED_AD;
     pPoints->gifRegs[1] = 0;
     cMatrix mtx;
@@ -329,18 +331,18 @@ void esp37::Trans() {
         for (j = 0; j < m_SideNum; j++) {
             sceVu0FVECTOR screen;
             sceVu0IVECTOR place;
-            int outFlag = 0; /* a bit for each corner */
+            int outFlag = 0; /* OUT_... */
             pos = m_pPoint[first];
             sceVu0ApplyMatrix(screen, mtx, pos);
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 2;
+                outFlag |= OUT_TOP_LEFT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00 || y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 2;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN) || y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_TOP_LEFT;
                 }
             }
             {
@@ -352,17 +354,17 @@ void esp37::Trans() {
                 pPoints->point[no].side[0].st.t = v * g_EspCornerQ[0];
                 pPoints->point[no].side[0].st.addr = SCE_GS_ST;
             }
-            pos = m_pPoint[first + 9];
+            pos = m_pPoint[first + (SIDE_NUM + 1)];
             sceVu0ApplyMatrix(screen, mtx, pos);
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 4;
+                outFlag |= OUT_BOTTOM_LEFT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00 || y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 4;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN) || y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_BOTTOM_LEFT;
                 }
             }
             {
@@ -388,12 +390,12 @@ void esp37::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 8;
+                outFlag |= OUT_TOP_RIGHT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00 || y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 8;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN) || y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_TOP_RIGHT;
                 }
             }
             {
@@ -414,17 +416,17 @@ void esp37::Trans() {
                 pPoints->point[no + 2].side[0].st.t = v * g_EspCornerQ[1];
                 pPoints->point[no + 2].side[0].st.addr = SCE_GS_ST;
             }
-            pos = m_pPoint[first + 10];
+            pos = m_pPoint[first + (SIDE_NUM + 2)];
             sceVu0ApplyMatrix(screen, mtx, pos);
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 16;
+                outFlag |= OUT_BOTTOM_RIGHT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00 || y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 16;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN) || y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_BOTTOM_RIGHT;
                 }
             }
             {

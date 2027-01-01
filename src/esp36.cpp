@@ -90,7 +90,7 @@ int esp36::setup(tagEFF_PARAM *pParam) {
         m_pColorPacket[1]->points.point[i].side[1].rgbaq.data = m_pColorPacket[1]->points.point[i].side[0].rgbaq.data;
         m_pColorPacket[1]->points.point[i].side[1].rgbaq.addr = SCE_GS_RGBAQ;
     }
-    cMatrix mtx;
+    cMatrix mtx; /* not used */
     MtxCopy(mtx, getWorldMatrix());
     cVec zero;
     MtxSetTrans(mtx, zero);
@@ -124,8 +124,8 @@ void esp36::update() {
     }
     if (!(m_Flag & FLAG_DEPTH)) {
         for (int i = 0; i < m_PointNum - 1; i++) {
-            m_pPoint[i].z = 65520.0f;
-            m_pPoint2[i].z = 65520.0f;
+            m_pPoint[i].z = STRIP_Z_FRONT;
+            m_pPoint2[i].z = STRIP_Z_FRONT;
         }
     }
 }

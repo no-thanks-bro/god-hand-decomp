@@ -73,7 +73,7 @@ int esp32::setup(tagEFF_PARAM *pParam) {
         m_pPacket[1]->points.point[i].side[1].st.t = m_pPacket[0]->points.point[i].side[0].st.t;
         m_pPacket[1]->points.point[i].side[1].st.addr = SCE_GS_ST;
     }
-    cMatrix mtx;
+    cMatrix mtx; /* not used */
     MtxCopy(mtx, getWorldMatrix());
     cVec zero;
     MtxSetTrans(mtx, zero);
@@ -107,8 +107,8 @@ void esp32::update() {
     }
     if (!(m_Flag & FLAG_DEPTH)) {
         for (int i = 0; i < m_PointNum - 1; i++) {
-            m_pPoint[i].z = 65520.0f;
-            m_pPoint2[i].z = 65520.0f;
+            m_pPoint[i].z = STRIP_Z_FRONT;
+            m_pPoint2[i].z = STRIP_Z_FRONT;
         }
     }
 }

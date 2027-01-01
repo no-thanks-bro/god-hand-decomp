@@ -40,6 +40,7 @@ void esp22::Trans() {
         next += pos * 10.0f;
         next -= corner;
         next *= rate;
+        /* as s16: what leaves the box on one side comes in on the other */
         next.x = (s16)(int)next.x * scale;
         next.y = (s16)(int)next.y * scale;
         next.z = (s16)(int)next.z * scale;

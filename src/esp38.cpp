@@ -17,7 +17,7 @@ int esp38::setup(tagEFF_PARAM *pParam) {
     if (m_pEst->m_ParamF[4] == 0.0f) {
         m_FadeLength = 40.0f;
     } else {
-        m_FadeLength = m_pEst->m_ParamF[3];
+        m_FadeLength = m_pEst->m_ParamF[3]; /* not m_ParamF[4], which is asked for above */
     }
     m_PartsNo = m_pEst->m_ParamB[0];
     return 1;

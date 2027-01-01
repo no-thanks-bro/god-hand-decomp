@@ -115,9 +115,10 @@
   loops over only a part of an array (r600 `taskBattle2`, r601 `ems`), `field_0x5c` of `sdeTestMenu`.
   The joints of `cObjSimple::moveParent` (`PARENT_...`: hands, head, a right hand, shoulders), `cOm53`, `cOm59` and the motions of `cOmWeapon`, `cOm59` (`DATA_...`): done.
 - **Effects** (1 January 2027): flags, `ESP_CONTROL`, `m_BlendId` (`espBase::BLEND_...`, `MODEL_BLEND_...` for `esp20`, `esp25`), `m_Layer` (`LAYER_COCKPIT`), `m_PartsNo` (`EST_DATA::PARTS_...`), `tagEFF_PARAM::FLAG_MIRROR`,
-  the tests of the GS (`SCE_GS_ALPHA_GREATER`, `SCE_GS_ZGEQUAL` ...) are by name in `esp01` to `esp38`, `espEmitter`, `espStrip`, `espSys`, `espWork`. Not touched: `esp03`, `esp18`.
+  the tests of the GS (`SCE_GS_ALPHA_GREATER`, `SCE_GS_ZGEQUAL` ...) are by name in `esp01` to `esp38`, `espEmitter`, `espStrip`, `espSys`, `espWork`.
   Done on 1 January 2027, second round: the places in the memory of the GS (`DISP_TEX_ADDR`, `DISP_DEPTH_ADDR`, `DISP_HALF_ADDR`, `..._PAGE` in `display.h`), kinds of pixels and `SCE_GS_SET_TEST` in all files;
   `ROT_TYPE_...`, `TRANS_TYPE_...`, `SPEED_TYPE_...`, `FLAG_SCENARIO`, the borders in `getEffTypeString`, `esp24::TIME_ENDLESS`, `eEspEraseMode_Emitter`, `_Esp`, `_Both`.
-  Read in full: `espEmitter`, `espSys`, `espWork`, `esp01`, `02`, `04` to `07`, `15`, `16`, `18` to `21`, `24` to `26`, `29` to `33`, `35`, `espFF`; `esp08`, `esp22` but for the part they share with `esp01`.
-  Not read: `esp03`, `esp36`, `esp37` (also the bits of `outFlag`), `esp38`, `espStrip`.
+  Read in full: `espEmitter`, `espSys`, `espWork`, `esp01`, `02`, `04` to `07`, `15`, `16`, `18` to `21`, `24` to `26`, `29` to `33`, `35`, `espFF`, and (second session of 1 January 2027) `esp03`, `esp08`, `esp22`, `esp36` to `esp38`, `espStrip`:
+  `ESP_CLIP_MARGIN`, `ESP_OUT_...`, `espStrip::OUT_...` (`outFlag`), `PACKET_..._SIZE`, `QUAD_..._NUM`, `STRIP_Z_FRONT`.
+  No meaning in the code: `esp03::field_0x328` and `esp37::field_0x318` (a parameter that nobody reads), `espStrip::field_0x2b0` to `field_0x2b8` (only set to 0).
   Open: the owner -1 of `SetEffect` (explained in `espSys.h`, no constant); the places in the drawing lists in `addOt`; `espBase::vfunc_08`.

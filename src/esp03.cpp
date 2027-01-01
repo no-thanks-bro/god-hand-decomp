@@ -58,12 +58,12 @@ int esp03::setup(tagEFF_PARAM *pParam) {
     m_TriangleNum = SIDE_NUM * 2;
     m_SideNum = SIDE_NUM;
     u32 quadNum = layerNum * sideNum;
-    m_BallPointNum = quadNum * 4;
+    m_BallPointNum = quadNum * QUAD_POINT_NUM;
     m_BallQuadNum = quadNum;
     m_BallTriangleNum = quadNum * 2;
-    m_BallVertexNum = m_BallQuadNum * m_BallNum * 6;
-    m_TubeVertexNum = m_SideNum * m_TubeNum * 6;
-    u32 size = (m_TubeVertexNum + m_BallVertexNum) * sizeof(ESP_STRIP_PACKET::VERTEX) + 0xF0;
+    m_BallVertexNum = m_BallQuadNum * m_BallNum * QUAD_VERTEX_NUM;
+    m_TubeVertexNum = m_SideNum * m_TubeNum * QUAD_VERTEX_NUM;
+    u32 size = (m_TubeVertexNum + m_BallVertexNum) * sizeof(ESP_STRIP_PACKET::VERTEX) + PACKET_ALLOC_SIZE;
     m_pArmPacket[0] = (ESP_STRIP_PACKET *)_MemoryAlloc(size, 16, EspHeap);
     if (!m_pArmPacket[0]) {
         return 0;
@@ -80,6 +80,7 @@ int esp03::setup(tagEFF_PARAM *pParam) {
     if (!m_pShape) {
         return 0;
     }
+    /* the sizes of the parameters do not count. The upper arm: two rings of the same size; 1.414f: the root of 2, for the points at 45 degrees */
     m_RadiusX = m_RadiusY = 0.1f;
     m_pShape[0].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
     m_pShape[1].set(-m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
@@ -99,6 +100,7 @@ int esp03::setup(tagEFF_PARAM *pParam) {
     m_pShape[15].set(0.0f, -m_RadiusY, 0.0f, 1.0f);
     m_pShape[16].set(-m_RadiusX / 1.414f, -m_RadiusY / 1.414f, 0.0f, 1.0f);
     m_pShape[17].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
+    /* the lower arm gets thinner towards the hand */
     m_pShape[18].set(-m_RadiusX, 0.0f, 0.0f, 1.0f);
     m_pShape[19].set(-m_RadiusX / 1.414f, m_RadiusY / 1.414f, 0.0f, 1.0f);
     m_pShape[20].set(0.0f, m_RadiusY, 0.0f, 1.0f);
@@ -129,7 +131,7 @@ int esp03::setup(tagEFF_PARAM *pParam) {
     if (!m_pPoint2) {
         return 0;
     }
-    f32 radius[BALL_NUM] = {0.115f, 0.1f, 0.075f};
+    f32 radius[BALL_NUM] = {0.115f, 0.1f, 0.075f}; /* shoulder, elbow, hand */
     int no = 0;
     for (u32 i = 0; i < BALL_NUM; i++) {
         for (int j = -layerNum / 2 + 1; j < layerNum / 2 + 1; j++) {
@@ -198,7 +200,7 @@ void esp03::update() {
     cVec dir = end - start;
     f32 lengthXZ = fpuSqrt(dir.x * dir.x + dir.z * dir.z);
     f32 length = fpuSqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-    memcpy(m_pPoint, m_pShape, m_RingPointNum * 128 >> 3);
+    memcpy(m_pPoint, m_pShape, m_RingPointNum * 128 /* bits */ >> 3);
     for (i = m_RingPointNum / 2; i < m_RingPointNum; i++) {
         m_pPoint[i].z = length;
     }
@@ -234,7 +236,7 @@ void esp03::update() {
         dir = end - start;
         lengthXZ = fpuSqrt(dir.x * dir.x + dir.z * dir.z);
         length = fpuSqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-        u32 size = m_RingPointNum * 128 >> 3;
+        u32 size = m_RingPointNum * 128 /* bits */ >> 3;
         memcpy(m_pPoint + m_RingPointNum, m_pShape + m_RingPointNum, size);
         for (i = m_RingPointNum / 2; i < m_RingPointNum; i++) {
             m_pPoint[i + m_RingPointNum].z = length;
@@ -277,8 +279,8 @@ void esp03::update() {
     int ballNo[BALL_NUM] = {0, 1, 2}; /* the ball of each joint */
     for (u32 j = 0; j < m_BallNum; j++) {
         const int *pBall = &ballNo[j];
-        u32 no = getBallPointNo(j, 6);
-        u32 shapeNo = getBallPointNo(*pBall, 4);
+        u32 no = getBallPointNo(j, QUAD_VERTEX_NUM);
+        u32 shapeNo = getBallPointNo(*pBall, QUAD_POINT_NUM);
         for (i = 0; i < m_BallQuadNum; i++) {
             m_pPoint2[no] = m_pBallShape[shapeNo] + m_pShape[JOINT_NO + j];
             m_pPoint2[no + 1] = m_pBallShape[shapeNo + 1] + m_pShape[JOINT_NO + j];
@@ -286,8 +288,8 @@ void esp03::update() {
             m_pPoint2[no + 3] = m_pBallShape[shapeNo + 1] + m_pShape[JOINT_NO + j];
             m_pPoint2[no + 4] = m_pBallShape[shapeNo + 2] + m_pShape[JOINT_NO + j];
             m_pPoint2[no + 5] = m_pBallShape[shapeNo + 3] + m_pShape[JOINT_NO + j];
-            shapeNo += 4;
-            no += 6;
+            shapeNo += QUAD_POINT_NUM;
+            no += QUAD_VERTEX_NUM;
         }
     }
 }
@@ -296,15 +298,15 @@ void esp03::Trans() {
     if (m_Flag & FLAG_HIDE) {
         return;
     }
-    if (!m_pObj || m_pObj->m_ModelFlag & 2) {
+    if (!m_pObj || m_pObj->m_ModelFlag & cModel::MODEL_NO_CLIP_OUT) {
         return;
     }
     f32 rate = 1.0f;
     if (m_VanishFrame) {
         rate = (f32)(m_VanishFrame - m_VanishCnt) / (f32)m_VanishFrame;
     }
-    u32 pointSize = (m_TubeVertexNum + m_BallVertexNum) * sizeof(ESP_STRIP_PACKET::VERTEX) + 0x30;
-    u32 size = (m_TubeVertexNum + m_BallVertexNum) * sizeof(ESP_STRIP_PACKET::VERTEX) + 0xC0;
+    u32 pointSize = (m_TubeVertexNum + m_BallVertexNum) * sizeof(ESP_STRIP_PACKET::VERTEX) + PACKET_POINTS_SIZE;
+    u32 size = (m_TubeVertexNum + m_BallVertexNum) * sizeof(ESP_STRIP_PACKET::VERTEX) + PACKET_SIZE;
     ESP_STRIP_PACKET *pPacket;
     if (Sys.m_FrameNo & 1) {
         pPacket = m_pArmPacket[0];
@@ -328,7 +330,7 @@ void esp03::Trans() {
     setAlphaReg(&pRegs->alpha);
     pRegs->clamp.data = 0;
     pRegs->clamp.addr = SCE_GS_CLAMP_1;
-    int texNo = cVram_work.load(m_pTim2, 1);
+    int texNo = cVram_work.load(m_pTim2, cVram::TYPE_ALPHA);
     pRegs->tex0.data = cVram_work.getTex0(texNo);
     pRegs->tex0.addr = SCE_GS_TEX0_1;
     pRegs->frame.data = SCE_GS_SET_FRAME(DISP_TEX_PAGE, DisplayW() / 64, SCE_GS_PSMCT32, 0);
@@ -359,8 +361,9 @@ void esp03::Trans() {
         t += dt;
         dt = -dt;
     }
+    /* g_EspCornerQ below is still that of the sprite that was drawn last: nothing sets it here */
     ESP_STRIP_PACKET::POINTS *pPoints = &pPacket->points;
-    pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRI | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
+    pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | GIF_EOP, 0, 1, SCE_GS_PRIM_TRI | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
     pPoints->gifRegs[0] = SCE_GIF_PACKED_AD;
     pPoints->gifRegs[1] = 0;
     cMatrix mtx;
@@ -396,20 +399,20 @@ void esp03::Trans() {
         for (j = 0; j < m_SideNum; j++) {
             sceVu0FVECTOR screen;
             sceVu0IVECTOR place;
-            outFlag = 0; /* a bit for each corner */
+            outFlag = 0; /* OUT_... */
             pos = m_pPoint[first];
             sceVu0ApplyMatrix(screen, mtx, pos);
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 2;
+                outFlag |= OUT_TOP_LEFT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 2;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 2;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= OUT_TOP_LEFT;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_TOP_LEFT;
                 }
             }
             {
@@ -421,19 +424,19 @@ void esp03::Trans() {
                 pPoints->point[no].side[0].st.t = v * g_EspCornerQ[0];
                 pPoints->point[no].side[0].st.addr = SCE_GS_ST;
             }
-            pos = m_pPoint[first + 9];
+            pos = m_pPoint[first + (SIDE_NUM + 1)];
             sceVu0ApplyMatrix(screen, mtx, pos);
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 4;
+                outFlag |= OUT_BOTTOM_LEFT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 4;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 4;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= OUT_BOTTOM_LEFT;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_BOTTOM_LEFT;
                 }
             }
             {
@@ -459,14 +462,14 @@ void esp03::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 8;
+                outFlag |= OUT_TOP_RIGHT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 8;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 8;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= OUT_TOP_RIGHT;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_TOP_RIGHT;
                 }
             }
             {
@@ -487,19 +490,19 @@ void esp03::Trans() {
                 pPoints->point[no + 2].side[0].st.t = v * g_EspCornerQ[1];
                 pPoints->point[no + 2].side[0].st.addr = SCE_GS_ST;
             }
-            pos = m_pPoint[first + 10];
+            pos = m_pPoint[first + (SIDE_NUM + 2)];
             sceVu0ApplyMatrix(screen, mtx, pos);
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 16;
+                outFlag |= OUT_BOTTOM_RIGHT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 16;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 16;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= OUT_BOTTOM_RIGHT;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_BOTTOM_RIGHT;
                 }
             }
             {
@@ -524,25 +527,25 @@ void esp03::Trans() {
         }
     }
     for (i = 0; i < m_BallNum; i++) {
-        first = m_BallQuadNum * 6 * i;
+        first = m_BallQuadNum * QUAD_VERTEX_NUM * i;
         for (j = 0; j < m_BallQuadNum; j++) {
             sceVu0FVECTOR screen;
             sceVu0IVECTOR place;
-            outFlag = 0; /* a bit for each corner */
-            u32 p = j * 6 + first;
+            outFlag = 0; /* OUT_... */
+            u32 p = j * QUAD_VERTEX_NUM + first;
             pos = m_pPoint2[p];
             sceVu0ApplyMatrix(screen, mtx, pos);
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 2;
+                outFlag |= OUT_TOP_LEFT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 2;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 2;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= OUT_TOP_LEFT;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_TOP_LEFT;
                 }
             }
             {
@@ -559,14 +562,14 @@ void esp03::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 4;
+                outFlag |= OUT_BOTTOM_LEFT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 4;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 4;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= OUT_BOTTOM_LEFT;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_BOTTOM_LEFT;
                 }
             }
             {
@@ -592,14 +595,14 @@ void esp03::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 8;
+                outFlag |= OUT_TOP_RIGHT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 8;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 8;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= OUT_TOP_RIGHT;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_TOP_RIGHT;
                 }
             }
             {
@@ -625,14 +628,14 @@ void esp03::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 16;
+                outFlag |= OUT_BOTTOM_RIGHT;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 16;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 16;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= OUT_BOTTOM_RIGHT;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= OUT_BOTTOM_RIGHT;
                 }
             }
             {

@@ -295,6 +295,16 @@ struct tagEFF_PARAM;
 struct PACKET_REG;
 struct ESP_CONTROL;
 
+/* What an effect checks of each corner before it is drawn. GUESS: all names */
+enum {
+    ESP_CLIP_MARGIN = 0x400 /* a corner may lie so many pixels outside of the picture; a triangle with one farther away is left out */
+};
+/* for a strip of triangles: a bit for each of the last three corners, moved on by one with each new corner */
+enum {
+    ESP_OUT_NEWEST = 1,
+    ESP_OUT_ANY = 7 /* the triangle that the newest corner completes is left out */
+};
+
 /* With this the owner of an effect changes it while it is there. GUESS: all names */
 struct ESP_CONTROL {
     enum {
@@ -784,7 +794,7 @@ public:
     u8 field_0x248[0x1];   /* 0x248 */
     s8 m_PointNum;         /* 0x249 points of a strip (espStrip) */
     u8 m_NearFade;         /* 0x24A nearer than this (in 2 units of the depth list) it is not drawn, 0: always */
-    u8 m_FadeWidth;        /* 0x24B so far before m_NearFade and m_FarFade it gets fainter */
+    u8 m_FadeWidth;        /* 0x24B so far behind m_NearFade and before m_FarFade it is fainter, in the same units */
     u8 m_VanishFrame;      /* 0x24C 0: does not vanish */
     u8 m_VanishCnt;        /* 0x24D whole part of m_VanishTimer */
     f32 m_VanishTimer;     /* 0x250 */

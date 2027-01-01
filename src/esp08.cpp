@@ -130,7 +130,7 @@ int esp08::calcPoint(sceVu0IVECTOR pPoint, f32 *pQ, f32 x, f32 y) {
     }
     int px = pPoint[0] >> 4;
     int py = pPoint[1] >> 4;
-    if (px < 0x800 - DISPLAY_W / 2 - 0x400 || px > 0x800 - DISPLAY_W / 2 + DISPLAY_W + 0x400 || py < DISPLAY_TOP - 0x400 || py > DISPLAY_TOP + DISPLAY_H + 0x400) {
+    if (px < 0x800 - DISPLAY_W / 2 - ESP_CLIP_MARGIN || px > 0x800 - DISPLAY_W / 2 + DISPLAY_W + ESP_CLIP_MARGIN || py < DISPLAY_TOP - ESP_CLIP_MARGIN || py > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
         return 0;
     }
     return 1;
@@ -292,7 +292,7 @@ void esp08::draw() {
     nextGifTag(pReg, SCE_GIF_SET_TAG(loop, 1, 0, 0, SCE_GIF_PACKED, 1));
     u32 alpha = a;
     for (u32 i = 0; i < m_Num - 1; i++) {
-        u32 clip = 2; /* a bit for each of the last points that lies outside */
+        u32 outFlag = 2; /* ESP_OUT_...; 2: the first two corners complete no triangle */
         for (u32 j = 0; j < m_Num; j++) {
             for (u32 k = i; k < i + 2; k++) {
                 if (m_EdgeType != EDGE_TYPE_NONE) {
@@ -313,15 +313,15 @@ void esp08::draw() {
                 int isIn = calcPoint(point, &q, x, y);
                 putPacketSt(pReg, s * q, t * q);
                 if (!isIn) {
-                    clip |= 1;
+                    outFlag |= ESP_OUT_NEWEST;
                 }
                 putGsReg(pReg, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(r, g, b, (u8)alpha, *(u32 *)&q));
-                if (clip & 7) {
+                if (outFlag & ESP_OUT_ANY) {
                     putGsReg(pReg, SCE_GS_XYZ3, SCE_GS_SET_XYZ(point[0], point[1], point[2] >> 4));
                 } else {
                     putGsReg(pReg, SCE_GS_XYZ2, SCE_GS_SET_XYZ(point[0], point[1], point[2] >> 4));
                 }
-                clip <<= 1;
+                outFlag <<= 1;
             }
         }
     }

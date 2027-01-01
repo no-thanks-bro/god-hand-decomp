@@ -73,6 +73,9 @@ struct ESP_STRIP_COLOR_PACKET {
     POINTS points;       /* 0x90 */
 };
 
+/* the depth of a strip without FLAG_DEPTH: in front of everything. GUESS: the name */
+#define STRIP_Z_FRONT 65520.0f
+
 /* A band along a row of points that follow the effect. */
 class espStrip : public espBase {
 public:
@@ -88,6 +91,28 @@ public:
         POINT_NUM_DEFAULT = 16,
         POINT_NUM_MAX = 120
     };
+    /* bytes of a packet beside its points. GUESS: the names */
+    enum
+    {
+        PACKET_POINTS_SIZE = 0x30, /* the tag of the points and ESP_STRIP_END */
+        PACKET_SIZE = 0xC0,        /* everything but the points */
+        PACKET_ALLOC_SIZE = 0xF0,  /* the memory that is taken, more than PACKET_SIZE */
+        GIF_EOP = 0x8000           /* in the first number of a GIF tag: the last one of the packet */
+    };
+    /* esp03 and esp37 are made of quads of two triangles. GUESS: the names */
+    enum
+    {
+        QUAD_POINT_NUM = 4,
+        QUAD_VERTEX_NUM = 6
+    };
+    /* the corners of a quad, as they lie on the texture, that are too far outside of the picture. GUESS: the names */
+    enum
+    {
+        OUT_TOP_LEFT = 2,
+        OUT_BOTTOM_LEFT = 4,
+        OUT_TOP_RIGHT = 8,
+        OUT_BOTTOM_RIGHT = 16
+    };
 
     espStrip()
         : field_0x2b0(0), field_0x2b4(0), field_0x2b8(0), m_pPoint(0), m_pPoint2(0), m_RepeatT(1.0f) {
@@ -101,7 +126,7 @@ public:
     virtual void update();
     virtual void Trans();
     void getSmoothPoint(cVec *pPoint, cVec &out, int no); /* no counts the places between the points too. GUESS: the name */
-    void TransSmooth();                                   /* Trans with m_DivNum places for each point. GUESS: the name */
+    void TransSmooth();                                   /* Trans along a curve: m_PointNum places of getSmoothPoint. GUESS: the name */
 
     int field_0x2b0;                           /* 0x2B0 ? */
     int field_0x2b4;                           /* 0x2B4 ? */

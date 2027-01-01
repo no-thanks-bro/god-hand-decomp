@@ -33,7 +33,7 @@ espStrip::~espStrip() {
 int espStrip::createBuffer(tagEFF_PARAM *pParam, u32 num) {
     u32 size;
     if (m_StripFlag & STRIP_COLORS) {
-        size = num * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + 0xF0;
+        size = num * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + PACKET_ALLOC_SIZE;
         m_pColorPacket[0] = (ESP_STRIP_COLOR_PACKET *)_MemoryAlloc(size, 16, EspHeap);
         if (!m_pColorPacket[0]) {
             return 0;
@@ -43,7 +43,7 @@ int espStrip::createBuffer(tagEFF_PARAM *pParam, u32 num) {
             return 0;
         }
     } else {
-        size = num * sizeof(ESP_STRIP_PACKET::POINT) + 0xF0;
+        size = num * sizeof(ESP_STRIP_PACKET::POINT) + PACKET_ALLOC_SIZE;
         m_pPacket[0] = (ESP_STRIP_PACKET *)_MemoryAlloc(size, 16, EspHeap);
         if (!m_pPacket[0]) {
             return 0;
@@ -120,7 +120,7 @@ int esp09::setup(tagEFF_PARAM *pParam) {
         m_pPacket[1]->points.point[i].side[1].st.t = m_pPacket[0]->points.point[i].side[0].st.t;
         m_pPacket[1]->points.point[i].side[1].st.addr = SCE_GS_ST;
     }
-    cMatrix mtx;
+    cMatrix mtx; /* not used */
     MtxCopy(mtx, getWorldMatrix());
     cVec zero;
     MtxSetTrans(mtx, zero);
@@ -139,7 +139,7 @@ void esp09::update() {
     m_pPoint[0] = getWorldTranslation();
     if (!(m_Flag & FLAG_DEPTH)) {
         for (int i = 0; i < m_PointNum - 1; i++) {
-            m_pPoint[i].z = 65520.0f;
+            m_pPoint[i].z = STRIP_Z_FRONT;
         }
     }
 }
@@ -170,8 +170,8 @@ void espStrip::Trans() {
     }
     f32 rate = getFadeRate();
     if (m_StripFlag & STRIP_COLORS) {
-        u32 pointSize = m_PointNum * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + 0x30;
-        u32 size = m_PointNum * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + 0xC0;
+        u32 pointSize = m_PointNum * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + PACKET_POINTS_SIZE;
+        u32 size = m_PointNum * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + PACKET_SIZE;
         ESP_STRIP_COLOR_PACKET *pPacket;
         if (Sys.m_FrameNo & 1) {
             pPacket = m_pColorPacket[0];
@@ -218,7 +218,7 @@ void espStrip::Trans() {
         pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_COLOR_PACKET::POINTS *pPoints = &pPacket->points;
-        pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
+        pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | GIF_EOP, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
         pPoints->gifRegs[0] = SCE_GIF_PACKED_AD;
         pPoints->gifRegs[1] = 0;
         bool isDepth = isFlagOn(m_Flag, FLAG_DEPTH);
@@ -235,7 +235,7 @@ void espStrip::Trans() {
         cVec side;
         cVec eye;
         cVec dir;
-        f32 width = scale.y;
+        f32 width = scale.y; /* half of it; scale.y at the newest point, scale.x at the other end */
         f32 step = (scale.x - scale.y) / m_PointNum;
         if (m_StripFlag & STRIP_THIN_ENDS) {
             step *= 2.0f;
@@ -261,7 +261,7 @@ void espStrip::Trans() {
             z = (int)w;
             z += 50;
         }
-        u8 outFlag = 6; /* a bit for each of the last three corners */
+        u8 outFlag = 6; /* ESP_OUT_...; 6: there are no two corners before the first one yet */
         for (int i = 0; i < m_PointNum; i++) {
             cVec pos = m_pPoint[i];
             if (!(m_StripFlag & STRIP_SECOND_ROW)) {
@@ -299,18 +299,18 @@ void espStrip::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 1;
+                outFlag |= ESP_OUT_NEWEST;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 1;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 1;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= ESP_OUT_NEWEST;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= ESP_OUT_NEWEST;
                 }
             }
             pPoints->point[i].side[0].xyz.data = SCE_GS_SET_XYZ(place[0], place[1], place[2] >> 4);
-            if (outFlag & 7) {
+            if (outFlag & ESP_OUT_ANY) {
                 pPoints->point[i].side[0].xyz.addr = SCE_GS_XYZ3;
             } else {
                 pPoints->point[i].side[0].xyz.addr = SCE_GS_XYZ2;
@@ -328,18 +328,18 @@ void espStrip::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 1;
+                outFlag |= ESP_OUT_NEWEST;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 1;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 1;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= ESP_OUT_NEWEST;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= ESP_OUT_NEWEST;
                 }
             }
             pPoints->point[i].side[1].xyz.data = SCE_GS_SET_XYZ(place[0], place[1], place[2] >> 4);
-            if (outFlag & 7) {
+            if (outFlag & ESP_OUT_ANY) {
                 pPoints->point[i].side[1].xyz.addr = SCE_GS_XYZ3;
             } else {
                 pPoints->point[i].side[1].xyz.addr = SCE_GS_XYZ2;
@@ -377,8 +377,8 @@ void espStrip::Trans() {
         putPacketReg(pReg, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
         addOt(z, pPacket, 0);
     } else {
-        u32 pointSize = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + 0x30;
-        u32 size = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + 0xC0;
+        u32 pointSize = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + PACKET_POINTS_SIZE;
+        u32 size = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + PACKET_SIZE;
         ESP_STRIP_PACKET *pPacket;
         if (Sys.m_FrameNo & 1) {
             pPacket = m_pPacket[0];
@@ -433,7 +433,7 @@ void espStrip::Trans() {
         pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_PACKET::POINTS *pPoints = &pPacket->points;
-        pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
+        pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | GIF_EOP, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
         pPoints->gifRegs[0] = SCE_GIF_PACKED_AD;
         pPoints->gifRegs[1] = 0;
         bool isDepth = isFlagOn(m_Flag, FLAG_DEPTH);
@@ -450,7 +450,7 @@ void espStrip::Trans() {
         cVec side;
         cVec eye;
         cVec dir;
-        f32 width = scale.y;
+        f32 width = scale.y; /* half of it; scale.y at the newest point, scale.x at the other end */
         f32 step = (scale.x - scale.y) / m_PointNum;
         if (m_StripFlag & STRIP_THIN_ENDS) {
             step *= 2.0f;
@@ -476,7 +476,7 @@ void espStrip::Trans() {
             z = (int)w;
             z += 50;
         }
-        u8 outFlag = 6; /* a bit for each of the last three corners */
+        u8 outFlag = 6; /* ESP_OUT_...; 6: there are no two corners before the first one yet */
         for (int i = 0; i < m_PointNum; i++) {
             cVec pos = m_pPoint[i];
             if (!(m_StripFlag & STRIP_SECOND_ROW)) {
@@ -514,18 +514,18 @@ void espStrip::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 1;
+                outFlag |= ESP_OUT_NEWEST;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 1;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 1;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= ESP_OUT_NEWEST;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= ESP_OUT_NEWEST;
                 }
             }
             pPoints->point[i].side[0].xyz.data = SCE_GS_SET_XYZ(place[0], place[1], place[2] >> 4);
-            if (outFlag & 7) {
+            if (outFlag & ESP_OUT_ANY) {
                 pPoints->point[i].side[0].xyz.addr = SCE_GS_XYZ3;
             } else {
                 pPoints->point[i].side[0].xyz.addr = SCE_GS_XYZ2;
@@ -543,18 +543,18 @@ void espStrip::Trans() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 1;
+                outFlag |= ESP_OUT_NEWEST;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 1;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 1;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= ESP_OUT_NEWEST;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= ESP_OUT_NEWEST;
                 }
             }
             pPoints->point[i].side[1].xyz.data = SCE_GS_SET_XYZ(place[0], place[1], place[2] >> 4);
-            if (outFlag & 7) {
+            if (outFlag & ESP_OUT_ANY) {
                 pPoints->point[i].side[1].xyz.addr = SCE_GS_XYZ3;
             } else {
                 pPoints->point[i].side[1].xyz.addr = SCE_GS_XYZ2;
@@ -609,8 +609,8 @@ void espStrip::getSmoothPoint(cVec *pPoint, cVec &out, int no) {
 void espStrip::TransSmooth() {
     f32 rate = getFadeRate();
     if (m_StripFlag & STRIP_COLORS) {
-        u32 pointSize = m_PointNum * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + 0x30;
-        u32 size = m_PointNum * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + 0xC0;
+        u32 pointSize = m_PointNum * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + PACKET_POINTS_SIZE;
+        u32 size = m_PointNum * sizeof(ESP_STRIP_COLOR_PACKET::POINT) + PACKET_SIZE;
         ESP_STRIP_COLOR_PACKET *pPacket;
         if (Sys.m_FrameNo & 1) {
             pPacket = m_pColorPacket[0];
@@ -657,7 +657,7 @@ void espStrip::TransSmooth() {
         pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_COLOR_PACKET::POINTS *pPoints = &pPacket->points;
-        pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
+        pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | GIF_EOP, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_IIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
         pPoints->gifRegs[0] = SCE_GIF_PACKED_AD;
         pPoints->gifRegs[1] = 0;
         bool isDepth = isFlagOn(m_Flag, FLAG_DEPTH);
@@ -674,7 +674,7 @@ void espStrip::TransSmooth() {
         cVec side;
         cVec eye;
         cVec dir;
-        f32 width = scale.y;
+        f32 width = scale.y; /* half of it; scale.y at the newest point, scale.x at the other end */
         f32 step = (scale.x - scale.y) / m_PointNum;
         if (m_StripFlag & STRIP_THIN_ENDS) {
             step *= 2.0f;
@@ -700,24 +700,24 @@ void espStrip::TransSmooth() {
             z = (int)w;
             z += 50;
         }
-        u8 outFlag = 6; /* a bit for each of the last three corners */
+        u8 outFlag = 6; /* ESP_OUT_...; 6: there are no two corners before the first one yet */
         for (int i = 0; i < m_PointNum; i++) {
             cVec pos;
             getSmoothPoint(m_pPoint, pos, i);
             if (!(m_StripFlag & STRIP_SECOND_ROW)) {
                 if (i == 0) {
                     cVec next;
-                    cVec last;
+                    cVec prev;
                     getSmoothPoint(m_pPoint, next, 1);
-                    getSmoothPoint(m_pPoint, last, 0);
-                    dir = next - last;
+                    getSmoothPoint(m_pPoint, prev, 0);
+                    dir = next - prev;
                     width = scale.y;
                 } else {
                     cVec next;
-                    cVec last;
+                    cVec prev;
                     getSmoothPoint(m_pPoint, next, i);
-                    getSmoothPoint(m_pPoint, last, i - 1);
-                    dir = next - last;
+                    getSmoothPoint(m_pPoint, prev, i - 1);
+                    dir = next - prev;
                     if (m_StripFlag & STRIP_THIN_ENDS) {
                         if (i < m_PointNum / 2) {
                             width += step;
@@ -747,18 +747,18 @@ void espStrip::TransSmooth() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 1;
+                outFlag |= ESP_OUT_NEWEST;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 1;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 1;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= ESP_OUT_NEWEST;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= ESP_OUT_NEWEST;
                 }
             }
             pPoints->point[i].side[0].xyz.data = SCE_GS_SET_XYZ(place[0], place[1], place[2] >> 4);
-            if (outFlag & 7) {
+            if (outFlag & ESP_OUT_ANY) {
                 pPoints->point[i].side[0].xyz.addr = SCE_GS_XYZ3;
             } else {
                 pPoints->point[i].side[0].xyz.addr = SCE_GS_XYZ2;
@@ -776,18 +776,18 @@ void espStrip::TransSmooth() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 1;
+                outFlag |= ESP_OUT_NEWEST;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 1;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 1;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= ESP_OUT_NEWEST;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= ESP_OUT_NEWEST;
                 }
             }
             pPoints->point[i].side[1].xyz.data = SCE_GS_SET_XYZ(place[0], place[1], place[2] >> 4);
-            if (outFlag & 7) {
+            if (outFlag & ESP_OUT_ANY) {
                 pPoints->point[i].side[1].xyz.addr = SCE_GS_XYZ3;
             } else {
                 pPoints->point[i].side[1].xyz.addr = SCE_GS_XYZ2;
@@ -825,8 +825,8 @@ void espStrip::TransSmooth() {
         putPacketReg(pReg, SCE_GS_SET_FRAME(DISP_TEX_PAGE, DISPLAY_W / 64, SCE_GS_PSMCT32, 0), SCE_GS_FRAME_1);
         addOt(z, pPacket, 0);
     } else {
-        u32 pointSize = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + 0x30;
-        u32 size = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + 0xC0;
+        u32 pointSize = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + PACKET_POINTS_SIZE;
+        u32 size = m_PointNum * sizeof(ESP_STRIP_PACKET::POINT) + PACKET_SIZE;
         ESP_STRIP_PACKET *pPacket;
         if (Sys.m_FrameNo & 1) {
             pPacket = m_pPacket[0];
@@ -873,7 +873,7 @@ void espStrip::TransSmooth() {
         pRegs->zbuf.data = SCE_GS_SET_ZBUF(DISP_DEPTH_PAGE, DISP_ZBUF_PSM, isMasked);
         pRegs->zbuf.addr = SCE_GS_ZBUF_1;
         ESP_STRIP_PACKET::POINTS *pPoints = &pPacket->points;
-        pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | 0x8000, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
+        pPoints->gif = SCE_GIF_SET_TAG(((pointSize >> 4) - 1) | GIF_EOP, 0, 1, SCE_GS_PRIM_TRISTRIP | SCE_GS_PRIM_TME | SCE_GS_PRIM_ABE, SCE_GIF_PACKED, 1);
         pPoints->gifRegs[0] = SCE_GIF_PACKED_AD;
         pPoints->gifRegs[1] = 0;
         bool isDepth = isFlagOn(m_Flag, FLAG_DEPTH);
@@ -890,7 +890,7 @@ void espStrip::TransSmooth() {
         cVec side;
         cVec eye;
         cVec dir;
-        f32 width = scale.y;
+        f32 width = scale.y; /* half of it; scale.y at the newest point, scale.x at the other end */
         f32 step = (scale.x - scale.y) / m_PointNum;
         if (m_StripFlag & STRIP_THIN_ENDS) {
             step *= 2.0f;
@@ -916,24 +916,24 @@ void espStrip::TransSmooth() {
             z = (int)w;
             z += 50;
         }
-        u8 outFlag = 6; /* a bit for each of the last three corners */
+        u8 outFlag = 6; /* ESP_OUT_...; 6: there are no two corners before the first one yet */
         for (int i = 0; i < m_PointNum; i++) {
             cVec pos;
             getSmoothPoint(m_pPoint, pos, i);
             if (!(m_StripFlag & STRIP_SECOND_ROW)) {
                 if (i == 0) {
                     cVec next;
-                    cVec last;
+                    cVec prev;
                     getSmoothPoint(m_pPoint, next, 1);
-                    getSmoothPoint(m_pPoint, last, 0);
-                    dir = next - last;
+                    getSmoothPoint(m_pPoint, prev, 0);
+                    dir = next - prev;
                     width = scale.y;
                 } else {
                     cVec next;
-                    cVec last;
+                    cVec prev;
                     getSmoothPoint(m_pPoint, next, i);
-                    getSmoothPoint(m_pPoint, last, i - 1);
-                    dir = next - last;
+                    getSmoothPoint(m_pPoint, prev, i - 1);
+                    dir = next - prev;
                     if (m_StripFlag & STRIP_THIN_ENDS) {
                         if (i < m_PointNum / 2) {
                             width += step;
@@ -963,18 +963,18 @@ void espStrip::TransSmooth() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 1;
+                outFlag |= ESP_OUT_NEWEST;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 1;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 1;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= ESP_OUT_NEWEST;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= ESP_OUT_NEWEST;
                 }
             }
             pPoints->point[i].side[0].xyz.data = SCE_GS_SET_XYZ(place[0], place[1], place[2] >> 4);
-            if (outFlag & 7) {
+            if (outFlag & ESP_OUT_ANY) {
                 pPoints->point[i].side[0].xyz.addr = SCE_GS_XYZ3;
             } else {
                 pPoints->point[i].side[0].xyz.addr = SCE_GS_XYZ2;
@@ -992,18 +992,18 @@ void espStrip::TransSmooth() {
             sceVu0DivVector(screen, screen, screen[3]);
             sceVu0FTOI4Vector(place, screen);
             if (place[2] < 0) {
-                outFlag |= 1;
+                outFlag |= ESP_OUT_NEWEST;
             } else {
                 int x = place[0] >> 4;
                 int y = place[1] >> 4;
-                if (x < 0x400 - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + 0xC00) {
-                    outFlag |= 1;
-                } else if (y < DISPLAY_TOP - 0x400 || y > DISPLAY_TOP + DISPLAY_H + 0x400) {
-                    outFlag |= 1;
+                if (x < 0x800 - ESP_CLIP_MARGIN - DISPLAY_W / 2 || x > DISPLAY_W - DISPLAY_W / 2 + (0x800 + ESP_CLIP_MARGIN)) {
+                    outFlag |= ESP_OUT_NEWEST;
+                } else if (y < DISPLAY_TOP - ESP_CLIP_MARGIN || y > DISPLAY_TOP + DISPLAY_H + ESP_CLIP_MARGIN) {
+                    outFlag |= ESP_OUT_NEWEST;
                 }
             }
             pPoints->point[i].side[1].xyz.data = SCE_GS_SET_XYZ(place[0], place[1], place[2] >> 4);
-            if (outFlag & 7) {
+            if (outFlag & ESP_OUT_ANY) {
                 pPoints->point[i].side[1].xyz.addr = SCE_GS_XYZ3;
             } else {
                 pPoints->point[i].side[1].xyz.addr = SCE_GS_XYZ2;
