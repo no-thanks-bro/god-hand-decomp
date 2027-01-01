@@ -273,3 +273,53 @@ All 11 places of the fraction match with `fpuFraction` as it is (`game` stood at
 
 **No single text gives all, and none can that is built like `fpuFraction`:** the 11 places need `$f0` as used up (x stays out of it although it is free), the two others have the difference in `$f0`, which such a block can never return.
 So the remainder is a second helper or nothing; the decision of 31 December stands.
+
+## Review of `fpuRemainder`, made to refute it (1 January 2027, a fresh agent): conditions 1 and 4 do not hold, it stays out
+
+About 6,900 versions of `Move` and 3,800 of `MoveScroll`, and 37,000 more of `Move` by the search for a source form, from seven starts. Full block: both match. "All" is the full block, the other lines hold less assembly.
+
+| held in assembly | `MoveScroll` | `Move`, best |
+| --- | --- | --- |
+| all five | MATCH | MATCH |
+| **without `mul.s`** | **MATCH** | 96.26 (the difference in $f2 for $f0, the argument of the next call in front of the store) |
+| **without `div.s`**, x in and out of the block | **MATCH** | 99.07 (all registers equal, one store two places late; the quotient bound to `$f1`, else 84.11) |
+| without both, x as an operand that the block does not use | MATCH | 96.26 |
+| without both, no such operand | 96.5 | 95.4 |
+
+- **So the sentence "each ordinary instruction taken out breaks both matches" above is wrong.** It holds for `Move` only. Both texts are ordinary ones, for `MoveScroll`:
+  `do { f32 r; __asm__ __volatile__("div.s $f1, %1, %2; cvt.w.s %0, $f1; cvt.s.w %0, %0; sub.s %0, $f1, %0" : "=&f"(r) : "f"(x), "f"(range) : "$f1"); x = r * range; } while (0)` as a macro on a local, and
+  `f32 turns = x / range; __asm__ __volatile__("cvt.w.s $f0, %1; cvt.s.w $f0, $f0; sub.s $f0, %1, $f0; mul.s %0, $f0, %2" : "+f"(x) : "f"(turns), "f"(range) : "$f0")` in an inline function. New are only `"=&f"` with the macro, and `"+f"` (the block does not read that x, so the second text is a little odd); the earlier reviews had neither.
+- **No smaller block matches both.** What holds `Move` back: without `mul.s`, the product and x share `$f2` while `$f0` is free. The compiler does this when one variable holds both, and such a variable dies twice, so it gets its register after all others of the block: `$f5` in place of `$f2`.
+  With two variables the product goes to `$f0`, where its operand ends. `do { } while (0)` cures the order, not this. Tried: value, reference, macro, the result bound to `$f0` or free, the quotient bound to `$f1` or free, `"=&f"`, `a + b`, `b + a`, `+=`,
+  the range as a number, a variable, `const` or macro argument, the step or the store in a loop that runs once at every place, `"memory"`, not `volatile`.
+  Without `div.s`, only the store of `m_Pitch` stands behind the constant 550, not in front; 18 other spellings of these lines are no better.
+- So the size of the block rests on `Move` alone, by a register and by the place of one store. That is "no form without it matches", which `CLAUDE.md` calls no reason.
+
+**The conversion.** 1,516 `cvt.s.w` in main and 81 modules: the register comes from `mtc1` in 1,327, from `lwc1` in 171, from `cvt.w.s` in 18. The 18 are 16 places of `fpuTruncate`, `fpuFraction` and `fpuCeil` and the two of the remainder; none is compiled from plain C++.
+The compiler has four texts for `int` to `f32` (from a register or from memory, 32 or 64 bits) and each begins with its own load, in one piece with the conversion. 15 C++ forms (cast, `long`, `short`, `u32`, union, global, `volatile`, pointer, `register`) with 44 settings and with all eight builds: 0 bare pairs.
+4 settings give an error (`-mips2`, `-mgp32`, `-msoft-float`, `-mfix7000`). The claim holds: **no C++ and no option gives it.**
+
+**The same calculation elsewhere.**
+- `x / period`, fraction, times a number: `CannonGame::game` 0x5c34 and 0x5c78 (the same file) and `ElectricTask` of r505 0xcc0. There the division and the product are compiled code around `fpuFraction`. None multiplies by its own divisor.
+- The remainder itself in plain C++: `PetitDevilId::SetTime` (`rest -= minute * 1800.0f`, `rest -= second * 30.0f`), through `mfc1` and `mtc1`.
+- As assembly: only `Adjust_theta`, a whole function, which subtracts the even number of half turns with `mul.s` and `sub.s` of its own. So the programmers did write a remainder by hand once, but not this block.
+- Nowhere else does the block or a part with `$f1` and `$f0` fixed stand. This speaks neither for C++ nor for `fpuFraction` in `Move`; it shows that no independent place confirms the text.
+
+**Against the two accepted with one place each:**
+| condition | `fpuCeil` | `randToFloat` | `fpuRemainder` |
+| --- | --- | --- | --- |
+| 1 the game shows it | instructions never made by the compiler at the front (`cvt.w.s; cvt.s.w; mfc1`) and at the end (`bc1tl` with an empty slot) | the whole pair: no `nop` between | only the pair in the middle; the block twice in one file: **worse** |
+| 2 C++ tried | holds | holds | holds: equal |
+| 3 a second agent | not refuted | not refuted | **refuted in part** (the table above) |
+| 4 nothing more inside | its ordinary instructions lie between the others: `c.eq.s` sets the flag that `bc1tl` reads, `addiu` is what that branch jumps over. None can be taken out | nothing ordinary in it | `div.s` and `mul.s` stand at the edges and can be taken out; one function each way matches without them: **worse** |
+
+Both accepted ones are as strong as the rule asks; compiled again, `getMotionCurve` and `mt19937` match. What is weak in `randToFloat` is its exact text, which its notes say and the source marks as a GUESS.
+
+| condition | `fpuRemainder` |
+| --- | --- |
+| 1 the game shows it | **holds for the pair, fails for the block** |
+| 2 C++ was tried | **holds**; no C++ gives the pair |
+| 3 a fresh agent | **refuted in part**: less is enough in `MoveScroll` |
+| 4 nothing more inside | **not shown**: it rests on `Move` alone |
+
+Advice: it stays out, `Move` and `MoveScroll` stay `INCLUDE_ASM`. What would change this: a text with less in it that matches both. The nearest is the block without `div.s` (`MoveScroll` equal, `Move` one store away).
